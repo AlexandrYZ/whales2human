@@ -73,6 +73,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @TeaOwl [#199](https://github.com/DenisSergeevitch/whales2human/pull/199) | [T-199 Trio choice](theories/failed/trio-choice.md) | Reused [S23](#s23-norway-sonar-states) and [S95T](#s95t-norway-deployment-clocks) from [#100](https://github.com/DenisSergeevitch/whales2human/pull/100) for 199a/b/c depth, buzz flags and relative starts. Read [S174G](#s174g-gulf-trio) for the Gulf comparison. Forecast two simultaneous companions per source. Reused the same rows and depth changes for a rotation audit. |
 | 2026-12-20 | @TeaOwl [#213](https://github.com/DenisSergeevitch/whales2human/pull/213) | [T-213 Next marked turn](theories/failed/next-turn.md) | Reuse [S19A](#s19a-retagged-deployment) sw103a and [S04](#s04-may-recordings) launch sheets from [#108](https://github.com/DenisSergeevitch/whales2human/pull/108). Rebuild local starts and endings, reproduce @Linklow's [#138](https://github.com/DenisSergeevitch/whales2human/pull/138) peak and classify intervening onsets after each shift. |
 | 2026-12-20 | @vezmenov · [PR #216](https://github.com/DenisSergeevitch/whales2human/pull/216) | [T-216](theories/failed/regular-time.md) | [S148M](#s148m-norwegian-minute-records), [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times) · Reuse the recording clock from [#148](https://github.com/DenisSergeevitch/whales2human/pull/148), check separate deployments and forecast regular activity on another tag. |
+| 2026-12-20 | @GusevV1987 · [#279](https://github.com/DenisSergeevitch/whales2human/pull/279) | [T02 California pace](theories/current/cc-pace.md) | [S279A](#s279a-california-current-audio) and [S279R](#s279r-california-current-field-methods) for the 2018 CCES audio and geometry. [S285A](#s285a-adrift-markers) for first-minute selection and separate time checks on CCES marks. Same table as [#285](https://github.com/DenisSergeevitch/whales2human/pull/285) with a different survey subset. We assigned paths and compared forecasts. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -599,6 +600,44 @@ One 40 m recorder, 256 kHz, 9 March 2025 UTC. Use every tenth WAV from
 [T02](theories/current/guadeloupe.md) filters the sound, tests delayed
 copies and adds known synthetic pulses in memory for a separate control.
 No acoustic labels assumed. Publish only methods and measurements.
+
+## S279A California Current audio
+
+**NOAA Southwest Fisheries Science Center** (2025).
+[California Current Ecosystems Survey - Passive Acoustics Survey Raw Audio](https://doi.org/10.25921/dyh7-sb91).
+NOAA National Centers for Environmental Information. Accessed
+20 December 2026. [Distribution and use conditions](https://data.noaa.gov/waf/NOAA/NESDIS/NGDC/MGG/passive_acoustic/iso/xml/SWFSC-CCES_Raw_Audio.xml)
+include NOAA's liability disclaimer. Refer to the original archive
+for file terms. [Object generations and checksums](experiments/cc-pace-files.tsv)
+identify four development and 21 reserved two-channel FLACs from
+the 2018 CCES drifts. We resampled the signals, estimated arrival
+delays, checked possible echoes and compared timing forecasts.
+No audio or positions included.
+
+## S279R California Current field methods
+
+**Anne E. Simonis, Jennifer S. Trickey, Jay Barlow, Shannon Rankin,
+Jorge Urbán, Lorenzo Rojas-Bracho and Jeffrey E. Moore** (2020).
+[Passive Acoustic Survey of Deep-Diving Odontocetes in the California
+Current Ecosystem 2018](https://doi.org/10.25923/w5xx-jz73),
+NOAA-TM-NMFS-SWFSC-630. [Report](https://repository.library.noaa.gov/view/noaa/27223)
+Tables 1–4, Figure 2 and section 2.2 describe the instruments,
+deployments, analysts and selection of sperm whale events. We used
+the reported spacings and checked the file headers. Citation only.
+No separate redistribution license assumed.
+
+## S285A Adrift markers
+
+**S. Rankin, K. Burger, C. Hom-Weaver, K. Palmer, T. Sakai and
+A. Simonis** (2024), BOEM 2024-047, [Final Report for Adrift in the
+California Current Survey and companion data](https://github.com/SAEL-SWFSC/Adrift/tree/b2a26508f8e19e3606fb503770e9b51c05ca07d9).
+The NOAA authors give [CC0 1.0](https://github.com/SAEL-SWFSC/Adrift/blob/b2a26508f8e19e3606fb503770e9b51c05ca07d9/LICENSE)
+for the repository. AllDetections_wGPS.csv SHA-256
+`4722f87af5fb01470adfab5a3a988a8ac84a95f44df38029fee2d720b0698386`.
+Same source key as the [PASCAL entry](https://github.com/vezmenov/whales2human/blob/b04db12eb4105549e5428a9a5c4e97022ae4004b/SOURCES.md#s285a-adrift-markers).
+For [the CCES check](experiments/cc-pace-plan.md), use only UTC, species
+and DriftName from the 2018 subset for file selection and time
+checks. The two surveys have different audio. No input table bundled.
 
 ## Adding credit
 
