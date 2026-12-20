@@ -76,3 +76,20 @@ sw103a separate where pressure and clocks permit. Never tune on them.
 Run `python3 -I experiments/departure.py "$D" --details` with the two
 tables and S06 files. Recount departures and windows with a second
 implementation before reporting. Preserve deviations and source hashes.
+
+## Before the join, after checking clocks
+
+A second analyst found a constant 7,446.3355 s difference between the
+52 sw133a starts in the two tables. Report the two clocks apart outside
+the spent sample. Use the stored rate on the two 12.5 Hz tags, round
+minimum durations up to whole samples and retain the five-sample median.
+Use file end where W02 gives no release limit. Keep the extra tags
+descriptive. Use S01 Whale >1 or S22 Focal = 0 for candidate other calls.
+Check a minimum 2 ms gap as a sensitivity because the analyst found
+microsecond gaps. Keep the original positive-gap rule primary.
+
+A separate analyst examined the published W02 trips. Include the
+exploratory control that holds both tag and earlier descent fixed.
+Check how many of the 45 outcomes any binary rule on both flags can
+predict and repeat with dates held out. This benchmarks the caller
+association that motivated T01. It cannot test the recipient.
