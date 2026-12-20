@@ -61,13 +61,19 @@ travel-time correction.
   8, the wearer descended at ≥0.9 m/s before at least one such call.
 - Across both tempos, fifth clicks preceded 2 exits. First clicks
   occurred within a minute on either side of 19 exits. All 19 had
-  a start after exit. Only 2 had one before. This retrospective subset
-  includes one fast advance warning.
+  a start after exit. Only 2 had one before.
 - The previous minute, from 120 to 60 seconds before exit, covered
   the same single exit with a fast mark. Allowing two seconds of clock
   error at both ends or requiring gaps ≥2 ms left the count at one.
 - The first tag per date gave 1/52 before and 12/52 after. Dropping
   the 100 m requirement gave 1/88 and 16/88.
+
+We cross-checked the [exit flags](../../experiments/departure-events.csv)
+after we saw the result. Of 87 exits, 68 lacked a marked start in either
+minute. We found starts after but none before 17 exits. Those 17 account
+for all 16 exits with fast marks afterward. Only two exits had starts
+on both sides. We cannot tell whether the animals changed pace or
+observers missed earlier calls.
 
 ## The one apparent success
 
