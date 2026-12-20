@@ -93,3 +93,21 @@ exploratory control that holds both tag and earlier descent fixed.
 Check how many of the 45 outcomes any binary rule on both flags can
 predict and repeat with dates held out. This benchmarks the caller
 association that motivated T01. It cannot test the recipient.
+
+## Exploratory checks after the primary result
+
+We counted 1/87 before versus 16/87 after. The second analyst found
+that the sole wearer with a fast mark before exit left the top 5 m
+57.2 s before the 10 m crossing. Other fast marks precede that earlier
+boundary. Keep the 10 m result. For those same 87 exits, find the last
+completed ≥5 s visit to the top 5 m. Count fast marks in the minute
+before that visit ends. Report missing history and repeated boundaries.
+
+Check the reverse denominator on primary tags. Use S01 to avoid duplicate
+table entries. At the fifth click of each role >1 opening, require five
+complete seconds of trailing shallow samples (≤10 m). Require 120 s
+of usable history and 360 s of follow-up. Count a hit for an exit in
+the next 60 s that meets the primary depth criteria. Compare fast and
+slower alarms without spacing them. Report distinct exits and flag
+shared outcomes. This diagnostic uses marks, not independent trials.
+No tuning or new biological claim.
