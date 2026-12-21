@@ -4229,3 +4229,16 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Ten-minute coverage
+
+[T-1015](../theories/failed/ten-minute-coverage.md) · [script](ten_minutes.py) · standard library, Python 3.11 or later, tested on 3.14.6. Place both input files outside the checkout in `$D`.
+
+1. Save `clall.txt` unchanged from [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales).
+2. From [Ward et al., Table 1, E451](../SOURCES.md#s1015w-ten-minute-activity) transcribe the 31 rows in print order into `ward.tsv`. Copy only tag number, n periods and n vocal periods, separated by tabs, no header or total. Keep underscores and leave sw01_200 and sw01_204 without suffixes. The program checks the normalized tab-separated UTF-8 text with LF after every row (SHA-256 `9ae9a6c1c52178d37287df69b993cb51d508b63b5efb7d03f3e4c178ba88f7a4`) and the click-table digest. The paper's time and rounded fraction columns are unnecessary.
+
+~~~sh
+python3 -I experiments/ten_minutes.py "$D/clall.txt" "$D/ward.tsv"
+~~~
+
+Expect 620/930, 528,607 distinct tag-times and 23 / 11 / 1 / 0 incompatible tags. A dash on a sets line means no placement admits the original timestamps. Other entries list every attainable active count. The four summary columns indicate fixed zero, arbitrary starts, starts with edge allowances and the latter allowing one count of disagreement. For 165a, minimum inside 22 then buffered 795, minimum combined 89. Expect `multi-date conflict fail`.

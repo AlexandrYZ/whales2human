@@ -63,33 +63,16 @@ def load(path, rows):
         yield key, n, v, times
 
 
-def possible(times, n, width=WIDTH):
-    """Enumerate exact occupancy sets for fixed, arbitrary and extended windows."""
+def phases(times, width):
+    """Yield the live occupancy counter at each boundary phase. Consume it in place."""
     bins = Counter()
     events = defaultdict(list)
     for t in times:
         q, r = divmod(t, width)
         bins[int(q)] += 1
         events[r].append(int(q))
-    fixed = {len(bins)} if max(bins) < n else set()
-    full, edges = set(), set()
     low, high = min(bins), max(bins)
-
-    def record():
-        # A translation by whole bins changes the window, not the occupied bins.
-        span = high-low+1
-        used = len(bins)
-        if span <= n:
-            full.add(used)
-            edges.add(used)
-        if span <= n+1:
-            # Put just the first occupied bin immediately before the window.
-            edges.add(used-1)
-        elif span == n+2:
-            # Both extreme bins must lie in the two extra intervals.
-            edges.add(used-2)
-
-    record()
+    yield bins, low, high
     first, last = min(times) % width, max(times) % width
     for phase, group in sorted(events.items()):
         # Just past this boundary, all marks with this remainder move left.
@@ -98,10 +81,56 @@ def possible(times, n, width=WIDTH):
             if not bins[q]:
                 del bins[q]
             bins[q-1] += 1
-        low -= phase == first
-        high -= phase == last
-        record()
-    return fixed, full, edges
+        if phase == first:
+            low -= 1
+        if phase == last:
+            high -= 1
+        yield bins, low, high
+
+
+def possible(times, n, width=WIDTH):
+    """Enumerate exact occupancy sets for fixed, arbitrary and extended windows."""
+    fixed = {int(t//width) for t in times}
+    nominal = {len(fixed)} if max(fixed) < n else set()
+    full, edges = set(), set()
+    for bins, low, high in phases(times, width):
+        span, used = high-low+1, len(bins)
+        # Whole-bin translations can leave out only the first or last occupied
+        # bin unless the observations span the entire N+2 extended window.
+        if span <= n:
+            full.add(used)
+            edges.add(used)
+        if span <= n+1:
+            edges.add(used-1)
+        elif span == n+2:
+            edges.add(used-2)
+    return nominal, full, edges
+
+
+def deletions(times, n, v, width=WIDTH):
+    """Minimize omissions over windows admitting all original marks."""
+    best = {}
+    total = {}
+    for bins, low, high in phases(times, width):
+        span = high-low+1
+        choices = []
+        if span <= n:
+            choices.extend([("full", ()), ("extended", ())])
+        if span <= n+1:
+            choices.extend([("extended", (low,)), ("extended", (high,))])
+        elif span == n+2:
+            choices.append(("extended", (low, high)))
+        for mode, excluded in choices:
+            extra = len(bins)-len(excluded)-v
+            if extra < 0:
+                continue
+            inside = sorted(c for k, c in bins.items() if k not in excluded)
+            cost = sum(inside[:extra])
+            outside = sum(bins[k] for k in excluded)
+            if mode not in best or (cost, outside) < best[mode]:
+                best[mode] = cost, outside
+            total[mode] = min(total.get(mode, len(times)), cost+outside)
+    return best, total
 
 
 def show(counts):
@@ -119,14 +148,26 @@ def summarize(name, scores):
 
 def main(path, summary):
     scores = {}
+    unique = 0
+    no_coverage = Counter()
     for tag, n, v, times in load(path, published(summary)):
+        unique += len(times)
         fixed, full, edges = possible(times, n)
+        no_coverage.update(label for label, counts in zip(("fixed", "full", "extended"),
+                                                          (fixed, full, edges)) if not counts)
+        if tag == "sw03_165a":
+            best, total = deletions(times, n, v)
+            for mode, (minimum, outside) in best.items():
+                print("165a", mode, "minimum inside", minimum, "then buffered", outside,
+                      "minimum combined", total[mode])
         distance = min((abs(k-v) for k in edges), default=None)
         scores[tag] = (v not in fixed, v not in full, v not in edges,
                        distance is None or distance > 1)
-        print("sets", tag, "wanted", v, "fixed", show(fixed), "full", show(full),
+        print("sets", tag, "N", n, "wanted", v, "fixed", show(fixed), "full", show(full),
               "extended", show(edges), "closest full", min((abs(k-v) for k in full), default=None),
               "closest extended", distance)
+    print("distinct times", unique, "no coverage (fixed, free, extended)",
+          *(no_coverage[k] for k in ("fixed", "full", "extended")))
     print("order: fixed, free, extended, extended with one-count tolerance")
     failed = summarize("overall", scores)
     summarize("explicit suffix", {t: v for t, v in scores.items() if t not in UNSUFFIXED})
