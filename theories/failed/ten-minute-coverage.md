@@ -8,6 +8,13 @@
 
 [Ward et al. (2012)](../../SOURCES.md#s1015w-ten-minute-activity) describe ten-minute periods with at least one click from a tagged whale. The prose and printed totals differ. We noticed this before calculating the sums and kept the **individual integer counts** in Table 1 as the targets. Two independent transcriptions of the 31 rows agreed.
 
+The [searchable text on p. E451](https://www.academia.edu/22760087/Passive_acoustic_density_estimation_of_sperm_whales_in_the_Tongue_of_the_Ocean_Bahamas) and
+[coauthor’s article copy](https://www.researchgate.net/publication/256706509_Passive_acoustic_density_estimation_of_sperm_whales_in_the_Tongue_of_the_Ocean_Bahamas) give the same 31 triples of tag,
+available periods and vocal periods. Search for `sw03_165a`.
+[Source S180C](../../SOURCES.md#s180c-gulf-clocks) uses the tag-on
+times in this same table. The [replay](../../experiments/README.md#ten-minute-coverage)
+also accepts a local text transcription through a separate reader.
+
 | Reading | Available | Active | Activity fraction |
 | --- | ---: | ---: | ---: |
 | Results text p. E449 | 924 | — | 0.649 |
