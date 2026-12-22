@@ -6,7 +6,7 @@
 
 @Danikanik · [#PR](PRURL). Questions, plans and scores by Claude (Opus 5.6) through Claude Code · 22 and 23 December 2026 · [all scores as a table](../../experiments/two-companions/tests.csv) · [replay](../../experiments/README.md#two-companions)
 
-**You can read this page instead of 18.** Each test has its own plan, pushed before its score, and its own page with checks and limits. They are kept in our fork and linked here at fixed commits, so that they need not be reviewed one by one. We will open any of them as its own PR on request.
+**You can read this page instead of 19.** Each test has its own plan, pushed before its score, and its own page with checks and limits. They are kept in our fork and linked here at fixed commits, so that they need not be reviewed one by one. We will open any of them as its own PR on request.
 
 ## The tests
 
@@ -21,6 +21,7 @@
 | [Do companions change course in the same ten minutes?](https://github.com/Danikanik/whales2human/blob/f7560b98e1a190dcab4f373de4e59a92defb9b66/theories/current/course-minutes.md) [plan](https://github.com/Danikanik/whales2human/blob/4d7fdf0e700706c054487602cd2388ea2f4a8c16/experiments/course-minutes/plan.md) | 658 moments, 8 pairs, Dominica | .005 (.01) | a shared part of 10%: 94% at a limit of .05 | Yes, loosely and unevenly: without one pair .18, without two broken compasses .0001 (both seen after the score) |
 | [Do companions at depth climb and drop in the same two minutes?](https://github.com/Danikanik/whales2human/blob/a293642152c2502cc3f7584e2628f78c66173446/theories/failed/depth-minutes.md) [plan](https://github.com/Danikanik/whales2human/blob/9089cdd1b405f551038e959b52ceb60f4e2354bb/experiments/depth-minutes/plan.md) | 877 minutes, 103 meetings | .87 (.025) | correlation of .1: 90% | Not shown |
 | [Do companions leave the surface within two minutes of each other?](https://github.com/Danikanik/whales2human/blob/417ecfaf7b52c1d15f6873bb42f220f0549dbdbc/theories/failed/two-minutes.md) [plan](https://github.com/Danikanik/whales2human/blob/c3e5926c7282fd18bf1595a99e4eac3c2399a723/experiments/two-minutes/plan.md) | 17 departures of one whale, Norway | .24 (.05) | joining in 20% of cases: 27% | Too small to tell |
+| [Do companions begin their long shallow rests within two minutes of each other (lead of T-1621)?](https://github.com/Danikanik/whales2human/blob/f80479d9cd3b4d9368cea16f610874429699a053/theories/current/rest-together.md) [plan](https://github.com/Danikanik/whales2human/blob/facb7d3e1416b30f6bb182eff82cfb88f733253e/experiments/rest-together/plan.md) | 84 rests, 3 whales, Gulf of California | .0018 (.05) | a quarter of the rests: 84% | Yes, but 20 of the 24 cases are one series of four hours. With the start of the series kept .06 |
 
 ### Does one go before the other?
 
@@ -48,25 +49,26 @@
 
 ## Counting all of them
 
-Nineteen planned scores, five under the *p* of their own plan, where luck alone gives less than one. One of the five gets no verdict by its plan, because it is a single pair. Corrected for their number (Holm), three stay at or below .05: the shared changes in the Gulf of California and in that pair, and the small link in the same pair (.034). The looser link off Dominica does not (.08). [holm.py](../../experiments/two-companions/holm.py)
+Twenty planned scores, six under the *p* of their own plan, where luck alone gives less than one. One of the six gets no verdict by its plan, because it is a single pair. Corrected for their number (Holm), four stay at or below .05: the shared changes in the Gulf of California and in that pair, the common rests (.032), and the small link in the same pair (.034). The common rests are in effect one event, and a stricter chance leaves p = .06. The looser link off Dominica does not (.08). [holm.py](../../experiments/two-companions/holm.py)
 
-The scores are not independent. Ten use the same whales of the Gulf of California, three the one pair of the Gulf of Mexico, and three share dates off Dominica (six, five and four of them).
+The scores are not independent. Eleven use the same whales of the Gulf of California, three the one pair of the Gulf of Mexico, and three share dates off Dominica (six, five and four of them).
 
 ## Together with what was accepted before
 
 | What | Holds | Does not hold |
 | --- | --- | --- |
 | **Course** | One course at depth ([shared course](../../discoveries/shared-course.md)), common changes within the hour, and loosely within ten minutes (this page) | A steady leader (this page). Within two minutes: none at one recorder (shared course), a weak one off Dominica after the score (+.10, p = .002) |
-| **Depth** | 19 m nearer in the same dive, one group ([T-1566](same-depth-again.md)) | The place as the whole reason ([our branch](https://github.com/Danikanik/whales2human/blob/2112aa7d2be08bc010877ab47251ced22854d2f1/theories/failed/same-place.md)), a shared depth at 3 to 20 km ([#1603](https://github.com/DenisSergeevitch/whales2human/pull/1603), open), following in the next dive (this page) |
+| **Depth** | 19 m nearer in the same dive, one group ([T-1566](same-depth-again.md)) | A place with features of half a kilometre or wider as the whole reason ([our branch](https://github.com/Danikanik/whales2human/blob/1272a8c51235508ed49a38b39657a549308f25fb/theories/failed/same-place.md)), a shared depth at 3 to 20 km ([#1603](https://github.com/DenisSergeevitch/whales2human/pull/1603), open), following in the next dive (this page) |
 | **Time of diving** | Hunting in the same minutes ([T-1351](hunt-together.md)) | Adjusting dive by dive ([T-1357](../failed/stay-in-step.md)), ending together ([T-1434](../failed/end-together.md)), waiting for each other ([T-1526](../failed/who-waits.md)) |
 | **Leaving the surface** | Together within a minute off Dominica ([T-1546](after-tagging.md)) | The same in the Gulf of California ([T-1565](../failed/together-again.md)), where two minutes is a lead |
+| **Rest** | Two pairs off Dominica to within seconds ([T-1621](asleep.md)), three whales off Mexico in one series (this page) | Rest by rest in step off Mexico: a lead |
 | **Sound** | | Nine sounds before a change of depth ([T-1667](listener-map.md); it could mostly not test departures and turns), codas as a sign to leave ([T-1502](../failed/leaving-or-hearing.md)) |
 
 ## What this means for the question of the project
 
 - **Look at the same moment, not at the next one.** What two companions do agrees within the hour and within the dive. A forecast from what the other did an hour or a dive ago comes too late.
 - **Moves alone cannot tell listening from a common shoal of prey.** All tests on this page that hold are open to that explanation, and more tests of this kind will not remove it.
-- **What went wrong and may help others.** A comparison of a dive with neighbouring dives gives false alarms when the depth of both whales drifts slowly ([First down](https://github.com/Danikanik/whales2human/blob/727719c5383e94290f59aa8bdd9fe2acc4c18be8/theories/current/first-down.md)). The way to a companion also tells where the whale itself has been, so strangers passed at .05 in 18% of tries. With the whale's own last twelve hours in the forecast it was still 12 to 14%, which is why that test has a limit of .01. A made-up effect must be planted in the odds, and a whale can leave only once per rest: in one test we got this wrong, and a power of 100% became 50 to 74%.
+- **What went wrong and may help others.** A comparison of a dive with neighbouring dives gives false alarms when the depth of both whales drifts slowly ([First down](https://github.com/Danikanik/whales2human/blob/727719c5383e94290f59aa8bdd9fe2acc4c18be8/theories/current/first-down.md)). Two whales that begin their first hunts together stay in step by their cycles alone: with one record slid for chance, whales of different dates pass for partners in 30% of studies ([Strangers](https://github.com/Danikanik/whales2human/blob/69b3a8ce532da3cc2e48ecbba8e6134fc0431a80/theories/current/strangers.md)). The way to a companion also tells where the whale itself has been, so strangers passed at .05 in 18% of tries. With the whale's own last twelve hours in the forecast it was still 12 to 14%, which is why that test has a limit of .01. A made-up effect must be planted in the odds, and a whale can leave only once per rest: in one test we got this wrong, and a power of 100% became 50 to 74%.
 
 ## Where we stop
 
