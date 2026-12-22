@@ -2636,3 +2636,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1551](https://github.com/DenisSergeevitch/whales2human/pull/1551). No discovery changed. [Predicting B’s last click](theories/failed/partner-ending.md) from A’s first two gaps increased later error. This tests a different forecast from the within-call slowdown and fourth-click findings. No progress check changes.*
 
 *Reviewed 2026-12-22 in [#PR](PRURL). No discovery changed. [Course within minutes](theories/current/course-minutes.md) finds that companions off Dominica change course together within about ten minutes (planned score +0.09, p .005; +0.19, p .0001 on whole compasses, chosen after the score). No signal is shown. No progress check moves.*
+
+*Reviewed 2026-12-22 in [#PR](PRURL). No discovery changed. [Codas and common turns](theories/failed/coda-turn.md): companions off Dominica change course together as much without codas as after them (agreement +0.25 and +0.24, p .89). Changes three times as large would have been found in 91% of tries. No progress check moves.*
