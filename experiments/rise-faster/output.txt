@@ -1,0 +1,6 @@
+$ rise.py GOC --plan
+423 ascents of 8 whales with a companion within 5 km, 232 of them with a companion ahead; an ascent takes 5.3 min, spread beyond the own forecast 37.5%
+  ascent 0% shorter with a companion ahead: found in 6% of 120 seas
+  ascent 3% shorter with a companion ahead: found in 13% of 120 seas
+  ascent 5% shorter with a companion ahead: found in 32% of 120 seas
+  ascent 10% shorter with a companion ahead: found in 78% of 120 seas
