@@ -33,13 +33,13 @@ All chosen after the score.
 | Attack | Result |
 | --- | --- |
 | **The start of each series stays, its rests and pauses come in another order** | within 2 min 24 against 16.4, **p = .06**; within 30 s 12 against 8.6, p = .13; within 1 min 24 against 11.1, p = .0005 |
-| **Whales that never met**, a series of each begun within 5 min of the other | pass our planned test in **16%** of tries instead of 5%. As many starts within 2 min as here in 21%, within 30 s in 7% |
+| **Whales of other dates**, a series of each begun within 5 min of the other | pass our planned test in **16%** of tries instead of 5%. As many starts within 2 min as here in 21%, within 30 s in 7% |
 | Without the first rest of each series | 21 of 62 against 9.1, p = .002 |
 | Other limits for depth, length and distance | p from .0005 to .013 |
 | Chance moves of 3 to 20, 20 to 60 or 60 to 120 min | p at most .001 |
 | A second program with its own reading of the file | 28 of 90 against 10.8 and 14 of 90 against 2.6, both p = .0005 |
 
-The first two rows matter most. Moving a record destroys the common start of a series too, so our planned chance was too low ([the same trap in pair tests with hunts](https://github.com/Danikanik/whales2human/blob/5c20f03dd9e1b8b93bd94d8963a6764488e3f7b5/theories/current/strangers.md)). The row for one minute is strong, but we chose that window after seeing the differences.
+The first two rows matter most. Moving a record destroys the common start of a series too, so our planned chance was too low ([the same trap in pair tests with hunts](https://github.com/Danikanik/whales2human/blob/69b3a8ce532da3cc2e48ecbba8e6134fc0431a80/theories/current/strangers.md)). The row for one minute is strong, but we chose that window after seeing the differences.
 
 **What is left:** three companions rested in the same hours, and two of the three pairs may have begun single rests closer together than a common start of the series explains. That second part is a lead.
 
