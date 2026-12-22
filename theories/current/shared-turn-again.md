@@ -1,8 +1,8 @@
-# T-NEW · In a second sea two companions changed course and speed in the same hour for 25 days. One pair, so no verdict
+# T-NEW · In a second sea two companions changed course and speed in the same hour, on 18 days within 25. One pair, so no verdict
 
 **By the rule of the plan this is too little to tell.** We asked for three pairs. In the Gulf of Mexico only one pair of tagged whales stayed within 5 km of each other.
 **That one pair did the same as the whales of the Gulf of California.** The news of the same hour, what a whale's own last three hours do not foretell, agreed at **+0.71** on a scale from -1 to 1 (280 hours, p = .0001). In the first sea it was +0.70.
-**It lasted.** The two were side by side on 14 July 2013 and again, or still, on 8 August. In the first half of their hours the agreement was +0.69, in the second +0.73.
+**It lasted.** The two were side by side on 14 July 2013 and again, or still, on 8 August. Their 280 hours fall on 18 dates, none from 29 July to 4 August. In July the agreement was +0.72, in August +0.68 (47 hours, p = .0001).
 **What it is not:** proof of a signal. The same moving prey would look the same.
 
 @Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan and scorer, public before the download](../../experiments/shared-turn-again/plan.md) · [output](../../experiments/shared-turn-again/output.txt) · [replay](../../experiments/README.md#shared-turn-again)
@@ -32,17 +32,17 @@ After the score:
 
 - **Turning** left or right agrees at +0.58, **speeding up** or slowing down at +0.66 (both p = .0002).
 - **Straight lines between fixes** can spread one change over two hours. In the 67 hours with real fixes of both whales near each end the agreement is +0.70, p = .0001.
-- **An hour later** it is still +0.36, more than in the first sea (+0.05). Part of this is the straight lines: a whale's own news also agrees at +0.22 with that of its next hour. Taken an hour later for whale 00840 it is +0.43, for 00843 +0.29. That could mean that 00843 is ahead. It was not planned and is not tested here.
+- **An hour later** it is still +0.36, more than in the first sea (+0.05). Much of this comes from the frozen weights. These whales swim more steadily than those of the first sea, so some steady travel stays in what we call news. With weights fitted here (0.98 and -0.16 in place of 0.94 and -0.25) the same hour gives +0.66. An hour later +0.32 is left when 00840 is the later one and +0.16 when 00843 is, and after two or three hours nothing. A whale's own news then agrees with that of its next hour at +0.13. That 00843 is ahead remains possible. It was not planned and is not tested here.
 - **A second program** sharing no code: +0.713 over 279 hours. With one whale moved by 12 hours or more it is -0.007 on average, and +0.147 at most.
 
 ## What this means
 
-- The size and the reach of the link are alike in two seas. That speaks against an accident of one place or group.
+- The size of the link within 5 km is alike in two seas. How far it reaches cannot be compared: there are only 6 hours at 5 to 10 km here. And one pair is weak evidence against an accident of one group.
 - One pair cannot show that companions *in general* do this here. The verdict of the plan stays.
-- **For a test of sound:** pairs that stay together for weeks exist, and tags can follow them.
+- **For a test of sound:** one pair was near each other again after weeks, and tags could follow it.
 
 ## Limits
 
 - One pair. Its hours are not independent of each other, which the blocks of six hours only partly cover.
 - An hour is the finest step. No sound, no depth.
-- Both programs were written by the same agent.
+- Both programs were written by the same agent. A second agent of the same kind recounted the main number from this text alone (+0.710) and found the errors corrected above. That is no outside check.
