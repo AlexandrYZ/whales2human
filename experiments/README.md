@@ -39514,6 +39514,7 @@ P="$D/env/bin/python"; E=experiments/towards-companion; G="$D/GOC/gps.csv"
 "$P" $E/extra.py way "$G"
 "$P" $E/strangers.py "$G"
 "$P" $E/recount.py "$G"
+"$P" $E/review.py "$D"
 ```
 
 About three minutes in all on six cores. Expect -0.8%, p .93, `not shown`.
