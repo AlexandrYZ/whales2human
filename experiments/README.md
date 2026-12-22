@@ -407,7 +407,7 @@ The alternative panel expects **92** candidates, **29** issued, **11** censored,
 
 ## Which switch counts force shorter gaps? (T02)
 
-[Report and commands](../theories/failed/adjacent-gaps.md#replay) · [Plan](adjacent-gap-bounds-plan.md) · [Phase check](ratio-phase.md). Use the pinned S01 dialogue CSV. The pooled sign depends on whether switch counts are fixed by tag or by excerpt.
+[Report and commands](../theories/failed/adjacent-gaps.md#replay) · [Plan](adjacent-gap-bounds-plan.md) · [Phase check](ratio-phase.md). Use the pinned S01 dialogue CSV. Forbid overlapping calls from one label, keeping the impossible line 3508 bout fixed or dropping it. Then excerpt switch counts force shorter pooled gaps between different labels, while tag counts allow reversal. Permitting overlaps also allows reversal within the excerpt constraints.
 
 ## Preceding opening order at B4 (T02)
 

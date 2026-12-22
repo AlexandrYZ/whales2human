@@ -2019,4 +2019,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22, [#1269](https://github.com/DenisSergeevitch/whales2human/pull/1269). No discovery changed. [Peak placement](theories/failed/peak-placement.md) missed the minimum gain over B's history. No progress check changed.*
 
-*Reviewed 2026-12-22 in [#1324](https://github.com/DenisSergeevitch/whales2human/pull/1324). No discovery changed. [T02 · Faster changes](theories/failed/adjacent-gaps.md) shows that the pooled mean-gap comparison depends on which switch counts are fixed. These reused onsets do not establish which whale heard or answered a call.*
+*Reviewed 2026-12-22 in [#1324](https://github.com/DenisSergeevitch/whales2human/pull/1324). No discovery changed. [T02 · Faster changes](theories/failed/adjacent-gaps.md) shows that the shorter gap is forced under excerpt switch counts with same-label overlap forbidden outside the fixed line 3508 bout. Allowing overlap removes the guarantee. These reused onsets do not establish which whale heard or answered a call.*

@@ -4,7 +4,9 @@
 
 When two adjacent codas carry different labels, their starts average **2.253 s** apart. When the label repeats, they average **4.685 s**. Could the recorded starts and the number of switches alone make that difference inevitable?
 
-**It matters where we keep the switches.** Even giving each tag its own observed number of switches, the two averages can reverse without moving a single click. Keep that count within each recording excerpt and the pooled different-label mean must be shorter. Neither condition forces a twofold difference. Fix the calls assigned to the presumed tag wearer and the direction holds even without fixing the number of switches.
+**The shorter gap between different labels follows from two constraints together. Keep each excerpt’s switch count and forbid overlapping calls from the same label.** In each bout, keep the observed starts, lengths and label counts. One bout, starting on CSV line 3508, makes this impossible. Keep its original labels as an exception or drop that bout. Both choices give the same direction.
+
+Under that rule, keeping switch counts by tag instead permits a reversal. Neither grouping forces a twofold difference. Fixing the presumed tag wearer's calls keeps the direction even without fixing the number of switches. If the same label can overlap itself, the gap ratio can fall to .55740 even with switch counts fixed in each bout.
 
 These are restrictions on a statistic. The hypothetical labelings disregard evidence such as direction and pulse structure. They do not replace the field assignments. The observed schedule could itself contain real coordination.
 
