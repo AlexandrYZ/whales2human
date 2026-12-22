@@ -1,0 +1,9 @@
+$ rest_together.py DIR --plan
+rests by whale {'4400829': 1, '4400837': 18, '4405841': 13, '4405843': 0, '4405883': 5, '4405910': 26, '4405922': 12, '4405963': 33, '4700837': 15, '4810843': 204}
+  4400837 and 4405841: 17 and 13 rests while within 5 km
+  4400837 and 4405963: 17 and 12 rests while within 5 km
+  4405841 and 4405963: 13 and 12 rests while within 5 km
+  0% of rests begun with the partner's: found in 2% of 300, mean count 10.2 against 10.2
+  25% of rests begun with the partner's: found in 84% of 300, mean count 24.1 against 10.0
+  50% of rests begun with the partner's: found in 100% of 300, mean count 37.1 against 9.8
+  75% of rests begun with the partner's: found in 100% of 300, mean count 49.1 against 9.6
