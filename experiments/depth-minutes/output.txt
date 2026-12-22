@@ -1,0 +1,10 @@
+$ depth_minutes.py GOC --plan
+139 meetings of dives of 8 whales within 5 km, 877 minutes; the news of two minutes is 23 m
+  same two minutes, correlation 0: found in 2% of 120 seas
+  same two minutes, correlation 0.05: found in 32% of 120 seas
+  same two minutes, correlation 0.1: found in 92% of 120 seas
+  same two minutes, correlation 0.2: found in 100% of 120 seas
+  one goes two minutes before, correlation 0: found in 4% of 120 seas
+  one goes two minutes before, correlation 0.05: found in 40% of 120 seas
+  one goes two minutes before, correlation 0.1: found in 88% of 120 seas
+  one goes two minutes before, correlation 0.2: found in 100% of 120 seas
