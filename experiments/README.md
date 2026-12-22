@@ -39512,6 +39512,7 @@ P="$D/env/bin/python"; E=experiments/who-turns-first; G="$D/GOC/gps.csv"
 "$P" $E/first.py "$G" --plan
 "$P" $E/first.py "$G"
 "$P" $E/recount_two.py first "$G"
+"$P" $E/review.py "$D"
 ```
 
 Under a minute each. Expect a sum of leads of 1.36, p .059.
