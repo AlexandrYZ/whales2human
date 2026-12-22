@@ -104,3 +104,12 @@ Distinct deployed tags and team labels support conditional assignment.
 Clock error, drift, direct paths, echoes, masking and receipt are
 unverified. The buffer allows propagation time without bounding it.
 Report aggregates only, without inferring a received cue or causation.
+
+## Implementation note before scoring
+
+22 December 2026. Solve the stated ridge objective with Newton steps
+from zero, stopping at gradient max norm <1e-8 (100-step cap). A fit
+that does not converge is a computational failure. Source locators in
+private detail output use one-based row labels inherited from Rdata.
+Check all two-bin and five-bin histories on the tag's elapsed minute
+index. Use the same rules in the older timing replay.
