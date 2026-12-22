@@ -1248,7 +1248,7 @@
 | T-1452 | [Last minute, new pair](theories/failed/last-minute-new-pair.md), no verdict | New pairs with pressure on both whales, or another way to align 106a/b, 100a/b and 114a/b. Plan and scorer can be reused. | @Danikanik · [#1452](https://github.com/DenisSergeevitch/whales2human/pull/1452) |
 | T02 | [Forecasting the last click of the second voice](theories/failed/partner-ending.md), prediction retired | Compare similar B openings with different partners on new, localized encounters. | @artkruglov with OpenAI Codex · [#1551](https://github.com/DenisSergeevitch/whales2human/pull/1551) |
 | T-1565 | [Joint departures, second place](theories/failed/together-again.md), retired | Another close group with checked clocks, with a window of two minutes fixed beforehand. | @Danikanik · [#1565](https://github.com/DenisSergeevitch/whales2human/pull/1565) |
-| T-NEW | [First down](theories/current/first-down.md) | A fairer comparison on new whales, then pairs with sound: does the pull vanish when the first whale is silent? | @Danikanik · [#PR](PRURL) |
+| T-NEW | [First down](theories/current/first-down.md) | Not depths alone: they cannot tell following from prey that moves. Pairs with sound: does the pull vanish when the first whale is silent? | @Danikanik · [#PR](PRURL) |
 | T-NEW | [First down, other whales](theories/failed/first-down-again.md), retired | New pairs with pressure, sound and a checked clock. No further analysis of these ten dates for this question. | @Danikanik · [#PR](PRURL) |
 
 Before a PR merges, the draft PR is the live ownership record. Put the track ID at the start of its title. Two contributors may deliberately test the same claim independently. Link the related work and say how the samples differ.

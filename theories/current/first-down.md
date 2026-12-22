@@ -1,7 +1,7 @@
 # T-NEW · Whales that dived while a companion was hunting hunted nearer to its depth, but a shared drift of depth explains it as well
 
 **The planned test passed, and then turned out to be too easy.** With a companion within 5 km already at the bottom, the whale that dived next went 14% of the way from its own usual depth to the companion's (247 dives of 8 whales, p = .012, limit .05).
-**But made-up whales that ignore each other pass it too,** in 20 to 70% of tries, if 30% of the variation of their depth is a common drift that lasts one to eight hours. Prey that rises and sinks would be such a drift. Against the companion's *later* dives only, a fairer comparison, p = .09.
+**But made-up whales that ignore each other pass it too,** in 20 to 70% of tries, if 30% of the variation of their depth is a common drift that lasts one to eight hours. Prey that rises and sinks would be such a drift. Against the companion's *later* dives only, a stricter comparison, p = .09.
 **So this is no sign yet that one whale goes where the other is.** It is also one of about eight depth questions to the same whales.
 
 @Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/first-down/plan.md) · [output](../../experiments/first-down/output.txt) · [replay](../../experiments/README.md#first-down)
@@ -38,7 +38,7 @@ B's own last dives are taken out of the forecast. That also takes out most of wh
 | --- | ---: | ---: |
 | Six before and six after, as planned | +.05 | .011 |
 | Only earlier dives | +.01 | .0008 |
-| **Only later dives** | **+.12** | **.087** |
+| **Only later dives (stricter)** | **+.12** | **.087** |
 | Only the one before and the one after, 156 dives | +.10 | .056 |
 | Later dives, A at the bottom for 1 to 5 minutes, 73 dives | +.28 | .001 |
 | Later dives, A within 1 km, 95 dives | +.17 | .035 |
@@ -56,7 +56,8 @@ With made-up depths at the real times of the dives, and no effect of one whale o
 Without any common part it is 4%. The power and the 2% of false alarms in the plan were found with one of the substitutes as the truth, so they could not show this.
 
 - A drift of one or two hours with 30% gives a mean r of +.18, as large as the real one. How prey really drifts there is not known.
-- **What remains:** the first minutes after A has reached the bottom, and the first kilometre, also pass the fairer comparison. Both were chosen after the score.
+- **No comparison with other dives cures this.** The first minutes after A has reached the bottom, and the first kilometre, also pass with later dives only. But so do made-up whales that ignore each other ([fair.py](../../experiments/first-down/fair.py)): with 30% common drift over one hour in 47% and 32% of tries. The +.53 of the first minutes would need a drift that makes up more than 60% of the variance. We do not know that it does not.
+- **Depths alone cannot tell** whether a whale goes where the other is or whether the prey moved under both.
 
 ## Trying to break it
 
@@ -76,7 +77,7 @@ All of these were run after the score except the rows on single whales and on li
 ## What this means
 
 - The likeness of [T-1566](https://github.com/DenisSergeevitch/whales2human/pull/1566) is also there when one whale is first and the other comes after. Nothing here says that the order matters. (T-1566 moves whole records along and keeps their order, so its comparison is another one.)
-- **For other tests in this project:** when a whale's own past is taken out of the forecast, the companion's past dives are not a fair chance comparison. Use later ones, or test on made-up whales with a common drift.
+- **For other tests in this project:** when a whale's own past is taken out of the forecast, the companion's past dives are not a fair chance comparison. Later ones are stricter but not enough. Test on made-up whales with a common drift first.
 - What would tell more: pairs with sound. Does the pull vanish when the first whale is silent at depth?
 
 ## Limits
