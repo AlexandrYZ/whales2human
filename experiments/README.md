@@ -40832,6 +40832,7 @@ python $E/same_place.py "$D"
 python $E/checks.py "$D"
 python $E/recount.py "$D"
 python $E/one_whale.py "$D"
+python $E/error.py "$D"
 ```
 
 About two minutes in all. Expect -.0036, p .21.

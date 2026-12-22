@@ -74,3 +74,45 @@ $ one_whale.py DIR   (after the score)
   all, one whale at both visits, 4 km, 24 h: -0.0115, p 0.001, 1152 visit pairs
   all, one whale at both visits, 4 km, 72 h: -0.0133, p 0.003, 709 visit pairs
   all, one whale at both visits, 4 km, 168 h: -0.0264, p 0.006, 176 visit pairs
+
+$ error.py DIR   (after an audit)
+a known fix left out, gap 0 to 20 min: off by 0.13 km (median of 20, three quarters within 0.22)
+a known fix left out, gap 20 to 45 min: off by 0.16 km (median of 1200, three quarters within 0.25)
+a known fix left out, gap 45 to 75 min: off by 0.32 km (median of 1168, three quarters within 0.61)
+a known fix left out, gap 75 to 120 min: off by 0.68 km (median of 1278, three quarters within 1.12)
+landscape 0.25 km, error 0 km each way, 50% of the variance: companions -0.050, visits -0.011, as weak as seen in 10%, above -.022 in 96%
+landscape 0.25 km, error 0 km each way, 80% of the variance: companions -0.089, visits -0.019, as weak as seen in 1%, above -.022 in 68%
+landscape 0.25 km, error 0 km each way, 100% of the variance: companions -0.129, visits -0.025, as weak as seen in 0%, above -.022 in 36%
+landscape 0.25 km, error 0.3 km each way, 50% of the variance: companions -0.046, visits -0.009, as weak as seen in 22%, above -.022 in 98%
+landscape 0.25 km, error 0.3 km each way, 80% of the variance: companions -0.085, visits -0.015, as weak as seen in 4%, above -.022 in 88%
+landscape 0.25 km, error 0.3 km each way, 100% of the variance: companions -0.126, visits -0.021, as weak as seen in 0%, above -.022 in 59%
+landscape 0.25 km, error 0.6 km each way, 50% of the variance: companions -0.048, visits -0.004, as weak as seen in 48%, above -.022 in 100%
+landscape 0.25 km, error 0.6 km each way, 80% of the variance: companions -0.086, visits -0.007, as weak as seen in 22%, above -.022 in 98%
+landscape 0.25 km, error 0.6 km each way, 100% of the variance: companions -0.124, visits -0.010, as weak as seen in 14%, above -.022 in 97%
+landscape 0.5 km, error 0 km each way, 50% of the variance: companions -0.055, visits -0.036, as weak as seen in 0%, above -.022 in 3%
+landscape 0.5 km, error 0 km each way, 80% of the variance: companions -0.099, visits -0.062, as weak as seen in 0%, above -.022 in 0%
+landscape 0.5 km, error 0 km each way, 100% of the variance: companions -0.144, visits -0.084, as weak as seen in 0%, above -.022 in 0%
+landscape 0.5 km, error 0.3 km each way, 50% of the variance: companions -0.051, visits -0.028, as weak as seen in 0%, above -.022 in 22%
+landscape 0.5 km, error 0.3 km each way, 80% of the variance: companions -0.093, visits -0.048, as weak as seen in 0%, above -.022 in 0%
+landscape 0.5 km, error 0.3 km each way, 100% of the variance: companions -0.136, visits -0.064, as weak as seen in 0%, above -.022 in 0%
+landscape 0.5 km, error 0.6 km each way, 50% of the variance: companions -0.049, visits -0.015, as weak as seen in 2%, above -.022 in 90%
+landscape 0.5 km, error 0.6 km each way, 80% of the variance: companions -0.089, visits -0.025, as weak as seen in 0%, above -.022 in 34%
+landscape 0.5 km, error 0.6 km each way, 100% of the variance: companions -0.130, visits -0.034, as weak as seen in 0%, above -.022 in 8%
+landscape 1 km, error 0 km each way, 50% of the variance: companions -0.055, visits -0.058, as weak as seen in 0%, above -.022 in 0%
+landscape 1 km, error 0 km each way, 80% of the variance: companions -0.101, visits -0.105, as weak as seen in 0%, above -.022 in 0%
+landscape 1 km, error 0 km each way, 100% of the variance: companions -0.149, visits -0.150, as weak as seen in 0%, above -.022 in 0%
+landscape 1 km, error 0.3 km each way, 50% of the variance: companions -0.052, visits -0.049, as weak as seen in 0%, above -.022 in 0%
+landscape 1 km, error 0.3 km each way, 80% of the variance: companions -0.096, visits -0.087, as weak as seen in 0%, above -.022 in 0%
+landscape 1 km, error 0.3 km each way, 100% of the variance: companions -0.142, visits -0.124, as weak as seen in 0%, above -.022 in 0%
+landscape 1 km, error 0.6 km each way, 50% of the variance: companions -0.049, visits -0.031, as weak as seen in 0%, above -.022 in 11%
+landscape 1 km, error 0.6 km each way, 80% of the variance: companions -0.090, visits -0.055, as weak as seen in 0%, above -.022 in 0%
+landscape 1 km, error 0.6 km each way, 100% of the variance: companions -0.132, visits -0.077, as weak as seen in 0%, above -.022 in 0%
+landscape 2 km, error 0 km each way, 50% of the variance: companions -0.045, visits -0.044, as weak as seen in 0%, above -.022 in 0%
+landscape 2 km, error 0 km each way, 80% of the variance: companions -0.082, visits -0.085, as weak as seen in 0%, above -.022 in 0%
+landscape 2 km, error 0 km each way, 100% of the variance: companions -0.122, visits -0.138, as weak as seen in 0%, above -.022 in 0%
+landscape 2 km, error 0.3 km each way, 50% of the variance: companions -0.044, visits -0.041, as weak as seen in 0%, above -.022 in 1%
+landscape 2 km, error 0.3 km each way, 80% of the variance: companions -0.081, visits -0.078, as weak as seen in 0%, above -.022 in 0%
+landscape 2 km, error 0.3 km each way, 100% of the variance: companions -0.119, visits -0.124, as weak as seen in 0%, above -.022 in 0%
+landscape 2 km, error 0.6 km each way, 50% of the variance: companions -0.043, visits -0.033, as weak as seen in 0%, above -.022 in 6%
+landscape 2 km, error 0.6 km each way, 80% of the variance: companions -0.077, visits -0.062, as weak as seen in 0%, above -.022 in 0%
+landscape 2 km, error 0.6 km each way, 100% of the variance: companions -0.114, visits -0.094, as weak as seen in 0%, above -.022 in 0%
