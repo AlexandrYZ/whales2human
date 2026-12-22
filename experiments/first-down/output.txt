@@ -1,0 +1,6 @@
+$ first_down.py GOC --plan
+247 dives of 8 whales begun while a companion within 5 km was at the bottom; it had gone down 17 min before; spread of B's depth beyond its own past 37%;  {'4400829': 9, '4400837': 59, '4405841': 47, '4405843': 13, '4405883': 46, '4405910': 30, '4405922': 3, '4405963': 40}
+  B goes 0% of the way: found in 2% of 240 seas
+  B goes 10% of the way: found in 38% of 240 seas
+  B goes 20% of the way: found in 96% of 240 seas
+  B goes 30% of the way: found in 100% of 240 seas
