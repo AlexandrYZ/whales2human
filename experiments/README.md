@@ -40139,3 +40139,17 @@ python -I experiments/med_stop_check.py ../clall.txt
 
 Two of six B runs ended against 1.67 expected at the same age. Excess .056 missed the .20 target. The second program starts from each B run on its local clock, searches sorted warnings and recovers six opportunities, two ends and 1.667 expected.
 
+## First down
+
+[Result](../theories/current/first-down.md) · [Plan](first-down/plan.md) · [Expected output](first-down/output.txt).
+Needs `accessory.csv.zip` and `gps.csv` from the [Movebank archive](https://doi.org/10.5441/001/1.rj857167) in `$D/GOC`, both checked by hash. Python 3.12.16, numpy 2.2.6, scipy 1.18.1, pandas.
+
+```sh
+P="$D/env/bin/python"; E=experiments/first-down
+"$P" $E/first_down.py "$D/GOC" --plan
+"$P" $E/first_down.py "$D/GOC" --extra
+"$P" $E/recount.py "$D/GOC"
+"$P" $E/break.py "$D/GOC"
+```
+
+Under a minute each. The first writes `depth.npz` beside the archive, which `recount.py` reads. Expect +14%, partial r +.174, p .0115.
