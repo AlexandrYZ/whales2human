@@ -156,3 +156,27 @@ $ recount_same.py S06
 
 $ recount_same.py S06 --all
 8 pairs, 658 moments, weights [0.45 0.35]: agreement +0.092; whales of other dates +0.006 (to +0.062), p 0.0072
+
+$ review.py   (after an internal review)
+  1 min, all six pairs: +0.001, by chance +0.027, p 0.8012, 488 moments
+  2 min, all six pairs: +0.096, by chance +0.015, p 0.0020, 483 moments
+  2 min, without sw15_061: +0.092, by chance +0.021, p 0.0108, 403 moments
+  2 min, without sw15_078: +0.107, by chance +0.017, p 0.0072, 316 moments
+  2 min, without sw15_090: +0.074, by chance +0.008, p 0.0270, 365 moments
+  2 min, without sw15_091: +0.115, by chance +0.014, p 0.0012, 365 moments
+  3 min, all six pairs: +0.077, by chance +0.016, p 0.0170, 477 moments
+  10 min, all six pairs: +0.193, by chance +0.010, p 0.0002, 444 moments
+  10 min, without sw15_061: +0.132, by chance +0.015, p 0.0030, 371 moments
+  10 min, without sw15_078: +0.227, by chance +0.028, p 0.0002, 297 moments
+  10 min, without sw15_090: +0.194, by chance -0.004, p 0.0002, 331 moments
+  10 min, without sw15_091: +0.234, by chance +0.008, p 0.0002, 333 moments
+  10 min, only sw15_061: +0.475, by chance -0.009, p 0.0002, 73 moments
+  10 min, only sw15_078: +0.156, by chance -0.010, p 0.0058, 147 moments
+  10 min, only sw15_090: +0.191, by chance +0.077, p 0.0620, 113 moments
+  10 min, only sw15_091: +0.039, by chance +0.021, p 0.4736, 111 moments
+  10 min, 090 and 091 together: +0.107, by chance +0.047, p 0.1208, 224 moments
+  10 min windows, minutes between the whales: 0: +0.19, 5: +0.14, 10: +0.07, 15: +0.03, 20: -0.00, 30: +0.02
+  20 min, all six pairs: +0.288, by chance -0.004, p 0.0002, 396 moments
+  20 min windows, minutes between the whales: 0: +0.29, 5: +0.26, 10: +0.21, 15: +0.16, 20: +0.10, 30: +0.06
+  30 min, all six pairs: +0.357, by chance -0.091, p 0.0002, 348 moments
+  30 min windows, minutes between the whales: 0: +0.36, 5: +0.34, 10: +0.31, 15: +0.27, 20: +0.21, 30: +0.11
