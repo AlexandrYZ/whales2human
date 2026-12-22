@@ -2679,3 +2679,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 by @loglapa in [#1611](https://github.com/DenisSergeevitch/whales2human/pull/1611).* No discovery changed. [T-1611](theories/failed/received-dive.md) lost to elapsed travel time on one previously inspected dive. No progress check passed.
 
+*Reviewed 2026-12-22 in [#PR](PRURL). No discovery changed. [Rise faster](theories/failed/rise-faster.md): with a companion ahead on the way up a whale's ascent was 4.1% shorter, not shown (423 ascents, p .11). Ten percent would have been found in 78% of tries. Dominica p .48. No progress check moves.*
