@@ -27380,6 +27380,29 @@ then control. Day lines give count, earlier and later wins, gains
 and losses. Expect later means .508965, .483965, .493813, .397854
 for original, +2 s, −2 s and coda offsets.
 
+## T-801 Clock correction
+
+[Correction plan](activity-clock-plan.md) · [Results](../theories/failed/gap-activity.md#corrected-activity-comparison)
+
+Use all four [T-801 inputs](#t-801-gap-and-activity), including the
+two CSVs for fixed-cue retiming, with the same hash checks and
+environment. No manual steps. The earlier commands reproduce the
+original analysis before applying the 078c cutoff.
+
+```sh
+python -I experiments/activity_clock.py "$D/clall.txt" "$D" --rows
+```
+
+View lines list tag, count, first and last marked seconds and sensor
+sample count after release stops. Pool counts give long then regular
+blocks by recipient. Expect 38 matches with earlier and later means
+.659091 and .452020. The rebuilt −2 and +2 s results have 38 and 41
+matches, with later means .555357 and .563889. Moving only B gives
+.492424, .479798 and .340909 for −2 s, +2 s and coda alignment.
+Case, grid and fixed columns follow T-801. Grid comparisons use the
+preceding original sample for the correction and the restricted
+sample as baseline for each clock shift.
+
 ## T-826 · Clock origin
 
 Use Python 3.10+ and the pinned [S01](../SOURCES.md#s01-dominica-dialogues) CSV from the first example. No manual choices.
@@ -37245,25 +37268,22 @@ five probabilities (constant, Own, Context, Risk, mean replacement).
 Loss vectors follow those five with the mean rotation loss and
 Context and Risk on phone 4. Smaller is better.
 
-## T-801 Clock correction
+## Buzz start versus carryover
 
-[Correction plan](activity-clock-plan.md) · [Results](../theories/failed/gap-activity.md#corrected-activity-comparison)
-
-Use all four [T-801 inputs](#t-801-gap-and-activity), including the
-two CSVs for fixed-cue retiming, with the same hash checks and
-environment. No manual steps. The earlier commands reproduce the
-original analysis before applying the 078c cutoff.
+[T01 · Buzz start versus carryover](../theories/current/buzz-start-or-carry.md) ·
+[Plan](buzz-start-or-carry/plan.md). Place the pinned [S148M R table](../SOURCES.md#s148m-norwegian-minute-records)
+under an external input directory. The analysis used rdata 1.0.0,
+pandas 2.2.3 and NumPy 1.26.4.
 
 ```sh
-python -I experiments/activity_clock.py "$D/clall.txt" "$D" --rows
+python -IB experiments/buzz-start-or-carry/score.py "$D/Manuscript_mtab_etab.Rd" "$D/buzz-start-or-carry"
+python -IB experiments/buzz-start-or-carry/check.py "$D/Manuscript_mtab_etab.Rd" "$D/buzz-start-or-carry/cases.json"
 ```
 
-View lines list tag, count, first and last marked seconds and sensor
-sample count after release stops. Pool counts give long then regular
-blocks by recipient. Expect 38 matches with earlier and later means
-.659091 and .452020. The rebuilt −2 and +2 s results have 38 and 41
-matches, with later means .555357 and .563889. Moving only B gives
-.492424, .479798 and .340909 for −2 s, +2 s and coda alignment.
-Case, grid and fixed columns follow T-801. Grid comparisons use the
-preceding original sample for the correction and the restricted
-sample as baseline for each clock shift.
+Both implementations check the file digest. The scorer writes private
+archive row identifiers and outcomes to the output directory. Expect
+one match per deployment at each of five shifts, and an independent
+rebuild of all pair assignments and endpoint counts. On unshifted
+clocks the pooled B starts are 2/3 versus 2/3 after the cue and 1/3
+versus 1/3 before it. The forecast abstains under its support rule.
+
