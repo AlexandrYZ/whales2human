@@ -1,0 +1,7 @@
+$ again.py GOC/gps.csv --plan
+Gulf of California: weights [ 0.9397 -0.2536] frozen (0.9397, -0.2536)
+  within 5 km, frozen weights: +0.699, chance to +0.295, p 0.0001; 187 pair-hours, 14 pairs, 45 blocks
+  15 pair-hours: found in 83% of 400 draws, false alarm in 5%
+  30 pair-hours: found in 100% of 400 draws, false alarm in 7%
+  60 pair-hours: found in 100% of 400 draws, false alarm in 4%
+  120 pair-hours: found in 100% of 400 draws, false alarm in 4%
