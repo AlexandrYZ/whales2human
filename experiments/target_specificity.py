@@ -148,6 +148,7 @@ def views(groups,triples):
     tags = defaultdict(set)
     for g in groups:
         tags[g[0].date].add(g[0].tag)
+    opposite = []
     stages = Counter()
     seen = set()
     for x,z,y in triples:
@@ -175,9 +176,23 @@ def views(groups,triples):
                 passed.add('agrees')
             if complementary:
                 passed.add('opposite')
+                calls = tuple(tuple(sorted((a.row,b.row))) for a,b in zip((x,z,y),(l,p,r)))
+                opposite.append((z.date,z.row,calls))
             seen.add(tuple(sorted((z.row,p.row))))
             print('other view',z.date,z.row,p.row,x.role==y.role,l.role==r.role,complementary)
         stages.update(passed)
+    if opposite:
+        assert {d for d,_,_ in opposite}=={'091'}
+        windows = [w for _,_,w in opposite]
+        calls = set().union(*windows)
+        centers = {w[1] for w in windows}
+        disjoint = max(k for k in range(len(windows)+1)
+                          for chosen in combinations(windows,k)
+                          if len(set().union(*chosen))==3*k)
+        print('opposite matched triples',sorted(windows))
+        print('unique middle links, all links, max disjoint',len(centers),len(calls),disjoint)
+        assert len(windows)==len(centers)==9 and len(calls)==13 and disjoint==4
+        assert sum(mid==w[1][0] for _,mid,w in opposite)==5
     print('views',len(triples),sorted(stages.items()),'distinct timed middle links',len(seen))
 
 
