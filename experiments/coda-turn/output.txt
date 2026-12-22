@@ -1,0 +1,7 @@
+$ coda_turn.py S06 retag.csv --plan
+444 moments; pair, moments, of them with a coda in the ten minutes before: 15_061bc 73 36, 15_078ab 55 12, 15_078ac 46 9, 15_078bc 46 9, 15_090ab 113 24, 15_091ab 111 14
+  spread of the common part 0.39, mean +0.090
+  common part larger by 0 after codas: p <= .05 in 8%, p <= 0.02 in 3% of 600 seas
+  common part larger by 0.1 after codas: p <= .05 in 59%, p <= 0.02 in 41% of 150 seas
+  common part larger by 0.15 after codas: p <= .05 in 81%, p <= 0.02 in 65% of 150 seas
+  common part larger by 0.2 after codas: p <= .05 in 99%, p <= 0.02 in 91% of 150 seas
