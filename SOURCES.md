@@ -1485,6 +1485,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @Danikanik · [#1452](https://github.com/DenisSergeevitch/whales2human/pull/1452) | [Last minute, new pair](theories/failed/last-minute-new-pair.md) | Reuse [S06](#s06-depth-and-posture) v2 p and fs of `sw16_133aprh10.mat` and `sw16_133bprh13.mat`, hashes in [inputs.sha256](experiments/last-minute-new-pair/inputs.sha256), and [S19A](#s19a-retagged-deployment) Tag, TsTo, nClicks and ICI1 to ICI40 for the clock and the codas. Clock choice for 133a after [Recipient pace](theories/failed/recipient-pace.md#may-12-clock-check). Counts only. |
 | 2026-12-22 | @artkruglov with OpenAI Codex · [#1551](https://github.com/DenisSergeevitch/whales2human/pull/1551) | [T02 · Predicting the second ending](theories/failed/partner-ending.md) | [Forecast remaining duration](experiments/README.md#predicting-the-second-ending) from all 3,933 rows of [Assayag et al. and DSWP S19A](#s19a-retagged-deployment). Check [Sharma et al., CETI and DSWP S01](#s01-dominica-dialogues) (dialogues and sw061b lookup), [Gero and DSWP S81A](#s81a-april-annotations) (AllCodas) and [Gubnitsky et al. S04](#s04-may-recordings) (30 sheet and FLAC pairs, peak times on 27 retained files). Check prior movement using 23 files of [Jacobs et al. S06](#s06-depth-and-posture) and coverage of [CETI, DSWP and Haifa S62R](#s62r-remote-codas) (33 WAV/XLS pairs) and [Paradise et al. S07](#s07-wham-clips) (clip lengths). No source files included. |
 | 2026-12-22 | @Danikanik · [#1565](https://github.com/DenisSergeevitch/whales2human/pull/1565) | [Joint departures, second place](theories/failed/together-again.md) | [S-GOC](#s-goc-gulf-of-california-depth-tags), Irvine et al. 2019, CC0. Also used in #1540. Depth of eight whales tagged 27 March and 2 April 2007, both dates already used. Hash in [inputs.sha256](experiments/together-again/inputs.sha256). No traces included. |
+| 2026-12-22 | @Danikanik · [#PR](PRURL) | [Shared turn, second sea](theories/current/shared-turn-again.md) | First use of [S-GOM](#s-gom-gulf-of-mexico-gps-tracks), GPS of 17 whales (CC0). Weights frozen from [S-GOC](#s-goc-gulf-of-california-depth-tags). No tracks included. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -7434,6 +7435,12 @@ pitch, p and fs using [#429](https://github.com/DenisSergeevitch/whales2human/pu
 offsets. Add 1870.17, 3833.84, 2466.84 and 1449.72 seconds to second
 tags of 119ab, 061bc, 078ac and 090ab respectively.
 [File pins](experiments/gap-sweep/files.sha256).
+
+## S-GOM Gulf of Mexico GPS tracks
+
+**Ladd M. Irvine, Martha H. Winsor, Bruce R. Mate, Tomas M. Follett and Daniel M. Palacios** (2020). [Data from: Sperm whales Gulf of Mexico 2011-2013 - FastLoc GPS data](https://doi.org/10.5441/001/1.44cb3946), Movebank Data Repository, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Described in [An at-sea assessment of Argos location accuracy for three species of large whales](https://doi.org/10.1186/s40317-020-00207-x), *Animal Biotelemetry* 8:20 (2020).
+
+Fastloc GPS of 17 whales in July and August of 2011 and 2013. One table of 1,436,876 bytes, MD5 `56b58e12f0a89c04173c15ad84390cd0`, SHA-256 `8ab1ac1ee55e2137ecb1766ec1c200638d42805616682495cc3273feabea9366`. No depth and no sound. One pair stayed within 5 km for weeks. No tracks are copied into this repository.
 
 ## S-GOC Gulf of California depth tags
 
