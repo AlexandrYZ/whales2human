@@ -82,3 +82,19 @@ hours with fixes near each end: 67
 
 $ recount.py GOM/gps.csv   (second program)
 2003GoM-Pma-00843 - 2013GoM-Pma-00840: 279 hours, +0.713; the second moved by 12 hours or more: -0.007, largest of 575: +0.147
+
+$ review.py   (after an internal review)
+whales of the pair: ['2003GoM-Pma-00843', '2013GoM-Pma-00840']
+weights frozen: 0.940, -0.254
+  0 h later: 00840 later +0.71, 00843 later +0.71, a whale with itself +1.00 (280, 280 hours)
+  1 h later: 00840 later +0.43, 00843 later +0.29, a whale with itself +0.26 (279, 281 hours)
+  2 h later: 00840 later +0.18, 00843 later +0.18, a whale with itself +0.13 (277, 281 hours)
+  3 h later: 00840 later +0.20, 00843 later +0.14, a whale with itself +0.17 (277, 281 hours)
+weights fitted here: 0.981, -0.163
+  0 h later: 00840 later +0.66, 00843 later +0.66, a whale with itself +1.00 (280, 280 hours)
+  1 h later: 00840 later +0.32, 00843 later +0.16, a whale with itself +0.13 (279, 281 hours)
+  2 h later: 00840 later +0.01, 00843 later +0.00, a whale with itself -0.05 (277, 281 hours)
+  3 h later: 00840 later +0.03, 00843 later -0.05, a whale with itself -0.02 (277, 281 hours)
+280 scored hours within 5 km on 18 dates from 2013-07-15 to 2013-08-08; longest break 8 days, after 2013-07-28
+  month 7: +0.72, p 0.0001, 233 hours
+  month 8: +0.68, p 0.0001, 47 hours
