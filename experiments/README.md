@@ -37244,3 +37244,26 @@ clear of masking and returned flags, 12 features in plan order and
 five probabilities (constant, Own, Context, Risk, mean replacement).
 Loss vectors follow those five with the mean rotation loss and
 Context and Risk on phone 4. Smaller is better.
+
+## T-801 Clock correction
+
+[Correction plan](activity-clock-plan.md) · [Results](../theories/failed/gap-activity.md#corrected-activity-comparison)
+
+Use all four [T-801 inputs](#t-801-gap-and-activity), including the
+two CSVs for fixed-cue retiming, with the same hash checks and
+environment. No manual steps. The earlier commands reproduce the
+original analysis before applying the 078c cutoff.
+
+```sh
+python -I experiments/activity_clock.py "$D/clall.txt" "$D" --rows
+```
+
+View lines list tag, count, first and last marked seconds and sensor
+sample count after release stops. Pool counts give long then regular
+blocks by recipient. Expect 38 matches with earlier and later means
+.659091 and .452020. The rebuilt −2 and +2 s results have 38 and 41
+matches, with later means .555357 and .563889. Moving only B gives
+.492424, .479798 and .340909 for −2 s, +2 s and coda alignment.
+Case, grid and fixed columns follow T-801. Grid comparisons use the
+preceding original sample for the correction and the restricted
+sample as baseline for each clock shift.

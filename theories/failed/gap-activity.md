@@ -4,7 +4,80 @@
 · @TeaOwl with Codex · exploratory · [Plan](../../experiments/gap-activity-plan.md)
 · [Replay](../../experiments/README.md#t-801-gap-and-activity)
 
-**Retire this forecast.** In 24 of 49 comparisons the second tag's
+## Corrected activity comparison
+
+**The forecast remains retired.** In 17 of 38 comparisons, B's
+accelerometer activity grew more after a long interval on A than
+after regular clicking. This happened 25 times in the preceding
+window. With dates weighted equally the scores are 45.2% after
+and 65.9% earlier. The original scores below used an unsupported
+clock after a break on March 19.
+
+[#1562](https://github.com/DenisSergeevitch/whales2human/pull/1562) · @TeaOwl with Codex · 2026-12-22 ·
+[Post hoc plan](../../experiments/activity-clock-plan.md) ·
+[Corrected replay](../../experiments/README.md#t-801-clock-correction)
+
+The [#429 clock correction](https://github.com/DenisSergeevitch/whales2human/pull/429#issuecomment-7924180692) places a 9–17 s skip at
+16,346 s on 078c. This uncertainty spans about one response window.
+Keep only whole 40 s blocks ending by that point (18,812.84 s on
+078a). Apply the limit to both long and regular blocks before
+choosing controls. No estimate of the missing duration is needed.
+This is a correction using the same four previously examined dates,
+with no training or new replication. See also the [pace correction](https://github.com/DenisSergeevitch/whales2human/pull/1559)
+on overlapping click records.
+
+The original pool loses 11 long and 194 regular directed blocks.
+All 38 remaining long blocks found the same controls as before
+among 1,030 available regular blocks. Seven of the 11 excluded
+comparisons favored the prediction. All four dates still clear
+the five-match minimum. Neither the 55% threshold nor the comparison
+against earlier growth holds. Dropping one date gives 38.0–52.9%
+afterward. Flipping whole dates gives at least the observed score
+in 11 of 16 assignments. This describes sensitivity to four dates.
+
+| Date | B tags | Matches by B | Earlier wins | Later wins |
+| --- | --- | ---: | ---: | ---: |
+| 2014-04-29 | 119a/b | 6 / 5 | 4 / 3 | 3 / 1 |
+| 2015-03-19 | 078a/c | 6 / 3 | 3 / 3 | 1 / 1 |
+| 2015-03-31 | 090a/b | 3 / 6 | 2 / 6 | 1 / 4 |
+| 2015-04-01 | 091a/b | 3 / 6 | 0 / 4 | 2 / 4 |
+
+Both counterexamples at 14,600 and 15,040 s below survive.
+The median control distance in time was 140 s. Even after matching,
+median differences in depth were 27.7 m on A and 35.4 m on B.
+Shared dive phase remains a competing explanation. Without April 1
+the later score falls to 38.0%. Earlier controls alone retain 36
+matches (53.8% after vs 57.5% earlier). Including previous growth
+in the matching cost gives 53.0% after vs 68.2% earlier on 38.
+
+### Clock checks on the corrected sample
+
+| Change to second clock | Rebuilt matches | Earlier | Later | Later on 38 fixed pairs |
+| --- | ---: | ---: | ---: | ---: |
+| −2 s | 38 | 41.8% | 55.5% | 49.2% |
+| +2 s | 41 | 43.6% | 56.4% | 48.0% |
+
+Both rebuilt samples pass the numerical criteria. The smallest
+later score under date omission is 51.8% for either shift. However,
+only 13 and 17 pairs respectively retain both original grid starts.
+For −2 s, nine of 11 added cases favor the forecast. For +2 s,
+rematching changes the win count from four to seven on 13 cases.
+These shifts lack independent calibration. Moving only the B readout
+with the original A times and matches fixed fails in both directions.
+Using the coda medians instead gives 34.1% after vs 71.5% earlier.
+Neither data product establishes animal identity, attachment through
+the window, reception or the ordering of sound and response.
+
+Codex independently grouped the raw clicks by integer block, checked
+sorted lag spans and computed scalar vector norms. All 38 primary,
+38 negative-shift and 41 positive-shift matches agreed. A separate
+decimal coda alignment and log power ratios reproduced the 114 fixed
+readouts within 1e−9. Test new pairs with calibrated timing and
+continuous audio before interpreting changes in tag activity.
+
+## Original results before the March clock correction
+
+In 24 of 49 comparisons the second tag's
 activity grew more after a long interval on the first than after
 regular clicking. In the preceding window this happened 30 times.
 Giving each date equal weight gives 50.9% after and 63.0% earlier.
