@@ -2621,3 +2621,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1582](https://github.com/DenisSergeevitch/whales2human/pull/1582) · No discovery changed. [T-1582 · Spaced feeding attempts](theories/failed/buzz-spacing-motion.md) missed the predicted increase on the only nearby pair. No listener check passed.
 
+*Reviewed 2026-12-22 in [#PR](PRURL). No discovery changed. [Must they meet to turn?](theories/failed/meet-to-turn.md) asks whether companions must be up together to change course together. Not shown: agreement +0.75 with little joint time and +0.66 with much (p .33). No progress check moves.*
