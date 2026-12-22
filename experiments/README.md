@@ -39707,6 +39707,7 @@ P="$D/env/bin/python"; E=experiments/coda-turn
 "$P" $E/coda_turn.py "$D/S06" "$D/retag.csv" --plan
 "$P" $E/coda_turn.py "$D/S06" "$D/retag.csv" --extra
 "$P" $E/recount.py "$D/S06" "$D/retag.csv"
+"$P" $E/review.py "$D"
 ```
 
 Under a minute each. Expect -0.065, p .8908, `not shown`.

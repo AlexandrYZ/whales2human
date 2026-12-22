@@ -6,7 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
-| [T-NEW · Codas and common turns](coda-turn.md) | Companions change course together as much without codas as after them (agreement +0.25 and +0.24, p = .89). Three times as much would have been found. | Try the clicks of the hunt as the cue, on new dates. |
+| [T-NEW · Codas and common turns](coda-turn.md) | Companions were not shown to change course together more after codas than without (agreement +0.24 and +0.25, p = .89). Turns of 60 degrees would be found in 58% of tries, 30 in 3%. | Try the clicks of the hunt as the cue, on new dates. |
 | [T-1479 · Encounters open and close with calls of their own](greeting.md) | The first calls are ordinary (Pacific p .24). The last three are of rarer types (p .011, limit .0125, same sign in the Mediterranean), but not without untyped calls (p .045), so that part is open. More repeats at the end (p .0004) did not repeat in the Mediterranean. | Type the untyped calls blind. Look for fewer callers at the end of encounters. |
 | [T-1481 · Calls change on days of magnetic storms](magnetic.md) | Pacific length +0.1% (p .98) and clicks +1.0% (p .86) from quiet to storm on 206 dates. | High latitudes, where storms disturb the field more, are untested. |
 | [T-1404 · The ending of a call follows events](ending-change.md) | No reset or pull by another call (p .32 and .77). A link with the caller's own descent (p .0025) was not established once its earlier movement was removed (r +.09, −.08 to +.27). | Never score after minus before as a forecast. Control the state before the call. |

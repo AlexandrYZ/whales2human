@@ -30,3 +30,16 @@ $ recount.py S06 retag.csv
   078: after codas +0.48 (15), without +0.47 (65)
   090: after codas +0.57 (13), without +0.70 (45)
   091: after codas +0.36 (7), without +0.50 (50)
+
+$ review.py   (after an internal review)
+sw15_078b: 2 of 18929 seconds without direction
+444 (np.float64(-0.06525065814259105), np.float64(0.002891341154800775), np.float64(0.10261983868004647), np.float64(0.877))
+  add to real 0 p 0.901
+  add to real 0.05 p 0.585
+  add to real 0.1 p 0.254
+  add to real 0.15 p 0.064
+  add to real 0.2 p 0.010
+  common lasting turn of 0 deg after each coda bout: found 0.03, mean effect 0.006
+  common lasting turn of 30 deg after each coda bout: found 0.03, mean effect 0.037
+  common lasting turn of 60 deg after each coda bout: found 0.58, mean effect 0.147
+  common lasting turn of 90 deg after each coda bout: found 0.85, mean effect 0.249
