@@ -2679,3 +2679,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 by @loglapa in [#1611](https://github.com/DenisSergeevitch/whales2human/pull/1611).* No discovery changed. [T-1611](theories/failed/received-dive.md) lost to elapsed travel time on one previously inspected dive. No progress check passed.
 
+*Reviewed 2026-12-22 in [#PR](PRURL). No discovery changed. [Depth within minutes](theories/failed/depth-minutes.md): two companions at depth did not climb and drop together (-0.05, p .87) nor one after the other (-0.02, p .80). A correlation of 0.1 would be found in about 90% of tries. A second program with a looser chance gave +0.09, p .014. No progress check moves.*

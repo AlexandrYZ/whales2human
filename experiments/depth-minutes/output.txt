@@ -8,3 +8,45 @@ $ depth_minutes.py GOC --plan
   one goes two minutes before, correlation 0.05: found in 40% of 120 seas
   one goes two minutes before, correlation 0.1: found in 88% of 120 seas
   one goes two minutes before, correlation 0.2: found in 100% of 120 seas
+
+$ depth_minutes.py GOC --extra
+139 meetings of dives of 8 whales within 5 km, 877 minutes; the news of two minutes is 23 m
+  same two minutes: correlation -0.046, with the companion's other dives +0.005 (to +0.079), p 0.8738, 103 meetings, 877 minutes
+  one goes two minutes before: correlation -0.016, with the companion's other dives +0.008 (to +0.055), p 0.7975, 196 meetings, 1737 minutes
+  -> together: not shown ; one after the other: not shown
+  one goes 1 minutes before: correlation -0.030, with the companion's other dives -0.003 (to +0.041), p 0.8560, 203 meetings, 1752 minutes
+  one goes 3 minutes before: correlation -0.025, with the companion's other dives +0.013 (to +0.061), p 0.9050, 191 meetings, 1709 minutes
+  one goes 4 minutes before: correlation -0.029, with the companion's other dives -0.001 (to +0.039), p 0.8410, 187 meetings, 1679 minutes
+  one goes 5 minutes before: correlation +0.031, with the companion's other dives -0.001 (to +0.042), p 0.1100, 179 meetings, 1616 minutes
+  0 to 1 km apart, same two minutes: correlation -0.114, with the companion's other dives +0.010 (to +0.119), p 0.9610, 42 meetings, 432 minutes
+  0 to 1 km apart, one goes before: correlation -0.025, with the companion's other dives +0.001 (to +0.072), p 0.7260, 85 meetings, 881 minutes
+  1 to 5 km apart, same two minutes: correlation +0.008, with the companion's other dives +0.003 (to +0.105), p 0.4420, 61 meetings, 445 minutes
+  1 to 5 km apart, one goes before: correlation -0.009, with the companion's other dives +0.013 (to +0.075), p 0.7200, 111 meetings, 856 minutes
+  5 to 20 km apart, same two minutes: correlation +0.033, with the companion's other dives -0.001 (to +0.078), p 0.2550, 71 meetings, 636 minutes
+  5 to 20 km apart, one goes before: correlation -0.053, with the companion's other dives -0.009 (to +0.037), p 0.9340, 140 meetings, 1261 minutes
+  20 to 300 km apart, same two minutes: correlation -0.001, with the companion's other dives +0.011 (to +0.072), p 0.6200, 70 meetings, 608 minutes
+  20 to 300 km apart, one goes before: correlation +0.010, with the companion's other dives +0.012 (to +0.064), p 0.5210, 148 meetings, 1240 minutes
+  without 4400829, same two minutes: correlation -0.048, with the companion's other dives +0.012 (to +0.091), p 0.8930, 91 meetings, 698 minutes
+  without 4400837, same two minutes: correlation -0.034, with the companion's other dives -0.003 (to +0.080), p 0.7280, 69 meetings, 625 minutes
+  without 4405841, same two minutes: correlation +0.030, with the companion's other dives +0.024 (to +0.127), p 0.4370, 75 meetings, 644 minutes
+  without 4405843, same two minutes: correlation -0.044, with the companion's other dives -0.004 (to +0.071), p 0.8330, 92 meetings, 784 minutes
+  without 4405883, same two minutes: correlation -0.085, with the companion's other dives +0.013 (to +0.105), p 0.9630, 67 meetings, 621 minutes
+  without 4405910, same two minutes: correlation -0.083, with the companion's other dives -0.004 (to +0.096), p 0.9170, 62 meetings, 518 minutes
+  without 4405922, same two minutes: correlation -0.046, with the companion's other dives +0.005 (to +0.080), p 0.8480, 100 meetings, 833 minutes
+  without 4405963, same two minutes: correlation -0.037, with the companion's other dives -0.006 (to +0.111), p 0.6930, 62 meetings, 539 minutes
+  changes over 1 minutes, same time: correlation +0.038, with the companion's other dives +0.026 (to +0.086), p 0.3370, 140 meetings, 1222 minutes
+  changes over 5 minutes, same time: correlation -0.056, with the companion's other dives -0.027 (to +0.171), p 0.5730, 31 meetings, 274 minutes
+
+$ recount.py GOC
+same two minutes: rank correlation +0.092 over 817 pairs of windows; moved +0.005 (to +0.071), p 0.014
+one goes two minutes before: rank correlation +0.019 over 1603 pairs of windows; moved -0.008 (to +0.035), p 0.145
+
+$ recount.py GOC --shape
+same two minutes: rank correlation +0.082 over 811 pairs of windows; moved +0.014 (to +0.077), p 0.037
+one goes two minutes before: rank correlation +0.033 over 1591 pairs of windows; moved +0.003 (to +0.043), p 0.111
+
+$ near.py GOC   (after the score)
+news, 0 to 5 km: -0.046, other dives +0.003 (to +0.078), p 0.8675, 877 minutes
+news, 0 to 300 km: -0.017, other dives +0.003 (to +0.048), p 0.7630, 2121 minutes
+second difference, 0 to 5 km: +0.023, other dives -0.013 (to +0.076), p 0.2615, 877 minutes
+second difference, 0 to 300 km: +0.033, other dives -0.001 (to +0.057), p 0.1720, 2121 minutes
