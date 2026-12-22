@@ -48,25 +48,25 @@
 
 ## Counting all of them
 
-Nineteen planned scores, five under their own limit, where luck alone gives less than one. Corrected for their number (Holm), three stay at or below .05: the shared changes in both seas, and the small link in the one pair of the Gulf of Mexico (.034). The looser link off Dominica does not (.08). [holm.py](../../experiments/two-companions/holm.py)
+Nineteen planned scores, five under the *p* of their own plan, where luck alone gives less than one. One of the five gets no verdict by its plan, because it is a single pair. Corrected for their number (Holm), three stay at or below .05: the shared changes in the Gulf of California and in that pair, and the small link in the same pair (.034). The looser link off Dominica does not (.08). [holm.py](../../experiments/two-companions/holm.py)
 
-The scores are not independent. Fifteen of them use one of two groups of whales: the Gulf of California (nine) or the six known dates off Dominica and one pair of the Gulf of Mexico (six).
+The scores are not independent. Ten use the same whales of the Gulf of California, three the one pair of the Gulf of Mexico, and three share dates off Dominica (six, five and four of them).
 
 ## Together with what was accepted before
 
 | What | Holds | Does not hold |
 | --- | --- | --- |
-| **Course** | One course at depth ([shared course](../../discoveries/shared-course.md)), and common changes within the hour (this page) | Common changes within two minutes (shared course), a steady leader (this page) |
-| **Depth** | 19 m nearer in the same dive ([T-1566](same-depth-again.md)) | A shared depth at 3 to 20 km ([#1603](https://github.com/DenisSergeevitch/whales2human/pull/1603), open), following in the next dive (this page) |
+| **Course** | One course at depth ([shared course](../../discoveries/shared-course.md)), common changes within the hour, and loosely within ten minutes (this page) | A steady leader (this page). Within two minutes: none at one recorder (shared course), a weak one off Dominica after the score (+.10, p = .002) |
+| **Depth** | 19 m nearer in the same dive, one group ([T-1566](same-depth-again.md)) | The place as the whole reason ([our branch](https://github.com/Danikanik/whales2human/blob/2112aa7d2be08bc010877ab47251ced22854d2f1/theories/failed/same-place.md)), a shared depth at 3 to 20 km ([#1603](https://github.com/DenisSergeevitch/whales2human/pull/1603), open), following in the next dive (this page) |
 | **Time of diving** | Hunting in the same minutes ([T-1351](hunt-together.md)) | Adjusting dive by dive ([T-1357](../failed/stay-in-step.md)), ending together ([T-1434](../failed/end-together.md)), waiting for each other ([T-1526](../failed/who-waits.md)) |
 | **Leaving the surface** | Together within a minute off Dominica ([T-1546](after-tagging.md)) | The same in the Gulf of California ([T-1565](../failed/together-again.md)), where two minutes is a lead |
-| **Sound** | | Nine sounds against the next move ([T-1667](listener-map.md)), codas as a sign to leave ([T-1502](../failed/leaving-or-hearing.md)) |
+| **Sound** | | Nine sounds before a change of depth ([T-1667](listener-map.md); it could mostly not test departures and turns), codas as a sign to leave ([T-1502](../failed/leaving-or-hearing.md)) |
 
 ## What this means for the question of the project
 
 - **Look at the same moment, not at the next one.** What two companions do agrees within the hour and within the dive. A forecast from what the other did an hour or a dive ago comes too late.
 - **Moves alone cannot tell listening from a common shoal of prey.** All tests on this page that hold are open to that explanation, and more tests of this kind will not remove it.
-- **What went wrong and may help others.** A comparison of a dive with neighbouring dives gives false alarms when the depth of both whales drifts slowly ([First down](https://github.com/Danikanik/whales2human/blob/research/first-down/theories/current/first-down.md)). The way to a companion also tells where the whale itself has been, so strangers passed at .05 in 18% of tries until the whale's own last twelve hours were in the forecast.
+- **What went wrong and may help others.** A comparison of a dive with neighbouring dives gives false alarms when the depth of both whales drifts slowly ([First down](https://github.com/Danikanik/whales2human/blob/727719c5383e94290f59aa8bdd9fe2acc4c18be8/theories/current/first-down.md)). The way to a companion also tells where the whale itself has been, so strangers passed at .05 in 18% of tries. With the whale's own last twelve hours in the forecast it was still 12 to 14%, which is why that test has a limit of .01. A made-up effect must be planted in the odds, and a whale can leave only once per rest: in one test we got this wrong, and a power of 100% became 50 to 74%.
 
 ## Where we stop
 
