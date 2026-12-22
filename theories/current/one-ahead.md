@@ -1,6 +1,7 @@
-# T-NEW · In one pair of companions, what one whale had just done foretold a little of the other's next hour
+# T-NEW · In one pair of companions, what one whale had just done went with a little of the other's next hour, perhaps by mending GPS errors
 
-**It helps, by very little.** A forecast that knew a whale's own last twelve hours got better when it was also told what the companion had done in the last hour. The error fell by **0.8%** (945 forecasts, p = .002). The companion's news counts with a weight of 0.19.
+**There is a link, too small for a steady gain.** What the companion had done in the last hour counts with a weight of **+0.19** (95% +0.07 to +0.31) in a forecast that knows the whale's own last twelve hours (945 forecasts, p = .002). The error fell by 0.8%, but not everywhere: by stretch of time +3.1, -2.9, +2.1, +1.0 and +2.4%.
+**Part or all of it may be a repair of GPS errors.** With the best fixes, six satellites or more, the weight is only +0.07. When as many fixes are kept at random, it falls that low in 2% of draws.
 **It is one pair in one sea.** In the Gulf of California the same idea [did not help](https://github.com/Danikanik/whales2human/blob/research/companion-course/theories/failed/companion-course.md) (-1.1%, p = .90, 22 whales).
 **It does not show that one whale answers the other.** Two whales on a common course are two measurements of that course. The second one helps even if neither attends to the other.
 
@@ -25,7 +26,9 @@ Two whales of the Gulf of Mexico stayed within 5 km of each other for weeks and 
 | At least 4 satellites | +1.3% | +0.2% | .001 | 1,219 |
 | At least 6 satellites | -0.3% | +0.5% | .62 | 471 |
 
-The test finds a weight of 0.2 in 93% of made-up seas. With six satellites half of the forecasts are gone, so that row says little.
+The test finds a weight of 0.2 in 93% of made-up seas.
+
+**After an internal review** ([review.py](../../experiments/one-ahead/review.py)). p = .002 says that the direction of the companion's news matters. It does not say that the gain would come again: with days drawn again the gain runs from -1.5% to +3.1% and is zero or less in 23% of draws. The gain grows as fixes get worse, +1.3% with four satellites, +0.8% with five, -0.3% with six. An error in a whale's own last fix looks like a movement that is taken back in the next hour. A companion on the same course helps to see that. We had put the row with six satellites down to fewer forecasts. The number of forecasts explains the lower gain (18% of random draws) but hardly the lower weight (2%).
 
 ## Is one of them ahead?
 
@@ -33,7 +36,7 @@ The test finds a weight of 0.2 in 93% of made-up seas. With six satellites half 
 
 ## What this means for the question of the project
 
-- It is a yes of the size of one percent. Nearly all of what companions share happens within the hour, not after it.
+- It is no usable forecast of a whale's next hour.
 - **Any test of a sound in movement has to know the companion's movement too.** A coda that comes while the companion turns would otherwise earn this gain.
 
 ## Limits
