@@ -39743,3 +39743,16 @@ P="$D/env/bin/python"; E=experiments/together-again
 
 Expect 19 against 14.3, p .13, `not repeated`. `after.py` and `review.py` were chosen after the score.
 
+## Catch up
+
+[Result](../theories/failed/catch-up.md) · [Plan](catch-up/plan.md) · [Expected output](catch-up/output.txt).
+Needs `accessory.csv.zip` and `gps.csv` from the [Movebank archive](https://doi.org/10.5441/001/1.rj857167) in `$D/GOC`, both checked by hash. Python 3.12.16, numpy 2.2.6, scipy 1.18.1, pandas.
+
+```sh
+P="$D/env/bin/python"; E=experiments/catch-up
+"$P" $E/catch_up.py "$D/GOC" --plan
+"$P" $E/catch_up.py "$D/GOC" --extra
+"$P" $E/recount.py "$D/GOC"
+```
+
+The first run writes `depth.npz` beside the archive, which `recount.py` reads. About a minute each. Expect +2.3% of the way, p .4828, `not shown`.
