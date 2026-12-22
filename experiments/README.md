@@ -40749,7 +40749,7 @@ P="$D/env/bin/python"; E=experiments/buzz-goes-down
 "$P" $E/checks.py "$D/clall.txt"
 "$P" $E/recount.py "$D/clall.txt"
 "$P" $E/norway.py "$D/clall.txt" "$D/Supplementary_data.Rdata"
-"$P" $E/blurred.py "$D/clall.txt"
+"$P" $E/power.py "$D/clall.txt"
 ```
 
-Under a minute each. Expect x1.08, p .32, `not repeated`.
+Under a minute each, `power.py` three. Expect x1.08, p .32, `not repeated`.
