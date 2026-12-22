@@ -2018,3 +2018,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 *Reviewed 2026-12-22, [#1269](https://github.com/DenisSergeevitch/whales2human/pull/1269). No discovery changed. [Peak placement](theories/failed/peak-placement.md) missed the minimum gain over B's history. No progress check changed.*
+
+*Reviewed 2026-12-22 in [#1333](https://github.com/DenisSergeevitch/whales2human/pull/1333). No discovery changed. [T02 · Which voice returns](theories/failed/target-specificity.md) found no stable speed advantage for the preceding outside label. Reused switches leave the addressed recipient unidentified.*
