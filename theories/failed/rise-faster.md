@@ -2,7 +2,7 @@
 
 **Not shown.** With a companion that had just started up or arrived at the surface, an ascent took 4.1% less time than the whale's own past foretold (423 ascents of 8 whales, p = .11).
 **Hurrying strongly is unlikely, a little is possible.** An ascent shorter by 10%, half a minute, would have been found in 78% of tries, by 5% in 32%.
-**Dominica gives no support either:** 62 ascents, p = .48 in a second program.
+**A second program is stronger here:** it would find 10% in 99% of tries and gives p = .26. **Dominica is too small to tell:** 62 ascents, p = .48, and 10% would be found in only 31% of tries.
 
 @Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/rise-faster/plan.md) · [output](../../experiments/rise-faster/output.txt) · [replay](../../experiments/README.md#rise-faster)
 
@@ -26,12 +26,14 @@ Four close whales of the Gulf of California came up within a minute of each othe
 | Companion 5 to 20 km away | -3.0% | -5.0% | .14 | 120 of 278 |
 
 - **Without any one whale** p lies between .025 and .20.
-- **Three of 18 side checks are below .05:** 20 minutes, without 4405883, and dives below 300 m (-7.6%, p = .018). They were not to decide. The nearest companions and the most recent cues, where an answer should be strongest, show the least. That speaks against hurrying after the other.
+- **Three of 18 side checks are below .05:** 20 minutes, without 4405883, and dives below 300 m (-7.6%, p = .018). They were not to decide. The nearest companions and the most recent cues do not stand out. But 10% would fit both (chance reaches -8.4% and -6.9%), so they decide nothing. The last 5 minutes give -4.7%, p = .10.
 - **A second program**, sharing no code, ranks each whale's ascents by speed. Gulf of California -0.014 on a scale of 0 to 1, p = .26. Dominica -0.023, p = .48.
+
+- **After an internal review** ([review.py](../../experiments/rise-faster/review.py)): shorter ascents planted in the table of dives are found as the plan says (5% in 31%, 10% in 78%). **Rare hurrying would be missed:** if only 12 of the ascents were 30% shorter, the test finds it in 8% of tries.
 
 ## What this means
 
-- How companions come up together stays open. They may leave the bottom at the same time because they started down together, or the first may slow down. This test asks neither.
+- How companions come up together stays open. The 12 or so extra joint arrivals of T-1669 could still come from a few hurried ascents. They may leave the bottom at the same time because they started down together, or the first may slow down. This test asks neither.
 - The way up is no easy place to find a listener. It is short, and its length varies by a third for reasons of the whale's own.
 
 ## Limits

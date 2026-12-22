@@ -31,3 +31,21 @@ $ rise.py GOC --extra
 $ recount.py GOC S06
 Gulf of California: 611 ascents; place of the ascent among the whale's own (0 fastest, 1 slowest) with a companion ahead, less without: -0.014, by chance +0.004 (from -0.040 to +0.044), p for faster 0.256
 Dominica: 62 ascents; place of the ascent among the whale's own (0 fastest, 1 slowest) with a companion ahead, less without: -0.023, by chance -0.018 (from -0.180 to +0.145), p for faster 0.475
+
+$ review.py   (after an internal review)
+rise planted 0%: mean estimate +0.2% sd 3.5% found 0.04 of 200
+rise planted 5%: mean estimate -4.8% sd 3.8% found 0.31 of 200
+rise planted 10%: mean estimate -9.4% sd 3.5% found 0.78 of 200
+rise planted 15%: mean estimate -14.9% sd 3.1% found 0.99 of 200
+companion on the way up now: -4.6% chance +0.6 (from -6.2) p 0.105 n 107
+12 ascents 30% shorter: found 0.08
+
+$ review_second.py   (after an internal review)
+Gulf of California second program planted 0 mean 0.002 found 0.06
+Gulf of California second program planted 0.1 mean -0.092 found 0.99
+Gulf of California second program planted 0.2 mean -0.191 found 1.00
+Gulf of California second program planted 0.3 mean -0.277 found 1.00
+Dominica second program planted 0 mean -0.013 found 0.03
+Dominica second program planted 0.1 mean -0.132 found 0.31
+Dominica second program planted 0.2 mean -0.243 found 0.73
+Dominica second program planted 0.3 mean -0.313 found 0.93

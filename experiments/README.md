@@ -40107,6 +40107,8 @@ P="$D/env/bin/python"; E=experiments/rise-faster
 "$P" $E/rise.py "$D/GOC" --plan
 "$P" $E/rise.py "$D/GOC" --extra
 "$P" $E/recount.py "$D/GOC" "$D/S06"
+"$P" $E/review.py "$D/GOC"
+"$P" $E/review_second.py "$D/GOC" "$D/S06"
 ```
 
 About a minute each on six cores. `rise.py` writes `depth.npz` beside the archive, which `recount.py` reads. Expect -4.1%, p .1086, `not shown`.
