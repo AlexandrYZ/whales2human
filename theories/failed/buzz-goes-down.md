@@ -1,7 +1,7 @@
 # T-NEW · A companion catching prey did not send a whale down sooner on three new dates
 
 **Not repeated.** A sperm whale closing in on prey makes a **buzz**, a burst of very fast clicks. On one Norwegian pair a whale at the surface left it sooner after its companion's buzzes, odds x1.74 for each of the last five minutes with a buzz ([T-1655](https://github.com/DenisSergeevitch/whales2human/pull/1655), a lead found after the score). On three other close groups the odds were **x1.08** (p = .32).
-**This miss counts.** An effect of x1.74 would have been found in all 120 made-up worlds, x1.4 in 87%. A small effect of x1.2 would be missed about half the time.
+**This miss counts.** An effect of x1.74 would have been found in all 120 made-up worlds, x1.4 in 87%. If our estimated times are wrong by up to 3 minutes, x1.74 would still be found in 86%. A small effect of x1.2 would be missed about half the time.
 
 @Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code. The lead and the idea of the test are by @kateryna-che · [plan, public before the score](../../experiments/buzz-goes-down/plan.md) · [output](../../experiments/buzz-goes-down/output.txt) · [replay](../../experiments/README.md#buzz-goes-down)
 
@@ -30,7 +30,7 @@ With three whales on one date a departure counts once for each companion, so 58 
 - **Other choices, all planned:** buzzes of the last 2 or 10 minutes, no phase of the companion, three to five buzz minutes against fewer, slower or faster way up and down: x0.80 to x1.25, p .31 to .87.
 - **Without any one date:** x1.03 to x1.18, p .30 to .43.
 - **Without a model,** by a second program sharing no code: 0.10 more buzzes in the five minutes before leaving than at other moments of the rest, p = .35.
-- **Is it our method?** After the score we ran it on the Norwegian pair. From the minute table of T-1655 it finds the same minutes and departures as that page (27 of 359, 10 of 98, 9 of 46) and x1.55, p = .009. So it can see the lead there. From click times, with the minutes of sonar left in, the same pair gives only x1.11 (p = .28).
+- **Is it our method?** After the score we ran it on the Norwegian pair. From the minute table of T-1655 it finds the same minutes and departures as that page (27 of 359, 10 of 98, 9 of 46) and x1.55, p = .011. So it can see the lead there. From click times, with the minutes of sonar left in, the same pair gives only x1.11 (p = .28).
 
 ## What remains
 
@@ -39,7 +39,7 @@ With three whales on one date a departure counts once for each companion, so 58 
 
 ## Limits
 
-- There is no pressure record on these dates. The moments of coming up and leaving are estimated from the depth of the last and first clicks, and may be off by a minute or two. That blurs a cue of five minutes a little.
+- There is no pressure record on these dates. The moments of coming up and leaving are estimated from the depth of the last and first clicks, and may be off by a minute or two. How much this costs is in [blurred.py](../../experiments/buzz-goes-down/blurred.py), made after the score: x1.4 is then found in 65 to 82% instead of 89%.
 - Nobody measured how far apart these whales were, or that a buzz reached the listener. The Norwegian pair was 0.2 to 2.4 km apart.
 - All dates were used in this project before. Both programs were written by the same agent.
 

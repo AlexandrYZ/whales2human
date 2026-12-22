@@ -36,3 +36,13 @@ $ recount.py clall.txt
 $ norway.py clall.txt Supplementary_data.Rdata   (after the score)
   click times, sonar included    x1.11 (90% x0.82 to x1.50), p 0.275, unheard x1.19; left after 0, 1-2, 3-5 buzz minutes: 22 of 236, 10 of 122, 6 of 48
   minute table, sonar left out   x1.55 (90% x1.21 to x1.99), p 0.011, unheard x1.20; left after 0, 1-2, 3-5 buzz minutes: 27 of 359, 10 of 98, 9 of 46
+
+$ blurred.py clall.txt   (after the score)
+  times wrong by up to 0 min, odds x1.4: found in 89%
+  times wrong by up to 0 min, odds x1.74: found in 100%
+  times wrong by up to 1 min, odds x1.4: found in 82%
+  times wrong by up to 1 min, odds x1.74: found in 97%
+  times wrong by up to 2 min, odds x1.4: found in 70%
+  times wrong by up to 2 min, odds x1.74: found in 93%
+  times wrong by up to 3 min, odds x1.4: found in 65%
+  times wrong by up to 3 min, odds x1.74: found in 86%
