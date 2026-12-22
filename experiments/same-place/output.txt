@@ -1,0 +1,20 @@
+$ same_place.py DIR --plan
+9 whales, 2099 dives, 1959 with a position; 2725 pairs of dives within 1.0 km and at least 24 h apart, 1260 pairs of visits, 1151 dives
+companions of T-1566: 201 cases, 180 with both positions, apart [0.6 0.9 1.6] km
+  place makes 10% of the variance, landscape of 0.5 km: companions -0.005, visits -0.007 (sd 0.004), found in 50%
+  place makes 20% of the variance, landscape of 0.5 km: companions -0.012, visits -0.014 (sd 0.005), found in 90%
+  place makes 30% of the variance, landscape of 0.5 km: companions -0.015, visits -0.021 (sd 0.006), found in 95%
+  place makes 50% of the variance, landscape of 0.5 km: companions -0.026, visits -0.036 (sd 0.008), found in 100%
+  place makes 10% of the variance, landscape of 1 km: companions -0.008, visits -0.011 (sd 0.005), found in 71%
+  place makes 20% of the variance, landscape of 1 km: companions -0.017, visits -0.022 (sd 0.006), found in 99%
+  place makes 30% of the variance, landscape of 1 km: companions -0.024, visits -0.032 (sd 0.007), found in 100%
+  place makes 50% of the variance, landscape of 1 km: companions -0.043, visits -0.056 (sd 0.010), found in 100%
+  place makes 10% of the variance, landscape of 2 km: companions -0.006, visits -0.008 (sd 0.005), found in 49%
+  place makes 20% of the variance, landscape of 2 km: companions -0.014, visits -0.015 (sd 0.005), found in 95%
+  place makes 30% of the variance, landscape of 2 km: companions -0.021, visits -0.025 (sd 0.008), found in 100%
+  place makes 50% of the variance, landscape of 2 km: companions -0.038, visits -0.045 (sd 0.010), found in 100%
+  place makes 10% of the variance, landscape of 4 km: companions -0.003, visits -0.004 (sd 0.004), found in 25%
+  place makes 20% of the variance, landscape of 4 km: companions -0.009, visits -0.007 (sd 0.005), found in 53%
+  place makes 30% of the variance, landscape of 4 km: companions -0.011, visits -0.011 (sd 0.005), found in 82%
+  place makes 50% of the variance, landscape of 4 km: companions -0.020, visits -0.020 (sd 0.007), found in 100%
+  no place effect: passes in 5%
