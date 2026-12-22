@@ -40150,6 +40150,7 @@ P="$D/env/bin/python"; E=experiments/first-down
 "$P" $E/first_down.py "$D/GOC" --extra
 "$P" $E/recount.py "$D/GOC"
 "$P" $E/break.py "$D/GOC"
+"$P" $E/review.py "$D/GOC"
 ```
 
 Under a minute each. The first writes `depth.npz` beside the archive, which `recount.py` reads. Expect +14%, partial r +.174, p .0115.
