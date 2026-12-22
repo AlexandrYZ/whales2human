@@ -50,3 +50,38 @@ news, 0 to 5 km: -0.046, other dives +0.003 (to +0.078), p 0.8675, 877 minutes
 news, 0 to 300 km: -0.017, other dives +0.003 (to +0.048), p 0.7630, 2121 minutes
 second difference, 0 to 5 km: +0.023, other dives -0.013 (to +0.076), p 0.2615, 877 minutes
 second difference, 0 to 300 km: +0.033, other dives -0.001 (to +0.057), p 0.1720, 2121 minutes
+
+$ review.py   (after an internal review)
+all windows > 0.7 of max: spearman +0.092 pearson +0.068 n 817; neighbour-dive null +0.017 to +0.070, p 0.018; pearson p 0.090
+all windows > 0.75 of max: spearman +0.039 pearson -0.000 n 568; neighbour-dive null +0.009 to +0.079, p 0.240; pearson p 0.641
+all windows > 0.8 of max: spearman +0.051 pearson -0.024 n 369; neighbour-dive null +0.001 to +0.081, p 0.158; pearson p 0.577
+.7, both windows wholly >.8: spearman +0.051 pearson -0.024 n 369; neighbour-dive null +0.001 to +0.080, p 0.146; pearson p 0.599
+.7, at least one in the .7-.8 shoulder: spearman +0.118 pearson +0.108 n 448; neighbour-dive null +0.033 to +0.101, p 0.022; pearson p 0.040
+.7, both in shoulder: spearman +0.240 pearson +0.236 n 64; neighbour-dive null +0.083 to +0.258, p 0.074; pearson p 0.168
+.7 all, after own mean by minutes from entry and to exit of the bottom removed: spearman +0.015 pearson +0.042 n 817; neighbour-dive null -0.004 to +0.050, p 0.297; pearson p 0.152
+(0, 1) gap closes 3.3% of the gap in 2 min; chance 2.4 (sd 0.9) p 0.186 108
+(0, 1) gap within meeting closes 18.9% of the gap in 2 min; chance 17.7 (sd 3.4) p 0.345 108
+(0, 5) gap closes 1.2% of the gap in 2 min; chance 1.1 (sd 0.5) p 0.458 257
+(0, 5) gap within meeting closes 19.9% of the gap in 2 min; chance 17.5 (sd 2.3) p 0.152 257
+(5, 300) gap closes 0.5% of the gap in 2 min; chance 0.9 (sd 0.3) p 0.873 337
+(5, 300) gap within meeting closes 14.6% of the gap in 2 min; chance 12.2 (sd 2.0) p 0.136 337
+
+$ review_power.py   (after an internal review)
+('same', 0) same: mean r -0.015 found 0.00 (min 491) | lag: mean r 0.000 found 0.02
+('same', 0.1) same: mean r 0.121 found 0.42 (min 505) | lag: mean r 0.005 found 0.08
+('same', 0.2) same: mean r 0.234 found 0.87 (min 473) | lag: mean r -0.009 found 0.05
+('same', 0.3) same: mean r 0.326 found 0.97 (min 499) | lag: mean r -0.012 found 0.02
+('lag', 0.1) same: mean r -0.009 found 0.02 (min 499) | lag: mean r 0.046 found 0.17
+('lag', 0.2) same: mean r 0.010 found 0.00 (min 491) | lag: mean r 0.107 found 0.60
+('level', 0.05) same: mean r 0.006 found 0.02 (min 414) | lag: mean r 0.006 found 0.03
+('level', 0.1) same: mean r 0.033 found 0.05 (min 433) | lag: mean r 0.011 found 0.03
+('level', 0.2) same: mean r 0.078 found 0.22 (min 429) | lag: mean r 0.034 found 0.12
+direct test, one whale drawn to the other, share of the gap per minute 0
+(0, 5) gap closes 2.1% of the gap in 2 min; chance 2.0 (sd 0.7) p 0.437 149
+(0, 5) gap within meeting closes 15.0% of the gap in 2 min; chance 17.7 (sd 3.2) p 0.810 149
+direct test, one whale drawn to the other, share of the gap per minute 0.05
+(0, 5) gap closes 6.3% of the gap in 2 min; chance 3.0 (sd 0.9) p 0.001 141
+(0, 5) gap within meeting closes 14.1% of the gap in 2 min; chance 17.6 (sd 3.2) p 0.863 141
+direct test, one whale drawn to the other, share of the gap per minute 0.1
+(0, 5) gap closes 10.7% of the gap in 2 min; chance 3.4 (sd 1.1) p 0.001 123
+(0, 5) gap within meeting closes 13.6% of the gap in 2 min; chance 17.7 (sd 3.3) p 0.895 123

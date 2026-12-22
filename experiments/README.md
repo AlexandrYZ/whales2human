@@ -40109,6 +40109,8 @@ P="$D/env/bin/python"; E=experiments/depth-minutes
 "$P" $E/recount.py "$D/GOC"
 "$P" $E/recount.py "$D/GOC" --shape
 "$P" $E/near.py "$D/GOC"
+"$P" $E/review.py "$D/GOC"
+"$P" $E/review_power.py "$D/GOC"
 ```
 
 Under a minute each. The first writes `depth.npz` beside the archive, which `recount.py` reads. Expect -0.046, p .8738 and -0.016, p .7975, `not shown`.
