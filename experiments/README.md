@@ -39757,3 +39757,17 @@ P="$D/env/bin/python"; E=experiments/shared-turn-again
 ```
 
 Each takes seconds. Expect +0.710, p .0001, `too few to tell`. `pair.py` was written after the score.
+
+## One ahead
+
+[Result](../theories/current/one-ahead.md) · [Plan](one-ahead/plan.md) · [Expected output](one-ahead/output.txt).
+Needs the GPS table of the [Gulf of Mexico archive](https://doi.org/10.5441/001/1.44cb3946) as `$D/GOM/gps.csv`. `again.py` is the same file as in `shared-turn-again`. Python 3.12.16, numpy 2.2.6, pandas.
+
+```sh
+P="$D/env/bin/python"; E=experiments/one-ahead
+"$P" $E/one_ahead.py "$D/GOM/gps.csv" --plan
+"$P" $E/one_ahead.py "$D/GOM/gps.csv" --extra
+"$P" $E/recount.py "$D/GOM/gps.csv"
+```
+
+Under a minute each. Expect +0.8%, p .0020, `helps`.
