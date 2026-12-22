@@ -1,0 +1,6 @@
+$ again.py clall.txt --plan
+67 hunts begun while a companion was hunting, 23 directed pairs, dates {'sw14_119': 6, 'sw15_061': 1, 'sw15_078': 8, 'sw15_090': 2, 'sw15_091': 5, 'sw18_140': 6, 'sw21_215': 7, 'sw02_254': 10, 'pm10_222': 7, 'pm10_228': 15}; spread of B's depth beyond its own past 11%
+  B goes 0% of the way: found in 1% of 360 seas
+  B goes 14% of the way: found in 19% of 360 seas
+  B goes 30% of the way: found in 93% of 360 seas
+  B goes 54% of the way: found in 100% of 360 seas
