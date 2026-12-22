@@ -1,0 +1,7 @@
+$ buzz_goes_down.py clall.txt --plan
+rests: {'sw03_253a': 6, 'sw03_253b': 13, 'sw03_253c': 5, 'sw18_140a': 8, 'sw18_140b': 7, 'sw21_215a': 7, 'sw21_215b': 6} ; buzz minutes: {'sw03_253a': 75, 'sw03_253b': 143, 'sw03_253c': 95, 'sw18_140a': 192, 'sw18_140b': 157, 'sw21_215a': 66, 'sw21_215b': 20}
+10 directed pairs, 477 minutes at the surface, 58 departures
+  odds x1 for each buzz minute: found in 3% of 120 worlds
+  odds x1.2 for each buzz minute: found in 53% of 120 worlds
+  odds x1.4 for each buzz minute: found in 87% of 120 worlds
+  odds x1.74 for each buzz minute: found in 100% of 120 worlds
