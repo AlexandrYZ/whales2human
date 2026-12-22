@@ -40166,6 +40166,7 @@ P="$D/env/bin/python"; E=experiments/first-down-again
 "$P" $E/again.py "$D/clall.txt" --extra
 "$P" $E/recount.py "$D/clall.txt"
 "$P" $E/need.py "$D/clall.txt"
+"$P" $E/review.py "$D/clall.txt"
 ```
 
 Under a minute each. Expect +15%, p .0586, `not repeated`.

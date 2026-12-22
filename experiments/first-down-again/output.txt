@@ -31,3 +31,10 @@ $ need.py clall.txt   (after the score)
 20 dates like these, about 132 hunts: a pull of 14% is found in 46% of 180 seas
 40 dates like these, about 269 hunts: a pull of 14% is found in 82% of 180 seas
 60 dates like these, about 402 hunts: a pull of 14% is found in 92% of 180 seas
+
+$ review.py clall.txt   (after an internal review)
+  as planned: goes +15%, r +0.250, substitutes +0.006 (to +0.265), p 0.0612, 67 hunts, 42 degrees of freedom
+  2002 without the time of the air guns: goes +17%, r +0.276, substitutes +0.048 (to +0.337), p 0.0988, 59 hunts, 37 degrees of freedom
+  only earlier hunts of A: goes +11%, r +0.195, substitutes +0.100 (to +0.388), p 0.2998, 62 hunts, 37 degrees of freedom
+  only later hunts of A: goes +17%, r +0.272, substitutes +0.004 (to +0.266), p 0.0462, 64 hunts, 39 degrees of freedom
+  only the hunt before and the hunt after: goes +13%, r +0.214, substitutes +0.188 (to +0.428), p 0.4469, 65 hunts, 40 degrees of freedom
