@@ -40679,3 +40679,17 @@ python3 -I -B experiments/listener_cycle_stop.py "$D"
 
 Expect the original 1.131285 gain per 1,000 forecasts, then a slope of −.069462 and gain .008021 on the full marks. Removing disputed credits gives −.049024 and .006308. Under doubling, look for a screened 55-clock power bracket near .1331 and the screened next-start limit .25487. Roundoff can change trailing digits. Two independent implementations checked the grid, fitted phase and forecast. Small exact tests check the power calculations. No manual outcome decisions.
 
+## Two minutes
+
+[Result](../theories/failed/two-minutes.md) · [Plan](two-minutes/plan.md) · [Expected output](two-minutes/output.txt).
+Needs `Supplementary_data.Rdata` (S160W) in `$D`, checked by hash in the program, and for `--plan` the S06 files in `$D/S06`. Python 3.12.16, numpy 2.2.6, scipy, pandas, rdata.
+
+```sh
+P="$D/env/bin/python"; E=experiments/two-minutes; F="$D/Supplementary_data.Rdata"
+"$P" $E/two_minutes.py "$F" --plan "$D/S06"
+"$P" $E/two_minutes.py "$F"
+"$P" $E/checks.py "$F"
+"$P" $E/recount.py "$F"
+```
+
+Seconds each. Expect 3 of 17 against 1.2, p .24, `not repeated`.
