@@ -2647,3 +2647,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#PR](PRURL). No discovery changed. [Shared turn, second sea](theories/current/shared-turn-again.md): one pair in the Gulf of Mexico changed course and speed in the same hour for 25 days (+0.71, first sea +0.70). The plan asked for three pairs, so there is no verdict. No progress check moves.*
 
 *Reviewed 2026-12-22 in [#PR](PRURL). No discovery changed. [One hour ahead](theories/current/one-ahead.md): in one pair of the Gulf of Mexico the companion's last hour removed 0.8% of the error of a forecast of the next hour (p .002). A common course would do the same, and the Gulf of California says no. No progress check moves.*
+
+*Reviewed 2026-12-22 in [#PR](PRURL). No discovery changed. [Pull together](theories/failed/pull-together.md): in a pair that stayed together for weeks, an approach within the next hour was not shown (4.7% of the distance, p .13). A fifth is excluded. Over three hours half of the distance closes. No progress check moves.*

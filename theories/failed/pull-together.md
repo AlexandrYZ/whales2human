@@ -1,0 +1,48 @@
+# T-NEW · Two whales stayed together for weeks, but an approach within the next hour was not shown
+
+**Not shown.** Two companions of the Gulf of Mexico were seldom more than 2 km apart. A forecast of a whale's next hour did not get reliably better when it was told where the companion was (weight 4.7% of the distance in an hour, p = .13, limit .01, 582 forecasts).
+**A strong approach is excluded, a weak one is not.** Closing a fifth of the distance in an hour would always have been found, a tenth in half of the tries, a twentieth almost never.
+**Over hours the distance does close.** Half of it was gone after three hours. So something holds the pair together, more slowly than this test can see.
+
+@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/pull-together/plan.md) · [output](../../experiments/pull-together/output.txt) · [replay](../../experiments/README.md#pull-together)
+
+## The test
+
+GPS of one pair, [S-GOM](../../SOURCES.md#s-gom-gulf-of-mexico-gps-tracks) (Irvine et al. 2020, CC0). Known at each fix, from fixes already made: the whale's own movement over 1, 3, 6 and 12 hours and the companion's last hour. Added: the way to the companion. It starts from a fix that enters none of the whale's velocities, because one bad fix would otherwise look like an approach.
+
+| Forecast | Closes in an hour | p | Forecasts |
+| --- | ---: | ---: | ---: |
+| **Both whales (decides, limit .01)** | **+4.7%** | **.13** | 582 |
+| Only 00843 moving to the other | +9.2% | .053 | 275 |
+| Only 00840 moving to the other | -0.3% | .95 | 307 |
+| Less than 1 km apart | -3.0% | .83 | 318 |
+| 1 to 8 km apart | +5.4% | .069 | 264 |
+| 2 hours ahead | +5.3% | .13 | 602 |
+| Without the companion's last hour in the forecast | +6.6% | .047 | 582 |
+
+None of the ten rows passes the limit. In the Gulf of California [the same question](https://github.com/Danikanik/whales2human/blob/research/towards-companion/theories/failed/towards-companion.md) also gave no approach (-0.8%, p = .93).
+
+## What the distance does
+
+A second program shares no code and makes no forecast. It asks how much of the distance between the two is gone some time later.
+
+| Later by | 1 h | 2 h | 3 h | 6 h | 12 h |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **This pair** | 16% | 39% | 54% | 58% | 78% |
+| p | .0045 | .0005 | .0005 | .0005 | .0005 |
+| 4405883 and 4405910, Gulf of California | 10% | 26% | 32% | 35% | 57% |
+| p | .013 | .0005 | .0005 | .016 | .002 |
+
+**This is not a second test of the plan.** Any two whales chosen because they stayed together must close their distances again. It gives the pace: hours, not minutes. It was made after the score.
+
+## What this means
+
+- Staying together is no proof of a call that brings a whale back within the hour. We looked for that return and did not see it.
+- A call that says "come" would have to be sought over **two or three hours**, or at finer steps than GPS gives.
+
+## Limits
+
+- One pair for the planned test. The pace comes from two.
+- Fast returns between two fixes, about 25 minutes apart, are invisible.
+- No sound, no depth. A shared patch of prey would also bring them back.
+- Both programs were written by the same agent.
