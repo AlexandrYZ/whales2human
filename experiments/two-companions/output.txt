@@ -1,0 +1,20 @@
+19 planned scores; under their own limit 5; expected by luck 0.7
+  shared-turn          together  p 0.0001  Holm 0.002  yes
+  shared-turn-again    together  p 0.0001  Holm 0.002  no verdict, the plan asked for three pairs
+  one-ahead            first     p 0.0020  Holm 0.034  a link of 0.8% of the error, perhaps by mending GPS errors
+  course-minutes       together  p 0.0050  Holm 0.080  yes, loosely
+  first-down           first     p 0.0120  Holm 0.180  undone: a shared drift of depth passes in 20 to 70% of tries
+  course-map           sound     p 0.0450  Holm 0.630  not shown
+  who-turns-first      first     p 0.0590  Holm 0.767  not shown
+  first-down-again     first     p 0.0590  Holm 0.767  not repeated, too small to tell
+  rise-faster          first     p 0.1100  Holm 1.000  not shown
+  pull-together        first     p 0.1300  Holm 1.000  not shown
+  two-minutes          together  p 0.2400  Holm 1.000  too small to tell
+  buzz-goes-down       sound     p 0.3200  Holm 1.000  not repeated
+  meet-to-turn         sound     p 0.3300  Holm 1.000  not shown, open
+  catch-up             first     p 0.4800  Holm 1.000  not shown
+  depth-minutes        first     p 0.8000  Holm 1.000  not shown
+  depth-minutes        together  p 0.8700  Holm 1.000  not shown
+  coda-turn            sound     p 0.8900  Holm 1.000  not shown
+  companion-course     first     p 0.9000  Holm 1.000  not shown
+  towards-companion    first     p 0.9300  Holm 1.000  not shown
