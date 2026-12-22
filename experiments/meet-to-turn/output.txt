@@ -11,3 +11,15 @@ $ meet.py gps.csv DIR
 
 $ recount_two.py meet gps.csv accessory.csv.zip
 144 pair-hours, much +0.66, little +0.75, difference -0.10, two-sided p 0.243; under one minute +0.56 on 17
+
+$ review.py   (after an internal review)
+144 -0.09622520122168043 0.3365 [-0.19604657  0.1919617 ]
+blocks 29 encounters by block-day 4 pair counts [46 38 19 14  8  4  4  4  3  2  1  1]
+block bootstrap of difference [-0.36 -0.08  0.16]
+  little hours lose 0 mean difference -0.10 found 0.00
+  little hours lose 0.3 mean difference 0.03 found 0.00
+  little hours lose 0.5 mean difference 0.14 found 0.22
+  little hours lose 0.7 mean difference 0.26 found 0.43
+  little hours lose 1 mean difference 0.64 found 0.85
+encounters (array([0, 1, 2]), array([83, 47, 14])) whales 8
+under 1 min: zero joint 15 encounters [0 1] pairs [1 2 5 9] blocks [1 1 2 2 3 4 4]

@@ -1,7 +1,8 @@
-# T-NEW · Whales need not be at the surface together to change course together
+# T-NEW · Whales change course together also with little joint time at the surface; whether meeting helps is open
 
-**No meeting needed, as far as these data go.** Companions within 5 km [change their movement in the same hour](https://github.com/Danikanik/whales2human/blob/research/shared-turn/theories/current/shared-turn.md). They did so as well when they had been up together little (agreement +0.75) as when much (+0.66). The difference is not shown (p = .33).
-**With less than one minute up together** in the two hours the agreement was still +0.56 (p = .026). That rests on 17 pair-hours of 4 pairs.
+**No need to meet was shown.** Companions within 5 km [change their movement in the same hour](https://github.com/Danikanik/whales2human/blob/research/shared-turn/theories/current/shared-turn.md). They did so as well when they had been up together little (agreement +0.75) as when much (+0.66). The difference is not shown (p = .33).
+**With less than one minute up together** in the two hours the agreement was still +0.56 (p = .026). That rests on 17 pair-hours of 4 pairs in 7 blocks, 9 of them from one pair.
+**An advantage of meeting is not excluded.** With blocks drawn again the difference runs from -0.36 to +0.16.
 **No proof of sound.** Both whales may answer the same food.
 
 @Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/meet-to-turn/plan.md) · [output](../../experiments/meet-to-turn/output.txt) · [replay](../../experiments/README.md#meet-to-turn)
@@ -25,8 +26,8 @@
 
 ## Limits
 
-- One sea, spring of 2007 and 2008, six groups of tagged whales. Straight lines between GPS fixes 15 to 90 minutes apart.
+- One sea, 2007, 8 whales in three groups. Straight lines between GPS fixes 15 to 90 minutes apart.
 - Both programs were written by the same agent. Other questions were scored on these tracks the same day.
-- 144 pair-hours fall into only 29 blocks of six hours. The planned power took hours as independent and is too rosy.
+- 144 pair-hours fall into only 29 blocks of six hours. The planned power took hours as independent and is too rosy. After an internal review ([review.py](../../experiments/meet-to-turn/review.py)): with the agreement of the hours with little joint time weakened by hand, a difference of 0.26 is found in 43% of tries, 0.64 in 85%. The plan had said 100% at 0.3.
 - Up together does not mean side by side. The whales could be 4 km apart.
 - They may have agreed on a course more than an hour before. Joint time is counted for two hours only.

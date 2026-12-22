@@ -39512,6 +39512,7 @@ P="$D/env/bin/python"; E=experiments/meet-to-turn; G="$D/GOC/gps.csv"
 "$P" $E/meet.py "$G" "$D/GOC" --plan
 "$P" $E/meet.py "$G" "$D/GOC"
 "$P" $E/recount_two.py meet "$G" "$D/GOC/accessory.csv.zip"
+"$P" $E/review.py "$D"
 ```
 
 The first run unpacks the depths and keeps a copy. Expect +0.66, +0.75, p .33, and +0.56 under one minute.
