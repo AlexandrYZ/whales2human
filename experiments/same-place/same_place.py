@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "same-depth-again"))
-from same_depth_again import cases, pick  # noqa: E402
+from same_depth_again import STOP, cases, pick  # noqa: E402,F401
 from tags import dives, load  # noqa: E402
 
 NEAR, APART, HOLE, BLOCK = 1.0, 24.0, 2.0, 6.0      # km, hours between visits, longest gap between fixes, hours of one visit
