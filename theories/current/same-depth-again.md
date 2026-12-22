@@ -36,4 +36,4 @@ Without sound nothing here says what the whales heard.
 
 The depth of the sea floor under each dive would test the slope. For food against following: when one whale changes depth by a large step, does the companion change in the same dive, or only in the next?
 
-*Added 2026-12-23:* a lasting place, such as the sea floor, cannot be the whole reason. Dives at one place on different days are no nearer in depth (−.004, p = .21), see [Same place](../failed/same-place.md) in [#PR](PRURL).
+*Added 2026-12-23:* a lasting place, such as a sea floor with features of half a kilometre or wider, cannot be the whole reason. Dives within 1 km on different days are hardly nearer in depth (−.004, p = .21), see [Same place](../failed/same-place.md) in [#PR](PRURL).
