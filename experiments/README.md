@@ -39513,6 +39513,7 @@ P="$D/env/bin/python"; E=experiments/companion-course; G="$D/GOC/gps.csv"
 "$P" $E/company.py course "$G"
 "$P" $E/extra.py course "$G"
 "$P" $E/recount.py "$G"
+"$P" $E/review.py "$D"
 ```
 
 Under two minutes in all. Expect -1.1%, p .90, `not shown`.

@@ -33,3 +33,20 @@ only the course of the day? the same companion's course 3 to 12 hours away inste
 $ recount.py gps.csv   (both forecasts)
 course: 948 moments, gain -1.12%, weight +0.021; with the cue of another block -0.24%, p 0.938
 way: 762 moments, gain -0.81%, weight -0.008; with the cue of another block -0.33%, p 0.853
+
+$ review.py   (after an internal review)
+course real -0.011206512940352464 0.9 ({np.str_('2 Apr 2007'): (-0.037, 264), np.str_('20 Apr 2008'): (-0.003, 168), np.str_('27 Mar 2007'): (-0.006, 316), np.str_('28 Jun 2008'): (0.002, 44), np.str_('29 Apr 2008'): (-0.002, 14), np.str_('7 Apr 2007'): (-0.005, 142)}, array([ 0.72730169, -0.16984305,  0.0209998 ]))
+  weight in 2 Apr 2007 264 0.172
+  weight in 20 Apr 2008 168 -0.029
+  weight in 27 Mar 2007 316 -0.144
+  weight in 28 Jun 2008 44 0.144
+  weight in 29 Apr 2008 14 -0.152
+  weight in 7 Apr 2007 142 -0.102
+course weight boot by 6h block [-0.085  0.026  0.111]
+  add to REAL Y 0.1 gain -0.0060 p 0.790
+  add to REAL Y 0.2 gain 0.0092 p 0.033
+  add to REAL Y 0.3 gain 0.0335 p 0.003
+  add to REAL Y 0.4 gain 0.0655 p 0.003
+corr C,own1 0.8237043505279134
+explained of next hour: companion alone 0.257, own alone 0.402, both 0.395
+  companion alone vs turned: null95 0.017 p 0.0010
