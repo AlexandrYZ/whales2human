@@ -1,8 +1,8 @@
-# T-NEW · A whale that dived while a companion was already hunting went part of the way to the companion's depth
+# T-NEW · Whales that dived while a companion was hunting hunted nearer to its depth, but a shared drift of depth explains it as well
 
-**A weak lead, not a discovery.** With a companion within 5 km already at the bottom, the whale that dived next went 14% of the way from its own usual depth to the companion's (247 dives of 8 whales, p = .012 against a limit of .05).
-**It is the first planned test of ours in which one whale's state foretells a later choice of the other.** It is also one of about eight depth questions we have asked of the same whales. One of eight falls below .05 by luck in a third of cases. New whales must decide.
-**It does not show that the diver listened.** A patch of prey under both would do the same.
+**The planned test passed, and then turned out to be too easy.** With a companion within 5 km already at the bottom, the whale that dived next went 14% of the way from its own usual depth to the companion's (247 dives of 8 whales, p = .012, limit .05).
+**But made-up whales that ignore each other pass it too,** in 20 to 70% of tries, if 30% of the variation of their depth is a common drift that lasts one to eight hours. Prey that rises and sinks would be such a drift. Against the companion's *later* dives only, a fairer comparison, p = .09.
+**So this is no sign yet that one whale goes where the other is.** It is also one of about eight depth questions to the same whales.
 
 @Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/first-down/plan.md) · [output](../../experiments/first-down/output.txt) · [replay](../../experiments/README.md#first-down)
 
@@ -12,7 +12,7 @@ Close companions hunt at a little more alike depth in the same dive than in neig
 
 ## The test
 
-[S-GOC](../../SOURCES.md#s-goc-gulf-of-california-depth-tags), Irvine et al. 2019, CC0. Forecast: B's hunting depth in the dive that starts now, from its own last twelve dives and its own level. Added: the depth of A over its last five minutes at the bottom. Chance: A's neighbouring dives, taken at the same time since their start. So a likeness that lasts for hours does not count.
+[S-GOC](../../SOURCES.md#s-goc-gulf-of-california-depth-tags), Irvine et al. 2019, CC0. Forecast: B's hunting depth in the dive that starts now, from its own last twelve dives and its own level. Added: the depth of A over its last five minutes at the bottom. Chance: A's neighbouring dives, taken at the same time since their start. The plan says that a likeness that lasts for hours cannot count then. **That is wrong,** see below.
 
 | A when B dives | Dives | Way to A's depth | Partial r | By chance, 95% below | p |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -25,8 +25,38 @@ Close companions hunt at a little more alike depth in the same dive than in neig
 | 5 to 20 km away | 140 | +1% | +.006 | +.078 | .64 |
 | 20 to 300 km away | 159 | -12% | -.130 | +.016 | .69 |
 
-- **Near and fresh is where it sits:** within 1 km, and when A had reached the bottom at most five minutes before. No widespread layer of prey does this, since at 5 to 20 km nothing is left.
+- **Near and fresh is where it sits:** within 1 km, and when A had reached the bottom at most five minutes before. A layer of prey many kilometres wide would not do this, since at 5 to 20 km nothing is left. A local patch would.
 - **In metres** the pull is easier to see upwards. When A hunted over 100 m higher than B's last dive, B went 75 m higher than last time (82 dives). When over 100 m deeper, 5 m deeper (46 dives). Returning to one's usual depth is part of these figures.
+
+## Why the comparison was too easy
+
+Found in an internal review after the score, by a second agent of the same kind, and repeated by us ([review.py](../../experiments/first-down/review.py)).
+
+B's own last dives are taken out of the forecast. That also takes out most of what A's *earlier* dives share with B. So they are weak substitutes for A's present dive.
+
+| Substitutes for A's present dive | Their mean r | p |
+| --- | ---: | ---: |
+| Six before and six after, as planned | +.05 | .011 |
+| Only earlier dives | +.01 | .0008 |
+| **Only later dives** | **+.12** | **.087** |
+| Only the one before and the one after, 156 dives | +.10 | .056 |
+| Later dives, A at the bottom for 1 to 5 minutes, 73 dives | +.28 | .001 |
+| Later dives, A within 1 km, 95 dives | +.17 | .035 |
+
+With made-up depths at the real times of the dives, and no effect of one whale on another:
+
+| Common drift lasts | False yes, 15% of the variance common | 30% common |
+| --- | ---: | ---: |
+| 1 hour | 27% | 72% |
+| 2 hours | 28% | 62% |
+| 4 hours | 15% | 43% |
+| 8 hours | 14% | 20% |
+| 24 hours | 6% | 10% |
+
+Without any common part it is 4%. The power and the 2% of false alarms in the plan were found with one of the substitutes as the truth, so they could not show this.
+
+- A drift of one or two hours with 30% gives a mean r of +.18, as large as the real one. How prey really drifts there is not known.
+- **What remains:** the first minutes after A has reached the bottom, and the first kilometre, also pass the fairer comparison. Both were chosen after the score.
 
 ## Trying to break it
 
@@ -45,11 +75,14 @@ All of these were run after the score except the rows on single whales and on li
 
 ## What this means
 
-- The likeness of [T-1566](https://github.com/DenisSergeevitch/whales2human/pull/1566) is also there when one whale is first and the other comes after. That is the order a listener would need, but not proof of one.
-- What would tell listening from a shared patch: pairs with sound. Does the pull vanish when the first whale is silent at depth?
+- The likeness of [T-1566](https://github.com/DenisSergeevitch/whales2human/pull/1566) is also there when one whale is first and the other comes after. Nothing here says that the order matters. (T-1566 moves whole records along and keeps their order, so its comparison is another one.)
+- **For other tests in this project:** when a whale's own past is taken out of the forecast, the companion's past dives are not a fair chance comparison. Use later ones, or test on made-up whales with a common drift.
+- What would tell more: pairs with sound. Does the pull vanish when the first whale is silent at depth?
 
 ## Limits
 
+- 247 dives come from 30 blocks of six hours and some 200 different dives of the companion.
+- A's time of arrival at the bottom is told from the greatest depth of its whole dive, which B could not know. Judged from the depths so far, the review found the link as strong (149 dives).
 - Two groups in one sea, 2007. Many of the dives also entered [T-1566](https://github.com/DenisSergeevitch/whales2human/pull/1566), so this is no independent support for it.
 - About eight depth questions were asked of these whales. No correction is made for that. With one, p = .012 would not pass.
 - The rows on time and distance were not to decide, and they overlap.

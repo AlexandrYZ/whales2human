@@ -41,3 +41,24 @@ $ break.py GOC   (written after the score)
   each half day left out: partial r +0.105 to +0.218, 18 half days; lowest five [(0.105, 26), (0.144, 28), (0.147, 49), (0.165, 1), (0.173, 8)]
   by ranks: +0.146, chance +0.040 (to +0.130), p 0.0290
   in metres: B's last dive 334 m, A now 320 m, middle distance between them 113 m; when A is over 100 m deeper than B's last dive B goes +5 m (46), when over 100 m higher -75 m (82), else +9 m
+
+$ review.py GOC   (after an internal review)
+  as planned, six before and six after: r +0.178, substitutes +0.048 (to +0.141), p 0.0106, 255 dives
+  only earlier dives of A: r +0.180, substitutes +0.012 (to +0.097), p 0.0008, 252 dives
+  only later dives of A: r +0.188, substitutes +0.117 (to +0.203), p 0.0872, 245 dives
+  only the dive before and the dive after: r +0.188, substitutes +0.096 (to +0.191), p 0.0558, 156 dives
+  A at the bottom for 1 to 5 min, only later dives: r +0.533, substitutes +0.278 (to +0.429), p 0.0014, 73 dives
+  A within 1 km, only later dives: r +0.327, substitutes +0.167 (to +0.312), p 0.0354, 95 dives
+  30 blocks of six hours, 205 different dives of A among 259 rows
+made-up whales that do not affect each other: how often the test says yes (5% meant), mean r
+  shared part 0%, lasting 1 h: 4%, r -0.005
+  shared part 15%, lasting 1 h: 27%, r +0.094
+  shared part 30%, lasting 1 h: 72%, r +0.180
+  shared part 15%, lasting 2 h: 28%, r +0.105
+  shared part 30%, lasting 2 h: 62%, r +0.180
+  shared part 15%, lasting 4 h: 15%, r +0.093
+  shared part 30%, lasting 4 h: 43%, r +0.177
+  shared part 15%, lasting 8 h: 14%, r +0.087
+  shared part 30%, lasting 8 h: 20%, r +0.149
+  shared part 15%, lasting 24 h: 6%, r +0.060
+  shared part 30%, lasting 24 h: 10%, r +0.103
