@@ -1,0 +1,6 @@
+$ catch_up.py GOC --plan
+423 dives of 8 whales after a finished dive of a companion within 5 km; {'4400829-4405883': 6, '4400829-4405910': 26, '4400837-4405963': 63, '4400837-4405841': 43, '4400837-4405843': 10, '4405841-4405963': 88, '4405841-4405843': 19, '4405843-4405963': 3, '4405883-4405910': 158, '4405883-4405922': 7}
+  B closes 0% of the way to the companion's last depth: found in 2% of 120 seas
+  B closes 10% of the way to the companion's last depth: found in 73% of 120 seas
+  B closes 20% of the way to the companion's last depth: found in 100% of 120 seas
+  B closes 30% of the way to the companion's last depth: found in 100% of 120 seas
