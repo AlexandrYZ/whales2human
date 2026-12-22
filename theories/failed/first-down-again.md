@@ -24,9 +24,9 @@
 
 ## What this means
 
-- Two tests on different whales give the same size, one just inside its limit and one just outside. That is worth one good test on new pairs, and no more than that.
+- Two tests on different whales give the same size, one just inside its limit and one just outside. That is worth one good test on new pairs, and no more than that. It must be a large one.
 - The result should not be read as a yes: on the 45 hunts with measured clocks nothing is left.
-- Single dates swing it both ways. Two dates more would settle more than any further analysis here.
+- **What would settle it:** about 40 dates like these, 270 hunts, for an 82% chance to see a pull of 14% (20 dates: 46%). Tags that stay on for days are the cheaper way. The two groups of the first test gave 247 dives. Calculated after the score from these ten dates drawn again.
 
 ## Limits
 

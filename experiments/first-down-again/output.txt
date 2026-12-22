@@ -25,3 +25,9 @@ $ again.py clall.txt --extra
 
 $ recount.py clall.txt
 63 hunts, 14 pairs: nearer to A's present hunt than to those before and after by +0.0217 (log depth; chance to +0.0199), p 0.034; in 63% of hunts
+
+$ need.py clall.txt   (after the score)
+10 dates like these, about 66 hunts: a pull of 14% is found in 26% of 180 seas
+20 dates like these, about 132 hunts: a pull of 14% is found in 46% of 180 seas
+40 dates like these, about 269 hunts: a pull of 14% is found in 82% of 180 seas
+60 dates like these, about 402 hunts: a pull of 14% is found in 92% of 180 seas
