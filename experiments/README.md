@@ -39753,6 +39753,8 @@ P="$D/env/bin/python"; E=experiments/catch-up
 "$P" $E/catch_up.py "$D/GOC" --plan
 "$P" $E/catch_up.py "$D/GOC" --extra
 "$P" $E/recount.py "$D/GOC"
+"$P" $E/review.py "$D/GOC"
+"$P" $E/review_second.py "$D/GOC"
 ```
 
 The first run writes `depth.npz` beside the archive, which `recount.py` reads. About a minute each. Expect +2.3% of the way, p .4828, `not shown`.

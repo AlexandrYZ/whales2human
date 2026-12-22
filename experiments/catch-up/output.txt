@@ -40,3 +40,23 @@ $ catch_up.py GOC --extra
 
 $ recount.py GOC
 644 steps, rank correlation of the step with the way to the companion's last depth +0.190; with another of its dives within three hours +0.208 (to +0.242), p 0.802
+
+$ review.py   (after an internal review)
+share 0 rare 0: weight -0.002 (sd 0.039) partial r -0.002 found 0.05
+share 0.05 rare 0: weight +0.047 (sd 0.043) partial r +0.052 found 0.33
+share 0.1 rare 0: weight +0.087 (sd 0.039) partial r +0.099 found 0.70
+share 0.15 rare 0: weight +0.133 (sd 0.040) partial r +0.150 found 0.93
+share 0.2 rare 0: weight +0.182 (sd 0.035) partial r +0.207 found 1.00
+share 0 rare 0.1: weight +0.091 (sd 0.048) partial r +0.097 found 0.66
+share 0 rare 0.2: weight +0.186 (sd 0.044) partial r +0.193 found 0.99
+same-time yardstick 0-1 km: weight +0.33 r +0.361 p 0.001 null 0.008 to 0.131 159
+same-time yardstick 1-5 km: weight +0.23 r +0.263 p 0.001 null 0.019 to 0.099 252
+same-time yardstick 5-20 km: weight +0.04 r +0.044 p 0.096 null 0.006 to 0.054 216
+same-time yardstick 20-300 km: weight -0.14 r -0.145 p 0.976 null -0.008 to 0.110 202
+yardstick A went first weight +0.27 r +0.302 p 0.001 null 0.027 to 0.140 196
+yardstick B went first weight +0.22 r +0.264 p 0.001 null -0.006 to 0.101 176
+
+$ review_second.py   (after an internal review)
+catch-up second program, share 0 found 0.07
+catch-up second program, share 0.1 found 1.00
+catch-up second program, share 0.2 found 1.00
