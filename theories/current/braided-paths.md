@@ -123,6 +123,8 @@ squared differences reproduced H2 and H3. No planned threshold changed.
 Noise, false links and changes of acoustic path can mimic distinct
 sources. Neither arrival order nor label agreement establishes hearing.
 
+[Pulse timing in #1293](../../experiments/braided-retiming.md) tests a different assumption. Advancing each whole train on its putative nonwearer view can admit one delay for both April 1 overlaps while preserving every within-train interval. The results above use the published marks.
+
 ## Scope and credit
 
 [S19A](../../SOURCES.md#s19a-retagged-deployment), retagged table by Assayag, Gero, Paradise and Diamant (2026),

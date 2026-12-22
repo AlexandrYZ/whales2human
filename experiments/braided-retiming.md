@@ -6,7 +6,7 @@ On 1 April 2015, two recorders captured calls that overlapped. A click can have 
 
 In one recording, advancing the marks on the putative nonwearer's tag by 2.75 ms removes **all 25** arrival differences above 2 ms between calls with opposite credits. One slowly changing delay then fits all 75 matched clicks. **The same adjustment breaks the preceding recording.** Only 18.90 s separate the last linked mark on A there from the first in the selected recording.
 
-This is a counterexample to treating the timing contrast as insensitive to pulse choice. It provides no evidence that these marks actually need correction. Shorter offsets can fit both recordings. The tables alone cannot select the right interpretation.
+This is a counterexample to treating the timing contrast as insensitive to pulse choice. It provides no evidence that these marks actually need correction. A smaller 1.14 ms advance fits both recordings and leaves **24/25** opposite-credit pairs above 2 ms, **23/25** after rounding to 0.1 ms. None exceeds 2 ms plus the motion allowance, down from one as marked. The tables alone cannot select the right interpretation.
 
 ## What was measured
 
@@ -63,7 +63,11 @@ On S19A, the same rule resolves two of three failed overlaps and breaks 11–13 
 
 ## A smaller offset and a precision limit
 
-**Post hoc**, allowing any equal signed advance within ±8 ms gives a narrow intersection of 1.116016–1.164311 ms for the two April 1 overlaps. The range narrows to 1.116016–1.162038 ms for all seven recordings, even requiring a single curve across the tabulated times. This does not validate continuity of recorder clocks. At 1.14 ms the within-tag click orders are preserved. Three S19A overlaps elsewhere still fail. This smaller amount is a mathematical example, with no measured pulse mechanism behind it.
+**Post hoc**, allowing any equal signed advance within ±8 ms gives a narrow intersection of 1.116016–1.164311 ms for the two April 1 overlaps. The range narrows to 1.116016–1.162038 ms for all seven recordings, even requiring a single curve across the tabulated times. This does not validate continuity of recorder clocks. At 1.14 ms the within-tag click orders are preserved.
+
+**What happens to #395 at 1.14 ms?** All 291 April 1 marks fit at *E* = .9780 ms, yet 24/25 opposite-credit differences in the selected recording still exceed 2 ms. The contrast on A lines 2721 and 2723 is 1.92 ms. Lines 2720 and 2721 give 2.02 ms, which rounds to 2.0 ms and leaves 23/25 above the threshold at 0.1 ms resolution. Same-credit differences remain at 0/20 above 2 ms. Including the motion allowance of 6 ms/s reduces the opposite-credit count from 1/25 as marked to 0/25, with or without rounding. A change that permits a single moving delay therefore retains most of the fixed-threshold contrast.
+
+The 1.14 ms example is specific to these recordings. Three S19A overlaps elsewhere still fail. This smaller amount is a mathematical example, with no measured pulse mechanism behind it.
 
 Allow a separate signed advance on each tag (±8 ms), shared across the two April overlaps, with a separate delay curve in each. Using every rank, the best possible *E* at 0, 6 and 12 ms/s is 1.009625, .969992 and .940034 ms. Onsets alone give .925, .769268 and .612872. The all-rank optimum permits crossing marks from different trains. Only .110481 ms/s is needed at 1 ms error under that rule.
 

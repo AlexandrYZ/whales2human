@@ -64,6 +64,8 @@ Added after the maintainer's [review of this PR](https://github.com/DenisSergeev
 - **If role 1 marks a tag's own wearer, this is the two-wearer case.** Every call here is role 1 on exactly one tag. The two sources would then be the two tagged whales. That makes it the opposite-wearer check of [#14](https://github.com/DenisSergeevitch/whales2human/pull/14) on a fourth date. [#21](https://github.com/DenisSergeevitch/whales2human/pull/21) found calls that both tags number 1, so the reading is conditional.
 - **It is not a test of how non-wearers were split.** Without calls carrying role 1 the planned check has 2 of 8 against 5 of 53, too few to say.
 
+[Pulse timing in #1293](../../experiments/braided-retiming.md) checks alternative marks in this recording. A 1.14 ms advance fits the April 1 delays while retaining 24/25 separations above 2 ms (23/25 rounded). A 2.75 ms advance removes all 25 but breaks the preceding recording. The original marks are unchanged.
+
 ## Why the claim stays with one recording
 
 - **One recording supplies 25 of the 29 separated different-role pairs.** There the two label groups never mix: 25 of 25 against 0 of 20.

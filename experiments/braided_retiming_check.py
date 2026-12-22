@@ -89,6 +89,24 @@ def main(root):
                 categories.append((different,abs((v-u)-(z-w))>2))
         assert len(categories)==45 and sum(x for x,y in categories)==25
         assert all(y==(x and d==0) for x,y in categories)
+    # Same 45 comparisons as above, including the 25 opposite credits.
+    for d,want in [(0,(25,25,1,1)),(F('1.14'),(24,23,0,0))]:
+        votes = []
+        for a,b in combinations(pairs,2):
+            if abs(stamps(s[a[0]])[0]-stamps(s[b[0]])[0])>10000:
+                continue
+            u,v = marks(s,[a],d,d)[0]
+            w,z = marks(s,[b],d,d)[0]
+            gap = abs((z-w)-(v-u))
+            if s[a[0]]['Whale']==s[b[0]]['Whale']:
+                assert gap<=2
+                continue
+            motion = F(6,1000)*abs(w-u)
+            votes.append((gap>2,round(10*gap)>20,gap>2+motion,
+                          round(10*gap)>20+round(10*motion)))
+        got = tuple(map(sum,zip(*votes)))
+        assert len(votes)==25 and got==want
+        print('advance ms, exact, rounded, motion, rounded motion',float(d),*got)
     for i in (2675,2684):
         xy = [(i,i+70),(i+1,i+71)]
         assert forward(marks(q,xy,F('1.14'),F('1.14')),F(1))
