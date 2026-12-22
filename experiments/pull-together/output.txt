@@ -1,0 +1,7 @@
+$ pull.py GOM/gps.csv --plan
+582 forecasts, 275 and 307, 71 blocks of six hours; way to the companion: median 0.8 km
+  companion's track of another day: p <= .05 in 2%, p <= .01 in 0% of 120 seas, about 147 forecasts
+  closes 0% of the distance in an hour: found in 0% of 90 seas
+  closes 5% of the distance in an hour: found in 7% of 90 seas
+  closes 10% of the distance in an hour: found in 53% of 90 seas
+  closes 20% of the distance in an hour: found in 100% of 90 seas
