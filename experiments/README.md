@@ -39784,6 +39784,7 @@ P="$D/env/bin/python"; E=experiments/pull-together
 "$P" $E/pull.py "$D/GOM/gps.csv" --extra
 "$P" $E/recount.py "$D/GOM/gps.csv"
 "$P" $E/recount.py "$D/GOC/gps.csv" 4405883 4405910
+"$P" $E/review.py "$D"
 ```
 
 Under a minute each. Expect +4.7%, p .1298, `not shown`.
