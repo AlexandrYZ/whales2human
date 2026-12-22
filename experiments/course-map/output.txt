@@ -100,3 +100,14 @@ $ recount.py S06 clall.txt retag.csv
 caller falls silent: 56 events; listener turns 32 degrees (at other times 35, p 0.661); comes -7.4 nearer to the caller's course (at other times +3.3, p 0.123); by date 061 -10 (15), 078 -16 (16), 090 +6 (10), 091 -5 (15)
 caller begins: 45 events; listener turns 39 degrees (at other times 34, p 0.435); comes +10.4 nearer to the caller's course (at other times +0.9, p 0.233); by date 061 +23 (10), 078 -5 (15), 090 +21 (8), 091 +13 (12)
 caller coda: 59 events; listener turns 36 degrees (at other times 34, p 0.751); comes -0.7 nearer to the caller's course (at other times +1.9, p 0.777); by date 061 -5 (16), 078 -4 (14), 090 +2 (20), 091 +5 (9)
+
+$ review.py   (after an internal review)
+listener moments 35504
+listeners used ['sw14_119a', 'sw15_061b', 'sw15_061c', 'sw15_078a', 'sw15_078b', 'sw15_078c', 'sw15_090a', 'sw15_090b', 'sw15_091a', 'sw15_091b'] tags without click cues ['sw16_133b']
+move 0 overlapping listener-caller moments 32877 used 31026 distinct listener moments used 26788 by date {'sw14_119': 3694, 'sw15_061': 4398, 'sw15_078': 9286, 'sw15_090': 6798, 'sw15_091': 6850} cue events {'clicking now': np.int64(234), 'began to click, 1 min': np.int64(59), 'began to click, 5 min': np.int64(59), 'stopped clicking, 1 min': np.int64(66), 'stopped clicking, 5 min': np.int64(71), 'a pause in the clicks': np.int64(691), 'clicks faster than before': np.int64(227), 'its own coda, 1 min': np.int64(61), "another whale's coda, 1 min": np.int64(64)}
+move 2 overlapping listener-caller moments 28977 used 27332 distinct listener moments used 23094 by date {'sw15_061': 4398, 'sw15_078': 9286, 'sw15_090': 6798, 'sw15_091': 6850} cue events {'clicking now': np.int64(223), 'began to click, 1 min': np.int64(55), 'began to click, 5 min': np.int64(55), 'stopped clicking, 1 min': np.int64(62), 'stopped clicking, 5 min': np.int64(66), 'a pause in the clicks': np.int64(647), 'clicks faster than before': np.int64(212), 'its own coda, 1 min': np.int64(57), "another whale's coda, 1 min": np.int64(61)}
+fresh 999 seas: top |z| 3.23 map p 0.0399 crit 3.14
+planted 30 deg turn within a minute after stopped clicking, 1 min -> estimated effect, 1 and 3 min: [5.2 6.2] cell found [0.4 0.4] map-level found [0.1 0.2]
+planted 60 deg turn within a minute after stopped clicking, 1 min -> estimated effect, 1 and 3 min: [18.6 21.1] cell found [1. 1.] map-level found [1. 1.]
+planted 30 deg turn within a minute after its own coda, 1 min -> estimated effect, 1 and 3 min: [3.  2.5] cell found [0.2 0. ] map-level found [0. 0.]
+planted 60 deg turn within a minute after its own coda, 1 min -> estimated effect, 1 and 3 min: [7.2 8.1] cell found [1.  0.8] map-level found [0.5 0.4]

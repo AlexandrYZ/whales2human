@@ -2673,4 +2673,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 by @loglapa in [#1611](https://github.com/DenisSergeevitch/whales2human/pull/1611).* No discovery changed. [T-1611](theories/failed/received-dive.md) lost to elapsed travel time on one previously inspected dive. No progress check passed.
 
-*Reviewed 2026-12-22 in [#PR](PRURL). No discovery changed. [Course map](theories/failed/course-map.md): nine sounds of a companion against three kinds of turning. Nothing shown (p of the map .045, limit .03); in 23 of 27 cells a change of 10 degrees either way is excluded. A whale's own sounds do go before its turns (z 7.8). No progress check moves.*
+*Reviewed 2026-12-22 in [#PR](PRURL). No discovery changed. [Course map](theories/failed/course-map.md): nine sounds of a companion against three kinds of turning. Nothing shown (p of the map .045, limit .03); a real turn of 60 degrees after each coda would be found in half of the tries, 30 degrees not. A whale's own sounds do go before its turns (z 7.8). No progress check moves.*

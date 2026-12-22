@@ -40060,6 +40060,7 @@ P="$D/env/bin/python"; E=experiments/course-map; I=("$D/S06" "$D/clall.txt" "$D/
 "$P" $E/course_map.py "${I[@]}" --self
 "$P" $E/course_map.py "${I[@]}" --extra
 "$P" $E/recount.py "${I[@]}"
+"$P" $E/review.py "$D"
 ```
 
 Each takes under a minute, `--extra` somewhat more. Expect |z| 3.10, p .0450, `nothing shown`.
