@@ -1,0 +1,7 @@
+$ heading_turn.py S06 --plan
+10 min: 658 moments every 300 s {'sw14_119a-b': 123, 'sw15_061b-c': 73, 'sw15_078a-b': 55, 'sw15_078a-c': 46, 'sw15_078b-c': 46, 'sw15_090a-b': 113, 'sw15_091a-b': 111, 'sw16_133a-b': 91} own weights [0.45 0.35]
+  5 min, whales of different dates: shared 0% found in 4%, shared 5% found in 68%, shared 10% found in 98%, shared 20% found in 100%
+  10 min, whales of different dates: shared 0% found in 4%, shared 5% found in 48%, shared 10% found in 94%, shared 20% found in 100%
+  20 min, whales of different dates: shared 0% found in 6%, shared 5% found in 42%, shared 10% found in 75%, shared 20% found in 99%
+  30 min, whales of different dates: shared 0% found in 11%, shared 5% found in 36%, shared 10% found in 72%, shared 20% found in 98%
+  60 min, whales of different dates: shared 0% found in 27%, shared 5% found in 42%, shared 10% found in 60%, shared 20% found in 88%
