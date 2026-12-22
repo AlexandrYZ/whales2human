@@ -2621,3 +2621,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1582](https://github.com/DenisSergeevitch/whales2human/pull/1582) · No discovery changed. [T-1582 · Spaced feeding attempts](theories/failed/buzz-spacing-motion.md) missed the predicted increase on the only nearby pair. No listener check passed.
 
+*Reviewed 2026-12-22 in [#PR](PRURL). No discovery changed. [Companion's course](theories/failed/companion-course.md) tests whether a companion's course of the last hour improves the forecast of a whale's next hour. It does not (-1.1%, p .90, 948 moments). No progress check moves.*
