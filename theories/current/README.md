@@ -6,7 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
-| [T-NEW · One hour ahead](one-ahead.md) | In one pair the companion's last hour removed 0.8% of the error of a forecast of the next hour (p = .002). A common course would do that too, and another sea says no. Score the frozen forecast on other lasting pairs. |
+| [T-NEW · One hour ahead](one-ahead.md) | In one pair the companion's last hour removed 0.8% of the error of a forecast of the next hour (p = .002). With the best fixes the link is weaker, so it may mend GPS errors. A common course would do that too, and another sea says no. Score the frozen forecast on other lasting pairs. |
 | [T-NEW · Shared turn, second sea](shared-turn-again.md) | One pair in the Gulf of Mexico changed course and speed in the same hour, on 18 days within 25 (+0.71, first sea +0.70). Three pairs were needed, so no verdict. Score two more pairs that stay together. |
 | [T-1507 · Codas off California](california-codas.md) | Not shown. Nine blind-marked leads in 33 hours, at most two in one encounter. A second reader accepted 19 and would count two encounters. Listen to encounter 63 first. |
 | [T-1572 · Caller depth from one coda](caller-depth.md) | The same codas recorded by the caller's tag and by a distant receiver on new dates, to test whether the depth cue reaches a listener. |

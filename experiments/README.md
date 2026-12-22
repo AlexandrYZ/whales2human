@@ -39768,6 +39768,7 @@ P="$D/env/bin/python"; E=experiments/one-ahead
 "$P" $E/one_ahead.py "$D/GOM/gps.csv" --plan
 "$P" $E/one_ahead.py "$D/GOM/gps.csv" --extra
 "$P" $E/recount.py "$D/GOM/gps.csv"
+"$P" $E/review.py "$D/GOM/gps.csv"
 ```
 
 Under a minute each. Expect +0.8%, p .0020, `helps`.
