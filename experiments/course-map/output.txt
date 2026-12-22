@@ -55,3 +55,48 @@ turns in the next three minutes
    its own coda, 1 min           +1.4 degrees (  -3.1 to   +5.9)  z +0.61  p 0.545  10 degrees either way excluded
    another whale's coda, 1 min   +2.2 degrees (  -2.4 to   +6.9)  z +0.93  p 0.346  10 degrees either way excluded
 largest of 18: a pause in the clicks / turns in the next minute, |z| 7.83, needed 2.96, p of the whole map 0.0010 -> something is heard
+
+$ course_map.py S06 clall.txt retag.csv --extra
+35504 moments of 11 listeners, ten seconds apart; mean turn 30 degrees in a minute, 34 in three
+turns in the next minute
+   clicking now                  -1.9 degrees (  -4.6 to   +0.8)  z -1.36  p 0.182  10 degrees either way excluded
+   began to click, 1 min         -4.7 degrees ( -10.3 to   +0.9)  z -1.63  p 0.106  open
+   began to click, 5 min         +0.8 degrees (  -2.5 to   +4.1)  z +0.46  p 0.632  10 degrees either way excluded
+   stopped clicking, 1 min       +1.0 degrees (  -4.3 to   +6.4)  z +0.37  p 0.699  10 degrees either way excluded
+   stopped clicking, 5 min       +1.4 degrees (  -1.6 to   +4.5)  z +0.91  p 0.374  10 degrees either way excluded
+   a pause in the clicks         -0.8 degrees (  -2.8 to   +1.1)  z -0.85  p 0.392  10 degrees either way excluded
+   clicks faster than before     -0.9 degrees (  -3.9 to   +2.0)  z -0.64  p 0.526  10 degrees either way excluded
+   its own coda, 1 min           +1.7 degrees (  -2.1 to   +5.4)  z +0.88  p 0.388  10 degrees either way excluded
+   another whale's coda, 1 min   +3.4 degrees (  +0.3 to   +6.5)  z +2.12  p 0.039  10 degrees either way excluded
+turns in the next three minutes
+   clicking now                  -3.0 degrees (  -6.0 to   +0.0)  z -1.95  p 0.055  10 degrees either way excluded
+   began to click, 1 min         -3.8 degrees ( -10.4 to   +2.7)  z -1.14  p 0.250  open
+   began to click, 5 min         +1.5 degrees (  -2.6 to   +5.6)  z +0.71  p 0.477  10 degrees either way excluded
+   stopped clicking, 1 min       +0.4 degrees (  -6.2 to   +6.9)  z +0.12  p 0.899  10 degrees either way excluded
+   stopped clicking, 5 min       +1.7 degrees (  -2.2 to   +5.6)  z +0.83  p 0.415  10 degrees either way excluded
+   a pause in the clicks         +0.3 degrees (  -1.8 to   +2.4)  z +0.26  p 0.794  10 degrees either way excluded
+   clicks faster than before     -0.1 degrees (  -4.0 to   +3.7)  z -0.07  p 0.944  10 degrees either way excluded
+   its own coda, 1 min           +2.5 degrees (  -3.0 to   +8.0)  z +0.88  p 0.379  10 degrees either way excluded
+   another whale's coda, 1 min   +2.7 degrees (  -2.8 to   +8.2)  z +0.97  p 0.347  10 degrees either way excluded
+turns towards the caller's course
+   clicking now                  +4.5 degrees (  +0.1 to   +9.0)  z +1.99  p 0.045  10 degrees either way excluded
+   began to click, 1 min         +5.1 degrees (  -2.3 to  +12.4)  z +1.35  p 0.172  open
+   began to click, 5 min         +3.2 degrees (  -2.4 to   +8.8)  z +1.11  p 0.286  10 degrees either way excluded
+   stopped clicking, 1 min      -11.4 degrees ( -18.7 to   -4.2)  z -3.10  p 0.005  open
+   stopped clicking, 5 min       -2.4 degrees (  -7.9 to   +3.1)  z -0.86  p 0.408  10 degrees either way excluded
+   a pause in the clicks         -2.6 degrees (  -5.1 to   -0.2)  z -2.12  p 0.035  10 degrees either way excluded
+   clicks faster than before     +1.7 degrees (  -2.6 to   +6.0)  z +0.76  p 0.463  10 degrees either way excluded
+   its own coda, 1 min           -0.8 degrees (  -7.4 to   +5.7)  z -0.25  p 0.807  10 degrees either way excluded
+   another whale's coda, 1 min   +1.7 degrees (  -4.1 to   +7.5)  z +0.57  p 0.579  10 degrees either way excluded
+  without sw14_119: p of the map 0.038, its largest stopped clicking, 1 min / turns towards the caller's course -11.4; the largest of all dates here -11.4 (z -3.10)
+  without sw15_061: p of the map 0.112, its largest stopped clicking, 1 min / turns towards the caller's course -11.5; the largest of all dates here -11.5 (z -2.76)
+  without sw15_078: p of the map 0.314, its largest began to click, 1 min / turns towards the caller's course +11.3; the largest of all dates here -10.0 (z -2.29)
+  without sw15_090: p of the map 0.070, its largest another whale's coda, 1 min / turns in the next minute +5.5; the largest of all dates here -11.9 (z -2.90)
+  without sw15_091: p of the map 0.038, its largest stopped clicking, 1 min / turns towards the caller's course -13.4; the largest of all dates here -13.4 (z -3.12)
+  without sw16_133: p of the map 0.045, its largest stopped clicking, 1 min / turns towards the caller's course -11.4; the largest of all dates here -11.4 (z -3.10)
+largest of 27: stopped clicking, 1 min / turns towards the caller's course, |z| 3.10, needed 3.03, p of the whole map 0.0450 -> nothing shown
+
+$ recount.py S06 clall.txt retag.csv
+caller falls silent: 56 events; listener turns 32 degrees (at other times 35, p 0.661); comes -7.4 nearer to the caller's course (at other times +3.3, p 0.123); by date 061 -10 (15), 078 -16 (16), 090 +6 (10), 091 -5 (15)
+caller begins: 45 events; listener turns 39 degrees (at other times 34, p 0.435); comes +10.4 nearer to the caller's course (at other times +0.9, p 0.233); by date 061 +23 (10), 078 -5 (15), 090 +21 (8), 091 +13 (12)
+caller coda: 59 events; listener turns 36 degrees (at other times 34, p 0.751); comes -0.7 nearer to the caller's course (at other times +1.9, p 0.777); by date 061 -5 (16), 078 -4 (14), 090 +2 (20), 091 +5 (9)
