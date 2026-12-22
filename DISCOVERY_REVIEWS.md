@@ -2687,3 +2687,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 by @loglapa in [#1611](https://github.com/DenisSergeevitch/whales2human/pull/1611).* No discovery changed. [T-1611](theories/failed/received-dive.md) lost to elapsed travel time on one previously inspected dive. No progress check passed.
 
 *Reviewed 2026-12-22 in [#PR](PRURL). No discovery changed. [First down](theories/current/first-down.md): a whale that dived while a companion within 5 km was hunting went 14% of the way to the companion's depth (247 dives, p .012, limit .05). About eight depth questions were asked of these whales, uncorrected. Lead only, no sound. No progress check moves.*
+
+*Reviewed 2026-12-22 in [#PR](PRURL). No discovery changed. [First down, other whales](theories/failed/first-down-again.md): going to the depth of a hunting companion was not repeated by the rule (+15%, 67 hunts, p .059, limit .05). Same size as before, but it rests on one date with nominal clocks. Power for 14% was 19%, so the first result is not refuted. No progress check moves.*
