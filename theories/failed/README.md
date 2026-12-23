@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-NEW · Course map](course-map.md) | Nine sounds of a companion, three kinds of turning: nothing shown (p = .045, limit .03), but a real turn of 30 degrees after each coda would have been missed. A whale's own sounds do go before its turns. | Use new dates, or buzzes and the direction of clicks. |
 | [T-NEW · Who turns first?](who-turns-first.md) | In seven pairs of companions neither whale was reliably the first to change course (p = .059). A steady delay of 15 minutes would mostly have been found, 10 minutes in about half of the tries. | Positions every minute, groups of three. |
 | [T-NEW · Must they meet to turn?](meet-to-turn.md) | Companions changed course together as well with little joint time at the surface (+0.75) as with much (+0.66, p = .33). A difference of 0.26 would be found in only 43% of tries. | Whales that do not meet for hours, on tags with sound. |
 | [T-NEW · Towards the companion](towards-companion.md) | The direction to a companion within 5 km did not improve the forecast of the next hour (-0.8%, p = .93). Strangers pass a loose version of this test in 12 to 18% of tries. | Test pairs that part and meet again, with sound. |
