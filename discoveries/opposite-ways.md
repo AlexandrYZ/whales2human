@@ -55,6 +55,7 @@ Pace and way need no distance, so other recorders can be asked. We took ADEON 20
 
 - **That the whales on opposite ways are two companies.** Members of one company may cross each other while they hunt. Whales that each have a companion going their own way give the same picture, but only 123 pairs: depth +0.54 (+0.04 to +1.12).
 - **That depth is no more alike in a company.** With two companies [planted](../experiments/moves-together/company-planted.txt) in each day the test finds a difference in only 35% of runs.
+- **That a company sets its pace.** Whales that swim the same way also meet the water the same way. If a whale clicks faster against a current than with it, that alone gives this picture. The landers do not know north, so we could not check it against a current.
 - **What sets the depth.** We saw no prey.
 - **Depth at other sites.** Nearly all pairs come from Blake Escarpment.
 - **That the pace gives the way of a whale away.** At the other stations two whales that click within 5% of each other swim the same way in 65% of pairs, and two that differ by a third or more in 57%.
