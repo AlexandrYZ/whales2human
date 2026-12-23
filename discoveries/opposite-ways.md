@@ -36,12 +36,28 @@ Made after the score, 95% intervals, all three seasons where nothing else is sai
 - **One day?** Without any single station-day of the test the depth on opposite ways stays at +0.38 to +0.60, and the difference in pace at +0.14 to +0.20.
 - **One season?** In 2019-2020 alone neither stands by itself: depth on opposite ways +0.14 (-0.09 to +0.28), pace difference +0.14 (-0.10 to +0.40). For depth 2017-2018 carries the test.
 
+## Other stations: the same for the pace, but this is exploratory
+
+Pace and way need no distance, so other recorders can be asked. We took ADEON 2017-2019 off Virginia, Hatteras and Jacksonville and three years at the Northeast Channel of the Gulf of Maine, 6,759 whales.
+
+| Click pace, 95% intervals | Same way | Opposite ways | Same less opposite |
+| --- | --- | --- | --- |
+| Up to 1.5 hours apart, 2,277 and 1,322 pairs | +0.54 (+0.42 to +0.67) | +0.17 (+0.07 to +0.26) | **+0.37 (+0.24 to +0.51)** |
+| One recording, 255 and 163 pairs | +0.40 (+0.25 to +0.56) | +0.08 (-0.10 to +0.25) | **+0.33 (+0.10 to +0.55)** |
+| Both heard at once for two minutes, 172 and 115 pairs | +0.47 (+0.28 to +0.69) | +0.17 (-0.02 to +0.38) | +0.30 (+0.01 to +0.59) |
+| ADEON 2019-2020, looked at first, 464 and 145 pairs | +0.35 (+0.21 to +0.53) | +0.29 (+0.09 to +0.56) | +0.05 (-0.22 to +0.30) |
+
+**Do not count it as a test.** We gave the answer away to ourselves before the plan was committed, by planting a likeness without shuffling the real paces first. [What happened](../experiments/moves-together/gulf-plan.md), [output](../experiments/moves-together/elsewhere.txt). Most of the signal comes from the Northeast Channel. At Virginia Canyons there is hardly any, +0.05 (-0.09 to +0.21). Pairs of different recordings may hold one whale twice.
+
+**The clean test is under way.** Five recorders inside the Gulf of Maine that nobody here has tracked, [plan](../experiments/moves-together/gulf-plan.md) frozen in 6e34a87e5.
+
 ## What it does not show
 
 - **That the whales on opposite ways are two companies.** Members of one company may cross each other while they hunt. Whales that each have a companion going their own way give the same picture, but only 123 pairs: depth +0.54 (+0.04 to +1.12).
 - **That depth is no more alike in a company.** With two companies [planted](../experiments/moves-together/company-planted.txt) in each day the test finds a difference in only 35% of runs.
 - **What sets the depth.** We saw no prey.
-- **Other sites.** Nearly all pairs come from Blake Escarpment.
+- **Depth at other sites.** Nearly all pairs come from Blake Escarpment.
+- **That the pace gives the way of a whale away.** At the other stations two whales that click within 5% of each other swim the same way in 65% of pairs, and two that differ by a third or more in 57%.
 
 **What would refute it:** another site with distances where whales on opposite ways do not share a depth, or where they click as alike as whales on the same way.
 

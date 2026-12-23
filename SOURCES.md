@@ -1239,7 +1239,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @weals-theater · [#814](https://github.com/DenisSergeevitch/whales2human/pull/814) | [T-814](theories/failed/coda-814.md) | Reuse [S19A](#s19a-retagged-deployment), [S06](#s06-depth-and-posture) for local paired role assignments, IPI histories, acceleration levels, interval sums and disputed credits on ten tags. |
 | 2026-12-22 | @yesetsissenov · [PR #257](https://github.com/DenisSergeevitch/whales2human/pull/257) | [T-257 correction](theories/failed/matched-repeats.md#corrected-after-review) | Rescore the same inputs as the T-257 row above after review. No new data or external material. |
 | 2026-12-22 | @weals-theater · [#1135](https://github.com/DenisSergeevitch/whales2human/pull/1135) | [T-1135](theories/current/coda-1135.md) | Reuse [S02](#s02-pacific-codas) v2 dates, locations, clans, type, lengths and intervals to compare own and neighbouring templates after absences. |
-| 2026-12-23 | @abarsegov · [NEW, @abarsegov](https://github.com/abarsegov/whales2human/tree/claude/opposite-ways) | [NEW · Same way or opposite ways](discoveries/opposite-ways.md) | Reuse of [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) through the whale tables of [#2097](https://github.com/DenisSergeevitch/whales2human/pull/2097). Nothing new was read from the archive. No audio distributed. |
+| 2026-12-23 | @abarsegov · [NEW, @abarsegov](https://github.com/abarsegov/whales2human/tree/claude/opposite-ways) | [NEW · Same way or opposite ways](discoveries/opposite-ways.md) | Reuse of [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) through the whale tables of [#2097](https://github.com/DenisSergeevitch/whales2human/pull/2097), and through the bearings and click tables of [#1782](https://github.com/DenisSergeevitch/whales2human/pull/1782), [#1976](https://github.com/DenisSergeevitch/whales2human/pull/1976) and [#2022](https://github.com/DenisSergeevitch/whales2human/pull/2022) ([S-AEONP](#s-aeonp-aeon-pairs-of-whales), Northeast Channel). Five more AEON recorders in the Gulf of Maine are being read for the next test. No audio distributed. |
 | 2026-12-22 | @weals-theater · [#1094](https://github.com/DenisSergeevitch/whales2human/pull/1094) | [T-1094](theories/failed/coda-1094.md) | Reuse [S01](#s01-dominica-dialogues) and [S02](#s02-pacific-codas) v2 dates, click counts and gaps to compare three fixed ratios on five-click records. |
 | 2026-12-22 | @weals-theater · [#811](https://github.com/DenisSergeevitch/whales2human/pull/811) | [T-811](theories/current/coda-811.md) | Reuse [S04](#s04-may-recordings) for paired timing, cross-convolution, level, polarity and spectral tilt using the seven T-202 worksheets and mono FLACs. |
 | 2026-12-22 | @weals-theater · [#813](https://github.com/DenisSergeevitch/whales2human/pull/813) | [T-813](theories/failed/coda-813.md) | Reuse [S19A](#s19a-retagged-deployment) onsets, intervals and local roles to compare completion and onset rules at masked starts across 14 dates. |
@@ -7032,6 +7032,15 @@ count forecasts. Same tag as [#503](https://github.com/DenisSergeevitch/whales2h
 Training and rate checks reuse [S744C](#s744c-buzz-counts), also reading
 data/dswp/buzz_clicks.csv verified by the same manifest. No source data
 redistributed.
+
+## S-AEONP AEON, pairs of whales
+
+**University of New Hampshire and JASCO Applied Sciences** (2025). *AEON Raw Passive Acoustic Data*. NOAA National Centers for Environmental Information. [doi:10.25921/3xxc-dy12](https://doi.org/10.25921/3xxc-dy12), accessed 23 December 2026. Public bucket `noaa-passive-bioacoustic`, folder `aeon/audio/`. Found for this project by @yesetsissenov, who describes the Northeast Channel recorder in [#1675](https://github.com/DenisSergeevitch/whales2human/pull/1675).
+
+- **Used:** four-channel files at 16 kHz, three an hour. Northeast Channel `aeon1` AMAR511 (January 2022 to February 2023, WAV), `aeon1-nec` AMAR700 (to February 2024) and AMAR370 (April 2024 to April 2025), 244 m deep. `aeon2-ecs` AMAR705 (February 2023 to February 2024), 236 m. Wilmington Canyon `wil` AMAR371 (December 2020 to January 2022), 460 m.
+- **Checked:** [size and SHA-256 of the 611 recordings with a scored pair](experiments/aeon/sha256.csv).
+- **Terms:** the landing page names no licence. NOAA offers the data without warranty and asks for the citation. No audio is passed on, only times, directions and intervals we measured.
+- **Overlap:** the same sound as in [#1675](https://github.com/DenisSergeevitch/whales2human/pull/1675), [#1681](https://github.com/DenisSergeevitch/whales2human/pull/1681) and [#1863](https://github.com/DenisSergeevitch/whales2human/pull/1863). No overlap with [ADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), which ended in 2020.
 
 ## SADEON ADEON 4-channel bottom-lander acoustic archive
 
