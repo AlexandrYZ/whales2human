@@ -84,3 +84,13 @@ original panel. [Changing channels](id-weakchannel.md) retained 119 or
 120 correct per combination, but only 66 calls survived all four
 same-channel choices. High aggregate precision can conceal substantial
 changes in which links pass review.
+
+## Can another pulse pass the same cutoff?
+
+[Displaced windows](id-weakdecoy.md) passed for at least one of 16
+shifts on 42/120 and 12/38 retained queries. None of the 1,065
+displaced windows without a detected peak anywhere in the searched
+interval passed. Windows share recordings and pulses. One [masked
+failure](id-weakbatch.md) illustrates the ambiguity. Two distinct
+receiver marks supported different delays. Excluding visible overlaps
+still admitted the wrong link and removed 27 and 13 correct links.
