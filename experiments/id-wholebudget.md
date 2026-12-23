@@ -75,3 +75,19 @@ curl -fsSL "$base/c41f277d47331b6ac858751dd0aee79e785abc69/experiments/id-heldle
 python3 -IB experiments/id_wholebudget.py ../inputs "$tmp/count.csv" "$tmp/inside.csv" "$tmp/outside.csv"
 git diff --exit-code -- experiments/id-wholebudget-*.csv
 ```
+
+## What can be grouped after selection?
+
+The [quartet audit](id-fourrecover.md) tested whether the four highest
+selected peaks could even support an exact two-plus-two partition.
+Only 13/419 Remote and 4/444 S04 ungated proposals met the strict
+criterion. Even choosing the best four with annotation access gave
+62 and 44. This excludes nearest ties, unlike the fractional count
+in the main table.
+
+On [one stereo tag](id-tagfour.md), the 139 picks on channel one
+all matched worksheet times. None of the 52 eligible seconds retained
+two marks of each role. The tag uses selected seconds with 1–12
+entries and a shared deployment budget across crops. It cannot
+establish full-recording performance. Both audits were planned
+after the main comparison and before their respective scoring runs.

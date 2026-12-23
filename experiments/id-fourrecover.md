@@ -1,6 +1,6 @@
 # The first four peaks seldom allow a balanced partition
 
-Local follow-up to wholebudget. [Plan bc7a7945c](id-fourrecover-plan.md) · [Code](id_fourrecover.py) · [Seconds](id-fourrecover-seconds.csv) · [Files and date omissions](id-fourrecover-summary.csv)
+Local follow-up to wholebudget. [Plan d5c38049e](id-fourrecover-plan.md) · [Code](id_fourrecover.py) · [Seconds](id-fourrecover-seconds.csv) · [Files and date omissions](id-fourrecover-summary.csv)
 
 **Only 13 of 419 Remote and 4 of 444 S04 raw proposals could recover
 two marks per row using the strongest four.** Even on seconds with
