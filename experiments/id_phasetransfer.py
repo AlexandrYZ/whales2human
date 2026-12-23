@@ -108,8 +108,10 @@ def issue(method,d):
     return int(u<v and (u<=144 if method=='time' else gap>cuts[method])),gap
 
 
-def process(i,row):
+def process(i,row,reverse=False):
     a,b,ia,ib = inputs(i)
+    if reverse:
+        a,b,ia,ib = b,a,ib,ia
     anchors = [int(round(fs*(.5+t-row['start']))) for t in row['t']
                if np.count_nonzero(abs(clock-t)<=.016)==1]
     queries = []
