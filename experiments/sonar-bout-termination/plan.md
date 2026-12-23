@@ -24,3 +24,7 @@ Planned scorer and independent recount, after Draft clearance:
 python -I experiments/sonar-bout-termination/score.py "$D/S160W/Supplementary_data.Rdata"
 python -I experiments/sonar-bout-termination/check.py "$D/S160W/Supplementary_data.Rdata"
 ```
+
+### Dated amendment before scoring · 2026-12-23
+
+The pinned input is unchanged, but the available isolated parser is `rdata` 1.0.0, not the planned 1.1.0. The scorer and recount will both use 1.0.0; this is a recorded environment deviation, not a source-version change. Before computing any outcome, verify that its `datetime` values preserve the original POSIXct epoch-second clock and one-minute ordering used by the T-478 parser (rounding to whole seconds). If the conversion differs or cannot be confirmed, stop and report the clock gap.
