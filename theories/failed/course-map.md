@@ -51,7 +51,7 @@ A whale that stops clicking is often about to rise and to turn itself. The cours
 | Second program, companion falls silent | -7.4 against +3.3, p .13 | -8.0 against +2.6, **p .12** |
 | Cells that exclude 10 degrees | 23 of 27 | 22 of 27 |
 
-**What is left is a lead.** While a companion clicks, the listener keeps nearer to its course, and after it falls silent the listener moves away from it. The two cells are two sides of one thing. The simpler reading at the end of the last section holds for both: a whale that stops clicking is about to rise and to turn itself, and the common course ends there. The dates are used up, so only new pairs can test it.
+**What was left was a lead.** While a companion clicks, the listener keeps nearer to its course, and after it falls silent the listener moves away from it. The two cells are two sides of one thing. The simpler reading at the end of the last section holds for both: a whale that stops clicking is about to rise and to turn itself, and the common course ends there. **It did not show up on three other dates** (106, 114 and 100, planned before the score): 3.7 degrees away, one-sided p = .24, and the first cell pointed the other way ([#2420](https://github.com/DenisSergeevitch/whales2human/pull/2420)).
 
 ## After an internal review
 
