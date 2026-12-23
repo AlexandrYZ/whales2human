@@ -22,4 +22,10 @@ If fewer than 60 pairs of either kind are found in one recording, the first has 
 
 **Prediction.** Both held.
 
+**Addendum, 2026-12-23, 14:14 UTC, before any whale of these recorders was tracked.** On the exploratory set we looked at what one whale heard twice can do. It swims the same way and clicks alike. Up to 1.5 hours apart, same way is +0.67 if the later whale is ahead, where the first may have gone, and +0.32 if it is behind the first, where the first came from ([output](elsewhere-certain.txt)). So the second measure alone proves nothing, and the +0.37 above is too large. We add:
+
+4. **Two whales for certain:** pairs of one recording, and pairs up to 1.5 hours apart with the later whale behind the first. Same choice for opposite ways. Held if the 95% interval of same less opposite lies above 0. Program: [elsewhere_certain.py](elsewhere_certain.py). Exploratory set: +0.19 (+0.07 to +0.31), 891 and 690 pairs. Prediction: held.
+
+If 1 and 4 disagree, we call the question open. Measures 1 to 3 stay as they are.
+
 **Limits known now.** Whales far away change their bearing slowly, so their way is uncertain and the difference comes out too small. With [shuffled paces](elsewhere-planted.txt) and +0.12 planted, the second test finds it in 78% of runs at the size of the exploratory set.
