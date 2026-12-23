@@ -44326,6 +44326,18 @@ Post hoc after review: `python3 -I experiments/hear_catalogue_posthoc.py $D/S01/
 
 Post hoc after an independent review: `python3 -I experiments/hear_catalogue_posthoc2.py $D/S01/DominicaCodas.csv $D/S01/retag.csv $D/pacific_coda_data.csv` prints the denominator table, the label-scheme figures and the Pacific filter count ([saved output](hear-catalogue/posthoc2.txt)). Expect every all-coda variant of the frozen rule to fail P1 (0.8933–0.8996) and every library-label variant to pass (0.9064–0.9196). 1-NN, 5-NN and pooled covariance give 0.9108–0.9153 on all codas. The frozen rule matches the catalogue's own 2014–2016 labels on 0.9876 and its 2005–2012 training labels on 0.9775. The ≥3-click filter removes 0 of 23,429 labelled S02 codas.
 
+## Pacific coda types on held-out encounters
+
+[Hear · transferred re-check](hear-transfer/README.md) ([plan](hear-transfer/plan.md)). The #1948 rhythm-and-tempo template rule is trained on four fifths of [S02](../SOURCES.md#s02-pacific-codas) encounter blocks and scored on the held-out fifth (123 blocks, 5 interleaved folds). Set `D` to the folder holding `pacific_coda_data.csv`.
+
+```sh
+python3 -I experiments/hear_transfer.py $D/pacific_coda_data.csv
+python3 -I experiments/hear_transfer_recount.py $D/pacific_coda_data.csv
+python3 -I experiments/hear_transfer_posthoc.py $D/pacific_coda_data.csv
+```
+
+Expect 23,429 codas in 123 blocks: accuracy 0.7515 (0.7261–0.7731), count only 0.1524, rhythm only 0.5407, P1 and P4 fail, `VERDICT (Hear . transferred re-check): BROKEN`. Leave-one-area-out gives 0.6501, and the year split reproduces #1948's 0.7376. The recount prints the same figures and `RECOUNT VERDICT: BROKEN`. Post hoc, not in the plan: the planned rule in-sample 0.7836, and 5-NN on absolute gaps 0.8829 on held-out blocks against 0.9091 on random coda folds.
+
 ## W01 previous-coda template against the counting rival
 
 [Result](../theories/current/w01-previous-template.md) · [Plan](w01-previous-template-plan.md) (committed before any fit).
