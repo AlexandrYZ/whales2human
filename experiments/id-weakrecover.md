@@ -78,3 +78,9 @@ peaks](id-weakraw.md), sparse and dense inputs gave 112/116 and 68/73.
 [Hiding seeds](id-weakrawmask.md) exposed two and eight false links
 respectively. These tests evaluate agreement with local tracks. They
 cannot establish who produced the clicks.
+
+[Level controls](id-weaknoise.md) recovered at most 114 of 120 on the
+original panel. [Changing channels](id-weakchannel.md) retained 119 or
+120 correct per combination, but only 66 calls survived all four
+same-channel choices. High aggregate precision can conceal substantial
+changes in which links pass review.
