@@ -1,0 +1,48 @@
+# NEW · Whales that swim opposite ways hunt at a common depth too, but those that swim the same way click more alike
+
+**Two sperm whales that hunt within 1.5 hours of each other share a depth even if one goes where the other comes from.** Likeness +0.55 (+0.18 to +0.92) for opposite ways and +0.44 (+0.20 to +0.70) for the same way, in a frozen test on two seasons at one site. 0 is none, 1 the same. So a common depth does not need whales that travel together. It fits a depth that the place and the hour set, such as a layer of prey.
+
+**The click pace is different.** Whales that swim the same way are more alike than whales that swim opposite ways: +0.48 against +0.31, difference **+0.17 (+0.02 to +0.39)**, held in the same test. Whales on opposite ways are still alike. So part of the common pace belongs to the place and the hour, and part goes with whales that move together.
+
+**For a listener this narrows the search.** Depth is no sign of contact between whales. The part of the pace that goes with a common course is the more likely place for one. It may as well be kinship, size or one kind of prey. No contact is shown.
+
+Owner @abarsegov, with a Claude Code agent. [Plan](../experiments/moves-together/company-plan.md) frozen in d80277311 before pairs were sorted by course in the test seasons. The seasons had been used before for other questions. No second person has checked it.
+
+![Likeness of depth and of click pace for whales that swim the same way and opposite ways. In depth both kinds are alike. In click pace whales on the same way are more alike. Three days apart there is none.](../experiments/moves-together/company.png)
+
+## The test
+
+A seafloor lander shows how a whale moves across the line of sight. We took pairs of whales within 60 degrees of one line through the recorder, both clearly moving, at least 15 degrees apart, and asked whether they go the same way.
+
+| 97.5% intervals, 2017-2018 and 2019-2020 | Same way | Opposite ways | Same less opposite |
+| --- | --- | --- | --- |
+| Depth | +0.44 (+0.20 to +0.70), 1,528 pairs | **+0.55 (+0.18 to +0.92)**, 512 pairs | -0.12 (-0.32 to +0.13) |
+| Click pace | +0.48 (+0.30 to +0.72), 1,698 pairs | +0.31 (+0.17 to +0.45), 557 pairs | **+0.17 (+0.02 to +0.39)** |
+
+| Prediction | Verdict |
+| --- | --- |
+| Whales on opposite ways share a depth | **Held** |
+| Whales on the same way are more alike in pace | **Held, just** |
+
+Whales of days three apart or more give 0.00 to +0.01 for both kinds ([test](../experiments/moves-together/company-test.txt)). 2018-2019, where the plan was made, gave depth +0.41 for opposite ways and pace +0.24 for the difference ([output](../experiments/moves-together/company-development.txt)).
+
+## Tried to break it
+
+Made after the score, 95% intervals, all three seasons where nothing else is said ([output](../experiments/moves-together/company-after.txt)).
+
+- **One whale heard twice?** It would swim the same way and click the same. In one recording there are two whales for certain, and the difference in pace is as large, **+0.23 (+0.01 to +0.53)**, 238 and 82 pairs. Counting whales that move slowly too, it is +0.12 (-0.02 to +0.30).
+- **An error in depth that goes with the place?** Less the usual depth at the same bearing and range, opposite ways still give +0.44 (+0.16 to +0.72).
+- **One side of the recorder?** Whales on two sides that swim opposite ways share a depth, +0.73 (+0.19 to +1.35, test seasons).
+- **One day?** Without any single station-day of the test the depth on opposite ways stays at +0.38 to +0.60, and the difference in pace at +0.14 to +0.20.
+- **One season?** In 2019-2020 alone neither stands by itself: depth on opposite ways +0.14 (-0.09 to +0.28), pace difference +0.14 (-0.10 to +0.40). For depth 2017-2018 carries the test.
+
+## What it does not show
+
+- **That the whales on opposite ways are two companies.** Members of one company may cross each other while they hunt. Whales that each have a companion going their own way give the same picture, but only 123 pairs: depth +0.54 (+0.04 to +1.12).
+- **That depth is no more alike in a company.** With two companies [planted](../experiments/moves-together/company-planted.txt) in each day the test finds a difference in only 35% of runs.
+- **What sets the depth.** We saw no prey.
+- **Other sites.** Nearly all pairs come from Blake Escarpment.
+
+**What would refute it:** another site with distances where whales on opposite ways do not share a depth, or where they click as alike as whales on the same way.
+
+[Commands](../experiments/README.md#must-whales-swim-the-same-way-to-be-alike) · [Sources](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)

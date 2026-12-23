@@ -28,3 +28,7 @@ Written 2026-12-23, 13:41 UTC, before pairs were sorted by course in the test se
 - Members of one company may swim opposite ways for some minutes.
 - With two companies [planted](company-planted.txt) in each day the test finds a difference in only 35 to 39% of runs. So "no difference" will prove little.
 - Nearly all data are from Blake Escarpment.
+
+## Outcome
+
+Scored once on 2026-12-23, right after the commit d80277311 ([output](company-test.txt)). **Both held.** Depth of whales on opposite ways +0.55 (+0.18 to +0.92). Pace, same less opposite, +0.17 (+0.02 to +0.39).

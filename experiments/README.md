@@ -24928,6 +24928,21 @@ on 14 dates (.037897) in the original outside-GAL screen. Both scripts
 give 252 triples on 13 dates (.033793, 11 wins) after checking all three
 calls. Use a fresh details path for each run.
 
+## Must whales swim the same way to be alike?
+
+[Page](../discoveries/opposite-ways.md), [plan](moves-together/company-plan.md). **Without the audio**, four minutes with Python 3.11, numpy and matplotlib:
+
+```sh
+cd experiments/moves-together
+python3 company.py test-whales.csv
+python3 company.py development-whales.csv
+python3 company.py test-whales.csv --plant
+python3 company_after.py
+python3 company_figure.py
+```
+
+The first command is the planned test. Expect for depth of whales on opposite ways **+0.55 (+0.18 to +0.92)** and for pace, same way less opposite ways, **+0.17 (+0.02 to +0.39)** ([output](moves-together/company-test.txt), [2018-2019](moves-together/company-development.txt), [planted](moves-together/company-planted.txt), [checks](moves-together/company-after.txt)). The tables come from `hour.py` [above](#an-hour-not-a-moment). No step needs a manual decision.
+
 ## T-798 · Earlier depth
 
 [Result](../theories/failed/depth-trail.md) · [plan](depth-trail-plan.md)
