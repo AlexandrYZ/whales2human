@@ -9629,14 +9629,14 @@ The [plan](positive-control-plan.md) was frozen before any outcome. Expect 31 ex
 
 ## S23 state-label reconstruction
 
-[T-2058](../theories/failed/s23-state-readout.md) asks whether the released depth and buzz fields can reproduce the published categorical state labels better than persistence. This is a partial-proxy audit; regular echolocation probability and pitch are absent.
+[T-2058](../theories/failed/s23-state-readout.md) tests a frozen nearest-centroid classifier using released depth, depth change and buzz presence against previous-state persistence for the S23 categorical state labels.
 
 ```sh
 python3 -I experiments/s23_state_readout.py "$D/S23/spermwhale_sonar_state_series.csv"
 python3 -I experiments/s23_state_readout_check.py "$D/S23/spermwhale_sonar_state_series.csv"
 ```
 
-Both standard-library scripts check the pinned S23 SHA-256. Rows labeled as post-exposure phases are excluded before forming adjacent-minute pairs. Expect 5,293 eligible rows from all 12 tags; macro accuracy 0.513263 for the proxy classifier and 0.859258 for previous-state persistence. The independent recount reproduces every tag count and the confusion table. No source rows are published.
+Both standard-library scripts check the pinned S23 SHA-256. Rows labeled as post-exposure phases are excluded before forming adjacent-minute pairs. Expect 5,293 eligible rows from all 12 tags; macro accuracy 0.513263 for nearest centroid and 0.859258 for previous-state persistence. The independent recount reproduces every tag count and the confusion table. The [post-hoc review comparison](https://github.com/DenisSergeevitch/whales2human/pull/2058#pullrequestreview-6488423582) used nearest neighbors on the same proxy data and is separate from this replay. No source rows are published.
 
 ## Continuous positive control
 
