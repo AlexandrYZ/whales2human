@@ -56,3 +56,12 @@ curl -fsSL "https://raw.githubusercontent.com/alitsvin/whales2human/a8c184edf17c
 python3 -IB experiments/id_fourreject.py ../inputs "$tmp/base.csv"
 git diff --exit-code -- experiments/id-fourreject-*.csv
 ```
+
+## Timing transfer
+
+A [second plan](id-fourtime-plan.md) tested whether pair durations and
+overlap improved screening of the extreme pairs across corpora.
+[The transfer failed](id-fourtime.md). At equal per-file quotas the
+timing model retained 24 exact Remote and 25 S04 groups, versus 25
+and 22 using levels and 34 and 23 with the simple gap. Probability
+error increased on S04.
