@@ -2810,6 +2810,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1582](https://github.com/DenisSergeevitch/whales2human/pull/1582) · No discovery changed. [T-1582 · Spaced feeding attempts](theories/failed/buzz-spacing-motion.md) missed the predicted increase on the only nearby pair. No listener check passed.
 
+*Reviewed 2026-12-22 in [#PR](PRURL). No discovery changed. [Who turns first?](theories/failed/who-turns-first.md) asks whether one whale of a pair is always the first to change course. Not shown in seven pairs (p .059); a steady delay of 15 minutes would mostly have been found, 10 minutes in about half of the tries. No progress check moves.*
+
 *Reviewed 2026-12-22 in [#PR](PRURL). No discovery changed. [Must they meet to turn?](theories/failed/meet-to-turn.md) asks whether companions must be up together to change course together. Not shown: agreement +0.75 with little joint time and +0.66 with much (p .33). An advantage of up to 0.16 is not excluded. No progress check moves.*
 
 *Reviewed 2026-12-22 in [#PR](PRURL). No discovery changed. [Towards the companion](theories/failed/towards-companion.md) tests whether a whale heads towards its companion in the next hour. Not shown (-0.8%, p .93, 762 moments), and strangers pass such a test too often unless the whale's longer past is known. No progress check moves.*
