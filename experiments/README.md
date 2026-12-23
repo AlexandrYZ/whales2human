@@ -41259,6 +41259,18 @@ Checks S160W SHA-256 before parsing. Expect final line `recount 79 -10.24 42`.
 The second implementation selects by timestamps and enumerates six patterns
 instead of indexing by clock offset and testing the gap.
 
+## Towards companion
+
+[Result](../theories/failed/towards-companion.md) · [Plan](towards-companion/plan.md) · [Expected output](towards-companion/output.txt).
+Needs `gps.csv` from the [Movebank archive](https://doi.org/10.5441/001/1.rj857167) in `$D/GOC`, checked by hash. Python 3.12.16, numpy 2.2.6, pandas.
+
+```sh
+P="$D/env/bin/python"; E=experiments/towards-companion; G="$D/GOC/gps.csv"
+"$P" $E/company.py way "$G" --plan
+"$P" $E/company.py way "$G"
+"$P" $E/extra.py way "$G"
+"$P" $E/strangers.py "$G"
+
 ## Companion course
 
 [Result](../theories/failed/companion-course.md) · [Plan](companion-course/plan.md) · [Expected output](companion-course/output.txt).
@@ -41272,6 +41284,8 @@ P="$D/env/bin/python"; E=experiments/companion-course; G="$D/GOC/gps.csv"
 "$P" $E/recount.py "$G"
 "$P" $E/review.py "$D"
 ```
+
+About three minutes in all on six cores. Expect -0.8%, p .93, `not shown`.
 
 Under two minutes in all. Expect -1.1%, p .90, `not shown`.
 

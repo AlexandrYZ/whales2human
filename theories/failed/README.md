@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-NEW · Towards the companion](towards-companion.md) | The direction to a companion within 5 km did not improve the forecast of the next hour (-0.8%, p = .93). Strangers pass a loose version of this test in 12 to 18% of tries. | Test pairs that part and meet again, with sound. |
 | [T-NEW · Companion's course](companion-course.md) | The course of the nearest companion in the last hour added nothing shown to a forecast that knows the whale's own past (-1.1%, p = .90). | They change within the same hour. Forecast in minutes, with positions every minute. |
 | [T-NEW · First down, other whales](first-down-again.md) | Going to the depth of a hunting companion was not repeated by the rule (+15%, p = .059, 67 hunts). One date carries it. Power for this size was 19%. | New pairs with pressure, sound and a checked clock. |
 | [T-1605 · Common calls wear down like common words](worn-words.md) | One type is not shorter in the clan that uses it more: +6.1% in the Pacific (p .90), −4.3% off Dominica (p .16). | Compare one type with itself between groups, with the group as the unit. |
