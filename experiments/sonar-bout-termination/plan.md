@@ -34,3 +34,7 @@ The pre-score clock check passed: `rdata` 1.0.0 returns the R `POSIXct` column a
 ### Dated implementation correction before outcome scoring · 2026-12-23
 
 A first structural run returned no exposure episodes because my draft parser incorrectly treated the authors' `fitBool_exposures` sample mask as a row-level exposure label when forming pre-exposure baseline minutes. T-478 defines baseline as `fitBool_baseline` with `TS`, `SEL_max_incr`, and `NS` all false, before the first marked session; it does not exclude rows simply because the exposure fit mask is true. I will use that already-published mapping. The failed run emitted no episode or outcome scores; no test rule or threshold changed.
+
+### Dated scoring correction · 2026-12-23
+
+The independent row-based recount found one event omitted by the first scorer because its coverage guard mistakenly required 14 further minutes after the end of the full sonar episode instead of after the predeclared forecast time at episode onset. The plan requires continuous coverage only from onset through minute +13. The initial scorer result is withdrawn; the frozen eligibility and outcome rules are unchanged. I corrected the guard to onset +13 before recomputing, and retain the earlier output for audit.
