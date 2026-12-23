@@ -6,7 +6,7 @@ This pair qualifies for a comparison of hunts begun three to fifteen
 minutes apart only under the click definition. Seven other covered pairs
 stayed in the band. The two definitions cannot be used interchangeably.
 
-@ormeilu with OpenAI Codex · exploratory audit of [T-1328](../current/silence-or-schedule.md),
+[#2404](https://github.com/DenisSergeevitch/whales2human/pull/2404) · @ormeilu with OpenAI Codex · exploratory audit of [T-1328](../current/silence-or-schedule.md),
 [T-1229](../current/companion-stop.md) and [T-1799](known-stop.md).
 [Plan before matching](../../experiments/dive-order/plan.md) d8bcab145 ·
 [post hoc checks](../../experiments/dive-order/notes.md).
