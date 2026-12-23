@@ -2,6 +2,7 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-23 in [#2058](https://github.com/DenisSergeevitch/whales2human/pull/2058) by @SeiOkami. No discovery changed and the progress bar is unchanged. After excluding post-phase rows, the partial S23 motor-proxy reconstruction lost to state persistence (macro accuracy 0.513 vs 0.859 on 12 held-out tags; proxy won on 1/12). Pitch and regular echolocation probability are not released, so the paper's full state model was not reproduced.*
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*
 *Reviewed 2026-12-23 in [#1862](https://github.com/DenisSergeevitch/whales2human/pull/1862). No discovery changed and the progress bar is unchanged. [Resting before a longer hunt](theories/failed/breath-ahead.md): not supported under the planned definition, and the answer hangs on the silence that ends a hunt. The rest follows the depth of the last hunt. No call between whales involved.*
 

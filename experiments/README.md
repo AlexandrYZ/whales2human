@@ -9237,6 +9237,18 @@ python3 -I experiments/positive_control.py "$D/S23/spermwhale_sonar_state_series
 ```
 
 The [plan](positive-control-plan.md) was frozen before any outcome. Expect 31 exposure and 4 control period starts; **1 exposure and 1 control scored**; verdict *FAILS* for both outcomes. Lines after `EXPLORATORY` were added afterwards. They show 5 of 6 whales with a lower buzz share during exposure, and the looser design at **5 cues, O 4, E 1.93, p 0.0683**. A second implementation written only from the plan reproduced the planned counts.
+
+## S23 state-label reconstruction
+
+[T-2058](../theories/failed/s23-state-readout.md) asks whether the released depth and buzz fields can reproduce the published categorical state labels better than persistence. This is a partial-proxy audit; regular echolocation probability and pitch are absent.
+
+```sh
+python3 -I experiments/s23_state_readout.py "$D/S23/spermwhale_sonar_state_series.csv"
+python3 -I experiments/s23_state_readout_check.py "$D/S23/spermwhale_sonar_state_series.csv"
+```
+
+Both standard-library scripts check the pinned S23 SHA-256. Rows labeled as post-exposure phases are excluded before forming adjacent-minute pairs. Expect 5,293 eligible rows from all 12 tags; macro accuracy 0.513263 for the proxy classifier and 0.859258 for previous-state persistence. The independent recount reproduces every tag count and the confusion table. No source rows are published.
+
 ## Continuous positive control
 
 [T-1417](../theories/failed/continuous-pos-control.md) tests a non-eligibility-gated 1-step kinematic forecasting positive control across [S23](../SOURCES.md#s23-norway-sonar-states), [S148M 2016–2017](../SOURCES.md#s148m-norwegian-minute-records), and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags).

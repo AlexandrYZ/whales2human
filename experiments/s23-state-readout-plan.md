@@ -30,10 +30,10 @@ The partial proxies count as a useful reproduction signal only if macro accuracy
 
 **Dated implementation correction before corrected scoring (2026-12-23).** Review found the first scorer did not apply the planned post-phase exclusion. Its preliminary output is discarded as an implementation error. The corrected primary scorer and independent checker filter `experiment` labels starting with `post` before constructing adjacent-minute pairs. Features, comparator, threshold and grouping are unchanged; all final counts below use the corrected eligible denominator.
 
-After a verified Draft authorizes scoring, implement a standard-library-only, single-threaded checker in `experiments/s23_state_readout.py` and run from the worktree root:
+Run the standard-library-only, single-threaded scorer and independent checker from the worktree root:
 
 ```sh
 python -I experiments/s23_state_readout.py PATH_TO_STAGED_S23_CSV
 ```
 
-The checker must verify the pinned SHA-256 before parsing and print the fixed denominator, held-tag predictions, confusion table, and per-tag and macro comparisons. No results were computed before this plan.
+Both programs verify the pinned SHA-256 before parsing and print the fixed denominator, confusion table, and per-tag and macro comparisons. No outcome score was computed before the first plan commit; the discarded implementation output and correction are documented above.
