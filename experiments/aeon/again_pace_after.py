@@ -66,8 +66,8 @@ if __name__ == "__main__":
         k = np.isfinite(r[p]).all(1)
         m = np.nanmean(r[np.unique(p[k])])
         score(lab, d, np.clip(r - m, -P.CUT, P.CUT), p, k=k)
-    print("FIRST AND SECOND TRY TOGETHER, each recorder with its own middle. No confirmation")
-    d, p, y, _ = ready(["inner-pace.csv", "again-pace.csv"])
-    N, M = score("eight recorders inside the Gulf", d, y, p)
+    print("EVERYTHING INSIDE THE GULF TOGETHER, each recorder with its own middle. No confirmation")
+    d, p, y, _ = ready(["inner-pace.csv", "course-pace.csv", "again-pace.csv"])
+    N, M = score("eleven recorders", d, y, p)
     drop = [(N.sum() - a) / (M.sum() - b) for a, b in zip(N, M)]
     print(f"  without any one week: {min(drop):+.2f} to {max(drop):+.2f}")
