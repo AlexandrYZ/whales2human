@@ -6,7 +6,7 @@ import warnings
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from decimal import Decimal
-from itertools import accumulate
+from itertools import accumulate, pairwise
 from pathlib import Path
 
 import numpy as np
@@ -32,21 +32,27 @@ def inventory(root, norway):
     print("H2 contexts", len(rows), "dates", len({r["date"] for r in rows}), "timing", dict(times))
 
     voices = defaultdict(list)
+    seen, unknown = set(), Counter()
     with parent.table(root, "retag.csv") as f:
         reader = csv.DictReader(f)
         for i, r in enumerate(reader, 2):
             tag = r["REC"][2:6]
+            seen.add(tag)
+            if not r["Focal"]:
+                unknown[tag] += 1
+                continue
             if int(r["Whale"]) > 1 and float(r["Focal"]) == 0 and int(r["IDN"]) == 0:
                 long = r["guy_coda_type"].strip() == "1+1+3" and Decimal(r["Duration"]) >= Decimal("1.075")
                 voices[tag, r["REC"], r["Whale"]].append((Decimal(r["TsTo"]), i, long))
     counts = {tag: Counter() for tag in TAGS}
-    for tag, _, _ in sorted(voices):
+    print("H3 unknown focal excluded", dict(unknown))
+    for tag in sorted(seen):
         counts.setdefault(tag, Counter())
     for (tag, _, _), calls in voices.items():
         calls.sort()
         for j in range(len(calls)-7):
             block = calls[j:j+8]
-            if all(0 < b[0]-a[0] <= 12 for a, b in zip(block, block[1:])):
+            if all(0 < b[0]-a[0] <= 12 for a, b in pairwise(block)):
                 delta = sum(r[2] for r in block[4:])-sum(r[2] for r in block[:4])
                 counts[tag][np.sign(delta)] += 1
     print("H3 tag decrease tie increase")

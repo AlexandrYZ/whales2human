@@ -27,3 +27,8 @@ Proceed to report the predictive errors without changing any threshold.
   regardless of click count. Never score a departure without roles.
 * The different arms have different estimands. We will not combine
   p-values or promote the strongest observed trend as a discovery.
+
+The extended H3 inventory stopped before H1 scoring on a blank Focal
+field. All 157 blank records belong to 133b. They cannot establish an
+external call. Retain the tag in the inventory and exclude these rows,
+as the original Focal=0 rule requires. No H1 tag has a blank.
