@@ -5,15 +5,23 @@ any score of the planned split. Data: [S02](../../SOURCES.md#s02-pacific-codas)
 (Hersh, Gero, Rendell, Cantor, Weilgart and colleagues), SHA-256
 `96bbf264…acf`, which matches `experiments/inputs.sha256`.
 
-**Verdict: BROKEN under the planned rule.** Unseen Pacific encounter blocks
-reach 0.7515, below the 0.80 line. **Post hoc, the break comes mostly from the
-rule, not from the new encounters.** The same rule scores only 0.7836 on the
-codas it was trained on, so unseen encounters cost about three points. A
-5-nearest-neighbour rule on the gaps, also post hoc, reaches 0.8829 on the
-same held-out blocks. By the plan's wording this re-check fails the
-**Hear · transferred** check, and the **Hear** row (3 of 4) is the one
-affected. We leave the level to the maintainer, because the post hoc
-diagnostics place the failure in the template rule.
+**Verdict: BROKEN under the planned rule.** The #1948 template rule does not
+reach 0.80 on S02. It scores 0.7515 on unseen Pacific encounter blocks.
+*Added post hoc:* the same rule scores only 0.7836 on the codas it was
+trained on, which is already below the 0.80 line. The planned break therefore
+says that this rule does not fit how the S02 types are cut. It says little
+about whether the types hold on new encounters. For this rule, unseen blocks
+cost 3.2 points (0.7836 → 0.7515).
+
+By the plan's wording, the re-check fails the **Hear · transferred** check, and
+the **Hear** row (3 of 4) is the one affected. Post hoc checks, made after the
+verdict and after a blind review, point the other way. A 5-nearest-neighbour
+rule restricted to the same library types scores 0.8678 on all held-out codas
+and reaches 0.80 in all 7 named clans. Under the plan's thresholds that would
+be QUALIFIED, not BROKEN. Those rules were chosen after the result.
+**Our proposal: Hear stays at 3 of 4, with its status qualified, not
+withdrawn.** We have not edited `assets/progress.json`. The maintainer decides
+whether the planned break or the post hoc reading governs.
 
 ## What was tested
 
@@ -59,7 +67,9 @@ codas carry a label outside their fold's library and count as misses.
 - P3 (tempo adds ≥ 0.02, lower bound > 0): passes.
 - P4 (every clan group with ≥ 500 codas ≥ 0.80): **fails**. Only PO
   (0.8283) and REG (0.8072) reach it. FP 0.7211, PALI 0.7173, RI 0.7069,
-  SH 0.7029, SI 0.6716 and the 600 codas without a clan 0.7017 do not.
+  SH 0.7029, SI 0.6716 and the 600 codas without a clan 0.7017 do not. The
+  "none" group mixes unlabelled rows and is not a clan. Over the 7 named clans
+  the count is 2 of 7.
 - Accuracy < 0.80, so the planned verdict is **BROKEN**.
 
 Other planned figures: without the largest block (CHL_N from 2000-04-09,
@@ -108,13 +118,75 @@ and later years at 0.91 ([#1948 post hoc](../hear-catalogue/posthoc2.txt)). One 
 fit how the S02 types are cut. Those labels come from a clustering of the
 whole archive, and a type there can be curved or several-lobed in gap space.
 A rule that follows the training codas more closely recovers the labels on
-unseen blocks at 0.88, and splitting encounters gains only 2.6 points more,
-as (e) against (c) shows. So the Pacific types are largely reproducible on
+unseen blocks at 0.88. For that 5-NN rule, scoring on unseen blocks rather
+than on random coda folds costs 2.6 points, (e) against (c). This is a
+different quantity from the 3.2-point in-sample gap of the planned rule. So the Pacific types are largely reproducible on
 new encounters from rhythm and tempo. The single-template catalogue rule that
 carried the Caribbean result does not transfer at the same bar. These
 diagnostics were chosen after the verdict and k = 5 was not tuned or varied,
 so they qualify the break and do not reverse it. Even (c) misses the 0.90
 CONFIRMED line.
+
+## Post hoc checks after a blind review (not in the plan)
+
+A reviewer subagent that had not seen our reasoning read the branch, reran
+every command and matched every quoted number. It found nothing that changes
+the planned verdict. Its points and our responses follow. All earlier output
+above is unchanged. The new checks are in `hear_transfer_review.py`. That
+program reuses only the separately written recount code, not the main scorer
+or the first post hoc script.
+
+1. *The break tests the rule's fit, not transfer.* We agree. The in-sample
+   ceiling now sits beside the verdict at the top of the page, and we propose a
+   qualified status, not a withdrawal (see below).
+2. *The recount covered only the primary.* Separate code (cKDTree 5-NN, csv
+   reader) now recounts the in-sample ceiling, **0.7836**, and the 5-NN on
+   absolute gaps, **0.8830** against 0.8829 (ties are broken by label in
+   both, so one or two codas with equal distances differ). It also recounts
+   S1, **0.6501**, and S2, **0.7376** on 10,544 library labels and 0.6202 on
+   all codas. The recount's bootstraps use new seeds.
+3. *The 5-NN comparison was not like-for-like.* The first 5-NN trained on
+   every label, while the planned rule used library types only. Restricted to
+   library types (≥ 20 training codas in the fold), with out-of-library labels
+   counted as misses as in the plan:
+
+   | Rule (block folds) | All codas | Library labels | Block 95% | Area 95% |
+   | --- | ---: | ---: | --- | --- |
+   | Planned template rule | 0.7515 | 0.7702 | 0.7259–0.7737 | 0.7209–0.7860 |
+   | 5-NN, all labels | 0.8830 | 0.8893 | 0.8655–0.8985 | 0.8689–0.9089 |
+   | 5-NN, library types only | **0.8678** | 0.8894 | 0.8511–0.8857 | 0.8567–0.8958 |
+
+   Per named clan, 5-NN on library types gives FP 0.837, PALI 0.815, PO 0.898,
+   REG 0.881, RI 0.881, SH 0.877 and SI 0.836: 7 of 7 reach 0.80. The planned
+   rule reaches 0.80 in 2 of 7. Scored with the plan's P1, P2 and P4, the
+   library-type 5-NN would be **QUALIFIED**. It fails P1, misses 0.90 and
+   passes P4. k = 5 was not varied, and the rule was chosen after the verdict.
+4. *Blocks are not fully independent.* Clans and social units recur across
+   blocks. An **area-cluster bootstrap** (resampling the 23 `loc` values)
+   widens the planned rule's interval to 0.7209–0.7860. That interval is still
+   wholly below 0.80, so the planned verdict does not depend on the block
+   bootstrap. Same-unit leakage would inflate accuracy, not lower it.
+5. *Missing related PRs.* We add them below.
+6. *The bar handling was inconsistent.* We now state one proposal in every
+   record. By the plan the check fails this re-check. Because the rule cannot
+   reach the break line even in-sample, we propose Hear stays at 3 of 4 with a
+   qualified status. The maintainer decides, and `assets/progress.json` is not
+   edited.
+7. *Wording.* We now separate the 3.2-point and 2.6-point figures and note
+   that "none" is not a clan.
+
+Related open PRs added after review. None of them scores type recovery on
+held-out Pacific encounters:
+
+- #99 (T-99): patterns at click four forecast coda length on held-out dates
+  and years. A length or ending forecast, not type assignment.
+- #776 (T-776): a four-click rhythm template classifies sex across families
+  at 39%. A different label (sex) and population, with templates as the
+  method.
+- #67 (W04): the fourth-click rule by Pacific clan. Coverage-limited and about
+  length, not types.
+- #1980 (T-1980): whether clan-specific tempo from typed 3–10-click S02 calls
+  predicts long untyped calls. It uses the labels as given.
 
 ## What this does and does not show
 
@@ -137,11 +209,13 @@ CONFIRMED line.
 
 The **Hear** row's **transferred** check, which the table counts as passed,
 fails this planned re-check. The pre-declared consequence is Hear 3 → 2 of 4,
-subject to the maintainer. We have not edited `assets/progress.json`. Our
-post hoc diagnostics suggest that a qualified wording fits better than a
-withdrawal: "Pacific types are recovered on unseen encounters at about 0.88 by
-a nearest-neighbour rule, and at 0.75 by the Caribbean template rule". The
-maintainer decides. A clean confirmation would need a nearest-neighbour or
+subject to the maintainer. *Revised post hoc after review:* the rule's
+in-sample ceiling (0.7836) is below the break line, and a like-for-like 5-NN
+reaches 0.8678. We therefore **propose that Hear stay at 3 of 4 with a
+qualified status**, for example: "Pacific types are recovered on unseen
+encounters at 0.87 by a nearest-neighbour rule (post hoc) and at 0.75 by the
+Caribbean template rule (planned)". We have not edited
+`assets/progress.json`. The maintainer decides. A clean confirmation would need a nearest-neighbour or
 mixture rule frozen in advance and scored on Pacific encounters outside S02,
 or on S02 types relabelled by a team blind to the clustering.
 
@@ -153,7 +227,12 @@ Set `D` to the folder holding `pacific_coda_data.csv`.
 python3 -I experiments/hear_transfer.py $D/pacific_coda_data.csv
 python3 -I experiments/hear_transfer_recount.py $D/pacific_coda_data.csv
 python3 -I experiments/hear_transfer_posthoc.py $D/pacific_coda_data.csv
+python3 -I experiments/hear_transfer_review.py $D/pacific_coda_data.csv
 ```
+
+The last command was added post hoc after review. Expect R1 0.7836. Then the
+table rows 0.7515 / 0.8830 / 0.8678 with the intervals above, 2/7 and 7/7
+named clans, S1 0.6501, and S2 0.7376 and 0.6202.
 
 Expect `VERDICT (Hear . transferred re-check): BROKEN` at 0.7515, S1 0.6501,
 S2 0.7376, then `RECOUNT VERDICT: BROKEN`, then the post hoc lines (a) 0.7836
