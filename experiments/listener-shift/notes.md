@@ -49,3 +49,11 @@ Two concentration checks follow, with no vote on the verdict.
    use of rows, not independent animals. For H4 construct two synthetic
    event histories with identical per-minute stroke counts but opposite
    before/after differences. No new biological endpoint.
+
+Keeping only the first retained return in a chain improved on ridge
+history in both panels (+5.32%, +7.01%) but still lost to zero. This
+was found after scoring. Challenge it with the unchanged pre-band,
+pre-cue and decoy comparisons. To isolate whether the rich baseline
+itself was weak, also predict Y = s times the training weighted mean
+of sY (no intercept or other feature), versus zero, using the same
+folds, on first returns only. No replacement of the primary test.
