@@ -67,3 +67,9 @@ false assignments to type newcomers. It also withheld 14 correct
 returns and six incorrect return choices. All 13 intercepted type
 arrivals came from two dates, with the correct alternative suggested
 only five times. None of the six first-ID errors was prevented.
+
+[Same-peer pace comparison](id-pacerevisit.md) found seven ID pairs
+that shared a coda type on one date and another type on a later date.
+The same label had the shorter mean duration in two pairs. Four pairs
+relied on at least one single-call mean. The data are too sparse to
+claim a reversal.
