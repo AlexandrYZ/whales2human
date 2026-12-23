@@ -32,3 +32,20 @@ The extended H3 inventory stopped before H1 scoring on a blank Focal
 field. All 157 blank records belong to 133b. They cannot establish an
 external call. Retain the tag in the inventory and exclude these rows,
 as the original Focal=0 rule requires. No H1 tag has a blank.
+
+## After seeing the scores · 2026-12-23
+
+Both panels lost to history and predicting zero. No threshold changes.
+Two concentration checks follow, with no vote on the verdict.
+
+1. Refit H1 keeping only the earliest retained return in each original
+   chain. Separately refit on the strict rows that also had a far pulse
+   flag on the return. Report survivors and both signs. The pulse screen
+   can select unusually easy or late-in-deployment calls. It does not
+   identify a source.
+2. Count the largest possible number of non-overlapping H3 blocks with a
+   nonzero change within each voice (earliest finish first, no shared
+   calls within a voice). Report primary tags only. This measures repeat
+   use of rows, not independent animals. For H4 construct two synthetic
+   event histories with identical per-minute stroke counts but opposite
+   before/after differences. No new biological endpoint.
