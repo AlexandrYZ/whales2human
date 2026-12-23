@@ -44,6 +44,10 @@ Whales of a group are often about equally far from the lander. If depth goes wit
 **So the planned test does not show a shared depth beyond range.** Without its heaviest day nothing is left. The two other seasons do show one, and there range explains nothing. But one of them was used for exploring, and the other belongs to a pull request that is still open. We do not know why depth goes with range in 2019-2020 only. **These comparisons were made after all three scores**, so a shared depth beyond range still waits for a planned test.
 Tables: 2018-2019 [every whale and minute](../experiments/adeon/first-minutes.csv) and [every pair](../experiments/adeon/first-pairs.csv), 2019-2020 as above, 2017-2018 in [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522).
 
+## Is it one echo for two whales?
+
+No. @NikitaZhidkov asked whether the echo of one whale was paired with the clicks of another, or one whale split into two tracks ([#2370](https://github.com/DenisSergeevitch/whales2human/pull/2370)). That can happen only to pairs close together in direction. Pairs at least 20 degrees apart are alike as well, +0.19 (0.03 to 0.42) beyond strangers over 2017–2018 and 2019–2020. [Shared depth by angle](depth-by-angle.md).
+
 ## The forecast does not settle it
 
 Two readers found faults in our first version.

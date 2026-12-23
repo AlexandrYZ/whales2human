@@ -1,0 +1,8 @@
+all: 3268 pair-minutes, 47 days, real minus strangers +0.177 (+0.04 to +0.38)
+20 degrees and more: 2361 pair-minutes, 35 days, real minus strangers +0.200 (+0.04 to +0.41)
+5 to 10 degrees: 415 pair-minutes, 27 days, real minus strangers +0.167 (-0.05 to +0.48)
+30 degrees and more: 2007 pair-minutes, 28 days, real minus strangers +0.187 (+0.00 to +0.43)
+planted in pairs under 10 degrees, on top of what is there: a share given the partner's depth
+  10%: 415 pair-minutes, 27 days, real minus strangers +0.234 (+0.03 to +0.50)
+  30%: 415 pair-minutes, 27 days, real minus strangers +0.490 (+0.23 to +0.77)
+  50%: 415 pair-minutes, 27 days, real minus strangers +0.504 (+0.27 to +0.81)

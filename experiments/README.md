@@ -14899,6 +14899,17 @@ python3 same_range.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb70
 
 Expect +0.3503 for real pairs, +0.2144 for strangers and +0.1358 (-0.1251 to 0.5451) for the difference, -0.0136 without 15 June 2020. `first` reads the tables of the exploratory season 2018-2019: +0.4124, -0.0037 and +0.4160 (0.2046 to 0.6482). The forecast falls from +0.1311 to +0.0742 and +0.0436.
 
+## One echo for two whales
+
+[T-2370](../discoveries/depth-by-angle.md) · [plan](one-echo/plan.md) · [program](one-echo/score.py), [output](one-echo/output.txt) · [second program](one-echo/check.py), [output](one-echo/check.txt). Python 3.11 or newer, standard library only, no download. Reads the four tables of [shared depth](#shared-depth) in `adeon/`.
+
+```sh
+python3 -I experiments/one-echo/score.py    # 1 s
+python3 -I experiments/one-echo/check.py    # about 20 s
+```
+
+Expect `PRIMARY, 20 degrees and more: 2361 pair-minutes, 35 days; real +0.30, strangers +0.12, E +0.19 (+0.03 to +0.42)` and `VERDICT: not a borrowed echo or a split track`. Fixed seeds, no manual step.
+
 ## T-1692 Opposite depth cues
 
 When the current neighbours and the older layer straddled a whale,

@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SEASONS = {"2019-2020": ("vertical-minutes.csv", "heading-pairs.csv"),
            "2017-2018": ("season-minutes.csv", "season-pairs.csv")}
 LANDER = dict(ble=868.0, sav=790.0, wil=460.0, chb=401.0, jax=317.0, hat=291.0, vac=212.0)
-STEPS = ((5, 10), (10, 20), (20, 45), (45, 181))
+STEPS = ((0, 5), (5, 10), (10, 20), (20, 45), (45, 181))
 HEAVY, NEAR_RANGE, LEAST = "ble20200615", 0.10, 20
 
 
@@ -113,6 +113,7 @@ def main():
     parts.append(show("  without 15 June 2020", [r for r in wide if r["day"] != HEAVY])[0])
     for day, n in collections.Counter(r["day"] for r in wide).most_common(1):
         parts.append(show(f"  without the heaviest day here, {day} ({n})", [r for r in wide if r["day"] != day])[0])
+    show("  after the score: no whale within 500 m of the lander", [r for r in wide if min(r["far"]) >= 500])
     days = collections.defaultdict(list)
     for r in wide:
         days[r["day"]].append(r)
@@ -127,7 +128,7 @@ def main():
             diff.append(sum(q[0][0] for q in p) / sum(q[0][1] for q in p) - sum(q[1][0] for q in p) / sum(q[1][1] for q in p))
     diff.sort()
     dlo, dhi = diff[int(.025 * len(diff))], diff[int(.975 * len(diff))]
-    print(f"5 to 10 degrees minus 20 and more: {E(near) - e:+.2f} ({dlo:+.2f} to {dhi:+.2f})")
+    print(f"below 10 degrees minus 20 and more: {E(near) - e:+.2f} ({dlo:+.2f} to {dhi:+.2f})")
     print("delays within 2% of each other, real pairs and strangers at the same ranges:")
     for a, b in STEPS:
         s = [r for r in rows if a <= r["angle"] < b]

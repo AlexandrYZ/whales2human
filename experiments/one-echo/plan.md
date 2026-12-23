@@ -42,3 +42,8 @@ Counted before this plan, without looking at depths:
 Reported anyway: four steps of angle; 45 degrees and more; days weighted equally; without 15 June 2020; and how often the two delays agree within 2%, against pairs of strangers. A borrowed echo should make a peak there.
 
 The delay is not in the tables. It is recovered from depth z and the median range r as (−r + √(r² + 4·H·z)) / c, the inverse of the formula in [vertical.py](../adeon/vertical.py), with their lander depth H and c = 1,500 m/s. The change of range within a track is not in the tables, so this is approximate and can blur a peak. A missing peak proves little.
+
+## Notes added after scoring
+
+- **2026-12-23, a wrong sentence.** `degrees_apart` is the difference in bearing. The authors' entry rule, 5 degrees, is an angle in three dimensions. So 89 of the 2,174 pairs have bearings closer than 5 degrees. They are "close in direction" and belong with the pairs under 10 degrees. Our first output called that whole group "5 to 10 degrees" in the comparison line. The label is corrected and a line for under 5 degrees added. No number of the rule changes.
+- **Added after the score:** pairs of at least 20 degrees without whales within 500 m of the lander, where the 4 degrees allow the widest bearings.
