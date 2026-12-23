@@ -29,3 +29,18 @@ If fewer than 60 pairs of either kind are found in one recording, the first has 
 If 1 and 4 disagree, we call the question open. Measures 1 to 3 stay as they are.
 
 **Limits known now.** Whales far away change their bearing slowly, so their way is uncertain and the difference comes out too small. With [shuffled paces](elsewhere-planted.txt) and +0.12 planted, the second test finds it in 78% of runs at the size of the exploratory set.
+
+## Outcome, 23 December 2026, 15:21 UTC
+
+Scored once, [output](gulf.txt) and [whales that are two for certain](gulf-certain.txt). The usual fit of the array held at all five recorders, so the ring-only fit was not used. **We predicted that it would hold. It is open.**
+
+| Same way less opposite ways, 95% | | By the rule |
+| --- | --- | --- |
+| 1. One recording, 61 and 28 pairs | +0.50 (-0.05 to +1.24) | **No verdict**, fewer than 60 pairs of one kind |
+| 2. Up to 1.5 hours apart, 557 and 252 pairs | +0.24 (-0.05 to +0.59) | Not confirmed |
+| 3. Against, upper end of 1 below +0.17 | no | Not refuted |
+| 4. Two whales for certain, 195 and 121 pairs | -0.02 (-0.29 to +0.22) | **Not confirmed** |
+
+The two parts of the fourth disagree: +0.50 in one recording, -0.15 (-0.45 to +0.11) for a later whale that comes from behind. We had judged the number of pairs by hours with clicks, and most of those hours held one whale.
+
+**A flaw in the fourth measure, seen after the score.** A later whale from behind is not always another one. A whale that turned back is behind as well, on the opposite way and with its own pace. That makes whales on opposite ways too much alike and can hide a difference. So the fourth measure does not speak against the finding. It does not support it either.
