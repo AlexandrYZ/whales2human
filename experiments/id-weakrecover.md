@@ -63,3 +63,18 @@ The earlier [single-recorder spectral veto](id-lagtag.md) kept
 120 correct of 122 at its own operating point. The two fewer errors
 here come at a different output volume. The 120 correct answers
 represent 42% of the 286 queries with an available track.
+
+## What changes outside the original review batch?
+
+[Earlier cutoffs](id-weakquota.md) admitted errors. On [separate dates](id-weakfuture.md)
+the historical threshold retained 16 correct calls instead of 38, all on
+one day. Both rules accepted one false link when the correct seed was
+hidden. Natural and masked trials are separate challenges.
+
+At equal volume the [local spectral comparison](id-weakspectrum.md)
+gave 120/122 versus 122/122 for the waveform. The [union](id-weakunion.md)
+gave 179/181 versus 180/181 for waveform alone. With [ungrouped receiver
+peaks](id-weakraw.md), sparse and dense inputs gave 112/116 and 68/73.
+[Hiding seeds](id-weakrawmask.md) exposed two and eight false links
+respectively. These tests evaluate agreement with local tracks. They
+cannot establish who produced the clicks.
