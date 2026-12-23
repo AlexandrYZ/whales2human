@@ -44,3 +44,7 @@ Its own earlier course +0.51 (0.36 to 0.63). Another whale's +0.12 (-0.13 to +0.
 - **No contact.** Others that add something may meet the same current, slope or food. That is a shared situation, not a signal.
 - A drift is not a course. Whales nearer than others drift faster, and a whale that swims straight at the recorder does not drift.
 - North of the recorders is unknown, so we do not know which way they swim.
+
+## Outcome, added after the score
+
+Inside the Gulf: rule 1 held, rule 2 held by a hair (+0.27, from +0.003), rule 3 open. At the entrance all three held, against our expectation. Rule 3 had a hole that we saw only afterwards: a drift is measured so badly that another whale seems to add something even if it does not. The [page](../../discoveries/own-course.md) therefore claims rules 1 and 2 only.
