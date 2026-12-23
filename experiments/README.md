@@ -41492,6 +41492,39 @@ python -I experiments/med_stop_check.py ../clall.txt
 
 Two of six B runs ended against 1.67 expected at the same age. Excess .056 missed the .20 target. The second program starts from each B run on its local clock, searches sorted warnings and recovers six opportunities, two ends and 1.667 expected.
 
+## First down
+
+[Result](../theories/current/first-down.md) · [Plan](first-down/plan.md) · [Expected output](first-down/output.txt).
+Needs `accessory.csv.zip` and `gps.csv` from the [Movebank archive](https://doi.org/10.5441/001/1.rj857167) in `$D/GOC`, both checked by hash. Python 3.12.16, numpy 2.2.6, scipy 1.18.1, pandas.
+
+```sh
+P="$D/env/bin/python"; E=experiments/first-down
+"$P" $E/first_down.py "$D/GOC" --plan
+"$P" $E/first_down.py "$D/GOC" --extra
+"$P" $E/recount.py "$D/GOC"
+"$P" $E/break.py "$D/GOC"
+"$P" $E/review.py "$D/GOC"
+"$P" $E/fair.py "$D/GOC"
+```
+
+Under a minute each. The first writes `depth.npz` beside the archive, which `recount.py` reads. Expect +14%, partial r +.174, p .0115.
+
+## First down again
+
+[Result](../theories/failed/first-down-again.md) · [Plan](first-down-again/plan.md) · [Expected output](first-down-again/output.txt).
+Needs `clall.txt` (S429C) in `$D`, checked by hash in the program. Uses `experiments/companion-stop/companion_stop.py`. Python 3.12.16, numpy 2.2.6.
+
+```sh
+P="$D/env/bin/python"; E=experiments/first-down-again
+"$P" $E/again.py "$D/clall.txt" --plan
+"$P" $E/again.py "$D/clall.txt" --extra
+"$P" $E/recount.py "$D/clall.txt"
+"$P" $E/need.py "$D/clall.txt"
+"$P" $E/review.py "$D/clall.txt"
+```
+
+Under a minute each. Expect +15%, p .0586, `not repeated`.
+
 ## First under
 
 [Plan](first-under-plan.md) · [T-1639 · The first shallow crossing](../theories/current/first-under.md) · Python 3.14.8, NumPy 2.5.5 and SciPy 1.18.1.

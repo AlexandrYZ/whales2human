@@ -6,6 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-NEW · First down](first-down.md): a whale that dived while a companion was hunting went 14% of the way to its depth (p = .012), but a common drift of depth passes this test too. Against later dives only p = .09. | Repeat on other whales, then on pairs with sound. |
 | [T-NEW · Course within minutes](course-minutes.md) | Companions off Dominica change course together, loosely, within some ten to twenty minutes (+0.09, p = .005; +0.19 on whole compasses, p = .0001). Sound, slope or prey: not told apart. Test on new dates with whole compasses. |
 | [T-NEW · One hour ahead](one-ahead.md) | In one pair the companion's last hour removed 0.8% of the error of a forecast of the next hour (p = .002). With the best fixes the link is weaker, so it may mend GPS errors. A common course would do that too, and another sea says no. Score the frozen forecast on other lasting pairs. |
 | [T-NEW · Shared turn, second sea](shared-turn-again.md) | One pair in the Gulf of Mexico changed course and speed in the same hour, on 18 days within 25 (+0.71, first sea +0.70). Three pairs were needed, so no verdict. Score two more pairs that stay together. |
