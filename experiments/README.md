@@ -41275,6 +41275,37 @@ P="$D/env/bin/python"; E=experiments/last-minute-new-pair
 
 Expect 0 stays left together, 4 apart and `too few joint departures`. `checks.py` was written after the score.
 
+## Course minutes
+
+[Result](../theories/current/course-minutes.md) · [Plan](course-minutes/plan.md) · [Expected output](course-minutes/output.txt).
+Needs the 13 files named in [inputs.sha256](course-minutes/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`. Python 3.12.16, numpy 2.2.6, scipy 1.18.1.
+
+```sh
+P="$D/env/bin/python"; E=experiments/course-minutes
+"$P" $E/heading_turn.py "$D/S06" --plan
+"$P" $E/heading_turn.py "$D/S06" --extra
+for f in repaired course lags recount recount_same; do "$P" $E/$f.py "$D/S06"; done
+"$P" $E/recount.py "$D/S06" 1200
+"$P" $E/recount_same.py "$D/S06" --all
+```
+
+Each takes seconds. Expect +0.093, p .0049, `they change together`, and +0.193 for whole compasses. Everything after the first two commands was written after the score.
+
+## Coda turn
+
+[Result](../theories/failed/coda-turn.md) · [Plan](coda-turn/plan.md) · [Expected output](coda-turn/output.txt).
+Needs the prh files of S06 in `$D/S06` and the coda table of S19A as `$D/retag.csv`, both checked by hash. `heading_turn.py` is the same file as in `course-minutes`. Python 3.12.16, numpy 2.2.6, scipy 1.18.1, pandas.
+
+```sh
+P="$D/env/bin/python"; E=experiments/coda-turn
+"$P" $E/coda_turn.py "$D/S06" "$D/retag.csv" --plan
+"$P" $E/coda_turn.py "$D/S06" "$D/retag.csv" --extra
+"$P" $E/recount.py "$D/S06" "$D/retag.csv"
+"$P" $E/review.py "$D"
+```
+
+Under a minute each. Expect -0.065, p .8908, `not shown`.
+
 ## Together again
 
 [Result](../theories/failed/together-again.md) · [Plan](together-again/plan.md) · [Expected output](together-again/output.txt).
