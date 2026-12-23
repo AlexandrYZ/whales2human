@@ -1,4 +1,4 @@
-# NEW · Whales an hour apart swim alike a little, and it is not only one whale heard twice
+# T-2311 · Whales an hour apart swim alike a little, and it is not only one whale heard twice
 
 Inside the Gulf of Maine whales of one recording [tend to swim the same way](gulf-course.md). About half of that is there between recordings of one day too. @siriusfreak [asked](https://github.com/DenisSergeevitch/whales2human/pull/2233#pullrequestreview-6483641163) what this is: a situation that lasts for hours, or the same whale heard again?
 
