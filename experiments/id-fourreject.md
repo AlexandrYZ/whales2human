@@ -43,13 +43,16 @@ same recordings and the fourrecover feasibility counts were known.
 
 ## Replay
 
-Use the #2266 recordings, worksheets and local wholebudget table
-at commit 8a49f3902, Python 3.11+, NumPy 2.3.5, SciPy 1.17.1,
+Use the #2266 recordings, worksheets and [#2291 table](https://github.com/alitsvin/whales2human/blob/a8c184edf17cb7416ec09c8a62aafd1c36eccf96/experiments/id-wholebudget.md), Python 3.11+, NumPy 2.3.5, SciPy 1.17.1,
 SoundFile 0.13.1 and xlrd 2.0.2. The script checks source hashes.
 Leading quartet eligibility matched the separate fourrecover
 calculation on all 863 proposals. A separate label comparison and
 file-by-file quota check reproduced the decisions.
 
 ```bash
-python3 -IB experiments/id_fourreject.py ../inputs ../research-id-wholebudget/experiments/id-wholebudget-seconds.csv
+set -eo pipefail
+tmp=$(mktemp -d)
+curl -fsSL "https://raw.githubusercontent.com/alitsvin/whales2human/a8c184edf17cb7416ec09c8a62aafd1c36eccf96/experiments/id-wholebudget-seconds.csv" -o "$tmp/base.csv"
+python3 -IB experiments/id_fourreject.py ../inputs "$tmp/base.csv"
+git diff --exit-code -- experiments/id-fourreject-*.csv
 ```
