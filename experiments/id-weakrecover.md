@@ -94,3 +94,12 @@ interval passed. Windows share recordings and pulses. One [masked
 failure](id-weakbatch.md) illustrates the ambiguity. Two distinct
 receiver marks supported different delays. Excluding visible overlaps
 still admitted the wrong link and removed 27 and 13 correct links.
+
+## External validation boundary
+
+The [overlap audit and proposed event metadata](id-weakexternal.md)
+found no simultaneous pair of distinct recorders at any of the other
+three stations in the selected ADEON manifest (6,922 files). The BLE
+control had 191 nominal overlaps of at least 20 seconds. The broader
+inventory did not verify an independent source label panel for this
+test. Other dates at BLE still share instruments and labeling methods.
