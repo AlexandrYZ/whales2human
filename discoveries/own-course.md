@@ -5,18 +5,18 @@ Inside the Gulf of Maine whales of one recording [tend to swim the same way](gul
 The [spacing of the pulses](own-pace.md#knowing-a-whale-again) in their clicks tells most of these large males apart. So we could ask it of whales that are surely different.
 
 - **A whale keeps its own course for an hour or so.** Its course 12 to 90 minutes earlier foretells the course by +0.49 inside the Gulf and +0.32 at the entrance. +1 is always the way foretold, 0 no relation.
-- **The course of a surely different whale foretells it too, weakly:** +0.27 (0.00 to 0.53) and +0.21 (0.04 to 0.37). Both held by the frozen plan, **the first only just**. Counted in other ways both include 0.
+- **The course of a surely different whale foretells it too, weakly:** +0.21 (0.04 to 0.37) at the entrance. Inside the Gulf +0.27 (0.00 to 0.53), which held by the frozen plan but **is not stable**: other random draws or one week less often bring its interval down to 0. Counted with other weights both include 0.
 - **That the other whale adds something to the own past is not shown.** At the entrance the planned rule says so, but errors of measurement alone would give more than half of it.
 
 So some of the common course is shared by different whales and outlives a recording. **A current, a slope or food would do that. It is no evidence that whales follow or hear each other.**
 
-Owner @abarsegov, with a Claude Code agent. [Plan](../experiments/who/way-plan.md) frozen in a79052b66, before any course was set beside a spacing outside 2022. No second person has checked it.
+Owner @abarsegov, with a Claude Code agent. [Plan](../experiments/who/way-plan.md) frozen in a79052b66, before any course was set beside a spacing outside 2022. @siriusfreak and @ponikarovskii each recounted it with an own program, from the tables and from the text of the plan, and found the same numbers.
 
 ![Likeness of a whale's course to earlier courses. Inside the Gulf its own gives 0.49 and another whale's 0.27, at the entrance 0.32 and 0.21. The interval of another whale inside the Gulf begins at 0.](../experiments/who/way.png)
 
 ## The test
 
-A recorder tells the direction of a whale but not the distance. So a course shows only as the drift of the bearing, as in the [tests of the common course](gulf-course.md). One whale is a spacing less than 0.1 ms apart, two whales are more than 0.5 ms apart. Every foretold whale counts once, whole weeks are drawn.
+A recorder tells the direction of a whale but not the distance. So a course shows only as the drift of the bearing, as in the [tests of the common course](gulf-course.md). One whale is a spacing less than 0.1 ms apart, two whales are more than 0.5 ms apart. Every foretold whale is one row, and a strong drift that is strongly foretold weighs more. Whole weeks are drawn.
 
 | Rule, in this order | Inside the Gulf, main test | Entrance, 2023 to 2025 |
 | --- | --- | --- |
@@ -31,6 +31,15 @@ We had expected all three inside the Gulf and only the first at the entrance. Bo
 All after the score, or named in the plan as having no vote ([output](../experiments/who/way-break.txt), [more inside](../experiments/who/way-inside-after.txt), [at the entrance](../experiments/who/way-entrance-after.txt)).
 
 - **Rule 3 does not survive.** A drift is measured badly. Two halves of one track agree by 0.34 inside the Gulf and by 0.07 at the entrance. If a course came from the whale's own past alone, such noise would still give another whale [+0.15 and +0.14](../experiments/who/way-noise.txt) beside it. We saw +0.13 and +0.25. The [pace](own-pace.md) is measured far better, and there no gain from the other whale is seen.
+- **The entrance is firm, the Gulf is on the edge.** Checks proposed by @ponikarovskii ([output](../experiments/who/way-edge.txt)):
+
+| Rule 2 | Inside the Gulf | Entrance |
+| --- | ---: | ---: |
+| Interval reaches 0 with other seeds for the 4,000 draws | 11% of 500 | 0 of 500 |
+| Interval reaches 0 with one week left out | 9 of 28 | 0 of 38 |
+| Whales that drift the foretold way | 146 of 259, 56% | 206 of 401, 51% |
+
+- **The likeness sits in the strong drifts.** By plain count the other whale points the right way only in 51% at the entrance. In the half of the whales with the larger products it is 56%, in the other half 46%. A weak drift is mostly noise, so this is what one expects, but it is no majority of whales.
 - **Other weights weaken rule 2.** With every pair alike it is +0.17 (-0.09 to +0.52) inside and +0.14 (-0.01 to +0.30) at the entrance. With every day alike +0.16 (-0.05 to +0.36) and +0.07 (-0.06 to +0.19). The plan had named one count for every whale.
 - **Close bearings carry much of it.** Whales within 12 degrees of each other give +0.38 and +0.32. From 12 degrees on +0.24 (-0.04 to +0.52) and +0.16 (-0.05 to +0.37). Whales that swim close together would look like this. So would one whale whose spacing is read wrongly when it turns. [Noise alone](own-pace.md#knowing-a-whale-again) almost never does that, a turned head we cannot exclude.
 - **The tide has a part at the entrance.** Without a steady current and five tides another whale's +0.21 falls to +0.12. The same fit with the groups of whales moved to random hours gives as little in 4% of draws. Inside the Gulf the fit takes nearly everything (-0.01), but so it does with random hours (+0.04, as little in 16%). So nothing can be said there.
@@ -44,6 +53,6 @@ All after the score, or named in the plan as having no vote ([output](../experim
 - Most of the test inside the Gulf is one season in Jordan Basin, 198 of the 408 whales.
 - Half of the whales have no clear spacing and are left out. Large males only.
 
-**What would refute it:** more seasons inside the Gulf in which surely different whales an hour apart show no likeness.
+**What would decide it:** one more season at the entrance, with rule 2 for whales 25 degrees away or more as the only rule, and the week, the seed and the weights written into the plan. It stands at +0.12 (-0.12 to +0.34) now. This is a proposal of @ponikarovskii. No likeness there would refute this page.
 
 [Commands](../experiments/README.md#whose-past-foretells-the-course) · [Sources](../SOURCES.md#s-aeonp-aeon-pairs-of-whales)

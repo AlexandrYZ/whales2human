@@ -48,3 +48,11 @@ Its own earlier course +0.51 (0.36 to 0.63). Another whale's +0.12 (-0.13 to +0.
 ## Outcome, added after the score
 
 Inside the Gulf: rule 1 held, rule 2 held by a hair (+0.27, from +0.003), rule 3 open. At the entrance all three held, against our expectation. Rule 3 had a hole that we saw only afterwards: a drift is measured so badly that another whale seems to add something even if it does not. The [page](../../discoveries/own-course.md) therefore claims rules 1 and 2 only.
+
+## Three rules that stood only in the code, added on 2026-12-23 after the score
+
+@ponikarovskii wrote a second program from this text alone and had to look them up. Nothing was changed. From the text alone rule 2 gives +0.25 (0.03 to 0.46) and +0.20 (0.04 to 0.35), the same verdicts.
+
+- **A trace of the other's spacing** ([`who.py`](who.py)): a peak within 0.12 ms of it that is at least 4 times the scatter high and at least 15% of the whale's own best peak.
+- **The error of a drift** ([`far.py`](../adeon/far.py)): that of a straight line through the bearings of overlapping windows, with its variance doubled because half of each window is shared, with a scatter of at least 0.05 degrees, and at least four windows.
+- **A week** begins on Sunday at 0:00 UTC, counted from 1 January 2017. Moved by one to three days the lower end inside the Gulf falls to -0.003 to -0.021.

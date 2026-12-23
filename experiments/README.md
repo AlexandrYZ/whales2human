@@ -39098,6 +39098,7 @@ python3 way_break.py $G
 python3 way_break.py 2023 2024
 python3 way_noise.py $G
 python3 way_noise.py 2023 2024
+python3 way_edge.py                 # after the reviews: other seeds, one week less, plain counts
 python3 way_figure.py way.png
 ```
 
