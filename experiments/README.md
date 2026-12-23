@@ -28545,6 +28545,23 @@ bootstrap, the per-group rule and the verdict (INCONCLUSIVE), the
 sensitivities, the after-minus-decoy excess and shared first matches (4 of 31
 continued sixes, 2 of 28 sevens).
 
+## S62R end-click level margin
+
+[Plan](s62r-end-level-plan.md) · [scorer](s62r_end_level.py) · [separate recount](s62r_end_level_check.py) · [post hoc](s62r_end_level_posthoc.py) · [post hoc after review](s62r_end_level_review.py) · [recorded output](s62r-end-level-output.md) · [result](s62r-end-level-results.md) · [S62R](../SOURCES.md#s62r-remote-codas).
+Same inputs and folders as the two sections above; every file is checked
+against [paired-opening.sha256](paired-opening.sha256). The scorer imports
+`w04_remote.py`, `remote_shortage.py` and `s62r_seven_merge.py` unchanged; the
+recount imports none of them. Needs numpy, scipy, soundfile and xlrd. The
+scorer, recount and post hoc script each take a minute or two; the review
+script takes longer (3 × 4 planted sets with 1,000 bootstrap draws each).
+
+~~~sh
+python3 -I experiments/s62r_end_level.py "$D/S62R" "$D/S62R/wav"
+python3 -I experiments/s62r_end_level_check.py "$D/S62R" "$D/S62R/wav"
+python3 -I experiments/s62r_end_level_posthoc.py "$D/S62R" "$D/S62R/wav"
+python3 -I experiments/s62r_end_level_review.py "$D/S62R" "$D/S62R/wav"
+~~~
+
 Expect 1,099 kept rows; recall of hidden last clicks 403/447, 56/77 and
 76/88 (gate PASS); continuation after the last click 28/529 fives, 31/83
 sixes and 28/92 sevens against decoys 32, 38 and 37; D = −0.0691 with

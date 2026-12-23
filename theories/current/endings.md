@@ -178,16 +178,18 @@ cutting-rule rival remain untested.
 ## Do marked calls end where the clicks fade?
 
 If the train went on but the next click was too faint to mark, the
-last marked click should sit near the faintest level anyone marked.
-On the [S62R](../../SOURCES.md#s62r-remote-codas) remote audio
-(2022–2023, 1,055 rows, 16 encounter groups), it does not. One
-ordinary click-to-click drop would take the next click below that
-floor at 7.6% of endings (95% 7.1–9.1% over groups). The figure is
+last marked click should sit near the faintest marked levels. On the
+[S62R](../../SOURCES.md#s62r-remote-codas) remote audio (2022–2023,
+1,055 rows, 16 encounter groups), it sits no nearer than other clicks.
+Take the floor as the 5th percentile of marked interior levels in a
+file. One ordinary click-to-click drop would then take the next click
+below it at 7.6% of endings (95% 7.1–9.1% over groups). The figure is
 6.3% at the first click and 7.8% at a click the whale did follow. The
-floor itself lies 29 to 46 dB above the noise, so the recorder was not
-the limit. By the frozen plan the faint tail is **ruled out on S62R**.
-Post hoc, planted fading tails were caught when they lay behind 15% or
-more of endings, not at 5 to 10%. See the
+frozen plan reads this as the faint tail **ruled out on S62R**, but its
+0.10 limit sat close to that null. Post hoc, planted gradual fades were
+caught behind 15% or more of endings, not at 5 to 10%. The 64 slowed
+endings, the W01-like case, score 10.4% (3.9–16.5%) and are too few to
+tell. A sudden drop after the last click cannot be seen by levels. See the
 [result](../../experiments/s62r-end-level-results.md) and
 [plan](../../experiments/s62r-end-level-plan.md). Untested: an
 annotation rule that cuts at a gap whatever the level, two calls

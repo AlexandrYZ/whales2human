@@ -201,6 +201,39 @@ def main(xls_dir, wav_dir):
         v = "INCONCLUSIVE"
     print(f"VERDICT (recount): {v}")
 
+    # ---- POST HOC AFTER REVIEW (2026-12-23): recount the sensitivities, split and baseline too.
+    spans = {}
+    for f, i, t in kept:
+        spans.setdefault(f, []).append((i, t[0], t[-1]))
+    for r in use:
+        t = dict((i, tt) for i, tt in per_file[r["f"]])[r["i"]]
+        r["t0"], r["t1"], r["n"] = t[0], t[-1], len(t)
+        r["ov"] = any(j != r["i"] and a < r["t1"] and r["t0"] < b for j, a, b in spans[r["f"]])
+        g = np.diff(t)
+        r["slow"] = bool(g[-1] >= 1.5 * np.median(g[:-1]))
+
+    def refloor(q=None):
+        out = []
+        for r in use:
+            pool = fi[r["f"]] if len(fi[r["f"]]) >= 20 else gi[r["g"]]
+            out.append(dict(r, F=float(np.min(pool)) if q is None else float(np.percentile(pool, q))))
+        return out
+
+    def show(label, rows):
+        a, b, c = evaluate(rows)
+        print(f"  {label}: rows {len(rows)} E_end {a:.4f} E_start {b:.4f} trend {c:.4f}")
+    print("SENSITIVITIES AND SPLITS (recount, post hoc after review)")
+    show("S1 floor 1st percentile", refloor(1))
+    show("S1 floor minimum", refloor(None))
+    show("S3 no overlapping rows", [r for r in use if not r["ov"]])
+    sizes = {k: len(v) for k, v in byg.items()}
+    big = max(sizes, key=sizes.get)
+    show(f"S4 without largest group ({sizes[big]} rows)", [r for r in use if r["g"] != big])
+    show("S5 n >= 5", [r for r in use if r["n"] >= 5])
+    show("slowed ending", [r for r in use if r["slow"]])
+    show("other ending", [r for r in use if not r["slow"]])
+    show("baseline: last click removed (n >= 5)", [dict(r, lv=r["lv"][:-1]) for r in use if r["n"] >= 5])
+
 
 if __name__ == "__main__":
     if len(sys.argv) != 3:
