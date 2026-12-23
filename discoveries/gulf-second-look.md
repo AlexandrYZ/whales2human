@@ -52,6 +52,14 @@ After the score ([output](../experiments/aeon/again-pace-after.txt)).
 
 For the course, days counted alike give +0.19 (-0.06 to +0.41), and whales 45 degrees apart or more +0.06 (-0.48 to +0.42) ([output](../experiments/aeon/again-course-after.txt)).
 
+## A third look came out empty
+
+Two more recorders inside the Gulf had whales in a rough sample and had not been followed: Wilkinson Basin from July 2021 and Jordan Basin from February 2021. They got a [plan](../experiments/aeon/third-plan.md) of their own (d4c1eff36). The program found 90 whales and 13 pairs in three weeks. Ten weeks were needed, so there is **no verdict** on course or pace ([count](../experiments/aeon/third-count.txt), [course](../experiments/aeon/third-test.txt), [pace](../experiments/aeon/third-pace-test.txt)).
+
+At Wilkinson Basin the program missed whales. In half of the recordings the loud clicks came from one of two directions that stayed the same for months, as a part of the mooring would. They also spoiled the fit of the array: only 54% of the loud clicks lay on it, where 80% are wanted. An even rhythm like that of a whale stands out in about 32 recordings, and the program found three whales ([look](../experiments/aeon/third-fixed.txt), [program](../experiments/aeon/fixed.py)). With 32 recordings that hold mostly one whale, ten weeks with pairs were out of reach anyway.
+
+So inside the Gulf the pace and the course have each held once and failed once.
+
 ## What it does not show
 
 - **Contact.** Nothing here is a reaction to a sound.
