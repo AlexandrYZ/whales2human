@@ -69,3 +69,17 @@ at matched volume overall and on each cluster deletion. Judge
 unmatched issue rate only with >=10 unlinked queries and require <=10%.
 Clock-only performance bounds any practical claim. Shared circuitry,
 annotation selection and a single tag limit transfer interpretation.
+
+## Replay details before transfer scoring
+
+Use the [#2155 revision](https://github.com/alitsvin/whales2human/tree/517a2771a29c8007fb07edadfb23737456080d70/experiments)
+relative gap (second−first)/second, zero on a tie, strictly greater
+than .2769037594651947 waveform and .20457400070136805 spectrum.
+Also report raw channel standard deviations, correlation and the
+per-crop signed lag maximizing absolute whole-file correlation at
+integer offsets −5 through +5 native samples (no use in matching).
+Report counts only for S19A annotation support and use ordinal
+query numbers for derived outcomes. The surviving crop choice is
+made before peak detection and the three-candidate minimum applies
+equally to all methods. For any matched spectrum quota ties at
+zero gap report shortfall rather than issue on a tied best.
