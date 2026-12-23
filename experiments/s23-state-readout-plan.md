@@ -12,7 +12,7 @@ Closest work is [T-89](../theories/failed/positive-control.md), which applied an
 
 Use only the CC0 Isojunno et al. S23 `spermwhale_sonar_state_series.csv` (Dryad DOI `10.5061/dryad.241m4`, Zenodo record 5014421), SHA-256 `a799d02b8ef790b66005969f33911f926817a714216d50e3bd691a710e8e6797`. The staged copy is read-only and matches this digest. No raw rows will be published.
 
-The target is `state` as an integer category. Include a row only when current and immediately prior rows for that tag differ by 60 ± 1 second (the CSV stores elapsed seconds as floating point), both states are in the published 1–6 code set, both depths are finite, and both buzz values are 0 or 1. Use this identical denominator for both methods. Exclude record starts, gaps, and missing values; do not bridge them. All experiment labels, exposure flags, ODBA, `state_prob`, and post-exposure rows are ignored. The unit for summaries is a tag; report all 12 tags separately and their unweighted macro-average. Do not use tags or minutes as independent encounters for population inference.
+The target is `state` as an integer category. First exclude any row whose `experiment` label, after trimming and case-folding, starts with `post`. Do not use the remaining experiment labels as predictors or strata. Include a row only when current and immediately prior rows for that tag differ by 60 ± 1 second (the CSV stores elapsed seconds as floating point), both states are in the published 1–6 code set, both depths are finite, and both buzz values are 0 or 1. Use this identical denominator for both methods. Exclude record starts, gaps, and missing values; do not bridge them. Exposure flags, ODBA and `state_prob` are ignored. The unit for summaries is a tag; report all 12 tags separately and their unweighted macro-average. Do not use tags or minutes as independent encounters for population inference.
 
 ## Frozen comparison
 
@@ -27,6 +27,8 @@ The partial proxies count as a useful reproduction signal only if macro accuracy
 ## Replay
 
 **Dated clarification before scoring (2026-12-23).** The source uses floating-point elapsed seconds. Interpret consecutive minute rows as an absolute difference from 60 seconds of at most 1 second; a larger difference is a gap. This tolerance is for the minute grid only and does not bridge missing rows.
+
+**Dated implementation correction before corrected scoring (2026-12-23).** Review found the first scorer did not apply the planned post-phase exclusion. Its preliminary output is discarded as an implementation error. The corrected primary scorer and independent checker filter `experiment` labels starting with `post` before constructing adjacent-minute pairs. Features, comparator, threshold and grouping are unchanged; all final counts below use the corrected eligible denominator.
 
 After a verified Draft authorizes scoring, implement a standard-library-only, single-threaded checker in `experiments/s23_state_readout.py` and run from the worktree root:
 
