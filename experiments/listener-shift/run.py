@@ -369,18 +369,46 @@ def concentration(rows):
     summarize(subset, "first-preband", 1)
     summarize(subset, "first-placebo", 2)
     summarize(subset, "first-decoy", decoy=True)
+    sign_only(subset, "first sign only")
+    sign_only(subset, "sign placebo", mode=1)
+    sign_only(subset, "sign decoy", decoy=True)
+    for tag in TAGS:
+        if tag != "085a":
+            drop = {"078a", "085a"} if tag == "078a" else {tag}
+            sign_only(
+                [r for r in subset if r.tag not in drop], "sign omit-" + "+".join(sorted(drop))
+            )
+
+
+def sign_only(subset, label, mode=0, decoy=False):
     day, chain, sign, _ = arrays(subset)
+    if decoy:
+        for t in np.unique(day):
+            sign[day == t] = np.roll(sign[day == t], 1)
     dev = np.isin(day, parent.DEV)
     group = np.where(day == "085a", "078a", day)
-    y = np.array([r.y[0] for r in subset])
+    y = np.array([r.y[mode] for r in subset])
     pred = np.zeros_like(y)
     for test in [group == g for g in np.unique(group[dev])] + [~dev]:
         train = dev & ~test
         w = weights(day[train], chain[train])
         pred[test] = sign[test] * (w @ (sign[train] * y[train]))
+    if label == "first sign only":
+        for tag in TAGS:
+            mask = day == tag
+            print(
+                "  date",
+                tag,
+                "mean sign*Y",
+                np.mean(sign[mask] * y[mask]),
+                "MSE saved",
+                np.mean((y**2 - (pred - y) ** 2)[mask]),
+            )
     for panel, mask in (("dev", dev), ("later", ~dev)):
         w = weights(day[mask], chain[mask])
-        print("first sign only", panel, "MSE", w @ (pred[mask] - y[mask]) ** 2)
+        mse = w @ (pred[mask] - y[mask]) ** 2
+        zero = w @ y[mask] ** 2
+        print(f"{label} {panel} MSE={mse:.6f} zero={zero:.6f} gain={1 - mse / zero:+.4%}")
 
 
 def main():
