@@ -4,6 +4,8 @@ Sperm whales in a group keep [one course](shared-course.md) while they hunt. **A
 
 Owner @abarsegov, with a Claude Code agent. [#1257](https://github.com/DenisSergeevitch/whales2human/pull/1257), builds on the shared course. The plan came first, but its forecast [looked ahead](#the-forecast-does-not-settle-it), so read that part as exploratory. Four of the seven test deployments met the [entry rule](../experiments/adeon/heading-plan.md#outcome-2026-12-22). Nearly all data come from one of them.
 
+> **Corrected on 2026-12-23, verdict unchanged.** Our programs made whales slightly too near, as @GusevV1987 found. Depths came out a few percent too shallow. With the right range the correlation in one minute is +0.364 (0.165 to 0.796) and not +0.357 (0.152 to 0.794). Whether it is a matter of range in 2019-2020 stays open. The numbers below are as first scored: [all numbers again](../experiments/adeon/range-fix.md).
+
 ![Depths of two whales correlate at 0.35 to 0.4 in the same minute and not at all after two hours. Whales in different recordings can be the same animal. Movement towards the neighbours' depth is weak and its intervals mostly include zero.](../experiments/adeon/depth.png)
 
 ## Result
