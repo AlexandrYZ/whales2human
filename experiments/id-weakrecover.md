@@ -47,3 +47,19 @@ The script also regenerates the CSV. Blank call and score fields are
 initial refusals. Timing gap is in seconds. I separately checked all
 408 calls including refusals and each issued timing gap against integer
 sample differences from [the #1631 windows](id-lagtag-windows.jsonl).
+
+## Challenges to the apparent perfect score
+
+- [Competition](id-lagconflict.md) affected 8 of 24 outsider calls
+  and 22 of 216 hits. Reciprocal timing alone lost 12 correct calls.
+- [Hiding the correct timing seed](id-lagbias.md) left 33 calls to
+  challenge the waveform rule. The original winner cutoff rejected
+  all 33. The same recordings supplied both the cutoffs and the masks.
+- [Different recording dates](id-weakmask.md) gave 38 correct of 38
+  retained for all three methods. Only two outsiders passed the
+  initial timing gate. The waveform advantage did not replicate.
+
+The earlier [single-recorder spectral veto](id-lagtag.md) kept
+120 correct of 122 at its own operating point. The two fewer errors
+here come at a different output volume. The 120 correct answers
+represent 42% of the 286 queries with an available track.
