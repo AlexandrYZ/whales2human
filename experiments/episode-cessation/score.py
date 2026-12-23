@@ -210,12 +210,35 @@ def score(rows, details, delay):
                 writer.writerow([delay, *row[:9], *p, *((p >= .5) != label)])
 
 
+def b_only_sensitivity(rows):
+    """Post hoc comparison on the primary assay's scored opportunities."""
+    scored = [row for row in rows if row[6] != 'censored']
+    groups = np.array([row[0] for row in scored])
+    target = np.array([row[6] == 'end' for row in scored], dtype=int)
+    b_features = np.array([row[9:17] for row in scored])
+    recent = np.array([row[7] for row in scored])
+    for label, design in (('B only', b_features),
+                          ('B + recent A cue', np.column_stack((b_features, recent)))):
+        pair_errors = []
+        for group in sorted(set(groups)):
+            test = groups == group
+            pred, _ = fit(design[~test], target[~test], design[test])
+            pair_errors.append(np.mean((pred - target[test]) ** 2))
+        print(f'{label}, pair-equal Brier: {np.mean(pair_errors):.6f}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directory')
-    parser.add_argument('--details', action='store_true')
+    options = parser.add_mutually_exclusive_group()
+    options.add_argument('--details', action='store_true')
+    options.add_argument('--b-only', action='store_true', help='run the post hoc B-only comparison')
     args = parser.parse_args()
     tracks = read_tracks(args.directory)
+    if args.b_only:
+        rows, _ = collect(tracks, 60)
+        b_only_sensitivity(rows)
+        return
     for delay in (60, 120):
         print('delay', delay)
         rows, counts = collect(tracks, delay)

@@ -20,6 +20,14 @@ recent or five-minute-stale confirmation. Train on the other three
 pairs each time. [T-571](../failed/final-buzz.md) followed B to
 resurfacing. This assay follows a specific ongoing episode.
 
+On the same four 2019 pairs, [#175](https://github.com/DenisSergeevitch/whales2human/pull/175)
+used a one-minute break in A's new buzz starts to forecast a two-minute
+gap in B's new starts. Here the two deep unmarked minutes must close a
+defined episode with at least two previous marks, and B has three
+minutes to reach that confirmation. In the 2005 and 2017 transfer of
+#175, B's own history gave the lowest Brier error overall.
+See the [transfer analysis in #363](buzz-gap.md).
+
 | S160W pair | B endings / scored | Distinct ended episodes | Endings / warned | History | Recent | Stale |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 241a/b | 24/144 | 18 | 3/10 | .154810 | .172804 | .157345 |
@@ -31,6 +39,9 @@ resurfacing. This assay follows a specific ongoing episode.
 A's latest bin boundary was 66.2–113.8 s behind B's decision. There
 were 30 scored cue rows across 24 B episodes, with confirmed ends in
 five of those episodes. Unwarned rows had 42 ends in 282 forecasts.
+Only 7 of 312 rows carried the stale cue, including zero in 244a/245a,
+compared with 30 recent cues. This sparse control gives a weak comparison
+for the role of timing.
 Of the candidate boundaries after marked B bins, 712 failed B history,
 474 failed A alignment or edge, and 661 failed A risk or coverage.
 Of 316 issued forecasts, four were censored (two with the cue), with
@@ -44,6 +55,15 @@ rows across all four pairs and a gain of −.004214. At 120–180 s
 lag, the history and recent models scored .104737 and .116709
 on 318 forecasts. The support gate also failed there.
 
+## B's own history after review
+
+Using the same 312 rows and pair holdouts, a post hoc model with
+the eight B covariates alone gave pair-equal Brier error **.081006**.
+Adding the recent A cue raised it to **.082397**. B's history alone
+also scored below the published shared-history model (.096995).
+Both B-only fits use the frozen training standardization and ridge
+penalty. Eligibility still depends on both tracks.
+
 ## Replay and limits
 
 Use the pinned [S160W](../../SOURCES.md#s160w-norway-2019-paired-tags)
@@ -55,6 +75,7 @@ pandas 2.2.3, SciPy 1.16.2 and rdata 1.0.0. Use one thread.
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 python -I experiments/episode-cessation/score.py DIR --details > DIR/replay.txt
 python -I experiments/episode-cessation/check.py DIR DIR/replay.txt
+python -I experiments/episode-cessation/score.py DIR --b-only
 ```
 
 On 22 December 2026, Codex checked every issued decision using a
