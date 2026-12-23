@@ -14908,6 +14908,14 @@ python3 -I experiments/one-echo/score.py    # 1 s
 python3 -I experiments/one-echo/check.py    # about 20 s
 ```
 
+**The third season, after review.** [Program](one-echo/third_season.py), [output](one-echo/third-season.txt). The two tables belong to [#2325](https://github.com/DenisSergeevitch/whales2human/pull/2325) and are checked by SHA-256:
+
+```sh
+R=https://raw.githubusercontent.com/abarsegov/whales2human/56dd0e1f92c344e6cb89f69f016a05bb2238bd0f/experiments/leaders
+for F in third-minutes third-pairs; do curl -fLsS "$R/$F.csv.gz" -o "$D/$F.csv.gz"; done
+python3 -I experiments/one-echo/third_season.py "$D"    # 3 s
+```
+
 Expect `PRIMARY, 20 degrees and more: 2361 pair-minutes, 35 days; real +0.30, strangers +0.12, E +0.19 (+0.03 to +0.42)` and `VERDICT: not a borrowed echo or a split track`. Fixed seeds, no manual step.
 
 ## T-1692 Opposite depth cues

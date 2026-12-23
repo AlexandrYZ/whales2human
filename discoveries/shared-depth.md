@@ -46,7 +46,7 @@ Tables: 2018-2019 [every whale and minute](../experiments/adeon/first-minutes.cs
 
 ## Is it one echo for two whales?
 
-No. @NikitaZhidkov asked whether the echo of one whale was paired with the clicks of another, or one whale split into two tracks ([#2370](https://github.com/DenisSergeevitch/whales2human/pull/2370)). That can happen only to pairs close together in direction. Pairs at least 20 degrees apart are alike as well, +0.19 (0.03 to 0.42) beyond strangers over 2017–2018 and 2019–2020. [Shared depth by angle](depth-by-angle.md).
+No. @NikitaZhidkov asked whether the echo of one whale was paired with the clicks of another, or one whale split into two tracks ([#2370](https://github.com/DenisSergeevitch/whales2human/pull/2370)). That can happen only to pairs close together in direction. Pairs at least 20 degrees apart are alike as well, +0.19 (0.03 to 0.42) beyond strangers over 2017–2018 and 2019–2020, and +0.23 (0.10 to 0.41) with 2018–2019 added after review. [Shared depth by angle](depth-by-angle.md).
 
 ## The forecast does not settle it
 
