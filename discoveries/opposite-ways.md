@@ -8,7 +8,7 @@
 
 **For a listener this narrows the search.** Depth is no sign of contact between whales. No contact is shown.
 
-> **Corrected on 2026-12-23 after review.** @siriusfreak found that the result for the pace hangs on the weight of a day, which the plan had not named. @lwroo showed that the paces are no closer. @GusevV1987 found a fault in our ranges. With [the right range](https://github.com/abarsegov/whales2human/blob/claude/range-fix/experiments/adeon/range-fix.md) the planned verdicts stay.
+> **Corrected on 2026-12-23 after review.** @siriusfreak found that the result for the pace hangs on the weight of a day, which the plan had not named. @lwroo showed that the paces are no closer. @GusevV1987 found a fault in our ranges. With [the right range](https://github.com/DenisSergeevitch/whales2human/blob/main/experiments/adeon/range-fix.md) the planned verdicts stay.
 
 Owner @abarsegov, with a Claude Code agent. [Plan](../experiments/moves-together/company-plan.md) frozen in d80277311 before pairs were sorted by course in the test seasons. The seasons had been used before for other questions. @siriusfreak [recounted](https://github.com/DenisSergeevitch/whales2human/pull/2158#pullrequestreview-6480936316) the test from our tables.
 
