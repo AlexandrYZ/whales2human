@@ -41292,6 +41292,52 @@ P="$D/env/bin/python"; E=experiments/together-again
 
 Expect 19 against 14.3, p .13, `not repeated`. `after.py` and `review.py` were chosen after the score.
 
+## Shared turn again
+
+[Result](../theories/current/shared-turn-again.md) · [Plan](shared-turn-again/plan.md) · [Expected output](shared-turn-again/output.txt).
+Needs the GPS table of the [Gulf of Mexico archive](https://doi.org/10.5441/001/1.44cb3946) as `$D/GOM/gps.csv` and `gps.csv` of the [Gulf of California archive](https://doi.org/10.5441/001/1.rj857167) in `$D/GOC`, both checked by hash. Python 3.12.16, numpy 2.2.6, pandas.
+
+```sh
+P="$D/env/bin/python"; E=experiments/shared-turn-again
+"$P" $E/again.py "$D/GOC/gps.csv" --plan
+"$P" $E/again.py "$D/GOM/gps.csv"
+"$P" $E/pair.py "$D/GOM/gps.csv"
+"$P" $E/recount.py "$D/GOM/gps.csv"
+```
+
+Each takes seconds. Expect +0.710, p .0001, `too few to tell`. `pair.py` was written after the score.
+
+## One ahead
+
+[Result](../theories/current/one-ahead.md) · [Plan](one-ahead/plan.md) · [Expected output](one-ahead/output.txt).
+Needs the GPS table of the [Gulf of Mexico archive](https://doi.org/10.5441/001/1.44cb3946) as `$D/GOM/gps.csv`. `again.py` is the same file as in `shared-turn-again`. Python 3.12.16, numpy 2.2.6, pandas.
+
+```sh
+P="$D/env/bin/python"; E=experiments/one-ahead
+"$P" $E/one_ahead.py "$D/GOM/gps.csv" --plan
+"$P" $E/one_ahead.py "$D/GOM/gps.csv" --extra
+"$P" $E/recount.py "$D/GOM/gps.csv"
+"$P" $E/review.py "$D/GOM/gps.csv"
+```
+
+Under a minute each. Expect +0.8%, p .0020, `helps`.
+
+## Pull together
+
+[Result](../theories/failed/pull-together.md) · [Plan](pull-together/plan.md) · [Expected output](pull-together/output.txt).
+Needs the GPS tables of the [Gulf of Mexico](https://doi.org/10.5441/001/1.44cb3946) as `$D/GOM/gps.csv` and of the [Gulf of California](https://doi.org/10.5441/001/1.rj857167) as `$D/GOC/gps.csv`. `again.py` and `one_ahead.py` are the same files as in `one-ahead`. Python 3.12.16, numpy 2.2.6, pandas.
+
+```sh
+P="$D/env/bin/python"; E=experiments/pull-together
+"$P" $E/pull.py "$D/GOM/gps.csv" --plan
+"$P" $E/pull.py "$D/GOM/gps.csv" --extra
+"$P" $E/recount.py "$D/GOM/gps.csv"
+"$P" $E/recount.py "$D/GOC/gps.csv" 4405883 4405910
+"$P" $E/review.py "$D"
+```
+
+Under a minute each. Expect +4.7%, p .1298, `not shown`.
+
 ## Surface opening and the wearer's departure
 
 [Result](../theories/current/surface-opening.md) · [Frozen plan](surface-opening-plan.md) · @aklto. Place the [S19A table](../SOURCES.md#s19a-retagged-deployment) at `$D/S01/retag.csv` (SHA-256 `17b37605…9856`, the file T-514 names `dswp-2014-2016-retagged-maor-2025.csv`) and the [S06](../SOURCES.md#s06-depth-and-posture) files of `lead-runs/motion.tsv` in `$D/S06/`. The scorer opens 13 of those 14 files, one per tag in the split (133b is listed but never opened), and checks each SHA-256 before reading; so do the other two scripts (corrected after the second review; earlier: "the 14 S06 files … Both scripts check every SHA-256"). The frozen scorer hard-codes the S19A path `S01/retag.csv`. That folder name is not the S01 source and differs from T-514's `$D/S19A/` layout, but the scorer cannot change after its run. The check and the post hoc script also accept `$D/S19A/dswp-2014-2016-retagged-maor-2025.csv`. The scorer imports `surface_chorus.py` (T-514) unchanged for anchors, outcome, baseline, fit and score, and uses the standard library only, as does the post hoc script. The check needs numpy, scipy and pandas. Tested with Python 3.14.
