@@ -44543,7 +44543,10 @@ Inputs: [S01](../SOURCES.md#s01-dominica-dialogues) `sperm-whale-dialogues.csv`,
 python3 -I experiments/w01_birth_rival.py --dominica "$S01" --pacific "$S02" --birth "$S05" --may "$S04"
 python3 -I experiments/w01_birth_rival_check.py --dominica "$S01" --pacific "$S02" --birth "$S05"
 python3 -I experiments/w01_birth_rival_diag.py --dominica "$S01" --pacific "$S02" --birth "$S05"   # post hoc
+python3 -I experiments/w01_birth_rival_review.py --dominica "$S01" --pacific "$S02" --birth "$S05"   # post hoc, after review
 ```
+
+The review script builds only on the checker. It re-derives the six withheld rows, then prints `omit two recordings: -0.06686 to +0.02294; 3/66 pairs leave a positive gain` and `coda-weighted gain -0.02324, recording-cluster bootstrap -0.05931 to +0.02302`.
 
 Expect `S05: 96 eligible, 6 shared rows withheld, 0 with a nonpositive gap excluded [], 90 scored in 12 recordings, 715 opportunities`, then `gain R2-W -0.03186 (-0.83% of R2), 95% recording bootstrap -0.11760 to +0.04129` and `VERDICT: FAIL`. The checker prints the same gain and interval and `VERDICT: FAIL`. The diagnostics print a trigger-click part of `+0.04470` and other clicks `-0.06793`.
 
