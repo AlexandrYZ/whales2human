@@ -1,0 +1,71 @@
+$ python3 -I -u experiments/first-buzz/score.py clall.txt ListOfTagsUsed.txt
+(lines listing eligible and non-eligible tags are omitted here; they are identical to the --count run quoted in the README)
+tags in table 150, eligible 48
+  dev: tags 12 dates 9 hunts 133 sites {'Norway': 5, 'Mediterranean': 4, 'Kaikoura': 3}
+  held: tags 36 dates 29 hunts 700 sites {'Norway': 27, 'Dominica': 5, 'Azores': 4}
+eligible hunts 833, with a buzz 785
+primary risk set: 37576 points, abstained 2998, hunts contributing 824
+[primary (t+10, t+70]] dev points 6744 events 747 | held points 30832 events 3743 dates 29
+[primary (t+10, t+70]] dev slope of log gap -1.511 per log unit | held loss R 0.34714 F 0.34949 gain -0.00235 nats/pt  95% date CI -0.00604 .. +0.00151
+[primary (t+10, t+70]]   site Azores     points   2285 events  252 gain -0.02694
+[primary (t+10, t+70]]   site Dominica   points   1037 events  197 gain -0.00409
+[primary (t+10, t+70]]   site Norway     points  27510 events 3294 gain -0.00024
+[primary (t+10, t+70]]   without one date: min gain -0.00295 (drop Norway:sw19_259), max -0.00169; dates with gain>0: 13/29
+rule-4 risk set: 35968 points, abstained 2958
+[rule 4 (t+30, t+90]] dev points 6485 events 742 | held points 29483 events 3684 dates 29
+[rule 4 (t+30, t+90]] dev slope of log gap -1.277 per log unit | held loss R 0.35495 F 0.35764 gain -0.00269 nats/pt  95% date CI -0.00598 .. +0.00059
+[rule 4 (t+30, t+90]]   site Azores     points   2201 events  252 gain -0.02216
+[rule 4 (t+30, t+90]]   site Dominica   points    971 events  197 gain +0.00326
+[rule 4 (t+30, t+90]]   site Norway     points  26311 events 3235 gain -0.00128
+[rule 4 (t+30, t+90]]   without one date: min gain -0.00334 (drop Norway:sw19_241), max -0.00206; dates with gain>0: 12/29
+PASS RULE: 1 dev slope<0 True | 2 gain>0 & CI lower>0 False | 3 >=2 of 3 sites False | 4 gain at +30 s False
+VERDICT: NOT HELD
+--- without a vote ---
+[(t+10, t+40]] dev points 6759 events 375 | held points 30938 events 1897 dates 29
+[(t+10, t+40]] dev slope of log gap -1.444 per log unit | held loss R 0.21891 F 0.21929 gain -0.00038 nats/pt  95% date CI -0.00233 .. +0.00173
+[(t+10, t+40]]   site Azores     points   2285 events  126 gain -0.01301
+[(t+10, t+40]]   site Dominica   points   1037 events   99 gain -0.00418
+[(t+10, t+40]]   site Norway     points  27616 events 1672 gain +0.00080
+[(t+10, t+130]] dev points 6719 events 1479 | held points 30605 events 7398 dates 29
+[(t+10, t+130]] dev slope of log gap -1.384 per log unit | held loss R 0.51833 F 0.51942 gain -0.00109 nats/pt  95% date CI -0.00699 .. +0.00588
+[(t+10, t+130]]   site Azores     points   2285 events  504 gain -0.04239
+[(t+10, t+130]]   site Dominica   points   1037 events  394 gain +0.02762
+[(t+10, t+130]]   site Norway     points  27283 events 6500 gain +0.00127
+stale cue risk set: 34126 points, abstained 6448
+[stale cue (t-90, t-60]] dev points 6202 events 738 | held points 27924 events 3672 dates 29
+[stale cue (t-90, t-60]] dev slope of log gap -0.992 per log unit | held loss R 0.36943 F 0.36772 gain +0.00171 nats/pt  95% date CI -0.00151 .. +0.00518
+[stale cue (t-90, t-60]]   site Azores     points   2119 events  252 gain -0.01438
+[stale cue (t-90, t-60]]   site Dominica   points    898 events  196 gain +0.01948
+[stale cue (t-90, t-60]]   site Norway     points  24907 events 3224 gain +0.00244
+dev leave-one-site-out Kaikoura      points   1317 events   60 gain +0.19978
+dev leave-one-site-out Mediterranean points   1268 events  180 gain +0.00829
+dev leave-one-site-out Norway        points   4159 events  507 gain +0.12586
+
+$ python3 -I -u experiments/first-buzz/explore.py clall.txt ListOfTagsUsed.txt      (exploratory, after the verdict)
+in-sample dev: slope of log gap -1.511, in-sample gain +0.01047 nats/pt, mean log gap -0.263
+in-sample held: slope of log gap -0.779, in-sample gain +0.00215 nats/pt, mean log gap -0.279
+  site Azores        mean log gap -0.544 (median gap 0.543 s), event rate 0.110
+  site Dominica      mean log gap -0.561 (median gap 0.517 s), event rate 0.190
+  site Kaikoura      mean log gap -0.321 (median gap 0.687 s), event rate 0.046
+  site Mediterranean mean log gap -0.406 (median gap 0.739 s), event rate 0.142
+  site Norway        mean log gap -0.240 (median gap 0.780 s), event rate 0.120
+relative-pace risk set 36520 points
+[exploratory relative pace] dev points 6584 events 746 | held points 29936 events 3720 dates 29
+[exploratory relative pace] dev slope of log gap -1.291 per log unit | held loss R 0.35316 F 0.36175 gain -0.00860 nats/pt  95% date CI -0.01383 .. -0.00427
+[exploratory relative pace]   site Azores     points   2243 events  252 gain -0.00605
+[exploratory relative pace]   site Dominica   points    998 events  197 gain -0.02911
+[exploratory relative pace]   site Norway     points  26695 events 3271 gain -0.00804
+[exploratory relative pace]   without one date: min gain -0.00995 (drop Norway:sw16_126), max -0.00748; dates with gain>0: 6/29
+
+$ python3 -I -u experiments/first-buzz/recount.py clall.txt ListOfTagsUsed.txt      (independent code, other bootstrap draws)
+primary: dev 6744 pts 747 ev; held 30832 pts 3743 ev, 29 dates
+primary: dev slope -1.511; held loss R 0.34714 F 0.34949 gain -0.00235 CI -0.00613 .. +0.00135
+   Azores      2285 pts gain -0.02694
+   Dominica    1037 pts gain -0.00410
+   Norway     27510 pts gain -0.00024
++30 s: dev 6485 pts 742 ev; held 29483 pts 3684 ev, 29 dates
++30 s: dev slope -1.277; held loss R 0.35495 F 0.35764 gain -0.00269 CI -0.00581 .. +0.00044
+   Azores      2201 pts gain -0.02216
+   Dominica     971 pts gain +0.00326
+   Norway     26311 pts gain -0.00128
+rules [np.True_, np.False_, np.False_, np.False_] -> NOT HELD

@@ -44534,3 +44534,17 @@ python $E/replay_1546.py "$D/S06"   # numpy and scipy, 13 files of S06, SHA-256 
 
 About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for the same minutes.
 
+## First buzz
+
+[Result](../theories/failed/first-buzz.md) · [Plan](first-buzz/plan.md) · [Expected output](first-buzz/output.txt).
+Needs `clall.txt` ([S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`) and `ListOfTagsUsed.txt` from the same [repository revision](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/ListOfTagsUsed.txt) (SHA-256 `4756564011fa6dbadb4ede563cff1a285bfb3eccf4001f0fda25c4308ad58eb6`) in `$D`. numpy, pandas, scipy.
+
+```sh
+python3 -I -u experiments/first-buzz/score.py "$D/clall.txt" "$D/ListOfTagsUsed.txt" --count
+python3 -I -u experiments/first-buzz/score.py "$D/clall.txt" "$D/ListOfTagsUsed.txt"
+python3 -I -u experiments/first-buzz/recount.py "$D/clall.txt" "$D/ListOfTagsUsed.txt"
+python3 -I -u experiments/first-buzz/explore.py "$D/clall.txt" "$D/ListOfTagsUsed.txt"   # exploratory, after the verdict
+```
+
+A few minutes each. Expect 48 qualifying tags (12 development, 36 held out), held-out gain −0.00235 nats per point (date interval about −0.006 to +0.0015) and `VERDICT: NOT HELD`. Bootstrap bounds differ slightly between `score.py` and `recount.py` (other random draws).
+

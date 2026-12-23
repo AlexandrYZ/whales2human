@@ -3268,3 +3268,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · [#1935](https://github.com/DenisSergeevitch/whales2human/pull/1935) · No discovery changed and the progress bar is unchanged. [Two ranges close to 1](theories/current/one-whale-ranges.md): by a stricter rule the ranges of [T-548](theories/current/join-cycle.md) and [T-465](theories/current/own-cycle.md) include 1. T-548's does so because of one day. Both are open questions and not in the discovery table.
 
+2026-12-23 · PR to be numbered · No discovery changed and the progress bar is unchanged. [Click pace before the first buzz](theories/failed/first-buzz.md): a whale's own usual-click gap did not add to a depth-and-descent forecast of its first feeding buzz on 36 held-out S429C tags (−0.0024 nats per point, date interval −0.0060 to +0.0015, 0 of 3 sites gained), so Stage 3 Caller "held" is not passed by this study. [Output](experiments/first-buzz/output.txt).
+
