@@ -2,7 +2,7 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-2026-12-23 · T-642 local follow-up, unpublished · No discovery changed. [The sign of a return](theories/failed/listener-shift.md) worsened both movement forecasts on reused dates. No level changed.
+2026-12-23 · T-642 follow-up by @ormeilu · [#2399](https://github.com/DenisSergeevitch/whales2human/pull/2399) · No discovery changed. [The sign of a return](theories/failed/listener-shift.md) worsened both movement forecasts on reused dates. No level changed.
 
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
