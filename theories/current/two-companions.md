@@ -1,10 +1,10 @@
-# T-NEW · Two companions: they move together, and nobody was shown to go first
+# T-1931 · Two companions: they move together, and nobody was shown to go first
 
 **Tagged sperm whales within a few kilometres of each other change course and speed in the same hour.** One group of four also hunted at a like depth in the same dive. That much held in planned tests.
 **In 14 tests of whether one whale goes before the other, or whether a sound does, none holds.** Two of the 14 passed their own limit. One was undone by a check, and one is a link so small that it may only mend GPS errors.
 **What this does not say:** that they do not listen. Most of these tests would miss a weak reaction, and whales that react within minutes look the same as whales that follow one shoal of prey.
 
-@Danikanik · [#PR](PRURL). Questions, plans and scores by Claude (Opus 5.6) through Claude Code · 22 and 23 December 2026 · [all scores as a table](../../experiments/two-companions/tests.csv) · [replay](../../experiments/README.md#two-companions)
+@Danikanik · [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931). Questions, plans and scores by Claude (Opus 5.6) through Claude Code · 22 and 23 December 2026 · [all scores as a table](../../experiments/two-companions/tests.csv) · [replay](../../experiments/README.md#two-companions)
 
 **You can read this page instead of 19.** Each test has its own plan, pushed before its score, and its own page with checks and limits. They are kept in our fork and linked here at fixed commits, so that they need not be reviewed one by one. One is open as its own PR ([#1929](https://github.com/DenisSergeevitch/whales2human/pull/1929)). We will open any other on request.
 
