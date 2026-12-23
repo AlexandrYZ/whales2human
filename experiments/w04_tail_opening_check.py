@@ -5,6 +5,7 @@ The POST HOC part was written after the planned result was known.
 python3 -I w04_tail_opening_check.py DIALOGUES PACIFIC WORKBOOK OLDER
 """
 import csv
+import hashlib
 import math
 import random
 import re
@@ -12,6 +13,17 @@ import statistics as st
 import sys
 import zipfile
 from decimal import Decimal as D
+
+WANT = ["1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2",
+        "96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf",
+        "0fbb7f496d866284b99a27c052cfd535a8c3b37e035f9a6851c63679c4ff63c8",
+        "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45"]         # dialogues, pacific, workbook, older
+if len(sys.argv) != len(WANT) + 1:
+    sys.exit("expected files: DIALOGUES PACIFIC WORKBOOK OLDER")
+for name, want in zip(sys.argv[1:], WANT):
+    with open(name, "rb") as f:
+        if hashlib.sha256(f.read()).hexdigest() != want:
+            sys.exit(f"refused: {name} is not the pinned input")
 
 dialogues, pacific, workbook, older = sys.argv[1:5]
 Q = D("0.0000001")
@@ -140,7 +152,7 @@ for name, (case, short, d) in data.items():
     # Controls with a third gap within 10% of their case, as asked for in review. "separate" draws one per
     # case. "by date" replaces a case date with one control date that has a match for every case on it.
     fits = {id(r): [q for q in short if D(1) / D("1.1") <= q[2][2] / r[2][2] <= D("1.1")] for r in case}
-    worst = max({r[0] for r in case}, key=lambda x: st.median(d([r for r in case if r[0] != x])))
+    worst = max(sorted({r[0] for r in case}), key=lambda x: st.median(d([r for r in case if r[0] != x])))
     alone = {id(r): d(fits[id(r)]) for r in case}
     plan = {}
     for day in {r[0] for r in case}:
@@ -150,7 +162,7 @@ for name, (case, short, d) in data.items():
             for q, x in zip(fits[id(r)], alone[id(r)]):
                 table.setdefault((q[4], q[0]), []).append(x)
             group.append(table)
-        plan[day] = [[t[k] for t in group] for k in set.intersection(*(set(t) for t in group))]
+        plan[day] = [[t[k] for t in group] for k in sorted(set.intersection(*(set(t) for t in group)))]
     print(f"  {name}: control dates per case date, fewest {min(map(len, plan.values()))}")
     for label, v in (("all", case), ("worst date out", [r for r in case if r[0] != worst])):
         days = sorted({r[0] for r in v})
@@ -182,7 +194,7 @@ def own(items):
 
 for name, (case, short, d) in data.items():
     items = [(r[0], r[2]) for r in case]
-    size = [sum(day == x for day, _ in items) for x in {day for day, _ in items}]
+    size = [sum(day == x for day, _ in items) for x in sorted({day for day, _ in items})]
     pool = {}
     for r in short:
         pool.setdefault(r[0], []).append(r[2])
