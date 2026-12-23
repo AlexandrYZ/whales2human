@@ -1,11 +1,11 @@
-# T-NEW · Companions off Dominica change course together, loosely, within some ten to twenty minutes
+# T-1931 · Companions off Dominica change course together, loosely, within some ten to twenty minutes
 
 **They change together.** What a whale's own last half hour does not foretell about its course in the next ten minutes, we call its news. Two companions' news at the same time agreed at +0.09 on a scale from -1 to 1, against +0.01 by chance (658 moments, 8 pairs, six dates, p = .005, planned limit .01).
 **With whole compasses it is twice as strong: +0.19, p = .0001.** Two of the 13 tags have a broken compass, and theirs were the two pairs below zero. We learned this only after the score.
 **It is loose, not a turn in step.** For courses over ten minutes the agreement is highest at the same moment and gone when the whales are taken 15 to 20 minutes apart. Slower changes agree more: +0.36 over half an hour. Over one minute there is none, over two it is weak (+0.10, p = .002).
 **What it is not:** proof that one whale listens to the other. No sound was looked at.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/course-minutes/plan.md) · [output](../../experiments/course-minutes/output.txt) · [replay](../../experiments/README.md#course-minutes)
+@Danikanik · [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/course-minutes/plan.md) · [output](../../experiments/course-minutes/output.txt) · [replay](../../experiments/README.md#course-minutes)
 
 ## The test
 
@@ -49,7 +49,7 @@ The page on [shared course](../../discoveries/shared-course.md) by @abarsegov as
 
 ## What this means for the question of the project
 
-- On satellite tracks from the Gulf of California companions [changed their movement in the same hour](https://github.com/Danikanik/whales2human/blob/research/shared-turn/theories/current/shared-turn.md). Another sea, another sensor, and here the time is some ten to twenty minutes.
+- On satellite tracks from the Gulf of California companions [changed their movement in the same hour](shared-turn.md). Another sea, another sensor, and here the time is some ten to twenty minutes.
 - A whale's next course can be foretold a little better from what the companion does **now**. A test of sounds has to beat that first.
 - **A target:** the minutes in which both turn. Four dates with whole compasses are too few to look for a sound there ([listener map](https://github.com/DenisSergeevitch/whales2human/pull/1667)).
 

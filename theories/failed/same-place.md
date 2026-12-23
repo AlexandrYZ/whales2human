@@ -1,10 +1,10 @@
-# T-NEW · A sea floor with features of half a kilometre or wider cannot be the whole reason why companions hunt at one depth
+# T-1931 · A sea floor with features of half a kilometre or wider cannot be the whole reason why companions hunt at one depth
 
 **Two dives within 1 km of each other on different days were hardly nearer in depth than neighbouring dives:** −.004 log units (p = .21; 1,260 pairs of visits). Close companions in the same dive were nearer by −.048 ([T-1566](../current/same-depth-again.md)).
 **A sea floor strong enough to bring companions together would have shown, if its features are half a kilometre wide or wider.** Such made-up landscapes gave visits as weak as these in 0 to 2% of worlds. Finer features are not excluded, because the positions are not good enough. By the rule fixed before the score, anything above −.022 excludes a lasting place as the whole reason.
 **What stays possible:** a patch of prey that lasts less than about three days, features finer than half a kilometre, and one whale that goes by the other. This test cannot tell these two apart.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/same-place/plan.md) · [output](../../experiments/same-place/output.txt) · [replay](../../experiments/README.md#same-place)
+@Danikanik · [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/same-place/plan.md) · [output](../../experiments/same-place/output.txt) · [replay](../../experiments/README.md#same-place)
 
 ## The test
 

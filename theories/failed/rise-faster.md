@@ -1,10 +1,10 @@
-# T-NEW · A whale was not shown to come up faster when its companion was ahead of it
+# T-1931 · A whale was not shown to come up faster when its companion was ahead of it
 
 **Not shown.** With a companion that had just started up or arrived at the surface, an ascent took 4.1% less time than the whale's own past foretold (423 ascents of 8 whales, p = .11).
 **Hurrying strongly is unlikely, a little is possible.** An ascent shorter by 10%, half a minute, would have been found in 78% of tries, by 5% in 32%.
 **A second program is stronger here:** it would find 10% in 99% of tries and gives p = .26. **Dominica is too small to tell:** 62 ascents, p = .48, and 10% would be found in only 31% of tries.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/rise-faster/plan.md) · [output](../../experiments/rise-faster/output.txt) · [replay](../../experiments/README.md#rise-faster)
+@Danikanik · [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/rise-faster/plan.md) · [output](../../experiments/rise-faster/output.txt) · [replay](../../experiments/README.md#rise-faster)
 
 ## Why this question
 

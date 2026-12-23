@@ -1,11 +1,11 @@
-# T-NEW · A companion's last course adds nothing shown to a forecast that knows the whale's own
+# T-1931 · A companion's last course adds nothing shown to a forecast that knows the whale's own
 
 **It did not help.** Knowing how the nearest companion within 5 km swam in the last hour made the forecast of a whale's next hour 1.1% worse, not better (948 moments, 22 whales, p = .90).
 **The miss means something.** Had the companion's course carried a weight of .2 beside the whale's own, the test would have found it in 85% of tries, a weight of .1 in 32%.
 **Alone, the companion's course does tell a lot:** 26% of the squared movement of the next hour (p = .001). But the whale's own last hours tell 40%, and both together no more. The two courses are much alike (correlation +.82).
-**It is not that companions ignore each other.** They change together [within the same hour](https://github.com/Danikanik/whales2human/blob/research/shared-turn/theories/current/shared-turn.md). Why the hour before adds nothing is not known. It may simply tell the same as the whale's own course.
+**It is not that companions ignore each other.** They change together [within the same hour](../current/shared-turn.md). Why the hour before adds nothing is not known. It may simply tell the same as the whale's own course.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/companion-course/plan.md) · [output](../../experiments/companion-course/output.txt) · [replay](../../experiments/README.md#companion-course)
+@Danikanik · [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/companion-course/plan.md) · [output](../../experiments/companion-course/output.txt) · [replay](../../experiments/README.md#companion-course)
 
 ## The test
 

@@ -1,10 +1,10 @@
-# T-NEW · A companion catching prey did not send a whale down sooner on three new dates
+# T-1931 · A companion catching prey did not send a whale down sooner on three new dates
 
 **Not repeated.** A sperm whale closing in on prey makes a **buzz**, a burst of very fast clicks. On one Norwegian pair a whale at the surface left it sooner after its companion's buzzes, odds x1.74 for each of the last five minutes with a buzz ([T-1655](https://github.com/DenisSergeevitch/whales2human/pull/1655), a lead found after the score). On three other close groups the odds were **x1.08** (p = .32).
 **This is a weak no.** An effect of x1.74 would have been found in 74% of made-up worlds if every companion counts, in 50% if one does, and less often if our click lists miss buzzes. A moderate effect is open.
 **Corrected on 2026-12-23.** Our plan and first version gave 100%. That simulation planted a stronger effect than it named and let one whale leave several times in one rest.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code. The lead and the idea of the test are by @kateryna-che · [plan, public before the score](../../experiments/buzz-goes-down/plan.md) · [output](../../experiments/buzz-goes-down/output.txt) · [replay](../../experiments/README.md#buzz-goes-down)
+@Danikanik · [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931). Question, plan and scoring by Claude (Opus 5.6) through Claude Code. The lead and the idea of the test are by @kateryna-che · [plan, public before the score](../../experiments/buzz-goes-down/plan.md) · [output](../../experiments/buzz-goes-down/output.txt) · [replay](../../experiments/README.md#buzz-goes-down)
 
 ## The test
 

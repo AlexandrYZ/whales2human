@@ -1,11 +1,11 @@
-# T-NEW · Two companions at depth were not shown to climb and drop together, minute by minute, or one after the other
+# T-1931 · Two companions at depth were not shown to climb and drop together, minute by minute, or one after the other
 
 **Not shown together.** While two companions within 5 km hunted at the same time, their small changes of depth over two minutes did not agree (correlation -0.05, p = .87, 877 minutes of 103 meetings).
 **Not shown one after the other.** What one did in two minutes did not come back in the other's next two (-0.02, p = .80, 1,737 minutes).
 **A correlation of 0.1 would have been found in about nine of ten tries,** for one after the other only if both whales follow each other. A single follower at 0.1 would mostly be missed.
 **A second program saw a weak agreement** at the same time (+0.09, p = .014). It comes from arriving at and leaving the bottom, not from moves at the bottom.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/depth-minutes/plan.md) · [output](../../experiments/depth-minutes/output.txt) · [replay](../../experiments/README.md#depth-minutes)
+@Danikanik · [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/depth-minutes/plan.md) · [output](../../experiments/depth-minutes/output.txt) · [replay](../../experiments/README.md#depth-minutes)
 
 ## Why this question
 

@@ -1,10 +1,10 @@
-# T-NEW · Two whales stayed together for weeks, but an approach within the next hour was not shown
+# T-1931 · Two whales stayed together for weeks, but an approach within the next hour was not shown
 
 **Not shown.** Two companions of the Gulf of Mexico were within 2 km of each other in 77% of their simultaneous fixes. A forecast of a whale's next hour did not get reliably better when it was told where the companion was (weight 4.7% of the distance in an hour, p = .13, limit .01, 582 forecasts).
 **A strong approach is excluded, a weak one is not.** Closing a fifth of the distance in an hour would have been found in 98% of tries, a tenth in a third, a twentieth in a tenth.
 **Over hours the distance does close.** Half of it was gone after three hours, 16% after one (95% 3 to 30%). Shared between two whales that is about 8% each, and the test finds 8% in only a fifth of tries. **So this no says little about the return that keeps the pair together.**
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/pull-together/plan.md) · [output](../../experiments/pull-together/output.txt) · [replay](../../experiments/README.md#pull-together)
+@Danikanik · [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/pull-together/plan.md) · [output](../../experiments/pull-together/output.txt) · [replay](../../experiments/README.md#pull-together)
 
 ## The test
 
@@ -20,7 +20,7 @@ GPS of one pair, [S-GOM](../../SOURCES.md#s-gom-gulf-of-mexico-gps-tracks) (Irvi
 | 2 hours ahead | +5.3% | .13 | 602 |
 | Without the companion's last hour in the forecast | +6.6% | .047 | 582 |
 
-None passes the limit, nor do the three rows left out here (2 to 8 km apart, three hours ahead, four satellites). In the Gulf of California [the same question](https://github.com/Danikanik/whales2human/blob/research/towards-companion/theories/failed/towards-companion.md) also gave no approach (-0.8%, p = .93).
+None passes the limit, nor do the three rows left out here (2 to 8 km apart, three hours ahead, four satellites). In the Gulf of California [the same question](towards-companion.md) also gave no approach (-0.8%, p = .93).
 
 ## What the distance does
 

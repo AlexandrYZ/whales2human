@@ -1,11 +1,11 @@
-# T-NEW · Whales change course together also with little joint time at the surface; whether meeting helps is open
+# T-1931 · Whales change course together also with little joint time at the surface; whether meeting helps is open
 
-**No need to meet was shown.** Companions within 5 km [change their movement in the same hour](https://github.com/Danikanik/whales2human/blob/research/shared-turn/theories/current/shared-turn.md). They did so as well when they had been up together little (agreement +0.75) as when much (+0.66). The difference is not shown (p = .33).
+**No need to meet was shown.** Companions within 5 km [change their movement in the same hour](../current/shared-turn.md). They did so as well when they had been up together little (agreement +0.75) as when much (+0.66). The difference is not shown (p = .33).
 **With less than one minute up together** in the two hours the agreement was still +0.56 (p = .026). That rests on 17 pair-hours of 4 pairs in 7 blocks, 9 of them from one pair.
 **An advantage of meeting is not excluded.** With blocks drawn again the difference runs from -0.36 to +0.16.
 **No proof of sound.** Both whales may answer the same food.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/meet-to-turn/plan.md) · [output](../../experiments/meet-to-turn/output.txt) · [replay](../../experiments/README.md#meet-to-turn)
+@Danikanik · [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/meet-to-turn/plan.md) · [output](../../experiments/meet-to-turn/output.txt) · [replay](../../experiments/README.md#meet-to-turn)
 
 ## The test
 

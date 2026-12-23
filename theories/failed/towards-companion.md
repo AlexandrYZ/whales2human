@@ -1,10 +1,10 @@
-# T-NEW · Whales that stay together are not shown to head for each other
+# T-1931 · Whales that stay together are not shown to head for each other
 
 **Not shown.** The direction to the nearest companion within 5 km did not improve the forecast of a whale's next hour (error removed -0.8%, 762 moments, 19 whales, p = .93). The weight was -0.008 (95% -0.07 to +0.05): no pull shown.
 **A strong pull is unlikely, a weak one is not excluded.** A pull of 200 m an hour for each km apart would have been found in about nine of ten tries, 100 m in about three.
-**Yet pairs stay within 2 km for up to 60 hours.** They [change course in the same hour](https://github.com/Danikanik/whales2human/blob/research/shared-turn/theories/current/shared-turn.md). Whether they also close gaps that have opened, this test cannot say.
+**Yet pairs stay within 2 km for up to 60 hours.** They [change course in the same hour](../current/shared-turn.md). Whether they also close gaps that have opened, this test cannot say.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/towards-companion/plan.md) · [output](../../experiments/towards-companion/output.txt) · [replay](../../experiments/README.md#towards-companion)
+@Danikanik · [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/towards-companion/plan.md) · [output](../../experiments/towards-companion/output.txt) · [replay](../../experiments/README.md#towards-companion)
 
 ## The test
 

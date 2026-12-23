@@ -1,10 +1,10 @@
-# T-NEW · Whales that dived while a companion was hunting hunted nearer to its depth, but a shared drift of depth explains it as well
+# T-1931 · Whales that dived while a companion was hunting hunted nearer to its depth, but a shared drift of depth explains it as well
 
 **The planned test passed, and then turned out to be too easy.** With a companion within 5 km already at the bottom, the whale that dived next went 14% of the way from its own usual depth to the companion's (247 dives of 8 whales, p = .012, limit .05).
 **But made-up whales that ignore each other pass it too,** in 20 to 70% of tries, if 30% of the variation of their depth is a common drift that lasts one to eight hours. Prey that rises and sinks would be such a drift. Against the companion's *later* dives only, a stricter comparison, p = .09.
 **So this is no sign yet that one whale goes where the other is.** It is also one of about eight depth questions to the same whales.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/first-down/plan.md) · [output](../../experiments/first-down/output.txt) · [replay](../../experiments/README.md#first-down)
+@Danikanik · [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/first-down/plan.md) · [output](../../experiments/first-down/output.txt) · [replay](../../experiments/README.md#first-down)
 
 ## Why this question
 

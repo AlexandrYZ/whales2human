@@ -1,10 +1,10 @@
-# T-NEW · On other whales, going to the depth of a companion that already hunts was not repeated
+# T-1931 · On other whales, going to the depth of a companion that already hunts was not repeated
 
 **Not repeated under the rule set before.** A whale that began a hunt while its companion was hunting went 15% of the way to the companion's depth (67 hunts, 10 dates, p = .059, limit .05).
 **The size is the same as in the Gulf of California (+14%), but it rests on one date.** Without 16 August 2010, where the clocks are only nominal, +3% is left (p = .50).
 **The margin means little either way.** It depends on which of the companion's hunts serve as chance: p runs from .046 (later ones only) to .45 (the one before and the one after). And a common drift of depth passes this kind of test, see [First down](../current/first-down.md). With 67 hunts a pull of 14% had a 19% chance to be seen.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/first-down-again/plan.md) · [output](../../experiments/first-down-again/output.txt) · [replay](../../experiments/README.md#first-down-again) · follows [First down](../current/first-down.md)
+@Danikanik · [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/first-down-again/plan.md) · [output](../../experiments/first-down-again/output.txt) · [replay](../../experiments/README.md#first-down-again) · follows [First down](../current/first-down.md)
 
 ## The test
 

@@ -1,10 +1,10 @@
-# T-NEW · No steady leader shown in pairs that change course together
+# T-1931 · No steady leader shown in pairs that change course together
 
-**Not shown.** Companions within 5 km [change their movement in the same hour](https://github.com/Danikanik/whales2human/blob/research/shared-turn/theories/current/shared-turn.md). In seven pairs neither whale was reliably the first (p = .059; a second program with slightly different blocks gives .11).
+**Not shown.** Companions within 5 km [change their movement in the same hour](../current/shared-turn.md). In seven pairs neither whale was reliably the first (p = .059; a second program with slightly different blocks gives .11).
 **A steady delay of 15 minutes or more is unlikely, 10 minutes is not.** Had one whale of every pair always been 15 minutes behind, the test would have found it in 82 to 96% of tries, 10 minutes in 36 to 53%, 5 minutes in 11 to 14%. With p = .059 this no is a weak one.
 **A lead:** 4400837 seems to change later than both of its companions (p = .14 and .039 alone). This was seen after the score.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/who-turns-first/plan.md) · [output](../../experiments/who-turns-first/output.txt) · [replay](../../experiments/README.md#who-turns-first)
+@Danikanik · [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/who-turns-first/plan.md) · [output](../../experiments/who-turns-first/output.txt) · [replay](../../experiments/README.md#who-turns-first)
 
 ## The test
 

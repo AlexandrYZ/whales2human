@@ -1,10 +1,10 @@
-# T-NEW · Companions were not shown to change course together more after codas
+# T-1931 · Companions were not shown to change course together more after codas
 
-**Not shown.** Companions off Dominica [change course together within the same ten minutes](https://github.com/Danikanik/whales2human/blob/research/course-minutes/theories/current/course-minutes.md). After codas we saw no more of it than without: agreement +0.24 and +0.25.
+**Not shown.** Companions off Dominica [change course together within the same ten minutes](../current/course-minutes.md). After codas we saw no more of it than without: agreement +0.24 and +0.25.
 **The difference went the other way** (-0.065, p = .89, limit .02; 104 of 444 moments came after codas).
 **The test could have seen a strong role.** Common changes three times as large after codas would have been found in 91% of tries, twice as large in 41%. In plain turns: a common lasting turn of 60 degrees after each bout of codas would have been found in 58% of tries, 90 degrees in 85%, **30 degrees in 3%**.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/coda-turn/plan.md) · [output](../../experiments/coda-turn/output.txt) · [replay](../../experiments/README.md#coda-turn)
+@Danikanik · [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/coda-turn/plan.md) · [output](../../experiments/coda-turn/output.txt) · [replay](../../experiments/README.md#coda-turn)
 
 ## The test
 

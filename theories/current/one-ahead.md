@@ -1,15 +1,15 @@
-# T-NEW · In one pair of companions, what one whale had just done went with a little of the other's next hour, perhaps by mending GPS errors
+# T-1931 · In one pair of companions, what one whale had just done went with a little of the other's next hour, perhaps by mending GPS errors
 
 **There is a link, too small for a steady gain.** What the companion had done in the last hour counts with a weight of **+0.19** (95% +0.07 to +0.31) in a forecast that knows the whale's own last twelve hours (945 forecasts, p = .002). The error fell by 0.8%, but not everywhere: by stretch of time +3.1, -2.9, +2.1, +1.0 and +2.4%.
 **Part or all of it may be a repair of GPS errors.** With the best fixes, six satellites or more, the weight is only +0.07. When as many fixes are kept at random, it falls that low in 2% of draws.
-**It is one pair in one sea.** In the Gulf of California the same idea [did not help](https://github.com/Danikanik/whales2human/blob/research/companion-course/theories/failed/companion-course.md) (-1.1%, p = .90, 22 whales).
+**It is one pair in one sea.** In the Gulf of California the same idea [did not help](../failed/companion-course.md) (-1.1%, p = .90, 22 whales).
 **It does not show that one whale answers the other.** Two whales on a common course are two measurements of that course. The second one helps even if neither attends to the other.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/one-ahead/plan.md) · [output](../../experiments/one-ahead/output.txt) · [replay](../../experiments/README.md#one-ahead)
+@Danikanik · [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/one-ahead/plan.md) · [output](../../experiments/one-ahead/output.txt) · [replay](../../experiments/README.md#one-ahead)
 
 ## Why this pair
 
-Two whales of the Gulf of Mexico stayed within 5 km of each other for weeks and [changed course in the same hour](https://github.com/Danikanik/whales2human/blob/research/shared-turn-again/theories/current/shared-turn-again.md) (+0.71). One hour apart they still agreed at +0.36. But those positions lay on straight lines between fixes, and such a line is drawn with a fix from the future. Here every number in the forecast comes from a fix that already existed.
+Two whales of the Gulf of Mexico stayed within 5 km of each other for weeks and [changed course in the same hour](shared-turn-again.md) (+0.71). One hour apart they still agreed at +0.36. But those positions lay on straight lines between fixes, and such a line is drawn with a fix from the future. Here every number in the forecast comes from a fix that already existed.
 
 ## The test
 

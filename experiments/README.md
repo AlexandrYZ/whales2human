@@ -41300,6 +41300,7 @@ P="$D/env/bin/python"; E=experiments/towards-companion; G="$D/GOC/gps.csv"
 "$P" $E/company.py way "$G"
 "$P" $E/extra.py way "$G"
 "$P" $E/strangers.py "$G"
+```
 
 ## Companion course
 

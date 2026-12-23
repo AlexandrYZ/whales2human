@@ -1,15 +1,15 @@
-# T-NEW · In a second sea two companions changed course and speed in the same hour, on 18 days within 25. One pair, so no verdict
+# T-1931 · In a second sea two companions changed course and speed in the same hour, on 18 days within 25. One pair, so no verdict
 
 **By the rule of the plan this is too little to tell.** We asked for three pairs. In the Gulf of Mexico only one pair of tagged whales stayed within 5 km of each other.
 **That one pair did the same as the whales of the Gulf of California.** The news of the same hour, what a whale's own last three hours do not foretell, agreed at **+0.71** on a scale from -1 to 1 (280 hours, p = .0001). In the first sea it was +0.70.
 **It lasted.** The two were side by side on 14 July 2013 and again, or still, on 8 August. Their 280 hours fall on 18 dates, none from 29 July to 4 August. In July the agreement was +0.72, in August +0.68 (47 hours, p = .0001).
 **What it is not:** proof of a signal. The same moving prey would look the same.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan and scorer, public before the download](../../experiments/shared-turn-again/plan.md) · [output](../../experiments/shared-turn-again/output.txt) · [replay](../../experiments/README.md#shared-turn-again)
+@Danikanik · [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan and scorer, public before the download](../../experiments/shared-turn-again/plan.md) · [output](../../experiments/shared-turn-again/output.txt) · [replay](../../experiments/README.md#shared-turn-again)
 
 ## The test
 
-[FastLoc GPS of sperm whales, Gulf of Mexico 2011-2013](https://doi.org/10.5441/001/1.44cb3946), Irvine, Winsor, Mate, Follett and Palacios (2020), CC0. 17 whales, no depth, no sound. The [first test](https://github.com/Danikanik/whales2human/blob/research/shared-turn/theories/current/shared-turn.md) was made on another sea. Its measure and its two weights were frozen, and nothing was fitted here.
+[FastLoc GPS of sperm whales, Gulf of Mexico 2011-2013](https://doi.org/10.5441/001/1.44cb3946), Irvine, Winsor, Mate, Follett and Palacios (2020), CC0. 17 whales, no depth, no sound. The [first test](shared-turn.md) was made on another sea. Its measure and its two weights were frozen, and nothing was fitted here.
 
 | Distance | Gulf of California | Gulf of Mexico | Hours here | Pairs here |
 | --- | ---: | ---: | ---: | ---: |

@@ -2,7 +2,7 @@
   shared-turn          together  p 0.0001  Holm 0.002  yes
   shared-turn-again    together  p 0.0001  Holm 0.002  no verdict: the plan asked for three pairs, whatever the score
   rest-together        together  p 0.0018  Holm 0.032  yes, but 20 of the 24 cases are one series of four hours. With the start of the series kept .06
-  one-ahead            first     p 0.0020  Holm 0.034  a link of 0.8% of the error, perhaps by mending GPS errors
+  one-ahead            first     p 0.0020  Holm 0.034  passed: a link of 0.8% of the error in one pair, possibly by mending GPS errors
   course-minutes       together  p 0.0050  Holm 0.080  yes, loosely and unevenly: without one pair .18, without two broken compasses .0001 (both seen after the score)
   first-down           first     p 0.0120  Holm 0.180  undone: a shared drift of depth passes in 20 to 70% of tries
   course-map           sound     p 0.0450  Holm 0.630  not shown

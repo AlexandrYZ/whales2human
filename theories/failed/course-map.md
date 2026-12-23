@@ -1,11 +1,11 @@
-# T-NEW · No sound of a companion was shown to go before a whale's turn
+# T-1931 · No sound of a companion was shown to go before a whale's turn
 
 **Nothing shown.** We asked nine sounds of a companion at once whether they go before a turn of a whale: starting to click, falling silent, pausing, speeding up, codas. The whole map gives p = .045. That passes .05 but misses the limit of .03 fixed beforehand.
 **Real turns could still have been missed.** We planted turns in the headings after each sound. A turn of 60 degrees after each coda is found by the map in about half of the tries, a turn of 30 degrees in none of ten. After a companion falls silent, 60 degrees are always found, 30 in one or two of ten.
 **In 23 of 27 cells a change of 10 degrees in the *mean score* is excluded.** That is not a turn of 10 degrees: a real turn of 30 after each coda moves the score by 3. A whale's mean turn is 30 degrees in a minute.
 **The same method sees a whale's own sounds clearly.** After a pause in its own clicks a whale turns 8 degrees more (z = 7.8). That is a check within one tag. It says nothing about clocks between two tags or clicks left out as doubtful.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/course-map/plan.md) · [output with all 27 cells](../../experiments/course-map/output.txt) · [replay](../../experiments/README.md#course-map)
+@Danikanik · [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/course-map/plan.md) · [output with all 27 cells](../../experiments/course-map/output.txt) · [replay](../../experiments/README.md#course-map)
 
 ## The test
 
@@ -50,7 +50,7 @@ The planned sensitivity added the effect to the finished score. 999 fresh seas g
 
 ## What this means for the question of the project
 
-- With T-1667 and [the test of codas and common turns](https://github.com/Danikanik/whales2human/blob/research/coda-turn/theories/failed/coda-turn.md), the sounds in these lists now have been asked about departure, ascent, depth and course. None carries a next move that we could show.
+- With T-1667 and [the test of codas and common turns](coda-turn.md), the sounds in these lists now have been asked about departure, ascent, depth and course. None carries a next move that we could show.
 - **These six dates are used up for such questions.** A new test needs new dates, or sounds that these lists do not hold: buzzes, and the direction a click comes from.
 
 ## Limits

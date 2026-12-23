@@ -1,9 +1,9 @@
-# T-NEW · Leaving the surface within two minutes of each other: too few dives off Norway to tell
+# T-1931 · Leaving the surface within two minutes of each other: too few dives off Norway to tell
 
 **Not repeated by the rule fixed before the score, and the test was too small to refute anything.** Of 17 departures of one male, 3 came within two minutes of its companion's. Chance alone gives 1.2 (p = .24).
 **If the lead were as strong as it looked before, this test would have missed it in most cases.** Had the companion joined in 20% of the cases when it was due, the test would have passed in only 27% of tries.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/two-minutes/plan.md) · [output](../../experiments/two-minutes/output.txt) · [replay](../../experiments/README.md#two-minutes)
+@Danikanik · [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/two-minutes/plan.md) · [output](../../experiments/two-minutes/output.txt) · [replay](../../experiments/README.md#two-minutes)
 
 ## Why we asked
 

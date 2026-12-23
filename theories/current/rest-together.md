@@ -1,4 +1,4 @@
-# T-NEW · Three companions began their long rests in step on one day off Mexico
+# T-1931 · Three companions began their long rests in step on one day off Mexico
 
 **Off Dominica two tagged whales began five rests in a row within 9 seconds of each other ([T-1621](asleep.md)). We tested new whales in another sea, with the plan pushed before the score.**
 Three whales of the Gulf of California stayed within 5 km of each other. **Of 84 rests 24 began within 2 minutes of the partner's, where 10 were expected (p = .002).**
@@ -6,7 +6,7 @@ Three whales of the Gulf of California stayed within 5 km of each other. **Of 84
 **But it rests on one event.** Of the 24, 20 belong to one series of rests on 29 March 2007 that lasted about four hours. If the whales only began that series together and then rested in their own rhythm, 16 would coincide, and 24 is at the edge of that (p = .06).
 **And it is looser than off Dominica.** Of 38 overlapping rests 6 began within 30 seconds. The rule T-1621 proposed for new dates asks for three quarters.
 
-@Danikanik · [#PR](PRURL). The idea is by @boris-timofeenko in [T-1621](asleep.md). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](../../experiments/rest-together/plan.md) · [output](../../experiments/rest-together/output.txt) · [replay](../../experiments/README.md#rest-together). No sound in these data, so it says nothing about signals.
+@Danikanik · [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931). The idea is by @boris-timofeenko in [T-1621](asleep.md). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](../../experiments/rest-together/plan.md) · [output](../../experiments/rest-together/output.txt) · [replay](../../experiments/README.md#rest-together). No sound in these data, so it says nothing about signals.
 
 ## The score
 
@@ -39,7 +39,7 @@ All chosen after the score.
 | Chance moves of 3 to 20, 20 to 60 or 60 to 120 min | p at most .001 |
 | A second program with its own reading of the file | 28 of 90 against 10.8 and 14 of 90 against 2.6, both p = .0005 |
 
-The first two rows matter most. Moving a record destroys the common start of a series too, so our planned chance was too low ([the same trap in pair tests with hunts](https://github.com/Danikanik/whales2human/blob/69b3a8ce532da3cc2e48ecbba8e6134fc0431a80/theories/current/strangers.md)). The row for one minute is strong, but we chose that window after seeing the differences.
+The first two rows matter most. Moving a record destroys the common start of a series too, so our planned chance was too low ([the same trap in pair tests with hunts](https://github.com/DenisSergeevitch/whales2human/pull/1930)). The row for one minute is strong, but we chose that window after seeing the differences.
 
 **What is left:** three companions rested in the same hours, and two of the three pairs may have begun single rests closer together than a common start of the series explains. That second part is a lead.
 
