@@ -22,6 +22,16 @@ A second forecast asks only whether the tag was already descending at least 0.9 
 
 These are the trips a critic should examine first. A large raw association leaves little information about whether the sound adds anything once the animal's motion is known.
 
+A [measurement check](dive-measurement.md) found likely second views of
+both March 31 calls from neighboring start times. The opening closer to
+the sound cutoff measured 507.15 and 511.19 ms. Both views gave the same
+forecast. Shifting the pressure clock by up to ten samples in either
+direction kept all nine decisions on sw061b and three on sw090b. In row
+1197, any four of the five clicks span more than 500 ms. A single misplaced
+mark cannot explain the sound miss. [Exchanging two pairs of marks](dive-overlap.md)
+can produce a tie. Pulse spacing favors the original grouping and the
+target audio remains unverified.
+
 <a id="later-dates-held-test"></a>
 
 ## Later dates (sensitivity check)
@@ -55,6 +65,8 @@ The two trips the sound won against the 0.9 m/s movement rule had descent speeds
 - *sw134a pressure.* After about three hours of readings within 2 m of the surface, the raw pressure jumps to an impossible 2,145 m in two bursts near 25,080 and 25,094 s. Under the planned rule these bursts set the end of the attachment window (25,155 s instead of 13,875 s). The one sw134a trip, at 34 m, has its outcome window end at 1,528 s, so nothing changes. A spike like this could, however, extend the window on another tag.
 
 [Plan](../experiments/w02-later-plan.md) · [replay](../experiments/README.md#w02-on-the-later-dates) · @aklto · [#876](https://github.com/DenisSergeevitch/whales2human/pull/876).
+
+The [record-end check](dive-right-edge.md) found no additional annotated wearer forecasts after dropping the fixed 1,205-second follow-up gate on the development tags.
 
 ## How we read the tag
 

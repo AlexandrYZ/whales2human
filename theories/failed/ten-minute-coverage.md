@@ -24,6 +24,12 @@ also accepts a local text transcription through a separate reader.
 
 Weighting each tag by its available periods, as described on p. E448, gives the ratio of the summed counts. For the 25 GM rows it is 552/821 = 0.672351. For six E rows it is 68/109 = 0.623853. The prose gives 0.654 and 0.614. The GM footnote and the location described in the methods also differ. Here GM simply identifies the printed group. We cannot determine the source of these discrepancies or which inputs entered the paper's density analysis.
 
+### Recheck on 23 December after the access report
+
+In the [PDF uploaded by coauthor Tiago A. Marques, page 8](https://www.researchgate.net/profile/Tiago-Marques-11/publication/256706509_Passive_acoustic_density_estimation_of_sperm_whales_in_the_Tongue_of_the_Ocean_Bahamas/links/5abcd4dba6fdcccda656a8d2/Passive-acoustic-density-estimation-of-sperm-whales-in-the-Tongue-of-the-Ocean-Bahamas.pdf#page=8) and the indexed HTML article we read all 31 records. Per year, the active/available totals were 77/112, 311/429 and 232/389. The normalized triples agreed with each other and with the original input digest. These views share one source. Direct requests can return HTTP 403.
+
+With access to the [click list](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) alone, the [per-tag comparison](../../experiments/coverage_gaps.py) allows a second route to all four totals. It reports how far the length and occupancy of the grid from zero through the last click are above or below the published counts. For example, 165a needs 14 more bins to cover all marks from zero and has two more occupied bins. The [recount](../../experiments/README.md#ten-minute-coverage) prints each conflict flag so both tag and date totals can be checked. This verifies the arithmetic conditional on our reading. Checking fidelity to the article still requires the article.
+
 ## Does unknown bin timing suffice?
 
 [#180](https://github.com/DenisSergeevitch/whales2human/pull/180) by @vezmenov highlighted conflicting tag starts. [#1001](https://github.com/DenisSergeevitch/whales2human/pull/1001) checked wear limits and [#1012](https://github.com/DenisSergeevitch/whales2human/pull/1012) checked one plotted profile. Here we need no assumed attachment time. Compare each published count with [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) under **all possible constant shifts**.
