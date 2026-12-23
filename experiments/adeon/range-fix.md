@@ -35,7 +35,6 @@ Same tracks, same seeds, same days. The old programs, run again, gave every publ
 | | Real pairs less strangers at the same ranges | +0.137 (-0.124 to 0.546) | +0.122 (-0.147 to 0.515) |
 | [Group course](../../discoveries/group-keeps-course.md) | Neighbours, given the older course, 2017-2018 | +0.114 (0.045 to 0.285), p .033 | **+0.116 (0.057 to 0.255), p .019** |
 | | Second planned test, later whales | +0.045 (-0.032 to 0.265) | +0.044 (-0.039 to 0.242) |
-
 | | The same beyond the pooled course | +0.023 (-0.042 to 0.091) | +0.039 (-0.015 to 0.126), still nothing for certain |
 | | Whales that ignore each other pass the test | 4, 40, 44 and 64 of 100 runs | 12, 35, 55 and 68 of 100 |
 | | All seasons together: common velocity | +0.244 (0.170 to 0.310) | +0.266 (0.187 to 0.334) |
@@ -47,6 +46,8 @@ Side by side at Savannah Deep, 33 pair-minutes, falls from -0.59 to -0.06. It ne
 ## What to use
 
 The published tables stay as they are, because other pages pin their checksums. [`corrected/`](corrected/) holds the same tables with the right range. **Use those for new work.**
+
+**The column `range` is horizontal already**, in both sets, in metres along the sea surface from the lander to the whale. Do not take the height or the depth out of it once more. The straight path is the root of `range`² plus the square of the height above the lander.
 
 ## Work by others that starts from our tables
 
@@ -62,5 +63,7 @@ We ran their programs on the corrected tables, with the check of the checksum ta
 | nearer newcomer | 0.50 (0.19 to 1.00) | 0.49 (0.19 to 0.98) |
 | [Weight of single days](../../discoveries/shared-course-leverage.md): opposite sides, every day alike | -0.214 (-0.344 to -0.069) | -0.296 (-0.453 to -0.136) |
 | all pairs, every day alike | +0.064 (-0.108 to 0.222) | +0.086 (-0.138 to 0.273) |
+
+[#1954](https://github.com/DenisSergeevitch/whales2human/pull/1954), still open, uses the distances directly and moves more. @AndreyBobrov ran it on the corrected tables: near neighbours -0.036 m/s (-0.133 to +0.036) as published, -0.002 (-0.103 to +0.078) now. Their reading stays, not shown.
 
 Outputs: [ours](corrected/outputs.txt), [theirs](corrected/others.txt).
