@@ -92,6 +92,13 @@ held out 36 tags on 32 dates (700 hunts: Norway 27 tags, Dominica 5 tags of 2017
 Almost no Dominica 2014–16 tag lists buzzes in this table, so those dates do not enter. Norway dominates the held-out set; rule 3 (2 of 3 sites) guards against that.
 Paired tags of one date (e.g. sw19_241a/b) move together in the bootstrap. Nothing else changed.
 
+## Corrections, post hoc after review (2026-12-23), earlier text left as written
+
+- The note above says 32 held-out dates. That count keyed unlisted tags apart from listed tags of the same day; with all of them assigned to Norway the date key gives **29**, which is what the scorer used for every voting number.
+- Rule 8 names held-out Norway "2016 and 2019"; the 2017 Norway tags (sw17_180a–191a, all absent from the tag list) are held out too, by the year rule.
+- The Norway assignment of tags absent from the tag list is the author's inference, not documented in the source for any tags except the 241 series; Dominica and Norway 2016 tags share day numbers (sw16_133a and sw16_134ad are Dominica). `review.py` scores the test with those tags labelled "unlisted" and with them removed.
+- Rules settled in code and not written above: one row with `NA` depth is dropped; duplicate `sss` rows of a tag keep the first; cue gaps are between clicks that both lie in the window; a buzz belongs to a hunt if its onset lies between the hunt's first and last click; the date key is site plus the first 8 characters of the tag; the bootstrap ratio is pooled (sum of differences over sum of points), seed 1.
+
 ## Limits known now
 
 Buzz marks come from detectors and teams that differ by site; some marks may belong to a nearby whale. A buzz is an attempt, not a catch.

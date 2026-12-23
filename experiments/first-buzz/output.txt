@@ -69,3 +69,39 @@ primary: dev slope -1.511; held loss R 0.34714 F 0.34949 gain -0.00235 CI -0.006
    Dominica     971 pts gain +0.00326
    Norway     26311 pts gain -0.00128
 rules [np.True_, np.False_, np.False_, np.False_] -> NOT HELD
+
+$ python3 -I -u experiments/first-buzz/review.py clall.txt ListOfTagsUsed.txt      (post hoc after review, no vote)
+dev: points 6744, positive points 747, hunts contributing 133, hunts with a first buzz in the risk set 126, abstained points 220
+held: points 30832, positive points 3743, hunts contributing 691, hunts with a first buzz in the risk set 643, abstained points 2778
+[unlisted tags kept, labelled unlisted] dev points 6744 events 747 | held points 30832 events 3743 dates 29
+[unlisted tags kept, labelled unlisted] dev slope of log gap -1.511 per log unit | held loss R 0.34714 F 0.34949 gain -0.00235 nats/pt  95% date CI -0.00604 .. +0.00151
+[unlisted tags kept, labelled unlisted]   site Azores     points   2285 events  252 gain -0.02694
+[unlisted tags kept, labelled unlisted]   site Dominica   points   1037 events  197 gain -0.00409
+[unlisted tags kept, labelled unlisted]   site Norway     points   1607 events  232 gain -0.00423
+[unlisted tags kept, labelled unlisted]   site unlisted   points  25903 events 3062 gain +0.00001
+listed tags only: 23 tags
+[unlisted tags removed] dev points 5872 events 636 | held points 4929 events 681 dates 12
+[unlisted tags removed] dev slope of log gap -2.084 per log unit | held loss R 0.36799 F 0.41980 gain -0.05181 nats/pt  95% date CI -0.07753 .. -0.02891
+[unlisted tags removed]   site Azores     points   2285 events  252 gain -0.06716
+[unlisted tags removed]   site Dominica   points   1037 events  197 gain -0.06794
+[unlisted tags removed]   site Norway     points   1607 events  232 gain -0.01957
+campaign bootstrap (6 site-years): gain -0.00235, 95% -0.01164 .. +0.00002
+   Azores:2021    points   2285 gain -0.02694
+   Dominica:2017  points    116 gain +0.00887
+   Dominica:2018  points    921 gain -0.00573
+   Norway:2016    points  10381 gain -0.00013
+   Norway:2017    points   8740 gain -0.00089
+   Norway:2019    points   8389 gain +0.00030
+same rows for current and stale cue: 33405
+[current cue, common rows] dev points 6103 events 736 | held points 27302 events 3624 dates 29
+[current cue, common rows] dev slope of log gap -1.459 per log unit | held loss R 0.37161 F 0.37525 gain -0.00365 nats/pt  95% date CI -0.00771 .. -0.00010
+[current cue, common rows]   site Azores     points   2093 events  252 gain -0.02886
+[current cue, common rows]   site Dominica   points    888 events  196 gain -0.00769
+[current cue, common rows]   site Norway     points  24321 events 3176 gain -0.00133
+[stale cue, common rows] dev points 6103 events 736 | held points 27302 events 3624 dates 29
+[stale cue, common rows] dev slope of log gap -0.990 per log unit | held loss R 0.37161 F 0.36987 gain +0.00174 nats/pt  95% date CI -0.00148 .. +0.00542
+[stale cue, common rows]   site Azores     points   2093 events  252 gain -0.01508
+[stale cue, common rows]   site Dominica   points    888 events  196 gain +0.01913
+[stale cue, common rows]   site Norway     points  24321 events 3176 gain +0.00255
+(In the score.py output, "events" are positive grid points: one first buzz is positive at up to 6 grid points 10 s apart.
+ The true event count is hunts with a first buzz in the risk set: 126 development, 643 held out.)
