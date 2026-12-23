@@ -1,4 +1,4 @@
-# NEW · A hunting whale clicks the same whether or not another whale hunts beside it
+# T-2389 · A hunting whale clicks the same whether or not another whale hunts beside it
 
 Two whales that hunt at one place are alike in many ways, and they meet the same food. So a likeness never shows that one matters to the other. Here we compared **a whale with itself**: alone, and with another whale hunting at the same place, within three hours.
 
