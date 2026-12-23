@@ -4,6 +4,8 @@
 
 @GusevV1987 [found it](https://github.com/DenisSergeevitch/whales2human/pull/2150#issuecomment-7996838637) while reading #2150. Correction by @abarsegov, with a Claude Code agent, on 2026-12-23.
 
+**A second fault turned up later the same day:** [one echo in five does not fit](echo-check.md) the place it gave. The planned verdicts stay without those too.
+
 ## The fault
 
 `lander.locate` returns the **horizontal** range of a whale. Four programs took it for the length of the straight path and turned it into a horizontal range a second time.
