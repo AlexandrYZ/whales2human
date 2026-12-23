@@ -2810,6 +2810,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1582](https://github.com/DenisSergeevitch/whales2human/pull/1582) · No discovery changed. [T-1582 · Spaced feeding attempts](theories/failed/buzz-spacing-motion.md) missed the predicted increase on the only nearby pair. No listener check passed.
 
+*Reviewed 2026-12-22 in [#PR](PRURL). No discovery changed. [Companion's course](theories/failed/companion-course.md) tests whether a companion's course of the last hour improves the forecast of a whale's next hour. Not shown (-1.1%, p .90, 948 moments): alone it tells 26%, but nothing beyond the whale's own past. No progress check moves.*
+
 *Reviewed 2026-12-22 in [#1689](https://github.com/DenisSergeevitch/whales2human/pull/1689). No discovery changed. [Paired pitch rhythm](theories/failed/paired-pitch-rhythm.md) worsened the forecast on four reused dates. Six irregular openings give too little evidence about spacing. No progress check changed.*
 
 2026-12-22 · [#1692](https://github.com/DenisSergeevitch/whales2human/pull/1692) · No discovery changed. [T-1692 · Opposite depth cues](theories/failed/depth-disagreement.md) improved the forecast of the next vertical rate in one season and worsened it in the other. [Simultaneous shared depth](discoveries/shared-depth.md) and the progress bar stand.
