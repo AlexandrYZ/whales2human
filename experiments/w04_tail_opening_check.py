@@ -27,6 +27,7 @@ for name, want in zip(sys.argv[1:], WANT):
 
 dialogues, pacific, workbook, older = sys.argv[1:5]
 Q = D("0.0000001")
+MORE = 10          # times the 20,000 and 500 draws of the first version, so that the printed limits are stable
 LO, HI = D(".015"), D(".160")
 
 
@@ -152,6 +153,7 @@ for name, (case, short, d) in data.items():
     # Controls with a third gap within 10% of their case, as asked for in review. "separate" draws one per
     # case. "by date" replaces a case date with one control date that has a match for every case on it.
     fits = {id(r): [q for q in short if D(1) / D("1.1") <= q[2][2] / r[2][2] <= D("1.1")] for r in case}
+    # Seven Pacific dates tie here. The earliest is taken; T without it is the same for all seven.
     worst = max(sorted({r[0] for r in case}), key=lambda x: st.median(d([r for r in case if r[0] != x])))
     alone = {id(r): d(fits[id(r)]) for r in case}
     plan = {}
@@ -166,10 +168,10 @@ for name, (case, short, d) in data.items():
     print(f"  {name}: control dates per case date, fewest {min(map(len, plan.values()))}")
     for label, v in (("all", case), ("worst date out", [r for r in case if r[0] != worst])):
         days = sorted({r[0] for r in v})
-        one = sorted(st.median(rng.choice(alone[id(r)]) for r in v) for _ in range(20000))
-        two = sorted(st.median(rng.choice(x) for day in days for x in rng.choice(plan[day])) for _ in range(20000))
+        one = sorted(st.median(rng.choice(alone[id(r)]) for r in v) for _ in range(20000 * MORE))
+        two = sorted(st.median(rng.choice(x) for day in days for x in rng.choice(plan[day])) for _ in range(20000 * MORE))
         print(f"  {name}, {label}: T {st.median(d(v)):.4f}; matched limits 1/5/50%: separate"
-              f" {one[200]:.4f} {one[1000]:.4f} {one[10000]:.4f}, by date {two[200]:.4f} {two[1000]:.4f} {two[10000]:.4f}")
+              f" {one[200 * MORE]:.4f} {one[1000 * MORE]:.4f} {one[10000 * MORE]:.4f}, by date {two[200 * MORE]:.4f} {two[1000 * MORE]:.4f} {two[10000 * MORE]:.4f}")
 
 print("POST HOC 2: do the cases repeat among themselves on other dates?")
 merged = []
@@ -206,10 +208,10 @@ for name, (case, short, d) in data.items():
             out += [(day, g) for g in rng.sample(pool[day], m)]
         return own(out)
 
-    mix = sorted(own([(i, g) for i, (_, g) in enumerate(rng.sample(merged, len(items)))]) for _ in range(500))
-    ctl = sorted(fake() for _ in range(500))
-    print(f"  {name}: {own(items):.3f}; same-size merges 5/50% {mix[25]:.3f} {mix[250]:.3f};"
-          f" quick-third controls 5/50/95% {ctl[25]:.3f} {ctl[250]:.3f} {ctl[475]:.3f}")
+    mix = sorted(own([(i, g) for i, (_, g) in enumerate(rng.sample(merged, len(items)))]) for _ in range(500 * MORE))
+    ctl = sorted(fake() for _ in range(500 * MORE))
+    print(f"  {name}: {own(items):.3f}; same-size merges 5/50% {mix[25 * MORE]:.3f} {mix[250 * MORE]:.3f};"
+          f" quick-third controls 5/50/95% {ctl[25 * MORE]:.3f} {ctl[250 * MORE]:.3f} {ctl[475 * MORE]:.3f}")
 
 print("POST HOC 3: largest of gaps 4-6 over the smallest")
 for name, v in (("library", lib), ("merges", [g for _, g in merged]), *((k, [r[2] for r in x[0]]) for k, x in data.items()),
