@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-NEW · Two minutes, off Norway](two-minutes.md) | Companions leaving the surface within two minutes of each other was not repeated on one Norwegian pair (3 of 17 against 1.2, p = .24). Too few dives to refute it. | A close group with 60 or more departures and checked clocks. |
 | [T-NEW · Depth within minutes](depth-minutes.md) | Two companions at depth were not shown to climb and drop together (-0.05, p = .87) or one after the other (-0.02, p = .80). A correlation of 0.1 would mostly be found. | Ask how the depth is set in the descent, on pairs with sound. |
 | [T-NEW · Rise faster](rise-faster.md) | With a companion ahead on the way up, a whale's ascent was 4.1% shorter, not shown (p = .11). Ten percent would have been found in 78% of tries, a few strongly hurried ascents not. | Ask whether the first whale waits, on pairs with checked clocks. |
 | [T-NEW · Catch up in depth](catch-up.md) | A whale's next dive was not shown to go towards the depth of its companion's last one (+2% of the way, p = .48; a fifth would always be found). In the same dive the depths do go together. | Look at the minutes at the surface and the descent, with sound. |
