@@ -61,3 +61,9 @@ shows that removing ID 5979 changes 115 versus 86 hits to 82 versus 86
 for rhythm versus frequency. Giving each date equal weight and then
 each label within the date gives 59.78% versus 59.70%. The aggregate
 advantage depends on who appears and how dates are weighted.
+
+[Relative pace on other types](id-crosspace.md) flagged 13 of the 27
+false assignments to type newcomers. It also withheld 14 correct
+returns and six incorrect return choices. All 13 intercepted type
+arrivals came from two dates, with the correct alternative suggested
+only five times. None of the six first-ID errors was prevented.

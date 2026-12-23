@@ -26,7 +26,7 @@ The planned balance of first-type errors avoided minus correct returns lost is â
 From repository root, use [S01](../SOURCES.md#s01-dominica-dialogues) and the [frozen #2333 calls](https://github.com/alitsvin/whales2human/blob/e265becd7d29554bf51eb0583ac89ba3274ae385/experiments/id-fourblind-calls.csv). Both inputs are hash checked. Python standard library only.
 
 ```
-python3 -IB experiments/id_crosspace.py ../inputs/S01/DominicaCodas.csv ../inputs/id-fourblind-calls.csv
+python3 -IB experiments/id_crosspace.py ../inputs/S01/DominicaCodas.csv experiments/id-fourblind-calls.csv
 ```
 
 [Support](id-crosspace-support.csv), [decisions](id-crosspace-results.csv), [strata and exclusions](id-crosspace-summary.csv). The all-row challenger column also includes challenges on previous abstentions. Use the offered row for changes in issued decisions.
