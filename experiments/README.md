@@ -24942,9 +24942,12 @@ python3 company.py development-whales.csv
 python3 company.py test-whales.csv --plant
 python3 company_after.py
 python3 company_figure.py
+python3 company.py range-fix/test-whales.csv
+python3 weights.py range-fix/test-whales.csv range-fix/development-whales.csv
 python3 elsewhere.py whales-elsewhere.csv "ADEON 2017-2018+ADEON 2018-2019+AEON 2021-2025"
 python3 elsewhere.py whales-elsewhere.csv development
 python3 elsewhere_after.py whales-elsewhere.csv
+python3 elsewhere_weights.py whales-elsewhere.csv "ADEON 2017-2018+ADEON 2018-2019+AEON 2021-2025"
 python3 elsewhere_certain.py whales-elsewhere.csv "ADEON 2017-2018+ADEON 2018-2019+AEON 2021-2025"
 python3 elsewhere.py whales-gulf.csv "Gulf of Maine, inner"
 python3 elsewhere_certain.py whales-gulf.csv "Gulf of Maine, inner"
