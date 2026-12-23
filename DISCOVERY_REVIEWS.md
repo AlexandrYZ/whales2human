@@ -2,6 +2,10 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-23 in [#201](https://github.com/DenisSergeevitch/whales2human/pull/201). No discovery changed. The [Galápagos length summaries](discoveries/galapagos-cross-era.md) report 5,008/10,959 S02 GAL and 480/687 S03 codas with ≤5 clicks, plus W01 ≤11-click pools 122/164 and 13/18. 306 S02 GAL codas have no clan label. Gate 1 is a screen fixed after those summaries were seen. The exploratory comparison stays out of the discovery list.*
+
+*Reviewed 2026-12-23 in [#224](https://github.com/DenisSergeevitch/whales2human/pull/224). No discovery changed. The [W02 recount](discoveries/dive-redundancy.md) adds the joint table of the already published 40/45 agreement and the same two-date disagreements. The script label was chosen after those outcomes were seen, so it tests nothing.*
+
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*
@@ -543,6 +547,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#368](https://github.com/DenisSergeevitch/whales2human/pull/368). No discovery changed. [Another feeding buzz](theories/failed/buzz-direction.md) helped predict a second whale's return after a gap on only one of four test pairs. The clock check concerns a [separate comparison](https://github.com/DenisSergeevitch/whales2human/pull/339).*
 
 *Reviewed 2026-12-20 by @ZabelinK in [PR #352](https://github.com/DenisSergeevitch/whales2human/pull/352). No discovery changed. The [listener study](theories/current/descent-reinforcement.md) limits comparisons for two earlier cases and leaves the published [caller result](discoveries/dive.md) unchanged.*
+
+*Reviewed 2026-12-20 in [#353](https://github.com/DenisSergeevitch/whales2human/pull/353). No discovery changed. [Using internal pulse spacing](theories/failed/short-pulses.md) worsened the adult recipient forecast on replay. W02 concerns the caller's own dive.*
 
 *Reviewed 2026-12-20 in [#358](https://github.com/DenisSergeevitch/whales2human/pull/358). No discovery changed. The [dialect forecast](theories/failed/clan-depth.md) increased error for a second whale's depth change. W02 concerns the caller and W03 concerns arrival order.*
 
@@ -2739,7 +2745,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 ([#1319](https://github.com/DenisSergeevitch/whales2human/pull/1319)). [W04](discoveries/fourth-click.md) is qualified and its counts are unchanged. Sharp sevens on other Caribbean dates [follow the late rhythm](discoveries/fourth-click-tail-transfer.md) of the Dominica development calls (.080 against a limit of .122), which argues against accidental merges as their main source. Mild sevens share it. The calls are unlike ordinary merges and not clearly separated from intact calls of similar tempo (about 24% of sets as close, post hoc). Four of ten birth rows do not fit. Same population, and no progress check is claimed.*
 
-*Reviewed 2026-12-23 on [#2388](https://github.com/DenisSergeevitch/whales2human/pull/2388). **Two findings qualified** by [a second look inside the Gulf of Maine](discoveries/gulf-second-look.md) with three recorders not heard before. Hunting whales of one recording [share a click pace](discoveries/shared-pace-north.md) there too: +0.40 (0.25 to 0.52), planned, held. Their [common course](discoveries/gulf-course.md) was not confirmed: +0.24 (-0.08 to +0.41). All inside the Gulf together, both stand at +0.30. The course of a surely different whale heard earlier stays open, +0.24 (-0.09 to +0.52). No listener is shown, so the progress bar is unchanged.*
+*Reviewed 2026-12-23 on [#2388](https://github.com/DenisSergeevitch/whales2human/pull/2388). **Two findings qualified** by [a second look inside the Gulf of Maine](discoveries/gulf-second-look.md) with three recorders not heard before. Hunting whales of one recording [share a click pace](discoveries/shared-pace-north.md) there too: +0.40 (0.25 to 0.52), planned, held. Their [common course](discoveries/gulf-course.md) was not confirmed: +0.24 (-0.08 to +0.41). All inside the Gulf together, both stand at +0.30. The course of a surely different whale heard earlier stays open, +0.24 (-0.09 to +0.52). A [third look](experiments/aeon/third-plan.md) at two more recorders gave 13 pairs in three weeks and no verdict. No listener is shown, so the progress bar is unchanged.*
 
 *Reviewed 2026-12-22 in [#1308](https://github.com/DenisSergeevitch/whales2human/pull/1308). No discovery changed. [T03](theories/failed/extra-mark.md) refutes automatic erasure in a synthetic insertion test. It does not establish any real boundary error.*
 
