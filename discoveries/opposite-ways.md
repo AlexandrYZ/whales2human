@@ -49,13 +49,15 @@ Pace and way need no distance, so other recorders can be asked. We took ADEON 20
 
 **Do not count it as a test.** We gave the answer away to ourselves before the plan was committed, by planting a likeness without shuffling the real paces first. [What happened](../experiments/moves-together/gulf-plan.md), [output](../experiments/moves-together/elsewhere.txt). Most of the signal comes from the Northeast Channel. At Virginia Canyons there is hardly any, +0.05 (-0.09 to +0.21). Pairs of different recordings may hold one whale twice.
 
+**A current does not explain it.** Whales on the same way also meet the water the same way. If a whale clicked faster against a current than with it, that alone could make them alike. But a steady current lasts for days, and the main tide turns after 6 hours and is back after 12. In the Gulf of Maine, where tides are strong, same way less opposite ways is +0.46 up to 1.5 hours, -0.06 (-0.25 to +0.12) at 1.5 to 3 hours, +0.08 (-0.08 to +0.24) around 6 hours and -0.04 (-0.16 to +0.07) around 12 ([output](../experiments/moves-together/elsewhere-after.txt)). It is gone within the time a company needs to pass by.
+
 **The clean test is under way.** Five recorders inside the Gulf of Maine that nobody here has tracked, [plan](../experiments/moves-together/gulf-plan.md) frozen in 6e34a87e5.
 
 ## What it does not show
 
 - **That the whales on opposite ways are two companies.** Members of one company may cross each other while they hunt. Whales that each have a companion going their own way give the same picture, but only 123 pairs: depth +0.54 (+0.04 to +1.12).
 - **That depth is no more alike in a company.** With two companies [planted](../experiments/moves-together/company-planted.txt) in each day the test finds a difference in only 35% of runs.
-- **That a company sets its pace.** Whales that swim the same way also meet the water the same way. If a whale clicks faster against a current than with it, that alone gives this picture. The landers do not know north, so we could not check it against a current.
+- **What the whales on one way have in common.** A company, a size, kinship or one kind of prey all fit.
 - **What sets the depth.** We saw no prey.
 - **Depth at other sites.** Nearly all pairs come from Blake Escarpment.
 - **That the pace gives the way of a whale away.** At the other stations two whales that click within 5% of each other swim the same way in 65% of pairs, and two that differ by a third or more in 57%.
