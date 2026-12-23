@@ -43665,3 +43665,14 @@ null `med +0.8334` (`p = 0.010`); per-partner extraction (`84` runs, `413`
 beats) Role 1 lead `47.9%`, `R^2 = 5.90%` (`n = 329`), tempo `r = +0.9286` vs
 null `med +0.8435` (`p = 0.002`); and `4` mutually two-tag-confirmed
 `mixed_SG` beats. No manual labeling needed.
+
+## T-1945 · Sonar onset and bout termination
+
+[Plan](https://github.com/DenisSergeevitch/whales2human/blob/030f8bb1c1b6996db85eb825f0d8ced3ea0371c8/experiments/sonar-bout-termination/plan.md) · [result](../theories/failed/sonar-bout-termination.md) · [scorer](sonar-bout-termination/score.py) · [independent recount](sonar-bout-termination/check.py). Uses only the already examined S160W sessions in T-478; Python 3.11 and `rdata` 1.0.0.
+
+```sh
+python -I experiments/sonar-bout-termination/score.py "$D/S160W/Supplementary_data.Rdata"
+python -I experiments/sonar-bout-termination/check.py "$D/S160W/Supplementary_data.Rdata"
+```
+
+Both implementations find 13 active-at-onset eligible sessions, 3 sessions with matched pauses across 3 groups, mean risk difference −0.148, sign-flip p 1.000 and experiment-bootstrap lower 95% limit −0.444. The result is inconclusive under the six-group gate.
