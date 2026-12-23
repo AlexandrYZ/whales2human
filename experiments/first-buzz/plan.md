@@ -83,6 +83,15 @@ The observation that separates "click pace carries the timing" from "depth and d
 
 The tag list (sites, years, click counts) and the first lines of `clall.txt`. No buzz counts, no gaps, no outcomes.
 
+## Dated note, 2026-12-23, after counting tags and buzzes, before any outcome or gap was computed
+
+`score.py --count` found 150 tags in `clall.txt`, 32 more than the tag list. Every tag absent from the list is an `sw` tag of a Norway year
+(sw05_199*, sw08_152a, sw09_141a/142a/160a, sw16_126a–136a, sw17_180a–191a, sw19_241–259*), the 3S Norway campaigns (SOURCES S429C notes the 241 series this way).
+They are assigned to **Norway**. With rule 5, 48 tags qualify: development 12 tags on 9 dates (133 hunts: Mediterranean 4, Kaikoura 3, Norway 5);
+held out 36 tags on 32 dates (700 hunts: Norway 27 tags, Dominica 5 tags of 2017–18, Azores 4 tags of 2021). 785 of the 833 hunts have a buzz.
+Almost no Dominica 2014–16 tag lists buzzes in this table, so those dates do not enter. Norway dominates the held-out set; rule 3 (2 of 3 sites) guards against that.
+Paired tags of one date (e.g. sw19_241a/b) move together in the bootstrap. Nothing else changed.
+
 ## Limits known now
 
 Buzz marks come from detectors and teams that differ by site; some marks may belong to a nearby whale. A buzz is an attempt, not a catch.
