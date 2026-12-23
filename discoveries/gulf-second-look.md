@@ -1,4 +1,4 @@
-# NEW · A second look inside the Gulf of Maine: whales share a click pace there too, and the common course is less sure than we said
+# T-2388 · A second look inside the Gulf of Maine: whales share a click pace there too, and the common course is less sure than we said
 
 Inside the Gulf of Maine we had asked twice whether hunting whales of one recording are alike. The [course](gulf-course.md) held, the [click pace](shared-pace-north.md#inside-the-gulf) did not. Then we found three recorders that nobody here had listened to. We scored them by the same rules.
 
