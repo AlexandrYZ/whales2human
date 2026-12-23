@@ -70,9 +70,14 @@ library only. The scorer checks hashes and all original patterns
 for the 133 eligible seconds per channel.
 
 ```sh
-a=../research-id-taggrid/experiments/id-taggrid-decisions.csv
-b=../research-id-rolecoverage/experiments/id-rolecoverage-decisions.csv
-p=../research-id-tagprefix/experiments/id-tagprefix-decisions.csv
+set -eu
+d=$(mktemp -d)
+base=https://raw.githubusercontent.com/alitsvin/whales2human
+a="$d/id-taggrid-decisions.csv"
+b="$d/id-rolecoverage-decisions.csv"
+curl -fsSL "$base/fd398f0de678397e7e5a0d1396afbf8f959751a3/experiments/id-taggrid-decisions.csv" -o "$a"
+curl -fsSL "$base/f5e91bbf8ac8297d3a14f0607bf53df89bdab2da/experiments/id-rolecoverage-decisions.csv" -o "$b"
+p=experiments/id-tagprefix-decisions.csv
 python -IB experiments/id_tagtime.py "$a" "$b" "$p" | cmp - experiments/id-tagtime-results.txt
 python -IB experiments/id_tagtime_check.py
 git diff --exit-code -- experiments/id-tagtime-*.csv

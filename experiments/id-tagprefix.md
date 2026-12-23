@@ -76,3 +76,12 @@ python -IB experiments/id_tagprefix.py "$a" "$b"
 python -IB experiments/id_tagprefix_check.py "$a" "$b"
 git diff --exit-code -- experiments/id-tagprefix-*.csv
 ```
+
+## Selection versus cutoff
+
+The [post hoc comparison](id-tagtime.md) held the 20 seconds fixed.
+Using the first four peaks on that shortlist gave two and three
+exact groups instead of zero and one on their own lists. The observed
+cutoff gave six on each channel. [Within-cluster permutations](id-tagtime-permutations.csv)
+gave means of 3.86 and 4.21. Selection itself depended on the cutoff,
+so this comparison cannot isolate a causal effect.
