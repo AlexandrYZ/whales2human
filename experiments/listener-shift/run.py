@@ -365,6 +365,23 @@ def concentration(rows):
         )
         summarize(subset, name)
 
+    subset = list(first.values())
+    summarize(subset, "first-preband", 1)
+    summarize(subset, "first-placebo", 2)
+    summarize(subset, "first-decoy", decoy=True)
+    day, chain, sign, _ = arrays(subset)
+    dev = np.isin(day, parent.DEV)
+    group = np.where(day == "085a", "078a", day)
+    y = np.array([r.y[0] for r in subset])
+    pred = np.zeros_like(y)
+    for test in [group == g for g in np.unique(group[dev])] + [~dev]:
+        train = dev & ~test
+        w = weights(day[train], chain[train])
+        pred[test] = sign[test] * (w @ (sign[train] * y[train]))
+    for panel, mask in (("dev", dev), ("later", ~dev)):
+        w = weights(day[mask], chain[mask])
+        print("first sign only", panel, "MSE", w @ (pred[mask] - y[mask]) ** 2)
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

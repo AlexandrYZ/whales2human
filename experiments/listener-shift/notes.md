@@ -57,3 +57,8 @@ pre-cue and decoy comparisons. To isolate whether the rich baseline
 itself was weak, also predict Y = s times the training weighted mean
 of sY (no intercept or other feature), versus zero, using the same
 folds, on first returns only. No replacement of the primary test.
+
+The post hoc single-coefficient model on first returns beat zero in
+both panels (MSE 35.95 and 32.94). Check the same rule by date, before
+the cue, with the original decoy and under the grouped omissions. Report
+all. These follow-ups reuse the outcomes that suggested them.
