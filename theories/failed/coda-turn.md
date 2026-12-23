@@ -4,6 +4,8 @@
 **The difference went the other way** (-0.065, p = .89, limit .02; 104 of 444 moments came after codas).
 **The test could have seen a strong role.** Common changes three times as large after codas would have been found in 91% of tries, twice as large in 41%. In plain turns: a common lasting turn of 60 degrees after each bout of codas would have been found in 58% of tries, 90 degrees in 85%, **30 degrees in 3%**.
 
+*Corrected 2026-12-24.* Some depth records of S06 run on after the tag had come off the whale and floated up ([#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) by @boris-timofeenko), and some hold sensor faults ([#1927](https://github.com/DenisSergeevitch/whales2human/pull/1927) by @sergey-nechaev). We ran the programs again with the records cut there and the faults mended, by the tool of [#2407](https://github.com/DenisSergeevitch/whales2human/pull/2407) ([output](../../experiments/two-companions/corrected-records.txt)). Still not shown: -.057 against +.004, p = .84 (404 moments, 99 after codas). As first published p = .89.
+
 @Danikanik · [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/coda-turn/plan.md) · [output](../../experiments/coda-turn/output.txt) · [replay](../../experiments/README.md#coda-turn)
 
 ## The test

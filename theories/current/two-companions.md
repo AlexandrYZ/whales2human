@@ -1,7 +1,7 @@
 # T-1931 · Two companions: they move together, and one of 14 tests hints that one goes before the other
 
 **Tagged sperm whales within a few kilometres of each other change course and speed in the same hour.** One group of four also hunted at a like depth in the same dive. That much held in planned tests.
-**In 14 tests of whether one whale goes before the other, or whether a sound does, one passed and stands.** In one pair of the Gulf of Mexico the companion's last hour helped to forecast a whale's next hour (weight +0.19, p = .002, .034 after counting all tests). It removed 0.8% of the error. It may be an artefact: the companion may only mend GPS errors, which is possible and not proven. A second test passed its limit (p = .012), but a check undid it. The other 12 did not pass.
+**In 14 tests of whether one whale goes before the other, or whether a sound does, one passed and stands.** In one pair of the Gulf of Mexico the companion's last hour helped to forecast a whale's next hour (weight +0.19, p = .002, .034 after counting all tests). It removed 0.8% of the error. It may be an artefact: the companion may only mend GPS errors, which is possible and not proven. A second test passed its limit (p = .012), but a check undid it. The other 12 did not pass as first scored. With corrected records one of them, nine sounds before a turn, passes its limit (p = .014) but neither of the two checks its plan asks for ([below](#with-corrected-records)).
 **What this does not say:** that they do not listen. Most of these tests would miss a weak reaction, and whales that react within minutes look the same as whales that follow one shoal of prey.
 
 @Danikanik · [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931). Questions, plans and scores by Claude (Opus 5.6) through Claude Code · 22 and 23 December 2026 · [all scores as a table](../../experiments/two-companions/tests.csv) · [replay](../../experiments/README.md#two-companions)
@@ -52,6 +52,19 @@
 Twenty planned scores, six under the *p* of their own plan, where luck alone gives less than one. One of the six gets no verdict by its plan, because it is a single pair. Corrected for their number (Holm), four stay at or below .05: the shared changes in the Gulf of California and in that pair, the common rests (.032), and the small link in the same pair (.034). The common rests are in effect one event, and a stricter chance leaves p = .06. The looser link off Dominica does not (.08). [holm.py](../../experiments/two-companions/holm.py)
 
 The scores are not independent. Eleven use the same whales of the Gulf of California, three the one pair of the Gulf of Mexico, and three share dates off Dominica (six, five and four of them).
+
+## With corrected records
+
+*Added 2026-12-24.* Some depth records of S06 run on after the tag had come off the whale and floated up ([#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) by @boris-timofeenko), and some hold sensor faults ([#1927](https://github.com/DenisSergeevitch/whales2human/pull/1927) by @sergey-nechaev). We ran the programs again with the records cut there and the faults mended, by the tool of [#2407](https://github.com/DenisSergeevitch/whales2human/pull/2407) ([output](../../experiments/two-companions/corrected-records.txt)). Four of the tests read these records.
+
+| Test | As scored, p | Corrected, p | Verdict |
+| --- | ---: | ---: | --- |
+| [Common course within ten minutes](course-minutes.md) (limit .01) | .005 | **.0001** | Stays, clearer |
+| [Nine sounds before a turn](../failed/course-map.md#with-corrected-records) (limit .03) | .045 | **.014** | Passes the limit, but not without one date (.55) nor in the second program (.12). **Not claimed, a lead** |
+| [Common turns after codas](../failed/coda-turn.md) | .89 | .84 | Stays |
+| [Rising faster with a companion ahead](../failed/rise-faster.md) | .11 | .11 | Stays, the planned score uses another source |
+
+With the corrected p in the count below, the common course within ten minutes joins the four that stand, and the nine sounds do not (Holm .20): `holm.py --corrected`. The correction came after all scores were known.
 
 ## Together with what was accepted before
 

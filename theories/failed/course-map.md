@@ -1,6 +1,9 @@
 # T-1931 · No sound of a companion was shown to go before a whale's turn
 
 **Nothing shown.** We asked nine sounds of a companion at once whether they go before a turn of a whale: starting to click, falling silent, pausing, speeding up, codas. The whole map gives p = .045. That passes .05 but misses the limit of .03 fixed beforehand.
+
+**Corrected 2026-12-24: with corrected records the map passes that limit, p = .014, and the cell still fails both checks that the plan asks for.** Some depth records of S06 run on after the tag had come off the whale and floated up ([#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) by @boris-timofeenko), and some hold sensor faults ([#1927](https://github.com/DenisSergeevitch/whales2human/pull/1927) by @sergey-nechaev). We ran the programs again with the records cut there and the faults mended, by the tool of [#2407](https://github.com/DenisSergeevitch/whales2human/pull/2407) ([output](../../experiments/two-companions/corrected-records.txt)). By the letter of the plan this reads "something is heard". The plan also says that a cell above the limit has to survive without each date and in the second program. Without 19 March 2015 the map gives p = .55, and the second program p = .12. So we do not claim it. See [With corrected records](#with-corrected-records).
+
 **Real turns could still have been missed.** We planted turns in the headings after each sound. A turn of 60 degrees after each coda is found by the map in about half of the tries, a turn of 30 degrees in none of ten. After a companion falls silent, 60 degrees are always found, 30 in one or two of ten.
 **In 23 of 27 cells a change of 10 degrees in the *mean score* is excluded.** That is not a turn of 10 degrees: a real turn of 30 after each coda moves the score by 3. A whale's mean turn is 30 degrees in a minute.
 **The same method sees a whale's own sounds clearly.** After a pause in its own clicks a whale turns 8 degrees more (z = 7.8). That is a check within one tag. It says nothing about clocks between two tags or clicks left out as doubtful.
@@ -34,6 +37,21 @@ When a companion had fallen silent after steady clicking, the listener's course 
 - A second program counts events in place of seconds. In 56 events the difference has the same sign (-10 degrees), with p = .21.
 
 A whale that stops clicking is often about to rise and to turn itself. The course it had is then no longer the one the two share. That is a simpler reading than an answer.
+
+## With corrected records
+
+| | As scored | Cut and mended |
+| --- | ---: | ---: |
+| Moments, listeners | 35,504, 11 | 30,218, 11 |
+| **p of the map (limit .03)** | .045 | **.014** (.018 with fresh seas) |
+| Largest cell: companion fell silent, nearer to its course | -11.4 | -12.1 (-19.0 to -5.2) |
+| Second cell: companion clicking now, nearer to its course | +4.5 | +7.8 (+3.0 to +12.7) |
+| Another whale's coda, turn in the next minute | +3.4 | +4.7 (+1.3 to +8.1) |
+| Map without 119, 061, 078, 090, 091, 133 (day of the year), p | .04, .11, .31, .07, .04, .05 | .01, .06, **.55**, .02, .01, .01 |
+| Second program, companion falls silent | -7.4 against +3.3, p .13 | -8.0 against +2.6, **p .12** |
+| Cells that exclude 10 degrees | 23 of 27 | 22 of 27 |
+
+**What is left is a lead.** While a companion clicks, the listener keeps nearer to its course, and after it falls silent the listener moves away from it. The two cells are two sides of one thing. The simpler reading at the end of the last section holds for both: a whale that stops clicking is about to rise and to turn itself, and the common course ends there. The dates are used up, so only new pairs can test it.
 
 ## After an internal review
 

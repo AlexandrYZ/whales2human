@@ -5,6 +5,8 @@
 **It is loose, not a turn in step.** For courses over ten minutes the agreement is highest at the same moment and gone when the whales are taken 15 to 20 minutes apart. Slower changes agree more: +0.36 over half an hour. Over one minute there is none, over two it is weak (+0.10, p = .002).
 **What it is not:** proof that one whale listens to the other. No sound was looked at.
 
+*Corrected 2026-12-24.* Some depth records of S06 run on after the tag had come off the whale and floated up ([#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) by @boris-timofeenko), and some hold sensor faults ([#1927](https://github.com/DenisSergeevitch/whales2human/pull/1927) by @sergey-nechaev). We ran the programs again with the records cut there and the faults mended, by the tool of [#2407](https://github.com/DenisSergeevitch/whales2human/pull/2407) ([output](../../experiments/two-companions/corrected-records.txt)). The planned score gets clearer, +.150 against +.006 by chance, p = .0001 (567 moments). As first published it was +.093, p = .005 (658). It stays uneven: 091a/b +.01, and without 2 March 2015 +.095, p = .014.
+
 @Danikanik · [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/course-minutes/plan.md) · [output](../../experiments/course-minutes/output.txt) · [replay](../../experiments/README.md#course-minutes)
 
 ## The test

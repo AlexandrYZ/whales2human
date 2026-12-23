@@ -42287,6 +42287,7 @@ No download. Python 3.
 
 ```sh
 python3 experiments/two-companions/holm.py
+python3 experiments/two-companions/holm.py --corrected
 ```
 
 Each test has its own replay section in `experiments/README.md` at the commit linked in the table.
