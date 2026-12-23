@@ -41801,6 +41801,23 @@ python3 -I -B experiments/listener_cycle_stop.py "$D"
 
 Expect the original 1.131285 gain per 1,000 forecasts, then a slope of −.069462 and gain .008021 on the full marks. Removing disputed credits gives −.049024 and .006308. Under doubling, look for a screened 55-clock power bracket near .1331 and the screened next-start limit .25487. Roundoff can change trailing digits. Two independent implementations checked the grid, fitted phase and forecast. Small exact tests check the power calculations. No manual outcome decisions.
 
+## Buzz goes down
+
+[Result](../theories/failed/buzz-goes-down.md) · [Plan](buzz-goes-down/plan.md) · [Expected output](buzz-goes-down/output.txt).
+Needs `clall.txt` (S429C) in `$D`, checked by hash in the program, and for `norway.py` also `Supplementary_data.Rdata` (S160W). Uses `experiments/companion-stop/companion_stop.py`. Python 3.12.16, numpy 2.2.6, rdata.
+
+```sh
+P="$D/env/bin/python"; E=experiments/buzz-goes-down
+"$P" $E/buzz_goes_down.py "$D/clall.txt" --plan
+"$P" $E/buzz_goes_down.py "$D/clall.txt"
+"$P" $E/checks.py "$D/clall.txt"
+"$P" $E/recount.py "$D/clall.txt"
+"$P" $E/norway.py "$D/clall.txt" "$D/Supplementary_data.Rdata"
+"$P" $E/power.py "$D/clall.txt"
+```
+
+Under a minute each, `power.py` three. Expect x1.08, p .32, `not repeated`.
+
 ## Two minutes
 
 [Result](../theories/failed/two-minutes.md) · [Plan](two-minutes/plan.md) · [Expected output](two-minutes/output.txt).

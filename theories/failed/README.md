@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-NEW · Buzz goes down](buzz-goes-down.md) | A whale at the surface did not leave sooner after its companion's feeding buzzes on three close groups (x1.08, p = .32). A weak no: the x1.74 of the first pair would have been found in 50 to 74% of tries. | Pairs known to stay within a kilometre, with pressure and buzzes marked on both tags. |
 | [T-NEW · Two minutes, off Norway](two-minutes.md) | Companions leaving the surface within two minutes of each other was not repeated on one Norwegian pair (3 of 17 against 1.2, p = .24). Too few dives to refute it. | A close group with 60 or more departures and checked clocks. |
 | [T-NEW · Depth within minutes](depth-minutes.md) | Two companions at depth were not shown to climb and drop together (-0.05, p = .87) or one after the other (-0.02, p = .80). A correlation of 0.1 would mostly be found. | Ask how the depth is set in the descent, on pairs with sound. |
 | [T-NEW · Rise faster](rise-faster.md) | With a companion ahead on the way up, a whale's ascent was 4.1% shorter, not shown (p = .11). Ten percent would have been found in 78% of tries, a few strongly hurried ascents not. | Ask whether the first whale waits, on pairs with checked clocks. |
