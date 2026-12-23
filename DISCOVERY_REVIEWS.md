@@ -2,7 +2,6 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-23 in [#2058](https://github.com/DenisSergeevitch/whales2human/pull/2058) by @SeiOkami. No discovery changed and the progress bar is unchanged. After excluding post-phase rows, the partial S23 motor-proxy reconstruction lost to state persistence (macro accuracy 0.513 vs 0.859 on 12 held-out tags; proxy won on 1/12). Pitch and regular echolocation probability are not released, so the paper's full state model was not reproduced.*
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*
@@ -134,6 +133,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *2026-12-22 · @Nafarion · [#1708](https://github.com/DenisSergeevitch/whales2human/pull/1708). No discovery changed. [Relative pace](theories/failed/relative-role.md) failed across type switches. Within-type rank persistence does not establish coordination.*
 
 *Reviewed 2026-12-22 in [#1699](https://github.com/DenisSergeevitch/whales2human/pull/1699). No discovery changed and the progress bar is unchanged. [A map of dialects inside clans](theories/failed/dialect-map.md) shows no clear change with distance.*
+
+*Reviewed 2026-12-23 in [#2058](https://github.com/DenisSergeevitch/whales2human/pull/2058) by @SeiOkami. No discovery changed and the progress bar is unchanged. After excluding post-phase rows, the partial S23 motor-proxy reconstruction lost to state persistence (macro accuracy 0.513 vs 0.859 on 12 held-out tags; proxy won on 1/12). Pitch and regular echolocation probability are not released, so the paper's full state model was not reproduced.*
 
 2026-12-23 · @weals-theater · [#1887](https://github.com/DenisSergeevitch/whales2human/pull/1887) · No discovery changed. [An intervening opening cut error in the returning role’s unevenness by 6% on seven reused dates](theories/current/uneven-return.md). A post hoc earlier-role control weakens the case for a specific current opening. No listener response is established.
 
