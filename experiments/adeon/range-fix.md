@@ -36,6 +36,8 @@ Same tracks, same seeds, same days. The old programs, run again, gave every publ
 | [Group course](../../discoveries/group-keeps-course.md) | Neighbours, given the older course, 2017-2018 | +0.114 (0.045 to 0.285), p .033 | **+0.116 (0.057 to 0.255), p .019** |
 | | Second planned test, later whales | +0.045 (-0.032 to 0.265) | +0.044 (-0.039 to 0.242) |
 
+| | The same beyond the pooled course | +0.023 (-0.042 to 0.091) | +0.039 (-0.015 to 0.126), still nothing for certain |
+| | Whales that ignore each other pass the test | 4, 40, 44 and 64 of 100 runs | 12, 35, 55 and 68 of 100 |
 | | All seasons together: common velocity | +0.244 (0.170 to 0.310) | +0.266 (0.187 to 0.334) |
 | | All seasons: same depth in one minute | +0.481 (0.304 to 0.636) | +0.482 (0.308 to 0.631) |
 | | All seasons: neighbours beyond the pooled course | +0.013 (-0.030 to 0.056) | +0.023 (-0.024 to 0.077), still nothing |

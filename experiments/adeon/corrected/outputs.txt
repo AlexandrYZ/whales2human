@@ -238,6 +238,49 @@ A neighbours' course in the last 4 min against the next 2 min, given own movemen
   common velocity            +0.2490  95% [+0.1541, +0.3286]  3995 rows, 77 station-days 
   depth, same minute         +0.5092  95% [+0.2930, +0.6877]  3842 rows, 73 station-days 
 
+===== season_checks.py, 2017-2018
+1 neighbours' present movement: partial r with the next two minutes
+  beyond the pooled course   +0.0389  95% [-0.0150, +0.1262]  435 rows, 16 station-days 
+  beyond the older course    +0.1162  95% [+0.0568, +0.2549]  435 rows, 16 station-days 
+  beyond own movement        +0.2892  95% [+0.1711, +0.4884]  435 rows, 16 station-days 
+2 whales that ignore each other, group speed 0.66 m/s per axis, 100 draws: mean (sd) of the same three numbers, then how often test A meets its first, its second and both conditions
+  one course a day   +0.022 (0.056)  +0.075 (0.057)  +0.154 (0.062)   33%, 15%, 12%
+  drifts in 3 h      +0.050 (0.062)  +0.099 (0.060)  +0.164 (0.061)   51%, 47%, 35%
+  drifts in 1 h      +0.082 (0.053)  +0.120 (0.054)  +0.156 (0.057)   61%, 75%, 55%
+  drifts in 20 min   +0.116 (0.055)  +0.148 (0.051)  +0.166 (0.048)   73%, 87%, 68%
+3 shared course
+  common velocity            +0.4371  95% [+0.3524, +0.5388]  1798 rows, 26 station-days 
+    20 of 26 station-days above 0, heaviest ble20180910 48%
+    without the heaviest day +0.4761  95% [+0.3077, +0.5716]  909 rows, 25 station-days 
+    without the two heaviest +0.4342  95% [+0.2488, +0.6204]  400 rows, 24 station-days 
+    ble                      +0.4264  95% [+0.3259, +0.5133]  1788 rows, 23 station-days 
+    wil                      +2.0570  95% [+0.1568, +3.0065]  10 rows, 3 station-days 
+    product, same side       +0.3227  95% [+0.2758, +0.4045]  1105 rows, 24 station-days 
+    product, across          -0.1137  95% [-0.4722, -0.0422]  456 rows, 11 station-days 
+    product, opposite sides  -0.6033  95% [-0.9501, -0.4394]  237 rows, 7 station-days 
+    0-1.5 h apart            +0.3181  95% [+0.1670, +0.3460]  5453 rows, 44 station-days 
+    1.5-4 h apart            +0.1141  95% [+0.0025, +0.1541]  3084 rows, 22 station-days 
+    4-12 h apart             -0.1549  95% [-0.1706, +0.0062]  8404 rows, 16 station-days 
+    12-24 h apart            +0.0752  95% [-0.1572, +0.1215]  11270 rows, 8 station-days 
+    24-48 h apart            -0.0420  95% [-0.1324, +0.1081]  9749 rows, 13 station-days 
+  shared depth
+  depth, same minute         +0.2392  95% [+0.1649, +0.5721]  1730 rows, 25 station-days 
+    23 of 25 station-days above 0, heaviest ble20180910 52%
+    without the heaviest day +0.2705  95% [+0.1499, +0.6869]  825 rows, 24 station-days 
+    without the two heaviest +0.4656  95% [+0.2279, +0.7694]  361 rows, 23 station-days 
+    ble                      +0.2394  95% [+0.1628, +0.5789]  1720 rows, 22 station-days 
+    wil                      +0.1924  95% [-0.3003, +0.2715]  10 rows, 3 station-days 
+    range removed            +0.2228  95% [+0.1551, +0.5070]  1730 rows, 25 station-days 
+    0-1 h apart              +0.1171  95% [+0.0746, +0.2674]  4455 rows, 47 station-days 
+    1-2 h apart              +0.0713  95% [-0.0545, +0.1095]  4635 rows, 30 station-days 
+    2-4 h apart              -0.0233  95% [-0.0725, +0.1555]  3571 rows, 23 station-days 
+    4-12 h apart             +0.0188  95% [-0.0074, +0.2219]  11438 rows, 19 station-days 
+  whales at least 15 degrees apart
+  beyond own movement        +0.2664  95% [+0.1242, +0.4635]  393 rows, 12 station-days 
+  beyond the pooled course   +0.0165  95% [-0.0692, +0.0609]  393 rows, 12 station-days 
+  common velocity            +0.3965  95% [+0.2641, +0.4943]  1442 rows, 19 station-days 
+  depth, same minute         +0.2530  95% [+0.1762, +0.5435]  1393 rows, 18 station-days 
+
 ===== dev/heading.py
 1211 files, 2275 whales, 6638 windows, sideways speed rms 1.17 m/s, median error 0.09 m/s
 1 common velocity, m2/s2 per component (rms speed of the group = sqrt(2 x))
