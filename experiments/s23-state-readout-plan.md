@@ -34,6 +34,9 @@ Run the standard-library-only, single-threaded scorer and independent checker fr
 
 ```sh
 python -I experiments/s23_state_readout.py PATH_TO_STAGED_S23_CSV
+python -I experiments/s23_state_readout_check.py PATH_TO_STAGED_S23_CSV
 ```
+
+**Replay note after review, 2026-12-23.** Added the previously omitted second command from the [result page](../theories/failed/s23-state-readout.md). The selection and scoring rules are unchanged.
 
 Both programs verify the pinned SHA-256 before parsing and print the fixed denominator, confusion table, and per-tag and macro comparisons. No outcome score was computed before the first plan commit; the discarded implementation output and correction are documented above.
