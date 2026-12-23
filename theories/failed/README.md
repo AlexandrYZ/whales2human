@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-NEW · Rise faster](rise-faster.md) | With a companion ahead on the way up, a whale's ascent was 4.1% shorter, not shown (p = .11). Ten percent would have been found in 78% of tries, a few strongly hurried ascents not. | Ask whether the first whale waits, on pairs with checked clocks. |
 | [T-NEW · Catch up in depth](catch-up.md) | A whale's next dive was not shown to go towards the depth of its companion's last one (+2% of the way, p = .48; a fifth would always be found). In the same dive the depths do go together. | Look at the minutes at the surface and the descent, with sound. |
 | [T-NEW · Course map](course-map.md) | Nine sounds of a companion, three kinds of turning: nothing shown (p = .045, limit .03), but a real turn of 30 degrees after each coda would have been missed. A whale's own sounds do go before its turns. | Use new dates, or buzzes and the direction of clicks. |
 | [T-NEW · Who turns first?](who-turns-first.md) | In seven pairs of companions neither whale was reliably the first to change course (p = .059). A steady delay of 15 minutes would mostly have been found, 10 minutes in about half of the tries. | Positions every minute, groups of three. |

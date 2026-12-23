@@ -41573,6 +41573,22 @@ python -I experiments/one_body_check.py ../clall.txt
 
 For unequal rhythms the depth screen retained 0/57 minutes on one whale and 258/305 on two, against accepting all by rhythm alone. Independent binning by ceiling of elapsed time and the second smallest depth difference reproduced both nominal counts.
 
+## Rise faster
+
+[Result](../theories/failed/rise-faster.md) · [Plan](rise-faster/plan.md) · [Expected output](rise-faster/output.txt).
+Needs `accessory.csv.zip` and `gps.csv` of the [Movebank archive](https://doi.org/10.5441/001/1.rj857167) in `$D/GOC` and the prh files of S06 in `$D/S06`. Python 3.12.16, numpy 2.2.6, scipy 1.18.1, pandas.
+
+```sh
+P="$D/env/bin/python"; E=experiments/rise-faster
+"$P" $E/rise.py "$D/GOC" --plan
+"$P" $E/rise.py "$D/GOC" --extra
+"$P" $E/recount.py "$D/GOC" "$D/S06"
+"$P" $E/review.py "$D/GOC"
+"$P" $E/review_second.py "$D/GOC" "$D/S06"
+```
+
+About a minute each on six cores. `rise.py` writes `depth.npz` beside the archive, which `recount.py` reads. Expect -4.1%, p .1086, `not shown`.
+
 ## Med stop
 
 [Plan](med-stop-plan.md) · [T-1629 · Two-minute warning](../theories/failed/med-stop.md) · Python 3.14.8.
