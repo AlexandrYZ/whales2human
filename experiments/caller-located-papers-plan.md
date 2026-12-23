@@ -98,6 +98,37 @@ correct paper is used and the correction noted.
 None of the candidates above. I read the #1950 results, #1575's PR text and
 #1991's plan. No coda outcomes are involved.
 
+## Dated note, 23 December 2026, before the Watkins notes were screened
+
+The WHOI site returned a maintenance page. Candidate 3 is read from the
+Hugging Face mirror `ivangtorre/watkins-marine-mammal-full-cuts` (revision
+`54cdc6ff`, already named in [S63W](../SOURCES.md#s63w-watkins-database)),
+through the dataset-viewer `search` endpoint with query `Physeter`
+(768 rows; no audio downloaded). I had seen one row (81038006) when writing
+this rule. The rule:
+
+- keep rows whose `animal.genus` list contains species code `BA2A`;
+  drop tapes 91003 and 91012 (#1575);
+- **coda cut**: the note contains `coda`, but not only in "no coda(s)";
+- **attribution term**: the note contains any of `locat`, `array`,
+  `alone`, `lone`, `single whale`, `one whale`, `one animal`, `only whale`,
+  `only animal`, `tag`, `transponder`, `seen`, `visual`, `photo`,
+  `identif`, `which whale`, `which animal`;
+- every coda cut with an attribution term is read by hand and coded as
+  (a) a located or seen caller of a coda, (b) a whale reported alone while
+  codas are heard, or (c) neither (for example, location of the ship or
+  hydrophone). (a) and (b) pass U1–U2 for that cut. U3 then turns on
+  the WHOI terms (personal and academic use, no reposting), and U4 on
+  dates.
+
+Counts and cut numbers are published; the WHOI terms forbid reposting
+metadata, so notes are paraphrased, not copied.
+
+Sources for the papers, already checked when writing this note: the
+Berkenbaum et al. 2026 preprint (fixed search 2 hit) is already
+[S130](../SOURCES.md#s130-mauritius-sparring); its data statement points to
+Zenodo 21891186 and CIANSCAPE. Watkins & Schevill 1977 is already in S63W.
+
 ## Failure condition
 
 If no candidate passes U1–U5, the screen reports **no usable open
