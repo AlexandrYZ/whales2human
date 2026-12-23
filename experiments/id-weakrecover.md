@@ -103,3 +103,9 @@ three stations in the selected ADEON manifest (6,922 files). The BLE
 control had 191 nominal overlaps of at least 20 seconds. The broader
 inventory did not verify an independent source label panel for this
 test. Other dates at BLE still share instruments and labeling methods.
+
+[Relative delays across channels on the second recorder](id-weakangle.md)
+rejected the highlighted masked case, yet admitted two of six masked
+offers on that panel versus one for waveform review. On the original
+panel they retained 119/120 correct at the same volume. The reference
+tracks already use directional information.
