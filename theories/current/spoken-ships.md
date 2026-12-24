@@ -51,7 +51,7 @@ Days with whales (sperm, right, bowhead, humpback, gray or just "whale") in the 
   | Later | +0.04 | −0.02 (−0.06 to 0.01) | +0.06 (−0.03 to 0.16) |
   | Days 0 to 90 alone, 332 talks | +0.18 (−0.12 to 0.43) | +0.11 (0.06 to 0.16) | not worked out |
 
-  The rise after talks is clear in the first year (751 to 835, p .014) and not later (802 to 832, p .39). The two do not clearly differ (+0.07, −0.04 to 0.17). This rules out the calendar of the voyage, not a ship that reaches better waters at the time of the talk.
+  The rise after talks is clear in the first year (751 to 835, p .014) and not later (802 to 832, p .39). The two do not clearly differ (+0.07, −0.04 to 0.17). This speaks against the calendar of the voyage, not against a ship that reaches better waters at the time of the talk.
 - **The harpoon.** The rise is larger on days with a harpooned whale than on days with whales but none harpooned. The difference is not certain (+0.09, −0.05 to 0.22).† Better news would bring this. So would ships that kept away from a crew at work on a whale. That alone does not fit well: harpoon days were near their usual level just before a talk (5.6% of days, 5.8% the days before that) and stayed higher for a week after it (6.5%, then 6.7%).†
 - **Finbacks fell by a fifth.** They were hardly ever hunted: of 4,008 entries in the first set, 27 tell of a harpooned one and 81 more of boats lowered. News of whales should not change them. Part of the fall is slow, over weeks, and shows after ships met without proof of talk too:
 
