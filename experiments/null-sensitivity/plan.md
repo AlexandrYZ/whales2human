@@ -238,3 +238,19 @@ These replace the matching parts above. No planted world had been scored.
 6. **Date-varying share.** The headline cell with every whale responding is replaced here by a mean share of .8 (Beta, concentration 2). A test is called informative only if the published value is also <= 5% there; else the label is *limited*.
 7. **Worlds share the same few days.** They do not contain the spread between days that new recordings would bring. So "speaks against" is about these records. The page must say this beside the table.
 8. The first cue in a bout **of the tested class** triggers the response. Other codas in the bout do not.
+
+## 15. Second amendments, after the programs were wired up and before the scoring (24 December, evening)
+
+What had been seen: up to 40 worlds per cell, looked at to check the machinery, under the older answering rule below. The planting was not tuned to them. The reasons for each change are given.
+
+1. **Who triggers an answer.** Chained bouts left most scored calls unanswered even when "every whale responds" (24% answered in A2, 14 of 101 in A3), because codas come every few seconds. That dose is not what its name says. Now a call triggers an answer if it comes more than 10 s after the last call that did. This is the kinder choice for the tests.
+2. **Gate G3** is read over the answered cases: at least half of the planted size must arrive in the scored outcome. For B1 and B2 it is read against the metres or minutes that moved and could fall in the scored minute. Reason: 8 x S is impossible in one minute (B1) or as a share (B2), and the answer is allowed to fall before or after the scored minute.
+3. **A3** moves both tags of a pair against the calls. Moving one leaves the link whole in 37 of 101 cases. The first version is kept as `one_zero` and `one_q1_f0.5`.
+4. **A5** always moves 16 April 2014 earlier. Later, a training tag loses all cases and the program stops (56% of worlds).
+5. **Two bases for the power.** Displaced listeners are calmer: the roll event rate is .26 against .48 at the real alignment, and the ordinary 10 s depth change is 0.2 m against 1.3 m in A6. So the three headline shares are also planted at the real alignment, with the ordinary move measured there. *Could notice* needs PASS >= 80% on both bases. If only one gives it, the label is *depends on the base*. *Speaks against* is still read on displaced worlds, because at the real alignment it would assume the answer. If the published value lies outside the central 95% of dose 0, no *informative* label is given.
+6. **A7 statistic.** The best of the two main rivals minus the timed forecast (published -0.904740). Context minus timed is positive on the page (+0.232), although the test failed because all slopes had the wrong sign, so it cannot say how far the data are from an effect.
+7. **B2 shares.** r = .20 for every whale, .10 for half, .04 for one in five.
+8. **Worlds.** 1,000 at dose 0 and the headline cells (A5 and A7: 500), 400 at the real alignment, 200 elsewhere. All headline cells of a test are taken to 2,000 (A5, A7: 1,000) if any of its headline pass rates lies between 72 and 88%, or any headline compatibility between 2 and 8%, or the dose 0 pass rate between 4 and 8%.
+9. **G4** needs a one-line reading: the full rule passes in at most 6% of worlds at dose 0.
+
+Ordinary moves: `S-*.json` (displaced) and `S-real.json` (real alignment), measured before any planting.

@@ -83,14 +83,13 @@ def displace(a, k):
 
 
 def bouts(times, gap=10.0):
-    """Index of the first cue of every bout (cues < gap s after the previous cue join it)."""
+    """Cues that can start an answer: more than gap s after the last cue that could."""
     times = np.asarray(times, float)
-    order = np.argsort(times, kind="stable")
     first, last = [], -np.inf
-    for i in order:
+    for i in np.argsort(times, kind="stable"):
         if times[i] - last > gap:
             first.append(i)
-        last = times[i]
+            last = times[i]
     return np.array(first, int)
 
 
@@ -100,6 +99,15 @@ def responders(r, n, q, vary=None):
         return r.random(n) < q
     p = {d: (r.beta(2 * q, 2 * (1 - q)) if q < 1 else 1.0) for d in sorted(set(vary))}
     return r.random(n) < np.array([p[d] for d in vary])
+
+
+def ordinary(test, real=False):
+    """The ordinary move: median over the cases scored in displaced worlds, or at the real alignment."""
+    import json
+    here = Path(__file__).resolve().parent
+    if real:
+        return json.loads((here / "S-real.json").read_text())[test]
+    return json.loads((here / f"S-{test}.json").read_text())["S"]
 
 
 def wilson(k, n, z=1.959963984540054):
