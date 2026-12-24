@@ -105,4 +105,4 @@ In 2022 males of one recording were closer in size than males of the same days: 
 
 **What would refute it:** tagged or recognised whales whose pace moves towards that of a neighbour, beyond their own earlier pace.
 
-[Commands](../experiments/README.md#whose-past-foretells-the-pace) · [Sources](../SOURCES.md#s-aeonp-aeon-pairs-of-whales)
+[Commands](../experiments/README.md#whose-past-foretells-the-pace) · [Sources](../SOURCES.md#s-aeon-aeon-recordings)

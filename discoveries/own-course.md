@@ -1,11 +1,11 @@
-# T-2311 · Whales an hour apart swim alike a little, and it is not only one whale heard twice
+# T-2311 · Whales an hour apart swim alike a little, and it is not only one whale heard twice: two planned tests, one only just
 
 Inside the Gulf of Maine whales of one recording [tend to swim the same way](gulf-course.md). About half of that is there between recordings of one day too. @siriusfreak [asked](https://github.com/DenisSergeevitch/whales2human/pull/2233#pullrequestreview-6483641163) what this is: a situation that lasts for hours, or the same whale heard again?
 
 The [spacing of the pulses](own-pace.md#knowing-a-whale-again) in their clicks tells most of these large males apart. So we could ask it of whales that are surely different.
 
 - **A whale keeps its own course for an hour or so.** Its course 12 to 90 minutes earlier foretells the course by +0.49 inside the Gulf and +0.32 at the entrance. +1 is always the way foretold, 0 no relation.
-- **The course of a surely different whale foretells it too, weakly:** +0.21 (0.04 to 0.37) at the entrance. Inside the Gulf +0.27 (0.00 to 0.53), which held by the frozen plan but **is not stable**: other random draws or one week less often bring its interval down to 0. Counted with other weights both include 0. [Three more recorders inside](https://github.com/abarsegov/whales2human/blob/claude/gulf-again/discoveries/gulf-second-look.md) gave +0.24 (-0.09 to +0.52), the same number and again open.
+- **The course of a surely different whale foretells it too, weakly:** +0.21 (0.04 to 0.37) at the entrance. Inside the Gulf +0.27 (0.00 to 0.53), which held by the frozen plan but **is not stable**: other random draws or one week less often bring its interval down to 0. Counted with other weights both include 0. **If the other whale is 12 degrees away or more, neither is certain:** +0.24 (-0.04 to +0.52) and +0.16 (-0.05 to +0.37). Three more recorders inside gave +0.24 (-0.09 to +0.52), again open, in [#2388](https://github.com/DenisSergeevitch/whales2human/pull/2388), which is not reviewed yet.
 - **That the other whale adds something to the own past is not shown.** At the entrance the planned rule says so, but errors of measurement alone would give more than half of it.
 
 So some of the common course is shared by different whales and outlives a recording. **A current, a slope or food would do that. It is no evidence that whales follow or hear each other.**
@@ -55,4 +55,4 @@ All after the score, or named in the plan as having no vote ([output](../experim
 
 **What would decide it:** one more season at the entrance, with rule 2 for whales 25 degrees away or more as the only rule, and the week, the seed and the weights written into the plan. It stands at +0.12 (-0.12 to +0.34) now. This is a proposal of @ponikarovskii. No likeness there would refute this page.
 
-[Commands](../experiments/README.md#whose-past-foretells-the-course) · [Sources](../SOURCES.md#s-aeonp-aeon-pairs-of-whales)
+[Commands](../experiments/README.md#whose-past-foretells-the-course) · [Sources](../SOURCES.md#s-aeon-aeon-recordings)
