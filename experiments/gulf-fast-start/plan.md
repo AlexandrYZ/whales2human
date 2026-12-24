@@ -94,3 +94,5 @@ Python 3 with numpy, scipy, numba and soundfile. `scan.py OUT 8 dep02_s1 ...`, `
 4. In the pictures for the look the clicks that are not the caller's own are marked in red. A red line through the rows is such an echo.
 
 `collect.py` finds the loud echoes from what `scan.py` keeps. The tables of the practice recorder and the second program follow.
+
+*Note of 22:33 UTC, 24 December, during the second deployment, before any result:* in the count with the eye's reading (rule 7) score.py let a loud echo of the program stand even where the eye wrote "none". Now the eye alone decides there, as the rule says.
