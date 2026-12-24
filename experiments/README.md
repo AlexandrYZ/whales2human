@@ -16235,6 +16235,15 @@ python3 same_range.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb70
 
 Expect +0.3503 for real pairs, +0.2144 for strangers and +0.1358 (-0.1251 to 0.5451) for the difference, -0.0136 without 15 June 2020. `first` reads the tables of the exploratory season 2018-2019: +0.4124, -0.0037 and +0.4160 (0.2046 to 0.6482). The forecast falls from +0.1311 to +0.0742 and +0.0436.
 
+**With the [right range](adeon/range-fix.md) and [checked echoes](adeon/echo-check.md)**, without the audio or the tracks:
+
+```sh
+python3 same_range.py strict corrected/strict.csv
+python3 same_range.py strict corrected/echo-strict.csv
+```
+
+The first has the right range only: expect +0.1320 (0.0656 to 0.2480), with both ranges +0.0774 (0.0044 to 0.2026). The second keeps the whales whose echoes fit: +0.1321 (0.0541 to 0.2560) and +0.0293 (-0.0376 to 0.1085). [`corrected/echo-tracks.csv`](adeon/corrected/echo-tracks.csv) has the check of every track, 14,002 rows. 2,748 have fewer than 15 fitting echoes and go.
+
 ## T-1692 Opposite depth cues
 
 When the current neighbours and the older layer straddled a whale,

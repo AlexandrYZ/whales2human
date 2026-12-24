@@ -25,7 +25,7 @@ The direct click gives an elevation, the echo a delay. Together they give depth 
 | [Side by side](../../discoveries/side-by-side.md) | Everyone in the recording | -0.474 (-0.576 to -0.249) | **-0.474 (-0.582 to -0.234)** |
 | [Shared depth](../../discoveries/shared-depth.md) | Same minute | +0.364 (0.165 to 0.796) | **+0.363 (0.170 to 0.771)** |
 | | Towards the neighbours' depth | +0.132 (0.066 to 0.248) | +0.132 (0.054 to 0.256), swapped days p .064 |
-| | The same, given both ranges | +0.077 (0.004 to 0.203) | **+0.029 (-0.038 to 0.108), gone** |
+| | The same, given both ranges | +0.077 (0.004 to 0.203) | **+0.029 (-0.038 to 0.108), no longer detected** |
 | | Real pairs less strangers at the same ranges | +0.122 (-0.147 to 0.515) | +0.092 (-0.168 to 0.427) |
 | [Group course](../../discoveries/group-keeps-course.md) | Neighbours, given the older course, 2017-2018 | +0.116 (0.057 to 0.255), p .019 | **+0.129 (0.059 to 0.200), p .016** |
 | | Second planned test, later whales | +0.044 (-0.039 to 0.242) | +0.022 (-0.051 to 0.225) |
@@ -34,7 +34,7 @@ The direct click gives an elevation, the echo a delay. Together they give depth 
 | | All seasons together: common velocity | +0.266 (0.187 to 0.334) | +0.271 (0.187 to 0.345) |
 | | All seasons: same depth in one minute | +0.482 (0.308 to 0.631) | +0.490 (0.320 to 0.633) |
 
-One side result falls: the drift towards the neighbours' depth is no longer there once the ranges of both whales are taken out. The page already says that this forecast [is not settled](../../discoveries/shared-depth.md#the-forecast-does-not-settle-it).
+One side result is no longer detected: the drift towards the neighbours' depth, once the ranges of both whales are taken out. The interval still allows the +0.077 of before. The page already says that this forecast [is not settled](../../discoveries/shared-depth.md#the-forecast-does-not-settle-it).
 
 **Open pull requests that use depth or range**, run the same way:
 
@@ -56,5 +56,7 @@ One side result falls: the drift towards the neighbours' depth is no longer ther
 python3 echo_check.py ble705.pkl "$D/ble705/clicks" ble705-checked.pkl
 ```
 
-It needs the tracks and the click tables of [`scan.py`](scan.py) and changes nothing else. The published tables stay as they are. The limit of 5 degrees was chosen after a look at one of the results, the common depth, and before all others.
+It needs the tracks and the click tables of [`scan.py`](scan.py) and changes nothing else. With `--table` it writes one row for each track. The published tables stay as they are. The limit of 5 degrees was chosen after a look at one of the results, the common depth, and before all others.
 [Outputs of every program](corrected/echo-outputs.txt).
+
+**To check it without the tracks:** [`corrected/echo-tracks.csv`](corrected/echo-tracks.csv) has one row for each of the 14,002 tracks: recording, number of the track, middle misfit in degrees, paired echoes and echoes that fit. A track stays with 15 fitting echoes or more. The forecast of the depth with both ranges is scored from the 614 rows of [`corrected/echo-strict.csv`](corrected/echo-strict.csv) with `python3 same_range.py strict corrected/echo-strict.csv`, and before the check from [`corrected/strict.csv`](corrected/strict.csv).

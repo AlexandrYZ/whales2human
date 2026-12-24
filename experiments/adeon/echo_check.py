@@ -1,6 +1,6 @@
 """Take out echoes that cannot be the whale's own. See echo-check.md.
 
-    python3 echo_check.py TRACKS.pkl CLICKS_DIR OUT.pkl [--jobs N]
+    python3 echo_check.py TRACKS.pkl CLICKS_DIR OUT.pkl [--jobs N] [--table TRACKS.csv]      TRACKS.csv: one row for each track
 
 The delay of the echo and the elevation of the direct sound place a whale, and so foretell the elevation at which its echo comes down.
 scan.py never compared that with the elevation it measured. In a crowd the "echo" can be a click of another whale in nearly the same direction."""
@@ -58,7 +58,7 @@ def one(job):
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser()
-    a.add_argument("tracks"), a.add_argument("clicks"), a.add_argument("out"), a.add_argument("--jobs", type=int, default=4)
+    a.add_argument("tracks"), a.add_argument("clicks"), a.add_argument("out"), a.add_argument("--jobs", type=int, default=4), a.add_argument("--table")
     a = a.parse_args()
     x = pickle.load(open(a.tracks, "rb"))
     jobs, lost = [], 0
@@ -66,7 +66,7 @@ if __name__ == "__main__":
         if v[0]:
             p = Path(a.clicks) / (n.split("/")[-1].replace(".flac", "") + ".npz")
             jobs.append((n, p, x["cal"], x["depth"], v[0]))
-    notes = []
+    notes, rows = [], []
     with Pool(a.jobs) as pool:
         for n, w, q in pool.imap_unordered(one, jobs, chunksize=4):
             if w is None:
@@ -74,7 +74,11 @@ if __name__ == "__main__":
                 continue
             x["files"][n] = (w, *x["files"][n][1:])
             notes += q
+            rows += [(n.split("/")[-1].replace(".flac", ""), i, *v[:3]) for i, v in enumerate(q)]
     pickle.dump(x, open(a.out, "wb"))
+    if a.table:
+        with open(a.table, "w") as f:
+            f.write("recording,track,misfit,echoes,fitting\n" + "".join(f"{n},{i},{m:.2f},{p},{k}\n" for n, i, m, p, k in sorted(rows)))
     q = np.array(notes)
     print("  whales by misfit, steps of 2 deg from -20:", np.histogram(np.clip(q[:, 0], -20, 19.9), np.arange(-20, 21, 2))[0].tolist())
     print(f"{Path(a.tracks).stem}: {len(jobs)} recordings, {lost} not remade, {len(q)} whales. Middle misfit {np.median(q[:, 0]):+.1f} deg, beyond {LIMIT:.0f} deg {np.mean(abs(q[:, 0]) > LIMIT):.1%}, "
