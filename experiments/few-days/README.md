@@ -51,7 +51,7 @@ The fairer band is the expanded percentile interval of [Hesterberg 2015](https:/
 | T-2229, first score, must lie above ½ | .74 (.51 to 1.00) | .50 to 1.02 | .42 to 1.05 |
 | T-2229, second program | .74 (.51 to .99) | .49 to 1.01 | |
 | T-34, 25% following planted, must lie above 0 | +.157 (+.021 to +.265) | −.004 to +.514 | −.020 to +.333 |
-| T-34, 30% following planted | above 0 | above 0 | +.048 to +.377 |
+| T-34, 30% following planted | +.213 (+.086 to +.314) | +.063 to +.547 | +.048 to +.377 |
 
 The second check leaves out each day or encounter in turn and uses no redraws and nothing of my helper ([second.py](second.py), [output](second.txt)). It agrees in all three. For T-2229 the page had found the same with a jackknife (.43).
 
