@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Votes and verdict of plan.md from calls.csv, looks.csv, ways.csv and hearing.csv. Needs scipy.
+"""Votes and verdicts of plan.md from calls.csv, looks.csv, ways.csv, hearing.csv, leaving.csv and around.csv. Needs scipy.
 
     python3 score.py --count [calls.csv]    how many encounters can vote, nothing about echoes
     python3 score.py                        the count
@@ -12,6 +12,8 @@ HERE = pathlib.Path(__file__).parent
 CLEAN, OPEN, RISE, OVER = -24., .50, 5., 4.
 APART, LOOKS = 6 * 3600., 3
 BAR = 2 / 3
+FROM, TO = -240., 120.                                         # s: a whale that leaves the surface from 4 min before to 2 min after the call counts
+SHIFTS = [360. * k for k in range(-9, 10)]                      # s: the same window at other times, for the third count
 PLACES = {r["deployment"]: r for r in csv.DictReader(open(HERE / "deployments.csv"))} | {"dep01_s6": dict(place="S6", depth_m=685, dives_seen=.66)}       # the last one is the practice recorder
 DEPTH, DIVES = [{d: float(r[k]) for d, r in PLACES.items()} for k in ("depth_m", "dives_seen")]
 TEXT = ("deployment", "file", "kind", "gaps")
@@ -94,6 +96,28 @@ def verdict(V, way, seen):
     return "carries over" if p <= .05 and told and told.count("down") >= BAR * len(told) else "does not carry over" if most < BAR else "undecided"
 
 
+def leaves(at, shift=0.):
+    """Does one of these moments, in s from the call, lie in the window from 4 min before to 2 min after it?"""
+    return any(FROM + shift <= float(x) < TO + shift for x in at.split())
+
+
+def second(V, rows, column):
+    """Is it more often after a fast call that a whale leaves the surface? None if the eye has not looked yet."""
+    X = {r["call"]: r.get(column) for r in rows}
+    if None in X.values(): return None
+    return compare(f"a whale leaves the surface, by {'the eye' if column == 'eye' else 'the program'}", V, lambda r: X[key(r)][:1] in "-0123456789" and leaves(X[key(r)]))[4] <= .05
+
+
+def third(rows, column="at", near=len(SHIFTS)):
+    """One window with the call and its copies at other times: in how many encounters does a whale leave in the one with the call, and by chance? Exact one-sided p."""
+    P = np.ones(1); seen = n = 0; chance = 0.
+    for r in rows:
+        W = [(s, leaves(r[column], s)) for s, x in zip(SHIFTS, r["windows"]) if x == "1" and abs(s) <= near * 360.]
+        if 0. not in dict(W) or len(W) < 2: continue
+        p = np.mean([y for _, y in W]); P = np.convolve(P, [1 - p, p]); seen += dict(W)[0.]; n += 1; chance += p
+    return seen, n, chance, float(P[seen:].sum())
+
+
 def hearing(path):
     """Share of hunting whales whose echo is heard, less the share fooled with time turned round: at each place with 50 or more, else at all places together."""
     H = {}
@@ -108,7 +132,14 @@ if __name__ == "__main__":
     J = list(csv.DictReader(open(HERE / "looks.csv"))); eye, saw = {r["call"]: r["eye"] for r in J}, {r["call"]: r["echo"] for r in J}; way = {r["call"]: r["way"] for r in csv.DictReader(open(HERE / "ways.csv"))}
     share = hearing(HERE / "hearing.csv"); seen = lambda r: share(r["deployment"]) * DIVES[r["deployment"]]; V = votes(R, eye)
     print(len(R), "calls,", sum(readable(r) for r in R), "readable, in", len({r["encounter"] for r in R}), "encounters\n"); one = verdict(V, way, seen); print("by the program:", one, "\n")
-    print("with the eye's reading of the echoes"); by_eye = {k: dict(r, loud=0., ms=delay(r) or 0., rise=99. if saw[key(r)] == "echo" else -99., db=99.) for k, r in V.items()}; two = verdict(by_eye, way, seen); print("by the eye:", two, "\n\nVERDICT:", one if one == two else "undecided", "\n\nWithout a vote")
+    print("with the eye's reading of the echoes"); by_eye = {k: dict(r, loud=0., ms=delay(r) or 0., rise=99. if saw[key(r)] == "echo" else -99., db=99.) for k, r in V.items()}; two = verdict(by_eye, way, seen); print("by the eye:", two, "\n\nsecond count"); final = one if one == two else "undecided"
+    L = list(csv.DictReader(open(HERE / "leaving.csv"))); again = [second(V, L, "at"), second(V, L, "eye")]
+    if final == "does not carry over" and any(again): final = "undecided"
+    print("\nVERDICT on fast calls and diving:", final, "\n\nthird count"); T = list(csv.DictReader(open(HERE / "around.csv"))); held = []
+    for name, near in (("all windows of two hours", 9), ("the windows up to 20 minutes away", 3)): x, n, chance, p = third(T, near=near); held.append(p <= .05); print(f"{name}: a whale leaves the surface around the call in {x} of {n} encounters, {chance:.1f} by chance, p = {p:.2g}")
+    print("\nVERDICT on calls and leaving the surface:", "held" if all(held) else "not held", "\n\nWithout a vote")
+    for name, rows, col in (("a fast call", [r for r in T if r["kind"] == "fast"], "at"), ("a slower call", [r for r in T if r["kind"] == "slower"], "at"), ("whales that reach the surface", T, "reach"), ("time turned round", T, "turned")): x, n, chance, p = third(rows, col); print(f"third count, {name}: {x} of {n}, {chance:.1f} by chance, p = {p:.2g}")
+    print("by window, minutes from the call to its middle:", " ".join(f"{s / 60 - 1:.0f}:{sum(r['windows'][i] == '1' and leaves(r['at'], s) for r in T)}/{sum(r['windows'][i] == '1' for r in T)}" for i, s in enumerate(SHIFTS)))
     deep = lambda r: heard(r); compare("deep, whichever way", V, deep); compare("without the look: deep", votes(R), deep); compare("cleaner calls only (-27 dB): deep", votes(R, eye, clean=-27.), deep)
     compare("a later echo counts as well", V, lambda r: heard(r) or (r["late_ms"] is not None and r["late_rise"] >= RISE and r["late_db"] >= r["late_clutter"] + OVER)); compare("time turned round", V, fooled)
     like = lambda r: r["kind"] == "slower" or (r["clicks"] == 5 and r["first4"] >= 250 and max(g := [float(x) for x in r["gaps"].split()]) <= 1.6 * min(g)); compare("fast calls most like 5R1: deep", votes([r for r in R if like(r)], eye), deep)
