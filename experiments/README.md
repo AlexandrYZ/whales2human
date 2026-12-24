@@ -615,7 +615,7 @@ D=$(mktemp -d)
 uv venv "$D/env" --python 3.12
 P="$D/env/bin/python"
 uv pip install --python "$P" numpy==2.2.6 scipy==1.15.3 numba==0.61.2 soundfile==0.13.1
-export 2727BA_CACHE_DIR="$D/jit"
+export NUMBA_CACHE_DIR="$D/jit"
 "$P" -IB experiments/echo-spectrum/extract.py "$D"
 "$P" -IB experiments/echo-spectrum/score.py "$D"
 "$P" -IB experiments/echo-spectrum/check.py "$D"
@@ -632,7 +632,7 @@ post hoc check with 1,732 scores. All decisions are in `cases.csv` and
 [Report for #2615](../theories/failed/gulf-slowing.md) · [Plan](gulf-slowing-plan.md). Use Python 3.12.10 with NumPy 2.5.1. From the root, set `D` to an external directory containing the [13 named files](gulf-slowing.sha256) unchanged from @abarsegov's [#2560 tables at eed6ecf1f](https://github.com/abarsegov/whales2human/tree/eed6ecf1f14bfc1aa59ae4d3f09a69bfe5494892/experiments/gulf-pace) derived from [S1812G](../SOURCES.md#s1812g-gulf-receivers). Keep the four minutes files compressed. The program verifies each SHA-256 before use.
 
 ```sh
-OPENBLAS_2727_THREADS=1 python3 -m experiments.gulf_slowing "$D"
+OPENBLAS_NUM_THREADS=1 python3 -m experiments.gulf_slowing "$D"
 ```
 
 Expect 167, 114, 154 and 167 forecasts with 43, 29, 39 and 39 positive labels. Primary means .28640769, .32311080, .31694911, .32535082. No detection or manual scoring.
@@ -1001,7 +1001,7 @@ Expect 428 forecasts in 80 files and 21 date groups. Depth choice saves 0.136% a
 
 ```sh
 git fetch --no-tags https://github.com/abarsegov/whales2human.git 2ec011d6a8edaaabfddfa76cfdc89824bb96d2ed
-OPENBLAS_2727_THREADS=1 python3 -I experiments/level-neighbours/score.py
+OPENBLAS_NUM_THREADS=1 python3 -I experiments/level-neighbours/score.py
 ```
 
 Expect 65 primary rows, 11 dates, gain −.0157949 and `Retire this step`. Each primary line shows B, both depths to compare, pre and post rates, the three forecasts, gain and the echo and peer flags. No manual steps.
@@ -2652,7 +2652,7 @@ P="$D/env/bin/python"
 "$P" -m pip install numpy==2.5.5 pandas==2.3.3 rdata==1.1.0 xarray==2026.9.0
 curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
 curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
-export OPENBLAS_2727_THREADS=1
+export OPENBLAS_NUM_THREADS=1
 "$P" -I experiments/buzz-agreement/score.py "$D" --rows "$D/rows.csv"
 "$P" -I experiments/buzz-agreement/check.py "$D" --compare "$D/rows.csv"
 "$P" -I experiments/buzz-start-credit/score.py "$D/rows.csv"
@@ -2687,7 +2687,7 @@ P="$D/env/bin/python"
 "$P" -m pip install numpy==2.2.6 pandas==2.3.3 rdata==1.1.0 xarray==2026.9.0
 curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
 curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
-export OPENBLAS_2727_THREADS=1
+export OPENBLAS_NUM_THREADS=1
 "$P" -I experiments/buzz-agreement/score.py "$D" --rows "$D/rows.csv"
 "$P" -I experiments/buzz-agreement/check.py "$D" --compare "$D/rows.csv"
 ```
@@ -4651,7 +4651,7 @@ Run `python3 -I experiments/w03_short_gap.py --s01 PATH` from the repository roo
 
 [Plan](w03-delayed-pick-plan.md) · [Result](../theories/current/w03-delayed-pick.md) · [S01](../SOURCES.md#s01-dominica-dialogues).
 
-With Python 3.11 and SciPy 1.16.2, set OMP_2727_THREADS and OPENBLAS_2727_THREADS to 1. Supply the pinned S01 dialogue CSV outside the worktree.
+With Python 3.11 and SciPy 1.16.2, set OMP_NUM_THREADS and OPENBLAS_NUM_THREADS to 1. Supply the pinned S01 dialogue CSV outside the worktree.
 
 ```sh
 python -IB experiments/w03_delayed_pick.py /path/to/sperm-whale-dialogues.csv --check
@@ -5595,7 +5595,7 @@ Each `mark` lists panel, source key, date, ID and two male indicators
 IDs (negative for local nonwearer roles), earlier B key or zero,
 competition at B4, B1 minus A4 in ms, predicted match, actual third
 gap, forecasts and absolute errors in the same order as above.
-Use coda27272018 for historical keys and dialogue line numbers counting
+Use codaNUM2018 for historical keys and dialogue line numbers counting
 the header for tags. The field roster and tag selection were entered
 by hand in the plan. No manual alignment or threshold fitting.
 
@@ -6234,7 +6234,7 @@ python3.13 -m venv "$D/env"
 P="$D/env/bin/python"
 "$P" -I -m pip install numpy==2.4.6 scipy==1.15.3
 "$P" -I experiments/delayed_inputs.py "$D"
-export OPENBLAS_2727_THREADS=1
+export OPENBLAS_NUM_THREADS=1
 "$P" -I experiments/delayed_motion.py "$D" --all --details > "$D/trials.txt"
 "$P" -I experiments/delayed_motion_check.py "$D" "$D/trials.txt"
 ```
@@ -6847,7 +6847,7 @@ Use the pinned dialogue, S19A and six S06 files listed in the plan. With
 NumPy and SciPy, run from the repository root.
 
 ```sh
-OPENBLAS_2727_THREADS=1 OMP_2727_THREADS=1 python -I experiments/recipient-depth-trend.py DATA --details
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -I experiments/recipient-depth-trend.py DATA --details
 ```
 
 Expect 53 openings and equal-date errors .322412049 m using only the
@@ -7713,7 +7713,7 @@ in an external directory `D`. Both hashes are checked. Python 3.14,
 NumPy 2.4.4. No May sheets or manual matching needed.
 
 ```sh
-OPENBLAS_2727_THREADS=1 python3 -I experiments/duration_boundaries.py \
+OPENBLAS_NUM_THREADS=1 python3 -I experiments/duration_boundaries.py \
   "$D/sperm-whale-dialogues.csv" \
   "$D/dswp-2014-2016-retagged-maor-2025.csv" --details
 ```
@@ -8443,8 +8443,8 @@ Set `S01` to the external [dialogue CSV](../SOURCES.md#s01-dominica-dialogues).
 The script checks its hash. Use Python 3.14.11 and NumPy 2.4.4.
 
 ```sh
-OPENBLAS_2727_THREADS=1 python3 -I experiments/tempo_controls.py "$S01" --precision --details
-OPENBLAS_2727_THREADS=1 python3 -I experiments/tempo_controls.py "$S01" --closed --precision --details
+OPENBLAS_NUM_THREADS=1 python3 -I experiments/tempo_controls.py "$S01" --precision --details
+OPENBLAS_NUM_THREADS=1 python3 -I experiments/tempo_controls.py "$S01" --closed --precision --details
 ```
 
 Expect 7,350 and 7,818 lines. The first run reproduces 1,018 pairs
@@ -9288,7 +9288,7 @@ Expect a corrected equal-date gain of **−0.00066** (4/7 dates), p = 0.1419 (sh
 
 [Evidence](../theories/failed/adrift-effort-edges.md) · [Frozen plan](adrift-effort-edges-plan.md) · [Scorer](adrift_effort_edges.py) · [Independent check](adrift_effort_edges_check.py).
 
-Use Python 3.11.9 and rdata 1.0.0 with the three [pinned ADRIFT tables](adrift-effort-edges-plan.md#inputs-and-eligibility) in DATA_DIR. Set OPENBLAS_2727_THREADS, MKL_2727_THREADS and OMP_2727_THREADS to 1 and run from the repository root.
+Use Python 3.11.9 and rdata 1.0.0 with the three [pinned ADRIFT tables](adrift-effort-edges-plan.md#inputs-and-eligibility) in DATA_DIR. Set OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and OMP_NUM_THREADS to 1 and run from the repository root.
 
 ```sh
 python -I -X utf8 experiments/adrift_effort_edges.py DATA_DIR
@@ -10399,7 +10399,7 @@ mkdir -p "$D"
 python3 -m venv "$D/env"
 P="$D/env/bin/python"
 "$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 PyYAML==6.0.5
-export OPENBLAS_2727_THREADS=1
+export OPENBLAS_NUM_THREADS=1
 "$P" -I experiments/missed_demo.py
 ```
 
@@ -10669,7 +10669,7 @@ mkdir -p "$D"
 python3 -m venv "$D/env"
 P="$D/env/bin/python"
 "$P" -m pip install numpy==2.2.6 scipy==1.15.3 soundfile==0.13.1 xlrd==2.0.2
-export OPENBLAS_2727_THREADS=1
+export OPENBLAS_NUM_THREADS=1
 base=https://libdrive.ethz.ch/public.php/dav/files/teraP2NGnZWWSAi/BottomHydrophones
 "$P" -I experiments/path_profile_review.py "$D" example --download
 "$P" -I experiments/path_profile_review.py "$D" reserve --download
@@ -10813,7 +10813,7 @@ decoder. From the repository root, with external input directory D
 python3.12 -m venv "$D/level-env"
 P="$D/level-env/bin/python"
 "$P" -m pip install numpy==2.3.5 scipy==1.17.0 soundfile==0.14.0 xlrd==2.0.2
-export OPENBLAS_2727_THREADS=1
+export OPENBLAS_NUM_THREADS=1
 "$P" -I experiments/level_delay.py "$D/S04" --details > "$D/level.txt"
 grep -E '^(pair primary|total blind|bound|ppm|five pairs|rotation)' "$D/level.txt"
 "$P" -I experiments/level_delay_audit.py "$D/S04" "$D/level.txt"
@@ -10943,7 +10943,7 @@ root. It prints file totals and independently rebuilds the original
 birth comparison.
 
 ```sh
-OPENBLAS_2727_THREADS=1 python3 -I experiments/masked_selection.py "$D/S05/Haifa_annotations.csv" \
+OPENBLAS_NUM_THREADS=1 python3 -I experiments/masked_selection.py "$D/S05/Haifa_annotations.csv" \
     "$D/S01/sperm-whale-dialogues.csv" "$D/Assayag/roles.csv"
 ```
 
@@ -11222,7 +11222,7 @@ f=Manuscript_mtab_etab.Rd
 curl -fsSL --retry 2 "https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/$f" -o "$D/$f"
 f=Supplementary_data.Rdata
 curl -fsSL --retry 2 "https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/$f" -o "$D/$f"
-export OPENBLAS_2727_THREADS=1
+export OPENBLAS_NUM_THREADS=1
 "$P" -I experiments/buzz_combinations.py "$D" --details > "$D/dev.txt"
 "$P" -I experiments/buzz_combinations.py "$D" --transfer --details > "$D/test.txt"
 "$P" -I experiments/buzz_combinations_check.py "$D" "$D/dev.txt"
@@ -11361,7 +11361,7 @@ P="$D/env/bin/python"
 "$P" -m pip install numpy==1.26.4 pandas==2.2.3 rdata==1.0.0 xarray==2024.11.0
 curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
 curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
-export OPENBLAS_2727_THREADS=1
+export OPENBLAS_NUM_THREADS=1
 "$P" -I experiments/buzz-stroke-coincidence/score.py "$D" "$D/minutes.csv"
 "$P" -I experiments/buzz-stroke-coincidence/check.py "$D" "$D/minutes.csv"
 ```
@@ -11902,7 +11902,7 @@ v=0a36e4c7cccc514bf19796b3ae5f087bda9d4904
 f=Supplementary_data.Rdata
 curl -fLsS "https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/$v/$f" -o "$D/$f"
 "$P" -I experiments/buzz_recency.py
-OPENBLAS_2727_THREADS=1 "$P" -I experiments/buzz_recency.py "$D/$f"
+OPENBLAS_NUM_THREADS=1 "$P" -I experiments/buzz_recency.py "$D/$f"
 ```
 
 Expect 3,499 training and 3,838 primary minutes, log loss .373167 to
@@ -12131,7 +12131,7 @@ curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relation
 python3.12 -m venv "$D/clock-env"
 P="$D/clock-env/bin/python"
 "$P" -m pip install numpy==2.3.5 scipy==1.17.0 xlrd==2.0.2
-export OPENBLAS_2727_THREADS=1
+export OPENBLAS_NUM_THREADS=1
 "$P" -I experiments/recipient_checks.py
 "$P" -I experiments/recipient_clock.py "$D" --details > "$D/audit/clocks.txt"
 "$P" -I experiments/recipient_forecast.py "$D" --details > "$D/audit/forecast.txt"
@@ -14405,7 +14405,7 @@ python3 -IB experiments/paired_turns.py "$D" "$D/paired-results"
 
 **Expected.** Find 40 and 11 unique onset pairs, 37 and 8 verified matches in date order. Of 25 local transitions at 20 ms, none changes forward-axis separation by 30°. Full relative rotation gives 0/2 reversals at ≥30° vs 2/10 at ≤10°. For all same-segment comparisons, expect 12/31 vs 11/26. The three-tag audit gives five candidate starts, zero spectra and a 56.21° turn on 078c.
 
-**Clocks and joins.** Link by `coda27272018` to `codanum`. Start with 59/54 and 141/40 rows with spectral records. Of these, 7115 and 7184 have five spectra for six marks. Keep them in the onset search. Neither survives matching. Use local `TsTo`, requiring A minus B within half a second of 1,870 or 1,450 s respectively. The offsets come from earlier alignment, include travel and drift, and disagree with the March attachment fields by an hour. Repeat at each offset displaced ±1 through ±10 s. Retain one-to-one candidates before checking counts and gaps. Check S01 for any other click within 2 ms on either tag. Missing hand labels and uncertain automated labels are unscorable. Read `handv`, `autovbycoda` and `codatype` from S58B. The candidate Figure S10 subset is a manual cross-reference, 8516–8532 with 8610–8626 in sequence (8 clicks, fourteen fives, two sevens). The block has 92 clicks.
+**Clocks and joins.** Link by `codaNUM2018` to `codanum`. Start with 59/54 and 141/40 rows with spectral records. Of these, 7115 and 7184 have five spectra for six marks. Keep them in the onset search. Neither survives matching. Use local `TsTo`, requiring A minus B within half a second of 1,870 or 1,450 s respectively. The offsets come from earlier alignment, include travel and drift, and disagree with the March attachment fields by an hour. Repeat at each offset displaced ±1 through ±10 s. Retain one-to-one candidates before checking counts and gaps. Check S01 for any other click within 2 ms on either tag. Missing hand labels and uncertain automated labels are unscorable. Read `handv`, `autovbycoda` and `codatype` from S58B. The candidate Figure S10 subset is a manual cross-reference, 8516–8532 with 8610–8626 in sequence (8 clicks, fourteen fives, two sevens). The block has 92 clicks.
 
 **Outputs.** `pairs.csv` records IDs, seconds, largest same-event gap error, closest competing click, labels, signs and median differences for half-open bands in kHz. `transitions.csv` includes all adjacent matches plus any additional nearest same-type neighbors within 120 s. `within.csv` compares all same-type, same-segment events up to 120 s. Filter on `local` and `same_type` for the primary series, and on `gap_ms` ≤20 for rhythm in both files. Use the larger elapsed time on the two clocks. Counts print as raw reversals / those clearing 100 Hz / those clearing 234.375 Hz / opportunities. The margin is the smaller absolute difference.
 
@@ -15528,7 +15528,7 @@ No manual annotation or new field observations enter this check.
 [T-84](../theories/failed/syntax.md) tests four [planned forecasts](syntax-plan.md). Use the pinned [S01](../SOURCES.md#s01-dominica-dialogues) `S01/DominicaCodas.csv` and the S02, S03 and S05 CSVs in [Other recordings](#other-recordings). Set `D` to the external input directory. The [analysis](syntax.py) and [independent calculation](syntax_check.py) require NumPy and SciPy.
 
 ```sh
-export OPENBLAS_2727_THREADS=1
+export OPENBLAS_NUM_THREADS=1
 details=$(mktemp)
 python3 -I experiments/syntax.py "$D" --details > "$details"
 python3 -I experiments/syntax_check.py "$D" "$details"
@@ -17965,7 +17965,7 @@ done
 for tag in 16_133b 16_134a; do
     unzip -jn "$D/jacobs.zip" "*/sw${tag}prh13.mat" -d "$D/S06"
 done
-OPENBLAS_2727_THREADS=1 "$P" -I experiments/dialect_turn.py "$D" --later --details > "$D/turn.txt"
+OPENBLAS_NUM_THREADS=1 "$P" -I experiments/dialect_turn.py "$D" --later --details > "$D/turn.txt"
 grep -E '^(dev |transfer |spent |clock -10|103a unresolved|case (119b 3558|078a 1345) )' "$D/turn.txt"
 ```
 
@@ -18011,7 +18011,7 @@ python3 -m venv "$D/deep-env"
 `DominicaCodas.csv` is the file at Project-CETI/sw-combinatoriality
 revision `7228c8eed2cc27ddd23b74c51aeccec9d762389e` credited under
 [S01](../SOURCES.md#s01-dominica-dialogues); it supplies the dates through
-the plan's `coda27272018` join. The scorer's second line is a post hoc
+the plan's `codaNUM2018` join. The scorer's second line is a post hoc
 cross-check against the S19A `Date` column: expect `19/19`.
 
 [Plan](deep-rise-plan.md) and [interpretation](../theories/current/deep-rise.md).
@@ -20007,7 +20007,7 @@ P="$D/env/bin/python"
 uv pip install --python "$P" numpy==2.2.6 pandas==2.3.3 rdata==1.1.0 xarray==2026.9.0
 curl -fsSL https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
 curl -fsSL https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
-export OPENBLAS_2727_THREADS=1
+export OPENBLAS_NUM_THREADS=1
 "$P" -I experiments/steady_strokes.py "$D" --details > "$D/run.txt"
 sed -n '/^group,a,ar,/,$p' "$D/run.txt" > "$D/cases.csv"
 sed '/^group,a,ar,/,$d' "$D/run.txt"
@@ -21076,7 +21076,7 @@ stdout to `$D/old.log`, keeping its S01 file in `$D/S01`. Add
 `--old "$D/old.log"` to the command above. Expect 92 old pairs after
 excluding March 31. For the optional annotation check, filter
 [S81A](../SOURCES.md#s81a-april-annotations) AllCodas and S19A on Tag
-sw103a and compare coda27272018. Only 8045 is absent from S19A.
+sw103a and compare codaNUM2018. Only 8045 is absent from S19A.
 
 ## Two return times after a short ending
 
@@ -21532,7 +21532,7 @@ Use Python with NumPy, SciPy, pandas and rdata. Put the pinned
 [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) files in one private directory.
 
 ```sh
-OPENBLAS_2727_THREADS=1 OMP_2727_THREADS=1 MKL_2727_THREADS=1 python3 -IB experiments/buzz-recipient-gate/score.py "$DATA" --rows "$DATA/gate-rows.csv"
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -IB experiments/buzz-recipient-gate/score.py "$DATA" --rows "$DATA/gate-rows.csv"
 ```
 
 The reader checks both digests. Expect 2,871 common targets and the
@@ -21597,7 +21597,7 @@ P="$D/env/bin/python"
 "$P" -m pip install numpy==1.26.4 pandas==2.2.3 rdata==1.0.0 xarray==2024.11.0
 curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
 curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
-export OPENBLAS_2727_THREADS=1
+export OPENBLAS_NUM_THREADS=1
 "$P" -I experiments/buzz-placement/score.py "$D" "$D/placement.csv"
 "$P" -I experiments/buzz-dive-swap/score.py "$D" "$D/decisions.csv"
 "$P" -I experiments/buzz-dive-swap/check.py "$D" "$D/decisions.csv" "$D/placement.csv"
@@ -23702,7 +23702,7 @@ Tested with Python 3.12.8, NumPy 2.0.1 and SciPy 1.18.0.
 
 ```sh
 out=$(mktemp)
-OPENBLAS_2727_THREADS=1 MKL_2727_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -I experiments/second_call.py "$D" > "$out"
+OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -I experiments/second_call.py "$D" > "$out"
 cat "$out"
 python3 -I experiments/second_recount.py "$D" "$out"
 ```
@@ -23835,7 +23835,7 @@ and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) inputs outside Git.
 Use Python 3.11 with numpy 1.26.4, scipy 1.16.2 and rdata 1.0.0.
 
 ```sh
-OPENBLAS_2727_THREADS=1 OMP_2727_THREADS=1 MKL_2727_THREADS=1 python -IB experiments/donor-timing/score.py "$D/Manuscript_mtab_etab.Rd" "$D/Supplementary_data.Rdata"
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -IB experiments/donor-timing/score.py "$D/Manuscript_mtab_etab.Rd" "$D/Supplementary_data.Rdata"
 ```
 
 Expect 349/1,989 and 173/466 target positives, with Brier gains
@@ -26230,7 +26230,7 @@ table and twelve [S06 v2](../SOURCES.md#s06-depth-and-posture) files.
 The scorers also check input versions.
 
 ```sh
-export OPENBLAS_2727_THREADS=1 OMP_2727_THREADS=1
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python3 -I experiments/incoming/fetch.py "$D"
 python3 -I experiments/turn-allocation/score.py "$D" --rows "$D/allocation-early.csv"
 python3 -I experiments/turn-allocation/score.py "$D" --later --rows "$D/allocation-later.csv"
@@ -28589,7 +28589,7 @@ done
 python3.12 -m venv "$D/focal-env"
 P="$D/focal-env/bin/python"
 "$P" -m pip install numpy==2.2.6 scipy==1.15.3 soundfile==0.13.1 xlrd==2.0.2
-export OPENBLAS_2727_THREADS=1
+export OPENBLAS_NUM_THREADS=1
 "$P" -I experiments/focal_band.py "$D" --details > "$D/focal.txt"
 "$P" -I experiments/focal_band_check.py "$D" "$D/focal.txt"
 "$P" -I experiments/focal_band.py "$D" --strict
@@ -29448,7 +29448,7 @@ done
 python3.12 -m venv "$D/env"
 P="$D/env/bin/python"
 "$P" -m pip install numpy==2.4.6 scipy==1.15.3
-export OPENBLAS_2727_THREADS=1
+export OPENBLAS_NUM_THREADS=1
 "$P" -I experiments/intervening.py "$D" --panel early --details > "$D/early.out"
 "$P" -I experiments/intervening.py "$D" --panel later --details > "$D/later.out"
 "$P" -I experiments/intervening_check.py "$D" "$D/early.out" "$D/later.out"
@@ -31382,7 +31382,7 @@ mkdir -p "$D/S04"
 curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/roles.csv"
 curl -fLsS https://raw.githubusercontent.com/maxoon-netizen/whales2human/1bafb719627750b94bca248476079f5c5cfb7215/experiments/omnibus_granger.py -o "$D/omnibus_granger.py"
 curl -fLsS https://raw.githubusercontent.com/weals-theater/whales2human/6ed3088f9ca4e0f67466cf8b95d64705e784205c/experiments/clicks_so_far.py -o "$D/clicks_so_far.py"
-export OPENBLAS_2727_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_2727_THREADS=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
 "$P" -IB experiments/retained_pauses.py "$D" "$D/roles.csv" "$D/omnibus_granger.py" "$D/clicks_so_far.py" --nulls --check --details
 ```
 
@@ -31432,7 +31432,7 @@ credentials. The in-tree manifests and scorers are those at
 The Brier and position scripts do not need the external scorers.
 
 ```sh
-export OPENBLAS_2727_THREADS=1
+export OPENBLAS_NUM_THREADS=1
 python3 -I experiments/gate_mae.py "$D" "$D/scorers"
 python3 -I experiments/gate_brier.py "$D"
 python3 -I experiments/gate_positions.py "$D"
@@ -32624,7 +32624,7 @@ mkdir -p "$D/S01" "$D/S207R" "$O"
 curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/S01/DominicaCodas.csv"
 curl -fLsS https://raw.githubusercontent.com/Zer0dot/sperm-whale-coda-labels/f5f7a5ba19589efa341e7a33c80b3a32bff3042c/out/join.csv -o "$D/S207R/join.csv"
 S=experiments/s07-join-audit
-export OPENBLAS_2727_THREADS=1
+export OPENBLAS_NUM_THREADS=1
 python3 -I $S/selftest.py
 python3 -I $S/check.py --self-test
 python3 -I $S/map_check.py "$D" "$D/S207R/join.csv"
@@ -32703,7 +32703,7 @@ No movement file is needed for 133b because every focal flag is missing.
 
 ```sh
 D="$HOME/whales2human-inputs/clan-pause"
-export OPENBLAS_2727_THREADS=1
+export OPENBLAS_NUM_THREADS=1
 mkdir -p "$D/S01" "$D/S06"
 C=https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data
 for f in DominicaCodas.csv sperm-whale-dialogues.csv; do
@@ -33380,7 +33380,7 @@ curl -fsSL https://raw.githubusercontent.com/Introvert7x/whales2human/b035137dfe
 python3 -m venv "$D/env"
 P="$D/env/bin/python"
 "$P" -Im pip install numpy==2.3.5 scipy==1.17.0
-export OPENBLAS_2727_THREADS=1
+export OPENBLAS_NUM_THREADS=1
 "$P" -IB experiments/test_dialogue_unit.py
 "$P" -IB experiments/dialogue_unit.py "$D/s01.csv" "$D/s19.csv" "$D/s2l.csv" --details "$D/trials.csv" > "$D/main.json"
 "$P" -IB experiments/dialogue_audit.py "$D/s01.csv" "$D/s19.csv" > "$D/audit.json"
@@ -34525,7 +34525,7 @@ python3 -m venv "$D/env"
 P="$D/env/bin/python"
 "$P" -I -m pip install numpy==2.3.5
 "$P" -IB experiments/test_sound_travel.py
-OPENBLAS_2727_THREADS=1 "$P" -IB experiments/sound_travel.py "$D/trains.csv" --details "$D/details.csv" > "$D/scores.json"
+OPENBLAS_NUM_THREADS=1 "$P" -IB experiments/sound_travel.py "$D/trains.csv" --details "$D/details.csv" > "$D/scores.json"
 ```
 
 Expect eleven tests, including a check that RC and BUZZ history counts
@@ -35671,7 +35671,7 @@ The [within-type caller-code follow-up](paired-id-shape/README.md) links S01 and
 
 ```sh
 git show HEAD:experiments/behaviour-labels/deployments.csv > "$D/deployments.csv"
-OPENBLAS_2727_THREADS=1 python3 -I experiments/early_return.py "$D"
+OPENBLAS_NUM_THREADS=1 python3 -I experiments/early_return.py "$D"
 ```
 
 Expect 1,002 pauses, 959 returns before screening and 5,642 decisions. Date columns give date, decisions, early starts, on-time starts, exposed decisions, log and Brier losses in the order printed. For B, context and recent clicks the first three mean log losses round to .354960, .355602 and .355623. Expect `failed` twice, 471 returns in both bands and `depth 10 pass True` for the separate coverage check. For the gap follow-up expect 566 hits, 39 misses and 10 false alarms, then 8 early starts on 177 disagreements, `proxy inconclusive` and `miss <3 supplies half False`. No manual scoring.
@@ -37878,7 +37878,7 @@ awk '$1=="case" && $2=="base" && $5==1 && $8==0' "$D/main.log"
 
 ## Timing given the previous noise class
 
-[T-971](../theories/failed/noise-carry.md) · Use [S82R](../SOURCES.md#s82r-recording-identifiers) and [S01](../SOURCES.md#s01-dominica-dialogues) plus NumPy, SciPy and openpyxl. Run `OPENBLAS_2727_THREADS=1 python3 -IB experiments/noise_carry.py /path/to/Results.xlsx /path/to/sperm-whale-dialogues.csv`. No manual steps.
+[T-971](../theories/failed/noise-carry.md) · Use [S82R](../SOURCES.md#s82r-recording-identifiers) and [S01](../SOURCES.md#s01-dominica-dialogues) plus NumPy, SciPy and openpyxl. Run `OPENBLAS_NUM_THREADS=1 python3 -IB experiments/noise_carry.py /path/to/Results.xlsx /path/to/sperm-whale-dialogues.csv`. No manual steps.
 
 The default full 2 ms screen removes both disputed credits before
 rebuilding activity and predecessors. Expect 994 pairs and fixed-odds
@@ -39631,7 +39631,7 @@ NumPy 1.26.4 and rdata 1.0.0. Put the archive and row output outside
 the checkout. Set D to the archive directory and O to the output CSV.
 
 ```sh
-OPENBLAS_2727_THREADS=1 OMP_2727_THREADS=1 python -IB experiments/triad-buzz-choice/score.py "$D/Manuscript_mtab_etab.Rd" --rows "$O"
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -IB experiments/triad-buzz-choice/score.py "$D/Manuscript_mtab_etab.Rd" --rows "$O"
 python -IB experiments/triad-buzz-choice/check.py "$D/Manuscript_mtab_etab.Rd" "$O"
 ```
 
@@ -40115,7 +40115,7 @@ the flag. No raw data or per-case outcomes are distributed.
 [Plan](precall-roll-frame/plan.md) · [Report](precall-roll-frame/README.md) · [Scorer](precall-roll-frame/score.py) · [Independent checker](precall-roll-frame/check.py). Use the pinned S19A table and 11 listed S06 v2 files, with NumPy and SciPy and one numerical thread. Both programs verify the input hashes and should recover 243 pairs, relative savings +.003032 Euler and +.128692 axial. The [single-pair refit](precall-roll-frame/README.md#post-hoc-single-pair-omission) is post hoc.
 
 ~~~sh
-export OPENBLAS_2727_THREADS=1 MKL_2727_THREADS=1 OMP_2727_THREADS=1
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
 python -I experiments/precall-roll-frame/score.py --sensors "$D/S06" --retag "$D/S19A/retag.csv"
 python -I experiments/precall-roll-frame/check.py --sensors "$D/S06" --retag "$D/S19A/retag.csv"
 ~~~
@@ -41363,8 +41363,8 @@ Use Python 3.11+ and NumPy (tested with NumPy 1.26.4). Set `R` to the
 file outside the checkout. Run from the repository root.
 
 ```sh
-OMP_2727_THREADS=1 OPENBLAS_2727_THREADS=1 MKL_2727_THREADS=1 python3 -I experiments/bout_opening_repeat.py "$R" "$H" "$D" --dump "$A"
-OMP_2727_THREADS=1 OPENBLAS_2727_THREADS=1 MKL_2727_THREADS=1 python3 -I experiments/bout_opening_repeat_check.py "$R" "$A"
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -I experiments/bout_opening_repeat.py "$R" "$H" "$D" --dump "$A"
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -I experiments/bout_opening_repeat_check.py "$R" "$A"
 ```
 
 Expect 486 issued forecasts and 349 observed next marks. The wearer follows
@@ -42095,7 +42095,7 @@ mkdir -p "$D/S82R"
 curl -fsSL "$u/Results.xlsx" -o "$D/S82R/Results.xlsx"
 curl -fsSL "$u/codasp_w_urn.csv" -o "$D/S82R/codasp_w_urn.csv"
 (cd "$D/S06" && shasum -a 256 -c -) < experiments/ship-noise-classifier/s06.sha256
-export OPENBLAS_2727_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 python3 -I experiments/ship-noise-classifier/noise_codas.py structure "$D/S82R/Results.xlsx"
 python3 -I experiments/ship-noise-classifier/noise_codas.py simulate "$D/S82R/Results.xlsx" --worlds 400
 python3 -I experiments/ship-noise-classifier/noise_codas.py score "$D/S82R/Results.xlsx" "$D/S82R/codasp_w_urn.csv"
@@ -42320,7 +42320,7 @@ The main script verifies only the files used, with the existing
 python3.12 -m venv "$D/order-env"
 P="$D/order-env/bin/python"
 "$P" -m pip install numpy==2.3.5 scipy==1.17.0 xlrd==2.0.2
-export OPENBLAS_2727_THREADS=1
+export OPENBLAS_NUM_THREADS=1
 "$P" -I experiments/click_order.py "$D" --details --stress --audio > "$D/order.txt"
 grep -E '^(error|position|shift|audio|tight bound|raw sign)' "$D/order.txt"
 "$P" -I experiments/click_order_audit.py "$D" "$D/order.txt"
@@ -42368,7 +42368,7 @@ R=$(mktemp -d)
 python3.12 -m venv "$R/env"
 P="$R/env/bin/python"
 "$P" -m pip install numpy==2.3.5 scipy==1.17.0 xlrd==2.0.2
-export OPENBLAS_2727_THREADS=1
+export OPENBLAS_NUM_THREADS=1
 "$P" -IB experiments/return_history.py "$D" --details > "$R/scores"
 "$P" -IB experiments/return_history_checks.py "$D" > "$R/checks"
 "$P" -IB experiments/return_history_audit.py "$D" "$R/scores" --checks "$R/checks"
@@ -42609,7 +42609,7 @@ python3 -I experiments/reply_power.py --dialogues "$D/S01/sperm-whale-dialogues.
 python3 -I experiments/reply_power_check.py "$D/S01/sperm-whale-dialogues.csv" rare
 ```
 
-The list of tests is at the top of the script. The first line takes seconds. The others take about a minute for small tests and up to several minutes for large ones, so run tests side by side with `OPENBLAS_2727_THREADS=1`. Expect gain −0.00069 for `rare_invites`, SUPPORT in 59 of 60 worlds at .3 and 59 of 60 with doubled odds, and 29 and 28 of 30 from the check. The `--gain-only` line (no shuffles, seconds) gives 47 of 1000 and 3 of the first 60. With 10,000 worlds (up to two minutes) `regularity_following` gives 489. With `--worlds 3000 --calibration 3` it gives 151. The controls line gives 12 with the own controls and 42 with looser ones, in one to two minutes. The `--slopes` line (yes/no tests only, seconds) gives a real coefficient of +0.180 and 2 of 1000 worlds as low, and +0.695 and 506 without 2015-03-02. The first, withdrawn design is the version of the script at `22b363513`.
+The list of tests is at the top of the script. The first line takes seconds. The others take about a minute for small tests and up to several minutes for large ones, so run tests side by side with `OPENBLAS_NUM_THREADS=1`. Expect gain −0.00069 for `rare_invites`, SUPPORT in 59 of 60 worlds at .3 and 59 of 60 with doubled odds, and 29 and 28 of 30 from the check. The `--gain-only` line (no shuffles, seconds) gives 47 of 1000 and 3 of the first 60. With 10,000 worlds (up to two minutes) `regularity_following` gives 489. With `--worlds 3000 --calibration 3` it gives 151. The controls line gives 12 with the own controls and 42 with looser ones, in one to two minutes. The `--slopes` line (yes/no tests only, seconds) gives a real coefficient of +0.180 and 2 of 1000 worlds as low, and +0.695 and 506 without 2015-03-02. The first, withdrawn design is the version of the script at `22b363513`.
 
 ## Fair chance
 
@@ -42812,7 +42812,7 @@ Tested with Python 3.13.7. No manual matching.
 python3.13 -m venv "$D/env"
 PY="$D/env/bin/python"
 "$PY" -m pip install numpy==2.5.5 scipy==1.18.1 openpyxl==3.1.5 xlrd==2.0.2 soundfile==0.13.1
-export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_2727_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 "$PY" -I experiments/yield_turn.py "$D" --other --coverage --audit "$D/cases.jsonl"
 "$PY" -I experiments/yield_turn_check.py "$D" "$D/cases.jsonl"
 ~~~
@@ -42876,7 +42876,7 @@ Tested with Python 3.13.7. No manual matching.
 python3.13 -m venv "$D/env"
 PY="$D/env/bin/python"
 "$PY" -m pip install numpy==2.5.5 scipy==1.18.1 openpyxl==3.1.5 xlrd==2.0.2 soundfile==0.13.1
-export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_2727_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 "$PY" -I experiments/follow_gap.py "$D" --other --log "$D/predictions.json"
 "$PY" -I experiments/follow_gap_check.py "$D" "$D/predictions.json"
 "$PY" -I experiments/follow_gap_controls.py "$D" "$D/predictions.json" --other --sensors --coverage
@@ -42943,7 +42943,7 @@ Tested with Python 3.13.7. No manual matching.
 python3.13 -m venv "$D/env"
 PY="$D/env/bin/python"
 "$PY" -m pip install numpy==2.5.5 scipy==1.18.1 openpyxl==3.1.5 xlrd==2.0.2 soundfile==0.13.1
-export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_2727_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 "$PY" -I experiments/partner_ending.py "$D" --other --log "$D/events.json"
 "$PY" -I experiments/partner_ending_check.py "$D" "$D/events.json"
 "$PY" -I experiments/partner_ending_controls.py "$D" "$D/events.json" --other --sensors --coverage
@@ -43092,7 +43092,7 @@ Tested with Python 3.13.7. No manual matching.
 python3.13 -m venv "$D/env"
 PY="$D/env/bin/python"
 "$PY" -m pip install numpy==2.5.5 scipy==1.18.1 openpyxl==3.1.5 xlrd==2.0.2 soundfile==0.13.1
-export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_2727_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 "$PY" -I experiments/before_both.py "$D" --other --audit "$D/decisions.jsonl"
 "$PY" -I experiments/before_both_verify.py "$D" "$D/decisions.jsonl"
 "$PY" -I experiments/before_both_checks.py "$D" --coverage
@@ -44089,8 +44089,8 @@ outside the checkout as `sperm-whale-dialogues.csv`. Both commands
 verify the S01 SHA-256 before reading.
 
 ```sh
-OPENBLAS_2727_THREADS=1 python3 -IB experiments/gap-reordering/score.py "$D/sperm-whale-dialogues.csv"
-OPENBLAS_2727_THREADS=1 python3 -IB experiments/gap-reordering/check.py "$D/sperm-whale-dialogues.csv"
+OPENBLAS_NUM_THREADS=1 python3 -IB experiments/gap-reordering/score.py "$D/sperm-whale-dialogues.csv"
+OPENBLAS_NUM_THREADS=1 python3 -IB experiments/gap-reordering/check.py "$D/sperm-whale-dialogues.csv"
 ```
 
 Expect 91 issues and 56 measured targets on seven reused development dates.
@@ -44781,7 +44781,7 @@ Each prints a `SENSITIVITY (post-freeze, not the frozen rule)` first line. Only 
 
 ```bash
 S=experiments/s07-join-audit
-export OPENBLAS_2727_THREADS=1
+export OPENBLAS_NUM_THREADS=1
 python3 -I $S/tune.py "$D" "$O" && python3 -I $S/score.py "$D" "$O"
 python3 -I $S/summarize.py "$O" > "$O/summary.txt"
 echo "ac5e3f10c2a4efc594bdc3112cdd1ddf065d8ef2246f848e8e7b2c612cb4e540  $O/classes.csv" | sha256sum -c -
@@ -45396,8 +45396,8 @@ if the pinned files are present. Both calculations verify the inputs.
 
 ```sh
 python3 -I -B experiments/incoming/fetch.py "$D"
-OPENBLAS_2727_THREADS=1 python3 -I -B experiments/start-before-turn/forecast.py "$D" --rows "$D/race.csv"
-OPENBLAS_2727_THREADS=1 python3 -I -B experiments/start-before-turn/check.py "$D" "$D/race.csv"
+OPENBLAS_NUM_THREADS=1 python3 -I -B experiments/start-before-turn/forecast.py "$D" --rows "$D/race.csv"
+OPENBLAS_NUM_THREADS=1 python3 -I -B experiments/start-before-turn/check.py "$D" "$D/race.csv"
 python3 -I -c 'import csv,sys
 for r in csv.DictReader(open(sys.argv[1])):
     if r["run"] == "primary" and r["miss"] == "1":
@@ -45735,7 +45735,7 @@ Each `case` gives date, B tag, S19A rows A and B (header is 1), regular opening,
 [Plan](buzz-coherent-shifts-plan.md) · [Result](../theories/failed/buzz-coherent-shifts.md). Reuse S160W in the same four deployment pairs as #1296; no fresh dates. Set DATA to the pinned supplement and OUT to a writable directory outside the repository. Python 3.12.16 and NumPy 2.3.5 used.
 
 ```sh
-OPENBLAS_2727_THREADS=1 python3 experiments/buzz_coherent_shifts.py "$DATA" --details "$OUT/coherent-details.csv" --decoys "$OUT/coherent-decoys.csv"
+OPENBLAS_NUM_THREADS=1 python3 experiments/buzz_coherent_shifts.py "$DATA" --details "$OUT/coherent-details.csv" --decoys "$OUT/coherent-decoys.csv"
 python3 experiments/check_buzz_coherent_shifts.py "$OUT/coherent-details.csv" "$OUT/coherent-decoys.csv"
 ```
 
@@ -45981,7 +45981,7 @@ CSV kept outside the repository. The sample reuses earlier recordings.
 
 Does uneven spacing in the first three gaps of A's coda help predict whether the next marked B coda repeats B's own last click count? See the [frozen plan](irregular-count-repeat/plan.md) and [report](../theories/failed/irregular-count-repeat.md). The report sits with forecasts that missed their planned criteria. The 38 eligible exchanges fell short of the required 60, so the evidence about the broader prediction remains inconclusive.
 
-Use the [pinned S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues), Python 3.11+ and NumPy. Set `OPENBLAS_2727_THREADS=1`, `OMP_2727_THREADS=1` and `MKL_2727_THREADS=1`.
+Use the [pinned S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues), Python 3.11+ and NumPy. Set `OPENBLAS_NUM_THREADS=1`, `OMP_NUM_THREADS=1` and `MKL_NUM_THREADS=1`.
 
 ```text
 python -IB experiments/irregular-count-repeat/score.py PATH_TO_S01
@@ -46641,7 +46641,7 @@ needed only for the last check.
 
 - [Catalog](unfamiliar.py) uses the last ELKI2name token and number
   of clicks on [S82R](../SOURCES.md#s82r-recording-identifiers).
-  The REC locator is its first retained coda27272018 within date
+  The REC locator is its first retained codaNUM2018 within date
   and unit. Each line prints whether a missing ID occurs. The four
   maximum errors are missing type (zero or infinity), spacing,
   duration and both. A call over .10 is flagged, infinity means no
@@ -46779,7 +46779,7 @@ Public data, no key. Run in **bash** on Linux or macOS from the root of a clone.
 set -euo pipefail
 python3 -m venv "$D/env"
 "$D/env/bin/python" -m pip install numpy==2.3.5 scipy==1.16.3 soundfile==0.13.1 numba==0.68.1
-export OPENBLAS_2727_THREADS=1
+export OPENBLAS_NUM_THREADS=1
 P="$D/env/bin/python -s -E experiments"; C="$D/clicks-dev"; L="$D/dev.csv"
 awk -F, 'NR == 1 || $4 == "dev"' experiments/adeon-coupling-files.csv > "$L"
 $P/adeon_coupling_score.py --test
@@ -47317,7 +47317,7 @@ From the repository root with Python 3.12.10, NumPy 2.5.1, pandas 3.1.2 and rdat
 Set `D` to an external directory containing [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) `Supplementary_data.Rdata` (Wensveen et al., 0a36e4c) and [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) `clall.txt` (Marques and tag teams, download in f35af43 supplement line 69). Both SHA-256 checked. The rdata time-class warnings leave numeric UTC seconds, checked by the minute loader.
 
 ```sh
-OPENBLAS_2727_THREADS=1 python3 -m experiments.buzz_halves "$D" "$D/clall.txt"
+OPENBLAS_NUM_THREADS=1 python3 -m experiments.buzz_halves "$D" "$D/clall.txt"
 ```
 
 Expect 154, 98 and 61 forecasts. Mean losses in printed order .19066903, .21000781, .20830486, .20788935. All rotations .20751384. The shifted and stricter checks give 309, 312 and 185 decisions. No manual scoring.
@@ -48016,7 +48016,7 @@ ac97caa77ece93cd0ee45e19c8346bca5202e9f01eedab18c75ed16c2f8eb84a under
 SHA-256.
 
 `--details` adds one `event` line per valid event with S01 recording, CSV line
-(header is line one), `coda27272018`, click count, trigger index `k`, tail
+(header is line one), `codaNUM2018`, click count, trigger index `k`, tail
 size `m`, regular spread, core and tail medians, `d0` (placebo), `d1` (tail),
 threshold, flags, concurrent other-role clean codas (at least three valid
 IPIs with a population SD of at most 0.05 ms) with a median within .05 ms of
@@ -48106,7 +48106,7 @@ four primary contrasts and both device tables.
 [SAMI](../SOURCES.md#sami-human-meetings), checked by its SHA-256. Needs NumPy and SciPy. No manual steps. Run from the repository root.
 
 ```sh
-export OPENBLAS_2727_THREADS=1; E=experiments/alike-control
+export OPENBLAS_NUM_THREADS=1; E=experiments/alike-control
 python -I $E/score.py --self-check
 python -I $E/score.py ami.zip --count
 python -I $E/score.py ami.zip --gate --score
@@ -49441,7 +49441,7 @@ T02 · [Plan](listener-cycle-plan.md) · [Result](../theories/failed/listener-cy
 Use CPython 3.13 with NumPy 2.5.5. From the project root set `D` to the local data directory. Place the [Assayag et al. retagging](../SOURCES.md#s19a-retagged-deployment) at `$D/S19A/retagged.csv` (separate terms unclear) and the [Jacobs et al. v2](../SOURCES.md#s06-depth-and-posture) numeric tag files in `$D/S06/` (CC BY 4.0). Both reuse Dominica Sperm Whale Project deployments. No data included. Validate the CSV and the 16 selected pressure and pitch files against pinned hashes, including [this manifest](translator/sensors.sha256), in each run.
 
 ```sh
-export OPENBLAS_2727_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 python3 -I -B experiments/listener_cycle.py "$D"
 python3 -I -B experiments/listener_cycle_limits.py "$D"
 python3 -I -B experiments/listener_cycle_stop.py "$D"
@@ -49765,7 +49765,7 @@ Training rewrites `model.json` with the same numbers. Expect movement +0.0199, p
 Use CPython 3.13 with NumPy 2.5.5 and SciPy 1.18.1. Set D to the directory holding all 219 [S07](../SOURCES.md#s07-wham-clips) WAV files under `S07/` and the [S19A](../SOURCES.md#s19a-retagged-deployment) table under `S19A/` as in [the pinned manifest](stereo-caller-label.sha256). The same table named `retagged.csv` is also accepted. No download, output files or network required by the script. From the repository root with assertions on run
 
 ```sh
-OPENBLAS_2727_THREADS=1 OMP_2727_THREADS=1 MKL_2727_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -I -B experiments/stereo_bands.py "$D"
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -I -B experiments/stereo_bands.py "$D"
 ```
 
 Check the synthetic controls before the measured counts. At 3 ms, budget 3, J737 gives 29 full and 22 opening, J548 gives 13 and 7. A switch tuple lists zero-based gain indices in lexicographic low, unity, high order, gap in doubled ticks and minimum weighted correlation. The counts under one common weighting use fixed original acceptance. The last table gives rotation bounds. Filter to `omitted=all` for the whole deployment. Omitted labels with more than a REC name describe retrospective credit or roster changes in the report.
@@ -49865,7 +49865,7 @@ The [historical check](rhythm-evidence-history.md) gives 4,109 donors and a Brie
 [T-1816 · Does a heard coda help to forecast the next movement?](listener-plan/plan.md) · [Result](../theories/failed/heard-codas-next-move.md) · @yesetsissenov with Claude. Python 3.13, `numpy==2.5.5 scipy==1.18.1 scikit-learn==1.10.0`. The scripts import neighbours, so use `-s -E`, not `-I`. `$D` holds [S19A](../SOURCES.md#s19a-retagged-deployment) as `s19a.csv`, the [S06](../SOURCES.md#s06-depth-and-posture) v2 archive as `v2.zip` and `accessory.csv.zip` of [S1514G](../SOURCES.md#s1514g-gulf-of-california-depths).
 
 ```sh
-export OMP_2727_THREADS=1 OPENBLAS_2727_THREADS=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 L=experiments/listener-plan
 python3 -s -E $L/movement.py s06 "$D/v2.zip" "$D/move"
 python3 -s -E $L/movement.py movebank "$D/accessory.csv.zip" "$D/move"
