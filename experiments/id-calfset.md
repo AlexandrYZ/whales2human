@@ -25,11 +25,15 @@ Both [#1275](caller-by-type/plan.md) rules therefore abstain on all
 |2010-03-03|2|0|0|
 |2010-03-04|6|0|0|
 
+## When should the rule withhold a name?
+
 [A separate abstention test](id-calfreject.md) uses a different historical gallery with 82 pooled suggestions. The shape rule withholds 77 of these, but also loses 27 of 39 correct suggestions on named controls. On removing March 4 it misses the prespecified error target.
 
 [Matching the number of suggestions](id-calfquota.md) by day, type and length gives nine correct names for rhythm and eight for duration out of 21. Without February 12 the comparison ties at five of 16.
 
 [Repeated offers](id-calfrepeat.md) of 5703 and 5727 passed the gate on both 6i dates. Neither name is possible for the pooled calls. [Removing one historical date at a time](id-calfgeometry.md) eliminated both February errors in one split along with seven correct offers. Both March errors persisted in every split.
+
+## Does the annotation change the result?
 
 [Native workbook labels](id-calfarrival.md) give 11 false suggestions on 35 supported first-day calls from four single IDs. The 6I cell has only one named candidate in the workbook. The contrast with S01 involves overlapping recordings.
 
@@ -37,15 +41,23 @@ Both [#1275](caller-by-type/plan.md) rules therefore abstain on all
 
 [Predicting type from past recordings](id-calfblind.md) while retaining the supplied social unit gave 139 correct and 85 incorrect names on 1,537 named calls. Manual types yielded 143 and 85.
 
+## How much does the social unit matter?
+
 [Hiding the social unit](id-calfunit.md) with the same predicted types reduced correct names from 139 to 65 and increased errors from 85 to 111. Fifty-nine errors crossed unit boundaries. The direction held under every named-day omission.
 
 [Using other calls on the same day](id-calfcontext.md) to estimate the unit gave 125 correct and 83 incorrect names. This retrospective comparison uses later calls. Of 315 suggestions, 107 lacked individual labels for scoring.
+
+## What does the rest of the day contribute?
 
 [Substituting earlier days](id-calfcontextnull.md) with the donor removed from training tests whether the actual day matters. At equal expected volume the actual context adds 13.98 correct names and removes 11.76 named errors. Without matching volume it adds 6.08 named errors.
 
 [Removing same-count calls](id-calfdisjoint.md) from both daily context and historical unit profiles leaves 39 correct suggestions versus 125 with full context and 65 with global search. Coverage falls to 146 total suggestions. Random thinning to the same context sizes averages 72.21 hits.
 
 [Separating count from predicted type](id-calfcomposition.md) gives 38 hits and 49 errors for other calls’ counts, 125 and 83 with their predicted types, and 101 and 130 with the query’s predicted type alone. These comparisons use unequal suggestion counts.
+
+## How much could missing names change the result?
+
+[Joint bounds](id-calfbounds.md) allow the difference in correct suggestions between daily context and global search to range from −135 to +143. If every unknown caller belongs to its recorded unit, the difference narrows to +54 to +66. This assumption needs independent validation.
 
 ## Initial bounds before the verified replay
 

@@ -1,14 +1,14 @@
 # Can missing names reverse the batch comparison?
 
 Local exploratory partial identification for @alitsvin by Codex.
-Local calfcomposition (c9d8cefcf) reports 125 / 101 / 65 correct
+Local calfcomposition (e2a7e1447) reports 125 / 101 / 65 correct
 names and 107 / 252 / 219 unscored issues for peer type, own type
 and global. Calfset bounded missing links to pooled labels. Here
 require one common truth per row across three methods, including
 the 2,415 zeros and four 59871 rows. Local history checked. No
 biological source, behavior, listener or real-time inference.
 
-Reproduce the exact historical replay of c9d8cefcf. Use all 4,116
+Reproduce the exact historical replay of e2a7e1447. Use all 4,116
 verified S24G calls (Excel origin 1899-12-30), positive duration
 and gaps at four decimals, 3–10 clicks, no same-day duplicate gap
 vectors. Invalid rows cannot supply names or context. Route by
@@ -43,5 +43,5 @@ violations of unit agreement needed to reverse either endpoint,
 joint possibility of reversal, and single evaluation-day or unit
 omissions with training fixed. Call an advantage robust only if
 correct difference is strictly positive and error difference strictly
-negative for every assignment. Run ../inputs/env/bin/python -IB
+negative for every assignment. Run python3 -IB
 experiments/id_calfbounds.py ../inputs

@@ -1,6 +1,6 @@
 # The missing names can reverse the hit advantage unless unit limits apply
 
-[Plan f522ea3c6](id-calfbounds-plan.md) · [Joint feasible set](id-calfbounds-joint.csv) · [Bounds and omissions](id-calfbounds-summary.csv) · [Overlap](id-calfbounds-overlap.csv) · [Code](id_calfbounds.py)
+[Plan 4716578b1](id-calfbounds-plan.md) · [Joint feasible set](id-calfbounds-joint.csv) · [Bounds and omissions](id-calfbounds-summary.csv) · [Overlap](id-calfbounds-overlap.csv) · [Code](id_calfbounds.py)
 
 Peer type uses other calls on the day to predict unit. Own type
 uses only the query for unit. Global searches without a unit filter.
@@ -62,7 +62,7 @@ set has 46 pairs. No individual identity is imputed.
 
 Use the Gero, Whitehead & Rendell [S24G workbook](../SOURCES.md#s24g-identity-cues).
 These are reused, unordered daily batches. The earlier local comparison
-(c9d8cefcf) fixes all three prediction rules. The script rechecks
+(e2a7e1447) fixes all three prediction rules. The script rechecks
 marginals by counting discordant feasible names directly. An initial
 omission table used a stale date variable. The corrected replay checks
 all 78 dates and 528 unique rows with filled bounds. Aggregate
@@ -71,6 +71,6 @@ validation of whether the supplied unit constrains true sources on
 otherwise unnamed calls.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_calfbounds.py ../inputs
+python3 -IB experiments/id_calfbounds.py ../inputs
 git diff --exit-code -- 'experiments/id-calfbounds-*.csv'
 ```
