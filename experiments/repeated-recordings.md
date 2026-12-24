@@ -27,6 +27,15 @@ An earlier version of this page said that the files run "backwards: the later th
 - S9 before 2 April 2020 has 3,560 files and no twin.
 - Our own test in [#2666](https://github.com/DenisSergeevitch/whales2human/pull/2666) had used these files. Without them its four verdicts stay the same. In `main` and in the open pull requests on Gulf recorders we found no other use. @crimeacs had 7 stretches of them set aside for the test of a click detector that trains on S7, and takes them out.
 
+## The landers off the east coast are clean
+
+Many findings of this project rest on two other archives of NOAA, [ADEON](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) and [AEON](../SOURCES.md#s-aeon-aeon-recordings). So we compared all their FLAC files in the same way, 3,674,458 in `adeon/audio/` and `aeon/audio/`. **No recording there passes for another place or time.** Two small things came up ([list](repeated-recordings/east-coast.csv)):
+
+- **49 recordings lie in two folders under one name,** so place and time are right: AMAR493 (32, June and July 2018) and AMAR507 (17, 2 April 2018) at CHB. Whoever reads all folders counts them twice.
+- **444 files are empty.** They have one of seven checksums and tens of millions of samples in about 120 kB. All are recordings at 512 kHz, 430 of them from AMAR504 at WIL, November 2018 to October 2019. The others are from AMAR509 at AEON4, AMAR501 at AEON5 and AMAR371 at WIL in 2021. **They are not silence of whales.**
+
+Our own tables hold six of the 49, each once, and none of the 444. The check finds only sound that is the same to the last sample. A copy at another sampling rate, cut elsewhere, or one hydrophone taken out of a file with four would escape it.
+
 ## What to do
 
 Leave out `80670GOMEX04_197K_S09_RH406_` from `20200402` on. Whoever needs the true time of such a file finds it in the [list](repeated-recordings/repeated.csv). For other archives of FLAC files the same program takes any folder of the bucket:
