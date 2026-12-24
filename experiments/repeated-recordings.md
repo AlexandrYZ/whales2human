@@ -34,7 +34,7 @@ Many findings of this project rest on two other archives of NOAA, [ADEON](../SOU
 - **49 recordings lie in two folders under one name,** so place and time are right: AMAR493 (32, June and July 2018) and AMAR507 (17, 2 April 2018) at CHB. Whoever reads all folders counts them twice.
 - **444 files are empty.** They have one of seven checksums and tens of millions of samples in about 120 kB. All are recordings at 512 kHz, 430 of them from AMAR504 at WIL, November 2018 to October 2019. The others are from AMAR509 at AEON4, AMAR501 at AEON5 and AMAR371 at WIL in 2021. **They are not silence of whales.**
 
-Our own tables hold six of the 49, each once, and none of the 444. The check finds only sound that is the same to the last sample. A copy at another sampling rate, cut elsewhere, or one hydrophone taken out of a file with four would escape it.
+Our own tables hold six of the 49, each once, and none of the 444. [T-2222](../theories/current/adeon-wideband-ipi.md), the one analysis on `main` whose tables name files at 512 kHz, does not use an empty one either. The check finds only sound that is the same to the last sample. A copy at another sampling rate, cut elsewhere, or one hydrophone taken out of a file with four would escape it.
 
 ## What to do
 
