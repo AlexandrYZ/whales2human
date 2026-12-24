@@ -4658,3 +4658,4 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · @nekutsy · [#2712](https://github.com/DenisSergeevitch/whales2human/pull/2712) · No discovery changed. [T-2712](experiments/shared-tempo-audit/README.md) shows that shared pace alone can pass both T-269 controls in simulation. The [pre-return forecast](experiments/shared-tempo-audit/field-result.md) failed on reused dates.
 
+2026-12-25 · @NikitaZhidkov · [#2763](https://github.com/DenisSergeevitch/whales2human/pull/2763) · No discovery changed. [T-2763](theories/failed/grunt-yardstick.md) is about baboons and is not shown: knowing that a female grunted takes 0.07% off the error of forecasting a friendly act of the other one. Its yardstick for whale listener tests changes no verdict of theirs. Progress bar unchanged.
