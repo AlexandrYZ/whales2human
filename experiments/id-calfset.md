@@ -37,6 +37,8 @@ Both [#1275](caller-by-type/plan.md) rules therefore abstain on all
 
 [Predicting type from past recordings](id-calfblind.md) while retaining the supplied social unit gave 139 correct and 85 incorrect names on 1,537 named calls. Manual types yielded 143 and 85.
 
+[Hiding the social unit](id-calfunit.md) with the same predicted types reduced correct names from 139 to 65 and increased errors from 85 to 111. Fifty-nine errors crossed unit boundaries. The direction held under every named-day omission.
+
 ## Initial bounds before the verified replay
 
 The first local copies contained download errors. [#1950](caller-truth-screen.md) reported 146 additional pooled links among zero-ID rows without publishing their row keys. The first pass therefore treated their dates and matched controls as unknown.

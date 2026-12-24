@@ -1,7 +1,7 @@
 # What survives hiding the query's unit as well as type?
 
 Local exploratory replay for @alitsvin by Codex. [#2500](https://github.com/DenisSergeevitch/whales2human/pull/2500)
-(local 5a87fec41) hid type while keeping unit and has known outcomes.
+(local 542a32fab) hid type while keeping unit and has known outcomes.
 [#1275](caller-by-type/plan.md) compared unit-restricted and wider
 closed rosters, with supplied type. Here remove the unit filter at
 fixed historical type routing on the same S24G queries. Local search
@@ -39,4 +39,4 @@ pooling from those already competitive. Require at least as many
 correct names with no more wrong named or pooled suggestions when
 removing unit in predicted-type mode, overall and after each day
 omission. No threshold changes. Reproduce all three restricted
-baselines. Run ../inputs/env/bin/python -IB experiments/id_calfunit.py ../inputs
+baselines. Run python3 -IB experiments/id_calfunit.py ../inputs

@@ -1,6 +1,6 @@
 # Removing the supplied unit costs 74 correct names
 
-[Plan abe1c135c](id-calfunit-plan.md) · [Coverage and day omissions](id-calfunit-summary.csv) · [Paired outcomes](id-calfunit-pairs.csv) · [Code](id_calfunit.py)
+[Plan c278d6632](id-calfunit-plan.md) · [Coverage and day omissions](id-calfunit-summary.csv) · [Paired outcomes](id-calfunit-pairs.csv) · [Code](id_calfunit.py)
 
 On 1,537 named queries, hiding the social unit while keeping the
 same predicted type reduces hits from 139 to 65 and increases errors
@@ -58,6 +58,6 @@ labels do not independently establish the emitter. A next test could
 infer unit from other unlabelled calls, separating mixed-unit dates.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_calfunit.py ../inputs
+python3 -IB experiments/id_calfunit.py ../inputs
 git diff --exit-code -- 'experiments/id-calfunit-*.csv'
 ```
