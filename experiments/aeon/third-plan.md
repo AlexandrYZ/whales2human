@@ -8,7 +8,7 @@ Two samples disagree. The common course inside the Gulf was +0.37 (0.24 to 0.56)
 
 ## Recordings
 
-NOAA, AEON, four hydrophones on the sea floor, 16 kHz ([S-AEONP](../../SOURCES.md#s-aeonp-aeon-pairs-of-whales)). An earlier look read a few seconds of about one file in 24 to see whether whales are there. Nothing else was read.
+NOAA, AEON, four hydrophones on the sea floor, 16 kHz ([S-AEON](../../SOURCES.md#s-aeon-aeon-recordings)). An earlier look read a few seconds of about one file in 24 to see whether whales are there. Nothing else was read.
 
 | Recorder | From, to | Files | Share of the sampled files with 30 clicks or more |
 | --- | --- | ---: | ---: |

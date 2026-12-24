@@ -68,4 +68,4 @@ So inside the Gulf the pace and the course have each held once and failed once.
 
 **What would refute the shared pace:** an unread year inside the Gulf with ten weeks or more and a likeness whose interval lies below +0.2.
 
-[Commands and tables](../experiments/README.md#second-look-inside-the-gulf) · [Source](../SOURCES.md#s-aeonp-aeon-pairs-of-whales)
+[Commands and tables](../experiments/README.md#second-look-inside-the-gulf) · [Source](../SOURCES.md#s-aeon-aeon-recordings)

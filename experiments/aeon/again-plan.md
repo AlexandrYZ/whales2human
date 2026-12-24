@@ -8,7 +8,7 @@ Inside the Gulf whales of one recording tended to swim the same way, +0.37 (0.24
 
 ## Recordings
 
-NOAA, AEON, four hydrophones on the sea floor, 16 kHz, nine minutes three times an hour ([S-AEONP](../../SOURCES.md#s-aeonp-aeon-pairs-of-whales)).
+NOAA, AEON, four hydrophones on the sea floor, 16 kHz, nine minutes three times an hour ([S-AEON](../../SOURCES.md#s-aeon-aeon-recordings)).
 
 | Recorder | From, to | Hours | Hours with 30 clicks or more in 45 s |
 | --- | --- | ---: | ---: |

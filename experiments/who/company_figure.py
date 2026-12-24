@@ -13,7 +13,7 @@ INK, SOFT, DOT, MID = "#1f2328", "#59636e", "#257de0", "#f5702a"
 p = C.pairs(C.TEST)
 rng = np.random.default_rng(0)
 fig, axes = plt.subplots(1, 2, figsize=(8, 3.6), dpi=200)
-for ax, k, scale, title, unit, wide in ((axes[0], "pace", 100, "Time between clicks", "%", 80), (axes[1], "level", 1, "Loudness at the recorder", "dB", 14)):
+for ax, k, scale, title, unit, wide in ((axes[0], "pace", 100, "Time between clicks", "%", 80), (axes[1], "level", 1, "Level received at the recorder", "dB", 14)):
     who = np.unique(p["whale"], return_inverse=True)[1]
     one = np.bincount(who, p["share"] * p[k]) * scale                         # one dot per whale in company
     lim = C.LIMIT[k] * scale
@@ -32,7 +32,7 @@ for ax, k, scale, title, unit, wide in ((axes[0], "pace", 100, "Time between cli
         t = np.linspace(-wide, wide, 5)
         lab = [f"{x:+.0f} dB" if x else "0" for x in t]
     ax.set_xticks(t, lab, color=SOFT, fontsize=9)
-    ax.set_xlabel(("faster" if k == "pace" else "quieter") + " in company    ·    " + ("slower" if k == "pace" else "louder") + " in company", color=SOFT, fontsize=9)
+    ax.set_xlabel(("faster" if k == "pace" else "weaker") + " in company    ·    " + ("slower" if k == "pace" else "stronger") + " in company", color=SOFT, fontsize=9)
     ax.tick_params(length=0)
     for s in ax.spines.values():
         s.set_visible(False)

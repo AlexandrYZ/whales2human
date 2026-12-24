@@ -55,4 +55,4 @@ All after the score, or named in the plan as having no vote ([output](../experim
 
 **What would decide it:** one more season at the entrance, with rule 2 for whales 25 degrees away or more as the only rule, and the week, the seed and the weights written into the plan. It stands at +0.12 (-0.12 to +0.34) now. This is a proposal of @ponikarovskii. No likeness there would refute this page.
 
-[Commands](../experiments/README.md#whose-past-foretells-the-course) · [Sources](../SOURCES.md#s-aeonp-aeon-pairs-of-whales)
+[Commands](../experiments/README.md#whose-past-foretells-the-course) · [Sources](../SOURCES.md#s-aeon-aeon-recordings)

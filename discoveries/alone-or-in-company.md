@@ -1,21 +1,21 @@
-# T-2389 · A hunting whale clicks the same whether or not another whale hunts beside it
+# T-2389 · On average a hunting whale clicks the same whether or not another whale hunts beside it
 
 Two whales that hunt at one place are alike in many ways, and they meet the same food. So a likeness never shows that one matters to the other. Here we compared **a whale with itself**: alone, and with another whale hunting at the same place, within three hours.
 
-**Nothing changes that we could find.**
+**On average nothing changes that we could find.**
 
 - **The time between its clicks** is +0.2% longer in company (-3.4 to +3.5).
-- **Its loudness** at the recorder differs by -0.1 dB (-1.1 to +1.1).
+- **Its received level** at the recorder differs by -0.1 dB (-1.1 to +1.1).
 
-A change of 8% or 2 dB is excluded by the rule we had fixed. So these whales do not hurry when another one hunts beside them, do not slow down to keep the echoes apart, and do not raise their voice.
+A change of 8% or 2 dB is excluded by the rule we had fixed. So on average these whales do not hurry when another one hunts beside them, and do not slow down to keep the echoes apart. Whether they raise their voice we cannot say: the level is the one received at the sea floor, and we do not know how far away the whale was.
 
 This holds for large males of the Gulf of Maine and for the clicks of the hunt. A whale may still notice the other and answer in a way we do not see, by a turn, a dive or a rare sound.
 
-Owner @abarsegov, with a Claude Code agent. [Plan](../experiments/who/company-plan.md) frozen in e0bd5283c, scored once. No second person has checked it.
+Owner @abarsegov, with a Claude Code agent. [Plan](../experiments/who/company-plan.md) frozen in e0bd5283c, scored once. @siriusfreak and @DenisSergeevitch rebuilt the pairs from our tables with own programs and got the same numbers. After their reviews the 274 are called appearances and the loudness received level.
 
-![Change of 274 whales from alone to in company. The dots lie evenly to both sides of zero, for the time between clicks and for the loudness. The means are +0.2% and -0.1 dB, well inside the limits of 8% and 2 dB.](../experiments/who/company.png)
+![Change from alone to in company, 274 appearances. The dots lie evenly to both sides of zero, for the time between clicks and for the loudness. The means are +0.2% and -0.1 dB, well inside the limits of 8% and 2 dB.](../experiments/who/company.png)
 
-*Each dot is one whale in company against the same whale alone. Orange: the mean with its 95% interval. Grey: the limits of the plan.*
+*Each dot is one appearance in company against the same whale alone. The same male can give several dots. Orange: the mean with its 95% interval. Grey: the limits of the plan.*
 
 ## The test
 
@@ -28,17 +28,27 @@ Large males can be [known again](own-pace.md#knowing-a-whale-again) by the spaci
 | Planned, scored once | In company less alone | Limit | |
 | --- | ---: | ---: | --- |
 | Time between clicks | **+0.2% (-3.4 to +3.5)** | 8% | **no change beyond the limit** |
-| Loudness | **-0.1 dB (-1.1 to +1.1)** | 2 dB | **no change beyond the limit** |
+| Received level | **-0.1 dB (-1.1 to +1.1)** | 2 dB | **no change beyond the limit** |
 
-274 whales in company, 407 pairs, 57 weeks, at the entrance of the Gulf from 2023 to 2025 and at seven recorders inside ([output](../experiments/who/company-test.txt)). Whole weeks are drawn. 2022 at the entrance was used to make the plan and gave -3.0% (-8.4 to +5.0) and +0.6 dB (-0.3 to +1.7).
+274 appearances in company, 407 pairs, 57 weeks, at the entrance of the Gulf from 2023 to 2025 and at seven recorders inside ([output](../experiments/who/company-test.txt)). Whole weeks are drawn. 2022 at the entrance was used to make the plan and gave -3.0% (-8.4 to +5.0) and +0.6 dB (-0.3 to +1.7).
 
-**Would we have seen it?** With fewer whales than we got, a true change of 8% was called a change in 97% of tries, and 2 dB in 90% ([output](../experiments/who/company-power.txt)). For scale: off California companies of four or more [click every 0.50 s and smaller ones every 0.63 s](https://github.com/DenisSergeevitch/whales2human/pull/1979), 23% apart. If company itself did that to these males, it would show here. So the difference off California may lie in what kind of whales hunt together. Our males mostly had one companion, not three.
+**How many whales are these? We do not know.** One male can appear several times. If appearances of one recorder with one spacing count as one, there are 159 groups when they lie within three hours of each other and 106 when within a week, and a group is no known animal either. Every group counted once ([output](../experiments/who/company-groups.txt)):
+
+| | Groups | Time between clicks | Received level |
+| --- | ---: | ---: | ---: |
+| Linked within 3 hours | 159 | +2.0% (-1.6 to +5.8) | +0.4 dB (-0.3 to +1.0) |
+| Within a day | 137 | +1.9% (-1.9 to +6.2) | +0.4 dB (-0.3 to +1.2) |
+| Within a week | 106 | +3.1% (-1.0 to +7.9) | +0.4 dB (-0.4 to +1.2) |
+
+Everything stays inside the limits, the last one only just. @siriusfreak found 96 groups with links through other whales too. **So the minimum of 100 whales in our plan is not established**, and with 96 the plan would give no verdict.
+
+**Would we have seen it?** With fewer appearances than we got, a true change of 8% was called a change in 97% of tries, and 2 dB in 90% ([output](../experiments/who/company-power.txt)). For scale: off California companies of four or more [click every 0.50 s and smaller ones every 0.63 s](https://github.com/DenisSergeevitch/whales2human/pull/1979), 23% apart. If company itself did that to these males, it would show here. So the difference off California may lie in what kind of whales hunt together. Our males mostly had one companion, not three.
 
 ## Tried to break it
 
 After the score ([output](../experiments/who/company-after.txt)).
 
-| | Time between clicks | Loudness |
+| | Time between clicks | Received level |
 | --- | ---: | ---: |
 | The companion is surely another whale by its pulses | +1.0% (-4.4 to +6.5) | -0.6 dB (-1.9 to +0.9) |
 | Two companions or more | +0.1% (-6.5 to +5.4) | -0.1 dB (-1.4 to +1.7) |
@@ -62,4 +72,4 @@ After the score ([output](../experiments/who/company-after.txt)).
 
 **What would refute it:** tags on two males that hunt together and apart on one day, with a pace that differs by more than 8% in one direction on most days.
 
-[Commands](../experiments/README.md#alone-or-in-company) · [Source](../SOURCES.md#s-aeonp-aeon-pairs-of-whales)
+[Commands](../experiments/README.md#alone-or-in-company) · [Source](../SOURCES.md#s-aeon-aeon-recordings)
