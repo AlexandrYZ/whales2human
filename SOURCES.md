@@ -10494,6 +10494,17 @@ Positions of 17 sperm whales in the summers of 2011 and 2013, times in UTC. No d
 Both read as abstracts through Europe PMC on 24 December 2026. [T-2563](experiments/promised-power/README.md) sets our own tests beside them. No data, figures or text reused.
 **Terms:** Europe PMC lists both as not open access and names no licence. They are cited and linked here, nothing is copied.
 
+## S2766D DIVER sperm whale tags
+
+**NOAA Office of Response and Restoration**, Deepwater Horizon MC252 analytical data from Data Integration, Visualization, Exploration, and Reporting (DIVER) data warehouse related to Endangered and Protected Marine Mammals in the Northern Gulf (Gordon Gunter cruise), from 2011-07-11 to 2011-10-13 in the Northern Gulf of Mexico. NOAA National Centers for Environmental Information. Also in the [DIVER catalogue](https://pub-data.diver.orr.noaa.gov/erddap/tabledap/cubes_fact_telemetry_southeast_dwh_noaanrda.subset), which labels such a set "Draft Filtered Track Line". Access level public, to be cited as above. The whales were tagged under a permit of Bruce Mate, Oregon State University ([work plan of 2011](https://fws.gov/doiddata/dwh-ar-documents/875/DWH-AR0017897.pdf), seen in extracts): position-only tags (Telonics ST-15) and archival tags with GPS (Wildlife Computers Mk-10).
+
+- One table, 1,403 rows, 25 tag numbers: tag, date, start and end of the day's way. **No hour, no quality class, no error, no kind of tag.** SHA-256 `37db040c37c429f86de2f263db6386375784fa5b34d87733f94968df5d4f2e77`.
+- **Whales are mixed under one number.** Numbers 001, 008, 009 and 013 give two places on many dates. For the last three the [Movebank archive](https://doi.org/10.5441/001/1.tj291471) says that one whale wore two tags.
+- **What the positions can carry:** where whales were, within some 50 to 100 km, by the week or month.
+- **What they cannot carry:** who was near whom, who lost whom, or a course over one day. Two places of one whale on one date lie a median 23 km apart (77 dates), 68% of them more than 16 km. One of the two is 6 to 8 km from GPS, the other 20 to 31 km ([T-2766](theories/current/tag-error.md)).
+- By their tracks, at least ten of these whales seem to be the ones in [S2418G](#s2418g-satellite-tagged-whales-of-the-gulf-of-mexico). Those are not new animals.
+- The export through the catalogue held 50 more rows than the archived table, repeated and with impossible dates such as 20110800. Take the archived one.
+
 ## S2551G Gulf of Mexico positions
 
 Positions of sperm whales from satellite tags in the northern Gulf of Mexico. No sound, no depth. Used in [T-2551](theories/current/next-collection.md), 24 December 2026. The open pull requests [#2418](https://github.com/DenisSergeevitch/whales2human/pull/2418) and [#2496](https://github.com/DenisSergeevitch/whales2human/pull/2496) describe the same files as S2418G and S2496G. The entries can be joined when they are merged.

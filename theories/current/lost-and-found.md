@@ -61,6 +61,7 @@ With 12-day steps and seasons apart this leans towards "they find each other". W
 
 ## Limits
 
+- **Added on 25 December 2026: the errors of the positions are now measured** ([T-2766](tag-error.md)). Two tags on one whale of 2011 lie 4.8 km apart, and by the rule of this page no such whale lost itself. More error of the same kind leaves the ratio at 1.40, so **the 1.39 is not made by it**. But by luck alone one set of errors can move the ratio by up to 0.3, and in 21 of 100 tables with one more dose the word "undecided" changed, mostly to "no". For 2002 to 2005 the error is taken from the same kind of tag in 2011.
 - No sound was recorded. Even a clear no would only fit "sound only" and not prove it.
 - Most tags reported on about one day in four. Short meetings are missed, with the true clock and with moved ones alike.
 - Positions of 2002 to 2005 come without a quality mark, and a wrong one can make a false loss. That is unlikely to matter much. The team removed positions that needed too much speed or lay in shallow water, and only 4 of 3,113 steps still break its speed limit.
