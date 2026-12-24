@@ -30,7 +30,7 @@ The moments are taken every five minutes and their windows overlap, so 658 momen
 However a whale lies, the angle between gravity and the Earth's magnetic field stays the same at one place. @abarsegov found in [#1613](https://github.com/DenisSergeevitch/whales2human/pull/1613) (open) that it does not on `sw14_119b` and `sw16_133b`. We repeated the check: on eleven tags the middle half of the angles spans 1 to 3 degrees, on these two 66 and 54.
 
 - **In the planned score both pairs stayed in,** and it passed. But without the pair 061b–c it then dropped to +0.04, p = .18. Had we stopped there, we would have called it a result of one pair.
-- **Without the two broken tags** p is at most .003 without any one of the four dates. **But the dates are uneven:** 2 March +0.47 (p = .0002), 19 March +0.16 (p = .006), 31 March +0.19 (p = .06), 1 April +0.04 (p = .47). The last two together: p = .12.
+- **Without the two broken tags** p is at most .003 without any one of the four dates. **But the dates are uneven:** 2 March +0.47 (p = .016), 19 March +0.16 (p = .006), 31 March +0.19 (p = .07), 1 April +0.04 (p = .47). The last two together: p = .12. *Corrected on 24 December:* the first p was .0002. That date has one pair and only 62 other alignments of its records, which we had drawn with repeats. Now each counts once.
 - **119b can be repaired in two ways,** and #1613 cannot tell which is right. All seven pairs then give +0.14 or +0.19, both p = .0001. The pair itself gives -0.16 or +0.17. So it says nothing for or against.
 
 The reason for leaving them out is a fault of the sensor, not their score. Still, we knew the score when we did it.

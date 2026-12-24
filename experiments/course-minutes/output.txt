@@ -171,9 +171,12 @@ $ review.py   (after an internal review)
   10 min, without sw15_090: +0.194, by chance -0.004, p 0.0002, 331 moments
   10 min, without sw15_091: +0.234, by chance +0.008, p 0.0002, 333 moments
   10 min, only sw15_061: +0.475, by chance -0.009, p 0.0002, 73 moments
+    each of its 62 other alignments once: 0 as large, p 0.016
   10 min, only sw15_078: +0.156, by chance -0.010, p 0.0058, 147 moments
   10 min, only sw15_090: +0.191, by chance +0.077, p 0.0620, 113 moments
+    each of its 102 other alignments once: 6 as large, p 0.068
   10 min, only sw15_091: +0.039, by chance +0.021, p 0.4736, 111 moments
+    each of its 100 other alignments once: 47 as large, p 0.475
   10 min, 090 and 091 together: +0.107, by chance +0.047, p 0.1208, 224 moments
   10 min windows, minutes between the whales: 0: +0.19, 5: +0.14, 10: +0.07, 15: +0.03, 20: -0.00, 30: +0.02
   20 min, all six pairs: +0.288, by chance -0.004, p 0.0002, 396 moments

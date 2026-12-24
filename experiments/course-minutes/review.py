@@ -20,7 +20,11 @@ def windows(a):
             say(f"{w // 60} min, without {d}", [x for x in T if not x[0].startswith(d)])
     if w == 600:
         for d in dates:
-            say(f"{w // 60} min, only {d}", [x for x in T if x[0].startswith(d)])
+            only = [x for x in T if x[0].startswith(d)]
+            say(f"{w // 60} min, only {d}", only)
+            if len(only) == 1:                                                   # one pair: every alignment once, repeated draws make p too small
+                r = only[0][1] / np.sqrt(only[0][2] * only[0][3])
+                out.append(f"    each of its {len(r) - 1} other alignments once: {(r[1:] >= r[0]).sum()} as large, p {(1 + (r[1:] >= r[0]).sum()) / len(r):.3f}")
         say("10 min, 090 and 091 together", [x for x in T if x[0][:8] in ("sw15_090", "sw15_091")])
     if w >= 600:
         N, row = h.news(R, w)[0], []
