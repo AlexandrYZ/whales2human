@@ -1,6 +1,6 @@
 """Do hunts off Oregon end together? See plan.md.
 
-    python3 score.py tracks FOLDER OUT.csv DATE [DATE ...]     kept tracks, and the forbidden moments of every day (OUT-moments.csv.gz)
+    python3 score.py tracks FOLDER OUT DATE [DATE ...]     kept tracks (OUT.csv), and the forbidden moments of every day (OUT-moments.csv.gz)
     python3 score.py power OUT V [WORLDS]                      dealt hunts only, no real end is compared
     python3 score.py score OUT"""
 import csv, gzip, json, os, sys

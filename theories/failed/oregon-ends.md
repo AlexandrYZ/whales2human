@@ -2,7 +2,7 @@
 
 **Not as strongly as asked.** When two sperm whales hunted at the same time off Oregon, their clicking ended within five minutes of each other in **301 of 1,267 pairs. Hunts of the same lengths, dealt at random, give 287.3.** That is 1.1 more in 100 pairs (-0.9 to +3.2, p = .16). The Gulf of Mexico had [suggested 8.0](../current/joint-silence.md). Through our program that would look like about 5.5, which lies above our range.
 
-**A weak habit stays possible.** The range allows up to about 5 in 100 before losses. Without the ends we trust least it is +2.1 (-0.5 to +5.5). We cannot tell that from nothing.
+**A weak habit stays possible.** The range allows up to about 5 in 100 before losses. Without the ends we trust least (asked after the score) it is +2.1 (-0.5 to +5.5). We cannot tell that from nothing.
 
 **This does not contradict the Gulf result.** That one was undecided, and its range (-0.7 to +16.9) includes ours. Another sea and other whales may differ.
 
@@ -35,27 +35,29 @@ A hunt is a track of steady clicks from one delay for 8 minutes or more. A pair 
 
 **The lead of T-1229 is not seen.** Pairs begun 3 to 15 minutes apart end together no more often than chance. Those were tagged companions. Here we do not know who belongs together.
 
-**One line has a small p,** hunts begun 15 minutes apart or more. That band was also the largest in the Gulf. Its range includes 0, and it is one of ten side counts, so we note it and claim nothing.
+**One line has a small p,** hunts begun 15 minutes apart or more. That band was also the largest in the Gulf. Its range includes 0, and it is one of ten side counts, so we note it and claim nothing. The three not in the table lie between +0.6 and +1.5: lengths dealt over the whole day +0.7, earlier dates +1.5, later dates +0.6.
 
 ## Could the test see it?
 
-- **A hunt with a known end.** We copied two real whales into other hours of a spent day, as faint as the middle whale there. The program found 38 of 46 ends within 150 s. So it sees both ends of a pair in about 0.68 of cases, and a habit of 8 in 100 looks like 5.5. Both whales clicked steadily, so this is a good case. The verdict stays the same down to about 0.4.
-- **A planted habit.** If one whale in ten followed another's silence within three minutes, the score would say so in 90% of 2,000 made-up worlds (losses included). With no habit it does so in 3%. At one in twenty it does in 45%, so that size is not excluded.
+- **A hunt with a known end.** We copied two real whales into other hours of a spent day, as faint as the middle whale there. The program found 38 of 46 ends within 150 s. So it sees both ends of a pair in about 0.68 of cases, and a habit of 8 in 100 looks like 5.5. Both whales clicked steadily, so this is a good case. Joint ends were found a little less often than others (the second whale in 8 of 12 against 10 of 11), too few to tell.
+- **A tracker that loses more whales.** Asked by the reviewer after the score: in 1,000 made-up worlds each, a habit of 8 in 100 still looks like 6.1 if 27% of the ends are false, as may be the case here (see below), and like 4.6 if half of them are. Our upper end of 3.2 or less came out in none and in 1.4% of them ([output](../../experiments/oregon-ends/after.txt)). So the verdict does not hang on the 0.68.
+- **A planted habit.** If one whale in ten followed another's silence within three minutes, the score would say so in 90% of 2,000 made-up worlds (losses included, as a lower rate of following). With no habit it does so in 3%. At one in twenty it does in 45% of 200 worlds, so that size is not excluded.
 
 ## Trying to explain it away
 
-- **Ends that are not ends.** At 392 of the 1,478 ends, clicks go on at that delay at half the rate or more. There the program lost the whale, or another whale was at the same angle. Such false ends would hide a habit. Asked after the score: without them **+2.1 (-0.5 to +5.5)**, 171 of 682 pairs, p = .081. With a softer limit +1.1 (-1.9 to +4.4), with a harder one +2.5 (-0.8 to +7.1). None is clear of 0, and all middles lie well under 8. But the cleaner the tracks, the larger the middle, as a weak habit partly hidden by lost whales would give. The ranges are too wide to tell.
+- **Ends that are not ends.** At 392 of the 1,478 ends, clicks go on at that delay at half the rate or more. There the program lost the whale, or another whale was at the same angle. Such false ends would hide a habit. Asked after the score: without them **+2.1 (-0.5 to +5.5)**, 171 of 682 pairs, p = .081. With a softer limit +1.1 (-1.9 to +4.4), with a harder one +2.5 (-0.8 to +7.1). None is clear of 0, and all middles lie well under 8. But the upper ends reach 5.5 and 7.1, so the clean tracks alone would not exclude the size of the Gulf. The rise itself is no sign of a hidden habit: leaving out 392 tracks at random gives +2.1 or more in 20% of 2,000 tries.
 - **Echoes left?** They would add joint ends. In the kept pairs, clicks repeat each other no more than when one track is moved by 30 to 60 s.
-- **File joins.** 8.7% of ends lie in the last 20 s of a file, 6.7% by chance. Our first limit for this was 10%. After eight days it stood at 11%, so we made the rule for "together" stricter before any two ends were compared.
+- **File joins.** 8.7% of ends lie in the last 20 s of a file, 6.7% by chance. Our first limit for this was 10%. After eight days it stood at 11% ([plan](../../experiments/oregon-ends/plan.md), gate 4), so we made the rule for "together" stricter before any two ends were compared.
 - **Beginnings** within 5 minutes: 275, 287.9 expected. No sign that whales begin together either.
 - **Second program,** written from the plan with another way of dealing: 301 of 1,267, 287.5 expected, +1.1 (-1.1 to +3.0).
 
 ## Limits
 
 - No whale was seen. The end of a track is the end of steady clicks from one angle, not a dive to the surface.
-- There is no distance. Companions cannot be told from strangers kilometres apart, and a habit of close companions would be thinned out.
+- There is no distance. Companions cannot be told from strangers kilometres apart, and a habit of close companions would be thinned out. Two whales at nearly the same angle are one track or no pair, so whales side by side are not tested at all.
 - Twelve of the 36 dates were added when 17 had been read, because the test was too weak. No real ends had been compared then.
-- The clock rule was mended once for the days of 2023, also before the score.
+- The clock rule was mended once for the days of 2023, a check for echoes was added and a second score, on which whale stops early, was dropped because made-up worlds showed it could not tell (its number stands in the output and is not to be read). All of this also came before the score.
+- The clicks were found by a program. Nobody has listened to this sound.
 - Four of the 15 stays hold most pairs, 368 of 1,267 from one of them.
 
 ## What would settle the rest

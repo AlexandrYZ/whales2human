@@ -53175,17 +53175,19 @@ cd experiments/oregon-ends
 python3 score.py score tracks      # output.txt: +1.1 in 100 (-0.9 to +3.2), p 0.1610, 301 of 1267
 python3 recount.py tracks 2000     # recount.txt, the second program, dealt without a fixed order of days: +1.1 (-1.1 to +3.0)
 python3 score.py power tracks 0.68 2000    # power.txt, about 20 minutes on four cores
+python3 after.py thin tracks       # after.txt, first part, asked by the reviewer after the score, 8 minutes
+python3 after.py cut tracks        # after.txt, second part, 8 minutes
 ```
 
 From the sound, 684 GB, streamed and not kept, about ten hours on four cores. `$D` is a folder outside the checkout:
 
 ```sh
 python3 scan.py "$D" 6 $(cat dates.txt) $(cat dates-added.txt)               # clicks and delays, resumes where it stopped
-python3 score.py tracks "$D" tracks $(cat dates.txt) $(cat dates-added.txt)  # tracks.csv, tracks-moments.csv.gz, count.txt
-python3 echo.py "$D" $(cat dates.txt) $(cat dates-added.txt)                 # echo.txt
-python3 seam.py "$D" $(cat dates.txt) $(cat dates-added.txt)                 # seam.txt
-python3 silent.py "$D" tracks                                                # silent.txt, asked after the score
-python3 scan.py "$D" 6 2024-08-02 && python3 plant.py "$D" "$D-plants" && python3 gate.py "$D-plants"    # plant.txt
+python3 score.py tracks "$D" tracks $(cat dates.txt) $(cat dates-added.txt) > count.txt    # also tracks.csv, tracks-moments.csv.gz
+python3 echo.py "$D" $(cat dates.txt) $(cat dates-added.txt) > echo.txt
+python3 seam.py "$D" $(cat dates.txt) $(cat dates-added.txt) > seam.txt
+python3 silent.py "$D" tracks > silent.txt    # asked after the score
+python3 scan.py "$D" 6 2024-08-02 && python3 plant.py "$D" "$D-plants" && python3 gate.py "$D-plants" > plant.txt
 ```
 
 Fixed seeds, no manual step. OOI may change its live folder: compare with [inputs.csv.gz](oregon-ends/inputs.csv.gz).
