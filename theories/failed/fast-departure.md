@@ -27,7 +27,7 @@ Of 165 exits, we excluded six with incomplete pressure coverage. Another
 count wearers on trips. Several tags can record a shared encounter.
 
 We used fifth-click arrivals from [Sharma et al.](../../SOURCES.md#s01-dominica-dialogues)
-and [Assayag et al.](../../SOURCES.md#s22-retagged-dominica-codas).
+and [Assayag et al.](../../SOURCES.md#s19a-retagged-deployment) (reusing S19A; earlier drafts of #94 called this same file S22).
 Fast means under 500 ms from the first click to the fifth. We counted
 an exit once per column, even with repeated calls or two annotations.
 A call at the exit counts after it.
@@ -80,7 +80,7 @@ observers missed earlier calls.
 On 2 March 2015, tag `sw061b` crossed 10 m at sample 173569.
 [S01](../../SOURCES.md#s01-dominica-dialogues) rows 923, 924 and
 926 reached click five 32.17, 29.61 and 26.03 seconds before that exit.
-[S22](../../SOURCES.md#s22-retagged-dominica-codas) rows 911, 912
+[S19A](../../SOURCES.md#s19a-retagged-deployment) rows 911, 912
 and 914 agree on the openings. Row 927 overlaps 926. Removing 926
 would leave two earlier marks.
 
@@ -93,7 +93,7 @@ We checked the last five-second visit to the top 5 m for each dive
 after we saw the result. Across 87 distinct visits we again found
 one covered exit. Earlier rows **893, 894 and 903** preceded that
 5 m exit by 28.63, 23.96 and 12.08 seconds. The tables differ on
-call boundaries, but S22 row 884 preserves row 894. An earlier cue
+call boundaries, but S19A row 884 preserves row 894. An earlier cue
 or shared activity remains possible.
 
 ## Count the false alarms
@@ -120,7 +120,7 @@ The sole exit on `sw115b` lacked history. The extra tags `sw114a` and
 `sw103a` each had six exits with no fast mark in either window.
 
 On `sw133a`, the tables differ by 7,446.3355 seconds across 52 starts.
-The six exits gave 0 before with either clock. S01 gave 0 after and S22
+The six exits gave 0 before with either clock. S01 gave 0 after and S19A
 gave 1 after. We cannot choose the correct clock from these tables.
 We did not count those exits twice.
 

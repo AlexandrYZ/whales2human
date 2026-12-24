@@ -30,6 +30,10 @@ class Call(NamedTuple):
     shortest: float
 
 
+EXTRA_TAGS = {"sw103a", "sw114a", "sw091a", "sw091b", "sw097a", "sw100a",
+              "sw100b", "sw115b", "sw133a", "sw133b", "sw134a"}
+
+
 def inputs(root, extra):
     with (HERE / "dive-events.csv").open(newline="") as stream:
         primary = {row["tag"] for row in csv.DictReader(stream)}
@@ -38,9 +42,9 @@ def inputs(root, extra):
         path = root / name
         if name.startswith("S06/"):
             tag = "sw" + path.name[5:9]
-            if not extra and tag not in primary:
+            if tag not in primary and (not extra or tag not in EXTRA_TAGS):
                 continue
-        elif name not in ("S01/sperm-whale-dialogues.csv", "S22/dswp-2014-2016-retagged-maor-2025.csv"):
+        elif name not in ("S01/sperm-whale-dialogues.csv", "S19A/dswp-2014-2016-retagged-maor-2025.csv"):
             continue
         if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             raise ValueError(f"Wrong release: {name}")
@@ -253,7 +257,7 @@ def main(root, extra, details):
             for sample, reason in exits:
                 if reason != "deep":
                     print("excluded", tag, sample, reason)
-        for clock in (["S01", "S22"] if tag == "sw133a" else [None]):
+        for clock in (["S01", "S19A"] if tag == "sw133a" else [None]):
             label = f"{tag} {clock}" if clock else group
             local = [c for c in calls[tag] if not clock or c.source == clock]
             for sample, deep in trips:

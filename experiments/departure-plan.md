@@ -111,3 +111,7 @@ the next 60 s that meets the primary depth criteria. Compare fast and
 slower alarms without spacing them. Report distinct exits and flag
 shared outcomes. This diagnostic uses marks, not independent trials.
 No tuning or new biological claim.
+
+## Dated revision notes
+
+- 2026-12-25: Reused source ID [S19A](../SOURCES.md#s19a-retagged-deployment) in code, report and records for `dswp-2014-2016-retagged-maor-2025.csv` (SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`), replacing the PR-local `S22` label above per review on #94. No rule, threshold or file changed.
