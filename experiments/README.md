@@ -53652,3 +53652,24 @@ python3 -I $E/missed.py "$D"
 
 Expect `sperm near 19, chance 15.3, p 0.1780` and `VERDICT NO`. Fetching takes about 7 minutes and `missed.py` about 8, the others from seconds to two minutes. Fixed seeds. Only `strand.py plan` does not repeat to the last digit.
 
+## T-2765 Penguin answer
+
+[Result](../theories/current/penguin-answer.md) · [plan](penguin-answer/plan.md) · [program](penguin-answer/penguin.py), [score](penguin-answer/output.txt), [counts before the plan](penguin-answer/count.txt), [made-up groups](penguin-answer/trial.txt) · [checks after the score](penguin-answer/after.py), [output](penguin-answer/after.txt) · [plain recount](penguin-answer/check.py), [output](penguin-answer/check.txt) · [second agent](penguin-answer/check_second.py), [output](penguin-answer/check_second.txt) · [rows added after review](penguin-answer/review.py), [output](penguin-answer/review.txt)
+
+The input is [S2765P](../SOURCES.md#s2765p-african-penguins-and-played-calls), one table of 29 kB, kept outside the repository. No manual step.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/penguin-answer
+D="$(mktemp -d)/penguins.csv"
+curl -L -o "$D" https://zenodo.org/records/21376649/files/Data02_AfricanPenguins_playbacks_data.csv
+python3 -I $E/penguin.py "$D" count
+python3 -I $E/penguin.py "$D" score
+python3 -I $E/check.py "$D"
+python3 -I $E/check_second.py "$D"
+python3 -I $E/after.py "$D" $E/penguin.py
+python3 -I $E/review.py "$D" $E/penguin.py
+python3 -I $E/penguin.py "$D" trial 1000
+```
+
+Expect `had answered 17 of 23, waiting groups 8.9`, `p 0.0010` and `VERDICT yes`. Seconds to two minutes each. NumPy, and SciPy for `check_second.py`. Fixed seeds. `penguin.py` stops if the table has another SHA-256.
