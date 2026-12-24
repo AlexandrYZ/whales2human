@@ -1,0 +1,17 @@
+# Echo lines in Gulf recordings: rules
+
+**Exploratory for this repository.** The rules were written down locally before the 805 stretches were opened, but not published beforehand. The click count was looked at after the lines were known.
+
+**Closest result:** [T-2349](../../theories/current/coherent-surface-alias.md) asks whether one tag's echoes fit another click. Here no tag or depth is used. The observation that separates the explanations: an echo keeps its delay while the gaps between clicks wander, and that is lost when click times are shaken.
+
+**Sound:** Rockhopper recorders of [S1812G](../../SOURCES.md#s1812g-gulf-receivers), 5-minute stretches at 48 kHz, 20 May 2018 to 11 June 2020. 879 loud stretches were searched for lines: every one with at least 40 possible clicks of 20 dB or more among 3,569 that our project had already opened. Every 12th (74) served for tuning. Reserved stretches of our project were left out.
+
+1. **Peaks.** Band 3 to 20 kHz, envelope, peaks at least 14 dB over the median and the highest within 3 ms either side.
+2. **Reference clicks.** Peaks of 20 dB or more that stand 14 dB over the median level 25 to 45 ms after them. At least 10 in a window, at most the 1,500 loudest.
+3. **Line search.** Windows of 30 s, every 15 s. Pair each reference click with every peak at least 2 dB weaker that follows it (or, in a second search, precedes it) by 16 ms to 2 s. Fit delay = a + b × time, b from −2.5 to 2.5 ms per second in steps of .1. Count pairs in cells of 2 ms, against the mean of the cells within 30 ms. Score = −log10 of the Poisson chance.
+4. **Line kept:** score at least 12, at least 8 pairs, and at most 25% of its pairs followed or preceded by a further peak at the same delay (that would be steady clicking).
+5. **Control.** The same search with every reference click moved by its own random −20 to 20 ms. Pass: at most 5% as many lines.
+6. **Tracks.** From each line with a delay over 25 ms, follow it click by click both ways: straight fit to the last 12 s, gate 1.3 ms, stop after 10 s without a pair. Kept: 30 clicks or more, 20 s or more, .3 to 2.5 clicks a second, median wobble under .6 ms, 60% of 5 s cells filled. A track is cut where its delay falls under 8 ms. Of two tracks sharing 30% of their clicks the longer stays.
+7. **Echoes in a click list.** A listed click is an echo if it lies within 1.5 ms of a track's echo time, the direct click is listed too (1.5 ms), and it is not itself a direct click of a track. Control: the same with all echo times of a track moved by 7 to 40 ms, either way.
+8. **Two lists.** (a) Clicks reported by our own detector at score .9612; *counted* = no report 4 to 90 ms before, no recorder jump, in a minute with 20 or more such clicks. (b) The wide net before the detector: every sharp sound 9 dB over the noise, 2 to 20 kHz, 8 ms apart, with the same 90 ms rule.
+9. **Range:** 95%, days drawn again, 2,000 times.
