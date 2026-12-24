@@ -83,6 +83,8 @@ Both [#1275](caller-by-type/plan.md) rules therefore abstain on all
 
 [Additional S01 labels](id-calfexternal.md) identify 82 calls from units with no named S24G templates. The agreement rule with daily updates withheld all 82 names. With frozen models it made three errors on one name and date. No date, unit and count combination overlaps the first-day control.
 
+[Restricting candidate units](id-contextroster.md) to those with another named caller, while retaining the original profiles, adds 381 correct unit assignments and 57 false names. All 15 test labels belong to three units, so this restriction also removes units absent from the evaluation.
+
 ## Initial bounds before the verified replay
 
 The first local copies contained download errors. [#1950](caller-truth-screen.md) reported 146 additional pooled links among zero-ID rows without publishing their row keys. The first pass therefore treated their dates and matched controls as unknown.

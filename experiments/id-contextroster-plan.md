@@ -1,6 +1,6 @@
 # What changes in the strict hidden-ID model?
 
-Contextheld d5c3007a9 changed several inputs together. Calfcomposition compared count and type features. This follow-up holds test rows, same-day peers and the hidden-ID gallery fixed. No thresholds change.
+Contextheld 0e770b9c9 changed several inputs together. Calfcomposition compared count and type features. This follow-up holds test rows, same-day peers and the hidden-ID gallery fixed. No thresholds change.
 
 Before scoring any intermediate arm, freeze six histories with the target ID removed. Compare broad and strict training of the type predictor. Within each, use (a) broad unit profiles and candidates, (b) identical profiles restricted to units already represented by other valid four-digit callers, (c) profiles rebuilt using only those callers for that restricted roster. Broad retains ambiguous zeros and other labels under the original rules. Historical day histograms use the type predictor then available. No wider roster is possible for strict profiles without inventing missing profiles.
 
