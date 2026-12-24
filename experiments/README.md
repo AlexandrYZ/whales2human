@@ -53176,7 +53176,7 @@ Each prints its text file exactly, in two minutes or less. Fixed seeds, no manua
 
 ## T-2706 Ship passes
 
-[Result](../theories/failed/ship-passes.md) · [plan](ship-passes/plan.md) · [closest approaches](ship-passes/passes.py) · [program](ship-passes/ships.py), [counts](ship-passes/results/count.txt), [made-up passages](ship-passes/results/trials.txt), [score](ship-passes/results/score.txt) · [after the score](ship-passes/after.py), [output](ship-passes/results/after.txt) · [reviewer's program](ship-passes/check.py), [output](ship-passes/results/check.txt). Python with NumPy, one processor.
+[Result](../theories/failed/ship-passes.md) · [plan](ship-passes/plan.md) · [closest approaches](ship-passes/passes.py) · [program](ship-passes/ships.py), [counts](ship-passes/results/count.txt), [made-up passages](ship-passes/results/trials.txt), [score](ship-passes/results/score.txt) · [after the score](ship-passes/after.py), [output](ship-passes/results/after.txt) · [reviewer's program](ship-passes/check.py), [output](ship-passes/results/check.txt) · [one row per passage](ship-passes/results/rows.csv) and [its program](ship-passes/rows.py). Python with NumPy, one processor.
 
 Keep both tables outside the repository: [S397G](../SOURCES.md#s397g-gulf-click-classes) (`R4.x267.180.0012.zip`) and [S2706L](../SOURCES.md#s2706l-sperm-whale-clicks-per-minute-in-the-gulf-of-mexico) (`R4.x261.000.0022.zip`). GRIIDC packs each download anew, so compare the checksums of the files inside with [inputs.sha256](ship-passes/inputs.sha256).
 
@@ -53189,6 +53189,9 @@ python3 -I $E/ships.py $H $L $E/passes_2015.csv $E/passes_2016.csv trials 100 10
 python3 -I $E/ships.py $H $L $E/passes_2015.csv $E/passes_2016.csv score
 python3 -I $E/after.py $H $L $E/passes_2015.csv $E/passes_2016.csv
 python3 -I $E/check.py $H $L $E/passes_2015.csv $E/passes_2016.csv
+python3 -I $E/rows.py $H $L $E/passes_2015.csv $E/passes_2016.csv > rows.csv
+python3 -I $E/rows.py quiet $H $L $E/passes_2015.csv $E/passes_2016.csv > quiet.csv
+python3 -I $E/rows.py read $E/results/rows.csv     # the planned result without the two click tables
 ```
 
 Expect `PLANNED clicks, 45 to 105 min after: no. passages 757 (mirror 775), weeks 71. missing +0.008 (-0.144 to +0.140); mirror +0.027` in seconds, and `MAIN, every comparison time counts the same: no. passages 759` from the reviewer's program. `score.txt` is the first run, which stopped at the empty table of fishing vessels. A run today prints three more lines at the end. `after.py` takes about 5 minutes. Fixed seeds. With `parts=6,7` it prints some parts only, and those that draw random numbers then differ in the last digit.

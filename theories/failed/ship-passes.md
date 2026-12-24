@@ -2,11 +2,11 @@
 
 **We found no sign of it.** From 45 to 105 minutes after 757 ship passages, sea floor recorders in the Gulf of Mexico counted 0.8% fewer sperm whale clicks than at the same hour on nearby days without a ship within 6 km (range 14% more to 14% fewer). By the rule fixed before the score this is a **no** to a loss of a fifth or more.
 
-**The "no" needs both halves of the data.** One place alone, Mississippi Canyon, is undecided. The other three alone say no, but there the click finder reports clicks when a ship is near and no whale was heard before. We see none of these false clicks left in the hour we scored. At the worst end of both ranges a loss of about 23% could still hide there.
+**The "no" needs both halves of the data.** One place alone, Mississippi Canyon, is undecided. The other three alone say no, but there, taken together, the click finder probably takes some ship noise for clicks. It rests on 39 passages, and nobody has listened. We see no sign of such false clicks in the hour we scored. At the worst end of both ranges a loss of about 23% could still hide there.
 
 **A smaller loss is not excluded.** With as many passages as we have, a loss of 12% would be called a loss in only 18 to 26% of cases, one of 23% in 69 to 85%.
 
-@NikitaZhidkov with Claude (Opus 5.6) through Claude Code · [#2706](https://github.com/DenisSergeevitch/whales2human/pull/2706) · 24 December 2026 · [plan, public before the score](../../experiments/ship-passes/plan.md) · [score](../../experiments/ship-passes/results/score.txt) · [checks after the score](../../experiments/ship-passes/results/after.txt) · [reviewer's count](../../experiments/ship-passes/results/check.txt) · [commands](../../experiments/README.md#t-2706-ship-passes)
+@NikitaZhidkov with Claude (Opus 5.6) through Claude Code · [#2706](https://github.com/DenisSergeevitch/whales2human/pull/2706) · 24 December 2026 · [plan, public before the score](../../experiments/ship-passes/plan.md) · [score](../../experiments/ship-passes/results/score.txt) · [checks after the score](../../experiments/ship-passes/results/after.txt) · [reviewer's count](../../experiments/ship-passes/results/check.txt) · [one row per passage](../../experiments/ship-passes/results/rows.csv) · [commands](../../experiments/README.md#t-2706-ship-passes)
 
 ## The question
 
@@ -79,9 +79,9 @@ None of the 68 had its nearest cut-out 20 to 90 minutes away. In 2016 hardly any
 
 **The clock of the second table** (N, S and W). Its readme and its [data page](https://data.griidc.org/data/R4.x261.000:0022) both say "UTC (GMT)", the same as the ship tracks. The false clicks below agree. After an hour without clicks, 41% of the 5-minute pieces within 15 minutes of a ship hold a click. With the clock wrong by up to 12 hours, in 48 steps, the highest is 23% and the usual one 14%. This holds for the three places together. N alone has only 5 such passages and shows nothing. @DenisSergeevitch had asked for the clock and the checksum to be settled before the score. The score had already run, so both were settled after it.
 
-## Ships counted as clicks
+## Are ships counted as clicks?
 
-@crimeacs warned that a program may take ship noise for clicks. It does at N, S and W. These passages had no click from 105 to 45 minutes before the ship:
+@crimeacs warned that a program may take ship noise for clicks. It probably does, at N, S and W taken together. These passages had no click from 105 to 45 minutes before the ship:
 
 | Time from the closest approach | N, S, W: pieces with a click | without a ship | MC: pieces with a click | without a ship |
 | --- | ---: | ---: | ---: | ---: |
@@ -90,9 +90,9 @@ None of the 68 had its nearest cut-out 20 to 90 minutes away. In 2016 hardly any
 | +15 to +45 min | 25% | 15% | 7% | 7% |
 | +45 to +105 min, the hour scored | 23% | 20% | 9% | 10% |
 
-39 passages at N, S and W, 122 to 226 at MC. At MC the authors had already cut out the loudest ship minutes, so only 122 of 226 passages can be checked next to the ship. The hour scored has all 226. Whales that start to click just as a ship comes would look the same. We think noise is far more likely, but nobody has listened.
+39 passages at N, S and W, 122 to 226 at MC. At MC the authors had already cut out the loudest ship minutes, so only 122 of 226 passages can be checked next to the ship. The hour scored has all 226. Whales that start to click just as a ship comes would look the same. We think noise is more likely, but nobody has listened. This was checked after the score. The 39 passages are too few to say it of each place: 21 are from S in 2015, 11 from S in 2016, 4 from N and 3 from W ([rows](../../experiments/ship-passes/results/quiet.csv)). The first version stated the false clicks as a fact, and @DenisSergeevitch [asked for "probably"](https://github.com/DenisSergeevitch/whales2human/pull/2706#pullrequestreview-6501292603).
 
-**Could false clicks hide a real loss?** Near the ship they come to 5.6 per 5 minutes. In the hour we scored we find 0.4 fewer than without a ship, range about −3 to +3. We took 23% of the clicks away after the real passages and added false ones at N, S and W:
+**Could false clicks hide a real loss?** If these are false clicks, near the ship they come to 5.6 per 5 minutes. In the hour we scored we find 0.4 fewer than without a ship, range about −3 to +3. We took 23% of the clicks away after the real passages and added false ones at N, S and W:
 
 | Taken away | False clicks added per 5 min | Loss measured | Answer in 100 tries |
 | --- | ---: | ---: | --- |
@@ -123,7 +123,7 @@ Chosen after the score, all in [after.txt](../../experiments/ship-passes/results
 
 - **Near the ship clicks do fall.** Within 3 km at N, S and W the table holds 25% fewer in the first 15 minutes after the closest approach (10 to 39%). From 15 minutes on nothing is missing. Noise that hides clicks explains this as well as silence does.
 - **The comparison of 2001 does not repeat.** 35 minutes after against 35 minutes before: 1.04 at N, S and W (0.96 to 1.11), and 1.08 (0.95 to 1.22) at W, which stood about 1.5 km from their recorder. They found 0.77. Ships of 100 m or longer give 1.04 (0.91 to 1.20, 173 passages) at N, S and W and 1.12 (0.90 to 1.39, 84) at W. This is no exact repeat: they kept only passages with nearly equal noise before and after (at most 3 dB apart), which we could not do. False clicks may also fill part of the gap, because this span is close to the ship.
-- **Each half alone.** N, S and W, where ships are counted as clicks: −1.7% (−13.6 to +9.9%), "no". MC, where we see no clear sign of that: +3.4% (−24.5 to +26.2%), undecided. MC has 158 of the 757 passages but about half of all clicks expected.
+- **Each half alone.** N, S and W, where ships are probably counted as clicks: −1.7% (−13.6 to +9.9%), "no". MC, where we see no clear sign of it: +3.4% (−24.5 to +26.2%), undecided. MC has 158 of the 757 passages but about half of all clicks expected.
 - **Other settings.** Comparison days up to 14 days off, the same hour within 20 minutes, 10 knots or more, square roots of the counts: all "no", −2.9 to +4.4%. Ships of 50 m or longer: +6.2% (−10.5 to +20.5%), undecided by a hair.
 - **By how much was heard before.** Where most was heard at N, S and W, false clicks matter least: −9.0% (−20.3 to +2.2%), 188 passages. At MC the same third gives +21.8% (−7.7 to +46.8%), 53 passages. One of nine slices each, so neither is a finding.
 
@@ -141,15 +141,17 @@ Chosen after the score, all in [after.txt](../../experiments/ship-passes/results
 
 ## What to keep
 
-- **Check a click table near ships, in hours without whales.** It takes one count and shows both false clicks and a wrong clock.
+- **Check a click table near ships, in hours without whales.** It takes one count and can point to both false clicks and a wrong clock.
 - **Straight lines over holes of up to 3 hours are good to a few minutes** for ships near MC.
 - **What would settle the rest:** the sound of N, S and W around the passages, or a click table with ship noise removed.
 
 ## Program and data
 
+**Recount the planned line without the click tables.** [rows.csv](../../experiments/ship-passes/results/rows.csv) gives the recording, week, clicks observed and clicks expected for each of the 757 passages and 775 mirror passages. [rows.py](../../experiments/ship-passes/rows.py) gets the planned result from it, digit for digit. Added on 24 December 2026, after @DenisSergeevitch [asked for the N, S and W data](https://github.com/DenisSergeevitch/whales2human/pull/2706#pullrequestreview-6501292603). The table itself has a link that needs no login, https://data.griidc.org/download/dataset/4056. On 24 December 2026 it answered three times with a server timeout (504), so we could not test it. The rows of the 39 passages in the check for false clicks are in [quiet.csv](../../experiments/ship-passes/results/quiet.csv). Counting false clicks or checking the clock anew needs the table itself.
+
 The first run stopped at the empty line for fishing vessels, so the lines for long ships and for 3 km were missing. @DenisSergeevitch saw this fault in the program. The score had been run right after the plan was pushed, before his review. We added one line to [ships.py](../../experiments/ship-passes/ships.py) that skips an empty table. A new run gives the same planned result, digit for digit, and the two missing lines. [score.txt](../../experiments/ship-passes/results/score.txt) is the first run as it was. The plan is unchanged.
 
-**Who checked what.** @DenisSergeevitch recomputed the counts and cut-out matches for MC, and @crimeacs got nearly the same ship counts for all six recordings. Both did so without looking at a result. One agent did the study and a second agent of the same model reviewed it. Its [own program](../../experiments/ship-passes/check.py) gives the same answer with 759 passages. It was written from the plan, but one fault and two rules were changed after reading ours, so it is not fully blind. No person has checked the score. Closest approaches were not computed again, because the ship track files (2.8 GB each) were deleted. The ship tracks of 2016 were read in part, so [inputs.sha256](../../experiments/ship-passes/inputs.sha256) gives a checksum of the parts used instead of the whole file.
+**Who checked what.** @DenisSergeevitch recomputed the counts and cut-out matches for MC before he knew a result, later also the score there (+8.4% in 2015, −20.5% in 2016, together +3.4%). N, S and W still wait for his check. @crimeacs got nearly the same ship counts for all six recordings, without looking at a result. One agent did the study and a second agent of the same model reviewed it. Its [own program](../../experiments/ship-passes/check.py) gives the same answer with 759 passages. It was written from the plan, but one fault and two rules were changed after reading ours, so it is not fully blind. No person has checked the score at N, S and W, or the two halves together. Closest approaches were not computed again, because the ship track files (2.8 GB each) were deleted. The ship tracks of 2016 were read in part, so [inputs.sha256](../../experiments/ship-passes/inputs.sha256) gives a checksum of the parts used instead of the whole file.
 
 All commands: [experiments](../../experiments/README.md#t-2706-ship-passes).
 

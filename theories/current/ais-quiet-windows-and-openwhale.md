@@ -44,4 +44,4 @@ At least 20 more full days, picked by date only, with the index and both bands f
 
 ## See also
 
-- Ship tracks in the Gulf of Mexico, 24 December 2026 ([T-2706](../failed/ship-passes.md)): in 2015 four of five ships that passed within 2 km of one recorder had a cut-out for ship noise within 20 minutes, at 4 to 6 km one in six. A click table of three other places counts some ships as clicks.
+- Ship tracks in the Gulf of Mexico, 24 December 2026 ([T-2706](../failed/ship-passes.md)): in 2015 four of five ships that passed within 2 km of one recorder had a cut-out for ship noise within 20 minutes, at 4 to 6 km one in six. A click table of three other places, taken together, probably counts some ships as clicks. Nobody has listened.

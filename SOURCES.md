@@ -10485,9 +10485,10 @@ Cited in [T-2663](theories/current/playback-size.md) for published statements on
 
 - **What it holds:** the number of sperm whale clicks a minute at a northern, a southern and a western recorder (N, S, W) in June to October 2015, and again near S from September 2016 to January 2017. Times are "UTC (GMT)" by the readme and the data page.
 - **How the clicks were found:** by a program that looks for energy at 3 to 20 kHz standing 10 standard deviations out. The authors looked at 10 minutes of every two hours by hand to estimate false finds.
+- **Direct link without a login:** https://data.griidc.org/download/dataset/4056. It answered with a server timeout (504) in three tries on 24 December 2026, late evening. Compare the tables inside with the checksums.
 - **Version:** the ZIP is packed anew for each download. SHA-256 of the four tables: [inputs.sha256](experiments/ship-passes/inputs.sha256).
 - **Limits found here:** outages are not marked. At all three places taken together the table shows clicks when a ship is near and none were counted in the hour before, most likely ship noise. Check it near ships before use.
-- **Used in** [T-2706](theories/failed/ship-passes.md). Only effects and counts are published, no rows. Not in the [encounter register](tools/encounter-register.md). Months and region overlap with [S397G](#s397g-gulf-click-classes), at other places.
+- **Used in** [T-2706](theories/failed/ship-passes.md). Effects and counts are published, and clicks observed and expected in the scored hour of each passage ([rows.csv](experiments/ship-passes/results/rows.csv), [quiet.csv](experiments/ship-passes/results/quiet.csv)). Not in the [encounter register](tools/encounter-register.md). Months and region overlap with [S397G](#s397g-gulf-click-classes), at other places.
 
 ## S2706A Ship tracks of the Gulf of Mexico
 
