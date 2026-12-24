@@ -1,6 +1,6 @@
 # Historical offsets recover 5560 but have no independent test for 5130
 
-[Plan 3ddce9bf4](id-pcmpast-plan.md) · [Support](id-pcmpast-support.csv) · [Offsets](id-pcmpast-offsets.csv) · [Decisions](id-pcmpast-decisions.csv) · [Results](id-pcmpast-summary.csv) · [Recount](id-pcmpast-check.txt)
+[Plan 4cd1c71c3](id-pcmpast-plan.md) · [Support](id-pcmpast-support.csv) · [Offsets](id-pcmpast-offsets.csv) · [Decisions](id-pcmpast-decisions.csv) · [Results](id-pcmpast-summary.csv) · [Recount](id-pcmpast-check.txt)
 
 **Strictly earlier offsets pass the planned descriptive screen but
 depend on the February 1 gallery.** Of 36 ordered date pairs, 21
@@ -64,8 +64,8 @@ needed to test transfer.
 
 S07 boat clips joined to S01 catalogue labels, credit Paradise et al.,
 DSWP and Sharma et al. [Sources](../SOURCES.md). Python 3.11.6 with
-NumPy 2.4.6 and scikit-learn 1.7.2. Use #2221 0e77beb33 and pcmhub
-4c3be3c45 with #2141 edges, #2215 witnesses and #2218 shortlists
+NumPy 2.4.6 and scikit-learn 1.7.2. Use #2221 [inputs at 72e6cb5dc](https://github.com/alitsvin/whales2human/blob/72e6cb5dc720b636fbfd242a615eecc3fb029f7b/experiments/id-runoffmask.md) and pcmhub
+5bd1356b4 with #2141 edges, #2215 witnesses and #2218 shortlists
 in inputs. The script checks whole-date components, reproduces the
 full-history raw choices and tests independent pool disjointness.
 The recount checks repeated offsets and removes duplicate galleries
@@ -73,7 +73,7 @@ from the shift calculation.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
-../inputs/adapt-env/bin/python -IB experiments/id_pcmpast.py ../inputs ../research-id-runoff/experiments ../research-id-pcmhub/experiments/id-pcmhub-decisions.csv
-../inputs/adapt-env/bin/python -IB experiments/id_pcmpast_check.py | cmp - experiments/id-pcmpast-check.txt
+python3 -IB experiments/id_pcmpast.py ../inputs ../research-id-runoff/experiments experiments/id-pcmhub-decisions.csv
+python3 -IB experiments/id_pcmpast_check.py | cmp - experiments/id-pcmpast-check.txt
 git diff --exit-code -- 'experiments/id-pcmpast-*.csv'
 ```

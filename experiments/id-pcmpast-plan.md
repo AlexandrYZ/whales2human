@@ -7,7 +7,7 @@ decision for an individual query may depend on any other query
 from that day. Verify anonymous ranking, no behavioral forecast,
 independent source attribution or live deployment claim.
 
-Reuse [pcmnext's #2221 fit](../../research-id-pcmnext/experiments/id-pcmnext-plan.md)
+Reuse [pcmnext's #2221 fit](id-pcmnext-plan.md)
 and all 36 unmasked A<B pairs on the same nine 2005 dates and
 231 #1754 clips. Bind original #2141 components and hold whole
 dates. Require both cross-day classes before A. Train on all

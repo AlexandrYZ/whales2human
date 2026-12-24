@@ -7,7 +7,7 @@ hydromutual tested recording paths or timing. Here compete individual
 unlabelled S07 clips across whole dates. No source, recipient,
 behavioral forecast or real-time use.
 
-Freeze [pcmnext's verifier and .80 primary rule](../../research-id-pcmnext/experiments/id-pcmnext-plan.md)
+Freeze [pcmnext's verifier and .80 primary rule](id-pcmnext-plan.md)
 on the same nine 2005 dates and #2141 components. Enumerate all A<B
 pairs. The two dates starting January 23 and 26 lack two earlier
 training dates. Use all prior clips strictly before A. Separately

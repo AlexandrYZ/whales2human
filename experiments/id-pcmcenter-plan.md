@@ -6,8 +6,8 @@ cohortnorm subtracted the strongest rival under a within-query
 fit. Namecenter moved click positions. Here subtract the individual
 reference's average on other queries, using one frozen verifier.
 
-Use every fold and panel from [pcmhub](../../research-id-pcmhub/experiments/id-pcmhub-plan.md)
-and [pcmnext's #2221 fit](../../research-id-pcmnext/experiments/id-pcmnext-plan.md)
+Use every fold and panel from [pcmhub](id-pcmhub-plan.md)
+and [pcmnext's #2221 fit](id-pcmnext-plan.md)
 on the same nine 2005 dates. Only training data strictly before A
 fit scaling and coefficients. A and B have no common #2141 components.
 For B query i and reference j on A take the model decision function
