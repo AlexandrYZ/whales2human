@@ -69,6 +69,8 @@ Both [#1275](caller-by-type/plan.md) rules therefore abstain on all
 
 [Freezing each model at year start](id-calfseason.md) leaves 66 correct names for both peer and query-only routing in 2007–10, with 49 and 106 named errors respectively. Daily peer updates add 29 hits, 28 from one name on May 4, 2008. On the 335 queries with competing candidates and the true name in both peer galleries, each schedule gives 64 hits.
 
+[Varying three updates separately](id-calfupdate.md) isolates the gain in individual templates. Updating them adds 31–32 hits and 18–21 named errors across settings. Excluding 2008 leaves a mean gain of half a hit and 1.5 additional errors.
+
 ## Initial bounds before the verified replay
 
 The first local copies contained download errors. [#1950](caller-truth-screen.md) reported 146 additional pooled links among zero-ID rows without publishing their row keys. The first pass therefore treated their dates and matched controls as unknown.

@@ -1,6 +1,6 @@
 # Updating individual templates adds hits and mistakes, mostly on one date
 
-[Plan fef0db170](id-calfupdate-plan.md) · [All schedules](id-calfupdate-summary.csv) · [Factorial contrasts](id-calfupdate-effects.csv) · [Dates and names](id-calfupdate-dates.csv) · [Code](id_calfupdate.py)
+[Plan 220b6d3a0](id-calfupdate-plan.md) · [All schedules](id-calfupdate-summary.csv) · [Factorial contrasts](id-calfupdate-effects.csv) · [Dates and names](id-calfupdate-dates.csv) · [Code](id_calfupdate.py)
 
 On 3,696 calls in 2007–10, updating individual templates adds
 **31–32 correct names and 18–21 wrong named suggestions** across
@@ -59,7 +59,7 @@ catalogue records and cannot verify callers or temporal order.
 ## Replay
 
 Supply the Gero, Whitehead & Rendell [S24G workbook](../SOURCES.md#s24g-identity-cues)
-and the hashed reference table from local calfseason (09297cf6b).
+and the hashed reference table from local calfseason (70d11c02e).
 The initial reference parser needed a correction for boolean counts.
 Both extremes now match all 296 date/panel/ID records. The code
 also checks the interaction allocation against weighted conditional
@@ -67,6 +67,6 @@ changes. A future test needs externally identified returning names
 on several dates after their first within-season enrollment.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_calfupdate.py ../inputs ../research-id-calfseason/experiments/id-calfseason-dates.csv
+python3 -IB experiments/id_calfupdate.py ../inputs experiments/id-calfseason-dates.csv
 git diff --exit-code -- 'experiments/id-calfupdate-*.csv'
 ```

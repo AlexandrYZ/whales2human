@@ -1,7 +1,7 @@
 # Which historical component benefits from new labels during a season?
 
 Local exploratory replay for @alitsvin by Codex. Local calfseason
-(09297cf6b) exposed 66 frozen versus 95 daily peer hits after 2005,
+(70d11c02e) exposed 66 frozen versus 95 daily peer hits after 2005,
 with 28 of that difference on May 4, 2008 for 5979. [#1275](caller-by-type/plan.md)
 tested closed-gallery year transfer. Here cross all three update
 switches, including interactions. No new data, caller validation,
@@ -46,5 +46,5 @@ Inspect all four conditional changes per component. Call a component
 consistently helpful only with more hits and no additional named or
 pooled errors in every background and evaluation-year omission.
 Verify 000/111 against calfseason, including errors and coverage.
-Run ../inputs/env/bin/python -IB experiments/id_calfupdate.py ../inputs
-../research-id-calfseason/experiments/id-calfseason-dates.csv
+Run python3 -IB experiments/id_calfupdate.py ../inputs
+experiments/id-calfseason-dates.csv
