@@ -53663,7 +53663,7 @@ Expect `sperm near 19, chance 15.3, p 0.1780` and `VERDICT NO`. Fetching takes a
 
 ## T-2760 Dolphin masking
 
-[Result](../theories/current/dolphin-masking.md) · [plan](dolphin-masking/plan.md) · [program](dolphin-masking/masking.py), [counts](dolphin-masking/results/count.txt), [made-up visits](dolphin-masking/results/trials.txt), [score](dolphin-masking/results/score.txt) · [checks after the score](dolphin-masking/after.py), [output](dolphin-masking/results/after.txt) · reviewer's [count and attacks](dolphin-masking/check.py), [output](dolphin-masking/check.txt). Python with NumPy.
+[Result](../theories/current/dolphin-masking.md) · [plan](dolphin-masking/plan.md) · [program](dolphin-masking/masking.py), [counts](dolphin-masking/results/count.txt), [made-up visits](dolphin-masking/results/trials.txt), [score](dolphin-masking/results/score.txt) · [checks after the score](dolphin-masking/after.py), [output](dolphin-masking/results/after.txt) · reviewer's [count and attacks](dolphin-masking/check.py), [output](dolphin-masking/check.txt) · [whales named as dolphins](dolphin-masking/names.py), [output](dolphin-masking/results/names.txt). Python with NumPy.
 
 Put the five CSV files of [S2760C](../SOURCES.md#s2760c-toothed-whales-of-the-western-north-atlantic) into `$T`, outside the repository, and compare them with [inputs.sha256](dolphin-masking/inputs.sha256). No manual step.
 
@@ -53674,6 +53674,7 @@ python3 -I $E/masking.py "$T" count
 python3 -I $E/masking.py "$T" score
 python3 -I $E/after.py "$T"
 python3 -I $E/check.py "$T"
+python3 -I $E/names.py "$T"
 python3 -I $E/masking.py "$T" trials 200 7
 ```
 

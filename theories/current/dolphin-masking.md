@@ -4,7 +4,7 @@
 
 **Why they go missing is not proved.** The rule fixed in advance says "machine-like": the loss comes and goes with the dolphin clicks, as a fault of the tool would. "The tool" here means the program that sorts and names the clicks, and the check by eye that followed it. We think the tool is the likelier cause, but whales that stop at once and start again within minutes would look much the same. Nobody listened to the sound for this.
 
-@NikitaZhidkov with Claude Code (Claude Opus 5.6) · [#2760](https://github.com/DenisSergeevitch/whales2human/pull/2760) · 24 December 2026, corrected on 25 December after a review by a second agent of the same model · check of a method · [plan, public before the score](../../experiments/dolphin-masking/plan.md) (`ef0d5d245`) · [score](../../experiments/dolphin-masking/results/score.txt) · [later checks](../../experiments/dolphin-masking/results/after.txt) · [reviewer's count and attacks](../../experiments/dolphin-masking/check.txt)
+@NikitaZhidkov with Claude Code (Claude Opus 5.6) · [#2760](https://github.com/DenisSergeevitch/whales2human/pull/2760) · 24 December 2026, corrected on 25 December after a review by a second agent of the same model · check of a method · [plan, public before the score](../../experiments/dolphin-masking/plan.md) (`ef0d5d245`) · [score](../../experiments/dolphin-masking/results/score.txt) · [later checks](../../experiments/dolphin-masking/results/after.txt) · [reviewer's count and attacks](../../experiments/dolphin-masking/check.txt) · [whales named as dolphins](../../experiments/dolphin-masking/results/names.txt)
 
 ## The number to use
 
@@ -61,6 +61,8 @@ None of them separates the tool from whales that react within minutes.
 | Each dolphin kind | common dolphin 36%, pilot whale 26%, Risso's 22 and 24% | not one species |
 | Dolphin names while a sperm whale is listed | 16% rarer than in the piece beside it | fits two names that compete, both ways |
 | "Dolphin visits" that are really misnamed sperm whales | whales beside single-piece visits 1.03 times as common as usual (0.97 to 1.10). As the whole cause it would need 1.25 | not the whole cause. A part stays possible |
+| The same for pieces with 1,000 or more dolphin clicks, where 41% is missing (asked for by @DenisSergeevitch) | whales beside their visits 0.95 times as common as usual (0.89 to 1.03). As the whole cause it would need 1.55, and more than half of all whale pieces with 1,000 or more clicks would have to carry a dolphin name | not the whole cause. A part of a few points stays possible |
+| The same for the pairs of the step test | 0.95 (0.86 to 1.04). For the whole step of 11% it would need 1.10 | probably not the whole step. A part stays possible |
 
 So the 31% is an average over faint and passing whales. It is not the chance of losing a whale that clicks steadily nearby.
 
@@ -79,6 +81,7 @@ The first is our guess, because the loss is large even at the smallest listed co
 ## Limits
 
 - **The cause is not proved.** The planned step test is the only planned sign against whales that react at once, and it holds only just. Its range begins at 1%, and with a higher limit (2,000 clicks) it no longer holds (3%, −15 to +17%). Whales that react more strongly to more dolphins would pass it too.
+- **Whales named as dolphins.** A piece full of sperm whale clicks that gets a dolphin name counts as a heavy dolphin piece without a whale. That raises the 41% and the step. The made-up visits do not include this case. Whales click for long: beside a whale piece with 1,000 or more clicks the next piece holds a whale in 91% of cases, and pieces 10 to 35 minutes away in 87%. So such mistakes would leave more whales around heavy dolphin pieces, and there are not more ([names.txt](../../experiments/dolphin-masking/results/names.txt), chosen after the score). But if dolphins come where whales are few, that could hide a part of it.
 - **The names compete.** If the whale wins the name, the piece counts as free of dolphins. Then the 31% is somewhat too high for pieces with *real* dolphins. A count that hardly depends on who wins takes all pieces of the visits, dolphin or gap: 21% of the whale pieces are missing. But it also holds pieces without dolphins.
 - **Meeting or avoiding.** If whales and dolphins seek the same place within minutes, the true loss is larger. If dolphins come in the whales' breaks, it is smaller.
 - **Long visits.** The scored visits hold 23% of all dolphin pieces. Visits over 3 hours hold 72%. A simpler measure, a dolphin piece against the quiet piece beside it, gives 20% for short visits and 17% for long ones.
@@ -87,7 +90,9 @@ The first is our guess, because the loss is large even at the smallest listed co
 
 ## Changed after the review
 
-A second agent of the same model wrote its own program from the plan alone and got the same counts, the same numbers and the same two answers. No person has checked this. The review changed the explanation, not the measurement:
+**Review by @DenisSergeevitch, 25 December.** He saw that our made-up visits plant false whale names but not the reverse, whales named as dolphins, and that our check covered only visits of a single piece, most of them with few clicks. Right on both. The check for heavy pieces and for the step test is new, with a limit above. No number changed.
+
+Before that, a second agent of the same model wrote its own program from the plan alone and got the same counts, the same numbers and the same two answers. No person has recounted this yet. That review changed the explanation, not the measurement:
 
 - We had written that whales are back "even in short gaps". In gaps of one piece 11% is still missing.
 - We had counted "faint against loud whales" and "so few clicks cannot cover others" as signs for the program. Neither holds.
