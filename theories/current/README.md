@@ -21,6 +21,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-2772 · Whalers after talking to another ship](spoken-ships.md) | A test of our method on people, no whale result. Whales on 7% more days after a talk than before it (p .02), cause open: news, better waters, or ships that keep away from a crew at work. Bring logs of both ships at the same meeting, in number. |
 | [T-2717 · Optical-table movement coverage](mauritius-optical-coverage.md) | Independent recount confirms click-conditioned optical table; video review deferred pending permission. Obtain permitted fixed-time identified recipient tracks independent of clicks, calibrated arrival times and distinct encounters. |
 | [T-2618 · Which results take "whale number 2" for one whale?](number-two.md) | Of eleven results that follow a caller number through a whole file, nine keep their answer when it is read inside one conversation. The "no direction" of T-1852 and the "not a signature" of T-1388 cannot be told any more. The overlap ratio of T-129 falls from 1.77 to 1.34 if chance is taken there too. Bring direction or a second tag, to count how often a number is wrong inside a conversation. |
 | [T-1916 · A turn beyond the group course](turn-forecast.md) | Calibrated simultaneous tracks of at least three hunting whales. Check the LISTEN waveform metadata before interpreting the two array clocks. |
