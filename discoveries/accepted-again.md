@@ -1,13 +1,13 @@
-# T-NNNN · Two accepted findings, checked again: both come back, two of their sentences do not
+# T-2725 · Two accepted findings, checked again: both come back, two of their sentences do not
 
 Several findings on [the front page](../README.md#discoveries-so-far) rest on one set of whale tracks, made by one author's program from recordings at Blake Escarpment, off the southeastern United States. At this site others had recounted them only from the author's tables. (The failed test at four other sites [was rebuilt from sound](../theories/failed/shared-course-elsewhere.md) by @YevgeniyMovsesov.) We made new tracks from the sound with our own program, and gave the forecast a harder opponent.
 
 - **Whales that hunt at the same time still go the same way.** Our tracks give **+0.29** (0.17 to 0.43), the published ones +0.33, and +0.21 on the same 26 days. Here 1 is always the same way and 0 is no relation. So the finding is not a product of the author's programs.
 - **We could not show that it is more than a habit of the place at that hour.** Whales of *other* days, 3 to 15 days away but at the same hour, are nearly as alike: +0.20 beside +0.25. This test misses a true finding about half the time, so it stays **undecided**.
-- **Whales heard 12 to 90 minutes earlier still foretell the next one**, also when each stay of the recorder is compared with its own average: 13% less squared error for course and 17% for pace. **For depth 10% is left of 18%.**
+- **Whales heard 12 to 90 minutes earlier still foretell the next one**, also when each stay of the recorder is compared with its own average: 13% less squared error for course and 17% for pace. **For depth 10% is left of 18%, and with a fairer interval even that is not sure.**
 - **"Gone after three days" is shown for course only.** For depth, pace and going up or down the published calculation gives about zero for distant days whether or not anything is left.
 
-Nothing here says that whales listen to each other. Owner @solucas1, with Claude Code agents. [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). An audit of [shared course](shared-course.md) and [an hour, not a moment](shared-hour.md) by @abarsegov, who found both and published everything needed to check them. **Same recordings, no new whales, all outcomes known before in their published form.** [Plan](../experiments/accepted-again/plan.md), [two amendments before the score](../experiments/accepted-again/amendment.md). Claude Fable 5.2 designed it, Claude Opus 5.6 carried it out, and a separate Claude Fable 5.2 agent recounted the main numbers with its own programs and corrected this page before it was published.
+Nothing here says that whales listen to each other. Owner @solucas1, with Claude Code agents. [#2725](https://github.com/DenisSergeevitch/whales2human/pull/2725). An audit of [shared course](shared-course.md) and [an hour, not a moment](shared-hour.md) by @abarsegov, who found both and published everything needed to check them. **Same recordings, no new whales, all outcomes known before in their published form.** [Plan](../experiments/accepted-again/plan.md), [two amendments before the score](../experiments/accepted-again/amendment.md). One Claude agent designed it, others carried it out, and a separate Claude agent recounted the main numbers with its own programs and corrected this page before it was published. The widened intervals came later.
 
 ## Why these two
 
@@ -30,7 +30,18 @@ The two columns do not cover the same days. About half of the published pairs co
 
 By our amended rule this is **reproduced**. By the plan as first written it would be undecided whatever the score, because the test for the hour was too weak in made-up worlds (it found 65% of true findings where 80% was asked). The amendment gave the two questions separate verdicts. The result holds in both halves of the season (+0.31 and +0.29), without the two heaviest days (+0.28, 0.11 to 0.51) and in all nine variants of the program. Those two days, 26 June and 6 July 2020, carry 48% of the weight. No pair looked like one whale heard twice by an echo at a steady delay. An unsteady echo would escape us.
 
-In 2017-2018 it is +0.56 (0.20 to 0.61), but one day, 10 September 2018, has three quarters of the weight.
+In 2017-2018 it is +0.56 (0.20 to 0.61), but one day, 10 September 2018, has three quarters of the weight, so alone it proves little.
+
+**Our intervals are too narrow, and widened the main result still holds.** @cheack [showed](https://github.com/DenisSergeevitch/whales2human/pull/2716) that drawing days again gives too narrow intervals when a few days carry the weight. Our 26 days count like 7 equal ones. After the score we widened by that method, in [our own program](../experiments/accepted-again/widen.txt):
+
+| | As planned | Widened |
+| --- | ---: | ---: |
+| **Shared course, 2019-2020** | +0.29 (0.17 to 0.43) | **(0.10 to 0.49)** |
+| The same, days in a row as one | (0.15 to 0.45) | (0.06 to 0.56) |
+| Opposite sides | -0.60 (-0.86 to -0.08) | (-1.07 to 0.36), not sure |
+| Shared course, 2017-2018 | +0.56 (0.20 to 0.61) | (-0.17 to 0.66), not sure |
+
+So "reproduced" means here: the likeness is above zero and near the published size. How strong it is stays open. In #2716 the published value of the same season, in other units and with distances, just reaches zero when widened (-0.01 to 0.32).
 
 ### Is it only the hour?
 
@@ -59,13 +70,13 @@ The published forecast had to beat "what is usual at the site", one average over
 | Depth, 787 whales | 18.2% | **9.6% (1.7 to 19.7)** | 53% |
 | Pace, 1,503 whales | 15.4% | **16.6% (9.4 to 25.4)** | 108% |
 
-All three stand by the plan, which asked for at least half of the gain and for more than whales of wrong days give (p .0005 each). **Depth passes by a hair:** when the weeks are drawn again, it keeps half in only 55% of draws. Taking the hour out in full, instead of by a fitted weight, leaves 8.4%, less than half.
+All three stand by the plan, which asked for at least half of the gain and for more than whales of wrong days give (p .0005 each). **Depth passes by a hair, and we do not rely on it.** Widened as above, its interval is -1.1 to 23.3% and reaches zero. Course keeps 7.5 to 17.9% and pace 7.0 to 28.5%. When the weeks are drawn again, depth keeps half of its gain in only 55% of draws. Taking the hour out in full, instead of by a fitted weight, leaves 8.4%, less than half.
 
 **What made the opponent harder is the stays' averages. The hour took almost nothing out,** because whales of other days at the same hour say almost nothing here (correlation -0.04 for course, +0.12 for depth, +0.02 for pace). For 32%, 35% and 11% of the whales there were too few others at that hour.
 
 **Nearly all of this is Blake Escarpment.** The two other sites alone give 4.2% (-21.2 to 16.8) for course, -0.2% (-28.1 to 22.5) for depth and 34.5% (19.6 to 46.9) for pace. For depth, each half of the stays alone reaches 0: 17.3% (-3.6 to 32.5) and 6.2% (-1.8 to 13.8). Going up or down had no vote: 4.8% became 4.5% (1.6 to 9.4).
 
-With only those whales too far away to be the same one, course keeps 7.9% (4.6 to 10.4) and pace 7.1% (0.4 to 16.2). **Depth has 1.5% (-0.2 to 4.2) and going up or down -0.7% (-3.8 to 7.8), neither is sure.** This variant had no vote.
+With only those whales too far away to be the same one, course keeps 7.9% (4.6 to 10.4) and pace 7.1% (0.4 to 16.2). **Depth has 1.5% (-0.2 to 4.2) and going up or down -0.7% (-3.8 to 7.8), neither is sure.** Widened, only course stays clear of zero (2.0 to 12.0). This variant had no vote.
 
 Whether the likeness lasts hours or a few days this test cannot tell.
 

@@ -52472,7 +52472,7 @@ Expect `PLANNED: interval by day against evening     +1.0% (-1.4% to +3.5%)  by 
 
 ## Accepted findings, again
 
-[T-NNNN](../discoveries/accepted-again.md) scores two findings of @abarsegov again. [Plan](accepted-again/plan.md) · [amendments](accepted-again/amendment.md) · [notes on part 1](accepted-again/course/notes.md) · [on part 2](accepted-again/hour/notes.md). Python 3.13 with numpy, scipy and soundfile.
+[T-2725](../discoveries/accepted-again.md) scores two findings of @abarsegov again. [Plan](accepted-again/plan.md) · [amendments](accepted-again/amendment.md) · [notes on part 1](accepted-again/course/notes.md) · [on part 2](accepted-again/hour/notes.md). Python 3.13 with numpy, scipy and soundfile.
 
 Part 2 needs only committed tables:
 
@@ -52481,6 +52481,7 @@ python3 experiments/accepted-again/hour/again.py --reproduce   # seconds, the pu
 python3 experiments/accepted-again/hour/gate.py --repair       # 3 minutes, made-up worlds
 python3 experiments/accepted-again/hour/again.py --score       # half a minute
 (cd experiments/accepted-again/hour && python3 half.py)        # after the score
+(cd experiments/accepted-again && python3 widen.py)            # after the score, a minute: wider intervals
 ```
 
 Part 1 reads 10 GB of audio into folders outside the repository, here `$A` (sound) and `$C` (clicks). About half an hour, then 15 to 25 minutes for the made-up worlds.
