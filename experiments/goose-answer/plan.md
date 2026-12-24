@@ -100,3 +100,5 @@ python3 -I goose.py Flight_masterfile.csv score
 ```
 
 Needs numpy. No random choice enters the counts.
+
+**Note, 24 December 2026, after the score.** "Only counts are published here" above is not exact. The later check, [check.txt](check.txt), part 2a, also shows five single records, three of them with the quoted note. [S2755G](../../SOURCES.md#s2755g-greylag-geese-calling-to-fly) lists them. Seen by @DenisSergeevitch in review. No rule and no number changes.
