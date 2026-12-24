@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-2759 · A male's slow click says that he has stopped hunting, more than his silence does](slow-or-silent.md) | After 27 of 51 rows of slow clicks he hunted again within two minutes, 31.5 expected from whales silent for as long, 0.86 times (0.67 to 1.04). Planned no, undecided once the returns are checked. | A drop to 0.62 or a weaker one stays open. Compare at equal silence, look at what a "return" consists of, and take slow clicks out before counting hunting clicks. |
 | [T-2665 · Repeated gap position predicts delayed following](paired-delay.md) | Always delaying and B alone scored better. | Compare where the two histories disagree. |
 | [T-2667 · Rhythm warns of larger changes in vertical pace](paired-surprise.md) | A single annotation difference reversed a near tie. | Match prior stability and forecast horizons. |
 | [T-2668 · Rhythm predicts a later departure from pace](paired-horizon.md) | Error rose on every date. | Count intervening calls and compare with equal departures. |
