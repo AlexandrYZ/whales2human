@@ -59,7 +59,7 @@ The first two are chance pairs. With one of them taken out the program still say
 | 4 clicks in a row | 21 | 26.0 | 0.81 (0.56 to 1.06) | undecided |
 | 2 hunting clicks, low clicks taken out first | 20 | 23.0 | 0.87 (0.58 to 1.16) | undecided |
 
-None gives a yes. All lie below 1, as the planned count does. We did not simulate how often these stricter rules find a real drop.
+The output has three more, with 5, 6 and 9 clicks in a row, all undecided. None of the twelve stricter rules gives a yes. All lie below 1, as the planned count does. We did not simulate how often these stricter rules find a real drop.
 
 **So how often do they hunt again?** After 31 to 53% of these rows, depending on whether ten clicks or two make a hunt. This holds only for callers that had clearly hunted in the minutes before.
 
