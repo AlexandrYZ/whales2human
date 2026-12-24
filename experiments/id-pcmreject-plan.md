@@ -1,6 +1,6 @@
 # Can an intervening record screen anonymous false links?
 
-Exploratory @alitsvin / Codex after pcmpast 6831f151e (#2503).
+Exploratory @alitsvin / Codex after pcmpast 126905051 (#2503).
 #2198 tuned pseudo-absence thresholds on changing galleries.
 Tailgate compared known nonmembers on the enrollment date, and
 #2128 and #2130 removed references. Here require an all-time high
@@ -8,7 +8,7 @@ against the **same frozen gallery** without selecting nonmembers.
 No source, listener or behavioral inference.
 
 Use [pcmpast's full-history verifier, dates, natural A<B folds,
-features and offsets](../../research-id-pcmpast/experiments/id-pcmpast-plan.md).
+features and offsets](id-pcmpast-plan.md).
 Require training strictly before A with both cross-day classes,
 reference clips on A, queries on B and at least one intervening
 date. Keep #2141 components together and verify disjointness.

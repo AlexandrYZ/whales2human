@@ -1,6 +1,6 @@
 # The intervening record rejects all 85 original answers
 
-[Plan e44673afd](id-pcmreject-plan.md) · [Coverage](id-pcmreject-support.csv) · [Calibration](id-pcmreject-calibration.csv) · [Decisions](id-pcmreject-decisions.csv) · [Results and omissions](id-pcmreject-summary.csv) · [Rank check](id-pcmreject-check.txt)
+[Plan aa84bfbd6](id-pcmreject-plan.md) · [Coverage](id-pcmreject-support.csv) · [Calibration](id-pcmreject-calibration.csv) · [Decisions](id-pcmreject-decisions.csv) · [Results and omissions](id-pcmreject-summary.csv) · [Rank check](id-pcmreject-check.txt)
 
 **Retire this veto.** It removes all 42 absent-name issues by
 withdrawing all 85 original .80 answers, including 31 correct
@@ -61,14 +61,14 @@ verified emitters would be needed to estimate rejection performance.
 
 S07 boat recordings joined to S01 catalogue labels, credit Paradise
 et al., DSWP and Sharma et al. [Sources](../SOURCES.md). Python 3.11.6,
-NumPy 2.4.6 and scikit-learn 1.7.2. Use #2221 0e77beb33 and pcmpast
-6831f151e with #2141 edges, #2215 witnesses and #2218 shortlists
+NumPy 2.4.6 and scikit-learn 1.7.2. Use #2221 [inputs at 72e6cb5dc](https://github.com/alitsvin/whales2human/blob/72e6cb5dc720b636fbfd242a615eecc3fb029f7b/experiments/id-runoffmask.md) and pcmpast
+126905051 with #2141 edges, #2215 witnesses and #2218 shortlists
 in inputs. Original adjusted scores reproduce to 1e-12. The second
 script recomputes all ranks from exported calibration maxima.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
-../inputs/adapt-env/bin/python -IB experiments/id_pcmreject.py ../inputs ../research-id-runoff/experiments ../research-id-pcmpast/experiments/id-pcmpast-decisions.csv
-../inputs/adapt-env/bin/python -IB experiments/id_pcmreject_check.py | cmp - experiments/id-pcmreject-check.txt
+python3 -IB experiments/id_pcmreject.py ../inputs ../research-id-runoff/experiments experiments/id-pcmpast-decisions.csv
+python3 -IB experiments/id_pcmreject_check.py | cmp - experiments/id-pcmreject-check.txt
 git diff --exit-code -- 'experiments/id-pcmreject-*.csv'
 ```

@@ -60,6 +60,8 @@ result is especially sensitive to pool composition. A new reference
 day with a separate calibration day and confirmed sources would be
 needed to test transfer.
 
+[Requiring a new maximum](id-pcmreject.md) against the frozen gallery withdrew all 85 answers, including the 31 correct links.
+
 ## Replay
 
 S07 boat clips joined to S01 catalogue labels, credit Paradise et al.,
