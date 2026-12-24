@@ -20,7 +20,7 @@ There are 998 clean lines on 176 days, with 158,045 clicks. On these lines 45% o
 
 ## What this does not show
 
-- **That a line is one whale.** Four-hydrophone recorders could tell. In our trial 88% of the clicks on a line shared its direction, against 75% of other clicks from the same seconds. The mark was 90%, and nearly all of it was one recording. Two sets of fresh files held too few clicks, so this is **not tested**.
+- **That a line is one whale.** Not shown, so lines are not a whale count. We ran the same rule on hydrophone 1 of nine ADEON recordings on nine days, taken from the 26 of [#1060](https://github.com/DenisSergeevitch/whales2human/pull/1060). We left out dates not on the [cleared list](../../experiments/adeon-run-types/files.txt) and dates reserved or already used in our own project. Lines appeared in 92 windows, none after shaking. But only seven clean lines on four days were left, and we had asked for ten on five, so it is **not tested**. 86.5% of their clicks shared the line's direction (mark 90%), against 68.5% of other clicks. An earlier trial gave 88% against 75%. In all 22 pairs of lines at the same time, 19 of them from one recording, both came from about the same direction: one whale by two routes, or whales close together.
 - **That these are sperm whales.** Nobody marked them. Other clicking animals make echoes too.
 - **Which echo it is.** We call it the surface echo, but sound that goes by the seabed and then the surface makes the same kind of line. For a whale near the surface the first surface echo comes within a few milliseconds and we would not see it. So a long delay does not prove a deep whale. It is an echo either way.
 - **The full share of echoes.** Only echoes on a clean line are counted. In quieter stretches we did not search.
@@ -32,4 +32,4 @@ The idea is not ours. [Ogasawara (2004)](https://doi.org/10.1109/OCEANS.2004.140
 
 ## What would settle it
 
-Run the same rule on hydrophone 1 of the ADEON recordings of [#1060](https://github.com/DenisSergeevitch/whales2human/pull/1060), and compare each line with the directions from all four. It fails if under 90% of a line's clicks share its direction.
+Recordings where the number of whales is known, from tags or photos. The rule fails if lines at the same time outnumber the whales there, or if under 90% of a line's clicks belong to one whale.
