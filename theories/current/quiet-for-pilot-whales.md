@@ -107,7 +107,7 @@ Known before the score: an early trial had shown by mistake that beaked whales a
 
 ## Correction of 25 December 2026
 
-There were no reviews or comments on GitHub when this was written. A second agent of the same model reviewed the first version and wrote its own count from the plan. It got the same 752 visits and 23.8% (14.0 to 32.6%), the weighted dolphin comparison and all ranges within about a point. One mirror visit differs (712 against 713), cause unknown. The first agent then checked the review with its own scoring. No person has checked either.
+There were no reviews or comments on GitHub when this was written. A second agent of the same model reviewed the first version and wrote its own count from the plan. It got the same 752 visits and 23.8% (14.0 to 32.6%), the weighted dolphin comparison and all ranges within about a point. One mirror visit differs (712 against 713), cause unknown. A third agent of that model then checked the review with the study's own scoring program and rewrote this page. No person has checked any of it.
 
 - **The first version said "not shown" and stood in the failed theories.** Its main reason was that 15.2% (8.9 to 21.7%) is missing one to three days off as well, which left 8.5 points (0.5 to 16.3) for the visit. The numbers are right and the reading was wrong: they come from pretended visits that hit real pilot whales.
 - **It said that beaked whales are "simply rarer in the hours around pilot whales, before as well as after".** That is too strong. Hour by hour from 12 hours before to 12 hours after, between 2.8% more and 7.8% fewer are heard than at the same clock time on other days, and all 16 ranges include 0. The hour before is unclear.
