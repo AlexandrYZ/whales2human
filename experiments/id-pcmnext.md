@@ -48,6 +48,8 @@ partly acoustic matching prevent biological interpretation.
 
 [Two-by-two matching](id-pcmswap.md) removes additive preferences for individual clips. Both chronological comparisons require February 3. Excluding mixed components leaves only one, at 50.43% versus 55.27% for duration.
 
+[Matching all four coda types](id-pcmswaptype.md) leaves only 1+1+3. After mixed-component removal the verifier scores 43% versus 50% for duration. All 100 surviving draws reuse one 5561 clip.
+
 ## Replay
 
 S07 boat recordings joined to S01 catalogue labels, credit Paradise

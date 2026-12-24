@@ -1,6 +1,6 @@
 # Matching all four coda types removes the chronological advantage
 
-[Plan 8daa09bbd](id-pcmswaptype-plan.md) · [Support, scores and ties](id-pcmswaptype-cells.csv) · [Macro averages and omissions](id-pcmswaptype-summary.csv)
+[Plan e9b5a6cb5](id-pcmswaptype-plan.md) · [Support, scores and ties](id-pcmswaptype-cells.csv) · [Macro averages and omissions](id-pcmswaptype-summary.csv)
 
 **Only 1+1+3 supports a common valid type across both names and
 both dates.** In chronological tests on this type the verifier
@@ -44,7 +44,7 @@ same-type examples of both labels on separate recording days.
 S07 boat recordings joined to S01 catalogue labels, credit Paradise
 et al., DSWP and Sharma et al. [Sources](../SOURCES.md). The labels
 supply the two-by-two challenge. They cannot verify emitters. Use
-pcmswap ddbf3407a, #2221 0e77beb33 and #2141 edges, #2144 anchors,
+pcmswap 20561ef46, #2221 [inputs at 72e6cb5dc](https://github.com/alitsvin/whales2human/blob/72e6cb5dc720b636fbfd242a615eecc3fb029f7b/experiments/id-runoffmask.md) and #2141 edges, #2144 anchors,
 #2215 witnesses and #2218 shortlists under inputs. Python 3.11.6,
 NumPy 2.4.6 and scikit-learn 1.7.2. The script rechecks every
 unrestricted logit and duration credit against pcmswap. An independent
@@ -52,6 +52,6 @@ nested enumeration verifies strict chronological counts and wins.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
-../inputs/adapt-env/bin/python -IB experiments/id_pcmswaptype.py ../inputs ../research-id-runoff/experiments ../research-id-pcmswap/experiments/id-pcmswap-cells.csv
+python3 -IB experiments/id_pcmswaptype.py ../inputs ../research-id-runoff/experiments experiments/id-pcmswap-cells.csv
 git diff --exit-code -- 'experiments/id-pcmswaptype-*.csv'
 ```

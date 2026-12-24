@@ -1,13 +1,13 @@
 # Does a two-date assignment survive matching all four coda types?
 
-Exploratory @alitsvin / Codex after pcmswap ddbf3407a. Marktypes
+Exploratory @alitsvin / Codex after pcmswap 20561ef46. Marktypes
 audited cross-type support, blindduration matched two same-day clips.
 Here condition both dates and both names on common type or count.
 The chronological gain before matching depended on 5560/5727 and
 vanished with mixed component exclusions. No independent caller
 or behavioral claim.
 
-Freeze exactly [pcmswap's design](../../research-id-pcmswap/experiments/id-pcmswap-plan.md),
+Freeze exactly [pcmswap's design](id-pcmswap-plan.md),
 including earlier-only and separately all-other-date #2221 fits,
 #2141 component pairing, mixed test exclusions, logits, absolute
 duration and half credit for contrasts within 1e-10 of zero.
