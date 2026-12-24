@@ -36,7 +36,7 @@ def make(folder, out, dates):
             f.write(f"{d},ends," + " ".join(f"{q:.6f}" for q in bad[d + "e"]) + "\n")
             t, v = bad[d + "t"], bad[d + "v"]
             for k in np.split(np.arange(len(t)), np.flatnonzero(abs(np.diff(t) - 10) > 1e-3) + 1):
-                f.write(f"{d},{t[k[0]]:.6f}," + " ".join(f"{q:.9g}" for q in v[k]) + "\n")
+                f.write(f"{d},{t[k[0]]:.6f}," + " ".join(str(q) for q in v[k].astype("f4")) + "\n")
 
 
 def moments(out):
