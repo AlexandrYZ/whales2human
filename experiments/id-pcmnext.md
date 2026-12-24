@@ -52,6 +52,15 @@ partly acoustic matching prevent biological interpretation.
 
 ## Replay
 
+For all #2503 replays, place these four pinned files directly in `../inputs/` under their original filenames. Their bytes were checked against the inputs used here.
+
+- [id-pcmfolds-edges.csv](https://github.com/alitsvin/whales2human/blob/cfe16459a3ecb736d6f6f8a968b207cd2ed27646/experiments/id-pcmfolds-edges.csv) from #2141
+- [id-sharedmarks-anchors.csv](https://github.com/alitsvin/whales2human/blob/5147a3601437b1c708afe6a9a44d919919b4a486/experiments/id-sharedmarks-anchors.csv) from #2144
+- [id-frontier-witnesses.csv](https://github.com/alitsvin/whales2human/blob/a3c25f5d521f5e34dd14b06fddde851e611c240d/experiments/id-frontier-witnesses.csv) from #2215
+- [id-shortlist-decisions.csv](https://github.com/alitsvin/whales2human/blob/e41d4ef3b6be9907feedd8596a596f01308e4bcc/experiments/id-shortlist-decisions.csv) from #2218
+
+Use the [#2221 experiments directory](https://github.com/alitsvin/whales2human/tree/72e6cb5dc720b636fbfd242a615eecc3fb029f7b/experiments) as `../research-id-runoff/experiments` in the commands below. The path can be replaced with a checkout at this commit.
+
 S07 boat recordings joined to S01 catalogue labels, credit Paradise
 et al., DSWP and Sharma et al. [Sources](../SOURCES.md). Python 3.11.6,
 NumPy 2.4.6 and scikit-learn 1.7.2. Use #2221 [inputs at 72e6cb5dc](https://github.com/alitsvin/whales2human/blob/72e6cb5dc720b636fbfd242a615eecc3fb029f7b/experiments/id-runoffmask.md) and input
