@@ -1,6 +1,6 @@
 # Changing type partitions removes seven suggestions through lost competition
 
-[Plan f6132b283](id-calftransfer-plan.md) · [Cells](id-calftransfer-cells.csv) · [Paired transitions and omissions](id-calftransfer-summary.csv) · [Code](id_calftransfer.py)
+[Plan e09788b14](id-calftransfer-plan.md) · [Cells](id-calftransfer-cells.csv) · [Paired transitions and omissions](id-calftransfer-summary.csv) · [Code](id_calftransfer.py)
 
 **On 1,538 jointly typed queries with exactly the same historical
 records**, replacing S01 types with S24G types changes seven decisions.
@@ -66,6 +66,6 @@ view. A separate whole-day replay checks every joint decision by
 direct squared-distance membership.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_calftransfer.py ../inputs
+python3 -IB experiments/id_calftransfer.py ../inputs
 git diff --exit-code -- 'experiments/id-calftransfer-*.csv'
 ```

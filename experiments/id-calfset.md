@@ -33,6 +33,8 @@ Both [#1275](caller-by-type/plan.md) rules therefore abstain on all
 
 [Native workbook labels](id-calfarrival.md) give 11 false suggestions on 35 supported first-day calls from four single IDs. The 6I cell has only one named candidate in the workbook. The contrast with S01 involves overlapping recordings.
 
+[Holding recording histories fixed](id-calftransfer.md) isolates seven withdrawals when changing the type partition. All seven lose the second candidate, including three correct offers. On 1,017 queries supported by both partitions, every decision agrees.
+
 ## Initial bounds before the verified replay
 
 The first local copies contained download errors. [#1950](caller-truth-screen.md) reported 146 additional pooled links among zero-ID rows without publishing their row keys. The first pass therefore treated their dates and matched controls as unknown.

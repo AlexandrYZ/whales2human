@@ -2,7 +2,7 @@
 
 Local exploratory sensitivity by Codex for @alitsvin. [#1950](caller-truth-screen.md)
 matched recordings, [#2333](https://github.com/DenisSergeevitch/whales2human/pull/2333)
-tested S01 names and local calfarrival (bc718e44c) used native S24G.
+tested S01 names and local calfarrival (2ecb2b221) used native S24G.
 Those results are known. They also changed the history and labels.
 Hold those fixed to isolate the annotation dependence of the shape
 rule. No new recordings, caller verification, listener, action or age
@@ -44,4 +44,4 @@ distance strictly below half that template's nearest-rival distance.
   difference in issued name including abstention. If there are no
   changed partitions, report that constraint. No threshold selection.
 
-Run ../inputs/env/bin/python -IB experiments/id_calftransfer.py ../inputs
+Run python3 -IB experiments/id_calftransfer.py ../inputs
