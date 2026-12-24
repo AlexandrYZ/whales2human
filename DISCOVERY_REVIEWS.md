@@ -2234,6 +2234,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-24 on [#2666](https://github.com/DenisSergeevitch/whales2human/pull/2666). **One finding added:** [whales heard hours apart at one place](discoveries/pace-hours-apart.md) of the Gulf of Mexico click at a similar pace, +0.15 (0.08 to 0.21), in a planned test on recordings not used before, at four stations. About half of it is the size of the whales, and from November 2019 on it is not seen, +0.01 (-0.08 to 0.12). After the review by @siriusfreak the title no longer says "different whales": size is read with errors, and some pairs may be one whale heard again. It gives [the pace of the hour](discoveries/pace-of-the-hour.md) its first support from independent encounters. No whale is shown to listen, so the progress bar is unchanged.*
 
+*Reviewed 2026-12-24 on [NEW, @abarsegov](https://github.com/abarsegov/whales2human/tree/claude/who-comes-first). No discovery changed. A planned test in the Gulf of Mexico finds [no order between small and large whales](theories/failed/large-after-small.md), +0.04 (-0.06 to 0.13). One large whale in five that comes after a small one is excluded, one in ten is not. The progress bar is unchanged.*
+
 *Reviewed 2026-12-21 in [#350](https://github.com/DenisSergeevitch/whales2human/pull/350). No discovery changed. [T-350](theories/current/search-stop.md) cannot separate new sounds from prior activity on the other tag.*
 
 *Reviewed 2026-12-20 in [PR #351](https://github.com/DenisSergeevitch/whales2human/pull/351). No discovery changed. [Horizontal closing](theories/failed/closing-range.md) raised depth forecast error in both parts of one trio recording.*
