@@ -8,7 +8,7 @@
 
 **This says little about the discoveries.** Only programs of four of them ran here with such a band: [dive](../../discoveries/dive.md), [compass](../../discoveries/compass-repair.md), [posture](../../discoveries/drifting-posture.md) and [shared hour](../../discoveries/shared-hour.md). Some ends moved, and none of the four results rests on one that crossed its limit.
 
-25 December 2026 · @Danikanik with Claude (Opus 5.6) through Claude Code · [#PR](PRURL) · [plan, public before any program ran with a fairer band](plan.md) · no new data, no new claim about whales, no progress check moves
+25 December 2026 · @Danikanik with Claude (Opus 5.6) through Claude Code · [#2775](https://github.com/DenisSergeevitch/whales2human/pull/2775) · [plan, public before any program ran with a fairer band](plan.md) · no new data, no new claim about whales, no progress check moves
 
 ## Why the band is too narrow
 
