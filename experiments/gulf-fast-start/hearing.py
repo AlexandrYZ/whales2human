@@ -21,15 +21,15 @@ def hunting(a):
     for i in range(len(t)):
         if prv[i] >= 0 or nxt[i] < 0: continue
         c, d = [i], [0]
-        while nxt[c[-1]] >= 0 and prv[nxt[c[-1]]] == c[-1] and len(c) < 8: d.append(d[-1] + dn[c[-1]]); c.append(nxt[c[-1]])
+        while nxt[c[-1]] >= 0 and prv[nxt[c[-1]]] == c[-1] and len(c) < 14: d.append(d[-1] + dn[c[-1]]); c.append(nxt[c[-1]])
         if len(c) < 8: continue
-        c = np.array(c); T = t[c] + np.array(d) / w.F4; g = np.diff(T); m = np.median(g); k = z["k"][c]
+        own = c; c = np.array(c[:8]); T = t[c] + np.array(d[:8]) / w.F4; g = np.diff(T); m = np.median(g); k = z["k"][c]
         if not .35 <= m <= 1. or np.abs(np.log(g / m)).max() > .2 or g.std() < .002 or np.median(np.maximum(k[:, 4], k[:, 5]) - np.maximum(k[:, 1], k[:, 2])) > w.COLOUR: continue
-        o.append((c[2:7], T[2:7]))
+        o.append((c[2:7], T[2:7], own))
     r = []
     for q in rng.permutation(len(o))[:6]:
-        c, T = o[q]; v = float(np.median(s[c]))
-        if v >= 24: r.append((v, w.echo(z, T, v, last), w.echo(z, T, v, 900.)))
+        c, T, own = o[q]; v = float(np.median(s[c]))
+        if v >= 24: r.append([dict(w.echo(z, T, v, end), clicks=5, **w.loud(z, T, v, end, own)) for end in (last, 900.)])
     return r
 
 
@@ -59,7 +59,7 @@ def planted(a):
         for db in (-14, -17, -20, -23):
             lag = rng.uniform(25, last - 5); L = 10 ** (z["L"].astype("f8") / 40); n = int(.012 * w.FB)
             for u in T: j = int((u + lag / 1e3 + rng.normal(0, .0004)) * w.FB); L[j:j + n] += 10 ** ((r["level"] + db + rng.normal(0, 3)) / 10) * np.exp(-np.arange(n) / (.003 * w.FB)) * rng.exponential(1, n)
-            y = dict(z, L=np.clip(np.round(40 * np.log10(np.maximum(L, 1))), 0, 255).astype("u1")); e = w.echo(y, T, r["level"], last); o.append((db, heard(e) and abs(e["ms"] - lag) < 5))
+            y = dict(z, L=np.clip(np.round(40 * np.log10(np.maximum(L, 1))), 0, 255).astype("u1")); e = dict(w.echo(y, T, r["level"], last), clicks=len(T), loud=0); o.append((db, heard(e) and abs(e["ms"] - lag) < 5))
     return o
 
 
@@ -68,7 +68,7 @@ def main(keep, table, out):
     places = {r["deployment"]: r["place"] for r in csv.DictReader(open(pathlib.Path(__file__).with_name("deployments.csv")))} | {"dep01_s6": "S6"}; rows = []
     with Pool(4) as p:
         for d in sorted(x for x in pathlib.Path(keep).iterdir() if x.is_dir()):
-            F = sorted(d.glob("*.npz")); U = [e for o in p.imap_unordered(hunting, [(f, DEPTH[d.name]) for f in F], chunksize=4) for e in o]; a = [x for v, x, l in U if readable(x)]; b = [l for v, x, l in U if readable(l)]
+            F = sorted(d.glob("*.npz")); U = [e for o in p.imap_unordered(hunting, [(f, DEPTH[d.name]) for f in F], chunksize=4) for e in o]; a = [x for x, l in U if readable(x)]; b = [l for x, l in U if readable(l)]
             rows.append(dict(place=places[d.name], deployment=d.name, stretches=len(F), trains=len(U), window_readable=len(a), window_heard=sum(map(heard, a)), window_fooled=sum(map(fooled, a)), readable=len(b), heard=sum(map(heard, b)), fooled=sum(map(fooled, b)))); print(rows[-1], flush=True)
         if table != "-":
             by = {}

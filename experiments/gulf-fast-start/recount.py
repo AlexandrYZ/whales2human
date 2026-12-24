@@ -85,17 +85,27 @@ def after(level, t, s, T, m, sign, reach=.95):
     N = np.isfinite(R).sum(0); S = np.sort(R, 0); v = S[np.maximum(np.ceil(.3 * N - 1e-9).astype(int), 1) - 1, np.arange(n)]; return np.where(N >= max(3, np.ceil(.6 * len(c))), v, np.nan)
 
 
-def echo(level, t, s, T, m, H):
+def copies(t, s, T, m, own, end):
+    """Rule 5, loud echoes: the largest number of clicks of the call that are followed by some other click at one delay (1.5 ms wide), and that delay."""
+    free = [u for j, (u, l) in enumerate(zip(t, s)) if j not in own and l >= m - 9]; best = (0, None)
+    D = [np.array([1e3 * (u - c) for u in free if 21 <= 1e3 * (u - c) <= end]) for c in T]
+    for d in np.concatenate(D) if D else []:
+        k = sum(bool(((x >= d) & (x <= d + 1.5)).any()) for x in D)
+        if k > best[0] or (k == best[0] and k and d + .75 < best[1]): best = (k, d + .75)
+    return best
+
+
+def echo(level, t, s, T, m, H, own):
     f, b = after(level, t, s, T, m, 1), after(level, t, s, T, m, -1); x2 = 34000 * H; end = min(400, (np.sqrt(x2 + 9 * H * H) - np.sqrt(x2 + H * H)) / 1.5); i0, i1 = int(21 / MS), int(end / MS); best = (-9, None)
     for i in range(i0, i1):
         if not np.isfinite(f[i]) or f[i] < np.nanmax(f[max(57, i - 16):i + 17]): continue
         r = np.r_[f[max(57, i - 164):max(57, i - 20)], f[i + 20:i + 164]]; r = r[np.isfinite(r)]
         if len(r) >= 60 and f[i] - np.median(r) > best[0]: best = (f[i] - np.median(r), i)
-    win = b[i0:i1]; clutter = np.nanmax(win) if np.isfinite(win).any() else None; part = np.isfinite(f[i0:i1]).mean(); good = clutter is not None and round(clutter, 2) <= -24 and round(part, 2) >= .5
-    return clutter, part, good, (best[1] + 4) * MS if best[1] is not None and best[0] >= 5 and f[best[1]] >= clutter + 4 else None
+    k, at = copies(t, s, T, m, own, end); strong = k >= max(4, .8 * len(T) - 1e-9); win = b[i0:i1]; clutter = np.nanmax(win) if np.isfinite(win).any() else None; part = np.isfinite(f[i0:i1]).mean(); good = clutter is not None and round(clutter, 2) <= -24 and (strong or round(part, 2) >= .5)
+    return clutter, part, good, at if strong else (best[1] + 4) * MS if best[1] is not None and clutter is not None and best[0] >= 5 and f[best[1]] >= clutter + 4 else None, strong
 
 
-def way(level, t, s, mid, m, ms, H):
+def way(level, t, s, mid, m, ms, H, strong):
     """Rule 6."""
     q = np.flatnonzero((np.abs(t - mid) <= 45) & (s >= m - 8))
     if len(q) < 15: return "cannot tell"
@@ -105,7 +115,7 @@ def way(level, t, s, mid, m, ms, H):
         A = np.full((len(q), n + 30), np.nan)
         for k, i in enumerate(q):
             a = np.round(t[i] * 1e3 / MS + sign * 4 * np.arange(n + 30) - 2).astype(int); ok = (a >= 0) & (a + 4 <= len(L)); A[k, ok] = L[a[ok][:, None] + np.arange(4)].mean(1)
-            for j in np.flatnonzero((np.abs(t - t[i]) >= .0035) & (np.abs(t - t[i]) <= (n + 40) * w / 1e3) & (s >= s[i] - 8)):
+            for j in [] if strong else np.flatnonzero((np.abs(t - t[i]) >= .0035) & (np.abs(t - t[i]) <= (n + 40) * w / 1e3) & (s >= s[i] - 8)):
                 x = int(round(sign * (t[j] - t[i]) * 1e3 / w)); A[k, max(0, x + (-2 if sign > 0 else -8)):max(0, x + (8 if sign > 0 else 2))] = np.nan
         V = np.full((len(q), n), np.nan)
         for j in range(2, n):
@@ -129,11 +139,11 @@ def one(r):
     if not len(t) or np.abs(t + a - t0).min() > .002: return dict(o, kind="not found")
     c, T, m, alone = row(y, t, s, int(np.abs(t + a - t0).argmin())); k = kind(T, m) if alone else "none"
     if k == "none": return dict(o, kind="none", clicks=len(T), alone=alone, m=round(m, 1), first4=round(1e3 * (T[min(4, len(T) - 1)] - T[0]), 1))
-    clutter, part, good, ms = echo(level, t, s, T, m, H); return dict(o, kind=k, clicks=len(T), m=round(m, 1), first4=round(1e3 * (T[4] - T[0]), 1), clutter=None if clutter is None else round(clutter, 2), open=round(part, 2), readable=good, ms=None if ms is None else round(ms, 1), mid=T.mean() + a)
+    clutter, part, good, ms, strong = echo(level, t, s, T, m, H, set(c)); return dict(o, kind=k, clicks=len(T), m=round(m, 1), first4=round(1e3 * (T[4] - T[0]), 1), clutter=None if clutter is None else round(clutter, 2), open=round(part, 2), readable=good, ms=None if ms is None else round(ms, 1), mid=T.mean() + a, strong=strong)
 
 
 def follow(r):
-    name, size = FILES[r["deployment"], r["call"].split("@")[0]]; x, a = whale.sound(name, size, max(0, r["mid"] - 46), min(whale.length(name), r["mid"] + 46.5)); level, t, s, _ = ear(x); return way(level, t, s, r["mid"] - a, r["m"], r["ms"], r["H"])
+    name, size = FILES[r["deployment"], r["call"].split("@")[0]]; x, a = whale.sound(name, size, max(0, r["mid"] - 46), min(whale.length(name), r["mid"] + 46.5)); level, t, s, _ = ear(x); return way(level, t, s, r["mid"] - a, r["m"], r["ms"], r["H"], r["strong"])
 
 
 def fisher(a, n, b, m): return hypergeom.sf(a - 1, n + m, a + b, n) if n and m else 1.
@@ -154,12 +164,12 @@ def main(calls, looks, hearing, out):
                 if eye.get(r["call"]) == "call": V.append(r); break
         for r, w in zip([r for r in V if r["ms"] is not None], p.map(follow, [r for r in V if r["ms"] is not None], chunksize=1)): r["way"] = w
     for r in V: r["vote"] = r.get("way", "no echo")
-    with open(out, "w", newline="") as f: w = csv.DictWriter(f, "call deployment encounter first_program kind clicks first4 m clutter open readable ms vote".split(), extrasaction="ignore", lineterminator="\n"); w.writeheader(); w.writerows(A)
+    with open(out, "w", newline="") as f: w = csv.DictWriter(f, "call deployment encounter first_program kind clicks first4 m clutter open readable strong ms vote".split(), extrasaction="ignore", lineterminator="\n"); w.writeheader(); w.writerows(A)
     same = sum(r["kind"] == r["first_program"] for r in A); print(f"{len(A)} calls in the list, {same} of the same kind here, {sum(r['kind'] in ('fast', 'slower') for r in A) - same} of the other kind, {sum(r['kind'] == 'none' for r in A)} not a call here, {sum(r['kind'] == 'not found' for r in A)} without a click at that time")
     F, S = [[r["vote"] for r in V if r["kind"] == k] for k in ("fast", "slower")]; n, m = len(F), len(S)
     for k, X in (("fast", F), ("slower", S)): print(k, len(X), "votes:", {w: X.count(w) for w in ("down", "level", "up", "cannot tell", "no echo")})
     ears = defaultdict(lambda: [0, 0])
-    for r in csv.DictReader(open(hearing)): ears[r["place"]][0] += int(r["heard"]); ears[r["place"]][1] += int(r["readable"])
+    for r in csv.DictReader(open(hearing)): ears[r["place"]][0] += int(r["heard"]) - int(r["fooled"]); ears[r["place"]][1] += int(r["readable"])
     every = sum(v[0] for v in ears.values()) / sum(v[1] for v in ears.values()); sense = np.mean([(ears[P[r["deployment"]]["place"]][0] / ears[P[r["deployment"]]["place"]][1] if ears[P[r["deployment"]]["place"]][1] >= 50 else every) * float(P[r["deployment"]]["dives_seen"]) for r in V if r["kind"] == "fast"])
     k = F.count("down") + F.count("cannot tell"); most = beta.ppf(.975, k + 1, n - k) / sense; told = n - F.count("cannot tell") - F.count("no echo"); p = fisher(F.count("down"), n, S.count("down"), m)
     print(f"p = {p:.3g}; S = {sense:.2f}; at most {most:.0%} of fast callers go down"); print("VERDICT of the second program:", "carries over" if p <= .05 and told and F.count("down") >= 2 / 3 * told else "does not carry over" if most < 2 / 3 else "undecided")

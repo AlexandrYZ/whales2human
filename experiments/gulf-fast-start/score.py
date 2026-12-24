@@ -25,13 +25,19 @@ def load(path):
 def key(r): return f"{r['file']}@{r['start']:.4f}"
 
 
-def readable(r, clean=CLEAN): return r["clutter"] is not None and r["clutter"] <= clean and r["open"] >= OPEN
+def strong(r, k="loud"): return r[k] >= max(4, .8 * r["clicks"] - 1e-9)
 
 
-def heard(r): return r["ms"] is not None and r["rise"] >= RISE and r["db"] >= r["clutter"] + OVER
+def readable(r, clean=CLEAN): return r["clutter"] is not None and r["clutter"] <= clean and (r["open"] >= OPEN or strong(r))
 
 
-def fooled(r): return r["back_ms"] is not None and r["back_rise"] >= RISE and r["back_db"] >= r["top"] + OVER
+def heard(r): return strong(r) or (r["ms"] is not None and r["rise"] >= RISE and r["db"] >= r["clutter"] + OVER)
+
+
+def delay(r): return r["loud_ms"] if strong(r) else r["ms"]
+
+
+def fooled(r): return strong(r, "loud_back") or (r["back_ms"] is not None and r["back_rise"] >= RISE and r["back_db"] >= r["top"] + OVER)
 
 
 def encounters(R):
@@ -89,9 +95,9 @@ def verdict(V, way, seen):
 
 
 def hearing(path):
-    """Share of hunting whales whose echo is heard: at each place with 50 or more, else at all places together."""
+    """Share of hunting whales whose echo is heard, less the share fooled with time turned round: at each place with 50 or more, else at all places together."""
     H = {}
-    for r in csv.DictReader(open(path)): h = H.setdefault(r["place"], [0, 0]); h[0] += int(r["heard"]); h[1] += int(r["readable"])
+    for r in csv.DictReader(open(path)): h = H.setdefault(r["place"], [0, 0]); h[0] += int(r["heard"]) - int(r["fooled"]); h[1] += int(r["readable"])
     a, n = map(sum, zip(*H.values())); return lambda d: H[PLACES[d]["place"]][0] / H[PLACES[d]["place"]][1] if H.get(PLACES[d]["place"], [0, 0])[1] >= 50 else a / n
 
 

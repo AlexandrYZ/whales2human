@@ -30,7 +30,8 @@ EVEN = .13
 # echo
 WIDE = 8                          # steps, 1.95 ms
 FIRST = 21.                       # ms, earliest separate echo
-SHARE, RISE, OVER, CLEAN, OPEN = .30, 5., 4., -24., .50
+SHARE = .30
+SAME = .75                         # ms, delays of a loud echo agree to this either way
 
 
 # ---------------------------------------------------------------- the archive
@@ -323,13 +324,16 @@ def echo(z, T, s, last):
     o.update(clutter=top(w, a, b), top=top(m, a, b), late_clutter=top(w, b, e), open=round(float(np.isfinite(m[a:b]).mean()), 2)); return o
 
 
-def readable(e): return e["clutter"] is not None and e["clutter"] <= CLEAN and e["open"] >= OPEN
-
-
-def heard(e): return e["ms"] is not None and e["rise"] >= RISE and e["db"] >= e["clutter"] + OVER
-
-
-def fooled(e): return e["back_ms"] is not None and e["back_rise"] >= RISE and e["back_db"] >= e["top"] + OVER
+def loud(z, T, s, last, own):
+    """An echo about as loud as the click is a click itself. How many clicks of the call are followed by some other click at one and the same delay, that delay, and the same before the clicks. own: numbers of the caller's clicks."""
+    t = z["t"]; other = np.setdiff1d(np.flatnonzero((z["s"] >= s - STEP_DB) & (t > T[0] - 1.3) & (t < T[-1] + 1.3)), own); o = []
+    for sign in (1, -1):
+        D = sorted((d, i) for i, u in enumerate(T) for d in sign * (t[other] - u) * 1e3 if FIRST <= d <= last); n, at = 0, None
+        for d, _ in D:
+            k = len({i for e, i in D if d <= e <= d + 2 * SAME})
+            if k > n: n, at = k, round(float(d + SAME), 1)
+        o += [n, at]
+    return dict(loud=o[0], loud_ms=o[1], loud_back=o[2])
 
 
 def window(depth):

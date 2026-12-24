@@ -8,7 +8,7 @@ import numpy as np
 from numba import njit
 from multiprocessing import Pool
 import whale as w
-from score import load, readable, heard, key, DEPTH
+from score import load, readable, heard, strong, delay, key, DEPTH
 
 warnings.simplefilter("ignore")
 STEPS, CAP, NEAR_DB = 4, 64., 8.         # steps of the level in one bin, quarter dB, dB
@@ -65,22 +65,22 @@ def lines(R, dt, near):
 def steep(depth): return .2 if depth < 1000 else .3          # ms/s, from here on a caller goes down
 
 
-def way(z, middle, level, ms, depth):
-    """z: sound around the call, clicks in the clock of the recording; the middle of the call is at middle."""
+def way(z, middle, level, ms, depth, loud):
+    """z: sound around the call, clicks in the clock of the recording; the middle of the call is at middle. With a loud echo nothing is left out next to other clicks, or the echo would be."""
     t, s = z["t"], z["s"].astype("f8"); q = np.flatnonzero((np.abs(t - middle) <= ROUND) & (s >= level - NEAR_DB))
     if len(q) < LEAST: return dict(way="cannot tell", clicks=len(q))
     if len(q) > MOST: q = q[np.linspace(0, len(q) - 1, MOST).astype(int)]
     n = int((ms + 2.6 * ROUND) / 1e3 / WIDTH) + 4; near = (int(round((ms - 3) / 1e3 / WIDTH)), int(round((ms + 3) / 1e3 / WIDTH))); o = {}
-    for name, sign in (("", 1), ("back_", -1)): x, v, d = lines(values(z["L"], t[q] - z["at"], s[q], t - z["at"], s, n, sign), t[q] - middle, near); o.update({name + "score": round(x, 1), name + "speed": v, name + "ms": round(d, 1)})
+    for name, sign in (("", 1), ("back_", -1)): x, v, d = lines(values(z["L"], t[q] - z["at"], s[q] + 99 * loud, t - z["at"], s, n, sign), t[q] - middle, near); o.update({name + "score": round(x, 1), name + "speed": v, name + "ms": round(d, 1)})
     return dict(o, clicks=len(q), way="cannot tell" if o["score"] < SCORE or o["back_score"] >= SCORE else "down" if o["speed"] >= steep(depth) - .01 else "up" if o["speed"] <= .01 - steep(depth) else "level")
 
 
 def one(a):
     name, size, r = a; T = r["start"] + np.r_[0, np.cumsum([float(g) for g in r["gaps"].split()])] / 1e3; x, t0 = w.sound(name, size, max(0., T.mean() - ROUND - 1), min(w.length(name), T.mean() + ROUND + 1.5)); z = w.clicks(x); z["at"] = t0; z["t"] = z["t"] + t0
-    return dict(way(z, T.mean(), r["level"], r["ms"], DEPTH[r["deployment"]]), call=key(r), deployment=r["deployment"], kind=r["kind"], own_ms=r["ms"])
+    return dict(way(z, T.mean(), r["level"], delay(r), DEPTH[r["deployment"]], strong(r)), call=key(r), deployment=r["deployment"], kind=r["kind"], own_ms=delay(r), loud=int(strong(r)))
 
 
-COLUMNS = "call deployment kind own_ms way clicks score speed ms back_score back_speed back_ms".split()
+COLUMNS = "call deployment kind own_ms loud way clicks score speed ms back_score back_speed back_ms".split()
 
 
 def main(table, out):

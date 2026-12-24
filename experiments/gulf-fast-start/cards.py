@@ -3,7 +3,8 @@
 
 call   level against time around the group of clicks. It does not show the place, the date or anything about an echo.
 echo   level after every click of the call against delay, one row for each click, and mirrored to the left the same
-       before the click, where no echo can be. It does not show the gaps, so not the kind of call either.
+       before the click, where no echo can be. Orange: left out next to other clicks. Red: clicks that are not the
+       caller's own, so a red line through the rows is an echo as loud as a click. It does not show the gaps, so not the kind of call either.
 
 The key stays in a separate file. The first round shows the cleanest call of each encounter and kind, the next rounds
 the next cleanest where the look found no call yet.
@@ -37,7 +38,11 @@ def call(ax, r, keep, number):
 def echo(ax, r, keep, number):
     z, T = stretch(r, keep); s = r["level"]; last = min(.6, 1.3 * w.window(DEPTH[r["deployment"]] - 10) / 1e3); n = int(last * w.FB); at = np.array([max(0, i - 3) + int(np.argmax(z["L"][max(0, i - 3):i + 4])) for i in np.round(T * w.FB).astype(int)]); k = (z["t"] > T[0] - 1) & (z["t"] < T[-1] + 1) & (z["s"] >= s - 9)
     R = [w._rows(z["L"], at, n, np.round(z["t"][k] * w.FB).astype(np.int64), z["s"][k].astype("f8"), float(s), g) for g in (-1, 1)]; G = np.concatenate([R[0][:, ::-1], np.full((len(T), 6), np.nan), R[1]], 1); x = last * 1e3
-    ax[0].imshow(np.repeat(G, 6, 0), aspect="auto", extent=[-x, x, len(T), 0], cmap="Greys", vmin=-32, vmax=-10, interpolation="nearest"); ax[0].set_facecolor("#ffe9c9"); ax[0].set_yticks([]); ax[0].set_xticks([]); ax[0].set_title(f"echo {number}", fontsize=8, loc="left", pad=1)
+    ax[0].imshow(np.repeat(G, 6, 0), aspect="auto", extent=[-x, x, len(T), 0], cmap="Greys", vmin=-32, vmax=-10, interpolation="nearest"); ax[0].set_facecolor("#ffe9c9"); own = [int(np.abs(z["t"] - u).argmin()) for u in T]
+    for j in np.setdiff1d(np.flatnonzero(k), own):
+        for q, u in enumerate(T):
+            if abs(z["t"][j] - u) < last: ax[0].plot([1e3 * (z["t"][j] - u)] * 2, [q + .08, q + .92], color="#c02020", lw=1)
+    ax[0].set_xlim(-x, x); ax[0].set_ylim(len(T), 0); ax[0].set_yticks([]); ax[0].set_xticks([]); ax[0].set_title(f"echo {number}", fontsize=8, loc="left", pad=1)
     for g, q in ((-1, w.stack(z, T, s, True)), (1, w.stack(z, T, s))): ax[1].plot(g * (np.arange(n) + w.WIDE / 2) / w.FB * 1e3, q[:n], lw=.7, c="#191919" if g > 0 else "#999999")
     for g in (-1, 1): ax[1].axvspan(*sorted((g * w.FIRST, g * w.window(DEPTH[r["deployment"]] - 10))), color="#dfe9fb", lw=0)
     ax[1].set_xlim(-x, x); ax[1].set_ylim(-40, -5); ax[1].tick_params(labelsize=5, length=1); ax[1].grid(alpha=.3, lw=.4)
