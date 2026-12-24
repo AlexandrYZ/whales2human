@@ -56,7 +56,7 @@ def load():
                 ta, tb = delay(da, fa, site), delay(db, fb, site)
                 rows.append(dict(season=season, day=day, angle=float(r["degrees_apart"]),
                                  real=(da - mean) * (db - mean) / sd ** 2, chance=sa * sb,
-                                 gap=abs(ta - tb) / ((ta + tb) / 2) if ta + tb > 0 else 9.0, far=(fa, fb), site=site))
+                                 gap=abs(ta - tb) / ((ta + tb) / 2) if ta + tb > 0 else 9.0, far=(fa, fb), deep=(da, db), site=site, rec=r["recording"]))
         # delays of whales of different days at the same two ranges, for the peak
         rng = random.Random(3)
         for x in [r for r in rows if r["season"] == season]:
@@ -113,7 +113,8 @@ def main():
     parts.append(show("  without 15 June 2020", [r for r in wide if r["day"] != HEAVY])[0])
     for day, n in collections.Counter(r["day"] for r in wide).most_common(1):
         parts.append(show(f"  without the heaviest day here, {day} ({n})", [r for r in wide if r["day"] != day])[0])
-    show("  after the score: no whale within 500 m of the lander", [r for r in wide if min(r["far"]) >= 500])
+    show(f"  after the score: no whale within 500 m of the lander (leaves nothing out, the nearest is at {min(min(r['far']) for r in rows):.0f} m)",
+         [r for r in wide if min(r["far"]) >= 500])
     days = collections.defaultdict(list)
     for r in wide:
         days[r["day"]].append(r)
