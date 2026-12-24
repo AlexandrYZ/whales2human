@@ -13,4 +13,6 @@ python3 figure.py spacing-by-parts.png
 
 Expect **r = 3.9% (1.7% to 6.6%) by time, 0.8% (0.0% to 2.2%) by loudness, EXCLUDED** ([output](test.txt)). No step needs a manual decision.
 
+[`judged.csv`](judged.csv), made by `judged.py`, holds every judged track once by time and once by loudness: the peaks of both parts, the share of quick clicks and how it was read.
+
 **From the audio.** `pull.py` reads the clicks of every track again from the recordings of [S-AEON](../../SOURCES.md#s-aeon-aeon-recordings). It needs the click tables of [`../aeon`](../aeon). About 4,900 files, an hour. Then `turned.py read` makes `parts.csv.gz`, `gaps.py` makes `gaps.csv`, `follow.py` makes `follow.csv`.
