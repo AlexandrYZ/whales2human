@@ -18463,6 +18463,17 @@ The whale tracks come from `scan.py` and `lander.py` in `experiments/adeon`:
 | 2019-2020 | [`00844a82`](https://github.com/abarsegov/whales2human/tree/00844a82cb166eaed87282c846b0914141035193/experiments/adeon), one line changed so that a click at the very end of a file cannot run past it | #1254, only reformatted since |
 | 2017-2018 | [`b808e2b9`](https://github.com/abarsegov/whales2human/tree/b808e2b9855ab8cdf303548ad31ad4b5bcf1ae9f/experiments/adeon), for four files per recording at 8 kHz | [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522) |
 
+## Recordings stored twice
+
+[Page](repeated-recordings.md). Python 3.11, six minutes, 42 bytes of each of 74,482 files:
+
+```sh
+cd experiments/repeated-recordings
+python3 check.py boem/audio/boem_ngomexpam/rockhopper/ > output.txt
+```
+
+Expect 1,547 recordings stored more than once, all in `dep01_s7` and `dep04_s9`, and twelve files without a length or checksum. The program writes [the list of pairs](repeated-recordings/repeated.csv) anew. It takes any folder with FLAC files in the bucket.
+
 ## Slow clicks and hunting whales
 
 [Page](../discoveries/slow-click-listeners.md), [plan](slow-listeners/plan.md). **Without the audio**, five minutes with Python 3.11, numpy, scipy, numba and matplotlib:
