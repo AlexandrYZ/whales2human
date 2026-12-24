@@ -183,24 +183,18 @@ def world(a):
         E.append(e)
     O, D = tables(F, E, deals=400, seed=seed + 1)
     g = [f[1] for f in F]
-    return *result(O, D, g, 400)[:5], *shorter(*caller(F, E, 100, seed + 2), g, 400)
+    return *result(O, D, g, 400)[:5], *(shorter(*caller(F, E, 100, seed + 2), g, 400) if follow > 0.1 or cause else (np.nan,) * 3)
 
 
-def told(R):
-    """near ends beyond chance found, and score 2 read as reaction or as one cause"""
-    t = (R[:, 3] <= .05) & (R[:, 1] > 0)
-    return t, t & (R[:, 7] < 0)
-
-
-def power(out, v, n):
+def power(out, v, n, pairs=((0.0, 0.0), (0.1, 0.0))):
     F = load(out)
     print(f"{sum(len(f[2]) for f in F)} tracks, {len(F)} days, {len({f[1] for f in F})} stays, v {v}")
     with Pool(int(os.environ.get("JOBS", 4))) as p:
-        for follow, cause in ((0.0, 0.0), (0.05, 0.0), (0.1, 0.0), (0.2, 0.0), (0.0, 0.1), (0.0, 0.2)):
+        for follow, cause in pairs:
             R = np.array(p.map(world, [(F, follow, v, 7919 * k, cause) for k in range(n)], chunksize=5))
-            t, short = told(R)
+            t = (R[:, 3] <= .05) & (R[:, 1] > 0)
             print(f"follow {follow:.0%}, one cause {cause:.0%}: together {t.mean():.1%}, upper end below {8 * v:.1f} {np.mean(R[:, 2] < 8 * v):.1%}, middle {np.median(R[:, 0]):+.1f}, width {np.median(R[:, 2] - R[:, 1]):.1f}, "
-                  f"pairs {np.median(R[:, 4]):.0f}; first to end shorter {np.median(R[:, 5]):+.2f}, below 0 in {short.sum() / max(t.sum(), 1):.0%} of those together; worlds {n}", flush=True)
+                  f"pairs {np.median(R[:, 4]):.0f}; score 2 below 0 in {(t & (R[:, 7] < 0)).sum() / max(t.sum(), 1):.0%} of those together; worlds {n}", flush=True)
 
 
 def score(out):
@@ -238,5 +232,6 @@ if __name__ == "__main__":
         make(sys.argv[2], sys.argv[3], sys.argv[4:])
     elif m == "power":
         power(sys.argv[2], float(sys.argv[3]), int(sys.argv[4]) if len(sys.argv) > 4 else 2000)
+        power(sys.argv[2], float(sys.argv[3]), 200, ((0.05, 0.0), (0.2, 0.0), (0.0, 0.1), (0.0, 0.2)))
     else:
         score(sys.argv[2])
