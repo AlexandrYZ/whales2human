@@ -134,3 +134,9 @@ python3 -I gale.py TABLES WIND score
 
 Rules and program were not changed. The score was run once with the program of commit 6579c5ba6. Answer: "no loss of a fifth". Later checks (after.py, check.py) also use NOAA's HURDAT2 storm list, which the plan does not name. [Result page](../../theories/failed/gale-leave.md).
 The plan says that the wind takes a median of 10 h to drop. That came from a first count of fewer gales. Over all 588 it is 11 h.
+
+**Corrections after the review of the same day.** The text above is left as it was.
+
+- **Newcomb and others 2004** is summed up too simply under "Closest results". The click *rate* fell at three recorders. But recordings without any click became more common only at the deepest one, and were least common during the storm at the two shallower ones. The authors suggest that whales moved from the deep site towards the shallower ones. This study counts pieces with or without whales, so only the deepest recorder agrees with "whales leave".
+- **Missing from "What it cannot show":** a loss that lasts longer than the 72 hours scored. "Usual" comes from calm hours more than three days after a gale, so it sinks as well. A loss of a fifth that lasts 7 days is read as .12, one of 14 days as .05 ([after_review.txt](results/after_review.txt), part 2).
+- **Missing from "Changed while testing on moved records":** the rule for "fewer, mostly on the first day" was also tightened then, and the scoring part of the program was tried once on a whale record moved by 200 days. Both were before the plan was public and before the score.
