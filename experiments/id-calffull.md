@@ -1,6 +1,6 @@
 # The historical rhythm rule suggested a wrong name on 81 of 146 pooled calls
 
-[Plan ce0eee892](id-calffull-plan.md) · [Dates](id-calffull-days.csv) · [Matched cells](id-calffull-cells.csv) · [Replay](id_calffull.py) · [Independent check](id_calffull_check.py)
+[Plan 6ec32dfb7](id-calffull-plan.md) · [Dates](id-calffull-days.csv) · [Matched cells](id-calffull-cells.csv) · [Replay](id_calffull.py) · [Independent check](id_calffull_check.py)
 
 All 160 pooled labels in Gero, Whitehead & Rendell's S24G workbook
 have exactly one [S01](../SOURCES.md#s01-dominica-dialogues) match
@@ -65,7 +65,7 @@ raw comparisons within 1e-12 seconds, reconstructs historical profiles
 and counts non-adult labels by complement. Both runs are local.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_calffull.py ../inputs
-../inputs/env/bin/python -IB experiments/id_calffull_check.py ../inputs
+python3 -IB experiments/id_calffull.py ../inputs
+python3 -IB experiments/id_calffull_check.py ../inputs
 git diff --exit-code -- 'experiments/id-calffull-*.csv'
 ```

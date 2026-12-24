@@ -2,6 +2,8 @@
 
 [Plan 2b0b93c68](id-calfset-plan.md) · [Visible rows](id-calfset-visible.csv) · [Missing-link bounds](id-calfset-bounds.csv) · [Code](id_calfset.py)
 
+**[Verified workbook replay](id-calffull.md)** · The two rules each issued 81 names incompatible with either possible ID on 160 pooled codas and abstained on 79. Of those 81, 62 come from March 4, 2010. The comparison below records the earlier analysis before retrieving the verified workbook.
+
 Neither 6070 nor 6068 appears singly in any of the 4,388 S01 rows
 through 2010. Therefore under **either** assignment, or any mixture,
 correct suggestions are exactly zero and wrong suggestions equal all
@@ -23,13 +25,9 @@ Both [#1275](caller-by-type/plan.md) rules therefore abstain on all
 |2010-03-03|2|0|0|
 |2010-03-04|6|0|0|
 
-## What remains possible for the other 146
+## Initial bounds before the verified replay
 
-The local gero-public.xlsx is a 403 HTML response and gero28886.xlsx
-is an authorization error in JSON. No verified local workbook was
-found. [#1950](caller-truth-screen.md) reports 146 additional pooled
-links among zero-ID rows but does not publish their row keys. Pool
-membership, dates and matched controls for these 146 remain unknown.
+The first local copies contained download errors. [#1950](caller-truth-screen.md) reported 146 additional pooled links among zero-ID rows without publishing their row keys. The first pass therefore treated their dates and matched controls as unknown.
 The following are exact extrema under each stated relaxation. They
 are counts out of 146, with abstentions retained. Adult means a name
 marked A in the [figure comparison](gero2016-paper-check-output.txt).
@@ -50,15 +48,12 @@ therefore attains the extrema. These bounds ignore any extra constraints
 from the actual missing crosswalk. They are neither estimated error
 rates nor independent observations of behavior or development.
 
-Next use the verified S24G workbook (SHA-256 in
-[the loader](gero2016_identity_load.py)) to locate the 146 and
-compare false suggestions against named controls on their exact
-dates and types. Individual recognition still needs separate, earlier
+The [follow-up](id-calffull.md) used the [Zenodo workbook](https://zenodo.org/records/4963528) after verifying the SHA-256 in [the loader](gero2016_identity_load.py). Its noise status differs from S01 on 12 of these 146 rows, invalidating the final row's assumption. Individual recognition still needs separate, earlier
 verified labels. Sources are Gero, Whitehead & Rendell S24G and the
 Dominica Sperm Whale Project [S01](../SOURCES.md#s01-dominica-dialogues).
 Local replay uses S01 and the existing #1275 implementation only.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_calfset.py ../inputs
+python3 -IB experiments/id_calfset.py ../inputs
 git diff --exit-code -- 'experiments/id-calfset-*.csv'
 ```
