@@ -29,6 +29,8 @@ Both [#1275](caller-by-type/plan.md) rules therefore abstain on all
 
 [Matching the number of suggestions](id-calfquota.md) by day, type and length gives nine correct names for rhythm and eight for duration out of 21. Without February 12 the comparison ties at five of 16.
 
+[Repeated offers](id-calfrepeat.md) of 5703 and 5727 passed the gate on both 6i dates. Neither name is possible for the pooled calls. [Removing one historical date at a time](id-calfgeometry.md) eliminated both February errors in one split along with seven correct offers. Both March errors persisted in every split.
+
 ## Initial bounds before the verified replay
 
 The first local copies contained download errors. [#1950](caller-truth-screen.md) reported 146 additional pooled links among zero-ID rows without publishing their row keys. The first pass therefore treated their dates and matched controls as unknown.

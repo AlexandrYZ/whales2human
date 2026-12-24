@@ -1,6 +1,6 @@
 # Two March errors survive every single reference-day omission
 
-[Plan acffe9404](id-calfgeometry-plan.md) · [Query geometry](id-calfgeometry-details.csv) · [All types](id-calfgeometry-summary.csv) · [Code](id_calfgeometry.py)
+[Plan 4f75bf6af](id-calfgeometry-plan.md) · [Query geometry](id-calfgeometry-details.csv) · [All types](id-calfgeometry-summary.csv) · [Code](id_calfgeometry.py)
 
 All four disputed 6i queries have **two candidates, just one rival
 per name**. Both possible true labels (6070 and 6068) are missing.
@@ -77,6 +77,6 @@ all templates, and verifies baseline counts against #2333 and the
 earlier rejection audit.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_calfgeometry.py ../inputs
+python3 -IB experiments/id_calfgeometry.py ../inputs
 git diff --exit-code -- 'experiments/id-calfgeometry-*.csv'
 ```

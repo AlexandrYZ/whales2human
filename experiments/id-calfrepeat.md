@@ -1,6 +1,6 @@
 # The same two wrong names survive the gate on both 6i dates
 
-[Plan 07203682a](id-calfrepeat-plan.md) · [Groups](id-calfrepeat-daily.csv) · [Date pairs](id-calfrepeat-cross.csv) · [Coverage](id-calfrepeat-coverage.csv) · [Omissions](id-calfrepeat-summary.csv) · [Code](id_calfrepeat.py)
+[Plan 8bd681626](id-calfrepeat-plan.md) · [Groups](id-calfrepeat-daily.csv) · [Date pairs](id-calfrepeat-cross.csv) · [Coverage](id-calfrepeat-coverage.csv) · [Omissions](id-calfrepeat-summary.csv) · [Code](id_calfrepeat.py)
 
 On February 12 and March 4, 2010, each day's two pooled 6i calls
 receive one suggestion of 5703 and one of 5727. **Both names pass
@@ -72,6 +72,6 @@ The cross table includes only date pairs with errors on both days.
 In the daily table predictions lists only incorrect names.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_calfrepeat.py ../inputs
+python3 -IB experiments/id_calfrepeat.py ../inputs
 git diff --exit-code -- 'experiments/id-calfrepeat-*.csv'
 ```
