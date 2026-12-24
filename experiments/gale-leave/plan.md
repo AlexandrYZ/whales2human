@@ -1,0 +1,131 @@
+# Do sperm whales leave in a gale?
+
+Plan of 25 December 2026, @NikitaZhidkov with Claude Code (Claude Opus 5.6). Pushed before the score.
+
+## Question
+
+When several whales fall silent or leave together, this project often cannot tell company from a shared outside cause. A gale is such a cause, and the weather record dates it without listening to any whale.
+
+**Test.** In the three days after a gale, once the wind has dropped, are sperm whales heard in fewer 5-minute pieces than usual at the same recorder, in the same month and at the same wind?
+
+A yes means that weather belongs on the list of rivals for "they all left together", with a size. A no means that studies on recorders can keep stormy weeks once the wind is down.
+
+**Closest results.**
+- In print, one team followed single storms. [Newcomb and others 2004](https://doi.org/10.1063/1.1843024) heard fewer sperm whale clicks on three Gulf of Mexico recorders as Tropical Storm Barry passed in 2001, and not all of them came back within a week. They suggest that whales left. Our yes would agree, our no would not.
+- [Fandel and others 2020](https://doi.org/10.1038/s41598-020-76077-3): bottlenose dolphins off Maryland were heard less during and after four autumn storms.
+- Here, [T-1609](../../theories/failed/wind.md) compared the *form* of calls with daily wind and found no link. [#2732](https://github.com/DenisSergeevitch/whales2human/pull/2732) looked at weekends, magnetic storms and lightning in the Gulf. Nobody here has asked about the days after a gale, and two search engines showed no study with many storms.
+- [#2760](https://github.com/DenisSergeevitch/whales2human/pull/2760) uses the same sound table. It shows that sperm whale entries go missing while dolphins click. Its advice is followed below.
+
+## Data
+
+- **Clicks.** Cohen, Frasier, Baumann-Pickering and Hildebrand 2023, [Zenodo 10017459](https://zenodo.org/records/10017459), CC0. Counts of named clicks in every 5 minutes, 1 May 2016 to 30 April 2019. We use the seven northern recorders (HZ, OC, NC, BC, WC, NFC, HAT), 450 to 1,210 m deep along nearly 1,000 km of the shelf edge from Georges Bank to Cape Hatteras. The four southern ones hold few sperm whales (0.5 to 3% of pieces).
+- **Wind.** ERA5 hourly wind 10 m above the sea at the seven positions (Copernicus Climate Change Service), through [Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api), CC BY 4.0. It comes from a weather model fed with observations, not from an instrument on the spot. Request: `archive-api.open-meteo.com/v1/archive`, `models=era5`, `hourly=wind_speed_10m`, `wind_speed_unit=ms`, `timezone=UTC`, positions as in the README of the click table.
+- Checksums: [inputs.sha256](inputs.sha256). The click table does not name its time zone. We take UTC. A few hours' error matters little against three days and will be tried.
+
+## Rivals and what separates them
+
+| | Whales leave or fall silent | Wind and waves hide the clicks | Season or a stormy month | The weather around a gale, not the gale |
+| --- | --- | --- | --- | --- |
+| During the gale | lower | lower | - | - |
+| 24 to 72 h after, wind low again | **lower** | usual | - | - |
+| Loud pieces (many clicks) | lower too | hardly lower | lower too | lower too |
+| The three days *before* | usual | usual | lower too | lower too |
+
+## Rules
+
+- **Scored piece.** Five minutes with recording in all tables used, without clicks of the four dolphin kinds in it or in the piece on either side. These kinds are the short-beaked common dolphin, both Risso's types and the short-finned pilot whale.
+- **Whale heard.** Sperm whale count above 0. **Loud** piece: count at or above that recorder's median over all its pieces with sperm whales. **Faint**: below it.
+- **Gale.** Hours with wind of 15 m/s or more. Such hours up to 24 h apart are one gale. (15 m/s is a "near gale" on the Beaufort scale. A full gale begins at 17.2 m/s and is the second reading.)
+- **Calm hour.** Wind below 10 m/s, and not between the first and last hour of a gale. Only calm hours are scored, apart from the line "during".
+- **After.** Calm hours 1 to 72 h after the last hour of a gale, up to the next gale.
+- **Before (mirror).** Calm hours 1 to 72 h before the first hour of a gale and more than 72 h after the one before it. So no hour is both.
+- **Usual share.** Same recorder, within 30 days either way, same wind class (under 5, 5 to 7.5, 7.5 to 10 m/s), calm hours more than 72 h after any gale. At least 144 such pieces (12 h), else the hour is not scored. For the hours *before* a gale, the usual hours must also lie more than 72 h before any gale. For the hours *during* a gale, all wind classes under 10 m/s together serve as usual.
+- **Loss** = 1 − pieces with whales / usual number, added up over gales. A gale needs 72 scored pieces (6 h) after it. No gale is dropped for having no whales, since choosing by whales would bend the comparison.
+- **Weather event.** Gales at any recorders whose starts have no gap over 48 h.
+- **Range, 95%.** The wider of two, on each side. (1) Whole weather events drawn again 2,000 times. (2) 1.96 times the spread of the loss when the whole whale record of all recorders is moved against the wind. The moves are 336 whole-day steps: 14 to 60 days either way, or one or two years give or take 60 days, with the end joined to the beginning. The first alone was too narrow: with nothing planted it held the truth in only 78% of trials.
+
+**Answer, first match counts.** p = loss in the 72 h after.
+
+| Answer | Condition |
+| --- | --- |
+| undecided | p ≥ .10 and range above 0, but p falls below .05 without one of the seven recorders or one of the three winters (split at 30 June) |
+| fewer, but already before the gale | p ≥ .10, range above 0, loss before the gale at least half of p |
+| fewer, mostly on the first day | same, loss at 24 to 72 h below .05 or below half of the first day's |
+| fewer, only faint clicks | same, loud pieces lose less than .05 |
+| **fewer after** | p ≥ .10, range above 0, none of the above |
+| **more after** | p ≤ −.10, range below 0 |
+| **no loss of a fifth** | range ends below .20 |
+| undecided | otherwise |
+
+A fifth is the size that other recorder studies here look for ([#2706](https://github.com/DenisSergeevitch/whales2human/pull/2706) on ships, for example).
+
+**Also reported, without a verdict:** the same with 17.2 m/s, the loss during the gale, after against before, the first and the later days, loud and faint pieces, beaked whales (Cuvier's, Gervais', Sowerby's, True's) and dolphins (all recorded pieces). Beaked whales and dolphins click at higher pitch and are other voices under the same waves.
+
+## Already seen
+
+Counts of gales and scored hours, the share of pieces with sperm whales over the whole table, and results on *moved* records only. An earlier scout counted gale starts and whales *before* them (545 starts, 301 with whales; repeated here, same numbers). **Nobody has looked at whales during or after a real gale in this table.**
+
+Changed while testing on moved records: first the main measure was "after against before". Where two gales came close together, the days before one were the days after the other, and a true loss of .20 read as .14. So "after against usual" became the main measure. The range from weather events alone gave 11 wrong answers in 60 and was widened as above.
+
+## Counts before the score
+
+[results/count.txt](results/count.txt)
+
+| | 15 m/s | 17.2 m/s |
+| --- | ---: | ---: |
+| Gales at seven recorders | 588 | 254 |
+| Left out: under 6 h of scored time after | 72 | 38 |
+| **Scored gales** | **516** | 216 |
+| in weather events | 117 | 68 |
+| by winter | 184, 152, 180 | 72, 65, 79 |
+| Scored hours after a gale, median | 24 | 23 |
+| of these in the first 24 h | 5.6 | 3.2 |
+| Mean wind in calm hours: usual, before, after | 5.8, 6.4, 6.6 m/s | 5.9, 6.5, 6.5 |
+
+**Share of the data that meets the condition:** 23,388 of 136,997 calm hours lie within 72 h after a gale. The first day after a gale is thinly covered, because the wind takes a median of 10 h to drop.
+
+## Would the test see it, and can it be fooled?
+
+[results/trials.txt](results/trials.txt). 200 made-up sets a row, seed 7. The real whale record is moved against the wind as above, then whole hours of sperm whale clicks are taken away. All real habits stay: rhythm, season, gaps in recording, dolphins, visits that several recorders share.
+
+| Planted | fewer after | already before | mostly first day | only faint | more after | no loss of a fifth | undecided | Loss found |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| nothing | 1 | 2 | 0 | 0 | 4 | 192 | 1 | +.002 |
+| noise hides by the wind of the hour | 4 | 1 | 1 | 0 | 7 | 186 | 1 | +.008 |
+| noise lingers 12 h | 2 | 13 | 39 | 0 | 0 | 136 | 10 | +.072 |
+| noise lingers 72 h, faint clicks | **73** | 29 | 1 | 86 | 0 | 8 | 3 | +.173 |
+| fewer whales in stormy months | 10 | 6 | 0 | 0 | 1 | 175 | 8 | +.038 |
+| 25% fewer from 72 h before to 72 h after | 0 | 189 | 0 | 0 | 0 | 6 | 5 | +.177 |
+| 25% fewer from the day before | 129 | 70 | 0 | 0 | 0 | 1 | 0 | +.232 |
+| silent in 10% of hours after | 67 | 29 | 1 | 0 | 0 | 91 | 12 | +.102 |
+| silent in 15% | 141 | 26 | 5 | 0 | 0 | 20 | 8 | +.152 |
+| **silent in 20%** | **174** | 21 | 0 | 0 | 0 | 3 | 2 | +.203 |
+| silent in 25% | 191 | 9 | 0 | 0 | 0 | 0 | 0 | +.250 |
+| all gone after 10% of weather events | 62 | 13 | 2 | 0 | 0 | 101 | 22 | +.097 |
+| **all gone after 20%** | **161** | 13 | 1 | 0 | 0 | 10 | 15 | +.198 |
+| all gone after 30% | 195 | 4 | 0 | 0 | 0 | 0 | 1 | +.305 |
+| 40% fewer, first day only | 0 | 26 | 79 | 0 | 0 | 89 | 6 | +.105 |
+| more after (a fifth fewer at all other times) | 0 | 0 | 0 | 0 | 199 | 1 | 0 | −.246 |
+
+- **Nothing planted:** 3 of 200 say "fewer" in some form, 4 "more".
+- **A loss of a fifth is seen** in 195 of 200 sets if hours fall silent at random, and in 175 of 200 if whales vanish after every fifth storm. The plain answer "fewer after" comes in 174 and 161.
+- **"No loss of a fifth" is wrongly given** for a true loss of a fifth in 3 and 10 of 200. It does not exclude a loss of a tenth.
+- **Noise during the gale** does no harm. Noise that lingers 12 hours seldom passes as leaving (2 of 200).
+- **The weak spot:** noise that stays for three days after the wind has dropped and hides mostly faint clicks still passes as "fewer after" in 73 of 200. We know of no such noise at the pitch of these clicks (5 kHz and more), but a "fewer after" in which faint pieces lose much more than loud ones would have to be read with that in mind.
+
+## What it cannot show
+
+- Whether whales that are not heard left, or stayed and were silent.
+- What whales do in the gale itself: noise and silence look alike there.
+- A short pause of some hours, since the first day is thinly covered.
+- Hurricanes. Few passed, and they are not a separate test.
+- Anything about groups or companions. It gives the size of an outside cause only.
+
+## Commands
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python3 -I gale.py TABLES WIND count
+python3 -I gale.py TABLES WIND trials 200 7
+python3 -I gale.py TABLES WIND score
+```
