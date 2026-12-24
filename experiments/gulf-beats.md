@@ -2,7 +2,7 @@
 
 Owner @crimeacs, with a Claude Code agent. Data check, [#2727](https://github.com/DenisSergeevitch/whales2human/pull/2727), 2026-12-24.
 
-Machines keep time, animals do not. **On 34 of 240 days, five minutes of a deep recorder in the Gulf of Mexico hold a sound that repeats exactly** ([source](../SOURCES.md#srhgom-gulf-rockhopper-recordings)). By chance about 2 are expected in each of two bands.
+A machine keeps time for minutes, an animal wanders. **On 34 of 240 days, five minutes of a deep recorder in the Gulf of Mexico hold a sound that repeats exactly** ([source](../SOURCES.md#srhgom-gulf-rockhopper-recordings)). By chance about 2 are expected in each of two bands. **Two of the 34 are probably whales, not machines** ([below](#two-beats-that-are-probably-whales)).
 
 **Who should care.** Anyone who measures the pace of hunting clicks there. More than half of the beats we found, 20 of 37, lie between 0.4 and 0.8 seconds. Sperm whales hunt with 0.5 to 1 second between clicks, so a program can take such a beat for a whale.
 
@@ -20,6 +20,21 @@ Three recordings have one in both bands.
 
 We looked up no ship and no survey, so both names are guesses. The beats are measured.
 
+## Two beats that are probably whales
+
+*Added on 24 December after a check by @abarsegov ([comment](https://github.com/DenisSergeevitch/whales2human/pull/2727#issuecomment-8045269255)).* The first version said that animals do not keep time. For half a minute a whale can, and that is enough for a weak score here.
+
+| Recording of `dep03_s1` | Beat | Score | Sounds on the beat that belong to one long click train |
+| --- | ---: | ---: | ---: |
+| 17 May 2019, 13:15 | 0.493 s | 9.0 | 76% |
+| 9 May 2019, 11:12 | 0.521 s | 6.7 | 51% |
+
+By chance it would be about 7%. The numbers in the last column are theirs.
+
+**Can the spread over the five minutes tell a whale from a machine? Not here.** We scored each half alone, at the same period and phase. The whale-like beat of 0.493 s is in both halves (3.7 and 6.8). The very strong one of 0.702 s on `dep02_s7` is almost only in the second (1.4 and 181.7), as a ship that comes nearer would be. The strength of the score says more: treat a high beat of 0.4 to 1.3 s with a score under about 20 as open, eight of our 13. That limit was set after seeing the list.
+
+They also tested 16,872 even click trains on these recorders: 0.24% keep time like a clock, where chance gives 1%. So the trains used on other pages are not these machines.
+
 ## How
 
 - **Sound:** 240 days of the 19 deployments, one file a day drawn by lot, its first 300 seconds. Two recorders, S7 and S9 of the fourth deployment, are kept for another test and are not in it.
@@ -32,7 +47,7 @@ We looked up no ship and no survey, so both names are guesses. The beats are mea
 
 - **It was not a planned test in this repository.** The rule was written down before the first run, but on our own computer. That first search missed most ticks planted every 10 seconds. We changed the method after seeing its list, so read the numbers as a description.
 - **A recording without a beat can still hold a machine.** Missing are pings above 20 kHz, periods over 60 seconds, guns fired by distance and machines at random intervals.
-- Five minutes a day is a small part of each day. A steady animal could pass as a beat if it kept time to about 10 ms over five minutes. We know of none.
+- Five minutes a day is a small part of each day. A steady animal can pass as a weak beat, see the two above.
 
 ## What to do
 
