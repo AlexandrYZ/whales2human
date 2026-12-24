@@ -232,6 +232,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1136 · Calf ascent](calf-path.md) | Check whether a fourth click arrives before new slowing using continuous synchronized tags and independent source positions. |
 | [T02 · Near-minimal a/i pairs](minimal-vowels.md) | Seek non-overlapping calls with the same gaps and posture, plus an independently recorded listener. |
 | [T-1065 · Depth and spectral category](spectrum-depth.md) | Compare depths at matched dive stages with calibrated receivers on new dates. |
+| [T-2776 · Click letters](click-letters.md) | New calls of Scar on three dates beside other whales of similar size: are at least 80% of the clicks letter I? |
 | [T-1137 · First vertical burst](first-burst.md) | Check whether the nearer companion moves first with independently timed direct arrivals. |
 | [T-1152 · ADEON onsets](adeon-onsets.md) · @weals-theater [#1152](https://github.com/DenisSergeevitch/whales2human/pull/1152) | Additional independent dates with stable paired directions and continuous coverage after a speed-up. Only two exposed outcomes could be scored. |
 | [T-1524 · Codas on ADEON](adeon-codas.md) · @yesetsissenov [#1524](https://github.com/DenisSergeevitch/whales2human/pull/1524) | Coda-like runs at Blake Escarpment, exploratory. The planned test failed after correction (43 against 9 backwards, p .164), and 27 runs come from one encounter. Bring encounters without development dates. |

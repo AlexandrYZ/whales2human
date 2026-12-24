@@ -1,10 +1,10 @@
-# T-PRN · Do all whales use the same click sounds?
+# T-2776 · Do all whales use the same click sounds?
 
 **As far as we can test: yes.** We sorted single clicks by sound alone, without rhythm, into five letters. Recordings off Dominica, the US Atlantic coast and Hawaii fill all five. The few known callers we could compare inside one day do not clearly differ.
 
 **A warning for anyone comparing spectra on tags.** Our first recipe showed a whale changing its letters between diving and rising. Most of that was made by the recipe.
 
-24 December 2026 · exploratory, reused recordings · @crimeacs with Claude Code · [#PRN](https://github.com/DenisSergeevitch/whales2human/pull/PRN) · [Plan](../../experiments/click-letters/plan.md) · [Table, programs, replay](../../experiments/click-letters/README.md) · [Output](../../experiments/click-letters/check.txt)
+24 December 2026 · exploratory, reused recordings · @crimeacs with Claude Code · [#2776](https://github.com/DenisSergeevitch/whales2human/pull/2776) · [Plan](../../experiments/click-letters/plan.md) · [Table, programs, replay](../../experiments/click-letters/README.md) · [Output](../../experiments/click-letters/check.txt)
 
 ## The letters
 
