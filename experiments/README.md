@@ -52368,3 +52368,31 @@ python3 -I experiments/global-train-acceleration-pause/check.py --data-dir "$D" 
 
 Expect `SELF-TEST PASS`, `VERDICT: NOT_SUPPORTED` (`23,326` trains across `7` regions; `P1 LORO MSE0 = 0.404913 -> MSE1 = 0.406140`, `−0.30%`, `p = 0.9453`, `1/7` regions; `LOTO −0.02%`, 95% CI `[−0.08%, +0.04%]`, `p = 0.7502`; `P2 −0.000409` nats, `p = 0.7266`; `p_shift = 0.9820`; `0/6` non-Norway regions), and `INDEPENDENT_CHECK PASS (n=23326, regions=7, max_abs_diff=3.775e-15 < 1e-9)`.
 
+## Accepted findings, again
+
+[T-NNNN](../discoveries/accepted-again.md) scores two findings of @abarsegov again. [Plan](accepted-again/plan.md) · [amendments](accepted-again/amendment.md) · [notes on part 1](accepted-again/course/notes.md) · [on part 2](accepted-again/hour/notes.md). Python 3.13 with numpy, scipy and soundfile.
+
+Part 2 needs only committed tables:
+
+```sh
+python3 experiments/accepted-again/hour/again.py --reproduce   # seconds, the published numbers
+python3 experiments/accepted-again/hour/gate.py --repair       # 3 minutes, made-up worlds
+python3 experiments/accepted-again/hour/again.py --score       # half a minute
+(cd experiments/accepted-again/hour && python3 half.py)        # after the score
+```
+
+Part 1 reads 10 GB of audio into folders outside the repository, here `$A` (sound) and `$C` (clicks). About half an hour, then 15 to 25 minutes for the made-up worlds.
+
+```sh
+cd experiments/accepted-again/course
+python3 fetch.py ../../adeon/test-files.csv $A/705 --match ble/adeon_ble_amar705
+python3 clicks.py ../../adeon/test-files.csv $A/705 $C/705 --match ble/adeon_ble_amar705
+python3 geometry.py $C/705 geometry-amar705.json --recorder AMAR705
+python3 gate_audio.py $A/705 $C/705 geometry-amar705.json
+python3 gate_tracks.py $C/705 geometry-amar705.json --recorder AMAR705
+python3 score.py $C/705 geometry-amar705.json --recorder AMAR705 --sensitivities --out pairs-amar705.csv
+python3 compare.py pairs-amar705.csv $C/705 geometry-amar705.json --recorder AMAR705
+python3 after.py $C/705 geometry-amar705.json --recorder AMAR705
+```
+
+The commands for 2017-2018 and for the ten full days are in the [notes](accepted-again/course/notes.md). Expected: [score](accepted-again/course/score-amar705.txt), [2017-2018](accepted-again/course/score-season.txt), [ten days](accepted-again/course/score-ten-days.txt), [comparison](accepted-again/course/compare.txt), [after](accepted-again/course/after.txt), [part 2](accepted-again/hour/score.txt).
