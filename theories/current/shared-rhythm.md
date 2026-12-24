@@ -262,9 +262,19 @@ A [quick second click test](paired-opening.md) at the next start missed the deve
 
 The [bottom pressure test](bottom-pressure.md) found two apparent breaks that depended on peak selection. Independent pulse marks remain essential.
 
+<a id="drive-contrast"></a>
+
+[Choosing a second from the voltage catalog](../../experiments/drive-contrast/README.md) separated all 12 eligible test broadcasts at Rec-C, against none at second 12. Both intervals rejected every shifted control, so a timing check alone would have missed the ambiguity in [#2676](https://github.com/DenisSergeevitch/whales2human/pull/2676). Only Nov 30 was a new date, with just two eligible broadcasts. This does not identify whales.
+
+[The two-buoy check](../../experiments/second-drive/pairing.txt) in [#2351](../failed/second-drive.md) already rejected a uniform +2 shift on Nov 27. In [@DenisSergeevitch’s second-7 check](https://github.com/DenisSergeevitch/whales2human/pull/2684#pullrequestreview-6498575031) at Rec-C, 78 matched 80 and 79 matched 81, but 80 and 81 matched neither the listed keys nor +2. **Does another catalog key match starts 80 and 81?** Search all 180 at second 7 with the same shifted control. Keep each buoy separate, report ties and misses, and require independent transmission logs before relabeling. @ERuban · [#2684](https://github.com/DenisSergeevitch/whales2human/pull/2684).
+
 <a id="second-drive"></a>
 
 A [test of four sensors](../failed/second-drive.md) flagged 14 of 40 sums made from one broadcast. Before using a second spatial pattern to count callers, check it on recordings with independently timed overlaps. The November 27 playback waveforms need a log check: two buoys agreed on two unexpected matches, not a shift of the whole list.
+
+<a id="drive-catalog"></a>
+
+[All 180 references](../failed/drive-catalog.md) repeat the same sweep at second 12. The noise at second 7 [distinguished entries on other dates](https://github.com/DenisSergeevitch/whales2human/pull/2684). Does any key match the unresolved November 27 starts 80 and 81 there? Compare all 180 per buoy, include short and long offsets and check independent transmitter logs before relabeling. @ERuban · [#2676](https://github.com/DenisSergeevitch/whales2human/pull/2676).
 
 [Sound or beat](off-beat-join.md) ([#1336](https://github.com/DenisSergeevitch/whales2human/pull/1336)) finds that starting together does not depend on whether
 the caller kept its own beat. This is about any close start, not the joint switch to a split five.
@@ -327,7 +337,7 @@ The [cross-voice tempo forecast and shape sensitivity](../failed/tempo-forecast.
 
 @ignatnikitenko ([#491](https://github.com/DenisSergeevitch/whales2human/pull/491)) tested [waiting until a regular opening is impossible](../failed/regular-deadline.md). The 200 ms wait fails only if W03’s caller assignments and direct paths hold. The [voice check](https://github.com/DenisSergeevitch/whales2human/pull/77) leaves March 1917/1918 ambiguous and May A6/b6 unlocated in the audio. March 1784/1785, the only pair separated by voice, fits. Test shorter expectations against B’s own rhythm on new dates.
 
-The [side-by-side test](side-by-side.md) followed up to 16 foraging whales at once by direction off Hawaii. Their search clicks show no clear response to each other. Others follow less than about 5% of a change of pace, and one click moves another's by less than about 4 ms. The question about codas remains open.
+The [side-by-side test](side-by-side.md) followed up to 16 foraging whales at once by direction off Hawaii. Their search clicks show no clear response to each other. Others follow less than about 5% of a change of pace, and one click moves another's by less than about 4 ms, if every whale heard pushes at once and the sound takes almost no extra travel time ([correction](side-by-side.md#for-which-pushes-does-the-4-ms-limit-hold)). The question about codas remains open.
 
 A [forecast from earlier marks](past-phase.md) asked whether that beat persisted into the next half minute. Restarting tracking per file raised forecast error on all three dates. Cutting previously tracked sequences gave a small overall gain. Both approaches had too few minutes to decide.
 
