@@ -1,0 +1,25 @@
+Proposed repair (notes.md), 2000 worlds each: G2 must also beat partners from wrong days (p < .05, 199 matchings a world);
+course must stand both with its zero kept and with each deployment's steady velocity removed
+  PASS  Rival A, course: stands 0.0% (required at most 5%), median G0 +1.3%
+  PASS  Rival A, depth: stands 0.7% (required at most 5%), median G0 -0.1%
+  PASS  Rival A, pace: stands 0.4% (required at most 5%), median G0 -0.1%
+  PASS  Rival A, same size, course: stands 0.0% (required at most 5%), median G0 +2.6%
+  PASS  Rival A, same size, depth: stands 0.7% (required at most 5%), median G0 -0.1%
+  PASS  Rival A, same size, pace: stands 0.2% (required at most 5%), median G0 -0.0%
+  PASS  Rival B, course: stands 1.4% (required at most 5%), median G0 +2.3%
+  PASS  Rival B, depth: stands 1.8% (required at most 5%), median G0 +4.3%
+  PASS  Rival B, pace: stands 0.1% (required at most 5%), median G0 +5.2%
+  FAIL  Finding, 35% of the variance, course: stands 69.0% (required at least 80%), median G0 +5.9%
+  PASS  Finding, 35% of the variance, depth: stands 85.0% (required at least 80%), median G0 +9.7%
+  PASS  Finding, 35% of the variance, pace: stands 94.2% (required at least 80%), median G0 +10.4%
+  PASS  Finding, 45% of the variance, course: stands 80.7% (required at least 80%), median G0 +9.4%
+  PASS  Finding, 45% of the variance, depth: stands 92.7% (required at least 80%), median G0 +14.8%
+  PASS  Finding, 45% of the variance, pace: stands 98.8% (required at least 80%), median G0 +15.8%
+  PASS  Finding, 55% of the variance, course: stands 90.3% (required at least 80%), median G0 +13.6%
+  PASS  Finding, 55% of the variance, depth: stands 97.2% (required at least 80%), median G0 +20.9%
+  PASS  Finding, 55% of the variance, pace: stands 99.9% (required at least 80%), median G0 +21.5%
+
+Why "G2's interval includes 0 in 95% of wrong-day matchings" cannot be met: values that are pure noise, aligned partners
+  course: includes 0 in 88.5%, wholly above 1.3%, wholly below 10.2%
+  depth: includes 0 in 87.4%, wholly above 1.8%, wholly below 10.9%
+  pace: includes 0 in 87.2%, wholly above 2.2%, wholly below 10.6%
