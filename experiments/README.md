@@ -574,6 +574,10 @@ awk '/^overall/ {exit} $1=="case" && $2!="B" && $8!="None" {
 
 See the [projected collision replay](../theories/current/projected-clash.md#replay) for S01 onset delays.
 
+## T-2683 · Same-wearer timing
+
+[T-2683 · Same-wearer spectral timing](spectral-self-timing/README.md) · [Evidence-gap result](../theories/current/spectral-self-timing.md) and [frozen plan](spectral-self-timing/plan.md).
+
 ## T-2524 Second voice
 
 [Result](../theories/current/second-voice.md) · [plan](second-voice/plan.md) · [program](second-voice/second_voice.py), [score](second-voice/output.txt), [made-up worlds](second-voice/synth.txt) · [our second count](second-voice/check.py), [output](second-voice/check.txt) · after the score: [direction and marks](second-voice/after.py), [output](second-voice/after.txt), [pulse interval from the sound](second-voice/after2.py), [output](second-voice/after2.txt) · [review by a second agent](second-voice/review_check.py), [output](second-voice/review_check.txt).
@@ -6766,6 +6770,10 @@ python3 -I experiments/fourth_extension.py --by-date
 The default directory is `$HOME/whales2human-inputs`. Pass `--inputs-dir` to any command to change it. The self-test checks date exclusions, duplicate views, ties, the 1.15 limit, suffix changes, padding and overflow. It checks the three actual overflow rows when S05 is present. The full replay requires all five files.
 
 Expect **23,728/93,980** birth credits (.25248), **1,610/2,050** (.78537) with both openings inside the W04 gates, **.42176** for REG on 50 dates and **.57708** for the full Pacific sample on 188 dates. Credits are pooled, while R, gap three and opening pace are date means. `delta` compares R with gap three on the same pairs. Brackets show descriptive date intervals, except `omit` which gives the range after removing each date in turn. `votes` gives each participating long call, then each short call, equal weight within date. `--by-date` includes dates with no comparisons. Loss locators count data rows from one, excluding the header.
+
+## T02 · Which second identifies the transmission?
+
+[Voltage choice and replay](drive-contrast/README.md) · [Paired results](drive-contrast/result.txt) · [All scores and offline examples](drive-contrast/evidence/README.md). At the same 12 starts, second 7 uniquely identified all 12 scheduled signals. Second 12 identified none.
 
 ## T02 · One broadcast or two?
 
@@ -28978,6 +28986,29 @@ every time. Omitting one decision removes the gain over history
 in 0 and 2 cases. In the local file, minute 1 is the first sample
 of tag a or the top panel, and role indices 0, 1, 2 denote a/b/c
 or the top, middle and bottom panels.
+
+## Which gap the eastern whales changed
+
+[Page](../theories/current/which-gap.md) · [Plan](which-gap/plan.md) · [Second plan](which-gap/plan-2.md) · [Third plan](which-gap/plan-3.md) · [Saved output](which-gap/results/)
+
+Python 3.11 or newer. `check.py` needs NumPy. Inputs: the analysed codas of [S782M](../SOURCES.md#s782m-mediterranean-dialects), and for the counts of close triples [S02](../SOURCES.md#s02-pacific-codas), `DominicaCodas.csv` of [S01](../SOURCES.md#s01-dominica-dialogues) and [S19](../SOURCES.md#s19-idcall-watkins-and-balearic-codas). The programs refuse other files.
+
+```sh
+curl -fLsS https://osf.io/download/hvj6k/ -o "$D/S782M.csv"
+E=experiments/which-gap
+python3 -I $E/score.py "$D/S782M.csv"
+python3 -I $E/two-forms.py "$D/S782M.csv"
+python3 -I $E/after.py "$D/S782M.csv" "$D/pacific_coda_data.csv" "$D/DominicaCodas.csv" "$D/IDcallR_SpermWhaleCodas.csv"
+python3 -I $E/inside.py "$D/S782M.csv"
+python3 -I $E/clusters.py "$D/S782M.csv"
+python3 -I $E/longer.py "$D/S782M.csv"
+python3 -I $E/last-year.py "$D/S782M.csv"
+python3 -I $E/elsewhere.py "$D/S782M.csv" "$D/pacific_coda_data.csv" "$D/DominicaCodas.csv"
+python3 -I $E/by-chance.py "$D/pacific_coda_data.csv" "$D/DominicaCodas.csv"
+python3 -I $E/check.py "$D/S782M.csv" "$D/pacific_coda_data.csv"
+```
+
+Expect R 0.339 (0.280 to 0.423), 0.303 (0.263 to 0.348) for the close calls of the east alone, a pause of 94 ms by the rule between western groups and 183 ms by type 43 inside them against 201 ms seen, p close to .05 for the longer calls, and 62 calls of the clan RI with median gaps 29, 33 and 194 ms. Each takes less than half a minute.
 
 ## Locating a missing click
 
@@ -52823,6 +52854,24 @@ python3 -I experiments/dolphin-buttons/after_reviews.py "$D/table.csv"         #
 ```
 
 `score.py` stops if the SHA-256 of the table differs. Expect `Q1 same block | 3.14 | 1.87 to 5.29`, `Q3 success against near miss | 2.02 | 1.23 to 3.34` and `VERDICT yes`. The second row of the score, `Q2 | 1.92`, is reported but its reading is withdrawn. Fixed seeds, no manual step.
+
+## Jackdaw clock
+
+[T-2682](../theories/current/jackdaw-clock.md) · [plan](jackdaw-clock/plan.md) · [program](jackdaw-clock/score.py), [on invented sound](jackdaw-clock/synthetic.txt), [score](jackdaw-clock/output.txt) · [after the score](jackdaw-clock/posthoc.py), [output](jackdaw-clock/posthoc.txt) · [second count by the same agent](jackdaw-clock/recount.py), [output](jackdaw-clock/recount.txt) · [recount by a second agent](jackdaw-clock/check.py), [output](jackdaw-clock/check.txt) · [corrections after its review](jackdaw-clock/matched.py), [output](jackdaw-clock/matched.txt). Python 3.14, standard library only. Input: four files of [S2682J](../SOURCES.md#s2682j-jackdaw-roosts), 9 MB, kept outside this repository.
+
+```sh
+for f in 33904016:allpsde 33903989:deptime2 33903992:deptime2first 33904007:playbacks; do
+  curl -fsSL "https://ndownloader.figshare.com/files/${f%%:*}" -o "$D/${f#*:}.txt"
+done
+python3 -I experiments/jackdaw-clock/score.py synth "$D" 7 2 0 600 0.9   # = synthetic.txt, about 3 minutes
+python3 -I experiments/jackdaw-clock/score.py score "$D" 0.9             # = output.txt, seconds
+python3 -I experiments/jackdaw-clock/posthoc.py "$D"                     # = posthoc.txt, under 1 minute
+python3 -I experiments/jackdaw-clock/recount.py "$D"                     # = recount.txt, seconds
+python3 -I experiments/jackdaw-clock/check.py "$D"                       # = check.txt, seconds
+python3 -I experiments/jackdaw-clock/matched.py "$D"                     # = matched.txt, about 2 minutes
+```
+
+`score.py` stops if one of its three files differs. Expect `PRIMARY same clock: log odds of leaving next per 10 dB/h 0.55 (-0.24 to 1.33) p=0.0751` and `VERDICT UNDECIDED`. In `S2` of the score and in `H1` the departure is a mixed pair, see [the corrections](jackdaw-clock/plan.md#corrections-after-the-review-24-december-2026). Fixed seeds, no manual step.
 
 ## Dive lead
 
