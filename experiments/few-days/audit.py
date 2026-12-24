@@ -26,6 +26,8 @@ spec = importlib.util.spec_from_file_location("fault_audit", Path.cwd() / "exper
 base = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(base)
 BAND = re.compile(r"(quantile|percentile)\(")
+PLACE = re.compile(r"\[[^\[\]\n]*(?:\.0?25|\.975|\.0?5|\.95|// *(?:20|40|200))\b|\[-?[1-9]\d{1,3}\]|\* *len\(")
+DRAW = re.compile(r"\b(choices?|randrange|randint|integers|multinomial)\(")
 WORD = re.compile(r"(?i)\b(not shown|shown|not supported|supported|pass(?:es|ed)?|fail(?:s|ed)?|held|holds|retired?|inconclusive|undecided|unclear|open|true|false|yes|no|"
                   r"confirmed|refuted|transferred|repeated|advances?|rejected|not met|met|significant|mostly|nothing|excluded|ruled out|above|below|includes?|excludes?)\b")
 NUMBER = re.compile(r"(?<![\w.])[-+−]?(?:\d+\.\d*|\.\d+|\d+)(?:[eE][-+]?\d+)?(?![\w])")
@@ -33,7 +35,7 @@ FEW = 40
 
 
 def taking():
-    """Programs that take a quantile, themselves or through a program that they import or name."""
+    """Programs that take a quantile, or an end by its place in a list and draw at random, themselves or through a program that they import or name."""
     text = {f: Path(f).read_text(errors="replace") for f in base.tracked("*.py")}
     near = {}
     for f in text:
@@ -43,7 +45,7 @@ def taking():
         names = {n.split(".")[-1] + ".py" for m in re.finditer(r"^\s*(?:from\s+([\w.]+)\s+import|import\s+([\w., ]+))", s, re.M) for n in re.split(r"[, ]+", m[1] or m[2])}
         names |= {Path(n).name for n in re.findall(r"[\"']([\w./-]+\.py)[\"']", s)}
         uses[f] = {g for n in names for g in near.get(n, []) if len(near[n]) == 1 or Path(g).parent == Path(f).parent or Path(g).parent.name in s}
-    found = {f for f, s in text.items() if BAND.search(s)}
+    found = {f for f, s in text.items() if BAND.search(s) or PLACE.search(s) and DRAW.search(s)}
     while more := {f for f in text if f not in found and uses[f] & found}:
         found |= more
     return found, set(text)

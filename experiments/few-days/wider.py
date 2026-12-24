@@ -5,11 +5,17 @@ it is too narrow. K = 1 moves those two points outward to the shares of the expa
 Statistician 69, 371): the normal probability of -sqrt(n/(n-1)) t(n-1). K = 0 changes nothing. In both cases the file named by MENDED_LOG says
 which n each band had and which inputs were opened.
 
+Bands taken from a sorted list by position, v[int(.025 * B)] or v[249], are moved in the same way: the source of the program and of the project's
+modules is read, and such a subscript looks up its place through at().
+
 How n is known: draws with replacement of n out of n are counted for each n. A list of B results fits n if n out of n was drawn B times, or a whole
 multiple of B. If several n fit, the smallest one counts."""
+import ast
+import builtins
+import concurrent.futures
+import importlib.machinery
 import multiprocessing
 import multiprocessing.context
-import concurrent.futures
 import os
 import random
 import runpy
@@ -64,6 +70,62 @@ def moved(p, n):
     if not (0 < p <= .1 or .9 <= p < 1):
         return p
     return float(norm.cdf((n / (n - 1)) ** .5 * student.ppf(p, n - 1)))
+
+
+ENDS = (.025, .975, .05, .95, .005, .995, .01, .99)
+
+
+def at(v, index):
+    """v[index()], where the place is moved outward if v is a sorted list of results from few redrawn units and the place is one of the usual ends."""
+    i = index()
+    try:
+        if not isinstance(v, (list, tuple, np.ndarray)) or (size := len(v)) < 100 or type(i) is bool or not np.issubdtype(np.asarray(i).dtype, np.integer):
+            return v[i]
+        places = [int(j) % size for j in np.ravel(i)]
+        want = [min(ENDS, key=lambda e: abs((j + .5) / size - e)) for j in places]
+        if np.ndim(i) > 1 or not all(abs((j + .5) / size - e) <= 2 / size for j, e in zip(places, want)):
+            return v[i]
+        x = np.asarray(v)
+        if x.dtype.kind not in "fiu" or (np.diff(x, axis=0) < 0).any():
+            return v[i]
+    except (TypeError, ValueError, IndexError):
+        return v[i]
+    fit = units(size)
+    note(f"[band n={fit[0] if fit else 0} by place{' several' if len(fit) > 1 else ''}]")
+    if not fit:
+        return v[i]
+    used[0] = True
+    if not K:
+        return v[i]
+    new = [min(max(round(moved(e, fit[0]) * size - .5), 0), size - 1) for e in want]
+    return v[new[0]] if np.ndim(i) == 0 else v[new]
+
+
+class Place(ast.NodeTransformer):
+    """v[index] -> at(v, lambda: index), if the index may be the place of an end: it holds a share such as .025, a product, a division by 20, 40, ..., or is a number."""
+
+    def visit_Subscript(self, node):
+        self.generic_visit(node)
+        i = node.slice
+        whole = lambda x: isinstance(x, ast.Constant) and type(x.value) is int and x.value >= 1 or isinstance(x, ast.UnaryOp) and isinstance(x.op, ast.USub) and whole(x.operand)
+        plain = whole(i) and (abs(ast.literal_eval(i)) >= 4) or isinstance(i, ast.List) and i.elts and all(whole(e) and abs(ast.literal_eval(e)) >= 4 for e in i.elts)
+        share = isinstance(i, (ast.Call, ast.BinOp)) and any(isinstance(x, ast.Constant) and (type(x.value) is float and any(abs(x.value - e) < 1e-9 for e in (*ENDS, 2.5, 97.5))
+                or type(x.value) is int and x.value in (20, 40, 100, 200, 1000)) or isinstance(x, ast.Mult) for x in ast.walk(i))
+        if not isinstance(node.ctx, ast.Load) or not (plain or share) or any(isinstance(x, (ast.NamedExpr, ast.Await, ast.Yield)) for x in ast.walk(i)):
+            return node
+        none = ast.arguments(posonlyargs=[], args=[], kwonlyargs=[], kw_defaults=[], defaults=[])
+        return ast.copy_location(ast.Call(ast.Name("__at__", ast.Load()), [node.value, ast.Lambda(none, i)], []), node)
+
+
+def reread(source, path):
+    return compile(ast.fix_missing_locations(Place().visit(ast.parse(source, path))), path, "exec", dont_inherit=True)
+
+
+builtins.__at__ = at
+as_usual = importlib.machinery.SourceFileLoader.source_to_code
+importlib.machinery.SourceFileLoader.source_to_code = lambda self, data, path, **k: (
+    reread(data, path) if isinstance(data, bytes) and "/repo/" in str(path) and b"[" in data else as_usual(self, data, path, **k))
+runpy._get_code_from_file = lambda *a: (lambda c: c if len(a) == 1 else (c, a[1]))(reread(Path(a[-1]).read_bytes(), str(a[-1])))
 
 
 def quantile(real, scale):

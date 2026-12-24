@@ -38,7 +38,6 @@ Most verdicts stay, because most tests here are far from their limit or ended in
 ## What it cannot show
 
 - Programs whose inputs or libraries I lack, slow ones, and pages without a command.
-- Bands taken from a sorted list by position, without a quantile function. I count these programs but do not run them.
 - Shares of redraws below zero used as a p. They have the same fault and are not mended here.
 - A fairer band is not a new test. Plans were frozen with the usual band, and passed or failed by it. The change says how much weight a verdict can bear.
 - Days that weigh unequally make the band narrower still (#2716). That is not mended here.
@@ -47,3 +46,7 @@ Most verdicts stay, because most tests here are far from their limit or ended in
 ## Seen before this plan
 
 The recount of #2742, which is open and not part of the audit. Four blocks of our own studies in a trial of the runner. None of them takes such a band.
+
+## Added while the run was under way
+
+*25 December 2026, 01:05 Moscow time, before any program of this kind was run with a fairer band.* The plan first left out bands taken from a sorted list by place, such as `v[int(.025 * B)]` or `v[249]`. At least 161 programs do it, most of the older ones among them, so leaving them out would hide much of the project. The helper now moves these places too: it reads the source of a program and looks up such a place with the same rule. That adds 540 blocks of commands. The rules for counting and reading are unchanged. By then I had seen the changed lines of the first 34 programs that use a quantile function, among them that the planned verdict of `tempo-news` changes.
