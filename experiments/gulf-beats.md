@@ -1,6 +1,6 @@
 # Machine beats in the deep Gulf recordings
 
-Owner @crimeacs, with a Claude Code agent. Data check, [#NUM](https://github.com/DenisSergeevitch/whales2human/pull/NUM), 2026-12-24.
+Owner @crimeacs, with a Claude Code agent. Data check, [#2727](https://github.com/DenisSergeevitch/whales2human/pull/2727), 2026-12-24.
 
 Machines keep time, animals do not. **On 34 of 240 days, five minutes of a deep recorder in the Gulf of Mexico hold a sound that repeats exactly** ([source](../SOURCES.md#srhgom-gulf-rockhopper-recordings)). By chance about 2 are expected in each of two bands.
 
