@@ -14,8 +14,10 @@ DEALS, DRAWS, BLOCK, FEW = 4000, 4000, 4, 4
 
 def one(a):
     folder, d = a
-    K, why, e, n = track.day(folder, d)
-    return d, [k[:4] for k in K], why, e, n
+    S = track.slots(folder, d)
+    ends = np.array([q[1] for q in S])
+    K, why, e, n = track.day(folder, d, S)
+    return d, [[*k[:4], ends[np.searchsorted(ends, k[1] - 0.01)] - k[1]] for k in K], why, e, n
 
 
 def make(folder, out, dates):
@@ -23,21 +25,25 @@ def make(folder, out, dates):
     bad = {}
     with Pool(4) as p, open(out + ".csv", "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["date", "stay", "first", "last", "delay", "filled"])
+        w.writerow(["date", "stay", "first", "last", "delay", "filled", "to_file_end"])
         for d, K, why, e, n in p.imap(one, [(folder, d) for d in sorted(dates)]):
-            w.writerows([d, stay[d], f"{x:.1f}", f"{y:.1f}", f"{m:.3f}", f"{q:.2f}"] for x, y, m, q in sorted(K))
+            w.writerows([d, stay[d], f"{x:.1f}", f"{y:.1f}", f"{m:.3f}", f"{q:.2f}", f"{r:.0f}"] for x, y, m, q, r in sorted(K))
             if n:
                 bad[d + "e"], bad[d + "t"], bad[d + "v"] = e, n[0], n[1].astype("f4")
             print(d, json.dumps({k: int(v) for k, v in why.items()}), flush=True)
     np.savez_compressed(out + ".npz", **bad)
 
 
-def load(out):
-    """list of days: date, stay, first, last, delay, filled, block, what allowed() needs"""
+def load(out, seams=True):
+    """list of days: date, stay, first, last, delay, filled, block, what allowed() needs. seams=False: without tracks that end in the last 20 s
+    of a file or within 10 s of the place, 75 s before its end, where two windows of trains are joined"""
     z, D = np.load(out + ".npz"), {}
     for r in csv.DictReader(open(out + ".csv")):
-        D.setdefault((r["date"], r["stay"]), []).append([float(r[k]) for k in ("first", "last", "delay", "filled")])
-    return [(d, s, *np.array(v).T, blocks(np.array(v)[:, 0]), (z[d + "e"], z[d + "t"], z[d + "v"])) for (d, s), v in sorted(D.items())]
+        D.setdefault((r["date"], r["stay"]), []).append([float(r[k]) for k in ("first", "last", "delay", "filled", "to_file_end")])
+    if not seams:
+        D = {k: [t for t in v if t[4] >= 20 and abs(t[4] - 75) > 10] for k, v in D.items()}
+        D = {k: v for k, v in D.items() if v}
+    return [(d, s, *np.array(v).T[:4], blocks(np.array(v)[:, 0]), (z[d + "e"], z[d + "t"], z[d + "v"])) for (d, s), v in sorted(D.items())]
 
 
 def blocks(x):
@@ -211,6 +217,8 @@ def score(out):
     for name, k in (("ends within 2 minutes", dict(near=120.0)), ("ends within 10 minutes", dict(near=600.0)), ("begun under 3 minutes apart", dict(band=(0, 180))), ("begun 3 to 15 minutes apart", dict(band=(180, 900))),
                     ("begun 15 minutes apart or more", dict(band=(900, 1e9))), ("clicks in 70% of the windows or more", dict(least=0.7)), ("lengths dealt over the whole day", dict(whole=True))):
         print("no vote,", name + ":", text(result(*tables(F, **k), stay)))
+    G = load(out, seams=False)
+    print("no vote, without tracks that end at a seam of files or windows:", text(result(*tables(G), [f[1] for f in G])))
     for name, k in (("earlier half of the dates", slice(0, len(F) // 2)), ("later half", slice(len(F) // 2, None))):
         print("no vote,", name + ":", text(result(O[k], D[k], stay[k])))
     G = [(d, s, -y, -x, z, f, b, None) for d, s, x, y, z, f, b, w in F]
