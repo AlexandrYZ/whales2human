@@ -44,3 +44,5 @@ Scored once, [output](gulf.txt) and [whales that are two for certain](gulf-certa
 The two parts of the fourth disagree: +0.50 in one recording, -0.15 (-0.45 to +0.11) for a later whale that comes from behind. We had judged the number of pairs by hours with clicks, and most of those hours held one whale.
 
 **A flaw in the fourth measure, seen after the score.** A later whale from behind is not always another one. A whale that turned back is behind as well, on the opposite way and with its own pace. That makes whales on opposite ways too much alike and can hide a difference. So the fourth measure does not speak against the finding. It does not support it either.
+
+**A second flaw, seen on 24 December.** Two rows of one recording can be one whale that fell silent and began again. With whales of one recording heard at once for two minutes, the fourth measure is -0.11 (-0.38 to +0.12) from 182 and 112 pairs. The verdict stays. The program now does this and prints the planned rule as "the first version".
