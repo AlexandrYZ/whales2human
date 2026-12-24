@@ -9,7 +9,7 @@ Bands taken from a sorted list by position, v[int(.025 * B)] or v[249], are move
 modules is read, and such a subscript looks up its place through at().
 
 How n is known: draws with replacement of n out of n are counted for each n. A list of B results fits n if n out of n was drawn B times, or a whole
-multiple of B. If several n fit, the smallest one counts."""
+multiple of B. If several n fit, the smallest one counts. If none fits, a list of n to the power n results is read as every redraw of n units."""
 import ast
 import builtins
 import concurrent.futures
@@ -42,7 +42,7 @@ def drawn(n, size):
         size = size if size is None or isinstance(size, tuple) else tuple(size) if hasattr(size, "__len__") else int(size)
     except (TypeError, ValueError):
         return
-    if n < 2:
+    if n < 3:                                                      # two sides are a coin, as in a sign flip, not two days
         return
     if used[0]:                                                    # a new round of draws after a band was taken
         whole.clear(), single.clear()
@@ -62,7 +62,7 @@ def units(length):
         fit = sorted(n for n, c in have.items() if 1 <= (r := c / length) and (r < 1.12 or abs(r - round(r)) < 1e-9))
         if fit:
             return fit
-    return []
+    return [n for n in range(4, 9) if length == n ** n]            # every possible redraw listed once, product(days, repeat=n)
 
 
 def moved(p, n):

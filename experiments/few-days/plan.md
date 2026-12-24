@@ -50,3 +50,12 @@ The recount of #2742, which is open and not part of the audit. Four blocks of ou
 ## Added while the run was under way
 
 *25 December 2026, 01:05 Moscow time, before any program of this kind was run with a fairer band.* The plan first left out bands taken from a sorted list by place, such as `v[int(.025 * B)]` or `v[249]`. At least 161 programs do it, most of the older ones among them, so leaving them out would hide much of the project. The helper now moves these places too: it reads the source of a program and looks up such a place with the same rule. That adds 540 blocks of commands. The rules for counting and reading are unchanged. By then I had seen the changed lines of the first 34 programs that use a quantile function, among them that the planned verdict of `tempo-news` changes.
+
+## Added after the run
+
+*25 December 2026, 02:20 Moscow time, after all results were known.*
+
+- **Two mistakes in the helper were mended and the affected blocks ran again.** It took a draw of two sides, as in a sign flip, for two redrawn days (42 blocks). It missed programs that list every possible redraw once instead of drawing at random (15 blocks). Both were found by reading the flagged lines. The first had only made false hits.
+- **Two commands were run by hand:** two steps of `unseen-turns/score.py`, too slow for 25 s, because its second program was flagged, and `coda_819_revise.py`, which the runner did not start.
+- **The second check** leaves out each unit in turn and uses the t distribution ([second.py](second.py)), because most programs do not print values per day. It was done for the three studies marked "changes".
+- **"Changes" includes one planned number that is not the verdict:** the smallest effect that T-34 would have noticed.

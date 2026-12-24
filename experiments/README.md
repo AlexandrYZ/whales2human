@@ -41960,3 +41960,4 @@ Expected output:
 
 A second implementation written only from the [plan](voice-quorum-plan.md) reproduced the numbers. It excluded sw078b, sw114a and sw115b for lacking a signature, which changes no cue.
 
+[T-NEW · Which verdicts rest on too narrow a band from a few redrawn days?](few-days/README.md)
