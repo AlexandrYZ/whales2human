@@ -24,14 +24,22 @@ No program of the author was opened: step 1 came back at the first run (`reprodu
 - **Wrong day: interval includes 0 in 74.7% (course), 86.5% (depth), 92.5% (pace), required 95%.** Two causes.
   (a) The requirement cannot be met: a forecast with a weight fitted on chance makes the error *larger*, so the interval lies wholly below 0 in about 10% of worlds of pure noise even with aligned partners (`gate-repair.txt`, last lines).
   (b) The 2,000 matchings are not 2,000 worlds. They reuse one set of values, and a test whale has a median of 3 or 4 other days to choose from (185 to 192 whales have one). In made-up worlds with the 2 h memory (300 data sets, 200 matchings each) the share that includes 0 ran from 36% (5th percentile) to 93% (75th) for course, 11% to 93% for depth, 11% to 91% for pace; 14%, 22% and 8% of the data sets reached 95%.
-  The harmful side is an interval wholly above 0: 12.8% for course, 0.2% for depth, 1.9% for pace, where 2.5% is expected. For course a wrong day can therefore look like a small gain (median +0.2%, 97.5th percentile +1.6%), and that needs a repair.
+  The harmful side is an interval wholly above 0: 12.8% for course, 0.2% for depth, 1.9% for pace, where 2.5% is expected. For course a wrong day can therefore look like a small gain (median +0.2%, 97.5th percentile +1.6%), and that needed a repair (R1, below).
 
-## Proposed repair (2026-12-24, chosen on made-up worlds and wrong days only; not yet accepted)
+## After the amendment (2026-12-24, before any score)
+
+- **The repair is accepted** in [the amendment](../amendment.md) and gives the verdict. The first rule is printed beside it, without a vote.
+- `gate.py --repair` was run again and prints all four outcomes. "Stands" came out as in the first run. **"Falls" in 0.0% of all finding worlds** (at most 5% allowed). Course at 35% of the variance stays failed (69.0%, 80% asked).
+- **"Weakened" is no proof of a memory.** In worlds with only a 24 h wave it appears in 10% (course), 21% (depth) and 18% (pace). The amendment sets no limit for it.
+- Wrong days: each matching gets its p from its rank among the 2,000. "Stands" is then at most 5% by construction, so it is no evidence. For course the two readings are shown apart, because they use different whales.
+- `gate.txt` is the first gate, unchanged.
+
+## The repair (2026-12-24, chosen on made-up worlds and wrong days only; accepted, see above)
 
 - **R1.** "Stands" and "weakened" also need G2 to beat partners from wrong days on the same whales, weights refitted: p = (1 + matchings at least as good) / 2,001 below .05. Otherwise "undecided", or "falls" if the upper end is below half of G0.
 - **R2.** Course gets the weaker of two verdicts: its zero kept (the plan's reading), and each deployment's steady velocity removed (a two-component velocity fitted to the other station-days, seen along the whale's tangent). The second reading alone is not enough: rival B then stands in about 10%.
-- **R3.** The wrong-day requirement becomes the one part 1 uses: "stands" in at most 5% of matchings. With R1 this holds by construction, so it is no longer evidence; the evidence is the rival worlds.
+- **R3.** The wrong-day requirement of the plan is withdrawn, not passed. With R1 a wrong day cannot "stand" by construction; the evidence is the rival worlds.
 - **R4.** Course stays below 80% at a share of 35% (69%). It reaches 80.7% at 45% and 90.3% at 55%, the share whose G0 matches the published one. The failed requirement stays reported as failed. If course comes out "undecided", that says nothing against the finding.
 
 Both parts of the repair can only take a "stands" away. New random numbers were used for `gate-repair.txt`. Also tried and not taken: setting negative weights to 0 (no effect on false "stands" for course).
-`again.py --score` prints the frozen rule and the repair side by side.
+`again.py --score` prints the repaired verdict and the first rule beside it.

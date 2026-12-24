@@ -1,8 +1,8 @@
 """Do whales heard 0.2 to 1.5 hours earlier still foretell the next one, once each
 deployment has its own mean (G1) and the clock is taken out (G2)?
 
-Written from ../plan.md, part 2, without reading the author's programs.
-Rules the plan left open are in notes.md.
+Written from ../plan.md, part 2, without reading the author's programs. The verdict is the one of
+../amendment.md; the first rule, of the plan, is printed beside it. Rules the plan left open are in notes.md.
 
     python3 experiments/accepted-again/hour/again.py --reproduce        step 1 only
     python3 experiments/accepted-again/hour/again.py --score --made-up  the whole report on invented values
@@ -203,7 +203,7 @@ def interval(error, square, groups, seed=1, draws=DRAWS):
 
 
 def verdict(g0, g2, low, high):
-    """The plan's four verdicts. "Excludes 0" is read as wholly above 0; wholly below 0 falls."""
+    """The first rule: the plan's four verdicts. "Excludes 0" is read as wholly above 0; wholly below 0 falls."""
     if low > 0:
         return "stands" if g2 >= g0 / 2 else "weakened"
     return "falls" if high < 0 or high < g0 / 2 else "undecided"
@@ -213,7 +213,7 @@ ORDER = ("falls", "undecided", "weakened", "stands")
 
 
 def repaired(g0, g2, low, high, p):
-    """Proposed repair: an interval above 0 counts only if G2 also beats partners from wrong days (p < .05)."""
+    """The rule of the amendment (R1): an interval above 0 counts only if G2 also beats partners from wrong days (p < .05)."""
     v = verdict(g0, g2, low, high)
     return v if low <= 0 or p < 0.05 else ("falls" if high < g0 / 2 else "undecided")
 
@@ -271,7 +271,7 @@ def stand_ins(development, test):
 
 
 def wrong_day_p(development, test, y_dev, y_test, strangers, a, draws, seed=8):
-    """Proposed repair: does G2 beat the same whales' G2 with partners from wrong days?
+    """R1 of the amendment: does G2 beat the same whales' G2 with partners from wrong days?
     Per world p = (1 + matchings at least as good) / (draws + 1), weights refitted every time."""
     values = []
     for side, y in ((development, y_dev), (test, y_test)):
@@ -340,7 +340,7 @@ def score(made_up):
         for t in tables.values():
             for m in MEASURES:
                 t[m] = np.where(np.isfinite(t[m]), gate.finding(t, m, 1, rng)[:, 0], np.nan)
-    verdicts, repairs = {}, {}
+    verdicts, firsts = {}, {}
     for far in (False, True):
         print("\nFAR VARIANT: partners too far away to be the same whale (no vote)" if far else "ALL PARTNERS")
         for m in MEASURES:
@@ -355,11 +355,8 @@ def score(made_up):
                 print(f"  {name}: {s.with_value} whales with a value, {s.with_value - len(s.rows)} dropped (fewer than 5 other days), "
                       f"{s.scored.sum()} scored, {(~s.has_extra[s.scored]).sum()} of them without 10 clock whales (c = 0)")
             print(f"  weights G0 {r['G0']['w'][0]:.3f}, G1 {r['G1']['w'][0]:.3f}, G2 {r['G2']['w'][0]:.3f}, clock weight a {r['a'][0]:.3f}")
-            v = show("PRIMARY, by site and week", r, test)
-            print(f"  VERDICT {v}{'' if not far and m != 'vertical_speed' else ' (no vote)'}")
-            if not far:
-                verdicts[m] = v
-            # proposed repair (notes.md): wrong-day rank, and for course the weaker of two readings
+            first = show("PRIMARY, by site and week", r, test)
+            # the amendment: wrong-day rank (R1), and for course the weaker of two readings (R2)
             readings = [("zero kept" if m == "course" else "as above", {})] + ([("steady velocity removed", {"centre": "velocity"})] if m == "course" else [])
             found = []
             for label, options in readings:
@@ -367,13 +364,13 @@ def score(made_up):
                 strangers = stand_ins(d2, t2)
                 p, seen, wrong = wrong_day_p(d2, t2, tables["development"][m][d2.rows][:, None], tables["test"][m][t2.rows][:, None],
                                              strangers, r2["a"], 2000)
-                found.append(repaired(*show("  repair: " + label, r2, t2, numbers_only=True), p[0]))
+                found.append(repaired(*show("  reading: " + label, r2, t2, numbers_only=True), p[0]))
                 print(f"    against wrong days, {strangers[1].usable.sum()} of {len(strangers[1].ours)} whales: G2 {100 * seen[0]:+.1f}%, "
                       f"wrong days {100 * np.median(wrong):+.1f}% (95th percentile {100 * np.quantile(wrong, .95):+.1f}%), p = {p[0]:.4f}: {found[-1]}")
             v = min(found, key=ORDER.index)
-            print(f"  VERDICT UNDER THE PROPOSED REPAIR {v}")
+            print(f"  VERDICT {v.upper()}{'' if not far and m != 'vertical_speed' else ' (no vote)'}; by the first rule: {first}")
             if not far:
-                repairs[m] = v
+                verdicts[m], firsts[m] = v, first
             show("station-days drawn", r, test, groups="station_day")
             # time-ordered halves: the station-days of each deployment, first half and second half
             second = np.zeros(len(t["date"]), bool)
@@ -396,11 +393,12 @@ def score(made_up):
                 sensitivities += [("course centred too", {"centre": True})]
             for label, options in sensitivities:
                 _, other, r2 = run(**options)
-                print(f"  {label}: {show(label, r2, other)} (no vote)")
-    for rule, found in (("frozen rule", verdicts), ("proposed repair", repairs)):
+                print(f"  {label}: {show(label, r2, other)} by the first rule (no vote)")
+    for rule, found in (("the verdict", verdicts), ("by the first rule", firsts)):
         votes = [found[m] for m in ("course", "depth", "pace")]
         print(f"\nREADME sentence, {rule} (course, depth, pace: {', '.join(votes)}): "
               + ("stands" if votes.count("stands") >= 2 and "falls" not in votes else "does not stand as written"))
+    print("\"Falls\" means: at most half of the published gain is left once deployment and clock are taken out. It does not mean \"no memory\".")
 
 
 if __name__ == "__main__":

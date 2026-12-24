@@ -1,8 +1,8 @@
-"""The real score of part 1. Run only after gate.txt and notes.md are committed.
+"""The real score of part 1. Run only after gate.txt and notes.md are committed. Rules: ../plan.md and ../amendment.md.
 
     python score.py CLICK_DIR GEOMETRY.json --recorder AMAR705 --out PAIRS.csv [--sensitivities]
 
---sensitivities adds S0 (the constants as first planned) to S4. S5 (all recordings of ten station-days) is a
+--sensitivities adds S0 (the constants as first planned) to S4 and S6 (twins of a longer train dropped). S5 (all recordings of ten station-days) is a
 second call on another click directory with --days day,day,...
 """
 import argparse, csv, json, pathlib
@@ -44,11 +44,9 @@ class Case:
         seen = float(V.ratio(term.sum(), np.abs(term).sum())); drawn = draws.scores(za, table[:, 2], table_z)
         return seen, drawn, V.p_of(seen, drawn)
 
-
     def against_days(self, za, zb, table_z, other_z):
-        """The added test: both whales of a pair are replaced in turn, whole station-days are redrawn."""
-        a, size_a = V.expected(self.table, za, table_z, len(za)); b, size_b = V.expected(self.other, zb, other_z, len(za))
-        return V.day_difference(self.cos * za * zb, a + b, size_a + size_b, self.day, len(self.days), self.weights)
+        """The added test in its two forms, whole station-days redrawn."""
+        return V.against_strangers(self.cos, za, zb, self.table, table_z, self.other, other_z, self.day, len(self.days), self.weights)
 
 
 def pct(x):
@@ -63,12 +61,17 @@ def report(case, full=True):
     za, zb = V.clip(r[:, 3], r[:, 4]), V.clip(r[:, 5], r[:, 6])
     g = case.tests(za, zb); n = len(case.days)
     seen, drawn, p = case.chance(case.draws, case.table, za, zb, V.clip(case.table[:, 3], case.table[:, 4]))
-    gap, ci_gap, p_day = case.against_days(za, zb, V.clip(case.table[:, 3], case.table[:, 4]), V.clip(case.other[:, 3], case.other[:, 4]))
-    share = float(case.twins.mean()); word, five = V.verdict(g, p, p_day, share)
-    print(f"  S {g['S']:+.3f} ({g['ci'][0]:+.3f} to {g['ci'][1]:+.3f}); {len(r)} pairs, {n} station-days; verdict by the rules: {word} (five conditions of 'stands': {five})")
+    forms = case.against_days(za, zb, V.clip(case.table[:, 3], case.table[:, 4]), V.clip(case.other[:, 3], case.other[:, 4]))
+    share = float(case.twins.mean()); a = V.verdict_a(g); b, five = V.verdict_b(g, p, forms[0][2], forms[1][2], share)
+    print(f"  S {g['S']:+.3f} ({g['ci'][0]:+.3f} to {g['ci'][1]:+.3f}); {len(r)} pairs, {n} station-days")
+    print(f"  A, does the measurement come back from separate code: {a.upper()}" + (" (undecided if compare.py finds too few trains)" if full else ""))
+    print(f"  B, do whales of one recording beat strangers of the same hour: {b.upper()} (five conditions of 'stands': {five})")
+    if full:
+        print(f"  README row, if this is the main sample: {V.row(a, b)}")
     print(f"  strangers of the same hour: p {p:.4f}, score of these {len(case.draws.use)} pairs {seen:+.3f}, strangers {pct(drawn)}")
-    print(f"  S minus strangers, whole days redrawn: {gap:+.3f} ({ci_gap[0]:+.3f} to {ci_gap[1]:+.3f}), p_day {p_day:.4f} (must be below {V.DAY_CUT}), "
-          f"{len(np.union1d(case.table[:, 0], case.other[:, 0]))} pairs with a stranger for one of the two")
+    for name, (gap, ci, p_day) in zip(("all pairs", "same pairs only"), forms):
+        print(f"  S minus strangers, whole days redrawn, {name}: {gap:+.3f} ({ci[0]:+.3f} to {ci[1]:+.3f}), p_day {p_day:.4f} (must be below {V.DAY_CUT})")
+    print(f"  {len(np.union1d(case.table[:, 0], case.other[:, 0]))} pairs with a stranger for one of the two")
     if not full:
         return g
     for name in ("same", "opposite"):
@@ -76,7 +79,7 @@ def report(case, full=True):
         print(f"  plain product, {name} side: {g[name]:+.3f} ({ci[0]:+.3f} to {ci[1]:+.3f}), {int((b > 0).sum())} station-days")
     print(f"  twins flagged: {int(case.twins.sum())} ({share:.1%}); S without them {g['S_no_twins']:+.3f} ({g['ci_no_twins'][0]:+.3f} to {g['ci_no_twins'][1]:+.3f})")
     print(f"  halves in time: {g['halves'][0]:+.3f}, {g['halves'][1]:+.3f}")
-    print(f"  without the two heaviest days {[case.days[k] for k in g['heavy']]}: {g['S_no_two']:+.3f} ({g['ci_no_two'][0]:+.3f} to {g['ci_no_two'][1]:+.3f})")
+    print(f"  without the two heaviest days (no vote in A) {[case.days[k] for k in g['heavy']]}: {g['S_no_two']:+.3f} ({g['ci_no_two'][0]:+.3f} to {g['ci_no_two'][1]:+.3f})")
     top, low = g["top"], g["low"]; h = int(low.argmax())
     print(f"  without the heaviest: {float(V.ratio(top.sum() - top[h], low.sum() - low[h])):+.3f}")
     out = V.ratio(top.sum() - top, low.sum() - low)
@@ -100,11 +103,32 @@ def report(case, full=True):
     return g
 
 
-def sample(clicks, geometry, recorders, only=None, how=None, **case):
+def without_twins(trains):
+    """S6: drop a train that is flagged as the twin of a longer train less than 4 degrees away (a surface echo)."""
+    by, gone = {}, set(); long = [x["t"][-1] - x["t"][0] for x in trains]
+    for k, x in enumerate(trains):
+        by.setdefault(x["name"], []).append(k)
+    for members in by.values():
+        order = sorted(members, key=lambda k: (-long[k], k))
+        for q, k in enumerate(order):
+            for j in order[:q]:                              # every longer train of the recording
+                x, y = trains[k], trains[j]; lo, hi = max(x["t"][0], y["t"][0]), min(x["t"][-1], y["t"][-1])
+                if hi - lo < T.TOGETHER or abs(float(T.wrap(T.at(x, (lo + hi) / 2) - T.at(y, (lo + hi) / 2)))) >= 4:
+                    continue
+                index, control = V.twin(x["t"], y["t"])
+                if index >= 0.5 and control < 0.2:
+                    gone.add(k); break
+    return [x for k, x in enumerate(trains) if k not in gone]
+
+
+def sample(clicks, geometry, recorders, only=None, how=None, drop_twins=False, **case):
     trains = []
     for r, geo in zip(recorders, geometry):
         A = np.array(json.loads(pathlib.Path(geo).read_text())["A"])
         trains += T.collect(G.read(clicks, r), A, only, **(how or {}))[0]
+    if drop_twins:
+        many = len(trains); trains = without_twins(trains)
+        print(f"  {many - len(trains)} of {many} trains dropped as twins of a longer train")
     return Case(trains, **case)
 
 
@@ -124,11 +148,12 @@ if __name__ == "__main__":
             w.writerow("recording station_day begin end cosine drift_1 error_1 drift_2 error_2 azimuth_1 azimuth_2 twin_index twin_control".split())
             for r, d, lag in zip(main.rows, main.day, main.lags):
                 x, y = main.trains[int(r[0])], main.trains[int(r[1])]; m = (r[7] + r[8]) / 2
-                w.writerow([x["name"], main.days[d], *(f"{v:.1f}" for v in r[7:9]), f"{r[2]:.4f}", *(f"{v * 60:.4f}" for v in r[3:7]),
+                w.writerow([x["name"], main.days[d], *(f"{v:.1f}" for v in r[7:9]), f"{r[2]:.4f}", *(f"{v * 60:.6f}" for v in r[3:7]),
                             f"{T.at(x, m) % 360:.1f}", f"{T.at(y, m) % 360:.1f}", f"{lag[0]:.3f}", f"{lag[1]:.3f}"])
     if a.sensitivities:
         for name, how, case in (("S0 constants of the plan as first written", T.PLANNED, {}), ("S1 threshold 11 dB", dict(db=11.0), {}), ("S1 threshold 17 dB", dict(db=17.0), {}),
                                 ("S2 gate 3 degrees", dict(gate=3.0), {}), ("S2 gate 6 degrees", dict(gate=6.0), {}),
                                 ("S3 pairs 20 degrees apart", {}, dict(apart=20.0)),
-                                ("S4 blocks of 20 s", {}, dict(block=20.0)), ("S4 blocks of 60 s", {}, dict(block=60.0))):
+                                ("S4 blocks of 20 s", {}, dict(block=20.0)), ("S4 blocks of 60 s", {}, dict(block=60.0)),
+                                ("S6 twins of a longer train under 4 degrees away dropped", {}, dict(drop_twins=True))):
             print(name); report(sample(*where, how=how, **case), full=False)

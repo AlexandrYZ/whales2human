@@ -10,7 +10,7 @@ import trains as T
 DRAWS, BOOT, CHUNK = 2000, 10000, 500
 NEAR, HOUR, DAY_LOW, DAY_HIGH = 20.0, 1.5, 3, 15
 PUBLISHED = 0.33
-DAY_CUT = 0.025                       # for p_day; set on made-up worlds only
+DAY_CUT = 0.025                       # for both forms of p_day; set on made-up worlds only
 
 
 def ratio(a, b):
@@ -147,6 +147,19 @@ def day_difference(term, strange, strange_size, day, n, weights):
     return float(ratio(top.sum(), low.sum()) - ratio(a.sum(), b.sum())), tuple(np.percentile(d, [2.5, 97.5])), (1 + int(np.sum(d <= 0))) / (len(d) + 1)
 
 
+def against_strangers(cos, za, zb, table, zt, other, zo, day, n, weights):
+    """The two forms of the added test, each as day_difference gives it. Both whales of a pair are replaced in turn.
+
+    First: S of all pairs against the strangers' score of the pairs that have one.
+    Second (amendment): on the same pairs; a pair's own term counts once for each of its whales that has a stranger.
+    """
+    m = len(za); term = cos * za * zb
+    a, size_a = expected(table, za, zt, m); b, size_b = expected(other, zb, zo, m)
+    has = lambda t: (np.bincount(t[:, 0].astype(int), minlength=m) > 0).astype(float)
+    return (day_difference(term, a + b, size_a + size_b, day, n, weights),
+            day_difference(term * (has(table) + has(other)), a + b, size_a + size_b, day, n, weights))
+
+
 # ---------- score and interval ----------
 
 def day_sums(term, day, n):
@@ -190,16 +203,39 @@ def tests(cos, za, zb, day, n, twins, weights, cache):
     return got
 
 
-def verdict(got, p, p_day, twin_share):
-    """The rules of the plan, and p_day beside its p (stricter, see notes.md).
+def verdict_a(got):
+    """Does the measurement come back from separate code? (amendment, question A)
 
+    The one rule that needs the author's table, enough trains, is checked in compare.py after the score.
+    """
+    half = PUBLISHED / 2
+    if (got["ci"][0] > 0 and got["S"] >= half and got["opposite"] < 0 and got["ci_no_twins"][0] > 0
+            and min(got["halves"]) > 0):
+        return "reproduced"
+    return "not reproduced" if got["ci"][1] < half else "undecided"
+
+
+def verdict_b(got, p, p_day, p_same, twin_share):
+    """Do whales of one recording beat strangers of the same hour? (amendment, question B)
+
+    The rules of the plan, with both forms of p_day beside its p. It never says 'falls'.
     'stands' asks for its own five conditions AND none of the marks of 'weakened'.
     The second value says whether the five conditions alone are met.
     """
-    first = got["ci"][0] > 0; second = p < 0.05 and p_day < DAY_CUT; third = got["ci_no_twins"][0] > 0
+    first = got["ci"][0] > 0; third = got["ci_no_twins"][0] > 0
+    second = p < 0.05 and p_day < DAY_CUT and p_same < DAY_CUT
     five = first and second and third and got["opposite"] < 0 and min(got["halves"]) > 0
     if not (first and second and third):
-        return "falls", five
+        return "undecided", five
     weak = (got["S"] < PUBLISHED / 2 or not got["ci_no_two"][0] > 0 or not min(got["halves"]) > 0
             or not got["opposite"] < 0 or twin_share >= 0.20)
     return ("weakened" if weak else "stands"), five
+
+
+def row(a, b):
+    """What the README row becomes."""
+    if a == "reproduced":
+        return {"stands": "the row stands", "weakened": "weakened"}.get(
+            b, "measured again by separate code; not shown to beat strangers of the same hour, "
+               "in a test that would miss a true finding about half the time")
+    return "the row falls" if a == "not reproduced" else "undecided"

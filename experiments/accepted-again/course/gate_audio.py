@@ -124,13 +124,13 @@ def judge(kind, got, A):
         obs = float(V.ratio((rows[u, 2] * za[u] * zb[u]).sum(), np.abs(rows[u, 2] * za[u] * zb[u]).sum()))
         p = V.p_of(obs, d.scores(za, table[:, 2], V.clip(table[:, 3], table[:, 4])))
         other = V.strangers(trains, V.swapped(rows))
-        x, sx = V.expected(table, za, V.clip(table[:, 3], table[:, 4]), len(za)); y, sy = V.expected(other, zb, V.clip(other[:, 3], other[:, 4]), len(za))
-        p_day = V.day_difference(rows[:, 2] * za * zb, x + y, sx + sy, dp, len(used), V.boot_weights(len(used)))[2]
+        p_day, p_same = (x[2] for x in V.against_strangers(rows[:, 2], za, zb, table, V.clip(table[:, 3], table[:, 4]), other,
+                                                           V.clip(other[:, 3], other[:, 4]), dp, len(used), V.boot_weights(len(used))))
     else:
-        d, p, p_day = None, 1.0, 1.0
-    word, five = V.verdict(r, p, p_day, flag.mean())
+        d, p, p_day, p_same = None, 1.0, 1.0, 1.0
+    a, (word, five) = V.verdict_a(r), V.verdict_b(r, p, p_day, p_same, flag.mean())
     print(f"  S {r['S']:+.2f} ({r['ci'][0]:+.2f} to {r['ci'][1]:+.2f}), same {r['same']:+.2f}, opposite {r['opposite']:+.2f}, "
-          f"without twins ({r['ci_no_twins'][0]:+.2f} to {r['ci_no_twins'][1]:+.2f}), p {p:.4f}, p_day {p_day:.4f} on {0 if d is None else len(d.use)} pairs: {word}, five conditions met: {five}")
+          f"without twins ({r['ci_no_twins'][0]:+.2f} to {r['ci_no_twins'][1]:+.2f}), p {p:.4f}, p_day {p_day:.4f}, on the same pairs {p_same:.4f}; {0 if d is None else len(d.use)} pairs with a stranger. A {a}; B {word}, five conditions met: {five}")
     return signs.mean(), flag.mean(), word == "stands" or five
 
 
@@ -150,4 +150,4 @@ if __name__ == "__main__":
         print(f"REQUIRED sign of drift for 90% of trains, world ({kind}): {r[kind][0]:.1%}", "pass" if r[kind][0] >= 0.9 else "FAIL")
     print(f"REQUIRED copy flagged as twin in 90%, world (c): {r['c'][1]:.0%}", "pass" if r["c"][1] >= 0.9 else "FAIL")
     for kind in "ad":
-        print(f"REQUIRED no 'stands' in world ({kind}):", "FAIL" if r[kind][2] else "pass")
+        print(f"REQUIRED B not 'stands' in world ({kind}):", "FAIL" if r[kind][2] else "pass")

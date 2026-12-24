@@ -88,9 +88,9 @@ def finding(t, measure, worlds, rng, keeps=2.0, share=None):
 
 # ---------------------------------------------------------------- real values, wrong day
 
-def wrong_partners(tables, measure, worlds, rng):
+def wrong_partners(tables, measure, worlds, rng, centre=None):
     """The whole test, weights refitted, once per matching. Returns G0, G2 and G2's interval."""
-    sides = {n: again.Side(tables[n], measure) for n in tables}
+    sides = {n: again.Side(tables[n], measure, centre=centre) for n in tables}
     wrong = {}
     for n, s in sides.items():
         w = wrong[n] = again.WrongDays(s)
@@ -134,37 +134,60 @@ def planted(tables, make, worlds, rng, far):
     return stands
 
 
-def repaired_stands(tables, m, make, worlds, rng, matchings=199):
-    """"Stands" under the proposed repair of notes.md, per world."""
+def repaired(tables, m, make, worlds, rng, matchings=199):
+    """The verdict of ../amendment.md for every world, and the median G0."""
     y = {n: make(tables[n], m, worlds, rng) for n in ("development", "test")}
-    stands, g0 = np.ones(worlds, bool), None
+    found, middle = [], None
     for centre in ((None, "velocity") if m == "course" else (None,)):
         sides = [again.Side(tables[n], m, centre=centre) for n in ("development", "test")]
         values = [y[n][s.rows] for n, s in zip(("development", "test"), sides)]
         r = again.steps(*sides, *values)
-        g = {s: again.gain(r[s]["error"], r[s]["square"]) for s in ("G0", "G2")}
-        g0 = g["G0"] if g0 is None else g0
-        low, _ = again.interval(r["G2"]["error"], r["G2"]["square"], sides[1].t["week"][sides[1].scored])
+        g0, g2 = (again.gain(r[s]["error"], r[s]["square"]) for s in ("G0", "G2"))
+        middle = np.median(g0) if middle is None else middle
+        low, high = again.interval(r["G2"]["error"], r["G2"]["square"], sides[1].t["week"][sides[1].scored])
         p, _, _ = again.wrong_day_p(*sides, *values, again.stand_ins(*sides), r["a"], matchings)
-        stands &= again.is_standing(g["G0"], g["G2"], low) & (p < 0.05)
-    return stands, np.median(g0)
+        found.append([again.repaired(*w) for w in zip(g0, g2, low, high, p)])
+    return [min(v, key=again.ORDER.index) for v in zip(*found)], middle
+
+
+def shares(verdicts):
+    return {w: 100 * np.mean([v == w for v in verdicts]) for w in again.ORDER}
+
+
+def spell(share):
+    return ", ".join(f"{w} {share[w]:.1f}%" for w in again.ORDER[::-1])
 
 
 def repair(worlds):
-    """The proposed repair, put through the same worlds. Real values are not used."""
+    """The rule of ../amendment.md, put through the same worlds."""
     tables = {n: again.load(n) for n in again.SUMS}
-    print(f"Proposed repair (notes.md), {worlds} worlds each: G2 must also beat partners from wrong days (p < .05, 199 matchings a world);"
-          "\ncourse must stand both with its zero kept and with each deployment's steady velocity removed")
+    print(f"The rule of ../amendment.md, {worlds} worlds each: G2 must also beat partners from wrong days (p < .05, 199 matchings a world);"
+          "\ncourse gets the weaker of two readings, its zero kept and each deployment's steady velocity removed")
     fixed = lambda *a: offsets(*a, fixed=True)
     of_size = lambda share: lambda *a: finding(*a, share=share)
-    worlds_of = [("Rival A", offsets, 5, True), ("Rival A, same size", fixed, 5, True), ("Rival B", clock, 5, True)]
-    worlds_of += [(f"Finding, {100 * s:.0f}% of the variance", of_size(s), 80, False) for s in (.35, .45, .55)]
-    for k, (name, make, limit, at_most) in enumerate(worlds_of):
+    # name, maker, limits for "stands" (at most, at least) and for "falls" (at most)
+    worlds_of = [("Rival A", offsets, 5, None, None), ("Rival A, same size", fixed, 5, None, None), ("Rival B", clock, 5, None, None)]
+    worlds_of += [(f"Finding, {100 * s:.0f}% of the variance", of_size(s), None, 80, 5) for s in (.35, .45, .55)]
+    for k, (name, make, most, least, fall) in enumerate(worlds_of):
         for i, m in enumerate(("course", "depth", "pace")):
-            stands, g0 = repaired_stands(tables, m, make, worlds, np.random.default_rng([20261225, k, i]))
-            share = 100 * stands.mean()
-            print(f"  {'PASS' if (share <= limit if at_most else share >= limit) else 'FAIL'}  {name}, {m}: stands {share:.1f}% "
-                  f"(required {'at most' if at_most else 'at least'} {limit}%), median G0 {100 * g0:+.1f}%", flush=True)
+            v, g0 = repaired(tables, m, make, worlds, np.random.default_rng([20261225, k, i]))
+            share = shares(v)
+            print(f"{name}, {m}: {spell(share)}; median G0 {100 * g0:+.1f}%")
+            for word, limit, good in (("stands", most, "at most"), ("stands", least, "at least"), ("falls", fall, "at most")):
+                if limit is not None:
+                    ok = share[word] <= limit if good == "at most" else share[word] >= limit
+                    print(f"  {'PASS' if ok else 'FAIL'}  \"{word}\" {share[word]:.1f}% (required {good} {limit}%)")
+            sys.stdout.flush()
+    print("\nReal values, partners from a wrong day. Each matching is ranked among the others for its p, so \"stands\" and \"weakened\" "
+          "together\ncannot pass 5%: this holds by construction and is no evidence (amendment, R3). The requirement of the plan is withdrawn, not passed.")
+    for k, m in enumerate(("course", "depth", "pace")):
+        for label, centre in ((("zero kept", None), ("steady velocity removed", "velocity")) if m == "course" else (("", None),)):
+            print(f"  {m} {label}")
+            g0, g2, low, high = wrong_partners(tables, m, worlds, np.random.default_rng([20261225, 9, k]), centre)
+            p = np.array([(g2 >= g).sum() for g in g2]) / worlds                  # the matching itself is counted
+            v = [again.repaired(*w) for w in zip(g0, g2, low, high, p)]
+            print(f"  WRONG DAY, {(m + ' ' + label).strip()}: {spell(shares(v))}; by the first rule: {spell(shares([again.verdict(*w) for w in zip(g0, g2, low, high)]))}")
+            sys.stdout.flush()
     print("\nWhy \"G2's interval includes 0 in 95% of wrong-day matchings\" cannot be met: values that are pure noise, aligned partners")
     for m in ("course", "depth", "pace"):
         rng = np.random.default_rng([20261225, 99])
@@ -217,6 +240,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--worlds", type=int, default=2000)
     p.add_argument("--no-far", action="store_true")
-    p.add_argument("--repair", action="store_true", help="the proposed repair instead of the frozen gate")
+    p.add_argument("--repair", action="store_true", help="the rule of the amendment instead of the first rule")
     o = p.parse_args()
     repair(o.worlds) if o.repair else main(o.worlds, not o.no_far)

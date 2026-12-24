@@ -1,12 +1,32 @@
 # Notes on part 1, written before the real score
 
-2026-12-24, before any product of two real drifts of one recording was formed. The specification is [the plan](../plan.md), section "Part 1". Programs by Claude Opus 5.6.
+2026-12-24, before any product of two real drifts of one recording was formed. The specification is [the plan](../plan.md), section "Part 1", as changed by [the amendment](../amendment.md). Programs by Claude Opus 5.6.
 
 We did not open `scan.py`, `lander.py`, `far.py`, `heading.py`, `season.py` or their helpers in `experiments/adeon`. We read `far-plan.md`, the first 40 lines of `heading-plan.md`, and the lists of files. Of `far-control.csv`, `heading-recordings.csv` and `heading-days.csv` only the checksum was taken; no row was read.
 
-## The gate failed on one requirement
+## After the amendment (2026-12-24, still before any score)
 
-**The primary sample is too small for the test.** In made-up worlds where the whales do share a course as strongly as published, the frozen test says "stands" in 65% (70% with the five conditions of "stands" alone). The plan asks for 80%. It also says "falls" in 28% of these worlds, so "falls" would mean little. All other requirements pass, see [gate.txt](gate.txt). By the rule of the plan the result of part 1 is then "undecided", whatever the score is.
+There are now two verdicts, A (does the measurement come back) and B (do whales of one recording beat strangers of the same hour). New gate: [gate.txt](gate.txt), 2,000 worlds of each kind.
+
+- **A passes all its requirements.** "Reproduced" in 88.6% of finding worlds, in 0.0 to 2.9% of worlds with independent whales.
+- **B fails one.** Independent whales in a frame that turns: "stands" 2.3%, "weakened" 39.5%, together 41.8% where 5% is allowed. A turning frame drags whales on one side the same way; strangers do not share the turn. The opposite sides are then above 0, but the plan counts that as "weakened" and not as a rejection. **By the amendment B is "undecided" whatever the score is.** We changed nothing.
+- All other worlds stay at 0.7 to 3.1% for B. "Stands" in the finding world: 50.3%.
+
+Rules settled while coding:
+
+- **`p_day` in two forms**, both below 0.025: S of all pairs, and the same pairs as the strangers.
+- **New worlds.** Strength by day: one number between 0 and 0.8 for each station-day, W2 or W3 otherwise. Turning: one drift for each recording, normal, spread 1.5 times the median size of the real drifts, added to all its trains.
+- **S6.** Within a recording a train is dropped if the twin index flags it against any train that lasts longer, with 120 s in common and azimuths less than 4 degrees apart in the middle of that. The longer train may itself be dropped. Dropped trains are no strangers either.
+- **`compare.py`, scores by day:** dates are matched as UTC dates. Rank correlation with shared ranks for ties, p one-sided for agreement.
+- **`compare.py`, enough whales:** for each recording, our distinct whales (kept trains joined within 6 degrees, the rule of the gate), counted at most up to the author's number; the sum over the author's sum must reach 50%. Matched by number, not by direction.
+- The author's table of whales names 139 of our 345 recordings, on 24 of 46 dates, all with two whales or more. Nine other rows are from other sites.
+- The table of pairs now gives drifts and errors to six decimals, so that `compare.py` can rebuild the score.
+
+Tried on invented clicks and tables only. Seen in the author's tables: names and dates of recordings, the smallest whale count, the number of pairs, and the largest absolute drift (3.0, so already divided by the error and cut).
+
+## The first gate failed on one requirement (rules of the plan)
+
+**The primary sample is too small for the test.** In made-up worlds where the whales do share a course as strongly as published, the frozen test says "stands" in 65% (70% with the five conditions of "stands" alone). The plan asks for 80%. It also says "falls" in 28% of these worlds, so "falls" would mean little. All other requirements pass, see [gate-first.txt](gate-first.txt). By the rule of the plan the result of part 1 would be "undecided", whatever the score is; the amendment replaced this rule by A and B.
 
 We tried to repair it. Seven settings of the trains and three forms of the test, compared on made-up worlds only (400 to 600 for each setting), gave at most about 75% while the rival worlds stayed at 5%. With the 2017-2018 season added to the sample the frozen test says "stands" in 72% (74%). Unlisted recordings do not help: of 160 drawn at random from 14,139 (January to mid July 2020), one had a train.
 
@@ -14,7 +34,7 @@ We tried to repair it. Seven settings of the trains and three forms of the test,
 
 The plan replaces whale b by strangers of the same hour and counts how often the strangers score as high. In worlds with only a preferred direction of the site, or one tied to the hour, this gives p < .05 in 36-38% instead of 5%, and the verdict "stands" in 32-33%. The reason: the draws average over many days, the real score does not, so the spread by days is missing.
 
-- **Added, `p_day`:** S minus the score with strangers, where whole station-days are redrawn (10,000 times). Both whales of a pair are replaced in turn. It must be below 0.025, a cut set on made-up worlds. This comes on top of the plan's p < .05, so it can only make "stands" rarer.
+- **Added, `p_day`:** S minus the score with strangers, where whole station-days are redrawn (10,000 times). Both whales of a pair are replaced in turn. It must be below 0.025, a cut set on made-up worlds. This comes on top of the plan's p < .05, so it can only make "stands" rarer. The amendment adds a second form on the same pairs.
 - **Changed:** in the plan's own test all pairs of a day take their strangers from one other day where they can. The version where each pair draws alone is printed beside it.
 
 ## Changes to the constants
@@ -68,6 +88,7 @@ python geometry.py CLICKS/season geometry-amar501.json --recorder AMAR501
 python geometry.py CLICKS/season geometry-amar508.json --recorder AMAR508
 python gate_audio.py AUDIO/705 CLICKS/705 geometry-amar705.json
 python gate_tracks.py CLICKS/705 geometry-amar705.json --recorder AMAR705
+python compare.py --made-up
 python gate_twins.py CLICKS/705 geometry-amar705.json --recorder AMAR705
 python listing.py ALL.csv
 python ten_days.py CLICKS/705 geometry-amar705.json ALL.csv s5-files.csv
@@ -75,7 +96,7 @@ python fetch.py s5-files.csv AUDIO/s5
 python clicks.py s5-files.csv AUDIO/s5 CLICKS/s5
 ```
 
-The score, not run yet:
+The score, not run yet. `compare.py` only after the score is committed:
 
 ```
 python score.py CLICKS/705 geometry-amar705.json --recorder AMAR705 --sensitivities --out pairs-amar705.csv
@@ -84,4 +105,5 @@ python score.py CLICKS/s5 geometry-amar705.json --recorder AMAR705 --days 202007
 python score.py CLICKS/705 geometry-amar705.json --recorder AMAR705 --days 20200706,20200626,20200609,20200608,20200704
 python score.py CLICKS/s5 geometry-amar705.json --recorder AMAR705 --days 20191126,20200504,20200529,20200615,20200620
 python score.py CLICKS/705 geometry-amar705.json --recorder AMAR705 --days 20191126,20200504,20200529,20200615,20200620
+python compare.py pairs-amar705.csv CLICKS/705 geometry-amar705.json --recorder AMAR705
 ```
