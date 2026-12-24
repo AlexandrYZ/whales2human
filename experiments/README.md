@@ -44374,10 +44374,11 @@ python3 way_break.py 2023 2024
 python3 way_noise.py $G
 python3 way_noise.py 2023 2024
 python3 way_edge.py                 # after the reviews: other seeds, one week less, plain counts
+python3 way_width.py                # after #2716: intervals made for few weeks
 python3 way_figure.py way.png
 ```
 
-The first two scores are the planned tests. Expect for another whale **+0.27 (+0.00 to +0.53)** ([output](who/way-inside.txt)) and **+0.21 (+0.04 to +0.37)** ([output](who/way-entrance.txt)). Both together: [output](who/way-both.txt). The tables of spacings come from [the pace](#whose-past-foretells-the-pace), the directions from [the Gulf of Maine](#course-inside-the-gulf-of-maine). No step needs a manual decision.
+The first two scores are the planned tests. Expect for another whale **+0.27 (+0.00 to +0.53)** ([output](who/way-inside.txt)) and **+0.21 (+0.04 to +0.37)** ([output](who/way-entrance.txt)). Both together: [output](who/way-both.txt). These intervals are too narrow. `way_width.py` widens them: expect **-0.142 to +0.667** and **-0.006 to +0.411**, and both together +0.057 to +0.422 ([output](who/way-width.txt)). The tables of spacings come from [the pace](#whose-past-foretells-the-pace), the directions from [the Gulf of Maine](#course-inside-the-gulf-of-maine). No step needs a manual decision.
 
 ## MBARC_FLIP 4-HARP archive feasibility audit (SMBARC)
 
