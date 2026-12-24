@@ -38,8 +38,9 @@ In 2017-2018 it is +0.56 (0.20 to 0.61), but one day, 10 September 2018, has thr
 | --- | ---: | ---: |
 | **Shared course, 2019-2020** | +0.29 (0.17 to 0.43) | **(0.10 to 0.49)** |
 | The same, days in a row as one | (0.15 to 0.45) | (0.06 to 0.56) |
-| Opposite sides | -0.60 (-0.86 to -0.08) | (-1.07 to 0.36), not sure |
+| Opposite sides, 2019-2020 | -0.60 (-0.86 to -0.08) | (-1.07 to 0.36), not sure |
 | Shared course, 2017-2018 | +0.56 (0.20 to 0.61) | (-0.17 to 0.66), not sure |
+| Opposite sides, 2017-2018, 7 days worth 2 equal ones | -0.85 (-1.00 to -0.81) | (-1.24 to -0.73) |
 
 So "reproduced" means here: the likeness is above zero and near the published size. How strong it is stays open. In #2716 the published value of the same season, in other units and with distances, just reaches zero when widened (-0.01 to 0.32).
 
