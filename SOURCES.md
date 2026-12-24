@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-24 | @AlexandrYZ · [#2644](https://github.com/DenisSergeevitch/whales2human/pull/2644) | [T-2644 · Double gaps in the Gulf](experiments/gulf-midpoint/plan.md) | Reuse [SRHGOM](#srhgom-gulf-rockhopper-recordings) from BOEM, Cornell, WHOI and NOAA NCEI. Compare midpoints with displaced windows on 160 new S6 excerpts from deployments 2 and 3. Earlier [#1765](theories/current/gulf-codas.md) used deployment 1. |
 | 2026-12-23 | @crimeacs · [#2492](https://github.com/DenisSergeevitch/whales2human/pull/2492) | [T-2492 Rhythm or speed in a sound generator](theories/failed/generator-rhythm.md) | New [S2492G](#s2492g-coda-generator): click positions of 2,500 generated sounds per setting, recounted; notebooks read, not run. Reuse click numbers and gaps of [S01](#s01-dominica-dialogues) `DominicaCodas.csv` for comparison. |
 | 2026-12-24 | @Shalimov04 · [#2413](https://github.com/DenisSergeevitch/whales2human/pull/2413) | [T-429 · Tilt after a break in search clicks](theories/failed/restart-tilt.md) | Reuse the Dominica Sperm Whale Project and tag teams' ten deployments on 119ab, 061bc, 078ab, 090ab and 091ab. Marques [S429C](#s429c-click-times-of-tagged-sperm-whales) times and labels define restarts, matched continuous trains and copy screens. Jacobs et al. [S06 v2](#s06-depth-and-posture) pressure and accelerometer vectors supply movement history and four seconds of apparent tilt. Post hoc, use @yesetsissenov's [S1821W](#s1821w-wear-estimates) on/off estimates for both tags with a 30 s inward buffer before rematching. [Checked inputs and replay](experiments/README.md#tilt-after-a-break-in-search-clicks). No source records redistributed. |
 | 2026-12-23 | @loglapa · [#2088](https://github.com/DenisSergeevitch/whales2human/pull/2088) | T-2088 · [Quick repeats and persistent axes](theories/failed/axis-memory.md) | Reuse DSWP recordings via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gaps and Jacobs et al. [S06](#s06-depth-and-posture) v2 for acceleration and depth groups on six 2015 tags at ledger hashes and terms. [S2088A](#s2088a-datacite-and-dryad-tag-screen) checks availability. |
@@ -9212,6 +9213,15 @@ Read 22 December 2026 for [#1540](https://github.com/DenisSergeevitch/whales2hum
 - Files: `boem/audio/boem_ngomexpam/rockhopper/dep01_s6/audio/` in the public bucket `noaa-passive-bioacoustic`. [Name, size, MD5 and SHA-256](experiments/gulf-codas-sources.csv) of the 42 files read whole.
 - [T-1765](theories/current/gulf-codas.md) has used the first 50 seconds of every hour, 40 hours whole and 7 July 2018 for development. Treat all of these as seen. While looking for a recorder we also drew 20 four-minute pieces from the first deployment at each of S1, S3 and S7. No other file of the archive was opened.
 - A NOAA recorder about 10 km away heard the same exchange on 7 July 2018. Keep recorders of this area and season together by date.
+
+- [T-2644](https://github.com/DenisSergeevitch/whales2human/pull/2644)
+  used two later S6 deployments, RH402 (November 2018 to March 2019)
+  and RH408 (May to October 2019). Accessed 24 December 2026.
+  [Files and versions](experiments/gulf-midpoint/inputs.csv) under
+  `boem/audio/boem_ngomexpam/rockhopper/{dep02_s6,dep03_s6}/audio/`.
+  [SHA-256](experiments/gulf-midpoint/prefix.sha256) covers the first
+  32 MiB of each object. Use the first 75 s of channel 1 for peak
+  power and gap timing. No annotations, positions or audio distributed.
 
 ## S1834W Whaling logbooks
 

@@ -8,6 +8,39 @@ The [T01 turn-pause calibration](turn-pause-resolution/README.md#replay-and-scop
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## Double gaps in the Gulf
+
+[T-2644 plan](gulf-midpoint/plan.md) · [SRHGOM](../SOURCES.md#srhgom-gulf-rockhopper-recordings)
+· [All dates](gulf-midpoint/dates.csv)
+
+Run from the repository root with curl and a Python environment containing
+NumPy, SciPy and SoundFile. Tested with Python 3.12.13, NumPy 2.5.5,
+SciPy 1.18.1, SoundFile 0.14.0 and libsndfile 1.2.2. No manual steps
+or trained weights. Allow space for 5 GiB of partial FLACs outside the
+checkout. Hashes cover only the requested byte ranges.
+
+```sh
+D="$(mktemp -d)"
+P=experiments/gulf-midpoint
+python3 -I "$P/fetch.py" "$D" > "$D/prefix.sha256"
+diff "$P/prefix.sha256" "$D/prefix.sha256"
+python3 -I "$P/measure.py" "$D"
+python3 -I "$P/check.py" "$D"
+```
+
+`cases.csv` in the scratch folder gives every retained quartet, including
+misses. Multiply each zero-based frame number by 197 to get the first
+sample in that frame. `dates.csv` includes dates with no cases. Empty
+means are undefined. The guard drops cases where a window reaches 13 dB.
+
+Run `python3 -I experiments/gulf-midpoint/replay.py` with NumPy alone to
+recompute the date contrasts from the published table. Expect +6.49241
+and +6.78343 dB, or +4.89543 and +6.28690 after the guard. The audio
+check should report 616 quartets. For the later descriptive check run
+`python3 -I experiments/gulf-midpoint/interior.py "$D"` after measurement
+and compare with [all 12 interiors](gulf-midpoint/interiors.csv).
+[Result](../theories/current/gulf-midpoint.md) · Inconclusive.
+
 ## T-34 · One duration per call
 
 [Results](../theories/failed/rubato-consistency.md) · [Plan](rubato-consistency/plan.md) · [Expected output](rubato-consistency/output.txt).
