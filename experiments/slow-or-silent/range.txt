@@ -1,0 +1,2 @@
+2023: 12 of 21 callers hunt again. Expected from others silent for exactly as long 11.5, for about as long (factor 1.5, mean over recordings) 13.6
+2022 and 2024: 27 of 51 callers hunt again. Expected from others silent for exactly as long 31.5, for about as long (factor 1.5, mean over recordings) 34.4
