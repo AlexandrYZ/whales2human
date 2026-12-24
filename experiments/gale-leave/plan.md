@@ -129,3 +129,8 @@ python3 -I gale.py TABLES WIND count
 python3 -I gale.py TABLES WIND trials 200 7
 python3 -I gale.py TABLES WIND score
 ```
+
+## Notes after the score, 25 December 2026
+
+Rules and program were not changed. The score was run once with the program of commit 6579c5ba6. Answer: "no loss of a fifth". Later checks (after.py, check.py) also use NOAA's HURDAT2 storm list, which the plan does not name. [Result page](../../theories/failed/gale-leave.md).
+The plan says that the wind takes a median of 10 h to drop. That came from a first count of fewer gales. Over all 588 it is 11 h.
