@@ -9,6 +9,8 @@ Owner @solucas1, with Claude Code (design Claude Fable 5.2, work Claude Opus 5.6
 
 **Recordings.** OOI Oregon Offshore, hydrophones HYDBBA105 and HYDBBA110, one metre apart, 64,000 samples a second, whole UTC days in files of five minutes. From `experiments/oregon-pair/dates.csv` the dates on which two or more whales sounded at once in at least 10% of the sampled minutes, at most the two richest of each stay: 24 dates in 16 stays, drawn into a random order before the first was fetched ([dates.txt](dates.txt)). 2024-08-02 and 2024-06-28 were spent on development and are not scored. The dates T-1778 closed stay closed. If not all 24 are read, the ones read in that order count, and at least 20 are needed. A file that fails is tried three times and listed.
 
+**Twelve dates added** ([dates-added.txt](dates-added.txt)), after 17 of the 24 were read and before any two real ends were compared. The power check below, tried with 60 worlds on those 17, found a 10% habit in 67% of worlds, and 24 dates would not reach the 80% asked for. So the limit goes from the two to the four richest dates of a stay, with the same 10% rule. (Of 2024-05-17 and 05-19, equal by that rule, the one with more files.) That gives 36 dates in the same 16 stays, and all of them are scored together, once. The rest of the text says 24 where it was written first.
+
 **Tracks** ([`track.py`](track.py)). Clicks, delays, trains and what is a whale follow `pair.py` of T-1778, with these changes, all found on the two spent days:
 
 - up to 8,000 clicks of a file are kept, not the 2,500 loudest, and only clicks of 15 dB or more over the running middle are used. The old limit made the floor jump from file to file. A file that still reaches the limit above that floor counts as a gap.
@@ -52,7 +54,9 @@ So a joint end is seen in about 0.83 x 0.83 = 0.68 of cases (v), and an excess o
 
 **2. Would a habit be seen?** To be run on the tracks of the test days with their lengths dealt anew, before any real end is compared: 2,000 made-up worlds each. A whale that still clicks falls silent within three minutes after another one, in 10% x v of cases, or nobody does. **The score is read only if "p ≤ .05 and the interval above 0" comes out in 80% or more of the first and 5% or less of the second.** If not, the tracks are published without the score.
 
-**3. May score 2 be read?** Only if, in worlds with 20% x v, "below 0" tells one event from a reaction: right in 70% or more of both kinds.
+**3. May score 2 be read?** (It will not be: the first try found 13%.) Only if, in worlds with 20% x v, "below 0" tells one event from a reaction: right in 70% or more of both kinds.
+
+**5. Echoes.** An echo falls silent with its whale. On the first 17 days rule 5 removed 88 tracks. In the 516 pairs left, the share of clicks that repeat is what it is for the same two tracks moved against each other by 30 to 60 s: middle 13% and 14%, 95th percentile 20% and 20% ([`echo.py`](echo.py)). So no sign of echoes is left, at lags up to 4 s that drift slowly.
 
 **4. File joins.** The first freeze asked for no more than 10% of the ends in the last 20 s of a file (6.7% by chance). **This failed: 30 of 270 on the first eight test days, 11%.** It was looked into before any two ends were compared ([`seam.py`](seam.py)). In 21 of the 30 the clicks at that delay do stop. In 9 they go on at half the rate or more, so the track was cut there. The same holds for 53 of the 219 ends elsewhere in a file, so most cuts have other causes: a second whale at that angle, or a whale that clicks unevenly. A few more ends than chance also lie 60 to 80 s before the end of a file, where two windows of trains meet (21, 18 expected). A cut at a seam can only add false joint ends if it hits two whales at once. So "They end together" now also has to hold without all tracks that end in the last 20 s of a file or 65 to 85 s before its end. The other verdicts stay, because such cuts could only raise the score.
 
