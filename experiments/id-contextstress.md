@@ -1,6 +1,6 @@
 # A change of sign depends on which dates lose the unit restriction
 
-[Plan 498908266](id-contextstress-plan.md) · [Code](id_contextstress.py) · [All 56 scenarios including errors and joint losses](id-contextstress.csv)
+[Plan d14d4cbe6](id-contextstress-plan.md) · [Code](id_contextstress.py) · [All 56 scenarios including errors and joint losses](id-contextstress.csv)
 
 With the same 4,116 predictions as calfbounds, relaxing membership only on the six dates with several S24G units **permits a loss against own type**. Peer type still leads global search by at least 23 hits. With relaxation on dates where photographs include a different unit, a single feasible assignment can put peer behind both. These are possible outcomes under assumptions. Photographs alone establish neither the source nor even simultaneous presence at the coda.
 
@@ -23,9 +23,9 @@ Of 84 extra S01 labels, two were qualified and 82 uniquely matched four-digit la
 
 ## Local replay
 
-Use the Gero, Whitehead and Rendell [S24G workbook](../SOURCES.md#s24g-identity-cues), [S01](../SOURCES.md#s01-dominica-dialogues) and sibling artifacts calfbounds 12549d8aa and contextunit f5002351f. The latter uses Konrad et al. photographs and a roster with incomplete coverage. Input hashes are checked. The frozen replay writes only to a temporary directory.
+Use the Gero, Whitehead and Rendell [S24G workbook](../SOURCES.md#s24g-identity-cues), [S01](../SOURCES.md#s01-dominica-dialogues) and sibling artifacts calfbounds dc0034e52 and contextunit 28086b731. The latter uses Konrad et al. photographs and a roster with incomplete coverage. Input hashes are checked. The frozen replay writes only to a temporary directory.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_contextstress.py ../inputs ../research-id-calfbounds/experiments/id_calfbounds.py ../research-id-contextunit/experiments/id-contextunit-days.csv
+python3 -IB experiments/id_contextstress.py ../inputs experiments/id_calfbounds.py experiments/id-contextunit-days.csv
 git diff --exit-code -- experiments/id-contextstress.csv
 ```

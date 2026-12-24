@@ -71,6 +71,8 @@ Both [#1275](caller-by-type/plan.md) rules therefore abstain on all
 
 [Varying three updates separately](id-calfupdate.md) isolates the gain in individual templates. Updating them adds 31–32 hits and 18–21 named errors across settings. Excluding 2008 leaves a mean gain of half a hit and 1.5 additional errors.
 
+[Relaxing the unit constraint](id-contextstress.md) on six dates with mixed annotations leaves a gain of 23 to 82 hits over global search. Relaxing it on 23 dates with other units photographed allows −14 to +141. These are possible ranges under assumptions about the missing labels.
+
 ## Initial bounds before the verified replay
 
 The first local copies contained download errors. [#1950](caller-truth-screen.md) reported 146 additional pooled links among zero-ID rows without publishing their row keys. The first pass therefore treated their dates and matched controls as unknown.
