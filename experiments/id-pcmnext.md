@@ -46,6 +46,8 @@ partly acoustic matching prevent biological interpretation.
 
 [Within-date reassignment](id-pcmalignment.md) predicts 29.90 of those 31 extra hits from name frequencies alone. The residual gain changes sign under date omissions after keeping one query per audio component.
 
+[Two-by-two matching](id-pcmswap.md) removes additive preferences for individual clips. Both chronological comparisons require February 3. Excluding mixed components leaves only one, at 50.43% versus 55.27% for duration.
+
 ## Replay
 
 S07 boat recordings joined to S01 catalogue labels, credit Paradise

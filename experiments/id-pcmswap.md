@@ -1,6 +1,6 @@
 # The chronological assignment gain depends on one mixed-component comparison
 
-[Plan a9f7d32d1](id-pcmswap-plan.md) · [Cells, supports and ties](id-pcmswap-cells.csv) · [Two weightings and omissions](id-pcmswap-summary.csv)
+[Plan d5e8b8d44](id-pcmswap-plan.md) · [Cells, supports and ties](id-pcmswap-cells.csv) · [Two weightings and omissions](id-pcmswap-summary.csv)
 
 **Only two date pairs support pre-reference training.** Both start
 February 3. The 5560/5727 comparison beats duration but loses every
@@ -49,7 +49,7 @@ recordings across several independently corroborated dates.
 S07 boat recordings joined to S01 catalogue labels, credit Paradise
 et al., DSWP and Sharma et al. [Sources](../SOURCES.md). No independent
 source or recipient attribution. Python 3.11.6, NumPy 2.4.6 and
-scikit-learn 1.7.2. Use #2221 0e77beb33 and #2141 edges, #2144
+scikit-learn 1.7.2. Use #2221 [inputs at 72e6cb5dc](https://github.com/alitsvin/whales2human/blob/72e6cb5dc720b636fbfd242a615eecc3fb029f7b/experiments/id-runoffmask.md) and #2141 edges, #2144
 anchors, #2215 witnesses and #2218 shortlist decisions under inputs.
 The script checks cancellation after subtracting row and column means.
 Nested enumeration of original components and their clips independently
@@ -57,6 +57,6 @@ reproduces all chronological credits within 1e-12.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
-../inputs/adapt-env/bin/python -IB experiments/id_pcmswap.py ../inputs ../research-id-runoff/experiments
+python3 -IB experiments/id_pcmswap.py ../inputs ../research-id-runoff/experiments
 git diff --exit-code -- 'experiments/id-pcmswap-*.csv'
 ```

@@ -9,7 +9,7 @@ cancel in the assignment sum. No identification, rejection,
 behavioral forecast or emitter claim.
 
 Use #1754's 231 S07 crops joined to S01, #2141 components and #2144
-local anchor samples. Enumerate the nine 2005 dates in [pcmnext](../../research-id-pcmnext/experiments/id-pcmnext-plan.md).
+local anchor samples. Enumerate the nine 2005 dates in [pcmnext](id-pcmnext-plan.md).
 Before scoring, counts show eight distinct A<B date pairs with two
 or more shared names. Only February 3 to 7 and February 3 to 17
 permit the #2221 pre-A verifier. Use this chronology first and
