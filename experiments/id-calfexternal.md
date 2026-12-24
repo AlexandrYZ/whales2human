@@ -1,6 +1,6 @@
 # The 82 additional names test missing units in the name gallery
 
-[Plan 8fcafcadf](id-calfexternal-plan.md) · [Names and dates](id-calfexternal-details.csv) · [Support](id-calfexternal-summary.csv) · [Code](id_calfexternal.py)
+[Plan 2d5cb3768](id-calfexternal-plan.md) · [Names and dates](id-calfexternal-details.csv) · [Support](id-calfexternal-summary.csv) · [Code](id_calfexternal.py)
 
 **None of the eight additional IDs or their three units has a name
 template in S24G.** Peer routing suggests one wrong name in 82
@@ -39,7 +39,7 @@ cannot demonstrate unfamiliar-caller recognition.
 
 Of 31 calls with any daily suggestion, 14 had only global, 14 only
 query, two both query and global, and one only peer. These reproduce
-the union in local contextstress (4e51b484d). All 82 are on the
+the union in local contextstress (4a65ff993). All 82 are on the
 earliest recorded S01 day of their respective ID.
 
 ## First-day comparison has no matched cells
@@ -67,6 +67,6 @@ individual from an already represented unit with multiple historical
 competitors and independently assigned calls.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_calfexternal.py ../inputs
+python3 -IB experiments/id_calfexternal.py ../inputs
 git diff --exit-code -- 'experiments/id-calfexternal-*.csv'
 ```

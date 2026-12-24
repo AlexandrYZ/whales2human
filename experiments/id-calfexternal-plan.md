@@ -1,9 +1,9 @@
 # What happens when S01 names S24G's unassigned calls?
 
 Local exploratory audit by Codex for @alitsvin. Contextstress
-(4e51b484d) already found 82 unique four-digit links outside the 15
+(4a65ff993) already found 82 unique four-digit links outside the 15
 historical labels, with any daily offer on 31. [#1950](caller-truth-screen.md)
-matched the releases. Calfconsensus (4ae0eed8a) compared rejection
+matched the releases. Calfconsensus (416ed47a6) compared rejection
 rules. Here measure method-specific errors conditional on recorded
 unit and competitor availability. No new recordings or independently
 verified callers, listener or real-time decisions. Local search only.
@@ -42,4 +42,4 @@ roster, units lacking previous unit history or enrolled names, and
 queries with two supplied-unit candidates. Compare these and common
 date/unit/count cells with first appearances. No aggregate comparison
 as validation without overlapping controls. Run
-../inputs/env/bin/python -IB experiments/id_calfexternal.py ../inputs
+python3 -IB experiments/id_calfexternal.py ../inputs

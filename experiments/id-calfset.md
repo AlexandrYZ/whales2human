@@ -81,6 +81,8 @@ Both [#1275](caller-by-type/plan.md) rules therefore abstain on all
 
 [Withholding each individual’s history](id-contextheld.md) leaves 665 correct unit assignments and 100 wrong names on 1,537 named queries. Restricting training to other named individuals raises these counts to 1,136 and 159. Of those errors, 121 occur despite a correct unit assignment.
 
+[Additional S01 labels](id-calfexternal.md) identify 82 calls from units with no named S24G templates. The agreement rule with daily updates withheld all 82 names. With frozen models it made three errors on one name and date. No date, unit and count combination overlaps the first-day control.
+
 ## Initial bounds before the verified replay
 
 The first local copies contained download errors. [#1950](caller-truth-screen.md) reported 146 additional pooled links among zero-ID rows without publishing their row keys. The first pass therefore treated their dates and matched controls as unknown.
