@@ -819,7 +819,7 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1076 · Rhythm in adult repeats](adult-practice.md)
 
-[T-NEW · Which verdicts rest on too narrow a band from a few redrawn days?](few-days/README.md)
+[T-2775 · Which verdicts rest on too narrow a band from a few redrawn days?](few-days/README.md)
 
 [T-1511 · Ordering supplied names on simultaneous calls](id-coincident.md)
 
