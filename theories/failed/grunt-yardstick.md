@@ -55,7 +55,7 @@ A grunt needs a moment. Whatever happens at once is counted as "without a grunt"
 
 With early friendly acts and no link at all, our rule even says "shown", downward, in 70% of tables. The false alarms of 0 to 0.5% in the plan hold for a steady pace only. How early real friendly acts come is not known for chacmas: the authors write that the acts came "usually within several seconds". In the olive table, which has seconds, 384 of 595 friendly acts of the other in silent approaches are noted at 0 s. But so are most grunts.
 
-**Two planned rows lean the same way.** They fit this trap as well as a real drop:
+**Planned rows that lean the same way.** They fit this trap as well as a real drop:
 
 | Friendly act of the other | Without to with a grunt | p | Error taken off, unseen pairs |
 | --- | ---: | ---: | ---: |
@@ -83,7 +83,7 @@ We drew real approaches in the numbers each whale test had, none twice, and aske
 | ... same pair, the authors' rows, x1.73 | **4** | 3 | 12 | 2 |
 | ... same pair, all rows, x2.89 (this table inflates the link) | 17 | 12 | 28 | 8 |
 
-**Which line counts?** The plan did not say. The first two lines had no vote, and the first is mostly the trap. A listener test in whales asks about the *other* animal, so the olive rows are the closest to it.
+**Which line counts?** The plan did not say. The first two lines had no vote, and the trap may explain much of the first. A listener test in whales asks about the *other* animal, so the olive rows are the closest to it.
 
 **Why five.** Cases of one date hang together. If whole dates or tag pairs are the unit, four of them can never give a p below .06. That holds for 6 of the 24 and 24 of the 36, most of them on the same four Norwegian tag pairs.
 
