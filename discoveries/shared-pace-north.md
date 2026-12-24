@@ -43,7 +43,7 @@ AEON is a network of seafloor recorders with four hydrophones, which tell the di
 | Course | **+0.37 (+0.24 to +0.56)**, 238 pairs | 0.05% | not to hold. **Held** |
 
 - **Pace.** Jordan Basin gives two thirds of the pairs and shows none, +0.01 (-0.45 to +0.48), on 11 station-days. The recorder nearest to the entrance gives +0.46 and +0.34 in its two years.
-- **Course.** So a common course is seen in the Gulf after all, away from the entrance. A second test on other seasons found too few pairs, 22 on two days, and gives no verdict. The tide is not the reason. Both are on [a page of its own](https://github.com/abarsegov/whales2human/blob/claude/gulf-course/discoveries/gulf-course.md), which is not reviewed yet.
+- **Course.** So a common course is seen in the Gulf after all, away from the entrance. A second test on other seasons found too few pairs, 22 on two days, and gives no verdict. A tide that keeps its phase does not explain it. Both are on [a page of its own](gulf-course.md).
 
 ## A lead that fell
 
@@ -66,4 +66,4 @@ All after the scores, three years together. [Output](../experiments/aeon/after.t
 - In 2024 to 2025 all whales were near the horizon and the usual fit of the array failed. We used [one that needs only the horizon](../experiments/aeon/flat.py). On the other recorders it gives the same bearings within a degree. We chose it after the first test of the two sides had just missed, so that year is judged alone.
 - **Species was told by pitch and rhythm**, not seen, and no sample was checked by ear or eye. The check for pilot whales drops only 15% of the whales, so it is weak. Beaked and bottlenose whales live on this slope too and are not excluded.
 
-[Commands and tables](../experiments/README.md#click-pace-in-the-gulf-of-maine) · [Source](../SOURCES.md#s-aeonp-aeon-pairs-of-whales)
+[Commands and tables](../experiments/README.md#click-pace-in-the-gulf-of-maine) · [Source](../SOURCES.md#s-aeon-aeon-recordings)

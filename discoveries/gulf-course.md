@@ -1,4 +1,4 @@
-# T-2233 · At two places inside the Gulf of Maine, whales of one recording tend to swim the same way
+# T-2233 · At two places inside the Gulf of Maine, whales of one recording tended to swim the same way in one planned test
 
 Sperm whales that hunt at the same time [tend to swim the same way](shared-course.md) at Blake Escarpment, off Florida. If the water carries them all, no whale need know of another.
 
@@ -69,4 +69,4 @@ At the entrance the likeness of two whales of one recording is small, +0.09 (0.0
 
 **Next.** A place inside the Gulf with a measured current, or recorders that also give the distance.
 
-Data: [AEON](../SOURCES.md#s-aeonp-aeon-pairs-of-whales), [currents](../SOURCES.md#s-gomofs-tides-in-the-gulf-of-maine). [How to repeat it](../experiments/README.md#course-inside-the-gulf-of-maine).
+Data: [AEON](../SOURCES.md#s-aeon-aeon-recordings), [currents](../SOURCES.md#s-gomofs-tides-in-the-gulf-of-maine). [How to repeat it](../experiments/README.md#course-inside-the-gulf-of-maine).

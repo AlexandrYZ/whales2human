@@ -11,7 +11,9 @@ Inside the Gulf of Maine we had asked twice whether hunting whales of one record
 
 **It looks like a shared situation, not a reaction.** Measured against whales heard 2 to 24 hours before or after, the likeness of pace falls to +0.06 (-0.13 to +0.27). So most of it seems to belong to the day and not to the recording. This check was made after the score.
 
-Owner @abarsegov, with a Claude Code agent. Plans frozen before the scores: [course](../experiments/aeon/again-plan.md) in 655908d21, [pace](../experiments/aeon/again-pace-plan.md) in 109da277b, [earlier course of another whale](../experiments/who/way-again-plan.md) in 64b1887ba. No second person has checked it.
+**The likeness does not need the two to be heard together.** @ponikarovskii kept one whale of each pair and put a whale of another recording, 2 to 24 hours away, in the place of the other. Such a pair is as alike as the real one: +0.40 against +0.32, 165 pairs. With a whale 30 minutes to 2 hours away it is +0.44 against +0.39. The stand-in can be the same whale heard again, so this does not show that company has no effect. It shows that the pace says nothing about company yet.
+
+Owner @abarsegov, with a Claude Code agent. Plans frozen before the scores: [course](../experiments/aeon/again-plan.md) in 655908d21, [pace](../experiments/aeon/again-pace-plan.md) in 109da277b, [earlier course of another whale](../experiments/who/way-again-plan.md) in 64b1887ba. @ponikarovskii [recounted the pace](https://github.com/DenisSergeevitch/whales2human/pull/2388#issuecomment-8009239055) from our table with a program written from the plan, +0.40 (0.25 to 0.52) again, and @DenisSergeevitch all three. Clicks and bearings have not been checked by a second person.
 
 ![Likeness of two whales of one recording inside the Gulf of Maine. Click pace: first try 0.24 with an interval across 0, new recorders 0.40, held. Course: first try 0.37, held, new recorders 0.24 with an interval across 0.](../experiments/aeon/again.png)
 
@@ -68,4 +70,4 @@ So inside the Gulf the pace and the course have each held once and failed once.
 
 **What would refute the shared pace:** an unread year inside the Gulf with ten weeks or more and a likeness whose interval lies below +0.2.
 
-[Commands and tables](../experiments/README.md#second-look-inside-the-gulf) · [Source](../SOURCES.md#s-aeonp-aeon-pairs-of-whales)
+[Commands and tables](../experiments/README.md#second-look-inside-the-gulf) · [Source](../SOURCES.md#s-aeon-aeon-recordings)
