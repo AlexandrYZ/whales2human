@@ -53802,3 +53802,26 @@ python3 -I $E/missed.py "$D"
 
 Expect `sperm near 19, chance 15.3, p 0.1780` and `VERDICT NO`. Fetching takes about 7 minutes and `missed.py` about 8, the others from seconds to two minutes. Fixed seeds. Only `strand.py plan` does not repeat to the last digit.
 
+## T-2761 Right whale replies
+
+[Result](../theories/current/right-whale-replies.md) · [plan](right-whale-replies/plan.md) · [model](right-whale-replies/model.py), [program](right-whale-replies/replies.py), [score](right-whale-replies/output.txt), [made-up bays](right-whale-replies/trials.txt) · [gate](right-whale-replies/rebuild.txt) · [second program](right-whale-replies/check.txt) · [reviewer's program](right-whale-replies/review_check.py), [output](right-whale-replies/review_check.txt) · [other starting values](right-whale-replies/starts.py), [output](right-whale-replies/starts.txt). Python with NumPy and SciPy.
+
+The input is `ccb.RData` of [S2761K](../SOURCES.md#s2761k-right-whale-up-calls), kept outside the repository. No licence is stated, so download it from the authors.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/right-whale-replies
+D="$(mktemp -d)"
+curl -L -o "$D/ccb.RData" https://raw.githubusercontent.com/bokgyeong/WhaleCallHawkes/cabeef2fea3b6882718c9fe282a90cab0926e610/real/data/ccb.RData
+echo "2f2b92328cc8224da2acd6e920f9bcb4f1c1ae98fca679f584727bfa6b24ba63  $D/ccb.RData" | shasum -a 256 -c
+python3 -I $E/replies.py score "$D/ccb.RData"
+python3 -I $E/check.py "$D/ccb.RData"
+python3 -I $E/review_check.py "$D/ccb.RData"
+python3 -I $E/starts.py starts "$D/ccb.RData"
+python3 -I $E/starts.py held "$D/ccb.RData"
+python3 -I $E/starts.py decay "$D/ccb.RData" 40
+```
+
+Expect `1 linked 282`, `2 backwards 196, difference 86`, and from the reviewer's program `linked 277.2, backwards 194.7`. A few minutes in all. `starts.txt` holds the last three outputs in a row. Fixed seeds, no manual step.
+
+The made-up bays of the plan take 30 to 60 minutes: `replies.py trials ccb.RData 80 2657`. The checks after the score are `gaps.py`, `after.py real`, `after.py bays` with 40, `after.py semi` with 60 (saved as `semi.txt`), `centre.py` and `drop.py` with 40, `bouts.py` with 200, and `review_attack.py` and `review_split.py` with 60 and 40. Each takes the path to `ccb.RData`, then that number.

@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-25 | @NikitaZhidkov · [#2761](https://github.com/DenisSergeevitch/whales2human/pull/2761) | [T-2761 Right whale replies](theories/current/right-whale-replies.md) | New [S2761K](#s2761k-right-whale-up-calls): times and first recorder of 2,750 right whale up-calls, noise at ten recorders and the distances between them, 2 to 10 April 2010. The authors' programs were read as text and not run. Published: counts and fitted numbers only. No sound, no sperm whale data. |
 | 2026-12-24 | @cheack · [#2721](https://github.com/DenisSergeevitch/whales2human/pull/2721) | [T-1978 · Shared click pace with few days](experiments/pace-few-days/README.md) | Reuse published [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) tables of paces of @abarsegov from [#1978](https://github.com/DenisSergeevitch/whales2human/pull/1978), SHA-256 pinned in the program. No audio, no new material. |
 | 2026-12-24 | @cheack · [#2722](https://github.com/DenisSergeevitch/whales2human/pull/2722) | [T-1978 · Shared pace with four rivals taken out](experiments/pace-taken-out/README.md) | Reuse three published [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) tables of paces of @abarsegov from [#1978](https://github.com/DenisSergeevitch/whales2human/pull/1978), SHA-256 pinned in the program. No audio, no new material. |
 | 2026-12-24 | @cheack · [#2709](https://github.com/DenisSergeevitch/whales2human/pull/2709) | [T-1443 audit](theories/failed/wearer-heard-type.md#corrected-input-and-a-limit-on-copying) | Reuse Assayag, Gero, Paradise and Diamant with the Dominica Sperm Whale Project [S19A](#s19a-retagged-deployment), same file, SHA-256 and columns as [#1443](https://github.com/DenisSergeevitch/whales2human/pull/1443), plus `nClicks` and click intervals to find codas credited twice. Attachment times from [T-1632](experiments/behaviour-labels/deployments.csv), derived by @yesetsissenov from Jacobs et al. [S06 v2](#s06-depth-and-posture). No new source, no source rows published. |
@@ -10787,3 +10788,19 @@ Which whale was found ashore where and on which day. No sound. Used in [T-2707](
 - Bottlenose dolphins, so nothing here overlaps with the sperm whale recordings. The table names the callers but not which recording of a caller was played.
 - [T-2555](theories/current/who-calls.md) compares reactions inside callers, inside listener groups and in first playbacks. The table is not copied here.
 
+## S2761K Right whale up-calls
+
+For [T-2761](theories/current/right-whale-replies.md), accessed 24 December 2026.
+
+- **Bokgyeong Kang, Erin M. Schliep, Alan E. Gelfand, Tina M. Yack, Christopher W. Clark and Robert S. Schick** (2025). [Analyzing Whale Calling through Hawkes Process Modeling](https://doi.org/10.1080/01621459.2025.2501711), *Journal of the American Statistical Association* 120, 2040–2052. We read the [preprint of 2024, version 1](https://arxiv.org/abs/2404.12583v1), and only the abstract of the journal version. The two differ in at least one result.
+- **Version used:** `real/data/ccb.RData` in the [authors' repository](https://github.com/bokgyeong/WhaleCallHawkes/tree/cabeef2fea3b6882718c9fe282a90cab0926e610), commit `cabeef2fea3b6882718c9fe282a90cab0926e610`, SHA-256 `2f2b92328cc8224da2acd6e920f9bcb4f1c1ae98fca679f584727bfa6b24ba63`. Read with [our own reader](experiments/right-whale-replies/rdata.py), which evaluates nothing.
+- **What it holds:** the time and the first recorder of 2,750 up-calls of the North Atlantic right whale, noise for every minute at ten recorders in Cape Cod Bay, and the distances between them, 2 to 10 April 2010.
+- **Terms:** no licence is stated in the repository. Linked only, no rows are copied here.
+- **Things to know before reuse.** No caller is given. Each call was located from three or more recorders, but the positions are not in the release. No two calls in the bay are closer than 8.5 seconds and few are closer than 20, probably through the matching of calls between recorders.
+- **Overlap:** none known with the recordings in this ledger.
+
+Cited for their results only:
+
+- **Bokgyeong Kang, Andrew Zammit-Mangion, Erin M. Schliep and Robert S. Schick** (2026). [Divide-and-Conquer Neural Bayes Estimation for Spatial and Spatiotemporal Point Process Models](https://arxiv.org/abs/2610.27619), preprint. Located right whale calls of 2009 in the same bay, reach of answers about 3.8 km, answer time about 15 minutes.
+- **Ildar R. Urazghildiiev** (2014). [Statistical analysis of North Atlantic right whale signal trains in Cape Cod Bay, spring 2012](https://doi.org/10.1121/1.4898048), *Journal of the Acoustical Society of America* 136, 2851–2860. Only the abstract was read.
+- **Susan E. Parks, A. Searby, A. Célérier, Mark P. Johnson, Douglas P. Nowacek and Peter L. Tyack** (2011). [Sound production behavior of individual North Atlantic right whales: implications for passive acoustic monitoring](https://doi.org/10.3354/esr00368), *Endangered Species Research* 15, 63–76. Tagged right whales call in bouts. Used in the plan.
