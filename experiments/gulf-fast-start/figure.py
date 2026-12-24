@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""The picture on the page. Top: one practice hour, the depth of several whales at once from one microphone, with their calls.
-Bottom: how many callers go down, beside what this test would see if they dived as off Dominica.
+"""The pictures on the page.
 
-    python3 figure.py OUT.png [calls.csv]        fetches 340 MB of one recording; calls.csv of the test adds the bottom
+    python3 figure.py OUT.png [calls.csv]        top: one practice hour, the depth of several whales at once from one microphone, with their calls (fetches 340 MB)
+                                                 bottom, with calls.csv: how many callers go down, beside what this test would see if they dived as off Dominica
+    python3 figure.py leaving OUT.png around.csv    top: a practice call and a whale that leaves the surface (fetches 280 MB)
+                                                 bottom: how often a whale leaves around the call and at other times
 """
 import csv, sys, warnings
 import numpy as np
@@ -18,6 +20,7 @@ warnings.simplefilter("ignore")
 HOUR, FROM, TO, TOP = "20180916_002749", 1920., 2820., 300.         # s, s, ms
 INK, GREY, HAIR, BLUE, ORANGE = "#191919", "#666666", "#e3e3e3", "#257de0", "#f47230"
 BINS, COLUMN = 4, 2.                                               # steps, s
+LEAVING = 1531133228.6, 300., 540.                                  # a practice call, s before and after it
 
 
 def echoes(name, size):
@@ -54,4 +57,19 @@ def below(a, table):
     for k in ("left", "right", "top"): a.spines[k].set_visible(False)
 
 
-if __name__ == "__main__": main(*sys.argv[1:3])
+def leaving(out, table):
+    import leaving as l
+    plt.rcParams.update({"font.size": 10, "text.color": INK, "axes.labelcolor": GREY, "xtick.color": GREY, "ytick.color": GREY, "axes.edgecolor": HAIR}); fig, (a, b) = plt.subplots(2, 1, figsize=(9, 7), gridspec_kw=dict(height_ratios=[4.2, 2.8]))
+    A, N = l.table(l.span("dep01_s6", *LEAVING), LEAVING[1] + LEAVING[2]); M = gaussian_filter((A / np.maximum(N, 1)).T, (1., 1.)); ramp = LinearSegmentedColormap.from_list("b", ["#ffffff", "#cfe2fa", "#7fb2ee", "#257de0", "#0e3f7a"])
+    a.imshow(M, origin="upper", aspect="auto", extent=[-LEAVING[1] / 60, LEAVING[2] / 60, l.FAR, 0], cmap=ramp, vmin=.05, vmax=np.percentile(M[25:], 99.7), interpolation="nearest"); a.set_ylim(450, 0); a.axvline(0, color=ORANGE, lw=1.6)
+    a.text(.08, 440, "fast call", color=INK, va="bottom"); a.text(3.0, 78, "a whale leaves the surface and goes down", color=INK, ha="left"); a.text(1.05, 300, "others come up", color=INK, ha="right"); a.set_ylabel("echo delay (ms), longer = deeper"); a.set_xlabel("minutes from a call on 9 July 2018, recorder S6 (practice)"); a.set_title("One microphone hears whales leave the surface and come back", loc="left", fontsize=11, fontweight="bold", color=INK)
+    T = list(csv.DictReader(open(table))); x = np.array(c.SHIFTS) / 60 - 1; heard = np.array([sum(r["windows"][i] == "1" for r in T) for i in range(len(x))]); hits = np.array([sum(r["windows"][i] == "1" and c.leaves(r["at"], s) for r in T) for i, s in enumerate(c.SHIFTS)])
+    for i, u in enumerate(x):
+        lo, hi = c.limits(int(hits[i]), int(heard[i])); colour = BLUE if c.SHIFTS[i] == 0 else "#a3a3a3"; b.plot([u, u], [lo, hi], color=colour, lw=2, solid_capstyle="round", alpha=1 if colour == BLUE else .5); b.scatter([u], [hits[i] / max(1, heard[i])], s=55, color=colour, edgecolor="white", linewidth=1.2, zorder=3)
+    m = len(x) // 2; b.text(x[m] + 1.6, hits[m] / max(1, heard[m]), f"around the call: {hits[m]} of {heard[m]} encounters", va="center", color=INK); b.axhline((hits.sum() - hits[m]) / max(1, heard.sum() - heard[m]), color=GREY, lw=1.2, ls=(0, (6, 4)), zorder=1)
+    b.set_ylim(0, 1 if len(T) < 20 else None); b.yaxis.set_major_formatter(lambda v, _: f"{v:.0%}"); b.set_xlabel("minutes from the call, in windows of six minutes, 95% limits"); b.set_title("How often a whale leaves the surface", loc="left", fontsize=11, fontweight="bold", color=INK); b.grid(axis="y", color=HAIR, lw=.8); b.set_axisbelow(True)
+    for k in [*a.spines.values(), b.spines["right"], b.spines["top"], b.spines["left"]]: k.set_visible(False)
+    fig.tight_layout(); fig.savefig(out, dpi=130, facecolor="white")
+
+
+if __name__ == "__main__": leaving(*sys.argv[2:4]) if sys.argv[1] == "leaving" else main(*sys.argv[1:3])
