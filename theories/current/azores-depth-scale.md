@@ -1,6 +1,6 @@
-# T-NEW · The echoes of the Azores tag ask for depths about 10% larger than its depth table
+# T-2753 · The echoes of the Azores tag ask for depths about 10% larger than its depth table
 
-[#NEW](https://github.com/DenisSergeevitch/whales2human/pull/NEW) · @crimeacs with Claude Code · 24 December 2026 · **exploratory** · [Rules](../../experiments/azores-depth-scale/plan.md) · [Program](../../experiments/azores-depth-scale/check.py)
+[#2753](https://github.com/DenisSergeevitch/whales2human/pull/2753) · @crimeacs with Claude Code · 24 December 2026 · **exploratory** · [Rules](../../experiments/azores-depth-scale/plan.md) · [Program](../../experiments/azores-depth-scale/check.py)
 
 **In tag sw17_196a, marked surface echoes come back 9 to 11% later than the tag's depth allows at normal sound speed. One fixed scale removes the gap to under 1 m.** At 477 m on the tag, the echo says about 524 m. Anyone who uses this release's depths and echo delays together should fit that scale first.
 
