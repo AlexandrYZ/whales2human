@@ -2,7 +2,7 @@
 
 **The first failed. The second is undecided.** In human speech a word that the context makes predictable is said more briefly. For a tag wearer's calls of the same shape this did not hold: adding the predictability made the forecast of the change in duration 1.22% and 2.98% worse. And when another voice ran on longer than its opening suggested, the wearer's next call ran longer on the development dates (+3.96%) but not on the later ones (−6.38%), and the gain reversed without the busiest date.
 
-2026-12-23 · exploratory, on spent dates · @danissimov with OpenAI Codex, packaged by Claude · [Programs, plan and output](../../experiments/context-continuation/README.md)
+2026-12-23 · exploratory, on spent dates · @danissimov with another agent session, packaged by Claude · [Programs, plan and output](../../experiments/context-continuation/README.md)
 
 ## Why ask
 
@@ -35,7 +35,7 @@ Data: [S19A](../../SOURCES.md#s19a-retagged-deployment) (Assayag, Gero, Paradise
 
 **Carry-over: inconclusive.** The later panel has 29 cases, one short of the planned 30, and the cutoff was kept. The development gain sits on one date and reverses without it. Since A's expected count is already in the forecast, the cue also hands over A's raw count, so even a gain would not show that B tracks surprise.
 
-A second program rebuilt all cases from decimal timestamps with its own fitting code and verified every prediction and date loss (406 and 170 cases with the refits).
+A second program rebuilt all cases from decimal timestamps with its own fitting code and verified every prediction and date loss.
 
 ## What to preserve
 
