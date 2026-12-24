@@ -619,6 +619,10 @@ Expect `repaired, every double mark deleted from both codas 2.41 (2.00 to 2.89) 
 
 [Experiment](one-pulse-photo/README.md) · [#2589](https://github.com/DenisSergeevitch/whales2human/pull/2589) · @eugeneasib. The planned one-click gain met the 10-point threshold on 12 files (58.33% vs 36.11% guessing) but missed it on 32 scored files with valid phase (34.90% vs 29.48%). The gain falls to 5.42 points when the unused feature filters are removed.
 
+## T-2691 · Known caller and the next dive
+
+[T-2691 known-caller dive](known-caller-dive/plan.md) · Forecast plan only. No candidate data or replay yet. Test whether a known caller's coda predicts fewer sustained dives within 120 s. Before held-out scoring require ≥80% power for Q = 0.50 (matched ratio divided by the mean of eight shifted ratios) and ≤5% false support under a predictive null. A gradual pre-dive fade can predict dives too. Report it alongside a simulated hold without using either to infer a response.
+
 ## T-2547 Names from photographs
 
 [Result](../theories/failed/photo-names.md) · [plan and later notes](photo-names/plan.md) · [program](photo-names/names.py), [counts](photo-names/design.txt), [made-up whales](photo-names/simulation.txt), [score](photo-names/output.txt) · [recount](photo-names/recount.py), [output](photo-names/recount.txt) · [after the score](photo-names/after.py), [output](photo-names/after.txt) · [review by a second agent](photo-names/check.py), [output](photo-names/check.txt) · [after the review](photo-names/review.py), [output](photo-names/review.txt).
@@ -53547,6 +53551,23 @@ python3 experiments/surely-other/parts.py DATA          # 5 s, recount of the cu
 ```
 
 Expected: [check](surely-other/check.txt), [gates](surely-other/gates.txt), [score](surely-other/score.txt), [after](surely-other/after.txt), [bands](surely-other/bands.txt), [parts](surely-other/parts.txt).
+
+## Ship followers
+
+[T-2692](../theories/failed/ship-followers.md) · [plan](ship-followers/plan.md) · [program](ship-followers/follow.py) · output: [schedule](ship-followers/schedule.txt), [made-up whales](ship-followers/selftest.txt), [demo](ship-followers/demo.txt), [score](ship-followers/output.txt) · [after the score](ship-followers/after.py), [output](ship-followers/after.txt) · [runs of stations](ship-followers/runs.py), [output](ship-followers/runs.txt) · [plain percentages](ship-followers/plain.py), [output](ship-followers/plain.txt) · [second count](ship-followers/check.py), [output](ship-followers/check.txt) · reviewer's [count](ship-followers/review_check.py), [output](ship-followers/review_check.txt) and [made-up whales](ship-followers/review_worlds.py), [output](ship-followers/review_worlds.txt) · [without the last years](ship-followers/years.py), [output](ship-followers/years.txt), [rows of 2023 and 2025](ship-followers/stations-2023-2025.csv)
+
+Put the seven cruise reports of [S2692L](../SOURCES.md#s2692l-longline-survey-ship-day-by-day) into `$D/reports` as `2018.pdf` to `2023.pdf` and `2025.pdf`. Python 3.12 or newer, numpy and `pdftotext`. The first command reads 853 MB from NOAA and keeps 1 MB.
+
+```sh
+cd experiments/ship-followers
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+curl -s "https://storage.googleapis.com/nmfs_odp_afsc/ABL/Longline%20Sablefish%20Survey_ID_17218.csv" | python3 -I extract.py "$D/station_rows.csv"
+python3 -I follow.py score "$D/station_rows.csv" "$D/reports"
+python3 -I check.py "$D/station_rows.csv" "$D/reports"
+python3 -I review_check.py "$D/station_rows.csv" "$D/reports"
+```
+
+Expect 888 station-days, 396 with whales, day link −0.042 and `VERDICT: NO`. The two counts at the end need no numpy and give the same number. The other commands are on the [result page](../theories/failed/ship-followers.md#replay).
 
 ## Goose answer
 
