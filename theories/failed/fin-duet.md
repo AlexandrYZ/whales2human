@@ -1,10 +1,10 @@
-# T-2754 · Singing fin whales: no shared shift of a third of a second, and a small link that no reaction explains
+# T-2754 · Singing fin whales: no shared shift of 0.3 s, and a small link that no reaction explains
 
 **The planned test is undecided.** Male fin whales sing one low note about every 15 to 35 seconds, for hours. We asked whether a listener sings his next note earlier or later when a neighbour's note reaches him. His next note moved by up to 0.12 s, depending on where in his interval the other note fell. That is more than chance (p = .001) but less than the 0.15 s our plan asks for a yes.
 
 **We do not read it as a reaction.** Checks made after the score speak against it. The link is almost as strong with time turned round (0.10 s). Between singers 12 to 40 km apart it is stronger at the moment the other whale *sings* (0.19 s) than when the note *arrives* 8 to 27 s later (0.11 s). Nobody can react to a note he has not heard yet. Notes lost by the automatic finder explain part of it. We do not know the rest.
 
-**What can be said.** If all singers shifted each next note by up to 0.3 s, about 1 to 2% of an interval, we would have seen a stronger link in 99% of made-up worlds. A smaller shift, or one that differs from whale to whale, stays possible.
+**What can be said.** If all singers shifted each next note by up to 0.3 s, about 1 to 2% of an interval, we would have seen a stronger link in 99% of made-up worlds (shifts planted in the direction we saw). A smaller shift, or one that differs from whale to whale, stays possible.
 
 @NikitaZhidkov with Claude (Opus 5.6) through Claude Code · [#2754](https://github.com/DenisSergeevitch/whales2human/pull/2754) · 24 December 2026 · new track · [plan, public before the score](../../experiments/fin-duet/plan.md) · [score](../../experiments/fin-duet/score.txt) · nobody has listened to the sounds, and no second person has checked this
 
