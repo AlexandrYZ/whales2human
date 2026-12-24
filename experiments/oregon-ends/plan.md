@@ -31,13 +31,13 @@ Owner @solucas1, with Claude Code (design Claude Fable 5.2, work Claude Opus 5.6
 
 | Verdict | If |
 | --- | --- |
-| They end together | p ≤ .05 and the interval over stays above 0, both also without the day and without the stay with most pairs |
+| They end together | p ≤ .05 and the interval over stays above 0, both also without the day, without the stay with most pairs and without the ends at seams (gate 4) |
 | Not as #2599 suggests | not the first, and the upper end below 5.5 in 100, which is what its 8.0 would look like through this tracker |
 | Undecided | anything else, or fewer than 150 pairs, 20 days or 8 stays |
 
 **Score 2**, read only after "They end together". Mean log length of the track that ends **first** in near-end pairs, less the same in dealt hunts, 95% over stays. Below 0: one event cuts both, whales or instrument. Otherwise open: a reaction is not shown by it.
 
-**Without a vote.** Ends within 2 and within 10 minutes; begun under 3, 3 to 15 (the lead of T-1229) and over 15 minutes apart; clicks in 70% of the windows or more; lengths dealt over the whole day; earlier and later half of the dates in time order; beginnings in place of ends; without tracks that end in the last 20 s of a file or 65 to 85 s before its end.
+**Without a vote.** Ends within 2 and within 10 minutes; begun under 3, 3 to 15 (the lead of T-1229) and over 15 minutes apart; clicks in 70% of the windows or more; lengths dealt over the whole day; earlier and later half of the dates in time order; beginnings in place of ends.
 
 **We expect** no clear habit.
 
@@ -54,6 +54,6 @@ So a joint end is seen in about 0.83 x 0.83 = 0.68 of cases (v), and an excess o
 
 **3. May score 2 be read?** Only if, in worlds with 20% x v, "below 0" tells one event from a reaction: right in 70% or more of both kinds.
 
-**4. File joins.** No more than 10% of the ends in the last 20 s of a file (6.7% by chance). Seen on eight days before any two ends were compared: 31 of 352. A little more than chance (41, 23 expected) also end 60 to 80 s before the end of a file, where two windows of trains meet. Such ends are spread over the day and are few, but two of them can fall together, so a count without them was added to the side checks.
+**4. File joins.** The first freeze asked for no more than 10% of the ends in the last 20 s of a file (6.7% by chance). **This failed: 30 of 270 on the first eight test days, 11%.** It was looked into before any two ends were compared ([`seam.py`](seam.py)). In 21 of the 30 the clicks at that delay do stop. In 9 they go on at half the rate or more, so the track was cut there. The same holds for 53 of the 219 ends elsewhere in a file, so most cuts have other causes: a second whale at that angle, or a whale that clicks unevenly. A few more ends than chance also lie 60 to 80 s before the end of a file, where two windows of trains meet (21, 18 expected). A cut at a seam can only add false joint ends if it hits two whales at once. So "They end together" now also has to hold without all tracks that end in the last 20 s of a file or 65 to 85 s before its end. The other verdicts stay, because such cuts could only raise the score.
 
 **Seen on the two spent days:** 32 of 153 pairs near, 30.1 expected, +1.3 in 100. Ends in the last 20 s of a file: 9 of 130.

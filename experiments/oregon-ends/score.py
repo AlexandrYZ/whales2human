@@ -218,7 +218,7 @@ def score(out):
                     ("begun 15 minutes apart or more", dict(band=(900, 1e9))), ("clicks in 70% of the windows or more", dict(least=0.7)), ("lengths dealt over the whole day", dict(whole=True))):
         print("no vote,", name + ":", text(result(*tables(F, **k), stay)))
     G = load(out, seams=False)
-    print("no vote, without tracks that end at a seam of files or windows:", text(result(*tables(G), [f[1] for f in G])))
+    print("asked for too: without tracks that end at a seam of files or windows:", text(result(*tables(G), [f[1] for f in G])))
     for name, k in (("earlier half of the dates", slice(0, len(F) // 2)), ("later half", slice(len(F) // 2, None))):
         print("no vote,", name + ":", text(result(O[k], D[k], stay[k])))
     G = [(d, s, -y, -x, z, f, b, None) for d, s, x, y, z, f, b, w in F]
