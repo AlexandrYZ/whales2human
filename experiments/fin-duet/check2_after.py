@@ -83,3 +83,15 @@ for name, make in KIND.items():
     print(f"  {name:34s} {s[0]:.3f} {s[1]:.3f} | {s[2]:.3f} {s[3]:.3f}; share of worlds: singing at least the real one {(B[:, 0] >= R[0]).mean():.3f}, "
           f"singing above arrival by the real margin {(B[:, 0] - B[:, 1] >= R[0] - R[1]).mean():.3f}, forward at least real {(B[:, 2] >= R[2]).mean():.3f}, "
           f"backward at least real {(B[:, 3] >= R[3]).mean():.3f}, difference at most real {(B[:, 2] - B[:, 3] <= R[2] - R[3]).mean():.3f}", flush=True)
+
+print("5. a shared reaction up to 0.3 s in any direction (the page tried only the direction seen), 150 worlds")
+g = np.random.default_rng(55)
+A, B = [], []
+for _ in range(150):
+    t = duet.sing(duet.cut(tr, g), .3, g.uniform(0, 2 * np.pi), rng=g)
+    for keep in (A, B):
+        z = duet.table(t, duet.overlaps(t))
+        keep.append(np.hypot(*duet.pull(z[0], z[1])))
+        t = after.lose_as_measured(t, g) if keep is A else t
+A, B = np.array(A), np.array(B)
+print(f"  mean {A.mean():.3f}, share above 0.124 {(A > .124).mean():.3f}; with the measured loss {B.mean():.3f}, {(B > .124).mean():.3f}")

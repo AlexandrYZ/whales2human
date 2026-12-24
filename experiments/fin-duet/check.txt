@@ -23,3 +23,8 @@ without 2023-01-28: 0.108, p 0.005
   shared 0.15 s + twice the loss     0.079 0.123 | 0.152 0.109; share of worlds: singing at least the real one 0.010, singing above arrival by the real margin 0.020, forward at least real 0.700, backward at least real 0.580, difference at most real 0.370
   own place, up to 0.5 s             0.056 0.073 | 0.060 0.042; share of worlds: singing at least the real one 0.000, singing above arrival by the real margin 0.020, forward at least real 0.040, backward at least real 0.015, difference at most real 0.595
   own place, up to 1 s               0.070 0.118 | 0.091 0.049; share of worlds: singing at least the real one 0.000, singing above arrival by the real margin 0.035, forward at least real 0.235, backward at least real 0.065, difference at most real 0.430
+5. a shared reaction up to 0.3 s in any direction (the page tried only the direction seen), 150 worlds
+  mean 0.193, share above 0.124 0.993; with the measured loss 0.185, 0.940
+
+== check.py, the author's second program, rerun by the reviewer on the real tracks
+tracks 313, intervals 9803, pull 0.124 s (cos +0.008, sin -0.123)
