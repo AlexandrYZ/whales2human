@@ -1,6 +1,6 @@
 # Hidden callers can reach the right unit and still receive a false name
 
-[Plan 1a89cdb6d](id-contextheld-plan.md) · [Refits](id_contextheld.py) · [ID and support](id-contextheld-summary.csv) · [Dates](id-contextheld-days.csv) · [Equal ID](id-contextheld-macro.csv)
+[Plan 189c1db5c](id-contextheld-plan.md) · [Refits](id_contextheld.py) · [ID and support](id-contextheld-summary.csv) · [Dates](id-contextheld-days.csv) · [Equal ID](id-contextheld-macro.csv)
 
 We replayed the calfcontext rule on all 1,537 four-digit [S24G](../SOURCES.md#s24g-identity-cues) queries. Training ends before each query day. Unit routing uses the other calls that day, including possible future calls and repeats by the hidden caller. The test measures agreement with recorded units on reused recordings.
 
@@ -21,6 +21,6 @@ On 220 mixed-unit queries across five dates, excluding the ID gives 44 correct u
 Run from repository root. The script rechecks first-day equality and original aggregate predictions.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_contextheld.py ../inputs
+python3 -IB experiments/id_contextheld.py ../inputs
 git diff --exit-code -- 'experiments/id-contextheld-*.csv'
 ```

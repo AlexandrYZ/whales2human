@@ -77,6 +77,10 @@ Both [#1275](caller-by-type/plan.md) rules therefore abstain on all
 
 [Requiring the two routes to agree](id-calfconsensus.md) gives three more hits than distance ranking with daily updates and two more with frozen models at equal suggestion counts. Both gains disappear when label 5722 is omitted.
 
+## What happens when the caller has no template?
+
+[Withholding each individual’s history](id-contextheld.md) leaves 665 correct unit assignments and 100 wrong names on 1,537 named queries. Restricting training to other named individuals raises these counts to 1,136 and 159. Of those errors, 121 occur despite a correct unit assignment.
+
 ## Initial bounds before the verified replay
 
 The first local copies contained download errors. [#1950](caller-truth-screen.md) reported 146 additional pooled links among zero-ID rows without publishing their row keys. The first pass therefore treated their dates and matched controls as unknown.
