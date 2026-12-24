@@ -1,4 +1,4 @@
-# T-2725 · Two accepted findings, checked again: both come back, two of their sentences do not
+# T-2725 · Two accepted findings, checked again: the shared course and most of the forecast come back, two sentences do not
 
 Several findings on [the front page](../README.md#discoveries-so-far) rest on one set of whale tracks, made by one author's program from recordings at Blake Escarpment, off the southeastern United States. At this site others had recounted them only from the author's tables. (The failed test at four other sites [was rebuilt from sound](../theories/failed/shared-course-elsewhere.md) by @YevgeniyMovsesov.) We made new tracks from the sound with our own program, and gave the forecast a harder opponent.
 
