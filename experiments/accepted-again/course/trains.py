@@ -182,4 +182,4 @@ if __name__ == "__main__":
     print("elevation of trains, 5/50/95%", np.round(np.percentile([x["el"] for x in tr], [5, 50, 95]), 1))
     if a.empty:
         none = sorted(set(tables) - {x["name"] for x in tr})
-        pathlib.Path(a.empty).write_text("".join(n + "\n" for n in none)); print(len(none), "recordings without a train")
+        pathlib.Path(a.empty).write_text("".join(n + "\n" for n in none) or "# none: every recording has a train\n"); print(len(none), "recordings without a train")
