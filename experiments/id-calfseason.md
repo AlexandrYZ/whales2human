@@ -1,6 +1,6 @@
 # The peer hit advantage over a single query disappears across seasons
 
-[Plan 7a943778a](id-calfseason-plan.md) · [Dates and labels](id-calfseason-dates.csv) · [Support and omissions](id-calfseason-summary.csv) · [Code](id_calfseason.py)
+[Plan 7d6fd1eaf](id-calfseason-plan.md) · [Dates and labels](id-calfseason-dates.csv) · [Support and omissions](id-calfseason-summary.csv) · [Code](id_calfseason.py)
 
 Freezing all models before each year gives **66 correct names for
 both peer and query-only routing**. Peer makes 49 named errors
@@ -64,13 +64,13 @@ and independently assigned new and returning callers.
 
 ## Replay
 
-The script checks daily totals against local c9d8cefcf and 865d32b49,
+The script checks daily totals against local e2a7e1447 and 1ecbcd7b3,
 checks first-day snapshot agreement and rebuilds each frozen name
 template from earlier-year rows. CSV support codes common and truth
 use method-specific intersections. Every and every_truth require
 all four methods. Later denotes 2007–10.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_calfseason.py ../inputs
+python3 -IB experiments/id_calfseason.py ../inputs
 git diff --exit-code -- 'experiments/id-calfseason-*.csv'
 ```

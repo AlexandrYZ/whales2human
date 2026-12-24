@@ -3,7 +3,7 @@
 Local exploratory sensitivity for @alitsvin by Codex. [#1275](caller-by-type/plan.md)
 held out years in a closed roster. [#1054](../theories/failed/fusion-across-years.md)
 tested unit transfer across years. Known local calfcomposition
-(c9d8cefcf) and calfunit (865d32b49) update before each date.
+(e2a7e1447) and calfunit (1ecbcd7b3) update before each date.
 Freeze exactly the model available on January 1 for every test
 date in that year. No new recordings, online order or physical
 caller claim. Local prior-work search only.
@@ -43,4 +43,4 @@ These filters are scoring diagnostics only. Require yearly peer
 to beat yearly own and global on named hits without more named or
 pooled errors on 2007–10 and through each evaluation-year omission.
 Report same-day clustering and limited support. Run
-../inputs/env/bin/python -IB experiments/id_calfseason.py ../inputs
+python3 -IB experiments/id_calfseason.py ../inputs
