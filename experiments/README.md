@@ -8038,6 +8038,10 @@ integer opening thresholds, a fixed list of candidate layer numbers
 and a search over all later starts agreed on all short counts,
 transition counts, switch totals, median ratios and successor totals.
 
+## One whale read as two because it turned
+
+[Page](../discoveries/turned-whale.md), [plan and commands](turned/README.md). Without the audio, a minute with Python 3.11, numpy and scipy: `python3 turned.py score test` in `experiments/turned`. Expect 3.9% (1.7% to 6.6%) by time and 0.8% (0.0% to 2.2%) by loudness, EXCLUDED ([output](turned/test.txt)).
+
 ## Whose past foretells the pace
 
 [Page](../discoveries/own-pace.md). Plans: [pace](who/plan.md), [sizes](who/sizes-plan.md), [inside the Gulf](who/inside-plan.md). **Without the audio**, three minutes with Python 3.11, numpy and matplotlib:
