@@ -61,6 +61,8 @@ Both [#1275](caller-by-type/plan.md) rules therefore abstain on all
 
 [Recorded-unit audit](id-contextunit.md) found no independent per-call verification for 2,415 unnamed records. Of these, 467 fall on dates with multiple annotated units. Photographs establish presence only.
 
+[Relaxing the unit constraint](id-contextstress.md) on six dates with mixed annotations leaves a gain of 23 to 82 hits over global search. Relaxing it on 23 dates with other units photographed allows −14 to +141. These are possible ranges under assumptions about the missing labels.
+
 ## Can earlier calls alone supply context?
 
 [Timing coverage](id-contextclock.md) permits conditional relative ordering for 23 of 1,533 valid named queries on four dates. Only ten survive the direct-overlap screen. No named query on a mixed-unit day has an identified earlier peer. The full-day comparison remains retrospective.
@@ -71,7 +73,9 @@ Both [#1275](caller-by-type/plan.md) rules therefore abstain on all
 
 [Varying three updates separately](id-calfupdate.md) isolates the gain in individual templates. Updating them adds 31–32 hits and 18–21 named errors across settings. Excluding 2008 leaves a mean gain of half a hit and 1.5 additional errors.
 
-[Relaxing the unit constraint](id-contextstress.md) on six dates with mixed annotations leaves a gain of 23 to 82 hits over global search. Relaxing it on 23 dates with other units photographed allows −14 to +141. These are possible ranges under assumptions about the missing labels.
+## Does agreement justify a name?
+
+[Requiring the two routes to agree](id-calfconsensus.md) gives three more hits than distance ranking with daily updates and two more with frozen models at equal suggestion counts. Both gains disappear when label 5722 is omitted.
 
 ## Initial bounds before the verified replay
 

@@ -1,6 +1,6 @@
 # The small benefit of agreement disappears without 5722
 
-[Plan d92557aec](id-calfconsensus-plan.md) · [Date and label counts](id-calfconsensus-days.csv) · [Precision and omissions](id-calfconsensus-summary.csv) · [Code](id_calfconsensus.py)
+[Plan 410c7a286](id-calfconsensus-plan.md) · [Date and label counts](id-calfconsensus-days.csv) · [Precision and omissions](id-calfconsensus-summary.csv) · [Code](id_calfconsensus.py)
 
 Requiring the same nonempty suggestion from the other calls that day
 and the query alone gives three extra correct names with daily updates,
@@ -53,10 +53,10 @@ actually disagree.
 
 Use the Gero, Whitehead & Rendell [S24G workbook](../SOURCES.md#s24g-identity-cues).
 These reused daily batches can include later calls. The program
-checks local calfseason (09297cf6b) counts and independently verifies
+checks local calfseason (70d11c02e) counts and independently verifies
 ranking by squared ratios and counts of preceding candidates.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_calfconsensus.py ../inputs
+python3 -IB experiments/id_calfconsensus.py ../inputs
 git diff --exit-code -- 'experiments/id-calfconsensus-*.csv'
 ```

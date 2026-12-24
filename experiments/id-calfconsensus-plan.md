@@ -3,7 +3,7 @@
 Local exploratory study by Codex for @alitsvin. [#1200](name-or-abstain.md)
 tested rhythm and tempo agreement given unit. Local calfquota
 (f68a98fe3) equalized shape and duration within labelled cells.
-Known calfseason (09297cf6b) evaluated single routes. Here test
+Known calfseason (70d11c02e) evaluated single routes. Here test
 agreement of two unit routes on the same resulting name, against
 a daily offer budget over all queries. The name model is shared,
 so agreement is not independent confirmation. Local history only.
@@ -41,5 +41,5 @@ each schedule separately. Omit each evaluation day and each true
 four-digit name after selection without refitting. Require strictly
 more correct, no more wrong named or pooled offers and higher named
 precision than the matched ranking through omissions. Report any
-unequal post-omission budgets. Run ../inputs/env/bin/python -IB
+unequal post-omission budgets. Run python3 -IB
 experiments/id_calfconsensus.py ../inputs
