@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-2743 · Within-whale Lombard effect in regular search-click level (`S299R` pre-exposure baseline)](s299r-lombard-click-level.md) | Across 3,242 strictly pre-exposure baseline `RC` trains (15 Norway tags, 12 day-clusters, cut before first `CAS`/`HPS`/`MPS` sonar row), no Lombard effect was detected: within-tag partial slope `zpeak0 ~ rms2_25` `−0.0316 dB/dB` (`5/12` pos, `p_cl = .7725`, `p_sh = .4271`, 95% CI `[−0.2164, +0.1629]`); `rms1_25` `−0.0188`; low-ODBA `−0.1109`; within-dive `−0.0248`; strictly causal first-difference LODCO `+0.134%` (`beta = −0.1984`, `p_cl = .8940`). | Baseline pre-exposure 95% CI excludes positive slopes `>= +0.17 dB/dB` on `S299R`; testing Lombard compensation under loud anthropogenic noise requires controlled vessel/sonar exposure comparisons or calibrated off-body arrays. |
 | [T-2665 · Repeated gap position predicts delayed following](paired-delay.md) | Always delaying and B alone scored better. | Compare where the two histories disagree. |
 | [T-2667 · Rhythm warns of larger changes in vertical pace](paired-surprise.md) | A single annotation difference reversed a near tie. | Match prior stability and forecast horizons. |
 | [T-2668 · Rhythm predicts a later departure from pace](paired-horizon.md) | Error rose on every date. | Count intervening calls and compare with equal departures. |
