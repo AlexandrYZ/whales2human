@@ -50244,6 +50244,7 @@ for c in 0 0.05 0.1 0.2; do python3 -I $E/score.py "$D/retag.csv" "$D/S06" --pla
 python3 -I $E/score.py "$D/retag.csv" "$D/S06" --score
 python3 -I $E/after.py "$D/retag.csv" "$D/S06"
 python3 -I $E/check.py "$D/retag.csv" "$D/S06"
+python3 -I $E/supply.py "$D/retag.csv" "$D/S06"
 ```
 
 Expect 1.260, 1.278, 1.244 and 1.267 bits and +0.011 for the other whale with the stage known, from both programs. Each run takes about a minute or less.
