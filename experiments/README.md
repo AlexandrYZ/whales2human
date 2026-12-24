@@ -43165,6 +43165,27 @@ first start fixed. The seed is 20261222 plus the index. Visit date,
 tag and REC in sorted order, runs by time and movable labels in string
 order. Reject an illegal set of shifts together within that run.
 
+## Switches at every cutoff
+
+[T-1268 result](../theories/current/switch-distribution.md) · [Plan](switch-distribution-plan.md).
+Use [S19A and D](#who-calls-next-after-a-pause-t-1268) as in #1447.
+Python 3.11+ with the standard library. No manual steps after download.
+
+```sh
+python3 -IB experiments/test_switch_distribution.py
+python3 -IB experiments/switch_distribution.py "$D" --details
+```
+
+Expect two tests and `single switches 356 short 230 mean 242.595`,
+`scan hits 29 tail 0.03`, then `passed`. All tags give 32 hits.
+Each tag row gives selection, target count, switches, switches that can
+cross 2.5 s, observed short and mean short. The mean includes the recording.
+Details give switch line numbers, observed pauses, bounds and short draws.
+In each table row, 0 is recorded and 1–999 are the [same draws](#moving-whole-call-sequences)
+as #1447, numbered from one. After the short count come the maximum
+absolute difference and the cutoff, excluding (`below`) or including
+(`through`) ties. The early and whole-run checks came after the score.
+
 ## How many short pauses are forced?
 
 [T-1268 follow-up](../theories/current/pause-floor.md) · [Plan](pause-floor-plan.md).
