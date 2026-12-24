@@ -18463,7 +18463,7 @@ The whale tracks come from `scan.py` and `lander.py` in `experiments/adeon`:
 | 2019-2020 | [`00844a82`](https://github.com/abarsegov/whales2human/tree/00844a82cb166eaed87282c846b0914141035193/experiments/adeon), one line changed so that a click at the very end of a file cannot run past it | #1254, only reformatted since |
 | 2017-2018 | [`b808e2b9`](https://github.com/abarsegov/whales2human/tree/b808e2b9855ab8cdf303548ad31ad4b5bcf1ae9f/experiments/adeon), for four files per recording at 8 kHz | [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522) |
 
-## Recordings stored twice
+## T-2700 Recordings stored twice
 
 [Page](repeated-recordings.md). Python 3.11, six minutes, 42 bytes of each of 74,482 files:
 

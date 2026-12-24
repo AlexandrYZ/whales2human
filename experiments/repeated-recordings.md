@@ -1,6 +1,6 @@
 # Two months of the deep recorder S9 in 2020 are recordings of S7 from 2018
 
-Owner @abarsegov, with a Claude Code agent. Source fix, 2026-12-24.
+Owner @abarsegov, with a Claude Code agent. Source fix, [#2700](https://github.com/DenisSergeevitch/whales2human/pull/2700), 2026-12-24.
 
 NOAA keeps two years of sound from deep recorders in the Gulf of Mexico ([source](../SOURCES.md#srhgom-gulf-rockhopper-recordings)). **1,547 of its files are stored twice, under two places and two years.** Files named S9, 2 April to 8 June 2020, hold the sound recorded at S7 from 11 June to 23 September 2018. They run backwards: the later the name, the earlier the recording.
 
