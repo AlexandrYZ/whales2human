@@ -36,7 +36,7 @@ Our mark was 90%, so the slice falls short of it. Two checks against physics: on
 - **That these are sperm whales.** Nobody marked them. How many of the detector's Gulf reports are real clicks is not known either. Other clicking animals make echoes too.
 - **Which echo it is.** We call it the surface echo, but sound that goes by the seabed and then the surface makes the same kind of line. For a whale near the surface the first surface echo comes within a few milliseconds and we would not see it. So a long delay does not prove a deep whale. It is an echo either way.
 - **The full share of echoes.** Only echoes on a clean line are counted. In quieter stretches we did not search.
-- **Independence.** The 90 ms rule and the detector are our own, and the detector's network is not public. Its click times are: [clicks.csv.gz](../../experiments/echo-lines/clicks.csv.gz). So the share can be recounted, and the [line search](../../experiments/echo-lines/find_lines.py) repeated from the sound, but not the detection. 74 of the 879 searched stretches served for tuning, and 177 lie on days kept for another test of ours. Both are outside the 643. The stretches were chosen for being loud.
+- **Independence.** The 90 ms rule and the detector are our own. [The detector](https://huggingface.co/crimeacs/poseidon-click) and [its click times](../../experiments/echo-lines/clicks.csv.gz) are public. So the detection and the [line search](../../experiments/echo-lines/find_lines.py) can be repeated from the sound, and the share recounted. Its training sound is not public. 74 of the 879 searched stretches served for tuning, and 177 lie on days kept for another test of ours. Both are outside the 643. The stretches were chosen for being loud.
 
 ## What is known already
 
