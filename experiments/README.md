@@ -3033,6 +3033,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1388 · The last gap of a call](last-gap/README.md)
 
+[T-2603 · Fives and sixes elsewhere](five-six-elsewhere/README.md)
+
 [T-1374 · Neighboring gaps in a call](inner-clock/README.md)
 
 [T-1365 · Calls and the moon](moon/README.md)
@@ -13316,6 +13318,20 @@ roles (1 wearer, 0 pooled others, −1 unknown), lag, A and B gaps
 in seconds, baseline and updated quick probabilities, and Brier
 saving. Audio rows give recording, row pair, minimum within-series
 and maximum between-series correlations. Remote sheets have no header.
+
+## Killer whales during a playback
+
+[T-2592](../theories/current/killer-whale-flight.md) · [plan](killer-whale-flight/plan.md) · [program](killer-whale-flight/flight.py), outputs [calibrate](killer-whale-flight/calibrate.txt) and [score](killer-whale-flight/score.txt) · [after the score](killer-whale-flight/after.py), [output](killer-whale-flight/after.txt) · [reviewer's count](killer-whale-flight/check.py), [output](killer-whale-flight/check.txt). Put supplement files 3 and 6 of [S2592K](../SOURCES.md#s2592k-killer-whales-hearing-pilot-whales) in one folder, `DIR`, under their original names. Python 3.11 or newer with numpy (2.4.1 used).
+
+```sh
+python3 -I experiments/killer-whale-flight/flight.py selftest
+python3 -I experiments/killer-whale-flight/flight.py calibrate DIR
+python3 -I experiments/killer-whale-flight/flight.py score DIR
+python3 -I experiments/killer-whale-flight/after.py DIR
+python3 -I experiments/killer-whale-flight/check.py DIR
+```
+
+Each takes under about a minute. The first program stops if a file has another checksum. Expect `VERDICT: yes to a playback, kind open` and `main +0.45 m/s, p 0.0021`. Fixed seeds, no manual step.
 
 ## Positive control
 
@@ -53625,6 +53641,25 @@ python3 -I $E/review_check.py whistles.csv
 Expect `B another name starts within 5.94 s    n 7684 effect +0.002` and `VERDICT NOT BEYOND THE NAME`. Each takes from seconds to about two minutes. Fixed seeds, no manual step. `output.txt` prints the planned ranges, which are too narrow. The result page uses the wider ones from section 7 of `after.txt`.
 
 
+## One name, one whale
+
+[T-2595](../theories/current/one-name.md) · [plan](one-name/plan.md) · [program](one-name/one_name.py), outputs [counts](one-name/counts.txt), [made-up whales](one-name/synth.txt), [score](one-name/output.txt) · [after the score](one-name/after.py), [output](one-name/after.txt) · [second count](one-name/check.py), [output](one-name/check.txt) · [reviewer's count](one-name/review_check.py), [output](one-name/review_check.txt) · [after the review](one-name/followup.py), [output](one-name/followup.txt) · [whose row is cut](one-name/wearer.py), [output](one-name/wearer.txt). Inputs: the dialogue table of [S01](../SOURCES.md#s01-dominica-dialogues) and the table of [S19A](../SOURCES.md#s19a-retagged-deployment). Python 3.14.3 and NumPy 2.5.5, the last program standard library only. It uses `agreement_scale.py`, `joint_switch.py` and `tempo-agreement-windows/score.py` unchanged.
+
+```sh
+S01="$D/S01/sperm-whale-dialogues.csv"; S19A="$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -I experiments/one-name/one_name.py counts "$S01" "$S19A"
+python3 -I experiments/one-name/one_name.py score "$S01" "$S19A"
+python3 -I experiments/one-name/after.py "$S01" "$S19A"                # about 3 minutes
+python3 -I experiments/one-name/check.py "$S01" "$S19A"
+python3 -I experiments/one-name/review_check.py "$S01" "$S19A"
+python3 -I experiments/one-name/followup.py "$S01" "$S19A"
+python3 -I experiments/one-name/wearer.py "$S01" "$S19A"               # about a minute
+python3 -I experiments/one-name/other_tags.py "$S19A"      # other_tags.txt
+python3 -I experiments/one-name/one_name.py synth "$S01" "$S19A" 200   # about 20 minutes
+```
+
+`one_name.py` checks both SHA-256 values. Expect 3,472 calls, 1,554 of 3,164 pairs with a step across conversations, `826 pairs in  31 units, correlation -0.005` and `VERDICT for 2 March 2015: undecided`. In `synth.txt` the first row was run with 400 tables: add `400 "no link, real habits"` in place of `200`. The output lists the eight sorts of table used in the plan, the program makes three more. Fixed seeds, no manual step.
+
 ## Posture audit
 
 [Result](posture-audit/README.md) · [Plan](posture-audit/plan.md) · [All commands](posture-audit/commands.csv) · [Deciding numbers](posture-audit/decisions.csv) · [Inputs with checksums](posture-audit/inputs.csv).
@@ -53752,6 +53787,21 @@ T-1606 scored again, a few seconds. Expect `0.035` and `0.007` against earlier m
 python3 -I experiments/photo-departures/rests.py "$C" experiments/labels-use/dives.csv
 ```
 
+## Who calls
+
+[T-2555](../theories/current/who-calls.md) · [plan](who-calls/plan.md) · [program](who-calls/score.py), [made-up trials](who-calls/synthetic.txt), [output](who-calls/output.txt) · [after the score](who-calls/posthoc.py), [output](who-calls/posthoc.txt) · [second count](who-calls/check.py), [output](who-calls/check.txt) · [review recount](who-calls/check_review.py), [output](who-calls/check_review.txt). Python 3.11 or newer, standard library only. Input: the source data of [S2555K](../SOURCES.md#s2555k-dolphin-alliance-playbacks).
+
+```sh
+curl -fLsS "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-021-22668-1/MediaObjects/41467_2021_22668_MOESM4_ESM.xlsx" -o "$D/king.xlsx"
+python3 -I experiments/who-calls/score.py synthetic "$D/king.xlsx"      # about a minute
+python3 -I experiments/who-calls/score.py score "$D/king.xlsx"
+python3 -I experiments/who-calls/posthoc.py "$D/king.xlsx"
+python3 -I experiments/who-calls/check.py "$D/king.xlsx"
+python3 -I experiments/who-calls/check_review.py "$D/king.xlsx"
+```
+
+The first two programs stop if the checksum differs. Expect `+32.72 s`, `+28.69 s`, `+36.50 s` and `VERDICT: YES`. `score` also prints all trials as part 5, which the saved output leaves out. "Same whistle" in the output means the same caller. Fixed seeds, no manual step.
+
 ## T-2707 Ashore together
 
 [Result](../theories/failed/ashore-together.md) · [plan](ashore-together/plan.md) · [program](ashore-together/strand.py), [score](ashore-together/output.txt), [made-up tables](ashore-together/plan-output.txt) · [checks](ashore-together/check.py), [output](ashore-together/check.txt) · [what could be missed](ashore-together/missed.py), [output](ashore-together/missed.txt) · [second reader](ashore-together/second-reader.py), [output](ashore-together/second-reader.txt) · [attacks](ashore-together/second-attack.py), [output](ashore-together/second-attack.txt) · [rows added after review](ashore-together/review-rows.py), [output](ashore-together/review-rows.txt). Python with NumPy. `second-reader.py` needs only the standard library.
@@ -53772,6 +53822,25 @@ python3 -I $E/missed.py "$D"
 ```
 
 Expect `sperm near 19, chance 15.3, p 0.1780` and `VERDICT NO`. Fetching takes about 7 minutes and `missed.py` about 8, the others from seconds to two minutes. Fixed seeds. Only `strand.py plan` does not repeat to the last digit.
+
+## Quick calls at the surface
+
+[T-2597](../theories/current/quick-call-at-surface.md) · [plan](fast-call-surface/plan.md) · [data hashes](fast-call-surface/data.sha256) · Python 3 with NumPy, SciPy and xlrd, and awk. `$IN` holds `Haifa_annotations.csv` of [S05](../SOURCES.md#s05-birth-encounter), `DominicaCodas.csv` and `sperm-whale-dialogues.csv` of [S01](../SOURCES.md#s01-dominica-dialogues), the table of [S19A](../SOURCES.md#s19a-retagged-deployment), a folder `depth` with the files of [S06](../SOURCES.md#s06-depth-and-posture) and a folder `remote` with the sheets of [S62R](../SOURCES.md#s62r-remote-codas).
+
+```sh
+D=experiments/fast-call-surface
+S19A=$IN/dswp-2014-2016-retagged-maor-2025.csv
+python3 -I $D/tags.py $S19A $IN/sperm-whale-dialogues.csv $IN/depth      # tags.txt, published numbers rebuilt
+python3 -I $D/pairs.py $S19A $IN/sperm-whale-dialogues.csv $IN/depth     # pairs.txt
+python3 -I $D/made_up.py $IN/Haifa_annotations.csv $S19A 400             # made_up.txt, 2 min
+python3 -I $D/birth.py $IN/Haifa_annotations.csv $IN/DominicaCodas.csv $IN/remote            # birth.txt, the score
+python3 -I $D/after.py $IN/Haifa_annotations.csv $IN/DominicaCodas.csv $IN/remote $S19A      # after.txt
+python3 -I $D/by_type.py $S19A $IN/sperm-whale-dialogues.csv $IN/depth   # by_type.txt, added after the review
+python3 -I $D/check.py $IN/Haifa_annotations.csv $IN/DominicaCodas.csv $IN/remote $S19A $IN/depth   # check.txt, the review
+awk -F, -f $D/recount.awk $IN/Haifa_annotations.csv                      # recount.txt
+```
+
+Expect `quick even five, before the first feeding dive: BELOW`, `25 of 2326 calls`, and `quick opening, before the first feeding dive: ABOVE`, `178 of 2326 calls`. The second vote decides nothing, see the page. Fixed seeds, no manual step. Every program but `check.py` and the awk count stops if an input has another SHA-256.
 
 ## T-2762 Whole Watkins tapes
 
