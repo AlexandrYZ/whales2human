@@ -57,6 +57,10 @@ After the score ([output](../experiments/who/company-after.txt)).
 | Recordings within one hour | -2.8% (-7.5 to +1.5) | +0.2 dB (-0.6 to +1.0) |
 | Spacings within 0.05 ms | -0.1% (-3.6 to +3.2) | 0.0 dB (-1.0 to +1.3) |
 | Every week alike | +1.4% (-3.4 to +6.3) | +0.5 dB (-0.3 to +1.4) |
+| A companion is louder than the whale, 105 appearances | +1.6% (-3.3 to +6.3) | **-1.8 dB (-3.4 to 0.0)** |
+| No companion is louder, 169 appearances | -0.7% (-5.3 to +3.8) | **+1.0 dB (+0.1 to +1.9)** |
+
+**The last two rows leave out 0, and the choice itself can do that.** They sort by the level the whale had in company. A whale that happens to be faint then is more often the fainter of the two, so its company level is low by selection, and the other way round. The two shifts have opposite signs and the pace shows neither. We take them for no answer to company, but this split cannot rule one out either.
 
 - **One week?** Without any single week the mean stays between -0.4 and +0.8%, and between -0.2 and +0.3 dB.
 - **The order?** Company later +1.7% (-1.5 to +4.7), company earlier -1.1% (-6.3 to +3.8).
