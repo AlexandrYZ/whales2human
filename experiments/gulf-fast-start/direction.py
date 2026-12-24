@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Which way does a caller go whose echo was heard? The echo delay of the clicks around the call, along straight lines through its own echo.
 
-    python3 direction.py calls.csv looks.csv ways.csv
+    python3 direction.py calls.csv ways.csv        for every readable call with an echo
 """
 import csv, sys, warnings
 import numpy as np
 from numba import njit
 from multiprocessing import Pool
 import whale as w
-from score import load, encounters, votes, heard, key, DEPTH
+from score import load, readable, heard, key, DEPTH
 
 warnings.simplefilter("ignore")
 STEPS, CAP, NEAR_DB = 4, 64., 8.         # steps of the level in one bin, quarter dB, dB
@@ -83,11 +83,11 @@ def one(a):
 COLUMNS = "call deployment kind own_ms way clicks score speed ms back_score back_speed back_ms".split()
 
 
-def main(table, looks, out):
-    R = encounters(load(table)); eye = {r["call"]: r["eye"] for r in csv.DictReader(open(looks))}; V = sorted((r for r in votes(R, eye).values() if heard(r)), key=key); names = {(d, w.stamp(n)): (n, s) for d in {r["deployment"] for r in V} for n, s, _ in w.recordings(d)}
+def main(table, out):
+    V = sorted((r for r in load(table) if readable(r) and heard(r)), key=key); names = {(d, w.stamp(n)): (n, s) for d in {r["deployment"] for r in V} for n, s, _ in w.recordings(d)}
     with Pool(6) as p: D = p.map(one, [(*names[r["deployment"], r["file"]], r) for r in V], chunksize=1)
     with open(out, "w", newline="") as f: W = csv.DictWriter(f, COLUMNS, restval="", lineterminator="\n"); W.writeheader(); W.writerows(D)
-    print(len(D), "votes with an echo")
+    print(len(D), "readable calls with an echo")
 
 
-if __name__ == "__main__": main(*sys.argv[1:4])
+if __name__ == "__main__": main(*sys.argv[1:3])

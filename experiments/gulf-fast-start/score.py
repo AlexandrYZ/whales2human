@@ -5,6 +5,7 @@
     python3 score.py                        the count
 """
 import csv, pathlib, sys
+import numpy as np
 from scipy.stats import beta, fisher_exact
 
 HERE = pathlib.Path(__file__).parent
@@ -67,12 +68,23 @@ def compare(name, V, f):
     print(f"{name}: fast {a} of {n} ({limits(a, n)[0]:.0%} to {limits(a, n)[1]:.0%}), slower {b} of {m} ({limits(b, m)[0]:.0%} to {limits(b, m)[1]:.0%}), p = {p:.2g} that fast is not higher"); return a, n, b, m, p
 
 
-def verdict(V, way, seen, loud=True):
+def every(name, C, f, draws=4000):
+    """Every call counted. Limits from drawing whole encounters."""
+    o = []
+    for q in ("fast", "slower"):
+        E = {}
+        for r in C:
+            if r["kind"] == q: v = E.setdefault(r["encounter"], [0, 0]); v[0] += bool(f(r)); v[1] += 1
+        a = np.array(list(E.values())) if E else np.zeros((1, 2)); d = a[np.random.default_rng(1).integers(0, len(a), (draws, len(a)))].sum(1); s = d[:, 0] / np.maximum(1, d[:, 1]); o.append(f"{q} {a[:, 0].sum():.0f} of {a[:, 1].sum():.0f} in {len(E)} encounters ({np.quantile(s, .025):.0%} to {np.quantile(s, .975):.0%})")
+    print(f"{name}: " + ", ".join(o))
+
+
+def verdict(V, way, seen):
     """seen: share of Dominica-like dives that this test would notice, for each fast vote."""
-    W = lambda r: way.get(key(r), "cannot tell") if heard(r) else "near"; say = compare if loud else lambda n, V, f: [sum(bool(f(r)) for (e, k), r in V.items() if k == "fast"), sum(k == "fast" for e, k in V), sum(bool(f(r)) for (e, k), r in V.items() if k == "slower"), sum(k == "slower" for e, k in V), 1.]
-    a, n, b, m, p = say("goes down for sure", V, lambda r: W(r) == "down"); c = say("goes down, or deep with its way unknown", V, lambda r: W(r) in ("down", "cannot tell"))[0]
+    W = lambda r: way.get(key(r), "cannot tell") if heard(r) else "near"
+    a, n, b, m, p = compare("goes down for sure", V, lambda r: W(r) == "down"); c = compare("goes down, or deep with its way unknown", V, lambda r: W(r) in ("down", "cannot tell"))[0]
     told = [W(r) for (e, k), r in V.items() if k == "fast" and W(r) in ("down", "level", "up")]; most = limits(c, n)[1] / max(1e-9, sum(seen(r) for (e, k), r in V.items() if k == "fast") / max(1, n))
-    if loud: print(f"deep fast callers whose way is known: {len(told)}, going down {told.count('down')}, level {told.count('level')}, up {told.count('up')}\nfast callers on the way down at most: {most:.0%} (bar {BAR:.0%}), when this test notices {limits(c, n)[1] / most:.0%} of them")
+    print(f"deep fast callers whose way is known: {len(told)}, going down {told.count('down')}, level {told.count('level')}, up {told.count('up')}\nfast callers on the way down at most: {most:.0%} (bar {BAR:.0%}), when this test notices {limits(c, n)[1] / most:.0%} of them")
     return "carries over" if p <= .05 and told and told.count("down") >= BAR * len(told) else "does not carry over" if most < BAR else "undecided"
 
 
@@ -94,5 +106,8 @@ if __name__ == "__main__":
     deep = lambda r: heard(r); compare("deep, whichever way", V, deep); compare("without the look: deep", votes(R), deep); compare("cleaner calls only (-27 dB): deep", votes(R, eye, clean=-27.), deep)
     compare("a later echo counts as well", V, lambda r: heard(r) or (r["late_ms"] is not None and r["late_rise"] >= RISE and r["late_db"] >= r["late_clutter"] + OVER)); compare("time turned round", V, fooled)
     like = lambda r: r["kind"] == "slower" or (r["clicks"] == 5 and r["first4"] >= 250 and max(g := [float(x) for x in r["gaps"].split()]) <= 1.6 * min(g)); compare("fast calls most like 5R1: deep", votes([r for r in R if like(r)], eye), deep)
+    A = [r for r in R if readable(r) and eye.get(key(r), "call") == "call"]; W = lambda r: way.get(key(r), "cannot tell") if heard(r) else "no echo"
+    for name, C in (("every readable call", A), ("only calls that lie in the pieces of the first look", [r for r in A if r["looked"]])):
+        every(name + ": deep", C, deep); every(name + ": going down for sure", C, lambda r: W(r) == "down"); every(name + ": deep and going up", C, lambda r: W(r) == "up"); every(name + ": deep and level", C, lambda r: W(r) == "level")
     for name, f in (("place", lambda r: PLACES[r["deployment"]]["place"]), ("season", lambda r: r["deployment"][:5])):
         for x in sorted({f(r) for r in V.values()}): compare(f"  {name} {x}: deep", {k: r for k, r in V.items() if f(r) == x}, deep)
