@@ -2,8 +2,8 @@
 
 Local exploratory test for @alitsvin by Codex. [#2333](https://github.com/DenisSergeevitch/whales2human/pull/2333)
 and [#1275](caller-by-type/plan.md) condition on supplied type. Local
-calfarrival (bc718e44c) already scored manual S24G and calftransfer
-(856ab68d) compared annotation sets. #2200 removed training types in
+calfarrival (2ecb2b221) already scored manual S24G and calftransfer
+(6968c1f9f) compared annotation sets. #2200 removed training types in
 a waveform verifier. This tests query routing itself and separates
 routing errors from missing candidates. Only local history checked.
 No new recordings, caller validation, listener, action or age claim.
@@ -42,4 +42,4 @@ training fixed. A useful replacement must retain at least as many
 named hits as manual with no more wrong names on named and pooled
 panels, and improve hits over no type without additional errors.
 Require this through single day omissions. No tuning.
-Run ../inputs/env/bin/python -IB experiments/id_calfblind.py ../inputs
+Run python3 -IB experiments/id_calfblind.py ../inputs

@@ -1,6 +1,6 @@
 # Predicted types lose four correct names and add a pooled error
 
-[Plan 6a6ed04be](id-calfblind-plan.md) · [Omissions](id-calfblind-summary.csv) · [Routing](id-calfblind-routing.csv) · [Code](id_calfblind.py)
+[Plan 49cbaea9f](id-calfblind-plan.md) · [Omissions](id-calfblind-summary.csv) · [Routing](id-calfblind-routing.csv) · [Code](id_calfblind.py)
 
 A nearest-centroid type can route calls into the [#2333](https://github.com/DenisSergeevitch/whales2human/pull/2333)
 shape rule without the query type, noise label or identity. **The
@@ -56,11 +56,11 @@ establish a biological caller. A decisive test needs independent
 encounters with externally assigned sources and boundaries.
 
 Python 3.11 and openpyxl. The program checks supplied-type counts
-against the local arrival audit (bc718e44c). A second calculation
+against the local arrival audit (2ecb2b221). A second calculation
 rebuilds history separately for each date and checks all acceptance
 balls using squared distances.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_calfblind.py ../inputs
+python3 -IB experiments/id_calfblind.py ../inputs
 git diff --exit-code -- 'experiments/id-calfblind-*.csv'
 ```

@@ -35,6 +35,8 @@ Both [#1275](caller-by-type/plan.md) rules therefore abstain on all
 
 [Holding recording histories fixed](id-calftransfer.md) isolates seven withdrawals when changing the type partition. All seven lose the second candidate, including three correct offers. On 1,017 queries supported by both partitions, every decision agrees.
 
+[Predicting type from past recordings](id-calfblind.md) while retaining the supplied social unit gave 139 correct and 85 incorrect names on 1,537 named calls. Manual types yielded 143 and 85.
+
 ## Initial bounds before the verified replay
 
 The first local copies contained download errors. [#1950](caller-truth-screen.md) reported 146 additional pooled links among zero-ID rows without publishing their row keys. The first pass therefore treated their dates and matched controls as unknown.
