@@ -35,15 +35,15 @@ Days with whales (sperm, right, bowhead, humpback, gray or just "whale") in the 
 
 **The rule asked for four things.** Two held plainly: p below .05, and a rise in each set. The third, more than for finbacks, was met only because finbacks fell. Had they stayed level, it would have failed too (86% of draws, 90% asked). The fourth, a rise also without a harpooned whale, failed (86% of draws, 90% asked).
 
-**This does not count against news.** On made-up whales, news that brought 15% more got a yes in 30% of tries and "cause open" in 28%. Arrival at better waters got "cause open" in 85%, and visits missed around a struck whale in 50%.
+**The failed condition says little against news.** On made-up whales, news that brought 15% more got a yes in 30% of tries and "cause open" in 28%. Arrival at better waters got "cause open" in 85%, and visits missed around a struck whale in 50%.
 
 **How big is that?** Planted news worth 15% more whales gave a gain of 0.09, and 25% more gave 0.15. If the whole gain were news, it would be worth some 10 to 15%, and hardly more than 22%.
 
 ## What could be behind it
 
 - **Meeting, not talking?** The rise after a talk is not clearly larger than after ships met without proof of talk: difference +0.03 (−0.04 to 0.11).†
-- **The harpoon.** The rise is larger on days with a harpooned whale than on days with whales but none harpooned. The difference is not certain (+0.09, −0.05 to 0.22).† Better news would bring this. So would ships that kept away from a crew at work on a whale. That alone is not enough: harpoon days were near their usual level just before a talk (5.6% of days, 5.8% the days before that) and stayed higher for a week after it (6.5%, then 6.7%).†
-- **Finbacks fell by a fifth.** They were hardly ever hunted: in the first set boats went after them 81 times and struck 27, in 4,008 entries. News of whales should not change them. Part of the fall is slow, over weeks, and shows after ships met without proof of talk too:
+- **The harpoon.** The rise is larger on days with a harpooned whale than on days with whales but none harpooned. The difference is not certain (+0.09, −0.05 to 0.22).† Better news would bring this. So would ships that kept away from a crew at work on a whale. That alone does not fit well: harpoon days were near their usual level just before a talk (5.6% of days, 5.8% the days before that) and stayed higher for a week after it (6.5%, then 6.7%).†
+- **Finbacks fell by a fifth.** They were hardly ever hunted: of 4,008 entries in the first set, 27 tell of a harpooned one and 81 more of boats lowered. News of whales should not change them. Part of the fall is slow, over weeks, and shows after ships met without proof of talk too:
 
   | Finbacks, gain on days | 1 to 3 | 8 to 14 † | 15 to 30 † | 31 to 60 † |
   | --- | ---: | ---: | ---: | ---: |
