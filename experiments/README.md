@@ -52908,4 +52908,4 @@ Expect `PLANNED: interval by day against evening     +1.0% (-1.4% to +3.5%)  by 
 
 ## Late surface echoes
 
-[T-2730](../theories/current/echo-lines.md). `python3 -I experiments/echo-lines/check.py` recounts every number in the first table from three small tables, standard library only, a few seconds. Expect `echoes 2801, with lines moved 117; share 1.3%, range over days 0.9 to 1.7%`. The steps from the sound of [S1812G](../SOURCES.md#s1812g-gulf-receivers) are in the [rules](echo-lines/plan.md); the click lists of our detector are not public.
+[T-2730](../theories/current/echo-lines.md). `python3 -I experiments/echo-lines/check.py` recounts the shares from small tables, standard library only, a few seconds. Expect `echo share of counted clicks: 1.1%`. The steps from the sound of [S1812G](../SOURCES.md#s1812g-gulf-receivers) are in the [rules](echo-lines/plan.md); the click lists of our detector are not public.
