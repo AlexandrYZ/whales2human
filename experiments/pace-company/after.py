@@ -66,7 +66,7 @@ def main():
             gaps[r["coda_type"]].append([float(r[f"ICI{x}"]) for x in range(1, m)])
     med = {}
     for t, v in gaps.items():
-        size = max({len(g) for g in v}, key=lambda q: sum(len(g) == q for g in v))
+        size = max(sorted({len(g) for g in v}), key=lambda q: sum(len(g) == q for g in v))
         med[t] = np.median([g for g in v if len(g) == size], axis=0)
     for limit in (.15, .25, .4):
         piece = []

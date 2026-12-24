@@ -19,7 +19,7 @@
 | **Two clicks apart or more (planned)** | 170 | **+.31** | **.0003** |
 | The same, difference in clicks held fixed (planned) | 170 | +.29 | .0006 |
 
-**Holds by the rule,** and inside the range we had written down, +.10 to +.35. With blocks of 10 and 40 it is +.37 and +.23. With days drawn anew it is +.13 to +.38. Without any one clan it is +.17 (without REG, p .057) to +.47.
+**Holds by the rule,** and inside the range we had written down, +.10 to +.35. With blocks of 10 and 40 it is +.37 and +.23. With days drawn anew it is +.13 to +.38. Without any one clan it is +.17 (without REG, p .057) to +.47. Inside single clans it is clear in PO (+.68) and REG (+.34), and not in PALI (+.11), SH (+.10) and RI (−.10). FP and SI have too few pairs.
 
 ## Why we do not claim it
 
@@ -33,6 +33,7 @@
 - **It is not that the check is blind.** In made-up worlds where only pace matters and the link is as large as ours, the test without pieces still finds it in 96% of 50 worlds, with a middle of +.36.
 - **At the same pace, only pieces stand together.** Among types less than 1.35 times apart in pace, pieces have a mean K of +.19 (45 pairs), others +.41 (24 pairs). The others keep apart as much as types of very different pace.
 - With likeness of rhythm held fixed, pace has no link left (−.11). With pace held fixed, likeness keeps +.32.
+- **What still speaks for pace:** among pairs of two uneven types the link is +.31 (68 pairs, p .016), and without pieces +.17 (56 pairs, p .17). That is too few pairs to say yes or no.
 - The limit matters: at .15 the link without pieces is +.16, p .053, at .40 it is +.05.
 
 ## What it means

@@ -78,6 +78,12 @@ def main():
         return (ab - ac * bc) / np.sqrt((1 - ac ** 2) * (1 - bc ** 2))
     print(f"K with pace {F.corr(R(k), R(y)):+.3f}, K with misfit {F.corr(R(k), R(m)):+.3f}, pace with misfit {F.corr(R(y), R(m)):+.3f}")
     print(f"K with pace, misfit held fixed {part(R(k), R(y), R(m)):+.3f}; K with misfit, pace held fixed {part(R(k), R(m), R(y)):+.3f}")
+    even = np.array([np.ptp(np.log(med[t])) < .25 for t in D.types])
+    rng = np.random.default_rng(F.SEED)
+    for word, s in (("both types uneven", ~even[i] & ~even[j]), ("at least one type even", even[i] | even[j])):
+        for w, q in (("all", s), ("without pieces", s & ~piece)):
+            r, p, _ = F.test(D, i[q], j[q], k[q], rng, 2000)
+            print(f"{word}, {w}: {q.sum()} pairs, link {r:+.3f}, p {p:.4f}")
 
 
 if __name__ == "__main__":
