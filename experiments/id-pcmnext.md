@@ -1,0 +1,59 @@
+# All eleven February 2 queries selected the same anonymous clip
+
+[Plan 055b9e3d7](id-pcmnext-plan.md) · [Support](id-pcmnext-support.csv) · [Individual links](id-pcmnext-decisions.csv) · [Counts](id-pcmnext-summary.csv) · [Recount](id-pcmnext-check.txt)
+
+**The retrieval screen failed.** Four of four returning 5130 clips
+linked to a matching catalogue label, but all seven 5561 clips linked
+to it too. Every query chose clip 196 in mixed component 181, with
+scores .9942–1.0000. The eleven queries span nine original components.
+Precision for links into 5130 was 4/11. There was no discrimination
+between return and absence.
+
+Only 5130 has a natural first appearance with enough earlier history.
+The #2221 cross-date verifier used 87 January 23 and 26 clips, 149
+positive and 553 negative pairs. Unlike firstreturn c1579f071, it
+never trained on February 1. All 29 February 1 candidates were scored
+individually without labels. The leading score had to reach .80 and
+beat every older training clip. February 1 contained 12 examples of
+5130 and 17 of 5560, none of 5561. Nearest duration preferring the
+same annotated type hit 1/4 and sent six false links into 5130.
+Choosing the lowest clip ID hit none. Removing every component
+containing 5130 left six candidates and no issues.
+
+After observing the concentration, [follow-up 692538261](id-pcmnext-plan.md#exploratory-follow-up-after-the-primary-result)
+removed 196 alone or component 181. In both cases clips 190 and
+191 took all eleven links, still seven errors. Excluding all mixed
+reference components left seven candidates. Ten links went to 192,
+six incorrectly. These retrospective exclusions require labels.
+
+## Other returns with earlier identity hidden
+
+Eight of ten later transitions could hide the target's prior
+components and retain a training fold. On 75 target queries the
+primary rule issued 41 links with 16 hits, versus 36 duration hits
+on those same slots. Duration also sent 22 other queries to the
+target versus two under the primary rule. After target removal the
+primary rule still linked 11/75. Only one masked return used a
+one-day gap, 5561 on February 2–3. It gave two correct links and
+20 refusals, matching duration on the issued slots. Repeated clips,
+gaps up to 14 days in supported checks and catalogue labels from
+partly acoustic matching prevent biological interpretation.
+A batch reciprocal check could test competition for one reference.
+
+## Replay
+
+S07 boat recordings joined to S01 catalogue labels, credit Paradise
+et al., DSWP and Sharma et al. [Sources](../SOURCES.md). Python 3.11.6,
+NumPy 2.4.6 and scikit-learn 1.7.2. Use #2221 0e77beb33 and input
+files for #2141 edges, #2144 anchors, #2215 witnesses and #2218
+shortlists. Aggregating the raw verifier scores over earlier training
+names reproduces #2221's original routine to 1e-12 on every fold.
+Recount columns are mode, rule, target queries, issued, target hits
+and false links into the target.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+../inputs/adapt-env/bin/python -IB experiments/id_pcmnext.py ../inputs ../research-id-runoff/experiments
+../inputs/adapt-env/bin/python -IB experiments/id_pcmnext_check.py | cmp - experiments/id-pcmnext-check.txt
+git diff --exit-code -- 'experiments/id-pcmnext-*.csv'
+```
