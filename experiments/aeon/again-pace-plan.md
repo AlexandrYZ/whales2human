@@ -9,3 +9,5 @@ Written on 2026-12-23, 20:30 UTC. The paces of the three new recorders ([again-p
 **What it computes:** two whales of one recording, 12 degrees apart or more, together for 120 s or more. Logarithm of the middle interval between clicks, less the middle of the recorder (mean of the means of its days), less a straight line in the logarithm of the number of whales in the recording. Cut at [the limit of `pace.py`](../adeon/pace.py). Likeness: sum of products over the mean of the sums of squares. A day counts by its pairs up to five. Whole weeks are drawn.
 
 **We expect** a positive number that may well fail again, as there are only about 200 pairs.
+
+**Note of 2026-12-24, after the score.** @ponikarovskii found a rule that stands only in the program: the middle of the recorder and the straight line are taken from the whales that belong to a pair, not from all whales. With the other three readings of the text the likeness is +0.39 to +0.40, with lower ends of 0.22 to 0.25.
