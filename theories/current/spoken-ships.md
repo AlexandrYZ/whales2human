@@ -2,7 +2,7 @@
 
 **A test of our method on people. It says nothing about whales.** When two whaling ships met at sea, they traded news, also of whales. In 2,972 such talks from 160 voyages, the ship that wrote the log met whales on 1,667 days of the three days after, against 1,553 of the three days before. **That is 7% more (2% to 13%, p = .02).**
 
-**The planned verdict is "after, cause open", not yes.** The rise sits on days when a whale was harpooned. On days with whales but no harpoon in one it is 4%, and may be nothing. So the news may have helped, or ships simply did not visit while a whale was being cut up. The test cannot tell.
+**The planned verdict is "after, cause open", not yes.** The rise sits on days when a whale was harpooned. On days with whales but no harpoon in one it is 4%, and may be nothing. The news may have helped. Or masters talked as they reached better waters, or kept away from a crew cutting up a whale. The test cannot tell.
 
 **The lesson for whales:** a message we know about left a trace so faint that 1,000 talks would show it in about 30% of tries.
 
@@ -35,8 +35,8 @@ The rule asked for four things. Three held: p below .05, a rise in each set, mor
 
 ## Why I do not call it the news
 
-- **The harpoon.** Days with a struck whale rise from 499 to 567 (+0.13, p = .008), the others hardly. If no whale was struck within three days on either side, the gain is +0.02 (−0.08 to 0.12). Better news would bring this too. So would ships that kept away from a crew at work on a whale.
-- **Finbacks fell by a fifth.** Nobody hunted them, so they should not have changed. Something besides the news differs before and after a talk: other waters, or a keeper with less time for whales he could not catch. The fall lasts at least a week. After lone talks finbacks did not change (168 and 168).
+- **The harpoon.** Days with a struck whale rise from 499 to 567 (+0.13, p = .008), the others hardly. If no whale was struck within three days on either side, the gain is +0.02 (−0.08 to 0.12). Better news would bring this too. So would ships that kept away from a crew at work on a whale. That alone is not enough, though: harpoon days were near their usual level just before a talk (5.6% against 5.8% the days before that) and stayed higher for a week after it (6.5%, then 6.7%). A move to better waters, by news or by plan, fits as well.
+- **Finbacks fell by a fifth.** Nobody hunted them, so they should not have changed. Something besides the news differs before and after a talk: other waters, or a keeper with less time for whales he could not catch. The fall lasts at least a week. After lone talks finbacks did not change (168 and 168), nor after ships met without proof of talk (460 and 463).
 - **Ships met without proof of talk** show about the same: +0.04 on all such days, +0.09 on lone ones.
 - **For sperm whales it looks like a dip before, not a rise after.** They were met on 5% of days a week before a talk, on 3.9% in the last two days before, and on 5% after. Ships may have talked when there was nothing to hunt.
 - **Good or bad news made no visible difference,** but only 94 and 112 lone talks say which it was.
