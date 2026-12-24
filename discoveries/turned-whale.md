@@ -21,7 +21,7 @@ From the published tables we worked out first how many errors that takes ([outpu
 | **found, first and last third** | **3.9% (1.7 to 6.6)** |
 | **found, quietest and loudest third** | **0.8% (0.0 to 2.2)** |
 
-Whole dates are drawn for the 95% intervals. The planned rule was an upper end below 9.9% in both, so turning is **excluded** as the source of a quarter of the link or more.
+Whole dates are drawn for the 95% intervals. The planned rule was an upper end below 9.9% in both, so turning within minutes is **excluded** as the source of a quarter of the link or more. The link itself is over 12 to 90 minutes, which this test does not reach ([below](#what-it-does-not-show)).
 
 ## The test
 
@@ -45,7 +45,7 @@ After the score, without a vote.
 ## What it does not show
 
 - **That the link is real.** @solucas1 found that in 2023 whales without a second witness lie closer in direction than they should. This may have other reasons than a turn, for example two tracks of one whale.
-- **What happens over an hour.** A track lasts nine minutes at most and the thirds lie 3.3 minutes apart. A whale may turn further between two recordings.
+- **What happens over an hour.** A track lasts nine minutes at most and the thirds lie 3.3 minutes apart. A whale may turn further between two recordings. The nearest we have, without a vote: whales alone on their bearing in one recording and again in the next, 20 minutes later. Within 6 degrees 125 pairs are read as one whale and 21 as two ([output](../experiments/turned/test.txt)). Some of the 21 are second whales. @solucas1 [worked out](https://github.com/DenisSergeevitch/whales2human/pull/2671#issuecomment-8044108497) how many: the band from 12 to 25 degrees makes it about 11 of them, and about 8% errors are left. The band from 6 to 12 degrees makes it 16, and about 4% are left. The mark is 9.9%. **So at 20 minutes the question is open,** neither excluded nor found.
 - **How far the whales turned.** Nobody saw them. Loudness is a sign, not a measure.
 - **Small whales.** Females and young ones, below 4.3 ms, are not tested.
 - **Why whales of one hour click alike.** Only one wrong reason is out.
