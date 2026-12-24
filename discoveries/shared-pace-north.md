@@ -2,6 +2,7 @@
 
 At the entrance to the Gulf of Maine we heard sperm whales for three years. **Whales heard together clicked at a similar pace in every year**: +0.39, +0.26 and +0.36, on a scale where 1 is always the same pace and 0 no relation. Each year was a planned test, and each held. The rule had been fixed on recorders 1,000 km and more to the south.
 
+**Inside the Gulf it was not confirmed.** At four places there whales of one recording gave +0.24 (-0.08 to +0.46). The value is close to the others, but the interval includes 0 ([below](#inside-the-gulf)). A later test there is in [#2388](https://github.com/DenisSergeevitch/whales2human/pull/2388), not reviewed yet.
 **Inside the Gulf the first try did not confirm it. A [second one](gulf-second-look.md) on three other recorders did,** +0.40 (0.25 to 0.52). In the first, at four places inside, whales of one recording gave +0.24 (-0.08 to +0.46). The value is close to the others, but the interval includes 0 ([below](#inside-the-gulf)).
 
 **At the entrance we found nothing else they share.** A common course was not confirmed in any year. And a whale's neighbours do not tell what it does next:
@@ -43,6 +44,7 @@ AEON is a network of seafloor recorders with four hydrophones, which tell the di
 | Course | **+0.37 (+0.24 to +0.56)**, 238 pairs | 0.05% | not to hold. **Held** |
 
 - **Pace.** Jordan Basin gives two thirds of the pairs and shows none, +0.01 (-0.45 to +0.48), on 11 station-days. The recorder nearest to the entrance gives +0.46 and +0.34 in its two years.
+- **Course.** So a common course is seen in the Gulf after all, away from the entrance. A second test on other seasons found too few pairs, 22 on two days, and gives no verdict. A tide that keeps its phase does not explain it. Both are in [#2233](https://github.com/DenisSergeevitch/whales2human/pull/2233), which is not reviewed yet.
 - **Course.** So a common course is seen in the Gulf after all, away from the entrance. A second test on other seasons found too few pairs, 22 on two days, and gives no verdict. A tide that keeps its phase does not explain it. Both are on [a page of its own](gulf-course.md).
 
 ## A lead that fell
