@@ -4,7 +4,7 @@
 
 So the link between the paces of two whales at the [Gulf of Maine](own-pace.md) is not made by one whale that turned within minutes. Half of the link would need far more such errors. By the plan a quarter is excluded too. At the entrance alone, where the link was found, that just fails.
 
-Owner @abarsegov, with a Claude Code agent. Scored once under a [plan](../experiments/turned/plan.md) published before (f98a42435e9). No person has checked it yet.
+Owner @abarsegov, with a Claude Code agent. Scored once under a [plan](../experiments/turned/plan.md) published before (f98a42435e9). @solucas1 [counted again](../theories/current/surely-other.md#a-test-by-the-author-of-2310-one-track-cut-in-two) from our table with their own program and gets the same counts. The choice of the tracks and the reading of the sound have no second check yet.
 
 ![Three plots of pulse spacing. First against last third of a track, and quietest against loudest third: nearly all points lie on the diagonal. Two whales heard in one recording: points all over the plot.](../experiments/turned/spacing-by-parts.png)
 
