@@ -50170,3 +50170,25 @@ python3 -I $E/second_review.py swss.csv GPS.csv ARGOS.csv sex.csv
 ```
 
 Expect `strangers +0.59 (+0.32 to +0.80) 21 days  companions +0.86 (+0.81 to +0.90) 130 days  difference +0.27 (+0.05 to +0.54)  UNDECIDED`. `test` takes about eight minutes, the rest up to a minute each. Fixed seeds, no manual step. Sections 4 and 9 of `attack.txt` mix strangers with in-between pairs. Section 4 of `followup.txt` parts them. See the corrections on the result page.
+
+## T-2642 Largest hidden effect
+
+[Result](../theories/current/largest-hidden-effect.md) · [plan](largest-hidden-effect/plan.md) · [program](largest-hidden-effect/limit.py), [output](largest-hidden-effect/output.txt), [counts before the score](largest-hidden-effect/structure.txt), [trial on planted answers](largest-hidden-effect/made-up.txt), [the same with more dates](largest-hidden-effect/more.txt) · [second count](largest-hidden-effect/check.py), [output](largest-hidden-effect/check.txt) · [after the score](largest-hidden-effect/after.py), [output](largest-hidden-effect/after.txt) · [review](largest-hidden-effect/review_check.py), [output](largest-hidden-effect/review_check.txt), [its made-up whales](largest-hidden-effect/review_artefact.py), [output](largest-hidden-effect/review_artefact.txt) · [after review](largest-hidden-effect/after_review.py), [output](largest-hidden-effect/after_review.txt).
+
+Python 3.11 or later with NumPy and SciPy (run with 2.5.5 and 1.18.1). Take the table of [S19A](../SOURCES.md#s19a-retagged-deployment) as `S19A.csv`, the `prh` files of its 22 tags without sw16_133b from [S06](../SOURCES.md#s06-depth-and-posture) in the folder `S06`, and `sw16_133bprh13.mat` in `S06-133b`, all outside the repository in a folder `D`. Hashes are in [inputs.sha256](inputs.sha256).
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/largest-hidden-effect
+python3 -I $E/limit.py structure "$D/S19A.csv" "$D/S06"
+python3 -I $E/limit.py made-up "$D/S19A.csv" "$D/S06" 200
+python3 -I $E/limit.py more "$D/S19A.csv" "$D/S06" 100
+python3 -I $E/limit.py score "$D/S19A.csv" "$D/S06"
+python3 -I $E/check.py "$D/S19A.csv" "$D/S06"
+python3 -I $E/after.py "$D/S19A.csv" "$D/S06" 100
+python3 -I $E/review_check.py "$D/S19A.csv" "$D/S06" "$D/S06-133b"
+python3 -I $E/review_artefact.py "$D/S19A.csv" "$D/S06" 100
+python3 -I $E/after_review.py "$D/S19A.csv" "$D/S06"
+```
+
+Expect from `score`: `UPPER LIMIT 0.72: a doubling is excluded` for going down, `UPPER LIMIT inf` for coming up, `UPPER LIMIT 3.45` for turns and `UPPER LIMIT 5.30: the recordings cannot tell. Rise shown: yes` for effort. The page withdraws that rise. `made-up` takes about 20 minutes, `more`, `after.py` and `review_artefact.py` some minutes each, the rest under a minute. Fixed seeds, no manual step.

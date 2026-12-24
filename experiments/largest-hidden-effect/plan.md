@@ -144,3 +144,11 @@ Acts in the W seconds **before** a call (the mirror in time). After leaving the 
 - It says nothing about calls that the table lacks, whales deeper than 400 m, males, or other seas.
 - A low ratio may be a mood and is not proof that calls hold whales back.
 - Nothing here can show a cause.
+
+## Notes added after the score, 24 December 2026
+
+Nothing above was changed. Found by a second agent's review ([page](../../theories/current/largest-hidden-effect.md#corrections)).
+
+- **A closer result was missing from "Closest results".** [T-1606](../../theories/failed/silence-before-leaving.md): no whale left within a minute of another whale's coda (0 of 18 rests, 4.4 by chance), and the quiet began one to five minutes before leaving. [T-1577](../../theories/current/next-move.md) and [T-128](../../theories/failed/voice-quorum.md) had asked it before that.
+- **Caller known by a tag.** `limit.py` does not follow the rule under "Caller". It takes any coda of another whale within 3 s of the caller's coda and does not compare the gaps: 223 codas. By the rule it is 160. Both counts are on the page.
+- **"No call is listed while a listener is deeper than 400 m"** is not exact. One of the 2,319 codas is.
