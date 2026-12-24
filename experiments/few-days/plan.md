@@ -62,7 +62,7 @@ The recount of #2742, which is open and not part of the audit. Four blocks of ou
 
 ## Widened once more
 
-*25 December 2026, 02:35 Moscow time, before any result of this step was looked at.* The first run reached only four of the discoveries. Three causes can be removed without new data, so the commands that stopped for one of them run again:
+*25 December 2026, 02:26 Moscow time, before any result of this step was looked at.* The first run reached only four of the discoveries. Three causes can be removed without new data, so the commands that stopped for one of them run again:
 
 - **303 commands took over 25 s.** They now get 240 s.
 - **126 commands need numba**, which only makes loops faster. A [stand-in](stand-in/numba.py) lets the same functions run as plain Python.
