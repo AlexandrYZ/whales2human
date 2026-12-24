@@ -54,6 +54,8 @@ partly acoustic matching prevent biological interpretation.
 
 [An adjacent delay band](id-pcmfreecontrol.md) gives almost identical credit with equal date-pair weights (81.88% versus 81.83%). After removing mixed components, 2–5 ms wins on one of three date pairs.
 
+[Matched background windows](id-pcmfreebackground.md) leave 889 of 1,275 marks. With mixed components excluded, click profiles beat earlier windows on average but lose when January 23 is omitted.
+
 ## Replay
 
 For all #2503 replays, place these four pinned files directly in `../inputs/` under their original filenames. Their bytes were checked against the inputs used here.

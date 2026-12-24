@@ -1,6 +1,6 @@
 # The pulse advantage over nearby background depends on January 23
 
-[Plan 198ce675f](id-pcmfreebackground-plan.md) · [Mark audit](id-pcmfreebackground-marks.csv) · [Quartets](id-pcmfreebackground-cells.csv) · [Omissions](id-pcmfreebackground-summary.csv) · [Replay](id-pcmfreebackground-results.txt)
+[Plan 48295f192](id-pcmfreebackground-plan.md) · [Mark audit](id-pcmfreebackground-marks.csv) · [Quartets](id-pcmfreebackground-cells.csv) · [Omissions](id-pcmfreebackground-summary.csv) · [Replay](id-pcmfreebackground-results.txt)
 
 **The planned robustness check failed.** After removing mixed original
 components, pulse profiles earned 63.89% versus 42.67% for background
@@ -42,7 +42,7 @@ type and count for eligibility, and identical quartet weights.
 Earlier cuts can contain undetected pulses. The detector favors
 energetic peaks. This control cannot separate source, alignment
 or channel effects and does not demonstrate silence. The earlier
-[band control](../../research-id-pcmfreecontrol/experiments/id-pcmfreecontrol.md)
+[band control](id-pcmfreecontrol.md)
 also failed stable specificity. A useful new test needs several
 unshared examples of each label per date, with independently
 identified emitters.
@@ -52,12 +52,12 @@ identified emitters.
 S07 boat recordings joined to S01 catalogue labels, credit Paradise
 et al., DSWP and Sharma et al. [Sources](../SOURCES.md). Python 3.11.6,
 NumPy 2.4.6 and SciPy. Use #2141 edges, #2144 anchors, 362 S07 WAVs,
-pcmfree 878649c98, pcmleak 4aad88c9d and markambiguity 4db5d7aeb.
+pcmfree 20798006e, [pcmleak runs](https://github.com/alitsvin/whales2human/blob/78b9bbdcc18c9a7ad8578630d8a667d0b54c0982/experiments/id-pcmleak-runs.csv) and [markambiguity sets](https://github.com/alitsvin/whales2human/blob/4db5d7aeb0440b69c4128848975459fa7e67697f/experiments/id-markambiguity-sets.csv).
 The script checks every retained background by nearest global peak
 distance and independently recomputes unmixed credits using dot
 products of differences.
 
 ```sh
-../inputs/adapt-env/bin/python -IB experiments/id_pcmfreebackground.py ../inputs ../research-id-pcmfree/experiments/id-pcmfree-cells.csv ../research-id-markdistractor/experiments/id-pcmleak-runs.csv ../research-id-markambiguity/experiments/id-markambiguity-sets.csv | cmp - experiments/id-pcmfreebackground-results.txt
+python3 -IB experiments/id_pcmfreebackground.py ../inputs experiments/id-pcmfree-cells.csv ../research-id-markdistractor/experiments/id-pcmleak-runs.csv ../research-id-markambiguity/experiments/id-markambiguity-sets.csv | cmp - experiments/id-pcmfreebackground-results.txt
 git diff --exit-code -- 'experiments/id-pcmfreebackground-*.csv'
 ```
