@@ -81,6 +81,10 @@ report 52, 54, 27, 30 and 48 usable windows and 12 complete cases.
 
 [Replay instructions and result](../theories/failed/echo-ridges.md#replay) · [Plan](echo-ridges/plan.md) · [Code](echo-ridges/replay.py)
 
+## T-2546 · Late energy across tags
+
+[Plan](late-tail/plan.md) · [Replay](late-tail/replay.py) · [Inputs and results](../theories/failed/late-tail.md#reproduce). Four S04 FLACs yield 97 and 82 candidate pairs.
+
 ## T-34 · One duration per call
 
 [Results](../theories/failed/rubato-consistency.md) · [Plan](rubato-consistency/plan.md) · [Expected output](rubato-consistency/output.txt).
@@ -1874,6 +1878,38 @@ python3 -I experiments/export-runs/run.py "$S04" "$BIRTH"
 python3 -I experiments/export-runs/check.py "$S04" "$BIRTH"
 ```
 
+## Body clocks
+
+[T02 result](../theories/failed/body-clocks.md) · [Plan](body-clocks/plan.md).
+Use Python 3.11+ (checked on 3.11.4), NumPy 2.3.5 and SciPy 1.16.3.
+Keep the source files in an external directory `D`. Get the two CSV
+files linked in [period change](../theories/failed/period-change.md#replay).
+Save Assayag et al. [S19A](../SOURCES.md#s19a-retagged-deployment)
+as `retagged.csv` and Sharma et al. [S01](../SOURCES.md#s01-dominica-dialogues)
+as `sperm-whale-dialogues.csv`. No S04 files needed.
+From Jacobs et al. [S06 v2](../SOURCES.md#s06-depth-and-posture)
+place 23 MAT files from [this manifest](behaviour-labels/inputs.sha256)
+directly in D. Omit 114a, 061a, 090c and 115a. Keep the published
+names including the two prh13 suffixes. The runner checks hashes.
+Use the tracked [wear intervals](behaviour-labels/README.md) and
+[Dominica tables](galapagos-ocean/extensions/DOMINICA.md) as supplied.
+Keep the derived event files outside the checkout too.
+
+```sh
+E=experiments/body-clocks
+O=$(mktemp -d)
+python3 -I "$E/run.py" "$D" "$O/first.json"
+python3 -I "$E/detail.py" "$D" "$O/first.json" "$O/detail.json"
+python3 -I "$E/check.py" "$D" "$O/detail.json"
+python3 -I "$E/repeats.py" "$D" "$O/detail.json"
+```
+
+Expect 95 primary returns on 13 dates, error 1.30836 to 1.42368 s.
+March 2 gives 37, 0.81268 to 0.92354. Direct pairing gives 11 raw
+outcomes and zero speed disagreements. Individual onset counts are
+14 of 152 and 4 of 102 cross-checked. The checker prints OK. Two
+unshifted runs, 1/7 vs 9/62 after aligning the first start.
+
 ## T02 · Period changes
 
 [Plan](period-change/plan.md) · [Replay](../theories/failed/period-change.md#replay). Expect 378 matched histories and 65 May histories. [Review checks](period-change/review.py) enumerate the paired date bootstrap.
@@ -2904,6 +2940,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-1762 · Rhythms of three oceans](rhythm-universals/README.md)
 
+[T-1762 follow-up · Caribbean terminal-gap transfer](caribbean-terminal-transport/README.md)
+
 [T-1762 follow-up · A five-click rhythm trough within recording groups](session-rhythm-trough/README.md)
 
 [T-2436 · Does the ending rule need a listener?](ending-without-listener/README.md)
@@ -2953,13 +2991,21 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-1926 · Time or number of clicks in a hunt](click-budget/README.md)
 
+[T-2573 · Do humpback whales answer each other?](hump-answer/README.md)
+
+[T-2474 · Resting whales and the magnetic field](rest-compass/README.md)
+
 [T-1530 and T-1751 · Caller numbers followed by conversation](by-conversation/README.md)
 
 [T-2498 · The beat of resting humpbacks](hump-heart/README.md)
 
+[T-2476 · A known heart for the method of T-1773](heart-control/README.md)
+
 [T-2479 · One rule for the sides of whales?](side-rule/README.md)
 
 [T-2464 · The length of a whale's heartbeat](fixed-beat/README.md)
+
+[T-2439 · The shape of the push of a resting whale](lub-dub/README.md)
 
 [T-1897 · Posture and the type of a call](gesture/README.md)
 
@@ -13030,6 +13076,20 @@ python3 -I experiments/positive_control.py "$D/S23/spermwhale_sonar_state_series
 The [plan](positive-control-plan.md) was frozen before any outcome. Expect 31 exposure and 4 control period starts; **1 exposure and 1 control scored**; verdict *FAILS* for both outcomes. Lines after `EXPLORATORY` were added afterwards. They show 5 of 6 whales with a lower buzz share during exposure, and the looser design at **5 cues, O 4, E 1.93, p 0.0683**. A second implementation written only from the plan reproduced the planned counts.
 
 See the [early fluking follow-up](../theories/failed/sonar-fluke-onset.md#replay) for the active-versus-silent onset replay and independent check on S148M.
+
+## T-2056 · Norway state-change hazard
+
+[#2056](https://github.com/DenisSergeevitch/whales2human/pull/2056) · [Plan](norway-state-hazard-plan.md) · [Result](../theories/failed/state-onset-hazard.md) · [scorer](norway_state_hazard.py) · [independent check](norway_state_hazard_check.py). Exploratory S23 minute-label replay; only four of 31 exposure starts met the exact-match floor, leaving four groups. Equal-group mean risk difference was −0.0810 and exact one-sided group sign-flip p was .75. The nine-minute follow-up sensitivity omitted minute 10 and yielded −0.0384. The frozen minimum was five groups, so the result is inconclusive. No source rows are included.
+
+Use Python 3.11+ and the CC0 S23 CSV at the ledger-pinned SHA. With `$D/S23/spermwhale_sonar_state_series.csv`:
+
+```sh
+python3 -I experiments/norway_state_hazard.py "$D/S23/spermwhale_sonar_state_series.csv"
+python3 -I experiments/norway_state_hazard_check.py "$D/S23/spermwhale_sonar_state_series.csv"
+```
+
+The scorer writes the permitted derived per-exposure summary [norway-state-hazard-rows.csv](norway-state-hazard-rows.csv). Expect 31 exposure starts, four scored and 27 unscored, plus four controls. The [coverage clarification](../theories/failed/state-onset-hazard.md#coverage-clarification--2026-12-24) splits the 27 into 16 with no same-tag Baseline, eight with none within 120 minutes, and three with zero exact matches. Group differences are `−0.939394, +0.615385, 0, 0`, equal-group mean `−0.081002`, and exact one-sided sign-flip `p=.75`. The independent program must reproduce all four scored case keys and the group summary. Only same-tag Baseline pseudo-starts matched on current category and prior five-minute state-change band count. This is not evidence of no response and cannot resolve within-minute order.
+
 ## Continuous positive control
 
 [T-1417](../theories/failed/continuous-pos-control.md) tests a non-eligibility-gated 1-step kinematic forecasting positive control across [S23](../SOURCES.md#s23-norway-sonar-states), [S148M 2016–2017](../SOURCES.md#s148m-norwegian-minute-records), and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags).
@@ -16590,6 +16650,31 @@ Expect:
 
 [Plan](near-overlap-plan.md).
 
+## Click pace off California
+
+[Page](../discoveries/pacific-pace.md), [plan](pacific-pace/plan.md). **Without the audio**, three minutes with Python 3.11, numpy and matplotlib:
+
+```sh
+cd experiments/pacific-pace
+python3 score.py development.csv
+python3 score.py held-out.csv
+python3 figure.py held-out.csv pacific-pace.png
+python3 review.py scores held-out.csv files.csv
+python3 review.py echoes held-out.csv whale-clicks.csv
+```
+
+Expect +0.81 (0.50 to 0.96) and **+0.53 (0.32 to 0.74)** in the line "whales heard together". Outputs: [development](pacific-pace/development.txt), [test](pacific-pace/held-out.txt), [checks made after the score](pacific-pace/after.txt), [after review](pacific-pace/review.txt). The last command uses [the clicks of every whale](pacific-pace/whale-clicks.csv) and finds the 10 pairs that are a whale and its echo ([output](pacific-pace/review-echoes.txt)). Only the shuffled delays (47 lines instead of 652) need the audio. Tables: one row per whale and file, [development](pacific-pace/development.csv) and [test](pacific-pace/held-out.csv). [`files.csv`](pacific-pace/files.csv) names every file, its encounter and its part.
+
+**From the audio**, about an hour on four cores, with scipy, soundfile and requests. `D` is a folder outside the repository:
+
+```sh
+python3 buoys.py detect files.csv held-out "$D/held-out"
+python3 buoys.py whales files.csv held-out "$D/held-out" held-out.csv
+python3 after.py held-out.csv files.csv "$D/held-out"
+```
+
+The first command streams the files from NOAA and keeps a table of clicks for each. No step needs a manual decision.
+
 ## Third pulse energy
 
 [T-187](../theories/current/third-pulse.md) reuses [S04](../SOURCES.md#s04-may-recordings).
@@ -19089,6 +19174,31 @@ Asked in review: does the repair of 119b bring it closer to strangers too? With 
 python3 -I experiments/tagged-course/one_repair.py "$D" "$D-mag" "$D-acc"
 ```
 
+## Click pace in the Gulf of Maine
+
+[Page](../discoveries/shared-pace-north.md), [first plan](aeon/plan.md), [second plan and the last recorder](aeon/sides-plan.md). **Without the audio**, ten minutes with Python 3.11, numpy, scipy, numba and matplotlib:
+
+```sh
+cd experiments/aeon
+python3 aeon.py score tracks.csv.gz pace.csv
+python3 sides.py score sides-pace.csv
+python3 sides.py score last-pace.csv
+python3 aeon.py score sides-tracks.csv.gz sides-pace.csv
+python3 aeon.py score last-tracks.csv.gz last-pace.csv
+python3 after.py
+python3 after.py plant
+python3 inner.py inner-tracks.csv.gz inner-pace.csv
+python3 inner_after.py inner-tracks.csv.gz inner-pace.csv
+```
+
+`inner.py` is the [plan for the places inside the Gulf](aeon/inner-plan.md): pace **+0.24 (-0.08 to 0.46)**, course **+0.37 (0.24 to 0.56)** ([output](aeon/inner.txt), [checks](aeon/inner-after.txt), [SHA-256 of the 331 recordings with two whales or more](aeon/inner-sha256.csv)).
+
+The first three commands are the planned tests. Expect **+0.26 (0.15 to 0.40)** in "shared pace, number of whales taken out", then near minus far **+0.26 (-0.01 to 0.55)** and near **+0.41 (0.23 to 0.59)**, then **+0.05 (-0.26 to 0.31)** and **+0.37 (0.12 to 0.58)**. `python3 aeon.py score sides-tracks.csv.gz sides-pace.csv` is the first plan on 2022: pace **+0.39 (0.26 to 0.53)**, course +0.16 (-0.01 to 0.36), forecast -4.2% ([output](aeon/first-2022.txt)). `python3 review.py` was added after review: weights of the forecast, and whales of other recordings by hours ([output](aeon/review.txt)). The 611 recordings cover all five recorders, the Northeast Channel has 595. Outputs: [2023 and Wilmington](aeon/score.txt), [2022 and the second site](aeon/sides.txt), [2024 to 2025](aeon/last.txt), [three years together](aeon/after.txt), [a planted course](aeon/plant.txt), [echoes and split trains](aeon/twins.txt).
+
+Tables: directions of every whale ([1](aeon/tracks.csv.gz), [2](aeon/sides-tracks.csv.gz), [3](aeon/last-tracks.csv.gz)), paces ([1](aeon/pace.csv), [2](aeon/sides-pace.csv), [3](aeon/last-pace.csv)), [checks of every pair](aeon/twins.csv), [SHA-256 of the 611 recordings with a scored pair](aeon/sha256.csv).
+
+**From the audio**, streamed and not kept, half a day on four cores. For each recorder `python3 aeon.py index aeon1-nec/aeon_aeon1-nec_amar700 "$D/nec700"`, then in `experiments/adeon` `scan.py screen`, `far.py pick`, `scan.py detect` and `far.py track`, each with that folder, then `far.py write` and `pace.py table`. AMAR511 is stored as WAV: use `sides.py wav screen` and `sides.py wav detect`. AMAR370: `python3 flat.py track "$D/nec370" "$D/nec370-flat"`. No step needs a manual decision.
+
 ## T-399 Return shape
 
 [Plan](return-shape-plan.md) · [Influence](return-shape-influence.md) · [Results](../theories/failed/return-shape.md)
@@ -20668,6 +20778,29 @@ forecasts. Keep these working files outside the repository.
 Expected (after review correction 1: sw140b 19, 21 and 26 are read for the duplicate screen only, hashes from [sensor-shape.sha256](sensor-shape.sha256)): 27 sheets, 8 without roles (243 rows), 758 rows, 3 screen-only views (89 rows, 20 flagged), 0 unknown-end rows, 21 flagged rows in the scored sheets, 241 non-wearer rows kept (0 shared, 0 echo). Candidates: focal unknown 243, unknown end 0, duplicate flag 17, own overlap 1, origin blocked 0, no follow-up 12, retained 244; total 517 = 274 + 243. The duplicate rule excluded 17 cases and censored 1. Intervals 244, events 234, O 31, E_own 39.76979050. 20 May: 138, 129, 21, 27.24755158. 23 May: 106, 105, 10, 12.52223892. sw140a 22, 19, 0, 3.13498462. sw140b 116, 110, 21, 24.11256696. Full β (z, a, w) = −0.39101678, 0.36105192, −0.46638442 (HR 0.67636881). Held-out gain 0.00719682 (20 May 0.01108824, 23 May 0.00241593). β_cue on 20 May alone −0.43426219, on 23 May alone −0.29417530. Without sw140b −0.52675919, with post hoc gain −0.02570585. Profile HR 0.45147384–0.98484547. Approximate power 0.34729753. Rotations (after review correction 4: flagged rows held at their observed positions): E_rot 58.21442886, O/E_rot 0.53251403, mean β_r 0.07479414, p_lower 0.006, p_upper 0.996 (before correction 4, reproduced by `--rotate-flagged` in either script: E_rot 58.48096192, O/E_rot 0.53008704, mean β_r 0.07454112, same p). Verdict: supported (transferred, exploratory). The checker prints the same values. Its default rotation draw order (all 27 scored sheets, no draw for screen-only views) gives E_rot 58.17234469, p_lower 0.008, p_upper 0.994 (before correction 4: 58.46893788, 0.006, 0.996); its "role sheets only" diagnostic line reproduces the scorer exactly. `--test` (scorer) and `--self-test` (checker) include the flagged-row rotation test and the last-click wrap test. Post hoc sensitivity (review correction 5, no gate; rotations as `--sensitivity-rotations`): rotation with shifted last clicks also wrapped into the cluster, E_rot 58.23246493, O/E_rot 0.53234909, mean β_r 0.07190890, p_lower 0.006, p_upper 0.996, frozen rule would give supported. The checker prints it for both draw orders (all sheets 58.18436874, p 0.008 / 0.994; role sheets only identical to the scorer). `may_own_cycle_check.py "$D" --no-screen-views` reproduces the earlier version, and the scorer prints it as an "earlier version" sensitivity line. Post hoc review sensitivities (no gate; `--sensitivity-rotations N` sets their rotations, default as `--rotations`): without sw140b/27 and sw143a/8, intervals 198, events 191, 171 non-wearer rows, O 25, E_own 30.17472993, HR 0.70249380 (profile 0.44618764–1.06937819), gain 0.00402005 (20 May 0.00828371, 23 May −0.00118559), HR 0.64946429 on 20 May and 0.81615233 on 23 May, power 0.29912540, E_rot 45.88577154, p_lower 0.012, p_upper 0.990 (before correction 4: 46.13827655, 0.008, 0.994). IPI-near (within 0.10 ms of the median IPI of the wearer's latest five finished codas in the sheet): 89 of 241 retained non-wearer rows. Removed: O 20, E_own 28.62814434, HR 0.55088191 (profile 0.33488330–0.86867669), gain 0.00412141 (20 May 0.01418248, 23 May −0.00823934), E_rot 36.30661323, p_lower 0.006 (before correction 4: E_rot 36.36673347). Alone: O 12, E_own 11.37445725, HR 1.03183382 (0.55749881–1.76136830), gain −0.00419638, E_rot 22.75350701, p_lower 0.504 (before correction 4: 23.10621242, 0.506). Matched random removal (200 draws, seed 20261221): HR median 0.66981217, 2.5% 0.51744575, 97.5% 0.88264267; share ≥ 0.55088191: 0.9150. The checker prints the same point estimates for the uncertain-sheet and IPI-near variants (not the random draws or rotations). The full scorer run takes about 20 minutes (about 15 before the wrapped-end sensitivity was added), the checker about 15. The checker's `--cases-tsv` table (244 rows) matches the scorer's `--cases` table (same sheet, line, origin, follow-up and event; differences only in row order and the ninth decimal). No manual steps.
 
 Earlier version (before review correction 1; omitted views not read): 2 flagged rows, duplicate flag 1, no follow-up 14, retained 258; intervals 258, events 248, O 31, E_own 42.15903626; HR 0.64025492; gain 0.00919803; profile HR 0.42869420–0.92880700; power 0.35138106; E_rot 60.87174349 (checker default 60.98997996), O/E_rot 0.50926749, p_lower 0.002, p_upper 1.000; supported (transferred, exploratory).
+
+## Clicks and company
+
+[Page](../discoveries/crowd-pace.md), [plan](crowd-pace/plan.md). Without the audio, three minutes with Python 3.11, numpy and matplotlib:
+
+```sh
+cd experiments/crowd-pace
+python3 crowd.py score
+python3 even.py
+python3 shared_days.py
+python3 seen_before.py
+python3 recount.py
+python3 after.py
+python3 figure.py
+```
+
+The first is the planned test. Expect **Gulf of Mexico -3.2% (-4.5 to -2.1)**, **nobody else at the same time -5.1% (-8.2 to -2.1)**, **off Virginia to Florida -2.3% (-3.6 to -1.2)**, Northeast Channel +0.2% and inside the Gulf of Maine -0.9%. Outputs: [test](crowd-pace/test.txt), [second program](crowd-pace/recount.txt), [checks](crowd-pace/after.txt), [first files](crowd-pace/development.txt), [supply](crowd-pace/supply.txt), [power](crowd-pace/power.txt), [slowed clicks](crowd-pace/thin.txt).
+
+`even.py` leaves out tracks whose clicks are not even. Expect -2.3% (-3.6 to -1.2), nobody else at the same time -2.8% (-5.9 to +0.2), off Virginia to Florida -2.6% (-4.0 to -1.3) ([output](crowd-pace/even.txt)). The figure shows these. `atlantic-even.csv.gz` has the evenness of each whale of `atlantic.csv.gz`, row by row, measured from click times that are not published.
+
+`seen_before.py` leaves out the six recorders off Virginia to Florida on which slower clicks of lone whales had been reported before the plan. This shows that they do not carry the result. It is no check on unseen data. Expect -2.29% (-4.64 to -0.60) for 3,446 whales, with only even tracks -2.90% (-5.20 to -1.22) ([output](crowd-pace/seen-before.txt)).
+
+The whales of the Gulf of Mexico are those of [the pace of the hour](#the-pace-of-the-hour). `atlantic.csv.gz` was made with `python3 crowd.py atlantic FOLDER`, where the folder is `experiments/daylight` of [#2273](https://github.com/DenisSergeevitch/whales2human/pull/2273). With that folder as an argument `after.py` also prints the three lines on noise, hour and month off the coast. `thin.py` needs the click tables of the Gulf of Mexico, which are not published but can be made again from the audio. No step needs a manual decision.
 
 ## Fifth spectrum
 
@@ -41775,6 +41908,10 @@ they exist, and `--posthoc-split`. All frozen and earlier post hoc lines are
 unchanged, including `VERDICT: supported`. The two case tables still agree on
 all 1,774 intervals, apart from the 47 `target_line` blanks.
 
+## Cutoff controls and missing inputs
+
+[#2338](https://github.com/DenisSergeevitch/whales2human/pull/2338) · [Software audit of the earlier helper and the corrected S19A cutoff](cutoff-audit/README.md). Both changes merged via #2098 and #1986. The patch targets 33b8d39 only.
+
 ## T-548 one-cue-per-event cap
 
 The exploratory [opportunity-cap audit](../theories/current/join-cycle-opportunity-cap.md)
@@ -43470,6 +43607,39 @@ python3 merge_slices.py . part-* && python3 second.py score
 
 `cross_score.py` scores the shots and clicks that our program found, `after_verdict.py` those that our check had left out. Both need the records of a full scan by our program.
 
+## Air guns over eleven minutes
+
+[Plan](air-gun-pause/plan.md) · [result](../discoveries/air-guns.md) · [score](air-gun-pause/score.txt) · [second program](air-gun-pause/second/second.py) with [its result](air-gun-pause/second/output.txt) · [#2565](https://github.com/DenisSergeevitch/whales2human/pull/2565). Python 3.13, numpy 2.5.5, scipy 1.18.1, soundfile 0.14.0.
+
+**From this repository alone.** `scores/` holds the scores of the 16,305 recordings with shots and a whale, and of 10,000 deaf whales.
+
+```sh
+cd experiments/air-gun-pause
+python3 replay.py                      # a minute: every group, every difference, the verdict (score.txt)
+python3 figure.py                      # draws result.svg
+python3 second/from_text/compare.py    # shots and clicks found from the text of the plan alone, against ours
+```
+
+Expect `delay: no`, `pause: no`, `verdict: no`, and 688 of 688 shots and 7,753 of 7,753 clicks the same.
+
+**From the sound, a sample.** `python3 from_sound.py` fetches the 14 recordings of [sound.csv](air-gun-pause/sound.csv) (130 MB), checks their SHA-256 and makes eleven rows of the tables again. Chosen by the rule in the plan. Expect `as in the table` eleven times. Two minutes.
+
+**From the shots and clicks.** `gh release download air-gun-pause-tables -R lemonleks/whales2human -D TABLES` fetches them (420 MB, no sound). Check with `shasum -a 256 -c SHA256SUMS`.
+
+```sh
+python3 development.py TABLES counts   # how many recordings have shots, a whale, enough of both (counts.txt)
+python3 after_shot.py TABLES           # peaks outside the whale's chain after a shot (after_shot.txt)
+mkdir CROSS && for f in TABLES/test-part-*.gz; do gunzip -c $f | grep -v '"short": true' > CROSS/$(basename $f .gz); done
+python3 second/second.py cross CROSS cross.txt
+```
+
+The last two lines leave out the nine recordings that could not be read and let the second program score our shots and clicks ([its answer](air-gun-pause/second/cross.txt)), hours with four processes.
+
+**What the rule does if whales react or not.** `python3 rule.py` and `python3 development.py` name their commands and write [rule.txt](air-gun-pause/rule.txt) and [development.txt](air-gun-pause/development.txt). They use the [table of stations 14 and 16](https://github.com/lemonleks/whales2human/tree/data/air-gun-pause/development).
+
+**The check of a yes** was not needed. `check_yes_trial.py` and `timing.py` show what it does on changed sound ([trial](air-gun-pause/check_yes_trial.txt), [timing](air-gun-pause/timing.txt)).
+
+**From the recordings.** `air_gun_pause.py scan test`, then `heard`, `deaf` and `verdict`, streams 756 GB from NOAA and keeps none of it. We ran all of it once on GitHub's runners with public logs: [test](https://github.com/lemonleks/whales2human/actions/runs/51528805195), [second program](https://github.com/lemonleks/whales2human/actions/runs/51548691352), [its score of our clicks](https://github.com/lemonleks/whales2human/actions/runs/51562080730). `listing.py` lists the recordings with their MD5 ([output](air-gun-pause/listing.txt)).
 ## A pause after a coda
 
 [Plan](coda-hush/plan.md) · [scorer](coda-hush/score.py) · [second count](coda-hush/check.py) · [checks after the score](coda-hush/after.py) · [checks after review](coda-hush/after_review.py) · recorded [gate](coda-hush/gate.txt), [score](coda-hush/output.txt), [count](coda-hush/check.txt) [checks](coda-hush/after.txt) and [review checks](coda-hush/after-review-output.txt) · [result](../theories/failed/coda-hush.md).
@@ -45251,6 +45421,8 @@ python3 -I experiments/final-gap-latency/check.py "$D/S19A/dswp-2014-2016-retagg
 Expect 109 disputed role-1 rows (day-number screen), 266 DEV, 112 LATER and 11 sw103a retained non-overlapping B returns, DEV slope −0.058447, LATER equal-date MAE 0.960756 → 0.956290 (gain +0.004466; 999 circular shifts p95 +0.005750, upper tail 0.3270), and sw103a gain −0.024398. `check.py` must print `Independent check passed`.
 
 ## Turn speed
+
+[Human question–answer control](turn-speed-human/report.md#replay) compares onset and end clocks on the same annotated Map Task handoffs. Both commands use the original pinned source files.
 
 [Finding](../theories/failed/turn-speed.md) · [plan](turn-speed-plan.md). Needs Python 3 with NumPy and
 [sperm-whale-dialogues.csv](../SOURCES.md#s01-dominica-dialogues) (SHA-256 `1856c8bf…15da2`). Run from the repository root.
@@ -51142,6 +51314,15 @@ python $E/replay_1546.py "$D/S06"   # numpy and scipy, 13 files of S06, SHA-256 
 
 About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for the same minutes.
 
+
+## Mediterranean click-timing tolerance (`S782M`, `T-2124` · [#2124](https://github.com/DenisSergeevitch/whales2human/pull/2124))
+
+Cross-ocean follow-up to [T-1427](../theories/current/weber.md) and [T-1843](../theories/failed/weber-all-clans.md) testing fixed-ms vs fixed-% LODO Gaussian NLL on [S782M](../SOURCES.md#s782m-mediterranean-dialects) (`data_MedSpermWhales_AnalysedCodas.csv`, OSF `hvj6k`, CC BY-SA 4.0).
+
+- Plan (frozen before scoring): [experiments/weber-mediterranean/plan.md](weber-mediterranean/plan.md)
+- Scoring script: [experiments/weber-mediterranean/score.py](weber-mediterranean/score.py)
+- Independent verifier: [experiments/weber-mediterranean/check.py](weber-mediterranean/check.py)
+- Report: [theories/current/weber-mediterranean.md](../theories/current/weber-mediterranean.md)
 ## Heading dwell during an ongoing turn
 
 [T01 · Results](../theories/current/heading-dwell.md) · [#2274](https://github.com/DenisSergeevitch/whales2human/pull/2274) · [Frozen plan](heading-dwell/plan.md).
@@ -51325,6 +51506,10 @@ screen, guard, day, B and A lines, bin (0 first only, 1 partial, 2 all),
 near and far counts, then D, F and S from the plan. `target` gives panel,
 REC, line, decision, then P/N/O lines where applicable, predictions and
 absolute errors in repeat, older, midpoint, fresh order. Header is line 1.
+
+## AIS minutes and recorded sound
+
+[#2337](https://github.com/DenisSergeevitch/whales2human/pull/2337) · [Inputs, command and results](ais-minute-audit/README.md). Compare the two minute series from #1848 with the day totals and hydrophone power.
 
 ## T-1848 · Ship tracks and measured noise
 
