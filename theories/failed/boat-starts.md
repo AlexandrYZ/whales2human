@@ -6,7 +6,7 @@
 
 **A short silence is not excluded.** In the first full hour 24% of the minutes were missing, but the range runs from 8% more to 50% fewer.
 
-**So the yardstick did not work out.** We took a whale known to fall silent when navy sonar is played, to learn whether hourly click tables can show a reaction to a passing boat. The planned score shows none. We cannot tell whether these whales bear the boats or the table is too coarse, and the "no" for sperm whales ([T-2706](https://github.com/DenisSergeevitch/whales2human/pull/2706)) gains no weight from it.
+**So the yardstick did not work out.** We took a whale known to fall silent when navy sonar is played, to learn whether hourly click tables can show a reaction to a passing boat. The planned score shows none. We cannot tell whether these whales bear the boats or the table is too coarse, and the "no" for sperm whales in [T-2706](https://github.com/DenisSergeevitch/whales2human/pull/2706) gains no weight from it. That study is still open (25 December 2026) and its "no" is not confirmed: 599 of its 757 passages have not been checked against their click table by anybody else.
 
 @NikitaZhidkov with Claude (Opus 5.6) through Claude Code · [#2757](https://github.com/DenisSergeevitch/whales2human/pull/2757) · 24 December 2026 · [plan, public before the score](../../experiments/boat-starts/plan.md) (d5fea4f49) · [score](../../experiments/boat-starts/results/score.txt) · [checks after the score](../../experiments/boat-starts/results/after.txt) · [reviewer's count](../../experiments/boat-starts/results/second_check.txt) and [attacks](../../experiments/boat-starts/results/second_attack.txt) · [commands](../../experiments/README.md#t-2757-boat-starts)
 
@@ -68,6 +68,8 @@ The plan named two things that could make whale minutes fall. If whales go quiet
 
 ## Beside the sperm whales
 
+**The sperm whale column is not settled.** #2706 is an open pull request, and its result is unconfirmed for 599 of 757 passages. Our planned score does not depend on it.
+
 | | Sperm whales, [T-2706](https://github.com/DenisSergeevitch/whales2human/pull/2706) | Goose-beaked whales, here |
 | --- | --- | --- |
 | Place | Gulf of Mexico, four recorders | Guadalupe Island, one recorder |
@@ -76,7 +78,7 @@ The plan named two things that could make whale minutes fall. If whales go quiet
 | Events | 757 | 106 |
 | Missing | +0.8% | +6.8% |
 | Range | −14.4 to +14.0% | −5.3 to +17.8% |
-| Answer by the same limits | no, not by a fifth | no, not by a fifth |
+| Answer by the same limits | no, not by a fifth (unconfirmed) | no, not by a fifth |
 | **Loss still possible** | up to 14% | up to 18% over four hours, up to 50% in the first hour |
 
 The first hour here lies closest to the time scored for sperm whales, and there our range is much wider. For sperm whales T-2706 adds that ship noise counted as clicks could hide a loss of up to about 23%.
@@ -93,7 +95,7 @@ No. [Trickey et al. 2022](https://doi.org/10.1038/s42003-022-03959-9) made this 
 | Both | 299 | 22% | 10% (−3 to +23%) |
 
 - **About half of the gap goes** when hours are compared with nearby days. Season and time of day can explain that half. For echosounders alone only about a fifth of it goes.
-- **About 12% stays.** It is counted in the hours with the sound, and fits the 21% (0 to 37%) that we find while the boat is still heard. Our planned test was not built to see so little: in made-up data a loss of 12% was called a loss in 14 to 21% of sets.
+- **About 12% stays.** It is counted in the hours with the sound, and fits the 21% (0 to 37%) that we find while the boat is still heard. Our planned test was not built to see so little: in made-up data of the plan a loss of 12% was called a loss in 14 to 21% of sets. With the real 106 starts, the measured loss put back and a looser rule (range above 0 and loss of 8% or more) it was seen in 53% of draws, and 38% came out as "no" ([output](../../experiments/boat-starts/results/after.txt), part 1).
 - **What stays may be hidden clicks.** The finder drops a piece of 75 seconds when too few of all clicks in it look like whale clicks, and echosounder pings may count among them. Nobody has checked this on the sound.
 - **We did not test hull ultrasound,** the main point of the paper. From 20 July to 1 October there were 2.5 whale minutes an hour in 2019, with it, and 5.9 in 2020, without it. So the table can show a large and lasting change, though those are only two seasons and boats were rarer in 2020 as well.
 
@@ -147,6 +149,8 @@ All chosen after the score.
 ## Changed after review
 
 24 December 2026. The planned score and its verdict are as before. The first version (8f41fc848) said that the whales "showed none" of a reaction. That was too broad, because it left out the hours in which the boat was still heard. It called goose-beaked whales "the shyest whale we know", for which we have no source. It also missed the studies of Kates Varghese and Pirotta. The plan stays as it was committed, with these errors.
+
+25 December 2026, review by @DenisSergeevitch. The page used the "no" of #2706 as if it were settled. It now says in three places that #2706 is open and unconfirmed. The chance to see a loss of 12% is given in both ways. No number changed.
 
 ## Program and data
 
