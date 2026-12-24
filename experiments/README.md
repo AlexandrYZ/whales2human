@@ -13317,6 +13317,20 @@ in seconds, baseline and updated quick probabilities, and Brier
 saving. Audio rows give recording, row pair, minimum within-series
 and maximum between-series correlations. Remote sheets have no header.
 
+## Killer whales during a playback
+
+[T-2592](../theories/current/killer-whale-flight.md) · [plan](killer-whale-flight/plan.md) · [program](killer-whale-flight/flight.py), outputs [calibrate](killer-whale-flight/calibrate.txt) and [score](killer-whale-flight/score.txt) · [after the score](killer-whale-flight/after.py), [output](killer-whale-flight/after.txt) · [reviewer's count](killer-whale-flight/check.py), [output](killer-whale-flight/check.txt). Put supplement files 3 and 6 of [S2592K](../SOURCES.md#s2592k-killer-whales-hearing-pilot-whales) in one folder, `DIR`, under their original names. Python 3.11 or newer with numpy (2.4.1 used).
+
+```sh
+python3 -I experiments/killer-whale-flight/flight.py selftest
+python3 -I experiments/killer-whale-flight/flight.py calibrate DIR
+python3 -I experiments/killer-whale-flight/flight.py score DIR
+python3 -I experiments/killer-whale-flight/after.py DIR
+python3 -I experiments/killer-whale-flight/check.py DIR
+```
+
+Each takes under about a minute. The first program stops if a file has another checksum. Expect `VERDICT: yes to a playback, kind open` and `main +0.45 m/s, p 0.0021`. Fixed seeds, no manual step.
+
 ## Positive control
 
 [Positive control](../theories/failed/positive-control.md) tests the listener-response design on sperm whales exposed to sonar and killer-whale sounds. Standard library only.
@@ -53751,6 +53765,21 @@ T-1606 scored again, a few seconds. Expect `0.035` and `0.007` against earlier m
 ```sh
 python3 -I experiments/photo-departures/rests.py "$C" experiments/labels-use/dives.csv
 ```
+
+## Who calls
+
+[T-2555](../theories/current/who-calls.md) · [plan](who-calls/plan.md) · [program](who-calls/score.py), [made-up trials](who-calls/synthetic.txt), [output](who-calls/output.txt) · [after the score](who-calls/posthoc.py), [output](who-calls/posthoc.txt) · [second count](who-calls/check.py), [output](who-calls/check.txt) · [review recount](who-calls/check_review.py), [output](who-calls/check_review.txt). Python 3.11 or newer, standard library only. Input: the source data of [S2555K](../SOURCES.md#s2555k-dolphin-alliance-playbacks).
+
+```sh
+curl -fLsS "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-021-22668-1/MediaObjects/41467_2021_22668_MOESM4_ESM.xlsx" -o "$D/king.xlsx"
+python3 -I experiments/who-calls/score.py synthetic "$D/king.xlsx"      # about a minute
+python3 -I experiments/who-calls/score.py score "$D/king.xlsx"
+python3 -I experiments/who-calls/posthoc.py "$D/king.xlsx"
+python3 -I experiments/who-calls/check.py "$D/king.xlsx"
+python3 -I experiments/who-calls/check_review.py "$D/king.xlsx"
+```
+
+The first two programs stop if the checksum differs. Expect `+32.72 s`, `+28.69 s`, `+36.50 s` and `VERDICT: YES`. `score` also prints all trials as part 5, which the saved output leaves out. "Same whistle" in the output means the same caller. Fixed seeds, no manual step.
 
 ## T-2707 Ashore together
 
