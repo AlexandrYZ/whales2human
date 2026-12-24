@@ -3120,7 +3120,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#2351](https://github.com/DenisSergeevitch/whales2human/pull/2351) by @ERuban. No discovery changed. The [second-source check](theories/failed/second-drive.md) failed on digital mixtures. It establishes neither a caller nor a response and passes no progress check.*
 
-*Reviewed 2026-12-25 in [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). No discovery changed and the progress bar is unchanged. [Own calls, the dive or another whale as forecast of the next type](theories/failed/next-type-stage.md): the stage did not help beyond own calls, against our prediction, and another whale's call adds under .05 bits. Rarer copying is not excluded.*
+*Reviewed 2026-12-25 in [#2756](https://github.com/DenisSergeevitch/whales2human/pull/2756). No discovery changed and the progress bar is unchanged. [Own calls, the dive or another whale as forecast of the next type](theories/failed/next-type-stage.md): the stage did not help beyond own calls, against our prediction, and another whale's call adds under .05 bits. Rarer copying is not excluded.*
 
 *Reviewed 2026-12-24 in [#2676](https://github.com/DenisSergeevitch/whales2human/pull/2676) by @ERuban. No discovery changed. The [catalog check](theories/failed/drive-catalog.md) found a repeated sweep, not a unique transmission. [Short offsets](experiments/drive-catalog/evidence/timing.md) still gave matches. No caller, response or progress check established.*
 

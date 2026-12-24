@@ -1,10 +1,10 @@
-# T-NNNN · Once a whale's own calls are known, neither its dive nor another whale's call clearly helps to forecast the type of its next call
+# T-2756 · Once a whale's own calls are known, neither its dive nor another whale's call clearly helps to forecast the type of its next call
 
 **We expected the stage of the dive to help, and it did not.** Whales off Dominica choose their types of call by the dive. But a caller's own last calls already tell that. Knowing the stage as well changed the forecast by −.019 bits per call (−.110 to +.053).
 
 **Another whale's call added +.011 bits (−.011 to +.036) once the stage was known.** By the rule fixed before the score that is less than .05 bits. The test finds a whale that copies one call in five always, and one in ten in 18 of 24 made-up worlds. Rarer copying could be missed.
 
-2026-12-25 · exploratory, on spent tags · @makifag with Claude Opus 5.6 · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan before the score](../../experiments/next-type/plan.md) · [Replay](../../experiments/README.md#next-type-and-stage) · [S19A](../../SOURCES.md#s19a-retagged-deployment), [S06](../../SOURCES.md#s06-depth-and-posture)
+2026-12-25 · exploratory, on spent tags · @makifag with Claude Opus 5.6 · [#2756](https://github.com/DenisSergeevitch/whales2human/pull/2756) · [Plan before the score](../../experiments/next-type/plan.md) · [Replay](../../experiments/README.md#next-type-and-stage) · [S19A](../../SOURCES.md#s19a-retagged-deployment), [S06](../../SOURCES.md#s06-depth-and-posture)
 
 ## Why
 
