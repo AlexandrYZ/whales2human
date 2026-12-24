@@ -18470,9 +18470,10 @@ The whale tracks come from `scan.py` and `lander.py` in `experiments/adeon`:
 ```sh
 cd experiments/repeated-recordings
 python3 check.py boem/audio/boem_ngomexpam/rockhopper/ > output.txt
+python3 order.py repeated.csv          # a second, from the list alone
 ```
 
-Expect 1,547 recordings stored more than once, all in `dep01_s7` and `dep04_s9`, and twelve files without a length or checksum. The program writes [the list of pairs](repeated-recordings/repeated.csv) anew. It takes any folder with FLAC files in the bucket.
+Expect 1,547 recordings stored more than once, all in `dep01_s7` and `dep04_s9`, and twelve files without a length or checksum. The program writes [the list of pairs](repeated-recordings/repeated.csv) anew. For the order expect 1,344 steps of about one hour back, 142 further back and 60 forward. It takes any folder with FLAC files in the bucket.
 
 ## Slow clicks and hunting whales
 
