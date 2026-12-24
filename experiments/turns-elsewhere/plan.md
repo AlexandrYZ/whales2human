@@ -94,4 +94,4 @@ python3 -I experiments/turns-elsewhere/elsewhere.py score "$D"
 
 A second program without shared code will recompute the score from this text. No threshold changes after the score. Later looks will be marked as such.
 
-**Issue #1062** could not be opened from this workspace on 24 December. We used what the repository quotes from it up to 23 December, and all open pull requests by git (464).
+**Queue and data requests, checked on 24 December.** All 464 open pull requests by git. [#1062](https://github.com/DenisSergeevitch/whales2human/issues/1062), read before the score: it lists no recordings better suited to this question and nobody who works on it. *(Note added before the score, after the draft [#2613](https://github.com/DenisSergeevitch/whales2human/pull/2613) was opened. The first version of the plan said that the issue could not be opened. No rule changed.)*
