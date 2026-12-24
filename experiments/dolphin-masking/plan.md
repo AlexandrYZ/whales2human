@@ -131,3 +131,8 @@ python3 -I masking.py $T count
 python3 -I masking.py $T trials 200 7
 python3 -I masking.py $T score
 ```
+
+## Notes after the score, 24 December 2026
+
+- The plan says that our count of common dolphin arrivals differs from an earlier one (5,268 against 5,260) by "one piece at the edge of the hour". That was a guess. Moving the edge by one piece gives 5,018 or 5,507 ([after.txt](results/after.txt), part 16). The difference of 8 is unexplained. It touches no scored number.
+- Rules and program were not changed. The score was run once with the program of commit ef0d5d245.
