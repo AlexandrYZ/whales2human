@@ -3049,6 +3049,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1487 · Whole exchanges missing from the tag tables at the surface](moved-first/README.md)
 
+[T-2702 · Do our verdicts hang on the random numbers?](seed-audit/README.md)
+
 [T-1479 · First and last calls of a day](greeting/README.md)
 
 [T-1481 · Magnetic storms](magnetic/README.md)
@@ -18834,6 +18836,18 @@ python3 neighbours_checks.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D
 ```
 
 Expect 199 such gaps against 192.0, and with 5% of pauses copied a ratio of 1.08 (0.98 to 1.14).
+
+## Listener summary
+
+[T-2703](../theories/current/listener-summary.md) · [Table of the 318 pages](listener-summary/pages.csv) · [Counts](listener-summary/count.py). Python 3.12, no packages, no input outside this repository
+
+```sh
+python3 -I experiments/listener-summary/count.py
+```
+
+Expect 318 pages read, 303 that ask the question at least in part, 131 after buzzes, 108 after codas, 275 of 303 (91%) on the Dominica tags of 2014 to 2016 or the Norwegian tags, at least in part, 56 that name S160W, 32 pages linked in the first table of which 15 are not among those read, and no number without its page. The program also looks up the numbers of the summary on the pages linked in their line, but not its own counts or numbers written as words. It cannot tell whether the words around the number are right.
+
+In the table `in_scope`, `cue` and `recordings` are the judgement of four agents, who read the pages in full at `a6a07c941` or a little earlier. Fourteen entries of `recordings` were set by hand afterwards. `Norway` stands for the tags of 2005, 2017 and 2019. A page on several cues has one entry, the first of buzz, coda, slow clicks, start or stop, hunting clicks that its reader named.
 
 ## Surface codas and the next dive's depth
 
@@ -35087,6 +35101,8 @@ same stems. Expect no changed choices, 4/7 and 2/2 correct after
 rounding checks. Near/far counts 23/6 and 0/2. Brier loss rises
 .044537 → .063575 in scene 3. Neither scene settles the two rules.
 
+[Follow-up on the validated lists](sparring-list/README.md). With the [five inputs](sparring-list/sources.sha256) outside the checkout under `$INPUT`, run `python3 -IB experiments/sparring-list/check.py` and `python3 -IB experiments/sparring-list/score.py "$INPUT"`. Expect zero and two switches, and mean squared error increases of .019282 and .002754 for the long-gap rule.
+
 ## Depth steps after a ramp
 
 [Plan](layer-gap-plan.md) · [Report](../theories/failed/layer-gap.md) ·
@@ -43249,6 +43265,27 @@ gains of the two readings, `share` is the plausible size divided by `any_cue`.
 The four pages without inputs are echo-pace, buzz-clustering, gap-shrink and
 gulf-ascent. Their bounds use only numbers printed on the page.
 
+**The three pages run later.** [Plan](fair-chance-replay/reach-three-plan.md) ·
+[Script](fair-chance-replay/reach_three.py) ·
+[Second calculation](fair-chance-replay/reach_three_check.py) ·
+[Values](fair-chance-replay/reach-three.csv). Fetch the two files as in
+[Gulf ascent test](#gulf-ascent-test) and keep the name
+`Supplementary_data.Rdata`. Tested on Python 3.12.16 with numpy 2.3.5, pandas
+2.3.3, scipy 1.17.1, rdata 1.1.0, xarray 2026.12.0, pypdf 7.4.2 and pillow 13.0.0.
+
+```sh
+python3 -I -B experiments/fair-chance-replay/reach_three.py "$D/Supplementary_data.Rdata" "$D/swss.pdf" --out "$D/reach-three.csv"
+python3 -I -B experiments/fair-chance-replay/reach_three_check.py "$D/Supplementary_data.Rdata" "$D/swss.pdf"
+```
+
+Under 10 seconds each, with warnings about POSIXct. The programs of the three
+pages check SHA-256, and the first command stops if a published headline differs.
+Expect a table identical to `reach-three.csv`: any cue .0203993, 15.9527 and
+.00423364, the page's own cue .01887, 15.0529 and .00407591. The shares are
+printed twice, first with the published rows (24.8% and 19.2% had a chance), then
+with these three (26.9% and 21.3%), `not settled` each time. The second command
+prints the same values.
+
 ## One-second coda warning
 
 [T02 report](../theories/failed/own-start.md) · [Plan](own-start-plan.md)
@@ -47561,6 +47598,8 @@ python3 -I experiments/wearer_heard_type_check.py "$D/retagged.csv"
 ```
 
 Expect 155 opportunities in 8 groups, pooled gain −0.02857 bits, shuffle p 0.6187, placebo +0.04289 and `VERDICT FAIL`. The second command adds `--runs 400` for the figures below (about 10 min) and prints full-rule power 0.00, 0.07, 0.49 at planted copy rates 0.05, 0.10, 0.20 and, post hoc, 0.88 and 0.98 at 0.30 and 0.40 (seed fixed). The `--posthoc` flag screens the five opportunities whose X is also credited to another wearer and expects −0.02070 bits on 150, shuffle p 0.5747. The check prints `opps 155 X==H 81 X==P 123` from separate code. The `--counts` flag prints groups and counts only.
+
+The [audit on corrected input](heard-type-audit/README.md) keeps 145 cases, gives −0.00207 bits and limits the copy rate to 22%.
 
 ## T-1801
 
@@ -53572,4 +53611,46 @@ python3 -I review_check.py "$D/station_rows.csv" "$D/reports"
 ```
 
 Expect 888 station-days, 396 with whales, day link −0.042 and `VERDICT: NO`. The two counts at the end need no numpy and give the same number. The other commands are on the [result page](../theories/failed/ship-followers.md#replay).
+
+## T-2699 · Size of the listener test on photographed departures
+
+[Result](../theories/current/dive-order.md#a-listener-test-that-we-did-not-run) · [program](photo-departures/sizing.py), [output](photo-departures/sizing.txt) · [second program](photo-departures/check.py), [output](photo-departures/check.txt)
+
+Python 3.11 or newer with numpy, for the second also pandas and openpyxl. Put in `$D`, outside the repository, the photographs of [S1645B](../SOURCES.md#s1645b-dominica-sighting-records) and the coda table of [S19A](../SOURCES.md#s19a-retagged-deployment). The first program checks the SHA-256 of both.
+
+```sh
+P="$D/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx"
+C="$D/retag.csv"      # the coda table of S19A, under any name
+python3 -I experiments/photo-departures/sizing.py "$P" "$C" experiments/labels-use/dives.csv experiments/behaviour-labels/deployments.csv
+python3 -I experiments/photo-departures/check.py "$P" "$C" experiments/labels-use/dives.csv experiments/behaviour-labels/deployments.csv
+```
+
+The first uses six processes and takes about 90 seconds on eight cores, the second a few minutes on one. Expect 79 events, 49 of them new, and `0.68` in the row `cameras told apart, new · all · x0.115, as T-1606`, column `5 min`. The second program gives `events 79, new 49` and `0.69`. Fixed seeds, no manual step. No line compares calls with the true departures.
+
+T-1606 scored again, a few seconds. Expect `0.035` and `0.007` against earlier moments, and a rate of `0.115 (95% 0.017 to 0.457)`. This one does use true departures, of tagged whales, which #1606 had already scored.
+
+```sh
+python3 -I experiments/photo-departures/rests.py "$C" experiments/labels-use/dives.csv
+```
+
+## T-2707 Ashore together
+
+[Result](../theories/failed/ashore-together.md) · [plan](ashore-together/plan.md) · [program](ashore-together/strand.py), [score](ashore-together/output.txt), [made-up tables](ashore-together/plan-output.txt) · [checks](ashore-together/check.py), [output](ashore-together/check.txt) · [what could be missed](ashore-together/missed.py), [output](ashore-together/missed.txt) · [second reader](ashore-together/second-reader.py), [output](ashore-together/second-reader.txt) · [attacks](ashore-together/second-attack.py), [output](ashore-together/second-attack.txt) · [rows added after review](ashore-together/review-rows.py), [output](ashore-together/review-rows.txt). Python with NumPy. `second-reader.py` needs only the standard library.
+
+The input is [S2707G](../SOURCES.md#s2707g-stranding-tables), kept outside the repository. GBIF serves it live, so compare the SHA-256 of the five tables with the [plan](ashore-together/plan.md#data) first. No manual step.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/ashore-together
+D="$(mktemp -d)"
+python3 -I $E/fetch.py "$D" uk fr nl be nmnh
+python3 -I $E/strand.py score "$D"
+python3 -I $E/check.py "$D"
+python3 -I $E/second-reader.py "$D"
+python3 -I $E/second-attack.py "$D"
+python3 -I $E/review-rows.py "$D"
+python3 -I $E/missed.py "$D"
+```
+
+Expect `sperm near 19, chance 15.3, p 0.1780` and `VERDICT NO`. Fetching takes about 7 minutes and `missed.py` about 8, the others from seconds to two minutes. Fixed seeds. Only `strand.py plan` does not repeat to the last digit.
 
