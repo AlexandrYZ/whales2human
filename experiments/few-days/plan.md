@@ -59,3 +59,13 @@ The recount of #2742, which is open and not part of the audit. Four blocks of ou
 - **Two commands were run by hand:** two steps of `unseen-turns/score.py`, too slow for 25 s, because its second program was flagged, and `coda_819_revise.py`, which the runner did not start.
 - **The second check** leaves out each unit in turn and uses the t distribution ([second.py](second.py)), because most programs do not print values per day. It was done for the three studies marked "changes".
 - **"Changes" includes one planned number that is not the verdict:** the smallest effect that T-34 would have noticed.
+
+## Widened once more
+
+*25 December 2026, 02:35 Moscow time, before any result of this step was looked at.* The first run reached only four of the discoveries. Three causes can be removed without new data, so the commands that stopped for one of them run again:
+
+- **303 commands took over 25 s.** They now get 240 s.
+- **126 commands need numba**, which only makes loops faster. A [stand-in](stand-in/numba.py) lets the same functions run as plain Python.
+- **About 50 commands expect to be started in the folder of their program.** The runner now does that when a missing file lies there.
+
+Commands, seeds, the fairer band, the sieve, the three answers and the second check stay as they are. Programs behind the README table are read first. **Expectation:** again 3% of the programs or fewer change a planned verdict. For the discoveries I expect none, because most of them come from many days.

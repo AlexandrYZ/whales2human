@@ -6,7 +6,8 @@
 
 Start it in the root of a checkout of main that holds experiments/fault-audit (#2032 by @sergey-nechaev), whose reading and fenced running of
 commands it uses. INPUTS holds the inputs under the names that the commands use, WORK is a new folder outside the checkout.
-AUDIT_LIMIT is the time for one command in s, AUDIT_JOBS the number at a time."""
+AUDIT_LIMIT is the time for one command in s, AUDIT_JOBS the number at a time. A command that misses a file which lies beside its program is
+started once more in the folder of the program."""
 import csv
 import importlib.util
 import json
@@ -32,6 +33,38 @@ WORD = re.compile(r"(?i)\b(not shown|shown|not supported|supported|pass(?:es|ed)
                   r"confirmed|refuted|transferred|repeated|advances?|rejected|not met|met|significant|mostly|nothing|excluded|ruled out|above|below|includes?|excludes?)\b")
 NUMBER = re.compile(r"(?<![\w.])[-+−]?(?:\d+\.\d*|\.\d+|\d+)(?:[eE][-+]?\d+)?(?![\w])")
 FEW = 40
+
+where = threading.local()                                          # .folder, if a command is to start in the folder of its program
+
+
+class Started:
+    """subprocess for the merged runner, which starts every command in the root of the checkout."""
+
+    def __getattr__(self, name):
+        return getattr(subprocess, name)
+
+    @staticmethod
+    def Popen(command, cwd, **more):
+        if folder := getattr(where, "folder", None):
+            command = [str(cwd / c) if c.endswith(".py") and (cwd / c).exists() else c for c in command]
+            cwd = cwd / folder
+        return subprocess.Popen(command, cwd=cwd, **more)
+
+
+base.subprocess = Started()
+
+
+def once(s, mode, work, root, names, printed):
+    """One command in the root, and if it misses a file that lies beside its program, there."""
+    where.folder = None
+    r, text = base.once(s, mode, work, root, names, printed)
+    beside = Path(s["program"]).parent
+    if r["code"] not in (0, "time") and any((work / "repo" / beside / Path(m).name).is_file() for m in re.findall(r"[\w./-]+\.(?:csv|tsv|json|txt|npz|gz)\b", r["err"])):
+        where.folder = beside
+        r, text = base.once(s, mode, work, root, names, printed)
+        r["beside"] = True
+        where.folder = None
+    return r, text
 
 
 def taking():
@@ -73,7 +106,7 @@ def run_block(work, root, names, all_steps):
                 done.append(passes["0"][n])
                 continue
             try:
-                r, printed = base.once(s, str(k), work, root, names, printed)
+                r, printed = once(s, str(k), work, root, names, printed)
             except FileNotFoundError as e:
                 r = dict(code="stdin", sec=0, out="", err=f"input missing: {Path(str(e.filename)).name}", files={}, opened={}, args="")
             done.append(r)
