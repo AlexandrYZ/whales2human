@@ -7012,6 +7012,26 @@ span in seconds, depths and saving in metres. Negative gain means a
 miss versus H. D projects the caller's vertical change onto B, L projects
 B's own change. The exact shift counts include the original arrangement.
 
+## Pace and company
+
+[Page](../theories/failed/pace-company.md) · [Plan](pace-company/plan.md) · [Saved output](pace-company/results/)
+
+NumPy, and pandas for the second program. Input: `pacific_coda_data.csv` of [S02](../SOURCES.md#s02-pacific-codas). The programs refuse another file.
+
+```sh
+curl -fLsS "https://osf.io/download/9hwmj/?version=2" -o "$D/pacific_coda_data.csv"
+E=experiments/pace-company
+python3 -I $E/score.py "$D/pacific_coda_data.csv" --counts
+for l in 0 0.25 0.5 1; do python3 -I $E/score.py "$D/pacific_coda_data.csv" --planted $l 80; done
+python3 -I $E/score.py "$D/pacific_coda_data.csv" --score
+python3 -I $E/after.py "$D/pacific_coda_data.csv"
+python3 -I $E/check.py "$D/pacific_coda_data.csv"
+python3 -I $E/pieces.py "$D/pacific_coda_data.csv"
+for l in 0.5 0.8 1; do python3 -I $E/pieces.py "$D/pacific_coda_data.csv" --planted $l 50; done
+```
+
+Expect 170 pairs with a link of +0.306, p 0.0003, and +0.048 without pieces. Each `--planted` run takes about a minute, the others less.
+
 ## Same-sex companions
 
 [T-196 plan](sex-pairs-plan.md) · [results](../theories/failed/sex-pairs.md) ·
