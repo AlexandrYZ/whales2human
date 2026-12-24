@@ -2,13 +2,15 @@
 
 **Two sperm whales that hunt within 1.5 hours of each other share a depth even if one goes where the other comes from.** Likeness +0.55 (+0.18 to +0.92) for opposite ways and +0.44 (+0.20 to +0.70) for the same way, in a frozen test on two seasons at one site. 0 is none, 1 the same. So a common depth does not need whales that travel together. It fits a depth that the place and the hour set, such as a layer of prey: less what other recordings of the same two hours foretell, [nothing is left](../experiments/moves-together/weights.txt) for either kind.
 
+**Two days supply more than half of these pairs**, 10 and 11 September 2018, 296 of 512. Without them the depth on opposite ways is +0.33 (+0.10 to +0.63).
+
 **The click pace is alike on opposite ways too**, +0.31 (+0.17 to +0.45).
 
 **Withdrawn: "whales on the same way click more alike".** The planned test at this site passed, +0.17 (+0.02 to +0.39), but only because days with few pairs count for more. If every pair counts alike it is +0.04 (-0.05 to +0.28), and the paces of two whales on the same way lie no closer than on opposite ways. [Details below](#the-pace-withdrawn-at-this-site).
 
 **For a listener this narrows the search.** Depth is no sign of contact between whales. No contact is shown.
 
-> **Corrected on 2026-12-23 after review.** @siriusfreak found that the result for the pace hangs on the weight of a day, which the plan had not named. @lwroo showed that the paces are no closer. @GusevV1987 found a fault in our ranges. With [the right range](https://github.com/DenisSergeevitch/whales2human/blob/main/experiments/adeon/range-fix.md) the planned verdicts stay.
+> **Corrected on 2026-12-23 after review.** @siriusfreak found that the result for the pace hangs on the weight of a day, which the plan had not named. @lwroo showed that the paces are no closer. @GusevV1987 found a fault in our ranges. With [the right range](https://github.com/abarsegov/whales2human/blob/5b403ccf4090797011a107de02b28685d68a4d74/experiments/adeon/range-fix.md) the planned verdicts stay. That correction is [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272), not on `main` yet, and the tables in `range-fix/` can be made again only with it. After the review of @DenisSergeevitch on 24 December the depth of certain pairs and the two heavy days were added.
 
 Owner @abarsegov, with a Claude Code agent. [Plan](../experiments/moves-together/company-plan.md) frozen in d80277311 before pairs were sorted by course in the test seasons. The seasons had been used before for other questions. @siriusfreak [recounted](https://github.com/DenisSergeevitch/whales2human/pull/2158#pullrequestreview-6480936316) the test from our tables.
 
@@ -49,7 +51,16 @@ Our measure of likeness multiplies two scores. It grows when both whales are far
 
 Made after the score and before the review, 95% intervals, root n, all three seasons where nothing else is said ([output](../experiments/moves-together/company-after.txt)).
 
-- **One whale heard twice?** It would swim the same way and click the same. In one recording there are two whales for certain, and the difference in pace is as large, **+0.23 (+0.01 to +0.53)**, 238 and 82 pairs. Counting whales that move slowly too, it is +0.12 (-0.02 to +0.30).
+- **One whale heard twice, for the depth?** A whale that turned back would count as a pair on opposite ways, and nine in ten of these pairs come from two recordings. Pairs that are two whales for certain are few ([output](../experiments/moves-together/company-depth.txt), test seasons, ranges as first scored):
+
+  | Depth on opposite ways, 95% | All days | Without 10 and 11 September 2018 |
+  | --- | --- | --- |
+  | All pairs | +0.55 (+0.22 to +0.88), 512 pairs on 28 days | +0.33 (+0.10 to +0.63), 216 on 25 |
+  | One recording | **+0.93 (+0.12 to +1.46)**, 49 on 8 | +0.33 (+0.03 to +1.01), 16 on 6 |
+  | Too far apart to be one | +1.37 (-0.11 to +2.25), 51 on 6 | +0.46 (-0.38 to +2.37), 10 on 4 |
+
+  So one whale that turned back does not make it, but the certain pairs are few and come mostly from two days. With the right range the numbers are nearly the same.
+- **One whale heard twice, for the pace?** It would swim the same way and click the same. In one recording there are two whales for certain, and the difference in pace is as large, **+0.23 (+0.01 to +0.53)**, 238 and 82 pairs. Counting whales that move slowly too, it is +0.12 (-0.02 to +0.30).
 - **An error in depth that goes with the place?** Less the usual depth at the same bearing and range, opposite ways still give +0.44 (+0.16 to +0.72).
 - **One side of the recorder?** Whales on two sides that swim opposite ways share a depth, +0.73 (+0.19 to +1.35, test seasons).
 - **One day?** Without any single station-day of the test the depth on opposite ways stays at +0.38 to +0.60, and the difference in pace at +0.14 to +0.20.
