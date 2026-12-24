@@ -1,0 +1,57 @@
+# T-PRN · Do all whales use the same click sounds?
+
+**As far as we can test: yes.** We sorted single clicks by sound alone, without rhythm, into five letters. Recordings off Dominica, the US Atlantic coast and Hawaii fill all five. The few known callers we could compare inside one day do not clearly differ.
+
+**A warning for anyone comparing spectra on tags.** Our first recipe showed a whale changing its letters between diving and rising. Most of that was made by the recipe.
+
+24 December 2026 · exploratory, reused recordings · @crimeacs with Claude Code · [#PRN](https://github.com/DenisSergeevitch/whales2human/pull/PRN) · [Plan](../../experiments/click-letters/plan.md) · [Table, programs, replay](../../experiments/click-letters/README.md) · [Output](../../experiments/click-letters/check.txt)
+
+## The letters
+
+| Letter | Sounds like | Strongest pitch | Dominica | US Atlantic | Hawaii |
+| --- | --- | --- | ---: | ---: | ---: |
+| A | low thud | about 1 kHz or lower | 13% | 6% | 20% |
+| O | thin, quiet in the middle | 6 to 7 kHz | 16% | 6% | 5% |
+| U | middle knock | 2.3 to 2.6 kHz | 10% | 37% | 38% |
+| E | high tick | 7 kHz | 29% | 23% | 15% |
+| I | bright and full | about 4 kHz, strong to 7 | 32% | 28% | 22% |
+
+Columns give the share of 22,200 clicks. The letters are regions on a slope, not separate islands. **Five is our choice, not the whales'.** Sorting makes the sound of a letter alike across seas by design. What the data add is that every sea fills all five. The shares differ, but so do recorders, distances and the directions whales faced, so they are not evidence of dialects.
+
+These are not the [published coda vowels](https://doi.org/10.1162/opmi.a.252) *a* and *i*, which count spectral peaks. No letter has a known meaning.
+
+## The difference that our recipe made
+
+Atwood (IDN 5586, tag sw061b), calls deeper than 60 m:
+
+| | Down, 11 calls | Up, 17 calls |
+| --- | ---: | ---: |
+| Old recipe, share of dull letters | 84% | 14% |
+| New recipe | 95% E, 3% I | 68% E, 32% I |
+
+The old recipe subtracted each click's own background and cut everything more than 48 dB above it. A tag sits on the caller, where clicks stand much higher, so the cut changed their shape. The new recipe has no cut and one background for each recording. The remaining gap rests on two descents and one ascent of one whale.
+
+| Same click, same letter | Old | New |
+| --- | ---: | ---: |
+| Two hydrophones, US Atlantic (2,470 clicks) | 72% | 82% |
+| Two hydrophones, Hawaii (1,427) | 49% | 59% |
+| Water noise added 30 dB below the click (858) | 64% | 81% |
+
+## Do whales differ?
+
+We gave a name to a call only if its clicks fit the published table. Four whales have at least four such calls (91 calls). Shuffling callers inside a day, the whale explains 2.5% of the mix of letters against 1.2% by chance, p = .10. Atwood was alone on its day and adds nothing to this comparison.
+
+**One lead.** Scar (IDN 5727) used only I in 8 of 8 named calls on three dates. Without Scar the figure is 0.2% against 0.8% by chance. We saw this after looking. In one further call, measured at the published click times, 3 of 5 clicks were I. Scar was a [juvenile male](role-from-voice.md) in 2005, so a smaller head may explain it. In the 1+1+3 rhythm alone, the difference between whales has p = .048, again with Scar.
+
+## Movement
+
+- **Speed:** at 2 m/s pitch shifts by .13%. Our steps are 13%.
+- **Depth:** Atwood's strongest pitch is 7.1 kHz below 60 m and 3.8 kHz above 20 m. This agrees with the shift of pitch with depth in [T-1783](two-kinds.md). It failed the rule we set for a correction, so we made none. Comparisons of letters should match depth.
+
+## What would change our mind
+
+The [next test](../../experiments/click-letters/plan.md#next-test-fixed-now) needs new calls of Scar beside other whales of similar size. A second population with named callers could show dialects that we cannot see.
+
+**Limits.** Named callers come only from Dominica. Our detector chose the clicks, and 8,778 clicks of the first alphabet still wait for their recordings. A letter depends on the background chosen: in one call of Scar left out here, the share of I ran from 0 to 100%.
+
+Sources: [S01](../../SOURCES.md#s01-dominica-dialogues), [S04](../../SOURCES.md#s04-may-recordings), [S06](../../SOURCES.md#s06-depth-and-posture), [S07](../../SOURCES.md#s07-wham-clips), [S08](../../SOURCES.md#s08-hawaiian-array), [S19A](../../SOURCES.md#s19a-retagged-deployment), [S62R](../../SOURCES.md#s62r-remote-codas), [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), [SanctSound](https://doi.org/10.25921/saca-sp25).
