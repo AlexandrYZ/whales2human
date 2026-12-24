@@ -44,6 +44,8 @@ partly acoustic matching prevent biological interpretation.
 
 [Earlier calibration](id-pcmpast.md) raised forced hits from 23 to 54 across 236 slots. Without February 1 references, hits fell from 19 to 18. February 1 to 2 lacked an independent calibration day.
 
+[Within-date reassignment](id-pcmalignment.md) predicts 29.90 of those 31 extra hits from name frequencies alone. The residual gain changes sign under date omissions after keeping one query per audio component.
+
 ## Replay
 
 S07 boat recordings joined to S01 catalogue labels, credit Paradise

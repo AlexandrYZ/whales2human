@@ -1,13 +1,13 @@
 # Does #2503 distinguish clips within a query date?
 
-Exploratory @alitsvin / Codex. pcmpast 6831f151e reported 23 to 54
+Exploratory @alitsvin / Codex. pcmpast 126905051 reported 23 to 54
 forced hits and 5 to 31 selective hits, concentrated on 5560.
 pcmcenter changed reference scores and pcmreject changed abstention.
 Here freeze every choice. Ask how much of the gain exceeds the
 expectation from changing prediction frequencies alone. No behavioral,
 source or listener inference.
 
-Use exactly [pcmpast's independent intervening panel](../../research-id-pcmpast/experiments/id-pcmpast-plan.md),
+Use exactly [pcmpast's independent intervening panel](id-pcmpast-plan.md),
 pool between, oracle 0. Keep all 236 A,B,clip rows for forced, only
 the original 85 accepted for gate. For each A,B and method, expected
 hits under independent assignment are the sum over labels of predicted

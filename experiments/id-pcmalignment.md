@@ -1,6 +1,6 @@
 # Changing name frequencies accounts for most of the #2503 gain
 
-[Plan c8710f6ef](id-pcmalignment-plan.md) · [Results and omissions](id-pcmalignment-summary.csv) · [Independent rotation check](id-pcmalignment-check.txt)
+[Plan eda67eb50](id-pcmalignment-plan.md) · [Results and omissions](id-pcmalignment-summary.csv) · [Independent rotation check](id-pcmalignment-check.txt)
 
 **No stable improvement in within-day discrimination.** Of 31 extra
 forced matches, 29.90 are expected from the changed frequencies
@@ -51,7 +51,7 @@ source corroboration.
 
 S07 boat recordings joined to S01 catalogue labels, credit Paradise
 et al., DSWP and Sharma et al. [Sources](../SOURCES.md). Use pcmpast
-6831f151e decisions, #2141 edges and local #1754 features. Python
+126905051 decisions, #2141 edges and local #1754 features. Python
 3.11.6 with NumPy 2.4.6 and SciPy. The script validates every
 catalogue and component join and checks exact rational expectations
 against assignment matrix means. A second script independently
@@ -60,7 +60,7 @@ Joint conditioning is recomputed for the subset in each summary row.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
-../inputs/adapt-env/bin/python -IB experiments/id_pcmalignment.py ../inputs/id-pcmfolds-edges.csv ../research-id-pcmpast/experiments/id-pcmpast-decisions.csv
-../inputs/adapt-env/bin/python -IB experiments/id_pcmalignment_check.py ../research-id-pcmpast/experiments/id-pcmpast-decisions.csv | cmp - experiments/id-pcmalignment-check.txt
+python3 -IB experiments/id_pcmalignment.py ../inputs/id-pcmfolds-edges.csv experiments/id-pcmpast-decisions.csv
+python3 -IB experiments/id_pcmalignment_check.py experiments/id-pcmpast-decisions.csv | cmp - experiments/id-pcmalignment-check.txt
 git diff --exit-code -- experiments/id-pcmalignment-summary.csv
 ```
