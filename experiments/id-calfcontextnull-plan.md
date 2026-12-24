@@ -1,7 +1,7 @@
 # Does a different day's batch give the same unit and name gains?
 
 Local exploratory sensitivity for @alitsvin by Codex. Calfcontext
-(63a03d7ec) found 125 named hits, 83 errors and 107 unscored offers.
+(7a6e7225b) found 125 named hits, 83 errors and 107 unscored offers.
 [#767](../theories/current/unit-memory.md) compared unit-day type
 mixes. [#1016](../theories/current/unit-pairs.md) classified separated
 unit days. Neither replaces a mixed query batch while purging that
@@ -48,5 +48,5 @@ and guesses of units with any enrolled name versus other units.
 Require higher equal-day unit accuracy and more correct named offers
 without more named or pooled errors at matched budget versus donors
 through each omission. This counterfactual comparison does not assume
-exchangeable dates. Run ../inputs/env/bin/python -IB
+exchangeable dates. Run python3 -IB
 experiments/id_calfcontextnull.py ../inputs

@@ -1,6 +1,6 @@
 # The current batch recovers 14 more correct names at equal offer budgets
 
-[Plan bd1263f50](id-calfcontextnull-plan.md) · [Day and unit counts](id-calfcontextnull-days.csv) · [Omissions and totals](id-calfcontextnull-summary.csv) · [Code](id_calfcontextnull.py)
+[Plan 718f3a4b5](id-calfcontextnull-plan.md) · [Day and unit counts](id-calfcontextnull-days.csv) · [Omissions and totals](id-calfcontextnull-summary.csv) · [Code](id_calfcontextnull.py)
 
 **The planned comparison passes on reused dates.** After removing
 each donor date from all training, the actual batch of other calls
@@ -61,7 +61,7 @@ errors. Each donor removal changes the fitted histories on both sides.
 
 This is a batch diagnostic on Gero, Whitehead & Rendell
 [S24G](../SOURCES.md#s24g-identity-cues), revisiting local calfcontext
-(63a03d7ec). Queries can use later calls that day. Earlier donors
+(7a6e7225b). Queries can use later calls that day. Earlier donors
 can differ in field conditions, sample size and unit composition.
 Calendar structure and repeated individuals remain explanations.
 No biological source is verified. Next use independent timestamped
@@ -75,6 +75,6 @@ by true unit and score group. The closest panel uses only the nearest
 size donor. Donor and frequent prefixes indicate matched counts.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_calfcontextnull.py ../inputs
+python3 -IB experiments/id_calfcontextnull.py ../inputs
 git diff --exit-code -- 'experiments/id-calfcontextnull-*.csv'
 ```

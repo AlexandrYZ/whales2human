@@ -41,6 +41,8 @@ Both [#1275](caller-by-type/plan.md) rules therefore abstain on all
 
 [Using other calls on the same day](id-calfcontext.md) to estimate the unit gave 125 correct and 83 incorrect names. This retrospective comparison uses later calls. Of 315 suggestions, 107 lacked individual labels for scoring.
 
+[Substituting earlier days](id-calfcontextnull.md) with the donor removed from training tests whether the actual day matters. At equal expected volume the actual context adds 13.98 correct names and removes 11.76 named errors. Without matching volume it adds 6.08 named errors.
+
 ## Initial bounds before the verified replay
 
 The first local copies contained download errors. [#1950](caller-truth-screen.md) reported 146 additional pooled links among zero-ID rows without publishing their row keys. The first pass therefore treated their dates and matched controls as unknown.
