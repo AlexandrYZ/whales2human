@@ -80,3 +80,24 @@ and labels and makes no forecast of a listener or silence. Missing marks,
 echoes, travel time and uncertain identity remain. A positive result
 would describe placement inside selected runs. It would still need
 independent recordings with localized sources and continuous coverage.
+
+## After the scan · 24 December 2026
+
+I have seen the primary 230/356 against 242.595, with 29/999 maxima
+at least as large, and the omission results (.012 to .105). A separate
+calculation agrees. One selection deserves a check before interpretation.
+
+The parent model needed three earlier calls. That removes the first
+two gaps of each run from the score, even though the shifts use them.
+In a fixed span the **sum** of all pauses at switches cannot change.
+The span, durations and pauses at repeats are fixed. The sum over
+just the scored switches can change.
+
+Without altering the primary decision, repeat the scan on every switch
+in the same one-tag runs, then on just the omitted first two gaps that
+are switches. Keep exactly the same tag choices, runs and simulated
+offsets. Check the sum identity run by run within 0.000000001 s.
+Report the recorded minus mean total switch time in the two parts.
+If early gaps absorb the opposite difference in short counts, a claim
+about the whole exchange would be unwarranted. No new cutoff, no new
+recordings.
