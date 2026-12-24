@@ -6,7 +6,6 @@ caf05306009199719f931359a34bb4f55faa958b492a40ce9b1e2959d4260ac5  Daily_activity
 4deb4d883791d056f9ee037a94c9baeee4a8dd3dee2bec560956ab8b97dbcb19  Daily_activity_2015_W.csv
 78f251fd12adb971aa357458b36bdd11fd4f451d89b9d89017a6c6216df6672a  Daily_activity_2016_S.csv
 b82e3bb40ad7a6af215c81976dd1bd24661f335ea0d0c50e1c10982fa20e6fda  AISVesselTracks2015.zip, 2,847,156,636 bytes; only GulfOfMexico.gdb used
-c5b50c414030a04181fdee59402bd22ec45f9a73f175a1ea08ea011e82a1748a  passes_2015.csv
-d4f63387a3dff9481ef287bad94a9557dff874bee283bc29fd935250d7a979b5  passes_2016.csv
-AISVesselTracks2016.zip: no SHA-256, the file was not read whole. 2,846,611,328 bytes, Last-Modified 14 April 2026, Content-MD5 given by the server D03p6ygnddG7PgvQaVRvxw== (not checked by us)
+# AISVesselTracks2016.zip: no SHA-256, the file was not read whole. 2,846,611,328 bytes, Last-Modified 14 April 2026, Content-MD5 given by the server D03p6ygnddG7PgvQaVRvxw== (not checked by us)
 58e179a289f2a0d3a4c71d61d220e3543aca05952f298886be4124c92d7c6c64  the 83 members of its GulfOfMexico.gdb that were read, 1,259,916,205 bytes unpacked: lines "name size crc32" sorted by name, from the directory of the ZIP
+# The two lists of closest approaches made from these files are in this folder: passes_2015.csv, passes_2016.csv
