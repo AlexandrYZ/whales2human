@@ -41233,110 +41233,181 @@ original column order. Case lines follow the same schema. The extent
 lines show elapsed seconds on each tag. The history-only check issues
 2,332 decisions and scores 2,028. No manual steps.
 
-## Caller depth
+## Two companions
 
-[Result](../theories/current/caller-depth.md) · [Rule](caller-depth/plan.md) · [Expected output](caller-depth/output.txt).
-Needs the `dswp-2014-2016-retagged-maor-2025.csv` file of [S19A](../SOURCES.md#s19a-retagged-deployment) and `codamd.csv` of [S58B](../SOURCES.md#s58b-spectral-labels), kept outside the checkout in `D`.
-The scorer checks both SHA-256 values. Python 3 with numpy and scipy. No manual steps.
+[Page](../theories/current/two-companions.md) · [All scores, plans and pages](two-companions/tests.csv) · [Expected output](two-companions/output.txt).
+No download. Python 3.
 
 ```sh
-"$P" -I experiments/caller-depth/score.py --timing "$D/dswp-2014-2016-retagged-maor-2025.csv" --vowels "$D/codamd.csv"
+python3 experiments/two-companions/holm.py
+python3 experiments/two-companions/holm.py --corrected
 ```
 
-It takes a few seconds. Expect 126/152, 33/34 and balanced accuracy 0.900.
-
-## Who turns first
-
-[Result](../theories/failed/who-turns-first.md) · [Plan](who-turns-first/plan.md) · [Expected output](who-turns-first/output.txt).
-Needs `gps.csv` from the [Movebank archive](https://doi.org/10.5441/001/1.rj857167) in `$D/GOC`, checked by hash. Python 3.12.16, numpy 2.2.6, pandas.
+**With the records cut where the tag came off.** `cut/sitecustomize.py` holds the 25 cut times ([#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953)) and changes what `scipy.io.loadmat` returns, `cut/faults.csv` lists the 33 sensor faults ([#1927](https://github.com/DenisSergeevitch/whales2human/pull/1927)). The programs stay as they are. Expect [corrected-records.txt](two-companions/corrected-records.txt), in about a minute. Its last line comes from `course-map/review.py`, which takes longer. `$D` as in the sections of the four tests.
 
 ```sh
-P="$D/env/bin/python"; E=experiments/who-turns-first; G="$D/GOC/gps.csv"
-"$P" $E/first.py "$G" --plan
-"$P" $E/first.py "$G"
-"$P" $E/recount_two.py first "$G"
+export MEND=1 PYTHONPATH=experiments/two-companions/cut
+A="$D/S06"; C="$D/clall.txt"; R="$D/retag.csv"
+python experiments/course-minutes/heading_turn.py "$A" --extra
+python experiments/course-minutes/course.py "$A"
+python experiments/course-minutes/recount_same.py "$A"
+python experiments/coda-turn/coda_turn.py "$A" "$R" --extra
+python experiments/coda-turn/recount.py "$A" "$R"
+python experiments/course-map/course_map.py "$A" "$C" "$R" --extra
+python experiments/course-map/recount.py "$A" "$C" "$R"
+python experiments/rise-faster/recount.py "$D/GOC" "$A"
+```
+
+Each test has its own replay section in this file.
+
+**All repeated on 24 December 2026.** We ran the 95 commands of the 19 tests again from freshly downloaded, hash-checked inputs, on the whole records. 91 print only lines that are in the saved outputs. One more differs only in a line with the load of the computer. The other three (`strangers.py` of Towards companion and `--plan` of that test and of Companion course) drew made-up neighbours in an order that changed at every start. The order is fixed now, each gives the same in two starts, and no score or verdict uses these numbers.
+## Rest together
+
+[Result](../theories/current/rest-together.md) · [Plan](rest-together/plan.md) · [Expected output](rest-together/output.txt).
+Needs `accessory.csv.zip` and `gps.csv` of [S-GOC](../SOURCES.md#s-goc-gulf-of-california-depth-tags) in `$D`, SHA-256 in `rest-together/inputs.sha256`. Python 3.12.16, numpy 2.2.6, pandas.
+
+```sh
+E=experiments/rest-together
+python $E/rest_together.py "$D" --plan
+python $E/rest_together.py "$D"
+python $E/checks.py "$D"
+python $E/attacks.py "$D"
+python $E/recount.py "$D"
+```
+
+About five minutes in all. Expect 24 of 84, chance 10.3, p .002.
+
+## Same place
+
+[Result](../theories/failed/same-place.md) · [Plan](same-place/plan.md) · [Expected output](same-place/output.txt).
+Needs `accessory.csv.zip` and `gps.csv` of [S-GOC](../SOURCES.md#s-goc-gulf-of-california-depth-tags) in `$D`, SHA-256 in `same-place/inputs.sha256`. Uses `experiments/same-depth-again/`. Python 3.12.16, numpy 2.2.6, pandas.
+
+```sh
+E=experiments/same-place
+python $E/same_place.py "$D" --plan
+python $E/same_place.py "$D"
+python $E/checks.py "$D"
+python $E/recount.py "$D"
+python $E/one_whale.py "$D"
+python $E/error.py "$D"
+```
+
+About two minutes in all. Expect -.0036, p .21.
+
+## Buzz goes down
+
+[Result](../theories/failed/buzz-goes-down.md) · [Plan](buzz-goes-down/plan.md) · [Expected output](buzz-goes-down/output.txt).
+Needs `clall.txt` (S429C) in `$D`, checked by hash in the program, and for `norway.py` also `Supplementary_data.Rdata` (S160W). Uses `experiments/companion-stop/companion_stop.py`. Python 3.12.16, numpy 2.2.6, rdata.
+
+```sh
+P="$D/env/bin/python"; E=experiments/buzz-goes-down
+"$P" $E/buzz_goes_down.py "$D/clall.txt" --plan
+"$P" $E/buzz_goes_down.py "$D/clall.txt"
+"$P" $E/checks.py "$D/clall.txt"
+"$P" $E/recount.py "$D/clall.txt"
+"$P" $E/norway.py "$D/clall.txt" "$D/Supplementary_data.Rdata"
+"$P" $E/power.py "$D/clall.txt"
+```
+
+Under a minute each, `power.py` three. Expect x1.08, p .32, `not repeated`.
+
+## Two minutes
+
+[Result](../theories/failed/two-minutes.md) · [Plan](two-minutes/plan.md) · [Expected output](two-minutes/output.txt).
+Needs `Supplementary_data.Rdata` (S160W) in `$D`, checked by hash in the program, and for `--plan` the S06 files in `$D/S06`. Python 3.12.16, numpy 2.2.6, scipy, pandas, rdata.
+
+```sh
+P="$D/env/bin/python"; E=experiments/two-minutes; F="$D/Supplementary_data.Rdata"
+"$P" $E/two_minutes.py "$F" --plan "$D/S06"
+"$P" $E/two_minutes.py "$F"
+"$P" $E/checks.py "$F"
+"$P" $E/recount.py "$F"
+```
+
+Seconds each. Expect 3 of 17 against 1.2, p .24, `not repeated`.
+
+## First down
+
+[Result](../theories/current/first-down.md) · [Plan](first-down/plan.md) · [Expected output](first-down/output.txt).
+Needs `accessory.csv.zip` and `gps.csv` from the [Movebank archive](https://doi.org/10.5441/001/1.rj857167) in `$D/GOC`, both checked by hash. Python 3.12.16, numpy 2.2.6, scipy 1.18.1, pandas.
+
+```sh
+P="$D/env/bin/python"; E=experiments/first-down
+"$P" $E/first_down.py "$D/GOC" --plan
+"$P" $E/first_down.py "$D/GOC" --extra
+"$P" $E/recount.py "$D/GOC"
+"$P" $E/break.py "$D/GOC"
+"$P" $E/review.py "$D/GOC"
+"$P" $E/fair.py "$D/GOC"
+```
+
+Under a minute each. The first writes `depth.npz` beside the archive, which `recount.py` reads. Expect +14%, partial r +.174, p .0115.
+
+## First down again
+
+[Result](../theories/failed/first-down-again.md) · [Plan](first-down-again/plan.md) · [Expected output](first-down-again/output.txt).
+Needs `clall.txt` (S429C) in `$D`, checked by hash in the program. Uses `experiments/companion-stop/companion_stop.py`. Python 3.12.16, numpy 2.2.6.
+
+```sh
+P="$D/env/bin/python"; E=experiments/first-down-again
+"$P" $E/again.py "$D/clall.txt" --plan
+"$P" $E/again.py "$D/clall.txt" --extra
+"$P" $E/recount.py "$D/clall.txt"
+"$P" $E/need.py "$D/clall.txt"
+"$P" $E/review.py "$D/clall.txt"
+```
+
+Under a minute each. Expect +15%, p .0586, `not repeated`.
+
+## Depth minutes
+
+[Result](../theories/failed/depth-minutes.md) · [Plan](depth-minutes/plan.md) · [Expected output](depth-minutes/output.txt).
+Needs `accessory.csv.zip` and `gps.csv` from the [Movebank archive](https://doi.org/10.5441/001/1.rj857167) in `$D/GOC`, both checked by hash. Python 3.12.16, numpy 2.2.6, scipy 1.18.1, pandas.
+
+```sh
+P="$D/env/bin/python"; E=experiments/depth-minutes
+"$P" $E/depth_minutes.py "$D/GOC" --plan
+"$P" $E/depth_minutes.py "$D/GOC" --extra
+"$P" $E/recount.py "$D/GOC"
+"$P" $E/recount.py "$D/GOC" --shape
+"$P" $E/near.py "$D/GOC"
+"$P" $E/review.py "$D/GOC"
+"$P" $E/review_power.py "$D/GOC"
+```
+
+Under a minute each. The first writes `depth.npz` beside the archive, which `recount.py` reads. Expect -0.046, p .8738 and -0.016, p .7975, `not shown`.
+
+## Rise faster
+
+[Result](../theories/failed/rise-faster.md) · [Plan](rise-faster/plan.md) · [Expected output](rise-faster/output.txt).
+Needs `accessory.csv.zip` and `gps.csv` of the [Movebank archive](https://doi.org/10.5441/001/1.rj857167) in `$D/GOC` and the prh files of S06 in `$D/S06`. Python 3.12.16, numpy 2.2.6, scipy 1.18.1, pandas.
+
+```sh
+P="$D/env/bin/python"; E=experiments/rise-faster
+"$P" $E/rise.py "$D/GOC" --plan
+"$P" $E/rise.py "$D/GOC" --extra
+"$P" $E/recount.py "$D/GOC" "$D/S06"
+"$P" $E/review.py "$D/GOC"
+"$P" $E/review_second.py "$D/GOC" "$D/S06"
+```
+
+About a minute each on six cores. `rise.py` writes `depth.npz` beside the archive, which `recount.py` reads. Expect -4.1%, p .1086, `not shown`.
+
+## Course map
+
+[Result](../theories/failed/course-map.md) · [Plan](course-map/plan.md) · [Expected output](course-map/output.txt).
+Needs the prh files of S06 in `$D/S06`, the click list of S429C as `$D/clall.txt` and the coda table of S19A as `$D/retag.csv`, all checked by hash. Python 3.12.16, numpy 2.2.6, scipy 1.18.1, pandas.
+
+```sh
+P="$D/env/bin/python"; E=experiments/course-map; I=("$D/S06" "$D/clall.txt" "$D/retag.csv")
+"$P" $E/course_map.py "${I[@]}" --plan
+"$P" $E/course_map.py "${I[@]}" --self
+"$P" $E/course_map.py "${I[@]}" --extra
+"$P" $E/recount.py "${I[@]}"
 "$P" $E/review.py "$D"
 ```
 
-Under a minute each. Expect a sum of leads of 1.36, p .059.
-
-## Meet to turn
-
-[Result](../theories/failed/meet-to-turn.md) · [Plan](meet-to-turn/plan.md) · [Expected output](meet-to-turn/output.txt).
-Needs `gps.csv` and `accessory.csv.zip` from the [Movebank archive](https://doi.org/10.5441/001/1.rj857167) in `$D/GOC`, checked by hash. Python 3.12.16, numpy 2.2.6, pandas.
-
-```sh
-P="$D/env/bin/python"; E=experiments/meet-to-turn; G="$D/GOC/gps.csv"
-"$P" $E/meet.py "$G" "$D/GOC" --plan
-"$P" $E/meet.py "$G" "$D/GOC"
-"$P" $E/recount_two.py meet "$G" "$D/GOC/accessory.csv.zip"
-"$P" $E/review.py "$D"
-```
-
-The first run unpacks the depths and keeps a copy. Expect +0.66, +0.75, p .33, and +0.56 under one minute.
-
-## Towards companion
-
-[Result](../theories/failed/towards-companion.md) · [Plan](towards-companion/plan.md) · [Expected output](towards-companion/output.txt).
-Needs `gps.csv` from the [Movebank archive](https://doi.org/10.5441/001/1.rj857167) in `$D/GOC`, checked by hash. Python 3.12.16, numpy 2.2.6, pandas.
-
-```sh
-P="$D/env/bin/python"; E=experiments/towards-companion; G="$D/GOC/gps.csv"
-"$P" $E/company.py way "$G" --plan
-"$P" $E/company.py way "$G"
-"$P" $E/extra.py way "$G"
-"$P" $E/strangers.py "$G"
-"$P" $E/recount.py "$G"
-"$P" $E/review.py "$D"
-```
-
-About three minutes in all on six cores. Expect -0.8%, p .93, `not shown`. `--plan` now gives 2% and 11% for the strangers, where [plan-output.txt](towards-companion/plan-output.txt), kept as it was before the score, has 4% and 12%: the order of the draws is fixed since 24 December.
-
-## Companion course
-
-[Result](../theories/failed/companion-course.md) · [Plan](companion-course/plan.md) · [Expected output](companion-course/output.txt).
-Needs `gps.csv` from the [Movebank archive](https://doi.org/10.5441/001/1.rj857167) in `$D/GOC`, checked by hash. Python 3.12.16, numpy 2.2.6, pandas.
-
-```sh
-P="$D/env/bin/python"; E=experiments/companion-course; G="$D/GOC/gps.csv"
-"$P" $E/company.py course "$G" --plan
-"$P" $E/company.py course "$G"
-"$P" $E/extra.py course "$G"
-"$P" $E/recount.py "$G"
-"$P" $E/review.py "$D"
-```
-
-Under two minutes in all, `--plan` about three more. Expect -1.1%, p .90, `not shown`. `--plan` now counts 353 moments of strangers where [plan-output.txt](companion-course/plan-output.txt), kept as it was before the score, has 351: the order of the draws is fixed since 24 December.
-
-## Buzz spacing and motion
-
-[T-1582 result](../theories/failed/buzz-spacing-motion.md) · [plan](buzz-spacing-motion-plan.md).
-Use Python 3.12 and an external working directory D. No manual scoring.
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
-uv run --no-project --python 3.12 --with rdata==0.11.2 --with numpy==2.2.6 --with pandas==2.2.3 python -I experiments/buzz_spacing_motion.py "$D/Supplementary_data.Rdata"
-```
-
-Checks S160W SHA-256 before parsing. Expect final line `recount 79 -10.24 42`.
-The second implementation selects by timestamps and enumerates six patterns
-instead of indexing by clock offset and testing the gap.
-
-## Last minute new pair
-
-[Result](../theories/failed/last-minute-new-pair.md) · [Plan](last-minute-new-pair/plan.md) · [Expected output](last-minute-new-pair/output.txt).
-Needs the two files named in [inputs.sha256](last-minute-new-pair/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`, and the coda table of [S19A](../SOURCES.md#s19a-retagged-deployment) as `$D/retag.csv`, all checked by hash. `--old` also needs the files of [Last minute](#last-minute). Python 3.12.16, numpy 2.2.6, scipy 1.18.1.
-
-```sh
-P="$D/env/bin/python"; E=experiments/last-minute-new-pair
-"$P" -I $E/new_pair.py - "$D/retag.csv" --clock
-"$P" -I $E/new_pair.py "$D/S06" "$D/retag.csv" --old
-"$P" -I $E/new_pair.py "$D/S06" "$D/retag.csv"
-"$P" -I $E/checks.py "$D/S06" "$D/retag.csv"
-"$P" -I $E/recount.py "$D/S06" "$D/retag.csv"
-```
-
-Expect 0 stays left together, 4 apart and `too few joint departures`. `checks.py` was written after the score.
+Each takes under a minute, `--extra` somewhat more. Expect |z| 3.10, p .0450, `nothing shown`.
 
 ## Catch up
 
@@ -41430,6 +41501,111 @@ P="$D/env/bin/python"; E=experiments/coda-turn
 ```
 
 Under a minute each. Expect -0.065, p .8908, `not shown`.
+
+## Who turns first
+
+[Result](../theories/failed/who-turns-first.md) · [Plan](who-turns-first/plan.md) · [Expected output](who-turns-first/output.txt).
+Needs `gps.csv` from the [Movebank archive](https://doi.org/10.5441/001/1.rj857167) in `$D/GOC`, checked by hash. Python 3.12.16, numpy 2.2.6, pandas.
+
+```sh
+P="$D/env/bin/python"; E=experiments/who-turns-first; G="$D/GOC/gps.csv"
+"$P" $E/first.py "$G" --plan
+"$P" $E/first.py "$G"
+"$P" $E/recount_two.py first "$G"
+"$P" $E/review.py "$D"
+```
+
+Under a minute each. Expect a sum of leads of 1.36, p .059.
+
+## Meet to turn
+
+[Result](../theories/failed/meet-to-turn.md) · [Plan](meet-to-turn/plan.md) · [Expected output](meet-to-turn/output.txt).
+Needs `gps.csv` and `accessory.csv.zip` from the [Movebank archive](https://doi.org/10.5441/001/1.rj857167) in `$D/GOC`, checked by hash. Python 3.12.16, numpy 2.2.6, pandas.
+
+```sh
+P="$D/env/bin/python"; E=experiments/meet-to-turn; G="$D/GOC/gps.csv"
+"$P" $E/meet.py "$G" "$D/GOC" --plan
+"$P" $E/meet.py "$G" "$D/GOC"
+"$P" $E/recount_two.py meet "$G" "$D/GOC/accessory.csv.zip"
+"$P" $E/review.py "$D"
+```
+
+The first run unpacks the depths and keeps a copy. Expect +0.66, +0.75, p .33, and +0.56 under one minute.
+
+## Towards companion
+
+[Result](../theories/failed/towards-companion.md) · [Plan](towards-companion/plan.md) · [Expected output](towards-companion/output.txt).
+Needs `gps.csv` from the [Movebank archive](https://doi.org/10.5441/001/1.rj857167) in `$D/GOC`, checked by hash. Python 3.12.16, numpy 2.2.6, pandas.
+
+```sh
+P="$D/env/bin/python"; E=experiments/towards-companion; G="$D/GOC/gps.csv"
+"$P" $E/company.py way "$G" --plan
+"$P" $E/company.py way "$G"
+"$P" $E/extra.py way "$G"
+"$P" $E/strangers.py "$G"
+"$P" $E/recount.py "$G"
+"$P" $E/review.py "$D"
+```
+
+About three minutes in all on six cores. Expect -0.8%, p .93, `not shown`. `--plan` now gives 2% and 11% for the strangers, where [plan-output.txt](towards-companion/plan-output.txt), kept as it was before the score, has 4% and 12%: the order of the draws is fixed since 24 December.
+
+## Companion course
+
+[Result](../theories/failed/companion-course.md) · [Plan](companion-course/plan.md) · [Expected output](companion-course/output.txt).
+Needs `gps.csv` from the [Movebank archive](https://doi.org/10.5441/001/1.rj857167) in `$D/GOC`, checked by hash. Python 3.12.16, numpy 2.2.6, pandas.
+
+```sh
+P="$D/env/bin/python"; E=experiments/companion-course; G="$D/GOC/gps.csv"
+"$P" $E/company.py course "$G" --plan
+"$P" $E/company.py course "$G"
+"$P" $E/extra.py course "$G"
+"$P" $E/recount.py "$G"
+"$P" $E/review.py "$D"
+```
+
+Under two minutes in all, `--plan` about three more. Expect -1.1%, p .90, `not shown`. `--plan` now counts 353 moments of strangers where [plan-output.txt](companion-course/plan-output.txt), kept as it was before the score, has 351: the order of the draws is fixed since 24 December.
+
+## Caller depth
+
+[Result](../theories/current/caller-depth.md) · [Rule](caller-depth/plan.md) · [Expected output](caller-depth/output.txt).
+Needs the `dswp-2014-2016-retagged-maor-2025.csv` file of [S19A](../SOURCES.md#s19a-retagged-deployment) and `codamd.csv` of [S58B](../SOURCES.md#s58b-spectral-labels), kept outside the checkout in `D`.
+The scorer checks both SHA-256 values. Python 3 with numpy and scipy. No manual steps.
+
+```sh
+"$P" -I experiments/caller-depth/score.py --timing "$D/dswp-2014-2016-retagged-maor-2025.csv" --vowels "$D/codamd.csv"
+```
+
+It takes a few seconds. Expect 126/152, 33/34 and balanced accuracy 0.900.
+
+## Buzz spacing and motion
+
+[T-1582 result](../theories/failed/buzz-spacing-motion.md) · [plan](buzz-spacing-motion-plan.md).
+Use Python 3.12 and an external working directory D. No manual scoring.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+uv run --no-project --python 3.12 --with rdata==0.11.2 --with numpy==2.2.6 --with pandas==2.2.3 python -I experiments/buzz_spacing_motion.py "$D/Supplementary_data.Rdata"
+```
+
+Checks S160W SHA-256 before parsing. Expect final line `recount 79 -10.24 42`.
+The second implementation selects by timestamps and enumerates six patterns
+instead of indexing by clock offset and testing the gap.
+
+## Last minute new pair
+
+[Result](../theories/failed/last-minute-new-pair.md) · [Plan](last-minute-new-pair/plan.md) · [Expected output](last-minute-new-pair/output.txt).
+Needs the two files named in [inputs.sha256](last-minute-new-pair/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`, and the coda table of [S19A](../SOURCES.md#s19a-retagged-deployment) as `$D/retag.csv`, all checked by hash. `--old` also needs the files of [Last minute](#last-minute). Python 3.12.16, numpy 2.2.6, scipy 1.18.1.
+
+```sh
+P="$D/env/bin/python"; E=experiments/last-minute-new-pair
+"$P" -I $E/new_pair.py - "$D/retag.csv" --clock
+"$P" -I $E/new_pair.py "$D/S06" "$D/retag.csv" --old
+"$P" -I $E/new_pair.py "$D/S06" "$D/retag.csv"
+"$P" -I $E/checks.py "$D/S06" "$D/retag.csv"
+"$P" -I $E/recount.py "$D/S06" "$D/retag.csv"
+```
+
+Expect 0 stays left together, 4 apart and `too few joint departures`. `checks.py` was written after the score.
 
 ## Together again
 
@@ -41549,22 +41725,6 @@ python3 -I experiments/received_dive.py "$D" --audio
 
 Expect cue, persistence and elapsed errors (1, 5, 0), rotation 42/1050 and recount 85 1 0. The independent recount uses manually transcribed windows. No user labeling required. The audio option checks first-channel transients and does not change predictions.
 
-## Course map
-
-[Result](../theories/failed/course-map.md) · [Plan](course-map/plan.md) · [Expected output](course-map/output.txt).
-Needs the prh files of S06 in `$D/S06`, the click list of S429C as `$D/clall.txt` and the coda table of S19A as `$D/retag.csv`, all checked by hash. Python 3.12.16, numpy 2.2.6, scipy 1.18.1, pandas.
-
-```sh
-P="$D/env/bin/python"; E=experiments/course-map; I=("$D/S06" "$D/clall.txt" "$D/retag.csv")
-"$P" $E/course_map.py "${I[@]}" --plan
-"$P" $E/course_map.py "${I[@]}" --self
-"$P" $E/course_map.py "${I[@]}" --extra
-"$P" $E/recount.py "${I[@]}"
-"$P" $E/review.py "$D"
-```
-
-Each takes under a minute, `--extra` somewhat more. Expect |z| 3.10, p .0450, `nothing shown`.
-
 ## One body
 
 [Plan](one-body-plan.md) · [T-1628 · One body, two tags](../theories/current/one-body.md) · Python 3.14.8.
@@ -41576,40 +41736,6 @@ python -I experiments/one_body_check.py ../clall.txt
 
 For unequal rhythms the depth screen retained 0/57 minutes on one whale and 258/305 on two, against accepting all by rhythm alone. Independent binning by ceiling of elapsed time and the second smallest depth difference reproduced both nominal counts.
 
-## Depth minutes
-
-[Result](../theories/failed/depth-minutes.md) · [Plan](depth-minutes/plan.md) · [Expected output](depth-minutes/output.txt).
-Needs `accessory.csv.zip` and `gps.csv` from the [Movebank archive](https://doi.org/10.5441/001/1.rj857167) in `$D/GOC`, both checked by hash. Python 3.12.16, numpy 2.2.6, scipy 1.18.1, pandas.
-
-```sh
-P="$D/env/bin/python"; E=experiments/depth-minutes
-"$P" $E/depth_minutes.py "$D/GOC" --plan
-"$P" $E/depth_minutes.py "$D/GOC" --extra
-"$P" $E/recount.py "$D/GOC"
-"$P" $E/recount.py "$D/GOC" --shape
-"$P" $E/near.py "$D/GOC"
-"$P" $E/review.py "$D/GOC"
-"$P" $E/review_power.py "$D/GOC"
-```
-
-Under a minute each. The first writes `depth.npz` beside the archive, which `recount.py` reads. Expect -0.046, p .8738 and -0.016, p .7975, `not shown`.
-
-## Rise faster
-
-[Result](../theories/failed/rise-faster.md) · [Plan](rise-faster/plan.md) · [Expected output](rise-faster/output.txt).
-Needs `accessory.csv.zip` and `gps.csv` of the [Movebank archive](https://doi.org/10.5441/001/1.rj857167) in `$D/GOC` and the prh files of S06 in `$D/S06`. Python 3.12.16, numpy 2.2.6, scipy 1.18.1, pandas.
-
-```sh
-P="$D/env/bin/python"; E=experiments/rise-faster
-"$P" $E/rise.py "$D/GOC" --plan
-"$P" $E/rise.py "$D/GOC" --extra
-"$P" $E/recount.py "$D/GOC" "$D/S06"
-"$P" $E/review.py "$D/GOC"
-"$P" $E/review_second.py "$D/GOC" "$D/S06"
-```
-
-About a minute each on six cores. `rise.py` writes `depth.npz` beside the archive, which `recount.py` reads. Expect -4.1%, p .1086, `not shown`.
-
 ## Med stop
 
 [Plan](med-stop-plan.md) · [T-1629 · Two-minute warning](../theories/failed/med-stop.md) · Python 3.14.8.
@@ -41620,39 +41746,6 @@ python -I experiments/med_stop_check.py ../clall.txt
 ```
 
 Two of six B runs ended against 1.67 expected at the same age. Excess .056 missed the .20 target. The second program starts from each B run on its local clock, searches sorted warnings and recovers six opportunities, two ends and 1.667 expected.
-
-## First down
-
-[Result](../theories/current/first-down.md) · [Plan](first-down/plan.md) · [Expected output](first-down/output.txt).
-Needs `accessory.csv.zip` and `gps.csv` from the [Movebank archive](https://doi.org/10.5441/001/1.rj857167) in `$D/GOC`, both checked by hash. Python 3.12.16, numpy 2.2.6, scipy 1.18.1, pandas.
-
-```sh
-P="$D/env/bin/python"; E=experiments/first-down
-"$P" $E/first_down.py "$D/GOC" --plan
-"$P" $E/first_down.py "$D/GOC" --extra
-"$P" $E/recount.py "$D/GOC"
-"$P" $E/break.py "$D/GOC"
-"$P" $E/review.py "$D/GOC"
-"$P" $E/fair.py "$D/GOC"
-```
-
-Under a minute each. The first writes `depth.npz` beside the archive, which `recount.py` reads. Expect +14%, partial r +.174, p .0115.
-
-## First down again
-
-[Result](../theories/failed/first-down-again.md) · [Plan](first-down-again/plan.md) · [Expected output](first-down-again/output.txt).
-Needs `clall.txt` (S429C) in `$D`, checked by hash in the program. Uses `experiments/companion-stop/companion_stop.py`. Python 3.12.16, numpy 2.2.6.
-
-```sh
-P="$D/env/bin/python"; E=experiments/first-down-again
-"$P" $E/again.py "$D/clall.txt" --plan
-"$P" $E/again.py "$D/clall.txt" --extra
-"$P" $E/recount.py "$D/clall.txt"
-"$P" $E/need.py "$D/clall.txt"
-"$P" $E/review.py "$D/clall.txt"
-```
-
-Under a minute each. Expect +15%, p .0586, `not repeated`.
 
 ## First under
 
@@ -41804,38 +41897,6 @@ python3 -I -B experiments/listener_cycle_stop.py "$D"
 
 Expect the original 1.131285 gain per 1,000 forecasts, then a slope of −.069462 and gain .008021 on the full marks. Removing disputed credits gives −.049024 and .006308. Under doubling, look for a screened 55-clock power bracket near .1331 and the screened next-start limit .25487. Roundoff can change trailing digits. Two independent implementations checked the grid, fitted phase and forecast. Small exact tests check the power calculations. No manual outcome decisions.
 
-## Buzz goes down
-
-[Result](../theories/failed/buzz-goes-down.md) · [Plan](buzz-goes-down/plan.md) · [Expected output](buzz-goes-down/output.txt).
-Needs `clall.txt` (S429C) in `$D`, checked by hash in the program, and for `norway.py` also `Supplementary_data.Rdata` (S160W). Uses `experiments/companion-stop/companion_stop.py`. Python 3.12.16, numpy 2.2.6, rdata.
-
-```sh
-P="$D/env/bin/python"; E=experiments/buzz-goes-down
-"$P" $E/buzz_goes_down.py "$D/clall.txt" --plan
-"$P" $E/buzz_goes_down.py "$D/clall.txt"
-"$P" $E/checks.py "$D/clall.txt"
-"$P" $E/recount.py "$D/clall.txt"
-"$P" $E/norway.py "$D/clall.txt" "$D/Supplementary_data.Rdata"
-"$P" $E/power.py "$D/clall.txt"
-```
-
-Under a minute each, `power.py` three. Expect x1.08, p .32, `not repeated`.
-
-## Two minutes
-
-[Result](../theories/failed/two-minutes.md) · [Plan](two-minutes/plan.md) · [Expected output](two-minutes/output.txt).
-Needs `Supplementary_data.Rdata` (S160W) in `$D`, checked by hash in the program, and for `--plan` the S06 files in `$D/S06`. Python 3.12.16, numpy 2.2.6, scipy, pandas, rdata.
-
-```sh
-P="$D/env/bin/python"; E=experiments/two-minutes; F="$D/Supplementary_data.Rdata"
-"$P" $E/two_minutes.py "$F" --plan "$D/S06"
-"$P" $E/two_minutes.py "$F"
-"$P" $E/checks.py "$F"
-"$P" $E/recount.py "$F"
-```
-
-Seconds each. Expect 3 of 17 against 1.2, p .24, `not repeated`.
-
 ## Same depth again
 
 [Result](../theories/current/same-depth-again.md) · [Plan](same-depth-again/plan.md) · [Expected output](same-depth-again/output.txt).
@@ -41866,23 +41927,6 @@ P="$D/env/bin/python"; E=experiments/dive-memory-again
 ```
 
 Expect p .0004 for pause and .0002 for depth, both `repeated`.
-
-## Same place
-
-[Result](../theories/failed/same-place.md) · [Plan](same-place/plan.md) · [Expected output](same-place/output.txt).
-Needs `accessory.csv.zip` and `gps.csv` of [S-GOC](../SOURCES.md#s-goc-gulf-of-california-depth-tags) in `$D`, SHA-256 in `same-place/inputs.sha256`. Uses `experiments/same-depth-again/`. Python 3.12.16, numpy 2.2.6, pandas.
-
-```sh
-E=experiments/same-place
-python $E/same_place.py "$D" --plan
-python $E/same_place.py "$D"
-python $E/checks.py "$D"
-python $E/recount.py "$D"
-python $E/one_whale.py "$D"
-python $E/error.py "$D"
-```
-
-About two minutes in all. Expect -.0036, p .21.
 
 ## An early click during an ongoing call
 
@@ -41953,21 +41997,6 @@ SHA-256 prefixes of the outputs: `by_date.csv` cc66ae0d (byte-identical to the g
 
 **Rebuilt from source files.** Every Watkins count is recomputed from the original FLACs and catalogue in `$D`, and the S01 ratio from the S01 table; nothing is read from a published summary or from an earlier output. The exception is the per-date catalogue minutes (four-channel and all cuts), which are constants in `aggregate.py`, summed from the catalogue by our scout. The gate's counts came from the same separator, runner, aggregate and injection code before packaging, which changed only how input files are found, usage lines and comments; the replays from files downloaded anew gave the gate's `by_date.csv` byte for byte and its injection totals. The hum table, header classes and projections on the result page come from the packaged `hum.py`, `headers.py` and `ceilings.py` in this replay. `check.py` takes the separator's click labels from `sep.py` and recomputes trains, the W01 opening rule from the text of [closing.md](../discoveries/closing.md), cleanness and the per-date sums by its own code: it checks the counting stage, not the separator. `check_mono.py`, written separately by an internal reviewer (a separate Claude session for the same owner, not independent of us), imports nothing from the folder and recounts the front end (40 kHz read, detector, reference channel, mono trains). The delay-based separation itself is checked only by the injection control.
 
-## Rest together
-
-[Result](../theories/current/rest-together.md) · [Plan](rest-together/plan.md) · [Expected output](rest-together/output.txt).
-Needs `accessory.csv.zip` and `gps.csv` of [S-GOC](../SOURCES.md#s-goc-gulf-of-california-depth-tags) in `$D`, SHA-256 in `rest-together/inputs.sha256`. Python 3.12.16, numpy 2.2.6, pandas.
-
-```sh
-E=experiments/rest-together
-python $E/rest_together.py "$D" --plan
-python $E/rest_together.py "$D"
-python $E/checks.py "$D"
-python $E/attacks.py "$D"
-python $E/recount.py "$D"
-```
-
-About five minutes in all. Expect 24 of 84, chance 10.3, p .002.
 
 ## Calling together
 
@@ -42224,35 +42253,6 @@ python -I experiments/vowel_length_check.py "$D"     # second program, 20 s
 ```
 
 Expect −0.1318 s and t = −6.84 for the published model, −0.0504 s inside a bout and −0.0173 s where the vowel changes. The checks after the score give −0.0699 s with log depth and 29 codas credited twice.
-
-## Two companions
-
-[Page](../theories/current/two-companions.md) · [All scores, plans and pages](two-companions/tests.csv) · [Expected output](two-companions/output.txt).
-No download. Python 3.
-
-```sh
-python3 experiments/two-companions/holm.py
-python3 experiments/two-companions/holm.py --corrected
-```
-
-**With the records cut where the tag came off.** `cut/sitecustomize.py` holds the 25 cut times ([#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953)) and changes what `scipy.io.loadmat` returns, `cut/faults.csv` lists the 33 sensor faults ([#1927](https://github.com/DenisSergeevitch/whales2human/pull/1927)). The programs stay as they are. Expect [corrected-records.txt](two-companions/corrected-records.txt), in about a minute. Its last line comes from `course-map/review.py`, which takes longer. `$D` as in the sections of the four tests.
-
-```sh
-export MEND=1 PYTHONPATH=experiments/two-companions/cut
-A="$D/S06"; C="$D/clall.txt"; R="$D/retag.csv"
-python experiments/course-minutes/heading_turn.py "$A" --extra
-python experiments/course-minutes/course.py "$A"
-python experiments/course-minutes/recount_same.py "$A"
-python experiments/coda-turn/coda_turn.py "$A" "$R" --extra
-python experiments/coda-turn/recount.py "$A" "$R"
-python experiments/course-map/course_map.py "$A" "$C" "$R" --extra
-python experiments/course-map/recount.py "$A" "$C" "$R"
-python experiments/rise-faster/recount.py "$D/GOC" "$A"
-```
-
-Each test has its own replay section in this file.
-
-**All repeated on 24 December 2026.** We ran the 95 commands of the 19 tests again from freshly downloaded, hash-checked inputs, on the whole records. 91 print only lines that are in the saved outputs. One more differs only in a line with the load of the computer. The other three (`strangers.py` of Towards companion and `--plan` of that test and of Companion course) drew made-up neighbours in an order that changed at every start. The order is fixed now, each gives the same in two starts, and no score or verdict uses these numbers.
 
 ## Two overlapping openings
 
