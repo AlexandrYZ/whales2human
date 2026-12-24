@@ -3,6 +3,7 @@ python -I after_review.py INPUTS --whales    the yardstick again, with what the 
 python -I after_review.py INPUTS --tables    who acts in the infant codes, and olive grunts against silent approaches of the same age
 python -I after_review.py INPUTS --made-up   made-up.txt with the fault mended (a fixed seed did not fix the pairs' habits)
 python -I after_review.py INPUTS --rate      sections 5 and 7 of after.txt with the fault mended, three seeds
+python -I after_review.py INPUTS --stays     asked by @DenisSergeevitch: every line only where the other did not give way, and the olive sizes on the yardstick
 """
 import collections as C, csv, math, os, re, sys, types, zipfile
 import xml.etree.ElementTree as ET
@@ -92,6 +93,36 @@ def rate():
                 if i < 20: u.append(G.gain(t, y['friendly'], g, B=0)['gain'])
             print(f'steady pace, friendly acts x{f}, seed {seed}: SHOWN {100*np.mean(s):.1f}% of 200, odds x{np.median(od):.2f}, as low as the real x{real:.2f} in {100*np.mean(np.array(od) <= real):.1f}%; error taken off in 20 of them {100*np.mean(u):+.2f}% ({100*min(u):+.2f} to {100*max(u):+.2f})', flush=True)
 
+def stays():
+    T = list(csv.DictReader(open(os.path.join(HERE, 'whale-tests.csv'))))
+    for r in T:
+        for k in ('units', 'with_cue', 'without_cue', 'without_cue_yes'): r[k] = int(r[k])
+    print('1. made-up chacma approaches without any link of the grunt, 200 tables a row: odds of the caller\'s friendly act with a grunt, same pair and situation')
+    M = load(MEND, ("'gives way': (first == 1).astype(int)}", "'gives way': (first == 1).astype(int), 'caller': (first == 2).astype(int)}")); allrows = G.chacma(root); t = G.Table(allrows)
+    for nm, kw in (('steady pace', {}), ('giving way early', dict(early=True))):
+        o, e = [], []
+        for i in range(200):
+            g, y = M.made_up(t, np.random.default_rng([11, i]), **kw); o.append(G.same_pair(t, y['caller'], g, B=2, R=9)['odds']); e.append(G.same_pair(t, y['caller'], g, B=2, R=9, keep=y['gives way'] == 0)['odds'])
+        print(f'  {nm}: all approaches x{np.median(o):.2f} ({np.percentile(o, 2.5):.2f} to {np.percentile(o, 97.5):.2f}), only where the other did not give way x{np.median(e):.2f} ({np.percentile(e, 2.5):.2f} to {np.percentile(e, 97.5):.2f})')
+    print('2. real chacma approaches')
+    size = {}
+    for nm, rows in (('all approaches', allrows), ('only where the other did not give way', [r for r in allrows if not r['next'][1]])):
+        Y = G.ys(rows); t = G.Table(rows)
+        for l in ('friendly', 'caller'):
+            d, q = G.same_pair(t, Y[l]), G.gain(t, Y[l]); size[nm, l] = d['odds']
+            print(f"  {nm}, {l}: {len(rows)} approaches, {t.g.sum()} with a grunt; same pair and situation {100*d['silent']:.1f} to {100*d['grunt']:.1f}%, {100*d['D']:+.2f} points ({100*d['lo']:+.2f} to {100*d['hi']:+.2f}), p {d['p']:.4f}, odds x{d['odds']:.2f}, {d['strata']} situations, {d['rows']} rows; unseen pairs {100*q['gain']:+.2f}% ({100*q['ci'][0]:+.2f} to {100*q['ci'][1]:+.2f})", flush=True)
+        G.SIGN = 1
+        for part in ('24', 'more'):
+            Q = [r for r in T if r['list'] == part]; v = [x[0] for x in G.thin(rows, Y['caller'], [(r['with_cue'], r['without_cue']) for r in Q])]
+            print(f"  {nm}, caller, by draws: noticed in 80% or more by {sum(x >= .8 for x in v)} of {len(Q)}, with at least five units {sum(x >= .8 and r['units'] >= 5 for x, r in zip(v, Q))}")
+    print('3. sizes on the yardstick, at the own base rate of each whale test')
+    for nm, o in (('olive listener, as published', 1.59), ('olive listener, same pair, rows of the paper', 1.73), ('olive listener, same pair, all rows (table inflates it)', 2.89),
+                  ('chacma caller, the other did not give way', size['only where the other did not give way', 'caller']), ('chacma caller, all approaches', size['all approaches', 'caller'])):
+        for part in ('24', 'more'):
+            Q = [r for r in T if r['list'] == part]; rng = np.random.default_rng(17); v = [base_rate(rng, r, o) for r in Q]
+            print(f'  {nm}, x{o:.2f}: {sum(x >= .8 for x in v)} of {len(Q)}, with at least five units {sum(x >= .8 and r["units"] >= 5 for x, r in zip(v, Q))}, median {100*np.median(v):.0f}%')
+
+if mode == '--stays': stays()
 if mode == '--whales': whales()
 if mode == '--tables': tables()
 if mode == '--made-up': G.trials(G.Table(G.chacma(root)), 200)

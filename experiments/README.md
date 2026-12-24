@@ -53679,7 +53679,7 @@ Expect `sperm near 19, chance 15.3, p 0.1780` and `VERDICT NO`. Fetching takes a
 
 ## T-2763 Grunt yardstick
 
-[Result](../theories/failed/grunt-yardstick.md) · [plan](grunt-yardstick/plan.md) · [program](grunt-yardstick/grunt.py), [score](grunt-yardstick/score.txt), [olive baboons](grunt-yardstick/build.txt), [yardstick](grunt-yardstick/yardstick.txt) · [checks after the score](grunt-yardstick/after.py), [output](grunt-yardstick/after.txt) · [second count](grunt-yardstick/check.py), [output](grunt-yardstick/check.txt) · by the reviewing agent: [recount](grunt-yardstick/review_check.py), [output](grunt-yardstick/review_check.txt), [trap](grunt-yardstick/review_trap.py), [output](grunt-yardstick/review_trap.txt), [whale counts](grunt-yardstick/review_noes.py), [output](grunt-yardstick/review_noes.txt) · [after the review](grunt-yardstick/after_review.py), [whale tests](grunt-yardstick/after-review-whales.txt), [codes and ages](grunt-yardstick/after-review-tables.txt) · [search](grunt-yardstick/search.py), [output](grunt-yardstick/search.txt)
+[Result](../theories/failed/grunt-yardstick.md) · [plan](grunt-yardstick/plan.md) · [program](grunt-yardstick/grunt.py), [score](grunt-yardstick/score.txt), [olive baboons](grunt-yardstick/build.txt), [yardstick](grunt-yardstick/yardstick.txt) · [checks after the score](grunt-yardstick/after.py), [output](grunt-yardstick/after.txt) · [second count](grunt-yardstick/check.py), [output](grunt-yardstick/check.txt) · by the reviewing agent: [recount](grunt-yardstick/review_check.py), [output](grunt-yardstick/review_check.txt), [trap](grunt-yardstick/review_trap.py), [output](grunt-yardstick/review_trap.txt), [whale counts](grunt-yardstick/review_noes.py), [output](grunt-yardstick/review_noes.txt) · [after the review](grunt-yardstick/after_review.py), [whale tests](grunt-yardstick/after-review-whales.txt), [codes and ages](grunt-yardstick/after-review-tables.txt), [where the other did not give way](grunt-yardstick/after-review-stays.txt) · [search](grunt-yardstick/search.py), [output](grunt-yardstick/search.txt)
 
 Python 3 with NumPy, and SciPy for `check.py` and `review_noes.py`. Put the two files of [S2763B](../SOURCES.md#s2763b-baboon-approaches) in `$D/silk-2016-chacma-grunts/Dryad data.txt` and `$D/silk-2018-olive-grunts/Dryad.xlsx`, outside the repository. `grunt.py` checks their SHA-256. No manual step.
 
@@ -53695,7 +53695,7 @@ python3 -I $E/check.py "$D/silk-2016-chacma-grunts/Dryad data.txt"
 python3 -I $E/review_check.py "$D/silk-2016-chacma-grunts/Dryad data.txt"
 python3 -I $E/review_noes.py $E/noes.csv
 python3 -I $E/review_trap.py $E/grunt.py "$D"
-for m in whales tables made-up rate; do python3 -I $E/after_review.py "$D" --$m; done
+for m in whales tables made-up rate stays; do python3 -I $E/after_review.py "$D" --$m; done
 git show 1f45ec44f:LOG.md > "$D/LOG-1f45.md" && python3 -I $E/search.py "$D/LOG-1f45.md"
 ```
 

@@ -129,7 +129,7 @@ So the claim stays narrow: 57 of 69 listener tests do not state a two-group prop
 
 ## Later: beside a call with a known effect
 
-*Added 2026-12-25 in [#2763](https://github.com/DenisSergeevitch/whales2human/pull/2763).* [T-2763](../theories/failed/grunt-yardstick.md) drew approaches of baboons in the numbers of these twelve tests and twelve more. Odds as strong as those between a grunt and the next act (x4.5, x0.30) show up in most of them, x1.59 in one of 24. The warnings above hold there too: some of the twelve saw a raw difference and were right to reject it, and four of them ([buzz-direction](../theories/failed/buzz-direction.md), [fast-listener](../theories/failed/fast-listener.md), [repeated-buzz](../theories/failed/repeated-buzz.md), [trio-effort](../theories/failed/trio-effort.md)) rest on three or four dates, tag pairs or whales. No figure on this page changes.
+*Added 2026-12-25 in [#2763](https://github.com/DenisSergeevitch/whales2human/pull/2763).* [T-2763](../theories/failed/grunt-yardstick.md) drew approaches of baboons in the numbers of these twelve tests and twelve more. At the odds published for a listening olive baboon (x1.59) one of the 24 would notice the link, at x1.73 four. The strongest odds in the tables (x4.5, x0.30) show up in most of them. The warnings above hold there too: some of the twelve saw a raw difference and were right to reject it, and four of them ([buzz-direction](../theories/failed/buzz-direction.md), [fast-listener](../theories/failed/fast-listener.md), [repeated-buzz](../theories/failed/repeated-buzz.md), [trio-effort](../theories/failed/trio-effort.md)) rest on three or four dates, tag pairs or whales. No figure on this page changes.
 
 ## Replay
 

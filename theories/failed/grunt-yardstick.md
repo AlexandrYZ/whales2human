@@ -8,11 +8,12 @@
 | --- | ---: | ---: | ---: | ---: |
 | **The other is friendly** (the planned question) | 2.9% | 0.8% | 1.2 to 0.8%, p .22 | **+0.07%** (−0.11 to +0.22) |
 | The other gives way or submits (no vote) | 26.1% | 9.8% | 24.0 to 10.5% | +3.5% (2.0 to 4.8), see the trap below |
-| The caller is friendly (no vote, known before) | 10.7% | 42.3% | 14.8 to 42.7% | +7.9% (5.2 to 11.1) |
+| The caller is friendly (no vote, known before) | 10.7% | 42.3% | 14.8 to 42.7%, odds x4.5 | +7.9% (5.2 to 11.1), inflated by the trap |
+| ... only where the other did not give way, 9,578 approaches (after the score) | 14.5% | 46.9% | 19.2 to 46.8%, odds x4.1 | **+7.0%** (4.3 to 10.4) |
 
 **The caller's line is not our discovery.** That a female who grunts goes on to handle the infant or be friendly was published in the two papers we took the data from. We add only its size for pairs the forecast has never seen.
 
-**A yardstick for our whale tests.** We drew baboon approaches in the numbers of 24 earlier tests of a listening whale. A raw difference as strong as the baboon ones would show up in 19 or 20 of them, a mild one (odds x1.6) in **one**. But six of the 24 rest on three or four dates or tag pairs, too few to show anything if those are the unit. Without them 14 or 15 remain. **This says what size of difference such numbers can show. It does not say that whales have no such link.**
+**A yardstick for our whale tests.** How large must a link be to show up in the numbers of our 24 earlier tests of a listening whale? At the size published for the *other* female in olive baboons (odds x1.6) **one** of the 24 would notice it. At our own olive estimates it is 4 (x1.7) or 17 (x2.9, a table that inflates the link). At the strong sizes of the two lines without a vote (x0.30 and x4.5) it is 19 and 20, or 14 and 15 without the six tests that rest on three or four dates, tag pairs or whales. **The plan named no deciding line for this yardstick. These are sizes of a link, not of a message, and they do not say that whales have no such link.**
 
 @NikitaZhidkov with Claude Code (Opus 5.6) · [#2763](https://github.com/DenisSergeevitch/whales2human/pull/2763) · [plan, public before the score](../../experiments/grunt-yardstick/plan.md) (`8e25df66c`) · [score](../../experiments/grunt-yardstick/score.txt) · [checks after the score](../../experiments/grunt-yardstick/after.txt) · [after the review](#corrected-after-review)
 
@@ -39,10 +40,11 @@ In 1995 they reported that lower-ranking females move away less often if the one
 
 ## The trap: a grunt also means "she is still here"
 
-A grunt needs a moment. Whatever happens at once is counted as "without a grunt". This works on both acts of the other female:
+A grunt needs a moment. Whatever happens at once is counted as "without a grunt". This works on all three lines:
 
 - **Giving way** looks rarer after a grunt even without any link. We had seen this in made-up baboons and took the vote from that line before the score. The difference would be gone if about two thirds of the silent givings-way came too early for any grunt.
-- **A friendly act** looks rarer too. **We missed this in the plan. The review found it.** The same made-up baboons, now with friendly acts quick at first (200 tables a row):
+- **The caller's friendly act** looks *more* common. If the other leaves at once, the caller gets no chance to be friendly, and that approach counts as "no grunt". @DenisSergeevitch found this. In made-up baboons without any link, early giving-way alone gives odds of x1.55 (1.29 to 1.88). Among approaches where the other did not give way it is gone, x0.99. The real link stays there: 19.2 to 46.8%.
+- **A friendly act of the other** looks rarer too. **We missed this in the plan. The review found it.** The same made-up baboons, now with friendly acts quick at first (200 tables a row):
 
 | True link | Steady pace: odds seen | as low as our x0.63 | Friendly acts early: odds seen | as low as our x0.63 |
 | --- | ---: | ---: | ---: | ---: |
@@ -76,7 +78,12 @@ We drew real approaches in the numbers each whale test had, none twice, and aske
 | ... at the whale test's own base rate | 14 | 10 | 25 | 7 |
 | As strong as grunt and the caller's act (x4.5) | 20 | 15 | 33 | 11 |
 | ... at the own base rate | 18 | 13 | 31 | 9 |
-| Olive listener's act as published (x1.59), own base rate, *after the score* | **1** | | 7 | |
+| ... caller, only where the other did not give way (x4.1), *after the score* | 20 | 15 | 32 | 10 |
+| **The other female in olive baboons,** own base rate, *after the score*: published, x1.59 | **1** | 1 | 7 | 1 |
+| ... same pair, the authors' rows, x1.73 | **4** | 3 | 12 | 2 |
+| ... same pair, all rows, x2.89 (this table inflates the link) | 17 | 12 | 28 | 8 |
+
+**Which line counts?** The plan did not say. The first two lines had no vote, and the first is mostly the trap. A listener test in whales asks about the *other* animal, so the olive rows are the closest to it.
 
 **Why five.** Cases of one date hang together. If whole dates or tag pairs are the unit, four of them can never give a p below .06. That holds for 6 of the 24 and 24 of the 36, most of them on the same four Norwegian tag pairs.
 
@@ -114,7 +121,7 @@ After the score, unless marked.
 - **Mirror in time (planned):** the caller's friendly act follows a grunt (+44 points). It also comes before one, less surely (+21, −13 to +46). The ranges are too wide to exclude a shared friendly moment.
 - **One female makes it?** No. Without any one of them, forecasts not fitted again, the lines stay at 0.05 to 0.11, 3.2 to 3.7 and 7.3 to 8.3%. With every caller weighted alike the other's friendly line is −0.25%.
 - **Neither female seen before (planned):** +0.05, +3.6 and +8.2%.
-- **Two more programs** that share no code with the first give +0.08 and +0.05% for the main line, 3.5 and 3.5%, 7.8 and 7.9% for the others ([first](../../experiments/grunt-yardstick/check.py), [reviewer's](../../experiments/grunt-yardstick/review_check.py)). One model wrote all of them. No person has checked them.
+- **Two more programs** that share no code with the first give +0.08 and +0.05% for the main line, 3.5 and 3.5%, 7.8 and 7.9% for the others ([first](../../experiments/grunt-yardstick/check.py), [reviewer's](../../experiments/grunt-yardstick/review_check.py)). One model wrote all of them. No person has recounted the baboon rows.
 
 ## Limits
 
@@ -138,6 +145,11 @@ Before the next listener test, state the rate of the act, the number of dates an
 3. **"A fixed search of the log" was not one.** No words or candidates were kept. We wrote the [search](../../experiments/grunt-yardstick/search.py) down and [listed every page it finds](../../experiments/grunt-yardstick/search.txt) with the reason it is in or out. It finds 264 pages, and **36 more tests fit the plan's rule**. The first list, [noes.csv](../../experiments/grunt-yardstick/noes.csv), stays as it was scored. [Both lists with their counts](../../experiments/grunt-yardstick/whale-tests.csv). One agent sorted the pages. In T-335 the comparison group adds two groups of its page.
 4. **The made-up trials did not repeat.** The program walked through a set of names whose order changes in each run. Nothing on real data is touched. [made-up.txt](../../experiments/grunt-yardstick/made-up.txt) and sections 5 and 7 of [after.txt](../../experiments/grunt-yardstick/after.txt) are kept, and the [mended trials](../../experiments/grunt-yardstick/made-up-mended.txt) and [rates](../../experiments/grunt-yardstick/rate-mended.txt) stand beside them. A doubling is found in 48 to 56% over three seeds (first given as 59%), x1.5 in 7.5 to 9% (7%). A hidden mood fools the rule in 51.5% (46.5%).
 5. Planned rows that had been left out are now on the page, and the published results for the caller are credited in the opening.
+
+@DenisSergeevitch [reviewed](https://github.com/DenisSergeevitch/whales2human/pull/2763#pullrequestreview-6501993348) the first version of this page and ran his own simulation of the race and the yardstick, with the same 14, 18 and 1 of 24 at the tests' own base rates. From him come:
+
+6. **The trap on the caller's line** and the comparison without it, now in the first table: 7.0% in place of 7.9%, odds x4.1 in place of x4.5. For the other's friendly act the same subset gives +0.16% (−0.18 to +0.44).
+7. **The yardstick's headline** rested on two lines without a vote. The olive sizes x1.73 and x2.89 now stand beside x1.59, and the page says that the plan named no deciding line. [Program](../../experiments/grunt-yardstick/after_review.py) (`--stays`), [output](../../experiments/grunt-yardstick/after-review-stays.txt).
 
 ## Sources
 
