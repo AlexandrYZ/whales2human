@@ -85,6 +85,8 @@ Both [#1275](caller-by-type/plan.md) rules therefore abstain on all
 
 [Restricting candidate units](id-contextroster.md) to those with another named caller, while retaining the original profiles, adds 381 correct unit assignments and 57 false names. All 15 test labels belong to three units, so this restriction also removes units absent from the evaluation.
 
+[Using the closest earlier newcomer error](id-calfshadow.md) as a rejection threshold raises named precision from 125/208 to 48/70 while losing 77 correct suggestions. One February 2005 record sets the threshold throughout.
+
 ## Initial bounds before the verified replay
 
 The first local copies contained download errors. [#1950](caller-truth-screen.md) reported 146 additional pooled links among zero-ID rows without publishing their row keys. The first pass therefore treated their dates and matched controls as unknown.

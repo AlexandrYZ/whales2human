@@ -1,6 +1,6 @@
 # A single newcomer set the cutoff and 77 matches were lost
 
-[Plan e12cb93cc](id-calfshadow-plan.md) · [Code](id_calfshadow.py) ·
+[Plan bf669cbe9](id-calfshadow-plan.md) · [Code](id_calfshadow.py) ·
 [78 dates](id-calfshadow-days.csv) · [315 offers](id-calfshadow-offers.csv) ·
 [Panels, dates and names](id-calfshadow-summary.csv)
 
@@ -43,4 +43,4 @@ unlabelled batch for routing. They concern catalogue agreement in
 the Dominica Sperm Whale Project releases (Gero and colleagues).
 They cannot establish caller identity or prospective reliability.
 
-Run `../inputs/env/bin/python -IB experiments/id_calfshadow.py ../inputs`.
+Run `python3 -IB experiments/id_calfshadow.py ../inputs`.

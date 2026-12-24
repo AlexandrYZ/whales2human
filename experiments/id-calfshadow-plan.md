@@ -2,7 +2,7 @@
 
 Local exploratory reuse for @alitsvin. [#2198](https://github.com/alitsvin/whales2human/blob/bce7b181c5c73be828c843e850fdbc51d6ce5102/experiments/id-priorcut.md)
 and prioroutside simulated missing names in audio verification.
-Calfconsensus (4ae0eed8a) used agreement. Calfexternal (c5d436131)
+Calfconsensus (416ed47a6) used agreement. Calfexternal (22a4a0519)
 already counted errors on this panel. Test a single rule on the daily
 S24G peer route using natural first-day errors. No tuning or claim
 of independent validation. Novelty search limited to local studies.
@@ -44,4 +44,4 @@ names with unique closest strictly inside half nearest-rival distance.
 
 Use the full date batch without temporal ordering. No physical caller
 or real-time inference. Reproduce with
-`../inputs/env/bin/python -IB experiments/id_calfshadow.py ../inputs`.
+`python3 -IB experiments/id_calfshadow.py ../inputs`.
