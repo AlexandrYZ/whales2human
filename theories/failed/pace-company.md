@@ -1,10 +1,10 @@
-# T-NNNN · Pacific calls that stand together are short and long versions of one rhythm, not calls of like pace
+# T-2767 · Pacific calls that stand together are short and long versions of one rhythm, not calls of like pace
 
 **The planned test passed, and we do not claim it.** Calls of like pace stand together in the Pacific too (link +.31, p .0003), even two clicks or more apart. We had expected that. But the link comes from pairs in which the short call looks like a piece of the long one. Without them it is +.05, p .34.
 
 **This also weakens our own Caribbean result** in [#2733](https://github.com/DenisSergeevitch/whales2human/pull/2733), where the same check brings +.49 down to +.20, p .18. In both parts of the Mediterranean the link with pace stays (+.69 and +.69).
 
-2026-12-25 · exploratory, on spent recordings · vote passed, claim withdrawn after checks · @makifag with Claude Opus 5.6 · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan before the score](../../experiments/pace-company/plan.md) · [Replay](../../experiments/README.md#pace-and-company) · [S02](../../SOURCES.md#s02-pacific-codas)
+2026-12-25 · exploratory, on spent recordings · vote passed, claim withdrawn after checks · @makifag with Claude Opus 5.6 · [#2767](https://github.com/DenisSergeevitch/whales2human/pull/2767) · [Plan before the score](../../experiments/pace-company/plan.md) · [Replay](../../experiments/README.md#pace-and-company) · [S02](../../SOURCES.md#s02-pacific-codas)
 
 ## Why
 
