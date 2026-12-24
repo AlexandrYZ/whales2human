@@ -24,7 +24,7 @@ for r in table("line_clicks.csv.gz"): lines[r["stretch"]][r["line"]].append((flo
 BESIDE = [x / 1000 for x in (5, 8, 12, 16, 20, 30, 40, -5, -8, -12, -16, -20)]; LIMIT, GATE = .092, 1.5e-3; S = []
 for q in table("recordings.csv"):
     if q["counted_here"] == "0": continue
-    n = q["stretch"]; t = clicks[n]; row = dict(day=day(n), tuning=q["used_for_tuning"] == "1", lines=len(lines[n]), counted=0, at=0, beside=0., unique=0); S.append(row)
+    n = q["stretch"]; t = clicks[n]; row = dict(day=day(n), tuning=q["used_for_tuning"] == "1", taught=q["detector_heard_in_training"] == "1", reports=len(t), lines=len(lines[n]), counted=0, at=0, beside=0., unique=0); S.append(row)
     sep = [bisect_right(t, x - .004) <= bisect_left(t, x - .09) and not j for x, j in zip(t, jump[n])]; m = Counter(int(x // 60) for x, k in zip(t, sep) if k)
     cnt = [k and m[int(x // 60)] >= 20 for x, k in zip(t, sep)]; u = [x for x, k in zip(t, cnt) if k]; row["counted"] = len(u); echo = set()
     for L in lines[n].values():
@@ -35,8 +35,10 @@ for q in table("recordings.csv"):
             hit = lambda o: (bisect_left(u, x + p + o - GATE), bisect_left(u, x + p + o + GATE)); lo, hi = hit(0); row["at"] += hi > lo; echo.update(u[lo:hi])
             h = [hit(o) for o in BESIDE if p + o >= LIMIT]; row["beside"] += sum(y > z for z, y in h) / len(h)
     row["unique"] = len(echo); assert given[n] == [(str(int(k)), str(int(k and x in echo))) for x, k in zip(t, cnt)], n
+A = [r for r in S if not r["tuning"]]; z = [r for r in A if not r["reports"]]
+print(f"Of {len(A)} stretches: no detector report in {len(z)} (echo line in {sum(r['lines'] > 0 for r in z)} of them), no counted click in {sum(not r['counted'] for r in A)}, counted clicks in {sum(r['counted'] > 0 for r in A)}")
 share = lambda R: (s("at", R) - s("beside", R)) / max(1, s("counted", R))
-for name, R in (("all searched stretches, tuning left out", [r for r in S if not r["tuning"]]), ("only those with a clean line, tuning left out", [r for r in S if not r["tuning"] and r["lines"]]), ("all searched, with tuning", S), ("clean line, with tuning", [r for r in S if r["lines"]])):
+for name, R in (("all searched stretches, tuning left out", [r for r in S if not r["tuning"]]), ("only those with a clean line, tuning left out", [r for r in S if not r["tuning"] and r["lines"]]), ("not in the detector's training sound", [r for r in A if not r["taught"]]), ("in its training sound", [r for r in A if r["taught"]]), ("all searched, with tuning", S), ("clean line, with tuning", [r for r in S if r["lines"]])):
     print(f"Echo share, {name}: {len(R)} stretches, counted {s('counted', R):.0f}, matches at the line {s('at', R):.0f} ({s('unique', R):.0f} different clicks), beside {s('beside', R):.0f}"); report("share", R, share)
 
 L = list(table("line_luck.csv")); print(f"Typical line, {len(L)} lines: {100 * statistics.median(float(r['beside_line']) / max(1, float(r['at_line'])) for r in L):.0f}% of matches are luck")
