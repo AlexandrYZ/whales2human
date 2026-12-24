@@ -148,6 +148,7 @@ def fake(D, rng, plant='', size=0., mode=''):
 
 
 def show(name, R, seed=1):
+    if not len(R): print(f'{name}: no passages, nothing to report', flush=True); return          # added after the score, which had stopped here at the fishing vessels
     v = verdict(R, np.random.default_rng(seed)); n = [int((R[:, 2] == d).sum()) for d in (1, -1)]
     print(f'{name}: {v[0]}. passages {n[0]} (mirror {n[1]}), weeks {len(np.unique(R[R[:, 2] == 1, 1]))}. missing {v[1]:+.3f} ({v[2]:+.3f} to {v[3]:+.3f}); mirror {v[4]:+.3f}; '
           f'difference, 5% point {v[5]:+.3f}; smallest without one recording {v[6]:+.3f}', flush=True)
