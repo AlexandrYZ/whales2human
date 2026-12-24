@@ -1,8 +1,9 @@
 """Score 1 again from the table of tracks, written from plan.md without score.py: plain loops, and dealt hunts drawn one beginning after another
-instead of by swaps. Days are read from the csv, forbidden moments from the npz.
+instead of by swaps. Days are read from the csv, forbidden moments from the gz.
 
     python3 recount.py OUT [DEALS]"""
 import csv
+import gzip
 import random
 import sys
 from bisect import bisect_left
@@ -66,7 +67,16 @@ def deal(H, P, ok):
 
 def main(name, deals):
     random.seed(1)
-    z, D = np.load(name + ".npz"), defaultdict(list)
+    D, W = defaultdict(list), {}
+    for l in gzip.open(name + "-moments.csv.gz", "rt"):
+        d, a, v = l.split(",")
+        w = W.setdefault(d, ([], [], []))
+        if a == "ends":
+            w[0].extend(map(float, v.split()))
+        else:
+            for k, q in enumerate(v.split()):
+                w[1].append(float(a) + 10 * k)
+                w[2].append(float(q))
     stay = {}
     for r in csv.DictReader(open(name + ".csv")):
         D[r["date"]].append((float(r["first"]), float(r["last"]), float(r["delay"])))
@@ -74,7 +84,7 @@ def main(name, deals):
     S = {d: share(H) for d, H in D.items()}
     T = {d: [] for d in D}
     for d, H in D.items():
-        w = [z[d + q].tolist() for q in "etv"]
+        w = W[d]
         seen = {}
         def ok(t):
             if t not in seen:

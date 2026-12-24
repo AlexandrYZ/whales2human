@@ -53181,7 +53181,7 @@ From the sound, 684 GB, streamed and not kept, about ten hours on four cores. `$
 
 ```sh
 python3 scan.py "$D" 6 $(cat dates.txt) $(cat dates-added.txt)               # clicks and delays, resumes where it stopped
-python3 score.py tracks "$D" tracks $(cat dates.txt) $(cat dates-added.txt)  # tracks.csv, tracks.npz, count.txt
+python3 score.py tracks "$D" tracks $(cat dates.txt) $(cat dates-added.txt)  # tracks.csv, tracks-moments.csv.gz, count.txt
 python3 echo.py "$D" $(cat dates.txt) $(cat dates-added.txt)                 # echo.txt
 python3 seam.py "$D" $(cat dates.txt) $(cat dates-added.txt)                 # seam.txt
 python3 silent.py "$D" tracks                                                # silent.txt, asked after the score

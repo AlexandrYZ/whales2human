@@ -1,9 +1,9 @@
 """Do hunts off Oregon end together? See plan.md.
 
-    python3 score.py tracks FOLDER OUT.csv DATE [DATE ...]     kept tracks, and the forbidden moments of every day (OUT.npz)
+    python3 score.py tracks FOLDER OUT.csv DATE [DATE ...]     kept tracks, and the forbidden moments of every day (OUT-moments.csv.gz)
     python3 score.py power OUT V [WORLDS]                      dealt hunts only, no real end is compared
     python3 score.py score OUT"""
-import csv, json, os, sys
+import csv, gzip, json, os, sys
 from multiprocessing import Pool
 import numpy as np
 import track
@@ -31,19 +31,36 @@ def make(folder, out, dates):
             if n:
                 bad[d + "e"], bad[d + "t"], bad[d + "v"] = e, n[0], n[1].astype("f4")
             print(d, json.dumps({k: int(v) for k, v in why.items()}), flush=True)
-    np.savez_compressed(out + ".npz", **bad)
+    with gzip.open(out + "-moments.csv.gz", "wt", newline="") as f:              # sound ends, and the noise every 10 s from a first moment, dB
+        for d in sorted(k[:-1] for k in bad if k[-1] == "e"):
+            f.write(f"{d},ends," + " ".join(f"{q:.6f}" for q in bad[d + "e"]) + "\n")
+            t, v = bad[d + "t"], bad[d + "v"]
+            for k in np.split(np.arange(len(t)), np.flatnonzero(abs(np.diff(t) - 10) > 1e-3) + 1):
+                f.write(f"{d},{t[k[0]]:.6f}," + " ".join(f"{q:.9g}" for q in v[k]) + "\n")
+
+
+def moments(out):
+    E, T = {}, {}
+    for l in gzip.open(out + "-moments.csv.gz", "rt"):
+        d, a, v = l.rstrip("\n").split(",")
+        v = np.array(v.split(), float if a == "ends" else "f4")
+        if a == "ends":
+            E[d] = v
+        else:
+            T.setdefault(d, []).append((float(a) + 10 * np.arange(len(v)), v))
+    return {d: (E[d], *map(np.concatenate, zip(*T[d]))) for d in E}
 
 
 def load(out, seams=True):
     """list of days: date, stay, first, last, delay, filled, block, what allowed() needs. seams=False: without tracks that end in the last 20 s
     of a file or within 10 s of the place, 75 s before its end, where two windows of trains are joined"""
-    z, D = np.load(out + ".npz"), {}
+    z, D = moments(out), {}
     for r in csv.DictReader(open(out + ".csv")):
         D.setdefault((r["date"], r["stay"]), []).append([float(r[k]) for k in ("first", "last", "delay", "filled", "to_file_end")])
     if not seams:
         D = {k: [t for t in v if t[4] >= 20 and abs(t[4] - 75) > 10] for k, v in D.items()}
         D = {k: v for k, v in D.items() if v}
-    return [(d, s, *np.array(v).T[:4], blocks(np.array(v)[:, 0]), (z[d + "e"], z[d + "t"], z[d + "v"])) for (d, s), v in sorted(D.items())]
+    return [(d, s, *np.array(v).T[:4], blocks(np.array(v)[:, 0]), z[d]) for (d, s), v in sorted(D.items())]
 
 
 def blocks(x):
