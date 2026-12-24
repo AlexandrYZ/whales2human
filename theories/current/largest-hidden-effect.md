@@ -39,6 +39,8 @@ For each act we count how often it starts in the time after a coda, and in **lik
 | Swims harder | 135 / 63.6 | 3.58 (2.42 to 5.30) | 119 / 97.9 | 1.56 (1.07 to 2.29) | 4.1 (2.7 to 6.4) |
 | Comes up | 2 / 1.9 | no upper end | 0 / 0 | none | 1.6 (0.07 to 115) |
 
+**Not all four rows are equally well checked.** @siriusfreak [rebuilt](https://github.com/DenisSergeevitch/whales2human/pull/2642#issuecomment-8037652055) *goes down* and *comes up* from the text of the plan and got the same. For turns and effort the text left steps open, and other readings gave 134 or 173 turns and 121 moments of effort. So 3.45 and 5.30 have been replayed, not rebuilt independently. The steps are now [written out](../../experiments/largest-hidden-effect/plan.md#notes-added-after-the-score-24-december-2026), and a program written from them gives 150 / 88.6 and 135 / 63.6 ([output](../../experiments/largest-hidden-effect/from_note.txt)).
+
 "Expected" is what the same acts would give if codas made no difference. It counts the acts after codas too, so it is not the usual rate.
 
 **For "goes down" only the *day* comparison counts.** Of its 24 comparison dives *near codas*, 21 came in the two minutes before a coda. The whale leaves, and the table begins to list codas. So 0.61 does not confirm 0.72. Without those two minutes:
@@ -141,7 +143,7 @@ A [second program](../../experiments/largest-hidden-effect/check.py) by the same
 
 **Review.** A second agent of the same model wrote [its own program](../../experiments/largest-hidden-effect/review_check.py) from the text of the plan ([output](../../experiments/largest-hidden-effect/review_check.txt)). Its exact limits do not have our allowance for dates. *Day*: goes down 0.09 (0 to 0.72), the same. Turns 2.41 against our 2.48, swims harder 3.74 against 3.58. No verdict changes. It also [tied codas to the starts of dives](../../experiments/largest-hidden-effect/review_artefact.py), as the table does, with nobody answering: the larger limit lay below the truth in 4% of tries ([output](../../experiments/largest-hidden-effect/review_artefact.txt)).
 
-**No person has checked this.**
+Outside our own agents, @siriusfreak rebuilt two of the four rows, as said under the first table.
 
 ## Corrections
 

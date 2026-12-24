@@ -50263,6 +50263,7 @@ python3 -I $E/after.py "$D/S19A.csv" "$D/S06" 100
 python3 -I $E/review_check.py "$D/S19A.csv" "$D/S06" "$D/S06-133b"
 python3 -I $E/review_artefact.py "$D/S19A.csv" "$D/S06" 100
 python3 -I $E/after_review.py "$D/S19A.csv" "$D/S06"
+python3 -I $E/from_note.py "$D/S19A.csv" "$D/S06"     # turns and effort from the step list in the plan's notes: 150 / 88.6 and 135 / 63.6
 ```
 
 Expect from `score`: `UPPER LIMIT 0.72: a doubling is excluded` for going down, `UPPER LIMIT inf` for coming up, `UPPER LIMIT 3.45` for turns and `UPPER LIMIT 5.30: the recordings cannot tell. Rise shown: yes` for effort. The page withdraws that rise. `made-up` takes about 20 minutes, `more`, `after.py` and `review_artefact.py` some minutes each, the rest under a minute. Fixed seeds, no manual step.
