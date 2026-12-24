@@ -44,3 +44,11 @@ hits, more than duration on the same issued target slots, no false
 links into target and no issues on target in the absence test.
 One natural transition cannot establish generalization. Masked
 replays are dependent diagnostics. Calendar gaps are not coverage.
+
+## Exploratory follow-up after the primary result
+
+All eleven February 2 queries selected 196 from mixed component 181.
+Keep the fit and pre-A competitors fixed and rerun the primary rule
+with only 196 removed, all of component 181 removed, or all mixed
+original components on A removed. The last condition is retrospective
+and uses labels. No change to the original screen.
