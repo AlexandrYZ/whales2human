@@ -52156,3 +52156,6 @@ python3 -I check_attack.py "$D" "$W" minutes.csv
 
 Expect -0.024 (-0.131 to +0.152), "NOT AS AT THE LANDER", and the saved outputs beside the programs. With the course over one hour `after.py` gives -0.196 (-0.407 to -0.006). The score takes a second, the made-up whales about two minutes for each part, `lander.py` two to three minutes, `after.py` about five. `check.py` is by a second agent, from the plan's text and the standard library only, and gives -0.0237. Two rows of `test.txt` are named "as at the lander"; the page explains why the row "first season" is the fairer one. Do not commit `minutes.csv`.
 
+## T-2716 · Intervals when few days carry the weight
+
+[Report and commands](day-intervals/README.md) · [Plan](day-intervals/plan.md). Checked-in tables only, no audio. `factor` in [`cover.py`](day-intervals/cover.py) gives the widening for any set of day weights.
