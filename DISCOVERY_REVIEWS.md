@@ -4358,3 +4358,4 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-23 · [#2381](https://github.com/DenisSergeevitch/whales2human/pull/2381) · No discovery changed and the progress bar is unchanged. [Kogia turns](theories/failed/kogia-turns.md): a published alternation of clicks between dwarf sperm whales holds in 2 of 23 recordings instead of 21 once clicks with a direction of exactly ±90° are removed. External finding on another species.
 
+2026-12-24 · [#2690](https://github.com/DenisSergeevitch/whales2human/pull/2690) · **No discovery changed.** Three rows of the [current theories index](theories/current/README.md) had extra columns that GitHub does not show. Separators and escapes were repaired; no wording changed.
