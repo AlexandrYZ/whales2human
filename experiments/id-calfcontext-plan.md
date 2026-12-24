@@ -4,7 +4,7 @@ Local exploratory batch replay for @alitsvin by Codex. [#767](../theories/curren
 predicted a supplied unit's type mix. [#1016](../theories/current/unit-pairs.md)
 classified separated unit-day samples against pairs. #2131 supplied
 unit and photos. Here the held day's mixed calls stay together, with
-no unit, type or ID labels. Previous local calfunit (865d32b49)
+no unit, type or ID labels. Previous local calfunit (1ecbcd7b3)
 has known hidden-unit and supplied-unit name results. No new
 recordings, caller validation, online prediction, behavior or age claim.
 
@@ -43,5 +43,5 @@ Report pooled and equal-date unit accuracy counting withheld as
 misses. Require better equal-day unit accuracy than both baselines
 and more named hits with no more named or pooled errors than global,
 including every single evaluation-day omission with training fixed.
-Report missing support. Run ../inputs/env/bin/python -IB
+Report missing support. Run python3 -IB
 experiments/id_calfcontext.py ../inputs

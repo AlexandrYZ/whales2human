@@ -1,6 +1,6 @@
 # Other calls on the day recover 60 additional catalogue hits
 
-[Plan b0a2d01bd](id-calfcontext-plan.md) · [Daily counts](id-calfcontext-days.csv) · [Omissions](id-calfcontext-summary.csv) · [Code](id_calfcontext.py)
+[Plan a6cbbb712](id-calfcontext-plan.md) · [Daily counts](id-calfcontext-days.csv) · [Omissions](id-calfcontext-summary.csv) · [Code](id_calfcontext.py)
 
 **The planned batch comparison passes on reused recordings.**
 With no query-day unit, type or name supplied, the other calls'
@@ -55,7 +55,7 @@ unit profiles average prior unit-day distributions. Mixed held days
 stay together. Every query has at least one usable peer. The code
 rebuilds each histogram by explicit exclusion and checks the chosen
 unit against a dense-vector implementation. It also reproduces both
-local calfunit (865d32b49) baselines.
+local calfunit (1ecbcd7b3) baselines.
 
 These are reused Dominica Sperm Whale Project catalogue labels.
 Date composition can reflect sampling, repeated individuals and
@@ -65,6 +65,6 @@ follow-up needs timestamped independent encounters with externally
 assigned unit membership, using only calls completed before the query.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_calfcontext.py ../inputs
+python3 -IB experiments/id_calfcontext.py ../inputs
 git diff --exit-code -- 'experiments/id-calfcontext-*.csv'
 ```

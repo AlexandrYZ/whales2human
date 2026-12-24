@@ -39,6 +39,8 @@ Both [#1275](caller-by-type/plan.md) rules therefore abstain on all
 
 [Hiding the social unit](id-calfunit.md) with the same predicted types reduced correct names from 139 to 65 and increased errors from 85 to 111. Fifty-nine errors crossed unit boundaries. The direction held under every named-day omission.
 
+[Using other calls on the same day](id-calfcontext.md) to estimate the unit gave 125 correct and 83 incorrect names. This retrospective comparison uses later calls. Of 315 suggestions, 107 lacked individual labels for scoring.
+
 ## Initial bounds before the verified replay
 
 The first local copies contained download errors. [#1950](caller-truth-screen.md) reported 146 additional pooled links among zero-ID rows without publishing their row keys. The first pass therefore treated their dates and matched controls as unknown.
