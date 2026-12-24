@@ -30,3 +30,5 @@ Written on 2026-12-24, 14:05 UTC, before the order in time of large and small wh
 **What the result cannot show.** An order is not hearing. Large whales may travel behind groups for other reasons, or react more slowly to the same food. No order does not say that they do not listen: they may have found each other out of reach of the recorder. A size can be read in one of three trains only, and in a crowd some are wrong. Both blur the order and favour neither side.
 
 `python3 first.py count | power | development | score`, a few seconds each.
+
+**Added after the score, 24 December.** The files of S9 from 2 April 2020 on repeat recordings of S7 from 2018 and are left out. `count.txt` and `power.txt` are as published with this plan: `python3 first.py count first`, `power first`. Nothing above was changed.

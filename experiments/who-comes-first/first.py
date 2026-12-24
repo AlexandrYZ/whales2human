@@ -2,7 +2,8 @@
 
     python3 first.py count          hours with large and with small whales, not their order
     python3 first.py power          each week turned round in time at random, then large whales planted that come later
-    python3 first.py development | score | summer"""
+    python3 first.py development | score | summer
+    python3 first.py score first    the first score, with the files of S9 that repeat recordings of 2018, hour by hour backwards"""
 import csv
 import gzip
 import sys
@@ -15,7 +16,12 @@ TRAINS = HERE.parent / "deep-gulf" / "trains.csv.gz"
 TEST = tuple(f"{d}_{s}" for d, l in (("dep02", ("s1", "s3", "s6", "s7", "s9_2")), ("dep03", ("s1", "s3", "s6", "s7", "s9")), ("dep04", ("s3", "s6", "s7", "s9"))) for s in l)
 DEVELOPMENT = ("dep01_s6",)
 SUMMER = "dep01_s1", "dep01_s3", "dep01_s7"                  # no vote
+REPEATS = "dep04_s9", 19728.0                               # from 2 April 2020, 00:00, hours since 2018. ../../SOURCES.md, SRHGOM
 LARGE, SMALL, LAGS = 4.0, 3.4, (1, 12)                      # ms between the pulses of a click; hours
+
+
+def ours(r):
+    return "first" in sys.argv or r["recorder"] != REPEATS[0] or float(r["hour"]) < REPEATS[1]
 
 
 def load(recorders, large=(LARGE, 7.0), small=(2.2, SMALL), slow=0.0):
@@ -23,7 +29,7 @@ def load(recorders, large=(LARGE, 7.0), small=(2.2, SMALL), slow=0.0):
     out = {}
     hours = {}
     for r in csv.DictReader(gzip.open(HERE / "hours.csv.gz", "rt")):
-        if r["recorder"] in recorders:
+        if r["recorder"] in recorders and ours(r):
             hours.setdefault(r["recorder"], []).append((float(r["hour"]), float(r["noise"])))
     for k, v in hours.items():
         h = np.array(v)
@@ -33,7 +39,7 @@ def load(recorders, large=(LARGE, 7.0), small=(2.2, SMALL), slow=0.0):
         read[i], noise[i] = True, h[:, 1]
         out[k] = dict(start=h[0, 0], read=read, noise=noise, L=np.zeros(n, bool), S=np.zeros(n, bool))
     for r in csv.DictReader(gzip.open(TRAINS, "rt")):
-        if r["recorder"] in out and float(r["jitter"]) < 0.045 and float(r["pace"]) < 1.2 and float(r["peak"]) > max(5, 1.3 * float(r["second"])):
+        if r["recorder"] in out and ours(r) and float(r["jitter"]) < 0.045 and float(r["pace"]) < 1.2 and float(r["peak"]) > max(5, 1.3 * float(r["second"])):
             q, s = out[r["recorder"]], float(r["spacing"])
             i = int(np.rint(float(r["hour"]) - q["start"]))
             if large[0] <= s < large[1] and float(r["pace"]) >= slow:
