@@ -2,11 +2,13 @@
 
 T02 · @SeiOkami with OpenAI Codex · 2026-12-23 · [PR #2366](https://github.com/DenisSergeevitch/whales2human/pull/2366) · [Frozen plan](https://github.com/SeiOkami/whales2human/blob/22c93ec32b1774cd0b0f9e22b1aae820cf8b6c06/experiments/s07-grid-cue-coverage/plan.md)
 
-**Inconclusive under the frozen support rule.** Joining bit-identical overlaps raised coverage for marked earlier cues from **90/92 to 92/92** ticks and left recent cue coverage at **97/97**. The two recovered earlier cues came from two components. The plan required five cue rows across three components before drawing a systematic conclusion. Both gains survived removal of crops centered after the decision.
+**Inconclusive under the frozen support rule.** Among risk ticks with a decision frame in the joined audio, joining bit-identical overlaps raised coverage for marked earlier cues from **90/92 to 92/92** and left recent cue coverage at **97/97**. Only two earlier-cue ticks in this roster lacked single-crop support. Between them they contained two marked cue rows in two components, so joining could recover at most two rows in two components. Both recovered rows survived removal of later-centered crops. The planned minimum of five cue rows across three components was unattainable on this roster.
 
 ## What the archive covers
 
 We used one spent recorder-day, sw061b on 2 March 2015. The pinned inputs were 219 stereo WAVs (218 mapped and the unused duplicate 1390) and the retagged table. The mapped crops formed 148 components, of which 81 were singletons, 64 pairs and three triples. Of 7,925 #794 risk ticks, 666 lay inside a verified PCM component. The 7,259 other ticks have no decision frame in the joined archive. There were 91 distinct marked wearer starts in the next 200 ms at the retained ticks.
+
+The [owner review](https://github.com/DenisSergeevitch/whales2human/pull/2366#pullrequestreview-6490022577) prompted an after-scoring count of cue-positive clocks before the decision-frame screen. Of **932** earlier-cue risk ticks, **840** lacked a decision frame in the joined audio. Of **706** recent-cue risk ticks, **609** lacked one. Thus 92/92 and 97/97 describe coverage conditional on the decision frame. Clocks without that frame were ineligible for the cue-support comparison. Their cue labels come from the annotations and their audio coverage through the decision is unknown beyond the sampled archive.
 
 | Band and unit | Opportunities | One crop | Joined crops | One crop with center by decision | Joined with centers by decision |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -32,6 +34,7 @@ The focal label and nonfocal pool are provisional sources. The primary clock inc
 ```text
 python -I experiments/s07-grid-cue-coverage/run.py /path/to/retag.csv /path/to/S07
 python -I experiments/s07-grid-cue-coverage/check.py /path/to/retag.csv /path/to/S07
+python -I experiments/s07-grid-cue-coverage/decision-frame-audit.py /path/to/retag.csv /path/to/S07
 ```
 
-The standard-library scorer prints the aggregate tables, support exclusions and component influence. The independent checker uses all pairwise PCM offsets to build connected components, then reconstructs risk clocks from wearer anchors and checks coverage by extending an overlapping interval frontier. It reproduces 148 components, 666 clocks, both cue counts, all four support screens and contrast `1/46`. To inspect individual exceptions locally, pass `--exceptions` followed by a private output path to the scorer. Audio and annotation rows stay with their sources.
+The standard-library scorer prints the aggregate tables, support exclusions and component influence. The independent checker uses all pairwise PCM offsets to build connected components, then reconstructs risk clocks from wearer anchors and checks coverage by extending an overlapping interval frontier. It reproduces 148 components, 666 clocks, both cue counts, all four support screens and contrast `1/46`. The after-scoring audit uses the independent PCM graph and counts cue-positive risk ticks before screening out missing decision frames. To inspect individual exceptions locally, pass `--exceptions` followed by a private output path to the scorer. Audio and annotation rows stay with their sources.
