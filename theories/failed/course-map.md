@@ -2,7 +2,7 @@
 
 **Nothing shown.** We asked nine sounds of a companion at once whether they go before a turn of a whale: starting to click, falling silent, pausing, speeding up, codas. The whole map gives p = .045. That passes .05 but misses the limit of .03 fixed beforehand.
 
-**Corrected 2026-12-24: with corrected records the map passes that limit, p = .014, and the cell still fails both checks that the plan asks for.** Some depth records of S06 run on after the tag had come off the whale and floated up ([#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) by @boris-timofeenko), and some hold sensor faults ([#1927](https://github.com/DenisSergeevitch/whales2human/pull/1927) by @sergey-nechaev). We ran the programs again with the records cut there and the faults mended, by the tool of [#2407](https://github.com/DenisSergeevitch/whales2human/pull/2407) ([output](../../experiments/two-companions/corrected-records.txt)). By the letter of the plan this reads "something is heard". The plan also says that a cell above the limit has to survive without each date and in the second program. Without 19 March 2015 the map gives p = .55, and the second program p = .12. So we do not claim it. See [With corrected records](#with-corrected-records).
+**Corrected 2026-12-24: with corrected records the map passes that limit, p = .014, and the cell still fails both checks that the plan asks for.** Some depth records of S06 run on after the tag had come off the whale and floated up ([#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) by @boris-timofeenko), and some hold sensor faults ([#1927](https://github.com/DenisSergeevitch/whales2human/pull/1927) by @sergey-nechaev). We ran the programs again with the records cut there and the faults mended, by [cut/sitecustomize.py](../../experiments/two-companions/cut/sitecustomize.py) ([output](../../experiments/two-companions/corrected-records.txt)). By the letter of the plan this reads "something is heard". The plan also says that a cell above the limit has to survive without each date and in the second program. Without 19 March 2015 the map gives p = .55, and the second program p = .14. So we do not claim it. See [With corrected records](#with-corrected-records).
 
 **Real turns could still have been missed.** We planted turns in the headings after each sound. A turn of 60 degrees after each coda is found by the map in about half of the tries, a turn of 30 degrees in none of ten. After a companion falls silent, 60 degrees are always found, 30 in one or two of ten.
 **In 23 of 27 cells a change of 10 degrees in the *mean score* is excluded.** That is not a turn of 10 degrees: a real turn of 30 after each coda moves the score by 3. A whale's mean turn is 30 degrees in a minute.
@@ -34,7 +34,7 @@ When a companion had fallen silent after steady clicking, the listener's course 
 
 - The rule was .03 for the whole map, because at .05 the map is wrong in 7.8% of seas without any link.
 - Without 19 March 2015 (078) the map gives p = .31.
-- A second program counts events in place of seconds. In 56 events the difference has the same sign (-10 degrees), with p = .21.
+- A second program counts events in place of seconds. In 56 events the difference has the same sign (-10 degrees), with p = .17. Until 24 December its draws came in a different order in each run, which gave .12 to .21. The order is now fixed.
 
 A whale that stops clicking is often about to rise and to turn itself. The course it had is then no longer the one the two share. That is a simpler reading than an answer.
 
@@ -48,10 +48,10 @@ A whale that stops clicking is often about to rise and to turn itself. The cours
 | Second cell: companion clicking now, nearer to its course | +4.5 | +7.8 (+3.0 to +12.7) |
 | Another whale's coda, turn in the next minute | +3.4 | +4.7 (+1.3 to +8.1) |
 | Map without 119, 061, 078, 090, 091, 133 (day of the year), p | .04, .11, .31, .07, .04, .05 | .01, .06, **.55**, .02, .01, .01 |
-| Second program, companion falls silent | -7.4 against +3.3, p .13 | -8.0 against +2.6, **p .12** |
+| Second program, companion falls silent | -7.4 against +3.1, p .17 | -8.0 against +3.0, **p .14** |
 | Cells that exclude 10 degrees | 23 of 27 | 22 of 27 |
 
-**What was left was a lead.** While a companion clicks, the listener keeps nearer to its course, and after it falls silent the listener moves away from it. The two cells are two sides of one thing. The simpler reading at the end of the last section holds for both: a whale that stops clicking is about to rise and to turn itself, and the common course ends there. **It did not show up on three other dates** (106, 114 and 100, planned before the score): 3.7 degrees away, one-sided p = .24, and the first cell pointed the other way ([#2420](https://github.com/DenisSergeevitch/whales2human/pull/2420)).
+**What is left is a lead.** While a companion clicks, the listener keeps nearer to its course, and after it falls silent the listener moves away from it. The two cells are two sides of one thing. The simpler reading at the end of the last section holds for both: a whale that stops clicking is about to rise and to turn itself, and the common course ends there. The dates are used up, so only new pairs can test it.
 
 ## After an internal review
 

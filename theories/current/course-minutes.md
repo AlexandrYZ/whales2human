@@ -1,13 +1,13 @@
-# T-1931 · Companions off Dominica change course together, loosely, within some ten to twenty minutes
+# T-1931 · Companions off Dominica share one course as it changes, loosely
 
 **They change together.** What a whale's own last half hour does not foretell about its course in the next ten minutes, we call its news. Two companions' news at the same time agreed at +0.09 on a scale from -1 to 1, against +0.01 by chance (658 moments, 8 pairs, six dates, p = .005, planned limit .01).
 **With whole compasses it is twice as strong: +0.19, p = .0001.** Two of the 13 tags have a broken compass, and theirs were the two pairs below zero. We learned this only after the score.
 **It is loose, not a turn in step.** For courses over ten minutes the agreement is highest at the same moment and gone when the whales are taken 15 to 20 minutes apart. Slower changes agree more: +0.36 over half an hour. Over one minute there is none, over two it is weak (+0.10, p = .002).
 **What it is not:** proof that one whale listens to the other. No sound was looked at.
 
-**Repeated on three other dates, and read more narrowly (24 December, [#2421](https://github.com/DenisSergeevitch/whales2human/pull/2421)).** Planned and with frozen weights, 106a/b, 114a/b and 100a/b give +.19, p = .007. But the score also counts a common course that drifts, since its weights add up to .80. With signed turns only, ten minutes against ten, these pairs give +.19 (p = .0002) and the three new ones +.01 (p = .55), over 30 minutes +.45 (p = .004). So "change course together" above means one course that changes over some half hour. Turns in the same ten minutes are not established.
+**Read more narrowly since 24 December.** The weights of the forecast add up to .80, so a common course that drifts slowly counts as common news too. The plain change of course, without weights, is not shown over ten minutes (p = .09) and is over twenty (p = .013). So "change course together" means one course that changes. That they turn within the same ten minutes is not established.
 
-*Corrected 2026-12-24.* Some depth records of S06 run on after the tag had come off the whale and floated up ([#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) by @boris-timofeenko), and some hold sensor faults ([#1927](https://github.com/DenisSergeevitch/whales2human/pull/1927) by @sergey-nechaev). We ran the programs again with the records cut there and the faults mended, by the tool of [#2407](https://github.com/DenisSergeevitch/whales2human/pull/2407) ([output](../../experiments/two-companions/corrected-records.txt)). The planned score gets clearer, +.150 against +.006 by chance, p = .0001 (567 moments). As first published it was +.093, p = .005 (658). It stays uneven: 091a/b +.01, and without 2 March 2015 +.095, p = .014.
+*Corrected 2026-12-24.* Some depth records of S06 run on after the tag had come off the whale and floated up ([#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) by @boris-timofeenko), and some hold sensor faults ([#1927](https://github.com/DenisSergeevitch/whales2human/pull/1927) by @sergey-nechaev). We ran the programs again with the records cut there and the faults mended, by [cut/sitecustomize.py](../../experiments/two-companions/cut/sitecustomize.py) ([output](../../experiments/two-companions/corrected-records.txt)). The planned score gets clearer, +.150 against +.006 by chance, p = .0001 (567 moments). As first published it was +.093, p = .005 (658). It stays uneven: 091a/b +.01, and without 2 March 2015 +.095, p = .014.
 
 @Danikanik · [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/course-minutes/plan.md) · [output](../../experiments/course-minutes/output.txt) · [replay](../../experiments/README.md#course-minutes)
 
@@ -53,7 +53,7 @@ The page on [shared course](../../discoveries/shared-course.md) by @abarsegov as
 
 ## What this means for the question of the project
 
-- On satellite tracks from the Gulf of California companions [changed their movement in the same hour](shared-turn.md). Another sea, another sensor, and here the time is some ten to twenty minutes.
+- On satellite tracks from the Gulf of California companions [changed their movement in the same hour](shared-turn.md). Another sea, another sensor.
 - A whale's next course can be foretold a little better from what the companion does **now**. A test of sounds has to beat that first.
 - **A target:** the minutes in which both turn. Four dates with whole compasses are too few to look for a sound there ([listener map](https://github.com/DenisSergeevitch/whales2human/pull/1667)).
 

@@ -1,4 +1,4 @@
-Programs of this folder's tests that read S06, with the records cut where the tag came off (#1953) and the faults of #1927 mended, by cut/sitecustomize.py of #2407 (MEND=1).
+Programs of this folder's tests that read S06, with the records cut where the tag came off (#1953) and the faults of #1927 mended, by cut/sitecustomize.py (MEND=1).
 The same programs without it print their output.txt again.
 
 $ course-minutes/heading_turn.py S06 --extra
@@ -125,9 +125,9 @@ turns towards the caller's course
 largest of 27: stopped clicking, 1 min / turns towards the caller's course, |z| 3.44, needed 3.02, p of the whole map 0.0140 -> something is heard
 
 $ course-map/recount.py S06 clall.txt retag.csv
-caller falls silent: 55 events; listener turns 30 degrees (at other times 33, p 0.538); comes -8.0 nearer to the caller's course (at other times +2.6, p 0.120); by date 061 -12 (14), 078 -16 (16), 090 +6 (10), 091 -5 (15)
-caller begins: 44 events; listener turns 38 degrees (at other times 34, p 0.495); comes +8.8 nearer to the caller's course (at other times +0.3, p 0.322); by date 061 +16 (9), 078 -5 (15), 090 +21 (8), 091 +13 (12)
-caller coda: 59 events; listener turns 36 degrees (at other times 32, p 0.565); comes -0.7 nearer to the caller's course (at other times +2.2, p 0.734); by date 061 -5 (16), 078 -4 (14), 090 +2 (20), 091 +5 (9)
+caller falls silent: 55 events; listener turns 30 degrees (at other times 33, p 0.651); comes -8.0 nearer to the caller's course (at other times +3.0, p 0.136); by date 061 -12 (14), 078 -16 (16), 090 +6 (10), 091 -5 (15)
+caller begins: 44 events; listener turns 38 degrees (at other times 34, p 0.542); comes +8.8 nearer to the caller's course (at other times +0.4, p 0.369); by date 061 +16 (9), 078 -5 (15), 090 +21 (8), 091 +13 (12)
+caller coda: 59 events; listener turns 36 degrees (at other times 32, p 0.674); comes -0.7 nearer to the caller's course (at other times +1.8, p 0.781); by date 061 -5 (16), 078 -4 (14), 090 +2 (20), 091 +5 (9)
 
 $ rise-faster/recount.py GOC S06
 Gulf of California: 611 ascents; place of the ascent among the whale's own (0 fastest, 1 slowest) with a companion ahead, less without: -0.014, by chance +0.004 (from -0.040 to +0.044), p for faster 0.256

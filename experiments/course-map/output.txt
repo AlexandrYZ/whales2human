@@ -97,9 +97,9 @@ turns towards the caller's course
 largest of 27: stopped clicking, 1 min / turns towards the caller's course, |z| 3.10, needed 3.03, p of the whole map 0.0450 -> nothing shown
 
 $ recount.py S06 clall.txt retag.csv
-caller falls silent: 56 events; listener turns 32 degrees (at other times 35, p 0.661); comes -7.4 nearer to the caller's course (at other times +3.3, p 0.123); by date 061 -10 (15), 078 -16 (16), 090 +6 (10), 091 -5 (15)
-caller begins: 45 events; listener turns 39 degrees (at other times 34, p 0.435); comes +10.4 nearer to the caller's course (at other times +0.9, p 0.233); by date 061 +23 (10), 078 -5 (15), 090 +21 (8), 091 +13 (12)
-caller coda: 59 events; listener turns 36 degrees (at other times 34, p 0.751); comes -0.7 nearer to the caller's course (at other times +1.9, p 0.777); by date 061 -5 (16), 078 -4 (14), 090 +2 (20), 091 +5 (9)
+caller falls silent: 56 events; listener turns 32 degrees (at other times 34, p 0.751); comes -7.4 nearer to the caller's course (at other times +3.1, p 0.169); by date 061 -10 (15), 078 -16 (16), 090 +6 (10), 091 -5 (15)
+caller begins: 45 events; listener turns 39 degrees (at other times 35, p 0.535); comes +10.4 nearer to the caller's course (at other times +0.6, p 0.302); by date 061 +23 (10), 078 -5 (15), 090 +21 (8), 091 +13 (12)
+caller coda: 59 events; listener turns 36 degrees (at other times 33, p 0.777); comes -0.7 nearer to the caller's course (at other times +1.9, p 0.777); by date 061 -5 (16), 078 -4 (14), 090 +2 (20), 091 +5 (9)
 
 $ review.py   (after an internal review)
 listener moments 35504

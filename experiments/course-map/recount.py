@@ -59,7 +59,7 @@ pairs = [(l, c) for l in START for c in START if l != c and l[:3] == c[:3] and l
 rng = np.random.default_rng(12)
 for name in ("falls silent", "begins", "coda"):
     real, sea, ns, days = [], [[] for _ in range(300)], 0, {}
-    shift = {d: rng.choice([-1, 1], 300) * rng.integers(600, 2401, 300) for d in {k[:3] for k in START}}
+    shift = {d: rng.choice([-1, 1], 300) * rng.integers(600, 2401, 300) for d in sorted({k[:3] for k in START})}
     for l, c in pairs:
         for t in E[c].get(name, []):
             t = int(t)

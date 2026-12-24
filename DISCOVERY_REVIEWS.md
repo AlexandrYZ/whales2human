@@ -2832,7 +2832,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1551](https://github.com/DenisSergeevitch/whales2human/pull/1551). No discovery changed. [Predicting B’s last click](theories/failed/partner-ending.md) from A’s first two gaps increased later error. This tests a different forecast from the within-call slowdown and fourth-click findings. No progress check changes.*
 
-*Reviewed 2026-12-22 in [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931). No discovery changed. [Course within minutes](theories/current/course-minutes.md) finds that companions off Dominica change course together, loosely, within some ten to twenty minutes (planned score +0.09, p .005; +0.19, p .0001 on whole compasses, chosen after the score). No signal is shown. No progress check moves.*
+*Reviewed 2026-12-22 in [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931). No discovery changed. [Course within minutes](theories/current/course-minutes.md) finds that companions off Dominica share one course as it changes, loosely (planned score +0.09, p .005; +0.19, p .0001 on whole compasses, chosen after the score). Turns within the same ten minutes are not established. No signal is shown. No progress check moves.*
 
 *Reviewed 2026-12-22 in [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931). No discovery changed. [Codas and common turns](theories/failed/coda-turn.md): companions off Dominica were not shown to change course together more after codas than without (agreement +0.25 and +0.24, p .89). Common turns of 60 degrees would have been found in 58% of tries, 30 degrees in 3%. No progress check moves.*
 

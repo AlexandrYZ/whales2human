@@ -55,12 +55,12 @@ The scores are not independent. Eleven use the same whales of the Gulf of Califo
 
 ## With corrected records
 
-*Added 2026-12-24.* Some depth records of S06 run on after the tag had come off the whale and floated up ([#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) by @boris-timofeenko), and some hold sensor faults ([#1927](https://github.com/DenisSergeevitch/whales2human/pull/1927) by @sergey-nechaev). We ran the programs again with the records cut there and the faults mended, by the tool of [#2407](https://github.com/DenisSergeevitch/whales2human/pull/2407) ([output](../../experiments/two-companions/corrected-records.txt)). Four of the tests read these records.
+*Added 2026-12-24.* Some depth records of S06 run on after the tag had come off the whale and floated up ([#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) by @boris-timofeenko), and some hold sensor faults ([#1927](https://github.com/DenisSergeevitch/whales2human/pull/1927) by @sergey-nechaev). We ran the programs again with the records cut there and the faults mended, by [cut/sitecustomize.py](../../experiments/two-companions/cut/sitecustomize.py) ([output](../../experiments/two-companions/corrected-records.txt)). Four of the tests read these records.
 
 | Test | As scored, p | Corrected, p | Verdict |
 | --- | ---: | ---: | --- |
-| [Common course within ten minutes](course-minutes.md) (limit .01) | .005 | **.0001** | Stays, clearer. Repeated on three other dates, p = .007, but as one course that changes over some half hour ([#2421](https://github.com/DenisSergeevitch/whales2human/pull/2421)) |
-| [Nine sounds before a turn](../failed/course-map.md#with-corrected-records) (limit .03) | .045 | **.014** | Passes the limit, but not without one date (.55) nor in the second program (.12). **Not claimed.** On three other dates it was not repeated, p = .24 ([#2420](https://github.com/DenisSergeevitch/whales2human/pull/2420)) |
+| [Common course within ten minutes](course-minutes.md) (limit .01) | .005 | **.0001** | Stays, clearer |
+| [Nine sounds before a turn](../failed/course-map.md#with-corrected-records) (limit .03) | .045 | **.014** | Passes the limit, but not without one date (.55) nor in the second program (.14). **Not claimed, a lead** |
 | [Common turns after codas](../failed/coda-turn.md) | .89 | .84 | Stays |
 | [Rising faster with a companion ahead](../failed/rise-faster.md) | .11 | .11 | Stays, the planned score uses another source |
 
@@ -70,7 +70,7 @@ With the corrected p in the count below, the common course within ten minutes jo
 
 | What | Holds | Does not hold |
 | --- | --- | --- |
-| **Course** | One course at depth ([shared course](../../discoveries/shared-course.md)), common changes within the hour, and one course that changes over some half hour (this page, [#2421](https://github.com/DenisSergeevitch/whales2human/pull/2421)). A small link to the companion's last hour in one pair, possibly an artefact ([one hour ahead](one-ahead.md)) | A steady leader (this page). Within two minutes: none at one recorder (shared course), a weak one off Dominica after the score (+.10, p = .002) |
+| **Course** | One course at depth ([shared course](../../discoveries/shared-course.md)), common changes within the hour, and one changing course within some tens of minutes ([course within minutes](course-minutes.md)). A small link to the companion's last hour in one pair, possibly an artefact ([one hour ahead](one-ahead.md)) | A steady leader (this page). Within two minutes: none at one recorder (shared course), a weak one off Dominica after the score (+.10, p = .002) |
 | **Depth** | 19 m nearer in the same dive, one group ([T-1566](same-depth-again.md)) | A place with features of half a kilometre or wider as the whole reason ([same place](../failed/same-place.md)), a shared depth at 3 to 20 km ([#1603](https://github.com/DenisSergeevitch/whales2human/pull/1603)), following in the next dive (this page) |
 | **Time of diving** | Hunting in the same minutes ([T-1351](hunt-together.md)) | Adjusting dive by dive ([T-1357](../failed/stay-in-step.md)), ending together ([T-1434](../failed/end-together.md)), waiting for each other ([T-1526](../failed/who-waits.md)) |
 | **Leaving the surface** | Together within a minute off Dominica ([T-1546](after-tagging.md)) | The same in the Gulf of California ([T-1565](../failed/together-again.md)), where two minutes is a lead |

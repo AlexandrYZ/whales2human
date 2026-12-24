@@ -41300,7 +41300,11 @@ P="$D/env/bin/python"; E=experiments/towards-companion; G="$D/GOC/gps.csv"
 "$P" $E/company.py way "$G"
 "$P" $E/extra.py way "$G"
 "$P" $E/strangers.py "$G"
+"$P" $E/recount.py "$G"
+"$P" $E/review.py "$D"
 ```
+
+About three minutes in all on six cores. Expect -0.8%, p .93, `not shown`.
 
 ## Companion course
 
@@ -41315,8 +41319,6 @@ P="$D/env/bin/python"; E=experiments/companion-course; G="$D/GOC/gps.csv"
 "$P" $E/recount.py "$G"
 "$P" $E/review.py "$D"
 ```
-
-About three minutes in all on six cores. Expect -0.8%, p .93, `not shown`.
 
 Under two minutes in all. Expect -1.1%, p .90, `not shown`.
 
@@ -42288,6 +42290,21 @@ No download. Python 3.
 ```sh
 python3 experiments/two-companions/holm.py
 python3 experiments/two-companions/holm.py --corrected
+```
+
+**With the records cut where the tag came off.** `cut/sitecustomize.py` holds the 16 cut times ([#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953)) and changes what `scipy.io.loadmat` returns, `cut/faults.csv` lists the 33 sensor faults ([#1927](https://github.com/DenisSergeevitch/whales2human/pull/1927)). The programs stay as they are. Expect [corrected-records.txt](two-companions/corrected-records.txt), in about a minute. Its last line comes from `course-map/review.py`, which takes longer. `$D` as in the sections of the four tests.
+
+```sh
+export MEND=1 PYTHONPATH=experiments/two-companions/cut
+A="$D/S06"; C="$D/clall.txt"; R="$D/retag.csv"
+python experiments/course-minutes/heading_turn.py "$A" --extra
+python experiments/course-minutes/course.py "$A"
+python experiments/course-minutes/recount_same.py "$A"
+python experiments/coda-turn/coda_turn.py "$A" "$R" --extra
+python experiments/coda-turn/recount.py "$A" "$R"
+python experiments/course-map/course_map.py "$A" "$C" "$R" --extra
+python experiments/course-map/recount.py "$A" "$C" "$R"
+python experiments/rise-faster/recount.py "$D/GOC" "$A"
 ```
 
 Each test has its own replay section in `experiments/README.md` at the commit linked in the table.
