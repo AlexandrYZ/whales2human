@@ -8,6 +8,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-2641 · IPI mirror](ipi-mirror.md) · @siriusfreak [#2641](https://github.com/DenisSergeevitch/whales2human/pull/2641) | Underpowered: 30 B1–A–B2 sequences on two dates, raw I −0.000341 and actual-minus-decoy Delta +0.000626 against the 0.004988 useful-effect gate; later dates supply zero. Bring at least 50 sequences on five independently localized encounters with raw-audio IPI and measured arrivals. |
 | [T-2461 · Five minutes before rest](return-to-rest.md) | No onset after 901 other-call marks, but 0/11 versus 1/11 matched. Bring complete records of breaths and confirmed arrivals before departure. |
 | [T-1427 · Weber slope in OpenWhale](weber-openwhale-audit.md) | A filter on uneven calls turns a fixed error into a slope of +.24 at the observed scatter, so it may explain part of the +.99 found. H07 of #2176 is withdrawn. | Still open. Needs at least 200 even codas checked by a person, with coda types and no filter on evenness. |
 | [T-1848 · Ship tracks as a noise check](ais-quiet-windows-and-openwhale.md) | A noise index from public ship tracks follows 40–100 Hz sound on two days in Monterey Bay (+.74, +.53); 100–500 Hz only on one (+.64, +.04). Two days are too few. Needs at least 20 more full days, picked by date only. |
