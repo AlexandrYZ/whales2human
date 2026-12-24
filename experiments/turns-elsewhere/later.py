@@ -100,7 +100,7 @@ def ratio(where):
         if g.sum() >= e.OWN:
             last = seen[g].mean() - part[g].sum(1).mean()
             print(f"   {e.PLACE.get(x, 'all'):28s} drift of whole tracks {seen[g].mean():.3f}, of it wandering {part[g, 0].mean():.3f}, error {part[g, 1].mean():.3f}, "
-                  f"lasting {last:.3f}; wandering {a2[g].mean():.3f}, {a2[g].mean() / last:.2f} times the lasting one")
+                  f"lasting {last:.3f}; wandering {a2[g].mean():.3f}, " + (f"{a2[g].mean() / last:.2f} times the lasting one" if last > 0 else "none lasting"))
 
 
 FIT_PLACES = ("aeon2", "aeon4", "vac", "hat")        # where 3. gives the wandering the size of real turning

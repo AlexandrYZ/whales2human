@@ -4,6 +4,8 @@
 
 **Closest result, shared encounters, deciding observation.** [T-2229](../../theories/current/unseen-turns.md) found no common turning, +0.026 (−0.093 to +0.182), with nine tenths of the weight from one site, the Blake Escarpment, and one season of three above zero (+0.504, +0.050 to +1.234). It named the next decisive test: the same question at another place. Here are eight other places. No recording of that test is among them. If whales turn when a neighbour turns, the common part of the turning is above zero here too. If they share only a situation, it is zero, whatever course they share.
 
+*(Counting slip, noted after the score: the places with pairs are nine, not eight, one of them with a single pair. The list under Data was right.)*
+
 ## In plain words
 
 We hear whale A and whale B click at the same time from different directions. The direction of each drifts as it swims. If A changes its drift, does B change its drift in the way a common turn would show?
