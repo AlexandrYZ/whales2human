@@ -4,7 +4,7 @@ python3 -I check.py folder_with_the_csv_files
 
 Reading of the plan where it leaves room: 'nearest 10 days' takes the earlier day first when two
 are equally near; a visit's range week is the 7-day block (from 1 May 2016) of its first piece.
-Parts A to C follow the plan. Part D holds the reviewer's own attacks, chosen after the score.
+Parts A and B follow the plan. Part D holds the reviewer's own attacks, chosen after the score.
 """
 import sys
 from collections import defaultdict

@@ -136,3 +136,12 @@ python3 -I masking.py $T score
 
 - The plan says that our count of common dolphin arrivals differs from an earlier one (5,268 against 5,260) by "one piece at the edge of the hour". That was a guess. Moving the edge by one piece gives 5,018 or 5,507 ([after.txt](results/after.txt), part 16). The difference of 8 is unexplained. It touches no scored number.
 - Rules and program were not changed. The score was run once with the program of commit ef0d5d245.
+
+## Notes after the review, 25 December 2026
+
+Nothing in the rules, the program or the score was changed.
+
+- **A step was left out above.** After the network named the groups, analysts compared them by eye: "spectra whose frequency content was highly inconsistent with the characteristics of their labeled class were manually flagged for removal" ([Cohen and others 2022](https://doi.org/10.1371/journal.pone.0264988)). They did so "conservatively to remove blatantly incorrect labels". So "the program loses clicks" in this plan means the program and this check by eye. The score cannot separate them.
+- **The fault itself was already described.** "Closest results" says that our search found no published rate of missed clicks with and without dolphins. We still know of none. But [Frasier (2021)](https://doi.org/10.1371/journal.pcbi.1009613) counted pieces in which several kinds clicked and only one group formed as the majority of the errors in her test. And [Frasier and others (2024)](https://doi.org/10.1038/s43247-024-01920-8) write of the Gulf of Mexico program: "bins containing thousands of clicks of a common class, which can prevent small numbers (tens or less) of clicks of a minority class from forming a cluster for classification". For sperm whales they give false positive and negative rates of 1 to 7% at deep sites, due to confusion with ship noise.
+- **The smallest whale count** is 17 to 50, depending on the recorder ([count.txt](results/count.txt)), not near 50 everywhere.
+- **A second count** by a reviewer, written from this plan alone, gives the same numbers: [check.py](check.py), [check.txt](check.txt).
