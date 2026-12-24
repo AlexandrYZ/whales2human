@@ -225,10 +225,11 @@ def verdict_b(got, p, p_day, p_same, twin_share):
     first = got["ci"][0] > 0; third = got["ci_no_twins"][0] > 0
     second = p < 0.05 and p_day < DAY_CUT and p_same < DAY_CUT
     five = first and second and third and got["opposite"] < 0 and min(got["halves"]) > 0
-    if not (first and second and third):
+    # opposite < 0: a lander that turns makes S beat strangers too, but not this (second amendment)
+    if not (first and second and third and got["opposite"] < 0):
         return "undecided", five
     weak = (got["S"] < PUBLISHED / 2 or not got["ci_no_two"][0] > 0 or not min(got["halves"]) > 0
-            or not got["opposite"] < 0 or twin_share >= 0.20)
+            or twin_share >= 0.20)
     return ("weakened" if weak else "stands"), five
 
 

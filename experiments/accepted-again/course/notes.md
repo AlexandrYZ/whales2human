@@ -6,10 +6,10 @@ We did not open `scan.py`, `lander.py`, `far.py`, `heading.py`, `season.py` or t
 
 ## After the amendment (2026-12-24, still before any score)
 
-There are now two verdicts, A (does the measurement come back) and B (do whales of one recording beat strangers of the same hour). New gate: [gate.txt](gate.txt), 2,000 worlds of each kind.
+There are now two verdicts, A (does the measurement come back) and B (do whales of one recording beat strangers of the same hour). New gate: [gate-second.txt](gate-second.txt), 2,000 worlds of each kind.
 
 - **A passes all its requirements.** "Reproduced" in 88.6% of finding worlds, in 0.0 to 2.9% of worlds with independent whales.
-- **B fails one.** Independent whales in a frame that turns: "stands" 2.3%, "weakened" 39.5%, together 41.8% where 5% is allowed. A turning frame drags whales on one side the same way; strangers do not share the turn. The opposite sides are then above 0, but the plan counts that as "weakened" and not as a rejection. **By the amendment B is "undecided" whatever the score is.** We changed nothing.
+- **B fails one.** Independent whales in a frame that turns: "stands" 2.3%, "weakened" 39.5%, together 41.8% where 5% is allowed. A turning frame drags whales on one side the same way; strangers do not share the turn. The opposite sides are then above 0, but the plan counts that as "weakened" and not as a rejection. **The second amendment closed this**: B now needs the opposite sides below 0. In the run after it ([gate.txt](gate.txt)) this world gives 2.4%, and all requirements of A and B pass.
 - All other worlds stay at 0.7 to 3.1% for B. "Stands" in the finding world: 50.3%.
 
 Rules settled while coding:

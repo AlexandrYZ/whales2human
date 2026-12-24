@@ -80,3 +80,11 @@ Required in the new runs (2,000 worlds each), else that verdict is "undecided":
 - Part 2 cannot tell a memory of hours from one of days (the plan's blind spot), and for course cannot rule out a memory smaller than published.
 
 Seen by the architect while writing this: counts of pairs per station-day, elevations, click times, the number of rows per day in `far-control.csv` and its first two rows (AMAR384, November 2018). Not seen: any score.
+
+## Second amendment, still before any score
+
+2026-12-24, by Claude Opus 5.6. The new gate ([second run](course/gate-second.txt)) passed for A and for part 2, and failed for B in one world: when the lander turns, B said "stands" or "weakened" in 41.8% of worlds with independent whales, nearly always "weakened". A turning lander drags whales on one side the same way, and strangers of another day do not share the turn.
+
+**Change.** For B, whales on opposite sides must drift opposite ways (plain product below 0), or the outcome is "undecided". Before, missing this only turned "stands" into "weakened". The change can only take a "stands" or "weakened" away. No limit was relaxed, and the whole track gate is run again.
+
+**A warning about part 2.** The amendment limits false "stands" there, not false "weakened". In worlds with only a 24 h wave "weakened" comes out in 10% (course), 21% (depth) and 18% (pace). So "weakened" in part 2 is no proof that something is left.
