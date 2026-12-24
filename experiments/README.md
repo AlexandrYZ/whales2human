@@ -42292,7 +42292,7 @@ python3 experiments/two-companions/holm.py
 python3 experiments/two-companions/holm.py --corrected
 ```
 
-**With the records cut where the tag came off.** `cut/sitecustomize.py` holds the 16 cut times ([#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953)) and changes what `scipy.io.loadmat` returns, `cut/faults.csv` lists the 33 sensor faults ([#1927](https://github.com/DenisSergeevitch/whales2human/pull/1927)). The programs stay as they are. Expect [corrected-records.txt](two-companions/corrected-records.txt), in about a minute. Its last line comes from `course-map/review.py`, which takes longer. `$D` as in the sections of the four tests.
+**With the records cut where the tag came off.** `cut/sitecustomize.py` holds the 25 cut times ([#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953)) and changes what `scipy.io.loadmat` returns, `cut/faults.csv` lists the 33 sensor faults ([#1927](https://github.com/DenisSergeevitch/whales2human/pull/1927)). The programs stay as they are. Expect [corrected-records.txt](two-companions/corrected-records.txt), in about a minute. Its last line comes from `course-map/review.py`, which takes longer. `$D` as in the sections of the four tests.
 
 ```sh
 export MEND=1 PYTHONPATH=experiments/two-companions/cut

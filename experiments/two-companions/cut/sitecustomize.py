@@ -4,7 +4,7 @@
 
 Programs and files stay unchanged. scipy.io.loadmat returns the arrays of a tag only up to that moment. Child processes load this
 file too, so programs that share work out are covered. The moments (seconds from the start of the record) are those of
-@boris-timofeenko, #1953: six from T-298, ten from his find.py. Each cut is reported on stderr.
+@boris-timofeenko, #1953: six from T-298, ten from his find.py, nine from T-1632. Each cut is reported on stderr.
 
 With MEND=1 the 33 sensor faults that @sergey-nechaev lists in #1927 (faults.csv) are first replaced in the depth by a straight
 line, a second wider on each side. MEND=only does that and cuts nothing.
@@ -17,7 +17,10 @@ from pathlib import Path
 
 OFF = {"sw14_106a": 30625, "sw14_106b": 32120, "sw14_114b": 23360, "sw14_119a": 33440, "sw14_119b": 31580, "sw15_061b": 26800,
        "sw15_061c": 21860, "sw15_078a": 35570, "sw15_085a": 34230, "sw15_090b": 32480, "sw15_090c": 30140, "sw15_091a": 31520,
-       "sw15_091b": 29540, "sw15_097a": 23060, "sw15_100b": 33920, "sw16_133a": 22280}
+       "sw15_091b": 29540, "sw15_097a": 23060, "sw15_100b": 33920, "sw16_133a": 22280,
+       # nine more, from deployments.csv of T-1632 by way of #1953. Three came off below the surface: 133b at 135 m, 134a at 80 m, 115b at 25 m
+       "sw14_114a": 27988, "sw15_078c": 36143, "sw15_090a": 36851, "sw15_100a": 20510, "sw16_103a": 22118, "sw16_115a": 16776,
+       "sw16_115b": 2908, "sw16_133b": 16260, "sw16_134a": 13194}
 try:
     import scipy.io
 except ImportError:

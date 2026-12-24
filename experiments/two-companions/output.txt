@@ -38,7 +38,7 @@ $ holm.py --corrected
   meet-to-turn         sound     p 0.3300  Holm 1.000  not shown, open
   catch-up             first     p 0.4800  Holm 1.000  not shown
   depth-minutes        first     p 0.8000  Holm 1.000  not shown, a weak no
-  coda-turn            sound     p 0.8400  Holm 1.000  not shown
+  coda-turn            sound     p 0.8500  Holm 1.000  not shown
   depth-minutes        together  p 0.8700  Holm 1.000  not shown
   companion-course     first     p 0.9000  Holm 1.000  not shown
   towards-companion    first     p 0.9300  Holm 1.000  not shown

@@ -60,7 +60,7 @@ The scores are not independent. Eleven use the same whales of the Gulf of Califo
 | Test | As scored, p | Corrected, p | Verdict |
 | --- | ---: | ---: | --- |
 | [Common course within ten minutes](course-minutes.md) (limit .01) | .005 | **.0001** | Stays, clearer |
-| [Nine sounds before a turn](../failed/course-map.md#with-corrected-records) (limit .03) | .045 | **.014** | Passes the limit, but not without one date (.55) nor in the second program (.14). **Not claimed, a lead** |
+| [Nine sounds before a turn](../failed/course-map.md#with-corrected-records) (limit .03) | .045 | **.014** | Passes the limit, but not without one date (.54) nor in the second program (.14). **Not claimed, a lead** |
 | [Common turns after codas](../failed/coda-turn.md) | .89 | .84 | Stays |
 | [Rising faster with a companion ahead](../failed/rise-faster.md) | .11 | .11 | Stays, the planned score uses another source |
 
