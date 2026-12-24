@@ -3,8 +3,8 @@
 Local exploratory study by Codex for @alitsvin. [#1016](../theories/current/unit-pairs.md)
 compared representations for paired candidate units on separated
 unit-day samples. [#767](../theories/current/unit-memory.md) studied
-type mixes given unit. Local 63a03d7ec used all peers and predicted
-types, 676311fc5 lost hits when removing same-count peers. Both are
+type mixes given unit. Local 7a6e7225b used all peers and predicted
+types, 96c98023e lost hits when removing same-count peers. Both are
 known. Here keep all peers and collapse type bins, then test the
 query alone. No new recordings, online order or physical source claim.
 
@@ -41,4 +41,4 @@ peer counts, and peer counts to query count. Require higher equal-day
 unit accuracy and more correct named offers without extra named or
 pooled errors overall and through omissions for a robust gain.
 Distinguish changes in unit accuracy from changes in usable names.
-Run ../inputs/env/bin/python -IB experiments/id_calfcomposition.py ../inputs
+Run python3 -IB experiments/id_calfcomposition.py ../inputs

@@ -1,6 +1,6 @@
 # Predicted types add 87 hits and 34 errors over peer counts alone
 
-[Plan 8261a3251](id-calfcomposition-plan.md) · [Day and unit counts](id-calfcomposition-days.csv) · [Omissions and support](id-calfcomposition-summary.csv) · [Code](id_calfcomposition.py)
+[Plan a8e9eb59a](id-calfcomposition-plan.md) · [Day and unit counts](id-calfcomposition-days.csv) · [Omissions and support](id-calfcomposition-summary.csv) · [Code](id_calfcomposition.py)
 
 Splitting the peer click-count distribution by predicted type raises
 equal-day unit accuracy from 27.51% to 38.26%. On 1,537 named queries
@@ -56,11 +56,11 @@ while retaining each day's counts and reference availability.
 Use the Gero, Whitehead & Rendell [S24G](../SOURCES.md#s24g-identity-cues)
 workbook. Earlier days alone train every prediction. Both count-only
 choices are checked independently against dense vectors and the
-original and global totals against local calfcontext (63a03d7ec).
+original and global totals against local calfcontext (7a6e7225b).
 The CSV column changed_unit compares each route to peer types.
 Global has no route. Its unit metrics are inapplicable.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_calfcomposition.py ../inputs
+python3 -IB experiments/id_calfcomposition.py ../inputs
 git diff --exit-code -- 'experiments/id-calfcomposition-*.csv'
 ```

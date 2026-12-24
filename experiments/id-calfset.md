@@ -45,6 +45,8 @@ Both [#1275](caller-by-type/plan.md) rules therefore abstain on all
 
 [Removing same-count calls](id-calfdisjoint.md) from both daily context and historical unit profiles leaves 39 correct suggestions versus 125 with full context and 65 with global search. Coverage falls to 146 total suggestions. Random thinning to the same context sizes averages 72.21 hits.
 
+[Separating count from predicted type](id-calfcomposition.md) gives 38 hits and 49 errors for other calls’ counts, 125 and 83 with their predicted types, and 101 and 130 with the query’s predicted type alone. These comparisons use unequal suggestion counts.
+
 ## Initial bounds before the verified replay
 
 The first local copies contained download errors. [#1950](caller-truth-screen.md) reported 146 additional pooled links among zero-ID rows without publishing their row keys. The first pass therefore treated their dates and matched controls as unknown.
