@@ -2111,6 +2111,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#2238](https://github.com/DenisSergeevitch/whales2human/pull/2238). No discovery changed. [T-2238](theories/failed/id-newdonor.md) Under background-date weighting the score worsened from 0.1841 to 0.1886.*
 
+*Reviewed 2026-12-23 in [#2257](https://github.com/DenisSergeevitch/whales2human/pull/2257). No discovery changed. [T-2257](theories/failed/id-eighthmono.md) The clips were reused. Only five of 35 double-row sets were complete.*
+
 *Reviewed 2026-12-22 in [#1201](https://github.com/DenisSergeevitch/whales2human/pull/1201). No discovery changed. [T-1201](theories/failed/id-verification.md) The robustness test failed.*
 
 *2026-12-22 · @Nafarion · [#1275](https://github.com/DenisSergeevitch/whales2human/pull/1275). No discovery changed. [Caller by type](theories/current/caller-by-type.md) favored 5R1 over 1+1+3, but matching historical age and unit erased the gain over guessing. Reused catalogue IDs cannot establish listener recognition.*
@@ -2276,6 +2278,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-23 in [#2226](https://github.com/DenisSergeevitch/whales2human/pull/2226). No discovery changed. [T-2226](theories/current/id-echoretrieve.md) A singleton within 0.15 ms gave eight correct calls but 14 false calls when linked rows were removed.*
 
 *Reviewed 2026-12-23 in [#2199](https://github.com/DenisSergeevitch/whales2human/pull/2199). No discovery changed. [T-2199](theories/current/id-alertruns.md) Exact window hits fell from 78 to 58 versus file-matched ranking.*
+
+*Reviewed 2026-12-23 in [#2255](https://github.com/DenisSergeevitch/whales2human/pull/2255). No discovery changed. [T-2255](theories/current/id-eighthpeak.md) The count and approximate endpoints are supplied. S04 has only two dates with 141 of 146 windows on one date.*
 
 *Reviewed 2026-12-22 in [#1430](https://github.com/DenisSergeevitch/whales2human/pull/1430). No discovery changed. [T-1430](theories/current/id-refine.md) The planned shuffle criterion failed. We judged the evidence inconclusive after scoring because no tie could exchange offsets across labels.*
 
@@ -3900,3 +3904,5 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 2026-12-23 · @hey-dmitri · [#2090](https://github.com/DenisSergeevitch/whales2human/pull/2090) · No discovery changed; progress bar unchanged. [Survey-day social context](theories/failed/pacific-day-social-context.md) found no improvement from adding coda-type diversity to context predictors (48 date matches, five years; MSE 3.71% worse). Exact site/date does not establish a common group or a recipient outcome; exploratory negative only.
 
 2026-12-23 · [#2170](https://github.com/DenisSergeevitch/whales2human/pull/2170) · No discovery changed. [T02 · Opening credit](theories/current/opening-credit.md) found only 14 directly comparable returns on two reused dates. The recency and muting checks leave caller attribution and listener response open. No progress change.
+*Reviewed 2026-12-23 in [#2258](https://github.com/DenisSergeevitch/whales2human/pull/2258). Added one finding: [after a slow click on the way up, a male sperm whale seldom hunts again in that dive](discoveries/slow-click-hunt-over.md). The rule and the condition for "held" were [public before the score](https://github.com/DenisSergeevitch/whales2human/commit/4b1b29ca9d0bbc5c7c812abf4cf61104c8b3da2d), and the six whales are not among the 28 tags used to choose it. It gave 4 of 35 against 6.5 expected, chance .040, and [a second program](experiments/slow-click-hunt-over/second.txt) agrees. **Planned threshold met, bar unchanged.** The maintainer [got the same numbers](https://github.com/DenisSergeevitch/whales2human/pull/2258#pullrequestreview-6488578825) and decided that this is too thin for the caller check "held". Counted by whale the chance is .06 with only four whales that can differ, it was the ninth test aimed at a check, and with regular clicking also alike nothing is left (4 against 3.1). The review also found that we had misread the time axis of one page of 2016 (sw16_131a). With it the count where the rule was made is 0 of 90 instead of 0 of 88. After the score we [compared callers with whales silent as long](https://github.com/ponikarovskii/whales2human/tree/help/caller-hunts-again/experiments/slow-listeners) on a recorder off New England: no clear difference (24 of 41 against 26.8, .21), and no depth there to tell a climb. [The rules for the next test](experiments/slow-click-hunt-over/next.md) are public before there are data: every whale counts once, and it needs about 20 tagged males.*
+
