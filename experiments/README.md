@@ -819,6 +819,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1076 · Rhythm in adult repeats](adult-practice.md)
 
+[T-NEW · Which verdicts rest on too narrow a band from a few redrawn days?](few-days/README.md)
+
 [T-1511 · Ordering supplied names on simultaneous calls](id-coincident.md)
 
 [T-1185 · Pulse patterns across receivers](caller-anchor.md)
@@ -41959,5 +41961,3 @@ Expected output:
 - The `POST HOC` line (added after the result) gives a base rate of 0.032 per cue: at least 3 departures, a rate ratio of about 4.5, would have been needed for p < 0.05.
 
 A second implementation written only from the [plan](voice-quorum-plan.md) reproduced the numbers. It excluded sw078b, sw114a and sw115b for lacking a signature, which changes no cue.
-
-[T-NEW · Which verdicts rest on too narrow a band from a few redrawn days?](few-days/README.md)
