@@ -10602,4 +10602,5 @@ For [T-2755](theories/current/goose-answer.md), accessed 24 December 2026.
 Cited for its results only:
 
 - **Sonia Kleindorfer, Luke K. Common, Amanda C. Katsis, Jordan Lebel, Daniel Martínez and Didier Fortin** (2025). [Personality predicts collective behavior in greylag geese: Influencers are bold and followers are exploratory](https://doi.org/10.1016/j.isci.2025.113170), *iScience*, © 2025 The Authors. Read in the [PMC copy](https://pmc.ncbi.nlm.nih.gov/articles/PMC12355418/). The same flock, 742 departure events, September to November of 2020 to 2023. Its [data](https://doi.org/10.25365/phaidra.510) were not opened. Whether some of its departures are also in the table above is not known to us.
-- No source rows are redistributed here.
+
+No source rows are redistributed here.
