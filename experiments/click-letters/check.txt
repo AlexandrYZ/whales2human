@@ -30,3 +30,22 @@
    going up   17 calls; old: dull 14; new: A 0 O 0 U 0 E 68 I 32
    strongest pitch deeper than 60 m: 7.1 kHz (28 calls)
    strongest pitch above 20 m: 3.8 kHz (56 calls)
+
+5. Sound and rhythm together: a symbol is a letter plus a mark, 5 x 6 = 30 in calls of three clicks or more
+   marks given again from the times: 0.998 the same (a click shared by two calls is listed once)
+   Dominica     symbols used at least five times: 30 of 30
+   US Atlantic  symbols used at least five times: 28 of 30
+   Hawaii       symbols used at least five times: 28 of 30
+   in all three: 27
+   share of clicks by mark, %     b     s     m     l     .     +
+   Dominica                      30    27    18    11    13     1
+   US Atlantic                   15    16    13    45    10     1
+   Hawaii                        14    11    16    43    16     1
+   does the mark tell the sound? bits per click; chance keeps each call's letters and shuffles their places
+   Dominica     0.042, shuffled 0.033, p 0.001; the sound alone carries 2.19 bits
+   US Atlantic  0.126, shuffled 0.108, p 0.001; the sound alone carries 2.02 bits
+   Hawaii       0.049, shuffled 0.037, p 0.003; the sound alone carries 2.09 bits
+   calls written the same way in rhythm, two recordings of one source: how often is the sound of the click in the same place the same?
+   Dominica     0.35, any two clicks of the source 0.27 (9925 pairs of calls)
+   US Atlantic  0.37, any two clicks of the source 0.28 (995 pairs of calls)
+   Hawaii       0.39, any two clicks of the source 0.28 (640 pairs of calls)

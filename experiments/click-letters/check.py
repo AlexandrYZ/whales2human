@@ -3,7 +3,7 @@ import csv, gzip
 from collections import Counter, defaultdict
 import numpy as np
 from check_tools import centres
-from letters import HERE, NAMES, PITCH, nearest, vector
+from letters import HERE, NAMES, PITCH, marks, nearest, vector
 
 R = list(csv.DictReader(gzip.open(HERE / "clicks.csv.gz", "rt")))
 Z = np.array([[int(v) for v in r["shape"].split()] for r in R]) / 50; L = np.array([NAMES.index(r["letter"]) for r in R])
@@ -53,3 +53,31 @@ for name, up in (("going down", False), ("going up", True)):
     print(f"   {name:10s} {len(q)} calls; old: dull {sum(a.count(c) for c in 'AOU') / len(a) * 100:.0f}; new: " + " ".join(f"{c} {b.count(c) / len(b) * 100:.0f}" for c in NAMES))
 for name, f in (("deeper than 60 m", lambda d: d >= 60), ("above 20 m", lambda d: d < 20)):
     q = [[int(v) for v in r["shape"].split()] for r in T if f(float(r["depth_m"]))]; print(f"   strongest pitch {name}: {K[np.mean(q, 0).argmax()]:.1f} kHz ({len(q)} calls)")
+
+print("\n5. Sound and rhythm together: a symbol is a letter plus a mark, 5 x 6 = 30 in calls of three clicks or more")
+U = defaultdict(list)
+for i, r in enumerate(R): U[r["source"], r["recording"], r["call"]].append(i)
+U = list(U.values()); MK = list("bsml.+"); M = np.array([MK.index(r["mark"]) for r in R]); S = L * 6 + M; call = np.empty(len(R), int)
+for k, v in enumerate(U): call[v] = k
+print(f"   marks given again from the times: {np.mean([a == R[i]['mark'] for v in U for a, i in zip(marks([float(R[i]['t']) for i in v]), v)]):.3f} the same (a click shared by two calls is listed once)")
+H = {s: np.bincount(S[sea == s], minlength=30) for s in ("Dominica", "US Atlantic", "Hawaii")}
+for s, h in H.items(): print(f"   {s:12s} symbols used at least five times: {(h >= 5).sum()} of 30")
+print("   in all three:", (np.array(list(H.values())) >= 5).all(0).sum()); print("   share of clicks by mark, %" + "".join(f"{m:>6}" for m in MK))
+for s in H: print(f"   {s:26s}" + "".join(f"{v:6.0f}" for v in np.bincount(M[sea == s], minlength=6) / (sea == s).sum() * 100))
+def info(a, b):
+    p = np.bincount(a * 6 + b, minlength=30).reshape(5, 6) / len(a); e = p.sum(1, keepdims=True) * p.sum(0); return (p[p > 0] * np.log2(p[p > 0] / e[p > 0])).sum()
+def within(l, c): o = np.lexsort((rng.random(len(c)), c)); q = np.argsort(c, kind="stable"); n = l.copy(); n[q] = l[o]; return n
+print("   does the mark tell the sound? bits per click; chance keeps each call's letters and shuffles their places")
+for s in H:
+    k = sea == s; o = info(L[k], M[k]); n = np.array([info(within(L[k], call[k]), M[k]) for _ in range(1000)]); print(f"   {s:12s} {o:.3f}, shuffled {n.mean():.3f}, p {(1 + (n >= o).sum()) / 1001:.3f}; the sound alone carries {-(lambda p: (p * np.log2(p)).sum())(np.bincount(L[k], minlength=5) / k.sum()):.2f} bits")
+print("   calls written the same way in rhythm, two recordings of one source: how often is the sound of the click in the same place the same?")
+for s in H:
+    W = defaultdict(list)
+    for v in U:
+        if sea[v[0]] == s: W[R[v[0]]["source"], "".join(R[i]["mark"] for i in v)].append(v)
+    a = b = n = 0; src_l = {q: np.bincount(L[src == q], minlength=5) / (src == q).sum() for q in set(src)}
+    for (q, w), g in W.items():
+        for x in range(len(g)):
+            for y in range(x):
+                if R[g[x][0]]["recording"] != R[g[y][0]]["recording"]: a += (L[g[x]] == L[g[y]]).mean(); n += 1; b += (src_l[q] ** 2).sum()
+    print(f"   {s:12s} {a / n:.2f}, any two clicks of the source {b / n:.2f} ({n} pairs of calls)")

@@ -1,4 +1,4 @@
-"""Give each sperm whale click one of five letters by its sound. Rhythm is not used.
+"""Write each sperm whale click as a sound letter plus a rhythm mark, as in Es: sound E, next click soon.
 
 Use on any recording:  python letters.py FILE T1 T2 ... [--channel 0]     (click times in seconds)
 Rebuild the table:     python letters.py --rebuild AUDIO_DIR > new.csv     (reads clicks.csv.gz, needs the recordings)
@@ -8,6 +8,9 @@ Power is read at 23 pitches, 450 Hz to 7.1 kHz, evenly spaced on a log scale (13
 Background: for each click, the median of six windows from -17 to -4.5 ms; for a recording, the median over its clicks.
 Shape = max(sound - background of the recording, -1.5), mean of the seven steps, then mean 0 and standard deviation 1.
 Letter = nearest of five centres (letters.json) after adding the pitch-to-pitch differences times .45 and scaling to length 1.
+Mark = time to the next click of the same call: b under 75 ms, s under 160, m under 290, l longer. The last click gets "." or, in a call of
+four clicks or more, "+" if it comes late: at least 165 ms and 1.6 times the median of the earlier gaps. A lone click gets "!".
+The limits are those of our first alphabet (OpenWhale). They are ours, not the whales'.
 """
 import csv, gzip, json, math, sys
 from pathlib import Path
@@ -56,6 +59,14 @@ def nearest(z, centres=None):
     v = vector(z); return ((v[:, None] - c[None]) ** 2).sum(2).argmin(1)
 
 
+def marks(t):
+    """Rhythm mark of each click of one call, from its click times in seconds, in order."""
+    g = np.diff(np.asarray(t, float)) * 1000
+    if not len(g): return ["!"]
+    late = len(g) >= 3 and g[-1] >= max(165, 1.6 * np.median(g[:-1]))
+    return ["bsml"[int(np.searchsorted([75, 160, 290], v, "right"))] for v in g] + ["+" if late else "."]
+
+
 def main():
     import soundfile as sf
     if sys.argv[1] == "--rebuild":
@@ -76,7 +87,8 @@ def main():
     ch = int(sys.argv[sys.argv.index("--channel") + 1]) if "--channel" in sys.argv else 0
     t = [float(v) for v in sys.argv[2:(sys.argv.index("--channel") if "--channel" in sys.argv else None)]]
     x, sr = sf.read(sys.argv[1], always_2d=True)
-    for q, l in zip(t, nearest(shape(*measure(x[:, ch], sr, t)))): print(q, NAMES[l])
+    t = sorted(t)
+    for q, l, m in zip(t, nearest(shape(*measure(x[:, ch], sr, t))), marks(t)): print(q, NAMES[l] + m)
 
 
 if __name__ == "__main__":

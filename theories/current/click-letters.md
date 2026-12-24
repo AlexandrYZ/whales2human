@@ -1,6 +1,6 @@
 # T-2776 · Do all whales use the same click sounds?
 
-**As far as we can test: yes.** We sorted single clicks by sound alone, without rhythm, into five letters. Recordings off Dominica, the US Atlantic coast and Hawaii fill all five. The few known callers we could compare inside one day do not clearly differ.
+**As far as we can test: yes.** We sorted single clicks by sound alone into five letters. Recordings off Dominica, the US Atlantic coast and Hawaii fill all five. Adding rhythm, the time to the next click, gives 30 symbols, and 27 of them occur in all three. The few known callers we could compare inside one day do not clearly differ.
 
 **A warning for anyone comparing spectra on tags.** Our first recipe showed a whale changing its letters between diving and rising. Most of that was made by the recipe.
 
@@ -18,7 +18,15 @@
 
 Columns give the share of 22,200 clicks. The letters are regions on a slope, not separate islands. **Five is our choice, not the whales'.** Sorting makes the sound of a letter alike across seas by design. What the data add is that every sea fills all five. The shares differ, but so do recorders, distances and the directions whales faced, so they are not evidence of dialects.
 
-These are not the [published coda vowels](https://doi.org/10.1162/opmi.a.252) *a* and *i*, which count spectral peaks. No letter has a known meaning.
+These are not the [published coda vowels](https://doi.org/10.1162/opmi.a.252) *a* and *i*, which count spectral peaks. No letter or symbol has a known meaning.
+
+## Sound and rhythm together
+
+A symbol is a letter plus a mark for the time to the next click: `b` under 75 ms, `s` under 160, `m` under 290, `l` longer, `.` for the last click and `+` for a last click that comes late. These are the marks of our [first alphabet](https://huggingface.co/datasets/crimeacs/OpenWhale). The limits are ours. A seventh mark there, for a lone click, does not occur here, because we kept calls of three clicks or more.
+
+- **27 of 30 symbols** were used at least five times in each of the three areas. The other three are late endings, which are rare.
+- **Sound and rhythm are nearly separate.** The mark tells .04 to .13 bits about the letter, which itself carries about 2 bits. Much of that comes from calls that keep one letter: with letters shuffled inside each call it is .03 to .11. The rest is small but beyond chance (p from .001 to .003).
+- **An example.** Two calls of Atwood are both written E E E E E by sound. Going down the marks are `s s b b .` (1+1+1+1+1 rhythm), going up `l l m m .` (1+1+3). Here the rhythm differs, not the sound.
 
 ## The difference that our recipe made
 
