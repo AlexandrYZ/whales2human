@@ -2,7 +2,7 @@
 
     python3 first.py count          hours with large and with small whales, not their order
     python3 first.py power          each week turned round in time at random, then large whales planted that come later
-    python3 first.py development | score"""
+    python3 first.py development | score | summer"""
 import csv
 import gzip
 import sys
@@ -14,6 +14,7 @@ HERE = Path(__file__).resolve().parent
 TRAINS = HERE.parent / "deep-gulf" / "trains.csv.gz"
 TEST = tuple(f"{d}_{s}" for d, l in (("dep02", ("s1", "s3", "s6", "s7", "s9_2")), ("dep03", ("s1", "s3", "s6", "s7", "s9")), ("dep04", ("s3", "s6", "s7", "s9"))) for s in l)
 DEVELOPMENT = ("dep01_s6",)
+SUMMER = "dep01_s1", "dep01_s3", "dep01_s7"                  # no vote
 LARGE, SMALL, LAGS = 4.0, 3.4, (1, 12)                      # ms between the pulses of a click; hours
 
 
@@ -151,4 +152,4 @@ def score(recorders):
 
 if __name__ == "__main__":
     c = sys.argv[1]
-    {"count": count, "power": power, "score": score, "development": score}[c](DEVELOPMENT if c == "development" else TEST)
+    {"count": count, "power": power, "score": score, "development": score, "summer": score}[c]({"development": DEVELOPMENT, "summer": SUMMER}.get(c, TEST))

@@ -10,7 +10,7 @@ Owner @abarsegov, with a Claude Code agent. [Plan](../../experiments/who-comes-f
 | **1 to 12 hours, planned** | **9.2%** | **8.5%** |
 | 25 to 72 hours | 7.0% | 7.0% |
 
-465 hours with a large whale in 158 weeks at five places, November 2018 to June 2020. Four other limits of size or pace give -0.04 to +0.12, single places +0.01 to +0.33, and 0 lies inside all of them ([output](../../experiments/who-comes-first/test.txt)).
+465 hours with a large whale in 158 weeks at five places, November 2018 to June 2020. Four other limits of size or pace give -0.04 to +0.12, single places +0.01 to +0.33, and 0 lies inside all of them ([output](../../experiments/who-comes-first/test.txt)). Summer 2018 at S1, S3 and S7, no vote: +0.09 (-0.41 to +0.58), too few small whales there to tell ([output](../../experiments/who-comes-first/summer.txt)).
 
 **Do the two sizes come together?** Not shown either. Small whales are heard in 8.8% of the hours within 12 hours of a large one and in 6.3% three to ten days away, ratio 1.40 (0.98 to 1.97).
 
@@ -18,4 +18,4 @@ Owner @abarsegov, with a Claude Code agent. [Plan](../../experiments/who-comes-f
 
 **What would reopen it:** several recorders a few kilometres apart, so that a whale can be followed on its way to another.
 
-Replay: `cd experiments/who-comes-first && python3 first.py count`, `power`, `development`, `score`, a few seconds each. Source: [SRHGOM](../../SOURCES.md#srhgom-gulf-rockhopper-recordings).
+Replay: `cd experiments/who-comes-first && python3 first.py count`, `power`, `development`, `score`, `summer`, a few seconds each. Source: [SRHGOM](../../SOURCES.md#srhgom-gulf-rockhopper-recordings).
