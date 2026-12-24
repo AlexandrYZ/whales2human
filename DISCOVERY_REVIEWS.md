@@ -3466,3 +3466,5 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 
 
 *Reviewed 2026-12-23 in [#1836](https://github.com/DenisSergeevitch/whales2human/pull/1836). No discovery changed. [T03 · Anticipated ending](theories/failed/anticipated-ending.md) finds that a caller's remaining duration can be forecast at its third click (+21.0%, +18.7%, exploratory, spent dates, mostly opening span) and that this forecast does not help predict the tag wearer's next start (−1.34%, −0.01%). No check is claimed: the caller pattern sits beside W04 on reused dates and the listener forecast failed.*
+
+*Reviewed 2026-12-23 in [#2505](https://github.com/DenisSergeevitch/whales2human/pull/2505). No discovery changed. [T03 · Context and continuation](theories/failed/context-continuation.md) finds that a call made more predictable by its context is not shorter (−1.22%, −2.98%), and leaves undecided whether another voice's unexpectedly long call lengthens the wearer's next one (+3.96%, −6.38%, 29 later cases). Reused dates; the progress bar stays where it is.*
