@@ -11,9 +11,8 @@ HERE = pathlib.Path(__file__).parent
 CLEAN, OPEN, RISE, OVER = -24., .50, 5., 4.
 APART, LOOKS = 6 * 3600., 3
 BAR = 2 / 3
-PLACES = {r["deployment"]: r for r in csv.DictReader(open(HERE / "deployments.csv"))}
-DEPTH = {d: float(r["depth_m"]) for d, r in PLACES.items()} | {"dep01_s6": 685.}
-DIVES = {d: float(r["dives_seen"]) for d, r in PLACES.items()} | {"dep01_s6": .66}       # q of plan.md
+PLACES = {r["deployment"]: r for r in csv.DictReader(open(HERE / "deployments.csv"))} | {"dep01_s6": dict(place="S6", depth_m=685, dives_seen=.66)}       # the last one is the practice recorder
+DEPTH, DIVES = [{d: float(r[k]) for d, r in PLACES.items()} for k in ("depth_m", "dives_seen")]
 TEXT = ("deployment", "file", "kind", "gaps")
 
 
