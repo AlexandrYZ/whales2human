@@ -1,6 +1,6 @@
 # Eleven wrong suggestions on 35 supported first-day calls
 
-[Plan 9d410503d](id-calfarrival-plan.md) · [Cells](id-calfarrival-cells.csv) · [Day omissions](id-calfarrival-summary.csv) · [Code](id_calfarrival.py)
+[Plan b41242457](id-calfarrival-plan.md) · [Cells](id-calfarrival-cells.csv) · [Day omissions](id-calfarrival-summary.csv) · [Code](id_calfarrival.py)
 
 The [#2333](https://github.com/DenisSergeevitch/whales2human/pull/2333)
 shape rule exceeds its 10% false naming ceiling on first appearances
@@ -60,7 +60,7 @@ The original S01 test included only post-2005 queries and found six
 errors in 33 supported first-ID cases. Here the workbook supplies
 types, labels and templates and includes 2005 queries. The change
 cannot be attributed solely to 2005. A post-score inventory check
-also explains why the local S01 geometry audit (8b72aaa94)
+also explains why the [S01 geometry audit](id-calfgeometry.md)
 requires care. Native unit F type 6I has only one single label
 (5703, 17 calls) and two pooled calls. It never has competing names.
 This removes the S01 6i challenge from supported comparisons.
@@ -80,6 +80,6 @@ all template acceptance balls by squared distance. It reproduces
 both primary denominators and error counts.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_calfarrival.py ../inputs
+python3 -IB experiments/id_calfarrival.py ../inputs
 git diff --exit-code -- 'experiments/id-calfarrival-*.csv'
 ```

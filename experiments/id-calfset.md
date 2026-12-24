@@ -31,6 +31,8 @@ Both [#1275](caller-by-type/plan.md) rules therefore abstain on all
 
 [Repeated offers](id-calfrepeat.md) of 5703 and 5727 passed the gate on both 6i dates. Neither name is possible for the pooled calls. [Removing one historical date at a time](id-calfgeometry.md) eliminated both February errors in one split along with seven correct offers. Both March errors persisted in every split.
 
+[Native workbook labels](id-calfarrival.md) give 11 false suggestions on 35 supported first-day calls from four single IDs. The 6I cell has only one named candidate in the workbook. The contrast with S01 involves overlapping recordings.
+
 ## Initial bounds before the verified replay
 
 The first local copies contained download errors. [#1950](caller-truth-screen.md) reported 146 additional pooled links among zero-ID rows without publishing their row keys. The first pass therefore treated their dates and matched controls as unknown.
