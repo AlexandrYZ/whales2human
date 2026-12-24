@@ -47,7 +47,7 @@ print('6. Answers shuffled within the date, 20,000 times')
 dt = np.array([r['date'] for r in d]); P, xr, _ = g.prep(d, 'A'); obs = np.sum((y - P @ y) * x); c = 0
 for _ in range(20000):
     z = x.copy()
-    for k in set(dt): i = np.where(dt == k)[0]; z[i] = z[rng.permutation(i)]
+    for k in dict.fromkeys(dt): i = np.where(dt == k)[0]; z[i] = z[rng.permutation(i)]
     c += np.sum((y - P @ y) * z) >= obs - 1e-9
 print('  as high in %d' % c)
 print('7. One record a departure, or one a date, drawn 2,000 times')
@@ -94,3 +94,19 @@ for r in d:
     t = raw[r['dep']]; pat = '|'.join(re.escape(k) for k in sorted({r['bird'], *back[r['bird']]}, key=len, reverse=True)).replace('lauffuss', 'lauffu')
     h = lambda s: bool(re.search(r'(?<![a-z])(' + pat + ')', s.lower())); c[h(t['DepCallsRes'] + ', ' + t['RecCallsRes']), h(t['Fliers'])] += 1
 print('  answered and flew %d, answered and stayed %d, silent and flew %d, silent and stayed %d' % (c[True, True], c[True, False], c[False, True], c[False, False]))
+# ---- rows 14 and 15 were added on 24 December 2026 after a second agent's review ----
+print('14. Without the five neighbours that other columns show to be mate or family (check.py, 2a): did another bird fly that is no companion of the starter?')
+KIN = {frozenset(p) for p in (('besenstiel', 'olga'), ('einstein', 'emu'), ('semibear', 'kokosnuss'), ('hedwig', 'sturmwind'))}
+K = [r for r in d if frozenset((r['focal'], r['bird'])) not in KIN]; print('  left %d; %s' % (len(K), tab(K)))
+def another(r, own):   # own: a companion of the NEIGHBOUR counts as another bird too
+    return any(b not in (r['bird'], r['focal']) and frozenset((r['focal'], b)) not in KIN and not ties.close(r['focal'], b, r['date'])
+               and (own or not ties.close(r['bird'], b, r['date'])) for b in rows[r['dep']]['flew'])
+for own, name in ((True, 'the neighbour\'s own companions counted'), (False, 'the neighbour\'s own companions not counted')):
+    for v in (True, False): q = [r for r in K if another(r, own) == v]; print('  %-46s %-4s %d records, %s' % (name, 'yes' if v else 'no', len(q), tab(q)))
+    held('  this yes or no held equal', np.array([float(another(r, own)) for r in K]), K)
+print('15. A small study: n answering and n silent listeners, all independent, shares as in test A; how often is Fisher\'s two-sided p < .05?')
+from math import comb
+def fisher(a, b, n):
+    w = [comb(n, i) * comb(n, a + b - i) if 0 <= a + b - i <= n else 0 for i in range(n + 1)]; return sum(v for v in w if v <= w[a]) / sum(w)
+for n in (5, 6, 7, 10, 13):
+    print('  %2d and %2d: %.0f%%' % (n, n, 100 * sum(comb(n, a) * (22 / 28) ** a * (6 / 28) ** (n - a) * comb(n, b) * (5 / 32) ** b * (27 / 32) ** (n - b) for a in range(n + 1) for b in range(n + 1) if fisher(a, b, n) < .05)))
