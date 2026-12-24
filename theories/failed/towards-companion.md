@@ -15,7 +15,7 @@
 ## Checks
 
 - Without any one group: -1.9% to +0.0%. The next 40 minutes, two or three hours: -0.8% to +0.2%. Four or six satellites and blocks of 3 to 24 hours change nothing.
-- 78% of the 120 pairs of strangers reach the real gain.
+- 79% of the 120 pairs of strangers reach the real gain. (First printed as 78%: the strangers were drawn in an order that changed at every start. The order is fixed since 24 December.)
 - A second program sharing no code gives the same 762 moments, -0.81% and a weight of -0.008. With the way of another six hours as chance, p = .85.
 
 - **Power corrected** after an internal review ([review.py](../../experiments/towards-companion/review.py)). The plan planted the pull along the very cue that is tested, and found .1 in 45% and .2 in all tries. The cue is up to 45 minutes old. Planted along the true way, .1 is found in 24 to 30%, .15 in 64 to 70%, .2 in 90%.

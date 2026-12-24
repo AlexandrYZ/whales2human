@@ -41304,7 +41304,7 @@ P="$D/env/bin/python"; E=experiments/towards-companion; G="$D/GOC/gps.csv"
 "$P" $E/review.py "$D"
 ```
 
-About three minutes in all on six cores. Expect -0.8%, p .93, `not shown`.
+About three minutes in all on six cores. Expect -0.8%, p .93, `not shown`. `--plan` now gives 2% and 11% for the strangers, where [plan-output.txt](towards-companion/plan-output.txt), kept as it was before the score, has 4% and 12%: the order of the draws is fixed since 24 December.
 
 ## Companion course
 
@@ -41320,7 +41320,7 @@ P="$D/env/bin/python"; E=experiments/companion-course; G="$D/GOC/gps.csv"
 "$P" $E/review.py "$D"
 ```
 
-Under two minutes in all. Expect -1.1%, p .90, `not shown`.
+Under two minutes in all, `--plan` about three more. Expect -1.1%, p .90, `not shown`. `--plan` now counts 353 moments of strangers where [plan-output.txt](companion-course/plan-output.txt), kept as it was before the score, has 351: the order of the draws is fixed since 24 December.
 
 ## Last minute new pair
 
@@ -42307,4 +42307,6 @@ python experiments/course-map/recount.py "$A" "$C" "$R"
 python experiments/rise-faster/recount.py "$D/GOC" "$A"
 ```
 
-Each test has its own replay section in `experiments/README.md` at the commit linked in the table.
+Each test has its own replay section in this file.
+
+**All repeated on 24 December 2026.** We ran the 95 commands of the 19 tests again from freshly downloaded, hash-checked inputs, on the whole records. 91 print only lines that are in the saved outputs. One more differs only in a line with the load of the computer. The other three (`strangers.py` of Towards companion and `--plan` of that test and of Companion course) drew made-up neighbours in an order that changed at every start. The order is fixed now, each gives the same in two starts, and no score or verdict uses these numbers.

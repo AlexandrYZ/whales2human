@@ -79,7 +79,7 @@ def strangers(a):
     for r in R0:
         enc.setdefault(r["b"], r["enc"])
     fake = []
-    for b in {r["b"] for r in R0 if any(n["d"] < NEAR for n in r["near"].values())}:
+    for b in sorted({r["b"] for r in R0 if any(n["d"] < NEAR for n in r["near"].values())}):   # sorted on 24 December: a bare set draws differently at every start
         v = T[b]
         for q in np.unique(v[:, 0] // BLOCK):
             k = np.flatnonzero(v[:, 0] // BLOCK == q)

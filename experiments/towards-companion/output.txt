@@ -21,7 +21,7 @@ $ extra.py way gps.csv
   blocks of 24 hours                           -0.8% of the error, by chance -0.2%, p 0.928, weight -0.008, 762 moments in 6 encounters
 
 $ strangers.py gps.csv
-real gain -0.81%; strangers set beside each other, 120 seas: median -0.14%, 95% +2.41%; 78% of them reach the real one
+real gain -0.81%; strangers set beside each other, 120 seas: median -0.02%, 95% +2.25%; 79% of them reach the real one
 
 $ recount.py gps.csv   (both forecasts)
 course: 948 moments, gain -1.12%, weight +0.021; with the cue of another block -0.24%, p 0.938
