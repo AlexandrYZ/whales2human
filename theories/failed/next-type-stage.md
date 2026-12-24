@@ -34,7 +34,7 @@ The own calls do nearly all the work. Where the last types of the two whales dif
 
 *Seen after the score.* On two days the forecast learned from the other whales is wrong. On `sw103` the calls on the way down are mostly `5R3` and `4R2`, elsewhere mostly `5R1`. On `sw115` most calls are `5R1` while the whale is deep but not steeply sinking, which on other days hardly happens. Without these two days the stage saves +.048 (+.019 to +.078), and the other whale −.004 (−.012 to +.002). Leaving them out was our choice after looking, so this is a lead only.
 
-[T-1947](../current/way-down.md) had found that not every whale goes down with the same type. This is what it costs a forecast: **which type belongs to which stage has to be learned from the whale itself.** [T-2265](memory-or-dive.md) by @solucas1 saw the dive save .08 bits, on calls of the tagged whales only, with kinds made from rhythm and other days in the mix. For the tagged whales alone we get −.014 (−.152 to +.073) on 12 days.
+[T-1947](../current/way-down.md) had found that not every whale goes down with the same type. This is what it costs a forecast: **which type belongs to which stage has to be learned from the whale itself.** [T-2265](memory-or-dive.md) by @solucas1 saw the dive save .08 bits, on calls of the tagged whales on 11 days, with kinds made from rhythm. For the tagged whales alone we get −.014 (−.152 to +.073) on 12 days.
 
 ## Could another way to draw it change the answer?
 
