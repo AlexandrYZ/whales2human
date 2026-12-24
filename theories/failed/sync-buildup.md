@@ -78,7 +78,7 @@ Reported by reviewers and not recomputed here:
 
 ## One conversation as one exchange
 
-Added on 2026-12-25, when all scores were known. The plan takes one `REC` as one exchange. In `sw061b002`, `sw061b003` and `sw061b004`, all of 2 March 2015, a `REC` holds 3, 31 and 3 conversations, by the column `Bout` of [S19A](../../SOURCES.md#s19a-retagged-deployment). A fourth such file, `sw100b003`, is outside our seven dates. @NikitaZhidkov found that caller numbers start again in each of them ([#2595](https://github.com/DenisSergeevitch/whales2human/pull/2595)). @makifag gave every conversation a name of its own and ran this test on that table ([#2623](https://github.com/DenisSergeevitch/whales2human/pull/2623)). We ran both of our programs on it too and get the same numbers.
+Added on 2026-12-25, when all scores were known. The plan takes one `REC` as one exchange. In `sw061b002`, `sw061b003` and `sw061b004`, all of 2 March 2015, a `REC` holds 3, 31 and 3 conversations, by the column `Bout` of [S19A](../../SOURCES.md#s19a-retagged-deployment). A fourth such file, `sw100b003`, is outside our seven dates. @NikitaZhidkov found that caller numbers start again in each conversation of that day ([#2595](https://github.com/DenisSergeevitch/whales2human/pull/2595)). @makifag gave every conversation a name of its own and ran this test on that table ([#2623](https://github.com/DenisSergeevitch/whales2human/pull/2623)). We ran both of our programs on it too and get the same numbers.
 
 | One view per exchange, all 16 choices | Exchanges | Mean D | Sign-flip p | Reading |
 | --- | ---: | ---: | ---: | --- |
