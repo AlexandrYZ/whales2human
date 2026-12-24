@@ -1,0 +1,83 @@
+# Plan · Is a whale that makes a fast call on its way down in the Gulf of Mexico too?
+
+@Tenischev with Claude Code (Claude Opus 5.6) · 24 December 2026 · fixed before we opened any recording of the test
+
+## Question
+
+Off Dominica a fast call goes with a dive. Fast means that the first five clicks take less than half a second ([W02](../../discoveries/dive.md)). Of 281 such calls on tagged whales 98% were made below 10 m on the way down, against 17% of 574 slower ones ([T-1947](../../theories/current/way-down.md)). The caller was deeper a minute later after 32 of 32 against 5 of 37 ([T-2054](https://github.com/DenisSergeevitch/whales2human/pull/2054)). All these whales belong to one community. In the Pacific we found no sign of the link, but too few callers of known depth to decide ([T-2639](../../theories/current/pacific-fast-start.md)).
+
+The sperm whales of the Gulf of Mexico are a population of their own. Deep recorders there hear every click twice, straight and off the sea surface. The second comes later the deeper the whale is. So one call tells a deep caller from one near the surface, and the clicks around it tell which way the whale moves.
+
+**Is a Gulf whale that makes a fast call on its way down?** The acoustic distinction is the time from the first to the fifth click. The forecast is made at the last click. The behaviour is the caller's own depth and way at that moment. No listener is studied. If the link holds here, it is more than a habit of Dominica and a listener could use it elsewhere. If not, the fast start belongs to one kind of call of one community.
+
+## What was seen before this plan
+
+- **Practice: S6, May to September 2018** (`dep01_s6`, 3,064 hours). Every rule below was set there. It holds 154 calls, 68 of them readable, in 12 encounters ([practice-calls.csv](practice-calls.csv)). Most fast callers were near the surface. In one hour of 16 September whales made fast calls while they hunted hundreds of metres down, and while they came up. We saw no clear case of a fast call at the start of a dive. So **our own bet is that the link does not carry over.**
+- **Others in the test recordings.** @ponikarovskii took 20 pieces of four minutes at S1, S3 and S7 in summer 2018 ([T-1765](https://github.com/DenisSergeevitch/whales2human/pull/1765)). @abarsegov read the start of every hour for the pace of hunting clicks ([T-2666](../../discoveries/pace-hours-apart.md)). We know their pages. Neither speaks of calls and depth.
+- **By us, nothing.** We have the list of files with sizes and check sums and opened no recording of the test.
+
+## Recordings
+
+Rockhopper recorders of BOEM, Cornell University and WHOI, [doi:10.25921/5zsb-7z22](https://doi.org/10.25921/5zsb-7z22) ([SRHGOM](../../SOURCES.md#srhgom-gulf-rockhopper-recordings)): one microphone 10 m above the bottom, 197,368 samples a second, files of an hour. The test is the 17 deployments of [deployments.csv](deployments.csv), 68,286 files from May 2018 to June 2020 in water of 440 to 2,148 m, read in that order. S9 from 2 April 2020 on is left out because its files hold the sound of S7 of 2018 ([#2700](https://github.com/DenisSergeevitch/whales2human/pull/2700)), and `dep01_s9_1` because it lay in 53 m of water.
+
+Reading stops at the end of the list, or at 05:00 UTC on 25 December. A deployment that is not finished then is dropped. While reading we look only at counts of votes (`score.py --count`), never at an echo.
+
+## Test
+
+**Encounter**: calls less than 6 h apart at one recorder. **Vote**: in each encounter one fast call and one slower one, the *cleanest* of its kind. That is the call with the lowest clutter before its clicks (rule 5), so nothing that comes after a click decides which call votes.
+
+Each voting caller gets one word:
+
+| Word | Condition |
+| --- | --- |
+| no echo | the caller is near the surface (at S6 within about 25, 50 or 70 m of it, if it is 1, 2 or 3 km away), or its echo is too weak to hear |
+| down, level, up | an echo is heard, and the clicks around the call show that its delay grows, stays or shrinks |
+| way unknown | an echo is heard, but the clicks around do not tell |
+
+**How many dives would we miss?** An echo can be too weak, too early or too late. So we measure it. Whales that hunt are hundreds of metres deep: on the practice recorder our rule hears the echo of 50 of 121 (41%, [hearing-practice.csv](hearing-practice.csv)). The program [hearing.py](hearing.py) repeats this on the recordings of the test, for each place with 50 or more such whales, else for all together. This share is multiplied by the share of *Dominica-like dives* that fall into our window and are steep enough (column `dives_seen` of deployments.csv: callers 18 to 285 m deep that sink at 0.4 to 1.55 m/s, as in the figure of T-1947, spread evenly over depth, speed and the area within 4 km). The product, averaged over the fast votes, is **S**. Calls spread their sound more evenly than hunting clicks, so S should be too low rather than too high.
+
+| Verdict | Condition |
+| --- | --- |
+| **Carries over** | fast callers go down more often than slower ones (one-sided Fisher p ≤ .05), and at least 2/3 of the fast callers whose way is known go down |
+| **Does not carry over** | even with every "way unknown" counted as a dive, the upper 95% limit (Clopper–Pearson) of the share of fast callers going down, divided by S, is below 2/3 |
+| **Undecided** | anything else, or if the count with the eye's reading of the echoes (rule 7) gives another verdict |
+
+With 100 votes of each kind, S = .30 to .35 and a way that is known for seven callers in ten, a tie as strong as off Dominica (.97 against .35) would pass in 82 to 88% of tries. If 10% of callers go down after either kind, the verdict is "does not carry over" in 99%. The practice recorder gave eight fast votes and six slower ones in 3,064 hours.
+
+**The strongest rival** if fast callers do go down: whales that begin a dive may simply make all their calls faster, or the fast callers are another group. If they do not: the test is blind. That is what S is for. A second bounce (bottom, surface, microphone) of a whale near the surface can pass for a deep whale. The end of the window (rule 5) keeps it out.
+
+**Without a vote:** the count without the look, with cleaner calls only (clutter of −27 dB or less), with later echoes counted too, with calls most like Dominica's 5R1 (five clicks in 250 to 500 ms, longest gap at most 1.6 times the shortest), by place and by season, over all readable calls (intervals from resampled encounters), and with time turned round. Also the way of all deep callers, fast and slower.
+
+**Recount.** A second program, written from this text and not from the first one, reads the voting calls again.
+
+## Method in full
+
+*Times are in seconds from the start of a file. A step is 12 thinned samples, 0.2432 ms.*
+
+**1. What is read** ([scan.py](scan.py)). Of every file four pieces of 5,000,000 bytes (about 14 s) that begin at 0, 1/4, 1/2 and 3/4 of its bytes. A group of clicks in one of them that may be a call (rule 4, *hint*) opens the four minutes in which it starts (0 to 240 s, 240 to 480 s and so on), read with 2 s before and 7 s after. While such a stretch holds a hint, the stretches on both sides are read too, also across files. Calls count only from these stretches.
+
+**2. Clicks** ([whale.py](whale.py)). Thin the sound by four (low pass at 20.5 kHz, 56 taps, Kaiser window with beta 6) and pass what lies above 2.5 kHz (Butterworth, order 4, forward only). Average the energy over 10 samples. The *level* of a step is its largest value over the noise, in quarter dB from 0 to 63.75. The noise is the median of every seventh step within 4,112 steps (1 s) on either side, taken every 1,028 steps and interpolated. A click is the highest point within 4 ms either way, 18 dB or more above the noise. Its shape is 444 samples from 48 before the peak, scaled to its largest value.
+
+**3. Rows of clicks of one whale.** Two clicks are *alike* if their shapes (samples 10 to 400) correlate by .65 or more at the best shift of up to 6 samples. If that is below .72, shifts are also tried that lay the main pulse of one on another pulse of the other (up to two pulses of 55% of the height or more, at least 30 samples away, 3 samples either way). These must be better by .08. Every click is tied to the next one that is alike, 12 to 600 ms later and within 9 dB. One up to 40 ms after that wins if its likeness is higher by .1. If two clicks are tied to the same one, the more alike keeps it. Gaps are corrected by the shifts.
+
+**4. Calls.** A row of 4 to 20 clicks with a median gap of 40 to 300 ms that *stands alone*: no click within 9 dB of its median level, up to 600 ms before its first or after its last click, is alike to its first, middle or last click. Its *colour* is the louder of the bands 25 to 40 and 40 to 60 kHz less the louder of 6 to 10 and 10 to 16 kHz (512 samples of the raw sound from 128 before the peak, Hann window, median over the clicks). It must be −7 dB or less, because dolphins lie above. Neighbouring gaps change by a factor below e^.75, with one exception allowed.
+
+- A **call** has 5 to 9 clicks, a median level of 24 dB or more and gaps of 30 to 500 ms. Rows of ten clicks and more are left out, because off Dominica the fast ones among them are made at the surface.
+- **Fast**: the first four gaps add up to less than 500 ms, the limit of W02. **Slower**: 500 to 850 ms, and not evenly spaced with a median gap of 150 ms or more. Evenly spaced means that every gap lies within .13 (natural logarithm) of the median gap, its double or its triple. Longer rows are mostly pieces of ordinary clicking.
+- A **hint** has 4 to 20 clicks, 21 dB, no gap below 30 ms, a median gap below 200 ms, first four gaps of at most 850 ms (three gaps: 640 ms), and is not evenly spaced with a median gap of 140 ms or more.
+
+**5. The caller's own echo.** Lay the level after each click of the call one above the other, each click at its highest step within 3 steps. At every delay take the mean energy of 8 steps (1.95 ms) from there on, relative to the median level of the call. Leave out the surroundings of all clicks not more than 9 dB fainter than the call, except within 18 steps of the click itself: from 8 steps before to 123 after (62 after clicks more than 6 dB fainter). At least 6 of the 8 steps must remain. The value of a delay is the 30% point over the clicks: number ceil(.3 n) from below, with n at least 3 and at least 60% of the clicks.
+
+- The *rise* is the value less the median of the values 20 to 163 steps before and after it, from step 57 on, at least 60 of them. The echo is the highest rise among delays whose value is the highest within 16 steps either way.
+- The *window* runs from 21 ms to ((x² + 9H²)^½ − (x² + H²)^½) / 1.5 ms with x² = 34,000 H, at most 400 ms. H is the depth of the microphone in metres. Because the water bends sound down, a whale at the surface is heard straight only to about x. Nearer than that, its second bounce comes after the window. It ends at 125 ms at S7, 242 at S6, 256 at S3 before it was moved, and 400 at the deeper places.
+- *Clutter* is the highest value in the window when the same is read with delays **before** the clicks, where no echo can be. A call is **readable** if its clutter is −24 dB or less and half of the delays in the window have a value. An echo is **heard** if its rise is 5 dB or more and its value 4 dB or more above the clutter.
+
+On the practice recorder the rule is fooled with time turned round in 9 of 194 readings of hunting whales. Of echoes that we added to calls without one, at −14, −17, −20 and −23 dB, it hears 64, 70, 55 and 32%.
+
+**6. The caller's way** ([direction.py](direction.py)). Take all clicks within 45 s of the middle of the call, down to 8 dB below its level, at most 300 (evenly thinned) and at least 15. In bins of 4 steps (.973 ms) take the mean level, capped at 16 dB, less the mean of the bins 14 to 4 before and 6 to 19 after. Bins from 2 before to 7 after another click not more than 8 dB fainter are left out. A line d + v t starts within 3 ms of the call's own echo, v runs from −2.5 to 2.5 ms/s in steps of .1. Its score is the sum along it over the root of the number and over the root mean square of all values, averaged over three neighbouring delays, times the root of 3. It needs 30% of the clicks. The way is known if the best score is 6 or more and the same reading before the clicks stays below 6. **Down**: v is .3 ms/s or more, at the recorders above 1,000 m of depth .2, where a dive changes the delay less. **Up**: the same with a minus sign. **Level**: between.
+
+**7. A blind look** ([cards.py](cards.py)). Two pictures for each voting call, in random orders, without place, date or what the program found. On the first the agent decides whether the marked clicks are a call: a group that stands by itself, not a piece of a train or clicks of several whales. If not, the next cleanest call of that encounter and kind takes its place, up to the third. On the second, which does not show the kind of call, it writes down "echo", "none" or "cannot tell". For the count with the eye's reading an echo is where the eye says so. Where the program heard none, the way is unknown.
+
+**8. Hunting whales** for S. In the stretches that were read: clicks tied as in rule 3 to the first one that is alike, .3 to 1.2 s later. From each start of such a train the first eight clicks, if the median gap is .35 to 1 s, every gap lies within a factor e^.2 of it, the gaps scatter by 2 ms or more (some days hold a machine with an exact beat, [T-2727](https://github.com/DenisSergeevitch/whales2human/pull/2727)) and the colour is −7 dB or less. Clicks 3 to 7 are read as a call of 24 dB or more would be, with delays up to 900 ms. At most six trains from a stretch, drawn at random.
+
+Python 3 with numpy, scipy, numba and soundfile. `scan.py OUT 8 dep02_s1 ...`, `collect.py OUT calls.csv`, `cards.py`, `hearing.py`, `direction.py`, `score.py`.

@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""Votes and verdict of plan.md from calls.csv, looks.csv, ways.csv and hearing.csv. Needs scipy.
+
+    python3 score.py --count [calls.csv]    how many encounters can vote, nothing about echoes
+    python3 score.py                        the count
+"""
+import csv, pathlib, sys
+from scipy.stats import beta, fisher_exact
+
+HERE = pathlib.Path(__file__).parent
+CLEAN, OPEN, RISE, OVER = -24., .50, 5., 4.
+APART, LOOKS = 6 * 3600., 3
+BAR = 2 / 3
+PLACES = {r["deployment"]: r for r in csv.DictReader(open(HERE / "deployments.csv"))}
+DEPTH = {d: float(r["depth_m"]) for d, r in PLACES.items()} | {"dep01_s6": 685.}
+DIVES = {d: float(r["dives_seen"]) for d, r in PLACES.items()} | {"dep01_s6": .66}       # q of plan.md
+TEXT = ("deployment", "file", "kind", "gaps")
+
+
+def load(path):
+    R = [{k: v if k in TEXT else float(v) if v not in ("", "None") else None for k, v in r.items()} for r in csv.DictReader(open(path))]
+    return sorted(R, key=lambda r: (r["deployment"], r["clock"]))
+
+
+def key(r): return f"{r['file']}@{r['start']:.4f}"
+
+
+def readable(r, clean=CLEAN): return r["clutter"] is not None and r["clutter"] <= clean and r["open"] >= OPEN
+
+
+def heard(r): return r["ms"] is not None and r["rise"] >= RISE and r["db"] >= r["clutter"] + OVER
+
+
+def fooled(r): return r["back_ms"] is not None and r["back_rise"] >= RISE and r["back_db"] >= r["top"] + OVER
+
+
+def encounters(R):
+    """Number them: calls of any kind less than 6 h apart at one recorder."""
+    n, last = -1, None
+    for r in R:
+        if last is None or last["deployment"] != r["deployment"] or r["clock"] - last["clock"] >= APART: n += 1
+        r["encounter"] = n; last = r
+    return R
+
+
+def ballots(R, clean=CLEAN, looks=LOOKS):
+    """For each encounter and kind the cleanest readable calls, the cleanest first."""
+    B = {}
+    for r in R:
+        if readable(r, clean): B.setdefault((r["encounter"], r["kind"]), []).append(r)
+    return {k: sorted(v, key=lambda r: (r["clutter"], r["clock"]))[:looks] for k, v in B.items()}
+
+
+def votes(R, eye=None, **a):
+    """The cleanest call of each kind in each encounter that the blind look took for a call."""
+    V = {}
+    for k, C in ballots(R, **a).items():
+        for r in C:
+            if eye is None or eye.get(key(r)) == "call": V[k] = r; break
+    return V
+
+
+def limits(k, n): return (beta.ppf(.025, k, n - k + 1) if k else 0., beta.ppf(.975, k + 1, n - k) if k < n else 1.) if n else (0., 1.)
+
+
+def compare(name, V, f):
+    (a, n), (b, m) = [(sum(bool(f(r)) for (e, k), r in V.items() if k == q), sum(k == q for e, k in V)) for q in ("fast", "slower")]; p = fisher_exact([[a, n - a], [b, m - b]], "greater")[1] if n and m else 1.
+    print(f"{name}: fast {a} of {n} ({limits(a, n)[0]:.0%} to {limits(a, n)[1]:.0%}), slower {b} of {m} ({limits(b, m)[0]:.0%} to {limits(b, m)[1]:.0%}), p = {p:.2g} that fast is not higher"); return a, n, b, m, p
+
+
+def verdict(V, way, seen, loud=True):
+    """seen: share of Dominica-like dives that this test would notice, for each fast vote."""
+    W = lambda r: way.get(key(r), "cannot tell") if heard(r) else "near"; say = compare if loud else lambda n, V, f: [sum(bool(f(r)) for (e, k), r in V.items() if k == "fast"), sum(k == "fast" for e, k in V), sum(bool(f(r)) for (e, k), r in V.items() if k == "slower"), sum(k == "slower" for e, k in V), 1.]
+    a, n, b, m, p = say("goes down for sure", V, lambda r: W(r) == "down"); c = say("goes down, or deep with its way unknown", V, lambda r: W(r) in ("down", "cannot tell"))[0]
+    told = [W(r) for (e, k), r in V.items() if k == "fast" and W(r) in ("down", "level", "up")]; most = limits(c, n)[1] / max(1e-9, sum(seen(r) for (e, k), r in V.items() if k == "fast") / max(1, n))
+    if loud: print(f"deep fast callers whose way is known: {len(told)}, going down {told.count('down')}, level {told.count('level')}, up {told.count('up')}\nfast callers on the way down at most: {most:.0%} (bar {BAR:.0%}), when this test notices {limits(c, n)[1] / most:.0%} of them")
+    return "carries over" if p <= .05 and told and told.count("down") >= BAR * len(told) else "does not carry over" if most < BAR else "undecided"
+
+
+def hearing(path):
+    """Share of hunting whales whose echo is heard: at each place with 50 or more, else at all places together."""
+    H = {}
+    for r in csv.DictReader(open(path)): h = H.setdefault(r["place"], [0, 0]); h[0] += int(r["heard"]); h[1] += int(r["readable"])
+    a, n = map(sum, zip(*H.values())); return lambda d: H[PLACES[d]["place"]][0] / H[PLACES[d]["place"]][1] if H.get(PLACES[d]["place"], [0, 0])[1] >= 50 else a / n
+
+
+if __name__ == "__main__":
+    path = next((a for a in sys.argv[1:] if not a.startswith("-")), HERE / "calls.csv"); R = encounters(load(path))
+    if "--count" in sys.argv:
+        B = ballots(R); print(len(R), "calls,", sum(readable(r) for r in R), "readable, in", len({r["encounter"] for r in R}), "encounters. Can vote:", {q: sum(k[1] == q for k in B) for q in ("fast", "slower")}); sys.exit()
+    J = list(csv.DictReader(open(HERE / "looks.csv"))); eye, saw = {r["call"]: r["eye"] for r in J}, {r["call"]: r["echo"] for r in J}; way = {r["call"]: r["way"] for r in csv.DictReader(open(HERE / "ways.csv"))}
+    share = hearing(HERE / "hearing.csv"); seen = lambda r: share(r["deployment"]) * DIVES[r["deployment"]]; V = votes(R, eye)
+    print(len(R), "calls,", sum(readable(r) for r in R), "readable, in", len({r["encounter"] for r in R}), "encounters\n"); one = verdict(V, way, seen); print("by the program:", one, "\n")
+    print("with the eye's reading of the echoes"); by_eye = {k: dict(r, ms=r["ms"] or 0., rise=99. if saw[key(r)] == "echo" else -99., db=99.) for k, r in V.items()}; two = verdict(by_eye, way, seen); print("by the eye:", two, "\n\nVERDICT:", one if one == two else "undecided", "\n\nWithout a vote")
+    deep = lambda r: heard(r); compare("deep, whichever way", V, deep); compare("without the look: deep", votes(R), deep); compare("cleaner calls only (-27 dB): deep", votes(R, eye, clean=-27.), deep)
+    compare("a later echo counts as well", V, lambda r: heard(r) or (r["late_ms"] is not None and r["late_rise"] >= RISE and r["late_db"] >= r["late_clutter"] + OVER)); compare("time turned round", V, fooled)
+    like = lambda r: r["kind"] == "slower" or (r["clicks"] == 5 and r["first4"] >= 250 and max(g := [float(x) for x in r["gaps"].split()]) <= 1.6 * min(g)); compare("fast calls most like 5R1: deep", votes([r for r in R if like(r)], eye), deep)
+    for name, f in (("place", lambda r: PLACES[r["deployment"]]["place"]), ("season", lambda r: r["deployment"][:5])):
+        for x in sorted({f(r) for r in V.values()}): compare(f"  {name} {x}: deep", {k: r for k, r in V.items() if f(r) == x}, deep)
