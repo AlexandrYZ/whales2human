@@ -8,10 +8,13 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-24 | @vectorvp · [#2699](https://github.com/DenisSergeevitch/whales2human/pull/2699) | [T-2699 Size of an unrun listener test](theories/current/dive-order.md#a-listener-test-that-we-did-not-run) | Reuse Konrad, Frasier, Whitehead and Gero [S1645B](#s1645b-dominica-sighting-records) (`10b03068…`, CC0): time, whale, class, part and cluster of fluke photographs on 12 tag days, as in [#2023](https://github.com/DenisSergeevitch/whales2human/pull/2023). Reuse Assayag, Gero, Paradise and Diamant [S19A](#s19a-retagged-deployment) (`17b37605…`): start, `Focal`, `IDN` and click gaps of codas. Dives and hours on the whale from Jacobs et al. [S06](#s06-depth-and-posture) through our [dive](experiments/labels-use/dives.csv) and [deployment](experiments/behaviour-labels/deployments.csv) tables. Published: counts, clock offsets and lags of tagged whales. No rows and no call times. |
 | 2026-12-24 | @loglapa · [#2665](https://github.com/DenisSergeevitch/whales2human/pull/2665) | T-2665 · [Gap position and delayed following](theories/failed/paired-delay.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gap position and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S2665A](#s2665a-japan-release-search) checks availability. |
 | 2026-12-24 | @loglapa · [#2667](https://github.com/DenisSergeevitch/whales2human/pull/2667) | T-2667 · [Rhythm and changes in vertical pace](theories/failed/paired-surprise.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gap shares and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S2667A](#s2667a-kaikōura-release-search) checks availability. |
 | 2026-12-24 | @loglapa · [#2668](https://github.com/DenisSergeevitch/whales2human/pull/2668) | T-2668 · [Rhythm and later departure from pace](theories/failed/paired-horizon.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gap shares and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S2668A](#s2668a-regional-release-search) checks availability. |
 | 2026-12-24 | @loglapa · [#2670](https://github.com/DenisSergeevitch/whales2human/pull/2670) | T-2670 · [Closely spaced calls and pace matching](theories/failed/paired-context.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S2670A](#s2670a-azores-release-search) checks availability. |
+| 2026-12-24 | @vikzh · [#2701](https://github.com/DenisSergeevitch/whales2human/pull/2701) | [T-1488 · Three open verdicts](theories/current/fair-chance-replay.md#the-three-open-verdicts-settled) | No new data. Reuse Wensveen et al. and the 3S-2019-OPS field teams [S160W](#s160w-norway-2019-paired-tags) `Supplementary_data.Rdata` with the unchanged programs of T-581, T-617 and T-174, and Figure 5.7.6 of the SWSS report [S174G](#s174g-gulf-trio) with that of T-174. Both files matched their recorded SHA-256. Same recordings as the three pages. Only gains and counts are published, no source rows and no figure. |
+| 2026-12-24 | @NikitaZhidkov · [#2707](https://github.com/DenisSergeevitch/whales2human/pull/2707) | [T-2707 Ashore together](theories/failed/ashore-together.md) | New [S2707G](#s2707g-stranding-tables): five open stranding tables of the UK, France, the Netherlands, Belgium and the USA, read through GBIF. Date, place and species of sperm, baleen, beaked and pilot whales, 1970 to 2020. Published: counts, and date, rounded place and sex for the 19 near pairs of sperm whales. No sound, no recordings. |
 | 2026-12-24 | @loglapa · [#2658](https://github.com/DenisSergeevitch/whales2human/pull/2658) | T-2658 · [Stretched middle and brief slowdown](theories/failed/paired-minimum.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gap shares and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S2658A](#s2658a-gulf-deployment-search) checks availability. |
 | 2026-12-24 | @loglapa · [#2661](https://github.com/DenisSergeevitch/whales2human/pull/2661) | T-2661 · [Rhythm symmetry and earlier depth](theories/failed/paired-anchor.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gap symmetry and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S2661A](#s2661a-norway-release-search) checks availability. |
 | 2026-12-24 | @loglapa · [#2645](https://github.com/DenisSergeevitch/whales2human/pull/2645) | T-2645 · [Gap position and vertical paths](theories/failed/paired-bend.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gap position and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S2645A](#s2645a-dataverseno-inventory) checks availability. |
@@ -369,6 +372,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @boris-timofeenko · [#1685](https://github.com/DenisSergeevitch/whales2human/pull/1685) | [T-1685 Contrast or style between the calls of one clan](theories/current/contrast.md) | Reuse clan names, types, dates and gaps of [S02](#s02-pacific-codas) for calls with a named clan and a type. No new source and no source rows published. |
 | 2026-12-22 | @SeiOkami · [#1693](https://github.com/DenisSergeevitch/whales2human/pull/1693) | [W03 · First short gap](theories/current/w03-short-gap.md) | Reuses the published W03 case table, Sharma et al.'s pinned [S01](#s01-dominica-dialogues) start, intervals, count and local role for March rows 1784/1785 and 1917/1918, and the [#558 published candidate peak table](theories/failed/may-deadline.md#one-block-surviving-our-wider-search-selected-after-scoring) from Gubnitsky et al.'s [S04](#s04-may-recordings) May 20 excerpt. Versions in the [plan](experiments/w03-short-gap-plan.md). Publishes timing differences without source rows, worksheets or audio. |
 | 2026-12-23 | @SeiOkami · [#2345](https://github.com/DenisSergeevitch/whales2human/pull/2345) | [T-2345 · Stereo delay in unmarked tails](theories/current/stereo-tail-steering.md) | Reuse Paradise et al. and DSWP [S07](#s07-wham-clips), 219 pinned stereo WAVs, and Assayag, Gero, Paradise and Diamant’s [S19A](#s19a-retagged-deployment) table, both hash-verified. Align 218 crops, detect exact overlaps and compare normalized steering power before and after 388 marked clicks. One reused sw061b encounter. CC BY 4.0 audio, separate table terms unclear. No audio or source rows published. |
+| 2026-12-24 | @maksim201242 · [#2698](https://github.com/DenisSergeevitch/whales2human/pull/2698) | [T-2698 In the sound of 16 endings two clicks were never marked, and the forecast of W01 is right in all 16](theories/current/ending-sound.md) | Reuse. Sound: 20 of the clips 1204 to 1422 of Paradise and colleagues with the Dominica Sperm Whale Project, [S07](#s07-wham-clips), checksums in [clips.sha256](experiments/lead-runs/clips.sha256). Marks: the rows of these calls and of the calls around them in the table of Sharma, Gero and colleagues, [S01](#s01-dominica-dialogues). The table retagged by Assayag, Gero, Paradise and Diamant, [S19A](#s19a-retagged-deployment), for the whale with the tag. Whether the two unmarked clicks are listed elsewhere: S19A and the sheet `allcodas` of [S82R](#s82r-recording-identifiers), keys 4984 and 5062. Join of clips to rows after @egbred, [#748](theories/current/caller-audio.md). Compared with @egbred's measurement of direction in the discussion of [#348](https://github.com/DenisSergeevitch/whales2human/pull/348). Read: Sharma and colleagues 2024, Methods ([PMC11076547](https://pmc.ncbi.nlm.nih.gov/articles/PMC11076547/)), on how the calls were marked. No sound is redistributed. |
 | 2026-12-23 | @weals-theater · [#1891](https://github.com/DenisSergeevitch/whales2human/pull/1891) | [T-1891](theories/failed/motion-axis.md) | Reuse [S06](#s06-depth-and-posture) · [S19A](#s19a-retagged-deployment) for [this comparison](experiments/motion-axis/plan.md). After a short second gap relative to the first, acceleration changes on the receiving tag should concentrate along one axis. |
 | 2026-12-23 | @SeiOkami · [#2346](https://github.com/DenisSergeevitch/whales2human/pull/2346) | [T-1533 follow-up · Map Task pen starts](theories/failed/maptask-pen-starts.md) | Reuse Anne H. Anderson et al. [S1533M](#s1533m-map-task-dialogues) from [#1533](https://github.com/DenisSergeevitch/whales2human/pull/1533). Hash-checked NXT v2.2 ZIP, CC BY-SA 4.0. For its 55 drawing dialogues use the pen state and times, two timed-unit streams, and eye-contact metadata. Release prepared by Jean Carletta, Amy Isard and Colin Matheson. Share code and aggregates. |
 | 2026-12-23 | @maksim201242 · [#2436](https://github.com/DenisSergeevitch/whales2human/pull/2436) | [T-2436 Off Dominica a gap of 100 ms also forecasts where the 0.2785 s cut ends a hunting buzz (main form and Norway did not pass)](theories/current/ending-without-listener.md) | Reuse, checksums in [inputs.sha256](experiments/ending-without-listener/inputs.sha256): gaps of the launch calls in [S01](#s01-dominica-dialogues) and [S02](#s02-pacific-codas); click times, whale codes and following pauses of the Dominica buzzes of Zaffina and colleagues, [S744C](#s744c-buzz-counts), the same files as [S590Z](#s590z-dominica-feeding-buzzes); click tables and audited bounds of Isojunno and Miller, [S243C](#s243c-individual-buzz-clicks) and [S101B](#s101b-buzz-tables); all clicks of the Azores whale of Tønnesen and colleagues, [S744A](#s744a-azores-click-trains). Exploratory, for the rules of the [next test](experiments/ending-without-listener/next.md) only: recording, start times and gaps of the automated annotations of Aluma and colleagues, [S05](#s05-birth-encounter), to count which of its calls of 16 clicks or more have steady ends (37 of the 42 that overlap no other call). Read: Weilgart and Whitehead 1993, Coda communication by sperm whales off the Galápagos Islands, Can. J. Zool. 71, 744 to 752 ([pdf](http://whitelab.biology.dal.ca/hw/Weilgart_Coda_communication_1993.pdf), pp. 748 and 751) on longer last gaps; Fais and colleagues 2016 (Figs. 2 and 4, Discussion), credited under [a second analysis of Delaware tags](#a-second-analysis-of-delaware-tags), on strikes and on the end of buzzes; the preprint of Zaffina and colleagues on the limit of 0.2785 s, which they take from Tønnesen and colleagues 2018 ([S-T18](#s-t18-tag-wearers)), on the last phase of a buzz and on the limit of 0.154 s for the Azores tag; the methods of Isojunno and Miller 2018. No new data source and no source rows published. |
@@ -572,6 +576,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @aklto · [#1594](https://github.com/DenisSergeevitch/whales2human/pull/1594) | [T-203 gate calibration on held-out S02 years](experiments/clan-mixture-gate.md) | Reuse [S02](#s02-pacific-codas) (Hersh et al., pinned SHA-256 `96bbf264…`): Galápagos rows only, `clan_name`, `year`, `date`, ICI1–ICI30 → coda length. Reuse [S03](#s03-galapagos-codas) (deposited by Gašper Beguš, 2026 OSF release of 2023 Galápagos codas; pinned SHA-256 `7836c5e6…`): `date`, ICI1–ICI25 → coda length. Same inputs and use as T-203 ([#203](https://github.com/DenisSergeevitch/whales2human/pull/203)). The post hoc script and recount added after independent review read the same columns; the count of dates behind each year's SI rows (1987: one date) uses `date` and `clan_name` as well. No new external material; only aggregate TV values, p-values and per-year and per-date counts are published. |
 | 2026-12-22 | @RenatBogdanov · [PR #222](https://github.com/DenisSergeevitch/whales2human/pull/222) | [T03 S01/S05 same-label ending-silence audit](experiments/ending_silence_audit_s01.md) · [S05 report](experiments/ending_silence_audit_s05.md) | Reused the pinned S01 dialogue annotation table and the pinned S05 Haifa annotation CSV plus its official PMC supplementary workbook. SHA-256 checks are recorded in the source-specific reports; no raw source data is redistributed. |
 | 2026-12-22 | @mansurkadimov · [#1305](https://github.com/DenisSergeevitch/whales2human/pull/1305) | [T02 · Opening mismatch](theories/failed/mismatch-risk.md) | Reused [#1224 selections](theories/failed/onset-order.md) from Sharma et al. [S01](#s01-dominica-dialogues) dialogues (106a, 114b, 119b, 061b, 078a, 085a, 090a) and Assayag et al. [S19A](#s19a-retagged-deployment) sw103a separately. Dominica Sperm Whale Project recordings. Reconstructed marks from REC, Whale, TsTo, nClicks and ICIs for return forecasts and cyclic controls. Pinned CSVs verified, link only. Follow-up uses the same S01 fields on 091a, 097a, 100b, 115b, 133a, 134a and Gubnitsky et al. [S04](#s04-may-recordings), 27 verified launch sheets, 17 scored-panel sheets per [#1240](experiments/older-rhythm/sources.md). First-sheet focal labels and click times for separate May rotation checks. Reused these three panels and sw103a for [A3 forecasts](theories/failed/history-warning.md) using both roles’ prior openings, with separate S01 reconstruction. No originals redistributed. |
+| 2026-12-24 | @Danikanik · [#2702](https://github.com/DenisSergeevitch/whales2human/pull/2702) | [T-2702 Do our verdicts hang on the random numbers?](experiments/seed-audit/README.md) | The published programs ran again with other seeds on the inputs they name, each recorded in this log under its own study. No new source and no source rows published. |
 | 2026-12-22 | @Nafarion · [#1253](https://github.com/DenisSergeevitch/whales2human/pull/1253) | T02 · [Complementary rhythms](theories/failed/complementary.md) | Reused [#1224 views](experiments/onset-order/lead.md) of Sharma et al. [S01](#s01-dominica-dialogues), Assayag et al. [S19A](#s19a-retagged-deployment) 103a and separate reannotations, plus Gubnitsky et al. [S04](#s04-may-recordings) sheets after #272 exclusions. Used role, start, count and click times for time shifts, combined spacing and click-three forecasts. [Pinned sources](experiments/onset-sources.tsv). |
 | 2026-12-22 | @fatalbazuka · [#1164](https://github.com/DenisSergeevitch/whales2human/pull/1164) | [T-1164 Joining tempo](theories/current/joiner-tempo.md) | Reuse [S19A](#s19a-retagged-deployment) at the pinned checksum: Tag, TsTo, nClicks, ICI1–ICI40, Whale (local role) and guy_coda_type on 106a, 114b, 119b, 061b, 078a, 085a, 090b, then 091b, 097a, 100b, 115b, 133b, 134a, 103a. Same recordings as T-34 and T-473. No new data; aggregates and CSV row numbers only. |
 | 2026-12-22 | @fatalbazuka · [#1276](https://github.com/DenisSergeevitch/whales2human/pull/1276) | [T-1276 Pausing longer in company](theories/failed/crowd-pause.md) | Reuse [S19A](#s19a-retagged-deployment) at the pinned checksum: Tag, REC, TsTo, nClicks, ICI1–ICI40, Whale (local role) and guy_coda_type on 106a, 114b, 119b, 061b, 078a, 085a, 090b, then 091b, 097a, 100b, 115b, 133b, 134a, 103a. Same recordings as T-473 and T-1164. No new data; aggregates only. |
@@ -1045,6 +1050,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-23 | @AndreyBobrov · [#1895](https://github.com/DenisSergeevitch/whales2human/pull/1895) | [T-1895 What an exchange tells about the whale](theories/current/exchange-state.md) | Reuse starts, durations, click counts, kinds and `Focal` of [S19A](#s19a-retagged-deployment), and depth and acceleration of 23 tags of [S06](#s06-depth-and-posture) (CC BY 4.0), with the dive phases of [#1632](https://github.com/DenisSergeevitch/whales2human/pull/1632). Published: our table of situations by tag and time, made from S06 and #1632. Tried and not used: sound of 27 [S04](#s04-may-recordings) clips and click times with depth of [S429C](#s429c-click-times-of-tagged-sperm-whales), to place the clips in time, and the tables of codas and minutes of [#1539](https://github.com/DenisSergeevitch/whales2human/pull/1539) and [#1765](https://github.com/DenisSergeevitch/whales2human/pull/1765), counts only. Times and gaps of `1+1+3` in the Haifa table of [S05](#s05-birth-encounter) for tempo at the birth, with the starts of recordings from T-237. Cite the published figures of WhaleLM ([S-WLM](#s-wlm-whalelm-preprint)), 72% against 33% for the current context and 67% against 20% for dives after long `1+1+3`, from its abstract and this project's notes. None of its data or code used. No coda or click rows published, no new source. |
 | 2026-12-23 | @AndreyBobrov · [#1936](https://github.com/DenisSergeevitch/whales2human/pull/1936) | [T-1936 A control on fruit bats](theories/current/bat-control.md) | New source [SBAT](#sbat-egyptian-fruit-bat-calls): annotations of caller, addressee, situation and actions, and times of voice segments. Cite the published 62% against 50% for the outcome of a quarrel from Prat, Taub and Yovel 2016, listed in the same entry. No sound opened, no rows published. |
 | 2026-12-24 | @AndreyBobrov · [#2554](https://github.com/DenisSergeevitch/whales2human/pull/2554) | [T-1895 · Correction of the plan for new tags](experiments/exchange-state/plan-new-tags.md) | Reuse starts, durations, kinds and `Focal` of [S19A](#s19a-retagged-deployment) and depth and pitch of 23 tags of [S06](#s06-depth-and-posture) (CC BY 4.0), as in [#1895](https://github.com/DenisSergeevitch/whales2human/pull/1895). Totals only, no rows. Cite the forecast errors of @AnvarBakiyev's [check](https://github.com/DenisSergeevitch/whales2human/pull/1895#issuecomment-8024822544), the program not run. Cite one statement of Frantzis and Alexiadou ([S-FA08](#s-fa08-codas-of-males-in-context)) from the abstract, no data used. |
+| 2026-12-24 | @AndreyBobrov · [#2703](https://github.com/DenisSergeevitch/whales2human/pull/2703) | [T-2703 · Listener summary](theories/current/listener-summary.md) | No new data or external material. Reads 318 pages of this repository at `a6a07c941` and quotes the linked ones, on [S19A](#s19a-retagged-deployment), [S01](#s01-dominica-dialogues), [S04](#s04-may-recordings), [S06](#s06-depth-and-posture), [S429C](#s429c-click-times-of-tagged-sperm-whales), [S300Z](#s300z-azores-overlap-and-short-depth-bins), [S160W](#s160w-norway-2019-paired-tags), [S148M](#s148m-norwegian-minute-records), [S299R](#s299r-regular-search-trains), [S23](#s23-norway-sonar-states), [S174G](#s174g-gulf-trio), [S344L](#s344l-three-tag-distances), [S-GOC](#s-goc-gulf-of-california-depth-tags), [S08](#s08-hawaiian-array), [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), [S-AEONS](#s-aeons-adeon-and-aeon-starts-and-stops), [S-AEONL](#s-aeonl-aeon-slow-clicks) and, for people in meetings, [SAMI](#sami-human-meetings). Every result belongs to the owner of its page. |
 | 2026-12-20 | @yes-i-like-pina-coladas · [#398](https://github.com/DenisSergeevitch/whales2human/pull/398) | [T02 · Starts before click two](theories/current/first-beat.md) | Reuse [S19A](#s19a-retagged-deployment) for marked starts, local roles, pulse intervals and cross-tag timing, [S182C](#s182c-click-spectra) for first-pulse spectra, [S04](#s04-may-recordings) for nine May worksheet and audio pairs and [S07](#s07-wham-clips) for three stereo overlap checks on six excerpts. [Versions and transformations](experiments/first-beat-replay.md#inputs). No source files included. |
 | 2026-12-21 | @TeaOwl [#399](https://github.com/DenisSergeevitch/whales2human/pull/399) | [T-399 Return shape](theories/failed/return-shape.md) | [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings). Reuse [#387](https://github.com/DenisSergeevitch/whales2human/pull/387) reader, S19A development prefixes and sw103a roles, starts and gaps, S04 first-sheet focal labels and click times on 140a/b and 143a. Score consecutive triples and bound shape savings. |
 | 2026-12-21 | @lemonleks · [#404](https://github.com/DenisSergeevitch/whales2human/pull/404) | [T-404 Missing wearer quick replies](theories/failed/reply-gap-marks.md) | Reuse [S04](#s04-may-recordings) first worksheets and the 19 FLAC files with focal labels (sw140a 2, 3, 15, 16; sw140b 11–14, 25, 27; sw143a 1–9), checked against [may-audio.sha256](experiments/may-audio.sha256). Use band-passed amplitude peaks and annotated click times to find unmarked wearer codas. The post hoc `--injection` mixes copies of annotated wearer-coda audio from the same recording into the band-passed signal, in memory only. T-124's code from [#124](https://github.com/DenisSergeevitch/whales2human/pull/124) at `8cfb5a9`, fetched and not copied. |
@@ -2560,6 +2566,8 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-24 | @mussolene with Codex · [#2546](https://github.com/DenisSergeevitch/whales2human/pull/2546) | [T-2546](theories/failed/late-tail.md) | Reuse [S04](#s04-may-recordings), Gubnitsky et al., DSWP and CETI. Peaks and late energy from May 20 FLACs 140a 15/16 and 140b 19/21. Shared views, no worksheets. S04 file terms unclear. [Hashes](experiments/late-tail/replay.py). No redistribution of source audio. |
 | 2026-12-24 | @sergey-nechaev · [#2647](https://github.com/DenisSergeevitch/whales2human/pull/2647) | [T-2647 Drifting posture](discoveries/drifting-posture.md) | Reuse all 27 files of [S06 v2](#s06-depth-and-posture): `p`, `A`, `M`, `Aw`, `Mw`, `pitch`, `roll`, `head` ([checksums](experiments/nose-axis/inputs.sha256)). Depth mended with T-1927, times on the whale and `moved` marks from T-1632, sign repair and companion score from T-1613. [S19A](#s19a-retagged-deployment) for the times the tags went on. The tag guide in [SFRAME](#sframe-methods) for how such angles are made. Derived angles, corners and turns are published, no source records. |
 | 2026-12-24 | @sergey-nechaev · [#2669](https://github.com/DenisSergeevitch/whales2human/pull/2669) | [T-2669 Posture audit](experiments/posture-audit/README.md) | Reuse the 27 `prh` files of [S06 v2](#s06-depth-and-posture), the angles of 14 of them put right by T-2647 in memory, and the inputs of the programs run again, each as its own page describes, mostly [S01](#s01-dominica-dialogues), [S19A](#s19a-retagged-deployment) and [S429C](#s429c-click-times-of-tagged-sperm-whales). All 86 files with [sizes and checksums](experiments/posture-audit/inputs.csv). No external data redistributed. |
+| 2026-12-24 | @lari4 with Claude Code · [#2696](https://github.com/DenisSergeevitch/whales2human/pull/2696) | T-2696 (source ledger) | New [S2696V](#s2696v-virginia-days-in-2022-and-2024): two VACAPES annual progress reports by Engelhaupt, Aschettino and Engelhaupt, both PDFs hashed, deployment tables and group notes only. Addition to [S300Z](#three-tags-on-15-august-2010): Tables II.I and II.IV of the Oliveira thesis for `pm10_227a/b/c` and Table 2 of the Kather thesis, same files, both hashes rechecked. Reuse [S300E](#s300e-virginia-pair), same file and hash, Tables 2, 5 and 6 for the dates of 2025. No recordings, positions or figures copied. No score. |
+| 2026-12-24 | @GusevV1987 · [#2705](https://github.com/DenisSergeevitch/whales2human/pull/2705) | [T-678 · Validated times](theories/failed/sparring-list.md) | Reuse [S130](#s130-mauritius-sparring), Berkenbaum et al. (2026), 4 May 2023. Read two v1 panels, validated H0 tracks for scenes 3 and 8 and optical links as in [#2545](https://github.com/DenisSergeevitch/whales2human/pull/2545). Check the dictionary. [Five hashes](experiments/sparring-list/sources.sha256). Recompute two forecasts. No archive data redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -2689,6 +2697,7 @@ Use the [version checks](experiments/README.md#check-input-versions) to identify
 The paper's contribution statement credits Shane Gero and the Dominica Sperm Whale Project team with data collection and original annotation, and Sharma, Gero and the team with data curation. Its methods say photo-identification, angle of arrival, channel delay, centroid frequency and inter-pulse interval supported speaker assignment and duplicate screening. Those labels remain retrospective annotations, not independent proof of identity or hearing in this reanalysis.
 
 - [sperm-whale-dialogues.csv](https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv) supplies timing, deployment and local role labels. SHA-256 `1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2`.
+- **Two missing clicks** ([T-2698](theories/current/ending-sound.md)). Row 129 goes on with one more click 172 ms after its last mark, and row 52 has a click inside its gap of 205 ms, 93 ms after the click before. Both are as loud as their call, but 2 and 7 ms away from a much louder click of the tagged whale. [S19A](#s19a-retagged-deployment) and [S82R](#s82r-recording-identifiers) lack them too.
 - [T-392](theories/current/extra-click.md) reads Sharma et al.’s [ornaments.p](https://github.com/Project-CETI/sw-combinatoriality/blob/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/ornaments.p) as 3,840 literal flags in dialogue row order, SHA-256 `8e37ba3e6ee9938286cc255be0a5fd07067fd8aa4b0393c8978e9968c1655f1d`. We inspected [5-ornament.ipynb](https://github.com/Project-CETI/sw-combinatoriality/blob/7228c8eed2cc27ddd23b74c51aeccec9d762389e/code/5-ornament.ipynb) at that revision as text and independently implemented the change count. Related reproduction by @vdor in [#115](https://github.com/DenisSergeevitch/whales2human/pull/115). Separate permission to redistribute flags or code is unclear. Link only.
 - [ornaments.p](https://github.com/Project-CETI/sw-combinatoriality/blob/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/ornaments.p) supplies the extra-click indicators in dialogue file order. SHA-256 `8e37ba3e6ee9938286cc255be0a5fd07067fd8aa4b0393c8978e9968c1655f1d`. No separate license identified for this file. Link only.
 - [DominicaCodas.csv](https://github.com/Project-CETI/sw-combinatoriality/blob/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv) supplies the older 2005–2012 subset in W04. SHA-256 `53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45`.
@@ -6206,6 +6215,81 @@ for access only. DataCite and Zenodo searches for `pm25_127a`
 and `HDRVAPm155` returned no records. This search does not rule
 out an archive under other identifiers.
 
+## S2696V Virginia days in 2022 and 2024
+
+Amy Engelhaupt, Jessica M. Aschettino and Dan Engelhaupt, two earlier
+annual progress reports of the programme behind [S300E](#s300e-virginia-pair).
+Credit the field and acoustic audit teams, HDR and the U.S. Navy
+Marine Species Monitoring Program. Read on 24 December 2026 for
+deployment tables and group notes only. Unclear separate reuse terms.
+No figures, positions or recordings included.
+
+- [VACAPES Outer Continental Shelf Cetacean Study, Virginia Beach,
+  Virginia: 2022 annual progress report](https://navymarinespeciesmonitoring.us/application/files/8517/8784/0866/Engelhaupt_et_al._2023_-_OCS_VACAPES_2022_-_FINAL.pdf_safe.pdf)
+  (July 2023), SHA-256 `eeea1524ae45a135052fcfa466b7d9169cae49a3f101a90fe045f1daef091c4a`.
+  Table 2 (p. 17): SPLASH-10 on HDRVAPm118 from 30 May 2022 15:46 GMT
+  and on HDRVAPm119 from 16:02. Table 8 (p. 28): DTAG 321, `pm22_150a`,
+  on HDRVAPm119 from 16:02 to an estimated 20:41, 280 minutes.
+  Section 3.4 (p. 27): this whale was "seen in a group of three sperm
+  whales".
+- [VACAPES Offshore Cetacean Study, Virginia Beach, Virginia: 2024
+  annual progress report](https://navymarinespeciesmonitoring.us/application/files/5517/5754/1975/Engelhaupt_et_al._2025_-_OCS_VACAPES_2024_-_FINAL.pdf)
+  (May 2025), SHA-256 `607a163ff39607bbfbb4b39294a5f50661b97b5f05b69e426e4428235a77455c`.
+  Table 2 (p. 18): SPLASH10 on HDRVAPm149 from 13 March 2024 18:03 GMT
+  and on HDRVAPm146 from 18:43. Table 11 (p. 33): DTAG 345, `pm24_073a`,
+  on HDRVAPm149 from 13 March 18:03 to 14 March 14:54, 1,251 minutes.
+  Section 3.4 (p. 32): this whale "was seen for 2 days as part of a
+  loose aggregation of five to seven sperm whales". Section 4 (p. 36):
+  HDRVAPm146 "had been double-tagged", its DTAG did not release and
+  "The tag and data were unfortunately lost".
+
+On both days recovered sound exists for one whale only. The second
+whale carried a satellite tag with a depth sensor. The 2024 report
+gives dive summaries for these tags (Table 4, p. 18). Neither report says
+whether a depth series exists for the hours of the DTAG. Neither
+gives the distance between the two tagged whales, a clock comparison
+or access terms. These are documented days, not eligible encounters.
+
+The count below covers the three reports read: these two and the
+2024/25 report of [S300E](#s300e-virginia-pair), same file and
+SHA-256. The 2021 and 2023 seasons were not read. Their deployment
+tables list eight dates with a recovered sound tag on a sperm whale.
+On each of the eight, a second sperm whale carried a working tag
+while the sound tag recorded.
+
+A date counts as a same-day pair when two sperm whales were tagged
+on that date (GMT), one of them with a sound tag whose data were
+recovered, and the two records overlap in time. Four dates qualify:
+
+- 30 May 2022 and 13–14 March 2024, above.
+- 7 May 2025, the S300E pair, with a sound tag on each whale.
+- 24 June 2025. S300E Table 6 (p. 23): CATS tag `pm250624` on
+  HDRVAPm181 from 15:18 GMT to an estimated 25 June 00:49, 571
+  minutes. The table prints the start year as 2024. Table 2 (p. 16):
+  SPLASH10F on HDRVAPm184 from 17:31.
+
+On the other four dates the second record is a satellite tag put on
+another whale days earlier. The tables give no positions by date, so
+the distance between the two whales is unknown:
+
+- 23 April 2022. DTAG `pm22_113a` on HDRVAPm117 from 15:36 to 18:55
+  GMT, 198 minutes (2022 report, Table 8, p. 28). SPLASH-10 on
+  HDRVAPm115 from 21 April 16:06 to 9 May 02:49 (Table 2, p. 17).
+- 8 July 2022. DTAG `pm22_189a` on HDRVAPm116 from 14:56 to an
+  estimated 17:08, 135 minutes (Table 8, p. 28). SPLASH-10 on
+  HDRVAPm121 from 29 June 19:26 to 10 July 10:53 (Table 2, p. 17).
+- 11 May 2025. CATS tag `pm250511` on HDRVAPm123 from 12:56 to 16:37,
+  220 minutes (S300E Table 6, p. 23). SPLASH10 on HDRVAPm153 from
+  7 May 17:58 to 19 May 00:59 (Table 2, p. 16). Two more SPLASH10
+  tags went on that day, on HDRVAPm116 at 17:39 and on HDRVAPm023 at
+  18:26, after the CATS tag came off.
+- 3 June 2025. CATS tag `pm250603` on HDRVAPm169 from 17:10 to an
+  estimated 4 June 09:21, 971 minutes (S300E Table 6, p. 23).
+  SPLASH10 on HDRVAPm166 from 25 May 17:46 to 10 June 01:47 (Table 2,
+  p. 16). A DTAG put on HDRVAPm168 that day at 15:08 "failed to
+  release before battery died" and was not recovered (Table 5,
+  p. 23), so the second whale tagged that day left no record.
+
 ## S300L Gulf depth series
 
 **Tiago A. Marques and Len Thomas**, University of St Andrews,
@@ -7018,6 +7102,31 @@ S101B ltab by tag and elapsed seconds, using B's half-second depth
 bins only to document outcomes. Use btab and S300A for checks
 of annotated starts and intervals. S300A does not cover the 2005
 pair. No claim that unannotated intervals were silent.
+
+### Three tags on 15 August 2010
+
+Added 24 December 2026 in [#2696](https://github.com/DenisSergeevitch/whales2human/pull/2696).
+Same Oliveira thesis file and SHA-256 as above, page images read.
+Table II.I (p. 25) lists three DTAGs on 15 August 2010: `pm10_227a`
+with 02:08 of recorded data ("always at the surface"), `pm10_227b`
+with 02:58 and `pm10_227c` with 05:58 (both "majority of time at
+the surface"). Table II.IV (p. 33) gives one resting period for each
+of the first two: 11:17–13:25 UTC for 227a and 11:26–14:24 UTC for
+227b. Each span is as long as that tag's recorded data. If the spans
+are the whole records, both tags were on from 11:26 to 13:25 UTC.
+
+The three tags were on different whales. Page 25 counts 11 whales
+tagged with Dtags in 2010, which is the table's 12 deployments less
+the lost one, and says three of them "spent most of their time
+resting at or near the surface". The thesis does not state whether
+these whales belonged to one group. It gives no start times and no
+clock offset. Table II.IV has no column for 227c: its data "were not included in this
+analysis because this animal was tagged with a different version of
+the Dtag (Dtag3)" (p. 24). Chapter IV (p. 67) notes that 227a "was
+not “vocal” during the whole time the Dtag was on". Kather's Table 2
+(p. 23, same file and SHA-256 as above) lists five coda tags of 2010
+and has no row for 227. No recordings are public. This is a lead for
+the holders, not an eligible encounter.
 
 ## S300T Time and depth at clicks
 
@@ -7914,6 +8023,7 @@ The paper is [Kin selection and allocare in sperm whales](https://doi.org/10.109
 
 The same fault, found on 24 December 2026: clocks about 53 s apart from 3 to 11 February 2010, most of all on 5 February, and 102 s apart on 18 March 2009 ([how we know](theories/current/dive-lead.md#the-two-clocks)). Orders and gaps under a minute or two are unsafe on those days. The fault shows only where both cameras took the same whale, so on any day an order within about 160 s may be wrong.
 [T-2531](theories/current/dive-lead.md) reads the photographs as joint dives and asks who goes first the next time.
+[T-2699](theories/current/dive-order.md#a-listener-test-that-we-did-not-run) counts departures of whales without a tag and gives a rule for telling the two cameras of March 2015 apart. Counts only.
 
 [T-2543](theories/current/afternoon-gathering.md) reads the number of adults in each cluster by hour of the day. Counts only.
 **Before use:** on 5 March 2010 the cluster numbers 201026028 to 201026036 are used twice, from 07:17 and again from 10:22 for other clusters. Do not join rows by number over the whole day ([counts both ways](theories/current/afternoon-gathering.md#a-fault-in-the-table-of-photographs)).
@@ -10602,4 +10712,18 @@ For [T-2672](theories/failed/killer-whale-visits.md), accessed 24 December 2026.
 - **Exact times of 46 bouts.** The same six authors (2023). [Examples of killer whale (*Orcinus orca*) calls from passive acoustic monitoring in the Gulf of Alaska](https://doi.org/10.6076/D1VS3R), Dryad, CC0. We used the times printed on the pictures, which are typed into our program.
 - **Times at Quinault.** Kaitlin Palmer and Ruth Joy (2025). [DCLDE 2027: Killer whale ecotype and other species annotations](https://doi.org/10.25921/15ey-mh50), NOAA National Centers for Environmental Information. 31 start times in the names of the Quinault sound files of the Scripps part (`Annotations.csv` has 16 of them). The programs read them from the reader's own copy of the public file list, and they are not copied here. We first said that no licence was found. The archive holds a file `CC-BY-4.0.txt` beside the table, but its text is the Attribution-ShareAlike 4.0 licence. Until that is clear we treat it as link only.
 - **Things to know before reuse.** In report 646 a day is 1.4 pixels high, so the day of many bars is uncertain. No drawing covers mid-2014 to 2015 or summer 2017. We know of no released table of the killer whale bouts.
+
+## S2707G Stranding tables
+
+Which whale was found ashore where and on which day. No sound. Used in [T-2707](theories/failed/ashore-together.md), read through the [GBIF](https://www.gbif.org) occurrence interface on 24 December 2026 by [fetch.py](experiments/ashore-together/fetch.py). SHA-256 values are for the tables this program writes.
+
+- **United Kingdom.** Strandings Officer, Natural History Museum, London (2011), [United Kingdom National Whale Stranding Database 1913-2008](https://doi.org/10.82144/5230b344), version 1.6, published in OBIS-SEAMAP. CC BY-NC 4.0. SHA-256 `39c4f8a3928ff9f772db514fc98f9d4a770979470186a255a6484a7336a6a75b`.
+- **France.** Willy Dabin and Hélène Peltier (2024), [Observatoire Pelagis - Réseau National Échouage (French stranding network) strandings 1934-2020](https://doi.org/10.82144/ced6f51b), OBIS-SEAMAP. GBIF lists version 1.9, its citation says 1.8.0. CC BY-NC 4.0. SHA-256 `88d16c678b778ef178679f5d3833193eee045e9aeb2ada55d5e1bfb3e8b0ba0b`.
+- **Netherlands.** Guido Keijl and Jeroen Creuwels (2024), [Dataset of walvisstrandingen_nl](https://doi.org/10.15468/6363ua), version 1.17, Naturalis Biodiversity Center. CC0. SHA-256 `fc39b2f0277dca7bc6e3722e8d0e0b1574f485bb894c216155af2e1d875d0670`. The [numbered file](https://ipt.nlbif.nl/archive.do?r=walvisstrandingen_nl&v=1.17) of the publisher has SHA-256 `759e77de95cfaf68ea449577ce2c192c059a4339c94e36a5fd4745c16567d54c` and holds all 116 dated records of 1970 to 2020 used here with the same date and place. It leaves some species names blank.
+- **Belgium.** Jan Haelters and Thomas Vandenberghe (2024), [Belgian Marine Mammals database](https://doi.org/10.15468/m9j4d4), version 1.9, Royal Belgian Institute of Natural Sciences. CC0. SHA-256 `b74672121ec5f88d029188f7f9ca303cf5ec26e526e176350b714c0b94efa811`.
+- **USA.** Thomas Orrell and Informatics and Data Science Center - Digital Stewardship (2026), [NMNH Extant Specimen Records (USNM, US)](https://doi.org/10.15468/hnhrg3), version 1.115, National Museum of Natural History, Smithsonian Institution. CC0. SHA-256 `686ca203bf84962f7ed1a5c52d859254802edabf803ca26af8c81eb11e012367`. One record of this table was looked at before in [S1575L](#s1575l-sri-lanka-mir-and-tulip).
+- **Thanks** go to the networks and volunteers who reported and recorded the animals.
+- **Not pinned:** GBIF serves these tables live, and a download with its own DOI needs an account. If a table changes, the checksums will not match.
+- **Limits:** the date is the day of finding. Alive or dead is not given reliably. Some records are floating whales, and one whale can stand in a table twice: the young male of 15 and 16 April 1981 in New York does ([New York Times, 26 April 1981](https://www.nytimes.com/1981/04/26/nyregion/sperm-whale-released-from-boat-basin-on-li.html), citation only).
+- **Overlap:** none known with the recordings in this ledger.
 
