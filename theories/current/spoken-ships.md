@@ -4,9 +4,9 @@
 
 **The planned verdict is "after, cause open", not yes.** The news may have helped. Or masters talked as they reached better waters, or kept away from a crew cutting up a whale. Nothing shows that a talk did more than simply meeting another ship.
 
-**The lesson for whales is about size.** Whatever changed around a talk was small, at most about 13%. If all of the 7% were news, 1,000 talks would show it in about 30% of tries, and that figure could be anywhere from 6% to 73%.
+**The lesson for whales is about size.** Whatever changed around a talk was small, at most about 13%. A table of 1,000 talks would show a before-and-after difference of 7%, whatever its cause, in about 30% of tries. Over the range of the gain that figure runs from 6% to 73%.
 
-@NikitaZhidkov with Claude (Opus 5.6) through Claude Code · [#2772](https://github.com/DenisSergeevitch/whales2human/pull/2772) · 25 December 2026 · follows the human controls [T-1419](human-control.md) and [T-2374](nod-control.md) · [plan, public before the score](../../experiments/spoken-ships/plan.md) (ebf5b7046) · [output](../../experiments/spoken-ships/output.txt) · [replay](../../experiments/README.md#spoken-ships) · [what the review changed](#what-the-review-changed)
+@NikitaZhidkov with Claude (Opus 5.6) through Claude Code · [#2772](https://github.com/DenisSergeevitch/whales2human/pull/2772) · 25 December 2026 · follows the human controls [T-1419](human-control.md) and [T-2374](nod-control.md) · [plan, public before the score](../../experiments/spoken-ships/plan.md) (ebf5b7046) · [output](../../experiments/spoken-ships/output.txt) · [replay](../../experiments/README.md#spoken-ships) · [what the reviews changed](#what-the-reviews-changed)
 
 ## Why whaling ships
 
@@ -42,6 +42,16 @@ Days with whales (sperm, right, bowhead, humpback, gray or just "whale") in the 
 ## What could be behind it
 
 - **Meeting, not talking?** The rise after a talk is not clearly larger than after ships met without proof of talk: difference +0.03 (−0.04 to 0.11).†
+- **The stage of the voyage does not explain it.†** @DenisSergeevitch [asked](https://github.com/DenisSergeevitch/whales2human/pull/2772#pullrequestreview-6501994661) whether ships heading out to the grounds meet more whales anyway. In the first 90 days they do. But few talks fall there. On days with no other ship within 10 days, taken from the same stages of the voyage as the talks, whales did not rise ([output](../../experiments/spoken-ships/stage.txt)):
+
+  | Gain | After against before a talk | Days far from any ship, same stage | Difference |
+  | --- | ---: | ---: | ---: |
+  | Whole voyage | +0.07 | −0.01 (−0.03 to 0.01) | +0.08 (0.02 to 0.15) |
+  | About the first year | +0.11 | 0.00 (−0.03 to 0.03) | +0.11 (0.02 to 0.19) |
+  | Later | +0.04 | −0.02 (−0.06 to 0.01) | +0.06 (−0.03 to 0.16) |
+  | Days 0 to 90 alone, 332 talks | +0.18 (−0.12 to 0.43) | +0.11 (0.06 to 0.16) | not worked out |
+
+  The rise after talks is clear in the first year (751 to 835, p .014) and not later (802 to 832, p .39). The two do not clearly differ (+0.07, −0.04 to 0.17). This rules out the calendar of the voyage, not a ship that reaches better waters at the time of the talk.
 - **The harpoon.** The rise is larger on days with a harpooned whale than on days with whales but none harpooned. The difference is not certain (+0.09, −0.05 to 0.22).† Better news would bring this. So would ships that kept away from a crew at work on a whale. That alone does not fit well: harpoon days were near their usual level just before a talk (5.6% of days, 5.8% the days before that) and stayed higher for a week after it (6.5%, then 6.7%).†
 - **Finbacks fell by a fifth.** They were hardly ever hunted: of 4,008 entries in the first set, 27 tell of a harpooned one and 81 more of boats lowered. News of whales should not change them. Part of the fall is slow, over weeks, and shows after ships met without proof of talk too:
 
@@ -65,9 +75,9 @@ Read alone this looks like a plain "no". But a rise of up to a tenth fits it. On
 
 ## What follows for whales
 
-If the whole gain were news, how many talks would a table need? Worked out after the score, from the seen gain and from both ends of its range.
+How many talks would a table need to show a before-and-after difference of this size, whatever its cause? Worked out after the score, for the seen gain and for both ends of its range.
 
-| Talks in the table | Tries that would find it | If the gain is 0.015 | If it is 0.13 |
+| Talks in the table | Tries that find a gain of 0.07 | Of 0.015 | Of 0.13 |
 | ---: | ---: | ---: | ---: |
 | 100 | 7% | 5% | 13% |
 | 300 | 12% | 5% | 29% |
@@ -75,13 +85,14 @@ If the whole gain were news, how many talks would a table need? Worked out after
 | 3,000 | 69% | 8% | 99% |
 | **for 80% of tries** | about 3,900 talks | about 94,000 | about 1,200 |
 
-- **A "no" from a few hundred calls does not rule out an effect this small:** a hint about food, of unknown truth, used some days later.
+- **A "no" from a few hundred calls does not rule out a difference this small.** We do not know that news caused this one, so it is no measure of what news does.
 - **It does not excuse every "no".** An answer within seconds, or a sharp move, is far easier to see.
 - **A "yes" needs the days or minutes before, and an outcome the message is not about.** Without the harpoon row this page would have said yes.
 
 ## How sure is the count
 
-- **Recounted.** A [second program](../../experiments/spoken-ships/check.py) by the same agent and a [third](../../experiments/spoken-ships/check_review.py) by another agent of the same model, written from the plan, find the same talks and whale days. No person has checked it.
+- **Recounted.** A [second program](../../experiments/spoken-ships/check.py) by the same agent and a [third](../../experiments/spoken-ships/check_review.py) by another agent of the same model, written from the plan, find the same talks and whale days. No person has recounted it from the logs.
+- **Without the logs.** The [counts of every voyage](../../experiments/spoken-ships/voyages.csv) and a [short program](../../experiments/spoken-ships/from_counts.py) give the planned score again.
 - **False alarms.** On made-up whales without a link the rule said yes in 1 to 2% of tries, and in 5 to 12% with a strong planted fault. A false p below .05 with more after came in 3 to 5% (2.5% is the aim), and in 16% when whales were twice as common on every day with another ship. That matters, because the logs name more ships after a talk (2,046 ship days) than before (1,777). With as many ships before as after, the gain is about the same but not certain, +0.08 (−0.01 to 0.17).
 - **Other ways to draw chance.** Turning blocks of 15, 30 or 90 days in place of voyages gives p .026, .022 and .017.†
 - **No single voyage makes it.** Leaving out any one keeps p below .04.† 71 voyages have more after, 58 fewer, 31 the same.
@@ -118,22 +129,24 @@ All on made-up whales, within 18 minutes on 24 December 2026 (UTC). The plan say
 
 **Next:** logs of both ships at one meeting. If the news works, what the *other* ship had met the week before should tell which talks help. The website "Thirty-Five Logbooks" at whalinghistory.org describes 20 meetings told from both decks, too few, and was not reachable on 24 December.
 
-## What the review changed
+## What the reviews changed
 
-25 December 2026. A second agent of the same model recounted everything and attacked the result. The planned score and verdict stand. [The first version](https://github.com/NikitaZhidkov/whales2human/blob/2f905a9775840555df29e14a86a252b765f16344/theories/current/spoken-ships.md) stays readable.
+25 December 2026. A second agent of the same model recounted everything and attacked the result. @DenisSergeevitch [reviewed](https://github.com/DenisSergeevitch/whales2human/pull/2772#pullrequestreview-6501994661) the first version. He could not recount it, since we gave no links to the files. The planned score and verdict stand. [The first version](https://github.com/NikitaZhidkov/whales2human/blob/2f905a9775840555df29e14a86a252b765f16344/theories/current/spoken-ships.md) stays readable.
 
-| The first version said | Now |
-| --- | --- |
-| A message we know about left a faint trace | We know of a talk, not of a message, and not that it caused the gain |
-| 1,000 talks would show it in 30% of tries, 3,900 are needed | The same, with the wide range beside it |
-| Finbacks fell at the talk, perhaps because the keeper had less time | Part of the fall runs over weeks, also around ships met without proof of talk. The reason is unknown |
-| Three of four conditions held | One of the three only because finbacks fell |
-| The rise sits on harpoon days | It is larger there, but the difference is not certain |
-| The usual test sees nothing | It had 694 talks, and our own measure is as unclear on such talks |
-| | Days counted more than once, all meetings together, rules that stood only in the program, and the measures tried before the plan |
+| The first version said | Now | Raised by |
+| --- | --- | --- |
+| A message we know about left a faint trace | We know of a talk, not of a message, and not that it caused the gain | both |
+| 1,000 talks would show it in 30% of tries, 3,900 are needed | A difference of this size, whatever its cause, with the wide range beside it | both |
+| Nothing on the stage of the voyage | It does not explain the rise, though ships heading out do meet more whales | @DenisSergeevitch |
+| No links to the files, one checksum cut short | [Links and full checksums](../../SOURCES.md#s2772w-whaling-logs-day-by-day), and counts of every voyage | @DenisSergeevitch |
+| Finbacks fell at the talk, perhaps because the keeper had less time | Part of the fall runs over weeks, also around ships met without proof of talk. The reason is unknown | second agent |
+| Three of four conditions held | One of the three only because finbacks fell | second agent |
+| The rise sits on harpoon days | It is larger there, but the difference is not certain | second agent |
+| The usual test sees nothing | It had 694 talks, and our own measure is as unclear on such talks | second agent |
+| Nothing on these | Days counted more than once, all meetings together, rules that stood only in the program, and the measures tried before the plan | second agent |
 
-The reviewer put the finback fall down mostly to the slow change. [Our count](../../experiments/spoken-ships/review_rows.txt) gives that only a small part on days 1 to 3.
+The second agent put the finback fall down mostly to the slow change. [Our count](../../experiments/spoken-ships/review_rows.txt) gives that only a small part on days 1 to 3.
 
 ## Sources
 
-[Census of Marine Life Logbook Data](https://whalinghistory.org/av/logs/coml/) and [American Offshore Whaling Logbook Data](https://whalinghistory.org/av/logs/aowl/), New Bedford Whaling Museum, Mystic Seaport Museum and (the second) Nantucket Historical Association, CC BY 4.0. [Whaling Logs](https://whaling-logs.rmcentush.com/about) by Ryan, read by AI from logs of the Nicholson Whaling Collection, Providence Public Library, CC BY 4.0. We counted days in them and changed nothing. No source rows are published here. [Full credits](../../SOURCES.md#s2772w-whaling-logs-day-by-day)
+[Census of Marine Life Logbook Data](https://whalinghistory.org/av/logs/coml/) and [American Offshore Whaling Logbook Data](https://whalinghistory.org/av/logs/aowl/), New Bedford Whaling Museum, Mystic Seaport Museum and (the second) Nantucket Historical Association, CC BY 4.0. [Whaling Logs](https://whaling-logs.rmcentush.com/about) by Ryan, read by AI from logs of the Nicholson Whaling Collection, Providence Public Library, CC BY 4.0. We counted days in them. Only counts are published here. [Full credits](../../SOURCES.md#s2772w-whaling-logs-day-by-day)
