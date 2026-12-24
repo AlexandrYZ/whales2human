@@ -10,7 +10,7 @@
 | The other gives way or submits (no vote) | 26.1% | 9.8% | 24.0 to 10.5% | +3.5% (2.0 to 4.8), see the trap below |
 | The caller is friendly (no vote, known before) | 10.7% | 42.3% | 14.8 to 42.7% | +7.9% (5.2 to 11.1) |
 
-**The caller's line is not our discovery.** That a female who grunts goes on to handle the infant or be friendly is the main result of the two papers we took the data from. We add only its size for pairs the forecast has never seen.
+**The caller's line is not our discovery.** That a female who grunts goes on to handle the infant or be friendly was published in the two papers we took the data from. We add only its size for pairs the forecast has never seen.
 
 **A yardstick for our whale tests.** We drew baboon approaches in the numbers of 24 earlier tests of a listening whale. A raw difference as strong as the baboon ones would show up in 19 or 20 of them, a mild one (odds x1.6) in **one**. But six of the 24 rest on three or four dates or tag pairs, too few to show anything if those are the unit. Without them 14 or 15 remain. **This says what size of difference such numbers can show. It does not say that whales have no such link.**
 
