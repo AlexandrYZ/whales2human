@@ -76,9 +76,11 @@ After the score. "Half of the geese's link", number of 45 tests that had enough,
 | Every date with the same usual share of acts | 14 / 25 |
 | Only the 39 tests whose cases by date stand on their page | 9 / 20 of 39 |
 | Only the 30 tests with five or more dates that hold both kinds of case | 11 / 21 of 30 |
-| 70% or 90% asked for instead of 80% | 18 / 26 or 9 / 18 |
+| 90% asked for instead of 80% | 9 / 18 |
+| 70% asked for | 18 / 26 |
+| **Only 50% asked for** | **26 / 33** |
 
-- **With the dates as they were it stays below half in every row.** With an even spread it lies right on the line, and UNDECIDED is the fair word.
+- **With the dates as they were it stays below half, except in the last row.** 26 of the 45 tests would see such a link at least every second time. That is a coin toss, not enough. With an even spread it lies right on the line, and UNDECIDED is the fair word.
 - **The middle whale test can see a link of about x8**, or x4 with an even spread.
 - **A second program** without shared code, with one plain test in place of the best of four, gives 9 of 39.
 - **An artefact no row removes:** lively minutes with more calls and more acts, without any answer, made our tests say "found" in 18.5% of made-up studies, and in up to 78% for one test. More dates do not cure that.
