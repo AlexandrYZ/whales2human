@@ -77,6 +77,15 @@ forecasts, outcome and errors. The post hoc coverage check should
 report 52, 54, 27, 30 and 48 usable windows and 12 complete cases.
 
 
+## T-2728 · Joint cue controls
+
+[Result](../theories/current/joint-cue-controls.md) · [Plan](joint-cue-controls/plan.md) · [Inputs and commands](joint-cue-controls/README.md#replay)
+
+Run `python3 -I experiments/joint-cue-controls/check.py` with NumPy.
+Expect `OK`. The full replay checks synthetic signals and the same
+twenty [S01](../SOURCES.md#s01-dominica-dialogues) studies as T-2103.
+On seven dates, three exact joint tests cannot reach 1/420.
+
 ## T-2557 · Late arrivals on two tags
 
 [Replay instructions and result](../theories/failed/echo-ridges.md#replay) · [Plan](echo-ridges/plan.md) · [Code](echo-ridges/replay.py)

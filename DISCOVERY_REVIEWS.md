@@ -13,6 +13,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-24 · @loglapa · [#2645](https://github.com/DenisSergeevitch/whales2human/pull/2645) · No discovery changed. T-2645 · [Gap position and vertical paths](theories/failed/paired-bend.md) increased error on three reused dates combined. No progress check changed.
 
+2026-12-24 · @weals-theater · [#2728](https://github.com/DenisSergeevitch/whales2human/pull/2728) · No discovery changed. [T-2728](theories/current/joint-cue-controls.md) shows how two controls can miss the same contextual explanation on constructed calls. The S01 audit adds no independent encounters and changes no translation check.
+
 2026-12-24 · @loglapa · [#2650](https://github.com/DenisSergeevitch/whales2human/pull/2650) · No discovery changed. T-2650 · [Quicker finishes and vertical speed](theories/failed/paired-rise.md) increased error on all three reused dates. No progress check changed.
 
 *Reviewed 2026-12-24 in [#2498](https://github.com/DenisSergeevitch/whales2human/pull/2498). No discovery changed and the progress bar is unchanged. [The beat of resting humpbacks](theories/current/hump-heart.md): a planned prediction about the heartbeat of [T-1773](theories/current/sleeping-heart.md) held in another kind of whale. No call between whales.*
