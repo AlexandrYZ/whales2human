@@ -187,7 +187,14 @@ def parts(d, b, common=SLOW):
 
 
 def solve(top, bottom):
-    return np.linalg.solve(bottom, top[..., None])[..., 0]
+    """Three equations. Draws of a few weeks that cannot be solved are left out of an interval (added after the first run stopped there)."""
+    size = np.sqrt(abs(np.einsum("...aa->...a", bottom)))
+    good = (size > 0).all(-1)
+    size = np.where(size > 0, size, 1)
+    even = bottom / size[..., None] / size[..., None, :]
+    good &= abs(np.linalg.det(even)) > 1e-9
+    out = np.linalg.solve(np.where(good[..., None, None], even, np.eye(3)), (top / size)[..., None])[..., 0] / size
+    return np.where(good[..., None], out, np.nan)
 
 
 def interval(top, bottom, unit, reps=2000, seed=0):
@@ -198,7 +205,7 @@ def interval(top, bottom, unit, reps=2000, seed=0):
     np.add.at(m, i, bottom)
     k = np.random.default_rng(seed).multinomial(len(u), np.full(len(u), 1 / len(u)), reps)
     s = solve(np.einsum("ru,ua->ra", k, t), np.einsum("ru,uab->rab", k, m))[:, 0]
-    return (*solve(t.sum(0), m.sum(0)), *np.percentile(s, [2.5, 97.5]))
+    return (*solve(t.sum(0), m.sum(0)), *np.nanpercentile(s, [2.5, 97.5]))
 
 
 # ------------------------------------------------------------------ made-up whales
