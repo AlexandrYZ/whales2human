@@ -574,6 +574,10 @@ awk '/^overall/ {exit} $1=="case" && $2!="B" && $8!="None" {
 
 See the [projected collision replay](../theories/current/projected-clash.md#replay) for S01 onset delays.
 
+## T-2683 · Same-wearer timing
+
+[T-2683 · Same-wearer spectral timing](spectral-self-timing/README.md) · [Evidence-gap result](../theories/current/spectral-self-timing.md) and [frozen plan](spectral-self-timing/plan.md).
+
 ## T-2524 Second voice
 
 [Result](../theories/current/second-voice.md) · [plan](second-voice/plan.md) · [program](second-voice/second_voice.py), [score](second-voice/output.txt), [made-up worlds](second-voice/synth.txt) · [our second count](second-voice/check.py), [output](second-voice/check.txt) · after the score: [direction and marks](second-voice/after.py), [output](second-voice/after.txt), [pulse interval from the sound](second-voice/after2.py), [output](second-voice/after2.txt) · [review by a second agent](second-voice/review_check.py), [output](second-voice/review_check.txt).
@@ -6766,6 +6770,10 @@ python3 -I experiments/fourth_extension.py --by-date
 The default directory is `$HOME/whales2human-inputs`. Pass `--inputs-dir` to any command to change it. The self-test checks date exclusions, duplicate views, ties, the 1.15 limit, suffix changes, padding and overflow. It checks the three actual overflow rows when S05 is present. The full replay requires all five files.
 
 Expect **23,728/93,980** birth credits (.25248), **1,610/2,050** (.78537) with both openings inside the W04 gates, **.42176** for REG on 50 dates and **.57708** for the full Pacific sample on 188 dates. Credits are pooled, while R, gap three and opening pace are date means. `delta` compares R with gap three on the same pairs. Brackets show descriptive date intervals, except `omit` which gives the range after removing each date in turn. `votes` gives each participating long call, then each short call, equal weight within date. `--by-date` includes dates with no comparisons. Loss locators count data rows from one, excluding the header.
+
+## T02 · Which second identifies the transmission?
+
+[Voltage choice and replay](drive-contrast/README.md) · [Paired results](drive-contrast/result.txt) · [All scores and offline examples](drive-contrast/evidence/README.md). At the same 12 starts, second 7 uniquely identified all 12 scheduled signals. Second 12 identified none.
 
 ## T02 · One broadcast or two?
 
@@ -28979,6 +28987,29 @@ in 0 and 2 cases. In the local file, minute 1 is the first sample
 of tag a or the top panel, and role indices 0, 1, 2 denote a/b/c
 or the top, middle and bottom panels.
 
+## Which gap the eastern whales changed
+
+[Page](../theories/current/which-gap.md) · [Plan](which-gap/plan.md) · [Second plan](which-gap/plan-2.md) · [Third plan](which-gap/plan-3.md) · [Saved output](which-gap/results/)
+
+Python 3.11 or newer. `check.py` needs NumPy. Inputs: the analysed codas of [S782M](../SOURCES.md#s782m-mediterranean-dialects), and for the counts of close triples [S02](../SOURCES.md#s02-pacific-codas), `DominicaCodas.csv` of [S01](../SOURCES.md#s01-dominica-dialogues) and [S19](../SOURCES.md#s19-idcall-watkins-and-balearic-codas). The programs refuse other files.
+
+```sh
+curl -fLsS https://osf.io/download/hvj6k/ -o "$D/S782M.csv"
+E=experiments/which-gap
+python3 -I $E/score.py "$D/S782M.csv"
+python3 -I $E/two-forms.py "$D/S782M.csv"
+python3 -I $E/after.py "$D/S782M.csv" "$D/pacific_coda_data.csv" "$D/DominicaCodas.csv" "$D/IDcallR_SpermWhaleCodas.csv"
+python3 -I $E/inside.py "$D/S782M.csv"
+python3 -I $E/clusters.py "$D/S782M.csv"
+python3 -I $E/longer.py "$D/S782M.csv"
+python3 -I $E/last-year.py "$D/S782M.csv"
+python3 -I $E/elsewhere.py "$D/S782M.csv" "$D/pacific_coda_data.csv" "$D/DominicaCodas.csv"
+python3 -I $E/by-chance.py "$D/pacific_coda_data.csv" "$D/DominicaCodas.csv"
+python3 -I $E/check.py "$D/S782M.csv" "$D/pacific_coda_data.csv"
+```
+
+Expect R 0.339 (0.280 to 0.423), 0.303 (0.263 to 0.348) for the close calls of the east alone, a pause of 94 ms by the rule between western groups and 183 ms by type 43 inside them against 201 ms seen, p close to .05 for the longer calls, and 62 calls of the clan RI with median gaps 29, 33 and 194 ms. Each takes less than half a minute.
+
 ## Locating a missing click
 
 [T-780 report](../theories/failed/splice-slot.md) · [Plan after initial screening](splice-slot-plan.md)
@@ -48643,6 +48674,31 @@ inequalities, enumerated eligible control rows directly and used
 rational weights. It reproduced all 107 match lists, outcomes,
 four primary contrasts and both device tables.
 
+## Frog control
+
+[T-2688](../theories/current/frog-control.md) · [plan](frog-control/plan.md) · [expected output](frog-control/output.txt). Needs NumPy. No manual steps. Imports [next_click.py](next_click.py) unedited.
+Inputs: the four zips of [S-FROGS](../SOURCES.md#s-frogs-tree-frog-calls) in `frogs/`, and `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), which has no licence and must not be shared. Run from the repository root.
+
+```sh
+mkdir -p frogs; for n in 2 3 4 5; do
+  curl -fsS -o frogs/rsos191693supp$n.zip https://pmc-oa-opendata.s3.amazonaws.com/PMC7137965.1/rsos191693supp$n.zip; done
+(cd frogs && sha256sum -c ../experiments/frog-control/inputs.sha256)
+export OPENBLAS_NUM_THREADS=1; E=experiments/frog-control
+python $E/score.py frogs gate
+python $E/score.py frogs frozen
+python $E/score.py frogs frozen stitch
+python $E/score.py frogs fair stitched
+python $E/score.py frogs fair asis
+python $E/score.py frogs more
+python $E/score.py frogs fair whales clall.txt
+python $E/score.py frogs fair whales13 clall.txt
+python $E/score.py frogs near
+python $E/score.py frogs near clall.txt
+python $E/score.py frogs part clall.txt
+```
+
+On four cores the first three, `more` and `near` take seconds, `stitched` 20 minutes, `asis` 11, `part` 15, and each run on whales about an hour. Expect timing **6.94** for frogs and 0.18 for whales against wrong clocks.
+
 ## Alike control
 
 [T-2469](../theories/current/alike-control.md) · [plan](alike-control/plan.md) · [expected output](alike-control/output.txt). Input: the zip of
@@ -52824,6 +52880,24 @@ python3 -I experiments/dolphin-buttons/after_reviews.py "$D/table.csv"         #
 
 `score.py` stops if the SHA-256 of the table differs. Expect `Q1 same block | 3.14 | 1.87 to 5.29`, `Q3 success against near miss | 2.02 | 1.23 to 3.34` and `VERDICT yes`. The second row of the score, `Q2 | 1.92`, is reported but its reading is withdrawn. Fixed seeds, no manual step.
 
+## Jackdaw clock
+
+[T-2682](../theories/current/jackdaw-clock.md) · [plan](jackdaw-clock/plan.md) · [program](jackdaw-clock/score.py), [on invented sound](jackdaw-clock/synthetic.txt), [score](jackdaw-clock/output.txt) · [after the score](jackdaw-clock/posthoc.py), [output](jackdaw-clock/posthoc.txt) · [second count by the same agent](jackdaw-clock/recount.py), [output](jackdaw-clock/recount.txt) · [recount by a second agent](jackdaw-clock/check.py), [output](jackdaw-clock/check.txt) · [corrections after its review](jackdaw-clock/matched.py), [output](jackdaw-clock/matched.txt). Python 3.14, standard library only. Input: four files of [S2682J](../SOURCES.md#s2682j-jackdaw-roosts), 9 MB, kept outside this repository.
+
+```sh
+for f in 33904016:allpsde 33903989:deptime2 33903992:deptime2first 33904007:playbacks; do
+  curl -fsSL "https://ndownloader.figshare.com/files/${f%%:*}" -o "$D/${f#*:}.txt"
+done
+python3 -I experiments/jackdaw-clock/score.py synth "$D" 7 2 0 600 0.9   # = synthetic.txt, about 3 minutes
+python3 -I experiments/jackdaw-clock/score.py score "$D" 0.9             # = output.txt, seconds
+python3 -I experiments/jackdaw-clock/posthoc.py "$D"                     # = posthoc.txt, under 1 minute
+python3 -I experiments/jackdaw-clock/recount.py "$D"                     # = recount.txt, seconds
+python3 -I experiments/jackdaw-clock/check.py "$D"                       # = check.txt, seconds
+python3 -I experiments/jackdaw-clock/matched.py "$D"                     # = matched.txt, about 2 minutes
+```
+
+`score.py` stops if one of its three files differs. Expect `PRIMARY same clock: log odds of leaving next per 10 dB/h 0.55 (-0.24 to 1.33) p=0.0751` and `VERDICT UNDECIDED`. In `S2` of the score and in `H1` the departure is a mixed pair, see [the corrections](jackdaw-clock/plan.md#corrections-after-the-review-24-december-2026). Fixed seeds, no manual step.
+
 ## Dive lead
 
 [T-2531](../theories/current/dive-lead.md) · [plan](dive-lead/plan.md) · frozen [program](dive-lead/dive_lead.py), [counts](dive-lead/design.txt), [made-up orders](dive-lead/simulation.txt), [first score](dive-lead/output.txt) · [after the score](dive-lead/after.py), [output](dive-lead/after.txt) · [second reader](dive-lead/check.py), [output](dive-lead/check.txt) · **[without the days of two camera clocks](dive-lead/corrected.py), [output](dive-lead/corrected.txt), [made-up orders](dive-lead/corrected-simulation.txt)** · [T-2023 without those days](dive-lead/t2023_again.py), [output](dive-lead/t2023-again.txt) · [rows added after the recount](dive-lead/review.py), [output](dive-lead/review.txt).
@@ -52844,6 +52918,24 @@ python3 -I $E/review.py $P                   # review.txt, 3 minutes
 ```
 
 Expect `49 of  83` and `NEITHER` from the first score, `37 of  63` and `UNDECIDED` without the bad days, and 64.1% of 327 and 61.7% of 303 for the second test. `check.py` counts one case more, a double row that the page explains. Fixed seeds, no manual step.
+
+## Twain matching
+
+[T-2689](../theories/failed/twain-matching.md) · [plan](twain-matching/plan.md) · [program](twain-matching/twain.py), its [rebuilt numbers](twain-matching/rebuild.txt), [made-up sessions](twain-matching/made-up.txt), [score](twain-matching/output.txt) and [size of a new session](twain-matching/need.txt) · [after the score](twain-matching/after.py), [output](twain-matching/after.txt) · [recount by a second agent](twain-matching/check.py), [output](twain-matching/check.txt) · [S2689T](../SOURCES.md#s2689t-twain-playback-session)
+
+Python 3.10 or later with numpy (we used 2.5.5; the recount needs none) and `pdftotext` from Poppler. Download `TimelineOfInteraction.pdf` from [Zenodo 8247515](https://doi.org/10.5281/zenodo.8247515). Both programs of the study check its SHA-256. The 27 pairs of Fig. 4C are in the programs, read by eye from the figure. Fixed seeds.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python3 -I experiments/twain-matching/twain.py rebuild TimelineOfInteraction.pdf   # = rebuild.txt
+python3 -I experiments/twain-matching/twain.py madeup                              # = made-up.txt, 15 s
+python3 -I experiments/twain-matching/twain.py score TimelineOfInteraction.pdf     # = output.txt, 5 s
+python3 -I experiments/twain-matching/twain.py need                                # = need.txt, 30 s
+python3 -I experiments/twain-matching/after.py TimelineOfInteraction.pdf           # = after.txt
+python3 -I experiments/twain-matching/check.py TimelineOfInteraction.pdf           # = check.txt, 10 s
+```
+
+Expect `PLANNED: all 27 pairs ... r -0.17  upper p 0.7787 ... not shown`.
 
 ## Dolphin pop tempo
 
@@ -53001,6 +53093,28 @@ python3 -I experiments/overlap-suite/core.py --selftest
 python3 -I experiments/overlap-suite/run_all.py /path/to/inputs
 python3 -I experiments/overlap-suite/verify_50.py /path/to/inputs
 ```
+
+## Minke whales and a distant neighbour's call
+
+[T-2687](../theories/current/boing-answer.md) · [plan](boing-answer/plan.md) · [program](boing-answer/boing.py), [output](boing-answer/output.txt), [made-up tracks](boing-answer/made-up.txt) · after the score: [where and when](boing-answer/after.py), [output](boing-answer/after-output.txt); [lost or late](boing-answer/lost_or_late.py), [output](boing-answer/lost-or-late.txt); [5 seconds at a time](boing-answer/profile.py), [output](boing-answer/profile.txt) · [second count](boing-answer/check.py), [output](boing-answer/check.txt) · after the review: [random draws and wider usual](boing-answer/after_review.py), [output](boing-answer/after-review.txt) · [reviewer's count](boing-answer/review_check.py), [output](boing-answer/review_check.txt). Used: Python 3.12 with numpy 2.4.1; `check.py` needs only the standard library. Input: [S2687M](../SOURCES.md#s2687m-minke-whale-calls-off-kauai), kept outside this repository, [SHA-256](boing-answer/inputs.sha256). No manual decisions.
+
+`fetch` makes the table `$B` through the OBIS interface in about 5 minutes. If its hash differs from `inputs.sha256`, OBIS has changed its copy. The same table comes from [one public file](https://obis-open-data.s3.amazonaws.com/occurrence/a980a1b5-c77e-43ee-8548-f9a5eb506e2a.parquet) (61 MB) with [from_bucket.py](boing-answer/from_bucket.py), which needs pyarrow: `python3 -I experiments/boing-answer/from_bucket.py minke.parquet "$B"`. Expect `223727 rows, the pinned table`.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python3 -I experiments/boing-answer/boing.py fetch "$B"
+python3 -I experiments/boing-answer/boing.py counts "$B"
+python3 -I experiments/boing-answer/boing.py score "$B"
+python3 -I experiments/boing-answer/boing.py made-up "$B" 100 20261224
+python3 -I experiments/boing-answer/after.py "$B"
+python3 -I experiments/boing-answer/lost_or_late.py "$B"
+python3 -I experiments/boing-answer/profile.py "$B"
+python3 -I experiments/boing-answer/check.py "$B"
+python3 -I experiments/boing-answer/after_review.py "$B"
+python3 -I experiments/boing-answer/review_check.py "$B"
+```
+
+`score` takes seconds. Expect `VERDICT: undecided`, 4,366 calls against 4,526.8 due, 0.964 (0.899 to 1.004). `after.py` takes 3 minutes and gives 11,643 against 17,884 for two slow callers at 10 to 45 km. `after_review.py` gives 105 times "undecided" and 95 times "no reaction of a tenth" over 200 random seeds. `made-up` takes about 20 minutes.
 
 ## Company of a new mother
 
