@@ -1,14 +1,14 @@
 # Does an anonymous quartet decision repeat across disjoint clicks?
 
-Exploratory @alitsvin / Codex after pcmfree 878649c98 and
-pcmfreebackground ede11b657. #1399 compared agreement of two
+Exploratory @alitsvin / Codex after pcmfree 20798006e and
+pcmfreebackground 122889ec8. #1399 compared agreement of two
 supervised odd/even name predictions. Splitagreement and bandagreement
 tested track partitions. Here compare two unfitted **assignments of
 the same four clips** against independence conditional on both
 decision frequencies in that exact date and name pair.
 
-Reproduce [pcmfree's strict quartet design](../../research-id-pcmfree/experiments/id-pcmfree-plan.md)
-and [raw profile extraction](../../research-id-pcmfreecontrol/experiments/id-pcmfreecontrol-plan.md).
+Reproduce [pcmfree's strict quartet design](id-pcmfree-plan.md)
+and [raw profile extraction](id-pcmfreecontrol-plan.md).
 Primary all chosen #2144 marks. Separately use exactly the paired
 marks from pcmfreebackground, at least four per clip. Sort retained
 marks within clip and split one-based odd versus even positions.

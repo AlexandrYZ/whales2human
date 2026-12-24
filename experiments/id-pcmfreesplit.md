@@ -1,6 +1,6 @@
 # Odd and even assignments agree more than expected only on some panels
 
-[Plan 3f164a0b4](id-pcmfreesplit-plan.md) · [Cell frequencies](id-pcmfreesplit-cells.csv) · [Weighted summaries and omissions](id-pcmfreesplit-summary.csv) · [Unmixed outcome counts](id-pcmfreesplit-check.txt)
+[Plan e24dd60c8](id-pcmfreesplit-plan.md) · [Cell frequencies](id-pcmfreesplit-cells.csv) · [Weighted summaries and omissions](id-pcmfreesplit-summary.csv) · [Unmixed outcome counts](id-pcmfreesplit-check.txt)
 
 **Agreement is sensitive to which marks remain.** On the three
 unmixed 5560/5561 date pairs, both halves gave the same decision
@@ -47,11 +47,11 @@ and repeated errors need not imply a common physical caller.
 S07 boat recordings joined to S01 catalogue labels, credit Paradise
 et al., DSWP and Sharma et al. [Sources](../SOURCES.md). Python
 3.11.6 with NumPy 2.4.6. Use #2141 edges, #2144 anchors, the 362
-mono WAVs under S07, pcmfree 878649c98 and pcmfreebackground
-ede11b657. The script checks expectation via sign moments and
+mono WAVs under S07, pcmfree 20798006e and pcmfreebackground
+122889ec8. The script checks expectation via sign moments and
 independently enumerates the joint outcomes in unmixed cells.
 
 ```sh
-../inputs/adapt-env/bin/python -IB experiments/id_pcmfreesplit.py ../inputs ../research-id-pcmfree/experiments/id-pcmfree-cells.csv ../research-id-pcmfreebackground/experiments | cmp - experiments/id-pcmfreesplit-check.txt
+python3 -IB experiments/id_pcmfreesplit.py ../inputs experiments/id-pcmfree-cells.csv experiments | cmp - experiments/id-pcmfreesplit-check.txt
 git diff --exit-code -- 'experiments/id-pcmfreesplit-*.csv'
 ```

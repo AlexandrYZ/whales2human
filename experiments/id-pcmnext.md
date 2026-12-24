@@ -56,6 +56,8 @@ partly acoustic matching prevent biological interpretation.
 
 [Matched background windows](id-pcmfreebackground.md) leave 889 of 1,275 marks. With mixed components excluded, click profiles beat earlier windows on average but lose when January 23 is omitted.
 
+[Odd and even clicks](id-pcmfreesplit.md) agree on 60.29% of unmixed assignments versus 53.74% expected from their individual win rates. Screening for paired background windows reverses the excess (44.44% versus 51.27%).
+
 ## Replay
 
 For all #2503 replays, place these four pinned files directly in `../inputs/` under their original filenames. Their bytes were checked against the inputs used here.
