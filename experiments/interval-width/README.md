@@ -1,8 +1,8 @@
-# Our intervals are too narrow where few days count: two planned results come down to 0
+# Our intervals are too narrow where few days count: two planned results are weaker than we said
 
 Owner @abarsegov, with Claude Code. A check of our own merged results, made after all scores. No new whales, no new claim, no check of the progress bar.
 
-**Two of six planned results that had held are no longer clear of 0: the common course off Cape Hatteras, and the common click pace in the first of its two tests that held.** Both come from the season of 2017-2018, 15 days each, 13 of them off Hatteras. The other four stay clear.
+**Two of six planned results that had held are weaker than we said: the common course off Cape Hatteras, and the common click pace in the first of its two tests that held.** Their intervals began at +0.22 and +0.21. Made for so few days they begin at about 0. Two tests without such an interval still tell both from 0, but not by much. Both come from the season of 2017-2018, 15 days each, 13 of them off Hatteras. The other four stay well clear.
 
 ## Why
 
@@ -30,16 +30,29 @@ The rule is that of @cheack, in [a program written anew](width.py). Both arms of
 
 [All output](width.txt). "At the edge" means that the answer changes with the random numbers of the made-up worlds: the arms are multiplied by 1.57 to 1.67, and 1.65 is needed to reach 0. Two results that had not held (course in 2018-2019, pace at Blake Escarpment) are in the output too.
 
+## The same question without an interval
+
+Such a widened interval is cautious, so we asked again in a second way, after seeing the table above. The sum of every day keeps its size and gets a random sign. How often is the score then as far from 0? This needs no made-up worlds, only days that are as likely to lie on either side if nothing is there ([output](flip.txt)).
+
+| Planned score | Days above 0 | p, two-sided |
+| --- | --- | --- |
+| **Course off Hatteras** | 12 of 15 | **0.013** |
+| **Pace off Hatteras and Jacksonville** | 12 of 15 | **0.030** |
+| Pace in the Gulf of Mexico, new days, too few to vote | 10 of 12 | 0.010 |
+| All others that held | | 0.002 or less |
+
+For the pace @cheack had [asked first](https://github.com/DenisSergeevitch/whales2human/pull/2721), with made-up whales in place of made-up days. In their worst kind of worlds unrelated whales reach the score off Hatteras and Jacksonville in 1.2% of cases, and the likeness lies between 0.13 and 0.94. **So the ways disagree by a hair about 0 and agree on the rest: both results are weak, and neither is gone.**
+
 ## How to read it
 
-- **The verdicts by the plans stand.** The plans named the drawn interval, and it was above 0. The rule was easier than we thought.
-- **The course off Hatteras still has support that needs no interval:** 12 of 15 days are above 0 (p 0.04 by sign alone), and it beats whales of other days heard in the same directions (p 0.0005). With every day alike it stays clear.
+- **The verdicts by the plans stand.** The plans named the drawn interval, and it was above 0. That rule was easier to pass than we thought.
+- **The course off Hatteras still has support that needs no interval:** 12 of 15 days are above 0 (p 0.04 by sign alone), and it beats whales of other days heard in the same directions (p 0.0005). With every day alike the widened interval stays clear.
 - **So has the pace:** 12 of 15 days above 0, and more alike than whales of other days (p 0.0005). It was already the weaker of the two tests: without the two fullest days it had reached 0 before.
 - **From now on** our plans say what the days are worth, and the widened interval decides.
 
 ## Limits
 
-- Days are taken as independent. Groups that stay for days make even the widened interval too narrow.
+- Days are taken as independent, in both ways. Groups that stay for days make even the widened interval too narrow.
 - Real days may differ in other ways than the six kinds. The worst of six is a cautious choice.
 - Forecasts from fitted slopes are not covered, and neither are our open pull requests.
 - The up-or-down score is the one before the [range correction](../adeon/range-fix.md), from the table of that test.
@@ -53,6 +66,7 @@ Python 3.11 and numpy, no audio. Three minutes:
 cd experiments/interval-width
 python3 width.py
 python3 width.py --fresh
+python3 width.py --flip
 ```
 
 [Source of the recordings](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) · [Gulf of Mexico](../../SOURCES.md#s1812g-gulf-receivers)

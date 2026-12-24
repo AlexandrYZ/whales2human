@@ -19333,7 +19333,7 @@ The self-tests run first. They cover the selection path: a click after t0 or a r
 
 ## Our intervals with few days
 
-[Page and commands](interval-width/README.md). Three minutes with Python 3.11 and numpy, from the tables of this folder. `python3 width.py` in `experiments/interval-width` widens the intervals of our merged planned results away from Blake Escarpment by the rule of [#2716](https://github.com/DenisSergeevitch/whales2human/pull/2716). Expect "AT THE EDGE" for the course off Hatteras, "REACHES 0" for the pace at "other sites" and "stays clear of 0" for the others that had held ([output](interval-width/width.txt)).
+[Page and commands](interval-width/README.md). Three minutes with Python 3.11 and numpy, from the tables of this folder. `python3 width.py` in `experiments/interval-width` widens the intervals of our merged planned results away from Blake Escarpment by the rule of [#2716](https://github.com/DenisSergeevitch/whales2human/pull/2716). Expect "AT THE EDGE" for the course off Hatteras, "REACHES 0" for the pace at "other sites" and "stays clear of 0" for the others that had held ([output](interval-width/width.txt)). `--flip` turns the days at random instead: expect p 0.0127 and 0.0296 for these two ([output](interval-width/flip.txt)).
 
 ## Shared course off Hatteras
 

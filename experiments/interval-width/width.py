@@ -6,7 +6,8 @@ interval are multiplied by the smallest number that holds the truth in 95% of th
 one of nine sets of worlds. AT THE EDGE: some of the nine leave 0 out and some do not.
 
     python3 width.py            every planned score, its days, what they are worth, and the widened interval (needs numpy, five minutes)
-    python3 width.py --fresh    how often both intervals hold the truth in worlds that did not set the number"""
+    python3 width.py --fresh    how often both intervals hold the truth in worlds that did not set the number
+    python3 width.py --flip     no interval at all: the sum of every day gets a random sign. How often is the score as far from 0?"""
 import contextlib
 import importlib.util
 import io
@@ -56,8 +57,16 @@ def quiet(f, *a):
         return f(*a)
 
 
+def flip(n, reps=400000):
+    """two-sided p if every day is as likely to lie as far on the other side of 0, however unlike the days are"""
+    g, s, c = np.random.default_rng(0), abs(n.sum()), 0
+    for _ in range(reps // 20000):
+        c += (abs(g.choice([-1., 1.], (20000, len(n))) @ n) >= s - 1e-12).sum()
+    return c / reps
+
+
 def results():
-    """name, score, drawn interval, weight of each day"""
+    """name, score, drawn interval, weight of each day, sum of each day. Score: all sums over all weights"""
     far = module("adeon/far_first.py")
     F, A = far.far, HERE / "adeon"
     spent = {r["station_day"] for r in far.csv.DictReader(open(A / "far-spent.csv"))}
@@ -66,46 +75,51 @@ def results():
     unread = {k: v for k, v in second.items() if k[1] not in spent}
     for name, files in (("#1976 course, 2017-2018, the planned score", first), ("#1782 course, 2018-2019, the planned score", unread), ("both, every unread day", first | unread)):
         day, x = F.pairs(files)
-        s, q, _, w = F.agree(day, *x[:, :3].T)
-        yield name, s, *q, w
+        s, q, n, w = F.agree(day, *x[:, :3].T)
+        yield name, s, *q, w, n
         if files is first:
             d, r = far.by_recording(files)
             s, q, each = far.equal_days(d, r, np.random.default_rng(0))
-            yield "   every day alike, a planned variation", s, *q, np.ones(len(each))
+            yield "   every day alike, a planned variation", s, *q, np.ones(len(each)), np.array(list(each.values()) if isinstance(each, dict) else each, float)
     P = module("adeon/pace.py")
     for name, path in (("#1978 pace, Blake Escarpment", "ble"), ("#1978 pace, other sites", "other"), ("#1978 pace, third set", "third")):
         d = P.read([A / f"pace-test-{path}.csv"])
         p = P.pairs(d)
         z = P.centred(d, p)
-        s, q, _, w = P.score_of(d["station_day"][p[:, 0]], z[p[:, 0]], z[p[:, 1]])
-        yield name, s, *q, w
+        s, q, n, w = P.score_of(d["station_day"][p[:, 0]], z[p[:, 0]], z[p[:, 1]])
+        yield name, s, *q, w, n
     E = module("depth-elsewhere/elsewhere.py")
     W = E.load(HERE / "depth-elsewhere/elsewhere.csv")
     d = W.plain()
     for name, v in (("#2559 depth, Savannah Deep and Wilmington", d), ("#2559 less strangers at the same place", W.strangers(d))):
         m = np.isfinite(v[W.i]) & np.isfinite(v[W.j])
-        w = np.bincount(np.unique(W.day[W.i][m], return_inverse=True)[1], W.w[m] * (v[W.i][m] ** 2 + v[W.j][m] ** 2) / 2)
-        yield name, *W.alike(v)[:3], w
+        k = np.unique(W.day[W.i][m], return_inverse=True)[1]
+        w = np.bincount(k, W.w[m] * (v[W.i][m] ** 2 + v[W.j][m] ** 2) / 2)
+        yield name, *W.alike(v)[:3], w, np.bincount(k, W.w[m] * v[W.i][m] * v[W.j][m])
     sys.modules.pop("pace", None)                                               # two of the programs are called so
     G = module("gulf-pace/more.py")
     for name, g in (("#2560 pace, Gulf of Mexico, new hours", G.Gulf(str(HERE / "gulf-pace"), G.SITES)), ("#2560 pace, Gulf of Mexico, new days", G.new_days(str(HERE / "gulf-pace")))):
         c = np.bincount(np.r_[g.I, g.J], minlength=len(g.t))
         w = np.bincount(g.day[g.I], (g.z[g.I] ** 2 + g.z[g.J] ** 2) / 2 / np.sqrt(c[g.I] * c[g.J]))
-        yield name, *g.at_once()[:3], w[w > 0]
+        n = np.bincount(g.day[g.I], g.z[g.I] * g.z[g.J] / np.sqrt(c[g.I] * c[g.J]))
+        yield name, *g.at_once()[:3], w[w > 0], n[w > 0]
     V, seen = module("moves-together/moves.py"), []
     rows = [{k: v if k in ("recording", "station_day") else float(v or "nan") for k, v in r.items()} for r in far.csv.DictReader(open(HERE / "moves-together/test-pairs.csv"))]
-    V.boot, drawn = (lambda day, num, den: seen.append(np.bincount(np.unique(day, return_inverse=True)[1], den)) or drawn(day, num, den)), V.boot
-    yield "#2097 down or up together, Blake Escarpment", *V.score(rows, "vertical", "near")[:3], seen[0]
+    V.boot, drawn = (lambda day, num, den: seen.append([np.bincount(np.unique(day, return_inverse=True)[1], q) for q in (den, num)]) or drawn(day, num, den)), V.boot
+    yield "#2097 down or up together, Blake Escarpment", *V.score(rows, "vertical", "near")[:3], *seen[0]
     r = [r for r in far.csv.DictReader(open(A / "formation-days.csv")) if float(r["weight"]) > 0]
     w, v = (np.array([float(q[k] or 0) for q in r]) for k in ("weight", "score"))
     k = np.random.default_rng(0).integers(len(w), size=(10000, len(w)))
-    yield "side by side, to compare with #2716", v @ w / w.sum(), *np.percentile((v * w)[k].sum(1) / w[k].sum(1), [2.5, 97.5]), w
+    yield "side by side, to compare with #2716", v @ w / w.sum(), *np.percentile((v * w)[k].sum(1) / w[k].sum(1), [2.5, 97.5]), w, v * w
 
 
 def main():
-    for name, s, lo, hi, w in results():
-        w = np.asarray(w, float)
-        w = w[w > 0]
+    for name, s, lo, hi, w, n in results():
+        w, n = np.asarray(w, float), np.asarray(n, float)
+        w, n = w[w > 0], n[w > 0]
+        if "--flip" in sys.argv:
+            print(f"{name:44s} {s:+.2f}, again from the days {n.sum() / w.sum():+.2f}, {(n > 0).sum()} of {len(n)} days above 0, p {flip(n):.4f}", flush=True)
+            continue
         F = [factor(w, seed) for seed in range(5, 5 + SEEDS)]
         f = np.median(F)
         ends = lambda f: (s - f * (s - lo), s + f * (hi - s))
