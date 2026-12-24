@@ -1,6 +1,6 @@
 # Removing same-count context loses the name advantage
 
-[Plan c9ee5721a](id-calfdisjoint-plan.md) · [Days](id-calfdisjoint-days.csv) · [Counts, omissions and thinning draws](id-calfdisjoint-summary.csv) · [Code](id_calfdisjoint.py)
+[Plan 286b3d8ae](id-calfdisjoint-plan.md) · [Days](id-calfdisjoint-days.csv) · [Counts, omissions and thinning draws](id-calfdisjoint-summary.csv) · [Code](id_calfdisjoint.py)
 
 The planned comparison fails. Using only peers with a different
 click count gives **39 correct names versus 65 globally**. Every
@@ -51,10 +51,10 @@ workbook, Python 3.11, openpyxl and NumPy 2.3.5. An initial run
 mistakenly filed historical name templates under inferred types,
 giving 129 original and 149 global hits. Restoring the planned
 historical manual types reproduces 125 and 65 from local calfcontext
-(63a03d7ec). The script checks those totals and independently
+(7a6e7225b). The script checks those totals and independently
 reconstructs different-count hits by date and count.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_calfdisjoint.py ../inputs
+python3 -IB experiments/id_calfdisjoint.py ../inputs
 git diff --exit-code -- 'experiments/id-calfdisjoint-*.csv'
 ```

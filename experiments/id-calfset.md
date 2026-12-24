@@ -43,6 +43,8 @@ Both [#1275](caller-by-type/plan.md) rules therefore abstain on all
 
 [Substituting earlier days](id-calfcontextnull.md) with the donor removed from training tests whether the actual day matters. At equal expected volume the actual context adds 13.98 correct names and removes 11.76 named errors. Without matching volume it adds 6.08 named errors.
 
+[Removing same-count calls](id-calfdisjoint.md) from both daily context and historical unit profiles leaves 39 correct suggestions versus 125 with full context and 65 with global search. Coverage falls to 146 total suggestions. Random thinning to the same context sizes averages 72.21 hits.
+
 ## Initial bounds before the verified replay
 
 The first local copies contained download errors. [#1950](caller-truth-screen.md) reported 146 additional pooled links among zero-ID rows without publishing their row keys. The first pass therefore treated their dates and matched controls as unknown.

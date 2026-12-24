@@ -1,7 +1,7 @@
 # Does a different click count still provide useful context?
 
 Local exploratory sensitivity for @alitsvin by Codex. The original
-batch result (63a03d7ec) and purged donor test (576b68db7) are known.
+batch result (7a6e7225b) and purged donor test (cb8157683) are known.
 [#767](../theories/current/unit-memory.md) compared known five-click
 repertoires, [#1016](../theories/current/unit-pairs.md) compared
 unit representations. Remove all calls of the query count from
@@ -51,5 +51,5 @@ draws and global. Unknown 0 and 59871 coverage only. Require more
 named hits and no more named or pooled errors than global overall
 and through each omission of one evaluation day keeping history
 fixed. Do not equate loss against thinning with biological source
-dependence. Run ../inputs/env/bin/python -IB
+dependence. Run python3 -IB
 experiments/id_calfdisjoint.py ../inputs
