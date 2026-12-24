@@ -1,6 +1,6 @@
 # An unfitted pulse profile loses its advantage on two of three clean date pairs
 
-[Plan 270ec97b9](id-pcmfree-plan.md) · [Counts and scores](id-pcmfree-cells.csv) · [Averages, date and name omissions](id-pcmfree-summary.csv)
+[Plan 52ba1da9f](id-pcmfree-plan.md) · [Counts and scores](id-pcmfree-cells.csv) · [Averages, date and name omissions](id-pcmfree-summary.csv)
 
 **Eight date pairs can be compared without earlier training data.**
 Requiring the same valid type on all four clips leaves five pairs.
@@ -52,9 +52,9 @@ the same type across several dates.
 S07 boat recordings joined to S01 catalogue labels, credit Paradise
 et al., DSWP and Sharma et al. [Sources](../SOURCES.md). Python 3.11.6,
 NumPy 2.4.6, #2141 edges, #2144 anchors, #1754 local features and
-pcmswaptype b987c2dfd cells for support and baseline verification only.
+pcmswaptype 760339547 cells for support and baseline verification only.
 
 ```sh
-../inputs/adapt-env/bin/python -IB experiments/id_pcmfree.py ../inputs ../research-id-pcmswaptype/experiments/id-pcmswaptype-cells.csv
+python3 -IB experiments/id_pcmfree.py ../inputs experiments/id-pcmswaptype-cells.csv
 git diff --exit-code -- 'experiments/id-pcmfree-*.csv'
 ```

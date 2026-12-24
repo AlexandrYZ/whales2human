@@ -50,6 +50,8 @@ partly acoustic matching prevent biological interpretation.
 
 [Matching all four coda types](id-pcmswaptype.md) leaves only 1+1+3. After mixed-component removal the verifier scores 43% versus 50% for duration. All 100 surviving draws reuse one 5561 clip.
 
+[An unfitted pulse profile](id-pcmfree.md) allows eight date pairs. Requiring common type and excluding mixed components leaves only 5560/5561. The profile loses to duration on two of three remaining date pairs.
+
 ## Replay
 
 For all #2503 replays, place these four pinned files directly in `../inputs/` under their original filenames. Their bytes were checked against the inputs used here.

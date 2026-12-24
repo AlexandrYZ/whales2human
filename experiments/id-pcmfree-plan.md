@@ -1,6 +1,6 @@
 # Does one unfitted pulse-profile similarity order two anonymous clips per day?
 
-Exploratory @alitsvin / Codex after pcmswaptype b987c2dfd. #2114
+Exploratory @alitsvin / Codex after pcmswaptype 760339547. #2114
 tested this profile among several scores with labelled median galleries
 for 5560/5561. #1754 and #1802 combined distances. Here freeze a single
 similarity on all eight date pairs in the two-by-two assignment,
@@ -17,7 +17,7 @@ flat input). Score the dot product, as in #2114. No other acoustic
 score or tuning. Inter-pulse delays motivate the band but earlier
 specificity checks did not rule out channel effects.
 
-Keep [pcmswaptype's exact panels and controls](../../research-id-pcmswaptype/experiments/id-pcmswaptype-plan.md).
+Keep [pcmswaptype's exact panels and controls](id-pcmswaptype-plan.md).
 All eight A<B pairs, ten shared-name cells. Distinct original #2141
 components per date. Uniform ordered component pairs then uniform clips
 within component and label, independently on each day. Condition on
