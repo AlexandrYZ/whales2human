@@ -36,29 +36,38 @@ def slots(folder, date):
 
 
 def clocks(S):
-    """The shift of the two recordings (ms) as one slowly bending line for the day. Between files it can step by whole multiples of 10 ms
-    (the archive rounds the beginning of a file). The line of a single file can sit on a wrong part of the ping, +0.37 or +0.55 ms off, or
-    one repeat of 2.76 ms. That would move all whales at once. So only the multiple of 10 ms is taken from the file itself.
-    Returns a line for each file, None where the file fits neither, and the number of files that sat on a wrong part"""
+    """The shift of the two recordings (ms) as one slowly bending line for the day. Between files it can step by whole multiples of 10 ms, on the
+    days of 2023 of 1 ms (the archive rounds the beginning of a file). The line of a single file can sit on a wrong part of the ping, +0.37 or
+    +0.55 ms off, or one repeat of 2.76 ms. That would move all whales at once. So only the multiple is taken from the file itself.
+    Returns a line for each file, None where the file fits neither, and the number of files that sat on a wrong part.
+    The unit is 10 ms, and 1 ms if that fits more than a tenth of the files more"""
     has = [len(z["fit"]) == 2 and np.isfinite(z["fit"]).all() for *_, z in S]
-    out, wrong = [None] * len(S), 0
     if sum(has) < 3:
-        return out, wrong
+        return [None] * len(S), 0
+    x, y = lines(S, has, 10), lines(S, has, 1)
+    n = [sum(f is not None for f in q[0]) for q in (x, y)]
+    return y if n[1] > n[0] + len(S) / 10 else x
+
+
+def lines(S, has, unit):
+    out, wrong = [None] * len(S), 0
     mid = np.array([(a + b) / 2 for a, b, _ in S])
     slope = np.median([z["fit"][0] for (*_, z), h in zip(S, has) if h])
     r = np.array([np.polyval(z["fit"], m - a) - slope * (m - mid[0]) if h else np.nan for (a, _, z), m, h in zip(S, mid, has)])
-    q = r % 10
-    d = lambda x, y: (x - y + 5) % 10 - 5
-    level = max(q[np.isfinite(q)], key=lambda v: (abs(d(q, v)) < 0.05).sum())
+    q = r % unit
+    d = lambda x, y: (x - y + unit / 2) % unit - unit / 2
+    near = lambda x: min(abs(d(x, p)) for p in PARTS)
+    # the level that explains most files, counting those on wrong parts of the ping. Among equals the one most files sit on
+    level = max(q[np.isfinite(q)], key=lambda v: (sum(near(d(w, v)) < 0.05 for w in q if w == w), (abs(d(q, v)) < 0.05).sum()))
     e = d(q, level)
     main = abs(e) < 0.1
     for k, m in enumerate(mid):
         if not has[k]:
             continue
-        near = main & (abs(mid - m) <= 3600)
-        l = np.median(e[near]) if near.any() else 0.0
-        x = e[k] - l
-        if min(abs(x - p) for p in PARTS) > 0.03:
+        by = main & (abs(mid - m) <= 3600)
+        l = np.median(e[by]) if by.any() else 0.0
+        x = d(e[k], l)
+        if near(x) > 0.03:
             continue
         wrong += abs(x) > 0.03
         out[k] = np.array([slope, r[k] - x + slope * (S[k][0] - mid[0])])
