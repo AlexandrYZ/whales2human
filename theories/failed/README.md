@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-2757 · Goose-beaked whales click a fifth less in the hours after a boat is first heard](boat-starts.md) | 106 starts of boat sound at Guadalupe Island: 6.8% of whale minutes missing over four hours (−5.3 to +17.8%). A silence of about an hour is not excluded. | While the boat was still heard 21% were missing (0 to 37%, seen after the score), afterwards none: silence or hidden clicks. Show the hours with the sound beside the hours after it, and compare with nearby days. |
 | [T-2665 · Repeated gap position predicts delayed following](paired-delay.md) | Always delaying and B alone scored better. | Compare where the two histories disagree. |
 | [T-2667 · Rhythm warns of larger changes in vertical pace](paired-surprise.md) | A single annotation difference reversed a near tie. | Match prior stability and forecast horizons. |
 | [T-2668 · Rhythm predicts a later departure from pace](paired-horizon.md) | Error rose on every date. | Count intervening calls and compare with equal departures. |
