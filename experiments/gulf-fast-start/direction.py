@@ -14,7 +14,7 @@ warnings.simplefilter("ignore")
 STEPS, CAP, NEAR_DB = 4, 64., 8.         # steps of the level in one bin, quarter dB, dB
 WIDTH = STEPS / w.FB                     # .973 ms
 SPEEDS = np.round(np.arange(-2.5, 2.501, .1), 2)
-ROUND, MOST, LEAST, SCORE = 45., 300, 15, 6.
+ROUND, MOST, LEAST, SCORE, OWN = 45., 300, 15, 6., .004
 
 
 @njit(cache=True)
@@ -70,9 +70,19 @@ def way(z, middle, level, ms, depth, loud):
     t, s = z["t"], z["s"].astype("f8"); q = np.flatnonzero((np.abs(t - middle) <= ROUND) & (s >= level - NEAR_DB))
     if len(q) < LEAST: return dict(way="cannot tell", clicks=len(q))
     if len(q) > MOST: q = q[np.linspace(0, len(q) - 1, MOST).astype(int)]
-    n = int((ms + 2.6 * ROUND) / 1e3 / WIDTH) + 4; near = (int(round((ms - 3) / 1e3 / WIDTH)), int(round((ms + 3) / 1e3 / WIDTH))); o = {}
-    for name, sign in (("", 1), ("back_", -1)): x, v, d = lines(values(z["L"], t[q] - z["at"], s[q] + 99 * loud, t - z["at"], s, n, sign), t[q] - middle, near); o.update({name + "score": round(x, 1), name + "speed": v, name + "ms": round(d, 1)})
-    return dict(o, clicks=len(q), way="cannot tell" if o["score"] < SCORE or o["back_score"] >= SCORE else "down" if o["speed"] >= steep(depth) - .01 else "up" if o["speed"] <= .01 - steep(depth) else "level")
+    n = int((ms + 2.6 * ROUND) / 1e3 / WIDTH) + 4; near = (int(round((ms - 3) / 1e3 / WIDTH)), int(round((ms + 3) / 1e3 / WIDTH)))
+
+    def read(q):
+        o = {}
+        for name, sign in (("", 1), ("back_", -1)): x, v, d = lines(values(z["L"], t[q] - z["at"], s[q] + 99 * loud, t - z["at"], s, n, sign), t[q] - middle, near); o.update({name + "score": round(x, 1), name + "speed": v, name + "ms": round(d, 1)})
+        return o
+
+    o = read(q); limit = SCORE
+    if o["score"] >= SCORE and o["back_score"] >= SCORE:                 # an echo as loud as a click is in the list of clicks and finds its own click before it
+        u = t[q] - (o["back_ms"] + o["back_speed"] * (t[q] - middle)) / 1e3; a = t[s >= level - NEAR_DB]; j = np.searchsorted(a, u); alone = np.minimum(np.abs(a[np.minimum(j, len(a) - 1)] - u), np.abs(a[np.maximum(j - 1, 0)] - u)) > OWN
+        if alone.sum() < LEAST: return dict(o, way="cannot tell", clicks=int(alone.sum()))
+        q = q[alone]; o = read(q); limit = max(SCORE, o["score"] / 2)
+    return dict(o, clicks=len(q), way="cannot tell" if o["score"] < SCORE or o["back_score"] >= limit else "down" if o["speed"] >= steep(depth) - .01 else "up" if o["speed"] <= .01 - steep(depth) else "level")
 
 
 def one(a):

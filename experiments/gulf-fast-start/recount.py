@@ -110,6 +110,17 @@ def way(level, t, s, mid, m, ms, H, strong):
     q = np.flatnonzero((np.abs(t - mid) <= 45) & (s >= m - 8))
     if len(q) < 15: return "cannot tell"
     if len(q) > 300: q = q[np.linspace(0, len(q) - 1, 300).astype(int)]
+    ahead, back = lines(level, t, s, q, mid, ms, strong); limit = 6
+    if ahead[0] >= 6 and back[0] >= 6:                    # clicks that are echoes themselves
+        loud = t[s >= m - 8]; q = np.array([i for i in q if np.abs(loud - (t[i] - (back[2] + back[1] * (t[i] - mid)) / 1e3)).min() > .004], int)
+        if len(q) < 15: return "cannot tell"
+        ahead, back = lines(level, t, s, q, mid, ms, strong); limit = max(6, ahead[0] / 2)
+    if ahead[0] < 6 or back[0] >= limit: return "cannot tell"
+    low = .2 if H < 990 else .3; return "down" if ahead[1] > low - .01 else "up" if ahead[1] < .01 - low else "level"
+
+
+def lines(level, t, s, q, mid, ms, strong):
+    """Rule 6: score, speed and delay of the best line after and before the clicks q."""
     w = 4 * MS; n = int((ms + 117) / w) + 4; score = {}; L = np.minimum(level, 16.)
     for sign in (1, -1):
         A = np.full((len(q), n + 30), np.nan)
@@ -120,17 +131,16 @@ def way(level, t, s, mid, m, ms, H, strong):
         V = np.full((len(q), n), np.nan)
         for j in range(2, n):
             ring = np.c_[A[:, max(2, j - 14):j - 3], A[:, j + 6:j + 20]] if j > 5 else A[:, j + 6:j + 20]; c = np.isfinite(ring).sum(1); ok = c >= 8; V[ok, j] = A[ok, j] - np.nansum(ring[ok], 1) / c[ok]
-        sd = np.sqrt(np.nanmean(V[:, 4:] ** 2)); best = (-9, 0)
+        sd = np.sqrt(np.nanmean(V[:, 4:] ** 2)); best = (-9, 0, 0); first = round((ms - 3) / w) - 1
         for v in np.arange(-25, 26) / 10:
             z = []
-            for j in range(round((ms - 3) / w) - 1, round((ms + 3) / w) + 2):
+            for j in range(first, round((ms + 3) / w) + 2):
                 k = j + np.round(v * (t[q] - mid) / w).astype(int); ok = (k >= 4) & (k < n); u = V[np.flatnonzero(ok), k[ok]]; u = u[np.isfinite(u)]; z.append(u.sum() / np.sqrt(len(u)) / sd if len(u) >= max(3, .3 * len(q)) else np.nan)
             for a in range(1, len(z) - 1):
                 p = [x for x in z[a - 1:a + 2] if x == x]
-                if p and np.mean(p) * 3 ** .5 > best[0]: best = (np.mean(p) * 3 ** .5, v)
+                if p and np.mean(p) * 3 ** .5 > best[0]: best = (np.mean(p) * 3 ** .5, v, (first + a) * w)
         score[sign] = best
-    if score[1][0] < 6 or score[-1][0] >= 6: return "cannot tell"
-    low = .2 if H < 990 else .3; return "down" if score[1][1] > low - .01 else "up" if score[1][1] < .01 - low else "level"
+    return score[1], score[-1]
 
 
 def one(r):

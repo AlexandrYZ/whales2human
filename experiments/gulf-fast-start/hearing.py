@@ -7,7 +7,7 @@ import csv, pathlib, sys
 import numpy as np
 from multiprocessing import Pool
 import whale as w
-from score import load, readable, heard, fooled, DEPTH
+from score import load, readable, heard, fooled, strong, DEPTH
 
 
 def tile(f): y = np.load(f); return {k: y[k] for k in y.files}
@@ -29,7 +29,7 @@ def hunting(a):
     r = []
     for q in rng.permutation(len(o))[:6]:
         c, T, own = o[q]; v = float(np.median(s[c]))
-        if v >= 24: r.append([dict(w.echo(z, T, v, end), clicks=5, **w.loud(z, T, v, end, own)) for end in (last, 900.)])
+        if v >= 24: r.append([dict(w.echo(z, T, v, end), clicks=5, level=v, middle=float(T.mean()), **w.loud(z, T, v, end, own)) for end in (last, 900.)])
     return r
 
 
