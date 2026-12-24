@@ -52826,3 +52826,6 @@ python3 -I $E/check_noise.py
 
 Expect `PLANNED: interval by day against evening     +1.0% (-1.4% to +3.5%)  by day 228, evening 199, weeks 264` and `VERDICT: 4% or more faster by day is excluded`. About two minutes in all, fixed seeds, no manual step. The steps from the sound of [S2636P](../SOURCES.md#s2636p-pacific-islands-recordings-of-noaa) need ffmpeg and read about 2.7 GB. They are listed [on the page](../theories/failed/pacific-pace-hour.md#repeat-it). To compare intervals with the sound, take the [six files pinned by SHA-256](pacific-pace-hour/sha256-sample.csv) ([program](pacific-pace-hour/sha_sample.py)) and the [places of their 43 pieces](pacific-pace-hour/sample-positions.csv) ([program](pacific-pace-hour/sample_positions.py), [output](pacific-pace-hour/sample_positions.txt)).
 
+## Late surface echoes
+
+[T-2730](../theories/current/echo-lines.md). `python3 -I experiments/echo-lines/check.py` recounts every number in the first table from three small tables, standard library only, a few seconds. Expect `echoes 2801, with lines moved 117; share 1.3%, range over days 0.9 to 1.7%`. The steps from the sound of [S1812G](../SOURCES.md#s1812g-gulf-receivers) are in the [rules](echo-lines/plan.md); the click lists of our detector are not public.

@@ -1,8 +1,8 @@
-# T-XXXX · Surface echoes later than 90 ms slip into click counts
+# T-2730 · Surface echoes later than 90 ms slip into click counts
 
-[#XXXX](https://github.com/DenisSergeevitch/whales2human/pull/XXXX) · @crimeacs with Claude Code · 24 December 2026 · **exploratory** · [Rules](../../experiments/echo-lines/plan.md) · [Tables and recount](../../experiments/echo-lines/)
+[#2730](https://github.com/DenisSergeevitch/whales2human/pull/2730) · @crimeacs with Claude Code · 24 December 2026 · **exploratory** · [Rules](../../experiments/echo-lines/plan.md) · [Tables and recount](../../experiments/echo-lines/)
 
-**On deep recorders, dropping every click that follows another within 90 ms does not remove all surface echoes.** In 343 busy five-minute stretches from the Gulf of Mexico, 1.3% of the clicks we had counted as separate were echoes of another counted sound (0.9 to 1.7%). In a plain loudness detector's list it was 3.8% (3.2 to 4.3%).
+**On deep recorders, dropping every click that follows another within 90 ms does not remove all surface echoes.** In 343 busy five-minute stretches from the Gulf of Mexico, 1.3% of the clicks we had counted as separate were echoes of another reported click (0.9 to 1.7%). In a plain loudness detector's list it was 3.8% (3.2 to 4.3%).
 
 For work here: a faint "second whale" that keeps a fixed delay to the first may be its echo. The check needs only click times.
 
