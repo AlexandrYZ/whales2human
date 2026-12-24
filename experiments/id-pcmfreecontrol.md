@@ -1,6 +1,6 @@
 # The 2–5 ms advantage over adjacent lags changes sign across dates
 
-[Plan 50388885e](id-pcmfreecontrol-plan.md) · [Paired cells](id-pcmfreecontrol-cells.csv) · [Averages and omissions](id-pcmfreecontrol-summary.csv) · [Checks](id-pcmfreecontrol-results.txt)
+[Plan 219b6e57b](id-pcmfreecontrol-plan.md) · [Paired cells](id-pcmfreecontrol-cells.csv) · [Averages and omissions](id-pcmfreecontrol-summary.csv) · [Checks](id-pcmfreecontrol-results.txt)
 
 **No stable specificity for 2–5 ms.** Across seven strict same-type
 comparisons on five date pairs, equal weighting of date pairs gives
@@ -46,10 +46,10 @@ excluding mixed components.
 
 Credit Paradise et al., DSWP and Sharma et al. for S07 and S01
 [Sources](../SOURCES.md). Python 3.11.6 with NumPy 2.4.6. Use
-pcmfree 878649c98, #2141 edges, #2144 anchors, #1754 local features
+pcmfree 20798006e, #2141 edges, #2144 anchors, #1754 local features
 and the 362 WAVs in the S07 folder under inputs.
 
 ```sh
-../inputs/adapt-env/bin/python -IB experiments/id_pcmfreecontrol.py ../inputs ../research-id-pcmfree/experiments/id-pcmfree-cells.csv | cmp - experiments/id-pcmfreecontrol-results.txt
+python3 -IB experiments/id_pcmfreecontrol.py ../inputs experiments/id-pcmfree-cells.csv | cmp - experiments/id-pcmfreecontrol-results.txt
 git diff --exit-code -- 'experiments/id-pcmfreecontrol-*.csv'
 ```

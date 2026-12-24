@@ -1,6 +1,6 @@
 # Does the unfitted quartet contrast depend on the 2–5 ms band?
 
-Exploratory @alitsvin / Codex after pcmfree 878649c98. #1399's
+Exploratory @alitsvin / Codex after pcmfree 20798006e. #1399's
 [shifted-window follow-up](id-pulse.md#exploratory-follow-ups-after-the-primary-report)
 already compared 2–5 and 5–8 ms in a supervised classifier with
 timing. It failed specificity. Here test only the same-type anonymous
@@ -20,7 +20,7 @@ Independently center each profile and L2-normalize, zero for flat.
 Require replication of every strict pcmfree cell credit within
 1e-12 before scoring the adjacent band.
 
-Use [pcmfree's exact weights, paired contrasts and controls](../../research-id-pcmfree/experiments/id-pcmfree-plan.md)
+Use [pcmfree's exact weights, paired contrasts and controls](id-pcmfree-plan.md)
 on the identical strict equal-count and valid-type quartets, with and
 without mixed original components. Same 1e-10 half-credit ties.
 Report support, credit in both bands, difference, duration, equal

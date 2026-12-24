@@ -52,6 +52,8 @@ partly acoustic matching prevent biological interpretation.
 
 [An unfitted pulse profile](id-pcmfree.md) allows eight date pairs. Requiring common type and excluding mixed components leaves only 5560/5561. The profile loses to duration on two of three remaining date pairs.
 
+[An adjacent delay band](id-pcmfreecontrol.md) gives almost identical credit with equal date-pair weights (81.88% versus 81.83%). After removing mixed components, 2–5 ms wins on one of three date pairs.
+
 ## Replay
 
 For all #2503 replays, place these four pinned files directly in `../inputs/` under their original filenames. Their bytes were checked against the inputs used here.
