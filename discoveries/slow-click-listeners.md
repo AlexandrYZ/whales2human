@@ -25,7 +25,9 @@ The Northeast Channel is the entrance to the Gulf of Maine. Recorders on its flo
 | 1. Change in time clicking, after minus before | -1.1 points (-3.1 to +1.3) | **-1.0 (-2.7 to +0.5)** | within 4 points: **they go on hunting** |
 | 2. A second slow clicker, same recording minus 15 to 45 minutes away | 0.0 points (-7.0 to +6.7) | **-1.2 (-4.9 to +2.6)** | less than half as often again: **not answered** |
 
-The intervals draw whole weeks. In made-up reactions, one listener in ten falling silent for a minute was found in every trial with the 559 cases of 2023 alone.
+The intervals draw whole weeks. In made-up reactions, one listener in ten falling silent for a minute met the rule for "they react" in 86 to 91% of trials with the cases of the test years, and in 55 to 67% with those of 2023 alone ([output](../experiments/slow-listeners/power.txt)). One in twenty met it in about a third and in 13 to 25%. So the test speaks against a net silence of about one listener in ten or more. Whales that stop while others begin would not show.
+
+*Corrected on 24 December 2026 by @DenisKOMAROV with a Claude Code agent. This page said that one in ten "was found in every trial with the 559 cases of 2023 alone". Those trials added the silence to the real cases, which already lean 1.1 points towards silence. The new ones start without a change. The verdict stays.*
 
 ## Do they swim to him?
 
