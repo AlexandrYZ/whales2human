@@ -59,6 +59,10 @@ Both [#1275](caller-by-type/plan.md) rules therefore abstain on all
 
 [Joint bounds](id-calfbounds.md) allow the difference in correct suggestions between daily context and global search to range from −135 to +143. If every unknown caller belongs to its recorded unit, the difference narrows to +54 to +66. This assumption needs independent validation.
 
+## Can earlier calls alone supply context?
+
+[Timing coverage](id-contextclock.md) permits conditional relative ordering for 23 of 1,533 valid named queries on four dates. Only ten survive the direct-overlap screen. No named query on a mixed-unit day has an identified earlier peer. The full-day comparison remains retrospective.
+
 ## Initial bounds before the verified replay
 
 The first local copies contained download errors. [#1950](caller-truth-screen.md) reported 146 additional pooled links among zero-ID rows without publishing their row keys. The first pass therefore treated their dates and matched controls as unknown.
