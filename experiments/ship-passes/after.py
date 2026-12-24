@@ -43,7 +43,7 @@ def cutouts(D):
 
 
 def main():
-    part = next((a[6:].split(',') for a in sys.argv if a.startswith('parts=')), [str(i) for i in range(1, 12)]); sys.argv = [a for a in sys.argv if not a.startswith('parts=')]
+    part = next((a[6:].split(',') for a in sys.argv if a.startswith('parts=')), [str(i) for i in range(1, 14)]); sys.argv = [a for a in sys.argv if not a.startswith('parts=')]
     np.seterr(all='ignore'); import warnings; warnings.simplefilter('ignore')
     D = S.load(sys.argv[1:]); L = ('N-2015', 'S-2015', 'W-2015', 'S-2016'); rng = np.random.default_rng(3)
     if '1' in part:
@@ -146,5 +146,27 @@ def main():
                     for k in q['mids']: i = np.arange(k, min(k + S.B, len(q['c']))); q['c'][i] = np.where(np.isnan(q['c'][i]), np.nan, rng.binomial(np.nan_to_num(q['c'][i]).astype(int), 1 - size) + (rng.poisson(add, len(i)) if s in L else 0))
                 v = S.verdict(S.table(E)[0], rng, 1000); c.append(v[0]); m.append(v[1])
             print(f'   {size:.0%} gone, {add} false clicks per 5 min added: yes {c.count("yes") / 100:.2f}, no {c.count("no") / 100:.2f}, undecided {c.count("undecided") / 100:.2f}, measured {np.mean(m):+.3f}')
+    if '12' in part:                                                       # parts 12 and 13 were added after the independent review
+        print('12. Power with the real passages: their weeks drawn again, clicks after the ship cut by a fixed share, 400 sets a row')
+        R = S.table(D)[0]; W = np.unique(R[:, 1]); G = [R[R[:, 1] == w] for w in W]; seen = 1 - S.loss(R, 1)
+        for lab, k0 in (('cut from the counts as they are', 1), ('the 0.8% seen put back first', 1 / seen)):
+            for size in (0, .12, .15, .20, .23, .32):
+                c = []; n = []
+                for _ in range(400):
+                    Q = []
+                    for j, w in enumerate(rng.integers(0, len(W), len(W))): q = G[w].copy(); q[:, 1] = j; Q.append(q)
+                    Q = np.concatenate(Q); Q[Q[:, 2] == 1, 3] *= (1 - size) * k0; c.append(S.verdict(Q, rng, 1000)[0]); n.append((Q[:, 2] == 1).sum())
+                print(f'   {lab}, {size:.0%} gone: yes {c.count("yes") / 400:.2f}, no {c.count("no") / 400:.2f}, undecided {c.count("undecided") / 400:.2f}, passages {np.mean(n):.0f}')
+    if '13' in part:
+        print('13. As part 3, 35 min after / 35 min before, ships of 100 m or longer')
+        for lab, recs in (('N, S and W', L), ('W alone, their place', ('W-2015',))):
+            v = {}; Q = pick(D, lambda r: float(r['length']) >= 100)
+            for s in recs:
+                c = D[s]['c']
+                for r in Q[s]['mids']:
+                    p, q = np.nanmean(c[r:r + 7]), np.nanmean(c[r - 7:r])
+                    if not np.isnan(p + q): v.setdefault((S.K0 + r) // 2016, []).append((p, q))
+            g = np.array([np.sum(z, 0) for z in v.values()]); w = rng.multinomial(len(g), np.full(len(g), 1 / len(g)), 4000) @ g; t = g.sum(0)
+            print(f'   {lab}: {t[0] / t[1]:.2f} ({np.percentile(w[:, 0] / w[:, 1], 2.5):.2f} to {np.percentile(w[:, 0] / w[:, 1], 97.5):.2f}), {sum(map(len, v.values()))} passages')
 
 if __name__ == '__main__': main()

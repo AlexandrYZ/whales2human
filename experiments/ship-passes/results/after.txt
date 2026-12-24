@@ -94,3 +94,19 @@
    23% gone, 4 false clicks per 5 min added: yes 0.00, no 0.00, undecided 1.00, measured +0.146
    32% gone, 2 false clicks per 5 min added: yes 1.00, no 0.00, undecided 0.00, measured +0.283
    32% gone, 4 false clicks per 5 min added: yes 1.00, no 0.00, undecided 0.00, measured +0.236
+12. Power with the real passages: their weeks drawn again, clicks after the ship cut by a fixed share, 400 sets a row
+   cut from the counts as they are, 0% gone: yes 0.00, no 0.83, undecided 0.17, passages 758
+   cut from the counts as they are, 12% gone: yes 0.26, no 0.22, undecided 0.52, passages 762
+   cut from the counts as they are, 15% gone: yes 0.32, no 0.12, undecided 0.56, passages 761
+   cut from the counts as they are, 20% gone: yes 0.60, no 0.02, undecided 0.37, passages 750
+   cut from the counts as they are, 23% gone: yes 0.73, no 0.00, undecided 0.26, passages 754
+   cut from the counts as they are, 32% gone: yes 0.95, no 0.00, undecided 0.04, passages 764
+   the 0.8% seen put back first, 0% gone: yes 0.01, no 0.87, undecided 0.12, passages 751
+   the 0.8% seen put back first, 12% gone: yes 0.19, no 0.31, undecided 0.51, passages 753
+   the 0.8% seen put back first, 15% gone: yes 0.36, no 0.16, undecided 0.48, passages 759
+   the 0.8% seen put back first, 20% gone: yes 0.56, no 0.04, undecided 0.41, passages 751
+   the 0.8% seen put back first, 23% gone: yes 0.69, no 0.01, undecided 0.31, passages 762
+   the 0.8% seen put back first, 32% gone: yes 0.95, no 0.00, undecided 0.05, passages 762
+13. As part 3, 35 min after / 35 min before, ships of 100 m or longer
+   N, S and W: 1.04 (0.91 to 1.20), 173 passages
+   W alone, their place: 1.12 (0.90 to 1.39), 84 passages
