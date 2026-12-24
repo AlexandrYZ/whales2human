@@ -38,13 +38,15 @@ one-day gap, 5561 on February 2–3. It gave two correct links and
 20 refusals, matching duration on the issued slots. Repeated clips,
 gaps up to 14 days in supported checks and catalogue labels from
 partly acoustic matching prevent biological interpretation.
-A batch reciprocal check could test competition for one reference.
+[Reciprocal matching](id-pcmhub.md) kept only an incompatible link on February 2 and gave 5 hits on 15 suggestions across 21 date pairs. Removing February 17 erased the advantage over equal-volume selection.
+
+[Batch centering](id-pcmcenter.md) improved catalogue agreement from 12 to 33 of 98 suggestions on 15 supported date pairs. It still missed all seven absent-label cases on February 2 and used other queries from the test day.
 
 ## Replay
 
 S07 boat recordings joined to S01 catalogue labels, credit Paradise
 et al., DSWP and Sharma et al. [Sources](../SOURCES.md). Python 3.11.6,
-NumPy 2.4.6 and scikit-learn 1.7.2. Use #2221 0e77beb33 and input
+NumPy 2.4.6 and scikit-learn 1.7.2. Use #2221 [inputs at 72e6cb5dc](https://github.com/alitsvin/whales2human/blob/72e6cb5dc720b636fbfd242a615eecc3fb029f7b/experiments/id-runoffmask.md) and input
 files for #2141 edges, #2144 anchors, #2215 witnesses and #2218
 shortlists. Aggregating the raw verifier scores over earlier training
 names reproduces #2221's original routine to 1e-12 on every fold.
@@ -53,7 +55,7 @@ and false links into the target.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
-../inputs/adapt-env/bin/python -IB experiments/id_pcmnext.py ../inputs ../research-id-runoff/experiments
-../inputs/adapt-env/bin/python -IB experiments/id_pcmnext_check.py | cmp - experiments/id-pcmnext-check.txt
+python3 -IB experiments/id_pcmnext.py ../inputs ../research-id-runoff/experiments
+python3 -IB experiments/id_pcmnext_check.py | cmp - experiments/id-pcmnext-check.txt
 git diff --exit-code -- 'experiments/id-pcmnext-*.csv'
 ```

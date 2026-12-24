@@ -1,6 +1,6 @@
 # Reciprocal matching keeps the wrong February 2 link
 
-[Plan aba25c5b1](id-pcmhub-plan.md) · [Support](id-pcmhub-support.csv) · [Rows](id-pcmhub-decisions.csv) · [Date, label and omission counts](id-pcmhub-summary.csv) · [Recount](id-pcmhub-check.txt)
+[Plan e2d1b1e82](id-pcmhub-plan.md) · [Support](id-pcmhub-support.csv) · [Rows](id-pcmhub-decisions.csv) · [Date, label and omission counts](id-pcmhub-summary.csv) · [Recount](id-pcmhub-check.txt)
 
 **The planned advantage failed.** Of eleven February 2 queries pointing
 to February 1 clip 196, only 200 won the reverse choice. Its catalogue
@@ -59,14 +59,14 @@ controls would be more informative than another cutoff here.
 
 Credit Paradise et al., DSWP and Sharma et al. [Sources](../SOURCES.md).
 Python 3.11.6, NumPy 2.4.6 and scikit-learn 1.7.2. Use #2221
-0e77beb33 and pcmnext 8b83390df, with #2141 edges, #2215 witnesses
+[inputs at 72e6cb5dc](https://github.com/alitsvin/whales2human/blob/72e6cb5dc720b636fbfd242a615eecc3fb029f7b/experiments/id-runoffmask.md) and pcmnext 8b83390df, with #2141 edges, #2215 witnesses
 and #2218 shortlists under inputs. All 190 prior primary slots
 reproduce forward maxima and decisions. Recount columns after panel
 are folds, zero-output folds, slots, issued, reciprocal and matched hits.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
-../inputs/adapt-env/bin/python -IB experiments/id_pcmhub.py ../inputs ../research-id-runoff/experiments ../research-id-pcmnext/experiments/id-pcmnext-decisions.csv
-../inputs/adapt-env/bin/python -IB experiments/id_pcmhub_check.py | cmp - experiments/id-pcmhub-check.txt
+python3 -IB experiments/id_pcmhub.py ../inputs ../research-id-runoff/experiments experiments/id-pcmnext-decisions.csv
+python3 -IB experiments/id_pcmhub_check.py | cmp - experiments/id-pcmhub-check.txt
 git diff --exit-code -- 'experiments/id-pcmhub-*.csv'
 ```

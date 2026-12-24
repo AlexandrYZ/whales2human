@@ -1,6 +1,6 @@
 # Centering improves batch ranking mainly for 5560 and loses two 5130 links
 
-[Plan ff30e389b](id-pcmcenter-plan.md) · [Support](id-pcmcenter-support.csv) · [Individual choices](id-pcmcenter-decisions.csv) · [Summary](id-pcmcenter-summary.csv) · [Recount](id-pcmcenter-check.txt)
+[Plan 9b6d6798c](id-pcmcenter-plan.md) · [Support](id-pcmcenter-support.csv) · [Individual choices](id-pcmcenter-decisions.csv) · [Summary](id-pcmcenter-summary.csv) · [Recount](id-pcmcenter-check.txt)
 
 **The planned batch screen passed on reused dates.** In 15 supported
 date pairs, centered scores selected 33 correct links among 98 issued
@@ -63,12 +63,12 @@ and test the effect outside the February 1 reference day.
 
 Credit Paradise et al., DSWP and Sharma et al. [Sources](../SOURCES.md).
 Python 3.11.6, NumPy 2.4.6 and scikit-learn 1.7.2. Use #2221
-0e77beb33 and pcmhub 4c3be3c45 with #2141 edges, #2215 witnesses
+[inputs at 72e6cb5dc](https://github.com/alitsvin/whales2human/blob/72e6cb5dc720b636fbfd242a615eecc3fb029f7b/experiments/id-runoffmask.md) and pcmhub 5bd1356b4 with #2141 edges, #2215 witnesses
 and #2218 shortlists under inputs.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
-../inputs/adapt-env/bin/python -IB experiments/id_pcmcenter.py ../inputs ../research-id-runoff/experiments ../research-id-pcmhub/experiments/id-pcmhub-decisions.csv
-../inputs/adapt-env/bin/python -IB experiments/id_pcmcenter_check.py | cmp - experiments/id-pcmcenter-check.txt
+python3 -IB experiments/id_pcmcenter.py ../inputs ../research-id-runoff/experiments experiments/id-pcmhub-decisions.csv
+python3 -IB experiments/id_pcmcenter_check.py | cmp - experiments/id-pcmcenter-check.txt
 git diff --exit-code -- 'experiments/id-pcmcenter-*.csv'
 ```
