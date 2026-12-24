@@ -1,6 +1,6 @@
 # Equal coverage leaves a one-hit lead on two dates
 
-[Plan 687212893](id-calfquota-plan.md) · [Cells](id-calfquota-cells.csv) · [Exact tails and omissions](id-calfquota-summary.csv) · [Replay](id_calfquota.py)
+[Plan 79e812a9c](id-calfquota-plan.md) · [Cells](id-calfquota-cells.csv) · [Exact tails and omissions](id-calfquota-summary.csv) · [Replay](id_calfquota.py)
 
 **The planned comparison fails.** Shape gets 9/21 correct versus
 8/21 for duration. Omitting February 12, 2010 gives 5/16 each.
@@ -23,7 +23,7 @@ possible ID. None of the 14 previously visible 3R cases has support.
 Of 160 pooled queries and 113 named controls, 82 and 113 respectively
 had two or more earlier candidates. The original [#2333](https://github.com/DenisSergeevitch/whales2human/pull/2333)
 gates gave 26 shape and 86 duration answers, reproducing the local
-rejection audit (5902852bd). Taking the smaller count in each day,
+[rejection audit](id-calfreject.md). Taking the smaller count in each day,
 unit F, type and click-count cell leaves only six positive quotas
 out of 27. The ranking pools named and disputed cases before scoring.
 Only nine selected calls overlap across methods. This depends on
@@ -63,6 +63,6 @@ Both reuse Dominica Sperm Whale Project recordings. Python 3.11 and
 openpyxl.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_calfquota.py ../inputs
+python3 -IB experiments/id_calfquota.py ../inputs
 git diff --exit-code -- 'experiments/id-calfquota-*.csv'
 ```

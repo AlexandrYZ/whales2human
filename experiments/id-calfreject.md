@@ -1,6 +1,6 @@
 # The shape gate removes 77 false suggestions and 27 correct ones
 
-[Plan 58bb7ab4c](id-calfreject-plan.md) · [Cells](id-calfreject-cells.csv) · [Omissions](id-calfreject-summary.csv) · [Code](id_calfreject.py)
+[Plan d33a3a208](id-calfreject-plan.md) · [Cells](id-calfreject-cells.csv) · [Omissions](id-calfreject-summary.csv) · [Code](id_calfreject.py)
 
 The [#2333](https://github.com/DenisSergeevitch/whales2human/pull/2333)
 half-separation rule fails the planned robustness check. On 82 supported
@@ -19,7 +19,7 @@ and 36 have one. None of those 78 receives a suggestion. The 14
 previously visible 3R calls have no candidate. All 82 offers come from
 the other 146 pooled calls. Neither 6070 nor 6068 appears singly
 in training, making every issued suggestion wrong under either label.
-The earlier local calffull test (0e5ddc452) had 81 offers under a
+The earlier [pooled replay](id-calffull.md) had 81 offers under a
 different gallery. Here both sides of each comparison use the same
 historical unit, type and click count, with one earlier date sufficient.
 
@@ -56,12 +56,12 @@ date and type, especially 6i.
 ## Replay
 
 Supply verified [S01](../SOURCES.md#s01-dominica-dialogues) and S24G
-as in #1950, plus #2333's hashed reference CSV. The program checks
+as in #1950, plus [the hashed reference CSV](https://github.com/alitsvin/whales2human/blob/1435fe50390628aae214fd363086ee9f45be625b/experiments/id-fourblind-calls.csv) from #2333. The program checks
 the multiset of decisions by date, unit, type, count and ID on all
 1,194 historical named queries for each rule. It also checks pooled
 rejection by testing membership of all open balls directly.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_calfreject.py ../inputs ../research-id-fourblind/experiments/id-fourblind-calls.csv
+python3 -IB experiments/id_calfreject.py ../inputs ../research-id-fourblind/experiments/id-fourblind-calls.csv
 git diff --exit-code -- 'experiments/id-calfreject-*.csv'
 ```

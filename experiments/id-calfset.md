@@ -25,6 +25,10 @@ Both [#1275](caller-by-type/plan.md) rules therefore abstain on all
 |2010-03-03|2|0|0|
 |2010-03-04|6|0|0|
 
+[A separate abstention test](id-calfreject.md) uses a different historical gallery with 82 pooled suggestions. The shape rule withholds 77 of these, but also loses 27 of 39 correct suggestions on named controls. On removing March 4 it misses the prespecified error target.
+
+[Matching the number of suggestions](id-calfquota.md) by day, type and length gives nine correct names for rhythm and eight for duration out of 21. Without February 12 the comparison ties at five of 16.
+
 ## Initial bounds before the verified replay
 
 The first local copies contained download errors. [#1950](caller-truth-screen.md) reported 146 additional pooled links among zero-ID rows without publishing their row keys. The first pass therefore treated their dates and matched controls as unknown.
