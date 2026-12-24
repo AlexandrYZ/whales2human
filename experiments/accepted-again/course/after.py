@@ -28,3 +28,11 @@ if __name__ == "__main__":
         for label, hour in (("same hour (1.5 h)", 1.5), ("any hour", 12.1)):
             s, ci, days, pairs = strangers_score(case, low, high, hour)
             print(f"{name}, {label}: {s:+.3f} ({ci[0]:+.3f} to {ci[1]:+.3f}), {pairs} pairs on {days} station-days")
+    r = case.rows; term = np.abs(case.cos * V.clip(r[:, 3], r[:, 4]) * V.clip(r[:, 5], r[:, 6])); V.DAY_LOW, V.DAY_HIGH, V.HOUR = 3, 15, 1.5
+    use = case.draws.use; by = np.bincount(case.day[use], term[use], len(case.days)); top = np.argsort(-by)[:3]
+    print("test for the hour, share of the weight:", ", ".join(f"{case.days[k][-8:]} {by[k] / by.sum():.0%}" for k in top))
+    all_days = np.bincount(case.day, term, len(case.days)); print(f"all pairs, two heaviest days: {np.sort(all_days)[-2:].sum() / all_days.sum():.0%}")
+    where = np.array([x["day"][-8:] for x in case.trains])[case.table[:, 1].astype(int)]; mine = np.array([d[-8:] for d in case.days])[case.day[case.table[:, 0].astype(int)]]
+    for k in top[:2]:
+        d = case.days[k][-8:]; names, many = np.unique(where[mine == d], return_counts=True)
+        print(f"strangers of {d} come from", ", ".join(f"{a} {b / many.sum():.0%}" for a, b in sorted(zip(names, many), key=lambda x: -x[1])))

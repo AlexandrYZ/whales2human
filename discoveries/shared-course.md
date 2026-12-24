@@ -11,7 +11,7 @@ A seafloor lander with four hydrophones hears where each click comes from. The d
 on the same side of the lander, swimming the same way, drift the same way round. Two whales on opposite sides drift opposite ways round. A turning lander would
 move all whales the same way round, so it cannot copy this pattern. A tilting one could, but it would have to tilt by about 2 degrees a minute ([corrected in #NNNN](accepted-again.md#two-sentences-we-correct)).
 
-> **Checked from the sound in [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN).** New tracks by separate code give +0.29 (0.17 to 0.43) on a scale where 1 is always the same way, the published ones +0.33. It stays undecided whether this is more than whales of other days share at the same hour. [Accepted findings, checked again](accepted-again.md).
+> **Checked from the sound in [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN).** New tracks by separate code give +0.29 (0.17 to 0.43) on a scale where 1 is always the same way, the published ones +0.33, and +0.21 on the same 26 days. It stays undecided whether this is more than whales of other days share at the same hour. [Accepted findings, checked again](accepted-again.md).
 
 ![Whales on one side of the lander drift the same way and on opposite sides opposite ways. The effect fades within hours.](../experiments/adeon/heading.png)
 
