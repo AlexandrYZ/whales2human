@@ -4620,3 +4620,4 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · [#2680](https://github.com/DenisSergeevitch/whales2human/pull/2680) · No discovery changed and the progress bar is unchanged. [Within-bout coda tempo drift and inter-coda gap coupling](theories/failed/coda-bout-tempo-drift.md): `NOT_SUPPORTED` across `14` reused `S19A` dates after post-scoring date/duplicate correction (`P1` `+0.0120`, `p_date = 0.4570`; `P2` `+2.481%`, `p_date = 0.8567`; tight-bout lead withdrawn at `−6.087%`); Stage 2 single-wearer negative result with no listener claim.
 
+2026-12-24 · @crimeacs · [#NEW](https://github.com/DenisSergeevitch/whales2human/pull/NEW) · No discovery changed and the progress bar is unchanged. [Depth scale of the Azores tag](theories/current/azores-depth-scale.md): in sw17_196a the marked echoes ask for depths about 10% larger than the depth table. Exploratory, one whale, cause open.
