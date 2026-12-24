@@ -74,7 +74,7 @@ def main(out, procs, deps):
                     if h: i = at[n]; more |= {(i, tile - 1) if tile else (i - 1, 14), (i, tile + 1) if tile < 14 else (i + 1, 0)}
                 todo = {x for x in more if x not in seen and 0 <= x[0] < len(F)}
             (out / f"{dep}.calls.json").write_text(json.dumps(dict(deployment=dep, hours=len(F), lost=lost, read=[[F[i][0], k, *v] for (i, k), v in sorted(seen.items())], calls=sorted(calls, key=lambda c: (c["file"], c["start"])))))
-            print(dep, len(seen), "stretches read,", len(calls), "calls,", round(time.time() - t), "s", flush=True)
+            print(dep, len(seen), "stretches read,", sum(v[0] < 0 for v in seen.values()), "failed,", len(calls), "calls,", round(time.time() - t), "s", flush=True)
 
 
 if __name__ == "__main__": main(sys.argv[1], int(sys.argv[2]), sys.argv[3:])

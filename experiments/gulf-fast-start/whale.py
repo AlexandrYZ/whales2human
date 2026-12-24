@@ -115,8 +115,8 @@ def place(name, size, t):
 
 def sound(name, size, a, b):
     """Sound from second a to second b, a little more on both sides: samples, time of the first one."""
-    A = place(name, size, a); B = size if b >= length(name) - 1 else min(size, place(name, size, b + .6) + 30000)
-    return decode(fetch(name, A, B), name, A == head(name)[0])
+    A = place(name, size, a); first = A <= head(name)[0]; A = 0 if first else A; B = size if b >= length(name) - 1 else min(size, place(name, size, b + .6) + 30000)
+    return decode(fetch(name, A, B), name, first)
 
 
 # ---------------------------------------------------------------- clicks
