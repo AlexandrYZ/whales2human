@@ -22,6 +22,7 @@ There are 998 clean lines on 176 days, with 158,045 clicks. On these lines 45% o
 
 - **That a line is one whale.** Four-hydrophone recorders could tell. In our trial 88% of the clicks on a line shared its direction, against 75% of other clicks from the same seconds. The mark was 90%, and nearly all of it was one recording. Two sets of fresh files held too few clicks, so this is **not tested**.
 - **That these are sperm whales.** Nobody marked them. Other clicking animals make echoes too.
+- **Which echo it is.** We call it the surface echo, but sound that goes by the seabed and then the surface makes the same kind of line. For a whale near the surface the first surface echo comes within a few milliseconds and we would not see it. So a long delay does not prove a deep whale. It is an echo either way.
 - **The full share of echoes.** Only echoes on a clean line are counted. In quieter stretches we did not search.
 - **Independence.** The 90 ms rule and the detector are our own. The stretches were chosen for being loud.
 
