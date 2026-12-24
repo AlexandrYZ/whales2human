@@ -6,6 +6,8 @@ We repeated that test, not one line of its measure changed, on an earlier season
 
 **Only whales on the same side of a recorder were tested**, 76 of the 77 pairs. The other half of the prediction, that whales on opposite sides drift opposite ways, stays untested here.
 
+> **Interval checked on 2026-12-24, verdict by the plan unchanged.** Fifteen days worth only 7.2 equal ones make the interval too narrow. [Widened to hold the truth](../experiments/interval-width/README.md) it is +0.01 to +1.08, at the edge of 0. With every day alike it stays clear, +0.59 (0.06 to 1.03), 12 of 15 days are above 0, and the score still beats whales of other days (p 0.0005).
+
 So a common course has now held in a planned test at a second place, in one season. It is a shared situation, and **no evidence that one whale listens to another**.
 
 Owner @abarsegov, with a Claude Code agent. Scored once under this [plan](../experiments/adeon/far-first-plan.md). @siriusfreak recounted every number from the tables on 23 December 2026 and found the first wording too wide. It is corrected here.
