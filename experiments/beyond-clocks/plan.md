@@ -1,6 +1,6 @@
 # Plan · Two whales end their hunts close together. How much of that is their clocks, and is anything left?
 
-[#PR](PRURL) · Owner @Danikanik with Claude Code (Claude Opus 5.6). Written and pushed on 25 December 2026, before the ends of any two whales were compared in this program. Parent: [T01](../../theories/current/dive-intention.md).
+[#2899](https://github.com/DenisSergeevitch/whales2human/pull/2899) · Owner @Danikanik with Claude Code (Claude Opus 5.6). Written and pushed on 25 December 2026, before the ends of any two whales were compared in this program. Parent: [T01](../../theories/current/dive-intention.md).
 
 ## Why
 
