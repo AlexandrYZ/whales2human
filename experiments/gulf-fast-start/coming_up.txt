@@ -1,0 +1,20 @@
+delay of the echo; 100 ms or more means at least 75 m deep
+21 to 50 ms
+  callers: 17 of 82 up (21%, 11% to 33%), 50 level, 15 down, in 23 encounters
+  hunting whales: 15 of 94 up (16%, 7% to 27%), 59 level, 20 down, in 35 days
+  callers by the second program: {'level': 45, 'up': 14, 'down': 8}
+  fast callers: {'level': 39, 'up': 10, 'down': 9}
+  slower callers: {'level': 11, 'up': 7, 'down': 6}
+50 to 100 ms
+  callers: 9 of 27 up (33%, 5% to 59%), 15 level, 3 down, in 12 encounters
+  hunting whales: 19 of 146 up (13%, 8% to 20%), 95 level, 32 down, in 48 days
+  callers by the second program: {'level': 12, 'down': 2, 'up': 8}
+  fast callers: {'level': 7, 'down': 2, 'up': 6}
+  slower callers: {'level': 8, 'up': 3, 'down': 1}
+100 to 900 ms
+  callers: 12 of 19 up (63%, 30% to 90%), 3 level, 4 down, in 12 encounters
+  hunting whales: 109 of 579 up (19%, 14% to 24%), 362 level, 108 down, in 86 days
+  callers by the second program: {'down': 4, 'up': 10, 'level': 2}
+  fast callers: {'down': 3, 'up': 8, 'level': 2}
+  slower callers: {'down': 1, 'up': 4, 'level': 1}
+encounters with a caller at 100 ms or more: 12 ; in most of them the callers go {'down': 3, 'up': 7, 'level': 2}
