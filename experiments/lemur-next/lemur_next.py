@@ -1,9 +1,9 @@
 """When one animal leaves, who goes next? Rules: plan.md in this folder. Needs numpy.
 
-  python3 -I who_next.py TABLES --counts               structure only, no order of any named animal
-  python3 -I who_next.py TABLES --simulate [ROUNDS]    made-up orders on the real departures
-  python3 -I who_next.py --whales PHOTOS.xlsx          the two published whale numbers with their ranges
-  python3 -I who_next.py TABLES --score                the frozen test
+  python3 -I lemur_next.py TABLES --counts               structure only, no order of any named animal
+  python3 -I lemur_next.py TABLES --simulate [ROUNDS]    made-up orders on the real departures
+  python3 -I lemur_next.py --whales PHOTOS.xlsx          the two published whale numbers with their ranges
+  python3 -I lemur_next.py TABLES --score                the frozen test
 TABLES is the folder "analyses" of the published supplement.
 """
 import collections
