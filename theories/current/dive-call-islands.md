@@ -36,7 +36,7 @@ Seen after the count. Of groups with 20 or more five-click calls, 48 use 1+1+3 i
 
 ## Other seas
 
-- **Pacific** ([S02](../../SOURCES.md#s02-pacific-codas)): 41 of 7,005, 42.9 by shuffling. The Short clan has 20 where 12.1 are expected (p .007, six or more clans looked at), nearly all from the Galápagos in May 2014. A lead only.
+- **Pacific** ([S02](../../SOURCES.md#s02-pacific-codas)): 41 of 7,005, 42.9 by shuffling. The Short clan has 20 where 12.1 are expected (p .007, six or more clans looked at), all from the Galápagos in May 2014. A lead only.
 - **Mediterranean** ([S782M](../../SOURCES.md#s782m-mediterranean-dialects)): 0 of 563.
 - **Azores, from print:** one of two whales drawn by [Oliveira and colleagues (2016)](https://doi.org/10.1121/1.4949478) made its regular fives mainly going down, the other on reaching the surface. [Kather (2023)](http://hdl.handle.net/10400.3/6754) found no clear tie between type and dive in five whales of 2020, and none of her five-click types is quick.
 - **Greece, from print:** males used the "three plus" calls going down and coming up ([Frantzis and Alexiadou 2008](https://doi.org/10.1139/Z07-114), abstract only read).
