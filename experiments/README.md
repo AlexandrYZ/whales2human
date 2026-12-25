@@ -54395,4 +54395,4 @@ python3 -I $E/after.py "$D" 1999 200
 python3 -I $E/review.py "$D" 4999 200
 ```
 
-Expect `inner lunges 49 of the mother, 38 of the calf`, `real share 0.115, shift s [-13.0, 0.5]` and `NO THE VOTE`. The score takes under a minute, the made-up pairs some minutes, `review.py` about a minute and 1.4 GB of memory. Fixed seeds, no manual step.
+Expect `inner lunges 49 of the mother, 38 of the calf`, `real share 0.115, shift s [-13.0, 0.5]` and `NO THE VOTE`. The score takes under a minute, the made-up pairs and `after.py` some minutes each, `review.py` about a minute and 1.4 GB of memory. Fixed seeds, no manual step.
