@@ -52,7 +52,8 @@ def join(a):
 
 def bearings(p):
     t, az, _, seconds = C.read(*p[:2])
-    return [float(C.turn(np.degrees(np.angle(np.exp(1j * np.radians(w[:, 1])).mean())))) for w in p[2] if C.accept(t, az, [w])]
+    middle = lambda w: float(C.turn(np.degrees(np.angle(np.exp(1j * np.radians(w[:, 1])).mean()))))
+    return [middle(p[2][k]) for k in sorted(q[0] for q in C.accept(t, az, p[2]))]                # all tracks together: a second track of the same clicks is no whale
 
 
 def table(work):
@@ -80,6 +81,8 @@ def table(work):
         with gzip.GzipFile(HERE / "bearings.csv.gz", "wb", mtime=0) as f:
             f.write(b"recorder,recording,bearing\n")
             for k, b in zip(keys, pool.map(bearings, [where[k] for k in keys], chunksize=8)):
+                if len(b) != n[k]:
+                    print(k, "has", len(b), "whales here and", n[k], "in atlantic.csv.gz")
                 f.writelines(f"{k[0]},{k[1]},{x:.1f}\n".encode() for x in b)
 
 

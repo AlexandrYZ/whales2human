@@ -3,10 +3,10 @@ Recordings with one whale each, added together. Change of the interval for each 
    draw 1, turned at random: -0.05% for 5922 even tracks, -0.40% for all 7017
    draw 2, directions as heard: +0.00% for 5731 even tracks, -0.23% for all 6880
    draw 2, turned at random: -0.34% for 5873 even tracks, -0.32% for all 6952
-9671 published whales, 7369 of them heard with others. Nearest other whale of the recording, by middle direction:
-   all: 7369, within 3 degrees 17%, within 6 degrees 40%, half within 7 degrees
-   2 whales heard: 1786, within 3 degrees 10%, within 6 degrees 26%, half within 12 degrees
-   3 whales heard: 1230, within 3 degrees 12%, within 6 degrees 34%, half within 9 degrees
-   4 whales heard: 1028, within 3 degrees 10%, within 6 degrees 34%, half within 8 degrees
-   5 whales heard: 795, within 3 degrees 15%, within 6 degrees 37%, half within 7 degrees
-   6 or more whales heard: 2530, within 3 degrees 29%, within 6 degrees 56%, half within 5 degrees
+8459 published whales, 6017 of them heard with others. Nearest other whale of the recording, by middle direction:
+   all: 6017, within 3 degrees 13%, within 6 degrees 26%, half within 11 degrees
+   2 whales heard: 1808, within 3 degrees 10%, within 6 degrees 20%, half within 14 degrees
+   3 whales heard: 1332, within 3 degrees 11%, within 6 degrees 21%, half within 12 degrees
+   4 whales heard: 928, within 3 degrees 9%, within 6 degrees 25%, half within 10 degrees
+   5 whales heard: 745, within 3 degrees 11%, within 6 degrees 24%, half within 10 degrees
+   6 or more whales heard: 1204, within 3 degrees 26%, within 6 degrees 43%, half within 7 degrees

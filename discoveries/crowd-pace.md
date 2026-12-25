@@ -89,7 +89,7 @@ Our rule asked for all 24 of the right column, and 23 pass ([output](../experime
 
 **What stays open:**
 
-- Off the coast the result would not be clear of 0 if whales in company nearly always lay in one line from the recorder. Of the whales heard with others 17% are within 3 degrees of another, and 29% where six or more are heard ([output](../experiments/crowd-pace/known/asked.txt)). This page first said one in ten and one in four, without a program. Counted again it is more, though far from "nearly always". Two whales within 6 degrees in the same minute count as one, so there may be more.
+- Off the coast the result would not be clear of 0 if whales in company nearly always lay in one line from the recorder. Of the whales heard with others 13% are within 3 degrees of another, and 26% where six or more are heard ([output](../experiments/crowd-pace/known/asked.txt)). That is far from "nearly always". An earlier version said 17% and 29%: it also counted 1,212 second tracks of the same clicks, which are no published whales, as @DenisSergeevitch [found](https://github.com/DenisSergeevitch/whales2human/pull/2903#pullrequestreview-6508690723). Two whales within 6 degrees in the same minute count as one, so there may be more.
 - A true slope does not always come back in full. Planted at -2.3% in the Gulf of Mexico, it is found as -1.9 and -1.5%.
 - This is about counting only. Size, food and season can still make the slope.
 
