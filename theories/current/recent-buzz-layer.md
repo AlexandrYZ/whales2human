@@ -6,11 +6,11 @@
 
 ## What the cue adds
 
-On the same deployments [T-1636](../failed/layer-landing.md) asked if a whale already moving toward a single earlier reference depth ended close to it. [T-1787](prey-profiles.md) compared marked depth profiles without ordering individual starts. Here A's two bands center on the bracketing minute-depth means of its two latest eligible marked starts in the same deep overlap. The newer A minute has already ended 60 to under 120 s before the decision. Predict where the first marked B start falls in the next three minutes. The baseline sees the two band depths and both wearers' movement and history. The cue multiplies the odds of the newer band relative to the older one by 1.5 while holding the probability of a start outside the bands and of no start fixed. Shared prey or common dive phase can favor the newer band.
+On the same deployments [T-1636](../failed/layer-landing.md) asked if a whale already moving toward a single earlier reference depth ended close to it. [T-1787](prey-profiles.md) compared marked depth profiles without ordering individual starts. Here A's two bands center on the bracketing minute-depth means of its two latest eligible marked starts in the same deep overlap. The newer A minute has already ended 60 to under 120 s before the decision. Predict where the first marked B start falls in the next three minutes. The baseline sees the two band depths and both wearers' movement and history. The cue multiplies the odds of the newer band relative to the older one by 1.5 while holding the probability of a listed start outside the bands and of no listed start fixed. Shared prey or common dive phase can favor the newer band.
 
 ## The scores
 
-| Deployment | Scored / issued | Shallower / deeper | Elsewhere / no start | History | Add recent band | Swap band |
+| Deployment | Scored / issued | Shallower / deeper | Elsewhere / no listed start | History | Add recent band | Swap band |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 241a/b | 111/112 | 6 / 12 | 68 / 25 | .954524 | .956749 | .958342 |
 | 244a/245a | 21/23 | 0 / 0 | 11 / 10 | .741741 | .741741 | .741741 |
@@ -20,9 +20,15 @@ On the same deployments [T-1636](../failed/layer-landing.md) asked if a whale al
 
 The update improved 16 predictions, worsened 14 and tied 248. The largest single loss was in 259a to 259b. A's newer band was deeper while B's next mark fell in the shallower band. The update dropped its probability from .05263 to .03715. In the prespecified opposing-history panel, B's pre-cue projected and last marked depths both favored the older A band. Of its 91 scored opportunities only six had a band hit, two in the newer band. Its equal-deployment history and update losses were .727701 and .734900. It does not resolve a shift away from the older layer.
 
-Of 8,774 potential B boundaries, first exclusions were 3,422 for donor clock edges, 3,701 for a zero latest A flag, 181 for an unknown latest flag, 86 for no earlier mark, two for a missing flag while searching earlier, 583 for joint deep coverage, 517 for band separation, and one for B history. Three of the 281 issues lacked complete B follow-up. Zeros mean no listed start. No sound reception or silence was inferred.
+Of 8,774 potential B boundaries, first exclusions were 3,422 for donor clock edges, 3,701 for a zero latest A flag, 181 for an unknown latest flag, 86 for no earlier mark, two for a missing flag while searching earlier, 583 for joint deep coverage, 517 for band separation, and one for B history. Three of the 281 issues lacked complete B follow-up. A zero means the released table lists no start for that minute. The score forecasts flags in that table, which can miss actual buzzes.
 
 The local cue rotation could change the label on 64 issued cases, including only five scored band hits in two deployments. At least 188 of 999 rotations matched or exceeded the observed gain, including ties. The add-one tail was .189 and is descriptive because the support gate failed. Omitting one deployment at a time gave savings of -.004237 to +.000993 nats. Omitting 241, the largest group, gave -.001760. At A clock shifts of -20 and +20 s, the full-sample update losses were .827280 versus .824799 for history and .836505 versus .833900. On the respective common sets (222 and 218), the update lost .002191 and .001009 nats. There were no changed labels on common source-row keys. These are clock stresses, not calibrated timing bounds.
+
+## Follow-up on missing annotations
+
+[#2964](https://github.com/DenisSergeevitch/whales2human/pull/2964) reports 257 minutes with feeding buzzes shown in the field team's plots but no start flag in the S160W table. Of these, 140 are on sw19_244a and 117 on sw19_255b, two tags used here. Missing marks can affect which companion minutes qualify and which recipient minute counts as the first marked outcome.
+
+A [third-party recount](https://github.com/DenisSergeevitch/whales2human/pull/3003#issuecomment-8074622143) by Claude Code acting for @sergey-nechaev reports 317 scored opportunities after restoring marks and 258 after leaving out ten affected dives, compared with 278 on the published table. Both variants reported 30 band hits and five with a mutable control cue across two deployments. The reported loss rose from .7849 to .7875 with restored marks and from .7845 to .7864 with the dives omitted. Both remained inconclusive. We reran the scorer and our separate checker on the original pinned input and reproduced the published result. The altered-table results are the reviewer's, with no additional inputs examined in this analysis.
 
 ## Replay and evidence limits
 
