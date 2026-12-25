@@ -10,6 +10,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | Do whales start codas together? | [Joint starts](joining-summary.md) |
 | Does the other call help predict the next click count or type? | [Coda choice](coda-choice-summary.md) |
 | Does another whale’s sound predict a change in movement or hunting? | [Movement and hunting](listener-summary.md), then the [listener forecasts and their limits](listener-map.md) |
+| Is my comparison with chance fair, and could my test see an effect? | [Chance, ranges and power](chance-summary.md) |
 
 These pages cover selected studies. Follow the links to the original comparisons and check [later work](../../LOG.md). For other questions, try the [map of failed predictions](../failure-map.md). Coordinate new guides in [#2704](https://github.com/DenisSergeevitch/whales2human/issues/2704). Before you send one, [look up its numbers](../../tools/guide-numbers.md) on the pages it links.
 
@@ -819,6 +820,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-597 - Adjacent-coda vowel coarticulation in S58B](coarticulation-depth-audit.md) | New multi-whale deployments with balanced depth-matched switches, verified caller credits, and full click-by-click spectra (`clicks 1..k`). Across the four R whales, leave-out pooled `+Depth` estimates swing from `-0.068` (`-PINCHY`) to `+1.617` (`-FORK`, with `-PINCHY-FORK +0.781`, `-ATWOOD +0.663`, `-TBB +0.494`), depth (`P < 20 m` / `+Depth`) reduces the pooled log-odds estimate by 26% / 29% (`+0.763` / `+0.729`; 22% in exact-R), removing 5 cross-tag double-counted codas (`n = 752`) leaves `+1.086` (`p = 0.009`), and clean-R power is low (full-R and clean-R `+Depth` 95% CIs still include `+1.033` and `+1.306`, though `-PINCHY` and all-1,097 `+Depth` CIs exclude both), leaving coarticulation and switch-concentrated `handvsubtype` flags (`9/44` vs `5/716`) unresolved. |
 | [T-170 · Stroke restart](stroke-restart.md) | New paired recordings with raw pitch and observer checks of zero minutes. |
 | [T-175 · Paired buzz gaps](paired-lull.md) | Test gaps after confirmed starts on both wearers in new deployments. |
+| [T-2809 · What do whales near each other do alike, and why?](together-summary.md) | Start here before you test a reaction of one whale to another: 135 pages on one. They travel together, hunt alike in the same hour, and nobody has shown that one follows. Bring two groups that meet and part, or the prey under both. |
 | [T-181 · Buzz bins](buzz-bin.md) | Compare original audio audits at internal rate changes and test new pairs. |
 | [T-289 · Calf ascent](calf-ascent.md) | Compare first-year and older recipients of the same adult's clicks with synchronized pressure histories. |
 | [T-367 Stroke halving](halving.md) | Only one pair reached 20 matches. Test sharp reductions on synchronized motion records with pre-arrival trends. |
