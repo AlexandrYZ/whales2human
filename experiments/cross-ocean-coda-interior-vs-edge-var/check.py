@@ -111,7 +111,7 @@ def load_all(data_dir: Path) -> dict[str, list[tuple[str, str, str, int, list[fl
 
     s01 = []
     n2d: dict[str, str] = {}
-    with (data_dir / "DominicaCodas.csv").open("r", encoding="utf-8", errors="replace", newline="") as f:
+    with (data_dir / "DominicaCodas.csv").open("r", encoding="utf-8-sig", errors="replace", newline="") as f:
         for r in csv.DictReader(f):
             dt = parse_dmy(r.get("Date", ""))
             cn = (r.get("codaNUM2018") or "").strip()
@@ -128,6 +128,8 @@ def load_all(data_dir: Path) -> dict[str, list[tuple[str, str, str, int, list[fl
                 ic = extract_icis(r, m)
                 if ic:
                     s01.append((dt, u, ct, m, ic))
+    if not n2d:
+        raise ValueError("Empty S01 codaNUM2018 date lookup (check BOM / utf-8-sig)")
 
     raw19 = []
     td: dict[str, Counter] = defaultdict(Counter)
