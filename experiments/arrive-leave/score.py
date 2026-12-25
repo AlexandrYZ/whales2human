@@ -26,6 +26,7 @@ SHIFT_EDGE = 300      # s
 DRAWS = 2000
 HALVES = "--halves" in sys.argv
 wd.ANY = "--any" in sys.argv
+FORCE = sys.argv[sys.argv.index("--type") + 1] if "--type" in sys.argv else None  # post hoc only
 
 
 def running_mean(x, k):
@@ -181,6 +182,13 @@ def main():
         print(f"  {T:7} active {np.sum(use & isT & (st == 1)):4} quiet {np.sum(use & isT & (st == -1)):4}"
               + (f"  log OR {logor(np.sum(use & isT & (st == 1)), np.sum(use & isT & (st == -1)), np.sum(use & ~isT & (st == 1)), np.sum(use & ~isT & (st == -1))):+.3f}" if n >= MIN_DEV else "  (fewer than 10)"))
     T, v, av = pick(st, types, dev)
+    if FORCE:  # POST HOC, added after the planned run: carry a named type instead of the rule-10 pick
+        use = dev & (np.abs(st) == 1)
+        isT = types == FORCE
+        T = FORCE
+        v = logor(np.sum(use & isT & (st == 1)), np.sum(use & isT & (st == -1)), np.sum(use & ~isT & (st == 1)), np.sum(use & ~isT & (st == -1)))
+        av = abs(v)
+        print(f"\nPOST HOC: type forced to {FORCE}; the gate p below still compares with the max over types (rule 11)")
     if T is None:
         print("no type qualifies on Unit A: not testable")
         return
