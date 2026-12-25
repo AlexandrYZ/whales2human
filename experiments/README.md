@@ -53565,7 +53565,8 @@ The ends compared with the sound, from the tables in the branch, no download, te
 ```sh
 cd sound-check
 python3 ridge.py targets.csv judged.csv      # follows every delay, does not know the ends
-python3 join.py > classes.txt                # 48.8% of the ends of pairs not real, upper limit 60.5%, for the reader 45.3%
+python3 join.py > classes.txt                # 48.8% of the ends of pairs not confirmed, upper limit 60.5%, by the reader 45.3%
+python3 ridge.py targets.csv other.csv 0 && python3 join.py other.csv > noflanks.txt    # 43.1% without the flanks
 python3 draw.py PICTURES                     # the pictures the reader saw, cut to 0.2 ms around the targets, needs matplotlib
 python3 sample.py ../tracks                  # sample.csv, slots.txt: how the ends were drawn
 python3 worlds.py ../tracks > worlds.txt    # worlds.txt, 40 minutes: how large the habit looks if a share of the ends is false

@@ -10021,7 +10021,7 @@ accessed 2026-12-22.
   values are in [inputs.csv](experiments/oregon-pair/inputs.csv), taken on
   2026-12-23 from a live folder that OOI may change. Streamed, not kept.
 - **Also used, all slots listed for both hydrophones:** the 36 dates of [T-2782](theories/current/oregon-ends.md), 8,945 of 10,368
-  slots, names, sizes and SHA-256 in [inputs.csv.gz](experiments/oregon-ends/inputs.csv.gz), read by program on 2026-12-24. 2024-08-02 and 2024-06-28 were read for development.
+  slots, names, sizes and SHA-256 in [inputs.csv.gz](experiments/oregon-ends/inputs.csv.gz), read by program on 2026-12-24. 2024-08-02 and 2024-06-28 were read for development. 140 slots were read again on 2026-12-25, their arrivals and delays are in the branch.
 - **Terms:** "All OOI data are freely available to everyone who has an
   Internet connection. The only requirement for use of OOI data is to
   acknowledge OOI as its source, provide citations where appropriate,

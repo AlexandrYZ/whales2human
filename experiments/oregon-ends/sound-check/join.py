@@ -1,7 +1,7 @@
 """Lays what ridge.py heard over the ends of the tracks. Classes and weights as in plan.md.
 
-    python3 join.py          reads judged.csv, key.csv, sample.csv, windows.csv, reader.csv, writes classes.csv, prints classes.txt"""
-import csv, os
+    python3 join.py [JUDGED.csv]          reads judged.csv, key.csv, sample.csv, windows.csv, reader.csv, writes classes.csv, prints classes.txt"""
+import csv, os, sys
 
 import numpy as np
 
@@ -58,7 +58,7 @@ def share(S, bad):
 
 
 if __name__ == "__main__":
-    J, key = {r["target"]: r for r in read("judged")}, {r["row"]: r["target"] for r in read("key") if r["row"]}
+    J, key = {r["target"]: r for r in (csv.DictReader(open(sys.argv[1])) if len(sys.argv) > 1 else read("judged"))}, {r["row"]: r["target"] for r in read("key") if r["row"]}
     ends = {(r["row"]): r for r in read("sample")}
     G = {i: judge(J[key[i]], float(r["last"])) for i, r in ends.items()}
     begin = {}
@@ -66,7 +66,7 @@ if __name__ == "__main__":
         begin.setdefault(r["window"], float(r["begin"]))
     eyes = {r["target"]: r for r in read("reader")}
     V = {i: eye(eyes[key[i]], float(r["last"]), begin) for i, r in ends.items()}
-    with open(HERE + "/classes.csv", "w", newline="") as f:
+    with open(os.devnull if len(sys.argv) > 1 else HERE + "/classes.csv", "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["stratum", "unit", "row", "date", "last", "delay", "flag", "class", "heard_before", "heard_after", "same_whale_after", "stop_minus_end", "reader"])
         for r in read("sample"):
@@ -89,6 +89,10 @@ if __name__ == "__main__":
         Q.setdefault(r["stratum"], []).append((r["unit"], V[r["row"]]))
     print("the reader of the pictures. Not real:", share(Q, ["goes on", "unclear", "earlier", "later"]))
     print("the reader. Goes on, or stopped more than 150 s earlier or later:", share(Q, ["goes on", "earlier", "later"]))
+    B = {}
+    for r in read("sample"):
+        B.setdefault(r["stratum"], []).append((r["unit"], G[r["row"]][0] != "real" and V[r["row"]] != "real"))
+    print("not real for the program and not for the reader:", share(B, [True]))
     one = [i for i in ends]
     print(len(one), "different ends. Real for the program and the reader:", sum(G[i][0] == "real" and V[i] == "real" for i in one), "- for the program only:", sum(G[i][0] == "real" and V[i] != "real" for i in one),
           "- for the reader only:", sum(G[i][0] != "real" and V[i] == "real" for i in one), "- for neither:", sum(G[i][0] != "real" and V[i] != "real" for i in one))

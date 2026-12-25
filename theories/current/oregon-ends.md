@@ -2,7 +2,7 @@
 
 **Undecided.** When two sperm whales hunted at the same time off Oregon, our program had their clicking end within five minutes of each other in **301 of 1,267 pairs. Hunts of the same lengths, dealt at random, give 287.3.** That is 1.1 more in 100 pairs (-0.9 to +3.2, p = .16). The Gulf of Mexico had [suggested 8.0](joint-silence.md).
 
-**But about half of those ends are not where the whale fell silent.** We compared a random sample with the sound, by a method that does not use our program: 49% of the ends of pairs could not be confirmed (upper limit 60%). We had written down beforehand that above 30% the test cannot speak against the Gulf. With half of the ends false, a habit of 8 in 100 could look like 1.9 here.
+**But about half of those ends could not be confirmed in the sound.** We compared a random sample by a method that does not use our program: 49% of the ends of pairs were not confirmed (upper limit 60%). We had written down beforehand that above 30% the test cannot speak against the Gulf. If half of the ends were false, a habit of 8 in 100 could look like 1.9 here.
 
 **This page first said "not as strongly as the Gulf suggested".** That is withdrawn. The maintainer asked for the comparison with the sound, and rightly.
 
@@ -42,7 +42,7 @@ A hunt is a track of steady clicks from one delay for 8 minutes or more. A pair 
 ## Could the test see it?
 
 - **A hunt with a known end.** We copied two real whales into other hours of a spent day, as faint as the middle whale there. The program found 38 of 46 ends within 150 s. So it sees both ends of a pair in about 0.68 of cases, and a habit of 8 in 100 looks like 5.5. Both whales clicked steadily, so this is a good case. Joint ends were found a little less often than others (the second whale in 8 of 12 against 10 of 11), too few to tell.
-- **A tracker that loses more whales.** Asked by the reviewer after the score: in 1,000 made-up worlds each, a habit of 8 in 100 still looks like 6.1 if 27% of the ends are false, as may be the case here (see below), and like 4.6 if half of them are. Our upper end of 3.2 or less came out in none and in 1.4% of them ([output](../../experiments/oregon-ends/after.txt)). That is a mild case, where a false end comes early by chance. **In the strict case** a whale with a false end shows no habit at all. Then the 8 looks like 4.4 at 25% false ends, 3.8 at 30% and 3.2 at 35%, and our upper end comes out in 1.1%, 1.8% and 4.8% of the worlds ([output](../../experiments/oregon-ends/sound-check/worlds.txt), added on 25 December). So a verdict against the Gulf would need at most 30% of false ends, and there are more ([below](#are-the-ends-real)).
+- **A tracker that loses more whales.** Asked by the reviewer after the score: in 1,000 made-up worlds each, a habit of 8 in 100 still looks like 6.1 if 27% of the ends are false, the share by the click tables alone (see below), and like 4.6 if half of them are. Our upper end of 3.2 or less came out in none and in 1.4% of them ([output](../../experiments/oregon-ends/after.txt)). That is a mild case, where a false end comes early by chance. **In the strict case** a whale with a false end shows no habit at all. Then the 8 looks like 4.4 at 25% false ends, 3.8 at 30% and 3.2 at 35%, and our upper end comes out in 1.1%, 1.8% and 4.8% of the worlds ([output](../../experiments/oregon-ends/sound-check/worlds.txt), added on 25 December). So a verdict against the Gulf would need at most 30% of false ends, and the sound cannot rule out more ([below](#are-the-ends-real)).
 - **A planted habit.** If one whale in ten followed another's silence within three minutes, the score would say so in 90% of 2,000 made-up worlds (losses included, as a lower rate of following). With no habit it does so in 3%. At one in twenty it does in 45% of 200 worlds, so that size is not excluded.
 
 ## Are the ends real?
@@ -56,12 +56,13 @@ A hunt is a track of steady clicks from one delay for 8 minutes or more. A pair 
 | | Share of the ends of pairs | Upper 95% limit |
 | --- | ---: | ---: |
 | **Not confirmed (this one was to decide)** | **49%** | **60%** |
-| Of these, the whale clicked on, or had stopped long before | 28% | 41% |
+| Of these "lost" or "late": the whale clicked on, or was hardly heard before our end | 28% | 41% |
 | A second reader, by eye from pictures, also blind | 45% | 57% |
+| Not confirmed by either of the two | 36% | 49% |
 
 - **What goes wrong.** Mostly the whale goes on after a pause or a weak stretch and our program loses it. Sometimes it takes up another whale at nearly the same angle, or runs on after the whale has stopped.
-- **Our estimate errs upwards.** 13 of 79 tracks that should run through their window were called silent too, and a neighbor that clicks on can hide a true end. But even the 28% has an upper limit above 30%.
-- **The four stretches named by the maintainer** hold 16 of our ends: 7 real, 4 lost, 4 late and 1 with a neighbor. They are not in the shares above.
+- **Our estimate errs upwards.** A neighbor that clicks on can hide a true end, and the check hears a whale between two others badly. Without the rule that causes this, 43% are not confirmed ([output](../../experiments/oregon-ends/sound-check/noflanks.txt)). The check can also err the other way: it called 13 of 79 tracks silent that should run through their window. Every upper limit in the table stays above 30%.
+- **The four stretches named by the maintainer** hold 16 of our ends: 7 confirmed, 4 lost, 4 late and 1 with a neighbor. They are not in the shares above.
 - **After the first count** we saw that on 17 July from 18:30 the measurement did not reach far enough in delay. Mended, the 53% became 49%.
 
 [Output](../../experiments/oregon-ends/sound-check/classes.txt) · [every end](../../experiments/oregon-ends/sound-check/classes.csv) · the dots are in the branch, so all of this can be counted again without the sound.

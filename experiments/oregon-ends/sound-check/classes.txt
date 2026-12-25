@@ -13,4 +13,5 @@ near pairs with 0, 1, 2 ends that are not real: [3, 6, 5]
 tracks that run through their window: 79 called stopped: 13
 the reader of the pictures. Not real: 45.3% of the ends of pairs, upper 95% limit 56.6%
 the reader. Goes on, or stopped more than 150 s earlier or later: 43.8% of the ends of pairs, upper 95% limit 55.4%
+not real for the program and not for the reader: 36.5% of the ends of pairs, upper 95% limit 48.6%
 65 different ends. Real for the program and the reader: 20 - for the program only: 8 - for the reader only: 6 - for neither: 31

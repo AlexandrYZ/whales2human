@@ -1,7 +1,8 @@
 """Follows one delay through a window of arrivals and says when the whale there falls silent. It gets a delay near the beginning of the window and
 knows nothing of where a track ended.
 
-    python3 ridge.py targets.csv judged.csv        reads arrivals-YYYY-MM.csv.gz and windows.csv"""
+    python3 ridge.py targets.csv judged.csv        reads arrivals-YYYY-MM.csv.gz and windows.csv
+    python3 ridge.py targets.csv OUT 0                    the same without the comparison with the flanks"""
 import csv, sys
 
 import numpy as np
@@ -25,7 +26,7 @@ def pace(t):
     return (np.median(g[ok]) if ok.any() else 0.0), (ok.mean() if len(g) else 0.0)
 
 
-def follow(A, t0, d0, end):
+def follow(A, t0, d0, end, more=MORE):
     """bins of 30 s from t0 on: begin, is the whale there, arrivals, arrivals beside it, delay, pace, energy"""
     A = A[A[:, 2] >= MATCH]
     A = A[np.argsort(A[:, 0])]
@@ -42,7 +43,7 @@ def follow(A, t0, d0, end):
         z = np.median(k[:, 1]) if len(k) else x
         beside = min(((B[:, 1] - z > s * FLANK[0] if s > 0 else B[:, 1] - z < -FLANK[0]) & (abs(B[:, 1] - z) < FLANK[1])).sum() for s in (-1, 1)) * 2 * WIDE / (FLANK[1] - FLANK[0])
         p, share = pace(k[:, 0])
-        there = len(k) >= FEW and len(k) >= MORE * beside and share >= EVEN
+        there = len(k) >= FEW and len(k) >= more * beside and share >= EVEN
         if there:
             path.append((a + BIN / 2, z))
             P = np.array([q for q in path if q[0] > a - 150])
@@ -75,6 +76,6 @@ if __name__ == "__main__":
         w.writerow(["target", "window", "stop", "begin", "there", "arrivals", "beside", "delay", "pace", "energy"])
         for r in csv.DictReader(open(T)):
             A, end = table.read(r["window"])
-            R = follow(A, float(r["from"]), float(r["delay"]), end)
+            R = follow(A, float(r["from"]), float(r["delay"]), end, float(sys.argv[3]) if len(sys.argv) > 3 else MORE)
             j = lambda c, q: " ".join(format(v, q) for v in R[:, c])
             w.writerow([r["target"], r["window"], f"{stop(R):.0f}", f"{R[0, 0]:.0f}", j(1, ".0f"), j(2, ".0f"), j(3, ".1f"), j(4, ".3f"), j(5, ".2f"), j(6, ".1f")])
