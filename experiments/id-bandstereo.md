@@ -45,9 +45,8 @@ from one sw061b deployment. The 28 disjoint pairs use 56 components.
 Earlier guards removed 42 of the original 144 clips and four more
 lost all competitors. Two episodes dropped out. The channels share
 jointly selected centers, recording conditions and local timing.
-Different clicks from one coda can be closer in time than clicks
-from competing codas. The result cannot separate source from channel,
-identify an animal or validate the [mono veto](id-finechannel.md).
+[Timing alone](id-bandnull.md) selects the matching alternative in all 1,848 comparisons. The result cannot separate source from channel,
+identify an animal or validate the [mono veto](https://github.com/alitsvin/whales2human/blob/60ba662fcfb0097fa1d2ad2039ec34655dcd505d/experiments/id-finechannel.md).
 An independent deployment with competitors matched on time separation
 would test whether local recording conditions explain retrieval.
 

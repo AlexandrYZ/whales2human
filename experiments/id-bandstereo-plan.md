@@ -2,7 +2,7 @@
 
 Exploratory T-2535 replay by @alitsvin with Codex. [Background](id-audiobackground.md)
 already matched stereo autocorrelations and levels on March 2, 2015,
-sw061b. [Finechannel](id-finechannel.md) tried a six-band veto on 2005
+sw061b. [Finechannel](https://github.com/alitsvin/whales2human/blob/60ba662fcfb0097fa1d2ad2039ec34655dcd505d/experiments/id-finechannel.md) tried a six-band veto on 2005
 mono recordings. [#1395](id-waveform.md), [#1412](id-negative.md) and
 [#2119](id-spectralpath.md) tested catalogue labels. Here apply the
 fixed spectral distance to the known 2015 paired task. If persistent
@@ -27,7 +27,7 @@ Resample 120 kHz stereo via scipy resample_poly 147/400. Take odd versus
 even centers and vice versa, both channel directions and both query
 clips, eight directions per pair. Compare to the opposite parity on
 the opposite channel of the same or competing clip. For each half
-compute the [finechannel spectrum](id_finechannel.py) at the centers
+compute the [finechannel spectrum](https://github.com/alitsvin/whales2human/blob/60ba662fcfb0097fa1d2ad2039ec34655dcd505d/experiments/id_finechannel.py) at the centers
 and separately 1,323 samples earlier. Take 88 samples from center−44
 through center+43, Hann taper, 88-point real FFT, squared modulus summed
 in six 3 kHz bands from 2 through 20 kHz (left inclusive, right exclusive

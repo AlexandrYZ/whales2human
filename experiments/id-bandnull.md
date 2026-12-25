@@ -17,7 +17,7 @@ The nearer-rival preference fails the disjoint-support check. Just two to five s
 
 ## Replay
 
-[Code](id_bandnull.py) · [Triangles](id-bandnull-triangles.csv) · [Omissions](id-bandnull-summary.csv). The implementation independently groups FFT bins 4 through 39 into six bands. Post-score comparison reproduced all 462 pulse and earlier per-pair spectral rates from the concurrent bandstereo replay. Source timing follows [audiopauses](id-audiopauses.md), pulse and early cuts follow [finechannel](id-finechannel.md) and the frozen bandstereo plan (21a755270). Use local [S07](../SOURCES.md#s07-wham-clips) and [S19A](../SOURCES.md#s19a-retagged-deployment) inputs as in audiopauses, Python with NumPy and SciPy. Credit to the Dominica Sperm Whale Project, Sharma et al., Paradise et al. and Assayag et al. T-2535, @alitsvin with Codex.
+[Code](id_bandnull.py) · [Triangles](id-bandnull-triangles.csv) · [Omissions](id-bandnull-summary.csv). The implementation independently groups FFT bins 4 through 39 into six bands. Post-score comparison reproduced all 462 pulse and earlier per-pair spectral rates from the concurrent bandstereo replay. Source timing follows [audiopauses](id-audiopauses.md), pulse and early cuts follow [finechannel](https://github.com/alitsvin/whales2human/blob/60ba662fcfb0097fa1d2ad2039ec34655dcd505d/experiments/id-finechannel.md) and the frozen [bandstereo plan](id-bandstereo-plan.md). Use local [S07](../SOURCES.md#s07-wham-clips) and [S19A](../SOURCES.md#s19a-retagged-deployment) inputs as in audiopauses, Python with NumPy and SciPy. Credit to the Dominica Sperm Whale Project, Sharma et al., Paradise et al. and Assayag et al. T-2535, @alitsvin with Codex.
 
 ```sh
 python3 -IB experiments/id_bandnull.py ../inputs
