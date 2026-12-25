@@ -64,7 +64,7 @@ def look(n, m, c):
 random.seed(4)
 for name, rows in (("all moments", cases), ("still at the hunting depth", [x for x in cases if x[4]])):
     e = collections.defaultdict(lambda: [0, 0, 0])
-    for sea in {x[0] for x in rows}:
+    for sea in sorted({x[0] for x in rows}):
         n = table([x for x in rows if x[0] != sea])
         for s, day, m, c, _, y in rows:
             if s == sea:

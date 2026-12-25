@@ -52,7 +52,7 @@ The chance that a hunt ends within ten minutes, whale still at depth, every date
 
 | | All moments | At depth |
 | --- | ---: | ---: |
-| [Second program](../../experiments/own-clock/second.py), a table in place of a formula, no shared code | +41.4% (36.2 to 46.2) | +26.5% (19.1 to 33.5) |
+| [Second program](../../experiments/own-clock/second.py), a table in place of a formula, no shared code | +41.4% (36.4 to 45.9) | +26.5% (19.2 to 33.6) |
 | Without the Azores, the largest sea | +40.3% (34.1 to 46.6) | +24.7% (17.9 to 32.1) |
 | One tag per date | +43.1% (38.8 to 47.5) | +28.6% (22.8 to 34.6) |
 | First hunts kept | +33.0% (23.7 to 40.6) | +26.3% (21.0 to 31.8) |
