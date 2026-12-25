@@ -56558,6 +56558,7 @@ python3 -I $E/score.py blind "$@" $D/p106.svg > $E/blind.txt
 python3 -I $E/score.py score "$@" $D/p106.svg > $E/score.txt
 python3 -I $E/export.py "$@" $D/p106.svg $D/slow_times.json
 python3 -I $E/recount.py $D/Manuscript_mtab_etab.Rd $D/2019.Rdata $D/slow_times.json > $E/recount.txt
+python3 -I $E/recount.py $D/Manuscript_mtab_etab.Rd $D/2019.Rdata $D/slow_times.json --roll > $E/recount-roll.txt   # added after review
 ```
 
 A few minutes in all, fixed seeds, no manual step. Expect [5 whales, 32 marked and 60 unmarked dives, mean +0.290, 4 to 1, sign test .1250, roll .2615, NOT HELD](slow-click-rest/score.txt), and the same mean, whales and sign test from the [second program](slow-click-rest/recount.txt).

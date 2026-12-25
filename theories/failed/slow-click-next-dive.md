@@ -35,15 +35,16 @@ Checks that do not decide ([score.txt](../../experiments/slow-click-rest/score.t
 
 ## What a reader should believe
 
-- **Not shown.** The direction found on development came back in four of five whales, but one whale carried half the marked dives and went the other way. The test was weak: with the development effect, six whales would pass it in about a quarter of draws ([power.txt](../../experiments/slow-click-rest/power.txt)). So this is a miss, not a no.
-- **The rival does work here.** Without it the difference shrinks to +0.094 and 3 to 2. A whale that buzzed much on this dive tends to buzz much on the next, and dives with slow clicks differ in how they end. Any effect of the slow click is smaller than what the current dive already shows.
+- **Not shown.** The direction found on development came back in four of five whales, but one whale carried half the marked dives and went the other way. The test was weak. Six whales drawn from development passed the whole rule in only 11 to 16% of draws, and the sign test alone in 23% ([power.txt](../../experiments/slow-click-rest/power.txt)). Even that is too generous: the development effect was the best of five tries, and only five whales could be scored. With five whales and one against, the sign test cannot go below .125. So this is a miss, not a no. *(Corrected after review: an earlier version said "about a quarter of draws".)*
+- **The rival changes the number.** Without it the difference is +0.094 (3 to 2), with it +0.290. The frozen rival gives the current dive's buzzes a positive weight (+0.25), so allowing for the current dive makes the marked dives look *better*, not worse. Which feature does this was not tested. *(Corrected after review: an earlier version claimed a mechanism the numbers do not show.)*
+- **Units.** 32 marked and 60 unmarked dives of five whales are not independent: consecutive dives share a state, and one dive's buzzes are a feature of the next case. That is why the decision rests on whales (sign test) and on rolls of each whale's own sequence.
 - **The rule was the best of five tries on development.** Time at the surface (the question first claimed), diving within 5 minutes after a slow click at the surface, next-dive duration, depth and buzzes ([plan](../../experiments/slow-click-rest/plan.md#development-record-exploratory-all-tries)). Surface time and dive start showed nothing there either: 10 to 10 whales, and 7 dives seen against 7.3 expected.
 - No word, meaning or listener claim. This is about the caller's own dives.
 
 ## Limits
 
 - **Six test whales**, the only males with public slow-click times outside the development set. They were also the test whales of T-2258 (same dive, a different outcome). The three whales of 18 July 2005 (day 199) were tagged on one day and may be one group.
-- **Slow clicks are read from drawings**, by the T-2258 programs, unchanged; the recount shares this reading. Circles placed by the clock alone give a larger mean (+0.562) but still no pass.
+- **Slow clicks are read from drawings**, by the T-2258 programs, unchanged. The recount shares this reading, and the T-2258 bounds for the end of the drawn curve and the sound gap of sw05_199c. It recomputes the rest itself. After review it also recomputes the roll chance: .2615, the same ([recount-roll.txt](../../experiments/slow-click-rest/recount-roll.txt), post hoc). Circles placed by the clock alone give a larger mean (+0.562) but still no pass.
 - **Buzzes differ by table.** S148M gives a count per minute; S160W (2019, development only) gives presence per minute. That only affects the frozen rival coefficients, not the test outcome, which is all S148M counts.
 - The rolled marks keep each whale's number of marked dives but break their order in time, which partly carries the whale's state.
 

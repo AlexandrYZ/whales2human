@@ -90,7 +90,7 @@ def main(rd, r19, js):
             y.append(o)
     beta = np.linalg.lstsq(np.array(X), np.array(y), rcond=None)[0][:5]
     print("recount rival coefficients:", np.round(beta, 4))
-    d = {}
+    d, kept = {}, {}
     for w, v in S["test"].items():
         T = A[w]
         heard = ~np.isnan(T["b"]) & (T["t"] + 60 <= v["curve_end"])
@@ -102,6 +102,7 @@ def main(rd, r19, js):
         print(f"  {w}: scored dives {len(cs)}, marked {mk.sum()}", end="")
         if mk.any() and (~mk).any():
             d[w] = r[mk].mean() - r[~mk].mean()
+            kept[w] = (r, mk)
             print(f", difference {d[w]:+.3f}")
         else:
             print(", abstain")
@@ -111,7 +112,20 @@ def main(rd, r19, js):
     loo = min(np.delete(v, k).mean() for k in range(len(v)))
     print(f"whales {len(v)}, mean {v.mean():+.3f}, positive {(v > 0).sum()}, sign-flip p {p:.4f}, min mean without one whale {loo:+.3f}")
     print("NOT HELD by the whale sign test" if p >= .05 else "whale sign test passes; see the roll chance in score.txt")
+    if "--roll" in sys.argv:
+        # Post hoc after review: the roll chance (plan rule 7 ii), written again here. Each whale's marked flags are
+        # rotated by a random offset along its own scored dives; one-sided, 20,000 draws, seed 1.
+        rng = np.random.default_rng(1)
+        hits = 0
+        for _ in range(20000):
+            m = []
+            for r, mk in kept.values():
+                k = np.roll(mk, rng.integers(len(mk)))
+                m.append(r[k].mean() - r[~k].mean())
+            hits += np.mean(m) >= v.mean() - 1e-12
+        print(f"roll p {(1 + hits) / 20001:.4f}; HELD needs all conditions:",
+              "NOT HELD" if p >= .05 or (1 + hits) / 20001 >= .05 or v.mean() <= 0 or loo <= 0 or len(v) < 5 else "HELD")
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*[a for a in sys.argv[1:] if a != "--roll"][:3])

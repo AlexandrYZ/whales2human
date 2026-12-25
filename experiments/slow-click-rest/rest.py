@@ -1,4 +1,7 @@
-"""After a slow click on the climb, does the caller rest longer at the surface before its next deep dive?
+"""After a slow click on the climb: the caller's surface time (first question, development only) and its next deep dive.
+
+Post hoc note after review: rests() puts log surface minutes in column 2; for the scored test outcome.py replaces
+column 2 by the next dive's log(1 + buzzes), and fit()/residual() use whatever column 2 holds.
 
 Shared rules: dives, cases, the rival and the score. Minute tables and slow clicks are read by the T-2258 programs in
 ../slow-click-hunt-over (tables.py, plots.py, thesis.py, rule.py), unchanged."""
