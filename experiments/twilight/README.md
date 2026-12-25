@@ -17,7 +17,7 @@ Each was committed before its score. Later notes are dated. The first pushes, in
 | [plan-6.md](plan-6.md) | Eleven places in the Atlantic | passed by its letter, no hole, [output](results/atlantic.txt). Each side alone, after review: [output](results/atlantic-sides.txt) |
 | [plan-7.md](plan-7.md) | S9 over 1,067 m | passed, -25%, [output](results/s9.txt). At 1,526 m -13%, no vote, [output](results/s9-deep.txt) |
 | [plan-8.md](plan-8.md) | GPS tags: more time at the surface? | failed, [output](results/surface.txt) |
-| [plan-9.md](plan-9.md) | S6 again with sides as close as at S3 | being read |
+| [plan-9.md](plan-9.md) | S6 again with sides as close as at S3 | **failed**: a step, no hole, [output](results/s6-near.txt), [second count](results/recount-s6-near.txt) |
 
 Plan 3 is headed "Fourth plan" and plan 5 "Sixth plan" and so on: the headings count [plan-light.md](plan-light.md) too. Plan 5 foretold that the vote of plan 3 "should now fail". It passed.
 
@@ -25,7 +25,7 @@ Plan 3 is headed "Fourth plan" and plan 5 "Sixth plan" and so on: the headings c
 
 ## Our own counts
 
-[pieces/](pieces/) holds what `listen.py` and `sites.py` wrote, one row per piece of about 7 seconds and 18,500 rows in all: hours from sunrise, date, seconds read, clicks of sperm whales (`sperm`), other clicks in the same band (`other`), high clicks (`high`) and three noise levels in dB. The place in the file, the time and the sound are not included. `dep04_s9.csv` ends on 1 April 2020, because the archive holds sound of another place after that. From these tables anyone can repeat the votes in seconds:
+[pieces/](pieces/) holds what `listen.py` and `sites.py` wrote, one row per piece of about 7 seconds and 23,700 rows in all: hours from sunrise, date, seconds read, clicks of sperm whales (`sperm`), other clicks in the same band (`other`), high clicks (`high`) and three noise levels in dB. The place in the file, the time and the sound are not included. The folder `s6-near` holds S6 with the close sides of plan 9. `dep04_s9.csv` ends on 1 April 2020, because the archive holds sound of another place after that. From these tables anyone can repeat the votes in seconds:
 
 ```sh
 python3 vote.py pieces/dep0?_s6.csv                    # results/listen.txt
@@ -33,6 +33,9 @@ python3 hole.py pieces/dep0?_s[13].csv                 # results/hole.txt
 python3 deepvote.py pieces                             # results/deepvote.txt
 python3 hole.py pieces/dep02_s9_2.csv                  # results/s9.txt
 python3 hole.py pieces/dep03_s9.csv pieces/dep04_s9.csv # results/s9-deep.txt
+python3 hole.py pieces/s6-near/dep0?_s6.csv            # results/s6-near.txt, plan 9
+python3 -I recount_sides.py pieces/s6-near/dep0?_s6.csv # results/recount-s6-near.txt
+python3 crowd_sides.py pieces                         # results/crowd-sides.txt, not planned
 python3 contrast.py pieces                            # results/contrast.txt, after review, not planned
 python3 -I recount.py pieces pieces pieces             # results/recount.txt
 ```
@@ -60,7 +63,7 @@ python3 deepvote.py fresh
 for d in dep02_s9_2 dep03_s9 dep04_s9; do python3 sites.py $d s9/$d.csv 10; done
 python3 hole.py s9/dep02_s9_2.csv
 python3 -I recount.py fresh s6 s9
-python3 bydepth.py fresh s6 five.npz s9
+python3 bydepth.py pieces pieces/s6-near five.npz pieces
 python3 crowded.py five.npz  # after review, not planned
 python3 slope.py trains.csv.gz files.csv positions.csv
 python3 atlantic.py SpermWhale_5minBin.csv --real

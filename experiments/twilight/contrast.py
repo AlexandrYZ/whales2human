@@ -2,7 +2,7 @@
 import sys,numpy as np
 from hole import load
 rng=np.random.default_rng(7); DEEP=['dep03_s3','dep04_s3','dep01_s1','dep02_s1','dep03_s1']
-SH={'S6, 685 m':['dep01_s6','dep02_s6','dep03_s6','dep04_s6'],'S3, 712 m':['dep01_s3','dep02_s3'],'S9, 1,067 m':['dep02_s9_2']}
+SH={'S6, 685 m':['s6-near/dep01_s6','s6-near/dep02_s6','s6-near/dep03_s6','s6-near/dep04_s6'],'S3, 712 m':['dep01_s3','dep02_s3'],'S9, 1,067 m':['dep02_s9_2']}
 def days(names,has,keep=lambda r:True):
     D=load([sys.argv[1]+'/'+n+'.csv' for n in names]); x=[]
     for k in sorted(D):

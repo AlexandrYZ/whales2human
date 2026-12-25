@@ -17,10 +17,10 @@ for l in open(atl):
     if m and int(m[5])-int(m[4])<30: R.append((int(m[2]),m[1],int(m[3]),int(m[4]),int(m[5]),0,1))
 G=sorted(r for r in R if not r[6]); A=sorted(r for r in R if r[6]); y=0; T=[]
 for S,c,nm in ((G,OR,'Gulf of Mexico'),(A,GR,'Atlantic, off the US coast')):
-    b.text(-64,y,nm,fontweight='bold',va='center'); y+=1
+    b.text(-72,y,nm,fontweight='bold',va='center'); y+=1
     for d,n,v,lo,hi,seen,_ in S:
-        b.plot([lo,hi],[y,y],color=c,lw=1.6); b.plot(v,y,'o',ms=7,color=c if not seen else 'white',mec=c,mew=1.6); b.text(-64,y,'%s m   %s'%(format(d,',').rjust(5),n),va='center'); y+=1
+        b.plot([lo,hi],[y,y],color=c,lw=1.6); b.plot(v,y,'o',ms=7,color=c if not seen else 'white',mec=c,mew=1.6); b.text(-72,y,'%s m   %s'%(format(d,',').rjust(5),n),va='center'); y+=1
     y+=.5
-b.axvline(0,color=GR,lw=.8); b.set_ylim(y,-.8); b.set_xlim(-65,28); b.set_yticks([]); b.set_xticks([-40,-20,0,20]); b.set_xlabel('change in the half hour before sunrise, %'); b.set_title('By depth of the bottom',loc='left',fontsize=10)
+b.axvline(0,color=GR,lw=.8); b.set_ylim(y,-.8); b.set_xlim(-73,28); b.set_yticks([]); b.set_xticks([-40,-20,0,20]); b.set_xlabel('change in the half hour before sunrise, %'); b.set_title('By depth of the bottom',loc='left',fontsize=10)
 for q in (a,b): q.spines[['top','right']].set_visible(False)
 b.spines['left'].set_visible(False); f.savefig(out,dpi=140,bbox_inches='tight',facecolor='white')

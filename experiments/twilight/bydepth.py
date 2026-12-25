@@ -1,5 +1,5 @@
 """bydepth.py FRESH S6 five.npz [S9]: one measure everywhere. Dawn is 0.7 to 0.1 h before sunrise, sides 2.2 to 1.4 h before and 0.7 to 1.5 h after.
-Raw sound where we listened, five-minute bins of S397G at MC, GC and DT. 95% from blocks of four days. S6 raw sound has sides 3 hours away and is marked so"""
+Raw sound where we listened, five-minute bins of S397G at MC, GC and DT. 95% from blocks of four days. S6 is read with the close sides of plan 9"""
 import sys,csv,numpy as np,datetime as D
 from hole import load
 rng=np.random.default_rng(8)
@@ -13,7 +13,7 @@ def raw(nm,fs):
         if m and (a or b): x.append([sum(m),len(m),sum(b),len(b),sum(a),len(a)])
     x=np.array(x,float); out(nm,x.sum(0),boot(x))
 f,s6=sys.argv[1:3]; S9=sys.argv[4:]
-raw('S6 685 m, sides 3 h away',[s6+'/dep0%d_s6.csv'%i for i in (1,2,3,4)])
+raw('S6 685 m, a step (plan 9)',[s6+'/dep0%d_s6.csv'%i for i in (1,2,3,4)])
 raw('S3 712 m',[f+'/dep01_s3.csv',f+'/dep02_s3.csv'])
 z=np.load(sys.argv[3]); sys.argv=['gulf.py',sys.argv[3]]; import gulf
 for k,nm in (('MC','MC 980 m, seen first'),('GC','GC 1100 m, seen first'),('DT','DT 1300 m, seen first')):
