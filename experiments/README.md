@@ -148,6 +148,47 @@ earlier and later year, distances to self, mean peer and nearest peer, and
 the nearest-match result. `without_repeats` removes four rows and repeats
 the analysis. No manual annotation or external data service is required.
 
+## Paired previous
+
+[T-2954 result](../theories/current/paired-previous.md) · [Frozen plan](paired-previous-plan.md) · [Mascarene search](paired-previous-archive.md)
+
+Use the [paired swing download](#paired-swing) with the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external directory D. Hashes checked. Python 3.13.18, NumPy
+2.5.5 and SciPy 1.18.1. No manual matching.
+
+```sh
+python3 -I experiments/test_paired_previous.py
+python3 -I experiments/paired_previous.py "$D" > "$D/previous.txt"
+grep -E '^(result |verdict)' "$D/previous.txt"
+```
+
+Expect five tests, main gain .004840, eight reruns and
+`verdict inconclusive`. For the additional breakdown by date and
+preceding flag, expect only three cases, all False, on day 078.
+
+```sh
+python3 -I - "$D/previous.txt" <<'PY'
+from collections import Counter
+from fractions import Fraction
+import sys
+counts, gain = Counter(), Counter()
+for line in open(sys.argv[1]):
+    if line.startswith('target earlier'):
+        break
+    if not line.startswith('case B '):
+        continue
+    fields = line.split()
+    if fields[13] == 'local':
+        key = fields[2][:3], fields[18]
+        start = fields.index('errors') + 1
+        counts[key] += 1
+        gain[key] += Fraction(fields[start]) - Fraction(fields[start+5])
+for key in sorted(counts):
+    print(key, counts[key], float(gain[key]/counts[key]))
+PY
+```
+
 ## Paired bend
 
 [T-2645 result](../theories/failed/paired-bend.md) · [Frozen plan](paired-bend-plan.md) · [DataverseNO replay](paired-bend-archive.md)
