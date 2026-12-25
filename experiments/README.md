@@ -793,6 +793,10 @@ reports the additional checks as (cases, increases, decreases, mean).
 Expect actual (26, 5, 20, −2.5), 18 in nominal order, one stable first
 mark and no complete 12-mark prefix stable throughout the clock range.
 
+## T-2938 · Does allowing delay drift improve the acoustic copy test?
+
+[T-2938 · Does allowing delay drift improve the acoustic copy test?](copy-drift/README.md) · [Result](../theories/failed/copy-drift.md)
+
 ## Two whales
 
 [Page](../theories/current/two-whales.md) · [Plan](two-whales/plan.md). Python 3.11+, `numpy` 2, `openpyxl` 3.1 for the comparison
