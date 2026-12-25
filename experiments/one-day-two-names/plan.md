@@ -77,7 +77,7 @@ If a number moves in more than 1% of the commands under `nothing`, the runner is
 
 ## Can this find a fault?
 
-[test.py](test.py) runs the whole chain on a made-up table and eleven made-up programs. A planted effect: a leave-one-date-out test that prints "held" only because half of the day stays in training. It must come out as *two names*, and its twin that reads the dates right as *same*. A planted artefact: a seeded random draw over the sorted names, and a program that drops rows with a Hebrew month. Both must come out as *spelling*. All eleven are sorted right.
+[test.py](test.py) runs the whole chain on a made-up table and thirteen made-up programs. A planted effect: a leave-one-date-out test that prints "held" only because half of the day stays in training. It must come out as *two names*, and its twin that reads the dates right as *same*. A planted artefact: a seeded random draw over the sorted names, and a program that drops rows with a Hebrew month. Both must come out as *spelling*. All thirteen are sorted right.
 
 On the real programs `split` does this job. If hardly any program moves under it, "no verdict changes" would mean only that our programs do not use the text of the date.
 
@@ -104,3 +104,7 @@ python3 -I experiments/one-day-two-names/sort.py "$WORK" programs.csv
 **25 December 2026, after 16 blocks of commands on the published tables.** Running all copies on all commands would take a day on this shared computer. So `nothing` runs on a fifth of the blocks of commands, drawn by a hash of the names of their programs. `other` and `swap` run on the blocks in which `one` prints something else than the published table: they only sort changes that `one` has shown. `one` and `split` run on every block that opens a table. The classes and rules above stay.
 
 **The same day, after 155 of the blocks, before anyone looked at an output on a corrected table.** `split` too now runs on that fifth of the blocks only, to save time. In the first 155 blocks it ran on all. `one`, which decides the question, still runs on every block that opens a table.
+
+**The same day, after 158 blocks: the check on the same bytes failed, and it was the runner.** Six of 56 commands moved under `nothing`, 11%, over the limit of 1%. All six had stopped with one message: on Python 3.14 `os.stat_result` refuses a list of names that Python 3.12 took. [again.py](again.py) now hands that list over without the names that are held already. `tools/rerun.py` stays as it is. The blocks concerned run again. With this I saw the first classes of 338 commands: 14 stopped, 1 label only, no number moved.
+
+Eight of the 14 stopped on that message or on the file it left out. Five of the others read `DominicaCodas.csv` with a fixed pattern `02/03/2015` and cannot read `one`. For them `other` takes the place of `one`, as written above, and sort.py now does this by itself. The last one starts another program and is read by hand.

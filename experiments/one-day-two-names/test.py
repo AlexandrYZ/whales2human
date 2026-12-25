@@ -20,11 +20,13 @@ PROGRAMS = {
     "left_out": (READ + LEFT_OUT, "two names"),                              # planted effect: held only because half the day stays in training
     "left_out_clean": (CLEAN + LEFT_OUT, "same"),                            # the same test with dates read right
     "rows": (READ + "print(len(R),sum(x))\n", "same"),
+    "sized": ("import sys,os\n# retag.csv has a Date\nassert os.stat(sys.argv[1]).st_size==os.stat(sys.argv[1])[6]==SIZE and os.stat(sys.argv[1]).st_mtime>0\n" + READ + "print('dates',len(set(D)))\n", "two names"),   # refuses a file of another size
     "listing": (READ + "for d,v in zip(D,x): print(d,v)\n", "label only"),
     "first_name": (READ + "print('first value',x[D.index(sorted(set(D))[0])])\n", "same"),
     "drops_hebrew": (READ + "print('kept',sum(d.isascii() for d in D))\n", "spelling"),   # another fault: not two names
     "by_order": (READ + "import random\nrandom.seed(1)\nm=[sum(v for v,q in zip(x,D) if q==d) for d in sorted(set(D))]\nprint(sum(random.random()*y for y in m))\n", "spelling"),   # planted artefact
-    "wants_name": (READ + "print(x[D.index('02-מרץ-2015')])\n", "stops"),
+    "wants_name": (READ + "print(x[D.index('02-מרץ-2015')])\n", "same"),   # stops on `one`, `other` decides
+    "wants_slash": (READ + "if all(d.isascii() for d in D): raise ValueError('time data')\nprint(len(set(D)))\n", "two names"),   # cannot read `one`: `other` decides
     "other_input": ("import sys\n# retag.csv has a Date\nprint(open(sys.argv[2]).read())\n", "no table"),
     "broken": (READ + "raise ValueError('always')\n", "not tested"),
 }
@@ -41,7 +43,7 @@ with tempfile.TemporaryDirectory() as t:
     (repo / "tools").mkdir()
     (repo / "tools/rerun.py").write_bytes((HERE.parents[1] / "tools/rerun.py").read_bytes())
     for n, (s, _) in PROGRAMS.items():
-        (repo / f"experiments/{n}.py").write_text(s)
+        (repo / f"experiments/{n}.py").write_text(s.replace("SIZE", str(len(TABLE.encode()))))
     (repo / "page.md").write_text("```sh\n" + "".join(f'python3 experiments/{n}.py "$D/retag.csv" "$D/other.txt"\n' for n in PROGRAMS) + "```\n")
     for c in (["init", "-q"], ["add", "."], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "t"]):
         subprocess.run(["git", *c], cwd=repo, check=True)
@@ -55,7 +57,7 @@ with tempfile.TemporaryDirectory() as t:
         (t / n).mkdir()
         (t / n / "retag.csv").write_bytes(b)
     run = lambda *a: subprocess.run([sys.executable, "-I", *map(str, a)], cwd=repo, capture_output=True, text=True)
-    p = run(HERE / "again.py", "run", t / "work", t / "in", *[f"{n}={t / n}" for n in made], "--jobs", "1")
+    p = run(HERE / "again.py", "run", t / "work", t / "in", *[f"{n}={t / n}" for n in made], "--jobs", "1", "--all")
     assert p.returncode == 0, p.stdout + p.stderr
     p = run(HERE / "sort.py", t / "work", t / "out.csv")
     assert p.returncode == 0, p.stdout + p.stderr

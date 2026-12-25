@@ -11,7 +11,7 @@ two names    a number moves, also with the other name for the whole day (`other`
 spelling     a number moves, and it moves under `swap` too: the order or the text of the names matters, for example to a seeded random draw or
              to a program that drops names it cannot read. It may count a day twice as well: `swap` shows the size of the silly part. Read by hand
 other        a number moves under `one` alone. Read by hand
-stops        runs on the published table and stops on the corrected one
+stops        runs on the published table and stops on both corrected ones. If it cannot read the spelling of `one` only, `other` decides
 """
 import csv
 import json
@@ -64,7 +64,8 @@ def classes(work):
             yield out | {"class": "no table"}
             continue
         m = {n: moves(work, t[key], n) for n, t in tables.items() if key in t}
-        kind = {"no": "same", "label": "label only", "stops": "stops"}.get(m["one"])
+        m["read"] = "other" if m["one"] == "stops" and m["other"] in ("no", "label", "number") else "one"      # the copy that decides
+        kind = {"no": "same", "label": "label only", "stops": "stops"}.get(m[m["read"]])
         if not kind:
             kind = "spelling" if m["swap"] not in ("", "no", "label") else "two names" if m["other"] not in ("", "no", "label") else "other"
         yield out | m | {"class": kind}
@@ -83,7 +84,7 @@ def main():
         return
     rows = list(classes(work))
     with open(sys.argv[2], "w", newline="") as f:
-        w = csv.DictWriter(f, ("program", "arguments", "class", "one", "other", "swap", "split", "nothing", "tables", "note", "page"), lineterminator="\n", restval="")
+        w = csv.DictWriter(f, ("program", "arguments", "class", "one", "other", "swap", "split", "nothing", "read", "tables", "note", "page"), lineterminator="\n", restval="")
         w.writeheader()
         w.writerows(rows)
     print(len(rows), "commands,", len({r["program"] for r in rows}), "programs")
