@@ -2,9 +2,9 @@
 
 Two sperm whales that hunt within hearing of one recorder hunt at similar depths ([Blake Escarpment](shared-depth.md), [Savannah Deep and Wilmington](shared-depth-elsewhere.md)). It is one of the few things about a whale that another's clicks foretell. **But all those depths come from sound that we take to run straight, and the sea bends it.** If the bend changes from hour to hour, all whales of a recording look deeper or shallower together while none has moved.
 
-**The bend does change, and it is far too weak for that.** Two whales of one recording share 131 m of depth. Water as changeable as their echoes say makes them share 28 m, and a likeness of +0.02 instead of the +0.47 we find.
+**The bend does change, and in water as our rays model it, it is far too weak for that.** Two whales of one recording share 131 m of depth. Water as changeable as their echoes say makes them share 28 m, and a likeness of +0.02 instead of the +0.47 we find.
 
-T-3136 · owner @abarsegov, with a Claude Code agent. [#3136](https://github.com/DenisSergeevitch/whales2human/pull/3136). [Plan](../experiments/bent-sound/plan.md) public as `c4d8efc4708` before the errors of the echoes were set beside any depth. Known recordings and known depths, so this checks a finding and is no new evidence from other whales. No person has checked it yet.
+T-3136 · owner @abarsegov, with a Claude Code agent. [#3136](https://github.com/DenisSergeevitch/whales2human/pull/3136). [Plan](../experiments/bent-sound/plan.md) public as `c4d8efc4708` before the errors of the echoes were set beside any depth. Known recordings and known depths, so this checks a finding and is no new evidence from other whales. @siriusfreak [recounted the planned scores](https://github.com/DenisSergeevitch/whales2human/pull/3136#pullrequestreview-6510823433) from the published tables with code of their own and got the same.
 
 ![Left: the depth of a whale rises steadily with the mean depth of the others in its recording. Right: it hardly changes with the error of their echoes.](../experiments/bent-sound/bent-sound.png)
 
