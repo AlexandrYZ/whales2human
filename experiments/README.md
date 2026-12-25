@@ -56241,6 +56241,28 @@ Expect `chances  191 days 20  started 0.115  expected 0.107` and `VERDICT NO`. T
 ## T-2022 · The moment or the hour
 [Report and commands](together-or-hour/README.md) · [Plan](together-or-hour/plan.md). Checked-in tables only, no audio. Expect +0.033 (−0.052 to +0.118).
 
+## T-2789 Pilot whales in the Atlantic
+
+[Result](../theories/failed/pilot-whales-atlantic.md) · [plan](pilot-whales-atlantic/plan.md) · [program](pilot-whales-atlantic/atlantic.py), its [counts](pilot-whales-atlantic/results/count.txt), [made-up visits](pilot-whales-atlantic/results/trials.txt) and [score](pilot-whales-atlantic/results/score.txt) · [after the score](pilot-whales-atlantic/after.py), [output](pilot-whales-atlantic/results/after.txt) · [second program](pilot-whales-atlantic/check.py), [output](pilot-whales-atlantic/results/check.txt) · [reviewer's recount](pilot-whales-atlantic/review_check.py), [output](pilot-whales-atlantic/results/review_check.txt) · [reviewer's check of the Gulf](pilot-whales-atlantic/review_gulf.py), [output](pilot-whales-atlantic/results/review_gulf.txt) · [small counts and "Inf"](pilot-whales-atlantic/corrections.py), [output](pilot-whales-atlantic/results/corrections.txt)
+
+Python with NumPy. Put the five CSV files of [S2789C](../SOURCES.md#s2789c-toothed-whales-at-11-atlantic-recorders) into `$T`, outside the repository, and compare them with [inputs.sha256](pilot-whales-atlantic/inputs.sha256). `$V` and `$S` are the two Gulf downloads named under S2789C and [S397G](../SOURCES.md#s397g-gulf-click-classes). No manual step.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/pilot-whales-atlantic
+V=R6.x805.000.0016.zip; S=R4.x267.180.0012.zip   # paths to the two Gulf downloads
+python3 -I $E/atlantic.py "$T" count
+python3 -I $E/atlantic.py "$T" score
+python3 -I $E/check.py "$T"
+python3 -I $E/after.py "$T"
+python3 -I $E/review_check.py "$T"
+python3 -I $E/review_gulf.py $V $S
+python3 -I $E/corrections.py "$T"
+python3 -I $E/atlantic.py "$T" trials 120 41
+```
+
+Expect `Against the Gulf's 12%: does not repeat` and `visits 923 (mirror 897) in 154 weeks. Missing -0.028 (-0.113 to +0.056)`. Fixed seeds. The made-up visits take about 50 minutes, the others seconds to ten minutes each.
+
 ## T-2923 — Two listener echo tracks after a call
 
 [Failed prediction](../theories/failed/gulf-listener-convergence.md) · [plan](gulf-listener-convergence/plan.md) · [test](gulf-listener-convergence/test.py) · [score](gulf-listener-convergence/result.json) · [independent recount](gulf-listener-convergence/recount.py) and [output](gulf-listener-convergence/recount.json) · [post-score challenge](gulf-listener-convergence/challenge.py) and [output](gulf-listener-convergence/challenge.json). Python 3.12.16/NumPy 2.3.5. Two pinned input CSVs from #2886 outside repo; check hashes in plan. `OPENBLAS_NUM_THREADS=1 python3 -I experiments/gulf-listener-convergence/test.py INPUT_DIR`; expect 58 calls, 44 lead pairs, primary −.0630430050314 ms/s, positive false. Recount and challenge same INPUT_DIR. Reused derived echo paths, no new acoustic or biological observations.
