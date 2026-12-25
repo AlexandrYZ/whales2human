@@ -96,3 +96,5 @@ gulf-pace/after.py,T-2560,rule C without the heaviest day +.02 → −.01,side r
 gulf-pace/dolphins.py,T-2560,rule C on even tracks only +.02 → −.00,side result,A check of the page. Rule C itself holds
 tempo-agreement-windows/score.py,T-2068,"5 to 15 s on S19A +.0027 → −.0011, 5 to 10 s +.0004 → −.0064, 10 to 15 s +.0007 → −.0027",changes,Planned verdict: BROAD_15S_LOCAL → INCONCLUSIVE. It asks for a lower end above 0 on both tables. The shuffles (p .005) and the other table stay
 tempo-agreement-windows/check.py,T-2068,stops,does not count,"Compares its band with the published one and stops, as it should"
+adeon/heading_tables.py,T-1254,neighbours beside the earlier course +.005 → −.007,side result,Exploratory by the page's own words. The planned rows hold
+dive-starts/late.py,T-1523,ratio of 14 pairs .44 → .00,does not count,"1 lies inside both bands, only the lower end reaches 0"

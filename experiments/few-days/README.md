@@ -117,6 +117,7 @@ The two that rest on the fewest units, or whose lower end lies nearest to 0, got
 | Pace of the hour | where angles never come near each other, a whale and itself, +.52 | 11 | +.03 to +.74 | −.03 to +.77 |
 | Pace of the hour | 15 minutes ahead without the heaviest day of the first rule, +.30 | 18 | +.02 to +.46 | −.01 to +.48 |
 | Shared course | pairs 20 to 30 degrees apart, +.49 | 11 | +.05 to +.87 | −.06 to +.93 |
+| Shared course | present neighbours beside the group's course of the last hour and a half, +.14, called exploratory | 18 | .00 to +.25 | −.01 to +.26 |
 | The group keeps its course | courses 4 to 12 hours apart, "even slightly negative", −.16 | 16 | −.17 to .00 | −.17 to +.01 |
 
 **The other twelve rows** are closing (two rows), dive (two rows), after a slow click, paired starts, fourth click, pulse views, compass, click imprint, air guns and pace hours apart. The last one draws 193 weeks. The others count cases, compare with shuffles or give no range, so this fault cannot touch their main numbers.

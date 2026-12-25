@@ -78,3 +78,10 @@ Commands, seeds, the fairer band, the sieve, the three answers and the second ch
 - **Slow programs whose band is not known came last.** 188 of them are not in the counts of the page.
 - **The second check now has the t distribution for T-2068**, and leaves out each day or encounter for the two discoveries whose lower ends lie nearest to 0 or that rest on ten encounters ([hour.py](hour.py), [california.py](california.py)). This was decided after their fairer bands were known.
 - **A command that finishes with the usual band but runs out of time with the fairer one** is now counted as too slow and not as stopped.
+
+## Commands that the runner had missed
+
+*25 December 2026, 03:20 Moscow time, before their output was read.*
+
+- **The program that reads the commands forgot the folder at each new code block.** 27 commands of 16 programs rely on a `cd` from an earlier block of their page, so they had never been tried. [audit.py](audit.py) now carries the folder over and puts these blocks at the end of the list, so that the numbers of the others stay the same.
+- **Side by side** has no program that runs without its tracks. Its band is computed from the published table of days ([side.py](side.py)).
