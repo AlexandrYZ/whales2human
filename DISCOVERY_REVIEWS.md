@@ -4758,6 +4758,8 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · @GusevV1987 · [#2705](https://github.com/DenisSergeevitch/whales2human/pull/2705) · No discovery changed. On the same [Mauritius pair](theories/failed/sparring-list.md), the long-gap forecast missed and the [next-track rule](theories/current/sparring-clock.md#what-the-lists-add) still had too few switches. No new encounter or listener evidence. The progress bar stays put.
 
+Reviewed 2026-12-25 in [#2945](https://github.com/DenisSergeevitch/whales2human/pull/2945) by @eugeneasib. No discovery changed. [T-2945 · Can a named coda library identify the animal photographed at a dive?](theories/failed/dive-to-coda-name.md) The cross-context test fails. The gallery uses annotated wearer calls and the target uses dive photos, with no direct per-click evidence. HEAR stays at 3/4.
+
 2026-12-24 · [#2707](https://github.com/DenisSergeevitch/whales2human/pull/2707) · No discovery changed and the progress bar is unchanged. [Sperm whales ashore together](theories/failed/ashore-together.md): within ten days and 300 km, strandings on separate beaches show 19 near pairs where 15.3 are expected (p = .18), no more than large baleen whales. A following over weeks is open. Stranding dates only, no sound and no listener.
 
 2026-12-24 · @nekutsy · [#2712](https://github.com/DenisSergeevitch/whales2human/pull/2712) · No discovery changed. [T-2712](experiments/shared-tempo-audit/README.md) shows that shared pace alone can pass both T-269 controls in simulation. The [pre-return forecast](experiments/shared-tempo-audit/field-result.md) failed on reused dates.
