@@ -1,6 +1,6 @@
 # A fourth Watkins channel corroborated 53 of 75 five-peak sequences
 
-The [master plan](id-bandcopy-master-plan.md) and [pilot rules](id-bandcopy-watkins-plan.md) fixed the first three file columns for selection and the fourth for checking. Every ten-second block contributed at most one sequence. The fourth column gave **11/24 and 42/51 unique full matches**, averaging 64.09% with equal tape weights. None of the 961 rotations or six signed displacements gave a full match on either tape.
+The pilot originally proposed other dates. Only the W04 tables named in the later plan were scored. The [master plan](id-bandcopy-master-plan.md) and [pilot rules](id-bandcopy-watkins-plan.md) fixed the first three file columns for selection and the fourth for checking. Every ten-second block contributed at most one sequence. The fourth column gave **11/24 and 42/51 unique full matches**, averaging 64.09% with equal tape weights. None of the 961 rotations or six signed displacements gave a full match on either tape.
 
 | Tape | Complete blocks | Unique prefixes on first three | Five-peak candidates | Selected blocks | Unique full on fourth | Unique prefix on fourth | Both later peaks |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -19,11 +19,11 @@ These are reused copies from two dates, with tracks potentially repeated between
 
 ## Reproduction
 
-William A. Watkins Collection, courtesy of the New Bedford Whaling Museum and WHOI. Use the existing [W04 derivative tables](w04-master-recount-plan.md) in Git object 134c8a46e. No peak rows or sound are redistributed.
+William A. Watkins Collection, courtesy of the New Bedford Whaling Museum and WHOI. Use the existing [W04 derivative tables](w04-master-recount-plan.md) from [S1818M](../SOURCES.md#s1818m-watkins-master-tapes) by @vsem-azamat at 134c8a46e, verified by SHA-256. No peak rows or sound are redistributed.
 
 [Support and candidate digests](id-bandcopy-master-support.csv) · [Every displacement](id-bandcopy-master-shifts.csv) · [Scorer](id_bandcopy_master.py) · [Alternate enumeration](id_bandcopy_master_check.py). The alternate search over delay combinations reproduced both digests and every fourth-column count.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_bandcopy_master.py
-../inputs/env/bin/python -IB experiments/id_bandcopy_master_check.py
+python3 -IB experiments/id_bandcopy_master.py
+python3 -IB experiments/id_bandcopy_master_check.py
 ```

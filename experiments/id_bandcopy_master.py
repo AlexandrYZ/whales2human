@@ -6,7 +6,16 @@ from hashlib import sha256
 from itertools import product
 from pathlib import Path
 from statistics import median
-import subprocess
+pins = {
+    '90009ch1': 'cc897731deaba3463190507418fd085744797dcb44925ec096cc68cbedab6c1c',
+    '90009ch2': '3cedac0bb33e74be93c4b890aac0e8a6b9748e1a100fb89161b4cfd93310787f',
+    '90009ch3': '21b0b72fb0eb2c6ba6b7d4fa50d81eb6cd2d22dc1b285753da998edfc5056408',
+    '90009ch4': '228fafa3bbbd8562b8ea5884b5583dac3afd90e86d32e5ab8c3f0bf513313752',
+    '90040CH1': '9d62685fe3fab1e4fac0712f78a6c74b6a64795d16a3e1890dcf1426f6e8729d',
+    '90040CH2': '3ec9b6ba32d7b3a1dddd199a44cb6046004546538a8a768bea10d6f23911a170',
+    '90040CH3': '29d6aa1831c41458df5402bab21031eb1da3bc4d6dfbb5708cef10858bbaf179',
+    '90040CH4': 'a8de36f6c760196336c5cd1a8d933075f6cda688d1b74d9ed87e1d097d99f04c',
+}
 
 
 def write(key,rows):
@@ -18,8 +27,9 @@ def write(key,rows):
 
 def read(tape,k):
     name = tape+('ch' if tape=='90009' else 'CH')+str(k)
-    path = '134c8a46e:experiments/w04-master-recount-peaks/'+name+'.txt'
-    data = subprocess.check_output(['git','show',path],text=True).splitlines()
+    raw = (Path(__file__).parent/'w04-master-recount-peaks'/(name+'.txt')).read_bytes()
+    assert sha256(raw).hexdigest() == pins[name]
+    data = raw.decode().splitlines()
     _,rate,n,count = data[0].split('|')
     fs,n,count = [int(x.split()[0]) for x in (rate,n,count)]
     samples = [int(i) for line in data[2:] for i in line.split()]
