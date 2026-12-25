@@ -58,3 +58,13 @@ python3 -I "$E/opener_audit_budget_check.py" "$E/opener-bounds.json" "$E/opener-
 sha256sum /tmp/opener-budget.json /tmp/opener-budget-check.json
 ```
 Expected primary pool 41/45, strict-positive full and omit-largest minimum 10 if planning labels confirmed, 13 permitting one contrary review; >2% 11/15. Two influential cases insufficient. Zero actual waveform validations. Independent exact DP verifies every budget. See report and hashes.
+
+## Next-mark grouping and export stability
+
+[Report](transition-crosswalk.md) · [frozen protocol](transition-crosswalk-plan.md). Same pinned S19A and S01 files and frozen result.json.
+```sh
+export OPENBLAS_NUM_THREADS=1
+python3 -I "$E/transition_crosswalk.py" "$INPUT_DIR/s19a.csv" "$INPUT_DIR/s01.csv" "$E/result.json" > /tmp/transition-crosswalk.json
+python3 -I "$E/transition_crosswalk_check.py" "$INPUT_DIR/s19a.csv" "$INPUT_DIR/s01.csv" "$E/result.json" /tmp/transition-crosswalk.json > /tmp/transition-crosswalk-check.json
+```
+Expected jointly eligible 246/260 turn, 100/105 timing, 251/267 ending; no binary label flips, but fixed-probability gain reverses for turn and timing due to subset selection. Independent SQL/scalar and direct ridge check. No new acoustic evidence.
