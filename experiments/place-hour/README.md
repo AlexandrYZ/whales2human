@@ -1,8 +1,8 @@
-# Is the shared course only a habit of the place at that hour? Undecided, but no such habit is seen
+# Is the shared course only a habit of the place at that hour? Undecided at 24 recorders
 
 **Question.** @solucas1 [found](../../discoveries/accepted-again.md#is-it-only-the-hour) that at Blake Escarpment whales of other days, heard at the same hour of the clock, swim nearly as alike as two whales of one recording. Two days held most of that weight. We asked the same of 24 recorders elsewhere that ran for months: inside the Gulf of Maine and at four sites between Virginia and Florida.
 
-**Answer.** Whales of other days at the same hour are **not alike there: 0.00** (-0.13 to +0.12), where 1 is always the same way. Two whales of one recording give +0.17. The difference, **+0.17 (-0.02 to +0.39), just includes 0. By our plan that is undecided.**
+**Answer.** Whales at the same hour, 3 to 15 days apart, are **not alike there: 0.00** (-0.13 to +0.12), where 1 is always the same way. Two whales of one recording give +0.17. The difference, **+0.17 (-0.02 to +0.39), just includes 0. By our plan that is undecided.**
 
 | | Two whales of one recording | A stranger of the same hour, 3 to 15 days away | Difference | |
 | --- | ---: | ---: | ---: | --- |
@@ -11,7 +11,9 @@
 
 What this says and what not:
 
-- **A steady way for each hour of the day is not seen anywhere here**, and at the entrance hardly any room is left for one. So what @solucas1 saw at Blake Escarpment is no general rule. They [now say](https://github.com/DenisSergeevitch/whales2human/pull/3007#issuecomment-8071303282) that their number there is too uncertain to tell the two apart: it moves from +0.02 to +0.18 with the choice of strangers.
+- **Among strangers 3 to 15 days away a way for each hour of the day is not seen**, and at the entrance hardly any room is left for one.
+- **One side result speaks for such a habit.** Inside the Gulf strangers of the same hour **15 to 60 days away are alike by +0.12 (+0.04 to +0.23)**, against +0.23 for the pairs of that row. Without the two heaviest weeks it is +0.14 (+0.02 to +0.27), and at any hour of the day only +0.01 (-0.03 to +0.05). A lasting habit of the hour would look like this. It is one of many side results and has no vote, but it favours the rival. With the four sites it is +0.08 (-0.01 to +0.17) ([output](far.txt)). We had not reported it, @DenisSergeevitch [found](https://github.com/DenisSergeevitch/whales2human/pull/3007#pullrequestreview-6509346605) it in our output.
+- What @solucas1 saw at Blake Escarpment is not seen here at 3 to 15 days. They [now say](https://github.com/DenisSergeevitch/whales2human/pull/3007#issuecomment-8071303282) that their number there is too uncertain to tell the two apart: it moves from +0.02 to +0.18 with the choice of strangers.
 - **It is no new support for the shared course.** The whales are the known ones. At the entrance part of the likeness [is the tide](../../discoveries/gulf-course.md#what-a-tide-looks-like).
 - **The test was weaker than the plan says.** We tried it on made-up whales that are alike by +0.28, the published size, and it found 86% of those. But it takes the drift of a whale from its whole track, and only pairs that have a stranger count. Such pairs score +0.17. At that size it finds 44% ([output](power-after.txt)). We should have looked at the score of the pairs first, it was not secret.
 - **A habit that changes from week to week** would escape, as the [plan](plan.md) says. Whales 1 to 3 days away, too, are hardly alike: +0.03 inside and at the four sites, +0.05 (+0.01 to +0.10) at the entrance.
@@ -47,6 +49,7 @@ python3 hour.py worlds inside,south 1000
 python3 after.py power
 python3 after.py common
 python3 after.py tide
+python3 after.py far
 ```
 
 Expect "more by +0.17 (-0.02 to +0.39)" and "undecided" from the first, "+0.15 (+0.01 to +0.32)" from the second.

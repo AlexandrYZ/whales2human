@@ -55,9 +55,24 @@ def tide(group):
         print(f"{group:13s} {name:34s} " + "   ".join(f"{k} {a:+.2f} ({l:+.2f} to {h:+.2f})" for k, a, (l, h) in zip(("pairs", "strangers", "more by"), v, r)) + f"   {len(t.pairs)} pairs")
 
 
+def far(group):
+    """strangers 15 to 60 days away: at the same hour, and at any hour of the day"""
+    d, P = T.load(group)
+    top = T.Test(d, P, T.strangers(d, P, near=15, far=60)).widen(d[5])
+    weeks = T.aeon.weeks(d[1][P[:, 0]])
+    keep = ~np.isin(weeks, top.weeks[np.argsort(-top.sums(d[5])[1])[:2]])
+    for name, p, clock in (("same hour", P, T.CLOCK), ("same hour, without the two heaviest weeks", P[keep], T.CLOCK), ("any hour", P, 12)):
+        t = T.Test(d, p, T.strangers(d, p, near=15, far=60, clock=clock)).widen(d[5])
+        v, r = t.score(d[5], 10000)
+        print(f"{group:13s} 15 to 60 days away, {name:42s} " + "   ".join(f"{k} {a:+.2f} ({l:+.2f} to {h:+.2f})" for k, a, (l, h) in zip(("pairs", "strangers", "more by"), v, r)) + f"   {len(t.pairs)} pairs")
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "power":
         power()
+    elif sys.argv[1] == "far":
+        for group in ("inside", "inside,south"):
+            far(group)
     elif sys.argv[1] == "tide":
         for group in ("entrance", "inside,south"):
             tide(group)
