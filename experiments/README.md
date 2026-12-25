@@ -11530,6 +11530,23 @@ for names, skipping undefined scores. The development range is
 .5229 (TBB) to .5343 (PINCHY). The replay range is .3516 (SAM)
 to .4567 (LAIUS).
 
+## Does counting make whales fast in company
+
+[Page](../discoveries/crowd-pace.md#does-our-way-of-counting-make-it), [plan](crowd-pace/known/plan.md). The scores need only the checked-in tables, with Python 3.11 and numpy, five minutes:
+
+```sh
+cd experiments/crowd-pace/known
+python3 score.py coast.csv.gz gulf.csv.gz     # known whales in a real crowd
+python3 seas.py score seas.csv                # all whales ours, off Virginia to Florida
+python3 after.py coast.csv.gz gulf.csv.gz     # a second way to the same slopes, all tracks, which whales are lost
+```
+
+Expect "STANDS" for both seas, with **-1.8% (-2.9 to -0.8)** left off the coast and **-2.4% (-3.6 to -1.3)** in the Gulf of Mexico, then "STANDS in all" twelve seas. Outputs: [score](crowd-pace/known/score.txt), [seas](crowd-pace/known/seas.txt), [after](crowd-pace/known/after.txt).
+
+`coast.csv.gz` and `gulf.csv.gz` hold one row for each known whale: company of the published whale it replaces, where it was put, the interval put in and the interval found. They were made with `python3 coast.py WORK coast.csv.gz` and `python3 gulf.py CLICKS gulf.csv.gz`, `seas.csv` with `python3 seas.py WORK seas.csv`, in ten minutes to one hour each on four cores. WORK and CLICKS are the click tables of [the landers](adeon) and [the arrays](gulf-pace), 3 GB. They are not published but can be made again from the audio. All three programs first find the published whales again and stop if one differs. `score.txt` also has lines on a planted link. For these the two programs were run with `--link`, tables not published.
+
+No step needs a manual decision.
+
 ## Buzzes and tail strokes
 
 [T-148 plan](buzz-strokes-plan.md) · [result](../theories/failed/buzz-strokes.md) ·

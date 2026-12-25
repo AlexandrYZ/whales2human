@@ -6,6 +6,8 @@ A hunting sperm whale clicks about twice a second. **In the Gulf of Mexico it le
 
 **Corrected again on the same day.** Off Virginia to Florida the direction was not new to us. We had [reported before](shared-pace.md) that whales with no other in the recording click 7 to 8% more slowly there, and the plan did not say so. Without the recorders on which that was seen the effect stays, -2.3% (-4.6 to -0.6).
 
+**Checked on 2026-12-25: our way of counting does not make the result.** We put whales of known pace into the same recordings, and nearly all of the effect is left in both seas, [see below](#does-our-way-of-counting-make-it).
+
 **We do not think that whales speed up when company comes.** Among whales of one day little of it is left. So it is more a matter of which days and which whales: large slow males often hunt alone, and days with many whales are fast days.
 
 Owner @abarsegov, with a Claude Code agent. Continues [the pace of the hour](pace-of-the-hour.md).
@@ -49,12 +51,40 @@ Off California [the same was seen](https://github.com/DenisSergeevitch/whales2hu
 
 **It does not explain why whales of one hour click alike.** With the number of whales taken out, whales heard at once in the Gulf of Mexico are alike by +0.49 (0.31 to 0.65), against +0.52 before. As a forecast, the number of whales takes 8% off the squared error of a whale's pace.
 
+## Does our way of counting make it?
+
+Added on 2026-12-25 in [NEW, @abarsegov](https://github.com/abarsegov/whales2human/tree/claude/known-whale). In a crowd the program may mix up clicks, or lose slow whales more easily. Both would make company look fast. The [plan](../experiments/crowd-pace/known/plan.md) was public before any slope below was seen. **By its rule the result stands in both seas.**
+
+**One known whale in a real crowd.** We took each published whale out of its recording. In its place we put the clicks of another real whale, one that had been alone, at a pace that has nothing to do with company. Then our programs looked for it ([output](../experiments/crowd-pace/known/score.txt)).
+
+| Interval for each doubling, only even tracks, 95% | Off Virginia to Florida | Gulf of Mexico |
+| --- | --- | --- |
+| Published | -2.6% (-3.7 to -1.6) | -2.3% (-3.6 to -1.2) |
+| The method alone, known whale put anywhere | +0.2% (-0.3 to 0.6) | +0.1% (-0.1 to 0.3) |
+| The method alone, put beside another whale | -0.7% (-1.2 to -0.2) | +0.1% (-0.1 to 0.4) |
+| **Left of the published one, the worse of the two** | **-1.8% (-2.9 to -0.8)** | **-2.4% (-3.6 to -1.3)** |
+| Not voting: left if it is put nearly on top of another | -0.7% (-1.8 to 0.3) | -2.6% (-3.9 to -1.5) |
+
+"Beside" is about 10 degrees off the coast and 0.04 in sine in the Gulf of Mexico, "on top" 2 degrees and 0.008. Off the coast most of the -0.7% comes from slow whales that are lost more often in company, not from mixed clicks ([output](../experiments/crowd-pace/known/after.txt)).
+
+**All whales ours, off Virginia to Florida only.** @cheack showed [in #2864](https://github.com/DenisSergeevitch/whales2human/pull/2864) a way that the first test cannot see: whales of one hour click alike, fast ones are found more easily, so a fast hour looks full. So we replaced every whale in 4,335 recordings. Whales of one hour now share a pace, and no pace knows of company. In twelve such seas the slope is -0.4 to +0.5%. **Left are -2.1 to -3.0%, below 0 in all twelve** ([output](../experiments/crowd-pace/known/seas.txt)).
+
+For the Gulf of Mexico @cheack did this [in #2869](https://github.com/DenisSergeevitch/whales2human/pull/2869), with separate code and seas of their own. Counting does not explain the result there either.
+
+**What the seas say about uneven tracks.** With 15% more clicks missed and most unheard whales close to a heard one, 8, 11, 16, 18, 19 and 19% of the tracks are not even when one to six whales are heard. The real shares are 8, 11, 15, 21, 18 and 27%. So close neighbours can explain most of them, and that sea has a slope of only -0.1%. We noticed this after the score.
+
+**What stays open:**
+
+- Off the coast the result would not be clear of 0 if whales in company nearly always lay in one line from the recorder. Of the whales heard with others, one in ten is within 3 degrees of another, and one in four where six or more are heard. Two whales within 6 degrees in the same minute count as one, so there may be more.
+- A true slope does not always come back in full. Planted at -2.3% in the Gulf of Mexico, it is found as -1.9 and -1.5%.
+- This is about counting only. Size, food and season can still make the slope.
+
 ## Tried to break it
 
 - **Noise.** A noisy hour hides whales and clicks. With the noise in six bands held fixed -3.1%, with lost clicks, loudness and noise -3.7%. Off the coast -2.6%.
 - **Fast whales are easier to count.** True, and it adds to the effect. We [slowed the clicks down](../experiments/crowd-pace/thin.txt) and lost 0.5 to 0.7% of the whales for each 1%. Put right, -2.8% (-4.0 to -1.7) is left. When clicks are left out at random the loss is up to 1.9%, and then -1.7% (-2.7 to -0.7) is left.
 - **Season and hour.** With a curve for the season -2.8%, for the hour of the day -3.0%. Off the coast, against whales of the same 30 days, -1.5% (-2.4 to -0.7).
-- **Mixed-up clicks.** Whales far from any other in angle -3.1% (-5.2 to -1.1). With only even tracks -1.2% (-3.0 to 0.7), so this check no longer helps us.
+- **Mixed-up clicks.** Whales far from any other in angle -3.1% (-5.2 to -1.1). With only even tracks -1.2% (-3.0 to 0.7), so this check no longer helps us. [Known whales](#does-our-way-of-counting-make-it) do.
 - **One place?** The two arrays of 2019 to 2020 alone are not sure: -5.3% (-8.0 to 9.0) and -6.8% (-17.0 to 0.9). Off the coast Blake Escarpment, Hatteras and the Virginia Canyons show it. Jacksonville, Savannah Deep and Wilmington are not sure.
 - **Recount.** A [second program](../experiments/crowd-pace/recount.py) that shares no code gives the same five results. It is by the same agent.
 
@@ -64,8 +94,8 @@ Off California [the same was seen](https://github.com/DenisSergeevitch/whales2hu
 - The two rows of the Gulf of Maine rest on paces from [#2022](https://github.com/DenisSergeevitch/whales2human/pull/2022), [#2233](https://github.com/DenisSergeevitch/whales2human/pull/2233) and [#2273](https://github.com/DenisSergeevitch/whales2human/pull/2273), which are not part of this pull request.
 - The new hours of 2018 lie between the first ones, partly with the same groups. **27 of the 52 test days of that season are days of the first files too, with 64% of its whales.** Added after the score, without those dates: -4.1% (-6.0 to -2.9), 449 whales on 72 days, and -6.5% (-10.8 to -2.1) for the 124 with nobody else at the same time ([output](../experiments/crowd-pace/shared-days.txt)). Even tracks: -2.8% (-4.9 to -1.4), 374 whales, and -4.8% (-11.4 to 0.7) for 59. So the shared dates do not carry the result. @DenisSergeevitch asked for this and found the same.
 - Off the coast it is no steady rise: one companion makes as much difference as eight.
-- **Mixed-up clicks are not ruled out in the Gulf of Mexico.** The two checks against them, whales heard alone and whales far from others in angle, are open with only even tracks.
-- **Off Virginia to Florida we do not know what the uneven tracks are.** Dolphins were shown for the Gulf of Mexico only. Off the coast the uneven share grows with company, from 8% of the whales alone to 27% of those with five others or more. Clicks of several whales mixed up would do that. Only even tracks still give -2.6%, but a mix that happens to be even stays in. @DenisSergeevitch saw this.
+- **Mixed-up clicks in the Gulf of Mexico.** The two checks against them, whales heard alone and whales far from others in angle, are open with only even tracks. The test with known whales, added on 2026-12-25, speaks against them.
+- **Off Virginia to Florida we do not know what the uneven tracks are.** Dolphins were shown for the Gulf of Mexico only. Off the coast the uneven share grows with company, from 8% of the whales alone to 27% of those with five others or more. Clicks of several whales mixed up would do that. Only even tracks still give -2.6%, but a mix that happens to be even stays in. @DenisSergeevitch saw this. Added on 2026-12-25: such mixes do not make the slope in our seas, and close neighbours can explain most uneven tracks.
 - "Whales around" means whales we heard. One whale can be counted twice when it dives again.
 - Nobody was seen. Which whales are large males is a guess from their slow clicks.
 
