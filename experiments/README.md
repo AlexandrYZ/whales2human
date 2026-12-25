@@ -52644,7 +52644,9 @@ cd experiments/gulf-beats
 python3 -I beat.py FILE.flac
 ```
 
-The first 120 MB of an original file are enough. For `80670GOMEX01_197K_S01_RH406_20180811_143626Z.flac` expect in the high band a beat of 0.677 s, score 161. [Scores of all 240 recordings](gulf-beats/beats.csv).
+The first 120 MB of an original file are enough. For `80670GOMEX01_197K_S01_RH406_20180811_143626Z.flac` expect in the high band a beat of 0.677 s, score 161, verdict `beat`. [Scores of all 240 recordings](gulf-beats/beats.csv).
+
+`python3 -I check.py` needs no sound. It works out the marks from the [480 stretched scores a band](gulf-beats/chance.csv) and every count again: 34 recordings with a beat, 28 without the open ones. With the sound, `beat.py --chance FILE...` makes those scores and `beat.py --halves FILE...` the [scores of each half](gulf-beats/halves.csv).
 
 ## T-2636 Pace by day in the Pacific
 

@@ -9730,7 +9730,8 @@ Read 22 December 2026 for [#1540](https://github.com/DenisSergeevitch/whales2hum
 
 - One Rockhopper recorder near the bottom at site S6, first deployment, 20 May to 25 September 2018: one channel, 197,368 samples per second, 24 bits, 3,064 FLAC files of an hour. The file names say 197K.
 - Files: `boem/audio/boem_ngomexpam/rockhopper/dep01_s6/audio/` in the public bucket `noaa-passive-bioacoustic`. [Name, size, MD5 and SHA-256](experiments/gulf-codas-sources.csv) of the 42 files read whole.
-- [T-1765](theories/current/gulf-codas.md) has used the first 50 seconds of every hour, 40 hours whole and 7 July 2018 for development. Treat all of these as seen. While looking for a recorder we also drew 20 four-minute pieces from the first deployment at each of S1, S3 and S7. No other file of the archive was opened.
+- [T-1765](theories/current/gulf-codas.md) has used the first 50 seconds of every hour, 40 hours whole and 7 July 2018 for development. Treat all of these as seen. While looking for a recorder we also drew 20 four-minute pieces from the first deployment at each of S1, S3 and S7. T-1765 opened no other file of the archive.
+- [T-2727](experiments/gulf-beats.md) searched the first 300 seconds of 240 files, one a day, for machine beats on 2026-12-24. [Files and scores](experiments/gulf-beats/beats.csv). Seventeen deployments: `dep01` at S1, S3, S6, S7 and S9 (`dep01_s9_1`); `dep02` at S1, S3, S6, S7 and S9 (`dep02_s9_2`); `dep03` at S1, S3, S6, S7 and S9; `dep04` at S3 and S6. Two were kept closed for this check, for another test of ours: `dep04_s7` and `dep04_s9`.
 - A NOAA recorder about 10 km away heard the same exchange on 7 July 2018. Keep recorders of this area and season together by date.
 
 ## S1834W Whaling logbooks
