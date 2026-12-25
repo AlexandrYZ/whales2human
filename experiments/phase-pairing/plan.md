@@ -96,3 +96,19 @@ integer-lag counts and continuous-lag bounds under each reading. Report if the l
 reaches half the correct assignments at the original 15% false budget. Keep a changed
 link count visible as a diagnostic only. Do not select an implementation to recover
 a preferred score.
+
+### Four borderline detections, 25 December 2026
+
+After running the comparison above, separate the reviewer's other explanation.
+Use the four July 200 m times they reported, in order, 6903.7438, 6974.0700,
+7076.7715 and 7531.3333 s. Require exactly one detection within ±0.0001 s of
+each before the color screen, otherwise skip this check and print the counts.
+Force only those four keep bits to each of 0000 through 1111 (1 means in).
+Hold all pre-screen times and direction estimates fixed. Rebuild 303/304
+links and eligible five-link groups for each mask using the original stored
+delays and integer lags. Report the three-way wins, two-option counts at
+the unchanged August cutoff and the best monotone count with separate minute
+rules and a budget of floor(0.15 n) for each new group count n. Compare
+against n required correct of 2n. This isolates inclusion on 303/304.
+It does not simulate a different detector implementation, vary cut positions
+jointly or assess the reverse transfer to August.
