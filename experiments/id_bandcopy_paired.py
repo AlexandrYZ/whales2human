@@ -8,11 +8,10 @@ from hashlib import sha256
 from itertools import combinations, product
 from pathlib import Path
 from statistics import mean
-import subprocess
 
 
-def source(name,rev='134c8a46e'):
-    return subprocess.check_output(['git','show',rev+':experiments/'+name])
+def source(name):
+    return (Path(__file__).parent/name).read_bytes()
 
 
 def table(name,digest):
@@ -70,7 +69,7 @@ def conflict(i,j):
 
 
 cases = defaultdict(list)
-for r in csv.DictReader(source('id-bandcopy-next-choices.csv','a3a775777').decode().splitlines()):
+for r in csv.DictReader(source('id-bandcopy-next-choices.csv').decode().splitlines()):
     if r['status']!='unresolved':
         cases[r['site'],int(r['minute'])].append(r)
 galleries = []

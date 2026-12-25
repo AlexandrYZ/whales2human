@@ -16,15 +16,17 @@ Of 209 eligible site-minute galleries, 13 had no subsequent non-echo row and 29 
 
 There were no acceptance ties. Of the outside cases, 26 had a nearby unreadable prior train (12 accepted), four had only a borderline prior direction (zero accepted), and **86 were at least 3° from every prior non-echo bearing** (41 accepted). Three evenings supplied 109/116 outside queries and 95/114 present queries. Sites can hear the same signals.
 
+[Within the same reference pairs](id-bandcopy-paired.md), the result persists after balancing evenings and screening for potential sample overlap.
+
 ## Meaning and replay
 
 [WhaleSonic S09 v1.0](../SOURCES.md#s09-whalesonic), Rychen et al., ETH Zurich, CC BY 4.0, via the [T-2686 tables](who-clicks/README.md) by @gulldan. Per [rule 13](who-clicks/plan.md), directions are fitted from arrival times at three receivers assuming a source 6 km away at 150 m depth. Motion, split tracks, echoes and receiver uncertainty can change this proxy. An outside bearing does not prove a new individual. These are exploratory direction errors on reused recordings.
 
-Run from the repository root with Git object 134c8a46e available. The [main script](id_bandcopy_next.py) verifies both compressed inputs. An [integer replay](id_bandcopy_next_check.py) starts from the following minute and verified both references, direction category and decision for all 294 queries.
+Run from the repository root. The [main script](id_bandcopy_next.py) verifies both compressed inputs. An [integer replay](id_bandcopy_next_check.py) starts from the following minute and verified both references, direction category and decision for all 294 queries.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_bandcopy_next.py
-../inputs/env/bin/python -IB experiments/id_bandcopy_next_check.py
+python3 -IB experiments/id_bandcopy_next.py
+python3 -IB experiments/id_bandcopy_next_check.py
 ```
 
 [Gallery coverage](id-bandcopy-next-blocks.csv) · [Query decisions](id-bandcopy-next-choices.csv) · [Evening results and omissions](id-bandcopy-next-results.csv). Minute is the earlier UTC Unix centre. Row numbers include the header as line one.

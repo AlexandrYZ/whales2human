@@ -6,11 +6,10 @@ from decimal import Decimal as D
 import gzip
 from hashlib import sha256
 from pathlib import Path
-import subprocess
 
 
 def read(name,digest):
-    data = subprocess.check_output(['git','show','134c8a46e:experiments/who-clicks/'+name+'.csv.gz'])
+    data = (Path(__file__).parent/'who-clicks'/(name+'.csv.gz')).read_bytes()
     assert sha256(data).hexdigest()==digest
     return list(csv.DictReader(gzip.decompress(data).decode().splitlines()))
 

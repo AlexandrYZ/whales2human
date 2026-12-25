@@ -3,9 +3,8 @@ from collections import defaultdict
 import csv
 import gzip
 from pathlib import Path
-import subprocess
 
-raw = subprocess.check_output(['git','show','134c8a46e:experiments/who-clicks/voices.csv.gz'])
+raw = (Path(__file__).parent/'who-clicks'/'voices.csv.gz').read_bytes()
 t = defaultdict(list)
 angle,voice = {},{}
 for i,r in enumerate(csv.DictReader(gzip.decompress(raw).decode().splitlines()),2):
