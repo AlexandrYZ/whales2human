@@ -111,7 +111,7 @@ Every number of the tables above that can be drawn from small files, in a few se
 python3 experiments/blue-pitch/from-sound/check.py
 ```
 
-SHA-256 of every piece of sound we read: [hours.csv](hours.csv), [other_hours.csv](other_hours.csv) for the pilot and spring, [calls33.csv](calls33.csv) and [clock.csv](clock.csv) for the clock. `check.py` reads [hours.csv](hours.csv) (one row an hour), [matched.csv](matched.csv), [levels.csv](levels.csv), [spectrum.csv](spectrum.csv), [planted.csv](planted.csv), [readers.csv](readers.csv) and [calls33.csv](calls33.csv). It does not cover the steps allowed at each change of microphone, the rounding, the calls beyond the list, the missed calls, the clock, the overtones and the spring hours. Their programs are named below.
+SHA-256 of every piece of sound we read: [hours.csv](hours.csv), [other_hours.csv](other_hours.csv) for the pilot and spring, [calls33.csv](calls33.csv) and [clock.csv](clock.csv) for the clock. `check.py` reads [hours.csv](hours.csv) (one row an hour), [matched.csv](matched.csv), [levels.csv](levels.csv), [spectrum.csv](spectrum.csv), [planted.csv](planted.csv), [readers.csv](readers.csv) and [calls33.csv](calls33.csv). It does not cover the single calls of the strict list, yearly medians, the steps allowed at each change of microphone, the rounding, the calls beyond the list, the missed calls, the clock, the overtones and the spring hours. Their programs are named below.
 
 From the sound: about 15 GB are read and 2.4 GB kept in `$D`, outside the repository. Python 3.13, numpy 2.5.5, scipy 1.18.1, numba 0.68.1, pandas 3.1.2, pyarrow 27.0.0, matplotlib 3.11.2.
 
