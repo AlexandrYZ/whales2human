@@ -41,9 +41,30 @@ establishes that only one whale was present. No occupancy or prevalence
 estimate follows, particularly where unrecorded or unmarked species
 could be calling.
 
+### Post-score cross-check with another feature
+
+After finding the line sets, we checked **all** three pairs without
+other species marked at onset, plus the strict triple. Use @gulldan's
+[spacing quality screens](../../experiments/who-clicks/codas-plan.md):
+quality ≥1.2 and front/rear estimates within 0.1 ms, then a spacing
+difference ≥0.1 ms for contrast. These are stored values from the
+same array. We do not reproduce the full reference-choice task.
+
+Only lines **805–806** pass both screens on both paths. Their arrival
+delays differ by 9.483 ms. The reported pulse intervals are 4.096 and
+3.912 ms, a difference of 0.184 ms. Line 806 lacks the upright flag
+and has weak third-pulse support (0.062). Thus 19 July 2017 near
+01:34:49 UTC is a candidate to examine, even with uncertain pulse
+identity. The other two pairs lack at least one clear reading.
+
+On the triple, lines 429 and 431 have spacings just 0.010 ms apart.
+Both differ by over 0.2 ms from line 430. Three delay groups do not
+provide three distinct spacing signatures here. Similar spacing need
+not imply a shared source. No thresholds or original decisions changed.
+
 ## Scope and checks
 
-An independent recount enumerated ordered triples of clicks for the copy screen and agreed on all three primary panels and the surviving line numbers.
+An independent recount enumerated ordered triples of clicks for the copy screen and agreed on all three primary panels and the surviving line numbers. A post-score cross-check of those pairs points to lines 805–806 for audio review.
 
 Inspect the three two-path windows on independent channels with track and reflection checks.
 
