@@ -71,8 +71,8 @@ Without distances the second whale can be the first one again, further on. Water
 
 ## Tracked again from the sound
 
-@GusevV1987 [found the whales of Hatteras anew](../experiments/adeon/hatteras-from-sound/README.md) in the 251 recordings of 2017-2018 in which this page lists one, with separate programs and a separate plan. All 97 whales of the scored pairs come back, 94 of them within 3 degrees, and so does the score on the 60 pairs that both have, +0.62 (0.39 to 0.89). **With all whales that this plan lets in it is +0.37 (-0.05 to 0.70)**, 235 pairs on 22 days. That is above whales of other days, but by that plan it does not agree with +0.62 here.
-The plan did not ask that steady clicks follow one another, so some of the further whales may be none. With three stricter click rules, tried after the score, it is +0.42, +0.52 and +0.57, with intervals above 0. Neither a current nor a turning recorder is ruled out by it.
+@GusevV1987 [found the whales of Hatteras anew](../experiments/adeon/hatteras-from-sound/README.md) in the 251 recordings of 2017-2018 in which this page lists one, with programs and a [plan](../experiments/adeon/hatteras-from-sound/plan.md) of their own. All 97 whales of the scored pairs come back, 94 of them within 3 degrees, and so does the score on the 60 pairs that both have, +0.62 (0.39 to 0.89). **With all whales that the plan of the recount lets in it is +0.37 (-0.05 to 0.70)**, 235 pairs on 22 days. That is above whales of other days, but by the plan of the recount it does not agree with +0.62 here.
+That plan, not the one of this page, did not ask that steady clicks follow one another, so some of the further whales may be none. With three stricter click rules, tried after the score, it is +0.42, +0.52 and +0.57, with intervals above 0. Widened for few days, only that of +0.57 stays above 0. Neither a current nor a turning recorder is ruled out by it.
 
 ## Weak points
 
