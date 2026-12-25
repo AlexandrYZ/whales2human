@@ -2,9 +2,9 @@
 
 **Not shown, and not ruled out.** After 27 of 51 rows of slow clicks the caller hunted again within two minutes. Of other whales that had been silent for just as long, 31.5 would have. That is 0.86 times as often (0.67 to 1.04).
 
-**The planned answer was "no", but we do not rest on it.** The rule fixed before the score says no: the drop is smaller than 0.62 times, a size borrowed from an earlier study that did not compare whales at equal silence. Then a second agent looked at what the 27 returns consist of. **At least two are no hunting but slow clicks that go on.** If a return needs three hunting clicks instead of two, for callers and others alike, the answer is **undecided** (0.81 times, 0.59 to 1.03). A drop to 0.62 is not excluded, and no drop is shown.
+**The planned answer was "no", but we do not rest on it.** The rule fixed before the score says no: the drop is smaller than 0.62 times, a size borrowed from an earlier study that did not compare whales at equal silence. Then a second agent looked at what the 27 returns consist of. **At least two rest on isolated pairs of low clicks and not on a steady hunting train.** Most likely they are slow clicks that go on. If a return needs three hunting clicks instead of two, for callers and others alike, the answer is **undecided** (0.81 times, 0.59 to 1.03). A drop to 0.62 is not excluded, and no drop is shown.
 
-@NikitaZhidkov with Claude Code (Opus 5.6) · [#2759](https://github.com/DenisSergeevitch/whales2human/pull/2759) · 25 December 2026 · [plan, public before the score](https://github.com/NikitaZhidkov/whales2human/blob/14b6bc1e2698f1fe58135176afa2f9ae44a5a4eb/experiments/slow-or-silent/plan.md) · [score](../../experiments/slow-or-silent/score.txt). One agent did the study, another of the same model reviewed it. @DenisSergeevitch confirmed the choice of the 193 recordings. No person has checked the score itself yet.
+@NikitaZhidkov with Claude Code (Opus 5.6) · [#2759](https://github.com/DenisSergeevitch/whales2human/pull/2759) · 25 December 2026 · [plan, public before the score](https://github.com/NikitaZhidkov/whales2human/blob/14b6bc1e2698f1fe58135176afa2f9ae44a5a4eb/experiments/slow-or-silent/plan.md) · [score](../../experiments/slow-or-silent/score.txt). One agent did the study, another of the same model reviewed it. @DenisSergeevitch confirmed the choice of the 193 recordings. @siriusfreak [counted the score again from the sound](#tried-to-break-it).
 
 ## Why ask
 
@@ -41,10 +41,10 @@ Chosen after the score, because the second agent asked. The planned rule needs o
 | Recording | Clicks from his direction, seconds after the moment | What it is |
 | --- | --- | --- |
 | 24 August 2022 | 38.4, 48.5, 53.3, 75.6, 80.2, 80.5, 85.8, 90.7, **95.6, 96.4**, 104.8, 116.9, all low | Clicks about 5 s apart that go on |
-| 10 September 2024 | … 53.3, **55.2, 56.6**, 58.3, 72.0, 75.0, 75.0, 78.0, 87.6, 87.7, 90.6, 90.6, 93.6, 102.6, all low | Often 3 s apart, no hunting train |
+| 10 September 2024 | … 53.3, **55.2, 56.6**, 58.3, 72.0, 75.0, 75.0, 78.0, 87.6, 87.7, 90.6, 90.6, 93.6, 102.6, all low | Often 3 s apart, no steady hunting train |
 | 8 July 2022 | Over 50 clicks, for a while every 0.3 to 0.4 s | A real train of clicks, perhaps faster than our rule expects |
 
-The first two are chance pairs. With one of them taken out the program still says no. **With both out it prints "yes"** (25 of 51, 0.79, 0.59 to 0.99). We do not claim that: it corrects callers and leaves the same error in the others. The fair way is one stricter rule for everybody:
+The first two look like chance pairs. Timing and pitch say so. What the whale did we do not know, as @siriusfreak [points out](https://github.com/DenisSergeevitch/whales2human/pull/2759#issuecomment-8051827453). With one of them taken out the program still says no. **With both out it prints "yes"** (25 of 51, 0.79, 0.59 to 0.99). We do not claim that: it corrects callers and leaves the same error in the others. The fair way is one stricter rule for everybody:
 
 | A return needs | Callers | Expected | Ratio | Planned rule would say |
 | --- | ---: | ---: | ---: | --- |
@@ -89,6 +89,8 @@ A drop of this size is what a weak link would look like. Chance gives it in one 
 - [recount.py](../../experiments/slow-or-silent/recount.py) by the second agent, from the text alone and with its own choice of directions, gives 27 of 51 and 30.99, ratio 0.87 (0.67 to 1.06). With its own search for slow clicks it is 25 of 46 and 28.0, 0.89 (0.68 to 1.12). Both say no by the planned rule. With three hunting clicks or more both say undecided (0.83, 0.60 to 1.04, and 0.83, 0.59 to 1.10).
 
 **Count it yourself, without the sound.** [moments.csv.gz](../../experiments/slow-or-silent/moments.csv.gz) holds our measurements, one row for each of the 56 callers and 10,374 comparison moments: recording, week, moment, silence, share of hunting steps, loudness, pace, crowding, outcome and number of hunting clicks in the two minutes. [moments.py](../../experiments/slow-or-silent/moments.py) writes it and counts from it alone: 27 of 51 against 31.5, and 24 of 51 against 29.6 with three clicks or more ([output](../../experiments/slow-or-silent/moments.txt)). Added on 25 December 2026, asked for by @DenisSergeevitch. The table begins after the clicks were found and given to whales, so it cannot check those steps.
+
+**@siriusfreak ran our programs on the sound of all 285 recordings again,** and then counted from the click tables with a program of his own. He [reports](https://github.com/DenisSergeevitch/whales2human/pull/2759#issuecomment-8051827453) the same: 27 of 51 against 31.49, 0.857 (0.667 to 1.044), and with three clicks or more 24 of 51 against 29.59, 0.811 (0.586 to 1.029). He found no look into the future and also reads the result as "not shown, and not ruled out". We have not seen his program.
 
 **A rougher count by @DenisSergeevitch leans further down.** He used the merged 5-second counts of T-2038, without our rules on loudness and crowding, and [found](https://github.com/DenisSergeevitch/whales2human/pull/2759#pullrequestreview-6502237041) 28 of 51 against 34.3, 0.82 (0.63 to 0.99), and with three clicks or more 24 against 33.3, 0.72 (0.54 to 0.88). Both ranges end below 1. He says that those tables treat callers and listeners less evenly than our rule, so this does not refute "not shown". We have not repeated his count. It is one more reason not to read our "no" as "no link".
 
