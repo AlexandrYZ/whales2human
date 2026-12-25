@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-25 | @NikitaZhidkov · [#2780](https://github.com/DenisSergeevitch/whales2human/pull/2780) | [T-2780 Groups apart](theories/failed/groups-apart.md) | New [S2780M](#s2780m-azores-whale-watch-notes): firm, time, place, noted state and sea of 7,411 meetings with sperm whales off the Azores, 2009 to 2020. New [S2780F](#s2780f-futurismo-whale-watch-notes) for one side row: time, place and noted behaviour of sperm whales. Published: counts and shares, also by firm. No rows, no sound. |
 | 2026-12-24 | @cheack · [#2721](https://github.com/DenisSergeevitch/whales2human/pull/2721) | [T-1978 · Shared click pace with few days](experiments/pace-few-days/README.md) | Reuse published [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) tables of paces of @abarsegov from [#1978](https://github.com/DenisSergeevitch/whales2human/pull/1978), SHA-256 pinned in the program. No audio, no new material. |
 | 2026-12-24 | @cheack · [#2722](https://github.com/DenisSergeevitch/whales2human/pull/2722) | [T-1978 · Shared pace with four rivals taken out](experiments/pace-taken-out/README.md) | Reuse three published [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) tables of paces of @abarsegov from [#1978](https://github.com/DenisSergeevitch/whales2human/pull/1978), SHA-256 pinned in the program. No audio, no new material. |
 | 2026-12-24 | @cheack · [#2709](https://github.com/DenisSergeevitch/whales2human/pull/2709) | [T-1443 audit](theories/failed/wearer-heard-type.md#corrected-input-and-a-limit-on-copying) | Reuse Assayag, Gero, Paradise and Diamant with the Dominica Sperm Whale Project [S19A](#s19a-retagged-deployment), same file, SHA-256 and columns as [#1443](https://github.com/DenisSergeevitch/whales2human/pull/1443), plus `nClicks` and click intervals to find codas credited twice. Attachment times from [T-1632](experiments/behaviour-labels/deployments.csv), derived by @yesetsissenov from Jacobs et al. [S06 v2](#s06-depth-and-posture). No new source, no source rows published. |
@@ -10878,3 +10879,22 @@ Papers cited in [T-2620](theories/current/tide-by-pressure.md), read on 24 Decem
 - Bottlenose dolphins, so nothing here overlaps with the sperm whale recordings. The table names the callers but not which recording of a caller was played.
 - [T-2555](theories/current/who-calls.md) compares reactions inside callers, inside listener groups and in first playbacks. The table is not copied here.
 
+## S2780M Azores whale-watch notes
+
+**José M. N. Azevedo, Marc Fernández and Laura González García** (2023), [MONICET: long-term cetacean monitoring in the Azores based on whale watching observations (2009-2020)](https://doi.org/10.14284/599), University of the Azores, published by the Flanders Marine Institute, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Read from the [GBIF copy](https://www.gbif.org/dataset/a61223ac-8660-40ec-9e66-977400a68725), archive of 31 March 2023, on 24 December 2026.
+Paper: Laura González García, Marc Fernández and José M. N. Azevedo (2023), [MONICET: The Azores whale watching contribution to cetacean monitoring](https://doi.org/10.3897/BDJ.11.e106991), *Biodiversity Data Journal* 11, e106991, CC BY 4.0.
+
+- **Credit for the observations** goes to the guides and skippers of the firms: Aqua Açores, Atlantiangra, Azores Experiences, Espaço Talassa, Futurismo Azores Adventures, Ocean Emotion, Peter Whale Watch, Picos de Aventura, Sea Colors, Terra Azul and Terra do Pico.
+- One row for each meeting of a boat with whales: time, place, species, number, one state (foraging, travelling, resting, socialising), sea. No sound, no named whales.
+- `dwca.zip`: SHA-256 `ae190530ea318179ebfd2bcb031acc9d3c6ea971265685b5b1a11a683b355d13`. The three tables are pinned in the [plan](experiments/groups-apart/plan.md#data).
+- Used in [T-2780](theories/failed/groups-apart.md): 7,949 meetings with sperm whales, 7,411 with exactly one state and a daytime clock.
+- **Limits, from the paper:** the state is the one on arrival. Meetings are often too short to judge it, and boats can change it. Whales of one group are often entered as separate meetings, above all when they forage. Several boats may note the same whales. Search effort is not recorded. The notes were not made for this question.
+- **Overlap:** the firm Futurismo stands here in 2010 and 2011 and has its own table, [S2780F](#s2780f-futurismo-whale-watch-notes). Whales tagged off the Azores in other entries may be among those seen. Not checked.
+
+## S2780F Futurismo whale-watch notes
+
+**Laura González García, Catarina Barata and Valeria Idárraga Garcés** (2025), [Whale-Watching cetacean occurrences by Futurismo Azores Adventures from 2008 to 2018 off São Miguel (Azores)](https://doi.org/10.15468/6stn22), version 1.0, Futurismo Azores Adventures, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Archive of 16 April 2025.
+
+- Meetings of one firm's boats with whales, with behaviour in more and other words than [S2780M](#s2780m-azores-whale-watch-notes). No sound.
+- `dwca.zip`: SHA-256 `b991c2c537a550d6c4000753f0b9d177cbb3867138d896006fe1e5b593aa9cb8`.
+- Used in one side row of [T-2780](theories/failed/groups-apart.md): hunting named (fluke, mid-water dive or foraging) or not. It gives no answer there, because at one place the crews do not surely agree.

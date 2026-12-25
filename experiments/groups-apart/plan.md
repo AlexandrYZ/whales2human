@@ -128,3 +128,12 @@ python3 -I experiments/groups-apart/apart.py score   MONICET_FOLDER FUTURISMO_FO
 ```
 
 The folders hold the unpacked archives. Needs numpy. The score was tried on made-up states only.
+
+## Added on 25 December 2026, after the score
+
+The plan above is unchanged. What it did not say:
+
+- **The paper that describes the data was missed:** González García, Fernández and Azevedo 2023, [MONICET: The Azores whale watching contribution to cetacean monitoring](https://doi.org/10.3897/BDJ.11.e106991). It says that meetings are often too short to judge the main state, that boats can change it, and that whales of one group are often entered as separate meetings.
+- **"The ceiling shows this" is too strong.** No pair of firms has scored pairs both at one place and far apart. The ceiling belongs to other crews.
+- **Picos de Aventura** on São Miguel and on Terceira is one company and counts as two firms under rule 2: 15 far pairs. Without them the far excess is −0.85 in place of −0.87.
+- **Rule 5** weighs all dates alike. Dates with few and with many pairs differ, see the [result](../../theories/failed/groups-apart.md).

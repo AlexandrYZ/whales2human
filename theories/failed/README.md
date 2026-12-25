@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-2780 · Whale-watch crews over 100 km apart note the same state of sperm whales on one day](groups-apart.md) | 33.7 of 100 pairs of meetings alike, 34.6 by chance: −0.9 (−3.5 to 1.8) on the average date. | About the notes, not the whales: two crews at one place agree only 9.5 in 100 beyond chance, and those are other firms. Dates with many meetings give +4.1 (0.5 to 8.2), seen after the score. Do not cite it as proof that a shared situation is small. |
 | [T-2665 · Repeated gap position predicts delayed following](paired-delay.md) | Always delaying and B alone scored better. | Compare where the two histories disagree. |
 | [T-2667 · Rhythm warns of larger changes in vertical pace](paired-surprise.md) | A single annotation difference reversed a near tie. | Match prior stability and forecast horizons. |
 | [T-2668 · Rhythm predicts a later departure from pace](paired-horizon.md) | Error rose on every date. | Count intervening calls and compare with equal departures. |
