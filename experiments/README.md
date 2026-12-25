@@ -54841,6 +54841,6 @@ python3 -I experiments/chance-summary/select.py
 python3 -I experiments/chance-summary/count.py
 ```
 
-Expect 269 pages listed, 261 by the opening and 8 by a link, at `a483215b1`. That is the first commit with the script, and it has the pages of `b580d8eb2`. Later pages add to the list: this branch gives 270, 262 by the opening, since `theories/current/bryde-wait.md` was merged after. Then 52 yes, 162 partly, 55 no, 60 pages of the table linked on the guide and five linked pages outside it, one of them the page of the lookup tool.
+Expect 269 pages listed, 261 by the opening and 8 by a link, at `a483215b1`. That is the first commit with the script, and it has the pages of `b580d8eb2`. Pages merged or edited later change the list. At `3a12df23e`, after the merge of `main` at `8e2e750d5`, it has 273, 263 by the opening and 10 by a link: five pages were added, and `theories/failed/memory-or-dive.md` left it when a correction rewrote its opening. Then 52 yes, 162 partly, 55 no, 60 pages of the table linked on the guide and five linked pages outside it, one of them the page of the lookup tool.
 
 In the table `scope` and `kinds` are the judgement of five agents, one per page. The lookup is `python3 -I tools/check_guide_numbers.py theories/current/chance-summary.md --all --chance`, with [the tool](../tools/guide-numbers.md) of [#2796](https://github.com/DenisSergeevitch/whales2human/pull/2796). The two attack reports are kept as written; their line numbers are those of the first draft.
