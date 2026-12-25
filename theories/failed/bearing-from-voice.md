@@ -6,7 +6,7 @@
 
 For each qualifying Hawaiian coda we know the pulse spacing and hide the far-minus-near arrival delay. Find two earlier non-overlapping runs A and B close in spacing to the query, without consulting the query delay to rank them. Extend their straight line in time. Holding B fixed uses the same history. Both use the target's measured pulses, whose extraction already used array alignment. This is a masked table test on previously selected material, not fully independent acoustic tracking.
 
-Of 371 clear runs, 174 have no eligible B and 84 have no A. On the remaining 113, the line loses by 13.3 percentage points (69.0% vs 82.3%). Median absolute error rises from .108 to .182 ms and errors above 1 ms rise from five to twelve. July 19 supplies 80 queries. Omitting that field gives 25/33 versus 28/33. No single field omission reverses the loss. Dropping turning and loose rows gives 53/76 versus 66/76. Doubling the pulse radius to .100 ms gives 84/133 versus 103/133 and three extrapolations outside the physical bound, retained as planned.
+Of 371 clear runs, 174 have no eligible B and 84 have no A. The plan required extrapolation to improve the hit rate by at least five percentage points. On the remaining 113 queries the line loses by 13.3 points (69.0% vs 82.3%), so the primary test fails. Median absolute error rises from .108 to .182 ms and errors above 1 ms rise from five to twelve. July 19 supplies 80 queries. Omitting that field gives 25/33 versus 28/33. No single field omission reverses the loss. Dropping turning and loose rows gives 53/76 versus 66/76. Doubling the pulse radius to .100 ms gives 84/133 versus 103/133 and three extrapolations outside the physical bound, retained as planned.
 
 ## A narrower use for a line
 
