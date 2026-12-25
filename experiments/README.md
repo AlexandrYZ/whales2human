@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-3117 · Signed Gulf echo-slope agreement](../theories/failed/gulf-echo-slope-agreement.md#replay-and-credits) · [Plan](recheck-gulf-echo-slope-agreement/plan.md) · [Score](recheck-gulf-echo-slope-agreement/result.json) · [Independent replay](recheck-gulf-echo-slope-agreement/recount.json). Expect 58 scored bouts and +7.53 pp relative to matched quiet, below the planned +10 pp.
+
 [T-2846 · Watkins cross-pair ordinary track audit](watkins-track-crosscheck/README.md) · [Report](../theories/failed/watkins-track-crosscheck.md) · Full-match and [four-click prefix-only](watkins-track-crosscheck/README.md#four-click-prefix-follow-up) engineering gates failed on both main tapes; replay needs six pinned derived gzip tables only.
 
 [T-2873 · Peak spacing in paired recordings](../theories/failed/peak-spacing.md#replay) · [Plan](peak-spacing/plan.md) · [Results](peak-spacing/results.txt). Recount the 46 pairs with NumPy. Expect +0.2178 points and `retire`.
