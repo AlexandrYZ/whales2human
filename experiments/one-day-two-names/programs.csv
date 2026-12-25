@@ -4,6 +4,10 @@ experiments/accent/score.py,extra,1,same,dotted,,experiments/accent/README.md
 experiments/acoustic_id.py,first,4,same,quoted,,experiments/README.md
 experiments/adult_practice.py,first,1,same,quoted,,experiments/adult-practice.md
 experiments/aeon-season/season.py,added,2,not tested,quoted,another file that we do not hold,experiments/README.md
+experiments/afternoon-gathering/after.py,added,1,not tested,quoted,another file that we do not hold,experiments/README.md
+experiments/afternoon-gathering/afternoon.py,added,3,not tested,quoted,another file that we do not hold,experiments/README.md
+experiments/afternoon-gathering/check.py,added,1,not tested,quoted,another file that we do not hold,experiments/README.md
+experiments/afternoon-gathering/power4.py,added,1,not tested,no,another file that we do not hold,experiments/README.md
 experiments/age_direction.py,first,2,same,no,,experiments/README.md
 experiments/age_recount.py,first,1,same,quoted,,experiments/README.md
 experiments/age_spectrum.py,first,1,same,no,,experiments/age-spectrum.md
@@ -79,6 +83,10 @@ experiments/caller-by-type/check.py,first,1,same,quoted,,experiments/README.md
 experiments/caller-by-type/run.py,first,1,same,quoted,,experiments/README.md
 experiments/caller-variability/check.py,first,1,same,quoted,,experiments/README.md
 experiments/caller-variability/score.py,first,1,same,quoted,,experiments/README.md
+experiments/caller_dive.py,first,3,same,quoted,,experiments/README.md
+experiments/caller_dive_inventory.py,first,1,label only,quoted,,experiments/README.md
+experiments/caller_dive_recount.py,first,1,same,quoted,,experiments/README.md
+experiments/caller_dive_review.py,first,1,same,no,,experiments/README.md
 experiments/caller_history.py,first,1,other,quoted,,experiments/README.md
 experiments/caribbean-terminal-transport/check.py,first,1,same,quoted,,experiments/caribbean-terminal-transport/README.md
 experiments/caribbean-terminal-transport/clan_check.py,first,1,same,quoted,,experiments/caribbean-terminal-transport/README.md
@@ -100,6 +108,12 @@ experiments/chorus_dive.py,first,1,same,quoted,,experiments/README.md
 experiments/chorus_join.py,first,3,same,quoted,,experiments/README.md
 experiments/chorus_join_check.py,first,3,same,quoted,,experiments/README.md
 experiments/chorus_views.py,first,4,same,quoted,,experiments/README.md
+experiments/claims-multiplicity/check.py,first,1,same,quoted,,experiments/README.md
+experiments/claims-multiplicity/extract.py,first,1,not tested,no,another file that we do not hold,experiments/README.md
+experiments/claims-multiplicity/multiplicity.py,first,1,not tested,no,another file that we do not hold,experiments/README.md
+experiments/claims-multiplicity/reuse.py,first,1,not tested,no,another file that we do not hold,experiments/README.md
+experiments/claims-multiplicity/w01.py,first,1,same,no,,experiments/README.md
+experiments/claims-multiplicity/w04.py,first,1,same,no,,experiments/README.md
 experiments/clan_change.py,first,1,same,no,,experiments/README.md
 experiments/clan_coverage.py,first,1,same,quoted,,experiments/README.md
 experiments/clan_mixture_gate_check.py,first,1,not tested,no,too slow or too much memory,experiments/README.md
@@ -256,6 +270,10 @@ experiments/cutoff_join_cycle.py,first,1,no table,no,,tools/cutoff-check.md
 experiments/cycle-surprise/check.py,first,1,same,quoted,,theories/failed/cycle-surprise.md
 experiments/date-weights/replies.py,first,3,not tested,no,another error,experiments/date-weights/plan.md
 experiments/date_transfer.py,first,1,same,quoted,,experiments/README.md
+experiments/day-talk/checks.py,added,1,not tested,quoted,another error,experiments/README.md
+experiments/day-talk/day_talk.py,added,2,not tested,quoted,another error,experiments/README.md
+experiments/day-talk/recount.py,added,1,same,quoted,,experiments/README.md
+experiments/day-talk/review.py,added,1,not tested,no,another error,experiments/README.md
 experiments/dayvoice.py,first,2,same,quoted,,experiments/README.md
 experiments/dayvoice_check.py,drawn,1,same,no,,experiments/README.md
 experiments/deep_rise.py,first,1,same,quoted,,experiments/README.md
@@ -278,6 +296,7 @@ experiments/discovery-numbers/smooth_starts.py,first,1,not tested,no,another err
 experiments/disjoint-roster-repertoire/check.py,first,1,stops,quoted,,experiments/disjoint-roster-repertoire/README.md
 experiments/disjoint-roster-repertoire/score.py,first,1,same,quoted,,experiments/disjoint-roster-repertoire/README.md
 experiments/disjoint_arrivals.py,first,1,same,no,,experiments/README.md
+experiments/dive_anchored.py,first,1,same,no,,experiments/README.md
 experiments/dive_depth.py,first,1,same,quoted,,experiments/README.md
 experiments/dive_depth_check.py,first,1,same,quoted,,experiments/README.md
 experiments/dominica-tempo/check.py,added,1,no table,quoted,,experiments/README.md
@@ -393,12 +412,12 @@ experiments/hawaii_codas_quality.py,first,1,not tested,no,sound that we do not h
 experiments/hawaii_codas_score.py,first,1,no table,no,,experiments/README.md
 experiments/hawaii_codas_second.py,first,4,not tested,no,sound that we do not hold,experiments/hawaii-codas-second-plan.md
 experiments/head_hold.py,first,1,same,no,,experiments/head-hold.md
-experiments/heading-dwell/score.py,first,0,not started,no,,
 experiments/heading_audit.py,first,0,not started,no,,
 experiments/hear_catalogue.py,first,1,same,dotted,,experiments/hear-catalogue/README.md
 experiments/hear_catalogue_check.py,first,1,same,quoted,,experiments/hear-catalogue/README.md
 experiments/hear_catalogue_posthoc.py,first,1,same,dotted,,experiments/hear-catalogue/README.md
 experiments/hear_catalogue_posthoc2.py,first,1,same,dotted,,experiments/hear-catalogue/README.md
+experiments/hear_who_check.py,first,1,same,quoted,,experiments/README.md
 experiments/hear_who_match.py,first,1,same,quoted,,experiments/hear-who-cross-view-plan.md
 experiments/heard-type-audit/after.py,first,0,not started,no,,
 experiments/heard-type-audit/audit.py,first,0,not started,no,,
@@ -663,6 +682,7 @@ experiments/lead_placebo_interval.py,first,1,not tested,no,too slow or too much 
 experiments/lead_placebo_interval_check.py,first,2,same,no,,experiments/README.md
 experiments/lead_placebo_may.py,first,1,not tested,no,too slow or too much memory,experiments/README.md
 experiments/level_pitch.py,first,2,same,no,,experiments/README.md
+experiments/line-robbing-spread/killer_whales.py,added,1,not tested,quoted,another file that we do not hold,experiments/README.md
 experiments/listener-days/check.py,first,1,not tested,dotted,too slow or too much memory,experiments/listener-days/README.md
 experiments/listener-days/power.py,first,6,not tested,quoted,too slow or too much memory,experiments/listener-days/README.md
 experiments/listener_ceiling_review.py,first,0,not started,no,,
@@ -812,7 +832,7 @@ experiments/other_voice_strokes.py,first,0,not started,no,,
 experiments/overdue_beat.py,first,1,same,quoted,,experiments/README.md
 experiments/overdue_beat_audit.py,first,1,same,no,,experiments/README.md
 experiments/overlap-gap-repair/analysis.py,first,1,not tested,quoted,another file that we do not hold,experiments/README.md
-experiments/overlap-suite/core.py,first,1,no table,no,,experiments/README.md
+experiments/overlap-suite/core.py,extra,1,no table,no,,experiments/README.md
 experiments/overlap-suite/iter02/check.py,drawn,1,not tested,no,another error,experiments/overlap-suite/iter02/plan.md
 experiments/overlap-suite/iter02/score.py,first,2,same,quoted,,experiments/overlap-suite/iter02/plan.md
 experiments/overlap-suite/iter03/score.py,first,2,same,quoted,,experiments/overlap-suite/iter03/plan.md
@@ -906,6 +926,10 @@ experiments/phase_landing_check.py,first,1,same,quoted,,experiments/README.md
 experiments/photo-encounter-clock/check.py,first,1,not tested,quoted,another error,experiments/photo-encounter-clock/README.md
 experiments/photo-encounter-clock/score.py,first,1,same,quoted,,experiments/photo-encounter-clock/README.md
 experiments/photo-schedule/review_check.py,first,1,no table,no,,experiments/README.md
+experiments/phrase-return/after_review.py,first,3,label only,dotted,,experiments/README.md
+experiments/phrase-return/by_clan.py,first,1,no table,no,,experiments/README.md
+experiments/phrase-return/score.py,first,3,same,dotted,,experiments/README.md
+experiments/phrase-return/stretch.py,first,1,not tested,no,another error,experiments/README.md
 experiments/pitch-phase/phase.py,first,2,same,no,,experiments/pitch-phase/README.md
 experiments/pitch-phase/test_method.py,first,1,no table,no,,experiments/pitch-phase/README.md
 experiments/pitch_delay.py,drawn,3,not tested,no,another file that we do not hold,experiments/README.md
@@ -1135,13 +1159,13 @@ experiments/s62r_seven_ceiling_review3.py,first,1,not tested,no,sound that we do
 experiments/s62r_seven_merge.py,first,2,not tested,no,sound that we do not hold,experiments/README.md
 experiments/s62r_seven_merge_posthoc.py,first,1,not tested,no,sound that we do not hold,experiments/README.md
 experiments/s62r_seven_merge_review2.py,first,1,not tested,no,sound that we do not hold,experiments/README.md
-experiments/same-call-again/check.py,added,1,same,quoted,,theories/failed/same-call-again.md
-experiments/same-call-again/corrections.py,added,1,same,no,,theories/failed/same-call-again.md
-experiments/same-call-again/long_run.py,added,1,same,no,,theories/failed/same-call-again.md
-experiments/same-call-again/posthoc.py,added,1,same,no,,theories/failed/same-call-again.md
-experiments/same-call-again/review_attack.py,added,1,same,no,,theories/failed/same-call-again.md
-experiments/same-call-again/review_check.py,added,1,same,quoted,,theories/failed/same-call-again.md
-experiments/same-call-again/score.py,added,5,same,quoted,,experiments/same-call-again/plan.md
+experiments/same-call-again/check.py,first,1,same,quoted,,theories/failed/same-call-again.md
+experiments/same-call-again/corrections.py,first,1,same,no,,theories/failed/same-call-again.md
+experiments/same-call-again/long_run.py,first,1,same,no,,theories/failed/same-call-again.md
+experiments/same-call-again/posthoc.py,first,1,same,no,,theories/failed/same-call-again.md
+experiments/same-call-again/review_attack.py,first,1,same,no,,theories/failed/same-call-again.md
+experiments/same-call-again/review_check.py,first,1,same,quoted,,theories/failed/same-call-again.md
+experiments/same-call-again/score.py,first,5,same,quoted,,experiments/same-call-again/plan.md
 experiments/scale_overlap.py,added,1,same,quoted,,experiments/README.md
 experiments/scale_overlap_check.py,extra,1,same,no,,experiments/README.md
 experiments/second-click-delay/check.py,drawn,1,same,no,,experiments/README.md
@@ -1211,11 +1235,13 @@ experiments/sleeping-heart/rising.py,first,0,not started,no,,
 experiments/slips/check.py,first,1,same,quoted,,experiments/slips/README.md
 experiments/slips/runs.py,first,0,not started,no,,
 experiments/slips/score.py,first,2,same,quoted,,experiments/slips/README.md
+experiments/slow-click-surfacing/second/rechecks.py,first,1,not tested,no,another file that we do not hold,experiments/README.md
 experiments/slow-ending-caller/check_support.py,added,2,same,quoted,,experiments/README.md
 experiments/slow-ending-caller/run.py,first,1,same,quoted,,experiments/README.md
 experiments/small_caller_rise.py,first,0,not started,no,,
 experiments/small_caller_rise_posthoc.py,first,0,not started,no,,
 experiments/small_caller_rise_power.py,first,0,not started,no,,
+experiments/spectral-mirror/measure.py,first,1,not tested,no,another file that we do not hold,experiments/README.md
 experiments/spectral-reply/check.py,first,1,same,quoted,,experiments/spectral-reply/README.md
 experiments/spectral-reply/score.py,first,1,same,quoted,,experiments/spectral-reply/README.md
 experiments/spectral-self-timing/check.py,first,1,same,quoted,,experiments/spectral-self-timing/README.md
@@ -1230,6 +1256,7 @@ experiments/speedup_invites_check.py,first,0,not started,no,,
 experiments/splice-slot.py,first,1,same,quoted,,experiments/README.md
 experiments/splice-slot_check.py,first,1,same,quoted,,experiments/README.md
 experiments/split_switch.py,first,2,no table,no,,experiments/README.md
+experiments/spread_challenge.py,first,1,not tested,no,a Python package,experiments/README.md
 experiments/stage_inputs.py,drawn,1,not tested,no,another error,experiments/README.md
 experiments/steady_strokes.py,first,1,not tested,no,another file that we do not hold,experiments/README.md
 experiments/steering/score.py,first,1,same,no,,theories/failed/steering.md
@@ -1267,7 +1294,7 @@ experiments/t1421-clock-contrast/check.py,added,1,not tested,no,another error,ex
 experiments/t93_source_integrity.py,first,1,same,quoted,,experiments/README.md
 experiments/table_overlap.py,first,1,same,quoted,,experiments/README.md
 experiments/tempo-agreement-windows/score.py,drawn,1,not tested,no,too slow or too much memory,theories/current/tempo-agreement-windows.md
-experiments/tempo-decades-confounds/score.py,first,1,not tested,quoted,another error,experiments/README.md
+experiments/tempo-decades-confounds/score.py,extra,1,not tested,quoted,another error,experiments/README.md
 experiments/tempo-edges/check.py,added,1,no table,quoted,,experiments/README.md
 experiments/tempo-edges/run.py,added,1,no table,quoted,,experiments/README.md
 experiments/tempo-repeats/check.py,added,1,no table,quoted,,experiments/README.md
@@ -1393,6 +1420,7 @@ experiments/variety_next.py,first,1,same,quoted,,experiments/README.md
 experiments/variety_sex.py,first,3,same,quoted,,experiments/README.md
 experiments/variety_sex_check.py,first,4,not tested,quoted,another file that we do not hold,experiments/README.md
 experiments/vertical_path.py,first,1,same,no,,experiments/README.md
+experiments/voice_quorum.py,first,1,same,no,,experiments/README.md
 experiments/voice_reply.py,first,8,same,quoted,,experiments/README.md
 experiments/voice_reply_check.py,first,5,same,quoted,,experiments/README.md
 experiments/voice_stability.py,first,1,same,quoted,,experiments/voice-stability.md
@@ -1458,6 +1486,9 @@ experiments/weber/score.py,extra,2,same,dotted,,experiments/weber/README.md
 experiments/week_apart.py,first,1,same,quoted,,experiments/README.md
 experiments/weekend/check.py,added,1,same,quoted,,experiments/weekend/README.md
 experiments/weekend/score.py,extra,1,same,dotted,,experiments/weekend/README.md
+experiments/whale-accent/check.py,first,1,same,quoted,,experiments/README.md
+experiments/whale-accent/posthoc.py,first,1,same,no,,experiments/README.md
+experiments/whale-accent/run.py,first,2,same,quoted,,experiments/README.md
 experiments/which-ear/under.py,first,0,not started,no,,
 experiments/which-gap/elsewhere.py,first,1,same,quoted,,experiments/README.md
 experiments/which-sensor/dependent.py,first,0,not started,no,,

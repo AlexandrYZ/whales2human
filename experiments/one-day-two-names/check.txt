@@ -21,19 +21,19 @@ B. T-1374, tag wearers of S19A
     one whale at a time                D +0.1299  exact p 0.0012  dates 13  groups 29  calls 1080
     one whale, uneven                  D +0.1004  exact p 0.0244  dates 12  groups 24  calls 956
 C. Coverage
-   programs.csv: 1491 programs; {'label only': 8, 'no table': 149, 'not started': 215, 'not tested': 340, 'other': 2, 'same': 758, 'spelling': 9, 'stops': 5, 'two names': 5}
-   commands.csv: 1838 commands; {'label only': 8, 'no table': 338, 'not tested': 542, 'other': 2, 'same': 926, 'spelling': 12, 'stops': 5, 'two names': 5}
-   only the 1,549 programs of the first list (the count of the page): 455 of 553 = 82.28%
-   added during the run, with Date in quotes: 112 {'no table': 33, 'not tested': 12, 'other': 1, 'same': 66}
-   with all of the added programs (the sentence of the plan): 522 of 632 = 82.59%
+   programs.csv: 1522 programs; {'label only': 10, 'no table': 150, 'not started': 214, 'not tested': 355, 'other': 2, 'same': 772, 'spelling': 9, 'stops': 5, 'two names': 5}
+   commands.csv: 1880 commands; {'label only': 10, 'no table': 339, 'not tested': 562, 'other': 2, 'same': 945, 'spelling': 12, 'stops': 5, 'two names': 5}
+   only the 1,549 programs of the first list (the count of the page): 465 of 562 = 82.74%
+   added during the run, with Date in quotes: 116 {'no table': 33, 'not tested': 18, 'other': 1, 'same': 64}
+   with all of the added programs (the sentence of the plan): 530 of 645 = 82.17%
    added, not tested, and holding the SHA-256 of one of the two tables: 1
-   with the added programs that were tested or hold that SHA-256: 522 of 621 = 84.06%
+   with the added programs that were tested or hold that SHA-256: 530 of 628 = 84.39%
    not tested because the runner handed over a folder in place of a file: 2 programs, 0 of them hold that SHA-256
-   not started: 215 - of these read the field themselves: 0
+   not started: 214 - of these read the field themselves: 0
       
 D. Raw run records
-   programs that ran on the published tables: 838
-   print something else on `one`: 16
+   programs that ran on the published tables: 855
+   print something else on `one`: 17
        experiments/caller_history.py | author: other
        experiments/coda_1139.py | author: other
        experiments/count_convergence.py | author: two names
@@ -41,6 +41,7 @@ D. Raw run records
        experiments/far_groups.py | author: two names
        experiments/inner-clock/rivals.py | author: spelling
        experiments/number-two/rerun.py | author: spelling
+       experiments/phrase-return/after_review.py | author: label only
        experiments/sequence_heldout.py | author: spelling
        experiments/sequence_heldout_check.py | author: spelling
        experiments/silent-sleep/score.py | author: spelling

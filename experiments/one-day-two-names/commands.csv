@@ -8,6 +8,12 @@ experiments/acoustic_id.py,first,$D --later,same,no,,,,no,,one,S19A,,experiments
 experiments/adult_practice.py,first,$D,same,no,,,,,,one,S19A,,experiments/adult-practice.md
 experiments/aeon-season/season.py,added,,no table,,,,,,,,,,experiments/README.md
 experiments/aeon-season/season.py,added,--noaa $O/N.tsv --write,not tested,,,,,,,,,error: FileNotFoundError: [Errno 2] No such file or directory: '$O/N.tsv/deployments.json',experiments/README.md
+experiments/afternoon-gathering/after.py,added,$O/photos.xlsx $O/galapagos.csv,not tested,,,,,,,,,error: FileNotFoundError: [Errno 2] No such file or directory: '$O/photos.xlsx',experiments/README.md
+experiments/afternoon-gathering/afternoon.py,added,$O/photos.xlsx --design,not tested,,,,,,,,,error: FileNotFoundError: [Errno 2] No such file or directory: '$O/photos.xlsx',experiments/README.md
+experiments/afternoon-gathering/afternoon.py,added,$O/photos.xlsx --score $O/galapagos.csv,not tested,,,,,,,,,error: FileNotFoundError: [Errno 2] No such file or directory: '$O/photos.xlsx',experiments/README.md
+experiments/afternoon-gathering/afternoon.py,added,$O/photos.xlsx --simulate,not tested,,,,,,,,,error: FileNotFoundError: [Errno 2] No such file or directory: '$O/photos.xlsx',experiments/README.md
+experiments/afternoon-gathering/check.py,added,$O/photos.xlsx $O/galapagos.csv,not tested,,,,,,,,,error: FileNotFoundError: [Errno 2] No such file or directory: '$O/photos.xlsx',experiments/README.md
+experiments/afternoon-gathering/power4.py,added,$O/photos.xlsx,not tested,,,,,,,,,error: FileNotFoundError: [Errno 2] No such file or directory: '$O/photos.xlsx',experiments/README.md
 experiments/age_direction.py,first,$D --sample F,same,stops,no,no,,no,no,other,S01,ValueError: time data '04-03-2005' does not match format '%d/%m/%Y',experiments/README.md
 experiments/age_direction.py,first,$D --sample JU,same,stops,no,no,,no,no,other,S01,ValueError: time data '04-03-2005' does not match format '%d/%m/%Y',experiments/README.md
 experiments/age_recount.py,first,$D $O/F.txt $O/JU.txt,same,stops,no,no,,no,no,other,S01,"ValueError: Missing, duplicate or extra decisions",experiments/README.md
@@ -80,6 +86,12 @@ experiments/caller-by-type/check.py,first,$D/DominicaCodas.csv $O/scores,same,no
 experiments/caller-by-type/run.py,first,$D/DominicaCodas.csv --details,same,no,,,,no,,one,S01,,experiments/README.md
 experiments/caller-variability/check.py,first,$D/DominicaCodas.csv $O/caller-variability.json,same,no,,,,no,,one,S01,,experiments/README.md
 experiments/caller-variability/score.py,first,$D/DominicaCodas.csv --out $O/caller-variability.json,same,no,,,,no,,one,S01,,experiments/README.md
+experiments/caller_dive.py,first,$D/S01/retag.csv $D/S06 experiments/w02-later.sha256 --dev,same,no,no,no,no,no,no,one,S19A,,experiments/README.md
+experiments/caller_dive.py,first,$D/S01/retag.csv $D/S06 experiments/w02-later.sha256 --held,same,no,no,no,no,no,no,one,S19A,,experiments/README.md
+experiments/caller_dive.py,first,$D/S01/retag.csv $D/S06 experiments/w02-later.sha256 --held --no-exclusions,same,no,no,no,no,no,no,one,S19A,,experiments/README.md
+experiments/caller_dive_inventory.py,first,$D/S01/retag.csv $D/S06,label only,label,label,label,label,no,no,one,S19A,sign,experiments/README.md
+experiments/caller_dive_recount.py,first,$D/S01/retag.csv $D/S06,same,no,no,no,no,no,no,one,S19A,,experiments/README.md
+experiments/caller_dive_review.py,first,$D/S01/retag.csv $D/S06 experiments/w02-later.sha256,same,no,no,no,no,no,no,one,S19A,,experiments/README.md
 experiments/caller_history.py,first,$D --details,other,number,no,no,no,no,no,one,S01,,experiments/README.md
 experiments/caribbean-terminal-transport/check.py,first,$D/DominicaCodas.csv $D/rsos211737_si_002.xlsx,same,no,,,,,,one,S01,,experiments/caribbean-terminal-transport/README.md
 experiments/caribbean-terminal-transport/clan_check.py,first,$D/DominicaCodas.csv $D/rsos211737_si_002.xlsx,same,no,,,,,,one,S01,,experiments/caribbean-terminal-transport/README.md
@@ -119,6 +131,12 @@ experiments/chorus_views.py,first,$D/retag.csv $D/S06,same,no,,,,no,no,one,S19A,
 experiments/chorus_views.py,first,$D/retag.csv $D/S06 --details --witness,same,no,,,,,,one,S19A,,theories/current/chorus-views.md
 experiments/chorus_views.py,first,$D/retag.csv $D/S06 --details --witness --review,same,no,,,,,,one,S19A,,theories/current/chorus-views.md
 experiments/chorus_views.py,first,$D/retag.csv $D/S06 --details --witness --review --wear $D/deployments.csv,same,no,,,,no,no,one,S19A,,experiments/README.md
+experiments/claims-multiplicity/check.py,first,$D,same,no,,,,,,one,S01,,experiments/README.md
+experiments/claims-multiplicity/extract.py,first,$O/log-base $O/log-rows.csv,not tested,,,,,,,,,error: FileNotFoundError: [Errno 2] No such file or directory: '$O/log-base/LOG.md',experiments/README.md
+experiments/claims-multiplicity/multiplicity.py,first,$O/log-base $O/log-rows.csv,not tested,,,,,,,,,error: FileNotFoundError: [Errno 2] No such file or directory: '$O/log-base/LOG.md',experiments/README.md
+experiments/claims-multiplicity/reuse.py,first,$O/log-base $O/log-rows.csv show,not tested,,,,,,,,,error: FileNotFoundError: [Errno 2] No such file or directory: '$O/log-base/LOG.md',experiments/README.md
+experiments/claims-multiplicity/w01.py,first,$D,same,no,,,,,,one,S01,,experiments/README.md
+experiments/claims-multiplicity/w04.py,first,$D,same,no,,,,,,one,S01,,experiments/README.md
 experiments/clan_change.py,first,$D --all --details,same,no,,,,,,one,S19A S01,,experiments/README.md
 experiments/clan_coverage.py,first,$D,same,no,,,,,,one,S19A S01,,experiments/README.md
 experiments/clan_mixture_gate_check.py,first,--pacific $D/S02/pacific_coda_data.csv --galapagos $D/S03/codasp.galapagos.20260423.csv,not tested,,,,,,,,,too slow: ,experiments/README.md
@@ -288,6 +306,11 @@ experiments/date-weights/replies.py,first,$D/S19A/dswp-2014-2016-retagged-maor-2
 experiments/date-weights/replies.py,first,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv --score $k,not tested,,,,,,,,S19A,too slow: ,experiments/date-weights/plan.md
 experiments/date-weights/replies.py,first,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv --score once,not tested,,,,,,,,S19A,too slow: ,experiments/README.md
 experiments/date_transfer.py,first,$D --rows,same,no,,,,,,one,S01,,experiments/README.md
+experiments/day-talk/checks.py,added,$D/retagged/codas.csv $O/states.csv,not tested,,,,,,,,S19A,error: AssertionError: another version of $D/retagged/codas.csv,experiments/README.md
+experiments/day-talk/day_talk.py,added,$D/retagged/codas.csv $O/states.csv,not tested,,,,,,,,S19A,error: AssertionError: another version of $D/retagged/codas.csv,experiments/README.md
+experiments/day-talk/day_talk.py,added,$D/retagged/codas.csv $O/states.csv --plan,not tested,,,,,,,,S19A,error: AssertionError: another version of $D/retagged/codas.csv,experiments/README.md
+experiments/day-talk/recount.py,added,$D/retagged/codas.csv $O/states.csv,same,no,,,,,,one,S19A,,experiments/README.md
+experiments/day-talk/review.py,added,$D/retagged/codas.csv $O/states.csv,not tested,,,,,,,,S19A,error: AssertionError: another version of $D/retagged/codas.csv,experiments/README.md
 experiments/dayvoice.py,first,$D --details $O/dayvoice-review.tsv --review,same,no,,,,no,no,one,S19A S01,,experiments/README.md
 experiments/dayvoice.py,first,$D --details $O/dayvoice.tsv,same,no,,,,,,one,S19A S01,,experiments/README.md
 experiments/deep_rise.py,first,$D,same,no,,,,,,one,S19A S01,,experiments/README.md
@@ -314,6 +337,7 @@ experiments/discovery-numbers/smooth_starts.py,first,$D,not tested,,,,,,,,,not k
 experiments/disjoint-roster-repertoire/check.py,first,$D/DominicaCodas.csv,stops,stops,stops,stops,stops,,,one,S01,"subprocess.CalledProcessError: Command '['python', ",experiments/disjoint-roster-repertoire/README.md
 experiments/disjoint-roster-repertoire/score.py,first,$D/DominicaCodas.csv,same,no,no,no,no,,,one,S01,,experiments/disjoint-roster-repertoire/README.md
 experiments/disjoint_arrivals.py,first,$D --details,same,no,,,,,,one,S19A,,experiments/README.md
+experiments/dive_anchored.py,first,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D/S06,same,no,,,,,,one,S19A,,experiments/README.md
 experiments/dive_depth.py,first,$D --test --details,same,no,,,,no,no,one,S19A S01,,experiments/README.md
 experiments/dive_depth_check.py,first,$D,same,no,,,,no,no,one,S19A S01,,experiments/README.md
 experiments/dominica-tempo/check.py,added,$D/S82R/Results.xlsx,no table,,,,,,,,,,experiments/README.md
@@ -457,6 +481,7 @@ experiments/hear_catalogue.py,first,--dominica $D/S01/DominicaCodas.csv --retag 
 experiments/hear_catalogue_check.py,first,$D/S01/DominicaCodas.csv $D/S01/retag.csv,same,no,,,,,,one,S19A S01,,experiments/hear-catalogue/README.md
 experiments/hear_catalogue_posthoc.py,first,$D/S01/DominicaCodas.csv $D/S01/retag.csv,same,no,,,,,,one,S19A S01,,experiments/hear-catalogue/README.md
 experiments/hear_catalogue_posthoc2.py,first,$D/S01/DominicaCodas.csv $D/S01/retag.csv $D/pacific_coda_data.csv,same,no,,,,,,one,S19A S01,,experiments/hear-catalogue/README.md
+experiments/hear_who_check.py,first,$D/retag.csv,same,no,,,,no,no,one,S19A,,experiments/README.md
 experiments/hear_who_match.py,first,$D/retag.csv OUT,same,no,,,,,,one,S19A,,experiments/hear-who-cross-view-plan.md
 experiments/heard-type-audit/recount.py,first,$D/retagged.csv,same,no,,,,,,one,S19A,,experiments/heard-type-audit/README.md
 experiments/heard_coda.py,first,$D/S01/sperm-whale-dialogues.csv,no table,,,,,,,,,,experiments/README.md
@@ -660,6 +685,7 @@ experiments/lead_placebo_interval_check.py,first,$D --tau 0.3 --procs 4,not test
 experiments/lead_placebo_may.py,first,$D,not tested,,,,,,,,,too slow: ,experiments/README.md
 experiments/level_pitch.py,first,$D,same,no,,,,,,one,S19A,,experiments/README.md
 experiments/level_pitch.py,first,$D --spent,same,no,,,,,,one,S19A,,experiments/README.md
+experiments/line-robbing-spread/killer_whales.py,added,$O/nbda.csv $O/global.csv,not tested,,,,,,,,,error: FileNotFoundError: [Errno 2] No such file or directory: '$O/nbda.csv',experiments/README.md
 experiments/listener-days/check.py,first,$D/retagged/codas.csv $D/S06,not tested,,,,,,,,S19A,too slow: ,experiments/listener-days/README.md
 experiments/listener-days/power.py,first,$D/retagged/codas.csv $D/S06,not tested,,,,,,,,S19A,too slow: ,experiments/listener-days/README.md
 experiments/listener-days/power.py,first,$D/retagged/codas.csv $D/S06 --drop 2015-03-02,not tested,,,,,,,,S19A,too much memory or time,experiments/listener-days/README.md
@@ -874,7 +900,7 @@ experiments/other_shortage_posthoc.py,first,$D,no table,,,,,,,,,,experiments/REA
 experiments/overdue_beat.py,first,$D/S01/sperm-whale-dialogues.csv $D/S19A/retagged.csv,same,no,,,,,,one,S19A,,experiments/README.md
 experiments/overdue_beat_audit.py,first,$D/S01/sperm-whale-dialogues.csv $D/S19A/retagged.csv,same,no,,,,,,one,S19A,,experiments/README.md
 experiments/overlap-gap-repair/analysis.py,first,$D/dswp-2014-2016-retagged-maor-2025.csv $D/S04 $O/extra --details,not tested,,,,,,,,S19A,error: FileNotFoundError: [Errno 2] No such file or directory: '$O/extra/sw140b_Coda_19.xls',experiments/README.md
-experiments/overlap-suite/core.py,first,--selftest,no table,,,,,,,,,,experiments/README.md
+experiments/overlap-suite/core.py,extra,--selftest,no table,,,,,,,,,,experiments/README.md
 experiments/overlap-suite/iter02/score.py,first,$D --details,same,no,no,no,,no,no,one,S19A,,experiments/overlap-suite/iter02/plan.md
 experiments/overlap-suite/iter02/score.py,first,--selftest,no table,,,,,,,,,,experiments/overlap-suite/iter02/plan.md
 experiments/overlap-suite/iter03/score.py,first,$D --details,same,no,,,,no,no,one,S19A,,experiments/overlap-suite/iter03/plan.md
@@ -1001,6 +1027,14 @@ experiments/phase_landing_check.py,first,$D/S19A/retag.csv $D,same,no,,,,no,no,o
 experiments/photo-encounter-clock/check.py,first,$D/independentset/photo.xlsx $D/DominicaCodas.csv,not tested,,,,,,,,S01,error: ,experiments/photo-encounter-clock/README.md
 experiments/photo-encounter-clock/score.py,first,$D/independentset/photo.xlsx $D/DominicaCodas.csv,same,no,,,,no,no,one,S01,,experiments/photo-encounter-clock/README.md
 experiments/photo-schedule/review_check.py,first,$D/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx,no table,,,,,,,,,,experiments/README.md
+experiments/phrase-return/after_review.py,first,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D/S02/pacific_coda_data.csv conversation,label only,label,label,label,label,,,one,S19A,sign,experiments/README.md
+experiments/phrase-return/after_review.py,first,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D/S02/pacific_coda_data.csv dominica,same,no,no,no,no,,,one,S19A,,experiments/README.md
+experiments/phrase-return/after_review.py,first,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D/S02/pacific_coda_data.csv overwrite $O/n.tsv,not tested,,,,,,,,,error: ValueError: invalid literal for int() with base 10: '$O/n.tsv',experiments/README.md
+experiments/phrase-return/by_clan.py,first,$D/S02/pacific_coda_data.csv,no table,,,,,,,,,,experiments/README.md
+experiments/phrase-return/score.py,first,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D/S02/pacific_coda_data.csv --count,same,no,no,no,no,,,one,S19A,,experiments/README.md
+experiments/phrase-return/score.py,first,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D/S02/pacific_coda_data.csv --planted,same,no,no,no,no,,,one,S19A,,experiments/README.md
+experiments/phrase-return/score.py,first,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D/S02/pacific_coda_data.csv --real,not tested,,,,,,,,S19A,error: ,experiments/README.md
+experiments/phrase-return/stretch.py,first,$D/S02/pacific_coda_data.csv $O/m.tsv,not tested,,,,,,,,,"error: $O/m.tsv, first block 20 calls: 10617 runs, returns 4934, shuffled 4849, p 0.202",experiments/README.md
 experiments/pitch-phase/phase.py,first,$D --details,same,no,,,,,,one,S19A,,experiments/pitch-phase/README.md
 experiments/pitch-phase/phase.py,first,$D --replay --details,same,no,,,,,,one,S19A,,experiments/pitch-phase/README.md
 experiments/pitch-phase/test_method.py,first,,no table,,,,,,,,,,experiments/pitch-phase/README.md
@@ -1306,17 +1340,17 @@ experiments/s62r_seven_merge.py,first,$D/S62R $O/wav,not tested,,,,,,,,,error: F
 experiments/s62r_seven_merge.py,first,--self-test,no table,,,,,,,,,,experiments/README.md
 experiments/s62r_seven_merge_posthoc.py,first,$D/S62R $O/wav,not tested,,,,,,,,,error: FileNotFoundError: [Errno 2] No such file or directory: '$O/wav/CETI22-027.WAV',experiments/README.md
 experiments/s62r_seven_merge_review2.py,first,$D/S62R $O/wav,not tested,,,,,,,,,error: FileNotFoundError: [Errno 2] No such file or directory: '$O/wav/CETI22-027.WAV',experiments/README.md
-experiments/same-call-again/check.py,added,$D/retag.csv,same,no,,,,no,no,one,S19A,,theories/failed/same-call-again.md
-experiments/same-call-again/corrections.py,added,$D/retag.csv,same,no,,,,no,no,one,S19A,,theories/failed/same-call-again.md
-experiments/same-call-again/long_run.py,added,$D/retag.csv,same,no,,,,no,no,one,S19A,,theories/failed/same-call-again.md
-experiments/same-call-again/posthoc.py,added,$D/retag.csv,same,no,,,,no,no,one,S19A,,theories/failed/same-call-again.md
-experiments/same-call-again/review_attack.py,added,$D/retag.csv,same,no,,,,no,no,one,S19A,,theories/failed/same-call-again.md
-experiments/same-call-again/review_check.py,added,$D/retag.csv,same,no,,,,no,no,one,S19A,,theories/failed/same-call-again.md
-experiments/same-call-again/score.py,added,$D/retag.csv --census,same,no,,,,,,one,S19A,,experiments/same-call-again/plan.md
-experiments/same-call-again/score.py,added,$D/retag.csv --power,same,no,,,,,,one,S19A,,experiments/same-call-again/plan.md
-experiments/same-call-again/score.py,added,$D/retag.csv --rivals,same,no,,,,,,one,S19A,,experiments/same-call-again/plan.md
-experiments/same-call-again/score.py,added,$D/retag.csv --score,same,no,,,,,,one,S19A,,experiments/same-call-again/plan.md
-experiments/same-call-again/score.py,added,--test,no table,,,,,,,,,,experiments/same-call-again/plan.md
+experiments/same-call-again/check.py,first,$D/retag.csv,same,no,,,,no,no,one,S19A,,theories/failed/same-call-again.md
+experiments/same-call-again/corrections.py,first,$D/retag.csv,same,no,,,,no,no,one,S19A,,theories/failed/same-call-again.md
+experiments/same-call-again/long_run.py,first,$D/retag.csv,same,no,,,,no,no,one,S19A,,theories/failed/same-call-again.md
+experiments/same-call-again/posthoc.py,first,$D/retag.csv,same,no,,,,no,no,one,S19A,,theories/failed/same-call-again.md
+experiments/same-call-again/review_attack.py,first,$D/retag.csv,same,no,,,,no,no,one,S19A,,theories/failed/same-call-again.md
+experiments/same-call-again/review_check.py,first,$D/retag.csv,same,no,,,,no,no,one,S19A,,theories/failed/same-call-again.md
+experiments/same-call-again/score.py,first,$D/retag.csv --census,same,no,,,,,,one,S19A,,experiments/same-call-again/plan.md
+experiments/same-call-again/score.py,first,$D/retag.csv --power,same,no,,,,,,one,S19A,,experiments/same-call-again/plan.md
+experiments/same-call-again/score.py,first,$D/retag.csv --rivals,same,no,,,,,,one,S19A,,experiments/same-call-again/plan.md
+experiments/same-call-again/score.py,first,$D/retag.csv --score,same,no,,,,,,one,S19A,,experiments/same-call-again/plan.md
+experiments/same-call-again/score.py,first,--test,no table,,,,,,,,,,experiments/same-call-again/plan.md
 experiments/scale_overlap.py,added,$D/DominicaCodas.csv $D/pacific_coda_data.csv full,same,no,,,,,,one,S01,,experiments/README.md
 experiments/scale_overlap_check.py,extra,$D/DominicaCodas.csv $D/pacific_coda_data.csv full,same,no,,,,,,one,S01,,experiments/README.md
 experiments/second-voice/after.py,first,$D/retag.csv $D,not tested,,,,,,,,S19A,error: soundfile.LibsndfileError: Error opening '$D/1206.wav': System error.,experiments/README.md
@@ -1402,9 +1436,11 @@ experiments/size_reply_check.py,first,--self-test,no table,,,,,,,,,,experiments/
 experiments/slips/check.py,first,$D/S19A.csv,same,no,,,,,,one,S19A,,experiments/slips/README.md
 experiments/slips/score.py,first,$D/S19A.csv --count,same,no,,,,,,one,S19A,,experiments/slips/README.md
 experiments/slips/score.py,first,$D/S19A.csv --real,same,no,,,,,,one,S19A,,experiments/slips/README.md
+experiments/slow-click-surfacing/second/rechecks.py,first,tables active.txt second.csv,not tested,,,,,,,,,error: FileNotFoundError: [Errno 2] No such file or directory: 'tables',experiments/README.md
 experiments/slow-ending-caller/check_support.py,added,$D/DominicaCodas.csv,same,no,,,,,,one,S01,,experiments/README.md
 experiments/slow-ending-caller/check_support.py,added,$D/DominicaCodas.csv --include-unlabelled,same,no,,,,no,no,one,S01,,experiments/README.md
 experiments/slow-ending-caller/run.py,first,$D/DominicaCodas.csv,same,no,,,,,,one,S01,,experiments/README.md
+experiments/spectral-mirror/measure.py,first,$D $O/O.tsv,not tested,,,,,,,,,error: FileNotFoundError: [Errno 2] No such file or directory: '$O/O.tsv/S04.pkl',experiments/README.md
 experiments/spectral-reply/check.py,first,$D/dswp-2014-2016-retagged-maor-2025.csv $D/codamd.csv,same,no,,,,,,one,S19A,,experiments/spectral-reply/README.md
 experiments/spectral-reply/score.py,first,$D/dswp-2014-2016-retagged-maor-2025.csv $D/codamd.csv,same,no,,,,,,one,S19A,,experiments/spectral-reply/README.md
 experiments/spectral-self-timing/check.py,first,$D/dswp-2014-2016-retagged-maor-2025.csv $D/codamd.csv,same,no,,,,no,no,one,S19A,,experiments/spectral-self-timing/README.md
@@ -1420,6 +1456,7 @@ experiments/splice-slot.py,first,$D,same,no,,,,,,one,S19A S01,,experiments/READM
 experiments/splice-slot_check.py,first,$D,same,no,,,,,,one,S19A S01,,experiments/README.md
 experiments/split_switch.py,first,$D/S01/sperm-whale-dialogues.csv --details --sensitivity,no table,,,,,,,,,,experiments/README.md
 experiments/split_switch.py,first,$D/S01/sperm-whale-dialogues.csv --details --sensitivity --tags $D/S06,no table,,,,,,,,,,experiments/README.md
+experiments/spread_challenge.py,first,$D $O/main,not tested,,,,,,,,,error: ModuleNotFoundError: No module named 'h5py',experiments/README.md
 experiments/steady_strokes.py,first,$D --details,not tested,,,,,,,,,error: FileNotFoundError: [Errno 2] No such file or directory: '$D/Supplementary_data.Rdata',experiments/README.md
 experiments/steering/score.py,first,$D,same,no,,,,no,no,one,S19A,,theories/failed/steering.md
 experiments/step_radius.py,first,$D,same,no,,,,no,no,one,S19A,,experiments/README.md
@@ -1462,7 +1499,7 @@ experiments/syntax.py,first,$D --details,same,no,,,,no,no,one,S01,,experiments/R
 experiments/t1421-clock-contrast/check.py,added,$D/IDcallR_SpermWhaleCodas.csv,not tested,,,,,,,,,not known: it starts another program,experiments/t1421-clock-contrast/README.md
 experiments/t93_source_integrity.py,first,--dc $D/S01/DominicaCodas.csv --s82r $D/S82R/Results.xlsx --dialogues $D/S01/sperm-whale-dialogues.csv,same,no,,,,no,,one,S01,,experiments/README.md
 experiments/table_overlap.py,first,$D,same,no,,,,,,one,S19A S01,,experiments/README.md
-experiments/tempo-decades-confounds/score.py,first,$D/S02/pacific_coda_data.csv $O/DominicaCodas.csv` and `python3 -I experiments/tempo-decades-confounds/check.py $D/S02/pacific_coda_data.csv $O/DominicaCodas.csv`,not tested,,,,,,,,,error: score.py: error: unrecognized arguments: and `python3 -I experiments/tempo-decades-confounds/check.py $D/S02/p,experiments/README.md
+experiments/tempo-decades-confounds/score.py,extra,$D/S02/pacific_coda_data.csv $O/DominicaCodas.csv` and `python3 -I experiments/tempo-decades-confounds/check.py $D/S02/pacific_coda_data.csv $O/DominicaCodas.csv`,not tested,,,,,,,,,error: score.py: error: unrecognized arguments: and `python3 -I experiments/tempo-decades-confounds/check.py $D/S02/p,experiments/README.md
 experiments/tempo-edges/check.py,added,$D/S782M/med.csv $D/S82R/Results.xlsx,no table,,,,,,,,,,experiments/README.md
 experiments/tempo-edges/run.py,added,$D/S782M/med.csv $D/S82R/Results.xlsx --dates,no table,,,,,,,,,,experiments/README.md
 experiments/tempo-repeats/check.py,added,$D/S82R/Results.xlsx $D/S782M/med.csv,no table,,,,,,,,,,experiments/README.md
@@ -1607,6 +1644,7 @@ experiments/variety_sex_check.py,first,$D --all --families --audit,not tested,,,
 experiments/variety_sex_check.py,first,$D --all --families --list,no table,,,,,,,,,,experiments/README.md
 experiments/variety_sex_check.py,first,$D --all --list,no table,,,,,,,,,,experiments/README.md
 experiments/vertical_path.py,first,$D --rows,same,no,,,,,,one,S19A S01,,experiments/README.md
+experiments/voice_quorum.py,first,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D/S06,same,no,,,,,,one,S19A,,experiments/README.md
 experiments/voice_reply.py,first,$D --coverage any,same,no,,,,no,no,one,S19A S01,,experiments/README.md
 experiments/voice_reply.py,first,$D --details,same,no,,,,no,no,one,S19A S01,,experiments/README.md
 experiments/voice_reply.py,first,$D --ipi tick,same,no,,,,no,no,one,S19A S01,,experiments/README.md
@@ -1705,6 +1743,10 @@ experiments/weber/score.py,extra,$D/S02.csv $D/S01.csv --simulated,same,no,,,,,,
 experiments/week_apart.py,first,$D/DominicaCodas.csv $D/hvj6k,same,stops,no,no,no,,,other,S01,ValueError: time data '04-03-2005' does not match format '%d/%m/%Y',experiments/README.md
 experiments/weekend/check.py,added,$D/S02.csv $D/S782M.csv $D/S01.csv,same,no,,,,,,one,,,experiments/weekend/README.md
 experiments/weekend/score.py,extra,$D/S02.csv $D/S782M.csv $D/S01.csv,same,no,,,,,,one,,,experiments/weekend/README.md
+experiments/whale-accent/check.py,first,$D/DominicaCodas.csv $D/Results.xlsx,same,no,,,,,,one,S01,,experiments/README.md
+experiments/whale-accent/posthoc.py,first,$D/DominicaCodas.csv $D/Results.xlsx,same,no,,,,,,one,S01,,experiments/README.md
+experiments/whale-accent/run.py,first,$D/DominicaCodas.csv $D/Results.xlsx gate,same,no,,,,,,one,S01,,experiments/README.md
+experiments/whale-accent/run.py,first,$D/DominicaCodas.csv $D/Results.xlsx score,same,no,,,,,,one,S01,,experiments/README.md
 experiments/which-gap/elsewhere.py,first,$D/S782M.csv $D/pacific_coda_data.csv $D/DominicaCodas.csv,same,no,,,,no,no,one,S01,,experiments/README.md
 experiments/who-comes-next/check.py,added,Unit_presence_absence.csv,not tested,,,,,,,,,error: FileNotFoundError: [Errno 2] No such file or directory: 'Unit_presence_absence.csv',experiments/README.md
 experiments/who-comes-next/gate.py,added,Unit_presence_absence.csv $O/w.tsv 200 2312,not tested,,,,,,,,,error: FileNotFoundError: [Errno 2] No such file or directory: 'Unit_presence_absence.csv',experiments/README.md

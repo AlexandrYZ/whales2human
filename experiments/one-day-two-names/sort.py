@@ -18,6 +18,7 @@ stops        runs on the published table and stops on both corrected ones. If it
 import csv
 import json
 import re
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -27,6 +28,7 @@ import again  # noqa: E402
 import rerun  # noqa: E402
 
 MONTH = {"מרץ": "03", "מאי": "05", "\\u05de\\u05e8\\u05e5": "03", "\\u05de\\u05d0\\u05d9": "05"}
+MAIN = "f5762c9fa"                                                     # the study is about the programs of this revision
 COPIES = ("one", "other", "swap", "slash", "split", "nothing")
 SIGN = r"dswp|retag|roles|codas\.csv|[Ss]19[Aa]\.csv"                   # names of S19A in the folder of inputs
 
@@ -92,18 +94,24 @@ def why(note):
     return "another error"
 
 
+def on_main():
+    """The files of MAIN, or all tracked ones in the made-up repository of test.py."""
+    r = subprocess.run(["git", "ls-tree", "-r", "--name-only", MAIN], capture_output=True, text=True)
+    return set(r.stdout.splitlines() if r.returncode == 0 else rerun.tracked("*"))
+
+
 def lists():
-    """{program: "first" or "added"} for all listed programs with a command: those that name a table and the date, and those whose page hands them one."""
-    out = {}
+    """{program: "first" or "added"} for all listed programs with a command that were on main at MAIN: those that name a table and the date, and those whose page hands them one."""
+    old, out = on_main(), {}
     for name, reads in (("first", "dates"), ("added", "unnamed")):
         programs, wanted, _ = again.chosen(reads, "")
-        out |= {k[0]: name for k in rerun.blocks(wanted, programs)[1]}
+        out |= {k[0]: name for k in rerun.blocks(wanted, programs)[1] if k[0] in old}
     return out
 
 
 def coverage(rows):
     """The rule of the plan: of the programs with a command that name "Date" in quotes in their own text, those tested, without those that open no table."""
-    own = [r for r in rows if r["reads the date"] == "quoted"]
+    own = [r for r in rows if r["reads the date"] == "quoted" and r["list"] != "extra"]
     for label, some in (("first list only", [r for r in own if r["list"] == "first"]), ("all listed programs, the rule of the plan", own)):
         some = [r for r in some if r["class"] != "no table"]
         tested = [r for r in some if r["class"] not in ("not tested", "not started")]
@@ -149,8 +157,8 @@ def main():
                 continue
             seen.add(key)
             rows.append(r)
-    listed = lists()
-    rows = [r | {"list": listed.get(r["program"], "extra")} for r in rows if again.HERE not in r["program"]]       # extra: chosen by hand
+    listed, old = lists(), on_main()
+    rows = [r | {"list": listed.get(r["program"], "extra")} for r in rows if r["program"] in old]       # extra: chosen by hand
     for r in rows + drawn:
         r["note"] = re.sub(r"'~[^']*python'", "'python'", r["note"])
     rows.sort(key=lambda r: (r["program"], r["arguments"]))

@@ -55380,4 +55380,4 @@ python3 -I $E/spell.py "$D/retag.csv" "$D/DominicaCodas.csv" "$FIX"    # the cop
 python3 -I $E/check.py "$D/retag.csv" "$D/DominicaCodas.csv"           # parts A to C of check.txt
 ```
 
-Expect `S19A: 3933 rows, 14 days, 18 names`, `DominicaCodas.csv: 8719 rows, 97 days, 101 names`, and for one whale at a time `D +0.0992  exact p 0.0209  dates 16` by the text of the date against `D +0.1299  exact p 0.0012  dates 13` with one name a day. Part C follows the programs of the checkout, so its counts need the revision named on the result page. The long run of all published programs takes several hours and many inputs, see [Repeat it](one-day-two-names/README.md#repeat-it).
+Expect `S19A: 3933 rows, 14 days, 18 names`, `DominicaCodas.csv: 8719 rows, 97 days, 101 names`, and for one whale at a time `D +0.0992  exact p 0.0209  dates 16` by the text of the date against `D +0.1299  exact p 0.0012  dates 13` with one name a day. Part C reads the commands in the pages of the checkout, so its counts can move a little after later merges. The long run of all published programs takes several hours and many inputs, see [Repeat it](one-day-two-names/README.md#repeat-it).

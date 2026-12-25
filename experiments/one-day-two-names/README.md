@@ -6,7 +6,7 @@
 
 **Two tables of Dominica codas write four recording days in two ways, so a program can count one day as two. We ran our published programs again with one name for each day. No page changes its verdict.**
 
-**How sure is that?** The plan asks that 80% of the programs concerned are tested before we say "no". It is now 82.6%, 522 of 632. Our first version said 81%, but it had left some programs out of the count. Counted by the plan it was 77%, too few for a "no". We then ran programs that had failed through a fault of our own runner. So the planned "no" holds, but the last step to it came after we knew the results ([correction](#corrected-after-review)). For the programs that we could not test we read how they take the date.
+**How sure is that?** The plan asks that 80% of the programs concerned are tested before we say "no". It is now 82.2%, 530 of 645. Our first version said 81%, but it had left some programs out of the count. Counted by the plan it was 77%, too few for a "no". We then ran programs that had failed through a fault of our own runner. So the planned "no" holds, but the last step to it came after we knew the results ([correction](#corrected-after-review)). For the programs that we could not test we read how they take the date.
 
 **Few programs fall into the trap.** In five studies a number depends on it. Three of the five pages already say so. In the other two a side number changes, not the conclusion. One of these, in T-338, is printed on its page and should be corrected there by its owner.
 
@@ -54,19 +54,19 @@ We take the row with 117 as the right one, since no label is lost there. That ch
 
 ## All programs
 
-The list holds 1,549 programs that name one of the tables and the date, and 192 more whose page hands them a table. 1,412 of these 1,741 have a command in a page.
+The list holds 1,549 programs that name one of the tables and the date, and 192 more whose page hands them a table. 1,441 of these 1,741 have a command in a page.
 
 | | Programs |
 | --- | ---: |
-| Print the same with one name for each day | 731 |
-| Only the spelling of a date or the order of lines moves | 8 |
+| Print the same with one name for each day | 745 |
+| Only the spelling of a date or the order of lines moves | 10 |
 | **Something moves**, see below | **16** |
 | Stop on the changed table, see below | 5 |
-| Ran, but opened neither table | 141 |
-| Could not be tested, read instead | 315 |
-| Not started. None of them reads the date itself, and the text of the programs that they use shows how the two ways are brought together | 215 |
+| Ran, but opened neither table | 142 |
+| Could not be tested, read instead | 330 |
+| Not started. None of them reads the date itself, and the text of the programs that they use shows how the two ways are brought together | 214 |
 
-19 programs of the table are extras: not on the list, but run with the others.
+21 programs of the table are extras: not on the list, but run with the others.
 
 The class "something moves" holds the four studies above that we ran and these, which we read one by one: programs that count the ways of writing on purpose ([the check for new work](../../tools/corpus-hygiene.md), a recount), checks that print a hash, a cut date or how many dates are written in numbers, one label of a row count (901 or 1,203 of the 1,270 rows of 2 March), and two programs that cannot read the new spelling and print the same with the other one.
 
@@ -76,13 +76,13 @@ The class "something moves" holds the four studies above that we ran and these, 
 
 | Reason | Programs |
 | --- | ---: |
-| A file that we do not hold, other than sound | 117 |
+| A file that we do not hold, other than sound | 127 |
 | Sound that we do not hold | 97 |
 | Too slow, or over 1 GB of memory | 38 |
-| A Python package that we did not install | 15 |
-| Other: an older Python, an argument to fill in by hand, a check inside the program | 48 |
+| A Python package that we did not install | 16 |
+| Other: an older Python, an argument to fill in by hand, a check inside the program | 52 |
 
-We read every line in them that takes the date ([list](reading.csv)). Nearly all bring the two ways together first, or use only the year. Five group by the text, but only on days up to 2012, and those have one name. 254 more programs have no command in a page. Among them only the one of the vowel study groups by the text of these days.
+We read every line in them that takes the date ([list](reading.csv)). Nearly all bring the two ways together first, or use only the year. Five group by the text, but only on days up to 2012, and those have one name. For 254 more programs our runner found no command in a page (some turned up later, [see below](#corrected-after-review)). Among them only the one of the vowel study groups by the text of these days.
 
 **Coverage.** The plan counts programs with a command that name `Date` in quotes in their own text, without those that opened neither table.
 
@@ -90,17 +90,17 @@ We read every line in them that takes the date ([list](reading.csv)). Nearly all
 | --- | ---: |
 | First version, only the first list | 450 of 553, 81% |
 | First version with the programs that we had added, as the plan asks | 494 of 644, 77% |
-| Now, by the plan | **522 of 632, 82.6%** |
+| Now, by the plan | **530 of 645, 82.2%** |
 
-12 of the 644 dropped out: with the right file it turned out that they open neither table.
+Why 645 and not 644: with the right file 12 programs turned out to open neither table, one left the list, and 14 with [hidden commands](#corrected-after-review) came in.
 
 ## Can this test find a fault?
 
-- **A second count.** Another agent wrote [check.py](check.py) without our code. It finds the same rows and names, the same three lines of T-1374 and the same programs that move.
+- **A second count.** Another agent wrote [check.py](check.py) without our code. It finds the same rows and names, the same three lines of T-1374 and the same programs that move, and one more in which only the spelling of names moves.
 - **It finds the known ones.** For T-1090 it gives the interval of the page's own recount to the last digit, and for T-743 the 94 dates of its own correction.
 - **A made-up case.** On a made-up table a test that leaves one date out prints "held" only because half of the day stays in training. With one name it prints "failed", and the chain reports it. [All 13 made-up programs](test.txt) are sorted right.
-- **A planted second name for a clean day** (26 March 2015). 322 commands got it, 10 of them moved or stopped. It works where it matters: in all four studies above that we ran, a number moves (T-1374 goes from 16 to 17 dates, T-338 from 95 to 72 triples, the interval of T-1090 from 1.079–1.836 to 1.086–1.825). These four got it only after the review. In the part drawn by chance only two programs moved, those of the joining test. So few of our programs group by the text of a date, and this is why so little changes.
-- **The same bytes again** moved nothing in 195 commands. At first 11% moved. That was a fault of our setting, a newer Python, and is mended ([note](plan.md)).
+- **A planted second name for a clean day** (26 March 2015). 329 commands got it, 10 of them moved or stopped. It works where it matters: in all four studies above that we ran, a number moves (T-1374 goes from 16 to 17 dates, T-338 from 95 to 72 triples, the interval of T-1090 from 1.079–1.836 to 1.086–1.825). These four got it only after the review. In the part drawn by chance only two programs moved, those of the joining test. So few of our programs group by the text of a date, and this is why so little changes.
+- **The same bytes again** moved nothing in 202 commands. At first 11% moved. That was a fault of our setting, a newer Python, and is mended ([note](plan.md)).
 - **A sham**, where the two names change places, showed what moves for silly reasons. In T-1374 it moves p by 0.004 at most, the right reading by 0.12. In T-338 it turns the order round, see above.
 - **A check of the list.** 60 programs that name a table but never the date were drawn by chance. 27 opened a table and nothing moved, 8 opened none, 25 did not run. They are in the tables with the mark "drawn". Had one moved, we would have had to run all programs of that kind.
 
@@ -111,7 +111,7 @@ We read every line in them that takes the date ([list](reading.csv)). Nearly all
 - **The 80% was reached late.** The first passes gave 54% and 71%, the first version 77% by the plan's count. Each time we added files, time or the right paths until it was reached. We chose the added programs by what was untested, not by results, but we had seen outputs by then. The reading of the rest does not depend on this line.
 - "Same" is about what a program prints. It does not show that a study is right.
 - Small tables in this repository that were once made from S19A stay as they are.
-- The run is about main at `f5762c9fa`. Since then 95 pull requests were merged (to `528b0854f`). 15 of their programs name a table and read the date. We read those lines and did not run them: 14 bring the two ways together, and one uses only the older days, which have one name. Open pull requests were not looked at.
+- The run is about main at `f5762c9fa`. Since then 95 pull requests were merged (to `528b0854f`). We did not run their programs. We read the date lines of the 32 that would be on the list now: none groups by the text of these four days. Open pull requests were not looked at.
 - One of the ten run folders of the first version was lost. The two programs that hung on it ran again, with the same result.
 - One reader judged the pages. We did not read every program that ran, only those whose output moved or that did not run. They ran without network and could not write outside their own folder.
 
@@ -121,6 +121,7 @@ We read every line in them that takes the date ([list](reading.csv)). Nearly all
 
 - **Coverage.** The count had left out programs that we added during the run, and did not say so. A second agent found it. 47 programs had failed only because our runner gave them the folder of inputs where the page means one file. It now gives the file, and they ran again.
 - **`.Date`.** @DenisSergeevitch found that our rule for programs at risk missed dates taken as `t.Date`. We had written that of the programs not started "all but one do not read the date themselves". It was seven. All seven ran now and print the same, but for a label in one. 15 more programs with `.Date` name neither table; we read them, and those that take a date from a table bring the two ways together.
+- **Hidden commands.** Code marks out of step in experiments/README.md hid the commands of 32 programs from our list. Main has repaired this since. They ran too: 14 print the same, 2 change only a label, 1 opened neither table, 15 could not be tested and were read.
 - **Programs not started and the 60 drawn ones** were missing in the tables. They are listed now, as he asked.
 - **Rules asked for in his two reviews**, on dropped rows, random draws and the 60 programs, are [answered in the plan](plan.md#notes-written-after-the-results), after the results. A heading in the plan was wrong and is corrected.
 - **T-338**: the table of copies, and that the number stands on the page.
@@ -132,7 +133,7 @@ Bring the date to one form before you group by it, or take the day from the name
 
 ## Repeat it
 
-Check out `41150e8f4`, since the list of programs grows with every merge. `$D` holds the inputs under the names that the pages use, `$FIX` and `$WORK` are new folders outside the checkout. Several hours. Python 3.14, numpy 2.5.5, scipy 1.18.1, pandas 3.1.2.
+Start in the last commit of this pull request. The lists hold only programs that were on main at `f5762c9fa`, but a command in a page can still be added or taken away later, and the counts then move a little. `$D` holds the inputs under the names that the pages use, `$FIX` and `$WORK` are new folders outside the checkout. Several hours. Python 3.14, numpy 2.5.5, scipy 1.18.1, pandas 3.1.2.
 
 ```sh
 E=experiments/one-day-two-names

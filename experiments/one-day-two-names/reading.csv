@@ -1,5 +1,9 @@
 program,how it reads the date,line
 experiments/aeon-season/season.py,"a heading, not the field","fig.savefig(HERE / ""season.svg"", metadata={""Date"": None})"
+experiments/afternoon-gathering/after.py,a real date of another table,"notes[r[""Date""], h * 3600 + m * 60].add(r[""Behaviour.state""])"
+experiments/afternoon-gathering/afternoon.py,a real date of another table,"s = scans[r[""Date""], h * 3600 + m * 60]"
+experiments/afternoon-gathering/check.py,a real date of another table,"k = marks[r[""Date""], 3600 * int(h) + 60 * int(m)]"
+experiments/afternoon-gathering/power4.py,does not read the field itself,
 experiments/answer-or-together/posthoc.py,does not read the field itself,
 experiments/answer-or-together/score.py,brings the names together,"dates = {r[""codaNUM2018""].strip(): r[""Date""].strip().replace(""/"", ""-"")"
 experiments/approach_independent.py,does not read the field itself,
@@ -24,6 +28,9 @@ experiments/buzz-within/check.py,does not read the field itself,
 experiments/called-over/check.py,"carries the date along, groups by tag","tags[r[""Tag""]].append((t, int(float(r[""nClicks""])) == len(t), r[""Whale""] or None, r[""Date""]))"
 experiments/catch_up.py,does not read the field itself,
 experiments/check_inputs.py,does not read the field itself,
+experiments/claims-multiplicity/extract.py,does not read the field itself,
+experiments/claims-multiplicity/multiplicity.py,does not read the field itself,
+experiments/claims-multiplicity/reuse.py,does not read the field itself,
 experiments/clan_mixture_gate_check.py,does not read the field itself,
 experiments/click-edge/check.py,brings the names together,"r[""codaNUM2018""]: r[""Date""].replace(""/"", ""-"")"
 experiments/click-imprint/lag_scan.py,does not read the field itself,
@@ -54,6 +61,9 @@ experiments/course-sound/nose.py,does not read the field itself,
 experiments/cross-ocean-gap-shuffle-audit/check.py,brings the names together,"dt = (r.get(""Date"") or """").strip().replace(""/"", ""-"")"
 experiments/cue_sources.py,does not read the field itself,
 experiments/date-weights/replies.py,does not read the field itself,
+experiments/day-talk/checks.py,a real date of another table,"out.setdefault(r[""Date""][5:7] + r[""Date""][8:], []).append(int(r[""fluke_ups""]))"
+experiments/day-talk/day_talk.py,a real date of another table,"day.setdefault(r[""Date""][5:7] + r[""Date""][8:], []).append((mark(r[""Behaviour.state""]), weight(r)))"
+experiments/day-talk/review.py,does not read the field itself,
 experiments/dialogue_unit.py,checks one fixed date,assert r['Tag'] == tag and r['Date'] == '12-04-2016'
 experiments/discovery-numbers/match.py,does not read the field itself,
 experiments/discovery-numbers/smooth_starts.py,does not read the field itself,
@@ -152,6 +162,7 @@ experiments/known-callers/posthoc.py,does not read the field itself,
 experiments/known-callers/review-planted.py,does not read the field itself,
 experiments/lead_placebo_interval.py,does not read the field itself,
 experiments/lead_placebo_may.py,does not read the field itself,
+experiments/line-robbing-spread/killer_whales.py,a real date of another table,"NAMES = (""nbda.csv"", ""Unit"", ""Date"", ""Platform""), (""global.csv"", ""Unit"", ""date"", ""platform"")"
 experiments/listener-days/check.py,brings the names together,"table[""day""] = table.Date.str.replace(""מרץ"", ""03"").str.replace(""מאי"", ""05"")"
 experiments/listener-days/power.py,brings the names together,"d, m, y = r[""Date""].split(""-"")"
 experiments/longer_faster.py,"a heading, not the field","names = ((""Clan"", None, ""Date"", ""nClicks""), (""clan_name"", ""loc"", ""date"", ""nclicks""), (""loc"", None, ""date"", ""nclicks""))"
@@ -203,6 +214,7 @@ experiments/peak_returns.py,brings the names together,"d, m, y = r[""Date""].rep
 experiments/peak_returns_check.py,uses only the year,"year = int(r[""Date""][-4:])"
 experiments/phase-echo/verify.py,does not read the field itself,
 experiments/photo-encounter-clock/check.py,brings the names together,"d, m, y = map(int, re.split(""[-/]"", row[""Date""]))"
+experiments/phrase-return/stretch.py,does not read the field itself,
 experiments/pitch_delay.py,does not read the field itself,
 experiments/plan-kept/count.py,does not read the field itself,
 experiments/prefix-order/analyze.py,does not read the field itself,
@@ -289,6 +301,9 @@ experiments/sex_turn_check.py,a real date of another table; brings the names tog
 experiments/ship-noise-classifier/noise_codas.py,a real date of another table,"key=r[""codaNUM2018""], date=str(r[""Date""])[:10], tag=r[""Tag""], whale=r[""Name""],"
 experiments/ship-noise-classifier/posthoc.py,does not read the field itself,
 experiments/ship-noise-classifier/review_check.py,a real date of another table,"rows.append((str(r[col[""Date""]])[:10], r[col[""Tag""]], num(r[col[""TsTo""]]), int(r[col[""URN""]]),"
+experiments/slow-click-surfacing/second/rechecks.py,does not read the field itself,
+experiments/spectral-mirror/measure.py,does not read the field itself,
+experiments/spread_challenge.py,does not read the field itself,
 experiments/stage_inputs.py,does not read the field itself,
 experiments/steady_strokes.py,does not read the field itself,
 experiments/stereo-path-veto/check.py,does not read the field itself,

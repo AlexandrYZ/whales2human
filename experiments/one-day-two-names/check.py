@@ -10,6 +10,7 @@ import csv
 import glob
 import json
 import re
+import subprocess
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -96,6 +97,8 @@ def coverage():
     listed = {p for p in table & rerun.chosen(r"\bDate\b", "")[1] if HERE.name not in p}
     unnamed = {p for p in rerun.chosen(r"[\"']Date[\"']", "")[1] - table if HERE.name not in p}
     listed, unnamed = ({k[0] for k in rerun.blocks(x, programs)[1]} for x in (listed, unnamed))
+    old = set(subprocess.run(["git", "ls-tree", "-r", "--name-only", "f5762c9fa"], capture_output=True, text=True, check=True).stdout.split("\n"))
+    listed, unnamed = listed & old, unnamed & old                  # added after the review: main has new programs since
     text = {p: Path(p).read_text(errors="replace") for p in listed | unnamed}
     quoted = {p for p in text if re.search(r"[\"']Date[\"']", text[p])}
     print("   programs.csv:", len(cls), "programs;", dict(sorted(Counter(cls.values()).items())))
