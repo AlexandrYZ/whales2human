@@ -6,7 +6,7 @@
 - **With a stronger common pace, little is sure:** counting makes 1.1 to 1.4%, and the ranges of 19 of those 20 seas reach 0.
 - **By the rule it is undecided:** below 0 in 21 of 40 seas with the measured loss, and in 20 of 40 at the upper end of its range.
 
-So we do not say that the finding is wrong. It is less firm than it looked, and counting may make between a fifth and a half of it in seas like ours. Owner @cheack, with a Claude Code agent.
+So we do not say that the finding is wrong. It is less firm than it looked, and counting may make between a fifth and three fifths of it in seas like ours. Owner @cheack, with a Claude Code agent.
 
 ## The planned test
 
