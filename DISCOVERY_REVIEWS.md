@@ -4385,6 +4385,8 @@ Reviewed 2026-12-25 in [#2905](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-23 by @ERuban in [#2102](https://github.com/DenisSergeevitch/whales2human/pull/2102). No discovery changed. [Matching the order of two gaps](experiments/who-next/README.md) lost to history. Keeping only consecutive clear choices guarantees the first hit. This is a selection effect, not a listener finding.*
 
+Reviewed 2026-12-25 in [#2908](https://github.com/DenisSergeevitch/whales2human/pull/2908) by @eugeneasib. No discovery changed. [T-2908 · Can three acoustic cues correct the last caller without losing more stays?](theories/failed/voice-vote.md) Only five recency errors on three dates distinguish a genuine gain on directional switches here. HEAR stays at 3/4.
+
 *Reviewed 2026-12-20 in [#245](https://github.com/DenisSergeevitch/whales2human/pull/245). No discovery changed. The [projected collision test](theories/current/projected-clash.md) was inconclusive.*
 
 *Reviewed 2026-12-20 in [#282](https://github.com/DenisSergeevitch/whales2human/pull/282). No discovery changed. The [interleaved pair test](theories/current/interleaved.md) had only two short runs of hits.*
