@@ -54468,3 +54468,16 @@ python3 -I $E/corrections.py $E/leaps.py $D trial 400
 
 Expect `chances  191 days 20  started 0.115  expected 0.107` and `VERDICT NO`. The score takes seconds, made-up worlds some minutes. Fixed seeds, no manual step. `after.txt` prints 7 of 8 for groups noted by two teams, which counts three events twice. Use the 4 of 5 of `corrections.txt`.
 
+## Pace on one day off Dominica
+
+[T-2768](../theories/current/pace-one-day.md) · [plan](pace-dominica/plan.md) · [program](pace-dominica/pace_day.py), [power](pace-dominica/power.txt), [score](pace-dominica/score.txt) · [second program](pace-dominica/second.py), [output](pace-dominica/second.txt) · [checks after the score](pace-dominica/after.py), [output](pace-dominica/after.txt)
+
+Python 3.11 or newer with numpy and openpyxl. Put the workbook of [S120](../SOURCES.md#s120-dominica-pulse-intervals) outside the repository. The first program checks its SHA-256 and takes its trains from [size_pace.py](size-pace/size_pace.py), unchanged.
+
+```sh
+python3 -I experiments/pace-dominica/pace_day.py "$D/IPI_dataset.xlsx" --score
+python3 -I experiments/pace-dominica/second.py "$D/IPI_dataset.xlsx"
+python3 -I experiments/pace-dominica/after.py "$D/IPI_dataset.xlsx"
+```
+
+About a minute each. Expect `main: score +0.005, likeness 0.01 (0.00 to 0.19), p 0.4375` and `VERDICT OPEN`. Without `--score` the first program prints the counts and the power, with `--rehearse` the same path on dates dealt at random. Fixed seeds, no manual step.
