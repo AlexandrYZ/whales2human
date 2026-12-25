@@ -2509,6 +2509,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#2253](https://github.com/DenisSergeevitch/whales2human/pull/2253). No discovery changed. [T-2253](theories/failed/id-controlgate.md) Unmarked controls may contain real clicks. Only one S04 day supported a direct comparison.*
 
+*Reviewed 2026-12-25 in [PR to follow](https://github.com/DenisSergeevitch/whales2human/pulls/Tenischev). **One measurement finding added.** [The echo of a whale's click tells how rough the sea is](discoveries/echo-and-waves.md): on 78 days in the Gulf of Mexico the tail of the echo follows the wind (+.66) and the height of the waves (+.78) of the same hours, in a planned test. So these echoes come from the sea surface, which settles a doubt about depths read from them ([#2730](https://github.com/DenisSergeevitch/whales2human/pull/2730), [#2800](https://github.com/DenisSergeevitch/whales2human/pull/2800)). It says nothing about what whales do, and the progress bar is unchanged.*
+
 *Reviewed 2026-12-23 in [#2302](https://github.com/DenisSergeevitch/whales2human/pull/2302). No discovery changed. [T-2302](theories/failed/id-namesupport.md) Most offers lacked four clean references. Equal-volume agreement did not consistently improve the result. Row labels cannot verify source count.*
 
 *Reviewed 2026-12-23 in [#2312](https://github.com/DenisSergeevitch/whales2human/pull/2312). No discovery changed. [T-2312](theories/failed/id-namewindow.md) The 13-peak scan uses annotations to verify timing. No caller or interaction claim.*

@@ -25795,6 +25795,41 @@ Inspect timing.tsv for each test and estimates.tsv for the two
 methods. A blank means unavailable. The last command gives 13
 rank and energy comparisons, with ranks 1 and 10 on line 80.
 
+## What the echo of a click tells about the sea
+
+[Page](../discoveries/echo-and-waves.md) · [Plan](echo-and-waves/plan.md) · Output: [the test](echo-and-waves/compare.txt), [what we looked at afterwards](echo-and-waves/afterwards.txt), [the length by calculation](echo-and-waves/length.txt), [noise laid over quiet days](echo-and-waves/more_noise.txt), [made-up echoes](echo-and-waves/made_up.txt), [the second program](echo-and-waves/second.txt) · Tables: [tail of every encounter](echo-and-waves/waves.csv), [of every minute](echo-and-waves/pieces.csv), [weather](echo-and-waves/weather.csv), [weather of other hours](echo-and-waves/lags.csv), [noise](echo-and-waves/noise.csv) · Programs: [measure](echo-and-waves/smear.py), [weather](echo-and-waves/weather.py), [test](echo-and-waves/compare.py), [afterwards](echo-and-waves/afterwards.py), [calculation](echo-and-waves/length.py), [figure](echo-and-waves/figure.py)
+
+**The test needs no sound,** only the tables here, Python 3.10 or later, NumPy and SciPy. It takes a few seconds, the calculation of the length about a minute more.
+
+```sh
+cd experiments/echo-and-waves
+python3 compare.py waves.csv noise.csv weather.csv
+python3 afterwards.py
+python3 length.py
+```
+
+Expect [compare.txt](echo-and-waves/compare.txt), [afterwards.txt](echo-and-waves/afterwards.txt) and [length.txt](echo-and-waves/length.txt): +0.66 with the wind, +0.78 with the height of the waves, 2.05 times for a doubling of the steepness, 4.7 ms measured against 4.4 to 7.0 ms.
+
+**The weather again** needs numcodecs and reads about 2.5 GB from Google's public bucket ([SERA5G](../SOURCES.md#sera5g-hourly-wind-and-waves-of-era5)). The same values came out twice.
+
+```sh
+python3 weather.py waves.csv weather.csv
+python3 weather.py waves.csv lags.csv lags
+```
+
+**From the sound.** The same programs and versions as for [the fast calls](#fast-calls-and-diving-in-the-gulf-of-mexico), whose tables of calls are used. The programs read [NOAA's public bucket](../SOURCES.md#srhgom-gulf-rockhopper-recordings) and keep the levels around the encounters, about 4 GB.
+
+```sh
+cd experiments/gulf-fast-start && mkdir levels
+KEEP=levels python3 leaving.py around calls.csv looks.csv around.csv
+cd ../echo-and-waves
+KEEP=../gulf-fast-start/levels python3 smear.py pieces.pkl
+python3 smear.py table pieces.pkl waves.csv
+python3 noise.py waves.csv noise.csv
+KEEP=../gulf-fast-start/levels python3 second.py waves.csv pieces.csv weather.csv
+KEEP=../gulf-fast-start/levels python3 more_noise.py pieces.pkl waves.csv noise.csv
+```
+
 ## Another voice during the wearer's opening
 
 [T-631](../theories/failed/calling-listener.md) ·
