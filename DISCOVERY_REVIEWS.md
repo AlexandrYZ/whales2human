@@ -4482,6 +4482,8 @@ Reviewed 2026-12-25 in [#2920](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-24 in [#2735](https://github.com/DenisSergeevitch/whales2human/pull/2735). No discovery changed. The page [Hunting sperm whales keep their beat when air guns fire](discoveries/air-guns.md) now also says which smaller reactions the same limits rule out: 5 ms after every shot and a pause after one shot in 25, but not 4 ms and not one shot in 30. Asked after the verdict. The progress bar is unchanged.*
 
+Reviewed 2026-12-25 in [#2922](https://github.com/DenisSergeevitch/whales2human/pull/2922) by @eugeneasib. No discovery changed. [T-2922 · Can a dedicated one-or-more-than-one rule travel to earlier recordings?](theories/failed/seven-mark-count.md) This estimates annotation multiplicity given seven selected marks. Two rows may have a single caller. HEAR stays at 3/4.
+
 *Reviewed 2026-12-23 in [#2184](https://github.com/DenisSergeevitch/whales2human/pull/2184). No discovery changed and the progress bar is unchanged. A delay of a hunting sperm whale's next click by 20 ms after every air-gun shot is [ruled out](theories/current/air-gun-beat.md). Whether whales pause after shots is undecided by the rule fixed in advance. An unplanned look at more recordings says no.*
 
 2026-12-23 · @venglov · [#2367](https://github.com/DenisSergeevitch/whales2human/pull/2367) · No discovery changed. [A fifth-click warning](theories/failed/fifth-uncertainty.md) missed its forecast target and lost to rescaling all intervals on each date. Post hoc checks of calibration by date leave the verdict, listener check and progress bar unchanged.

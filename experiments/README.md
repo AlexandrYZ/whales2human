@@ -1018,6 +1018,10 @@ python3 -I experiments/ping-step/check.py Supplement_data.csv
 
 Expect `in window  162 expected  150.0 | p 0.258` and `VERDICT: undecided`. Fixed seeds, no manual step.
 
+## T-2922 · Can a dedicated one-or-more-than-one rule travel to earlier recordings?
+
+[T-2922 · Can a dedicated one-or-more-than-one rule travel to earlier recordings?](seven-mark-count/README.md) · [Result](../theories/failed/seven-mark-count.md)
+
 ## Push from outside
 
 [T-2507](../theories/current/push-from-outside.md) · [plan](push-from-outside/plan.md) · [program](push-from-outside/push.py), [output](push-from-outside/output.txt), [checks on made-up cases](push-from-outside/check-output.txt) · [chosen after the score](push-from-outside/after.py), [output](push-from-outside/after-output.txt) · [independent recount](push-from-outside/check.py), [output](push-from-outside/check.txt) · [after the review](push-from-outside/followup.py), [output](push-from-outside/followup.txt). Input: `data.zip` of [S2507D](../SOURCES.md#s2507d-dolphins-and-sonar-pings), unpacked into `CSV_DIR` outside this repository. `push.py` and `after.py` need numpy 2.x, the other two only Python 3.11 or newer.
