@@ -264,20 +264,102 @@ def lodo_score(records: list[tuple[str, str, float, float]]) -> tuple[float, flo
     return eq_gain, pooled_gain, date_gains, betas, sum(date_mae0) / len(date_mae0), sum(date_mae1) / len(date_mae1)
 
 
+def _bootstrap_within_cell_ols(
+    dates: list[str],
+    by_date: dict[str, list[tuple[str, float, float]]],
+    idxs_list: list[list[int]],
+) -> list[float]:
+    """Refit pooled within-cell OLS slope on each date-cluster bootstrap draw."""
+    d_stats: list[list[tuple[str, int, float, float, float, float]]] = []
+    for d in dates:
+        st: dict[str, list[float]] = defaultdict(lambda: [0, 0.0, 0.0, 0.0, 0.0])
+        for c, x, y in by_date[d]:
+            s = st[c]
+            s[0] += 1
+            s[1] += x
+            s[2] += y
+            s[3] += x * x
+            s[4] += x * y
+        d_stats.append([(c, int(v[0]), v[1], v[2], v[3], v[4]) for c, v in st.items()])
+
+    b_betas: list[float] = []
+    for idxs in idxs_list:
+        mults: dict[int, int] = defaultdict(int)
+        for i in idxs:
+            mults[i] += 1
+        agg: dict[str, list[float]] = defaultdict(lambda: [0, 0.0, 0.0, 0.0, 0.0])
+        for i, m in mults.items():
+            for c, n, sx, sy, sxx_d, sxy_d in d_stats[i]:
+                a = agg[c]
+                a[0] += m * n
+                a[1] += m * sx
+                a[2] += m * sy
+                a[3] += m * sxx_d
+                a[4] += m * sxy_d
+        tsxx = tsxy = 0.0
+        for n_c, sx_c, sy_c, sxx_c, sxy_c in agg.values():
+            tsxx += sxx_c - (sx_c * sx_c) / n_c
+            tsxy += sxy_c - (sx_c * sy_c) / n_c
+        b_betas.append(tsxy / tsxx if tsxx > 1e-12 else 0.0)
+    return b_betas
+
+
+def eval_per_cell_slopes(records: list[tuple[str, str, float, float]]) -> list[dict]:
+    """Compute per-cell OLS slope and date-cluster refit bootstrap 95% CI."""
+    by_cell: dict[str, list[tuple[str, str, float, float]]] = defaultdict(list)
+    for rec in records:
+        by_cell[rec[1]].append(rec)
+
+    out: list[dict] = []
+    for cell in sorted(by_cell, key=lambda c: (-len(by_cell[c]), c)):
+        crecs = by_cell[cell]
+        by_date: dict[str, list[tuple[str, float, float]]] = defaultdict(list)
+        for d, c, x, y in crecs:
+            by_date[d].append((c, x, y))
+        dates = sorted(by_date)
+        nd = len(dates)
+
+        mx = sum(r[2] for r in crecs) / len(crecs)
+        my = sum(r[3] for r in crecs) / len(crecs)
+        sxx = sum((r[2] - mx) ** 2 for r in crecs)
+        sxy = sum((r[2] - mx) * (r[3] - my) for r in crecs)
+        beta = sxy / sxx if sxx > 1e-12 else 0.0
+
+        rng_b = random.Random(SEED)
+        idxs_list = [[rng_b.randrange(nd) for _ in range(nd)] for _ in range(BOOT_B)]
+        b_betas = _bootstrap_within_cell_ols(dates, by_date, idxs_list)
+        b_betas.sort()
+
+        ctype, nc_s = cell.split("|", 1)
+        out.append({
+            "cell": cell,
+            "codatype": ctype,
+            "nclicks": int(nc_s),
+            "dates": nd,
+            "calls": len(crecs),
+            "beta": round(beta, 4),
+            "boot_ci95_beta": [
+                round(b_betas[int(0.025 * BOOT_B)], 4),
+                round(b_betas[int(0.975 * BOOT_B)], 4),
+            ],
+        })
+    return out
+
+
 def eval_subset(records: list[tuple[str, str, float, float]]) -> dict:
-    dates = sorted({d for d, _, _, _ in records})
+    by_date: dict[str, list[tuple[str, float, float]]] = defaultdict(list)
+    for d, c, x, y in records:
+        by_date[d].append((c, x, y))
+    dates = sorted(by_date)
     cells = sorted({c for _, c, _, _ in records})
     eq_gain, pooled_gain, d_gains, betas, eq_m0, eq_m1 = lodo_score(records)
 
-    # 95% date-cluster bootstrap CI for equal-date gain and LODO beta
+    # 95% date-cluster bootstrap CI for equal-date gain and refitted pooled within-cell OLS beta
     rng_b = random.Random(SEED)
     nd = len(dates)
-    b_gains: list[float] = []
-    b_betas: list[float] = []
-    for _ in range(BOOT_B):
-        idxs = [rng_b.randrange(nd) for _ in range(nd)]
-        b_gains.append(sum(d_gains[i] for i in idxs) / nd)
-        b_betas.append(statistics.median(betas[i] for i in idxs))
+    idxs_list = [[rng_b.randrange(nd) for _ in range(nd)] for _ in range(BOOT_B)]
+    b_gains = [sum(d_gains[i] for i in idxs) / nd for idxs in idxs_list]
+    b_betas = _bootstrap_within_cell_ols(dates, by_date, idxs_list)
     b_gains.sort()
     b_betas.sort()
 
@@ -336,13 +418,15 @@ def main() -> int:
     s782m_rows, h782 = load_s782m(args.s782m)
     s03_rows, h03 = load_s03(args.s03)
 
+    s782m_by_type_recs = filter_cells(s782m_rows, lambda r: f"{r['ctype']}|{r['nc']}")
     subsets = {
-        "S782M_BY_TYPE": eval_subset(filter_cells(s782m_rows, lambda r: f"{r['ctype']}|{r['nc']}")),
+        "S782M_BY_TYPE": eval_subset(s782m_by_type_recs),
         "S782M_BAL_BY_TYPE": eval_subset(filter_cells([r for r in s782m_rows if r["loc"] == "BAL"], lambda r: f"{r['ctype']}|{r['nc']}")),
         "S782M_HEL_BY_TYPE": eval_subset(filter_cells([r for r in s782m_rows if r["loc"] == "HEL"], lambda r: f"{r['ctype']}|{r['nc']}")),
         "S782M_BY_NC": eval_subset(filter_cells(s782m_rows, lambda r: str(r["nc"]))),
         "S03_BY_NC": eval_subset(filter_cells(s03_rows, lambda r: str(r["nc"]))),
     }
+    s782m_by_type_cells = eval_per_cell_slopes(s782m_by_type_recs)
 
     p1 = passes_gates(subsets["S782M_BY_TYPE"])
     p2 = passes_gates(subsets["S03_BY_NC"])
@@ -353,6 +437,7 @@ def main() -> int:
         "verdict": verdict,
         "hygiene": {"s782m": h782, "s03": h03},
         "subsets": subsets,
+        "s782m_by_type_cells": s782m_by_type_cells,
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
@@ -361,7 +446,8 @@ def main() -> int:
         print(
             f"  {name}: dates={s['dates']} cells={s['cells']} calls={s['calls']} "
             f"gain={s['eq_date_mae_gain']:+.5f} CI={s['boot_ci95_gain']} "
-            f"beta={s['median_beta']:+.4f} null_p95={s['null_p95_gain']:+.5f} p_null={s['p_null']:.4f}"
+            f"beta={s['median_beta']:+.4f} beta_CI={s['boot_ci95_beta']} "
+            f"null_p95={s['null_p95_gain']:+.5f} p_null={s['p_null']:.4f}"
         )
     return 0
 
