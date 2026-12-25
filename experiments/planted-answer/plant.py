@@ -162,6 +162,13 @@ def pairs(line):
     return out
 
 
+def clean(r):
+    """Is the coda written in full? Its gaps are all at least 1 ms, there are as many as its clicks ask for, and they add up to its duration."""
+    g = [float(r[k] or 0) for k in ICIS]
+    n = int(float(r["nClicks"]))
+    return 2 <= n <= 29 and min(g[:n - 1]) >= 0.001 and not any(g[n - 1:]) and abs(sum(g) - float(r["Duration"])) < 0.001
+
+
 def fits(line, c, d):
     after = [x.t for x in line if x.who == c.who and (x.t, x.row) > (c.t, c.row)]
     return not after or c.t + d + 0.05 <= min(after)
@@ -190,7 +197,8 @@ def run(tables, kind, share, seed, sham):
                 a[j]["TsTo"] = repr(round(round(c.t, 4) + (float(a[j]["TsTo"]) - old), 4))
     else:
         both = [(x, y, v) for v in (found[k] for k in sorted(found)) for x, y in pairs(v)]
-        other = [(x, y, v) for x, y, v in both if b[x.row]["guy_coda_type"] != b[y.row]["guy_coda_type"]]
+        whole = {i for i, r in enumerate(b) if clean(r) and all(clean(a[j]) for j in back[i])}
+        other = [(x, y, v) for x, y, v in both if b[x.row]["guy_coda_type"] != b[y.row]["guy_coda_type"] and {x.row, y.row} <= whole]
         done, copies = set(), []
         for x, y, v in other:
             if y.row not in done and x.row not in done and rng.random() < share and fits(v, y, x.d):
@@ -203,7 +211,7 @@ def run(tables, kind, share, seed, sham):
             place = {c.row: v for v in found.values() for c in v}
             coda = {c.row: c for v in found.values() for c in v}
             for x, y in copies:
-                order = [c for c in place[y] if c.row not in used and c.row not in sources and b[c.row]["guy_coda_type"] != b[x]["guy_coda_type"]
+                order = [c for c in place[y] if c.row in whole and c.row not in used and c.row not in sources and b[c.row]["guy_coda_type"] != b[x]["guy_coda_type"]
                          and fits(place[y], c, coda[x].d)]
                 if order:
                     c = r2.choice(order)

@@ -37,20 +37,20 @@ S01 and S19A hold the same whales. 3,799 of the 3,840 codas of S01 are found in 
 
 **In time.** In each recording go through the codas in time order. A *chance* is a coda A after which no other whale starts within 4 s, and one does within 60 s. With a chance of `share`, that next coda of the other whale is moved forward. It then starts 2 to 4 s after the start of A (evenly drawn). It is not moved if it would come less than 0.3 s after the end of its own whale's previous coda. A coda is moved once at most. Nothing is added or lost.
 
-**In kind.** For a coda A and the next coda B of another whale within 60 s, where the two have different types: with a chance of `share`, B gets the click gaps of A (each changed by about 1%), its number of clicks, duration and type, unless B would then run into its whale's next coda. A coda serves once.
+**In kind.** For a coda A and the next coda B of another whale within 60 s, where the two have different types: with a chance of `share`, B gets the click gaps of A (each changed by about 1%), its number of clicks, duration and type, unless B would then run into its whale's next coda. A coda serves once. Codas that are not written in full (a gap under 1 ms, gaps too many or too few, or a duration that is not their sum) neither give nor take.
 
 | `share` | Moved in time | of all 3,526 codas in company | Copied in kind | of 3,526 |
 | ---: | ---: | ---: | ---: | ---: |
-| 0.1 | about 118 | 1 in 30 | about 139 | 1 in 25 |
-| **0.3** | about 375 | **1 in 9** | about 344 | **1 in 10** |
-| 0.6 | about 803 | 1 in 4 | about 547 | 1 in 6 |
-| 1 | about 1,734 | 1 in 2 | 705 | 1 in 5 |
+| 0.1 | about 118 | 1 in 30 | about 129 | 1 in 27 |
+| **0.3** | about 375 | **1 in 9** | about 324 | **1 in 11** |
+| 0.6 | about 803 | 1 in 4 | about 512 | 1 in 7 |
+| 1 | about 1,734 | 1 in 2 | 664 | 1 in 5 |
 
 **The sham.** The same number of codas in the same recordings is moved by the same seconds, or gets the same rhythms, but at codas drawn at random. So the totals change alike and only the link is missing. At share 1 up to 7% of the moves find no room and are left out.
 
 Five plants and five shams for each size on the pages that ask "this", three and three on the others.
 
-**Mended on 25 December, after the first runs were started and before any result was read.** The first version linked the two tables by click rhythm only. 63 codas with a gap written differently were then moved in S19A and not in S01, and programs that compare the tables stopped. I saw this in their error messages, threw all planted runs away and changed the link and the numbers here. Nothing else was changed.
+**Mended on 25 December, after the first runs were started and before any result was read.** The first version linked the two tables by click rhythm only. 63 codas with a gap written differently were then moved in S19A and not in S01, and programs that compare the tables stopped. I saw this in their error messages, threw all planted runs away and changed the link and the numbers here. A second fault showed the same way: a coda with broken gaps could be copied into a good row, and programs that check the marks stopped. Broken codas are now left out, and the runs of the plant in kind began anew. Nothing else was changed.
 
 ## Which pages
 
