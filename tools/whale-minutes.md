@@ -80,10 +80,10 @@ Times are UTC. A recording belongs to the hour and the day in which it begins. M
 | | `pulses` | time between the pulses inside a click, ms. It grows with the length of the whale. Empty if it is not clear, with fewer than 60 clicks, if the clicks are not nearly those that we had followed while we listened, and always at 8 kHz. 7,452 whales have it |
 | `minutes` | `minute` | counted from the beginning of the recording, the first is 0. The first and the last minute of a track are often not full, and the last one of a recording can be short. A half minute at the end is left out, so the clicks of the minutes can add up to less than those of the whale |
 | | `clicks`, `interval`, … | the same for this minute alone. A whale can be silent in it: then `clicks` is 0, and the bearing is worked out from the half minutes around it. An interval belongs to the minute in which it ends, and `interval` needs 5 steady ones |
-| `pairs` | `a`, `b` | the numbers of the two whales. Each two are there once, the lower number first |
-| | `side` | how far to the side of `a` whale `b` is, by their bearings, degrees from -180 to 180 |
-| | `angle` | the angle between their directions, height included, degrees |
-| | `metres`, `deeper` | how far apart they are, and by how much `b` is deeper than `a`, m. Empty unless both have a depth and a range in this minute |
+| `pairs` | `a`, `b` | the numbers of the two whales in this recording, the lower one first. Each two are there once for a minute |
+| | `side` | bearing of `b` less that of `a`, from -180 to 180, degrees |
+| | `angle` | the angle between their directions from the recorder, with bearing and height, degrees |
+| | `metres`, `deeper` | the straight distance between them, depth included, and the depth of `b` less that of `a`, m. Empty unless both have a depth and a range in this minute |
 | `slow` | `begin`, `end`, `clicks` | first and last slow click, s from the beginning of the recording, and how many |
 | | `gap`, `scatter` | usual time between them (of gaps from 3.5 to 9 s), s, and by which share a gap differs from those around it |
 | `days.csv` | `with_pulses`, `jasco_…`, `kind` | how many of the whales of the day have `pulses`. For the others see [below](#are-they-all-sperm-whales) |
@@ -92,15 +92,15 @@ Times are UTC. A recording belongs to the hour and the day in which it begins. M
 | | `lean`, `toward` | how far the upright arm leans, degrees, and on which bearing the true upright lies. 0 also where we could not measure it |
 | `moved.csv` | `from`, `lean`, `toward` | the same for a recorder that leaned another way from this day on |
 
-### Who was beside whom?
+### Which whales clicked in the same minute?
 
-**Two whales of one recording need not have been there at the same time.** Of the 17,503 pairs that the rows of `whales` make within a recording, 4,655 never click in the same minute. So ask `pairs`, which has nothing but shared minutes ([program](../experiments/whale-minutes/pairs.py)):
+**Two whales of one recording need not have been there at the same time.** The rows of `whales` make 17,503 pairs within a recording, and 4,314 of them were never followed at the same time. So ask `pairs`, which has only minutes in which both clicked ([program](../experiments/whale-minutes/pairs.py)):
 
 ```python
 together = table("pairs").groupby(["recorder", "recording", "a", "b"]).agg(minutes=("minute", "size"), angle=("angle", "median"), metres=("metres", "median"))
 ```
 
-These are 12,848 pairs in 2,970 recordings, and 4,814 of them have a distance. Nothing is left out for you: take the days and recordings that you trust, and ask for an angle at which two directions are surely two whales. In 739 pairs the middle angle is under 6 degrees. A distance is as rough as the depths and ranges of both ([below](#what-the-tables-cannot-say)).
+These are 12,848 pairs in 2,970 recordings, and 4,814 of them have a distance. Another 341 pairs were followed together and are not in it. 275 of them share only a half minute at the end of a track, which `minutes` leaves out, and in the shared minutes of the other 66 one of the two is silent. Nothing is left out because of the day, the recording or the angle. So take those that you trust, for both whales. No angle proves two animals, and in 739 pairs the middle one is under 6 degrees. The same minute is not the same second. And a distance is as rough as the depths and ranges of both ([below](#what-the-tables-cannot-say)).
 
 ## Are they all sperm whales?
 
