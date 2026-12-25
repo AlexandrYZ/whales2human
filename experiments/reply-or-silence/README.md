@@ -21,6 +21,15 @@ python3 -I experiments/reply-or-silence/check.py "$T" "$out/cases.csv"   # resul
 
 `check.py` imports nothing from the scorer. It rebuilds the 495 cases, their outcomes and cues and compares each with the scorer's case file. The case file has one row per call and stays private.
 
+## Details the plan leaves implicit
+
+Added after review. The plan is unchanged and so are the numbers.
+
+- **Permutation.** `reply.py` draws each within-date permutation with `random.sample` (seed 20261225, 9,999 draws) and reports p = (b + 1) / (B + 1), where b counts draws at least as negative as the real link. `random.shuffle` under the same seed gives about .16 instead of .1524. The verdict is the same.
+- **Rule 7.** Disputed credit compares the corresponding gaps of two calls credited to the wearer on two tags of a date, each within 2 ms. It does not compare start times, which are local to each tag. A match is the same gap pattern, not acoustic proof of one caller.
+- **Release times.** Flags in recorder seconds, copied from [`dive.py`](../dive.py) through [coda-boundary/score.py](../coda-boundary/score.py): `061b` 26830, `078a` 35600, `085a` 34260, `090b` 32485, `106a` 30655, `106b` 32175, `114b` 23390, `119a` 33470, `119b` 31620.
+- **Columns read.** `Tag`, `REC`, `Whale`, `Focal`, `IDN`, `TsTo`, `nClicks` and the click intervals. `Tag` is read only to drop the `sw133b` rows without a role. The tag and date of a call are characters 3 to 6 of `REC`. `Date` and `Name` are not read.
+
 | File | What it is |
 | --- | --- |
 | [plan.md](plan.md) | Rules, decision and amendment A, all before scoring. |

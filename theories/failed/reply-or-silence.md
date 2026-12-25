@@ -66,9 +66,9 @@ None changes the picture. Gains in held-out error for the primary cue:
 
 - **On these tags B started within 5 s after 191 of 426 calls by another voice (45%) when it had called in the last minute.** That base rate is the thing to beat.
 - Weighting every date equally can make a test blind when one date holds two thirds of the cases. Check with planted effects before scoring, not after.
-- The opening forecasts the call's own length ([T03](anticipated-ending.md)). Three listener tests have now found no use of it: for when B starts, for how long B then calls ([#2505](https://github.com/DenisSergeevitch/whales2human/pull/2505)), and for whether B starts.
+- The opening forecasts the call's own length ([T03](anticipated-ending.md)). Adding that forecast did not improve the prediction of B's start time there, and here its error did not predict whether B starts. Neither test shows whether B uses the information.
 
-**Next decisive test.** New encounters where the second whale carries its own tag, so that its silence is known. With about 400 cases outside any one date, a 10-point difference becomes visible.
+**Next decisive test.** New encounters where the second whale carries its own tag, so that its silence is known. The 426 development cases here found a planted 10-point difference in only 89 of 200 tries, so a test of that size needs clearly more cases. How many was not computed.
 
 ## Limits
 
@@ -76,4 +76,5 @@ None changes the picture. Gains in held-out error for the primary cue:
 - A zero is "no start marked". The 60 s rule lowers the risk that the wearer was simply not annotated. It does not remove it.
 - Roles are the source authors' labels. No A call has a verified caller, and we do not know that B heard A.
 - The cue uses A's complete length, so it exists only at A's last click. A listener that reacts to the ending before the last click is not tested.
+- The planted runs draw every case independently. An independent audit of this PR counts the 495 cases in 54 recordings, with 50 wearer starts shared by more than one case. The 183 of 200 for a 20-point difference is therefore an upper estimate, and no smaller effect is excluded.
 - `sw061b` holds 65% of the development cases. The later panel has 69 cases and no date above 17.
