@@ -159,3 +159,42 @@ with external D as in #794. No source recordings or new data requests.
   ties and shifts admissible under each comparison. Additional diagnostics
   cannot change the main decision. The matched 1 ms shift screen
   concerns the focal pair only. Do not interpret it as full reselection.
+
+## After the first results
+
+[First output](first.txt) was made with S07 still absent, before the
+following diagnostics. A synthetic check initially expected .040 s of
+admissible shifts, forgetting that each 0–1 ms sliver is excluded.
+Corrected the fixture to .038 before scoring. We found 46 witnesses and
+70 removable rows. The fixed 1.33 crossing uses 56. Only dropping
+061b prevents it in the date checks. All 70 real merges give 1.041.
+Independent budget checks already found that 14 well-chosen new
+protections or any 15 suffice on fixed clocks. Record this as a
+follow-up, not a selection rule fixed in the original plan.
+
+Two limits motivate more work. Threshold 1.33 may change with the data.
+Also a set of mathematically admissible cuts need not resemble real
+single calls. Before calculating either extra comparison:
+
+1. Use the published T-2357 answer-only simulator, its original 150 ms
+   floor, seeds ('primary' for all panels), tuning and 1000 final draws.
+   Restore original local voice numbers for its simulated history only.
+   Match its original unedited control first. Refit after merging all
+   70, only wearer-first, all except those on 061b with that date out
+   of both data and simulation, and the unedited smaller panel.
+   Reapply screens after changes. Also do the 56-row crossing example
+   (smallest expected contribution first, ties to 10 decimal places
+   by CSV line). Report failures to match the two flanks and counts
+   within 3%. Do not interpret a post-selection tail area as a test.
+2. Check temporal overlap with other wearer calls. Compare merged
+   strings of the 70 and isolated calls on the same tag with the same
+   count and duration within a factor 1.5. Apply the merged ordering
+   of role labels to lone strings. Require the artificial halves to
+   pass the pairwise screen, near-start and no-witness rules. Compare
+   median absolute log change between successive gaps **after the
+   first gap**, using the median over each matched set. Repeat
+   allowing other tags on other dates. Limit conclusions to support
+   and description. The absence of a match cannot rule out one whale.
+3. Publish which rows need verification to restore the benchmark
+   under fixed clocks. Show minimum further protections after the
+   optional stereo comparison. No new significance vote.
