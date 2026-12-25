@@ -2,6 +2,7 @@
 
   python3 check.py              the tables of this folder against published paces, pulses, slow clicks and depths. A minute, needs only this repository
   python3 check.py clicks OUT   what listen.py kept in OUT, with the arrays of #2069, against its starts and stops: are the clicks the same?
+  python3 check.py directions OUT   how far apart are the directions that the arrays of #2069 and ours give for the same clicks of whales?
 
 The published whales were told apart with other verticals and with echoes among their clicks, so theirs and ours have no common number. A published whale counts as found if
 one of ours in the same recording, heard for half of the same time, has the same pace within 2%. Beside it stands how often a whale of the next recording has it."""
@@ -180,10 +181,65 @@ def clicks(kept):
         )
 
 
+# ---------------------------------------------------------------- directions
+
+
+def turned(job):
+    """Heights and bearings of the same clicks with both arrays, up to 300 clicks of whales in a recording. Neither array knows north, and #2069 did not claim to tell up from down
+    or left from right. So the best mirror and turn is taken out before: the nearest rotation or reflection between both shapes, then the shortest turn that makes the verticals one"""
+    import numpy as np
+
+    sys.path[:0] = [str(HERE)]
+    import listen
+    from listen import far, lander
+
+    recorder, paths, theirs = job
+    ours, rays = listen.ARRAYS[recorder], []
+    for p in paths:
+        with np.load(p) as z:
+            d = z["d"]
+        c, _ = lander.directions(d, ours, 14)
+        c = c[c[:, 8] < far.KHZ]
+        rays.append(c[np.random.default_rng(0).permutation(len(c))[:300], 2:5].astype(float))
+    raw = np.concatenate(rays)
+    a, b = ((raw @ q["T"].T) for q in (ours, theirs))
+    a, b = (v / np.linalg.norm(v, axis=1)[:, None] for v in (a, b))
+    left, _, right = np.linalg.svd(theirs["T"] @ np.linalg.inv(ours["T"]))
+    turn = left @ right
+    b, up = b @ turn, theirs["up"] @ turn
+    down = up @ ours["up"] < 0
+    up = -up if down else up
+    axis, cos = np.cross(up, ours["up"]), up @ ours["up"]
+    k = np.array([[0, -axis[2], axis[1]], [axis[2], 0, -axis[0]], [-axis[1], axis[0], 0]])
+    b = b @ (np.eye(3) + k + k @ k / (1 + cos)).T
+    height = [np.degrees(np.arcsin(np.clip(v @ ours["up"], -1, 1))) for v in (a, b)]
+    flat = [v - np.outer(v @ ours["up"], ours["up"]) for v in (a, b)]
+    flat = [v / np.linalg.norm(v, axis=1)[:, None] for v in flat]
+    bearing = np.degrees(np.arccos(np.clip((flat[0] * flat[1]).sum(1), -1, 1)))
+    low = [100 * np.mean(h < -5) for h in height]
+    return recorder, len(paths), len(raw), down, np.median(abs(height[0] - height[1])), np.median(bearing), low
+
+
+def directions(kept):
+    import numpy as np
+
+    arrays = json.loads((OTHER / "start-stop/array.json").read_text()) | json.loads((OTHER / "start-stop/others-array.json").read_text())
+    jobs = []
+    for r in rows(HERE / "recorders.csv"):
+        paths = sorted((pathlib.Path(kept) / r["recorder"]).glob("*Z.npz"))
+        jobs += [(r["recorder"], paths, {k: np.array(v) for k, v in arrays[r["recorder"]].items()})] if paths else []
+    print(
+        "recorder, recordings, clicks | half of them move by more than, in height and in bearing | clicks more than 5 degrees below the horizon, #2069 and here"
+    )
+    with multiprocessing.Pool(2) as pool:
+        for recorder, n, clicks_, down, height, bearing, (here, there) in sorted(pool.imap_unordered(turned, jobs), key=lambda v: -v[4] - v[5]):
+            print(f"{recorder:12s} {n:5d} {clicks_:7d} | {height:4.0f} {bearing:4.0f} | {there:3.0f}% {here:3.0f}%{'  upside down' if down else ''}")
+
+
 if __name__ == "__main__":
     if len(sys.argv) == 1:
         tables()
-    elif sys.argv[1] == "clicks" and len(sys.argv) == 3:
-        clicks(sys.argv[2])
+    elif sys.argv[1] in ("clicks", "directions") and len(sys.argv) == 3:
+        (clicks if sys.argv[1] == "clicks" else directions)(sys.argv[2])
     else:
         sys.exit(__doc__)
