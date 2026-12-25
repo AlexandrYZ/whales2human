@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 
 SEED = 20261224
+HALF = bool(os.environ.get("W2H_HALF"))
 
 
 class Done(BaseException):
@@ -68,6 +69,8 @@ def pulse(t, start, rise, hold_until, back_until):
 
 
 def displacement(r, lo=60, hi=300):
+    if HALF:                       # check of the plan, section 10: half the range
+        hi = (lo + hi) / 2
     return r.uniform(lo, hi) * r.choice([-1, 1])
 
 

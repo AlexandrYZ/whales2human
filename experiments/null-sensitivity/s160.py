@@ -100,7 +100,7 @@ def quiet(f, *a, **k):
 
 
 def shifts(r):
-    return [int(r.integers(10, 41)) * int(r.choice([-1, 1])) for _ in PAIRS]
+    return [int(r.integers(10, 26 if core.HALF else 41)) * int(r.choice([-1, 1])) for _ in PAIRS]
 
 
 def check_files(program, prefix):

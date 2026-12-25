@@ -16,4 +16,7 @@ def plan(test, extend=False):
 
 if __name__ == "__main__":
     test = sys.argv[1]
+    if core.HALF:
+        core.drive(test, [(c, 200) for c in importlib.import_module(test).HEAD], f"res/{test}-half.csv", int(sys.argv[2]))
+        raise SystemExit
     core.drive(test, plan(test, "extend" in sys.argv), f"res/{test}.csv", int(sys.argv[2]))

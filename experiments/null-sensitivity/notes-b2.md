@@ -22,3 +22,4 @@ Test number 10. All bullets 24 December 2026.
 
 - 2026-12-24 · S was stored from 200 zero-dose worlds before any planting and not changed since.
 - 2026-12-24 · Pass rates seen: 25 worlds each of `r.20` and `r.40`, 40 of `zero`, and the 40 mixed worlds of the short-run check (run twice). Nothing was tuned to them.
+- 2026-12-25, after the internal review · Answers come 10, 11 or 12 minutes after the buzz minute, as planned. The program scores the minutes 11 to 13 after it, so a third of the answers fall outside. Not changed.

@@ -1,103 +1,104 @@
 # T-NEW · Which "no" about a listener's next move can we believe?
 
-**Ten tests here asked whether one whale's sound foretells what another whale does next. All said no. We gave the tests whales that do answer, and most of the tests still said no.**
+**Ten tests here asked whether one whale's sound foretells what another whale does next. All said no. We gave them whales that do answer, and most of the time they still said no.**
 
-- **Every whale answers every call, with a move of ordinary size:** no test says yes in 80% of the worlds under both ways of counting. Two do so under one of the two.
+- **Every whale answers, with a move of ordinary size:** no test says yes in 80% of the worlds under both ways of counting. Two do under one of them.
 - **Half of the answers:** no test reaches 80% under either.
-- **Four rejections say almost nothing.** [Pitch after a fast opening](../failed/recipient-pitch.md), [roll](../failed/recipient-roll.md), [depth after an *a* coda](../failed/vowel-move.md) and [depth after a speeding opening](../failed/depth-order.md) mostly reject the idea when it is true.
-- **Three do speak against a common answer.** [Swimming towards the depth of a feeding buzz](../failed/buzz-depth-target.md) and [a flatter posture](../failed/level-pitch.md) would look different if half of the answers came. [Nose and click rhythm](../failed/pitch-neighbour.md) would if all came. None speaks against an answer to one call in five.
+- **Four rejections tell us almost nothing.** [Pitch after a fast opening](../failed/recipient-pitch.md), [roll](../failed/recipient-roll.md), [depth after an *a* coda](../failed/vowel-move.md) and [depth after a speeding opening](../failed/depth-order.md) mostly reject the idea when it is true.
+- **One result speaks against an answer in all the checks we made**, and only if every call is answered: [nose and click rhythm](../failed/pitch-neighbour.md). [Swimming towards a feeding buzz](../failed/buzz-depth-target.md) and [a flatter posture](../failed/level-pitch.md) seem to at first, but this hangs on whales that may have been far apart, and on one day.
 
-No verdict of a page changes, and nothing here shows that whales do or do not listen. **One of our own stop rules was met**, so we give the numbers of each test and no overall count of good and bad tests ([below](#where-our-own-plan-failed)).
+**Our own plan failed one of its checks**, and for that case it asked for no table of verdicts. So these are readings of single tests, given with their numbers, and provisional ([why](#where-our-own-plan-failed)). No page changes its verdict. Nothing here shows that whales do or do not listen.
 
-@solucas1 with Claude Code · [#NEW](https://github.com/DenisSergeevitch/whales2human/pull/NEW) · 25 December 2026 · exploratory audit of tests on spent dates · Design and internal review: Claude Fable 5.2, code: Claude Opus 5.6 · [Plan and amendments, committed before the scores](../../experiments/null-sensitivity/plan.md) · [All cells](../../experiments/null-sensitivity/output.txt) · [Replay](../../experiments/README.md#null-sensitivity)
+@solucas1 with Claude Code · [#NEW](https://github.com/DenisSergeevitch/whales2human/pull/NEW) · 25 December 2026 · exploratory audit of tests on spent dates · Design and internal review: Claude Fable 5.2, code: Claude Opus 5.6 · [Plan and amendments, committed before the scores](../../experiments/null-sensitivity/plan.md) · [All cells with intervals](../../experiments/null-sensitivity/output.txt) · [Replay](../../experiments/README.md#null-sensitivity)
 
 ## Why
 
-Of the pages here that failed, [at most a third](fair-chance.md) could have found an effect of plausible size, judged from their text. [T-2103](reply-power.md) then planted effects in twenty tests of *replies*, and [T-891](injected-response.md) in three tests of movement. The [summary of 318 listener pages](listener-summary.md) asks for the same before anything else is tried on the old tags. These ten had never been checked, and none says what size it could see.
+Of the pages here that failed, [at most a third](fair-chance.md) could have found an effect of plausible size, judged from their text. [T-2103](reply-power.md) then planted effects in twenty tests of *replies*, and [T-891](injected-response.md) in three tests of movement. The [summary of 318 listener pages](listener-summary.md) asks for the same before anything else is tried on the old tags. None of these ten pages says what size it could see.
 
 **How the ten were chosen.** By a rule written before any count: another whale's sound as the cue, a move or the feeding of the tagged listener as the outcome, a decision rule fixed in a plan, no stated size, inputs that can be downloaded, and one test for each kind of move, sound and place. The [plan](../../experiments/null-sensitivity/plan.md) lists what was left out and why.
 
 ## How it was done
 
-1. **The programs are the original ones, unedited.** All ten give their published number to the last digit. Our data reach them through a changed file reader.
-2. **An answer is added to the raw record of the listener**: pitch, roll, depth, acceleration or feeding minutes. For example the nose goes down by 4° within 2.5 s of the call and comes back after 20 s. A whale can answer again after 10 s.
-3. **The size is an ordinary move**: the middle size of what the whales did anyway in the time that the test scores. For two tests it is a halving of the turn or tilt, for the jerk a jump that only 5% of moments reach, for feeding one extra feeding minute after each fifth buzz.
-4. **All, half or a fifth of the calls** get an answer.
+1. **The programs are the original ones, unedited.** All ten give their published number to the last digit. Our data reach them through a changed file reader. A run stops once its verdict is settled, which changed no verdict in 40 worlds per test.
+2. **An answer is added to the raw record of the listener**: pitch, roll, depth, acceleration or feeding minutes. For example the nose goes down within 2.5 s of the call and comes back after 20 s.
+3. **The size is an ordinary move**: the middle size of what the whales did anyway in the time that the test scores. Turning and tilt are halved, the jerk is a jump that only 5% of moments reach, and feeding gets one extra minute after each fifth buzz minute.
+4. **"All" means that every whale answers, at most once in 10 s.** Codas come every few seconds, so in five of the tests only 37 to 66% of the scored calls get an answer of their own. Some others fall into the way back from an earlier one. The table shows what arrives on average.
 5. **Two ways of counting.** *Moved:* the listener's record is first shifted by one to five minutes (10 to 40 minutes for buzzes), so that no real answer is left. *In place:* the answer is added to the real record, which assumes that it holds none.
 6. Then the test's own rule decides, on 200 to 2,000 worlds for each cell.
 
 ## Result
 
-How often each test says **yes**, in percent, when all / half / a fifth of the calls are answered.
+How often each test says **yes**, in percent, when all / half / a fifth of the calls are answered. The planted size is the one of the moved worlds.
 
-| Test | Moved: all / half / fifth | In place: all / half / fifth |
-| --- | ---: | ---: |
-| [buzz-depth-target](../failed/buzz-depth-target.md) · towards the depth of a feeding buzz | 32 / 1 / 0 | 43 / 0 / 0 |
-| [level-pitch](../failed/level-pitch.md) · flatter posture after shrinking gaps | 9 / 1 / <1 | <1 / 0 / 0 |
-| [pitch-neighbour](../failed/pitch-neighbour.md) · nose follows the rhythm of the other's gaps | 74 / 38 / 4 | 100 / 0 / 0 |
-| [turn-window](../failed/turn-window.md) · less turning after a coda | 55 / 21 / 5 | 0 / 0 / 0 |
-| [delayed-motion](../failed/delayed-motion.md) · a jerk 4 to 6 s after a coda | 99 / 74 / 21 | 4 / 0 / 0 |
-| [delayed-buzz](../failed/delayed-buzz.md) · own feeding 10 to 12 min after a buzz | 10 / 5 / 2 | 0 / 0 / 0 |
-| [recipient-pitch](../failed/recipient-pitch.md) · nose down after a fast opening | 2 / 0 / <1 | 0 / 0 / 0 |
-| [recipient-roll](../failed/recipient-roll.md) · roll after a slow opening | <1 / <1 / <1 | 0 / 0 / 0 |
-| [vowel-move](../failed/vowel-move.md) · deeper after an *a* coda | 6 / 4 / 4 | 0 / 0 / 0 |
-| [depth-order](../failed/depth-order.md) · deeper after an opening that speeds up | 1 / <1 / <1 | 0 / 0 / 0 |
+| Test | Planted answer | What arrives on average | Yes, moved | Yes, in place |
+| --- | --- | --- | ---: | ---: |
+| [buzz-depth-target](../failed/buzz-depth-target.md) · towards the depth of a feeding buzz | 70 m, at most 90 m | 33 m | 32 / 1 / 0 | 43 / 0 / 0 |
+| [level-pitch](../failed/level-pitch.md) · flatter posture after shrinking gaps | tilt halved | 8° flatter | 9 / 1 / <1 | <1 / 0 / 0 |
+| [pitch-neighbour](../failed/pitch-neighbour.md) · nose follows the rhythm of the other's gaps | 3.3° for each step of the rhythm | 2.2° | 74 / 37 / 4 | 100 / 0 / 0 |
+| [turn-window](../failed/turn-window.md) · less turning after a coda | turning halved | about 21% less turning | 55 / 21 / 5 | 0 / 0 / 0 † |
+| [delayed-motion](../failed/delayed-motion.md) · a jerk 4 to 6 s after a coda | one jolt of 1 s | a jerk in 21 more calls of 100 | 99 / 74 / 21 | 4 / 0 / 0 † |
+| [delayed-buzz](../failed/delayed-buzz.md) · own feeding 11 to 13 min after a buzz | a feeding minute after each fifth buzz minute | 5 more feeding minutes in 100 | 10 / 5 / 2 | 0 / 0 / 0 † |
+| [recipient-pitch](../failed/recipient-pitch.md) · nose down after a fast opening | 1.9° down | 0.9° | 2 / 0 / <1 | 0 / 0 / 0 † |
+| [recipient-roll](../failed/recipient-roll.md) · roll after a slow opening | 4.3° roll | rolls of 10° in 2 more calls of 100 | <1 / <1 / <1 | 0 / 0 / 0 |
+| [vowel-move](../failed/vowel-move.md) · deeper after an *a* coda | 0.21 m deeper | 0.14 m | 5 / 5 / 4 | 0 / 0 / 0 |
+| [depth-order](../failed/depth-order.md) · deeper after an opening that speeds up | 0.52 m deeper | 0.14 m | 1 / <1 / <1 | 0 / 0 / 0 |
 
-With nothing planted, the tests say yes in at most 4.5% of the moved worlds.
+With nothing planted, the tests say yes in at most 4.7% of the moved worlds. **All worlds share the same few days and whales.** They say what these records could show, not what new ones would.
 
-**In place is the kinder reading of the real data and often the harder one for the test.** Whales near calls roll and dive more than the same whales minutes later. The roll test meets a roll of 10° or more in 48% of its real cases and in 26% of the moved ones.
+**In place** there is only one record, the real one, so it asks whether the published result would have flipped. The planted moves are larger there (pitch 4° instead of 2°, *a* codas 1.3 m instead of 0.2 m), because whales near calls roll and dive more than the same whales minutes later. A roll of 10° or more comes in 48% of the real cases and in 26% of the moved ones. † The real record is unlike the moved ones even without an answer, so our plan does not trust the in-place numbers of this test.
 
 ## Does the published number speak against an answer?
 
-A test can be too weak to say yes, and its number can still be too low for a world with answers. So we ask how many worlds score as low as the published number, in percent. We drew the line at 5%.
+A test can be too weak to say yes, and its number can still be too low for a world with answers. So we ask how many moved worlds score **as low as the published number**, in percent. Our line was 5%.
 
-| Test | No answer | All | Half | Fifth | Reading |
-| --- | ---: | ---: | ---: | ---: | --- |
-| buzz-depth-target | 54 | 0 | <1 | 10 | against half or more |
-| level-pitch | 27 | 0 | 1 | 12 | against half or more |
-| pitch-neighbour | 39 | 0 | 5 | 31 | against all |
-| turn-window | 0 | 0 | <1 | 0 | not readable |
-| delayed-motion | <1 | 0 | 0 | 0 | not readable |
-| delayed-buzz | 2 | <1 | 1 | 1 | not readable |
-| recipient-pitch | 98 | 95 | 98 | 98 | open * |
-| recipient-roll | 3 | 5 | 4 | 3 | open |
-| vowel-move | 53 | 54 | 55 | 52 | open |
-| depth-order | 54 | 16 | 34 | 47 | open |
+| Test | No answer | All | Half | A fifth |
+| --- | ---: | ---: | ---: | ---: |
+| buzz-depth-target | 54 | 0 | <1 | 10 |
+| level-pitch | 27 | 0 | 1 | 12 |
+| pitch-neighbour | 39 | 0 | 6 | 31 |
+| turn-window † | 0 | 0 | <1 | 0 |
+| delayed-motion † | <1 | 0 | 0 | 0 |
+| delayed-buzz † | 2 | <1 | 1 | 1 |
+| recipient-pitch † | 98 | 95 | 98 | 98 |
+| recipient-roll | 3 | 5 | 4 | 3 |
+| vowel-move | 54 | 56 | 54 | 52 |
+| depth-order | 54 | 16 | 34 | 47 |
 
-- **Speak against it:** towards the buzz and flatter posture, if at least half of the calls are answered. Nose and rhythm, if all are.
-- **Open:** pitch, roll, and the two depth tests. Worlds with answers look like worlds without. Pitch (*) also scored higher than 98% of the worlds without an answer, so its real minutes differ from the moved ones too.
-- **Not readable:** turning, the jerk and delayed feeding. Their published number lies outside nearly all worlds *without* an answer. So the real minutes differ from the moved ones by more than an answer, and the comparison is not fair.
-
-**What "towards the buzz" excludes.** Each deep listener swims about 70 m, at most 90 m, towards the depth of its companion's buzz within two minutes. That is a large move. With 5 m, the step its rule asks for, 32% of the worlds score as low as the real one. The pairs of this test were not all together: only one has [good evidence](../failed/norway-pair-separation.md) of having been close. If the others could not hear each other, the "no" is about fewer whales.
+- **Nose and rhythm** speaks against an answer to all calls, also with its largest day left unanswered (1.5%). Half of the calls answered would look like this in 5%.
+- **Flatter posture** depends on 31 March 2015. If the whale of that day does not answer, 15% of the worlds with answers score as low.
+- **Towards the buzz** depends on who could hear whom. Only one of its four pairs has [good evidence](../failed/norway-pair-separation.md) of having been close. If only that pair answers, 7% of the worlds score as low, just over our line, and 16% with half of the answers. And the planted move is large: with 5 m, the step its rule asks for, 32% score as low.
+- **Roll, and the two depth tests:** worlds with answers look like worlds without. They say nothing either way.
+- **† Turning, the jerk, delayed feeding and pitch:** the published number lies outside the middle 95% of the worlds *without* an answer. The real minutes differ from the moved ones by something else, so the comparison is not fair. Roll is just inside. For pitch the number is unusually **high**. Taken alone, that leans towards a difference at the true time, not against one.
 
 ## Why the tests miss answers that are there
 
 - **The answer has to beat the whale's own habits on other days.** With four to seven dates, what is learned on some fits the others badly. In the *a* coda test the listeners already went down 6.6 m after *a* and 1.1 m after *i*. Adding 0.9 m after *a* made the forecast worse.
 - **The bar can be high.** The roll test counts turns of 10° or more. An ordinary roll of 4 to 9° seldom crosses it.
-- **Every date must agree.** The buzz test finds a gain in nearly all worlds with answers, and still asks for four refits, three subsets and a random check on top.
+- **Many conditions at once.** The buzz test finds a gain in nearly all worlds with answers, and still asks for four refits, three subsets and a random check on top.
 
-A program that finds a gain below zero *rejects* the idea by its own rule. With all calls answered, that happens in 93% of the moved worlds for pitch, 99% for roll, 94% for *a* codas and 61% for the speeding opening. **A rejection there should be read as "not shown".**
+A program that finds a gain below zero *rejects* the idea by its own rule. With all calls answered, that happens in 93% of the moved worlds for pitch, 99% for roll, 95% for *a* codas and 61% for the speeding opening. **A rejection there should be read as "not shown".**
 
 ## Where our own plan failed
 
-The plan says that the study fails if an independent program differs by more than 10 points in any pass rate. A second agent wrote its own code from the plan alone for three tests, 300 worlds a cell. Two agree. For **towards the buzz** it says yes in 0% (4% without two extra checks that the plan left unclear) where ours says 32%.
+The plan says that the study fails if an independent program differs by more than 10 points in any pass rate. A second agent wrote its own code from the plan alone for three tests, 300 worlds a cell. Two agree. For **towards the buzz** it says yes in 0% of the moved worlds and 0% in place, where ours says 32% and 43%. Two extra checks that the plan left unclear account for 4 and 1 points.
 
-We found the reason. In each pair both whales answer, and our plan did not say whether a whale swims to the depth where the other *was recorded* or where it is *after its own answer*. With the recorded depth our program gives 4% too. Both readings leave the conclusion alone: the test is too weak to say yes, and its number is lower than in any world where all calls are answered. But the rule was ours, so we draw no overall verdict on the ten.
+The rest has one reason. In each pair both whales answer, and our plan did not say whether a whale swims to the depth where the other *was recorded* or where it is *after its own answer*. With the recorded depth our program says yes in 6% and 0% too. The test is then even weaker, and none of the worlds score as low as the published number.
 
-**One more check.** HALFPENDING
+**One more check** of the plan, the same worlds with half the range of shifts, is still being counted.
 
 ## Limits
 
 - Planted answers are prompt, alike in all whales and tied to every call of a kind. Late, rare or personal answers are harder to find still.
-- All worlds share the same few days and whales. They do not show how much new days would differ, so "speaks against" is about these records.
+- The nose and rhythm answer is planted on the test's own 40 s steps, which helps it. A third of the planted feeding minutes fall one minute too early for its test, which hurts it.
 - An ordinary move is a choice. Bigger ones are found more often, see [all cells](../../experiments/null-sensitivity/output.txt).
 - An answer that starts minutes later or lasts longer than the shift stays in the moved worlds and counts as none.
 - After a look at up to 40 worlds a cell we changed who triggers an answer, from one per bout to one every 10 s, because "every whale answers" had reached only a quarter of the calls in some tests. This favours the tests. The plan gives all changes and reasons.
+- The checks with one close pair and with the recorded depth were added after the scores.
 
 ## What next
 
-**No open recording that we can reach settles the question.** The nearest is nose and rhythm: it notices answers to all calls, not to half. More days would help it, and the tags of 2014 to 2016 with click times are mostly used. For a new listener test, plant the answer in a tenth of the time it takes to write the rule, and drop conditions that kill it. New pairs of tagged whales are the real need, see the [summary](listener-summary.md#what-would-settle-it).
+**No open recording that we can reach settles the question.** The nearest is nose and rhythm: it notices answers to all calls in 74% of the moved worlds and 100% in place, but seldom half. More days would help it, and the tags of 2014 to 2016 with click times are mostly used. For a new listener test, plant the answer before the rule is fixed, and drop conditions that kill it. New pairs of tagged whales, close enough to hear each other, are the real need, see the [summary](listener-summary.md#what-would-settle-it).
 
 ## Sources
 
-Nothing new. Coda tables [S01](../../SOURCES.md#s01-dominica-dialogues) and [S19A](../../SOURCES.md#s19a-retagged-deployment), vowels [S58B](../../SOURCES.md), click times [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), motion [S06](../../SOURCES.md#s06-depth-and-posture), Norway 2019 [S160W](../../SOURCES.md#s160w-norway-2019-paired-tags). The tests belong to the owners named on their pages.
+Nothing new. Coda tables [S01](../../SOURCES.md#s01-dominica-dialogues) and [S19A](../../SOURCES.md#s19a-retagged-deployment), vowels [S58B](../../SOURCES.md#s58b-spectral-labels), click times [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), motion [S06](../../SOURCES.md#s06-depth-and-posture), Norway 2019 [S160W](../../SOURCES.md#s160w-norway-2019-paired-tags). The tests belong to the owners named on their pages.
