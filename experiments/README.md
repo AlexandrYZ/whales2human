@@ -1074,6 +1074,20 @@ Expect 495 sender candidates, 98 listed and 9 unlisted acoustic opportunities, t
 
 [T-354 follow-up and replay](../theories/failed/concurrent-stroke-change.md#sources-and-replay) · [frozen plan](concurrent-stroke-change/plan.md). The checker reconstructs the 77 matched windows on the pinned S148M and S160W minute tables.
 
+## T-2686 · Who clicks
+
+[Result](../discoveries/who-clicks.md) · [plan](who-clicks/plan.md) · [tables and replay](who-clicks/README.md) · [#2686](https://github.com/DenisSergeevitch/whales2human/pull/2686)
+
+Counts the 38 test nights again from the table with two programs, the look in the Atlantic and the codas off Hawaii ([plan](who-clicks/codas-plan.md)). A few minutes, no download. Expect 851 of 922, 2,078 of 2,473, 40 of 48 and 41 of 46.
+
+```sh
+gunzip -kf experiments/who-clicks/voices.csv.gz
+uv run --no-project --python '>=3.12' --with numpy==2.5.5 python -I experiments/who-clicks/score.py experiments/who-clicks/voices.csv
+uv run --no-project --python '>=3.12' --with numpy==2.5.5 python -I experiments/who-clicks/recount.py experiments/who-clicks/voices.csv
+python3 -I experiments/who-clicks/atlantic.py
+uv run --no-project --python '>=3.12' --with numpy==2.5.5 python -I experiments/who-clicks/codas.py experiments experiments/who-clicks score test
+```
+
 ## S09 wideband (`100 kHz`) click attribution and cross-buoy transfer
 
 [T-2110](../theories/current/s09-wideband-hear.md) ([#2110](https://github.com/DenisSergeevitch/whales2human/pull/2110)) ·
@@ -53878,6 +53892,27 @@ T-1606 scored again, a few seconds. Expect `0.035` and `0.007` against earlier m
 ```sh
 python3 -I experiments/photo-departures/rests.py "$C" experiments/labels-use/dives.csv
 ```
+
+## Clicks after an earthquake
+
+[Result](../theories/failed/quake-silence.md) · [plan](quake-silence/plan.md) · [inputs](quake-silence/inputs.md) · [program](quake-silence/quake.py), [reader](quake-silence/reader.py), [score](quake-silence/score.py), [output](quake-silence/score.txt) · before the score: [counts](quake-silence/counts.txt), [trials](quake-silence/trial.txt), [planted clicks](quake-silence/plant.txt) · after it: [checks](quake-silence/check.txt), [recount](quake-silence/recount.txt), [days needed](quake-silence/need.txt) · second agent: [program](quake-silence/verify.py), [output](quake-silence/verify.txt) · after the review: [program](quake-silence/later.py), [output](quake-silence/later.txt), [sound files behind every scored time](quake-silence/files.csv), [SHA-256 of those of the 18 earthquakes](quake-silence/sha256.csv). Python 3.12, numpy and scipy. `recount.py` needs the standard library only.
+
+From the tables in the repository, no download:
+
+```sh
+E=experiments/quake-silence
+python3 -I $E/recount.py
+OMP_NUM_THREADS=1 python3 -I $E/score.py score $E
+OMP_NUM_THREADS=1 python3 -I $E/score.py trial $E
+OMP_NUM_THREADS=1 python3 -I $E/check.py show $E
+OMP_NUM_THREADS=1 python3 -I $E/verify.py tables
+OMP_NUM_THREADS=1 python3 -I $E/later.py power
+OMP_NUM_THREADS=1 python3 -I $E/later.py compare
+```
+
+Expect `MAIN all heard, 5 minutes  days 18 against 65  rate x 1.20 (0.90 to 1.61)  p 0.270  halving excluded`. `score.py trial` takes about two minutes, the rest up to a minute each. Fixed seeds, no manual step.
+
+The full chain reads about 2.6 GB from the public archive, takes over an hour and needs `ffmpeg`. The commands are in the [plan](quake-silence/plan.md#commands). `CAT` is a folder with the four earthquake tables, `WORK` an empty folder outside the repository. `later.py plant` and `later.py loudest` read the sound too. `python3 -I $E/files.py WORK`, after `quake.py index`, writes the list of files again. It reads only their heads, about a minute, and prints [files.txt](quake-silence/files.txt).
 
 ## Who calls
 
