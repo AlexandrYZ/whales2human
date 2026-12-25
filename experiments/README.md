@@ -56474,6 +56474,9 @@ In `commands.csv` the columns `repaired` and `check` say how the output compares
 ## T-2564 · Counting off Virginia to Florida
 [Report and commands](lost-slow-coast/README.md) · [Plan](lost-slow-coast/plan.md). Checked-in tables, no audio. Expect "UNDECIDED: below 0 in 37 of 40 seas", and from `measured.py`, with the loss measured on real clicks, "below 0 in 21 of 40" and "20 of 40".
 
+## T-1978 · Counting and shared pace
+[Report and commands](shared-pace-counting/README.md) · [Plan](shared-pace-counting/plan.md). Checked-in tables, no audio. Expect "STANDS" from `rerun.py`, and from `likeness.py` 31 of 40 seas in test 2.
+
 ## T-2022 · The moment or the hour
 [Report and commands](together-or-hour/README.md) · [Plan](together-or-hour/plan.md). Checked-in tables only, no audio. Expect +0.033 (−0.052 to +0.118).
 
