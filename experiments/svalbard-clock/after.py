@@ -175,7 +175,7 @@ share = np.minimum(1, h / (first * pN + last * pM))          # share of hours wi
 a, b = first * share * pN, last * share * pM
 print('   if %.1f%% of the hours were found around noon and %.1f%% around midnight on every date: ratio within dates %.2f' % (
     100 * pN, 100 * pM, (a * (last - b) / n).sum() / ((first - a) * b / n).sum()))
-print('   but then at most %.0f hours of a full day would be found, and %d dates with %d heard hours have more' % (
+print('   but then at most %.2f hours of a full day would be found on average, and %d dates with %d heard hours have more' % (
     12 * (pN + pM), (h > first * pN + last * pM).sum(), h[h > first * pN + last * pM].sum()))
 
 print('9. Asked for by three agents that checked the repaired text')

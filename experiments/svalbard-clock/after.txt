@@ -71,7 +71,7 @@
    equinox 2019-03-20 21:58, declination should be 0: score.py -0.002, rougher formula -0.297
    with the rougher formula 120 hours change season: 0.613 (0.375 to 0.99976), p = 0.0499, 74 days, 26 blocks
    if 56.7% of the hours were found around noon and 71.3% around midnight on every date: ratio within dates 0.64
-   but then at most 15 hours of a full day would be found, and 16 dates with 331 heard hours have more
+   but then at most 15.36 hours of a full day would be found on average, and 16 dates with 331 heard hours have more
 9. Asked for by three agents that checked the repaired text
    hours in the table on the eligible dates: 5217 of 5232; the only short date is 2018-09-08 with 9 hours (3 around noon), 2 heard
    autumn dates alone: 318 of 1227 around noon, 400 of 1230 around midnight; spring dates: 1380 and 1380 hours, 0 heard

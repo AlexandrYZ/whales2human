@@ -55,7 +55,7 @@ The rule fixed before the score reads: whole range below 1, **reversed**.
 ## Limits of the method
 
 - **The range may be slightly too narrow.** On made-up tables with nothing planted the test says "more around noon" in 3.0% and "reversed" in 3.1%. Together that is 6.1% wrong calls (73 of 1,200, 95% range 4.9 to 7.6%), where 5% was intended.
-- **For the polar night it is worse:** there the range misses the truth in 9% of the made-up tables. That row decides nothing.
+- **For the polar night it is worse:** there the range misses the truth in 9% of all made-up tables without a pattern in the polar night (8% where no season has one). That row decides nothing.
 - **An earlier way failed.** Our first way of making the range, by redrawing blocks, gave 9 to 11% wrong calls. We replaced it before the plan was fixed.
 - **Another sun formula brings the result to the edge.** Our second program also holds a rougher formula. It moves the dates on which the seasons change, puts 120 hours into another season and gives 0.61 (0.375 to 0.99976). That stays below 1 by almost nothing. The formula is 0.2° to 0.5° off at the equinoxes. The other two formulas, one in each program, are within 0.003° there and put every hour into the same season. The dates in the plan decide.
 - **Can the test see a pattern?** With 1.8 times the odds planted it says yes in 86 to 89% ([both runs](../../experiments/svalbard-clock/error-rates.txt)).
