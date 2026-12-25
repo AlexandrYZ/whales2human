@@ -38,3 +38,7 @@ python -I experiments/recheck-returning-caller-recordings/check.py S01.csv Resul
 ## Workbook field note, 25 December 2026, before scoring
 
 The workbook names its type column ELKI2name. As in T-806 and the published workbook replay, read its final whitespace token as the type label. Read Excel Date as a calendar date and read only cached cell values. Apply the frozen gap agreement to decimal representations of the input numbers. The primary and independent commands require Python 3.11 and openpyxl 3.1.
+
+## Exploratory follow-up, 25 December 2026, after the frozen score
+
+The frozen join rejected 452 of the 1,260 parent rows for disagreement between the release type labels. This may remove parts of particular callers' repertoires. Keep the frozen result. Repeat the same pairing and support rules using the parent S01 type throughout and treating S82R as recording metadata. Keep every other join agreement and duplicate guard. Report the same scores, eligible counts, matched-case changes, and an independent replay of both versions.
