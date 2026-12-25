@@ -694,43 +694,6 @@ def combined_overall(development, later, deleted_clip=None, peak=False):
     }
 
 
-def power_simulation(development):
-    clip_values = np.asarray([
-        c["aggregate"]["delta_mean"] for c in development["clips"].values()
-        if c["aggregate"]["n"]
-    ], dtype=float)
-    rng = np.random.default_rng(20261224)
-    signs = rng.integers(0, 2, size=(2000, len(clip_values)), dtype=np.int8) * 2 - 1
-    null_by_clip = signs * clip_values
-    effect_by_clip = null_by_clip + 1.0
-
-    def detections(by_clip):
-        totals = by_clip.sum(axis=1)
-        means = totals / by_clip.shape[1]
-        detected = means >= 1.0
-        for j in range(by_clip.shape[1]):
-            leave_one_out = (totals - by_clip[:, j]) / (by_clip.shape[1] - 1)
-            detected &= leave_one_out > 0.0
-        return detected
-
-    null_detected = detections(null_by_clip)
-    effect_detected = detections(effect_by_clip)
-    numerical_failures = int(
-        np.count_nonzero(~np.isfinite(null_by_clip))
-        + np.count_nonzero(~np.isfinite(effect_by_clip))
-    )
-    null_detections = int(np.count_nonzero(null_detected))
-    effect_detections = int(np.count_nonzero(effect_detected))
-    return {
-        "seed": 20261224, "replicates": 2000, "development_clips": len(clip_values),
-        "null_detections": null_detections, "effect_detections": effect_detections,
-        "null_detection_frequency": null_detections / 2000.0,
-        "effect_detection_frequency": effect_detections / 2000.0,
-        "unsupported_replicates": 0, "numerical_failures": numerical_failures,
-        "detection_rule": "sign-flipped development mean Delta >=1.0 dB AND every development leave-one-clip-out mean >0; the 1.0 dB alternative shifts every simulated clip value and therefore every aggregate",
-    }
-
-
 def render_summary(development, later):
     overall = combined_overall(development, later)
     dev = development["date_aggregate"]
@@ -767,7 +730,6 @@ def render_summary(development, later):
     dominant = dominant_clips[0]
     dominant_removed = next(d for d in deletions if d["clip"] == dominant)
     peak = combined_overall(development, later, peak=True)
-    power = power_simulation(development) if count_gates else None
 
     lines = [
         "LOUDNESS MIRROR INDEPENDENT TWO-DATE SUMMARY",
@@ -840,17 +802,8 @@ def render_summary(development, later):
         f"VERDICT: {verdict}. {reason}",
         "",
     ]
-    if power is None:
-        lines.append("POWER: unsupported because the sequence-count structural gates failed; no simulation used to rescue the sample.")
-    else:
-        lines += [
-            f"POWER: seed={power['seed']}; whole-clip sign flips={power['replicates']}; development_clips={power['development_clips']}",
-            f"Null detections={power['null_detections']}/2000 ({power['null_detection_frequency']:.6f}); "
-            f"effect detections={power['effect_detections']}/2000 ({power['effect_detection_frequency']:.6f}); "
-            f"unsupported replicates={power['unsupported_replicates']}; numerical failures={power['numerical_failures']}",
-            f"Detection definition: {power['detection_rule']}",
-        ]
-    lines += ["", *common_notes(), "", "WORKSHEET ANOMALIES / RECONSTRUCTION CORRECTIONS (all 30 worksheets):"]
+    lines += ["", "POWER: withdrawn; adding 1 dB to Delta did not simulate moving B2 toward A.",
+              *common_notes(), "", "WORKSHEET ANOMALIES / RECONSTRUCTION CORRECTIONS (all 30 worksheets):"]
     if development["anomalies"]:
         lines.extend("- " + a for a in development["anomalies"])
     else:

@@ -15,15 +15,15 @@ The frozen plan is commit `f7a29eec46bf5875a7d3b9bcfe7bfc17b6233562`. A separate
 | Overall raw I, dB | +1.470754745 | +1.470754749 |
 | Overall Delta, dB | +2.299023940 | +2.299023958 |
 | Delta positive / ties / negative | 1 / 28 / 1 | 1 / 28 / 1 |
-| Dominant-effect clip deletion, dB | −0.007074671 | −0.007959005 |
+| Dominant-effect clip deletion, equal-date dB | −0.007959005 | −0.007959005 |
 | Verdict | INCONCLUSIVE | inconclusive |
 
-The small numerical differences follow sample-index rounding conventions and do not approach the 1 dB decision margin. Both implementations identify the same outlier locators: `sw140b_Coda_11` rows 29/31/33 at about +27.684 dB and `sw143a_Coda_3` rows 17/18/19 at about −0.318 dB.
+The primary's earlier −0.007074671 deletion value used nine equal clip weights, contrary to the plan's equal-date rule. That was an aggregation error, not rounding. After correction both implementations give −0.007959005. Other small numerical differences follow sample-index rounding conventions and do not approach the 1 dB decision margin. Both implementations identify the same outlier locators: `sw140b_Coda_11` rows 29/31/33 at about +27.684 dB and `sw143a_Coda_3` rows 17/18/19 at about −0.318 dB.
 
-## Duplicate and power checks
+## Duplicate checks and withdrawn sensitivity
 
 - The first independent duplicate implementation compared absolute same-column ToA values and found no pairs. Correcting it to successive within-row click gaps found the primary's **9 pairs / 18 rows**: three between `sw140a_Coda_15` and `sw140b_Coda_19`, six between `sw140a_Coda_16` and `sw140b_Coda_21`. None supplied a scored B1/B2, so no primary sequence changes.
-- The first independent power counter required only mean Delta ≥1 dB and therefore counted 961 null detections. The conservative rule also requires every development leave-one-clip-out mean >0. Both implementations then report **0/2000 null detections**. Effect detections are 964/2000 primary and 961/2000 independent under different random-number generators with seed 20261224, both about 48%. Unsupported replicates and numerical failures are zero.
+- The alternative-detection counts (964/2000 primary and 961/2000 independent) are **withdrawn**. Both added 1 dB to Delta rather than moving B2 1 dB toward A. This was not the planned intervention and cannot estimate sensitivity of the frozen score. No replacement frequency is claimed. The earlier null-count debugging history is retained only as implementation history, not as evidence about level matching.
 - The first-peak sensitivity is descriptive and its eligibility convention differs. Primary rebuilds valid-peak sequences (13 development / 3 later, Delta +1.662 / 0). Independent retains primary triples and decoys (9 / 0, Delta +0.894 / undefined). Neither supports level matching and neither enters the verdict.
 - `development-initial.json` preserves the initial primary output. A correction changed only negative intervening-row audit values to chronological counts; all scores and verdicts are unchanged.
 

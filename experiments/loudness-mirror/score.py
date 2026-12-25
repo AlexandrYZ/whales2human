@@ -9,7 +9,6 @@ import hashlib
 import itertools
 import json
 import math
-import random
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -19,7 +18,6 @@ import soundfile as sf
 import xlrd
 
 EFFECT = 1.0
-SEED = 20261224
 PRIMARY = (
     "sw140a_Coda_2", "sw140a_Coda_3", "sw140a_Coda_15", "sw140a_Coda_16",
     "sw140b_Coda_11", "sw140b_Coda_12", "sw140b_Coda_13", "sw140b_Coda_14",
@@ -236,29 +234,6 @@ def summarize(sequences, funnels, screen, split, key="level"):
     return result
 
 
-def power(sequences):
-    if len({s["clip"] for s in sequences}) < 2:
-        return dict(replicates=2000, seed=SEED, unsupported=True, numerical_failures=0)
-    by_clip = defaultdict(list)
-    for seq in sequences:
-        by_clip[seq["clip"]].append(seq["delta"])
-    values = np.array([np.mean(v) for v in by_clip.values()])
-    rng = random.Random(SEED)
-    null = effect = unsupported = failures = 0
-    for _ in range(2000):
-        base = values * np.array([1 if rng.random() < 0.5 else -1 for _ in values])
-        for alternative in (False, True):
-            x = base + EFFECT if alternative else base
-            hit = np.mean(x) >= EFFECT and np.mean(x) > 0 and all(np.mean(np.delete(x, k)) > 0 for k in range(len(x)))
-            if alternative:
-                effect += hit
-                unsupported += np.quantile([np.mean(x * np.array([1 if rng.random() < 0.5 else -1 for _ in x])) for _ in range(100)], 0.95) < EFFECT
-            else:
-                null += hit
-    return dict(replicates=2000, seed=SEED, null_detections=int(null), effect_detections=int(effect),
-                unsupported_replicates=int(unsupported), numerical_failures=failures)
-
-
 def evaluate(development, later):
     enough = development["sequences"] >= 10 and later["sequences"] >= 10 \
         and development["sequences"] + later["sequences"] >= 30
@@ -267,10 +242,13 @@ def evaluate(development, later):
     deletions = {}
     if enough:
         clips = development["clips"] + later["clips"]
-        combined = development["clip_delta"] | later["clip_delta"]
         for omitted in clips:
-            kept = [v for c, v in combined.items() if c != omitted]
-            deletions[omitted] = float(np.mean(kept))
+            date_means = []
+            for part in (development, later):
+                kept = [v for c, v in part["clip_delta"].items() if c != omitted]
+                if kept:
+                    date_means.append(float(np.mean(kept)))
+            deletions[omitted] = float(np.mean(date_means))
     support = (enough and development["raw"] > 0 and later["raw"] > 0 and delta >= EFFECT
                and development["delta"] > 0 and later["delta"] > 0
                and all(v > 0 for v in deletions.values()))
@@ -305,10 +283,6 @@ def run(root, split):
     development = run(root, "development")
     later = run(root, "later")
     overall = evaluate(development, later)
-    overall["power"] = power([]) if not overall["enough"] else power(
-        [dict(clip=s["clip"], delta=s["delta"]) for s in build_sequences(annotations, "development", all_rows=all_annotations)[0]])
-    if not overall["enough"]:
-        overall["power"]["unsupported"] = True
     return dict(development=development, later=later, overall=overall)
 
 
@@ -318,6 +292,11 @@ def test():
     b2 = dict(level=-48.0)
     assert mirror(b1, a, b2) == 8.0
     assert mirror(b1, a, dict(level=-40.0)) == 0.0
+    moved = dict(level=-41.0)
+    decoys = [dict(level=-52.0), dict(level=-54.0), dict(level=-60.0)]
+    cancelled = mirror(b1, a, moved) - float(np.median([mirror(b1, d, moved) for d in decoys]))
+    assert cancelled == 0.0
+    assert mirror(b1, a, moved) - 0.0 == 1.0
     x = [dict(clip="a", date="d", actual=1.0, delta=2.0), dict(clip="a", date="d", actual=3.0, delta=4.0)]
     assert aggregate(x)["raw"] == 2.0 and aggregate(x)["delta"] == 3.0
     print(json.dumps(dict(tests="passed", effect_threshold=EFFECT)))
