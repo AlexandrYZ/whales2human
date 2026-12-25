@@ -109,3 +109,7 @@ Standard library only, tested with Python 3.13. Expect **-0.0124 (-0.0321 to +0.
 ## Next
 
 A verdict needs more listeners at clean beginnings: more seasons of the same recorders, or the times of single clicks, which allow steps shorter than 5 s. Score the part that cancels inside a beginning beside the whole change, because that part alone misses listeners that stop or start on their own, and first check with sound whether the detector exchanges two whales when a bout begins.
+
+## Follow-up: could a direction already qualify at the onset?
+
+[#3045](https://github.com/DenisSergeevitch/whales2human/pull/3045) audited when the retained directions could meet T-2038's 30-click and 20-gap thresholds. Of the 611 test cases, 185 pass both thresholds using only complete pre-onset bins, 96 cannot reach the click count by first arrival at the recorder, and 330 remain indeterminate. The certified subset's contrast is −0.0383 against −0.0124 pooled, a difference of −0.0259 (−0.0571 to +0.0087). These groups differ in prior activity. The [audit](../../experiments/recheck-slow-listener-prefix/README.md) documents a bound on prospective count eligibility. The dependence of the activity contrast on that selection remains open.
