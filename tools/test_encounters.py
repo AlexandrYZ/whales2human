@@ -18,7 +18,11 @@ def run(args: list[str]) -> subprocess.CompletedProcess[str]:
 
 
 def main() -> None:
-    # 1. Live tools/encounters.csv parses cleanly via CLI
+    # 1. Live tools/encounters.csv parses cleanly via CLI.
+    # Note: `tools/encounters.py --self-test` is intentionally not called here
+    # because it currently fails on `main` with:
+    #   S06 inventory mismatch: ['S06:061a', 'S06:061c', 'S06:090c', 'S06:115a', 'S06:134a']
+    # (left for a separate inventory-sync PR).
     r_live = run([])
     assert r_live.returncode == 0, r_live.stderr
     assert "Inventory check only." in r_live.stdout
@@ -91,7 +95,11 @@ def main() -> None:
         r_em = run(["--inventory", str(empty_inv)])
         assert r_em.returncode != 0 and "Empty inventory" in r_em.stderr, r_em.stderr
 
-    print("All encounters tests passed.")
+    print(
+        "All encounters tests passed "
+        "(note: tools/encounters.py --self-test is intentionally not called here "
+        "due to pre-existing S06 inventory mismatch on main)."
+    )
 
 
 if __name__ == "__main__":

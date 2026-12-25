@@ -5,12 +5,14 @@ Usage:
 """
 from __future__ import annotations
 
+import csv
 import importlib.util
 import subprocess
 import sys
 from pathlib import Path
 
 TOOL = Path(__file__).resolve().with_name("blinded_pilot.py")
+ENCOUNTERS_CSV = Path(__file__).resolve().with_name("encounters.csv")
 
 
 def load_module():
@@ -45,9 +47,17 @@ def main() -> None:
     assert "consumed-uncertain" in statuses
     assert "failed" in statuses
     assert "no-score" in statuses
-    # Ensure no private alias or encounter key leaks into any log field or serialized CLI output
-    private_tokens = {
-        "dm119", "S01:119a", "S19A:119b", "tag", "excerpt", "retagged",
+    # Ensure no private alias or encounter key leaks into any log field or serialized CLI output.
+    # Dynamically read all views from the dm119 row of tools/encounters.csv (all 6 views:
+    # S01:119a, S01:119b, S19A:119a, S19A:119b, S06:119a, S06:119b).
+    dm119_views: set[str] = set()
+    with ENCOUNTERS_CSV.open(newline="", encoding="utf-8") as stream:
+        for row in csv.DictReader(stream):
+            if row["encounter"] == "dm119":
+                dm119_views.update(row["views"].split())
+    assert dm119_views, "dm119 row missing or has no views in tools/encounters.csv"
+    private_tokens = dm119_views | {
+        "dm119", "tag", "excerpt", "retagged",
         "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth",
     }
     for row in log:

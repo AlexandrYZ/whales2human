@@ -28,3 +28,17 @@ The nine entries below cover the core repository-level tooling checks under `too
 python3 -I tools/run_checks.py
 python3 -I tools/test_run_checks.py
 ```
+
+## Standalone tool unit test suites
+
+The following stdlib-only offline test suites ([#2849](https://github.com/DenisSergeevitch/whales2human/pull/2849)) can be run directly from the repository root (not yet wired into `tools/run_checks.py`):
+
+- `tools/test_blinded_pilot.py`
+- `tools/test_encounters.py`
+- `tools/test_pair_inventory.py`
+
+```sh
+python3 -I tools/test_blinded_pilot.py
+python3 -I tools/test_encounters.py
+python3 -I tools/test_pair_inventory.py
+```
