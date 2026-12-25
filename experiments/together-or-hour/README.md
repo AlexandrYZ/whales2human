@@ -1,10 +1,11 @@
-# T-2022 · Being heard at the same moment adds at most about a third to the shared click pace
+# T-2022 · Being heard at the same moment probably adds no more than about a third to the shared click pace
 
 **At the entrance of the Gulf of Maine whales of one recording click at a similar pace, +0.35** where 1 is always the same pace. Are they alike because they are together, or is it only the hour? The page had found nothing for being together, but its comparison had a hole: a whale heard again an hour later counted as another whale.
 
 **We closed the hole, and the answer hardly moves: +0.03 (−0.05 to +0.12).** About 13% of the pairs within the hour are one whale heard twice. They had hidden about 0.05.
 
-- **Verdict by the plan: "little or nothing", just barely.** The upper end is 0.118 and the limit was 0.12. Another way to draw the range gives 0.121 to 0.122. So read it as a bound: **being heard together adds no more than about a third of the likeness.** A smaller effect stays possible.
+- **Verdict by the plan: "little or nothing", just barely.** The upper end is 0.118 and the limit was 0.12. Another way to draw the range gives 0.121 to 0.122. So read it as a fragile bound: **being heard together probably adds no more than about a third of the likeness.** A smaller effect stays possible.
+- **One step differs from the plan.** The plan computes everything anew for each week left out. The program took the number of whales out of the pace once, for all weeks. @siriusfreak found this in an [independent recount](https://github.com/DenisSergeevitch/whales2human/pull/2845#issuecomment-8056987471). Done as planned the range is −0.052 to +0.119 ([output](refit.txt)), with the same verdict.
 - **The +0.03 is no sign of one.** In made-up whales that take no notice of each other we get +0.04, because likeness fades a little between recordings.
 - **It is about this moment only.** Whales of one hour may have heard each other all along. An influence that lasts for hours would not show here.
 
@@ -59,6 +60,7 @@ Checked-in tables only, no audio. Python 3.11 or later with numpy, scipy and num
 cd experiments/together-or-hour
 python3 together.py score          # score.txt
 python3 after.py                   # after.txt
+python3 refit.py                   # refit.txt, the range with every step anew for each week
 python3 -I recount.py              # recount.txt, separate code with the standard library only: +0.0332
 python3 together.py worlds 0 0.8   # worlds.txt, 1,000 worlds a line, reads no pace
 ```
