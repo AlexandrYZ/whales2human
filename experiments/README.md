@@ -56252,6 +56252,27 @@ python3 -I $E/corrections.py $E/leaps.py $D trial 400
 
 Expect `chances  191 days 20  started 0.115  expected 0.107` and `VERDICT NO`. The score takes seconds, made-up worlds some minutes. Fixed seeds, no manual step. `after.txt` prints 7 of 8 for groups noted by two teams, which counts three events twice. Use the 4 of 5 of `corrections.txt`.
 
+## T-2823 Watkins sources against marked codas
+
+[Result](watkins-starts/README.md) · [plan](watkins-starts/plan.md) · programs [audit.py](watkins-starts/audit.py), [starts.py](watkins-starts/starts.py) and the second count [count2.py](watkins-starts/count2.py) · [output](watkins-starts/audit.txt) · [placed codas](watkins-starts/located.csv), [corrected](watkins-starts/located-corrected.csv)
+
+Python with openpyxl, tested on 3.14. `CLICKS` is `experiments/watkins-masters/clicks` of [#2762](https://github.com/DenisSergeevitch/whales2human/pull/2762) at `9a224fa1`, `ANCHORS` is `experiments/w04-order-align-anchors.csv` of [#2095](https://github.com/DenisSergeevitch/whales2human/pull/2095) at `88f90787`, and `S28V.xlsx` is `rsos211737_si_002.xlsx` of [S28V](../SOURCES.md#s28v-caribbean-repertoires), which the program checks by SHA-256.
+
+```sh
+E=experiments/watkins-starts
+python3 -I $E/audit.py test
+python3 -I $E/audit.py CLICKS S28V.xlsx located.csv 83031_34 84015_34 84017_12 87018_34 87019_12 90036_12 90040_34 94002_34 94003_34 84015_12 90040_12 94002_12 94003_12 81019_23
+python3 -I $E/audit.py times located.csv ANCHORS
+python3 -I $E/audit.py crowd CLICKS located.csv 83031_34 84015_34 90036_12 90040_34 94002_34 81019_23
+python3 -I $E/audit.py strict CLICKS located.csv 83031_34 84015_34 90036_12 90040_34 94002_34 81019_23
+python3 -I $E/audit.py pool located.csv DELAYS
+python3 -I $E/audit.py fix CLICKS S28V.xlsx located.csv located-corrected.csv
+python3 -I $E/audit.py power
+python3 -I $E/starts.py CLICKS gate
+```
+
+Expect `start kept 14 of 17` and `READING: USABLE` for `83031_34`, and the files `audit.txt`, `located.csv`, `times.txt`, `crowd.txt`, `strict.txt`, and `pool.txt` again. The step `fix` leaves out two wrong places. `corrected.txt` holds its output, then `strict`, `crowd`, `times`, and `pool` on the corrected table. `DELAYS` is [watkins-pair-delays.csv](https://github.com/ponikarovskii/whales2human/tree/d7d92b5a85ad3fe344f26e91dd1a2dfa2d5baa75/experiments/watkins-pair-delays) of @ponikarovskii at `d7d92b5a`, SHA-256 `bee2885b9fbb5ab77e57475edc2231a24a6bdde1f1658a28a7d26e508e327548`. The audit takes half a minute, the rest seconds. Fixed seeds, no manual step, no sound needed. The second count also needs NumPy and SciPy. It reads a folder `in/` beside `count2.py` with the ten counted tables, the workbook as `s28v.xlsx`, and `ANCHORS` as `a.csv`.
+
 ## T-2022 · The moment or the hour
 [Report and commands](together-or-hour/README.md) · [Plan](together-or-hour/plan.md). Checked-in tables only, no audio. Expect +0.033 (−0.052 to +0.118).
 
