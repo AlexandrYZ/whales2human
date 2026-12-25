@@ -53503,6 +53503,8 @@ python3 -I experiments/boing-answer/review_check.py "$B"
 
 `score` takes seconds. Expect `VERDICT: undecided`, 4,366 calls against 4,526.8 due, 0.964 (0.899 to 1.004). `after.py` takes 3 minutes and gives 11,643 against 17,884 for two slow callers at 10 to 45 km. `after_review.py` gives 105 times "undecided" and 95 times "no reaction of a tenth" over 200 random seeds. `made-up` takes about 20 minutes.
 
+[T-2924 · How many distinct delay paths survive a simultaneous coda screen off Hawaii?](overlap-directions/README.md) · [Result](../theories/failed/overlap-directions.md)
+
 ## Bryde's whales after a neighbour's call
 
 [T-2751](../theories/current/bryde-wait.md) · [plan](bryde-wait/plan.md) · [program](bryde-wait/bryde.py), [counts before the score](bryde-wait/counts.txt), [made-up whales](bryde-wait/made-up.txt), [output](bryde-wait/output.txt) · [after the score](bryde-wait/after.py), [output](bryde-wait/after.txt) · [second count](bryde-wait/check.py), [output](bryde-wait/check.txt) · reviewer's [count](bryde-wait/review.py), [output](bryde-wait/review.txt) and [lost calls](bryde-wait/review_loss.py), [output](bryde-wait/review_loss.txt) · after the review: [late or never](bryde-wait/after_review.py), [output](bryde-wait/after-review.txt). Used: Python 3.14 with numpy 2.5.5; `check.py` and `review.py` need only the standard library. Input: [S2751B](../SOURCES.md#s2751b-brydes-whale-calls-off-kauai), kept outside this repository, [SHA-256](bryde-wait/inputs.sha256). No manual decisions. [lost calls with a shared rhythm](bryde-wait/rhythm.py), [output](bryde-wait/rhythm.txt).
