@@ -45,6 +45,61 @@ with a fitted shuffle (.124 overall and .018 in the band) and a simulated joint 
 Reuse its scheduling method while retaining the interface used by T-2477. Compare the exact tail with
 that simulation and check it independently. Keep the original score and verdict separate.
 
+## Inherited rules clarified after scoring
+
+2026-12-25 · These details supplement the [original definitions](plan.md#exact-definitions).
+They describe the replay as run. Sources are the original
+[case rules](https://github.com/DenisSergeevitch/whales2human/blob/b0a770703/experiments/companion-stop/companion_stop.py#L49-L211)
+and [comparisons](https://github.com/DenisSergeevitch/whales2human/blob/b0a770703/experiments/companion-stop/checks.py#L17-L284).
+
+**Cases.** Sort clicks by time within tag and keep the first depth at a duplicate time. Tag time starts at zero.
+For doubtful clicks, compare each five-click start with starts up to nine indices either
+side of the first other click at or after it, including that index. All three limits
+(2.5 s, 2 ms and 60 s) are strict. Use the last listener start at or before the aligned
+stop. Floor elapsed seconds before testing age and depth. Only the comparison without a start-gap filter
+allows an unseen companion start. Otherwise use the absolute aligned start difference
+in seconds, tested in order as ≥180, <180, [180, 900) and ≥900.
+
+**Shortest dive.** Use the seven deciding dates, the three outside D3 and their nine-date
+union separately. Within each set and band pool stops without a minimum per date.
+At each stop's age test every earlier or later dive of the same tag and the actual dive
+against all listener rules, including the forecast reference count, end and moment exclusions.
+No companion stop or start gap is required on a candidate. For sw15_078c the observed case
+must pass in its own group. An alternative can pass in either group. Rank full durations
+at each age before intersecting candidates across stops.
+
+**Shuffled dives.** Only starts of movable hunts receive other hunts. Share one order across
+both groups of sw15_078c. Duration, depth history, last depth and the original end's doubtful
+status travel together. For that tag a doubtful end in either group excludes it in both.
+Keep the listener's doubtful moments at their original times in each group. Apply the clock
+break and quiet limits at the assigned times. Rebuild the forecast from earlier assigned
+dives using the plan's still-hunting and remaining-time tests without the case exclusions.
+Keep the reference and bias fixed. Draw a sign from (−1,+1) and then a uniform magnitude
+in [600,7200) seconds for each tag other than the first in each clock group. Redraw all
+offsets in a row until every absolute pairwise difference is between 600 and 7200 s inclusive.
+The first tag in each group has zero shift. The two groups spanning the clock break have
+separate shifts, even though they share the order of hunts.
+
+For each comparison keep dates meeting the observed case minimum and redraw each date
+until 9,999 orders meet the same minimum in that band. Average dates equally at each draw.
+Subtract the shuffled mean from the observed score. Use the plan's lower tail with one added
+to numerator and denominator. Use NumPy default_rng, plan date and tag order, and full batches
+of the requested size. For each hunt draw uniforms for every row and movable slot in start
+order before masking unavailable slots.
+
+- Seed 12, minimum three. Run the five comparisons in [output order](output.txt).
+  Then for each of the nine dates draw 2,000 fitted orders without a start-gap filter and 199 valid
+  clock shifts per order, trying 100 at a time per unfinished order. Repeat the shifts for
+  orders retaining three cases at ≥180 s. Omit other dates from that step within each world.
+  Apply the [four steps](plan.md#decision) with denominator 200. For the real-effect threshold
+  draw 9,999 fresh valid shifts per measured date (−1.25 minutes here).
+- Seed 14, minimum one, seven deciding dates. First save 9,999 fitted orders per date without a start-gap filter,
+  then draw fresh orders for each comparison from all starts through ≥900 s. For selection
+  use the saved orders across all three disjoint bands. Omit dates empty in that band in
+  each world. Standardize the observed and simulated date averages by each band's simulated
+  mean and population standard deviation. Report the fraction of simulated minima across
+  bands at or below the observed minimum.
+
 ## Results
 
 Run the [original setup](../README.md#a-companion-falls-silent) with the same digest-checked
