@@ -187,12 +187,11 @@ if __name__ == "__main__":
             jobs = [(r, n, p) for _, n, _ in sorted(take) if (p := kept / r / f"{n}.npz").exists()]
             if not jobs:
                 continue
-            hours = {}
-            for listened, names in ((1, take), (0, leave)):
-                for _, n, *_ in names:
-                    c = hours.setdefault(n.split(".")[1][:11], [0, 0])
-                    c[0] += 1
-                    c[1] += listened
+            hours, done = {}, {n for _, n, _ in jobs}
+            for _, n, *_ in take + leave:
+                c = hours.setdefault(n.split(".")[1][:11], [0, 0])
+                c[0] += 1
+                c[1] += n in done
             every, clicks = {k: [] for k in COLUMNS} | {"hours": [f"{h},{a},{b}" for h, (a, b) in sorted(hours.items())]}, []
             for out, c, q in pool.imap(one, jobs, chunksize=20):
                 for k, rows in out.items():

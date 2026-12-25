@@ -54132,15 +54132,15 @@ cd experiments/whale-minutes
 python3 check.py
 ```
 
-It compares the tables with the paces, pulses, slow clicks and depths that were published from the same recordings before. Expect [these numbers](whale-minutes/check.txt).
+It compares the tables with paces, pulses, slow clicks and depths that others published from the same recordings. Expect [these numbers](whale-minutes/check.txt).
 
-**A finding from the tables**, seconds, with numpy, scipy and numba. The program of [T-1978](../discoveries/shared-pace.md) scores the published whales and ours ([expect this](whale-minutes/findings.txt)). It shows how to feed the tables to a program that was written for others:
+**A finding from the tables**, seconds, with numpy, scipy and numba. The score of [T-1978](../discoveries/shared-pace.md) on the published whales and on ours ([expect this](whale-minutes/findings.txt)). It is the score alone, not every rule of that study. It shows how to feed the tables to a program that was written for others:
 
 ```sh
 python3 check.py findings
 ```
 
-**Two failed tests once more, with the right vertical** ([plan, public before the numbers](whale-minutes/recount-plan.md)), a minute, with numpy, scipy and numba:
+**Two failed tests once more, with our verticals** ([plan, public before the numbers](whale-minutes/recount-plan.md)), a minute, with numpy, scipy and numba. It reads the new tracks and starts that stand beside it:
 
 ```sh
 python3 recount.py score
@@ -54156,7 +54156,9 @@ python3 place.py lean OUT                     # how far each recorder leans. Bot
 python3 tables.py files.json OUT 8 CLICKS     # the tables, and with a folder CLICKS every single click (needs pyarrow)
 python3 days.py HourlyPresenceSpreadsheets.zip   # sperm whales or others, day by day. The zip is JASCO's, 1.4 MB, see the docstring
 python3 check.py clicks OUT                   # are the clicks those of #2069?
-python3 planted.py OUT                        # are whales found again that we put into the recordings of others?
+python3 planted.py OUT                        # are whales found again in a crowd, and are some invented?
+python3 recount.py same OUT                   # with the verticals of #2069, do the published rows come back? The plan asks for 95% before any score
+python3 recount.py make OUT 8                 # the new tracks and starts for `recount.py score`
 ```
 
-No step needs a decision by hand. The lean follows a [fixed rule](whale-minutes/recount-plan.md#what-changes-and-what-does-not).
+With the list of recordings of #2069 and with recorders.csv no step needs a decision by hand. The lean follows a [fixed rule](whale-minutes/recount-plan.md#what-changes-and-what-does-not).

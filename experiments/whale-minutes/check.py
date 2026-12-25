@@ -7,7 +7,7 @@
 
 The published whales were told apart with other verticals and with echoes among their clicks, so theirs and ours have no common number. The pace is compared with the whale
 of ours that was followed in the same direction through the same minutes. Beside it stands how often a whale there in the next recording has the same pace. Pulses are
-compared where one of ours in the same recording has the same pace within 2%."""
+compared where one of ours in the same recording has the same pace within 2%, depths where one lies in the same direction. These are selected tables, not all that was published."""
 
 import collections
 import csv
@@ -44,10 +44,27 @@ def ours(kind):
     return out
 
 
+def between(a, b):
+    """Degrees from one bearing to another"""
+    return abs((a - b + 180) % 360 - 180)
+
+
+def turned_by(both):
+    """The zero of a published bearing is arbitrary, and it may run the other way round: the mirror and the turn that bring most pairs (theirs, ours) within 4 degrees"""
+    some = both[:: max(1, len(both) // 400)]
+    return max(((m, t) for m in (1, -1) for t in range(-180, 180, 2)), key=lambda h: sum(between(h[0] * a + h[1], b) < 4 for a, b in some))
+
+
+def nearest(bearing, some, how):
+    """The whale in this direction, within 5 degrees"""
+    there = [(between(how[0] * bearing + how[1], float(w["bearing"])), w) for w in some]
+    return min((v for v in there if v[0] < 5), key=lambda v: v[0], default=(0, None))[1]
+
+
 def tables():
     heard = list(ours("recordings"))
     after = dict(zip(heard, [*heard[1:], heard[0]]))
-    whales, slow, minutes = ours("whales"), ours("slow"), ours("minutes")
+    whales, slow = ours("whales"), ours("slow")
 
     def same(r, name):
         a, b = float(r["start"]), float(r["end"])
@@ -64,29 +81,21 @@ def tables():
             if abs(float(w["first"]) - float(r["start"])) <= 30 and abs(float(w["last"]) - float(r["end"])) <= 30 and w["interval"]
         ]
 
-    def nearest(r, name, mirror, turn):
-        """The one of them in the same direction, within 5 degrees"""
-        there = [(abs((mirror * float(r["bearing"]) + turn - float(w["bearing"]) + 180) % 360 - 180), w) for w in beside(r, name)]
-        return min((v for v in there if v[0] < 5), key=lambda v: v[0], default=(0, None))[1]
-
     match = {}
     print("Pace of the published whales that the tables follow through the same minutes in the same direction")
     for f in PACES:
         every = [r for r in rows(OTHER / f"{f}.csv") if r["recording"] in after]
         match |= {(r["recording"], r["whale"]): w for r in every if (w := same(r, r["recording"]))}
         here, there = [], []
-        for amar in {r["recording"].split(".")[0] for r in every}:  # the zero of a published bearing is arbitrary, and it may run the other way round
+        for amar in {r["recording"].split(".")[0] for r in every}:
             mine = [r for r in every if r["recording"].startswith(amar)]
             both = [(float(r["bearing"]), float(w["bearing"])) for r in mine for w in beside(r, r["recording"])]
             if len(both) < 20:
                 continue
-            some = both[:: max(1, len(both) // 400)]
-            how = max(
-                ((m, t) for m in (1, -1) for t in range(-180, 180, 2)), key=lambda h: sum(abs((h[0] * a + h[1] - b + 180) % 360 - 180) < 4 for a, b in some)
-            )
+            how = turned_by(both)
             for r in mine:
                 for found, name in (here, r["recording"]), (there, after[r["recording"]]):
-                    if w := nearest(r, name, *how):
+                    if w := nearest(float(r["bearing"]), beside(r, name), how):
                         found.append(abs(float(w["interval"]) / float(r["pace"]) - 1))
         if len(here) > 20:
             chance = f"{sum(x <= 0.02 for x in there) / len(there):.0%} of {len(there)}" if there else "none to compare"
@@ -110,25 +119,23 @@ def tables():
             same_row = sum(any(all(abs(float(r[k]) - float(q[k])) <= d + 1e-6 for k, d in keys) for q in slow.get(r["recording"], ())) for r in every)
             at_once = sum(any(float(q["end"]) > float(r["begin"]) and float(q["begin"]) < float(r["end"]) for q in slow.get(r["recording"], ())) for r in every)
             here = sum(len(v) for k, v in slow.items() if k.startswith(every[0]["recording"][:7]))
-            print(f"  {y:24s} {len(every)} published, {at_once} found, {same_row} of them click for click, {here} in our tables")
-    print("Depth and range")
-    short = {}
-    for name in minutes:
-        a, b = name.split(".")
-        short[a[-3:], b[:15]] = name
+            print(f"  {y:24s} {len(every)} published, {at_once} found, {same_row} of them with the same begin, end, number and gap, {here} in our tables")
+    print("Depth and range of whales in the same direction")
+    short = {(name.split(".")[0][-3:], name.split(".")[1][:15]): name for name in whales}
     for f in DEPTHS:
-        d = []
+        every = collections.defaultdict(list)
         for r in rows(OTHER / f"{f}.csv"):
-            here = [m for m in minutes.get(short.get((r["deployment"][-3:], r["file"])), ()) if m["depth"]]
-            if here:
-                best = min(here, key=lambda m: abs(float(m["range"]) / float(r["range"]) - 1) + abs(float(m["depth"]) - float(r["depth"])) / 300)
-                d.append((r["deployment"], float(best["depth"]) - float(r["depth"]), float(best["range"]) / float(r["range"])))
-        for k in sorted({x[0] for x in d}):
-            v = [x for x in d if x[0] == k]
-            off, far = [x[1] for x in v], [x[2] for x in v]
-            print(
-                f"  {k:24s} {len(v)} whales, depth {statistics.median(off):+.0f} m, half within {statistics.median(map(abs, off)):.0f} m, range x{statistics.median(far):.2f}"
-            )
+            if there := [w for w in whales.get(short.get((r["deployment"][-3:], r["file"])), ()) if w["depth"]]:
+                every[r["deployment"]].append((r, there))
+        for k, some in sorted(every.items()):
+            how = turned_by([(float(r["bearing"]), float(w["bearing"])) for r, there in some for w in there])
+            pairs = [(r, w) for r, there in some if (w := nearest(float(r["bearing"]), there, how))]
+            if len(pairs) >= 20:
+                deeper, farther = [float(w["depth"]) - float(r["depth"]) for r, w in pairs], [float(w["range"]) / float(r["range"]) for r, w in pairs]
+                print(
+                    f"  {k:24s} {len(pairs)} of {len(some)} whales, depth {statistics.median(deeper):+.0f} m, half within {statistics.median(map(abs, deeper)):.0f} m, "
+                    f"range x{statistics.median(farther):.2f}, half within {statistics.median(abs(x - 1) for x in farther):.0%}"
+                )
 
 
 # ---------------------------------------------------------------- starts and stops
