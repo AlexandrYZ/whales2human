@@ -88,6 +88,13 @@ def stamps(path, manifest):
     return per_tag, aliases, flags, unassignable
 
 
+def mark_pitch(pitch, fs):
+    taps = butter(2, (0.10, 0.35), btype="bandpass", fs=float(fs))
+    filtered = lfilter(*taps, np.where(np.isfinite(pitch), pitch, 0))
+    crossings = np.flatnonzero((filtered[:-1] < 0) & (filtered[1:] >= 0)) + 1
+    return filtered, crossings
+
+
 def load_sensors(root, tag, manifest):
     name, on, off = VIEWS[tag]
     path = root / "S06" / name
@@ -106,9 +113,7 @@ def load_sensors(root, tag, manifest):
             raise ValueError(f"Unexpected sensor dimensions on {tag}")
         vectors.append(axes)
     on, off = int(fs * on), min(len(depth), int(fs * off))
-    taps = butter(2, (0.10, 0.35), btype="bandpass", fs=float(fs))
-    filtered = lfilter(*taps, np.where(np.isfinite(pitch), pitch, 0))
-    crossings = np.flatnonzero((filtered[:-1] < 0) & (filtered[1:] >= 0)) + 1
+    filtered, crossings = mark_pitch(pitch, fs)
     submerged = np.isfinite(depth) & (depth >= 10)
     submerged[:on] = False
     submerged[off:] = False
@@ -227,6 +232,14 @@ def regression(matrix, values, keep, test):
     return weights, error.sum(axis=0).reshape(2, 3).sum(axis=1)
 
 
+def select_frequency(trend, matrices, raw, keep):
+    _, training_null = regression(trend, raw, keep, keep)
+    if np.any(training_null == 0):
+        return None
+    return min(matrices, key=lambda f: (
+        float(np.mean(regression(matrices[f], raw, keep, keep)[1] / training_null)), f))
+
+
 def narrow_models(raw, period, fs):
     length = len(raw)
     base = 1 / period
@@ -243,11 +256,7 @@ def narrow_models(raw, period, fs):
         else:
             is_test = (full >= fold * length // 4) & (full < (fold + 1) * length // 4)
             keep, test = full[~is_test], full[is_test]
-        _, training_null = regression(trend, raw, keep, keep)
-        best = None
-        if np.all(training_null > 0):
-            best = min(frequencies, key=lambda f: (
-                float(np.mean(regression(matrices[f], raw, keep, keep)[1] / training_null)), f))
+        best = select_frequency(trend, matrices, raw, keep)
         if fold == 4:
             free = (np.linalg.norm(regression(matrices[best], raw, keep, test)[0][2:]
                                    .reshape(2, 2, 3), axis=(0, 2))
@@ -481,7 +490,32 @@ def self_test():
         result = phenotype((baseline, baseline, future), period, fs)
         if result["kind"] != expected:
             raise AssertionError((expected, result))
-    print("Synthetic phase, frequency, attenuation and flat-block checks passed.")
+    # Changing the held-out fold cannot influence that fold's frequency selection.
+    previous = block(.25)
+    edited = previous.copy()
+    edited[25:50] *= -100
+    train = np.r_[0:25, 50:100]
+    trend = design(100, fs)
+    models = {f: design(100, fs, f) for f in (.15, .20, .25)}
+    assert select_frequency(trend, models, previous, train) == .25
+    assert select_frequency(trend, models, edited, train) == .25
+
+    # Samples after issue may change the delay outcome, but the pitch history is fixed.
+    depth = np.full(800, 100.)
+    pitch = .1 * np.sin(2 * np.pi * np.arange(800) / (fs * period))
+    altered_pitch = pitch.copy()
+    altered_pitch[401:] = -3
+    altered_depth = depth.copy()
+    altered_depth[401:] = 300
+    prefixes = []
+    for p, x in ((depth, pitch), (altered_depth, altered_pitch)):
+        filtered, crossings = mark_pitch(x, fs)
+        reason, state = pitch_state(Fraction(40), (Fraction(fs), p, x, None,
+                                                   filtered, crossings, np.ones(800), 0, 800))
+        assert reason is None
+        prefixes.append({key: value for key, value in state.items() if key != "late"})
+    assert prefixes[0] == prefixes[1]
+    print("Synthetic phase, frequency, attenuation, flat-block and cutoff checks passed.")
 
 
 def main():
