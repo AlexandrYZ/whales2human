@@ -172,3 +172,11 @@ So every step gets a second look ([second_pulse.py](second_pulse.py)). The botto
 **Which way up, a new check** ([signs.txt](signs.txt)): copies of a known sign were laid into real clicks where the bottom cannot be. All 697 readings with a sure sign came back the right way. So noise does not turn a copy over.
 
 **Corrections to what stands above.** The note on Kona says 10:55 UTC, it went online at 10:52. It says that Kauai has no forecast. Kauai has one that does not count, soft. The clean version of the second program has run: under 12 degrees it sees the copy upside down in 104 of 131 clear cases, at 22 degrees or more the right way up in 17 and upside down in 13. So it confirms the flat part of the curve and not the steep one.
+
+## Added on 25 December 2026, 11:35 UTC
+
+**Every sample gets a reason.** @Tenischev asked for this: the first picture shows 301 samples of the Gulf, and a later one showed only the 106 with a sure sign. So now all are drawn at their old spots, and each belongs to one group ([figure_places.py](figure_places.py), [every_sample.csv](every_sample.csv)). The groups never look at the side on which a sample lies, except to part *on the line* from *off the line*. The counts of the Gulf stand once more with nothing left out ([places.txt](places.txt)).
+
+**Why so many signs cannot be read** ([one_or_two.py](one_or_two.py), [one_or_two.txt](one_or_two.txt)). If one sound alone comes back, it has the shape of the click. Copies laid in by hand do, one copy of the click explains 98% of their energy or more. We expect less for the real ones, and least where the sign cannot be read. The numbers: 74% where the sign is sure, 69% where it is in between, 61% where fewer than three minutes stand out.
+
+**A wrong sentence above.** "Neither sand nor rock has it", said of a copy that turns over. By our own table sand turns a copy over as well, near 14 degrees, and limestone near 30. What sets mud apart is the turn together with the height: the Gulf sends back .17 of the click at flat angles and .05 at steep ones, sand and rock .9 and .2 or more. No forecast changes, as those rest on the height first.
