@@ -10,10 +10,28 @@ base = runpy.run_path(str(Path(__file__).with_name("range.py")))
 h = base["LENGTH"]
 
 
-def bearing(g, p, n):
+def components_xz(p, n):
     x = (30.29 * n - 21.5 * p) / h
     z = (21.5 * n + 30.29 * p) / h
+    return x, z
+
+
+def bearing(g, p, n):
+    x, z = components_xz(p, n)
     return degrees(atan2(g, x)), degrees(atan2(z, hypot(x, g)))
+
+
+def screens(g, p, n):
+    x, z = components_xz(p, n)
+    a, e = bearing(g, p, n)
+    r = hypot(g, z)
+    scale = degrees(atan2(r, x)) / r if r else 0.0
+    return {
+        "rectilinear": x > 0 and inside(a, degrees(atan2(z, x))),
+        "equidistant": (r > 0 or x > 0) and inside(g * scale, z * scale),
+        "narrow": abs(a) <= 49 and abs(e) <= 24.5,
+        "wide": abs(a) <= 69 and abs(e) <= 44.5,
+    }
 
 
 def components(b):
@@ -51,6 +69,7 @@ def synthetic():
 def run():
     synthetic()
     totals = defaultdict(Counter)
+    missed = []
     errors = [Decimal(0), Decimal(0)]
     for i, row in enumerate(base["load"](), 1):
         file = row["session_id"].zfill(6)
@@ -91,6 +110,11 @@ def run():
             v["back"] += inside(*bearing(-g, -p, -sqrt(r)))
             v["both"] += replay and toward
             v["neither"] += not (replay or toward)
+            if group == "all" and not (replay or toward):
+                missed.append(i)
+            for sign, label in ((1, "replay"), (-1, "toward")):
+                for screen, flag in screens(sign * g, sign * p, sqrt(r)).items():
+                    v[screen, label] += flag
             if toward and not replay:
                 v.setdefault("first", i)
     print("max scale errors", *errors)
@@ -100,6 +124,11 @@ def run():
     print("file group", *keys)
     for (file, group), v in sorted(totals.items()):
         print(file, group, *(v[k] for k in keys))
+
+    print("neither", *missed[:2])
+    for key, v in sorted(totals.items()):
+        for screen in ("rectilinear", "equidistant", "narrow", "wide"):
+            print(*key, screen, v[screen, "replay"], v[screen, "toward"])
 
 
 if __name__ == "__main__":
