@@ -53525,6 +53525,31 @@ python3 -I experiments/bryde-wait/bryde.py made-up "$B" 200 20261225
 
 `score` takes seconds. Expect `VERDICT: wait`, 4 calls against 61.4 due, 0.07 (0.02 to 0.13). The word is what the rule says; the [page](../theories/current/bryde-wait.md) explains why lost calls would give it too. `after.py`, `review_loss.py` and `after_review.py` take some minutes each, `made-up` about an hour and prints its rows in another order.
 
+## Today's neighbour and tomorrow's
+
+[T-2830](../theories/current/neighbour-again.md) · [plan](neighbour-again/plan.md) · [program](neighbour-again/neighbour.py), [counts before the score](neighbour-again/supply.txt), [made-up company](neighbour-again/worlds.txt), [score](neighbour-again/score.txt) · [after the score](neighbour-again/after.py), [output](neighbour-again/after.txt) · [second count](neighbour-again/check.py), [output](neighbour-again/check.txt) · reviewer's [count](neighbour-again/review_check.py), [output](neighbour-again/review_check.txt) and [other families](neighbour-again/review_attack.py), [output](neighbour-again/review_attack.txt) · [after the review](neighbour-again/after_review.py), [output](neighbour-again/after_review.txt).
+
+Python 3 with numpy. Inputs, kept outside the repository, both CC0: the photographs of [S1645B](../SOURCES.md#s1645b-dominica-sighting-records) (SHA-256 `10b03068…`) and the family table of [S2511G](../SOURCES.md#s2511g-dominica-family-table) (`8311bd23…`).
+
+```sh
+P="$D/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx"
+G="$D/GeneticData_byInd.xlsx"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python3 -I experiments/neighbour-again/neighbour.py supply "$P" "$G"      # supply.txt, seconds
+python3 -I experiments/neighbour-again/check.py "$P" "$G"                 # check.txt, seconds
+python3 -I experiments/neighbour-again/neighbour.py score "$P" "$G"       # score-mended.txt
+python3 -I experiments/neighbour-again/after.py "$P" "$G"                 # after-mended.txt
+python3 -I experiments/neighbour-again/after_review.py "$P" "$G"          # after_review.txt
+python3 -I experiments/neighbour-again/review_check.py "$P" "$G"          # review_check.txt
+python3 -I experiments/neighbour-again/review_attack.py "$P" "$G"         # review_attack-mended.txt
+python3 -I experiments/neighbour-again/neighbour.py worlds "$P" "$G" deal,day:1,sociable:0.7,sociable:1.5,calf:1.5 200 7      # worlds-mended.txt, first part
+python3 -I experiments/neighbour-again/neighbour.py worlds "$P" "$G" fixed:0.5,fixed:1,fixed:2,week:2,month:2,onefamily:2 60 7      # second part
+```
+
+Expect from `score` `VERDICT days: undecided` and `VERDICT years: yes, but small`, 375 and 371 cases, near 43.7% and 44.1%, far 33.8% and 35.3%. No manual step.
+
+**First and mended outputs.** Until 25 December 2026 the program dealt the whales in an order that changed with every start. So chance values, ranges and p in `score.txt`, `after.txt`, `review_attack.txt` and `worlds.txt` cannot be replayed to the last digit. They are kept as they were. The order is now fixed, and the outputs with `-mended` in the name replay to the letter. Counts, shares and verdicts of the real whales are the same. In the made-up seas false alarms stay at 4% at most, and middling friends are found in 48% and 63% of 60 seas where the first run gave 57% and 77% ([mended](neighbour-again/worlds-mended.txt), both runs are on the page). `worlds` prints its rows as given, in two parts, and took about ten minutes, `score` five, `after_review.py` about 40 on a busy computer.
+
 ## Company of a new mother
 
 [T-2632](../theories/failed/newborn-company.md) · [plan](newborn-company/plan.md) · [program](newborn-company/company.py), [output](newborn-company/output.txt) · [after the score](newborn-company/after.py), [output](newborn-company/after.txt) · [second count](newborn-company/recount.py), [output](newborn-company/recount.txt) · [reviewer's count](newborn-company/check.py), [output](newborn-company/check.txt) · [how each mother is known](newborn-company/mothers.py), [output](newborn-company/mothers.txt). Python 3.11 or newer, standard library only. Input, kept outside the repository: the photographs of [S1645B](../SOURCES.md#s1645b-dominica-sighting-records) and the family list of [S2632G](../SOURCES.md#s2632g-dominica-family-list), both CC0. Checksums in [inputs.sha256](newborn-company/inputs.sha256).

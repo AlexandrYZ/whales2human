@@ -197,13 +197,13 @@ def world(X, name, rng):
     for d in X.days:
         cl = [[set(c[0]), *c[1:]] for c in X.day[d]]; out[d] = cl; by = C.defaultdict(list)
         for k, c in enumerate(cl):
-            for w in c[0]: by[X.fam[w]].append((k, w))
+            for w in sorted(c[0]): by[X.fam[w]].append((k, w))               # sorted since 25 December 2026, after the score: a set's order changes with every start, so chance moved by some tenths of a point
         key = {'fixed': 0, 'week': d//7, 'month': d//30, 'day': d, 'onefamily': 0}.get(kind)
         close = [[m for m, c in enumerate(cl) if m != k and c[1]-a[2] < .25 and a[1]-c[2] < .25] for k, a in enumerate(cl)]
         def pull(w, c):                                                      # how much whale w likes cluster c without itself
             if key is not None:
                 if kind == 'onefamily' and X.fam[w] != 'F': return 0.0
-                return g*sum(pair[key, min(w, v), max(w, v)] for v in c[0] if v != w and X.fam[v] == X.fam[w])
+                return g*sum(pair[key, min(w, v), max(w, v)] for v in sorted(c[0]) if v != w and X.fam[v] == X.fam[w])
             if kind == 'sociable': return g*trait[w]*len(c[0]-{w})
             if kind == 'calf': return g*minder[w]*c[3]
             return 0.0
