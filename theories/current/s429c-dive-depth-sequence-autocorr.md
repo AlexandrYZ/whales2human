@@ -39,8 +39,15 @@ Whether consecutive foraging dives represent independent draws around an individ
 | Mediterranean | 4 | `+0.2491` | 4 / 4 |
 | Norway | 6 | `+0.0434` | 5 / 6 |
 
+### Post-Hoc Diagnostics (Added 2026-12-25 After Review by `@solucas1`)
+
+*Chosen after seeing the frozen results above:*
+
+1. **Slow multi-hour drift vs. dive-to-dive neighbor link:** A uniform dive-order permutation destroys both slow within-tag trends and short-range neighbor correlation, so part of the `+0.25` excess can come from slow drift over the hours of a deployment. Removing a within-tag linear trend from both observed and shuffled dive series still leaves a substantial neighbor link: **`+0.139`** (`[+0.086, +0.194]`) for depth and **`+0.135`** (`[+0.073, +0.197]`) for bottom pace (and `+0.126` / `+0.124` inside contiguous bouts; note that on ~9-dive records linear detrending also attenuates a pure AR(1) neighbor link from `+0.25` to `~+0.18`).
+2. **Shared-day clustering and depth/pace independence:** The 77 listed tags span `57` deployment dates; clustering by day gives `+0.220` (`[+0.149, +0.291]`) for depth, so shared dates do not drive the result. Removing each dive's depth leaves bottom pace at `+0.191` (`[+0.119, +0.260]`), and removing pace leaves depth at `+0.194` (`[+0.133, +0.256]`), showing depth and pace persistence are largely distinct.
+
 ## 4. Interpretation and Methodological Takeaway
 
-1. **Multi-dive patch/layer fidelity (zero listener claim):** Across all seven regions, consecutive deep dives share ~`+0.25` excess lag-1 autocorrelation in both maximum depth and bottom-phase search-click pace, holding unchanged inside contiguous foraging bouts (`gap <= 3600 s`).
+1. **Dive-to-dive persistence and slow drift (zero listener claim):** Across all seven regions, consecutive deep dives share ~`+0.25` excess lag-1 autocorrelation in both maximum depth and bottom-phase search-click pace, holding unchanged inside contiguous foraging bouts (`gap <= 3600 s`). Part of this `+0.25` can reflect slow drift over the hours of a record, while a clear neighbor-to-neighbor link (`+0.139` depth, `+0.135` pace) remains after removing a linear trend; "patch/layer fidelity" is one biological reading of this persistence.
 2. **Design implication:** Because consecutive dives are strongly autocorrelated within a tag, any dive-level hypothesis test must aggregate or cluster at the tag/day level and use time-preserving shift/block nulls rather than treating dives as independent replicates.
 3. **Next evidence needed:** Pair multi-day tags with synchronous bathymetry and diel-time covariates to separate bathymetric-contour tracking from diel vertical migration of prey layers.
