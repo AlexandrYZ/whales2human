@@ -2,7 +2,7 @@
 
 [T-2564](../../discoveries/crowd-pace.md) by @abarsegov found 2.3% less time between clicks (1.2 to 3.6) for each doubling of the whales in a recording off Virginia to Florida. This was its firmer half. We gave each of its 8,459 whales a new pace that knows nothing of company and sent their clicks through the programs that found them.
 
-- **In most made-up seas counting explains little:** 0.0 to 0.7% of the 2.3%.
+- **In 36 of the 40 made-up seas counting explains little:** 0.0 to 0.7% of the 2.3%. In the other four it makes 1.1 to 1.2%.
 - **By the [plan](plan.md) it is still undecided.** What is left of the real slope lies below 0 in 37 of 40 seas, and the plan asked for all 40. The three that fail leave 1.1 to 1.2%, with ranges that just reach 0.
 - **If the programs lose slow whales more readily than in the made-up seas, counting can explain all of it.** How readily they do off the coast has never been measured.
 
