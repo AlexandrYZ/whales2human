@@ -284,3 +284,51 @@ mark. Reuse of rows and dates rules out a binomial interpretation.
 This cannot establish natural specificity. The rule targets one
 nearly complete copy only. Two or more unpaired marks, another
 path, or faster change can evade it.
+
+## Second follow-up after the fixed-lag and real direction checks
+
+Results in controls.txt, paths.txt and echo.txt were known first.
+The constant-lag union test catches 14999/14999 exact copies, but
+only 2862/14447 stretched by 1%. The cyclic next-date control reuses
+the same donors. Median direction passes 10/13 even under simple
+alternation, while complete separation passes none there. Test
+these vulnerabilities directly. These are stress tests chosen
+after the scores. No revision of the initial recovery verdict.
+
+1. Before any partition, fit a delay changing linearly. For matched
+   marks x < y require |(y−x) − (a + b(x−t0))| <= 2000 microseconds
+   where t0 is the earliest supplied mark, a is in [20000,150000]
+   microseconds and |b| <= .0125. Demand disjoint marks, at least
+   three edges, at most one unmatched mark as before. Also allow
+   two unmatched as a stress. Enumerate all choices, prune infeasible
+   partial sets, compare with another solver. This is a time-warp
+   sensitivity, not a bound on ocean physics. Test all 116 and 8
+   complete near-start unions including long ones, no size cut on
+   the copy check. List actual matches. Also test all eligible
+   artificial 5+4 mixtures from the first follow-up (same/cross, both
+   rates, both omissions). Recheck the false veto fraction using a
+   one-to-one other-date control: sort retained anchors by day then
+   key, circularly shift by floor(n/2) positions. If any dates
+   match, report them and omit. Count distinct donors. Compare
+   exact fixed and affine flags. Report recovery after small timing
+   errors: same source, shifts 37,83,121 ms, slopes −0.0065 and
+   +0.0037 applied to the second row only, lost click 3 or 5,
+   independent integer jitter uniform on [−500,500] µs per mark
+   of both rows. NumPy default_rng(2895), file order, slope then
+   lag then loss then 5+4 jitters, round before jitter. Repeat
+   adding the same jitter and slope to a distinct-date control
+   (one-to-one mapping, draw separately immediately after each same
+   source case). Keep the same 20 ms inter-row screen. Count timing
+   matches only, no decoder in these last challenges. Exact recovery
+   is built in for jittered single copies within the assumed envelope.
+2. On the same common stereo pairs in paths.txt, condition on the
+   accepted clicks. For each pair enumerate all alternative partitions
+   satisfying the decoder constraints, excluding the supplied word,
+   with three measured marks on each side. Give the fraction passing
+   median vs every-click separation >4 µs, also preserving the
+   unordered nominal sizes. Average fractions over pairs. Repeat on
+   pairs with every mark measured. This measures how many alternative
+   allocations can pass a proposed check, not the probability two
+   biological sources were present. Preserve the original table at
+   T-914, including the one repeated rounded time on line 106 which
+   is outside these pairs.

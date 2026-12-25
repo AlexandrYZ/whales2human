@@ -282,3 +282,179 @@ def audit(pairs, title):
                 lo[:, -2:].min()>0)
         print('gates dates pairs recovery gains omissions', *map(bool, gate))
     return cases
+
+
+def union_veto(times):
+    """Can a single common lag link disjoint pairs leaving <=1 stray mark?"""
+    t = tuple(map(int, times))
+    n = len(t)
+    if n < 6:
+        return False
+    edges = sorted((t[j]-t[i], i, j) for i in range(n) for j in range(i+1,n)
+                   if 18000 <= t[j]-t[i] <= 152000)
+    for lag in {max(20000,d-2000) for d, _, _ in edges}:
+        adjacency = [0]*n
+        for d, i, j in edges:
+            if abs(lag-d) <= 2000:
+                adjacency[i] |= 1 << j
+                adjacency[j] |= 1 << i
+        if sum(bool(x) for x in adjacency) < n-1:
+            continue
+
+        @lru_cache(None)
+        def cover(mask):
+            if mask < 1:
+                return True
+            bit = mask & -mask
+            rest = mask ^ bit
+            if mask.bit_count()%2 and cover(rest):
+                return True
+            choices = adjacency[bit.bit_length()-1] & rest
+            while choices:
+                b = choices & -choices
+                if cover(rest ^ b):
+                    return True
+                choices ^= b
+            return False
+
+        if cover((1 << n)-1):
+            return True
+    return False
+
+
+def historical(path):
+    seen = set()
+    with path.open(encoding='utf-8-sig', newline='') as f:
+        for r in csv.DictReader(f):
+            key, n = int(r['codaNUM2018']), int(r['nClicks'])
+            if key > 4930 or not 5 <= n <= 10:
+                continue
+            day = datetime.strptime(r['Date'].replace('/','-'), '%d-%m-%Y').date()
+            if not 2005 <= day.year <= 2012:
+                continue
+            gaps = [float(r[f'ICI{i}']) for i in range(1,n)]
+            if min(gaps) <= 0:
+                continue
+            t = micros(np.cumsum([0.] + gaps))
+            if len(set(t)) == n and (day,t) not in seen:
+                seen.add((day,t))
+                yield day, t, key, 'NOISE' in r['CodaType'].upper()
+
+
+def singles(name, events):
+    output = []
+    for day, t, key in events:
+        possible = t[1]-t[0] < 150000
+        y, alert = decode(t)
+        union = union_veto(t)
+        keep = alert and not copy_veto(t,y)
+        output.append((day, int(possible), int(alert), int(keep), int(keep and not union)))
+        if alert:
+            print(name, 'flag', day, key, fmt(y), keep, 'union veto', union)
+    print(name, 'days total possible alerts after-label after-both', len({q[0] for q in output}),
+          len(output), *np.sum([q[1:] for q in output], axis=0))
+
+
+def controls(recs, old):
+    lone = []
+    for rows in recs.values():
+        for c in rows:
+            if not 6 <= c.n <= 14 or len(c.clicks) != c.n:
+                continue
+            if any(r != c and r.start <= c.end and c.start <= r.end for r in rows):
+                continue
+            t = micros(c.clicks)
+            if len(set(t)) != c.n:
+                print('rounded collision in isolated row', c.tag, c.line)
+                continue
+            lone.append((c.tag,t,c.line))
+    singles('S19A isolated', lone)
+    for k in (None, True, False):
+        singles('S01 noise='+str(k),
+                [(d,t,id_) for d,t,id_,noisy in old if len(t)>=6 and k in (None,noisy)])
+
+
+def deletion(cases):
+    outcomes = []
+    print('post-score union screen, other line, alert, surviving either veto, exact')
+    receipts = []
+    for a,b,t,h,_,reason in cases:
+        if reason:
+            continue
+        y, alert = decode(t)
+        u = union_veto(t)
+        c = copy_veto(t,y)
+        receipts.append([u,alert,c and alert,u and alert,alert and not (c or u),
+                         alert and not (c or u) and h == y])
+        if u or b.line in PRIORITY:
+            print('review', a.tag, a.line, b.line, 'union', u, 'alert', alert,
+                  'kept', alert and not (c or u), 'exact', h == y)
+        cuts = []
+        for i in range(len(t)):
+            x, z = t[:i]+t[i+1:], canon(h[:i]+h[i+1:])
+            if min(sum(z),len(z)-sum(z)) < 3 or x[z.index(1)]-x[0] >= 150000:
+                continue
+            _,_,_,_,right,partial,_,_ = score(x,z)
+            cuts.append(right+partial)
+        if cuts:
+            outcomes.append(np.array(cuts))
+    print('union / alert / vetoed by labels / vetoed by union / kept / kept exact',
+          *np.sum(receipts, axis=0))
+    print('drop-one, pairs, variants, exact local constant odd-even',
+          len(outcomes), sum(map(len,outcomes)), *np.vstack(outcomes)[:,:3].sum(axis=0).astype(int))
+    print('by pair exact, partial', ave(np.mean([v.mean(axis=0) for v in outcomes], axis=0)))
+    print('worst drop per pair', ave(np.mean([v.min(axis=0) for v in outcomes], axis=0)))
+
+
+def challenge(old):
+    rows = [(day,t) for day,t,_,noise in old if len(t)==5 and not noise]
+    print('historical anchors and days', len(rows), len(set(d for d,_ in rows)))
+    stats = defaultdict(list)
+    for i, (day,t) in enumerate(rows):
+        j = (i+1)%len(rows)
+        while rows[j][0] == day:
+            j = (j+1)%len(rows)
+        for arm, z in [('same', t), ('different', rows[j][1])]:
+            for rate in (100,101):
+                for ms, lost in product((37,83,121), (3,5)):
+                    shifted = [ms*1000 + round(v*rate/100) for k,v in enumerate(z,1) if k!=lost]
+                    if any(abs(a-b) < 20000 for a in t for b in shifted):
+                        continue
+                    x = tuple(sorted((*t,*shifted)))
+                    u = union_veto(x)
+                    labels, alert = decode(x)
+                    c = alert and copy_veto(x, labels)
+                    stats[arm,rate].append((day,lost,u,alert,c,u and alert,alert and not (u or c)))
+    print('arm rate lost total eligible union alert labelVeto unionVeto kept days dateMeanUnion')
+    for (arm,rate), data in sorted(stats.items()):
+        for k in (0,3,5):
+            selected = [v for v in data if not k or v[1]==k]
+            totals = np.sum([v[2:] for v in selected],axis=0)
+            days = defaultdict(list)
+            for d,_,u,*_ in selected:
+                days[d].append(u)
+            print(arm,rate,k,len(rows)*(3 if k else 6),len(selected),*totals,len(days),
+                  f'{np.mean([np.mean(x) for x in days.values()]):.6f}')
+
+
+def main(root, first=False):
+    files = inputs(root)
+    tags, recs = s19(files[CSV])
+    primary = near(tags)
+    external = near(may(files))
+    assert primary[:2] == (65, 2559) and len(primary[2]) == 116
+    assert len(external[2]) == 8
+    panels = []
+    for q, name in ((primary,'S19A'), (external,'S04')):
+        print(q[0], q[1], len(q[2]))
+        panels.append(audit(q[2], name))
+    if not first:
+        for cases in panels:
+            deletion(cases)
+        old = list(historical(files['S01/DominicaCodas.csv']))
+        controls(recs, old)
+        challenge(old)
+
+
+if __name__ == '__main__':
+    main(Path(sys.argv[1]), '--first' in sys.argv)

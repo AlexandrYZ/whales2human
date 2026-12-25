@@ -8,7 +8,7 @@ import hashlib
 import importlib.util
 import io
 import sys
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, namedtuple
 from contextlib import redirect_stdout
 from pathlib import Path
 
@@ -126,7 +126,7 @@ def infer(x):
     peaks, _ = find_peaks(np.abs(y).sum(axis=1), height=.05, distance=240)
     if len(peaks) != 9:
         return None
-    times = tuple(round(int(p)*1_000_000 / FS) for p in peaks)
+    times = micros(peaks)
     labels, alert = run.decode(times)
     if len(labels) != 9:
         return peaks, None
@@ -179,24 +179,90 @@ def audit(prediction, key):
     return out, delta
 
 
+def survivor_check(clip, group, arm, prediction, key, control):
+    """Post hoc: did the same false split occur without the channel shift?"""
+    peaks, (labels, _, _, _, delta) = prediction
+    times = micros(peaks)
+    true = tuple(z for p, z in key)
+    planted = [p for p, z in key]
+    pairs = [(i, j) for i in range(9) for j in range(i) if true[i] != true[j]]
+    clear = (min(abs(times[i]-times[j]) for i, j in pairs) >= 20000 and
+             min(abs(planted[i]-planted[j]) for i, j in pairs) >= 2400)
+    same, reference = False, None
+    if control is not None and control[1] is not None:
+        other, eligible, alert, veto, reference = control[1]
+        same = (eligible and alert and not veto and labels == other and
+                reference is not None and reference <= 4)
+    _, rough, loss, _ = run.rank(times)
+    example = (clip, arm[0], arm[1], "".join(map(str, true)), "".join(map(str, labels)),
+               rough, loss, delta, reference)
+    return clip, group, clear, same, run.copy_veto(times, true), example
+
+
+def micros(peaks):
+    return tuple(round(int(p)*1_000_000 / FS) for p in peaks)
+
+
+Trial = namedtuple("Trial", "shift located eligible alert joint copy union clip group")
+
+
+def follow_up(sample):
+    """Four denominators: successful decoding or eligibility, with or without the key."""
+    print("\nFollow-up after first scores: counts as trials/donors/PCM_components.")
+    print("Blind = all decodable nine-peak mixtures. Located adds the planting check.")
+    print("Eligible adds the decoded start and cross-gap rules. Joint adds direction to alert.")
+    print("right_shift panel subset total copy_veto union_veto survives_both")
+    for shift in (0, 1):
+        for use_key in (False, True):
+            for gate in (False, True):
+                panel = ("located" if use_key else "blind") + ("+eligible" if gate else "")
+                rows = [r for r in sample if r.shift == shift and
+                        (not use_key or r.located) and (not gate or r.eligible)]
+                for name, selector in (("all", None), ("alert", "alert"), ("joint", "joint")):
+                    cases = [r for r in rows if selector is None or getattr(r, selector)]
+
+                    def size(subset):
+                        return (f"{len(subset)}/{len({r.clip for r in subset})}/"
+                                f"{len({r.group for r in subset})}")
+
+                    print(shift, panel, name, size(cases),
+                          size([r for r in cases if r.copy]),
+                          size([r for r in cases if r.union]),
+                          size([r for r in cases if not (r.copy or r.union)]))
+
+
 def main(root):
     counts, first = Counter(), {}
     totals, sources = defaultdict(Counter), defaultdict(set)
     components = defaultdict(set)
     example = None
+    survivors, sample = [], []
     for clip, group, centers, cuts in donors(root, counts):
         first.setdefault(group, clip)
         controls = {}
         for arm, x, key in mixtures(clip, centers, cuts):
-            result, delta = audit(infer(x), key)
+            prediction = infer(x)
+            result, delta = audit(prediction, key)
             delay, missing, shift = arm
             if not shift:
                 controls[delay, missing] = delta
+                paired = prediction if result["eligible"] else None
             elif result["strict"]:
                 control = controls[delay, missing]
                 result["paired"] = int(control is not None and control <= 4)
                 if example is None:
                     example = (clip, delay, missing, delta, control)
+            if prediction is not None:
+                peaks, decoded = prediction
+                union = run.union_veto(micros(peaks))
+                assert not result["located"] or union
+                if decoded is not None:
+                    _, eligible, alert, veto, diff = decoded
+                    joint = alert and diff is not None and diff > 4
+                    sample.append(Trial(shift, result["located"], eligible, alert,
+                                        joint, veto, union, clip, group))
+            if shift and result["any_survive"]:
+                survivors.append(survivor_check(clip, group, arm, prediction, key, paired))
             keys = [arm, ("all", "-", shift)]
             if first[group] == clip:
                 keys.append(("one_per_component", "-", shift))
@@ -217,6 +283,16 @@ def main(root):
         print(*k, *(row[c] for c in columns), len(sources[k]), len(components[k]))
     print("First shifted strict (clip, delay ms, missing, delta and control us):",
           example)
+    if survivors:
+        donor, groups, clear, same, caught, cases = zip(*survivors)
+        print("\nPost hoc, shifted alerts surviving the first veto:", len(survivors),
+              "donors", len(set(donor)), "components", len(set(groups)))
+        print("True cross-gaps >=20 ms at planted and detected peaks:", sum(clear))
+        print("Same eligible split, alert and no veto in measured control <=4 us:", sum(same))
+        print("Veto on true labels:", sum(caught))
+        print("First survivor (clip, delay ms, missing, true, decoded, R, L, delta and control us):",
+              cases[0])
+    follow_up(sample)
 
 
 if __name__ == "__main__":
