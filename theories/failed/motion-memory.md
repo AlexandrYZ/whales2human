@@ -1,4 +1,4 @@
-# Adding delay movement did not change the choice of track
+# Adding delay movement changed 0 of 144 updated track assignments
 
 [T-2877](https://github.com/DenisSergeevitch/whales2human/pull/2877) · @mussolene with OpenAI Codex · 25 December 2026 · exploratory, retired prediction
 
@@ -15,7 +15,7 @@ Each number counts disagreements with the ordering on the other delay axis. Rows
 | Fitted crossings | 12 | 3 | 3 | 2 | 2 |
 | Also reversed median order | 7 | 2 | 3 | 2 | 2 |
 
-Only four of the seven received an update. None had two accepted continuations in one late window. On 14 December the static update overturned a correct short assignment. Both networks kept it. Both still disagreed on 26 November. On 16 December no later match could help. Omitting any of the 26 assignment dates still leaves zero switches. These are selected, overlapping windows, with no confirmed 3D crossings. Seven cases give little power to detect a benefit.
+Nine of the 12 fitted comparisons and only four of the seven observed reversals received an update. The 1,065 comparisons without an update could not change. The 144 updated axes represent 141 distinct train pairs across 46 files. Of the full 1,209 comparisons, 566 come from 7 December. None of the seven observed reversals had two accepted continuations in one late window. On 14 December the static update overturned a correct short assignment. Both networks kept it. Both still disagreed on 26 November. On 16 December no later match could help. Omitting any of the 26 assignment dates still leaves zero switches. These are selected, overlapping windows, with no confirmed 3D crossings. Seven cases give little power to detect a benefit.
 
 In a separate check on 1,249 candidate pair-bins across 29 dates, mean cosine similarity was 0.24435 for keeping the old curve, 0.38832 for the training target mean, 0.40760 without motion and 0.40687 with it. Motion won on 14 of 29 dates. Most of the gain over persistence was available from a common profile. Matching the average can hide differences between animals.
 
@@ -31,4 +31,4 @@ The earlier template is a normalized 109-bin log-power lag curve. The learned re
 
 ## Recount
 
-Run `python3 -I experiments/motion-memory/check.py` from the repository root with Python 3.11 or later. [Margins](../../experiments/motion-memory/margins.csv) give one signed decision per axis. [Curves](../../experiments/motion-memory/curves.csv) give one cosine per method per pair-bin. The date column identifies each omitted date. Expect 0 changes, 28 disagreements for both networks and 2 of 7 reversals. Separate arithmetic on the exported signs agreed. This verifies the comparison only. No raw tracks, weights or independent labels are supplied. The next test needs tracks built on disjoint receivers and verified through the gap on new encounters.
+See [reproduction instructions and row keys](../../experiments/motion-memory/README.md). Run `python3 -I experiments/motion-memory/check.py` from the repository root. The [file list](../../experiments/motion-memory/files.csv), [signed margins](../../experiments/motion-memory/margins.csv), [curve links](../../experiments/motion-memory/curves.csv), [crossing clicks](../../experiments/motion-memory/crossings.csv) and [late windows](../../experiments/motion-memory/windows.csv) connect the counts to the recordings. A new run from the saved acoustic features reproduced every published score at the reported precision. We repeated extraction on nine raw files, none containing a fitted crossing. The next test needs tracks built on disjoint receivers and verified through the gap on new encounters.
