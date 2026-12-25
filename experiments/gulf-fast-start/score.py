@@ -132,7 +132,8 @@ if __name__ == "__main__":
     J = list(csv.DictReader(open(HERE / "looks.csv"))); eye, saw = {r["call"]: r["eye"] for r in J}, {r["call"]: r["echo"] for r in J}; way = {r["call"]: r["way"] for r in csv.DictReader(open(HERE / "ways.csv"))}
     share = hearing(HERE / "hearing.csv"); seen = lambda r: share(r["deployment"]) * DIVES[r["deployment"]]; V = votes(R, eye)
     print(len(R), "calls,", sum(readable(r) for r in R), "readable, in", len({r["encounter"] for r in R}), "encounters\n"); one = verdict(V, way, seen); print("by the program:", one, "\n")
-    print("with the eye's reading of the echoes"); by_eye = {k: dict(r, loud=0., ms=delay(r) or 0., rise=99. if saw[key(r)] == "echo" else -99., db=99.) for k, r in V.items()}; two = verdict(by_eye, way, seen); print("by the eye:", two, "\n\nsecond count"); final = one if one == two else "undecided"
+    print("with the eye's reading of the echoes"); by_eye = {k: dict(r, loud=0., ms=delay(r) or 0., rise=99. if saw[key(r)] == "echo" else -99., db=99.) for k, r in V.items()}; two = verdict(by_eye, way, seen); print("by the eye:", two, "\n\nonly calls that the first look heard itself, each with the same chance wherever it is made"); three = verdict(votes([r for r in R if r["looked"]], eye), way, seen); print("by these calls:", three, "\n\nsecond count"); final = one if one == two else "undecided"
+    if final == "does not carry over" and three != final: final = "undecided"
     L = list(csv.DictReader(open(HERE / "leaving.csv"))); again = [second(V, L, "at"), second(V, L, "eye")]
     if final == "does not carry over" and any(again): final = "undecided"
     print("\nVERDICT on fast calls and diving:", final, "\n\nthird count"); T = list(csv.DictReader(open(HERE / "around.csv"))); held = []

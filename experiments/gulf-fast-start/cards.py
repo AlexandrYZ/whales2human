@@ -49,11 +49,14 @@ def echo(ax, r, keep, number):
 
 
 def due(R, eye):
-    """The next call to look at in every encounter and kind."""
-    for C in ballots(R).values():
-        for r in C:
-            if key(r) not in eye: yield r
-            if eye.get(key(r), "call") == "call": break
+    """The next call to look at in every encounter and kind, among all calls and once more among those that the first look heard itself."""
+    D = {}
+    for Q in (R, [r for r in R if r["looked"]]):
+        for C in ballots(Q).values():
+            for r in C:
+                if key(r) not in eye: D[key(r)] = r
+                if eye.get(key(r), "call") == "call": break
+    return list(D.values())
 
 
 def join(out, words, looks):

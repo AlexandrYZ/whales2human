@@ -162,27 +162,34 @@ def fisher(a, n, b, m): return hypergeom.sf(a - 1, n + m, a + b, n) if n and m e
 def main(calls, looks, hearing, out):
     P = {r["deployment"]: r for r in csv.DictReader(open(__file__.replace("recount.py", "deployments.csv")))} | {"dep01_s6": dict(place="S6", depth_m=685, dives_seen=.66)}; H = lambda d: float(P[d]["depth_m"]) - 10; R = [dict(r, H=H(r["deployment"])) for r in csv.DictReader(open(calls))]; eye = {r["call"]: r["eye"] for r in csv.DictReader(open(looks))}
     for d in {r["deployment"] for r in R}: FILES.update({(d, whale.stamp(n)): (n, s) for n, s, _ in whale.recordings(d)})
+    heard = {f"{r['file']}@{float(r['start']):.4f}" for r in R if r["looked"] == "1"}; Q = []
     with Pool(6) as p:
-        A = sorted(p.map(one, R, chunksize=4), key=lambda r: (r["deployment"], r["clock"])); met = defaultdict(list); e = 0
+        A = sorted(p.map(one, R, chunksize=4), key=lambda r: (r["deployment"], r["clock"])); met = [defaultdict(list), defaultdict(list)]; e = 0
         for i, r in enumerate(A):
             if i and (A[i - 1]["deployment"] != r["deployment"] or r["clock"] - A[i - 1]["clock"] >= 21600): e += 1
             r["encounter"] = e; r["H"] = H(r["deployment"])
-            if r.get("readable"): met[e, r["kind"]].append(r)
-        V = []
-        for k in met:
-            for r in sorted(met[k], key=lambda r: (r["clutter"], r["clock"]))[:3]:
-                if eye.get(r["call"]) == "call": V.append(r); break
+            if r.get("readable"):
+                for part in met[:1 + (r["call"] in heard)]: part[e, r["kind"]].append(r)
+        for part in met:                                      # all calls, then only those that the first look heard itself
+            Q.append([])
+            for k in part:
+                for r in sorted(part[k], key=lambda r: (r["clutter"], r["clock"]))[:3]:
+                    if eye.get(r["call"]) == "call": Q[-1].append(r); break
+        V = list({r["call"]: r for r in Q[0] + Q[1]}.values())
         for r, w in zip([r for r in V if r["ms"] is not None], p.map(follow, [r for r in V if r["ms"] is not None], chunksize=1)): r["way"] = w
     for r in V: r["vote"] = r.get("way", "no echo")
     with open(out, "w", newline="") as f: w = csv.DictWriter(f, "call deployment encounter first_program kind clicks first4 m clutter open readable strong ms vote".split(), extrasaction="ignore", lineterminator="\n"); w.writeheader(); w.writerows(A)
     same = sum(r["kind"] == r["first_program"] for r in A); print(f"{len(A)} calls in the list, {same} of the same kind here, {sum(r['kind'] in ('fast', 'slower') for r in A) - same} of the other kind, {sum(r['kind'] == 'none' for r in A)} not a call here, {sum(r['kind'] == 'not found' for r in A)} without a click at that time")
-    F, S = [[r["vote"] for r in V if r["kind"] == k] for k in ("fast", "slower")]; n, m = len(F), len(S)
-    for k, X in (("fast", F), ("slower", S)): print(k, len(X), "votes:", {w: X.count(w) for w in ("down", "level", "up", "cannot tell", "no echo")})
     ears = defaultdict(lambda: [0, 0])
     for r in csv.DictReader(open(hearing)): ears[r["place"]][0] += int(r["heard"]) - int(r["fooled"]); ears[r["place"]][1] += int(r["readable"])
-    every = sum(v[0] for v in ears.values()) / sum(v[1] for v in ears.values()); sense = np.mean([(ears[P[r["deployment"]]["place"]][0] / ears[P[r["deployment"]]["place"]][1] if ears[P[r["deployment"]]["place"]][1] >= 50 else every) * float(P[r["deployment"]]["dives_seen"]) for r in V if r["kind"] == "fast"])
-    k = F.count("down") + F.count("cannot tell"); most = beta.ppf(.975, k + 1, n - k) / sense; told = n - F.count("cannot tell") - F.count("no echo"); p = fisher(F.count("down"), n, S.count("down"), m)
-    print(f"p = {p:.3g}; S = {sense:.2f}; at most {most:.0%} of fast callers go down"); print("VERDICT of the second program:", "carries over" if p <= .05 and told and F.count("down") >= 2 / 3 * told else "does not carry over" if most < 2 / 3 else "undecided")
+    every = sum(v[0] for v in ears.values()) / sum(v[1] for v in ears.values()); said = []
+    for text, V in zip(("all calls", "only calls that the first look heard itself"), Q):
+        F, S = [[r["vote"] for r in V if r["kind"] == k] for k in ("fast", "slower")]; n, m = len(F), len(S); print(text)
+        for k, X in (("fast", F), ("slower", S)): print(k, len(X), "votes:", {w: X.count(w) for w in ("down", "level", "up", "cannot tell", "no echo")})
+        sense = np.mean([(ears[P[r["deployment"]]["place"]][0] / ears[P[r["deployment"]]["place"]][1] if ears[P[r["deployment"]]["place"]][1] >= 50 else every) * float(P[r["deployment"]]["dives_seen"]) for r in V if r["kind"] == "fast"])
+        k = F.count("down") + F.count("cannot tell"); most = beta.ppf(.975, k + 1, n - k) / sense if k < n else 1 / sense; told = n - F.count("cannot tell") - F.count("no echo"); p = fisher(F.count("down"), n, S.count("down"), m)
+        print(f"p = {p:.3g}; S = {sense:.2f}; at most {most:.0%} of fast callers go down"); said.append("carries over" if p <= .05 and told and F.count("down") >= 2 / 3 * told else "does not carry over" if most < 2 / 3 else "undecided"); print(said[-1])
+    print("VERDICT of the second program, without the eye's reading of echoes and without the whales that leave the surface:", "undecided" if said[0] == "does not carry over" != said[1] else said[0])
 
 
 if __name__ == "__main__": main(*sys.argv[1:5])
