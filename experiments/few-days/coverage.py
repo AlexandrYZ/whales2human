@@ -17,3 +17,11 @@ for name, make in kinds.items():
             out.append(100 * ((lo <= 0) & (hi >= 0)).mean())
         h = student.ppf(.975, n - 1) * x.std(1, ddof=1) / n ** .5
         print(f"  n {n:2d}: {out[0]:.1f} / {out[1]:.1f}; {100 * (abs(x.mean(1)) <= h).mean():.1f}; the ends move to the {100 * p:.3f}% point")
+
+# after review: days of which a few are far larger than the rest. The t interval alone, 40,000 worlds
+rng = np.random.default_rng(1)
+print("a few days far larger than the rest (lognormal, spread 1), t interval")
+for n in (5, 9, 14, 20, 50):
+    x = np.exp(rng.standard_normal((40000, n)))
+    h = student.ppf(.975, n - 1) * x.std(1, ddof=1) / n ** .5
+    print(f"  n {n:2d}: {100 * (abs(x.mean(1) - np.exp(.5)) <= h).mean():.1f}")

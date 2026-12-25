@@ -29,3 +29,9 @@ uneven (one day in five spreads 4 times as wide)
   n 15: 90.3 / 93.5; 96.3; the ends move to the 1.321% point
   n 20: 91.6 / 93.8; 96.0; the ends move to the 1.588% point
   n 30: 92.1 / 93.8; 95.9; the ends move to the 1.875% point
+a few days far larger than the rest (lognormal, spread 1), t interval
+  n  5: 81.9
+  n  9: 83.3
+  n 14: 85.4
+  n 20: 86.7
+  n 50: 90.0

@@ -7,7 +7,7 @@
 - **[T-2068](../../theories/current/tempo-agreement-windows.md), are calls up to 15 s apart closer in tempo than later ones:** the planned verdict "broad 15 s" becomes "inconclusive", by a hair. On one of its two tables calls 5 to 15 s apart no longer clear 0: +.035 (+.003 to +.067) becomes −.001 to +.072. The other table and the shuffled calls (p .005) still speak for it, and with the page's other way to drop copies the lower end stays just above 0 (+.002). The page does not say so yet.
 - **[T-34](../../theories/failed/rubato-following.md):** the verdict stays, but the test is a little blinder than stated. It would notice following of 30%, not 25%.
 
-**The discoveries stand.** Fourteen of the 26 rows of the README table rest on a band from redrawn days, weeks, encounters or tags. I could compute it again for all fourteen, and all keep their reading, also where only 9 to 19 of them are behind it ([table](#the-discoveries)). The other twelve do not judge by such a band.
+**The discoveries stand.** Fourteen of the 24 rows of the README table rest on a band from redrawn days, weeks, encounters or tags. I ran 61 rules of their plans again, 42 that held, 18 that were not confirmed and one that its page has taken back. **None of them turns**, also where only 8 to 19 days are behind it ([table](#the-discoveries)). The other ten rows do not judge by such a band.
 
 25 December 2026 · @Danikanik with Claude (Opus 5.6) through Claude Code · [#2775](https://github.com/DenisSergeevitch/whales2human/pull/2775) · [plan, public before any program ran with a fairer band](plan.md) · no new data, no new claim about whales, no progress check moves
 
@@ -56,7 +56,7 @@ The fairer band is the expanded percentile interval of [Hesterberg 2015](https:/
 | T-34, 25% following planted, must lie above 0 | +.157 (+.021 to +.265) | −.004 to +.514 | −.020 to +.333 |
 | T-34, 30% following planted | +.213 (+.086 to +.314) | +.063 to +.547 | +.048 to +.377 |
 
-The second check leaves out each day or encounter in turn and uses no redraws and nothing of my helper ([second.py](second.py), [output](second.txt)). It agrees in all four. T-2068 gives every day one value, so there it is the plain t interval of 14 days. For T-2229 the page had found the same with a jackknife (.43).
+The second check leaves out each day or encounter in turn and uses no redraws and nothing of my helper ([second.py](second.py), [output](second.txt)). It agrees in all four. T-2068 gives every day one value, so there it is the plain t interval of 14 days. They are not lopsided. If the signs of the days are turned in all 16,384 ways, two-sided p is .059, and 11 of the 14 days lie above 0. @crimeacs found the same in review. For T-2229 the page had found the same with a jackknife (.43).
 
 ## Sentences that lean on a narrow band
 
@@ -68,35 +68,59 @@ They decide no verdict, but whoever builds on them should know:
 
 ## The discoveries
 
-The planned or main numbers. Units are days of a station, encounters, weeks or tags, as the study drew them.
+**How the rows were chosen:** every rule of a plan behind these pages that is judged by such a band and that a program printed here, passed or failed. All 61 but one are in [planned.csv](planned.csv), made by [planned.py](planned.py). Side by side has its own program ([side.py](side.py)). Below are the 38 that rest on 40 units or fewer, so where the usual band could be too narrow. Units are days of a station, weeks, encounters or tags, as the study drew them.
 
-| Discovery | Number | Units | Usual band | Fairer band | Must lie |
-| --- | ---: | ---: | --- | --- | --- |
-| [Pace off California](../../discoveries/pacific-pace.md), heard together | +.53 | 10 | +.32 to +.74 | +.29 to +.78 | above 0 |
-| the same, neighbours beyond length | +.42 | 10 | +.14 to +.56 | +.08 to +.59 | above 0 |
-| the same, longer whales click more slowly | +.36 | 10 | +.21 to +.67 | +.19 to +.75 | above 0 |
-| [Shared pace](../../discoveries/shared-pace.md), test 2 | +.63 | 15 | +.21 to +.88 | +.15 to +.90 | above 0 |
-| the same, test 3 | +.59 | 30 | +.36 to +.76 | +.34 to +.77 | above 0 |
-| [Shared pace in the north](../../discoveries/shared-pace-north.md), 2022 | +.41 | 31 | +.23 to +.59 | +.22 to +.61 | above 0 |
-| the same, 2023 | +.26 | 22 | +.15 to +.40 | +.15 to +.42 | above 0 |
-| the same, 2024 to 2025 | +.37 | 16 | +.12 to +.58 | +.09 to +.60 | above 0 |
-| [Shared course](../../discoveries/shared-course.md), first test, shared velocity | +.173 | 31 | +.062 to +.263 | +.054 to +.272 | above 0 |
-| the same, whales on opposite sides | −.259 | 8 | −.341 to −.098 | −.375 to −.056 | below 0 |
-| [the same](../../discoveries/shared-course-hatteras.md), planned test at other sites | +.56 | 15 | +.22 to +.88 | +.17 to +.90 | above 0 |
-| [The group keeps its course](../../discoveries/group-keeps-course.md), neighbours given the older course | +.11 | 16 | +.04 to +.29 | +.03 to +.34 | above 0 |
-| the same season, shared depth | +.24 | 24 | +.16 to +.59 | +.16 to +.62 | above 0 |
-| the same season, shared course | +.42 | 26 | +.35 to +.52 | +.34 to +.53 | above 0 |
-| [Pace of the hour](../../discoveries/pace-of-the-hour.md), heard at once | +.52 | 30 | +.30 to +.69 | +.28 to +.70 | above 0 |
-| the same, 15 minutes ahead | +.30 | 19 | +.06 to +.44 | +.04 to +.45 | above 0 |
-| [Shared hour](../../discoveries/shared-hour.md), going down or up | +.17 | 45 | +.07 to +.32 | +.07 to +.33 | above 0 |
-| [Shared depth](../../discoveries/shared-depth.md) in the same minute | +.36 | 30 | +.15 to +.79 | +.14 to +.83 | above 0 |
-| [Side by side](../../discoveries/side-by-side.md) | −.50 | 27 | −.60 to −.28 | −.61 to −.24 | below 0 |
-| [Shared depth elsewhere](../../discoveries/shared-depth-elsewhere.md) | +.43 | 45 | +.27 to +.58 | +.27 to +.59 | above 0 |
-| [Slow click audience](../../discoveries/slow-click-audience.md), odds for each further whale | ×1.02 | 47 | .87 to 1.21 | .87 to 1.22 | below 1.25 |
-| [Slow click listeners](../../discoveries/slow-click-listeners.md), change of clicking | −.010 | 54 | −.027 to +.005 | −.028 to +.005 | within ±.04 |
-| [The posture of ten tags drifts](../../discoveries/drifting-posture.md), the tag itself moves | .00 | 9 | −.06 to +.04 | −.08 to +.05 | below .34 |
+**Held by their plan, and still would:**
 
-[Crowd pace](../../discoveries/crowd-pace.md) and [whales or instruments](../../discoveries/whales-or-instruments.md) draw 58 units or more, and their planned rows hardly move.
+| Discovery | Rule of the plan | Number | Units | Usual band | Fairer band | Must lie |
+| --- | --- | ---: | ---: | --- | --- | --- |
+| [Shared course](../../discoveries/shared-course.md) | 1. shared velocity | +.17 | 31 | +.06 to +.26 | +.05 to +.27 | above 0 |
+| the same | 1. whales on opposite sides, mean product | −.26 | 8 | −.34 to −.10 | −.38 to −.06 | below 0 |
+| the same | 2. forecast, as planned. The page took it back for a leak | +.07 | 22 | +.03 to +.10 | +.03 to +.10 | above 0 |
+| [the same, other sites](../../discoveries/shared-course-hatteras.md) | second test at other sites, 2017-2018 | +.56 | 15 | +.22 to +.88 | +.17 to +.90 | above 0 |
+| [Shared depth](../../discoveries/shared-depth.md) | 1. depth in the same minute | +.36 | 30 | +.15 to +.79 | +.14 to +.83 | above 0 |
+| the same | 1. the same, range removed | +.19 | 30 | +.04 to +.54 | +.04 to +.58 | above 0 |
+| the same | 3b. neighbours' depth and the next two minutes, nothing from the future | +.13 | 16 | +.06 to +.25 | +.05 to +.27 | above 0 |
+| [The group keeps its course](../../discoveries/group-keeps-course.md) | A. neighbours given the older course | +.11 | 16 | +.04 to +.29 | +.03 to +.34 | above 0 |
+| the same | C. shared velocity | +.42 | 26 | +.35 to +.52 | +.34 to +.53 | above 0 |
+| the same | C. shared depth | +.24 | 24 | +.16 to +.59 | +.16 to +.62 | above 0 |
+| the same | C. neighbours given the own movement | +.28 | 16 | +.17 to +.47 | +.15 to +.49 | above 0 |
+| [Shared pace](../../discoveries/shared-pace.md) | 2. likeness at other sites | +.63 | 15 | +.21 to +.88 | +.15 to +.90 | above 0 |
+| the same | third test, other recorders | +.59 | 30 | +.36 to +.76 | +.34 to +.77 | above 0 |
+| [Shared pace in the north](../../discoveries/shared-pace-north.md) | 2023, 2. pace | +.26 | 22 | +.15 to +.40 | +.15 to +.42 | above 0 |
+| the same | 2022, pace on one side | +.41 | 31 | +.23 to +.59 | +.22 to +.61 | above 0 |
+| the same | 2024-2025, pace on one side | +.37 | 16 | +.12 to +.58 | +.09 to +.60 | above 0 |
+| the same | inside the Gulf of Maine, 2. course | +.37 | 25 | +.24 to +.56 | +.23 to +.57 | above 0 |
+| [Pace off California](../../discoveries/pacific-pace.md) | 1. whales heard together | +.53 | 10 | +.32 to +.74 | +.29 to +.78 | above 0 |
+| the same | 2. neighbours beyond length | +.42 | 10 | +.14 to +.56 | +.08 to +.59 | above 0 |
+| the same | 3. longer whales click more slowly | +.36 | 10 | +.21 to +.67 | +.19 to +.75 | above 0 |
+| [Pace of the hour](../../discoveries/pace-of-the-hour.md) | A. heard at once | +.52 | 30 | +.30 to +.69 | +.28 to +.70 | above 0 |
+| the same | A. the same without the heaviest day | +.55 | 29 | +.33 to +.72 | +.32 to +.73 | above 0 |
+| the same | C. the others, 15 minutes ahead | +.30 | 19 | +.06 to +.44 | +.04 to +.45 | above 0 |
+| the same | sound 1. what goes of A with the sound taken out | −.03 | 30 | −.07 to +.01 | −.07 to +.01 | below half of .52 |
+| [Side by side](../../discoveries/side-by-side.md) | neighbours are beside a whale, not ahead or behind | −.50 | 27 | −.60 to −.28 | −.61 to −.24 | below 0 |
+| [The posture of ten tags drifts](../../discoveries/drifting-posture.md) | the tag itself moves, nose to the side | −.00 | 9 | −.06 to +.04 | −.08 to +.05 | below .34 |
+
+**Not confirmed by their plan, and still not:**
+
+| Discovery | Rule of the plan | Number | Units | Usual band | Fairer band | Must lie |
+| --- | --- | ---: | ---: | --- | --- | --- |
+| [Shared course](../../discoveries/shared-course.md) | 2. forecast, nothing from the future | +.05 | 22 | −.00 to +.08 | −.01 to +.08 | above 0 |
+| [the same, other sites](../../discoveries/shared-course-hatteras.md) | first test at other sites, 2018-2019 | +.06 | 29 | −.12 to +.32 | −.14 to +.34 | above 0 |
+| [The group keeps its course](../../discoveries/group-keeps-course.md) | B. neighbours' depth given the older depth | +.04 | 15 | −.03 to +.26 | −.04 to +.33 | above 0 |
+| [Shared pace](../../discoveries/shared-pace.md) | 1. likeness at Blake Escarpment, the main test | +.24 | 31 | −.17 to +.60 | −.20 to +.61 | above 0 |
+| the same | 3. forecast against the season, test 1 | −28.7% | 29 | −66.0% to −2.7% | −69.5% to −1.7% | above 0 |
+| the same | 3. forecast beyond the own pace, test 1 | +3.9% | 29 | −4.5% to +9.9% | −4.9% to +10.2% | above 0 |
+| [Shared pace in the north](../../discoveries/shared-pace-north.md) | 2023, 1. course | +.01 | 24 | −.14 to +.24 | −.15 to +.26 | above 0 |
+| the same | 2023, 3. neighbours tell the pace ahead | −11.1% | 17 | −20.1% to +0.7% | −21.6% to +2.3% | above 0 |
+| the same | 2022, near minus far side | +.26 | 23 | −.01 to +.55 | −.02 to +.58 | above 0 |
+| the same | 2024-2025, near minus far side | +.05 | 12 | −.26 to +.31 | −.30 to +.33 | above 0 |
+| the same | inside the Gulf of Maine, 1. pace | +.24 | 22 | −.08 to +.46 | −.10 to +.47 | above 0 |
+| [Pace of the hour](../../discoveries/pace-of-the-hour.md) | B. changes within five minutes are not taken up | +.09 | 15 | −.02 to +.19 | −.04 to +.21 | below .15 |
+
+The other 23 rest on 43 to 714 units and hardly move. Six of them were not confirmed: two of the [crowd's pace](../../discoveries/crowd-pace.md), two of length on the shared pace page, one of the clock on the shared hour page and one of pace against the [instruments](../../discoveries/whales-or-instruments.md).
+
+**Planned rules that no program printed here:** turn copying (shared course), depth two hours later and more, and the neighbours' vertical speed (shared depth). They need the tracks, which are not in the project.
 
 The two that rest on the fewest units, or whose lower end lies nearest to 0, got a second check that leaves out each unit in turn and uses no redraws ([hour.py](hour.py), [california.py](california.py), [output](discoveries.txt)). Both hold:
 
@@ -120,7 +144,7 @@ The two that rest on the fewest units, or whose lower end lies nearest to 0, got
 | Shared course | present neighbours beside the group's course of the last hour and a half, +.14, called exploratory | 18 | .00 to +.25 | −.01 to +.26 |
 | The group keeps its course | courses 4 to 12 hours apart, "even slightly negative", −.16 | 16 | −.17 to .00 | −.17 to +.01 |
 
-**The other twelve rows** are closing (two rows), dive (two rows), after a slow click, paired starts, fourth click, pulse views, compass, click imprint, air guns and pace hours apart. The last one draws 193 weeks. The others count cases, compare with shuffles or give no range, so this fault cannot touch their main numbers.
+**The other ten rows** are closing, dive, after a slow click, paired starts, fourth click, pulse views, compass, click imprint, air guns and pace hours apart. The last one draws 193 weeks. The others count cases, compare with shuffles or give no range, so this fault cannot touch their main numbers.
 
 The tracks behind "side by side" are not in the project. Its bands come from the [published table of days](../adeon/formation-days.csv) ([side.py](side.py)).
 
@@ -132,6 +156,7 @@ The tracks behind "side by side" are not in the project. Its bands come from the
   tail = norm.cdf(-(n / (n - 1)) ** .5 * t.ppf(.975, n - 1))   # scipy.stats, n = number of days
   low, high = np.quantile(redraws, [tail, 1 - tail])           # at least 20,000 redraws for n = 5
   ```
+- **Look at the days first.** All of these ways take the days to be alike. If a few are far larger than the rest, the t interval is too narrow as well, and more days help only slowly: it holds the truth in 82% of made-up worlds with 5 such days, 87% with 20 and 90% with 50 ([coverage.txt](coverage.txt)). @crimeacs [pointed this out](https://github.com/DenisSergeevitch/whales2human/pull/2775).
 - **"Size X is ruled out" has the same fault** when it rests on the end of such a band, and so has a planted effect that a test "would have noticed".
 - Limits stay as they were frozen. A verdict that passed by its plan has passed. The fairer band says how much weight it can bear.
 

@@ -70,3 +70,11 @@ for name, load, path in (("S01", windows.load_s01_keep_one, sys.argv[2]), ("S19A
     for what in ("W_0_5", "W_5_10", "W_10_15", "W_5_15"):
         v = steps[what] if what in steps else steps["contrasts"][what]
         print(f"T-2068, {name:4s} {what[2:].replace('_', ' to '):8s} s against > 15 s  ", band(lambda k: np.mean([v[d] for d in k]), sorted(v)))
+
+# T-2068, the pair of ranges that decides on the retagged table: every way to turn the signs of the days, and one day left out
+x = np.array([steps["contrasts"]["W_5_15"][d] for d in sorted(steps["contrasts"]["W_5_15"])])
+n = len(x)
+turned = ((np.arange(2 ** n)[:, None] >> np.arange(n) & 1) * 2 - 1) @ x
+low = [np.delete(x, k).mean() - student.ppf(.975, n - 2) * np.delete(x, k).std(ddof=1) / (n - 1) ** .5 for k in range(n)]
+print(f"T-2068, S19A 5 to 15 s: {(x > 0).sum()} of {n} days above 0, {len(turned)} ways to turn their signs, two-sided p {(abs(turned) >= abs(x.sum()) - 1e-12).mean():.3f}, skew {((x - x.mean()) ** 3).mean() / x.std() ** 3:+.2f}")
+print(f"T-2068, S19A 5 to 15 s: with one day left out the lower end of the t range is above 0 for {sum(l > 0 for l in low)} of {n} days, {min(low):+.3f} to {max(low):+.3f}")
