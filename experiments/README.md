@@ -1,6 +1,7 @@
 # Reproduce the findings
 
 **Inputs.** [`tools/originals.py`](../tools/originals.md) fetches the original files that a study pins, for example `python3 tools/originals.py get "$D" experiments/duet` ([#3093](https://github.com/DenisSergeevitch/whales2human/pull/3093)).
+[T-2937 · Seven dialogue forecasts](dialogue-seven-forecast/README.md) · [Report](../theories/current/dialogue-seven-forecast.md) · [Selection audit](dialogue-seven-forecast/selection-audit.md) · [Opener bounds](dialogue-seven-forecast/opener-bounds.md) · [Cross-export audit](dialogue-seven-forecast/opener-crosswalk.md) · [Conditional audit budget](dialogue-seven-forecast/opener-audit-budget.md) · [Immediate-transition crosswalk](dialogue-seven-forecast/transition-crosswalk.md) · [Repair issue crosswalk](dialogue-seven-forecast/repair-crosswalk.md) · [Adaptation support](dialogue-seven-forecast/adaptation-support.md) · [Triadic order and prospective design](dialogue-seven-forecast/triad-order.md). Negative family result, differential observed selection, conditional label bounds and agreement without acoustic validation. · [Three physical tags](dialogue-seven-forecast/tag-triad.md): one conditional date, 37 focal-ID windows, no movement score. · [AEON three-track and pace audit](dialogue-seven-forecast/aeon-neighbour.md): strict zero test, acoustic-only nearest gain zero.
 
 [T-2846 · Watkins cross-pair ordinary track audit](watkins-track-crosscheck/README.md) · [Report](../theories/failed/watkins-track-crosscheck.md) · Full-match and [four-click prefix-only](watkins-track-crosscheck/README.md#four-click-prefix-follow-up) engineering gates failed on both main tapes; replay needs six pinned derived gzip tables only.
 
@@ -870,6 +871,10 @@ union of 61 calls, five checks and `verdict retire`. Each case lists
 current and prior CSV lines, ticks, flags, burst, run, depth direction,
 histories, outcome and errors in the printed header order.
 
+
+## T-2936 · Can pulse-linked history reconstruct the missing direction of a coda?
+
+[T-2936 · Can pulse-linked history reconstruct the missing direction of a coda?](bearing-from-voice/README.md) · [Result](../theories/failed/bearing-from-voice.md)
 
 ## Paired speed change
 
