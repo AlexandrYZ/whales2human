@@ -125,3 +125,13 @@ python3 -I experiments/one-date-out/rules.py jobs > jobs.json
 python3 experiments/one-date-out/run.py "$W" "$D" jobs.json plain day-{061,090,085} even-{061,090,085}-{1,2,3,4,5,6}
 python3 -I experiments/one-date-out/score.py "$W"
 ```
+
+## Notes added before any result was read
+
+**25 December 2026, after the first five copies had run.** I looked only at the list of programs that had stopped and at their error messages. Four of the 32 stopped for a reason that has nothing to do with a verdict. [run.py](run.py) now mends three programs in the copy that is run, and one table:
+
+- *next-move*, *hush-then-call* and *opening-pulse-pair* fall over a tag or a day without any coda. next-move now takes such a day as one without codas, as planned above. hush-then-call now passes over a tag without codas: its rule asks for dives between listed codas, and there are none. In opening-pulse-pair only a later part, on sound, needs the tag of 2 March. It still stops on every smaller table, but after it has printed all that its rule needs. Such a run is read.
+- *caller-depth* takes the depth of each coda from a table of this repository by its **line number** in S19A. The same lines are now dropped from that table and the rest is numbered anew. Its own check of the tag's name stopped it from joining wrong lines. I searched the other programs for tables joined by line: dive (handled from the start) and no other.
+- *coda-order* cannot be tested this way. It reads its codas from a third table (S82R), and S01 only names the recordings. It is counted as not read. **31 findings** are left.
+
+These runs are made again. The copies, the rules and the decision stay as they are.

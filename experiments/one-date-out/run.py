@@ -33,7 +33,14 @@ CHECKS = {
     "opening-pulse-pair/run.py": ['raise ValueError(f"Check T-737 counts {baseline}")', 'raise ValueError("Check T-2616 overlap")'],
     "w04_tail_repeat.py": ['raise SystemExit("Baseline differs from W04. Stop.")'],
 }
+# Programs that fall over a tag or a day without any coda. Added after the first copies had stopped on this, before any result was read.
+MENDS = {
+    "next-move/next_move.py": [("C, P = codas(sys.argv[2], S), {}", "C, P = {**{t[:8]: np.array([]) for t in S}, **codas(sys.argv[2], S)}, {}")],
+    "hush-then-call/hush.py": [("        c = codas[tag]\n        w =", "        c = codas[tag]\n        if not len(c):\n            continue\n        w =")],
+    "opening-pulse-pair/run.py": [('ctx["sw061b"]', 'ctx.get("sw061b")')],
+}
 TRIPS = "experiments/dive-events.csv"                              # dive.py reads its 45 trips from here, each with its line in S01
+DEPTHS = "experiments/galapagos-ocean/extensions/dominica/retag_context.csv"   # caller-depth reads the depth of each line of S19A from here
 
 
 class Popen(subprocess.Popen):
@@ -106,21 +113,30 @@ def main():
             to.mkdir(parents=True)
             subprocess.run(["tar", "-x", "-C", str(to)], input=tar, check=True)
         del tar
-        for f, lines in CHECKS.items():
-            text = (work / "repo/experiments" / f).read_text()
-            for line in lines:
-                assert text.count(line) == 1, (f, line)
-                text = text.replace(line, "pass")
-            for to in (work / "repo", home / "repo"):
-                (to / "experiments" / f).write_text(text)
+    published = lambda f: subprocess.run(["git", "show", "HEAD:" + f], capture_output=True, check=True, text=True).stdout
+    for f in {*CHECKS, *MENDS}:
+        text = published("experiments/" + f)
+        for old, new in [(x, "pass") for x in CHECKS.get(f, [])] + MENDS.get(f, []):
+            assert text.count(old) == 1, (f, old)
+            text = text.replace(old, new)
+        for to in (work / "repo", home / "repo"):
+            (to / "experiments" / f).write_text(text)
     (home / "home").mkdir(exist_ok=True)
     for name in names:
         tree(work, inputs, name)
-        gone = work / "in" / name / "dropped-s01-lines.txt"
-        gone = set(gone.read_text().split()) if gone.exists() else set()
-        trips = subprocess.run(["git", "show", "HEAD:" + TRIPS], capture_output=True, check=True, text=True).stdout.splitlines(keepends=True)
+        gone = {t: set() for t in ("s01", "s19a")}
+        for t in gone:
+            f = work / "in" / name / f"dropped-{t}-lines.txt"
+            gone[t] = set(f.read_text().split()) if f.exists() else set()
+        head, *trips = published(TRIPS).splitlines(keepends=True)
+        trips = head + "".join(x for x in trips if x.split(",")[2] not in gone["s01"])
+        head, *depths = published(DEPTHS).splitlines(keepends=True)
+        assert head.startswith("row,")
+        depths = [x.split(",", 1) for x in depths]
+        depths = head + "".join(f"{k},{x}" for k, x in enumerate((x for row, x in depths if row not in gone["s19a"]), 2))
         for to in (work / "repo", home / "repo"):
-            (to / TRIPS).write_text("".join(x for x in trips if x.split(",")[2] not in gone))
+            (to / TRIPS).write_text(trips)
+            (to / DEPTHS).write_text(depths)
         files = {}
         for f in sorted((work / "in" / name).rglob("*"), key=lambda p: (len(p.parts), p)):
             files.setdefault(f.name, str(f.relative_to(work / "in" / name)))

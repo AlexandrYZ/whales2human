@@ -140,7 +140,7 @@ def write(data, name):
         dates = {number(rows[S19][k]["Date"]) for k in gone[S19] if k is not None}
         gone[DOM] |= {k for k, r in enumerate(rows[DOM]) if number(r["Date"]) in dates}
     made = {f: lines[f][0] + b"".join(x for k, x in enumerate(lines[f][1:]) if k not in gone[f]) for f in data}
-    write.lines = sorted(k + 2 for k in gone[S01] if k is not None)  # line numbers of S01 with its header as line 1, for dive-events.csv
+    write.lines = {t: sorted(k + 2 for k in gone[f] if k is not None) for t, f in (("s01", S01), ("s19a", S19))}   # the header is line 1
     return made, {f: sum(k is not None for k in g) for f, g in gone.items()}, days(out)
 
 
@@ -199,7 +199,8 @@ def main():
         to = Path(sys.argv[2], f)
         to.parent.mkdir(parents=True, exist_ok=True)
         to.write_bytes(new)
-    Path(sys.argv[2], "dropped-s01-lines.txt").write_text("\n".join(map(str, write.lines)))
+    for t, lines in write.lines.items():                           # for tables of this repository that name the lines
+        Path(sys.argv[2], f"dropped-{t}-lines.txt").write_text("\n".join(map(str, lines)))
     print(sys.argv[3], *(f"{Path(f).name} -{n}" for f, n in gone.items()), "by day", dict(sorted(per.items())))
 
 
