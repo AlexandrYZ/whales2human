@@ -45061,6 +45061,28 @@ For the descriptive support check, group the scored rows returned by
 containing both dense values. An unseen cell has no equal keys on any
 other tag. No outside data or fitted quantities enter this check.
 
+## Whose past foretells the course
+
+[Page](../discoveries/own-course.md). [Plan](who/way-plan.md). Four minutes with Python 3.11, numpy and matplotlib, without the audio:
+
+```sh
+cd experiments/who
+G="georges2022 georges2023 georges2024 jordan2023 wilkinson2024 basin2023"
+python3 way.py score $G
+python3 way.py score 2023 2024
+python3 way_after.py $G
+python3 way_after.py 2023 2024
+python3 way_break.py $G
+python3 way_break.py 2023 2024
+python3 way_noise.py $G
+python3 way_noise.py 2023 2024
+python3 way_edge.py                 # after the reviews: other seeds, one week less, plain counts
+python3 way_width.py                # after #2716: intervals made for few weeks
+python3 way_figure.py way.png
+```
+
+The first two scores are the planned tests. Expect for another whale **+0.27 (+0.00 to +0.53)** ([output](who/way-inside.txt)) and **+0.21 (+0.04 to +0.37)** ([output](who/way-entrance.txt)). Both together: [output](who/way-both.txt). These intervals are too narrow. `way_width.py` widens them: expect **-0.142 to +0.667** and **-0.006 to +0.411**, and both together +0.057 to +0.422 ([output](who/way-width.txt)). The tables of spacings come from [the pace](#whose-past-foretells-the-pace), the directions from [the Gulf of Maine](#course-inside-the-gulf-of-maine). No step needs a manual decision.
+
 ## MBARC_FLIP 4-HARP archive feasibility audit (SMBARC)
 
 [#1207](https://github.com/DenisSergeevitch/whales2human/pull/1207) · [exploratory plan](mbarc-flip-audit-plan.md) · [report](../theories/failed/mbarc-flip-array.md) · [core checksums](mbarc-flip-audit.sha256) (53 unmodified GCS files/slices, 165.53 MB) · [optional FLIP07-1N LTSA checksums](mbarc-flip-ltsa.sha256) (7 unmodified files, 401.40 MB). Requires Python 3.11+ with `numpy` and `scipy`, plus `flac` (or `ffmpeg`) on `PATH` to decode mid-file FLAC byte-range slices bit-for-bit without modifying files on disk.
