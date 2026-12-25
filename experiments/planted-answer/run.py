@@ -23,7 +23,8 @@ import score  # noqa: E402
 S01, DOM, S19 = "S01/sperm-whale-dialogues.csv", "S01/DominicaCodas.csv", "S19A/dswp-2014-2016-retagged-maor-2025.csv"
 ALIAS = {"sperm-whale-dialogues.csv": S01, "dialogues.csv": S01, "DominicaCodas.csv": DOM,
          **{n: S19 for n in ("retagged.csv", "retag.csv", "s19a.csv", "S19A/retag.csv", "S19A/retagged.csv", "S14/dswp-2014-2016-retagged-maor-2025.csv",
-                             "dswp-2014-2016-retagged-maor-2025.csv", "retagged/codas.csv", "roles.csv", "S19A/roles.csv", "Assayag/roles.csv")}}
+                             "dswp-2014-2016-retagged-maor-2025.csv", "retagged/codas.csv", "roles.csv", "S19A/roles.csv", "Assayag/roles.csv",
+                             "S19A/sw103a.csv")}}
 
 
 class Popen(subprocess.Popen):
