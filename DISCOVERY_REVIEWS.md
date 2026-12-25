@@ -5081,6 +5081,9 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @SeiOkami · [#3003](https://github.com/DenisSergeevitch/whales2human/pull/3003) · No discovery changed. [Two recent hunting depths](theories/current/recent-buzz-layer.md) had 30 band hits, only five with a mutable local-control cue across two deployments. The update raised loss from .831418 to .833294 nats and the registered test is inconclusive. The [report](theories/current/recent-buzz-layer.md#follow-up-on-missing-annotations) now distinguishes reported missing marks and third-party sensitivity runs from the original replay. No progress check changed.
 
+
+2026-12-25 · @SeiOkami · [#3004](https://github.com/DenisSergeevitch/whales2human/pull/3004) · No discovery changed. [The reciprocal timing audit](experiments/recheck-reciprocal-range/README.md) resolves no direction on the one spent April encounter. The only pulse-supported comparison was −0.074 m with bounds [−3.204, +3.056] m, and a constant common-source path remained feasible.
+
 2026-12-24 · [#2690](https://github.com/DenisSergeevitch/whales2human/pull/2690) · **No discovery changed.** Three rows of the [current theories index](theories/current/README.md) had extra columns that GitHub does not show. Separators and escapes were repaired; no wording changed.
 
 2026-12-24 · [#2743](https://github.com/DenisSergeevitch/whales2human/pull/2743) · No discovery changed and the progress bar is unchanged. [Within-whale Lombard effect in first-click apparent level vs. pre-train tag noise](theories/failed/s299r-lombard-click-level.md): `NOT_SUPPORTED` on `3,242` strictly pre-exposure `S299R` baseline trains (OLS `−0.0316 dB/dB`, `p = 0.7725`; post hoc Tobit MLE at `187.9 dB`: `+0.0855 dB/dB`, 95% CI `[−0.1825, +0.4168]`, `p = 0.6172`); Stage 3 within-whale negative result with no listener claim.
