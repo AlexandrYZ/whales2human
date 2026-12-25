@@ -183,3 +183,9 @@ python3 -I notice.py narwhals.txt rules score
 ```
 
 `notice.py` checks the SHA-256 of all five programs and of the data.
+
+## Added after the score, 25 December 2026
+
+Scored once, at the commit that follows this plan. Nothing above and nothing in `notice.py` was changed. Result: [T-2797](../../theories/current/narwhal-control.md). [after.py](after.py) and [check.py](check.py) were written afterwards.
+
+**One statement above is wrong.** Only the first four starts of the air guns fall on the same second in all six records, not seven. Five records share seven. The published table lacks rows in three records without saying so, 19.1 hours in all: Asgeir twice 34 minutes, Frederik 10.6 hours in two pieces near the end, Kyrri 7.3 hours in four pieces. The second paper of the authors says that 16.2 hours of the sound were too noisy to use, which may be the reason. The rows as they stand are taken as continuous above, so after such a hole the common clock runs early in that record. No ship period changes. With the holes put back (`after.py`, part 3) the count of rules that see the loss is the same.
