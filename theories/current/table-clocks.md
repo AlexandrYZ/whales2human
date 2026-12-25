@@ -10,7 +10,9 @@
 
 @NikitaZhidkov with Claude Code (Claude Opus 5.6) · [#2808](https://github.com/DenisSergeevitch/whales2human/pull/2808) · 25 December 2026 · planned audit · [plan, public before the score](../../experiments/sun-clock/plan.md) (`0ada1b3a2`) · [score](../../experiments/sun-clock/results/score.txt) · [later checks](../../experiments/sun-clock/results/after.txt)
 
-One agent did the study. A second agent of the same model wrote [its own program](../../experiments/sun-clock/check.py) from the plan, with another sun formula, and took the recorder places from ours ([output](../../experiments/sun-clock/results/check.txt)). It got the same answer for all four click tables and for the 40 of 41 surveys, and had this page [corrected](#changed-after-review). No person has checked it.
+One agent did the study. A second agent of the same model wrote [its own program](../../experiments/sun-clock/check.py) from the plan, with another sun formula, and took the recorder places from ours ([output](../../experiments/sun-clock/results/check.txt)). It got the same answer for all four click tables and for the 40 of 41 surveys, and had this page [corrected](#changed-after-review).
+
+**Counted again by the maintainer.** @DenisSergeevitch used [his own code](https://github.com/DenisSergeevitch/whales2human/pull/2808#pullrequestreview-6508466621) and got −0.49 hours for the Atlantic (−0.82 to −0.20), −9.80 for Hawaii (−10.30 to −9.24) and −0.79 for the white-sided dolphins (−1.43 to −0.15). He also got 40 of 41 ship surveys and legal time for MONICET. **The Gulf control was not recounted**, because he could not get its archive. For a check without it, [this table](../../experiments/sun-clock/results/gulf_hours.txt) gives its pieces with clicks by labelled hour for each of the six series.
 
 ## The table to cite
 
@@ -74,7 +76,7 @@ Dolphins of these kinds click more by night. The owners of the tables print this
 
 **Would a wrong clock have been seen?** In 200 made-up tables a row, shifts of 5, 8 and 10 hours were found in 93 to 100%, 4 hours in 61 to 75%. In the real controls all planted shifts of 4 and 5 hours were found, and 3 of 4 of 10 hours. **One hour cannot be seen this way**, only as a step when clocks change. A planted summer time was found in 71% of the made-up tables for the Gulf, 34% for the white-sided dolphins, 93% for the Atlantic and 84% for Hawaii. Planted in the two real controls, it was found in the Gulf and missed in the white-sided dolphins ("cannot tell").
 
-**Could the animals fool us?** A habit of clicking by day would look like 12 hours, not 10, and the rule never reads that as a clock. In Hawaii all 12 series, four kinds at three places, lie between −8.0 and −11.1. A habit off the sun by itself, such as a peak before dawn, can fake one or two hours. That is why "as assumed" means "within two hours".
+**Could the animals fool us?** A habit of clicking by day would look like 12 hours, not 10. The rule mostly answers "cannot tell" then, but not always. When all made-up animals clicked the other way round, it wrongly said "off" in 6% of the tables for the Gulf, 15% for the white-sided dolphins, 17% for the Atlantic and 3% for Hawaii ([trials](../../experiments/sun-clock/results/trials.txt), 200 tables each). In Hawaii all 12 series, four kinds at three places, lie between −8.0 and −11.1. A habit off the sun by itself, such as a peak before dawn, can fake one or two hours. That is why "as assumed" means "within two hours".
 
 ## Checks chosen after the score
 
@@ -105,7 +107,15 @@ One line from the owners of the two silent tables, naming the zone. Until then: 
 
 ## Changed after review
 
-25 December 2026, asked for by the second agent. No planned number and no answer changed.
+25 December 2026. No planned number and no answer changed.
+
+Asked for by @DenisSergeevitch ([first](https://github.com/DenisSergeevitch/whales2human/pull/2808#pullrequestreview-6507917640) and [second review](https://github.com/DenisSergeevitch/whales2human/pull/2808#pullrequestreview-6508466621)):
+
+- **"Never" was wrong.** The page said that the rule never reads a habit of clicking by day as a clock. Our own trials say it does in 3 to 17% of made-up tables. The numbers now stand there.
+- **Source entry.** S2808A called #2760 open. It is merged, and the entry now links S2760C as the same table.
+- **His recount** is named above, and that the Gulf control is not part of it. The Gulf counts by labelled hour are new.
+
+Asked for by the second agent:
 
 - **Title.** It said "One was not universal time". There are more: the Azores table and 40 of 41 ship surveys.
 - **Alaska.** The page called the whole table shown to be universal. T-2784 checked one recorder of seven.
@@ -130,6 +140,7 @@ python3 -I starts.py INPUTS                  # results/starts.txt
 python3 -I first_files.py INPUTS             # results/first_files.txt, needs the network
 python3 -I check.py INPUTS                   # results/check.txt, the second agent's program
 python3 -I review.py INPUTS                  # results/review.txt, checks after the review
+python3 -I gulf_hours.py INPUTS              # results/gulf_hours.txt, the Gulf control by labelled hour
 ```
 
 The run of T-2774 ([results](../../experiments/sun-clock/results/gale_shift.txt)) needs the programs of that page: `wind_table.py unpack WIND`, then `shift_wind.py WIND NEW HOURS`, then `gale.py TABLES NEW score`.

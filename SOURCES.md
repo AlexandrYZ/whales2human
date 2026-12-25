@@ -11138,7 +11138,7 @@ How many clicks of each kind 11 recorders on the sea floor heard in every 5 minu
 - **Table.** Rebecca E. Cohen, Kaitlin E. Frasier, Simone Baumann-Pickering and John A. Hildebrand (2023), *Spatial and temporal separation of toothed whales in the western North Atlantic*, Dryad [10.6076/D1WS32](https://doi.org/10.6076/D1WS32), read from [Zenodo 10017459](https://zenodo.org/records/10017459), CC0. Paper of the same name: *Marine Ecology Progress Series* 720, 1–24, [10.3354/meps14396](https://doi.org/10.3354/meps14396). Method: Cohen and others (2022), [PLoS ONE 17(3): e0264988](https://doi.org/10.1371/journal.pone.0264988).
 - **Used:** common dolphins, both Risso's dolphin types and pilot whales. [SHA-256](experiments/sun-clock/inputs.sha256).
 - **Clock:** none named. By the sun universal time, to within about 2 hours, without summer time.
-- **Overlap.** One table with the entries S2760C, S2769C and S2774W of open [#2760](https://github.com/DenisSergeevitch/whales2human/pull/2760), [#2769](https://github.com/DenisSergeevitch/whales2human/pull/2769) and [#2774](https://github.com/DenisSergeevitch/whales2human/pull/2774).
+- **Overlap.** The same table as [S2760C](#s2760c-toothed-whales-of-the-western-north-atlantic) of [#2760](https://github.com/DenisSergeevitch/whales2human/pull/2760), merged on 25 December 2026, where it is described most fully. Also the same as [S2769C](#s2769c-beaked-whales-and-their-visitors-off-cape-hatteras), [S2802W](#s2802w-eleven-atlantic-recorders-of-scripps) and the clicks of [S2774W](#s2774w-gales-over-seven-atlantic-recorders). Not independent of them.
 
 ## S2808H Hawaiian clicks by the hour
 
