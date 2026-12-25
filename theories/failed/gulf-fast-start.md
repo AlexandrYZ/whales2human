@@ -84,6 +84,8 @@ Off Dominica it looks alike. On 13 tags none of 604 marked calls fell where the 
 
 The way of a deep caller often rests on few clicks, and then many lines fit. So we asked for more: the best line, which needs a score of 6 to count, must also score 2 more than the best one of the other kind, moving or level. That leaves 15 of 16 callers and 140 of 403 hunting whales (35%) on the move ([sure.py](../../experiments/gulf-fast-start/sure.py)). Six of these 16 lines are weak even so. Of the ten strong ones eight go up, one goes down and one is level.
 
+Could the calls of level whales hide between their own hunting clicks? A call counts here only if no click of its shape lies within .6 s of it. Around 95 calls from this depth the pause is mostly 1 to 4 s on both sides. If pauses under .6 s were as common as those a little longer, we would miss about one call in five. If all of these came from level whales, 66% of the callers would still be on the move. And the nine callers that click within 4 s both before and after their call are all on the move ([pause.txt](../../experiments/gulf-fast-start/pause.txt)).
+
 Do we hear a whale better when it comes up? The hunting whales say no. Their echoes are equally loud on the way up and down, within 1.5 dB, and an echo as loud as the click itself is more common on the way down (48 of 160) than on the way up (15 of 143). We chose the depth and the words after the counts, though, so new sound has to decide.
 
 ## Do whales leave the surface around a call?
