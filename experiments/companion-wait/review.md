@@ -165,7 +165,7 @@ for mode in whole trimmed; do
 done
 ```
 
-At three minutes the same **count** of 40 pairs from 11 wearers gives a weighted share
+At three minutes the same **count** of 40 pairs from 11 tag deployments gives a weighted share
 of .71 throughout. The middle share under turns moves from .53 to .56 after trimming.
 The two p values below compare turns of each whale's own stays and shifts of its clock.
 
