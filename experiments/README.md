@@ -1,5 +1,19 @@
 # Reproduce the findings
 
+## Feeding-buzz duration vs. capture depth (`S299R`)
+
+[T-2962 result](../theories/failed/s299r-buzz-duration-vs-depth.md) · [Frozen plan](s299r-buzz-duration-vs-depth/plan.md)
+
+Place pinned `S299R` `s299r_supplement.csv` in external directory `D` (SHA-256 verified at runtime). Seed `20261224`.
+
+```sh
+python3 -I experiments/s299r-buzz-duration-vs-depth/score.py --self-test
+python3 -I experiments/s299r-buzz-duration-vs-depth/score.py --data-dir "$D" --json-out "$D/t2962.json"
+python3 -I experiments/s299r-buzz-duration-vs-depth/check.py --data-dir "$D" --score-json "$D/t2962.json"
+```
+
+Expect `P1 | cl=12 tags=13 buzz=893 | b_bar=+0.1055 (6/12) p_cl=0.8306 p_sh=0.6567`, `G1 -1.3003 (p_cl=0.1172)`, `G2 -0.0375`, `G3 +0.1769`, `VERDICT: NOT_SUPPORTED`, and `check.py PASSED (max abs diff = 2.220e-16 < 1e-9)`.
+
 [T-2717 · Mauritius optical-table eligibility](mauritius-optical-coverage/README.md) · [Report and independent review](../theories/current/mauritius-optical-coverage.md). Video review deferred pending specific permission; optical-only replay.
 
 [Replay the four-second phase forecast](../theories/current/phase-history.md#replay) on 18 SADEON files.
