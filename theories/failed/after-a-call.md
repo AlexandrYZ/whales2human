@@ -22,6 +22,7 @@ A microphone on the sea floor has both. It needs no tag, and it hears every whal
 
 The recorder hangs 10 m above the bottom and hears every click twice, straight and off the sea surface. The deeper the whale, the later the second one. A whale that hunts clicks about once a second, for half an hour or longer. So its echoes draw a line, and the line moves when the whale goes up or down.
 
+- **How we know that they hunt.** We do not see it, we hear it. Tags on 37 whales of three seas, the Gulf among them, showed that they click steadily for 81% of a dive ([Watwood and colleagues 2006](https://doi.org/10.1111/j.1365-2656.2006.01101.x), [S814W](../../SOURCES.md#s814w-published-dive-cycles)). "Hunting" here means deep and clicking steadily for at least three minutes. Whether a whale catches something at that moment we do not know.
 - **The call** is the first one after at least two minutes without any. A blind look had struck out what is no call.
 - **A listener** is a line that was there for at least three minutes, up to the call. It is found **from the sound before the call only**. So nothing that comes after the call can choose it.
 - **The caller is left out.** A line at the delay of the call's own echo belongs to the caller. The clicks of the calls do not count either.
@@ -35,14 +36,16 @@ The training encounters, 35 of the 120, served to set the rules and have no vote
 
 298 listeners heard 190 calls in 56 encounters, on 50 days.
 
-| After the call the listeners … | Change | 95% limits | p | If all of them did it | So many could do it |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| fall silent for 30 s | −.07 | −.18 to +.04 | .20 | −.86 | 20% |
-| turn by .4 ms/s, up or down | −.002 | −.021 to +.014 | .84 | +.10 | 14% |
-| come up by .4 ms/s more | −.011 | −.042 to +.020 | .50 | −.19 | 22% |
-| end their hunt within 5 minutes | .00 | −.09 to +.08 | .93 | +.31 | 24% |
+**How to read the table.** "Change" is what the listeners do after a call, less what they do at quiet moments. 0 means no difference. The limits say where the true number lies with 95% confidence, and with 0 inside them nothing is shown. "If all answered" is what we would see if every listener did it. The first line is the strength of the echo line, the next two are ms/s, the last is a share.
 
-*The first line is the strength of the echo line, the next two are ms/s, the last is a share. An answer needed p ≤ .0125, had to be new at the call and had to be seen by a second program. "Could do it" is the 95% limit.*
+| After the call, do the listeners … | Change | 95% limits | If all answered | In plain words |
+| --- | ---: | ---: | ---: | --- |
+| fall silent for 30 s? | −0.07 | −0.18 to +0.04 | −0.86 | Not seen (p = 0.20). At most 20% of them could do it |
+| turn by 0.4 ms/s, up or down? | −0.002 | −0.021 to +0.014 | +0.10 | Not seen (p = 0.84). At most 14% |
+| come up by 0.4 ms/s more? | −0.011 | −0.042 to +0.020 | −0.19 | Not seen (p = 0.50). At most 22% |
+| end their hunt within 5 minutes? | 0.00 | −0.09 to +0.08 | +0.31 | Not seen (p = 0.93). At most 24% |
+
+*An answer needed p ≤ .0125, had to be new at the call and had to be seen by a second program. "At most" is the 95% limit.*
 
 None of the four stands out from what chance gives. Each number is small against what it would be if every listener answered. The same holds for the training encounters, and for fast and slower calls apart ([output](../../experiments/after-a-call/listeners.txt)).
 
