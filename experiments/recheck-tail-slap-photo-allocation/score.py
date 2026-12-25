@@ -355,10 +355,11 @@ def describe(label, records, cases, rejected):
     for kind in ("splash", "quiet"):
         groups = [r for r in records if r[1] == kind]
         items = [r for r in cases if r["kind"] == kind]
-        totals = [sum(x) for x in zip(*(r["counts"] for r in items))]
+        labels = ("any_dorsal", "any_dive_fluke", *(f"first_{k}" for k in KINDS))
+        totals = {key: sum(r["counts"][i] for r in items) for i, key in enumerate(labels)}
         print(f"  {kind} bouts={len(items)} dates={len({r[0] for r in groups})} "
               f"adults={sum(r['size'] for r in items)} "
-              f"any dorsal/dive, first dive/dorsal/other/missing={totals} "
+              f"photo_counts={totals} "
               f"ties={sum(r['ties'] for r in items)} "
               f"pre whale-seconds median={median([r['pre_seconds'] for r in items]) if items else None} "
               f"later-actor overlaps={sum(len(r['later_actors']) for r in items)} "

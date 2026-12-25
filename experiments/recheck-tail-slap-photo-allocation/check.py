@@ -147,9 +147,11 @@ def verify(path, case_path):
     for kind in ("splash", "quiet"):
         keys = opportunities[kind]
         records = by_arm[kind]
+        labels = ("any_dorsal", "any_dive_fluke", *(f"first_{k}" for k in KINDS))
+        totals = {key: sum(r[3][i] for r in records) for i, key in enumerate(labels)}
         print(kind, "original", len(keys), len({d for d, _ in keys}), "roster",
               len(records), len({r[0] for r in records}), sum(r[2] for r in records),
-              "counts", tuple(sum(col) for col in zip(*(r[3] for r in records))))
+              "photo_counts", totals)
     expected = {"splash": (53, 40), "quiet": (131, 87)}
     for kind, (bouts, dates) in expected.items():
         keys = opportunities[kind]
