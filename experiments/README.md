@@ -53525,6 +53525,25 @@ python3 -I experiments/bryde-wait/bryde.py made-up "$B" 200 20261225
 
 `score` takes seconds. Expect `VERDICT: wait`, 4 calls against 61.4 due, 0.07 (0.02 to 0.13). The word is what the rule says; the [page](../theories/current/bryde-wait.md) explains why lost calls would give it too. `after.py`, `review_loss.py` and `after_review.py` take some minutes each, `made-up` about an hour and prints its rows in another order.
 
+## Bryde's whales after a minke whale's call
+
+[T-2804](../theories/current/minke-then-bryde.md) · [plan](minke-then-bryde/plan.md) · [program](minke-then-bryde/cross.py), [counts before the score](minke-then-bryde/counts.txt), [made-up whales](minke-then-bryde/made-up.txt), [output](minke-then-bryde/output.txt), [first run, stopped at an empty row](minke-then-bryde/output-stopped.txt) · [after the score](minke-then-bryde/after.py), [output](minke-then-bryde/after.txt) · [second count](minke-then-bryde/check.py), [output](minke-then-bryde/check.txt) · reviewer's [count](minke-then-bryde/review_check.py), [output](minke-then-bryde/review_check.txt), [hearing only near by](minke-then-bryde/review_hearing.py), [output](minke-then-bryde/review_hearing.txt), [other faults of the recorders](minke-then-bryde/review_attack.py), [output](minke-then-bryde/review_attack.txt). `check.py` and `review_check.py` need only the standard library, the others numpy. Inputs, kept outside this repository: `$B` of [S2751B](../SOURCES.md#s2751b-brydes-whale-calls-off-kauai), made by [the section above](#brydes-whales-after-a-neighbours-call), and `$M` of [S2687M](../SOURCES.md#s2687m-minke-whale-calls-off-kauai), made by `boing-answer/boing.py fetch "$M"`. [SHA-256](minke-then-bryde/inputs.sha256). No manual decisions.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python3 -I experiments/minke-then-bryde/cross.py counts "$B" "$M"
+python3 -I experiments/minke-then-bryde/cross.py score "$B" "$M"
+python3 -I experiments/minke-then-bryde/check.py "$B" "$M" part2
+python3 -I experiments/minke-then-bryde/after.py "$B" "$M"
+python3 -I experiments/minke-then-bryde/review_check.py "$B" "$M"
+python3 -I experiments/minke-then-bryde/review_hearing.py "$B" "$M" 40
+python3 -I experiments/minke-then-bryde/review_attack.py "$B" "$M" 30
+python3 -I experiments/minke-then-bryde/cross.py made-up "$B" "$M" 1 200 20261225 "no link"   # other cases of part 1 with 60 runs
+python3 -I experiments/minke-then-bryde/cross.py made-up "$B" "$M" 2 100 20261225
+```
+
+`score` takes a minute or two. Expect `VERDICT: no quiet`, 237 calls against 226.6 due, 1.05 (0.89 to 1.11), and `VERDICT: whale's clock`, 1,883 and 2,238 calls against 2,460.6 due. The two standard-library counts give 1,884, because `cross.py` rounds times to 4 thousandths of a second.
+
 ## Company of a new mother
 
 [T-2632](../theories/failed/newborn-company.md) · [plan](newborn-company/plan.md) · [program](newborn-company/company.py), [output](newborn-company/output.txt) · [after the score](newborn-company/after.py), [output](newborn-company/after.txt) · [second count](newborn-company/recount.py), [output](newborn-company/recount.txt) · [reviewer's count](newborn-company/check.py), [output](newborn-company/check.txt) · [how each mother is known](newborn-company/mothers.py), [output](newborn-company/mothers.txt). Python 3.11 or newer, standard library only. Input, kept outside the repository: the photographs of [S1645B](../SOURCES.md#s1645b-dominica-sighting-records) and the family list of [S2632G](../SOURCES.md#s2632g-dominica-family-list), both CC0. Checksums in [inputs.sha256](newborn-company/inputs.sha256).

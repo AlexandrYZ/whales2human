@@ -156,3 +156,11 @@ A second program, `check.py`, counts the planned numbers again with the standard
 - That a Bryde's whale heard the minke whale.
 - What a call means, or anything directly about sperm whales.
 - Part 2 rests on rough places of the recorders and on whales outside the field, where the placing of calls is least exact.
+
+## Notes added on 25 December 2026, after the score and the review
+
+Nothing above was changed.
+
+- **The recorders' places** decide which arrivals count in part 2, and the text above does not list them. They stood in `cross.py`, public in the same commit as this plan. In km, in the coordinates of step 1: ten at each of x = −8.5, −3.5, 2 and 6.5, with y evenly spaced from 25 to −26 (steps of 5.67); and (−3, −31), (0, −30), (2, −33), (8, −32), (−1, −36), (3, −38), (4, −48).
+- **Row D of the table of explanations is worded too widely.** It names "the recorders, or the steps shared by both species". The steps share a method, but each species' calls go through them on their own. A minke call never enters the placing, matching or joining of Bryde's calls. So "as usual" speaks only against the recorders. A step that loses a Bryde's call because of another Bryde's call belongs to row B.
+- **"C and D can not make the quiet of T-2751 at its full depth" holds for C only if the whales hear minke calls to about 30 km.** The trials above planted the hush at all distances from 3 to 45 km. With hearing up to 20 km the rule says "quiet" in 19 of 40 sets, up to 15 km in 1 of 40 ([output](review_hearing.txt)).
