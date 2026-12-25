@@ -1,0 +1,94 @@
+NAMED IN THE PLAN
+
+pages in theories/failed or theories/current
+listener     68 tests,  13 passed their limit, luck gives   3.2; +14.4 in 100 (+3.2 to +25.6) | lean +0.56 sd (+0.36 to +0.76) | p below .5 in 40 of 62 | p in steps of .1: 15 9 10 3 3 6 6 4 1 5
+
+rows by us: 36 of 454
+
+without our own rows
+listener     59 tests,   9 passed their limit, luck gives   2.7; +10.6 in 100 (-1.2 to +22.3) | lean +0.37 sd (+0.06 to +0.69) | p below .5 in 32 of 53 | p in steps of .1: 11 4 11 3 3 5 6 4 1 5
+
+limit printed in the row
+listener      1 tests,   0 passed their limit, luck gives   0.1;  -5.0 in 100 (+nan to +nan) | lean +0.67 sd (+nan to +nan) | p below .5 in 1 of 1 | p in steps of .1: 0 0 1 0 0 0 0 0 0 0
+
+without p printed as '<'
+listener     71 tests,  14 passed their limit, luck gives   3.3; +15.0 in 100 (+4.2 to +25.8) | lean +0.58 sd (+0.38 to +0.78) | p below .5 in 43 of 65 | p in steps of .1: 16 9 12 3 3 6 6 4 1 5
+
+one test per row, the first
+listener     63 tests,  13 passed their limit, luck gives   3.0; +15.9 in 100 (-1.8 to +33.6) | lean +0.59 sd (+0.09 to +1.09) | p below .5 in 37 of 58 | p in steps of .1: 15 8 10 3 1 6 6 4 1 4
+
+ADDED AFTER THE SCORE
+
+reader A alone
+listener     71 tests,  16 passed their limit, luck gives   3.3; +17.8 in 100 (+0.9 to +34.8) | lean +0.68 sd (+0.49 to +0.88) | p below .5 in 45 of 66 | p in steps of .1: 18 8 13 3 3 6 6 4 1 4
+
+reader B alone
+listener     78 tests,  15 passed their limit, luck gives   3.6; +14.6 in 100 (+2.0 to +27.1) | lean +0.65 sd (+0.40 to +0.90) | p below .5 in 45 of 69 | p in steps of .1: 20 7 12 3 3 6 6 6 1 5
+
+tests without a stated side taken as two-sided: luck gives half
+listener     71 tests,  14 passed their limit, luck gives   2.8; +15.7 in 100 (+5.5 to +25.9) | lean +0.58 sd (+0.38 to +0.78) | p below .5 in 43 of 65 | p in steps of .1: 16 9 12 3 3 6 6 4 1 5
+
+the tests that did not pass
+listener     57 tests,   0 passed their limit, luck gives   2.6;  -4.6 in 100 (-5.1 to -4.2) | lean +0.08 sd (-0.18 to +0.34) | p below .5 in 29 of 51 | p in steps of .1: 2 9 12 3 3 6 6 4 1 5
+
+the cue is a sound (read blind to the results)
+listener     45 tests,   7 passed their limit, luck gives   2.1; +10.8 in 100 (-0.5 to +22.1) | lean +0.53 sd (-0.29 to +1.36) | p below .5 in 27 of 42 | p in steps of .1: 9 7 7 2 2 4 3 4 1 3
+
+the cue is a move, a place or the timing of a hunt (read blind to the results)
+listener     21 tests,   5 passed their limit, luck gives   1.0; +19.3 in 100 (-3.5 to +42.1) | lean +0.45 sd (+0.09 to +0.81) | p below .5 in 11 of 18 | p in steps of .1: 5 1 3 1 1 2 3 0 0 2
+
+an earlier lead asked again on new recordings (read blind)
+listener     11 tests,   2 passed their limit, luck gives   0.6; +13.2 in 100 (-49.9 to +76.3) | lean +0.59 sd (-0.34 to +1.52) | p below .5 in 7 of 11 | p in steps of .1: 2 2 2 0 1 2 1 1 0 0
+
+   of these, the cue is a sound
+listener      7 tests,   0 passed their limit, luck gives   0.3;  -5.0 in 100 (+nan to +nan) | lean +0.39 sd (+nan to +nan) | p below .5 in 5 of 7 | p in steps of .1: 0 2 2 0 1 1 0 1 0 0
+
+not asked again
+listener     60 tests,  12 passed their limit, luck gives   2.8; +15.3 in 100 (+0.2 to +30.5) | lean +0.58 sd (+0.25 to +0.91) | p below .5 in 36 of 54 | p in steps of .1: 14 7 10 3 2 4 5 3 1 5
+
+without clicks
+listener     58 tests,  10 passed their limit, luck gives   2.7; +12.5 in 100 (+8.2 to +16.8) | lean +0.54 sd (+0.38 to +0.70) | p below .5 in 34 of 53 | p in steps of .1: 12 6 12 3 1 6 5 4 1 3
+
+without dominica
+listener     36 tests,   8 passed their limit, luck gives   1.7; +17.6 in 100 (+0.1 to +35.0) | lean +0.62 sd (+0.19 to +1.04) | p below .5 in 23 of 32 | p in steps of .1: 8 4 6 2 3 1 4 1 0 3
+
+without gulf
+listener     63 tests,  12 passed their limit, luck gives   2.9; +14.4 in 100 (+1.7 to +27.0) | lean +0.61 sd (+0.29 to +0.93) | p below .5 in 38 of 57 | p in steps of .1: 14 9 10 2 3 5 5 4 1 4
+
+without moored
+listener     64 tests,  13 passed their limit, luck gives   3.1; +15.5 in 100 (+0.7 to +30.3) | lean +0.58 sd (+0.35 to +0.81) | p below .5 in 40 of 61 | p in steps of .1: 15 9 11 2 3 6 5 4 1 5
+
+without norway
+listener     64 tests,  13 passed their limit, luck gives   3.0; +15.6 in 100 (+0.6 to +30.7) | lean +0.56 sd (+0.34 to +0.77) | p below .5 in 37 of 58 | p in steps of .1: 15 8 9 3 2 6 6 3 1 5
+
+without pacific
+listener     70 tests,  14 passed their limit, luck gives   3.3; +15.3 in 100 (+2.9 to +27.6) | lean +0.59 sd (+0.35 to +0.83) | p below .5 in 43 of 64 | p in steps of .1: 16 9 12 3 3 6 5 4 1 5
+
+THE PASSES
+   row 178, p .013, dominica, [T-426 coda-end rule](theories/current/stroke-pause.md#correction-coda-end-unknown-only-above-40-clicks)
+   row 191, p .005, norway, [T-339](theories/failed/buzz-copy.md)
+   row 196, p .033, moored, [T-1522 · Neighbours and the older course](discoveries/group-keeps-course.md)
+   row 256, p .038, clicks, [T-1229 · A companion falls silent](theories/current/companion-stop.md)
+   row 288, p .0021, clicks, [T-1369 · A companion's last hunt](theories/failed/companion-depth.md)
+   row 303, p .001, clicks, ours, [T-1362 · Can the first click tell a companion to leave?](theories/current/first-click-cue.md)
+   row 326, p .006, clicks, [T-1642 · Company below](theories/failed/company-below.md)
+   row 328, p .004, gulf, ours, [T-2477 · A companion has finished](theories/current/companion-done.md)
+   row 332, p .039, dominica, ours, [T-1667 · Listener map](theories/current/listener-map.md)
+   row 344, p .001, dominica, ours, [T-1577 · A forecast of the next move](theories/current/next-move.md)
+   row 349, p .038, dominica, ours, [T-2501 · Three more pairs](theories/current/three-more-pairs.md)
+   row 381, p .002, dominica, [T-1606 · Silence before leaving](theories/failed/silence-before-leaving.md)
+   row 384, p .002, dominica, [T-2251 · Two broad listener tests with weighted dates](theories/current/date-weights.md)
+   row 404, p .050, gulf, [T-2544 · A companion's last move](theories/failed/companion-gain.md)
+
+AN EARLIER LEAD ON NEW RECORDINGS
+   row 30, p .73, not, sound, [T-2066 · Buzz after buzz](theories/failed/buzz-after-buzz.md)
+   row 319, p .58, not, act, [T-1656 · Shorter rest](theories/failed/shorter-rest.md)
+   row 327, p .70, not, act, [T-1642 · Company below, second test](theories/failed/company-below.md)
+   row 328, p .004, passed, act, [T-2477 · A companion has finished](theories/current/companion-done.md)
+   row 339, p .57, not, sound, [Other-voice strokes](theories/failed/other-voice-strokes.md)
+   row 345, p .196, not, sound, [T-1593 · Codas and staying, nine other tags](theories/failed/next-move-again.md)
+   row 349, p .038, passed, act, [T-2501 · Three more pairs](theories/current/three-more-pairs.md)
+   row 373, p .13, not, sound, [T-1655 · Next move, another year](theories/failed/buzz-next-move.md#three-whales-of-another-year)
+   row 373, p .22, not, sound, [T-1655 · Next move, another year](theories/failed/buzz-next-move.md#three-whales-of-another-year)
+   row 373, p .47, not, sound, [T-1655 · Next move, another year](theories/failed/buzz-next-move.md#three-whales-of-another-year)
+   row 395, p .24, not, sound, [T-2420 · Silence and the common course](theories/current/silence-course.md)

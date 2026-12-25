@@ -21329,6 +21329,21 @@ give date, tag, three CSV lines (header is 1), count, G, D, rotated D
 and rotated G verdicts. Summary tables give every change, date and
 omission. The final run excludes rows with positive padding.
 
+## More than luck
+
+[T-NEW](../theories/current/more-than-luck.md) · [Plan](more-than-luck/plan.md) · [How a row is read](more-than-luck/coding.md) · [Reader A](more-than-luck/a.csv) · [Reader B](more-than-luck/b.csv) · [Settled by hand](more-than-luck/decisions.csv), [why](more-than-luck/decisions.md) · [Final list](more-than-luck/final.csv) · [Cue, read blind](more-than-luck/cue.csv) · [Output](more-than-luck/output.txt) · [Checks](more-than-luck/checks.txt) · [Second program](more-than-luck/second.txt). Python 3 with NumPy and SciPy, in a clone that holds commit `e9074216d`. Seconds
+
+```sh
+E=experiments/more-than-luck
+python3 $E/rows.py                                  # the 454 rows and their SHA-256
+python3 $E/luck.py $E/a.csv $E/b.csv --agree        # how far the readers agree
+python3 $E/final.py                                 # final.csv from reader A and the decisions
+python3 $E/luck.py $E/final.csv --count; python3 $E/luck.py $E/final.csv --power
+python3 $E/luck.py $E/final.csv --score             # the planned score
+python3 $E/checks.py                                # attempts to break it
+python3 $E/second.py                                # second program, no packages
+```
+
 ## Interior delay
 
 [T-713](../theories/failed/interior-delay.md) uses [S19A](../SOURCES.md#s19a-retagged-deployment).
