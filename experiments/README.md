@@ -38,8 +38,6 @@ per-call columns and the summary header for the aggregate rows.
 
 ## Paired surprise
 
-[T-3139 · Close bearings on two recorders](id-bandnull-approach.md) · [Open question](../theories/current/id-bleclose.md)
-
 [T-2667 result](../theories/failed/paired-surprise.md) · [Frozen plan](paired-surprise-plan.md) · [Kaikōura archive replay](paired-surprise-archive.md)
 
 Use the [paired swing download](#paired-swing) with the S19A CSV and
@@ -57,6 +55,10 @@ Expect eight tests and first overall row beginning
 `overall 102 49 42 23 60 19 0.285817316`, then eight reruns and
 `verdict retire`. Errors are in metres. Use the case header for the
 per-call columns and the summary header for the aggregate rows.
+
+## Blake Escarpment track coverage
+
+[T-3139 · Close bearings on two recorders](id-bandnull-approach.md) · [Open question](../theories/current/id-bleclose.md)
 
 ## Paired horizon
 
