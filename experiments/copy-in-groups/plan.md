@@ -122,3 +122,31 @@ rejections claimed from them. Use Bonferroni simultaneous 95% Monte Carlo
 error bands across up to 100 proportions as a second precision check.
 Report disagreements, failed controls and changes. No result can
 establish or disprove actual copying, communication or meaning.
+
+## 25 December, after the planned scores
+
+The primary tail went from .00296 to .361585. Short runs did not reverse
+the decision. In the beta family, correlation .10 gave .02673 and .25
+gave .07898. Review raised three objections. These follow-ups are
+**post hoc**, not new tests on independent data.
+
+* A reviewer tried two two-point distributions of a group's copy
+  propensity with mean .30 and coin correlation .25. The lower/upper
+  propensities were (0,.475) vs (.225,1), then (.05,.51) vs (.20,.825)
+  to remove certain outcomes. Each pair gave opposite sides of .05.
+  Reproduce both with separate draws and check whether the interior
+  example survives without sw061b, the largest group. Take the lower
+  point with probability (upper−.30)/(upper−lower). Use the same
+  (tag,P) shuffle and score. PCG64 287525, 100,000 per cell.
+* One reviewer found that undoing the 'other' pool left 72 matches
+  and dropping suspect label 2 of sw061b00 left 124 opportunities.
+  Repeat the exact result with original labels for all of P,H,X, with
+  the suspect H rows omitted, and with date rather than a connected
+  component as the switch. Keep all other choices, including the
+  frozen case filters. Date switches can split one animal across dates.
+* Compare the 10 matches on the 65 disagreements with the number of
+  forced matches alone. For independent rows use Binomial(65,.30),
+  for beta mixtures convolve the group beta-binomials, and for shared
+  switches use the group disagreement counts as weights. This is a
+  conservative bound from one necessary condition. It conditions on
+  the frozen disagreement opportunities, as in the main experiment.
