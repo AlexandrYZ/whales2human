@@ -18,8 +18,10 @@ inputs = Path(sys.argv[1])
 meta = {r["clip"]: r for r in read(inputs / "id-audioindependence-components.csv")}
 clean = {r["clip"] for r in read(inputs / "id-audioscreen-clips.csv") if int(r["keep"])}
 lags = defaultdict(list)
-for row in read(here / "id-audioguardfineties-lags.csv"):
+row_ids = defaultdict(list)
+for index, row in enumerate(read(here / "id-audioguardfineties-lags.csv"), 1):
     values = lags[row["clip"]]
+    row_ids[row["clip"]].insert(0 if int(row["chosen"]) else len(values), index)
     values.insert(0 if int(row["chosen"]) else len(values), float(row["fine"]))
 
 
@@ -42,7 +44,11 @@ def check(rival):
     for i in active:
         original[int(i)] = lags[i][0]
     cases = product(*(range(len(lags[i])) for i in vary))
-    counts = Counter()
+    centers = defaultdict(dict)
+    for row in read(here / "id-finepolicy-choices.csv"):
+        i = row["clip"]
+        centers[row["policy"]][i] = row_ids[i].index(int(row["set_row"]))
+    counts = defaultdict(Counter)
     seen = 0
     while batch := list(islice(cases, 1024)):
         seen += len(batch)
@@ -59,7 +65,12 @@ def check(rival):
         left = abs(values[:, int(query)] - values[:, int(first)])
         right = abs(values[:, int(query)] - values[:, int(rival)])
         issued = (left != right) & (np.minimum(left, right) <= np.median(daily, axis=0))
-        counts.update(np.count_nonzero(indices[issued], axis=1).tolist())
+        for name, center in centers.items():
+            changed = indices[issued] != [center[i] for i in vary]
+            counts[name].update(np.count_nonzero(changed, axis=1).tolist())
+    for name, hist in counts.items():
+        print(rival, name, min(hist), hist[min(hist)])
+    counts = counts["original"]
     return seen, min(counts), counts[min(counts)], sum(counts.values())
 
 
