@@ -10,6 +10,8 @@ NOAA keeps two years of sound from deep recorders in the Gulf of Mexico ([source
 
 - **The sound is the same to the last sample.** Every FLAC file begins with its length and a checksum (MD5) of the decoded sound. In all 1,547 pairs both agree ([program](repeated-recordings/check.py), [output](repeated-recordings/output.txt), [list of pairs](repeated-recordings/repeated.csv)).
 - **The files themselves differ** in name, size and file checksum, because the sound was packed anew. A comparison of file checksums finds nothing.
+- **Anybody can check the headers.** The [SHA-256 of the first 42 bytes](repeated-recordings/first-42-bytes.csv) of all 3,094 files is there, with those of the 542 files from ADEON and AEON named below ([program](repeated-recordings/pins.py)). @DenisSergeevitch [asked for it](https://github.com/DenisSergeevitch/whales2human/pull/2700#pullrequestreview-6509126476).
+- **The click trains agree too.** @DenisSergeevitch found each of the 295 trains of the late S9 files in our table again in the S7 file of the list. With the list shifted by one file none agrees, and none of 1,022 trains of earlier S9 files does.
 - **Another program agrees.** @crimeacs [drew 60 pairs](https://github.com/DenisSergeevitch/whales2human/pull/2700#issuecomment-8040591741) and compared length and MD5 with their own code: 60 of 60 agree, and 0 of 60 with the partners swapped.
 - **The archive had a suspicion.** Its [note on this disc](https://storage.googleapis.com/noaa-passive-bioacoustic/boem/audio/boem_ngomexpam/rockhopper/dep04_s9/docs/Important_Note_Dep04_S09_RH406.txt) says that the files were rescued without their times, that the times were made up again, and: "Maybe data was recovered from a previous deployment? Do not trust data after 2020-04-02!"
 - **So the names of 2018 are most likely the right ones.** The note doubts only the times of 2020. The archive says nothing against S7 in 2018, whose files follow each other hour by hour.
@@ -27,7 +29,7 @@ An earlier version of this page said that the files run "backwards: the later th
 - S9 before 2 April 2020 has 3,560 files and no twin.
 - Our own test in [#2666](https://github.com/DenisSergeevitch/whales2human/pull/2666) had used these files. Without them its four verdicts stay the same. @crimeacs had 7 stretches of them set aside for the test of a click detector that trains on S7, and takes them out.
 - **The hour table of [T-2802](../discoveries/before-sunrise.md) used them too,** as @DenisSergeevitch [found](https://github.com/DenisSergeevitch/whales2human/pull/2700#pullrequestreview-6508689771). An earlier version of this page said that nothing else in `main` did. Its verdicts stay, see below. The votes of T-2802 on raw sound stop on 1 April 2020 and are not touched.
-- The [machine beats](gulf-beats.md) had left this deployment out. A check there of 16,872 click trains by @GusevV1987 may hold some of the 294 trains of our table that lie in these files.
+- The [machine beats](gulf-beats.md) had left this deployment out. A check there of 16,872 click trains by @GusevV1987 may hold some of the 295 trains of our table that lie in these files.
 
 ## The hour table of T-2802 without them
 

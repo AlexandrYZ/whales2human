@@ -19996,7 +19996,15 @@ python3 check.py boem/audio/boem_ngomexpam/rockhopper/ > output.txt
 python3 order.py repeated.csv          # a second, from the list alone
 ```
 
-Expect 1,547 recordings stored more than once, all in `dep01_s7` and `dep04_s9`, and twelve files without a length or checksum. The program writes [the list of pairs](repeated-recordings/repeated.csv) anew. For the order expect 1,344 steps of about one hour back, 142 further back and 60 forward. It takes any folder with FLAC files in the bucket, and writes `repeated.csv` where it is started. 
+**The bytes behind the lists**, half a minute:
+
+```sh
+python3 pins.py check          # or: pins.py check 100, for 100 files drawn at random
+```
+
+It fetches the first 42 bytes of all 3,636 files in our two lists and compares them with [their SHA-256](repeated-recordings/first-42-bytes.csv). Expect "3636 files: 3636 have the SHA-256 of the list, 3636 the length and MD5 of the sound of the list".
+
+For `check.py` expect 1,547 recordings stored more than once, all in `dep01_s7` and `dep04_s9`, and twelve files without a length or checksum. The program writes [the list of pairs](repeated-recordings/repeated.csv) anew. For the order expect 1,344 steps of about one hour back, 142 further back and 60 forward. It takes any folder with FLAC files in the bucket, and writes `repeated.csv` where it is started. 
 
 **T-2802 without the repeated files**, numpy, two minutes. The list of the hour files comes from the public bucket, a few seconds:
 
