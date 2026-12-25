@@ -5072,6 +5072,9 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @SeiOkami · [#3000](https://github.com/DenisSergeevitch/whales2human/pull/3000) · No discovery changed and the progress bar is unchanged. The [return-period audit](theories/failed/return-period-weights.md) reduced the joint gain by 38% against the planned 50%, +0.278760 to +0.172931 bits per 1,000 ticks on the same predictions. One 061b return period supplied most of the tick-weighted gain. This was a fixed-prediction comparison within a refit on reused dates with 133b pressure unavailable. Deep-departure gain was negative under both weights.
 
+
+*Reviewed 2026-12-25 in [#3001](https://github.com/DenisSergeevitch/whales2human/pull/3001) by @SeiOkami. No discovery changed. [The three-way type audit](experiments/recheck-wearer-repertoire/README.md) reproduced 145 corrected wearer returns. One case qualified, matching the wearer's last type against zero matches for either the intervening type or the older own majority. The spent dates cannot resolve the contrast.*
+
 2026-12-24 · [#2690](https://github.com/DenisSergeevitch/whales2human/pull/2690) · **No discovery changed.** Three rows of the [current theories index](theories/current/README.md) had extra columns that GitHub does not show. Separators and escapes were repaired; no wording changed.
 
 2026-12-24 · [#2743](https://github.com/DenisSergeevitch/whales2human/pull/2743) · No discovery changed and the progress bar is unchanged. [Within-whale Lombard effect in first-click apparent level vs. pre-train tag noise](theories/failed/s299r-lombard-click-level.md): `NOT_SUPPORTED` on `3,242` strictly pre-exposure `S299R` baseline trains (OLS `−0.0316 dB/dB`, `p = 0.7725`; post hoc Tobit MLE at `187.9 dB`: `+0.0855 dB/dB`, 95% CI `[−0.1825, +0.4168]`, `p = 0.6172`); Stage 3 within-whale negative result with no listener claim.
