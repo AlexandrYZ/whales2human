@@ -1,4 +1,5 @@
-"""Boundary and assignment checks, using only invented detections."""
+"""Synthetic controls, a separate fit and checks at actual issue times."""
+import csv
 import sys
 from collections import Counter
 from pathlib import Path
@@ -46,9 +47,6 @@ def main():
 
 def recount(path):
     """Separate implementation in original units. Penalty on slopes times training SD."""
-    import csv
-    from collections import Counter
-
     with path.open(encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
     assert len({(r["recorder"], r["recording"], r["t"], r["bi"]) for r in rows}) == len(rows)
@@ -92,9 +90,45 @@ def recount(path):
         losses.append(np.mean(errors))
         print(name, "mean squared error", f"{losses[-1]:.10f}")
     print("Verified", len(rows), "issued,", counts.total(), "scored,", len(counts), "scored days.")
+    return rows
+
+
+def cutoff(data, rows):
+    """Challenge first and last files per deployment without any later detections."""
+    checked = 0
+    for rec in tracks.inputs(data):
+        part = [r for r in rows if r["recorder"] == rec]
+        keys = sorted({r["recording"] for r in part})
+        chosen = {keys[0], keys[-1]}
+        for key, clicks in tracks.read_clicks(data / (rec+".parquet")):
+            if key not in chosen:
+                continue
+            file_rows = [r for r in part if r["recording"] == key]
+            for t in sorted({int(r["t"]) for r in file_rows}):
+                end = 60*(t+1)
+                prefix = clicks[clicks[:, 0] < end]
+                extra = prefix[-1].copy()
+                extra[0] = end
+                changed = np.vstack([prefix, extra])
+                changed[:, 9:11] = [-1, 1]
+                prev, now = tracks.minutes(changed, end, Counter())[-2:]
+                got = {r["bi"]: r for *_, r in tracks.issue(prev, now, Counter())}
+                known = {int(r["bi"]): r for r in file_rows if int(r["t"]) == t}
+                assert got.keys() == known.keys()
+                for i, row in got.items():
+                    np.testing.assert_allclose(list(row.values()), [float(known[i][k]) for k in row],
+                                               atol=1e-9, rtol=0)
+                checked += len(got)
+            chosen.remove(key)
+            if not chosen:
+                break
+        assert not chosen
+    print("Unchanged decisions after truncation and label replacement:", checked)
 
 
 if __name__ == "__main__":
     main()
-    if len(sys.argv) == 2:
-        recount(Path(sys.argv[1]))
+    if len(sys.argv) > 1:
+        rows = recount(Path(sys.argv[1]))
+        if len(sys.argv) > 2:
+            cutoff(Path(sys.argv[2]), rows)

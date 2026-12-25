@@ -54064,6 +54064,21 @@ python3 -I experiments/two-animals-tempo/scale_check.py "$A"
 
 Each line takes under two minutes. The seed does not change, so the output equals [controls.txt](two-animals-tempo/controls.txt), [output.txt](two-animals-tempo/output.txt) and [posthoc.txt](two-animals-tempo/posthoc.txt). `score` prints `ALL` +0.0398, `OVERLAP` +0.0525 and `SIZE` +0.0657 for the 15 s window, and ends its first part with `DECISION (S19A, 15 s): UNDECIDED`. `check.py` prints `ALL` +0.03975, `OVERLAP` +0.05251 and `SIZE` +0.06250; the last differs by the rule for exact ties, see the [plan](two-animals-tempo/plan.md#found-after-the-score-23-december-2026). The three `scale.py` lines are the second question, on the range of the closeness, and equal [scale-controls.txt](two-animals-tempo/scale-controls.txt), [scale-output.txt](two-animals-tempo/scale-output.txt) and [scale-posthoc.txt](two-animals-tempo/scale-posthoc.txt). `score` prints a short step of +0.0620 and a long step of +0.0162 for `OVERLAP` and `DECISION (S19A, OVERLAP): SHORT RANGE`; `posthoc` shows why that verdict is not safe. `scale_check.py` prints +0.06199 and +0.01617. No manual steps.
 
+## T-3091 · Size of a hunting track's next pace change
+
+[Result](../theories/failed/pace-change-warning.md) · [Plan](pace-change-warning/plan.md) · [Commands, pinned inputs and checks](pace-change-warning/README.md)
+
+```sh
+python -I experiments/pace-change-warning/run.py ../pace-data ../pace-output
+python -I experiments/pace-change-warning/check.py ../pace-output/issues.csv ../pace-data
+python -I experiments/pace-change-warning/completion.py ../pace-output/issues.csv
+```
+
+Python 3.13, NumPy and PyArrow. Downloads about 220 MB outside the tree.
+Expect 3,139 measured outcomes in 5,259 forecasts. [Pace change and pace
+difference](pace-change-warning/scores.txt) cut error by 1.70% and 1.01%.
+Irregular spacing raised error by 1.28%.
+
 ## T-2086 · Size of a rate change
 
 [Finding](../theories/failed/pace-instability.md) · [Plan](pace-instability/plan.md) · [Output](pace-instability/output.txt)

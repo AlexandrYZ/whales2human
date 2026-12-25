@@ -103,8 +103,8 @@ def score(rows, output):
     base, cues, future, y, delayed, old, a, b = features(rows)
     ok = np.isfinite(y)
     main = [base] + [np.column_stack([base, c]) for c in cues]
-    rich = [np.column_stack([x, old, a]) if j == 0 else
-            np.column_stack([base, old, a, cues[j-1]]) for j, x in enumerate(main)]
+    larger = np.column_stack([base, old, a])
+    rich = [larger] + [np.column_stack([larger, c]) for c in cues]
     after = [np.column_stack([base, c]) for c in future]
     stale = np.column_stack([base, abs(old-b)])
     lines = []
@@ -198,8 +198,9 @@ def score(rows, output):
 def main(data, output):
     output.mkdir(parents=True, exist_ok=True)
     rows, counts = tracks.extract(data)
+    fields = dict.fromkeys(k for entry in counts for k in entry)
+    counts = [{k: entry.get(k, 0) for k in fields} for entry in counts]
     write(output / "counts.csv", counts)
-    write(output / "issues.csv", rows)
     report = score(rows, output)
     write(output / "issues.csv", rows)
     (output / "scores.txt").write_text(report, encoding="utf-8", newline="\n")

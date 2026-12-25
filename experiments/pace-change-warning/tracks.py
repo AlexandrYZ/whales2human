@@ -232,7 +232,9 @@ def extract(folder):
     for rec in recorders:
         totals = Counter()
         with gzip.open(folder / f"inventory-{rec}.csv.gz", "rt", encoding="utf-8") as f:
-            lengths = {row["recording"]: int(row["seconds"]) for row in csv.DictReader(f)}
+            records = list(csv.DictReader(f))
+        lengths = {r["recording"]: int(r["seconds"]) for r in records}
+        expected = {r["recording"]: int(r["clicks"]) for r in records}
         totals["files"] = len(lengths)
         wanted = {}
         for key, secs in lengths.items():
@@ -244,11 +246,13 @@ def extract(folder):
                 totals["cross_midnight"] += 1
             else:
                 wanted[key] = stamp
+                totals["scheduled_minutes"] += secs // 60
+                totals["decision_minutes"] += max(0, secs // 60 - 2)
         site = "BLE" if rec.startswith("BLE") else "NEC"
         seen = set()
         for key, data in read_clicks(folder / (rec + ".parquet")):
-            if key not in lengths or key in seen:
-                raise ValueError(f"unknown or repeated recording {rec} {key}")
+            if key in seen or len(data) != expected.get(key):
+                raise ValueError(f"recording or count mismatch {rec} {key}")
             seen.add(key)
             if key not in wanted:
                 continue
@@ -257,7 +261,11 @@ def extract(folder):
                 rows.append(dict(site=site, recorder=rec, recording=key,
                                  day=wanted[key].date().isoformat(),
                                  sperm=int(days.get((rec, key[:8])) == "sperm"), **row))
+        if any(expected[key] for key in wanted.keys() - seen):
+            raise ValueError("a recording with detections is absent")
         totals["no_detections"] = len(wanted.keys() - seen)
+        assert totals["B_opportunities"] == totals["no_past_link"] + totals["no_partner"] + totals["issued"]
+        assert totals["issued"] == totals["scored"] + totals["missing"]
         counts.append(dict(recorder=rec, **totals))
-        print(rec, dict(totals), flush=True)
+        print(rec, totals["scored"], "scored of", totals["issued"], "issued", flush=True)
     return rows, counts
