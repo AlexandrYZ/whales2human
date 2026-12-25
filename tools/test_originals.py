@@ -113,7 +113,7 @@ class Originals(unittest.TestCase):
         self.assertEqual((self.to / "copy.csv").read_bytes(), FILES["/a.csv"])
 
     def test_another_file_is_not_kept(self):
-        self.fails("other", "another file now   changed.csv", "no address known   nowhere.csv")
+        self.fails("other", "another file now   changed.csv", "no address in tools/addresses and not in this repository   nowhere.csv")
         self.assertFalse((self.to / "changed.csv").exists())
         self.assertFalse((self.root.parent / "outside.csv").exists())
 
@@ -138,6 +138,13 @@ class Originals(unittest.TestCase):
         self.get("study")
         (self.to / "two.csv").write_bytes(b"changed")
         self.assertEqual(mine.read_bytes(), b"ours")
+        self.assertEqual(ASKED, [])
+
+    def test_show_sums_up(self):
+        (self.root / "experiments/table.csv").write_bytes(b"?")
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            originals.show("study|other")
+        self.assertIn("4 files: 3 with an address, 0 MB and 1 of unknown size; 1 in this repository; 0 without either", out.getvalue())
         self.assertEqual(ASKED, [])
 
     def test_large_files_are_only_named(self):

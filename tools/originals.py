@@ -1,7 +1,8 @@
 """Get the original files of a study, each checked by its SHA-256.
 
   python3 tools/originals.py get FOLDER WHAT [--most 200]    fetch into FOLDER every file that a list of this repository pins, under the names pinned there.
-                                                             WHAT is a regular expression for the list or the name: experiments/duet, S06, 'S01/|S19A'
+                                                             WHAT is a regular expression for "list: name", such as experiments/duet, 'S01/|S19A' or one list
+                                                             alone, '^experiments/last-ascent[.]sha256:'
                                                              Files over --most MB are only named. What is there already is not fetched again
   python3 tools/originals.py show WHAT                       the same files with their size and address, nothing is fetched
   python3 tools/originals.py add SHA256 URL                  fetch a file, compare it and add its address to the register
@@ -114,7 +115,7 @@ def fetch(url, part, most=1e6):
 def put(path, h, r, copy, mine, most):
     """One file at its place: a link to the copy that is there, the file of the repository, or from its address"""
     if not (copy or mine or r):
-        raise OSError("no address known")
+        raise OSError("no address in tools/addresses and not in this repository")
     if not (copy or mine) and float(r["bytes"] or 0) > most * 1e6:
         raise OSError(f"{int(r['bytes']) / 1e6:.0f} MB, not fetched")
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -164,7 +165,13 @@ def show(what):
         if r := known.get(h):
             print(name, f"{int(r['bytes']) / 1e6:.1f} MB" if r["bytes"] else "size not known", r["url"], sep="   ")
         else:
-            print(name, f"in this repository: {mine[h].relative_to(ROOT)}" if h in mine else "no address known", sep="   ")
+            print(name, f"in this repository: {mine[h].relative_to(ROOT)}" if h in mine else "no address in tools/addresses", sep="   ")
+    files = set(names.values())
+    sizes = [int(known[h]["bytes"] or 0) for h in files & known.keys()]
+    print(
+        f"\n{len(files)} files: {len(sizes)} with an address, {sum(sizes) / 1e6:.0f} MB and {sizes.count(0)} of unknown size; "
+        f"{len(files & mine.keys() - known.keys())} in this repository; {len(files - known.keys() - mine.keys())} without either"
+    )
 
 
 def add(h, url):
