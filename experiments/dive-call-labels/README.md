@@ -2,7 +2,7 @@
 
 **462 calls were measured as made on the way down, by a tag on the caller.** Another 29 are read from echoes. A further 204 are only our guess from rhythm and sound, and are kept apart. The same table holds 738 calls known not to be made going down, for comparison, and 1,481 calls whose direction is unknown.
 
-2026-12-25 · data table, no new finding · @crimeacs · [calls.csv](calls.csv) · [Check](check.py) · replaces [#3036](https://github.com/DenisSergeevitch/whales2human/pull/3036), see [what changed](#what-changed-after-review)
+2026-12-25 · data table, no new finding · @crimeacs · [#3120](https://github.com/DenisSergeevitch/whales2human/pull/3120) · [calls.csv](calls.csv) · [Check](check.py) · replaces [#3036](https://github.com/DenisSergeevitch/whales2human/pull/3036), see [what changed](#what-changed-after-review)
 
 | `how` | Diving | Not diving | What it rests on |
 | --- | ---: | ---: | --- |
