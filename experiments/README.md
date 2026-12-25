@@ -54376,3 +54376,15 @@ python3 -I $E/corrections.py $E/leaps.py $D trial 400
 
 Expect `chances  191 days 20  started 0.115  expected 0.107` and `VERDICT NO`. The score takes seconds, made-up worlds some minutes. Fixed seeds, no manual step. `after.txt` prints 7 of 8 for groups noted by two teams, which counts three events twice. Use the 4 of 5 of `corrections.txt`.
 
+## T-2834 · Two local gaps and the direct pulse
+
+[One question about two echoes](../theories/current/quiet-direct.md) · [Procedure and original recording](quiet-direct/README.md#reproduce). On Linux with uv, Bash, curl and cmp, from the repository root
+
+```sh
+E="$PWD/experiments/quiet-direct"
+scratch=$(mktemp -d)
+cd "$scratch"
+bash "$E/replay.sh"
+```
+
+Expect `pressure matches` and `plant matches`. The replay downloads 463 MB from NOAA. Two separate reflections and two direct emissions fit the marked times within 125 μs. An upper bound of 0.570 on relative short-window amplitude under twice-median interference is lost under the louder control.
