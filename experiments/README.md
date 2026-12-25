@@ -52820,6 +52820,8 @@ python3 -I $E/one_whale_check.py "$D/retag.csv" "$D/DominicaCodas.csv" "$D/S06"
 
 Expect K +0.74 with p 0.0002, then 31 pairs with a link of +0.49, p 0.0092, and +0.53 with the number of clicks held fixed. One whale at a time gives +0.607 and, at one stage of the dive, +0.244. The three `--planted` runs take about a minute each, the others seconds.
 
+[T-2940 · Do the other receivers recover both paths of the July 19 overlap?](hawaii-twelve-marks/README.md) · [Result](../theories/current/hawaii-twelve-marks.md)
+
 ## Two animals tempo
 
 [T-2307](../theories/current/two-animals-tempo.md) · [plan](two-animals-tempo/plan.md) · @maxim-k · [#2307](https://github.com/DenisSergeevitch/whales2human/pull/2307). The scorer needs Python 3.11 or later and NumPy. The run used Python 3.14.8 and NumPy 2.5.5. The recount needs the standard library only. Set `D` to a folder that holds the [S19A](../SOURCES.md#s19a-retagged-deployment) and [S01](../SOURCES.md#s01-dominica-dialogues) tables. Each program checks the SHA-256 of its input.

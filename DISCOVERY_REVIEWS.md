@@ -4618,6 +4618,8 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-24 in [#2556](https://github.com/DenisSergeevitch/whales2human/pull/2556). No discovery changed and the progress bar is unchanged. The [fault audit](experiments/fault-audit/README.md) merged with [#2032](https://github.com/DenisSergeevitch/whales2human/pull/2032) had an incomplete list of open PRs, and it did not say that one dive decides the "refuted" of [dive-depth](theories/current/dive-depth.md). Both are corrected. Dive-depth is an open question that is not in the discovery table, and its status stays.*
 
+Reviewed 2026-12-25 in [#2940](https://github.com/DenisSergeevitch/whales2human/pull/2940) by @eugeneasib. No discovery changed. [T-2940 · Do the other receivers recover both paths of the July 19 overlap?](theories/current/hawaii-twelve-marks.md) This is a selected overlap with shared geometry and frequency sensitivity. It cannot identify two speakers or establish a reply. HEAR stays at 3/4.
+
 
 2026-12-24 · [#2557](https://github.com/DenisSergeevitch/whales2human/pull/2557) · No discovery changed. [T-2557](theories/failed/echo-ridges.md) had no variable trains in the second reused scene. No listener or progress check was established.
 
