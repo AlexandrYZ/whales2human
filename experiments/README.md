@@ -55143,7 +55143,6 @@ WORK="$WORK" python3 second/recount.py score 2022 2023 2024   # the second progr
 ```
 
 Expected: [score](slow-click-beat/score.txt), [second program](slow-click-beat/second/score.txt), [after the score](slow-click-beat/after_score.txt), [sensitivity](slow-click-beat/development.txt). The published sensitivity was run on the 101 recordings of 2023 that were ready then, so a new run differs a little.
-
 ## T-2620 Hunting depth and the tide, by pressure
 
 [Result](../theories/current/tide-by-pressure.md) · [plan](tide-by-pressure/plan.md) · [replay guide](tide-by-pressure/README.md). Python 3.11 or newer with NumPy and SciPy, run with 2.5.5 and 1.18.1. `$D` holds `accessory.csv.zip` and `gps.csv` of [S-GOC](../SOURCES.md#s-goc-gulf-of-california-depth-tags) and `BEHAV.csv` of [S2620B](../SOURCES.md#s2620b-bahamas-dive-records).
@@ -55282,6 +55281,27 @@ python3 -I $E/check_power.py "$P" "$D/report.txt" 400      # 10 minutes or more
 ```
 
 Expect from `score` `MAIN corrected -0.10 (-0.54 to +0.34), 13 families` and `VERDICT NO LARGE RISE`. No manual step. `inputs.sha256` calls the photographs `photoid.xlsx` and the report `tixier-2021-report.pdf`. The sum of `report.txt` is for `pdftotext` 26.02.0.
+
+## T-2774 After a gale
+
+[Result](../theories/failed/gale-leave.md) · [plan](gale-leave/plan.md) · [program](gale-leave/gale.py), [counts](gale-leave/results/count.txt), [made-up records](gale-leave/results/trials.txt), [score](gale-leave/results/score.txt) · [checks after the score](gale-leave/after.py), [output](gale-leave/results/after.txt) · [checks after the review](gale-leave/after_review.py), [output](gale-leave/results/after_review.txt) · [second count](gale-leave/check.py), [output](gale-leave/results/check.txt) · reviewer's [count and attacks](gale-leave/review_check.py), [output](gale-leave/results/review_check.txt). Python with NumPy.
+
+Put the click tables of [S2774W](../SOURCES.md#s2774w-gales-over-seven-atlantic-recorders) into `$T` and the storm list into `$S`, both outside the repository. Compare them with [inputs.sha256](gale-leave/inputs.sha256). The wind is in the repository as [wind.csv.gz](gale-leave/wind.csv.gz). The first command writes it into a new folder `$W`, one file per recorder. These files hold the same wind but have other checksums than the downloads in inputs.sha256. No manual step.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/gale-leave
+python3 -I $E/wind_table.py unpack "$W"
+python3 -I $E/gale.py "$T" "$W" count
+python3 -I $E/gale.py "$T" "$W" score
+python3 -I $E/check.py "$T" "$W"
+python3 -I $E/after.py "$T" "$W" "$S"
+python3 -I $E/after_review.py "$T" "$W"
+python3 -I $E/review_check.py "$T" "$W" probe
+python3 -I $E/gale.py "$T" "$W" trials 200 7
+```
+
+Expect `VERDICT: no loss of a fifth`, `loss -0.009 (-0.110 to +0.093)` and `20 of 247 gales`. Fixed seeds, so all outputs repeat. Each program takes from seconds to a few minutes.
 
 ## T-2781 Touching back
 
