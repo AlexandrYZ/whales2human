@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""The picture at the top of the page: the three ways of a click, one whale minute by minute, and what a listener gains.
+"""The picture at the top of the page: the three ways of a click, one call without its echoes, and what a listener gains.
 
-    python3 figure.py pacific_pairs.csv whales.csv minutes.csv CURVES.npz "deployment file whale" OUT.png
+    python3 figure.py top example.csv pacific_pairs.csv whales.csv minutes.csv OUT.png
+    python3 figure.py whale CURVES.npz "deployment file whale" minutes.csv whales.csv one_whale.csv      one whale minute by minute as a table (CURVES: what lengths.py keeps of a recording)
+    python3 figure.py draw_whale one_whale.csv OUT.png
 """
 import csv, sys
 import numpy as np
@@ -21,13 +23,26 @@ def sketch(a):
     a.text(8.75, 1.62, "microphone,\n10 m above\nthe ground", fontsize=9.5, color=INK, va="bottom"); a.text(.35, 4.0, "whale", fontsize=10, color=INK); a.text(6.55, 5.15, "off the surface:\nthe later, the deeper\nand nearer the whale", fontsize=10, color=BLUE, va="center"); a.text(5.1, 2.62, "straight", fontsize=10, color=INK); a.text(1.5, 1.05, "off the ground:\nat most 13 ms later", fontsize=10, color="#b8481c", va="center"); a.set_xlim(0, 10.4); a.set_ylim(0, 7); a.axis("off")
 
 
-def one_whale(a, path, name, minutes, rows):
-    d, f, w = name.split(); z = np.load(path); C, x = z["c" + w], z["x"]; Q = [r for r in minutes if (r["deployment"], r["file"], r["whale"]) == (d, f, w)]; t = np.arange(len(C)); r = next(r for r in rows if (r["deployment"], r["file"], r["whale"]) == (d, f, w))
-    a.imshow(np.clip(C, 0, 8), aspect="auto", extent=[x[0], x[-1], len(C) - .5, -.5], cmap="Blues", vmin=0, vmax=9, interpolation="nearest"); g = np.array([float(q["way_right"]) for q in Q]); a.plot(g - .28, t, color=ORANGE, lw=1.6); a.plot(g + .28, t, color=ORANGE, lw=1.6)
-    own = float(r["right1"].split()[0]); near = abs(own - g[0]) < 1.8; left = own < g[0]
-    for p, words, c, first in ((own, "the whale's own pulse\nstays", INK, left), (g[0], "the copy off the ground\nmoves as it swims", "#b8481c", not left)): a.text(p + (0 if not near else -.12 if first else .12), -.75, words, ha="center" if not near else "right" if first else "left", va="bottom", fontsize=10, color=c)
-    a.set_xlabel("ms after the click", color=SOFT, fontsize=9.5); a.set_ylabel("minutes", color=SOFT, fontsize=9.5); a.tick_params(colors=SOFT, labelsize=9)
+def one_call(a, path):
+    """What the microphone hears, and the same without the echoes."""
+    head, *rows = open(path).read().splitlines(); x = np.array([r.split(",") for r in rows[1:]], float); n = len(x) // 3; t = x[:3 * n:3, 0] + .5; q = lambda v: np.clip(v[:3 * n].reshape(n, 3).max(1) - 8, 0, 40); before, after = q(x[:, 1]), q(x[:, 2]); lag = float(head.split("the echo ")[1].split(" ms")[0])
+    a.fill_between(t, 48, 48 + before, color=INK, lw=0, step="mid"); a.fill_between(t, 0, after, color=BLUE, lw=0, step="mid"); a.fill_between(t, 48, 48 + np.where(before - after > 3, before, 0), color=ORANGE, lw=0, step="mid")
+    for y, words in ((48 + 34, "as the microphone hears it: every click twice"), (34, "the same sound, the echoes taken out")): a.text(-60, y, words, fontsize=11, color=INK, va="center")
+    a.set_xlim(-60, 900); a.set_ylim(0, 88); a.set_yticks([]); a.set_xlabel(f"ms after the first click. The echo comes {lag:.1f} ms behind each click", color=SOFT, fontsize=9.5); a.tick_params(colors=SOFT, labelsize=9); a.plot([-60, 900], [48, 48], color=GREY, lw=.8)
     for s in a.spines.values(): s.set_visible(False)
+
+
+def keep_whale(path, name, minutes, whales, out):
+    d, f, w = name.split(); z = np.load(path); C, x = z["c" + w], z["x"]; pick = lambda p: [r for r in csv.DictReader(open(p)) if (r["deployment"], r["file"], r["whale"]) == (d, f, w)]; Q, V = pick(minutes), pick(whales); assert len(Q) == len(C)
+    with open(out, "w") as g: g.write(f"# {name}, likeness of the sound after a click to the click itself, in units of its scatter; own pulse {V[0]['right1'].split()[0]} ms\nminute,ground_ms," + ",".join(f"{v:.2f}" for v in x) + "\n" + "".join(f"{float(q['minute']):.1f},{q['way_right']}," + ",".join(f"{v:.1f}" for v in c) + "\n" for q, c in zip(Q, C)))
+
+
+def draw_whale(path, out):
+    head, names, *rows = open(path).read().splitlines(); own = float(head.split("own pulse ")[1].split(" ms")[0]); x = np.array(names.split(",")[2:], float); T = np.array([r.split(",") for r in rows], float); C, g, t = T[:, 2:], T[:, 1], np.arange(len(T)); h = 1.9 + .2 * len(T); fig = plt.figure(figsize=(11, h), dpi=110); a = fig.add_axes([.07, .62 / h, .91, .2 * len(T) / h])
+    a.imshow(np.clip(C, 0, 8), aspect="auto", extent=[x[0], x[-1], len(C) - .5, -.5], cmap="Blues", vmin=0, vmax=9, interpolation="nearest"); [a.plot(g + s * .28, t, color=ORANGE, lw=1.6) for s in (-1, 1)]; near = abs(own - g[0]) < 1.6; left = own < g[0]
+    for p, words, c, first in ((own, "the whale's own pulse\nstays", INK, left), (g[0], "the copy off the ground\nmoves as the whale swims", "#b8481c", not left)): a.text(p + (0 if not near else -.1 if first else .1), -.75, words, ha="center" if not near else "right" if first else "left", va="bottom", fontsize=10, color=c)
+    a.set_xlabel("ms after the click", color=SOFT, fontsize=9.5); a.set_ylabel("minute", color=SOFT, fontsize=9.5); a.set_yticks(t[::4], [f"{v:.0f}" for v in T[::4, 0]]); a.tick_params(colors=SOFT, labelsize=9); [s.set_visible(False) for s in a.spines.values()]
+    fig.text(.012, 1 - .3 / h, "One whale, minute by minute: what follows its click", fontsize=14, fontweight="bold", color=INK, va="center"); fig.savefig(out, facecolor="white"); plt.close(fig); Image.open(out).convert("RGB").quantize(128).save(out)
 
 
 def calls(a, path):
@@ -49,11 +64,11 @@ def address(a, minutes):
     b = a.figure.colorbar(s, ax=a, pad=.02, shrink=.9); b.outline.set_visible(False); b.set_label("high tones left, dB", fontsize=9, color=SOFT); b.ax.tick_params(colors=SOFT, labelsize=8.5); return len(d)
 
 
-def main(pairs, whales, minutes, curves, name, out):
-    M, V = (list(csv.DictReader(open(f))) for f in (minutes, whales)); fig = plt.figure(figsize=(14, 9.6), dpi=110)
-    sketch(fig.add_axes([.02, .50, .47, .42])); one_whale(fig.add_axes([.565, .555, .415, .315]), curves, name, M, V); n = calls(fig.add_axes([.02, .06, .27, .31]), pairs); lengths(fig.add_axes([.485, .10, .165, .27]), V); k = address(fig.add_axes([.72, .10, .25, .27]), M)
-    for x, words in ((.02, f"Who is calling? {n} pairs of overlapping calls"), (.32, "How long is the whale?"), (.72, f"How far and how deep? {k} whales")): fig.text(x, .40, words, fontsize=13, fontweight="bold", color=INK)
-    fig.text(.02, .965, "Every click arrives three times", fontsize=13, fontweight="bold", color=INK); fig.text(.565, .965, "One whale, minute by minute: what follows its click", fontsize=13, fontweight="bold", color=INK); fig.savefig(out, facecolor="white"); plt.close(fig); Image.open(out).convert("RGB").quantize(256).save(out)
+def top(example, pairs, whales, minutes, out):
+    M, V = (list(csv.DictReader(open(f))) for f in (minutes, whales)); fig = plt.figure(figsize=(14, 9.6), dpi=110); sketch(fig.add_axes([.02, .50, .47, .42])); one_call(fig.add_axes([.54, .545, .44, .385]), example)
+    n = calls(fig.add_axes([.02, .06, .27, .31]), pairs); lengths(fig.add_axes([.485, .10, .165, .27]), V); k = address(fig.add_axes([.72, .10, .25, .27]), M)
+    for x, y, words in ((.02, .965, "Every click arrives three times"), (.54, .965, "One call, before and after"), (.02, .40, f"Who is calling? {n} pairs of overlapping calls"), (.32, .40, "How long is the whale?"), (.72, .40, f"How far and how deep? {k} whales")): fig.text(x, y, words, fontsize=13, fontweight="bold", color=INK)
+    fig.savefig(out, facecolor="white"); plt.close(fig); Image.open(out).convert("RGB").quantize(256).save(out)
 
 
-if __name__ == "__main__": main(*sys.argv[1:])
+if __name__ == "__main__": dict(top=top, whale=keep_whale, draw_whale=draw_whale)[sys.argv[1]](*sys.argv[2:])

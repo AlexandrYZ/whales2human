@@ -98,6 +98,10 @@ Rules 1 to 3 stay as they are.
 - The length is a number in ms. Nobody has measured these whales. Two readings that agree can both be wrong.
 - One microphone, no second one to check the distance.
 
+## Note of 13:32 UTC: the echoes taken out of the sound itself
+
+**On sound that we knew, so a try and no rule.** Nobody has looked at the hours of the test yet. [clean.py](clean.py) presses each named echo of a call down to the noise around it, from .8 ms before its lag to 13 ms after it, and writes the recording again. [before_after.py](before_after.py) does this for all 98 stretches of the Gulf that hold one of the 114 known pairs, and lets the call finder listen before and after. Of 61 echoes that it had listed as calls 1 is left, and 4 scraps of echoes are new. All 181 calls are still there ([before_after.txt](before_after.txt)).
+
 ## Run it
 
     export KEEP=levels PACIFIC=pacific-work            # as in ../seabed-copy
