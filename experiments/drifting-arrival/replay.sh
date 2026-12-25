@@ -24,3 +24,5 @@ verify wearer wearer "$1"
 verify audit audit "$1"
 verify middle middle "$1"
 verify speed middle "$1" --speed
+verify body wearer "$1" --body
+verify extent audit "$1" --body
