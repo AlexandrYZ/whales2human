@@ -52,6 +52,15 @@ class Tests(unittest.TestCase):
         self.assertEqual(r["judge"](15, 10, 20), "T")
         self.assertEqual(r["judge"](None, 10, 20), "-")
 
+    def test_separated_windows(self):
+        extra = runpy.run_path(str(HERE / "extra.py"))
+        times = {4999, 5000, 6000, 7100, 8300, 9600, 25000,
+                 34999, 35000, 37000, 39100, 41300, 43600, 55000}
+        train = dict(site="A", channels={"A1": times})
+        self.assertEqual(extra["windows"](train), [1150, 2150])
+        times.remove(5000)
+        self.assertIsNone(extra["windows"](train))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -2127,6 +2127,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#834](https://github.com/DenisSergeevitch/whales2human/pull/834). No discovery changed. [Pulse shape](theories/current/path-profile.md) tied level on pooled pairs. Only one date met the size rule, and a displaced peak can mimic a change of pace. Caller identity remains open.*
 
+2026-12-25 · @Serouce · [#2942](https://github.com/DenisSergeevitch/whales2human/pull/2942) · No discovery changed. [T-2942](theories/failed/two-array-links.md) counted unreadable queries on trains formed separately at two sites. This extension failed its coverage-adjusted target and leaves [T-2686](discoveries/who-clicks.md) on readable cases intact.
+
 *Reviewed 2026-12-24 in [#2590](https://github.com/DenisSergeevitch/whales2human/pull/2590) (@eugeneasib). No discovery changed. [T-2590](theories/current/one-moving-path.md) All 105 selected histories failed as one direct path. All 105 original splits and 2 last-click swaps survived a necessary speed check. Conditional on the path screen.*
 
 *Reviewed 2026-12-21 in [#835](https://github.com/DenisSergeevitch/whales2human/pull/835). No discovery changed. [T-835](theories/current/previous-cue.md) found that in the two published tempo-cue listener tests, the incoming tempo almost never differed from the one just before. Only 9 of 207 (#13) and 10 of 249 (#18) forecasts with a previous incoming opening within 10 s had a different tempo, against 51.32 and 26.55 under their shifts. With so few disagreements, the comparison with the preceding tempo is limited. The original forecast failures stand. Exploratory reuse of the development dates. No progress check moves.*
