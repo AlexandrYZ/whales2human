@@ -54376,3 +54376,5 @@ python3 -I $E/corrections.py $E/leaps.py $D trial 400
 
 Expect `chances  191 days 20  started 0.115  expected 0.107` and `VERDICT NO`. The score takes seconds, made-up worlds some minutes. Fixed seeds, no manual step. `after.txt` prints 7 of 8 for groups noted by two teams, which counts three events twice. Use the 4 of 5 of `corrections.txt`.
 
+## T-2564 · Do the arrays lose slow whales?
+[Report and commands](lost-slow-arrays/README.md) · [Plan](lost-slow-arrays/plan.md). Checked-in tables, no audio. Expect -0.14 to +0.11% without a link and "STANDS".

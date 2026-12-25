@@ -172,12 +172,21 @@ def sea(a, truth=None):
                 r = np.column_stack([m[:, 0], np.log(np.maximum(m[:, 1], 0.2)) - w["y"]])
                 miss = min(0.7, w["missed"] / (1 - w["missed"]) * o["lost"])
                 t = train(rng, max(a + move, 0), b + move, np.exp(y), w["uneven"] / 0.954, miss, w["first"], r)
-                T.append(t), S.append(np.interp(t - move + f["begin"], m[:, 0], m[:, 2]) + turn + rng.normal(0, 0.003, len(t)))
+                T.append(t), S.append(np.interp(t - move + f["begin"], m[:, 0], m[:, 2]) + turn + rng.normal(0, o.get("blur", 0.003), len(t)))
                 if truth is not None:
                     truth.append(dict(site=c, first=f["begin"] + a + move, last=f["begin"] + b + move, y=y))
         n = rng.poisson(max(0.0, f["rate"] * f["end"] - clicks) * o["stray"])
         T.append(rng.uniform(0, f["end"], n)), S.append(rng.uniform(-0.7, 0.7, n))
-        out += found(np.concatenate(T), np.concatenate(S), f)
+        t, s = np.concatenate(T), np.concatenate(S)
+        if o.get("silent"):                                # added after the score: every whale of the file is unheard now and then, together
+            e = np.cumsum(np.random.default_rng([8, seed, len(out)]).exponential(1, 4000) * np.tile([o["heard"], o["silent"]], 2000))
+            k = np.searchsorted(e, t) % 2 == 0
+            t, s = t[k], s[k]
+        if "thin" in o or "stretch" in o:                  # the test of crowd-pace/thin.py
+            k = np.random.default_rng([9, seed, len(out)]).random(len(t)) >= o.get("thin", 0.0)
+            t, s = t[k] * (1 + o.get("stretch", 0.0)), s[k]
+            t, s = t[t < f["end"]], s[t < f["end"]]
+        out += found(t, s, f)
     return F, out
 
 
