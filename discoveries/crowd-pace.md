@@ -1,4 +1,4 @@
-# T-2564 · Where more sperm whales hunt they click faster off Virginia to Florida, less surely in the Gulf of Mexico
+# T-2564 · Where more sperm whales hunt they click faster in two seas, but it is not sure in either
 
 A hunting sperm whale clicks about twice a second. **In the Gulf of Mexico it leaves about 2.3% less time between clicks for each doubling of the whales around it** (1.2 to 3.6%). A whale with no other in earshot clicks every 0.48 s, one among eleven or more every 0.46 s. Off Virginia to Florida it is 2.6% (1.3 to 4.0%). At the entrance of the Gulf of Maine, where mostly large males are heard, there is nothing of the kind.
 
@@ -6,7 +6,7 @@ A hunting sperm whale clicks about twice a second. **In the Gulf of Mexico it le
 
 **Corrected again on the same day.** Off Virginia to Florida the direction was not new to us. We had [reported before](shared-pace.md) that whales with no other in the recording click 7 to 8% more slowly there, and the plan did not say so. Without the recorders on which that was seen the effect stays, -2.3% (-4.6 to -0.6).
 
-**Checked on 2026-12-25: our way of counting does not make the result.** We put whales of known pace into the same recordings, and most of the effect is left, all of it in the Gulf of Mexico, [see below](#does-our-way-of-counting-make-it).
+**Checked on 2026-12-25: does our way of counting make it? Not in the Gulf of Mexico, undecided off Virginia to Florida.** Slow whales are lost more easily, and this makes company look fast. In made-up seas that lose them as easily as the real recordings, most of the effect was left in 47 of 48 cases. In the hardest one it could be chance (-1.1%, -2.3 to 0.1). By our rule that is undecided, [see below](#does-our-way-of-counting-make-it).
 
 **We do not think that whales speed up when company comes.** Among whales of one day little of it is left. So it is more a matter of which days and which whales: large slow males often hunt alone, and days with many whales are fast days.
 
@@ -53,7 +53,7 @@ Off California [the same was seen](https://github.com/DenisSergeevitch/whales2hu
 
 ## Does our way of counting make it?
 
-Added on 2026-12-25 in [#2903](https://github.com/DenisSergeevitch/whales2human/pull/2903). In a crowd the program may mix up clicks, or lose slow whales more easily. Both would make company look fast. The [plan](../experiments/crowd-pace/known/plan.md) was public before any slope below was seen. **By its rule the result stands in both seas.**
+Added on 2026-12-25 in [#2903](https://github.com/DenisSergeevitch/whales2human/pull/2903). In a crowd the program may mix up clicks, or lose slow whales more easily. Both would make company look fast. The [plan](../experiments/crowd-pace/known/plan.md) was public before any slope below was seen. **By its first two parts the result stood in both seas. A third and harder part made it undecided off Virginia to Florida.**
 
 **One known whale in a real crowd.** We took each published whale out of its recording. In its place we put the clicks of another real whale, one that had been alone, at a pace that has nothing to do with company. Then our programs looked for it ([output](../experiments/crowd-pace/known/score.txt)).
 
@@ -70,6 +70,17 @@ Added on 2026-12-25 in [#2903](https://github.com/DenisSergeevitch/whales2human/
 **All whales ours, off Virginia to Florida only.** @cheack showed [in #2864](https://github.com/DenisSergeevitch/whales2human/pull/2864) a way that the first test cannot see: whales of one hour click alike, fast ones are found more easily, so a fast hour looks full. So we replaced every whale in 4,335 recordings. Whales of one hour now share a pace, and no pace knows of company. In twelve such seas the slope is -0.4 to +0.5%. **Left are -2.1 to -3.0%, below 0 in all twelve** ([output](../experiments/crowd-pace/known/seas.txt)).
 
 For the Gulf of Mexico @cheack did this [in #2869](https://github.com/DenisSergeevitch/whales2human/pull/2869), with made-up seas of their own and our program. Counting does not explain the result there either.
+
+**Do slow whales go missing more easily in reality than in our seas? Yes, and that leaves it undecided.** @cheack [asked for this number](https://github.com/DenisSergeevitch/whales2human/pull/2876): how many whales do the programs lose when the clicks come more slowly? We stretched the click times of all 4,335 recordings by 10%, and in a second test left out 10% of the clicks. For each 1% of longer intervals **0.88% of the real whales are lost** (0.77 to 1.00) with slower clicks and 1.19% (1.04 to 1.37) with clicks left out. Our seas lose 0.23 to 0.77% and 0.96 to 2.24% ([output](../experiments/crowd-pace/known/loss-rate.txt)). So we made the twelve seas again and took out by force what they lacked.
+
+| Left of -2.6% in twelve seas | Made up for what they lack | Made up for the upper end of it |
+| --- | --- | --- |
+| Loss by slower clicks | -1.4 to -2.7%, below 0 in 12 | -1.1 to -2.5%, below 0 in **11** |
+| Loss by clicks left out | -2.0 to -3.0%, below 0 in 12 | -1.7 to -3.0%, below 0 in 12 |
+
+Our rule asked for all 48 ([output](../experiments/crowd-pace/known/loss-score.txt)). The one that fails, -1.1% (-2.3 to 0.1), is the sea in which most unheard whales are close to a heard one, whales of an hour are most alike and no more clicks are missed than in the clicks of lone whales. **So our counting may make more than half of it, and that it makes all of it is not ruled out.** In their own seas for this coast @cheack also came to [undecided](https://github.com/DenisSergeevitch/whales2human/pull/2876).
+
+**Recordings with one whale each, added together.** @GusevV1987 [asked](https://github.com/DenisSergeevitch/whales2human/pull/2564#issuecomment-8062801554) whether such false company looks fast. Joined alone they gave +0.25% (-0.03 to 0.53) there, and in our own four draws -0.3 to +0.2%, so this alone does not make the slope. Their planned number, with single recordings mixed into real company, was -2.25%, but as they showed, it cannot tell the two apart.
 
 **What the seas say about uneven tracks.** With 15% more clicks missed and most unheard whales close to a heard one, 8, 11, 16, 18, 19 and 19% of the tracks are not even when one to six whales are heard. The real shares are 8, 11, 15, 21, 18 and 27%. So close neighbours can explain most of them, and that sea has a slope of only -0.1%. We noticed this after the score.
 

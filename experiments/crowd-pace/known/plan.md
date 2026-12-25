@@ -120,3 +120,7 @@ The same is done to the twelve seas of part 2, two rounds each. **What a sea lac
 **We expect** that real whales go more easily than ours, by a few tenths of a percent. If it is one percent or more, the result will not survive.
 
 **What it cannot tell.** Slower clicks also stretch gaps and echoes. Whales that are never heard at their real pace are not counted.
+
+## Outcome of part 3, 2026-12-25, 12:50 UTC
+
+**Undecided.** What is left lies below 0 in 12 of 12 seas three times and in 11 of 12 once: slower clicks, upper end, the sea "most close, more, 0%", -1.1% (-2.3 to +0.1). The real recordings lose 0.88% of the whales for each 1% of slower clicks, more than any of our seas, as we expected. Outputs: [loss-rate.txt](loss-rate.txt), [loss-score.txt](loss-score.txt).
