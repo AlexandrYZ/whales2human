@@ -51339,6 +51339,12 @@ python3 -I -B experiments/external_clock_phase.py "$D"
 
 The first invocation runs only synthetic checks. Expect 7 later and 2 May dates with prefix support. The timing prediction loses .017213 and .944806 nats per clock hour respectively. The association program keeps the original weights when splitting paired terms by shared marks. The phase check holds the trained forecast fixed while changing the test clock. Positive mean gain in both panels covers only 9.5848 ms of a 200 ms period. No common offset meets the required size as well.
 
+## T-2879 · Only six of fifty missed coda starts on Watkins 81019 lie in the suspect interval
+
+[Report](../theories/failed/watkins-missed-starts.md) · [Replay](watkins-missed-starts/README.md) · [#2879](https://github.com/DenisSergeevitch/whales2human/pull/2879) · @eugeneasib
+
+A perfect local repair at 330–510 s would raise 23/73 to at most 29/73 among placed codas. Even the wider window covers just 10/50 misses.
+
 ## W01 on Watkins audio
 
 [Evidence gap](w01-watkins-gap/README.md) · [Gate rule](w01-watkins-gap/GATE.md) · [Inputs](w01-watkins-gap/inputs.sha256) · [Replay script](w01-watkins-gap/replay.sh) · [Second implementation of the counting stage](w01-watkins-gap/check.py) · [Front-end recount](w01-watkins-gap/check_mono.py)
