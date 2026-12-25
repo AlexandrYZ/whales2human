@@ -152,3 +152,29 @@ pulse values are unavailable. Use development fits throughout.
   with all three means equal. Show S19A 091a omission in the same
   deletion diagnostic. Check older labels by flipping recent roles,
   retaining older roles, and checking the whole blind design.
+
+## After seeing the first scores
+
+The [first output](first.txt) gave B→P +1.503, B→R +5.964, a **negative**
+anonymous A slope and no target among 753 restored test clocks. Even
+the 250 ticks where gap pulse flags disagreed had zero targets. With
+Q the pulse gain fell to +0.136. Before running the next comparisons
+we record two challenges. All are post hoc and cannot promote a claim.
+
+1. Cross the fit and scoring populations for C→A. Report both slopes
+   and mean gains. For both May dates and later S19A, give C only W,
+   only N, then both. Compare C+W+U vs C+W+N. Apart from W=1,
+   U=N. Separate any gain here into changed weights and changed inputs
+   by scoring C+W+N with U substituted at fixed weights. Check a
+   single flag of any wearer start in the whole hidden second beside
+   C+U. Inspect the one additional May hit. Do not equate this with
+   a deployed wearer detector.
+2. Capped linear counts in B may miss a simpler pulse statistic.
+   Replace V with the same three flags applied to all pooled clicks,
+   only the earliest or only the latest pooled click in the cue band.
+   Keep ties. Fit each beside B. Also add V to B plus all these
+   controls and the pooled gap flags. Split the original gap difference
+   into a fixed-weight swap and refit, and by whether flags disagree.
+   Finally split B→P into labels 0/1 on the full denominator and
+   check the wearer-only and pooled alternatives on the shifted grid.
+   Report each result, with no selection of a winning substitute.
