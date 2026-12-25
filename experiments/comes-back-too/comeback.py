@@ -159,7 +159,7 @@ def interval(r, fam, B, rng, level, col=None):
 def shuffle_p(T, name, B, rng):
     """names of the day exchanged among the places of that day (same source, same island)."""
     obs = estimate(focal(T, name))[0]; ge = 0; tot = []
-    G = [[np.array([i for i, c in enumerate(cl) if c == k]) for k in set(cl)] for *_, cl in T]
+    G = [[np.array([i for i, c in enumerate(cl) if c == k]) for k in sorted(set(cl))] for *_, cl in T]   # sorted since 25 December, after the score: a plain set has another order in each run
     for _ in range(B):
         ps = []
         for (d, W, K, P, cl), g in zip(T, G):
