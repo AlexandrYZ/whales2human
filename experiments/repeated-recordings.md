@@ -27,18 +27,38 @@ An earlier version of this page said that the files run "backwards: the later th
 - S9 before 2 April 2020 has 3,560 files and no twin.
 - Our own test in [#2666](https://github.com/DenisSergeevitch/whales2human/pull/2666) had used these files. Without them its four verdicts stay the same. In `main` and in the open pull requests on Gulf recorders we found no other use. @crimeacs had 7 stretches of them set aside for the test of a click detector that trains on S7, and takes them out.
 
-## The landers off the east coast are clean
+## The landers off the east coast
 
-Many findings of this project rest on two other archives of NOAA, [ADEON](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) and [AEON](../SOURCES.md#s-aeon-aeon-recordings). So we compared all their FLAC files in the same way, 3,674,458 in `adeon/audio/` and `aeon/audio/`. **No recording there passes for another place or time.** Two small things came up ([list](repeated-recordings/east-coast.csv)):
+Many findings of this project rest on two other archives of NOAA, [ADEON](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) and [AEON](../SOURCES.md#s-aeon-aeon-recordings). We compared all their recordings, 3,674,458 FLAC and 791,035 WAV files in 179 folders ([program](repeated-recordings/east.py), [output with the count of every folder](repeated-recordings/east-coast.txt), [list](repeated-recordings/east-coast.csv)). **We found no recording there that passes for another place or time.**
 
-- **49 recordings lie in two folders under one name,** so place and time are right: AMAR493 (32, June and July 2018) and AMAR507 (17, 2 April 2018) at CHB. Whoever reads all folders counts them twice.
-- **444 files are empty.** They have one of seven checksums and tens of millions of samples in about 120 kB. All are recordings at 512 kHz, 430 of them from AMAR504 at WIL, November 2018 to October 2019. The others are from AMAR509 at AEON4, AMAR501 at AEON5 and AMAR371 at WIL in 2021. **They are not silence of whales.**
+| Compared | How | Left out | Same sound under another name |
+| --- | --- | ---: | --- |
+| FLAC with FLAC | length and MD5 of all samples, from the header | 0 | none, apart from files without any sound |
+| WAV with WAV | length and the first 960 bytes of samples, as WAV has no checksum | 1 | none, apart from two calibration files |
+| WAV with FLAC | MD5 of all samples, **only 1,792 WAV files**, 64 spread evenly over each of 28 folders | the other 789,243 | none |
 
-Our own tables hold six of the 49, each once, and none of the 444. [T-2222](../theories/current/adeon-wideband-ipi.md), the one analysis on `main` whose tables name files at 512 kHz, does not use an empty one either. The check finds only sound that is the same to the last sample. A copy at another sampling rate, cut elsewhere, or one hydrophone taken out of a file with four would escape it.
+**So the last row is a sample.** A run of copies as long as that of S9 would be met in every folder, a run of fewer than 900 files could be missed in the largest. It also shows that the method works: 681 of these WAV files, in 14 folders, have a FLAC file of the same name beside them, and all 681 have its checksum.
+
+What came up on the way:
+
+- **265,001 recordings lie in one folder twice, as WAV and as FLAC.** Whoever reads all files of such a folder counts them twice. No table on `main` does.
+- **14 folders of AEON hold WAV only,** among them all three of AMAR511 at AEON1, January 2022 to February 2023. Whoever asks for FLAC gets an empty list there.
+- **49 recordings lie in two folders under one name,** so place and time are right: AMAR493 (32, 22 June to 9 July 2018) and AMAR507 (17, 1 and 2 April 2018), both at CHB. Our own tables hold six of them, each once.
+- **444 files hold no sound,** all at 512 kHz. In 439 every sample is 0: 430 of AMAR504 at WIL, November 2018 to October 2019, and nine of AMAR509 at AEON4. **They are not silence of whales.** [T-2222](../theories/current/adeon-wideband-ipi.md), the one analysis on `main` whose tables name files at 512 kHz, uses none of them.
+- **In the other five every sample is 192.** We decoded all five: 29,694,976 samples each, 58 seconds, 122,324 bytes. That is why files of two places and dates share one checksum. No recording was copied.
+
+| Every sample is 192 | |
+| --- | --- |
+| AMAR371 at WIL | `AMAR371.20210105T013002Z.flac`, `AMAR371.20210107T023002Z.flac`, `AMAR371.20210107T024002Z.flac` |
+| AMAR501 at AEON5 | `AMAR501.20210715T124140Z.flac`, `AMAR501.20210715T124740Z.flac` |
+
+The check finds only sound that is the same to the last sample. A copy at another sampling rate, cut elsewhere, or one hydrophone taken out of a file with four would escape it.
+
+**Corrected on 25 December 2026.** The first version of this section spoke of all files but had compared the FLAC files only, came without its program, called all 444 files alike and dated the 17 recordings of AMAR507 to 2 April. @DenisSergeevitch asked for the program and found the five files and the date. The second reading of all FLAC files gave the same length and checksum for every one.
 
 ## What to do
 
-Leave out `80670GOMEX04_197K_S09_RH406_` from `20200402` on. Whoever needs the true time of such a file finds it in the [list](repeated-recordings/repeated.csv). For other archives of FLAC files the same program takes any folder of the bucket:
+Leave out `80670GOMEX04_197K_S09_RH406_` from `20200402` on. Whoever needs the true time of such a file finds it in the [list](repeated-recordings/repeated.csv). For other archives of FLAC files the same program takes any folder of the bucket, and [`east.py`](repeated-recordings/east.py) reads WAV too:
 
 ```sh
 cd experiments/repeated-recordings
