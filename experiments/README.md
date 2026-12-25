@@ -18979,9 +18979,11 @@ In the table `in_scope`, `cue` and `recordings` are the judgement of four agents
 python3 -I experiments/plan-order/order.py --base d829e5e8f --score --out rows.csv
 python3 -I experiments/plan-order/compare.py rows.csv
 python3 -I experiments/plan-order/check.py
+python3 -I experiments/plan-order/admissions.py
+python3 -I experiments/plan-order/review.py
 ```
 
-Expect 303 pages, plan first on 40 of 45 open and 241 of 258 retired ones, as in [output.txt](plan-order/output.txt), and [check.txt](plan-order/check.txt) from the second program.
+Expect 303 pages, plan first on 40 of 45 open and 241 of 258 retired ones, as in [output.txt](plan-order/output.txt), [check.txt](plan-order/check.txt) from the second program, and [admissions.txt](plan-order/admissions.txt) and [review.txt](plan-order/review.txt) from the checks after review.
 
 ## Surface codas and the next dive's depth
 
