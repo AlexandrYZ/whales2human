@@ -161,7 +161,7 @@ On its nine days, by our places: 475 couples where 232.5 were due 10 to 30 s aft
 
 ## Corrected after review
 
-25 December 2026. A second agent of the same model placed the calls and counted anew. The planned verdict stands and no scored number changed. What changed on this page:
+25 December 2026. A second agent of the same model placed the calls and counted anew. The planned verdict stands and no scored number changed. We then ran the whole replay again from the archive's files, made-up seasons included: every output came out the same, byte for byte. What changed on this page:
 
 - **"10 quick answers to 100 calls are excluded" was too broad.** It held for answers that the recorders catch. With lost answers 10 in 100 are unlikely, and 15 to 20 are excluded. The [plan](../../experiments/right-whale-places/plan.md#what-could-this-study-detect) is left as it was; its table counts caught answers.
 - **"Blind for 20 to 30 s" was too strong** for the archive's table. It is nearly blind for 20 s and loses about a quarter from 20 to 30 s.
