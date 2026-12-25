@@ -223,13 +223,13 @@ report 52, 54, 27, 30 and 48 usable windows and 12 complete cases.
 
 ## T-2795 · One wait across two stretches
 
-[Conditional counterexample](../theories/failed/fixed-reply.md) · [Plans, eleven S04 inputs and nine checks](drifting-arrival/README.md#how-to-reproduce). With uv installed and S04 set to the audio folder, run
+[Conditional counterexample](../theories/failed/fixed-reply.md) · [Plans, eleven S04 inputs and ten checks](drifting-arrival/README.md#how-to-reproduce). With uv installed and S04 set to the audio folder, run
 
 ```sh
 sh experiments/drifting-arrival/replay.sh "$S04"
 ```
 
-Expect at most 53 links after reassignment under the largest allowances, and 137/192 energy hits for the B-only forecast.
+Expect at most 53 links after reassignment at 40 m, 15 m/s and 4 ms, and 137/192 energy hits for the B-only forecast.
 
 ## T-2557 · Late arrivals on two tags
 

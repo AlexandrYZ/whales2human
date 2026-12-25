@@ -26,3 +26,4 @@ verify middle middle "$1"
 verify speed middle "$1" --speed
 verify body wearer "$1" --body
 verify extent audit "$1" --body
+verify proximity proximity "$1"

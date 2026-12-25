@@ -2,7 +2,7 @@
 
 25 December 2026 JST · @gulldan with OpenAI Codex · Exploratory follow-up to [T-749](../../theories/current/two-tag-labels.md) and [T-2648](../../discoveries/click-imprint.md). One reused encounter supplies the positive result.
 
-**A fixed response time after each direct click cannot account for both selected sequences on 20 May.** Among 96 proposed links, at most 50 fit one wait even with separate hearing and emission points. Reassigning the marks within the same track pairs gives at most 53 links at one wait under the loosest assumptions tested. The simpler point model gives 48 under its primary settings. Each series on its own can fit a different wait in the body-extent model. A hydrophone can predict the later energy from its own history. These results leave open a changing path, synchronized sources, a change of source between sequences, a variable wait or mixtures of sounds. We cannot identify a caller, a tag wearer, hearing, attachment or a next movement.
+**If the responder stays within 40 m of a tag at reception and emission, one fixed response time cannot account for both selected sequences on 20 May under the tested direct-path assumptions.** Among 96 proposed links, at most 50 fit one wait even with separate hearing and emission points. Reassigning the marks within the same track pairs gives at most 53 links at one wait with this 40 m limit, up to 15 m/s motion and 4 ms lag error. The simpler point model gives 48 under its primary settings. Each series on its own can fit a different wait in the body-extent model. A hydrophone can predict the later energy from its own history. These results leave open a changing path, synchronized sources, a change of source between sequences, a variable wait, a fixed wait by a more distant untagged whale or mixtures of sounds. We cannot identify a caller, a tag wearer, hearing, attachment or a next movement.
 
 ## What the recorder predicts
 
@@ -72,7 +72,20 @@ Each column of wait ranges is a lower bound. For example, even discarding the mo
 | 15 m/s, 4 ms, 20 m | 50 | 51 | 81.86 ms | 99.67 ms |
 | 15 m/s, 4 ms, 40 m | 50 | **53** | **41.45 ms** | **59.27 ms** |
 
-**Either stretch by itself now admits all 46 or 50 selected links.** The robust observation concerns the proposed *single wait across both*. Distinct endpoint counts gave 48 as an upper bound for the first stretch under the loosest assumptions. Exhaustive enumeration of competing edges confirmed that only 47 could coexist there. A biological interpretation would additionally need correct grouping, true direct arrivals and proximity to a worn tag. In particular T-749 found these trains faint relative to attributed wearer calls.
+**Either stretch by itself now admits all 46 or 50 selected links.** The robust observation concerns the proposed *single wait across both*. Distinct endpoint counts gave 48 as an upper bound for the first stretch at 40 m, 15 m/s and 4 ms. Exhaustive enumeration of competing edges confirmed that only 47 could coexist there. A biological interpretation would additionally need correct grouping, true direct arrivals and proximity to a worn tag. T-749 attributed the faint tracks to other whales based on their low recorded levels. Proximity to the responder is therefore a substantive assumption.
+
+## How far does the exclusion reach?
+
+[Post-review plan](wearer-plan.md) · [calculation](proximity.py) · [full results](proximity.txt). The original opening omitted the proximity condition. [@DenisSergeevitch](https://github.com/DenisSergeevitch/whales2human/pull/2795#pullrequestreview-6502931029) reproduced the counts and noted that the intervals overlap at 75 m (5 m/s, 2 ms) and 70 m (15 m/s, 4 ms). We verified both. A fixed wait by a more distant untagged whale is a live explanation.
+
+Keep the body-extent allowances above. Across the 96 links let L be the largest of the smaller within-tag gaps (190.929608 ms) and U the smallest of the larger ones (42.852057 ms). A common nonnegative wait first becomes possible in these intervals when L − e − 2R/(c−w) ≤ U + e + R/(c−w). In seconds and metres the boundary is R = max(0, (L−U−2e)(c−w)/3).
+
+| Speed and lag error | Boundary for the 96 assigned links | Common wait there | Rematched maximum one whole metre below the first passing integer | At the first passing integer |
+|---|---:|---:|---:|---:|
+| 5 m/s, 2 ms | 71.798646 m | 92.877907 ms | 94 at 71 m | 97 at 72 m |
+| 15 m/s, 4 ms | 69.338388 m | 93.544574 ms | 95 at 69 m | 97 at 70 m |
+
+The rematch searches the same 104 candidates. Its integer threshold is for at least 96 distinct links, which need not be the 96 originally assigned. An independent extraction and enumeration at upper endpoints checked the interval transitions and matching counts. Proximity is an allowed maximum distance between tag and responder at hearing and emission. The interval construction even lets the favorable tag differ between upper and lower bounds. Overlap is necessary but cannot locate the sources, demonstrate one feasible trajectory or establish a reply.
 
 ## Could the break between series explain the result?
 
@@ -100,7 +113,7 @@ Place sw140a_Coda_15.flac, sw140b_Coda_19.flac and sw143a_Coda_1.flac through sw
 sh experiments/drifting-arrival/replay.sh "$S04"
 ```
 
-[Replay](replay.sh) uses uv with Python 3.12, NumPy 2.2.6, SciPy 1.15.3, SoundFile 0.13.1 and xlrd 2.0.2. It compares nine reports byte for byte. The event export lives only in a temporary directory. [check.py](check.py) independently rebuilds all 960 paired-start predictions and scores using blockwise decoding and separate window arithmetic. It shares the pinned T-749 extraction. Replacing future audio at 65, 95 and 115 s leaves all prior predictions unchanged. [audit.py](audit.py) checks both single-tag starts from direct sums, rebuilds the full tracks, and verifies the response limits from the opposite interval endpoints. [middle.py](middle.py) checks chain maxima in both time directions. These are calculation checks on shared observations.
+[Replay](replay.sh) uses uv with Python 3.12, NumPy 2.2.6, SciPy 1.15.3, SoundFile 0.13.1 and xlrd 2.0.2. It compares ten reports byte for byte. The event export lives only in a temporary directory. [check.py](check.py) independently rebuilds all 960 paired-start predictions and scores using blockwise decoding and separate window arithmetic. It shares the pinned T-749 extraction. Replacing future audio at 65, 95 and 115 s leaves all prior predictions unchanged. [audit.py](audit.py) checks both single-tag starts from direct sums, rebuilds the full tracks, and verifies the response limits from the opposite interval endpoints. [middle.py](middle.py) checks chain maxima in both time directions. These are calculation checks on shared observations.
 
 The same encounter appears in [T-997](../../theories/failed/faint-groups.md), [T-1209](../../theories/current/ongoing-rhythm.md) and [T-2557](../../theories/failed/echo-ridges.md). The last study searched shorter delays around strong marks. [T-2497](../../theories/failed/wilkinson-pairs.md) shows why even a smooth path is insufficient to assign an echo. Dropping May 20 removes the entire positive case. There is no independent encounter estimate, proof of two sources or justified listener-stage change.
 
