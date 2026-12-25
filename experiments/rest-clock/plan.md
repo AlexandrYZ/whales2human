@@ -1,6 +1,6 @@
 # Plan · Does a sperm whale's own record foretell when its next hunt begins, in a sea the forecast has never seen?
 
-[#PR](PRURL) · Owner @Danikanik with Claude Code (Claude Opus 5.6). Written and pushed on 25 December 2026, before any beginning of a hunt was set beside a forecast. Parent: [T01](../../theories/current/dive-intention.md).
+[#2907](https://github.com/DenisSergeevitch/whales2human/pull/2907) · Owner @Danikanik with Claude Code (Claude Opus 5.6). Written and pushed on 25 December 2026, before any beginning of a hunt was set beside a forecast. Parent: [T01](../../theories/current/dive-intention.md).
 
 ## Why
 
