@@ -3269,6 +3269,10 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-1993 · Lying on a side to look sideways](roll-to-look/README.md)
 
+[T-2731 · Clicks and the own echo of the surface](own-echo/README.md)
+
+[T-2732 · Weekends, magnetic storms and thunder in the Gulf](gulf-calendar/README.md)
+
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
 
 [T-1359 · Do our plans determine our results? Twelve recalculated without their code](plan-only/README.md)
@@ -44174,6 +44178,53 @@ python3 merge_slices.py . part-* && python3 second.py score
 
 `cross_score.py` scores the shots and clicks that our program found, `after_verdict.py` those that our check had left out. Both need the records of a full scan by our program.
 
+## Killer whales and sperm whales off Monterey
+
+[Plan](killer-whales-monterey/plan.md), public before the test. **Nothing that counts is scored yet.** Python 3.13, numpy 2.5.5, scipy 1.18.1, torch 2.10.0, openvino 2026.5.1. [Checksums](killer-whales-monterey/inputs.sha256) of the click table and the detector.
+
+**Made-up worlds**, from the public table of sperm whale clicks ([S470O](../SOURCES.md#s470o-monterey-catalogue)):
+
+```sh
+cd experiments/killer-whales-monterey
+curl -sLO https://raw.githubusercontent.com/woestreich/cachalot_seasonal/3b83f194c4cbd3851865e5a922436273975a0b54/outputs/files/acoustic_outputs/clicks_soldeg.csv
+python3 worlds.py clicks_soldeg.csv nothing 200 400   # one line of worlds.txt, four minutes. `names` in place of `nothing 200 400` lists the others
+python3 worlds.py clicks_soldeg.csv "five calls each, clicks hide half of them" 300 400   # the check of question 2: a yes with it and without it
+python3 second/compare.py clicks_soldeg.csv           # both score programs on 26 worlds, one minute: 52 of 52 the same
+```
+
+**The whole score on the open months**, from the minutes in this repository, without any sound:
+
+```sh
+python3 tables.py development                         # seconds. Too few encounters for an answer (development.txt)
+```
+
+**From the sound.** The detector for killer whales belongs to MBARI and Google and is not copied here. Fetch it next to the programs, and do not add it to a commit:
+
+```sh
+pip install onnx huggingface_hub
+git clone https://github.com/duane-edgington/perch2-pytorch-port port && git -C port checkout 761abac5d && python3 port/extract_weights.py
+git clone https://github.com/mbari-org/perch-hoplite-orcas-MBNMS mbari && git -C mbari checkout 7b4359070 && cp mbari/models/orca_v10.pt mbari/
+python3 second/scan.py port mbari/orca_v10.pt         # twelve stretches, 350 MB, a few minutes: all the same but two detector values by 0.01
+```
+
+**The check of question 2** on the development months, whose lines come from the same scan with `days-development.txt` ([hidden-trial.txt](killer-whales-monterey/hidden-trial.txt), ten minutes):
+
+```sh
+python3 hidden.py development.npz levels mbari/labels/labels_2018_04_orca_call.json   # how much clicks hide calls of known loudness
+python3 hidden.py development.npz trial
+```
+
+**All of it.** About ten minutes of work for a day of sound, so the 3,725 days need many machines (`0 1` is part 0 of 1):
+
+```sh
+mkdir lines && python3 monterey.py scan days-test.txt lines/part-0.jsonl 0 1
+python3 silence.py pack lines days-test.txt test.npz   # stops if a day is missing
+python3 silence.py verdict test.npz
+python3 hidden.py test.npz                             # only if question 2 says yes
+python3 look.py draw test.npz development-lines mbari/labels/labels_2018_04_orca_call.json pictures  # for two readers, with look.txt
+python3 look.py tell test.npz pictures/key.csv one.csv two.csv
+```
+
 ## Air guns over eleven minutes
 
 [Plan](air-gun-pause/plan.md) · [result](../discoveries/air-guns.md) · [score](air-gun-pause/score.txt) · [second program](air-gun-pause/second/second.py) with [its result](air-gun-pause/second/output.txt) · [#2565](https://github.com/DenisSergeevitch/whales2human/pull/2565). Python 3.13, numpy 2.5.5, scipy 1.18.1, soundfile 0.14.0.
@@ -44184,12 +44235,13 @@ python3 merge_slices.py . part-* && python3 second.py score
 cd experiments/air-gun-pause
 python3 replay.py                      # a minute: every group, every difference, the verdict (score.txt)
 python3 figure.py                      # draws result.svg
+python3 limits.py tell                 # a minute: which smaller reactions are ruled out (limits.txt)
 python3 second/from_text/compare.py    # shots and clicks found from the text of the plan alone, against ours
 ```
 
 Expect `delay: no`, `pause: no`, `verdict: no`, and 688 of 688 shots and 7,753 of 7,753 clicks the same.
 
-**From the sound, a sample.** `python3 from_sound.py` fetches the 14 recordings of [sound.csv](air-gun-pause/sound.csv) (130 MB), checks their SHA-256 and makes eleven rows of the tables again. Chosen by the rule in the plan. Expect `as in the table` eleven times. Two minutes.
+**From the sound, a sample.** `python3 from_sound.py` fetches the 14 recordings of [sound.csv](air-gun-pause/sound.csv) (130 MB), checks their SHA-256 and makes eleven rows of the tables again, three of them also with the smaller reactions on top. Chosen by the rule in the plan. Expect `as in the table` fourteen times. Three minutes.
 
 **From the shots and clicks.** `gh release download air-gun-pause-tables -R lemonleks/whales2human -D TABLES` fetches them (420 MB, no sound). Check with `shasum -a 256 -c SHA256SUMS`.
 
@@ -44198,9 +44250,11 @@ python3 development.py TABLES counts   # how many recordings have shots, a whale
 python3 after_shot.py TABLES           # peaks outside the whale's chain after a shot (after_shot.txt)
 mkdir CROSS && for f in TABLES/test-part-*.gz; do gunzip -c $f | grep -v '"short": true' > CROSS/$(basename $f .gz); done
 python3 second/second.py cross CROSS cross.txt
+mkdir LIMITS && gunzip -c TABLES/planted-scores.gz > LIMITS/planted.jsonl
+python3 limits.py write LIMITS         # seconds: makes scores/planted again
 ```
 
-The last two lines leave out the nine recordings that could not be read and let the second program score our shots and clicks ([its answer](air-gun-pause/second/cross.txt)), hours with four processes.
+The two lines with `CROSS` leave out the nine recordings that could not be read and let the second program score our shots and clicks ([its answer](air-gun-pause/second/cross.txt)), hours with four processes.
 
 **What the rule does if whales react or not.** `python3 rule.py` and `python3 development.py` name their commands and write [rule.txt](air-gun-pause/rule.txt) and [development.txt](air-gun-pause/development.txt). They use the [table of stations 14 and 16](https://github.com/lemonleks/whales2human/tree/data/air-gun-pause/development).
 
@@ -52663,6 +52717,36 @@ python3 -I experiments/clan-name-leak/review.py "$T" 40
 ```
 
 The first program verifies the checksum. Expect `T-1709 as it was, halves by day: r +0.75`, `names from rhythm | r +0.41` and `VERDICT: undecided`. Then `kinds  5, 12 seeds | published r +0.74 | from rhythm r median +0.24` from the random starts. Fixed seeds, no manual step. The last two entries of the reviewer's output are repeated by `starts.py`, not by `review.py`.
+
+## Quick and slow recordings
+
+[Page](../theories/current/quick-slow-recordings.md) · [Plan](two-forms-apart/plan.md) · [Second plan](two-forms-apart/plan-2.md) · [Third plan](two-forms-apart/plan-3.md) · [Saved output](two-forms-apart/results/)
+
+Python 3.11 or newer. `apart.py`, `after.py` and `voices.py` need only the standard library, `check.py` and `caribbean.py` NumPy and pandas, those that read the workbook openpyxl, `one_whale.py` and its check NumPy, SciPy and pandas. Inputs: the analysed codas of [S782M](../SOURCES.md#s782m-mediterranean-dialects), the workbook of [S28V](../SOURCES.md#s28v-caribbean-repertoires) and both tables of [S01](../SOURCES.md#s01-dominica-dialogues). For the third plan `retag.csv` of [S19A](../SOURCES.md#s19a-retagged-deployment) and 22 files of [S06](../SOURCES.md#s06-depth-and-posture), [hashes](memory-or-dive/S06.sha256). The scoring programs refuse other files.
+
+```sh
+curl -fLsS https://osf.io/download/hvj6k/ -o "$D/S782M.csv"
+curl -fLsS https://ndownloader.figshare.com/files/35056751 -o "$D/S28V.xlsx"
+E=experiments/two-forms-apart
+python3 -I $E/apart.py "$D/S782M.csv" --counts
+python3 -I $E/apart.py "$D/S782M.csv" --planted
+python3 -I $E/apart.py "$D/S782M.csv" --score
+python3 -I $E/check.py "$D/S782M.csv"
+python3 -I $E/after.py "$D/S782M.csv"
+python3 -I $E/caribbean.py "$D/S28V.xlsx" "$D/DominicaCodas.csv" --counts
+python3 -I $E/caribbean.py "$D/S28V.xlsx" "$D/DominicaCodas.csv" --planted
+python3 -I $E/caribbean.py "$D/S28V.xlsx" "$D/DominicaCodas.csv" --score
+python3 -I $E/caribbean_check.py "$D/S28V.xlsx" "$D/DominicaCodas.csv"
+python3 -I $E/caribbean_days.py "$D/S28V.xlsx" "$D/DominicaCodas.csv"
+python3 -I $E/pieces.py "$D/S28V.xlsx" "$D/DominicaCodas.csv" "$D/S782M.csv"
+python3 -I $E/voices.py "$D/sperm-whale-dialogues.csv" "$D/DominicaCodas.csv"
+python3 -I $E/one_whale.py "$D/retag.csv" "$D/DominicaCodas.csv" "$D/S06" --counts
+python3 -I $E/one_whale.py "$D/retag.csv" "$D/DominicaCodas.csv" "$D/S06" --planted
+python3 -I $E/one_whale.py "$D/retag.csv" "$D/DominicaCodas.csv" "$D/S06" --score
+python3 -I $E/one_whale_check.py "$D/retag.csv" "$D/DominicaCodas.csv" "$D/S06"
+```
+
+Expect K +0.74 with p 0.0002, then 31 pairs with a link of +0.49, p 0.0092, and +0.53 with the number of clicks held fixed. One whale at a time gives +0.607 and, at one stage of the dive, +0.244. The three `--planted` runs take about a minute each, the others seconds.
 
 ## Two animals tempo
 
