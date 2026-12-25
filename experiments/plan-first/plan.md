@@ -93,3 +93,12 @@ For question 2, made-up contributors who say yes more often also come late more 
 - Results that were only on a screen, or in a pull request text, leave no trace here.
 - Open pull requests are not included.
 - One reader, a language model, reads the gate and the headlines, and it helped write some of the pages.
+
+## Note after the gate, before the count (25 December 2026)
+
+**The gate is passed: 57 of 60** ([output](gate.txt), [marks](marks.csv), studies as keys). No rule is changed.
+
+But the reading showed something the plan did not foresee. By hand the plan came first in all 60. The program put three elsewhere, and all three were its own mistakes: a data table taken for the answer, a plan renamed inside a merge, and a follow-up check whose parent page is older than the check. So "same commit" and "later" may hold mostly mistakes of the program. Added now, before any count:
+
+- **Every study that the program does not put in "first" is read by hand**, if there are 150 or fewer; else 150 in hash order. I say how many are real, by class, and give the share of question 1 again with the hand reading. The planned verdict stays as the program gives it and stands beside it.
+- **Question 2 uses only late studies confirmed by hand.** With fewer than 60 it is not scored.
