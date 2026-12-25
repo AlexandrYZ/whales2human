@@ -25,6 +25,8 @@ The result is exploratory reuse of [S1645B](../../SOURCES.md#s1645b-dominica-sig
 
 [T-1645](../../theories/current/unit-drift.md) measured social-unit association for an acoustic convergence feasibility study. [T-1663](../../theories/current/encounter-gap.md) measured reuse of animals across dates. Here an individual pair's earlier association is evaluated relative to later observation margins. No calls or between-file timestamps enter the two estimates.
 
+**Later, on the same photographs:** [T-2830](../../theories/current/neighbour-again.md) keeps to whales of one family that were all there on both days, and asks who shares a cluster. A whale is beside the one it lay beside before on 44% of days, 251 days or more later, against 35% for another member. So a small recurrence is left inside families too.
+
 **Added on 25 December 2026, [T-2799](../../theories/current/comes-back-too.md) (@NikitaZhidkov):** the same kind of recurrence off the Azores, day against day and compared with a whale that was 8 km or more away on the first day. After eight months or more a near whale is photographed on 22% of the later days, a far one on 9%.
 
 ## Replay
