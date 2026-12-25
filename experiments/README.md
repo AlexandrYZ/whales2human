@@ -3033,6 +3033,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1388 · The last gap of a call](last-gap/README.md)
 
+[T-2603 · Fives and sixes elsewhere](five-six-elsewhere/README.md)
+
 [T-1374 · Neighboring gaps in a call](inner-clock/README.md)
 
 [T-1365 · Calls and the moon](moon/README.md)
@@ -19356,6 +19358,26 @@ The first command is the planned test. Expect **-0.010 (-0.027 to +0.005)** and 
 For each year there are three tables: recordings ([2022](slow-listeners/2022-recordings.csv), [2023](slow-listeners/2023-recordings.csv), [2024](slow-listeners/2024-recordings.csv)), bouts ([2022](slow-listeners/2022-bouts.csv), [2023](slow-listeners/2023-bouts.csv), [2024](slow-listeners/2024-bouts.csv)) and listeners ([2022](slow-listeners/2022-listeners.csv), [2023](slow-listeners/2023-listeners.csv), [2024](slow-listeners/2024-listeners.csv)). The last one holds the clicks of a whale in every 5 s, written with one letter or digit, and its pace in every 10 s.
 
 **From the audio**, 600 GB streamed and not kept: `python3 slow.py clicks 2022-recordings.csv "$D/2022"`, then `python3 slow.py table "$D/2022" 2022 2022`. A quick check needs only the recordings with a bout: `python3 slow.py clicks sha256.csv "$D/bouts"`. [`array.json`](slow-listeners/array.json) holds the shape of the three arrays, found from the loud clicks of each year. No step needs a manual decision.
+
+## Answers to slow clicks
+
+[T-2619](../theories/current/slow-click-answers.md) · [plan](slow-answers/plan.md). Does a second male begin slow clicks soon after the first? Python 3.12 with numpy 1.26.4. Inputs are the tables of [T-2038](#slow-clicks-and-hunting-whales), already here. The published numbers are from the first four commands, the correction, the reviewer's count and the exact chance from the last three.
+
+```sh
+cd experiments/slow-answers
+python3 -I answers.py supply
+python3 -I answers.py worlds
+python3 -I answers.py score
+python3 -I check.py
+python3 -I after.py read
+python3 -I after_review.py
+python3 -I review_check.py
+python3 -I exact.py
+```
+
+About a minute each at most. Expect `18 of 56,  15.4 by chance, p 0.251` and `undecided`, then 15.7 in shuffles and 15.5 in the reviewer's count. Outputs: [counts](slow-answers/supply.txt), [made-up whales](slow-answers/worlds.txt), [score](slow-answers/score.txt), [shuffles](slow-answers/check.txt), [after the score](slow-answers/after.txt), [after the review](slow-answers/after_review.txt), [reviewer](slow-answers/review_check.txt), [exact chance](slow-answers/exact.txt), 15.4 to 15.5 under the plan. Seeds are fixed. `answers.py score` writes [the 56 cases](slow-answers/cases.csv) again.
+
+**From the audio**, streamed and not kept, also with scipy 1.15.3, numba 0.61.2 and soundfile 0.13.1: `python3 -I overlap.py overlap.csv 36` (about 5 GB, [table](slow-answers/overlap.csv)) and `python3 -I after.py audio` (about 3 GB, [table](slow-answers/heard.csv)). No step needs a manual decision.
 
 ## T-393 Rhythm at re-entry
 
@@ -50830,6 +50852,24 @@ Expect b = +0.5739 [+0.2772, +0.8026] and `the decline holds`. `whalers_limits.p
 Input, commands and run times are in [med-asymmetry/REPLAY.md](med-asymmetry/REPLAY.md). It needs one table of [S782M](../SOURCES.md#s782m-mediterranean-dialects), kept outside the checkout and checked against [input.sha256](med-asymmetry/input.sha256). The first program and the controls use NumPy and pandas; the second program uses the standard library only. About two and a half minutes in all. No manual steps.
 
 Expect `D = +0.155844`, `373,320 of 4,457,400`, `p = 0.083753` and `borderline` from both programs, then `shared 291` and `differences: 0`.
+
+## Right whale control
+
+[T-2609](../theories/current/right-whale-control.md) · [plan](right-whale-control/plan.md) · [program](right-whale-control/right_whales.py), [counts](right-whale-control/counts.txt), [made-up strikes](right-whale-control/controls.txt), [output](right-whale-control/output.txt) · [after the score](right-whale-control/after.py), [output](right-whale-control/after.txt) · [second program](right-whale-control/second.py), [output](right-whale-control/second.txt) · [reviewer's program](right-whale-control/check.py), [output](right-whale-control/check.txt) · [checksums](right-whale-control/inputs.sha256).
+
+Keep the inputs outside the checkout: in `D` the workbook of [S1834W](../SOURCES.md#s1834w-whaling-logbooks) as `W21/si_002.xlsx`, in `H` the two unpacked tables of [S2609W](../SOURCES.md#s2609w-right-whales-in-whaling-logbooks). Run on Python 3.14 with NumPy 2.5.5, for the second program also SciPy 1.18.1 and pandas 3.1.2. The first program and the checks after the score import `whalers.py` and each other from their folders, so leave out `-I` there. Fixed seeds, no manual steps.
+
+```sh
+E=experiments/right-whale-control
+python $E/right_whales.py "$D" counts                  # days and voyages, no strikes
+python $E/right_whales.py "$D" control none 400 200    # also calm rough published half misdated fleet lost, about 2 min each
+python $E/right_whales.py "$D" score                   # the planned test and planned checks, 1 min
+python $E/after.py "$D" "$H/maury_download_20180104.txt"   # checks after the score, 4 min
+python $E/second.py "$H/aowl_20250916.txt"             # second program
+python -I $E/check.py "$D/W21/si_002.xlsx"             # reviewer's program, 2 min
+```
+
+Expect `b +0.347 (+0.057 to +0.687)` and `VERDICT: undecided`. The numbers `400 200` are needed for the committed table of made-up strikes; the default is 200 tables.
 
 ## Voice quorum
 
