@@ -11992,6 +11992,17 @@ The second program prints calls, names, days, full accuracy, chance,
 single-reference accuracy and most frequent error. Pair lines give
 IDs, calls, unit accuracy, unit chance and cohort-restricted accuracy.
 
+## Slow clicks beside another whale
+
+[Page](../theories/current/near-quiet.md), [plan](near-quiet/plan.md). Without the audio, with Python 3.11 and numpy, in `experiments/near-quiet`:
+
+- `python3 near.py score`, some minutes. Expect x0.60 (0.39 to 0.90) ([output](near-quiet/test.txt)). `near.py known` gives the entrance, `near.py power` the planted studies.
+- `python3 after.py`, ten minutes, made after the score. Expect x0.74 (0.30 to 1.42) inside the Gulf for directions with a steady beat ([output](near-quiet/after.txt)).
+- `python3 same.py`, ten minutes, made after the score. Each whale of the entrance compared with itself, x0.54 (0.25 to 0.92) ([output](near-quiet/same.txt)).
+- `python3 sound.py score . gulf` and `python3 sound.py score . entrance`, some minutes. Slow clicks put into the sound, [plan](near-quiet/plan-sound.md) public before the run. Expect "the loss alone would give x0.89 (0.82 to 0.95)" and "without the loss x0.69 (0.47 to 1.01)" inside the Gulf ([output](near-quiet/sound.txt)).
+
+From the audio, 0.8 TB: `near.py clicks WORK`, `near.py tables WORK`, then `beat.py` and `hidden.py`. `sound.py rows`, `waves` and `run WORK OUT gulf` (or `entrance`) make `found-gulf.csv.gz` and `found-entrance.csv.gz`, one hour on four cores. The head of each program says what it needs.
+
 ## Caller variability
 
 [T02 · #1501](../theories/failed/caller-variability.md) · [Frozen plan](caller-variability/plan.md).
@@ -56331,4 +56342,22 @@ python3 -I experiments/own-pace/after.py "$D/IPI_dataset.xlsx" "$D/photographs.x
 ```
 
 Under a minute each. Expect `main: score -0.070, p 0.7089, own share 0.00 (0.00 to 0.55)` and `VERDICT NO`. Without `--score` the first program prints the counts and the power, with `--rehearse` the same path on names dealt at random. Fixed seeds, no manual step.
+
+## Names and clocks for three tags
+
+[T-2858](../theories/current/tag-names.md) · [plan](tag-names/plan.md) · [program](tag-names/tag_names.py), [fits](tag-names/names.txt), [check at the surface](tag-names/surface.txt) · [clicks on two tags](tag-names/shared_clicks.py), [output](tag-names/shared.txt) · [second program](tag-names/second.py), [output](tag-names/second.txt) · [checks after the score](tag-names/after.py), [output](tag-names/after.txt) · [first use](tag-names/first_use.py), [output](tag-names/first_use.txt) · [pairs of hunts](tag-names/hunt_pairs.py), [output](tag-names/hunt_pairs.txt)
+
+Python 3.11 or newer with numpy, openpyxl and, for the first use, scipy. Put three files in `$D`, outside the repository: the photographs of [S1645B](../SOURCES.md#s1645b-dominica-sighting-records), the coda table of [S19A](../SOURCES.md#s19a-retagged-deployment) and `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales). Dives and wear times are in the repository.
+
+```sh
+E=experiments/tag-names; set -- "$D/photographs.xlsx" experiments/labels-use/dives.csv experiments/behaviour-labels/deployments.csv "$D/S19A.csv"
+python3 -I $E/tag_names.py "$@" --score
+python3 -I $E/shared_clicks.py "$D/clall.txt" --score
+python3 -I $E/second.py "$@"
+python3 -I $E/after.py "$@"
+python3 -I $E/first_use.py "$D/clall.txt" experiments/labels-use/dives.csv experiments/behaviour-labels/deployments.csv
+python3 -I $E/hunt_pairs.py "$D/clall.txt" experiments/behaviour-labels/deployments.csv
+```
+
+Under a minute each. Expect `tags with a wearer in S19A that the rule names: 12, as in S19A: 12` and `new: 1 of 5 bouts at the surface fall in a dive of the tag`. Fixed seeds, no manual step.
 
