@@ -29421,7 +29421,7 @@ python3 which.py score
 python3 crowd_kinds.py score
 ```
 
-Expect ten of the eleven scores with such days close to their published size and STANDS, and for "down or up together" +0.071 (+0.015 to +0.135), "as low after random days 0.00" and "lost more than half". For the clicks in company -2.6% (-4.1 to -1.4) and DOES NOT REST ON OTHER ANIMALS. The second step needs the tracks, see the page.
+Expect ten of the eleven scores with such days close to their published size and STANDS, and for "down or up together" +0.071 (+0.015 to +0.135), "as low after random days 0.00" and "lost more than half". For the clicks in company -2.5% (-4.0 to -1.3) and DOES NOT REST ON OTHER ANIMALS. The second step needs the tracks, see the page.
 
 ## Braided paths
 

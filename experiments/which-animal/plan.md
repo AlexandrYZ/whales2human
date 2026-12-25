@@ -73,3 +73,11 @@ Scored once with the program of d84876b5ef0 ([output](crowd-score.txt)). **It do
 - **Same rules, same programs, new [`kinds.csv`](kinds.csv)** from commit 0410ed9497c of #2986. The first table, counts and scores are in [`first`](first).
 - **Counted before any score** ([scores](count.txt), [up and down](updown-count.txt), [company](crowd-count.txt)): for ten of the thirteen scores the doubtful days are the same or nearly so, since most of them have JASCO's mark too. "Down or up together" keeps its 11 doubtful days in the planned seasons and has 9 of 33 where it had 10 in 2018-2019. Depth in one recording leaves out 29 and 32% where it was 37 and 40%, the clicks in company 915 whales on 71 days where it was 1,030 on 102. So we expect little change.
 - **What will count:** these scores replace the first ones on every page. "Down or up" stays undecided unless test A of the second step gives the same answer with our vertical and with that of @lemonleks. Then it is that answer.
+
+## Outcome with the corrected kinds, 25 December 2026, 17:55 UTC
+
+Scored once with the programs of d13ad6b4999.
+
+- **First step** ([output](score.txt)): the same as before. All eleven stand, "down or up together" loses more than half.
+- **Second step** ([output](updown.txt), [other vertical](updown-vertical.txt)). Test A holds with both verticals by the letter of the rule, +0.0626 (+0.003 to +0.134) against +0.0619 with ours, +0.105 (+0.029 to +0.228) against +0.067 with that of @lemonleks. **We do not take it.** With ours the margin is smaller than the noise of 100 draws. 1,000 draws give +0.0667, and 5.8% of them are as high as the score ([`edge.py`](edge.py), [output](edge.txt)). So we leave the finding at "undecided", the more careful of the two answers. This departs from what we wrote above. Test B fails now: as low after 8.2% of random choices of days.
+- **Third step** ([output](crowd-score.txt)): -2.5% (-4.0 to -1.3), it does not rest on other animals.

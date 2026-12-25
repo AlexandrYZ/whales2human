@@ -2,12 +2,16 @@
 
 Owner @abarsegov, with a Claude Code agent. [Plan](plan.md) public in `7fa5c992ee9` before any score by kind of day, its second step in `0afb2362572` before those scores. 25 December 2026.
 
+> **Scored again the same evening** with the kinds of days that @lemonleks [corrected](https://github.com/DenisSergeevitch/whales2human/pull/2986#issuecomment-8072252632): days of one to three whales are no longer called other animals by their clicks alone. [Plan](plan.md#all-three-steps-again-with-corrected-kinds-planned-on-25-december-2026-1750-utc) public in `d13ad6b4999` before. Little changed, and all numbers here are the new ones. The [first ones](first) are kept.
+
 We found that sperm whales that hunt within the same hours go the same way, at a similar depth, with a similar click pace, and tend to go down or up together. We told species by rhythm and pitch only. Pilot whales hunt with clicks too and travel in tight groups. **So we asked each finding: does it need the days when other animals were probably there?**
 
 - **Course, depth, click pace and "side by side" do not need them.** Ten scores hardly move. At Cape Hatteras there is no such day.
-- **"Down or up together" leans on them.** Without those days our planned test no longer holds: +0.06 (0.00 to 0.14), where whales three days apart reach +0.08 by chance. Published was +0.15 (0.06 to 0.30).
-- **The other season says the same.** We foretold that the likeness would fall in 2018-2019 as well, by more than chance. It did, from +0.19 to +0.12, just past our limit (4.2%, limit 5%). There something is left, above 0 and above whales of other days, but that is the season in which we had found it, and widened for few days it reaches 0 too.
-- **But it holds with another person's vertical of the recorders:** +0.11 (0.03 to 0.23), chance +0.08. The two verticals are close, and the echoes do not tell which one is right. So "down or up" is **undecided**, neither shown nor refuted.
+- **"Down or up together" leans on them.** Without those days less than half is left, +0.06 (0.00 to 0.13), where +0.15 (0.06 to 0.30) was published. Whales three days apart reach as much by chance: 95% of draws lie below +0.062 with the 100 draws of our plan, below +0.067 with 1,000.
+- **With another person's vertical of the recorders it holds:** +0.105 (0.03 to 0.23), chance +0.07. The two verticals are close, and the echoes do not tell which one is right.
+- **The other season does not decide.** We had foretold that the likeness would fall in 2018-2019 as well, by more than chance. It falls, from +0.19 to +0.14, but 8% of random choices of days do the same and our limit was 5%. With the first list of days it had passed, 4%.
+
+**So "down or up" is undecided, neither shown nor refuted.** By the letter of our plan it holds, by a hair with our vertical (+0.0626 against +0.0619). Ten times the draws turn that round ([output](edge.txt)), so we do not call it held.
 
 This says nothing new about what whales do. It makes one sentence unsure and the others safer.
 
@@ -15,7 +19,7 @@ This says nothing new about what whales do. It makes one sentence unsure and the
 
 The kinds are those of @lemonleks ([#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986)), one for each recorder and day ([table](kinds.csv)):
 
-- **Doubtful:** hardly any whale of that day shows the pulses inside a click that mark a sperm whale, and the clicks are high. Or the hourly list of JASCO, who made the recorders, marks pilot whales in an hour we used.
+- **Doubtful:** at least four whales were heard, hardly any shows the pulses inside a click that mark a sperm whale, and the clicks are high. Or the hourly list of JASCO, who made the recorders, marks pilot whales in an hour we used.
 - **Sure:** not doubtful, and most signs point to sperm whales.
 - **Open:** we cannot tell. In 2017-2018 the sound ends at 4 kHz and pulses cannot be read.
 
@@ -31,15 +35,15 @@ The kinds are those of @lemonleks ([#2986](https://github.com/DenisSergeevitch/w
 | Pace, Savannah Deep and Wilmington | +0.59 | **+0.61 (0.36 to 0.80)** | 14% | +0.47 |
 | [Depth in one minute](../../discoveries/shared-depth.md) | +0.36 | **+0.37 (0.15 to 0.90)** | 6% | +0.20 |
 | [**Down or up together**](../../discoveries/shared-hour.md) | +0.15 | **+0.07 (0.02 to 0.14)** | **6%** | **+1.37** |
-| [Depth of a later whale](../../discoveries/shared-hour.md#the-depth-forecast-again-by-a-stricter-rule) | +0.29 | **+0.29 (0.23 to 0.43)** | 6% | +0.24 |
-| ... without the two heaviest days | +0.32 | **+0.34 (0.17 to 0.50)** | 15% | +0.24 |
-| ... less the usual course of the day | +0.29 | **+0.29 (0.23 to 0.47)** | 7% | +0.20 |
-| [Depth in one recording](../../discoveries/shared-depth-elsewhere.md), Savannah Deep and Wilmington | +0.43 | **+0.40 (0.19 to 0.63)** | 37% | +0.49 |
-| ... less strangers at the same place | +0.37 | **+0.33 (0.08 to 0.56)** | 40% | +0.44 |
+| [Depth of a later whale](../../discoveries/shared-hour.md#the-depth-forecast-again-by-a-stricter-rule) | +0.29 | **+0.29 (0.23 to 0.43)** | 5% | +0.25 |
+| ... without the two heaviest days | +0.32 | **+0.33 (0.17 to 0.50)** | 15% | +0.25 |
+| ... less the usual course of the day | +0.29 | **+0.29 (0.23 to 0.46)** | 6% | +0.22 |
+| [Depth in one recording](../../discoveries/shared-depth-elsewhere.md), Savannah Deep and Wilmington | +0.43 | **+0.39 (0.21 to 0.59)** | 29% | +0.54 |
+| ... less strangers at the same place | +0.37 | **+0.32 (0.11 to 0.53)** | 32% | +0.49 |
 
-Whole days are drawn for every interval. All eleven scores that could change stay on their side of 0, so by our rule **they stand**. Leaving out as much weight on days drawn at random gives so low a score in 28 to 71% of cases for ten of them. **For "down or up" in none of 2,000** ([output](score.txt)).
+Whole days are drawn for every interval. All eleven scores that could change stay on their side of 0, so by our rule **they stand**. Leaving out as much weight on days drawn at random gives so low a score in 20 to 69% of cases for ten of them. **For "down or up" in none of 2,000** ([output](score.txt)).
 
-**On the sure days alone**, which had no vote, two of the thirteen reach 0: the later whale without the two heaviest days, +0.22 (-0.01 to 0.39), and the last row, +0.30 (-0.06 to 0.62). They keep only half and 38% of the weight. **Widened for few days** as in [#2716](https://github.com/DenisSergeevitch/whales2human/pull/2716), five of the eleven reach 0 without the doubtful days, three of them by a hair: course 2019-2020, which [did so before](../../discoveries/shared-course.md#weak-points), side by side, depth in one minute, down or up, and the last row. Fewer days make wider intervals, and the scores themselves hardly moved, except for "down or up".
+**On the sure days alone**, which had no vote, two of the thirteen reach 0: the later whale without the two heaviest days, +0.22 (-0.01 to 0.39), and the last row, +0.30 (-0.08 to 0.63). They keep only half and 38% of the weight. **Widened for few days** as in [#2716](https://github.com/DenisSergeevitch/whales2human/pull/2716), four of the eleven reach 0 without the doubtful days, two of them by a hair: course 2019-2020, which [did so before](../../discoveries/shared-course.md#weak-points), side by side, depth in one minute, and down or up. Fewer days make wider intervals, and the scores themselves hardly moved, except for "down or up".
 
 ## Down or up together, the whole test again
 
@@ -48,22 +52,21 @@ The sums above cannot say whether whales of other days are as much alike. So the
 | | 2017-2018 and 2019-2020, planned test | 2018-2019, where we had found it |
 | --- | ---: | ---: |
 | All days | +0.15 (0.06 to 0.30) | +0.19 (0.09 to 0.33), published as +0.15 before the corrections of range and of a tilted lander |
-| **Without doubtful days** | **+0.06 (0.00 to 0.14)**, 912 pairs on 35 days | +0.13 (0.04 to 0.24), 651 pairs on 23 days |
-| Whales three days apart or more, 95% below | **+0.08** | +0.07 |
+| **Without doubtful days** | **+0.063 (0.00 to 0.13)**, 912 pairs on 35 days | +0.14 (0.05 to 0.27), 652 pairs on 24 days |
+| Whales three days apart or more, 95% below | **+0.062**, with 1,000 draws +0.067 | +0.08 |
 | Whales 0.2 to 1.5 hours apart | +0.06 | +0.02 |
-| Doubtful days alone | +1.37 (0.18 to 2.67), 11 days | +0.39 (0.13 to 1.18), 10 days |
-| So low after random days | none of 2,000 | 4.2% |
-| **Verdict by our plan** | **not held any more** | **falls as foretold** |
+| Doubtful days alone | +1.37 (0.18 to 2.67), 11 days | +0.35 (0.09 to 1.09), 9 days |
+| So low after random days | none of 2,000 | 8.2% |
+| **Verdict by our plan** | **on the line** | **no more than chance** |
 
 - **With another vertical it holds.** @lemonleks worked out the shape, vertical and lean of each recorder by a method of their own, and we have [made the tracks again with it](https://github.com/DenisSergeevitch/whales2human/pull/3016). We asked this after both steps, so it had no vote ([output](updown-vertical.txt)).
-  - **Planned seasons:** without doubtful days the published test gives **+0.11 (0.03 to 0.23)**, whales three days apart +0.08, on 755 pairs. All days give +0.18. So here too nearly half is lost, but a little more is left. So low after random days: 2 in 1,000.
-  - **2018-2019:** +0.12 (0.04 to 0.22) against +0.06, from +0.16. As low after 12% of random choices, so there our prediction would have failed.
-  - These are the leans as corrected on 25 December. With the first, withdrawn ones it was +0.14 (0.05 to 0.26) against +0.11.
+  - **Planned seasons:** without doubtful days the published test gives **+0.105 (0.03 to 0.23)**, whales three days apart +0.07, on 755 pairs. All days give +0.18. So here too nearly half is lost, but more is left. So low after random days: 2 in 1,000.
+  - **2018-2019:** +0.13 (0.05 to 0.24) against +0.07, from +0.16. As low after 20% of random choices.
 - **It is not one day.** Without the heaviest, 3 May 2020, the score is +0.12, and without either of the next two +0.13 and +0.14 ([output](after.txt)). It takes several.
 - **Both signs count.** In the planned seasons mostly the days on which JASCO marks pilot whales make the difference, in 2018-2019 those without pulses.
-- **An hour apart hardly anything is left either,** +0.06 and +0.02, or +0.06 and +0.04 with the other vertical. So the whales of an hour do not surely share whether they are going down or up.
+- **An hour apart hardly anything is left either,** +0.06 and +0.02, or +0.06 and +0.03 with the other vertical. So the whales of an hour do not surely share whether they are going down or up.
 
-**Why these days?** Three ways, and we cannot choose. The animals are pilot whales, which dive in groups and faster: movements up and down are half as large again on these days in the planned seasons, but not in 2018-2019. Or they are sperm whales that move together while pilot whales are near: on 28 April 2018 JASCO marks both. Or our depths are poor there, since they need an echo, and clicks of other animals can be matched wrongly.
+**Why these days?** Three ways, and we cannot choose. The animals are pilot whales, which dive in groups and faster: movements up and down are nearly half as large again on these days in the planned seasons, but not in 2018-2019. Or they are sperm whales that move together while pilot whales are near: on 28 April 2018 JASCO marks both. Or our depths are poor there, since they need an echo, and clicks of other animals can be matched wrongly.
 
 ## Faster clicks in company: not made by other animals
 
@@ -72,20 +75,20 @@ Off Virginia to Florida [whales click faster where more of them are heard](../..
 | Change of the interval for each doubling of the whales | |
 | --- | --- |
 | All days, as published | -2.3% (-3.6 to -1.2), 8,459 whales |
-| **Without doubtful days, planned** | **-2.6% (-4.1 to -1.4)**, 7,429 whales on 627 days |
-| Sure days alone | -2.4% (-3.8 to -1.1), 6,536 whales |
-| Even tracks, without doubtful days | -3.0% (-4.6 to -1.8), 6,336 whales |
-| Doubtful days alone | 0.0% (-3.4 to +3.3), 1,030 whales |
+| **Without doubtful days, planned** | **-2.5% (-4.0 to -1.3)**, 7,544 whales on 653 days |
+| Sure days alone | -2.3% (-3.9 to -1.1), 6,614 whales |
+| Even tracks, without doubtful days | -2.9% (-4.4 to -1.6), 6,414 whales |
+| Doubtful days alone | +0.3% (-3.7 to +3.9), 915 whales |
 
-- **It does not rest on other animals.** On their days there is no such change to be seen, and without them it is a little larger. That difference may be chance: 6.5% of random choices of days, equal in recorder and in whales a day, do the same.
+- **It does not rest on other animals.** On their days there is no such change to be seen, and without them it is a little larger. That difference may be chance: 14% of random choices of days, equal in recorder and in whales a day, do the same.
 - **The other doubt stays.** Our count loses slow whales more easily, and [how much of the effect that makes](https://github.com/DenisSergeevitch/whales2human/pull/2903) is not decided. For the Gulf of Mexico nobody has sorted the days.
 
 ## What this cannot say
 
 - **That every whale on the other days is a sperm whale.** The label is for a day, and two kinds can be there at once.
-- **That the doubtful days have no sperm whale.** A far one has blurred pulses. At Blake Escarpment @DenisSergeevitch [expects](https://github.com/DenisSergeevitch/whales2human/pull/2986#pullrequestreview-6508693476) about 2 wrong labels among 33. For Savannah Deep and Wilmington nobody has worked it out. A wrong label costs weight and does not make a finding look better.
+- **That the doubtful days have no sperm whale.** A far one has blurred pulses. With the limit of four whales, asked for by @DenisSergeevitch, [about one day in 1,175](https://github.com/lemonleks/whales2human/blob/research/whale-minutes/experiments/whale-minutes/days.txt) would still get the label by error. Most doubtful days have it from JASCO's marks, which do not depend on our clicks. A wrong label costs weight and does not make a finding look better.
 - **Anything about the Gulf of Maine and the Gulf of Mexico.** At the entrance of the Gulf of Maine the label finds as many days as error alone would. For the recorders inside it and in the Gulf of Mexico nobody has sorted the days.
-- The labels are from a draft. If #2986 changes them, `kinds.csv` has to be made again. @DenisSergeevitch asked there to leave days with one or two whales open. If only the doubtful days of three or more whales are left out, "down or up" is +0.07 and +0.14, nearly the same.
+- **With a list of days that nobody will change:** the labels are from a draft, commit `0410ed9497c`. If #2986 changes them, `kinds.csv` has to be made again. Two lists have given nearly the same scores.
 
 ## Commands
 
@@ -105,6 +108,7 @@ The second step needs the tracks of [`scan.py`](../adeon/scan.py), which are too
 
 ```sh
 python3 updown.py score TRACKS         # three minutes
+python3 edge.py TRACKS                 # 1,000 draws
 python3 updown.py score TRACKS 1       # with the tracks of ../upright/tracks.py from #3016
 python3 after.py TRACKS
 ```
@@ -112,6 +116,7 @@ python3 after.py TRACKS
 | File | What is in it |
 | --- | --- |
 | [days.csv](days.csv) | Weight and sum of every score by station-day, from the published tables. The depth rows are those with the [right range](../adeon/range-fix.md) |
-| [kinds.csv](kinds.csv) | Recorder and day: whales, how many with pulses, pitch, marks of JASCO, kind. Copied from #2986 |
+| [kinds.csv](kinds.csv) | Recorder and day: whales, how many with pulses, pitch, marks of JASCO, kind. Copied from #2986, commit `0410ed9497c` |
+| [first](first) | The first list of days and all scores with it |
 
 **Sources:** [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), no recording read again. Kinds of days by @lemonleks, #2986, with the [hourly list](../../SOURCES.md#sadeonp-adeon-hourly-marine-mammal-presence-spreadsheets-and-ctd-metadata) of Bruce Martin and Jennifer Miksis-Olds (CC BY 4.0).
