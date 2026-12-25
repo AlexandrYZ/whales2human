@@ -1,10 +1,11 @@
-# T-1229 · When one whale falls silent, does the other stop hunting sooner?
+# T-1229 · When one tag's click run ends, does the other's end sooner?
 
 **Perhaps by about a minute, and we do not count it as shown.** Two sperm whales hunt at depth
 and one tag's list of usual clicks breaks off. On seven dates the other run ended 1.3 minutes sooner
 than it did with the companion's clock moved. That passed the rule we had written down (p = .038).
+These are gaps in listed detections. We have no continuous audio check for either whale.
 
-**Part of that gain is our own doing.** Whales often begin a dive together. So one tends to fall silent late in the other's
+**Part of that gain is our own doing.** Whales often begin a dive together. So one run tends to end late in the other's
 dive, where our forecast runs too long. With the clock moved the stop falls earlier in the dive, where it does not.
 We shuffled each whale's own dives over its real dive starts, so that nobody could respond, and the test still showed
 0.5 minutes. Two fairer comparisons leave 0.7 to 1.2 minutes, which could be chance (p = .08 to .15).
@@ -94,7 +95,7 @@ Everything here was [chosen after the score](../../experiments/companion-stop/ch
   A gap of this size needs no silence.
 - **A few dives carry it.** 23 of 43 listeners ended sooner than forecast, no more than with moved clocks.
   With each case capped at five minutes p is .059. Without 2002-09-11 it is .14. Taking out one case lifts it above .05 for 9 of the 43.
-- **How we count.** Other weights, a silence of 5 or 12 minutes, starting ten minutes into the dive or a minute of error in the 2002 clocks
+- **How we count.** Other weights, a gap of 5 or 12 minutes, starting ten minutes into the dive or a minute of error in the 2002 clocks
   give p from .022 to .048. An average dive over whales and not over dives gives .060, every case weighing the same .059.
   Letting moved clocks with one or two cases in gives .090. Keeping only those with nearly the true number of cases gives .003.
   All nine dates together give .072.
@@ -132,7 +133,7 @@ is nothing to cut, and after 15 minutes the gap is too wide. Whether it goes by 
 ## What this does not say
 
 - Nothing about shared prey. Both whales may leave a patch when it is spent.
-- Nothing about Norway. On the 2019 pairs whales click almost up to the surface, so there was no silence at depth to test.
+- Nothing about Norway. On the 2019 pairs whales click almost up to the surface, so there was little opportunity to test gaps at depth.
 - Nothing about whether the listener heard the stop. We know sound passed between the whales on each of the seven deciding dates, not at that moment.
 - The 2002 clocks are a [fit made after its own accuracy test had failed](../failed/gulf-tag-depth-clock.md). It still puts each tag's depth within
   2–4 m on the half of the day it was not fitted to.
