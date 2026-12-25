@@ -322,7 +322,10 @@ def load_effort_dates(mat_path: Path, min_hours: float = MIN_EFFORT_H) -> tuple[
     D = mat["D"]
     # Mirror presence.R: ct = D[[2]], ct_n = ct[44,,1]/12/60, dnum = D[[5]]
     # Handle 0-based indexing in Python carefully & log exact array shapes!
-    if isinstance(D, (list, tuple, np.ndarray)):
+    if isinstance(D, dict):
+        ct = np.asarray(D["ct"], dtype=np.float64)
+        dnum = np.asarray(D["time"], dtype=np.float64).ravel()
+    elif isinstance(D, (list, tuple, np.ndarray)):
         ct = np.asarray(D[1], dtype=np.float64)
         dnum = np.asarray(D[4], dtype=np.float64).ravel()
     else:
@@ -394,10 +397,7 @@ def score_sdclde15(data_dir: Path, drop_line32: bool = False) -> dict[str, Any]:
         bad = SDCLDE_BAD_ROWS.get((site, split), set())
         with open(fp) as f:
             rdr = csv.reader(f)
-            hdr = next(rdr, None)
-            if not hdr:
-                continue
-            for row_num, row in enumerate(rdr, start=2):
+            for row_num, row in enumerate(rdr, start=1):
                 if row_num in bad:
                     skipped += 1
                     continue
@@ -573,7 +573,7 @@ def make_figure(res: dict[str, Any], out_png: Path) -> None:
     ax.set_yticklabels([x[0] for x in entries], fontsize=7.6)
     ax.set_xlabel("% change at dawn vs midpoint of flanks (95% 4-d block CI)")
     ax.set_title("C. Dawn Contrasts vs Gulf #2802 Reference")
-    ax.legend(loc="lower left", fontsize=6.9, frameon=False)
+    ax.legend(loc="lower left", fontsize=6.9, frameon=True, framealpha=0.9, edgecolor="none")
     ax.grid(axis="x", alpha=0.25)
 
     # Panel D: Year-by-year 2015-2022
@@ -586,11 +586,12 @@ def make_figure(res: dict[str, Any], out_png: Path) -> None:
     ax.axhline(-10.0, color="#888888", lw=1.0, ls="--")
     ax.bar(xs, vals, color=cols, alpha=0.85, edgecolor="#333333", lw=0.6)
     for x, y, v in zip(xs, yrs, vals):
-        dy = -2.0 if v < 0 else 1.0
+        dy = -1.6 if v < 0 else 1.2
         va = "top" if v < 0 else "bottom"
         ax.text(x, v + dy, f"{v:+.1f}%\n(n={res['by_year'][y]['n_days']})", ha="center", va=va, fontsize=6.6)
     ax.set_xticks(xs)
     ax.set_xticklabels(yrs, fontsize=8.2)
+    ax.set_ylim(-49.5, 17.5)
     ax.set_ylabel("% change vs midpoint")
     ax.set_title("D. Year-by-Year Dawn Contrast (MARS 891 m)")
     ax.grid(axis="y", alpha=0.25)

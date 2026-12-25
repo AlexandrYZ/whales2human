@@ -49,7 +49,7 @@ def spencer_sunrise_utc_s(d: dt.date, lat_deg: float, lon_deg: float) -> float:
     return day0 + sr_min * 60.0
 
 
-def verify_arrays(b: list[float], m: list[float], a: list[float], exp: dict, tol: float, label: str) -> bool:
+def verify_arrays(b: list[float], m: list[float], a: list[float], exp: dict, tol: float, label: str, pct_tol: float = 0.02) -> bool:
     n = len(b)
     mb = sum(b) / n
     mm = sum(m) / n
@@ -63,9 +63,9 @@ def verify_arrays(b: list[float], m: list[float], a: list[float], exp: dict, tol
         ("before", abs(mb - exp["before"]), tol),
         ("dawn", abs(mm - exp["dawn"]), tol),
         ("after", abs(ma - exp["after"]), tol),
-        ("pct_vs_mid", abs(pct_mid - exp["pct_vs_mid"]), 0.02),
-        ("pct_vs_before", abs(pct_b - exp["pct_vs_before"]), 0.02),
-        ("pct_vs_after", abs(pct_a - exp["pct_vs_after"]), 0.02),
+        ("pct_vs_mid", abs(pct_mid - exp["pct_vs_mid"]), pct_tol),
+        ("pct_vs_before", abs(pct_b - exp["pct_vs_before"]), pct_tol),
+        ("pct_vs_after", abs(pct_a - exp["pct_vs_after"]), pct_tol),
     ]
     ok = True
     mx = 0.0
@@ -125,22 +125,38 @@ def main() -> None:
                     dto = dto.replace(tzinfo=dt.timezone.utc)
                 ts.append(dto.timestamp())
         ts.sort()
-        # Independent re-aggregation using Spencer (1971) sunrise
+        # 1) Exact raw re-aggregation using recorded event_utc (must agree to 1e-5 / 0.02 pp)
+        eb, em, ea = [], [], []
+        for r in rows:
+            sr = float(r["event_utc"])
+            def rate_at(t0: float, lo_m: int, hi_m: int) -> float:
+                lo, hi = t0 + lo_m * 60.0, t0 + hi_m * 60.0
+                nb = (hi_m - lo_m) // 5
+                i0 = bisect.bisect_left(ts, lo)
+                i1 = bisect.bisect_left(ts, hi)
+                hits = {int((ts[i] - lo) // 300.0) for i in range(i0, i1)}
+                return len(hits) / nb
+            eb.append(rate_at(sr, -150, -70))
+            em.append(rate_at(sr, -40, 0))
+            ea.append(rate_at(sr, 30, 110))
+        ok &= verify_arrays(eb, em, ea, summary["primary"], 1e-5, "raw_exact_primary", pct_tol=0.02)
+
+        # 2) Fully independent Spencer (1971) 3-term Fourier sunrise (~1-2 min diff vs NOAA/Meeus)
         rb, rm, ra = [], [], []
         for r in rows:
             d = dt.date.fromisoformat(r["date"])
             sr = spencer_sunrise_utc_s(d, MARS_LAT, MARS_LON)
-            def rate(lo_m: int, hi_m: int) -> float:
+            def rate_sp(lo_m: int, hi_m: int) -> float:
                 lo, hi = sr + lo_m * 60.0, sr + hi_m * 60.0
                 nb = (hi_m - lo_m) // 5
                 i0 = bisect.bisect_left(ts, lo)
                 i1 = bisect.bisect_left(ts, hi)
                 hits = {int((ts[i] - lo) // 300.0) for i in range(i0, i1)}
                 return len(hits) / nb
-            rb.append(rate(-150, -70))
-            rm.append(rate(-40, 0))
-            ra.append(rate(30, 110))
-        ok &= verify_arrays(rb, rm, ra, summary["primary"], 5e-4, "raw_spencer_primary")
+            rb.append(rate_sp(-150, -70))
+            rm.append(rate_sp(-40, 0))
+            ra.append(rate_sp(30, 110))
+        ok &= verify_arrays(rb, rm, ra, summary["primary"], 1e-3, "raw_spencer_primary", pct_tol=2.0)
 
     print(f"VERIFY: {'PASS' if ok else 'FAIL'}")
     raise SystemExit(0 if ok else 1)
