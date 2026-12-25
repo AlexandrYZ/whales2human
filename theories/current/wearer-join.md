@@ -185,6 +185,13 @@ The unchanged model was frozen again and scored on the S04 May 2018 tags (differ
 - **Measured-unlike cues only** ([@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/737), post hoc; [plan](https://github.com/abarsegov/whales2human/blob/af21e1b36480abd4a46fd7878698b8c74699756e/experiments/known-intervals-plan.md), [counts and replay](https://github.com/abarsegov/whales2human/blob/f7b3f2ff34390885c582c3c86cdd1cd16c917b46/experiments/known-intervals.md)). On S19A, 159 of the 160 exposed starts behind the 2.14 "unlike or unknown" figure already have a measured mismatch. Splitting out unknowns: measured unlike (> 0.10 ms) 159 vs 90.49 expected, HR 2.119 (delete-date 1.535–2.925) with both other onset indicators, 2.027 alone; held-out gain +0.0283 / +0.0247 nats per start, positive on 13 of 14 dates. On May 2018 with the #1056 audio screen, 15 of 21 pooled exposures lack a reliable interval; only 6 measured mismatches remain vs 5.04 expected (HR 1.078 alone), which gives little precision there.
 - **Clicks marked for both whales** ([T-2538](double-marks.md), [#2538](https://github.com/DenisSergeevitch/whales2human/pull/2538), 24 December 2026). With every shared click deleted from *both* codas the ratio is 2.41 (2.00 to 2.89). The 1.99 of the shared-click screen is probably too strict: leaving out as many overlapping codas without a shared click gives 2.06. Whether 2.54 is somewhat inflated stayed undecided. Same recordings, no person has checked it.
 
+- **When the pulse measurements were available** ([T-2616](../failed/join-pulse-clock.md),
+  @Serouce). Of the 159 starts above, 48 had a third click of the
+  dissimilar cue before the wearer started. With a prior reference
+  and estimated attachment, 40 retained the pulse difference using
+  three timely readings, 80 using two and 120 using one. This limits
+  the interpretation of the pulse split. The onset result reproduces.
+
 ## What this does and does not show
 
 - **Consistent with** the wearer starting into a coda that has just begun more often than its own rhythm and the surrounding activity predict. Two-way overlap is a conditional reading: it holds only if #548's reverse excess, now HR 1.38 (0.82–2.30) with per-voice baselines and without codas near the wearer's pulse interval, is confirmed (*corrected after review*; the earlier version said each whale does this). It does **not** identify a reaction, a cause or a meaning. Much of the excess comes within 0.2 s of the onset's arrival on the tag. That alone does not separate a reaction from shared anticipation.
@@ -195,6 +202,7 @@ The unchanged model was frozen again and scored on the S04 May 2018 tags (differ
   - The shared-click screen and the pulse-interval split reduce, but do not exclude, these explanations.
 - **What enters at time t:** the cue uses only the first click of the other coda, which has arrived by t. None of that coda's later clicks, its click count or its end is used. The self-tests check that changing clicks after t leaves every covariate unchanged. All other covariates use only codas that have ended by t. One exception: a flag is decided from a row's full gaps. Censoring at a flagged row's start therefore uses that row's later clicks. It affects 5 of 1,002 intervals.
 - **Shared triggers:** both whales could start in response to a third sound or event that the model does not see.
+- **Would any sudden sound do?** Still open. [T-2652](ping-step.md) asked whether tagged males off Norway begin to click in step with sonar pings. There was no clear sign (162 starts near a ping, 150 by chance), but a rise as large as the one on this page would mostly go unseen there.
 - **Reused recordings:** the same DSWP tags were used by #104, #465, #548 and many others. This is exploratory, not a replication. Several whales were tagged more than once.
 
 ## Next decisive test
@@ -207,3 +215,7 @@ The unchanged model was frozen again and scored on the S04 May 2018 tags (differ
 On the same spent S19A tags, symmetric cluster and annotation-span guards leave a lag/lead hazard ratio of 1.56 (date jackknife 1.14–2.12; 1.37 without 2015-03-02), close to #865's 1.57. Removing shared clicks and wearer-like pulse intervals lowers it to 1.34. A post hoc fit on the same 930 starts that excludes only comparison moments within one second of a wearer start gives 1.09 (0.58–2.05), or 0.81 without 2015-03-02. This retrospective restriction uses future information and shows sensitivity to the choice of comparison moments. Future other-voice onsets are associated with wearer starts (HR 1.95 in the primary fit and 3.35 with the isolated comparison moments). [Audit, ablations and replay](../../experiments/wearer-onset-direction/README.md) · [#1715](https://github.com/DenisSergeevitch/whales2human/pull/1715).
 
 After review, eight of nine disputed sw106a marks contributed guarded starts. Omitting their outcomes, censoring at disputed marks, reassigning all nine or removing sw106a gave ratios from 1.52 to 1.59. [Review sensitivity and replay](../../experiments/wearer-onset-direction/README.md#post-hoc-review-of-nine-disputed-wearer-assignments).
+
+## The same measure on callers we know
+
+*Added 2026-12-24 in [#2627](https://github.com/DenisSergeevitch/whales2human/pull/2627):* [T-2627](known-callers.md) ran this model on other species. Animals that take turns give 0.20 to 0.85, people laughing 2.53, bushcrickets 3.33. So 2.54 speaks against waiting for one's turn. It does not tell starting together from quick answers. Where calls are rare, animals with no link give less than 1.
