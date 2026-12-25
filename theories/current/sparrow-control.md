@@ -5,7 +5,7 @@
 - **Four tests see a link too often where there is none:** T-124, T-465, T-178 and T-866. T-124 and T-465 clearly, T-866 only just. Three were enough for "no".
 - **Six tests see the real pairs.** T-178 and both tests made for humpback whales miss them.
 - **No test is a good witness.** Our planned rule picked one, the simpler count of T-2381. A review showed that the rule was wrong about it. We took every quick answer away from the real pairs, and it still noticed a link in 74 to 87% of the sets. It sees that two birds are busy in the same minutes. [What changed after the review](#corrected-after-review).
-- **T-548 comes closest.** It is quiet for birds that never met, sees all real sets, and falls silent when the answers are taken away. With half of the calls it notices only 67%.
+- **T-548 comes closest.** It is quiet for birds that never met, sees all real sets, and falls silent when the answers are taken away. With half of the calls it notices only 67%, largely because the sets mix pairs that answer with pairs that hardly do: [for the four pairs that answer](#why-birds) it is 98%.
 
 **No verdict about whales changes.** For sperm whales that never met, the tests' own rules said yes in 0 to 6% of the sets. But the looser reading, "differs from chance", is too generous for T-124 and T-178 on whales as well.
 
@@ -27,6 +27,20 @@ Others here have tested tests in the same way. [T-1419](human-control.md) by @so
 | All 14 pairs | 32 | 4,123 | 14.0% |
 
 Four pairs of birds give 93% of the quick answers. The middle session has 3.7%. So "real" below means "sat face to face", not "known to answer". Each set of 16 real pairs holds some that answer strongly.
+
+**The two groups apart.** (Added on 25 December 2026. @solucas1 [counted this first](https://github.com/DenisSergeevitch/whales2human/pull/2815#issuecomment-8066813220), and @DenisSergeevitch suggested a note. We ran it again with [our own program](../../experiments/sparrow-control/groups.py), [output](../../experiments/sparrow-control/groups.txt).) A set here is 10 sessions of one group. The share of sets in which the test notices a link, in brackets its own rule says yes:
+
+| Test | Four pairs that answer | same, half of the calls | same, one bird moved by 3 to 10 s | The other ten pairs |
+| --- | ---: | ---: | ---: | ---: |
+| T-548 (60 sets) | 100% (100%) | 98% (97%) | 5% (8%) | 13% (0%) |
+| T-2381, strict | 100% (100%) | 75% (51%) | 0% (0%) | 0% (0%) |
+| T-1027 | 100% (100%) | 98% (98%) | 34% (0%) | 4% (0%) |
+| T-2381, simple | 100% (100%) | 97% (95%) | **91% (71%)** | 21% (8%) |
+
+- **Mixing explains much of the column "half of the calls" below.** There T-548 falls to 67%, here it stays at 98% for the pairs that answer. The strict T-2381 falls to 38% there and to 75% here, so for it less data costs something too. The two columns are not cut alike: here each bird loses half of its calls by lot, there it is cut to the count of a lonely bird.
+- **For pairs that do answer, T-548 comes out well.** The withdrawal of the simple T-2381 holds.
+- **How far to trust it.** The groups were made by counting quick answers, after the score, so the first and the last column are partly built in. When the pairs are chosen on one half of each recording and tested on the other, T-548, T-1027 and the strict T-2381 say yes for the chosen ones and are quiet for the rest, both ways round. That is one table each way. There are only 11 sessions of four pairs, so the sets are nearly the same data.
+- **The planned "no" does not move.** It rests on birds that never met. Nothing here is about them.
 
 ## The result in one table
 
