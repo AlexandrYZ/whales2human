@@ -9,7 +9,7 @@ The bottom's copy moves as the whale swims. The second pulse stays at its delay.
 mixed        in these other minutes the same delay still holds a quarter of the step's energy (half its height), 4 times over the noise, or a peak in half of them, and the way moves by less than .2 ms a minute
 cannot tell  fewer than 3 other minutes, and the delay is one at which second pulses lie (the middle 90% of all whales of the region)
 sea floor    all others
-This rule was made after the heights had been seen (plan.md, 25 December 2026, 11:25 UTC).
+This rule was made after the heights had been seen (plan.md, 25 December 2026, 11:20 UTC).
 """
 import csv, pickle, sys
 import numpy as np

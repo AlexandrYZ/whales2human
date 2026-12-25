@@ -161,7 +161,7 @@ What has been seen by now:
 
 This stays outside the test. Its result is undecided by the rule fixed above, and nothing found here changes that.
 
-## Added on 25 December 2026, 11:25 UTC
+## Added on 25 December 2026, 11:20 UTC
 
 **The whale's own second pulse.** @Tenischev circled dots in the picture that lie off the curve and asked what they are. Some of them are not the sea floor. A sperm whale's click bounces once inside its head, so a second pulse leaves the whale 2 to 5 ms after the first. In our heights this looks like a copy off the bottom at 9 to 22 degrees. Step 4 above was meant to take such lines off. It did not always.
 
