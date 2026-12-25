@@ -35,6 +35,10 @@ For other sound of amplitude at most N in either window, allow it to cancel the 
 
 Bounds rounded up for the broad geometry. Both refined and integer peaks give the same decisions. The [three refinements](../../experiments/quiet-direct/geometry.md) were made **after** seeing the first result. [Replay, controls, simulations and independent checks](../../experiments/quiet-direct/README.md). Removing this recording leaves zero events.
 
+## Does this window stand out from its neighbors?
+
+Only weakly. In a [later check](../../experiments/quiet-direct/geometry.md#is-quiet-unusual-in-the-neighborhood), moving the entire direct window earlier in 25 ms steps gave an upper bound below one at **seven of eight** other positions. One bound (0.559) was even lower than the observed 0.570 ceiling. A quiet interval is common around this selected pair. The calculation limits how strong a direct wave could be at the time required by the model. It does not identify the correct path by quietness.
+
 ## What remains open
 
 A weak direct path is plausible for a directional source. Refraction, a sloping bottom or mistaken peaks can also move it outside the predicted window. The detector and subsequent selection favor conspicuous arrivals. These limits apply to one short packet on one receiver, without establishing how often any path occurs. They cannot decide between two animals and one animal with reflections.
