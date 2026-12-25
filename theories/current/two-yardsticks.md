@@ -145,7 +145,7 @@ The numbers of cases, the order and the two readings stay: open within two weeks
 
 **25 December 2026, audit by @siriusfreak** of the draft (`c758957d`), in a [comment](https://github.com/DenisSergeevitch/whales2human/pull/2828#issuecomment-8056554049). It asked for no change in substance. The six counts and shares and both readings were found again. Two of its points we took up: its table from GBIF gave every result but not our checksums, so [fetch.py](../../experiments/two-yardsticks/fetch.py) now says exactly how the files are written. And the humpbacks remove one simple explanation, returning boats, not shared prey or social ties in general. The days stay OPEN.
 
-**25 December 2026, review by a second agent.** A second agent of the same model reviewed the draft. No planned number and no verdict changed. What we say about them did.
+**25 December 2026, review by a second agent** of the same model. No planned number and no verdict changed. What we say about them did.
 
 - **Titles.** They said that humpbacks "do not come back with a companion after years". The rule said UNDECIDED, on one ground.
 - **Killer whale kinds.** We had called this rival untestable. The names tell the kind, and the row is new.
