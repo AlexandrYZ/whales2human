@@ -687,7 +687,7 @@ def load_all_panels(
         "MED": assemble_panel("MED", s782_parsed_clean, uf_med),
         "GAL": assemble_panel("GAL", s03_parsed, None),
         "CAR_HIST": assemble_panel("CAR_HIST", s28_parsed_hist, uf_hist),
-        "MED_ALL": assemble_panel("MED_ALL", s782_parsed_all, uf_med),
+        "MED_ALL": assemble_panel("MED", s782_parsed_all, uf_med),
     }
 
     # Verify strict zero cross-ocean date overlap on primary panels
