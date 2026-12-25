@@ -4,6 +4,7 @@ audit.py CLICKS S28V.xlsx OUT.csv TABLE ...   tables such as 84015_34; OUT.csv g
 audit.py times LOCATED.csv ANCHORS.csv    the check against the times of #2095 (w04-order-align-anchors.csv)
 audit.py crowd CLICKS LOCATED.csv TABLE ...   added after the score: are starts lost beside other sources?
 audit.py strict CLICKS LOCATED.csv TABLE ...   added after the second count: does the source begin with the coda?
+audit.py pool LOCATED.csv DELAYS.csv   added later: close starts from two directions on every tape with directions
 audit.py power   how often a table of a given quality gets each reading
 audit.py test
 
@@ -206,6 +207,31 @@ def strict(folder, located, *tables):
         print(f"{name}: {k} of {n} = {k / n:.0%} ({lo:.0%} to {hi:.0%}), {reading(k, n)}; sources {len(by)}, {len(begins)} begin with a placed coda; {easy / sum(map(len, by.values())):.0%} of all clicks follow {QUIET} s of silence")
 
 
+def one_clock(a, b):
+    """84015 has one clock for all channels. Elsewhere channels 1-2 share one, and so do 3-4 (#2762)."""
+    side = [x[5:].strip("CHLR") in ("1", "2", "12") for x in (a, b)]
+    return a.startswith("84015") or side[0] == side[1]
+
+
+def pool(located, delays):
+    """DELAYS.csv is watkins-pair-delays.csv of @ponikarovskii, see #2095. A coda needs one delay on a pair with one clock."""
+    views = defaultdict(dict)
+    for r in load(located):
+        if r["one_delay"] == "1":
+            views[r["table"][:5], r["table"]][r["coda"]] = (float(r["start_s"]), float(r["delay_ms"]))
+    for r in load(delays):
+        if r["sd_ms"] and float(r["sd_ms"]) <= 0.3 and one_clock(r["channel_a"], r["channel_b"]):
+            views[r["tape"], r["channel_a"] + r["channel_b"]][r["coda"]] = (float(r["start_s"]), float(r["delay_ms"]))
+    codas, near = defaultdict(set), defaultdict(set)
+    for (tape, _), view in views.items():
+        codas[tape] |= set(view)
+        c = sorted((t, d, k) for k, (t, d) in view.items())
+        near[tape] |= {(a[2], b[2]) for i, a in enumerate(c) for b in c[i + 1 :] if 0.15 <= b[0] - a[0] < 3 and abs(a[1] - b[1]) >= 1}
+    for tape in sorted(codas):
+        print(f"{tape}: codas with a direction {len(codas[tape])}, pairs of starts at 0.15 to 3 s from two directions {len(near[tape])}")
+    print(f"all {len(codas)} tapes: {sum(map(len, codas.values()))} codas, {sum(map(len, near.values()))} pairs (a test needs {PAIRS})")
+
+
 def test():
     rng, coda = random.Random(1), [0.2, 0.2, 0.15, 0.15]
     codas = [[g * rng.uniform(0.7, 1.3) for g in coda] for _ in range(30)]
@@ -225,13 +251,15 @@ def test():
         by[s].append(t)
     assert not any(judge(i, split, by)["whole"] for i in found.values())
     assert reading(2, 73) == "NOT USABLE" and reading(70, 73) == "USABLE" and reading(5, 9) == reading(20, 20, 5) == "NO READING" and reading(6, 12) == "UNDECIDED"
+    assert one_clock("90040CH1", "90040CH2") and one_clock("90033C34L", "90033C34R") and one_clock("84015hi1", "84015hi4")
+    assert not one_clock("90040CH1", "90040CH3") and not one_clock("90033C12L", "90033C34L")
     print("self-tests pass")
 
 
 if __name__ == "__main__":
     if sys.argv[1:] in (["test"], ["power"]):
         globals()[sys.argv[1]]()
-    elif sys.argv[1:2] in (["times"], ["crowd"], ["strict"]):
+    elif sys.argv[1:2] in (["times"], ["crowd"], ["strict"], ["pool"]):
         globals()[sys.argv[1]](*sys.argv[2:])
     elif len(sys.argv) > 4:
         with open(sys.argv[3], "w", newline="") as f:
