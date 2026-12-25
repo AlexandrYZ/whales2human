@@ -1443,3 +1443,5 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
 
 [T02 · Cross-call pace change](third-pull.md) lost to shifted cues without the busiest date.
+
+[NEW · Two codas at once on the remote recordings](overlap-split.md): a rhythm tracker reproduced 434 of 925 held-out S62R codas against 444 for a gap threshold. The audio separates 92% of interleaved listed pairs against 13% of single-coda halves.
