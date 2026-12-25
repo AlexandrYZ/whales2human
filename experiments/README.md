@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-2978 · Descent click-onset vs. ascent cessation depth (`S429C`)](s429c-ascent-descent-depth-span/plan.md) · [`score.py`](s429c-ascent-descent-depth-span/score.py) · [`check.py`](s429c-ascent-descent-depth-span/check.py) · [Report](../theories/current/s429c-ascent-descent-depth-span.md).
+
 [T-2717 · Mauritius optical-table eligibility](mauritius-optical-coverage/README.md) · [Report and independent review](../theories/current/mauritius-optical-coverage.md). Video review deferred pending specific permission; optical-only replay.
 
 [Replay the four-second phase forecast](../theories/current/phase-history.md#replay) on 18 SADEON files.
