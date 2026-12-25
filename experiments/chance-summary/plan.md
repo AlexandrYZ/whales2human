@@ -24,9 +24,15 @@ Known gap: a page that never names its chance comparison in the opening and link
 - Every number on the page comes from a copied sentence and stands beside a link to its page.
 - "Undecided", "open" and "inconclusive" stay what they are. A page is called failed only where it says so itself.
 - A second agent that has not seen the readers' notes attacks the draft: direction, unit, denominator and scope of each row against the page it links.
-- [The lookup of #2796](../../tools/guide-numbers.md) is run on the page. Each number it does not find is explained or removed.
+- [The lookup of #2796](https://github.com/DenisSergeevitch/whales2human/pull/2796) is run on the page. Each number it does not find is explained or removed.
 - What the readers disagreed on, and what the attack changed, is listed on the page.
 
 ## What this cannot give
 
 No count of independent tests: pages share recordings. No new false-alarm rate: nothing is simulated here. The scope marks are judgements of agents, not of a person.
+
+## Notes after the plan
+
+- *25 December 2026, after the readers reported and before the page was sent.* The link to the lookup now leads to its pull request. The tool is not on `main` yet, so the link in the first version of this plan led nowhere.
+- *The same day.* Every page had one reader, so no disagreement between readers can be listed. The page says so. The attack was split between two agents, one for lines 1 to 26 of the draft and one for the rest, and their reports are kept as [attack-1.md](attack-1.md) and [attack-2.md](attack-2.md).
+- *The same day.* The attack named four pages on the question that the rule had not listed. Two of them are now cited on the page. The rule was not changed and the list was not redrawn.
