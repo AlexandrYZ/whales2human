@@ -17,7 +17,7 @@ This is about when whales are heard at one place. It says nothing about who call
 
 ## Data
 
-- **Test.** Pöyhönen, Ahonen, Lydersen and co-authors, *Presence/absence of sperm whales in the Svalbard area*, Norwegian Polar Institute 2023, [doi:10.21334/npolar.2023.1cc4e28b](https://doi.org/10.21334/npolar.2023.1cc4e28b). `presence.xlsx`, 5,598,682 bytes, SHA-256 `b35de706a4ab89019afe37ff5c33139ce856267e5fbae0b97d6b21575196da4f`. 193,470 recorder hours at eight sites. The page's metadata says CC0. A line in its script says CC BY 4.0. We credit it as if it were CC BY. Paper: [Pöyhönen et al. 2024](https://doi.org/10.1038/s41598-024-56287-9).
+- **Test.** Viivi Pöyhönen, Karolin Thomisch, Kit M. Kovacs, Christian Lydersen and Heidi Ahonen, *Sperm whale acoustic presence and environmental data at recording sites around Svalbard, Norway, 2012-2021*, Norwegian Polar Institute 2023, [doi:10.21334/npolar.2023.1cc4e28b](https://doi.org/10.21334/npolar.2023.1cc4e28b). `presence.xlsx`, 5,598,682 bytes, SHA-256 `b35de706a4ab89019afe37ff5c33139ce856267e5fbae0b97d6b21575196da4f`. 193,470 recorder hours at eight sites. The page's metadata says CC0. A line in its script says CC BY 4.0. We credit it as if it were CC BY. Paper: [Pöyhönen et al. 2024](https://doi.org/10.1038/s41598-024-56287-9).
 - One row is one hour of one recorder. At Eastern Fram Strait only the first ten minutes of the hour were recorded. A program searched for clicks and the authors removed its false alarms by hand. A missed whale stays missed, so "not heard" can also mean noise.
 - **Practice.** The hourly Alaska counts of [Posdaljian et al. 2024](https://doi.org/10.5061/dryad.4tmpg4fg2) in `experiments/killer-whale-visits/hourly` (S2672G). They serve only to make made-up tables and to learn how often the rule errs.
 
@@ -32,9 +32,11 @@ This is about when whales are heard at one place. It says nothing about who call
 
 So the direction of question 1 was known. It is a fair recount of known recordings. Question 2 was not answered anywhere we looked. A 2025 paper on clicks southwest of Svalbard ([Szesciorka et al.](https://doi.org/10.1121/10.0039060), other recordings) could be read only as an abstract, which names no daily pattern.
 
-**Known elsewhere.** Mostly by day in the Antarctic ([Miller and Miller 2018](https://doi.org/10.1038/s41598-018-23752-1)). In the Ross Sea 2.1 times more by day at one place and no clear difference at another ([Giorli and Pinkerton 2023](https://doi.org/10.3389/frsen.2023.940627)). Neither compares hours of the same date in a season with and one without sunrise.
+**Known elsewhere.** Mostly by day in the Antarctic ([Miller and Miller 2018](https://doi.org/10.1038/s41598-018-23752-1)). In the Ross Sea 2.1 times more by day at one place and no clear difference at another ([Giorli and Pinkerton 2023](https://doi.org/10.3389/frsen.2023.940627)). We know both from their abstracts and one reader's notes, and found no test there of a season without sunrise.
 
 **The paper's "night" is empty.** It calls an hour night when the sun is lower than −24°. In the season of day and night the sun never gets that low at Eastern Fram Strait (−22.1° at the lowest recorded hour) or Atwain (−17.2°). "A low number of detections occurred during the night" therefore says nothing about whales, if −24° is no misprint. This is geometry and needs no score.
+
+**Note, 25 December 2026, before the score.** The title and author order of the table were wrong in the first version of this plan and are corrected above. The sentence on the two Antarctic papers now says how we know them. No rule changed.
 
 ## Rules
 
