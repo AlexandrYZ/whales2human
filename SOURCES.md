@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-25 | @vectorvp · [#2890](https://github.com/DenisSergeevitch/whales2human/pull/2890) | [T-2890 Tail slaps](theories/failed/tail-slaps.md) | Reuse time, cluster, class, part and whale number of the photographs of Konrad et al. [S1645B](#s1645b-dominica-sighting-records), SHA-256 `10b03068…`, CC0: tail slaps, leaps and side flukes as events, tail lifts as departures. New for the background: [S2890W](#s2890w-slaps-and-leaps-of-sperm-whales), abstract only. Counts only, no rows published. |
 | 2026-12-25 | @hey-dmitri · [#2846](https://github.com/DenisSergeevitch/whales2human/pull/2846) | [T-2846 · Ordinary clicks across two hydrophone pairs](theories/failed/watkins-track-crosscheck.md) | Reuse [S1818M](#s1818m-watkins-master-tapes): #2762 derived click tables for 83022, 84015, 90040 (both pairs), pinned commit 9a224fa134aab37dd9d3e5de34f42d7fa4485183 and six Git blob hashes in [plan](experiments/watkins-track-crosscheck/plan.md), SHA-256 in [output](experiments/watkins-track-crosscheck/output.json). Same six tables reused in [prefix-only eligibility audit](experiments/watkins-track-crosscheck/prefix-plan.md), fifth targets counted after frozen cross-pair prefix. Non-commercial; source/clock assignment audit only, no audio or source tables redistributed. Credit Watkins and museum/WHOI, derived tables @ponikarovskii. |
 | 2026-12-25 | @vectorvp · [#2768](https://github.com/DenisSergeevitch/whales2human/pull/2768) | [T-2768 Pace on one day off Dominica](theories/current/pace-one-day.md) | Reuse Mevorach, Maalouf, Gubnitsky, Tønnesen, Gruber, Rus, Tchernov and Gero [S120](#s120-dominica-pulse-intervals), `IPI_dataset.xlsx` (`8e54f3e2…`): sheet, date, recording name, click times and three pulse intervals of all sheets, both kinds of recording. Trains by the program of [#1646](https://github.com/DenisSergeevitch/whales2human/pull/1646). Published: counts and summary numbers. No rows and no click times. |
 | 2026-12-24 | @siriusfreak · [#2641](https://github.com/DenisSergeevitch/whales2human/pull/2641) | [T-2641 · IPI mirror](theories/current/ipi-mirror.md) | Reuse Assayag, Gero, Paradise and Diamant / DSWP [S19A](#s19a-retagged-deployment) at `aab40e2`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`: `Tag`, `REC`, `TsTo`, `Duration`, `Date`, `nClicks`, `Focal`, `ICI1`–`ICI40` for double-credit screening, and `IPI1`–`IPI40` for B1–A–B2 mirror scores. Development and later tags remain separate; all dates reused. Aggregates and row locators only, no source rows or audio republished. |
@@ -8232,6 +8233,8 @@ The same fault, found on 24 December 2026: clocks about 53 s apart from 3 to 11 
 **Before use:** on 5 March 2010 the cluster numbers 201026028 to 201026036 are used twice, from 07:17 and again from 10:22 for other clusters. Do not join rows by number over the whole day ([counts both ways](theories/current/afternoon-gathering.md#a-fault-in-the-table-of-photographs)).
 **Before use:** ten photographs of 10 April 2016 have clock times in full night, with the sun 19 degrees below the horizon.
 
+[T-2890](theories/failed/tail-slaps.md) reads `LOB`, `LOBTAIL` and `BREACH` as tail slaps and leaps and `SF` as side flukes. The archive does not explain these codes. Counts only.
+
 ## S2511G Dominica family table
 
 **Christine M. Konrad, Shane Gero, Timothy Frasier and Hal Whitehead** (2018).
@@ -11307,6 +11310,10 @@ Texts for [T-2746](theories/failed/leap-follow.md), read on 24 December 2026. Li
 - **Ailbhe S. Kavanagh, Kylie Owen, Michael J. Williamson, Simon P. Blomberg, Michael J. Noad, Anne W. Goldizen, Eric Kniest, Douglas H. Cato and Rebecca A. Dunlop** (2017), [Evidence for the functions of surface-active behaviors in humpback whales](https://doi.org/10.1111/mms.12374), Marine Mammal Science 33, 313 to 334. Abstract and extracts.
 - **Rebecca A. Dunlop** (2018), [The communication space of humpback whale social sounds in wind-dominated noise](https://doi.org/10.1121/1.5047744), Journal of the Acoustical Society of America. Abstract only.
 - **Not seen:** Hal Whitehead (1985), Humpback whale breaching, Investigations on Cetacea 17, 117 to 155.
+
+## S2890W Slaps and leaps of sperm whales
+
+**Susan Waters and Hal Whitehead** (1990), [Aerial behaviour in sperm whales](https://doi.org/10.1139/z90-289), Canadian Journal of Zoology 68(10), 2076 to 2082. Mostly off the Galápagos. Abstract only, read on 25 December 2026 in the [Crossref record](https://api.crossref.org/works/10.1139/z90-289). Publisher terms apply. No data, text or figures copied. Background of [T-2890](theories/failed/tail-slaps.md).
 
 ## S2740D Crozet killer whale photographs
 
