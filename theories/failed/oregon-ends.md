@@ -59,7 +59,7 @@ A hunt is a track of steady clicks from one delay for 8 minutes or more. A pair 
 - There is no distance. Companions cannot be told from strangers kilometres apart, and a habit of close companions would be thinned out. Two whales at nearly the same angle are one track or no pair, so whales side by side are not tested at all.
 - Twelve of the 36 dates were added when 17 had been read, because the test was too weak. No real ends had been compared then.
 - The clock rule was mended once for the days of 2023, a check for echoes was added and a second score, on which whale stops early, was dropped because made-up worlds showed it could not tell (its number stands in the output and is not to be read). All of this also came before the score.
-- The clicks were found by a program. Nobody has listened to this sound.
+- The clicks were found by a program. Nobody has listened to this sound. **No end of a track has been compared with the sound yet,** which the maintainer asked for. The [rules and the sample](../../experiments/oregon-ends/sound-check/plan.md) for that are fixed. If too many ends turn out false, the verdict becomes undecided.
 - Four of the 15 stays hold most pairs, 368 of 1,267 from one of them.
 
 ## What would settle the rest
