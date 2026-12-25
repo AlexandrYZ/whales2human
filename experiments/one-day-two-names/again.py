@@ -19,6 +19,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
 import rerun  # noqa: E402
 
 NAMES, DATE = r"S19A|s19a|[Rr]etag|RETAG|dswp-2014|DominicaCodas", r"\bDate\b"
+# A program may fall into the trap if it, or a program that it follows, reads the field and shows no sign of bringing the two ways together.
+FIELD = r"""["']Date["']"""
+HEBREW = r"מרץ|מאי|u05de|x9e|05DE|[Hh]ebrew|HEBREW|normali[sz]e_s19a"
+SLASH = r"""replace\(\s*["']/["']|\[/-\]|\[-/\]|split\(["']/|%d/%m|translate|\[\^|\\D|findall|\(\\d"""
 picked = rerun.chosen
 ALL = "--all" in sys.argv                                          # every copy on every command
 
@@ -44,10 +48,24 @@ def guard(limit=1000):
                 subprocess.run(["kill", "-9", pid])
 
 
+def trap():
+    """The programs of the list that may fall into it."""
+    follow = lambda pattern: picked(pattern, "")[1]
+    return follow(rf"(?s)\A(?!.*(?:{HEBREW})).*{FIELD}") & follow(r"S19A|s19a|[Rr]etag|RETAG|dswp-2014") \
+        | follow(rf"(?s)\A(?!.*(?:{SLASH})).*{FIELD}") & follow("DominicaCodas")
+
+
+class Later(Exception):
+    """A block of programs that all show how they bring the two ways together, not in the sample of a sixth."""
+
+
 def fewer(home, work, names, all_steps, changed, limit, passes, first=rerun.run_block):
     """The computer is shared. `nothing` and `split` run on a fifth of the blocks, drawn by the names of their programs. `other` and `swap` run
     where `one` prints something else than the published table."""
-    fifth = int(hashlib.sha256(" ".join(s["program"] for s in all_steps).encode()).hexdigest(), 16) % 5 == 0 or ALL
+    drawn = int(hashlib.sha256(" ".join(s["program"] for s in all_steps).encode()).hexdigest(), 16)
+    fifth = drawn % 5 == 0 or ALL
+    if not (ALL or passes or drawn % 6 == 0 or any(s["program"] in RISK for s in all_steps)):
+        raise Later
     now = first(home, work, names, all_steps, {k: v for k, v in changed.items() if k not in ("other", "swap") and (k not in ("nothing", "split") or fifth)}, limit, passes)
     a, b = passes["plain"], passes.get("one", passes["plain"])
     if any((x["out"], x["files"], x["code"]) != (y["out"], y["files"], y["code"]) for x, y in zip(a, b)):
@@ -76,6 +94,7 @@ if __name__ == "__main__":
     sys.argv = [a for a in sys.argv if a != "--all"]
     rerun.subprocess.Popen = OneCore
     if "run" in sys.argv:
+        RISK = set() if ALL else trap()
         WORK = str(Path(sys.argv[2]).resolve()) + "/"
         threading.Thread(target=guard, daemon=True).start()
     rerun.chosen, rerun.run_block = chosen, fewer
