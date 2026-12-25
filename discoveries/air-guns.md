@@ -34,6 +34,7 @@ This came out as we had predicted.
 
 ± is one standard error, from leaving out each calendar week. A no needs the last two differences above 2.24 errors ([full rule](../experiments/air-gun-pause/plan.md#rule)). They reach 9.1 and 6.6 errors for the delay, 5.2 and 3.9 for the pauses.
 
+- **How small could a reaction be?** We asked this after the verdict, so it decides nothing. By the same limits, a delay of 5 ms after every shot and a pause after one shot in 25 are ruled out too. Both also hold without any one of the 48 weeks. A delay of 4 ms and a pause after one shot in 30 are not ruled out ([all sizes](../experiments/air-gun-pause/limits.txt), [scores](../experiments/air-gun-pause/scores/planted)).
 - **Louder shots:** the half of the recordings with the louder shots also says no to both.
 - **No shots among the clicks:** in every tenth of a second up to 1.5 s after a shot, the number of peaks that do not belong to the whale is within 1% of the usual ([numbers](../experiments/air-gun-pause/after_shot.txt)). @siriusfreak asked for this count at 12:28 UTC, before we had read any answer.
 
@@ -80,5 +81,5 @@ So the changes of 12:16 and later came after an answer was public, but before we
 ## What is left
 
 - **Tables for others:** the clicks of a sperm whale in 41,853 recordings, with the shots ([release](https://github.com/lemonleks/whales2human/releases/tag/air-gun-pause-tables)). No sound needed.
-- **Next test: another whale's slow clicks in place of the shots.** Males make one every 5 to 8 seconds, and they are thought to be meant for others. [T-2038](slow-click-listeners.md) found that hunting goes on when they begin. Whether the hunting beat keeps step with them is not known. If not even they move it, this measure can be laid aside.
+- **Next test: another whale's slow clicks in place of the shots.** Males make one every 5 to 8 seconds, and they are thought to be meant for others. [T-2038](slow-click-listeners.md) found that hunting goes on when they begin. Whether the hunting beat keeps step with them is not known. If not even they move it, this measure can be laid aside. Tried in [T-2827](../theories/current/slow-click-beat.md): undecided.
 - **Also open: do the whales stop hunting or leave when the shooting begins?** Shooting starts and stops again and again. The tables say for every 20 minutes whether there are shots and whether a whale clicks. Days without whales have to be added, because leaving out the days on which they left would hide the answer.
