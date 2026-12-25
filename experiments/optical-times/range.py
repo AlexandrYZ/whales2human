@@ -2,7 +2,7 @@
 
 import csv
 import hashlib
-from math import hypot, sqrt
+from math import dist, hypot, sqrt
 from pathlib import Path
 
 ROOT = Path("01_data/ground_truth_optical/localization_optical_dataset.csv")
@@ -39,6 +39,17 @@ def check(row, speed):
 
 def main():
     table = load()
+    observed = [
+        float(table[1022][f"B{key}_samples"]) * 154100 / 256000
+        for key in ("01", "02", "12")
+    ]
+    a, b, c = [dist((0, 1037), point) for point in ((0, 0), (51.3, 0), (25.65, LENGTH))]
+    print(
+        "row 1023 hypothetical nearest cm",
+        f"{min(a, b, c):.5f}",
+        "error cm",
+        f"{dist((b - a, c - a, c - b), observed):.5f}",
+    )
     for speed in (1541, 1500, 1450):
         print("speed", speed)
         bad = []
