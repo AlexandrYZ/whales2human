@@ -55207,6 +55207,16 @@ python3 -I $E/after_review.py "$BINS"
 
 Each prints its file in `results/`. The last two and `after.py` take about ten minutes each. False moons and planted changes: commands in the [plan](moonrise/plan.md#commands). Fixed seeds, no manual step.
 
+### Common exposure at rise and set
+
+[#3084](https://github.com/DenisSergeevitch/whales2human/pull/3084) · [Result](../theories/failed/moonrise.md#common-exposure-at-rise-and-set) · [plan](recheck-moonrise-common-exposure/plan.md) · [aggregate output](recheck-moonrise-common-exposure/results.json). The published bright-dark sperm whale cases give a +2.15% pooled turn, +3.44% on common support and +2.82% after aligning recorder-month weights across rise and set. Python standard library and Git only. Both programs verify the pinned case table. Expect the checker to report 135 shared cells and +2.8162% for both seas.
+
+```sh
+python -I experiments/recheck-moonrise-common-exposure/score.py
+python -I experiments/recheck-moonrise-common-exposure/check.py
+```
+
+
 ## T-2829 Recordings stored twice
 
 [Result](../theories/failed/stored-twice.md) · [plan](stored-twice/plan.md) · [program](stored-twice/search.py), [output](stored-twice/score.txt), [alarms](stored-twice/alarms.csv), [tests](stored-twice/tests.txt) · after the score: [repaired look](stored-twice/after.py), [output](stored-twice/after.txt), [planted copies](stored-twice/planted.py), [output](stored-twice/planted.txt) · [second program](stored-twice/check.py), [output](stored-twice/check.txt) · [checksums of the sound for one row](stored-twice/headers.py), [output](stored-twice/headers.txt). Python with NumPy, and SciPy for `check.py`.
