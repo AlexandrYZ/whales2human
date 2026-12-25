@@ -1,0 +1,142 @@
+# Does the 22% ceiling travel to the fastest pairs?
+
+T-2524 / T-2357 · @weals-theater with OpenAI Codex · 25 December 2026
+
+[Second voice](../../theories/current/second-voice.md) infers at most
+about 22% cut calls from 262 overlaps, then applies this to
+[answering alone](../../theories/failed/answering-alone.md) on 116
+pairs on the same Dominica recordings. Test that transfer by matching
+the rows and pricing the loss of each suspect start in **both** counts.
+A lower ratio still above 1.33 even allowing every unprotected row
+to go would support a narrower robustness claim. A deletion reaching
+1.33 would show that the mark check alone need not protect the excess.
+The [guide](../../theories/current/joining-summary.md) repeats the
+comparison. [Known callers](../../theories/current/known-callers.md)
+already injected duplicates. This asks which of the real rows can
+carry the sensitivity. No new encounter or progress-bar claim.
+
+## Before scoring
+
+Seen the published 965 overlaps, 130 of 262 near pairs with a 1–20 ms
+mark separation, 147.3 expected by shifting, the record bootstrap lower
+ratio .78, the 116 vs 48.4, 2.40 vs 1.33 comparison and aggregation
+rules, prior uses of the data and S04. No new crosswalk, marker counts
+for the screened set or row deletion scores inspected. Exploratory.
+Expect the 22% reading to depend on a model for two animals. Competing
+possibility: the directly marked pairs suffice even without that model.
+
+Use [S19A](../../SOURCES.md#s19a-retagged-deployment), Assayag, Gero,
+Paradise and Diamant, Dominica Sperm Whale Project, aab40e2, SHA-256
+17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856.
+Fix tag choice from the published [T-2357 output](../answer-or-together/output.txt),
+one per date, 061b 078a 085a 090a 091a 097a 100b 103a 106a 114b 115b
+119a 133a 134a. No S01 join or caller numbers across conversations.
+Reconstruct times from TsTo and ICI. For #2524 use up to 40 marks
+and zero for a blank, overlapping spans within REC, sort by start then
+file order. For #2357 stop at the first nonpositive gap or after 40
+gaps. Focal 1 wearer, 0 pooled other. Omit missing roles there. Use
+original precision, count equality cases, repeat in integer microseconds.
+
+**Replay gates.** Reproduce the 965/262/130 counts by the review's
+nearest-mark definition, report overlap in exact row pairs. Rebuild
+the two #2357 screens: remove each other row if any click is within
+1 ms inclusive of ANY wearer click on the tag, or if a wearer start
+within 2 s has equal nominal count, equal available gap count and all
+gaps within 10 ms. Link sorted starts through gaps ≤30 s from the
+latest end. Keep clusters spanning ≥25 s with ≥2 starts per role.
+Count each wearer/other pair with absolute start difference <150 ms.
+Average the same indicator exactly over uniform shifts of the other
+stream in ±[2,10] s wrapped to each cluster span. Require 65 clusters,
+2559 rows, 116 and expected rounding to 48.4. Resolve any discrepancy
+before reading an effect. This is a retrospective audit of marks on
+one recorder. No forecast, behavior, confirmed path or receiver.
+
+## A finite question with a checkable counterexample
+
+A witness means at least one inter-row mark distance ≥1 and <20 ms
+(nearest earlier-start row mark to each later-row mark as in the
+review, also check all cross distances). For this stress **grant all
+witnesses perfect specificity** for two distinct rows of emissions.
+This is deliberately favorable to ruling out cuts. Echoes, timestamp
+errors or real rapid clicks could violate it. No assumption about
+the probability of a witness for two genuine calls.
+
+Keep the wearer history and cluster clocks fixed. An other row with
+any near pair is suspect unless any of its near pairs has a witness.
+Allow an adversary to suppress any subset of suspect rows, dropping
+the entire row and its shifted expectation against every wearer
+start in the cluster. Compute the exact lowest retained observed /
+expected ratio and least number of rows needed to reach 1.33. Also
+find the minimum number of protected rows that must be released to
+reach it. At ratio r, rank removable rows by observed minus r times
+expected. Delete only positive terms, respecting any budget. Check
+the crossing by direct summation of a realizing set. Include the
+numbers of distinct rows, pairs removed and both retained totals.
+An unconstrained suppression is an algebraic possibility, not a
+claim that the merged sequence is physiologically plausible. No
+reassignment of the first mark, changes to span or new clusters in
+the primary calculation.
+
+1.33 is a published **upper central simulation endpoint** for a
+particular answering-only model, not a physical limit or a test
+refitted after deletion. If the minimum exceeds 1.33 both overall
+and after dropping any one date, call this comparison robust under
+the stated assumptions. If the pooled minimum reaches 1.33, the
+witness alone is insufficient. If only a deletion of a date changes
+the decision call it date-sensitive. Repeating with 1 and 1.94
+(shifts alone and a different published end-response stress) is
+descriptive. No inference that 150 ms is a reaction floor.
+
+## Challenges and calibration
+
+- Compare with taking 1−observed/shifted as a cut fraction. Derive
+  the conditional limit under upper bounds on witness rates for
+  genuine and cut pairs. Show model dependence with exact mark shift
+  integrals (move the later row uniformly by ±[30,300] ms and keep
+  overlap), then also keep near starts, then enforce the ≤1 ms
+  veto against the paired row. Report unsupported pairs. Compare
+  original and screened panels. Bootstrap original by REC and target
+  by tag, 10,000 draws seed 2524. Describe resampling spread only.
+- Show how much is from the two opening clicks alone. Repeat with
+  lower/upper limits 1–10, 1–15, 1–25, 2–20, 5–20 ms and exclude
+  first-first or require a nonopening mark from each side. Count
+  effects of relaxing either #2357 screen, requiring at least two
+  disjoint witnesses, and disallowing removals if the two rows merged
+  would exceed 10, 15 or 20 clicks. These are stresses, not biological
+  cutoffs. Rebuild the clusters after the primary minimizing deletion
+  as a sensitivity. Report omission of 061b and every date, and
+  check paired dates 090a/091a jointly. No per-tick inference.
+- On the 17 binary S04 sheets of [#794](../README.md#fixed-clock-for-wearer-marks)
+  from Gubnitsky et al., recompute the same per-file rule and screens
+  with bounds given by first through last annotation in each cluster.
+  Apply the same cluster gates, retain file edges, no continuity
+  assertion. Two reused dates give a transfer diagnostic only.
+- Check false witnesses on random splits of isolated S19A codas
+  (no same REC overlap, ≥5 marks), random binary allocations, ≥2
+  marks each, first mark assigned to wearer, retain near starts
+  and pairwise screens. Compare before and after eligibility, also
+  ≥3 per side. Seed 2357, 100 splits per coda. Repeated draws from
+  one row are not new calls. Include artificial positive and negative
+  controls for optimization and interval arithmetic. A second agent
+  reconstructs counts and the bound from this plan without the first
+  code. Preserve failures and commit additions before new scores.
+
+## What could this study detect?
+
+One deterministic comparison. It can find a removal certificate
+or prove none exists under fixed clocks and the specified protections.
+No absent listener effect is inferred. The number of additional
+protected rows needed measures sensitivity to marker failure. No
+multiple-testing vote or significance claim from the diagnostics.
+Estimate operating characteristics separately with synthetic panels
+of 116 pairs, true split fractions 0 and .45, two-voice witness
+probabilities .562, .75 and .95, cut rates 0 and .01, independent
+Bernoulli witnesses (52 cuts for the .45 panel). Report how often
+the plug-in 1−witness share/.562 falls below the true cut fraction
+and how often a perfect-specificity count could exclude 52 cuts.
+Use exact binomial convolution. This is not calibrated biological
+power. Next, blind independent source checks on the influential
+pairs and matched controls from other recordings.
+
+Replay: python3 -I experiments/near-start-bound/run.py D
+with external D as in #794. No source recordings or new data requests.
