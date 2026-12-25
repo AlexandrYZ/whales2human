@@ -49,6 +49,7 @@ The gain is a log score: +0.065 makes the forecast about 7% better per start. In
 - **"It joins when the opening matches its own coda."** Not established: 1.40 (0.96–2.03). The forecast gains 0.00002 per start in 2014–2016 and loses 0.0027 in 2018 ([T-1297](../failed/join-opening-match.md)).
 - **"It slows down to fit in."** The planned 5% failed in the codas as annotated. Without the cases that look like lost clicks the sign turns round, so this sets no limit for the whales ([T-435](../failed/overlap-tempo.md)).
 - **"It matters whether the other coda is still running."** Not seen. An early effect stays open, and a dip just after the end comes close to the limit (p = 0.073, first given as 0.057) ([T-1085](../failed/coda-end.md)).
+- **Does a recent overlap predict the next quick return?** From the end of the wearer’s coda, a previous overlap added +0.00307 nat per forecast on the earlier dates and +0.00113 in May, below the +0.01 rule. The May difference in return rates fell from 15.28 percentage points pooled to 0.60 within excerpts, with opposite signs on the two dates ([T-3008](../failed/restart-clock.md)).
 - **As a forecast of other whales joining the wearer.** On seven dates of 2014–2015 the gain was below the planned limit, and a loss once recent calling was matched. On seven later dates it was +0.039 per return, with a cautious range that just includes 0 ([T-1000](../failed/join-pulse.md)).
 
 ## What is open
