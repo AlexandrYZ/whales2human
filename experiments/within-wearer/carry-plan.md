@@ -45,3 +45,21 @@ to distinguish label carryover from activity by a third individual.
    Use all known pairs, retaining the earliest feasible finish of
    each spell. Verify by full enumeration. This does not search over
    arbitrary mergers of noncontiguous spells.
+
+## After seeing the 163 and 29 links
+
+Every previous X in the eligible actual-hit subset carried a witness
+into the next G. For separation d = c−b in [1,6] seconds this follows
+even without knowing where in the X window A began. Then
+1 ≤ d ≤ c−s < d+1 ≤ 7. Count links forced by those two B clocks,
+and count those where the specific A timing matters. This conditional
+identity is not an independent whale prediction.
+
+Deletion of previous witnesses also changes which tables have four
+filled cells and the weights. Report both sets of signs in their
+intersection, holding each unit's **original** known harmonic weight
+fixed. Repeat for all earlier witnesses. For actual-hit links count
+how many original low-to-high transitions cease to be transitions
+after deleting each origin's own preceding witnesses from G, and
+how many are newly formed. Count transitions on the same links
+without refitting or dropping any B. A combined diagnostic only.
