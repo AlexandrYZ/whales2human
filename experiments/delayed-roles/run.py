@@ -5,7 +5,7 @@ import importlib.util
 import sys
 from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
-
+from itertools import product
 from math import comb
 from pathlib import Path
 from statistics import median
@@ -62,6 +62,26 @@ def flags(values, ref):
     return tuple(v)
 
 
+OPTIONS = np.array(list(product([0, 1], repeat=3)))
+
+
+def composition(clicks, ref, k):
+    """Probability of each flag combination in a uniform k-subset."""
+    m = len(clicks)
+    labels = Counter(flags([v], ref) for _, v in clicks)
+    sizes = [labels[key] for key in ((1, 0, 0), (0, 1, 0), (0, 0, 1))]
+    p = np.zeros(8)
+    for i in range(min(sizes[0], k)+1):
+        for j in range(min(sizes[1], k-i)+1):
+            h = k-i-j
+            if h <= sizes[2]:
+                f = 4*(i > 0)+2*(j > 0)+(h > 0)
+                p[f] += comb(sizes[0], i)*comb(sizes[1], j)*comb(sizes[2], h)
+    assert p.sum() == comb(m, k)
+    p /= p.sum()
+    return p
+
+
 def recent(t, starts, clicks, ref):
     """No recent labels, row IDs or grouping of clicks into series."""
     counts = tuple(min(5, sum(lo <= t-u < hi for u, _, _ in clicks)) for lo, hi in BANDS)
@@ -71,7 +91,13 @@ def recent(t, starts, clicks, ref):
     use = [v for u, v, _ in clicks if STEP <= t-u < 4*STEP and v is not None and ref is not None]
     b = (min(5, len(use)), min(5, sum(abs(v-ref) > 100_000 for v in use)), int(ref is not None))
     gaps = [v for u, v, g in clicks if STEP <= t-u < 4*STEP and g]
-    return dict(context=context, pulse=b, U=(int(bool(openings)),),
+    band = [(u, v) for u, v, _ in clicks if STEP <= t-u < 4*STEP]
+    p = composition(band, ref, len(openings))
+    return dict(assignment=tuple(p), expected=tuple(p @ OPTIONS),
+                any=flags([v for _, v in band], ref),
+                first=flags([v for u, v in band if u == band[0][0]], ref),
+                last=flags([v for u, v in band if u == band[-1][0]], ref),
+                context=context, pulse=b, U=(int(bool(openings)),),
                 V=flags(openings, ref), G=flags(gaps, ref), F=(int(bool(gaps)),))
 
 
@@ -295,6 +321,7 @@ def main(root):
     test = data(source, TEST, audit=True)
     may = data(source, old.MAY, audit=True)
     beta = fit(train)
+    print("training restored, hits", sum(~train["kept"]), train["y"][~train["kept"]].sum())
     print("training ticks, labels, cues, hits", len(train["y"]), train["y"].sum(),
           train["U"].sum(), train["y"]@train["U"][:, 0])
     for k, count in zip("APR", (1, 3, 2)):
@@ -329,6 +356,84 @@ def main(root):
     print("disputed refit", len(b["y"]), b["y"].sum(),
           fmt(gains(b, losses(b, fit(a, "BCAPR"))).mean(1)))
     challenge(train, test, old.fit)
+    print("post hoc")
+    for d, tag in [(test, "test"), (may, "May"), (data(source, TEST, 100_000), "offset")]:
+        for day in (old.MAY if tag == "May" else [None]):
+            sub = d if day is None else {k: vals[d["day"] == day] for k, vals in d.items()}
+            alternatives(sub, train, tag if day is None else day)
+            if tag != "May":
+                pooled(train, sub, beta)
+    for r in raw[0]["sw140b_Coda_25"]:
+        if 51 <= r.row <= 54:
+            print("clip 25", r.row, int(r.wearer), r.t, r.clicks[-1])
+
+
+
+def alternatives(d, train, tag):
+    """Post-score diagnostic. Cross the training and issue policies."""
+    m = d["kept"]
+    y = d["y"]
+    print(tag, "restored ticks, hits", sum(~m), sum(y[~m]))
+    for i in np.flatnonzero(~m & (y == 1)):
+        print("restored hit", d["clip"][i], d["time"][i], d["row"][i])
+    for policy, select in [("restricted", train["kept"]), ("all", slice(None))]:
+        b = fit(train, "CA", select)
+        l = losses(d, b)
+        x = l["C"] - l["A"]
+        print("fit", policy, f"slope {b['A'][-1]:+.6f}", "gain restricted, all, restored",
+              fmt([daily(d, x, sub).mean() for sub in (m, None, ~m)]))
+
+    def side(a):
+        w, n = a["WN"].T
+        u = a["U"][:, 0]
+        return dict(C=a["C"], A=a["A"], L=a["L"], y=a["y"],
+                    W=np.column_stack((a["C"], w)), N=np.column_stack((a["C"], n)),
+                    X=np.column_stack((a["C"], w, u)),
+                    Z=np.column_stack((a["C"], ~a["kept"], u)))
+
+    b = fit(side(train), "CALWNXZ")
+    x = side(d)
+    l = losses(x, b)
+    l["I"] = losses({"I": x["X"], "y": y}, {"I": b["L"]})["I"]
+    for a, c in ["CW", "CN", "WL", "NL", "XL", "IL", "XI", "AZ", "ZL"]:
+        v = daily(d, l[a] - l[c])
+        print(a+c, f"{v.mean():+.6f}", int(sum(v > 0)), fmt(v))
+
+
+def pooled(train, test, beta):
+    """All replacements keep the same regularization and the B design."""
+    def side(d):
+        q = np.column_stack((d["B"], d["any"], d["first"], d["last"], d["G"]))
+        return dict(B=d["B"], P=d["P"], J=d["J"], y=d["y"], D=q,
+                    E=np.column_stack((q, d["V"])),
+                    X=np.column_stack((d["B"], d["any"])),
+                    Y=np.column_stack((d["B"], d["first"])),
+                    Z=np.column_stack((d["B"], d["last"])),
+                    M=np.column_stack((d["B"], d["expected"])),
+                    T=np.column_stack((d["B"], d["expected"], d["V"])))
+
+    y = test["y"]
+    x = side(test)
+    l = losses(x, fit(side(train), "BPJDEXYZMT"))
+    l["I"] = losses({"I": x["J"], "y": y}, {"I": beta["P"]})["I"]
+    # Expected loss at the frozen P coefficients for all k-subsets.
+    z = (test["B"] @ beta["P"][:-3])[:, None] + OPTIONS @ beta["P"][-3:]
+    l["S"] = (test["assignment"]*(np.logaddexp(0, z)-z*y[:, None])).sum(1)
+    for a, b in ["BX", "BY", "BZ", "XP", "YP", "ZP", "DE", "JP", "JI", "IP",
+                 "BM", "MP", "MT", "SP"]:
+        g = daily(test, l[a]-l[b])
+        print(a+b, f"{g.mean():+.6f}", int(sum(g > 0)), fmt(g))
+    mismatch = (test["V"] != test["G"]).any(1)
+    mobile = (test["assignment"] > 0).sum(1) > 1
+    print("mobile positives: tag time_us anchor_line V WN fixed_loss_cost")
+    for i in np.flatnonzero(mobile & (y == 1)):
+        print(test["clip"][i], test["time"][i], test["row"][i], *test["V"][i],
+              *test["WN"][i], f"{l['S'][i]-l['P'][i]:+.6f}")
+    print("ticks positives contributions BP JP SP")
+    for name, mask in [("positive", y == 1), ("negative", y == 0), ("mobile", mobile),
+                       ("locked", ~mobile), ("same", ~mismatch), ("different", mismatch)]:
+        print(name, sum(mask), sum(y[mask]),
+              fmt([daily(test, (l[k]-l["P"])*mask).mean() for k in "BJS"]))
 
 
 def challenge(train, test, fit):

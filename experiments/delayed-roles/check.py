@@ -1,7 +1,7 @@
-"""Second reconstruction. Run python3 -I experiments/hidden-second/check.py INPUT_DIR.
+"""Second reconstruction. Run python3 -I experiments/delayed-roles/check.py INPUT_DIR.
 
 Enumerate a complete tick grid per recorder and solve the penalized likelihood
-equations. Q adds any opening to B. M adds two recent role flags to C.
+equations. O adds any opening to B. L adds two recent role flags to C.
 The May check needs xlrd and reads durations directly from FLAC STREAMINFO.
 """
 import csv
@@ -34,7 +34,7 @@ def micros(x):
     return round(float(x)*SEC)
 
 
-def sources(folder):
+def sources(folder, options):
     limits = verified(HERE/"behaviour-labels/deployments.csv", BOUNDS)
     with limits.open() as f:
         bounds = {r["tag"][-4:]: (micros(r["on_whale_s"]), micros(r["off_whale_s"]))
@@ -60,10 +60,10 @@ def sources(folder):
             ipi = [micros(x) if 0 < x < 20 else 0 for x in pulses]
             calls[tag].append((start, int(float(r["Focal"])), times, ipi))
     for tag in TRAIN + TEST:
-        yield tag, schedule(calls[tag], bounds[tag][1])
+        yield tag, schedule(calls[tag], bounds[tag][1], options[tag])
 
 
-def schedule(rows, end):
+def schedule(rows, end, options=None):
     # Generate the entire clock. Search only already revealed starts for the anchor.
     rows.sort(key=lambda row: row[0])
     starts = np.array([r[0] for r in rows], dtype=np.int64)
@@ -102,6 +102,8 @@ def schedule(rows, end):
     role = np.zeros((len(t), 2))
     for i, n in enumerate(k):
         ref = refs[n]
+        if options is not None:
+            pulse_subsets(options, i, t[i], ref, click[c[i]:b[i]], rows[g[i]:f[i]])
         if ref is not None:
             valid = [p for _, p in click[c[i]:b[i]] if p]
             info[i] = min(5, len(valid)), min(5, sum(abs(2*p-ref) > 200000 for p in valid)), 1
@@ -114,7 +116,7 @@ def schedule(rows, end):
     B = np.column_stack([base, info])
     return y, dict(C=base, A=np.column_stack([base, f > g]), B=B,
                    P=np.column_stack([B, split]), R=np.column_stack([B, role]),
-                   Q=np.column_stack([B, f > g]), M=np.column_stack([base, role]))
+                   O=np.column_stack([B, f > g]), L=np.column_stack([base, role]))
 
 
 def train(data):
@@ -145,7 +147,7 @@ def boundary_check():
     z, b = make(1)
     assert list(y) == list(z) == [1, 0]
     assert a["A"][0, -1] == 1
-    assert all(np.array_equal(a[name], b[name]) for name in ("C", "A", "B", "P", "Q"))
+    assert all(np.array_equal(a[name], b[name]) for name in ("C", "A", "B", "P", "O"))
     assert not np.array_equal(a["R"], b["R"])
 
 
@@ -192,11 +194,67 @@ def may(folder):
         yield book.stem, schedule(calls, frames*SEC//rate)
 
 
+def pulse_subsets(options, i, t, ref, clicks, starts):
+    """Keep every occurrence of a pulse, even when values repeat."""
+    from collections import Counter
+    from itertools import combinations
+
+    def kind(p):
+        return 2 if not p or ref is None else int(abs(2*p - ref) <= 200000)
+
+    m, k = len(clicks), len(starts)
+    if not 0 < k < m:
+        return
+    classes = [kind(p) for _, p in clicks]
+    counts = Counter(tuple(int(j in choice) for j in range(3))
+                     for choice in combinations(classes, k))
+    if len(counts) > 1:
+        options.append((i, int(t), m, k, counts))
+
+
+def subset_scores(data, weights, options):
+    """Average loss using the fitted P coefficients. The refits are separate."""
+    for tag in TRAIN + TEST:
+        y, x = data[tag]
+        soft = x["P"][:, -3:].copy()
+        for i, _, _, _, counts in options[tag]:
+            assert tuple(soft[i]) in counts
+            soft[i] = np.average(list(counts), axis=0, weights=list(counts.values()))
+        x["M"] = np.column_stack([x["B"], soft])
+        x["T"] = np.column_stack([x["M"], x["P"][:, -3:]])
+    extra = {t: (y, {key: x[key] for key in ("M","T")}) for t, (y,x) in data.items()}
+    weights.update(train(extra))
+    print("V varies: clocks, hits, assignment loss minus P (all, positive), BM, MT")
+    totals = []
+    for tag in TEST:
+        y, x = data[tag]
+        coefs = weights["P"]
+        actual = x["P"] @ coefs
+        difference = np.zeros(len(y))
+        hits = 0
+        for i, t, m, k, counts in options[tag]:
+            v = x["P"][i, -3:]
+            alt = actual[i] + (np.array(list(counts)) - v) @ coefs[-3:]
+            loss = np.logaddexp(0, (1-2*y[i])*alt)
+            difference[i] = (np.average(loss, weights=list(counts.values()))
+                             - np.logaddexp(0, (1-2*y[i])*actual[i]))
+            if y[i]:
+                hits += 1
+                print("positive", tag, t, m, k, v.astype(int), dict(counts), difference[i])
+        gains = compare([data[tag]], weights, ["BM","MT"])[-1]
+        values = np.array([1000*difference.mean(), 1000*(y @ difference)/len(y), *gains])
+        print(tag, len(options[tag]), hits, values)
+        totals.append(values)
+    print("mean by date", np.mean(totals, axis=0))
+
+
 def report(folder):
     boundary_check()
-    data = dict(sources(folder))
+    options = defaultdict(list)
+    data = dict(sources(folder, options))
     weights = dict(train(data))
-    pairs = ["BP", "CA", "BR", "QP"]
+    subset_scores(data, weights, options)
+    pairs = ["BP", "CA", "BR", "OP"]
     print("n hits, flags and hits [any different similar unknown wearer other], gains", pairs)
     results = []
     for tag in TRAIN + TEST:
@@ -222,10 +280,10 @@ def report(folder):
         assert len(clips) == 17
         print("May: CA and C to C + roles")
         for tag, batch in clips.items():
-            print(tag, *compare([batch], weights, ["CA","CM"]))
+            print(tag, *compare([batch], weights, ["CA","CL"]))
         for prefix in ["sw140", "sw143"]:
             batch = [v for k, v in clips.items() if k.startswith(prefix)]
-            print(prefix, *compare(batch, weights, ["CA","CM"]))
+            print(prefix, *compare(batch, weights, ["CA","CL"]))
 
 
 if __name__ == "__main__":

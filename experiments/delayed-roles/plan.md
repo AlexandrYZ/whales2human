@@ -120,7 +120,7 @@ An inconclusive result leaves listener behavior open. Next test needs
 untouched dates, time-stamped recognition and independent caller labels.
 
 Replay from the root with Python, NumPy and SciPy:
-`python3 -I experiments/hidden-second/run.py "$D"`, external D as in #794.
+`python3 -I experiments/delayed-roles/run.py "$D"`, external D as in #794.
 
 ## Adversarial checks fixed before new scores
 

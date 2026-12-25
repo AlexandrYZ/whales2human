@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Synthetic date-level calibration for hidden-second, using NumPy alone.
+"""Synthetic date-level calibration for delayed-roles, using NumPy alone.
 
-Run with python3 -I experiments/hidden-second/calibration.py. No inputs or project modules are read.
+Run with python3 -I experiments/delayed-roles/calibration.py. No inputs or project modules are read.
 Dates are independent. Contrasts have equal expected gains, unit marginal
 standard deviations and within-date correlation 0.5. All support and
 sensitivity requirements outside the date scores are assumed satisfied.

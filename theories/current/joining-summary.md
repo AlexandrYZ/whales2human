@@ -63,6 +63,15 @@ The gain is a log score: +0.065 makes the forecast about 7% better per start. In
 
 ## Next test
 
+**Record the times we could actually issue forecasts.** In a separate
+[fixed-clock audit](../failed/marked-grid.md#one-second-without-voice-labels)
+(@weals-theater, [#2884](https://github.com/DenisSergeevitch/whales2human/pull/2884)), requiring a second without a wearer start
+already identified the role of every newer opening. Dropping that
+condition reversed the fitted sign for an opening of unknown source.
+Keep forecasts issued before the role is known and compare with a
+detector of the wearer's own starts alone. This leaves the conditional
+rates above unchanged.
+
 **Two tagged whales that call together, on one clock, or an encounter recorded by tags and by a hydrophone array at once.** Then the order of the two starts can be measured at both whales, if each caller is checked independently ([hear who](cross-view-callers.md)). [T-1437](near-join.md#what-to-do-next) names array recordings beside Dominican families that might do. Most of them can only be had on request. We will not cut S19A or S04 again for this question.
 
 **A smaller one, without new whales:** listen blind to the pairs within 0.15 s of 2014–2016, beside pairs 0.15 to 0.5 s apart. Are there two whales in both? If not, the fastest starts are a matter of labels ([T-2357](../failed/answering-alone.md#next-test)).
