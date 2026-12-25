@@ -14,7 +14,7 @@ DORSAL = {"LD", "RD"}
 DIVE = {"F", "NNF", "ESCF", "FF", "ESF", "SLOWF", "NN1F", "NN2F", "FFF", "NNF FCF", "NNFFCF"}
 LOUD = {"LOB", "LOBTAIL", "F - LOB", "F- LOB", "FCLOB", "BREACH", "JAW OPEN BREACH"}
 QUIET = {"SF", "RSF", "LSF", "NNSF", "FCSF", "ESCSF", "SFSF", "NNSFFCSF", "D SF", "D/SF",
-         "FCRSF", "SF?", "SIDE", "HEAD", "HEADS", "HEAD??", "D HEAD", "CALF HEAD", "SPYHOP",
+         "FCRSF", "SF?", "SIDE", "HEAD", "HEADS", "HEAD??", "D HEAD", "CALF HEAD", "FCHEAD", "SPYHOP",
          "ROLL", "NNROLL", "FCROLL"}
 UNKNOWN = {"", "0", "UNID", "9999"}
 KINDS = ("dive", "dorsal", "other", "missing")

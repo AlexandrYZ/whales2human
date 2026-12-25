@@ -15,7 +15,7 @@ from zipfile import ZipFile
 
 DIGEST = "10b03068bc973250912de0b312e4845053d4be6cf3f2c62ac65d247fe7d1a30f"
 SPLASH = set("LOB|LOBTAIL|F - LOB|F- LOB|FCLOB|BREACH|JAW OPEN BREACH".split("|"))
-QUIET = set("SF|RSF|LSF|NNSF|FCSF|ESCSF|SFSF|NNSFFCSF|D SF|D/SF|FCRSF|SF?|SIDE|HEAD|HEADS|HEAD??|D HEAD|CALF HEAD|SPYHOP|ROLL|NNROLL|FCROLL".split("|"))
+QUIET = set("SF|RSF|LSF|NNSF|FCSF|ESCSF|SFSF|NNSFFCSF|D SF|D/SF|FCRSF|SF?|SIDE|HEAD|HEADS|HEAD??|D HEAD|CALF HEAD|FCHEAD|SPYHOP|ROLL|NNROLL|FCROLL".split("|"))
 CUE = SPLASH | QUIET
 DIVE = set("F|NNF|ESCF|FF|ESF|SLOWF|NN1F|NN2F|FFF|NNF FCF|NNFFCF".split("|"))
 ADULT = {"A", "AA", "M", "MA"}
@@ -128,13 +128,13 @@ def actor_at(bout):
     return None
 
 
-def legacy(days, opportunities, grids, horizon, initial_actor=False):
+def legacy(days, opportunities, grids, horizon, initial_actor=False, named_only=False):
     strata = defaultdict(list)
     chance = []
     for day, kind, b in opportunities:
         log, t = days[day], b[0].second
         actor = actor_at(b)
-        if initial_actor and actor is None:
+        if (initial_actor or named_only) and actor is None:
             continue
         excluded = {actor.whale} if initial_actor else {r.whale for r in b}
         before = bool(log.old_count(t, -horizon - 1, -1, excluded))
@@ -152,7 +152,7 @@ def legacy(days, opportunities, grids, horizon, initial_actor=False):
     quiet = sum(sum(kind == "splash" for kind, _ in pool)
                 * mean(n for kind, n in pool if kind == "quiet")
                 for pool in strata.values() if any(kind == "quiet" for kind, _ in pool))
-    print(f"legacy {horizon}s initial_actor={initial_actor}: {seen} vs pooled {pooled:.3f}, "
+    print(f"legacy {horizon}s initial_actor={initial_actor} named_only={named_only}: {seen} vs pooled {pooled:.3f}, "
           f"quiet-only {quiet:.3f}; chance n={len(chance)} "
           f"{sum(a for a, _ in chance)} vs {sum(b for _, b in chance):.3f}")
 
@@ -174,6 +174,21 @@ def cut(log, t, actor, broad=False, lag=0):
             eligible.pop(row.whale, None)
     prior = any(r.part in DIVE and r.age in ADULT and r.whale != actor.whale for r in pre)
     return eligible, (actor.age in ADULT, len(eligible) > 1, prior), pre
+
+
+def check_cutoff(days, events):
+    """Deleting every post-anchor photograph cannot change the observed roster."""
+    checked = 0
+    for day, _, bout in events:
+        actor = actor_at(bout)
+        if actor is None:
+            continue
+        log, t = days[day], actor.second
+        truncated = Day(log.rows[:bisect_right(log.times, t)])
+        if cut(log, t, actor) != cut(truncated, t, actor):
+            raise AssertionError("later photographs changed a fixed opportunity roster")
+        checked += 1
+    print(f"Fixed opportunities passing future-row deletion check: {checked}")
 
 
 def documented(pre, actor):
@@ -376,9 +391,15 @@ def main():
     ranges = [{d for d, k, _ in events if k == kind} for kind in ("splash", "quiet")]
     print("Original opportunities", Counter(k for _, k, _ in events),
           "days", [len(x) for x in ranges], "shared", len(ranges[0] & ranges[1]))
+    if Counter(k for _, k, _ in events) != {"splash": 53, "quiet": 131}:
+        raise AssertionError("published opportunity count differs")
+    if [len(x) for x in ranges] != [40, 87]:
+        raise AssertionError("published opportunity dates differ")
     for width in (300, 900):
-        for initial_actor in (False, True):
-            legacy(days, events, grids, width, initial_actor)
+        legacy(days, events, grids, width)
+        legacy(days, events, grids, width, named_only=True)
+        legacy(days, events, grids, width, initial_actor=True, named_only=True)
+    check_cutoff(days, events)
     records, pairs, cases, rejected = cohort(days, events, grids, chances=True)
     describe("Primary roster", records, cases, rejected)
     original_support = [r["legacy_minutes"] for r in cases if "legacy_minutes" in r]
@@ -389,10 +410,10 @@ def main():
     inference("Same-day minutes", pairs, paired)
     checks = (
         ("all clusters", events, dict(broad=True)),
-        ("lag −160 s", events, dict(lag=-160)),
+        ("lag -160 s", events, dict(lag=-160)),
         ("lag +160 s", events, dict(lag=160)),
         ("omit known split clocks", [r for r in events if not split_clock(r[0])], {}),
-        ("later 5–15 minutes", events, dict(start=300, end=900)),
+        ("later 5-15 minutes", events, dict(start=300, end=900)),
     )
     for label, selected, options in checks:
         alt, _, details, filtered = cohort(days, selected, grids, **options)
