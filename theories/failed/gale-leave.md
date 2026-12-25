@@ -80,6 +80,7 @@ The answer holds for the seven recorders together. Taken one by one they range f
 - **A tenth is not excluded**, nor is an absence after the rare strongest storms.
 - **A loss that lasts two weeks or more stays open.** The usual value then sinks with the whales, and the planned test sees only part of the loss. This was not said in the plan.
 - **The wind is modelled**, not measured at the recorder. The model may miss short gusts and the peak of a storm.
+- **One storm alone cannot be judged, and an absence during the storm gets no verdict.** *Added 25 December 2026.* [T-2865](https://github.com/DenisSergeevitch/whales2human/pull/2865) (open) ran this rule on sperm whales that vanished for about six days during one naval exercise, with the exercise in the place of a gale. In the three days after it 31% were missing and the answer was "undecided", because one event scatters too much. The absence itself lay inside the exercise, where this rule prints a loss (96% there) but gives no verdict. The rule is not blind to an absence of days: with some 16 single bursts at least nine days apart, and 148 hours of silence after three quarters of them, it printed a loss in all of the made-up sets, and in none with nothing planted. This page asks about 516 gales together, so its verdict stays.
 - **One coast, three winters.** The result need not hold for the Gulf of Mexico or for calves and mothers at the surface.
 - The table does not name its time zone. Moving it by 5 hours changes the number by up to 4 points.
 
