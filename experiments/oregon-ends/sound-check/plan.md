@@ -2,7 +2,7 @@
 
 Written on 25 December 2026, after the score of [T-2782](../../../theories/failed/oregon-ends.md) and before any sound was read again. The maintainer asked for this check: no end of a track had been compared with the sound, and a tracker that loses whales also gives a null. Claude designed it and carries it out.
 
-**Status:** the sample and the rules are fixed. The sound has not been fetched again. The archive's `robots.txt` turns away automated access while its help page describes a program download, so this waits for a decision.
+**Status:** @solucas1 allowed one more reading of 140 slots by program. They were fetched on 25 December, one file at a time ([fetch.py](fetch.py)), after the first version of this plan was public. The SHA-256 values are those of the first reading.
 
 **Which ends** ([sample.py](sample.py), seed 2782, [sample.csv](sample.csv)). The unit is the end of a pair, counted once for every pair it enters, as in the score: 2,534.
 
@@ -24,8 +24,8 @@ Written on 25 December 2026, after the score of [T-2782](../../../theories/faile
 
 | Class | Rule |
 | --- | --- |
-| Real | b at least 3/5, a at most 1/6. An end within 150 s of ours counts, as for the planted hunts |
-| Lost | b at least 3/5, a at least 3/6: the whale went on |
+| Real | b at least 2/5, a at most 1/6. An end within 150 s of ours counts, as for the planted hunts |
+| Lost | b at least 2/5, a at least 3/6: the whale went on |
 | Late | b at most 1/5, but there earlier in the window: our track ran on |
 | Neighbor | clicks go on at the delay with another pace or level |
 | Cannot tell | everything else |
@@ -35,3 +35,11 @@ Written on 25 December 2026, after the score of [T-2782](../../../theories/faile
 **What follows from it.** Share of false ends: everything but "real", weighted by stratum, with its upper 95% limit. [worlds.py](worlds.py) says how the +8 of the Gulf would look if that share of ends were false and such whales showed no habit at all. f* is the largest share at which an upper end of 3.2 or less comes out in at most 5% of 1,000 worlds and the middle lies above 3.2. In steps of 5% that is **30%** ([worlds.txt](worlds.txt), run before any sound was read again: at 35% the middle is 3.2). If the upper limit of the measured share is below f*, "not as the Gulf suggested" stands. If not, the page changes to **undecided**. Pairs in which both ends are false within 150 s of each other are counted by themselves: common noise can make those, and they would add near ends, not hide them.
 
 **What it cannot show.** Whether the program fails more often just when two whales stop together. A pause of more than 330 s after which the whale goes on.
+
+## Mended on the spent day, before any window of the sample was looked at
+
+- **The program:** [gcc.py](gcc.py) (arrivals, clock), [ridge.py](ridge.py) (follows a delay), [targets.py](targets.py) (the blind list), [join.py](join.py) (classes, weights). The clock comes out as one straight line through all eight files, with 99% of the pings within 0.02 ms.
+- **First mending, a fault of the copies:** of the first 24 copies that stop, 20 were found. The others had drifted by up to 0.3 ms into a real whale. They now drift by 0.05 ms and lie further from real whales.
+- **Second mending, a limit:** b from 3/5 to 2/5. A copy at the floor of the tracker pauses so often that some true ends fell between the classes.
+- **Dropped:** intervals need not be even to 20%. Two arrivals of one click, by way of the surface, broke that. They must be 0.28 to 1.7 s long in half of cases.
+- **Result** ([plants.txt](plants.txt), 96 copies): 30 of 32 stops found within 150 s (94%, 90% asked for). Of the 64 others 3 were called stopped (4.7%, at most 5% allowed). **Passed.** With the final classes all 32 stops are "real" and one of the 64 others is. A neighbor 0.03 to 0.05 ms away that clicks on hides a true end almost always, so such an end is counted as false: the share of false ends errs upwards.
