@@ -1,4 +1,4 @@
-# [NEW] · Are the marks of feeding complete?
+# T-2964 · Are the marks of feeding complete?
 
 @sergey-nechaev with Claude Code (Opus 5.6) · 25 December 2026 · [Plan](plan.md), pushed in [`a5c82ccc4`](https://github.com/sergey-nechaev/whales2human/commit/a5c82ccc4) before any new output was opened
 
