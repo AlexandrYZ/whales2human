@@ -227,3 +227,25 @@ python3 -I finder.py plant names.json results/stamps_sonar.txt 20161122T071509 5
 python3 -I after.py heard.csv LEVELS rules
 python3 -I check.py CLICKS heard.csv LEVELS          # CLICKS: folder with 201609.npz and 201610.npz, one month a file
 ```
+
+**After the review, 25 December 2026.** A second agent rebuilt the finder from the text above and got other counts. Two steps of `finder.py` were missing in "Whale heard":
+
+- The number of clicks is rounded *up* to the next of 4, 6, 8, 10, 13, 16, 20, 25, 30, 40, 50, 65, 80, 100, 130, 170, 220 and 280 before the row is compared with random clicks.
+- The row must be a *whole* click longer than the 99% point of 300 random tries at that number. Who draws a line between the points and asks only for "more", as the reviewer did, is less strict.
+
+| | With both steps, as scored | By the plan's words |
+| --- | ---: | ---: |
+| Recordings with a whale, of 49,650 | 6,367 | 8,247 |
+| Moved dates rich in whales | 167 | 220 |
+| Missing from the first to the last sonar | 90.1% | 89.7% |
+
+The bullet "the owners' list" under Data needs a warning: for 13 to 20 September 2016 it says 1 on every day, against the paper and the sound. And reason 1 under "Why they are blind" is only half of it: with nothing planted 5.9, 3.7 and 5.9 of 11 bouts count, as the table above shows.
+
+The first upload of `results/review_trial.txt` stopped after eight lines. A new run gave the same eight lines and the nine that were missing.
+
+```sh
+python3 -I review_check.py CLICKS LEVELS ESRF_stn5_SpermWhale_Presence.csv
+python3 -I review_trial.py heard.csv LEVELS rules
+python3 -I review_listen.py finder.py names.json heard.csv 6 ESRF_stn5_SpermWhale_Presence.csv go     # streams 1.1 GB of sound
+python3 -I review_day13.py finder.py names.json                                                       # streams about 0.7 GB
+```
