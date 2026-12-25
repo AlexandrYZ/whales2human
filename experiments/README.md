@@ -52394,7 +52394,7 @@ python3 -I sun_check.py "$D/monicet"
 python3 -I hours.py trials "$D/monicet" "$D/futurismo" 400 11
 ```
 
-Expect `ANSWER: NO` and `1.09 (0.84 to 1.39)` for the first table, `ANSWER: CANNOT TELL` and `1.29 (0.84 to 2.00)` for the second, and `recount 756 211 [240, 1694, 270, 1683] 1.087 [0.85, 1.39]`. Everything but `trials` (a few minutes) takes seconds. Fixed seeds, no manual step. In `supply` the order inside the braces may differ from run to run. The ship surveys are served live, so their row can change.
+Expect `ANSWER: NO` and `1.09 (0.84 to 1.39)` for the first table, `ANSWER: CANNOT TELL` and `1.29 (0.84 to 2.00)` for the second, and `recount 756 211 [240, 1694, 270, 1683] 1.087 [0.85, 1.39]`. Everything but `trials` (a few minutes) takes seconds. Fixed seeds, no manual step. In `supply` the order inside the braces may differ from run to run. The ship surveys are served live, so their row can change. On 25 December 2026 the second archive came down again with its checksum; the server of the first answered with error 503, so its link was not tried again to the end. The data set also has a [page at GBIF](https://www.gbif.org/dataset/a61223ac-8660-40ec-9e66-977400a68725).
 
 ## Day talk
 
