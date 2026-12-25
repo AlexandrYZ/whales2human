@@ -55465,3 +55465,15 @@ python3 -I $E/mates.py worlds 100 7 "halves 2 km apart,boat stays with a cluster
 
 Expect `mates 52.6, non-mates 46.4, difference +6.2 (-11.1 to +23.4)` and `VERDICT: no`. The made-up seas take over an hour in all, the rest some minutes. Their label "yes, beyond habit" in `worlds.txt` was renamed by hand before the score. `after.txt` and `check.txt` say "each pair one vote" in places: that is each pair of dives. Fixed seeds, no other manual step.
 
+
+## T-2818 Calibration of isolated wearer-joining comparisons
+
+[Result](../theories/current/wearer-join-isolation.md) · [Frozen plan](recheck-wearer-join-isolation/plan.md) · [Per-world aggregates](recheck-wearer-join-isolation/results.json)
+
+The original replay gives 930 guarded wearer starts and lag/lead ratios of 1.556 under the symmetric guards and 1.088 after isolating controls. The paired calibration gives 62/64 valid worlds, 62/64 positive increments after count matching and 0/64 with attenuation above the frozen quarter-increment threshold. Use Python 3.11+ and NumPy. These commands check both external file digests. The checker can take a saved scorer JSON via `--score` to avoid rerunning the primary fit before reconstructing the panels.
+
+```sh
+python -I experiments/recheck-wearer-join-isolation/score.py PATH/retag.csv PATH/DominicaCodas.csv
+python -I experiments/recheck-wearer-join-isolation/check.py PATH/retag.csv PATH/DominicaCodas.csv
+```
+
