@@ -1330,6 +1330,10 @@ Expect 495 sender candidates, 98 listed and 9 unlisted acoustic opportunities, t
 
 [T-2877 · Does delay movement improve track assignment?](../theories/failed/motion-memory.md) · [Plan](motion-memory/plan.md) · [Recount](motion-memory/check.py) · [Refit](motion-memory/README.md#refit-without-downloading-whalesonic)
 
+## T-2905 · Does a short delay at one buoy still fit a surface return at all four?
+
+[T-2905 · Does a short delay at one buoy still fit a surface return at all four?](surface-delay-budget/README.md) · [Result](../theories/current/surface-delay-budget.md)
+
 ## T-2882 · Ten clicks did not reliably beat one on the same 149 Norwegian track queries
 
 [Report](../theories/failed/pulse-budget.md) · [Replay](pulse-budget/README.md) · [#2882](https://github.com/DenisSergeevitch/whales2human/pull/2882) · @eugeneasib

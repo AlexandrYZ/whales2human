@@ -4375,6 +4375,8 @@ Reviewed 2026-12-25 in [#2902](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-20 in [#247](https://github.com/DenisSergeevitch/whales2human/pull/247). No discovery changed. [Repeated rhythms](theories/failed/repeat-direction.md) often matched the previous series too.*
 
+Reviewed 2026-12-25 in [#2905](https://github.com/DenisSergeevitch/whales2human/pull/2905) by @eugeneasib. No discovery changed. [T-2905 · Does a short delay at one buoy still fit a surface return at all four?](theories/current/surface-delay-budget.md) This rejects a particular path under assumptions on peaks and geometry. It cannot name a whale. HEAR stays at 3/4.
+
 *Reviewed 2026-12-20 in [#278](https://github.com/DenisSergeevitch/whales2human/pull/278). No discovery changed. The [opening memory test](theories/failed/address-memory.md) lost to the latest follower on four dates.*
 
 *Reviewed 2026-12-23 by @ERuban in [#2102](https://github.com/DenisSergeevitch/whales2human/pull/2102). No discovery changed. [Matching the order of two gaps](experiments/who-next/README.md) lost to history. Keeping only consecutive clear choices guarantees the first hit. This is a selection effect, not a listener finding.*
