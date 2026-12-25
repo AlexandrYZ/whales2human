@@ -100,6 +100,29 @@ def combinations(folder):
     return chosen, any_pair
 
 
+def exhaustive(pairs):
+    # A collision-free set can keep at most one edge incident to a given mark.
+    for side in (0, 1):
+        seen = set()
+        for xy in pairs:
+            key = xy[side]
+            if key in seen:
+                rest = [p for p in pairs if p[side] != key]
+                best = exhaustive(rest)
+                for x, y in pairs:
+                    if (x, y)[side] == key:
+                        best = max(
+                            best,
+                            1
+                            + exhaustive(
+                                [(a, b) for a, b in rest if a != x and b != y]
+                            ),
+                        )
+                return best
+            seen.add(key)
+    return len(pairs)
+
+
 def bounds(chosen, edges, w, e, r, body):
     def constraint(a, b):
         if body:
@@ -123,7 +146,14 @@ def bounds(chosen, edges, w, e, r, body):
                 left.add(x)
                 right.add(y)
         witness = max(witness, len(left))
-    assert limit == witness
+    if limit != witness:
+        best = max(
+            exhaustive([(x, y) for lower, u, x, y in pool if lower <= q <= u])
+            for _, q, _, _ in pool
+        )
+        assert witness <= best <= limit
+        print("greedy lower, distinct upper, exhaustive", witness, limit, best)
+        witness = best
     point = [constraint(a, b) for a, b in chosen]
     width = []
     for fraction in [0.75, 0.90, 1.0]:
