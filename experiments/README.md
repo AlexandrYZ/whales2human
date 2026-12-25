@@ -54376,11 +54376,11 @@ python3 -I $E/corrections.py $E/leaps.py $D trial 400
 
 Expect `chances  191 days 20  started 0.115  expected 0.107` and `VERDICT NO`. The score takes seconds, made-up worlds some minutes. Fixed seeds, no manual step. `after.txt` prints 7 of 8 for groups noted by two teams, which counts three events twice. Use the 4 of 5 of `corrections.txt`.
 
-## T-NEW Svalbard clock
+## T-2918 Svalbard clock
 
 [Result](../theories/failed/svalbard-clock.md) · [plan](svalbard-clock/plan.md) · [program](svalbard-clock/score.py), [output](svalbard-clock/result.json) · [made-up tables](svalbard-clock/made_up.py), [error rates](svalbard-clock/error-rates.txt) · [second program](svalbard-clock/second.py), [output](svalbard-clock/second.txt) · [after the score](svalbard-clock/after.py), [output](svalbard-clock/after.txt) · [one row per day](svalbard-clock/days.csv). Python 3 with NumPy and SciPy.
 
-The input is `sperm_whale_vocal_presence_all_locations.xlsx` (5.6 MB) of [SNEW](../SOURCES.md#snew-svalbard-hours-with-sperm-whales), kept outside the repository. SHA-256 `b35de706a4ab89019afe37ff5c33139ce856267e5fbae0b97d6b21575196da4f`. [inputs.sha256](svalbard-clock/inputs.sha256) also lists the Alaska rows behind the made-up tables and the appendix and two figures of the paper and the metadata sheets of the two recorders, which we read after the score. The rules of the plan stand as they were. [Corrections](svalbard-clock/plan.md#corrections-after-the-score) are added below them. In the outputs "recorded" means "in the table", not that a recorder ran only then, and a "visit" is a sequence of hours with clicks, not a known stay of a whale.
+The input is `sperm_whale_vocal_presence_all_locations.xlsx` (5.6 MB) of [S2918S](../SOURCES.md#s2918s-svalbard-hours-with-sperm-whales), kept outside the repository. SHA-256 `b35de706a4ab89019afe37ff5c33139ce856267e5fbae0b97d6b21575196da4f`. [inputs.sha256](svalbard-clock/inputs.sha256) also lists the Alaska rows behind the made-up tables and the appendix and two figures of the paper and the metadata sheets of the two recorders, which we read after the score. The rules of the plan stand as they were. [Corrections](svalbard-clock/plan.md#corrections-after-the-score) are added below them. In the outputs "recorded" means "in the table", not that a recorder ran only then, and a "visit" is a sequence of hours with clicks, not a known stay of a whale.
 
 ```sh
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1

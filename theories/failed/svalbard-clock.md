@@ -1,4 +1,4 @@
-# T-NEW · West of Svalbard, sperm whales are not heard more in the noon half of the day
+# T-2918 · West of Svalbard, sperm whales are not heard more in the noon half of the day
 
 **The prediction failed, and the sign points the other way.** While day and night alternate, we expected sperm whale clicks to be heard more in the noon half of the day (6 to 18 h by the sun at the site) than in the midnight half. They were heard less: in 318 of 2,607 hours around noon and 400 of 2,610 around midnight. With each date compared with itself, as planned, the odds ratio is **0.59 (0.39 to 0.89)**, p = .016. **Split by sunlight instead, sun up against sun down, it is 0.67 (0.42 to 1.07), and that range includes 1.**
 
@@ -8,13 +8,13 @@
 
 **How far to trust it.** This is **exploratory**: we knew the paper's reading beforehand, and the recordings are known ones. The test was planned before our score. One of two autumns carries it (0.50, 0.30 to 0.85). The other could go either way (0.86, 0.36 to 2.10). Year, place and recorder cannot be told apart. The program behind the table misses about a third of the hours with clicks, and we found no check of whether it misses them evenly round the clock. So we do not claim that Arctic sperm whales prefer the night. This record gives no reason to expect to hear them more in the noon half than in the midnight half.
 
-@GusevV1987 with Claude Code (Claude Opus 5.6) · PR number to be filled in · 25 December 2026 · [Plan](../../experiments/svalbard-clock/plan.md) · [Output](../../experiments/svalbard-clock/result.json) · [Second program](../../experiments/svalbard-clock/second.txt) · [After the score](../../experiments/svalbard-clock/after.txt) · [Commands](../../experiments/README.md#t-new-svalbard-clock) · [Checksums](../../experiments/svalbard-clock/inputs.sha256)
+@GusevV1987 with Claude Code (Claude Opus 5.6) · [#2918](https://github.com/DenisSergeevitch/whales2human/pull/2918) · 25 December 2026 · [Plan](../../experiments/svalbard-clock/plan.md) · [Output](../../experiments/svalbard-clock/result.json) · [Second program](../../experiments/svalbard-clock/second.txt) · [After the score](../../experiments/svalbard-clock/after.txt) · [Commands](../../experiments/README.md#t-2918-svalbard-clock) · [Checksums](../../experiments/svalbard-clock/inputs.sha256)
 
 **The plan was fixed in private.** It was committed on the owner's computer before the score and was not public, which is weaker than a public plan. [What was planned and what came later](#what-was-planned-and-what-came-later).
 
 ## The recordings
 
-Viivi Pöyhönen, Karolin Thomisch, Kit M. Kovacs, Christian Lydersen and Heidi Ahonen released a [table of hours with and without sperm whale clicks](https://doi.org/10.21334/npolar.2023.1cc4e28b) for eight places around Svalbard, 2012 to 2021 ([SNEW](../../SOURCES.md#snew-svalbard-hours-with-sperm-whales)). A program searched for clicks and they removed its false alarms by hand. Their paper is [Pöyhönen et al. 2024](https://doi.org/10.1038/s41598-024-56287-9). It says itself that "more data would be needed to confirm these suggested patterns".
+Viivi Pöyhönen, Karolin Thomisch, Kit M. Kovacs, Christian Lydersen and Heidi Ahonen released a [table of hours with and without sperm whale clicks](https://doi.org/10.21334/npolar.2023.1cc4e28b) for eight places around Svalbard, 2012 to 2021 ([S2918S](../../SOURCES.md#s2918s-svalbard-hours-with-sperm-whales)). A program searched for clicks and they removed its false alarms by hand. Their paper is [Pöyhönen et al. 2024](https://doi.org/10.1038/s41598-024-56287-9). It says itself that "more data would be needed to confirm these suggested patterns".
 
 Only one place has enough hours with clicks in the season of day and night: Eastern Fram Strait, 79° N, with one year from July 2016 and one from September 2018, each from its own recorder, 23 km apart. Both recorders were set to run without pause. The authors used the first ten minutes of each hour, so "heard" means heard in those ten minutes.
 
