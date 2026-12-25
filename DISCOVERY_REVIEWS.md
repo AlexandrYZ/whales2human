@@ -6,7 +6,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
-2026-12-24 · @ormeilu · [#2404](https://github.com/DenisSergeevitch/whales2human/pull/2404) · No discovery changed. [Click starts and descent order](theories/failed/dive-order.md). The two clocks select different hunts on reused records. No level change.
+2026-12-24 · @ormeilu · [#2404](https://github.com/DenisSergeevitch/whales2human/pull/2404) · No discovery changed. [T-2404 · Click starts and descent order](theories/failed/dive-order.md). One pair changes membership. [T-1328](theories/current/silence-or-schedule.md) remains open. No level change.
 
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*
 2026-12-23 · @weals-theater · [#1905](https://github.com/DenisSergeevitch/whales2human/pull/1905) · No discovery changed. [Off Hawaii only one of six apparent returns kept its direction assignment under both shifts](theories/current/island-returns.md). Only one apparent return survived both changes in direction, so the proxy cannot identify a listener.

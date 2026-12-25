@@ -90,11 +90,24 @@ def scan(tag, spans, tracks):
 
 def check(root, wear):
     raw, tracks = score.inputs(root, wear)
+    # Inspect unfiltered marks on the same verified file before any run screen.
+    third = 0
+    with (root / "clall.txt").open() as stream:
+        next(stream)
+        for line in stream:
+            if '"sw15_061a"' in line:
+                third += 1
+    print("061a rows outside the paired screen", third)
     groups = [g for sets in score.DAYS.values() for g in sets]
     runs = intervals(groups, raw)
     dep = {t: scan(t, r, tracks) for t, r in runs.items()}
     for tag, n in [("sw15_061c", 3), ("sw15_061b", 4)]:
         t = runs[tag][n - 1][0]
+        times = raw[tag][0]
+        k = np.searchsorted(times, t)
+        if k == 0 or times[k] != t:
+            raise ValueError("Check first mark and predecessor")
+        print(tag, "previous and first mark, gap", times[k - 1], t, t - times[k - 1])
         print(
             tag,
             n,

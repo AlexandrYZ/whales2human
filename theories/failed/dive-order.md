@@ -1,15 +1,15 @@
-# Two dives nearly together, two click starts four minutes apart
+# T-2404 · Do click starts and depth crossings select the same pairs?
 
 **On 2 March 2015 the two tags passed 30 m within 3.34 seconds on the
-nominal clocks. Their listed search runs began 252.35 seconds apart.**
+nominal clocks. Their first listed usual clicks were 252.35 seconds apart.**
 This pair qualifies for a comparison of hunts begun three to fifteen
-minutes apart only under the click definition. Seven other covered pairs
+minutes apart only when the first listed click defines the start. Seven other covered pairs
 stayed in the band. The two definitions cannot be used interchangeably.
 
-[#2404](https://github.com/DenisSergeevitch/whales2human/pull/2404) · @ormeilu with OpenAI Codex · exploratory audit of [T-1328](../current/silence-or-schedule.md),
+[#2404](https://github.com/DenisSergeevitch/whales2human/pull/2404) · @ormeilu with OpenAI Codex · exploratory follow-up to [T-1328](../current/silence-or-schedule.md),
 [T-1229](../current/companion-stop.md) and [T-1799](known-stop.md).
-[Plan before matching](../../experiments/dive-order/plan.md) d8bcab145 ·
-[post hoc checks](../../experiments/dive-order/notes.md).
+[Plan before matching](../../experiments/click-descent-lag/plan.md) d8bcab145 ·
+[post hoc checks](../../experiments/click-descent-lag/notes.md).
 
 ## Which pairs change?
 
@@ -48,22 +48,46 @@ and in the preceding ten minutes in 1/8 vs 1/7. Each selected B run was
 distinct. These are counts, without a new expected rate. T-1328's
 uncertain result stands.
 
+## Where the four minutes come from
+
+The full [S429C table](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+has **no rows of any kind** between the following marks. Times are
+seconds on each tag before the between-tag offset. We checked every row
+before filtering for usual clicks.
+
+| Tag | Previous mark | First mark in the run | Gap (s) | From 30 m to first mark (s) |
+| --- | ---: | ---: | ---: | ---: |
+| 061b | 10127.44 | 11480.78 | 1353.34 | 371.88 |
+| 061c | 6060.41 | 7394.59 | 1334.18 | 116.19 |
+
+Neither tag has a listed click between crossing 30 m and the first mark.
+The whales could have descended silently or clicks could have gone
+unannotated. The four minutes separate annotations. We cannot date
+the start of actual clicking or hunting from them.
+
+On 2 March the inherited [T-1799 clock groups](../../experiments/known-stop/plan.md#rebuild-the-denominator)
+pair 061b and 061c only. S429C also lists 17,618 marks for 061a. We
+have no offset for it in that reconstruction and did not screen either
+sequence against it. The third whale remains a possible source.
+
 ## Why this case matters
 
 After scoring, subtract each tag's own 30 m crossing from its first usual
 mark. On 061c the delay was **116.19 s**. On 061b it was **371.88 s**.
 At those marks the pressure depths were 156.76 and 493.26 m, close to
-the click table's 157.29 and 493.16 m. A fixed inter-tag offset cancels
-from the 255.69 s difference of delays. Moving B's clock by either
-30 s would still leave only the click lag inside the band. The few-second
+the click table's 157.29 and 493.16 m. Both depth measurements may
+derive from the same pressure stream. Agreement cannot independently
+validate the audio clock. A fixed inter-tag offset cancels
+from the 255.69 s difference of delays. Shifting B alone by ±30 s,
+for both its click and pressure timestamps, still leaves only the
+click lag of this pair inside the band. The few-second
 order itself is uncertain.
 
 All eight covered click selections had shorter signed 30 m lags. This
 pattern also appeared in seven of nine click lags from zero to under
 three minutes and all seven selected by 30 m. Selection, search strategy,
 missing marks, alignment within a tag and attribution of shared clicks
-could all matter. The pressure and click timestamps come from the same
-deployments. Pressure supplies a separate measurement, not new encounters.
+could all matter. All timestamps come from the same deployments.
 
 The run definitions look into the future. They cannot time an online
 warning. Neither the earlier last mark nor the 30.73 s gap establishes
@@ -81,7 +105,7 @@ and rdata 1.1.0 for the imported T-1799 module. Use an external ROOT.
   at f35af43, credit to the Dominica Sperm Whale Project and tag teams.
   No separate licence identified.
 * ROOT/S06 contains the eleven original prh10.mat pressure files for
-  [the tags in the plan](../../experiments/dive-order/plan.md) except 078d.
+  [the tags in the plan](../../experiments/click-descent-lag/plan.md) except 078d.
   [Jacobs et al. S06](../../SOURCES.md#s06-depth-and-posture) v2, CC BY 4.0.
 * WEAR is @yesetsissenov's [S1639B](../../SOURCES.md#s1639b-wear-intervals-for-surface-crossings)
   deployments.csv at e336059, a derived estimate of wear with no separate
@@ -89,10 +113,11 @@ and rdata 1.1.0 for the imported T-1799 module. Use an external ROOT.
   supplies clock conventions. No third-party rows included.
 
 ```sh
-python3 -IB experiments/dive-order/score.py "$ROOT" "$WEAR"
-python3 -IB experiments/dive-order/check.py "$ROOT" "$WEAR"
+python3 -IB experiments/click-descent-lag/score.py "$ROOT" "$WEAR"
+python3 -IB experiments/click-descent-lag/check.py "$ROOT" "$WEAR"
 ```
 
+The check also prints the unfiltered gaps and 061a count.
 Codex wrote and ran both programs. The first uses T-1799's reconstruction.
 The second shares input parsing, pins, wear limits and clock constants.
 It reconstructs runs with loops and scans pressure forward. Expect

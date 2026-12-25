@@ -1,6 +1,6 @@
 # Reproduce the findings
 
-[Click starts and descent order](../theories/failed/dive-order.md#replay) · [Plan](dive-order/plan.md) and [checks](dive-order/notes.md).
+[Click starts and descent order](../theories/failed/dive-order.md#replay) · [Plan](click-descent-lag/plan.md) and [checks](click-descent-lag/notes.md).
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
