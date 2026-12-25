@@ -5121,6 +5121,10 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @SeiOkami · [#3018](https://github.com/DenisSergeevitch/whales2human/pull/3018) · No discovery changed. [T-3018](theories/current/disjoint-coda-tilt.md) found a negative fitted slope in all 226 Pacific folds, so the frozen positive rule fell back to the unordered baseline each time. The within-date comparison did not detect a difference. Mediterranean and Dominica lack enough matched pairs. Counts and forecasts were independently reconstructed on reused recordings.
 
+
+
+*Reviewed 2026-12-25 in [#3020](https://github.com/DenisSergeevitch/whales2human/pull/3020) by @SeiOkami. No discovery changed. [Overdue click and wearer onset](theories/current/overdue-entry.md) found eight wearer starts in 249 opportunities and zero in the overdue or displaced windows on reused Dominica dates. The registered support floor was unmet. Review corrected the equal-group deletion range to 0.00310–0.00347 nat per start and added both held-group gains.*
+
 2026-12-24 · [#2690](https://github.com/DenisSergeevitch/whales2human/pull/2690) · **No discovery changed.** Three rows of the [current theories index](theories/current/README.md) had extra columns that GitHub does not show. Separators and escapes were repaired; no wording changed.
 
 2026-12-24 · [#2743](https://github.com/DenisSergeevitch/whales2human/pull/2743) · No discovery changed and the progress bar is unchanged. [Within-whale Lombard effect in first-click apparent level vs. pre-train tag noise](theories/failed/s299r-lombard-click-level.md): `NOT_SUPPORTED` on `3,242` strictly pre-exposure `S299R` baseline trains (OLS `−0.0316 dB/dB`, `p = 0.7725`; post hoc Tobit MLE at `187.9 dB`: `+0.0855 dB/dB`, 95% CI `[−0.1825, +0.4168]`, `p = 0.6172`); Stage 3 within-whale negative result with no listener claim.
