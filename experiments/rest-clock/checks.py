@@ -41,6 +41,18 @@ def alike(m, y, model=c.MODEL, by="sea", ref=None):
     return (out, out - h, out + h), p
 
 
+def per_sea(d):
+    """all moments: error taken off in each sea, dates alike as planned and minutes alike. Added after review"""
+    y = end(d)
+    plan = c.unseen(d, y, c.MODEL)
+    keep, c.each_date = c.each_date, lambda x: np.ones(len(x))
+    even = c.unseen(d, y, c.MODEL)
+    c.each_date = keep
+    for name, (p, q), w in (("dates alike as planned", plan, c.each_date(d)), ("minutes alike", even, np.ones(len(d)))):
+        v = {s: 1 - (w * (p - y) ** 2)[k].sum() / (w * (q - y) ** 2)[k].sum() for s in sorted(d.sea.unique()) for k in [(d.sea == s).to_numpy()]}
+        print(f"      by sea, {name}: " + ", ".join(f"{s} {x:+.1%}" for s, x in v.items()) + f"; above 0 in {sum(x > 0 for x in v.values())} of {len(v)}")
+
+
 EDGES = [7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 29, 34, 39, 49, 59, 89, 119, 9999]
 
 
@@ -82,6 +94,7 @@ elif sys.argv[2] == "after":
     for old in (8, 20, 25, 30):
         m = d[d.e >= old].reset_index(drop=True)
         line(f"   from {old} min, {m.groupby(['tag', 'rest']).ngroups} rests on {m.date.nunique()} dates, happened in {end(m).mean():.0%}", alike(m, end(m))[0])
+    per_sea(d)
     for a in (10, 20):
         m = d[d.e >= 25].reset_index(drop=True)
         line(f"   from 25 min, begins within {a} min, happened in {end(m, a).mean():.0%}", alike(m, end(m, a))[0])
@@ -138,7 +151,7 @@ else:
             for e in range(1, int(np.ceil(x))):
                 rows.append((w, f"{w} {int((u + e) // 720)}", w, n, e, x - e, x))
     d = pd.DataFrame(rows, columns="sea date tag rest e left length".split())
-    print("TEN WHALES OF THE GULF OF CALIFORNIA, 2007, by depth: from the end of one deep dive to the start of the next. Chosen after the score")
+    print("TEN WHALES OF THE GULF OF CALIFORNIA, eight tagged in 2007 and two in 2008, by depth: from the end of one deep dive to the start of the next. Chosen after the score")
     x = d.drop_duplicates(["tag", "rest"]).length
     print(f"   {len(x)} stays, 10, 25, 50, 75, 90%: {x.quantile([.1, .25, .5, .75, .9]).round(1).tolist()}")
     print("   chance that the next deep dive begins within 5 min, by minutes since the end of the last one, every minute alike (stays)")

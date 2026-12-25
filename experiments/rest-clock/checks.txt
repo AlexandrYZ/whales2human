@@ -33,6 +33,8 @@ CHOSEN AFTER THE SCORE. Error taken off
       from 20 min, 205 rests on 54 dates, happened in 11%: +10.4% (+4.3% to +16.6%)
       from 25 min, 98 rests on 46 dates, happened in 8%: -0.7% (-4.2% to +2.8%)
       from 30 min, 84 rests on 43 dates, happened in 7%: -1.0% (-3.7% to +1.8%)
+      by sea, dates alike as planned: Azores +25.5%, Delaware +19.1%, Dominica +14.3%, Gulf of Mexico +15.9%, Kaikoura +9.9%, Mediterranean +16.9%, Norway +24.0%; above 0 in 7 of 7
+      by sea, minutes alike: Azores +24.9%, Delaware +50.5%, Dominica +16.1%, Gulf of Mexico +31.7%, Kaikoura -11.6%, Mediterranean +37.2%, Norway -0.7%; above 0 in 5 of 7
       from 25 min, begins within 10 min, happened in 14%: -0.7% (-5.1% to +3.8%)
       from 25 min, begins within 20 min, happened in 24%: -1.2% (-6.9% to +4.5%)
    every date alike as planned, from 25 min: +19.6% (+9.6% to +29.7%)
@@ -56,7 +58,7 @@ CHOSEN AFTER THE SCORE. Error taken off
       its own: +5.3% (+2.2% to +8.4%)
       those of a whale of another date in the same sea, 20 draws: +0.2% (-2.5% to +1.8%)
    after a rest of 25 min or more the next one is as long in 32% of 87, after a shorter one in 9% of 597
-TEN WHALES OF THE GULF OF CALIFORNIA, 2007, by depth: from the end of one deep dive to the start of the next. Chosen after the score
+TEN WHALES OF THE GULF OF CALIFORNIA, eight tagged in 2007 and two in 2008, by depth: from the end of one deep dive to the start of the next. Chosen after the score
    2097 stays, 10, 25, 50, 75, 90%: [6.2, 7.0, 8.4, 11.6, 24.8]
    chance that the next deep dive begins within 5 min, by minutes since the end of the last one, every minute alike (stays)
       1-2: 0.16 (2097); 3-4: 0.51 (2093); 5-6: 0.69 (2067); 7-8: 0.66 (1580); 9-10: 0.52 (868); 11-12: 0.40 (565); 13-14: 0.32 (443); 15-19: 0.23 (356); 20-24: 0.20 (264); 25-29: 0.11 (206); 30-39: 0.12 (181); 40-59: 0.09 (138); 60-119: 0.06 (95); 120-9999: 0.05 (42)
