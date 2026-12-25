@@ -1,4 +1,4 @@
-"""after the first score: the same whales from two landers, 28 October to 16 November 2019 (AMAR384 and AMAR705, about 280 m apart).
+"""after the first score: the same whales from two landers, 28 October to 16 November 2019 (AMAR384 and AMAR705, 89 m apart by the archive).
 Every step from the sound with the finished rules. usage: two.py calib | two.py tracks k n [calib.json stem] | two.py compare [stem]"""
 import sys,glob,json,pickle; import numpy as np,pandas as pd,pipeline as P,finder,positions
 H=868.; X=pd.read_csv('../data/list/two-pairs.csv'); wrap=lambda x:np.angle(np.exp(1j*x)); ang=lambda a,b:float(np.degrees(np.arccos(np.clip(np.dot(a,b),-1,1))))
