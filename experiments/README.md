@@ -14,6 +14,12 @@ python -I experiments/recheck-pursuit-before-stroke-drop/check.py "$D/Supplement
 
 Expect 283 scored opportunities, 2 follow-up abstentions and equal-deployment log loss 1.250941 → 1.244356 nats. The independent check reports 285 issued opportunities. The case file includes all changed-loss cases with source locators and must stay outside the public tree.
 
+The post-review sensitivity drops 244a/245a and 255b/c from both training and testing, using the same pinned file. Expect 105 scores and log loss 1.340337 → 1.321384 nats.
+
+```sh
+python -I experiments/recheck-pursuit-before-stroke-drop/omit_affected.py "$D/Supplementary_data.Rdata"
+```
+
 [T-2846 · Watkins cross-pair ordinary track audit](watkins-track-crosscheck/README.md) · [Report](../theories/failed/watkins-track-crosscheck.md) · Full-match and [four-click prefix-only](watkins-track-crosscheck/README.md#four-click-prefix-follow-up) engineering gates failed on both main tapes; replay needs six pinned derived gzip tables only.
 
 [T-2873 · Peak spacing in paired recordings](../theories/failed/peak-spacing.md#replay) · [Plan](peak-spacing/plan.md) · [Results](peak-spacing/results.txt). Recount the 46 pairs with NumPy. Expect +0.2178 points and `retire`.

@@ -141,9 +141,9 @@ def observed(rows, i, stop, floor):
     return event(rows[i], rows[i+1], floor)
 
 
-def select(tags, offset, check_cutoff=False):
+def select(tags, offset, check_cutoff=False, pairs=PAIRS):
     cases, counts = [], {}
-    for first, second in PAIRS:
+    for first, second in pairs:
         group = first[:3]
         counts[group] = Counter()
         left = [replace(row, time=row.time + offset) for row in tags[first]]
@@ -178,10 +178,10 @@ def order(case):
     return case.receiver, case.time, case.issue_row
 
 
-def forecast(cases, training=None):
+def forecast(cases, training=None, pairs=PAIRS):
     if training is None:
         training = cases
-    banks = {first[:3]: [] for first, _ in PAIRS}
+    banks = {first[:3]: [] for first, _ in pairs}
     for item in sorted(training, key=order):
         if item.label:
             banks[item.group].append(item)
@@ -232,9 +232,9 @@ def contrast(cases, field):
     return None
 
 
-def group_metrics(cases, predictions):
+def group_metrics(cases, predictions, pairs=PAIRS):
     results = {}
-    for first, _ in PAIRS:
+    for first, _ in pairs:
         group = first[:3]
         rows = [item for item in cases if item.group == group and item.label]
         encoding = [LABELS.index(item.label) for item in rows]
