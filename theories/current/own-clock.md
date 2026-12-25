@@ -43,6 +43,7 @@ The chance that a hunt ends within ten minutes, whale still at depth, every date
 | Minute of the hunt | 10-15 | 16-20 | 21-25 | 26-30 | 31-35 | 36-40 | 41-45 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Ends within 10 minutes | 3% | 9% | 28% | 53% | 69% | 70% | 77% |
+| Every minute alike | 4% | 7% | 22% | 49% | 68% | 79% | 80% |
 
 [`chance.py`](../../experiments/own-clock/chance.py) gives the forecast for one moment of a whale in a warm sea. It needs no data and no packages. A test of a companion's sound can print it beside its result.
 
@@ -54,6 +55,7 @@ The chance that a hunt ends within ten minutes, whale still at depth, every date
 | --- | ---: | ---: |
 | [Second program](../../experiments/own-clock/second.py), a table in place of a formula, no shared code | +41.4% (36.4 to 45.9) | +26.5% (19.2 to 33.6) |
 | Without the Azores, the largest sea | +40.3% (34.1 to 46.6) | +24.7% (17.9 to 32.1) |
+| Every minute alike in place of every date alike ([output](../../experiments/own-clock/minutes.txt)) | +42.3% (33.1 to 51.5) | +32.1% (23.0 to 41.3) |
 | One tag per date | +43.1% (38.8 to 47.5) | +28.6% (22.8 to 34.6) |
 | First hunts kept | +33.0% (23.7 to 40.6) | +26.3% (21.0 to 31.8) |
 | At depth: risen less than 20 m, or 100 m | | +28.3%, +29.5% |

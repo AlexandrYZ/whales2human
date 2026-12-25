@@ -19510,6 +19510,7 @@ python3 $E/own_clock.py clall.txt --planted   # made-up hunts
 python3 $E/own_clock.py clall.txt --score     # the planned score
 python3 $E/checks.py clall.txt                # attempts to break it
 python3 $E/second.py clall.txt                # second program, no packages
+python3 $E/minutes.py clall.txt               # every minute alike in place of every date
 python3 $E/chance.py                          # no data needed
 ```
 
