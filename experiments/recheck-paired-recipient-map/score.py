@@ -350,7 +350,7 @@ def summary(cases):
         "mapped": len(mapped), "linked": len(linked),
         "agree": sum(c.status == "agree" for c in linked),
         "crossed": sum(c.status == "crossed" for c in linked),
-        "rotation_expected": str(expected), "informative_rotation_strata": informative,
+        "rotation_expected": str(expected) if strata else None, "informative_rotation_strata": informative,
         "marginal_A": dict(Counter(c.decoded[0] for c in linked if None not in c.decoded)),
         "marginal_B": dict(Counter(c.decoded[1] for c in linked if None not in c.decoded)),
         "first_mark_reasons": dict(sorted(Counter(
