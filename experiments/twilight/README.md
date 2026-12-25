@@ -32,6 +32,7 @@ python3 hole.py pieces/dep0?_s[13].csv                 # results/hole.txt
 python3 deepvote.py pieces                             # results/deepvote.txt
 python3 hole.py pieces/dep02_s9_2.csv                  # results/s9.txt
 python3 hole.py pieces/dep03_s9.csv pieces/dep04_s9.csv # results/s9-deep.txt
+python3 contrast.py pieces                            # results/contrast.txt, after review, not planned
 python3 -I recount.py pieces pieces pieces             # results/recount.txt
 ```
 
@@ -59,6 +60,7 @@ for d in dep02_s9_2 dep03_s9 dep04_s9; do python3 sites.py $d s9/$d.csv 10; done
 python3 hole.py s9/dep02_s9_2.csv
 python3 -I recount.py fresh s6 s9
 python3 bydepth.py fresh s6 five.npz s9
+python3 crowded.py five.npz  # after review, not planned
 python3 slope.py trains.csv.gz files.csv positions.csv
 python3 atlantic.py SpermWhale_5minBin.csv --real
 python3 atlantic_sides.py SpermWhale_5minBin.csv

@@ -33,9 +33,22 @@ The guess about depth came from the failed fourth line. S3 was moved from 712 m 
 
 - **Noise.** The sound level at dawn differs from the sides by less than 0.2 dB at S6 and by 0.1 to 0.5 dB at S3, S1 and S9. In quiet pieces alone the drop over 712 m is -27%.
 - **Dolphins.** Their clicks are common at night and rare by day. Without the pieces that hold them the drop is -33% over 712 m and -8% over the deep bottom.
+- **Pilot whales.** @crimeacs raised this in review. Their clicks can pass our rule, which only asks that a click stand out more at 3 to 15 kHz than at 25 to 80 kHz. In the raw sound most of the drop lies in crowded pieces with more than 4 clicks a second (-39% at S6, -51% at S3, -53% at S9). With at most 4 a second the drop is -13% (-26 to 0), -29% (-44 to -16) and -10% (-26 to +9). So we looked where the clicks had been checked by people. The authors of S397G [describe](https://doi.org/10.1002/rse2.278) removing by hand what was not sperm whale. There the crowded bins vanish most as well: more than 4 clicks a second fall by 73% (48 to 89) at MC and by 79% (43 to 100) at GC, up to 1 a second by 18% and 17% ([output](../experiments/twilight/results/crowded.txt), not planned). Pilot whales do not explain the drop at MC and GC. At S3, S6 and S9 nobody has checked the clicks by hand.
 - **A slide from night to day.** Dawn is compared with both sides at equal distance, so a straight slide cancels, and at S3 over 712 m it is below each side alone, by 27 to 43%.
 - **One season or year.** Both deployments at 712 m drop (-30% and -41%). In the same months S1, over 1,413 m, gives -3% and -20%.
 - **The clock.** Times are UTC on all sides, and the dip follows the sun, not the clock.
+
+## Each shallow place against deep water
+
+Only S3 had a vote for this. @crimeacs compared the other two as well, and our own count agrees ([output](../experiments/twilight/results/contrast.txt), not planned). The drop at S1 and S3 over 1,375 m and more is taken off, ranges from blocks of seven mornings.
+
+| | Drop | Minus deep water |
+| --- | ---: | ---: |
+| S6, 685 m | -23% (-32 to -14) | -15 points (-26 to -4) |
+| S3, 712 m | -35% (-43 to -26) | -26 points (-37 to -16) |
+| S9, 1,067 m | -25% (-34 to -12) | -16 points (-27 to -2) |
+
+S6 has 608 mornings here, only those with all three times read. Without the crowded pieces the difference stays clear at S3 alone (-20, -37 to -5). At S6 and S9 it is -4 and -1 with wide ranges.
 
 ## The Atlantic, looked at again
 
@@ -78,6 +91,7 @@ We found no one who measured the half hour before sunrise, gave its size or comp
 - MC lay at 980 m and later at 800 m. Its two places are not told apart here.
 - Five tagged whales in two summers, four of them at the same time.
 - One listener program for the raw sound. Its counts for every piece are [published](../experiments/twilight/pieces/). The table of T-2666, made by another person's program, shows the same split (-40% and +12%), but it is where the split was seen.
+- The rule for raw sound was never tried on recordings of pilot whales.
 - A click cannot be given to a whale, and nothing here says what one whale does after hearing another.
 
 **Next decisive test.** New water over a known bottom between 600 and 1,100 m: the LISTEN recorders AC and MR lie at 1,100 m. Their click tables for 2020 to 2023 are not open. A tag with sound on a whale over the slope at dawn would show whether it pauses or hunts higher up.

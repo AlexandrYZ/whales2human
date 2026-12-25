@@ -1,0 +1,30 @@
+3 clicks or more (the rule)
+  deep           -8% (-14 to -2), 890 mornings
+  S6, 685 m      -23% (-32 to -14), minus deep -15 points (-26 to -4), 608 mornings
+  S3, 712 m      -35% (-43 to -26), minus deep -26 points (-37 to -16), 299 mornings
+  S9, 1,067 m    -25% (-34 to -12), minus deep -16 points (-27 to -2), 187 mornings
+1 click or more
+  deep           -4% (-9 to +1), 890 mornings
+  S6, 685 m      -16% (-24 to -7), minus deep -12 points (-21 to -2), 608 mornings
+  S3, 712 m      -23% (-31 to -14), minus deep -19 points (-28 to -8), 299 mornings
+  S9, 1,067 m    -20% (-29 to -9), minus deep -16 points (-26 to -3), 187 mornings
+6 clicks or more
+  deep           -6% (-12 to +1), 890 mornings
+  S6, 685 m      -28% (-38 to -17), minus deep -22 points (-34 to -10), 608 mornings
+  S3, 712 m      -33% (-42 to -22), minus deep -28 points (-39 to -15), 299 mornings
+  S9, 1,067 m    -31% (-41 to -18), minus deep -26 points (-36 to -11), 187 mornings
+without pieces with dolphins
+  deep           -12% (-20 to -4), 749 mornings
+  S6, 685 m      -27% (-38 to -14), minus deep -15 points (-29 to -0), 533 mornings
+  S3, 712 m      -37% (-49 to -25), minus deep -25 points (-39 to -10), 265 mornings
+  S9, 1,067 m    -26% (-37 to -13), minus deep -14 points (-28 to +2), 157 mornings
+3 clicks or more, at most 4 a second
+  deep           -9% (-17 to -0), 890 mornings
+  S6, 685 m      -13% (-26 to -0), minus deep -4 points (-20 to +10), 608 mornings
+  S3, 712 m      -29% (-44 to -16), minus deep -20 points (-37 to -5), 299 mornings
+  S9, 1,067 m    -10% (-26 to +9), minus deep -1 points (-19 to +20), 187 mornings
+more than 4 clicks a second
+  deep           -6% (-20 to +8), 890 mornings
+  S6, 685 m      -39% (-54 to -22), minus deep -33 points (-54 to -11), 608 mornings
+  S3, 712 m      -51% (-74 to -17), minus deep -44 points (-71 to -8), 299 mornings
+  S9, 1,067 m    -53% (-69 to -28), minus deep -46 points (-67 to -18), 187 mornings
