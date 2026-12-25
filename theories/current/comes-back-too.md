@@ -148,7 +148,7 @@ For every later day with named photographs we forecast whether B is seen, from t
 | A was near on the first day | **14%** (10 to 18) | **2.4%** (0.5 to 4.0) |
 | A was far | 2.8% (0.9 to 4.3) | 0.6% (0.1 to 1.0) |
 
-In T-2544 the last dive move of a companion took off +1.2% (−1.0 to +3.5) as scored, and +0.5% (−1.5 to +2.6) when trained as its plan says. Both ranges include zero. Moves down alone stayed undecided, +4.3% (−1.2 to +11.7). So within two weeks a companion's *presence* tells more than its last *move* was shown to tell there. For years the ranges overlap and nothing can be said. The two are different questions on different whales, and here A is seen on the same day that is forecast, not before.
+In T-2544 the last dive move of a companion took off +1.2% (−1.0 to +3.5) as scored, and +0.5% (−1.5 to +2.6) when trained as its plan says. Both ranges include zero. Moves down alone stayed undecided: +4.3% (−1.2 to +11.7) as scored and +2.4% (−1.9 to +8.3) when trained as planned. (The second number was added on 25 December 2026 after a review by @DenisSergeevitch.) So within two weeks a companion's *presence* tells more than its last *move* was shown to tell there. For years the ranges overlap and nothing can be said. The two are different questions on different whales, and here A is seen on the same day that is forecast, not before.
 
 ## Limits
 
