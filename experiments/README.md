@@ -11581,6 +11581,7 @@ python3 ways_by_eye.py
 python3 sure.py keep
 python3 on_the_move.py > on_the_move.txt
 python3 pause.py keep > pause.txt
+python3 echo_shape.py keep > echo-shape.txt
 python3 figure.py figure.png calls.csv
 python3 figure.py leaving leaving.png around.csv
 ```
@@ -22461,6 +22462,37 @@ of pitch.txt gives original R row names ar and br and every forecast.
 A negative gain is a larger squared miss after the adjustment.
 The check reconstructs eligibility, refits and tests the scores without
 importing the main scorer. No manual matching.
+
+## After a call in the Gulf of Mexico
+
+[Page](../theories/failed/after-a-call.md) · [Plan for whales that hunt](after-a-call/plan.md) · [Plan for whales at the surface](gulf-fast-start/plan-after.md) · Output: [whales that hunt](after-a-call/listeners.txt), [the same by a second program](after-a-call/recount.txt), [whales at the surface](after-a-call/surface.txt), [the same by a second program](after-a-call/recount-surface.txt) · Tables: [every listener at every moment](after-a-call/listeners.csv), [the blind look at the calls](after-a-call/looks.csv), [whales that leave and the forecast](after-a-call/after.csv), [the blind look at whales that leave](after-a-call/surface/words.txt) · Programs: [following an echo line](after-a-call/follow.py), [listeners and their count](after-a-call/listeners.py), [second program](after-a-call/recount_listeners.py), [whales that leave and their count](gulf-fast-start/after.py), [its second program](gulf-fast-start/recount_after.py), [figure](after-a-call/figure.py)
+
+**The counts need no sound,** only the tables here, Python 3.10 or later, NumPy, SciPy and Numba.
+
+```sh
+cd experiments/after-a-call
+python3 listeners.py
+python3 ../gulf-fast-start/after.py count after.csv surface
+```
+
+Expect [listeners.txt](after-a-call/listeners.txt) and [surface.txt](after-a-call/surface.txt): no answer seen in all four measures, and 26 whales that leave against 12.6, beyond the first 7 against 1.9, not held.
+
+**From the sound.** The same programs and versions as for [the fast calls](#fast-calls-and-diving-in-the-gulf-of-mexico), whose tables of calls are used. The programs read [NOAA's public bucket](../SOURCES.md#srhgom-gulf-rockhopper-recordings) and keep about 11 GB. That takes some two hours on four cores and a fast line.
+
+```sh
+cd experiments/after-a-call && mkdir keep levels
+KEEP=keep python3 listeners.py who bouts.csv
+KEEP=keep python3 listeners.py draw bouts.csv cards
+python3 listeners.py join cards words.txt
+KEEP=keep python3 listeners.py moments listeners.csv
+python3 listeners.py > listeners.txt
+python3 recount_listeners.py keep listeners.csv recount.csv > recount.txt
+cd ../gulf-fast-start
+KEEP=levels python3 after.py calls.csv around.csv ../after-a-call/after.csv
+KEEP=levels python3 after.py pictures calls.csv ../after-a-call/after.csv ../after-a-call/surface
+python3 after.py count ../after-a-call/after.csv ../after-a-call/surface > ../after-a-call/surface.txt
+python3 recount_after.py levels around.csv ../after-a-call/after.csv recount-after.csv > ../after-a-call/recount-surface.txt
+```
 
 ## T-550 Contact by sex
 
