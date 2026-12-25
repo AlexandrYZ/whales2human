@@ -2,7 +2,7 @@
 
 25 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [#2891](https://github.com/DenisSergeevitch/whales2human/pull/2891) · [Plan](../experiments/echo-and-waves/plan.md) · [Replay](../experiments/README.md#what-the-echo-of-a-click-tells-about-the-sea)
 
-**The rougher the sea, the longer the tail of the echo.** A microphone near the sea floor hears every click of a sperm whale twice, straight and off the sea surface. On 78 days in the Gulf of Mexico we measured from the sound alone how long the second one is drawn out, wrote an equation for it, and put both online. Only then did we fetch the wind and the waves of the same hours. The tail follows them: +.66 with the wind (95% limits .46 to .80) and +.78 with the height of the waves (.66 to .87), where 1 is full agreement and 0 is none. It is also nearly as long as the physics of a wavy mirror says. **So these echoes come from the sea surface.** That settles a doubt about every depth that was read from them.
+**The rougher the sea, the longer the tail of the echo.** A microphone near the sea floor hears every click of a sperm whale twice, straight and off the sea surface. On 78 days in the Gulf of Mexico we measured from the sound alone how long the second one is drawn out, wrote an equation for it, and put both online. Only then did we fetch the wind and the waves of the same hours. The tail follows them: +0.66 with the wind (95% limits 0.46 to 0.80) and +0.78 with the height of the waves (0.66 to 0.87), where 1 is full agreement and 0 is none. It is also nearly as long as the physics of a wavy mirror says. **So these echoes come from the sea surface.** That settles a doubt about every depth that was read from them.
 
 This page says nothing about what whales do or mean. It is about how far their second sound can be trusted and used.
 
@@ -24,7 +24,7 @@ But a flat surface turns a sound upside down, and only about half of these echoe
 2. A flat sea is a mirror. Its echo is as short as the click.
 3. Waves break the mirror into many small ones, each tilted a little. A small mirror off to the side can also send the click to the microphone, if its tilt is right. That way is longer, so its sound comes later. The echo gets a tail.
 4. The steeper the waves, the further off such mirrors lie, and the longer is the tail.
-5. Wind makes waves steeper. By how much is known from photographs of the sun's glitter on the sea ([Cox and Munk 1954](https://data-ww3.ifremer.fr/BIB/Cox_Munk_JOSA1954.pdf)). Without its finest ripples, a sea under a wind of U m/s has a mean square slope of m = .008 + .00156 U.
+5. Wind makes waves steeper. By how much is known from photographs of the sun's glitter on the sea ([Cox and Munk 1954](https://data-ww3.ifremer.fr/BIB/Cox_Munk_JOSA1954.pdf)). Without its finest ripples, a sea under a wind of U m/s has a mean square slope of m = 0.008 + 0.00156 U.
 
 In short, **T = 2 h m / c.** T is the length of the tail, c the speed of sound, and h = R1 R2 / (R1 + R2) comes from the two parts of the way, up to the surface and down to the microphone.
 
@@ -32,12 +32,14 @@ If something else than the sea surface made these echoes, the tail would not kno
 
 ## What the weather says
 
-| 78 days on 14 recorders, compared within each recorder | Agreement | 95% limits |
-| --- | ---: | ---: |
-| **tail of the echo and wind** | **+.66** | **+.46 to +.80** |
-| tail of the echo and height of the waves | +.78 | +.66 to +.87 |
-| tail of the click itself and wind, as a control | −.74 | −.85 to −.60 |
-| noise of the sea and wind, as a check of the weather record | +.77 | +.63 to +.87 |
+**How to read the table.** 1 means that the longest tails always fall on the windiest days, 0 means no link, −1 the reverse. The limits say where the true number lies with 95% confidence. Only days of the same recorder are compared, 78 days on 14 recorders.
+
+| What we compare | Link | 95% limits | In plain words |
+| --- | ---: | ---: | --- |
+| **the tail of the echo and the wind,** the test | **+0.66** | **+0.46 to +0.80** | The stronger the wind, the longer the tail. We gave the days each other's weather by lot, 100,000 times. Not once did it fit as well (p = 0.00001, the plan needed 0.01) |
+| the tail of the echo and the height of the waves | +0.78 | +0.66 to +0.87 | The higher the waves, the longer the tail. This link is closer still |
+| the click itself and the wind, a control | −0.74 | −0.85 to −0.60 | We expected 0, because the click never meets the surface. Noise hides its weak end, so it looks shorter in wind. Noise shortens the echo too, so it cannot make the first line |
+| the noise of the sea and the wind, a check | +0.77 | +0.63 to +0.87 | Wind is known to make the sea louder. So we took the weather of the right place and hours |
 
 | When the sea gets twice as steep, the tail grows | |
 | --- | ---: |
@@ -45,19 +47,19 @@ If something else than the sea surface made these echoes, the tail would not kno
 | by the equation above | 2 times |
 | by the full calculation, whales 300 to 900 m deep | 1.5 to 1.9 times |
 
-*Only the first line had a vote. It needed p ≤ .01 and has p = .00001 ([output](../experiments/echo-and-waves/compare.txt)).*
+*Only the first line of the first table had a vote ([output](../experiments/echo-and-waves/compare.txt)).*
 
-**The echo feels the sea, not the wind.** We had expected a weaker tie with the height of the waves, and it is the stronger one. On days of the same wind, higher waves still go with a longer tail (+.59). On days with waves of the same height, the wind adds little (+.25). Waves need hours to grow, and so the wind that fits best is the one of six hours before (+.71). All this was seen after the test ([output](../experiments/echo-and-waves/afterwards.txt)).
+**The echo feels the sea, not the wind.** We had expected a weaker tie with the height of the waves, and it is the stronger one. On days of the same wind, higher waves still go with a longer tail (+0.59). On days with waves of the same height, the wind adds little (+0.25). Waves need hours to grow, and so the wind that fits best is the one of six hours before (+0.71). All this was seen after the test ([output](../experiments/echo-and-waves/afterwards.txt)).
 
 **The length itself fits too, nearly.** The equation of the plan is good for an echo that comes back steeply. For a whale kilometres away we have to sum over the whole surface around the mirror point ([program](../experiments/echo-and-waves/length.py)). With the measured slopes of the sea and nothing fitted, an echo 200 ms after its click should have a tail of 4.4 ms if the whale is 300 m deep, up to 7.0 ms if it is 900 m deep. We measure 4.7 ms in the middle. This too came after the test ([output](../experiments/echo-and-waves/length.txt)).
 
 ## What else could explain it
 
-- **Noise.** Wind also makes noise. And the click itself, which never meets the surface, gets shorter when it blows (−.74), where we had expected no change. That is our measure and not the sea: noise covers the weak end of a sound. So we laid noise over 17 quiet encounters. With 6 dB more, the tail of the echo becomes .95 times as long (.80 to 1.11) and that of the click .59 times (.36 to 1.07). With 12 dB more, both lose more than half ([output](../experiments/echo-and-waves/more_noise.txt)). Noise makes tails shorter, so it works against the finding and cannot make it. On days of the same noise the tail still goes with the waves (+.66).
-- **Slow weather.** Weather lasts for days, so even a wrong pairing could look right. The weather of four days before or after does not fit (−.07 to +.19).
-- **Place, season, loudness.** Only days of one recorder are compared with each other. Less a steady change over its months, the agreement with the waves is +.76. On days when the clicks stand out equally it is +.78.
-- **Other whales in other weather.** Deeper and more distant whales have longer tails. The delay of the echoes does not go with the waves (+.10), and the measure takes it out. The distance is not known. When it is noisy only near whales are heard, and at the same delay their tails are shorter by the calculation. That too works against the finding.
-- **One program.** A second one shares no line with the first and fits nothing. It takes the mean delay of the energy after the echo begins. It finds +.57 with the wind and +.59 with the waves, p = .0001 each ([output](../experiments/echo-and-waves/second.txt)).
+- **Noise.** Wind also makes noise. And the click itself, which never meets the surface, gets shorter when it blows (−0.74), where we had expected no change. That is our measure and not the sea: noise covers the weak end of a sound. So we laid noise over 17 quiet encounters. With 6 dB more, the tail of the echo becomes 0.95 times as long (0.80 to 1.11) and that of the click 0.59 times (0.36 to 1.07). With 12 dB more, both lose more than half ([output](../experiments/echo-and-waves/more_noise.txt)). Noise makes tails shorter, so it works against the finding and cannot make it. On days of the same noise the tail still goes with the waves (+0.66).
+- **Slow weather.** Weather lasts for days, so even a wrong pairing could look right. The weather of four days before or after does not fit (−0.07 to +0.19).
+- **Place, season, loudness.** Only days of one recorder are compared with each other. Less a steady change over its months, the agreement with the waves is +0.76. On days when the clicks stand out equally it is +0.78.
+- **Other whales in other weather.** Deeper and more distant whales have longer tails. The delay of the echoes does not go with the waves (+0.10), and the measure takes it out. The distance is not known. When it is noisy only near whales are heard, and at the same delay their tails are shorter by the calculation. That too works against the finding.
+- **One program.** A second one shares no line with the first and fits nothing. It takes the mean delay of the energy after the echo begins. It finds +0.57 with the wind and +0.59 with the waves, p = 0.0001 each ([output](../experiments/echo-and-waves/second.txt)).
 
 ## What it does not give
 
