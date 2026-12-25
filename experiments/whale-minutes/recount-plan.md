@@ -62,6 +62,21 @@ After the score we read [#2968](https://github.com/DenisSergeevitch/whales2human
 
 **The rule now.** A lean of 1 degree or more counts, no longer 3, if there are 20 minutes with echoes in 8 recordings. Two halves of the recordings, each worked out alone, must lie nearer to each other than the lean to the mast. And the horizon may not speak against it: the share of half minutes in which a whale lies more than 5 degrees below it may grow by 1 in 100 at most. No course, start or stop plays a part in this.
 
-**What comes out** is in [recorders.csv](recorders.csv) and [moved.csv](moved.csv) ([all numbers](lean.txt)). BLE2018-384 leans by 3 degrees at first, 11 from 3 October 2019, 18 from 28 October and 24 from 5 November. A second recorder, which had no part in it, gives 17 and 23 degrees for the last two, 2 and 4 degrees away from ours ([output](two.txt)). Of the four recorders of #1782 CHB2018-507 now leans by 4.8 degrees and VAC2018-510 by 1.2 from 17 March 2019. HAT2018-501 and JAX2018-511 stay upright.
+**What comes out** is in [recorders.csv](recorders.csv) and [moved.csv](moved.csv) ([all numbers](lean.txt)). BLE2018-384 leans by 3 degrees at first, 11 from 3 October 2019, 18 from 28 October and 24 from 5 November. A second recorder, which had no part in it, gives 16.5 and 22.8 degrees for the last two, 1.7 and 3.9 degrees away from ours ([output](two.txt)). Of the four recorders of #1782 CHB2018-507 now leans by 4.8 degrees and VAC2018-510 by 1.2 from 17 March 2019. HAT2018-501 and JAX2018-511 stay upright.
 
 **We score both tests once more with these**, by the same programs, and read the numbers by the same table. The first score stays here beside the second, whatever comes out. After that we do not score again. The files of the first score are in commit 450fb3c0e, its output in [recount-first.txt](recount-first.txt).
+
+## Second outcome, 25 December 2026, 16:59 UTC
+
+The leans, the tables and the text above were public at 16:55 UTC (commit f0f44276e). Then we scored once more, and for the last time ([output](recount.txt)). **Hardly anything moves, and both tests stay failed:**
+
+| | Published | First score | Second score |
+| --- | ---: | ---: | ---: |
+| #1782, all pairs | +0.06 (-0.12 to 0.32) | +0.17 (-0.01 to 0.43) | +0.17 (-0.01 to 0.43) |
+| 95% of strangers stay below | +0.19 | +0.24 | +0.23 |
+| #2069, a start after a stop, in 100 | +0.4 (-0.1 to 0.9) | +0.4 (-0.1 to 0.9) | +0.5 (-0.1 to 1.0) |
+| joint starts | +1.4 (0.6 to 2.3) | +1.0 (0.1 to 1.9) | +1.1 (0.3 to 2.0) |
+| joint stops | +1.0 (0.3 to 1.8) | +0.8 (0.1 to 1.6) | +0.8 (0.0 to 1.6) |
+| a stop after a start | -0.8 (-1.4 to -0.2) | -1.1 (-1.8 to -0.6) | -0.9 (-1.5 to -0.3) |
+
+With the six verticals that are wrong by 10 degrees #1782 gives +0.07 to +0.24. For #2069 the published vertical is now more than 10 degrees off at 12 recorders: BLE2018-384 came in, and WIL2017-511, WIL2018-504 and WIL2020-371 went out. By the table above the wrong vertical was not the reason that #1782 failed, and for #2069 nothing changes.
