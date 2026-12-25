@@ -42,7 +42,7 @@ def verified(path, digest):
     return path
 
 
-def archive(root, rounded=False):
+def archive(root, rounded=False, review_limit=39):
     records, by_tag = defaultdict(list), defaultdict(list)
     with verified(root / FILE, PIN).open(encoding="utf-8-sig", newline="") as f:
         for i, r in enumerate(csv.DictReader(f), 2):
@@ -51,8 +51,9 @@ def archive(root, rounded=False):
             gaps = [float(r[f"ICI{k}"] or 0) for k in range(1, min(n, 41))]
             tag, rec = r["Tag"][2:], r["REC"]
             role = r["Focal"].strip()
+            assert not role or float(role) in (0, 1)
             fields = (tag, rec, i, bool(role and float(role)), n)
-            records[rec].append(Call(*fields, tuple(accumulate(gaps[:39], initial=t))))
+            records[rec].append(Call(*fields, tuple(accumulate(gaps[:review_limit], initial=t))))
             if tag not in TAGS or not role:
                 continue
             times = [t]
@@ -253,7 +254,7 @@ def report(name, rows, permit=allowed, verbose=False):
     p = pairs(rows)
     chosen, value = minimum(rows, permit)
     left = [r for r in rows if r not in chosen]
-    print(name, summary(rows), "witness", sum(witness(a, b) for a, b in p),
+    print(name, summary(rows), "baseline-mark", sum(witness(a, b) for a, b in p),
           "removed", len(chosen), "minimum", summary(left),
           "needed free/any/paid", *crossing(rows, LIMIT, permit))
     assert abs(value - totals(left)[0]/totals(left)[1]) < 1e-10
@@ -326,7 +327,7 @@ def merge(streams, rows, remove, wearer_first=False):
 
 def curve(rows):
     useful = sorted((r for r in rows if r.n and allowed(r)),
-                    key=lambda r: (-advantage(r, LIMIT), r.other.line))
+                    key=lambda r: (-round(advantage(r, LIMIT), 10), r.other.line))
     # Every near edge in this sample is one-to-one. Lowest expectation first
     # then solves every fixed budget, including where there are ties.
     assert all(r.n == 1 for r in useful)
@@ -341,6 +342,80 @@ def curve(rows):
                       key=lambda r: -advantage(r, LIMIT))[:k]
         gone = set(useful + paid)
         print("release", k, summary([r for r in rows if r not in gone]))
+
+
+def match_shape(records, streams, chosen):
+    """An illustration of support, not an estimator for a real cut rate."""
+    from statistics import median
+    from math import log
+
+    lone = defaultdict(list)
+    for seq in records.values():
+        for a in seq:
+            if (a.tag in TAGS and a.n == len(a.clicks)
+                    and not any(b != a and min(a.end, b.end) >= max(a.t, b.t) for b in seq)):
+                lone[a.n].append(a)
+
+    def rough(q):
+        g = [y-x for x, y in zip(q, q[1:])][1:]
+        return median(abs(log(a/b)) for a, b in zip(g, g[1:]))
+
+    def match(template, length, c):
+        if not length/1.5 <= c.end-c.t <= length*1.5:
+            return False
+        if any(b <= a for a, b in zip(c.clicks, c.clicks[1:])):
+            return False
+        w, o = [tuple(t for t, role in zip(c.clicks, template) if role == k)
+                for k in (1, 0)]
+        if abs(w[0]-o[0]) >= NEAR or any(abs(t-s) <= .001 for t in w for s in o):
+            return False
+        a = Call(c.tag, c.rec, 1, True, len(w), w)
+        b = Call(c.tag, c.rec, 2, False, len(o), o)
+        return not copied(a, b) and not witness(*ordered(a, b))
+
+    conflicts = 0
+    choices = sorted(chosen, key=lambda r: r.other.line)
+    for r in choices:
+        w, = r.partners
+        conflicts += any(z.own and z != w and max(z.t, min(w.t, r.other.t))
+                         <= min(z.end, max(w.end, r.other.end)) for z in streams[w.tag])
+    print("merged spans overlapping another wearer row", conflicts)
+    for same in [True, False]:
+        matched, donors, unavailable = [], set(), 0
+        for r in choices:
+            w, = r.partners
+            q, side = zip(*sorted([(t, 1) for t in w.clicks]+[(t, 0) for t in r.other.clicks]))
+            if len(q) < 4 or len(q) != w.n+r.other.n or min(np.diff(q)) <= 0:
+                unavailable += 1
+                continue
+            ok = [c for c in lone[len(q)] if (c.tag == w.tag) == same
+                  and match(side, q[-1]-q[0], c)]
+            if ok:
+                donors.update(ok)
+                matched.append((rough(q), median(rough(c.clicks) for c in ok)))
+        print("shape", "same tag" if same else "other dates", "incomplete", unavailable,
+              "matched", len(matched), "donors", len(donors),
+              "rougher", sum(a > b for a, b in matched),
+              "medians", *(f"{median(x):.5f}" for x in zip(*matched)))
+
+
+def protect(rows, blocked=frozenset()):
+    """Print receipt for fixed-clock independent review. Use row order to break ties."""
+    candidates = sorted([r for r in rows if r.n and allowed(r) and r not in blocked],
+                        key=lambda r: (round(r.e, 10), r.other.line))
+    assert all(r.n == 1 and advantage(r, LIMIT) > 0 for r in candidates)
+    for label, seq in [("targeted", candidates), ("any", candidates[::-1])]:
+        for k in range(len(seq)+1):
+            removed = set(seq[k:])
+            left = [r for r in rows if r not in removed]
+            a, b = totals(left)
+            if a > LIMIT*b:
+                print("new checks", label, k, summary(left))
+                if label == "targeted":
+                    print("one set of pairs to check (wearer,other) by S19A line")
+                    for r in seq[:k]:
+                        print(r.other.tag, r.partners[0].line, r.other.line, f"{r.e:.6f}")
+                break
 
 
 def stereo(root, rows):
@@ -368,6 +443,7 @@ def stereo(root, rows):
                 print("stereo", a.line, b.line, label, int(witness(a, b)))
     print("direction, mark", sorted(status.items()))
     report("protect two directions too", rows, lambda r: allowed(r) and r not in two)
+    protect(rows, two)
 
 
 def controls():
@@ -378,12 +454,14 @@ def controls():
     assert abs(expected(a, b, 0., 30.)) < 1e-12
     assert abs(expected(a, Call("T", "r", 4, False, 1, (5.,)), 0., 30.)-.15/16) < 1e-12
     assert np.allclose(shift_probabilities(a, b), [.038/.44, 0, 0])
-    pool = [Row(a, (), 4.), Row(b, (a,), .02), Row(c, (a,), 3.)]
+    pool = [Row(a, (), 4.), Row(b, (a,), .02), Row(c, (a,), 3.), Row(c, (a, a), 1.)]
     for n in range(1, 5):
         x = pool + [Row(Call("T", "r", j+5, False, 1, (j+1.,)), (a,), j/3) for j in range(n)]
-        remove, low = minimum(x, lambda r: True)
+        remove, low = minimum(x, lambda r: r != pool[3])
         brute = []
         for keep in product([0, 1], repeat=len(x)-1):
+            if not keep[2]:
+                continue
             y, e = totals([x[0]]+[r for r, f in zip(x[1:], keep) if f])
             brute.append(y/e)
         assert abs(min(brute)-low) < 1e-12
@@ -410,6 +488,10 @@ def main(root):
         return any(abs(x-y) < .001 for x in p[0].clicks for y in p[1].clicks)
 
     kept = set(map(key, ticks))
+    n41, p41 = broad(archive(root, review_limit=40)[0])
+    assert n41 == overlaps and {key(p): witness(*p) for p in p41} == {
+        key(p): witness(*p) for p in wide}
+    print("40 vs 41 mark ceiling on the wide table: same near pairs and flags")
     print("broad split: in target, pairs, witnesses, shared")
     for selected in (True, False):
         sub = [p for p in wide if (key(p) in kept) == selected]
@@ -454,6 +536,8 @@ def main(root):
         g = select(files)
         print("May", tag, len(files), "files", len(g), "clusters", sum(len(c) for c, _ in g), "calls")
         report(tag, score(g))
+    match_shape(records, streams, chosen)
+    protect(rows)
     if (root / "S07").is_dir():
         stereo(root, rows)
     else:

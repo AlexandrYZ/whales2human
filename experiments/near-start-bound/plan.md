@@ -198,3 +198,24 @@ single calls. Before calculating either extra comparison:
 3. Publish which rows need verification to restore the benchmark
    under fixed clocks. Show minimum further protections after the
    optional stereo comparison. No new significance vote.
+
+## Stress after the matched comparison
+
+All 39 merged sequences with a comparison on other dates were more
+irregular than the median of their controls. Only four matched on
+their own tag. Challenge this descriptive lead by replacing the median
+by the **largest** roughness in each donor pool. Give the adversary
+all unmatched candidates and all candidates within that envelope.
+Count how many outside it must still be merged to reach 1.33.
+Repeat after relaxing the split and near-start filters for controls,
+then relaxing duration too. Keep count and isolation on other dates.
+Repeat on the same 17 May sheets separately, using the 14 earlier
+tags for donors. Report joint support and compare the original two
+pieces with their union. A merged series outside the observed range
+is a target for listening, not an impossible call. A cut chosen
+precisely because one series was irregular could defeat this check.
+
+The first three full-model fits are already known. No further
+re-tuning. In the code controls the second synthetic example originally
+locked an extra row that happened to have the same expectation as the
+protected fixture. Changed the guard to select the intended row.
