@@ -55288,6 +55288,25 @@ python3 -I $E/check_power.py "$P" "$D/report.txt" 400      # 10 minutes or more
 
 Expect from `score` `MAIN corrected -0.10 (-0.54 to +0.34), 13 families` and `VERDICT NO LARGE RISE`. No manual step. `inputs.sha256` calls the photographs `photoid.xlsx` and the report `tixier-2021-report.pdf`. The sum of `report.txt` is for `pdftotext` 26.02.0.
 
+## T-2780 Groups apart
+
+[Result](../theories/failed/groups-apart.md) · [plan](groups-apart/plan.md) · [program](groups-apart/apart.py), [score](groups-apart/output.txt), [made-up tables](groups-apart/madeup.txt) · [checks after the score](groups-apart/after.py), [output](groups-apart/after.txt) · [second program](groups-apart/check.py), [output](groups-apart/check.txt) · [recount in review](groups-apart/check_review.py), [output](groups-apart/check_review.txt). Python with NumPy. `check_review.py` needs only the standard library.
+
+The inputs are [S2780M](../SOURCES.md#s2780m-azores-whale-watch-notes) and [S2780F](../SOURCES.md#s2780f-futurismo-whale-watch-notes), kept outside the repository. Fetch each `dwca.zip`, compare its SHA-256 with the [plan](groups-apart/plan.md#data) and unpack it into a folder of its own. No other manual step.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/groups-apart
+python3 -I $E/apart.py supply MONICET_FOLDER
+python3 -I $E/apart.py score MONICET_FOLDER FUTURISMO_FOLDER
+python3 -I $E/check.py MONICET_FOLDER
+python3 -I $E/check_review.py MONICET_FOLDER
+python3 -I $E/after.py MONICET_FOLDER 400
+python3 -I $E/apart.py madeup MONICET_FOLDER 500 11
+```
+
+Expect `VERDICT: NO SHARED SITUATION OF 5 POINTS; nothing local shown` and, for far pairs, `-0.9 -3.5 +1.8 points`. `check.py` gives `far 4119 pairs, 352 dates, excess -0.87 points`. `after.py` and `madeup` take about two minutes each, the others seconds. Fixed seeds, so the outputs repeat to the last digit with the same NumPy.
+
 ## T-2774 After a gale
 
 [Result](../theories/failed/gale-leave.md) · [plan](gale-leave/plan.md) · [program](gale-leave/gale.py), [counts](gale-leave/results/count.txt), [made-up records](gale-leave/results/trials.txt), [score](gale-leave/results/score.txt) · [checks after the score](gale-leave/after.py), [output](gale-leave/results/after.txt) · [checks after the review](gale-leave/after_review.py), [output](gale-leave/results/after_review.txt) · [second count](gale-leave/check.py), [output](gale-leave/results/check.txt) · reviewer's [count and attacks](gale-leave/review_check.py), [output](gale-leave/results/review_check.txt). Python with NumPy.
