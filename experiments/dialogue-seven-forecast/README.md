@@ -114,3 +114,18 @@ cmp /tmp/tag-triad.json "$E/tag-triad.json"
 cmp /tmp/tag-triad-check.json "$E/tag-triad-check.json"
 ```
 Expected three three-tag dates, two unresolved third clocks, one nominal overlap 16346.25 s. Strict whole-tag identity filter zero; focal-only sensitivity 37 anchors, seven five-minute bins, one date in all margins. No behavior or acoustic score. All results reused encounters.
+
+## AEON three-track coverage and acoustic-only pace selection
+
+[Report](aeon-neighbour.md) · [Frozen plans](aeon-neighbour-plan.md), [coverage](aeon-neighbour-coverage-plan.md), [acoustic-only](aeon-neighbour-pace-plan.md). Use the 14 exact public derived files under experiments/aeon at upstream revision 3cb267c93a62b6bc474b1982bbfb6142f088902a; save by basename in a separate AEON_INPUT folder. [Pins](aeon-neighbour-pins.json) verify raw file bytes, Git blobs and SHA-256. Do not execute source repository's data-generation scripts. Python 3, NumPy; SQL standard library.
+```sh
+export OPENBLAS_NUM_THREADS=1
+python3 -I "$E/aeon_neighbour.py" "$AEON_INPUT" > /tmp/aeon-neighbour.json
+python3 -I "$E/aeon_neighbour_coverage.py" "$AEON_INPUT" /tmp/aeon-neighbour.json > /tmp/aeon-neighbour-coverage.json
+python3 -I "$E/aeon_pace_select.py" "$AEON_INPUT" /tmp/aeon-neighbour-coverage.json > /tmp/aeon-pace-select.json
+python3 -I "$E/aeon_pace_select_check.py" "$AEON_INPUT" /tmp/aeon-neighbour-coverage.json /tmp/aeon-pace-select.json
+cmp /tmp/aeon-neighbour.json "$E/aeon-neighbour.json"
+cmp /tmp/aeon-neighbour-coverage.json "$E/aeon-neighbour-coverage.json"
+cmp /tmp/aeon-pace-select.json "$E/aeon-pace-select.json"
+```
+Expected strict 29 training/0 test, relaxed 71/3, no-angle 328/57. No geometry fit. Acoustic-only selection gain 0 to floating error, baseline MSE .044301225, farthest .044254308, random tail 1.0, gate failed. Independent SQL and augmented-lstsq agree. No verified movement, simultaneity or receipt.
