@@ -142,3 +142,39 @@ Python 3 with numpy.
 
 - The rules, the program's rules and the score are unchanged. Result: [theories/current/dive-mates.md](../../theories/current/dive-mates.md).
 - On the real pairs the rule says NO more easily than on the made-up seas: with a true difference of 10 points in 41% of trials, with 15 points in 21% ([part 4](after.txt)). We should have run this before the score. So the NO is read as "undecided, no very strong tie seen".
+
+## Notes added after the second agent's review, 25 December 2026
+
+The text above is unchanged. No rule, count or verdict changed.
+
+**"Just as close in time" is wrong.** The question says this of whales from two clusters. They only pass the same limit of 5 minutes. Mates left 6 s apart (median), non-mates 148 s; within one minute 138 of 152 and 14 of 59 ([check, part 1](check.txt)). The plan should have asked for a match in time, or have named this among the rivals. It would favour the mates.
+
+### Two rules that the plan left out
+
+Both stood in the program at the plan commit.
+
+1. **Families.** A whale that is not on the published list joins a family if it was photographed within 2 hours of its members in at least two calendar years, and in more years than with any other family. Of the 63 whales of the main set 39 are on the list, 12 were added this way and 12 have no family. The family of 13 of the 211 pairs rests on this rule.
+2. **Dealing (comparison D).** All whales without a family count as one family there and may change places with each other.
+
+Effect ([families.txt](families.txt)):
+
+| | As in the program | Published list only |
+| --- | ---: | ---: |
+| A, each date one vote, families drawn again | −11.7 to +21.9 | −6.5 to +25.0 |
+| A, each date one vote, dates drawn again (does not use families) | −11.1 to +23.8 | the same |
+| D, difference expected, p | +3.1, .27 | +0.7, .09 |
+
+D is with 1,000 dealt tables here, 2,000 in the score. If the added whales keep their family and only those without one stay in place, it is +1.3, p = .16. No row reaches 5%. The rule takes the *wider* range, which is that with dates drawn, so the verdict stays NO. But with the published list the range with families drawn ends right at the limit of 25. One more reason to read the NO as open.
+
+### Would the rule notice? Two corrections
+
+- "Up to 60% more mates than the real table" is too low. The seas have up to 287 mates against 152, 89% more.
+- "The whole rule was run on each": yes, but with fewer draws. The seas had 39 dealt tables and 600 draws for each range, the score 2,000 and 10,000. The seas also skip the dealing where A or B already fails.
+
+### What the plan does not say
+
+Two pairs of comparison B were together at the next photograph, but one whale came back outside her 25 to 90 minutes. The program counts them as together. If not, B is +0.7 instead of +0.6 ([check](check.txt)).
+
+Which time column to use for rule 1. The program reads `TrueTime` and finds 72 splits, the second agent read `DateTime` and found 71. One gap lies at the limit of 15 minutes and falls on either side by rounding. The counts of pairs are the same ([families.txt, part 4](families.txt)).
+
+The name of the top verdict was changed in `worlds.txt` by replacing the label, before the score. The seas were not run again for it.
