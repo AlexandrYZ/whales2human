@@ -84,6 +84,26 @@ def taking():
     return found, set(text)
 
 
+def blocks():
+    """The blocks of the merged program, and after them those that rely on the `cd` of an earlier block of their page."""
+    bands, programs = taking()
+    out, number = base.blocks(bands, programs)
+    for page in base.tracked("*.md"):
+        folder = ""
+        for start, text in base.fenced(Path(page).read_text(errors="replace")):
+            env, all_steps = {}, []
+            for line in re.sub(r"\|\s*\n", "| ", re.sub(r"\\\n\s*", " ", text)).splitlines():
+                now, folder = base.steps(re.sub(r"^\s*\$ ", "", line).strip(), env, folder, page, bands, programs)
+                all_steps += now
+            new = [k for s in all_steps if s["program"] in bands and (k := (s["program"], *s["given"])) not in number]
+            if new:
+                number |= {k: f"{len(number) + n:04d}" for n, k in enumerate(dict.fromkeys(new))}
+                for s in all_steps:
+                    s["id"] = number[(s["program"], *s["given"])] if s["program"] in bands else None
+                out.append((page, start, all_steps))
+    return out, number
+
+
 def few(r):
     """The sizes of the bands of one run that came from few units."""
     return sorted(int(m[1]) for k in r["opened"] if (m := re.match(r"\[band n=(\d+)", k)) and 0 < int(m[1]) <= FEW)
@@ -116,8 +136,7 @@ def run_block(work, root, names, all_steps):
 
 def run(root, work, parts):
     root, work = Path(root).resolve(), Path(work).resolve()
-    bands, programs = taking()
-    all_blocks, number = base.blocks(bands, programs)
+    all_blocks, number = blocks()
     names = {}
     for f in sorted(root.rglob("*"), key=lambda p: (len(p.parts), p)):
         names.setdefault(f.name, f)

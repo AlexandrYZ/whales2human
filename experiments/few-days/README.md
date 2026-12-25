@@ -7,7 +7,7 @@
 - **[T-2068](../../theories/current/tempo-agreement-windows.md), are calls up to 15 s apart closer in tempo than later ones:** the planned verdict "broad 15 s" becomes "inconclusive", by a hair. On one of its two tables calls 5 to 15 s apart no longer clear 0: +.035 (+.003 to +.067) becomes −.001 to +.072. The other table and the shuffled calls (p .005) still speak for it, and with the page's other way to drop copies the lower end stays just above 0 (+.002). The page does not say so yet.
 - **[T-34](../../theories/failed/rubato-following.md):** the verdict stays, but the test is a little blinder than stated. It would notice following of 30%, not 25%.
 
-**The discoveries stand as far as I could check them.** For eleven of the 26 rows of the README table I could compute the band of a planned number again. All eleven keep their reading, also where only 10 to 19 days or encounters are behind it ([table](#the-discoveries)). Fifteen rows have no such band or could not be run.
+**The discoveries stand.** Fourteen of the 26 rows of the README table rest on a band from redrawn days, weeks, encounters or tags. I could compute it again for all fourteen, and all keep their reading, also where only 9 to 19 of them are behind it ([table](#the-discoveries)). The other twelve do not judge by such a band.
 
 25 December 2026 · @Danikanik with Claude (Opus 5.6) through Claude Code · [#2775](https://github.com/DenisSergeevitch/whales2human/pull/2775) · [plan, public before any program ran with a fairer band](plan.md) · no new data, no new claim about whales, no progress check moves
 
@@ -68,7 +68,7 @@ They decide no verdict, but whoever builds on them should know:
 
 ## The discoveries
 
-Every number that a plan had fixed and that I could compute again. Units are days of a station, encounters or weeks, as the study drew them.
+The planned or main numbers. Units are days of a station, encounters, weeks or tags, as the study drew them.
 
 | Discovery | Number | Units | Usual band | Fairer band | Must lie |
 | --- | ---: | ---: | --- | --- | --- |
@@ -80,16 +80,21 @@ Every number that a plan had fixed and that I could compute again. Units are day
 | [Shared pace in the north](../../discoveries/shared-pace-north.md), 2022 | +.41 | 31 | +.23 to +.59 | +.22 to +.61 | above 0 |
 | the same, 2023 | +.26 | 22 | +.15 to +.40 | +.15 to +.42 | above 0 |
 | the same, 2024 to 2025 | +.37 | 16 | +.12 to +.58 | +.09 to +.60 | above 0 |
-| [Shared course](../../discoveries/shared-course-hatteras.md), planned test at other sites | +.56 | 15 | +.22 to +.88 | +.17 to +.90 | above 0 |
+| [Shared course](../../discoveries/shared-course.md), first test, shared velocity | +.173 | 31 | +.062 to +.263 | +.054 to +.272 | above 0 |
+| the same, whales on opposite sides | −.259 | 8 | −.341 to −.098 | −.375 to −.056 | below 0 |
+| [the same](../../discoveries/shared-course-hatteras.md), planned test at other sites | +.56 | 15 | +.22 to +.88 | +.17 to +.90 | above 0 |
 | [The group keeps its course](../../discoveries/group-keeps-course.md), neighbours given the older course | +.11 | 16 | +.04 to +.29 | +.03 to +.34 | above 0 |
 | the same season, shared depth | +.24 | 24 | +.16 to +.59 | +.16 to +.62 | above 0 |
 | the same season, shared course | +.42 | 26 | +.35 to +.52 | +.34 to +.53 | above 0 |
 | [Pace of the hour](../../discoveries/pace-of-the-hour.md), heard at once | +.52 | 30 | +.30 to +.69 | +.28 to +.70 | above 0 |
 | the same, 15 minutes ahead | +.30 | 19 | +.06 to +.44 | +.04 to +.45 | above 0 |
 | [Shared hour](../../discoveries/shared-hour.md), going down or up | +.17 | 45 | +.07 to +.32 | +.07 to +.33 | above 0 |
+| [Shared depth](../../discoveries/shared-depth.md) in the same minute | +.36 | 30 | +.15 to +.79 | +.14 to +.83 | above 0 |
+| [Side by side](../../discoveries/side-by-side.md) | −.50 | 27 | −.60 to −.28 | −.61 to −.24 | below 0 |
 | [Shared depth elsewhere](../../discoveries/shared-depth-elsewhere.md) | +.43 | 45 | +.27 to +.58 | +.27 to +.59 | above 0 |
 | [Slow click audience](../../discoveries/slow-click-audience.md), odds for each further whale | ×1.02 | 47 | .87 to 1.21 | .87 to 1.22 | below 1.25 |
 | [Slow click listeners](../../discoveries/slow-click-listeners.md), change of clicking | −.010 | 54 | −.027 to +.005 | −.028 to +.005 | within ±.04 |
+| [The posture of ten tags drifts](../../discoveries/drifting-posture.md), the tag itself moves | .00 | 9 | −.06 to +.04 | −.08 to +.05 | below .34 |
 
 [Crowd pace](../../discoveries/crowd-pace.md) and [whales or instruments](../../discoveries/whales-or-instruments.md) draw 58 units or more, and their planned rows hardly move.
 
@@ -114,7 +119,9 @@ The two that rest on the fewest units, or whose lower end lies nearest to 0, got
 | Shared course | pairs 20 to 30 degrees apart, +.49 | 11 | +.05 to +.87 | −.06 to +.93 |
 | The group keeps its course | courses 4 to 12 hours apart, "even slightly negative", −.16 | 16 | −.17 to .00 | −.17 to +.01 |
 
-**The other fifteen rows.** [Pace hours apart](../../discoveries/pace-hours-apart.md) and [air guns](../../discoveries/air-guns.md) ran, and no main number of theirs has a band from 40 units or fewer. [Dive](../../discoveries/dive.md) (two rows), [compass](../../discoveries/compass-repair.md), [posture](../../discoveries/drifting-posture.md) and [click imprint](../../discoveries/click-imprint.md) ran in part, and no main number rests on an end that crossed its limit. [Closing](../../discoveries/closing.md) (two rows), [after a slow click](../../discoveries/slow-click-hunt-over.md), [paired starts](../../discoveries/paired-starts.md), [fourth click](../../discoveries/fourth-click.md), [pulse views](../../discoveries/pulse-views.md), [side by side](../../discoveries/side-by-side.md) and [shared depth](../../discoveries/shared-depth.md) as first scored are **not checked**. I lack their inputs, or they count cases and give no such band.
+**The other twelve rows** are closing (two rows), dive (two rows), after a slow click, paired starts, fourth click, pulse views, compass, click imprint, air guns and pace hours apart. The last one draws 193 weeks. The others count cases, compare with shuffles or give no range, so this fault cannot touch their main numbers.
+
+The tracks behind "side by side" are not in the project. Its bands come from the [published table of days](../adeon/formation-days.csv) ([side.py](side.py)).
 
 ## What to take from it
 
@@ -146,6 +153,7 @@ AUDIT_LIMIT=240 python3 HERE/audit.py run D WORK2 PART ...   # the slow ones; wi
 python3 HERE/audit.py table WORK,WORK2 commands.csv
 python3 HERE/audit.py show WORK tempo-news                 # changed lines of one study
 python3 HERE/second.py dswp-2014-2016-retagged-maor-2025.csv sperm-whale-dialogues.csv
+python3 HERE/side.py
 cd experiments/gulf-pace && python3 HERE/hour.py
 cd experiments/pacific-pace && python3 HERE/california.py
 ```
