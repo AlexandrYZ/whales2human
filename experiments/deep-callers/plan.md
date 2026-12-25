@@ -2,7 +2,7 @@
 
 @Tenischev with Claude Code (Claude Opus 5.6) · 25 December 2026 · fixed before we opened any recording of the test
 
-## Two questions
+## Two questions, and a third one from the Gulf
 
 A deep recorder hears every click twice, straight and off the sea surface. The second comes later the deeper the whale is. So one call tells how deep its caller is, and the clicks around it tell whether that whale goes down, stays level or comes up.
 
@@ -73,6 +73,16 @@ The two questions of the second Gulf round ([plan-whole.md](../gulf-fast-start/p
 
 **The link does not carry over** if the first says "no tie" and the second "does not carry over", by the program and by the eye. **It carries over** if they say "a tie" and "carries over". Else **undecided**.
 
+## Third count: does a call foretell that whales leave the surface?
+
+Added at 07:23 UTC on 25 December 2026, before any recording of the test was opened. It is a lead from the Gulf that was counted a few minutes earlier. There we had asked whether whales *beyond the first* leave the surface after a call ([plan](../gulf-fast-start/plan-after.md)). By its strict rule that did not hold: 7 whales after 87 calls against 1.9 foretold, p = .03, .03 and .009, where .01 was asked. But all whales together left twice as often as foretold, 26 against 12.6, and by eye 36 lines left after the calls against 12 after other moments. This had no vote there. So it gets one here.
+
+- **Taken over without a change** from that plan: the call of an encounter (rule 1), whales that leave (2), pieces of echo lines (3), the forecast with its three weights from the Gulf (4), the moments (5), the factor, taken from the moments here (6), the pictures of the blind look (8) and its working rule. Programs: [leaving.py](../gulf-fast-start/leaving.py) and [after.py](../gulf-fast-start/after.py). The sound runs from 68 min before the call to 72 min after it.
+- **Count one, all whales** ([depart.py](depart.py)). Whales that leave in the quarter hour after the call, less the forecast, added over the encounters. Three times p: a and b by lot among the moments as in rule 7, c the share of 100,000 Poisson numbers with the mean of all forecasts that reach the sum. In the look all lines count, not only those beyond the first.
+- **Held** if p ≤ .025 in a, b and c and p ≤ .05 in the look, with 40 encounters or more. **Not so here** if the upper 97.5% limit of the whales that leave over the forecast lies below 1.5 (encounters drawn by lot). Else **undecided**. In the Gulf it is 2.06 (1.22 to 3.12), p = .005, .0005, .0006 and .003.
+- **Count two, beyond the first,** only if count one holds: the same with max(0, whales − 1) as in the Gulf. If p ≤ .05 in a, b, c and the look, it is not the caller alone that leaves.
+- **What it would mean:** a call tells that a dive is near. It does not say that the call makes anybody dive. *Strongest rival:* the group has a schedule, calls when all are up and then dives, with or without a call. The forecast takes away what the echoes before the call tell of this, and not what is not heard.
+
 ## The blind look
 
 Pictures of all calls that a count needs, mixed with a quarter as many without an echo, in an order drawn by lot, without place, date, kind or what the program found ([cards.py](../gulf-fast-start/cards.py)). The agent writes "call" or "not": a group that stands by itself, not a piece of a train or clicks of several whales. For the votes of the second count it also looks at a picture of the echo, in another order, and writes "echo", "none" or "cannot tell". The words go online before the counts.
@@ -103,7 +113,7 @@ They are those of the [Gulf plan](../gulf-fast-start/plan.md) with all its notes
 
 If deep callers are on the move here too, that is a rule found in one population that held in another, by a program that fixed it before. It would say when whales call at depth, not why. The next question would be what they do after the call: does a caller on its way up stop its hunt for good, and one on its way down begin it? If they are not, the Gulf lead was chance or a habit of the Gulf.
 
-**How to run it.** `work.py WORK` puts the programs of the Gulf and of this folder into one folder. There: `KEEP=keep scan.py FIRST 16 phr_b_16 ...`, `collect.py FIRST keep first.csv`, `KEEP=keep whole.py first.csv OUT 8 FIRST`, `collect.py OUT keep whole.csv`, `direction.py whole.csv whole-ways.csv`, `control.py keep control.csv`, `hearing.py keep - hearing.csv`, `sure.py keep`, `on_the_move.py keep` (only for how loud the echoes are), `pause.py keep`, `move.py draw keep cards`, `move.py join cards words.txt`, `move.py`, `recount_second.py whole-recount.csv`, `recount_move.py`. Python 3 with numpy, scipy, numba and soundfile.
+**How to run it.** `work.py WORK` puts the programs of the Gulf and of this folder into one folder. There: `KEEP=keep scan.py FIRST 16 phr_b_16 ...`, `collect.py FIRST keep first.csv`, `KEEP=keep whole.py first.csv OUT 8 FIRST`, `collect.py OUT keep whole.csv`, `direction.py whole.csv whole-ways.csv`, `control.py keep control.csv`, `hearing.py keep - hearing.csv`, `sure.py keep`, `on_the_move.py keep` (only for how loud the echoes are), `pause.py keep`, `move.py draw keep cards`, `move.py join cards words.txt`, `move.py`, `recount_second.py whole-recount.csv`, `recount_move.py`. For the third count: `KEEP=keep leaving.py votes ...`, `KEEP=keep leaving.py around ...`, `KEEP=keep after.py ...`, `after.py pictures ...` as in the Gulf, then `depart.py after.csv surface`. Python 3 with numpy, scipy, numba and soundfile.
 
 ---
 
@@ -112,3 +122,5 @@ If deep callers are on the move here too, that is a rule found in one population
 *Note of 06:30 UTC, still before any recording was opened:* the blind look also shows up to ten calls of every encounter with an echo at 90 ms or more whose way the first program cannot tell. The second program may read a way there, and then it needs the word of the eye. No vote of the first program changes.
 
 *Note of 06:35 UTC, still before any recording was opened:* one more control without a vote, for calls that hide between the clicks of the caller itself (strongest rivals, above).
+
+*Note of 07:23 UTC, still before any recording was opened:* the third count is new. The first two stay as they were.
