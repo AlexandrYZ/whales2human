@@ -1,4 +1,4 @@
-# T-2785 · Do Bryde's whales in another ocean also go quiet after a neighbour's call? The planned test is undecided. The sound showed that the list of calls had lost some. Open
+# T-2785 · Do Bryde's whales in the Panama Basin, far from Kauai, also go quiet after a neighbour's call? The planned test is undecided. The sound showed that the list of calls had lost some. Open
 
 **The planned verdicts are "undecided" for the list and "unclear" for the sound.** Our plan fixed how to read that: *nothing learned about the quiet*.
 
@@ -18,6 +18,8 @@
 | *the last two rows together* | *1* | *1* | *5.1* | *.04* | *1.00* |
 
 **The sound alone can not show the quiet in the window that was asked about, 10 to 30 s.** Few clips reach that far, so only 2 calls were due there, and chance gives none in 13% of made-up sets. The .04 of the wider row becomes about .05 when we allow for calls our own listening misses.
+
+**The low count also hangs on where one starts to count.** From 0 to 30 s there are 9 calls where 8.8 were due: nothing unusual. Only from 4 or 5 s on is it low. Five of the 8 calls at 0 to 5 s are the weak finds. More under [Where the count starts](#where-the-count-starts).
 
 This is about Bryde's whales, not sperm whales.
 
@@ -87,34 +89,51 @@ Every find was made 3 to 15 s from a listed call of another whale. The list hold
 
 **Do not read this as "usual before, quiet after".** A call long before the arrival is the same couple seen from the other whale, so the three empty steps on the left are the mirror of those on the right. The 33 calls from −30 to +10 s are only 17 couples ([count](../../experiments/panama-quiet/after-review.txt)). In plain words the table says one thing: as far as list and clips show, these whales called within 15 s of each other, or more than 50 s apart, and not in between.
 
+## Where the count starts
+
+"5 s" was fixed in the plan, because T-2751 saw its quiet from 5 s on. Another start gives another answer ([output](../../experiments/panama-quiet/boundary.txt)):
+
+| Seconds after an arrival | All finds: calls of due | no link gives as few | 9 clear finds: calls of due | no link gives as few |
+| --- | ---: | ---: | ---: | ---: |
+| 0 to 30 | 9 of 8.8 | .62 | 4 of 8.6 | .08 |
+| 3 to 30 | 5 of 6.6 | .37 | 3 of 6.4 | .12 |
+| 4 to 30 | 1 of 5.9 | .02 | 1 of 5.7 | .02 |
+| **5 to 30 (planned)** | **1 of 5.1** | **.04** | **1 of 5.0** | **.05** |
+| 6 to 30 | 0 of 4.5 | .01 | 0 of 4.3 | .01 |
+| 8 to 30 | 0 of 3.2 | .04 | 0 of 3.1 | .05 |
+| 10 to 30 | 0 of 2.1 | .15 | 0 of 2.0 | .15 |
+
+The shares differ a little from the first table because the made-up sets are drawn anew. So over the whole 30 s these whales do not call less than usual if the weak finds are calls. The weak finds matter, and they are not sure: when we tuned the listening on 26 January, one false sound of 18.3 dB came up at the whale's own place in 268 s, and two of the five weak finds (17 and 18 dB) are no louder. In 6,259 s of 29 January away from any neighbour's call one such sound came up, and it was not from the whale's place.
+
 ## Attempts to break it
 
 | Other explanation | Check | Result |
 | --- | --- | --- |
 | Calls are lost after a neighbour's call | Listen to the sound | True up to 15 s after the neighbour called. 5 to 10 s after the arrival there is 1 call of 3.1 due, 10 to 30 s after it 0 of 2.1. Too few to exclude more losses later |
 | Our own listening goes deaf after an arrival | Real calls planted at the listener's place | 0 to 5 s after: 180 of 224 heard. 5 to 8 s: 174 of 195. 8 to 12 s: 118 of 122. 12 to 16 s: 44 of 46 |
-| Calls are lost later than the clips reach | Lost calls alone would leave the rest at the usual number. Whales that put calls off, or alternate, would pile them up later | From 60 to 130 s after an arrival the list has 1.92 times the usual. Made-up lists that only lose calls get there **in about 1 to 5%**, see below |
+| Calls are lost later than the clips reach | The clips can not tell. We looked for a pile-up of later calls instead | **Not excluded.** The pile-up is there but fits neither lost calls nor waiting, see below |
 | The finder can not list two calls 20 to 50 s apart | File times of all days | It can: 102 times in the whole set, 57 of them on 14 February, never on 29 January. This can not tell one fast caller from two whales |
 | Three steady rhythms miss each other by luck | Each whale moved in time, 9,999 times | 1 to 3 in 10,000 |
 | The whales alternate by a shared clock, without hearing | That would also empty the seconds before the arrival | Calls there are 15 of 14.5 due, but this rests on 8 couples from our own search. Weak evidence |
 
-**The later pile-up carries most of the argument beyond about 13 s, and it is not firm.** How often lost calls alone reach 1.92 depends on how the loss is made up and which window is looked at:
+**The later pile-up does not help to choose.** From 60 to 130 s after an arrival the list has 1.92 times the usual calls. We first counted this against lost calls. That was one-sided: our model of waiting does not get there either. Share of made-up sets that reach 1.92:
 
-| Calls lost for this long after an arrival | Our model | Reviewer's model | Reviewer's, best 70 s window |
+| Made-up whales with no link, or waiting | Our model | Reviewer's model | Reviewer's, best 70 s window |
 | --- | ---: | ---: | ---: |
-| 30 s | .001 | .003 | .005 |
-| 45 s | .012 | .005 | .010 |
-| 60 s | .019 | .032 | .050 |
-| 75 s | – | .018 | .047 |
-| 90 s | – | .003 | .017 |
+| **Calls put off by 10 to 60 s, as in T-2751** (middle 1.55, 95% of sets 1.30 to 1.79) | **0 of 300** | – | – |
+| Calls lost for 30 s after an arrival | .001 | .003 | .005 |
+| 45 s lost | .012 | .005 | .010 |
+| 60 s lost | .019 | .032 | .050 |
+| 75 s lost | – | .018 | .047 |
+| 90 s lost | – | .003 | .017 |
 
-The pile-up is also uneven: north and behind 53 calls of 22.6 due, north and ahead 22 of 12.4, ahead and behind 13 of 10.9.
+So beyond about 13 s after an arrival nothing firm speaks against lost calls here. Strict turn-taking was not modelled. The pile-up is also uneven: north and behind 53 calls of 22.6 due, north and ahead 22 of 12.4, ahead and behind 13 of 10.9.
 
 **The counterexample:** at 15:36:02 the southern whale ahead called 15 s after the northern one, 6 s after its sound arrived. The call is clear.
 
 ## What this means for T-2751
 
-- **After the score, one group in a second ocean shows a gap like the one off Kauai. The planned test did not establish it.**
+- **After the score, one group in another part of the Pacific, about 8,400 km away, shows a gap like the one off Kauai. The planned test did not establish it.**
 - Both lists may lose calls, but not in the same way. This one loses calls made almost together. The Kauai list has plenty of those (95 counts where 68 were due, which are 49 couples of calls).
 - **It does not show that the Kauai table lost no calls.** Only its own sound can.
 
@@ -124,8 +143,8 @@ For anyone who counts calls of two whales in a list: ask first how many calls th
 
 - **One group, one afternoon.** It can not say how common this is.
 - **The reading came after the score.** The frozen verdicts are "undecided" and "unclear".
-- **The sound covers the start of the quiet only.** Of the 15.8 calls due 10 to 30 s after an arrival, clips let us listen for about 2: none came, which chance gives in 13%.
-- "1 of 5.1" is a small count, and 3.1 of the 5.1 lie at 5 to 10 s, before T-2751's window.
+- **The sound covers the start of the quiet only.** Of the 15.8 calls due 10 to 30 s after an arrival, clips let us listen for about 2: none came, which chance gives in 13%. Later losses are not excluded.
+- "1 of 5.1" is a small count, and 3.1 of the 5.1 lie at 5 to 10 s, before T-2751's window. Counted from the arrival itself it is 9 of 8.8.
 - The 5 weak finds could partly be echoes of the neighbour's call. Without them the row "0 to 5 s after" is as usual, 3 of 3.7. The rows after 5 s do not change.
 - Whether the whales wait, or skip the call, is not shown. Nor is it shown why.
 - Nobody saw the whales. The authors read the species from the sound and assume that each track is one whale. They also write "animals or groups of animals".
@@ -144,13 +163,21 @@ A second agent of the same model reviewed the study. It wrote its [own program](
 
 ## Changed after review
 
-25 December 2026, after the second agent's review. No count and no verdict changed. The wording did.
+25 December 2026. No count and no verdict changed. The wording did.
 
-- The title said the quiet "was still there" and the text called it "the pattern of Kauai again" and "seen in a second ocean". That was more than the plan allows.
+After the review of [@DenisSergeevitch](https://github.com/DenisSergeevitch/whales2human/pull/2785#pullrequestreview-6502623839), the maintainer, who has not checked the counts against the source files:
+
+- The later pile-up of calls is no longer used against lost calls. The waiting model was missing beside it, and it fits no better.
+- The low count depends on the 5 s start: from 0 to 30 s it is 9 of 8.8. A table with other starts is new. The page now says that five of the 8 calls at 0 to 5 s are weak finds, and names the false sound of 18.3 dB from the tuning.
+- The empty steps from −60 to −30 s are shown and explained, and counts are also given as couples of calls.
+- Kauai and the Panama Basin are both in the Pacific. "Another ocean" and "second ocean" were wrong. The plan still says it, because it is kept as it was.
+
+After the review by the second agent:
+
+- The title said the quiet "was still there" and the text called it "the pattern of Kauai again" and "seen" as a fact. That was more than the plan allows.
 - The first table joined 5 to 30 s into one row. It did not say that the window of T-2751, 10 to 30 s, has 0 of 2.1 with a chance of 13%. The columns "clear finds only" and "as many" are new.
 - We had called the authors' paper unreadable beyond the abstract. An open manuscript exists. It is now read and credited for the alternating calls and the three whales.
-- Counts of calls are now also given as couples of calls. The empty steps from −60 to −30 s are shown.
-- Lost calls reach the later pile-up in 1 to 5%, not 1 to 2%. The three pairs and the file times are new.
+- Lost calls reach the later pile-up in up to 5% of sets, not 1 to 2%. The three pairs and the file times are new.
 - The missing width in the plan is named, and the trial on invented clips has a [script](../../experiments/panama-quiet/made-up-sound.sh).
 
 ## Replay
@@ -172,6 +199,7 @@ python3 -I after.py FOLDER                          # after.txt, chosen after th
 python3 -I after2.py FOLDER                         # after2.txt, chosen after the score
 python3 -I check-review.py FOLDER                   # check-review.txt, the review
 python3 -I after_review.py FOLDER                   # after-review.txt, couples of calls
+python3 -I boundary.py FOLDER                       # boundary.txt, other starts of the count
 ```
 
 Data, [S2785P](../../SOURCES.md#s2785p-brydes-whale-calls-in-the-panama-basin): Tary, J. B., Peirce, C., Hobbs, R. W. (2025), *Bryde's whale calls from the Panama Basin, recorded during the JC114 cruise*, [doi:10.5281/zenodo.14998950](https://doi.org/10.5281/zenodo.14998950), CC BY 4.0. Described in [Tary et al. 2024](https://doi.org/10.1121/10.0025290) and [Tary, Peirce and Hobbs 2025](https://doi.org/10.1121/10.0036223). Nothing of it is copied here.
