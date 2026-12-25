@@ -2,15 +2,24 @@
 import sys, numpy as np, pandas as pd
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from model import ascent, cox
+from model import ascent, cox, wide
 from gate import feats, T
 H=T.k.max()+3
-def load(sea):
-    x=T[T.sea==sea]; us=sorted(x.unit.unique()); g=list(x.groupby('dive',sort=False)); n=len(g)
+def state_start(x):
+    """First minute of the last run of the study team's state Ascent."""
+    a=np.flatnonzero(x.state.values=='Ascent')
+    if not len(a): return -1
+    m=a[-1]
+    while m-1 in a: m-=1
+    return m
+def load(sea,new=None,state=False,quiet=False):
+    x=T[T.sea==sea]; x=x if new is None else x[x.new==new]; x=x[~x.dist.astype(bool)] if quiet else x
+    if state: x=x[x.dive.isin([d for d,g in x.groupby('dive',sort=False) if state_start(g)>=0])]
+    us=sorted(x.unit.unique()); g=list(x.groupby('dive',sort=False)); n=len(g)
     z=dict(u=np.array([us.index(x.unit.iloc[0]) for _,x in g]),names=us,A=np.zeros(n,int),b=np.zeros((n,H),bool))
     for c in ('d','rc','pi','no'): z[c]=np.zeros((n,H))
     for i,(_,x) in enumerate(g):
-        L=len(x); v=x.depth.values; z['A'][i]=ascent(v); z['b'][i,:L]=x.nbuzz.values>0
+        L=len(x); v=x.depth.values; z['A'][i]=state_start(x) if state else ascent(v); z['b'][i,:L]=x.nbuzz.values>0
         for c,q in (('d','depth'),('rc','rc'),('pi','pitch'),('no','noon')): z[c][i,:L]=x[q].fillna(1).values
     z['G']=np.full((n,H),-1); z['R']=np.zeros((n,H))
     for i in range(n):
@@ -27,6 +36,7 @@ def fit(z,cue=None,ok=None,guard=2,strat=1,extra=(),keep=None):
     X=np.stack([cue,z['R']]+z['F']+list(extra),2); u,A=z['u'],z['A']
     if keep is not None:
         u=np.unique(u[keep],return_inverse=True)[1]; A,X,ok=A[keep],X[keep],ok[keep]
+    if strat: return wide(u,A,X,ok,guard)[:4]
     b,se,p=cox(u,A,X,ok,strat,guard=guard); return b,se,p,u.max()
 def show(name,r):
     from scipy import stats
@@ -47,8 +57,8 @@ def forecast(z,ok):
         out[nm]=np.array([ll[u==k].mean() for k in np.unique(u)])
     d=out['without the cue']-out['with the cue']; r=np.random.default_rng(1); bs=[d[r.integers(0,len(d),len(d))].mean() for _ in range(2000)]
     print('  forecast, log loss:',', '.join(f'{k} {v.mean():.4f}' for k,v in out.items()),f'| gain of the cue {d.mean():+.5f} ({np.quantile(bs,.025):+.5f} to {np.quantile(bs,.975):+.5f}); {len(y)} moments, {int(y.sum())} ascents')
-for sea,nm in (('N','NORWAY'),('D','DOMINICA')):
-    z=load(sea); ok=z['ok']&(z['rc']>0) if sea=='N' else z['ok']; u,A,G=z['u'],z['A'],z['G']; n=len(u); I=np.arange(n)
+for sea,nm,new in (('N','NORWAY, THE NEW DATES ALONE',1),('N','NORWAY, THE OLD DATES ALONE',0),('N','NORWAY, ALL DATES (decides)',None),('D','DOMINICA',None)):
+    z=load(sea,new); ok=z['ok']&(z['rc']>0) if sea=='N' else z['ok']; u,A,G=z['u'],z['A'],z['G']; n=len(u); I=np.arange(n)
     at=np.where(A>=2,ok[I,np.maximum(A-2,0)],False); used=[]; cu=[];ex=[]
     for i in np.flatnonzero(at):
         r=(u==u[i])&(A>=A[i])&ok[:,A[i]-2]
@@ -64,8 +74,11 @@ for sea,nm in (('N','NORWAY'),('D','DOMINICA')):
         if u[i]==u[i-1]: pr[i]=(G[i-1]>=3)
     show('cue of the previous dive, same minute',fit(z,cue=np.nan_to_num(pr),ok=ok&~np.isnan(pr)&(np.arange(H)[None]<=np.r_[0,A[:-1]][:,None])))
     show('dose min(G,5), per minute',fit(z,cue=np.clip(G,0,5)*1.,ok=ok)); show('risk sets of the whole sea',fit(z,ok=ok,strat=0))
-    show('cue and clock only, no other feature',(lambda q:(*q,u.max()))(cox(u,A,((G>=3)*1.)[...,None],ok,1)))
+    show('cue and clock only, no other feature',(lambda q:q[:4])(wide(u,A,((G>=3)*1.)[...,None],ok)))
     if sea=='N':
+        for t_,kw in (('ascent by the study teams\' states',dict(state=True)),('without dives after other sounds',dict(quiet=True))):
+            y=load(sea,new,**kw); r=fit(y,ok=y['ok']&(y['rc']>0)); show(t_,r); print(f'      {len(y["A"])} dives')
+    if sea=='N' and new==0:
         w=z['no']*np.pi/12; show('with pitch and hour',fit(z,ok=ok,extra=[z['pi'],np.sin(w),np.cos(w)])); show('without the clicking rule',fit(z))
     cu=np.array(cu)*1.;ex=np.array(ex)
     v=np.bincount(u[used],ex*(1-ex)); print('  heaviest units:',', '.join(f'{z["names"][k]} {v[k]/v.sum():.0%}' for k in np.argsort(-v)[:4]))

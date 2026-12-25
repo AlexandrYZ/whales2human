@@ -18,9 +18,9 @@ def load(T,sea):
     h=np.where(n>0,e/np.maximum(n,1),1); h=np.convolve(h,np.ones(5)/5,'same'); h[np.arange(H)>A.max()]=1
     h[:A.min()]=0
     return dict(u=u,first=first,gaps=gaps,h=h,H=H)
-def world(S,rng,hr=1,frail=0,drift=0,miss=0,cons=0):
+def world(S,rng,hr=1,frail=0,drift=0,miss=0,cons=0,hsd=0):
     u=S['u'];nd=len(u);H=S['H']; K=u.max()+1
-    fu=np.exp(rng.normal(0,frail,K)); du=rng.normal(0,drift,K)
+    fu=np.exp(rng.normal(0,frail,K)); du=rng.normal(0,drift,K); hu=hr*np.exp(rng.normal(0,hsd,K)) if hsd else np.full(K,float(hr))
     G=np.full((nd,H),-1); R=np.zeros((nd,H)); A=np.zeros(nd,int)
     for i in range(nd):
         same=np.flatnonzero((u==u[i])&(S['first']>=0)); 
@@ -35,9 +35,9 @@ def world(S,rng,hr=1,frail=0,drift=0,miss=0,cons=0):
         for t in range(H):
             g=0 if b[t] else (g+1 if g>=0 else -1); gg[t]=g
         lag=np.concatenate([[-1,-1],gg[:-2]])
-        p=np.where(S['h']>=1,1,1-(1-np.minimum(hz,.95))**np.where(lag>=3,hr,1))
+        p=np.where(S['h']>=1,1,1-(1-np.minimum(hz,.95))**np.where(lag>=3,hu[u[i]],1))
         a=int(np.argmax(rng.random(H)<p)); A[i]=a
-        if cons: b[a-1:a+1]=0
+        if cons: b[max(a-cons,0):a+1]=0
         if miss: b&=rng.random(H)>miss
         g=-1;c=0;f=0
         for t in range(H):
@@ -68,6 +68,21 @@ def cox(u,A,X,ok,strat,guard=2):
     for q,(i,t,r) in enumerate(ev): dj[i]+=C[q]-mu[q]
     # Lin-Wei correction
     np.add.at(dj,id_.ravel(),-(w[...,None]*D*W[...,None]).reshape(-1,p))
-    K=u.max()+1; g=np.zeros((K,p)); np.add.at(g,u,dj); V=np.linalg.inv(I); V=V@(g.T@g)@V*K/(K-1)
+    K=len(np.unique(u[np.concatenate([e[2] for e in ev])])); g=np.zeros((u.max()+1,p)); np.add.at(g,u,dj); V=np.linalg.inv(I); V=V@(g.T@g)@V*K/(K-1)
     se=V[0,0]**.5
     return b[0],se,2*stats.t.sf(abs(b[0]/se),K-1)
+
+def wide(u,A,X,ok,guard=2):
+    """Main score with the wider of sandwich and jackknife error. Returns b, se, p, df, leave-one-out values."""
+    b,se,p=cox(u,A,X,ok,1,guard)
+    if not np.isfinite(b): return b,np.nan,1.,1,np.array([0.])
+    # units with a comparison at an ascent
+    t=np.maximum(A-guard,0); I=np.arange(len(u)); ks=[]
+    for k in np.unique(u):
+        m=np.flatnonzero(u==k)
+        if any(A[i]>=guard and ok[i,t[i]] and ((A[m]>=A[i])&ok[m,t[i]]).sum()>1 for i in m): ks.append(k)
+    lo=[]
+    for k in ks:
+        m=u!=k; lo.append(cox(np.unique(u[m],return_inverse=True)[1],A[m],X[m],ok[m],1,guard)[0])
+    lo=np.array(lo); K=len(ks); jk=((K-1)/K*((lo-lo.mean())**2).sum())**.5; s=max(se,jk)
+    return b,s,2*stats.t.sf(abs(b/s),K-1),K-1,lo
