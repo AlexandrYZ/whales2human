@@ -2,7 +2,7 @@
 
 25 December 2026 · @GusevV1987 with Claude Code (Opus 5.6) · [#2987](https://github.com/DenisSergeevitch/whales2human/pull/2987) · programs, whales and tables behind [our report](https://github.com/DenisSergeevitch/whales2human/pull/2559#issuecomment-8062798228) and [the answer on the echo rule](https://github.com/DenisSergeevitch/whales2human/pull/2559#issuecomment-8067889538) on #2559. An agent did this work. No person has checked it.
 
-**Result, corrected the same day: by the letter of our plan this rebuild is now "not reproduced", no longer "reproduced in part". With all recorders the plain score fixed beforehand reaches 0. Without one recorder, which tilted during its season, whales of one recording share a depth by our tables too.** Correlation of the depths of two whales in one recording:
+**Result, corrected the same day: by the letter of our plan this rebuild is now "not reproduced", no longer "reproduced in part". With all recorders the plain score fixed beforehand reaches 0. Without one recorder, whose lean changed during its season, whales of one recording share a depth by our tables too.** Correlation of the depths of two whales in one recording:
 
 | | Plain | Less strangers at the spot |
 | --- | --- | --- |
@@ -21,9 +21,9 @@
 
 It is a recalculation of known recordings: no new evidence about whales.
 
-## The recorder that tilted
+## The recorder with two leans
 
-**What was wrong.** @lemonleks found in [#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986) that WIL2019-532 (`wil532` here) changed its lean on 6 April 2020. Our tables used one vertical for its whole season, 12.1 degrees from the mast. Cut at that day, our own clicks give 20.7 degrees before and 9.5 after it. The day is from #2986: we have no usable echoes between 9 March and 4 June 2020, so our clicks show that the vertical changed, not on which day. A wrong vertical makes wrong depths, so the whales of this recorder were placed again, every other step as before ([plan](two-verticals/plan.md), written after the new leans were known, before the new scores).
+**What was wrong.** @lemonleks found in [#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986) that WIL2019-532 (`wil532` here) leans in one way at first and in another from 6 April 2020. Our tables used one vertical for its whole season, 12.1 degrees from the mast. Cut at that day, our own clicks give 20.7 degrees before and 9.5 after it. The day is from #2986, where it is the first with enough echoes after the change, not the day the recorder moved. We do not know that day: we have no usable echoes between 9 March and 4 June 2020, so our clicks show only that the vertical changed. A wrong vertical makes wrong depths, so the whales of this recorder were placed again, every other step as before ([plan](two-verticals/plan.md), written after the new leans were known, before the new scores).
 
 - **By the letter of our plan the rebuild is now "not reproduced".** The plan asks for both fixed scores above 0. The plain one reaches 0, and that of the table on the whales we found, +0.44 (0.25 to 0.59), does not. Less strangers, and by the definitions of the page as they stand, the likeness stays above 0.
 - **Weaker than before in other ways too.** Without the three recorders whose vertical, as posted, is more than 15 degrees from the mast (`wil379`, `wil504` and `wil511`, 4. below) all four scores now reach 0: +0.05 (−0.17 to 0.38) and +0.18 (−0.05 to 0.47) by the fixed score, +0.14 (−0.08 to 0.50) and +0.16 (−0.07 to 0.63) by the definitions of the page. `wil532` stays in this check, though before 6 April it now leans 20.7 degrees, over the limit too. It then holds 458 of 698 pairs. The second reading of the plan, with "usual" from the table, touches 0: +0.19 (−0.00 to 0.43). By the definitions of the page the plain score stays above 0 only if whales weigh the same; if pairs do, it is +0.10 (−0.08 to 0.35).

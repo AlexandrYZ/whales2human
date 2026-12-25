@@ -1,4 +1,4 @@
-"""written after the scores with two verticals: what the recorder wil532 does to them. Both scores without it, for it alone, and without its recordings before or after the tilt of 6 April 2020.
+"""written after the scores with two verticals: what the recorder wil532 does to them. Both scores without it, for it alone, and without its recordings before 6 April 2020 or from then on.
 usage, in the folder check.py makes: leave.py"""
 import sys,os; sys.path.insert(0,'.')
 import pandas as pd,score,score2 as S

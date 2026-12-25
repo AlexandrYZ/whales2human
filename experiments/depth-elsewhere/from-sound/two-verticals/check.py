@@ -1,4 +1,4 @@
-"""T-2559 again with two verticals for the recorder wil532, which tilted on 6 April 2020: every score of ../README.md that this changes.
+"""T-2559 again with two verticals for the recorder wil532, one before 6 April 2020 and one from then on: every score of ../README.md that this changes.
 
     python3 experiments/depth-elsewhere/from-sound/two-verticals/check.py        about a minute, Python 3 with numpy, pandas and scipy, no download
 
