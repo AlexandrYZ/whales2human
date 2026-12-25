@@ -136,7 +136,7 @@ The link stays above 100 in every version with neighbours, except when answers a
 - **"Right whales answer calls from another part of the bay"** was the title. It said more than the data show. So did the next one, "calls spread from one recorder to the next": it named a direction, and the direction is the less sure half. @DenisSergeevitch proposed "linked between neighbouring recorders".
 - **"371 answers came from a looser stop of the fit."** Wrong. @DenisSergeevitch asked for other starting values. 371, printed by the [gate](../../experiments/right-whale-replies/rebuild.txt), is a second and worse resting place of the fit. 358 is the better one, and the one the score used.
 - **"Two published details"** are details of the preprint.
-- Asked for by @DenisSergeevitch and added: 318, 193 and 125 at the decay of 0.110, one whale with links near 282, and the width of the hole between calls. The plan's trials of the decay used 25 bays of each kind, not 80. The numbers above come from 40 new ones.
+- Asked for by @DenisSergeevitch and added: 318, 193 and 125 at the decay of 0.110 (wrong, see [below](#corrected-again): 281, 193 and 88), one whale with links near 282, and the width of the hole between calls. The plan's trials of the decay used 25 bays of each kind, not 80. The numbers above come from 40 new ones.
 
 ### Corrected again
 
