@@ -4405,6 +4405,8 @@ Reviewed 2026-12-25 in [#2909](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-20 in [#335](https://github.com/DenisSergeevitch/whales2human/pull/335). No discovery changed. [A caller's acceleration across solo codas](theories/failed/caller-acceleration.md) did not improve held-out forecasts of another voice starting within 10 s (gain −0.00856, 3/7 dates).*
 
+Reviewed 2026-12-25 in [#2910](https://github.com/DenisSergeevitch/whales2human/pull/2910) by @eugeneasib. No discovery changed. [T-2910 · Does one sample of channel skew hurt grouping before peaks disappear?](theories/failed/clock-or-masking.md) These are fixed perturbations on the same clips. Timing, level and delayed copies were imposed in software. HEAR stays at 3/4.
+
 *Reviewed 2026-12-20 in [#354](https://github.com/DenisSergeevitch/whales2human/pull/354). No discovery changed. [Matching stroke changes after feeding buzzes](theories/failed/stroke-matching.md) raised error on three of four pairs. This separate recipient test leaves the coda findings intact.*
 
 2026-12-22 · [#1291](https://github.com/DenisSergeevitch/whales2human/pull/1291) · No discovery changed. [T-1291 · Opening tempo vs closing slowdown](theories/failed/opening-tempo-closing.md) retired the frozen universal motor-speed rule; post-hoc checks show shuffling the last gap reproduces the six disjoint clan gains (denominator tempo scaling) and within-coda-type centering removes the raw PO contrast (−0.2401 frozen, −0.2780 disjoint). No pattern check passed. [Replay](experiments/README.md#t-1291--opening-tempo-and-closing-slowdown-across-pacific-clans).
