@@ -1,7 +1,8 @@
-"""T-2061 by its own functions, without the buzzes of the click lists that recordings.csv calls not whole. Its programs stop when such a list is missing.
+"""T-2061 by its own functions, without the buzzes of the click lists that recordings.csv calls short. Its programs stop
+when such a list is missing.
 
-whole.py FOLDER     FOLDER holds clall.txt, Manuscript_mtab_etab.Rd and Supplementary_data.Rdata, as for the program of T-2061
-Prints its three scores as published and on whole lists. Needs NumPy and rdata, half a minute."""
+whole.py FOLDER     FOLDER holds clall.txt, Manuscript_mtab_etab.Rd and Supplementary_data.Rdata, as for T-2061 itself
+Prints its three scores as published and without the 13 short lists. Needs NumPy and rdata, half a minute."""
 import csv
 import sys
 from pathlib import Path
@@ -20,9 +21,9 @@ caller = lambda p: "sw" + p.name[:7]                         # a pair is named "
 
 
 def both(name, pairs, seed):
-    whole = [p for p in pairs if caller(p) not in SHORT]
-    print(name + ", buzzes left out: " + ", ".join(sorted({caller(p) for p in pairs} - {caller(p) for p in whole})))
-    for label, x in (("as published", pairs), ("on whole lists", whole)):
+    kept = [p for p in pairs if caller(p) not in SHORT]
+    print(name + ", buzzes left out: " + ", ".join(sorted({caller(p) for p in pairs} - {caller(p) for p in kept})))
+    for label, x in (("as published", pairs), ("without the 13 short lists", kept)):
         tb.say(label, x, np.random.default_rng(seed))
 
 

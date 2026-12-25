@@ -54411,22 +54411,22 @@ Expect `chances  191 days 20  started 0.115  expected 0.107` and `VERDICT NO`. T
 
 [Result](buzz-marks/README.md) · [Plan](buzz-marks/plan.md) · [All commands](buzz-marks/commands.csv) · [Deciding numbers](buzz-marks/decisions.csv) · [Recordings](buzz-marks/recordings.csv) · [Expected output](buzz-marks/output.txt).
 
-Finds the marks of feeding that [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) lost and the short click lists of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), and writes repaired copies. `PLOTS.pdf` is Appendix B of [S300F](../SOURCES.md#s300f-norwegian-depth-plots). `$D` holds `Supplementary_data.Rdata` (S160W), `Manuscript_mtab_etab.Rd` ([S148M](../SOURCES.md#s148m-norwegian-minute-records)), `S101B.zip` ([S101B](../SOURCES.md#s101b-buzz-tables)) and `clall.txt` (S429C). All five are checked by SHA-256. Needs NumPy and rdata, for the first command PyMuPDF too. Each command takes a minute or less.
+Finds the marks of feeding that [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) lost and the short click lists of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), and writes repaired copies. `PLOTS.pdf` is Appendix B of [S300F](../SOURCES.md#s300f-norwegian-depth-plots). `$D` holds `Supplementary_data.Rdata` (S160W), `Manuscript_mtab_etab.Rd` ([S148M](../SOURCES.md#s148m-norwegian-minute-records)), `S101B.zip` ([S101B](../SOURCES.md#s101b-buzz-tables)) and `clall.txt` (S429C). All five are checked by SHA-256. Needs NumPy and rdata, for the first command PyMuPDF too. The first command takes a minute and a half, the others a minute or less.
 
 ```sh
 B=experiments/buzz-marks
-python3 -I $B/plots.py read PLOTS.pdf "$D/pages.npz"      # 69 pages, 9,608 buzz starts
-python3 -I $B/plots.py compare "$D/pages.npz" "$D/Supplementary_data.Rdata" "$D/Manuscript_mtab_etab.Rd"              # 140 and 117 minutes lost, none in 6,737 others
+python3 -I $B/plots.py read PLOTS.pdf "$D/pages.npz"      # 78 pages, 10,190 buzz starts
+python3 -I $B/plots.py compare "$D/pages.npz" "$D/Supplementary_data.Rdata" "$D/Manuscript_mtab_etab.Rd"              # 140 and 117 minutes lost, none on 30 other recordings
 python3 -I $B/plots.py repair "$D/pages.npz" "$D/Supplementary_data.Rdata" "$D/Manuscript_mtab_etab.Rd" "$D/repaired" # two copies of the 2019 table
-python3 -I $B/lists.py compare "$D/clall.txt" "$D/S101B.zip" "$D/pages.npz" "$D/Supplementary_data.Rdata" "$D/Manuscript_mtab_etab.Rd"   # 13 of 40 lists are not whole
-python3 -I $B/lists.py same "$D/clall.txt"                # 90.7% of the clicks of sw19_243a are on the list of sw19_241a
-python3 -I $B/lists.py clean "$D/clall.txt" "$D/cleaned"  # the archive without that list, and without all 13
-python3 -I $B/reach.py BUZZ_pres $B/commands.csv          # 264 programs reach the marks, each has its row
-python3 -I $B/reach.py clall $B/commands.csv              # 556 programs reach the click archive, each has its row
-python3 -I $B/whole.py "$D"                                # T-2061 on whole lists: p .075, .82 and .36
-python3 -I $B/rest.py "$D/clall.txt" "$D/pages.npz" "$D/Supplementary_data.Rdata" "$D/Manuscript_mtab_etab.Rd" "$D/repaired"   # 2,359 more minutes and 968 buzz starts, none without a mark
+python3 -I $B/lists.py compare "$D/clall.txt" "$D/S101B.zip" "$D/pages.npz" "$D/Supplementary_data.Rdata" "$D/Manuscript_mtab_etab.Rd"   # 13 of 40 lists are short, 27 are confirmed
+python3 -I $B/lists.py same "$D/clall.txt"                # every list with every other: 90.7% of the clicks of sw19_243a are on the list of sw19_241a
+python3 -I $B/lists.py clean "$D/clall.txt" "$D/cleaned"  # the archive without that list, without the 13 short ones, and of the 27 confirmed ones
+python3 -I $B/reach.py BUZZ_pres $B/commands.csv          # 305 programs reach the marks, each has its row
+python3 -I $B/reach.py clall $B/commands.csv              # 547 programs reach the click archive, each has its row
+python3 -I $B/whole.py "$D"                                # T-2061 without the 13 short lists: p .075, .82 and .36
+python3 -I $B/rest.py "$D/clall.txt" "$D/S101B.zip" "$D/pages.npz" "$D/Supplementary_data.Rdata" "$D/Manuscript_mtab_etab.Rd" "$D/repaired"   # 4,666 minutes on no page, 1,371 with no confirmed list either
 ```
 
-`repaired/filled` has a 1 in the 257 minutes, `repaired/dropped` takes the dives that lost five marks or more out of the baseline. `repaired/third` takes no mark from a plot: sw19_255b is filled from its click list, the dives of sw19_244a are left out. Give them to a published program under the name `Supplementary_data.Rdata`, or use [tools/rerun.py](../tools/rerun.md). Programs that check the SHA-256 of the table must be told the new one.
+`repaired/filled` has a 1 in the 257 minutes, `repaired/dropped` takes the dives that lost five marks or more out of the baseline. No mark in `repaired/third` comes from a plot: sw19_255b is filled from its click list, and the dives of sw19_244a that lost their marks by the plots are left out. Give them to a published program under the name `Supplementary_data.Rdata`, or use [tools/rerun.py](../tools/rerun.md). Programs that check the SHA-256 of the table must be told the new one.
 
-In `commands.csv` the columns `repaired` and `check` say how the output compares with the published run: with the marks put back and with the dives left out for S160W, without sw19_243a and with whole lists only for S429C. In `decisions.csv` an arrow leads from the published value to the repaired one. For S429C a second arrow leads to whole lists.
+In `commands.csv` the columns `repaired` and `check` say how the output compares with the published run: with the marks put back and with the dives left out for S160W, without sw19_243a and without the 13 short lists for S429C. In `decisions.csv` an arrow leads from the published value to the repaired one. For S429C a second arrow leads to the value without the 13 short lists, and the last column says what comes out on the 27 confirmed lists.

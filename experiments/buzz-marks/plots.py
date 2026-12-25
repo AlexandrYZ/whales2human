@@ -24,7 +24,8 @@ import numpy as np
 SHA = {"plots": "2cfbbfaf3ab2542139d7bcd93977c110463ae1442be606290e8c674a20178c19",
        "s160w": "aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8",
        "s148m": "966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb"}
-FEW = 273, 318                          # pages that share too few minutes with any table
+TWIN = {"sw19_248a": "sw19_248b", "sw19_250b": "sw19_250a"}     # two tags on one whale (S164F, Table 3.1), drawn once
+LAG = .43                               # seconds the depth line runs behind the printed hours where these are exact
 DAY, MINUTE = 86400, 60
 
 
@@ -50,7 +51,7 @@ def page(job):
     p = pymupdf.open(path)[n - 1]
     words = [((a + c) / 2, (b + d) / 2, t) for a, b, c, d, t, *_ in p.get_text("words")]
     clock = sorted(w for w in words if re.fullmatch(r"\d\d:\d\d", w[2]))
-    if len(clock) < 3 or not any("Depth" in t for *_, t in words):
+    if len(clock) < 2 or not any("Depth" in t for *_, t in words):
         return None
     sec = [int(t[:2]) * 3600 + int(t[3:]) * 60 for *_, t in clock]
     for i in range(1, len(sec)):
@@ -58,7 +59,7 @@ def page(job):
             sec[i] += DAY
     drawn = p.get_drawings()
     white = sorted((g["rect"] for g in drawn if g["type"] == "f" and g["fill"] == (1.0, 1.0, 1.0)
-                    and g["rect"].width > 500 and g["rect"].height > 40), key=lambda r: round(r.y0, 1))
+                    and g["rect"].width > p.rect.width / 2 and g["rect"].height > 40), key=lambda r: round(r.y0, 1))
     number = [(x, y, float(t)) for x, y, t in words if re.fullmatch(r"-?\d+(\.\d+)?", t)]
     panel = None
     for r in white:                     # the depth panel: 0 at the top, hundreds of metres below
@@ -78,10 +79,14 @@ def page(job):
     py = np.array([near(y, across) for y, _ in ticks])
     kx, ky = np.polyfit(px, sec, 1), np.polyfit(py, [v for _, v in ticks], 1)
     buzz, line = [], []
-    for g in mine:
-        r, f, c = g["rect"], g["fill"], g["color"]
+    for g in drawn:                     # a circle counts by its centre: some reach over the edge of the panel
+        r, f = g["rect"], g["fill"]
+        x, y = (r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2
         if g["type"] == "f" and f and f[2] > .9 and max(f[:2]) < .1 and 4 < r.width < 14 and 4 < r.height < 14:
-            buzz.append((np.polyval(kx, (r.x0 + r.x1) / 2), np.polyval(ky, (r.y0 + r.y1) / 2)))
+            if x0 - 1 <= x <= x1 + 1 and y0 - 1 <= y <= y1 + 1:
+                buzz.append((np.polyval(kx, x), np.polyval(ky, y)))
+    for g in mine:
+        c = g["color"]
         if g["type"] == "s" and c and (max(c) < .05 or c[0] > .9 and c[2] > .9 and c[1] < .1):
             line += [(np.polyval(kx, q.x), np.polyval(ky, q.y)) for i in g["items"] if i[0] == "l" for q in i[1:3]]
     info = sec[0], sec[-1], np.abs(np.polyval(kx, px) - sec).max(), np.polyval(kx, x0), np.polyval(kx, x1)
@@ -121,6 +126,24 @@ def tables(new, old):
     return out
 
 
+def set_clock(x, depth, t, d):
+    """Where the table's minutes t lie on a page: at t + shift + drift * (t - middle). Found by laying the depth line on
+    the minute depths d: the best shift in each of ten stretches, a straight line through them, then ever finer steps.
+    Returns shift, drift, middle and the median depth error left."""
+    middle, half = t.mean(), np.ptp(t) / 2
+    error = lambda s, m=slice(None): np.median(abs(np.interp(t[m] + s, x, depth) - d[m]))
+    part = [i for i in np.array_split(np.arange(len(t)), 10) if len(i) >= 5 and np.ptp(d[i]) > 100]
+    tries = np.arange(-90, 91.)
+    best = np.array([tries[np.argmin([error(s, i) for s in tries])] for i in part])
+    at = np.array([t[i].mean() - middle for i in part])
+    drift = np.median([(best[j] - best[i]) / (at[j] - at[i]) for i in range(len(at)) for j in range(i)] or [0.])
+    shift = np.median(best - drift * at) if len(at) else 0.
+    for step in (1, .3, .1, .03):
+        grid = [(shift + i * step, drift + j * step / half) for i in range(-4, 5) for j in range(-4, 5)]
+        shift, drift = min(grid, key=lambda g: error(g[0] + g[1] * (t - middle)))
+    return shift, drift, middle, error(shift + drift * (t - middle))
+
+
 class Plots:
     """The pages, each with the recording and day whose minute depths it draws."""
 
@@ -128,7 +151,7 @@ class Plots:
         z, self.tab, self.pages = np.load(npz), tab, []
         for n in sorted(int(k[:-5]) for k in z.files if k.endswith("_info")):
             line, best = z[f"{n}_line"], []
-            if len(line) < 50 or n in FEW:
+            if len(line) < 50:
                 continue
             x, depth = line.T
             for k, (t, d, *_) in tab.items():
@@ -136,26 +159,38 @@ class Plots:
                     s = t - day * DAY
                     j = np.clip(np.searchsorted(x, s), 1, len(x) - 1)
                     ok = (np.minimum(abs(x[j] - s), abs(x[j - 1] - s)) < 4) & np.isfinite(d)
-                    if ok.sum() > 25:
+                    if ok.sum() > 25 and np.ptp(d[ok]) > 100:
                         best.append((np.median(abs(np.interp(s[ok], x, depth) - d[ok])), k, day))
-            if best:
-                error, k, day = min(best)
-                first, last, clock, left, right = z[f"{n}_info"]
-                fine = clock < 1 and error < 1
-                self.pages.append(dict(n=n, tag=k, clock=clock, buzz=z[f"{n}_buzz"][:, 0] + day * DAY,
-                                       left=left + day * DAY, right=right + day * DAY, fine=fine,
-                                       detail=fine and last - first < 9 * 3600))
+            if not best:
+                continue
+            sets = []
+            for _, k, day in sorted(best)[:1 if min(best)[0] < 1 else 6]:
+                t, d = tab[k][:2]
+                ok = np.isfinite(d) & (t > x[0] + day * DAY) & (t < x[-1] + day * DAY)
+                sets.append((set_clock(x + day * DAY, depth, t[ok], d[ok]), k, day))
+            (shift, drift, middle, error), k, day = min(sets, key=lambda q: q[0][3])
+            _, _, off, left, right = z[f"{n}_info"]
+            how, clock = "hours", lambda q: q
+            if off >= 1 or abs(shift - LAG) >= .3:  # the printed hours are rounded, or not those of the table
+                how, clock = "depth", lambda q: q - (shift - LAG) - drift * (q - middle)
+            if error < 1:
+                self.pages.append(dict(n=n, tag=k, how=how, error=error, buzz=clock(z[f"{n}_buzz"][:, 0] + day * DAY),
+                                       left=clock(left + day * DAY), right=clock(right + day * DAY)))
+
+    def of(self, tag):
+        """The pages of a whale, the finest first."""
+        mine = (p for p in self.pages if p["tag"] == TWIN.get(tag, tag))
+        return sorted(mine, key=lambda p: p["right"] - p["left"])
 
     def minutes(self, tag):
-        """Plotted starts in each minute of the table, and whether a detailed page covers the whole minute."""
+        """Plotted starts in each minute of the table, and whether a page covers the whole minute."""
         t = self.tab[tag][0]
         n, covered = np.zeros(len(t), int), np.zeros(len(t), bool)
-        for p in self.pages:
-            if p["tag"] == tag and p["detail"]:
-                new = ~covered & (t >= p["left"]) & (t + MINUTE <= p["right"])
-                b = np.sort(p["buzz"])
-                n[new] = (np.searchsorted(b, t + MINUTE) - np.searchsorted(b, t))[new]
-                covered |= new
+        for p in self.of(tag):
+            new = ~covered & (t >= p["left"]) & (t + MINUTE <= p["right"])
+            b = np.sort(p["buzz"])
+            n[new] = (np.searchsorted(b, t + MINUTE) - np.searchsorted(b, t))[new]
+            covered |= new
         return n, covered
 
     def lost(self, tag):
@@ -164,9 +199,9 @@ class Plots:
         return covered & (n > 0) & (self.tab[tag][2] == 0)
 
     def starts(self, tag):
-        """All plotted starts of a recording and the stretches its pages cover. Of two pages the finer one counts."""
+        """All plotted starts of a whale and the stretches its pages cover. Of two pages the finer one counts."""
         got, seen = [], []
-        for p in sorted((p for p in self.pages if p["tag"] == tag and p["fine"]), key=lambda p: p["right"] - p["left"]):
+        for p in self.of(tag):
             b = p["buzz"][(p["buzz"] >= p["left"]) & (p["buzz"] <= p["right"])]
             for a, z in seen:
                 b = b[(b < a) | (b > z)]
@@ -185,21 +220,30 @@ def dives(depth):
 def compare(npz, new, old):
     plots = Plots(npz, tables(new, old))
     say = lambda x: f"{dt.datetime.fromtimestamp(x, dt.UTC):%d %b %H:%M}"
-    print("recording    minutes on detailed pages | with a mark and a plotted start | mark only | plotted only")
-    whole, edge = np.zeros(4, int), []
-    for k in sorted({p["tag"] for p in plots.pages if p["detail"]}):
+    own = [p for p in plots.pages if p["how"] == "hours"]
+    apart = [p["error"] for p in plots.pages]
+    print(len(plots.pages), "pages on the table, depth line and minute depths",
+          f"{min(apart):.2f} to {max(apart):.2f} m apart (medians);",
+          len(own), "keep their printed hours, the others are set by the depth line")
+    print("recording    minutes with a value, on a page | with a mark and a plotted start | mark only | plotted only")
+    total, alone = {}, []
+    for k in sorted(plots.tab):
         t, z, y, base = plots.tab[k]
         n, covered = plots.minutes(k)
         q = covered & np.isfinite(y)
-        row = [int(v.sum()) for v in (q, q & (y > 0) & (n > 0), q & (y > 0) & (n == 0), q & (y == 0) & (n > 0))]
-        whole += row if k.startswith("sw19") and row[3] == 0 else 0
-        print(f"{k:12s} {row[0]:6d} {row[1]:6d} {row[2]:6d} {row[3]:6d}")
+        if not q.any():
+            continue
+        row = [int(v.sum()) for v in (np.isfinite(y), q, q & (y > 0) & (n > 0), q & (y > 0) & (n == 0),
+                                      q & (y == 0) & (n > 0))]
+        print(f"{k:12s}", *(f"{v:6d}" for v in row))
+        if row[-1] == 0:
+            total.setdefault("20" + k[2:4], []).append(row)
         for i in np.flatnonzero(q & (y > 0) & (n == 0)):
-            mine = [b for p in plots.pages if p["tag"] == k and p["detail"] for b in p["buzz"]]
-            edge.append(min(max(t[i] - b, b - t[i] - MINUTE) for b in mine))
-    print("the 2019 recordings without a lost mark together:", *whole)
-    far = ", ".join(f"{x:.1f}" for x in sorted(edge))
-    print("mark only: the nearest plotted start stands", far, "s outside the minute")
+            gap = min(max(t[i] - b, b - t[i] - MINUTE) for p in plots.of(k) for b in p["buzz"])
+            alone.append(f"{k} {say(t[i])}, nearest start {gap:.2f} s outside the minute")
+    for name, rows in total.items():
+        print(f"{name}, {len(rows)} recordings that lost nothing:", *np.sum(rows, 0))
+    print("marks only:", "; ".join(alone) or "none")
     for k in ("sw19_244a", "sw19_255b"):
         t, z, y, base = plots.tab[k]
         q, n = plots.lost(k), plots.minutes(k)[0]

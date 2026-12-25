@@ -1,4 +1,9 @@
 source,program,arguments,how,repaired,check,note
+S160W,experiments/before_final.py,,not run,,,"no command names the table; takes the reader of codas from activity_switch.py, no marks"
+S160W,experiments/before_final_audio.py,,not run,,,"no command names the table; takes the reader of codas from activity_switch.py, no marks"
+S160W,experiments/activity_switch.py,$D --tags-only --audit $D/tags.jsonl,by hand,other output,other output,
+S160W,experiments/activity_switch.py,$D --clips --audit $D/all.jsonl,not run,,,"the same tags as in the other command, and codas"
+S160W,experiments/activity_switch_check.py,$D $D/tags.jsonl,by hand,other output,other output,
 S160W,experiments/azores_decoys.py,$D/Supplementary_data.Rdata azores.tab,by hand,other output,other output,
 S160W,experiments/backtrack.py,$D --details,tools/rerun.py,other output,other output,
 S160W,experiments/backtrack_check.py,$D $O/out,tools/rerun.py,other output,other output,
@@ -58,8 +63,6 @@ S160W,experiments/buzz-stroke-coincidence/check.py,$D $O/minutes.csv,tools/rerun
 S160W,experiments/buzz-stroke-coincidence/score.py,$D $O/minutes.csv,tools/rerun.py,other output,other output,
 S160W,experiments/buzz-target-coverage/depth_only.py,$D/Supplementary_data.Rdata,tools/rerun.py,other output,other output,
 S160W,experiments/buzz-target-coverage/score.py,$D/Supplementary_data.Rdata,tools/rerun.py,other output,other output,
-S160W,experiments/buzz-timing/check.py,$D $O/dev.txt --dev,not run,,,second program of a score that was run
-S160W,experiments/buzz-timing/check.py,$D $O/transfer.txt,not run,,,second program of a score that was run
 S160W,experiments/buzz-weights/challenge.py,$D $O/weights.csv,tools/rerun.py,other output,other output,
 S160W,experiments/buzz-weights/check.py,$D $O/order.csv $O/weights.csv $O/bounds.json,tools/rerun.py,other output,other output,
 S160W,experiments/buzz-weights/score.py,$D --rows $O/weights.csv --bounds $O/bounds.json,tools/rerun.py,other output,other output,
@@ -393,6 +396,10 @@ S160W,experiments/lead-order/audit.py,$D/Supplementary_data.Rdata $D/Manuscript_
 S160W,experiments/buzz_halves.py,$D $D/clall.txt,by hand,other output,other output,
 S160W,experiments/slow-click-hunt-over/development.py,$E pages Manuscript_mtab_etab.Rd 2019.Rdata,by hand,other output,same output,
 S160W,experiments/buzz-next-move/next_move.py,$D/Supplementary_data.Rdata,by hand,other output,other output,
+S160W,experiments/buzz-timing/check.py,$D $O/dev.txt --dev,by hand,same output,same output,
+S160W,experiments/buzz-timing/check.py,$D $O/transfer.txt,by hand,other output,other output,
+S160W,experiments/buzz-timing/score.py,$D --dev --details,by hand,same output,same output,
+S160W,experiments/buzz-timing/score.py,$D --details,by hand,other output,other output,
 S160W,experiments/buzz_turn.py,Norwegian part only,by hand,other output,other output,
 S160W,experiments/buzz-after-gap/check.py,,not run,,,no command names the table; reads the recordings of 2005 to 2017 only
 S160W,experiments/buzz-copy-continuation/inputs.py,,not run,,,no command names the table; reads the recordings of 2005 to 2017 only
@@ -658,7 +665,6 @@ S429C,experiments/breath-ahead/check.py,,not run,,,second program of a score tha
 S429C,experiments/buzz_halves.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
 S429C,experiments/caller_ascent.py,,not run,,,"keeps to the authors' list of tags used, which lacks sw19_243a"
 S429C,experiments/caller_ascent_check.py,,not run,,,"keeps to the authors' list of tags used, which lacks sw19_243a"
-S429C,experiments/check_buzz_label_budget.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
 S429C,experiments/check_search_braking.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/click-imprint/attribution.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/click-imprint/bands.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
@@ -692,7 +698,6 @@ S429C,experiments/click_brake.py,,not run,,,"takes a fixed set of recordings, sw
 S429C,experiments/click_clock.py,,not run,,,"keeps to the authors' list of tags used, which lacks sw19_243a; T-2481 ran it without all 32 exposed tags: it reads none of them"
 S429C,experiments/click_motion.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/click_pressure.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
-S429C,experiments/closing_interval.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
 S429C,experiments/coda-echolocation-pause/check.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/coda-echolocation-pause/score.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/coda-then-hunt/blind.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
@@ -733,11 +738,6 @@ S429C,experiments/companion-wait/after_score.py,,not run,,,"takes a fixed set of
 S429C,experiments/companion-wait/companion_wait.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; T-2481 ran it without all 32 exposed tags: the same output"
 S429C,experiments/companion-wait/recount.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; T-2481 ran it without all 32 exposed tags: the same output"
 S429C,experiments/companion-wait/surface_time.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
-S429C,experiments/contact-direction/motion.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
-S429C,experiments/contact-direction/run.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
-S429C,experiments/contact-direction/side_check.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
-S429C,experiments/contact-direction/stress.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
-S429C,experiments/contact-direction/test.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
 S429C,experiments/course-again/attack.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/course-again/course_again.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/course-again/forecast.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
@@ -751,7 +751,6 @@ S429C,experiments/day-pace/recount/extra2.py,,not run,,,"takes a fixed set of re
 S429C,experiments/day-pace/recount/extra3.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
 S429C,experiments/day-pace/recount/recount.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
 S429C,experiments/day-pace/recount/shared.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
-S429C,experiments/deferral/check.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
 S429C,experiments/delaware-braking/score.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/descent-beat/checks.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/descent-beat/recount.py,,not run,,,"keeps to the authors' list of tags used, which lacks sw19_243a"
@@ -762,7 +761,6 @@ S429C,experiments/dive_order.py,,not run,,,"takes a fixed set of recordings, sw1
 S429C,experiments/double-jolt/check.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/double-jolt/extra.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/double-jolt/run.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
-S429C,experiments/entry_deferral.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
 S429C,experiments/far-drift/checks.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/far-drift/far_drift.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/fault-audit/audit.py,,not run,,,runs other programs
@@ -772,10 +770,13 @@ S429C,experiments/first-click-cue/recount.py,,not run,,,"takes a fixed set of re
 S429C,experiments/first-click-cue/review.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/floating-audit/last_clicks.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
 S429C,experiments/forecast-mask/audit.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
+S429C,experiments/forecast-peeks/adapters/111.py,,not run,,,feeds other studies' programs and asks only whether they look ahead; no command on a page
+S429C,experiments/forecast-peeks/adapters/123.py,,not run,,,feeds other studies' programs and asks only whether they look ahead; no command on a page
 S429C,experiments/forecast-peeks/adapters/124.py,,not run,,,feeds other studies' programs and asks only whether they look ahead; no command on a page
 S429C,experiments/forecast-peeks/adapters/155.py,,not run,,,feeds other studies' programs and asks only whether they look ahead; no command on a page
 S429C,experiments/forecast-peeks/adapters/89.py,,not run,,,feeds other studies' programs and asks only whether they look ahead; no command on a page
 S429C,experiments/forecast-peeks/checks/clock_091a.py,,not run,,,feeds other studies' programs and asks only whether they look ahead; no command on a page
+S429C,experiments/forecast-peeks/checks/repair_111.py,,not run,,,feeds other studies' programs and asks only whether they look ahead; no command on a page
 S429C,experiments/forecast-peeks/checks/repair_124.py,,not run,,,feeds other studies' programs and asks only whether they look ahead; no command on a page
 S429C,experiments/forecast-peeks/clock-sweep/clock.py,,not run,,,feeds other studies' programs and asks only whether they look ahead
 S429C,experiments/forecast-peeks/layout.py,,not run,,,feeds other studies' programs and asks only whether they look ahead
@@ -803,7 +804,6 @@ S429C,experiments/known-stop/audit.py,,not run,,,"takes a fixed set of recording
 S429C,experiments/known-stop/recount.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/known_ascent.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/late-click/bottom_check.py,,not run,,,second program of a score that was run
-S429C,experiments/late_surprise.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
 S429C,experiments/left-before-click/checks.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/left-before-click/codas.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/left-before-click/left_before_click.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
@@ -821,9 +821,6 @@ S429C,experiments/lub-dub/gaps.py,,not run,,,"takes a fixed set of recordings, s
 S429C,experiments/lub-dub/gaps_bare.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/lub-dub/score.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/lub-dub/subsets.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
-S429C,experiments/mark-quality/class_mix.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
-S429C,experiments/mark-quality/click_agreement.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
-S429C,experiments/mark-quality/visibility_diagnostics.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
 S429C,experiments/marked_break.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/med_stop.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/near-collision/after.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
@@ -833,23 +830,24 @@ S429C,experiments/near-collision/score.py,,not run,,,"takes a fixed set of recor
 S429C,experiments/near-collision/versus.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/nearby_search_runs.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; T-2481 ran it without all 32 exposed tags: the same output"
 S429C,experiments/nearby_search_skip.py,,not run,,,"keeps to the authors' list of tags used, which lacks sw19_243a; T-2481 ran it without all 32 exposed tags: the same output"
-S429C,experiments/newcomer/heard.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
 S429C,experiments/next-click-mask-audit/check.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/next-click-mask-audit/score.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/next_click.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; T-2481 ran it without all 32 exposed tags: the same output"
 S429C,experiments/next_click_after.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/next_rhythm_selection.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
+S429C,experiments/number-scope/after.py,,not run,,,"loads published programs by name; its tests read codas, not this archive"
 S429C,experiments/off-whale-audit/audit.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
 S429C,experiments/off-whale-audit/offtimes.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/one_body.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/overdue_clock.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; T-2481 ran it without all 32 exposed tags: it reads only them"
 S429C,experiments/overdue_minutes.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; T-2481 ran it without all 32 exposed tags: it reads only them"
 S429C,experiments/overdue_profile.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; T-2481 ran it without all 32 exposed tags: it reads only them"
+S429C,experiments/pace-before-tilt/audit.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
+S429C,experiments/pace-before-tilt/recount.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
+S429C,experiments/pace-before-tilt/test_audit.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/pace_transfer.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/pace_transfer_clock.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/paired-arrival/arrival_check.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
-S429C,experiments/paired-arrival/clip_check.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
-S429C,experiments/paired-arrival/test_arrival.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
 S429C,experiments/paired-beat/score.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/paired-descent-pace/check_movement.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/paired-records/coverage.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
@@ -861,7 +859,6 @@ S429C,experiments/partner_silence_check.py,,not run,,,"takes a fixed set of reco
 S429C,experiments/partner_silence_clocks.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/partner_silence_exposed.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/partner_silence_starts.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
-S429C,experiments/pause-coverage/next.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/pause_or_rise.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/pitch_neighbour.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/plan-gaps/blind/A-02.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
@@ -876,16 +873,17 @@ S429C,experiments/pressure-decimals/run.py,,not run,,,"takes a fixed set of reco
 S429C,experiments/pressure_bend.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/pressure_profile.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/pressure_time.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
-S429C,experiments/pulse_direction.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
-S429C,experiments/pulse_early.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
-S429C,experiments/quietjoin_outside.py,,not run,,,"opens other recordings, only a name leads to the archive"
-S429C,experiments/quietjoin_return_check.py,,not run,,,"opens other recordings, only a name leads to the archive"
 S429C,experiments/range-and-step/checks.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/range-and-step/no_names.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/range-and-step/range_and_step.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/range-and-step/recount.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/received_run.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
-S429C,experiments/repair_turn.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
+S429C,experiments/reply-witness/couplings.py,,not run,,,"loads published programs by name; its tests read codas, not this archive"
+S429C,experiments/reply-witness/intervals.py,,not run,,,"loads published programs by name; its tests read codas, not this archive"
+S429C,experiments/reply-witness/targets.py,,not run,,,"loads published programs by name; its tests read codas, not this archive"
+S429C,experiments/reply-witness/windows.py,,not run,,,"loads published programs by name; its tests read codas, not this archive"
+S429C,experiments/reply_power.py,,not run,,,"loads published programs by name; its tests read codas, not this archive"
+S429C,experiments/reply_power_controls.py,,not run,,,"loads published programs by name; its tests read codas, not this archive"
 S429C,experiments/restart-dose/audit.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; T-2481 ran it without all 32 exposed tags: the same output"
 S429C,experiments/restart-dose/check.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/right-handed/catch_check.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
@@ -917,6 +915,7 @@ S429C,experiments/search-reversal/check.py,,not run,,,"takes a fixed set of reco
 S429C,experiments/search-reversal/score.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/search_braking.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/search_halves.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
+S429C,experiments/seed-audit/audit.py,,not run,,,runs other programs with other random numbers
 S429C,experiments/seed-audit/many.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
 S429C,experiments/seed-audit/votes.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
 S429C,experiments/separate_depths.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
@@ -943,7 +942,6 @@ S429C,experiments/silence-or-schedule/checks.py,,not run,,,"takes a fixed set of
 S429C,experiments/silence-or-schedule/recount.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/silence-or-schedule/silence_or_schedule.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/silent-beat/score.py,,not run,,,asks for a file of S1767C that we do not have; its second program and grid.py were run
-S429C,experiments/silent_repeat.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
 S429C,experiments/sleeping-heart/blind.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
 S429C,experiments/sleeping-heart/new.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
 S429C,experiments/sleeping-heart/offwhale.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
@@ -953,8 +951,6 @@ S429C,experiments/sleeping-heart/paper/masking.py,,not run,,,"takes a fixed set 
 S429C,experiments/sleeping-heart/paper/rule.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/sleeping-heart/rising.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/sleeping-heart/rivals.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
-S429C,experiments/slow_ascent.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
-S429C,experiments/slower_retries.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
 S429C,experiments/social_brake.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them"
 S429C,experiments/social_brake_lc02.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
 S429C,experiments/sonar-audit/npz_without.py,,not run,,,leaves out the exposed tags for another program; no command on a page
@@ -989,7 +985,9 @@ S429C,experiments/text-after-rule/readers/20/cache_clicks.py,,not run,,,"takes a
 S429C,experiments/text-after-rule/readers/20/calc.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
 S429C,experiments/text-after-rule/sample.py,,not run,,,"reads pages, not whales; no command on a page"
 S429C,experiments/text-after-rule/traces/t02.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
+S429C,experiments/text-after-rule/traces/t09.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
 S429C,experiments/text-after-rule/traces/t20.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
+S429C,experiments/text-after-rule/traces/walk02.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
 S429C,experiments/thirty/a1.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
 S429C,experiments/thirty/a2.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
 S429C,experiments/thirty/a3.py,,not run,,,"takes a fixed set of recordings, sw19_243a not among them; no command on a page"
