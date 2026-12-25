@@ -214,13 +214,15 @@ class Folds:
                 continue
             aug, direction = fit_moments(*args, signed=True)
             pred0 = m @ base[0]
-            pred1 = m @ aug if direction >= 0 else pred0
+            unrestricted = m @ aug
+            pred1 = unrestricted if direction >= 0 else pred0
             err0, err1 = abs(y - pred0), abs(y - pred1)
             result[day] = (float(err0.mean()), float(err1.mean()), direction)
             if details:
                 cases.update({
-                    call.line: (float(p0), float(p1), float(e0), float(e1))
-                    for call, p0, p1, e0, e1 in zip(rows, pred0, pred1, err0, err1)
+                    call.line: (float(p0), float(p1), float(e0), float(e1), float(raw), float(raw_abs))
+                    for call, p0, p1, e0, e1, raw, raw_abs in
+                    zip(rows, pred0, pred1, err0, err1, unrestricted, abs(y - unrestricted))
                 })
         return result, cases
 
@@ -309,7 +311,8 @@ def self_test():
 
 def write_cases(folder, name, calls, cases, pairs):
     path = folder / f"{name}-cases.csv"
-    columns = ["line", "date", "prefix_sign", "disposition", "y", "base", "signed", "base_abs", "signed_abs", "partner", "match_win"]
+    columns = ["line", "date", "prefix_sign", "disposition", "y", "base", "signed", "base_abs", "signed_abs",
+               "posthoc_unrestricted", "posthoc_unrestricted_abs", "partner", "match_win"]
     match_ids = {}
     for group in pairs.values():
         for left, right, win, _, _ in group:
@@ -323,7 +326,7 @@ def write_cases(folder, name, calls, cases, pairs):
             disposition = call.reason if call.reason != "scoreable" else ("scored" if available else "training_unsupported")
             out.writerow([call.line, call.day, call.sign, disposition,
                           call.y if call.reason == "scoreable" else "",
-                          *cases.get(call.line, [""]*4), *match_ids.get(call.line, [""]*2)])
+                          *cases.get(call.line, [""]*6), *match_ids.get(call.line, [""]*2)])
 
 
 def assessment(name, calls, exclusions, out):
@@ -389,6 +392,15 @@ def assessment(name, calls, exclusions, out):
                                     ("scoreable", "fewer_than_six", "invalid_continuation")),
                                     *result.get(day, [""]*3), len(pairs[day]),
                                     np.mean([v[2] for v in pairs[day]]) if pairs[day] else ""])
+    if name == "S02" and cases:
+        per_date = defaultdict(list)
+        for call in eligible:
+            if call.line in cases:
+                per_date[call.day].append(cases[call.line][5])
+        unrestricted_mae = {day: np.mean(errors) for day, errors in per_date.items()}
+        raw_gain, raw_lo, raw_hi = summarize([result[day][0] - unrestricted_mae[day] for day in result])
+        print(f"  post-result unrestricted slope: MAE {np.mean(list(unrestricted_mae.values())):.8f} "
+              f"vs baseline {b:.8f}; gain {raw_gain:+.8f} [{raw_lo:+.8f}, {raw_hi:+.8f}]")
     print("  signed increases absolute error", sum(v[3] > v[2] + 1e-12 for v in cases.values()))
     return verdict
 

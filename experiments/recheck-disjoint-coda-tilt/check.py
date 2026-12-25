@@ -114,14 +114,14 @@ def cross_validate(rows):
         if train.sum() < 30 or len(counts) < 4:
             continue
         b, _ = regression(feature[train], outcome[train], weights[train], feature[test], False)
-        a, coef = regression(feature[train], outcome[train], weights[train], feature[test], True)
-        if coef < 0:
-            negative += 1
-            a = b
+        unrestricted, coef = regression(feature[train], outcome[train], weights[train], feature[test], True)
+        negative += coef < 0
+        a = b if coef < 0 else unrestricted
         eb, ea = abs(outcome[test] - b), abs(outcome[test] - a)
-        daily[day] = (eb.mean(), ea.mean())
-        for i, p0, p1, q0, q1 in zip(np.array(lines)[test], b, a, eb, ea):
-            checked[i] = (p0, p1, q0, q1)
+        eu = abs(outcome[test] - unrestricted)
+        daily[day] = (eb.mean(), ea.mean(), eu.mean())
+        for i, p0, p1, q0, q1, raw, raw_abs in zip(np.array(lines)[test], b, a, eb, ea, unrestricted, eu):
+            checked[i] = (p0, p1, q0, q1, raw, raw_abs)
     return checked, daily, negative
 
 
@@ -169,7 +169,8 @@ def audit(name, rows, predictions, pairs, folder):
         assert scored["disposition"] == state
         if line in predictions:
             np.testing.assert_allclose(predictions[line],
-                                       [float(scored[k]) for k in ("base", "signed", "base_abs", "signed_abs")],
+                                       [float(scored[k]) for k in ("base", "signed", "base_abs", "signed_abs",
+                                                                   "posthoc_unrestricted", "posthoc_unrestricted_abs")],
                                        rtol=0, atol=1e-9, err_msg=f"{name} line {line}")
         if line in pairs:
             assert (int(scored["partner"]), float(scored["match_win"])) == pairs[line], (name, line)
@@ -188,8 +189,14 @@ if __name__ == "__main__":
         pairs, pair_days = pair_recount(rows)
         if args.cases:
             audit(name, rows, preds, pairs, args.cases)
-        b, a = np.mean(list(daily.values()), axis=0)
+        b, a, unrestricted_mae = np.mean(list(daily.values()), axis=0)
         accuracy = np.mean([np.mean(hits) for hits in pair_days.values()])
         print(f"{name}: {len(preds)}/{len(rows)} scored; {len(daily)} dates; MAE {b:.8f} vs {a:.8f}; "
               f"{negative} negative folds; {len(pairs)//2} matches; accuracy {accuracy:.8f}")
+        if name == "S02":
+            gains = np.array([baseline - unrestricted for baseline, _, unrestricted in daily.values()])
+            dates = np.random.default_rng(261217).integers(len(gains), size=(9999, len(gains)))
+            lower, upper = np.quantile(gains[dates].mean(axis=1), (.025, .975))
+            print(f"  post-result unrestricted slope: MAE {unrestricted_mae:.8f} "
+                  f"vs baseline {b:.8f}; gain {gains.mean():+.8f} [{lower:+.8f}, {upper:+.8f}]")
     print("Independent source reconstruction passed.")

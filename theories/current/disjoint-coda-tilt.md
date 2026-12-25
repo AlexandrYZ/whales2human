@@ -3,9 +3,9 @@
 **The preplanned positive forecast failed in the Pacific and remains open in
 the Mediterranean and Dominica.** On 226 Pacific dates, every training fit
 assigned the opposite sign to the proposed cue. The frozen forecast reverted
-to its baseline. The same-date comparisons provide weak evidence of higher
-late tilts after positive openings in that archive and reverse in the
-completed-form diagnostic.
+to its baseline. The same-date comparisons did not detect a difference in
+later tilt between positive and negative openings. The completed-form
+diagnostic's point estimate was below .5.
 
 [PR #3018](https://github.com/DenisSergeevitch/whales2human/pull/3018) ·
 @SeiOkami with OpenAI Codex ·
@@ -41,6 +41,20 @@ focal retag codas. Filtering possible overlaps left 14 matched pairs in
 S01 and three in S19A. The local replay ledger lists every scored row and
 its paired or individual miss. The paper and catalogue labels do not rule
 out mixed trains or correlated marking errors.
+
+## Post-result check without the sign restriction
+
+In response to [review](https://github.com/DenisSergeevitch/whales2human/pull/3018#pullrequestreview-6509349738),
+we kept the fitted slope in each of the same 226 Pacific folds. The
+unrestricted forecast had MAE .221063 versus .224910 for the unordered
+baseline, a gain of .003847 (95% date bootstrap .000899 to .006893). The
+bootstrap reused the original settings and resampled paired date-level
+errors. Both implementations reproduced the gain and interval. Equal
+errors in the frozen test came from fallback in every fold. The unrestricted
+gain is a lead for a reverse-direction forecast on independently annotated
+recordings. We chose this diagnostic after seeing the primary results, and
+the same-date comparison did not detect a difference. The frozen test,
+verdict, and discovery record retain their scope.
 
 ## Coverage and interpretation
 

@@ -12,9 +12,13 @@ python -I experiments/recheck-disjoint-coda-tilt/check.py "$D/pacific_coda_data.
 ```
 
 Expect 9,649, 620, 403 and 173 forecasts. The baseline and signed losses
-tie to eight decimals in the first two panels. In S01 expect .18562812
+are equal in the first two panels because every fitted slope is negative
+and the frozen rule uses its baseline. The post-result unrestricted Pacific
+MAE is .22106254 against .22490982, a gain of .00384728 with a 95% date
+bootstrap interval of .00089894 to .00689282. In S01 expect .18562812
 and .18315267, respectively. The independent checker reads the source files
 again, refits each fold by augmented least squares and rebuilds matches with
 a pace-ordered scan. With `--cases` it compares every eligible/censored row,
-prediction, absolute loss and primary matched pair with the scorer. No case
+prediction, absolute loss and primary matched pair with the scorer.
+This includes the post-result unrestricted predictions and absolute losses. No case
 ledger is included in the repository. No manual annotation steps are required.
