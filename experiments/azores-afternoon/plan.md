@@ -176,3 +176,5 @@ Nothing above is changed. Four of its sentences are wrong or too strong. The [pa
 - **"Boats here meet hardly any whale before 9"** is true by the clock only. By the sun two thirds of the morning meetings lie before 9. The clock runs almost two hours ahead of the sun off the Azores and a quarter of an hour off Dominica, so the same clock hours were not the same hours of the day.
 - **"The 2.8 of the lead would look like 1.5 to 2.2."** The ranges are wide (0.84 to 2.72 and 1.05 to 5.95), and with whole years side by side the same output gives 1.19 and 1.67.
 - **"A yes can be fooled, a no hardly."** Afternoon crews who miss 3 to 4% of the whales would turn this NO into "cannot tell".
+
+**"Eleven firms"** in the table of data is the number that met sperm whales in the archive. Ten of them are in the 756 pairs. (Seen by @DenisSergeevitch, 25 December 2026.)

@@ -25,7 +25,7 @@ One firm, one date, at least one meeting before 12:00 and one after 14:00: 756 s
 
 | Four or more whales in a meeting | Before 12:00 | After 14:00 | Times the odds | Answer by the plan |
 | --- | ---: | ---: | ---: | --- |
-| **MONICET, eleven firms** | 240 of 1,694 | 270 of 1,683 | **1.09 (0.84 to 1.39)** | **NO** |
+| **MONICET, ten firms** | 240 of 1,694 | 270 of 1,683 | **1.09 (0.84 to 1.39)** | **NO** |
 | Days with one half only, other meetings, compared within a month | 235 of 1,865 | 145 of 960 | 0.93 (0.67 to 1.26) | |
 | Afternoon against the *next* morning | 202 of 1,316 | 205 of 1,347 | 0.96 (0.72 to 1.26) | |
 | Second table, one firm off São Miguel | 77 of 754 | 85 of 679 | 1.29 (0.84 to 2.00) | cannot tell |
@@ -129,10 +129,12 @@ Crews also note what whales do. This was a planned side row, one of about 45. Af
 - left out "logging" and the dolphins that show no rise in the words;
 - wrote ratios of odds as "times as often", and said that the place is the same on both sides.
 
+@DenisSergeevitch saw on the same day that the first table said "eleven firms" while [supply.txt](../../experiments/azores-afternoon/supply.txt) lists ten. Eleven firms met sperm whales in this archive, and ten of them have a day with meetings on both sides, so ten are in the 756 pairs. The numbers do not change.
+
 ## Next test
 
 Adults side by side, counted from the air or by a boat that stays with one family from dawn to dusk, on 100 days or more (a rough guess, no trial was made), with hours by the sun and the late afternoon covered. Whale-watch tables cannot say much more: their crews choose the whales and the words.
 
 ## Sources
 
-**MONICET:** José M. N. Azevedo, Marc Fernández, Laura González García and the crews of eleven firms, [S2842M](../../SOURCES.md#s2842m-azores-whale-watch-meetings-by-the-hour). **Second table:** Laura González García, Catarina Barata, Valeria Idárraga Garcés, Futurismo Azores Adventures, same entry. Both CC BY-NC 4.0, counts only. **Ship surveys:** NOAA Southeast and Northeast Fisheries Science Centers, [S2842N](../../SOURCES.md#s2842n-noaa-ship-surveys-sizes-by-the-hour). **Dominica, for the expected size:** Konrad, Frasier, Whitehead and Gero, [S1645B](../../SOURCES.md#s1645b-dominica-sighting-records). **Rest off the Azores:** Cláudia Oliveira, [S2842O](../../SOURCES.md#s2842o-rest-of-tagged-sperm-whales-off-the-azores). **Earlier work on the hour:** [S2543A](../../SOURCES.md#s2543a-gathering-by-hour-of-day).
+**MONICET:** José M. N. Azevedo, Marc Fernández, Laura González García and the crews of the firms that gave their sightings, [S2842M](../../SOURCES.md#s2842m-azores-whale-watch-meetings-by-the-hour). **Second table:** Laura González García, Catarina Barata, Valeria Idárraga Garcés, Futurismo Azores Adventures, same entry. Both CC BY-NC 4.0, counts only. **Ship surveys:** NOAA Southeast and Northeast Fisheries Science Centers, [S2842N](../../SOURCES.md#s2842n-noaa-ship-surveys-sizes-by-the-hour). **Dominica, for the expected size:** Konrad, Frasier, Whitehead and Gero, [S1645B](../../SOURCES.md#s1645b-dominica-sighting-records). **Rest off the Azores:** Cláudia Oliveira, [S2842O](../../SOURCES.md#s2842o-rest-of-tagged-sperm-whales-off-the-azores). **Earlier work on the hour:** [S2543A](../../SOURCES.md#s2543a-gathering-by-hour-of-day).
