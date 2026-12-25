@@ -35,7 +35,7 @@ Plus means whales missing, minus means more than expected. *Days*: moved by 14 t
 
 **"What remains" is not a corrected result.** No page gets a new number or a new verdict from it. It is the printed loss minus the mean of the moved tables. The range is their scatter, brought to the number of arrivals on the page.
 
-**Seven looks.** One page in twenty strays this far by chance. With Holm's correction for seven pages only T-2769 is left (p = .02). T-2752 and T-2777 come to about .2. T-2777 meets the limit of 5% in *days* by a single table, and without scaling the scatter it misses it (6.5%).
+**Seven looks.** One page in twenty strays this far by chance. With Holm's correction for seven pages only T-2769 is left (p = .02). T-2752 comes to .19 and T-2777 to .25. T-2777 meets the limit of 5% in *days* by a single table, and without scaling the scatter it misses it (6.5%).
 
 ## How often do they say something false?
 
