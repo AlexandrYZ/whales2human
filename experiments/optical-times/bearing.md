@@ -4,7 +4,7 @@
 
 **Reproducing the angle columns is insufficient to assign a pulse to a whale in the image.** Two different conversions matter. The table scales the acoustic display coordinates differently on the two axes. Separately, the direction obtained by following the recovered delay convention does not point toward an ideal forward source if the camera and array axes coincide.
 
-We use [Berkenbaum et al., S130](../../SOURCES.md#s130-mauritius-sparring), [arXiv v1](https://arxiv.org/abs/2609.12593v1), II.B, II.F, Fig. 4, IV.C and S1, and the previously pinned CIAN table and method description. All rows are from one encounter. No anatomical positions, footage, manual error values or graphical digitization enter the comparison. The authors describe a wide-angle stabilized view and calibration on their sample. An empirical display convention and a different physical registration remain possible.
+We use [Berkenbaum et al., S130](../../SOURCES.md#s130-mauritius-sparring), [arXiv v1](https://arxiv.org/abs/2609.12593v1), II.B, II.F, Fig. 4, IV.C and S1, and the previously pinned CIAN table and method description. All rows are from one encounter. No anatomical positions, footage, manual error values or graphical digitization enter the comparison. The authors report disabling fisheye distortion and automatic stabilization. Section IV.C discusses calibration of the angular tolerance on the same sample. An empirical display convention and a different physical registration remain possible.
 
 ## What is actually in the table?
 
@@ -36,11 +36,11 @@ Before this comparison we fixed the signs, denominator and limits. Treat the 118
 | 085452 | 256 | 256 | 0 | 255 | 0 | 1 |
 | Total | 841 | 839 | **15** | **822** | **0** | **2** |
 
-Data rows 109 and 1554 miss under both. Among the 637 previously specified named rows, 635 are eligible. The counts there are 12 versus 621. Even removing 081356 leaves 3 versus 456. There is no independent encounter for uncertainty about transfer. A separate implementation checked the convention on synthetic arrivals and the table arithmetic.
+Data rows 109 and 1554 miss under both. Among the 637 previously specified named rows, 635 are eligible. The counts there are 12 versus 621. Even removing 081356 leaves 3 versus 456. There is no independent encounter for uncertainty about transfer. A separate Codex worker checked the synthetic arrivals and table arithmetic. An independent implementation on the same CSV, using rational arithmetic for the disk test, reproduced the per-file field counts and both exceptions.
 
 The opposite source branch lies outside this angular rectangle by construction. Its dot product with n is nonpositive, while even the minimum in the field is positive. Zero rays inside under *both* positive-root conventions is different. It is possible for both to fit the angular limits, for example g₁=1/2, g₂=0, q=√3/2 in the plan's coordinates.
 
-After seeing the counts, an ideal rectilinear screen gives 15 versus 822, an equidistant lens gives 16 versus 824, and shrinking or expanding both angular half-widths by 10° gives 12 versus 781 or 17 versus 829. These are sensitivity checks only. Real refraction, camera offset, stabilization, registration and the relation of the picked arrival to a direct path are unknown. Visibility can itself enter selection. A ray inside the field need not point at the animal identified in a frame.
+After seeing the counts, an ideal rectilinear screen gives 15 versus 822, an equidistant lens gives 16 versus 824, and shrinking or expanding both angular half-widths by 10° gives 12 versus 781 or 17 versus 829. These are sensitivity checks only. A screen increasing to the right may reverse the horizontal sign used in a left-positive physical frame. The symmetric limits above are invariant to a screen mirror. Camera offset, refraction, registration and the relation of the picked arrival to a direct path are unknown. Visibility can itself enter selection. A ray inside the field need not point at the animal identified in a frame.
 
 ## Repeat
 
