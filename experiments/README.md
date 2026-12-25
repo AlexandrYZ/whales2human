@@ -53802,3 +53802,18 @@ python3 -I $E/missed.py "$D"
 
 Expect `sperm near 19, chance 15.3, p 0.1780` and `VERDICT NO`. Fetching takes about 7 minutes and `missed.py` about 8, the others from seconds to two minutes. Fixed seeds. Only `strand.py plan` does not repeat to the last digit.
 
+## T-2770 Whalers and the moon
+
+[Result](../theories/failed/whalers-moon.md) · [plan](whalers-moon/plan.md) · [program](whalers-moon/moon.py), [score](whalers-moon/results/score.txt), [trials with false months](whalers-moon/results/blind.txt) · [second program](whalers-moon/check.py), [output](whalers-moon/results/check.txt) · [checks after the score](whalers-moon/after.py), [output](whalers-moon/results/after.txt) · [recount and review](whalers-moon/review/) · [all commands](whalers-moon/README.md). Python 3.11 or newer with NumPy.
+
+The input is [S2770L](../SOURCES.md#s2770l-american-whaling-logbooks-day-by-day), kept outside the repository. Unpack `aowl_20250916.txt` into a folder `D`. `moon.py` stops if the checksum differs.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/whalers-moon
+python3 -I $E/moon.py score "$D/aowl_20250916.txt"
+python3 -I $E/check.py "$D/aowl_20250916.txt"
+python3 -I $E/review/recount.py "$D/aowl_20250916.txt"
+```
+
+Expect `VERDICT NO`, p 0.3195, largest swing allowed 16.8% and `CLAIM OF 1959: NOT SUPPORTED`. The recount gives p 0.4526 and 17.5%. Each takes a few minutes at most. Fixed seeds, no manual step.

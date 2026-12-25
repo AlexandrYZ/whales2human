@@ -16,4 +16,21 @@ python3 -I experiments/whalers-moon/after.py "$D/aowl_20250916.txt"      # check
 
 Expected: `VERDICT NO`, p 0.3195, largest swing allowed 16.8%, claim of 1959 `NOT SUPPORTED`.
 
+**Recount by a second agent**, with its own program written from the plan, and the points of the reviews. Each output lies beside its program in [review/](review/).
+
+```sh
+for a in recount edge limits months narrow seas; do
+  python3 -I experiments/whalers-moon/review/$a.py "$D/aowl_20250916.txt"
+done
+```
+
+| Program | What it answers |
+| --- | --- |
+| `recount.py` | The whole score again from the plan, without our code |
+| `limits.py` | How far the limit moves, narrow slices, peaks of 3 and 5 days |
+| `edge.py` | The catch charts without the first and last day of each voyage |
+| `months.py` | Other numbers of false months |
+| `narrow.py` | Peaks of 1 and 2 days, Maury and the Census apart |
+| `seas.py` | Limits by sea with one more decimal |
+
 `results/synthetic-first.txt` was run before two limits were tightened, `results/synthetic.txt` with the final rule. `results/blind.txt` is the run quoted in the plan.

@@ -1,10 +1,16 @@
 # T-2770 · Did whalers meet more sperm whales at some phases of the moon?
 
-**No swing worth counting.** American whalers met sperm whales about as often at every phase of the moon. Between the best and the worst phase the rate differed by 7%, as false months of 24 to 39 days often give (p .32). A difference of 17% or more between any two phases is excluded at 95%. An older claim, more sperm whales at new and full moon, is not supported either.
+**No broad swing worth counting.** Averaged over all their grounds, American whalers met sperm whales about as often all through the lunar month. The best and the worst phase differed by 7%, as false months of 24 to 39 days often give (p .32). **A smooth rise and fall of more than about 17% is excluded at 95%.** An older claim, more sperm whales at new and full moon, is not supported either.
 
-**What it means here.** The moon can be struck from the list of causes that make two sperm whales look alike from day to day, as far as being met at the surface goes. Even at the limit of 17%, two whales that both followed the moon would be met on the same day only 1.004 times as often as by chance. **It does not show that whales ignore the moon when they hunt at night.**
+| What stays open | |
+| --- | --- |
+| A short peak | One day with 30% more whales would be missed in 5 of 6 trials, two days with 20% more in 2 of 3 |
+| A single sea | Swings of about 20 to 36% are still allowed, depending on the sea |
+| The night | Lookouts saw whales by day. Hunting, depth and calling could still follow the moon |
 
-2026-12-24 · planned test, scored once · @NikitaZhidkov with Claude Code · [#2770](https://github.com/DenisSergeevitch/whales2human/pull/2770) · [Plan](../../experiments/whalers-moon/plan.md) and programs public before the score ([75d818d](https://github.com/NikitaZhidkov/whales2human/commit/75d818d03b24f907025a6a03720faf64316f28dd)) · [Output](../../experiments/whalers-moon/results/score.txt) · [Replay](../../experiments/whalers-moon/README.md)
+**What it means here.** On average over these grounds the moon is at most a weak reason for two sperm whales to look alike from day to day, as far as being met at the surface goes. At the 17% limit, two whales that both followed the moon would be met on the same day 1.004 times as often as by chance. At 36%, the limit of the least certain sea, it would be 1.016 times. A study in one sea should still check the moon for itself.
+
+2026-12-24, wording narrowed 2026-12-25 after two reviews ([changes](#changed-after-review)) · planned test, scored once · @NikitaZhidkov with Claude Code · [#2770](https://github.com/DenisSergeevitch/whales2human/pull/2770) · [Plan](../../experiments/whalers-moon/plan.md) and programs public before the score ([75d818d](https://github.com/NikitaZhidkov/whales2human/commit/75d818d03b24f907025a6a03720faf64316f28dd)) · [Output](../../experiments/whalers-moon/results/score.txt) · [Recount by a second agent](../../experiments/whalers-moon/review/) · [Replay](../../experiments/whalers-moon/README.md)
 
 ## The question
 
@@ -16,7 +22,7 @@ Others looked before, in other ways. [Holm and Jonsgård 1959](https://icrwhale.
 
 ## The test
 
-[American Offshore Whaling Logbook Data](https://whalinghistory.org/av/logs/aowl/), CC BY 4.0, by the New Bedford Whaling Museum, the Nantucket Historical Association and Mystic Seaport Museum.
+[American Offshore Whaling Logbook Data](https://whalinghistory.org/av/logs/aowl/), CC BY 4.0, by the New Bedford Whaling Museum, the Nantucket Historical Association and Mystic Seaport Museum ([S2770L](../../SOURCES.md#s2770l-american-whaling-logbooks-day-by-day)).
 
 | Set | Voyages | Ship-days | Days with sperm whales |
 | --- | ---: | ---: | ---: |
@@ -42,9 +48,15 @@ A "yes" needed three things: a curve in the daily logs, the same curve in the ca
 | Baleen whales, daily logs | 37,207 | 2.8% | 10.0% |
 | Sperm whales, catch charts | 7,479 | 6.5% | 21.2% |
 
+The limits move a little with the draw of false months: 16.8 to 17.5% for the first row in all the versions we ran. They hold for a smooth curve with one or two waves in a lunar month. Cut into ten slices of about three days, the daily logs still allow a difference of 25% between two slices.
+
+**The catch charts have an edge.** Their first and last day at sea are catch days by construction. That alone puts a small false curve into them (+0.011 in the first coefficient, where 0 is expected). Without those two days per voyage the second step gives p .055 in our program and .042 in the reviewer's, instead of .070. So this step is borderline. It does not change the verdict, because the first step had already failed.
+
 Days are used if the ship logged at least half of that lunar month. 427 days with sperm whales in the daily logs and 527 in the charts fall out by this rule.
 
 **The claim of 1959 (planned).** The rate in the weeks around new and full moon was 0.2% lower than in the weeks between, not higher. More than 2% higher is excluded at 95%. This is the average over the American grounds. Catches near Antarctic banks could still differ.
+
+The report that cites the paper names a second half of the claim: fewest catches under the waning moon. We did not plan a score for that. The joined curve has the waning half 0.6% below the waxing half, and up to 3% is not excluded (one-sided 95%, added in review). The same report lists three huge gatherings of sperm whales, seen two, three and five days after full moon. Three cases are too few to test.
 
 **By eighths of the lunar month**, from a second program with its own reading of the file. 1 is the ship's own mean.
 
@@ -77,32 +89,84 @@ A full "yes" came out in 0.5% of runs with nothing planted. A planted moonlit wa
 
 So a swing of 10% would often be missed. "No" here means less than about 17%, not zero.
 
-## What we tried against it (chosen after the score, unless marked)
+**Short peaks** (added in review). Extra sperm whale days were planted around full moon only, 200 trials a row:
 
-- **Are the dates right?** Two teams copied nine of the same voyages. Of 176 days on which the Census has sperm whales, Maury's rows have them on the same date in 122, a day earlier in 39 and a day later in 45. In three of the nine voyages Maury's rows name no sperm whale on any of these days. The dates agree, the species less so.
-- **Dates moved by a day either way (planned).** The curve hardly changes.
+| Planted peak | Found | Wrong "no" |
+| --- | ---: | ---: |
+| 1 day, 20% more | 7.5% | 65.5% |
+| 1 day, 30% more | 16.5% | 36% |
+| 1 day, 50% more | 44% | 9.5% |
+| 2 days, 20% more | 35.5% | 31% |
+| 2 days, 30% more | 70% | 2.5% |
+| 3 days, 20% more | 76.5% | 6.5% |
+| 3 days, 30% more | 99% | 0.5% |
+
+The rows for three days come from the reviewer's own program, the others from ours.
+
+**Made-up voyages** were harder on the rule, with about half as many ship-days as the real logs. With nothing planted, 15 of 20 sets ended "undecided" and 4 "no". A planted moonlit watch passed as a whale effect in 2 of 20.
+
+## What we tried against it
+
+**Planned before the score**
+
+| Check | Days | Swing | Allowed up to | p |
+| --- | ---: | ---: | ---: | ---: |
+| Maury's rows alone | 10,378 | 8% | 20% | .28 |
+| Census rows alone | 3,405 | 11% | 31% | .49 |
+| Struck sperm whales only | 5,733 | 13% | 28% | .09 |
+| First day of a run only | 10,362 | 9% | 19% | .11 |
+| Pilot whales, grampus and killer whales | 3,627 | 14% | 33% | .27 |
+
+The checks were planned. Their limits and p values were worked out after the score, those of Maury and the Census in review.
+
+- **Both halves of the sightings.** Swing 4% in the earlier half, 12% in the later one.
+- **Dates moved by a day either way.** The curve hardly changes, swing 7% both times.
+- **Other units.** With the voyage or the lunar month as the unit, the errors are the same size (0.013 to 0.014).
+
+**Chosen after the score**
+
+- **Seas apart.** Only the Pacific and Indian Ocean together would pass our own rule for a "no", and barely (19.2 to 19.6%, [output](../../experiments/whalers-moon/review/seas.txt)). The other parts hold too little data:
+
+| Sea | Swing | Allowed up to | p |
+| --- | ---: | ---: | ---: |
+| Pacific and Indian Ocean | 8% | 20% | .27 |
+| Atlantic | 8% | 33% | .90 |
+| Tropics | 12% | 29% | .13 |
+| North of the tropics | 8% | 32% | .85 |
+| South of the tropics | 11% | 36% | .74 |
+
+Curves of opposite sign in different seas could cancel in the total.
+
 - **Both sets joined.** Swing 6%, p .19, allowed up to 15%.
-- **A hint, not a finding.** In both sets the rate is a little higher about four days before new and full moon. It is the largest of four terms, 2.3 times its noise. One term as large turns up in 11% of false months. In struck whales it is stronger (swing 13%, p .09), in the second half of the sightings stronger than in the first. New logs would have to show it.
-- **Seas apart.** Tropics p .13, north of them .85, south .74, Atlantic .90, Pacific and Indian Ocean .27. These parts are small: swings up to 20 to 36% stay possible in each. Curves of opposite sign in different seas could cancel in the total.
-- **Only the first day of a run.** Swing 9%, p .11, allowed up to 19%.
-- **Pilot whales, grampus and killer whales.** Swing 14%, p .27, only 3,627 days: undecided.
-- **Other units (planned).** With the voyage or the lunar month as the unit, the errors are the same size (0.013 to 0.014).
+- **Are the dates right?** Two teams copied nine of the same voyages. Of 176 days on which the Census has sperm whales, Maury's rows have them on the same date in 122, on the day before in 39 and on the day after in 45 (runs of days count more than once). In three of the nine voyages Maury's rows name no sperm whale on any of these days. The dates agree, the species less so.
+- **A hint, not a finding.** In both sets the rate is a little higher about four days before new and full moon. It is the largest of four terms, 2.3 to 2.4 times its noise. We saw it only after the score. A term as large turns up in 4 to 11% of false months, depending on how many we draw (11% with the 400 of our [first check](../../experiments/whalers-moon/results/after.txt), 6% with the 600 of the score). Without the edge days of the catch charts it is 3%. New logs would have to show it.
+- **Do not lean on struck whales for the hint.** It is larger there, but one of Maury's indexers [did not separate struck whales from sighted ones](https://whalinghistory.org/av/logs/maury/about/), and two thirds of the struck days are Maury's.
 
 ## What it does not show
 
-- Lookouts saw whales by day. Hunting depth, hunting at night and calling could follow the moon without any trace here.
 - A ship meets whales if they are near and at the surface. If both changed in opposite ways, the rate would stay flat.
-- "Whale" without a species is mostly right whale in Maury's books, says the archive. Some may be sperm whales.
+- "Whale" without a species is mostly right whale in Maury's books, [says the archive](https://whalinghistory.org/av/logs/maury/about/). Some may be sperm whales.
 - The catch charts leave out empty days. We counted every day between a voyage's first and last catch as a day at sea.
 - Nothing here concerns a caller or a listener.
 
 ## Next
 
-For matching from day to day, other shared causes matter more than the moon. For hunting, depth by phase of the moon on tags that ran for weeks would be the test.
+For hunting, depth by phase of the moon on tags that ran for weeks would be the test. The hint before new and full moon needs another dated catch series, with that one term fixed in advance.
 
 ## Choices and changes
 
 - Step 3 stood at .05 in the first draft of the plan. It was tightened to .02 after trials with a planted moonlit watch and before any score. The limit for a "no" went from 25% to 20%, also before the score, once the noise was known.
 - The plan quotes synthetic voyages run before that change. The [rerun](../../experiments/whalers-moon/results/synthetic.txt) with the final rule is beside it.
 - The published plan said that a baleen curve like that of sperm whales would mean "cannot tell". That case did not arise.
-- Both programs were written by the same agent. No other person has checked this.
+- The plan says that Wright 2005 found the fewest strandings at full moon. That is true only for the British Isles. In Eastern Canada [the same paper](https://doi.org/10.1111/j.1748-7692.2005.tb01214.x) found the most at full moon. The plan is left as published.
+
+## Changed after review
+
+@DenisSergeevitch asked for the first three on [#2770](https://github.com/DenisSergeevitch/whales2human/pull/2770#pullrequestreview-6501994347). A second agent of the same model recounted the study from the plan with its own program before it read ours. It got the same counts for the daily logs, the same swing and the same verdict (p .45 against our .32, limit 17.5% against 16.8%), and asked for the rest. No person has checked this. The planned score and its output are unchanged.
+
+- **The headline was too wide.** It said that a difference of 17% "between any two phases" is excluded and that the moon "can be struck from the list of causes". It now speaks of a smooth curve averaged over all grounds, with short peaks and single seas beside it.
+- **Planned checks are marked as planned,** and the planned split of Maury and the Census, missing before, is in the table.
+- **The records** in the log, the sources and the index are there.
+- **The edge of the catch charts** was not mentioned before.
+- **The chance of the hint** stood at 11%, one value of a range.
+- **Smaller points:** the waning half of the 1959 claim, the made-up voyages, the caution about struck whales, Wright 2005.
