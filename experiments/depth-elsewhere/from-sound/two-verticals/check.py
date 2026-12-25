@@ -13,7 +13,7 @@ from recalc import Check, lines
 
 c = Check(__file__, 'T-2559 with two verticals at wil532: written numbers beside those from the tables')
 c.project({'depth-elsewhere/elsewhere.csv': 'f8af1942dd0ee5ee5f1e9cb0b67ad1c671f9f78a1b66052b608c37ddad77fdda'})
-c.copy(*[f'../programs/{n}.py' for n in 'compare score score2 extras repair strict'.split()], '../sample.csv', 'leave.py')
+c.copy(*[f'../programs/{n}.py' for n in 'compare score score2 extras repair strict'.split()], '../sample.csv', 'leave.py', 'followed.py', 'followed-2986.csv')
 
 old, new = lines(HERE.parent / 'whales.csv.gz'), lines(HERE / 'whales-wil532.csv.gz')
 assert old[0] == new[0]
@@ -22,11 +22,12 @@ t, d, e = (head.index(k) for k in ('turn', 'deployment', 'enter'))
 rows = [r for r in old[1:] if r.split(',')[d] != 'wil532'] + new[1:]
 (c.w / 'whales-2-all.csv').write_text('\n'.join([old[0]] + rows) + '\n')
 (c.w / 'whales-2.csv').write_text('\n'.join(','.join(x[:t] + x[t + 1:]) for x in [head] + [r.split(',') for r in rows] if x[t] == 'turn' or float(x[t]) == 0) + '\n')
+(c.w / 'posted.csv').write_text('\n'.join(old) + '\n')
 (c.w / 'gh-all.csv').write_text('\n'.join(lines(HERE.parent / 'late-echo.csv.gz')) + '\n')
 c.run({'second run': ['compare.py', 'whales-2.csv']})
 (c.w / 'second-run.txt').write_text(c.text['second run'])
 c.run({'extras': ['extras.py', 'whales-2.csv']})
-c.run({'repair': ['repair.py', '.'], 'strict': ['strict.py'], 'leave': ['leave.py']})
+c.run({'repair': ['repair.py', '.'], 'strict': ['strict.py'], 'leave': ['leave.py'], 'followed': ['followed.py']})
 
 FROZEN = ("plan's frozen score: plain N (N to N), N pairs, N days", "plan's frozen score: ... less strangers N (N to N)")
 PAGE = ("page's definitions: ... plain N (N to N)", "page's definitions: ... less strangers N (N to N)")
@@ -91,5 +92,20 @@ lean = lambda u: [math.degrees(math.acos(u[0])), math.degrees(math.atan2(u[2], u
 c.item('verticals: degrees from the mast, toward', '20.7 toward 42; 9.5 toward 46', *[lean(v['up']) for v in V.values()])
 season = json.loads((HERE.parent / 'arrays.json').read_text())['wil532']['up']
 c.item('  the one vertical used before', '12.1 toward 47', lean(season))
+
+c.section('RECORDINGS IN WHICH #2986 FOLLOWS A WHALE, AND THE OTHERS: FIXED SCORE, TWO FITS')
+K = 'plain, {0}: followed N (N to N), N pairs, N days | others N (N to N), N pairs, N days | others less followed N (N to N)'
+L = K.replace('plain', 'less strangers')
+for who, fit, plain, less in (
+        ('ours as posted', 'all whales', '+0.16 (-0.02 to 0.35), 398, 17; +0.22 (0.07 to 0.47), 640, 28; difference +0.05 (-0.18 to 0.34)', '+0.23 (-0.03 to 0.34), 264, 11; +0.30 (0.11 to 0.52), 509, 23; difference +0.07 (-0.17 to 0.45)'),
+        ('ours as posted', 'fitted again', '-0.02 (-0.15 to 0.14), 398, 17; +0.06 (-0.04 to 0.24), 640, 28; difference +0.08 (-0.11 to 0.29)', '-0.14 (-0.36 to 0.40), 50, 6; +0.22 (-0.00 to 0.48), 418, 20; difference +0.35 (-0.25 to 0.78)'),
+        ('ours, two verticals', 'all whales', '-0.08 (-0.31 to 0.29), 450, 17; +0.21 (0.04 to 0.50), 665, 28; difference +0.30 (-0.13 to 0.64)', '+0.25 (-0.03 to 0.37), 239, 10; +0.20 (-0.01 to 0.53), 518, 23; difference -0.05 (-0.29 to 0.39)'),
+        ('ours, two verticals', 'fitted again', '-0.10 (-0.21 to 0.11), 450, 17; +0.08 (-0.04 to 0.30), 665, 28; difference +0.19 (-0.07 to 0.42)', '-0.13 (-0.36 to 0.40), 49, 5; +0.14 (-0.08 to 0.50), 459, 20; difference +0.27 (-0.33 to 0.81)'),
+        ('the table of the page', 'all whales', '+0.55 (0.25 to 0.74), 123, 22; +0.36 (0.16 to 0.62), 221, 29; difference -0.19 (-0.44 to 0.18)', '+0.38 (-0.07 to 0.68), 85, 19; +0.28 (0.07 to 0.63), 182, 24; difference -0.10 (-0.46 to 0.49)'),
+        ('the table of the page', 'fitted again', '+0.48 (0.25 to 0.60), 123, 22; +0.27 (0.11 to 0.47), 221, 29; difference -0.20 (-0.38 to 0.07)', '+0.22 (-0.15 to 0.37), 46, 9; +0.33 (0.06 to 0.55), 151, 22; difference +0.11 (-0.12 to 0.61)')):
+    c.item(f'{who}, {fit}: followed; others', plain, ('followed', K.format(fit), who))
+    c.item('  less strangers', less, ('followed', L.format(fit), who))
+c.item('our whales as posted in the 70 recordings, followed, others; their recordings', '465, 167, 298; 29, 39', ('followed', 'ours as posted: whales N, in followed recordings N, in the others N; recordings N and N'))
+c.item('  two verticals', '476, 172, 304; 29, 39', ('followed', 'ours, two verticals: whales N, in followed recordings N, in the others N; recordings N and N'))
 
 c.finish(['the fits of the verticals and the whales themselves: they need the clicks (README, "From the sound")', 'the leans of the ten periods and the draws of days: leans.txt, printed by leans.py from the clicks'])

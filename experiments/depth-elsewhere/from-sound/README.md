@@ -30,9 +30,26 @@ It is a recalculation of known recordings: no new evidence about whales.
 - **The table of the page has the same fault there.** It rests on one vertical for the season as well, 11.9 degrees from the mast ([verticals.txt](https://github.com/DenisSergeevitch/whales2human/blob/515e85a9fc93053d74d1f6320fa6b882a38b320c/experiments/upright/verticals.txt) of #3016). For 12 whales that both have before 6 April ours now lie deeper by 104 m and 1.37 times as far away (middle values). For the 48 after it the difference is 15 m, and the distances are equal.
 - **The other seven recorders.** Our verticals and the new leans of #2986 lie 1.3 to 2.6 degrees apart at five of them. At `wil511` it is 5.8 until 24 May 2018, with an uncertainty of about the same size. After that day `wil511` has 12 pairs of click and echo, and `sav510` has one day: too few ([all ten periods](two-verticals/leans.txt)). They were not changed.
 - **The crowded recordings.** Without the 19 recordings with impossible echoes (6. below) the fixed score is +0.27 (0.08 to 0.44) and +0.37 (0.12 to 0.58), as good as before. These 19 were chosen with the one vertical.
-- **Not made again:** the test with impossible echoes, everything under "Changed or added" below unless it says so, and the next paragraph. They use the one vertical.
+- **Not made again:** the test with impossible echoes, everything under "Changed or added" below unless it says so. They use the one vertical.
 
-**Another limit, exploratory.** Held against the first table of whales in [#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986) by @lemonleks: 640 of our 1,038 pairs come from recordings in which that table follows nobody. In the recordings in which it follows a whale our fixed score is −0.02 (−0.15 to 0.14), less strangers −0.14 (−0.36 to 0.40), on 167 of our 465 whales, 17 and 6 days. The table of the page keeps +0.48 (0.25 to 0.60) in its recordings of that kind (123 pairs, 22 days), less strangers +0.22 (−0.15 to 0.37; 46 pairs, 9 days). So our own confirmation rests mostly on whales that a stricter finder does not follow. `check.py` does not recalculate these numbers.
+## Recordings in which #2986 follows a whale
+
+Exploratory, and corrected after [the maintainer's review](https://github.com/DenisSergeevitch/whales2human/pull/2987#pullrequestreview-6509346279). The first version said that our confirmation rests mostly on whales that a stricter finder does not follow. **The scores do not show that.** "Usual" depth and strangers had been fitted again on the followed recordings alone, and we had not said so.
+
+[The table of whales](https://github.com/DenisSergeevitch/whales2human/tree/450fb3c0e/experiments/whale-minutes) in #2986 by @lemonleks (commit `450fb3c0e`) splits our recordings into those in which it follows a whale and the others. Our fixed score in both, with two fits:
+
+| Our whales | Fit | Followed, 29 recordings | Others, 39 | Less strangers: followed | Others |
+| --- | --- | --- | --- | --- | --- |
+| as posted | all whales | +0.16 (−0.02 to 0.35) | +0.22 (0.07 to 0.47) | +0.23 (−0.03 to 0.34) | +0.30 (0.11 to 0.52) |
+| as posted | fitted again | −0.02 (−0.15 to 0.14) | +0.06 (−0.04 to 0.24) | −0.14 (−0.36 to 0.40) | +0.22 (−0.00 to 0.48) |
+| two verticals | all whales | −0.08 (−0.31 to 0.29) | +0.21 (0.04 to 0.50) | +0.25 (−0.03 to 0.37) | +0.20 (−0.01 to 0.53) |
+| two verticals | fitted again | −0.10 (−0.21 to 0.11) | +0.08 (−0.04 to 0.30) | −0.13 (−0.36 to 0.40) | +0.14 (−0.08 to 0.50) |
+
+"All whales": usual depth, strangers and the mean taken off come from all our whales, as in the main score. "Fitted again": from each kind of recording by itself.
+
+- **No contrast is shown.** The difference between the two kinds has an interval that reaches 0 in all eight comparisons, and the same holds for the table of the page (all in the [output](two-verticals/output.txt)). It is not shown to be absent either: the followed recordings cover 17 days.
+- **What stays:** 640 of our 1,038 posted pairs, 62%, come from recordings in which that table follows nobody (665 of 1,115 with two verticals). In the followed recordings alone our fixed score never leaves 0.
+- The tables of #2986 have changed since. With those of `3cb3c4fde` the same recordings of ours are followed. [followed.py](two-verticals/followed.py) makes the numbers, [followed-2986.csv](two-verticals/followed-2986.csv) holds the column we used.
 
 **What was asked.** Does a program written from the text of [the page](../../../discoveries/shared-depth-elsewhere.md) by @abarsegov find the same whales at the same bearing, distance and depth, and do its own depths give the same answer?
 
@@ -48,7 +65,7 @@ Python 3 with numpy, pandas and scipy, no download, under a minute on a laptop. 
 python3 experiments/depth-elsewhere/from-sound/two-verticals/check.py
 ```
 
-The same way, under a minute. Expect **ALL AGREE: 28 of 28 posted lines**, 2 listed as not recalculated ([output](two-verticals/output.txt), [everything the programs print](two-verticals/programs-output.txt)).
+The same way, under a minute. Expect **ALL AGREE: 42 of 42 posted lines**, 2 listed as not recalculated ([output](two-verticals/output.txt), [everything the programs print](two-verticals/programs-output.txt)).
 
 ## Files
 
@@ -61,7 +78,7 @@ The same way, under a minute. Expect **ALL AGREE: 28 of 28 posted lines**, 2 lis
 | whales-first.csv.gz | the same for the first run |
 | late-echo.csv.gz | the test with impossible echoes: `off` is how many seconds too late the echo was sought |
 | [arrays.json](arrays.json) | array `S` and vertical `up` of each recorder, second run, as `upfit.py` wrote them, one entry for each recorder |
-| [two-verticals/](two-verticals) | the correction: `whales-wil532.csv.gz` has the new rows of this recorder, in the columns of `whales.csv.gz`; `verticals.json` its two verticals, made by `fit.py`; `leans.py` compares all ten periods with #2986 (`leans-2986.csv`, copied from its `recorders.csv` and `moved.csv` at `f0f44276e`); `leave.py` scores with and without this recorder |
+| [two-verticals/](two-verticals) | the correction: `whales-wil532.csv.gz` has the new rows of this recorder, in the columns of `whales.csv.gz`; `verticals.json` its two verticals, made by `fit.py`; `leans.py` compares all ten periods with #2986 (`leans-2986.csv`, copied from its `recorders.csv` and `moved.csv` at `f0f44276e`); `leave.py` scores with and without this recorder; `followed.py` scores the recordings in which #2986 follows a whale and the others, from `followed-2986.csv` (column `whales` of its `recordings/` at `450fb3c0e`) |
 | [programs/](programs) | as they ran. Sound to whales: `clicks`, `calib`, `track`, `mine`, `upfit`, `mine2`, `ghost`. Whales to numbers: the others |
 
 **Columns from others.** Which recordings are in the sample, and in which group, comes from @abarsegov's [elsewhere.csv](../elsewhere.csv), and so do the depths of the sea floor. The check reads the page's whales from that file (checked by SHA-256) and does not copy them. All rows of the three `.gz` tables are ours.
