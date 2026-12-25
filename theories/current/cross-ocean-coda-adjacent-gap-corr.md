@@ -3,7 +3,7 @@
 - **PR:** [#2955](https://github.com/DenisSergeevitch/whales2human/pull/2955) (`@kviz781`)
 - **Stage:** Stage 2 (within-coda motor-timing structure across 3 ocean archives + single-wearer tag control; zero listener claim)
 - **Frozen plan:** [`experiments/cross-ocean-coda-adjacent-gap-corr/plan.md`](../../experiments/cross-ocean-coda-adjacent-gap-corr/plan.md) (committed and pushed at `d06e09435` before scoring)
-- **Verdict:** **`CROSS_OCEAN_ADJACENT_COUPLING`** — after removing each `(date, group, coda_type, m)` cell's rhythm template and each coda's global multiplicative tempo shift, adjacent gap-timing residuals inside a coda show a **positive** excess lag-1 correlation (`adj_bar = r_1 + 1/m > 0`) in all `3/3` ocean archives (`S02 +0.0899`, `p = 0.0001`; `S782M` `clean` `+0.1512`, `p = 0.0039`; `S01 +0.0870`, `p = 0.0001`) and on single-wearer Dominica tags (`S19A +0.1226`, `p = 0.0010`), persisting across `min_ICI > 50 ms`, both even and uneven coda architectures, and longer `m >= 5` codas.
+- **Verdict:** **`CROSS_OCEAN_ADJACENT_COUPLING`** — after removing each `(date, group, coda_type, m)` cell's rhythm template and each coda's global multiplicative tempo shift, adjacent gap-timing residuals inside a coda show a **positive** excess lag-1 correlation (`adj_bar = r_1 + 1/m > 0`) in all `3/3` ocean archives (`S02 +0.0899`, `p = 0.0001`; `S782M` `clean` `+0.1512`, `p = 0.0039`; `S01 +0.0870`, `p = 0.0001`) and on the overlapping single-wearer Dominica tag subset (`S19A +0.1226`, `p = 0.0010`), with positive point estimates across `G1` (`min_ICI > 50 ms`, where `S782M` has `5` dates and `p = 0.1250`), even and uneven architectures, and `m >= 5`. Post hoc review checks show this does **not** prove smooth local tempo modulation: in `S01`/`S19A` `1+1+3` codas, gaps scale in two blocks (`r(1,2) = +0.51`, `r(3,4) = +0.17`, but `r(2,3) = -0.70`), matching the gap-elasticity split of [T-2631](cross-ocean-gap-elasticity.md).
 
 ## 1. Motivation and Scope
 
@@ -16,7 +16,7 @@ We tested `adj_i` across three ocean archives (`S02`, `S782M` `clean`, `S01`) an
 
 ## 2. Dataset Hygiene and Verification
 
-- **Pinned SHA-256 verified inputs (never committed):** `pacific_coda_data.csv` (`S02`), `med.csv` (`S782M`, strictly `codacontam == 'clean'`), `DominicaCodas.csv` (`S01`, parsing both `DD/MM/YYYY` and `DD-MM-YYYY`), and `S19A.csv` (`S19A`, `Focal in {'1', '1.0'}`, modal tag date via `S01` `codaNUM2018`, excluding **both** copies of cross-tag duplicates within `(date, m)` at `<= 0.002 s`).
+- **Pinned SHA-256 verified inputs (never committed; all four tables were previously used in earlier studies in this repository, e.g. [T-2631](cross-ocean-gap-elasticity.md)):** `pacific_coda_data.csv` (`S02`), `med.csv` (`S782M`, strictly `codacontam == 'clean'`), `DominicaCodas.csv` (`S01`, parsing both `DD/MM/YYYY` and `DD-MM-YYYY`), and `S19A.csv` (`S19A`, `Focal in {'1', '1.0'}`, modal tag date via `S01` `codaNUM2018`, excluding **both** copies of cross-tag duplicates within `(date, m)` at `<= 0.002 s`). Note that `S19A` is **not** an independent fourth archive: ~`1,000` of its `1,010` scored codas also appear in `S01`, so `S19A` serves as an overlapping single-wearer subset rather than an independent sample (`16,652` codas across the three ocean archives `S02` + `S782M` + `S01`). Also note that `S02` and `S782M` cells pool callers within `(date, grpvar)` rather than separating individual whales.
 - **Self-test & independent verification:**
   - `score.py --self-test` verified all three regimes: exchangeable null `adj_bar = -0.0036` (`p = 0.6842`); Wing–Kristofferson click-boundary jitter `adj_bar = -0.0986` (`p = 0.0001`); smooth within-coda drift `adj_bar = +0.3844` (`p = 0.0001`).
   - Independent pure-Python stdlib `check.py` (zero `numpy`/`scipy`) verified all 20 dataset × guard counts and `adj_bar` values to `max abs diff = 4.163e-16 < 1e-9`.
@@ -41,8 +41,23 @@ We tested `adj_i` across three ocean archives (`S02`, `S782M` `clean`, `S01`) an
 | **`G2` (`uneven`, ratio `> 1.5`)** | **`+0.1084`** (`0.0001`, 70 d) | **`+0.1518`** (`0.0039`, 9 d) | **`+0.1065`** (`0.0001`, 52 d) | **`+0.1172`** (`0.0078`, 10 d) |
 | **`G3` (`m >= 5`, `>= 6` clicks)** | **`+0.1173`** (`0.0001`, 91 d) | `+0.2613` (`0.1250`, 4 d) | **`+0.0946`** (`0.0449`, 11 d) | `+0.2273` (`1.0000`, 1 d) |
 
+### Post-Hoc Diagnostics (Added 2026-12-25 After Review)
+
+*Chosen after seeing the frozen results above.*
+
+1. **`1+1+3` pair-by-pair double-centered residual correlations (`R`):**
+   - `S01` (`n = 3,489` codas): `r(1,2) = +0.506`, **`r(2,3) = -0.697`**, `r(3,4) = +0.166`.
+   - `S19A` (`n = 746` codas): `r(1,2) = +0.503`, **`r(2,3) = -0.711`**, `r(3,4) = +0.168`.
+   - Adjacent gaps inside the long block `(1,2)` and inside the short block `(3,4)` correlate positively, whereas the boundary pair `(2,3)` is strongly negative (`-0.70`), directly matching the block-scaling / differential gap-elasticity pattern previously reported in [T-2631](cross-ocean-gap-elasticity.md) (`1+1+3` long vs. short gap elasticities `[1.15, 1.07, 0.53, 0.71]`). As noted in review, removing each gap's own tempo slope lowers `S02` from `+0.090` to `+0.048`.
+2. **Independent-gap unequal-variance shuffle baseline (100 within-cell shuffles of each gap's residuals `E_{.,k}` across codas):**
+   - `S02`: `+0.0055 ± 0.0054` (observed `+0.0899`)
+   - `S782M`: `+0.0021 ± 0.0228` (observed `+0.1512`)
+   - `S01`: `+0.0186 ± 0.0074` (observed `+0.0870`)
+   - `S19A`: `+0.0103 ± 0.0156` (observed `+0.1226`)
+   - When gap positions have unequal variances, independent gap noise gives a small **positive** baseline rather than exact zero; the observed coupling survives well above this baseline in every dataset.
+
 ## 4. Interpretation and Limits
 
-1. **Universal positive within-coda lag-1 coupling (zero listener claim):** Across all three oceans (`17,662` codas total across all 4 datasets) and on single-wearer `S19A` tags (`+0.1226`, `p = 0.0010`), adjacent gap residuals within a coda are consistently **positively** correlated (`+0.087` to `+0.151`), and the effect holds equally in regular (`even`) codas (`S02 +0.0859`, `S01 +0.0829`, `S19A +0.1252`) and `uneven` codas (`S02 +0.1084`, `S782M +0.1518`, `S01 +0.1065`, `S19A +0.1172`), as well as under `min_ICI > 50 ms`.
-2. **Motor-timing implication:** Within-coda timing variation is not reducible to independent click-boundary noise (which would be negative) or pure multiplicative tempo scaling plus exchangeable gap noise (which would be zero). Instead, individual sperm whales exhibit smooth local tempo modulation (acceleration/deceleration contours) inside single codas, consistent with continuous motor control of click rate.
-3. **What would falsify or refine this:** Testing whether the positive lag-1 correlation arises purely from monotonic linear acceleration/deceleration vs. higher-order (curved/U-shaped) tempo contours on `m >= 6` single-caller recordings, and checking whether automatic click-tracking drift in raw waveforms contributes any fraction of the `~+0.09` to `+0.12` excess correlation.
+1. **Positive within-coda lag-1 coupling, with block scaling as a strong rival (zero listener claim):** Across `16,652` codas in three ocean archives (`S02`, `S782M` `clean`, `S01`) and the overlapping single-wearer `S19A` subset, adjacent gap residuals are positively correlated (`+0.087` to `+0.151`), exceeding both the exact `-1/m` exchangeable expectation and the unequal-variance independent-gap shuffle baseline (`+0.002` to `+0.019`). Point estimates are positive across all guards, though `S782M` under `G1` (`min_ICI > 50 ms`) has only `5` dates (`p = 0.1250`).
+2. **Block scaling vs. smooth tempo modulation:** We **withdraw** the stronger claim that this proves smooth local tempo modulation across all codas. In `1+1+3` codas (the commonest type in `S01`/`S19A`), the positive average `r_1` comes from two-block scaling (`r(1,2) = +0.51`, `r(3,4) = +0.17`, `r(2,3) = -0.70`, cf. [T-2631](cross-ocean-gap-elasticity.md)), and removing per-gap tempo slopes cuts `S02` roughly in half (`+0.090 -> +0.048`). Furthermore, `S02` and `S782M` cells pool callers within `(date, grpvar)`.
+3. **What would falsify or refine this:** Test residual adjacent-gap correlation *after* removing per-gap tempo-elasticity slopes on new localized single-caller recordings outside Dominica, separating even codas from multi-block uneven codas.
