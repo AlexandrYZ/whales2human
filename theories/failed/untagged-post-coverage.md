@@ -38,7 +38,7 @@ The remaining after deficit is 2.581 hits, or 4.96 percentage points per departu
 | 2016-05-12 | 1 | 0 | 0 | 0 |
 | 2016-05-13 | 4 | 0 | 0 | 0 |
 
-The half listing comes from one of two possible camera times on 2 March. The code reports the comparison opportunity and outcome by within-date episode number, including all 51 episodes with no after listing at any feasible time. The depletion after departure remains exploratory, since these dates and the original after comparison were already known. Matching on attachment and coarse dive state cannot establish a difference in calling or track the departed whale's earlier movement. [T-1487](deaf-surface.md) found substantial underlisting near the surface even when the tag was attached. The next test needs documented continuous acoustic annotation, clocked recipient movement and independent measures of contact on new encounters.
+The half listing comes from one of two possible camera times on 2 March. The code reports the comparison opportunity and outcome by within-date episode number, including all 51 episodes with no after listing at any feasible time. The depletion after departure remains exploratory, since these dates and the original after comparison were already known. Matching on attachment and coarse dive state cannot establish a difference in calling or track the departed whale's earlier movement. [T-1487](../current/deaf-surface.md) found substantial underlisting near the surface even when the tag was attached. The next test needs documented continuous acoustic annotation, clocked recipient movement and independent measures of contact on new encounters.
 
 ## Replay and sources
 
