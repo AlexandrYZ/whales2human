@@ -135,7 +135,7 @@ def load_s782m(path: Path) -> list[tuple[str, str, str, int, tuple, list[float]]
 def load_s01(path: Path) -> tuple[list[tuple[str, str, str, int, tuple, list[float]]], dict[str, str]]:
     out = []
     n2d: dict[str, str] = {}
-    with path.open("r", encoding="utf-8", errors="replace", newline="") as f:
+    with path.open("r", encoding="utf-8-sig", errors="replace", newline="") as f:
         for idx, r in enumerate(csv.DictReader(f)):
             dt = parse_dmy(r.get("Date", ""))
             cn = (r.get("codaNUM2018") or "").strip()
@@ -154,6 +154,8 @@ def load_s01(path: Path) -> tuple[list[tuple[str, str, str, int, tuple, list[flo
             if icis is not None:
                 ck = safe_float(cn, float(idx))
                 out.append((dt, u, ct, m, (ck, idx), icis))
+    if not n2d:
+        raise ValueError("Empty S01 codaNUM2018 date lookup (check BOM / utf-8-sig)")
     return out, n2d
 
 
