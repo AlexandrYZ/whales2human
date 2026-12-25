@@ -34,7 +34,8 @@ SEED = 20261225
 SDCLDE_SITES = {
     "CINMS-B": {"lat": 34.275, "lon": -120.018, "depth_m": 580, "band": "upper"},
     "CINMS-C": {"lat": 34.316, "lon": -120.803, "depth_m": 780, "band": "upper"},
-    "DCPP-C": {"lat": 35.125, "lon": -120.996, "depth_m": 1000, "band": "upper"},
+    # Post-review fix (2026-12-25): official DCLDE 2015 metadata JSON DEPLOY_LAT/DEPLOY_LON (was 35.125, -120.996)
+    "DCPP-C": {"lat": 35.4, "lon": -121.56, "depth_m": 1000, "band": "upper"},
     "SOCAL-R": {"lat": 33.128, "lon": -120.119, "depth_m": 1202, "band": "deep"},
     "SOCAL-E": {"lat": 32.658, "lon": -119.477, "depth_m": 1308, "band": "deep"},
 }

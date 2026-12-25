@@ -1207,28 +1207,28 @@
     "upper_580_1000m": {
       "n_days": 10,
       "block_days": 1,
-      "before": 0.5375,
+      "before": 0.51875,
       "dawn": 0.475,
-      "after": 0.3375,
-      "mid": 0.4375,
-      "pct_vs_mid": 8.57,
+      "after": 0.325,
+      "mid": 0.42188,
+      "pct_vs_mid": 12.59,
       "ci_vs_mid": [
-        -27.01,
-        41.84
+        -23.97,
+        46.67
       ],
-      "p_vs_mid": 0.70476,
-      "pct_vs_before": -11.63,
+      "p_vs_mid": 0.76216,
+      "pct_vs_before": -8.43,
       "ci_vs_before": [
-        -37.5,
-        14.71
+        -34.7,
+        22.5
       ],
-      "p_vs_before": 0.18974,
-      "pct_vs_after": 40.74,
+      "p_vs_before": 0.28309,
+      "pct_vs_after": 46.15,
       "ci_vs_after": [
-        -32.35,
-        290.48
+        -31.58,
+        335.29
       ],
-      "p_vs_after": 0.82196
+      "p_vs_after": 0.82971
     },
     "deep_1202_1308m": {
       "n_mornings": 1,
@@ -1246,26 +1246,26 @@
       "DCPP-C": {
         "n_days": 8,
         "block_days": 1,
-        "before": 0.55469,
+        "before": 0.53125,
         "dawn": 0.53125,
-        "after": 0.35938,
-        "mid": 0.45703,
-        "pct_vs_mid": 16.24,
+        "after": 0.34375,
+        "mid": 0.4375,
+        "pct_vs_mid": 21.43,
         "ci_vs_mid": [
-          -20.0,
-          55.34
+          -15.5,
+          61.54
         ],
-        "p_vs_mid": 0.79676,
-        "pct_vs_before": -4.23,
+        "p_vs_mid": 0.81646,
+        "pct_vs_before": 0.0,
         "ci_vs_before": [
-          -32.08,
-          24.14
+          -27.27,
+          33.33
         ],
-        "p_vs_before": 0.37643,
-        "pct_vs_after": 47.83,
+        "p_vs_before": 0.53322,
+        "pct_vs_after": 54.55,
         "ci_vs_after": [
           -28.57,
-          357.14
+          405.26
         ],
         "p_vs_after": 0.81211
       },
@@ -1292,26 +1292,26 @@
     "upper_580_1000m": {
       "n_days": 10,
       "block_days": 1,
-      "before": 0.5,
+      "before": 0.48125,
       "dawn": 0.4,
-      "after": 0.1875,
-      "mid": 0.34375,
-      "pct_vs_mid": 16.36,
+      "after": 0.175,
+      "mid": 0.32812,
+      "pct_vs_mid": 21.9,
       "ci_vs_mid": [
-        -31.25,
-        50.0
+        -27.78,
+        57.48
       ],
-      "p_vs_mid": 0.77581,
-      "pct_vs_before": -20.0,
+      "p_vs_mid": 0.80961,
+      "pct_vs_before": -16.88,
       "ci_vs_before": [
-        -50.0,
-        10.21
+        -47.54,
+        17.24
       ],
-      "p_vs_before": 0.10104,
-      "pct_vs_after": 113.33,
+      "p_vs_before": 0.17084,
+      "pct_vs_after": 128.57,
       "ci_vs_after": [
-        -25.0,
-        766.67
+        -22.59,
+        1200.0
       ],
       "p_vs_after": 0.92365
     },
@@ -1331,26 +1331,26 @@
       "DCPP-C": {
         "n_days": 8,
         "block_days": 1,
-        "before": 0.50781,
+        "before": 0.48438,
         "dawn": 0.4375,
-        "after": 0.17188,
-        "mid": 0.33984,
-        "pct_vs_mid": 28.74,
+        "after": 0.15625,
+        "mid": 0.32031,
+        "pct_vs_mid": 36.59,
         "ci_vs_mid": [
-          -24.32,
-          63.86
+          -18.84,
+          72.09
         ],
-        "p_vs_mid": 0.85406,
-        "pct_vs_before": -13.85,
+        "p_vs_mid": 0.87776,
+        "pct_vs_before": -9.68,
         "ci_vs_before": [
-          -50.0,
-          19.15
+          -47.17,
+          31.92
         ],
-        "p_vs_before": 0.20764,
-        "pct_vs_after": 154.55,
+        "p_vs_before": 0.32998,
+        "pct_vs_after": 180.0,
         "ci_vs_after": [
-          -9.09,
-          866.67
+          -6.98,
+          1400.0
         ],
         "p_vs_after": 0.9394
       },
