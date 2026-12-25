@@ -113,5 +113,7 @@ and got every number above. The minimum stays positive when whole
 locations are left out (lowest +3 to +4) and on the 2023 birth encounter
 (+4 to +12 in 27 pairs). Peers that must also match the gap just before
 the trigger within 10 ms leave **+1 to +2 in 41 pairs** (62/64 against
-60.33). After that score, one pair turned out to decide it, and a 5 ms
-limit gives −1. Exploratory, same annotations.
+60.33). After that score and a review, one pair turned out to decide it.
+A 5 ms limit gives −1, and so does leaving out the Galápagos rows under
+those peers. Without both field efforts it is 0. Exploratory, same
+annotations.
