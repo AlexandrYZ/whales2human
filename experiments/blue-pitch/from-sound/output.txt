@@ -1,5 +1,5 @@
 hours read 652, used 638; calls: mine 26,069 (strict list 11,139), author's 8,796, on both lists 7,382
-finds in the same sound played backwards: looser list 2,035 = 7.8%, strict list 468 = 4.2%; (added later) looser list by year 2015 7%, 2016 5%, 2017 9%, 2018 5%, 2019 7%, 2020 8%, 2021 6%, 2022 8%, 2023 8%, 2025 11%, 2026 12%
+finds in the same sound played backwards: looser list (added later) 2,035 = 7.8%, strict list (in no plan) 468 = 4.2%; looser list by year 2015 7%, 2016 5%, 2017 9%, 2018 5%, 2019 7%, 2020 8%, 2021 6%, 2022 8%, 2023 8%, 2025 11%, 2026 12%
 
 Hz a year, mean of the hours with 3 or more calls
   my start pitch                 -0.233 (-0.271 to -0.194) | 2017 to 2023, one hydrophone -0.209 (-0.244 to -0.174) | day of year held -0.232 (-0.272 to -0.193)
@@ -50,17 +50,17 @@ plan v1: all calls of a year pooled, hours where both lists have a call
 hump of the average spectrum, no finder: -0.235 (-0.267 to -0.202) | 2015 43.67, 2016 43.74, 2017 43.22, 2018 42.69, 2019 42.85, 2020 42.53, 2021 42.26, 2022 42.01, 2023 41.62, 2025 41.46, 2026 41.21
 
 planted calls 1676, found at score 9: 1203; error by year, Hz a year: start +0.0021 +-0.0066, middle -0.0010 +-0.0022; spread start 0.40, middle 0.13 Hz
-  one value for each of 22 hours: start +0.0027 +-0.0078, middle -0.0013 +-0.0022; share found 72%
+  added later, one value for each of 22 hours: start +0.0027 +-0.0078, middle -0.0013 +-0.0022; share found 72%
 
 planted calls 1676, found at score 12: 883; error by year, Hz a year: start -0.0003 +-0.0062, middle +0.0006 +-0.0015; spread start 0.32, middle 0.08 Hz
-  one value for each of 22 hours: start -0.0008 +-0.0062, middle +0.0006 +-0.0014; share found 53%
+  added later, one value for each of 22 hours: start -0.0008 +-0.0062, middle +0.0006 +-0.0014; share found 53%
 
 planted calls: does the error depend on the true pitch or on the level put in? (planned in v1; the slope with 1.96 standard errors)
   all, score 9: found 1203 of 1676; Hz per Hz of true pitch: start -0.0040 +-0.0064, middle -0.0001 +-0.0021; Hz per dB: start +0.0038 +-0.0050, middle +0.0027 +-0.0016; Hz a year: start +0.0021 +-0.0066, middle -0.0010 +-0.0022
   all, score 12: found 883 of 1676; Hz per Hz of true pitch: start +0.0037 +-0.0059, middle +0.0019 +-0.0014; Hz per dB: start -0.0025 +-0.0062, middle +0.0003 +-0.0015; Hz a year: start -0.0003 +-0.0062, middle +0.0006 +-0.0015
   added later, without the hour that this page drops, score 9: found 1158 of 1596; Hz per Hz of true pitch: start -0.0043 +-0.0065, middle -0.0004 +-0.0022; Hz per dB: start +0.0042 +-0.0051, middle +0.0026 +-0.0017; Hz a year: start +0.0022 +-0.0066, middle -0.0011 +-0.0022
   added later, without the hour that this page drops, score 12: found 851 of 1596; Hz per Hz of true pitch: start +0.0029 +-0.0060, middle +0.0017 +-0.0014; Hz per dB: start -0.0032 +-0.0063, middle +0.0003 +-0.0015; Hz a year: start -0.0005 +-0.0062, middle +0.0006 +-0.0015
-  by true start pitch (1 s after the start), Hz: 124 + 256 + 237 + 264 + 291 + 262 + 162 = 1596 of 1596 calls
+  by true start pitch (1 s after the start), Hz (edges added later): 124 + 256 + 237 + 264 + 291 + 262 + 162 = 1596 of 1596 calls
     36 to 38: 124 calls; looser list found 87 = 70%, error start -0.262, middle -0.046; strict list found 61 = 49%, error start -0.302, middle -0.052
     38 to 40: 256 calls; looser list found 183 = 71%, error start -0.088, middle -0.021; strict list found 141 = 55%, error start -0.123, middle -0.025
     40 to 42: 237 calls; looser list found 148 = 62%, error start -0.123, middle -0.017; strict list found 111 = 47%, error start -0.160, middle -0.030

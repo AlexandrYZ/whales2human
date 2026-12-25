@@ -38,7 +38,7 @@ H["doy"] = pd.to_datetime(H.date).dt.strftime("%j").astype(int)
 U = H[H.used == 1]
 print(f"hours read {len(H)}, used {len(U)}; calls: mine {U.mine9_calls.sum():,} (strict list {U.mine12_calls.sum():,}), "
       f"author's {U.author2_calls.sum():,}, on both lists {U.both_calls.sum():,}")
-print(f"finds in the same sound played backwards: looser list {U.backwards9.sum():,} = {U.backwards9.sum() / U.mine9_calls.sum():.1%}, strict list {U.backwards12.sum()} = {U.backwards12.sum() / U.mine12_calls.sum():.1%}; (added later) looser list by year",
+print(f"finds in the same sound played backwards: looser list (added later) {U.backwards9.sum():,} = {U.backwards9.sum() / U.mine9_calls.sum():.1%}, strict list (in no plan) {U.backwards12.sum()} = {U.backwards12.sum() / U.mine12_calls.sum():.1%}; looser list by year",
       ", ".join(f"{a} {b:.0%}" for a, b in (U.groupby("year").backwards9.sum() / U.groupby("year").mine9_calls.sum()).items()))
 print("\nHz a year, mean of the hours with 3 or more calls")
 for name, col in (("my start pitch", "mine9_start"), ("my middle pitch", "mine9_middle"), ("my start pitch, strict list", "mine12_start"),
@@ -116,7 +116,7 @@ for cut in (9, 12):
     print(f"\nplanted calls {len(P)}, found at score {cut}: {len(q)}; error by year, Hz a year: start {drift(q.year, e1)}, middle {drift(q.year, e2)}; "
           f"spread start {e1.std():.2f}, middle {e2.std():.2f} Hz")
     each = pd.DataFrame({"start": e1, "middle": e2}).groupby([q.year, q.hour]).mean().reset_index()
-    print(f"  one value for each of {P.hour.nunique()} hours: start {drift(each.year, each.start)}, middle {drift(each.year, each.middle)}; share found {len(q) / len(P):.0%}")
+    print(f"  added later, one value for each of {P.hour.nunique()} hours: start {drift(each.year, each.start)}, middle {drift(each.year, each.middle)}; share found {len(q) / len(P):.0%}")
 
 print("\nplanted calls: does the error depend on the true pitch or on the level put in? (planned in v1; the slope with 1.96 standard errors)")
 P["empty_hour"] = P.hour.isin(H[H.used == 0].date + "_" + H[H.used == 0].hour.map("{:02d}".format))
@@ -126,7 +126,7 @@ for name, q0 in (("all", P), ("added later, without the hour that this page drop
         e1, e2 = q.read_start - q.true_start, q.read_middle - q.true_middle
         print(f"  {name}, score {cut}: found {len(q)} of {len(q0)}; Hz per Hz of true pitch: start {drift(q.true_start, e1)}, middle {drift(q.true_middle, e2)}; Hz per dB: start {drift(q.level_in, e1)}, middle {drift(q.level_in, e2)}; Hz a year: start {drift(q.year, e1)}, middle {drift(q.year, e2)}")
 q = P[~P.empty_hour].copy()
-for name, col, edges in (("true start pitch (1 s after the start), Hz", "true_start", list(range(36, 51, 2))), ("level put in, dB", "level_in", list(range(8, 27, 3)))):
+for name, col, edges in (("true start pitch (1 s after the start), Hz (edges added later)", "true_start", list(range(36, 51, 2))), ("level put in, dB", "level_in", list(range(8, 27, 3)))):
     g = pd.cut(q[col], edges)
     assert g.notna().all(), "a call lies in no group"
     n = q.groupby(g, observed=False).size()
