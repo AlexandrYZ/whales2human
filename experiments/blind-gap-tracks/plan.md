@@ -235,3 +235,52 @@ match by construction and the 12-frame tolerance, a positive control
 for suppression. Separately count joint alerts on eligible decoded
 tracks including wrong partitions, before and after suppression.
 A successful veto does not identify a real pair as a copy.
+
+## Follow-up after the first scores, 25 December
+
+The first counts (first.txt, check.txt, echo.txt) show 46/110 exact,
+below the date-average recovery gate. The agent's first controls
+showed 9 alerts on 990 historical singles. In the engineered stereo
+test 25 correctly split joint alerts were caught by the copy check.
+**22 joint alerts survived when the partition was wrong.** These
+counts were known before choosing the next check. The original verdict
+stands. Add a deliberately different way to flag a partial copy.
+No change to the decoder, thresholds, or eligibility after seeing
+the scores. Complete the original acoustic and deletion diagnostics.
+
+A wrong partition can hide the lag. Before using any labels, search
+the sorted union for disjoint pairs of marks consistent with **one**
+delay from 20 to 150 ms inclusive, error at most 2 ms per pair.
+Either mark can be an early or a late arrival but no mark may be used
+twice. Require at least three pairs, leaving at most one unpaired
+mark. Use exact maximum matching or exhaustive search at the lag
+interval endpoints. Reject an alert if either this or the first veto
+fires. Print both separately on the real pairs, isolated rows, and
+the same stereo trials, also before conditioning on exact placement
+of all nine detections. Count donors. When placements pass, the
+second veto must catch all the planted examples by construction.
+What matters is how much else it vetoes and what gets through when
+the planting key is hidden.
+
+**Separate timing challenge.** Take S01 years 2005–12 through key
+4930 as before but require exactly five clicks, no NOISE and
+four positive gaps. Keep the first occurrence by date and rounded
+gap vector in file order. For each row make a 5+4 union by adding
+a shifted train without click 3 or 5. Take its times from the same
+row, or from the next retained row in cyclic order with a different
+date. Try 37, 83 and 121 ms. Also stretch every added gap by 1%,
+rounding elapsed times to nearest microsecond before adding the lag.
+This tests path change beyond the fixed-lag example. No random jitter.
+Compare both the exact copy and the cross-date case, including the
+stretched versions of each. Keep strictly increasing unions whose
+true inter-row distances are all at least 20 ms. Show full counts,
+alerts and suppression among alerts. Also apply the new matching
+test to every eligible union regardless of alert. Demand >=90%
+flagging of eligible unstretched same-row unions and <=5% flagging
+of eligible unstretched other-date unions as a useful narrow check.
+These are engineered inputs. Report the average of within-anchor-date
+rates as a sensitivity and include both loss of the middle and last
+mark. Reuse of rows and dates rules out a binomial interpretation.
+This cannot establish natural specificity. The rule targets one
+nearly complete copy only. Two or more unpaired marks, another
+path, or faster change can evade it.

@@ -1,0 +1,23 @@
+inputs verified: 220 files
+Donors: {'components': 149, 'mapped': 218, 'complete_5plus': 156, 'isolated': 108, 'usable': 101} represented components: 96
+Strict = exact alert with measured lag difference >4 us.
+Paired = shifted strict, no-shift exact alert measured <=4 us.
+Any = include incorrect partitions. Survive = not flagged as a copy.
+delay_ms missed right_shift attempts nine located eligible exact alert measured strict survive paired any_joint any_survive strict_donors strict_components
+all - 0 606 571 484 321 85 25 25 0 0 0 0 0 0 0
+all - 1 606 571 481 318 85 25 25 25 0 25 53 22 11 11
+one_per_component - 0 576 541 460 297 79 22 22 0 0 0 0 0 0 0
+one_per_component - 1 576 541 457 294 79 22 22 22 0 22 46 21 10 10
+50 3 0 101 96 82 59 0 0 0 0 0 0 0 0 0 0
+50 3 1 101 96 82 59 0 0 0 0 0 0 4 4 0 0
+50 5 0 101 95 80 55 27 7 7 0 0 0 0 0 0 0
+50 5 1 101 95 79 54 27 7 7 7 0 7 16 7 7 7
+58 3 0 101 98 84 54 0 0 0 0 0 0 0 0 0 0
+58 3 1 101 98 84 54 0 0 0 0 0 0 3 3 0 0
+58 5 0 101 96 82 50 30 9 9 0 0 0 0 0 0 0
+58 5 1 101 96 81 49 30 9 9 9 0 9 14 3 9 9
+67 3 0 101 96 81 53 0 0 0 0 0 0 0 0 0 0
+67 3 1 101 96 81 53 0 0 0 0 0 0 4 4 0 0
+67 5 0 101 90 75 50 28 9 9 0 0 0 0 0 0 0
+67 5 1 101 90 74 49 28 9 9 9 0 9 12 1 9 9
+First shifted strict (clip, delay ms, missing, delta and control us): (1207, 67, 5, 8.59375, 0.2604166666666661)
