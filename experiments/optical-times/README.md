@@ -6,6 +6,8 @@ The recovered delays also expose a limitation of the geometry check. In the rele
 
 **Which part of the sound sets the direction?** In [a separate check of the recovered delays](direction.md), changing only the later part of an arrival can move the fitted direction while the start stays identical. [Code](lock.py) · [Counts](lock.txt).
 
+**[What do the camera angles measure?](bearing.md)** On the same three files, field coverage changes from 15/839 to 822/839 under a change of bearing convention with fixed camera assumptions. Acoustic display coordinates also use two distinct scale factors. [Plan](bearing-plan.md) · [Code](bearing.py) · [Counts](bearing.txt).
+
 [Full plan, changes and prior knowledge](plan.md) · [Program](audit.py) · [All counters](audit.txt) · [Source ledger](../../SOURCES.md#s130-mauritius-sparring)
 
 ## Repeat from source
@@ -19,9 +21,11 @@ cd "$scratch"
 bash "$E/replay.sh"
 uv run --no-project --python 3.12 python -I "$E/range.py" >range.txt
 cmp range.txt "$E/range.txt"
+uv run --no-project --python 3.12 python -IBW error "$E/bearing.py" >bearing.txt
+cmp bearing.txt "$E/bearing.txt"
 ```
 
-Expect `clocks and delays match the audit` after comparison against the supplied **audit output**, followed by a silent comparison of the [range check](range.txt). To run only [that check](range.py), place the optical CSV in `inputs/01_data/ground_truth_optical/` under its original filename and use the last two commands. Use a separate empty folder for a fresh run. No manual event selection.
+Expect `clocks and delays match the audit` after comparison against the supplied **audit output**, followed by silent comparisons of the [range check](range.txt) and [bearing check](bearing.txt). To run only [that check](range.py), place the optical CSV in `inputs/01_data/ground_truth_optical/` under its original filename and use the last two commands. Use a separate empty folder for a fresh run. No manual event selection.
 
 ## Which change worked?
 
