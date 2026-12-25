@@ -44,3 +44,7 @@ Only the practice recorder dep01_s6: the 12 encounters whose calls can vote, and
 A yes is a forecast: after a call on new recordings, more whales leave than the sound before it foretells. It does not show that they heard the call, that it was meant for them or that they would have stayed without it. The next contrast would then be groups that come up in the same way and do not call. A no would say that on these recordings a call adds nothing to what the movement of the group already tells, within the limits above.
 
 A second program, [recount_after.py](recount_after.py), is written from this text and not from [after.py](after.py).
+
+---
+
+*Note of 06:33 UTC, 25 December 2026, before the pictures of the test are drawn:* **the working rule of the blind look,** written on the pictures of the practice recorder. A line counts if it is first seen at less than 120 ms, goes to later echoes for two minutes or more, and, drawn back straight to the top, begins between the two marks. A line that stays near one delay does not count, nor one that comes up. Two lines side by side are two if they stay apart for a minute or more. Where the sound ends, only what can be seen counts. In doubt a line does not count.
