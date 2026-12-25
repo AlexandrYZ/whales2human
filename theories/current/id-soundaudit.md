@@ -10,6 +10,12 @@ The [original comparison](https://github.com/DenisSergeevitch/whales2human/pull/
 
 [Fixing the references first](../../experiments/id-bandcopy-sound.md), the 120-second window supplied two measured alternatives for 235 of 744 queries. On the 121 with one clear directional match, switching only for a strong acoustic advantage corrected nine errors and introduced one, from 96 to 104 correct. Among all 165 judged queries, including 44 outside both directions, that is 104 of 165. Another 70 decisions had uncertain labels. The switching threshold always returns a choice.
 
+## How much independent support is there?
+
+[Checking overlap](../../experiments/id-bandnull-transport.md) showed that 115 of the 121 represented triples were identical to the original comparisons. The other six all retained the last direction. No changed case tested a switch.
+
+[Calibrating refusal on other dates](../../experiments/id-bandcopy-soundhold.md) required at least 91 correct of 121 represented and at most four acceptances among 44 outside bearings. Best similarity gave 69 and six. The score gap gave 17 and five. Both missed the targets under every date omission. Only four dates contributed outside cases.
+
 ## What would establish identity?
 
 The single microphone and direction estimates share recordings. Propagation and motion can alter both. A nearby bearing need not be the same animal and a distant one need not be a new animal. Catalogue filtering also uses later information. This retrospective test cannot establish individual recognition or live tracking.

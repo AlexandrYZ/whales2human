@@ -18,7 +18,7 @@ The log loss reduction was positive on every date. Leaving one date out of the f
 
 The original 120 s limit on a matching reference and 300 s on a rival make all 93 older candidates beyond 120 s ineligible as the correct answer by design. On 186 triples the recent call shared the query's file, on 61 both earlier calls did. The near hydrophone index was fixed within each encounter. Its contribution cannot be isolated. File sharing is only a proxy for recording conditions and catalogue level is a summary. Direction, propagation and unmeasured background remain plausible origins of the sound cue.
 
-The chronological models transfer poorly to the 123 rule-4 triples, where the older reference always matches by design. Correct counts were 11 and 33, respectively. Sound alone got 85. Equal-date losses were 2.489 and 1.884. A rule that always picked the older run here would be perfect by construction. These triples reuse calls and are a selection diagnostic only.
+The held-date models transfer poorly to the 123 rule-4 triples, where the older reference always matches by design. Correct counts were 11 and 33, respectively. Sound alone got 85. Equal-date losses were 2.489 and 1.884. A rule that always picked the older run here would be perfect by construction. These triples reuse calls and are a selection diagnostic only.
 
 ## Method and replay
 

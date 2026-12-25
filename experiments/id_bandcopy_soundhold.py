@@ -28,9 +28,9 @@ def panel():
 
 def resources(rows):
     fields = {r['encounter']: r['field_encounter'] for r in read(
-        DATA/'hawaii-codas-encounters.csv', '5967a39e721ffb9d7ab20a0d706ecfa26fd75d4eb28d6e7bb45540c433f7ea66')}
+        HERE/'hawaii-codas-encounters.csv', '5967a39e721ffb9d7ab20a0d706ecfa26fd75d4eb28d6e7bb45540c433f7ea66')}
     files = defaultdict(set)
-    for r in read(DATA/'hawaii-codas-minutes.csv', 'f99bafc2a8d71b2bba0a93c9436eb7cd1e423d7e06c8159ae1d3ecbb8f7532e8'):
+    for r in read(HERE/'hawaii-codas-minutes.csv', 'f99bafc2a8d71b2bba0a93c9436eb7cd1e423d7e06c8159ae1d3ecbb8f7532e8'):
         files[r['encounter']].add(r['file'])
     out = {}
     for e in {r['encounter'] for r in rows}:

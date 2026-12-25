@@ -4,23 +4,20 @@ from collections import defaultdict
 from hashlib import sha256
 from pathlib import Path
 import runpy
-import subprocess
-from tempfile import TemporaryDirectory
 import numpy as np
 
 
-def pinned(rev,file,digest):
-    x = subprocess.check_output(['git','show',rev+':experiments/'+file])
+def pinned(file,digest):
+    x = (here/file).read_bytes()
     assert sha256(x).hexdigest()==digest
     return x
 
 
 here = Path(__file__).parent
-with TemporaryDirectory() as folder:
-    file = Path(folder)/'id_bandnull_nuisance.py'
-    file.write_bytes(pinned('de96569e4',file.name,'f9cdb3756842b93d64791b68ce6e823d1c298fda99cc857a0e06165c784474e5'))
-    prior = runpy.run_path(str(file))
-panel = pinned('2e63b7e9e','id-bandcopy-sound-queries.csv','744065f10beb8463b29f66a43802d3421369c9584dc99bd3be6f2cb53544013d')
+file = here/'id_bandnull_nuisance.py'
+pinned(file.name,'4ecf0181c533e7196dd972abcfd537be7932dece5ae269eddbe3e0f74d2c34b2')
+prior = runpy.run_path(str(file))
+panel = pinned('id-bandcopy-sound-queries.csv','744065f10beb8463b29f66a43802d3421369c9584dc99bd3be6f2cb53544013d')
 primary = prior['primary']
 original = prior['local']('every-case.csv','a692a83c59cdc6f1c050e1012c920a56d76bae3218a75fbb2fcaa21715c55434')
 indexed = {(r['encounter'],r['call']):p for r,p in zip([r for r in original if r['score']],primary,strict=True)}
