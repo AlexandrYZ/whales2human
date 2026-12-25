@@ -115,6 +115,91 @@ def ridge_py(Xtr: list[list[float]], ytr: list[float], Xte: list[list[float]], l
     return [ym + sum(z[j] * beta[j] for j in range(p)) for z in Zte]
 
 
+def tobit_py(rows_x: list[list[float]], cue: list[float], y: list[float], cap: float = 187.9) -> float:
+    n = len(y)
+    Xr = [rows_x[i] + [cue[i]] for i in range(n)]
+    q = len(Xr[0])
+    mu = [sum(Xr[i][j] for i in range(n)) / n for j in range(q)]
+    sd = [math.sqrt(sum((Xr[i][j] - mu[j]) ** 2 for i in range(n)) / (n - 1)) for j in range(q)]
+    sd = [s if s > 0.0 else 1.0 for s in sd]
+    Z = [[1.0] + [(Xr[i][j] - mu[j]) / sd[j] for j in range(q)] for i in range(n)]
+    p = q + 1
+    ys = [v - cap for v in y]
+    # OLS init
+    A0 = [[(1e-8 if r == c else 0.0) for c in range(p)] for r in range(p)]
+    b0 = [0.0] * p
+    for i in range(n):
+        zi, yi = Z[i], ys[i]
+        for r in range(p):
+            b0[r] += zi[r] * yi
+            for c in range(p):
+                A0[r][c] += zi[r] * zi[c]
+    beta0 = gauss(A0, b0)
+    res = [ys[i] - sum(Z[i][j] * beta0[j] for j in range(p)) for i in range(n)]
+    mr = sum(res) / n
+    sig = max(math.sqrt(sum((v - mr) ** 2 for v in res) / (n - 1)), 0.5)
+    gm = 1.0 / sig
+    th = [v * gm for v in beta0]
+
+    def eval_fgh(tv, gv):
+        ll = 0.0
+        gt = [0.0] * p
+        gg = 0.0
+        H = [[0.0] * (p + 1) for _ in range(p + 1)]
+        for i in range(n):
+            zi = Z[i]
+            eta = sum(zi[j] * tv[j] for j in range(p))
+            yi = ys[i]
+            if yi < 0.0:
+                zu = gv * yi - eta
+                ll += math.log(gv) - 0.5 * zu * zu
+                for r in range(p):
+                    gt[r] += zi[r] * zu
+                    H[r][p] += zi[r] * yi
+                    H[p][r] += zi[r] * yi
+                    for c in range(p):
+                        H[r][c] -= zi[r] * zi[c]
+                gg += 1.0 / gv - zu * yi
+                H[p][p] -= 1.0 / (gv * gv) + yi * yi
+            else:
+                u = eta
+                if u > -25.0:
+                    Phi = 0.5 * math.erfc(-u / math.sqrt(2.0))
+                    phi = math.exp(-0.5 * u * u) / math.sqrt(2.0 * math.pi)
+                    lp, lam = math.log(Phi), phi / Phi
+                else:
+                    iu = 1.0 / u
+                    lam = -u - iu + 2.0 * iu * iu * iu
+                    lp = -0.5 * u * u - 0.5 * math.log(2.0 * math.pi) - math.log(lam)
+                w = max(lam * (lam + u), 1e-12)
+                ll += lp
+                for r in range(p):
+                    gt[r] += zi[r] * lam
+                    for c in range(p):
+                        H[r][c] -= w * zi[r] * zi[c]
+        return ll, gt + [gg], H
+
+    for _ in range(60):
+        ll, grad, H = eval_fgh(th, gm)
+        if max(abs(x) for x in grad) < 1e-10:
+            break
+        negH = [[-H[r][c] + (1e-10 if r == c else 0.0) for c in range(p + 1)] for r in range(p + 1)]
+        step = gauss(negH, grad)
+        al = 1.0
+        while al > 1e-8:
+            gn = gm + al * step[p]
+            if gn > 1e-6:
+                tn = [th[j] + al * step[j] for j in range(p)]
+                lln, _, _ = eval_fgh(tn, gn)
+                if lln >= ll - 1e-12:
+                    th, gm = tn, gn
+                    break
+            al *= 0.5
+        else:
+            break
+    return (th[-1] / gm) / sd[-1]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-dir", type=str, default=os.environ.get("W2H_DATA_DIR", "."))
@@ -242,7 +327,35 @@ def main() -> int:
         md = max(md, d)
         assert d < 1e-9, f"p2 diff {d}"
 
-    print(f"check.py PASSED (7 evaluations verified, max abs diff = {md:.3e} < 1e-9)")
+    # Verify post hoc Tobit MLE & deduplicated P1
+    t_by_cl = defaultdict(list)
+    n_clip = 0
+    for k, v in sorted(by_tag.items()):
+        n_clip += sum(1 for x in v if x["zp"] >= 187.9)
+        t_by_cl[k[:8]].append(tobit_py([x["x0"] for x in v], [x["r2"] for x in v], [x["zp"] for x in v]))
+    tb_all = sum(sum(v) / len(v) for v in t_by_cl.values()) / len(t_by_cl)
+    assert n_clip == ref["tobit_all"]["n_clipped"], f"n_clipped {n_clip} != {ref['tobit_all']['n_clipped']}"
+    d_tb = abs(tb_all - ref["tobit_all"]["b_cluster"])
+    md = max(md, d_tb)
+    assert d_tb < 1e-7, f"tobit diff {d_tb}"
+
+    ded = {}
+    for k, v in by_tag.items():
+        seen = set()
+        kept = []
+        for x in v:
+            if x["t0"] in seen:
+                continue
+            seen.add(x["t0"])
+            kept.append(x)
+        ded[k] = ([x["x0"] for x in kept], [x["r2"] for x in kept], [x["zp"] for x in kept])
+    nr_d, _, _, bc_d = eval_ols_py(ded, True)
+    assert nr_d == ref["p1_dedup"]["n_rows"]
+    d_dd = abs(bc_d - ref["p1_dedup"]["b_cluster"])
+    md = max(md, d_dd)
+    assert d_dd < 1e-9, f"dedup diff {d_dd}"
+
+    print(f"check.py PASSED (9 evaluations incl. Tobit MLE & dedup verified, max abs diff = {md:.3e} < 1e-7)")
     return 0
 
 

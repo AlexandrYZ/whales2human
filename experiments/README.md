@@ -17,7 +17,7 @@ python3 -I experiments/s299r-lombard-click-level/score.py --data-dir "$D" --json
 python3 -I experiments/s299r-lombard-click-level/check.py --data-dir "$D" --score-json "$D/t2743.json"
 ```
 
-Expect `VERDICT: NOT_SUPPORTED`, `3,242` strictly pre-exposure trains (`15` tags, `12` day-clusters), `P1: zpeak0 ~ rms2_25` `b=-0.0316 dB/dB` (`p_cl=0.7725`, `p_sh=0.4271`), `P2` first-diff LODCO `+0.134%` (`p_cl=0.8940`), and `check.py PASSED` (`7` evaluations, max abs diff `4.665e-13 < 1e-9`).
+Expect `VERDICT: NOT_SUPPORTED`, `3,242` strictly pre-exposure trains (`15` tags, `12` day-clusters; `751` clipped `>= 187.9 dB`; `10` duplicate `(ind, sfromtot)` rows), `P1: zpeak0 ~ rms2_25` OLS `b=-0.0316 dB/dB` (`p_cl=0.7725`, `p_sh=0.4271`), post hoc Tobit MLE `+0.0855 dB/dB` (`p_cl=0.6172`, CI `[-0.1825, +0.4168]`; excl. `sw17_182b`: `-0.1004`), `P2` first-diff LODCO `+0.134%` (`p_cl=0.8940`), and `check.py PASSED` (`9` evaluations, max abs diff `4.665e-13 < 1e-7`).
 
 ## Paired delay
 

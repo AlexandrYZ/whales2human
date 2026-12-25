@@ -102,6 +102,153 @@ def load_s299r_pre(data_dir: Path) -> dict[str, list[dict]]:
     return out
 
 
+CLIP_DB = 187.9
+
+
+def log_phi_and_imr(u: float) -> tuple[float, float]:
+    """Return (ln Phi(u), phi(u) / Phi(u)) stably for all real u."""
+    if u > -25.0:
+        Phi = 0.5 * math.erfc(-u / math.sqrt(2.0))
+        phi = math.exp(-0.5 * u * u) / math.sqrt(2.0 * math.pi)
+        return math.log(Phi), phi / Phi
+    # Asymptotic Mills ratio for large negative u
+    inv_u = 1.0 / u
+    inv_u2 = inv_u * inv_u
+    imr = -u - inv_u + 2.0 * inv_u * inv_u2
+    log_Phi = -0.5 * u * u - 0.5 * math.log(2.0 * math.pi) - math.log(imr)
+    return log_Phi, imr
+
+
+def tobit_right_censored_slope(X_cov: np.ndarray, cue: np.ndarray, y: np.ndarray, cap: float = CLIP_DB) -> float:
+    """Exact right-censored normal (Tobit) MLE via Olsen (1978) globally concave Newton-Raphson."""
+    n = len(y)
+    # Standardize covariates + cue for numerical conditioning
+    X_raw = np.column_stack([X_cov, cue])
+    mu = X_raw.mean(axis=0)
+    sd = X_raw.std(axis=0, ddof=1)
+    sd_s = np.where(sd > 0.0, sd, 1.0)
+    Z = np.column_stack([np.ones(n, dtype=np.float64), (X_raw - mu) / sd_s])
+    p = Z.shape[1]
+
+    # Shift y by cap so censoring threshold is 0.0
+    ys = y - cap
+    cens = ys >= 0.0
+    unc = ~cens
+
+    # Initialize from OLS on uncensored (or all) rows
+    beta0 = np.linalg.solve(Z.T @ Z + 1e-8 * np.eye(p), Z.T @ ys)
+    resid = ys - Z @ beta0
+    sig0 = max(float(np.std(resid, ddof=1)), 0.5)
+    gamma = 1.0 / sig0
+    theta = beta0 * gamma
+
+    def obj_grad_hess(th: np.ndarray, gm: float):
+        eta = Z @ th
+        ll = 0.0
+        g_th = np.zeros(p, dtype=np.float64)
+        g_gm = 0.0
+        H_tt = np.zeros((p, p), dtype=np.float64)
+        H_tg = np.zeros(p, dtype=np.float64)
+        H_gg = 0.0
+
+        # Uncensored
+        Zu = Z[unc]
+        yu = ys[unc]
+        zu = gm * yu - eta[unc]
+        nu = len(yu)
+        ll += nu * math.log(gm) - 0.5 * float(np.dot(zu, zu))
+        g_th += Zu.T @ zu
+        g_gm += nu / gm - float(np.dot(zu, yu))
+        H_tt -= Zu.T @ Zu
+        H_tg += Zu.T @ yu
+        H_gg -= nu / (gm * gm) + float(np.dot(yu, yu))
+
+        # Right-censored at ys >= 0 (cap shifted to 0 -> u_i = eta_i)
+        Zc = Z[cens]
+        uc = eta[cens]
+        if len(uc) > 0:
+            imr = np.empty(len(uc), dtype=np.float64)
+            w = np.empty(len(uc), dtype=np.float64)
+            for idx, uval in enumerate(uc):
+                lp, lam = log_phi_and_imr(float(uval))
+                ll += lp
+                imr[idx] = lam
+                w[idx] = max(lam * (lam + float(uval)), 1e-12)
+            g_th += Zc.T @ imr
+            H_tt -= (Zc * w[:, None]).T @ Zc
+
+        grad = np.r_[g_th, g_gm]
+        H = np.zeros((p + 1, p + 1), dtype=np.float64)
+        H[:p, :p] = H_tt
+        H[:p, p] = H_tg
+        H[p, :p] = H_tg
+        H[p, p] = H_gg
+        return ll, grad, H
+
+    for _ in range(60):
+        ll, grad, H = obj_grad_hess(theta, gamma)
+        if float(np.max(np.abs(grad))) < 1e-10:
+            break
+        step = np.linalg.solve(-H + 1e-10 * np.eye(p + 1), grad)
+        alpha = 1.0
+        while alpha > 1e-8:
+            gm_new = gamma + alpha * float(step[-1])
+            if gm_new > 1e-6:
+                th_new = theta + alpha * step[:-1]
+                ll_new, _, _ = obj_grad_hess(th_new, gm_new)
+                if ll_new >= ll - 1e-12:
+                    theta, gamma = th_new, gm_new
+                    break
+            alpha *= 0.5
+        else:
+            break
+
+    beta_std = theta / gamma
+    return float(beta_std[-1] / sd_s[-1])
+
+
+def eval_tobit_posthoc(by_tag: dict[str, list[dict]], exclude_tags: set[str] | None = None, seed: int = 20261224) -> dict:
+    tag_slopes = {}
+    clip_counts = {}
+    by_cluster: dict[str, list[str]] = defaultdict(list)
+    n_rows = 0
+    n_clipped = 0
+    for ind in sorted(by_tag):
+        if exclude_tags and ind in exclude_tags:
+            continue
+        v = by_tag[ind]
+        X = np.asarray([r["x0"] for r in v], dtype=np.float64)
+        c = np.asarray([r["rms2_25"] for r in v], dtype=np.float64)
+        y = np.asarray([r["zpeak0"] for r in v], dtype=np.float64)
+        nc = int(np.sum(y >= CLIP_DB))
+        clip_counts[ind] = {"n": len(y), "clipped": nc}
+        n_rows += len(y)
+        n_clipped += nc
+        sl = tobit_right_censored_slope(X, c, y, cap=CLIP_DB)
+        tag_slopes[ind] = sl
+        by_cluster[ind[:8]].append(ind)
+
+    clusters = sorted(by_cluster)
+    cl_vals = [float(np.mean([tag_slopes[t] for t in by_cluster[cl]])) for cl in clusters]
+    b_cl = float(np.mean(cl_vals))
+    rng = np.random.default_rng(seed)
+    p_cl = exact_sign_flip(cl_vals)
+    ci_lo, ci_hi = boot_ci(cl_vals, rng)
+    return {
+        "n_rows": n_rows,
+        "n_clipped": n_clipped,
+        "n_tags": len(tag_slopes),
+        "n_clusters": len(clusters),
+        "b_cluster": b_cl,
+        "pos_clusters": sum(1 for v in cl_vals if v > 0.0),
+        "p_cluster": p_cl,
+        "ci_lo": ci_lo,
+        "ci_hi": ci_hi,
+        "clip_counts": clip_counts,
+        "tag_slopes": tag_slopes,
+    }
+
+
 def ols_last_slope(X_cov: np.ndarray, cue: np.ndarray, y: np.ndarray, add_intercept: bool = True) -> float:
     n = len(y)
     if add_intercept:
@@ -463,6 +610,27 @@ def main() -> int:
     g3 = eval_within_tag_ols(arr_g3, add_intercept=False)
     p2 = eval_p2_diff(by_tag)
 
+    # Post hoc 1: right-censored normal (Tobit MLE at 187.9 dB)
+    tobit_all = eval_tobit_posthoc(by_tag)
+    tobit_no_182b = eval_tobit_posthoc(by_tag, exclude_tags={"sw17_182b"})
+
+    # Post hoc 2: duplicate (ind, sfromtot) audit & deduplicated P1
+    by_tag_dedup = {}
+    n_dups = 0
+    for k, v in by_tag.items():
+        seen = set()
+        kept = []
+        for r in v:
+            key = (r["ind"], r["t0"])
+            if key in seen:
+                n_dups += 1
+                continue
+            seen.add(key)
+            kept.append(r)
+        by_tag_dedup[k] = kept
+    arr_dedup = {k: (np.asarray([r["x0"] for r in v]), np.asarray([r["rms2_25"] for r in v]), np.asarray([r["zpeak0"] for r in v])) for k, v in by_tag_dedup.items()}
+    p1_dedup = eval_within_tag_ols(arr_dedup, add_intercept=True, n_shifts=500)
+
     verdict = decide_verdict(p1, p2, g1, g3)
 
     print("=== P1, SECONDARY & GUARDS (Within-Tag Partial OLS, Equal-Cluster Mean) ===")
@@ -481,6 +649,22 @@ def main() -> int:
         f"pos={p2['pos_clusters']}/{p2['n_clusters']} | beta={p2['mean_beta_raw']:+.4f} | "
         f"p_cl={p2['p_cluster']:.4f} p_sh={p2['p_shift']:.4f} CI=[{p2['ci_lo']:+.3f}%, {p2['ci_hi']:+.3f}%]"
     )
+
+    print("\n=== POST HOC: RIGHT-CENSORED TOBIT MLE (>= 187.9 dB) & DUPLICATE AUDIT ===")
+    print(
+        f"Tobit all 15 tags            | n={tobit_all['n_rows']:4d} clip={tobit_all['n_clipped']:3d} ({100*tobit_all['n_clipped']/tobit_all['n_rows']:.1f}%) | "
+        f"b={tobit_all['b_cluster']:+.4f} dB/dB (pos={tobit_all['pos_clusters']}/{tobit_all['n_clusters']}) | "
+        f"p_cl={tobit_all['p_cluster']:.4f} CI=[{tobit_all['ci_lo']:+.4f}, {tobit_all['ci_hi']:+.4f}]"
+    )
+    print(
+        f"Tobit excl sw17_182b         | n={tobit_no_182b['n_rows']:4d} clip={tobit_no_182b['n_clipped']:3d} ({100*tobit_no_182b['n_clipped']/tobit_no_182b['n_rows']:.1f}%) | "
+        f"b={tobit_no_182b['b_cluster']:+.4f} dB/dB (pos={tobit_no_182b['pos_clusters']}/{tobit_no_182b['n_clusters']}) | "
+        f"p_cl={tobit_no_182b['p_cluster']:.4f} CI=[{tobit_no_182b['ci_lo']:+.4f}, {tobit_no_182b['ci_hi']:+.4f}]"
+    )
+    for tg, cc in tobit_all["clip_counts"].items():
+        print(f"  {tg}: {cc['clipped']:3d}/{cc['n']:3d} clipped ({100*cc['clipped']/cc['n']:5.1f}%), tobit_b={tobit_all['tag_slopes'][tg]:+.4f}")
+    print(f"Duplicate (ind, sfromtot) rows: {n_dups}")
+    print(fmt_ols("P1 dedup (3232 rows)", p1_dedup))
     print(f"\nVERDICT: {verdict}")
 
     out = {
@@ -491,6 +675,10 @@ def main() -> int:
         "g2_fut": g2_fut,
         "g3": g3,
         "p2": p2,
+        "tobit_all": tobit_all,
+        "tobit_no_182b": tobit_no_182b,
+        "n_dups": n_dups,
+        "p1_dedup": p1_dedup,
         "verdict": verdict,
     }
     if args.json_out:
