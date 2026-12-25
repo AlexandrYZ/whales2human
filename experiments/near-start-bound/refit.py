@@ -51,7 +51,7 @@ def rebuild(streams, voices, chosen, omit):
     return data
 
 
-def main(root, processes):
+def main(root, processes, stereo_only):
     _, streams = audit.archive(root)
     with (root / audit.FILE).open(encoding="utf-8-sig") as h:
         voices = {i: r["Whale"] for i, r in enumerate(csv.DictReader(h), 2)}
@@ -61,6 +61,13 @@ def main(root, processes):
     cases = [("original", [], False), ("merge-all", all_cuts, False),
              ("merge-wearer-first", earlier, False), ("omit-original", [], True),
              ("omit-merge", all_cuts, True), ("merge-56", all_cuts[:56], False)]
+    if stereo_only:
+        # Additional protections found by run.py. Linked by physical S19A line.
+        extra = {10, 20, 31, 33, 94, 117, 142, 172, 183}
+        spare = [r for r in all_cuts if r.other.line not in extra]
+        assert len(spare) == 61
+        assert [r.other.line for r in spare[:5]] == [383, 1941, 2246, 2251, 3112]
+        cases = [(f"keep-stereo-plus-{k}", spare[k:], False) for k in [0, 5, 7]]
     for name, cuts, omit in cases:
         data = rebuild(streams, voices, cuts, omit)
         old.CTX[name] = old.prepare(data)
@@ -78,4 +85,4 @@ def main(root, processes):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), int(sys.argv[2]) if len(sys.argv) > 2 else 2)
+    main(Path(sys.argv[1]), int(sys.argv[2]) if len(sys.argv) > 2 else 2, "--stereo" in sys.argv)
