@@ -4718,6 +4718,8 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · [#2707](https://github.com/DenisSergeevitch/whales2human/pull/2707) · No discovery changed and the progress bar is unchanged. [Sperm whales ashore together](theories/failed/ashore-together.md): within ten days and 300 km, strandings on separate beaches show 19 near pairs where 15.3 are expected (p = .18), no more than large baleen whales. A following over weeks is open. Stranding dates only, no sound and no listener.
 
+*Reviewed 2026-12-25 in [#2883](https://github.com/DenisSergeevitch/whales2human/pull/2883) by @eugeneasib. No discovery changed. [T-2883](theories/current/start-detection-guide.md) Across 16 selected reports, peak detection, grouping and timeliness need separate checks. In #2640, 44 of 81 failed pairs lacked a necessary candidate peak. A guide to reused evidence, with no new field test.*
+
 2026-12-24 · @nekutsy · [#2712](https://github.com/DenisSergeevitch/whales2human/pull/2712) · No discovery changed. [T-2712](experiments/shared-tempo-audit/README.md) shows that shared pace alone can pass both T-269 controls in simulation. The [pre-return forecast](experiments/shared-tempo-audit/field-result.md) failed on reused dates.
 
 2026-12-24 · [#2717](https://github.com/DenisSergeevitch/whales2human/pull/2717) · No discovery changed; no progress check moved. [T-2717 · Optical-table movement coverage](theories/current/mauritius-optical-coverage.md): independent review confirms all optical counts and 1672/1672 rows within 1 ms of validated click times. Video extension withdrawn pending specific permission and independent visual review. No independent recipient behavior response or forecast tested.
