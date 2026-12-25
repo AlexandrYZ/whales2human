@@ -113,3 +113,14 @@ python3 -I calf.py FOLDER structure
 python3 -I calf.py FOLDER trials 200 499
 python3 -I calf.py FOLDER score 4999     # once
 ```
+
+## Added after the score, 25 December 2026
+
+Nothing above was changed. Two programs were added and chosen after the score: `check.py`, a second count of the vote without code of `calf.py`, and `after.py`, the attempts to break the result.
+
+```sh
+python3 -I check.py FOLDER 1000
+python3 -I after.py FOLDER 1999 200
+```
+
+[Result page](../../theories/failed/calf-step.md).
