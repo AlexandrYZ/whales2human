@@ -280,7 +280,10 @@ def main():
                           "omitting_tag_descriptive": drop_any_tag,
                           "keys_retained": len(keys & primary_keys), "keys_added": len(keys - primary_keys)}))
     mirror = losses(row for row in scored if row[8]["primary"][0] == "recent")
-    print(json.dumps({"mirror": mirror, "group_and_pool": weighted(mirror)}))
+    print(json.dumps({"mirror": mirror, "group_and_pool": weighted(mirror),
+                      "all_groups_and_pool_descriptive": weighted(mirror, minimum=1),
+                      "cases_all": sum(tag["n"] for tag in mirror.values()),
+                      "cases_supported": sum(tag["n"] for tag in mirror.values() if tag["n"] >= 10)}))
     if args.ledger:
         for row in rows:
             mean, recent, older, y = row[4:8]

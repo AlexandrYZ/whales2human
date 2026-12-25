@@ -30,10 +30,23 @@ The following scores include the below-support tags for description. Lower error
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Older closer by ≥500 m | 20 | 22,486 | 23,207 | 117.9 | 103.8 |
 | Older closer, fixes ≤300 s old | 4 | 17,590 | 37,047 | 110.3 | 157.2 |
-| Older closer by ≥1 km | 9 | 10,103 | 5,242 | 83.3 | 61.0 |
-| Latest closer by ≥500 m, mirror | 759 | 19,812 | 21,200 | 103.1 | 107.4 |
+| Older closer by ≥1 km | 9 | 10,103 | 5,242 | 83.3 | 59.5 |
+| Latest closer by ≥500 m, mirror | 759 | 17,787 | 19,057 | 96.2 | 100.4 |
 
-The penultimate forecast won 13 of the 20 individual comparisons, lost seven and tied none. It saved +2,283 m² in the combined 2007 group, −5,481 in one 2008 tag and +1,034 in the other. Dropping one tag at a time gives group-weighted savings from −2,287 to +1,987 m². A useful direction could still exist with reliable positions and more discordant opportunities. This archive provides a count of those opportunities under the frozen rule, with exploratory accuracy on the cases it can score. It cannot separate the animal's own recent state from changing context.
+The penultimate forecast won 12 of the 20 individual comparisons, lost eight and tied none. It saved +2,283 m² in the combined 2007 group, −5,481 in one 2008 tag and +1,034 in the other. Dropping one tag at a time gives group-weighted savings from −2,287 to +1,987 m². A useful direction could still exist with reliable positions and more discordant opportunities. This archive provides a count of those opportunities under the frozen rule, with exploratory accuracy on the cases it can score. It cannot separate the animal's own recent state from changing context.
+
+| Tag | Penultimate wins | Losses | Ties |
+| --- | ---: | ---: | ---: |
+| 4400837 | 1 | 0 | 0 |
+| 4405841 | 1 | 0 | 0 |
+| 4405883 | 1 | 2 | 0 |
+| 4405910 | 0 | 1 | 0 |
+| 4405963 | 3 | 1 | 0 |
+| 4700837 | 3 | 2 | 0 |
+| 4810843 | 3 | 2 | 0 |
+| Total | **12** | **8** | **0** |
+
+Review by @DenisSergeevitch corrected the win tally, the pooled penultimate MAE for the 1 km contrast, and the mirror row. That row now includes all 759 cases, including six on 4400829 and eight on 4405843. Applying the ten-case support floor to the mirror alone would give 745 cases and MSE of 19,812 vs 21,200 m² (latest vs penultimate).
 
 ## Replay and next test
 
@@ -46,6 +59,6 @@ python -I experiments/recheck-dive-place/score.py INPUT_DIR
 python -I experiments/recheck-dive-place/check.py INPUT_DIR
 ```
 
-Use `--coverage-only` on the first command to stop before accuracy. For the row-level check add `--ledger CASES.json` to the first command and `--against CASES.json` to the second, using a private output location. Expect the benchmark `[7852, 7754, 2089]`, 20 scored primary cases and `insufficient coverage`.
+Use `--coverage-only` on the first command to stop before accuracy. For the row-level check add `--ledger CASES.json` to the first command and `--against CASES.json` to the second, using a private output location. To check descriptive summaries as well as the ledger, save the scorer's stdout to a private JSONL file and pass it via `--against-report REPORT.jsonl` to the checker. Expect the benchmark `[7852, 7754, 2089]`, 20 scored primary cases, 759 total mirror cases and `insufficient coverage`.
 
 Next, use separate tags and encounters with denser pre-crossing fixes, publish the support count before scores, and add underwater tracks to check whether points at departure locate the dives themselves.

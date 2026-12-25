@@ -199,35 +199,70 @@ def summarize(rows, panel, side):
     issued = Counter(row[8][panel][0] for row in rows)
     scored = Counter(row[8][panel][0] for row in rows if row[7] is not None)
     samples = defaultdict(list)
-    for tag, _, _, _, _, _, _, outcome, views, _, error in rows:
+    for tag, _, _, _, _, _, _, outcome, views, forecasts, _ in rows:
         if outcome is not None and views[panel][0] == side:
-            samples[tag].append(error)
-    by_tag = {tag: [len(xs), mean(x[0] for x in xs), mean(x[1] for x in xs)]
-              for tag, xs in sorted(samples.items())}
+            recent, older = forecasts
+            samples[tag].append((abs(outcome - recent), abs(outcome - older)))
+
+    metrics = ("mse_recent", "mse_older", "mae_recent", "mae_older")
+    by_tag = {}
+    for tag, pairs in sorted(samples.items()):
+        values = (mean(a**2 for a, _ in pairs), mean(b**2 for _, b in pairs),
+                  mean(a for a, _ in pairs), mean(b for _, b in pairs))
+        by_tag[tag] = {
+            "n": len(pairs), **dict(zip(metrics, values)),
+            "wins_losses_ties": [sum(a > b for a, b in pairs), sum(a < b for a, b in pairs),
+                                 sum(a == b for a, b in pairs)],
+        }
     groups = defaultdict(list)
-    for tag, (n, last, older) in by_tag.items():
-        if n >= 10:
-            groups["2007" if tag.startswith("44") else tag].append((last, older))
-    scores = {key: [mean(a for a, _ in values), mean(b for _, b in values)]
-              for key, values in sorted(groups.items())}
-    pooled = [mean(a for a, _ in scores.values()), mean(b for _, b in scores.values())] if scores else None
+    for tag, values in by_tag.items():
+        groups["2007" if tag.startswith("44") else tag].append(values)
+    group_means = [{key: mean(row[key] for row in group) for key in metrics}
+                   for group in groups.values()]
+    pooled = {key: mean(group[key] for group in group_means) for key in metrics} if groups else None
     return {"check": panel, "side": side, "issued": dict(issued), "scored": dict(scored),
-            "by_tag": by_tag, "by_group": scores, "pooled": pooled}
+            "by_tag": by_tag, "all_pooled_descriptive": pooled,
+            "cases_all": sum(row["n"] for row in by_tag.values()),
+            "cases_supported": sum(row["n"] for row in by_tag.values() if row["n"] >= 10)}
+
+
+def compare_reports(reports, path):
+    with path.open(encoding="utf-8") as stream:
+        production = [json.loads(line) for line in stream]
+    by_panel = {row["accuracy"]: row for row in production if "accuracy" in row}
+    mirror, = [row for row in production if "mirror" in row]
+    for report in reports:
+        if report["side"] == "older":
+            target = by_panel[report["check"]]
+            for tag, values in report["by_tag"].items():
+                compare(values, {key: target["by_tag"][tag][key] for key in values})
+            pool = target["all_pooled_descriptive"]
+        else:
+            for key in ("cases_all", "cases_supported"):
+                compare(report[key], mirror[key])
+            pool = mirror["all_groups_and_pool_descriptive"][1]
+        observed = report["all_pooled_descriptive"]
+        compare(observed, {key: pool[key] for key in observed} if observed is not None else None)
+    print("independent descriptive summaries agree, including mirror support")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("--against", type=Path, help="compare to the production private ledger")
+    parser.add_argument("--against-report", type=Path, help="compare to scorer JSONL stdout")
     args = parser.parse_args()
     rows = checked_rows(args.folder)
     if args.against:
         production = json.loads(args.against.read_text(encoding="utf-8"))
         compare(sorted(rows, key=lambda row: row[:3]), sorted(production, key=lambda row: row[:3]))
         print(f"prefix and independent row check agrees on {len(rows)} issues")
-    for name, *_ in SETTINGS:
-        print(json.dumps(summarize(rows, name, "older")))
-    print(json.dumps(summarize(rows, "primary", "recent")))
+    reports = [summarize(rows, name, "older") for name, *_ in SETTINGS]
+    reports.append(summarize(rows, "primary", "recent"))
+    for report in reports:
+        print(json.dumps(report))
+    if args.against_report:
+        compare_reports(reports, args.against_report)
 
 
 if __name__ == "__main__":
