@@ -4,6 +4,15 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import replies
 from replies import *
+from best import two_best
+
+
+def real(name, t, m, c, n=40):
+    """A row on the real calls: many starting values, a tight stop, the best kept (best.py). The first version had one start and a loose
+    stop, and some of its rows had stopped at a worse solution: see after_one_start.txt."""
+    r = two_best(t, m, c, n)
+    print('%s: linked %.0f, backwards %.0f, difference %.0f, gain of the true direction %.1f | log likelihood with penalties %.1f and %.1f, reached from %d and %d of %d starts' % ((name,) + r), flush=True)
+    return r
 
 
 def two(t, m, c):
@@ -47,18 +56,18 @@ if __name__ == '__main__':
         print('gaps, seconds: ', ' '.join('%s: %d' % (a, ((g >= lo) & (g < hi)).sum()) for a, lo, hi in (('0-5', 0, 5), ('5-10', 5, 10), ('10-20', 10, 20), ('20-30', 20, 30), ('30-60', 30, 60), ('60-120', 60, 120))))
         for near in (8.0, 10.0, 12.0, 30.0):
             replies.NEAR = near
-            print('links up to %2.0f km: linked %.0f, backwards %.0f, difference %.0f, gain of the true direction %.1f' % (near, *two(t, m, c)))
+            real('links up to %2.0f km' % near, t, m, c)
         replies.NEAR = 10.0
         far = Calls(sys.argv[2])
         far.D = np.where((c.D > 13), 9.0, np.where(c.D > 0, 50.0, 0))
-        print('only recorders more than 13 km apart linked: linked %.0f, backwards %.0f, difference %.0f, gain %.1f' % two(t, m, far))
+        real('only recorders more than 13 km apart linked', t, m, far)
         for d in (.4, .8, 1.2):
             replies.DELTA = d
-            print('shared curve %.1f: linked %.0f, backwards %.0f, difference %.0f, gain %.1f' % (d, *two(t, m, c)))
+            real('shared curve %.1f' % d, t, m, c)
         replies.DELTA = .6
         for e in (.05, .075, .11, .25, .5, 1.):
             replies.ETA = e
-            print('decay %.3f for bouts and links: linked %.0f, backwards %.0f, difference %.0f, gain %.1f' % (e, *two(t, m, c)))
+            real('decay %.3f for bouts and links' % e, t, m, c)
         replies.ETA = .151
         rng = np.random.default_rng(5)
         R = []
@@ -66,8 +75,8 @@ if __name__ == '__main__':
             s = rng.permutation(np.r_[np.arange(9), rng.integers(9)])[:c.K] * 1440.
             tt = (t + s[m]) % c.T
             o = np.argsort(tt)
-            R.append(two(tt[o], m[o], c))
-        show('real calls, each recorder moved by whole days', R)
+            R.append(two_best(tt[o], m[o], c, 6)[:4])
+        show('real calls, each recorder moved by whole days (7 starts)', R)
     if sys.argv[1] == 'bays':
         N = int(sys.argv[3])
         x, q = answers(t, m, c)

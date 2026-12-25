@@ -54002,7 +54002,7 @@ Expect `published recipe, all 12: slope -0.420 (-0.448 to -0.392)`, `TEST 1: und
 
 ## T-2761 Right whale replies
 
-[Result](../theories/current/right-whale-replies.md) · [plan](right-whale-replies/plan.md) · [model](right-whale-replies/model.py), [program](right-whale-replies/replies.py), [score](right-whale-replies/output.txt), [made-up bays](right-whale-replies/trials.txt) · [gate](right-whale-replies/rebuild.txt) · [second program](right-whale-replies/check.txt) · [reviewer's program](right-whale-replies/review_check.py), [output](right-whale-replies/review_check.txt) · [other starting values](right-whale-replies/starts.py), [output](right-whale-replies/starts.txt). Python with NumPy and SciPy.
+[Result](../theories/current/right-whale-replies.md) · [plan](right-whale-replies/plan.md) · [model](right-whale-replies/model.py), [program](right-whale-replies/replies.py), [score](right-whale-replies/output.txt), [made-up bays](right-whale-replies/trials.txt) · [gate](right-whale-replies/rebuild.txt) · [second program](right-whale-replies/check.txt) · [reviewer's program](right-whale-replies/review_check.py), [output](right-whale-replies/review_check.txt) · [other starting values](right-whale-replies/starts.py), [output](right-whale-replies/starts.txt) · [every check with the background in bounds](right-whale-replies/held.py), [output](right-whale-replies/held.txt) · [many starts](right-whale-replies/best.py). Python with NumPy and SciPy.
 
 The input is `ccb.RData` of [S2761K](../SOURCES.md#s2761k-right-whale-up-calls), kept outside the repository. No licence is stated, so download it from the authors.
 
@@ -54018,8 +54018,9 @@ python3 -I $E/review_check.py "$D/ccb.RData"
 python3 -I $E/starts.py starts "$D/ccb.RData"
 python3 -I $E/starts.py held "$D/ccb.RData"
 python3 -I $E/starts.py decay "$D/ccb.RData" 40
+python3 -I $E/held.py "$D/ccb.RData"       # held.txt, two minutes
 ```
 
-Expect `1 linked 282`, `2 backwards 196, difference 86`, and from the reviewer's program `linked 277.2, backwards 194.7`. A few minutes in all. `starts.txt` holds the last three outputs in a row. Fixed seeds, no manual step.
+Expect `1 linked 282`, `2 backwards 196, difference 86`, and from the reviewer's program `linked 277.2, backwards 194.7`. A few minutes in all. `starts.txt` holds the outputs of its three commands in a row. `held.txt` begins with `linked 268.2 backwards 194.0 difference 74.2`. Fixed seeds, no manual step.
 
-The made-up bays of the plan take 30 to 60 minutes: `replies.py trials ccb.RData 80 2657`. The checks after the score are `gaps.py`, `after.py real`, `after.py bays` with 40, `after.py semi` with 60 (saved as `semi.txt`), `centre.py` and `drop.py` with 40, `bouts.py` with 200, and `review_attack.py` and `review_split.py` with 60 and 40. Each takes the path to `ccb.RData`, then that number.
+The made-up bays of the plan take 30 to 60 minutes: `replies.py trials ccb.RData 80 2657`. The checks after the score are `gaps.py`, `best.py own` (saved as `own.txt`), `best.py limit` (`limit.txt`), `best.py bays` with 20 (`bays.txt`), `after.py real` (ten minutes, 41 starts a row), `after.py bays` with 40, `after.py semi` with 60 (saved as `semi.txt`), `centre.py` and `drop.py` with 40, `bouts.py` with 200, and `review_attack.py` and `review_split.py` with 60 and 40. Each takes the path to `ccb.RData`, then that number.

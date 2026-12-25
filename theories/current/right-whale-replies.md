@@ -42,8 +42,8 @@ Ranges hold 90% of the made-up bays. The rule finds true answers in 85 to 100% o
 
 ## Two details of the preprint do not stand
 
-- **The answer time of 4.6 minutes was set by a limit.** The method did not allow the effect of a call to fade more slowly than 0.150 a minute, and the preprint's value is 0.151. The authors state the limit openly, and the released program still has it. The journal's final number we have not seen. Without the limit 0.110 fits far better (twice the log likelihood +50; seven values tried).
-  **But 0.110, or 6.3 minutes, is not a measured answer time either.** Long shared activity in which nobody answers gives 0.110 or slower too: in 80% of made-up bays with activity lasting 120 minutes, against 10% when true answers fade at 0.151 ([output](../../experiments/right-whale-replies/starts.txt)). A gain as large as the real one is rare there (2%). At 0.110, exploratory, the real calls give 318 linked, 193 backwards, difference 125.
+- **The answer time of 4.6 minutes was set by a limit.** The method did not allow the effect of a call to fade more slowly than 0.150 a minute, and the preprint's value is 0.151. The authors state the limit openly, and the released program still has it. The journal's final number we have not seen. Without the limit 0.110 fits far better (twice the log likelihood +50; seven values tried, and [the same with 41 starts each](../../experiments/right-whale-replies/limit.txt)).
+  **But 0.110, or 6.3 minutes, is not a measured answer time either.** Long shared activity in which nobody answers gives 0.110 or slower too: in 80% of made-up bays with activity lasting 120 minutes, against 10% when true answers fade at 0.151 ([output](../../experiments/right-whale-replies/starts.txt)). A gain as large as the real one is rare there (2%). At 0.110, exploratory, the real calls give 281 linked, 193 backwards, difference **88**. We first gave 318 and 125, from a fit that had stopped too early ([corrected](#corrected-again)).
 - **The method cannot report "no answers".** It gives 358 answers across recorders here, and 164 (141 to 190) in the matched bays where nobody answers.
 
 ## Does the direction in time hold everywhere?
@@ -63,21 +63,48 @@ The background is held in bounds here, for the real and the made-up calls alike 
 
 All chosen after the score.
 
+**The planned fit has no single best point, and one recorder is the cause.** The background of recorder 6 (122 calls, the fewest of all) can switch itself off between bouts, with slopes of hundreds. The forward fit then stops at 282 to 348 linked calls, depending on where it starts. The highest likelihood we found, in 4 of 41 starts, gives **315 linked, 196 backwards, difference 118**. The planned score has 282, 196 and 86. The rule says "stands" for each of them. Without recorder 6 all 41 starts agree.
+
+**So we give every check on the real calls twice.** "Bounds" holds the background slopes to a spread of 2. There all nine starts agree in every row, in both directions ([output](../../experiments/right-whale-replies/held.txt)). "Free" is the planned fit with the best of 41 starts ([output](../../experiments/right-whale-replies/after.txt), [recorders](../../experiments/right-whale-replies/drop.txt)). Its numbers can still move with more starts. **We trust the bounds.**
+
+| Real calls | Bounds: linked, backwards, difference | Free: linked, backwards, difference |
+| --- | ---: | ---: |
+| **As planned** | **268, 194, 74** | 315, 196, 118 |
+| Decay 0.050 | 179, 80, 99 | 218, 87, 131 |
+| Decay 0.075 | 247, 159, 87 | 291, 165, 126 |
+| Decay 0.110 | 269, 190, 80 | 281, 193, 88 |
+| Decay 0.250 | 240, 171, 69 | 246, 173, 73 |
+| Decay 0.500 | 155, 97, 57 | 156, 98, 58 |
+| Decay 1.000, answers within a minute or so | 70, 35, **35** | 70, 36, 35 |
+| Shared curve 0.4, 0.8 or 1.2 in place of 0.6: difference | 59, 80, 72 | 64, 90, 74 |
+| Neighbours up to 8 km only | 111, 97, **13** | 111, 98, 13 |
+| Neighbours up to 12 km | 309, 219, 91 | 331, 222, 109 |
+| Links up to 30 km | 337, 119, 218 | 466, 134, 332 |
+| Without recorder 1, 2, 3, 4 or 5: difference | 64, 73, 72, 72, 68 | 111, 83, 116, 107, 70 |
+| **Without recorder 6** | 215, 181, **33** | 218, 184, 34 |
+| **Without recorder 7** | 220, 176, **44** | 230, 177, 54 |
+| **Without recorder 8** | 183, 133, **51** | 186, 135, 52 |
+| Without recorder 9 or 10: difference | 70, 60 | 132, 71 |
+
+The rule needs 55. **Three recorders, 6, 7 and 8, bring the difference below it when left out.** The link itself runs from 183 to 239 without one recorder (free: 186 to 284).
+
+**Made-up bays, here and in the plan, still use one start and the loose stop.** We compared that with the best of 13 starts on 20 bays of each of three kinds ([output](../../experiments/right-whale-replies/bays.txt)). With true answers the difference grows by 3 to 5 on average, and "stands" goes from 100 to 100% and from 85 to 90%. With one whale at two recorders nothing moves by more than 1, and one bay in 20 "stands" either way. This is a small sample. It gives no sign that one start hid false alarms.
+
 | Attempt | Outcome |
 | --- | --- |
 | **Another program, written by the reviewer from the plan** ([output](../../experiments/right-whale-replies/review_check.txt)) | 277, backwards 195, difference 83: the same verdict |
 | Our own second program ([output](../../experiments/right-whale-replies/check.txt)) | 289, 214, 75: the same verdict |
-| **Tighter stop and other starting values** ([output](../../experiments/right-whale-replies/starts.txt)) | 282 and 196 move by less than 1 when the starts of the links and the shared curve change. When every parameter is moved, the forward fit can stop at 302 to 348, always with a lower likelihood |
-| **Background held in bounds.** In the planned fit the background of recorder 6 runs away, forwards only | 264 to 270 linked, difference **72 to 76**. All nine starts tried then agree |
+| **Tighter stop and other starting values** ([first try](../../experiments/right-whale-replies/starts.txt)) | See the table above. 196 backwards never moves |
+| **Background held in bounds,** four different spreads ([output](../../experiments/right-whale-replies/review_check.txt)) | 264 to 270 linked, difference **72 to 76** |
+| Own strength for each day or recorder, 31 starts ([output](../../experiments/right-whale-replies/own.txt)) | The same numbers as in the section above |
 | Real calls, every recorder moved by whole days ([60 draws](../../experiments/right-whale-replies/after.txt)) | Link 0. The bouts at single recorders do not make it |
 | One whale, with real or made-up bouts, sudden starts, other lengths of bouts ([list](../../experiments/right-whale-replies/after.txt), [more](../../experiments/right-whale-replies/semi.txt)) | "Stands" in 0 to 12%, a difference of 86 in 0 to 5% |
 | Calls at the two middle recorders are really overflow from the outer ones ([list](../../experiments/right-whale-replies/centre.txt)) | "Stands" in 0 to 2% |
 | Something that starts calls suddenly at several recorders at once | "Stands" in 0% |
-| **One recorder left out** ([output](../../experiments/right-whale-replies/drop.txt)) | Link 186 to 293. Difference 63 to 125 for eight of them, but **52 without recorder 8 and 34 without recorder 6**, below the 55 needed |
-| **Only neighbours under 8 km** | Difference 13. Made-up answers give 29 (8 to 55) there, so this cannot decide |
+| **Only neighbours under 8 km** | Difference 13, table above. Made-up answers give 29 (8 to 55) there, so this cannot decide |
 | **A plain count without a model** ([output](../../experiments/right-whale-replies/bouts.txt)): neighbours' calls before a bout begins, against after it ends | +16, +5, +37, +11 in four versions. The right direction, but bays without answers give as much, and in the last version true answers would usually give more (17 to 132) |
 
-The link stays above 100 in every version with neighbours, except when answers are forced to fade within a minute or so (70).
+The link stays above 100 in every version with neighbours, except when answers are forced to fade within a minute or so (70). The difference stays above 55 in every version of the model but that one, and falls below it with neighbours under 8 km only and without recorder 6, 7 or 8.
 
 **A blind spell in the table,** found only after the score. No two calls in the whole bay are closer than 8.5 seconds, and only 53 gaps are under 20 seconds, also between recorders 14 to 24 km apart ([counts](../../experiments/right-whale-replies/gaps.txt)). At neighbours no pair is closer than 10 seconds, where about 69 are expected. The hole lasts about 20 seconds, and sound needs about 6 at most between neighbours. The program holds a hint that another version of the times had closer calls: it uses a constant that would fit a smallest gap of 0.24 seconds. Where that comes from is not stated. Probably the matching of one call on several recorders swallowed the others. It does not make a false link in made-up bays. But **a quick answer, if there is one, cannot be seen here.**
 
@@ -110,6 +137,15 @@ The link stays above 100 in every version with neighbours, except when answers a
 - **"371 answers came from a looser stop of the fit."** Wrong. @DenisSergeevitch asked for other starting values. 371, printed by the [gate](../../experiments/right-whale-replies/rebuild.txt), is a second and worse resting place of the fit. 358 is the better one, and the one the score used.
 - **"Two published details"** are details of the preprint.
 - Asked for by @DenisSergeevitch and added: 318, 193 and 125 at the decay of 0.110, one whale with links near 282, and the width of the hole between calls. The plan's trials of the decay used 25 bays of each kind, not 80. The numbers above come from 40 new ones.
+
+### Corrected again
+
+25 December 2026, after two more [readings](https://github.com/DenisSergeevitch/whales2human/pull/2761#pullrequestreview-6502621009) by @DenisSergeevitch, who recomputed the score from the call table (281 to 282, 195 to 196, 85 to 86). The planned score and the verdict of the rule are unchanged.
+
+- **Some checks rested on fits that had stopped at a worse solution.** We had tried other starts only for the main fit. He found it. The worst case is the decay of 0.110: difference 88 and not 125. The old outputs are kept: [checks](../../experiments/right-whale-replies/after_one_start.txt), [recorders](../../experiments/right-whale-replies/drop_one_start.txt).
+- **Three recorders, not two,** bring the difference below 55 when left out. We had missed recorder 7.
+- **"Always with a lower likelihood" was wrong too.** We wrote that fits ending above 282 are always worse. With more starts one is better: 315, by 1.6 in log likelihood. It needs a background that switches itself off, so we do not read it as a stronger link.
+- **More starts do not cure the free fit.** Some of our best solutions were reached from 1 start in 41, and some differ from his (without recorder 1 he has a difference of 95, we have 111). That is why the bounds now stand first.
 
 ## Repeat it
 

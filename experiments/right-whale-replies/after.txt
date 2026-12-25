@@ -1,20 +1,20 @@
 shortest gaps between any two calls in a row, seconds: [ 8.51 10.62 10.75 11.13 11.78 13.18] | at the same recorder [13.57 15.23 16.26 16.96] | at others [ 8.51 10.62 10.75 11.13]
 gaps, seconds:  0-5: 0 5-10: 1 10-20: 52 20-30: 248 30-60: 767 60-120: 664
-links up to  8 km: linked 111, backwards 98, difference 13, gain of the true direction -2.3
-links up to 10 km: linked 282, backwards 196, difference 86, gain of the true direction 15.5
-links up to 12 km: linked 331, backwards 222, difference 109, gain of the true direction 16.3
-links up to 30 km: linked 481, backwards 223, difference 258, gain of the true direction 21.5
-only recorders more than 13 km apart linked: linked 0, backwards 0, difference 0, gain -3.7
-shared curve 0.4: linked 391, backwards 312, difference 79, gain 17.7
-shared curve 0.8: linked 212, backwards 122, difference 91, gain 11.2
-shared curve 1.2: linked 116, backwards 42, difference 73, gain 6.5
-decay 0.050 for bouts and links: linked 208, backwards 87, difference 122, gain 8.0
-decay 0.075 for bouts and links: linked 284, backwards 166, difference 118, gain 11.4
-decay 0.110 for bouts and links: linked 318, backwards 193, difference 125, gain 15.4
-decay 0.250 for bouts and links: linked 245, backwards 173, difference 73, gain 15.7
-decay 0.500 for bouts and links: linked 156, backwards 98, difference 58, gain 13.3
-decay 1.000 for bouts and links: linked 70, backwards 36, difference 34, gain 5.8
-real calls, each recorder moved by whole days                      linked    0 (   0 to    0)  difference   -0 (  -0 to    0)  "stands"   0%  difference >= 86 in   0%
+links up to  8 km: linked 111, backwards 98, difference 13, gain of the true direction -2.3 | log likelihood with penalties -10920.7 and -10918.0, reached from 41 and 41 of 41 starts
+links up to 10 km: linked 315, backwards 196, difference 118, gain of the true direction 18.9 | log likelihood with penalties -10902.2 and -10914.2, reached from 4 and 41 of 41 starts
+links up to 12 km: linked 331, backwards 222, difference 109, gain of the true direction 16.6 | log likelihood with penalties -10900.1 and -10910.7, reached from 1 and 41 of 41 starts
+links up to 30 km: linked 466, backwards 134, difference 332, gain of the true direction 31.8 | log likelihood with penalties -10919.1 and -10925.5, reached from 1 and 16 of 41 starts
+only recorders more than 13 km apart linked: linked 0, backwards 0, difference 0, gain of the true direction -3.7 | log likelihood with penalties -10930.4 and -10927.2, reached from 41 and 41 of 41 starts
+shared curve 0.4: linked 376, backwards 312, difference 64, gain of the true direction 22.1 | log likelihood with penalties -10955.8 and -10975.8, reached from 11 and 41 of 41 starts
+shared curve 0.8: linked 212, backwards 122, difference 90, gain of the true direction 11.1 | log likelihood with penalties -10858.1 and -10861.8, reached from 41 and 41 of 41 starts
+shared curve 1.2: linked 116, backwards 42, difference 74, gain of the true direction 6.6 | log likelihood with penalties -10786.9 and -10785.7, reached from 41 and 41 of 41 starts
+decay 0.050 for bouts and links: linked 218, backwards 87, difference 131, gain of the true direction 9.3 | log likelihood with penalties -10950.7 and -10949.6, reached from 4 and 41 of 41 starts
+decay 0.075 for bouts and links: linked 291, backwards 165, difference 126, gain of the true direction 15.8 | log likelihood with penalties -10895.4 and -10902.6, reached from 1 and 41 of 41 starts
+decay 0.110 for bouts and links: linked 281, backwards 193, difference 88, gain of the true direction 14.1 | log likelihood with penalties -10886.1 and -10894.6, reached from 4 and 41 of 41 starts
+decay 0.250 for bouts and links: linked 246, backwards 173, difference 73, gain of the true direction 15.7 | log likelihood with penalties -10978.1 and -10989.6, reached from 41 and 41 of 41 starts
+decay 0.500 for bouts and links: linked 156, backwards 98, difference 58, gain of the true direction 13.3 | log likelihood with penalties -11131.9 and -11141.6, reached from 41 and 41 of 41 starts
+decay 1.000 for bouts and links: linked 70, backwards 36, difference 35, gain of the true direction 5.8 | log likelihood with penalties -11291.6 and -11295.1, reached from 41 and 41 of 41 starts
+real calls, each recorder moved by whole days (7 starts)           linked    0 (   0 to    0)  difference   -0 (  -0 to    0)  "stands"   0%  difference >= 86 in   0%
 answers as published, blind for 6 s after each call                linked  238 ( 163 to  313)  difference  106 (  36 to  163)  "stands"  92%  difference >= 86 in  80%
 nobody answers, blind for 6 s                                      linked    0 (   0 to    0)  difference   -0 (  -0 to    0)  "stands"   0%  difference >= 86 in   0%
 nobody answers, own bouts decay .05                                linked    0 (   0 to    3)  difference   -0 (  -4 to    2)  "stands"   0%  difference >= 86 in   0%
