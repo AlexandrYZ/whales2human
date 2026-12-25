@@ -2306,6 +2306,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @vezmenov · [PR #415](https://github.com/DenisSergeevitch/whales2human/pull/415) | [T02 / #415](theories/failed/late-arrivals.md) | [S285P](#s285p-pascal-recordings), [S285A](#s285a-adrift-markers), [S279A](#s279a-california-current-audio), [S279R](#s279r-california-current-field-methods) · 39 PASCAL and 117 CCES stereo recordings, Pm times and survey geometry. |
 | 2026-12-21 | @vezmenov · [PR #423](https://github.com/DenisSergeevitch/whales2human/pull/423) | [T02 / #423](theories/current/beam-pace.md) | [S2BM](#s2bm-bombyx), [S382B](#s382b-bleik-stereo), [S285A](#s285a-adrift-markers), [S279A](#s279a-california-current-audio), [S279R](#s279r-california-current-field-methods) · Stereo arrival times, waveform structure and level changes in two BOMBYX clips, 95 min at Bleik, 102 new CCES recordings and 117 busier minutes from #415. [Derived CCES rows](experiments/beam-trials.csv) give sample indices, internal peak delays and changes in level. No audio or marker table included. |
 | 2026-12-21 | @vezmenov · [PR #443](https://github.com/DenisSergeevitch/whales2human/pull/443) | [T02 / #443](theories/current/shared-drift.md) | [S285P](#s285p-pascal-recordings), [S285A](#s285a-adrift-markers), [S279A](#s279a-california-current-audio), [S279R](#s279r-california-current-field-methods) for first-minute Pm screening, hydrophone separation and direct checks of stereo arrival lags in 250 additional and 219 reused files. [Derived errors by date](experiments/stereo-dates.csv) and trial values for [new](experiments/stereo-new.csv) and [reused](experiments/stereo-reused.csv) files omit audio and source annotations. |
+| 2026-12-21 | @GusevV1987 · [#455](https://github.com/DenisSergeevitch/whales2human/pull/455) | [T02 · Fixed directions and a moving receiver](theories/current/rotation.md) | Reuse [S279A](#s279a-california-current-audio), [S279R](#s279r-california-current-field-methods) and [S285A](#s285a-adrift-markers) as selected in [#279](https://github.com/DenisSergeevitch/whales2human/pull/279), and [S2BM](#s2bm-bombyx) as measured in [#421](https://github.com/DenisSergeevitch/whales2human/pull/421). Rebuilt the 21-file NOAA SWFSC selection's delays and the second Poupard et al. WAV. Tested fixed incident directions on assigned paths. [Versions and uses in one place](experiments/rotation-proof.md#input-credits). [Rotation example from PR 443](https://github.com/DenisSergeevitch/whales2human/pull/443) set the speed comparison. [The clip-wide constant fit](https://github.com/DenisSergeevitch/whales2human/pull/455#issuecomment-7900930961) was suggested by @vezmenov and checked on all selected marks. [@siriusfreak reproduced the 85-mark construction](https://github.com/DenisSergeevitch/whales2human/pull/455#issuecomment-7901303950). Revised 25 December: [checks by others](theories/current/rotation.md#checks-by-others) credited. No new recordings. |
 | 2026-12-22 | @hey-dmitri · [#1214](https://github.com/DenisSergeevitch/whales2human/pull/1214) | [T02 past-context links](theories/current/past-context-links.md) | [S01](#s01-dominica-dialogues) pinned Sharma et al. dialogue CSV; seven reused development dates, all finite starts per REC for preceding-onset windows, same-date links and other-date decoys, then first-five prefix agreement and local annotations. Reuse #1175 corrected reference and #9 pinned scorer with hashes in report; compare input-only coverage on previously scored cases and cue-based relative timing estimates. No new sources or source rows redistributed. |
 | 2026-12-22 | @vicistomin · [#1262](https://github.com/DenisSergeevitch/whales2human/pull/1262) | [T-1262](theories/current/role-recovery.md) | Rebuilt role histories and pauses from all 3,933 [S19A](#s19a-retagged-deployment) marks (Assayag et al., Dominica Sperm Whale Project). Reused [Dominica](experiments/galapagos-ocean/extensions/SOURCES.md#dominica) deployment dates from [S82R](#s82r-recording-identifiers), the [S06](#s06-depth-and-posture) motion screen and S19A dual-credit flags. All 14 dates previously studied, extensive [S01](#s01-dominica-dialogues) overlap. No new recordings or redistributed tables. |
 | 2026-12-22 | @makifag · [#1323](https://github.com/DenisSergeevitch/whales2human/pull/1323) | [W04 late rhythm by opening](discoveries/fourth-click-tail-opening.md) | Reused [S02](#s02-pacific-codas) version 2 (Hersh et al.), [S28V](#s28v-caribbean-repertoires) sheet FULL outside W04’s launch set (Vachon et al., CC BY 4.0), and both [S01](#s01-dominica-dialogues) CSVs (Sharma et al.). Hashes checked. Only calculated distances and counts are reported. No source file added. |
@@ -9056,6 +9057,10 @@ In [#1507](https://github.com/DenisSergeevitch/whales2human/pull/1507)
 use UTC, species, DriftName and position of the Pm rows of both surveys
 to group detections into encounters. No table or locations included.
 
+In [#455](https://github.com/DenisSergeevitch/whales2human/pull/455)
+these markers enter only through the file list of [#279](https://github.com/DenisSergeevitch/whales2human/pull/279).
+No annotation clock fitted, no table or locations included.
+
 ## S279A California Current audio
 
 **NOAA Southwest Fisheries Science Center** (2025).
@@ -9102,6 +9107,13 @@ click intervals of leads are published. No audio redistributed.
 
 [T-1429](theories/failed/california-rate-coupling.md) adds 42 unused CCES stereo recordings (`17` dates across drifts `4, 8, 10, 12, 17, 18, 20`; `9` strictly untouched dates in `P1_UNTOUCHED` + `8` file-disjoint dates in `P2_DISJOINT_DENSE`), pinned by SHA-256 in [california-rate-coupling-archives.sha256](experiments/california-rate-coupling-archives.sha256). Derived click times and 1-s noise bins for scored pairs are published in [california-rate-coupling-pairs.jsonl](experiments/california-rate-coupling-pairs.jsonl) (SHA-256 `40291ddf2435fb0deb6cd982533eb6c6e04b085472b2b05023b17beb770ad8ad`), under the same NOAA NCEI credit and terms. No audio or coordinates redistributed.
 
+In [#455](https://github.com/DenisSergeevitch/whales2human/pull/455)
+reuse the 21 reserved files of [#279](https://github.com/DenisSergeevitch/whales2human/pull/279),
+with the [generations and MD5 values](https://github.com/GusevV1987/whales2human/blob/651d4bdb6da000fa6e4b4da74685c94671bdd3f0/experiments/cc-pace-files.tsv)
+listed there. Recalculated the delay marks of the scored pairs at 96 kHz for
+[fixed directions](theories/current/rotation.md). No audio, per-pulse
+table or position included.
+
 ## S279R California Current field methods
 
 **Anne E. Simonis, Jennifer S. Trickey, Jay Barlow, Shannon
@@ -9131,6 +9143,10 @@ Tables 1–2, Figure 2 and §2.2.1 for deployments, 9.1 m
 separation and receiver geometry for [shared drift](theories/current/shared-drift.md).
 Credit the survey teams and analysts. No separate license assumed,
 no report material included.
+
+Table 2 for the 9.1 m spacing of the contributing drifts 4 and 17 in
+[fixed directions](theories/current/rotation.md),
+[#455](https://github.com/DenisSergeevitch/whales2human/pull/455). Citation only.
 
 ## S2BM BOMBYX
 
@@ -9167,6 +9183,12 @@ locations, audio or study software included.
 The [independent waveform check by @vezmenov](https://github.com/DenisSergeevitch/whales2human/pull/421#issuecomment-7897338917)
 suggested the within-pulse comparison and competing mark. We
 recomputed both from the original audio.
+
+In [#455](https://github.com/DenisSergeevitch/whales2human/pull/455)
+reuse the second WAV with the wide detector of [#421](https://github.com/DenisSergeevitch/whales2human/pull/421)
+at 1.83 m spacing. We tested whether two fixed directions and a slow
+receiver turn allow the measured delays in [fixed directions](theories/current/rotation.md).
+No audio or per-pulse table included.
 
 ## S1082B IWC-SORP Acoustic Trends Blue/Fin library
 **Brian S. Miller, The IWC-SORP/SOOS Acoustic Trends Working Group, Naysa Balcazar, Sharon Nieukirk, Emmanuelle C. Leroy, Meghan Aulich, Fannie W. Shabangu, Robert P. Dziak, Won Sang Lee, Jong Kuk Hong and colleagues** (Australian Antarctic Data Centre / IWC-SORP).

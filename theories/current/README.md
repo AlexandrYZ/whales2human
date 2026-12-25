@@ -368,6 +368,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1199 · Can both speakers be traced?](reply-source.md) | Two tags give a–b–b and b–b–a. Seek uninterrupted alternating turns on new dates. |
 | [T-1035 · Can a recording contain both sides of a comparison?](pair-span.md) | Log both arms and empty visits. Retrospective window effects cannot identify a response. |
 | [T02 · Split openings](split-switch.md) | Test both cue types on independent paired tags. The two split trials came from one recording and the movement check was inconclusive. |
+| [T02 · Fixed directions](rotation.md) | A moving receiver can fit most short histories. Try a measured rotation instead. |
 | [T-539 · Companions call regularly](companion-regular.md) | Synchronized tag pairs where whale B is level while whale A descends, to tell a response to A from B's own descent. The current pairs have none. |
 | [T01 · Heading dwell during an ongoing turn](heading-dwell.md) · @SeiOkami [#2274](https://github.com/DenisSergeevitch/whales2human/pull/2274) | One dwell in ten eligible sweeps, with one earlier and zero later supported dates against three required in each. Seek synchronized pairs with both opening speeds and completed turns during verified wear. |
 | [T-210 · Recipient sex](recipient-sex.md) | Age-matched companions of both sexes where sex and a rising trajectory give different forecasts. |
