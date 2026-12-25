@@ -18,7 +18,7 @@ Each sea keeps every real whale's time, direction, evenness and share of missed 
 | 16 seas that look like the real files (4 to 6% off) | -0.12 to +0.10% | -2.2 to -2.4%, upper ends -1.1 to -1.3 |
 | 16 with half as many clicks missed again (13 to 14% off) | -0.14 to +0.11% | -2.2 to -2.4%, upper ends -1.0 to -1.3 |
 
-A planted slope of -2.3% comes back as -2.13%, so subtracting is fair. Whales with nobody else at the same time have no vote: -2.8% (-5.9 to 0.2) in the real files, and nearly the same is left.
+A planted slope of -2.3% comes back as -2.27%, so subtracting is fair. Whales with nobody else at the same time have no vote: -2.8% (-5.9 to 0.2) in the real files, nearly the same is left, and there the planted slope comes back as -2.13%.
 
 ## Tried to break it
 
