@@ -51710,6 +51710,10 @@ python -I experiments/close-start-precision/check.py "$D/S01/sperm-whale-dialogu
 
 Expect 901 F2 opportunities across all 13 dates, including the six previously scored dates. The contrast uses seven development dates, with 714 pairs before removing duplicate views and 689 afterward. Expect 24/232 close versus 17/457 farther joint outcomes and an equal-date mean of +3.943 pp. The earlier 907 overall, 695 development pairs after copy removal, 17/463 farther joints and +3.962 pp are superseded as replay expectations. Zero-origin q = 0.1, 1, 2, 5 and 10 ms remains positive; matched phase-control lower percentiles are 100, 100, 100, 51.952 and 53.954. The 20 and 50 ms grids are stress-only. Both programs report leave-one-date-out results. The scorer also prints locators for new ties and reversals.
 
+## T-2949 · Does an Ali-only reference separate his clicks from Daren’s on another recording?
+
+[Replay and credits](ali-one-reference/README.md) · [Report](../theories/failed/ali-one-reference.md)
+
 ## T-2001 · Stereo pulse shape
 
 [Plan](s07-pulse-shape-plan.md) · [Result](../theories/failed/stereo-pulse-shape.md) · [PR #2001](https://github.com/DenisSergeevitch/whales2human/pull/2001). Uses only already-spent S07 clips 1204–1422 except 1390 (one sw061b deployment) and S19A lines 2–219 at the checksums in `stereo-caller-label.sha256`. Keep `S07/*.wav` and the pinned retagged CSV under an external `D` in the paths the commands expect. Python 3.11+ with NumPy and SciPy.
