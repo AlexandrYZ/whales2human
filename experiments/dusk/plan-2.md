@@ -19,3 +19,5 @@
 ---
 
 **Outcome, 25 December 2026, 10:11 Moscow time: failed.** Bins with more than 300 clicks are 21% (14 to 27) rarer before sunrise than in the morning, but not rarer than in the night, +3% (-6 to +14, p .76). That is a step up at sunrise, as with the plain question, and no hole. Fuller bins say the same, and so does sunset, which has no hole either ([output](results/crowds.txt)). The crowds that go before sunrise are a matter of the Gulf, seen after the fact.
+
+**Note, 25 December 2026, after the outcome.** The plan says that some 65,000 bins have more than 300 clicks. The table holds 75,420, as @DenisSergeevitch counted in review and we have counted again. The number was only a description and enters no vote.
