@@ -3,15 +3,14 @@ from collections import Counter
 import csv
 from hashlib import sha256
 from pathlib import Path
-import subprocess
 
 
 def source(name):
-    return subprocess.check_output(['git','show','403236ccb:experiments/'+name],text=True)
+    return (Path(__file__).parent/name).read_text()
 
 
 # Stop before the parent's main loop. D is never loaded here.
-model = {}
+model = {'__file__': __file__}
 exec(source('id_bandcopy_master.py').split('\ntapes = ')[0],model)
 read,span = model['read'],model['span']
 

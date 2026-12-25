@@ -27,3 +27,5 @@ William A. Watkins Collection, courtesy of the New Bedford Whaling Museum and WH
 python3 -IB experiments/id_bandcopy_master.py
 python3 -IB experiments/id_bandcopy_master_check.py
 ```
+
+[Simultaneous alternatives](id-bandcopy-rivals.md) occurred without shared peaks in just two blocks on one tape. We stopped before comparing their fourth-channel matches.
