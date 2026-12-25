@@ -6,7 +6,7 @@ A hunting sperm whale clicks about twice a second. **In the Gulf of Mexico it le
 
 **Corrected again on the same day.** Off Virginia to Florida the direction was not new to us. We had [reported before](shared-pace.md) that whales with no other in the recording click 7 to 8% more slowly there, and the plan did not say so. Without the recorders on which that was seen the effect stays, -2.3% (-4.6 to -0.6).
 
-**Checked on 2026-12-25: our way of counting does not make the result.** We put whales of known pace into the same recordings, and nearly all of the effect is left in both seas, [see below](#does-our-way-of-counting-make-it).
+**Checked on 2026-12-25: our way of counting does not make the result.** We put whales of known pace into the same recordings, and most of the effect is left, all of it in the Gulf of Mexico, [see below](#does-our-way-of-counting-make-it).
 
 **We do not think that whales speed up when company comes.** Among whales of one day little of it is left. So it is more a matter of which days and which whales: large slow males often hunt alone, and days with many whales are fast days.
 
