@@ -1,5 +1,6 @@
 """Recount S299R timing with exact fractions and direct event searches."""
 
+from collections import Counter
 import csv
 from fractions import Fraction
 from hashlib import sha256
@@ -31,7 +32,7 @@ def endpoint(mark):
     return mark[0] + mark[1]
 
 
-def find_successor(anchor, marks, cutoff, label):
+def find_successor(anchor, marks, cutoff, label, overlaps):
     start = anchor[0]
     finish = endpoint(anchor)
     if finish is None or anchor not in marks:
@@ -55,6 +56,7 @@ def find_successor(anchor, marks, cutoff, label):
     if stop is None:
         return "invalid_successor", None
     if earliest < finish:
+        overlaps.append(finish - earliest)
         return "successor_overlap", None
     if successor[2] not in ("BUZZ", "RC"):
         return "unknown_label", None
@@ -76,6 +78,7 @@ def recount(source):
         data = list(enumerate(records, 1))
 
     entries = []
+    overlaps = {"BUZZ": [], "RC": []}
     counts = {"empty_marks": 0, "duplicate_marks": 0, "nonfinite_start": 0}
     for group in GROUPS:
         for tag in group:
@@ -125,9 +128,9 @@ def recount(source):
                 key = (mark, target, opening, typical)
                 duplicate = key in seen
                 seen.add(key)
-                reason, gap = find_successor(mark, marks, cutoff, target)
+                reason, gap = find_successor(mark, marks, cutoff, target, overlaps[target])
                 entries.append((locator, group[0][:-1], target, duplicate, reason, gap))
-    return sorted(entries), {key: value for key, value in counts.items() if value}
+    return sorted(entries), {key: value for key, value in counts.items() if value}, overlaps
 
 
 def require(actual, expected, context):
@@ -162,7 +165,7 @@ def main():
     if len(sys.argv) != 2:
         raise SystemExit("usage: check.py SOURCE")
     source = Path(sys.argv[1])
-    entries, counts = recount(source)
+    entries, counts, overlaps = recount(source)
     scorer = Path(__file__).with_name("score.py")
     with TemporaryDirectory(dir=source.resolve().parent) as private_directory:
         details = Path(private_directory) / "rows.json"
@@ -181,6 +184,7 @@ def main():
         groups = [group[0][:-1] for group in GROUPS]
         per_group = {group: timing([row for row in rows if row[1] == group]) for group in groups}
         require(claim["pooled"], timing(rows), f"{label} pooled counts and bounds")
+        require(claim["categories"], Counter(row[4] for row in rows), f"{label} categories")
         require(claim["unique_parent"], timing([row for row in rows if not row[3]]), f"{label} unique parents")
         require(claim["by_group"], per_group, f"{label} group counts")
         require(claim["equal_group_bounds"], [
@@ -192,6 +196,11 @@ def main():
         }, f"{label} deletion bounds")
         pooled = claim["pooled"]
         print(f"{label}: {pooled['on_time']}/{pooled['n']} meet one second; {pooled['unresolved']} unresolved")
+        magnitudes = overlaps[label]
+        if magnitudes:
+            near_zero = sum(gap <= Fraction(1, 10**9) for gap in magnitudes)
+            print(f"  Post-score diagnostic: {near_zero}/{len(magnitudes)} successor overlaps"
+                  f" within 1e-9 s; largest {float(max(magnitudes)):.3g} s")
     print(f"INDEPENDENT_CHECK PASS: {len(entries)} exact case classifications and leads, all group bounds")
 
 
