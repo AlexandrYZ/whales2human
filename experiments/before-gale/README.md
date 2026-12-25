@@ -1,6 +1,6 @@
 # Before a gale
 
-Programs and outputs of [T-NNNN](../../theories/failed/before-gale.md). The [plan](plan.md) was public before any true date of a gale was laid over the whales.
+Programs and outputs of [T-2906](../../theories/failed/before-gale.md). The [plan](plan.md) was public before any true date of a gale was laid over the whales.
 
 | File | What it does |
 | --- | --- |

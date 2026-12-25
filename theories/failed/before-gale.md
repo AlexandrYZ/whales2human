@@ -1,8 +1,8 @@
-# T-NNNN · No sign that the Gulf's sperm whales go away before a gale
+# T-2906 · No sign that the Gulf's sperm whales go away before a gale
 
 **In the three days before a gale, recorders in the Gulf of Mexico hear sperm whales about as often as usual: -5%, one-sided p .19.** [T-2774](https://github.com/DenisSergeevitch/whales2human/pull/2774) had seen 19% fewer before full gales in the Atlantic, called it a hint and asked for a test on other recordings. This is that test, and it did not pass. A loss of 19% would have been found 99 times in 100.
 
-2026-12-25 · planned vote, failed · @boris-timofeenko · {PR} · [Plan, programs, outputs](../../experiments/before-gale/README.md)
+2026-12-25 · planned vote, failed · @boris-timofeenko · [#2906](https://github.com/DenisSergeevitch/whales2human/pull/2906) · [Plan, programs, outputs](../../experiments/before-gale/README.md)
 
 ## The question
 
