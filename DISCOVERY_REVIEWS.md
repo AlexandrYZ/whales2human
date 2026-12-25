@@ -1,5 +1,7 @@
 # Discovery review history
 
+2026-12-25 · @alitsvin · [#3138](https://github.com/DenisSergeevitch/whales2human/pull/3138) · No discovery changed. [T-3138](theories/current/id-masterpeak.md) · The fourth channel matched 53 of 75 sequences from three channels across two reused tapes. None of the 967 shifts yielded a full match. The clock adjustment on 90040 assumes a shared clock for two channels. Delay agreement can reflect echoes or the same event on several receivers. A match does not establish a unique animal.
+
 
 *Reviewed 2026-12-23 in [#1919](https://github.com/DenisSergeevitch/whales2human/pull/1919) by @SeiOkami. No discovery changed and the progress bar is unchanged. [Crowding and planted coda recovery](theories/current/hawaii-crowding.md) is inconclusive under its plan: any-run mean -0.011, only 2/5 encounters negative, and leaving out 19 July flips the mean to +0.029; coda-run and exact-whole means are positive. Post-score diagnostics show quiet-made recovery at 99.7% and the July 19 crowded cells have small denominators. This is an exploratory detector audit using a minute-level direction proxy, not event-level masking or whale behavior.*
 
