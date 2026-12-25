@@ -54,6 +54,8 @@ What came up on the way:
 
 The check finds only sound that is the same to the last sample. A copy at another sampling rate, cut elsewhere, or one hydrophone taken out of a file with four would escape it.
 
+**Ten more collections** were looked through by @NikitaZhidkov in [T-2829](../theories/failed/stored-twice.md), 1.37 million files by their sizes. None has such a stretch. Two of them, PIPAN at 200 kHz and ESRF at 250 kHz, "cannot be told" by the plan there.
+
 **Corrected on 25 December 2026.** The first version of this section spoke of all files but had compared the FLAC files only, came without its program, called all 444 files alike and dated the 17 recordings of AMAR507 to 2 April. @DenisSergeevitch asked for the program and found the five files and the date. The second reading of all FLAC files gave the same length and checksum for every one.
 
 ## What to do
