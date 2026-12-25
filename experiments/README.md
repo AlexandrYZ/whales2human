@@ -16,6 +16,34 @@ python3 -I experiments/peak-spacing/report.py experiments/peak-spacing/slots.csv
 
 [T-2856 · Two high-pass cutoffs on the Mauritius array](optical-times/README.md) · [Arrival measurements](optical-times/audit.txt) · [Any-range check](optical-times/range.txt) · [Which part sets the direction?](optical-times/direction.md).
 
+## Dive-bottom acoustic foraging activity and ensuing surface recovery silence (`S429C`)
+
+[T-2947 result](../theories/failed/s429c-inter-dive-surface-pause.md) · [Frozen plan](s429c-inter-dive-surface-pause/plan.md)
+
+Place pinned `S429C` files `clall.txt` (`SHA-256 266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`) and `ListOfTagsUsed.txt` (`SHA-256 4756564011fa6dbadb4ede563cff1a285bfb3eccf4001f0fda25c4308ad58eb6`) in external directory `D`. Seed `20261224`.
+
+```sh
+python3 -I experiments/s429c-inter-dive-surface-pause/score.py --self-test
+python3 -I experiments/s429c-inter-dive-surface-pause/score.py --data-dir "$D" --json-out "$D/t2947.json"
+python3 -I experiments/s429c-inter-dive-surface-pause/check.py --data-dir "$D" --score-json "$D/t2947.json"
+```
+
+Expect `P1 LORO (listed) | regs=7 tags=102 pairs=665 | dMSE=-0.001036 (-1.15%) | pos=4/7 p_reg=0.8125 p_sh=0.8403`, `G1 LOTO +0.002057 (+2.78%, p_tag=0.1722)`, `G3 LOTO +0.004272 (+4.87%, p_tag=0.0307)`, `VERDICT: NOT_SUPPORTED`, and `check.py PASSED (max abs diff = 1.092e-13 < 1e-9)`.
+
+## Within-dive initial-descent depth–click-pace scaling across seven regions (`S429C`)
+
+[T-2943 result](../theories/current/s429c-descent-click-pace-ramp.md) · [Frozen plan](s429c-descent-click-pace-ramp/plan.md)
+
+Place pinned `S429C` files `clall.txt` (`SHA-256 266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`) and `ListOfTagsUsed.txt` (`SHA-256 4756564011fa6dbadb4ede563cff1a285bfb3eccf4001f0fda25c4308ad58eb6`) in external directory `D`. Seed `20261224`.
+
+```sh
+python3 -I experiments/s429c-descent-click-pace-ramp/score.py --self-test
+python3 -I experiments/s429c-descent-click-pace-ramp/score.py --data-dir "$D" --json-out "$D/t2943.json"
+python3 -I experiments/s429c-descent-click-pace-ramp/check.py --data-dir "$D" --score-json "$D/t2943.json"
+```
+
+Expect `P1: 300s descent OLS | tags=117 dives= 826 ints=351320 | b_tag=-1.4743 (pos=6/117) | p_tag=0.0001 p_sh=0.0020`, equal-region `-1.2986` (`6/7`), `G1 -1.7148`, `G2 -0.5358`, `G3 -1.2004`, `VERDICT: DESCENT_DEPTH_COUPLED`, and `check.py PASSED (max abs diff = 2.220e-16 < 1e-9)`.
+
 ## Paired delay
 
 [T-2665 result](../theories/failed/paired-delay.md) · [Frozen plan](paired-delay-plan.md) · [Japan archive replay](paired-delay-archive.md)
@@ -11109,6 +11137,46 @@ focal flags, length, worst gap discrepancy and onset residual in
 and two triples of 50 kHz ticks from file start, rule and usable
 index count, then distances and ratios. `index` shows minimum peak
 to background ratio, clipping flag and shifted ratio.
+
+## Matching trains across two hydrophone groups
+
+[T-2942 report](../theories/failed/two-array-links.md) ·
+[Plan and hashes](two-array-links/plan.md) ·
+[Post hoc checks](two-array-links/checks.md) ·
+[Original table documentation](who-clicks/README.md)
+
+From the repository root with Python 3.12 (tested 3.12.10). Keep
+the four T-2686 exports compressed under `experiments/who-clicks/`.
+These are `voices.csv.gz`, `delays.csv.gz`, `decisive-A.csv.gz` and
+`decisive-B.csv.gz` by @gulldan with Claude from [Rychen et al.,
+S09 WhaleSonic](../SOURCES.md#s09-whalesonic), ETH Zurich v1.0,
+CC BY 4.0. Each scoring program verifies all four hashes. No downloads
+or manual judgments. Only the optional last command to redraw the
+chart requires more than the standard library (Matplotlib 3.11.2).
+
+```sh
+python3 -I experiments/two-array-links/test.py
+python3 -I experiments/two-array-links/run.py --details
+python3 -I experiments/two-array-links/check.py
+python3 -I experiments/two-array-links/extra.py
+python3 -I experiments/two-array-links/figure.py
+```
+
+Expect six tests. 101 C links yield 80 attempts on 63 links with a
+usable reference pair. The shifted control gives 1.474223. Expect
+55/48/68/39 correct for local spacing, reference-selected spacing,
+median gap and level. Verdict `retire`. Each `case` line gives I/J/Q
+physical lines in the voices table (header 1), reference site, night,
+C overlap count, first-sensor and distinct-reference flags and the
+four choices in that order. W wins, L loses, T ties and `-` marks no reading. Both programs sort those lines as text without
+the `case ` prefix, join with LF without a final newline and give
+`18df3eae15c38fdb321f17fc7506870c6f0baad34670715449ec9335ca0d50bd`.
+
+In `extra.py` each pair of letters gives the combined rule then gap.
+Expect 75 combined wins, including 20 where spacing was unavailable.
+Window pairs are early/early, late/late, early/late and late/early
+(reference slot first), with 23, 25, 23 and 24 wins on the same 33
+attempts.
 
 ## Later clicks across receivers
 
@@ -51859,6 +51927,10 @@ python -I experiments/cross_export_event_correspondence_check.py --s01-dialogues
 
 Expect 3,774/3,933 unique date-and-catalogue key links, 159 unmatched S19A rows and 41 links with a click-field disagreement. The exact REC+timestamp bridge gives 2,784 unique links and 52 with a click-field disagreement. Under plan rule 6, 1,145 S19A rows and 1,052 dialogue rows are unmatched, with four ambiguous rows per table. The original duplicate-first counts are 1,135 and 1,042 unmatched, with 14 ambiguous per table. The independent check must agree on every frozen aggregate. [Post hoc checks](cross-export-event-correspondence.md#post-hoc-checks-after-review) give 3,733 unique tag/onset links, including 949 strict dialogue misses (834 on `sw061b`, 115 on `sw100b`, 926 agreeing on the click fields). All 159 catalogue misses exceed ten clicks and all 3,773 S19A rows with up to ten clicks link.
 
+## T-2944 · Does a distribution of pulse intervals recover more photo IDs than a single peak?
+
+[Replay and credits](dive-distributions/README.md) · [Report](../theories/failed/dive-distributions.md)
+
 ## T-2029 · Paired feeding-start alignment
 
 [T-2029 finding](../theories/failed/feeding-start-alignment.md) ·
@@ -51883,6 +51955,10 @@ write row-locator audit cases with `--case-out`; keep that output outside the
 checkout, as done for the independent case-level recount. No source rows or
 row-level result table are included.
 
+## T-2945 · Can a named coda library identify the animal photographed at a dive?
+
+[Replay and credits](dive-to-coda-name/README.md) · [Report](../theories/failed/dive-to-coda-name.md)
+
 ## T-2010 Map Task role-direction control
 
 [T-1533 follow-up](../theories/failed/content-test.md#role-direction-check-2010) · [Frozen plan](task-role-control-plan.md) · Reuses the HCRC Map Task v2.2 annotations in [S1533M](../SOURCES.md#s1533m-map-task-dialogues), CC BY-SA 4.0. Keep the archive outside the repository; no transcript rows or words are published. Python 3.11+, NumPy. Set `MAPTASK_ZIP` to the pinned archive.
@@ -51905,6 +51981,10 @@ python -I experiments/hawaii_false_alarm_design_check.py
 ```
 
 The first command reproduces the published 3/80 sample and Wilson interval. The audit reports all 27 place IDs, 16 candidate-bearing places, 10 sampled places, the sample sensitivity and the no-probability finite-frame bounds. The independent checker recounts the frame and labels separately. It does not infer a frame-wide false-alarm rate or biological truth.
+
+## T-2948 · When two whales are in view, can recent head positions assign a click?
+
+[Replay and credits](two-heads-in-view/README.md) · [Report](../theories/failed/two-heads-in-view.md)
 
 ## T-2041 · Close-start timestamp precision
 
@@ -54857,6 +54937,21 @@ python3 after.py $C/705 geometry-amar705.json --recorder AMAR705
 ```
 
 The commands for 2017-2018 and for the ten full days are in the [notes](accepted-again/course/notes.md). Expected: [score](accepted-again/course/score-amar705.txt), [2017-2018](accepted-again/course/score-season.txt), [ten days](accepted-again/course/score-ten-days.txt), [comparison](accepted-again/course/compare.txt), [after](accepted-again/course/after.txt), [part 2](accepted-again/hour/score.txt).
+
+## T-2874 Completed slow-click series cue forecast
+
+[Report](../theories/failed/slow-cue-forecast.md) · [Frozen plan](slow-cue-forecast-plan.md) · [Program](slow_cue_forecast.py) · [Aggregate JSON](slow-cue-forecast-result.json) · [Independent SQL/SVD checker](slow_cue_forecast_check.py) · [Check output](slow-cue-forecast-check.txt).
+
+Python 3.9.6, NumPy 2.0.2. The nine S-AEONL source-derived tables in `experiments/slow-listeners` must match the [plan hashes](slow-cue-forecast-plan.md#input-and-exposure). No new audio or manual matching.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+D=experiments/slow-listeners
+python3 -W error -B experiments/slow_cue_forecast.py "$D" --out /tmp/slow-cue-forecast.json
+python3 -W error -B experiments/slow_cue_forecast_check.py "$D" /tmp/slow-cue-forecast.json
+```
+
+Expect 354 training and 666 test cases, 53 test weeks; 24.707% vs 24.534% MAE, +0.173 points, failure. All 199 placebo gains and 300 synthetic decisions independently reproduced, 0/20/99 plants pass by effect level. Cutoff guard alters 921 of 1,020 targets without changing any selected case or feature. Small platform round-off allowed.
 
 ## T-2861 Opposite-sign tempo calibration
 
