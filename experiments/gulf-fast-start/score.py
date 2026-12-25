@@ -92,7 +92,7 @@ def verdict(V, way, seen):
     W = lambda r: way.get(key(r), "cannot tell") if heard(r) else "near"
     a, n, b, m, p = compare("goes down for sure", V, lambda r: W(r) == "down"); c = compare("goes down, or deep with its way unknown", V, lambda r: W(r) in ("down", "cannot tell"))[0]
     told = [W(r) for (e, k), r in V.items() if k == "fast" and W(r) in ("down", "level", "up")]; most = limits(c, n)[1] / max(1e-9, sum(seen(r) for (e, k), r in V.items() if k == "fast") / max(1, n))
-    print(f"deep fast callers whose way is known: {len(told)}, going down {told.count('down')}, level {told.count('level')}, up {told.count('up')}\nfast callers on the way down at most: {most:.0%} (bar {BAR:.0%}), when this test notices {limits(c, n)[1] / most:.0%} of them")
+    print(f"deep fast callers whose way is known: {len(told)}, going down {told.count('down')}, level {told.count('level')}, up {told.count('up')}\nfast callers on the way down at most: {min(1., most):.0%} (bar {BAR:.0%}), when this test notices {limits(c, n)[1] / most:.0%} of them")
     return "carries over" if p <= .05 and told and told.count("down") >= BAR * len(told) else "does not carry over" if most < BAR else "undecided"
 
 
