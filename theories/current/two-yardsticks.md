@@ -56,7 +56,7 @@ We had guessed 25% and 17% for humpbacks within days and 8% and 6% over years, 5
 
 **Looking back in time** gives nearly the same: earlier days within two weeks +34 points for killer whales, +16 for sperm whales and +8 (+3 to +13) for humpbacks. Over years +25, +12 and +0.6. So a weak link in humpbacks within days is likely.
 
-**It does not hang on one part of the data.** Without the month, the family or the animal that carries most, humpbacks stay between +5 and +7 points within days and at or below +1 over years. Killer whales stay at +29 or more, also without south-east Alaska.
+**It does not hang on one part of the data.** Without the month, the family or the animal that carries most, humpbacks stay between +4 and +7 points within days and at or below +1 over years. Killer whales stay at +28 or more, also without south-east Alaska.
 
 ## Could something else make this?
 
