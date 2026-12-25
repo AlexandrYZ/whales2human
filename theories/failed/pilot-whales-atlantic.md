@@ -32,7 +32,7 @@ The rule is that of T-2752, on a table that leaves out faint pieces ([more below
 - **Against what.** The same recorder, the same hour, 2 to 30 days away, sperm whales about as active in the two hours before, no pilot whales.
 - **Mirror.** The same with time turned round. It shows what shared good and bad days alone would do.
 
-**One worry was dealt with before the score.** On this very table, dolphin clicks [hide three in ten sperm whale entries](https://github.com/DenisSergeevitch/whales2human/pull/2760). But dolphins are as common after pilot whale visits (20% of pieces) as at the comparison times (21%), so both sides lose alike. Cutting all pieces with dolphins gives the same answer (−1.2%). The other places where the new table forced a choice are [listed in the plan](../../experiments/pilot-whales-atlantic/plan.md#choices-this-table-forced-all-made-without-the-answer).
+**One worry was dealt with before the score.** On this very table, about three in ten sperm whale entries [go missing while dolphins click](https://github.com/DenisSergeevitch/whales2human/pull/2760). But dolphins are as common after pilot whale visits (20% of pieces) as at the comparison times (21%), so both sides lose alike. Cutting all pieces with dolphins gives the same answer (−1.2%). The other places where the new table forced a choice are [listed in the plan](../../experiments/pilot-whales-atlantic/plan.md#choices-this-table-forced-all-made-without-the-answer).
 
 ## Planned result
 
@@ -87,10 +87,9 @@ So we asked the Gulf again, with T-2752's own visits, and called a piece "heard"
 | Gulf, at least 50 clicks | 16% | 79 | +21.2% (−1.7 to +43.8) | +31.6% (4.0 to 61.0) |
 | Atlantic, at least 50 clicks | | 887 | −2.4% (−11.5 to +6.2) | −3.1% (−12.8 to +6.4) |
 
-- **"Does not repeat" becomes firmer.** The Gulf loss that can be compared is larger, not smaller.
+- **"Does not repeat" becomes firmer.** The Gulf loss that can be compared is larger, not smaller. With the same floors for pilot whales too it is +26.9 and +23.6% (56 and 49 visits).
 - **It does not turn the Gulf's 12% into a finding.** The floors were chosen after both results were known, and the ranges are wide.
 - **The match is rough.** The authors scaled the Atlantic counts for effort and errors. So a floor of 40 or 50 there is not exactly 40 or 50 clicks.
-
 
 ## Trying to break it
 
