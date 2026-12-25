@@ -1,4 +1,4 @@
-"""What pitch would a detector give that slides ONE fixed call shape along the 17 pitches 39.5 to 47.5 Hz in steps of 0.5 s? Added later: idea and first version by a critic of this work, after the scoring.
+"""What pitch would a detector give that slides ONE fixed call shape along the 17 pitches 39.5 to 47.5 Hz in steps of 0.5 Hz? Added later: idea and first version by a critic of this work, after the scoring.
 Shape: median curve of our calls of score 16 and more, every year with the same weight. Up to 200 shared calls a year (our score 12 and more, seed 1583), search within 4 s of our start.
 usage: imitate.py start_pitch_hz SECONDS (8 and 3, may run side by side; writes data/imitate_SECONDS.csv), then imitate.py start_pitch_hz sum"""
 import sys;sys.path.insert(0,'work');import numpy as np,pandas as pd
