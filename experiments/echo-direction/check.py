@@ -1,5 +1,5 @@
 """Does the drift of an echo tell diving from rising? python -I check.py INPUT_DIR (numpy, scipy, about 10 seconds)
-INPUT_DIR holds sw17_196a_dive.mat, sw17_196a_echo.mat, sw17_196a_data.mat of zenodo.org/records/3981161. gulf_lines.csv lies beside this file."""
+INPUT_DIR holds sw17_196a_dive.mat, sw17_196a_echo.mat, sw17_196a_data.mat of zenodo.org/records/3981161. The Gulf tables lie beside this file."""
 import csv, hashlib, pathlib, sys
 import numpy as np, scipy.io as sio
 D = pathlib.Path(sys.argv[1]); C = 1500.; H = 1390.; rng = np.random.default_rng(3)
@@ -44,7 +44,11 @@ for r in (.5, 1, 2, 3, 5, 8, 12, 15):
     ix = np.repeat(np.flatnonzero(B), 40); n = len(ix); a, s = rng.uniform(0, 2 * np.pi, n), rng.uniform(0, 2, n); R = np.full(n, r * 1e3)
     j = np.flatnonzero(slow); o = np.zeros(len(j)); worst = min(right(j, o + r * 1e3, o + u, o).mean() for u in (-2, 2)); b = np.flatnonzero(B); o = np.zeros(len(b))
     print(f"  {r:>4} km: random level swimming up to 2 m/s {right(ix, R, s * np.cos(a), s * np.sin(a)).mean():.3f}; slow divers, 2 m/s straight to or from it {worst:.3f}; seabed-then-surface route, no swimming {right(b, o + r * 1e3, o, o, 'seabed').mean():.3f}")
-G = list(csv.DictReader(open(pathlib.Path(__file__).parent / "gulf_lines.csv"))); f = lambda k: np.array([float(g[k]) for g in G]); day = np.array([g["stretch"].rsplit("_", 1)[1][:8] for g in G])
+table = lambda n: list(csv.DictReader(open(pathlib.Path(__file__).parent / n))); A, G = table("gulf_choice.csv"), table("gulf_lines.csv")
+kept = lambda a: a["left_out"] != "day kept for another test" and not a["stretch"].startswith("dep03_s1") and float(a["sharp_sounds_per_s"]) < 12
+key = lambda a: (a["stretch"], a["start_s"], a["delay_ms"]); assert sorted(map(key, filter(kept, A))) == sorted(map(key, G)) and len(A) == 998; route = {r["recorder"]: r["earliest_seabed_route_ms"] for r in table("recorders.csv")}; assert all(route[g["stretch"].rsplit("_", 1)[0]] == g["earliest_seabed_route_ms"] for g in G)
+print(f"3. Choice: {len(A)} lines, left out", {w: sum(a["left_out"] == w for a in A) for w in sorted({a["left_out"] for a in A}) if w})
+f = lambda k: np.array([float(g[k]) for g in G]); day = np.array([g["stretch"].rsplit("_", 1)[1][:8] for g in G])
 sure = f("delay_ms") < f("earliest_seabed_route_ms"); steady = np.abs(f("sign_1") + f("sign_2") + f("sign_3")) == 3; m = sure & steady; up = f("drift_ms_per_s") > 0; gap = f("click_gap_s"); U = [np.flatnonzero(m & (day == d)) for d in np.unique(day[m])]
 draw = [np.concatenate([U[i] for i in rng.integers(len(U), size=len(U))]) for _ in range(2000)]; diff = lambda i: np.median(gap[i[~up[i]]]) - np.median(gap[i[up[i]]]) if up[i].any() and (~up[i]).any() else np.nan; pc = lambda x: np.nanpercentile(x, [2.5, 97.5]).round(3)
-print(f"3. Gulf: {len(G)} lines, {sure.sum()} too early for a seabed route, {m.sum()} of these with one sign in three separate thirds of their clicks, {len(U)} days: delay growing {(m & up).sum()}, shrinking {(m & ~up).sum()}, share growing {up[m].mean():.2f} {pc([up[i].mean() for i in draw])}; click gap shrinking minus growing {diff(np.flatnonzero(m)):.3f} s {pc([diff(i) for i in draw])}")
+print(f"   Gulf: {len(G)} lines, {sure.sum()} too early for a seabed route, {m.sum()} of these with one sign in three separate thirds of their clicks, {len(U)} days: delay growing {(m & up).sum()}, shrinking {(m & ~up).sum()}, share growing {up[m].mean():.2f} {pc([up[i].mean() for i in draw])}; click gap shrinking minus growing {diff(np.flatnonzero(m)):.3f} s {pc([diff(i) for i in draw])}")
