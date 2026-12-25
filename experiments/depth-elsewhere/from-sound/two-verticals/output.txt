@@ -21,7 +21,13 @@ ok    definitions of the page: posted +0.53 (0.36 to 0.68); +0.45 (0.24 to 0.62)
 ok  ours at wil532 alone, fixed score, pairs, days: posted -0.13 (-0.34 to 0.21), 458 pairs, 7 days | recalculated -0.13 -0.34 0.21 458 7
 ok    definitions of the page: posted -0.11 (-0.28 to 0.25) | recalculated -0.11 -0.28 0.25
 ok  the table at wil532 alone, definitions of the page: posted +0.11 (-0.04 to 0.23) | recalculated 0.11 -0.04 0.23
+ok  ours at wil532 alone as posted, one vertical, fixed score, pairs, days: posted +0.05 (-0.04 to 0.22), 381 pairs, 7 days | recalculated 0.05 -0.04 0.22 381 7
+ok  ours without sav509; without wil504; definitions of the page, plain: posted +0.13 (-0.03 to 0.35); +0.17 (-0.02 to 0.42) | recalculated 0.13 -0.03 0.35 0.17 -0.02 0.42
+ok  without the three recorders over 15 degrees, fixed score: posted +0.05 (-0.17 to 0.38), 698 pairs, 20 days; +0.18 (-0.05 to 0.47) | recalculated 0.05 -0.17 0.38 698 20 0.18 -0.05 0.47
+ok    definitions of the page: posted +0.14 (-0.08 to 0.50); +0.16 (-0.07 to 0.63) | recalculated 0.14 -0.08 0.5 0.16 -0.07 0.63
+ok  never turned to the table, less strangers: as in the two scores: posted +0.20; +0.30 | recalculated 0.2 0.3
 ok  without the 19 recordings with impossible echoes, fixed score: posted +0.27 (0.08 to 0.44); +0.37 (0.12 to 0.58) | recalculated 0.27 0.08 0.44 0.37 0.12 0.58
+ok    definitions of the page: posted +0.35 (0.14 to 0.55); +0.39 (0.18 to 0.58) | recalculated 0.35 0.14 0.55 0.39 0.18 0.58
 
 THE WHALES
 ok  whales by our rules, all recordings: before, now: posted 568, 584 | recalculated 568 584
@@ -56,4 +62,4 @@ Posted, but not recalculated here
 --  the fits of the verticals and the whales themselves: they need the clicks (README, "From the sound")
 --  the leans of the ten periods and the draws of days: leans.txt, printed by leans.py from the clicks
 
-ALL AGREE: 42 of 42 posted lines come out of the committed tables, 2 are listed as not recalculated.
+ALL AGREE: 48 of 48 posted lines come out of the committed tables, 2 are listed as not recalculated.

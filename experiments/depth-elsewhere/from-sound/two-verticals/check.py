@@ -57,7 +57,13 @@ c.item('ours at wil532 alone, fixed score, pairs, days', '-0.13 (-0.34 to 0.21),
 c.item('  definitions of the page', '-0.11 (-0.28 to 0.25)', ('leave', PAGE[0], 'ours, wil532 alone'))
 c.item('the table at wil532 alone, definitions of the page', '+0.11 (-0.04 to 0.23)', ('leave', PAGE[0], 'the table, wil532 alone'))
 
+c.item('ours at wil532 alone as posted, one vertical, fixed score, pairs, days', '+0.05 (-0.04 to 0.22), 381 pairs, 7 days', ('leave', FROZEN[0], 'wil532 alone as posted'))
+c.item('ours without sav509; without wil504; definitions of the page, plain', '+0.13 (-0.03 to 0.35); +0.17 (-0.02 to 0.42)', ('leave', PAGE[0], 'ours without sav509'), ('leave', PAGE[0], 'ours without wil504'))
+c.item('without the three recorders over 15 degrees, fixed score', '+0.05 (-0.17 to 0.38), 698 pairs, 20 days; +0.18 (-0.05 to 0.47)', *two(FROZEN, 'without them, usual fitted again'))
+c.item('  definitions of the page', '+0.14 (-0.08 to 0.50); +0.16 (-0.07 to 0.63)', *two(PAGE, 'without them, usual fitted again'))
+c.item('never turned to the table, less strangers: as in the two scores', '+0.20; +0.30', ('repair', "page's definitions: ... plain N", 'never turned'), ('repair', "page's definitions: ... less strangers N", 'never turned'))
 c.item('without the 19 recordings with impossible echoes, fixed score', '+0.27 (0.08 to 0.44); +0.37 (0.12 to 0.58)', ('repair', PLAIN[0], 'left out altogether'), ('repair', FROZEN[1], 'left out altogether'))
+c.item('  definitions of the page', '+0.35 (0.14 to 0.55); +0.39 (0.18 to 0.58)', *two(PAGE, 'left out altogether'))
 
 c.section('THE WHALES')
 full = lambda R: [x for x in (r.split(',') for r in R) if float(x[t]) == 0 and x[e] == 'True']

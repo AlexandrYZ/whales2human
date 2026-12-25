@@ -133,6 +133,14 @@ ours without wil532
 the table without wil532
    plan's frozen score: plain +0.50 (+0.25 to +0.69), 263 pairs, 37 days | less strangers +0.36 (+0.09 to +0.63), 200 pairs, 30 days
    page's definitions: 221 whales | plain +0.53 (+0.36 to +0.68), 263 pairs, 37 days | less strangers +0.45 (+0.24 to +0.62), 241 pairs, 35 days | plain, every pair weighs the same +0.48 (+0.28 to +0.67), 263 pairs, 37 days
+ours without sav509
+   plan's frozen score: plain -0.03 (-0.19 to +0.21), 912 pairs, 31 days | less strangers +0.13 (-0.07 to +0.42), 596 pairs, 23 days
+   page's definitions: 384 whales | plain +0.13 (-0.03 to +0.35), 912 pairs, 31 days | less strangers +0.20 (+0.03 to +0.41), 747 pairs, 28 days | plain, every pair weighs the same +0.04 (-0.14 to +0.29), 912 pairs, 31 days
+ours without wil504
+   plan's frozen score: plain +0.06 (-0.12 to +0.35), 863 pairs, 29 days | less strangers +0.18 (-0.01 to +0.42), 526 pairs, 19 days
+   page's definitions: 370 whales | plain +0.17 (-0.02 to +0.42), 863 pairs, 29 days | less strangers +0.19 (+0.04 to +0.43), 622 pairs, 25 days | plain, every pair weighs the same +0.05 (-0.14 to +0.33), 863 pairs, 29 days
+wil532 alone as posted, one vertical
+   plan's frozen score: plain +0.05 (-0.04 to +0.22), 381 pairs, 7 days | less strangers +0.12 (-0.05 to +0.21), 282 pairs, 6 days
 ours, wil532 alone
    plan's frozen score: plain -0.13 (-0.34 to +0.21), 458 pairs, 7 days | less strangers -0.02 (-0.27 to +0.38), 266 pairs, 5 days
    page's definitions: 170 whales | plain -0.11 (-0.28 to +0.25), 458 pairs, 7 days | less strangers -0.05 (-0.30 to +0.56), 261 pairs, 5 days | plain, every pair weighs the same -0.13 (-0.31 to +0.24), 458 pairs, 7 days
