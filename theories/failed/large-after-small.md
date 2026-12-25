@@ -1,4 +1,4 @@
-# T-NEW · Large sperm whales of the Gulf of Mexico are heard as often before small ones as after them
+# T-2787 · Large sperm whales of the Gulf of Mexico are heard as often before small ones as after them
 
 If a large male finds females by listening for their clicks, small whales should be heard at a place before a large one more often than after it. **They are heard as often before as after.** In a planned test on fourteen recordings the lead of the small ones is **+0.04 (-0.06 to +0.13)**, where +1 is always before and -1 always after. **Only a strong habit is excluded.** If two large whales in five came 2 to 8 hours after a small one, the lead would be about +0.15. Three in ten, about +0.12, cannot be excluded.
 
