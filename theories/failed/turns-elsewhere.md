@@ -16,7 +16,7 @@ A recorder on the sea floor hears from which direction each whale clicks. The di
 
 - **Same side** of the recorder: a common turn changes both drifts the same way round. **Opposite sides:** opposite ways. That separates turning whales from a turning recorder.
 - A steady course counts for nothing, so a [shared course](../../discoveries/shared-course.md) cannot pass for a common turn. [Made-up whales](../../experiments/turns-elsewhere/results/straight.txt) with one straight course and no common turns give +0.003.
-- 1,943 pairs in 1,306 recordings, 386 days, 185 weeks: Northeast Channel 1,050 pairs, Jordan Basin 363, Virginia canyons 258, Hatteras 108, 85 km inside the Gulf of Maine 96, four other places 68. No recording of T-2229 is among them.
+- 1,943 pairs in 1,297 recordings, 386 days, 185 weeks: Northeast Channel 1,050 pairs, Jordan Basin 363, Virginia canyons 258, Hatteras 108, 85 km inside the Gulf of Maine 96, four other places 68. No recording of T-2229 is among them.
 
 ## Result
 
@@ -48,11 +48,22 @@ No place alone lies above 0, and one recorder with 16 pairs lies below. Each alo
 
 This is the weak point. If part of it were an error that lasts for minutes, real copying would look smaller than it is. After the score we looked at single whales.
 
-- **Its size fits at four places, not at two.** Where distances are known (T-2229), turning has 0.6 to 1.25 times the variance of the course that lasts. Here it is 0.76, 0.83, 0.89 and 1.10 at 85 km inside the Gulf, Hatteras, Jordan Basin and the Virginia canyons. At the **Northeast Channel it is 4.4**, and at Wilkinson Basin no lasting drift is left at all. There the whales mill about, or the bearings carry a slow error.
+- **Compared with the course that lasts, its size fits at four places, not at two.** Where distances are known (T-2229), turning has 0.6 to 1.25 times the variance of the lasting course. Here it is 0.76, 0.83, 0.89 and 1.10 at 85 km inside the Gulf, Hatteras, Jordan Basin and the Virginia canyons. At the **Northeast Channel it is 4.4**, and at Wilkinson Basin no lasting drift is left at all. The wandering itself is not unusual there, 0.42 and 0.61 degrees a minute against 0.36 to 0.82 at the four others. The lasting drift is what is small. Either the whales mill about, or the bearings carry a slow error. These data cannot tell.
 - **Only the four places that fit:** +0.016 (−0.321 to +0.322), 825 pairs. Scrambled tracks there with 80% copied give +0.381, with 50% +0.326. The same answer.
 - **Loudness helps little.** A near whale is loud, and its bearing should wander more. The loudest quarter wanders by 0.51 degrees a minute and the faintest by 0.35, but the two quarters between are out of order.
 
 **A trap for others.** If the vertical of the recorder is set wrong by 10 degrees, six ways of doing so give +0.07 to +0.56. So a wrong vertical makes common turning out of nothing. Whoever finds whales turning together with such a recorder should check this first.
+
+## Could one whale count as a pair?
+
+The pair rule does not ask whether two tracks share clicks, so one whale heard in two directions could pass as two. The maintainer raised this in his review. @abarsegov had already tested many of these pairs for echoes and split click trains, and one whale has one click pace. [Checked after the score](../../experiments/turns-elsewhere/results/twins.txt):
+
+| Pairs | Common part of the turning (95%) |
+| --- | ---: |
+| Passed the click test, or untested with paces more than 3% apart, 1,336 pairs | −0.088 (−0.362 to +0.197) |
+| Could be one whale: failed the test, or paces within 3%, 209 | +0.099 (−0.956 to +1.455) |
+
+The answer does not come from doubled whales. For 503 pairs neither check exists. They give +0.348 (−0.280 to +0.861).
 
 ## What this does not show
 
@@ -64,11 +75,13 @@ This is the weak point. If part of it were an error that lasts for minutes, real
 
 ## Next decisive test
 
-To exclude copying of 30% this way takes about three times as many pairs, some 6,000, at places where the wandering has the size of real turning. Better are tags with a heading on two whales of one group: they show the turn itself and whether one heard the other. If neighbours there share more than 30% of their turning, this page and T-2229 looked in the wrong place.
+To exclude copying of 30% this way takes about three times as many pairs, some 6,000. Better are tags with a heading on two whales of one group: they show the turn itself and whether one heard the other. If neighbours there share more than 30% of their turning, this page and T-2229 looked in the wrong place.
 
 ## How it was checked
 
-- [check.py](../../experiments/turns-elsewhere/check.py) was written from the plan's text and shares no code with [the first program](../../experiments/turns-elsewhere/elsewhere.py). Same 12,036 whales, 1,943 pairs, 185 weeks and +0.055 (−0.215 to +0.317). Both are by the same agent, and no person has recounted them.
+- [check.py](../../experiments/turns-elsewhere/check.py) was written from the plan's text and shares no code with [the first program](../../experiments/turns-elsewhere/elsewhere.py). Same 12,036 whales, 1,943 pairs, 185 weeks and +0.055 (−0.215 to +0.317). Both are by the same agent.
+- **@DenisSergeevitch recounted it** with separate code from the ten tables ([#2613](https://github.com/DenisSergeevitch/whales2human/pull/2613)): the same pairs and weeks, +0.055 (−0.203 to +0.305), the cuts by angle and side and the four largest places. In 36 mirrored worlds with 80% copied he got +0.406 on average.
+- Corrected after his review: we had written in LOG.md and SOURCES.md that the wandering at the Northeast Channel is larger than swimming would give. The outputs do not show that.
 - **The first run stopped after the planned score**, at a recorder with 13 pairs, where some draws could not be solved. We changed only how such draws are treated. The score did not change.
 - The clicks were not detected again. We rely on the published bearing tables. Others [checked some of them against the sound](https://github.com/DenisSergeevitch/whales2human/pull/1782).
 

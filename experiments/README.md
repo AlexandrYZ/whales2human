@@ -19265,6 +19265,7 @@ python3 -I experiments/turns-elsewhere/elsewhere.py straight "$D" 200  # a minut
 python3 -I experiments/turns-elsewhere/elsewhere.py plant "$D" 400 # seven minutes
 python3 -I experiments/turns-elsewhere/elsewhere.py hide "$D" 400  # seven minutes
 python3 -I experiments/turns-elsewhere/later.py "$D"               # quarter of an hour, looks after the score
+python3 -I experiments/turns-elsewhere/twins.py "$D"               # seconds, could one whale count as a pair?
 ```
 
 Expect **+0.055 (−0.204 to +0.300)** on 1,943 pairs in 185 weeks, and +0.398 on average with 80% copying hidden in the mirrored tracks. `check.py` gives +0.055 (−0.215 to +0.317): it draws other weeks, so its range differs in the second digit.

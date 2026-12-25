@@ -317,7 +317,7 @@ def fit(where):
     print("supply, no product looked at")
     for x in (None, *PLACE):
         m = np.ones(len(i), bool) if x is None else d["place"][i] == x
-        print(f"  {PLACE.get(x, 'all'):28s} {m.sum():5d} pairs, {len({d['names'][q][:2] for q in i[m]}):4d} recordings, {len(set(zip(d['place'][i[m]], d['day'][i[m]]))):3d} days, {len(set(d['week'][i[m]])):3d} weeks")
+        print(f"  {PLACE.get(x, 'all'):28s} {m.sum():5d} pairs, {len({d['names'][q][:2] for q in i[m]}):4d} recordings or pieces, {len(set(zip(d['place'][i[m]], d['day'][i[m]]))):3d} days, {len(set(d['week'][i[m]])):3d} weeks")
 
 
 # ------------------------------------------------------------------ the score
