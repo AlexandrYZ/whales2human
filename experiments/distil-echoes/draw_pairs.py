@@ -35,7 +35,7 @@ def main(path, out, title, table=None):
         if Q: rows += [(None, f"{name} ({len(Q)})")] + [(r, None) for r in Q]
     echo = {(r["deployment"], r["file"], round(float(r["start"]) + (0 if float(r["lag_ms"]) < 0 else float(r["apart_ms"]) / 1e3), 3)) for r in R if r["group"] in ("surface", "either")}
     for r in R:
-        if r["group"] in ("two", "row", "part") and any((r["deployment"], r["file"], round(float(r["start"]) + x, 3)) in echo for x in (0., float(r["apart_ms"]) / 1e3)): r["reason"] += "; one of the two is an echo from above"
+        if r["group"] in ("two", "row", "part") and any((r["deployment"], r["file"], round(float(r["start"]) + x, 3)) in echo for x in (0., float(r["apart_ms"]) / 1e3)): r["reason"] += "; one is an echo from above"
     if table:
         with open(table, "w", newline="") as f: W = csv.DictWriter(f, "deployment file start apart_ms lag_ms first_db second_db group reason".split(), extrasaction="ignore", lineterminator="\n"); W.writeheader(); W.writerows(r for r, _ in rows if r)
     n = len(rows); fig, ax = plt.subplots(figsize=(13, .27 * n + 1.9), dpi=110); far = 1500
@@ -48,7 +48,7 @@ def main(path, out, title, table=None):
         ax.text(far + 20, y, r["reason"], fontsize=8.8, color=INK, va="center"); ax.text(-20, y, f"{r['deployment']}  {r['file'][-15:].split('.')[0]}  {float(r['start']):.0f} s", fontsize=8, color=SOFT, va="center", ha="right")
     ax.set_xlim(-20, far); ax.set_ylim(-n + .3, 1.2); ax.set_yticks([]); ax.set_xticks(range(0, far + 1, 250)); ax.tick_params(colors=SOFT, labelsize=9); ax.set_xlabel("ms after the first click", color=SOFT, fontsize=9.5)
     for s in ("top", "left", "right"): ax.spines[s].set_visible(False)
-    ax.spines["bottom"].set_color("#c9c8c2"); fig.subplots_adjust(left=.235, right=.70, top=1 - 1.25 / (.27 * n + 1.9), bottom=.55 / (.27 * n + 1.9))
+    ax.spines["bottom"].set_color("#c9c8c2"); fig.subplots_adjust(left=.2, right=.665, top=1 - 1.25 / (.27 * n + 1.9), bottom=.55 / (.27 * n + 1.9))
     h = .27 * n + 1.9; fig.text(.012, 1 - .33 / h, title, fontsize=14, fontweight="bold", color=INK, va="center"); fig.text(.012, 1 - .68 / h, "Each row is one pair of calls, each stroke one click.", fontsize=10.5, color=INK, va="center")
     fig.text(.012, 1 - .98 / h, "▌", fontsize=10, color=FIRST, va="center"); fig.text(.024, 1 - .98 / h, "the call that begins first", fontsize=10, color=INK, va="center"); fig.text(.19, 1 - .98 / h, "▌", fontsize=10, color=LATER, va="center"); fig.text(.202, 1 - .98 / h, "the later one. An echo repeats the row above it, moved a little to the right.", fontsize=10, color=INK, va="center")
     fig.savefig(out, facecolor="white"); plt.close(fig); Image.open(out).convert("RGB").quantize(64).save(out); print({g: sum(r["group"] == g for r in R) for g, _ in GROUPS})
