@@ -55465,3 +55465,6 @@ python3 -I $E/mates.py worlds 100 7 "halves 2 km apart,boat stays with a cluster
 
 Expect `mates 52.6, non-mates 46.4, difference +6.2 (-11.1 to +23.4)` and `VERDICT: no`. The made-up seas take over an hour in all, the rest some minutes. Their label "yes, beyond habit" in `worlds.txt` was renamed by hand before the score. `after.txt` and `check.txt` say "each pair one vote" in places: that is each pair of dives. Fixed seeds, no other manual step.
 
+## T-2844 Follow-up · Matching date and departure gap
+
+[#3078](https://github.com/DenisSergeevitch/whales2human/pull/3078) · [plan](recheck-dive-mate-gap-support/plan.md) · [result and replay](recheck-dive-mate-gap-support/result.md). With Python 3.11+, substitute the original S1645B workbook for `PHOTOS` and run `python -I experiments/recheck-dive-mate-gap-support/score.py PHOTOS` and `python -I experiments/recheck-dive-mate-gap-support/check.py PHOTOS`. Both produce 4.0% joint coverage and bounds of −44.5 to +51.5 points on the 111 reused dates.
