@@ -29,9 +29,20 @@ The shape is the one seen at Blake Escarpment: alike within an hour or so, much 
 
 All other checks in the plan are too thin to say anything ([output](after.txt)). The plan also listed 1.5 to 6 hours and three days with the far rule. Those are empty, and could not be otherwise: a whale swims 10.8 km in 1.5 hours at 2 m/s, and no two places of one site here are more than 8 km apart.
 
+## On the depths placed again, added after the score
+
+[#3016](../upright/README.md) of @abarsegov, merged after our score, places the same whales with another person's shape and vertical of the recorders. On its [table](../upright/elsewhere.csv) ([program](vertical.py), [output](vertical.txt)), no vote:
+
+| Same test | Plain, widened | Less the spot, widened | Whales, station-days |
+| --- | --- | --- | --- |
+| Planned partners | +0.25 (−0.15 to +0.75) | +0.36 (−0.15 to +1.01) | 75 and 67, 15 |
+| Without the far rule | +0.36 (+0.17 to +0.60) | +0.48 (+0.24 to +0.76) | 511 and 466, 61 and 57 |
+
+The scores are a little higher and the answer is the same: undecided.
+
 ## Limits
 
-- Two small sites of one project. Depths come from echoes. Open pull requests [#2967](https://github.com/DenisSergeevitch/whales2human/pull/2967) and [#3016](https://github.com/DenisSergeevitch/whales2human/pull/3016) place them again from the sound; we used the table in `main`.
+- Two small sites of one project. Depths come from echoes. The plan used the published table. [#3016](../upright/README.md) has since placed the depths again, see below; [#2967](https://github.com/DenisSergeevitch/whales2human/pull/2967) is still open.
 - The far rule leaves little: recorders hear hunting whales within a few kilometres.
 - **What would settle it:** a recorder array that hears farther, or much more time at these two sites. Nothing here shows that one whale listens to another.
 
@@ -44,6 +55,7 @@ python3 hour.py power     # power.txt
 python3 hour.py score     # score.txt
 python3 hour.py after     # after.txt
 python3 -I recount.py     # recount.txt
+python3 vertical.py       # vertical.txt, added after the score
 ```
 
 Needs numpy. Under a minute in all. Input: [`elsewhere.csv` and `escarpment.csv`](../depth-elsewhere/) of [#2559](https://github.com/DenisSergeevitch/whales2human/pull/2559) by @abarsegov, checksums in [`hour.py`](hour.py).
