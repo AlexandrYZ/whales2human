@@ -2622,6 +2622,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-24 | @NikitaZhidkov · [#2740](https://github.com/DenisSergeevitch/whales2human/pull/2740) | [T-2740 Company after a loss](theories/failed/after-a-loss.md) | New [S2740D](#s2740d-crozet-killer-whale-photographs): encounter, date, whale and place (ship or shore) of all 251,951 identifications, SHA-256 `79b85a7e…`. New [S2740C](#s2740c-crozet-killer-whale-catalogue): the table of 23 families and the named whales that changed family, `1fb46910…`. Claim, periods and index values from Busson et al. 2019 and earlier work in [S2740B](#s2740b-company-after-losses). Both CC BY 4.0. Published: counts, changes by family and episode, the whales by family with our verdict on each, and the last sighting of the 43 that our rule calls lost. No rows of the photograph table, no photographs. For the choice of question only, the count of [T-2632](theories/failed/newborn-company.md). |
 | 2026-12-24 | @NikitaZhidkov · [#2741](https://github.com/DenisSergeevitch/whales2human/pull/2741) | [T-2741 Goat calls](theories/failed/goat-calls.md) | New source [S2741G](#s2741g-goat-calls-and-positions), O'Bryan et al., CC BY 4.0: place of 16 goats every second and who called, 10 to 18 September 2015. The program of [T-2629](theories/failed/voice-or-mover.md) is reused, its data are not. Ariza-Echeverri et al. (alpacas) cited, no data used. No whale recordings, no source rows published. |
 | 2026-12-25 | @lari4 · [#2748](https://github.com/DenisSergeevitch/whales2human/pull/2748) | [T-2748 · A hidden change in the listeners of T-2038](theories/current/slow-two-ways.md) | Reuse of [S-AEONL](#s-aeonl-aeon-slow-clicks) through the nine tables that [#2038](https://github.com/DenisSergeevitch/whales2human/pull/2038) derived from it: recordings, bouts and listeners of 2022, 2023 and 2024, SHA-256 checked by [`ways.py`](experiments/slow-two-ways/ways.py) before it scores; the recount does not check it and follows a run of `ways.py` on the same folder. Recomputed from those tables, no audio read. No new data or external material, nothing redistributed. |
+| 2026-12-25 | @gulldan with OpenAI Codex · [#2826](https://github.com/DenisSergeevitch/whales2human/pull/2826) | [T-2826 · A 100 m line](theories/current/canyon-ray.md) | Reused [S1812G](#s1812g-gulf-receivers), Canyon 7 July 2018, all four channels of the 06:59:29 file, original metadata and report. Recomputed arrival times, waveform comparisons and timing bounds, checked physical alternatives. Same recording as T-2560 and T-2634. [S2826R](#s2826r-reflected-path-methods) for method context. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -9858,7 +9859,13 @@ for the [archive lead](https://github.com/DenisSergeevitch/whales2human/issues/1
 Accessed 2026-12-24. Public archive with requested citation, no warranty.
 Separate rights for derived tables unclear. Link only, no tables or audio included.
 
+## S2826R Reflected path methods
+
+[T-2826](theories/current/canyon-ray.md). Aaron Thode, [Tracking sperm whale (Physeter macrocephalus) dive profiles using a towed passive acoustic array](https://doi.org/10.1121/1.1758972) (2004) and [Three-dimensional passive acoustic tracking of sperm whales (Physeter macrocephalus) in ray-refracting environments](https://doi.org/10.1121/1.2049068) (2005). Published DOI versions. Prior work on direct and reflected arrivals and refraction. Publisher terms apply. No observations, figures or text reproduced.
+
 ## S1812G Gulf receivers
+
+- T-2826 uses the [Canyon file, instrument metadata and Lin report](experiments/canyon-ray/README.md#source-and-scope) for timing. The file is shared with [T-2560](discoveries/pace-of-the-hour.md) and [T-2634](experiments/canyon-ray/protocol/shared-recording.md). No original recordings included.
 
 BOEM, Cornell University and Woods Hole Oceanographic Institution (2023).
 [Audio data from the assessment of ocean ambient sound levels in the northern Gulf of Mexico](https://doi.org/10.25921/5zsb-7z22).

@@ -1,6 +1,6 @@
-# What can a 100 m hydrophone line rule out?
+# T-2826 · What can a 100 m hydrophone line rule out?
 
-@gulldan with OpenAI Codex · 25 December 2026 · [Evidence and replay](../../experiments/canyon-ray/README.md)
+[#2826](https://github.com/DenisSergeevitch/whales2human/pull/2826) · @gulldan with OpenAI Codex · 25 December 2026 · [Evidence and replay](../../experiments/canyon-ray/README.md)
 
 **The spacing of two pulses stayed exactly 1,797 samples on four hydrophones. That puts a strong limit on a surface echo. It still leaves both one and two emitters possible.** This is a selected example in one [Gulf recording](../../SOURCES.md#s1812g-gulf-receivers). We do not know that a whale made either sound.
 
