@@ -36,8 +36,23 @@ Under uniform multiplicative tempo scaling, the relative variability `SD(ln ICI_
 | **`G3` (`even`, ratio `<= 1.5`)** | **`+0.0339`** (`0.5359`, 64 d) | `+0.3033` (`0.5000`, 2 d) | **`-0.0424`** (`0.3969`, 48 d) | `-0.2769` (`0.2500`, 7 d) |
 | **`G3` (`uneven`, ratio `> 1.5`)** | **`-0.4058`** (`0.0001`, 70 d) | `-0.2109` (`0.0977`, 9 d) | **`-0.2612`** (`0.0001`, 52 d) | `+0.0024` (`0.9902`, 10 d) |
 
+### Post-Hoc Uneven Split by Closing vs. Opening Gap Length (Added 2026-12-25 After Review)
+
+*Chosen after seeing the frozen results above.* Splitting uneven cells (`G3_uneven`) by whether the median closing gap exceeds the median opening gap (`closing > opening`) or is shorter (`closing < opening`):
+
+| Dataset | Subset | Dates | Cells | Codas | `v_bar` | `p_date` | 95% Date Bootstrap CI |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| `S02` | `closing > opening` | 67 | 156 | 3,318 | `-0.4381` | `0.0001` | `[-0.6036, -0.2812]` |
+| `S02` | `closing < opening` | 12 | 14 | 300 | `+0.0138` | `0.9453` | `[-0.3553, +0.3932]` |
+| `S782M` | `closing > opening` | 9 | 14 | 235 | `-0.2109` | `0.0977` | `[-0.4266, -0.0199]` |
+| `S01` | `closing > opening` | 5 | 6 | 82 | `-0.4094` | `0.1875` | `[-0.7538, -0.0133]` |
+| `S01` | `closing < opening` | 52 | 70 | 4,071 | `-0.2428` | `0.0003` | `[-0.3494, -0.1359]` |
+| `S01` | `1+1+3` only (`closing < opening`) | 48 | 51 | 3,489 | `-0.3048` | `0.0001` | `[-0.4093, -0.1858]` |
+| `S19A` | `closing < opening` | 10 | 18 | 808 | `-0.0044` | `0.9727` | `[-0.3661, +0.3728]` |
+| `S19A` | `1+1+3` only (`closing < opening`) | 10 | 14 | 746 | `+0.0191` | `0.9668` | `[-0.4229, +0.5576]` |
+
 ## 4. Interpretation and Next Evidence Needed
 
 1. **No universal opening-vs-closing asymmetry in even codas:** Across `64` Pacific dates (`6,499` codas) and `48` Dominica dates (`2,106` codas), regular (`even`) codas show near-zero opening-vs-closing relative variability difference (`+0.0339` and `-0.0424`, both `p > 0.39`), arguing against a universal pacemaker-drift or onset-jitter law.
-2. **Architecture-dependent asymmetry in uneven codas:** The negative primary effect in `S02` and `S01` comes almost entirely from `uneven` codas (`-0.4058` and `-0.2612`, both `p = 0.0001`), where `ICI_1` and `ICI_m` differ in baseline duration (e.g., end-lengthened types where a shorter opening gap carries larger relative jitter under an additive timing/marking error floor). Notably, single-wearer `S19A` (dominated by `1+1+3` codas, which have a long opening gap and short closing gap) shows `+0.0024` (`p = 0.9902`) on uneven codas.
-3. **What would settle this:** Separate uneven codas by whether `ICI_m > ICI_1` (end-lengthened) vs. `ICI_1 > ICI_m` (front-lengthened) on independent localized single-caller recordings outside Dominica (`>= 15` dates per class) to test whether relative variability tracks gap length (additive jitter floor) rather than serial position (opening vs. closing).
+2. **A fixed timing floor fits `S02` but is contradicted by `S01`, leaving the cause open:** In `S02`, `156/170` uneven cells are end-lengthened (`closing > opening`: `-0.4381`, `p = 0.0001`) while front-lengthened cells are near zero (`+0.0138`, `12` dates), consistent with a longer gap having lower relative variability. However, **`S01` contradicts a simple additive timing floor**: `70/76` uneven cells (`4,071/4,153` codas) have a **shorter** closing gap (`closing < opening`), where an additive floor would predict a *positive* log-ratio, yet `S01` is strongly negative (`-0.2428`, `p = 0.0003`; `1+1+3` alone `-0.3048`, `p = 0.0001`, 51 cells). Moreover, single-wearer `S19A` is also dominated by `1+1+3` (`14/19` uneven cells) yet gives near zero (`+0.0191`, `p = 0.9668`, CI `[-0.4229, +0.5576]`), disagreeing with `S01`'s `-0.3048` (though its wide CI spans `-0.30`).
+3. **What would settle this:** Independent localized single-caller recordings (`>= 15` dates per class) separating `closing > opening` vs. `closing < opening` uneven coda types to determine why Dominica `1+1+3` shows lower relative closing-gap variability in `S01` but not in `S19A` tag wearers, and to separate gap-length effects from coda-type-specific timing control.
