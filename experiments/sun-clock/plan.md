@@ -154,3 +154,10 @@ python3 -I experiments/sun-clock/sunclock.py INPUTS trials 200 7
 python3 -I experiments/sun-clock/sunclock.py INPUTS controls
 python3 -I experiments/sun-clock/sunclock.py INPUTS score
 ```
+
+## Notes after the score (25 December 2026)
+
+- **A mistake in the plan.** T-2769 does not use the Hawaiian table. It only names it as one that it left alone. So no published page had taken that table for universal time. The assumption was ours.
+- First version of this plan (`071e5452d`) went out with four places not yet filled in. `0ada1b3a2` filled in the numbers of the trials. No rule changed, and no hour of day had been looked at.
+- Each date of a ship survey was drawn again, not each week, because a survey lasts two to eight weeks.
+- `after.py`, `starts.py` and `first_files.py` were written after the score.
