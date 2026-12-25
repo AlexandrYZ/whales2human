@@ -4677,6 +4677,8 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 
 
+2026-12-25 · @sergey-nechaev · [#2764](https://github.com/DenisSergeevitch/whales2human/pull/2764) · No discovery changed and the progress bar is unchanged. [Synchrony build-up](theories/failed/sync-buildup.md#one-conversation-as-one-exchange) (T-1002) took three recordings of 2 March 2015 as one exchange each, and they hold 37 conversations. With these apart both ways of counting read decay. That is a hint, since random cuts do the same in 2 of 20 tables, and the prediction still fails. Small corrections on four other pages of ours change no result.
+
 2026-12-24 · @NikitaZhidkov · [#2663](https://github.com/DenisSergeevitch/whales2human/pull/2663) · No discovery changed and the progress bar is unchanged. [Size of a playback test](theories/current/playback-size.md) is a design calculation with made-up answers in reused Dominica records. Nothing was played and no response was scored, so no listener check passes or falls.
 
 2026-12-24 · [#2671](https://github.com/DenisSergeevitch/whales2human/pull/2671) · No discovery changed and the progress bar is unchanged. [Is the "other" whale the same whale, read wrongly?](theories/current/surely-other.md) An audit of the open #2310 on its own tables, undecided by its plan. How much of the link between different whales misreading makes is not known: the tracker keeps no two whales on one bearing at the same time, as @siriusfreak found. Where both were heard the link is clear only in 2022. Hour of the day and loudness carry a part, seen after the score.
