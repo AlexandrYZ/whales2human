@@ -39,7 +39,7 @@ Three stories predict different things.
 
 For all dives pooled the clock is left standing and a strong form of giving up is not seen. That does not prove the clock.
 
-[T-1492](feed-and-stay.md) asked how the number of buzzes by minute 20 goes with the minutes left, and found nothing sure. [T-1420](caller-ascent.md) tried a whale's own click timing against its ascent, [#2893](https://github.com/DenisSergeevitch/whales2human/pull/2893) (open) its dive clock against its last click, [T-571](final-buzz.md) a companion's lull against the last buzz. We found no earlier track that scored a whale's own minutes without a buzz against its own last climb.
+[T-1492](../failed/feed-and-stay.md) asked how the number of buzzes by minute 20 goes with the minutes left, and found nothing sure. [T-1420](../failed/caller-ascent.md) tried a whale's own click timing against its ascent, [#2893](https://github.com/DenisSergeevitch/whales2human/pull/2893) (open) its dive clock against its last click, [T-571](../failed/final-buzz.md) a companion's lull against the last buzz. We found no earlier track that scored a whale's own minutes without a buzz against its own last climb.
 
 ## How
 
@@ -81,6 +81,7 @@ On made-up climbs laid over the real spacing of buzzes a doubling is found in **
 - 130 of the 354 last climbs start from less than 80% of the deepest point: some whales go up, hunt on in shallower water and surface from there.
 - The Norwegian whales are presumably grown males at a feeding ground, judged by the study teams from size and place. The Dominica whales belong to families.
 - What the marks for sonar and other whales mean was read in the paper on the 2019 tags. For the older table we take the same meaning from the names.
+- The 2019 table lost buzz marks of two whales, sw19_244a and sw19_255b, as @sergey-nechaev shows in [#2964](https://github.com/DenisSergeevitch/whales2human/pull/2964). Thirteen of our 433 dives are touched, but only 5 of our 354 climbs, because a dive without any mark is not scored. Without these dives the result is ×0.95 (0.60 to 1.53), without both whales ×0.99 (0.62 to 1.60) ([output](../../experiments/no-catch-no-stay/lost_marks.txt), after the score).
 
 ## Next test
 
