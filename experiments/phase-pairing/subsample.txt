@@ -72,3 +72,59 @@ finest grid: n top right wrong abstain false always
 minute 59 20 4 11 12 17 12 20
 minute 63 7 3 5 6 3 5 7
 disjoint 5 0 1 5 4 4 5
+Subtract swapped agreement from each candidate score
+track 303 adjacent 386 five 327
+grid per sample, adjacent wins, cutoff, top, right, wrong, abstain, false
+1 261.0 0.193017 162 65 25 564 30
+2 279.0 0.216634 170 11 1 642 3
+4 299.0 0.206806 183 22 2 630 3
+8 303.0 0.210395 180 22 3 629 4
+16 303.0 0.210154 178 22 3 629 4
+32 303.0 0.209950 179 22 3 629 4
+64 303.0 0.210093 179 22 3 629 4
+continuous: adjacent 303 303 top 178 179 right 22 22 false 4 4
+budget 49 monotone lower grid upper 245 247 256
+finest grid: n top right wrong abstain false always
+minute 114 4 3 0 0 8 0 4
+minute 115 28 14 0 0 56 0 28
+minute 116 5 3 0 0 10 0 5
+minute 117 34 12 0 0 68 0 34
+minute 122 75 56 2 1 147 1 75
+minute 125 65 40 14 2 114 3 65
+minute 126 80 31 0 0 160 0 80
+minute 127 36 20 6 0 66 0 36
+disjoint 66 35 5 1 126 1 66
+track 306 adjacent 295 five 274
+grid per sample, adjacent wins, cutoff, top, right, wrong, abstain, false
+1 187.0 0.193017 144 54 24 470 28
+2 235.0 0.216634 158 36 4 508 6
+4 242.0 0.206806 155 41 6 501 9
+8 241.0 0.210395 154 41 5 502 8
+16 241.0 0.210154 156 41 5 502 9
+32 241.0 0.209950 155 41 5 502 9
+64 241.0 0.210093 155 41 5 502 9
+continuous: adjacent 241 241 top 154 155 right 41 41 false 9 9
+budget 41 monotone lower grid upper 184 187 193
+finest grid: n top right wrong abstain false always
+minute 127 47 24 4 0 90 0 47
+minute 128 46 29 6 0 86 1 46
+minute 129 73 40 11 1 134 2 73
+minute 130 83 52 16 3 147 4 83
+minute 131 25 10 4 1 45 2 25
+disjoint 54 35 6 0 102 1 54
+without 19 269 152 41 5 492 9 269
+track 671 adjacent 37 five 27
+grid per sample, adjacent wins, cutoff, top, right, wrong, abstain, false
+1 32.0 0.190487 10 3 2 49 3
+2 30.0 0.162020 7 5 5 44 5
+4 32.0 0.168832 11 5 2 47 4
+8 33.0 0.168370 10 5 2 47 4
+16 33.0 0.169026 11 5 2 47 4
+32 33.0 0.169045 10 5 2 47 4
+64 33.0 0.169104 10 5 2 47 4
+continuous: adjacent 33 33 top 9 11 right 5 5 false 4 4
+budget 4 monotone lower grid upper 16 17 25
+finest grid: n top right wrong abstain false always
+minute 59 20 8 5 1 34 3 20
+minute 63 7 2 0 1 13 1 7
+disjoint 5 0 1 1 8 1 5
