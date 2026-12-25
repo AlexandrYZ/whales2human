@@ -1,4 +1,4 @@
-MIX: errors behind it by class {'0': 328, 'A': 173, 'B': 17} median 3.5 km, over 16 km 14%, over 40 km 3.6%
+MIX: errors behind it by class {'0': 328, 'A': 173, 'B': 17} median 3.4 km, over 16 km 14%, over 40 km 3.5%
 
 T-2418
   made up, lost whales meet by accident only: ratio 1.01, with error 0.98
@@ -27,6 +27,7 @@ HOW FAR A POSITION STICKS OUT from the line between its neighbours, both 4 to 36
   GPS tracks, no error                                 whales 13, median 12.9 km (11.1 to 14.4), over 16 km 36.6% (30.2 to 43.2), over 30 km 6.0% (4.7 to 8.4), over 40 km 1.9% (1.1 to 2.9)
   GPS tracks, low positions are class 0 (plan)         whales 13, median 14.6 km (13.2 to 16.0), over 16 km 44.3% (38.3 to 50.0), over 30 km 9.4% (7.9 to 11.7), over 40 km 2.8% (2.2 to 3.6)
   GPS tracks, low positions are 0, A and B (MIX)       whales 13, median 16.5 km (15.2 to 17.8), over 16 km 51.9% (47.4 to 56.6), over 30 km 16.9% (16.1 to 18.8), over 40 km 7.3% (6.7 to 8.1)
+  GPS tracks, the same, class B of the Mk10 tag        whales 13, median 14.8 km (13.2 to 16.3), over 16 km 45.5% (39.2 to 51.2), over 30 km 9.9% (8.1 to 12.3), over 40 km 3.1% (2.3 to 3.9)
 
 T-2551, BAHAMAS FROM ELLIPSES. True error against the size of the ellipse in the Gulf of Mexico, by class {'0': 0.28, '1': 1.09, '2': 1.3, '3': 1.33}
  ellipses as given, 920 positions
