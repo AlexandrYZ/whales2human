@@ -4292,6 +4292,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1593](https://github.com/DenisSergeevitch/whales2human/pull/1593). No discovery changed. [Codas and staying, nine other tags](theories/failed/next-move-again.md) scores the frozen coda forecast of T-1577 on nine tags that did not suggest it. Not repeated (+.0002 bits, p .196; +.0046, p .23 with weights corrected after review), but the test was blind there: a coda in 6 of 48 rests, 0.2 departures expected after a coda, power about 1%. T-1577 is neither supported nor refuted. No progress check moves.*
 
+2026-12-25 · @weals-theater · [#2870](https://github.com/DenisSergeevitch/whales2human/pull/2870) · No discovery changed. [T-2870](theories/current/dive-transfer.md) tests a conditional depth baseline on two campaigns. No sound or recipient evidence.
+
 2026-12-25 · @weals-theater · [#2863](https://github.com/DenisSergeevitch/whales2human/pull/2863) · No discovery changed. [T-2863](theories/current/dive-risk.md) limits the interpretation of a conditional departure forecast on reused recordings. No recipient or independent progress check.
 
 *Reviewed 2026-12-22 in [#1658](https://github.com/DenisSergeevitch/whales2human/pull/1658). No discovery changed. [T02 · A change on the third opening](theories/current/third-contour.md) stops before testing movement. The proposed three-opening score can be reproduced by adding three pairwise functions on all recorded opportunities in this design. New balanced observations could distinguish them.*

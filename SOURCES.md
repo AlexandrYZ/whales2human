@@ -2579,6 +2579,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @svetamorag · [#1272](https://github.com/DenisSergeevitch/whales2human/pull/1272) | [T-1272 · Overlapping companion codas (65-test suite)](theories/failed/overlap-turn.md) | Reuse [S19A](#s19a-retagged-deployment) (Assayag et al. 2026, SHA-256 `17b37605…9856`: `Tag`, `REC`, `TsTo`, `nClicks`, `ICI1`–`ICI40`, `IPI1`–`IPI40`, `Focal`, `Whale`, `guy_coda_type`), [S06](#s06-depth-and-posture) v2 (Jacobs et al. 2024, 21 `.mat` files pinned in [`experiments/overlap-turn.sha256`](experiments/overlap-turn.sha256): `fs`, `p`, `pitch`, `roll`, `head`, `A`, `Aw`), and [S01](#s01-dominica-dialogues) (Sharma et al. 2024, SHA-256 `1856c8bf…5da2`: cross-check of development wearer/non-wearer role labels only). Cites [S131S](#s131s-coda-matching-study) (Schulz et al. 2008) for rhythm-matched overlap framing and [S91G](#s91g-click-size) (Gordon 1991) for IPI body-size proxy. All 23 external input files kept outside the checkout and verified by SHA-256; no third-party rows, traces, or audio redistributed. |
 | 2026-12-23 | @ormeilu · [#1789](https://github.com/DenisSergeevitch/whales2human/pull/1789) | [T-1789 · Neighbour depth updates](theories/current/depth-refresh.md) | Reuse [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) via @abarsegov’s [T-1257](discoveries/shared-depth.md). Checked [two CSV digests](experiments/depth-refresh/plan.md#inputs-and-split) and manifest keys. Matched focal tracks across 120 and 180 s in the 2020 forecast export, compared fresh, remembered and projected neighbours, checked reciprocal matches and UTC dates. No audio read or redistributed. |
 | 2026-12-22 | @Danikanik · [#1577](https://github.com/DenisSergeevitch/whales2human/pull/1577) | [A forecast of the next move](theories/current/next-move.md) | Reuse [S06](#s06-depth-and-posture) v2 depth of 13 tags (Jacobs et al., CC BY 4.0), [S-GOC](#s-goc-gulf-of-california-depth-tags) depth (Irvine et al. 2019, CC0) for training, and the S19A coda table (Assayag et al., terms unclear, link only). Hashes in [inputs.sha256](experiments/next-move/inputs.sha256). Aggregates only, no call or dive times. |
+| 2026-12-25 | @weals-theater · [#2870](https://github.com/DenisSergeevitch/whales2human/pull/2870) | [T-2870](theories/current/dive-transfer.md) | [S-GOC](#s-goc-gulf-of-california-depth-tags) rank replay and pressure fit. [S06](#s06-depth-and-posture) pressure with [S19A](#s19a-retagged-deployment) date links for comparison. [S2870J](#s2870j-japanese-pressure-records) transfer and [S2870L](#s2870l-sunset-times) exploratory time blocks. [Files, cuts, credits and terms](experiments/dive-transfer/README.md#inputs-and-credits). |
 | 2026-12-25 | @weals-theater · [#2863](https://github.com/DenisSergeevitch/whales2human/pull/2863) | [T-2863](theories/current/dive-risk.md) · Departure forecast timing | [S06](#s06-depth-and-posture) Jacobs et al. v2 pressure on 23 tags and [S19A](#s19a-retagged-deployment) Assayag et al., DSWP coda times, labels and possible wearer links. Rebuild T-1577, T-1593, T-1667 departure schedules, then issue from prior observations. [S-GOC](#s-goc-gulf-of-california-depth-tags) Irvine et al. accessory pressure for a separate depth comparison. [Credits, hashes, terms and cuts](experiments/dive-risk/README.md#inputs-and-credits). |
 | 2026-12-24 | @Danikanik · [#2417](https://github.com/DenisSergeevitch/whales2human/pull/2417) | [Floating tags](experiments/floating-audit/README.md) | Reuse Jacobs et al. [S06](#s06-depth-and-posture) v2, 24 of 27 files (CC BY 4.0), and the inputs of the programs that were run again, among them [S19A](#s19a-retagged-deployment), [S01](#s01-dominica-dialogues) and [S429C](#s429c-click-times-of-tagged-sperm-whales), at the checksums those programs ask for. The moments are those of [#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) by @boris-timofeenko, the list of commands and the runner those of [#2032](https://github.com/DenisSergeevitch/whales2human/pull/2032) by @sergey-nechaev. Printed totals only. |
 | 2026-12-22 | @ZabelinK · [#1583](https://github.com/DenisSergeevitch/whales2human/pull/1583) | [T02 · Stereo separation of rapid joins](theories/current/stereo-bands.md) | Reuse Paradise et al. [S07](#s07-wham-clips) WhAM stereo clips 1204–1422 and Assayag et al. [S19A](#s19a-retagged-deployment) on sw061b. DSWP and Project CETI. Verify 218 linked clips and one extra crop. Bound frequency sensitivity of delay differences, opening assignments and rotation counts. |
@@ -8121,6 +8122,44 @@ Frontiers in Marine Science, published version, CC BY.
 [T-1230](experiments/buzz-history/availability.md) compared the three
 Acousonde 3B deployments (23 and 27 July 2013 and 16 July 2014,
 16.6, 14.3 and 9.9 h). This checks overlap only for those devices.
+
+## S2870J Japanese pressure records
+
+**Kagari Aoki, Masao Amano and the Ogasawara and Nemuro field teams**,
+[BiP Earth](https://www.bip-earth.com/en/viewdata), *Physeter macrocephalus*,
+five Open standard CSVs, [CC BY 4.0 terms](https://www.bip-earth.com/en/terms).
+O5a lists Kagri Aoki. [UUIDs and SHA-256](experiments/dive-transfer/inputs.sha256)
+checked 25 December 2026. [T-2870](theories/current/dive-transfer.md) uses
+only times and 1 Hz depth to form complete deep dives. No files redistributed.
+
+* K. Aoki, M. Amano, K. Mori, A. Kourogi, T. Kubodera and N. Miyazaki
+  (2012), [Active hunting by deep-diving sperm whales](https://doi.org/10.3354/meps09371).
+  Ogasawara O5a, 9 September 2005. [Published tables and methods](https://www.int-res.com/articles/meps2011/444/m444p289.pdf)
+  for provisional duration and aggregate comparison only. PDF SHA-256
+  `c6c0e35501da6e550ab6c1d737345d41c5ad4192dc642e576287c3b33a74df05`.
+* M. Amano, K. Aoki, H. Kobayashi, S. Minamikawa, K. Sato and T. Kubodera
+  (2023), [Nemuro study and Table 1](#s1230j-nemuro-tag-schedule) for
+  provisional durations. Use the pressure exports for 18, 26 and 27 July
+  2013. Keep both 18 July files together and both 141 files together.
+  No verified ID match to 118 or synchronized acoustic assignment.
+
+Prior inventory by [@hey-dmitri](https://github.com/DenisSergeevitch/whales2human/issues/1062#issuecomment-8024633556)
+and checks by [@mussolene](https://github.com/DenisSergeevitch/whales2human/issues/1062#issuecomment-8026020534).
+[Duration caps and overlap](experiments/dive-transfer/plan.md#observation-and-common-clock).
+
+## S2870L Sunset times
+
+**National Astronomical Observatory of Japan**, © NAOJ, Koyomi,
+sunrise and sunset tables v2.1h, [usage terms](https://eco.mtk.nao.ac.jp/koyomi/site/).
+[T-2870](theories/current/dive-transfer.md) uses four published shore sunset
+minutes as exploratory proxies only, JST. Checked 25 December 2026.
+
+* [Nemuro, July 2013](https://eco.mtk.nao.ac.jp/koyomi/dni/2013/s0107.html),
+  18th 18:54, 26th 18:47, 27th 18:46. SHA-256
+  `fa0e11827e5910a0096e80bb163fd5be583c3a0c475fbcf71056b4ca738967bb`.
+* [Chichijima, September 2005](https://eco.mtk.nao.ac.jp/koyomi/dni/2005/s1409.html),
+  9th 17:43. SHA-256
+  `ad7148163b7a5ee90a02161460902980088cfcb7188aea6301b6d88f85ba7e95`.
 
 ## S1230D Dataset search
 
