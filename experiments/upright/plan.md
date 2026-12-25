@@ -37,3 +37,5 @@ The first scores are in ([page](README.md)), all four tests stood. Since then @l
 - **We expect** that all stand, as with our vertical, since the two are close. A failure would point to Wilmington.
 - **AMAR384** is in no test. Test 3 takes one coefficient from its published tracks, as before.
 - **Also made, for [another question](https://github.com/abarsegov/whales2human/tree/claude/which-animal):** tracks of AMAR384 with its four verticals.
+
+**Outcome, 17:24 UTC:** all four tests stand ([output](scores/new)). Widened for few days test 1 touches 0. The first scores are in [scores/first](scores/first).

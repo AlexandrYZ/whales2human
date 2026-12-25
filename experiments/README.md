@@ -7158,7 +7158,7 @@ cd ../depth-elsewhere
 python3 elsewhere.py score ../upright/elsewhere.csv
 ```
 
-Expect +0.34 (+0.09 to +0.70), widened -0.05 to +0.90, for the first test, and +0.42 (+0.23 to +0.61) and HELD for the last. The commands from the click tables are on the page.
+Expect +0.35 (+0.11 to +0.70), widened -0.00 to +0.87, for the first test, and +0.38 (+0.22 to +0.55) and HELD for the last. The commands from the click tables are on the page.
 
 ## Two-buoy pace test
 
