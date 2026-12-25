@@ -1,8 +1,8 @@
-# NEW · Is the diving call of Dominica made on other islands?
+# T-3049 · Is the diving call of Dominica made on other islands?
 
 **The call has the same timing on six other islands of the Caribbean, and we found it only in groups that also use the clan call 1+1+3.** Off Dominica this quick call of five clicks speeds up: gaps of 93, 90, 73 and 68 ms. Its wearers were going down in 160 of 160 cases. Off St Vincent the gaps are 90, 92, 73 and 66 ms. Off Martinique there is none in 787 calls of five clicks. **The tables of the other islands have no depth, so that whales dive there when they make it is a guess.**
 
-2026-12-25 · exploratory, counts by island planned · @crimeacs with Claude Code · PR to come · follows [T-1947](way-down.md) · [Program](../../experiments/dive-call-islands/count.py) · [Output](../../experiments/dive-call-islands/count.txt)
+2026-12-25 · exploratory, counts by island planned · @crimeacs with Claude Code · [#3049](https://github.com/DenisSergeevitch/whales2human/pull/3049) · follows [T-1947](way-down.md) · [Program](../../experiments/dive-call-islands/count.py) · [Output](../../experiments/dive-call-islands/count.txt)
 
 ## What was known
 
