@@ -102,6 +102,10 @@ Rules 1 to 3 stay as they are.
 
 **On sound that we knew, so a try and no rule.** Nobody has looked at the hours of the test yet. [clean.py](clean.py) presses each named echo of a call down to the noise around it, from .8 ms before its lag to 13 ms after it, and writes the recording again. [before_after.py](before_after.py) does this for all 98 stretches of the Gulf that hold one of the 114 known pairs, and lets the call finder listen before and after. Of 61 echoes that it had listed as calls 1 is left, and 4 scraps of echoes are new. All 181 calls are still there ([before_after.txt](before_after.txt)).
 
+## Note of 13:39 UTC: limits by days
+
+Still nobody has looked at the hours of the test. The plan draws whole recordings for job 1. Its 34 overlapping pairs come from 24 recordings, but from 14 days only, and one day has 9 of them. So we count its limits by days as well, and for all rules we show how much wider they get where few days weigh much, as @cheack and @abarsegov do in [#2716](https://github.com/DenisSergeevitch/whales2human/pull/2716) and [#2969](https://github.com/DenisSergeevitch/whales2human/pull/2969) ([days.py](days.py)). For job 1 that gives .38 to .80 by days and .28 to .92 widened, so one in three lies inside the widened limits. **The verdicts follow the rules above. The wider limits stand beside them.**
+
 ## Run it
 
     export KEEP=levels PACIFIC=pacific-work            # as in ../seabed-copy
