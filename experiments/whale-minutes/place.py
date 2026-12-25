@@ -2,6 +2,7 @@
 
   python3 place.py arms OUT [RECORDER ...]    from what listen.py kept: the lengths of the three arms, for the columns x_cm, y_cm and up_cm of recorders.csv
   python3 place.py lean OUT [RECORDER ...]    then: how far each recorder leans, for the columns lean and toward
+  python3 place.py trial                      how far off are the places of made-up whales?
 
 Depth and range are two unknowns, so one of the three things is left over to check the place. The lean is the one with which click, echo and delay fit best over all whales
 of a recorder. Trains of clicks with their echoes: lander.whales of @abarsegov. That echoes can be checked by their height is his idea too (#2272)."""
@@ -17,6 +18,7 @@ from listen import far, lander
 from scipy import optimize
 
 LEAST = 8  # echoes in a minute
+LOWEST = 9.5  # degrees, middle height of clicks and echoes. Below it the whale is more than six times as far away as the recorder is deep, and its range would be a guess
 DEEPEST = 1500  # m. Some recorders stand on a slope, and the whales beside them can be deeper than they are
 
 
@@ -148,11 +150,32 @@ def arms(job):
     return f"{name:12s} {say(a)}: halves {say(odd)} and {say(even)}; loud clicks of the other half miss the speed of sound by {before:.1f}% with 50 cm, {now:.1f}% now; {len(tables)} recordings"
 
 
+def trial(bottom):
+    """Straight rays, heights wrong by 1.5 degrees together (bent rays, lean) and by 0.7 each, delays by 0.3 ms"""
+    g = np.random.default_rng(0)
+    print(f"recorder at {bottom:.0f} m")
+    for near, far_away in ((0.5, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 8), (8, 12)):
+        away, z = bottom * g.uniform(near, far_away, 1000), bottom * g.uniform(0.15, 0.95, 1000)
+        way, echo = np.hypot(away, bottom - z), np.hypot(away, bottom + z)
+        low, high = (np.degrees(np.arcsin(v)) + g.normal(0, 0.7, 1000) for v in ((bottom - z) / way, (bottom + z) / echo))
+        both = g.normal(0, 1.5, 1000)
+        depth, distance, _ = fits(low + both, high + both, (echo - way) / lander.C + g.normal(0, 3e-4, 1000), bottom)
+        a, b = 100 * abs(distance / away - 1), abs(depth - z)
+        middle, worst = np.nanmedian([a, b], 1), np.nanpercentile([a, b], 90, axis=1)
+        print(
+            f"  {near} to {far_away} times its depth away: range within {middle[0]:.0f}% (nine in ten {worst[0]:.0f}%), depth within {middle[1]:.0f} m ({worst[1]:.0f} m)"
+        )
+
+
 def kept(folder, name):
     return sorted((pathlib.Path(folder) / name).glob("*Z.npz"))
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["trial"]:
+        for bottom in (868.0, 460.0, 240.0):
+            trial(bottom)
+        sys.exit()
     step = {"arms": arms, "lean": leaning}.get((sys.argv[1:] or [""])[0])
     if not step or len(sys.argv) < 3:
         sys.exit(__doc__)

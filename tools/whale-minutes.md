@@ -47,10 +47,10 @@ duckdb.sql("select * from 'RELEASEURL/BLE2018-384.parquet' where recording = '20
 | `bearing` | where it is, degrees. **Zero is not north** but the arm of hydrophone 2, and the other level arm lies at 90. The recorders have no compass |
 | `turn` | how fast the bearing changes, degrees a minute |
 | `height` | degrees above the horizon of the recorder |
-| `depth`, `range` | how deep the whale is and how far away on the map, m. From the height of its clicks, the height of their echoes off the surface and the delay between the two. Empty if fewer than 8 echoes in the minute or if the three do not fit together within 3 degrees |
+| `depth`, `range` | how deep the whale is and how far away on the map, m. From the height of its clicks, the height of their echoes off the surface and the delay between the two. Empty if there are fewer than 8 echoes in the minute, if the three do not fit together within 3 degrees, or beyond six times the depth of the recorder |
 | `clicks`, `interval` | clicks heard, and the middle value of the steady intervals between them, s |
 | `steady` | number of steady intervals. #1978 and what builds on it use whales with 60 or more |
-| `uneven` | how much an interval differs from the one before, %. About 3 for a sperm whale. **Rows above 6 are doubtful and above 10 mixtures**: several whales in one direction, or chance rhythms in the clicks of dolphins ([why](../discoveries/crowd-pace.md)) |
+| `uneven` | how much an interval differs from the one before, %. About 3 for a sperm whale. **Do not use the pace of rows above 6.** Above 10 they are mixtures: several whales in one direction, or chance rhythms in the clicks of dolphins ([why](../discoveries/crowd-pace.md)) |
 | `loud` | middle value of the clicks above the background, dB |
 | `low` | share of the energy of a click below 4 kHz |
 | `pulses` | time between the pulses inside a click, ms. It grows with the length of the whale. Empty if it is not clear, and always at 8 kHz |
@@ -62,7 +62,8 @@ duckdb.sql("select * from 'RELEASEURL/BLE2018-384.parquet' where recording = '20
 - **No row does not mean no whale.** Clicks are beamed forward, so a whale that turns away disappears too. Noise hides faint ones: compare hours with a like background.
 - **The recordings are chosen.** @abarsegov listened to the first 45 seconds of every hour and took the hours with clicks. The folder `hours` shows which hours were left out.
 - **One evening is one group.** Whales of a day, and often of several days, belong together. Draw weeks, not whales.
-- **Depth leans on straight rays** at 1500 m/s. Layers of water bend them, which can shift all depths of a day by some 20 m.
+- **Places are rough.** With heights 1.5 degrees off, half of the made-up whales at up to three times the depth of the recorder are placed within 6% of their range and 20 m of their depth (recorder at 868 m), at five to six times within 11% and 43 m ([trial](../experiments/whale-minutes/trial.txt)). Layers of water bend the sound, which shifts all whales of a day the same way.
+- **Not the best place to look for codas.** The recordings were chosen for hunting clicks. Of the 26 coda-like runs that looked clear in [#1524](../theories/current/adeon-codas.md), 6 lie in them.
 
 ## Which way is up? Some published directions were wrong
 

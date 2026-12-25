@@ -81,7 +81,7 @@ def places(trains, clicks, count, cal):
             k, a, b, s = best
             low, high = (np.degrees(np.arcsin(np.clip(np.median(v[k] @ cal["up"]), -1, 1))) for v in (a, b))
             depth, distance, miss = place.fits([low], [high], [np.median(s[k])], cal["depth"])
-            if np.sqrt((miss**2).mean()) < MISS:
+            if np.sqrt((miss**2).mean()) < MISS and (low + high) / 2 >= place.LOWEST:
                 out[m] = depth[0], distance[0]
     return out
 
