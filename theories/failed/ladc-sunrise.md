@@ -72,7 +72,9 @@ Our own reading of the first tables of T-2802 gives its numbers again: −20% at
 | GC, 1,100 m, 2010 to 2016 | −24% (−34 to −13) | −24% (−35 to −13) | −23% (−35 to −9) | dip |
 | MC, 980 m, 2010 to 2012 | −13% (−21 to −5) | −20% (−29 to −12) | −4% (−15 to +8) | below the night, morning unclear |
 | MC, 800 m, 2014 to 2016 | −14% (−24 to −6) | −19% (−28 to −10) | −9% (−22 to +5) | below the night, morning unclear |
-| S6, 685 m, 2018 and 2019, sides 3 hours away | −19% (−31 to −6) | −33% (−44 to −20) | +2% (−17 to +29) | a step down in the night |
+| S6, 685 m, 2018 and 2019, sides 3 hours away | −19% (−31 to −6) | −33% (−44 to −20) | +2% (−17 to +29) | the two summers differ |
+| · 2018, 83 mornings | −8% (−27 to +15) | −29% (−47 to −9) | +31% (0 to +89) | a step down that goes on into the morning |
+| · 2019, 104 mornings | −29% (−44 to −13) | −36% (−51 to −19) | −19% (−39 to +9) | below both, morning unclear |
 | **Summer 2015 alone** | | | | |
 | MC, 800 m | −4% (−22 to +12) | −13% (−29 to 0) | +8% (−17 to +35) | nothing clear |
 | GC, 1,100 m | −19% (−44 to −3) | −21% (−41 to −5) | −17% (−50 to +14) | below the night |
@@ -80,6 +82,7 @@ Our own reading of the first tables of T-2802 gives its numbers again: −20% at
 
 The recorder MC was moved 15 km north, from 980 m to 800 m of water, in 2014 ([Solsona-Berga and others 2022](https://doi.org/10.1002/rse2.278)).
 
+- **S6 is not one shape.** In 2018 dawn lies 29% below the night and 31% *above* the morning. In 2019 it lies below both, by 36% and 19%, though the range against the morning includes zero. Until 25 December 2026 this page called the two summers together "a step down in the night". That is right for 2018 only. @DenisSergeevitch counted the summers apart, and [our count](../../experiments/ladc-sunrise/results/s6_years.txt) gives the same.
 - **The season does not explain it alone.** S3 and GC dip in these weeks too. At MC the drop is about half of the −25% we foretold for W, and it is a dip only over the whole year.
 - **That one summer might.** MC, then 83 km from W (at 28.98 N, 88.47 W), shows no clear drop in 2015 either. GC does, but had none in 2013 and 2014.
 - The hydrophone at W hung 250 m above the bottom. Those of T-2802 lay near it. If hunts near the bottom pause at dawn, as T-2802 guesses, this could matter. Nothing here tests it.
@@ -110,7 +113,7 @@ The planned numbers and the word did not change. The first version of this page 
 
 - It put the change within the summer down to chance and did not say that the word needs September.
 - It gave MC one depth, 980 m. In 2015 it lay at 800 m.
-- It counted S6 among the places with the dip. In these weeks S6 is a step.
+- It counted S6 among the places with the dip. In these weeks S6 is a step in 2018 and lies below both sides in 2019 (the second half of this sentence was added the same day after the review by @DenisSergeevitch).
 - It said that the limit of 3 clicks was kept, and left out the 26-click line.
 - It described an older version of T-2802, and missed the authors' own table of places and rate of false clicks.
 

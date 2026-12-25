@@ -54378,7 +54378,7 @@ Expect `chances  191 days 20  started 0.115  expected 0.107` and `VERDICT NO`. T
 
 ## T-2851 No quiet before sunrise at W
 
-[Result](../theories/failed/ladc-sunrise.md) · [plan](ladc-sunrise/plan.md) · [program](ladc-sunrise/dawn.py), [score](ladc-sunrise/results/score.txt), [coverage](ladc-sunrise/results/count.txt), [made-up mornings](ladc-sunrise/results/trials.txt) · [which recorder is which](ladc-sunrise/origin.py), [output](ladc-sunrise/results/origin.txt) · [second count](ladc-sunrise/check.py), [output](ladc-sunrise/results/check.txt) · [after the score](ladc-sunrise/after.py), [output](ladc-sunrise/results/after.txt) · [reviewer's count](ladc-sunrise/check_review.py), [output](ladc-sunrise/results/check_review.txt) · [after the review](ladc-sunrise/corrections.py), [output](ladc-sunrise/results/corrections.txt)
+[Result](../theories/failed/ladc-sunrise.md) · [plan](ladc-sunrise/plan.md) · [program](ladc-sunrise/dawn.py), [score](ladc-sunrise/results/score.txt), [coverage](ladc-sunrise/results/count.txt), [made-up mornings](ladc-sunrise/results/trials.txt) · [which recorder is which](ladc-sunrise/origin.py), [output](ladc-sunrise/results/origin.txt) · [second count](ladc-sunrise/check.py), [output](ladc-sunrise/results/check.txt) · [after the score](ladc-sunrise/after.py), [output](ladc-sunrise/results/after.txt) · [reviewer's count](ladc-sunrise/check_review.py), [output](ladc-sunrise/results/check_review.txt) · [after the review](ladc-sunrise/corrections.py), [output](ladc-sunrise/results/corrections.txt) · [S6 by summer](ladc-sunrise/s6_years.py), [output](ladc-sunrise/results/s6_years.txt)
 
 The score needs only the small table [windows.csv.gz](ladc-sunrise/windows.csv.gz), Python 3 and numpy, about a second:
 
@@ -54401,6 +54401,7 @@ python3 -I $E/check.py $L
 python3 -I $E/check_review.py $L $H
 python3 -I $E/after.py $L $H $V $P/passes_2015.csv $Q
 python3 -I $E/corrections.py $H $Q
+python3 -I $E/s6_years.py $Q
 ```
 
 Fixed seeds, no manual step. The made-up mornings take many minutes, the others seconds to a few minutes.
