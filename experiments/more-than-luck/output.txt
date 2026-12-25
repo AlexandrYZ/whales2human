@@ -1,4 +1,4 @@
-listener     71 tests,  14 passed their limit, luck gives   3.3; +15.0 in 100 (+4.2 to +25.8) | lean +0.58 sd (+0.38 to +0.78) | p below .5 in 43 of 65 | p in steps of .1: 16 9 12 3 3 6 6 4 1 5
+listener     69 tests,  12 passed their limit, luck gives   2.6; +13.6 in 100 (+8.7 to +18.6) | lean +0.54 sd (+0.40 to +0.69) | p below .5 in 41 of 62 | p in steps of .1: 14 10 12 2 3 4 6 6 1 4
 VERDICT 1, passes: more than luck
 VERDICT 2, lean: towards the prediction
 no vote:

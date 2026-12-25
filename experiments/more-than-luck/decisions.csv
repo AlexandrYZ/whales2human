@@ -35,3 +35,5 @@ row,question,planned,p,limit,sides,direction,recordings,passed,why
 408,reply,yes,.3700,none,two,predicted,moored,no,R1; two-sided by its own error
 408,reply,yes,.8620,none,two,opposite,moored,no,R1; two-sided by its own error
 442,method,yes,.26,none,one,predicted,norway,undecided,a ping is no whale
+177,listener,no,.053,none,one,predicted,dominica,undecided,review: the first value of T-426 which row 178 corrects; R4
+303,listener,no,.001,none,one,predicted,clicks,no,review: p counts second whales that left before the first click; the rule had no limit on p
