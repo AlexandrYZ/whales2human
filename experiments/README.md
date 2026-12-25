@@ -55009,6 +55009,27 @@ awk -F, -f $D/recount.awk $IN/Haifa_annotations.csv                      # recou
 
 Expect `quick even five, before the first feeding dive: BELOW`, `25 of 2326 calls`, and `quick opening, before the first feeding dive: ABOVE`, `178 of 2326 calls`. The second vote decides nothing, see the page. Fixed seeds, no manual step. Every program but `check.py` and the awk count stops if an input has another SHA-256.
 
+## T-2769 Quiet for pilot whales
+
+[Result](../theories/current/quiet-for-pilot-whales.md) · [plan](quiet-for-pilot-whales/plan.md) · [program](quiet-for-pilot-whales/quiet.py), [counts](quiet-for-pilot-whales/results/count.txt), [made-up visits](quiet-for-pilot-whales/results/trials.txt), [score](quiet-for-pilot-whales/results/score.txt) · [checks after the score](quiet-for-pilot-whales/after.py), [output](quiet-for-pilot-whales/results/after.txt) · [second program](quiet-for-pilot-whales/check.py), [output](quiet-for-pilot-whales/results/check.txt) · [reviewer's recount](quiet-for-pilot-whales/recount.py), [output](quiet-for-pilot-whales/results/recount.txt) · [check of the review](quiet-for-pilot-whales/recheck.py), [output](quiet-for-pilot-whales/results/recheck.txt)
+
+Python with NumPy. Put the six CSV files of [S2769C](../SOURCES.md#s2769c-beaked-whales-and-their-visitors-off-cape-hatteras) into `$T`, outside the repository, and compare them with [inputs.sha256](quiet-for-pilot-whales/inputs.sha256). No manual step.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/quiet-for-pilot-whales
+python3 -I $E/quiet.py "$T" count
+python3 -I $E/quiet.py "$T" score
+python3 -I $E/check.py "$T"
+python3 -I $E/recheck.py "$T"
+python3 -I $E/recount.py "$T" 100
+python3 -I $E/after.py "$T"
+python3 -I $E/quiet.py "$T" trials 1000 21 nothing
+python3 -I $E/quiet.py "$T" trials 300 31
+```
+
+Expect `PLANNED, 15 to 75 min after the last visitor click: pilot`, `752 visits in 129 weeks` and `Missing +0.238 (+0.150 to +0.327)`. `recheck.py` gives `after: pretended, free -0.033`. Fixed seeds. The 300-set table of `trials.txt` was made before the last condition of the rule was added, so today's program gives other answers in the rows where whales fade. The four rows at its end come from `trials 200 32` with the name of the row added.
+
 ## Goose answer
 
 [T-2755](../theories/current/goose-answer.md) · [plan](goose-answer/plan.md) · [program](goose-answer/goose.py), [on made-up flights](goose-answer/trial.txt), [score](goose-answer/output.txt) · [after the score](goose-answer/after.py), [output](goose-answer/after.txt) · [recount by a second agent](goose-answer/check.py), [output](goose-answer/check.txt). Python 3 with NumPy. Input: `Flight_masterfile.csv` of [S2755G](../SOURCES.md#s2755g-greylag-geese-calling-to-fly), 0.2 MB, kept outside this repository as `$T`.
