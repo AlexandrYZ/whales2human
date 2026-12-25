@@ -29,3 +29,15 @@ Beside each: the interval widened for few days as in [#2716](https://github.com/
 **Cannot say:** that every whale on a sure day is a sperm whale. Two kinds can click on one day. And the label is by day: far sperm whales have blurred pulses and can make a day look doubtful. That costs weight and does not make a likeness.
 
 **Not asked:** the entrance of the Gulf of Maine. There 20 of 443 days are `other`, as many as error alone gives. Inside the Gulf and in the Gulf of Mexico nobody has sorted the days.
+
+## Outcome of the first step, 25 December 2026, 16:59 UTC
+
+Scored once with the program of 7fa5c992ee9 ([output](score.txt)). **All eleven scores with doubtful days stand without them by the planned rule.** The two from Cape Hatteras have no doubtful day. Ten hardly move. **One loses more than half: going down or up together, from +0.152 to +0.071 (0.015 to 0.135).** Of 2,000 random choices of days with as much weight none, or nearly none, brings it so low. The doubtful days hold 6% of the weight and give +1.37. We looked which ones: 3 May 2020 at Blake Escarpment (a quarter of the whole sum), 30 August 2018 at Wilmington and 28 April 2018 at Blake Escarpment.
+
+## Second step, planned on 25 December 2026, 17:04 UTC
+
+The published test of "down or up together" had two parts. The second, more alike than whales three days apart, cannot be made from sums by day. And one surprise among eleven may be luck. So [`updown.py`](updown.py) runs the published program on the tracks themselves. Counts by kind have been looked at ([output](updown-count.txt)), no score.
+
+- **A. The published test without doubtful days**, 2017-2018 and 2019-2020. It **holds** if the interval is above 0 **and** the score is above 95% of 100 draws with second whales from three days away or more. What is usual at a depth is taken from the kept days only.
+- **B. The season in which we had found it, 2018-2019.** It had no part in the first step. Doubtful are 10 of 33 days with 24% of the weight. **Prediction: without them the score falls, lower than after 95% of random choices of days with as much weight.** If it does, other animals carry a good part of this likeness in all seasons. If not, the first step may be luck, and we say so. The lander that moved in autumn 2019 has its [corrected tracks](https://github.com/DenisSergeevitch/whales2human/pull/2968) here.
+- **Without a vote:** the doubtful days alone, second whales 0.2 to 1.5 hours away, widened intervals.
