@@ -21,6 +21,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-2965 · A shift in search clicks or one late mark?](carried-delay.md) · @Serouce | Two gaps identified 83.5% of planted quarter-period shifts at a known position across eleven years and 82.9% on a separate tag. Test clock errors affecting several marks and independently timed arrivals. |
 | [T-2749 · Minke whales that dive together, lunge by lunge](lunge-step.md) | Undecided by the planned rule. In two of four groups 41% and 81% of mouthfuls match a companion's beyond chance, at a steady distance in time, in a third 9.9% where 10% was needed. Bring new pairs with known tag clocks, or sound tags on two humpbacks of one feeding group, to see whether a call comes first. |
 | [T-2772 · Whalers after talking to another ship](spoken-ships.md) | A test of our method on people, no whale result. Whales on 7% more days after a talk than before it (p .02), cause open: news, better waters, or ships that keep away from a crew at work. Bring logs of both ships at the same meeting, in number. |
 | [T-2717 · Optical-table movement coverage](mauritius-optical-coverage.md) | Independent recount confirms click-conditioned optical table; video review deferred pending permission. Obtain permitted fixed-time identified recipient tracks independent of clicks, calibrated arrival times and distinct encounters. |
