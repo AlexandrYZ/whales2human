@@ -1,6 +1,6 @@
-# NEW · When a whale begins to call, do the others around it change what they do? (no answer seen below, a lead at the surface)
+# T-2886 · When a whale begins to call, do the others around it change what they do? (no answer seen below, a lead at the surface)
 
-25 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [PR to follow](https://github.com/DenisSergeevitch/whales2human/pulls/Tenischev) · [Plan for whales that hunt](../../experiments/after-a-call/plan.md) · [Plan for whales at the surface](../../experiments/gulf-fast-start/plan-after.md) · [Replay](../../experiments/README.md#after-a-call-in-the-gulf-of-mexico)
+25 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [#2886](https://github.com/DenisSergeevitch/whales2human/pull/2886) · [Plan for whales that hunt](../../experiments/after-a-call/plan.md) · [Plan for whales at the surface](../../experiments/gulf-fast-start/plan-after.md) · [Replay](../../experiments/README.md#after-a-call-in-the-gulf-of-mexico)
 
 **When a sperm whale in the Gulf of Mexico begins to call, the whales that hunt around it go on as before.** We followed 298 of them by their echoes, up to the call and beyond, on 50 days. After the call they do not fall silent, turn, come up or end their hunt more than at quiet moments of the same hours. If half of them had answered, we would have seen it. An answer by one in five could be missed.
 
