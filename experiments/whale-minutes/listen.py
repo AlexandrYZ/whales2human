@@ -35,17 +35,26 @@ OCTAVES = 16 * 2.0 ** np.arange(9)  # Hz, middle of each band of the background,
 MOST = 40000  # clicks in a recording, above it is noise (as in far.py)
 
 
+def recorders():
+    return {r["recorder"]: r for r in csv.DictReader((HERE / "recorders.csv").open())}
+
+
+def shape(recorder):
+    """The matrix that makes delays along the three arms (in m) of what lander.detect gives. By the guide of the makers three arms of about 50 cm stand at right angles, one of them
+    upright with hydrophone 1 on top. x points along the arm of hydrophone 2, y along the other one"""
+    corner = int(recorders()[recorder]["corner"]) - 1
+    ends = [h for h in (1, 2, 3) if h != corner] + [0]
+    return np.stack([lander.VERT[h] - lander.VERT[corner] for h in ends])
+
+
 def arrays():
-    """For each recorder the matrix that makes a direction of the delays, the vertical, and the depth. By the guide of the makers three arms of 50 cm stand at right angles,
-    one of them upright with hydrophone 1 on top. x points along the arm of hydrophone 2, y along the other one. The vertical is the mast, but for its lean."""
+    """For each recorder the matrix that makes a direction of the delays, the vertical, and the depth. Lengths of the arms and lean of the mast come from the clicks (place.py)"""
     out = {}
-    for r in csv.DictReader((HERE / "recorders.csv").open()):
-        corner = int(r["corner"]) - 1
-        ends = [h for h in (1, 2, 3) if h != corner] + [0]
-        arms = [float(r[k]) / 100 for k in ("x_cm", "y_cm", "up_cm")]  # they fit the clicks at 1500 m/s
+    for name, r in recorders().items():
+        arms = np.array([float(r[k]) / 100 for k in ("x_cm", "y_cm", "up_cm")])  # at 1500 m/s
         lean, toward = np.radians([float(r["lean"]), float(r["toward"])])
-        out[r["recorder"]] = {
-            "T": np.stack([(lander.VERT[h] - lander.VERT[corner]) / arm for h, arm in zip(ends, arms)]),
+        out[name] = {
+            "T": shape(name) / arms[:, None],
             "up": np.array([np.sin(lean) * np.cos(toward), np.sin(lean) * np.sin(toward), np.cos(lean)]),
             "depth": float(r["depth_m"]),
         } | (lander.LOW_TRACK if r["samples_per_s"] == "8000" else {})

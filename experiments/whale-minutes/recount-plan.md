@@ -18,6 +18,13 @@ With a wrong vertical a whale that only dives or rises seems to move sideways, a
 - **Whales may be deeper than the recorder.** Some recorders stand on a slope beside deep water. `place.py` looked for whales between the surface and the recorder only, and made up a lean of 6 degrees at VAC2019-510 to explain the rest. Now it looks down to 1,500 m. We saw this in the echoes, on a sample of 25 to 40 recordings for each recorder.
 - **Which recorders are affected.** On the same sample the published vertical is 50 degrees off and upside down at HAT2018-501 and 77 degrees off at JAX2018-511. At the other two recorders of #1782 it is 7 and 11 degrees off.
 
+## Changed at 01:21 UTC, again before any new course, start or stop
+
+Another model (GPT-6.3 Astra) worked out the arrays from the clicks alone, without our programs or numbers. It confirmed the shape and the two bad verticals, and refuted two details. So:
+
+- **The arms are not all 50 cm.** They are 46 to 53. We take their lengths from the loud clicks of each recorder (`place.py arms`), with the right angles kept. With lengths from one half of the recordings the clicks of the other half fit the speed of sound better at nearly every recorder.
+- **A lean must also show in the planes alone.** Layers of water bend sound up and down and can pretend a lean. They do not push it out of its plane. So the lean from the planes alone must agree within 4 degrees too.
+
 ## Steps
 
 1. **Are the clicks the same?** With the verticals of #2069 our clicks must give back 95% of the published rows of #1782 (same recording, same half minute, bearing within 3 degrees) at VAC and CHB, and 95% of the published starts and stops of #2069. If not, we look for the reason first and give no score.

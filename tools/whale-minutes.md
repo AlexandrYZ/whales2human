@@ -68,7 +68,7 @@ duckdb.sql("select * from 'RELEASEURL/BLE2018-384.parquet' where recording = '20
 
 A direction needs the shape of the array and its vertical. The shape is no secret: by the [guide of the makers](https://adeon.unh.edu/sites/default/files/user-uploads/Calibration%20Deployment%20Guide_FINAL_submission.pdf#page=33) three arms of 50 cm stand at right angles, one of them upright. @rskvazh found this for the project in [#1060](../theories/failed/adeon-3d-listener.md), @weals-theater tried it on twelve recorders in [#1152](../theories/current/adeon-onsets.md) and @yesetsissenov on the early ones in [#1524](../theories/current/adeon-codas.md). From a few recordings each it did not fit at CHB, HAT, JAX and VAC in one season, and later work fitted shape and vertical to the clicks instead. With all recordings the guide holds for 32 of 33.
 
-- **The arms** come out at 49 to 51 cm, one of recorder 2023 at 46.
+- **The arms** come out at ARMSTEXT cm. In the middle recording FITTEXT% of the loud clicks fit the array of their recorder.
 - **Two hydrophones are swapped** at HAT2019-378: 3 and 4. That is why the guide's shape failed there.
 - **Some recorders lean.** A click and its echo off the surface come down in one upright plane, so the echoes show where up is. LEANTEXT
 - **VAC2017-375 fits no such shape** and is not in the tables.
