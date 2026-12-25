@@ -63,7 +63,7 @@ After the score:
 - **The common end of the records.** Without the last day it is 0.015.
 - **One lucky day.** With any single day left out, the true day is first or second in its week.
 - **The picture.** Black dots cover red ones, but only on the true day. When wrong days get the same cover, the true day is still first in both weeks, also with other colour limits ([check.txt](../../experiments/bowhead-step/check.txt)).
-- **Our reading of the curves.** With the authors' printed difference on the same columns the lock is 0.40 and 0.56, still above every wrong day, in the first week only just (0.38).
+- **Our reading of the curves.** With the authors' printed difference on the same columns the lock is 0.40 and 0.55, still above every wrong day, in the first week only just (0.38).
 - **Being close.** On the days 80 to 130 km apart the lock is 0.65 and 0.56, but the pieces are two days long and the places are 4 of 21 and 2 of 22 (p 0.043). This is weak support for the distance in the claim.
 
 ## Other whales
