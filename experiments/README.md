@@ -27030,6 +27030,18 @@ python3 -I experiments/local_echo.py "$D/S01/DominicaCodas.csv" "$D/S19A/dswp-20
 
 The local rule cut error 36.2% vs repeating the wearer on 107 EC1 trials but raised it 16.3% on 83 disjoint trials. Inconclusive. Seek disjoint exchanges across new EC2 dates.
 
+## Own next move, summary
+
+[T-2817](../theories/current/own-move-summary.md) · [Table of the 148 pages](own-move-summary/pages.csv) · [Yardstick](own-move-summary/yardstick.py) · [Number check](own-move-summary/check.py). Python 3, no packages, no input outside this repository
+
+```sh
+python3 -I experiments/own-move-summary/yardstick.py
+python3 -I experiments/own-move-summary/check.py
+python3 -I experiments/own-move-summary/check_as_now.py
+```
+
+The first prints [yardstick.txt](own-move-summary/yardstick.txt): what a constant answer would have scored on the pages that print the error of a whale's own record and the counts. The second looks up every number of the guide on the pages linked beside it and lists those it does not find. It cannot tell whether the words around a number are right. The third does the same for [as_now.csv](own-move-summary/as_now.csv), the pages that print "it goes on as now" beside a fitted forecast.
+
 ## Two recent roles
 
 [T02 report](../theories/failed/trio-replies.md) · [Plan](trio-replies-plan.md) · [Pulse audit](trio-replies-audit.md) · [Audio lookup](trio-replies-links.md)
