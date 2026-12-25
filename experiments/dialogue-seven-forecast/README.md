@@ -68,3 +68,14 @@ python3 -I "$E/transition_crosswalk.py" "$INPUT_DIR/s19a.csv" "$INPUT_DIR/s01.cs
 python3 -I "$E/transition_crosswalk_check.py" "$INPUT_DIR/s19a.csv" "$INPUT_DIR/s01.csv" "$E/result.json" /tmp/transition-crosswalk.json > /tmp/transition-crosswalk-check.json
 ```
 Expected jointly eligible 246/260 turn, 100/105 timing, 251/267 ending; no binary label flips, but fixed-probability gain reverses for turn and timing due to subset selection. Independent SQL/scalar and direct ridge check. No new acoustic evidence.
+
+## Repair issue cue and future focal return stability
+
+[Report](repair-crosswalk.md) · [frozen protocol](repair-crosswalk-plan.md). Same pinned S19A/S01 sources and fixed parent result.
+```sh
+export OPENBLAS_NUM_THREADS=1
+python3 -I "$E/repair_crosswalk.py" "$INPUT_DIR/s19a.csv" "$INPUT_DIR/s01.csv" "$E/result.json" > /tmp/repair-crosswalk.json
+python3 -I "$E/repair_crosswalk_check.py" "$INPUT_DIR/s19a.csv" "$INPUT_DIR/s01.csv" "$E/result.json" /tmp/repair-crosswalk.json > /tmp/repair-crosswalk-check.json
+sha256sum /tmp/repair-crosswalk.json /tmp/repair-crosswalk-check.json
+```
+Expected 162/171 jointly scoreable, identical ordered cue and focal return identity; nine unresolved. Fixed gain −.052811 full vs −.005866 jointly scoreable, no acceptance. See report for bounds, reasons, independent checks; no acoustically confirmed absence.
