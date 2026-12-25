@@ -140,3 +140,22 @@ pairs and matched controls from other recordings.
 
 Replay: python3 -I experiments/near-start-bound/run.py D
 with external D as in #794. No source recordings or new data requests.
+
+## Extra controls specified before the primary scorer
+
+- If the pinned S07 stereo material (Paradise et al., DSWP) is
+  accessible, use [T-914](../stereo_caller_label.py)'s published
+  unchanged rule on sw061b. Report the overlap between the two
+  protections. Protect rows with two measured directions as well as
+  mark witnesses. Do not treat the same direction as proof of a split.
+  No survival claim from one recording day. No requests to researchers.
+- For a more literal split, take the primary minimizing set. Restrict
+  to isolated one-to-one near links in the original target graph.
+  Merge each pair into the wearer row using all marks in time order,
+  allowing the wearer onset to move earlier. Reapply tag screens and
+  rebuild clusters. Compare restricting to cases with the wearer first.
+  These concrete examples are not optima for resegmentation.
+- Report class-specific leverage, all-row and witness budgets, exact
+  ties and shifts admissible under each comparison. Additional diagnostics
+  cannot change the main decision. The matched 1 ms shift screen
+  concerns the focal pair only. Do not interpret it as full reselection.
