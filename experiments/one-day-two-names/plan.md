@@ -110,3 +110,15 @@ python3 -I experiments/one-day-two-names/sort.py "$WORK" programs.csv
 Eight of the 14 stopped on that message or on the file it left out. Five of the others read `DominicaCodas.csv` with a fixed pattern `02/03/2015` and cannot read `one`. For them `other` takes the place of `one`, as written above, and sort.py now does this by itself. The last one starts another program and is read by hand.
 
 **The same day, after 212 blocks: which programs run first.** The rest would take seven more hours. So the blocks now run that hold a program which may fall into the trap: it, or a program that it follows, reads the field `Date` and shows no sign of bringing the two ways together, such as a Hebrew month for S19A or a change of `/` to `-` for `DominicaCodas.csv` (`trap()` in [again.py](again.py)). Of the other blocks a sixth runs, drawn by a hash, to test this reading of the code. If a number moves in that sixth, the others run too. In the classes seen so far (338 commands, first note above) no number had moved.
+
+## Changes during the run
+
+**25 December 2026.** Written after the first results. None of these changes touches a class or a rule. They were made to test more programs.
+
+- **More inputs and more commands that start.** Many commands stopped because a table was missing or because a page says "Set D to the original CSV" in its text. I fetched nine small open tables and four more depth records that SOURCES.md names, all with the hash given there, and [again.py](again.py) now reads such sentences. Nine older versions of our own programs, which other programs ask for by hash, come from the history of this repository.
+- **Programs that name no table.** 192 programs read a field `Date` and name neither table, because only their page does. They are run or read too (`--reads unnamed`).
+- **The rest of the list.** After the programs that may fall into the trap, those among the others that read the field themselves ran too, and not only a sixth of them. Without this the 80% of the plan could not be reached.
+- **One worker, and memory.** Programs that start several workers get one. A command that takes over 1 GB is ended and counts as not tested.
+- **A sixth copy, `slash`.** Some programs look for `03/2015` in `DominicaCodas.csv`. For them neither `one` nor `other` is the full right reading. `slash` writes every date of that table with `/`.
+- **Reading.** For every program that could not be tested I read the lines that take the date ([reading.py](reading.py)). This was not planned.
+- **Order.** I looked at outputs while the run went on. The last passes were chosen to reach the 80%, and the programs in them by what had not been tested, not by any result.

@@ -11,6 +11,7 @@ other    those four days get the second way everywhere: also one name for each d
 swap     sham: on those four days the two names change places. Each is still written in two ways, and the same rows stay together
 split    planted fault: 26 March 2015, written in one way, gets a second name for the later half of its rows
 nothing  the same bytes
+slash    added after the run, for programs that look for 03/2015: S19A as in `one`, every date of DominicaCodas.csv as 02/03/2015
 Every other byte of the files stays as it is.
 """
 import hashlib
@@ -24,7 +25,7 @@ SHA = {"retag.csv": "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d0460260
 MONTH = {"מרץ": "03", "מאי": "05"}
 DAY = re.compile(r"(?<=,)(\d\d)([-/])(\d\d|מרץ|מאי)\2(20\d\d|19\d\d)(?=,)")
 SPLIT = "26-03-2015"
-COPIES = ("one", "other", "swap", "split", "nothing")
+COPIES = ("one", "other", "swap", "split", "nothing", "slash")
 
 
 def number(text):
@@ -54,6 +55,8 @@ def copies(data):
     def new(copy, k, d):
         if copy == "one":
             return number(d)
+        if copy == "slash":
+            return second(number(d)) if slash else number(d)
         if copy == "other" and number(d) in two:
             return second(number(d))
         if copy == "swap" and number(d) in two or copy == "split" and k in late:
