@@ -21,7 +21,19 @@ Two regular intervals in the nonfocal coda set a deadline of 1.25 periods after 
 
 Of the 1,575 starts of apparent other voices, 320 lacked a regular prefix, 915 lacked eligible wearer history, 53 had a competing mark at the prefix, 24 lacked a later local listing, nine were outside attachment bounds and five failed the depth gate. The 249 retained opportunities stopped on 109 A clicks, 118 horizons, 14 other marks and eight B starts. In 127, the A row contained no later mark at all. The eight starts occurred 0.23–0.89 periods after the anchor. Two A rows continued within the horizon after one of these starts. One passed the local mark-collision and competing-credit checks at both margins, with A's next marked arrival 13.63 ms after B's start. B had already started 195.20 ms before its predicted deadline. It shows that an annotated overlap can precede the deadline. The second prospective ordering candidate failed the screen requiring a second B mark in the horizon. All exceptions are retained in the private replay output.
 
-The held-out model's descriptive losses per start were **2.71599** for the baseline, **2.71281** for the overdue flag, **2.70120** for the earlier flag and **2.71583** for the later flag. These are averages over the two groups with starts. With zero starts in all three windows, flag effects in this model can arise when rates are adjusted downward on observed exposure. There is no replication across groups. Leaving out 2 March leaves only one group with any event, so a held-group fit after this omission cannot be estimated. The gain against baseline over supported deletions ranges from 0.00255 to 0.00347 nat per start. The registered support and timing discrimination are both lacking.
+The held-out model's descriptive losses per start were **2.71599** for the baseline, **2.71281** for the overdue flag, **2.70120** for the earlier flag and **2.71583** for the later flag. These are averages over the two groups with starts. With zero starts in all three windows, flag effects in this model can arise when rates are adjusted downward on observed exposure. There is no replication across groups. Leaving out 2 March leaves only one group with any event, so a held-group fit after this omission cannot be estimated. The equal-group gain against baseline over the five estimable deletions ranges from **0.00310 to 0.00347 nat per start**. The registered support and timing discrimination are both lacking.
+
+| Comparison | Baseline minus overdue, nat per start |
+| --- | ---: |
+| Held out 2015-03-02 | 0.00389 |
+| Held out 2015-03-19 | 0.00248 |
+| Delete 2014-04-16, average both held groups | 0.00347 |
+| Delete 2014-04-24, average both held groups | 0.00310 |
+| Delete 2014-04-29, average both held groups | 0.00317 |
+| Delete 2015-03-26, average both held groups | 0.00324 |
+| Delete 2015-03-31, average both held groups | 0.00326 |
+
+**Review correction, 2026-12-25.** The previous range used 0.00255 from one held group after a deletion. The corrected range averages both evaluable held groups for each deletion. The registered plan and verdict stay as written. [Independent reviewer recount](https://github.com/DenisSergeevitch/whales2human/pull/3020#pullrequestreview-6509350472)
 
 ## Inputs and replay
 
@@ -30,9 +42,10 @@ The held-out model's descriptive losses per start were **2.71599** for the basel
 Run with NumPy and SciPy, using a local folder with `retag.csv` and the seven [pinned MAT files](../../experiments/recheck-overdue-entry/pins.json). The optional case file contains source pointers and belongs outside the worktree.
 
 ```sh
-python -I experiments/recheck-overdue-entry/score.py --data "$DATA" --cases ../private/overdue-cases.json
+python -I experiments/recheck-overdue-entry/score.py --data "$DATA" --cases ../private/overdue-cases.json > ../private/overdue-score.txt
+python -I experiments/recheck-overdue-entry/check_losses.py --data "$DATA" --score-output ../private/overdue-score.txt
 python -I experiments/recheck-overdue-entry/check.py --data "$DATA" --cases ../private/overdue-cases.json
 python -I experiments/recheck-overdue-entry/test_score.py
 ```
 
-The second program recomputes every stop, witness and at-risk duration via exact fractions, independently of the main scorer. The synthetic check moves future marks, exercises a start exactly at a deadline and tests order margins and simultaneous stops. A deciding test needs continuous synchronized sound on independently identified animals, documented detection of quiet clicks near wearer starts, and enough starts in positively bracketed gaps for both clock windows.
+The loss check uses the registered feature matrix and independently fits the baseline and overdue models by Newton iteration. It agrees with the scorer on each group gain within 10⁻⁷ nat per start. The exact-fraction recount independently rebuilds every stop, witness and at-risk duration. The synthetic check moves future marks, exercises a start exactly at a deadline and tests order margins and simultaneous stops. A deciding test needs continuous synchronized sound on independently identified animals, documented detection of quiet clicks near wearer starts, and enough starts in positively bracketed gaps for both clock windows.
