@@ -50373,6 +50373,15 @@ P="$D/env/bin/python"; E=experiments/same-depth-again
 
 Expect 201 cases, -0.048, p .0001. `after.py` was chosen after the score.
 
+## T-2870 · How much weight should the latest dive get?
+
+[Result](../theories/current/dive-transfer.md) · [plan](dive-transfer/plan.md) · [commands and credits](dive-transfer/README.md#replay)
+
+With Python 3.12, NumPy, SciPy and pandas, run
+`python3 -I experiments/dive-transfer/check.py` without external files.
+Expect `clocks and gains OK` and 147 of 2,000 passes with independent depths.
+The full replay fits one weight in the Gulf and scores 29 Japanese dives.
+
 ## Dive memory again
 
 [Result](../theories/current/dive-memory-again.md) · [Plan](dive-memory-again/plan.md) · [Expected output](dive-memory-again/output.txt).

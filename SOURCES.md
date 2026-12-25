@@ -2622,6 +2622,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-24 | @NikitaZhidkov · [#2740](https://github.com/DenisSergeevitch/whales2human/pull/2740) | [T-2740 Company after a loss](theories/failed/after-a-loss.md) | New [S2740D](#s2740d-crozet-killer-whale-photographs): encounter, date, whale and place (ship or shore) of all 251,951 identifications, SHA-256 `79b85a7e…`. New [S2740C](#s2740c-crozet-killer-whale-catalogue): the table of 23 families and the named whales that changed family, `1fb46910…`. Claim, periods and index values from Busson et al. 2019 and earlier work in [S2740B](#s2740b-company-after-losses). Both CC BY 4.0. Published: counts, changes by family and episode, the whales by family with our verdict on each, and the last sighting of the 43 that our rule calls lost. No rows of the photograph table, no photographs. For the choice of question only, the count of [T-2632](theories/failed/newborn-company.md). |
 | 2026-12-24 | @NikitaZhidkov · [#2741](https://github.com/DenisSergeevitch/whales2human/pull/2741) | [T-2741 Goat calls](theories/failed/goat-calls.md) | New source [S2741G](#s2741g-goat-calls-and-positions), O'Bryan et al., CC BY 4.0: place of 16 goats every second and who called, 10 to 18 September 2015. The program of [T-2629](theories/failed/voice-or-mover.md) is reused, its data are not. Ariza-Echeverri et al. (alpacas) cited, no data used. No whale recordings, no source rows published. |
 | 2026-12-25 | @lari4 · [#2748](https://github.com/DenisSergeevitch/whales2human/pull/2748) | [T-2748 · A hidden change in the listeners of T-2038](theories/current/slow-two-ways.md) | Reuse of [S-AEONL](#s-aeonl-aeon-slow-clicks) through the nine tables that [#2038](https://github.com/DenisSergeevitch/whales2human/pull/2038) derived from it: recordings, bouts and listeners of 2022, 2023 and 2024, SHA-256 checked by [`ways.py`](experiments/slow-two-ways/ways.py) before it scores; the recount does not check it and follows a run of `ways.py` on the same folder. Recomputed from those tables, no audio read. No new data or external material, nothing redistributed. |
+| 2026-12-25 | @weals-theater · [#2870](https://github.com/DenisSergeevitch/whales2human/pull/2870) | [T-2870](theories/current/dive-transfer.md) | [S-GOC](#s-goc-gulf-of-california-depth-tags) rank replay and pressure fit. [S06](#s06-depth-and-posture) pressure with [S19A](#s19a-retagged-deployment) date links for comparison. [S2870J](#s2870j-japanese-pressure-records) transfer and [S2870L](#s2870l-sunset-times) exploratory time blocks. [Files, cuts, credits and terms](experiments/dive-transfer/README.md#inputs-and-credits). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -7979,6 +7980,44 @@ Frontiers in Marine Science, published version, CC BY.
 [T-1230](experiments/buzz-history/availability.md) compared the three
 Acousonde 3B deployments (23 and 27 July 2013 and 16 July 2014,
 16.6, 14.3 and 9.9 h). This checks overlap only for those devices.
+
+## S2870J Japanese pressure records
+
+**Kagari Aoki, Masao Amano and the Ogasawara and Nemuro field teams**,
+[BiP Earth](https://www.bip-earth.com/en/viewdata), *Physeter macrocephalus*,
+five Open standard CSVs, [CC BY 4.0 terms](https://www.bip-earth.com/en/terms).
+O5a lists Kagri Aoki. [UUIDs and SHA-256](experiments/dive-transfer/inputs.sha256)
+checked 25 December 2026. [T-2870](theories/current/dive-transfer.md) uses
+only times and 1 Hz depth to form complete deep dives. No files redistributed.
+
+* K. Aoki, M. Amano, K. Mori, A. Kourogi, T. Kubodera and N. Miyazaki
+  (2012), [Active hunting by deep-diving sperm whales](https://doi.org/10.3354/meps09371).
+  Ogasawara O5a, 9 September 2005. [Published tables and methods](https://www.int-res.com/articles/meps2011/444/m444p289.pdf)
+  for provisional duration and aggregate comparison only. PDF SHA-256
+  `c6c0e35501da6e550ab6c1d737345d41c5ad4192dc642e576287c3b33a74df05`.
+* M. Amano, K. Aoki, H. Kobayashi, S. Minamikawa, K. Sato and T. Kubodera
+  (2023), [Nemuro study and Table 1](#s1230j-nemuro-tag-schedule) for
+  provisional durations. Use the pressure exports for 18, 26 and 27 July
+  2013. Keep both 18 July files together and both 141 files together.
+  No verified ID match to 118 or synchronized acoustic assignment.
+
+Prior inventory by [@hey-dmitri](https://github.com/DenisSergeevitch/whales2human/issues/1062#issuecomment-8024633556)
+and checks by [@mussolene](https://github.com/DenisSergeevitch/whales2human/issues/1062#issuecomment-8026020534).
+[Duration caps and overlap](experiments/dive-transfer/plan.md#observation-and-common-clock).
+
+## S2870L Sunset times
+
+**National Astronomical Observatory of Japan**, © NAOJ, Koyomi,
+sunrise and sunset tables v2.1h, [usage terms](https://eco.mtk.nao.ac.jp/koyomi/site/).
+[T-2870](theories/current/dive-transfer.md) uses four published shore sunset
+minutes as exploratory proxies only, JST. Checked 25 December 2026.
+
+* [Nemuro, July 2013](https://eco.mtk.nao.ac.jp/koyomi/dni/2013/s0107.html),
+  18th 18:54, 26th 18:47, 27th 18:46. SHA-256
+  `fa0e11827e5910a0096e80bb163fd5be583c3a0c475fbcf71056b4ca738967bb`.
+* [Chichijima, September 2005](https://eco.mtk.nao.ac.jp/koyomi/dni/2005/s1409.html),
+  9th 17:43. SHA-256
+  `ad7148163b7a5ee90a02161460902980088cfcb7188aea6301b6d88f85ba7e95`.
 
 ## S1230D Dataset search
 
