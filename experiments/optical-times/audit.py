@@ -269,6 +269,107 @@ def offsets(x, ids, loc, stored, base, named):
             )
 
 
+HEIGHT = np.hypot(21.5, 30.29)
+BASE = np.array([[51.3, 0], [25.65, -HEIGHT], [-25.65, -HEIGHT]])
+
+
+def geometry(t):
+    cm = t * 154100 / FS
+    g = cm @ np.linalg.pinv(BASE).T
+    residual = np.linalg.norm(cm - g @ BASE.T, axis=1)
+    closure = loop(cm)
+    assert np.all(abs(residual - closure / np.sqrt(3)) < 1e-6)
+    return cm, g, closure, residual
+
+
+def constrained(point, projection):
+    if np.linalg.norm(projection) > 1:
+
+        def fit(lam):
+            return np.linalg.solve(BASE.T @ BASE + lam * np.eye(2), BASE.T @ point)
+
+        lo, hi = 0.0, 1.0
+        while np.linalg.norm(fit(hi)) > 1:
+            hi *= 2
+        for _ in range(80):
+            mid = (lo + hi) / 2
+            if np.linalg.norm(fit(mid)) > 1:
+                lo = mid
+            else:
+                hi = mid
+        projection = fit(hi)
+    return np.linalg.norm(point - BASE @ projection)
+
+
+def angles(g):
+    beta = np.pi / 2 + np.arctan2(-30.29, 21.5)
+    y, z = g.T
+    normal = np.sqrt(abs(1 - y * y - z * z))
+    u = normal * np.cos(beta) - z * np.sin(beta)
+    v = normal * np.sin(beta) + z * np.cos(beta)
+    return np.degrees(np.arctan2(y, u)), np.degrees(np.arctan2(v, np.hypot(u, y)))
+
+
+def compare_geo(tag, t, rows, ids):
+    def col(name):
+        return np.array([float(m[name]) for m in rows])
+
+    cm, g, c, res = geometry(t)
+    az, el = angles(g)
+    fields = [
+        abs(c - col("loop_error_cm")),
+        abs(res - col("residuals_cm")),
+        abs((az - col("AZ_C_deg") + 180) % 360 - 180),
+        abs(el - col("EL_C_deg")),
+    ]
+    print(
+        "geometry",
+        tag,
+        "matching loop, residual, azimuth, elevation",
+        *[sum(a <= 1e-6) for a in fields],
+    )
+    if tag != "stored":
+        return
+    norm = np.linalg.norm(g, axis=1)
+    needed = np.array([constrained(b, p) for b, p in zip(cm, g)])
+    excess = (abs(cm) - np.linalg.norm(BASE, axis=1)).max(axis=1)
+    named = np.array(
+        [
+            m["final_ID"] in ("Ali", "Daren") and float(m["optical_subset"]) == 1
+            for m in rows
+        ]
+    )
+    relation = abs(col("residuals_cm") - col("loop_error_cm") / np.sqrt(3))
+    for label, keep in (("all", np.ones(len(rows), bool)), ("named", named)):
+        if not keep.any():
+            continue
+        bad = np.flatnonzero(keep & (needed > 10))
+        print(
+            "disk",
+            label,
+            keep.sum(),
+            "relation",
+            sum(keep & (relation <= 1e-6)),
+            "outside",
+            sum(keep & (norm > 1)),
+            "need >10 cm",
+            len(bad),
+            "baseline >0, >10 cm",
+            sum(keep & (excess > 0)),
+            sum(keep & (excess > 10)),
+        )
+        if len(bad):
+            i = bad[0]
+            print(
+                "disk example",
+                ids[i],
+                "required cm",
+                f"{needed[i]:.5f}",
+                "baseline excess cm",
+                f"{excess[i]:.5f}",
+            )
+
+
 def transfer():
     optical = read(ROOT / "ground_truth_optical/localization_optical_dataset.csv")
     intervals = []
@@ -281,7 +382,13 @@ def transfer():
         manual = read(
             ROOT / f"ground_truth_acoustic/20230504_{session}_validated_clicks.csv"
         )
-        rows = [m for m in optical if int(m["session_id"]) == int(session)]
+        ids, rows = zip(
+            *[
+                (i, m)
+                for i, m in enumerate(optical, 1)
+                if int(m["session_id"]) == int(session)
+            ]
+        )
         loc = samples(rows, "T_H0_loc")
         clust = samples(rows, "T_H0_clust")
         first = triggers(y, 40)[1:]
@@ -319,6 +426,23 @@ def transfer():
                 "joint",
                 sum(match & power & (keys == loc)),
             )
+        compare_geo("stored", stored, rows, ids)
+        compare_geo("rebuilt", pred, rows, ids)
+        valid = strict[(strict >= 500) & (strict + 1548 <= x.shape[1])]
+        _, _, c, res = geometry(delays(x, valid)[0])
+        passed = valid[(c <= 10) & (res <= 10)]
+        print(
+            "candidates",
+            len(strict),
+            "in bounds",
+            len(valid),
+            "loop",
+            sum(c <= 10),
+            "both",
+            len(passed),
+            "table matches",
+            np.isin(loc, passed).sum(),
+        )
         del h, x, y
     print("common strict at 3000 Hz")
     bound(*(np.concatenate(a) for a in zip(*intervals)))
