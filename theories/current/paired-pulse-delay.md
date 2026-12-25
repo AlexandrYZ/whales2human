@@ -2,7 +2,7 @@
 
 [Original screen by @crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/2848) · [Audit by @SeiOkami with Codex](https://github.com/DenisSergeevitch/whales2human/pull/3065) · [Plan](../../experiments/recheck-paired-pulse-delay/plan.md)
 
-The [published rule](https://github.com/DenisSergeevitch/whales2human/blob/cc40391037d70d749363df322d04c7b249490ee9/experiments/head-and-direction/rule.md) describes two ends of a towed array agreeing on a pulse delay within 0.1 ms. The code permits each end to lie within two delay bins of the same centre. At 24 kHz, this allows the contributing bins to lie up to four bins, or 0.167 ms, apart. A pairwise tolerance of 0.1 ms allows two bins apart at most, or 0.083 ms. Both readings are plausible from the short rule description.
+The [published rule](https://github.com/DenisSergeevitch/whales2human/blob/cc40391037d70d749363df322d04c7b249490ee9/experiments/head-and-direction/rule.md) describes two ends of a towed array agreeing on a pulse delay within 0.1 ms. The locked and scored rule means **each end is within 0.1 ms of a common centre**. At 24 kHz that allows each end two delay bins from the centre and up to four bins, or 0.167 ms, between the two supporting bins. The alternative **pairwise** rule requires both ends to clear the bar with delays within 0.1 ms of each other. That allows a separation of at most two bins, or 0.083 ms. The short description had left the distinction implicit. [Author’s clarification](https://github.com/DenisSergeevitch/whales2human/pull/3065#pullrequestreview-6509876842)
 
 ## The same exported score can hide two different decisions
 
@@ -21,13 +21,28 @@ The tables keep the joint score and centre, with a separate joint score for the 
 | Closed run, sperm whale | 181 / 673 | 30 / 74 | 33 on 2 dates |
 | Closed run, other or unmarked | 2 / 91 | 0 / 7 | 0 |
 
-The audit gives upper bounds of 1,969 and 33 possible pairwise-passing lines in the two sperm-whale samples. It verifies zero pairwise passes from these summaries and shows no real reversal. The upper bounds can exceed the published pass counts because a new within-group score may change the delay centre used to compare groups. For the other categories, even the 78 and 2 unresolved groups lack two slow candidate groups on any line. These results concern the published sighting categories and archived lines.
+From the public exports alone, the audit bounds the number of pairwise-passing sperm-whale lines above by 1,969 in the larger run and 33 in the closed run. The exports cannot certify a pairwise pass or show which individual lines changed. The upper bounds can exceed the published pass counts because a new within-group score may change the delay centre used to compare groups. For the other categories, even the 78 and 2 unresolved groups lack two slow candidate groups on any line. These results concern the published sighting categories and archived lines.
 
 Leaving out 28 October, the largest sperm-whale date in the larger run by group count, leaves 1,060 lines unresolved and 950 historical passes. Omitting 16 July, the largest closed sperm-whale date, leaves one unresolved line and one historical pass. In the closed test the original comparison still finds a published passing line on 2 of 8 whale dates, short of 4 required. Its direction control is 181/673 versus 32/650 mixed groups, with 16/673 in the later window.
 
 The 1,866-entry larger-run manifest marks 47 entries as previously used, leaving 1,819 in its scored selection. Of those, 1,240 have published group rows and 579 do not. They provide no group decision in this replay. The 92,149 click rows link to exactly the 1,718 larger-run passing whale lines, and they retain no extra evidence about the two delay witnesses. No minute without a group export establishes acoustic silence.
 
-## Repeat the audit
+## What the author counted using per-end scores
+
+After the audit, @crimeacs compared the locked common-centre rule with a pairwise rule on the same recordings, using a retained table of per-end scores. The alternative required both ends to exceed 3.5 and be at most two bins apart. For comparison across groups, it used the selected rear-end delay. The author reports recounting the passes with two programs. [Review and reported counts](https://github.com/DenisSergeevitch/whales2human/pull/3065#pullrequestreview-6509876842)
+
+| Published run and sighting category | Eligible lines | Common-centre passes | Pairwise passes | Lost | Gained |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Larger run, sperm whale | 4,379 | 1,718 | 1,618 | 129 | 29 |
+| Larger run, other animals | 487 | 0 | 0 | 0 | 0 |
+| Closed run, sperm whale | 74 | 30 | 29 | 2 | 1 |
+| Closed run, other or unmarked | 7 | 0 | 0 | 0 | 0 |
+
+The recount reports changes to real lines in both sperm-whale samples. A line can gain a pass when the selected within-group delay changes and its groups then agree. In the larger run, 518 whale-labelled groups and 20 groups labelled as other animals lost their group pass. The count of whale days with a passing line stays at five in the larger run and two of eight in the closed run. The original locked test still falls short of its four-day criterion.
+
+These post hoc counts come from the original author on the same recordings. The per-end table is unpublished, so the public scripts reproduce the historical counts and public-data coverage bounds. Independent replay of the reported pairwise counts requires the retained per-end scores.
+
+## Repeat the public audit
 
 Run both commands from a checkout with the [pinned archive commit](https://github.com/DenisSergeevitch/whales2human/tree/cc40391037d70d749363df322d04c7b249490ee9/experiments/head-and-direction) in its local history. The scorer reports all cruise-date totals and exclusions, and the second program uses a direct bin-pair enumeration and a separate Decimal recount.
 
@@ -36,4 +51,4 @@ python -I experiments/recheck-paired-pulse-delay/score.py cc40391037d70d749363df
 python -I experiments/recheck-paired-pulse-delay/check.py cc40391037d70d749363df322d04c7b249490ee9
 ```
 
-Only previously published derived data from the NOAA PIFSC [HICEAS 2017 towed array](../../SOURCES.md#s08-hawaiian-array) were used. This is one array and one survey with previously examined dates. There is no direct source or individual-whale assignment in the tables. To decide the pairwise rule on the original sample, release the per-end delay scores or the qualifying bins for each group. State whether the tolerance refers to separation or a radius around a common centre before testing more recordings.
+The public audit uses only previously published derived data from the NOAA PIFSC [HICEAS 2017 towed array](../../SOURCES.md#s08-hawaiian-array). The tables contain one array and one survey with previously examined dates, and no direct source or individual-whale assignment. The per-end delay scores or qualifying bins for each group would let another analyst replay the author’s pairwise counts.

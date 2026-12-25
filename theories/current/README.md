@@ -22,7 +22,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 For T01, check the [blinded inventory proposal](paired-data.md) before requesting new paired records. The [six paired-descent cases](paired-descent-sources.md) agree within the broader agreement between overlapping annotation exports.
 
-[T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) documents which group decisions the released summaries can certify and asks for separate delay scores from both ends.
+[T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
 
 | Track | What a new contributor could bring |
 | --- | --- |
