@@ -283,8 +283,9 @@ from `hear_transfer_review2.py` ([saved output](review2.txt)):
 
 ## Related work
 
-Related open PRs added after the first review. None of them scores type
-recovery on held-out Pacific encounters:
+Related PRs added after the first review (status on 25 December: #99 and
+#67 open, #776 and #1980 merged). None of them scores type recovery on
+held-out Pacific encounters:
 
 - #99 (T-99): patterns at click four forecast coda length on held-out dates
   and years. A length or ending forecast, not type assignment.
@@ -297,7 +298,7 @@ recovery on held-out Pacific encounters:
   predicts long untyped calls. It uses the labels as given.
 
 Added after the independent review. #2050, #2018 and #2020 were opened after
-this branch's commits:
+this branch's commits and merged on 24 December:
 
 - #2050 (T-1479): bounds on what S02's untyped calls could do to #1479's
   end-repeat excess. This re-check drops those 808 untyped rows and scores
