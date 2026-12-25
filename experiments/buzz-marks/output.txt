@@ -120,3 +120,63 @@ three other dates, buzzes left out: sw05_199c, sw19_259b
 within earshot, buzzes left out: sw19_241b
    as published                                   187 buzzes   -2.54 m (95% -7.50 to +2.40) p 0.8338   minute before -0.19 m, p 0.525, after beyond before p 0.747
    on whole lists                                 125 buzzes   +1.21 m (95% -4.93 to +7.26) p 0.3554   minute before -0.23 m, p 0.519, after beyond before p 0.369
+
+$ python3 -I rest.py "$D/clall.txt" "$D/pages.npz" "$D/Supplementary_data.Rdata" "$D/Manuscript_mtab_etab.Rd" "$D/repaired"
+1. minutes with a value: recording, all, on a detailed page, on a day page only | circles in the last, outside a marked minute, 30 s or more from one | marked minutes in the last, 30 s or more from a circle | clock labels of the day pages off by up to
+   sw19_241a 1400 752 328 | 142 0 0 | 113 0 | 0 s
+   sw19_241b 1253 752 328 | 124 0 0 | 104 0 | 0 s
+   sw19_243a 1249 540 38 | 18 0 0 | 17 0 | 0 s
+   sw19_244a 1907 1230 646 | 262 0 0 | 221 0 | 1 s
+   sw19_245a 764 316 0 | 0 0 0 | 0 0 | no day page
+   sw19_248a 560 0 545 | 264 29 0 | 226 0 | 12 s
+   sw19_248b 1463 620 0 | 0 0 0 | 0 0 | no day page
+   sw19_250a 1149 972 2 | 2 0 0 | 1 0 | 0 s
+   sw19_250b 1155 0 0 | 0 0 0 | 0 0 | no day page
+   sw19_253b 556 428 59 | 22 4 0 | 18 0 | 12 s
+   sw19_253c 1091 292 0 | 0 0 0 | 0 0 | no day page
+   sw19_254a 1382 416 192 | 81 8 0 | 65 0 | 12 s
+   sw19_255b 1057 842 1 | 0 0 0 | 0 0 | 0 s
+   sw19_255c 490 489 1 | 1 0 0 | 1 0 | 12 s
+   sw19_255d 260 235 0 | 0 0 0 | 0 0 | no day page
+   sw19_259a 346 0 0 | 0 0 0 | 0 0 | no day page
+   sw19_259b 1344 925 219 | 52 1 0 | 43 0 | 12 s
+   all 17426 8809 2359 | 968 42 0 | 809 0
+
+2. dives of 10 minutes and 200 m or more without a mark, a value in every minute
+   sw19_241a 29 Aug 09:40, 13 min, 247 m, 0% of it on a page: 0 circles, 0 listed buzzes in 577 clicks
+   sw19_241a 29 Aug 09:59, 19 min, 283 m, 0% of it on a page: 0 circles, 0 listed buzzes in 731 clicks
+   sw19_244a 02 Sep 14:57, 14 min, 345 m, 100% of it on a page: 0 circles, no list
+   sw19_244a 02 Sep 15:51, 51 min, 880 m, 100% of it on a page: 21 circles, no list
+   sw19_244a 02 Sep 16:51, 45 min, 1114 m, 100% of it on a page: 20 circles, no list
+   sw19_244a 02 Sep 17:45, 50 min, 1268 m, 100% of it on a page: 33 circles, no list
+   sw19_244a 02 Sep 18:44, 47 min, 1608 m, 100% of it on a page: 19 circles, no list
+   sw19_244a 02 Sep 19:40, 49 min, 1488 m, 100% of it on a page: 32 circles, no list
+   sw19_254a 11 Sep 17:14, 15 min, 470 m, 0% of it on a page: 0 circles, 0 listed buzzes in 872 clicks
+   sw19_255b 12 Sep 11:04, 48 min, 1906 m, 100% of it on a page: 35 circles, 35 listed buzzes in 9246 clicks
+   sw19_255b 12 Sep 13:06, 46 min, 1875 m, 100% of it on a page: 29 circles, 28 listed buzzes in 7896 clicks
+   sw19_255b 12 Sep 16:06, 49 min, 1288 m, 100% of it on a page: 28 circles, 28 listed buzzes in 10146 clicks
+   sw19_255b 12 Sep 17:09, 50 min, 1464 m, 100% of it on a page: 27 circles, 27 listed buzzes in 9230 clicks
+   sw19_255b 12 Sep 18:14, 40 min, 701 m, 100% of it on a page: 8 circles, 8 listed buzzes in 5673 clicks
+   sw19_259b 16 Sep 11:02, 19 min, 635 m, 32% of it on a page: 0 circles, 0 listed buzzes in 146 clicks
+   of 304 such dives with and without marks
+
+3. minutes without a mark: recording, drawn, of them with a listed buzz start | undrawn, the same | marked minutes, of them with a listed buzz | the undrawn starts without a mark: seconds to a marked minute, at most
+   sw19_241a 772 11 | 256 1 | 372 363 | 4
+   sw19_241b 788 8 | 132 0 | 333 203 | none
+   sw19_243a 386 66 | 523 141 | 340 120 | 951
+   sw19_244a no list
+   sw19_245a 275 5 | 312 1 | 177 126 | 0
+   sw19_248a 319 1 | 11 0 | 230 19 | none
+   sw19_248b 356 2 | 639 17 | 468 464 | 99
+   sw19_250a 666 5 | 114 2 | 369 367 | 0
+   sw19_250b no list
+   sw19_253b 282 0 | 37 0 | 237 237 | none
+   sw19_253c 234 0 | 538 0 | 319 318 | none
+   sw19_254a 402 4 | 516 7 | 464 460 | 245
+   sw19_255b 707 118 | 191 0 | 159 158 | none
+   sw19_255c 278 2 | 0 0 | 212 211 | none
+   sw19_255d no list
+   sw19_259a 0 0 | 201 0 | 145 145 | none
+   sw19_259b 861 11 | 122 0 | 361 310 | none
+
+third: 413 values changed; columns that differ now: ['BUZZ_pres']; baseline minutes 13126 -> 12831

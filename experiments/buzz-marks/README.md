@@ -1,8 +1,8 @@
 # T-2964 · Are the marks of feeding complete?
 
-@sergey-nechaev with Claude Code (Opus 5.6) · 25 December 2026 · [Plan](plan.md), pushed in [`a5c82ccc4`](https://github.com/sergey-nechaev/whales2human/commit/a5c82ccc4) before any new output was opened
+@sergey-nechaev with Claude Code (Opus 5.6) · 25 December 2026 · [Plan](plan.md), pushed in [`a5c82ccc4`](https://github.com/sergey-nechaev/whales2human/commit/a5c82ccc4) before any new output was opened · Extended the same day after a [recount by @solucas1](https://github.com/DenisSergeevitch/whales2human/pull/2964#issuecomment-8066769278)
 
-**No. Two of the whales tagged off Norway in 2019 chased prey through ten whole dives that our main table calls empty.** [S160W](../../SOURCES.md#s160w-norway-2019-paired-tags) says "no buzz" for 257 minutes of sw19_244a and sw19_255b in which the field team's own plots show one. We put these marks back and ran the published programs again. **Seven of 114 studies change their verdict by their own rule, nineteen more lose a sentence, and no discovery changes.** Four of the seven move from "no" to "maybe", three the other way. None of the four is a sign of listening yet: three need a pair of whales that were more than 20 km apart, and the fourth still loses to a simpler rule.
+**No. Two of the whales tagged off Norway in 2019 chased prey through ten whole dives that our main table calls empty.** [S160W](../../SOURCES.md#s160w-norway-2019-paired-tags) says "no buzz" for 257 minutes of sw19_244a and sw19_255b in which the field team's own plots show one. We put these marks back and ran the published programs again. **Seven of 114 studies change their verdict by their own rule, nineteen more lose a sentence, and no discovery changes.** Four of the seven move from "no" to "maybe", three the other way. Only three change in every repair that was tried: T-368, T-1286 and #1295. None of the four is a sign of listening yet: three need a pair of whales that were more than 20 km apart, and the fourth still loses to a simpler rule.
 
 The click lists of [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) have gaps too. The list named sw19_243a holds the clicks of another whale, and 13 of the 40 lists that we could compare miss more than a fifth of the buzzes that a person marked. No verdict that rests on these lists changes in the main run. One sentence does.
 
@@ -18,26 +18,37 @@ A whale closing in on prey clicks faster and faster, a *buzz*. `BUZZ_pres` in S1
 | sw19_244a | 175 | 1 | **140** |
 | sw19_255b | 136 | 0 | **117** |
 
-So everywhere else the two agree to the minute. The nearest circle to the nine marks without one stands 2.5 to 124 s outside their minute.
+So on these pages the two agree everywhere else, to the minute. The nearest circle to the nine marks without one stands 2.5 to 124 s outside their minute.
 
 - **Whole dives are missing.** On sw19_244a five dives in a row have no mark at all, from 15:51 to 20:14 on 2 September (UTC). Its lost minutes hold 168 circles, at depths of 323 to 1,578 m. On sw19_255b five dives between 11:04 and 18:41 on 12 September have none. Its lost minutes hold 149 circles, at 461 to 1,906 m. [output.txt](output.txt) lists every dive.
 - **A third source agrees.** S429C has a click list for sw19_255b, made from the sound. It holds a buzz in 116 of the 117 lost minutes, in all 136 minutes with a mark and a circle, and in 24 of 589 minutes that are empty in both. sw19_244a has no such list.
 - **This is not the gap already known.** [T-401](../../theories/failed/norway-pair-separation.md), @antonakulov, noted 165 minutes without a value at the end of sw19_244a. There the table itself says that it does not know, and we leave them alone. The minutes here say 0. We found no earlier note of them.
+- **Counted again without the plots.** @solucas1 [compared the table with the click lists](https://github.com/DenisSergeevitch/whales2human/pull/2964#issuecomment-8066769278) over whole recordings and found the same gap: 118 minutes of sw19_255b with a listed buzz and no mark, against 50 to 57 on eight other recordings together.
+
+### The minutes that no detailed page draws
+
+The table above covers 8,809 of the 17,426 minutes of 2019 that have a value. @solucas1 pointed this out, so we checked the others too ([rest.py](rest.py), written after the score).
+
+- **Pages that draw a whole day add 2,359 minutes, and no mark is lost there.** They show 968 buzz starts. On sw19_241a, 241b, 243a, 244a, 250a and 255c each one lies inside a marked minute. The clock labels of the other four are up to 12 s off, and there each one lies less than 30 s from a marked minute.
+- **No other whole dive is lost.** 304 dives of 2019 last ten minutes or more and reach 200 m. In 15 of them the table has a value for every minute and no mark. Ten are the lost ones. One more is drawn in full, without a circle (sw19_244a, 2 September, 14:57). In three a whole click list has no buzz either. The last is sw19_259b on 16 September from 11:02: a third of it is drawn, without a circle, and its list, which is not whole, has no buzz.
+- **3,540 more minutes have a whole click list,** that of sw19_259a by the table's own marks (145 of 145). A buzz starts there in 27 of 2,492 minutes without a mark, 1.1%. On drawn minutes, where the plots show no lost mark, it is 24 of 2,990, 0.8%. 17 of the 27 are on sw19_248b, most in shallow dives of one night, and none of these stands 100 s or more from a marked minute. Nothing looks like a lost block.
+- **2,718 minutes have neither.** 1,155 of them are all of sw19_250b, 671 are on sw19_243a, 448 on sw19_245a, 200 on sw19_259b, 173 on sw19_241b and 71 on three others. Single marks can be missing there.
 
 ## The verdicts that change
 
-*Put back* is the main run: `BUZZ_pres` becomes 1 in the 257 minutes. *Left out* is a check that adds nothing: the dives that lost five marks or more leave the baseline, 487 minutes.
+*Put back* is the main run: `BUZZ_pres` becomes 1 in the 257 minutes. *Left out* is a check that adds nothing: the dives that lost five marks or more leave the baseline, 487 minutes. *From clicks* was proposed by @solucas1 and takes no mark from a plot: sw19_255b gets 118 marks from its click list, and the six dives of sw19_244a are left out.
 
-| Study | What its rule asks | As published | Put back | Left out | Verdict |
-| --- | --- | ---: | ---: | ---: | --- |
-| [A buzz after a gap](../../theories/failed/buzz-direction.md) T-368, @9yocat-rgb | a gain on three of four pairs, and one that survives without any pair | 1 pair, −.0015 | 3, +.0030 | 3, +.0025 | retired → **candidate** |
-| [Which tag starts](../../theories/failed/buzz-side.md) T-1286, @storozhukkk | .002 less error than with its own history and than with both (the smaller saving is shown), and a gain on three pairs | −.0086, 2 pairs | +.0095, 3 | +.0104, 3 | retired → **candidate** |
-| [Clock agreement](../../theories/failed/buzz-agreement.md) T01, [#1295](https://github.com/DenisSergeevitch/whales2human/pull/1295), @maximlafe | a saving of .001 | .0008 | .0017 | .0013 | retired → **inconclusive** |
-| [Depth on the next descent](../../theories/failed/dive-layer.md) T-331, @9yocat-rgb | a gain on three of four pairs | 2 | 3 | 2 | retired → **candidate**, only if put back |
-| [Stroke highs](../../theories/current/stroke-high.md) T-495, @zelibobi4, the 2019 part | a gain on three of four pairs | 3 | 2 | 2 | inconclusive → **retired** |
-| [Breaks in feeding](../../theories/current/paired-lull.md) T-175, @TeaOwl | a gain above zero | +.0013 | −.0005 | +.0013 | inconclusive → **retired**, only if put back |
-| [One adjacent exchange](../../theories/failed/restart-exchange.md) T-1962, @zelibobi4 | whether moving one mark can clear two limits | 28 of 1,447 moves do | 0 of 1,591 | 47 of 1,441 | "can" → **cannot**, only if put back |
+| Study | What its rule asks | As published | Put back | Left out | From clicks | Verdict |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| [A buzz after a gap](../../theories/failed/buzz-direction.md) T-368, @9yocat-rgb | a gain on three of four pairs, and one that survives without any pair | 1 pair, −.0015 | 3, +.0030 | 3, +.0025 | 3, +.0025 | retired → **candidate** |
+| [Which tag starts](../../theories/failed/buzz-side.md) T-1286, @storozhukkk | .002 less error than with its own history and than with both (the smaller saving is shown), and a gain on three pairs | −.0086, 2 pairs | +.0095, 3 | +.0104, 3 | +.0109, 3 | retired → **candidate** |
+| [Clock agreement](../../theories/failed/buzz-agreement.md) T01, [#1295](https://github.com/DenisSergeevitch/whales2human/pull/1295), @maximlafe | a saving of .001 | .0008 | .0017 | .0013 | .0010 | retired → **inconclusive** |
+| [Depth on the next descent](../../theories/failed/dive-layer.md) T-331, @9yocat-rgb | a gain on three of four pairs | 2 | 3 | 2 | 2 | retired → **candidate**, only if put back |
+| [Stroke highs](../../theories/current/stroke-high.md) T-495, @zelibobi4, the 2019 part | a gain on three of four pairs | 3 | 2 | 2 | 3 | inconclusive → **retired** |
+| [Breaks in feeding](../../theories/current/paired-lull.md) T-175, @TeaOwl | a gain above zero | +.0013 | −.0005 | +.0013 | +.0015 | inconclusive → **retired**, only if put back |
+| [One adjacent exchange](../../theories/failed/restart-exchange.md) T-1962, @zelibobi4 | whether moving one mark can clear two limits | 28 of 1,447 moves do | 0 of 1,591 | 47 of 1,441 | 25 of 1,495 | "can" → **cannot**, only if put back |
 
+- **Three changes hold in all three repairs:** T-368, T-1286 and #1295, the last one by .00003. T-331, T-175 and T-1962 change only when the marks of sw19_244a are put back, and the plots are the only source for those. T-495 is on the edge: *from clicks* its third pair gains again, by .00002.
 - **The four "maybe" are not yet a reason to look for listening.** T-368, T-1286 and T-331 reach their third pair only with sw19_244a and sw19_245a. T-401 puts these two whales more than 20 km apart, so a gain there can hardly come from a buzz that was heard. In T-331 a later control still speaks against the idea: its corrections, dealt out at random among the dives of the same whale, do as well in 51% of all ways (50% before). In #1295 the plain rule without the check of clocks still does better, .4818 against .4831. All four use the pairs on which the ideas were formed.
 - **T-495** stays retired as a whole. It had lost on the whales of 2005 and 2017.
 - **T-1962** asked how fragile the forecast of [T-810](../../theories/failed/restart-repeat.md) is. With the marks back that forecast loses on average, so no single move saves it.
@@ -90,6 +101,7 @@ T-442 above now ends .00001 short of its limit. The one discovery that reads the
 
 ## What this cannot clear
 
+- **2,718 minutes of 2019** that no page and no whole click list covers, as said above.
 - **The marks of 2005 to 2017** in [S148M](../../SOURCES.md#s148m-norwegian-minute-records) are unchecked. The report draws those of 2016 and 2017 on pages of 9 to 15 hours, too coarse for minutes.
 - **Three columns cannot be repaired.** `state`, `NF_prob` and `LRS_prob` of S160W come from the authors' model, which used the marks. For studies that read them only the run without the dives is a fair check.
 - **110 of 150 click lists** have nothing to be compared with. Some look short, among them sw03_253a, b and c, sw21_215b, sw21_230a and pm10_228b. They stay in.
@@ -106,6 +118,7 @@ Every command on the pages of `main` at `b0a770703`, with [tools/rerun.py](../..
 
 **What differs from the plan.**
 
+- Added after the score: [rest.py](rest.py), and the column *from clicks*. @solucas1 ran the seven programs on that table and again without the 487 minutes. We ran them on our own copy of it, by hand. All values agree.
 - The plan asked for every published command. On S429C we ran only the programs that sw19_243a can reach. [T-2481](../sonar-audit/README.md), @Danikanik, had run 113 commands without all 32 whales exposed to sonar, sw19_243a among them, and found no changed verdict.
 - Not run although they take every list: `silent-beat/score.py` of T-1833 needs a file of S1767C that we do not have. Its verdict comes from `shuffle.py`, which prints the same interval. [T-2729](../../theories/current/hunt-clock.md), @weals-theater, gives its scores without the exposed whales on its own page, with the same directions.
 - The plan did not say how a marked buzz is found on a click list. [lists.py](lists.py) asks for a listed buzz within 1 s of the interval marked in S101B, and within 5 s of a plotted start. sw19_248a has no plot of its own and is compared with those of sw19_248b, the other tag on the same whale, over its own hours.

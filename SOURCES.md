@@ -4573,11 +4573,12 @@ Link only. No raw tracks, code or tables redistributed.
 
 **Known limits.** **257 minutes of sw19_244a and sw19_255b have `BUZZ_pres` 0 although the field team's own
 plots ([S300F](#s300f-norwegian-depth-plots)) show a buzz start in them.** 220 of them are baseline minutes. Ten whole dives have
-no mark, five on 2 September 2019 from 15:51 to 20:14 UTC and five on 12 September between 11:04 and 18:41. On the 12 other recordings drawn in
-detail no minute is lost. [`plots.py repair`](experiments/buzz-marks/plots.py) writes one table with the marks put back and one that
+no mark, five on 2 September 2019 from 15:51 to 20:14 UTC and five on 12 September between 11:04 and 18:41. The report draws
+11,168 of the 17,426 minutes of 2019 that have a value, and no other mark is lost there. For 2,718 minutes there is no plot and no
+whole click list. [`plots.py repair`](experiments/buzz-marks/plots.py) writes one table with the marks put back and one that
 takes these dives out of the baseline. Give a result with both. `state`, `NF_prob` and `LRS_prob` come from a model that
 used the marks, and have no repair. [How we know, and which results change](experiments/buzz-marks/README.md)
-(@sergey-nechaev, [#2964](https://github.com/DenisSergeevitch/whales2human/pull/2964), 2026-12-25). Not confirmed by the authors.
+(@sergey-nechaev, [#2964](https://github.com/DenisSergeevitch/whales2human/pull/2964), 2026-12-25; the gap was [counted again](https://github.com/DenisSergeevitch/whales2human/pull/2964#issuecomment-8066769278) by @solucas1). Not confirmed by the authors.
 
 - [Supplementary_data.Rdata](https://github.com/PaulWens/sperm-whale-RL-v-Distance/blob/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata)
   SHA-256 `aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8`.

@@ -54424,8 +54424,9 @@ python3 -I $B/lists.py clean "$D/clall.txt" "$D/cleaned"  # the archive without 
 python3 -I $B/reach.py BUZZ_pres $B/commands.csv          # 264 programs reach the marks, each has its row
 python3 -I $B/reach.py clall $B/commands.csv              # 556 programs reach the click archive, each has its row
 python3 -I $B/whole.py "$D"                                # T-2061 on whole lists: p .075, .82 and .36
+python3 -I $B/rest.py "$D/clall.txt" "$D/pages.npz" "$D/Supplementary_data.Rdata" "$D/Manuscript_mtab_etab.Rd" "$D/repaired"   # 2,359 more minutes and 968 buzz starts, none without a mark
 ```
 
-`repaired/filled` has a 1 in the 257 minutes, `repaired/dropped` takes the dives that lost five marks or more out of the baseline. Give both to a published program under the name `Supplementary_data.Rdata`, or use [tools/rerun.py](../tools/rerun.md). Programs that check the SHA-256 of the table must be told the new one.
+`repaired/filled` has a 1 in the 257 minutes, `repaired/dropped` takes the dives that lost five marks or more out of the baseline. `repaired/third` takes no mark from a plot: sw19_255b is filled from its click list, the dives of sw19_244a are left out. Give them to a published program under the name `Supplementary_data.Rdata`, or use [tools/rerun.py](../tools/rerun.md). Programs that check the SHA-256 of the table must be told the new one.
 
 In `commands.csv` the columns `repaired` and `check` say how the output compares with the published run: with the marks put back and with the dives left out for S160W, without sw19_243a and with whole lists only for S429C. In `decisions.csv` an arrow leads from the published value to the repaired one. For S429C a second arrow leads to whole lists.

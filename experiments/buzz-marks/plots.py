@@ -142,8 +142,9 @@ class Plots:
                 error, k, day = min(best)
                 first, last, clock, left, right = z[f"{n}_info"]
                 fine = clock < 1 and error < 1
-                self.pages.append(dict(n=n, tag=k, buzz=z[f"{n}_buzz"][:, 0] + day * DAY, left=left + day * DAY,
-                                       right=right + day * DAY, fine=fine, detail=fine and last - first < 9 * 3600))
+                self.pages.append(dict(n=n, tag=k, clock=clock, buzz=z[f"{n}_buzz"][:, 0] + day * DAY,
+                                       left=left + day * DAY, right=right + day * DAY, fine=fine,
+                                       detail=fine and last - first < 9 * 3600))
 
     def minutes(self, tag):
         """Plotted starts in each minute of the table, and whether a detailed page covers the whole minute."""
@@ -233,9 +234,10 @@ def patch(data, old, new):
     sys.exit("the vector stands nowhere or twice in the file")
 
 
-def repair(npz, new, old, folder):
+def save(new, folder, copies):
+    """Write FOLDER/NAME for each copy of the 2019 table. A copy is a pair: for each recording the rows that get a mark,
+    and the rows that leave the baseline."""
     import rdata
-    plots = Plots(npz, tables(new, old))
     raw = pinned(new, "s160w")
     form = "gzip" if raw[:2] == b"\x1f\x8b" else "bz2" if raw[:3] == b"BZh" else "xz"
     opened = dict(gzip=gzip.decompress, bz2=bz2.decompress, xz=lzma.decompress)[form](raw)
@@ -243,15 +245,15 @@ def repair(npz, new, old, folder):
     d = rdata.read_rda(new)
     m, base = d["mtab"], np.asarray(d["fitBool_baseline"]).astype(float)
     y, ind = m["BUZZ_pres"].to_numpy(dtype=float, na_value=np.nan), m["ind"].astype(str).to_numpy()
-    full, less = y.copy(), base.copy()
-    for k in ("sw19_244a", "sw19_255b"):
-        rows, q = np.flatnonzero(ind == k), plots.lost(k)
-        full[rows[q]] = 1
-        for a, b in dives(plots.tab[k][1]):
-            if q[a:b].sum() >= 5:
-                less[rows[a:b]] = 0
-    for name, before, after in (("filled", y, full), ("dropped", base, less)):
-        data, n = patch(opened, before, after)
+    for name, (marks, leave) in copies.items():
+        data, n = opened, 0
+        for before, value, rows in ((y, 1, marks), (base, 0, leave)):
+            after = before.copy()
+            for k, q in rows.items():
+                after[np.flatnonzero(ind == k)[q]] = value
+            if rows:
+                data, more = patch(data, before, after)
+                n += more
         to = Path(folder) / name
         to.mkdir(parents=True, exist_ok=True)
         (to / "Supplementary_data.Rdata").write_bytes(pack(data))
@@ -259,6 +261,20 @@ def repair(npz, new, old, folder):
         other = [str(c) for c in m if not m[c].astype(str).equals(again["mtab"][c].astype(str))]
         print(f"{name}: {n} values changed; columns that differ now: {other or 'none'}; baseline minutes "
               f"{int(base.sum())} -> {int(np.asarray(again['fitBool_baseline']).sum())}")
+
+
+def hit_dives(plots, k):
+    """The minutes of all dives that lost five marks or more."""
+    q, out = plots.lost(k), np.zeros(len(plots.tab[k][0]), bool)
+    for a, b in dives(plots.tab[k][1]):
+        out[a:b] |= q[a:b].sum() >= 5
+    return out
+
+
+def repair(npz, new, old, folder):
+    plots, two = Plots(npz, tables(new, old)), ("sw19_244a", "sw19_255b")
+    save(new, folder, dict(filled=({k: plots.lost(k) for k in two}, {}),
+                           dropped=({}, {k: hit_dives(plots, k) for k in two})))
 
 
 if __name__ == "__main__":
