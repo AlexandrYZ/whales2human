@@ -78,7 +78,7 @@ Nobody planned this look, so it is a lead and not a result ([output](../../exper
 | 50 to 100 ms | 38 m | 9 of 27 (33%) | 19 of 146 (13%) |
 | **100 ms and more** | 75 m | **12 of 19 (63%)**, 30% to 90% | 109 of 579 (19%), 14% to 24% |
 
-Fast and slower callers do the same there, 8 of 13 and 4 of 6. The 19 calls come from 12 encounters, and in 7 of these the callers come up. The second program has 10 of 16. Off Dominica it is the other way round: of 511 calls between 60 and 250 m, 65% were made going down and 18% coming up ([T-1947](../current/way-down.md)). So whales off Dominica may call when the hunt begins, and these when it is over. We looked at several depths and ways after the counts, so new sound has to decide.
+Fast and slower callers do the same there, 8 of 13 and 4 of 6. The 19 calls come from 12 encounters, and in 7 of these the callers come up. The second program has 10 of 16. Off Dominica it is the other way round: of 511 calls between 60 and 250 m, 65% were made going down and 18% coming up ([T-1947](../current/way-down.md)). So whales off Dominica may call when the hunt begins, and these when it is over. Two warnings. We looked at several depths and ways after the counts. And a caller with its nose up sends more of its click to the surface, so we may hear its echo more easily than that of a caller going down. New sound has to decide.
 
 ## Do whales leave the surface around a call?
 
