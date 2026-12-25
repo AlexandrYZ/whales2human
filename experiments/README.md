@@ -52790,6 +52790,8 @@ python3 -I experiments/clan-name-leak/review.py "$T" 40
 
 The first program verifies the checksum. Expect `T-1709 as it was, halves by day: r +0.75`, `names from rhythm | r +0.41` and `VERDICT: undecided`. Then `kinds  5, 12 seeds | published r +0.74 | from rhythm r median +0.24` from the random starts. Fixed seeds, no manual step. The last two entries of the reviewer's output are repeated by `starts.py`, not by `review.py`.
 
+[T-2939 · Can earlier pulse measurements identify a return after a long gap?](after-an-absence/README.md) · [Result](../theories/failed/after-an-absence.md)
+
 ## Quick and slow recordings
 
 [Page](../theories/current/quick-slow-recordings.md) · [Plan](two-forms-apart/plan.md) · [Second plan](two-forms-apart/plan-2.md) · [Third plan](two-forms-apart/plan-3.md) · [Saved output](two-forms-apart/results/)
