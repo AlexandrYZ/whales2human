@@ -2,6 +2,16 @@
 
 [Report](../../theories/failed/ali-one-reference.md) · [Plan](plan.md) · [Code](check.py) · [Output](result.txt)
 
+## Permission check
+
+On 25 December 2026 I checked the [CIAN dataset index](https://cian.lis-lab.fr/pub/CIANSCAPE/JASA_Physeter_VocalSparring/), its [audio directory](https://cian.lis-lab.fr/pub/CIANSCAPE/JASA_Physeter_VocalSparring/01_data/raw_audio/) and the [notebooks README](https://cian.lis-lab.fr/pub/CIANSCAPE/JASA_Physeter_VocalSparring/02_notebooks/README.md) (SHA-256 `31a48e8dae7ef014235cf332838d78a0148a38f900e3eec57c8bbfde652cc183`). I found no explicit recording licence there. The authors' [Data Availability, p. 34](https://arxiv.org/pdf/2609.12593v1#page=34) identifies the raw audio for both sessions and describes public access. The [Zenodo DOI given there](https://doi.org/10.5281/zenodo.21891186) and [DataCite lookup](https://api.datacite.org/dois/10.5281/zenodo.21891186) returned 404 during this check. Direct Zenodo access was restricted on this network. This leaves reuse terms **unverified**. The preprint's own licence does not settle the audio question.
+
+The exact scope to confirm with CIAN/LIS is local download and analysis of `20230504_081356UTC_V12.wav` and `20230504_085452UTC_V12.wav` for scientific verification and publication of aggregate metrics only. Match both hashes in [inputs.sha256](inputs.sha256). The reference windows cover scenes 1 and 2 of 081356 and scene 7 of 085452. Checking the test windows alone cannot verify the spectral result. Coordinate through the [existing Toulon contact](https://github.com/DenisSergeevitch/whales2human/issues/1062#issuecomment-7970625842) before any request. The [earlier inquiry](https://github.com/DenisSergeevitch/whales2human/pull/26#issuecomment-7888118210) concerned another paper and supplies no permission here. No new request sent.
+
+## Replay with authorised inputs
+
+Use only if you have permission to obtain and analyse the inputs. Keep all source files local.
+
 Python 3.12, NumPy 2.3.5. From the repository root use [the CIAN release](https://cian.lis-lab.fr/pub/CIANSCAPE/JASA_Physeter_VocalSparring/), [data dictionary](https://cian.lis-lab.fr/pub/CIANSCAPE/JASA_Physeter_VocalSparring/02_notebooks/README.md) and [manifest](inputs.sha256). The program verifies all input SHA-256 digests.
 
 ```sh
