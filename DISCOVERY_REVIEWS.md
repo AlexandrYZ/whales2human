@@ -5098,6 +5098,9 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @SeiOkami · [#3010](https://github.com/DenisSergeevitch/whales2human/pull/3010) · No discovery changed. The [ascent endpoint audit](experiments/recheck-ascent-onset/README.md) found earlier climb before 21 of 24 covered future turn labels on 4 of the listener map's 13 tags. The map measures a final deep-band boundary. The audit uses reused dates and makes no sound response estimate, so no progress check moves.
 
+
+2026-12-25 · @SeiOkami · [#3011](https://github.com/DenisSergeevitch/whales2human/pull/3011) · No discovery changed and no progress check moved. The [sender-label audit](experiments/recheck-mauritius-sender/README.md) recovers 174/275 published labels from prior optical positions and current direction, versus 187/275 from timing on the same selected clicks. Labels and optical sampling are coupled to the source release on one reused encounter.
+
 2026-12-24 · [#2690](https://github.com/DenisSergeevitch/whales2human/pull/2690) · **No discovery changed.** Three rows of the [current theories index](theories/current/README.md) had extra columns that GitHub does not show. Separators and escapes were repaired; no wording changed.
 
 2026-12-24 · [#2743](https://github.com/DenisSergeevitch/whales2human/pull/2743) · No discovery changed and the progress bar is unchanged. [Within-whale Lombard effect in first-click apparent level vs. pre-train tag noise](theories/failed/s299r-lombard-click-level.md): `NOT_SUPPORTED` on `3,242` strictly pre-exposure `S299R` baseline trains (OLS `−0.0316 dB/dB`, `p = 0.7725`; post hoc Tobit MLE at `187.9 dB`: `+0.0855 dB/dB`, 95% CI `[−0.1825, +0.4168]`, `p = 0.6172`); Stage 3 within-whale negative result with no listener claim.
