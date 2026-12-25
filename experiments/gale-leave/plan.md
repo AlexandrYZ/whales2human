@@ -140,3 +140,20 @@ The plan says that the wind takes a median of 10 h to drop. That came from a fir
 - **Newcomb and others 2004** is summed up too simply under "Closest results". The click *rate* fell at three recorders. But recordings without any click became more common only at the deepest one, and were least common during the storm at the two shallower ones. The authors suggest that whales moved from the deep site towards the shallower ones. This study counts pieces with or without whales, so only the deepest recorder agrees with "whales leave".
 - **Missing from "What it cannot show":** a loss that lasts longer than the 72 hours scored. "Usual" comes from calm hours more than three days after a gale, so it sinks as well. A loss of a fifth that lasts 7 days is read as .12, one of 14 days as .05 ([after_review.txt](results/after_review.txt), part 2).
 - **Missing from "Changed while testing on moved records":** the rule for "fewer, mostly on the first day" was also tightened then, and the scoring part of the program was tried once on a whale record moved by 200 days. Both were before the plan was public and before the score.
+
+**The full wind request, added on 25 December at the request of @DenisSergeevitch.** The text above named the service and the options, but not the positions or the dates. One request per recorder:
+
+`https://archive-api.open-meteo.com/v1/archive?latitude=LAT&longitude=LON&start_date=2016-05-01&end_date=2019-04-30&hourly=wind_speed_10m&wind_speed_unit=ms&timezone=UTC&models=era5`
+
+| Recorder | LAT, LON asked for | Point of the ERA5 grid that answered |
+| --- | --- | --- |
+| HZ, Heezen Canyon | 41.06, -66.35 | 41.00, -66.25 |
+| OC, Oceanographer Canyon | 40.23, -67.98 | 40.25, -68.00 |
+| NC, Nantucket Canyon | 39.83, -69.98 | 39.75, -70.00 |
+| BC, Babylon Canyon | 39.19, -72.23 | 39.25, -72.25 |
+| WC, Wilmington Canyon | 38.37, -73.37 | 38.25, -73.25 |
+| NFC, Norfolk Canyon | 37.16, -74.47 | 37.25, -74.50 |
+| HAT, Hatteras | 35.30, -74.88 | 35.25, -75.00 |
+
+- **Downloaded** on 24 December 2026 and again on 25 December. All 26,280 hours at all seven recorders are the same. The files still differ in one field, the time the service needed (`generationtime_ms`). So a new download never has the checksum in inputs.sha256.
+- **The wind itself is now here:** [wind.csv.gz](wind.csv.gz), one row per hour, one column per recorder, m/s with two decimals as delivered. [wind_table.py](wind_table.py) made it and turns it back into files for the programs. Count, score and second count from this table are the same as the committed outputs, byte for byte.

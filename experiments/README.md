@@ -53864,11 +53864,12 @@ Expect `quick even five, before the first feeding dive: BELOW`, `25 of 2326 call
 
 [Result](../theories/failed/gale-leave.md) · [plan](gale-leave/plan.md) · [program](gale-leave/gale.py), [counts](gale-leave/results/count.txt), [made-up records](gale-leave/results/trials.txt), [score](gale-leave/results/score.txt) · [checks after the score](gale-leave/after.py), [output](gale-leave/results/after.txt) · [checks after the review](gale-leave/after_review.py), [output](gale-leave/results/after_review.txt) · [second count](gale-leave/check.py), [output](gale-leave/results/check.txt) · reviewer's [count and attacks](gale-leave/review_check.py), [output](gale-leave/results/review_check.txt). Python with NumPy.
 
-Put the click tables of [S2774W](../SOURCES.md#s2774w-gales-over-seven-atlantic-recorders) into `$T`, one wind file per recorder (`HZ.json` and so on) into `$W` and the storm list into `$S`, all outside the repository. Compare them with [inputs.sha256](gale-leave/inputs.sha256). No manual step.
+Put the click tables of [S2774W](../SOURCES.md#s2774w-gales-over-seven-atlantic-recorders) into `$T` and the storm list into `$S`, both outside the repository. Compare them with [inputs.sha256](gale-leave/inputs.sha256). The wind is in the repository as [wind.csv.gz](gale-leave/wind.csv.gz). The first command writes it into a new folder `$W`, one file per recorder. These files hold the same wind but have other checksums than the downloads in inputs.sha256. No manual step.
 
 ```sh
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 E=experiments/gale-leave
+python3 -I $E/wind_table.py unpack "$W"
 python3 -I $E/gale.py "$T" "$W" count
 python3 -I $E/gale.py "$T" "$W" score
 python3 -I $E/check.py "$T" "$W"

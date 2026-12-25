@@ -89,11 +89,12 @@ Recorders in the path of many hurricanes, with the raw sound, to measure noise a
 
 ## Replay
 
-Python with NumPy. Files and checksums: [inputs.sha256](../../experiments/gale-leave/inputs.sha256). TABLES is the folder with the click tables, WIND the folder with one wind file per recorder.
+Python with NumPy. Files and checksums: [inputs.sha256](../../experiments/gale-leave/inputs.sha256). TABLES is the folder with the click tables. The hourly wind is in the repository, [wind.csv.gz](../../experiments/gale-leave/wind.csv.gz), and the first command writes it into a new folder WIND. To download it yourself, use the [full request](../../experiments/gale-leave/plan.md#notes-after-the-score-25-december-2026).
 
 ```sh
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 cd experiments/gale-leave
+python3 -I wind_table.py unpack WIND          # wind.csv.gz to one file per recorder
 python3 -I gale.py TABLES WIND count          # results/count.txt
 python3 -I gale.py TABLES WIND trials 200 7   # results/trials.txt
 python3 -I gale.py TABLES WIND score          # results/score.txt
