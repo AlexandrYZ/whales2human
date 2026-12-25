@@ -26,7 +26,21 @@ Six eligible bouts lacked three quiet comparisons and two lost a selected compar
 
 ## What remains open
 
-Only five scored bouts had a retrospective caller echo flag for both selected paths. Delay separation does not establish separate sources. The recorder timestamps a coda's detection, and arrival at a potential recipient is unknown. The projected two-minute slope is an echo-delay measure, and eligibility can depend on later coverage and caller echo detection. The same individual need not appear at the lead or quiet moment. This table test misses its planned criterion and gives no biological bound on coordination. A next test needs independent paths for an identified caller and at least two tracked companions, arrival bounds at those companions, pre-arrival movement and comparable quiet opportunities on new dates.
+Only five scored bouts had a retrospective caller echo flag for both selected paths. The projected two-minute slope is an echo-delay measure, and eligibility can depend on later coverage and caller echo detection. The same individual need not appear at the lead or quiet moment. The table test misses its planned criterion. The observed contrast does not establish a biological bound on coordination.
+
+## Follow-up during review
+
+[@Tenischev independently recounted the frozen result](https://github.com/DenisSergeevitch/whales2human/pull/3117#issuecomment-8077337670). Their program recovered 976 eligible pairs, 58 scored bouts, 61.61% versus 54.09% agreement and +6.35 pp after the lead correction. The [timed tables and printed results](https://github.com/Tenischev/whales2human/tree/531617b6af3dd904a4e794f511b1ef07aa52c9dc/experiments/after-a-call/timed) use the same spent recordings.
+
+**Evidence for different sources.** The review compared echo clarity at both delays on each click in the 20 minutes before the bout, after centering within half-minute blocks. The evidence for different click streams is negative likeness with Fisher-transformed score at or below −2 using the table's effective click count. We matched all 66 frozen bouts by encounter, call and both selected delays to four decimal places. In 51 pairs the echoes preferentially followed different clicks, no pair showed positive same-click evidence by the reciprocal rule, and 15 remain unresolved. No label changed over the last printed decimal's rounding interval. The review found three positive same-click pairs among all 146 usable pairs in its broader analysis. Two were 12 ms apart, consistent with the extra bottom reflection in [#2959](https://github.com/DenisSergeevitch/whales2human/pull/2959), and the third was 146 ms apart and unexplained. Delay separation by itself therefore remains insufficient. The anticorrelation supports different whales for the 51 selected pairs under the click-source interpretation. It does not name the caller, link the animals across windows or test whether either received the call.
+
+**Post-score sensitivity.** Retaining the different-clicks bout pairs, with the frozen fits and exact original quiet and lead selections, leaves 45 of 58 bouts across 24 encounters, 21 dates and 17 weeks. Agreement is 60.39% versus 50.46% (+9.93 pp, 95% interval −9.45 to +30.98). For 33 of the 44 paired bouts, the lead-adjusted difference is +15.79 pp (−3.10 to +45.16) across 18 encounters, 17 dates and 14 weeks. The timed source screen applies to the bout paths. The quiet and lead paths keep their original, often unverified assignments. The interval still includes zero, and selection of this subset after scoring makes it descriptive.
+
+**Sensitivity and geometry reported by the reviewer.** @Tenischev overlaid simulated slope changes remeasured by the parent extraction program on quiet moments. Over 1,000 trials per condition, a joint 0.4 ms/s two-minute shift at every simulated bout gave a median excess of about 10 points and passed the full rule in 8% of trials. The tracker recovered the shift within 0.1 ms/s on both lines in 34% of planted pairs. Under their interval-only exercise, about eight times as many bouts were needed for 75% recovery. These are properties of the reported simulation, not bounds on real behavior. In their 707-track geometry sample, one metre of depth changed delay by a median 0.61 ms, and one metre of range changed it by 0.12 ms. Level swimming toward the recorder at 1.5 m/s gave a median delay change equivalent to sinking at 0.28 m/s. Calibrated direct and seafloor-reflected paths could separate range and depth.
+
+**Propagation and the detector.** By the triangle inequality under the assumed direct-path model, a signal emitted as an immediate reply cannot reach the recorder before the caller's direct arrival. The extra path delay is bounded by twice the listener–recorder range divided by sound speed. In @Tenischev's geometry sample this *upper bound* was 2.2 s at the median and below 5.6 s for 95% of tracks. It is not a measured arrival at a listener or a decision time for these bouts, as discussed in [#3122](https://github.com/DenisSergeevitch/whales2human/pull/3122). In the timed extraction the published first step began before the second click. Starting at the first fully later step gave a slope correlation of 0.996 and 97% sign agreement on 298 lines, with the original analysis unchanged. The parent and timed extractions predate the [#2975 detector noise-level rounding fix](https://github.com/DenisSergeevitch/whales2human/pull/2975). No corrected-detector replay was performed here.
+
+A next test needs independently tracked callers and companions on new dates, verified arrivals, and enough calibrated and comparable coordinates to separate depth from range.
 
 ## Replay and credits
 
@@ -39,3 +53,15 @@ python3 -I experiments/recheck-gulf-echo-slope-agreement/check.py INPUT_DIR
 ```
 
 [Aggregate score](../../experiments/recheck-gulf-echo-slope-agreement/result.json) · [Independent check](../../experiments/recheck-gulf-echo-slope-agreement/recount.json). Verified with Python 3.11.9, NumPy 1.26.4 and SQLite 3.45.1. Independent SQLite ranking and augmented weighted least squares recovered all 976 preeligible pairs, 58 scored bouts, 44 scored leads and identical fold counts. Agreement fractions, marginal-adjusted contrasts and both primary and paired comparisons agreed exactly. Match digest was b972916e2dd81516b1e51ffcc6eb4c61ad6c92db994c89678548bd5175166907. Source-level misses can be reproduced privately with the scorer's private-cases option.
+
+### Timed source-evidence replay
+
+From the pinned [review directory](https://github.com/Tenischev/whales2human/tree/531617b6af3dd904a4e794f511b1ef07aa52c9dc/experiments/after-a-call/timed) obtain only the data file `pairs.csv` (SHA-256 `03b088b1253a004555c9731cb1e46210dc125baa7e084f205b877af3bce68f50`). When the pinned object is available locally, extract with Git from the repository root. No review programs are needed.
+
+```sh
+git show 531617b6af3dd904a4e794f511b1ef07aa52c9dc:experiments/after-a-call/timed/pairs.csv > INPUT_DIR/timed-pairs.csv
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python3 -I experiments/recheck-gulf-echo-slope-agreement/timed_audit.py INPUT_DIR INPUT_DIR/timed-pairs.csv
+```
+
+[Aggregate audit](../../experiments/recheck-gulf-echo-slope-agreement/timed-audit.json). Expect labels 51 different, 0 same and 15 unresolved. This local replay checks the join and supported-subset statistics. The reviewer's extraction, simulations and propagation table are credited as reported.
