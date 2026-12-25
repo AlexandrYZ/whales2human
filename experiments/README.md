@@ -55465,3 +55465,16 @@ python3 -I $E/mates.py worlds 100 7 "halves 2 km apart,boat stays with a cluster
 
 Expect `mates 52.6, non-mates 46.4, difference +6.2 (-11.1 to +23.4)` and `VERDICT: no`. The made-up seas take over an hour in all, the rest some minutes. Their label "yes, beyond habit" in `worlds.txt` was renamed by hand before the score. `after.txt` and `check.txt` say "each pair one vote" in places: that is each pair of dives. Fixed seeds, no other manual step.
 
+
+## T-3095 Afternoon cluster evidence
+
+[Result](../theories/current/afternoon-cluster-evidence.md) · [Plan](recheck-afternoon-cluster-evidence/plan.md) · [Score](recheck-afternoon-cluster-evidence/score.txt) · [Independent check](recheck-afternoon-cluster-evidence/check.txt)
+
+Use Python 3 with NumPy and SciPy. The independent check also requires openpyxl. Tested with NumPy 1.26.4, SciPy 1.16.2 and openpyxl 3.1.5. Replace `PHOTO.xlsx` with the path to the CC0 [S1645B](../SOURCES.md#s1645b-dominica-sighting-records) workbook, kept outside the worktree. Both commands check its SHA-256.
+
+```sh
+python -I -X utf8 experiments/recheck-afternoon-cluster-evidence/score.py PHOTO.xlsx
+python -I -X utf8 experiments/recheck-afternoon-cluster-evidence/check.py PHOTO.xlsx
+```
+
+Expect 213 old and 199 same-window positives across 5,618 windows, and paired clock odds ratios 2.793731 and 3.060464. The main score gives an old-to-same-window ratio of 0.912846 (0.828126–1.016603). Both programs give the same window digest. The score also accepts `--private-cases PATH` for a disagreement list kept outside the worktree. No manual steps or network access are required after obtaining the workbook.
