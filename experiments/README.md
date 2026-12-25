@@ -57077,6 +57077,29 @@ python3 -I $E/synthetic.py "$D" 200        # the trials of the plan, about 45 mi
 
 Expect `lift  1.43  (1.23 to 1.66)` for near, `1.23  (1.05 to 1.45)` for far and `VERDICT  width: no answer | lasting: short`. The first four take one to four minutes each. Fixed seeds, no manual step. `synthetic.py` also prints its running time, which is left out of the committed file. Only the main table's checksum is enforced by the programs.
 
+## T-2808 Clocks of the tables
+
+[Result](../theories/current/table-clocks.md) · [plan](sun-clock/plan.md) · [program](sun-clock/sunclock.py): [counts](sun-clock/results/count.txt), [made-up tables](sun-clock/results/trials.txt), [controls](sun-clock/results/controls.txt), [score](sun-clock/results/score.txt) · after the score: [other ways to count](sun-clock/after.py), [output](sun-clock/results/after.txt), [starts](sun-clock/starts.py), [output](sun-clock/results/starts.txt), [first sound files](sun-clock/first_files.py), [output](sun-clock/results/first_files.txt) · second agent: [own program](sun-clock/check.py), [output](sun-clock/results/check.txt) · [checks after the review](sun-clock/review.py), [output](sun-clock/results/review.txt) · [Gulf control by labelled hour](sun-clock/gulf_hours.py), [output](sun-clock/results/gulf_hours.txt) · [T-2774 with the wind moved](sun-clock/results/gale_shift.txt). Python with NumPy.
+
+`$I` is a folder outside the repository. It holds the folders and files named in [inputs.sha256](sun-clock/inputs.sha256), from the sources S2808A to S2808L in [SOURCES.md](../SOURCES.md#s2808a-atlantic-clicks-of-toothed-whales). The survey table was read on 24 December 2026. [fetch_surveys.py](sun-clock/fetch_surveys.py) reads it again, and a new copy can differ. `first_files.py` needs the network and reads file names only. No other manual step.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/sun-clock
+python3 -I $E/sunclock.py "$I" count
+python3 -I $E/sunclock.py "$I" controls
+python3 -I $E/sunclock.py "$I" score
+python3 -I $E/after.py "$I"
+python3 -I $E/starts.py "$I"
+python3 -I $E/first_files.py "$I"
+python3 -I $E/check.py "$I"
+python3 -I $E/review.py "$I"
+python3 -I $E/gulf_hours.py "$I"
+python3 -I $E/sunclock.py "$I" trials 200 7
+```
+
+Expect `Western North Atlantic: middle -0.49 h (-0.85 to -0.17)` with `AS ASSUMED` and `Hawaii: middle -9.80 h (-10.36 to -9.24)` with `OFF BY -10`. Fixed seeds, so all outputs repeat. The made-up tables take from 10 to 20 minutes, the rest seconds to a minute each. The run of T-2774 needs the programs of [#2774](https://github.com/DenisSergeevitch/whales2human/pull/2774): `wind_table.py unpack WIND`, `shift_wind.py WIND NEW HOURS`, `gale.py TABLES NEW score`.
+
 ## T-2793 One day under two names
 
 [Result](one-day-two-names/README.md) · [plan](one-day-two-names/plan.md) · [every command](one-day-two-names/commands.csv), [every program](one-day-two-names/programs.csv), [counts](one-day-two-names/sort.txt) · [how the untested programs read the date](one-day-two-names/reading.csv) · [second count](one-day-two-names/check.py) by another agent, [output](one-day-two-names/check.txt), [output before the corrections](one-day-two-names/check-first.txt) · [made-up programs](one-day-two-names/test.txt)
