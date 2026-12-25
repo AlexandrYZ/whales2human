@@ -56,6 +56,7 @@ Whales of one size could keep company and hunt at one depth for that reason. Siz
 - **What missed their limits:** 70% of our whales found again (75% wanted), 75% of the bearings within 3 degrees (90%), and a tilt of 18.5 to 20.5 degrees at three of eight recorders (15).
 - **Depths agree:** middle difference 26 m, 85% within 100 m.
 - Their first run had a wrong vertical at one recorder. The numbers above are from the second.
+- **Their low number at Wilmington says little.** Sought 4.3 and 6.9 s too late, echoes still make 141 and 144 whales in their program, beside 465 with real ones, and most of these at one Wilmington recorder (92 and 94, beside 159). By @GusevV1987's own [comparison](https://github.com/DenisSergeevitch/whales2human/pull/2559#issuecomment-8067889538) our program asks for more: a click is used once, at least 30% of the clicks from a direction must agree, and they must agree in height too.
 
 **Rules that stood in the program only:** "usual" is one fit for each site, on the recorder, the distance, its square and the bearing, divided by the spread. Strangers are three or more whales from any recorder of the site. The way down begins above 650 m, at 0.6 to 2.2 m/s for 60 s and 60 m or more.
 
