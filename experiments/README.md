@@ -11530,11 +11530,12 @@ python3 third.py size "$D"          # chance and power, five minutes
 python3 third.py score "$D"         # the test: +0.569, needed +0.442
 python3 second.py "$D"              # the four scores by other code
 python3 after.py "$D"               # attempts to break it
+python3 dives.py "$D"               # each whale alone, each dive, strangers drawn by day, one minute
 python3 frame_check.py "$D"         # with the headings repaired by T-2647: +0.600
 python3 figure.py "$D" moved.png    # needs matplotlib
 ```
 
-Expect [size.txt](tagged-course/third/size.txt), [score.txt](tagged-course/third/score.txt), [second.txt](tagged-course/third/second.txt), [after.txt](tagged-course/third/after.txt) and [frame_check.txt](tagged-course/third/frame_check.txt). `tools/s06.py` says on stderr which records it repairs.
+Expect [size.txt](tagged-course/third/size.txt), [score.txt](tagged-course/third/score.txt), [second.txt](tagged-course/third/second.txt), [after.txt](tagged-course/third/after.txt), [dives.txt](tagged-course/third/dives.txt) and [frame_check.txt](tagged-course/third/frame_check.txt). `tools/s06.py` says on stderr which records it repairs.
 
 ## Caller identification across dates
 
