@@ -77,3 +77,5 @@ OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_bands
 [All maximum disjoint sets](id-bandstereo-bounds.md) retain 41 pairs. The advantage over earlier sound is at least 10.51 percentage points across the six episodes and at least 5.53 after any one omission. The comparison with profile can reverse.
 
 [Remote channel audit](id-bandnull-remote.md) · Track 1 leads MixL by one sample in 388 of 388 held-out seconds of CETI22-027. The [continuous rhythm screen](id-bandstereo-remote.md) stopped before scoring.
+
+[Export audit](id-bandstereo-exports.md) · S19A gaps preserve all selected centers but its count field excludes three of 231 pairs. [Doubled marks](id-bandnull-double.md) · The dominant stereo peak at one opening resembles the ongoing series. A second arrival remains possible.

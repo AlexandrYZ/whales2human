@@ -5,7 +5,7 @@ compares S19A with the S01 dialogue file. [#3023](id-bandstereo.md)
 uses a different S01 file, DominicaCodas, for rhythm, count and
 interval-guided peak selection on sw061b, March 2, 2015. It uses
 S19A for crop timing, grouping, durations and background screening.
-[#2993](id-finepolicy.md) uses 231 mono clips from 2005, outside
+[#2993](https://github.com/alitsvin/whales2human/blob/60ba662fcfb0097fa1d2ad2039ec34655dcd505d/experiments/id-finepolicy.md) uses 231 mono clips from 2005, outside
 the seven #3041 tag dates. Neither decision uses S58B manual labels.
 
 **All 231 matched pairs retain exactly the same pulse centers when
@@ -55,7 +55,7 @@ Replay with Python 3.11.6, NumPy 2.4.6 and SciPy 1.17.1. Supply
 `S01/DominicaCodas.csv`, `S01/sperm-whale-dialogues.csv`,
 `S19A/retagged.csv`, `S58B/codamd.csv`, the 172 used March 2015
 `S07/<clip>.wav` files in the [inventory](id-audiochannel-inventory.csv)
-and the [mono component table](id-fineminimal.md#replay) under
+and the [mono component table](https://github.com/alitsvin/whales2human/blob/60ba662fcfb0097fa1d2ad2039ec34655dcd505d/experiments/id-fineminimal.md#replay) under
 `../inputs/`.
 
 ```sh

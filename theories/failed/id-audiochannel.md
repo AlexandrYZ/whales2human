@@ -19,3 +19,5 @@ Exploratory analysis of reused recordings. Related work [#1399](https://github.c
 [Remote channel audit](../../experiments/id-bandnull-remote.md) · Track 1 leads MixL by one sample in 388 of 388 held-out seconds of CETI22-027. The [continuous rhythm screen](../../experiments/id-bandstereo-remote.md) stopped before scoring.
 
 [Two May tags](../../experiments/id-bandnull-may.md) yield 20 strict links but no time-matched rival at the same click position across 4,458 opportunities.
+
+[Export audit](../../experiments/id-bandstereo-exports.md) · S19A gaps preserve all selected centers but its count field excludes three of 231 pairs. [Doubled marks](../../experiments/id-bandnull-double.md) · The dominant stereo peak at one opening resembles the ongoing series. A second arrival remains possible.

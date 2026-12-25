@@ -5,11 +5,11 @@ compares spectral cue opportunities on S19A and S01 dialogues. [#895](../theorie
 already reports segmentation differences. Here check whether the
 **actual S07 pulse cuts** of [#3023](id-bandstereo.md) depend on the
 choice of interval table. This is a retrospective reproducibility
-check with no forecast, listener or identity inference. [#2993](id-finepolicy.md)
+check with no forecast, listener or identity inference. [#2993](https://github.com/alitsvin/whales2human/blob/60ba662fcfb0097fa1d2ad2039ec34655dcd505d/experiments/id-finepolicy.md)
 uses 2005 mono clips. Verify its date disjointness against the tagged
 exports and stop there.
 
-Check SHA-256 against the [finepolicy](id_finepolicy.py), [pauses](id_audiopauses.py),
+Check SHA-256 against the [finepolicy](https://github.com/alitsvin/whales2human/blob/60ba662fcfb0097fa1d2ad2039ec34655dcd505d/experiments/id_finepolicy.py), [pauses](id_audiopauses.py),
 [stereo retrieval](id_bandstereo.py) and #3041 inputs. Use only 2015-03-02
 sw061b in the stereo audit. Preserve the 218 S19A-to-crop sequence
 from pauses (REC in first occurrence order, integer Whale then table
