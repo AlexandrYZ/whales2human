@@ -21,6 +21,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-2977 · Do minutes without a catch tell that a whale will soon surface?](no-catch-no-stay.md) | Not found off Norway (×0.94, 0.59 to 1.51), open for undisturbed whales and off Dominica. Bring depth and feeding buzzes of tags in neither collection, from dives before any sonar experiment. |
 | [T-2641 · IPI mirror](ipi-mirror.md) · @siriusfreak [#2641](https://github.com/DenisSergeevitch/whales2human/pull/2641) | Underpowered: 30 B1–A–B2 sequences on two dates, raw I −0.000341 and actual-minus-decoy Delta +0.000626 against the 0.004988 useful-effect gate; later dates supply zero. Bring at least 50 sequences on five independently localized encounters with raw-audio IPI and measured arrivals. |
 | [T-2749 · Minke whales that dive together, lunge by lunge](lunge-step.md) | Undecided by the planned rule. In two of four groups 41% and 81% of mouthfuls match a companion's beyond chance, at a steady distance in time, in a third 9.9% where 10% was needed. Bring new pairs with known tag clocks, or sound tags on two humpbacks of one feeding group, to see whether a call comes first. |
 | [T-2772 · Whalers after talking to another ship](spoken-ships.md) | A test of our method on people, no whale result. Whales on 7% more days after a talk than before it (p .02), cause open: news, better waters, or ships that keep away from a crew at work. Bring logs of both ships at the same meeting, in number. |

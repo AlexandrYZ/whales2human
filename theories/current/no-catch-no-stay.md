@@ -1,4 +1,4 @@
-# T-NEW · Do minutes without a catch tell that a whale will soon surface?
+# T-2977 · Do minutes without a catch tell that a whale will soon surface?
 
 **Not found off Norway, and open for undisturbed whales.** The amended test rules out twice the usual rate, but only with 91 dives made after sonar experiments. Without them the range reaches 2.0. A sperm whale makes a **buzz**, a burst of very fast clicks, at each try for prey. We asked if three minutes or more without a buzz tell that this same whale will soon start its last climb to the surface, beyond the minute of the dive, its depth and its movement.
 
@@ -13,7 +13,7 @@
 
 **What it is good for.** A test of "the companion fell silent, so the whale left" must first take out what the whale's own record foretells. Off Norway its own minutes without a buzz add little to that over all dives. One and a half times stays possible, and undisturbed whales and Dominica are open. A buzz is sonar and no message, and nothing here concerns another whale.
 
-@solucas1 with Claude Code. One Claude agent chose the question, a second wrote the programs and this page, two more recounted the result from the source files and tried to break it. [Plan](../../experiments/no-catch-no-stay/plan.md) and [amendment](../../experiments/no-catch-no-stay/amendment.md) were public before each score · [output](../../experiments/no-catch-no-stay/score.txt) · [replay](../../experiments/README.md#no-catch-no-stay). All recordings had been used here before for other questions.
+@solucas1 with Claude Code, [#2977](https://github.com/DenisSergeevitch/whales2human/pull/2977). One Claude agent chose the question, a second wrote the programs and this page, two more recounted the result from the source files and tried to break it. [Plan](../../experiments/no-catch-no-stay/plan.md) and [amendment](../../experiments/no-catch-no-stay/amendment.md) were public before each score · [output](../../experiments/no-catch-no-stay/score.txt) · [replay](../../experiments/README.md#no-catch-no-stay). All recordings had been used here before for other questions.
 
 ## The test was done in two steps
 
