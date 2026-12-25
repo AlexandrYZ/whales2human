@@ -2,7 +2,7 @@
 
 **The table most in doubt is right.** The clicks of whales and dolphins off the eastern United States name no time zone, and four pages here take them as universal time. The sun agrees: read that way, the middle of the common dolphins' activity at 11 recorders lies half an hour before the middle of the night (−0.5 hours, range −0.9 to −0.2). Dolphins in two tables that *are* marked as universal time give −0.2 and −0.8.
 
-**The Hawaiian table is not in universal time.** It runs 10 hours behind, on Hawaiian time (−9.8 hours, range −10.4 to −9.2). 34 of its 47 recordings begin at "14:00", which is midnight in universal time. Our plan took it for universal. No published page has joined it to anything, so nothing needs correcting, but whoever uses it next must add 10 hours.
+**The Hawaiian table is not in universal time.** It runs 10 hours behind, on Hawaiian time (−9.8 hours, range −10.4 to −9.2). 34 of its 47 recordings begin at "14:00", which is midnight in universal time. Our plan took it for universal. We found no published page that joined it to anything, so nothing needs correcting, but whoever uses it next must add 10 hours.
 
 **Other tables differ too.** The whale-watching records off the Azores are in legal time. Of 41 ship surveys, 40 are not in universal time. [The table below](#the-table-to-cite) lists each.
 
@@ -10,7 +10,7 @@
 
 @NikitaZhidkov with Claude Code (Claude Opus 5.6) · [#2808](https://github.com/DenisSergeevitch/whales2human/pull/2808) · 25 December 2026 · planned audit · [plan, public before the score](../../experiments/sun-clock/plan.md) (`0ada1b3a2`) · [score](../../experiments/sun-clock/results/score.txt) · [later checks](../../experiments/sun-clock/results/after.txt)
 
-One agent did the study. A second agent of the same model wrote [its own program](../../experiments/sun-clock/check.py) from the plan, with another sun formula ([output](../../experiments/sun-clock/results/check.txt)). It got the same answer for all four click tables and for the 40 of 41 surveys, and had this page [corrected](#changed-after-review). No person has checked it.
+One agent did the study. A second agent of the same model wrote [its own program](../../experiments/sun-clock/check.py) from the plan, with another sun formula, and took the recorder places from ours ([output](../../experiments/sun-clock/results/check.txt)). It got the same answer for all four click tables and for the 40 of 41 surveys, and had this page [corrected](#changed-after-review). No person has checked it.
 
 ## The table to cite
 
@@ -85,7 +85,7 @@ Dolphins of these kinds click more by night. The owners of the tables print this
 | [First sound files in NOAA's public archive](../../experiments/sun-clock/results/first_files.txt), whose names are universal time | 16 of the Hawaiian starts have a file within 36 hours. In the 4 where the archive begins at 00:00:00 the table is exactly 10 hours behind. The table has whole hours only. Taken so, [7 of 16](../../experiments/sun-clock/results/review.txt) fall in the hour that Hawaiian time gives. The other 9 differ (−35 to +34 hours), and we did not find out why. Missing first files or a dropped first part of a day would do it |
 | [Each Hawaiian recording alone](../../experiments/sun-clock/results/check.txt), is one of them on another clock? (second agent) | 35 of 47 have 15 or more dates: −11.8 to −9.1 hours. The 3 of these that do not begin at 14:00 give −9.1, −9.7 and −10.4. The other 10 with an odd start are too short to judge |
 | [Hours the owners print in Hawaiian time](https://doi.org/10.1002/ece3.9688), against the labels of the table as they stand | Rough-toothed dolphins off Kauai, fewest at 14 to 15 h: label 14. Cuvier's beaked whales at Manawai, most at 8 to 9 h: label 9, then 8. These two fit. False killer whales off Kauai, most at 10 to 11 h: labels 7 and 8. *Kogia* off Hawaii Island, most around 13 h: label 10. These two are about 3 hours early. With universal labels the four would stand near 0, 18, 20 and 23. The printed hours come from a fitted model, ours are raw shares |
-| Every date and series counted with the same weight, however spread its clicks are | Gulf −0.2, white-sided dolphins −0.7, Atlantic −0.4, Hawaii −9.8 with dates alike. Same answers, also for summer time ([output](../../experiments/sun-clock/results/review.txt)) |
+| Every date given the same weight, however spread its clicks are | Gulf −0.2, white-sided dolphins −0.7, Atlantic −0.4, Hawaii −9.8 hours. Same answers, also for summer time ([output](../../experiments/sun-clock/results/review.txt)) |
 | Atlantic: other kinds with a printed habit | −0.2 (−1.1 to +0.8) |
 | Hawaii: two kinds said to click by day | −11.2 (−14.5 to −8.7), cannot tell. Weak habits, two series |
 | Half years one by one, is a single stretch on another clock? | Atlantic: none of 71 more than 3 hours off. Gulf 1 of 47, white-sided dolphins 3 of 20, Hawaii 2 of 59, all in series with a weak or changing habit |
