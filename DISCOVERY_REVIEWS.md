@@ -4675,6 +4675,8 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 2026-12-24 · [#2736](https://github.com/DenisSergeevitch/whales2human/pull/2736) · No discovery changed. The [returning caller analysis](theories/current/vocal-preferences.md) separates distance to an average peer from being the closest individual. These reused profiles give no new behavioral forecast or listener evidence. The discovery table and progress bar stay unchanged.
 
 
+Reviewed 2026-12-25 in [#2925](https://github.com/DenisSergeevitch/whales2human/pull/2925) by @eugeneasib. No discovery changed. [T-2925 · One, two or three contributing files from six clicks without a caller template?](theories/failed/six-click-census.md) Source files were held out per fit. Their identities, dates and recording paths are insufficient to count individual animals. HEAR stays at 3/4.
+
 
 
 2026-12-24 · @NikitaZhidkov · [#2663](https://github.com/DenisSergeevitch/whales2human/pull/2663) · No discovery changed and the progress bar is unchanged. [Size of a playback test](theories/current/playback-size.md) is a design calculation with made-up answers in reused Dominica records. Nothing was played and no response was scored, so no listener check passes or falls.
