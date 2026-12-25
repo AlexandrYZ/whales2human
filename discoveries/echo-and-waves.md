@@ -1,6 +1,6 @@
-# NEW · The echo of a whale's click tells how rough the sea is
+# T-2891 · The echo of a whale's click tells how rough the sea is
 
-25 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [PR to follow](https://github.com/DenisSergeevitch/whales2human/pulls/Tenischev) · [Plan](../experiments/echo-and-waves/plan.md) · [Replay](../experiments/README.md#what-the-echo-of-a-click-tells-about-the-sea)
+25 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [#2891](https://github.com/DenisSergeevitch/whales2human/pull/2891) · [Plan](../experiments/echo-and-waves/plan.md) · [Replay](../experiments/README.md#what-the-echo-of-a-click-tells-about-the-sea)
 
 **The rougher the sea, the longer the tail of the echo.** A microphone near the sea floor hears every click of a sperm whale twice, straight and off the sea surface. On 78 days in the Gulf of Mexico we measured from the sound alone how long the second one is drawn out, wrote an equation for it, and put both online. Only then did we fetch the wind and the waves of the same hours. The tail follows them: +.66 with the wind (95% limits .46 to .80) and +.78 with the height of the waves (.66 to .87), where 1 is full agreement and 0 is none. It is also nearly as long as the physics of a wavy mirror says. **So these echoes come from the sea surface.** That settles a doubt about every depth that was read from them.
 
@@ -69,7 +69,7 @@ If something else than the sea surface made these echoes, the tail would not kno
 
 - **The echo off the surface stands** as a measure of depth on this kind of recorder. Do not ask for its sign. Look at its length.
 - **How wide to look.** Half of the energy of an echo comes in the first 3.0 ms when the sea is calm and in 4.3 ms when it is rough, nine tenths in 10.6 and 13.3 ms. A program that looks for a spike of one millisecond throws most of it away.
-- **Every minute of every echo line** is in [pieces.csv](../experiments/echo-and-waves/pieces.csv), 14,567 in all, with its delay, drift and tail. [waves.csv](../experiments/echo-and-waves/waves.csv) and [weather.csv](../experiments/echo-and-waves/weather.csv) have the 83 encounters.
+- **Every minute of every echo line** is in [pieces.csv](../experiments/echo-and-waves/pieces.csv), 14,565 in all, with its delay, drift and tail. [waves.csv](../experiments/echo-and-waves/waves.csv) and [weather.csv](../experiments/echo-and-waves/weather.csv) have the 83 encounters.
 
 ## Next
 
