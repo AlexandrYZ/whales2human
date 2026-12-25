@@ -1,3 +1,4 @@
+row 1023 hypothetical nearest cm 1000.18418 error cm 9.81436
 speed 1541
 all 1672 outside 156 max squared 1.745364
 optical 637 outside 2 max squared 1.745364

@@ -77,7 +77,7 @@ min_g ||b − Dg|| = |b01 − b02 + b12| / √3
                   = loop error / √3.
 ```
 
-Thus if the loop error passes 10 cm, the unconstrained residual is at most 5.774 cm. The calculation in [Module 04](https://cian.lis-lab.fr/pub/CIANSCAPE/JASA_Physeter_VocalSparring/02_notebooks/04_spatial_localization.ipynb) uses that fit, with no unit-disk constraint in the residual. Taking a positive square root of the absolute normal-component expression for the camera projection cannot change that residual.
+Thus if the loop error passes 10 cm, the unconstrained residual is at most 5.774 cm. The calculation in [Module 04](https://cian.lis-lab.fr/pub/CIANSCAPE/JASA_Physeter_VocalSparring/02_notebooks/04_spatial_localization.ipynb) uses that fit, with no unit-disk constraint in the residual. The formula used to compute camera angles cannot change that residual. When the squared length s of the fitted tangential vector exceeds one, adding a normal component √|1−s| gives squared length 2s−1. This angle convention leaves the original timing fit unconstrained.
 
 The stored fields obey this identity to 1e−6 cm in all 1,672 rows. The recovered delays reproduce both error fields and both camera angles to 1e−6 cm or degree. Of the 846, 1,309 and 471 strict candidates, 554, 931 and 345 pass the loop limit. The second condition removes none. Those 1,830 candidates cover all 1,672 table rows, with 158 others. The table still supplies selection and identity.
 
@@ -94,6 +94,8 @@ sqrt((n·b)²/3 + 3e²/2).
 ```
 
 At 1,541 m/s this bound alone exceeds 10 cm in optical rows **144, 301 and 1565**, requiring at least 15.07, 11.70 and 12.53 cm respectively (rounded). The first two have names. At 1,500 m/s rows 144 and 1565 still exceed 10 cm, and at 1,450 m/s only row 144 does. The 10 cm here is a joint error budget on the three path differences. It differs from an allowance of 10 cm per pair. The true error is unknown. A smaller lower bound leaves the question open.
+
+**The fourth case is different.** In row 1023 the best plane wave misses by 10.261 cm. In array-plane coordinates in cm take sensors (0,0), (51.3,0), (25.65,√(21.5²+30.29²)). A hypothetical point at (0,1037) is 10.002 m from its nearest receiver. Its actual spherical path differences miss by only 9.814 cm. So rejection under the plane approximation alone would be too strong even at this distance. This construction demonstrates feasibility within the budget, with no claim about the source's actual location.
 
 ## Reading the output
 
