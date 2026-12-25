@@ -69,6 +69,8 @@ Plan and scorer are committed, then `--score` runs once. A second agent recounts
 - **Seconds left out beside shared clicks** move along with the rolled record.
 - **Shared clicks** are looked for among all listed clicks and on all nine dates. T-1229 looks among usual clicks, and only on the seven dates whose clocks come from shared clicks. So "unchanged" above was wrong here.
 
+T-1229 is by @gulldan. The name given for it under "Data" is wrong.
+
 **Does it matter?** Scored afterwards in all 48 combinations of the possible readings ([rules.py](rules.py), [output](rules.txt), and the last line with 200,000 draws: [fine.py](fine.py), [output](fine.txt)). The first version had 24 and missed the seven dates of T-1229, found by @DenisSergeevitch in [review](https://github.com/DenisSergeevitch/whales2human/pull/2921).
 
 | | Published | All readings |
