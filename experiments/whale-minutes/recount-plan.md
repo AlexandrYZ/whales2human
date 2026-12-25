@@ -1,0 +1,31 @@
+# Plan: two failed tests once more, with the right vertical
+
+Written on 25 December 2026, before any of the numbers below was worked out with the new directions. Owner @lemonleks, with a Claude Code agent. Both tests, their programs and their rules are the work of @abarsegov.
+
+## Why
+
+[#1782](../../theories/failed/shared-course-elsewhere.md) asked whether hunting whales share a course at four shallow places, [#2069](../../theories/failed/start-stop.md) whether they start and stop clicking together. Both fitted the vertical of each recorder to the directions of the clicks. For most recorders that fits the makers' guide, the mast and the echoes off the surface. For a few it is tens of degrees off, among them **HAT2018-501 and JAX2018-511, two of the four recorders of the test of #1782**. @YevgeniyMovsesov, who made the whole test again from the sound, got the same bearings in 92% of the rows at VAC, but in 51% and 19% at these two. @DenisSergeevitch found that the verdict of #1782 would turn round with one of six verticals that are wrong by 10 degrees. So it can matter. It need not: 101 of the 112 pairs of that test came from VAC, where the vertical was right but upside down, which changes nothing. The score moves only if the right directions show more pairs at Hatteras and Jacksonville.
+
+With a wrong vertical a whale that only dives or rises seems to move sideways, and one whale can look like two.
+
+## What changes, and what does not
+
+- **Only the directions change.** They come from the shape in the makers' guide, and the vertical is the mast. A recorder that leans gets its lean from the echoes alone (`place.py lean`). We use it if there are 20 minutes with echoes from 8 recordings or more, if the lean is 3 degrees or more, and if both halves of the recordings agree within 4 degrees. No course, start or stop plays a part in this.
+- **Everything else stays:** the recordings, the clicks, the tracker by bearing alone (`far.tracks`, `start_stop.py`), the days left out, the scores and the limits.
+
+## Steps
+
+1. **Are the clicks the same?** With the verticals of #2069 our clicks must give back 95% of the published rows of #1782 (same recording, same half minute, bearing within 3 degrees) at VAC and CHB, and 95% of the published starts and stops of #2069. If not, we look for the reason first and give no score.
+2. **#1782:** `far.py score` as planned there, for the four recorders with the new directions, with the six verticals that are wrong by 10 degrees.
+3. **#2069, second test:** the starts and stops of every recorder whose vertical was more than 10 degrees off are worked out again, the others stay. Then `others.py score`.
+
+## How we will read it
+
+| What comes out | What we say |
+| --- | --- |
+| #1782 meets both of its conditions (95% interval above 0, and above 95% of the strangers) | With the right vertical the rule would have been met. **The test still counts as failed**, because we changed the directions after the outcome was known. A shared course at shallow places is open again and needs new days |
+| It misses one of them | The wrong vertical was not the reason. The failure stands on firmer ground |
+| #2069 stays within 3 in 100, and the lead (a start after a stop) is not above 0 | Nothing changes |
+| Otherwise | We say so, and correct the page |
+
+We report both scores side by side whatever they are, and thank those who measured first. This is a correction and no new evidence: the recordings and the days are the same.
