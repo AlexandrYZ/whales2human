@@ -18,7 +18,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-2856 · Replaying the Mauritius directions](optical-times.md) recovers the measurement table and asks how another receiver could verify which arrival was picked.
 
-The [click-to-click check](../../experiments/recheck-mauritius-displacement/README.md) found that matching manual image movements scored worse than preceding movements of the same animal in both named recordings.
+The [click-to-click check](../../experiments/recheck-mauritius-displacement/README.md) failed its criterion on the released display axes. The relative scores for matching and preceding movements changed under the parent bearing convention. The full criterion also failed in the post hoc checks.
 
 [T-1984 · Broken click matches](paired-dive.md) needs comparable movement histories and verified arrivals on new dives.
 
