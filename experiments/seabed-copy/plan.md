@@ -160,3 +160,15 @@ What has been seen by now:
 - Wake and Saipan: the strength maps end before the recorders.
 
 This stays outside the test. Its result is undecided by the rule fixed above, and nothing found here changes that.
+
+## Added on 25 December 2026, 11:25 UTC
+
+**The whale's own second pulse.** @Tenischev circled dots in the picture that lie off the curve and asked what they are. Some of them are not the sea floor. A sperm whale's click bounces once inside its head, so a second pulse leaves the whale 2 to 5 ms after the first. In our heights this looks like a copy off the bottom at 9 to 22 degrees. Step 4 above was meant to take such lines off. It did not always.
+
+So every step gets a second look ([second_pulse.py](second_pulse.py)). The bottom's copy moves while the whale swims. The second pulse stays at its delay. We take the minutes in which the way of the copy is .45 ms or more away from the step. If its delay still holds a quarter of its energy there, or a peak in half of these minutes, the step is called *mixed*. If there are fewer than three such minutes, and the delay is one at which second pulses lie, it is called *cannot tell*.
+
+**This rule was made after the heights had been seen and compared.** So the count of the plan stays the one that decides. The count without these steps stands beside it on the result page.
+
+**Which way up, a new check** ([signs.txt](signs.txt)): copies of a known sign were laid into real clicks where the bottom cannot be. All 697 readings with a sure sign came back the right way. So noise does not turn a copy over.
+
+**Corrections to what stands above.** The note on Kona says 10:55 UTC, it went online at 10:52. It says that Kauai has no forecast. Kauai has one that does not count, soft. The clean version of the second program has run: under 12 degrees it sees the copy upside down in 104 of 131 clear cases, at 22 degrees or more the right way up in 17 and upside down in 13. So it confirms the flat part of the curve and not the steep one.

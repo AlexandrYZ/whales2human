@@ -1,0 +1,10 @@
+place      sea floor  mixed  cannot tell | density over water    speed over water          turns over at, speed for a density of 1.25 | on the line's side of zero, odd | height over the line's (median)
+S3                10      1            0 | 1.14 (1.10 to 1.38)   0.9850 (0.9725 to 0.9875)         18.7 0.972 |  10 of 10, 0 | 0.99
+S6                13      4            0 | 1.16 (1.14 to 1.22)   0.9825 (0.9800 to 0.9825)         18.8 0.972 |  13 of 13, 0 | 1.03
+S1                11      5            1 | 1.10 (1.10 to 1.10)   0.9875 (0.9875 to 0.9875)         20.4 0.968 |  11 of 11, 0 | 0.94
+S3 moved          13      9            3 | 1.30 (1.20 to 1.42)   0.9725 (0.9600 to 0.9850)         16.8 0.977 |  12 of 13, 1 | 1.02
+S9                12      8            2 | 1.42 (1.26 to 1.60)   0.9800 (0.9600 to 0.9875)         11.6 0.989 |  10 of 12, 2 | 1.33
+S1 moved          12      0            0 | 1.12 (1.10 to 1.24)   0.9975 (0.9650 to 1.0000)          8.1 0.994 |  11 of 12, 1 | 1.00
+S9 moved           2      0            0 | 1.10 (1.10 to 1.10)   0.9925 (0.9925 to 0.9925)         15.6 0.980 |   2 of  2, 0 | 1.04
+three islands: 10 dots, 8 upside down, heights 0.11 to 0.47, odd 2
+Gulf: 73 dots of the sea floor, 4 odd, 33 rings
