@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pressure import BROAD, lead
 
 
-def run():
+def run(step, after):
     rng = np.random.default_rng(419)
     n = 100000
     water, h, z, c = [rng.uniform(a, b, n) for a, b in (*BROAD[:3], BROAD[-1])]
@@ -22,15 +22,21 @@ def run():
     shallow = np.hypot(x, h - images) / c
     deep = np.hypot(x - off, h + z - images) / c
     actual = shallow[0] - np.hypot(x, h - depth) / c
-    observed = np.vstack([shallow, deep]).T + rng.uniform(-0.000125, 0.000125, (n, 4))
+    shape = (mask.sum() if after else n, 4)
+    noise = rng.uniform(-0.000125, 0.000125, shape)
+    observed = np.vstack([shallow, deep]).T[mask] + (noise if after else noise[mask])
     tested = errors = 0
-    for row, true in zip(observed[mask], actual[mask]):
+    for row, true in zip(observed, actual[mask]):
         b, s, y, t = map(F, row)
-        span = lead(s - b, t - y, F(125, 1000000), BROAD)
+        span = lead(s - b, t - y, F(125, 1000000), BROAD, step)
         if span is not None:
             tested += 1
             errors += int(not (float(span[0]) <= true <= float(span[1])))
     print(
+        "step",
+        step,
+        "errors after mask",
+        after,
         "draws",
         n,
         "out of box",
@@ -46,4 +52,6 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    for step in (0, 1, 2):
+        run(step, False)
+    run(0, True)

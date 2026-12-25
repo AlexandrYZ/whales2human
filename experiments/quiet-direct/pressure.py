@@ -110,7 +110,7 @@ def root(x, upper):
     return F(math.isqrt(math.floor(x * n * n)) + int(upper), n)
 
 
-def lead(gap, deep, error, box):
+def lead(gap, deep, error, box, step=0):
     """Outward enclosure in seconds. No time difference across receivers is used."""
     (H0, H1), (h0, h1), (Z0, Z1), length, (c0, c1) = box
     g0, g1 = gap - 2 * error, gap + 2 * error
@@ -119,10 +119,15 @@ def lead(gap, deep, error, box):
         return None
     allowance = j1 * F(length * c1, 2 * H0)
     w0, w1 = (Z0 - allowance) / (j1 - g0), (Z1 + allowance) / (j0 - g1)
+    if step == 2:
+        q = j1 * F(c1, 2 * H0)
+        w1 = min(w1, length * root(1 + q * q, True) / (j0 - g1))
     bottom0, bottom1 = max(0, h0 - g1 * w1), min(H1, h1 - g0 * w0)
     k0, k1 = F(2 * H0, c1 * c1), F(2 * H1, c0 * c0)
     p0, p1 = w0 - g1 / (2 * k0), w1 - g0 / (2 * k1)
     a0, a1 = 2 * (1 - F(h1, H0)) * bottom0, 2 * (1 - F(h0, H1)) * bottom1
+    if step:
+        a0 = max(0, min(2 * (1 - F(h, H0)) * (h - g1 * w1) for h in (h0, h1)))
     if bottom0 > bottom1 or p0 <= 0 or p0 * p0 <= a1 / k0:
         return None
     return a0 / (p1 + root(p1 * p1 - a0 / k1, True)), a1 / (
@@ -130,7 +135,7 @@ def lead(gap, deep, error, box):
     )
 
 
-def compare(marks, pressure):
+def compare(marks, pressure, step):
     zero = int(LOCATORS[0, 0])
 
     def rms(tick):
@@ -159,8 +164,10 @@ def compare(marks, pressure):
             for tag, raw in (("refined", marks), ("integer", LOCATORS)):
                 print(label, us, tag, end=" ")
                 b, s, y, t = [F(int(v * 32), 32 * RATE) for v in raw[:, [0, 3]].T.flat]
-                span = lead(s - b, t - y, e, box)
-                assert lead((s + 7) - (b + 7), (t - 11) - (y - 11), e, box) == span
+                span = lead(s - b, t - y, e, box, step)
+                assert (
+                    lead((s + 7) - (b + 7), (t - 11) - (y - 11), e, box, step) == span
+                )
                 if span is None:
                     print("no geometric bound")
                     continue
@@ -201,4 +208,8 @@ if __name__ == "__main__":
     refined, pressure = read(Path(sys.argv[1]))
     print("ticks", refined.astype(float).tolist())
     constructions(refined)
-    compare(refined, pressure)
+    for step, method in enumerate(
+        ("original", "shared depth", "shared depth and displacement")
+    ):
+        print(method)
+        compare(refined, pressure, step)
