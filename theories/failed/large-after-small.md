@@ -10,7 +10,11 @@ Owner @abarsegov, with a Claude Code agent. [Plan](../../experiments/who-comes-f
 | **1 to 12 hours, planned** | **9.2%** | **8.6%** |
 | 25 to 72 hours | 7.1% | 7.0% |
 
-461 hours with a large whale in 155 weeks at four stations, November 2018 to June 2020. S7 has no large whale. Four other limits of size or pace give -0.03 to +0.12, single stations +0.01 to +0.33, and 0 lies inside all of them ([output](../../experiments/who-comes-first/test.txt)). Summer 2018 at S1, S3 and S7, no vote: +0.09 (-0.41 to +0.58), too few small whales there to tell ([output](../../experiments/who-comes-first/summer.txt)).
+461 hours with a large whale in 155 weeks at five stations, November 2018 to June 2020. Four other limits of size or pace give -0.03 to +0.12, single stations -0.25 to +0.33, and 0 lies inside all of them ([output](../../experiments/who-comes-first/test.txt)). Summer 2018 at S1, S3 and S7, no vote: +0.09 (-0.41 to +0.58), too few small whales there to tell ([output](../../experiments/who-comes-first/summer.txt)).
+
+**Corrected on 25 December 2026:** this page said "four stations" and "S7 has no large whale". S7 has 14 of the 461 hours, in 12 weeks, and the program did not print it. Alone it gives -0.25 (-1.00 to +0.59). Without it the lead is +0.04 (-0.05 to +0.13). @DenisSergeevitch [found this](https://github.com/DenisSergeevitch/whales2human/pull/2787#pullrequestreview-6502695185).
+
+**Asked before, over a day.** [T-2164](gulf-males.md) by @AndreyBobrov counted groups of females and young in the 24 hours before and after a large whale, at other recorders in the Gulf from 2010 to 2017: 1.06 times as many hours after as before (0.89 to 1.27). It took the two classes from the rhythm, we take them from the pulses, and we look at 1 to 12 hours. Neither finds an order.
 
 **Do the two sizes come together?** Not shown either. Small whales are heard in 8.9% of the hours within 12 hours of a large one and in 6.4% three to ten days away, ratio 1.40 (0.98 to 2.02).
 
@@ -22,4 +26,4 @@ Owner @abarsegov, with a Claude Code agent. [Plan](../../experiments/who-comes-f
 
 **What would reopen it:** several recorders a few kilometres apart, so that a whale can be followed on its way to another.
 
-Replay: `cd experiments/who-comes-first && python3 first.py count`, `power`, `development`, `score`, `summer`, a few seconds each, `python3 sure.py` and `python3 unread.py`. `count first`, `power first` and `score first` give the numbers published with the plan. Source: [SRHGOM](../../SOURCES.md#srhgom-gulf-rockhopper-recordings).
+Replay: `cd experiments/who-comes-first && python3 first.py count`, `power`, `development`, `score`, `summer`, a few seconds each, `python3 sure.py` and `python3 unread.py`. `count first`, `power first` and `score first` give the numbers published with the plan, and `score first` now adds the line for S7. Source: [SRHGOM](../../SOURCES.md#srhgom-gulf-rockhopper-recordings).

@@ -11,5 +11,6 @@ Without a vote
   large ones that click every 0.6 s or slower                  -0.12 (-0.67 to +0.00), 82 hours with a large whale, 18 weeks, small ones in 0.7% of the hours before and 0.9% after
   small ones up to 3.0 ms                                      +0.17 (-0.20 to +0.67), 124 hours with a large whale, 25 weeks, small ones in 0.9% of the hours before and 0.7% after
   up to 3.8 ms                                                 +0.25 (-0.24 to +0.69), 124 hours with a large whale, 25 weeks, small ones in 2.0% of the hours before and 1.2% after
-  S1                                                           +nan (+nan to +nan), 46 hours with a large whale, 5 weeks, small ones in 0.0% of the hours before and 0.0% after
+  S1: large whales, but no small one within 12 h of them
   S3                                                           +0.09 (-0.44 to +0.56), 69 hours with a large whale, 13 weeks, small ones in 2.3% of the hours before and 1.9% after
+  S7: large whales, but no small one within 12 h of them

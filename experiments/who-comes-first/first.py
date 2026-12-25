@@ -82,7 +82,8 @@ def lead(s, reps=4000):
     """(before - after) / (before + after), with whole weeks of a recorder drawn anew"""
     f = lambda b, a: (b - a) / (b + a)
     D = draws(s.shape[1], reps)
-    return f(s[0].sum(), s[1].sum()), *np.nanpercentile(f(D @ s[0], D @ s[1]), [2.5, 97.5])
+    with np.errstate(invalid="ignore"):                     # draws without any small whale have no lead and are left out
+        return f(s[0].sum(), s[1].sum()), *np.nanpercentile(f(D @ s[0], D @ s[1]), [2.5, 97.5])
 
 
 def together(data, lags=LAGS, far=(72, 240), reps=4000):
@@ -150,10 +151,12 @@ def score(recorders):
     say("  large ones that click every 0.6 s or slower", load(recorders, slow=0.6))
     say("  small ones up to 3.0 ms", load(recorders, small=(2.2, 3.0)))
     say("  up to 3.8 ms", load(recorders, small=(2.2, 3.8)))
-    for s in ("s1", "s3", "s6", "s9"):
+    for s in ("s1", "s3", "s6", "s7", "s9"):
         x = {k: q for k, q in d.items() if k.split("_")[1] == s and q["L"].any()}
-        if x:
+        if x and sum(around(q, q["L"])[i].sum() for q in x.values() for i in (1, 2)):
             say(f"  {s.upper()}", x)
+        elif x:
+            print(f"  {s.upper()}: large whales, but no small one within 12 h of them")
 
 
 if __name__ == "__main__":
