@@ -218,3 +218,23 @@ Planned replay from repo root:
 `python -I experiments/recheck-stroke-period/replay.py DATA`.
 DATA holds the original inputs named in the manifest, with a separate
 argument for a locally renamed S19A file if needed. No network calls.
+## Implementation details fixed before scoring
+
+Local invocation also accepts a directory containing the original MAT
+basenames at its root and a separately named S19A file via --retag.
+No separate S01 file is needed because the date and tag aliases are
+already in the checked-in encounter register. Exact annotation joins
+use Fraction. Read every row for the seven date groups. A missing
+known interval cannot give a duplicate match at that position. When a
+row has no usable start, it is counted as unassignable and cannot
+supply a time-based veto. For an exactly zero sensor drift-only
+training residual, a free fit is unavailable for that fit rather than
+dividing by zero. Exact ties take the smaller frequency. Use the
+actual cue duration to define the grid's two earlier blocks, never
+to alter grid eligibility or its pitch delay. Pre-onset weakening
+counts among eligible cues with covered earlier windows before the
+stability or overdue screens, including when the post window is
+unavailable. A pair's joint outcome is available when both original
+outcomes are available; never rematch using shifted window outcomes.
+Power is reported as its square-root amplitude proxy. The post
+model's fits are outcome measurements rather than real-time features.
