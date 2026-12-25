@@ -830,6 +830,10 @@ surface observations. Replaying T-1577 finds 457 pending moments.
 
 ## T-2524 Second voice
 
+[T-2524 / T-2357 · The 116 near pairs](near-start-bound/README.md)
+checks the overlap sample, recalculates chance after removal and
+refits the simulated answerers after merging rows. [Result](../theories/current/second-voice.md#the-116-pairs-in-the-timing-test).
+
 [Result](../theories/current/second-voice.md) · [plan](second-voice/plan.md) · [program](second-voice/second_voice.py), [score](second-voice/output.txt), [made-up worlds](second-voice/synth.txt) · [our second count](second-voice/check.py), [output](second-voice/check.txt) · after the score: [direction and marks](second-voice/after.py), [output](second-voice/after.txt), [pulse interval from the sound](second-voice/after2.py), [output](second-voice/after2.txt) · [review by a second agent](second-voice/review_check.py), [output](second-voice/review_check.txt).
 
 Python 3.11 or newer. The first four commands need only the standard library, the last three also `numpy`, `scipy` and `soundfile`. `$T` is the pinned table of [S19A](../SOURCES.md#s19a-retagged-deployment), SHA-256 `17b37605…`. `$S07` holds `1204.wav` to `1422.wav` of [S07](../SOURCES.md#s07-wham-clips), revision `a2e5d6d`, listed in [stereo-caller-label.sha256](stereo-caller-label.sha256). Check both first.
@@ -1322,6 +1326,20 @@ Expect 495 sender candidates, 98 listed and 9 unlisted acoustic opportunities, t
 
 [T-354 follow-up and replay](../theories/failed/concurrent-stroke-change.md#sources-and-replay) · [frozen plan](concurrent-stroke-change/plan.md). The checker reconstructs the 77 matched windows on the pinned S148M and S160W minute tables.
 
+## Movement and acoustic memory
+
+[T-2877 · Does delay movement improve track assignment?](../theories/failed/motion-memory.md) · [Plan](motion-memory/plan.md) · [Recount](motion-memory/check.py) · [Refit](motion-memory/README.md#refit-without-downloading-whalesonic)
+
+## T-2905 · Does a short delay at one buoy still fit a surface return at all four?
+
+[T-2905 · Does a short delay at one buoy still fit a surface return at all four?](surface-delay-budget/README.md) · [Result](../theories/current/surface-delay-budget.md)
+
+## T-2882 · Ten clicks did not reliably beat one on the same 149 Norwegian track queries
+
+[Report](../theories/failed/pulse-budget.md) · [Replay](pulse-budget/README.md) · [#2882](https://github.com/DenisSergeevitch/whales2human/pull/2882) · @eugeneasib
+
+On 149 matched queries over nine dates, pulse spacing scored 78.10% with one click and 68.37% with ten, against 80.52% for ten-click level. Omitting 11 December reverses the sign.
+
 ## T-2686 · Who clicks
 
 [Result](../discoveries/who-clicks.md) · [plan](who-clicks/plan.md) · [tables and replay](who-clicks/README.md) · [#2686](https://github.com/DenisSergeevitch/whales2human/pull/2686)
@@ -1335,10 +1353,6 @@ uv run --no-project --python '>=3.12' --with numpy==2.5.5 python -I experiments/
 python3 -I experiments/who-clicks/atlantic.py
 uv run --no-project --python '>=3.12' --with numpy==2.5.5 python -I experiments/who-clicks/codas.py experiments experiments/who-clicks score test
 ```
-
-## T-2905 · Does a short delay at one buoy still fit a surface return at all four?
-
-[T-2905 · Does a short delay at one buoy still fit a surface return at all four?](surface-delay-budget/README.md) · [Result](../theories/current/surface-delay-budget.md)
 
 ## Pulse spacing with pace as fallback
 
@@ -11870,6 +11884,10 @@ Expect 134 of the 889 original survivors to reach the next start.
 Edit loss falls from 0.346385 to 0.342964 with the richer design.
 Use the hidden call’s order within each file for the displaced
 duration control.
+
+## Hidden rhythm without caller labels
+
+[T-2878 · Does a network beat interpolation of two adjacent rhythms?](../theories/failed/masked-neighbors.md) · [Plan](masked-neighbors/plan.md) · [Recount](masked-neighbors/check.py)
 
 ## Missing coda
 
@@ -30743,6 +30761,11 @@ equal-file diagnostics after the primary score.
 
 ## Fixed clock for wearer marks
 
+[T02 / #2884 · One second without voice labels](delayed-roles/README.md)
+uses the same external files as #794 and [attachment windows](behaviour-labels/deployments.csv).
+The earlier [result and follow-up](../theories/failed/marked-grid.md#one-second-without-voice-labels)
+separate the decision to issue from the click information in the forecast.
+
 [T02 / #794](../theories/failed/marked-grid.md) · [plan and follow-ups](marked-grid-plan.md)
 · [Assayag et al.](../SOURCES.md#s19a-retagged-deployment)
 · [Gubnitsky et al.](../SOURCES.md#s04-may-recordings)
@@ -48722,7 +48745,9 @@ python3 -I experiments/wearer_heard_type_check.py "$D/retagged.csv"
 
 Expect 155 opportunities in 8 groups, pooled gain −0.02857 bits, shuffle p 0.6187, placebo +0.04289 and `VERDICT FAIL`. The second command adds `--runs 400` for the figures below (about 10 min) and prints full-rule power 0.00, 0.07, 0.49 at planted copy rates 0.05, 0.10, 0.20 and, post hoc, 0.88 and 0.98 at 0.30 and 0.40 (seed fixed). The `--posthoc` flag screens the five opportunities whose X is also credited to another wearer and expects −0.02070 bits on 150, shuffle p 0.5747. The check prints `opps 155 X==H 81 X==P 123` from separate code. The `--counts` flag prints groups and counts only.
 
-The [audit on corrected input](heard-type-audit/README.md) keeps 145 cases, gives −0.00207 bits and limits the copy rate to 22%.
+The [audit on corrected input](heard-type-audit/README.md) keeps 145 cases, gives −0.00207 bits and gives a limit near 22% with independent copy decisions.
+
+The [check of shared decisions](copy-in-groups/README.md#replay) uses the same S19A CSV. Run `python3 -I experiments/copy-in-groups/exact.py "$S19A"` for the group calculation and `python3 -I experiments/copy-in-groups/independent_tail.py "$S19A"` for independent decisions (NumPy required by the second reader). At a 30% copy probability expect lower tails .361585 and .002876 respectively.
 
 ## T-1801
 
@@ -51332,6 +51357,12 @@ python3 -I -B experiments/external_clock_phase.py "$D"
 ```
 
 The first invocation runs only synthetic checks. Expect 7 later and 2 May dates with prefix support. The timing prediction loses .017213 and .944806 nats per clock hour respectively. The association program keeps the original weights when splitting paired terms by shared marks. The phase check holds the trained forecast fixed while changing the test clock. Positive mean gain in both panels covers only 9.5848 ms of a 200 ms period. No common offset meets the required size as well.
+
+## T-2879 · Only six of fifty missed coda starts on Watkins 81019 lie in the suspect interval
+
+[Report](../theories/failed/watkins-missed-starts.md) · [Replay](watkins-missed-starts/README.md) · [#2879](https://github.com/DenisSergeevitch/whales2human/pull/2879) · @eugeneasib
+
+A perfect local repair at 330–510 s would raise 23/73 to at most 29/73 among placed codas. Even the wider window covers just 10/50 misses.
 
 ## W01 on Watkins audio
 
