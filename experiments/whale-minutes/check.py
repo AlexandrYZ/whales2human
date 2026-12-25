@@ -4,8 +4,9 @@
   python3 check.py clicks OUT   what listen.py kept in OUT, with the arrays of #2069, against its starts and stops: are the clicks the same?
   python3 check.py directions OUT   how far apart are the directions that the arrays of #2069 and ours give for the same clicks of whales?
 
-The published whales were told apart with other verticals and with echoes among their clicks, so theirs and ours have no common number. A published whale counts as found if
-one of ours in the same recording, heard for half of the same time, has the same pace within 2%. Beside it stands how often a whale of the next recording has it."""
+The published whales were told apart with other verticals and with echoes among their clicks, so theirs and ours have no common number. The pace is compared with the whale
+of ours that was followed in the same direction through the same minutes. Beside it stands how often a whale there in the next recording has the same pace. Pulses are
+compared where one of ours in the same recording has the same pace within 2%."""
 
 import collections
 import csv
@@ -53,14 +54,44 @@ def tables():
         best = min(near, key=lambda v: v[0], default=(1, None))
         return best[1] if best[0] <= 0.02 else None
 
+    def beside(r, name):
+        """Whales followed through the same minutes, within 30 s at both ends"""
+        return [
+            w
+            for w in whales.get(name, ())
+            if abs(float(w["first"]) - float(r["start"])) <= 30 and abs(float(w["last"]) - float(r["end"])) <= 30 and w["interval"]
+        ]
+
+    def nearest(r, name, mirror, turn):
+        """The one of them in the same direction, within 5 degrees"""
+        there = [(abs((mirror * float(r["bearing"]) + turn - float(w["bearing"]) + 180) % 360 - 180), w) for w in beside(r, name)]
+        return min((v for v in there if v[0] < 5), key=lambda v: v[0], default=(0, None))[1]
+
     match = {}
-    print("Whales with the same pace")
+    print("Pace of the published whales that the tables follow through the same minutes in the same direction, by our column `uneven`")
     for f in PACES:
         every = [r for r in rows(OTHER / f"{f}.csv") if r["recording"] in after]
-        if every:
-            match |= {(r["recording"], r["whale"]): w for r in every if (w := same(r, r["recording"]))}
-            by_chance = sum(same(r, after[r["recording"]]) is not None for r in every)
-            print(f"  {f:24s} {len(every)} published, {sum((r['recording'], r['whale']) in match for r in every)} found, {by_chance} by chance")
+        match |= {(r["recording"], r["whale"]): w for r in every if (w := same(r, r["recording"]))}
+        seen = {"even": ([], []), "uneven": ([], [])}
+        for amar in {r["recording"].split(".")[0] for r in every}:  # the zero of a published bearing is arbitrary, and it may run the other way round
+            mine = [r for r in every if r["recording"].startswith(amar)]
+            both = [(float(r["bearing"]), float(w["bearing"])) for r in mine for w in beside(r, r["recording"])]
+            if len(both) < 20:
+                continue
+            some = both[:: max(1, len(both) // 400)]
+            how = max(
+                ((m, t) for m in (1, -1) for t in range(-180, 180, 2)), key=lambda h: sum(abs((h[0] * a + h[1] - b + 180) % 360 - 180) < 4 for a, b in some)
+            )
+            for r in mine:
+                for where, name in enumerate((r["recording"], after[r["recording"]])):
+                    if w := nearest(r, name, *how):
+                        seen["even" if float(w["uneven"] or 99) <= 6 else "uneven"][where].append(abs(float(w["interval"]) / float(r["pace"]) - 1))
+        for k, (here, there) in seen.items():
+            if len(here) > 20:
+                chance = f"{sum(x <= 0.02 for x in there) / len(there):.0%} of {len(there)}" if there else "none"
+                print(
+                    f"  {f:24s} {k:7s} {len(here):5d} of {len(every)}, {sum(x <= 0.02 for x in here) / len(here):.0%} within 2%, half within {statistics.median(here):.1%} (in the next recording {chance})"
+                )
     print("Pulses inside the clicks of these whales")
     for f in LENGTHS:
         d = [
