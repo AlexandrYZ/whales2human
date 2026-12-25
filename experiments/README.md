@@ -550,6 +550,12 @@ python3 -I experiments/role-ranks/run.py "$D"
 python3 -I experiments/role-ranks/check.py "$D"
 ```
 
+### Historical caller-attribution audit
+
+[Results](recheck-role-rank-attribution/README.md) · [Plan](recheck-role-rank-attribution/plan.md) · [Analysis](recheck-role-rank-attribution/score.py) · [Independent check](recheck-role-rank-attribution/check.py)
+
+The fixed roster uses 20 quartets on three reused S82R dates. Nine agree on a recording rank, and no unknown-ID call matches the eligible cells. Use Python 3.11+, openpyxl for the checker, and the original workbook linked in the plan.
+
 ## Strokes after double detection
 
 [T-2612 result](../theories/failed/shared-effort.md) · [Plan](shared-effort/plan.md)
