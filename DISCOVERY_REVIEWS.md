@@ -280,6 +280,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · T-486 follow-up by @ormeilu · [#2400](https://github.com/DenisSergeevitch/whales2human/pull/2400) · No discovery changed. [Profile sensitivity](theories/failed/profile-direction.md) limits a new two-candidate rule on reused catalogue labels. Earlier caller findings stand. No listener outcomes or level changes.
 
+2026-12-23 · T-2399 by @ormeilu · [#2399](https://github.com/DenisSergeevitch/whales2human/pull/2399) · No discovery changed. [The sign of a return](theories/failed/listener-shift.md) lacked support on reused dates. The test was underpowered at k = 0.5 (67.7% vs 80%). No level changed.
+
 *Reviewed 2026-12-23 in [#1862](https://github.com/DenisSergeevitch/whales2human/pull/1862). No discovery changed and the progress bar is unchanged. [Resting before a longer hunt](theories/failed/breath-ahead.md): not supported under the planned definition, and the answer hangs on the silence that ends a hunt. The rest follows the depth of the last hunt. No call between whales involved.*
 
 2026-12-23 · @SeiOkami · [#2309](https://github.com/DenisSergeevitch/whales2human/pull/2309) · No discovery changed. The [Azores annotation audit](experiments/azores-double-cue/README.md) found no off-grid cue at any of the five expected beats. The release cannot adjudicate missed detection versus omitted emission at those beats.

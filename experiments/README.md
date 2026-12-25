@@ -3066,6 +3066,10 @@ python3 -I experiments/tempo-weights/check.py "$D"
 python3 -I experiments/tempo-weights/extra.py "$D"
 ```
 
+## T-2399 · Early and late coda returns
+
+[Early and late coda returns](listener-shift/README.md) · movement forecast, independent recount and three coverage checks.
+
 ## Turns and rhythm
 
 [Episode 5 report](../theories/current/turns-rhythm.md) ·
