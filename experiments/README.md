@@ -54322,6 +54322,10 @@ python3 -I experiments/goose-answer/goose.py "$T" trial 400                     
 
 ## Accepted findings, again
 
+## The hour of the place
+
+[Page and commands](place-hour/README.md). Ten minutes with Python 3.11 and numpy, from the tables of tracks in `aeon` and `adeon`. `python3 hour.py score inside,south` in `experiments/place-hour` compares two whales of one recording with whales of other days at the same place and hour. Expect "more by +0.17 (-0.02 to +0.39)" and "undecided" ([output](place-hour/score.txt)).
+
 ## Spoken ships
 
 [T-2772 result](../theories/current/spoken-ships.md) · [plan](spoken-ships/plan.md) · [program](spoken-ships/spoken.py), [made-up whales](spoken-ships/trials.txt), [score](spoken-ships/output.txt) · [checks after the score](spoken-ships/after.py), [output](spoken-ships/after.txt) · [second count](spoken-ships/check.py), [output](spoken-ships/check.txt) · [count and attacks by the reviewing agent](spoken-ships/check_review.py), [output](spoken-ships/check_review.txt) · [rows added after the review](spoken-ships/review_rows.py), [output](spoken-ships/review_rows.txt) · [stage of the voyage](spoken-ships/stage.py), [output](spoken-ships/stage.txt) · [counts of every voyage](spoken-ships/voyages.csv). Python 3.14 with NumPy 2.5 and SciPy 1.18.

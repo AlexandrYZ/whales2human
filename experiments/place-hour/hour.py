@@ -30,13 +30,16 @@ def belongs(group, station):
     return dict(inside=station not in ("aeon1", "aeon1-nec") and first == "aeo", entrance=station in ("aeon1", "aeon1-nec"), south=first != "aeo")[group]
 
 
+def path_of(name):
+    return HERE.parent / (name + ("-tracks" if name.startswith("aeon/") and name != "aeon/tracks" else "") + ".csv.gz")
+
+
 def load(group):
     """every whale: recorder, day, recording, hours, bearing, drift. And the pairs of one recording, as rows of that table"""
     W, P = [], []
     spent = {r["station_day"] for r in csv.DictReader(open(HERE.parent / "adeon/far-spent.csv"))}
     for group, name in [(g, name) for g in group.split(",") for name in GROUPS[g]]:
-        path = HERE.parent / (name + ("-tracks" if name.startswith("aeon/") and name != "aeon/tracks" else "") + ".csv.gz")
-        for (rec, day), whales in F.read(path)[0].items():
+        for (rec, day), whales in F.read(path_of(name))[0].items():
             if not belongs(group, day[:-8]) or day in spent:
                 continue
             s = rec.split(".")[-1]

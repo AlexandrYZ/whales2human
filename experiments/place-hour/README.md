@@ -1,0 +1,39 @@
+# Is the shared course only a habit of the place at that hour? Undecided, but no such habit is seen
+
+**Question.** @solucas1 [found](../../discoveries/accepted-again.md#is-it-only-the-hour) that at Blake Escarpment whales of other days, heard at the same hour of the clock, swim nearly as alike as two whales of one recording. Two days held most of that weight. We asked the same of 24 recorders elsewhere that ran for months: inside the Gulf of Maine and at four sites between Virginia and Florida.
+
+**Answer.** Whales of other days at the same hour are **not alike there: 0.00** (-0.13 to +0.12), where 1 is always the same way. Two whales of one recording give +0.17. The difference, **+0.17 (-0.02 to +0.39), just includes 0. By our plan that is undecided.**
+
+| | Two whales of one recording | A stranger of the same hour, 3 to 15 days away | Difference | |
+| --- | ---: | ---: | ---: | --- |
+| **Planned: 24 recorders**, 523 pairs, 60 weeks | +0.17 (-0.03 to +0.39) | **0.00** (-0.13 to +0.12) | +0.17 (-0.02 to +0.39) | **undecided** |
+| Beside it, no vote: entrance of the Gulf, 1,045 pairs, 68 weeks | +0.14 (+0.01 to +0.31) | **-0.01** (-0.03 to +0.02) | +0.15 (+0.01 to +0.32) | more than the hour |
+
+What this says and what not:
+
+- **A steady way for each hour of the day is not seen anywhere here**, and at the entrance hardly any room is left for one. So what @solucas1 saw at Blake Escarpment is no general rule. It may be those two days.
+- **It is no new support for the shared course.** The whales are the known ones. At the entrance part of the likeness [is the tide](../../discoveries/gulf-course.md#what-a-tide-looks-like).
+- **The test was weaker than the plan says.** We tried it on made-up whales that are alike by +0.28, the published size, and it found 86% of those. But it takes the drift of a whale from its whole track, and only pairs that have a stranger count. Such pairs score +0.17. At that size it finds 44% ([output](power-after.txt)). We should have looked at the score of the pairs first, it was not secret.
+- **A habit that changes from week to week** would escape, as the [plan](plan.md) says. Whales 1 to 3 days away, too, are hardly alike: +0.03 inside and at the four sites, +0.05 (+0.01 to +0.10) at the entrance.
+- Of six planned variations two leave 0 out (strangers within 20 degrees of the whale they replace, +0.23, and without the two heaviest weeks, +0.24) and four do not. They have no vote.
+
+**Looked at after the score.** The published +0.30 inside the Gulf takes the drifts over the time both whales are heard. For the same pairs whole tracks give +0.23 and the common time +0.29. At the entrance it is the other way round, +0.14 and +0.08, and at the four sites there is no difference. So this is no sign that whales turn together at one moment ([output](after.txt)).
+
+**What would decide it:** about twice as many weeks with two whales at once, or tracks with distances.
+
+Owner @abarsegov, with a Claude Code agent. [Plan, public before the score](plan.md). Outputs: [planned](score.txt), [inside the Gulf](score-inside.txt), [four sites](score-south.txt), [entrance](score-entrance.txt), [made-up worlds](worlds.txt). Data: [AEON](../../SOURCES.md#s-aeon-aeon-recordings) and [ADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), only the published tables of tracks.
+
+## Repeat it
+
+Python 3.11 and numpy, no audio, ten minutes:
+
+```sh
+cd experiments/place-hour
+python3 hour.py score inside,south
+python3 hour.py score entrance
+python3 hour.py worlds inside,south 1000
+python3 after.py power
+python3 after.py common
+```
+
+Expect "more by +0.17 (-0.02 to +0.39)" and "undecided" from the first, "+0.15 (+0.01 to +0.32)" from the second.
