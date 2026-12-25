@@ -317,7 +317,7 @@ def summarize(forecasts):
     }
 
 
-def classify_and_score(groups, views, links, tight, decoys, diagnostics, onset, click):
+def classify_and_score(groups, views, links, tight, decoys, diagnostics, onset, click, audit=None):
     output = {}
     for key, calls in sorted(groups.items()):
         labels = {row.key: classify(row, views, links, tight, decoys, onset, click)
@@ -331,6 +331,15 @@ def classify_and_score(groups, views, links, tight, decoys, diagnostics, onset, 
             if peers and any(labels[item.key] != "only"
                              for item in [row, *(peer for _, peer, _ in peers)]):
                 affected.append((row, trigger, hit, peers))
+        if audit is not None:
+            for arm, forecasts in (("unrestricted", unrestricted), ("exclusive", exclusive),
+                                   ("ceiling", ceiling)):
+                for row, trigger, hit, peers in forecasts:
+                    if not hit or not peers:
+                        audit.append({"arm": arm, "release": row.release, "date": row.date,
+                                      "row": row.line, "trigger_gap_number": trigger, "hit": hit,
+                                      "label": labels[row.key],
+                                      "peer_rows": [peer.line for _, peer, _ in peers]})
         output[" ".join(key)] = {
             "eligible": len(calls), "labels": dict(Counter(labels.values())),
             "unrestricted": summarize(unrestricted), "affected": summarize(affected),
@@ -374,6 +383,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("s01", type=Path)
     parser.add_argument("s19a", type=Path)
+    parser.add_argument("--private-cases", type=Path,
+                        help="optional private output for all misses and unmatched forecasts")
     args = parser.parse_args()
     rows = read(args.s01, "S01") + read(args.s19a, "S19A")
     groups = eligible(rows)
@@ -383,9 +394,16 @@ def main():
     links, tight, decoys, diagnostic = correspondence(
         {view: list(data.values()) for view, data in views.items()}
     )
-    primary = classify_and_score(groups, views, links, tight, decoys, diagnostic, .250, .020)
+    audit = [] if args.private_cases else None
+    primary = classify_and_score(groups, views, links, tight, decoys, diagnostic, .250, .020, audit)
+    if args.private_cases:
+        with args.private_cases.open("x", encoding="utf-8") as stream:
+            json.dump(audit, stream, indent=2)
+            stream.write("\n")
     wider = classify_and_score(groups, views, links, tight, decoys, diagnostic, .500, .040)
-    print(json.dumps({"primary": primary, "wider": wider, "verdict": sample_verdict(primary)},
+    inventory = Counter(f"{row.release} {row.date}" for row in rows)
+    print(json.dumps({"primary": primary, "wider": wider, "verdict": sample_verdict(primary),
+                      "source_rows": dict(inventory)},
                      indent=2, sort_keys=True))
 
 
