@@ -54376,3 +54376,5 @@ python3 -I $E/corrections.py $E/leaps.py $D trial 400
 
 Expect `chances  191 days 20  started 0.115  expected 0.107` and `VERDICT NO`. The score takes seconds, made-up worlds some minutes. Fixed seeds, no manual step. `after.txt` prints 7 of 8 for groups noted by two teams, which counts three events twice. Use the 4 of 5 of `corrections.txt`.
 
+## T-2022 · The moment or the hour
+[Report and commands](together-or-hour/README.md) · [Plan](together-or-hour/plan.md). Checked-in tables only, no audio. Expect +0.033 (−0.052 to +0.118).
