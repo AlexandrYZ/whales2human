@@ -35341,6 +35341,19 @@ python3 -I experiments/ornament_change_review.py --dialogues "$D/S01/sperm-whale
 
 Expect the published counts **93/150** and **1,524/2,985** (odds ratio 1.56), then **93 against 79.9 expected** within strata (p 0.0186), **86 against 85.3** backwards, the line `READING: SURVIVES`, and **86 against 78.4** (p 0.1644) when a pair needs two roles. The second command is the labelled post hoc (leave one date out, kinds of change, same-role pairs). The third passes the self-test and reprints the 200-world synthetic table (about a minute and a half). The fourth is the review check of the permutation: with the published exclusion redone in every shuffle it prints two-sided **p 0.0286** forward and 0.9895 backwards, and with every unornamented coda compared **93 against 81.4** (p 0.0342); `--calibrate 200` reprints its synthetic readings. Its last block, added after the maintainer's review, keeps the labels inside one date or deployment: **93 against 86.5** (Mantel-Haenszel 1.29, p 0.2574 with the exclusion redone, 0.2123 without) and **93 against 88.7** (1.19, p 0.4367 and 0.4135). The fourth command takes about a minute and a quarter. See the [frozen plan](ornament-change-plan.md).
 
+## Ornament echo
+
+Scores [Ornament echo](../theories/current/ornament-echo.md): after one role's ornamented coda, is the next coda of a different role ornamented more often than its own history predicts? Inputs as above, plus S19A `retag.csv` (SHA-256 `17b37605…9856`) for the credit check. The scorer checks all three checksums.
+
+```sh
+D="$HOME/whales-data"
+python3 -I experiments/ornament_echo.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --ornaments "$D/S01/ornaments.p" --retag "$D/S01/retag.csv"
+python3 -I experiments/ornament_echo_check.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --ornaments "$D/S01/ornaments.p"
+python3 -I experiments/ornament_echo_posthoc.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --ornaments "$D/S01/ornaments.p"
+```
+
+Expect `eligible: 1177`, `cue+ 46, outcome+ 40, cue+ & outcome+ 2`, permutation `p = 0.4588` and `VERDICT: INCONCLUSIVE (abstain)` ([full output](ornament-echo-score.txt), a few minutes). The recount prints the same exclusions and per-date tables ([output](ornament-echo-check.txt)). The third command is post hoc: 1.90 expected by date, upper bound 0.131, and gate reached in 0.834 of draws at a planted 10% echo ([output](ornament-echo-posthoc.txt)). [Plan](ornament-echo-plan.md).
+
 ## Dependence between voices
 
 Scores [T-1027](../theories/current/voice-dependence.md): one held-out score over cross-role timing and mark features, each S01 development recording against copies of itself with the roles displaced. Needs the [quick-start file](#start-with-one-file); fixed seeds, no third-party package.
