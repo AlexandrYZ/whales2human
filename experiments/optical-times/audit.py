@@ -237,6 +237,37 @@ def triplets(x, rows, ids, groups, choices):
                     ids[changed[0]] if len(changed) else "-",
                 )
 
+    offsets(x, ids, loc, stored, base, named)
+
+
+def offsets(x, ids, loc, stored, base, named):
+    lags = np.stack([delays(x, loc + shift)[0] for shift in range(-128, 129)])
+    assert np.array_equal(lags[128], base) and np.isfinite(lags).all()
+    error = abs(lags - stored).max(axis=2)
+    cm = abs(lags[:, :, 0] + lags[:, :, 2] - lags[:, :, 1]) * 154100 / FS
+    for label, keep in (("all", np.ones(len(ids), bool)), ("named", named)):
+        if not keep.any():
+            continue
+        for slack in (0.0, -1e-8, 1e-8):
+            ok = cm <= 10 + slack
+            lost = np.flatnonzero(keep & ~ok.any(axis=0))
+            good = error <= 1 + slack
+            print(
+                "near",
+                label,
+                slack,
+                "pass",
+                sum(keep) - len(lost),
+                "fail",
+                len(lost),
+                "first",
+                ids[lost[0]] if len(lost) else "-",
+                "match",
+                *[sum(keep & (error.min(axis=0) <= v + slack)) for v in (1e-6, 0.1, 1)],
+                "both",
+                sum(keep & (ok & good).any(axis=0)),
+            )
+
 
 def main():
     state = 256.0
