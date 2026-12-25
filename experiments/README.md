@@ -54398,13 +54398,13 @@ To move the arrivals again, put the seven programs and the two passage lists int
 
 | Name | Input | Page with source and checksum |
 | --- | --- | --- |
-| `sperm5`, `toothed` | R4.x267.180.0012.zip, R6.x805.000.0016.zip | [T-2752](https://github.com/DenisSergeevitch/whales2human/pull/2752) |
+| `sperm5`, `toothed` | R4.x267.180.0012.zip, R6.x805.000.0016.zip | [S397G](../SOURCES.md#s397g-gulf-click-classes), [S2798T](../SOURCES.md#s2798t-gulf-toothed-whales-for-t-2752) |
 | `cohen` | folder with the CSV files of Zenodo 10017459 | [T-2769](https://github.com/DenisSergeevitch/whales2human/pull/2769), [T-2774](https://github.com/DenisSergeevitch/whales2human/pull/2774) |
 | `alaska`, `bars` | hourly table; folder with bars.csv and quinault_sperm.csv, made by its `read_plots.py` | [T-2672](#killer-whale-visits) |
-| `ladc` | R4.x261.000.0022.zip | [T-2706](https://github.com/DenisSergeevitch/whales2human/pull/2706) |
+| `ladc` | R4.x261.000.0022.zip | [S2798L](../SOURCES.md#s2798l-gulf-clicks-per-minute-for-t-2706). The two passage lists: [S2798A](../SOURCES.md#s2798a-gulf-ship-tracks-for-t-2706) |
 | `guadalupe` | Hourly_sums.xlsx | [T-2757](https://github.com/DenisSergeevitch/whales2human/pull/2757) |
 | `wind` | folder with the seven wind files | [T-2774](https://github.com/DenisSergeevitch/whales2human/pull/2774) |
-| `monicet`, `futurismo` | folders with event.txt and occurrence.txt | [T-2777](https://github.com/DenisSergeevitch/whales2human/pull/2777) |
+| `monicet`, `futurismo` | folders with event.txt and occurrence.txt | [S2777M](../SOURCES.md#s2777m-monicet-whale-watching-records), [S2777F](../SOURCES.md#s2777f-futurismo-whale-watching-records) |
 
 ```sh
 python3 -I $E/bench.py $P $I real                                  # the seven published losses
