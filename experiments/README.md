@@ -126,6 +126,28 @@ Expect eight tests and first overall row beginning
 `verdict retire`. Errors are in metres. Use the case header for the
 per-call columns and the summary header for the aggregate rows.
 
+## Vocal preferences
+
+[T-2736 · Returning callers](../theories/current/vocal-preferences.md) · [Plan](vocal-preferences/plan.md) · [Additional checks](vocal-preferences/checks.md)
+
+With Python 3.10+ and the standard library, set `S01` to the local path of
+[DominicaCodas.csv](https://github.com/Project-CETI/sw-combinatoriality/blob/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv)
+from [Sharma et al., Project CETI and DSWP](../SOURCES.md#s01-dominica-dialogues).
+Keep the file outside the repository. The program checks its SHA-256 before
+reading any rows and writes JSON to standard output.
+
+```sh
+python3 -I experiments/vocal-preferences/run.py "$S01"
+```
+
+Expect 1,512 eligible codas. Under `all_rows`, the long-gap advantage is
++.307376 for nine animals. The 60 date triples give +.061224 for matching
+lists of other recorded callers. Across duration changes, `105/102` gives
++1.436266 for 5R1 and −.074850 for 1+1+3. Year pair rows give unit, ID,
+earlier and later year, distances to self, mean peer and nearest peer, and
+the nearest-match result. `without_repeats` removes four rows and repeats
+the analysis. No manual annotation or external data service is required.
+
 ## Paired bend
 
 [T-2645 result](../theories/failed/paired-bend.md) · [Frozen plan](paired-bend-plan.md) · [DataverseNO replay](paired-bend-archive.md)
@@ -44235,12 +44257,13 @@ python3 look.py tell test.npz pictures/key.csv one.csv two.csv
 cd experiments/air-gun-pause
 python3 replay.py                      # a minute: every group, every difference, the verdict (score.txt)
 python3 figure.py                      # draws result.svg
+python3 limits.py tell                 # a minute: which smaller reactions are ruled out (limits.txt)
 python3 second/from_text/compare.py    # shots and clicks found from the text of the plan alone, against ours
 ```
 
 Expect `delay: no`, `pause: no`, `verdict: no`, and 688 of 688 shots and 7,753 of 7,753 clicks the same.
 
-**From the sound, a sample.** `python3 from_sound.py` fetches the 14 recordings of [sound.csv](air-gun-pause/sound.csv) (130 MB), checks their SHA-256 and makes eleven rows of the tables again. Chosen by the rule in the plan. Expect `as in the table` eleven times. Two minutes.
+**From the sound, a sample.** `python3 from_sound.py` fetches the 14 recordings of [sound.csv](air-gun-pause/sound.csv) (130 MB), checks their SHA-256 and makes eleven rows of the tables again, three of them also with the smaller reactions on top. Chosen by the rule in the plan. Expect `as in the table` fourteen times. Three minutes.
 
 **From the shots and clicks.** `gh release download air-gun-pause-tables -R lemonleks/whales2human -D TABLES` fetches them (420 MB, no sound). Check with `shasum -a 256 -c SHA256SUMS`.
 
@@ -44249,9 +44272,11 @@ python3 development.py TABLES counts   # how many recordings have shots, a whale
 python3 after_shot.py TABLES           # peaks outside the whale's chain after a shot (after_shot.txt)
 mkdir CROSS && for f in TABLES/test-part-*.gz; do gunzip -c $f | grep -v '"short": true' > CROSS/$(basename $f .gz); done
 python3 second/second.py cross CROSS cross.txt
+mkdir LIMITS && gunzip -c TABLES/planted-scores.gz > LIMITS/planted.jsonl
+python3 limits.py write LIMITS         # seconds: makes scores/planted again
 ```
 
-The last two lines leave out the nine recordings that could not be read and let the second program score our shots and clicks ([its answer](air-gun-pause/second/cross.txt)), hours with four processes.
+The two lines with `CROSS` leave out the nine recordings that could not be read and let the second program score our shots and clicks ([its answer](air-gun-pause/second/cross.txt)), hours with four processes.
 
 **What the rule does if whales react or not.** `python3 rule.py` and `python3 development.py` name their commands and write [rule.txt](air-gun-pause/rule.txt) and [development.txt](air-gun-pause/development.txt). They use the [table of stations 14 and 16](https://github.com/lemonleks/whales2human/tree/data/air-gun-pause/development).
 
@@ -50379,6 +50404,17 @@ The first program should report 1,196 earlier, 307 later and 177 May nominations
 ## PhaseHunter-Coda exploratory benchmark
 [Plan](phasehunter-coda-plan.md) · [standalone zero-pickle eval](phasehunter_eval.py) · [verdict verifier](phasehunter_verdict.py) · [3-seed v3 summary](phasehunter_coda_results.json) · [3-seed v4 multi-archive summary](phasehunter_coda_v4_results.json) · [SHA-256 split manifest](phasehunter-coda/split_manifest_sha256.json) · [v3 per-window disjoint predictions](phasehunter-coda/seed137_per_window_disjoint_sw143a.json) · [v4 per-window predictions (`sw143a` / `sw140a`)](phasehunter-coda/v4_seed137_per_window_disjoint_sw143a.json) · [method and limits](../theories/current/phasehunter-coda-benchmark.md).
 
+Published external artifacts (Apache-2.0, linked — not bundled in Git): [crimeacs/PhaseHunter-Coda](https://huggingface.co/crimeacs/PhaseHunter-Coda) (`model_seed137.safetensors` SHA-256 `3613f3089eecbc678723a201add4bb26af315ddc4d266d4af8c486e3ecdd6208`; `phasehunter_coda_v3.onnx` `9b751540172896ffc1b15b4e9173e63deb805a975dd043937311aa0f80e41d34`; multi-archive `v4` trained on `S04`+`S07`+`MBARI` and scored at coda threshold `0.20` vs `0.50` for `v3`, see `phasehunter_coda_v4_results.json`).
+
+```sh
+python3 -I experiments/phasehunter_eval.py --self-test
+python3 -I experiments/phasehunter_eval.py
+python3 -I experiments/phasehunter_verdict.py --self-test
+python3 -I experiments/phasehunter_verdict.py
+```
+
+Expect `phasehunter_eval.py --self-test` to pass (re-scoring all `172` encounter/date-disjoint `sw143a` windows from `23 May 2018` with bit-exact agreement against `phasehunter_coda_results.json`) and all four exploratory threshold gates in `phasehunter_verdict.py` to pass (`all_gates_passed: true`, `strict_wins: 3`, `all_seeds_ahead_count: 3`): encounter/date-disjoint `S04` (`sw143a`) Coda-Start F1 `0.7823` (`0.771–0.788` vs `Bermant-CNN` `0.4205` / MAE `8.39 ms`, `PAMGuard` `0.1815`, `TKEO-DSP` `0.1584`), Click F1 `0.9641` (`0.959–0.969` vs `0.9427`), Coda-Start MAE `0.60 ms` (`0.55–0.69 ms` vs `TKEO-DSP` `1.84 ms`); same-encounter `sw140a` diagnostic lower (`0.7429`); real `S07` WhAM zero-shot (`n=46`) fails for both neural models (`0.00–0.105` vs `PAMGuard` `0.612`); `100.0%` rejection on unseen real MBARI `256 kHz` `yn_audit=0` noise (`80/80`) and OOI `64 kHz` `1.2235 s` instrument pings (`60/60`); and `0.086–0.124 ms` zero-analyst `S09` tetrahedral `Top↔A` consistency (`n=237/84/20` matched clicks, vs `TKEO-DSP` `0.052 ms` on `n=429`).
+
 ### T-296 unique-start recall audit · PR #2071
 [Frozen plan](phasehunter-unique-recall-plan.md) · [scorer](phasehunter_unique_recall.py) · [independent recount](phasehunter_unique_recall_check.py) · [result](../theories/current/phasehunter-coda-benchmark.md#t-296-sampling-unit-check-pr-2071). Reuses only the linked S890M per-window derived exports for 23 May 2018 `sw143a`; no raw audio or worksheets. Mapping label starts from absolute crop times and chronological focal anchors; four starts within 90 ms of another are excluded. No global false-positive IDs, so this reports recall only.
 
@@ -50391,13 +50427,6 @@ python -I experiments/phasehunter_unique_recall_check.py
 Expect v3 recall `141/168 = 0.839286` per distinct start vs `173/231 = 0.748918` per crop occurrence (`+9.0368 pp`); v4 `164/168 = 0.976190` vs `211/231 = 0.913420` (`+6.2771 pp`). Four starts were excluded from both denominators for proximity; both files' hashes are checked by each program. Distinct-start recall takes any hit across crops, giving repeated starts multiple opportunities; the observed gap combines that rule with changed weighting and does not isolate weighting alone. This reanalysis does not establish a model ranking.
 
 Post-hoc decomposition added 2026-12-23: equal-start mean fraction of crops hit is `81.25%` for v3 and `94.25%` for v4. Occurrence-to-equal-start components are `+6.3582 pp` and `+2.9040 pp`; equal-start-to-any-hit components are `+2.6786 pp` and `+3.3730 pp`. The 168 starts split into all-hit / mixed / all-miss counts `132/9/27` for v3 and `153/11/4` for v4. The latter component reflects multiple opportunities under the any-hit rule, so the total difference is not a pure weighting effect.
-
-Published external artifacts (Apache-2.0, linked — not bundled in Git): [crimeacs/PhaseHunter-Coda](https://huggingface.co/crimeacs/PhaseHunter-Coda) (`model_seed137.safetensors` SHA-256 `3613f3089eecbc678723a201add4bb26af315ddc4d266d4af8c486e3ecdd6208`; `phasehunter_coda_v3.onnx` `9b751540172896ffc1b15b4e9173e63deb805a975dd043937311aa0f80e41d34`; multi-archive `v4` trained on `S04`+`S07`+`MBARI` and scored at coda threshold `0.20` vs `0.50` for `v3`, see `phasehunter_coda_v4_results.json`).
-python3 -I experiments/phasehunter_eval.py --self-test
-python3 -I experiments/phasehunter_eval.py
-python3 -I experiments/phasehunter_verdict.py --self-test
-python3 -I experiments/phasehunter_verdict.py
-Expect `phasehunter_eval.py --self-test` to pass (re-scoring all `172` encounter/date-disjoint `sw143a` windows from `23 May 2018` with bit-exact agreement against `phasehunter_coda_results.json`) and all four exploratory threshold gates in `phasehunter_verdict.py` to pass (`all_gates_passed: true`, `strict_wins: 3`, `all_seeds_ahead_count: 3`): encounter/date-disjoint `S04` (`sw143a`) Coda-Start F1 `0.7823` (`0.771–0.788` vs `Bermant-CNN` `0.4205` / MAE `8.39 ms`, `PAMGuard` `0.1815`, `TKEO-DSP` `0.1584`), Click F1 `0.9641` (`0.959–0.969` vs `0.9427`), Coda-Start MAE `0.60 ms` (`0.55–0.69 ms` vs `TKEO-DSP` `1.84 ms`); same-encounter `sw140a` diagnostic lower (`0.7429`); real `S07` WhAM zero-shot (`n=46`) fails for both neural models (`0.00–0.105` vs `PAMGuard` `0.612`); `100.0%` rejection on unseen real MBARI `256 kHz` `yn_audit=0` noise (`80/80`) and OOI `64 kHz` `1.2235 s` instrument pings (`60/60`); and `0.086–0.124 ms` zero-analyst `S09` tetrahedral `Top↔A` consistency (`n=237/84/20` matched clicks, vs `TKEO-DSP` `0.052 ms` on `n=429`).
 
 ## External clock and click allocation
 
@@ -50829,6 +50858,26 @@ E=experiments/sonar-audit; F=clall.txt
 python -B $E/without.py experiments/companion-stop/companion_stop.py "$F"   # any program without the 32 tags
 python -B $E/pandas_without.py experiments/companion-stop/recount.py "$F"   # reads with pandas, past without.py: 49 lines, the same
 sh $E/no241.sh "$F" out/no241 "$D"   # five programs refitted without 241a/b. D holds clall.txt and Supplementary_data.Rdata (S160W), needs rdata
+# 1. Verify hashes and run Iteration 1 self-tests, primary scorer, and zero-shared-code checker
+(cd /path/to/inputs && sha256sum -c /path/to/whales2human/experiments/overlap-turn.sha256)
+python3 -I experiments/overlap_turn.py --selftest
+python3 -I experiments/overlap_turn.py /path/to/inputs
+python3 -I experiments/overlap_turn_check.py /path/to/inputs
+
+# 2. Replay Iterations 02–11 (each folder contains plan.md, score.py, independent check.py, report.md)
+for d in experiments/overlap-suite/iter02 experiments/overlap-suite/iter03 experiments/overlap-suite/iter04 \
+         experiments/overlap-suite/iter05 experiments/overlap-suite/iter06 experiments/overlap-suite/iter07 \
+         experiments/overlap-suite/iter08 experiments/overlap-suite/iter09 experiments/overlap-suite/iter10 \
+         experiments/overlap-suite/iter11; do
+  python3 -I "$d/score.py" --selftest
+  python3 -I "$d/check.py" /path/to/inputs
+done
+
+# 3. Replay all 50 expansion tasks (T01–T50) and run the zero-shared-code cross-pillar verifier
+python3 -I experiments/overlap-suite/core.py --selftest
+python3 -I experiments/overlap-suite/run_all.py /path/to/inputs
+python3 -I experiments/overlap-suite/verify_50.py /path/to/inputs
+```
 # the three commands of thirty checks: T holds CUE, S06 and S19A as in its own section, after its first run has written CUE/clicks.npz
 python -B $E/npz_without.py "$T/CUE/clicks.npz" "$N/CUE/clicks.npz"; ln -s "$T/S06" "$T/S19A" "$N/"   # 150 tags, 118 kept
 for d in "$T" "$N"; do
@@ -53405,26 +53454,6 @@ each station-day left out −0.0354 to −0.0045, a forecast gain of −0.111% a
 `recount.py` is a second program written from the plan. It splits the tables by hand, keeps every number as an exact integer or fraction and rebuilds every value of `results.json`, `days.csv` and `after.json`. It takes a few minutes.
 Without the corrected tables it says `corrected score: NOT RUN` and ends with `PASS (first score only)`.
 
-# 1. Verify hashes and run Iteration 1 self-tests, primary scorer, and zero-shared-code checker
-(cd /path/to/inputs && sha256sum -c /path/to/whales2human/experiments/overlap-turn.sha256)
-python3 -I experiments/overlap_turn.py --selftest
-python3 -I experiments/overlap_turn.py /path/to/inputs
-python3 -I experiments/overlap_turn_check.py /path/to/inputs
-
-# 2. Replay Iterations 02–11 (each folder contains plan.md, score.py, independent check.py, report.md)
-for d in experiments/overlap-suite/iter02 experiments/overlap-suite/iter03 experiments/overlap-suite/iter04 \
-         experiments/overlap-suite/iter05 experiments/overlap-suite/iter06 experiments/overlap-suite/iter07 \
-         experiments/overlap-suite/iter08 experiments/overlap-suite/iter09 experiments/overlap-suite/iter10 \
-         experiments/overlap-suite/iter11; do
-  python3 -I "$d/score.py" --selftest
-  python3 -I "$d/check.py" /path/to/inputs
-done
-
-# 3. Replay all 50 expansion tasks (T01–T50) and run the zero-shared-code cross-pillar verifier
-python3 -I experiments/overlap-suite/core.py --selftest
-python3 -I experiments/overlap-suite/run_all.py /path/to/inputs
-python3 -I experiments/overlap-suite/verify_50.py /path/to/inputs
-```
 
 ## Minke whales and a distant neighbour's call
 
@@ -53447,7 +53476,6 @@ python3 -I experiments/boing-answer/review_check.py "$B"
 ```
 
 `score` takes seconds. Expect `VERDICT: undecided`, 4,366 calls against 4,526.8 due, 0.964 (0.899 to 1.004). `after.py` takes 3 minutes and gives 11,643 against 17,884 for two slow callers at 10 to 45 km. `after_review.py` gives 105 times "undecided" and 95 times "no reaction of a tenth" over 200 random seeds. `made-up` takes about 20 minutes.
-
 ## Company of a new mother
 
 [T-2632](../theories/failed/newborn-company.md) · [plan](newborn-company/plan.md) · [program](newborn-company/company.py), [output](newborn-company/output.txt) · [after the score](newborn-company/after.py), [output](newborn-company/after.txt) · [second count](newborn-company/recount.py), [output](newborn-company/recount.txt) · [reviewer's count](newborn-company/check.py), [output](newborn-company/check.txt) · [how each mother is known](newborn-company/mothers.py), [output](newborn-company/mothers.txt). Python 3.11 or newer, standard library only. Input, kept outside the repository: the photographs of [S1645B](../SOURCES.md#s1645b-dominica-sighting-records) and the family list of [S2632G](../SOURCES.md#s2632g-dominica-family-list), both CC0. Checksums in [inputs.sha256](newborn-company/inputs.sha256).
@@ -54096,4 +54124,25 @@ python3 -I experiments/dolphin-buzz-law/drop.py "$F"
 ```
 
 Expect `published recipe, all 12: slope -0.420 (-0.448 to -0.392)`, `TEST 1: undecided`, `TEST 2: undecided` and, in the review, ceilings of 17.1, 19.2 and 26.2%. `drop.py` should give −0.380 with 980 pieces. Each takes about a minute or less. Fixed seeds, no manual step. The word "burst" in the outputs means a listed call.
+
+## Company after a loss
+
+[T-2740](../theories/failed/after-a-loss.md) · [plan](after-a-loss/plan.md) · [program](after-a-loss/loss.py), [who qualifies](after-a-loss/counts.txt), [score](after-a-loss/score.txt), [invented worlds](after-a-loss/synthetic.txt), [drift](after-a-loss/drift.txt) · [company without a loss](after-a-loss/blind.py), [output](after-a-loss/blind.txt) · [after the score](after-a-loss/after.py), [output](after-a-loss/after.txt) · [second count](after-a-loss/recount.py), [output](after-a-loss/recount.txt) · [reviewer's count](after-a-loss/check.py), [output](after-a-loss/check.txt) · [reviewer's power](after-a-loss/check_power.py), [output](after-a-loss/check_power.txt). Python 3.11 or newer, standard library only, and `pdftotext`. Inputs, kept outside the repository: the photographs of [S2740D](../SOURCES.md#s2740d-crozet-killer-whale-photographs) and the catalogue of [S2740C](../SOURCES.md#s2740c-crozet-killer-whale-catalogue), both by the Crozet teams named there and CC BY 4.0. Checksums in [inputs.sha256](after-a-loss/inputs.sha256).
+
+```sh
+E=experiments/after-a-loss
+pdftotext -layout "$D/2021_Tixier_et_al_Crozet_killer_whale_photo_iD_report_CEBC_CNRS.pdf" "$D/report.txt"
+P="$D/Delaire_et_al_Kinship_and_Social_Organization_KW_Crozet_DATA_PhotoID.xlsx"
+python3 -I $E/loss.py "$P" "$D/report.txt" counts          # counts.txt
+python3 -I $E/blind.py "$P" "$D/report.txt"                # blind.txt
+python3 -I $E/loss.py "$P" "$D/report.txt" drift 12        # drift.txt
+python3 -I $E/loss.py "$P" "$D/report.txt" synthetic 400   # synthetic.txt, 15 minutes or more
+python3 -I $E/loss.py "$P" "$D/report.txt" score           # score.txt
+python3 -I $E/after.py "$P" "$D/report.txt"
+python3 -I $E/recount.py "$P" "$D/report.txt"
+python3 -I $E/check.py "$P" "$D/report.txt"
+python3 -I $E/check_power.py "$P" "$D/report.txt" 400      # 10 minutes or more
+```
+
+Expect from `score` `MAIN corrected -0.10 (-0.54 to +0.34), 13 families` and `VERDICT NO LARGE RISE`. No manual step. `inputs.sha256` calls the photographs `photoid.xlsx` and the report `tixier-2021-report.pdf`. The sum of `report.txt` is for `pdftotext` 26.02.0.
 
