@@ -2,10 +2,11 @@
 
     python3 in_sound.py waves WORK OUT      loudness of the real rows and wave forms of loud slow clicks, from the audio
     python3 in_sound.py run WORK OUT        rows added to the sound of every recording of the test and its controls, OUT/found.csv
-    python3 in_sound.py score OUT           the rule of in-sound-plan.md
+    python3 in_sound.py score OUT           the rule of in-sound-plan.md. OUT may be `.`, where the published table lies
 
 WORK holds one folder for each season (2022, 2023, 2024) with clicks/*.npz as made by `slow.py clicks` of ../slow-listeners."""
 import csv
+import gzip
 import json
 import sys
 from collections import defaultdict
@@ -205,7 +206,8 @@ def poisson(S, weight):
 
 def score(out, draws=2000):
     V, size = defaultdict(list), {}
-    for r in csv.DictReader(open(Path(out) / "found.csv")):
+    packed = Path(out) / "in-sound.csv.gz"
+    for r in csv.DictReader(gzip.open(packed, "rt") if packed.exists() else open(Path(out) / "found.csv")):
         V[r["recording"], r["caller"]].append((float(r["above"]), int(r["found"]), int(r["heard"]) / int(r["clicks"])))
     for s in SEASONS:
         size.update({r[0]: len(r[2]) for r in A.read(s)})
