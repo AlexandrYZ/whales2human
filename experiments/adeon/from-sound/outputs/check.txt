@@ -342,9 +342,92 @@ ours, other recordings only: less, without 20200503, 20200315, 20200615 -0.492 (
 
 == The same whales from two landers, 28 October to 16 November 2019; AMAR705 with array and upright of the scored season
 upright of AMAR384 by own echoes, within 2500 m: 61 whales on 7 days; places apart: middle 193 m, 90% within 420 m; range: middle +22 m, half within 111 m; depth: middle +28 m, half within 49 m, over 100 m apart 10%, r 0.94
+    of these to 4 November, before AMAR384 moved again: 57 whales on 6 days; places apart: middle 187 m; depth: half within 50 m
 upright of AMAR384 by own echoes, within 4000 m: 141 whales on 8 days; places apart: middle 280 m, 90% within 695 m; range: middle +7 m, half within 236 m; depth: middle +8 m, half within 64 m, over 100 m apart 20%, r 0.88
+    of these to 4 November, before AMAR384 moved again: 127 whales on 6 days; places apart: middle 279 m; depth: half within 64 m
 upright of AMAR384 by author, #2968, within 2500 m: 62 whales on 7 days; places apart: middle 71 m, 90% within 232 m; range: middle -9 m, half within 51 m; depth: middle -5 m, half within 13 m, over 100 m apart 3%, r 0.97
+    of these to 4 November, before AMAR384 moved again: 59 whales on 6 days; places apart: middle 70 m; depth: half within 12 m
 upright of AMAR384 by author, #2968, within 4000 m: 145 whales on 8 days; places apart: middle 144 m, 90% within 528 m; range: middle -44 m, half within 111 m; depth: middle -7 m, half within 18 m, over 100 m apart 8%, r 0.92
+    of these to 4 November, before AMAR384 moved again: 136 whales on 6 days; places apart: middle 142 m; depth: half within 17 m
+
+== After the first score: AMAR705 at 900 m, as in NOAA's record, instead of 868 m. Every row of the plan, 868 m | 900 m
+868 m: 273 recordings, 836 whales, 1201 pairs; middle range 2771 m, middle depth 333 m; deeper than 800 m 13, 868 m 4, 900 m 1
+900 m: 268 recordings, 809 whales, 1146 pairs; middle range 2898 m, middle depth 334 m; deeper than 800 m 12, 868 m 6, 900 m 4
+everyone in the recording: real                                                    -0.407 (-0.483, -0.334) widened (-0.539, -0.280) | -0.387 (-0.474, -0.313) widened (-0.535, -0.261)
+everyone in the recording: turned                                                  -0.014 (-0.079, +0.059) widened (-0.126, +0.113) | -0.016 (-0.084, +0.051) widened (-0.132, +0.097)
+everyone in the recording: beyond                                                  -0.393 (-0.458, -0.336) widened (-0.506, -0.294) | -0.372 (-0.446, -0.308) widened (-0.499, -0.264)
+everyone in the recording: strangers                                               -0.070 (-0.194, -0.019) widened (-0.285, +0.018) | -0.099 (-0.236, -0.042) widened (-0.333, -0.002)  <- widened interval now clear of 0
+everyone in the recording: less                                                    -0.336 (-0.429, -0.209) widened (-0.498, -0.116) | -0.288 (-0.387, -0.157) widened (-0.456, -0.065)
+others in the recording: real                                                      -0.345 (-0.437, -0.237) widened (-0.508, -0.155) | -0.334 (-0.442, -0.226) widened (-0.524, -0.145)
+others in the recording: turned                                                    +0.002 (-0.070, +0.075) widened (-0.124, +0.130) | +0.010 (-0.047, +0.070) widened (-0.089, +0.115)
+others in the recording: beyond                                                    -0.346 (-0.434, -0.252) widened (-0.501, -0.179) | -0.344 (-0.449, -0.260) widened (-0.528, -0.198)
+others in the recording: strangers                                                 -0.084 (-0.223, -0.033) widened (-0.329, +0.006) | -0.121 (-0.287, -0.062) widened (-0.412, -0.017)  <- widened interval now clear of 0
+others in the recording: less                                                      -0.261 (-0.379, -0.104) widened (-0.470, +0.015) | -0.213 (-0.343, -0.049) widened (-0.441, +0.074)
+other recordings only: real                                                        -0.528 (-0.693, -0.352) widened (-0.829, -0.207) | -0.574 (-0.707, -0.358) widened (-0.817, -0.179)
+other recordings only: turned                                                      -0.072 (-0.125, -0.044) widened (-0.170, -0.021) | -0.102 (-0.140, -0.078) widened (-0.171, -0.058)
+other recordings only: beyond                                                      -0.456 (-0.608, -0.263) widened (-0.734, -0.104) | -0.472 (-0.603, -0.238) widened (-0.710, -0.045)
+other recordings only: strangers                                                   +0.166 (+0.055, +0.199) widened (-0.036, +0.226) | +0.189 (+0.047, +0.223) widened (-0.070, +0.251)
+other recordings only: less                                                        -0.694 (-0.875, -0.462) widened (-1.023, -0.271) | -0.763 (-0.909, -0.444) widened (-1.029, -0.182)
+random courses, everyone in the recording                                          p 0.0115 | p 0.0125
+random courses, others in the recording                                            p 0.0200 | p 0.0225
+random courses, other recordings only                                              p 0.0015 | p 0.0010
+dates as on the pages, everyone in the recording: real                             -0.407 (-0.483, -0.334) widened (-0.539, -0.280) | -0.387 (-0.474, -0.313) widened (-0.535, -0.261)
+dates as on the pages, everyone in the recording: strangers                        -0.070 (-0.194, -0.019) widened (-0.285, +0.018) | -0.099 (-0.236, -0.042) widened (-0.333, -0.002)  <- widened interval now clear of 0
+dates as on the pages, everyone in the recording: less                             -0.336 (-0.429, -0.209) widened (-0.498, -0.116) | -0.288 (-0.387, -0.157) widened (-0.456, -0.065)
+dates as on the pages, other recordings only: real                                 -0.528 (-0.693, -0.352) widened (-0.829, -0.207) | -0.574 (-0.707, -0.358) widened (-0.817, -0.179)
+dates as on the pages, other recordings only: strangers                            +0.166 (+0.055, +0.199) widened (-0.036, +0.226) | +0.189 (+0.047, +0.223) widened (-0.070, +0.251)
+dates as on the pages, other recordings only: less                                 -0.694 (-0.875, -0.462) widened (-1.023, -0.271) | -0.763 (-0.909, -0.444) widened (-1.029, -0.182)
+without ble20200503, everyone in the recording: real                               -0.384 (-0.498, -0.320) widened (-0.568, -0.280) | -0.366 (-0.497, -0.300) widened (-0.576, -0.261)
+without ble20200503, everyone in the recording: beyond                             -0.393 (-0.494, -0.316) widened (-0.555, -0.269) | -0.372 (-0.486, -0.282) widened (-0.554, -0.228)
+without ble20200503, everyone in the recording: less                               -0.195 (-0.368, -0.089) widened (-0.474, -0.025) | -0.116 (-0.323, -0.015) widened (-0.445, +0.045)  <- widened interval now holds 0
+one vote a day, everyone in the recording: real                                    -0.394 (-0.527, -0.243) | -0.406 (-0.552, -0.250)
+one vote a day, everyone in the recording: beyond                                  -0.418 (-0.566, -0.262) | -0.414 (-0.572, -0.253)
+one vote a day, everyone in the recording: less                                    -0.252 (-0.405, -0.088) | -0.242 (-0.405, -0.075)
+without ble20200503, other recordings only: real                                   -0.601 (-0.715, -0.312) widened (-0.789, -0.126) | -0.616 (-0.730, -0.286) widened (-0.810, -0.057)
+without ble20200503, other recordings only: beyond                                 -0.507 (-0.632, -0.199) widened (-0.713, +0.000) | -0.507 (-0.626, -0.161) widened (-0.708, +0.079)
+without ble20200503, other recordings only: less                                   -0.702 (-0.819, -0.424) widened (-0.895, -0.244) | -0.691 (-0.801, -0.376) widened (-0.878, -0.156)
+one vote a day, other recordings only: real                                        -0.454 (-0.616, -0.280) | -0.470 (-0.632, -0.291)
+one vote a day, other recordings only: beyond                                      -0.365 (-0.536, -0.179) | -0.394 (-0.581, -0.192)
+one vote a day, other recordings only: less                                        -0.552 (-0.731, -0.369) | -0.543 (-0.722, -0.359)
+closer than 600 m, everyone in the recording: real                                 -0.297 (-0.421, -0.180) widened (-0.526, -0.083) | -0.263 (-0.396, -0.117) widened (-0.526, +0.024)  <- widened interval now holds 0
+closer than 600 m, everyone in the recording: beyond                               -0.356 (-0.433, -0.295) widened (-0.497, -0.245) | -0.324 (-0.407, -0.217) widened (-0.488, -0.113)
+closer than 600 m, other recordings only: real                                     -0.515 (-0.730, -0.232) widened (-0.956, +0.065) | -0.554 (-0.738, -0.292) widened (-0.932, -0.015)  <- widened interval now clear of 0
+closer than 600 m, other recordings only: beyond                                   -0.439 (-0.624, -0.178) widened (-0.818, +0.097) | -0.441 (-0.599, -0.193) widened (-0.765, +0.068)
+600 to 1,500 m, everyone in the recording: real                                    -0.443 (-0.520, -0.347) widened (-0.575, -0.280) | -0.416 (-0.517, -0.309) widened (-0.589, -0.233)
+600 to 1,500 m, everyone in the recording: beyond                                  -0.435 (-0.558, -0.337) widened (-0.644, -0.267) | -0.432 (-0.570, -0.326) widened (-0.668, -0.251)
+600 to 1,500 m, other recordings only: real                                        -0.508 (-0.682, -0.268) widened (-0.822, -0.075) | -0.566 (-0.720, -0.196) widened (-0.833, +0.075)  <- widened interval now holds 0
+600 to 1,500 m, other recordings only: beyond                                      -0.473 (-0.654, -0.196) widened (-0.800, +0.027) | -0.510 (-0.681, -0.142) widened (-0.807, +0.127)
+beyond 1,500 m, everyone in the recording: real                                    -0.532 (-0.665, -0.405) widened (-0.795, -0.281) | -0.540 (-0.709, -0.364) widened (-0.882, -0.183)
+beyond 1,500 m, everyone in the recording: beyond                                  -0.373 (-0.483, -0.257) widened (-0.591, -0.142) | -0.331 (-0.434, -0.193) widened (-0.540, -0.052)
+beyond 1,500 m, other recordings only: real                                        -0.626 (-0.774, -0.462) widened (-0.932, -0.287) | -0.655 (-0.761, -0.488) widened (-0.865, -0.321)
+beyond 1,500 m, other recordings only: beyond                                      -0.461 (-0.607, -0.296) widened (-0.763, -0.119) | -0.454 (-0.569, -0.269) widened (-0.683, -0.086)
+15 degrees apart or more, everyone in the recording: real                          -0.416 (-0.505, -0.307) widened (-0.581, -0.212) | -0.406 (-0.518, -0.289) widened (-0.603, -0.198)
+15 degrees apart or more, everyone in the recording: beyond                        -0.349 (-0.427, -0.260) widened (-0.495, -0.183) | -0.336 (-0.415, -0.248) widened (-0.475, -0.181)
+15 degrees apart or more, other recordings only: real                              -0.596 (-0.721, -0.453) widened (-0.827, -0.332) | -0.628 (-0.729, -0.427) widened (-0.819, -0.245)
+15 degrees apart or more, other recordings only: beyond                            -0.525 (-0.662, -0.342) widened (-0.778, -0.186) | -0.534 (-0.660, -0.311) widened (-0.775, -0.109)
+without the five recordings heard before, everyone in the recording: real          -0.413 (-0.494, -0.343) widened (-0.553, -0.292) | -0.393 (-0.485, -0.321) widened (-0.548, -0.272)
+without the five recordings heard before, everyone in the recording: beyond        -0.399 (-0.471, -0.348) widened (-0.523, -0.311) | -0.380 (-0.458, -0.323) widened (-0.512, -0.285)
+without the five recordings heard before, other recordings only: real              -0.527 (-0.698, -0.347) widened (-0.834, -0.203) | -0.576 (-0.715, -0.338) widened (-0.821, -0.154)
+without the five recordings heard before, other recordings only: beyond            -0.455 (-0.609, -0.240) widened (-0.732, -0.069) | -0.475 (-0.611, -0.216) widened (-0.715, -0.016)
+depth, same minute                                                                 +0.439 (+0.266, +0.660) widened (+0.147, +0.813) | +0.418 (+0.259, +0.651) widened (+0.154, +0.804)
+depth, range removed                                                               +0.235 (+0.082, +0.507) widened (-0.024, +0.696) | +0.224 (+0.034, +0.508) widened (-0.091, +0.695)
+depth, matched                                                                     +0.435 (+0.258, +0.657) widened (+0.139, +0.805) | +0.417 (+0.258, +0.653) widened (+0.150, +0.812)
+depth, strangers                                                                   +0.304 (+0.185, +0.512) widened (+0.105, +0.651) | +0.298 (+0.184, +0.472) widened (+0.106, +0.589)
+depth, less                                                                        +0.131 (-0.088, +0.334) widened (-0.235, +0.470) | +0.119 (-0.079, +0.343) widened (-0.213, +0.494)
+dates as on the pages, depth, same minute                                          +0.439 (+0.276, +0.673) widened (+0.166, +0.832) | +0.418 (+0.266, +0.651) widened (+0.186, +0.775)
+dates as on the pages, depth, less                                                 +0.118 (-0.060, +0.326) widened (-0.180, +0.466) | +0.112 (-0.070, +0.328) widened (-0.171, +0.448)
+day misfit taken out, depth, same minute                                           +0.403 (+0.266, +0.610) widened (+0.172, +0.752) | +0.346 (+0.174, +0.596) widened (+0.061, +0.760)
+day misfit taken out, depth, range removed                                         +0.241 (+0.065, +0.501) widened (-0.057, +0.680) | +0.312 (+0.083, +0.576) widened (-0.068, +0.749)
+day misfit taken out, depth, matched                                               +0.399 (+0.261, +0.605) widened (+0.168, +0.743) | +0.344 (+0.171, +0.600) widened (+0.055, +0.773)
+day misfit taken out, depth, strangers                                             +0.287 (+0.179, +0.464) widened (+0.108, +0.583) | +0.212 (+0.143, +0.325) widened (+0.096, +0.401)
+day misfit taken out, depth, less                                                  +0.112 (-0.095, +0.307) widened (-0.234, +0.437) | +0.132 (-0.103, +0.396) widened (-0.262, +0.573)
+without ble20200615, depth, same minute                                            +0.404 (+0.234, +0.627) widened (+0.122, +0.775) | +0.378 (+0.232, +0.606) widened (+0.140, +0.749)
+without ble20200615, depth, less                                                   +0.091 (-0.154, +0.290) widened (-0.318, +0.424) | +0.072 (-0.135, +0.289) widened (-0.266, +0.426)
+without ble20200706, depth, same minute                                            +0.506 (+0.284, +0.740) widened (+0.138, +0.894) | +0.494 (+0.293, +0.738) widened (+0.165, +0.893)
+without ble20200706, depth, less                                                   +0.129 (-0.148, +0.391) widened (-0.333, +0.566) | +0.124 (-0.125, +0.420) widened (-0.284, +0.609)
+one vote a day, depth, same minute                                                 +0.700 (+0.430, +1.038) | +0.645 (+0.378, +0.965)
+one vote a day, depth, less                                                        +0.305 (-0.058, +0.707) | +0.291 (-0.050, +0.673)
+largest move of a value 0.079; plain intervals that change between holding 0 and not: 0; widened: 7
 
 == How far the ends of the intervals move with other draws: 20 seeds of 4,000, and one of 400,000; widened: 20 seeds for the draws and for the widening
 everyone in the recording: real                                    low end -0.486 to -0.479, high end -0.338 to -0.333; 400,000 draws (-0.483, -0.335); widened x1.56 to 1.85: low end -0.550 to -0.526, high end -0.294 to -0.275

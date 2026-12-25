@@ -1,5 +1,5 @@
 """Prints every number of our score from the tables in this folder and the published tables beside it. No sound needed; numpy, scipy, pandas and numba.
-usage, in experiments/adeon/from-sound: python3 check.py [score|course|other|days|same|alike|two|draws]   without a word: all, about half a minute"""
+usage, in experiments/adeon/from-sound: python3 check.py [score|course|other|days|same|alike|two|h900|draws]   without a word: all, about half a minute"""
 import os,sys,json; import numpy as np,pandas as pd,score,widen,final,tables
 os.chdir(os.path.dirname(os.path.abspath(__file__))); A,B,C=score.HOW
 # days of BLE2019-705 with kind = other in days.csv of open #2986 (@lemonleks), head 244d303a8; the same 12 days at ee9ae5120
@@ -54,6 +54,18 @@ def two():
     for u,w in T.groupby('upright_AMAR384',sort=False):
         for hi in (2500,4000):
             x=w[w.range_705<hi]; dz=x.depth_384-x.depth_705; dr=x.range_384_moved-x.range_705; print(f'upright of AMAR384 by {u}, within {hi} m: {len(x)} whales on {x.date.nunique()} days; places apart: middle {x.place_apart.median():.0f} m, 90% within {x.place_apart.quantile(.9):.0f} m; range: middle {dr.median():+.0f} m, half within {dr.abs().median():.0f} m; depth: middle {dz.median():+.0f} m, half within {dz.abs().median():.0f} m, over 100 m apart {np.mean(dz.abs()>100):.0%}, r {np.corrcoef(x.depth_384,x.depth_705)[0,1]:.2f}')
+            y=x[x.date<20191105]; print(f'    of these to 4 November, before AMAR384 moved again: {len(y)} whales on {y.date.nunique()} days; places apart: middle {y.place_apart.median():.0f} m; depth: half within {(y.depth_384-y.depth_705).abs().median():.0f} m')
+def h900():
+    head('After the first score: AMAR705 at 900 m, as in NOAA\'s record, instead of 868 m. Every row of the plan, 868 m | 900 m'); import subprocess,tempfile; t=os.path.join(tempfile.mkdtemp(),'r.json'); O=[]
+    for m,s in ((868,'base'),(900,'h900')):
+        D=tables.load('tables/'+s); z=np.array([np.nanmedian(w[:,4]) for d in D for w in d['W']]); r=np.array([x for d in D for x in d['far']]); print(f"{m} m: {len(D)} recordings, {len(z)} whales, {len(pd.read_csv(f'tables/{s}/pairs.csv'))} pairs; middle range {np.median(r):.0f} m, middle depth {np.median(z):.0f} m; deeper than 800 m {(z>800).sum()}, 868 m {(z>868).sum()}, 900 m {(z>900).sum()}")
+        subprocess.run([sys.executable,'final.py','tables/'+s,t],check=True,stdout=subprocess.DEVNULL); O.append(json.load(open(t)))
+    a,b=O; sure=lambda v,l,h: v.get(l,0)*v.get(h,0)>0; w=lambda v: f"p {v['p']:.4f}" if 'p' in v else f"{v['value']:+.3f} ({v['lo']:+.3f}, {v['hi']:+.3f})"+(f" widened ({v['wlo']:+.3f}, {v['whi']:+.3f})" if 'wlo' in v else ''); c=[[],[]]; far=0
+    for k in a:
+        if not isinstance(a[k],dict) or not ('p' in a[k] or 'value' in a[k]): continue
+        n=[i for i,(l,h) in enumerate((('lo','hi'),('wlo','whi'))) if sure(a[k],l,h)!=sure(b[k],l,h)]; [c[i].append(k) for i in n]; print(f'{k:82s} {w(a[k])} | {w(b[k])}'+('  <- '+' and '.join(('interval','widened interval')[i] for i in n)+(' now clear of 0' if sure(b[k],'wlo','whi') or n==[0] and sure(b[k],'lo','hi') else ' now holds 0') if n else ''))
+        if 'value' in a[k]: far=max(far,abs(a[k]['value']-b[k]['value']))
+    print(f'largest move of a value {far:.3f}; plain intervals that change between holding 0 and not: {len(c[0])}; widened: {len(c[1])}')
 def draws():
     head('How far the ends of the intervals move with other draws: 20 seeds of 4,000, and one of 400,000; widened: 20 seeds for the draws and for the widening')
     for t,D in (('',tables.load('tables/base')),('without the marked days, ',[d for d in tables.load('tables/base') if d['date'][3:] not in OTHER])):
@@ -64,5 +76,5 @@ def draws():
             b=[score.boot(d,s,w,seed=i) for i in range(20)]; q=np.array([(x['lo'],x['hi']) for x in b]); z=score.boot(d,s,w,B=400000,seed=99); m=np.bincount(np.unique(d,return_inverse=True)[1],w); f=[widen.factor(m,seed=i) for i in range(20)]; v=np.array([(x['value']-c*(x['value']-x['lo']),x['value']+c*(x['hi']-x['value'])) for x,c in zip(b,f)])
             print(f'{t+k:66s} low end {q[:,0].min():+.3f} to {q[:,0].max():+.3f}, high end {q[:,1].min():+.3f} to {q[:,1].max():+.3f}; 400,000 draws ({z["lo"]:+.3f}, {z["hi"]:+.3f}); widened x{min(f):.2f} to {max(f):.2f}: low end {v[:,0].min():+.3f} to {v[:,0].max():+.3f}, high end {v[:,1].min():+.3f} to {v[:,1].max():+.3f}',flush=True)
 if __name__=='__main__':
-    P=dict(score=one,course=plain,other=other,days=days,same=same,alike=alike,two=two,draws=draws); a=sys.argv[1:]
+    P=dict(score=one,course=plain,other=other,days=days,same=same,alike=alike,two=two,h900=h900,draws=draws); a=sys.argv[1:]
     for k in (a or P): P[k]()
