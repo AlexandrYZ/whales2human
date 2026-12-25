@@ -31,8 +31,10 @@ def inputs(q, shift=0):
                                           len(times), times[-1]-s)
 
 
-def records(csv, folder):
+def records(csv, folder, transform=None):
     tags = field.read(csv)
+    if transform is not None:
+        transform(tags)
     limits, segments = field.intervals()
     bad = field.disputed(tags)
     tally = Counter()
@@ -175,7 +177,8 @@ def instrument(x, z, y, g, other):
 def run(csv, folder):
     tags, qs, targets, moved, y = records(csv, folder)
     dates = np.array([q.tag for q in qs])
-    g, idn = [np.array([field.grouping(tags, flag)[d] for d in dates]) for flag in (False, True)]
+    splits = [field.grouping(tags, flag) for flag in (False, True)]
+    g, idn = [np.array([split[d] for d in dates]) for split in splits]
     x = np.array([inputs(q) for q in qs])
     c = np.array([curve(q.cue) for q in qs])
     z = np.sign(c)
