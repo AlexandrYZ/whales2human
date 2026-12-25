@@ -3554,6 +3554,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-1152 follow-up · Consecutive ADEON flags without manual confirmation](adeon-alert-runs/README.md) · [#2361](https://github.com/DenisSergeevitch/whales2human/pull/2361)
 
+[T-1152 follow-up · Manual presence before automated ADEON starts](recheck-adeon-start-prior-marks/README.md) · 1 prior mark in 477 starts. Among 454 matched starts, 1 versus 2.87 expected from persistent zeroes. The planned excess is unresolved.
+
 See [the acoustic time-order check](watkins-reunion/README.md) and [behavioral limits](../theories/current/watkins-reunion.md) for the historic reunion and matched counts.
 
 For the T02 [first-click timing test](../theories/current/first-beat.md), see the [inputs, commands and checks](first-beat-replay.md).
