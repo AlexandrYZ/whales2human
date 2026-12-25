@@ -11,7 +11,7 @@ def decisions(rows):
     near = decode(read(DATA/'near.csv', '971554627355299e2fff600de86c58c3d72a89d99e16e1f24dff6f9a26889143'))
     far = decode(read(DATA/'far.csv', '7cabbeef9cdf65b6b7baeb4d2b4ab57308ef75cada58472be4da6faa6c6f1b9c'))
     ears = {r['encounter']: (r['pair'].split()[0], r['far']) for r in read(
-        DATA/'hawaii-codas-encounters.csv', '5967a39e721ffb9d7ab20a0d706ecfa26fd75d4eb28d6e7bb45540c433f7ea66')}
+        HERE/'hawaii-codas-encounters.csv', '5967a39e721ffb9d7ab20a0d706ecfa26fd75d4eb28d6e7bb45540c433f7ea66')}
     gates = {(r['method'], r['test']): float(r['threshold']) for r in read(
         HERE/'id-bandcopy-sound-hold-folds.csv', 'c1f1a7b88314e71749ab33e56e22879717c73d9939eca5b7ba5c9fb48ff31320')
         if not r['omitted']}

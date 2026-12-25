@@ -21,9 +21,9 @@ Only July 22 has both signs correct. The original score stored in own-minus-othe
 
 ## Replay
 
-[Code](id_bandnull_opposite.py) · [Coverage](id-bandnull-opposite.csv) · [Contrasts](id-bandnull-opposite-rank.csv). Use Python 3, local Git object 134c8a46e for the NOAA HICEAS catalogue, [original table](https://github.com/Tenischev/whales2human/blob/60142a08a1bb10f0c61ff318cead9adceb8f5973/experiments/who-called/every-case.csv) and [fixed table](https://github.com/alitsvin/whales2human/blob/690a77eb3d45d29c5b2472f15bf691a8ab76c088/experiments/id-bandcopy-sound-queries.csv). All three hashes are checked.
+[Code](id_bandnull_opposite.py) · [Coverage](id-bandnull-opposite.csv) · [Contrasts](id-bandnull-opposite-rank.csv). Use Python 3, the included NOAA HICEAS catalogue, [original table](https://github.com/Tenischev/whales2human/blob/60142a08a1bb10f0c61ff318cead9adceb8f5973/experiments/who-called/every-case.csv) and [fixed table](https://github.com/alitsvin/whales2human/blob/690a77eb3d45d29c5b2472f15bf691a8ab76c088/experiments/id-bandcopy-sound-queries.csv). All three hashes are checked.
 
 ```sh
-python3 -IB experiments/id_bandnull_opposite.py /path/to/every-case.csv /path/to/id-bandcopy-sound-queries.csv
+python3 -IB experiments/id_bandnull_opposite.py /path/to/every-case.csv experiments/id-bandcopy-sound-queries.csv
 git diff --exit-code -- experiments/id-bandnull-opposite*.csv
 ```

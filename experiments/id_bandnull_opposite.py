@@ -5,7 +5,6 @@ from decimal import Decimal
 from hashlib import sha256
 from itertools import combinations
 from pathlib import Path
-import subprocess
 import sys
 
 
@@ -14,7 +13,7 @@ def load(data,digest):
     return list(csv.DictReader(data.decode().splitlines()))
 
 
-calls = load(subprocess.check_output(['git','show','134c8a46e:experiments/hawaii-codas.csv']),
+calls = load((Path(__file__).parent/'hawaii-codas.csv').read_bytes(),
              '04df1e8bec4fb3bce690b22d05907c230fab2968a7a2e4c9f48d2c12a0f99ba0')
 original = load(Path(sys.argv[1]).read_bytes(),'a692a83c59cdc6f1c050e1012c920a56d76bae3218a75fbb2fcaa21715c55434')
 fixed = load(Path(sys.argv[2]).read_bytes(),'744065f10beb8463b29f66a43802d3421369c9584dc99bd3be6f2cb53544013d')

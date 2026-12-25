@@ -16,6 +16,12 @@ The [original comparison](https://github.com/DenisSergeevitch/whales2human/pull/
 
 [Calibrating refusal on other dates](../../experiments/id-bandcopy-soundhold.md) required at least 91 correct of 121 represented and at most four acceptances among 44 outside bearings. Best similarity gave 69 and six. The score gap gave 17 and five. Both missed the targets under every date omission. Only four dates contributed outside cases.
 
+## Does the decision survive a receiver change?
+
+[Moving only the query to the other receiver](../../experiments/id-bandcopy-soundear.md) changed 39 of 235 accept or reject decisions under the original similarity thresholds. Correct choices fell from 69 to 57 of 121. The score gap changed 11 decisions and retained 17 correct. Four outside errors persisted on both receivers for each method. The far signal was aligned using the measured delay, so this cannot isolate the receiver effect.
+
+[Holding both previous calls fixed](../../experiments/id-bandnull-opposite.md) left only three pairs with both a stay and a turn. Both panels used the same six queries. The two queries in each pair overlapped in time, leaving no disjoint comparison.
+
 ## What would establish identity?
 
 The single microphone and direction estimates share recordings. Propagation and motion can alter both. A nearby bearing need not be the same animal and a distant one need not be a new animal. Catalogue filtering also uses later information. This retrospective test cannot establish individual recognition or live tracking.
