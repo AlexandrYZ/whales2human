@@ -55160,7 +55160,8 @@ Expect `mates 52.6, non-mates 46.4, difference +6.2 (-11.1 to +23.4)` and `VERDI
 ## Pace on the way up and down
 
 [T-TBD result](../theories/failed/adeon-updown-pace.md) · [plan](adeon-updown-pace/plan.md) · [blind design run](adeon-updown-pace/design.txt) · [output](adeon-updown-pace/output.txt)
-· [every number](adeon-updown-pace/results.json) · [every station-day](adeon-updown-pace/days.csv) · [recount output](adeon-updown-pace/recount-output.txt).
+· [every number](adeon-updown-pace/results.json) · [every station-day](adeon-updown-pace/days.csv) · [recount output](adeon-updown-pace/recount-output.txt)
+· after the score: [output](adeon-updown-pace/after.txt) · [every number](adeon-updown-pace/after.json) · [recount output](adeon-updown-pace/recount-after.txt).
 At the same depth and on the same day, does a sperm whale on its way up click at another pace than one on its way down?
 Standard library only, Python 3.11 or later, tested with 3.14. No download and no manual decisions.
 Both programs read ten tables of [`experiments/adeon`](adeon/), seven of them in [`adeon/corrected`](adeon/corrected/), check their SHA-256 and stop on any other version.
@@ -55177,3 +55178,18 @@ Expect 1,622 tracks on 128 station-days (625 down, 169 up, 828 level), a half-wi
 each station-day left out −0.0120 to +0.0079, +0.0032 without the two heaviest days, seasons +0.0388, −0.0455 and +0.0666, above 600 m −0.0052 (−0.0509 to +0.0508), a forecast gain of −0.33% and `verdict: REFUTED`.
 `recount.py` is a second program written from the plan, with no code from the first. It splits the tables by hand, keeps every track and cross product as an exact fraction, takes logarithms to 40 digits and rebuilds every value of `results.json` and every row of `days.csv`.
 It takes seven minutes and ends with `PASS`.
+
+**After the score, no vote.** Two corrections of these recordings were open pull requests on 2026-12-25: new depths for 2018-2019 in #2968 and days that are probably not sperm whales in #2986. Their tables are not copied here. Take them from their branches into a folder `$T` outside the repository:
+
+```sh
+git fetch https://github.com/DenisSergeevitch/whales2human.git pull/2968/head
+git archive f676341716ba5919cd3cad840435c26483449482 experiments/lander-moved/tables/first-minutes.csv | tar -x -C "$T"
+git fetch https://github.com/DenisSergeevitch/whales2human.git pull/2986/head
+git archive 244d303a8b9e1aa2b84c6a6132592f4ff09012c4 experiments/whale-minutes/days.csv | tar -x -C "$T"
+python3 -I experiments/adeon-updown-pace/after.py "$T"
+python3 -I experiments/adeon-updown-pace/recount.py --after "$T"
+```
+
+`after.py` takes half a minute, checks SHA-256 `20f55476…` and `9cc276e2…`, stops on any other version and rewrites `after.json`. Expect +0.0156 (−0.0161 to +0.0527) with the depths of #2968, +0.0083 (−0.0262 to +0.0489) without the 18 station-days that #2986 marks `other`, +0.0191 (−0.0134 to +0.0603) with both,
+`REFUTED` by the rule of the plan for each, 2018-2019 alone at −0.0132 (−0.0524 to +0.0219) with the depths of #2968, and 28.7 equal days. `recount.py --after` takes five minutes and ends with `PASS (after.json)`.
+If a pull request is merged with another table, the check fails and these numbers must be made again.

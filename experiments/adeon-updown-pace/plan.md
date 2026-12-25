@@ -130,11 +130,22 @@ Differences below 10% are not what this test is built for. T-2463's planned band
 - `score --made-up` ran the scoring code once on outcomes with no link to direction, to see that it runs. Its files were deleted.
 - **Not applicable:** the audit of the signed residual `s(y − p)` belongs to rules that move a probability by a fixed step. This test has no such rule.
 
+## Notes after the score, 2026-12-25
+
+Nothing above was changed. The planned score stands as scored.
+
+- **Two corrections of the recordings were open pull requests when this was published.** [#2968](https://github.com/DenisSergeevitch/whales2human/pull/2968) gives the depths of 2018-2019 again, because the lander AMAR384 leaned another way. [#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986) marks days whose clicks are probably not from sperm whales. Neither was known when this plan was written. `after.py` runs the rules, constants and seeds above on the depths of #2968, without the days that #2986 marks `other`, and with both. It reads `experiments/lander-moved/tables/first-minutes.csv` of #2968 at commit `f676341716ba5919cd3cad840435c26483449482` (SHA-256 `20f5547635dd91d52107ed0f779ec599284be777d1c057ffdaaac05463ca97d8`) and `experiments/whale-minutes/days.csv` of #2986 at commit `244d303a8b9e1aa2b84c6a6132592f4ff09012c4` (SHA-256 `9cc276e27f70f18844a8f371503b96fb1a8743ef239b1168907f5d2c1e200df2`). A station-day is left out if #2986 lists the recorder whose name ends in the three digits of ours (`BLE2018-384` for `AMAR384`) with that date and `kind` `other`. No vote.
+- **Equal days.** After [T-2716](../day-intervals/README.md): the number of equal days is 1 / the sum of the squared weights of the days, the weights as in "Left out". `after.py` gives it for all tracks and for each season.
+- **Without AMAR384** the plan asked for a point value. `after.py` adds its interval.
+- **Season and recorder are one thing.** The plan lists "each recorder in turn" and "each season alone" as two looks. 2018-2019 is AMAR384, 2019-2020 is AMAR705, 2017-2018 is AMAR501 and AMAR508.
+- `recount.py --after` was added the same day and rebuilds every value of `after.json`.
+
 ## Commands
 
 ```sh
 python3 -I experiments/adeon-updown-pace/updown_pace.py design > experiments/adeon-updown-pace/design.txt   # about 1 minute
 python3 -I experiments/adeon-updown-pace/updown_pace.py score                                                # after this commit
+python3 -I experiments/adeon-updown-pace/after.py "$T"                                                       # added after the score, see the notes
 ```
 
 Python 3.11 or later, standard library only.

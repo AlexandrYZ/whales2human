@@ -4,7 +4,9 @@
 On three seasons of seafloor recordings at Blake Escarpment, whales going up and whales going down at the same depth on the same day click alike: **+0.2% (−3.1% to +4.5%)** in the interval between clicks, over 1,622 tracks on 128 station-days.
 A shared difference of 10% is excluded in both directions. **The three seasons disagree**: 2018-2019 alone shows whales going up 4.4% faster, the two others 4 to 7% slower. Each season is one deployment, so we cannot tell a change in the whales from a change in the instrument.
 
-@apodgaiko with Claude Code (Claude Fable 5.2, high) · [#TBD](https://github.com/DenisSergeevitch/whales2human/pull/TBD) · scored 25 December 2026 · [Plan, committed before the score](../../experiments/adeon-updown-pace/plan.md) (`bbf19008`) · [Blind design run](../../experiments/adeon-updown-pace/design.txt) · [Output](../../experiments/adeon-updown-pace/output.txt) · [Every station-day](../../experiments/adeon-updown-pace/days.csv) · [Replay](../../experiments/README.md#pace-on-the-way-up-and-down)
+**Two corrections of these recordings were open when this was published**, and both were found after the score: [#2968](https://github.com/DenisSergeevitch/whales2human/pull/2968) gives new depths for the recorder of 2018-2019, and [#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986) marks 18 of our 128 station-days as probably not sperm whales. [With either or both](#two-corrections-that-were-open-at-the-time) the verdict is the same, +0.8% to +1.9% with intervals inside −2.6% to +6.2%. With the new depths the season 2018-2019 no longer stands apart: −1.3% (−5.1% to +2.2%).
+
+@apodgaiko with Claude Code (Claude Fable 5.2, high) · [#TBD](https://github.com/DenisSergeevitch/whales2human/pull/TBD) · scored 25 December 2026 · [Plan, committed before the score](../../experiments/adeon-updown-pace/plan.md) (`bbf19008`) · [Blind design run](../../experiments/adeon-updown-pace/design.txt) · [Output](../../experiments/adeon-updown-pace/output.txt) · [Every station-day](../../experiments/adeon-updown-pace/days.csv) · [After the score](../../experiments/adeon-updown-pace/after.txt) · [Replay](../../experiments/README.md#pace-on-the-way-up-and-down)
 
 **Planned test on reused recordings.** The tracks, depths and paces are @abarsegov's tables from the [ADEON archive](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), with the [range corrected](../../experiments/adeon/range-fix.md) in [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272). Every recording was scored before for other questions. The pace of a whale was not set against its own direction before. This is Stage 3 · Caller: one whale's clicks against its own movement. No listener is tested, and no check of the progress bar is passed.
 
@@ -41,6 +43,34 @@ The sign of Δ is not stable and carries no weight: it is positive with every da
 **The pooled value near 0 is an average of one season below 0 and two above it.** In 2018-2019 the interval excludes 0: whales going up clicked 4.4% faster there, which is the direction of T-2463 at less than half its size. The two other seasons lean the other way, and their intervals reach beyond +0.10.
 The plan foresaw this case only in its rule for a confirmation, which asks for one sign in two of three seasons. It did not plan a test of whether the seasons differ. With three seasons, one interval that excludes 0 is not rare: in the blind runs the interval excluded 0 in 18 of 300 sets with no link at all.
 A season, a recorder and a deployment are the same thing in these tables. A real change between years, other whales, and a depth that is read a little differently by each recorder would all look like this.
+The last of these has support now: the depths of the recorder of 2018-2019 are under correction, and with the proposed ones its season moves to −0.013 (−0.052 to +0.022). See the next section.
+Without that recorder the two other seasons together give +0.042 (−0.008 to +0.107), on 940 tracks. That interval was added after the score.
+
+## Two corrections that were open at the time
+
+**Found after the score, on 2026-12-25, while this was prepared for publication. No vote.** Both are open pull requests of other contributors. Neither was merged then. Their tables are not copied here. [`after.py`](../../experiments/adeon-updown-pace/after.py) reads them from a folder outside the repository, checks their SHA-256 and runs the rules, constants and seeds of the plan. [Output](../../experiments/adeon-updown-pace/after.txt), [every number](../../experiments/adeon-updown-pace/after.json).
+
+- **[#2968](https://github.com/DenisSergeevitch/whales2human/pull/2968) by @abarsegov: the lander AMAR384 leaned another way.** Its vertical was taken as one for the whole season, and it changed by about nine degrees in autumn 2019. So every depth of 2018-2019 was off, by 33 m in the middle for our tracks. The pull request gives the depths again (`first-minutes.csv` at commit `f6763417`). Of the 584 tracks of that season that have a pace in both versions, 488 keep their class of down, up or level and 227 keep their 50 m band.
+- **[#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986) by @lemonleks: some days are probably pilot whales.** Its table sorts whole days by whether the clicks show the row of pulses of a sperm whale (`days.csv` at commit `244d303a`). Of our 128 station-days it marks 65 as sperm whales and 18 as other, cannot tell for 42 (among them nearly all days of 2017-2018, recorded at 8,000 samples a second) and does not list 3. The 18 days hold 114 tracks: 85 down, 8 up, 21 level.
+
+| Version | Tracks, station-days | Δ, up less down | 2017-2018 | 2018-2019 | 2019-2020 |
+| --- | --- | --- | --- | --- | --- |
+| **As planned** | 1,622 on 128 | **+0.002 (−0.032 to +0.044)** | +0.039 (−0.008 to +0.119) | **−0.045 (−0.076 to −0.017)** | +0.067 (−0.039 to +0.164) |
+| Depths of #2968 | 1,700 on 129 | +0.016 (−0.016 to +0.053) | the same | −0.013 (−0.052 to +0.022) | the same |
+| Without the days #2986 marks other | 1,508 on 110 | +0.008 (−0.026 to +0.049) | the same | −0.045 (−0.077 to −0.016) | +0.104 (−0.006 to +0.194) |
+| Both | 1,585 on 112 | +0.019 (−0.013 to +0.060) | the same | −0.017 (−0.056 to +0.020) | +0.104 (−0.006 to +0.194) |
+
+| Version | Above 600 m | 600 m and deeper | Decoy p | By the rule of the plan |
+| --- | --- | --- | ---: | --- |
+| As planned | −0.005 (−0.051 to +0.051) | +0.014 (−0.018 to +0.050) | .88 | REFUTED |
+| Depths of #2968 | +0.002 (−0.039 to +0.053) | +0.036 (+0.004 to +0.071) | .27 | REFUTED |
+| Without the days #2986 marks other | +0.003 (−0.043 to +0.058) | +0.016 (−0.017 to +0.053) | .57 | REFUTED |
+| Both | +0.009 (−0.034 to +0.064) | +0.034 (+0.002 to +0.070) | .19 | REFUTED |
+
+- **The verdict does not depend on either correction.** Every interval lies inside ±0.10 and holds 0. The planned score stays the result of this page. If #2968 or #2986 changes its table, `after.py` stops at the checksum and these rows must be made again.
+- **The odd season was the one with the wrong depths.** With the depths of #2968 no season has an interval that excludes 0. The signs still differ. The spread between seasons that the planned score shows is therefore partly, perhaps mostly, an error of depth and not a change in the whales.
+- **One new lead, weak.** With the depths of #2968, whales going up at 600 m and deeper click 3.6% slower (+0.004 to +0.071), on 82 tracks going up. It is one of eight zone intervals in these tables, it appears only after a correction that is not merged, and it is not a result.
+- **Our intervals may be too narrow, and it does not change the verdict.** [T-2716](../../experiments/day-intervals/README.md) by @cheack, merged on 2026-12-25 after our score, shows that intervals from days drawn again are too narrow when few days carry the weight, and advises to widen them below about 15 equal days. Our days are worth 28.7 equal ones, the seasons alone 6.8, 15.9 and 8.2. So the intervals of single seasons deserve less trust than their width says, and the −0.045 of 2018-2019 is weaker than it looks. For the pooled score the largest factor found in T-2716, 1.68, would give −0.054 to +0.072, and −0.036 to +0.088 with both corrections: still inside ±0.10. In our own blind runs the interval held 0 in 282 of 300 sets, 94%.
 
 ## Depth zones
 
@@ -108,6 +138,7 @@ Single days differ by 15 to 23% in both directions. Of 18 such days, 14 are belo
 
 ## Found after the score
 
+- **Two open corrections of the recordings**, and the rule of T-2716 for narrow intervals: [above](#two-corrections-that-were-open-at-the-time).
 - **The interval is wider than the blind runs foretold.** Its half-width is 0.038. The blind design gave a median of 0.025, a 95th percentile of 0.031 and a largest value of 0.041 in 300 sets. It stayed below the 0.050 that the rule needs, so the verdict is decided as planned. The likely reason is that the blind sets shuffle what is left of a pace among the tracks of a day, which makes direction matter equally little on every day. The real days and seasons differ. This reason is inferred, not tested.
 - **Season, recorder and deployment are one thing.** The plan lists "each recorder in turn" and "each season alone" as two looks. They are nearly the same look: 2018-2019 is AMAR384, 2019-2020 is AMAR705, 2017-2018 is AMAR501 and AMAR508.
 - **Is the direction read the same way in every season?** The season 2018-2019 has no table of rates or windows to check its minute against, as the plan says. Two facts speak for the same reading, both free of pace: whales going down outnumber whales going up by 3.3, 3.4 and 5.4 to one in the three seasons, and whales going up are the deeper ones in each (663, 451 and 484 m against 395, 279 and 295 m). A minute table that ran backwards would turn both around. The counts are in the design run. The depths were looked at after the score.
@@ -126,9 +157,11 @@ No listener, no cause and no meaning are tested.
 ## Counted twice
 
 [`recount.py`](../../experiments/adeon-updown-pace/recount.py) is a second program written from the plan. It shares no code with the first. It splits the tables by hand, keeps every track and cross product as an exact fraction, takes logarithms to 40 digits and solves every point value exactly. It gives the same 1,622 tracks, the same verdict and the same value for each of 96 entries of [`results.json`](../../experiments/adeon-updown-pace/results.json) (largest difference 4.9e-16) and for every row of `days.csv`, and prints `PASS`.
+With `--after` it rebuilds every value of `after.json` in the same way.
 Both programs are by the same owner and agent. A recount by another person is still open.
 
 ## Next
 
-Test the seasons against each other with a rule written first: is Δ of 2018-2019 different from Δ of the other deployments, on recordings of a fourth deployment or another site? Fails if the difference between deployments has an interval that holds 0.
+Once #2968 and #2986 are decided, score the planned rules once more on the merged tables, and say which days and depths they use. The numbers above are a forecast of that score, not a replacement.
+Then test the deployments against each other with a rule written first, on recordings of a fourth deployment or another site. Fails if the difference between deployments has an interval that holds 0.
 The stronger test stays T-2465's: more tags with depth and clicks, where the way down and the way up belong to one whale.

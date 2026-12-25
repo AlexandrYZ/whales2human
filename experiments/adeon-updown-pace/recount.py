@@ -1,6 +1,7 @@
 """Second program for plan.md, written from the plan. It shares no code with updown_pace.py.
 
-    python3 -I recount.py [REPO]        REPO is the root of the repository, by default two folders up from this file
+    python3 -I recount.py [REPO]                  REPO is the root of the repository, by default two folders up from this file
+    python3 -I recount.py [REPO] --after FOLDER   added 2026-12-25: instead, recount after.json. FOLDER as for after.py
 
 It splits the tables by hand, keeps every track, column and cross product as an exact fraction and solves every point value
 exactly (ln to 40 digits). Resamples use 50-digit decimals. It then compares each value of results.json and each row of
@@ -13,7 +14,12 @@ from fractions import Fraction as F
 from pathlib import Path
 
 getcontext().prec = 50
-REPO = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[2]
+ARGS = sys.argv[1:]
+AFTER = ARGS[ARGS.index("--after") + 1] if "--after" in ARGS else None
+ARGS = ARGS[:ARGS.index("--after")] + ARGS[ARGS.index("--after") + 2:] if AFTER else ARGS
+REPO = Path(ARGS[0]) if ARGS else Path(__file__).resolve().parents[2]
+MOVED = ("experiments/lander-moved/tables/first-minutes.csv", "20f5547635dd91d52107ed0f779ec599284be777d1c057ffdaaac05463ca97d8")       # of #2968 at f6763417
+MARKS = ("experiments/whale-minutes/days.csv", "9cc276e27f70f18844a8f371503b96fb1a8743ef239b1168907f5d2c1e200df2")                    # of #2986 at 244d303a
 ADEON, OURS = REPO / "experiments" / "adeon", REPO / "experiments" / "adeon-updown-pace"
 PINS = """090db1560d2633a0e1a38e062c1493c2bbeedf49a78494790a2365056adb9fd2 corrected/vertical-minutes.csv
 10a67e1d35da9334a925a0f61aab3f84b57c9dbe904bd96bbde989fdfcde4306 corrected/season-minutes.csv
@@ -39,11 +45,11 @@ def stream(seed):
     return below
 
 
-def lines(name):
-    raw = (ADEON / name).read_bytes()
+def lines(name, moved=None):
+    raw = (ADEON / name).read_bytes() if moved is None else (Path(moved) / MOVED[0]).read_bytes()
     for row in PINS.splitlines():
         digest, pinned = row.split()
-        if pinned == name and hashlib.sha256(raw).hexdigest() != digest:
+        if pinned == name and hashlib.sha256(raw).hexdigest() != (digest if moved is None else MOVED[1]):
             sys.exit("checksum of " + name)
     head, *body = raw.decode().replace("\r", "").strip("\n").split("\n")
     head = head.split(",")
@@ -54,7 +60,7 @@ def ln(text):
     return F(Decimal(text).ln().quantize(Decimal(10) ** -40))
 
 
-def whales(limit=F(3, 10)):
+def whales(limit=F(3, 10), moved=None):
     pace, crowd = {}, {}
     for name in ("pace-ranged-2017-2018.csv", "pace-ranged-2018-2020.csv"):
         for r in lines(name):
@@ -66,7 +72,7 @@ def whales(limit=F(3, 10)):
     out = []
     for season, name in (("2019-2020", "corrected/vertical-minutes.csv"), ("2017-2018", "corrected/season-minutes.csv"), ("2018-2019", "corrected/first-minutes.csv")):
         per = {}
-        for r in lines(name):
+        for r in lines(name, moved if season == "2018-2019" else None):
             rec = r["recording"][:-5] if r["recording"].endswith(".flac") else r["recording"]
             per.setdefault((rec, r["whale"]), []).append((F(r["minute"]), F(r["depth"]), r))
         for (rec, w), rows in per.items():
@@ -210,6 +216,139 @@ class Fit:
         return dict(lo=out[k - 1], hi=out[len(out) - k], failed=failed)
 
 
+def compare(mine, theirs):
+    """Every leaf of theirs against mine: words and counts exactly, other numbers within 1e-9."""
+    worst, exact, close, wrong = 0.0, 0, 0, []
+
+    def walk(a, b, path):
+        nonlocal worst, exact, close
+        if isinstance(b, dict):
+            if set(a) != set(b):
+                wrong.append(path + " keys")
+                return
+            for k in b:
+                walk(a[k], b[k], path + "/" + k)
+        elif isinstance(b, list):
+            if len(a) != len(b):
+                wrong.append(path + " length")
+                return
+            for n, (x, z) in enumerate(zip(a, b)):
+                walk(x, z, f"{path}/{n}")
+        elif isinstance(b, (bool, str)) or (isinstance(b, int) and not isinstance(a, (F, Decimal))) or b is None:
+            exact += 1
+            if a != b:
+                wrong.append(f"{path}: {a} against {b}")
+        else:
+            close += 1
+            gap = abs(float(a) - float(b))
+            worst = max(worst, gap)
+            if gap > 1e-9:
+                wrong.append(f"{path}: {float(a)!r} against {b!r}")
+
+    walk(mine, theirs, "")
+    return exact, close, worst, wrong
+
+
+def equal_days(fit):
+    """1 / sum of squared shares of the days in the sum of squares of the reader."""
+    g, s = fit.reader(), [F(0)] * len(fit.names)
+    for i, v in enumerate(g):
+        s[fit.of[i]] += v * v
+    return sum(s) ** 2 / sum(v * v for v in s)
+
+
+def look(T):
+    """The planned score and its planned companions for one set of tracks, as after.py gives them."""
+    dec = lambda q: Decimal(q.numerator) / Decimal(q.denominator)
+    days = sorted({t["day"] for t in T})
+    first = Fit(T, plan_columns(T))
+    delta = first.delta()
+    S = dict(tracks=len(T), station_days=len(days), kinds={k: sum(t["kind"] == k for t in T) for k in ("down", "up", "level")},
+             primary=dict(delta=delta, equal_days=equal_days(first), **first.interval()))
+    gq = first.reader()
+    g, y = [dec(q) for q in gq], [dec(q) for q in first.y]
+    by_day = {}
+    for i, t in enumerate(T):
+        by_day.setdefault(t["day"], []).append(i)
+    below, far = stream(20261226), 0
+    for _ in range(2000):
+        z = y[:]
+        for d in days:
+            idx = by_day[d]
+            if len(idx) > 1:
+                k = 1 + below(len(idx) - 1)
+                for j in range(len(idx)):
+                    z[idx[j]] = y[idx[(j + k) % len(idx)]]
+        far += abs(sum(a * b for a, b in zip(g, z))) >= abs(dec(delta))
+    S["decoy_p"] = F(1 + far, 2001)
+    share = [sum(gq[i] ** 2 for i in by_day[d]) for d in days]
+    heavy = [days[d] for d in sorted(range(len(days)), key=lambda d: (-share[d], days[d]))[:2]]
+    light = Fit([t for t in T if t["day"] not in heavy], plan_columns(T))
+    S["without_heaviest"] = dict(days=heavy, delta=light.delta(), **light.interval())
+    S["seasons"] = {}
+    for s in sorted({t["season"] for t in T}):
+        m = Fit([t for t in T if t["season"] == s], plan_columns(T))
+        S["seasons"][s] = dict(delta=m.delta(), tracks=len(m.T), equal_days=equal_days(m), **m.interval())
+    S["zones"] = {}
+    for z in ("upper", "lower"):
+        m = Fit(T, plan_columns(T, zone=z))
+        S["zones"][z] = dict(delta=m.delta(), up=sum(t["kind"] == "up" and (t["band"] >= 12) == (z == "lower") for t in T), **m.interval())
+    sign = lambda v: (v > 0) - (v < 0)
+    q = S["primary"]
+    robust = S["decoy_p"] < F(1, 40) and sign(S["without_heaviest"]["delta"]) == sign(delta) and sum(sign(v["delta"]) == sign(delta) for v in S["seasons"].values()) >= 2
+    S["verdict"] = "CONFIRMED" if not (q["lo"] <= 0 <= q["hi"]) and robust else "REFUTED" if -K < q["lo"] and q["hi"] < K else "INCONCLUSIVE"
+    return S
+
+
+def after(folder):
+    """The values of after.json: what the planned tracks add, and the planned score under the corrections of #2968 and #2986."""
+    plain, T = whales(), whales(moved=folder)
+    raw = (Path(folder) / MARKS[0]).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != MARKS[1]:
+        sys.exit("checksum of " + MARKS[0])
+    head, *body = raw.decode().strip("\n").split("\n")
+    head = head.split(",")
+    said = {}
+    for line in body:
+        r = dict(zip(head, line.split(",")))
+        if r["recorder"][:3] == "BLE":
+            said[r["recorder"][-3:], r["day"]] = r["kind"]
+    mark = lambda t: said.get((t["recorder"][-3:], t["day"][3:]), "absent")
+    seasons = sorted({t["season"] for t in plain})
+    rest = Fit([t for t in plain if t["recorder"] != "AMAR384"], plan_columns(plain))
+    planned = dict(equal_days=equal_days(Fit(plain, plan_columns(plain))),
+                   equal_days_by_season={s: equal_days(Fit([t for t in plain if t["season"] == s], plan_columns(plain))) for s in seasons},
+                   without_AMAR384=dict(delta=rest.delta(), tracks=len(rest.T), equal_days=equal_days(rest), **rest.interval()))
+    a = {(t["rec"], t["whale"]): t for t in plain if t["season"] == "2018-2019"}
+    b = {(t["rec"], t["whale"]): t for t in T if t["season"] == "2018-2019"}
+    both = sorted(set(a) & set(b))
+    gap = sorted(abs(a[k]["km"] - b[k]["km"]) * 1000 for k in both)
+    marks = {}
+    for day, m in {(t["day"], mark(t)) for t in plain}:
+        marks[m or "cannot tell"] = marks.get(m or "cannot tell", 0) + 1
+    other = [t for t in plain if mark(t) == "other"]
+    R = dict(note="after the score, no vote", tables=dict([MOVED, MARKS]), planned=planned, with_2968=look(T),
+             tracks_2018_2019=dict(planned=len(a), with_2968=len(b), in_both=len(both), same_kind=sum(a[k]["kind"] == b[k]["kind"] for k in both),
+                                   same_band=sum(a[k]["band"] == b[k]["band"] for k in both), median_change_of_depth_m=gap[len(gap) // 2]),
+             days_by_2986=marks, tracks_on_other_days={k: sum(t["kind"] == k for t in other) for k in ("down", "up", "level")},
+             without_other_days=look([t for t in plain if mark(t) != "other"]),
+             with_2968_without_other_days=look([t for t in T if mark(t) != "other"]))
+    exact, close, worst, wrong = compare(R, json.loads((OURS / "after.json").read_text()))
+    pct = lambda v: f"{float(v):+.4f}"
+    for name, key in (("with the depths of #2968", "with_2968"), ("without the days #2986 marks other", "without_other_days"), ("both", "with_2968_without_other_days")):
+        S = R[key]
+        q, s = S["primary"], S["seasons"]["2018-2019"]
+        print(f"{name}: tracks {S['tracks']} on {S['station_days']} station-days, delta {pct(q['delta'])} ({pct(q['lo'])} to {pct(q['hi'])}), verdict {S['verdict']}; "
+              f"2018-2019 {pct(s['delta'])} ({pct(s['lo'])} to {pct(s['hi'])})")
+    q = planned["without_AMAR384"]
+    print(f"planned tables without AMAR384 {pct(q['delta'])} ({pct(q['lo'])} to {pct(q['hi'])}), worth {float(planned['equal_days']):.1f} equal days with every recorder")
+    print(f"compared {exact} exact values and {close} numbers of after.json (largest difference {worst:.2e})")
+    for line in wrong[:20]:
+        print("  differs:", line)
+    print("FAIL" if wrong else "PASS (after.json)")
+    return 1 if wrong else 0
+
+
 def main():
     T = whales()
     days = sorted({t["day"] for t in T})
@@ -342,34 +481,7 @@ def main():
     # compare
     theirs = json.loads((OURS / "results.json").read_text())
     theirs.pop("inputs")
-    worst, exact, close, wrong = 0.0, 0, 0, []
-
-    def walk(a, b, path):
-        nonlocal worst, exact, close
-        if isinstance(b, dict):
-            if set(a) != set(b):
-                wrong.append(path + " keys")
-                return
-            for k in b:
-                walk(a[k], b[k], path + "/" + k)
-        elif isinstance(b, list):
-            if len(a) != len(b):
-                wrong.append(path + " length")
-                return
-            for n, (x, z) in enumerate(zip(a, b)):
-                walk(x, z, f"{path}/{n}")
-        elif isinstance(b, (bool, str)) or (isinstance(b, int) and not isinstance(a, (F, Decimal))) or b is None:
-            exact += 1
-            if a != b:
-                wrong.append(f"{path}: {a} against {b}")
-        else:
-            close += 1
-            gap = abs(float(a) - float(b))
-            worst = max(worst, gap)
-            if gap > 1e-9:
-                wrong.append(f"{path}: {float(a)!r} against {b!r}")
-
-    walk(R, theirs, "")
+    exact, close, worst, wrong = compare(R, theirs)
     rows = (OURS / "days.csv").read_text().strip("\n").split("\n")
     if rows != table:
         wrong.append(f"days.csv: {sum(a != b for a, b in zip(rows, table)) + abs(len(rows) - len(table))} rows differ")
@@ -387,4 +499,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(after(AFTER) if AFTER else main())
