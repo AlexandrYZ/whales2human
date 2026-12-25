@@ -1,5 +1,19 @@
 # Reproduce the findings
 
+## Regular search-click level vs. click interval beyond 3D kinematics (`S299R`)
+
+[T-2963 result](../theories/current/s299r-rc-source-level-vs-pace.md) · [Frozen plan](s299r-rc-source-level-vs-pace/plan.md)
+
+Place pinned `S299R` `s299r_supplement.csv` in external directory `D` (SHA-256 verified at runtime). Seed `20261224`.
+
+```sh
+python3 -I experiments/s299r-rc-source-level-vs-pace/score.py --self-test
+python3 -I experiments/s299r-rc-source-level-vs-pace/score.py --data-dir "$D" --json-out "$D/t2963.json"
+python3 -I experiments/s299r-rc-source-level-vs-pace/check.py --data-dir "$D" --score-json "$D/t2963.json"
+```
+
+Expect `P1 | cl=11 tags=12 tr=2214 | b_bar=+3.5568 dB (10/11) p_cl=0.0059 p_sh=0.0020`, `G1 +3.1401 dB (7/10, p_cl=0.0801)`, `G2 +5.1850 dB (11/11)`, `G3 +4.5519 dB (10/12)`, `G4 +3.1007 dB`, `VERDICT: INCONCLUSIVE`, and `check.py PASSED (max abs diff = 1.479e-13 < 1e-9)`.
+
 [T-2717 · Mauritius optical-table eligibility](mauritius-optical-coverage/README.md) · [Report and independent review](../theories/current/mauritius-optical-coverage.md). Video review deferred pending specific permission; optical-only replay.
 
 [Replay the four-second phase forecast](../theories/current/phase-history.md#replay) on 18 SADEON files.
