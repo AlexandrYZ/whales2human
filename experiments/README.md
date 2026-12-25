@@ -57075,6 +57075,27 @@ python3 -I $E/synthetic.py "$D" 200        # the trials of the plan, about 45 mi
 
 Expect `lift  1.43  (1.23 to 1.66)` for near, `1.23  (1.05 to 1.45)` for far and `VERDICT  width: no answer | lasting: short`. The first four take one to four minutes each. Fixed seeds, no manual step. `synthetic.py` also prints its running time, which is left out of the committed file. Only the main table's checksum is enforced by the programs.
 
+## T-2790 Dolphins with two kinds of clicks
+
+[Result](../theories/failed/two-dialects.md) · [plan](two-dialects/plan.md) · [program](two-dialects/apart.py), [made-up worlds](two-dialects/plan-output.txt), [score](two-dialects/output.txt) · [second count](two-dialects/check.py), [output](two-dialects/check.txt) · [after the score](two-dialects/after.py), [output](two-dialects/after.txt) · [reviewer's count](two-dialects/review.py), [output](two-dialects/review.txt) · [reviewer's test of double labels](two-dialects/review_labels.py), [output](two-dialects/review_labels.txt) · [after the review](two-dialects/labels.py), [output](two-dialects/labels.txt). Python 3.11 or newer with NumPy; `check.py` and `review.py` need none. `review.py` was corrected on 25 December 2026 for the two days beside the visit; the first numbers stay in its output.
+
+The input is ten CSV files of [S2790D](../SOURCES.md#s2790d-two-click-types-of-pacific-white-sided-dolphins), kept outside the repository in one folder `$D`. Checksums are in the plan, and `apart.py` stops if a file differs.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/two-dialects
+python3 -I $E/apart.py score "$D"           # output.txt, seconds
+python3 -I $E/check.py score "$D"           # check.txt
+python3 -I $E/review.py "$D"                # review.txt
+python3 -I $E/review_labels.py "$D" 300     # some minutes
+python3 -I $E/labels.py "$D" 300            # half an hour
+python3 -I $E/after.py "$D" 300             # half an hour or more
+python3 -I $E/apart.py worlds "$D" 400      # 40 minutes
+python3 -I $E/apart.py rule "$D" 800        # 20 minutes
+```
+
+Expect from `score` `visits 230  heard  46  expected  34.5  ratio 1.33 (1.06 to 1.59)` and `VERDICT NO, together more often than expected`. Fixed seeds, no manual step.
+
 ## Bryde's whales of the Panama Basin after a neighbour's call
 
 [T-2785](../theories/current/panama-quiet.md) · [plan](panama-quiet/plan.md) · list: [program](panama-quiet/panama.py), [counts](panama-quiet/counts.txt), [made-up lists](panama-quiet/made-up.txt), [output](panama-quiet/output-list.txt) · sound: [program](panama-quiet/sound.py), [tuning](panama-quiet/tune.txt), [seconds covered](panama-quiet/cover.txt), [output](panama-quiet/output-sound.txt); [invented clips](panama-quiet/fake.py), [loop](panama-quiet/made-up-sound.sh), [output](panama-quiet/made-up-sound.txt) · [second count](panama-quiet/check.py), [output](panama-quiet/check.txt) · after the score: [first](panama-quiet/after.py), [output](panama-quiet/after.txt); [second](panama-quiet/after2.py), [output](panama-quiet/after2.txt) · [reviewer's count](panama-quiet/check-review.py), [output](panama-quiet/check-review.txt) · after the review: [couples of calls](panama-quiet/after_review.py), [output](panama-quiet/after-review.txt); [other starts of the count](panama-quiet/boundary.py), [output](panama-quiet/boundary.txt). Python 3.11 or newer with numpy and scipy; `check.py` needs only the standard library. Input: [S2785P](../SOURCES.md#s2785p-brydes-whale-calls-in-the-panama-basin), kept outside this repository in `$P`, [SHA-256](panama-quiet/inputs.sha256). Put the three text files and `whale_call_labels.xlsx` of the Zenodo record into `$P` first. No manual decisions.
