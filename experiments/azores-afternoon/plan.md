@@ -154,3 +154,14 @@ python3 -I experiments/azores-afternoon/hours.py score    MONICET FUTURISMO SHIP
 ```
 
 MONICET and FUTURISMO are the unpacked archives. Needs numpy. The scoring was rehearsed only on numbers dealt out again at random among all meetings of a kind.
+
+## Added on 25 December 2026, after the score
+
+The plan above is unchanged. The score is in [output.txt](output.txt). One planned side row rose clearly: crews of MONICET write "resting" or "socialising" 1.48 times as often after 14:00 (1.17 to 1.87). It was one of some 45 rows. So it needs another table.
+
+**A second try, fixed before the words of the second table were split by hour.** We have seen only how often each word stands in that table.
+
+- Meetings of the second table with sperm whales and at least one word for what the whales did. A meeting counts if **"Resting" or "Socialising"** is among its words. "Logging" (lying at the surface) does not count, because whales log between two hunting dives and the word stands beside "Fluke" in most meetings.
+- Same pairs, same measure, same range.
+- **Seen again** if the range lies above 1. **Not seen** if the upper end is below 1.48. Else cannot tell.
+- Shown beside it: the same words for common dolphins of the same firm, and the reverse for sperm whales: "Fluke", "Mid-water dive" or "Foraging" named.
