@@ -56553,5 +56553,5 @@ python3 -I experiments/exchange-entry-length/score.py "$D/S01/sperm-whale-dialog
 python3 -I experiments/exchange-entry-length/check.py "$D/S01/sperm-whale-dialogues.csv"
 ```
 
-About a minute each. Expect `test 43 (censored 16, scored 27) on 6 dates`, `mean gain -0.01199 nats`, `VERDICT (primary rule): FAIL`; the recount prints the same gain and bootstrap interval and a shuffle tail of 0.3898 (scorer 0.3908, different draw order). Fixed seeds, no manual step.
+About a minute each. Expect `test 43 (censored 16, scored 27) on 6 dates`, `mean gain -0.01199 nats`, `VERDICT (primary rule): FAIL`; the recount prints the same gain and bootstrap interval and a shuffle tail of 0.3898 (scorer 0.3908, different draw order). Fixed seeds, no manual step. Post hoc after review, `python3 -I experiments/exchange-entry-length/check_sens.py "$D/S01/sperm-whale-dialogues.csv"` recounts the G = 6 s, G = 15 s and one-tag sensitivities; expect [check_sens.txt](exchange-entry-length/check_sens.txt) (gains −0.01401, −0.00003, −0.02664).
 

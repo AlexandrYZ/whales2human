@@ -1,4 +1,8 @@
-"""Frozen scorer for plan.md (commit e0196fc): entry gap of the second voice vs exchange length.
+"""Scorer for plan.md (commit e0196fc): entry gap of the second voice vs exchange length.
+
+Written after the plan commit and run before it was committed; it was first committed together
+with the results, so git cannot show that it was unchanged after scoring. (Header wording
+corrected post hoc after review; code unchanged.)
 
 Usage: python3 -I score.py PATH/sperm-whale-dialogues.csv
 """
