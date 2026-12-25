@@ -20,10 +20,16 @@ may discard real imitation. Results below are counts of **onsets**.
 | Also remove six quality flags | 428 | 12 / 1 | 10 / 1 |
 | Also exclude other species at start | 335 | 3 / 0 | 3 / 0 |
 
-The last vetoes remove three two-path examples from the broad set,
-none from the strict set. Removing 19 July leaves just one strict
-pair in 232 starts. There is no support for the planned two-field
-triple. The strongest residual cases for waveform review are CSV
+At 1 ms separation, the last vetoes reduce two-path onsets
+from 20 to 17 in the broad set and **from 11 to 10 in the strict
+set**. The strict pair removed is CSV lines **431 and 432** on
+19 July. Rechecking the cumulative marks gives lags of 1,463.8,
+1,463.9 and 1,462.4 ms for the third, fourth and sixth marks of
+each train. The 1.5 ms spread triggers the copy screen. The
+three-path onset on lines 429–431 is a separate, earlier event
+and survives. Removing 19 July leaves just one strict pair in
+232 starts. The planned two-field triple prediction fails and is
+retired for this panel. The strongest residual cases for waveform review are CSV
 lines 524–525 and 805–806 on 19 July and 1314–1315 on 18 September,
 all with two paths even at 2 ms without other species marked at start.
 
