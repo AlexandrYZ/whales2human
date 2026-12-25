@@ -34,6 +34,10 @@ day. The full field IDs were used, including two pre-quality targets
 on 19 September. The six fields with scored targets each contribute
 one distinct date, with July 31 absent from the primary subset.
 
+## Check added after review
+
+The [reviewer](https://github.com/DenisSergeevitch/whales2human/pull/2908#pullrequestreview-6508122534) noted that the array was turning for three target rows. In the first 26 row lines of [result.txt](../../experiments/voice-vote/result.txt), remove targets marked `turning` in the [catalogue](../../experiments/hawaii-codas.csv), zero-based rows 2520, 2311 and 2317. Counting positive entries in columns three-cue, spacing and recent now gives 16, 22 and 18 hits in 23 choices respectively. The three-cue vote still trails both alternatives. This sensitivity check uses the original references.
+
 ## Scope and checks
 
 A separate CSV implementation reconstructed eligibility and votes without importing the parent selection code. The counts agree.
