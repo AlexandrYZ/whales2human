@@ -54385,6 +54385,7 @@ curl -fsSL https://zenodo.org/api/records/4306814/files/Blainvilles_per_min.xlsx
 python3 experiments/heard-company/heard.py "$D/Blainvilles_per_min.xlsx" --score
 python3 experiments/heard-company/check.py "$D/Blainvilles_per_min.xlsx"
 python3 experiments/heard-company/heard.py "$D/Blainvilles_per_min.xlsx" --power
+python3 experiments/heard-company/few.py "$D/Blainvilles_per_min.xlsx"
 ```
 
-Expect [output.txt](heard-company/output.txt), [check.txt](heard-company/check.txt) and [power.txt](heard-company/power.txt). The score takes about half a minute, the last command about five minutes. `heard.py` stops if the file differs from [the checksum](heard-company/inputs.sha256).
+Expect [output.txt](heard-company/output.txt), [check.txt](heard-company/check.txt), [power.txt](heard-company/power.txt) and [few.txt](heard-company/few.txt). The score takes about half a minute, `--power` about five minutes. `heard.py` stops if the file differs from [the checksum](heard-company/inputs.sha256).
