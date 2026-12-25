@@ -62,6 +62,21 @@ The sums above cannot say whether whales of other days are as much alike. So the
 
 **Why these days?** Three ways, and we cannot choose. The animals are pilot whales, which dive in groups and faster: movements up and down are half as large again on these days in the planned seasons, but not in 2018-2019. Or they are sperm whales that move together while pilot whales are near: on 28 April 2018 JASCO marks both. Or our depths are poor there, since they need an echo, and clicks of other animals can be matched wrongly.
 
+## Faster clicks in company: not made by other animals
+
+Off Virginia to Florida [whales click faster where more of them are heard](../../discoveries/crowd-pace.md). Pilot whales travel in groups, so they could make that or hide it. The table there has 8,459 whales on 22 recorders. Third step of the [plan](plan.md), public in `d84876b5ef0` before the score ([output](crowd-score.txt)).
+
+| Change of the interval for each doubling of the whales | |
+| --- | --- |
+| All days, as published | -2.3% (-3.6 to -1.2), 8,459 whales |
+| **Without doubtful days, planned** | **-2.6% (-4.1 to -1.4)**, 7,429 whales on 627 days |
+| Sure days alone | -2.4% (-3.8 to -1.1), 6,536 whales |
+| Even tracks, without doubtful days | -3.0% (-4.6 to -1.8), 6,336 whales |
+| Doubtful days alone | 0.0% (-3.4 to +3.3), 1,030 whales |
+
+- **It does not rest on other animals.** On their days there is no such change to be seen, and without them it is a little larger. That difference may be chance: 6.5% of random choices of days, equal in recorder and in whales a day, do the same.
+- **The other doubt stays.** Our count loses slow whales more easily, and [how much of the effect that makes](https://github.com/DenisSergeevitch/whales2human/pull/2903) is not decided. For the Gulf of Mexico nobody has sorted the days.
+
 ## What this cannot say
 
 - **That every whale on the other days is a sperm whale.** The label is for a day, and two kinds can be there at once.
@@ -77,6 +92,8 @@ Python 3.11 and numpy. From the tables here, no sound, five minutes:
 cd experiments/which-animal
 python3 which.py count
 python3 which.py score
+python3 crowd_kinds.py count
+python3 crowd_kinds.py score
 ```
 
 Expect for "down or up together" `+0.071 (+0.015 to +0.135) ... as low after random days 0.00   STANDS, lost more than half`.

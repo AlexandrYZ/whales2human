@@ -61,3 +61,7 @@ Scored once with the program of 0afb2362572 ([output](updown.txt)).
 - **Is it the kind of day?** Yes if fewer than 5% of 1,000 random choices, equal in recorder and in whales a day, give so weak or so strong a slope.
 - **Without a vote:** doubtful and sure days alone, JASCO's pilot whales and the label `other` each by itself, even tracks only, and the middle interval by company.
 - **What could mislead:** the label `other` asks for clear pulses. A day of small or distant sperm whales can get it by mistake. JASCO's marks do not depend on our clicks.
+
+## Outcome of the third step, 25 December 2026, 17:17 UTC
+
+Scored once with the program of d84876b5ef0 ([output](crowd-score.txt)). **It does not rest on other animals:** -2.6% (-4.1 to -1.4) without the doubtful days, -2.3% with them. 6.5% of random choices of days give as strong a slope, so the kind of day is not shown to matter.
