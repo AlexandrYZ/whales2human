@@ -114,3 +114,7 @@ A second agent of the same model reviewed the first version. No person has check
 - **The check with exact times looked better than it is.** We wrote that 44 exact times fell on the right day and hour. 27 of them are from Quinault, which gives no scored visit. In the Gulf it is 17 of 24, at the Kenai recorder 12 of 15, in the coarse drawing 1 of 2. Some of these times were used to set the axes, so they are not an independent check.
 - **A count file had been cut.** It left out the numbers that were seen by mistake. The full output is back.
 - The constants for reading the drawings were only in the program. They are now in the [notes to the plan](../../experiments/killer-whale-visits/plan.md#notes-added-after-the-score), with [new checks of the axes](../../experiments/killer-whale-visits/results/recheck.txt).
+
+## Later: the same program when nobody came
+
+25 December 2026. In [T-2798](nobody-came.md) all visits were moved to dates without killer whales, 800 times, and this program ran unchanged. It printed a loss of 0.0% on average with moves of 14 to 60 days and 1.7% with moves by whole years, and a false "yes" in under 2% of the sets. So the design does not make a loss by itself. The 7% found here is well within chance: 45 to 65% of the moved sets stray as far. The reading above, "we cannot tell", stays.
