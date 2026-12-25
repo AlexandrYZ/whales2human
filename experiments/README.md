@@ -26982,6 +26982,43 @@ Inspect timing.tsv for each test and estimates.tsv for the two
 methods. A blank means unavailable. The last command gives 13
 rank and energy comparisons, with ranks 1 and 10 on line 80.
 
+## What the echo of a click tells about the sea
+
+[Page](../discoveries/echo-and-waves.md) · [Plan](echo-and-waves/plan.md) · Output: [the test](echo-and-waves/compare.txt), [what we looked at afterwards](echo-and-waves/afterwards.txt), [the length by calculation](echo-and-waves/length.txt), [noise laid over quiet days](echo-and-waves/more_noise.txt), [made-up echoes](echo-and-waves/made_up.txt), [the second program](echo-and-waves/second.txt), [the lengths from the mean curves](echo-and-waves/courses.txt) · Tables: [tail of every encounter](echo-and-waves/waves.csv), [of every minute](echo-and-waves/pieces.csv), [mean curve of click and echo of every encounter](echo-and-waves/courses.csv), [weather](echo-and-waves/weather.csv), [weather of other hours](echo-and-waves/lags.csv), [noise](echo-and-waves/noise.csv) · Programs: [measure](echo-and-waves/smear.py), [weather](echo-and-waves/weather.py), [test](echo-and-waves/compare.py), [afterwards](echo-and-waves/afterwards.py), [calculation](echo-and-waves/length.py), [mean curves](echo-and-waves/courses.py), [figure](echo-and-waves/figure.py)
+
+**The test needs no sound,** only the tables here, Python 3.10 or later, NumPy and SciPy. It takes a few seconds, the calculation of the length about a minute more.
+
+```sh
+cd experiments/echo-and-waves
+python3 compare.py waves.csv noise.csv weather.csv
+python3 afterwards.py
+python3 courses.py
+python3 length.py
+```
+
+Expect [compare.txt](echo-and-waves/compare.txt), [afterwards.txt](echo-and-waves/afterwards.txt), [courses.txt](echo-and-waves/courses.txt) and [length.txt](echo-and-waves/length.txt): +0.66 with the wind, +0.78 with the height of the waves, 2.05 times for a doubling of the steepness, 4.7 ms measured against 4.4 to 7.0 ms.
+
+**The weather again** needs numcodecs and reads about 2.5 GB from Google's public bucket ([SERA5G](../SOURCES.md#sera5g-hourly-wind-and-waves-of-era5)). The same values came out twice.
+
+```sh
+python3 weather.py waves.csv weather.csv
+python3 weather.py waves.csv lags.csv lags
+```
+
+**From the sound.** The same programs and versions as for [the fast calls](#fast-calls-and-diving-in-the-gulf-of-mexico), whose tables of calls are used. The programs read [NOAA's public bucket](../SOURCES.md#srhgom-gulf-rockhopper-recordings) and keep the levels around the encounters, about 4 GB.
+
+```sh
+cd experiments/gulf-fast-start && mkdir levels
+KEEP=levels python3 leaving.py around calls.csv looks.csv around.csv
+cd ../echo-and-waves
+KEEP=../gulf-fast-start/levels python3 smear.py pieces.pkl
+python3 smear.py table pieces.pkl waves.csv
+python3 courses.py make pieces.pkl
+python3 noise.py waves.csv noise.csv
+KEEP=../gulf-fast-start/levels python3 second.py waves.csv pieces.csv weather.csv
+KEEP=../gulf-fast-start/levels python3 more_noise.py pieces.pkl waves.csv noise.csv
+```
+
 ## Another voice during the wearer's opening
 
 [T-631](../theories/failed/calling-listener.md) ·
@@ -37721,6 +37758,42 @@ two means, both lower and upper limits and omission minima.
 The independent check verifies 3,354 tagged forecasts, 540 clock
 calculations with the subset counted again and 66,180 omission
 scores including uncollapsed copies, all five slots and control.
+
+## After a call in the Gulf of Mexico
+
+[Page](../theories/failed/after-a-call.md) · [Plan for whales that hunt](after-a-call/plan.md) · [Plan for whales at the surface](gulf-fast-start/plan-after.md) · Output: [whales that hunt](after-a-call/listeners.txt), [the same by a second program](after-a-call/recount.txt), [whales at the surface](after-a-call/surface.txt), [the same by a second program](after-a-call/recount-surface.txt), [when they leave and the lines before a call](after-a-call/when.txt), [how often made-up answers are seen](after-a-call/power.txt) · Tables: [every listener at every moment](after-a-call/listeners.csv), [the made-up answers](after-a-call/planted.csv), [the blind look at the calls](after-a-call/looks.csv), [whales that leave and the forecast](after-a-call/after.csv), [the second of every departure](after-a-call/departures.csv), [lines that come up](after-a-call/arrivals.csv), [the blind look at whales that leave](after-a-call/surface/words.txt) · Programs: [following an echo line](after-a-call/follow.py), [listeners and their count](after-a-call/listeners.py), [second program](after-a-call/recount_listeners.py), [whales that leave and their count](gulf-fast-start/after.py), [its second program](gulf-fast-start/recount_after.py), [when they leave](after-a-call/when.py), [figure](after-a-call/figure.py)
+
+**The counts need no sound,** only the tables here, Python 3.10 or later, NumPy, SciPy and Numba.
+
+```sh
+cd experiments/after-a-call
+python3 listeners.py
+python3 listeners.py power
+python3 ../gulf-fast-start/after.py count after.csv surface
+python3 when.py
+```
+
+Expect [listeners.txt](after-a-call/listeners.txt) and [surface.txt](after-a-call/surface.txt): no answer seen in all four measures, and 26 whales that leave against 12.6, beyond the first 7 against 1.9, not held. The second command takes a few minutes and gives [power.txt](after-a-call/power.txt): what the four measures would be if every listener answered (−.86, .10, −.19, .31), and how often answers by a fifth, by half and by all of them are seen. The third program gives [when.txt](after-a-call/when.txt), without a vote: 16 of the 26 leave 6 to 12 minutes after the call.
+
+**From the sound.** The same programs and versions as for [the fast calls](#fast-calls-and-diving-in-the-gulf-of-mexico), whose tables of calls are used. The programs read [NOAA's public bucket](../SOURCES.md#srhgom-gulf-rockhopper-recordings) and keep about 11 GB. That takes some two hours on four cores and a fast line.
+
+```sh
+cd experiments/after-a-call && mkdir keep levels
+KEEP=keep python3 listeners.py who bouts.csv
+KEEP=keep python3 listeners.py draw bouts.csv cards
+python3 listeners.py join cards words.txt
+KEEP=keep python3 listeners.py moments listeners.csv
+KEEP=keep python3 listeners.py planted planted.csv
+python3 listeners.py > listeners.txt
+python3 listeners.py power > power.txt
+python3 recount_listeners.py keep listeners.csv recount.csv > recount.txt
+cd ../gulf-fast-start
+KEEP=levels python3 after.py calls.csv around.csv ../after-a-call/after.csv
+KEEP=levels python3 after.py pictures calls.csv ../after-a-call/after.csv ../after-a-call/surface
+python3 after.py count ../after-a-call/after.csv ../after-a-call/surface > ../after-a-call/surface.txt
+KEEP=levels python3 ../after-a-call/when.py sound calls.csv around.csv
+python3 recount_after.py levels around.csv ../after-a-call/after.csv recount-after.csv > ../after-a-call/recount-surface.txt
+```
 
 ## Edge types
 
@@ -57374,6 +57447,25 @@ forward score, one-to-one assignment, source audit and date comparison
 with the linked commands. Expect 386 forecasts, 165 matched outcomes
 and −0.273 points per check versus local history. Each date weighted
 equally gives +0.431. Neither interval excludes zero.
+## T-2952 One-sided arrival-time collisions in #2762 Watkins master click tables
+
+[Report](../theories/current/watkins-crosspulse-ghosts.md), [Frozen plan](watkins-crosspulse-ghosts/plan.md), [Primary audit](watkins-crosspulse-ghosts/audit.py) ([output](watkins-crosspulse-ghosts/result.txt)), [Independent blind recount](watkins-crosspulse-ghosts/recount.py) ([output](watkins-crosspulse-ghosts/recount.txt)), [Post-review controls](watkins-crosspulse-ghosts/posthoc.py) ([output](watkins-crosspulse-ghosts/posthoc.txt)), [Pinned inputs](watkins-crosspulse-ghosts/inputs.sha256), [Replay notes](watkins-crosspulse-ghosts/README.md)
+
+Pure Python 3.10+ standard library (no third-party packages, no raw audio, no manual step). Place all 36 pinned files (`tapes.csv`, `clicks.csv`, `lines.csv`, `separate.py`, and `clicks/*.csv.gz`) from `@ponikarovskii`'s [#2762](https://github.com/DenisSergeevitch/whales2human/pull/2762) (`ponikarovskii/whales2human` commit `9a224fa134aab37dd9d3e5de34f42d7fa4485183`; [S1818M](../SOURCES.md#s1818m-watkins-master-tapes), non-commercial use) in an external directory `$D` (also consult `#2762` `count.txt` for the shift-gate tape list behind the W01 `7 -> 10` summary). All three scripts verify SHA-256 digests against `inputs.sha256` before reading any table (`recount.py` also verifies Git blob OIDs; `posthoc.py` and `recount.py` fail closed if any of the 36 files is missing).
+
+```sh
+python3 -I experiments/watkins-crosspulse-ghosts/audit.py "$D" \
+  --role all \
+  --verify-hashes experiments/watkins-crosspulse-ghosts/inputs.sha256
+
+python3 -I experiments/watkins-crosspulse-ghosts/recount.py "$D" \
+  --verify-hashes experiments/watkins-crosspulse-ghosts/inputs.sha256
+
+python3 -I experiments/watkins-crosspulse-ghosts/posthoc.py "$D" \
+  --verify-hashes experiments/watkins-crosspulse-ghosts/inputs.sha256
+```
+
+Expect `Verified SHA-256 checksums for 36 pinned input files.`, `POOLED SCORING TRUSTED: tables_pass_asym=12/12, dates_pass_asym=5/5, med_date_g50=17.6%, dates_pass_5x_placebo=5/5, louder_share=228/1018 (22.4%), burst_overlaps=1698 -> 691 (-59.3%)`, `OVERALL PRE-REGISTERED VERDICT: CONFIRMED`, and exact byte-for-byte matches against `result.txt`, `recount.txt`, and `posthoc.txt`. No W01 forecast, ending, or listener outcome is scored.
 
 ## T-2798 When nobody came
 
