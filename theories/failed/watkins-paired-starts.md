@@ -25,6 +25,10 @@ The proposed detector had to gain at least 10 percentage points over the better 
 
 At ±25 ms, support matched 37/60 against 37/60. At ±100 ms the result was 42/60 against 44/60. Omitting each of 14 occupied reference minutes in turn gave a nominal gain of −1.85 to +3.64 points at 50 ms. None of the 42 omissions across the three radii passed. A separate implementation from the plan reproduced these figures. The 60 times include placements beyond the 39 shared IDs above and test a different rule.
 
+## Check added after review
+
+The [independent review](https://github.com/DenisSergeevitch/whales2human/pull/2880#pullrequestreview-6507982035) identified two nearby anchors. In the pinned #2095 table, filter tape 84015 to coda IDs 19840098 and 19840103. Their starts are 239.9557 and 239.9598 s, just 4.1 ms apart. They may be two placements of one event. The planned score keeps both. Removing either anchor can lower each maximum match count by at most one, so even the most favourable raw gain over pair 3–4 is at most 1/59 (1.7 percentage points). The ten-point requirement still fails.
+
 ## What would settle it
 
 One busy tape cannot give population uncertainty. A nearby click can belong to another animal or be a reflection. The original source lists include only sources reaching five clicks. The [joint starts guide](../current/joining-summary.md) requires more than simultaneous detections. Next require compatible arrival directions and use complete independent annotations including overlapping calls. [#2846](https://github.com/DenisSergeevitch/whales2human/pull/2846) tests ordinary trains. Here the endpoint is coda timing. No discovery or progress change.
