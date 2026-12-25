@@ -6,7 +6,7 @@ T-2536 · [#2536](https://github.com/DenisSergeevitch/whales2human/pull/2536) ·
 
 [First plan](https://github.com/Shalimov04/whales2human/blob/4664e0146a1bf809cb5e52ff1b4b25895ff0e931/experiments/pitch-neighbour-plan.md) · [First calculation](https://github.com/Shalimov04/whales2human/blob/292ac8aceb7bc8e674abb99037d2c87546be21dd/experiments/pitch_neighbour.py) · [Rules and later control](../../experiments/pitch-neighbour-plan.md) · [Replay](../../experiments/README.md#pitch-swing-on-the-other-tag)
 
-**Tried on planted answers, 25 December 2026:** this test [was given whales that answer. How often it notices them, and what its number still says, is in the tables](../current/which-no.md) ([#NEW](https://github.com/DenisSergeevitch/whales2human/pull/NEW)). The result below is unchanged.
+**Tried on planted answers, 25 December 2026:** this test [was given whales that answer. How often it notices them, and what its number still says, is in the tables](../current/which-no.md) ([#2818](https://github.com/DenisSergeevitch/whales2human/pull/2818)). The result below is unchanged.
 
 ## What should have happened?
 

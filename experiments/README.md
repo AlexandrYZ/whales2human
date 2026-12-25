@@ -48985,7 +48985,7 @@ four primary contrasts and both device tables.
 
 ## Null sensitivity
 
-[T-NEW](../theories/current/which-no.md) · [plan and amendments](null-sensitivity/plan.md) · [expected output](null-sensitivity/output.txt) · choices for each test in `null-sensitivity/notes-*.md`. Runs ten published programs unedited. Needs NumPy, SciPy, pandas and rdata (run with 2.5.3, 1.18.1, 3.0.5 and 1.1.0 on Python 3.13). No manual steps.
+[T-2818](../theories/current/which-no.md) · [plan and amendments](null-sensitivity/plan.md) · [expected output](null-sensitivity/output.txt) · choices for each test in `null-sensitivity/notes-*.md`. Runs ten published programs unedited. Needs NumPy, SciPy, pandas and rdata (run with 2.5.3, 1.18.1, 3.0.5 and 1.1.0 on Python 3.13). No manual steps.
 Inputs go in `data/` under the names in [inputs.sha256](null-sensitivity/inputs.sha256): [S01](../SOURCES.md#s01-dominica-dialogues), [S06](../SOURCES.md#s06-depth-and-posture), [S19A](../SOURCES.md#s19a-retagged-deployment), [S58B](../SOURCES.md#s58b-spectral-labels), [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) and `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), which has no licence and must not be shared. Run from the repository root.
 
 ```sh
@@ -48997,6 +48997,7 @@ for t in a1 a2 a3 a4 a5 a6 a7 a8 b1 b2; do python jobs.py $t 4; done
 for t in a2 a5 a6 a7; do python jobs.py $t 4 extend; done
 for t in a1 a2 a3 a4 a5 a6 a7 a8 b1 b2; do W2H_HALF=1 python jobs.py $t 4; done
 python extra.py 4
+mkdir -p check; for t in a2 a6 b1; do for c in zero q1m1 q.5m1 q1m4 real; do python check.py $t $c 300 1e9; done; done; (cd check; python ../check_summary.py)
 python report.py; python table.py; python half.py
 ```
 

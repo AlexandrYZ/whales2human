@@ -11,7 +11,7 @@ m²**. The other whale’s own history alone did best at 1,286.46 m².
 [Wensveen et al., S160W](../../SOURCES.md#s160w-norway-2019-paired-tags) ·
 [@Waland2, #163](https://github.com/DenisSergeevitch/whales2human/pull/163)
 
-**Tried on planted answers, 25 December 2026:** this test [was given whales that answer. How often it notices them, and what its number still says, is in the tables](../current/which-no.md) ([#NEW](https://github.com/DenisSergeevitch/whales2human/pull/NEW)). The result below is unchanged.
+**Tried on planted answers, 25 December 2026:** this test [was given whales that answer. How often it notices them, and what its number still says, is in the tables](../current/which-no.md) ([#2818](https://github.com/DenisSergeevitch/whales2human/pull/2818)). The result below is unchanged.
 
 ## What could we predict?
 

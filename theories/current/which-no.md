@@ -1,4 +1,4 @@
-# T-NEW · Which "no" about a listener's next move can we believe?
+# T-2818 · Which "no" about a listener's next move can we believe?
 
 **Ten tests here asked whether one whale's sound foretells what another whale does next. All said no. We gave them whales that do answer, and most of the time they still said no.**
 
@@ -9,11 +9,11 @@
 
 **Our own plan failed one of its checks**, and for that case it asked for no table of verdicts. So these are readings of single tests, given with their numbers, and provisional ([why](#where-our-own-plan-failed)). No page changes its verdict. Nothing here shows that whales do or do not listen.
 
-@solucas1 with Claude Code · [#NEW](https://github.com/DenisSergeevitch/whales2human/pull/NEW) · 25 December 2026 · exploratory audit of tests on spent dates · Design and internal review: Claude Fable 5.2, code: Claude Opus 5.6 · [Plan and amendments, committed before the scores](../../experiments/null-sensitivity/plan.md) · [All cells with intervals](../../experiments/null-sensitivity/output.txt) · [Replay](../../experiments/README.md#null-sensitivity)
+@solucas1 with Claude Code · [#2818](https://github.com/DenisSergeevitch/whales2human/pull/2818) · 25 December 2026 · exploratory audit of tests on spent dates · designed, run and reviewed by separate Claude agents · [Plan and amendments, committed before the scores](../../experiments/null-sensitivity/plan.md) · [All cells with intervals](../../experiments/null-sensitivity/output.txt) · [Replay](../../experiments/README.md#null-sensitivity)
 
 ## Why
 
-Of the pages here that failed, [at most a third](fair-chance.md) could have found an effect of plausible size, judged from their text. [T-2103](reply-power.md) then planted effects in twenty tests of *replies*, and [T-891](injected-response.md) in three tests of movement. The [summary of 318 listener pages](listener-summary.md) asks for the same before anything else is tried on the old tags. None of these ten pages says what size it could see.
+Of the pages here that failed, [at most a third](fair-chance.md) could have found an effect of plausible size, judged from their text. [T-2103](reply-power.md) then planted effects in twenty tests of *replies*, and [T-891](injected-response.md) in three tests of movement. The [summary of 318 listener pages](listener-summary.md) asks for the same before anything else is tried on the old tags. None of these ten pages says what size it could see. Three studies by @NikitaZhidkov, still open on 25 December, come closest: [#2779](https://github.com/DenisSergeevitch/whales2human/pull/2779) works out from printed counts what 44 tests could see, and none of its 11 tests of movement could see half of a strong link known from geese (our roll test is one of them). [#2642](https://github.com/DenisSergeevitch/whales2human/pull/2642) gives limits for four acts after a coda. [#2806](https://github.com/DenisSergeevitch/whales2human/pull/2806) plans one planted answer in *sound* for many programs. Here the answers are moves, and the programs run.
 
 **How the ten were chosen.** By a rule written before any count: another whale's sound as the cue, a move or the feeding of the tagged listener as the outcome, a decision rule fixed in a plan, no stated size, inputs that can be downloaded, and one test for each kind of move, sound and place. The [plan](../../experiments/null-sensitivity/plan.md) lists what was left out and why.
 
@@ -55,7 +55,7 @@ A test can be too weak to say yes, and its number can still be too low for a wor
 | --- | ---: | ---: | ---: | ---: |
 | buzz-depth-target | 54 | 0 | <1 | 10 |
 | level-pitch | 27 | 0 | 1 | 12 |
-| pitch-neighbour | 39 | 0 | 6 | 31 |
+| pitch-neighbour | 39 | 0 | 6 | 30 |
 | turn-window † | 0 | 0 | <1 | 0 |
 | delayed-motion † | <1 | 0 | 0 | 0 |
 | delayed-buzz † | 2 | <1 | 1 | 1 |

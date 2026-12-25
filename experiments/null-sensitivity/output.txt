@@ -119,9 +119,9 @@ q1_m2          n   200 pass 0.730 (0.665-0.787) survive 0.730 support 1.00 | as 
 q1_m4          n   200 pass 0.815 (0.755-0.863) survive 0.815 support 1.00 | as low 0.0000 (0.000-0.019) median +88.761828 change +8.5405 no stat 0
 q0.5_m1        n  1000 pass 0.381 (0.351-0.412) survive 0.381 support 1.00 | as low 0.0620 (0.049-0.079) median +0.701666 change +1.0961 no stat 0
 q0.5_m2        n   200 pass 0.685 (0.618-0.745) survive 0.685 support 1.00 | as low 0.0100 (0.003-0.036) median +4.701515 change +2.2080 no stat 0
-q0.2_m1        n   609 pass 0.036 (0.024-0.054) survive 0.036 support 1.00 | as low 0.3038 (0.269-0.341) median -0.591095 change +0.4440 no stat 0
+q0.2_m1        n  1000 pass 0.036 (0.026-0.049) survive 0.036 support 1.00 | as low 0.3000 (0.272-0.329) median -0.563731 change +0.4440 no stat 0
 q0.2_m2        n   200 pass 0.145 (0.103-0.200) survive 0.145 support 1.00 | as low 0.1900 (0.142-0.250) median -0.063968 change +0.8673 no stat 0
-vary_m1        n   500 pass 0.660 (0.617-0.700) survive 0.660 support 1.00 | as low 0.0060 (0.002-0.017) median +3.104338 change +1.7640 no stat 0
+vary_m1        n  1000 pass 0.633 (0.603-0.662) survive 0.633 support 1.00 | as low 0.0180 (0.011-0.028) median +3.079407 change +1.7640 no stat 0
 real_q1_m1     n   400 pass 1.000 (0.990-1.000) survive 1.000 support 1.00 | as low 0.0000 (0.000-0.010) median +2.688913 change +2.3069 no stat 0
 drop_q1_m1     n   200 pass 0.475 (0.407-0.544) survive 0.475 support 1.00 | as low 0.0150 (0.005-0.043) median +2.512112 change +1.6236 no stat 0
 real_q0.5_m1   n   400 pass 0.005 (0.001-0.018) survive 0.005 support 1.00 | as low 0.5300 (0.481-0.578) median -0.928368 change +1.1380 no stat 0
@@ -192,6 +192,32 @@ recorded-q0.5        n 400 pass 0.000 as low as published 0.003 (0.000-0.014) me
 recorded-q1          n 400 pass 0.060 as low as published 0.000 (0.000-0.010) median +19.70
 recorded-real_q0.5   n 400 pass 0.000 as low as published 0.000 (0.000-0.010) median +9.86
 recorded-real_q1     n 400 pass 0.003 as low as published 0.000 (0.000-0.010) median +19.40
+
+check.py: a second agent's own program, 300 worlds a cell. pass = every condition, alt = without two checks that the plan left unclear
+a2     zero   n300 pass 0.000 alt 0.000 surv 0.007 s2 nan core nan <=pub 0.017 med -0.00045 [-0.004, 0.0076] chg 0.0000 chg2 0.0000 touch 0.000 sup 1.000 n 367 cue 317 dup 0
+a2     q1m1   n300 pass 0.000 alt 0.000 surv 0.007 s2 nan core nan <=pub 0.057 med -0.00091 [-0.0069, 0.0048] chg 0.7498 chg2 0.0244 touch 0.978 sup 1.000 n 367 cue 317 dup 0
+a2     q.5m1  n300 pass 0.000 alt 0.000 surv 0.000 s2 nan core nan <=pub 0.047 med -0.00068 [-0.0062, 0.0067] chg 0.4012 chg2 0.0104 touch 0.640 sup 1.000 n 369 cue 319 dup 0
+a2     q1m4   n300 pass 0.330 alt 0.330 surv 0.470 s2 nan core nan <=pub 0.100 med 0.00912 [-0.0377, 0.0469] chg 6.3513 chg2 0.2870 touch 0.978 sup 1.000 n 368 cue 317 dup 0
+a2     real   n300 pass 0.000 alt 0.000 surv 0.000 s2 nan core nan <=pub 0.057 med -0.00179 [-0.0059, 0.0016] chg 1.6402 chg2 0.0700 touch 0.978 sup 1.000 n 337 cue 304 dup 0
+a6     zero   n300 pass 0.053 alt 0.053 surv 0.053 s2 0.397 core nan <=pub 0.530 med -0.02946 [-3.0741, 6.3658] chg 0.0000 chg2 nan touch 0.000 sup 1.000 n 206 cue 110 dup 0
+a6     q1m1   n300 pass 0.050 alt 0.047 surv 0.050 s2 0.383 core nan <=pub 0.533 med -0.03121 [-2.8128, 5.2896] chg 0.1307 chg2 nan touch 1.000 sup 1.000 n 206 cue 110 dup 0
+a6     q.5m1  n300 pass 0.047 alt 0.047 surv 0.047 s2 0.397 core nan <=pub 0.543 med -0.02769 [-2.6802, 4.1786] chg 0.0640 chg2 nan touch 0.750 sup 1.000 n 206 cue 110 dup 0
+a6     q1m4   n300 pass 0.083 alt 0.087 surv 0.083 s2 0.430 core nan <=pub 0.543 med -0.04893 [-11.6148, 9.472] chg 0.5232 chg2 nan touch 1.000 sup 1.000 n 206 cue 110 dup 0
+a6     real   n300 pass 0.000 alt 0.000 surv 0.000 s2 0.000 core nan <=pub 1.000 med -0.24861 [-0.2954, -0.1867] chg 0.8282 chg2 nan touch 1.000 sup 1.000 n 206 cue 110 dup 0
+b1     zero   n300 pass 0.000 alt 0.000 surv 0.040 s2 nan core 0.000 <=pub 0.503 med -4.88030 [-12.4441, 2.1821] chg 0.0000 chg2 nan touch 0.000 sup 1.000 n 1629 cue 685 dup 0
+b1     q1m1   n300 pass 0.000 alt 0.043 surv 0.940 s2 nan core 0.043 <=pub 0.000 med 18.63885 [5.84, 30.2084] chg 31.8894 chg2 nan touch 0.906 sup 1.000 n 1924 cue 776 dup 0
+b1     q.5m1  n300 pass 0.000 alt 0.003 surv 0.840 s2 nan core 0.003 <=pub 0.003 med 11.00581 [0.646, 22.6953] chg 20.1116 chg2 nan touch 0.725 sup 1.000 n 1807 cue 745 dup 0
+b1     q1m4   n300 pass 0.003 alt 0.030 surv 0.973 s2 nan core 0.030 <=pub 0.000 med 21.04609 [6.6509, 31.7871] chg 36.3081 chg2 nan touch 0.907 sup 1.000 n 1945 cue 785 dup 0
+b1     real   n300 pass 0.000 alt 0.007 surv 0.990 s2 nan core 0.007 <=pub 0.000 med 19.39836 [12.1079, 27.0748] chg 29.4841 chg2 nan touch 0.919 sup 1.000 n 2019 cue 866 dup 0
+b1stop q1m1   n300 pass 0.000 alt 0.080 surv 0.970 s2 nan core 0.080 <=pub 0.000 med 17.67068 [7.4411, 30.2887] chg 31.8731 chg2 nan touch 0.908 sup 1.000 n 1915 cue 770 dup 0
+b1stop q.5m1  n300 pass 0.000 alt 0.003 surv 0.857 s2 nan core 0.003 <=pub 0.000 med 10.68397 [0.223, 20.5016] chg 20.0503 chg2 nan touch 0.730 sup 1.000 n 1801 cue 739 dup 0
+b1stop q1m4   n300 pass 0.000 alt 0.043 surv 0.950 s2 nan core 0.043 <=pub 0.000 med 19.88989 [6.5774, 33.4563] chg 36.3982 chg2 nan touch 0.912 sup 1.000 n 1937 cue 784 dup 0
+b1stop real   n300 pass 0.000 alt 0.007 surv 0.993 s2 nan core 0.007 <=pub 0.000 med 18.76684 [11.2494, 26.6527] chg 29.4283 chg2 nan touch 0.924 sup 1.000 n 1999 cue 855 dup 0
+b1cap  q1m1   n300 pass 0.003 alt 0.043 surv 0.953 s2 nan core 0.043 <=pub 0.000 med 16.36174 [6.0199, 27.7824] chg 29.8699 chg2 nan touch 0.933 sup 1.000 n 1927 cue 781 dup 0
+b1cap  q.5m1  n300 pass 0.000 alt 0.010 surv 0.810 s2 nan core 0.010 <=pub 0.003 med 9.44400 [-0.4815, 21.3452] chg 18.9150 chg2 nan touch 0.766 sup 1.000 n 1814 cue 747 dup 0
+b1cap  q1m4   n300 pass 0.010 alt 0.033 surv 0.950 s2 nan core 0.033 <=pub 0.000 med 17.15765 [6.0289, 28.765] chg 32.4357 chg2 nan touch 0.941 sup 1.000 n 1953 cue 791 dup 0
+b1cap  real   n300 pass 0.000 alt 0.000 surv 1.000 s2 nan core 0.000 <=pub 0.000 med 17.41732 [10.8348, 24.1353] chg 27.4947 chg2 nan touch 0.942 sup 1.000 n 2023 cue 866 dup 0
+
 
 table.py
 | Test | Planted answer | What arrives on average | Yes, moved | Yes, in place |
