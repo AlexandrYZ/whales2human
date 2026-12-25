@@ -126,7 +126,7 @@ So with a matching rule the simple count is fooled too, and the "no" gets firmer
 
 The first version of this page was public for some hours on 25 December. A second agent of the same model then tried to break it. We checked each point ourselves. The planned labels and the output are unchanged.
 
-- **"One test is a good witness" is withdrawn.** It stood in the title and the summary. The simple count of T-2381 passes our written rule, but it does not notice answers, and its exam was easier.
+- **"One test is a good witness" is withdrawn.** It stood in the title and the summary. The simple count of T-2381 passes our written rule, but it cannot tell answers from shared busy minutes, and its exam was easier.
 - **"A fair test notices 5%"** was wrong for T-2381, where it is 0.7%.
 - **"On whale rhythms this fault is small or absent"** is withdrawn for T-124 and T-178. The planned check had left out long rests.
 - **"Birds that do answer each other"** became "sat face to face", since four of 14 pairs give nearly all quick answers.
