@@ -142,3 +142,14 @@ python3 -I check.py R4.x261.000.0022.zip
 ```
 
 The two ship lists are on the branch of [T-2706](https://github.com/NikitaZhidkov/whales2human/tree/research/ship-passes/experiments/ship-passes) and not yet on main.
+
+## Notes added on 25 December 2026, after the score and the review
+
+The plan above is unchanged. Read it with these corrections:
+
+- "Limit of 3 clicks taken over" is true of the number only. T-2802 asks for 3 clicks in 7 seconds, this test for 3 in a minute.
+- The forecast and the description of T-2802 follow its version `a74c7736f`. It has since called S6 open and gives about −10% for deep water.
+- S6 was compared there with hours 3 hours away, not "an hour or two".
+- MC lay over 980 m until 2013 and over 800 m from 2014, so also in 2015.
+- The depth of "S again" stands in Table 1 of Li and others 2021: 1,500 m.
+- Later programs: [after.py](after.py), [check_review.py](check_review.py) (the reviewer's) and [corrections.py](corrections.py). Outputs in [results/](results/).
