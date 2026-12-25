@@ -2,13 +2,13 @@
 
 **They do not.** Seven of our pages ask if whales are heard less after something comes: pilot whales, killer whales, ships, boats, gales. We moved all arrivals to dates when nobody came and ran the same programs. On average they printed between 3.2% too much and 1.7% too little. A false "loss" came in at most 1.8% of the moved tables.
 
-**By the rule fixed before the score the answer is only "mixed".** Six programs are clean. The gale program printed a false *gain* in 8% of the tables. That came from our check, not from the program: we had put the moved gales into calm spells only. With this mended, after the score, it is 2%.
+**By the rule fixed before the score the answer is only "mixed".** Six programs are clean. The gale program printed a false *gain* in 8% of the tables. The likely cause is our check and not the program: we had put the moved gales into calm spells only. With this mended, after the score, it is 2%. Chance is not excluded either, because one record of whales can lean that much.
 
 **What this does to the printed losses.** The 24% of T-2769 stands far outside anything the program prints when nobody came. The 12% of T-2752 and the 9% of T-2777 are rare without a visitor (2 to 5%), but not rare enough for one test in seven. The other four losses are no larger than chance gives.
 
 **It does not show that visitors cause a loss.** If pilot whales come just when other whales leave, this check cannot see it.
 
-@NikitaZhidkov with Claude Code (Claude Opus 5.6) · [#2798](https://github.com/DenisSergeevitch/whales2human/pull/2798) · 25 December 2026 · [plan, public before the score](../../experiments/nobody-came/plan.md) (fc5a1572d) · [score](../../experiments/nobody-came/results/score.txt) · [checks after the score](../../experiments/nobody-came/results/after.txt) · [second look](../../experiments/nobody-came/results/check.txt)
+@NikitaZhidkov with Claude Code (Claude Opus 5.6) · [#2798](https://github.com/DenisSergeevitch/whales2human/pull/2798) · 25 December 2026 · [plan, public before the score](../../experiments/nobody-came/plan.md) (fc5a1572d) · [score](../../experiments/nobody-came/results/score.txt) · [checks after the score](../../experiments/nobody-came/results/after.txt) · [second look](../../experiments/nobody-came/results/check.txt) · [after a review](../../experiments/nobody-came/results/after_review.txt)
 
 ## The question
 
@@ -54,11 +54,13 @@ Plus means whales missing, minus means more than expected. *Days*: moved by 14 t
 - **The range of T-2757 is too narrow** by our limit of 10%, when boats move by a year. Its range should be read as somewhat wider than printed. It includes 0 already.
 - **The mirror** (the same with time turned round) lies within 2.2 points of 0 on all pages but the gales, where it is −7.0% in *year*, mended or not. We do not know why.
 
-## Why the gales failed
+## Why the gales probably failed
 
 Our plan let a gale land only where no real gale blew from 72 hours before to 72 hours after. The plan called this the condition of the page. It is stricter. The page's comparison hours must lie 72 hours *after* a gale, but another one may be coming. So our moved gales stood in calmer weeks than their comparison.
 
 If a real gale may follow after 24 hours, as real gales do, the mean goes from −3.2 to −0.6%, and false gains from 8.3 to 2.0%. Part of the reason is in the table itself: in comparison hours with a gale coming within three days, 4% fewer sperm whale pieces are heard. That alone is too little to make 3 points. This was looked at after the score, so the frozen answer stays "mixed".
+
+**Chance can do it too.** In made-up whales with a long memory and no link to gales, the gale program is called biased in 2 of 6 records ([below](#after-a-review-of-the-plan)).
 
 **The lesson is the one of T-2769:** moved arrivals must meet *exactly* the condition of the comparison times. There it was too loose, here too strict.
 
@@ -74,7 +76,7 @@ If a real gale may follow after 24 hours, as real gales do, the mean goes from �
 - **The doubt was right about simple tests.** Without matching, T-2752 would print 39% more, or 10% fewer, with nobody there. The matching removes both.
 - For the beaked whales the hour after is *not* below the hour before. I had predicted a loss of 8 to 25% there, and that was wrong. We did not look into it.
 - **Landing on real visitors** makes a loss of 12% on T-2769, and its rule then prints "loss" in 7% of the tables. This repeats its own finding. On the other pages it hardly matters.
-- **Made-up whales** with no link to anything were tried before the plan. In 6 fresh records with 78 sets, one set was called biased.
+- **Made-up whales** with no link to anything were tried before the plan. In 6 fresh records with 78 sets, one set was called biased. With a longer memory it was two of 78.
 
 ## Do the small losses add up?
 
@@ -99,8 +101,19 @@ So the sum stands at the edge of nothing, and even that is generous:
 - **Why whales are missing.** "More than when nobody came" ties a loss to the arrivals. It does not make it a reaction. T-2769 names three reasons against that, and they stand.
 - **Visitors that choose their time.** Moved arrivals have no link with whales, so a link of that kind cannot appear here.
 - **That a "no" is right.** Each page says what size it could have missed.
-- **Independent proof.** Same tables, same programs, same author. All moved tables of a page share one whale record, which can lean by itself. For the boats that is up to 8 points, so for T-2757 only a larger bias would have been seen.
+- **Independent proof.** Same tables, same programs, same author. All moved tables of a page share one whale record, which can lean by itself. For the boats the limit is therefore 8.5 points, so for T-2757 only a larger bias would have been seen.
 - **An eighth program.** T-2789 had no score when the plan was written and did not go through this bench.
+
+## After a review of the plan
+
+@siriusfreak [reviewed the plan and the program](https://github.com/DenisSergeevitch/whales2human/pull/2798#issuecomment-8052782363) without scoring anything, and asked for changes before the main run. The run was already over by then, so all of this comes after the score.
+
+- **Holm's correction** was promised in the plan but missing in the program. It is now [computed](../../experiments/nobody-came/results/after_review.txt), with the values given above.
+- **The hand-set factor of T-2777.** Its program raises all expected numbers by 3.5%. Without the factor it prints 5.4% (−1.8 to +12.6), and −2.1 / −2.5% when nobody came. What remains is the same: 7.5 and 7.9 points instead of 7.3 and 7.7. False answers stay at 1%.
+- **The planted loss** of one tenth leaked into the comparison times on T-2752 and T-2706, because moved arrivals were not marked as visits there. Marked, the bench finds 10.2 instead of 10.0% and 7.9 instead of 6.9%.
+- **Whales with a longer memory.** Our made-up whales had good and poor times of about ten days. With about seven weeks and longer bouts, 75 of 78 sets are clean, one is in between and two are called biased, both gales. By the whole rule four of six records are "sound", two "mixed" and none "misleads". So "mixed" comes by chance in a third of such records.
+- **The count of new dates** in the plan was made by the full program. It printed the dates only, but it had computed whale numbers and thrown them away. "Counted without looking at whales" is true of us, not of the program.
+- The plan gives 8.6 as twice the lean of T-2757 and 8.5 as its limit. The smaller number was used.
 
 ## For the next test of this kind
 
@@ -110,7 +123,7 @@ So the sum stands at the edge of nothing, and even that is generous:
 
 ## Repeat it
 
-Python 3.11 or newer with NumPy, one processor, about 40 minutes. Put the seven programs and the two passage lists into a folder `$P`, each at the commit [named in the plan](../../experiments/nobody-came/plan.md#data-and-programs), with `git show COMMIT:PATH`. The bench checks the SHA-256 of the programs. `$I` is a text file with one line "name path" for each input:
+Python 3.11 or newer with NumPy, one processor, about an hour and a half. Put the seven programs and the two passage lists into a folder `$P`, each at the commit [named in the plan](../../experiments/nobody-came/plan.md#data-and-programs), with `git show COMMIT:PATH`. The bench checks the SHA-256 of the programs. `$I` is a text file with one line "name path" for each input:
 
 | Name | Input | Page with source and checksum |
 | --- | --- | --- |
@@ -130,6 +143,8 @@ python3 -I $E/bench.py $P $I run T-2752 days 400 T-2752-days.csv     # one of th
 python3 -I $E/bench.py judge $E/results/tables/*.csv     # the score from the kept tables, seconds, no input needed
 python3 -I $E/bench.py $P $I naive 100
 python3 -I $E/after.py $P $I $E/results/tables
+python3 -I $E/after_review.py $P $I $E/results/tables quick
+python3 -I $E/after_review.py $P $I $E/results/tables slow
 python3 -I $E/check.py $P $I clear
 python3 -I $E/check.py tables $E/results/tables/*.csv
 ```
