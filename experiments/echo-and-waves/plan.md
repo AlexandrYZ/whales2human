@@ -68,3 +68,7 @@ Only 1 decides. On weather made up by chance the program says "follows" in 3 of 
 ## After that: the sea floor
 
 The microphone hangs 10 m above the bottom. So every click also comes once more off the bottom, up to 13.3 ms after it, 13.3 ms times the sine of the angle at which it comes in. On pictures of the clicks this copy can be seen, moving between 4 and 11 ms as the whale moves. Its strength should tell mud from sand and rock, and its delay gives the angle to the whale, from which depth and distance follow. That gets its own plan.
+
+---
+
+*Note of 15:08 UTC, 25 December 2026, after the count and the maintainer's review:* "a yes settles the doubt about them" says more than this test can show. The link is an average over recorder days. It speaks for the sea surface, but it does not show the path of each echo line, and one echo gives a depth only together with the distance. The page says so now. The mean curves of click and echo of all 83 encounters are added ([courses.csv](courses.csv)), so that the lengths can be fitted again.

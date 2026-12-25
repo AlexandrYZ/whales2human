@@ -82,7 +82,7 @@ for whale, there, to in ((300, 7.8, (6.2, 3.0)), (900, 7.3, (5.2, 10.6))):
     name(A[1], f"computed, whale {whale} m deep", (there, np.interp(there, winds, band[whale])), to, INK)
 A[1].plot(x["wind"], np.exp(x["value"]), "o", ms=8, color=BLUE, mec=BACK, mew=1.2, alpha=.9)
 A[1].set(xlim=(0, 10.2), ylim=(0, 12))
-dress(A[1], "2. It is nearly as long as physics says", f"Each dot is one day, {len(g)} days on {g.max() + 1} recorders. The lines come from the measured\nslopes of the sea (Cox and Munk 1954), nothing is fitted to the dots",
+dress(A[1], "2. It is nearly as long as physics says", f"Each dot is one recorder day, {len(g)} on {g.max() + 1} recorders. The lines come from the measured\nslopes of the sea (Cox and Munk 1954), nothing is fitted to the dots",
       "wind from the weather record, m/s", "length of the tail, ms")
 
 t = np.array(H) / 24
@@ -97,7 +97,7 @@ name(A[2], "wind", (-.25, R["wind"][H.index(-6)]), (-1.35, .82), BLUE)
 A[2].set(xlim=(-4, 4), ylim=(-.15, .95), xticks=range(-4, 5), yticks=[0, .5])
 A[2].set_xticklabels([{-4: "4 days\nearlier", 0: "same\nhour", 4: "4 days\nlater"}.get(q, str(abs(q))) for q in range(-4, 5)])
 A[2].set_yticklabels(["0", "0.5"])
-dress(A[2], "3. Only the sea of the same hours fits", "How well tail and weather go together, 1 = fully, 0 = not at all,\nif we take the weather of other hours and days", "weather taken so long before or after the whales were heard", "agreement")
+dress(A[2], "3. The sea of the last hours fits best", "How well tail and weather go together, 1 = fully, 0 = not at all,\nif we take the weather of other hours and days", "weather taken so long before or after the whales were heard", "agreement")
 
 f.tight_layout(h_pad=2.6)
 f.savefig(sys.argv[1], facecolor=BACK)

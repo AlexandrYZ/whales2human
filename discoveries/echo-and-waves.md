@@ -2,13 +2,13 @@
 
 25 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [#2891](https://github.com/DenisSergeevitch/whales2human/pull/2891) · [Plan](../experiments/echo-and-waves/plan.md) · [Replay](../experiments/README.md#what-the-echo-of-a-click-tells-about-the-sea)
 
-**The rougher the sea, the longer the tail of the echo.** A microphone near the sea floor hears every click of a sperm whale twice, straight and off the sea surface. On 78 days in the Gulf of Mexico we measured from the sound alone how long the second one is drawn out, wrote an equation for it, and put both online. Only then did we fetch the wind and the waves of the same hours. The tail follows them: +0.66 with the wind (95% limits 0.46 to 0.80) and +0.78 with the height of the waves (0.66 to 0.87), where 1 is full agreement and 0 is none. It is also nearly as long as the physics of a wavy mirror says. **So these echoes come from the sea surface.** That settles a doubt about every depth that was read from them.
+**The rougher the sea, the longer the tail of the echo.** A microphone near the sea floor hears every click of a sperm whale twice, straight and off the sea surface. On 78 recorder days in the Gulf of Mexico, on 71 dates, we measured from the sound alone how long the second one is drawn out, wrote an equation for it, and put both online. Only then did we fetch the wind and the waves of the same hours. The tail follows them: +0.66 with the wind (95% limits 0.46 to 0.80) and +0.78 with the height of the waves (0.66 to 0.87), where 1 is full agreement and 0 is none. It is also nearly as long as the physics of a wavy mirror says. **So on average these echoes meet the sea surface.** The test does not show the path of each echo line, and one echo gives a depth only together with the distance of the whale. So it speaks against a doubt about the depths that were read from these echoes, but does not end it.
 
 This page says nothing about what whales do or mean. It is about how far their second sound can be trusted and used.
 
-![Top: the echo dies away more slowly when the sea is rough. Middle: the length of the tail on 78 days against the wind, near the lines that physics gives. Bottom: the agreement is best with the weather of the same hours and gone four days off](../experiments/echo-and-waves/figure.png)
+![Top: the echo dies away more slowly when the sea is rough. Middle: the length of the tail on 78 recorder days against the wind, near the lines that physics gives. Bottom: the agreement is best with the weather of the same hours, still there one day before, and gone four days off](../experiments/echo-and-waves/figure.png)
 
-*Top: the echo itself. Middle: every day of the test, with nothing fitted. Bottom: the same test with the weather of other hours.*
+*Top: the echo itself. Middle: every recorder day of the test, with nothing fitted. Bottom: the same test with the weather of other hours.*
 
 ## Why ask
 
@@ -32,7 +32,7 @@ If something else than the sea surface made these echoes, the tail would not kno
 
 ## What the weather says
 
-**How to read the table.** 1 means that the longest tails always fall on the windiest days, 0 means no link, −1 the reverse. The limits say where the true number lies with 95% confidence. Only days of the same recorder are compared, 78 days on 14 recorders.
+**How to read the table.** 1 means that the longest tails always fall on the windiest days, 0 means no link, −1 the reverse. The limits say where the true number lies with 95% confidence. Only days of the same recorder are compared. **A day is a recorder day:** all encounters of one recorder with less than a day between them. There are 78 of them on 14 recorders. They fall on 71 dates, because some dates were heard at two places.
 
 | What we compare | Link | 95% limits | In plain words |
 | --- | ---: | ---: | --- |
@@ -55,23 +55,25 @@ If something else than the sea surface made these echoes, the tail would not kno
 
 ## What else could explain it
 
-- **Noise.** Wind also makes noise. And the click itself, which never meets the surface, gets shorter when it blows (−0.74), where we had expected no change. That is our measure and not the sea: noise covers the weak end of a sound. So we laid noise over 17 quiet encounters. With 6 dB more, the tail of the echo becomes 0.95 times as long (0.80 to 1.11) and that of the click 0.59 times (0.36 to 1.07). With 12 dB more, both lose more than half ([output](../experiments/echo-and-waves/more_noise.txt)). Noise makes tails shorter, so it works against the finding and cannot make it. On days of the same noise the tail still goes with the waves (+0.66).
-- **Slow weather.** Weather lasts for days, so even a wrong pairing could look right. The weather of four days before or after does not fit (−0.07 to +0.19).
+- **Noise.** Wind also makes noise. And the click itself, which never meets the surface, gets shorter when it blows (−0.74), where we had expected no change. That is our measure and not the sea: noise covers the weak end of a sound. So we laid noise over 17 quiet encounters. With 6 dB more, the tail of the echo becomes 0.95 times as long (0.80 to 1.11) and that of the click 0.59 times (0.36 to 1.07). With 12 dB more, both lose more than half ([output](../experiments/echo-and-waves/more_noise.txt)). Noise makes tails shorter, so it works against the finding and cannot make it. On days of the same noise the tail still goes with the wind (+0.39) and with the waves (+0.66).
+- **Slow weather.** Weather lasts for days, so even a wrong pairing could look right. The weather of the last hours fits best: +0.71 with the wind of six hours before, +0.78 with the waves of the same hour. The weather of one day before fits nearly as well (+0.53 and +0.58), that of one day after less (+0.16 and +0.33). Two days off it is +0.26 to +0.35, three to ten days off −0.07 to +0.29 ([output](../experiments/echo-and-waves/afterwards.txt)). So the tail knows the weather of its own day and the one before, not the exact hour.
 - **Place, season, loudness.** Only days of one recorder are compared with each other. Less a steady change over its months, the agreement with the waves is +0.76. On days when the clicks stand out equally it is +0.78.
 - **Other whales in other weather.** Deeper and more distant whales have longer tails. The delay of the echoes does not go with the waves (+0.10), and the measure takes it out. The distance is not known. When it is noisy only near whales are heard, and at the same delay their tails are shorter by the calculation. That too works against the finding.
 - **One program.** A second one shares no line with the first and fits nothing. It takes the mean delay of the energy after the echo begins. It finds +0.57 with the wind and +0.59 with the waves, p = 0.0001 each ([output](../experiments/echo-and-waves/second.txt)).
 
 ## What it does not give
 
+- **Not the path of a single echo.** The link is an average over days. Whether one given line came by the sea surface needs a whale with a depth tag near such a recorder. [T-2800](../theories/current/echo-direction.md#in-the-gulf) keeps that question open.
 - **No wind gauge yet.** The wind of a day, read from the tail, is off by 1.4 m/s in the middle. The usual wind of the place is off by 1.5. What is missing is the distance of the whale, which makes the tail longer too.
 - **No buoy was read.** The weather is ERA5, which a model computes from the observations of the world, on a grid of a quarter of a degree.
 - **Winds of 1 to 10 m/s, one sea, one kind of recorder.** Nothing here is about storms.
 
 ## Of use to others
 
-- **The echo off the surface stands** as a measure of depth on this kind of recorder. Do not ask for its sign. Look at its length.
+- **The late second arrival of a click is worth using** at this kind of recorder. On average it is an echo off the sea surface. For a depth in metres one also needs the distance. Do not ask for its sign. Look at its length.
 - **How wide to look.** Half of the energy of an echo comes in the first 3.0 ms when the sea is calm and in 4.3 ms when it is rough, nine tenths in 10.6 and 13.3 ms. A program that looks for a spike of one millisecond throws most of it away.
 - **Every minute of every echo line** is in [pieces.csv](../experiments/echo-and-waves/pieces.csv), 14,565 in all, with its delay, drift and tail. [waves.csv](../experiments/echo-and-waves/waves.csv) and [weather.csv](../experiments/echo-and-waves/weather.csv) have the 83 encounters.
+- **The curves behind the lengths** are in [courses.csv](../experiments/echo-and-waves/courses.csv): for each of the 83 encounters the mean course of the click and of the echo, step by step. Anybody can fit them again. Our own fit to these mean curves alone gives +0.60 with the wind and +0.67 with the waves, a little less than minute by minute ([output](../experiments/echo-and-waves/courses.txt)).
 
 ## Next
 
