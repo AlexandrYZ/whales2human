@@ -21,7 +21,7 @@ import slow
 
 COLUMNS = {
     "hours": "hour recordings listened".split(),
-    "recordings": "recording seconds clicks whales noise".split() + [f"hz{c:.0f}" for c in listen.OCTAVES],
+    "recordings": "recording seconds clicks fit whales noise".split() + [f"hz{c:.0f}" for c in listen.OCTAVES],
     "whales": "recording whale first last bearing turn height clicks interval steady uneven loud low pulses depth range".split(),
     "minutes": "recording whale minute clicks interval bearing height loud depth range".split(),
     "slow": "recording begin end clicks gap scatter bearing loud low".split(),
@@ -42,6 +42,12 @@ def row(name, values, digits):
 def compass(angle):
     """0 along the arm of hydrophone 2, 90 along the other level arm. lander.azel counts from the other arm"""
     return far.turn(angle + 90)
+
+
+def fit(d, cal):
+    """Share of the loud clicks, in %, whose delays belong to a wave from afar that passes this array. If it is low, something is wrong with the array or with the clicks"""
+    loud = d[(d[:, 1] > 11.8) & (d[:, 7] > 0.4) & (d[:, 8] < far.KHZ)]
+    return 100 * np.mean(abs(np.linalg.norm(loud[:, 2:5].astype(float) @ cal["T"].T, axis=1) - 1) < 0.12) if len(loud) >= 40 else np.nan
 
 
 def middle(v):
@@ -100,7 +106,7 @@ def one(job):
         body = [pulses(z, t) for *_, t in whales]
     noise = noise[np.isfinite(noise)]
     sound = np.median(back, 0) if len(back) else np.full(len(listen.OCTAVES), np.nan)
-    out["recordings"].append(row(stamp, [len(noise), len(d), len(whales), middle(noise), *sound], [0, 0, 0, 1] + [0] * len(sound)))
+    out["recordings"].append(row(stamp, [len(noise), len(d), fit(d, cal), len(whales), middle(noise), *sound], [0, 0, 0, 0, 1] + [0] * len(sound)))
     trains = list(place.echoes(d[d[:, 8] < far.KHZ], cal)) if whales else []
     for i, (s, g, t) in enumerate(whales):
         own = d[np.searchsorted(d[:, 0], t.astype("f4"))]

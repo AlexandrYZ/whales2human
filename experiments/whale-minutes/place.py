@@ -16,16 +16,17 @@ from listen import far, lander
 from scipy import optimize
 
 LEAST = 8  # echoes in a minute
+DEEPEST = 1500  # m. Some recorders stand on a slope, and the whales beside them can be deeper than they are
 
 
 def fits(low, high, delay, bottom):
     """For heights (degrees) of clicks and echoes and delays (s): depth and range (m) that fit best, and by how much both heights are missed. Every depth has one distance
     that gives the delay, so only the depth is looked for."""
-    z = np.arange(2.0, bottom, 2.0)[None]
+    z = np.arange(2.0, DEEPEST, 2.0)[None]
     low, high, s = (np.asarray(v, float)[:, None] for v in (low, high, np.asarray(delay) * lander.C))
     way = (4 * bottom * z - s**2) / (2 * s)  # straight to the whale, the echo needs s more
-    sure = way > bottom - z
-    way = np.where(sure, way, bottom - z + 1)
+    sure = way > abs(bottom - z)
+    way = np.where(sure, way, abs(bottom - z) + 1)
     miss = np.stack([np.arcsin((bottom - z) / way), np.arcsin(np.minimum((bottom + z) / (way + s), 1))])
     miss = np.degrees(miss) - np.stack([low, high])
     k = np.where(sure, (miss**2).sum(0), 1e9).argmin(1)

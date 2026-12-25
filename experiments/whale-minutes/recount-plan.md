@@ -13,6 +13,11 @@ With a wrong vertical a whale that only dives or rises seems to move sideways, a
 - **Only the directions change.** They come from the shape in the makers' guide, and the vertical is the mast. A recorder that leans gets its lean from the echoes alone (`place.py lean`). We use it if there are 20 minutes with echoes from 8 recordings or more, if the lean is 3 degrees or more, and if both halves of the recordings agree within 4 degrees. No course, start or stop plays a part in this.
 - **Everything else stays:** the recordings, the clicks, the tracker by bearing alone (`far.tracks`, `start_stop.py`), the days left out, the scores and the limits.
 
+## Changed at 01:17 UTC the same day, still before any new course, start or stop
+
+- **Whales may be deeper than the recorder.** Some recorders stand on a slope beside deep water. `place.py` looked for whales between the surface and the recorder only, and made up a lean of 6 degrees at VAC2019-510 to explain the rest. Now it looks down to 1,500 m. We saw this in the echoes, on a sample of 25 to 40 recordings for each recorder.
+- **Which recorders are affected.** On the same sample the published vertical is 50 degrees off and upside down at HAT2018-501 and 77 degrees off at JAX2018-511. At the other two recorders of #1782 it is 7 and 11 degrees off.
+
 ## Steps
 
 1. **Are the clicks the same?** With the verticals of #2069 our clicks must give back 95% of the published rows of #1782 (same recording, same half minute, bearing within 3 degrees) at VAC and CHB, and 95% of the published starts and stops of #2069. If not, we look for the reason first and give no score.

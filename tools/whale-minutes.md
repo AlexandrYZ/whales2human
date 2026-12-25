@@ -38,7 +38,8 @@ duckdb.sql("select * from 'RELEASEURL/BLE2018-384.parquet' where recording = '20
 | Column | Meaning |
 | --- | --- |
 | `recording` | when it begins, UTC. The name in the archive has the number of the recorder in front of it |
-| `seconds`, `clicks`, `whales` | length, clicks with a direction, whales followed |
+| `seconds`, `clicks`, `whales` | length, clicks heard on all four hydrophones, whales followed |
+| `fit` | share of the loud clicks, in %, whose delays fit the array. Usually over 90. **Do not trust directions under 70** |
 | `noise` | background between 2 and 7.6 kHz, dB of full scale (recordings at 8 kHz: 1.4 to 3.7 kHz) |
 | `hz16` to `hz4096` | background in nine octaves around these frequencies, middle value of the minutes, dB of full scale |
 | `whale` | its number in this recording. It means nothing in another one |
@@ -65,13 +66,18 @@ duckdb.sql("select * from 'RELEASEURL/BLE2018-384.parquet' where recording = '20
 
 ## Which way is up? Some published directions were wrong
 
-A direction needs the shape of the array and its vertical. In [#1782](../theories/failed/shared-course-elsewhere.md) and [#2069](../theories/failed/start-stop.md) both were fitted to the clicks. But the shape is known: by the [guide of the makers](https://adeon.unh.edu/sites/default/files/user-uploads/Calibration%20Deployment%20Guide_FINAL_submission.pdf#page=33) three arms of 50 cm stand at right angles, one of them upright.
+A direction needs the shape of the array and its vertical. The shape is no secret: by the [guide of the makers](https://adeon.unh.edu/sites/default/files/user-uploads/Calibration%20Deployment%20Guide_FINAL_submission.pdf#page=33) three arms of 50 cm stand at right angles, one of them upright. @rskvazh found this for the project in [#1060](../theories/failed/adeon-3d-listener.md), @weals-theater tried it on twelve recorders in [#1152](../theories/current/adeon-onsets.md) and @yesetsissenov on the early ones in [#1524](../theories/current/adeon-codas.md). From a few recordings each it did not fit at CHB, HAT, JAX and VAC in one season, and later work fitted shape and vertical to the clicks instead. With all recordings the guide holds for 32 of 33.
 
-- **It fits 32 of 33 recorders.** The arms come out at 49 to 51 cm everywhere, one of AMAR700 at 46. At AMAR378 (Hatteras 2019 to 2020) hydrophones 3 and 4 are swapped. VAC2017-375 fits no shape and is not in the tables.
-- **The upright arm is upright, or we know how it leans.** A click and its echo off the surface come down in one upright plane. LEANTEXT
-- **At WRONGTEXT the published vertical was far off.**
+- **The arms** come out at 49 to 51 cm, one of recorder 2023 at 46.
+- **Two hydrophones are swapped** at HAT2019-378: 3 and 4. That is why the guide's shape failed there.
+- **Some recorders lean.** A click and its echo off the surface come down in one upright plane, so the echoes show where up is. LEANTEXT
+- **VAC2017-375 fits no such shape** and is not in the tables.
+
+Two pages used fitted verticals, [#1782](../theories/failed/shared-course-elsewhere.md) and [#2069](../theories/failed/start-stop.md). For most recorders they are right, some upside down, which only mirrors the bearings. WRONGTEXT
 
 WRONGTABLE
+
+RECOUNTTEXT
 
 ## Does it give the numbers published before?
 
