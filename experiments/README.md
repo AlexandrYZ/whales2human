@@ -237,6 +237,67 @@ Expect nine tests and first overall row beginning
 `verdict retire`. Errors are in metres. Use the case header for the
 per-call columns and the summary header for the aggregate rows.
 
+## Paired recent
+
+[T-2915 result](../theories/failed/paired-recent.md) · [Frozen plan](paired-recent-plan.md) · [Bahamas release check](paired-recent-archive.md)
+
+Use the [paired swing download](#paired-swing) with the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external directory D. Hashes checked. Python 3.13.18, NumPy
+2.5.5 and SciPy 1.18.1. No manual matching.
+
+```sh
+python3 -I experiments/test_paired_recent.py
+python3 -I experiments/paired_recent.py "$D" > "$D/recent.txt"
+grep -E '^(overall 123 |verdict)' "$D/recent.txt"
+```
+
+Expect five tests, first overall errors .28012 and .29473 m,
+seven reruns and `verdict retire`.
+
+For the extra comparison after scoring, use
+[the earlier replay](https://github.com/loglapa/whales2human/blob/2a984d90f1ea12d9f7dbd13c0734a658b43bac53/experiments/README.md#paired-spacing)
+in its own checkout with the same D. Join its main mixed cases
+by CSV lines. Expect 57 cases, eight groups and errors .43976,
+.40176, .37161, .36333 and .38357 m.
+
+```sh
+python3 -I - "$D/recent.txt" "$D/spacing.txt" <<'PY'
+from ast import literal_eval
+from collections import defaultdict
+import sys
+import numpy as np
+
+def cases(path):
+    for line in open(path):
+        if line.startswith("scenario ") and line.split()[1] != "main":
+            break
+        if line.startswith("case "):
+            yield line
+
+errors = {}
+for line in cases(sys.argv[1]):
+    pair = literal_eval(line[5:].split(" later_lines")[0])["lines"]
+    e = literal_eval(line.split(" errors ")[1].split(" gain ")[0])
+    errors[pair] = [e[k] for k in ("stale","stale_step","c","step","zero")]
+
+cells = defaultdict(lambda: defaultdict(list))
+for line in cases(sys.argv[2]):
+    r = line.split()
+    if r[1] == "A" or r[11] == "None":
+        continue
+    e = errors[int(r[2]), int(r[4])]
+    assert np.allclose(e[:2], [float(r[32]), float(r[34])])
+    cells[r[3], r[9]][r[10]].append(e)
+dates = defaultdict(list)
+for (tag, pos), groups in cells.items():
+    assert len(groups) == 2
+    dates[tag[:3]].append(np.mean([np.mean(g, axis=0) for g in groups.values()], axis=0))
+print(sum(len(g) for c in cells.values() for g in c.values()), len(cells))
+print(np.mean([np.mean(d, axis=0) for d in dates.values()], axis=0))
+PY
+```
+
 ## Paired context
 
 [T-2670 result](../theories/failed/paired-context.md) · [Frozen plan](paired-context-plan.md) · [Azores archive replay](paired-context-archive.md)
