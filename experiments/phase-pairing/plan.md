@@ -71,3 +71,28 @@ After seeing that separate phase cutoffs by minute could recover at most 181/654
 First allow a cutoff on the difference of winner and runner-up instead of the winner. Then give an oracle every acceptance rule weakly increasing with winner score and weakly decreasing with runner-up score. It may choose a different rule by minute, even after seeing the correct answers. Require a common rule in each minute for both positive and negative trials. No features besides these two scores and minute. It must still select the unique winner or abstain. Ties cannot earn credit or cost a false acceptance. On each track maximize correct answers at the same floor(0.15 n) false budget, where n is the number of groups. Report phase, level, shape and late-only scores on all groups. No change in any earlier verdict, even if a broader rule can now meet the criterion with hindsight.
 
 For each positive trial in which the true option wins, form a benefit point (winner,runner-up). Ignore incorrect or tied positive choices since they cannot earn credit and there is no penalty. A negative trial with a unique winner gives a cost point. At each distinct winner value, an allowed rule accepts a prefix of the distinct runner-up values in ascending order, including the option to accept none. This prefix cannot shrink as the winner increases. Use dynamic programming in ascending winner order with the best correct count for each prefix and false budget. Before adding a score group take the cumulative maximum over prefixes. Accumulate rewards and costs up to each chosen prefix, adding all ties at once. Finally combine per-minute options under the track budget as before. Check against all small monotone decision regions on artificial tied data. Verify the broader class never gives a worse bound than either single cutoff. A failure excludes the stated family of acceptance rules on these observed scores. It cannot rule out changing which candidate wins or using other information.
+
+## Rounding audit after review, 25 December 2026
+
+[The independent recount by @GusevV1987](https://github.com/DenisSergeevitch/whales2human/pull/2838#issuecomment-8070834333)
+reported 405–409 links for 303/304 and an integer-lag limit of 239 rather than 238
+under one reading of nearest-even rounding. This is a reproduction on the same 7 July
+and 19 August recordings. No new encounter or timing label. We know their result.
+If the detector peak is a half-integer but the value from steps 1 and 4 is below it,
+the two rounding sites can explain the difference even with identical links.
+
+Before rerunning, retain the original counts and compare three readings on each
+machine's own link list. Do not change the sweep, color, timing, pairing or minute
+selection. First use the declared calculation. Then round the detector's native
+block-local peak to nearest even before conversion to seconds and float32 delays,
+adding the block start in samples. The third check changes only the 275 m early
+pick on 303/304 at 7539.6538 s (200 m time within 0.0001 s, require a unique match)
+to the native reading, keeping everything else as in the first. If absent or ambiguous,
+report that fact. Do not identify this pick by row number on another reconstruction.
+For this pick show the native value, the stored result and the difference from
+73632247.5 samples using exact arithmetic on the stored binary inputs.
+Count changed integer picks by track. Use the same exclusions and recompute thresholds,
+integer-lag counts and continuous-lag bounds under each reading. Report if the limit
+reaches half the correct assignments at the original 15% false budget. Keep a changed
+link count visible as a diagnostic only. Do not select an implementation to recover
+a preferred score.
