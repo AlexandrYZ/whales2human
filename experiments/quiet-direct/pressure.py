@@ -119,7 +119,7 @@ def lead(gap, deep, error, box, step=0):
         return None
     allowance = j1 * F(length * c1, 2 * H0)
     w0, w1 = (Z0 - allowance) / (j1 - g0), (Z1 + allowance) / (j0 - g1)
-    if step == 2:
+    if step >= 2:
         q = j1 * F(c1, 2 * H0)
         w1 = min(w1, length * root(1 + q * q, True) / (j0 - g1))
     bottom0, bottom1 = max(0, h0 - g1 * w1), min(H1, h1 - g0 * w0)
@@ -133,6 +133,22 @@ def lead(gap, deep, error, box, step=0):
     return a0 / (p1 + root(p1 * p1 - a0 / k1, True)), a1 / (
         p0 + root(p0 * p0 - a1 / k0, False)
     )
+
+
+def latest(b, s, deep, error, box):
+    """Latest physical direct time on the clock of the shallow hydrophone."""
+    (water, _), depths, _, length, (_, speed) = box
+    j = deep - 2 * error
+    q = (deep + 2 * error) * F(speed, 2 * water)
+    m = length * root(1 + q * q, True)
+
+    def corner(h, first):
+        gap = s + error - first
+        assert j > gap
+        minimum = (1 - F(h, water)) * (h * (j - gap) / m - gap)
+        return first - minimum
+
+    return max(corner(h, x) for h in depths for x in (b - error, b + error))
 
 
 def compare(marks, pressure, step):
@@ -172,7 +188,16 @@ def compare(marks, pressure, step):
                     print("no geometric bound")
                     continue
                 lo, hi = span
-                direct = window(b - hi - 2 * e, b - lo + 2 * e)
+                upper = b - lo + 2 * e
+                if step == 3:
+                    physical = latest(b, s, t - y, e, box)
+                    assert (
+                        latest(b + 7, s + 7, (t - 11) - (y - 11), e, box)
+                        == physical + 7
+                    )
+                    upper = min(upper, physical + e)
+                direct = window(b - hi - 2 * e, upper)
+                assert direct
                 bottom = window(b - e, b + e)
                 print(
                     "lead ms",
@@ -209,7 +234,12 @@ if __name__ == "__main__":
     print("ticks", refined.astype(float).tolist())
     constructions(refined)
     for step, method in enumerate(
-        ("original", "shared depth", "shared depth and displacement")
+        (
+            "original",
+            "shared depth",
+            "shared depth and displacement",
+            "shared timestamp",
+        )
     ):
         print(method)
         compare(refined, pressure, step)

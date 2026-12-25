@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from pressure import BROAD, lead
+from pressure import BROAD, lead, latest
 
 
 def run(step, after):
@@ -21,17 +21,21 @@ def run(step, after):
     images = np.stack([2 * water - depth, -depth])
     shallow = np.hypot(x, h - images) / c
     deep = np.hypot(x - off, h + z - images) / c
-    actual = shallow[0] - np.hypot(x, h - depth) / c
+    direct = np.hypot(x, h - depth) / c
+    actual = shallow[0] - direct
     shape = (mask.sum() if after else n, 4)
     noise = rng.uniform(-0.000125, 0.000125, shape)
     observed = np.vstack([shallow, deep]).T[mask] + (noise if after else noise[mask])
     tested = errors = 0
-    for row, true in zip(observed, actual[mask]):
+    for row, true, arrival in zip(observed, actual[mask], direct[mask]):
         b, s, y, t = map(F, row)
         span = lead(s - b, t - y, F(125, 1000000), BROAD, step)
         if span is not None:
             tested += 1
-            errors += int(not (float(span[0]) <= true <= float(span[1])))
+            valid = float(span[0]) <= true <= float(span[1])
+            if step == 3:
+                valid &= arrival <= float(latest(b, s, t - y, F(125, 1000000), BROAD))
+            errors += int(not valid)
     print(
         "step",
         step,
@@ -52,6 +56,6 @@ def run(step, after):
 
 
 if __name__ == "__main__":
-    for step in (0, 1, 2):
+    for step in (0, 1, 2, 3):
         run(step, False)
     run(0, True)
