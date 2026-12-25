@@ -3,6 +3,8 @@
     python3 -I check.py LISTS part ...     parts: bytes sizes trace cross planted (default: all)      Needs numpy and scipy.
     python3 -I check.py cleared CLEARED REPEATED      the size look on T-2700's own case and on the lists it has cleared
     python3 -I check.py row LISTS                     the one row that the size look raises, file by file
+    python3 -I check.py decoy LISTS [collection ...]  added at the revision of 25 December 2026: how many such rows come up by chance
+    python3 -I check.py more LISTS SECOND             added at the revision: side facts quoted on the page. SECOND = lists of the second bucket (list.py)
 
 Differences from the scorer: rows of like sizes are found with a k-d tree on whole rows, with no limit on the number of chance rows, so nothing can break off.
 A file can add at most log10(101) = 2.004 of evidence, so no row shorter than needed/2.004 files can count: that is the shortest row looked for.
@@ -75,8 +77,9 @@ def evidence(s):
     return out
 
 
-def rows_alike(lists):
-    """Every row of like sizes with enough evidence in both places: [(files, evidence, list a, place a, list b, place b, direction, days apart)], evidence needed, shortest row"""
+def rows_alike(lists, off=0):
+    """Every row of like sizes with enough evidence in both places: [(files, evidence, list a, place a, list b, place b, direction, days apart)], evidence needed, shortest row.
+    With off (added at the revision, for `decoy`) the second size must be off bytes larger, to within the same 4,096: then no row can be a copy."""
     n = sum(len(x[1]) for x in lists)
     need = 2 * np.log10(n) + 3
     w = int(np.ceil(need / np.log10(101)))
@@ -96,9 +99,9 @@ def rows_alike(lists):
     tree, good = cKDTree(win, leafsize=32, balanced_tree=False), {}
     for sg in (1, -1):
         for z in range(0, len(ask), 2000):
-            hit = tree.query_ball_point(asked[z:z + 2000, ::sg], TOL, p=np.inf)
+            hit = tree.query_ball_point(asked[z:z + 2000, ::sg] + off, TOL, p=np.inf)
             m = np.array([len(h) for h in hit])
-            if m.sum() == len(m) and sg > 0:                  # each row finds only itself
+            if m.sum() == len(m) and sg > 0 and not off:                  # each row finds only itself
                 continue
             a, b = np.repeat(ask[z:z + 2000], m), first[np.concatenate([np.asarray(h, int) for h in hit])] if m.sum() else np.empty(0, int)
             a, b = a[a != b] if sg > 0 else a, b[a != b] if sg > 0 else b
@@ -111,7 +114,7 @@ def rows_alike(lists):
                 i = np.flatnonzero(open_)
                 x, y = a[i] - lo[i] - 1, b[i] - sg * (lo[i] + 1)
                 ok = (x >= 0) & (y >= 0) & (y < len(s))
-                ok[ok] = np.abs(s[x[ok]] - s[y[ok]]) <= TOL
+                ok[ok] = np.abs(s[x[ok]] + off - s[y[ok]]) <= TOL
                 ok &= (own[np.maximum(x, 0)] == own[a[i]]) & (own[np.clip(y, 0, len(s) - 1)] == own[b[i]]) & (s[np.maximum(x, 0)] >= 0)
                 lo[i[ok]] += 1
                 open_[i[~ok]] = False
@@ -120,7 +123,7 @@ def rows_alike(lists):
                 i = np.flatnonzero(open_)
                 x, y = a[i] + hi[i], b[i] + sg * hi[i]
                 ok = (x < len(s)) & (y >= 0) & (y < len(s))
-                ok[ok] = np.abs(s[x[ok]] - s[y[ok]]) <= TOL
+                ok[ok] = np.abs(s[x[ok]] + off - s[y[ok]]) <= TOL
                 ok &= (own[np.minimum(x, len(s) - 1)] == own[a[i]]) & (own[np.clip(y, 0, len(s) - 1)] == own[b[i]]) & (s[np.minimum(x, len(s) - 1)] >= 0)
                 hi[i[ok]] += 1
                 open_[i[~ok]] = False
@@ -130,7 +133,7 @@ def rows_alike(lists):
             for i in np.flatnonzero((ev >= need) & (ev >= m)):
                 if own[x[i]] == own[y0[i]] and abs(x[i] - y0[i]) < m[i]:
                     continue                                  # a row beside itself
-                k = (min(x[i], y0[i]), max(x[i], y0[i]), m[i], sg)
+                k = (x[i], y0[i], m[i], sg) if off else (min(x[i], y0[i]), max(x[i], y0[i]), m[i], sg)
                 p, q = k[0], k[1] if sg > 0 else k[1] + m[i] - 1
                 good[k] = int(m[i]), float(ev[i]), int(own[p]), int(at[p]), int(own[q]), int(at[q]), sg, abs(t[p] - t[q]) / DAY
     return sorted(good.values(), reverse=True), need, w
@@ -293,8 +296,56 @@ def row(folder):
     print("evidence of its pieces of 8 files, place a:", *[f"{ea[k:k + 8].sum():.1f}" for k in range(i, i + 7)])
 
 
+def decoy(folder, *which):
+    """How many rows come up by chance? The look at sizes again, asking for sizes that differ by 10,000, 20,000 ... 100,000 bytes. A copy cannot answer that.
+    At a shift each two places are asked twice (a larger than b, b larger than a), so half of the count is compared with the real look."""
+    d = load(folder)
+    print("\nDECOY. Rows over a day apart when sizes must differ by a fixed step\ncollection\tno step\t" + "\t".join(str(i * 10000) for i in range(1, 11)) + "\tmean of the ten, halved")
+    for c in which or d:
+        L = split({q: v[:3] for q, v in d[c].items()})
+        n = [sum(not x[7] < 1 for x in rows_alike(L, i * 10000)[0]) for i in range(11)]
+        print(c, *n, f"{np.mean(n[1:]) / 2:.2f}", sep="\t", flush=True)
+
+
+def more(folder, second):
+    """Side facts that the result page quotes: split folders, the size look without the split, times of day at Palmyra, clocks before 2004, the second bucket."""
+    d = load(folder)
+    print("\nMORE. Folders whose sizes repeat after p files, so that every p-th file makes a list of its own\ncollection\tfolder\tp\tfiles")
+    cut = {}
+    for c in d:
+        n = collections.Counter(x[0] for x in split({q: v[:3] for q, v in d[c].items()}))
+        for q, p in n.items():
+            if p > 1:
+                cut.setdefault(c, []).append(q)
+                print(c, q.split("/")[-2], p, len(d[c][q][1]), sep="\t")
+    for c in cut:
+        r, need, w = rows_alike([(q, *v[:3]) for q, v in d[c].items()])
+        print(f"the look at sizes in {c} without the split: rows over a day apart {sum(not x[7] < 1 for x in r)}, within a day {sum(x[7] < 1 for x in r)}", flush=True)
+    L = [v[0] for q, v in d["PIPAN, 200 kHz"].items() if "palmyra" in q and len(v[0]) > K + 1]
+    a, b = (np.concatenate([t[:len(t) - K - 1:step] for t in L]) / 3600 % 24 for step in (K, 1))
+    print(f"Palmyra at 200 kHz: of all pairs of a piece and a place, {np.mean([np.mean(np.abs((b - x + 12) % 24 - 12) <= 1) for x in a]):.3f} start within an hour of the same time of day")
+    for c in d:
+        for q, v in d[c].items():
+            i = np.flatnonzero(v[0] < 1072915200)
+            if len(i):
+                print("clock before 2004:", c, q.split("/")[-2], [v[2][j] for j in i], "next file", v[2][i[-1] + 1])
+    a = {(n, s, m) for v in d["DCLDE 2022"].values() for n, s, m in zip(v[2], v[1], v[3])}
+    b = {(r[0].rsplit("/", 1)[1], float(r[1]), r[2]) for p in glob.glob(os.path.join(second, "*.csv.gz")) for r in csv.reader(gzip.open(p, "rt")) if r[0].endswith(".flac")}
+    print(f"DCLDE 2022: {len(a)} files, second bucket {len(b)}, same name, size and MD5 {len(a & b)}, only in the second", sorted(x[0] for x in b - a))
+    place = lambda n: re.sub("[^a-z]", "", re.split(r"\d{6}_\d{6}|\d{8}", n.lower())[0])[:4]
+    starts = collections.defaultdict(set)
+    for v in d["PIPAN, 200 kHz"].values():
+        for t, n in zip(v[0], v[2]):
+            starts[t].add(place(n))
+    print("PIPAN: files at 10 kHz with a file at 200 kHz of the same start and the same first four letters of the name:", sum(place(n) in starts.get(t, ()) for v in d["PIPAN, 10 kHz"].values() for t, n in zip(v[0], v[2])))
+
+
 if sys.argv[1] == "row":
     row(sys.argv[2])
+elif sys.argv[1] == "more":
+    more(*sys.argv[2:])
+elif sys.argv[1] == "decoy":
+    decoy(*sys.argv[2:])
 elif sys.argv[1] == "cleared":
     cleared(*sys.argv[2:])
 else:

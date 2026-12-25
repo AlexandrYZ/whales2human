@@ -96,3 +96,24 @@ AMAR384.9.20151005T110345Z.flac	9405236	AMAR383.9.20151212T180759Z.flac	9405574	
 AMAR384.9.20151005T112345Z.flac	9395323	AMAR383.9.20151212T174759Z.flac	9396179	-856	1.31	1.31	441251	5.3%
 evidence 15.5 and 15.9
 evidence of its pieces of 8 files, place a: 8.2 7.9 8.2 8.4 8.6 8.9 9.3
+
+ADDED AT THE REVISION OF 25 DECEMBER 2026 (check.py more LISTS SECOND, check.py decoy LISTS "ESRF, 250 kHz" "PIPAN, 200 kHz")
+
+MORE. Folders whose sizes repeat after p files, so that every p-th file makes a list of its own
+collection	folder	p	files
+PIPAN, 10 kHz	pipan_phr_a_02	8	878
+PIPAN, 10 kHz	pipan_saipan_03	20	222
+PIPAN, 10 kHz	pipan_saipan_05	20	240
+PIPAN, 10 kHz	pipan_saipan_06	20	282
+PIPAN, 10 kHz	pipan_tinian_03	20	301
+PIPAN, 10 kHz	pipan_tinian_06	20	297
+the look at sizes in PIPAN, 10 kHz without the split: rows over a day apart 0, within a day 0
+Palmyra at 200 kHz: of all pairs of a piece and a place, 0.084 start within an hour of the same time of day
+clock before 2004: PIPAN, 200 kHz pipan_palmyra_ns_07_200 ['Palmyra_NS_07_000101_041351.x.flac', 'Palmyra_NS_07_000101_064102.x.flac', 'Palmyra_NS_07_000101_091102.x.flac'] next file Palmyra_NS_07_090531_074230.x.flac
+DCLDE 2022: 26332 files, second bucket 26333, same name, size and MD5 26332, only in the second ['1705_20171201_032145_428.flac']
+PIPAN: files at 10 kHz with a file at 200 kHz of the same start and the same first four letters of the name: 46810
+
+DECOY. Rows over a day apart when sizes must differ by a fixed step
+collection	no step	10000	20000	30000	40000	50000	60000	70000	80000	90000	100000	mean of the ten, halved
+ESRF, 250 kHz	1	2	0	0	0	0	0	2	0	0	0	0.20
+PIPAN, 200 kHz	0	0	0	0	0	0	0	0	0	0	0	0.00
