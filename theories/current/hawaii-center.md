@@ -203,8 +203,8 @@ median over the 10 ms cells of a file.
   in a row, 03:50 to 03:53, pilot included. At the expected time the
   pulse on phone 3 has under 20% of its size on phone 2 in **444 of 578**
   tests. On phone 1 the median is 83%. The fault came and went: 65 tests
-  match the spacing, and there the median size is 95%. At 05:26 on the
-  same day we found no leak and normal levels.
+  match the spacing, and there the median size is 95%. In the first
+  4 s of a file at 05:26 we found no leak and no weak phone.
 - **It carried a copy of phone 2.** In the 240 near-zero matches the
   size at exactly zero delay is .17, .16 and .17 of phone 2 in the three
   minutes. At 500 kHz phone 3 follows phone 2 there by about 4.5 µs (90%
@@ -215,13 +215,13 @@ median over the 10 ms cells of a file.
 - **The leak runs both ways.** Phone 3 has loud bursts. In the 10 ms
   cells where it is over ten times its median level, phone 2 carries
   .17, .17 and .16 of it, and phone 1 .17, .17 and .14. A leak in either
-  direction sets off the quiet-stretch warning above.
+  direction can set off the quiet-stretch warning above.
 - **Without the copy the near-zero answer goes away.** As in the recount,
   we took 15% of phone 2 off phone 3 and ran the frozen match again.
   **Ten of the 240** near-zero matches are left, and 15 tests that had
   another answer become near zero. The subtraction makes these 15: there
-  phone 3 had almost no copy (−.18 to .06), so an upside-down one is left,
-  and the match ignores the sign. Together they are most likely the 25 in
+  phone 3 had no upright copy above .06 (−.18 to .06), so an upside-down
+  one is left, and the match ignores the sign. Together they are most likely the 25 in
   the recount, which says that they were left of the 240. Taking the same
   15% off 50 ms too late leaves 204 of 240. Matches on the spacing do not
   rise (65 before, 61 after), because the pulse itself is missing on
@@ -234,9 +234,8 @@ October outside the pilot phone 3 follows it in **441 of 442** tests.
 
 A leak alone does not make the near-zero answer. On July 19 at 00:40
 phones 2 and 3 share more noise than in any other file (correlation .51),
-yet 57 of 62 tests follow the spacing. On July 23 it is .46 between
-phones 1 and 2, and 5 of 5 follow. It takes a leak and a missing pulse.
-The shared noise of July 19 likely explains the whole seconds near zero
+yet 57 of 62 tests follow the spacing. It takes a leak between phones 2
+and 3 and a missing pulse on phone 3. The shared noise of July 19 likely explains the whole seconds near zero
 in [the last section](#seconds-and-short-pulses-can-disagree).
 
 **When to be careful.** Check the levels of phones 1, 2 and 3 before
@@ -287,9 +286,10 @@ listed by @sergey-nechaev and equal to our own.
   the expected delay, or the value at exactly zero. "Under 20%" and the
   medians also ignore the sign. The table keeps it.
 - **Sign.** On phone 1 the pulse is upside down against phone 2 in all
-  578 tests of July 16. This changes with the date: upside down in all
-  tests from July 11 to 16 and on August 28, upright on July 19 and 23
-  and in September and October. That is the equipment, not the whale.
+  578 tests of July 16. This follows the array in use: upside down in all
+  tests with the array of July 11 to 16 and August 28, upright in all
+  tests with the three others (July 19 and 23, September, October). That
+  is the equipment, not the whale.
 - **Delay at 500 kHz.** The 240 pulses again on the 500 kHz signal, with
   a window of 400 samples, within ±120 µs of zero, and a parabola through
   the best three values.
