@@ -4,11 +4,11 @@ paired, marked in target, marked in both 116 46 46
 116 70 min after 70 1.0362320739614146 reach 1.33 56 releases 0
 removed, retained observed, expected, ratio 0 116 48.351624775 2.3990920789072905
 removed, retained observed, expected, ratio 55 61 45.61361900625 1.3373198910536293
-last removed: tag, other row/time, wearer row/time, mass 061b 774 16707.3569 775 16707.4403 0.075
+last removed: tag, other row, wearer row, mass 061b 774 775 0.075
 removed, retained observed, expected, ratio 56 60 45.53861900625 1.317563011556526
-last removed: tag, other row/time, wearer row/time, mass 061b 782 16719.7198 783 16719.7783 0.075
+last removed: tag, other row, wearer row, mass 061b 782 783 0.075
 removed, retained observed, expected, ratio 70 46 44.39160025625 1.0362320739614146
-last removed: tag, other row/time, wearer row/time, mass 085a 1885 20621.6538 1884 20621.5148 0.09375
+last removed: tag, other row, wearer row, mass 085a 1885 1884 0.09375
 min exact 7360000000/7102656041
 tied at crossing 20
 certificate: other row numbers, header = 1 [20, 31, 33, 94, 112, 117, 142, 172, 237, 242, 247, 328, 345, 358, 383, 420, 514, 515, 521, 565, 587, 593, 596, 723, 749, 772, 774, 782, 854, 863, 1185, 1193, 1850, 1889, 1927, 1941, 2045, 2246, 2251, 2279, 2585, 2840, 3084, 3089, 3112, 3124, 3126, 3130, 3131, 3199, 3217, 3298, 3301, 3464, 3516, 3715]
@@ -41,9 +41,9 @@ paired, marked in target, marked in both 116 46 46
 116 70 min after 70 1.0362320726483722 reach 1.33 56 releases 0
 removed, retained observed, expected, ratio 0 116 48.351624875 2.3990920739455293
 removed, retained observed, expected, ratio 55 61 45.6136190625 1.3373198894044673
-last removed: tag, other row/time, wearer row/time, mass 061b 774 16707.3569 775 16707.4403 0.075
+last removed: tag, other row, wearer row, mass 061b 774 775 0.075
 removed, retained observed, expected, ratio 56 60 45.5386190625 1.3175630099290518
-last removed: tag, other row/time, wearer row/time, mass 061b 782 16719.7198 783 16719.7783 0.075
+last removed: tag, other row, wearer row, mass 061b 782 783 0.075
 removed, retained observed, expected, ratio 70 46 44.3916003125 1.0362320726483722
-last removed: tag, other row/time, wearer row/time, mass 085a 1885 20621.6538 1884 20621.5148 0.09375
+last removed: tag, other row, wearer row, mass 085a 1885 1884 0.09375
 min exact 147200000/142053121

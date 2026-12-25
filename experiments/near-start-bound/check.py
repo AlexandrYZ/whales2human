@@ -160,8 +160,8 @@ def optimum(rows, S, verbose=False):
             if j:
                 r = movable[j-1]
                 w = r.partners[0]
-                print("last removed: tag, other row/time, wearer row/time, mass",
-                      r.call.tag, r.call.key, r.call.start/S, w.key, w.start/S, r.mass/(16*S))
+                print("last removed: tag, other row, wearer row, mass",
+                      r.call.tag, r.call.key, w.key, r.mass/(16*S))
         print("min exact", ratios[k])
     assert k == len(movable)
     return movable, cut
