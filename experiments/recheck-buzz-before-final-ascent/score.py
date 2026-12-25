@@ -1,4 +1,4 @@
-"""Replay the preregistered depth onset reconstruction and forecast."""
+"""Replay the preregistered depth landmark reconstruction and forecast."""
 
 import argparse
 from collections import Counter, defaultdict
@@ -45,7 +45,7 @@ def table(path):
         yield from csv.DictReader(file)
 
 
-def surface_onset(depth, drop):
+def depth_departure_landmark(depth, drop):
     """Use only the positive-down trajectory, with block-end stamps."""
     if not len(depth):
         return None, "no_surface"
@@ -116,7 +116,7 @@ def collect(root):
             depth_audit["nonfinite"] += 1
             continue
         blocks = np.median(z[:len(z) // HZ * HZ].reshape(-1, HZ), axis=1)
-        results = {drop: surface_onset(blocks, drop) for drop in DROPS}
+        results = {drop: depth_departure_landmark(blocks, drop) for drop in DROPS}
         depth_audit[results[15][1]] += 1
         sources[key] = (path, z)
         onsets[key] = {drop: result[0] for drop, result in results.items()}
@@ -297,8 +297,8 @@ def comparison(issues, onsets, drop, misses=None):
 
 def synthetic():
     profile = np.r_[np.full(30, 200.), 200 - 2 * np.arange(1, 101), np.zeros(15)]
-    assert surface_onset(profile, 15) == (8, "dated")
-    assert surface_onset(profile[:130], 15) == (None, "no_surface")
+    assert depth_departure_landmark(profile, 15) == (8, "dated")
+    assert depth_departure_landmark(profile[:130], 15) == (None, "no_surface")
     assert first_trigger(list(enumerate(map(Decimal, ["0", ".08", ".14", ".20", ".26"]), 1)))[0][0] == Decimal(".26")
     assert first_trigger([(1, Decimal("0")), (3, Decimal(".03"))])[1] == "invalid_clicks"
     assert first_trigger([(1, Decimal("0")), (2, Decimal(".07"))])[1] == "no_trigger"
