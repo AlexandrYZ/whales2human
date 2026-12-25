@@ -105,3 +105,34 @@ Lifts are the median of 200 trials, with the 10 to 90% range. "Swings 3 times" m
     python3 -I experiments/gathering-width/score.py DATA_FOLDER
 
 DATA_FOLDER holds the unpacked folders `AmericanOffshoreWhalingLogbookData`, `MauryLogbookData` and `CoMLLogbookData`. Needs numpy.
+
+## Notes after the score, 25 December 2026
+
+Everything above is as published before the score, commit `6f440298c`. The score was run at 23:42 UTC on 24 December. @DenisSergeevitch [asked for these notes](https://github.com/DenisSergeevitch/whales2human/pull/2778#pullrequestreview-6502239581) at 00:05 UTC on 25 December, to be added before the score. It had already been run. **No rule was changed.**
+
+**Earlier looks at these logs, missing above.**
+
+| Study | What it shares with this one | What was known from it |
+| --- | --- | --- |
+| [#2772](https://github.com/DenisSergeevitch/whales2human/pull/2772), same owner, scored at 23:04 UTC on 24 December, 35 minutes before this plan | The Census of Marine Life logs (nearly the same voyages and whale entries: here 195 voyages and 2,707 of the 13,042 sperm whale days) and the same table of ships that spoke. The Maury rows of the same main file, only to say how good a place was | Ships met whales on 7% more of the three days after a talk than of the three days before. For sperm whales alone 374 days before and 429 after. One ship's own days, never two ships |
+| [T-2425](../whaler-nearby-sightings/README.md) of @SeiOkami, published | North Pacific part of the Maury and Census logs | Another voyage within 250 km, 1 to 7 days off, reported sperm whales in 28 of 118 windows after a strike, and in 28 of 118 before it |
+
+Neither gives a lift for two ships on one day, and neither was used to set a threshold. But "no joint sighting" above was true only of this study: T-2425 had shown that ships within 250 km often report sperm whales in the same week.
+
+**Rules that stood only in the program** ([pairs.py](pairs.py), [score.py](score.py)).
+
+- *Written down that day* means position code `LL` or `LI` (latitude logged, longitude logged or worked out). If both older archives give a code for a ship and day, the one of Maury counts.
+- Distance: 111.2 km for a degree of latitude. East to west the same, times the cosine of the mean latitude of the two ships.
+- 95% limits of a single lift are taken on its logarithm, limits of a difference of lifts on the plain scale.
+- Pairs that a log says met are dropped within 3 days of the meeting **only if the two ship-days are at most 3 days apart**. The text above does not say so. Dropped at every number of days apart ([review_checks.py](review_checks.py), part 1):
+
+| | As scored | Other reading |
+| --- | ---: | ---: |
+| Near, same day over 20 to 40 days off | 494 met, 1.43 | 492 met, 1.42 |
+| Far, the same | 334 met, 1.23 | 333 met, 1.23 |
+| Near, 20 to 40 days off over two years off | 3,621 met, 1.09 | 3,506 met, 1.10 |
+| Verdicts | no answer, short | the same |
+
+**"Not wide"** is to be read as "no regions whose rate swings 2.2 times or more within weeks". Regions that swing 1.8 times still give it in 22% of trials.
+
+**Prior work not cited above.** [Whitehead 1996](https://doi.org/10.2307/5778) and [Jaquet and Whitehead 1999](https://aquaticmammalsjournal.org/wp-content/uploads/2009/12/25-01_Jaquet.pdf) on how feeding success varies with time and distance. Compared on the [result page](../../theories/current/gathering-width.md#why-ask).
