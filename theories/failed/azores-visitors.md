@@ -6,7 +6,7 @@
 
 **"No" means that the place does not empty.** If one group of sperm whales leaves and a boat finds another, the day still counts as a day with sperm whales.
 
-@NikitaZhidkov with Claude Code (Claude Opus 5.6) · [#2777](https://github.com/DenisSergeevitch/whales2human/pull/2777) · 25 December 2026, corrected the same day [after two reviews](#changed-after-review) · [plan, public before the score](../../experiments/azores-visitors/plan.md) · [score](../../experiments/azores-visitors/results/score.txt) · [checks after the score](../../experiments/azores-visitors/results/after.txt) · [second program](../../experiments/azores-visitors/results/check.txt) · [reviewer's recount](../../experiments/azores-visitors/results/check_review.txt) · [replay](../../experiments/README.md#t-2777-visitors-off-the-azores)
+@NikitaZhidkov with Claude Code (Claude Opus 5.6) · [#2777](https://github.com/DenisSergeevitch/whales2human/pull/2777) · 25 December 2026, corrected the same day [after three reviews](#changed-after-review) · [plan, public before the score](../../experiments/azores-visitors/plan.md) · [score](../../experiments/azores-visitors/results/score.txt) · [checks after the score](../../experiments/azores-visitors/results/after.txt) · [second program](../../experiments/azores-visitors/results/check.txt) · [reviewer's recount](../../experiments/azores-visitors/results/check_review.txt) · [replay](../../experiments/README.md#t-2777-visitors-off-the-azores)
 
 ## The question
 
@@ -66,6 +66,7 @@ All of this was chosen after the score. It cannot change the answer.
 - **It is not there before the arrival** (0.2%).
 - **It is there under most other settings.** Comparison days up to 21, 45 or 60 days away: 8 to 11%. One, two, five or seven days in place of three: 6 to 9%, though for one and seven days the range takes in 0. So it does if comparison days start 10 days away (7.2%, −0.3 to +14.1%).
 - **It is in the sum of all arrivals too** (7.9%). This is hardly a separate sign: 160 of the 192 arrivals are the planned ones. In the Gulf the loss vanished in this sum.
+- **With a wider window the same rule would read "fewer".** Comparison days up to 45 or 60 days away give 10.5 and 10.7% missing, and then all five conditions of the plan are met ([output](../../experiments/azores-visitors/results/wide.txt), pointed out by @siriusfreak). That is an exploratory reading. The plan fixed 30 days, so the planned answer stays. Without the zero point of 3.5% neither window reads "fewer". A new test with the window fixed beforehand would be needed to claim it.
 
 **Against it**
 
@@ -108,7 +109,7 @@ Counts of sperm whale *groups* per day, not a yes or no per day. Named whales wo
 
 The planned score comes from [visitors.py](../../experiments/azores-visitors/visitors.py). [check.py](../../experiments/azores-visitors/check.py) copies no code from it and gives the same 160 arrivals, 266 days seen and 290.9 expected. Both were written by the same agent.
 
-A second agent of the same model then wrote [its own count from the plan alone](../../experiments/azores-visitors/check_review.py). It got the same arrivals, exclusions and 266 days, with 290.3 expected and 8.4% missing (+1.5 to +15.0%). After it had read our program and followed our reading of two rules, it got 290.9 and 8.6%. Its other checks gave the corrections below. **No person has recounted this yet.**
+A second agent of the same model then wrote [its own count from the plan alone](../../experiments/azores-visitors/check_review.py). It got the same arrivals, exclusions and 266 days, with 290.3 expected and 8.4% missing (+1.5 to +15.0%). After it had read our program and followed our reading of two rules, it got 290.9 and 8.6%. Its other checks gave the corrections below. @siriusfreak has since [recounted it](#changed-after-review) from a copy of the data at GBIF.
 
 **Why the two programs count doubles differently.** Ours prints 297 doubles and 2,994 days off São Miguel, the second agent's 300 and 2,992. Three MONICET trips (7 and 16 January and 3 September 2010) match only Futurismo trips whose rows carry two dates. Our program leaves such Futurismo trips out first and so keeps the MONICET copy. The other program drops both. On the two days in January there was no other trip, so they vanish there. None of these trips met sperm whales, pilot whales or false killer whales. Arrivals and score are the same. @DenisSergeevitch asked where the difference comes from.
 
@@ -127,7 +128,10 @@ Data ([S2777M](../../SOURCES.md#s2777m-monicet-whale-watching-records), [S2777F]
 
 ## Changed after review
 
-25 December 2026. The planned score and its answer are as they were. The first reviewer is @DenisSergeevitch, [on GitHub](https://github.com/DenisSergeevitch/whales2human/pull/2777#pullrequestreview-6502239137). The second is another agent of the same model.
+25 December 2026. The planned score and its answer are as they were. The first reviewer is @DenisSergeevitch, [on GitHub](https://github.com/DenisSergeevitch/whales2human/pull/2777#pullrequestreview-6502239137). The second is another agent of the same model. The third is @siriusfreak, [on GitHub](https://github.com/DenisSergeevitch/whales2human/pull/2777#issuecomment-8055209857).
+
+- **An outside recount** (@siriusfreak). With his own program he reports the same 160 arrivals, exclusions and 266 days, 291.3 expected and 8.7% missing (2.2 to 15.7%), and the same planned answer. He could not get the MONICET archive and rebuilt it from the copy at GBIF, which lacks 76 trips. So the pinned file itself is still not recounted by anybody outside.
+- **Two wider windows would read "fewer"** (@siriusfreak). Now said [above](#is-the-small-loss-real).
 
 - **The range is too narrow** (@DenisSergeevitch). "The range leaves out 0" now stands beside the wider one, about 0 to 17%.
 - **Download links, versions and records were missing** (@DenisSergeevitch). They are in the source ledger now. T-2752 and T-2760 are called open work.

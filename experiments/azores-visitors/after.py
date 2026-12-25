@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Checks chosen AFTER the score of visitors.py. None of them can change its answer.
+"""Checks chosen AFTER the score of visitors.py. None of them can change its answer: the plan fixed
+comparison days 7 to 30 days away. With 45 or 60 days all conditions for "fewer" would be met (wide.py), an exploratory reading only.
   python3 -I after.py MONICET_DIR FUTURISMO_DIR"""
 import importlib.util, os, sys
 import numpy as np

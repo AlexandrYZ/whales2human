@@ -54328,9 +54328,9 @@ Expect `chances  191 days 20  started 0.115  expected 0.107` and `VERDICT NO`. T
 
 ## T-2777 Visitors off the Azores
 
-[T-2777](../theories/failed/azores-visitors.md) · [plan](azores-visitors/plan.md) · [program](azores-visitors/visitors.py), its [counts](azores-visitors/results/count.txt), [trials](azores-visitors/results/trials.txt) and [score](azores-visitors/results/score.txt) · [after the score](azores-visitors/after.py), [output](azores-visitors/results/after.txt) · [second program](azores-visitors/check.py), [output](azores-visitors/results/check.txt) · [reviewer's recount](azores-visitors/check_review.py), [output](azores-visitors/results/check_review.txt)
+[T-2777](../theories/failed/azores-visitors.md) · [plan](azores-visitors/plan.md) · [program](azores-visitors/visitors.py), its [counts](azores-visitors/results/count.txt), [trials](azores-visitors/results/trials.txt) and [score](azores-visitors/results/score.txt) · [after the score](azores-visitors/after.py), [output](azores-visitors/results/after.txt) · [wider windows](azores-visitors/wide.py), [output](azores-visitors/results/wide.txt) · [second program](azores-visitors/check.py), [output](azores-visitors/results/check.txt) · [reviewer's recount](azores-visitors/check_review.py), [output](azores-visitors/results/check_review.txt)
 
-Python 3.12 or newer. NumPy for `visitors.py` and `after.py`, the other two need the standard library only. `$D` is an empty folder outside the repository. The inputs are [S2777M](../SOURCES.md#s2777m-monicet-whale-watching-records) and [S2777F](../SOURCES.md#s2777f-futurismo-whale-watching-records), 10 MB together.
+Python 3.12 or newer. NumPy for `visitors.py`, `after.py` and `wide.py`, the other two need the standard library only. `$D` is an empty folder outside the repository. The inputs are [S2777M](../SOURCES.md#s2777m-monicet-whale-watching-records) and [S2777F](../SOURCES.md#s2777f-futurismo-whale-watching-records), 10 MB together.
 
 ```sh
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
@@ -54345,6 +54345,7 @@ python3 -I "$E/visitors.py" "$D/monicet" "$D/futurismo" trials 300 11
 python3 -I "$E/visitors.py" "$D/monicet" "$D/futurismo" score
 python3 -I "$E/check.py" "$D/monicet" "$D/futurismo"
 python3 -I "$E/after.py" "$D/monicet" "$D/futurismo"
+python3 -I "$E/wide.py" "$D/monicet" "$D/futurismo"
 python3 -I "$E/check_review.py" "$D/monicet" "$D/futurismo"
 ```
 
