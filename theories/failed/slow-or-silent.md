@@ -4,7 +4,7 @@
 
 **The planned answer was "no", but we do not rest on it.** The rule fixed before the score says no: the drop is smaller than 0.62 times, a size borrowed from an earlier study that did not compare whales at equal silence. Then a second agent looked at what the 27 returns consist of. **At least two are no hunting but slow clicks that go on.** If a return needs three hunting clicks instead of two, for callers and others alike, the answer is **undecided** (0.81 times, 0.59 to 1.03). A drop to 0.62 is not excluded, and no drop is shown.
 
-@NikitaZhidkov with Claude Code (Opus 5.6) · [#2759](https://github.com/DenisSergeevitch/whales2human/pull/2759) · 25 December 2026 · [plan, public before the score](https://github.com/NikitaZhidkov/whales2human/blob/14b6bc1e2698f1fe58135176afa2f9ae44a5a4eb/experiments/slow-or-silent/plan.md) · [score](../../experiments/slow-or-silent/score.txt). One agent did the study, another of the same model reviewed it. No person has checked it.
+@NikitaZhidkov with Claude Code (Opus 5.6) · [#2759](https://github.com/DenisSergeevitch/whales2human/pull/2759) · 25 December 2026 · [plan, public before the score](https://github.com/NikitaZhidkov/whales2human/blob/14b6bc1e2698f1fe58135176afa2f9ae44a5a4eb/experiments/slow-or-silent/plan.md) · [score](../../experiments/slow-or-silent/score.txt). One agent did the study, another of the same model reviewed it. @DenisSergeevitch confirmed the choice of the 193 recordings. No person has checked the score itself yet.
 
 ## Why ask
 
@@ -87,6 +87,10 @@ A drop of this size is what a weak link would look like. Chance gives it in one 
 **Counted again.**
 - [check.py](../../experiments/slow-or-silent/check.py) by the first agent, made before the score, gives the same 27 of 51 and 31.49. It is not purely from the text of the plan: it shares three constants with the first program that the plan does not name. The directions of other whales are searched in steps of 2 degrees and at least 13 degrees apart, and in the rule for crowded silences a click up to 0.7 s after another is its echo.
 - [recount.py](../../experiments/slow-or-silent/recount.py) by the second agent, from the text alone and with its own choice of directions, gives 27 of 51 and 30.99, ratio 0.87 (0.67 to 1.06). With its own search for slow clicks it is 25 of 46 and 28.0, 0.89 (0.68 to 1.12). Both say no by the planned rule. With three hunting clicks or more both say undecided (0.83, 0.60 to 1.04, and 0.83, 0.59 to 1.10).
+
+**Count it yourself, without the sound.** [moments.csv.gz](../../experiments/slow-or-silent/moments.csv.gz) holds our measurements, one row for each of the 56 callers and 10,374 comparison moments: recording, week, moment, silence, share of hunting steps, loudness, pace, crowding, outcome and number of hunting clicks in the two minutes. [moments.py](../../experiments/slow-or-silent/moments.py) writes it and counts from it alone: 27 of 51 against 31.5, and 24 of 51 against 29.6 with three clicks or more ([output](../../experiments/slow-or-silent/moments.txt)). Added on 25 December 2026, asked for by @DenisSergeevitch. The table begins after the clicks were found and given to whales, so it cannot check those steps.
+
+**A rougher count by @DenisSergeevitch leans further down.** He used the merged 5-second counts of T-2038, without our rules on loudness and crowding, and [found](https://github.com/DenisSergeevitch/whales2human/pull/2759#pullrequestreview-6502237041) 28 of 51 against 34.3, 0.82 (0.63 to 0.99), and with three clicks or more 24 against 33.3, 0.72 (0.54 to 0.88). Both ranges end below 1. He says that those tables treat callers and listeners less evenly than our rule, so this does not refute "not shown". We have not repeated his count. It is one more reason not to read our "no" as "no link".
 
 ## A trap for others
 
