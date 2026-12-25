@@ -241,9 +241,10 @@ the front phones work, the listed spacing holds: in September and
 October outside the pilot phone 3 follows it in **441 of 442** tests.
 
 A leak alone does not make the near-zero answer. On July 19 at 00:40
-phones 2 and 3 share more noise than in any other file (correlation .51),
-yet 57 of 62 tests follow the spacing. The shared noise of July 19
-likely explains the whole seconds near zero in [the last section](#seconds-and-short-pulses-can-disagree).
+phones 2 and 3 share more noise in the typical quiet cell than in any
+other file (correlation .51, pooled .43), yet 57 of 62 tests follow the
+spacing. The shared noise of July 19 likely explains the whole seconds
+near zero in [the last section](#seconds-and-short-pulses-can-disagree).
 
 **When to be careful.** Check the levels of phones 1, 2 and 3 before
 timing sounds between them from July 15 to August 1 and from August 23
@@ -264,9 +265,10 @@ to 28.
 - Two files of this page lie between those samples. August 27 at 21:30
   has weak phones 1 and 3. August 28 at 02:04 has a weak phone 3 and a
   leak of .53 between phones 1 and 3.
-- Phones 4 to 6 did not leak in the 78 minutes. In our sample they did
-  once: on July 24 at 05:58 phone 6 shares a signal with phones 1 and 3
-  at zero delay (correlation .25 and .24).
+- Phones 4 to 6 did not leak in the 78 minutes, nor in our 46 files
+  (quiet cells pooled). In our sample of 33 they did once: on July 24 at
+  05:58 phone 6 shares a signal with phones 1 and 3 at zero delay
+  (correlation .25 and .24).
 
 We did not check the notes in that comment about other studies.
 [Levels of all 46 files](../../experiments/hawaii-phones.tsv) ·
@@ -287,7 +289,7 @@ were **chosen after looking**:
 | Planned | What came out | What the page uses |
 | --- | --- | --- |
 | Compare levels with the recount by the plain RMS of the first 4 s | 59 of 84 values agree (within 10% or 1 count), because loud bursts pull the RMS up | The median of 10 ms cells in the same 4 s: 81 of 84 agree |
-| Leak in the 33 files; typical quiet cell or all pooled was left open | Pooled, 1 of the 18 later files passes, because a few strong cells can decide it | The typical cell: 0 of 18. The table has both |
+| Leak: typical quiet cell or all pooled was left open | 33 files: pooled, 1 of the 18 later files passes, because a few strong cells can decide it. Our 46 files: 12 pass pooled and 11 by the typical cell. Only pooled: July 15 at 15:54 (.89, phones 2 and 3) and August 27 at 21:30 (.70, phones 1 and 2). Only typical: July 15 at 18:44 (.39, phones 2 and 3) | The typical cell, so 0 of the 18. The table of the 33 files has both |
 | A copy shows a nearly constant size | It does: the middle half spans 19 to 25% of the median. But a real arrival can be as constant | Also the delay at 500 kHz and the 208 other tests |
 | Leak from phone 3 to 2 in the quiet cells | .15, .17 and .16, but in the first minute that does not show a direction | The bursts of phone 3 |
 | First 3 s of the 33 files | Same counts as with 4 s, typical and pooled | The first 4 s |

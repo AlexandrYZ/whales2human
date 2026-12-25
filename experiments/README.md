@@ -14681,8 +14681,8 @@ python3 -I experiments/hawaii_phones.py july16 "$D"
 
 Expect no difference, or only in a last digit. The program checks every
 SHA-256 before it measures. To read 3 s instead of 4, run `mkdir "$D/three"`
-and then `hawaii_phones.py dates "$D/start" "$D/three" 3`. The program
-appends, so do not reuse a folder. The last command above prints
+and then `python3 -I experiments/hawaii_phones.py dates "$D/start" "$D/three" 3`.
+The program appends, so do not reuse a folder. The last command above prints
 the delay at 500 kHz and the shares in the bursts. The tables hold levels,
 delays in microseconds and answers, no audio. In the table of tests
 `phone3` and `phone5` are the frozen answers (`line` is the spacing),

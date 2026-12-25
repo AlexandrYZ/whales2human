@@ -1,6 +1,6 @@
 # Plan of the check on the front phones, #433
 
-Saved 2026-12-25, 01:37:45 UTC, after we had read the [recount](https://github.com/DenisSergeevitch/whales2human/pull/433#issuecomment-8025924475) and before we opened a recording. Copied without change, except that @sergey-nechaev is "they" here. It is not the [plan of the main test](hawaii-center-plan.md). [The page](../theories/current/hawaii-center.md#found-after-the-result-faulty-front-phones) says what differs in the end.
+Saved 2026-12-25, 01:37:45 UTC, after we had read the [recount](https://github.com/DenisSergeevitch/whales2human/pull/433#issuecomment-8025924475) and before we opened a recording. Copied without change, except that @sergey-nechaev is "they" here. It is not the [plan of the main test](hawaii-center-plan.md). [The page](../theories/current/hawaii-center.md#found-after-the-result-faulty-front-phones) says what differs in the end. The plan is published only together with the result, so its time is our own statement.
 
 Two jobs for PR 433. The published outcomes, ours and @sergey-nechaev's, are visible, so everything here is a check or a reproduction, not a confirmation. The planned verdict of the page (inconclusive) stays whatever comes out.
 
