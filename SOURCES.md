@@ -2622,6 +2622,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-24 | @NikitaZhidkov · [#2740](https://github.com/DenisSergeevitch/whales2human/pull/2740) | [T-2740 Company after a loss](theories/failed/after-a-loss.md) | New [S2740D](#s2740d-crozet-killer-whale-photographs): encounter, date, whale and place (ship or shore) of all 251,951 identifications, SHA-256 `79b85a7e…`. New [S2740C](#s2740c-crozet-killer-whale-catalogue): the table of 23 families and the named whales that changed family, `1fb46910…`. Claim, periods and index values from Busson et al. 2019 and earlier work in [S2740B](#s2740b-company-after-losses). Both CC BY 4.0. Published: counts, changes by family and episode, the whales by family with our verdict on each, and the last sighting of the 43 that our rule calls lost. No rows of the photograph table, no photographs. For the choice of question only, the count of [T-2632](theories/failed/newborn-company.md). |
 | 2026-12-24 | @NikitaZhidkov · [#2741](https://github.com/DenisSergeevitch/whales2human/pull/2741) | [T-2741 Goat calls](theories/failed/goat-calls.md) | New source [S2741G](#s2741g-goat-calls-and-positions), O'Bryan et al., CC BY 4.0: place of 16 goats every second and who called, 10 to 18 September 2015. The program of [T-2629](theories/failed/voice-or-mover.md) is reused, its data are not. Ariza-Echeverri et al. (alpacas) cited, no data used. No whale recordings, no source rows published. |
 | 2026-12-25 | @lari4 · [#2748](https://github.com/DenisSergeevitch/whales2human/pull/2748) | [T-2748 · A hidden change in the listeners of T-2038](theories/current/slow-two-ways.md) | Reuse of [S-AEONL](#s-aeonl-aeon-slow-clicks) through the nine tables that [#2038](https://github.com/DenisSergeevitch/whales2human/pull/2038) derived from it: recordings, bouts and listeners of 2022, 2023 and 2024, SHA-256 checked by [`ways.py`](experiments/slow-two-ways/ways.py) before it scores; the recount does not check it and follows a run of `ways.py` on the same folder. Recomputed from those tables, no audio read. No new data or external material, nothing redistributed. |
+| 2026-12-25 | @AlexandrYZ · [#2873](https://github.com/DenisSergeevitch/whales2human/pull/2873) | [T-2873 · Peak spacing](theories/failed/peak-spacing.md) | [S2873D](#s2873d-dclde-2018-recordings) pairs 92 excerpts on 46 dates using five HF evaluation tables. Reuse [S2107C](#s2107c-california-click-bandwidth) for two California pulse shapes and two HF labels. Compare planted detections at two spacings. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -11130,3 +11131,31 @@ For [T-2747](theories/failed/orca-overlap.md), accessed 24 December 2026. Every 
 - **Read for their results, no data used.** Patrick J. O. Miller, Ari D. Shapiro, Peter L. Tyack and Andrew R. Solow (2004), [Call-type matching in vocal exchanges of free-ranging resident killer whales](https://doi.org/10.1016/j.anbehav.2003.06.017), *Animal Behaviour* 67, 1099–1107. Malini Suchak and Michael Noonan (2006), [The timing of killer whale calls is not random in a social context](https://michaelnoonan.org/wp-content/uploads/2016/06/Suchak-Noonan-The-Timing-of-Killer-Whale-Calls-Is-Not-Random-in-a-Social-Context.pdf), poster, Animal Behavior Society. Dawn M. Grebner, David L. Bradley, Dean E. Capone, Susan E. Parks, Jennifer L. Miksis-Olds and John K. B. Ford (2008), [Killer whale mother, juvenile and calf vocalizations](https://acoustics.org/pressroom/httpdocs/156th/grebner.html), lay paper, 156th meeting of the Acoustical Society of America. The same team (2011), [Divergence of a stereotyped call in northern resident killer whales](https://doi.org/10.1121/1.3531842), *JASA* 129, 1067–1072, abstract only.
 - **Things to know before reuse.** The joint table `Annotations.csv` of DCLDE 2027 has no call types, only the providers' tables do. The Resident listeners sometimes put several calls into one box and say so in the comments. The Iceland table leaves out calls that overlap strongly.
 
+## S2873D DCLDE 2018 recordings
+
+**Scripps Institution of Oceanography** (2023).
+[DCLDE 2018 Datasets](https://doi.org/10.25921/400a-tf35).
+NOAA National Centers for Environmental Information, accessed 25 December
+2026. Citation year follows the [NCEI metadata](https://data.noaa.gov/waf/NOAA/NESDIS/NGDC/MGG/passive_acoustic/iso/xml/DCLDE_2018.xml)
+(DataCite lists 2025). Credit the Scripps HARP field teams, Simone
+Baumann-Pickering and Kait Frasier, and the [DCLDE workshop](https://sabiod.lis-lab.fr/DCLDE/challenge.html)
+analysts for encounter labels. Public access under NCEI attribution,
+distribution and liability terms. No separate audio license identified.
+No audio or annotation rows redistributed.
+
+[T-2873](theories/failed/peak-spacing.md) uses the 200 kHz mono HF
+recordings at HAT-A, GofMX-DT, JAX-D, WAT-NC and WAT-HZ in 2014–15.
+From each of [92 files](experiments/peak-spacing/files.csv) read
+the first 30 s. [Five HF evaluation CSVs](experiments/peak-spacing/labels.sha256)
+supply encounter classes and boundaries. [S1425D](#s1425d-open-data-scout-screen-2026-12-22)
+previously screened the labels. GofMX-DT may share sound with
+[S2164F](#s2164f-gulf-clicks-one-by-one) and [S397G](#s397g-gulf-click-classes).
+Treat all views of these dates together.
+
+Add a windowed 10 ms waveform from each of two reused
+[S2107C](#s2107c-california-click-bandwidth) Pm intervals, one per panel.
+The first 120 s of SOCAL-R on 10 November 2009 and DCPP-C on 6 February
+2013 supply the shapes. Verify those labels in the two HF development
+tables above. [SHA-256](experiments/peak-spacing/prefixes.sha256) covers
+the first 16 MiB per test file and 64 MiB per donor, relative to the
+[NOAA public bucket](https://storage.googleapis.com/noaa-passive-bioacoustic/).
