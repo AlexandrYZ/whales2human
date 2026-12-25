@@ -57027,3 +57027,21 @@ with the linked commands. Expect 386 forecasts, 165 matched outcomes
 and −0.273 points per check versus local history. Each date weighted
 equally gives +0.431. Neither interval excludes zero.
 
+## T-3112 · A neighbour falls silent
+
+[Result](../theories/failed/silent-neighbour.md) · [plan](silent-neighbour/plan.md) · [program](silent-neighbour/silent.py) · [second program](silent-neighbour/second.py) · [what a silence means on tags](silent-neighbour/tags.py) · [looks after the score](silent-neighbour/after.py) · [recordings left out](silent-neighbour/left-out.csv) · [recordings scored before by others](silent-neighbour/seen.csv) · [silences whose sound we looked at](silent-neighbour/results/loudest.csv) · [outputs](silent-neighbour/results)
+
+Python 3 with numpy, scipy and duckdb. The first command downloads the tables of [#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986) into a folder of yours, about 820 MB, and checks them against [inputs.csv](silent-neighbour/inputs.csv). Without `--keep` it removes the large ones again, but the second program needs them. `clall.txt` is the click list of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales).
+
+```sh
+E=experiments/silent-neighbour; D=your-folder
+python3 $E/silent.py fetch $D tested BLE2018-384 --keep
+python3 $E/silent.py gate $D tested
+python3 $E/silent.py score $D tested --weeks $D/weeks.csv
+python3 $E/second.py $D $D/second tested
+python3 $E/second.py --sum $D/second
+python3 $E/after.py $D
+python3 $E/tags.py clall.txt $D
+```
+
+The download takes a minute or two, everything else under half a minute each. Expect `any silence       2109 listeners, 153 weeks: +0.0128 (95% -0.0173 to +0.0429), p 0.339`.

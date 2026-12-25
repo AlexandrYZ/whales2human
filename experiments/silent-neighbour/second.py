@@ -6,7 +6,7 @@
   second.py --sum OUT              put the recorders together: votes, chance, intervals, p
 
 It goes through the clicks with plain loops and works with angles on the sphere, where silent.py uses arrays and vectors.
-Moves: 200 for each recording, from its own random numbers.
+Moves: 200 for each recording, from its own random numbers. The name "tested" stands for the 31 recorders of the test.
 """
 import csv, datetime, gzip, json, math, pathlib, random, statistics, sys
 from bisect import bisect_left, bisect_right
@@ -144,4 +144,5 @@ if __name__ == "__main__":
     elif sys.argv[1] == "--sum": together(pathlib.Path(sys.argv[2]))
     else:
         folder, out = map(pathlib.Path, sys.argv[1:3]); out.mkdir(parents=True, exist_ok=True)
-        for name in sys.argv[3:]: recorder(folder, out, name)
+        every = sorted(r["file"][:-8] for r in table(HERE / "inputs.csv") if r["file"].endswith(".parquet") and r["file"] != "BLE2018-384.parquet")
+        for name in (n for a in sys.argv[3:] for n in (every if a == "tested" else [a])): recorder(folder, out, name)
