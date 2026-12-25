@@ -580,6 +580,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-894 · The longest third interval](return-bounds.md) | Three of 72 returns and none of 33 in May had a strictly longest third gap. Seek new independently assigned data. The alternate range forecast failed on May 23. |
 | [T-904 · DTAG frame QC](frame-qc.md) | Independent mount and motion labels for gradual changes and concurrent turns. |
 | [T-910 · Wearer codes](other-role.md) | Timed five-click labels and identified partners on independent dates. Three forecasts lost to a training median in 32 examples. Four still lack coverage. |
+| [T-2817 · What tells a sperm whale's own next move?](own-move-summary.md) | Start here before you test if a sound foretells a move: 148 pages on one. What the whale's own depth, motion, clicks, earlier dives and the clock already tell about 13 kinds of moves, three simple rivals that a cue has to beat, and one yardstick for the forecasts of different pages. No new result. |
 | [T-916 · First gaps and acceleration](step-radius.md) | The 1.25% timing gain remains uncertain. Test new dates with assigned sources and synchronized tags. The ratio alone has no unique interpretation. |
 | [T02 · First mark from earlier calls](first-mark-history.md) | Which of two parallel peak sequences agrees with an independent direct arrival? |
 | [T-921 · Alternate tags and acceleration](motion-context.md) | The first gap improved error 0.28% across six alternate dates. Three other forecasts lost. Seek new dates and flexible span controls. |

@@ -34805,6 +34805,18 @@ Use exact `FVUnit` matches for single units. S3 lists P, H, K, X and Y.
 Only K, H and X occur under those names after 2012. The program uses
 these labels directly. No manual assignment of individual calls.
 
+## Own next move, summary
+
+[T-2817](../theories/current/own-move-summary.md) · [Table of the 148 pages](own-move-summary/pages.csv) · [Yardstick](own-move-summary/yardstick.py) · [Number check](own-move-summary/check.py). Python 3, no packages, no input outside this repository
+
+```sh
+python3 -I experiments/own-move-summary/yardstick.py
+python3 -I experiments/own-move-summary/check.py
+python3 -I experiments/own-move-summary/check_as_now.py
+```
+
+The first prints [yardstick.txt](own-move-summary/yardstick.txt): what a constant answer would have scored on the pages that print the error of a whale's own record and the counts. The second looks up every number of the guide on the pages linked beside it and lists those it does not find. It cannot tell whether the words around a number are right. The third does the same for [as_now.csv](own-move-summary/as_now.csv), the pages that print "it goes on as now" beside a fitted forecast.
+
 ## T-1028 Half second
 
 [Question and results](../theories/current/half-second.md) · [Plan](half-second/plan.md)
