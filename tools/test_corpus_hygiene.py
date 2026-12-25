@@ -160,6 +160,11 @@ def main() -> None:
         r_col = run(["--corpus", "s01", str(bad_cols)])
         assert r_col.returncode == 1 and "missing required columns" in r_col.stderr and "TsTo" in r_col.stderr and "Whale" in r_col.stderr, r_col.stderr
 
+        bad_s03 = root / "bad_s03.csv"
+        bad_s03.write_text("codanum,date,codadur,ICI1\n0,20230215,0.100,0.100\n", encoding="utf-8")
+        r_s03_col = run(["--corpus", "s03", str(bad_s03)])
+        assert r_s03_col.returncode == 1 and "missing required columns" in r_s03_col.stderr and "autovbycoda" in r_s03_col.stderr, r_s03_col.stderr
+
     print("All check_corpus_hygiene tests passed.")
 
 

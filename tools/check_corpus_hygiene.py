@@ -503,7 +503,7 @@ def audit_s03(path: Path) -> dict:
     with path.open(newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
         fields = set(reader.fieldnames or [])
-        required = {"codanum", "date", "codadur", "ICI1"}
+        required = {"codanum", "date", "codadur", "autovbycoda", "ICI1"}
         missing = sorted(required - fields)
         if missing:
             raise ValueError(f"S03 missing required columns: {missing}")
@@ -511,7 +511,6 @@ def audit_s03(path: Path) -> dict:
         ici_cols = sorted(
             (int(c[3:]), c) for c in fields if c.startswith("ICI") and c[3:].isdigit()
         )
-        has_autov = "autovbycoda" in fields
 
         total = 0
         bad_date = 0
@@ -528,10 +527,9 @@ def audit_s03(path: Path) -> dict:
             date_ok = is_valid_compact_ymd(date)
             if not date_ok:
                 bad_date += 1
-            if has_autov:
-                av = (r.get("autovbycoda") or "").strip().lower()
-                if av in {"", "?", "na", "#n/a"}:
-                    unclassified_autov += 1
+            av = (r.get("autovbycoda") or "").strip().lower()
+            if av in {"", "?", "na", "#n/a"}:
+                unclassified_autov += 1
 
             non_empty_ks: list[int] = []
             raw_vals: list[str] = []
