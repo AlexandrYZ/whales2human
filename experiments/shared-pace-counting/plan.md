@@ -40,3 +40,14 @@ All published scores of T-1978 and their later checks. The `likeness` column of 
 ## Limits, known in advance
 
 The whales are built from whales that were found. A rival that is in the sea and not in the counting, such as size, food or depth, is not tested here. Listening is not tested.
+
+## Added on 25 December 2026, after the first run, before the second
+
+**When what happened.** @DenisSergeevitch [reviewed the plan](https://github.com/DenisSergeevitch/whales2human/pull/3062) at 20:51 (Amsterdam), while the first run was still computing. We read the review at 21:12, after we had seen the result at 21:02 ([output](likeness.txt)). So the changes below are made **after the score**. The first run and its verdict by the plan stay: test 3 below the lower end in 40 of 40 seas, test 2 in 31 of 40.
+
+**The two points, both accepted.**
+
+1. A run and its mirror (sign +1 and −1, same seed) are nearly the same run, so 8 runs are worth little more than 4 and the upper end was too low.
+2. Plain and uneven-loss seas were counted together, so "counting can explain it" could hardly be reached.
+
+**The second run** ([rerun.py](rerun.py)): the same 40 seas and the same made-up whales, 50 seeds each (0 to 49) with their mirrors. The two runs of a seed are averaged first; a sea's number is the mean over the 50 pairs and its upper end adds 1.96 standard errors of those. Only the two voting tests are computed: the tracking program is run on their recordings alone, which changes nothing for them. "Counting can explain it" is judged for each kind by itself: the mean reaches half the published score in more than 10 of its 20 seas. Lower ends (0.13, 0.25) and "stands" (the upper end of all 40 seas below them) are as before.
