@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Second count, written from plan.md without the functions of visitors.py: sets of pieces instead of running sums. Needs numpy only for the ranges.
+"""Second count, without the functions of visitors.py: sets of pieces instead of running sums. Written from plan.md, constants it lacks taken from the rule programs (notes in plan.md). Needs numpy only for the ranges.
 
   python3 -I check.py DATA
 """

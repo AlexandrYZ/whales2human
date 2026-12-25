@@ -175,3 +175,38 @@ python3 -I visitors.py DATA RULES score
 python3 -I visitors.py DATA RULES thin 40 3
 python3 -I check.py DATA
 ```
+
+## Notes of 25 December 2026, after the score and an independent review
+
+Nothing above was changed. The review found that a reader with this plan and the files cannot reach our counts, because the constants inside the four committed programs are not written out here. They are:
+
+| | T-2752 | T-2769 | T-2672 | T-2757 |
+| --- | --- | --- | --- | --- |
+| Unit | pieces of 5 min | pieces of 5 min | whole clock hours, all 12 pieces recorded | whole clock hours, all 12 pieces recorded |
+| Comparison: time of day | within 1 h, in steps of 10 min | within 2 h, in steps of 10 min | within 2 h | within 1 h |
+| Comparison: days | 2 to 30 days away, at least 5 days | the same | **more than 24 h away**, up to 30 days, else up to 60, **at least 5 hours (not days)** | 2 to 30 days away, at least 5 days |
+| No dolphins at the comparison time | 3 h before to 3 h after | 75 min before to 75 min after | 3 h before to 6 h after | 2 h before to 2 h after |
+| Must be recorded | 3/4 of each hour before and of the scored time | 3/4 of each hour before, half of the scored time **and free of dolphins** | the 3 hours before | 2 h before to 2 h after |
+| Porpoise activity before: classes | share of pieces in the last hour and in the hour before it: 0, up to .5, above .5 | the same | the same classes for the last hour and for the mean of the two before it | last hour: 0 or a third of the hours with porpoises, hour before it: 0, up to the middle value, above |
+| If both hours cannot be matched on 5 days | the last hour alone | the last hour alone | no such step | the last hour alone |
+| Dolphins in the scored time | cannot be there (3 h gap) | such pieces are dropped | such hours are skipped | **scored all the same** |
+| Range | as drawn | made wider by a quarter (× 1.25) | as drawn | as drawn |
+
+"Without one part" means without one recorder in one summer, for T-2757 without one month of 31 days. Weeks begin on Thursday for T-2752 and on Monday for the others.
+
+**Three corrections to the text above**
+
+- "Common to all: 2 to 30 days away, on at least 5 days" is wrong for T-2672, as the table shows. With the wording of the plan T-2672 scores 188 visits and not 252, and 40% are missing (23 to 57) and not 44%. The answer is still a loss ([review_check.txt](results/review_check.txt)).
+- "Dolphin clicks hide porpoises: gone when only time without dolphins is scored" is tested by three of the rules and by the own curve. T-2757 scores hours with dolphins too. Its own program also gives the value for hours without dolphins. `score` did not print it. [after_review.py](after_review.py) does.
+- **A rival was missing.** The program that sorts clicks may not name both species in the same minute. [Cosentino and others (2024)](https://doi.org/10.1121/10.0025304) found that for the F-POD, the successor of the recorder used here. Porpoises would then vanish from the table while dolphins click.
+
+`check.py` took these constants from the programs, not from this plan. So it checks the arithmetic, not whether the plan was complete.
+
+Commands added after the score:
+
+```sh
+python3 -I after.py DATA RULES
+python3 -I mix.py DATA RULES 30 200 5
+python3 -I review_check.py DATA
+python3 -I after_review.py DATA RULES 1000
+```
