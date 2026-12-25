@@ -89,7 +89,7 @@ This part came after the result. It collects published numbers and one new count
 
 **Without tags, codas cluster in time within 2 s. No source found here shows it within one second, and none shows that one whale prompts the other.**
 
-- **Published:** a [2008 study by Schulz, Whitehead, Gero, and Rendell](https://doi.org/10.1016/j.anbehav.2008.07.032) looked at social units in two oceans. In the words of the [abstract](https://cgi.cse.unsw.edu.au/~cs6714/bio/archives/html/bioacoustics-l/2008-11/msg00003.html), "Codas were more likely to be made within 2 s of another coda than expected by chance." It describes "duet-like sequences" between pairs of whales. This page rests on the abstract alone. The abstract does not say how the authors told callers apart, and it does not separate a reply from a shared moment.
+- **Published:** a [2008 study by Schulz, Whitehead, Gero, and Rendell](https://doi.org/10.1016/j.anbehav.2008.07.032) looked at social units in two oceans. In the words of the [abstract](https://cgi.cse.unsw.edu.au/~cs6714/bio/archives/html/bioacoustics-l/2008-11/msg00003.html), "Codas were more likely to be made within 2 s of another coda than expected by chance." It describes "duet-like sequences" between pairs of whales. This page rests on the abstract alone. The abstract names a recording array and mentions no tags. It does not say how the authors told callers apart, and it does not separate a reply from a shared moment.
 - **In this project, within one second:** three attempts, all undecided. Each row uses one measure for both columns, and 1 means no link:
 
 | Recordings without tags | Without tags | The same measure on tags |
