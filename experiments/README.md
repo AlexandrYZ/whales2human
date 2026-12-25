@@ -55451,6 +55451,31 @@ python3 after.py $C/705 geometry-amar705.json --recorder AMAR705
 
 The commands for 2017-2018 and for the ten full days are in the [notes](accepted-again/course/notes.md). Expected: [score](accepted-again/course/score-amar705.txt), [2017-2018](accepted-again/course/score-season.txt), [ten days](accepted-again/course/score-ten-days.txt), [comparison](accepted-again/course/compare.txt), [after](accepted-again/course/after.txt), [part 2](accepted-again/hour/score.txt).
 
+## T-2777 Visitors off the Azores
+
+[T-2777](../theories/failed/azores-visitors.md) · [plan](azores-visitors/plan.md) · [program](azores-visitors/visitors.py), its [counts](azores-visitors/results/count.txt), [trials](azores-visitors/results/trials.txt) and [score](azores-visitors/results/score.txt) · [after the score](azores-visitors/after.py), [output](azores-visitors/results/after.txt) · [wider windows](azores-visitors/wide.py), [output](azores-visitors/results/wide.txt) · [second program](azores-visitors/check.py), [output](azores-visitors/results/check.txt) · [reviewer's recount](azores-visitors/check_review.py), [output](azores-visitors/results/check_review.txt)
+
+Python 3.12 or newer. NumPy for `visitors.py`, `after.py` and `wide.py`, the other two need the standard library only. `$D` is an empty folder outside the repository. The inputs are [S2777M](../SOURCES.md#s2777m-monicet-whale-watching-records) and [S2777F](../SOURCES.md#s2777f-futurismo-whale-watching-records), 10 MB together.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E="$PWD/experiments/azores-visitors"
+mkdir -p "$D/monicet" "$D/futurismo"
+curl -fLsS 'https://ipt.vliz.be/upload/archive.do?r=monicet&v=1.8' -o "$D/monicet/dwca.zip"
+curl -fLsS 'https://ipt.gbif.pt/ipt/archive.do?r=futurismo_sm_0818&v=1.5' -o "$D/futurismo/dwca.zip"
+for f in monicet futurismo; do unzip -q "$D/$f/dwca.zip" event.txt occurrence.txt -d "$D/$f"; done
+(cd "$D" && shasum -a 256 -c "$E/inputs.sha256")
+python3 -I "$E/visitors.py" "$D/monicet" "$D/futurismo" count
+python3 -I "$E/visitors.py" "$D/monicet" "$D/futurismo" trials 300 11
+python3 -I "$E/visitors.py" "$D/monicet" "$D/futurismo" score
+python3 -I "$E/check.py" "$D/monicet" "$D/futurismo"
+python3 -I "$E/after.py" "$D/monicet" "$D/futurismo"
+python3 -I "$E/wide.py" "$D/monicet" "$D/futurismo"
+python3 -I "$E/check_review.py" "$D/monicet" "$D/futurismo"
+```
+
+Expect `visits  160  expected  290.9  seen  266.0  missing +0.086  (+0.018, +0.154)` and `ANSWER BY THE RULE: no change by a fifth`. Each command takes from seconds to a few minutes. Fixed seeds, no manual step.
+
 ## T-2761 Right whale replies
 
 [Result](../theories/current/right-whale-replies.md) · [plan](right-whale-replies/plan.md) · [model](right-whale-replies/model.py), [program](right-whale-replies/replies.py), [score](right-whale-replies/output.txt), [made-up bays](right-whale-replies/trials.txt) · [gate](right-whale-replies/rebuild.txt) · [second program](right-whale-replies/check.txt) · [reviewer's program](right-whale-replies/review_check.py), [output](right-whale-replies/review_check.txt) · [other starting values](right-whale-replies/starts.py), [output](right-whale-replies/starts.txt) · [every check with the background in bounds](right-whale-replies/held.py), [output](right-whale-replies/held.txt) · [many starts](right-whale-replies/best.py). Python with NumPy and SciPy.
