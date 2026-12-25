@@ -8,6 +8,7 @@ Programs and outputs of [T-2900](../../theories/failed/dusk.md). The [plan](plan
 | [pieces/](pieces/) | our counts for every piece: clicks of sperm whales and others, levels of noise |
 | [vote.py](vote.py) | the vote, the test of each side, each place, other limits: [output](results/vote.txt) |
 | [recount.py](recount.py) | second count, no shared code, Python alone: [output](results/recount.txt) |
+| [review.py](review.py) | after the review: the evening without pieces full of high clicks, and sunrise beside sunset: [output](results/review.txt) |
 | [crowds.py](crowds.py) | plan 2 on the Atlantic table: [output](results/crowds.txt) |
 
 Anyone can repeat the vote in a minute from our counts:
@@ -15,6 +16,7 @@ Anyone can repeat the vote in a minute from our counts:
 ```sh
 python3 vote.py pieces           # needs NumPy
 python3 -I recount.py pieces     # Python alone
+python3 review.py pieces DAWN     # DAWN is experiments/twilight/pieces of T-2802
 ```
 
 From the start, with NumPy, SciPy and `ffmpeg` (some hours for each deployment, the sound is read as a stream and not kept):
