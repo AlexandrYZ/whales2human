@@ -37,3 +37,8 @@ on days of the same noise: wind +0.39, height +0.66
 on days when the clicks stand out equally: wind +0.65, height +0.78
 less a steady change over the months of a recorder: wind +0.65, height +0.76
 tail and the delay of the echoes heard that day +0.10, delay and height of the waves +0.10
+
+3. How wide an echo is, 120 to 300 ms after its click (shapes.csv, energy from 1 ms before its beginning to 20 ms after)
+
+calm sea, waves of 0.45 m, 26 encounters: half of the energy in the first 3.0 ms, nine tenths in 10.6 ms
+rough sea, waves of 1.14 m, 26 encounters: half of the energy in the first 4.3 ms, nine tenths in 13.3 ms

@@ -4,6 +4,7 @@ import csv
 import pathlib
 import sys
 from collections import defaultdict
+from multiprocessing import Pool
 
 import matplotlib
 import numpy as np
@@ -12,6 +13,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 import compare as c
+import length
 
 HERE = pathlib.Path(__file__).resolve().parent
 INK, SOFT, LINE, GRID, BLUE, ORANGE, BACK = "#0b0b0b", "#52514e", "#c3c2b7", "#e1e0d9", "#2a78d6", "#c2570c", "#fcfcfb"
@@ -62,7 +64,7 @@ at = lambda sea, x: 100 * np.interp(x, S[sea][0], S[sea][2])
 name(A[0], f"rough sea, waves of {S['rough'][5, 0]:.1f} m", (7.7, at("rough", 7.7)), (9.2, 62), ORANGE)
 name(A[0], f"calm sea, waves of {S['calm'][5, 0]:.1f} m", (3.3, at("calm", 3.3)), (5.2, 86), BLUE)
 A[0].set(xlim=(-2.5, 20), ylim=(0, 112), xticks=range(0, 21, 5), yticks=[0, 50, 100])
-dress(A[0], "1. Rough water gives the echo a longer tail", f"Echoes of whale clicks off the sea surface, on the {S['calm'][4, 0]:.0f} calmest and the {S['rough'][4, 0]:.0f} roughest\ndays. Bands: the middle half of the days",
+dress(A[0], "1. Rough water gives the echo a longer tail", f"Echoes of whale clicks off the sea surface, in the {S['calm'][4, 0]:.0f} calmest and the {S['rough'][4, 0]:.0f}\nroughest of 83 encounters. Bands: the middle half of them",
       "milliseconds after the echo begins", "loudness, % of the peak")
 
 weather, lags = {r["call"]: r for r in read("weather.csv")}, defaultdict(dict)
@@ -71,16 +73,17 @@ for r in read("lags.csv"):
 H = sorted(next(iter(lags.values())))
 rows = [{**r, "wind": weather[r["call"]]["wind"], **{f"{k}{h}": lags[r["call"]][h][k] for h in H for k in ("wind", "height")}} for r in read("waves.csv")]
 x, g = days(rows, ["value", "wind"] + [f"{k}{h}" for h in H for k in ("wind", "height")])
-m = np.log(c.steepness(x["wind"]))
-off = x["value"] - m
-y = np.exp(c.centred(off, g) + off.mean() + m)
-w = np.linspace(.5, 10, 50)
-line = lambda w: np.exp(off.mean()) * c.steepness(w)
-A[1].plot(w, line(w), color=INK, lw=2)
-A[1].plot(x["wind"], y, "o", ms=8, color=BLUE, mec=BACK, mew=1.2, alpha=.9)
-name(A[1], "the equation", (8.6, line(8.6)), (6.7, 10.2), INK)
+winds, deep = np.array(length.WINDS), 1365                                          # m, the microphone of the middle day
+with Pool() as pool:
+    band = {whale: length.grid(pool, whale, deep, length.far(whale, deep, 200.)) for whale in (300, 900)}
+A[1].fill_between(winds, band[300], band[900], color=INK, alpha=.1, lw=0)
+for whale, there, to in ((300, 7.8, (6.2, 3.0)), (900, 7.3, (5.2, 10.6))):
+    A[1].plot(winds, band[whale], color=INK, lw=1.4)
+    name(A[1], f"computed, whale {whale} m deep", (there, np.interp(there, winds, band[whale])), to, INK)
+A[1].plot(x["wind"], np.exp(x["value"]), "o", ms=8, color=BLUE, mec=BACK, mew=1.2, alpha=.9)
 A[1].set(xlim=(0, 10.2), ylim=(0, 12))
-dress(A[1], "2. It grows with the wind as the equation says", f"Each dot is one day, {len(y)} days on {g.max() + 1} recorders. One number for each recorder is\nfitted, how the line rises is not", "wind from the weather record, m/s", "length of the tail, ms")
+dress(A[1], "2. It is nearly as long as physics says", f"Each dot is one day, {len(g)} days on {g.max() + 1} recorders. The lines come from the measured\nslopes of the sea (Cox and Munk 1954), nothing is fitted to the dots",
+      "wind from the weather record, m/s", "length of the tail, ms")
 
 t = np.array(H) / 24
 near = np.abs(t) <= 4.01

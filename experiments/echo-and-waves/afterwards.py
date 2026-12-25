@@ -65,6 +65,11 @@ def table():
     f = lambda p, q: (p * q).sum() / np.sqrt((p * p).sum() * (q * q).sum())
     print(f"less a steady change over the months of a recorder: wind {f(less(a), less(b)):+.2f}, height {f(less(a), less(d)):+.2f}")
     print(f"tail and the delay of the echoes heard that day {c.tie(v, x['delay'], g):+.2f}, delay and height of the waves {c.tie(x['delay'], x['height'], g):+.2f}")
+    print("\n3. How wide an echo is, 120 to 300 ms after its click (shapes.csv, energy from 1 ms before its beginning to 20 ms after)\n")
+    for sea in ("calm", "rough"):
+        S = [r for r in read("shapes.csv") if r["sea"] == sea and -1 <= float(r["ms"]) <= 20]
+        ms, part = np.array([float(r["ms"]) for r in S]), np.cumsum([float(r["middle"]) for r in S])
+        print(f"{sea} sea, waves of {S[0]['height']} m, {S[0]['days']} encounters: half of the energy in the first {np.interp(.5, part / part[-1], ms):.1f} ms, nine tenths in {np.interp(.9, part / part[-1], ms):.1f} ms")
 
 
 def shapes(pieces, out):
