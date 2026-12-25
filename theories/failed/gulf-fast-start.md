@@ -1,0 +1,142 @@
+# NEW · Fast calls and diving in the Gulf of Mexico (does not carry over)
+
+25 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [PR to follow](https://github.com/DenisSergeevitch/whales2human/pulls/Tenischev) · [Plan and its dated notes](../../experiments/gulf-fast-start/plan.md) · [Plan of the second round](../../experiments/gulf-fast-start/plan-whole.md) · [Replay](../../experiments/README.md#fast-calls-and-diving-in-the-gulf-of-mexico)
+
+**In the Gulf of Mexico a fast call does not tell that the caller is on its way down.** Off Dominica it does: 98% of such calls made below 10 m come from a sinking whale, against 17% of the slower ones. In the Gulf none of 71 fast callers is seen on its way down, where about 21 would be if they dived as off Dominica. By our strictest rule that alone was not enough. So a second round, with a plan of its own, heard every minute around the same encounters. Of the callers that are surely deep, 5 of 45 fast ones go down (11%) and 2 of 15 slower ones (13%). The sign belongs to the whales of Dominica that wore tags. It is not a rule of the species.
+
+![Top: a quarter of an hour at one recorder with the echo delays of several whales and the calls marked. Middle: callers seen going down, by kind. Bottom: the same among callers that are surely deep, beside the tags off Dominica](../../experiments/gulf-fast-start/figure.png)
+
+*Top: practice recorder, 16 September 2018. Each blue line follows the echo of one whale: the later the echo, the deeper the whale. Whales make fast calls while they hunt deep and while they come up. Middle: the first round. Bottom: callers that are surely deep, in the new sound of the second round.*
+
+## Why ask
+
+Sperm whales talk in short groups of clicks. Off Dominica one sign tells what the caller is doing: if the first five clicks take less than half a second, the caller is on its way down. That was so for 98% of 281 such calls made below 10 m, against 17% of 574 slower ones ([T-1947](../current/way-down.md)). With the calls at the surface it is still 91%, if long calls of ten clicks and more are left out ([T-2597](../current/quick-call-at-surface.md)). [W02](../../discoveries/dive.md), the finding behind the CALLER stage of the progress bar, uses the same sign to foretell a long dive. All of it comes from one community of whales with tags. [In the Pacific](../current/pacific-fast-start.md) we could not decide.
+
+The sperm whales of the Gulf of Mexico are a population of their own. They hardly mix with those of the Caribbean and the Atlantic ([Lizewski and colleagues 2025](https://doi.org/10.3354/meps14819), from what mothers pass on). Their calls differ too: groups with young in the northern Gulf form a clan that is rarely heard elsewhere ([Jochens and colleagues 2008](../../SOURCES.md#sgulfm-gulf-of-mexico-who-the-whales-are-and-two-tag-recordings)). So if the sign holds there, it is more than a habit of Dominica. If not, a listener cannot rely on it elsewhere.
+
+## How one microphone tells up from down
+
+The recorders hang 10 m above the bottom in 440 to 2,148 m of water. Each hears a click twice, straight and off the sea surface. **The later the second one, the deeper the whale.** A whale near the surface has no echo of its own, because the two run into each other. When an echo comes later from click to click, the whale goes down. When it comes sooner, the whale comes up.
+
+- **Every rule was fixed first.** The [plan](../../experiments/gulf-fast-start/plan.md) went online at 22:15 UTC on 24 December, before we opened any recording of the test. The rules were set on another deployment (S6 in the summer of 2018), which has no vote.
+- **What was read.** 68,286 hourly recordings of 17 deployments at five places, 18 May 2018 to 11 June 2020, 87.7 terabytes. Of each hour four pieces of 14 seconds, and four minutes or more wherever clicks looked like a call. That gave 2,820 calls.
+- **What votes.** Calls less than 6 h apart make an encounter. Each of the 120 encounters has at most one fast vote and one slower one: the call with the least noise *before* its clicks, so that nothing which comes after a click chooses it. The agent looked at a picture of each and struck out what is no call, without knowing place, date, kind or answer.
+- **Could the test see a dive?** We measured that on the same recordings. Whales that hunt are all deep, and our rule hears the echo of 769 of 1,439 of them (53%), against 1% with time turned round. Of dives like those off Dominica 77% fall where we can read them. The next clicks of the call hide a part of its echoes, 21% on average. All in all, if every fast caller dived, we would see 32% of them go down.
+
+## First round: one vote of each kind from every encounter
+
+| The caller | Fast calls | Slower calls |
+| --- | ---: | ---: |
+| going down | 0 | 1 |
+| level | 3 | 0 |
+| coming up | 2 | 3 |
+| deep, way unknown | 4 | 4 |
+| no echo: near the surface, or too faint to tell | 62 | 52 |
+| **All** | **71** | **60** |
+
+- **If they dived as off Dominica, about 21 of the 71 fast callers would be seen going down.** None is. Even if all four with an unknown way went down, and with the dives that we miss added back, it is at most 44% of fast callers (upper 95% limit). The bar was 67%.
+- **By eye it is the same.** In a second blind look the agent saw an echo at 10 of the 131 votes. That gives 0 of 71 fast callers and 0 of 60 slower ones going down, and at most 31% of the fast ones.
+- **But our strictest rule says "undecided".** A long session at the surface is found more easily than a short burst on a dive. So the plan asks for the same answer from calls that lay whole in the first look, where every call has the same chance. Only 30 encounters have such a fast call. One goes down and two are deep with an unknown way, so up to 84% could.
+
+## Second round: every minute around every encounter
+
+The first round leaves two doubts. Its votes may favour long sessions at the surface, and it leans on an estimate of the dives that we miss. So we wrote a [second plan](../../experiments/gulf-fast-start/plan-whole.md). It went online at 02:43 UTC on 25 December, before its sound was read. The reader then heard every minute from an hour before the first call of each encounter to an hour after its last one: 5,275 stretches of four minutes, 4,152 of them new. They gave 1,382 new calls.
+
+**Which way do deep callers go?** This needs no estimate of what we miss, because it compares only callers whose echo we hear. New sound only, after a blind look at each call:
+
+| Callers that are surely deep | Down | Level | Up | Share going down, 95% limits |
+| --- | ---: | ---: | ---: | ---: |
+| **fast calls** | 5 | 30 | 10 | **11%** (4% to 33%) |
+| **slower calls** | 2 | 7 | 6 | **13%** (0% to 40%) |
+| *off Dominica, fast ([T-1947](../current/way-down.md))* | | | | *98% of 281* |
+| *off Dominica, slower* | | | | *17% of 574* |
+
+**No tie, by the rule of this plan.** At most 33% of the fast callers go down, and the bar was 67%. They go down no more often than the slower ones: the difference is -2 points (90% limits -20 to +17). With the calls of the first round added it is 14 of 86 against 8 of 42. A warning: 33 of the 45 fast callers come from four encounters at one place, S6. The limits allow for that, because they come from drawing whole encounters again. At the other places 3 of 12 fast callers go down, and 2 of 6 slower ones.
+
+**How many fast callers go down when every call has the same chance?** One vote of each kind per encounter, drawn by lot from all calls of these hours, old and new:
+
+| The caller | Fast calls | Slower calls |
+| --- | ---: | ---: |
+| going down | 2 | 0 |
+| level | 5 | 0 |
+| coming up | 4 | 2 |
+| deep, way unknown | 4 | 4 |
+| no echo: near the surface, or too faint to tell | 72 | 69 |
+| **All** | **87** | **75** |
+
+If the fast callers dived as off Dominica, we would see about 24 of these 87 go down. With the dives that we miss added back, at most 52% of fast callers go down by the program and 36% by the eye. The limits are stricter than in the first round, because this is a second try. **By both the sign does not carry over.** That is also the verdict of both rounds together.
+
+**What this round cannot do.** The encounters are the same ones, so these are not other whales. And the hours were chosen because the first look had heard something like a call there, which a long session makes more likely than a short burst.
+
+## Do whales leave the surface around a call?
+
+A caller that is about to dive is still too shallow for an echo. So we also looked for whales that leave the surface around a vote, from 4 min before to 2 min after it. The echo line of such a whale starts at zero.
+
+| | Fast calls | Slower calls |
+| --- | ---: | ---: |
+| a whale leaves the surface, by the program | 6 of 71 | 3 of 60 |
+| the same by eye, blind | 9 of 71 | 4 of 60 |
+
+The two kinds do not differ clearly (p = .34 and .20). With the votes of the second round it is 6 of 87 fast ones and 7 of 75 slower ones, by the program only. Nor do whales leave more often around a call than at other times of the same two hours: in 7 of 80 encounters, where 6 would by chance (p = .44).
+
+![Top: an echo line that starts at the surface next to a fast call and goes down. Bottom: how often a whale leaves the surface in nineteen windows of six minutes around the call](../../experiments/gulf-fast-start/leaving.png)
+
+*Top: practice recorder, 9 July 2018. A whale leaves the surface half a minute after a fast call, while others come up. This picture made us add the count. Bottom: the test. The window with the call is like the others.*
+
+## What else could explain it
+
+- **We are blind to dives.** Then hunting whales would not go down either. By the same rules 160 of 957 of them do, 516 stay level, 143 come up and 138 cannot be told. And the second round compares only callers whose echo we hear. Hunting clicks are a beam and calls spread more evenly, so the echo of a call off the surface should be easier to hear, not harder.
+- **Our limit for "down" is too strict.** Going down means that the echo comes later by at least 0.3 ms every second, 0.2 at the recorders above 1,000 m. If any drift towards a later echo counts, 19 of 45 fast and 4 of 15 slower deep callers go down, and at most 52% of the fast ones. Over both rounds it is 29 of 86 and 13 of 42 (added after the count, [second.txt](../../experiments/gulf-fast-start/second.txt)).
+- **The fast calls here are others.** Off Dominica most of them are one kind, five quick even clicks, and for that kind the sign is strongest ([T-2597](../current/quick-call-at-surface.md)). 18 of our 71 fast votes are like it, and none of these callers goes down. Of the deep callers of both rounds that make it, 7 of 27 go down and 6 come up. Off Dominica none of 196 was on its way up ([T-1947](../current/way-down.md)).
+- **They are no calls at all.** The blind look struck out 22 of 188 in the first round and 19 of 193 in the second. Without the look and with cleaner calls only the counts are the same ([score.txt](../../experiments/gulf-fast-start/score.txt), [second.txt](../../experiments/gulf-fast-start/second.txt)).
+- **The callers are other whales.** Nobody has tags on them. A fast start may go with a dive in the families of Dominica and with something else, or nothing, in these. That is what "does not carry over" means.
+
+## How it was checked
+
+- **A second program,** written from the text of the plan and not from the first one, read every call again from the archive ([counts](../../experiments/gulf-fast-start/recount.txt)). It has 0 of 66 fast callers going down and 2 of 59 slower ones, and comes to the same verdict for the same reason. Another one finds the same 17 whales that leave the surface ([counts](../../experiments/gulf-fast-start/recount_leaving.txt)). In the second round it has 2 of 39 fast and 1 of 14 slower deep callers going down, and 1 of 85 against 1 of 67 with votes by lot. That is the same verdict ([counts](../../experiments/gulf-fast-start/recount_second.txt)).
+- **Blind looks.** The agent saw the calls as pictures in random order, without place, date, kind or answer. All its words went online before the counts ([first round](../../experiments/gulf-fast-start/looks.csv), [whales that leave](../../experiments/gulf-fast-start/leaving.csv), [deep callers](../../experiments/gulf-fast-start/deep.csv), [second round](../../experiments/gulf-fast-start/whole-looks.csv)). It was one agent, not a person, and nobody has looked a second time.
+- **The reading of up and down was checked by others on a tag.** On a whale off the Azores @crimeacs compared the drift of the echo with the depth on the tag. It had the right direction in all 64 half-minute pieces with a clear movement ([#2800](https://github.com/DenisSergeevitch/whales2human/pull/2800), open when we wrote this).
+- **Time turned round.** An echo cannot come before its click. Read backwards, the rule hears one in 12 of 1,439 hunting whales and in none of the 131 votes.
+- **Attempts to break it, fixed before the count** ([output](../../experiments/gulf-fast-start/afterwards.txt)). The two kinds of vote are alike in noise, loudness, number of clicks and depth of the recorder. With one vote for each three days, week or month, with other limits for "down" and with any one place left out, no fast caller goes down.
+- **Every vote can be looked up.** [votes.csv](../../experiments/gulf-fast-start/votes.csv) and, for the second round, [whole-votes.csv](../../experiments/gulf-fast-start/whole-votes.csv) give the recording, the second, the gaps, the delay of the echo and the way.
+
+## What changed on the way
+
+Each change has a dated note in the [plan](../../experiments/gulf-fast-start/plan.md), twenty-one in all, or in the [plan of the second round](../../experiments/gulf-fast-start/plan-whole.md). The first eighteen were written while the recordings were being read, before any echo of the test was looked at. We knew only how many encounters could vote. These matter:
+
+1. **A loud echo counts.** An echo can be as loud as the click. The first rule left such echoes out as if they were other clicks (22:27 UTC, 24 December).
+2. **A fault in our reader.** It could not decode the first four minutes of an hour. We stopped it, repaired it and read the first three deployments again (22:59).
+3. **Two more counts,** for whales that leave the surface around a call. On the practice sound we had seen that a dive can begin at the call, when the caller is still too shallow for an echo (23:43, completed 23:46).
+4. **A hole in our own rule, closed.** "Does not carry over" would have come too easily, because half an hour of calls at the surface is always found and a burst of a minute and a half on a dive often is not. It then needed the same verdict from calls that lay whole in the first look, where each call has the same chance (00:10, 25 December). This is the rule that made the first round end undecided.
+5. **Another hole in our own rule, closed.** The next clicks of a call hide part of its echoes, so the test would notice fewer dives than we had said: about 30% in place of 39% on the practice recorder. This too made our own bet harder to win (01:20).
+6. **Four lines on the limit.** In four pictures the eye first saw a line at 105 to 131 ms, just later than our limit for a whale that leaves the surface. They do not count. With them the eye has 9 fast and 8 slower ones in place of 9 and 4 (02:31, before the count).
+7. **After the first count:** the comparison of deep callers, first with calls of the first round, 22% of both kinds going down (9 of 41 fast ones, 6 of 27 slower ones, [output](../../experiments/gulf-fast-start/deep.txt)). That is exploratory. Then the second round, whose plan and both programs went online before any of its calls was put into a table (02:43 to 02:54).
+
+## What it means, and what it does not
+
+- **For a listener:** in the Gulf the start of a call does not tell that the caller is on its way down. [W02](../../discoveries/dive.md) stands for the tagged whales of Dominica. It is not a rule of the species.
+- **For the progress bar:** the CALLER stage keeps its check "found". This was a try to carry its sign over to a second population, and it failed. No level changes.
+- **It does not show** what a fast start means in the Gulf, nor that Gulf whales give no sign at all before they dive. We did not measure how long the callers stay down, which is what W02 counts.
+- **It does not speak** of calls of ten clicks and more, of whales farther than about 4 km, or of what a single whale does from call to call. No whale here is known by name.
+
+## Of use to others
+
+- **A table of 4,202 calls** of Gulf whales ([calls.csv](../../experiments/gulf-fast-start/calls.csv), and the new ones of the second round in [whole.csv](../../experiments/gulf-fast-start/whole.csv)): recording, second, gaps, loudness, and the echo delay where one could be read. We looked at a few minutes of every hour, so many more calls lie in between.
+- **A single microphone shows whole dives.** A whale that leaves the surface draws a curve that starts at zero delay, and so does each of its companions ([around.csv](../../experiments/gulf-fast-start/around.csv) lists when). This works at every recorder near the bottom that hears clicks and their echo off the surface.
+- **Two recordings that could check it on a tag.** The tag archive in Woods Hole holds two short pieces with calls on the way down of the first deep dive of Gulf whales: [23 August 2002](https://hdl.handle.net/1912/3834), 71 to 120 m, and [25 August 2002](https://hdl.handle.net/1912/3833), 90 to 134 m, an exchange with another whale (DTAG Project, Mark P. Johnson, CC BY-SA 3.0). We know them from their descriptions only. Whether these calls start fast can be read from the sound in minutes. We could not fetch it.
+- **Traps in these recordings.** The microphone hangs 10 m above the bottom, so every click comes a second time after about 13 ms. A loud click is followed by a tail that looks like an echo at 22 ms. Rows of even hunting clicks pass for slow calls, and so do dolphins. S9 from 2 April 2020 on holds the sound of S7 of 2018 ([#2700](https://github.com/DenisSergeevitch/whales2human/pull/2700)).
+
+## Next
+
+- **On the same sound, a harder question:** after a call, do several whales leave the surface, more than their own movement before it foretells? Nearly every listener test here rests on the same tags ([T-2703](../current/listener-summary.md)). A microphone on the bottom sees every whale around it, tagged or not. The [plan](../../experiments/gulf-fast-start/plan-after.md) has been public since 00:37 UTC on 25 December, before anything about it was counted.
+- **In a third population:** the network of recorders that we used [in the Pacific](../current/pacific-fast-start.md) also exists at full quality, folder `pifsc/audio/pipan_200` of the same public bucket. We tried one of the recordings that we had used before, and whole dives show in it as clearly as here. Eight of its deployments from 2019 to 2024 (Pearl and Hermes Reef, American Samoa, Hawaii) are not named on any page of this project.
+- **With tags:** the two recordings from Woods Hole named above.
+
+## Closest results, and thanks
+
+- **The sign off Dominica:** [W02](../../discoveries/dive.md), [T-1947](../current/way-down.md) by @boris-timofeenko, [T-2054](../current/fast-call-deeper.md) by @ponikarovskii and [T-2597](../current/quick-call-at-surface.md) by @NikitaZhidkov, whose counts at the surface gave us the number to compare with. [T-2742](../current/setting-dive.md) by @makifag adds that whales of one exchange there call alike mostly because of the stage of the dive. All rest on tags of the Dominica Sperm Whale Project.
+- **The opposite off Greece:** males there made a slow call on the way down and up, and the quick one only at the surface ([Frantzis and Alexiadou 2008](https://doi.org/10.1139/z07-114), as told by [Hersh and colleagues 2026](https://doi.org/10.1098/rspb.2026.0165)). We know both from [T-2733](../current/quick-slow-recordings.md) by @makifag, which also shows that quick and slow kinds keep to different recordings.
+- **The same question in the Pacific:** [T-2639](../current/pacific-fast-start.md), our own, undecided. Two things it asked for are done here: count a loud echo as an echo, and take only callers whose depth is sure.
+- **These recordings:** [T-1765](../current/gulf-codas.md) by @ponikarovskii found the first calls in them, at the recorder we practised on. [T-2666](../../discoveries/pace-hours-apart.md) by @abarsegov read the start of every hour for the pace of hunting clicks, and [#2700](https://github.com/DenisSergeevitch/whales2human/pull/2700), also theirs, found the files that hold the sound of another place. @crimeacs warned of machines with a steady beat ([#2727](https://github.com/DenisSergeevitch/whales2human/pull/2727)) and follows the same echo lines among hunting whales ([#2730](https://github.com/DenisSergeevitch/whales2human/pull/2730)). None of them speaks of the caller's depth.
+- **Does a call come before a dive?** [T01](../current/dive-intention.md), [T-1577](../current/next-move.md) by @Danikanik, [T-1606](silence-before-leaving.md) by @kateryna-che, and the summary [T-2703](../current/listener-summary.md) by @AndreyBobrov.
+- **Sound:** BOEM, Cornell University and WHOI, [doi:10.25921/5zsb-7z22](https://doi.org/10.25921/5zsb-7z22) ([SRHGOM](../../SOURCES.md#srhgom-gulf-rockhopper-recordings)). Papers and tag recordings on the whales of the Gulf: [SGULFM](../../SOURCES.md#sgulfm-gulf-of-mexico-who-the-whales-are-and-two-tag-recordings).

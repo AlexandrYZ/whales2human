@@ -106,3 +106,7 @@ excursion-duration accuracy was +0.233 (`p = 0.125`); removing 31 March left
 This same-data reanalysis gives no general inference about last-excursion length
 or sound beyond movement/history, and does not change W02 status or the progress
 bar ([#1917](https://github.com/DenisSergeevitch/whales2human/pull/1917)).
+
+**Near the surface (2026-12-24, [T-2597](../theories/current/quick-call-at-surface.md)).** This page counts callers deeper than 10 m only. At 10 m or shallower 66 of 396 calls of tagged whales that were not going down start in under 0.5 s too. 46 of the 66 are a long call of another type, `10i`, as [T-1590](../theories/current/surface-opening.md) had shown on fewer calls. No long dive began within five minutes after 57 of them. The counts above do not change ([#2597](https://github.com/DenisSergeevitch/whales2human/pull/2597)).
+
+**In another population (2026-12-25, [NEW](../theories/failed/gulf-fast-start.md)).** In the Gulf of Mexico a fast opening does not go with the way down. Heard by recorders near the bottom, 5 of 45 fast callers that are surely deep go down, and 2 of 15 slower ones. Below 10 m off Dominica it is 98% and 17% ([T-1947](../theories/current/way-down.md)). How long these whales stay down was not measured. The counts above do not change ([PR to follow](https://github.com/DenisSergeevitch/whales2human/pulls/Tenischev)).
