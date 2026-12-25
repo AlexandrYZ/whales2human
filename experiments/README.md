@@ -56994,6 +56994,13 @@ python -I experiments/recheck-echo-speed/check.py
 
 Expect 2,360 corrected pair-minutes, nominal excess +0.180700 and envelope [−0.064697, +0.343641] at ±30 m/s. The scorer can print local case locators with `--cases`.
 
+The [exploratory addendum](recheck-echo-speed/tighten-plan.md) uses the same cases and donor pools. Expect a shared-minute lower bound +0.012207 pooled and −0.042515 without both heavy dates.
+
+```sh
+python -IB experiments/recheck-echo-speed/tighten.py
+python -IB experiments/recheck-echo-speed/tighten_check.py
+```
+
 ## T-2805 Chance summary
 
 [T-2805](../theories/current/chance-summary.md) · [Plan](chance-summary/plan.md) · [Table of the 269 pages](chance-summary/pages.csv) · [Counts](chance-summary/count.txt) · [Lookup of the numbers](chance-summary/lookup.txt). Python 3.11 or later, no packages, no input outside this repository
@@ -57242,9 +57249,3 @@ with the linked commands. Expect 386 forecasts, 165 matched outcomes
 and −0.273 points per check versus local history. Each date weighted
 equally gives +0.431. Neither interval excludes zero.
 
-The [exploratory addendum](recheck-echo-speed/tighten-plan.md) uses the same cases and donor pools. Expect a shared-minute lower bound +0.012207 pooled and −0.042515 without both heavy dates.
-
-```sh
-python -IB experiments/recheck-echo-speed/tighten.py
-python -IB experiments/recheck-echo-speed/tighten_check.py
-```
