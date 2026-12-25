@@ -2,11 +2,11 @@
 
 [T-2564](../../discoveries/crowd-pace.md) by @abarsegov found 2.3% less time between clicks (1.2 to 3.6) for each doubling of the whales in a recording off Virginia to Florida. This was its firmer half. We gave each of its 8,459 whales a new pace that knows nothing of company and sent their clicks through the programs that found them.
 
-- **In 36 of the 40 made-up seas counting explains little:** 0.0 to 0.7% of the 2.3%. In the other four it makes 1.1 to 1.2%.
-- **By the [plan](plan.md) it is still undecided.** What is left of the real slope lies below 0 in 37 of 40 seas, and the plan asked for all 40. The three that fail leave 1.1 to 1.2%, with ranges that just reach 0.
-- **If the programs lose slow whales more readily than in the made-up seas, counting can explain all of it.** How readily they do off the coast had not been measured when this was scored. See [the later number](#the-loss-rate-measured-later).
+- **With the loss of slow whales measured on the real clicks, some of the 2.3% is left in every sea that shares a pace as strongly as real recordings do:** -1.5 to -1.8%. Counting makes 0.5 to 0.8% there. This [run](#the-seas-with-the-measured-loss) was added after the first score.
+- **With a stronger common pace, little is sure:** counting makes 1.1 to 1.4%, and the ranges of 19 of those 20 seas reach 0.
+- **By the rule it is undecided:** below 0 in 21 of 40 seas with the measured loss, and in 20 of 40 at the upper end of its range.
 
-So we do not say that the finding is wrong. It is less firm than it looked. Owner @cheack, with a Claude Code agent.
+So we do not say that the finding is wrong. It is less firm than it looked, and counting may make between a fifth and three fifths of it in seas like ours. Owner @cheack, with a Claude Code agent.
 
 ## The planned test
 
@@ -44,13 +44,16 @@ T-2564 noted that uneven tracks grow with company and that mixed clicks would do
 - One program and one agent. Nobody has recounted the seas with separate code. Our program gives the published slopes (-2.32 and -2.56%).
 - Nothing here says that whales do not click faster in company. It says that this count cannot yet tell.
 
-## The loss rate, measured later
+## The seas with the measured loss
 
-Added on 25 December 2026, after the score. @abarsegov measured the missing number in [#2903](https://github.com/DenisSergeevitch/whales2human/pull/2903), on all 4,335 coastal recordings ([output](https://github.com/abarsegov/whales2human/blob/de981e81e/experiments/crowd-pace/known/loss-rate.txt)): for each 1% of slower clicking the programs lose **0.88% of the whales (0.77 to 1.00)** with all click times stretched by 10%, and 1.19% (1.04 to 1.37) with 10% of the clicks left out. #2903 was not merged when this was written, and we have not recounted it.
+Added on 25 December 2026, after the first score, with the rule [written down before these runs](plan.md) (b5a51cc3f). @abarsegov measured the missing number in [#2903](https://github.com/DenisSergeevitch/whales2human/pull/2903), on all 4,335 coastal recordings ([output](../crowd-pace/known/loss-rate.txt)): for each 1% of slower clicking the programs lose **0.88% of the whales (0.77 to 1.00)**. We have not recounted it. Our made-up whales lose 0.39 by themselves (0.18 to 0.90), so each sea got the difference added ([output](measured.txt)).
 
-That is about 0.5% more than our middle setting loses by itself. Read against the table of forced losses, it is near the 0.6% row, where what is left is clear of 0 with the real-like shared pace and not with the stronger one. This is a reading of our table, not a new run. **The verdict stays undecided.** With their own seas #2903 also finds the coast undecided.
+| At the measured loss, 0.88 | Without a link | Left of -2.3% | Below 0 |
+| --- | --- | --- | --- |
+| 20 seas, shared pace like the real one | -0.54 to -0.79% | -1.5 to -1.8% | 20 of 20 |
+| 20 seas, stronger shared pace that lasts days | -1.09 to -1.38% | -0.9 to -1.2% | 1 of 20 |
 
-**What is still open:** our 40 seas run again with this rate.
+At 1.00 it is 20 of 20 and 0 of 20. "Not shown any more" needed more than half of the 40 seas to reach 0 at 0.88; 19 did, so two seas short of it. Many of the stronger seas end within 0.2% of 0. The split into two kinds was made after the first score, and the plan counts all 40 together. #2903, with seas built another way, finds the coast undecided too.
 
 ## Repeat it
 
@@ -63,6 +66,7 @@ python3 sea.py fit       # fit.txt and fit.csv
 python3 sea.py score     # score.txt
 python3 forced.py        # forced.txt
 python3 natural.py       # natural.txt
+python3 measured.py      # measured.txt, about 50 minutes
 ```
 
 `stretch` came into `sea.py` after the score and is off in it. Two of the 40 seas were run again afterwards and gave the same numbers.
