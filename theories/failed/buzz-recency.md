@@ -222,8 +222,9 @@ An empty cell means that @sergey-nechaev gives no value.
   update no longer lowers its loss (.343621 to .343983 with the marks put
   back, .342258 to .342587 with the dives left out). Weights for recent
   marks can still help all four there, weights for old marks cannot. Adding
-  0.125 times z(4) now costs 244a and 245a .000062 and .000157, so we no longer propose
-  to test it on new tags.
+  0.125 times z(4) now costs the pair 244a and 245a .000062 with the marks put
+  back and .000157 with the dives left out, so we no longer propose to test it
+  on new tags.
 - **The largest shared gain is a limit,** not the best that a search found.
   The saving is concave, so its tangents bound it from above, and both ends
   meet to .00000001.
