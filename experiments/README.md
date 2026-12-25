@@ -55105,3 +55105,19 @@ python3 -I $E/mates.py worlds 100 7 "halves 2 km apart,boat stays with a cluster
 
 Expect `mates 52.6, non-mates 46.4, difference +6.2 (-11.1 to +23.4)` and `VERDICT: no`. The made-up seas take over an hour in all, the rest some minutes. Their label "yes, beyond habit" in `worlds.txt` was renamed by hand before the score. `after.txt` and `check.txt` say "each pair one vote" in places: that is each pair of dives. Fixed seeds, no other manual step.
 
+## Leaving along
+
+[T-2966](../theories/failed/leaving-along.md) · [plan](leaving-along/plan.md) · [program](leaving-along/along.py), [counts and power](leaving-along/power.txt), [score](leaving-along/score.txt) · [checks after the score](leaving-along/after.py), [output](leaving-along/after.txt) · [second program](leaving-along/second.py), [output](leaving-along/second.txt)
+
+Python 3 with numpy. The photographs of [S1645B](../SOURCES.md#s1645b-dominica-sighting-records) and the coda table of [S19A](../SOURCES.md#s19a-retagged-deployment) are kept outside the repository. `along.py` loads `photo-departures/sizing.py`, which checks the SHA-256 of both.
+
+```sh
+E=experiments/leaving-along
+P="$D/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx"; C="$D/retag.csv"
+A="experiments/labels-use/dives.csv experiments/behaviour-labels/deployments.csv"
+python3 -I $E/along.py "$P" "$C" $A --score
+python3 -I $E/after.py "$P" "$C" $A
+python3 -I $E/second.py "$P" "$C" $A
+```
+
+In zsh write `${=A}` for `$A`. Under a minute in all. Expect `both  7, expected  6.2, p 0.411` and `VERDICT NOT SHOWN`. Without `--score` the first program prints counts and power only. Chances are counted exactly, without random numbers. No manual step.
