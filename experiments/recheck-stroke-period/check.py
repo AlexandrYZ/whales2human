@@ -153,6 +153,91 @@ def label(data, sensor, bounds, shift=0, crossings=None):
     return ("overdue" if phase >= 1 else kind), early_available, early, crossings
 
 
+
+def comparison_rows(rows, tags):
+    register = Path(__file__).resolve().parents[2] / "tools" / "encounters.csv"
+    with register.open(encoding="utf-8-sig") as stream:
+        groups = {view[5:]: row["encounter"] for row in csv.DictReader(stream)
+                  for view in row["views"].split() if view.startswith("S19A:")}
+    recorded = []
+    keys = []
+    for line, row in rows.items():
+        tag = row["Tag"][2:]
+        if groups.get(tag) not in {groups[key] for key in tags}:
+            continue
+        n = int(row["nClicks"])
+        gaps = tuple(Fraction(row[f"ICI{j}"]) for j in range(1, min(n, 41)))
+        start = Fraction(row["TsTo"])
+        end = start + sum(gaps) if n <= 40 else None
+        focal = row["Focal"] == "1.0"
+        recorded.append((line, tag, start, end, focal))
+        keys.append((groups[tag], n, gaps))
+    duplicate = set()
+    for left, (line, tag, _, _, wearer) in enumerate(recorded):
+        if not wearer:
+            continue
+        group, count, gaps = keys[left]
+        for right, other in enumerate(recorded):
+            if other[1] == tag:
+                continue
+            group2, count2, gaps2 = keys[right]
+            if (group, count) == (group2, count2) and all(
+                    abs(a - b) <= Fraction(2, 1000) for a, b in zip(gaps, gaps2)):
+                duplicate.update((line, other[0]))
+    return {tag: [row for row in recorded if row[1] == tag] for tag in tags}, duplicate
+
+
+def comparison_support(cue, sensor, bounds, rows, duplicates):
+    """Recheck original grid calipers using raw marks and a separate filter form."""
+    p = sensor["p"].ravel()
+    pitch = sensor["pitch"].ravel()
+    hz = int(sensor["fs"].item())
+    filtered = sosfilt(butter(2, [.1, .35], fs=hz, btype="bandpass", output="sos"),
+                       np.where(np.isfinite(pitch), pitch, 0))
+    marks = np.where((filtered[1:] >= 0) & (filtered[:-1] < 0))[0] + 1
+    when = Fraction(cue["t"])
+    passed = set()
+    for control in range(ceil((when - 600) / 10) * 10, floor((when - 30) / 10) * 10 + 1, 10):
+        k = control * hz
+        if k - 30 * hz + 1 < bounds[0] * hz or k >= bounds[1] * hz:
+            continue
+        past = slice(k - 30 * hz + 1, k + 1)
+        if not (np.isfinite(p[past]).all() and np.isfinite(pitch[past]).all()) or p[k] < 20:
+            continue
+        history = marks[(marks > k - 30 * hz) & (marks <= k)]
+        if len(history) < 4 or np.sqrt(np.mean(filtered[past] ** 2)) < np.deg2rad(1):
+            continue
+        gaps = np.diff(history)
+        period = Fraction(str(median(gaps))) / hz
+        phase = Fraction(int(k - history[-1]), hz) / period
+        if not 3 <= period <= 10 or phase >= 1 or np.std(gaps) / np.mean(gaps) > .25:
+            continue
+        last = floor(k + (1.5 - phase) * period * hz)
+        if last >= bounds[1] * hz or not (np.isfinite(p[k:last + 1]).all()
+                                         and np.isfinite(pitch[k:last + 1]).all()):
+            continue
+        collision = False
+        for line, _, start, end, _ in rows:
+            if start > control:
+                collision |= line in duplicates and start <= control + 15
+            elif end is None:
+                collision |= start > control - 30
+            else:
+                collision |= end > control - 10 or (line in duplicates and end > control - 30)
+        if collision:
+            continue
+        passed.add("earlier grid")
+        speed = (p[k] - p[k - 10 * hz]) / 10
+        sign = lambda value: "rising" if value < -.30 else "falling" if value > .30 else "level"
+        if sign(speed) != sign(cue["rate"]) or not np.all(p[k:cue["k"] + 1] >= 10):
+            continue
+        passed.add("same dive and direction")
+        if (abs(p[k] - cue["depth"]) <= 25 and abs(float(phase) - float(Fraction(cue["phase"]))) <= .20
+                and abs(period - Fraction(cue["period"])) <= 1):
+            passed.add("depth, phase and period")
+    return passed
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path)
@@ -167,6 +252,8 @@ def main():
         rows = dict(enumerate(csv.DictReader(file), 2))
     records = json.loads(args.cases.read_text(encoding="utf-8"))
     totals = Counter()
+    grid_support = Counter()
+    call_rows, duplicates = comparison_rows(rows, VIEWS)
     late_labels = Counter()
     control_labels = Counter()
     for tag, (name, on, off) in VIEWS.items():
@@ -212,11 +299,15 @@ def main():
                     totals["earlier weakening at late cues"] += earlier
                 if control is not None and index == 1 and data["late"]:
                     control_labels[result] += 1
+            if item["result"]["kind"] not in {"prior coverage", "post coverage", "prior unstable", "overdue"}:
+                grid_support.update(comparison_support(cue, source, (on, off), call_rows[tag], duplicates))
             totals["cues"] += 1
             totals["matched pairs"] += control is not None
     print("Independent raw-locator recount", dict(totals))
     print("Late cues:", dict(sorted(late_labels.items())))
     print("Late matched controls:", dict(sorted(control_labels.items())))
+    print("Independent grid support before density and motion checks:", dict(sorted(grid_support.items())))
+    assert grid_support["depth, phase and period"] == 0
 
 
 if __name__ == "__main__":
