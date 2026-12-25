@@ -169,33 +169,55 @@ for p in PLACES:
     store[p] = (set(a), {h for h in a if a[h] > 0}, {h for h in b if b[h] > 0})
 
 
-def look(name, far=(7, 28), move=0, drop=False):
-    """drop: after the window is moved, leave out the hours that are B's own or beside them"""
+def look(name, far=(7, 28), move=0, drop=False, beside=1, both=True):
+    """drop: after the window is moved, leave out the hours that are B's own or up to `beside` hours from them.
+    both: leave the same clock hours out of the comparison days too. Corrected on 25 December 2026 after a review by
+    @DenisSergeevitch and a recount by @GusevV1987; the first version did it on the observed side only (both=False)."""
     rows = []
     for p in PLACES:
         rec, A, B = store[p]
         near = {h + k for h in B for k in (-1, 0, 1)}
+        out = {h + k for h in B for k in range(-beside, beside + 1)}
         for v in join(B):
             w = sorted(({h + k for h in v for k in range(-24, 25)} & rec) - near)
             now = [h + 24 * move for h in w]
             if len(w) < 24 or any(h not in rec for h in now):
                 continue
-            side = [[any(h + s * 24 * d in A for h in w) for d in range(far[0], far[1] + 1)
+            kept = [h for h in w if not (drop and h + 24 * move in out)]
+            use = kept if both else w
+            side = [[any(h + s * 24 * d in A for h in use) for d in range(far[0], far[1] + 1)
                      if all(h + s * 24 * d in rec for h in w)] for s in (-1, 1)]
             if min(map(len, side)) < 5:
                 continue
-            rows.append(((p, v[0] // (24 * 28)), int(any(h in A for h in now if not (drop and h in near))),
-                         mean([mean(side[0]), mean(side[1])])))
-    line(name, rows)
+            rows.append(((p, v[0] // (24 * 28)), int(any(h + 24 * move in A for h in kept)),
+                         mean([mean(side[0]), mean(side[1])]), (p, v[0])))
+    line(name, [r[:3] for r in rows])
+    return rows
 
 
-look("main again")
+def against(name, one, two, n=1000, seed=7):
+    """ratio of `one` less ratio of `two` on the visits that both use, whole blocks drawn together"""
+    y, blocks = {r[3]: r for r in two}, defaultdict(lambda: [0, 0, 0, 0])
+    for k, a, e, i in one:
+        if i in y:
+            blocks[k] = [q + z for q, z in zip(blocks[k], (a, e, y[i][1], y[i][2]))]
+    f = lambda b: (lambda t: t[0] / t[1] - t[2] / t[3])([sum(x) for x in zip(*b)])
+    b, rng = list(blocks.values()), random.Random(seed)
+    v = sorted(f([b[rng.randrange(len(b))] for _ in b]) for _ in range(n))
+    print(f"{name:52s} ratio higher by {f(b):+.2f} ({v[int(.025 * n)]:+.2f} to {v[int(.975 * n) - 1]:+.2f})")
+
+
+visit = look("main again")
 look("compared with 2 to 6 days away", far=(2, 6))
 look("compared with 3 to 7 days away", far=(3, 7))
 look("compared with 14 to 28 days away", far=(14, 28))
 for m in (-1, 1):
     look(f"one day off ({m:+d})", move=m)
-    look(f"one day off ({m:+d}), B's own hours left out", move=m, drop=True)
+    look(f"  first version, B's hours out on one side only", move=m, drop=True, both=False)
+    beside = look(f"one day off ({m:+d}), B's own hours left out", move=m, drop=True)
+    against("  against the visit itself", beside, visit)
+    beside = look(f"  B's hours out, not the hour beside each", move=m, drop=True, beside=0)
+    against("  against the visit itself", beside, visit)
 e = sum(r[2] for r in main)
 a = sum(r[1] for r in main)
 years = [k for k in table if k.startswith("year")]

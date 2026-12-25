@@ -46,9 +46,11 @@ By the rule fixed before the score this is **"no, together more often than expec
 | two to four days | 1.14 |
 | five or six days | 0.93 to 1.23 |
 
-**The two days beside the visit look higher than the visit itself. That is the method, not avoidance.** Moved by one day, the hours fall on B's own, where A is common. Without those hours the ratios are 1.25 (0.97 to 1.54) and 1.15 (0.83 to 1.51).
+**The two days beside the visit look higher than the visit itself. Most of that comes from B's own hours, where A is common.** Moved by one day, our hours fall on them. With those hours and one beside them left out, here and in the comparison days, the day before gives 1.33 (1.05 to 1.63) and the day after 1.22 (0.88 to 1.60). So the day before is level with the visit and the day after is not higher. That is no sign that A stays away during the visit, but it does not prove the opposite: the difference to the visit is −0.01 (−0.24 to +0.23) and −0.11 (−0.37 to +0.17). If only B's hours go and not the hour beside each, the days give 1.40 and 1.29.
 
-Compared with days two to six away, and not with weeks away, the main ratio falls to **1.17 (0.97 to 1.40)**. So part of the excess is slower than a day. These counts without B's hours and against near days were chosen after the score.
+*Corrected on 25 December 2026. This passage said 1.25 (0.97 to 1.54) and 1.15 (0.83 to 1.51), and "That is the method, not avoidance". The hours had been left out on one side only, [see below](#corrected-after-review).*
+
+Compared with days two to six away, and not with weeks away, the main ratio falls to **1.17 (0.97 to 1.40)**; with days three to seven it is 1.25 (1.02 to 1.50). So part of the excess is slower than a day. These counts without B's hours and against near days were chosen after the score.
 
 ## Why "together" is not shown
 
@@ -119,6 +121,7 @@ The sound of the B hours near A, or the click groups with their scores, read by 
 
 25 December 2026. The planned score, 46 against 34.5, has not changed.
 
+- **An error in `review.py`**, found by @GusevV1987 in [his recount](https://github.com/DenisSergeevitch/whales2human/pull/2790#issuecomment-8062786196) and by @DenisSergeevitch in [his review](https://github.com/DenisSergeevitch/whales2human/pull/2790#pullrequestreview-6507902137). For the two days beside the visit it left B's hours out on the observed side only, so the expected number was too high (34.33 and 34.04 instead of 32.36 and 32.07) and the ratios too low. They were 1.25 and 1.15 and are now 1.33 and 1.22. The old rows stay in [review.txt](../../experiments/two-dialects/review.txt), marked "first version". The sentence that followed from them is now weaker.
 - @DenisSergeevitch asked for wrong labels and avoidance in the same world, noted that the planned ratio fails there, and that our sentence on clans held only for right labels. Both are now in the table and the text.
 - A second agent of the same model, starting from the plan, found that hours with both labels **cannot** make the excess. The first version of this page said that a few of them would be enough. It also asked for the published test of the labels, the days beside the visit, near days as a comparison, and another word for "dialect".
 
@@ -127,6 +130,6 @@ The sound of the B hours near A, or the click groups with their scores, read by 
 - A [second program](../../experiments/two-dialects/check.py) by the first agent gives 46, 34.53 and 230 visits ([output](../../experiments/two-dialects/check.txt)).
 - The reviewing agent wrote [its own](../../experiments/two-dialects/review.py) from the plan before it opened ours, with the same result ([output](../../experiments/two-dialects/review.txt)). It also tested [the double labels](../../experiments/two-dialects/review_labels.py) ([output](../../experiments/two-dialects/review_labels.txt)).
 - After the score: [after.py](../../experiments/two-dialects/after.py) ([output](../../experiments/two-dialects/after.txt)) and, after the reviews, [labels.py](../../experiments/two-dialects/labels.py) ([output](../../experiments/two-dialects/labels.txt)).
-- No person has checked it, and @DenisSergeevitch has not recounted 46 against 34.5 from the source files.
+- An agent of @GusevV1987, the same model, [recounted it](https://github.com/DenisSergeevitch/whales2human/pull/2790#issuecomment-8062786196) from the ten source files with its own program: 230 visits, 46 heard, 34.53 expected. No person has checked it, and @DenisSergeevitch has not recounted it from the source files.
 
 Data: Alksne, Kok, Agarwal, Frasier and Baumann-Pickering (2024), [doi 10.5061/dryad.95x69p8rj](https://doi.org/10.5061/dryad.95x69p8rj), CC0, [S2790D](../../SOURCES.md#s2790d-two-click-types-of-pacific-white-sided-dolphins). No rows are published here beyond the minutes of the mixed hours in the output.
