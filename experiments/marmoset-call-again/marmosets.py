@@ -6,6 +6,7 @@ experiments/same-call-again/score.py, imported and not changed. DATA is the fold
     python3 -I experiments/marmoset-call-again/marmosets.py DATA --census   # counts, types hidden
     python3 -I experiments/marmoset-call-again/marmosets.py DATA --trials wild|cage [RUNS]  # real times, made-up types
     python3 -I experiments/marmoset-call-again/marmosets.py DATA --score    # the score, once
+    python3 -I experiments/marmoset-call-again/marmosets.py DATA --thin     # its last part alone
 """
 import sys
 from collections import Counter, defaultdict
@@ -210,7 +211,8 @@ def thin(name, tags, rng, sizes, by, draws=200):
             c = F.effects(D.y, keep)
             e, q = c[:, 0], c[:, 0] - c[:, 1:].mean(1)
             u = Counter(F.u[keep]).most_common(1)[0][0]
-            e2 = F.effects(D.y, keep & (F.u != u), slice(0, 1))[0, 0]
+            rest = keep & (F.u != u)      # added after the first run stopped here: a small part can be all of one unit
+            e2 = F.effects(D.y, rest, slice(0, 1))[0, 0] if rest.any() else 0.
             got[S.verdict(e[0], q[0], S.pvalue(e[1:], e[0]), S.pvalue(q[1:], q[0]), e2, 1.96 * e[1:].std())] += 1
             eff.append(e[0])
         a, b = np.percentile(eff, [2.5, 97.5])
@@ -244,6 +246,10 @@ def score(root):
         for t, n in Counter(q[2].type for q in D.pairs).most_common(8):
             i = np.array([q[2].type == t for q in D.pairs])
             print(f"  {t:14s} unanswered {int(D.y[i & quiet].sum())}/{(i & quiet).sum()}, answered {int(D.y[i & ~quiet].sum())}/{(i & ~quiet).sum()}")
+    thinned(W, C, rng)
+
+
+def thinned(W, C, rng):
     print("\n=== THINNED, T-2637's own rule")
     thin("wild", W, rng, (5, 14, 25), "date")
     thin("cage", C, rng, (300, 600, 1183, 2500, 5000), "pairs")
@@ -289,5 +295,7 @@ if __name__ == "__main__":
     elif "--trials" in a:
         k = a.index("--trials")
         trials(a[0], a[k + 1], int(a[k + 2]) if len(a) > k + 2 else 400)
+    elif "--thin" in a:
+        thinned(T.wild(a[0], "real"), T.cage(a[0], "real"), np.random.default_rng(SEED + 2))
     elif "--score" in a:
         score(a[0])
