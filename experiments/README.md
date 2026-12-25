@@ -55595,6 +55595,34 @@ python3 after.py $C/705 geometry-amar705.json --recorder AMAR705
 
 The commands for 2017-2018 and for the ten full days are in the [notes](accepted-again/course/notes.md). Expected: [score](accepted-again/course/score-amar705.txt), [2017-2018](accepted-again/course/score-season.txt), [ten days](accepted-again/course/score-ten-days.txt), [comparison](accepted-again/course/compare.txt), [after](accepted-again/course/after.txt), [part 2](accepted-again/hour/score.txt).
 
+## T-2819 Companions at a fishing ship
+
+[Result](../theories/failed/ship-companions.md) · [plan](ship-companions/plan.md) · [program](ship-companions/companions.py), [counts](ship-companions/count.txt), [test on made-up tables](ship-companions/test.txt), [score](ship-companions/score.txt) · [planned and later rows](ship-companions/rows.py), [output](ship-companions/rows.txt) · after the score: [coming together](ship-companions/after.py), [output](ship-companions/after.txt), [new arrivals](ship-companions/fresh.py), [output](ship-companions/fresh.txt), [company by year](ship-companions/yearly.py), [output](ship-companions/yearly.txt) · [second program](ship-companions/check.py), [output](ship-companions/check.txt) · [reviewer's program](ship-companions/review_check.py), [output](ship-companions/review_check.txt), [invented sea](ship-companions/review_sea.py), [output](ship-companions/review_sea.txt)
+
+Python 3 with NumPy and SciPy. The input is `global.csv` (18 MB) of [S2819K](../SOURCES.md#s2819k-killer-whale-families-at-crozet-ships), kept outside the repository. Check its SHA-256 there. `$B` is a folder for the made-up tables, about 18 MB.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/ship-companions
+python3 -I $E/companions.py global.csv count
+python3 -I $E/companions.py global.csv worlds 3000 101 $B/train.npz     # the four: about 15 minutes
+python3 -I $E/companions.py global.csv worlds 1500 201 $B/one.npz 1
+python3 -I $E/companions.py global.csv worlds 500 202 $B/two.npz 2
+python3 -I $E/companions.py global.csv worlds 500 203 $B/three.npz 3
+python3 -I $E/companions.py global.csv test $B
+python3 -I $E/companions.py global.csv score $B
+python3 -I $E/rows.py global.csv
+python3 -I $E/after.py global.csv $B 60
+python3 -I $E/fresh.py global.csv $B
+python3 -I $E/yearly.py global.csv company      # first part of yearly.txt
+python3 -I $E/yearly.py global.csv worlds 60 5  # second part
+python3 -I $E/check.py global.csv
+python3 -I $E/review_check.py global.csv
+python3 -I $E/review_sea.py                     # needs no input
+```
+
+Expect `turned up 95 of 1678; none there 484 of 8417; odds ratio 1.00` and `VERDICT NO`. The verdict line is what the planned rule prints. The page explains why it is not used. "None there" in the outputs means none at the last haul. Fixed seeds, no manual step.
+
 ## Heard company
 
 [T-2814](../theories/failed/heard-company.md) · [#2814](https://github.com/DenisSergeevitch/whales2human/pull/2814) · [Plan](heard-company/plan.md). Python 3.12, `numpy` and `openpyxl` (tested with 2.5.3 and 3.1.5). The input is one file of 46 KB, [S2814B](../SOURCES.md#s2814b-beaked-whales-heard-on-a-tag). Keep it in a folder `$D` outside the repository.
