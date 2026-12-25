@@ -374,6 +374,8 @@ def f(z, o=0, e=1):
 
 
 def wide(z, G, rng, o=0, e=1):
+    if not len(z):
+        return "no such arrivals"
     c = widest(z, G, rng, o, e)
     return f"{f(z, o, e)} ({c[0]:.2f} to {c[1]:.2f})"
 
