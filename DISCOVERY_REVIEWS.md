@@ -4994,3 +4994,5 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-25 · @vectorvp · [#2892](https://github.com/DenisSergeevitch/whales2human/pull/2892) · No discovery changed and the progress bar is unchanged. [Listeners without a tag](theories/failed/untagged-listeners.md): 5 of 52 departures of other whales had a call of the tagged whale in the five minutes before, 5.2 expected (p .53), by a rule public before the score. This is a listener test with caller and listener both known, and it did not pass, so the listener stage stays at 0 of 4. Evidence: [score](experiments/untagged-listeners/score.txt).
 
+2026-12-25 · @levdikpavel · [#2904](https://github.com/DenisSergeevitch/whales2human/pull/2904) · No discovery changed. [Nearest or group](theories/current/early-bearing.md) was inconclusive on reused tracks (17/30 blocks). The [bearing check](theories/current/early-bearing.md#which-bearing-was-known) clarifies the separate four-minute comparison in [T-2559](discoveries/shared-depth-elsewhere.md). The simultaneous result and progress bar stand.
+
