@@ -6,7 +6,7 @@ Sperm whales that hunt at the same time [tend to swim the same way](shared-cours
 
 **Inside the Gulf of Maine whales of one recording tend to swim the same way too: +0.37** (0.24 to 0.56), where +1 means always the same way, 0 no relation and -1 opposite ways. It held in one planned test that we had expected to fail. A second test on other seasons found whales together on two days only and gives **no verdict**. Of the five recorders in the first test, three gave nearly all pairs. A fourth gave four pairs, all in opposite directions (-1.00).
 
-**How large it is hangs on what counts as a track.** @GusevV1987 [measured the whales again from the sound](#measured-again-from-the-sound) with their own program. The common course is there, but at +0.20 (0.07 to 0.37) by rules they had fixed beforehand. With our rules they get +0.41.
+**How large it is hangs on what counts as a track.** @GusevV1987 [measured the whales again from the sound](#measured-again-from-the-sound) with their own program. The common course is there, but at +0.20 (0.07 to 0.37) by rules they had fixed beforehand. With our rules, adapted to their clicks afterwards, they get +0.41.
 
 **About half of it belongs to the day and not to the recording.** If one whale of a pair is replaced by a whale of the same day from another recording, +0.21 is left on average, and the +0.37 of whales heard together is seldom reached (p .02). @siriusfreak [found this](https://github.com/DenisSergeevitch/whales2human/pull/2233#pullrequestreview-6483641163) in review. So either a situation lasts for hours, or the same whales are heard again. This test cannot tell the two apart.
 
@@ -41,7 +41,7 @@ Recorders on the sea floor, each with four hydrophones, tell the direction of ev
 | The same 155 recordings | Common course | Pairs |
 | --- | --- | --- |
 | Their tracks, rules fixed beforehand | **+0.20** (0.07 to 0.37) | 531 |
-| Their clicks, our rules for a track, afterwards | **+0.41** (0.21 to 0.65) | 223 |
+| Their clicks, our rules for a track adapted to them, afterwards | **+0.41** (0.21 to 0.65) | 223 |
 | Our table | +0.37 (0.24 to 0.56) | 238 |
 
 - **The whales are there:** 430 of 436 found again, 97% of the directions within 3 degrees, the drifts alike (0.82).

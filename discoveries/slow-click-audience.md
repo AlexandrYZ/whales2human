@@ -62,7 +62,7 @@ The rule was: the whole interval within 25%. This was not a blind test. Our firs
 | Own click detector, our rules for a row and a whale, planned | **58 (60%)**, the plan asked for 85% | 12, about 3 of them by chance |
 | Our click rules too, written again, and our calibration, exploratory | **97** | 0 |
 
-So the table can be made again, but which rows are in it hangs on small rules: one click lost below the loudness limit, or one stray click, can break a row. The number of whales agrees (correlation 0.95 in the planned run). In the 70 sets the odds are x1.27 by the own detector and x1.39 by ours, a difference well within chance.
+**By the letter of their plan this run failed:** below 60% it says "the table cannot be reproduced", and 58 of 97 is 59.8%. With our click rules alone, without our calibration, they find 84. So the table can be made again, but which rows are in it hangs on small rules: one click lost below the loudness limit, or one stray click, can break a row. The number of whales more than 90 degrees from the caller agrees (correlation 0.95 in the planned run). In the 70 sets the odds are x1.27 by the own detector and x1.39 by ours, a difference well within chance.
 
 **Rules that stood in the programs only:**
 

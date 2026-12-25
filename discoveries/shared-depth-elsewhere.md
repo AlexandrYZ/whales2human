@@ -52,11 +52,12 @@ Whales of one size could keep company and hunt at one depth for that reason. Siz
 | Their whales, our score, afterwards | +0.29 (0.17 to 0.44) | +0.23 (0.06 to 0.42) |
 | Our table | +0.43 (0.27 to 0.58) | +0.37 (0.18 to 0.54) |
 
-- **One depth from them, one from us:** +0.40 (0.25 to 0.55). So an error in one of the two programs hardly makes it. The sea floor and bent sound are common to both.
+- **One depth from them, one from us:** +0.40 (0.25 to 0.55). That makes an error in one of the two programs less likely as the reason. It is no more than that: only whales found again are in it, matched by our bearings and distances, and they fitted the turn of each recorder to ours. The sea floor and bent sound are common to both.
 - **What missed their limits:** 70% of our whales found again (75% wanted), 75% of the bearings within 3 degrees (90%), and a tilt of 18.5 to 20.5 degrees at three of eight recorders (15).
 - **Depths agree:** middle difference 26 m, 85% within 100 m.
 - Their first run had a wrong vertical at one recorder. The numbers above are from the second.
-- **Their low number at Wilmington says little.** Sought 4.3 and 6.9 s too late, echoes still make 141 and 144 whales in their program, beside 465 with real ones, and most of these at one Wilmington recorder (92 and 94, beside 159). By @GusevV1987's own [comparison](https://github.com/DenisSergeevitch/whales2human/pull/2559#issuecomment-8067889538) our program asks for more: a click is used once, at least 30% of the clicks from a direction must agree, and they must agree in height too.
+- **Some of their whales are probably not real,** as they [say themselves](https://github.com/DenisSergeevitch/whales2human/pull/2967#issuecomment-8068592215). Sought 4.3 and 6.9 s too late, where there can be none, echoes still make 141 and 144 whales in their program, beside 465 with real ones. This is not the share of false ones and may be too high. All are in 19 crowded recordings. Without these their score gives +0.35 (0.14 to 0.55), and +0.41 (0.24 to 0.57) less strangers, a split made after the score. Our table is lower in those 19 too.
+- **Their low number at Wilmington says little.** Most of these whales come from one recorder there (92 and 94, beside 159). By @GusevV1987's own [comparison](https://github.com/DenisSergeevitch/whales2human/pull/2559#issuecomment-8067889538) our program asks for more: a click is used once, at least 30% of the clicks from a direction must agree, and they must agree in height too.
 
 **Rules that stood in the program only:** "usual" is one fit for each site, on the recorder, the distance, its square and the bearing, divided by the spread. Strangers are three or more whales from any recorder of the site. The way down begins above 650 m, at 0.6 to 2.2 m/s for 60 s and 60 m or more.
 
@@ -70,7 +71,7 @@ Whales of one size could keep company and hunt at one depth for that reason. Siz
 
 ## Weak points
 
-- **Wilmington in 2019 to 2020 shows nothing by itself:** +0.08 (-0.21 to 0.23), 81 pairs. The two seasons before it carry the result there. We have no explanation. In the count of @GusevV1987 Wilmington as a whole is weak: +0.20, and +0.14 (-0.05 to 0.36) less strangers.
+- **Wilmington in 2019 to 2020 shows nothing by itself:** +0.08 (-0.21 to 0.23), 81 pairs. The two seasons before it carry the result there. We have no explanation. With the whales of @GusevV1987 and our score Wilmington as a whole is weak: +0.20, and +0.14 (-0.05 to 0.36) less strangers.
 - The recorder off Wilmington lies at 460 m, and our method cannot place a whale below its recorder. Deeper whales are missing.
 - Savannah Deep had been looked at before, with 33 pair-minutes (+0.28, -0.26 to 0.94).
 - All three places belong to one project off the southeastern United States. Whales may travel between them.
