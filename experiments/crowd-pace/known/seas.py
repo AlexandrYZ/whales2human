@@ -7,7 +7,7 @@ import gzip
 import pickle
 import sys
 import warnings
-from collections import Counter, defaultdict
+from collections import defaultdict
 from itertools import product
 from math import erf, sqrt
 from multiprocessing import get_context
@@ -15,8 +15,10 @@ from pathlib import Path
 
 import numpy as np
 
-import coast as C
 import score as S
+
+sys.modules.pop("pace")                                       # there is a pace.py for each sea, coast.py needs its own
+import coast as C  # noqa: E402
 
 Pool = get_context("fork").Pool                            # the recordings are passed on by memory
 
@@ -25,6 +27,7 @@ ANGLES = {"anywhere": (0, 0), "half near": (0.5, 30), "most close": (0.9, 10)}  
 SHARED = {"as heard": (0.27, 0.15, 0.05), "more": (0.50, 0.20, 0.05)}                # common part of the pace, for each fade
 MISSED = (0.0, 0.15)                                           # clicks left out, besides those that the lone whales had lost already
 SEAS = list(product(ANGLES, SHARED, MISSED))
+LOW = 1 / np.arange(1, MOST + 1)
 
 
 def empty(a):
@@ -86,11 +89,11 @@ def sea(pool, seed, N, angle, shared, missed):
 
 
 def numbers(rng, N, heard):
-    """how many whales there have to be so that as many are heard as in the real recordings, by recorder, from a sea with 1 to 16 in each"""
+    """how many whales there have to be so that as many are heard as in the real recordings, by recorder, from seas with a known number in each"""
     M = np.zeros((MOST + 1, 40))
     for a, b in zip(N, heard):
         M[a, b] += 1
-    M = M + 0.5 * np.vstack([M[1:], M[-1:]]) + 0.5 * np.vstack([M[:1], M[:-1]]) + 1e-3
+    M += 1e-3
     M[0] = 0
     M[0, 0] = 1
     M /= M.sum(1, keepdims=True)
@@ -155,8 +158,10 @@ def main(work, out, rounds):
         f.write("angle,shared,missed,round,whales_put_in,recordings_by_whales_heard,not_even_by_whales_heard,alike,slope,slope_on_true_number\n")
         for i, (angle, shared, missed) in enumerate(SEAS):
             rng = np.random.default_rng(i)
-            N = rng.integers(1, MOST + 1, len(KEYS))
-            first = [len(r) for r in sea(pool, 1000 + i, N, angle, shared, missed)]
+            N, first = np.zeros(0, int), np.zeros(0, int)                       # what is heard of a known number of whales, with more tries for small numbers
+            for q in range(3):
+                n = rng.choice(np.arange(1, MOST + 1), size=len(KEYS), p=LOW / LOW.sum())
+                N, first = np.r_[N, n], np.r_[first, [len(r) for r in sea(pool, 1000 + 10 * i + q, n, angle, shared, missed)]]
             for q in range(rounds):
                 n = numbers(rng, N, first)
                 r = sea(pool, 100 * i + q, n, angle, shared, missed)

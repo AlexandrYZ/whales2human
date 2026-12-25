@@ -82,3 +82,11 @@ With "not shown" the finding is withdrawn for that sea in the README and on its 
 **The verdict of part 1 in the Gulf of Mexico** is about mixed and lost clicks only, whatever it is. For the full hour see #2869.
 
 **Seen before:** in five seas made while the program was built, with a common part of 0.47 and no more clicks missed, whales of one recording came out alike by +0.36 to +0.40, and 2 to 9% of the tracks were not even (real 8 to 27%). Their slope was not computed.
+
+## Changed after the plan, before any slope of a made-up sea was seen
+
+*25 December 2026, 07:43 UTC. Part 1 had been scored at 07:33 UTC ([output](score.txt)). `seas.py` had not run until then.*
+
+- **It stopped at the start:** two files are called `pace.py`, and the wrong one was loaded. One line repairs that.
+- **Too few whales came in twos.** The first sea gave 495 recordings with two whales heard, the real ones 904. The program had smoothed over neighbouring numbers of whales and so mixed up one and two. The smoothing is gone, and small numbers get more tries. Now it is 860 to 910. We looked only at the columns up to `alike`. The run was stopped and its table deleted, unread to the right of them.
+- Settings, votes and verdicts are as planned.
