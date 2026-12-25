@@ -32206,10 +32206,11 @@ The first two commands are the planned tests of the course. Expect **+0.37 (0.24
 ```sh
 python3 experiments/aeon/from-sound/check.py
 python3 experiments/depth-elsewhere/from-sound/check.py
+python3 experiments/depth-elsewhere/from-sound/two-verticals/check.py
 python3 experiments/slow-audience/from-sound/check.py
 ```
 
-Each prints the numbers posted on the pull requests beside those from the committed tables. Expect **ALL AGREE** with 77 of 77, 29 of 29 and 30 of 30 lines. The READMEs say how to read the sound again.
+Each prints the numbers posted on the pull requests beside those from the committed tables. Expect **ALL AGREE** with 77 of 77, 29 of 29, 48 of 48 and 30 of 30 lines. The third holds the shared depth as corrected, the second as first posted. The READMEs say how to read the sound again.
 
 ## Risk from the previous coda
 
