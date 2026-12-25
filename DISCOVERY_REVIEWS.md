@@ -5095,6 +5095,9 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @SeiOkami · [#3009](https://github.com/DenisSergeevitch/whales2human/pull/3009) · No discovery changed. [T-1539 · Hawaii co-detection gate](theories/failed/hawaii-co-detection-gate.md): among listed candidates able to pass without the near-click penalty, the gate rejected 10/32 with other-species marks and 9/23 without, an equal-encounter difference of −13.7 points against the planned +10. Three supported offset comparisons on reused dates. Candidate generation and true coda recall are untested. No progress check moves.
 
+
+2026-12-25 · @SeiOkami · [#3010](https://github.com/DenisSergeevitch/whales2human/pull/3010) · No discovery changed. The [ascent endpoint audit](experiments/recheck-ascent-onset/README.md) found earlier climb before 21 of 24 covered future turn labels on 4 of the listener map's 13 tags. The map measures a final deep-band boundary. The audit uses reused dates and makes no sound response estimate, so no progress check moves.
+
 2026-12-24 · [#2690](https://github.com/DenisSergeevitch/whales2human/pull/2690) · **No discovery changed.** Three rows of the [current theories index](theories/current/README.md) had extra columns that GitHub does not show. Separators and escapes were repaired; no wording changed.
 
 2026-12-24 · [#2743](https://github.com/DenisSergeevitch/whales2human/pull/2743) · No discovery changed and the progress bar is unchanged. [Within-whale Lombard effect in first-click apparent level vs. pre-train tag noise](theories/failed/s299r-lombard-click-level.md): `NOT_SUPPORTED` on `3,242` strictly pre-exposure `S299R` baseline trains (OLS `−0.0316 dB/dB`, `p = 0.7725`; post hoc Tobit MLE at `187.9 dB`: `+0.0855 dB/dB`, 95% CI `[−0.1825, +0.4168]`, `p = 0.6172`); Stage 3 within-whale negative result with no listener claim.
