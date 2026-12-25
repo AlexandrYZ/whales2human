@@ -44276,6 +44276,10 @@ both sets of strata sum to the full count for each draw. The earlier omission
 was in reporting. The public output contains aggregate counts. Source rows and
 event locators stay in the private graph.
 
+## T-3022 · Activity and overlap on the same wearer
+
+[Five replays and source checks](within-wearer/README.md) · [Result](../theories/current/within-wearer.md). The primary contrast needs all four activity and overlap combinations on a deployment. Follow each earlier call into the next activity window before interpreting changes.
+
 ## Joining when others are calling
 
 [Result](../theories/current/joining-when-busy.md) · [plan](joining-when-busy-plan.md) · [first program](joining_when_busy.py), [output](joining-when-busy.txt) · [second program](joining_when_busy_check.py), [output](joining-when-busy-check.txt). Inputs in `$D` as for [joining beyond the own cycle](#joining-beyond-the-own-cycle). Python 3.12 and numpy 2.3.5.
