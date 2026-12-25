@@ -9,7 +9,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from trains import KINDS, METHODS, POSITIONS, calibrate, change, collect, costs  # noqa: E402
 
 # Rows in this table are frozen after running --dev. Held panels never read development records.
-CUT = None
+CUT = [
+    [0.065691531, 0.093219399, 0.05134255, 0.143993093],
+    [0.222026849, 0.101244459, 0.050726216, 0.145768011],
+    [0.047101277, 0.096029281, 0.053132107, 0.145076737],
+    [0.028251388, 0.014627007, 0.006778126, 0.060742288],
+]
 
 
 def calls(blocks, limit, size):
