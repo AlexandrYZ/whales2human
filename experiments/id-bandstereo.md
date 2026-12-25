@@ -73,3 +73,7 @@ Exploratory analysis by @alitsvin with Codex.
 ```sh
 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_bandstereo.py ../inputs
 ```
+
+[Exact disjoint bounds](id-bandstereo-bounds.md) extend the 28 greedy
+pairs to all maximum sets of 41. The click advantage over earlier
+sound persists, while the comparison with profile can reverse.
