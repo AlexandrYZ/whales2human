@@ -13,13 +13,13 @@ Using `S429C` (`clall.txt`, SHA-256 `26606776...`; `ListOfTagsUsed.txt`, SHA-256
 
 | Analysis | Tags | Dives | Intervals | Equal-Tag `b_tag` | Positive Tags | `p_tag` | `p_shift` | 95% Tag-Bootstrap CI |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| **Primary `P1`: 300 s partial (`| depth_km`)** | 109 | 639 | 308,421 | **−0.2772** | 36/109 | 0.0498 | **0.4491** | `[−0.5669, −0.0183]` |
+| **Primary `P1`: 300 s partial (`given depth_km`)** | 109 | 639 | 308,421 | **−0.2772** | 36/109 | 0.0498 | **0.4491** | `[−0.5669, −0.0183]` |
 | Guard `G1`: 300 s unadjusted (`no depth`) | 109 | 639 | 308,421 | −0.0668 | 35/109 | 0.0039 | 0.0020 | `[−0.1098, −0.0216]` |
-| Guard `G2`: 180 s partial (`| depth_km`) | 113 | 671 | 203,552 | −0.3517 | 41/113 | 0.0216 | 0.0339 | `[−0.6726, −0.0534]` |
+| Guard `G2`: 180 s partial (`given depth_km`) | 113 | 671 | 203,552 | −0.3517 | 41/113 | 0.0216 | 0.0339 | `[−0.6726, −0.0534]` |
 | Guard `G3`: all tags 300 s partial | 140 | 826 | 345,067 | −3.4359 | 54/140 | 0.9093 | 0.1098 | `[−11.9775, +1.3157]` |
 
 - **Regional breakdown (`P1`, equal-region `b_region = −0.3111`, `6/7` negative):** `Azores` (`n = 27`, `−0.2746`), `Delaware` (`7`, `−0.6475`), `Dominica` (`32`, `−0.2083`), `GoM` (`23`, `−0.1127`), `Mediterranean` (`7`, `−1.7787`), `Norway` (`8`, `−0.2610`), `Kaikoura` (`5`, `+1.1052`).
 
 ## 3. Interpretation
 
-While unadjusted click intervals shorten across the final `300 s` of ascending clicks (`G1`: `−0.0668`, `p_tag = 0.0039`, `p_shift = 0.0020`), depth and elapsed time are nearly collinear during monotonic ascents, so partialing out `depth_km` inflates slope variance (`G3` all-tags CI `[−11.98, +1.32]`) and fails the within-dive circular-shift null (`P1`: `p_shift = 0.4491`). A depth-independent temporal ramp during final ascent is therefore **not supported**.
+While unadjusted click intervals shorten across the final `300 s` of ascending clicks (`G1`: `−0.0668`, `p_tag = 0.0039`, `p_shift = 0.0020`), depth and elapsed progress share a median `90%` of their variance within a dive (`R^2`), so partialing out `depth_km` inflates slope variance (`G3` all-tags CI `[−11.98, +1.32]`) and fails the within-dive circular-shift null (`P1`: `p_shift = 0.4491`). As noted in review, the primary mean is driven by a few nearly collinear dives: keeping only dives with `R^2(depth, progress) < 0.99` yields `−0.051` (`95% CI [−0.155, +0.069]`) across `108` tags. Thus a depth-independent temporal ramp during final ascent is **not supported** by this test, while a modest ramp remains open rather than ruled out.
