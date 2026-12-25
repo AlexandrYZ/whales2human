@@ -111,6 +111,36 @@ def describe(groups):
         print(category, "overall", *np.sum(numbers, axis=0), *np.round(np.nanmean(agg, axis=0), 7))
 
 
+def horizons(groups):
+    """Secondary natural timing check fixed after development. No intervention or fitted threshold."""
+    for restrict in (False, True):
+        averages = []
+        total = 0
+        for label, (all_g, ok, _) in groups.items():
+            g = all_g[ok] if restrict else all_g
+            m = np.median(g[:, :5], axis=1)
+            x = g[:, 5] / m
+            take = (x >= 1.15) & (x <= 1.35)
+            later = g[take][:, [6, 7, 8, 12]] / m[take, None]
+            change = np.minimum(1, np.abs(later - 1)) - np.minimum(1, np.abs(later - x[take, None]))
+            if len(change):
+                gain = change.mean(axis=0)
+                print("timing", "steady" if restrict else "complete", label, len(change), *np.round(gain, 7))
+                if len(change) >= 20:
+                    total += len(change)
+                    averages.append(gain)
+        n = len(averages)
+        if not n:
+            continue
+        means = np.mean(averages, axis=0)
+        print("gap2/3/4/8", "steady" if restrict else "complete", n, total,
+              *np.round(means, 7), "drop", round(means[0]-means[3], 7))
+        if not restrict and n >= 8:
+            pick = np.random.default_rng(406).integers(n, size=(9999, n))
+            boot = np.array(averages)[pick].mean(axis=1)
+            print("gap2 and drop 95%", np.quantile([boot[:, 0], boot[:, 0]-boot[:, 3]], [.025, .975], axis=1))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("folder", type=Path)
@@ -136,6 +166,7 @@ def main():
         if len(groups) < (8 if args.panel == "transfer" else 1):
             sys.exit("Insufficient groups")
     describe(groups)
+    horizons(groups)
     benchmark(groups, args.panel, limit, False, .25)
     if not args.primary:
         for size in (.15, .35):
