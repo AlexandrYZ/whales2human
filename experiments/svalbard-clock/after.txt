@@ -46,3 +46,11 @@
    day and night, second: 0-3 h 24 (21) · 3-6 h 19 (21) · 6-9 h 20 (21) · 9-12 h 20 (21) · 12-15 h 22 (21) · 15-18 h 18 (21) · 18-21 h 25 (21) · 21-24 h 19 (21)
    polar night, both recorder-years: 0-3 h 111 (111) · 3-6 h 109 (112) · 6-9 h 113 (112) · 9-12 h 100 (112) · 12-15 h 111 (112) · 15-18 h 108 (112) · 18-21 h 115 (112) · 21-24 h 127 (112)
    midnight sun, both recorder-years: 0-3 h 65 (64) · 3-6 h 69 (64) · 6-9 h 61 (64) · 9-12 h 59 (64) · 12-15 h 67 (64) · 15-18 h 60 (64) · 18-21 h 69 (65) · 21-24 h 63 (65)
+7. Asked for by the critic
+   whole visits as units: 0.59 (0.39 to 0.88), p = 0.020, 19 visits with weight, 5.3 degrees of freedom
+   without September 2016: 0.55 (0.30 to 1.00), p = 0.051, 47 days, 18 blocks
+   September 2016 alone: 0.65 (0.31 to 1.35), p = 0.199, 27 days, 8 blocks
+   sunlit share of the recorded hours, August to October only: 45.9%; spring days without a heard hour: 115
+   the two months the authors checked in full: 372 and 30 heard hours of 720 and 744 in the table; the authors found 623 of 1,464 by hand and give 64% for the program
+   if whales were equally present and 64% of their hours were found in all: found around noon 57%, around midnight 71%
+   clock 1 hour behind UTC: 0.65 (0.43 to 0.97), p = 0.037, 74 days, 25 blocks

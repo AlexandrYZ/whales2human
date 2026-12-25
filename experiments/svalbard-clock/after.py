@@ -106,6 +106,36 @@ for name, code in (('day and night', 0), ('polar night', 2), ('midnight sun', 1)
             cells.append('%d-%d h %d (%.0f)' % (start, start + 3, part['heard'][inside].sum(), even(part, inside)[1]))
         print('   %s, %s: %s' % (name, dict(both='both recorder-years', first='first', second='second')[years], ' · '.join(cells)))
 
+print('7. Asked for by the critic')
+q = score.pick(c, c['season'] == 0)
+A, B = [], []
+for v in np.unique(visit[q['heard'] > 0]):                  # one visit instead of four days as the unit
+    days = np.unique(q['deployment'][(visit == v) & (q['heard'] > 0)] * 10 ** 6 + q['day'][(visit == v) & (q['heard'] > 0)])
+    k = np.isin(q['deployment'] * 10 ** 6 + q['day'], days)
+    a, b = halves(score.pick(q, k))
+    A.append(a.sum()), B.append(b.sum())
+A, B = np.array(A), np.array(B)
+A, B = A[A + B > 0], B[A + B > 0]
+u, w = A / A.sum() - B / B.sum(), A + B
+g, se, free = np.log(A.sum() / B.sum()), np.sqrt((u ** 2).sum() * len(A) / (len(A) - 1)), w.sum() ** 2 / (w ** 2).sum() - 1
+t = score.student.ppf(.975, free)
+print('   whole visits as units: %.2f (%.2f to %.2f), p = %.3f, %d visits with weight, %.1f degrees of freedom' % (
+    np.exp(g), np.exp(g - t * se), np.exp(g + t * se), 2 * score.student.sf(abs(g) / se, free), len(A), free))
+date = np.datetime64('1899-12-30', 'D') + q['day'].astype('timedelta64[D]')
+month = date.astype('datetime64[M]')
+print('   without September 2016: %s' % show(score.odds(score.pick(q, month != np.datetime64('2016-09')))))
+print('   September 2016 alone: %s' % show(score.odds(score.pick(q, month == np.datetime64('2016-09')))))
+late = date.astype('datetime64[M]').astype(int) % 12 >= 7
+print('   sunlit share of the recorded hours, August to October only: %.1f%%; spring days without a heard hour: %d' % (
+    100 * (q['height'][late] > 0).mean(), len(np.unique(q['day'][~late]))))
+both = [(site, first, last) for site, first, last in (('Eastern_Fram_Strait', '2016-09-01', '2016-10-01'), ('Atwain', '2013-10-01', '2013-11-01'))]
+found = [[v for k, v in table[s].items() if score.hour_of(f) <= k < score.hour_of(l)] for s, f, l in both]
+print('   the two months the authors checked in full: %d and %d heard hours of %d and %d in the table; the authors found 623 of 1,464 by hand and give 64%% for the program' % (
+    sum(found[0]), sum(found[1]), len(found[0]), len(found[1])))
+print('   if whales were equally present and 64%% of their hours were found in all: found around noon %.0f%%, around midnight %.0f%%' % (
+    64 * 318 / 359, 64 * 400 / 359))
+print('   clock 1 hour behind UTC: %s' % show(score.odds(score.pick(*[(z := score.lay_out(table, score.MAIN, zone=-1)), z['season'] == 0]))))
+
 if len(sys.argv) > 2:                       # one row per solar day of Eastern Fram Strait, enough to recompute the main number
     w = score.lay_out(table, score.MAIN)
     noon = (w['solar'] >= 6) & (w['solar'] < 18)
