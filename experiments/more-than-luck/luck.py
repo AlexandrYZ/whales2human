@@ -44,15 +44,15 @@ def tests(path, question=None):
     return out
 
 
-def jack(v, w, g):
-    """mean of v over w, 95% range by leaving out one kind of recording, Student's t"""
+def jack(v, w, g, level=.975):
+    """mean of v over w and its range by leaving out one kind of recording, Student's t"""
     v, w, g = np.array(v, float), np.array(w, float), np.array(g)
     k = sorted(set(g))
     full = v.sum() / w.sum()
     if len(k) < 3:
         return full, np.nan, np.nan
     e = np.array([v[g != x].sum() / w[g != x].sum() for x in k])
-    half = stats.t.ppf(.975, len(k) - 1) * np.sqrt((len(k) - 1) / len(k) * ((e - e.mean()) ** 2).sum())
+    half = stats.t.ppf(1 - (1 - level) / 2, len(k) - 1) * np.sqrt((len(k) - 1) / len(k) * ((e - e.mean()) ** 2).sum())
     return full, full - half, full + half
 
 
@@ -63,10 +63,12 @@ def line(name, t):
     hit, luck = np.array([x["hit"] for x in t]), np.array([x["a"] for x in t])
     m, lo, hi = jack(hit - luck, np.ones(len(t)), [x["recordings"] for x in t])
     q = np.array([x["q"] for x in t])
-    q = q[~np.isnan(q)]
+    seen = ~np.isnan(q)
+    q = q[seen]
+    lean = jack(stats.norm.isf(q.clip(.0005, .9995)), np.ones(len(q)), [x["recordings"] for x, y in zip(t, seen) if y])
     print(f"{name:10s} {len(t):4d} tests, {hit.sum():3d} passed their limit, luck gives {luck.sum():5.1f}; {100 * m:+5.1f} in 100 ({100 * lo:+.1f} to {100 * hi:+.1f}) | "
-          f"p below .5 in {(q < .5).sum()} of {len(q)} | p in steps of .1: {' '.join(str(c) for c in np.histogram(q, np.arange(0, 1.01, .1))[0])}")
-    return lo
+          f"lean {lean[0]:+.2f} sd ({lean[1]:+.2f} to {lean[2]:+.2f}) | p below .5 in {(q < .5).sum()} of {len(q)} | p in steps of .1: {' '.join(str(c) for c in np.histogram(q, np.arange(0, 1.01, .1))[0])}")
+    return lo, lean[1]
 
 
 def main():
@@ -90,17 +92,19 @@ def main():
         rng = np.random.default_rng(3)
         for shift in (0, .25, .5, .75, 1):
             for same in (0, .3):        # how much all tests on one kind of recording share their luck
-                pas, seen = [], 0
+                pas, seen, leans = [], 0, 0
                 for _ in range(400):
                     c = {x: rng.normal() for x in set(g)}
                     z = shift + np.sqrt(same) * np.array([c[x] for x in g]) + np.sqrt(1 - same) * rng.normal(size=len(t))
                     hit = stats.norm.sf(z) <= a
                     pas.append(hit.sum())
                     seen += jack(hit - a, np.ones(len(t)), g)[1] > 0
-                print(f"  common shift {shift:.2f} sd, shared luck {same:.1f}: {np.mean(pas):5.1f} of {len(t)} pass (luck {a.sum():.1f}), range above luck in {seen / 4:.0f}%")
+                    leans += jack(z.clip(-3.29, 3.29), np.ones(len(t)), g)[1] > 0
+                print(f"  common shift {shift:.2f} sd, shared luck {same:.1f}: {np.mean(pas):5.1f} of {len(t)} pass (luck {a.sum():.1f}), more passes than luck in {seen / 4:.0f}%, a lean in {leans / 4:.0f}%")
     if "--score" in sys.argv:
         lo = line("listener", tests(path, "listener"))
-        print("VERDICT:", "more than luck" if lo is not None and lo > 0 else "not shown to be more than luck")
+        print("VERDICT 1, passes:", "more than luck" if lo and lo[0] > 0 else "not shown to be more than luck")
+        print("VERDICT 2, lean:", "towards the prediction" if lo and lo[1] > 0 else "not shown")
         print("no vote:")
         for q in ("reply", "alike", "own", "pattern", "method", "animals"):
             line(q, tests(path, q))
