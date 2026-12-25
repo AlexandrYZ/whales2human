@@ -238,6 +238,8 @@ per-call columns and the summary header for the aggregate rows.
 
 [T-2736 · Returning callers](../theories/current/vocal-preferences.md) · [Plan](vocal-preferences/plan.md) · [Additional checks](vocal-preferences/checks.md)
 
+[#3030 shared-recording follow-up](recheck-returning-caller-recordings/README.md#replay). Replay the 19 paired comparisons with the pinned S01 CSV and S82R workbook. Expect +.22577 on both shared and full-day supports.
+
 With Python 3.10+ and the standard library, set `S01` to the local path of
 [DominicaCodas.csv](https://github.com/Project-CETI/sw-combinatoriality/blob/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv)
 from [Sharma et al., Project CETI and DSWP](../SOURCES.md#s01-dominica-dialogues).
