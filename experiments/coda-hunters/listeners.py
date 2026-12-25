@@ -120,6 +120,7 @@ def main():
     null = np.array([total(move(), e) for _ in range(a.moves)])
     print(f"{len(data)} recordings with a coda, {sum(len(d[3]) for d in data)} codas, {sum(len(d[4]) for d in data)} hunting whales, {e} encounters, {a.moves} moves")
     if a.gate:
+        if null[:, :, 1].sum(2).mean(0).max() < 1: print("moved codas have fewer than one listener on average: too few to tell"); return
         for k, kind in enumerate(KINDS): m = null[:, k, 0].sum(1) / null[:, k, 1].sum(1); print(f"{kind:5s} moved codas: {null[:, k, 1].sum(1).mean():6.1f} whales in {(null[:, k, 1] > 0).sum(1).mean():4.1f} encounters, mean {m.mean():+.3f}, SD {m.std():.4f}")
         for kind, sizes in (("turn", (0, 0.1, 0.2, 0.3, 0.4, 0.5)), ("pause", (0, 0.05, 0.1, 0.15, 0.2, 0.3)), ("pace", (0, 0.02, 0.03, 0.04, 0.05, 0.1))):
             k = KINDS.index(kind); line = []
