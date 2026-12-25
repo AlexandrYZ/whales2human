@@ -23837,6 +23837,16 @@ The script checks all hashes. Expect 11, 10 and 10 groups, delay score
 sums +1, −4 and −1 vs previous GPS trend +3, +6 and +6. Verdict fail.
 No manual choices, simulated data, GPS coordinates or cached models.
 
+## T-2812 · A moving source and a surface return
+
+[Result](../theories/current/second-emitter.md) · [Full replay](hidden-hydrophone/README.md#replay). A calculation with no recordings needs uv and runs from the repository root.
+
+```sh
+uv run --no-project --python 3.12.13 --with numpy==2.2.6 --with scipy==1.15.3 --with soundfile==0.13.1 python -IW error experiments/hidden-hydrophone/alternative.py
+```
+
+Expect maximum 0.00133813 sample on the compact array and minimum 52.11937753 on the hypothetical distant receiver. The separate ADEON replay uses 70 four-channel FLACs from NOAA NCEI. Both fitted paths win the same 4,950 of 4,996 comparisons with unchanged direction.
+
 ## Surface echo clock
 
 [T-503](../theories/failed/echo-clock.md) · [Plan](echo-clock-plan.md) ·
