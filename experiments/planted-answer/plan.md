@@ -10,6 +10,7 @@ How strong must an answer be before our published tests say yes?
 
 | Closest | What it did | What is new here |
 | --- | --- | --- |
+| [T-1111](../../theories/failed/coda-context.md) *(added 25 December after the review, we had missed it)* | Planted copies in its own sequence of codas: found 1 in 10 in 5 of 5 trials | Many tests, the raw table, a sham |
 | [T-1467](../../theories/current/fair-chance.md) | Read 49 failed whale tests: at most a third could have found an effect of plausible size, four had planted one | We run the programs |
 | [T-2103](../../theories/current/reply-power.md) | Planted, inside 20 linked tests, the link that each test looks for | One answer for all, in the raw table, not made to fit the test |
 | [T-1278](../../theories/failed/listener-power.md) | The same for four tests of tempo | as above |
@@ -58,13 +59,15 @@ Five plants and five shams for each size on the pages that ask "this", three and
 2. Shuffled with Python's `random.Random(20261225)`. **First stage:** I went through the first 130 and kept each page that asks if one whale's codas tell when, whether, who or how another whale calls next, or how a whale's own calling changes when another one calls. Left out: movement, depth, a whale's own habits, who the caller is, checks of data, and pages whose main result rests on other recordings. 45 pages stay.
 3. Each page got a label **before** the runs, by its question only. **this**: does another whale's coda change when, or like what, a whale calls next. **near**: it asks so only of special codas, of one direction or of who comes next. **other**: it asks for another answer, for example a shorter coda. A "near" or "other" page that misses our plant is not wrong. It was not asked.
 4. **Second stage,** because only 17 of the 45 ask "this": places 131 to 250 of the same list, by title and opening, pages that ask "this" only. 18 more. **63 pages in all:** 35 "this", 22 "near", 6 "other", listed in [rules.py](rules.py). None was dropped for its result. The labels are my reading.
+
+   *Added 25 December after the review:* the list of all 492 comes from [draw.py](draw.py), and [drawn.csv](drawn.csv) gives the first 250 with one reason for each page left out. The reasons were written after the score. Five pages of the second stage ask "this" and were left out by mistake: reversal, reply-tempo, even-opening, opening-memory, tempo-window. The first four were run later with [added.py](added.py). Two labels "this" were wrong: coda-1095 and dialogue-history. Three pages of the first stage are marked as doubtful.
 5. Each page gets one plant: time if it scores when or who, kind if it scores what the coda is like.
 
 **Seen on the real tables:** 52 of the 63 run. Of the 11 others, three are published as supported and take over five minutes (counted as "already yes"), two are too slow, five need data that we do not hold and one a missing library. The table [pages-before.csv](pages-before.csv) gives the reason for each and what the others say on the real tables.
 
 ## The page's own rule, read in two ways ([rules.py](rules.py))
 
-- **Strict:** the rule of the page's plan. Demands on tables where nothing was planted (S04, S05) are left out. For three pages one more guard is not printed or not in the planted tables and is left out too: deletions of dates in role-recovery, the structure endpoints of onset-and-form, May 2018 in fourth-cross.
+- **Strict:** the rule of the page's plan. Demands on tables where nothing was planted (S04, S05) are left out. *Corrected 25 December after the review: not in three pages. masked and dialogue-history ask for a gain on a later set in which two of three dates are from S04, and two of the twelve dates of pace-turns are from S04. Further demands of several plans, such as a gain without each date, alternate tags or a bootstrap bound (recipient-pace, half-second, masked), were left out and not named here. That can only make a yes easier. For coda-context the rule includes a condition that its page has withdrawn.* For three pages one more guard is not printed or not in the planted tables and is left out too: deletions of dates in role-recovery, the structure endpoints of onset-and-form, May 2018 in fourth-cross.
 - **Loose:** the main comparison alone, at the page's own chance test (p .05) or, without one, above zero.
 
 Both were read by the same agent, first from plan and page, then from the code. A second reader is still missing. **Check before the runs:** on the real tables the strict reading must give the published verdict.
@@ -114,13 +117,37 @@ Two simple tests of ours that look for exactly these answers. They show that the
 
 ## Replay
 
-Python 3.14.3, numpy 2.5.5, scipy 1.18.1, xlrd 2.0.2. `$D` holds S01, S02, S04, S05, S06 and S19A as [run.py](run.py) names them, `$W` is a new folder outside the checkout. The programs run through the [shared runner](../../tools/rerun.md): no network, no writing outside `$W`.
+Python 3.14.3, numpy 2.5.5, scipy 1.18.1, xlrd 2.0.2 (and pandas for even-opening). `$D` holds S01, S02, S04, S05, S06 and S19A as [run.py](run.py) names them, `$W` and `$W2` are new folders outside the checkout. The programs run through the [shared runner](../../tools/rerun.md): no network, no writing outside `$W`. If a library lies in another folder, name that folder in `MORE_LIBRARIES`.
+
+A run is named `KIND-SHARE-SEED`, with `-sham` at the end for a sham. Kinds: `time`, `type`, and after the score `soon`, `heard`. Seeds 1 to 5. The whole takes about four hours, one program at a time. What is there is not run again.
 
 ```sh
-python3 -I experiments/planted-answer/plant.py --test            # made-up whales only
-python3 -I experiments/planted-answer/rules.py > "$W.jobs.json"
-python3 experiments/planted-answer/run.py "$W" "$D" "$W.jobs.json" plain
-python3 -I experiments/planted-answer/score.py "$W"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/planted-answer
+python3 -I $E/plant.py --test                                  # made-up whales only
+python3 -I $E/rules.py > jobs.json
+names() { for h in $2; do for s in 1 2 3 4 5; do for k in $1; do echo $k-$h-$s; done; done; done; }
+pairs() { names "$1" "$2"; names "$1" "$2" | sed 's/$/-sham/'; }
+python3 $E/run.py "$W" "$D" jobs.json plain --limit 300
+python3 $E/run.py "$W" "$D" jobs.json $(pairs "time type" "1 0.3") --limit 300
+python3 $E/run.py "$W" "$D" jobs.json $(pairs "time type" "0.6 0.1") --hopeful --limit 300
+python3 $E/run.py "$W" "$D" jobs.json $(names soon "1 0.3 0.2") $(names heard "1 0.6") --limit 300
+python3 $E/run.py "$W" "$D" jobs.json $(pairs soon "0.3 0.2") --only turn-speed --limit 300
+python3 $E/run.py "$W" "$D" jobs.json $(pairs heard 0.6) --only cross-transition --limit 300
+python3 $E/run.py "$W" "$D" jobs.json $(pairs heard 0.6) --only regularity-following --limit 300
+python3 -I $E/score.py "$W"                                    # output.txt and pages.csv
+python3 -I $E/after.py "$W"                                    # after.txt
+python3 -I $E/window.py "$W"                                   # window.txt
+T=S19A/dswp-2014-2016-retagged-maor-2025.csv
+for n in plain $(pairs "time type" "0.1 0.3 0.6 1"); do python3 -I $E/aimed.py "$W/in/$n/$T"; done    # yardstick.txt
+python3 -I $E/aimed.py "$D/$T" --null 200                      # its last lines
+python3 -I $E/check.py "$W/out" "$D/$T"                        # check.txt, by the reviewing agent
+python3 -I $E/added.py > more.json                             # the pages left out by mistake
+python3 $E/run.py "$W2" "$D" more.json plain $(pairs type "0.3 1") --limit 300
+python3 -I $E/added.py "$W2"                                   # added.txt
+python3 -I $E/corrections.py "$W" "$W2"                        # corrections.txt
 ```
+
+[draw.py](draw.py) runs in a checkout of `f5762c9fa`. The scored programs were those of that commit.
 
 **Added after the score:** [plant.py](plant.py) knows two more answers, `soon` and `heard`, [after.py](after.py) and [window.py](window.py) hold the checks chosen later. Five planned tables written again came out byte for byte as before.
