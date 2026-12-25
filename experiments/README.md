@@ -56877,3 +56877,13 @@ python3 -I $E/second.py $P
 
 About a minute in all. Expect `left  23, expected  28.6, ratio 0.81, p 0.426` and `VERDICT NOT SHOWN`. Without `--score` the first program prints the counts and the power. Fixed seeds, no manual step.
 
+## T-2930 · Forecast pace before knowing whether the track returns
+
+@khakhulin · [#2930](https://github.com/DenisSergeevitch/whales2human/pull/2930) · [Result](../theories/failed/forward-pace.md) · [Plan](forward-pace/plan.md) · [Replay and independent reconstruction](forward-pace/README.md#replay)
+
+Use the 13 pinned S-AEON tables already in the tree. Run the ten tests,
+forward score, one-to-one assignment, source audit and date comparison
+with the linked commands. Expect 386 forecasts, 165 matched outcomes
+and −0.273 points per check versus local history. Each date weighted
+equally gives +0.431. Neither interval excludes zero.
+
