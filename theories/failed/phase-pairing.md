@@ -46,4 +46,18 @@ After seeing the failure we let the acceptance rule see the answers. Hold false 
 
 The last column allows any rule that keeps accepting if the winner's score rises or its rival's falls. For a given winning score, accepted rival scores form an initial segment from weakest upward. As the winning score rises, that segment can only expand. The [calculation](../../experiments/phase-pairing/confidence.py) checks all such boundaries and all allocations of the false answers across minutes. A separate calculation from the same timing lists reproduced the three bounds. Level with this much freedom can reach 315, 234 and 28 correct, passing the two-option criterion on the small August sample alone.
 
+## Did we miss the peak by rounding the time?
+
+[After seeing those failures](../../experiments/phase-pairing/subsample-plan.md) we allowed the delay to move in steps of 1/64 sample over the same range. For two adjacent pairs this **improved** ordering to 303/386, 241/295 and 33/37. That gain did not carry over to identifying a missing partner. In August the number of false acceptances increased to 17/27. Better alignment can raise the scores of wrong candidates too.
+
+| Tracks | Fine-grid first of three | Correct accepted | Accepted when absent | Upper bound on correct at continuous delays | Needed |
+|---|---:|---:|---:|---:|---:|
+| 303/304 | 162/327 | 9/654 | 8/327 | 250 | 327 |
+| 306/307 | 113/274 | 3/548 | 4/274 | 146 | 274 |
+| 671/672 | 7/27 | 16/54 | 17/27 | 16 | 27 |
+
+The upper bound still lets each minute have its own rule on both scores with the same 15% false limit. We allowed every peak to move anywhere between grid points and bounded the possible increase in its score using [curvature](../../experiments/phase-pairing/README.md#finer-lags). The bounds favor acceptance of real timing partners and rejection of decoys. They can overstate what a rule can achieve.
+
+We also tried **subtracting the score for swapping the late waves** from each candidate score. This changes the ranking itself. At 1/64 sample it got 179/327, 155/274 and 10/27 first choices right. In August that reduced false matches to 4/27 while accepting the correct partner only 5/54 times. The [corresponding continuous upper bounds](../../experiments/phase-pairing/subsample.txt) of 256, 193 and 25 also fall short.
+
 This rules out repairing **these phase choices** by those confidence rules on these samples. Replacing the winner, adding other information, or measuring the path differently could change the result. Neither a successful pairing nor a failure counts emitters. The next discriminating test needs independently known transmissions with both a measured reflection and a second source, and examples where one arrival really is absent. A separated receiver outside the vertical line could supply a path check withheld from selection.

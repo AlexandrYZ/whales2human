@@ -54387,4 +54387,4 @@ cd "$scratch"
 bash "$E/replay.sh"
 ```
 
-Expect `choice matches`. The replay downloads two NOAA recordings totaling 906 MB, rebuilds the links using T-2560 directions and checks the counts and bounds. In August the rule accepted 13 of 27 choices with no timing partner present.
+Expect `choice matches` and `subsample matches`. The replay downloads two NOAA recordings totaling 906 MB, rebuilds the links using T-2560 directions and checks the counts and bounds. In August the rule accepted 13 of 27 choices with no timing partner present.
