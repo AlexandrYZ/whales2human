@@ -54202,6 +54202,46 @@ awk -F, -f $D/recount.awk $IN/Haifa_annotations.csv                      # recou
 Expect `quick even five, before the first feeding dive: BELOW`, `25 of 2326 calls`, and `quick opening, before the first feeding dive: ABOVE`, `178 of 2326 calls`. The second vote decides nothing, see the page. Fixed seeds, no manual step. Every program but `check.py` and the awk count stops if an input has another SHA-256.
 
 
+## Spoken ships
+
+[T-2772 result](../theories/current/spoken-ships.md) · [plan](spoken-ships/plan.md) · [program](spoken-ships/spoken.py), [made-up whales](spoken-ships/trials.txt), [score](spoken-ships/output.txt) · [checks after the score](spoken-ships/after.py), [output](spoken-ships/after.txt) · [second count](spoken-ships/check.py), [output](spoken-ships/check.txt) · [count and attacks by the reviewing agent](spoken-ships/check_review.py), [output](spoken-ships/check_review.txt) · [rows added after the review](spoken-ships/review_rows.py), [output](spoken-ships/review_rows.txt) · [stage of the voyage](spoken-ships/stage.py), [output](spoken-ships/stage.txt) · [counts of every voyage](spoken-ships/voyages.csv). Python 3.14 with NumPy 2.5 and SciPy 1.18.
+
+**Without any download**, from the counts of every voyage, standard library only:
+
+```sh
+python3 -I experiments/spoken-ships/from_counts.py experiments/spoken-ships/voyages.csv
+```
+
+Expect `1553 before, 1667 after, gain +0.071, p 0.021`. **From the logs:** the inputs are [S2772W](../SOURCES.md#s2772w-whaling-logs-day-by-day), kept outside the repository. The commands fetch about 36 MB into `$D`. The site with the voyage files may have changed. The programs built on `spoken.py` stop if a file differs.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/spoken-ships
+D="$(mktemp -d)"
+for f in coml/CoMLLogbookData aowl/AmericanOffshoreWhalingLogbookData; do
+  curl -fLsS "https://whalinghistory.org/$f.zip" -o "$D/$(basename $f).zip"
+  unzip -q "$D/$(basename $f).zip" -d "$D/$(basename $f)"
+done
+ATLAS="$D/atlas"
+mkdir -p "$ATLAS/voyages"
+awk '{print $2}' $E/atlas.sha256 | while read -r f; do
+  curl -fLsS "https://whaling-logs.rmcentush.com/data/$f" -o "$ATLAS/$f"
+done
+(cd "$ATLAS" && shasum -a 256 -c "$OLDPWD/$E/atlas.sha256")
+COML="$(dirname "$(find "$D" -name 'coml_spoken*.txt')")"
+AOWL="$(find "$D" -name aowl_20250916.txt)"
+python3 -I $E/spoken.py counts "$COML" "$ATLAS"
+python3 -I $E/spoken.py score "$COML" "$ATLAS" "$AOWL"
+python3 -I $E/after.py "$COML" "$ATLAS"
+python3 -I $E/check.py "$COML" "$ATLAS"
+python3 -I $E/check_review.py "$COML" "$ATLAS"
+python3 -I $E/review_rows.py "$COML" "$ATLAS"
+python3 -I $E/stage.py "$COML" "$ATLAS" "$D/voyages.csv"
+python3 -I $E/spoken.py trials "$COML" "$ATLAS" 200
+```
+
+Expect `VERDICT after, cause open` and `2972  160  1553  1667  +0.071 (+0.015 to +0.128)  p 0.0222`. The verdict block prints p .0204 from another draw of the same test. Seconds each, the trials about two minutes. Fixed seeds, no manual step.
+
 ## T-2763 Grunt yardstick
 
 [Result](../theories/failed/grunt-yardstick.md) · [plan](grunt-yardstick/plan.md) · [program](grunt-yardstick/grunt.py), [score](grunt-yardstick/score.txt), [olive baboons](grunt-yardstick/build.txt), [yardstick](grunt-yardstick/yardstick.txt) · [checks after the score](grunt-yardstick/after.py), [output](grunt-yardstick/after.txt) · [second count](grunt-yardstick/check.py), [output](grunt-yardstick/check.txt) · by the reviewing agent: [recount](grunt-yardstick/review_check.py), [output](grunt-yardstick/review_check.txt), [trap](grunt-yardstick/review_trap.py), [output](grunt-yardstick/review_trap.txt), [whale counts](grunt-yardstick/review_noes.py), [output](grunt-yardstick/review_noes.txt) · [after the review](grunt-yardstick/after_review.py), [whale tests](grunt-yardstick/after-review-whales.txt), [codes and ages](grunt-yardstick/after-review-tables.txt), [where the other did not give way](grunt-yardstick/after-review-stays.txt) · [search](grunt-yardstick/search.py), [output](grunt-yardstick/search.txt)
