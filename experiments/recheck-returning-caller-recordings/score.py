@@ -21,6 +21,10 @@ S82R = "eafc86ec9aa42ecdfee20407cf0fd3b76e8719639d92e3a7e447365044d7bd29"
 UNITS = {"F", "J", "U"}
 MISSING_REC = {"", "0", "NA", "N/A", "NAN", "NULL", "NONE", "UNKNOWN"}
 EPS = 1e-12
+TYPE_ALIASES = {
+    "4D": "1+3D", "7D1": "7D", "6i": "61", "7i": "7I", "8i": "8I",
+    "9i": "9I", "10i": "10I", "6R": "62", "1+32": "1+31",
+}
 
 
 def verify(path, expected):
@@ -62,7 +66,7 @@ def gap_vector(row):
     return gaps if all(x.is_finite() and x > 0 for x in gaps) else None
 
 
-def load_inputs(catalogue, workbook, s01_types=False):
+def load_inputs(catalogue, workbook, s01_types=False, crosswalk=False):
     verify(catalogue, S01)
     verify(workbook, S82R)
     with catalogue.open(encoding="utf-8-sig", newline="") as source:
@@ -88,6 +92,8 @@ def load_inputs(catalogue, workbook, s01_types=False):
     keep = defaultdict(list)
     rejects = Counter()
     type_disagreements_kept = 0
+    aliases = Counter()
+    different = Counter()
     for row in rows:
         cell = row["Unit"], row["IDN"], row["Date"]
         if cell not in panel or row["Clan"] != "EC1" or "NOISE" in row["CodaType"].upper():
@@ -101,7 +107,18 @@ def load_inputs(catalogue, workbook, s01_types=False):
             rejects["duplicate_key" if linked[key] else "missing_key"] += 1
         else:
             match = linked[key][0]
-            problem = join_problem(row, match, s01_types)
+            problem = join_problem(row, match, s01_types or crosswalk)
+            if not problem:
+                s01, s82r = type_labels(row, match)
+                if s01 != s82r:
+                    label = f"{s01} / {s82r}"
+                    if crosswalk and TYPE_ALIASES.get(s01) == s82r:
+                        aliases[label] += 1
+                    elif crosswalk:
+                        different[label] += 1
+                        problem = "type_mismatch"
+                    elif not s01_types:
+                        problem = "type_mismatch"
             if problem:
                 rejects[problem] += 1
             else:
@@ -117,13 +134,20 @@ def load_inputs(catalogue, workbook, s01_types=False):
         "linked_calls": sum(map(len, keep.values())),
         "exclusions": dict(rejects),
         "type_disagreements_kept": type_disagreements_kept,
+        "crosswalk_aliases": dict(aliases),
+        "remaining_label_disagreements": dict(different),
     }
     return keep, panel, coverage
 
 
-def type_agrees(row, match):
+def type_labels(row, match):
     tokens = str(match["ELKI2name"] or "").split()
-    return bool(tokens) and tokens[-1] == row["CodaType"].strip()
+    return row["CodaType"].strip(), tokens[-1] if tokens else "<missing>"
+
+
+def type_agrees(row, match):
+    s01, s82r = type_labels(row, match)
+    return s01 == s82r
 
 
 def join_problem(row, match, s01_types):
@@ -184,11 +208,19 @@ def compare(calls, panel, count=None):
                     "full_calls": full_n, "shared_calls": shared_n,
                     "full_recordings": list(map(len, bundles)),
                     "shared_recordings": list(map(len, shared)),
+                    "changed_profiles": changed_profiles(bundles, shared) if has_common else None,
                 })
     return records
 
 
-def match_score(bundles, pooled=False):
+def changed_profiles(full, shared):
+    return [
+        any(abs(before[k] - after[k]) > EPS for k in before.keys() | after.keys())
+        for before, after in zip(profiles_for(full), profiles_for(shared))
+    ]
+
+
+def profiles_for(bundles, pooled=False):
     profiles = []
     for bundle in bundles:
         p = Counter()
@@ -198,11 +230,14 @@ def match_score(bundles, pooled=False):
             for label, n in hist.items():
                 p[label] += n / denominator
         profiles.append(p)
+    return profiles
 
+
+def match_score(bundles, pooled=False):
     def distance(a, b):
         return sqrt(fsum((sqrt(a[k]) - sqrt(b[k])) ** 2 for k in sorted(a.keys() | b.keys())) / 2)
 
-    ea, eb, la, lb = profiles
+    ea, eb, la, lb = profiles_for(bundles, pooled)
     own = mean((distance(ea, la), distance(eb, lb)))
     swapped = mean((distance(ea, lb), distance(eb, la)))
     return [own, swapped, swapped - own]
@@ -272,6 +307,7 @@ def summarize(rows):
     return {
         "parent_eligible_cases": len(rows),
         "matched_cases_with_calls_removed": sum(r["full_calls"] != r["shared_calls"] for r in matched),
+        "matched_cases_with_profiles_changed": sum(any(r["changed_profiles"]) for r in matched),
         "matched_cases_with_margin_changed": sum(abs(r["full"][2] - r["shared"][2]) > EPS for r in matched),
         "shared": summary(matched, "shared"),
         "matched_full": summary(matched, "full"),
@@ -286,9 +322,11 @@ def main():
     parser.add_argument("catalogue", type=Path)
     parser.add_argument("workbook", type=Path)
     parser.add_argument("--cases", type=Path, help="Private JSON output, including misses and abstentions")
-    parser.add_argument("--s01-types", action="store_true", help="Exploratory: use S01 types without cross-release agreement")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--crosswalk", action="store_true", help="Review correction: reconcile specified type names")
+    modes.add_argument("--s01-types", action="store_true", help="Exploratory: use S01 types without cross-release agreement")
     args = parser.parse_args()
-    calls, panel, coverage = load_inputs(args.catalogue, args.workbook, args.s01_types)
+    calls, panel, coverage = load_inputs(args.catalogue, args.workbook, args.s01_types, args.crosswalk)
     all_lengths = compare(calls, panel)
     five = compare(calls, panel, 5)
     five_keys = {

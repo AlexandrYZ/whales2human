@@ -42,3 +42,7 @@ The workbook names its type column ELKI2name. As in T-806 and the published work
 ## Exploratory follow-up, 25 December 2026, after the frozen score
 
 The frozen join rejected 452 of the 1,260 parent rows for disagreement between the release type labels. This may remove parts of particular callers' repertoires. Keep the frozen result. Repeat the same pairing and support rules using the parent S01 type throughout and treating S82R as recording metadata. Keep every other join agreement and duplicate guard. Report the same scores, eligible counts, matched-case changes, and an independent replay of both versions.
+
+## Post-score review correction
+
+The frozen exact-name join and the S01-only sensitivity remain runnable. After the reviewer identified systematic naming differences, the `--crosswalk` replay accepts the nine exact S01/S82R token pairs documented in the [report](README.md), retains the S01 label, and leaves all other guards fixed. For each still-eligible matched case count whether removing unshared recordings removes calls, changes any of the four caller-date distributions, or changes the Hellinger margin beyond the frozen comparison tolerance. The independent check reproduces the alias counts, these support checks, and the per-unit results.

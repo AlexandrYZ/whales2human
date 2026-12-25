@@ -69,7 +69,7 @@ def spent_cells(observations):
     return {cell for cell in used if cell[0] in ("F", "J", "U")}
 
 
-def filled_profiles(catalog, observations, gap_counts, panel, workbook, s01_types):
+def filled_profiles(catalog, observations, gap_counts, panel, workbook, s01_types, crosswalk):
     assert hashlib.sha256(workbook.read_bytes()).hexdigest() == (
         "eafc86ec9aa42ecdfee20407cf0fd3b76e8719639d92e3a7e447365044d7bd29"
     )
@@ -77,6 +77,12 @@ def filled_profiles(catalog, observations, gap_counts, panel, workbook, s01_type
     book = load_workbook(workbook, data_only=True, read_only=True)
     matches = Counter()
     admissible = {}
+    accepted_aliases = Counter()
+    remaining = Counter()
+    equivalents = set(zip(
+        ("1+3D", "7D", "61", "7I", "8I", "9I", "10I", "62", "1+31"),
+        ("4D", "7D1", "6i", "7i", "8i", "9i", "10i", "6R", "1+32"),
+    ))
     try:
         sheet = book["allcodas"].iter_rows(values_only=True)
         names = next(sheet)
@@ -95,7 +101,7 @@ def filled_profiles(catalog, observations, gap_counts, panel, workbook, s01_type
             if (values["Date"] is None or values["Date"].date() != day
                 or str(values["Unit"]).strip() != unit.strip()
                 or caller != ident or values["nClicks"] != clicks
-                or (not s01_types and (not tag or tag[-1] != kind))
+                or (not s01_types and not crosswalk and (not tag or tag[-1] != kind))
                 or rec.upper() in ("", "0", "NA", "N/A", "NAN", "NULL", "NONE", "UNKNOWN")):
                 continue
             try:
@@ -107,6 +113,13 @@ def filled_profiles(catalog, observations, gap_counts, panel, workbook, s01_type
             except InvalidOperation:
                 continue
             if agreed:
+                other = tag[-1] if tag else "<missing>"
+                if crosswalk and other != kind:
+                    name = f"{kind} / {other}"
+                    if (other, kind) not in equivalents:
+                        remaining[name] += 1
+                        continue
+                    accepted_aliases[name] += 1
                 admissible[key] = rec
     finally:
         book.close()
@@ -115,7 +128,7 @@ def filled_profiles(catalog, observations, gap_counts, panel, workbook, s01_type
         if matches[key] == 1:
             unit, ident, day, kind, clicks, _ = catalog[key]
             result[unit, ident, day].append((rec, kind, clicks))
-    return result
+    return result, dict(accepted_aliases), dict(remaining)
 
 
 def bundles(profiles, unit, a, b, early, late, five):
@@ -177,6 +190,10 @@ def collect_cases(panel, profiles, five):
                     "full": costs(all_rows), "pooled": costs(all_rows, True), "shared": costs(shared),
                     "full_calls": full_calls, "shared_calls": shared_calls,
                     "full_recordings": full_recs, "shared_recordings": shared_recs,
+                    "changed_profiles": [
+                        probabilities(f, False) != probabilities(s, False)
+                        for f, s in zip(all_rows, shared)
+                    ] if min(shared_calls) >= 3 else None,
                 }
     return cases
 
@@ -206,7 +223,7 @@ def check_recount(expected, stored):
     for key, check in expected.items():
         for name, value in check.items():
             actual = score[key][name]
-            if name.endswith(("calls", "recordings")) or value is None or actual is None:
+            if name.endswith(("calls", "recordings", "profiles")) or value is None or actual is None:
                 assert actual == value, (key, name, actual, value)
             else:
                 errors = [abs(x - y) for x, y in zip(value, actual, strict=True)]
@@ -221,11 +238,15 @@ def main():
     parser.add_argument("catalogue", type=Path)
     parser.add_argument("workbook", type=Path)
     parser.add_argument("--private-dir", type=Path)
-    parser.add_argument("--s01-types", action="store_true")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--s01-types", action="store_true")
+    modes.add_argument("--crosswalk", action="store_true")
     args = parser.parse_args()
     catalog, observations, gap_counts = read_catalogue(args.catalogue)
     panel = spent_cells(observations)
-    profiles = filled_profiles(catalog, observations, gap_counts, panel, args.workbook, args.s01_types)
+    profiles, aliases, remaining = filled_profiles(
+        catalog, observations, gap_counts, panel, args.workbook, args.s01_types, args.crosswalk
+    )
     all_cases = collect_cases(panel, profiles, False)
     five_cases = collect_cases(panel, profiles, True)
     with TemporaryDirectory(dir=args.private_dir) as temp:
@@ -236,14 +257,31 @@ def main():
         ]
         if args.s01_types:
             command.append("--s01-types")
+        if args.crosswalk:
+            command.append("--crosswalk")
         report = json.loads(subprocess.check_output(command, text=True))
         original = json.loads(private_cases.read_text(encoding="utf-8"))
     largest = max(check_recount(all_cases, original["all"]), check_recount(five_cases, original["five"]))
     assert sum(map(len, profiles.values())) == report["coverage"]["linked_calls"]
+    assert aliases == report["coverage"]["crosswalk_aliases"]
+    assert remaining == report["coverage"]["remaining_label_disagreements"]
+    if args.crosswalk:
+        print(f"Crosswalk verified: {sum(aliases.values())} aliases, "
+              f"{sum(remaining.values())} remaining disagreements.")
     all_on_five = {k: all_cases[k] for k, case in five_cases.items() if case["shared"] is not None}
     for name, cases in (("all_lengths", all_cases), ("five_click", five_cases),
                         ("all_lengths_on_five", all_on_five)):
         matched = {k: v for k, v in cases.items() if v["shared"] is not None}
+        summary = report[name]
+        assert summary["matched_cases_with_calls_removed"] == sum(
+            r["full_calls"] != r["shared_calls"] for r in matched.values()
+        )
+        assert summary["matched_cases_with_profiles_changed"] == sum(
+            any(r["changed_profiles"]) for r in matched.values()
+        )
+        assert summary["matched_cases_with_margin_changed"] == sum(
+            abs(r["shared"][2] - r["full"][2]) > 1e-12 for r in matched.values()
+        )
         for subset, arm, field in (
             (matched, "shared", "shared"), (matched, "full", "matched_full"),
             (matched, "pooled", "matched_pooled"), (cases, "full", "all_full"),
@@ -256,6 +294,10 @@ def main():
                 errors = [abs(x - y) for x, y in zip(values, scored, strict=True)]
                 assert max(errors) <= 1e-10
                 largest = max(largest, max(errors))
+            for unit, unit_scores in summary[field]["by_unit"].items():
+                unit_cases = {k: v for k, v in subset.items() if k[0] == unit}
+                independent_scores = weighted_cost(unit_cases, arm)
+                assert max(abs(x - y) for x, y in zip(unit_scores, independent_scores, strict=True)) <= 1e-10
     print(f"Independent check passed: {len(all_cases)} all-length and {len(five_cases)} five-click "
           f"opportunities, maximum absolute discrepancy {largest:.3g}.")
 
