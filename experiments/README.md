@@ -54596,3 +54596,24 @@ python3 after.py $C/705 geometry-amar705.json --recorder AMAR705
 ```
 
 The commands for 2017-2018 and for the ten full days are in the [notes](accepted-again/course/notes.md). Expected: [score](accepted-again/course/score-amar705.txt), [2017-2018](accepted-again/course/score-season.txt), [ten days](accepted-again/course/score-ten-days.txt), [comparison](accepted-again/course/compare.txt), [after](accepted-again/course/after.txt), [part 2](accepted-again/hour/score.txt).
+
+## Pace on the way up and down
+
+[T-TBD result](../theories/failed/adeon-updown-pace.md) · [plan](adeon-updown-pace/plan.md) · [blind design run](adeon-updown-pace/design.txt) · [output](adeon-updown-pace/output.txt)
+· [every number](adeon-updown-pace/results.json) · [every station-day](adeon-updown-pace/days.csv) · [recount output](adeon-updown-pace/recount-output.txt).
+At the same depth and on the same day, does a sperm whale on its way up click at another pace than one on its way down?
+Standard library only, Python 3.11 or later, tested with 3.14. No download and no manual decisions.
+Both programs read ten tables of [`experiments/adeon`](adeon/), seven of them in [`adeon/corrected`](adeon/corrected/), check their SHA-256 and stop on any other version.
+
+```sh
+python3 -I experiments/adeon-updown-pace/updown_pace.py design
+python3 -I experiments/adeon-updown-pace/updown_pace.py score
+python3 -I experiments/adeon-updown-pace/recount.py
+```
+
+`design` takes about a minute. It fits a model without direction, shuffles what is left of each pace among the tracks of its day and shows counts and precision. It never sets a real pace against direction.
+Expect 1,622 tracks on 128 station-days (625 down, 169 up, 828 level), a half-width with a median of 0.0246 and a largest value of 0.0405, and a last line that ends with `PASS`.
+`score` takes 11 seconds and rewrites `results.json` and `days.csv`. Expect +0.0022 (−0.0315 to +0.0438) in ln pace against a limit of 0.10, decoys at +0.0012 with sd 0.0149 and p 0.8816,
+each station-day left out −0.0120 to +0.0079, +0.0032 without the two heaviest days, seasons +0.0388, −0.0455 and +0.0666, above 600 m −0.0052 (−0.0509 to +0.0508), a forecast gain of −0.33% and `verdict: REFUTED`.
+`recount.py` is a second program written from the plan, with no code from the first. It splits the tables by hand, keeps every track and cross product as an exact fraction, takes logarithms to 40 digits and rebuilds every value of `results.json` and every row of `days.csv`.
+It takes seven minutes and ends with `PASS`.

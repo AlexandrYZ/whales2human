@@ -5,6 +5,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-25 in [#TBD](https://github.com/DenisSergeevitch/whales2human/pull/TBD). No discovery changed and the progress bar is unchanged. [At one depth, whales going up do not click 10% faster or slower than whales going down](theories/failed/adeon-updown-pace.md): a planned test on reused seafloor recordings of one site, negative (+0.2%, −3.1% to +4.5%, 1,622 tracks on 128 station-days). The three seasons disagree in sign, and each season is one deployment. It concerns one whale's clicks and its own movement, not a listener, and it compares different whales, so the tag results of T-2463 and T-2465 stand as they were.*
+
 *Reviewed 2026-12-24 in [#2731](https://github.com/DenisSergeevitch/whales2human/pull/2731). No discovery changed and the progress bar is unchanged. [A sperm whale does not keep its clicks off the echo of the surface](theories/failed/own-echo.md): a planned test on 115 tags, sharp and negative. It concerns one whale and its own echo, not a listener. Revised 2026-12-25: the test counts any later click near the echo, not only the next one as first written. The next click alone gives the same answer.*
 
 *Reviewed 2026-12-24 in [#2573](https://github.com/DenisSergeevitch/whales2human/pull/2573). No discovery changed and the progress bar is unchanged. [Do humpback whales answer each other?](theories/failed/hump-answer.md): a planned vote passed, the planned claim is withdrawn and the callers are unresolved, since loudness is a poor sign of the caller when whales are close.*
