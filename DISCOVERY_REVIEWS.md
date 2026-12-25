@@ -4497,6 +4497,8 @@ Reviewed 2026-12-25 in [#2922](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-23 by @SeiOkami in [#2274](https://github.com/DenisSergeevitch/whales2human/pull/2274). No discovery changed. The [heading dwell test](theories/current/heading-dwell.md) found one dwell in ten eligible ongoing turns and fell short of the required date support.*
 
+Reviewed 2026-12-25 in [#2924](https://github.com/DenisSergeevitch/whales2human/pull/2924) by @eugeneasib. No discovery changed. [T-2924 · How many distinct delay paths survive a simultaneous coda screen off Hawaii?](theories/failed/overlap-directions.md) A path group in a towed array is an acoustic observation. An echo can give one whale several groups. HEAR stays at 3/4.
+
 *Reviewed 2026-12-23 in [#2275](https://github.com/DenisSergeevitch/whales2human/pull/2275) (@SeiOkami). No discovery changed. [Signed feeding pace](theories/current/signed-buzz-pace.md) was inconclusive on 24 forecasts across three reused encounters. Loss rose from .415654 to .415785 and zero same-stage blocks met the planned support floor. Stage 4 stays open.*
 
 2026-12-23 · @SeiOkami · [#2304](https://github.com/DenisSergeevitch/whales2human/pull/2304) · No discovery changed. [T-1512 coverage audit](experiments/listing-disjoint/README.md) finds 50/108 versus 29/79 confirmed listings under two gates. Ambiguous source labels leave the size of the rate difference unresolved.
