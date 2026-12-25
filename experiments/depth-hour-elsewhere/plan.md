@@ -1,6 +1,6 @@
 # Plan: at Savannah Deep and Wilmington, are whales an hour apart alike in depth?
 
-Written on 2026-12-25, 21:00 UTC, before any two whales of different recordings were compared at these two places with a distance between them. Owner @cheack, with a Claude Code agent.
+Written on 2026-12-25, 20:57 UTC, before any two whales of different recordings were compared at these two places with a distance between them. Owner @cheack, with a Claude Code agent.
 
 **Why.** [What hunting whales share lasts an hour or two](../../discoveries/shared-hour.md) (T-2097, @abarsegov) rests almost wholly on Blake Escarpment. It names what would refute it: *"at another site with distances, whales an hour apart, too far away to be one, that are no more alike than whales of other days."* We run that test for depth, at the two sites where the [shared depth](../../discoveries/shared-depth-elsewhere.md) of one recording held.
 
@@ -43,3 +43,10 @@ Station-days of Blake Escarpment are drawn until they hold as many whales with a
 ## Cannot say
 
 Whether whales hear each other: food or water of the hour would do the same. Depths come from echoes and can share errors within a day, which whales of other days do not share. So HELD would mean "alike within an hour in this table", not why.
+
+## Added on 2026-12-25, after the counts and power, before the score
+
+- The two sites give **84 whales with a partner on 16 station-days** (11 and 5), 160 pairs ([count](count.txt)). That is little.
+- **Power** ([output](power.txt)): with whales as at Blake Escarpment the verdict would be HELD in only 69 of 300 draws (23%), CONTRADICTED in 10, UNDECIDED in 221. With nothing to find: HELD 19 (6%), CONTRADICTED 152 (51%). So **UNDECIDED is the likely outcome**, and it will not count against the finding.
+- In the power runs the widening factor is computed once, from the day weights of the two test sites, not anew for every draw.
+- A station-day is one site on one date. The line comes out at +0.17 (plain) and +0.16 (against the place), half of +0.35 and +0.33.
