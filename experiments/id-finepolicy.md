@@ -23,9 +23,11 @@ Query 216 is labelled 5561. All five policies leave 5560 nearest and withhold th
 | Low / high |1.255545|0.822948|0.811999|
 | Low / low or residual |0.830275|0.827865|0.811999|
 
-Low / low and minimum residual both select row 136 for reference 172, as in the local five-change example from fineminimal 433cdc8a1. They also select row 24 for historical clip 33 where that witness used row 23. Other historical choices differ too. The margin cannot be attributed to that clip alone.
+Low / low and minimum residual both select row 136 for reference 172, as in the local five-change example from [fineminimal](id-fineminimal.md). They also select row 24 for historical clip 33 where that witness used row 23. Other historical choices differ too. The margin cannot be attributed to that clip alone.
 
 ## Verification
+
+Start with the three [replay inputs](id-fineminimal.md#replay) and save [the tied center sets](https://github.com/alitsvin/whales2human/blob/b5058e110ffde82155a208275bdce4dc98db8bb9/experiments/id-markambiguity-sets.csv) in `../inputs/`. Supply the original [S01](../SOURCES.md#s01-dominica-dialogues) catalogue at `../inputs/S01/DominicaCodas.csv` and the 362 numbered mono WAV files from [S07](../SOURCES.md#s07-wham-clips) in `../inputs/S07/`. Use the same Python environment with SciPy 1.17.1.
 
 [Plan](id-finepolicy-plan.md) · [Code](id_finepolicy.py) · [Grid choices](id-finepolicy-choices.csv) · [Slot decisions](id-finepolicy-slots.csv) · [Date totals](id-finepolicy-summary.csv). The full [#1399](id-pulse.md) named panel contains 231 clips. Rebuilding the grid yields 3,637 maximizing positions and the exact 312 distinct clip and center-set combinations in markambiguity b5058e110. The replay verifies each fractional lag from raw [S07](../SOURCES.md#s07-wham-clips), the original #2144 anchors, all historical memberships and original [audioguardfine](id-audioguardfine.md) thresholds, distances, winners and decisions. Original and high_high rows are separate implementation checks of one policy.
 
@@ -34,5 +36,5 @@ Each policy is applied throughout historical calibration and evaluation. Use the
 Replay with local S01/S07, id-markambiguity-sets.csv, id-audioindependence-components.csv, id-audiolink-triples.csv and id-audioscreen-clips.csv in the input directory. @alitsvin with Codex, local exploratory analysis.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_finepolicy.py ../inputs
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_finepolicy.py ../inputs
 ```

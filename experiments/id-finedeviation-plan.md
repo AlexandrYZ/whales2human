@@ -1,6 +1,6 @@
 # How far is each frozen alignment convention from the first catalogue error?
 
-Local exploratory #2540 check for @alitsvin. Fineminimal 433cdc8a1 minimized changes to the original convention. Finepolicy 44790090a evaluated five fixed baselines without individual deviations. This test takes those five assignments unchanged as separate origins. It does not choose a convention by performance.
+Local exploratory #2540 check for @alitsvin. [Fineminimal](id-fineminimal.md) minimized changes to the original convention. [Finepolicy](id-finepolicy.md) evaluated five fixed baselines without individual deviations. This test takes those five assignments unchanged as separate origins. It does not choose a convention by performance.
 
 Repeat the exact minimum search across each of the 17 [unexcluded broad slots](id-audioguardfinebound.md) for high/high (original), high/low, low/high, low/low and minimum unscaled gap residual. A change costs one per clip with a different markambiguity center-set row from that origin, even across many roles. Every clip must use the same tied row in all comparisons. Rebuild historical [fractional](id-audioguardfine.md) medians by earlier date, excluding any test component. Require two dates. A unique nearest wrong label within the inclusive median of medians is an error. For each test substitution count retain the smallest distance giving an incorrect unique winner. Calibration and evaluation clips are disjoint.
 

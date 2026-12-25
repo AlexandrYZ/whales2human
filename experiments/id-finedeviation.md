@@ -16,8 +16,8 @@ Following the [plan](id-finedeviation-plan.md), the search minimizes changed cen
 
 These adversarial minima describe the finite published tie sets and reused broad panel. They estimate neither the frequency of local exceptions nor the true emitter. No common rule tested here makes these errors on its own.
 
-From this worktree with sibling research-id-finepolicy (44790090a), research-id-fineminimal (433cdc8a1) and the hashed local inputs in ../inputs, rerun [the script](id_finedeviation.py) with
+From the repository root with the [replay inputs](id-fineminimal.md#replay), rerun [the script](id_finedeviation.py). The [independent enumeration](id_fineminimal_check.py) checks the two finite minima from every policy.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_finedeviation.py ../inputs ..
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_finedeviation.py ../inputs
 ```

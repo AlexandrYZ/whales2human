@@ -11,6 +11,12 @@ Both slots originally abstain. The two minimal assignments leave query 216 uncha
 
 A post-search [replay](id-fineminimal-replay.csv) applied each witness without modification across all 1,753 slots. Adding the clip 30 change to the five-change witness retained its error while also reaching the previously unresolved slot against 172 and 196. Since that slot requires six changes, six is also minimal for both errors together. All 15 candidate errors on 283 remain impossible. The other 1,736 slots were excluded by [the prior outer bounds](id-audioguardfinebound.md).
 
+## Does one rule create the same error?
+
+[Applying five consistent timing rules](id-finepolicy.md) gives 440 to 638 correct offers on 1,753 comparisons and no broad errors. These comparisons reuse 21 query clips on two dates. The unmixed subset has 13 hits and five to seven outsider errors in 34 comparisons.
+
+[Changing one historical clip](id-finedeviation.md) suffices under two of the five rules. Under the smallest-scale, smallest-offset rule, changing clip 31 raises the acceptance limit from 0.827865 to 0.830691 samples. The distance stays at 0.830275. This switches the answer for query 216 from refusal to an incorrect name without changing the query or the two references.
+
 ## Proof and limitations
 
 The [earlier witness](id-audioguardwitness.md) used ten changes and stopped at its first error. This [planned search](id-fineminimal-plan.md) visited 1,246 nodes across all 17 comparisons. Each historical clip has one choice wherever reused. Reference components are excluded from calibration and the query is later than every calibration day. This separation lets the search retain only the nearest incorrect winner at each exact evaluation cost. A smaller distance cannot make acceptance harder.

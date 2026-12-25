@@ -57,9 +57,8 @@ base = {r['clip']:r for r in lagrows if r['chosen']}
 alternatives = [r for r in lagrows if not r['chosen']]
 assert len(alternatives)==81 and len(base)==231
 
-work = Path(sys.argv[2])
 def parent(key,file,digest):
-    return read(work/f'research-id-{key}/experiments/id-{key}-{file}.csv',digest)
+    return read(here/f'id-{key}-{file}.csv',digest)
 
 
 choices = parent('finepolicy','choices','ad31efd405af308bbbc65b63c81f6cd24323236b542433dad7525e5543397ef3')
