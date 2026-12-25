@@ -76,6 +76,9 @@ def tree(work, inputs, name):
             except OSError:
                 shutil.copyfile(p, to)
     told, pairs = "", {}
+    alias = {**ALIAS, **{str(p.relative_to(inputs)): f for f in (S01, DOM, S19) for p in inputs.rglob("*") if p.is_file()   # by content: a program
+                         and p.stat().st_size == (inputs / f).stat().st_size and p.read_bytes() == (inputs / f).read_bytes()}}   # found one more name
+    alias = {a: b for a, b in alias.items() if a not in (S01, DOM, S19)}
     if name == "plain":
         for f in (S01, DOM, S19):
             (root / f).parent.mkdir(parents=True, exist_ok=True)
@@ -85,12 +88,13 @@ def tree(work, inputs, name):
     for f in (S01, DOM, S19):
         if name != "plain":
             pairs.update(zip(R.digests(root / f), R.digests(inputs / f)))
-        for alias in [f] + [a for a, b in ALIAS.items() if b == f]:
-            if alias != f:
-                (root / alias).parent.mkdir(parents=True, exist_ok=True)
-                os.link(root / f, root / alias)
+        for other in [f] + [a for a, b in alias.items() if b == f]:
+            if other != f:
+                (root / other).unlink(missing_ok=True)
+                (root / other).parent.mkdir(parents=True, exist_ok=True)
+                os.link(root / f, root / other)
             if name != "plain":
-                pairs[str(root / alias)] = (inputs / f).stat().st_size
+                pairs[str(root / other)] = (inputs / f).stat().st_size
     (work / f"{name}.dropped").write_text(told)
     (work / f"{name}.hashes").write_text(json.dumps(pairs))
 

@@ -142,4 +142,4 @@ These runs are made again. The copies, the rules and the decision stay as they a
 - Four pages counted as "not read" can be read: their programs leave out a line when too few cases are left. `rules.mended` reads them as "condition not met", `score.py --mended` prints the result and the checks added after the score ([output-mended.txt](output-mended.txt)). No verdict of a day changes.
 - Twenty more even cuts for the six cases that rest on a day.
 - The counts in the even cuts are up to 7% below those of the day, not 5% as written above.
-- spectrum-depth prints the same without any of the days. It is not "untouched" in the sense meant above: it takes its codas from another table of the same days, so it was not tested.
+- **A fault of the runner.** S19A lay in the input folder under one more name than the runner knew, and that copy was not cut. spectrum-depth had read it and so looked "untouched". run.py now finds all copies by their content. The lists of opened files show that no other program had read an uncut copy. spectrum-depth was run again on all copies: [output-repaired.txt](output-repaired.txt), same rules as the frozen score.
