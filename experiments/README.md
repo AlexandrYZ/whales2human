@@ -14608,6 +14608,9 @@ repository. The first 22 FLACs total 4,065,892,496 bytes. The
 [24 additional minutes](hawaii-center-next.tsv) total 4,453,593,217 bytes. Download
 by the recorded cloud generation. Do not substitute another minute
 if one fails. The frozen scorer checks each length, digest and header.
+[SHA-256 of all 46 files](hawaii-center.sha256), listed by @sergey-nechaev
+[in the recount](https://github.com/DenisSergeevitch/whales2human/pull/433#issuecomment-8025924475)
+and equal to the values we computed from our own downloads.
 Run in a fresh directory. The details path must not already exist.
 
 ```bash
@@ -14625,6 +14628,7 @@ do
       "https://storage.googleapis.com/noaa-pifsc-bioacoustic/${ship}_FLAC/${file}?generation=$generation" -o "$D/$file"
 done < "$manifest"
 done
+(cd "$D" && sha256sum -c) < experiments/hawaii-center.sha256
 python3 -I experiments/hawaii_center.py "$D" pilot july later september october early return --details "$D/cases.json"
 python3 -I experiments/hawaii_center_report.py "$D/cases.json" --native "$D"
 python3 -I experiments/hawaii_windows.py "$D"
@@ -14646,6 +14650,38 @@ and eleven anchors on July 14 and 15 respectively, all in the
 spacing window on 3. Both dates fall short of 25. In the primary
 band, the quiet warning fires on 0 and 4 files out of 12 per date.
 The optional earlier-file check does not count toward either date.
+
+**Phone levels, added after the result.** This check needs no audio.
+It prints the numbers of [the section on faulty phones](../theories/current/hawaii-center.md#found-after-the-result-two-front-phones-were-faulty)
+from the three tables:
+
+```bash
+python3 -I experiments/hawaii_phones.py summary
+```
+
+Expect 444 of 578 pulses under 20%, and 10 of 240 near-zero matches
+left after 15% of phone 2 is taken off, 25 with the new ones. To make
+the tables again from the recordings above and from the first 20 MB of
+33 sampled files (660 MB):
+
+```bash
+mkdir "$D/start"
+tail -n +2 experiments/hawaii-phones-dates.tsv | cut -f1,2 | while read -r file generation
+do
+    curl --proto '=https' -fLsS --retry 2 -r 0-19999999 \
+      "https://storage.googleapis.com/noaa-pifsc-bioacoustic/1706_FLAC/${file}?generation=$generation" -o "$D/start/$file"
+done
+python3 -I experiments/hawaii_phones.py files "$D" "$D"
+python3 -I experiments/hawaii_phones.py dates "$D/start" "$D"
+for t in hawaii-phones hawaii-phones-tests hawaii-phones-dates; do diff "$D/$t.tsv" "experiments/$t.tsv"; done
+```
+
+Expect no difference, or only in a last digit. The tables hold levels,
+delays in microseconds and answers, no audio. In the table of tests
+`phone3` and `phone5` are the frozen answers (`line` is the spacing),
+`size1`, `size3` and `size3_at_zero` are shares of the pulse on phone 2,
+and the last four columns are the answer on phone 3 after 10, 15 or
+20% of phone 2 is taken off, or 15% of it 50 ms too late.
 
 ## BOMBYX two gaps
 
