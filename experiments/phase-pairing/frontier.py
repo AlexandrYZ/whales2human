@@ -1,6 +1,7 @@
 """Can even an oracle meet both requirements by changing only the cutoff?"""
 
 import numpy as np
+import confidence
 
 
 def attainable(scores):
@@ -19,10 +20,10 @@ def attainable(scores):
     return np.maximum.accumulate(best)
 
 
-def combine(groups):
+def combine(groups, solve=attainable):
     frontier = np.array([0])
     for group in groups:
-        part = attainable(group)
+        part = solve(group)
         updated = np.zeros(len(frontier) + len(part) - 1, int)
         for cost, value in enumerate(part):
             section = updated[cost : cost + len(frontier)]
@@ -98,3 +99,16 @@ def report(starts, minutes, methods, results):
                 *limits(separate),
                 fixed[-1],
             )
+
+    confidence.check()
+    print("minute oracle: method n budget top-only margin monotone")
+    for name in ("phase", "level", "shape", "late"):
+        groups = [methods[name][minutes == m] for m in np.unique(minutes)]
+        if not groups:
+            continue
+        top = combine(groups)
+        gap = combine(groups, confidence.margin)
+        both = combine(groups, confidence.monotone)
+        assert np.all(both >= np.maximum(top, gap)) and both[-1] == top[-1]
+        cap = 3 * len(starts) // 20
+        print("both", name, len(starts), cap, top[cap], gap[cap], both[cap])
