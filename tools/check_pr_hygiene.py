@@ -15,6 +15,9 @@ Checks:
    are exempt).
 4. Added text lines containing absolute local paths or common credential/token
    patterns.
+5. Added lines in Markdown (.md) files containing broken relative links (resolved
+   against the <head> git tree; ignores fenced code blocks, inline code spans,
+   external URLs, pure #anchors, and placeholder paths).
 
 Usage:
     python3 -I tools/check_pr_hygiene.py --base main --head HEAD
@@ -23,9 +26,11 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import posixpath
 import re
 import subprocess
 import sys
+import urllib.parse
 from pathlib import Path
 
 FORBIDDEN_EXTS = frozenset({
@@ -54,6 +59,11 @@ SIZE_EXEMPT_LEDGERS = frozenset({
     "theories/failed/README.md",
 })
 HEX64_RE = re.compile(r"(?<![0-9a-fA-F])[0-9a-fA-F]{64}(?![0-9a-fA-F])")
+HUNK_RE = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@")
+FENCE_RE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
+INLINE_CODE_RE = re.compile(r"(`+)([^`]*?)\1")
+MD_LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+[\"'][^\"']*[\"'])?\)")
+URL_SCHEME_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
 
 
 def run_git(root: Path, args: list[str]) -> subprocess.CompletedProcess[str]:
@@ -133,6 +143,97 @@ def is_committed_project_file(root: Path, merge_base: str, rel_path: str, digest
     return False
 
 
+def load_head_tree(root: Path, head: str) -> tuple[set[str], set[str], str | None]:
+    """Return (tracked_files, tracked_dirs, error) at git ref `head`."""
+    res = run_git(root, ["ls-tree", "-r", "--name-only", "-z", head])
+    if res.returncode != 0:
+        return set(), set(), f"could not list tree at {head}: {res.stderr.strip()}"
+    files: set[str] = set()
+    dirs: set[str] = {""}
+    for entry in res.stdout.split("\0"):
+        if not entry:
+            continue
+        files.add(entry)
+        parent = posixpath.dirname(entry)
+        while parent and parent not in dirs:
+            dirs.add(parent)
+            parent = posixpath.dirname(parent)
+    return files, dirs, None
+
+
+def added_line_numbers(patch_text: str) -> set[int]:
+    """Extract 1-based new-file line numbers for '+' lines in a unified diff."""
+    added: set[int] = set()
+    cur = 0
+    for line in patch_text.splitlines():
+        m = HUNK_RE.match(line)
+        if m:
+            cur = int(m.group(1))
+            continue
+        if line.startswith("+++") or line.startswith("---"):
+            continue
+        if line.startswith("+"):
+            added.add(cur)
+            cur += 1
+        elif line.startswith("-"):
+            continue
+        elif line.startswith(" "):
+            cur += 1
+    return added
+
+
+def check_markdown_links(
+    rel_path: str,
+    text: str,
+    added_lines: set[int],
+    head_files: set[str],
+    head_dirs: set[str],
+) -> list[str]:
+    """Validate relative links on added Markdown lines outside code fences and inline code."""
+    findings: list[str] = []
+    in_fence_char: str | None = None
+    in_fence_len = 0
+    base_dir = posixpath.dirname(rel_path)
+
+    for lineno, line in enumerate(text.splitlines(), 1):
+        fm = FENCE_RE.match(line)
+        if fm:
+            marker = fm.group(1)
+            if in_fence_char is None:
+                in_fence_char = marker[0]
+                in_fence_len = len(marker)
+            elif marker[0] == in_fence_char and len(marker) >= in_fence_len and line.strip() == marker:
+                in_fence_char = None
+                in_fence_len = 0
+            continue
+        if in_fence_char is not None or lineno not in added_lines:
+            continue
+
+        stripped = INLINE_CODE_RE.sub("", line)
+        for m in MD_LINK_RE.finditer(stripped):
+            raw_target = m.group(1).strip()
+            if not raw_target or raw_target.startswith("#"):
+                continue
+            if URL_SCHEME_RE.match(raw_target):
+                continue
+            target = raw_target.split("#", 1)[0].split("?", 1)[0]
+            if not target or any(ch in target for ch in "<>{}*"):
+                continue
+            target = urllib.parse.unquote(target)
+            if target.startswith("/"):
+                norm = posixpath.normpath(target.lstrip("/"))
+            else:
+                norm = posixpath.normpath(posixpath.join(base_dir, target))
+            if norm == ".":
+                norm = ""
+            if norm == ".." or norm.startswith("../"):
+                findings.append(f"{rel_path}:{lineno}: broken relative link '{raw_target}' escapes repository root")
+                continue
+            if norm not in head_files and norm not in head_dirs:
+                findings.append(f"{rel_path}:{lineno}: broken relative link '{raw_target}' (resolved '{norm}' not in head tree)")
+    return findings
+
+
 def scan_diff(root: Path, base: str, head: str, max_bytes: int) -> tuple[list[str], int, int]:
     mb = run_git(root, ["merge-base", base, head])
     if mb.returncode != 0:
@@ -154,6 +255,14 @@ def scan_diff(root: Path, base: str, head: str, max_bytes: int) -> tuple[list[st
 
     known_hashes, manifest_count, manifest_errors = load_known_input_hashes(root, merge_base, head)
     findings: list[str] = list(manifest_errors)
+
+    has_md = any(Path(p).suffix.lower() == ".md" for _, p in changed)
+    head_files: set[str] = set()
+    head_dirs: set[str] = set()
+    if has_md:
+        head_files, head_dirs, tree_err = load_head_tree(root, head)
+        if tree_err:
+            findings.append(tree_err)
 
     for _status, rel_path in changed:
         suffix = Path(rel_path).suffix.lower()
@@ -190,6 +299,12 @@ def scan_diff(root: Path, base: str, head: str, max_bytes: int) -> tuple[list[st
                 if pat.search(added):
                     findings.append(f"{rel_path}: added line matches {label} pattern")
 
+        if suffix == ".md" and head_files:
+            md_text = data.decode("utf-8", errors="replace")
+            findings.extend(
+                check_markdown_links(rel_path, md_text, added_line_numbers(patch.stdout), head_files, head_dirs)
+            )
+
     return findings, manifest_count, len(known_hashes)
 
 
@@ -208,7 +323,7 @@ def main() -> int:
         return 1
     print(
         f"HYGIENE PASS: {args.head} vs {args.base} passed extension, size, "
-        f"manifest-SHA ({manifest_count} manifests, {hash_count} hashes), local-path, and secret checks."
+        f"manifest-SHA ({manifest_count} manifests, {hash_count} hashes), local-path, secret, and markdown-link checks."
     )
     return 0
 
