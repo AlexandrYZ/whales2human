@@ -40268,6 +40268,10 @@ Expect 38,146 Pacific predictions. Date-weighted losses are 1.84979163, 1.563536
 
 ## Coda 1382
 
+[Follow-up on real overlaps without separate lengths or ends](blind-gap-tracks/README.md)
+· [T-2895 result](../theories/failed/blind-gap-tracks.md)
+· [inputs and commands](blind-gap-tracks/README.md#replay)
+
 [Report](../theories/failed/coda-1382.md) · [Plan](https://github.com/weals-theater/whales2human/blob/f7465a4d429f11a68f6fc79479b5474c029c419e/experiments/two-call-interleave-plan.md). Set DOM to DominicaCodas.csv in [S01](../SOURCES.md#s01-dominica-dialogues) (Sharma et al., Project CETI and DSWP, revision 7228c8e) and PAC to pacific_coda_data.csv in [S02 v2](../SOURCES.md#s02-pacific-codas) (Hersh et al. and the Pacific teams). No separate licence identified for either table. Both programs check ledger SHA-256 pins. Keep inputs and logs outside Git. Use Python 3.11+ with NumPy for the second program (tested with Python 3.14.6 and NumPy 2.5.5). Set D to an existing scratch directory.
 
 ```sh
