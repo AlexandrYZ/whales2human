@@ -16,6 +16,20 @@ python3 -I experiments/peak-spacing/report.py experiments/peak-spacing/slots.csv
 
 [T-2856 · Two high-pass cutoffs on the Mauritius array](optical-times/README.md) · [Arrival measurements](optical-times/audit.txt) · [Any-range check](optical-times/range.txt) · [Which part sets the direction?](optical-times/direction.md).
 
+## Ascent vs. descent transit click-pause asymmetry across seven regions (`S429C`)
+
+[T-2960 result](../theories/current/s429c-ascent-descent-pause-asymmetry.md) · [Frozen plan](s429c-ascent-descent-pause-asymmetry/plan.md)
+
+Place pinned `S429C` `clall.txt` and `ListOfTagsUsed.txt` in external directory `D` (SHA-256 verified at runtime). Seed `20261224`.
+
+```sh
+python3 -I experiments/s429c-ascent-descent-pause-asymmetry/score.py --self-test
+python3 -I experiments/s429c-ascent-descent-pause-asymmetry/score.py --data-dir "$D" --json-out "$D/t2960.json"
+python3 -I experiments/s429c-ascent-descent-pause-asymmetry/check.py --data-dir "$D" --score-json "$D/t2960.json"
+```
+
+Expect `P1 | tags=105 dives=501 | d_tag=+0.0756 (pos=69/105) p_tag=0.0001`, equal-region `+0.1257` (`6/7`, `p_reg=0.0312`), `G1 +0.0733`, `G2 +0.0480`, `G3 +0.1011`, `VERDICT: TRANSIT_PAUSE_ASYMMETRIC`, and `check.py PASSED (max abs diff = 1.388e-17 < 1e-9)`.
+
 ## Linear ramp vs. curved contour variance share in within-coda timing residuals (`S02`, `S782M`, `S01`, `S19A`)
 
 [T-2957 result](../theories/current/cross-ocean-coda-linear-vs-curved-contour.md) · [Frozen plan](cross-ocean-coda-linear-vs-curved-contour/plan.md)
