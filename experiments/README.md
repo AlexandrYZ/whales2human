@@ -54376,3 +54376,30 @@ python3 -I $E/corrections.py $E/leaps.py $D trial 400
 
 Expect `chances  191 days 20  started 0.115  expected 0.107` and `VERDICT NO`. The score takes seconds, made-up worlds some minutes. Fixed seeds, no manual step. `after.txt` prints 7 of 8 for groups noted by two teams, which counts three events twice. Use the 4 of 5 of `corrections.txt`.
 
+## T-2797 Would our rules notice narwhals near a ship
+
+[Result](../theories/current/narwhal-control.md) · [plan](narwhal-control/plan.md) · [program](narwhal-control/notice.py), [counts](narwhal-control/results/count.txt), [made-up records](narwhal-control/results/trials.txt), [score](narwhal-control/results/score.txt) · [after the score](narwhal-control/after.py), [output](narwhal-control/results/after.txt) · [second count](narwhal-control/check.py), [output](narwhal-control/results/check.txt) · [reviewer's count](narwhal-control/review_check.py), [output](narwhal-control/results/review_check.txt) · [after the review](narwhal-control/corrections.py), [output](narwhal-control/results/corrections.txt) · [checksums](narwhal-control/inputs.sha256). Python with NumPy.
+
+The input is one table (51 MB) of [S2797N](../SOURCES.md#s2797n-narwhals-ship-and-air-guns), kept outside the repository. Three of the five rule programs are not on `main` and are fetched from their commits.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+git fetch https://github.com/NikitaZhidkov/whales2human research/ship-passes research/pilot-whale-visits research/boat-starts
+mkdir rules
+git show c337baea6:experiments/ship-passes/ships.py > rules/ships.py
+git show 087a7a78a:experiments/pilot-whale-visits/arrivals.py > rules/arrivals.py
+git show d5fea4f49:experiments/boat-starts/boats.py > rules/boats.py
+git show origin/main:experiments/sonar-rate/rate.py > rules/rate.py
+git show origin/main:experiments/positive_control.py > rules/positive_control.py
+curl -fLo narwhals.txt https://zenodo.org/api/records/5181455/files/data_BiolLet_Tervo_etal_2021.txt/content
+E=experiments/narwhal-control
+python3 -I $E/notice.py narwhals.txt rules count
+python3 -I $E/notice.py narwhals.txt rules trials 400 1
+python3 -I $E/notice.py narwhals.txt rules score
+python3 -I $E/after.py narwhals.txt rules 100
+python3 -I $E/check.py narwhals.txt
+python3 -I $E/review_check.py narwhals.txt
+python3 -I $E/corrections.py narwhals.txt rules
+```
+
+Expect `Buzzes missing within 12 km +0.935` and, for the rules, `undecided`, `undecided`, `nothing scored`, `yes` and `not seen`. `nothing scored` is our own word: without our lower limit on events T-2757 says `undecided` (`corrections.txt`). The trials take tens of minutes, the rest minutes. Fixed seeds, no manual step. The places of the missing rows in `after.py` were found by hand from the air gun times.

@@ -6,7 +6,10 @@
   python3 -I notice.py DATA RULES score                    the planned score
 
 DATA is data_BiolLet_Tervo_etal_2021.txt. RULES is a folder with the five programs, fetched by the commands in plan.md. They run as committed,
-apart from the replacements in PATCH. Every replacement must fit exactly once, so PATCH is the full list of changes.
+apart from the replacements in PATCH, each of which must fit exactly once.
+
+Corrected after the review, 25 December 2026 (this text only, no line of the program): PATCH is not the full list of changes. The functions below also leave out the control half of
+T-478 and T-89 and add a lower limit on events ("nothing scored"). See the end of plan.md, and corrections.py for the rules without that limit.
 """
 import hashlib, os, sys, types, warnings
 import numpy as np
