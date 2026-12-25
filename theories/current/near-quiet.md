@@ -54,9 +54,19 @@ The limit of the beat was chosen after the score. Three other limits give x0.74 
 - **It is not the direction.** With the whales counted that were heard there one to two hours before and after, x0.48 (0.27 to 0.80).
 - **Few calls.** An effect as large as at the entrance is found in about four of five studies, x0.70 in two of five ([planted](../../experiments/near-quiet/power.txt)).
 
+## Does a whale hold back, or are these other whales?
+
+Whales that never make slow clicks, females and young, may be those that hunt side by side. So we compared each whale with itself, with and without another near. This is exploratory and uses the entrance, where the lead was found ([output](../../experiments/near-quiet/same.txt)).
+
+**It leans to holding back and does not prove it.** One whale compared with itself gives x0.54 (0.25 to 0.92), as much as different whales of a day, x0.55 (0.36 to 0.81).
+
+We followed a whale by its direction over 20 to 40 minutes, and only about 70% of these links join one whale. If nobody held back, such links would give x0.79, and x0.55 or less in 13% of studies.
+
+**It is no forecast.** A neighbour heard 20 minutes earlier says nothing we can measure about the calls now: x0.96 (0.60 to 1.45).
+
 ## What it cannot tell
 
-- **Whether a whale holds back.** Those that never make slow clicks, females and young, may be those that hunt side by side.
+- **Why** a whale would call less beside another.
 - **How far apart they are.** Near in direction can be kilometres apart.
 
 ## Next test
