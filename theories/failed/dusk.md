@@ -1,8 +1,8 @@
-# T-NNNN · The Gulf's sperm whales do not go quiet a second time after sunset
+# T-2900 · The Gulf's sperm whales do not go quiet a second time after sunset
 
 **In the half hour after sunset, recorders over 685 to 1,067 m of water in the Gulf of Mexico hear sperm whales as often as an hour or more before it: 27.7% of pieces against 27.6%.** We had foretold a second quiet spell, like the one [before sunrise](https://github.com/DenisSergeevitch/whales2human/pull/2802), about 10% below both sides. The planned vote gave -5% (-10 to 0), one-sided p .0285, and needed .025.
 
-2026-12-25 · planned vote, failed · @boris-timofeenko · {PR} · [Plan, programs, outputs](../../experiments/dusk/README.md)
+2026-12-25 · planned vote, failed · @boris-timofeenko · [#2900](https://github.com/DenisSergeevitch/whales2human/pull/2900) · [Plan, programs, outputs](../../experiments/dusk/README.md)
 
 ## Why we asked
 
