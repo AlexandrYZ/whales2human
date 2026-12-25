@@ -54681,3 +54681,37 @@ python3 -I $E/masking.py "$T" trials 200 7
 
 Expect `visits scored 24727`, `all dolphin pieces +0.308 +0.284 to +0.333` and `answer 1: machine    answer 2: stay`. Fixed seeds, so all outputs repeat. The trials take about half an hour, the others one to a few minutes each.
 
+## T-2762 Whole Watkins tapes
+
+[Result](watkins-masters/README.md) · [plan](watkins-masters/plan.md) · programs [separate.py](watkins-masters/separate.py), [gate.py](watkins-masters/gate.py), [inject.py](watkins-masters/inject.py) and, written after the count, [after.py](watkins-masters/after.py) · [count](watkins-masters/count.txt), [other pair](watkins-masters/confirm.txt), [bouts for #1415](watkins-masters/listener.txt), [recount without sound](watkins-masters/recount.txt), [stricter readings](watkins-masters/strict.txt), [planted trains](watkins-masters/planted.csv), [scorer](watkins-masters/scorer.txt) · second program [second_count.py](watkins-masters/second_count.py), [second_edges.py](watkins-masters/second_edges.py), [output](watkins-masters/second_count.txt)
+
+Python 3.10 or newer with NumPy, SciPy and SoundFile.
+
+**Without the sound**, the count from the published click tables, and the scorer on [S01](../SOURCES.md#s01-dominica-dialogues) (`sperm-whale-dialogues.csv`, kept outside the repository):
+
+```sh
+E=experiments/watkins-masters
+python3 -I $E/after.py recount $E/clicks $E/tapes.csv $E/clicks.csv
+python3 -I $E/second_count.py $E
+python3 -I $E/second_edges.py $E
+python3 -I $E/after.py lines $E/clocks.csv
+python3 -I $E/after.py scorer sperm-whale-dialogues.csv
+```
+
+**With the sound** ([S1818M](../SOURCES.md#s1818m-watkins-master-tapes), 87 files, 19 GB). Getting the files is the manual step. Put each tape in `$M/<tape>/` and compare them with [inputs.sha256](watkins-masters/inputs.sha256).
+
+```sh
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+T="$(tail -n +2 $E/tapes.csv | cut -d, -f1)"
+O="$(mktemp -d)"
+python3 -I $E/gate.py "$O" separate "$M" $T
+python3 -I $E/gate.py "$O" count $E/tapes.csv
+python3 -I $E/gate.py "$O" confirm $E/tapes.csv "$M"
+python3 -I $E/gate.py "$O" listener $E/tapes.csv
+python3 -I $E/after.py strict "$O" $E/tapes.csv
+python3 -I $E/after.py planted "$O" "$M" $T
+python3 -I $E/after.py clocks "$M" $T
+python3 -I $E/after.py clicks "$O" $E/tapes.csv "$O/clicks"
+```
+
+Expect `NO-GO` with 7 clean openings on the scoring dates (3, 2, 1 and 1). `second_count.py` does not leave out tapes, so its total is 8, with one on 87005. `gate.py score` refuses to run after a NO-GO. `after.py planted` runs three tapes at a time and needs several GB for each. In zsh, write `${=T}` for `$T`.
