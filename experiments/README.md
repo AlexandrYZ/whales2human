@@ -2,6 +2,12 @@
 
 [T-2846 · Watkins cross-pair ordinary track audit](watkins-track-crosscheck/README.md) · [Report](../theories/failed/watkins-track-crosscheck.md) · Full-match and [four-click prefix-only](watkins-track-crosscheck/README.md#four-click-prefix-follow-up) engineering gates failed on both main tapes; replay needs six pinned derived gzip tables only.
 
+[T-2873 · Peak spacing in paired recordings](../theories/failed/peak-spacing.md#replay) · [Plan](peak-spacing/plan.md) · [Results](peak-spacing/results.txt). Recount the 46 pairs with NumPy. Expect +0.2178 points and `retire`.
+
+```sh
+python3 -I experiments/peak-spacing/report.py experiments/peak-spacing/slots.csv
+```
+
 [T-2717 · Mauritius optical-table eligibility](mauritius-optical-coverage/README.md) · [Report and independent review](../theories/current/mauritius-optical-coverage.md). Video review deferred pending specific permission; optical-only replay.
 
 [Replay the four-second phase forecast](../theories/current/phase-history.md#replay) on 18 SADEON files.
@@ -664,6 +670,14 @@ Expect `OK` without source files. With S429C and S06 v2, the fixed
 Run `python3 -I experiments/dive-trend/check.py` with NumPy and SciPy.
 Expect `OK` without recordings. Replaying the three panels gives upper
 tails .14904, .19142 and .00002 under the specified order model.
+
+## T-2863 · Issue a departure forecast from the past
+
+[Results](../theories/current/dive-risk.md) · [plan](dive-risk/plan.md) · [replay and inputs](dive-risk/README.md#replay)
+
+Run `python3 -I experiments/dive-risk/check.py` with NumPy and SciPy.
+Expect `clock OK` and 17 versus 470 alarms on the same constructed
+surface observations. Replaying T-1577 finds 457 pending moments.
 
 ## T-2524 Second voice
 
@@ -54863,6 +54877,21 @@ python3 after.py $C/705 geometry-amar705.json --recorder AMAR705
 ```
 
 The commands for 2017-2018 and for the ten full days are in the [notes](accepted-again/course/notes.md). Expected: [score](accepted-again/course/score-amar705.txt), [2017-2018](accepted-again/course/score-season.txt), [ten days](accepted-again/course/score-ten-days.txt), [comparison](accepted-again/course/compare.txt), [after](accepted-again/course/after.txt), [part 2](accepted-again/hour/score.txt).
+
+## T-2874 Completed slow-click series cue forecast
+
+[Report](../theories/failed/slow-cue-forecast.md) · [Frozen plan](slow-cue-forecast-plan.md) · [Program](slow_cue_forecast.py) · [Aggregate JSON](slow-cue-forecast-result.json) · [Independent SQL/SVD checker](slow_cue_forecast_check.py) · [Check output](slow-cue-forecast-check.txt).
+
+Python 3.9.6, NumPy 2.0.2. The nine S-AEONL source-derived tables in `experiments/slow-listeners` must match the [plan hashes](slow-cue-forecast-plan.md#input-and-exposure). No new audio or manual matching.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+D=experiments/slow-listeners
+python3 -W error -B experiments/slow_cue_forecast.py "$D" --out /tmp/slow-cue-forecast.json
+python3 -W error -B experiments/slow_cue_forecast_check.py "$D" /tmp/slow-cue-forecast.json
+```
+
+Expect 354 training and 666 test cases, 53 test weeks; 24.707% vs 24.534% MAE, +0.173 points, failure. All 199 placebo gains and 300 synthetic decisions independently reproduced, 0/20/99 plants pass by effect level. Cutoff guard alters 921 of 1,020 targets without changing any selected case or feature. Small platform round-off allowed.
 
 ## T-2861 Opposite-sign tempo calibration
 
