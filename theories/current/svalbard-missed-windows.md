@@ -30,4 +30,4 @@ T-2918 tried illustrative sensitivity differences and did not have clock-stratif
 
 Use a blind hand check of recorded windows stratified by half, recorder-year and date block, with comparable coverage in both halves. If the estimated total number of false negatives has an upper bound below 81 for the same windows, false negatives alone cannot erase this direction under the audit assumptions. The placement of misses by date and half is needed to test larger budgets. This audit reused known dates and assigns no caller, listener or behavioral response.
 
-[Source credit and pinned table](../../SOURCES.md#s2918s-reuse-for-t-3115) · [Related ADEON label comparison](https://github.com/DenisSergeevitch/whales2human/pull/2008)
+[Source credit and pinned table](../../SOURCES.md#s2918s-svalbard-hours-with-sperm-whales) · [Related ADEON label comparison](https://github.com/DenisSergeevitch/whales2human/pull/2008)
