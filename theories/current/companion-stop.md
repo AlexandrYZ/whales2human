@@ -1,13 +1,13 @@
 # T-1229 · When one whale falls silent, does the other stop hunting sooner?
 
 **Perhaps by about a minute, and we do not count it as shown.** Two sperm whales hunt at depth
-and one stops clicking. On seven dates the other then ended its own clicking 1.3 minutes sooner
+and one tag's list of usual clicks breaks off. On seven dates the other run ended 1.3 minutes sooner
 than it did with the companion's clock moved. That passed the rule we had written down (p = .038).
 
 **Part of that gain is our own doing.** Whales often begin a dive together. So one tends to fall silent late in the other's
 dive, where our forecast runs too long. With the clock moved the stop falls earlier in the dive, where it does not.
 We shuffled each whale's own dives over its real dive starts, so that nobody could respond, and the test still showed
-0.3 minutes. Two fairer comparisons leave 0.8 to 1.2 minutes, which could be chance (p = .08 to .15).
+0.5 minutes. Two fairer comparisons leave 0.7 to 1.2 minutes, which could be chance (p = .08 to .15).
 
 *Added 2026-12-24:* [four whales of another sea](companion-done.md) also ended a hunt sooner once a near companion had finished, by 1.4 minutes in the band below (p = .004), 0.5 to 1.1 with stricter chances. The band was not special there, and there was no sound.
 
@@ -32,7 +32,10 @@ A hunting whale clicks about twice a second, and a whale in range can hear those
 [#429](https://github.com/DenisSergeevitch/whales2human/pull/429) looked at the next two minutes only
 and had 19 cases where it needed 20. We asked about the whole rest of the hunt.
 
-A stop is the last click of a companion's hunting dive, at 100 m or deeper, followed by eight silent minutes.
+A stop is the last listed usual click of a companion's hunting run, at 100 m or deeper, with the next listed usual click at least 480 seconds later.
+Both endpoints depend on detections. S429C cannot verify continuous recording or annotation.
+[T-2438](../../experiments/click-gaps/README.md#what-the-missing-dives-do-to-merged-results) found three dives missing from the lists.
+Filling those with simulated clicks changed −1.27 to −1.20 minutes. That check cannot establish silence.
 The listener is the other tagged whale, at least five minutes into its own hunting dive, deep and not climbing.
 We forecast how long its dive will last from its earlier dives and one average dive of 44 whales tagged alone.
 Then we ask if the real end comes sooner.
@@ -69,10 +72,12 @@ The two dates that only that step adds show nothing.
 
 Everything here was [chosen after the score](../../experiments/companion-stop/checks.py).
 
-- **Shuffled dives.** Each whale keeps its real dive starts, and its own complete dives come in a random order. What the two whales
-  share in timing stays, and nobody can answer anybody. The real listeners ended 0.8 minutes sooner than the shuffled ones (p = .10), and
-  1.1 minutes sooner in dives begun three minutes apart (p = .13). The plan's own test gave p ≤ .05 in 7.5% of 2,000 such worlds.
-  It passed all four steps in 4% of them and did as well as our result in 6%.
+- **Shuffled dives, corrected 2026-12-25.** The original shuffle could place the end of one hunt after the next start.
+  The [corrected shuffle](../../experiments/companion-stop/review.md#results) keeps every start and at least 480 seconds between runs.
+  The gap against shuffled dives is now 0.72 minutes (p = .124), previously 0.83 (.101). With starts at least three minutes
+  apart it is 0.83 (.171), previously 1.10 (.125). In 2,000 such worlds, the original clock test gave p ≤ .05 in 11.8%,
+  passed all four steps in 8.5% and did as well as the real effect in 9.8%. The original rates were 7.5%, 4.1% and 5.6%.
+  [T-2477](companion-done.md#does-the-fault-reach-merged-results) separately tried each whale's shortest observed rest.
 - **Where the tilt comes from.** With the clock moved, listeners up to 25 minutes into a dive outlast the forecast by 0.8 minutes, and those
   past 35 minutes fall 1.6 short of it. The late ones are 23% of the real cases and 7% of the moved ones.
 - **Same whale, same minute.** No clocks moved. We take all dives of the listener that were still going at the minute
@@ -105,18 +110,21 @@ Everything here was [chosen after the score](../../experiments/companion-stop/ch
 
 | The two dives began | Against the listener's other dives | p | Against shuffled dives | p |
 | --- | ---: | ---: | ---: | ---: |
-| under 3 minutes apart | +0.5 min, 12 cases | .68 | −0.5 min, 13 cases | .34 |
-| **3 to 15 minutes apart** | **−5.7 min, 12 cases** | **.003** | **−3.6 min, 13 cases** | **.014** |
-| 15 minutes apart or more | −0.1 min, 16 cases | .46 | −0.3 min, 17 cases | .38 |
+| under 3 minutes apart | +0.5 min, 12 cases | .68 | −0.4 min, 13 cases | .37 |
+| **3 to 15 minutes apart** | **−5.7 min, 12 cases** | **.003** | **−3.4 min, 13 cases** | **.018** |
+| 15 minutes apart or more | −0.1 min, 16 cases | .46 | −0.4 min, 17 cases | .37 |
 
-Seven of the 12 listeners in the middle row were on the shortest of all their dives that had lasted to that minute. Chance gives 2.9 (p = .01).
+Seven of the 12 stops in the middle row occurred on the shortest eligible dive at that age.
+The 12 stops span 11 listener dives. [Drawing once per dive](../../experiments/companion-stop/review.md#which-stops-share-a-dive)
+gives 2.69 by chance (exact p = .00610), against 2.9 (.010) when treating stops independently.
+Across all bands it is 13 of 40 stops on 38 dives, against 10.03 (.18048).
 No single date carries the row, and borders anywhere from 1 to 5 and from 10 to 20 minutes leave 2 to 6 minutes.
 The companion's own dive was of its usual length.
 
 It is a lead and no more. The border at 3 minutes was in the plan, the one at 15 was not. With three rows to choose from,
-8% of the shuffled worlds have one that does as well. With the planned border alone, dives begun 3 minutes apart or more give 2.9 minutes
-against the listener's other dives (p = .01) and 1.8 against shuffled ones (p = .04). A single case on 2015-03-02 is the whole difference
-between that 1.8 and the 1.1 above, where a date needs three cases.
+8.5% of the shuffled worlds have one that does as well. With the planned border alone, dives begun 3 minutes apart or more give 2.9 minutes
+against the listener's other dives (p = .01) and 1.6 against shuffled ones (p = .04). Here one case is enough to include a date.
+Requiring three omits 2015-03-02 and leaves 0.83 minutes.
 
 One guess would fit. A whale that went down a little later may cut its dive short to be at the surface with its companion. If they went down together there
 is nothing to cut, and after 15 minutes the gap is too wide. Whether it goes by the silence, by codas or by habit, this table cannot tell.
@@ -128,13 +136,12 @@ is nothing to cut, and after 15 minutes the gap is too wide. Whether it goes by 
 - Nothing about whether the listener heard the stop. We know sound passed between the whales on each of the seven deciding dates, not at that moment.
 - The 2002 clocks are a [fit made after its own accuracy test had failed](../failed/gulf-tag-depth-clock.md). It still puts each tag's depth within
   2–4 m on the half of the day it was not fitted to.
-- A stop is known only after eight minutes of silence. This is a link, not a live forecast.
+- The next listed usual click is needed to identify an internal gap. A stop cannot be known in real time from this list.
 
 ## What would settle it
 
 New paired tags on one measured clock. Score each listener against its own other dives at the same minute, not against moved clocks.
-Name dives begun 3 to 15 minutes apart in advance and keep the others as the control. Scaled from the shuffled dives, roughly 10 new paired dates
-would show the lead four times out of five if it is as strong as it looks, and about 35 if it is half as strong.
+Name dives begun 3 to 15 minutes apart in advance and keep the others as the control. The original planning estimate of 10 to 35 new dates used the unrestricted shuffle. Recalculate it for schedules that fit before collecting a new sample.
 More tests on these ten dates will not help.
 
 Data: [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), Marques and colleagues, no licence stated, read for local
