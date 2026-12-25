@@ -17936,6 +17936,16 @@ python3 -I experiments/companion-stop/slots.py "$D/clall.txt"
 
 Expect `recount 7 12 -5.7401`, then all twelve comparisons in minutes with run numbers from one. The two last columns move A's stop 60 seconds earlier and later. Expect `available, retained, changed, dates changed 12 10 6 6`, then `sensitive`. The later check gives `minute 18 no duration failure 14`. The same hunts recur across exchanges.
 
+## Matched support at fixed hunt landmarks
+
+[T-2525 follow-up](recheck-hunt-landmark-support/README.md) · [Frozen plan](recheck-hunt-landmark-support/plan.md).
+Both programs verify the original [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) hash. Expect 2,989 B landmarks, four gap labels and 846 active labels, and zero exact versus three broad disjoint pairs.
+
+```sh
+python3 -I experiments/recheck-hunt-landmark-support/score.py "$D/clall.txt"
+python3 -I experiments/recheck-hunt-landmark-support/check.py "$D/clall.txt"
+```
+
 ## Sideways speed on the other tag
 
 [T-2532](../theories/current/scan-neighbour.md) · [Plan, clocks and versions](scan-neighbour-plan.md). Use Python 3.12.10 with NumPy 2.5.1 and SciPy 1.18.1. Keep the [S429C click file](#depth-at-click-times) in an external directory D as clall.txt. Put the ten [S06 v2](../SOURCES.md#s06-depth-and-posture) MAT files in D/S06, named `sw15_<code>prh10.mat` for 061b, 061c, 078a, 078b, 090a, 090b, 091a, 091b, 100a and 100b. Hashes of all inputs and the wear table are checked. No manual steps in scoring.
