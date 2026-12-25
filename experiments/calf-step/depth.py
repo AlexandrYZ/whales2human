@@ -1,4 +1,4 @@
-"""Takes what calf.py needs out of the 4.1 GB archive over the net, by ranges: the lunge files, the tag-on files and the dive tables as they are,
+"""Takes what calf.py needs out of the 4.1 GB archive over the net, by ranges: the lunge files, the tag-on files, the dive tables and the logs of the two tags as they are,
 and of the two big movement files (115 MB) only the depth.   python3 depth.py FOLDER   (stores 3 MB; needs numpy)"""
 import numpy as np
 import os, re, struct, sys, time, urllib.request, zlib
@@ -62,7 +62,7 @@ if __name__=='__main__':
     os.makedirs(os.path.join(out,'depth'),exist_ok=True)
     for e in listing(u,size):
         b=os.path.basename(e[0]); big=re.search(r'whales/mn10_139[ab]/mn10_139[ab]prh.mat$',e[0])
-        small=re.search(r'whales/mn[^/]*/mn.._...[a-z]_(lunges|tagon).mat$|whales/annotations/DiveInfo-mn.*csv$',e[0])
+        small=re.search(r'whales/mn[^/]*/mn.._...[a-z]_(lunges|tagon).mat$|whales/annotations/DiveInfo-mn.*csv$|whales/mn10_139[ab]/mn139[ab]log.txt$',e[0])
         o=os.path.join(out,'depth',b[:9]+'.npz') if big else os.path.join(out,b)
         for k in range(8):
             if not (big or small) or os.path.exists(o): break

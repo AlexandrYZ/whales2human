@@ -123,4 +123,18 @@ python3 -I check.py FOLDER 1000
 python3 -I after.py FOLDER 1999 200
 ```
 
+## Added after the review, 25 December 2026
+
+The text of the plan above stays as it was. Three notes:
+
+- **T-2750.** "What the answer means for others" says that a "no" bears on T-2750. It does not. A move there is the start or the end of a deep dive, and this pair shares those.
+- **The moved record.** The plan keeps it within the mother's feeding time. `calf.py` checks only the beginning. The end can never run over here, and a run with both ends checked gives the same figures ([review.txt](review.txt), part A).
+- **The other sets.** The counts under "Sets we looked at and left" come from programs that are not published here. They are reasons for a choice, not results.
+
+`review.py` is the reviewer's own program. It also reads the logs of the two tags, so `depth.py` now fetches these two small files as well.
+
+```sh
+python3 -I review.py FOLDER 4999 200
+```
+
 [Result page](../../theories/failed/calf-step.md).
