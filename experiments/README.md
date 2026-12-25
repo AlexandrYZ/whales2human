@@ -1,5 +1,14 @@
 # Reproduce the findings
 
+[T-2531 · Earlier dorsal-photo order](../theories/current/dive-lead.md#can-earlier-dorsal-photographs-separate-pair-history-from-photo-order) · [Plan](recheck-dorsal-photo-order/plan.md) · [Aggregate counts](recheck-dorsal-photo-order/output.json). Pass the pinned S1645B workbook from outside the repository as PHOTOS.xlsx. The independent check requires openpyxl 3.1.5 and SQLite with window and FILTER support.
+
+```sh
+python -I experiments/recheck-dorsal-photo-order/score.py PHOTOS.xlsx
+python -I experiments/recheck-dorsal-photo-order/check.py PHOTOS.xlsx
+```
+
+Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal opportunities, one in-horizon joint dive and zero paired scores.
+
 [T-2846 · Watkins cross-pair ordinary track audit](watkins-track-crosscheck/README.md) · [Report](../theories/failed/watkins-track-crosscheck.md) · Full-match and [four-click prefix-only](watkins-track-crosscheck/README.md#four-click-prefix-follow-up) engineering gates failed on both main tapes; replay needs six pinned derived gzip tables only.
 
 [T-2873 · Peak spacing in paired recordings](../theories/failed/peak-spacing.md#replay) · [Plan](peak-spacing/plan.md) · [Results](peak-spacing/results.txt). Recount the 46 pairs with NumPy. Expect +0.2178 points and `retire`.
