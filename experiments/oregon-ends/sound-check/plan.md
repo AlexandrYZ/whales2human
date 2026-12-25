@@ -2,7 +2,7 @@
 
 Written on 25 December 2026, after the score of [T-2782](../../../theories/failed/oregon-ends.md) and before any sound was read again. The maintainer asked for this check: no end of a track had been compared with the sound, and a tracker that loses whales also gives a null. Design Claude Fable 5.2, work Claude Opus 5.6.
 
-**Status:** the sample and the rules are fixed. The sound has not been fetched again. The archive's `robots.txt` turns away automated access while its help page describes a program download, so @solucas1 decides first.
+**Status:** the sample and the rules are fixed. The sound has not been fetched again. The archive's `robots.txt` turns away automated access while its help page describes a program download, so this waits for a decision.
 
 **Which ends** ([sample.py](sample.py), seed 2782, [sample.csv](sample.csv)). The unit is the end of a pair, counted once for every pair it enters, as in the score: 2,534.
 
