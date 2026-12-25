@@ -52742,6 +52742,8 @@ python3 -I -c 'import json,sys; print(*(k for k,v in json.load(open(sys.argv[1])
 ```
 
 T-2492 · [#2492](https://github.com/DenisSergeevitch/whales2human/pull/2492) · [Plan](generator-rhythm/plan.md) · [Program](generator-rhythm/check.py) · [Later checks](generator-rhythm/context.py) · [Output](generator-rhythm/output.txt) · Tables: [every cell](generator-rhythm/cells.csv), [gaps of unit 1](generator-rhythm/gaps_unit1.csv), [notebook beside ours](generator-rhythm/notebook.csv) · [Commands](../theories/failed/generator-rhythm.md#repeat-it)
+[T-2934 · How stable is pulse spacing across calls when both comparisons are equally recent?](voice-at-equal-age/README.md) · [Result](../theories/current/voice-at-equal-age.md)
+
 ## Multi-window tempo agreement (`0–5 s`, `5–10 s`, `10–15 s`, `> 15 s`, `T-2068` · [#2068](https://github.com/DenisSergeevitch/whales2human/pull/2068))
 
 Follow-up to [T-1866](../theories/current/tempo-agreement-scale.md) scoring lag windows side by side under keep-one-copy cross-tag deduplication on [S01](../SOURCES.md#s01-dominica-dialogues) and [S19A](../SOURCES.md#s19a-retagged-deployment), with explicit within-`(episode, caller)` permutation null means and matched `0–5 s` vs `5–15 s` contrasts.
