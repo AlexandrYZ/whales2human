@@ -108,6 +108,22 @@ Expect `P1 max_dive_z | tags=77 dives=743 | adj_tag=+0.2496 (62/77) p_tag=0.0001
 
 [T-2856 · Mauritius sender-label comparison](recheck-mauritius-sender/README.md) compares both candidates' recent optical positions with rhythm on the same selected clicks. Direction recovered 174/275 labels and rhythm 187/275. The replay uses the pinned optical CSV.
 
+## Watkins S63W 4-channel waveform validation and separator benchmark (`S63W`)
+
+[T-3021 report](../theories/failed/watkins-s63w-waveform-validation.md), [frozen plan](watkins-s63w-waveform-validation/plan.md), [scoring ledger](watkins-s63w-waveform-validation/result.txt), [blind recount ledger](watkins-s63w-waveform-validation/recount.txt), [post-review diagnostics](watkins-s63w-waveform-validation/postreview.txt)
+
+Download and SHA-256 verify the 92 held-out scoring FLACs from `S63W` into an external directory `D` (requires `numpy`, `scipy`, `soundfile`), then run frozen `audit.py`, independent blind `recount.py`, and post-review `postreview.py`:
+
+```sh
+E=experiments/watkins-s63w-waveform-validation
+python3 -I "$E/fetch_s63w.py" "$E/inputs.sha256" experiments/w01-watkins-gap/groups.txt "$D" --role scoring
+python3 -I "$E/audit.py" "$D" --repo-root . --role scoring --workers 4
+python3 -I "$E/recount.py" --audio-dir "$D" --role scoring --workers 2
+python3 -I "$E/postreview.py" "$D" --repo-root . --role scoring --workers 4
+```
+
+Expect `CLAIM 1 (T-2952 4-ch validation): FAIL` (`18` trusted pairs / `4` dates, `ref_match 17/17`, `R_asym 14.1x`, `R_ctrl 7.9x`, `D/F/U = 40/10/154`, `placebo_plus 0/204`, net `+25.2 pp` date-equal / `+19.6 pp` pooled, `S2b_u_collide_4ch 8/121 = 6.6%`), `CLAIM 2 (confirmatory V3_uwave_echo): FAIL` (frozen-catalog coverage `-1.1 pp` date-equal / `-2.1 pp` pooled, excess/100 `-29.5%` date-equal / `-26.1%` pooled, `S1a -3.9 pp`, `S3 -4.2 pp`, `V4_refract12` `-35.5 pp` on `S2_close_2w`), blind `recount.py` confirming both `FAIL` verdicts (`all-46 g50 = 465`, `pl+ = 0`, `F = 13`), and `postreview.py` confirming `47.9%` / `74.4%` false `D` at `0.25x` / `0.00x` C-D amplitude (`pl+ = 0`) and `25.2%` deq / `25.7%` pooled `V3` excess reduction on the unfiltered raw catalog (`387` events).
+
 ## T-2807 · Pacific continental-slope pre-sunrise silence test (`T-2802` replication)
 
 [Results](../theories/failed/pacific-sunrise.md) · [Frozen plan](pacific-sunrise/plan.md) · [Pinned input SHA-256s](pacific-sunrise/inputs.sha256).
