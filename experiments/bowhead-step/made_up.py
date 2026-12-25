@@ -17,7 +17,7 @@ def whale(rng):
                 deep=rng.uniform(120, 330), sh=rng.uniform(10, 50), fast=rng.uniform(0, .35))
 
 
-def pair(rng, copy=0., case="clock"):
+def pair(rng, copy=0., case="clock", depth=False):
     """copy: rate per hour at which a whale takes over the other's state, near days only."""
     P = [whale(rng), whale(rng)]
     near = np.zeros(N, bool)
@@ -50,7 +50,7 @@ def pair(rng, copy=0., case="clock"):
         v = median_filter(lev, 13)               # two hours, as in the article
         z = np.exp(1j * np.angle(hilbert(v - v.mean())))
         z = uniform_filter1d(z.real, 15) + 1j * uniform_filter1d(z.imag, 15)   # a dot is about 2.5 hours wide on the page
-        out.append(unit(z[COL]))
+        out.append((unit(z[COL]), v[COL]) if depth else unit(z[COL]))
     return out
 
 
