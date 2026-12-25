@@ -1,14 +1,16 @@
-# T-2767 · Pacific calls that stand together are short and long versions of one rhythm, not calls of like pace
+# T-2767 · Pacific calls of like pace stand together, but the link depends on pairs in which like pace and like rhythm cannot be told apart
 
-**The planned test passed, and we do not claim it.** Calls of like pace stand together in the Pacific too (link +.31, p .0003), even two clicks or more apart. We had expected that. But the link comes from pairs in which the short call looks like a piece of the long one. Without them it is +.05, p .34.
+**The planned test passed, and we do not claim it.** Calls of like pace stand together in the Pacific too (link +.31, p .0003), even two clicks or more apart. We had expected that. But the link leans on evenly spaced calls. For them a short call always looks like a piece of a longer one of the same pace. Without those pairs the link is +.15, p .07. **So the cause is open.**
 
-**This also weakens our own Caribbean result** in [#2733](https://github.com/DenisSergeevitch/whales2human/pull/2733), where the same check brings +.49 down to +.20, p .18. In both parts of the Mediterranean the link with pace stays (+.69 and +.69).
+**Corrected on 25 December after review.** The first version said that the calls that stand together are short and long versions of one rhythm, not calls of like pace. That was not shown.
 
-2026-12-25 · exploratory, on spent recordings · vote passed, claim withdrawn after checks · @makifag with Claude Opus 5.6 · [#2767](https://github.com/DenisSergeevitch/whales2human/pull/2767) · [Plan before the score](../../experiments/pace-company/plan.md) · [Replay](../../experiments/README.md#pace-and-company) · [S02](../../SOURCES.md#s02-pacific-codas)
+**The same doubt holds for our Caribbean result** in [T-2733](../current/quick-slow-recordings.md), where leaving out pieces brings +.49 down to +.20, p .18. In both parts of the Mediterranean the link stays at that limit (+.69 and +.69), with a wider one it is weaker.
+
+2026-12-25 · exploratory, on spent recordings · vote passed, not claimed · @makifag with Claude Opus 5.6 · [#2767](https://github.com/DenisSergeevitch/whales2human/pull/2767) · [Plan before the score](../../experiments/pace-company/plan.md) · [Replay](../../experiments/README.md#pace-and-company) · [S02](../../SOURCES.md#s02-pacific-codas)
 
 ## Why
 
-[#2733](https://github.com/DenisSergeevitch/whales2human/pull/2733), open, says that two kinds of call share a recording the less, the more they differ in pace. We wanted a third ocean. [T-1813](same-company.md) by @boris-timofeenko had found that near-equal calls stand side by side in the Pacific, and that a missed click can do this: it turns a six into a five among sixes. So we planned to use only pairs of types two clicks or more apart.
+[T-2733](../current/quick-slow-recordings.md) says that two kinds of call share a recording the less, the more they differ in pace. We wanted a third ocean. [T-1813](same-company.md) by @boris-timofeenko had found that near-equal calls stand side by side in the Pacific, and that a missed click can do this: it turns a six into a five among sixes. So we planned to use only pairs of types two clicks or more apart.
 
 ## The planned test
 
@@ -25,43 +27,47 @@
 
 *Thought of after the score.* A call that loses clicks at its start or end keeps its pace. So does a call that simply ends earlier. We called two types *pieces* if every gap of the shorter fits a stretch of the longer within .25 in log, about a quarter.
 
-| | Pairs | Link with pace | p |
-| --- | ---: | ---: | ---: |
-| All main pairs | 170 | +.31 | .0003 |
-| **Without pieces** | 119 | **+.05** | **.34** |
+**But for evenly spaced calls this rule says nothing about rhythm.** *(Found by @DenisSergeevitch in review. The first version of this page took pieces for the explanation.)* Any two even types of like pace fit each other. Of the 51 pieces 29 join two even types, and all 29 even pairs within .25 in pace are pieces. So we split them ([even.py](../../experiments/pace-company/even.py)). The last column is for made-up worlds in which only pace matters and the link is as large as ours:
 
-- **It is not that the check is blind.** In made-up worlds where only pace matters and the link is as large as ours, the test without pieces still finds it in 96% of 50 worlds, with a middle of +.36.
-- **At the same pace, only pieces stand together.** Among types less than 1.35 times apart in pace, pieces have a mean K of +.19 (45 pairs), others +.41 (24 pairs). The others keep apart as much as types of very different pace.
-- With likeness of rhythm held fixed, pace has no link left (−.11). With pace held fixed, likeness keeps +.32.
-- **What still speaks for pace:** among pairs of two uneven types the link is +.31 (68 pairs, p .016), and without pieces +.17 (56 pairs, p .17). That is too few pairs to say yes or no.
-- The limit matters: at .15 the link without pieces is +.16, p .053, at .40 it is +.05.
+| | Pairs | Link with pace | p | Found if pace alone made it |
+| --- | ---: | ---: | ---: | ---: |
+| All main pairs | 170 | +.31 | .0003 | 100% |
+| Without the 29 pieces of two even types | 141 | **+.15** | .07 | 100% |
+| Without the 22 other pieces, where rhythm can be told from pace | 148 | **+.30** | .002 | 97% |
+| Without any pieces | 119 | +.05 | .36 | 95% |
+| Two uneven types | 68 | +.31 | .015 | 88% |
+| Two uneven types, without pieces | 56 | +.17 | .16 | 85% |
+
+- **The link leans on the even types.** Where a piece can be told from like pace, leaving pieces out changes nothing.
+- **Pace working alike in all types does not fit well.** It would leave about +.32 in each of these rows. Uneven types of like pace that are no pieces keep apart, mean K +.44 (16 pairs), and even ones of like pace mix, +.17 (29 pairs).
+- **Pieces are not the calls that stand together either.** Of the 43 pairs that mix most freely 24 are pieces and 19 are not. Pieces of like pace still have a mean K of +.19, where 0 is free mixing.
 
 ## What it means
 
-**A short call beside a long one of the same rhythm is one kind of call in two lengths, or one call cut short by whale or listener.** This table cannot tell these apart: it has no sound and no callers. Either way it is no sign of a shared pace. T-1813 warned of one missed click. The warning holds for two and more.
+**The planned link depends on pairs in which like pace and like rhythm cannot be told apart. The cause is open.** Even calls of like pace may go together because of the pace, because they are one kind of call in several lengths, or because clicks were lost. This table has no sound and no callers and cannot decide it. T-1813 warned of one missed click.
 
-**A check to keep:** before saying that kinds of call go together by any property, leave out pairs in which the shorter is a piece of the longer.
+**A check to keep, with a warning:** before saying that kinds of call go together by pace, leave out pairs in which the shorter is a piece of the longer. If the link falls, look at even and uneven types apart. Among even types the check removes like pace itself, so a fall there refutes nothing.
 
 ## The same check in the other seas
 
-| Sea | Pairs | Link | Without pieces |
-| --- | ---: | ---: | ---: |
-| Pacific | 170 | +.31, p .0003 | +.05, p .34 |
-| Off Dominica | 31 | +.49, p .009 | +.20, p .18 |
-| Eastern Mediterranean | 19 | +.77, p .002 | **+.69, p .015** |
-| Western Mediterranean | 22 | +.75, p .002 | **+.69, p .008** |
+| Sea | Pairs | Link | Without pieces, limit .25 | Limit .15 | Limit .35 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Pacific | 170 | +.31, p .0003 | +.05, p .36 | +.16, p .053 | |
+| Off Dominica | 31 | +.49, p .009 | +.20, p .18 | +.33, p .06 | +.16, p .24 |
+| Eastern Mediterranean | 19 | +.77, p .002 | +.69, p .015 | +.77, p .001 | +.59, p .049 |
+| Western Mediterranean | 22 | +.75, p .002 | +.69, p .008 | +.75, p .001 | +.42, p .09 |
 
-The last three come from [the program added to #2733](https://github.com/DenisSergeevitch/whales2human/blob/d4a4018ad0/experiments/two-forms-apart/pieces.py), which also holds pairs less than two clicks apart. In the Mediterranean the link was itself first seen by looking around, on 19 and 22 pairs.
+The last three come from [the program of T-2733](../../experiments/two-forms-apart/pieces.py) and hold pairs less than two clicks apart too. The larger limit was tried after @DenisSergeevitch pointed out in the review of #2733 that the western result depends on it. In the Mediterranean the link was itself first seen by looking around.
 
 ## Limits
 
 - A block is 20 numbers and not a recording. It may hold several whales.
-- Leaving pieces out was decided after the score. The made-up worlds were made after it too.
-- A weak lean to pace would be missed: at half the strength the check finds it in 28% of 50 worlds.
+- Leaving pieces out was decided after the score, the split by even and uneven types after the review. The made-up worlds were made after it too, 40 for each row.
+- A weak lean to pace would be missed: with a link of about +.10 the check finds it in 23% of 40 worlds.
 - The same agent wrote [the second program](../../experiments/pace-company/results/check.txt). It shares no code and gives the same 170 pairs and +.306. It covers the planned score only.
 
-**Next test.** Where sound and callers are known: does one whale give the short version beside the long one, with a clean end and no lost click? **Prediction:** at least half of such short calls end cleanly. It fails if most have a faint further click at the expected place.
+**Next test.** Where sound and callers are known: does one whale give a short even call beside a long one of the same pace, with a clean end and no lost click? **Prediction:** at least half of such short calls end cleanly. It fails if most have a faint further click at the expected place. That would tell lost clicks from a habit. It would not tell pace from rhythm. For that uneven types of like pace but another rhythm are needed, in many more pairs than the 16 here.
 
 ## Credit
 
-Calls, types and order: Hersh and colleagues, [S02](../../SOURCES.md#s02-pacific-codas). The idea of the trap: @boris-timofeenko in T-1813.
+Calls, types and order: Hersh and colleagues, [S02](../../SOURCES.md#s02-pacific-codas). The idea of the trap: @boris-timofeenko in T-1813. The split by even and uneven types: @DenisSergeevitch.

@@ -7493,9 +7493,11 @@ python3 -I $E/after.py "$D/pacific_coda_data.csv"
 python3 -I $E/check.py "$D/pacific_coda_data.csv"
 python3 -I $E/pieces.py "$D/pacific_coda_data.csv"
 for l in 0.5 0.8 1; do python3 -I $E/pieces.py "$D/pacific_coda_data.csv" --planted $l 50; done
+python3 -I $E/even.py "$D/pacific_coda_data.csv"
+for l in 0.5 0.8; do python3 -I $E/even.py "$D/pacific_coda_data.csv" --planted $l 40; done
 ```
 
-Expect 170 pairs with a link of +0.306, p 0.0003, and +0.048 without pieces. Each `--planted` run takes about a minute, the others less.
+Expect 170 pairs with a link of +0.306, p 0.0003, +0.048 without pieces and +0.146 without pieces of two even types. Each `--planted` run takes about a minute, the others less.
 
 ## Same-sex companions
 
@@ -53724,6 +53726,7 @@ python3 -I $E/caribbean.py "$D/S28V.xlsx" "$D/DominicaCodas.csv" --score
 python3 -I $E/caribbean_check.py "$D/S28V.xlsx" "$D/DominicaCodas.csv"
 python3 -I $E/caribbean_days.py "$D/S28V.xlsx" "$D/DominicaCodas.csv"
 python3 -I $E/pieces.py "$D/S28V.xlsx" "$D/DominicaCodas.csv" "$D/S782M.csv"
+for l in 0.15 0.35; do echo "limit $l"; python3 -I $E/pieces.py "$D/S28V.xlsx" "$D/DominicaCodas.csv" "$D/S782M.csv" $l; done
 python3 -I $E/voices.py "$D/sperm-whale-dialogues.csv" "$D/DominicaCodas.csv"
 python3 -I $E/one_whale.py "$D/retag.csv" "$D/DominicaCodas.csv" "$D/S06" --counts
 python3 -I $E/one_whale.py "$D/retag.csv" "$D/DominicaCodas.csv" "$D/S06" --planted
