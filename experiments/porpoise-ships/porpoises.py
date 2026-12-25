@@ -15,7 +15,9 @@ import numpy as np
 warnings.simplefilter('ignore', RuntimeWarning)
 PRE = 'Benhemma-Le_Gall_2021_MMMP_'
 PILING = {'2017': 'Piling_summary_by_piling_bout_2017.txt', '2018': None, '2019': 'Piling_summary_by_piling_bout_2019-20.txt'}
-LAT, LONG = 58.25, -2.86                 # cut the recorders into four areas
+LAT, LONG, COAST = 58.25, -2.86, 57.9    # cut the recorders at sea into four areas; those south of 57.9 N stand along the coast
+AREAS = 'SW SE NW NE coast'.split()
+HOLE = 24                                # hours without a ship at any recorder: the ship reports are missing, not the ships
 PAD = 24 * 42                            # empty hours between two recorders in one long row: no comparison and no move reaches the next recorder
 W, AFTER, LONGEST = 4, 12, 12            # own curve: hours without a ship before a visit, hours followed after it, longest visit
 BLOCKS = [('+1', 1, 1), ('+2', 2, 2), ('+3', 3, 3), ('+4 to +6', 4, 6), ('+7 to +12', 7, 12)]
@@ -42,7 +44,7 @@ def rows(folder, name): return csv.DictReader(open(os.path.join(folder, PRE + na
 def load(folder, years):
     """per recorder with a ship table: porpoise minutes, number of ships within 5 km and nearest distance for every hour of the years, and the piling hours"""
     y0 = dt.datetime(int(years[0]), 1, 1); n = int((dt.datetime(int(years[-1]) + 1, 1, 1) - y0).total_seconds()) // 3600; hour = lambda s: int((dt.datetime.strptime(s, '%d/%m/%Y %H:%M') - y0).total_seconds() // 3600)
-    ships, km, por, info = {}, {}, {}, dict(no_stamp=0, short=0); pile = np.zeros(n, bool)
+    ships, km, por, dep, info = {}, {}, {}, {}, dict(no_stamp=0, short=0, doubled=0, no_table=[], holes=[]); pile = np.zeros(n, bool)
     for y in years:
         o = int((dt.datetime(int(y), 1, 1) - y0).total_seconds()) // 3600
         seen = set()
@@ -52,21 +54,31 @@ def load(folder, years):
             if not 0 <= h < n: continue
             ships.setdefault(s, np.zeros(n, int))[h] = max(ships[s][h] if s in ships else 0, int(r['n_boat'])); d = km.setdefault(s, np.full(n, np.inf)); d[h] = min(d[h], float(r['min_dist']))
         for r in rows(folder, f'DPM_per_hour_{y}.txt'):
+            if not r['Date']: continue
             h = hour(r['Date'])
             if r['tot_min'] != '60': info['short'] += 1; continue
-            if 0 <= h < n and r['Location.ID'] in seen: por.setdefault(r['Location.ID'], np.full(n, np.nan))[h] = float(r['porposmin'])
+            if not 0 <= h < n or r['Location.ID'] not in seen: continue
+            s, d = r['Location.ID'], int(r['Deployment.no']); p = por.setdefault(s, np.full(n, np.nan)); g = dep.setdefault(s, np.zeros(n, int)); info['doubled'] += g[h] > 0
+            if g[h] == 0 or d < g[h]: p[h] = float(r['porposmin']); g[h] = d                        # two recorders at one place: the lower deployment number
         if PILING[y]:
             for r in rows(folder, PILING[y]):
                 a, b = (r.get(k) or r.get(j) for k, j in (('start_time', 'sttime'), ('end_time', 'endtime')))
                 if a and b and a != 'NA' and b != 'NA': pile[max(hour(a), 0):max(hour(b) + 1, 0)] = True
-    any_ship = np.any(list(ships.values()), 0); first = {}
+    for s, g in dep.items():
+        for d in np.unique(g[g > 0]):
+            if not ships[s][g == d].any(): por[s][g == d] = np.nan; info['no_table'].append((s, int(d), int((g == d).sum())))      # a deployment without a single ship has no ship table
+    any_ship = np.any(list(ships.values()), 0); first = {}; k = np.flatnonzero(any_ship)
+    for a, b in zip(k, k[1:]):
+        if b - a > HOLE:
+            info['holes'].append((str(y0 + dt.timedelta(hours=int(a) + 1)), int(b - a - 1)))
+            for p in por.values(): p[a + 1:b] = np.nan
     for y in years:                                                                       # ship tables begin in the middle of February 2017: earlier hours are not "without ships"
         o = int((dt.datetime(int(y), 1, 1) - y0).total_seconds()) // 3600; k = np.flatnonzero(any_ship[o:o + 8760]); first[y] = o + int(k[0]); info['ships ' + y] = [str(y0 + dt.timedelta(hours=o + int(k[i]))) for i in (0, -1)]
         for p in por.values(): p[o:o + int(k[0])] = np.nan; p[o + int(k[-1]) + 1:o + 8760] = np.nan
-    where = {r['Location.ID']: (float(r['Lat']), float(r['Long'])) for r in rows(folder, 'POD_Locations.txt') if r['Lat'] != 'NA'}; S = {}
+    where = {r['Location.ID']: (float(r['Latitude']), float(r['Longitude'])) for r in rows(folder, 'POD_Deployments_PAM_Database_20200218.txt') if r['Latitude'] != 'NA'}; where.update({r['Location.ID']: (float(r['Lat']), float(r['Long'])) for r in rows(folder, 'POD_Locations.txt') if r['Lat'] != 'NA'}); S = {}
     for s in sorted(ships, key=int):
         if s not in por or np.isnan(por[s]).all(): continue
-        S[s] = dict(p=por[s], ships=ships[s], km=km[s], area=('N' if where[s][0] >= LAT else 'S') + ('E' if where[s][1] >= LONG else 'W'))
+        S[s] = dict(p=por[s], ships=ships[s], km=km[s], area='coast' if where[s][0] < COAST else ('N' if where[s][0] >= LAT else 'S') + ('E' if where[s][1] >= LONG else 'W'))
     return dict(S=S, pile=pile, n=n, y0=y0, hours0=int((y0 - dt.datetime(1970, 1, 1)).total_seconds()) // 3600, info=info)
 
 
@@ -90,7 +102,7 @@ class Row:
         S = list(D['S'].values()); n = D['n']; gap = np.full(PAD, np.nan); long = lambda f, pad: np.concatenate([np.r_[f(q), pad] for q in S]); no = gap > 0
         self.m = m; self.g = [long(lambda q: q['p'], gap)]; self.boat = long(lambda q: q['ships'] > 0, no); self.pile = long(lambda q: D['pile'], no); self.km = long(lambda q: q['km'], gap); self.count = long(lambda q: q['ships'], np.zeros(PAD, int))
         t = np.arange(n) + D['hours0']; date = np.datetime64(D['y0'], 'h') + np.arange(n); z = np.zeros(PAD, int); self.week = np.concatenate([np.r_[t // 168, z]] * len(S)); self.month = np.concatenate([np.r_[date.astype('datetime64[M]').astype(int), z]] * len(S))
-        self.area = np.concatenate([np.full(n + PAD, 'SW SE NW NE'.split().index(q['area'])) for q in S]); self.rec = np.repeat(np.arange(len(S)), n + PAD); self.hour = np.concatenate([np.r_[np.arange(n), z]] * len(S))
+        self.area = np.concatenate([np.full(n + PAD, AREAS.index(q['area'])) for q in S]); self.rec = np.repeat(np.arange(len(S)), n + PAD); self.hour = np.concatenate([np.r_[np.arange(n), z]] * len(S))
         self.echo = np.zeros(len(self.boat), bool); self.H = self.dress(m.Hours(self.g[0], self.boat, self.echo, self.pile, 0)); self.ev = m.events(self.H)
 
     def dress(self, H): H.week, H.month = self.week, self.month; return H
@@ -153,8 +165,8 @@ def say(name, v): return f'{name}: {v["answer"]}. scored {v["n"]}, weeks {v["wee
 
 
 def count(D, ships, boats):
-    S = D['S']; print('ship rows without a time stamp', D['info']['no_stamp'], '| hours with fewer than 60 minutes', D['info']['short'], '| ship tables', {k: v for k, v in D['info'].items() if k.startswith('ships')}, '| piling hours', int(D['pile'].sum()))
-    P = np.concatenate([q['p'] for q in S.values()]); B = np.concatenate([q['ships'] for q in S.values()]) > 0; rec = ~np.isnan(P); print(f'recorders {len(S)}, areas', {a: sum(q['area'] == a for q in S.values()) for a in ('SW', 'SE', 'NW', 'NE')}, f'| recorded hours {rec.sum()}, with a ship within 5 km {np.mean(B[rec]):.2f}')
+    S = D['S']; print('holes in the ship reports (start, hours)', D['info']['holes'], '| deployments without a ship table (recorder, deployment, hours)', D['info']['no_table'], '| hours with two recorders at one place', int(D['info']['doubled'])); print('ship rows without a time stamp', D['info']['no_stamp'], '| hours with fewer than 60 minutes', D['info']['short'], '| ship tables', {k: v for k, v in D['info'].items() if k.startswith('ships')}, '| piling hours', int(D['pile'].sum()))
+    P = np.concatenate([q['p'] for q in S.values()]); B = np.concatenate([q['ships'] for q in S.values()]) > 0; rec = ~np.isnan(P); print(f'recorders {len(S)}, areas', {a: sum(q['area'] == a for q in S.values()) for a in AREAS}, f'| recorded hours {rec.sum()}, with a ship within 5 km {np.mean(B[rec]):.2f}')
     gone = {k: [0, 0] for k in ('no ship', 'under 1 km', '1 to 3 km', '3 to 5 km')}
     for q in S.values():                                                                  # is the recorder full or deaf beside ships? hours missing inside a stretch with records at most 6 h before and after
         r = ~np.isnan(q['p']); i = np.flatnonzero(r); inside = np.zeros(len(r), bool)
@@ -167,7 +179,7 @@ def count(D, ships, boats):
     print('not recorded before %d, no porpoises in the hour before %d, porpoises %d' % tuple(n))
     R = Row(D, boats); H = R.H; b0 = R.boat & ~np.r_[False, R.boat[:-1]]; allst = np.flatnonzero(H.start); k = H.st[1][R.ev] > 0; e = R.ev[k]; print(f'T-2757: a ship comes {b0.sum()} times; after 4 h without, all recorded {len(allst)}; piling within 4 h {len(allst) - len(R.ev)}; left {len(R.ev)}; porpoises in the hour before {k.sum()}, '
           f'recorders {len(np.unique(R.rec[e]))}, dates {len(np.unique(R.hour[e] // 24))}, weeks {len(np.unique(R.week[e]))}, different hours {len(np.unique(R.hour[e]))}; comparison hours {H.free.sum()}, porpoises in {np.mean(H.b[H.free] > 0):.2f} of them, {np.mean(H.b[H.free]):.2f} minutes an hour')
-    print('  nearest in the first hour: under 1 km %d, 1 to 3 km %d, 3 to 5 km %d' % tuple(((R.km[e] >= a) & (R.km[e] < b)).sum() for a, b in ((0, 1), (1, 3), (3, 5.01))), '| areas', {a: int((R.area[e] == i).sum()) for i, a in enumerate('SW SE NW NE'.split())}, '| ship still there at +1, +2, +3, +4:', [round(float(R.boat[e + j].mean()), 2) for j in range(1, 5)])
+    print('  nearest in the first hour: under 1 km %d, 1 to 3 km %d, 3 to 5 km %d' % tuple(((R.km[e] >= a) & (R.km[e] < b)).sum() for a, b in ((0, 1), (1, 3), (3, 5.01))), '| areas', {a: int((R.area[e] == i).sum()) for i, a in enumerate(AREAS)}, '| ship still there at +1, +2, +3, +4:', [round(float(R.boat[e + j].mean()), 2) for j in range(1, 5)])
     for nme, kw in (('planned', {}), ('quiet hours', dict(quiet=True))): x, y = H.rows(R.ev, **kw); print(f'  {nme}: scored {len(x)}, left out {y}')
     V0 = visits(R.boat, boats, H.ua | np.isnan(H.b)); T, why = curve(R, H, *V0); print(f'own curve: visits {len(V0[0])}, scored {len(T)}, left out {why}, with the ship and in each block {(~np.isnan(T[:, 4::2])).sum(0).tolist()}, weeks {len(np.unique(T[:, 0]))}, hours the ship stays', {f'{a} to {b}': int(((T[:, 3] - T[:, 2] + 1 >= a) & (T[:, 3] - T[:, 2] + 1 <= b)).sum()) for a, b in ((1, 1), (2, 3), (4, 6), (7, 12))})
 
@@ -191,10 +203,10 @@ def by(R, X): return R.area[X[:, 4].astype(int)], R.km[X[:, 4].astype(int)]
 
 def score(D, ships, boats):
     rng = np.random.default_rng(1); d = passing(D, ships); T, _ = ships.table(d); v = ship_line(ships, T, rng); print(say('PLANNED T-2706, one passing ship, the hour after', v)); names = list(D['S']); ar = np.array([D['S'][names[int(i)]]['area'] for i in T[:, 0]]); print('  without one area', {str(a): round(float(ships.loss(T[ar != a], 1)), 3) for a in np.unique(ar)})
-    R = Row(D, boats); H = R.H; print(say('PLANNED T-2757, a ship comes, hours +1 to +4', boats.verdict(H, R.ev, rng))); X = H.rows(R.ev)[0]; a, km = by(R, X); L = boats.loss; print('  without one area', {n: round(float(L(X[a != i])), 3) for i, n in enumerate('SW SE NW NE'.split())})
+    R = Row(D, boats); H = R.H; print(say('PLANNED T-2757, a ship comes, hours +1 to +4', boats.verdict(H, R.ev, rng))); X = H.rows(R.ev)[0]; a, km = by(R, X); L = boats.loss; print('  without one area', {n: round(float(L(X[a != i])), 3) for i, n in enumerate(AREAS)})
     C, why = curve(R, H, *visits(R.boat, boats, H.ua | np.isnan(H.b))); p, r, x = curve_ranges(C, rng); print('PLANNED curve: visits %d, weeks %d, half back from: %s, back from: %s' % (len(C), len(np.unique(C[:, 0])), *back(r, x)), '| visits in each block', (~np.isnan(C[:, 4::2])).sum(0).tolist())
     for n, x, lo, hi in zip(['ship there'] + [b[0] for b in BLOCKS], p, *r): print(f'  {n}: missing {x:+.3f} ({lo:+.3f} to {hi:+.3f})')
-    print('  without one area, ship there and each block', {n: np.round(1 - np.nansum(C[C[:, 1] != i, 4::2], 0) / np.nansum(C[C[:, 1] != i, 5::2], 0), 3).tolist() for i, n in enumerate('SW SE NW NE'.split())})
+    print('  without one area, ship there and each block', {n: np.round(1 - np.nansum(C[C[:, 1] != i, 4::2], 0) / np.nansum(C[C[:, 1] != i, 5::2], 0), 3).tolist() for i, n in enumerate(AREAS)})
     print('Reported only')
     for j in range(5): boats.show(f'  T-2757 hour +{j}', H.rows(R.ev, lags=[j])[0], rng)
     for j in range(1, 5): boats.show(f'  T-2757 mirror, hour -{j}', H.rows(R.ev, d=-1, lags=[j])[0], rng)

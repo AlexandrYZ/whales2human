@@ -166,3 +166,23 @@ python3 -I porpoises.py DATA RULES 2017,2018,2019 score
 python3 -I porpoises.py DATA RULES 2017 thin 200 3
 python3 -I porpoises.py DATA RULES 2018,2019 thin 200 3
 ```
+
+## Notes of 25 December 2026, after the plan was public and before any score
+
+The files of 2018 and 2019 were fetched after the first commit (58f5d0ab7). Their checksums match those above. Only dates, coverage and counts were read, and porpoises in the hours before an arrival. They showed holes that the plan did not foresee. The reader of the tables was changed, no rule and no limit of the decision:
+
+1. **Missing ship reports.** For 31 hours in April 2018, 443 in October 2018, 360 in January 2019 and 240 in October 2019 no ship is listed at any of 48 to 58 recorders. In other weeks this never lasts longer than 23 hours. The reports are missing, not the ships. Spells of 24 hours or more without a ship at any recorder count as not recorded.
+2. **Missing ship tables.** A deployment (one stay of a recorder at sea) without a single ship hour has no ship table and is not used. In 2017 this is recorder 108 from July to December, 3,672 hours. The plan's counts and trials had taken them for hours without ships. The T-2757 score of 2017 loses 2 of 636 arrivals. The trials were not run again.
+3. **Two recorders at one place** (5,743 hours of 2018): the one with the lower deployment number.
+4. **Hours under 60 minutes** (107 in 2019) are left out, as the authors did.
+5. **Places.** Recorders new in 2019 have no position in the list of places. It is read from the authors' list of deployments. In 2018 and 2019 a third of the recorders stand along the coast, far from the wind farms. Those south of 57.9° N are a fifth area, "coast".
+
+| Counts, [2018 and 2019](results/count_2018_2019.txt) | T-2757, arrivals | T-2706, passages |
+| --- | ---: | ---: |
+| All | 23,908 | 4,240 |
+| After 4 h without a ship, and recorded | 9,060 | 2,669 |
+| Not near pile driving | 7,689 | (left out before) |
+| Porpoises in the hour before | 2,446 | 913 |
+| Enough comparison days | **1,278** | not counted |
+
+73 recorders, 572 dates, 102 weeks. Own curve, all three years: 1,923 visits beside the ship, 1,839, 1,764, 1,684, 1,313 and 815 in the five blocks after.
