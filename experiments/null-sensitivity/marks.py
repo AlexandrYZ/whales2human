@@ -58,5 +58,9 @@ if __name__ == "__main__":
         print(t, "real record:", {k: r[k] for k in ("stat", "support", "survive", "passed", "cases")}, "published", report.PUBLISHED[t])
     core.drive("marks", [(f"{t}-{c}", 200) for t in CELLS for c in CELLS[t]], "res/marks.csv", int(sys.argv[1]))
     for c, rows in report.load("marks").items():
+        if c.endswith("zero"):
+            low = report.summary(rows, pub[c[:2]])["low"]
+            print(c[:2], "real record inside the middle 95% of the worlds without an answer:", .025 <= low <= .975,
+                  "(full run:", .025 <= report.summary(report.load(c[:2])["zero"], report.PUBLISHED[c[:2]])["low"] <= .975, end=")\n")
         s = report.summary(rows, pub[c[:2]])
         print(f"{c:14} n {s['n']} pass {s['passed']:.3f} as low as the real record {s['low']:.3f} ({s['low_ci'][0]:.3f}-{s['low_ci'][1]:.3f})")

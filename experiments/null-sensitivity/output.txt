@@ -197,10 +197,12 @@ marks.py: the two feeding tests without the dives whose marks are missing
 baseline minutes left out: 487
 b1 real record: {'stat': -5.433965, 'support': 1, 'survive': 0, 'passed': 0, 'cases': 1450} published -4.866237
 b2 real record: {'stat': -0.00064042, 'support': 1, 'survive': 0, 'passed': 0, 'cases': 3061} published 6.12446e-05
+b1 real record inside the middle 95% of the worlds without an answer: True (full run: True)
 b1-zero        n 200 pass 0.000 as low as the real record 0.395 (0.330-0.464)
 b1-q1_m1       n 200 pass 0.260 as low as the real record 0.000 (0.000-0.019)
 b1-q0.5_m1     n 200 pass 0.000 as low as the real record 0.005 (0.001-0.028)
 b1-real_q1_m1  n 200 pass 0.145 as low as the real record 0.000 (0.000-0.019)
+b2 real record inside the middle 95% of the worlds without an answer: True (full run: False)
 b2-zero        n 200 pass 0.020 as low as the real record 0.055 (0.031-0.096)
 b2-r.20        n 200 pass 0.125 as low as the real record 0.010 (0.003-0.036)
 b2-r.10        n 200 pass 0.035 as low as the real record 0.015 (0.005-0.043)
