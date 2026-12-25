@@ -1,6 +1,7 @@
 # Reproduce the findings
 
 **Inputs.** [`tools/originals.py`](../tools/originals.md) fetches the original files that a study pins, for example `python3 tools/originals.py get "$D" experiments/duet` ([#3093](https://github.com/DenisSergeevitch/whales2human/pull/3093)).
+
 [T-2937 · Seven dialogue forecasts](dialogue-seven-forecast/README.md) · [Report](../theories/current/dialogue-seven-forecast.md) · [Selection audit](dialogue-seven-forecast/selection-audit.md) · [Opener bounds](dialogue-seven-forecast/opener-bounds.md) · [Cross-export audit](dialogue-seven-forecast/opener-crosswalk.md) · [Conditional audit budget](dialogue-seven-forecast/opener-audit-budget.md) · [Immediate-transition crosswalk](dialogue-seven-forecast/transition-crosswalk.md) · [Repair issue crosswalk](dialogue-seven-forecast/repair-crosswalk.md) · [Adaptation support](dialogue-seven-forecast/adaptation-support.md) · [Triadic order and prospective design](dialogue-seven-forecast/triad-order.md). Negative family result, differential observed selection, conditional label bounds and agreement without acoustic validation. · [Three physical tags](dialogue-seven-forecast/tag-triad.md): one conditional date, 37 focal-ID windows, no movement score. · [AEON three-track and pace audit](dialogue-seven-forecast/aeon-neighbour.md): strict zero test, acoustic-only nearest gain zero.
 
 [T-2846 · Watkins cross-pair ordinary track audit](watkins-track-crosscheck/README.md) · [Report](../theories/failed/watkins-track-crosscheck.md) · Full-match and [four-click prefix-only](watkins-track-crosscheck/README.md#four-click-prefix-follow-up) engineering gates failed on both main tapes; replay needs six pinned derived gzip tables only.
@@ -436,6 +437,26 @@ Expect eight tests and first overall row beginning
 `verdict retire`. Errors are in metres. Use the case header for the
 per-call columns and the summary header for the aggregate rows.
 
+## Paired calibration
+
+[T-2941 result](../theories/failed/paired-calibration.md) · [Frozen plan](paired-calibration-plan.md) · [Gulf of California check](paired-calibration-archive.md)
+
+Use the [paired swing download](#paired-swing) with the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external directory D. Hashes checked. Python 3.13.18, NumPy
+2.5.5 and SciPy 1.18.1. No manual matching.
+
+```sh
+python3 -I experiments/test_paired_calibration.py
+python3 -I experiments/paired_calibration.py "$D" > "$D/calibration.txt"
+grep -E '^(scenario |equal_dates |verdict)' "$D/calibration.txt"
+```
+
+Expect six tests, first equal-date errors .090786 and .090331,
+seven reruns and `verdict retire`. The second equal-date line in
+each scenario is the earlier target. Training columns 2 and 3 refer
+to actual and cyclically shifted flags respectively.
+
 ## Vocal preferences
 
 [T-2736 · Returning callers](../theories/current/vocal-preferences.md) · [Plan](vocal-preferences/plan.md) · [Additional checks](vocal-preferences/checks.md)
@@ -583,6 +604,10 @@ Expect at most 53 links after reassignment at 40 m, 15 m/s and 4 ms, and 137/192
 
 [Replay instructions and result](../theories/failed/echo-ridges.md#replay) · [Plan](echo-ridges/plan.md) · [Code](echo-ridges/replay.py)
 
+## T-2946 · Can tag rotation pick the wearer’s coda in a held-out recording block?
+
+[Replay and credits](wearer-rotation-match/README.md) · [Report](../theories/failed/wearer-rotation-match.md)
+
 ## T-2546 · Late energy across tags
 
 [Plan](late-tail/plan.md) · [Replay](late-tail/replay.py) · [Inputs and results](../theories/failed/late-tail.md#reproduce). Four S04 FLACs yield 97 and 82 candidate pairs.
@@ -625,6 +650,10 @@ python3 -I experiments/s429c-bottom-depth-click-pace/check.py --data-dir "$D" --
 ```
 
 Expect `VERDICT: NULL_OR_NO_COUPLING`, `118` listed tags / `838` dives / `2,035,663` bottom intervals, `b_tag=+0.1546` (`p_tag=0.0881`, `p_shift=0.0060`, equal-region `-0.0522`), `G3` Spearman `+0.0585` (`p_tag=0.0006`), and `check.py PASSED` (`4` cohorts + equal-region, max abs diff `7.640e-10 < 1e-9`).
+
+## T-2940 · Do the other receivers recover both paths of the July 19 overlap?
+
+[T-2940 · Do the other receivers recover both paths of the July 19 overlap?](hawaii-twelve-marks/README.md) · [Result](../theories/current/hawaii-twelve-marks.md)
 
 ## T-2679 · Companion's 30 s foraging pause forecasting paired whale's next pause (S429C)
 
@@ -693,6 +722,10 @@ Across eight distinct calls, four wins for the same recording exceeded repeatabl
 python3 -I experiments/tempo-repeats/run.py "$D/S82R/Results.xlsx" "$D/S782M/med.csv"
 python3 -I experiments/tempo-repeats/check.py "$D/S82R/Results.xlsx" "$D/S782M/med.csv"
 ```
+
+## T-2939 · Can earlier pulse measurements identify a return after a long gap?
+
+[T-2939 · Can earlier pulse measurements identify a return after a long gap?](after-an-absence/README.md) · [Result](../theories/failed/after-an-absence.md)
 
 ## Next rhythm without later clicks from both tags
 
@@ -793,6 +826,10 @@ and error checks. It asserts the nominal counts, rows and scores and
 reports the additional checks as (cases, increases, decreases, mean).
 Expect actual (26, 5, 20, −2.5), 18 in nominal order, one stable first
 mark and no complete 12-mark prefix stable throughout the clock range.
+
+## T-2938 · Does allowing delay drift improve the acoustic copy test?
+
+[T-2938 · Does allowing delay drift improve the acoustic copy test?](copy-drift/README.md) · [Result](../theories/failed/copy-drift.md)
 
 ## Two whales
 
