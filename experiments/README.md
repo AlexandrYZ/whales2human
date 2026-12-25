@@ -49070,27 +49070,6 @@ inequalities, enumerated eligible control rows directly and used
 rational weights. It reproduced all 107 match lists, outcomes,
 four primary contrasts and both device tables.
 
-## Null sensitivity
-
-[T-2818](../theories/current/which-no.md) · [plan and amendments](null-sensitivity/plan.md) · [expected output](null-sensitivity/output.txt) · choices for each test in `null-sensitivity/notes-*.md`. Runs ten published programs unedited. Needs NumPy, SciPy, pandas and rdata (run with 2.5.3, 1.18.1, 3.0.5 and 1.1.0 on Python 3.13). No manual steps.
-Inputs go in `data/` under the names in [inputs.sha256](null-sensitivity/inputs.sha256): [S01](../SOURCES.md#s01-dominica-dialogues), [S06](../SOURCES.md#s06-depth-and-posture), [S19A](../SOURCES.md#s19a-retagged-deployment), [S58B](../SOURCES.md#s58b-spectral-labels), [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) and `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), which has no licence and must not be shared. Run from the repository root.
-
-```sh
-sh experiments/null-sensitivity/layout.sh
-export OPENBLAS_NUM_THREADS=1 W2H_REPO=$PWD W2H_DATA=$PWD/data W2H_REV=$PWD/rev
-cd experiments/null-sensitivity; mkdir -p res
-for t in a1 a2 a3 a4 a5 a6 a7 a8 b1 b2; do python $t.py; done           # published numbers and the checks of the wrapper
-for t in a1 a2 a3 a4 a5 a6 a7 a8 b1 b2; do python jobs.py $t 4; done
-for t in a2 a5 a6 a7; do python jobs.py $t 4 extend; done
-for t in a1 a2 a3 a4 a5 a6 a7 a8 b1 b2; do W2H_HALF=1 python jobs.py $t 4; done
-python extra.py 4
-python marks.py 4
-mkdir -p check; for t in a2 a6 b1; do for c in zero q1m1 q.5m1 q1m4 real; do python check.py $t $c 300 1e9; done; done; (cd check; python ../check_summary.py)
-python report.py; python table.py; python half.py
-```
-
-On four cores the scoring takes about eight hours, `a7` alone two. A stopped run goes on where it was. The first loop gives the ten published numbers, for example **−4.866237** for `b1`. The scores of single worlds are not in the repository, the counts are in [output.txt](null-sensitivity/output.txt).
-
 ## Frog control
 
 [T-2688](../theories/current/frog-control.md) · [plan](frog-control/plan.md) · [expected output](frog-control/output.txt). Needs NumPy. No manual steps. Imports [next_click.py](next_click.py) unedited.
@@ -54538,6 +54517,32 @@ python3 -I $E/check_power.py "$P" "$D/report.txt" 400      # 10 minutes or more
 
 Expect from `score` `MAIN corrected -0.10 (-0.54 to +0.34), 13 families` and `VERDICT NO LARGE RISE`. No manual step. `inputs.sha256` calls the photographs `photoid.xlsx` and the report `tixier-2021-report.pdf`. The sum of `report.txt` is for `pdftotext` 26.02.0.
 
+## T-2781 Touching back
+
+[Result](../theories/failed/rub-back.md) · [plan](rub-back/plan.md) · [program](rub-back/rub.py), [made-up givers](rub-back/plan-output.txt), [score](rub-back/output.txt) · [after the score](rub-back/after.py), [output](rub-back/after.txt) · [author's second count](rub-back/check.py), [output](rub-back/check.txt) · reviewer's [recount from the plan](rub-back/check2.py), [limits](rub-back/check2_limits.py) and [look at the made-up worlds](rub-back/check2_worlds.py), [output of all three](rub-back/check2.txt) · [after the review](rub-back/review.py), [output](rub-back/review.txt). Python with NumPy for `rub.py`, `after.py` and `check2_worlds.py`; the others need none. No manual step, fixed seeds.
+
+Inputs, both [S2781D](../SOURCES.md#s2781d-touches-of-spotted-dolphins), CC0, kept outside the repository:
+
+- `feb.xlsx`: [the February 2022 touches](https://zenodo.org/api/records/6003010/files/DCP_intergroupTactileEvents_mixedSightings_2013-2018.xlsx/content), SHA-256 `82d7f786bba316eb69ad0ff093715566305796ed2634abeef9a19ea9e59aa0da`.
+- `july.csv`: [the July 2022 touches](https://zenodo.org/api/records/6818545/files/DCP_intergroupTactileEvents_mixedSightings_2013-2018.csv/content), only for the lines on the July file, SHA-256 `0c9f4739c3edbf2cbed6e14aac25c064af0f57c27892dc124f10b9da1c40dd52`.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/rub-back
+python3 -I $E/rub.py feb.xlsx power 1000                # = plan-output.txt
+python3 -I $E/rub.py feb.xlsx score                     # = output.txt
+python3 -I $E/after.py feb.xlsx $E/rub.py july.csv      # = after.txt
+python3 -I $E/check.py feb.xlsx                         # = check.txt
+python3 -I $E/check2.py feb.xlsx                        # = check2.txt, first part
+python3 -I $E/check2_limits.py $E/check2.py feb.xlsx    # = check2.txt, second part
+python3 -I $E/check2_worlds.py $E/rub.py feb.xlsx       # = check2.txt, third part
+python3 -I $E/review.py $E/check2.py $E/check2_limits.py feb.xlsx july.csv    # = review.txt
+```
+
+Expect `36 of 97 | 37.5`, `VERDICT: undecided` and, in the review, `20%: 0.036`. Seconds to a few minutes each.
+
+**Constants that the plan leaves out.** They stood in `rub.py` before the score, but not in the text. Each made-up run draws one habit, the chance p that a given dolphin of the pair is the giver, from a Beta(a, a) distribution: a = 1 for "every kind" (also in all rows with answering or going on, unless named), 4 for "nearly even", 0.3 for "nearly always the giver", 2 for the drifting habit and the two rows with repeats logged once. The drifting habit moves by a normal step of 0.7 in log odds at each touch. In the rows with repeats logged once, touches lie 0.6 times a real gap apart, at least 1 s, at most 14 in a run. "As low as ours" in the exclusion means changes minus expected, divided by the scored steps, at or below ours (−1.6 points). 1,000 worlds a row, seed 9.
+
 ## T-2745 A bonobo's call and what follows
 
 [Result](../theories/current/ape-call-forecast.md) · [plan](ape-call-forecast/plan.md) · [program](ape-call-forecast/ape.py), [score](ape-call-forecast/score.txt) · after the score: [checks](ape-call-forecast/check.py), [output](ape-call-forecast/check.txt), [first output](ape-call-forecast/check_first.txt), which cannot be repeated exactly · [second program](ape-call-forecast/independent.py) · [review by another agent](ape-call-forecast/referee.py), [output](ape-call-forecast/referee.txt) · [two counts after it](ape-call-forecast/readings.py), [output](ape-call-forecast/readings.txt)
@@ -54653,3 +54658,100 @@ python3 after.py $C/705 geometry-amar705.json --recorder AMAR705
 ```
 
 The commands for 2017-2018 and for the ten full days are in the [notes](accepted-again/course/notes.md). Expected: [score](accepted-again/course/score-amar705.txt), [2017-2018](accepted-again/course/score-season.txt), [ten days](accepted-again/course/score-ten-days.txt), [comparison](accepted-again/course/compare.txt), [after](accepted-again/course/after.txt), [part 2](accepted-again/hour/score.txt).
+
+## Pace on one day off Dominica
+
+[T-2768](../theories/current/pace-one-day.md) · [plan](pace-dominica/plan.md) · [program](pace-dominica/pace_day.py), [power](pace-dominica/power.txt), [score](pace-dominica/score.txt) · [second program](pace-dominica/second.py), [output](pace-dominica/second.txt) · [checks after the score](pace-dominica/after.py), [output](pace-dominica/after.txt)
+
+Python 3.11 or newer with numpy and openpyxl. Put the workbook of [S120](../SOURCES.md#s120-dominica-pulse-intervals) outside the repository. The first program checks its SHA-256 and takes its trains from [size_pace.py](size-pace/size_pace.py), unchanged.
+
+```sh
+python3 -I experiments/pace-dominica/pace_day.py "$D/IPI_dataset.xlsx" --score
+python3 -I experiments/pace-dominica/second.py "$D/IPI_dataset.xlsx"
+python3 -I experiments/pace-dominica/after.py "$D/IPI_dataset.xlsx"
+```
+
+About a minute each. Expect `main: score +0.005, likeness 0.01 (0.00 to 0.19), p 0.4375` and `VERDICT OPEN`. Without `--score` the first program prints the counts and the power, with `--rehearse` the same path on dates dealt at random. Fixed seeds, no manual step.
+
+## T-2759 Slow click or silence
+
+[Result](../theories/failed/slow-or-silent.md) · [plan](slow-or-silent/plan.md) · [program](slow-or-silent/silence.py), [counts](slow-or-silent/count.txt), [score](slow-or-silent/score.txt), [made-up whales](slow-or-silent/made-up.txt) · [larger made-up sets](slow-or-silent/pools.py), [output](slow-or-silent/pools.txt) · [false callers](slow-or-silent/null.py), [2023](slow-or-silent/null-2023.txt), [test years](slow-or-silent/null-test.txt) · [second count](slow-or-silent/check.py), [output](slow-or-silent/check.txt) · [attacks](slow-or-silent/after.py), [output](slow-or-silent/after.txt) · [what the returns consist of](slow-or-silent/returns.py), [output](slow-or-silent/returns.txt) · [the trap](slow-or-silent/range.py), [output](slow-or-silent/range.txt) · [second agent's count](slow-or-silent/recount.py), [output](slow-or-silent/recount.txt) · [our measurements, one row a moment](slow-or-silent/moments.csv.gz), [program](slow-or-silent/moments.py), [output](slow-or-silent/moments.txt): `python3 -I moments.py read moments.csv.gz` gives the score without the sound.
+
+Python 3.12 with numpy 2.5.5, scipy 1.18.1, numba 0.68.1 and soundfile 0.14.0. The sound is [S-AEONL](../SOURCES.md#s-aeonl-aeon-slow-clicks). `clicks` streams it, checks every file against [sha256.csv](slow-listeners/sha256.csv) and keeps only click times. No manual step.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+cd experiments/slow-or-silent
+W="$(mktemp -d)"; mkdir "$W/worlds"
+python3 -I silence.py clicks "$W" 2022 2023 2024
+python3 -I silence.py rows "$W"
+python3 -I silence.py count "$W" 2022 2024
+python3 -I silence.py score "$W" 2022 2024
+python3 -I check.py "$W" score
+python3 -I after.py "$W"
+python3 -I returns.py "$W"
+python3 -I recount.py "$W"
+python3 -I null.py "$W" 2023
+python3 -I null.py "$W" 2022 2024
+python3 -I silence.py made-up "$W/worlds" 56 193
+python3 -I pools.py "$W/worlds"
+python3 -I range.py "$W"
+python3 -I moments.py write "$W" moments.csv.gz
+python3 -I moments.py read moments.csv.gz    # needs only the committed table
+```
+
+Expect `27 of 51   expected  31.5` and `IT DOES NOT ADD WHAT THE FINDING HAS` from `score`, and `24 of 51   expected  29.6` with `UNDECIDED` for three hunting clicks or more from `returns.py`. The sound is about 20 GB, `made-up` and `pools.py` take an hour or more from nothing, the rest a minute or a few each. Fixed seeds.
+
+## T-2760 Dolphin masking
+
+[Result](../theories/current/dolphin-masking.md) · [plan](dolphin-masking/plan.md) · [program](dolphin-masking/masking.py), [counts](dolphin-masking/results/count.txt), [made-up visits](dolphin-masking/results/trials.txt), [score](dolphin-masking/results/score.txt) · [checks after the score](dolphin-masking/after.py), [output](dolphin-masking/results/after.txt) · reviewer's [count and attacks](dolphin-masking/check.py), [output](dolphin-masking/check.txt) · [whales named as dolphins](dolphin-masking/names.py), [output](dolphin-masking/results/names.txt). Python with NumPy.
+
+Put the five CSV files of [S2760C](../SOURCES.md#s2760c-toothed-whales-of-the-western-north-atlantic) into `$T`, outside the repository, and compare them with [inputs.sha256](dolphin-masking/inputs.sha256). No manual step.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/dolphin-masking
+python3 -I $E/masking.py "$T" count
+python3 -I $E/masking.py "$T" score
+python3 -I $E/after.py "$T"
+python3 -I $E/check.py "$T"
+python3 -I $E/names.py "$T"
+python3 -I $E/masking.py "$T" trials 200 7
+```
+
+Expect `visits scored 24727`, `all dolphin pieces +0.308 +0.284 to +0.333` and `answer 1: machine    answer 2: stay`. Fixed seeds, so all outputs repeat. The trials take about half an hour, the others one to a few minutes each.
+
+## T-2762 Whole Watkins tapes
+
+[Result](watkins-masters/README.md) · [plan](watkins-masters/plan.md) · programs [separate.py](watkins-masters/separate.py), [gate.py](watkins-masters/gate.py), [inject.py](watkins-masters/inject.py) and, written after the count, [after.py](watkins-masters/after.py) · [count](watkins-masters/count.txt), [other pair](watkins-masters/confirm.txt), [bouts for #1415](watkins-masters/listener.txt), [recount without sound](watkins-masters/recount.txt), [stricter readings](watkins-masters/strict.txt), [planted trains](watkins-masters/planted.csv), [scorer](watkins-masters/scorer.txt) · second program [second_count.py](watkins-masters/second_count.py), [second_edges.py](watkins-masters/second_edges.py), [output](watkins-masters/second_count.txt)
+
+Python 3.10 or newer with NumPy, SciPy and SoundFile.
+
+**Without the sound**, the count from the published click tables, and the scorer on [S01](../SOURCES.md#s01-dominica-dialogues) (`sperm-whale-dialogues.csv`, kept outside the repository):
+
+```sh
+E=experiments/watkins-masters
+python3 -I $E/after.py recount $E/clicks $E/tapes.csv $E/clicks.csv
+python3 -I $E/second_count.py $E
+python3 -I $E/second_edges.py $E
+python3 -I $E/after.py lines $E/clocks.csv
+python3 -I $E/after.py scorer sperm-whale-dialogues.csv
+```
+
+**With the sound** ([S1818M](../SOURCES.md#s1818m-watkins-master-tapes), 87 files, 19 GB). Getting the files is the manual step. Put each tape in `$M/<tape>/` and compare them with [inputs.sha256](watkins-masters/inputs.sha256).
+
+```sh
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+T="$(tail -n +2 $E/tapes.csv | cut -d, -f1)"
+O="$(mktemp -d)"
+python3 -I $E/gate.py "$O" separate "$M" $T
+python3 -I $E/gate.py "$O" count $E/tapes.csv
+python3 -I $E/gate.py "$O" confirm $E/tapes.csv "$M"
+python3 -I $E/gate.py "$O" listener $E/tapes.csv
+python3 -I $E/after.py strict "$O" $E/tapes.csv
+python3 -I $E/after.py planted "$O" "$M" $T
+python3 -I $E/after.py clocks "$M" $T
+python3 -I $E/after.py clicks "$O" $E/tapes.csv "$O/clicks"
+```
+
+Expect `NO-GO` with 7 clean openings on the scoring dates (3, 2, 1 and 1). `second_count.py` does not leave out tapes, so its total is 8, with one on 87005. `gate.py score` refuses to run after a NO-GO. `after.py planted` runs three tapes at a time and needs several GB for each. In zsh, write `${=T}` for `$T`.
