@@ -53918,7 +53918,6 @@ awk -F, -f $D/recount.awk $IN/Haifa_annotations.csv                      # recou
 
 Expect `quick even five, before the first feeding dive: BELOW`, `25 of 2326 calls`, and `quick opening, before the first feeding dive: ABOVE`, `178 of 2326 calls`. The second vote decides nothing, see the page. Fixed seeds, no manual step. Every program but `check.py` and the awk count stops if an input has another SHA-256.
 
-## T-2779 One scale
 
 ## T-2620 Hunting depth and the tide, by pressure
 
@@ -53949,6 +53948,8 @@ python3 -I experiments/dolphin-buzz-law/drop.py "$F"
 ```
 
 Expect `published recipe, all 12: slope -0.420 (-0.448 to -0.392)`, `TEST 1: undecided`, `TEST 2: undecided` and, in the review, ceilings of 17.1, 19.2 and 26.2%. `drop.py` should give −0.380 with 980 pieces. Each takes about a minute or less. Fixed seeds, no manual step. The word "burst" in the outputs means a listed call.
+
+## T-2779 One scale
 
 [Result](../theories/current/one-scale.md) · [plan](one-scale/plan.md) · [program](one-scale/scale.py), [score](one-scale/output.txt), [cases](one-scale/counts.txt), [made-up trials](one-scale/trial.txt) · [counts of the 45 tests as scored](one-scale/whales.csv), [seven rows corrected](one-scale/corrected.csv) · [correction](one-scale/corrected.py), [output](one-scale/corrected.txt) · [after the score](one-scale/after.py), [output](one-scale/after.txt) · [second program](one-scale/check.py), [output](one-scale/check.txt) · [reviewer's own count](one-scale/review_check.py), [output](one-scale/review_check.txt) · [pages in or out](one-scale/pages.csv), [written search](one-scale/search.py), [its list](one-scale/search.txt).
 
