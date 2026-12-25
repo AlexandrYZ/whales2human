@@ -55632,6 +55632,38 @@ python3 after.py $C/705 geometry-amar705.json --recorder AMAR705
 
 The commands for 2017-2018 and for the ten full days are in the [notes](accepted-again/course/notes.md). Expected: [score](accepted-again/course/score-amar705.txt), [2017-2018](accepted-again/course/score-season.txt), [ten days](accepted-again/course/score-ten-days.txt), [comparison](accepted-again/course/compare.txt), [after](accepted-again/course/after.txt), [part 2](accepted-again/hour/score.txt).
 
+## T-2843 Marmosets, the same call again
+
+[Result](../theories/failed/marmoset-call-again.md) · [plan](marmoset-call-again/plan.md) · [readers](marmoset-call-again/tables.py) and [program](marmoset-call-again/marmosets.py), which import the program of [T-2637](same-call-again/score.py) unchanged · [after the review](marmoset-call-again/corrections.py) · [reviewer's recount](marmoset-call-again/review_check.py) and [attacks](marmoset-call-again/review_attack.py) · [calls of the caged pairs](marmoset-call-again/cage-kinds.csv.gz) ([MIT notice](marmoset-call-again/cage-kinds-LICENSE.txt)), [how the table was made and is scored](marmoset-call-again/cage_table.py), [output](marmoset-call-again/cage-table-output.txt)
+
+Python 3.11 or newer with NumPy, and SciPy for `check.py`, `review_check.py` and `review_attack.py`. `$D` is a folder outside the repository. It holds `marmoset-hallmarks-2026/Data_Hallmarks.xlsx` from [S2843M](../SOURCES.md#s2843m-wild-marmosets-calling-in-turns) and `marmoset-pairs-osf-pswqd/annotations.zip` from [S2627C](../SOURCES.md#s2627c-marmosets-in-one-cage). `$T` is the [S19A](../SOURCES.md#s19a-retagged-deployment) table of T-2637. The author's programs stop if a file differs.
+
+**The cage result needs no download:** `cage_table.py --score` reads the table in the repository. It gives the same counts, effect, interval and verdict. The p values differ a little from `score-output.txt` (.53 instead of .48), because the 2,000 random shifts are other ones.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E="$PWD/experiments/marmoset-call-again"
+python3 -I $E/cage_table.py --score               # cage-table-output.txt, about a minute
+python3 -I $E/cage_table.py --compare "$D"         # the same calls as in annotations.zip: True
+(cd "$D" && shasum -a 256 -c "$E/input.sha256")
+python3 -I $E/marmosets.py --test                 # invented tables; test-output.txt
+python3 -I $E/marmosets.py "$D" --census          # 596 and 15,471 pairs, kinds hidden; census-output.txt
+python3 -I $E/marmosets.py "$D" --trials wild 400 # some minutes; first half of trials-output.txt
+python3 -I $E/marmosets.py "$D" --trials cage 100 # about 20 minutes, 1 GB; second half
+python3 -I $E/marmosets.py "$D" --score           # -1.8 and -1.6 points, no and no; score-output.txt
+python3 -I $E/marmosets.py "$D" --thin            # thin-output.txt
+python3 -I $E/check.py "$D"                       # second program; check-output.txt
+python3 -I $E/posthoc.py "$D"                     # after the score; posthoc-output.txt
+python3 -I $E/posthoc2.py "$D"                    # posthoc2-output.txt
+python3 -I $E/quick.py "$D"                       # quick answers only; quick-output.txt
+python3 -I $E/whales.py "$T"                      # 615 answered, 642 by chance; whales-output.txt
+python3 -I $E/corrections.py "$D" "$T"            # 253 against 146, about five minutes; corrections-output.txt
+python3 -I $E/review_check.py "$D" 1000           # the reviewer's recount; review_check.txt
+python3 -I $E/review_attack.py "$D" "$T"          # review_attack.txt
+```
+
+Fixed seeds, no manual step. The last lines of `whales-output.txt` count from the end of her coda. Read them with part 1 of `corrections-output.txt`, which counts from its start.
+
 ## T-2837 Lemur next
 
 [Result](../theories/failed/lemur-next.md) · [plan](lemur-next/plan.md) · frozen [program](lemur-next/lemur_next.py), [counts](lemur-next/counts.txt), [made-up orders](lemur-next/simulation.txt), [score](lemur-next/output.txt), [the two whale shares](lemur-next/whales.txt) · [after the score](lemur-next/after.py), [output](lemur-next/after.txt) · [second count](lemur-next/check.py), [output](lemur-next/check.txt) · [reviewer's count](lemur-next/review_check.py), [output](lemur-next/review_check.txt).
