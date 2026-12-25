@@ -48,6 +48,24 @@ python3 -IB experiments/pacific-sunrise/check.py \
 
 Expect: `VERDICT: FAIL` (`2,519` effort-eligible days, `before=0.03235, dawn=0.03280, after=0.03938, pct_vs_mid=-8.54% [-18.80, +2.17], p_vs_mid=0.0553, pct_vs_before=+1.38% p=0.5896, pct_vs_after=-16.70% p=0.0022`; `fixed_utc_1400=-14.98%`; `sunset=+6.59%`; `SDCLDE15` upper `n=10, +12.59%` after `DCPP-C` coordinate fix [pre-fix `+8.57%`]; `check.py`: `VERIFY: PASS`, Spencer 1971 raw cross-check `vs_mid=-8.02%`).
 
+## Paired spacing
+
+[T-2913 result](../theories/failed/paired-spacing.md) · [Frozen plan](paired-spacing-plan.md) · [Alaska archive replay](paired-spacing-archive.md)
+
+Use the [paired swing download](#paired-swing) with the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external directory D. Hashes checked. Python 3.13.18, NumPy
+2.5.5 and SciPy 1.18.1. No manual matching.
+
+```sh
+python3 -I experiments/test_paired_spacing.py
+python3 -I experiments/paired_spacing.py "$D" > "$D/spacing.txt"
+grep -E '^(pooled |verdict)' "$D/spacing.txt"
+```
+
+Expect five tests and first pooled row beginning `pooled 57 35 22 22 22 13`,
+then seven reruns and `verdict retire`.
+
 ## Ascent vs. descent transit click-pause asymmetry across seven regions (`S429C`)
 
 [T-2960 result](../theories/current/s429c-ascent-descent-pause-asymmetry.md) · [Frozen plan](s429c-ascent-descent-pause-asymmetry/plan.md)
