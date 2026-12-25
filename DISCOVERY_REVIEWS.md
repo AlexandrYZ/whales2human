@@ -4329,6 +4329,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-25 in [#2767](https://github.com/DenisSergeevitch/whales2human/pull/2767). No discovery changed and the progress bar is unchanged. [Pacific calls of like pace stand together](theories/failed/pace-company.md) passed its planned test and is not claimed: the link depends on pairs in which like pace and like rhythm cannot be told apart, so the cause is open.*
 
+*Reviewed 2026-12-25 in [#2881](https://github.com/DenisSergeevitch/whales2human/pull/2881) by @eugeneasib. No discovery changed. [T-2881](theories/current/watkins-clock-check.md) On 84015 one of 39 shared IDs missed by over one second under both clock fits. On 90040 none of 23 did. Only one ID overlapped on 94002, too few to fit. The planned clock flag passed for the original pinned table. Post-score evidence favours a chance match.*
+
 *Reviewed 2026-12-24 in [#2646](https://github.com/DenisSergeevitch/whales2human/pull/2646). No discovery changed. With every known error of S06 mended at once, [the later-dates check](discoveries/dive.md) of W02 keeps both its verdicts and the first score is the same 42 of 45. [Seven studies](experiments/all-repairs/README.md) change a verdict by their own rule, none of them in the discovery table and each known before from one repair.*
 *Reviewed 2026-12-20 in [#171](https://github.com/DenisSergeevitch/whales2human/pull/171), author @siriusfreak. No discovery changed. The [other-voice stroking signal](theories/failed/other-voice-strokes.md) from #106 did not hold on 12 other tags.*
 
