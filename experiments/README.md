@@ -286,6 +286,10 @@ Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.
 
 Replay [T-2107's click bandwidth comparison](click-bandwidth/README.md) on California and Svalbard audio, [two synchronized hydrophones](click-bandwidth/README.md#two-synchronized-hydrophones) and [the four-channel path check](click-bandwidth/README.md#four-synchronized-hydrophones) in Norway.
 
+## T-2651 · Loudness mirror
+
+[Result and limits](../theories/current/loudness-mirror.md) · [Plan](loudness-mirror/plan.md) · [Replay and expected outputs](loudness-mirror/README.md). Tail-energy B1–A–B2 scores on 18 public May FLACs: 30 sequences with 28 algebraically saturated Delta ties, later Delta −0.0159 dB and an equal-date dominant-clip deletion of −0.007959 dB. Inconclusive; the ties are not evidence against matching. The invalid planted-Delta sensitivity is withdrawn.
+
 ## Paired within
 
 [T-2958 result](../theories/failed/paired-within.md) · [Frozen plan](paired-within-plan.md) · [Arctic search](paired-within-archive.md)
