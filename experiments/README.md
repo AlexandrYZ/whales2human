@@ -57007,4 +57007,4 @@ python3 $E/listeners.py $D BLE2018-384
 python3 $E/missing.py AMAR384=$D/BLE2018-384.parquet AMAR705=$D/BLE2019-705.parquet --list experiments/adeon-codas-dev.csv experiments/adeon-codas-held.csv
 ```
 
-Two minutes for the first with eight cores, under a minute for each of the others. Expect `BLE (tested): 25 encounters, more forwards in 16, more reversed in 9, sign test p = 0.23`. The other 27 deployments take five minutes more: give their names from `inputs.csv`. **Do not run `listeners.py` on the three tested recorders without `--gate`:** by the plan their true moments stay unseen until someone has a new plan.
+Two minutes for the first with eight cores, under a minute for each of the others. Expect `BLE (tested): 25 encounters, more forwards in 16, more reversed in 9, sign test p = 0.23`. The other 28 deployments take five minutes more: give their names from `inputs.csv`. **Do not run `listeners.py` on the three tested recorders without `--gate`:** by the plan their true moments stay unseen until someone has a new plan.

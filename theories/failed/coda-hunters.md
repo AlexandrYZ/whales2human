@@ -18,6 +18,8 @@ A *run* is 5 to 14 clicks from one direction, evenly spaced and slower at the en
 
 **Planned:** p < .05 in a sign test over encounters, and four times as many runs as backwards. The second was met (7 times), the first was not: more forwards in 16 of 25 encounters, more backwards in 9. The plan promised a count without the days that [T-1524](../current/adeon-codas.md) had searched before: 90 against 9, 12 encounters against 3, p = .035. It has no vote.
 
+**Promised and not given, because nothing was scored there:** turn, pause and pace of the hunting whales at these three recorders, how many of them answered, and the three side rows for the listeners (the first run of each recording alone, without the largest encounter, together with the development recorder).
+
 The clicks are @lemonleks's ([#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986)), from the sound of [ADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), University of New Hampshire and JASCO. A second program, written from the text of the plan, finds the same 296 runs in the four recorders ([output](../../experiments/coda-hunters/results/recount.txt)). At first it found fewer, because it also forbade other clicks between those of a run. The plan does not.
 
 ## Why it failed, and what to do better
