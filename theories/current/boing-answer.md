@@ -106,6 +106,8 @@ The authors checked 26 tracks by hand and found 4.6% of the calls missing, mostl
 
 A fixed test on boings not in this table: slow with slow, 10 to 45 km, 10 to 30 s after arrival, at most 0.80 with the range below 1, and deepest at the true speed of sound. The recorders off Kauai have run in other years. We found no open table of those. The older open set from the same place, [DECAF](https://seamap.env.duke.edu/dataset/675/html) of 2006 and 2007, has by its description about three hours of calls joined across recorders, partly in ten-minute pieces. That is too little.
 
+**Added on 25 December 2026: ask the finder first.** In a list of Bryde's whale calls from the Panama Basin, made by another team with another finder, one call was usually missing when two whales called within 15 s of each other ([T-2785](panama-quiet.md)). Whether the Kauai finder does this to minke whales is not known. A new test should check it in the sound.
+
 ## Limits
 
 - Every row of the open table was used in the first look. There is no untouched part.
