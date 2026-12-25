@@ -69,3 +69,25 @@ coverage in accepted file pairs (rows; a row can sit in several pairs):
 
 This development line was seen while choosing the constants and is not
 evidence for the held test.
+
+## Post hoc after review: independent recount (2026-12-25)
+
+Separately written with pandas and numpy, same plan rules, run after the
+reviewer asked for it. The exact bounds and the count of rows outside
+accepted file pairs are new and were not in the plan.
+
+```text
+$ python3 -I experiments/tail_views_recount.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+held rows 679
+accepted file pairs [('sw091a002', 'sw091b001'), ('sw091a003', 'sw091b002'), ('sw133a004', 'sw133b003')]
+{'F': 1, 'H': 1, 'Honly': 1, 'N': 77, 'NF': 62, 'NF_sw091a/sw091b': 62, 'N_2015-04-01': 70, 'N_2016-05-12': 7, 'Nr': 0, 'T': 1, 'Tonly': 1}
+sign p1 0.7500  p2 0.5000
+exact one-sided 95% upper: far-ends-first share 1/62 <= 0.0742; tail-differs share 1/77 <= 0.0601
+verdict: NO VERDICT (sample below the frozen minimum)
+held rows outside every accepted file pair: 438 by tag: {'sw091b': 60, 'sw100a': 47, 'sw100b': 173, 'sw133a': 7, 'sw133b': 151}
+held wearer-credited rows outside: 59
+```
+
+The planned cluster bootstrap is degenerate with so few discordant calls.
+That covers 0.000 and 0.033 above, and the development "PASS" line with an
+upper bound of −0.0057. The exact bound of 0.074 exceeds the planned 0.05.

@@ -6,7 +6,7 @@ date linked none. Where the two views of a call differed, it was once at the
 end and once at the start. In 62 calls credited to one wearer, the far view
 ended earlier once and the near view never did.
 
-Owner of branch `hear-end-tail-views`, with Claude (Anthropic) ·
+@aklto with Claude Code ·
 [plan](../../experiments/tail-views-plan.md), committed before any held row
 was linked · [program](../../experiments/tail_views.py) ·
 [output](../../experiments/tail-views-output.md) · reanalysis of spent
@@ -47,16 +47,23 @@ two-tag dates W01 never used to choose its rule: 2015-04-01, 2015-04-10 and
 | 2016-05-12 | 7 | 7 | 0 | 0 | 0 | 0 | 0 |
 | All | 77 | 74 | 1 | 1 | 62 | 1 | 0 |
 
-The frozen bounds would have passed (end minus start, upper bound 0.000
-against 0.03; far minus near, upper bound 0.033 against 0.05) but the sample
-minimum (100 calls, 40 near/far, two dates) failed on the call count, so the
-plan gives **no verdict**. No file pair on 2015-04-10 had a strong enough
+The sample minimum (100 calls, 40 near/far, two dates) failed on the call
+count, so the plan gives **no verdict**. The planned cluster bootstrap printed
+upper bounds of 0.000 and 0.033, inside the pass limits, but with one or two
+discordant calls in eight excerpt pairs it is degenerate. *Post hoc after
+review:* the exact one-sided 95% bound for 1 far-first ending in 62 is 0.074,
+above the 0.05 limit, so these calls could not have ruled the rival out even
+at full size. All 62 near/far calls come from one tag pair (091a/b). No file pair on 2015-04-10 had a strong enough
 clock offset. Eight excerpt pairs on two dates carry the result, 70 of the 77
 calls from one date.
 
 The one far-view early ending is S01 rows 2719/2789: four clicks on 091a,
 five on 091b, whose wearer is credited. The start difference is rows
 2714/2784, where the far view has one more click at the start.
+
+A separately written [recount](../../experiments/tail_views_recount.py)
+(*post hoc after review*; same rules, new code) reproduces every held count
+and the verdict.
 
 On the development dates, seen while choosing the constants, 377 linked calls
 showed 4 end and 3 start differences, and in 150 near/far calls the far view
@@ -74,6 +81,16 @@ ended first 0 times and the near view 3 times.
   documented, so this is not evidence of silence.
 - **Focal is a label.** Near and far come from the caller credit, not from a
   measured level. Both views can be faint.
+- **Most held rows never entered.** *Post hoc after review:* 438 of the 679
+  held rows, 59 of them credited to a wearer, lie in sound-file pairs whose
+  clock offset failed the rule, including all of 2015-04-10 (100a/b). The
+  test covers only file pairs with a clear offset.
+- **Counts seen before.** [T-1554](missed-click-slope.md#where-it-is-weak)
+  had already counted click-count differences between two Dominica tags
+  (11 of 402) on recordings that include these dates, and
+  [experiments/README](../../experiments/README.md#which-recordings-count)
+  lists dates from 2015-04-01 on as already scored. The held dates did not
+  choose W01 or these constants, but they are not unseen.
 - **Spent recordings.** All dates are Dominica Sperm Whale Project recordings
   used in many earlier studies.
 
