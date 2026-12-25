@@ -49,6 +49,11 @@ disjoint phase 66 9 17 43 52 24 82
 disjoint level 66 9 51 19 69 9 109
 disjoint shape 66 9 14 40 51 21 92
 disjoint late 66 9 6 - 28 - 61
+minute oracle: method n budget top-only margin monotone
+both phase 327 49 181 170 238
+both level 327 49 250 148 315
+both shape 327 49 212 174 256
+both late 327 49 143 123 167
 track 306 groups 274 minutes 5
 method cut n top right wrong abstain false always
 phase 0.809168 274 108 8 5 535 5 274
@@ -77,6 +82,11 @@ disjoint phase 54 8 18 41 28 32 65
 disjoint level 54 8 16 25 35 17 75
 disjoint shape 54 8 16 34 30 23 72
 disjoint late 54 8 3 - 13 - 46
+minute oracle: method n budget top-only margin monotone
+both phase 274 41 93 88 135
+both level 274 41 168 98 234
+both shape 274 41 106 78 157
+both late 274 41 49 39 70
 track 671 groups 27 minutes 2
 method cut n top right wrong abstain false always
 phase 0.763706 27 11 10 12 32 13 27
@@ -101,3 +111,8 @@ disjoint phase 5 0 0 4 0 3 7
 disjoint level 5 0 10 0 10 0 10
 disjoint shape 5 0 0 - 0 - 3
 disjoint late 5 0 0 - 0 - 2
+minute oracle: method n budget top-only margin monotone
+both phase 27 4 4 5 13
+both level 27 4 21 10 28
+both shape 27 4 8 8 19
+both late 27 4 2 2 6
