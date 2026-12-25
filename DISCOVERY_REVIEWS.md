@@ -4621,6 +4621,8 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · [#2557](https://github.com/DenisSergeevitch/whales2human/pull/2557) · No discovery changed. [T-2557](theories/failed/echo-ridges.md) had no variable trains in the second reused scene. No listener or progress check was established.
 
+2026-12-25 · @gulldan · [#2795](https://github.com/DenisSergeevitch/whales2human/pull/2795) · No discovery changed. [T-2795 · One wait across two stretches](theories/failed/fixed-reply.md) rules out one fixed direct reply under proximity assumptions. The [reused recordings](experiments/drifting-arrival/README.md) cannot identify a wearer or a listener. The progress bar is unchanged.
+
 
 *Reviewed 2026-12-24 in [#2561](https://github.com/DenisSergeevitch/whales2human/pull/2561). No discovery changed. [Loudness after another whale's coda](theories/failed/coda-loudness.md) asks whether a whale that clicks steadily off Hawaii turns when another calls, read from its loudness. 132 codas and 375 listeners in four reused encounters give +0.26 dB (−0.40 to +0.91), p .37, against codas moved by minutes: not shown. The range is the observed value ± 97.5% of the moved worlds. A reaction by one listener in five would be found in 41 to 82% of trials (first given as 60%, corrected at review). The four click tables were added at review. Exploratory. No progress check moves.*
 
@@ -4751,5 +4753,3 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · @NikitaZhidkov · [#2751](https://github.com/DenisSergeevitch/whales2human/pull/2751) · No discovery changed and the progress bar is unchanged. [Bryde's whales after a neighbour's call](theories/current/bryde-wait.md): in an open table of placed calls off Kauai a whale has 4 calls where 61 were due from 10 to 30 s after a neighbour's call arrives (0.07, range 0.02 to 0.13), by a rule public before the score. Whether the whales wait, skip calls, or calls are lost by the recorders is open: lost calls meet the same rule. Another species, nothing about sperm whales follows, and [T-2687](theories/current/boing-answer.md) on minke whales stays exploratory.
 
-
-2026-12-25 · @gulldan · [#2795](https://github.com/DenisSergeevitch/whales2human/pull/2795) · No discovery changed. [T-2795 · One wait across two stretches](theories/failed/fixed-reply.md) rules out one fixed direct reply under proximity assumptions. The [reused recordings](experiments/drifting-arrival/README.md) cannot identify a wearer or a listener. The progress bar is unchanged.
