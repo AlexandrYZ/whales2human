@@ -18314,7 +18314,7 @@ P=(uv run --no-project --with numpy==2.5.5 --with scipy==1.18.1 --with pandas==3
 ```
 
 `--plan` prints the counts and the planted effects and never scores the true clock. Expect 43 cases on seven dates,
-an effect of −1.27 minutes and p = .0376. The checks begin with −0.83 and p = .101 against shuffled dives, then −1.02 and p = .153 against the
+an effect of −1.27 minutes and p = .0376. The [corrected checks](companion-stop/review.md#results) begin with −0.72 and p = .124 against shuffled dives, then −1.02 and p = .153 against the
 listener's other dives. `checks.py` takes about a minute on a laptop, the others less.
 [recount.py](companion-stop/recount.py) is the independent recount written from the plan alone. It needs pandas and gives
 the same cases, −1.26 minutes and p = .0395.
