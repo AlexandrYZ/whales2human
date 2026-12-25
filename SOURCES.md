@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-25 | @NikitaZhidkov · [#2781](https://github.com/DenisSergeevitch/whales2human/pull/2781) | [T-2781 Touching back](theories/failed/rub-back.md) | New [S2781D](#s2781d-touches-of-spotted-dolphins), Danaher-Garcia, Melillo-Sweeting and Dudzinski 2022, CC0: clip, date, time, giver, receiver and kind of 1,035 contacts of Atlantic spotted dolphins. The later deposit of July 2022 only to show what its selection does to the order. New for the background, no data used: [S2781P](#s2781p-returned-touch-in-dolphins). Only counts are published, no source rows. No whale recordings. |
 | 2026-12-24 | @cheack · [#2721](https://github.com/DenisSergeevitch/whales2human/pull/2721) | [T-1978 · Shared click pace with few days](experiments/pace-few-days/README.md) | Reuse published [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) tables of paces of @abarsegov from [#1978](https://github.com/DenisSergeevitch/whales2human/pull/1978), SHA-256 pinned in the program. No audio, no new material. |
 | 2026-12-24 | @cheack · [#2722](https://github.com/DenisSergeevitch/whales2human/pull/2722) | [T-1978 · Shared pace with four rivals taken out](experiments/pace-taken-out/README.md) | Reuse three published [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) tables of paces of @abarsegov from [#1978](https://github.com/DenisSergeevitch/whales2human/pull/1978), SHA-256 pinned in the program. No audio, no new material. |
 | 2026-12-24 | @cheack · [#2709](https://github.com/DenisSergeevitch/whales2human/pull/2709) | [T-1443 audit](theories/failed/wearer-heard-type.md#corrected-input-and-a-limit-on-copying) | Reuse Assayag, Gero, Paradise and Diamant with the Dominica Sperm Whale Project [S19A](#s19a-retagged-deployment), same file, SHA-256 and columns as [#1443](https://github.com/DenisSergeevitch/whales2human/pull/1443), plus `nClicks` and click intervals to find codas credited twice. Attachment times from [T-1632](experiments/behaviour-labels/deployments.csv), derived by @yesetsissenov from Jacobs et al. [S06 v2](#s06-depth-and-posture). No new source, no source rows published. |
@@ -10891,3 +10892,24 @@ Papers cited in [T-2620](theories/current/tide-by-pressure.md), read on 24 Decem
 - Bottlenose dolphins, so nothing here overlaps with the sperm whale recordings. The table names the callers but not which recording of a caller was played.
 - [T-2555](theories/current/who-calls.md) compares reactions inside callers, inside listener groups and in first playbacks. The table is not copied here.
 
+## S2781D Touches of spotted dolphins
+
+For [T-2781](theories/failed/rub-back.md), accessed 24 and 25 December 2026.
+
+- **Film, coding and stewardship:** Nicole Danaher-Garcia, Kelly Melillo-Sweeting and Kathleen M. Dudzinski, with the interns of the Dolphin Communication Project.
+- **Data used:** [Sighting data and tactile events logged from mixed-group underwater interactions](https://doi.org/10.5061/dryad.612jm644s), Dryad, February 2022, CC0. Read from the [Zenodo copy](https://zenodo.org/records/6003010). `DCP_intergroupTactileEvents_mixedSightings_2013-2018.xlsx`, 109,308 bytes, SHA-256 `82d7f786bba316eb69ad0ff093715566305796ed2634abeef9a19ea9e59aa0da`.
+- **Later deposit:** [Sighting, group composition, and tactile exchange](https://doi.org/10.5061/dryad.xwdbrv1g4), Dryad, July 2022, CC0, [Zenodo copy](https://zenodo.org/records/6818545). `DCP_intergroupTactileEvents_mixedSightings_2013-2018.csv`, 40,188 bytes, SHA-256 `0c9f4739c3edbf2cbed6e14aac25c064af0f57c27892dc124f10b9da1c40dd52`. It keeps 394 contacts. **Do not use it for questions about order.**
+- **Paper:** Danaher-Garcia, Richard Connor, Gavin Fay, Melillo-Sweeting and Dudzinski (2022), [The partial merger of two dolphin societies](https://doi.org/10.1098/rsos.211963), *Royal Society Open Science* 9, 211963. It counts 655 contacts before the selection, the February file holds 1,035. We do not know why.
+- **What it holds:** one row for each contact between two Atlantic spotted dolphins (*Stenella frontalis*) filmed off Bimini, The Bahamas, on 42 dates from 2014 to 2018, in sightings with dolphins of two home groups.
+- **Things to know before reuse.** No giver is named in 2017 and 2018. A blank giver means that the film did not show who began. The time is when a contact began, there is no end. To the end of 2016 the clock seems to be typed as hours:minutes for minutes:seconds, from 2017 as seconds. This is our reading of the values.
+- **Overlap:** none with the sperm whale recordings. No source rows are redistributed here.
+
+## S2781P Returned touch in dolphins
+
+Papers cited in [T-2781](theories/failed/rub-back.md) and its [plan](experiments/rub-back/plan.md). No data of theirs was used.
+
+- Chisato Yamamoto and Toshiaki Ishibashi (2022), [Flipper rubbing reciprocity and partner choice in common bottlenose dolphins](https://doi.org/10.1007/s10164-021-00729-8), *Journal of Ethology* 40, 49–59. Abstract only. The closest earlier result: rubbing was not given immediately after it was received.
+- Mai Sakai, Toru Hishii, Shohei Takeda and Shiro Kohshima (2006), [Flipper rubbing behaviors in wild bottlenose dolphins](https://doi.org/10.1111/j.1748-7692.2006.00082.x), *Marine Mammal Science* 22, 966–978. Abstract only.
+- Robin D. Paulos, Kathleen M. Dudzinski and Stan A. Kuczaj (2008), [The role of touch in select social interactions](https://doi.org/10.1007/s10164-007-0047-y) of Atlantic spotted and Indo-Pacific bottlenose dolphins, *Journal of Ethology* 26, 153–164. Excerpts.
+- Kathleen M. Dudzinski and Christine A. Ribic (2017), [Pectoral fin contact as a mechanism for social bonding among dolphins](https://doi.org/10.12966/abc.03.02.2017), *Animal Behavior and Cognition* 4, 30–48.
+- Kathleen M. Dudzinski, Justin D. Gregg, Christine A. Ribic and Stan A. Kuczaj (2009), [A comparison of pectoral fin contact between two different wild dolphin populations](https://doi.org/10.1016/j.beproc.2008.11.011), *Behavioural Processes* 80, 182–190. For what counts as one contact episode.
