@@ -137,16 +137,16 @@ def overlap(a, b, c, d):
     return max(ZERO, min(b, d) - max(a, c))
 
 
-def shifted_mass(wearer, other, span):
-    start = wearer - other - W
-    stop = wearer - other + W
+def shifted_mass(wearer, other, span, lower=-W, upper=W):
+    start = wearer - other + lower
+    stop = wearer - other + upper
     first = -floor((stop + 10) / span)
     last = floor((10 - start) / span)
     return sum(overlap(start + k * span, stop + k * span, D(a), D(b))
                for k in range(first, last + 1) for a, b in ((-10, -2), (2, 10))) / D(16)
 
 
-def accumulate(groups, phases, attached, offset=ZERO, under=False, omit=None, detail=False):
+def accumulate(groups, phases, attached, offset=ZERO, under=False, omit=None, detail=False, bands=None):
     totals = defaultdict(lambda: [0, ZERO, ZERO, 0, 0, 0, 0, 0, 0])
     exclusions = defaultdict(Counter)
     locations = []
@@ -197,6 +197,17 @@ def accumulate(groups, phases, attached, offset=ZERO, under=False, omit=None, de
                                 count += 1
                                 if detail:
                                     locations.append((day, number, phase, w.row, o.row, 'pair'))
+                            if bands is not None:
+                                for low, high in BANDS:
+                                    observed, expected = 0, ZERO
+                                    for a, b in ((-high, -low), (low, high)) if low else ((-high, high),):
+                                        lower, upper = max(a, left - w.start), min(b, right - w.start)
+                                        if upper > lower:
+                                            observed += lower <= o.start - w.start < upper
+                                            expected += shifted_mass(w.start, o.start, right - left, lower, upper)
+                                    bucket = bands[low, high][key]
+                                    bucket[0] += observed
+                                    bucket[1] += expected
                             group[2] += shifted_mass(w.start, o.start, right - left)
                         group[0] += count
                         if detail and count == 0:
@@ -301,11 +312,28 @@ def report(label, totals, exclude, assessment):
         print('exclusions', tag, dict(reasons))
 
 
+BANDS = [(D(a), D(b)) for a, b in (('0', '.15'), ('.15', '.30'), ('.30', '.50'), ('.50', '1'), ('.15', '1'))]
+
+
+def report_bands(bands, common):
+    print('distance band: descent observed / expected; rest observed / expected; within-date ratio [95%]')
+    for (lo, hi), results in bands.items():
+        panels = {day: (results[day, True], results[day, False]) for day in common}
+        values = list(panels.values())
+        summary = [' / '.join((str(sum(row[j][0] for row in values)),
+                               f'{sum(row[j][1] for row in values):.6f}')) for j in (0, 1)]
+        # The repeated column lets the frozen bootstrap compute the wide estimate here.
+        paired = {day: tuple([*row, row[1]] for row in pair) for day, pair in panels.items()}
+        low, high, undefined = bootstrap(paired, blocks(paired))[0]
+        print(f'{lo}–{hi}: {summary[0]}; {summary[1]}; {fit(values, 1):.6f} [{low:.6f}, {high:.6f}] | undefined {undefined}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('retag', type=Path)
     parser.add_argument('bouts', type=Path)
     parser.add_argument('deployments', type=Path)
+    parser.add_argument('--distance-bands', action='store_true')
     parser.add_argument('--private-locators', type=Path)
     args = parser.parse_args()
     data, phase_data, attachment_data = (rows(path, pin) for path, pin in zip((args.retag, args.bouts, args.deployments), PINS))
@@ -317,6 +345,12 @@ def main():
         print('input', tag, 'usable_rows', len(values), 'screened_rows', len(values) - len(kept),
               'stretches', len(groups[tag]), 'stretch_rows', sum(map(len, groups[tag])))
     phases, attached = phase_runs(phase_data), attachment(attachment_data)
+    if args.distance_bands:
+        bands = {band: defaultdict(lambda: [0, ZERO]) for band in BANDS}
+        totals, _, _ = accumulate(groups, phases, attached, bands=bands)
+        common, *_ = assess(totals)
+        report_bands(bands, common)
+        return
     for label, settings in (
         ('primary', {}), ('half-second origin', {'offset': D('.5')}), ('underwater', {'under': True}),
         ('omit sw091a', {'omit': 'sw091a'}), ('omit sw090a stretch 11', {'omit': ('sw090a', 11)}),

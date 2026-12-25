@@ -56400,7 +56400,7 @@ python3 -I experiments/recheck-joint-start-stage-local-density/score.py RETAG BO
 python3 -I experiments/recheck-joint-start-stage-local-density/check.py RETAG BOUTS DEPLOYMENTS
 ```
 
-Expect 29 descent and 65 rest-stage pairs, 1.325748 local versus 2.463675 wide, and `primary | UNRESOLVED | 7 days | 6 blocks`. The checker repeats the primary result and bootstrap, and the scorer additionally prints the frozen sensitivity analyses.
+Expect 29 descent and 65 rest-stage pairs, 1.325748 local versus 2.463675 wide, and `primary | UNRESOLVED | 7 days | 6 blocks`. The checker repeats the primary result and bootstrap, and the scorer additionally prints the frozen sensitivity analyses. Add `--distance-bands` to either command for the post hoc replay. Both print five wide-shift rows, including `16 / 6.136369; 57 / 33.889725; 2.086219 [1.111495, 4.537332]` for 0.15–0.30 s.
 
 ## T-2806 Planted answers
 

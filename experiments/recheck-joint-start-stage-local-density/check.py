@@ -110,14 +110,15 @@ def continuous(start_end):
         yield lo, hi
 
 
-def first_order_integral(x, period):
+def first_order_integral(x, period, width):
     cycles, partial = divmod(x, period)
-    return cycles * 2 * HALF + min(partial, 2 * HALF)
+    return cycles * width + min(partial, width)
 
 
-def expected_wide(w, o, span):
-    origin = w - HALF - o
-    return sum(first_order_integral(end * S - origin, span) - first_order_integral(begin * S - origin, span)
+def expected_wide(w, o, span, lower=-HALF, upper=HALF):
+    origin = w + lower - o
+    width = upper - lower
+    return sum(first_order_integral(end * S - origin, span, width) - first_order_integral(begin * S - origin, span, width)
                for begin, end in ((-10, -2), (2, 10)))
 
 
@@ -132,7 +133,7 @@ def integrate(wear, other, length):
     return observed, local, wide
 
 
-def accumulate(raw, phase_records, dep_records):
+def accumulate(raw, phase_records, dep_records, bands=None):
     results = defaultdict(lambda: [0, 0, 0, 0, 0, 0, 0])
     for tag, day in TAGS.items():
         p = next(r for r in dep_records if recode(r['tag']) == tag)
@@ -158,11 +159,25 @@ def accumulate(raw, phase_records, dep_records):
                         if not (w and o):
                             continue
                         observed, local, wide = integrate(w, o, last - first)
+                        if bands is not None:
+                            for lo, hi in bands:
+                                collect_band(bands[lo, hi][day, phase == 'descent'], lo, hi, w, o, first, last)
                         bucket = results[day, phase == 'descent']
                         additions = (observed, local, wide, len(w), len(o), 1, (last - first) // S)
                         for i, value in enumerate(additions):
                             bucket[i] += value
     return results
+
+
+def collect_band(bucket, lo, hi, wear, other, first, last):
+    for w in wear:
+        for a, b in ((-hi, -lo), (lo, hi)) if lo else ((-hi, hi),):
+            left, right = max(first, w + a), min(last, w + b)
+            if left >= right:
+                continue
+            for o in other:
+                bucket[0] += left <= o < right
+                bucket[1] += expected_wide(w, o, last - first, left - w, right - w)
 
 
 def fit(rows, col):
@@ -202,9 +217,13 @@ def bootstrapped(pairs, group):
 
 
 def main(paths):
+    distance = '--distance-bands' in paths
+    paths = [p for p in paths if p != '--distance-bands']
     if len(paths) != 3:
         raise SystemExit('usage: check.py RETAG BOUTS DEPLOYMENTS')
-    panel = accumulate(*(read(path, pin) for path, pin in zip(paths, PIN)))
+    limits = [('0', '.15'), ('.15', '.30'), ('.30', '.50'), ('.50', '1'), ('.15', '1')]
+    bands = {(ticks(a), ticks(b)): defaultdict(lambda: [0, 0]) for a, b in limits} if distance else None
+    panel = accumulate(*(read(path, pin) for path, pin in zip(paths, PIN)), bands=bands)
     dates = sorted({day for day, _ in panel})
     common = {day: (panel[day, True], panel[day, False]) for day in dates
               if all(panel[day, phase][col] for phase in (False, True) for col in (1, 2))}
@@ -220,6 +239,15 @@ def main(paths):
             groups[-1].append(day)
         else:
             groups.append([day])
+    if distance:
+        print('distance band: descent observed / expected; rest observed / expected; within-date ratio [95%]')
+        for (lo, hi), results in zip(limits, bands.values()):
+            matched = {day: tuple([*results[day, phase], results[day, phase][1]] for phase in (True, False)) for day in common}
+            data = list(matched.values())
+            reported = [f'{sum(pair[j][0] for pair in data)} / {Decimal(sum(pair[j][1] for pair in data)) / (16 * S):.6f}' for j in (0, 1)]
+            (low, high), undefined = next(bootstrapped(matched, groups))
+            print(f'{lo}–{hi}: {reported[0]}; {reported[1]}; {fit(data, 1):.6f} [{low:.6f}, {high:.6f}] | undefined {undefined}')
+        return
     data = list(common.values())
     local, wide = fit(data, 1), fit(data, 2)
     retained = math.log(local) / math.log(wide) if 0 < local < math.inf and 1 < wide < math.inf else math.nan
