@@ -54376,3 +54376,15 @@ python3 -I $E/corrections.py $E/leaps.py $D trial 400
 
 Expect `chances  191 days 20  started 0.115  expected 0.107` and `VERDICT NO`. The score takes seconds, made-up worlds some minutes. Fixed seeds, no manual step. `after.txt` prints 7 of 8 for groups noted by two teams, which counts three events twice. Use the 4 of 5 of `corrections.txt`.
 
+## T-2805 Chance summary
+
+[T-2805](../theories/current/chance-summary.md) · [Plan](chance-summary/plan.md) · [Table of the 269 pages](chance-summary/pages.csv) · [Counts](chance-summary/count.txt) · [Lookup of the numbers](chance-summary/lookup.txt). Python 3.11 or later, no packages, no input outside this repository
+
+```sh
+python3 -I experiments/chance-summary/select.py
+python3 -I experiments/chance-summary/count.py
+```
+
+Expect 269 pages listed, 261 by the opening and 8 by a link, at `b580d8eb2`; later pages add to the list. Then 52 yes, 162 partly, 55 no, 60 pages of the table linked on the guide and four linked pages outside it.
+
+In the table `scope` and `kinds` are the judgement of five agents, one per page. The lookup needs `tools/check_guide_numbers.py` of [#2796](https://github.com/DenisSergeevitch/whales2human/pull/2796), which is not on `main` yet. The two attack reports are kept as written; their line numbers are those of the first draft.
