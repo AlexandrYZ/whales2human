@@ -129,7 +129,7 @@ Data ([S2777M](../../SOURCES.md#s2777m-monicet-whale-watching-records), [S2777F]
 
 - **The range is too narrow** (@DenisSergeevitch). "The range leaves out 0" now stands beside the wider one, about 0 to 17%.
 - **Download links, versions and records were missing** (@DenisSergeevitch). They are in the source ledger now. T-2752 and T-2760 are called open work.
-- **A wrong argument is gone.** We had set aside the matched made-up arrivals because "their own mirror is off by 16%". That number only shows how those days were picked. Picked fairly, their mirror leans by 1.3%.
+- **A wrong argument is gone.** We had set aside the matched made-up arrivals because "their own mirror is off by 16%". That number only shows how those days were picked. Picked fairly, their mirror leans by 1.3%. The [output](../../experiments/azores-visitors/results/after.txt) keeps the old number and now marks it as not meaningful.
 - **The contrast with Risso's dolphins was called clear.** Two thirds of it was there before the arrivals.
 - **Large baleen whales** are followed by as large a loss, not "nearly" as large.
 - **A fifth of what** is now said: of the days expected with sperm whales, not of all days.

@@ -2,7 +2,7 @@
   as planned, expected numbers raised by 3.5%                        visits  160  expected  290.9  seen  266.0  missing +0.086 (+0.019, +0.154)  mirror +0.002  after minus mirror 90% +0.006 to +0.169
   not raised                                                         visits  160  expected  281.1  seen  266.0  missing +0.054 (-0.015, +0.125)  mirror -0.033  after minus mirror 90% +0.007 to +0.171
   2,000 made-up sets: mean missing -0.001, sd 0.042, mirror +0.007; at least as much missing as seen 0.018; at least as far from their mean on either side 0.035; after minus mirror at least as large 0.052
-  2,000 made-up sets, only days with the same class of before: mean missing +0.033, sd 0.041, mirror -0.163; at least as much missing as seen 0.100; at least as far from their mean on either side 0.201; after minus mirror at least as large 0.992
+  2,000 made-up sets, only days with the same class of before: mean missing +0.033, sd 0.041, mirror -0.163 (not meaningful: these days were picked for having sperm whales in the same three days); at least as much missing as seen 0.100; at least as far from their mean on either side 0.201; after minus mirror at least as large 0.992 (not meaningful either)
 2. Other settings
   NEAR, FAR = 7, 21                                                  visits  138  expected  258.4  seen  237.0  missing +0.083 (+0.008, +0.152)  mirror +0.009  after minus mirror 90% -0.009 to +0.156
   NEAR, FAR = 7, 45                                                  visits  173  expected  315.2  seen  282.0  missing +0.105 (+0.027, +0.182)  mirror -0.003  after minus mirror 90% +0.029 to +0.191
