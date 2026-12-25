@@ -53481,6 +53481,8 @@ each station-day left out −0.0354 to −0.0045, a forecast gain of −0.111% a
 Without the corrected tables it says `corrected score: NOT RUN` and ends with `PASS (first score only)`.
 
 
+[T-2922 · Can a dedicated one-or-more-than-one rule travel to earlier recordings?](seven-mark-count/README.md) · [Result](../theories/failed/seven-mark-count.md)
+
 ## Minke whales and a distant neighbour's call
 
 [T-2687](../theories/current/boing-answer.md) · [plan](boing-answer/plan.md) · [program](boing-answer/boing.py), [output](boing-answer/output.txt), [made-up tracks](boing-answer/made-up.txt) · after the score: [where and when](boing-answer/after.py), [output](boing-answer/after-output.txt); [lost or late](boing-answer/lost_or_late.py), [output](boing-answer/lost-or-late.txt); [5 seconds at a time](boing-answer/profile.py), [output](boing-answer/profile.txt) · [second count](boing-answer/check.py), [output](boing-answer/check.txt) · after the review: [random draws and wider usual](boing-answer/after_review.py), [output](boing-answer/after-review.txt) · [reviewer's count](boing-answer/review_check.py), [output](boing-answer/review_check.txt). Used: Python 3.12 with numpy 2.4.1; `check.py` needs only the standard library. Input: [S2687M](../SOURCES.md#s2687m-minke-whale-calls-off-kauai), kept outside this repository, [SHA-256](boing-answer/inputs.sha256). No manual decisions.
