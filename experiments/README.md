@@ -19998,6 +19998,20 @@ python3 order.py repeated.csv          # a second, from the list alone
 
 Expect 1,547 recordings stored more than once, all in `dep01_s7` and `dep04_s9`, and twelve files without a length or checksum. The program writes [the list of pairs](repeated-recordings/repeated.csv) anew. For the order expect 1,344 steps of about one hour back, 142 further back and 60 forward. It takes any folder with FLAC files in the bucket, and writes `repeated.csv` where it is started. 
 
+**T-2802 without the repeated files**, numpy, two minutes. The list of the hour files comes from the public bucket, a few seconds:
+
+```sh
+cd experiments/twilight
+G=../deep-gulf
+python3 names.py $G/positions.csv files.csv
+python3 ../repeated-recordings/without.py files.csv files-without.csv
+python3 deep.py $G/trains.csv.gz files-without.csv $G/positions.csv --real
+python3 places.py $G/trains.csv.gz files-without.csv $G/positions.csv
+python3 slope.py $G/trains.csv.gz files-without.csv $G/positions.csv
+```
+
+Expect "72901 files, 1547 taken out" and for the vote **-1% (-14 to +12)** ([outputs](repeated-recordings/twilight)). With `files.csv` the outputs are those of T-2802.
+
 **ADEON and AEON**, FLAC and WAV, a quick check first, one minute:
 
 ```sh

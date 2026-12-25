@@ -25,7 +25,24 @@ An earlier version of this page said that the files run "backwards: the later th
 - All 74,482 files of the 19 deployments were compared. **No other sound is stored twice.** Twelve files have no length or checksum in the header and could not be compared.
 - The first four files of S9 on 2 April 2020, 00:22 to 03:23, have no twin. The note does not trust their time either.
 - S9 before 2 April 2020 has 3,560 files and no twin.
-- Our own test in [#2666](https://github.com/DenisSergeevitch/whales2human/pull/2666) had used these files. Without them its four verdicts stay the same. In `main` and in the open pull requests on Gulf recorders we found no other use. @crimeacs had 7 stretches of them set aside for the test of a click detector that trains on S7, and takes them out.
+- Our own test in [#2666](https://github.com/DenisSergeevitch/whales2human/pull/2666) had used these files. Without them its four verdicts stay the same. @crimeacs had 7 stretches of them set aside for the test of a click detector that trains on S7, and takes them out.
+- **The hour table of [T-2802](../discoveries/before-sunrise.md) used them too,** as @DenisSergeevitch [found](https://github.com/DenisSergeevitch/whales2human/pull/2700#pullrequestreview-6508689771). An earlier version of this page said that nothing else in `main` did. Its verdicts stay, see below. The votes of T-2802 on raw sound stop on 1 April 2020 and are not touched.
+- The [machine beats](gulf-beats.md) had left this deployment out. A check there of 16,872 click trains by @GusevV1987 may hold some of the 294 trains of our table that lie in these files.
+
+## The hour table of T-2802 without them
+
+We ran the three programs of @boris-timofeenko on all files, which gives their outputs to the last digit, and again without the 1,547 ([program](repeated-recordings/without.py), [outputs](repeated-recordings/twilight)). 65 of 8,415 hours with a click train and 53 of 156 dawn files of S9 over 1,526 m go.
+
+| Change before sunrise | As published | Without the repeated files |
+| --- | --- | --- |
+| **The planned vote, S1, S3, S7 and S9 together** | -2% (-15 to +12), failed | **-1% (-14 to +12), failed** |
+| S9 alone | -8% (-32 to +22) | -8% (-32 to +23) |
+| S9 over 1,526 m, fourth deployment | +53%, 156 dawn files | +74%, 103 dawn files |
+| 1,375 m and deeper, before sunrise | +12% (-3 to +28) | +13% (-2 to +29) |
+| 1,375 m and deeper, after sunset | -2% (-18 to +16) | 0% (-16 to +17) |
+| S6 less the others | -34 points (-50 to -15) | -34 points (-51 to -15) |
+
+Three outputs of T-2802 hold these files: [deep.txt](twilight/results/deep.txt), [places.txt](twilight/results/places.txt) and [slope.txt](twilight/results/slope.txt). We leave them as they are.
 
 ## The landers off the east coast
 
