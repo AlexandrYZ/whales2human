@@ -97,7 +97,7 @@ def geometry(root, name):
     for k, sample in samples.items():
         report(name+' '+k, sample)
 
-def earlier_state(root):
+def earlier_state(root, observe=cells):
     for fn, digest in [('wearer_join.py', '072d1df5098d46abe1b48eb6a8aeae44e987b2f42b6b4d8d6c8641ea5e41f804'),
                        ('off-beat/score.py', '0f3900ee16adaec02796597ef17388fe23466a6cd9e8baa5efcb3bd47ec049d4'),
                        ('before-joining/score.py', 'f462f7033e5b7e2ebf190e2f317b5db39f1f37b5b7960c83527aa34169bf9b77')]:
@@ -147,12 +147,14 @@ def earlier_state(root):
         other, length, t = nxt[origin[j]]
         assert tag == t and s < length
         strict += 1
-        c = cells(onset[tag], start, other, s, length, state.U, '1810')
+        c = observe(onset[tag], start, other, s, length, state.U, '1810')
         if c is not None:
-            assert c[0] == (x[i, state.C] > 0) and c[3] == (x[j, state.C] > 0)
+            assert c[0] == (x[i, state.C] > 0) and c[3 if observe == cells else 2] == (x[j, state.C] > 0)
             samples.append(c)
     print('1810 two unequal observed waits', strict)
-    report('1810 all', samples)
+    if observe == cells:
+        report('1810 all', samples)
+    return samples
 
 
 if __name__ == '__main__':
