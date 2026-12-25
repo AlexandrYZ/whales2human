@@ -2152,6 +2152,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#797](https://github.com/DenisSergeevitch/whales2human/pull/797). No discovery changed. The [same-site opening tempo](theories/current/footprint.md) test uses archival order and location, with no identified listener, message or action. Checking every location label changed neither exclusion result.*
 
+*Reviewed 2026-12-25 in [#2899](https://github.com/DenisSergeevitch/whales2human/pull/2899). No discovery changed. [Two whales ending their dives together](theories/current/beyond-clocks.md): a small lead beyond their own clocks in one group of four whales, the planned size corrected after review, not shown elsewhere, no sound involved.*
+
 *Reviewed 2026-12-21 in [#798](https://github.com/DenisSergeevitch/whales2human/pull/798). No discovery changed. [T-798](theories/failed/depth-trail.md) increased recipient depth error on reused paired recordings. Even hindsight failed at the same daily update counts. Caller identity and direct arrivals remain uncertain.*
 
 *Reviewed 2026-12-21 in [#800](https://github.com/DenisSergeevitch/whales2human/pull/800). No discovery changed. [T-800](theories/failed/intervening.md) raised the five-second turn forecast error on both later dates. This failed exploratory participation test leaves the timing findings and progress bar unchanged.*

@@ -559,6 +559,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-842 · Two dates within code](fixed-code-budget.md) | Sample independently assigned callers on common dates to separate IDN and calendar effects. |
 | [T-843 · Disjoint peers](disjoint-peers.md) | Repeat with blinded endings and source assignments on independent continuous audio. |
 | [T-860 · Companion lists](companion-lists.md) | Compare independently observed rosters and matched recording effort on new dates. |
+| [T-2899 · Do two whales end their dives together more than their own clocks allow?](beyond-clocks.md) | All 304 tagged pairs of dives in one count. 34 in 100 end within five minutes of each other, 28 to 30 with every start kept and the lengths dealt anew in the same hours. A small lead in one group of four whales. Corrected after review: the planned formula had said 25. |
 | [T-863 · Two devices and one depth forecast](depth-device.md) | Find a within-device gain on new deployments with exactly timed buzz starts before testing its transfer. |
 | [T-884 · Timing from minute totals](buzz-cross-time.md) | Compare independent onset picks without derived occupancy. |
 | [T-1368 · Within-minute buzz order](buzz-leads.md) | Test 0.1 s reporting with independent picks and clock bounds. The same minute flags can reverse apparent order. |
