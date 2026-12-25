@@ -10,6 +10,13 @@ cd35a87f4a6768bf170415c3cc2b98882159abfa4e45023368ef170856132976  Buoy4_AllDisks
 50dbf9d8c8edb5646aed776a3ac95747df46ff66a2d2e899b560a4a1c0296d98  Buoy5_AllDisks.csv
 da82497efc1b84c6054f2f6301fdfb94246d60645a0c7d3f9036ce89f23d400c  Buoy9_AllDisks.csv
 5a879667fea5dd4830de2abef707b746fcf4c07bb6481f41bf794c6c48014e9e  Buoy10_AllDisks.csv
+# the same archive, used by origin.py only
+2e66a4598368aaa4fbed9a6210754f303f02a6218b9ab7e2ae2a0393d43cc777  Buoy1_AllDisks.csv
+1025aed09e3d6caad0951c7dfda1dfc8c51fe72affd81bc38e73f7a463867f26  Buoy6_AllDisks.csv
 # ship lists of T-2706
 c5b50c414030a04181fdee59402bd22ec45f9a73f175a1ea08ea011e82a1748a  passes_2015.csv
 d4f63387a3dff9481ef287bad94a9557dff874bee283bc29fd935250d7a979b5  passes_2016.csv
+# inventory of the recorders, in R4.x261.233.0005.zip
+6501d30f20209ef18a34d5cec3be9d271d3a3b873267302d01d90daaa34b1b4d  LADC-GEMM Acoustic files directory_updated.docx
+# R4.x267.180.0012.zip (S397G): the hash over its 218 XML members is in SOURCES.md
+# pieces of T-2802: commit a74c7736f75b8a179d7ebfa3887224f5e1a1ee72 of boris-timofeenko/whales2human
