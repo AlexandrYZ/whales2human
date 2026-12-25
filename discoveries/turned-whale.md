@@ -1,4 +1,4 @@
-# T-NEW · One sperm whale is rarely read as two because it turned
+# T-2788 · One sperm whale is rarely read as two because it turned
 
 **The distance between the pulses of a click tells large male sperm whales apart, and it stays the same while a whale swims, turns and gets louder or quieter.** We cut the tracks of single whales in two and judged the parts as if they were two whales. Read as two: 9 against 231 read as one when the parts are the first and the last third of the track, 2 against 242 when they are the quietest and the loudest third.
 
