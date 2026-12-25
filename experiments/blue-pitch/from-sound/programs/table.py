@@ -7,4 +7,5 @@ for d,h in S:
         if ok and p<=r[1]<p+3600:C.append([d,h,round(h*3600+r[1]-p,2)]+r[2:]);n+=r[2]>=12
     H.append([d,h,round(z['zeros']/z['n'],4),int(ok),n,sum(ok and r[2]>=12 and z['seconds']-p-3600<=r[1]<z['seconds']-p for r in z['rev']),z['sha']])
 for f,q,k in(('data/my_calls.csv',C,['date','hour','day_s']+F.FIELDS[2:]),('data/my_hours.csv',H,['date','hour','zero_share','used','calls12','backwards12','sha256_of_bytes'])):
-    w=csv.writer(open(f,'w'),lineterminator='\n');w.writerow(k);w.writerows(q);print(hashlib.sha256(open(f,'rb').read()).hexdigest(),f,len(q))
+    with open(f,'w') as o:w=csv.writer(o,lineterminator='\n');w.writerow(k);w.writerows(q)      # closed before it is hashed; the first run read it too early
+    print(hashlib.sha256(open(f,'rb').read()).hexdigest(),f,len(q))

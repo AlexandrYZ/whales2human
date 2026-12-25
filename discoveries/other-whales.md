@@ -19,11 +19,11 @@ The inputs come from the OpenWhale MBARI MARS `2 kHz` detector table (`calls.par
 
 [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) went back to MBARI's files with another finder and another way of measuring pitch: [method, numbers and limits](../experiments/blue-pitch/from-sound/README.md).
 
-- **The fall is in the recordings.** 638 random hours give −0.20 to −0.27 Hz a year, depending on the method, and every 95% range stays below zero. The table above gives −0.238 in the same hours. One planned mark was missed, so by the letter of its plan that check is undecided: blind readers confirmed 80% of the calls its own finder lists, 85% was asked.
-- **The detections are B calls.** All 220 shown blind hold one, and 201 start where the table says. So do 32 of the 33 sample calls. The last one (2 September 2026, 08:59:22 UTC) starts about 5 s earlier.
-- **"Start pitch" here follows the body of the call.** It stays a steady 1.8 Hz above the pitch measured 3 to 8 s into the call. The first second may fall a little faster.
+- **The fall is in the recordings.** 638 random hours give −0.20 to −0.27 Hz a year, depending on the method, with 95% ranges below zero. The low end comes from a few hours of other sounds in that check's own list; without them it is −0.22 to −0.28. The table above gives −0.238 in the same hours. By the rules of its own plan that check is still undecided. The mark that decides was missed: blind readers confirmed 80% of the calls its own finder lists, 85% was asked.
+- **All 220 detections that were looked at lie on a B call.** Shown blind, 201 have a B call starting within 4 s of the listed time, and the other 19 lie on the later part of one. A B call starts within 4 s in 32 of the 33 sample calls too, 28 of them within 1 s. The last one (2 September 2026, 08:59:22 UTC) is a B call that starts about 5 s before the listed time.
+- **"Start pitch" here seems to follow the body of the call.** It stays 1.75 to 1.86 Hz above the pitch measured 3 to 8 s into the call, year after year, while its distance to the pitch 1 s after the start grows from 0.27 to 0.63 Hz. A detector with one fixed call shape would do this. This was seen after scoring.
 
-The readers were AI agents. The recordings are the same, so this is not independent evidence for the trend. MBARI's own [notebook](../SOURCES.md#sPRNUMn-blue-b-call-index-notebook) gives −0.222 Hz a year for the centre of the call.
+The readers were AI agents. The recordings are the same, so this is not independent evidence for the trend. MBARI's own [notebook](../SOURCES.md#sPRNUMn-blue-b-call-index-notebook) gives −0.222 Hz a year for the monthly centre of the same tone, July to January.
 
 ## Archive & literature cautions (cited, not new detector measurements)
 

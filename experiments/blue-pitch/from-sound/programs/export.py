@@ -3,6 +3,10 @@ import sys;sys.path.insert(0,'work');sys.argv=sys.argv[:1];import json,glob,nump
 from compare import author
 H=pd.read_csv('data/my_hours.csv');C=pd.read_csv('data/my_calls.csv');A=author(2.);k=['date','hour']
 o=H.rename(columns={'sha256_of_bytes':'sha256'})[k+['used','zero_share','sha256','backwards12']]
+r={}                                                       # finds in the same sound played backwards, looser cutoff
+for f in glob.glob('data/finds/*.json'):
+    j=json.load(open(f));r[j['file']]=sum(j['seconds']-j['pad']-3600<=q[1]<j['seconds']-j['pad'] for q in j['rev']) if j['zeros']<=.1*j['n'] else 0
+o.insert(5,'backwards9',[r[f'{d}_{h:02d}'] for d,h in zip(o.date,o.hour)])
 def put(D,n,cols):
     global o;g=D.groupby(k);t=g.size().rename(n+'_calls').to_frame()
     for c,m in cols.items():t[f'{n}_{m}']=g[c].mean().round(4)

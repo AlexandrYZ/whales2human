@@ -1,4 +1,4 @@
-"""Every number on the page from the small tables beside this file. No download. Needs numpy and pandas.
+"""Most numbers of the page from the small tables beside this file. No download. Needs numpy and pandas.
 
     python3 check.py
 """
@@ -37,7 +37,9 @@ H["year"] = H.date.str[:4].astype(int)
 H["doy"] = pd.to_datetime(H.date).dt.strftime("%j").astype(int)
 U = H[H.used == 1]
 print(f"hours read {len(H)}, used {len(U)}; calls: mine {U.mine9_calls.sum():,} (strict list {U.mine12_calls.sum():,}), "
-      f"author's {U.author2_calls.sum():,}, on both lists {U.both_calls.sum():,}; false alarms in sound played backwards, strict list {U.backwards12.sum()}")
+      f"author's {U.author2_calls.sum():,}, on both lists {U.both_calls.sum():,}")
+print(f"finds in the same sound played backwards: looser list {U.backwards9.sum():,} = {U.backwards9.sum() / U.mine9_calls.sum():.1%}, strict list {U.backwards12.sum()} = {U.backwards12.sum() / U.mine12_calls.sum():.1%}; looser list by year",
+      ", ".join(f"{a} {b:.0%}" for a, b in (U.groupby("year").backwards9.sum() / U.groupby("year").mine9_calls.sum()).items()))
 print("\nHz a year, mean of the hours with 3 or more calls")
 for name, col in (("my start pitch", "mine9_start"), ("my middle pitch", "mine9_middle"), ("my start pitch, strict list", "mine12_start"),
                   ("my middle pitch, strict list", "mine12_middle"), ("author's pitch, same hours", "author2_pitch"), ("author's, 3.0 and more", "author3_pitch")):
@@ -46,12 +48,24 @@ for name, col in (("my start pitch", "mine9_start"), ("my middle pitch", "mine9_
     days = np.c_[pd.get_dummies(q.year).to_numpy(float), (q.doy - 274) / 30, ((q.doy - 274) / 30) ** 2]
     held = pd.Series(np.linalg.lstsq(days, q[col], rcond=None)[0][: len(y)], index=y.index)
     print(f"  {name:30s} {slope(y)} | 2017 to 2023, one hydrophone {slope(y.loc[2017:2023])} | day of year held {slope(held)}")
-    print("     ", ", ".join(f"{a} {b:.2f}" for a, b in y.items()))
+    print("     ", ", ".join(f"{a} {b:.2f}" for a, b in y.items()), "| hours a year", ", ".join(str(n) for n in q.groupby("year").size()))
+print("\nhours that hold something else (seen after scoring): the same slopes without hours more than 3 Hz from the median hour of their year, and in the hours where the author's table has 3 or more calls too")
+for col in ("mine9_start", "mine9_middle", "mine12_start", "mine12_middle"):
+    q = U[U[col.split("_")[0] + "_calls"] >= 3]
+    off = (q[col] - q.groupby("year")[col].transform("median")).abs()
+    both, one = q[q.author2_calls >= 3], q[q.author2_calls >= 1]
+    print(f"  {col:14s} without {(off > 3).sum()} of {len(q)} hours {slope(q[off <= 3].groupby('year')[col].mean())} | {len(both)} shared hours {slope(both.groupby('year')[col].mean())}")
+    print(f"                 without the {(off > 1.5).sum()} hours more than 1.5 Hz away {slope(q[off <= 1.5].groupby('year')[col].mean())} | {len(one)} hours with 1 or more of the author's calls {slope(one.groupby('year')[col].mean())} | median hour of each year {slope(q.groupby('year')[col].median())}")
+q = U[(U.mine9_calls >= 3) & (U.author2_calls == 0)]
+print(f"  hours with 3 or more calls of mine and none in the author's table: {len(q)}, by year", ", ".join(f"{a} {b}" for a, b in q.groupby("year").size().items()))
 print("\nmine minus the author's, hours where both have 3 or more calls")
 for mine in ("mine9_start", "mine9_middle", "mine12_start", "mine12_middle"):
     q = U[(U[mine.split("_")[0] + "_calls"] >= 3) & (U.author2_calls >= 3)]
     d = (q[mine] - q.author2_pitch).groupby(q.year).mean()
-    print(f"  {mine:14s} slope of the difference {slope(d)}, constant {d.mean():+.2f} Hz, yearly rest rms {np.sqrt(((d - d.mean()) ** 2).mean()):.2f} Hz, {len(q)} hours")
+    print(f"  {mine:14s} slope of the difference {slope(d)}, constant {d.mean():+.2f} Hz, yearly rest rms {np.sqrt(((d - d.mean()) ** 2).mean()):.2f} Hz, largest {(d - d.mean()).abs().max():.2f} Hz in {(d - d.mean()).abs().idxmax()}, {len(q)} hours")
+    q = q[q.author3_calls >= 3]
+    d = (q[mine] - q.author3_pitch).groupby(q.year).mean()
+    print(f"  {'':14s} against the author's calls of 3.0 and more: {slope(d)}, {len(q)} hours")
 
 # ---------- no finder ----------
 S = table("spectrum.csv")
@@ -79,6 +93,8 @@ for cut in (9, 12):
     e1, e2 = q.read_start - q.true_start, q.read_middle - q.true_middle
     print(f"\nplanted calls {len(P)}, found at score {cut}: {len(q)}; error by year, Hz a year: start {drift(q.year, e1)}, middle {drift(q.year, e2)}; "
           f"spread start {e1.std():.2f}, middle {e2.std():.2f} Hz")
+    each = pd.DataFrame({"start": e1, "middle": e2}).groupby([q.year, q.hour]).mean().reset_index()
+    print(f"  one value for each of {P.hour.nunique()} hours: start {drift(each.year, each.start)}, middle {drift(each.year, each.middle)}; share found {len(q) / len(P):.0%}")
 
 # ---------- blind readers ----------
 R = table("readers.csv")
@@ -102,10 +118,15 @@ q = R[R.here & R.source.isin(["mine_9_12", "mine_12up", "author_2_3", "author_3u
 y = q.groupby("year").read_hz.mean()
 print("  pitch read off the pictures, axis shifted by a hidden amount:", slope(y), "|", ", ".join(f"{a} {b:.2f}" for a, b in y.items()))
 
+q = R[R.here & R.source.isin(["author_2_3", "author_3up"])]
+print(f"  the {len(q)} author's calls that readers confirm: pitch in the table", slope(q.groupby("year").table_hz.mean()), "| read off the pictures", slope(q.groupby("year").read_hz.mean()))
+
 # ---------- the 33 sample calls ----------
 C = table("calls33.csv")
 C["here"] = [Counter(r).most_common(1)[0] == ("here", 3) or Counter(r)["here"] >= 2 for r in C[["reader1", "reader2", "reader3"]].to_numpy().tolist()]
-print(f"\n33 sample calls: readers see a B call starting there in {C.here.sum()}, my finder has one in {C.my_score.notna().sum()}, both {(C.here & C.my_score.notna()).sum()}, neither {(~C.here & C.my_score.isna()).sum()}")
+print(f"\n33 sample calls: readers see a B call starting there in {C.here.sum()}, my finder has one within 4 s in {C.my_score.notna().sum()}, both {(C.here & C.my_score.notna()).sum()}, neither {(~C.here & C.my_score.isna()).sum()}")
+late = C[C.here].read_start_s.abs()
+print(f"start read by the readers (median of three), distance from the listed time: within 1 s in {(late <= 1).sum()}, within 2 s in {(late <= 2).sum()}, largest {late.max():.1f} s")
 d = (C.author_pitch - C.my_middle).dropna()
 print(f"author's pitch minus my middle pitch in the {len(d)} calls my finder has: within 0.5 Hz after one constant ({d.median():.2f} Hz) in {((d - d.median()).abs() <= 0.5).sum()}")
 print("not here:", "; ".join(f"row {r.row} {r.source_file} {r.start_s:.0f} s, starts elsewhere" for r in C[~C.here].itertuples()))
@@ -116,13 +137,18 @@ M["year"] = M.date.str[:4].astype(int)
 M["hour"] = M.second_of_day // 3600
 rng = np.random.default_rng(0)
 more = M.groupby(["date", "hour"]).date.transform("size") > 1
-print(f"\n{len(M):,} calls on both lists")
+print(f"\n{len(M):,} calls on both lists = {len(M) / U.author2_calls.sum():.0%} of the author's and {len(M) / U.mine9_calls.sum():.0%} of mine; of mine by year",
+      ", ".join(f"{a} {b:.0%}" for a, b in (M.groupby("year").size() / U.groupby("year").mine9_calls.sum()).items()))
+print("  of the author's by year", ", ".join(f"{a} {b:.0%}" for a, b in (M.groupby("year").size() / U.groupby("year").author2_calls.sum()).items()))
 for col in ("my_start", "my_middle"):
     x = M[col] - M.author_pitch
     c = x.median()
     mixed = [((M[col] - M.groupby(["date", "hour"]).author_pitch.transform(lambda v: rng.permutation(v.to_numpy())) - c)[more].abs() <= 0.5).mean() for _ in range(20)]
     print(f"  {col}: {-c:.2f} Hz below the author's pitch; after that one constant {(x.sub(c).abs() <= 0.5).mean():.1%} within 0.5 Hz (author's calls of the same hour mixed up: {np.mean(mixed):.1%}); by year",
           ", ".join(f"{a} {-b:.2f}" for a, b in x.groupby(M.year).mean().items()))
+e = M.my_middle + rng.normal(0, 0.38, len(M))  # the middle pitch made as inexact as the start pitch (0.40 against 0.13 Hz for planted calls)
+x = e - M.author_pitch
+print(f"  my_middle with the start's error added: {(x.sub(x.median()).abs() <= 0.5).mean():.1%} within 0.5 Hz")
 y = (M.my_start - M.my_middle).groupby(M.year).mean()
 print("  my start minus my middle pitch, by year:", slope(y))
 
