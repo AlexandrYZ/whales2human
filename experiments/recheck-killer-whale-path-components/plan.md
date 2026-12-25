@@ -45,3 +45,7 @@ python -I experiments/recheck-killer-whale-path-components/check.py DIR
 ```
 
 The second implementation will calculate the components by averaging the two orders of changing speed and efficiency and independently verify trial exclusions, counts and date means. Recheck the additive identity and the equality of decisions. The inputs are CC BY-NC-ND 4.0 and stay private. Publish our code and derived summaries, with no source rows, positions, paths, bearings or location-level details. Course efficiency is sampled straightness and cannot resolve sub-grid motion or movement relative to the speaker.
+
+## Implementation note · 2026-12-25, before scoring
+
+Supplement 6 has the authors' five-minute row grid and no separate timestamps suitable for checking intervals. TS is a categorical field in this release. Consecutive rows refer to the published grid, with missing coordinates breaking coverage. Check the normalized match distance at 12 decimal places for a deterministic distance threshold and tie break in both implementations.
