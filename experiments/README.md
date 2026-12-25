@@ -54844,6 +54844,19 @@ python3 after.py $C/705 geometry-amar705.json --recorder AMAR705
 
 The commands for 2017-2018 and for the ten full days are in the [notes](accepted-again/course/notes.md). Expected: [score](accepted-again/course/score-amar705.txt), [2017-2018](accepted-again/course/score-season.txt), [ten days](accepted-again/course/score-ten-days.txt), [comparison](accepted-again/course/compare.txt), [after](accepted-again/course/after.txt), [part 2](accepted-again/hour/score.txt).
 
+## T-2861 Opposite-sign tempo calibration
+
+[Report](../theories/current/heterogeneous-tempo.md) · [Frozen plan](heterogeneous-tempo-plan.md) · [Program](heterogeneous_tempo.py) · [Aggregate result](heterogeneous-tempo-result.json) · [Independent SQL check](heterogeneous_tempo_check.py) · [Check output](heterogeneous-tempo-check.txt). Python 3.9.6, standard library and SQLite. Use the original [S19A](../SOURCES.md#s19a-retagged-deployment) CSV outside the repository, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`.
+
+```sh
+D="$HOME/whales2human-inputs/Assayag/roles.csv"
+python3 -B experiments/heterogeneous_tempo.py "$D" --out /tmp/heterogeneous-tempo.json
+python3 -B experiments/heterogeneous_tempo_check.py "$D" /tmp/heterogeneous-tempo.json
+cmp /tmp/heterogeneous-tempo.json experiments/heterogeneous-tempo-result.json
+```
+
+Expect 115 candidate triplets, 89 disjoint cases; 1 eligible date and 42 cases. Independent SQL matches the exact selected rows and all date support. Minimum four dates failed: simulations and leave-date-out sensitivity were not run; no manual step or relaxed thresholds.
+
 ## T-2854 When the moon rises
 
 [Result](../theories/failed/moonrise.md) · [plan](moonrise/plan.md) · [program](moonrise/moonrise.py), [sun and moon](moonrise/sky.py), [score](moonrise/results/score.txt), [cases](moonrise/results/cases.csv), [planted changes](moonrise/results/trials.txt) · [after the score](moonrise/after.py), [output](moonrise/results/after.txt) · [second count](moonrise/check.py), [output](moonrise/results/check.txt) · [reviewer's count](moonrise/review_check.py), [output](moonrise/results/review_check.txt) · [after the review](moonrise/after_review.py), [output](moonrise/results/after_review.txt). Python with NumPy and SciPy.
