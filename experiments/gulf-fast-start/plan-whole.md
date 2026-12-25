@@ -1,0 +1,36 @@
+# Plan of the second round: every minute around every encounter
+
+*02:43 UTC, 25 December 2026. Written after the first count and before any of the new sound was read.* @Tenischev with Claude Code (Claude Opus 5.6)
+
+**Why a second round.** The first count ([plan.md](plan.md), [score.txt](score.txt)) says "undecided". None of 71 fast callers goes down. But our rule asks for the same answer from calls that were sampled evenly, and only 30 encounters had such a fast call: one goes down and two are deep with an unknown way. After the count we compared like with like, without a vote ([deep.py](deep.py), [deep.txt](deep.txt)). Of the callers that are deep enough for an echo and whose way is known, 9 of 41 fast ones go down and 6 of 27 slower ones, 22% each. Below 10 m off Dominica it was 98% and 17%. This round puts both questions to sound that we have not read.
+
+**What is read** ([whole.py](whole.py)). For each of the 120 encounters every stretch of four minutes from 60 min before its first call to 60 min after its last one: 5,275 stretches, 350 hours. 1,423 stretches were read in the first round. Those inside these hours keep their calls, the others are new. For the third count of the first round a part of it was already searched for whales that leave the surface, an hour and more around one call of 87 encounters. No call was looked for there. The rules for clicks, calls, echoes and ways stay as they are in plan.md (rules 2 to 6), and so do the programs. Order: the deployment with the fewest stretches first. If the reading is not finished by 06:00 UTC, only the deployments that are complete count.
+
+## First question: which way do deep callers go?
+
+It needs no estimate of what we miss, because it only compares callers whose echo we hear.
+
+1. **Calls:** from the new stretches only, readable, with an echo and a known way (down, level or up).
+2. **A blind look** at the picture of each, in an order drawn by lot, mixed with a quarter as many calls without an echo. What the eye does not take for a call is left out.
+3. **Shares:** of the fast ones and of the slower ones that go down, over all calls. Limits from 10,000 resamplings of whole encounters, both kinds together.
+4. **"No tie"** if at least 10 encounters have such a fast caller, the upper 97.5% limit of the share of fast ones is below 2/3, and the lower 5% limit of the difference (fast less slower) is not above 0. **"A tie"** if the share of fast ones is 2/3 or more and the lower 5% limit of the difference is above 0. **"Open"** otherwise.
+
+## Second question: how many fast callers go down when every call has the same chance?
+
+5. **Calls:** all of all stretches, old and new. A long session and a short burst in these hours are now both heard.
+6. **Votes:** one for each encounter and kind, drawn by lot among the readable calls. Not the cleanest one, because quiet moments may be more common at the surface. The lot is the smallest SHA-256 of the name of the call, as in `20190701_163711@3144.2595`. The blind look (rule 7) follows, and if it finds no call the next one by lot takes its place, up to the fifth.
+7. **Verdict:** the table of plan.md, by the program and by the eye, with S by the same formula and the same hearing.csv. Because this is a second try, the limits are stricter: the upper limit is that of 98.75% (97.5% in the first round), and Fisher's p has to be .025 or less.
+
+## Both rounds together
+
+| Verdict | Condition |
+| --- | --- |
+| **Does not carry over** | the first question says "no tie", and the second "does not carry over", by the program and by the eye |
+| **Carries over** | the first question says "a tie", and the second "carries over" |
+| **Undecided** | anything else |
+
+**Our bet:** no tie, with 10% to 40% of the deep fast callers going down, and "does not carry over".
+
+**What this round cannot do.** The encounters are the same ones, so these are not other whales. The hours were chosen because the first look had heard something like a call there, which a long session makes more likely than a short burst. Within the hours everything counts alike.
+
+**Without a vote:** whether a whale leaves the surface around the new votes (by the program only), and the shares by place and season. A second program repeats both counts from the raw sound.
