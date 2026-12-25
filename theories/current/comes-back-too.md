@@ -2,7 +2,7 @@
 
 **Yes, by the rule fixed before the score, for days and for years.** Two named whales are photographed side by side off the Azores. On the later days on which one of them is photographed again within two weeks, a given side-by-side whale is photographed too, somewhere off the Azores, on about **33%** of them. For a whale that was there on the same first day but at least 8 km away it is **13%**. After eight months or more it is still **22% against 9%**.
 
-**So whales seen side by side often belong to the same lasting set of whales.** That such sets live off the Azores, and that their company fades slowly, [was measured before](#credit). New here are the comparison with a far whale of the same day, and the check that it holds when the first whale is seen 8 km or more from its first place.
+**So whales seen side by side often belong to the same lasting set of whales.** That such sets live off the Azores, and that their company fades slowly, [was measured before](#credit). New here are the comparison with a far whale of the same day, and the check that it holds when the first whale is seen 8 km or more from its first place. The two-week number alone does not show a lasting set ([note of 25 December](#two-notes-from-later-studies)).
 
 **"There that day" is not "beside it".** Over two weeks the side-by-side whale is also beside the first one more often. Over years we see no clear difference: once both are there, they are side by side about as often as two whales that were far apart (34% and 31%).
 
@@ -51,6 +51,13 @@ A **case** is one whale A on one first day, with at least one near and one far w
 | Verdict of the plan | YES | YES |
 
 Our [second program](../../experiments/comes-back-too/check.py) gives the counts of the first table, but it was written by the same agent and shares that unwritten order. The [reviewer's program](../../experiments/comes-back-too/review_check.py), written from the plan's text, gives those of the second table, and those of the first once DBUAC is read last. The plan also lists Rita Ferreira as a source. None of the rows from the Azores carries her name.
+
+## Two notes from later studies
+
+*Added 25 December 2026. Both studies are open pull requests of the same owner. No planned number and no verdict changes.*
+
+- **The factor of two hangs on how first days are weighed.** Our plan (rule 8) lets every first day count about alike, and the program does that. [#2828](https://github.com/DenisSergeevitch/whales2human/pull/2828) also let a first day count for as many whales as are seen again from it. Then near and far are 41% and 24% within two weeks, 23% and 12% over years. The difference stays above zero (+17, 97.5% range +5 to +30, and +11, +7 to +16). But near is only 1.7 and just under 2 times far, and our YES asks for at least twice. So with that other weight both would lose their plain YES.
+- **A two-week yes alone does not show a lasting group.** [#2857](https://github.com/DenisSergeevitch/whales2human/pull/2857) ran the same rule on named blue whales off the US West Coast, which are mostly described as living alone or in short company. Within two weeks they pass it too, though only just (23% against 7%). After 251 days or more they show no link (2.0% and 2.0%), where the sperm whales have 22% against 9%. So what speaks for a lasting set here is the number over years, not the one over two weeks.
 
 ## There the same day, or side by side?
 
