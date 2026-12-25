@@ -55602,6 +55602,9 @@ Expect `chances  191 days 20  started 0.115  expected 0.107` and `VERDICT NO`. T
 ## T-2564 · Company at the deep Gulf recorders
 [Report and commands](crowd-deep-gulf/README.md) · [Plan](crowd-deep-gulf/plan.md). Checked-in tables only, no audio. Expect -1.6% (-2.3 to -0.9) for each doubling.
 
+## T-2564 · Can counting make fast clicks in company?
+[Report and commands](lost-slow-whales/README.md) · [Plan](lost-slow-whales/plan.md). Checked-in tables, no audio needed. Expect -0.28 to -0.74% without a link and "STANDS", then up to -1.6% in `after.py`.
+
 ## T-2642 Largest hidden effect
 
 [Result](../theories/current/largest-hidden-effect.md) · [plan](largest-hidden-effect/plan.md) · [program](largest-hidden-effect/limit.py), [output](largest-hidden-effect/output.txt), [counts before the score](largest-hidden-effect/structure.txt), [trial on planted answers](largest-hidden-effect/made-up.txt), [the same with more dates](largest-hidden-effect/more.txt) · [second count](largest-hidden-effect/check.py), [output](largest-hidden-effect/check.txt) · [after the score](largest-hidden-effect/after.py), [output](largest-hidden-effect/after.txt) · [review](largest-hidden-effect/review_check.py), [output](largest-hidden-effect/review_check.txt), [its made-up whales](largest-hidden-effect/review_artefact.py), [output](largest-hidden-effect/review_artefact.txt) · [after review](largest-hidden-effect/after_review.py), [output](largest-hidden-effect/after_review.txt).
