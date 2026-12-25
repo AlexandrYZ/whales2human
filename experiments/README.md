@@ -190,6 +190,19 @@ python3 -I experiments/s299r-post-buzz-kinematic-effort/check.py --data-dir "$D"
 
 Expect `VERDICT: NOT_SUPPORTED`, `3,016` strictly pre-exposure deduplicated trains (`12` day-clusters), `P1: ln(odba_rms)` `rel=-0.199%` (`p_cl=0.4648`, `p_sh=0.5170`), `S1: fluken/duration` `-0.077%`, and `check.py PASSED` (`5` evaluations, max abs diff `7.172e-14 < 1e-9`).
 
+## T-2928 · Depth-controlled final-ascent click-pace ramp across 7 regions (S429C)
+
+[Results](../theories/failed/s429c-ascent-click-deceleration.md) · [Plan](s429c-ascent-click-deceleration/plan.md) · [Scorer](s429c-ascent-click-deceleration/score.py) · [Independent stdlib check](s429c-ascent-click-deceleration/check.py).
+Requires Python 3.11+ with NumPy (`score.py`) and pure Python stdlib (`check.py`), plus pinned external `clall.txt` and `ListOfTagsUsed.txt` (`S429C`) in `$D` (seed `20261224`):
+
+```sh
+python3 -I experiments/s429c-ascent-click-deceleration/score.py --self-test
+python3 -I experiments/s429c-ascent-click-deceleration/score.py --data-dir "$D" --json-out "$D/t2928.json"
+python3 -I experiments/s429c-ascent-click-deceleration/check.py --data-dir "$D" --score-json "$D/t2928.json"
+```
+
+Expect `VERDICT: NOT_SUPPORTED`, `109` listed tags / `639` dives / `308,421` intervals, `P1` `b_tag=-0.2772` (`p_tag=0.0498`, `p_shift=0.4491`), unadjusted `G1` `-0.0668` (`p_shift=0.0020`), and `check.py PASSED` (`4` cohorts + equal-region, max abs diff `1.041e-11 < 1e-9`).
+
 ## Paired delay
 
 [T-2665 result](../theories/failed/paired-delay.md) · [Frozen plan](paired-delay-plan.md) · [Japan archive replay](paired-delay-archive.md)
