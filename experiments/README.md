@@ -55389,7 +55389,7 @@ It compares the tables with paces, pulses, slow clicks and depths that others pu
 python3 check.py findings
 ```
 
-**Do two recorders agree on a depth?** Two of them lay 280 m apart for three weeks and heard the same whales. Seconds, with numpy, pyarrow and the files of both from [the release](https://github.com/lemonleks/whales2human/releases/tag/whale-minutes) in a folder CLICKS. Expect [this](whale-minutes/two.txt):
+**Do two recorders agree on a depth?** Two of them lay side by side for three weeks and heard the same whales. Seconds, with numpy, scipy, numba, pyarrow and the files of both from [the release](https://github.com/lemonleks/whales2human/releases/tag/whale-minutes) in a folder CLICKS. Expect [this](whale-minutes/two.txt):
 
 ```sh
 python3 check.py two CLICKS                   # needs BLE2018-384.parquet and BLE2019-705.parquet
