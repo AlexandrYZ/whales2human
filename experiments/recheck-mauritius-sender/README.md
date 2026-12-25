@@ -5,7 +5,7 @@
 The closest recent optical position to the measured acoustic direction recovered **174/275** release labels. The rhythm/recency rule recovered **187/275** on the same clicks. Direction was 4.73 percentage points lower. Of 107 disagreements, 47 favored direction and 60 favored timing. The [frozen plan](plan.md) required directional gains overall and in both files. Timing led in both files. There were sufficient disagreements overall and in all four scenes.
 
 | File/scene | Named, qualifying | Paired | Direction correct | Timing correct | Direction only | Timing only | Prior-click direction correct |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 081356/scene3 | 145 | 127 | 84 | 89 | 23 | 28 | 45 |
 | 081356/scene4 | 136 | 61 | 41 | 41 | 9 | 9 | 37 |
 | 085452/scene8 | 113 | 49 | 32 | 36 | 6 | 10 | 32 |
