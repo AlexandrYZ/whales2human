@@ -1,10 +1,9 @@
 """How many whales does our program find with an echo that cannot be one? The echo is sought some seconds too late, all else as published.
 
-    python3 late_echo.py find OUT.csv ECHO_CHECK_DIR NAME=tracks.pkl:clicks_dir [...] [--jobs N]     tracks of ../adeon/scan.py
-    python3 late_echo.py control ECHO_CHECK_DIR TABLE.csv NAME=tracks.pkl:clicks_dir [...]           25 recordings each, every real echo moved 4 s later
+    python3 late_echo.py find OUT.csv NAME=tracks.pkl:clicks_dir [...] [--jobs N]     tracks of ../adeon/scan.py
+    python3 late_echo.py control TABLE.csv NAME=tracks.pkl:clicks_dir [...]           25 recordings each, every real echo moved 4 s later
     python3 late_echo.py score OUT.csv TABLE.csv                                                    without the audio
 
-ECHO_CHECK_DIR: folder with echo_check.py of #2272, the check that the published depths went through.
 Asked by @GusevV1987 on #2559, whose own program finds 141 and 144 such whales beside 465."""
 import csv
 import pickle
@@ -20,6 +19,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent / "adeon"), str(HERE)]
 import elsewhere as E  # noqa: E402
 import lander  # noqa: E402
+from echo_check import LEAST, LIMIT, misfit  # noqa: E402
 
 LATE = 0.0, 4.0, 5.5, 7.0                                  # s. 0 has to give the published whales
 cand = lander.cand
@@ -38,7 +38,6 @@ def late(by):
 
 def one(job):
     name, file, d, cal, depth = job                        # d: the clicks, or the file that holds them
-    from echo_check import LEAST, LIMIT, misfit
     if isinstance(d, Path):
         with np.load(d) as q:
             d = q["d"]
@@ -80,8 +79,7 @@ def one(job):
     return rows
 
 
-def find(out, check, *sources):
-    sys.path.insert(0, check)
+def find(out, *sources):
     jobs, n = [], 4
     if "--jobs" in sources:
         k = sources.index("--jobs")
@@ -99,9 +97,8 @@ def find(out, check, *sources):
             f.flush()
 
 
-def control(check, table, *sources):
+def control(table, *sources):
     """would a steady echo at the wrong time be found at all? Move the real ones"""
-    sys.path.insert(0, check)
     pub = E.load(table)
     before, after = 0, dict.fromkeys(LATE, 0)
     for s in sources:
