@@ -3565,6 +3565,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-2732 · Weekends, magnetic storms and thunder in the Gulf](gulf-calendar/README.md)
 
+[T-2900 · A second quiet after sunset](dusk/README.md)
+
 [T-2802 · Before sunrise in the Gulf](twilight/README.md)
 
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
