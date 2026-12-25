@@ -35,7 +35,7 @@ Read on 25 December 2026, before the plan: readme files, data pages and papers.
 | Whale watching off the Azores: [MONICET](https://doi.org/10.14284/599), [Futurismo](https://doi.org/10.15468/6stn22) | nothing | the same clock in both | T-2777, T-2780 |
 | Observers on Chilean longliners (ASIPA) | nothing found | none, order only | T-2801 |
 
-The pages were found with one fixed search over the main branch and all 204 branches at hand: dataset DOIs, file names and folder names of these tables. Tables of photographs (Happywhale) are not judged: no page joins them by the hour. The statements on the survey pages were read through a search service, because the site answers scripts with an error.
+The pages were found with one fixed search over the main branch and the research branches at hand: dataset DOIs, file names and folder names of these tables. Tables of photographs (Happywhale) are not judged: no page joins them by the hour. The statements on the survey pages were read through a search service, because the site answers scripts with an error.
 
 ## What was already seen
 
@@ -59,7 +59,7 @@ The pages were found with one fixed search over the main branch and all 204 bran
 | Azores trips | 8,453 and 4,208 | | |
 | Chilean longliners | 1,168 notes of whales and dolphins with a time | | 544 dates |
 
-**Habits used, as printed.** Common dolphins: "highly consistent nocturnal activity patterns across sites and seasons" (Cohen 2023). Hawaii: *Stenella*, bottlenose or melon-headed, rough-toothed dolphins and pilot whales are heard far less by day (Ziegenhorn 2023). Type A clicks more by night (Alksne 2024, [Soldevilla 2010](https://doi.org/10.3354/ab00224)). Gulf: no print used for this table. *Stenella* as in Hawaii, Risso's dolphins by night as [off California](https://doi.org/10.1121/1.3257203) .
+**Habits used, as printed.** Common dolphins: "highly consistent nocturnal activity patterns across sites and seasons" (Cohen 2023). Hawaii: *Stenella*, bottlenose or melon-headed, rough-toothed dolphins and pilot whales are heard far less by day (Ziegenhorn 2023). Type A clicks more by night (Alksne 2024, [Soldevilla 2010](https://doi.org/10.3354/ab00224)). Gulf: no print used for this table. *Stenella* as in Hawaii, Risso's dolphins by night as [off California](https://doi.org/10.1121/1.3257586).
 
 ## Rule for the click tables
 
@@ -97,19 +97,32 @@ Azores legal time is one hour behind universal time in winter and equal to it in
 
 [results/trials.txt](results/trials.txt), 200 made-up tables a row, seed 7. The real dates and places are kept. Made-up animals click in bouts, four times as often in "their" half of the day. That half begins and ends at sunset and sunrise, moved by about an hour for each kind and 0.7 hours for each place at random.
 
-| Planted | Right answer in: Gulf | White-sided | Atlantic | Hawaii |
+| Planted: answer counted | Gulf | White-sided | Atlantic | Hawaii |
 | --- | ---: | ---: | ---: | ---: |
-TABLE
+| Nothing: "as assumed" | .80 | .76 | .89 | .97 |
+| Nothing: wrongly "off" | 0 | .01 | .01 | 0 |
+| 1 hour: "as assumed" | .23 | .33 | .45 | .19 |
+| 4 hours: "off", right to 2 h | .69 | .61 | .66 | .75 |
+| 5 hours: "off", right to 2 h | 1.00 | .94 | .98 | .99 |
+| 8 hours: "off", right to 2 h | .99 | .98 | 1.00 | 1.00 |
+| 10 hours: "off", right to 2 h | .99 | .93 | .94 | 1.00 |
+| Summer time: step found | .71 | .34 | .93 | .84 |
+| No summer time: wrongly a step | .02 | .05 | 0 | .03 |
+| Weak habit (twice as often), 5 hours: "off" | .94 | .84 | .98 | .98 |
+| Habit 2 h off the sun: wrongly "off" | .02 | .04 | .07 | .01 |
+| Habit moves 2 h with season: wrongly "off" | 0 | 0 | 0 | 0 |
+| A third of the places click by day: wrongly "off" | 0 | .01 | 0 | 0 |
+| All click the other way round: wrongly "off" | .06 | .15 | .17 | .03 |
 
 **What this means for the reading.**
 
 - Shifts of 5, 8 and 10 hours are found nearly always. A shift of 4 hours is found less often, and otherwise ends as "cannot tell".
 - **A shift of 1 hour cannot be found by the level.** It ends as "as assumed" or "cannot tell". So "as assumed" means "within about 2 hours". Only the summer time step can show one hour.
-- **The strongest rival is a habit that is off the sun by itself**, for example animals that are busiest before dawn. If every kind were off by 2 hours on average, the rule would call FALSEOFF of right Atlantic tables wrong. All those false calls are small shifts. One kind alone carries the Atlantic table, so the other kinds with a printed habit are reported beside it.
-- If a third of the places clicked by day, the answer is nearly always "cannot tell".
+- **The strongest rival is a habit that is off the sun by itself**, for example animals that are busiest before dawn. If every kind were off by 2 hours on average, the rule would call 7% of right Atlantic tables wrong. All those false calls are small shifts. One kind alone carries the Atlantic table, so the other kinds with a printed habit are reported beside it.
+- If a third of the places clicked by day, the answer is "cannot tell" in 83 to 89%, and wrongly "off" in at most 1%.
 - Animals that follow the clock and not the sun give the same answers. The level does not need the tie to the sun.
-- Ship surveys, two made-up crews per survey style: SHIPS.
-- Azores: AZ.
+- Ship surveys, 20 made-up crews each, who watch from about 7:30 to 17 h legal time, with 1% of the times mistyped: the right clock is named in 88%, none in 12%, the wrong one in none of 2,460. The same holds if the watch runs two hours later (84%).
+- Azores: the right clock is named in 76 to 82%, "cannot tell" otherwise, the wrong one in none of 800. A change of timetable by half an hour with the season was planted in one table of five.
 
 ## Which pages will be run again
 
