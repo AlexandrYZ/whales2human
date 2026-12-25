@@ -225,6 +225,7 @@ def cut_panel(data, full, fraction):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
+    parser.add_argument("--all-unexposed", action="store_true", help="post hoc 118-tag cohort")
     args = parser.parse_args()
     raw = load(args.source)
     original_rows = []
@@ -232,7 +233,11 @@ def main():
         original_rows.extend(opportunities(tag, times, depth, times[-1], earliest=8, completed_only=True))
     original = pd.DataFrame(original_rows, columns=COLUMNS)
     tags = set(original.tag)
-    data = {tag: pair for tag, pair in raw.items() if tag in tags}
+    data = raw if args.all_unexposed else {tag: pair for tag, pair in raw.items() if tag in tags}
+    if args.all_unexposed:
+        if len(data) != 118:
+            raise ValueError("Expected 118 unexposed tags in the pinned release")
+        print(f"Post hoc cohort: {len(data)} unexposed tags, {len(data) - len(tags)} added")
     print("Original cohort", compact(original))
     if (len(original), len(tags), original.date.nunique(),
         original[["tag", "anchor"]].drop_duplicates().shape[0]) != (13498, 104, 78, 788):
@@ -244,6 +249,8 @@ def main():
     parent = original.loc[original.minute.ge(EARLIEST), [*KEY, "label"]]
     rebuilt = full.loc[full.complete, [*KEY, "label"]]
     pd.testing.assert_frame_equal(parent.reset_index(drop=True), rebuilt.reset_index(drop=True))
+    if args.all_unexposed:
+        print("New-tag terminal minutes:", compact(full.loc[~full.tag.isin(tags)]))
     complete = show("Real complete-rest only", full.loc[full.complete])
     gain = complete[3, 0] / complete[2, 0]
     print(f"Parent relative Brier gain {gain:+.6f}")
@@ -291,7 +298,7 @@ def main():
         verdict = "material-change prediction fails under these masks"
     else:
         verdict = "material change unresolved"
-    print("Verdict:", verdict)
+    print("Post hoc application of frozen rule:" if args.all_unexposed else "Verdict:", verdict)
 
 
 if __name__ == "__main__":

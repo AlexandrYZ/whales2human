@@ -4,7 +4,8 @@ from array import array
 from bisect import bisect_right
 from collections import Counter, defaultdict
 import hashlib
-from math import isfinite
+from math import isfinite, sqrt
+from statistics import mean
 from pathlib import Path
 
 
@@ -83,18 +84,45 @@ def walk(marks, edge, first):
     return records
 
 
-def check(path):
+def cut_interval(date_panels):
+    # Two-sided 95% Student-t critical values for the observed group counts.
+    critical = {28: 2.048407142, 37: 2.026192463, 47: 2.011740514}
+    dates = set().union(*(set(panel) for panel in date_panels))
+
+    def contrast(panel, omitted=None):
+        kept = [row for date, row in panel.items() if date != omitted]
+        ref_yes, ref_n, complete_yes, complete_n = map(sum, zip(*kept))
+        return complete_yes / complete_n - ref_yes / ref_n
+
+    point = mean(contrast(panel) for panel in date_panels)
+    omissions = [mean(contrast(panel, date) for panel in date_panels) for date in sorted(dates)]
+    center = mean(omissions)
+    n = len(dates)
+    half = critical[n - 1] * sqrt((n - 1) / n * sum((v - center) ** 2 for v in omissions))
+    return point, point - half, point + half
+
+
+def check(path, all_unexposed):
     cohort = 0
     score_counts = Counter()
     cut_counts = defaultdict(Counter)
-    for marks_array in click_times(path).values():
+    added_counts = Counter()
+    added_rests = set()
+    terminal_rests = set()
+    cut_dates = defaultdict(lambda: defaultdict(lambda: [0, 0, 0, 0]))
+    for tag, marks_array in click_times(path).items():
         marks = sorted(set(marks_array))
         original = walk(marks, marks[-1], 8)
-        if not any(complete for _, complete in original.values()):
+        original_tag = any(complete for _, complete in original.values())
+        if not original_tag and not all_unexposed:
             continue
         cohort += 1
         late = {key: item for key, item in original.items() if key[1] >= 25}
         score_counts.update((complete, label) for label, complete in late.values())
+        terminal_rests.update((tag, anchor) for (anchor, _), (_, complete) in late.items() if not complete)
+        if not original_tag:
+            added_counts.update(label for label, _ in late.values())
+            added_rests.update((tag, anchor) for anchor, _ in late)
         for cut_percent in (50, 65, 80):
             edge = marks[0] + (cut_percent / 100) * (marks[-1] - marks[0])
             prefix = walk(marks, edge, 25)
@@ -113,6 +141,11 @@ def check(path):
                     raise ValueError(f"Incomplete label in complete rest at cut {cut_percent}")
                 counts[complete, reference] += 1
                 counts[label] += 1
+                date = cut_dates[cut_percent][tag[:8]]
+                date[0] += reference
+                date[1] += 1
+                date[2] += reference * complete
+                date[3] += complete
 
     complete_positive = score_counts[True, 1]
     complete_n = complete_positive + score_counts[True, 0]
@@ -123,6 +156,13 @@ def check(path):
     low, high = positives / total, (positives + unknown) / total
     observed = (cohort, complete_positive, complete_n, positives, total, unknown)
     expected = (104, 445, 5914, 445, 6298, 10)
+    if all_unexposed:
+        expected = (118, 445, 5914, 445, 6527, 15)
+        if added_counts != {0: 224, None: 5} or len(added_rests) != 1:
+            raise ValueError("Unexpected outcome counts among tags excluded by the frozen cohort")
+        if len(terminal_rests) != 3 or score_counts[False, 0] != 598 or score_counts[False, 1]:
+            raise ValueError("Unexpected total terminal interval or label counts")
+        print("Post hoc cohort adds 229 minutes in one rest: 224 negatives, 5 unknown")
     if observed != expected:
         raise ValueError(f"Independent observed counts {observed} differ from score.py {expected}")
     print(f"{cohort} tags, complete {complete_positive}/{complete_n} = {rate:.6f}")
@@ -134,6 +174,12 @@ def check(path):
         65: (242, 2583, 247, 3477, 242, 3163, 72),
         80: (316, 3346, 335, 5028, 316, 4612, 100),
     }
+    if all_unexposed:
+        expected_cuts = {
+            50: (152, 1189, 157, 2260, 152, 2033, 75),
+            65: (242, 2583, 247, 3605, 242, 3286, 77),
+            80: (316, 3346, 335, 5202, 316, 4781, 105),
+        }
     differences = []
     for percent, expected in expected_cuts.items():
         counts = cut_counts[percent]
@@ -149,10 +195,24 @@ def check(path):
         print(f"Cut {percent}% {selected_positive}/{selected_n} vs {full_positive}/{full_n}"
               f" = {difference:+.6f}; unknown {counts[None]}")
     print(f"Mean cut difference {sum(differences) / len(differences):+.6f}")
+    if all_unexposed:
+        checks = [
+            ([cut_dates[50]], ("+0.058369", "+0.016020", "+0.100719")),
+            ([cut_dates[65]], ("+0.025174", "+0.002686", "+0.047662")),
+            ([cut_dates[80]], ("+0.030043", "+0.008234", "+0.051852")),
+            (list(cut_dates.values()), ("+0.037862", "+0.017495", "+0.058229")),
+        ]
+        for (panels, expected), title in zip(checks, ("50%", "65%", "80%", "pooled")):
+            actual = tuple(f"{value:+.6f}" for value in cut_interval(panels))
+            if actual != expected:
+                raise ValueError(f"{title} independent interval {actual}, expected {expected}")
+            print(f"{title} independent cut estimate and interval", *actual)
     print("Independent counts and rate bounds agree")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
-    check(parser.parse_args().source)
+    parser.add_argument("--all-unexposed", action="store_true", help="post hoc 118-tag cohort")
+    args = parser.parse_args()
+    check(args.source, args.all_unexposed)
