@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-2256 · Search-click phase after a coda](../theories/current/coda-search-phase.md#replay) · [Frozen plan](recheck-coda-search-phase/plan.md). Rebuild the four spent Hawaiian click tables from pinned blobs. Expect 26 eligible opportunities, one matched shift and zero scorable interrupted pairs.
+
 [T-2846 · Watkins cross-pair ordinary track audit](watkins-track-crosscheck/README.md) · [Report](../theories/failed/watkins-track-crosscheck.md) · Full-match and [four-click prefix-only](watkins-track-crosscheck/README.md#four-click-prefix-follow-up) engineering gates failed on both main tapes; replay needs six pinned derived gzip tables only.
 
 [T-2873 · Peak spacing in paired recordings](../theories/failed/peak-spacing.md#replay) · [Plan](peak-spacing/plan.md) · [Results](peak-spacing/results.txt). Recount the 46 pairs with NumPy. Expect +0.2178 points and `retire`.
