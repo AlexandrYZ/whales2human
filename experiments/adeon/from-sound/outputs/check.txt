@@ -136,7 +136,7 @@ bent, depth, strangers                                             +0.092 (+0.05
 bent, depth, less                                                  +0.163 (-0.056, +0.365) widened x1.57 (-0.181, +0.481) | 2838 on 22 days, worth 6.5, 6 below 0, largest ble20200706 26% 
 bent, depth, range removed as on the page                          +0.232 (+0.038, +0.468) widened x1.57 (-0.073, +0.603) | 2849 on 22 days, worth 6.5, 7 below 0, largest ble20200706 26% 
 
-guide: after the first score: right-angled array with the arms of open #2986, own upright
+guide: after the first score: right-angled array with the arms of #2986, own upright
 guide, everyone in the recording: real                             -0.451 (-0.532, -0.380) widened x1.72 (-0.590, -0.329) | 1391 on 19 days, worth 5.1, 18 below 0, largest ble20200503 32% 69 recordings
 guide, everyone in the recording: less                             -0.383 (-0.483, -0.255) widened x1.72 (-0.555, -0.162) | 1391 on 19 days, worth 5.1, 16 below 0, largest ble20200503 32% 
 guide, other recordings only: real                                 -0.637 (-0.742, -0.442) widened x1.79 (-0.824, -0.287) | 1391 on 19 days, worth 4.2, 17 below 0, largest ble20200315 35% 69 recordings
@@ -156,9 +156,9 @@ bent paths, same whales and minutes, depth, same minute            +0.345 (+0.19
 bent paths, same whales and minutes, depth, strangers              +0.209 (+0.128, +0.335) widened x1.69 (+0.072, +0.422) | 4215 on 24 days, worth 6.8, 0 below 0, largest ble20200706 23% 
 bent paths, same whales and minutes, depth, less                   +0.135 (-0.041, +0.327) widened x1.69 (-0.162, +0.459) | 4215 on 24 days, worth 6.8, 9 below 0, largest ble20200706 23% 
 
-== After the first score: without the days marked `other` in open #2986 by @lemonleks
+== After the first score: without the days marked `other` in #2986 by @lemonleks
 
-base: 7 marked dates with whales, 32 recordings
+base: 5 marked dates with whales, 29 recordings
   pair-minutes on marked days 856 of 1438
 base without, everyone in the recording: real                      -0.409 (-0.514, -0.279) widened x1.84 (-0.602, -0.169) | 582 on 14 days, worth 6.6, 12 below 0, largest ble20200706 28% 46 recordings
 base without, everyone in the recording: less                      -0.309 (-0.440, -0.146) widened x1.84 (-0.551, -0.008) | 582 on 14 days, worth 6.6, 12 below 0, largest ble20200706 28% 
@@ -166,18 +166,18 @@ base without, others in the recording: real                        -0.348 (-0.46
 base without, others in the recording: less                        -0.267 (-0.388, -0.072) widened x1.93 (-0.501, +0.108) | 551 on 14 days, worth 6.1, 7 below 0, largest ble20200706 30% 
 base without, other recordings only: real                          -0.411 (-0.563, -0.187) widened x1.78 (-0.680, -0.011) | 582 on 14 days, worth 6.9, 11 below 0, largest ble20200615 22% 46 recordings
 base without, other recordings only: less                          -0.495 (-0.649, -0.290) widened x1.78 (-0.769, -0.129) | 582 on 14 days, worth 6.9, 11 below 0, largest ble20200615 22% 
-random courses, everyone in the recording: mean -0.007 sd 0.161, as low as the real value: p = 0.0035 (2000 draws)
-random courses, other recordings only: mean -0.004 sd 0.190, as low as the real value: p = 0.0110 (2000 draws)
-base without, depth, same minute                                   +0.429 (+0.208, +0.824) widened x1.81 (+0.029, +1.142) | 3076 on 18 days, worth 4.6, 1 below 0, largest ble20200706 32% 
-base without, depth, range removed                                 +0.138 (+0.045, +0.418) widened x1.81 (-0.030, +0.643) | 3076 on 18 days, worth 4.6, 6 below 0, largest ble20200706 32% 
-base without, depth, matched                                       +0.417 (+0.199, +0.791) widened x1.81 (+0.022, +1.093) | 3061 on 18 days, worth 4.6, 2 below 0, largest ble20200706 32% 
-base without, depth, strangers                                     +0.244 (+0.163, +0.521) widened x1.81 (+0.097, +0.745) | 3061 on 18 days, worth 4.6, 1 below 0, largest ble20200706 32% 
-base without, depth, less                                          +0.173 (-0.103, +0.416) widened x1.81 (-0.326, +0.612) | 3061 on 18 days, worth 4.6, 5 below 0, largest ble20200706 32% 
-base without, depth, range removed as on the page                  +0.146 (+0.052, +0.433) widened x1.81 (-0.025, +0.663) | 3076 on 18 days, worth 4.6, 4 below 0, largest ble20200706 32% 
+random courses, everyone in the recording: mean -0.008 sd 0.162, as low as the real value: p = 0.0035 (2000 draws)
+random courses, other recordings only: mean -0.005 sd 0.191, as low as the real value: p = 0.0090 (2000 draws)
+base without, depth, same minute                                   +0.428 (+0.204, +0.861) widened x1.78 (+0.028, +1.200) | 3079 on 19 days, worth 4.6, 1 below 0, largest ble20200706 32% 
+base without, depth, range removed                                 +0.137 (+0.044, +0.448) widened x1.78 (-0.029, +0.690) | 3079 on 19 days, worth 4.6, 6 below 0, largest ble20200706 32% 
+base without, depth, matched                                       +0.416 (+0.194, +0.832) widened x1.78 (+0.019, +1.159) | 3064 on 19 days, worth 4.6, 2 below 0, largest ble20200706 32% 
+base without, depth, strangers                                     +0.248 (+0.167, +0.550) widened x1.78 (+0.103, +0.788) | 3064 on 19 days, worth 4.6, 1 below 0, largest ble20200706 32% 
+base without, depth, less                                          +0.168 (-0.090, +0.420) widened x1.78 (-0.293, +0.618) | 3064 on 19 days, worth 4.6, 5 below 0, largest ble20200706 32% 
+base without, depth, range removed as on the page                  +0.145 (+0.051, +0.461) widened x1.78 (-0.023, +0.707) | 3079 on 19 days, worth 4.6, 4 below 0, largest ble20200706 32% 
 base only the marked days, everyone in the recording: real         -0.405 (-0.591, -0.326) widened x4.21 (-1.187, -0.072) | 856 on 4 days, worth 2.3, 4 below 0, largest ble20200503 49% 17 recordings
 base only the marked days, other recordings only: real             -0.575 (-0.771, -0.403) widened x4.93 (-1.543, +0.276) | 856 on 4 days, worth 2.2, 4 below 0, largest ble20200503 51% 17 recordings
 
-guide: 7 marked dates with whales, 32 recordings
+guide: 5 marked dates with whales, 29 recordings
   pair-minutes on marked days 786 of 1391
 guide without, everyone in the recording: real                     -0.456 (-0.583, -0.345) widened x1.65 (-0.666, -0.272) | 605 on 15 days, worth 6.9, 14 below 0, largest ble20200615 23% 52 recordings
 guide without, everyone in the recording: less                     -0.347 (-0.500, -0.211) widened x1.65 (-0.600, -0.123) | 605 on 15 days, worth 6.9, 13 below 0, largest ble20200615 23% 
@@ -185,14 +185,14 @@ guide without, others in the recording: real                       -0.356 (-0.47
 guide without, others in the recording: less                       -0.280 (-0.416, -0.091) widened x1.73 (-0.516, +0.047) | 559 on 15 days, worth 6.5, 10 below 0, largest ble20200706 24% 
 guide without, other recordings only: real                         -0.470 (-0.601, -0.305) widened x1.70 (-0.693, -0.190) | 605 on 15 days, worth 6.3, 13 below 0, largest ble20200615 26% 52 recordings
 guide without, other recordings only: less                         -0.516 (-0.648, -0.358) widened x1.70 (-0.740, -0.248) | 605 on 15 days, worth 6.3, 13 below 0, largest ble20200615 26% 
-random courses, everyone in the recording: mean +0.003 sd 0.159, as low as the real value: p = 0.0020 (2000 draws)
-random courses, other recordings only: mean -0.007 sd 0.179, as low as the real value: p = 0.0020 (2000 draws)
-guide without, depth, same minute                                  +0.314 (+0.089, +0.707) widened x1.69 (-0.066, +0.977) | 1729 on 18 days, worth 4.4, 3 below 0, largest ble20200706 42% 
-guide without, depth, range removed                                +0.190 (+0.039, +0.532) widened x1.69 (-0.064, +0.766) | 1729 on 18 days, worth 4.4, 5 below 0, largest ble20200706 42% 
-guide without, depth, matched                                      +0.305 (+0.087, +0.690) widened x1.68 (-0.061, +0.953) | 1723 on 18 days, worth 4.4, 3 below 0, largest ble20200706 42% 
-guide without, depth, strangers                                    +0.180 (+0.104, +0.371) widened x1.68 (+0.052, +0.501) | 1723 on 18 days, worth 4.4, 2 below 0, largest ble20200706 42% 
-guide without, depth, less                                         +0.125 (-0.143, +0.460) widened x1.68 (-0.325, +0.689) | 1723 on 18 days, worth 4.4, 8 below 0, largest ble20200706 42% 
-guide without, depth, range removed as on the page                 +0.200 (+0.043, +0.545) widened x1.69 (-0.064, +0.782) | 1729 on 18 days, worth 4.4, 6 below 0, largest ble20200706 42% 
+random courses, everyone in the recording: mean +0.001 sd 0.155, as low as the real value: p = 0.0010 (2000 draws)
+random courses, other recordings only: mean -0.007 sd 0.179, as low as the real value: p = 0.0015 (2000 draws)
+guide without, depth, same minute                                  +0.314 (+0.089, +0.710) widened x1.69 (-0.066, +0.982) | 1729 on 18 days, worth 4.4, 3 below 0, largest ble20200706 42% 
+guide without, depth, range removed                                +0.191 (+0.039, +0.535) widened x1.69 (-0.065, +0.771) | 1729 on 18 days, worth 4.4, 5 below 0, largest ble20200706 42% 
+guide without, depth, matched                                      +0.305 (+0.086, +0.693) widened x1.68 (-0.063, +0.957) | 1723 on 18 days, worth 4.4, 3 below 0, largest ble20200706 42% 
+guide without, depth, strangers                                    +0.183 (+0.106, +0.376) widened x1.68 (+0.054, +0.507) | 1723 on 18 days, worth 4.4, 2 below 0, largest ble20200706 42% 
+guide without, depth, less                                         +0.122 (-0.146, +0.459) widened x1.68 (-0.329, +0.689) | 1723 on 18 days, worth 4.4, 8 below 0, largest ble20200706 42% 
+guide without, depth, range removed as on the page                 +0.201 (+0.043, +0.549) widened x1.69 (-0.065, +0.788) | 1729 on 18 days, worth 4.4, 6 below 0, largest ble20200706 42% 
 guide only the marked days, everyone in the recording: real        -0.448 (-0.605, -0.362) widened x4.31 (-1.123, -0.079) | 786 on 4 days, worth 2.3, 4 below 0, largest ble20200503 50% 17 recordings
 guide only the marked days, other recordings only: real            -0.712 (-0.811, -0.606) widened x5.03 (-1.210, -0.176) | 786 on 4 days, worth 2.2, 4 below 0, largest ble20200315 51% 17 recordings
 
@@ -207,11 +207,11 @@ published without, others in the recording: less                   -0.348 (-0.47
 published without, other recordings only: real                     -0.468 (-0.587, -0.042) widened x1.98 (-0.704, +0.375) | 368 on 15 days, worth 3.1, 10 below 0, largest ble20200615 51% 40 recordings
 published without, other recordings only: strangers                +0.065 (-0.040, +0.094) widened x1.98 (-0.142, +0.122) | 368 on 15 days, worth 3.1, 4 below 0, largest ble20200615 51% 
 published without, other recordings only: less                     -0.533 (-0.667, -0.038) widened x1.98 (-0.798, +0.445) | 368 on 15 days, worth 3.1, 10 below 0, largest ble20200615 51% 
-published without, depth, same minute                              +0.359 (+0.138, +0.853) widened x1.80 (-0.038, +1.249) | 1676 on 19 days, worth 4.8, 3 below 0, largest ble20200706 33% 
-published without, depth, range removed                            +0.045 (-0.060, +0.244) widened x1.80 (-0.144, +0.404) | 1676 on 19 days, worth 4.8, 7 below 0, largest ble20200706 33% 
-published without, depth, range removed as on the page             +0.060 (-0.020, +0.238) widened x1.80 (-0.083, +0.382) | 1676 on 19 days, worth 4.8, 7 below 0, largest ble20200706 33% 
-published without, depth, strangers                                +0.225 (+0.163, +0.381) widened x1.80 (+0.113, +0.505) | 1665 on 19 days, worth 4.8, 3 below 0, largest ble20200706 33% 
-published without, depth, less                                     +0.121 (-0.086, +0.506) widened x1.80 (-0.252, +0.815) | 1665 on 19 days, worth 4.8, 9 below 0, largest ble20200706 33% 
+published without, depth, same minute                              +0.359 (+0.137, +0.855) widened x1.80 (-0.040, +1.253) | 1676 on 19 days, worth 4.8, 3 below 0, largest ble20200706 33% 
+published without, depth, range removed                            +0.045 (-0.059, +0.244) widened x1.80 (-0.143, +0.404) | 1676 on 19 days, worth 4.8, 7 below 0, largest ble20200706 33% 
+published without, depth, range removed as on the page             +0.060 (-0.019, +0.239) widened x1.80 (-0.082, +0.382) | 1676 on 19 days, worth 4.8, 7 below 0, largest ble20200706 33% 
+published without, depth, strangers                                +0.226 (+0.164, +0.382) widened x1.80 (+0.113, +0.507) | 1665 on 19 days, worth 4.8, 3 below 0, largest ble20200706 33% 
+published without, depth, less                                     +0.120 (-0.088, +0.506) widened x1.80 (-0.255, +0.816) | 1665 on 19 days, worth 4.8, 9 below 0, largest ble20200706 33% 
 
 == Our whales beside those of the published tables
 recordings: mine 273, theirs 283, both 243; one turn 57.1 deg, mirror -1
@@ -440,5 +440,5 @@ without the marked days, everyone in the recording: real           low end -0.51
 without the marked days, everyone in the recording: less           low end -0.442 to -0.430, high end -0.151 to -0.135; 400,000 draws (-0.437, -0.145); widened x1.57 to 1.84: low end -0.551 to -0.508, high end -0.049 to -0.006
 without the marked days, other recordings only: real               low end -0.565 to -0.554, high end -0.199 to -0.179; 400,000 draws (-0.559, -0.190); widened x1.60 to 1.78: low end -0.677 to -0.646, high end -0.063 to -0.018
 without the marked days, other recordings only: less               low end -0.652 to -0.641, high end -0.305 to -0.289; 400,000 draws (-0.646, -0.294); widened x1.60 to 1.78: low end -0.770 to -0.736, high end -0.175 to -0.141
-without the marked days, depth, same minute                        low end +0.202 to +0.216, high end +0.814 to +0.868; 400,000 draws (+0.208, +0.833); widened x1.68 to 2.00: low end -0.021 to +0.072, high end +1.095 to +1.308
-without the marked days, depth, less                               low end -0.117 to -0.089, high end +0.408 to +0.432; 400,000 draws (-0.104, +0.422); widened x1.72 to 2.01: low end -0.383 to -0.276, high end +0.591 to +0.669
+without the marked days, depth, same minute                        low end +0.203 to +0.214, high end +0.806 to +0.871; 400,000 draws (+0.209, +0.845); widened x1.66 to 1.90: low end +0.006 to +0.060, high end +1.100 to +1.252
+without the marked days, depth, less                               low end -0.125 to -0.090, high end +0.401 to +0.432; 400,000 draws (-0.105, +0.420); widened x1.66 to 1.92: low end -0.394 to -0.277, high end +0.569 to +0.653

@@ -20,7 +20,7 @@ Rank and same-minute depth come back on the second program's full set of whales.
 | `score` | every planned row for the scored positions, by `final.py`, and whether it equals the first output. By nights, and once as "dates as on the pages" |
 | `course` | after the score: the same rank with plain least squares for the course |
 | `other` | upright fitted for seven parts of the season, echo height within 3 degrees, bent sound paths, also for the same whales and minutes; after the score: right-angled array |
-| `days` | after the score: without the days marked `other` in open [#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986) by @lemonleks, on our positions and on the published ones |
+| `days` | after the score: without the five days marked `other` in [#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986) by @lemonleks, on our positions and on the published ones. An earlier version of #2986 marked seven more, with one or two whales each. Our first output left those out too: every rank was the same, the depth differed in the third digit and the top of its widened interval was 1.14 instead of 1.20 |
 | `same` | the same whales in both sets of positions, the same pair-minutes with their places or ours, the published tables by our score program; after the score: pairs both have or only we have, and only our whales that keep the author's entry rule |
 | `alike` | after the score: every day alike, and without the three heaviest days, on both sets of positions |
 | `two` | the same whales from two landers, 28 October to 16 November 2019, and those to 4 November alone |
