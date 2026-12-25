@@ -49777,6 +49777,12 @@ Expect 35 cases, -0.030, p 0.1562 and `not shown`. The end of `checks.py` was ch
 
 <a id="watkins-table"></a>
 
+## T-2880 · Two hydrophone pairs tied the better pair at 39 of 60 coda starts on Watkins 84015
+
+[Report](../theories/failed/watkins-paired-starts.md) · [Replay](watkins-paired-starts/README.md) · [#2880](https://github.com/DenisSergeevitch/whales2human/pull/2880) · @eugeneasib
+
+Cross-pair support and pair 3–4 each matched 39/60 at 50 ms, with 40/360 shifted matches each. A simple union gave 44/60 and 56/360.
+
 ## Codas in the Watkins cuts
 
 [Results](watkins-table.md) · [rule](watkins-table/RULE.md) · [second rule](watkins-table/RULE2.md) · [readers](watkins-table/READERS.md) · [output](watkins-table.txt)
