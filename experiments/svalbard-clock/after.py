@@ -133,7 +133,7 @@ found = [[v for k, v in table[s].items() if score.hour_of(f) <= k < score.hour_o
 print('   the two months the authors checked in full: %d and %d heard hours of %d and %d in the table; the authors found 623 of 1,464 by hand and give 64%% for the program' % (
     sum(found[0]), sum(found[1]), len(found[0]), len(found[1])))
 print('   hypothetical, for the two counts only: if clicks were audible in as many hours of both halves and 64% of those hours were found in all,')
-print('      %.0f%% found around noon and %.0f%% around midnight would give 318 and 400' % (64 * 318 / 359, 64 * 400 / 359))
+print('      %.1f%% found around noon and %.1f%% around midnight would give 318 and 400' % (64 * 318 / 359, 64 * 400 / 359))
 print('   clock 1 hour behind UTC: %s' % show(score.odds(score.pick(*[(z := score.lay_out(table, score.MAIN, zone=-1)), z['season'] == 0]))))
 
 print('8. Asked for by a review of the first version')
@@ -173,7 +173,7 @@ pN, pM = .64 * 318 / 359, .64 * 400 / 359                    # no measured rates
 last = n - first
 share = np.minimum(1, h / (first * pN + last * pM))          # share of hours with audible clicks on a date, the same in both halves
 a, b = first * share * pN, last * share * pM
-print('   if %.0f%% of the hours were found around noon and %.0f%% around midnight on every date: ratio within dates %.2f' % (
+print('   if %.1f%% of the hours were found around noon and %.1f%% around midnight on every date: ratio within dates %.2f' % (
     100 * pN, 100 * pM, (a * (last - b) / n).sum() / ((first - a) * b / n).sum()))
 print('   but then at most %.0f hours of a full day would be found, and %d dates with %d heard hours have more' % (
     12 * (pN + pM), (h > first * pN + last * pM).sum(), h[h > first * pN + last * pM].sum()))
@@ -209,9 +209,12 @@ for g in (12, 24, 48):                                       # whole sequences a
     print('   sequences ended by %d hours as units: %s' % (g, show(r).replace('blocks', 'units')))
     print('      the longest, %s to %s, holds %d of %d heard hours; without it %s' % (
         score.EPOCH + score.dt.timedelta(hours=int(t[0])), score.EPOCH + score.dt.timedelta(hours=int(t[-1])), len(t), x.sum(), show(score.odds(w))))
+print('   all twelve ways to cut the day into two halves at a full hour of solar time, by the hour the first half starts:', ', '.join(
+    '%d h %.2f' % (k, score.odds(q, inside=(q['solar'] - k) % 24 < 12)['odds ratio']) for k in range(12)))
 share = h / (first * pN + last * pM)
-a, b = np.minimum(first, first * share * pN), np.minimum(last, last * share * pM)      # a half has no more hours than it has
-print('   the rates 57%% and 71%% again, but the 16 dates keep their heard hours, split in the same proportion as far as a half has room: ratio within dates %.2f' % (
+b = np.minimum(last, last * share * pM)                      # what the midnight half has no room for goes to the noon half
+a = h - b
+print('   the same rates, but the 16 dates keep all their heard hours, split as near to that proportion as twelve hours in a half allow: ratio within dates %.2f' % (
     (a * (last - b) / n).sum() / ((first - a) * b / n).sum()))
 
 if len(sys.argv) > 2:                       # one row per solar day of Eastern Fram Strait, enough to recompute the main number

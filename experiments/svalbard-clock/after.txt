@@ -53,7 +53,7 @@
    sunlit share of the recorded hours, August to October only: 45.9%; spring days without a heard hour: 115
    the two months the authors checked in full: 372 and 30 heard hours of 720 and 744 in the table; the authors found 623 of 1,464 by hand and give 64% for the program
    hypothetical, for the two counts only: if clicks were audible in as many hours of both halves and 64% of those hours were found in all,
-      57% found around noon and 71% around midnight would give 318 and 400
+      56.7% found around noon and 71.3% around midnight would give 318 and 400
    clock 1 hour behind UTC: 0.65 (0.43 to 0.97), p = 0.037, 74 days, 25 blocks
 8. Asked for by a review of the first version
    counts alone, dates ignored: noon half against midnight half 0.77, sun up against sun down 1.11
@@ -70,7 +70,7 @@
    equinox 2018-09-23 01:54, declination should be 0: score.py -0.001, rougher formula 0.412
    equinox 2019-03-20 21:58, declination should be 0: score.py -0.002, rougher formula -0.297
    with the rougher formula 120 hours change season: 0.613 (0.375 to 0.99976), p = 0.0499, 74 days, 26 blocks
-   if 57% of the hours were found around noon and 71% around midnight on every date: ratio within dates 0.64
+   if 56.7% of the hours were found around noon and 71.3% around midnight on every date: ratio within dates 0.64
    but then at most 15 hours of a full day would be found, and 16 dates with 331 heard hours have more
 9. Asked for by three agents that checked the repaired text
    hours in the table on the eligible dates: 5217 of 5232; the only short date is 2018-09-08 with 9 hours (3 around noon), 2 heard
@@ -82,4 +82,5 @@
       the longest, 2016-08-29 17:00:00 to 2016-09-18 02:00:00, holds 247 of 718 heard hours; without it 0.52 (0.31 to 0.88), p = 0.019, 53 days, 20 blocks
    sequences ended by 48 hours as units: 0.59 (0.32 to 1.08), p = 0.061, 74 days, 11 units
       the longest, 2016-08-29 17:00:00 to 2016-10-11 13:00:00, holds 508 of 718 heard hours; without it 0.68 (0.35 to 1.35), p = 0.237, 33 days, 13 blocks
-   the rates 57% and 71% again, but the 16 dates keep their heard hours, split in the same proportion as far as a half has room: ratio within dates 0.58
+   all twelve ways to cut the day into two halves at a full hour of solar time, by the hour the first half starts: 0 h 1.15, 1 h 1.00, 2 h 0.93, 3 h 0.81, 4 h 0.74, 5 h 0.65, 6 h 0.59, 7 h 0.60, 8 h 0.66, 9 h 0.73, 10 h 0.76, 11 h 0.76
+   the same rates, but the 16 dates keep all their heard hours, split as near to that proportion as twelve hours in a half allow: ratio within dates 0.60
