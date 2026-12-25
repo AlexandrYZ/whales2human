@@ -4919,3 +4919,5 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-25 · [#2835](https://github.com/DenisSergeevitch/whales2human/pull/2835) · No discovery changed. Follow-up to [#1849](https://github.com/DenisSergeevitch/whales2human/pull/1849): expands `tools/run_checks.py` curated offline stdlib checks from 9 to 15 (`test_affected.py`, `test_cutoff_check.py`, `test_listener_family.py`, `test_prior_work_scan.py`, `test_recheck.py`, `test_who_was_asked.py`).
 
+2026-12-25 · [#2836](https://github.com/DenisSergeevitch/whales2human/pull/2836) · No discovery changed. Follow-up to [#1983](https://github.com/DenisSergeevitch/whales2human/pull/1983): adds read-only `check-tables` subcommand to `tools/ledger_pilot.py` and repairs 5 broken table rows on `main` (`theories/current/README.md` `T-1474` pipe-escape, same repair as [#2690](https://github.com/DenisSergeevitch/whales2human/pull/2690); `LOG.md` Open tracks detached `T-2051`; `SOURCES.md` `#1912`/`#2062`/`#294`). (`theories/failed/README.md` `T-2037` was already repaired on `main` by [#2764](https://github.com/DenisSergeevitch/whales2human/pull/2764).)
+
