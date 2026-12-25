@@ -1,4 +1,4 @@
-# Does a hunting whale hold back its slow clicks beside another? The planned test held, but most of its "whales" may not be sperm whales
+# T-2859 · Does a hunting whale hold back its slow clicks beside another? The planned test held, but most of its "whales" may not be sperm whales
 
 Male sperm whales make *slow clicks*, loud ones, one every 5 to 8 seconds, thought to be a signal to other whales. [T-2803](https://github.com/DenisSergeevitch/whales2human/pull/2803) by @1nkfox (open) saw at the entrance to the Gulf of Maine that a hunting whale with another near its direction makes about half as many. They found this after their score and called it a lead.
 
