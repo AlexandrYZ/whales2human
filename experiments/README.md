@@ -330,6 +330,7 @@ Expect 5,000 replay rows (+0.497489% error saved), 1,136 restored (+0.821059%, 5
 
 [T-2582](../theories/failed/buzz-search.md) · [Plan](buzz-search/plan.md)
 · [Transfer](buzz-search/transfer.md) · [Archive checks](buzz-search/archives.md)
+· [Earlier-control selection and sensitivity audit](buzz-sham-coverage/README.md) ([#2726](https://github.com/DenisSergeevitch/whales2human/pull/2726); replays the pinned derived ledger only, stdlib).
 
 Use the authors' **clall.txt** link under Related Files in the
 [Marques supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd).
@@ -579,6 +580,14 @@ See the [projected collision replay](../theories/current/projected-clash.md#repl
 ## T-2683 · Same-wearer timing
 
 [T-2683 · Same-wearer spectral timing](spectral-self-timing/README.md) · [Evidence-gap result](../theories/current/spectral-self-timing.md) and [frozen plan](spectral-self-timing/plan.md).
+
+## T-2729 · Hunt depth by time
+
+[Result](../theories/current/hunt-clock.md) · [Plan](hunt-clock/plan.md) · [Sources, commands and limits](hunt-clock/README.md#replay)
+
+Run `python3 -I experiments/hunt-clock/check.py` with NumPy and SciPy.
+Expect `OK` without source files. With S429C and S06 v2, the fixed
+421-hunt replay gives +.125 against −.164 in random order.
 
 ## T-2524 Second voice
 
@@ -3259,6 +3268,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 [T-1985 · A long call to begin with](long-hello/README.md)
 
 [T-1993 · Lying on a side to look sideways](roll-to-look/README.md)
+
+[T-2731 · Clicks and the own echo of the surface](own-echo/README.md)
 
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
 
@@ -18793,7 +18804,7 @@ The script verifies all input SHA-256 digests, parses Table 1 (`S95T`), Table 3.
 
 ## Shared course
 
-Replay the [station-day leverage audit](../discoveries/shared-course-leverage.md) from the repository root with `python -I experiments/adeon/heading_leverage.py`. It uses three checked-in CSVs and the standard library. Expect 2,830 pair-windows on 31 station-days, with all 334 opposite-side windows at BLE.
+Replay the [station-day leverage audit](../discoveries/shared-course-leverage.md) from the repository root with `python -I experiments/adeon/heading_leverage.py`. It uses three checked-in CSVs and the standard library. Expect 2,830 pair-windows on 31 station-days, with all 334 opposite-side windows at BLE. The same audit on 2017-2018 has [its own folder](course-equal-days/README.md).
 
 [Shared course](../discoveries/shared-course.md) needs Python 3.11, numpy, scipy, numba, soundfile and matplotlib. Selecting, reading and tracking one deployment takes one to three hours on four cores and streams tens of gigabytes. The scores take a minute.
 
@@ -19264,6 +19275,7 @@ python3 experiments/unseen-turns/season.py write "$D"        # writes course-*.c
 
 ## Neighbours and the course of the group
 
+The score with every day alike has [its own folder](forecast-equal-days/README.md).
 [**T-1916 input audit and LISTEN check**](turn-audit/README.md) reproduces A, B and the three-season comparison independently. The 396 channel files below cover the first-season focal recordings. The older course also draws on 34 starts outside that list. The 90-minute lookback compares file starts.
 
 
@@ -53553,6 +53565,9 @@ python3 -I check_attack.py "$D" "$W" minutes.csv
 
 Expect -0.024 (-0.131 to +0.152), "NOT AS AT THE LANDER", and the saved outputs beside the programs. With the course over one hour `after.py` gives -0.196 (-0.407 to -0.006). The score takes a second, the made-up whales about two minutes for each part, `lander.py` two to three minutes, `after.py` about five. `check.py` is by a second agent, from the plan's text and the standard library only, and gives -0.0237. Two rows of `test.txt` are named "as at the lander"; the page explains why the row "first season" is the fairer one. Do not commit `minutes.csv`.
 
+## T-2715 · Shared depth by month
+
+[Result](../theories/failed/depth-by-month.md) · [Plan](depth-by-month/plan.md) · [Commands and expected output](depth-by-month/README.md). Six checked-in depth tables, no audio.
 ## T-2718 · Runs of days as one vote
 
 [Report and commands](days-in-a-row/README.md) · [Plan](days-in-a-row/plan.md). Checked-in tables only, no audio. `stays` in [`runs.py`](days-in-a-row/runs.py) joins neighbouring station-days into runs.
@@ -53618,6 +53633,9 @@ python3 -I experiments/voice-or-mover/review_power.py "$D/meerkats"       # abou
 
 Checksums are verified by `score.py`, `posthoc.py` and `review_power.py`, through the reader of `meerkat-control/score.py`. Expect `248    894   124   122.6   1.01 (0.92 to 1.11)  p 0.4079` and `PLANNED ANSWER: no`. Fixed seeds, no manual step.
 
+## T-1978 · Shared pace with body length taken out
+
+[Report and commands](pace-length-days/README.md) · [Plan](pace-length-days/plan.md). Checked-in tables only, no audio. Made-up whales on the real days, pairs and lengths.
 ## T-2630 · Global intra-train search acceleration and ensuing pause duration (`S429C`)
 
 [Plan](global-train-acceleration-pause/plan.md) · [Result](../theories/failed/global-train-acceleration-pause.md) · [#2630](https://github.com/DenisSergeevitch/whales2human/pull/2630). Keep the pinned [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) `clall.txt` and `ListOfTagsUsed.txt` in an external directory `$D`.
@@ -53892,6 +53910,27 @@ T-1606 scored again, a few seconds. Expect `0.035` and `0.007` against earlier m
 ```sh
 python3 -I experiments/photo-departures/rests.py "$C" experiments/labels-use/dives.csv
 ```
+
+## Clicks after an earthquake
+
+[Result](../theories/failed/quake-silence.md) · [plan](quake-silence/plan.md) · [inputs](quake-silence/inputs.md) · [program](quake-silence/quake.py), [reader](quake-silence/reader.py), [score](quake-silence/score.py), [output](quake-silence/score.txt) · before the score: [counts](quake-silence/counts.txt), [trials](quake-silence/trial.txt), [planted clicks](quake-silence/plant.txt) · after it: [checks](quake-silence/check.txt), [recount](quake-silence/recount.txt), [days needed](quake-silence/need.txt) · second agent: [program](quake-silence/verify.py), [output](quake-silence/verify.txt) · after the review: [program](quake-silence/later.py), [output](quake-silence/later.txt), [sound files behind every scored time](quake-silence/files.csv), [SHA-256 of those of the 18 earthquakes](quake-silence/sha256.csv). Python 3.12, numpy and scipy. `recount.py` needs the standard library only.
+
+From the tables in the repository, no download:
+
+```sh
+E=experiments/quake-silence
+python3 -I $E/recount.py
+OMP_NUM_THREADS=1 python3 -I $E/score.py score $E
+OMP_NUM_THREADS=1 python3 -I $E/score.py trial $E
+OMP_NUM_THREADS=1 python3 -I $E/check.py show $E
+OMP_NUM_THREADS=1 python3 -I $E/verify.py tables
+OMP_NUM_THREADS=1 python3 -I $E/later.py power
+OMP_NUM_THREADS=1 python3 -I $E/later.py compare
+```
+
+Expect `MAIN all heard, 5 minutes  days 18 against 65  rate x 1.20 (0.90 to 1.61)  p 0.270  halving excluded`. `score.py trial` takes about two minutes, the rest up to a minute each. Fixed seeds, no manual step.
+
+The full chain reads about 2.6 GB from the public archive, takes over an hour and needs `ffmpeg`. The commands are in the [plan](quake-silence/plan.md#commands). `CAT` is a folder with the four earthquake tables, `WORK` an empty folder outside the repository. `later.py plant` and `later.py loudest` read the sound too. `python3 -I $E/files.py WORK`, after `quake.py index`, writes the list of files again. It reads only their heads, about a minute, and prints [files.txt](quake-silence/files.txt).
 
 ## Who calls
 
