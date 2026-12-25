@@ -1,0 +1,7 @@
+819 hunting whales with a known way, 298 with six or more pairs of a click and its echo
+at least 50% of the pairs real: 285 whales. Echo: upside down 53% of 4021, likeness 0.34. Another click just as loud, beside the echo: upside down 48% of 1178, likeness 0.37
+at least 80% of the pairs real: 195 whales. Echo: upside down 53% of 3154, likeness 0.33. Another click just as loud, beside the echo: upside down 49% of 823, likeness 0.36
+at least 90% of the pairs real: 112 whales. Echo: upside down 54% of 2114, likeness 0.34. Another click just as loud, beside the echo: upside down 48% of 462, likeness 0.36
+Fall of the loudness after the peak, 184 whales with at least 80% real pairs and an echo at 45 ms or more:
+  the click: % of the peak after 1, 2, 3, 5, 8, 12 ms: [1.7, 0.7, 0.9, 0.1, 0.0, 0.0]; 90% of the energy after 0.2 ms
+  its echo : % of the peak after 1, 2, 3, 5, 8, 12 ms: [25.5, 15.7, 12.5, 6.3, 3.4, 1.9]; 90% of the energy after 7.8 ms
