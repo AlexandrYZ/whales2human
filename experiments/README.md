@@ -56044,3 +56044,17 @@ python3 -I $E/synthetic.py "$D" 200        # the trials of the plan, about 45 mi
 ```
 
 Expect `lift  1.43  (1.23 to 1.66)` for near, `1.23  (1.05 to 1.45)` for far and `VERDICT  width: no answer | lasting: short`. The first four take one to four minutes each. Fixed seeds, no manual step. `synthetic.py` also prints its running time, which is left out of the committed file. Only the main table's checksum is enforced by the programs.
+
+## A whale's own hunting pace
+
+[T-2853](../theories/failed/own-pace.md) · [plan](own-pace/plan.md) · [program](own-pace/own_pace.py), [power](own-pace/power.txt), [score](own-pace/score.txt) · [second program](own-pace/second.py), [output](own-pace/second.txt) · [checks after the score](own-pace/after.py), [output](own-pace/after.txt)
+
+Python 3.11 or newer with numpy and openpyxl. Put four files in `$D`, outside the repository: the workbook of [S120](../SOURCES.md#s120-dominica-pulse-intervals), the photographs of [S1645B](../SOURCES.md#s1645b-dominica-sighting-records), the coda table of [S19A](../SOURCES.md#s19a-retagged-deployment) and `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) (417 MB). The program checks their SHA-256 and takes the names from [names.py](photo-names/names.py), unchanged.
+
+```sh
+python3 -I experiments/own-pace/own_pace.py "$D/IPI_dataset.xlsx" "$D/photographs.xlsx" "$D/S19A.csv" "$D/clall.txt" --score
+python3 -I experiments/own-pace/second.py "$D/IPI_dataset.xlsx" "$D/photographs.xlsx" "$D/S19A.csv" "$D/clall.txt"
+python3 -I experiments/own-pace/after.py "$D/IPI_dataset.xlsx" "$D/photographs.xlsx" "$D/S19A.csv" "$D/clall.txt"
+```
+
+Under a minute each. Expect `main: score -0.070, p 0.7089, own share 0.00 (0.00 to 0.55)` and `VERDICT NO`. Without `--score` the first program prints the counts and the power, with `--rehearse` the same path on names dealt at random. Fixed seeds, no manual step.
