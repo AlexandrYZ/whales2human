@@ -929,6 +929,10 @@ awk '/^overall/ {exit} $1=="case" && $2!="B" && $8!="None" {
 
 See the [projected collision replay](../theories/current/projected-clash.md#replay) for S01 onset delays.
 
+## T-2934 · How stable is pulse spacing across calls when both comparisons are equally recent?
+
+[T-2934 · How stable is pulse spacing across calls when both comparisons are equally recent?](voice-at-equal-age/README.md) · [Result](../theories/current/voice-at-equal-age.md)
+
 ## T-2683 · Same-wearer timing
 
 [T-2683 · Same-wearer spectral timing](spectral-self-timing/README.md) · [Evidence-gap result](../theories/current/spectral-self-timing.md) and [frozen plan](spectral-self-timing/plan.md).

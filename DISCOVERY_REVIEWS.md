@@ -4582,6 +4582,8 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · @Shalimov04 · [#2413](https://github.com/DenisSergeevitch/whales2human/pull/2413) · No discovery changed. [Tilt after a break in search clicks](theories/failed/restart-tilt.md) failed on five reused dates, including after the [post hoc wear check](theories/failed/restart-tilt.md#post-hoc-wear-check). This leaves the [coda finding with its compass caveat](theories/current/stillness.md) and progress checks unchanged.
 
+Reviewed 2026-12-25 in [#2934](https://github.com/DenisSergeevitch/whales2human/pull/2934) by @eugeneasib. No discovery changed. [T-2934 · How stable is pulse spacing across calls when both comparisons are equally recent?](theories/current/voice-at-equal-age.md) These comparisons reuse the selected pulse measurements and local directions in T-2686. They cannot establish identity. HEAR stays at 3/4.
+
 *Reviewed 2026-12-23 in [#1962](https://github.com/DenisSergeevitch/whales2human/pull/1962). No discovery changed. [One adjacent exchange](theories/failed/restart-exchange.md) can change two performance checks on reused records. Actual label errors and arrivals remain unverified. No progress check passed.*
 
 *Reviewed 2026-12-24 in [#2468](https://github.com/DenisSergeevitch/whales2human/pull/2468). No discovery changed and the progress bar is unchanged. [The published "accent" test](theories/failed/whale-accent.md) calls one whale on two days different in 23 of 47 comparisons. It is not in the discovery table. This does not show that whales lack an accent. Corrected the same day after a review: an effect of the day itself is not shown.*
