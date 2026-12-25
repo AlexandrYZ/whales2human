@@ -5,6 +5,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+2026-12-25 · @SeiOkami · [#3122](https://github.com/DenisSergeevitch/whales2human/pull/3122). No discovery changed. The [Gulf coda-gap timing audit](theories/failed/gulf-gap-clock.md) found 0 of 190 published forecast bouts with both echo-slope endpoint bins strictly after the second click. This limits a reused recorder-clock proxy.
+
 *Reviewed 2026-12-25 in [#2802](https://github.com/DenisSergeevitch/whales2human/pull/2802). Added [Before sunrise sperm whales go quiet at some recorders of the Gulf](discoveries/before-sunrise.md) to the discovery table. Seen in one archive, it held in frozen tests at S3 and S9, on mornings already in a table that hinted at it. At S6, the only place new in every way, a first vote passed, and a stricter one after the review of @sergey-nechaev failed: a step from night to day, no hole. One Atlantic recorder of eleven, BC, falls as well. It says when whales are heard, nothing about a listener, so no stage gains a check. The progress bar is unchanged.*
 
 *Reviewed 2026-12-24 in [#2731](https://github.com/DenisSergeevitch/whales2human/pull/2731). No discovery changed and the progress bar is unchanged. [A sperm whale does not keep its clicks off the echo of the surface](theories/failed/own-echo.md): a planned test on 115 tags, sharp and negative. It concerns one whale and its own echo, not a listener. Revised 2026-12-25: the test counts any later click near the echo, not only the next one as first written. The next click alone gives the same answer.*

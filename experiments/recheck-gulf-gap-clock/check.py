@@ -53,7 +53,7 @@ def install(connection, name, fieldnames, rows):
 
 
 def milliseconds(value):
-    return int(Decimal(value) * 1000)
+    return None if value is None else int(Decimal(value) * 1000)
 
 
 def bin_class(begin, cue):
