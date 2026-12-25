@@ -65,3 +65,11 @@ Scored once with the program of 0afb2362572 ([output](updown.txt)).
 ## Outcome of the third step, 25 December 2026, 17:17 UTC
 
 Scored once with the program of d84876b5ef0 ([output](crowd-score.txt)). **It does not rest on other animals:** -2.6% (-4.1 to -1.4) without the doubtful days, -2.3% with them. 6.5% of random choices of days give as strong a slope, so the kind of day is not shown to matter.
+
+## All three steps again with corrected kinds, planned on 25 December 2026, 17:50 UTC
+
+@DenisSergeevitch had found that days of one to three whales are often called `other` by chance. @lemonleks has [corrected that](https://github.com/DenisSergeevitch/whales2human/pull/2986#issuecomment-8072252632) at 17:26 UTC: such days are now open, unless JASCO marks pilot whales. Of our 71 days called `other` 18 are left. We had promised to score again if the kinds change.
+
+- **Same rules, same programs, new [`kinds.csv`](kinds.csv)** from commit 0410ed9497c of #2986. The first table, counts and scores are in [`first`](first).
+- **Counted before any score** ([scores](count.txt), [up and down](updown-count.txt), [company](crowd-count.txt)): for ten of the thirteen scores the doubtful days are the same or nearly so, since most of them have JASCO's mark too. "Down or up together" keeps its 11 doubtful days in the planned seasons and has 9 of 33 where it had 10 in 2018-2019. Depth in one recording leaves out 29 and 32% where it was 37 and 40%, the clicks in company 915 whales on 71 days where it was 1,030 on 102. So we expect little change.
+- **What will count:** these scores replace the first ones on every page. "Down or up" stays undecided unless test A of the second step gives the same answer with our vertical and with that of @lemonleks. Then it is that answer.
