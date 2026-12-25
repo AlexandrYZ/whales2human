@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-2937 · Seven dialogue forecasts](dialogue-seven-forecast/README.md) · [Report](../theories/current/dialogue-seven-forecast.md) · [Selection audit](dialogue-seven-forecast/selection-audit.md) · [Opener bounds](dialogue-seven-forecast/opener-bounds.md) · [Cross-export audit](dialogue-seven-forecast/opener-crosswalk.md) · [Conditional audit budget](dialogue-seven-forecast/opener-audit-budget.md) · [Immediate-transition crosswalk](dialogue-seven-forecast/transition-crosswalk.md) · [Repair issue crosswalk](dialogue-seven-forecast/repair-crosswalk.md) · [Adaptation support](dialogue-seven-forecast/adaptation-support.md) · [Triadic order and prospective design](dialogue-seven-forecast/triad-order.md). Negative family result, differential observed selection, conditional label bounds and agreement without acoustic validation. · [Three physical tags](dialogue-seven-forecast/tag-triad.md): one conditional date, 37 focal-ID windows, no movement score. · [AEON three-track and pace audit](dialogue-seven-forecast/aeon-neighbour.md): strict zero test, acoustic-only nearest gain zero.
+
 [T-2846 · Watkins cross-pair ordinary track audit](watkins-track-crosscheck/README.md) · [Report](../theories/failed/watkins-track-crosscheck.md) · Full-match and [four-click prefix-only](watkins-track-crosscheck/README.md#four-click-prefix-follow-up) engineering gates failed on both main tapes; replay needs six pinned derived gzip tables only.
 
 [T-2873 · Peak spacing in paired recordings](../theories/failed/peak-spacing.md#replay) · [Plan](peak-spacing/plan.md) · [Results](peak-spacing/results.txt). Recount the 46 pairs with NumPy. Expect +0.2178 points and `retire`.
@@ -344,6 +346,30 @@ Expect nine tests and first overall row beginning
 `verdict retire`. Errors are in metres. Use the case header for the
 per-call columns and the summary header for the aggregate rows.
 
+## Paired coast
+
+[T-2932 result](../theories/failed/paired-coast.md) · [Frozen plan](paired-coast-plan.md) · [Australian search](paired-coast-archive.md)
+
+Use the [paired swing download](#paired-swing) with the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external directory D. Hashes checked. Python 3.13.18, NumPy
+2.5.5 and SciPy 1.18.1. No manual matching.
+
+```sh
+python3 -I experiments/test_paired_coast.py
+python3 -I experiments/paired_coast.py "$D" > "$D/coast.txt"
+grep -E '^(summary pool |verdict)' "$D/coast.txt"
+awk '/^scenario / && $2!="main" {exit}
+     /^case / && $2!="A" {if ($6==0) {flag=$13; later+=($24!="[]")}
+                         else n[flag,$13]++}
+     END {print later,n["True","True"],n["True","False"],n["False","True"]}' "$D/coast.txt"
+```
+
+Expect five tests, first pool beginning `118 69 30 49 39 47 31 71 16`,
+seven reruns and `verdict retire`. The last line gives calls with later
+starts and counts of adjustments on both sides, at calls alone and
+earlier alone (`98 26 43 21`).
+
 ## Paired minimum
 
 [T-2658 result](../theories/failed/paired-minimum.md) · [Frozen plan](paired-minimum-plan.md) · [Gulf archive replay](paired-minimum-archive.md)
@@ -363,6 +389,31 @@ Expect seven tests and first overall row beginning
 `overall 102 49 48 16 54 32 0.100384599`, then eight reruns and
 `verdict retire`. Errors are in m/s. Use the case header for the
 per-call columns and the summary header for the aggregate rows.
+
+## Paired crossing
+
+[T-2935 result](../theories/failed/paired-crossing.md) · [Frozen plan](paired-crossing-plan.md) · [Peru archive check](paired-crossing-archive.md)
+
+Use the [paired swing download](#paired-swing) with the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external directory D. Hashes checked. Python 3.13.18, NumPy
+2.5.5 and SciPy 1.18.1. No manual matching.
+
+```sh
+python3 -I experiments/test_paired_crossing.py
+python3 -I experiments/paired_crossing.py "$D" > "$D/crossing.txt"
+grep -E '^(equal dates |verdict)' "$D/crossing.txt"
+awk '/^scenario/{if (++n>1) exit}
+     /^case / && $10=="True" {
+       d=substr($2,1,3); w=(d=="078"?1/6:(d=="090"?1/72:1/45))
+       p+=w*$15; x+=w*($26=="True"); s+=w
+     }
+     END {print p/s,x/s}' "$D/crossing.txt"
+```
+
+Expect four tests, first equal-date errors .09380 and .10865,
+six reruns and `verdict retire`. Among flagged cases the weighted
+baseline and observed frequency are .237931 and .0574713.
 
 ## Paired anchor
 
@@ -820,6 +871,10 @@ current and prior CSV lines, ticks, flags, burst, run, depth direction,
 histories, outcome and errors in the printed header order.
 
 
+## T-2936 · Can pulse-linked history reconstruct the missing direction of a coda?
+
+[T-2936 · Can pulse-linked history reconstruct the missing direction of a coda?](bearing-from-voice/README.md) · [Result](../theories/failed/bearing-from-voice.md)
+
 ## Paired speed change
 
 [T-2096 result](../theories/failed/paired-speed-change.md) · [Frozen plan](paired-speed-change-plan.md) · [Release inventory](paired-speed-change-archive.md)
@@ -904,6 +959,10 @@ awk '/^overall/ {exit} $1=="case" && $2!="B" && $8!="None" {
 
 
 See the [projected collision replay](../theories/current/projected-clash.md#replay) for S01 onset delays.
+
+## T-2934 · How stable is pulse spacing across calls when both comparisons are equally recent?
+
+[T-2934 · How stable is pulse spacing across calls when both comparisons are equally recent?](voice-at-equal-age/README.md) · [Result](../theories/current/voice-at-equal-age.md)
 
 ## T-2683 · Same-wearer timing
 
@@ -1525,6 +1584,51 @@ no trailing newline. Both programs should give SHA-256
 [Full audio replay](pace-on-new-nights/README.md) is optional. To
 redraw the [figure](pace-on-new-nights/distances.png) with Matplotlib
 (tested 3.11.2), run `python3 -I experiments/pace-on-new-nights/figure.py`.
+
+## What if both directions are wrong?
+
+[T-2933](../theories/failed/missing-candidate.md) ·
+[Plan](missing-candidate/plan.md) ·
+[Checks after scoring](missing-candidate/checks.md) ·
+[Data and credits](who-clicks/README.md)
+
+Run from the repository root with Python 3.12 (tested 3.12.10).
+The counts use only the standard library and the committed T-2686
+tables by @gulldan with Claude from [Rychen et al., WhaleSonic
+S09 v1.0](../SOURCES.md#s09-whalesonic), CC BY 4.0. Keep
+`voices.csv.gz`, `delays.csv.gz` and `decisive-A.csv.gz` and
+`decisive-B.csv.gz` in `experiments/who-clicks/` compressed.
+The programs check the hashes in the two plans. No sound download,
+training or manual decisions. The last command is optional and
+redraws the chart with Matplotlib (tested 3.11.2).
+
+```sh
+python3 -I experiments/missing-candidate/test.py
+python3 -I experiments/missing-candidate/run.py --details
+python3 -I experiments/missing-candidate/check.py
+python3 -I experiments/missing-candidate/overlap.py
+python3 -I experiments/missing-candidate/figure.py
+```
+
+Expect seven tests, parent counts 851/922 and 2,078/2,473 and two
+`retire` decisions. For 321 later queries and 163 distant readings
+expect 216/125 and 123/61 correct/false with the fixed tolerance.
+Respective ceilings at 10% false acceptance are 85 and 37.
+The simultaneous overlap and delay checks together keep 163 and
+86, with 110/62 and 71/29 correct/false.
+
+Each `case` gives the query line in the voices table (header 1),
+query receiver, I/J/K reference lines, night, lag in seconds,
+flags for I and K closer than 0.100 ms, angles ≥20° and passing
+the delay check. Then come absolute distances to I/J/K in
+thousandths of a millisecond and, for later queries, also thousandths
+of a second for pace and thousandths of a dB for level. With the
+first three distances i,j,k, a correct name needs i < j and i ≤ 100.
+A false match needs min(j,k) ≤ 100. Both programs hash these lines
+without the `case ` prefix, joined by LF without a final newline.
+
+- Later `bb7c6bacb4eb3bcb7419aea1444aed86b0d3e471d83fc45444e192ff5fcd07bb`
+- Distant `e1e2528a2ac22f61939a03c2b5e974e8067a514eaebfc91cd6d45da48c848c79`
 
 ## S09 wideband (`100 kHz`) click attribution and cross-buoy transfer
 
@@ -56876,4 +56980,14 @@ python3 -I $E/second.py $P
 ```
 
 About a minute in all. Expect `left  23, expected  28.6, ratio 0.81, p 0.426` and `VERDICT NOT SHOWN`. Without `--score` the first program prints the counts and the power. Fixed seeds, no manual step.
+
+## T-2930 · Forecast pace before knowing whether the track returns
+
+@khakhulin · [#2930](https://github.com/DenisSergeevitch/whales2human/pull/2930) · [Result](../theories/failed/forward-pace.md) · [Plan](forward-pace/plan.md) · [Replay and independent reconstruction](forward-pace/README.md#replay)
+
+Use the 13 pinned S-AEON tables already in the tree. Run the ten tests,
+forward score, one-to-one assignment, source audit and date comparison
+with the linked commands. Expect 386 forecasts, 165 matched outcomes
+and −0.273 points per check versus local history. Each date weighted
+equally gives +0.431. Neither interval excludes zero.
 
