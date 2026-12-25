@@ -38,7 +38,8 @@
 | Two uneven types | 68 | +.31 | .015 | 88% |
 | Two uneven types, without pieces | 56 | +.17 | .16 | 85% |
 
-- **The link leans on the even types.** Where a piece can be told from like pace, leaving pieces out changes nothing.
+- **Over all pairs the link leans on the 29 pieces of two even types.** Without them it halves. Without the 22 other pieces it stays at +.30.
+- **Among uneven types alone it is undecided.** There a piece can be told from like pace, and leaving out the 12 pieces takes the link from +.31 (p .015) to +.17 (p .16). *(Corrected after the second review: this page said that leaving pieces out changes nothing there.)*
 - **Pace working alike in all types does not fit well.** It would leave about +.32 in each of these rows. Uneven types of like pace that are no pieces keep apart, mean K +.44 (16 pairs), and even ones of like pace mix, +.17 (29 pairs).
 - **Pieces are not the calls that stand together either.** Of the 43 pairs that mix most freely 24 are pieces and 19 are not. Pieces of like pace still have a mean K of +.19, where 0 is free mixing.
 
