@@ -32,7 +32,7 @@ def endpoint(mark):
     return mark[0] + mark[1]
 
 
-def find_successor(anchor, marks, cutoff, label, overlaps):
+def find_successor(anchor, marks, cutoff, label, marked_margin):
     start = anchor[0]
     finish = endpoint(anchor)
     if finish is None or anchor not in marks:
@@ -52,11 +52,11 @@ def find_successor(anchor, marks, cutoff, label, overlaps):
     if len(matching) != 1:
         return "successor_collision", None
     successor = matching[0]
+    marked_margin.append(earliest - finish)
     stop = endpoint(successor)
     if stop is None:
         return "invalid_successor", None
     if earliest < finish:
-        overlaps.append(finish - earliest)
         return "successor_overlap", None
     if successor[2] not in ("BUZZ", "RC"):
         return "unknown_label", None
@@ -78,7 +78,7 @@ def recount(source):
         data = list(enumerate(records, 1))
 
     entries = []
-    overlaps = {"BUZZ": [], "RC": []}
+    boundaries = {"BUZZ": [], "RC": []}
     counts = {"empty_marks": 0, "duplicate_marks": 0, "nonfinite_start": 0}
     for group in GROUPS:
         for tag in group:
@@ -128,9 +128,12 @@ def recount(source):
                 key = (mark, target, opening, typical)
                 duplicate = key in seen
                 seen.add(key)
-                reason, gap = find_successor(mark, marks, cutoff, target, overlaps[target])
+                marked_margin = []
+                reason, gap = find_successor(mark, marks, cutoff, target, marked_margin)
+                if marked_margin:
+                    boundaries[target].append((reason, marked_margin[0]))
                 entries.append((locator, group[0][:-1], target, duplicate, reason, gap))
-    return sorted(entries), {key: value for key, value in counts.items() if value}, overlaps
+    return sorted(entries), {key: value for key, value in counts.items() if value}, boundaries
 
 
 def require(actual, expected, context):
@@ -165,7 +168,7 @@ def main():
     if len(sys.argv) != 2:
         raise SystemExit("usage: check.py SOURCE")
     source = Path(sys.argv[1])
-    entries, counts, overlaps = recount(source)
+    entries, counts, boundaries = recount(source)
     scorer = Path(__file__).with_name("score.py")
     with TemporaryDirectory(dir=source.resolve().parent) as private_directory:
         details = Path(private_directory) / "rows.json"
@@ -196,7 +199,19 @@ def main():
         }, f"{label} deletion bounds")
         pooled = claim["pooled"]
         print(f"{label}: {pooled['on_time']}/{pooled['n']} meet one second; {pooled['unresolved']} unresolved")
-        magnitudes = overlaps[label]
+        signed = boundaries[label]
+        within_ns = [(reason, gap) for reason, gap in signed if abs(gap) <= Fraction(1, 10**9)]
+        breakdown = Counter(
+            f"{reason}:{'zero' if gap == 0 else 'positive' if gap > 0 else 'negative'}"
+            for reason, gap in within_ns
+        )
+        print(f"  Shared marked boundary within 1 ns: {len(within_ns)}/{len(rows)}"
+              f" ({len(signed)} assessable); {dict(sorted(breakdown.items()))}")
+        other = [gap for _, gap in signed if abs(gap) > Fraction(1, 10**9)]
+        if other:
+            print(f"  Remaining marked margins: {len(other)},"
+                  f" {float(min(other)):.6g} to {float(max(other)):.6g} s")
+        magnitudes = [-gap for reason, gap in signed if reason == "successor_overlap"]
         if magnitudes:
             near_zero = sum(gap <= Fraction(1, 10**9) for gap in magnitudes)
             print(f"  Post-score diagnostic: {near_zero}/{len(magnitudes)} successor overlaps"
