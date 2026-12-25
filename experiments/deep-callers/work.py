@@ -11,5 +11,6 @@ HERE = pathlib.Path(__file__).resolve().parent
 work = pathlib.Path(sys.argv[1]); work.mkdir(parents=True, exist_ok=True)
 for p in (HERE.parent / "gulf-fast-start").glob("*.py"): (work / p.name).write_text(p.read_text().replace("197368", "200000"))
 for p in [*HERE.glob("*.py"), *HERE.glob("*.csv")]: shutil.copy(p, work / p.name)
-head = (HERE.parent / "gulf-fast-start" / "calls.csv").read_text().split("\n")[0]; (work / "calls.csv").write_text(head + "\n")     # second.py wants the calls of a first round here. There is one round only, so all calls are "new" to it: whole.csv
+for name in ("calls.csv", "recount.csv", "deep.csv"):               # second.py and recount_second.py want the tables of a first round here. There is one round only, so all calls are "new" to them: whole.csv
+    (work / name).write_text((HERE.parent / "gulf-fast-start" / name).read_text().split("\n")[0] + "\n")
 print(len(list(work.glob("*.py"))), "programs in", work)
