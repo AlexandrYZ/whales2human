@@ -20496,6 +20496,51 @@ The whale tracks come from `scan.py` and `lander.py` in `experiments/adeon`:
 | 2019-2020 | [`00844a82`](https://github.com/abarsegov/whales2human/tree/00844a82cb166eaed87282c846b0914141035193/experiments/adeon), one line changed so that a click at the very end of a file cannot run past it | #1254, only reformatted since |
 | 2017-2018 | [`b808e2b9`](https://github.com/abarsegov/whales2human/tree/b808e2b9855ab8cdf303548ad31ad4b5bcf1ae9f/experiments/adeon), for four files per recording at 8 kHz | [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522) |
 
+## T-2700 Recordings stored twice
+
+[Page](repeated-recordings.md). Python 3.11, six minutes, 42 bytes of each of 74,482 files:
+
+```sh
+cd experiments/repeated-recordings
+python3 check.py boem/audio/boem_ngomexpam/rockhopper/ > output.txt
+python3 order.py repeated.csv          # a second, from the list alone
+```
+
+**The bytes behind the lists**, half a minute:
+
+```sh
+python3 pins.py check          # or: pins.py check 100, for 100 files drawn at random
+```
+
+It fetches the first 42 bytes of all 3,636 files in our two lists and compares them with [their SHA-256](repeated-recordings/first-42-bytes.csv). Expect "3636 files: 3636 have the SHA-256 of the list, 3636 the length and MD5 of the sound of the list".
+
+For `check.py` expect 1,547 recordings stored more than once, all in `dep01_s7` and `dep04_s9`, and twelve files without a length or checksum. The program writes [the list of pairs](repeated-recordings/repeated.csv) anew. For the order expect 1,344 steps of about one hour back, 142 further back and 60 forward. It takes any folder with FLAC files in the bucket, and writes `repeated.csv` where it is started. 
+
+**T-2802 without the repeated files**, numpy, two minutes. The list of the hour files comes from the public bucket, a few seconds:
+
+```sh
+cd experiments/twilight
+G=../deep-gulf
+python3 names.py $G/positions.csv files.csv
+python3 ../repeated-recordings/without.py files.csv files-without.csv
+python3 deep.py $G/trains.csv.gz files-without.csv $G/positions.csv --real
+python3 places.py $G/trains.csv.gz files-without.csv $G/positions.csv
+python3 slope.py $G/trains.csv.gz files-without.csv $G/positions.csv
+```
+
+Expect "72901 files, 1547 taken out" and for the vote **-1% (-14 to +12)** ([outputs](repeated-recordings/twilight)). With `files.csv` the outputs are those of T-2802.
+
+**ADEON and AEON**, FLAC and WAV, a quick check first, one minute:
+
+```sh
+cd experiments/repeated-recordings
+mkdir quick && cd quick
+python3 ../east.py read aeon/audio/aeon5/aeon_aeon5_amar510.1-2-3-4.16000/ aeon/audio/aeon5/aeon_aeon5_amar501.1.512000/
+python3 ../east.py compare
+```
+
+Expect 22,370 FLAC and 639 WAV files, two files with the value 192 throughout, and for the two folders the checksums `6d44bff9e3c25231` and `2ae818eebd18231d`, as in [the output](repeated-recordings/east-coast.txt). All 4.5 million files took us an hour with four readers at once, each `read` with a part of the folders named in the output (put `adeon/audio/` or `aeon/audio/` before the name), then `sums` (five minutes) and `compare`. To repeat only the comparison of whole WAV files, put [`sums.csv`](repeated-recordings/sums.csv) beside `heads`.
+
 ## Slow clicks and hunting whales
 
 [Page](../discoveries/slow-click-listeners.md), [plan](slow-listeners/plan.md). **Without the audio**, five minutes with Python 3.11, numpy, scipy, numba and matplotlib:
