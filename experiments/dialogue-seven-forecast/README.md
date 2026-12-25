@@ -27,3 +27,14 @@ python3 -I "$E/selection_audit.py" "$INPUT_DIR/s19a.csv" > /tmp/selection-result
 python3 -I "$E/selection_recount.py" "$INPUT_DIR/s19a.csv" /tmp/selection-result.json
 ```
 Expected 361 and 263 (without sw061b00) matched opportunities, full case digests and count comparisons. Rapid focal outcomes retained 102/154 vs 165/207 other next marks. See audit for date intervals, limitations and exact output hashes.
+
+## Exact opener bounds and label tipping diagnostic
+
+[Report](opener-bounds.md) and [frozen plans](opener-bounds-plan.md). Same pinned source, frozen original models, 45 prefix-defined anchors; no fit on excluded labels.
+```sh
+python3 -I "$E/opener_bounds.py" "$INPUT_DIR/s19a.csv" > /tmp/opener-bounds.json
+python3 -I "$E/opener_bounds_check.py" "$INPUT_DIR/s19a.csv" /tmp/opener-bounds.json
+python3 -I "$E/opener_tipping.py" /tmp/opener-bounds.json > /tmp/opener-tipping.json
+python3 -I "$E/opener_tipping_check.py" /tmp/opener-bounds.json /tmp/opener-tipping.json
+```
+Expected all 8,192 completions positive conditional on original labels, +11.63% to +50.89% relative. Two adversarial retained H0→H1 evaluation-label changes can erase gain; conditional hypothetical, not a measured error. See report for limitations, independent checks and hashes.
