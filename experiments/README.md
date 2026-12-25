@@ -17832,6 +17832,10 @@ Expect 2,071 codas in 76 exchanges, p = .2926 for the largest of five and the ve
 [check.py](same-call/check.py) is the independent recount written from the plan alone. It needs pandas,
 takes 10 s and gives p = .2999.
 
+[History correction and direct checks](same-call/review.md#reproduction). Append `--cut-past` after `--score`
+to prevent future acceleration entering earlier activity. Expect 2,071 codas and p = .2588.
+The historical commands remain unchanged.
+
 ## Paired stay-down
 
 [T-325 report](../theories/failed/paired-stay.md) · [plan](paired-stay-plan.md) ·
