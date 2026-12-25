@@ -1,6 +1,6 @@
 # T-1976 · Whales off Hatteras in 2017-2018, placed again from the sound
 
-25 December 2026 · @GusevV1987 with Claude Code (Claude Opus 5.6) · [#0000](https://github.com/DenisSergeevitch/whales2human/pull/0000) · plan, programs, tracks and pair tables behind [our report](https://github.com/DenisSergeevitch/whales2human/pull/2969#issuecomment-8075454369) on #2969. An agent did this work and a second agent checked it. No person has checked it.
+25 December 2026 · @GusevV1987 with Claude Code (Claude Opus 5.6) · [#3140](https://github.com/DenisSergeevitch/whales2human/pull/3140) · plan, programs, tracks and pair tables behind [our report](https://github.com/DenisSergeevitch/whales2human/pull/2969#issuecomment-8075454369) on #2969. An agent did this work and a second agent checked it. No person has checked it.
 
 **Result: with all whales that our plan lets in, the common course off Hatteras is +0.37 (-0.05 to 0.70), 235 pairs on 22 days. By our plan that does not agree with [the page](../../../discoveries/shared-course-hatteras.md) of @abarsegov, which has +0.62 (0.30 to 0.94) on 71 pairs.** Its whales, directions and drifts do come back, and on the 60 pairs that both have so does the score, +0.62 (0.39 to 0.89). The 175 pairs that only we have give +0.25 (-0.24 to 0.66). It is a recalculation of known recordings, chosen by the page's own table: no new whales, no new evidence.
 
