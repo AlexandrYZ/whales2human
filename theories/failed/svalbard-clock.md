@@ -1,10 +1,10 @@
 # T-NEW · West of Svalbard, sperm whales are not heard more by day on the same date
 
-**The prediction failed, and the sign points the other way.** A 2024 paper compared the hours by eye. It read that, while day and night alternate, "most detections occurred during daylight" at its site west of Svalbard. We asked the same table a stricter question: on the **same date**, are whales heard more in the half of the day around noon than in the half around midnight? They were heard less, in 318 of 2,607 hours around noon and 400 of 2,610 around midnight. The odds ratio is **0.59 (0.39 to 0.89)**, p = .016.
+**The prediction failed, and the sign points the other way.** A 2024 paper compared the hours by eye. It read that, while day and night alternate, "most detections occurred during daylight" at its site west of Svalbard. We asked the same table a stricter question: on the **same date**, are whales heard more in the half of the day around noon than in the half around midnight? They were heard less, in 318 of 2,607 hours around noon and 400 of 2,610 around midnight. Compared within each date, the odds ratio is **0.59 (0.39 to 0.89)**, p = .016. The two counts alone give 0.77, because they pool dates on which whales were heard often, rarely or not at all.
 
 **Why the count pointed to daylight.** 51% of the hours with whales were sunlit, but so were 48% of all hours recorded, or 46% without the spring days, when no whale was heard. Whales were also heard most in September 2016, when the sun was still up more than half of the time. Had every date been even round the clock, 389 of the 718 hours with whales would have been sunlit. 364 were. The published share in daylight is right. It is not a sign of a daily habit.
 
-**How far to trust it.** Two autumns, each with its own recorder, 23 km apart, and 19 visits (24 hours without whales end a visit, a rule that stood in the program before the score but not in the text of the plan). The first autumn carries it (0.50). The second alone could go either way (0.86, 0.36 to 2.10). Split by sunlight, as in the paper, instead of by noon and midnight, the sign is the same but the range includes 1 (0.67, 0.42 to 1.07). Year, place and recorder cannot be told apart. The program behind the table also finds only about two thirds of the hours with whales, and we found no check of whether it finds as many around noon as around midnight. So we do not say that Arctic sperm whales prefer the night. We say that this record gives no reason to expect more of them by day than by night. Taken together, the two years do not fit twice the odds by day.
+**How far to trust it.** Two autumns, each with its own recorder, 23 km apart, and 19 visits (24 hours without whales end a visit, a rule that stood in the program before the score but not in the text of the plan; with 12 hours it would be 35 visits, with 48 hours 11). The first autumn carries it (0.50). The second alone could go either way (0.86, 0.36 to 2.10). Split by sunlight, as in the paper, instead of by noon and midnight, the sign is the same but the range includes 1 (0.67, 0.42 to 1.07). Year, place and recorder cannot be told apart. The program behind the table also finds only about two thirds of the hours with whales, and we found no check of whether it finds as many around noon as around midnight. So we do not say that Arctic sperm whales prefer the night. We say that this record gives no reason to expect more of them by day than by night. Taken together, the two years do not fit twice the odds by day.
 
 @GusevV1987 with Claude Code (Claude Opus 5.6) · PR number to be filled in · 25 December 2026 · [Plan](../../experiments/svalbard-clock/plan.md) · [Output](../../experiments/svalbard-clock/result.json) · [Second program](../../experiments/svalbard-clock/second.txt) · [After the score](../../experiments/svalbard-clock/after.txt) · [Commands](../../experiments/README.md#t-new-svalbard-clock) · [Checksums](../../experiments/svalbard-clock/inputs.sha256)
 
@@ -36,7 +36,7 @@ The rule fixed before the score reads: whole range below 1, **reversed**.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Hours with whales, 90 due in each if every date were even | 106 | 100 | 83 | 80 | 79 | 76 | 100 | 94 |
 
-The dip is shallow: 318 hours with whales around noon, 359 due, 11% fewer. It looks deeper as an odds ratio because only dates with some whales and some empty hours count.
+The dip is shallow: 318 hours with whales around noon, 359 due, 11% fewer. It looks deeper as an odds ratio, because odds lie further from 1 than shares do, and because only dates with some whales and some empty hours count.
 
 ## Attempts to break it
 
@@ -51,7 +51,7 @@ The dip is shallow: 318 hours with whales around noon, 359 due, 11% fewer. It lo
 
 **Chosen after the score** ([program](../../experiments/svalbard-clock/after.py), [output](../../experiments/svalbard-clock/after.txt)).
 
-- All numbers "due if every date were even" (389, 359, 90 and 58) and the table in steps of three hours. They explain the result and decide nothing.
+- All numbers "due if every date were even" (389, 359, 90, 58 and 11) and the table in steps of three hours. They explain the result and decide nothing.
 - Noon and midnight swapped at random in each block: p = .017. In 17 blocks whales were heard less around noon, in 7 more, in one equally.
 - Without each of the 19 visits in turn: 0.52 to 0.64, upper end up to 0.999. Two visits hold 415 of the 718 hours with whales, so few animals may stand behind this.
 - Whole visits as units instead of four-day blocks: 0.39 to 0.88.
@@ -74,7 +74,7 @@ The paper calls an hour night when the sun is below −24° and reports few dete
 
 **That was too simple.** After the score we opened the paper's figure 6. It shows about 11% night at both places. A limit of −12° would give 10% and 16% in the table, −24° gives none, so the figure was probably drawn with another limit than the one printed. We cannot tell which.
 
-It does not rescue the pattern. Below −12° whales were heard in 72 hours at Eastern Fram Strait, and 58 were due if every date were even. Below −18° it was 11 heard and 11 due. Few hours with whales are dark there because few hours are dark, 14% of those recorded.
+It does not rescue the pattern. Below −12° whales were heard in 72 hours at Eastern Fram Strait, and 58 were due if every date were even. Below −18° it was 11 heard and 11 due. Few hours with whales are dark there because few hours are dark: 14% of those recorded lie below −12°, 3.5% below −18°.
 
 ## What else changes between noon and midnight
 
@@ -100,7 +100,7 @@ Clicks are also not a count of whales. A single recorder cannot tell how many th
 | 02:27:40 | `fa4ff10fd` | Plan, program, made-up tables and error rates |
 | 02:28:19 | `d67b4e229` | Title and author order of the source corrected |
 | 02:31:18 | `f1cfa9097` | Steps that the second scorer found open are written out |
-| 02:31:25 | | The program scores the table once, the second program seven seconds later |
+| 02:31:18 to 02:31:25 | | The program scores the table once. The output of the second program follows seven seconds later |
 
 The scoring program did not change after the first commit. SHA-256 `8e29aae53bde071a3eef95c3de1838c8da8c604d60fc8d8c13874714777e72b8`. Known before the score: the text of the paper, which hours were recorded, and three values of the whale column (all 0). We opened figures 6 and 7 and the appendix only afterwards.
 
