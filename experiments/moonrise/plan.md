@@ -173,3 +173,17 @@ Nothing above was changed. Two programs were added, both after the score: [after
 python3 -I after.py BINS
 python3 -I check.py ATLANTIC_DIR SPERM_ZIP
 ```
+
+## Note after the review, 25 December 2026
+
+The text above is as it was before the score. These points in it are wrong or incomplete:
+
+- **Closest results.** Simonis 2017 is not only about another kind. The thesis also covers common dolphins, our control animal, and that part is a paper: [Simonis and others 2017](https://doi.org/10.3354/meps12247), with a term for before, during and after the moon is in the sky. Missing are [Merkens and others 2019](https://doi.org/10.3354/esr00960), [Barile and others 2021](https://doi.org/10.3354/meps13594) and [Shabangu and Yemane 2026](https://doi.org/10.3389/fevo.2026.1918874) on sperm whales and the moon. All are on the [result page](../../theories/failed/moonrise.md#earlier-work).
+- **Why a fifth.** The loss before sunrise in the Gulf lasts about half an hour, while this test averages two hours. A loss of 35% in the first half hour alone lowers our number by 9.5% and is mostly missed by the rule ([output](results/after_review.txt)).
+
+Added: [review_check.py](review_check.py), the count of a second agent from this text ([output](results/review_check.txt)), and [after_review.py](after_review.py), its points worked out again with our programs ([output](results/after_review.txt)).
+
+```sh
+python3 -I review_check.py ATLANTIC_DIR SPERM_ZIP DOLPHIN_ZIP    # about 10 minutes
+python3 -I after_review.py BINS                                  # about 10 minutes
+```
