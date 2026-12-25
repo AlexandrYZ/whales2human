@@ -93,3 +93,5 @@ python3 -I experiments/two-back/check.py "$D/S01/retag.csv" "$D/S04"
 ```
 
 `check.py` will be a separately written recount of every S04 scored row, its features and the verdict, using the frozen weights printed by `run.py`.
+
+**Dated note, 25 December 2026, after the run (the rules above are unchanged):** `check.py` was written to refit all three models from its own reading of the source files instead of reading `run.py`'s weights, so that it also checks the development rows and the placebo. The scorer printed `VERDICT: FAIL`; see [the result](../../theories/failed/two-back.md). The S04 wearer total over the 17 scored worksheets is 228 (the 274 above counts all 27 launch files). The rival sensitivity in `posthoc.py` was added after the result and is labelled post hoc.
