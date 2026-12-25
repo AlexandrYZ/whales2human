@@ -1,7 +1,10 @@
 """python3 test_pairs.py"""
 
+import pathlib
+import sys
 import unittest
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # for python3 -I
 import pairs
 
 
