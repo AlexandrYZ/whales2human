@@ -75,7 +75,7 @@ Commands, seeds, the fairer band, the sieve, the three answers and the second ch
 *25 December 2026, 03:15 Moscow time.*
 
 - **The expectation held for the discoveries and nearly for the rest:** one more study changes its planned verdict, T-2068. It was one of the slow ones. With it, 9 of 278 programs change, 3%.
-- **Slow programs whose band is not known came last.** 188 of them are not in the counts of the page.
+- **Slow programs whose band is not known came last.** 188 of them were not in the counts of the page then. They have run since, see the last note.
 - **The second check now has the t distribution for T-2068**, and leaves out each day or encounter for the two discoveries whose lower ends lie nearest to 0 or that rest on ten encounters ([hour.py](hour.py), [california.py](california.py)). This was decided after their fairer bands were known.
 - **A command that finishes with the usual band but runs out of time with the fairer one** is now counted as too slow and not as stopped.
 
@@ -85,3 +85,13 @@ Commands, seeds, the fairer band, the sieve, the three answers and the second ch
 
 - **The program that reads the commands forgot the folder at each new code block.** 27 commands of 16 programs rely on a `cd` from an earlier block of their page, so they had never been tried. [audit.py](audit.py) now carries the folder over and puts these blocks at the end of the list, so that the numbers of the others stay the same.
 - **Side by side** has no program that runs without its tracks. Its band is computed from the published table of days ([side.py](side.py)).
+
+## Corrected after review
+
+*25 December 2026, 10:24 Moscow time, after all results were known. Asked for by @DenisSergeevitch, @crimeacs and @abarsegov in [#2775](https://github.com/DenisSergeevitch/whales2human/pull/2775).*
+
+- **The README table had 24 rows, not 26.** I had counted its two header lines.
+- **Planned rules that failed are listed too.** The page had shown only rules that held. It now has every rule of the plans behind the discoveries that is judged by such a band and that a program printed here: 42 held, 18 not confirmed, one taken back ([planned.csv](planned.csv)). None turns.
+- **What became of the 303 slow commands.** All 303 commands that were too slow at 25 s were given 240 s. 48 of them ran both ways, 158 ran and have no band from 40 units or fewer, 5 stopped for a missing file or an error of their own, and 92 did not finish in 240 s either. When the page was first pushed, 241 of them had not had their turn yet, because the programs known to use such a band went first and the run was stopped there. The page did not say so clearly. The rest ran after the review by the same rules, and none of them changes a planned verdict.
+- **Added:** sign flips for T-2068, and how the t interval does when a few days are far larger than the rest ([coverage.txt](coverage.txt)), and a word on test 2 of shared pace, whose days weigh very unequally ([weights.py](weights.py), [output](weights.txt)). Its row stays, as chosen by the same rule as the others.
+

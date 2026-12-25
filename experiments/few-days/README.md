@@ -1,13 +1,13 @@
 # Which verdicts rest on a band from a few redrawn days that is too narrow?
 
-**Three of the studies I could check. Two of the pages had already taken their verdict back in words, the third had not.** Many tests here draw 5 to 15 days again and again to get a 95% band. With so few days the band is too narrow: made-up worlds show that it holds the truth in 83% of cases with five days and 89% with nine. I ran 278 published programs with fairer bands. In nearly all of them the verdict stays.
+**Three of the studies I could check. Two of the pages had already taken their verdict back in words, the third had not.** Many tests here draw 5 to 15 days again and again to get a 95% band. With so few days the band is too narrow: made-up worlds show that it holds the truth in 83% of cases with five days and 89% with nine. I ran 292 published programs with fairer bands. In nearly all of them the verdict stays.
 
 - **[T-2332](../../theories/failed/tempo-news.md), does a whale take up a change of tempo it has just heard:** the planned verdict "hearing not needed" becomes "inconclusive". The page already calls the question undetermined.
 - **[T-2229](../../theories/current/unseen-turns.md), first score:** the planned reading "mostly shared" becomes "undetermined". The page already says so after a review. Its later score, on a season not used before, **stands**.
 - **[T-2068](../../theories/current/tempo-agreement-windows.md), are calls up to 15 s apart closer in tempo than later ones:** the planned verdict "broad 15 s" becomes "inconclusive", by a hair. On one of its two tables calls 5 to 15 s apart no longer clear 0: +.035 (+.003 to +.067) becomes −.001 to +.072. The other table and the shuffled calls (p .005) still speak for it, and with the page's other way to drop copies the lower end stays just above 0 (+.002). The page does not say so yet.
 - **[T-34](../../theories/failed/rubato-following.md):** the verdict stays, but the test is a little blinder than stated. It would notice following of 30%, not 25%.
 
-**The discoveries stand.** Fourteen of the 24 rows of the README table rest on a band from redrawn days, weeks, encounters or tags. I ran 61 rules of their plans again, 42 that held, 18 that were not confirmed and one that its page has taken back. **None of them turns**, also where only 8 to 19 days are behind it ([table](#the-discoveries)). The other ten rows do not judge by such a band.
+**The discoveries stand.** Fourteen of the 24 rows that the README table had at `6262eaf59` rest on a band from redrawn days, weeks, encounters or tags. I ran 61 rules of their plans again, 42 that held, 18 that were not confirmed and one that its page has taken back. **None of them turns**, also where only 8 to 19 days are behind it ([table](#the-discoveries)). The other ten rows do not judge by such a band.
 
 25 December 2026 · @Danikanik with Claude (Opus 5.6) through Claude Code · [#2775](https://github.com/DenisSergeevitch/whales2human/pull/2775) · [plan, public before any program ran with a fairer band](plan.md) · no new data, no new claim about whales, no progress check moves
 
@@ -32,17 +32,17 @@ The fairer band is the expanded percentile interval of [Hesterberg 2015](https:/
 
 ## What was done
 
-1. **Every published command on main at `6262eaf59`** whose program takes such ends, 3,887 in all, was tried on the inputs that I hold, as published and with fairer bands. [wider.py](wider.py) moves the ends from outside. No program was edited and the seeds are the same, so a difference comes from the band alone. A second pass gave slow commands 240 s, started some in their own folder and replaced numba, which only makes loops faster, by a [stand-in](stand-in/numba.py).
-2. **365 commands of 278 programs** have a band from 40 units or fewer and ran both ways ([commands.csv](commands.csv)). In 30 programs nothing in the output changed. In 152 numbers moved, but no verdict word changed and no number passed 0 or 1.
-3. **I read the other 96**, and one more run by hand, against the rules of their pages. [reading.csv](reading.csv) lists all 97 with the reason:
+1. **Every published command on main at `6262eaf59`** whose program takes such ends, 3,907 in all, was tried on the inputs that I hold, as published and with fairer bands. [wider.py](wider.py) moves the ends from outside. No program was edited and the seeds are the same, so a difference comes from the band alone. A second pass gave the 303 commands that were too slow 240 s, started some in their own folder and replaced numba, which only makes loops faster, by a [stand-in](stand-in/numba.py).
+2. **385 commands of 292 programs** have a band from 40 units or fewer and ran both ways ([commands.csv](commands.csv)). In 30 programs nothing in the output changed. In 160 numbers moved, but no verdict word changed and no number passed 0 or 1.
+3. **I read the other 102**, and 3 more rows, against the rules of their pages. [reading.csv](reading.csv) lists all 105 with the reason:
 
 | Answer | Programs | |
 | --- | ---: | --- |
 | Changes a planned verdict or number | 9 | They belong to the four studies above |
-| Side result | 80 | A row that decides nothing, or a test that had failed or was open anyway |
-| Does not count | 8 | Shuffles, made-up data, a check of the program itself |
+| Side result | 86 | A row that decides nothing, or a test that had failed or was open anyway |
+| Does not count | 10 | Shuffles, made-up data, a check of the program itself |
 
-**I expected 3 to 10% of the programs to change their verdict.** It is about 3%, but most of these are second programs of the same study. Counted by study it is 3 out of some 180. The likely reason is that most rules here ask for several things at once, such as a gain on most days and with each day left out, and that most results were "no" or "open" to begin with.
+**I expected 3 to 10% of the programs to change their verdict.** It is about 3%, but most of these are second programs of the same study. Counted by study it is 3 out of some 200. The likely reason is that most rules here ask for several things at once, such as a gain on most days and with each day left out, and that most results were "no" or "open" to begin with.
 
 ## The four studies
 
@@ -118,6 +118,8 @@ They decide no verdict, but whoever builds on them should know:
 | the same | inside the Gulf of Maine, 1. pace | +.24 | 22 | −.08 to +.46 | −.10 to +.47 | above 0 |
 | [Pace of the hour](../../discoveries/pace-of-the-hour.md) | B. changes within five minutes are not taken up | +.09 | 15 | −.02 to +.19 | −.04 to +.21 | below .15 |
 
+**Shared pace, test 2, is weaker than its row looks.** @abarsegov, its author, pointed out in review that its 15 days weigh very unequally. They are worth 8.8 equal ones. Without the two fullest days the score is +.43, and even the usual band reaches 0 (−.06 to +.81). An interval of theirs that allows for the weights runs from −.01 to +1.02. I have not run that one. Mine, which leaves out each day in turn, gives +.21 to +1.05, and random signs for the days p = .030. 12 of the 15 days lie above 0. So weak, not gone. Test 3 does not hang on this: 30 days worth 17.3, +.37 to +.82, and +.50 (+.29 to +.70) without its two fullest ([weights.py](weights.py), [output](weights.txt)).
+
 The other 23 rest on 43 to 714 units and hardly move. Six of them were not confirmed: two of the [crowd's pace](../../discoveries/crowd-pace.md), two of length on the shared pace page, one of the clock on the shared hour page and one of pace against the [instruments](../../discoveries/whales-or-instruments.md).
 
 **Planned rules that no program printed here:** turn copying (shared course), depth two hours later and more, and the neighbours' vertical speed (shared depth). They need the tracks, which are not in the project.
@@ -144,7 +146,7 @@ The two that rest on the fewest units, or whose lower end lies nearest to 0, got
 | Shared course | present neighbours beside the group's course of the last hour and a half, +.14, called exploratory | 18 | .00 to +.25 | −.01 to +.26 |
 | The group keeps its course | courses 4 to 12 hours apart, "even slightly negative", −.16 | 16 | −.17 to .00 | −.17 to +.01 |
 
-**The other ten rows** are closing, dive, after a slow click, paired starts, fourth click, pulse views, compass, click imprint, air guns and pace hours apart. The last one draws 193 weeks. The others count cases, compare with shuffles or give no range, so this fault cannot touch their main numbers.
+Four rows were added to the README table after that commit: hunting whales 3 km apart, a whale's own earlier pace, two whales told apart by their pulses, and the course inside the Gulf of Maine. Only the last is among the rules above. **The other ten rows** are closing, dive, after a slow click, paired starts, fourth click, pulse views, compass, click imprint, air guns and pace hours apart. The last one draws 193 weeks. The others count cases, compare with shuffles or give no range, so this fault cannot touch their main numbers.
 
 The tracks behind "side by side" are not in the project. Its bands come from the [published table of days](../adeon/formation-days.csv) ([side.py](side.py)).
 
@@ -162,9 +164,10 @@ The tracks behind "side by side" are not in the project. Its bands come from the
 
 ## What is not covered
 
-- **Most commands did not run here.** Of 3,887, 2,376 stopped, nearly all because I lack a file or a library. 273 took too long: 25 s, and 240 s for the programs that are known to use such a band. 873 ran without a band from 40 units or fewer.
+- **Most commands did not run here.** Of 3,907, 2,387 stopped, nearly all because I lack a file or a library. 108 did not finish in time (the 92 and the first 5 below, and 11 that had at first stopped for another reason), and 1,027 ran without a band from 40 units or fewer.
+- **Slow commands.** All 303 commands that were too slow at 25 s were given 240 s. 48 of them ran both ways, 158 ran and have no band from 40 units or fewer, 5 stopped for a missing file or an error of their own, and 92 did not finish in 240 s either. None was left out. The computer had other work to do beside these runs, so on an idle one a few more would finish.
 - **Shares of redraws below zero used as a p** have the same fault and were not mended.
-- **Days that weigh unequally** make the band narrower still. [#2716](https://github.com/DenisSergeevitch/whales2human/pull/2716) by @cheack looks at that for ADEON. It is open and not reviewed.
+- **Days that weigh unequally** make the band narrower still. [#2716](https://github.com/DenisSergeevitch/whales2human/pull/2716) by @cheack looks at that for ADEON. It is open. Three follow-ups on the shared click pace are merged ([#2721](https://github.com/DenisSergeevitch/whales2human/pull/2721), [#2722](https://github.com/DenisSergeevitch/whales2human/pull/2722), [#2724](https://github.com/DenisSergeevitch/whales2human/pull/2724)): with uneven days in the range one more result there lies on the line.
 - The fairer band is itself a little too narrow below ten days, so some verdict near its limit may have slipped through.
 - I read the flagged pages with an AI agent, and nobody else has checked these readings. No page of another author was edited.
 
@@ -180,6 +183,8 @@ python3 HERE/audit.py table WORK,WORK2 commands.csv
 python3 HERE/audit.py show WORK tempo-news                 # changed lines of one study
 python3 HERE/second.py dswp-2014-2016-retagged-maor-2025.csv sperm-whale-dialogues.csv
 python3 HERE/side.py
+python3 HERE/planned.py WORK,WORK2 > planned.csv            # the rules behind the discoveries
+cd experiments/adeon && python3 HERE/weights.py              # shared pace, days that weigh unequally
 cd experiments/gulf-pace && python3 HERE/hour.py
 cd experiments/pacific-pace && python3 HERE/california.py
 ```

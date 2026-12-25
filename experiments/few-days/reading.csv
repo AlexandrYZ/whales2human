@@ -98,3 +98,9 @@ tempo-agreement-windows/score.py,T-2068,"5 to 15 s on S19A +.0027 → −.0011, 
 tempo-agreement-windows/check.py,T-2068,stops,does not count,"Compares its band with the published one and stops, as it should"
 adeon/heading_tables.py,T-1254,neighbours beside the earlier course +.005 → −.007,side result,Exploratory by the page's own words. The planned rows hold
 dive-starts/late.py,T-1523,ratio of 14 pairs .44 → .00,does not count,"1 lies inside both bands, only the lower end reaches 0"
+companion-wait/after_score.py,T-1326,"stays 5 to 15 min from one, 7 cases, +.1 → −15.0 min",side result,"Added after the score. The two planned comparisons decide by p, and the page calls shorter stays a lead"
+lull-timing/origins.py,T-931,"rows for single clock settings +.0001 → −.003, phase average −.0004 → +.0013",side result,Follow-up of a test that is inconclusive by its rule. The page claims no gain
+whose-warning/score.py,T-1785,upper end of the gain +.80 → +1.32,side result,"The forecast was already retired, its gain is −.28"
+company-below/company_below.py,T-1642,range of shuffled hunts −.80 → −1.60,does not count,"A range of shuffles, not a band from redrawn days"
+newcomer/score.py,T-1760,leaving after a nearer newcomer 1.00 → 1.02,side result,The page calls leaving undetermined and says that most of this row comes from its definition
+newcomer/heard.py,T-1760,the same row,side result,As above
