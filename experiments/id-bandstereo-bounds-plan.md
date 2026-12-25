@@ -1,7 +1,7 @@
 # Can any maximum disjoint set reverse the spectral contrast?
 
 Exploratory T-2535 sensitivity check by @alitsvin with Codex after
-[3671c7d8e](id-bandstereo.md). [Audiobalance](id-audiobalance-plan.md)
+[731d24475](id-bandstereo.md). [Audiobalance](id-audiobalance-plan.md)
 bounded raw 2005 triple contrasts. [Audiobackground](id-audiobackground.md)
 used one duration-first subset from March 2, 2015. The known six-band
 pulse advantage over earlier sound could depend on that choice.

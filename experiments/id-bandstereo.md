@@ -77,3 +77,5 @@ OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_bands
 [Exact disjoint bounds](id-bandstereo-bounds.md) extend the 28 greedy
 pairs to all maximum sets of 41. The click advantage over earlier
 sound persists, while the comparison with profile can reverse.
+
+[All maximum disjoint sets](id-bandstereo-bounds.md) retain 41 pairs. The advantage over earlier sound is at least 10.51 percentage points across the six episodes and at least 5.53 after any one omission.

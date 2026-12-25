@@ -22,3 +22,5 @@ The nearer-rival preference fails the disjoint-support check. Just two to five s
 ```sh
 python3 -IB experiments/id_bandnull.py ../inputs
 ```
+
+[Maximum disjoint selections](id-bandnull-pack.md) fit 22 triangles. The nearer rival wins between 37.62% and 80.21% across these selections.
