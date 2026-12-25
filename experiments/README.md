@@ -54097,3 +54097,23 @@ python3 -I experiments/dolphin-buzz-law/drop.py "$F"
 
 Expect `published recipe, all 12: slope -0.420 (-0.448 to -0.392)`, `TEST 1: undecided`, `TEST 2: undecided` and, in the review, ceilings of 17.1, 19.2 and 26.2%. `drop.py` should give −0.380 with 980 pieces. Each takes about a minute or less. Fixed seeds, no manual step. The word "burst" in the outputs means a listed call.
 
+## T-2792 Bowhead whales in step
+
+[Result](../theories/current/bowhead-step.md) · [plan](bowhead-step/plan.md) · [output](bowhead-step/score.txt) · [after the score](bowhead-step/after.txt) · [depth](bowhead-step/after_depth.txt) · [second reading](bowhead-step/check.txt) · [review](bowhead-step/review_check.txt). Python 3.11 or newer with numpy, scipy and pillow, and `pdfimages` of poppler (26.02.0). `article.pdf` is the article of [S2792P](../SOURCES.md#s2792p-bowhead-whales-of-disko-bay). Compare the checksums of the PDF and of both pictures with the plan first: the programs do not check them.
+
+```sh
+D=experiments/bowhead-step
+pdfimages -png -f 5 -l 6 article.pdf fig            # fig-000.png is Figure 4, fig-002.png is Figure 6
+python3 -I $D/read_figures.py fig-002.png fig-000.png curves.npz
+python3 -I $D/score.py curves.npz                   # score.txt
+python3 -I $D/after.py curves.npz                   # after.txt
+python3 -I $D/after_depth.py fig-002.png curves.npz # after_depth.txt
+python3 -I $D/check.py fig-002.png                  # check.txt
+python3 -I $D/review_check.py fig-002.png fig-000.png   # review_check.txt
+python3 -I $D/made_up.py 1500                       # made_up.txt, over 10 minutes
+python3 -I $D/after_made_up.py 250                  # after_made_up.txt, some minutes
+python3 -I $D/review_made_up.py 200                 # review_made_up.txt, some minutes
+python3 -I $D/review_levels.py curves.npz 100       # review_levels.txt, some minutes
+```
+
+Expect `VERDICT: yes, more in step than on the wrong days` with `joint p 0.003`, and in the review `joint p 0.155` for the stricter lock. All but the last four take seconds. Fixed seeds, no manual step.
