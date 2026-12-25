@@ -3,10 +3,18 @@ import csv
 from decimal import Decimal
 from pathlib import Path
 import runpy
-import subprocess
+from hashlib import sha256
 from tempfile import TemporaryDirectory
 
-ref = '134c8a46e5189ab56f957459d065f6b47d9ef5fd'
+# Files from 134c8a46e5189ab56f957459d065f6b47d9ef5fd.
+pinned = {
+    'hawaii-codas.csv': '04df1e8bec4fb3bce690b22d05907c230fab2968a7a2e4c9f48d2c12a0f99ba0',
+    'hawaii-codas-encounters.csv': '5967a39e721ffb9d7ab20a0d706ecfa26fd75d4eb28d6e7bb45540c433f7ea66',
+    'hawaii-codas-minutes.csv': 'f99bafc2a8d71b2bba0a93c9436eb7cd1e423d7e06c8159ae1d3ecbb8f7532e8',
+    'who-clicks/codas.py': 'e7448d79aca00673a32b0e8acca91686761b6657043de4835b8c8e6643def948',
+    'who-clicks/codas_after.py': '2dd418b3ee19679fb79910ac2e32a3312db81d1f39fb9043a6fd5f4750d444df',
+    'who-clicks/codas-voices.csv': '879389406673e17bd6e079bd2721025f433a3f36cd6bd66ad8345a7f4e9d59dc',
+}
 
 
 def write(key,rows):
@@ -18,11 +26,13 @@ def write(key,rows):
 
 with TemporaryDirectory() as work:
     base = Path(work)
-    for name in ['hawaii-codas.csv','hawaii-codas-encounters.csv','hawaii-codas-minutes.csv',
-                 'who-clicks/codas.py','who-clicks/codas_after.py','who-clicks/codas-voices.csv']:
+    for name, digest in pinned.items():
+        data = (Path(__file__).parent / name).read_bytes()
+        if sha256(data).hexdigest() != digest:
+            raise ValueError(f'Input differs from 134c8a46e: {name}')
         path = base/name
         path.parent.mkdir(exist_ok=True)
-        path.write_bytes(subprocess.check_output(['git','show',ref+':experiments/'+name]))
+        path.write_bytes(data)
     folder = base/'who-clicks'
     after = runpy.run_path(str(folder/'codas_after.py'))
     c = after['codas']

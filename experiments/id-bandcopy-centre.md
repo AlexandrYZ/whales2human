@@ -8,6 +8,10 @@ In the [Hawaii direction task](who-clicks/codas-plan.md), 45 queries received an
 
 Our [plan](id-bandcopy-centre-plan.md) tests the related geometry on **one archived peak estimate per end** from [#2686](who-clicks/codas-voices.csv). It cannot reconstruct the #2848 grid search over multiple peaks. With continuous centres, the two closed intervals of radius 0.100 ms overlap exactly when the reported spacings differ by at most 0.200 ms. The direct rule allows only 0.100 ms between estimates. Both use the same pooled spacing decision and quality floor. Direction comes from arrival times and shares audio with the spacing estimates. No independent receiver or known individual establishes identity.
 
+## Where direction enters
+
+This is retrospective. The [catalogue](hawaii-codas-card.md) eligibility score uses nearby clicks up to three seconds after a coda. The [archived scorer](who-clicks/codas.py) uses the measured delay of the query both to align microphone windows and to construct the two reference pools. One pool is within 0.3 ms of that delay and starts at most 60 seconds earlier. The other differs by at least 1 ms and starts at most 120 seconds earlier. Both references must have ended before the query. Last readable means the more recent start among these two eligible readable references. Last including unreadable uses the same pools without readability. These comparisons cannot show how to choose references before seeing the query direction.
+
 ## Same 142 possible queries
 
 | Selection | Readable runs | Choices | Spacing correct | Last readable correct | Last including unreadable correct |
@@ -36,4 +40,6 @@ The [published path and echo diagnostic](who-clicks/codas_after.py) leaves 29/31
 
 ## Reproduction
 
-Run `../inputs/env/bin/python -IB experiments/id_bandcopy_centre.py` from the repository root with Git object 134c8a46e available. The [script](id_bandcopy_centre.py) checks all direct triples against the archived scorer. A separate integer-distance replay from the original CSVs agreed on all queries, references and decisions. [Query table](id-bandcopy-centre-queries.csv) uses zero-based catalogue indices. Answer, recent and last use +1 for the query direction and −1 for the other. [Summary](id-bandcopy-centre-results.csv) includes omissions and both sensitivity screens.
+Run `python3 -IB experiments/id_bandcopy_centre.py` with Python 3.11 and NumPy from the repository root. Six input files are checked against SHA-256 digests of revision 134c8a46e. The [script](id_bandcopy_centre.py) checks all direct triples against the archived scorer. A separate integer-distance replay from the original CSVs agreed on all queries, references and decisions. [Query table](id-bandcopy-centre-queries.csv) uses zero-based catalogue indices. Answer, recent and last use +1 for the query direction and −1 for the other. [Summary](id-bandcopy-centre-results.csv) includes omissions and both sensitivity screens.
+
+Exploratory T-2686 replay by @alitsvin with Codex. Credit to @gulldan for the original direction comparison, the [T-1539 catalogue](hawaii-codas-card.md), NOAA PIFSC for [S08](../SOURCES.md#s08-hawaiian-array) and @SeiOkami for the agreement audit in #3065. No new audio or encounters.
