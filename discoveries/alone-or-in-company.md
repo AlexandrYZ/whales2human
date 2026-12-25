@@ -70,7 +70,7 @@ After the score ([output](../experiments/who/company-after.txt)).
 ## What it does not show
 
 - **That whales ignore each other.** We looked at two numbers of the hunting click. Course, depth and rare sounds are not in this test.
-- **That "alone" is alone.** A silent whale, or one too far for the recorder, may be near. If a whale hears others from farther away than the recorder does, both of our conditions are "in company" to it.
+- **That "alone" is alone.** A silent whale, or one too far for the recorder, may be near. **How many could we miss?** If a share m of the "alone" whales had company, a true change would be 1/(1 - m) times the one we measure. So the limits hold as long as m is below 56% for the pace and 45% for the level, by the upper ends +3.5% and 1.1 dB. With appearances that may be one male counted once, the upper end for the pace is +7.9%, and there is no such room. If a whale hears others from farther away than the recorder does, both of our conditions are "in company" to it.
 - **How near the companion was.** The recorder gives no distance. We have no test of company within a few hundred metres.
 - **Females and young.** Only whales with a clear spacing count, mostly large males.
 
