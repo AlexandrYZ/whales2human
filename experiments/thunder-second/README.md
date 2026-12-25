@@ -10,6 +10,8 @@ Programs and outputs of [T-2866](../../theories/failed/thunder-second.md). The [
 | [score.py](score.py) | the checks and the vote: [heard](results/heard.txt), [planted](results/planted.txt), [clicks](results/clicks.txt) |
 | [recount.py](recount.py) | second count, no shared code: [output](results/recount.txt) |
 | [flashes.csv](flashes.csv) | our counts for every flash within 15 km: clicks 20 s before and after, change of level. Made by [table.py](table.py) |
+| [longer.py](longer.py), [longer_recount.py](longer_recount.py) | after the review: 20, 60 and 120 s around the first flash after two quiet minutes: [output](results/longer.txt), [second count](results/longer_recount.txt) |
+| [byday.py](byday.py) | after the review: the vote with whole storm days drawn anew: [output](results/byday.txt) |
 | [from_table.py](from_table.py) | the vote and the two hints from that table alone: [output](results/from_table.txt) |
 
 Anyone can repeat the vote in seconds, with Python alone:
@@ -30,6 +32,8 @@ python3 score.py HOURS FLASHES positions.csv --heard
 python3 score.py HOURS FLASHES positions.csv --plant 0.1
 python3 score.py HOURS FLASHES positions.csv --clicks
 python3 recount.py HOURS FLASHES
+python3 longer.py HOURS FLASHES positions.csv
+python3 longer_recount.py HOURS FLASHES
 ```
 
 `trains.csv.gz` and `positions.csv` are of [deep-gulf](../deep-gulf/) by @abarsegov. `positions.csv` puts one deployment of S7 at 82.257 W, a slip for 89.258 W, which the programs correct.

@@ -5,7 +5,7 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-25 in [#2866](https://github.com/DenisSergeevitch/whales2human/pull/2866). No discovery changed and the progress bar is unchanged. Added the failed prediction [Thunder by the second](theories/failed/thunder-second.md): clicks do not fall in the 20 seconds after a flash, and the thunder is not measurable at the bottom.*
+*Reviewed 2026-12-25 in [#2866](https://github.com/DenisSergeevitch/whales2human/pull/2866). No discovery changed and the progress bar is unchanged. Added the failed prediction [Thunder by the second](theories/failed/thunder-second.md): clicks do not fall in the 20 seconds after a flash, nor in the one or two minutes after a first flash, and the thunder is not measurable at the bottom.*
 
 *Reviewed 2026-12-24 in [#2731](https://github.com/DenisSergeevitch/whales2human/pull/2731). No discovery changed and the progress bar is unchanged. [A sperm whale does not keep its clicks off the echo of the surface](theories/failed/own-echo.md): a planned test on 115 tags, sharp and negative. It concerns one whale and its own echo, not a listener. Revised 2026-12-25: the test counts any later click near the echo, not only the next one as first written. The next click alone gives the same answer.*
 
