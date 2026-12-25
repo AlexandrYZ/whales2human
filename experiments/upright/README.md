@@ -1,6 +1,6 @@
 # Our findings on shared depth stand with another person's vertical
 
-Owner @abarsegov, with a Claude Code agent. [Plan](plan.md) public in `e6f13b2bc99` before any depth was worked out with the new vertical. Scored once on 25 December 2026.
+Owner @abarsegov, with a Claude Code agent. [#3016](https://github.com/DenisSergeevitch/whales2human/pull/3016). [Plan](plan.md) public in `e6f13b2bc99` before any depth was worked out with the new vertical. Scored once on 25 December 2026.
 
 **All four planned tests on depth that had held, hold again** when the shape of the recorders and the way up are taken from @lemonleks ([#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986)) and not from our own fit. **Widened for heavy days, two of seven intervals now reach 0.** Published, none of the seven did.
 
