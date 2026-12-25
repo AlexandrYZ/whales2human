@@ -69,3 +69,7 @@ annotations and S07 audio. @alitsvin with Codex.
 ```sh
 python3 -IB experiments/id_finechannel.py ../inputs
 ```
+
+## Post-score check of query support
+
+All 85 broad click-veto hits involve four query components flagged as mixed in the [component table](id-fineminimal.md#replay). Keeping broad decisions unchanged and counting only queries outside mixed components leaves **zero** click-veto hits, 30 earlier-window hits on two queries and 67 agreement hits on five queries. This check filters only the query after scoring. The separately calibrated unmixed panel also changes the references and calibration data, so its eight click-veto hits answer a different question. Mixed catalogue labels within a recording component do not identify which animal produced a click.

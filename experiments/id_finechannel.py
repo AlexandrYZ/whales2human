@@ -213,3 +213,10 @@ for view,shift in views.items():
         assert r[view]==(label if best<=cut and best<other else '')
         checked += 1
     print(view,'verified',checked)
+
+# Post-score support audit. Keep the broad calibration unchanged.
+for field in ('agreement', 'pulse_veto', 'early_veto'):
+    accepted = [r['clip'] for r in results if r['panel']=='duration' and r[field]]
+    clean_queries = [i for i in accepted if meta[i]['mixed']=='0']
+    print(field, 'broad offers, queries, unmixed offers, unmixed queries',
+          len(accepted), len(set(accepted)), len(clean_queries), len(set(clean_queries)))
