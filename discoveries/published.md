@@ -84,7 +84,7 @@ The t-tests printed in the thesis (Table 5.2) do not follow exactly from its tab
 
 ## The odds ratio in the WhaleLM preprint
 
-Both versions posted on bioRxiv give three sentences in a row. The first says that most pre-dive calls, those within 15 minutes before a foraging dive, contain `1+1+3/5` codas, the `1+1+3` rhythm in tempo category 5. The second gives the two percentages for exchanges in which every call is of the long `1+1+3` type. The third says that pre-dive call sequences mostly contain a repeated `1+1+3/5` coda and attaches a Fisher exact test, odds ratio 8.94 and p = 8.2e−7. The [OpenReview version, Appendix B.4, p. 11](https://openreview.net/pdf?id=ppCEqgYXHd#page=11) rounds the percentages to 67.4% and 19.6% and attaches the same test to them directly.
+Both versions posted on bioRxiv give three sentences in a row. The first says that most pre-dive calls, those within 15 minutes before a foraging dive, contain `1+1+3/5` codas, the `1+1+3` rhythm in tempo category 5. The second gives the two percentages for exchanges in which every call is of the long `1+1+3` type. The third says that pre-dive call sequences mostly contain a repeated `1+1+3/5` coda and attaches a Fisher exact test, odds ratio 8.94 and p = 8.2e−7.
 
 The numbers do not fit together. 67.35% against 19.61% is an odds ratio of (0.6735 / 0.3265) / (0.1961 / 0.8039) = 8.46, whatever the counts behind the percentages. The smallest counts that round to them are 33 of 49 and 10 of 51, for which a two-sided Fisher test gives p = 2.2e−6. Every larger pair we tried gives a p below 5e−8. So neither 8.94 nor 8.2e−7 follows from a table with those two percentages. The preprint gives no counts, and we could not reconstruct the table the test used. The first version of this page printed "odds ratio 8.94" beside the percentages without this caveat.
 
@@ -99,10 +99,13 @@ This prints an odds ratio of 8.456 and p = 2.15e−6. We read the wording throug
 **2026-12-25 · [Final review of #475](https://github.com/DenisSergeevitch/whales2human/pull/475#pullrequestreview-6458264536).**
 The Norway row used to give one exact P for three outcomes. In [Curé et al.](https://doi.org/10.1038/srep01579)
 the results on regular clicks report 0.043 for the fraction of the dive spent clicking. The dive-duration and
-maximum-depth results are described as significant at the threshold in the Figure 1 legend. The authors
-described the codas separately. The [OpenReview passage](#the-odds-ratio-in-the-whalelm-preprint)
-does print the rounded rates and the Fisher test together. That verifies the wording only. The counts
-behind the test remain unknown.
+maximum-depth results are described as significant at the threshold in the [Figure 1 legend](https://pmc.ncbi.nlm.nih.gov/articles/PMC3613802/figure/f1/).
+The authors described the codas separately.
+
+After [review of #2901](https://github.com/DenisSergeevitch/whales2human/pull/2901#pullrequestreview-6508330427)
+we withdrew the statement about the placement of the Fisher test in the OpenReview version of WhaleLM.
+We could not provide an independently accessible copy of that version for review.
+The [calculation from the two reported percentages](#the-odds-ratio-in-the-whalelm-preprint) is unchanged.
 
 Revised 2026-12-22 after the [maintainer's review](https://github.com/DenisSergeevitch/whales2human/pull/475#pullrequestreview-6453448450). Nothing here is a check passed in this repository, before or after.
 
