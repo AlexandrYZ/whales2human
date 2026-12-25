@@ -54732,6 +54732,23 @@ python3 after.py $C/705 geometry-amar705.json --recorder AMAR705
 
 The commands for 2017-2018 and for the ten full days are in the [notes](accepted-again/course/notes.md). Expected: [score](accepted-again/course/score-amar705.txt), [2017-2018](accepted-again/course/score-season.txt), [ten days](accepted-again/course/score-ten-days.txt), [comparison](accepted-again/course/compare.txt), [after](accepted-again/course/after.txt), [part 2](accepted-again/hour/score.txt).
 
+## T-2806 Planted answers
+
+[Result](../theories/current/planted-answer.md) · [plan and all commands](planted-answer/plan.md#replay) · [the draw](planted-answer/draw.py), [first 250 pages](planted-answer/drawn.csv) · [the plant](planted-answer/plant.py), [what it changed](planted-answer/planted.txt) · [rules of the pages](planted-answer/rules.py) · [runner](planted-answer/run.py) · [score](planted-answer/score.py), [output](planted-answer/output.txt), [page by page](planted-answer/pages.csv) · [yardstick](planted-answer/aimed.py), [output](planted-answer/yardstick.txt), [other windows](planted-answer/window.txt) · [later checks](planted-answer/after.py), [output](planted-answer/after.txt) · [second reading](planted-answer/check.py), [output](planted-answer/check.txt) · [pages added after the review](planted-answer/added.py), [output](planted-answer/added.txt) · [counts after the review](planted-answer/corrections.py), [output](planted-answer/corrections.txt)
+
+The inputs are [S01](../SOURCES.md#s01-dominica-dialogues) and [S19A](../SOURCES.md#s19a-retagged-deployment), with S02, S04, S05 and S06 for programs that read them, kept outside the repository. Checksums are in the plan. The quick part, on the real tables:
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/planted-answer
+python3 -I $E/plant.py --test
+python3 -I $E/rules.py > jobs.json
+python3 $E/run.py "$W" "$D" jobs.json plain --limit 300
+python3 -I $E/score.py "$W"
+```
+
+All planted runs take about four hours and need macOS (the runner fences the programs in with `sandbox-exec`). After them `score.py` prints `strict share 0.3   asks this            sees 0 of 22 (0%, 0 to 15)` and `strict share 1     asks this            sees 2 of 21 (10%, 3 to 29)`. Fixed seeds. By hand: the labels and the rules in `rules.py` and the reasons in `drawn.csv`.
+
 ## T-2791 A humpback calf in step
 
 [Result](../theories/failed/calf-step.md) · [plan](calf-step/plan.md) · [program](calf-step/calf.py), output: [counts](calf-step/counts.txt), [made-up pairs](calf-step/trials.txt), [score](calf-step/output.txt) · [second program](calf-step/check.py), [output](calf-step/check.txt) · [after the score](calf-step/after.py), [output](calf-step/after.txt) · [reviewer's program](calf-step/review.py), [output](calf-step/review.txt)
