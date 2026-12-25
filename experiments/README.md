@@ -53546,7 +53546,7 @@ Expect from `score` `mean +0.047, 90% range -0.058 to +0.151: NOT AS IN F`. All 
 
 ## Hunts off Oregon ending together
 
-[T-2782](../theories/failed/oregon-ends.md) asks whether two hunting whales off Oregon stop clicking together. [Plan](oregon-ends/plan.md). Python 3.11+ with NumPy; for the sound also SciPy, ObsPy, numba and soundfile.
+[T-2782](../theories/current/oregon-ends.md) asks whether two hunting whales off Oregon stop clicking together. [Plan](oregon-ends/plan.md). Python 3.11+ with NumPy; for the sound also SciPy, ObsPy, numba and soundfile.
 
 From the table of tracks, no download, about a minute each. The programs load `pair.py` of #1778 and so need all of the above:
 
@@ -53560,9 +53560,15 @@ python3 after.py thin tracks       # after.txt, first part, asked by the reviewe
 python3 after.py cut tracks        # after.txt, second part, 8 minutes
 ```
 
+The ends compared with the sound, from the tables in the branch, no download, ten seconds:
+
 ```sh
-cd sound-check && python3 sample.py ../tracks    # sample.csv, slots.txt: ends to be compared with the sound
-python3 worlds.py ../tracks    # worlds.txt, 40 minutes: how large the habit looks if a share of the ends is false
+cd sound-check
+python3 ridge.py targets.csv judged.csv      # follows every delay, does not know the ends
+python3 join.py > classes.txt                # 48.8% of the ends of pairs not real, upper limit 60.5%, for the reader 45.3%
+python3 draw.py PICTURES                     # the pictures the reader saw, cut to 0.2 ms around the targets, needs matplotlib
+python3 sample.py ../tracks                  # sample.csv, slots.txt: how the ends were drawn
+python3 worlds.py ../tracks > worlds.txt    # worlds.txt, 40 minutes: how large the habit looks if a share of the ends is false
 ```
 
 From the sound, 684 GB, streamed and not kept, about ten hours on four cores. `$D` is a folder outside the checkout:
@@ -53576,7 +53582,16 @@ python3 silent.py count "$D" tracks    # ends.csv, clicks before and after every
 python3 scan.py "$D" 6 2024-08-02 && python3 plant.py "$D" "$D-plants" && python3 gate.py "$D-plants" > plant.txt
 ```
 
-Fixed seeds, no manual step. OOI may change its live folder: compare with [inputs.csv.gz](oregon-ends/inputs.csv.gz).
+For the comparison with the sound, 140 slots, 10 GB, `$S` for the sound, `$A` for the arrivals. Read [what OOI says about programs](../SOURCES.md#s-ooi-oregon-offshore-hydrophones) first:
+
+```sh
+cd sound-check
+python3 fetch.py "$S" $(cat dev.txt) $(cat slots.txt)      # one file at a time
+python3 plants.py "$S" "$D" 12 > plants.txt                # known ends: 30 of 32 found, 3 of 64 false
+python3 gcc.py "$S" "$A" > clock.txt && python3 targets.py "$D" "$A" && python3 table.py "$A"
+```
+
+Fixed seeds, no manual step but the reader of the pictures. OOI may change its live folder: compare with [inputs.csv.gz](oregon-ends/inputs.csv.gz).
 
 ## Falling silent together
 

@@ -1,7 +1,7 @@
 """Follows one delay through a window of arrivals and says when the whale there falls silent. It gets a delay near the beginning of the window and
 knows nothing of where a track ended.
 
-    python3 ridge.py ARRIVALS targets.csv judged.csv"""
+    python3 ridge.py targets.csv judged.csv        reads arrivals-YYYY-MM.csv.gz and windows.csv"""
 import csv, sys
 
 import numpy as np
@@ -67,13 +67,14 @@ def stop(R):
 
 
 if __name__ == "__main__":
-    folder, T, out = sys.argv[1:4]
+    import table
+
+    T, out = sys.argv[1:3]
     with open(out, "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["target", "window", "stop", "begin", "there", "arrivals", "beside", "delay", "pace", "energy"])
         for r in csv.DictReader(open(T)):
-            z = np.load(f"{folder}/{r['window']}.npz")
-            end = z["C"][-1, 0] + z["C"][-1, 1]
-            R = follow(z["A"], float(r["from"]), float(r["delay"]) + float(r.get("level") or 0), end)
+            A, end = table.read(r["window"])
+            R = follow(A, float(r["from"]), float(r["delay"]), end)
             j = lambda c, q: " ".join(format(v, q) for v in R[:, c])
             w.writerow([r["target"], r["window"], f"{stop(R):.0f}", f"{R[0, 0]:.0f}", j(1, ".0f"), j(2, ".0f"), j(3, ".1f"), j(4, ".3f"), j(5, ".2f"), j(6, ".1f")])

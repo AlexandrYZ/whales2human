@@ -13,6 +13,7 @@ from numpy.lib.stride_tricks import sliding_window_view
 FS, HERE = 64000, os.path.dirname(os.path.abspath(__file__))
 N, HOP, UP, LOUD, REACH = 512, 256, 8, 0.10, 1.7      # frame, step, finer lags, share of frames kept in every 10 s, ms
 PING, HOPP, NEAR = 4096, 2048, 0.02                    # frame and step for the ping of the station; ms, width of its line
+FAR = {"2024-07-17T1830": 3.4}                         # ms, reach where the line sits on another part of the ping, 1.6 ms off (seen after the first count)
 utc = lambda s: datetime.strptime(s, "%Y-%m-%dT%H%M").replace(tzinfo=timezone.utc).timestamp()
 name = lambda t: datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%dT%H%M")
 
@@ -87,7 +88,7 @@ def clock(L):
     return s, np.array(out)
 
 
-def arrivals(x, y, line):
+def arrivals(x, y, line, reach=REACH):
     """frames of 8 ms among the loudest tenth of every 10 s at 3 to 8 kHz, evened out by the middle spectrum of the file, and their delays"""
     shift = int(round(np.polyval(line, len(x) / FS / 2) / 1000 * FS))
     y = np.r_[y[shift:], np.zeros(shift, "f4")] if shift >= 0 else np.r_[np.zeros(-shift, "f4"), y[:shift]]
@@ -101,7 +102,7 @@ def arrivals(x, y, line):
         keep[i : i + b] = e[i : i + b] >= np.quantile(e[i : i + b], 1 - LOUD)
         e[i : i + b] -= np.median(e[i : i + b])
     k = np.flatnonzero(keep)
-    d, m = lags(X[k], Y[k], 3000, 8000, N, UP, REACH)
+    d, m = lags(X[k], Y[k], 3000, 8000, N, UP, reach)
     t = (k * HOP + N / 2) / FS
     d = d + shift / FS * 1000 - np.polyval(line, t)
     return np.column_stack([t, d, m, e[k]])
@@ -125,17 +126,17 @@ def sound(folder, window):
     return S
 
 
-def picture(S):
+def picture(S, reach=REACH):
     """arrivals and clock of a window: S is a list of begin, first and second hydrophone"""
     s, C = clock([(a, *pings(x, y)) for a, x, y in S])
-    return np.concatenate([merge(arrivals(x, y, (s, c[0]))) + [a, 0, 0, 0] for (a, x, y), c in zip(S, C)]), np.column_stack([[a for a, *_ in S], [len(x) / FS for _, x, _ in S], np.full(len(S), s), C])
+    return np.concatenate([merge(arrivals(x, y, (s, c[0]), reach)) + [a, 0, 0, 0] for (a, x, y), c in zip(S, C)]), np.column_stack([[a for a, *_ in S], [len(x) / FS for _, x, _ in S], np.full(len(S), s), C])
 
 
 def one(j):
     folder, out, w = j
     p = f"{out}/{w}.npz"
     if not os.path.exists(p):
-        A, C = picture(sound(folder, w))
+        A, C = picture(sound(folder, w), FAR.get(w.split("_")[0], REACH))
         np.savez(p, A=A, C=C)
     return w, np.load(p)["C"]
 

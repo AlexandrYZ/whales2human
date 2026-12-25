@@ -1,6 +1,6 @@
 # Plan: are the ends of our tracks real ends in the sound?
 
-Written on 25 December 2026, after the score of [T-2782](../../../theories/failed/oregon-ends.md) and before any sound was read again. The maintainer asked for this check: no end of a track had been compared with the sound, and a tracker that loses whales also gives a null. Claude designed it and carries it out.
+Written on 25 December 2026, after the score of [T-2782](../../../theories/current/oregon-ends.md) and before any sound was read again. The maintainer asked for this check: no end of a track had been compared with the sound, and a tracker that loses whales also gives a null. Claude designed it and carries it out.
 
 **Status:** @solucas1 allowed one more reading of 140 slots by program. They were fetched on 25 December, one file at a time ([fetch.py](fetch.py)), after the first version of this plan was public. The SHA-256 values are those of the first reading.
 
@@ -43,3 +43,9 @@ Written on 25 December 2026, after the score of [T-2782](../../../theories/faile
 - **Second mending, a limit:** b from 3/5 to 2/5. A copy at the floor of the tracker pauses so often that some true ends fell between the classes.
 - **Dropped:** intervals need not be even to 20%. Two arrivals of one click, by way of the surface, broke that. They must be 0.28 to 1.7 s long in half of cases.
 - **Result** ([plants.txt](plants.txt), 96 copies): 30 of 32 stops found within 150 s (94%, 90% asked for). Of the 64 others 3 were called stopped (4.7%, at most 5% allowed). **Passed.** With the final classes all 32 stops are "real" and one of the 64 others is. A neighbor 0.03 to 0.05 ms away that clicks on hides a true end almost always, so such an end is counted as false: the share of false ends errs upwards.
+
+## After the sample was counted
+
+- **One fault, mended:** in the windows of 17 July from 18:30 the clock line sits 1.6 ms off its usual place on the ping, and two whales lay outside the delays that were measured (up to 1.7 ms). Now 3.4 ms there. One drawn and two named ends became real, 52.5% fell to 48.8%. All other windows are as first counted.
+- **The dots were cut to small tables** ([table.py](table.py)), and the committed counts come from these. By rounding, one named end went from "neighbor" to "lost".
+- **Result** ([classes.txt](classes.txt)): 48.8% of the ends of pairs are not real by these rules, upper limit 60.5%, above 30%. **So the page says undecided.** The second reader ([reader.csv](reader.csv)) comes to 45.3%, upper limit 56.6%.
