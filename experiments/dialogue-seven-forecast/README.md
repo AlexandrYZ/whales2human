@@ -18,3 +18,12 @@ sha256sum /tmp/dialogue-result.json /tmp/dialogue-recount.json
 Original run and repeated run produce byte-identical primary output SHA-256 3c21ea32b2cbbfa18e2d94b969161f7f5daad52e3ba01b702b56e48a2fc14065. Independent output SHA-256 2a0da82feb6ddaede43fd733f7905db7aabc39812580586b85486e9ed9106cc2. Last bits may vary across BLAS versions. Verification: all case digests match, maximum absolute per-date Brier discrepancy 2.55351295663786e-14 (tolerance 1e-9). Independent SQLite selection and direct augmented least-squares fits share the primary frozen features but do not import primary scoring. Full results in result.json and recount.json.
 
 The expected counts are 260/105/105/171/32/267/3, corresponding to turn/timing/content/repair/initiation/ending/adaptation. No positive candidate. Any numerical loss improvements below all gates remain descriptive. No new discovery.
+
+## Post-score method audit
+
+[Selection audit](selection-audit.md) and [pre-audit frozen plan](selection-plan.md): compare prefix eligibility at anchor end to the full recording's quality screen. No original verdict changed. Run:
+```sh
+python3 -I "$E/selection_audit.py" "$INPUT_DIR/s19a.csv" > /tmp/selection-result.json
+python3 -I "$E/selection_recount.py" "$INPUT_DIR/s19a.csv" /tmp/selection-result.json
+```
+Expected 361 and 263 (without sw061b00) matched opportunities, full case digests and count comparisons. Rapid focal outcomes retained 102/154 vs 165/207 other next marks. See audit for date intervals, limitations and exact output hashes.
