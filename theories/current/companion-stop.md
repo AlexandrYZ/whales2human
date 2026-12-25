@@ -89,11 +89,11 @@ Everything here was [chosen after the score](../../experiments/companion-stop/ch
   Our first version wrongly left out three cases and gave 1.0 and 0.7 minutes (p = .12 and .23).
   "All dives" here means only those that pass the exclusions for cases, such as doubtful clicks and air-gun hours. With every complete dive still going, the
   [maintainer's recount](https://github.com/DenisSergeevitch/whales2human/pull/1229#pullrequestreview-6457760304) gives 0.8 minutes (p = .17), and 4.7 (p = .005) for the lead below.
-- **No rush to stop.** Three of 36 listeners ended within about two minutes of the companion. Their other dives predict 4.6.
+- **No rush to stop.** In 3 of 36 cases the listener's run ended within 130 seconds of the companion's last listed click. The listeners' other dives predict 4.6 such cases.
   The plan's side count looks better, 12% against 3% with moved clocks (p = .02), because real stops come later in the dive.
 - **Another moment gives as much.** When the companion *begins* a dive, the listener goes on 1.5 minutes longer than with moved clocks.
   A gap of this size needs no silence.
-- **A few dives carry it.** 23 of 43 listeners ended sooner than forecast, no more than with moved clocks.
+- **A few dives carry it.** In 23 of 43 cases the listener's run ended sooner than forecast, no more than with moved clocks.
   With each case capped at five minutes p is .059. Without 2002-09-11 it is .14. Taking out one case lifts it above .05 for 9 of the 43.
 - **How we count.** Other weights, a gap of 5 or 12 minutes, starting ten minutes into the dive or a minute of error in the 2002 clocks
   give p from .022 to .048. An average dive over whales and not over dives gives .060, every case weighing the same .059.
@@ -104,7 +104,7 @@ Everything here was [chosen after the score](../../experiments/companion-stop/ch
 - **One whale on both lists.** A companion's list could hold the listener's own clicks. On the dates without shared-click clocks we find at most
   5 matching runs at one offset, against 11 to 542 where it does happen. Where it happens, we left out a minute on either side.
 - **Slips in the frozen plan.** They change no number. The clocks of tags a, b and c on 2015-03-19 come from codas both tags recorded, not from shared clicks.
-  Nine codas on a and c and four on b and c in [S19A](../../SOURCES.md#s19a-retagged-deployment) give the same offsets to 0.01 s. Four of the five listeners "beside a doubtful click" are in fact
+  Nine codas on a and c and four on b and c in [S19A](../../SOURCES.md#s19a-retagged-deployment) give the same offsets to 0.01 s. Four of the five cases labelled "beside a doubtful click" are in fact
   on the wrong side of the clock jump that day. The forecast error runs from −0.78 to +0.24 minutes over all minutes of the dive, and the plan quotes nine of them.
 
 ## The lead
