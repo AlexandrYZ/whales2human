@@ -54276,6 +54276,22 @@ python3 -I $E/boxes.py MOESM1.csv DCLDE
 
 Fixed seeds. Each prints its text file, and `count` the first lines of `score.txt`. All together take about ten minutes. Two labels need care. In `trial.txt` the name of the third verdict was changed by hand from "matching" to "within seconds". In `after.txt` the line "the most it can be" is not the most: `check.txt` has a higher figure, 1.14, and `boxes.txt` with a wider search 1.20. After the score the last line of `overlap.py` was changed so that the other programs can load it without running it. Expect `VERDICT no: ratio 0.99 (0.79 to 1.16)`.
 
+## T-2770 Whalers and the moon
+
+[Result](../theories/failed/whalers-moon.md) · [plan](whalers-moon/plan.md) · [program](whalers-moon/moon.py), [score](whalers-moon/results/score.txt), [trials with false months](whalers-moon/results/blind.txt) · [second program](whalers-moon/check.py), [output](whalers-moon/results/check.txt) · [checks after the score](whalers-moon/after.py), [output](whalers-moon/results/after.txt) · [recount and review](whalers-moon/review/) · [all commands](whalers-moon/README.md). Python 3.11 or newer with NumPy.
+
+The input is [S2770L](../SOURCES.md#s2770l-american-whaling-logbooks-day-by-day), kept outside the repository. Unpack `aowl_20250916.txt` into a folder `D`. `moon.py` stops if the checksum differs.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/whalers-moon
+python3 -I $E/moon.py score "$D/aowl_20250916.txt"
+python3 -I $E/check.py "$D/aowl_20250916.txt"
+python3 -I $E/review/recount.py "$D/aowl_20250916.txt"
+```
+
+Expect `VERDICT NO`, p 0.3195, largest swing allowed 16.8% and `CLAIM OF 1959: NOT SUPPORTED`. The recount gives p 0.4526 and 17.5%. Each takes a few minutes at most. Fixed seeds, no manual step.
+
 ## T-2749 Lunges in step
 
 [Result](../theories/current/lunge-step.md) · [plan](lunge-step/plan.md) · [reading of the tags](lunge-step/rows.py), [program](lunge-step/step.py), [first output](lunge-step/output.txt) · **[corrected count](lunge-step/again.py), [output](lunge-step/again.txt)** · [made-up whales](lunge-step/planted.py), [output](lunge-step/planted.txt) · [published measure](lunge-step/ladder.py), [output](lunge-step/ladder.txt) · [checks after the score](lunge-step/after.py), [output](lunge-step/after.txt) · [second program](lunge-step/recount.py), [output](lunge-step/recount.txt) · second agent: [own count](lunge-step/check.py) and [ties](lunge-step/check_ties.py), [output of both](lunge-step/check.txt)
