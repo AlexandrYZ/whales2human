@@ -116,7 +116,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-24 · @weals-theater · [#2729](https://github.com/DenisSergeevitch/whales2human/pull/2729) · No discovery changed. [T-2729](theories/current/hunt-clock.md) separates depth at clicks from depth over time. Order survives on reused hunts under stated bounds. Slower changes remain a rival, no recipient identified and no translation check passed.
 
-2026-12-25 · @weals-theater · [#2992](https://github.com/DenisSergeevitch/whales2human/pull/2992) · No discovery changed. The [difference near long returns](theories/current/may-long-gaps.md) depends on overlap labels on reused dates. No new listener or progress check.
+2026-12-25 · @weals-theater · [#2992](https://github.com/DenisSergeevitch/whales2human/pull/2992) · No discovery changed. The [excess near long returns](theories/current/may-long-gaps.md) differs by +14.73 points on reused dates, +9.50 after the shared-click screen. The ongoing share alone is inconclusive against rotation. No new listener or progress check.
 
 2026-12-25 · @weals-theater · [#2855](https://github.com/DenisSergeevitch/whales2human/pull/2855) · No discovery changed. [T-2855](theories/current/dive-trend.md) tests depth order on reused dives. The Gulf result assumes independent rearrangements of stretches. No listener or new progress check.
 

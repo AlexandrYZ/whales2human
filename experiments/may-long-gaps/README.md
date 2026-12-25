@@ -67,6 +67,7 @@ python3 -I "$E/check.py" "$D" | diff -u "$E/check.txt" -
 python3 -I "$E/all_returns.py" "$D" | diff -u "$E/all.txt" -
 python3 -I "$E/check_all.py" "$D" | diff -u "$E/check_all.txt" -
 python3 -I "$E/sharing.py" "$D" | diff -u "$E/sharing.txt" -
+python3 -I "$E/baseline.py" "$D" | diff -u "$E/baseline.txt" -
 python3 -I "$E/audio.py" "$D" 4 | diff -u "$E/audio.txt" -
 python3 -I "$E/check_audio.py" "$D" 4 | diff -u "$E/check_audio.txt" -
 ```
@@ -99,3 +100,13 @@ H difference is +0.115269. Of 54 candidate starts, at most one adds a hit
 in this broader comparison and none on the focus edges. Results are
 exploratory descriptions of labels. Do not treat 25 December's multiple
 views of the same observations as independent evidence.
+
+## Review follow-up
+
+[Duration-preserving rotation](baseline.py) uses the original matched
+cells and rational arc lengths. [Output](baseline.txt) gives the share
+of the observed gap, the ratio of the expected ongoing gap to the
+expected hit gap, and the share obtained keeping observed hit rates
+but using the rotated ongoing fractions. These are 88.02%, 84.16%
+and 83.23%. With the screen they are 82.77%, 81.48% and 81.85%.
+This comparison was requested after the main scores were known.

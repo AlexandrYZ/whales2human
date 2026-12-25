@@ -3,13 +3,13 @@
 25 December 2026 · @weals-theater with OpenAI Codex · [#2992](https://github.com/DenisSergeevitch/whales2human/pull/2992)
 · [Joining guide](joining-summary.md) · [Replay and plans](../../experiments/may-long-gaps/README.md)
 
-**Most of the difference lies in calls marked as still going when the next
-one begins.** In two collections from Dominica the shorter waits look
-similar on average. At the end of longer waits we see fewer starts by
-another role in the May 2018 sheets. Removing rows that might share a
-click weakens the contrast. Different annotation of overlaps and a real
-difference in timing both remain plausible. We cannot identify a change
-of communication state.
+**The difference in excess over rotation falls from +14.73 to +9.50
+percentage points when we screen for shared clicks.** The latter misses
+the planned +10-point criterion. In two collections from Dominica the
+shorter waits look similar on average. In the selected longer waits
+fewer other calls begin near the end in May 2018. The share still
+under way is large even under rotation. This split cannot distinguish
+a change in timing from a difference in annotation.
 
 A coda is a series of clicks. A and B here mean the local labels for
 others and the presumed tag wearer. A can pool several animals. A wait
@@ -82,9 +82,29 @@ There is no random sampling. The excess is the observed hit minus coverage.
 | Excess over coverage | 15.46% | 0.72% | **+14.73 pp** |
 | Hit with A still in progress or ending at B | 28.03% | 10.72% | +17.30 pp |
 
-Of the 19.66 points, **88%** come from overlapping marks. The coverage
-and overlap breakdowns describe the same gap from different angles.
-Do not add them. Empty waits also enter the excess. Factoring it into
+### Why 88% does not explain the gap
+
+The original headline highlighted 17.30 of 19.66 points (88.02%).
+The [review](https://github.com/DenisSergeevitch/whales2human/pull/2992#pullrequestreview-6509127059)
+identified the missing comparison. Many series last about a second
+or longer. Even across all waits of at least a second, 237/260 early
+hits and 45/52 May hits are still in progress or ending at the return.
+
+In a [post-review replay](../../experiments/may-long-gaps/baseline.txt)
+keep each complete A duration d as the endpoint rotates around the
+longer wait. Its start covers one second on the circle. For an ongoing
+hit use only the first min(1 s, d) of that arc. Take unions to avoid
+double counting. Unknown ends contribute no confirmed duration.
+The matched ongoing coverage is 12.37% early and 8.23% in May,
+**82.88% and 82.26%** of their respective coverage. The ratio of
+the two expected differences is **84.16%** (4.14/4.92 points before
+rounding), close to the observed 88.02%. Applying each panel's
+rotated fraction to its observed hit rate instead gives **83.23%**.
+These are descriptive benchmarks. The split cannot tell whether
+overlaps explain the difference or were labelled differently. The
+1 ms coincidences still warrant blind checks.
+
+Empty waits also enter the excess. Factoring it into
 the probability of any A and the conditional excess gives +1.76 points
 from availability and +12.97 from conditional placement. Rematching
 only waits with exactly one A and length ≥2 s gives +20.25 points

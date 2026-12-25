@@ -67,7 +67,7 @@ The gain is a log score: +0.065 makes the forecast about 7% better per start. In
 
 **A smaller one, without new whales:** listen blind to the pairs within 0.15 s of 2014–2016, beside pairs 0.15 to 0.5 s apart. Are there two whales in both? If not, the fastest starts are a matter of labels ([T-2357](../failed/answering-alone.md#next-test)).
 
-**Check which calls overlap.** In [T-2992](may-long-gaps.md) most of the difference between archives in the last second of selected longer waits comes from calls still under way when the tag role starts again. Re-mark overlapping and separated calls blind under the same rules in both collections.
+**Check the shared clicks.** In [T-2992](may-long-gaps.md) the difference in excess over rotation falls from +14.73 to +9.50 points, below the +10 criterion, after screening shared clicks. An ongoing call is common under rotation too. Re-mark overlapping and separated calls blind under the same rules in both collections.
 
 ## The 21 pages
 
