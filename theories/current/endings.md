@@ -180,21 +180,30 @@ cutting-rule rival remain untested.
 If the train went on but the next click was too faint to mark, the
 last marked click should sit near the faintest marked levels. On the
 [S62R](../../SOURCES.md#s62r-remote-codas) remote audio (2022–2023,
-1,055 rows, 16 encounter groups), it sits no nearer than other clicks.
-Take the floor as the 5th percentile of marked interior levels in a
-file. One ordinary click-to-click drop would then take the next click
-below it at 7.6% of endings (95% 7.1–9.1% over groups). The figure is
-6.3% at the first click and 7.8% at a click the whale did follow. The
-frozen plan reads this as the faint tail **ruled out on S62R**, but its
-0.10 limit sat close to that null. Post hoc, planted gradual fades were
-caught behind 15% or more of endings, not at 5 to 10%. The 64 slowed
-endings, the W01-like case, score 10.4% (3.9–16.5%) and are too few to
-tell. A sudden drop after the last click cannot be seen by levels. See the
+1,055 rows, 16 encounter groups), it sits as near them as a click the
+whale did follow, and about 0.5 dB nearer than a first click (median
+margin difference −0.53 dB, 95% −0.81 to −0.41), as a slow fade along
+the whole call would make it. Take the floor as the 5th percentile of
+marked interior levels in a file. One ordinary click-to-click drop
+would then take the next click below it at 7.6% of endings (95%
+7.1–9.1% over groups). The figure is 6.3% at the first click and 7.8%
+at a click the whale did follow. The frozen plan reads this as the
+faint tail **ruled out on S62R**, but its 0.10 limit sat close to that
+null. Post hoc, planted fades were caught behind 15% or more of
+endings when planted as a driftless walk of the pooled interior steps,
+and behind 10% or more when they fall steadily by 1 to 3 dB per click;
+5% is not reliably caught. The 64 slowed endings, the W01-like case,
+score 10.4% (3.9–16.5%) and are too few to tell; they are quieter rows
+overall rather than fading ends. A sudden drop after the last click
+cannot be seen by levels. See the
 [result](../../experiments/s62r-end-level-results.md) and
 [plan](../../experiments/s62r-end-level-plan.md). Untested: an
-annotation rule that cuts at a gap whatever the level, two calls
-merged, and the unmarked clicks above the floor that
-[#1592](https://github.com/DenisSergeevitch/whales2human/pull/1592)
-found after and before rows.
+annotation rule that cuts at a gap whatever the level, and two calls
+merged. [#1592](https://github.com/DenisSergeevitch/whales2human/pull/1592)
+(merged) found unmarked same-pulse-interval clicks of at least half the
+row's median amplitude no more often after the end than before the
+first click. An unmarked next click between the floor and that
+threshold (a median 3.5 dB band, present in 70% of rows) is covered by
+neither test.
 
 [Inputs and credit](../../SOURCES.md) · [Log](../../LOG.md) · [Participation rules](../../AGENTS.md)
