@@ -54376,3 +54376,13 @@ python3 -I $E/corrections.py $E/leaps.py $D trial 400
 
 Expect `chances  191 days 20  started 0.115  expected 0.107` and `VERDICT NO`. The score takes seconds, made-up worlds some minutes. Fixed seeds, no manual step. `after.txt` prints 7 of 8 for groups noted by two teams, which counts three events twice. Use the 4 of 5 of `corrections.txt`.
 
+
+## T-2930 · Forecast pace before knowing whether the track returns
+
+@khakhulin · [#2930](https://github.com/DenisSergeevitch/whales2human/pull/2930) · [Result](../theories/failed/forward-pace.md) · [Plan](forward-pace/plan.md) · [Replay and independent reconstruction](forward-pace/README.md#replay)
+
+Use the 13 pinned S-AEON tables already in the tree. Run the ten tests,
+forward score, one-to-one assignment, source audit and date comparison
+with the linked commands. Expect 386 forecasts, 165 matched outcomes
+and −0.273 points per check versus local history. Each date weighted
+equally gives +0.431. Neither interval excludes zero.
