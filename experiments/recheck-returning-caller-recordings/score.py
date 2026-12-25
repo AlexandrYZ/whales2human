@@ -62,7 +62,7 @@ def gap_vector(row):
     return gaps if all(x.is_finite() and x > 0 for x in gaps) else None
 
 
-def load_inputs(catalogue, workbook):
+def load_inputs(catalogue, workbook, s01_types=False):
     verify(catalogue, S01)
     verify(workbook, S82R)
     with catalogue.open(encoding="utf-8-sig", newline="") as source:
@@ -87,6 +87,7 @@ def load_inputs(catalogue, workbook):
         book.close()
     keep = defaultdict(list)
     rejects = Counter()
+    type_disagreements_kept = 0
     for row in rows:
         cell = row["Unit"], row["IDN"], row["Date"]
         if cell not in panel or row["Clan"] != "EC1" or "NOISE" in row["CodaType"].upper():
@@ -100,10 +101,12 @@ def load_inputs(catalogue, workbook):
             rejects["duplicate_key" if linked[key] else "missing_key"] += 1
         else:
             match = linked[key][0]
-            problem = join_problem(row, match)
+            problem = join_problem(row, match, s01_types)
             if problem:
                 rejects[problem] += 1
             else:
+                if not type_agrees(row, match):
+                    type_disagreements_kept += 1
                 keep[cell].append((str(match["REC"]).strip(), row["CodaType"].strip(), int(row["nClicks"])))
     coverage = {
         "parent_dates": len({cell[2] for cell in parent}),
@@ -113,11 +116,17 @@ def load_inputs(catalogue, workbook):
         "panel_cells": len(panel),
         "linked_calls": sum(map(len, keep.values())),
         "exclusions": dict(rejects),
+        "type_disagreements_kept": type_disagreements_kept,
     }
     return keep, panel, coverage
 
 
-def join_problem(row, match):
+def type_agrees(row, match):
+    tokens = str(match["ELKI2name"] or "").split()
+    return bool(tokens) and tokens[-1] == row["CodaType"].strip()
+
+
+def join_problem(row, match, s01_types):
     if match["Date"] is None or row["Date"] != match["Date"].date():
         return "date_mismatch"
     if row["Unit"].strip() != str(match["Unit"]).strip():
@@ -126,8 +135,7 @@ def join_problem(row, match):
         return "caller_mismatch"
     if int(row["nClicks"]) != match["nClicks"]:
         return "count_mismatch"
-    tokens = str(match["ELKI2name"] or "").split()
-    if not tokens or tokens[-1] != row["CodaType"].strip():
+    if not s01_types and not type_agrees(row, match):
         return "type_mismatch"
     for i, gap in enumerate(row["gaps"], 1):
         try:
@@ -263,6 +271,8 @@ def summarize(rows):
     matched = [r for r in rows if r["shared"] is not None]
     return {
         "parent_eligible_cases": len(rows),
+        "matched_cases_with_calls_removed": sum(r["full_calls"] != r["shared_calls"] for r in matched),
+        "matched_cases_with_margin_changed": sum(abs(r["full"][2] - r["shared"][2]) > EPS for r in matched),
         "shared": summary(matched, "shared"),
         "matched_full": summary(matched, "full"),
         "matched_pooled": summary(matched, "pooled"),
@@ -276,8 +286,9 @@ def main():
     parser.add_argument("catalogue", type=Path)
     parser.add_argument("workbook", type=Path)
     parser.add_argument("--cases", type=Path, help="Private JSON output, including misses and abstentions")
+    parser.add_argument("--s01-types", action="store_true", help="Exploratory: use S01 types without cross-release agreement")
     args = parser.parse_args()
-    calls, panel, coverage = load_inputs(args.catalogue, args.workbook)
+    calls, panel, coverage = load_inputs(args.catalogue, args.workbook, args.s01_types)
     all_lengths = compare(calls, panel)
     five = compare(calls, panel, 5)
     five_keys = {

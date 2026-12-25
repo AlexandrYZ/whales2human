@@ -11,7 +11,6 @@ from itertools import combinations, product
 import json
 import math
 from pathlib import Path
-from statistics import mean
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -70,7 +69,7 @@ def spent_cells(observations):
     return {cell for cell in used if cell[0] in ("F", "J", "U")}
 
 
-def filled_profiles(catalog, observations, gap_counts, panel, workbook):
+def filled_profiles(catalog, observations, gap_counts, panel, workbook, s01_types):
     assert hashlib.sha256(workbook.read_bytes()).hexdigest() == (
         "eafc86ec9aa42ecdfee20407cf0fd3b76e8719639d92e3a7e447365044d7bd29"
     )
@@ -95,7 +94,8 @@ def filled_profiles(catalog, observations, gap_counts, panel, workbook):
             tag = str(values["ELKI2name"] or "").split()
             if (values["Date"] is None or values["Date"].date() != day
                 or str(values["Unit"]).strip() != unit.strip()
-                or caller != ident or values["nClicks"] != clicks or not tag or tag[-1] != kind
+                or caller != ident or values["nClicks"] != clicks
+                or (not s01_types and (not tag or tag[-1] != kind))
                 or rec.upper() in ("", "0", "NA", "N/A", "NAN", "NULL", "NONE", "UNKNOWN")):
                 continue
             try:
@@ -221,18 +221,22 @@ def main():
     parser.add_argument("catalogue", type=Path)
     parser.add_argument("workbook", type=Path)
     parser.add_argument("--private-dir", type=Path)
+    parser.add_argument("--s01-types", action="store_true")
     args = parser.parse_args()
     catalog, observations, gap_counts = read_catalogue(args.catalogue)
     panel = spent_cells(observations)
-    profiles = filled_profiles(catalog, observations, gap_counts, panel, args.workbook)
+    profiles = filled_profiles(catalog, observations, gap_counts, panel, args.workbook, args.s01_types)
     all_cases = collect_cases(panel, profiles, False)
     five_cases = collect_cases(panel, profiles, True)
     with TemporaryDirectory(dir=args.private_dir) as temp:
         private_cases = Path(temp) / "pairs.json"
-        report = json.loads(subprocess.check_output([
+        command = [
             sys.executable, "-I", str(Path(__file__).with_name("score.py")),
             str(args.catalogue), str(args.workbook), "--cases", str(private_cases),
-        ], text=True))
+        ]
+        if args.s01_types:
+            command.append("--s01-types")
+        report = json.loads(subprocess.check_output(command, text=True))
         original = json.loads(private_cases.read_text(encoding="utf-8"))
     largest = max(check_recount(all_cases, original["all"]), check_recount(five_cases, original["five"]))
     assert sum(map(len, profiles.values())) == report["coverage"]["linked_calls"]
