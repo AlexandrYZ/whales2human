@@ -88,6 +88,8 @@ def main():
                 all4 = possible(ds, xyz, err)
                 for key in [day, 'same' if same else 'other', name+'table', 'total']:
                     counts[key].update({'n':1, 'ref':ref, 'all':all4})
+                if err == 1 and all4:
+                    print('survivor', name+'clicks', ids, ds, 'within 1 ms', sum(abs(d)<=1 for d in ds))
                 if ref:
                     examples.setdefault(all4, (name+'clicks', ids, ds))
         print('ms per arrival', err, 'witnesses', examples)
@@ -97,7 +99,7 @@ def main():
             if key.startswith('20'):
                 den, num = t['ref']-c['ref'], t['all']-c['all']
                 omit = ('omit rejected', den-num, 'of', den)
-            print(key, dict(c), omit)
+            print(key, dict(c), *([omit] if omit else []))
 
 
 if __name__ == '__main__':

@@ -21,7 +21,11 @@ when 24 December goes). With no allowance 0/28 survive. At ±3 ms
 In the ordinary clicks file, rows 310 and 634 are 25.5 ms apart at
 the reference but 381, 475 and 128 ms apart elsewhere. Rows 493 and
 1253 also differ by 25.5 ms at reference, then 7.5, 0.5 and 0.5 ms.
-Only the second passes. Near-reuse of peaks remains possible.
+Only the second passes. A post-score check finds **all three** survivors
+have two receivers with differences of at most 1 ms. Reusing peaks
+could explain such small differences. Their pulse identities remain
+unverified. The output now lists all three, with the original counts
+unchanged.
 
 **Selection matters.** The [parent detector](../../experiments/s09_3of4_pace.py)
 requires peaks 25 ms apart and uses a 40 ms track continuation floor.
