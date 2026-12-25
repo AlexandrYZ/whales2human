@@ -273,7 +273,7 @@ def control(rows, observed):
                 for i, row in enumerate(bucket):
                     if row.key() in gains:
                         total += gains[row.key()][bucket[(i + offset) % len(bucket)].cue]
-        exceed += total >= nominal - 1e-12
+        exceed += int(total >= nominal - 1e-12)
     result.update(exceed=exceed, tail=(1 + exceed) / 1000)
     return result
 
