@@ -9,7 +9,7 @@ def two(s, g):
     notice = s[g[0]]["passed"] >= .8
     speaks = [s[c]["low"] <= .05 for c in g[:2]]
     ok = .025 <= s["zero"]["low"] <= .975 and s[g[3]]["low"] <= .05
-    return notice, "open" if not speaks[0] else "limited" if not ok else "strong" if speaks[1] else "informative"
+    return bool(notice), "open" if not speaks[0] else "limited" if not ok else "strong" if speaks[1] else "informative"
 
 
 if __name__ == "__main__":

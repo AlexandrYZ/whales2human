@@ -84,7 +84,7 @@ The plan says that the study fails if an independent program differs by more tha
 
 The rest has one reason. In each pair both whales answer, and our plan did not say whether a whale swims to the depth where the other *was recorded* or where it is *after its own answer*. With the recorded depth our program says yes in 6% and 0% too. The test is then even weaker, and none of the worlds score as low as the published number.
 
-**One more check** of the plan, the same worlds with half the range of shifts, is still being counted.
+**A second check passed.** With half the range of shifts, 200 worlds a cell, the reading changes for one test. The plan allows two. The one is delayed feeding: its published number now lies just inside the middle 95% of the worlds without an answer (3% score as low, not 2%), and still below nearly all worlds with one. So whether it can be read at all hangs on the shift. No rate of yes moved by more than 7 points, and with nothing planted it reached 6% at most. For roll, 6 to 9% of the worlds score as low instead of 3 to 5%, again with and without answers alike.
 
 ## Limits
 
