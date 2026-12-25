@@ -115,6 +115,10 @@ The number of dates needed is rough when the link is weak: ten made-up tables ga
 
 Tables are read by the programs of their own pages, at fixed commits: T-2755 `c82c30935`, T-2765 `1ea831193`, T-2745 `e4de40b04`, T-2763 `198a33051`, T-2741 `9008284fd`, T-2746 `861499e1a`, T-2406 and T-2629 from main `f474e4808`. A test run printed only the numbers of dates, calls and cases, and they are those of the pages. Nothing downloaded is copied here.
 
+## Note after the score, 25 December 2026
+
+The rules above are unchanged. T-420 is counted here among the 45 tests although it has no cue of a call and so fails criterion 3. @DenisSergeevitch found it in review. Without it the predictions read 9 and 22 of 44 (UNDECIDED) and 1 and 2 of 44 (HELD), see [without_420.txt](without_420.txt). The plan also never said that a test must compare a call with silence. 31 of the 44 compare kinds or numbers of calls ([kinds.csv](kinds.csv)).
+
 ## Replay
 
     python3 -I scale.py count            # counts.txt
