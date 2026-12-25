@@ -107,11 +107,19 @@ def bounds(chosen, edges, w, e, r):
         ) / (1500 - w)
 
     pool = [(*constraint(a, b), x, y) for x, y, a, b in edges]
-    # Bound using even repeated edges. Certify attainability with distinct endpoints.
-    looser = max([(sum(l <= q <= u for l, u, _, _ in pool), q) for _, q, _, _ in pool])
-    n, q = looser
-    pairs = [(x, y) for l, u, x, y in pool if l <= q <= u]
-    assert len(set(x for x, y in pairs)) == len(set(y for x, y in pairs)) == n
+    # A unique assignment needs at least as many distinct marks on both sides.
+    raw = limit = witness = 0
+    for _, q, _, _ in pool:
+        pairs = [(x, y) for lower, u, x, y in pool if lower <= q <= u]
+        raw = max(raw, len(pairs))
+        limit = max(limit, min(len({x for x, y in pairs}), len({y for x, y in pairs})))
+        left, right = set(), set()
+        for x, y in sorted(pairs):
+            if x not in left and y not in right:
+                left.add(x)
+                right.add(y)
+        witness = max(witness, len(left))
+    assert limit == witness
     point = [constraint(a, b) for a, b in chosen]
     width = []
     for fraction in [0.75, 0.90, 1.0]:
@@ -125,10 +133,12 @@ def bounds(chosen, edges, w, e, r):
             )
         )
     print(
-        "edges without uniqueness bound",
-        n,
+        "edges with repeats",
+        raw,
+        "distinct limit",
+        limit,
         "unique witness",
-        len(pairs),
+        witness,
         "range ms",
         *(f"{1000 * z:.4f}" for z in width),
     )
