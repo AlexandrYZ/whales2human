@@ -20,6 +20,17 @@ delay of the echo; 100 ms or more means at least 75 m deep
   callers by the second program: {'down': 4, 'up': 10, 'level': 2}
   fast callers: {'down': 3, 'up': 8, 'level': 2}
   slower callers: {'down': 1, 'up': 4, 'level': 1}
+
+beyond doubt (sure.py): the best line scores 6 or more and 2 more than the best one of the other kind, moving or level
+  21 to 50 ms, callers: 23 of 66 go up or down (35%, 20% to 61%): 13 up, 10 down, 43 level, in 20 encounters
+  21 to 50 ms, hunting whales: 16 of 56 go up or down (29%, 12% to 46%): 6 up, 10 down, 40 level, in 22 days
+  50 to 100 ms, callers: 10 of 21 go up or down (48%, 12% to 84%): 7 up, 3 down, 11 level, in 11 encounters
+  50 to 100 ms, hunting whales: 29 of 86 go up or down (34%, 22% to 47%): 13 up, 16 down, 57 level, in 36 days
+  100 to 900 ms, callers: 15 of 16 go up or down (94%, 77% to 100%): 11 up, 4 down, 1 level, in 10 encounters
+  100 to 900 ms, hunting whales: 140 of 403 go up or down (35%, 28% to 42%): 75 up, 65 down, 263 level, in 80 days
+  callers at 100 ms or more whose line scores 8 or more: 8 up, 1 down, 1 level
+  with time turned round, where no echo can be: 24 calls with an echo at 100 ms or more, 0 of them with a way
+
 encounters with a caller at 100 ms or more: 12 ; in most of them the callers go {'down': 3, 'up': 7, 'level': 2}
 
 do we hear whales that come up better? hunting whales: echo less straight click, dB, median (number); and how many have an echo as loud as the click, which is the easiest to hear
