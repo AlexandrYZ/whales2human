@@ -94,7 +94,7 @@ def main():
             for same in (0, .3):        # how much all tests on one kind of recording share their luck
                 pas, seen, leans = [], 0, 0
                 for _ in range(400):
-                    c = {x: rng.normal() for x in set(g)}
+                    c = {x: rng.normal() for x in sorted(set(g))}
                     z = shift + np.sqrt(same) * np.array([c[x] for x in g]) + np.sqrt(1 - same) * rng.normal(size=len(t))
                     hit = stats.norm.sf(z) <= a
                     pas.append(hit.sum())
