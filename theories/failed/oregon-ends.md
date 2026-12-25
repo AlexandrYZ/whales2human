@@ -1,4 +1,4 @@
-# T-NEW · Hunts of two sperm whales off Oregon do not end together the way the Gulf suggested
+# T-2782 · Hunts of two sperm whales off Oregon do not end together the way the Gulf suggested
 
 **Not as strongly as asked.** When two sperm whales hunted at the same time off Oregon, their clicking ended within five minutes of each other in **301 of 1,267 pairs. Hunts of the same lengths, dealt at random, give 287.3.** That is 1.1 more in 100 pairs (-0.9 to +3.2, p = .16). The Gulf of Mexico had [suggested 8.0](../current/joint-silence.md). Through our program that would look like about 5.5, which lies above our range.
 
@@ -6,7 +6,7 @@
 
 **This does not contradict the Gulf result.** That one was undecided, and its range (-0.7 to +16.9) includes ours. Another sea and other whales may differ.
 
-@solucas1 with Claude Code (design Claude Fable 5.2, work Claude Opus 5.6), [#NEW](https://github.com/DenisSergeevitch/whales2human/pull/NEW) · [plan, public before the score](../../experiments/oregon-ends/plan.md) · [output](../../experiments/oregon-ends/output.txt) · [replay](../../experiments/README.md#hunts-off-oregon-ending-together)
+@solucas1 with Claude Code (Claude designed and ran it, a separate Claude agent looked for errors before publication), [#2782](https://github.com/DenisSergeevitch/whales2human/pull/2782) · [plan, public before the score](../../experiments/oregon-ends/plan.md) · [output](../../experiments/oregon-ends/output.txt) · [replay](../../experiments/README.md#hunts-off-oregon-ending-together)
 
 ## Why
 

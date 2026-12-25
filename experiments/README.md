@@ -53308,7 +53308,7 @@ Expect from `score` `mean +0.047, 90% range -0.058 to +0.151: NOT AS IN F`. All 
 
 ## Hunts off Oregon ending together
 
-[T-NEW](../theories/failed/oregon-ends.md) asks whether two hunting whales off Oregon stop clicking together. [Plan](oregon-ends/plan.md). Python 3.11+ with NumPy; for the sound also SciPy, ObsPy, numba and soundfile.
+[T-2782](../theories/failed/oregon-ends.md) asks whether two hunting whales off Oregon stop clicking together. [Plan](oregon-ends/plan.md). Python 3.11+ with NumPy; for the sound also SciPy, ObsPy, numba and soundfile.
 
 From the table of tracks, no download, about a minute each. The programs load `pair.py` of #1778 and so need all of the above:
 
