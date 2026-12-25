@@ -7,7 +7,7 @@ We found that sperm whales that hunt within the same hours go the same way, at a
 - **Course, depth, click pace and "side by side" do not need them.** Ten scores hardly move. At Cape Hatteras there is no such day.
 - **"Down or up together" leans on them.** Without those days our planned test no longer holds: +0.06 (0.00 to 0.14), where whales three days apart reach +0.08 by chance. Published was +0.15 (0.06 to 0.30).
 - **The other season says the same.** We foretold that the likeness would fall in 2018-2019 as well, by more than chance. It did, from +0.19 to +0.12, just past our limit (4.2%, limit 5%). There something is left, above 0 and above whales of other days, but that is the season in which we had found it, and widened for few days it reaches 0 too.
-- **But it holds with another person's vertical of the recorders:** +0.14 (0.05 to 0.26), chance +0.11. Nobody knows which vertical is right. So "down or up" is **undecided**, neither shown nor refuted.
+- **But it holds with another person's vertical of the recorders:** +0.11 (0.03 to 0.23), chance +0.08. The two verticals are close, and the echoes do not tell which one is right. So "down or up" is **undecided**, neither shown nor refuted.
 
 This says nothing new about what whales do. It makes one sentence unsure and the others safer.
 
@@ -55,10 +55,13 @@ The sums above cannot say whether whales of other days are as much alike. So the
 | So low after random days | none of 2,000 | 4.2% |
 | **Verdict by our plan** | **not held any more** | **falls as foretold** |
 
-- **With another vertical it holds.** @lemonleks worked out the shape, vertical and lean of each recorder by a method of their own, and we have [made the tracks again with it](https://github.com/DenisSergeevitch/whales2human/pull/3016). We asked this after both steps, so it had no vote ([output](updown-vertical.txt)). Without doubtful days the published test gives **+0.14 (0.05 to 0.26)**, whales three days apart +0.11, on 742 pairs. All days gave +0.20. A third is lost here and not half. So low after random days: 2 of 2,000. The echoes do not tell which vertical is better.
+- **With another vertical it holds.** @lemonleks worked out the shape, vertical and lean of each recorder by a method of their own, and we have [made the tracks again with it](https://github.com/DenisSergeevitch/whales2human/pull/3016). We asked this after both steps, so it had no vote ([output](updown-vertical.txt)).
+  - **Planned seasons:** without doubtful days the published test gives **+0.11 (0.03 to 0.23)**, whales three days apart +0.08, on 755 pairs. All days give +0.18. So here too nearly half is lost, but a little more is left. So low after random days: 2 in 1,000.
+  - **2018-2019:** +0.12 (0.04 to 0.22) against +0.06, from +0.16. As low after 12% of random choices, so there our prediction would have failed.
+  - These are the leans as corrected on 25 December. With the first, withdrawn ones it was +0.14 (0.05 to 0.26) against +0.11.
 - **It is not one day.** Without the heaviest, 3 May 2020, the score is +0.12, and without either of the next two +0.13 and +0.14 ([output](after.txt)). It takes several.
 - **Both signs count.** In the planned seasons mostly the days on which JASCO marks pilot whales make the difference, in 2018-2019 those without pulses.
-- **An hour apart hardly anything is left either,** +0.06 and +0.02, or +0.07 with the other vertical. So the whales of an hour do not surely share whether they are going down or up.
+- **An hour apart hardly anything is left either,** +0.06 and +0.02, or +0.06 and +0.04 with the other vertical. So the whales of an hour do not surely share whether they are going down or up.
 
 **Why these days?** Three ways, and we cannot choose. The animals are pilot whales, which dive in groups and faster: movements up and down are half as large again on these days in the planned seasons, but not in 2018-2019. Or they are sperm whales that move together while pilot whales are near: on 28 April 2018 JASCO marks both. Or our depths are poor there, since they need an echo, and clicks of other animals can be matched wrongly.
 

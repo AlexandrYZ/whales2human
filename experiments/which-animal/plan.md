@@ -49,7 +49,7 @@ Scored once with the program of 0afb2362572 ([output](updown.txt)).
 - **A does not hold:** +0.063 (+0.004 to +0.135), and 95% of draws with whales three days away lie below +0.080.
 - **B came out as foretold, narrowly:** from +0.187 to +0.124, as low after 4.2% of random choices of days. Our limit was 5%.
 
-**Looked at afterwards, about 17:12 UTC, no vote:** with the shape, vertical and lean of the recorders by @lemonleks the test A holds, +0.137 (+0.053 to +0.256) against +0.111 ([output](updown-vertical.txt)). We had written "taken back" on our pages by then and changed it to "undecided" before the pull request was opened.
+**Looked at afterwards, about 17:12 UTC, no vote:** with the shape, vertical and lean of the recorders by @lemonleks the test A holds, +0.137 (+0.053 to +0.256) against +0.111 ([output](updown-vertical.txt)). With the leans that they corrected later that day: +0.106 (+0.029 to +0.228) against +0.081, and in 2018-2019 as low after 12% of random choices. We had written "taken back" on our pages by then and changed it to "undecided" before the pull request was opened.
 
 ## Third step, planned on 25 December 2026, 17:16 UTC
 
