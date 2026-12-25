@@ -1,12 +1,12 @@
 # T-2802 · Before sunrise the Gulf's sperm whales go quiet, where the bottom lies near 700 to 1,100 m
 
-**In the half hour before sunrise a recorder on the slope of the northern Gulf of Mexico hears sperm whales a fifth to a third less often than an hour or two earlier or later.** Over a bottom of 712 m the drop is **-35% (-44 to -26)**, over 1,067 m **-25% (-35 to -13)**, over 1,375 m and more only **-8% (-14 to -3)**. The votes were fixed before the sound was read, and the one at 1,067 m was foretold as about -20%. Only S6 (685 m, **-22%, -31 to -13**) was new in every way. S3 and S9 were read on the same mornings as the table that suggested the rule of depth. It is not a rule for sperm whales in general: eleven recorders in the Atlantic together show no such hole, though one of them, BC, falls by 12%.
+**In the half hour before sunrise a recorder on the slope of the northern Gulf of Mexico hears sperm whales a fifth to a third less often than an hour or two earlier or later.** Over a bottom of 712 m the drop is **-35% (-44 to -26)**, over 1,067 m **-25% (-35 to -13)**, over 1,375 m and more only **-8% (-14 to -3)**. The votes were fixed before the sound was read, and the one at 1,067 m was foretold as about -20%. Both lie below the night before and below the morning after. S3 and S9 were read on the same mornings as the table that suggested the rule of depth. S6 (685 m) was new in every way and is quieter at dawn than three hours earlier or later (**-22%, -31 to -13**), but against the morning alone it is only 11% lower (error 7%), so **a hole is not shown there yet**. We are [reading it again](../experiments/twilight/plan-9.md) with closer hours. It is not a rule for sperm whales in general: eleven recorders in the Atlantic together show no such hole, though one of them, BC, falls by 12%.
 
 ![Time with clicks around sunrise at two recorders of the Gulf, and the change before sunrise by depth of the bottom](../experiments/twilight/dawn.png)
 
 *Left: the two recorders where the drop was first seen. Right: the change at each place with its 95% range. Open circles were seen before any plan. S6 is compared with hours 3 hours away, the others with 1 to 2 hours. Four Atlantic recorders with ranges wider than 30 points are left out and are in the [output](../experiments/twilight/results/atlantic.txt).*
 
-2026-12-25 · held in planned tests at S6, S3 and S9. S6 was new, S3 and S9 were read again on mornings already in a table · @boris-timofeenko · [#2802](https://github.com/DenisSergeevitch/whales2human/pull/2802) · [All plans, commands and outputs](../experiments/twilight/README.md)
+2026-12-25 · held in planned tests at S3 and S9, on mornings already in a table. At S6, the new place, the vote passed, but a hole is not shown yet · @boris-timofeenko · [#2802](https://github.com/DenisSergeevitch/whales2human/pull/2802) · [All plans, commands and outputs](../experiments/twilight/README.md)
 
 ## How it was found
 
@@ -34,7 +34,7 @@ The guess about depth came from the failed fourth line. S3 was moved from 712 m 
 - **Noise.** The sound level at dawn differs from the sides by less than 0.2 dB at S6 and by 0.1 to 0.5 dB at S3, S1 and S9. In quiet pieces alone the drop over 712 m is -27%.
 - **Dolphins.** Their clicks are common at night and rare by day. Without the pieces that hold them the drop is -33% over 712 m and -8% over the deep bottom.
 - **Pilot whales.** @crimeacs raised this in review. Their clicks can pass our rule, which only asks that a click stand out more at 3 to 15 kHz than at 25 to 80 kHz. In the raw sound most of the drop lies in crowded pieces with more than 4 clicks a second (-39% at S6, -51% at S3, -53% at S9). With at most 4 a second the drop is -13% (-26 to 0), -29% (-44 to -16) and -10% (-26 to +9). So we looked where the clicks had been checked by people. The authors of S397G [describe](https://doi.org/10.1002/rse2.278) removing by hand what was not sperm whale. There the crowded bins vanish most as well: more than 4 clicks a second fall by 73% (48 to 89) at MC and by 79% (43 to 100) at GC, up to 1 a second by 18% and 17% ([output](../experiments/twilight/results/crowded.txt), not planned). Pilot whales do not explain the drop at MC and GC. At S3, S6 and S9 nobody has checked the clicks by hand.
-- **A slide from night to day.** Dawn is compared with both sides at equal distance, so a straight slide cancels, and at S3 over 712 m it is below each side alone, by 27 to 43%.
+- **A slide from night to day.** Dawn is compared with both sides at equal distance, so a straight slide cancels, and at S3 over 712 m it is below each side alone, by 27 to 43%. A curved step does not cancel, and S6 could be one: -32% (error 6%) against the night, -11% (error 7%, p .07) against the morning. @sergey-nechaev showed in review that far sides can make such a number without a hole.
 - **One season or year.** Both deployments at 712 m drop (-30% and -41%). In the same months S1, over 1,413 m, gives -3% and -20%.
 - **The clock.** Times are UTC on all sides, and the dip follows the sun, not the clock.
 
@@ -60,6 +60,8 @@ In review @DenisSergeevitch pointed out that BC, Babylon Canyon over 1,000 m, fa
 | all eleven | -6% (-9 to -3) | +10% (+5 to +15) | -18% (-21 to -14) |
 
 At eight of the eleven, dawn lies above the night before, and all of them together are 10% above it. **BC is the exception.** Its dawn lies below the night in the estimate, but the range includes zero. OC (-2%) and BS (-15%, -41 to +13, few whales) say nothing either way. So a shallow dip there is likely and a hole like that of the Gulf is not shown. One of eleven looked at afterwards is a lead, not a finding.
+
+In the Pacific @QuiltyVal asked the same of a recorder at 891 m off Monterey, 2,519 days, and found no hole ([open pull request #2807](https://github.com/DenisSergeevitch/whales2human/pull/2807)). The numbers of whales there step up at sunrise, as in the Atlantic.
 
 ## What the whales may be doing
 

@@ -17,6 +17,7 @@ Each was committed before its score. Later notes are dated. The first pushes, in
 | [plan-6.md](plan-6.md) | Eleven places in the Atlantic | passed by its letter, no hole, [output](results/atlantic.txt). Each side alone, after review: [output](results/atlantic-sides.txt) |
 | [plan-7.md](plan-7.md) | S9 over 1,067 m | passed, -25%, [output](results/s9.txt). At 1,526 m -13%, no vote, [output](results/s9-deep.txt) |
 | [plan-8.md](plan-8.md) | GPS tags: more time at the surface? | failed, [output](results/surface.txt) |
+| [plan-9.md](plan-9.md) | S6 again with sides as close as at S3 | being read |
 
 Plan 3 is headed "Fourth plan" and plan 5 "Sixth plan" and so on: the headings count [plan-light.md](plan-light.md) too. Plan 5 foretold that the vote of plan 3 "should now fail". It passed.
 
