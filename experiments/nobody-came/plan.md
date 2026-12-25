@@ -168,3 +168,13 @@ My expected answer is "sound". *hit*: 10 to 18% for T-2769, within 5 points of 0
 - **That a "no" is right.** The power of each page is on the page.
 - **Independent proof.** Same tables, same programs, same author. One whale record per page.
 - **Other designs.** It says nothing about tests of codas or tags.
+
+## Notes added after the score
+
+25 December 2026. Nothing above was changed.
+
+- **Bunches do not all stay.** "All arrivals move together, so bunches stay" is true of the first try only. Those that cannot land try other moves, so a table holds 5 to 50 different moves and on five of seven pages fewer than half of the neighbours keep one move in *days*. Found by @DenisSergeevitch. [Counts](results/corrections.txt).
+- **400 tables are not 400 independent tries.** *Days* has 94 possible first moves. Also his point.
+- **The gales did not get the condition of their page.** They landed only where no real gale followed within 72 hours. The page's comparison hours do not ask for that. And about 550 moved gales were written in beside 588 real ones, which changed the comparison hours.
+- **"A search found none for click records" was too broad.** See the sources of the [result page](../../theories/failed/nobody-came.md#sources).
+- **Holm's correction** was missing in `bench.py`. It is in `after_review.py`.
