@@ -73,7 +73,10 @@ def run(folder, frozen, features, out):
             path = folder / name
             panel.verify(path, meta)
             (c,) = p.filtered(path, [2])
-            record = np.rec.fromrecords(kept[name], names="a,b,g,u,z,echo,D,root")
+            record = np.array(kept[name], dtype="i8,i8,f8,f8,f8,?,f8,f8").view(
+                np.recarray
+            )
+            record.dtype.names = tuple("a,b,g,u,z,echo,D,root".split(","))
             for label, tag in [("mirror", True), ("stable", False)]:
                 r = record[record.echo == tag]
                 xy = np.array(
