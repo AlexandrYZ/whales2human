@@ -29,7 +29,7 @@ whales["day"] = whales.recording.str[:8]                    # the UTC day on whi
 whales = whales.merge(days[["recorder", "day", "kind"]], how="left", on=["recorder", "day"], validate="many_to_one")
 whales = whales.merge(fits, how="left", on=["recorder", "recording"], validate="many_to_one")
 likely = whales[(whales.kind != "other") & (whales.fit >= 70)]                         # SAFEALL
-paced = likely[likely.uneven.between(0.5, 10) & (likely.steady >= 60)]                 # SAFEPACE
+paced = likely[likely.uneven.between(0.5, 10, inclusive="left") & (likely.steady >= 60)]   # SAFEPACE
 ```
 
 This is a first screen and no proof that a row is a sperm whale. Where `kind` is empty we cannot tell. Keep these days, and see whether your answer stays without them.
@@ -70,7 +70,7 @@ Times are UTC. A recording belongs to the hour and the day in which it begins. M
 | | `bearing` | where it is, degrees. **Zero is not north** but the arm of hydrophone 2, seen from above, and it grows towards the other level arm. The recorders have no compass |
 | | `turn` | how fast the bearing changes, degrees a minute |
 | | `height` | degrees above the horizon, middle value of its clicks |
-| | `depth`, `range` | how deep the whale is and how far away on the map, m: from the height of its clicks, the height of their echoes off the surface and the delay between the two. Here the middle value of its minutes. A minute has none if there are fewer than 8 echoes, if the three do not fit together within 3 degrees, or if click and echo come in lower than 9.5 degrees on average. That is mostly beyond six times the depth of the recorder. Off a slope a whale can be deeper than the recorder |
+| | `depth`, `range` | how deep the whale is and how far away on the map, m: from the height of its clicks, the height of their echoes off the surface and the delay between the two. Here the middle value of its minutes. A minute has none if there are fewer than 8 echoes, if the three do not fit together within 3 degrees ([why](../experiments/adeon/echo-check.md)), or if click and echo come in lower than 9.5 degrees on average. That is mostly beyond six times the depth of the recorder. Off a slope a whale can be deeper than the recorder |
 | | `clicks`, `interval` | clicks heard, and the middle value of the steady intervals between them, s |
 | | `steady` | number of steady intervals: 0.35 to 2 s long and within 20% of the one before. #1978 and what builds on it use whales with 60 or more |
 | | `uneven` | how much an interval differs from the one before, %, as in [#2564](../discoveries/crowd-pace.md). About 3 for a sperm whale, 17 for clicks at random. **Do not use the pace of rows of 10 or more.** Two whales in one direction look like that, and other animals. Rows under 0.5 may be a machine. Empty with fewer than 10 pairs of intervals |
