@@ -1,6 +1,6 @@
-# NEW · Take the echoes out first, then listen (sea floor recorders, planned test, four of five rules held)
+# T-2975 · Take the echoes out first, then listen (sea floor recorders, planned test, four of five rules held)
 
-25 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [PR to follow](https://github.com/DenisSergeevitch/whales2human/pulls/Tenischev) · [Plan](../experiments/distil-echoes/plan.md) · [Replay](../experiments/README.md#take-the-echoes-out-first-then-listen)
+25 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [#2975](https://github.com/DenisSergeevitch/whales2human/pull/2975) · [Plan](../experiments/distil-echoes/plan.md) · [Replay](../experiments/README.md#take-the-echoes-out-first-then-listen)
 
 **A microphone at the sea floor hears every click three times: straight from the whale, off the ground and off the sea surface.** [T-2891](echo-and-waves.md) told what the waves do to an echo, [T-2959](../theories/current/seabed-copy.md) what the ground does. Here we put both together, name the echoes first, take them out, and ask what a listener gains. The rules were public before any of the sound of the test was read for them.
 
