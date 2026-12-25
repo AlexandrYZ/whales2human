@@ -3,8 +3,7 @@
 [#2399](https://github.com/DenisSergeevitch/whales2human/pull/2399) · @ormeilu
 
 **The forecast was unsupported and the test was underpowered at the planned size.**
-On 497 marked returns
-the error rose 1.52% in development and 0.83% on later dates. Even
+On 497 marked returns the error rose 1.52% in development and 0.83% on later dates. Even
 predicting equal amounts of turning in both seconds beat both fits.
 The simulation detected a planted effect of k = 0.5 in 67.7% of runs,
 below the required 80%. We cannot exclude an effect of that size or
@@ -135,6 +134,23 @@ and +4.14%. The next-chain version gave −2.42% and +6.66%. Both
 decoys did better later than the real sign. Removing 100b turned +3.79%
 into −17.64%. On earlier motion the simple rule gave +0.11% and −6.00%.
 
+For that sign-only fit, the table gives the drop in mean squared
+error from zero on each date and the gain after omitting the named
+group. The two FORK dates share a deletion. Values below zero indicate
+worse forecasts.
+
+| Tag omitted | MSE saved on that tag before omission | Development gain after omission | Later gain after omission |
+| --- | ---: | ---: | ---: |
+| 106a | +4.06 | +0.42% | +3.95% |
+| 114b | −7.78 | +5.61% | +2.53% |
+| 119a | +5.79 | −0.0002% | +4.03% |
+| 061b | −4.94 | +5.04% | +2.93% |
+| 078a and 085a | −3.30 and +5.17 | +0.22% | +3.48% |
+| 090a | +7.68 | +0.17% | +3.90% |
+| 097a | −6.36 | +2.58% | +13.01% |
+| 100b | +9.05 | +2.58% | −17.64% |
+| 103a | +1.20 | +2.58% | +2.76% |
+
 Restricting the strict screen to far pulse spacing
 left 81 and 14 cases with gains −5.23% and +0.51%, a negative slope
 and only two late arrivals in the later panel. None replaces the primary.
@@ -145,7 +161,7 @@ slope gate detected a planted offset of ±0.5 noise units in 67.7%
 passed in 1.1% (0.6–2.0%). At ±0.25 and ±1 the rates were 19.3%
 and 98.3%. Each chain and each observation received separate unit
 Gaussian noise. That simplification misses the large differences in
-movement across dates, such as the zero errors of 304.71 on 078a and
+movement across dates, such as the zero forecast’s errors of 304.71 on 078a and
 4.86 on 103a. This checks only the development gate and falls short
 of the planned sensitivity. In a separate
 constructed example an unobserved shared state set the sign and

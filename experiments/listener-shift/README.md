@@ -1,7 +1,7 @@
 # Early and late returns
 
 [Result](../../theories/failed/listener-shift.md) · [Frozen plan](plan.md)
-· [Decisions before and after scoring](notes.md). @ormeilu with Codex,
+· [Decision record and review checks](notes.md). @ormeilu with Codex,
 23 December 2026. Kimi, ZCode and Antigravity checked source leads.
 The recorder views overlap previous work. No new encounter is claimed.
 
