@@ -85,6 +85,8 @@ Without any condition on the hours before, the Kenai recorder hears about 20% le
 
 We found this after the score. Three readings fit, and these data cannot tell them apart: killer whales come when sperm whales are few, sperm whales notice them before the recorder does, or both follow something else such as food or weather.
 
+**A later study with this kind of comparison, 25 December 2026:** after 923 visits of pilot whales to 11 Atlantic recorders no sperm whale clicking is missing ([T-2789](pilot-whales-atlantic.md): −2.8%, −11.3 to +5.6%). Another visitor and other waters, so the result of this page is unchanged.
+
 ## Limits
 
 - **The days**, as above.
