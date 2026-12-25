@@ -12,8 +12,8 @@ Owner @abarsegov, with a Claude Code agent. [#3016](https://github.com/DenisSerg
 
 | Test | Published | Shape and vertical of #2986 | Widened for heavy days | Verdict |
 | --- | --- | --- | --- | --- |
-| 1. [Depth in one minute](../../discoveries/shared-depth.md), three sites, 2019-2020 | +0.36 (0.16 to 0.80) | **+0.35 (0.12 to 0.71)**, 29 days | **0.00 to 0.87, touches 0.** Published 0.03 to 1.07 | stands |
-| 2. [Going up and down together](../../discoveries/shared-hour.md) | +0.15 (0.06 to 0.30) | **+0.18 (0.08 to 0.36)**, 47 days | 0.05 to 0.40 | stands, above 95% of whales three days apart (+0.09) |
+| 1. [Depth in one minute](../../discoveries/shared-depth.md), three sites, 2019-2020 | +0.36 (0.16 to 0.80), 1,813 pair-minutes | **+0.35 (0.12 to 0.71)**, 1,153 on 29 days, [see below](#test-1-lost-a-third-of-its-pairs) | **0.00 to 0.87, touches 0.** Published 0.03 to 1.07 | stands |
+| 2. [Going up and down together](../../discoveries/shared-hour.md) | +0.15 (0.06 to 0.30), 14,149 products | **+0.18 (0.08 to 0.36)**, 11,271 on 47 days | 0.05 to 0.40 | stands, above 95% of whales three days apart (+0.09) |
 | 3. [A later whale's depth](../../discoveries/shared-hour.md), 2017-2018 | +0.29 (0.23 to 0.42) | **+0.23 (0.14 to 0.33)**, 60 days | 0.12 to 0.37 | stands |
 | Without the two heaviest days | +0.32 (0.17 to 0.46) | **+0.25 (0.09 to 0.39)** | 0.04 to 0.43 | stands |
 | Less the usual course of the day and strangers at the spot | +0.29 (0.22 to 0.43) | **+0.24 (0.17 to 0.41)** | 0.15 to 0.47 | stands |
@@ -22,7 +22,23 @@ Owner @abarsegov, with a Claude Code agent. [#3016](https://github.com/DenisSerg
 
 "Published" is what the published programs give on the published tracks of the same recorders ([outputs](scores/published)). So test 1 is without Charleston Bump, and test 2 has the corrected range, which is why it is not the +0.165 of the plan. The widening follows @cheack ([#2716](https://github.com/DenisSergeevitch/whales2human/pull/2716)) and had no vote in the plan. It counts how few days carry the weight: in test 1 the 29 days are worth 6.1.
 
-**How to read test 1.** The number hardly moved. It rests on few days, and its interval was near the edge before. This fits what its page says already: in 2019-2020 [range alone may be enough](../../discoveries/shared-depth.md#is-it-only-the-range).
+## Test 1 lost a third of its pairs
+
+Asked for by @DenisSergeevitch in [review](https://github.com/DenisSergeevitch/whales2human/pull/3016#pullrequestreview-6509462588), made after the scores ([output](minutes.txt), [table of whales and minutes](minutes)). We had written that the number of test 1 "hardly moved". **That compared two different sets of minutes.** On the same minutes it falls.
+
+| Depth of two whales in one minute | Pair-minutes | Our vertical | Vertical of #2986 |
+| --- | ---: | ---: | ---: |
+| Each with all it has, as in the test | 1,813 and 1,153 | +0.36 (0.16 to 0.80) | **+0.35 (0.12 to 0.71)** |
+| **Only those that both have** | 1,025 | +0.46 (0.10 to 0.96) | **+0.30 (0.06 to 0.67)** |
+| Only on one side | 788 and 128 | +0.23 (0.15 to 0.62) | +0.72 (0.25 to 1.39) |
+
+- **With their vertical the likeness is weaker on the same minutes, by 0.16 (0.01 to 0.30).** It stays above 0. The whole test shows no fall because the minutes that went out were less alike than the rest.
+- **Why they went out:** 726 of the 788 because a whale now lies beyond 3,500 m, where the test stops. With the shape of #2986 distances at Blake Escarpment come out 7% longer (middle), and 175 whales cross the line. On 26 June 2020, a day of far whales, there are 72 pair-minutes where we had 422.
+- **The line itself does not decide.** Stopping at 3,700, 3,850 or 4,000 m instead, their vertical gives +0.34, +0.33 and +0.35 on 1,400 to 1,707 pair-minutes, all above 0.
+
+**Test 2 lost a fifth,** 11,271 products where we had 14,149, probably for the same reason. On the 8,995 that both have, it is +0.15 (0.04 to 0.31) with ours and +0.14 (0.04 to 0.29) with theirs. So the rise from +0.15 to +0.18 comes from other minutes, not from better depths.
+
+**How to read test 1.** It rests on few days, and its interval was near the edge before. This fits what its page says already: in 2019-2020 [range alone may be enough](../../discoveries/shared-depth.md#is-it-only-the-range).
 
 **The depth of a later whale is a little weaker with their vertical,** +0.23 to +0.25 where we had +0.29 to +0.32. It takes 8% (2 to 13%) off the squared error, where we had 12% (7 to 18%).
 
@@ -46,7 +62,9 @@ The delay between a click and its echo foretells the height at which the echo ar
 | WIL2017-511 | 28.6% | 24.8% | 50.0% |
 | WIL2019-532 | 23.4% | 24.5% | **13.0%** |
 
-Between ours and theirs the echoes do not decide: ours is better at eight, theirs at three, by 5 points at most ([output](echoes.txt)). **WIL2019-532 stays a riddle.** Its echoes fit best with the mast upright, but with the mast as the vertical many whales there would lie below the horizon, which is why @lemonleks lets it lean ([numbers](https://github.com/lemonleks/whales2human/blob/research/whale-minutes/experiments/whale-minutes/lean.txt)). With all four masts of Wilmington taken as upright, test 1, 2 and 3 hold as well. Test 4 gives +0.27 (-0.07 to 0.59) less strangers, by its own rule "held, but may be the place" ([outputs](scores/mast)).
+Between ours and theirs the echoes do not decide: ours is better at eight, theirs at three, by 5 points at most ([output](echoes.txt)). **At WIL2019-532 our table is misleading.** There the echoes seem to fit best with the mast upright. But it counts only whales that the program finds with the vertical in use, and the mast may lose those that do not fit it: 415 whales, 555 with the lean. @GusevV1987 [counted all pairs](https://github.com/DenisSergeevitch/whales2human/pull/3016#issuecomment-8072702635) of a click and a later arrival in their own clicks. Up to March 2020 an upright mast has no more echoes than chance (667, chance 693), the lean of 20 degrees has 2,319 (chance 1,039). From April 2020 it is 2,569 (1,668) and 4,961 (2,572). So this mast leans, as @lemonleks says ([numbers](https://github.com/lemonleks/whales2human/blob/research/whale-minutes/experiments/whale-minutes/lean.txt)). The lean was not why the depths of that season show no likeness: with it they give -0.10 (-0.33 to 0.09).
+
+With all four masts of Wilmington taken as upright, and the first leans elsewhere, test 1, 2 and 3 hold as well (test 2 +0.19, 95% of strangers below +0.09). Test 4 gives +0.27 (-0.07 to 0.59) less strangers, by its own rule "held, but may be the place" ([outputs](scores/mast)).
 
 ## The first scores
 
@@ -73,6 +91,7 @@ Python 3.11, numpy and scipy. From the published files, without sound, three min
 cd experiments/upright
 python3 days.py score days.csv                 # widened.txt
 python3 days.py score days-published.csv       # widened-published.txt
+python3 minutes.py score                       # minutes.txt, one second
 cd ../depth-elsewhere
 python3 elsewhere.py score ../upright/elsewhere.csv      # test 4
 ```
@@ -90,6 +109,7 @@ python3 tracks.py join P/wil511.pkl PART0.pkl PART1.pkl
 sh run.sh P C scores/new                                                         # the four tests
 python3 ../moves-together/moves.py P/ble705.pkl P/sav679.pkl P/wil532.pkl P/ble501.pkl P/ble508.pkl P/sav505.pkl P/sav510.pkl P/wil379.pkl P/wil511.pkl --strangers    # 2-strangers.txt
 python3 days.py table P C scores/new days.csv
+python3 minutes.py table PUB P                                                   # the three tables in minutes/
 python3 shift.py PUB/whales.csv whales.csv                                       # shift.txt
 ```
 
@@ -100,5 +120,6 @@ No step needs a manual decision. Tracks are too large to publish here.
 | [recorders.csv](recorders.csv), [moved.csv](moved.csv) | Shape, vertical and lean of each recorder, and the leans after it moved, copied from #2986 |
 | [whales.csv](whales.csv), [elsewhere.csv](elsewhere.csv) | The whales of tests 3 and 4 with the new depths |
 | [days.csv](days.csv), [days-published.csv](days-published.csv) | Sums and weights of every test by day |
+| [minutes](minutes) | Every whale and its depth minute by minute with both verticals, and which whales are the same, for tests 1 and 2 |
 
 **Sources:** [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), no new recording read. Shape and vertical by @lemonleks, #2986.

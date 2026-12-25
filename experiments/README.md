@@ -7154,11 +7154,12 @@ first command in a separate checkout of 297aae0f9.
 cd experiments/upright
 python3 days.py score days.csv
 python3 days.py score days-published.csv
+python3 minutes.py score
 cd ../depth-elsewhere
 python3 elsewhere.py score ../upright/elsewhere.csv
 ```
 
-Expect +0.35 (+0.11 to +0.70), widened -0.00 to +0.87, for the first test, and +0.38 (+0.22 to +0.55) and HELD for the last. The commands from the click tables are on the page.
+Expect +0.35 (+0.11 to +0.70), widened -0.00 to +0.87, for the first test, `both have them, #2986  +0.299 (+0.062 to +0.667), 1025 on 28 days` for the shared minutes, and +0.38 (+0.22 to +0.55) and HELD for the last. The commands from the click tables are on the page.
 
 ## Two-buoy pace test
 
