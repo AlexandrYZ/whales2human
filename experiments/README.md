@@ -57970,3 +57970,22 @@ python3 gate.py $C/minutes.csv 600 ND     # 45 min on 4 cores, expected: gate.tx
 ```
 
 `score-first.txt`, `gate-first.txt` and `after-first.txt` keep the first round. Its programs are in commit `81605a2b5`.
+
+## T-3145 A neighbour's click arrives
+
+[Result](../theories/failed/heard-click.md) · [plan](heard-click/plan.md) · [program](heard-click/heard.py) · [second program](heard-click/second.py) · [attempts to fool it](heard-click/attack.py) · [picture](heard-click/figure.py) · [recordings left out](heard-click/left-out.csv) · [outputs](heard-click/results)
+
+Python 3 with numpy and duckdb, and matplotlib for the picture. The first command downloads four click tables of [T-2986](../tools/whale-minutes.md), 224 MB, into a folder of yours and checks them against [inputs.csv](heard-click/inputs.csv). Without `--keep` it removes them again, but the second program needs them.
+
+```sh
+E=experiments/heard-click; D=your-folder
+python3 $E/heard.py fetch $D --keep
+python3 $E/heard.py count $D                       # results/count.txt
+python3 $E/heard.py gate $D --worlds 8 --seed 400 --push 0.69   # 8 of the 416 planted sets
+python3 $E/attack.py $D pace --sets 16             # whales that never met and click almost in step
+python3 $E/heard.py score $D                       # 15 s, results/score.txt
+python3 $E/second.py $D                            # 2 min, results/second.txt
+python3 $E/figure.py
+```
+
+Expect `all: 10,981 pair-minutes, +0.343 ms2, SD by chance 0.267, p 0.1038`. Each line of [gate.csv](heard-click/results/gate.csv) names its push, its seed and its set. A push of 2.2 ms made at the whale is planted as 2.06, because the sound keeps 0.88 of a squared push.
