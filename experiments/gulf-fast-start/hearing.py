@@ -58,7 +58,7 @@ def planted(a):
         T = r["start"] - float(z["t0"]) + np.r_[0, np.cumsum([float(g) for g in r["gaps"].split()])] / 1e3
         for db in (-14, -17, -20, -23):
             lag = rng.uniform(25, last - 5); L = 10 ** (z["L"].astype("f8") / 40); n = int(.012 * w.FB)
-            for u in T: j = int((u + lag / 1e3 + rng.normal(0, .0004)) * w.FB); L[j:j + n] += 10 ** ((r["level"] + db + rng.normal(0, 3)) / 10) * np.exp(-np.arange(n) / (.003 * w.FB)) * rng.exponential(1, n)
+            for u in T: j = int((u + lag / 1e3 + rng.normal(0, .0004)) * w.FB); e = 10 ** ((r["level"] + db + rng.normal(0, 3)) / 10) * np.exp(-np.arange(n) / (.003 * w.FB)) * rng.exponential(1, n); L[j:j + n] += e[:max(len(L) - j, 0)]
             y = dict(z, L=np.clip(np.round(40 * np.log10(np.maximum(L, 1))), 0, 255).astype("u1")); e = dict(w.echo(y, T, r["level"], last), clicks=len(T), loud=0); o.append((db, heard(e) and abs(e["ms"] - lag) < 5))
     return o
 

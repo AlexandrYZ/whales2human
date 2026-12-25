@@ -32,3 +32,6 @@ v = {r["call"]: float(r["speed"]) for r in csv.DictReader(open(HERE / "ways.csv"
 for cut in (.1, .2, .3, .4, .6): print(f"   {cut} ms/s or more:", *[f"{sum(W(r) != 'near' and v.get(s.key(r), -9.) >= cut for r in Q)} of {len(Q)}" for Q in (F, L)], sep="  ")
 print("5. Left out one place at a time: down for sure, fast and slower")
 for p in sorted({s.PLACES[r["deployment"]]["place"] for r in F + L}): print(f"   without {p}:", *[f"{sum(W(r) == 'down' for r in Q if s.PLACES[r['deployment']]['place'] != p)} of {sum(s.PLACES[r['deployment']]['place'] != p for r in Q)}" for Q in (F, L)], sep="  ")
+print("6. The second count by the eye with four more lines, first seen at 105 to 131 ms, that lead back to the surface within the window (added after the blind look, before any count)")
+MORE = {"20190430_003031@946.3251", "20190517_161823@1075.6014", "20190621_003208@900.1156", "20190701_163711@3144.2595"}; X = {r["call"]: r["eye"] for r in csv.DictReader(open(HERE / "leaving.csv"))}
+s.compare("   a whale leaves the surface", V, lambda r: s.key(r) in MORE or (X[s.key(r)][:1] in "-0123456789" and s.leaves(X[s.key(r)])))
