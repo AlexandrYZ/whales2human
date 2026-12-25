@@ -48,3 +48,13 @@ python3 -I "$E/opener_crosswalk_check.py" "$INPUT_DIR/s19a.csv" "$INPUT_DIR/s01.
 sha256sum /tmp/crosswalk.json /tmp/crosswalk-check.json
 ```
 Expected 34/45 scoreable alternate labels, 33/33 agreement where both scored, 0 complete known mapped response windows. Same encounters, no independent acoustic evidence. See report for conditional bounds, exact hashes and checker.
+
+## Conditional acoustic audit budget
+
+[Report](opener-audit-budget.md) · [frozen plan](opener-audit-budget-plan.md). Reuse the two pinned derived JSONs in this directory; no source data download.
+```sh
+python3 -I "$E/opener_audit_budget.py" "$E/opener-bounds.json" "$E/opener-crosswalk.json" > /tmp/opener-budget.json
+python3 -I "$E/opener_audit_budget_check.py" "$E/opener-bounds.json" "$E/opener-crosswalk.json" /tmp/opener-budget.json > /tmp/opener-budget-check.json
+sha256sum /tmp/opener-budget.json /tmp/opener-budget-check.json
+```
+Expected primary pool 41/45, strict-positive full and omit-largest minimum 10 if planning labels confirmed, 13 permitting one contrary review; >2% 11/15. Two influential cases insufficient. Zero actual waveform validations. Independent exact DP verifies every budget. See report and hashes.
