@@ -63,7 +63,7 @@ The pair rule does not ask whether two tracks share clicks, so one whale heard i
 | Passed the click test, or untested with paces more than 3% apart, 1,336 pairs | −0.088 (−0.362 to +0.197) |
 | Could be one whale: failed the test, or paces within 3%, 209 | +0.099 (−0.956 to +1.455) |
 
-The answer does not come from doubled whales. For 503 pairs neither check exists. They give +0.348 (−0.280 to +0.861).
+The rows share 105 pairs that passed the click test although their paces are within 3%. The answer does not come from doubled whales. For 503 pairs neither check exists. They give +0.348 (−0.280 to +0.861).
 
 ## What this does not show
 
