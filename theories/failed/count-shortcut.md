@@ -20,8 +20,8 @@ as the threshold on 6, 11 and 74 pairs respectively.
 | Two, without copies, diagnostic | 91 | 74 | 84 |
 
 A constant count is right on 91/182 paired opportunities. Peak count
-wins 22 decisions and loses 27 against fitted spans. Scene 001 and
-the other cases are indexed in the output. Omitting each file's
+wins 22 decisions and loses 27 against fitted spans. On single 008 only the peak
+rule splits, on single 010 only the spans do. Omitting each file's
 scored scenes leaves a net difference from −10 to zero with splits
 held fixed. The predicted stable peak advantage fails.
 
