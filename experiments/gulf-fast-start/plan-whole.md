@@ -41,3 +41,5 @@ It needs no estimate of what we miss, because it only compares callers whose ech
 2. A call that had its blind look in the first round keeps its words.
 3. The calls without an echo that are mixed into the look are drawn by the same lot as the votes.
 4. The second program can only use words for calls that the first one chose. It passes over the others and says how many there are.
+
+*Note of 02:54 UTC, 25 December 2026, still before any call of the new sound was put into a table:* one more count without a vote. Off Dominica the sign is strongest for one kind of fast call, five quick even clicks. There 95% of its callers were going down, against 91% of all fast ones without the long call `10i` ([T-2597](../../theories/current/quick-call-at-surface.md)). So second.py also counts the deep callers with only this kind as the fast ones: five clicks, the longest gap at most 2.5 times the shortest.
