@@ -227,7 +227,7 @@ def verify_subset(name: str, recs: list[tuple[str, str, float, float]], rec: dic
     for _ in range(1000):
         idxs = [rng_b.randrange(nd) for _ in range(nd)]
         bg.append(sum(dgains[i] for i in idxs) / nd)
-        bb.append(sum(betas[i] for i in idxs) / nd)
+        bb.append(statistics.median(betas[i] for i in idxs))
     bg.sort()
     bb.sort()
     assert abs(rec["boot_ci95_gain"][0] - round(bg[25], 5)) <= 1e-4

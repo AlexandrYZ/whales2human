@@ -277,7 +277,7 @@ def eval_subset(records: list[tuple[str, str, float, float]]) -> dict:
     for _ in range(BOOT_B):
         idxs = [rng_b.randrange(nd) for _ in range(nd)]
         b_gains.append(sum(d_gains[i] for i in idxs) / nd)
-        b_betas.append(sum(betas[i] for i in idxs) / nd)
+        b_betas.append(statistics.median(betas[i] for i in idxs))
     b_gains.sort()
     b_betas.sort()
 

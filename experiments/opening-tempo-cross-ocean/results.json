@@ -37,8 +37,8 @@
       "dates_positive": 85,
       "median_beta": 0.3566,
       "boot_ci95_beta": [
-        0.3563,
-        0.357
+        0.3566,
+        0.3567
       ],
       "null_mean_gain": 0.00671,
       "null_p95_gain": 0.00767,
@@ -59,8 +59,8 @@
       "dates_positive": 59,
       "median_beta": 0.3802,
       "boot_ci95_beta": [
-        0.3793,
-        0.3819
+        0.3802,
+        0.3803
       ],
       "null_mean_gain": 0.0078,
       "null_p95_gain": 0.00937,
@@ -81,8 +81,8 @@
       "dates_positive": 26,
       "median_beta": 0.3307,
       "boot_ci95_beta": [
-        0.3291,
-        0.3321
+        0.3281,
+        0.3323
       ],
       "null_mean_gain": 0.00405,
       "null_p95_gain": 0.00518,
@@ -103,8 +103,8 @@
       "dates_positive": 102,
       "median_beta": 0.3631,
       "boot_ci95_beta": [
-        0.3628,
-        0.3633
+        0.3629,
+        0.3631
       ],
       "null_mean_gain": 0.08338,
       "null_p95_gain": 0.08653,
@@ -125,8 +125,8 @@
       "dates_positive": 17,
       "median_beta": 0.417,
       "boot_ci95_beta": [
-        0.4118,
-        0.4276
+        0.4145,
+        0.4244
       ],
       "null_mean_gain": 0.03781,
       "null_p95_gain": 0.04805,
