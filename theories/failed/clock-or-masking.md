@@ -10,6 +10,24 @@ first to lose a correct span. Dropping 1150 leaves a net loss of five,
 dropping 605 a gain of ten. Neither aggregate count demonstrates stable
 per-source decisions.
 
+**The planned four-sample check gave the predicted kind of loss.**
+Delaying channel two by four samples (83.3 microseconds) reduced
+correct stereo spans from 43 to 33 of 182. Of the original 43,
+21 were lost and 11 new ones gained. The number of peak matches
+remained 1,158. Both spans were correct in five mixtures, down
+from ten. The failed prediction concerns a one-sample delay in
+the specified channel.
+
+**After scoring**, [the reviewer](https://github.com/DenisSergeevitch/whales2human/pull/2910#pullrequestreview-6508123032)
+also tested the other channel and an intermediate delay. We replayed
+both checks on the same mixtures. One sample on channel one gave
+41 correct spans. Two samples on channel two gave seven. Both
+retained 1,158 peak matches. To reproduce these diagnostics in a
+scratch copy of `check.py`, use the same `lag` function and rerun
+the `skew1` panel with `x[:,0] = lag(x[:,0],1)` or, separately,
+`x[:,1] = lag(x[:,1],2)` in place of its original channel shift.
+The plan and archived panel results are unchanged.
+
 **Secondary diagnostics** use the original centers throughout.
 
 * Half-amplitude copies at 6 ms give 42 stereo hits. At 30 ms there
