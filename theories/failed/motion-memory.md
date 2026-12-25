@@ -31,4 +31,6 @@ The earlier template is a normalized 109-bin log-power lag curve. The learned re
 
 ## Recount
 
+[Refit from numeric curves](../../experiments/motion-memory/README.md#refit-without-downloading-whalesonic) with 4,636 training views and 401 late links for 144 updated axes. This check keeps the short decisions and segment choices fixed.
+
 See [reproduction instructions and row keys](../../experiments/motion-memory/README.md). Run `python3 -I experiments/motion-memory/check.py` from the repository root. The [file list](../../experiments/motion-memory/files.csv), [signed margins](../../experiments/motion-memory/margins.csv), [curve links](../../experiments/motion-memory/curves.csv), [crossing clicks](../../experiments/motion-memory/crossings.csv) and [late windows](../../experiments/motion-memory/windows.csv) connect the counts to the recordings. A new run from the saved acoustic features reproduced every published score at the reported precision. We repeated extraction on nine raw files, none containing a fitted crossing. The next test needs tracks built on disjoint receivers and verified through the gap on new encounters.

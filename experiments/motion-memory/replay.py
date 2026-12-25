@@ -10,6 +10,9 @@ from torch import nn
 from torch.nn.functional import normalize
 
 here = Path(__file__).resolve().parent
+sys.path.insert(0, str(here))
+from network import fit, predict
+
 cache = Path(sys.argv[1])
 out = Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)
@@ -539,28 +542,23 @@ Y = torch.tensor(np.stack([r[2] for r in rows]), dtype=torch.float32)
 dates = np.array([links[i]["day"] for i in ix])
 
 
-def fit(mask, motion):
-    torch.manual_seed(218)
-    net = nn.Sequential(nn.Linear(X.shape[1], 32), nn.SiLU(), nn.Linear(32, 109))
-    x = X[mask].clone()
-    if not motion:
-        x[:, 112:116] = 0
-    opt = torch.optim.AdamW(net.parameters(), lr=0.006)
-    for _ in range(45):
-        opt.zero_grad()
-        y = normalize(x[:, :109] + net(x))
-        loss = 1 - (y * Y[mask]).sum(1).mean()
-        loss.backward()
-        opt.step()
-    return net.eval()
+vectors = {}
+training = []
+updates = []
 
 
-@torch.no_grad()
-def predict(net, x, motion):
-    x = x.clone()
-    if not motion:
-        x[:, 112:116] = 0
-    return normalize(x[:, :109] + net(x))
+def vector(values):
+    key = tuple(np.asarray(values, dtype=np.float32))
+    assert len(key) == 109 and np.isfinite(key).all()
+    return vectors.setdefault(key, len(vectors))
+
+
+def descriptors(x):
+    return [vector(x[:109]), *[format(v, ".9g") for v in x[109:]]]
+
+
+for r, (idx, x, y) in enumerate(zip(ix, X.numpy(), Y.numpy(), strict=True)):
+    training.append([r, idx, dates[r], *descriptors(x), vector(y)])
 
 
 def score(e, models):
@@ -587,6 +585,27 @@ def score(e, models):
                 np.column_stack((np.vstack(prior), np.full(4, dt[m].mean() / 120))),
                 dtype=torch.float32,
             )
+            if e["unresolved"]:
+                pair = f"{Path(f).stem}:{i}:{j}"
+                name, train_id = link["key"]
+                updates.append(
+                    [
+                        pair,
+                        axes,
+                        w["start"],
+                        link["branch"],
+                        Path(name).stem,
+                        train_id,
+                        format(x[0, -1].item(), ".9g"),
+                        *[
+                            value
+                            for view in x.numpy()
+                            for value in descriptors(view)[:-1]
+                        ],
+                        vector(target[0]),
+                        vector(target[1]),
+                    ]
+                )
             scores = []
             for pred in [x[:, :109]] + [
                 predict(net, x, motion) for motion, net in enumerate(models)
@@ -622,7 +641,7 @@ tested = np.zeros(len(rows), int)
 results = []
 for day in days:
     mask = dates != day
-    models = [fit(mask, motion) for motion in (False, True)]
+    models = [fit(X, Y, mask, motion) for motion in (False, True)]
     held = X[~mask]
     tested[~mask] += 1
     reference = normalize(Y[mask].mean(0, keepdim=True))
@@ -752,3 +771,31 @@ export(
     samples,
 )
 export("windows.csv", "pair axis start_s candidates accepted applied", windows)
+
+fields = "prior axis receiver site delay slope spread span"
+export("training.csv", "view link date " + fields + " horizon target", training)
+features = " ".join(
+    f"{key}_{branch}_{receiver}"
+    for branch in range(2)
+    for receiver in range(2)
+    for key in fields.split()
+)
+export(
+    "updates.csv",
+    "pair axis start_s branch late_file late_train horizon "
+    + features
+    + " target_0 target_1",
+    updates,
+)
+assert len(training) == 4636 and len({tuple(row[:2]) for row in updates}) == 144
+bank = list(vectors)
+for start in range(0, len(bank), 560):
+    export(
+        f"bank-{start // 560:02}.csv",
+        "id " + " ".join(f"v{j}" for j in range(109)),
+        (
+            [j, *(format(v, ".9g") for v in bank[j])]
+            for j in range(start, min(start + 560, len(bank)))
+        ),
+    )
+print("Curve bank", len(bank), "late links", len(updates))
