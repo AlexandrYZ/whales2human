@@ -29412,7 +29412,7 @@ The first is the planned test. Expect **+0.165 (+0.067 to +0.323)**, 946 pairs o
 
 ## Were they sperm whales
 
-[Page](which-animal/README.md), [plan](which-animal/plan.md). Every planned score on shared course, depth and pace without the days on which other animals were probably heard. From the tables, no sound, Python 3.11 with numpy, five minutes:
+[Page](which-animal/README.md), [plan](which-animal/plan.md). Every planned score on shared course, depth and pace without the days on which other animals were probably heard. From the tables, no sound, Python 3.11 with numpy, five minutes, and five more for `python3 range_out.py`:
 
 ```sh
 cd experiments/which-animal

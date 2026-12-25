@@ -1,4 +1,4 @@
-# Were they sperm whales? One of our four likenesses leans on days of other animals and is no longer sure
+# Were they sperm whales? "Down or up" and one test of shared depth lean on days of other animals
 
 Owner @abarsegov, with a Claude Code agent. [Plan](plan.md) public in `7fa5c992ee9` before any score by kind of day, its second step in `0afb2362572` before those scores. 25 December 2026.
 
@@ -6,7 +6,8 @@ Owner @abarsegov, with a Claude Code agent. [Plan](plan.md) public in `7fa5c992e
 
 We found that sperm whales that hunt within the same hours go the same way, at a similar depth, with a similar click pace, and tend to go down or up together. We told species by rhythm and pitch only. Pilot whales hunt with clicks too and travel in tight groups. **So we asked each finding: does it need the days when other animals were probably there?**
 
-- **Course, depth, click pace and "side by side" do not need them.** Ten scores hardly move. At Cape Hatteras there is no such day.
+- **Course, click pace and "side by side" do not need them.** At Cape Hatteras there is no such day.
+- **Shared depth stands, but its first planned test does not.** At Blake Escarpment in 2019-2020 the likeness had to stay when the part explained by range is taken out. Without those days +0.07 (-0.01 to 0.29) is left of +0.17 (0.04 to 0.50). @lemonleks [found that](https://github.com/DenisSergeevitch/whales2human/pull/2986#issuecomment-8073860693). We had left this second condition out. Other seasons and sites [carry the finding](#depth-in-one-minute-the-second-condition).
 - **"Down or up together" leans on them.** Without those days less than half is left, +0.06 (0.00 to 0.13), where +0.15 (0.06 to 0.30) was published. Whales three days apart reach as much by chance: 95% of draws lie below +0.062 with the 100 draws of our plan, below +0.067 with 1,000.
 - **With another person's vertical of the recorders it holds:** +0.105 (0.03 to 0.23), chance +0.07. The two verticals are close, and the echoes do not tell which one is right.
 - **On a third set of tracks it does not hold.** @GusevV1987 [followed the whales anew](https://github.com/DenisSergeevitch/whales2human/pull/3035#issuecomment-8073612232), with clicks, tracker and verticals of their own: -0.02 (-0.12 to 0.07) without the doubtful days, +0.12 (0.01 to 0.25) with them.
@@ -45,6 +46,24 @@ The kinds are those of @lemonleks ([#2986](https://github.com/DenisSergeevitch/w
 Whole days are drawn for every interval. All eleven scores that could change stay on their side of 0, so by our rule **they stand**. Leaving out as much weight on days drawn at random gives so low a score in 20 to 69% of cases for ten of them. **For "down or up" in none of 2,000** ([output](score.txt)).
 
 **On the sure days alone**, which had no vote, two of the thirteen reach 0: the later whale without the two heaviest days, +0.22 (-0.01 to 0.39), and the last row, +0.30 (-0.08 to 0.63). They keep only half and 38% of the weight. **Widened for few days** as in [#2716](https://github.com/DenisSergeevitch/whales2human/pull/2716), four of the eleven reach 0 without the doubtful days, two of them by a hair: course 2019-2020, which [did so before](../../discoveries/shared-course.md#weak-points), side by side, depth in one minute, and down or up. Fewer days make wider intervals, and the scores themselves hardly moved, except for "down or up".
+
+## Depth in one minute: the second condition
+
+The table asks only whether the interval stays above 0. The [plan of shared depth](../adeon/vertical-plan.md) asked for more: the likeness must also stay when what a parabola in range explains is taken out. **We forgot that, and @lemonleks [found the gap](https://github.com/DenisSergeevitch/whales2human/pull/2986#issuecomment-8073860693).** We ran it for all seasons ([output](range-out.txt)). It had no plan of its own and no vote here.
+
+| Depth of two whales in one minute | All days | **Without doubtful days** |
+| --- | ---: | ---: |
+| **2019-2020, the planned test, range taken out** | +0.17 (0.04 to 0.50) | **+0.07 (-0.01 to 0.29), does not pass** |
+| ... less strangers at the same range | +0.12 (-0.14 to 0.52) | +0.12 (-0.08 to 0.52) |
+| 2017-2018, range taken out | +0.22 (0.15 to 0.52) | +0.18 (0.12 to 0.40) |
+| ... less strangers at the same range | +0.22 (0.16 to 0.56) | +0.18 (0.11 to 0.52) |
+| 2018-2019, exploring, range taken out | +0.37 (0.16 to 0.57) | +0.29 (0.11 to 0.52) |
+| All three seasons, every day alike, less strangers | +0.29 (0.13 to 0.45) | +0.23 (0.05 to 0.41) |
+
+- **Two days make most of the difference,** 17 March and 3 May 2020, with 96 of 1,818 pair-minutes. So low after random days: 0.6%.
+- **What still speaks for a shared depth:** 2017-2018, the three seasons together, and the planned test at [Savannah Deep and Wilmington](../../discoveries/shared-depth-elsewhere.md) (+0.39, less strangers +0.32 in the table). The page of the finding already said that range may explain 2019-2020.
+- **With the [corrected tilts of AMAR384](https://github.com/DenisSergeevitch/whales2human/pull/2968)** 2018-2019 gives +0.26 (0.11 to 0.51) without the doubtful days, and the three seasons +0.25 (0.07 to 0.44) ([output](range-out-four-stands.txt)).
+- **Three more tests had a second condition that we had not asked.** They pass it ([output](second-rules.txt)). Course 2019-2020: whales on opposite sides of the recorder still move opposite ways, -0.28 (-0.39 to -0.10). Pace: whales of other days as alike in none of 2,000 draws. Side by side: no random course of 500 as low.
 
 ## Down or up together, the whole test again
 
@@ -103,6 +122,7 @@ python3 which.py count
 python3 which.py score
 python3 crowd_kinds.py count
 python3 crowd_kinds.py score
+python3 range_out.py                   # five more minutes
 ```
 
 Expect for "down or up together" `+0.071 (+0.015 to +0.135) ... as low after random days 0.00   STANDS, lost more than half`.
@@ -114,6 +134,7 @@ python3 updown.py score TRACKS         # three minutes
 python3 edge.py TRACKS                 # 1,000 draws
 python3 updown.py score TRACKS 1       # with the tracks of ../upright/tracks.py from #3016
 python3 after.py TRACKS
+python3 second_rules.py TRACKS         # half a minute, without TRACKS all but side by side
 ```
 
 | File | What is in it |
