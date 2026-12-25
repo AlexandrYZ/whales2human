@@ -7786,6 +7786,28 @@ span in seconds, depths and saving in metres. Negative gain means a
 miss versus H. D projects the caller's vertical change onto B, L projects
 B's own change. The exact shift counts include the original arrangement.
 
+## Pace and company
+
+[Page](../theories/failed/pace-company.md) · [Plan](pace-company/plan.md) · [Saved output](pace-company/results/)
+
+NumPy, and pandas for the second program. Input: `pacific_coda_data.csv` of [S02](../SOURCES.md#s02-pacific-codas). The programs refuse another file.
+
+```sh
+curl -fLsS "https://osf.io/download/9hwmj/?version=2" -o "$D/pacific_coda_data.csv"
+E=experiments/pace-company
+python3 -I $E/score.py "$D/pacific_coda_data.csv" --counts
+for l in 0 0.25 0.5 1; do python3 -I $E/score.py "$D/pacific_coda_data.csv" --planted $l 80; done
+python3 -I $E/score.py "$D/pacific_coda_data.csv" --score
+python3 -I $E/after.py "$D/pacific_coda_data.csv"
+python3 -I $E/check.py "$D/pacific_coda_data.csv"
+python3 -I $E/pieces.py "$D/pacific_coda_data.csv"
+for l in 0.5 0.8 1; do python3 -I $E/pieces.py "$D/pacific_coda_data.csv" --planted $l 50; done
+python3 -I $E/even.py "$D/pacific_coda_data.csv"
+for l in 0.5 0.8; do python3 -I $E/even.py "$D/pacific_coda_data.csv" --planted $l 40; done
+```
+
+Expect 170 pairs with a link of +0.306, p 0.0003, +0.048 without pieces and +0.146 without pieces of two even types. Each `--planted` run takes about a minute, the others less.
+
 ## Same-sex companions
 
 [T-196 plan](sex-pairs-plan.md) · [results](../theories/failed/sex-pairs.md) ·
@@ -54306,6 +54328,7 @@ python3 -I $E/caribbean.py "$D/S28V.xlsx" "$D/DominicaCodas.csv" --score
 python3 -I $E/caribbean_check.py "$D/S28V.xlsx" "$D/DominicaCodas.csv"
 python3 -I $E/caribbean_days.py "$D/S28V.xlsx" "$D/DominicaCodas.csv"
 python3 -I $E/pieces.py "$D/S28V.xlsx" "$D/DominicaCodas.csv" "$D/S782M.csv"
+for l in 0.15 0.35; do echo "limit $l"; python3 -I $E/pieces.py "$D/S28V.xlsx" "$D/DominicaCodas.csv" "$D/S782M.csv" $l; done
 python3 -I $E/voices.py "$D/sperm-whale-dialogues.csv" "$D/DominicaCodas.csv"
 python3 -I $E/one_whale.py "$D/retag.csv" "$D/DominicaCodas.csv" "$D/S06" --counts
 python3 -I $E/one_whale.py "$D/retag.csv" "$D/DominicaCodas.csv" "$D/S06" --planted
