@@ -89,6 +89,12 @@ The S62R files were used by T02, T-126, T-1056, T-1068 and the S62R studies [#10
 - [#1293](https://github.com/DenisSergeevitch/whales2human/pull/1293): pulse shift for one April overlap on two tags (S19A).
 - In the tree: [T-587 pulse partition](../../theories/current/pulse-partition.md) (ten interleaved clicks, withheld channel) and [T-2524](../../theories/current/second-voice.md).
 
+## Dated notes while coding (2026-12-25, after (A) was scored, before any audio was scored)
+
+1. **Pair count.** The written definition (a's first click < b's first click < a's last click, strict) gives **265** interleaved pairs, not the 348 of my pre-plan count. The pre-plan count used "some click of b strictly inside a's span", which also takes pairs that start on the same (shared) click. The written definition stays primary; the result page reports (A) and (B) under the 348 reading too.
+2. **One stereo file.** CETI22-027 has two channels (all others mono, all 96 kHz). The audit uses channel 1 of that file, as T02 did. Its two channels are not used for (A) or (B).
+3. Shared clicks: 464 pooled clicks belong to two or more rows, in 191 rows. These rows stay in the score as the plan says.
+
 ## Commands (after the plan commit)
 
 ```sh
