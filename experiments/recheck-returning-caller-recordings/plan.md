@@ -34,3 +34,7 @@ Expected outcome is a positive shared-REC own advantage that remains positive af
 python -I experiments/recheck-returning-caller-recordings/score.py S01.csv Results.xlsx
 python -I experiments/recheck-returning-caller-recordings/check.py S01.csv Results.xlsx
 ```
+
+## Workbook field note, 25 December 2026, before scoring
+
+The workbook names its type column ELKI2name. As in T-806 and the published workbook replay, read its final whitespace token as the type label. Read Excel Date as a calendar date and read only cached cell values. Apply the frozen gap agreement to decimal representations of the input numbers. The primary and independent commands require Python 3.11 and openpyxl 3.1.
