@@ -32,16 +32,16 @@ VIEWS = {
 }
 
 
-def checked(path, name):
+def checked(path, name, manifest):
     hashes = dict((name, digest) for digest, name in
-                  map(str.split, (EXPERIMENTS / "stroke-pause.sha256").read_text().splitlines()))
+                  map(str.split, manifest.read_text().splitlines()))
     with path.open("rb") as stream:
         if hashlib.file_digest(stream, "sha256").hexdigest() != hashes[name]:
             raise ValueError(f"Unexpected SHA-256 for {name}")
     return path
 
 
-def stamps(path):
+def stamps(path, manifest):
     with (EXPERIMENTS.parent / "tools" / "encounters.csv").open(encoding="utf-8-sig") as stream:
         inventory = list(csv.DictReader(stream))
     # The published columns name the minimum group and its source-specific views.
@@ -55,7 +55,7 @@ def stamps(path):
     per_tag = defaultdict(list)
     indexed = defaultdict(list)
     unassignable = Counter()
-    with checked(path, RETAG).open(encoding="utf-8-sig", newline="") as stream:
+    with checked(path, RETAG, manifest).open(encoding="utf-8-sig", newline="") as stream:
         for line, row in enumerate(csv.DictReader(stream), 2):
             tag = row["Tag"][2:]
             if tag not in aliases:
@@ -88,12 +88,12 @@ def stamps(path):
     return per_tag, aliases, flags, unassignable
 
 
-def load_sensors(root, tag):
+def load_sensors(root, tag, manifest):
     name, on, off = VIEWS[tag]
     path = root / "S06" / name
     if not path.is_file():
         path = root / name
-    raw = loadmat(checked(path, f"S06/{name}"), variable_names=("p", "pitch", "fs", "A", "M"))
+    raw = loadmat(checked(path, f"S06/{name}", manifest), variable_names=("p", "pitch", "fs", "A", "M"))
     fs = Fraction(str(float(raw["fs"].item())))
     depth = raw["p"].astype(float).ravel()
     pitch = raw["pitch"].astype(float).ravel()
@@ -476,6 +476,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path, nargs="?")
     parser.add_argument("--retag", type=Path)
+    parser.add_argument("--manifest", type=Path, default=EXPERIMENTS / "stroke-pause.sha256")
     parser.add_argument("--cases", type=Path, help="Write private cue and match diagnostics")
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
@@ -485,12 +486,12 @@ def main():
         if args.self_test:
             return
         parser.error("data is required for a replay")
-    annotations, aliases, flags, unassignable = stamps(args.retag or args.data / RETAG)
+    annotations, aliases, flags, unassignable = stamps(args.retag or args.data / RETAG, args.manifest)
     print("Date groups", len(set(aliases.values())), "duplicate row flags", len(flags),
           "unassignable starts", dict(unassignable))
     records, diagnostics = [], {}
     for tag in sorted(VIEWS):
-        sensor = load_sensors(args.data, tag)
+        sensor = load_sensors(args.data, tag, args.manifest)
         rows = annotations[tag]
         opportunities, counts = candidates(rows, sensor, flags)
         diagnostics[aliases[tag], tag] = (counts, sum(c["late"] for c in opportunities["cue"]),
