@@ -52,11 +52,27 @@ def graphs(data):
     )
 
 
-def capacities(data, cuts, allow):
+def speed_tests(data, w, e):
+    dt, ds, du, dv = (np.subtract.outer(col, col) for col in data[:, :4].T)
+    h = (1500 + w) / (1500 - w)
+
+    def close(x, y, legs):
+        return np.maximum(x, y) - 2 * e <= (np.minimum(x, y) + 2 * e) * h**legs
+
+    paired = (
+        (dt > 0) & (ds > 0) & (du > 0) & (dv > 0) & close(dt, ds, 2) & close(du, dv, 2)
+    )
+    reaction = paired.copy()
+    for x, y in product([dt, ds], [du, dv]):
+        reaction &= close(x, y, 3)
+    return paired, reaction
+
+
+def capacities(data, cuts, allow, relations):
     start = data[:, 0]
     counts = np.array([len(np.unique(start[row])) for row in allow])
     results = [(int(counts.max()), float(cuts[counts.argmax()]))]
-    for parents in graphs(data):
+    for parents in relations:
         lengths = np.zeros_like(allow, dtype=int)
         for i, mask in enumerate(parents):
             lengths[:, i] = allow[:, i] * (1 + lengths[:, mask].max(1, initial=0))
@@ -65,11 +81,11 @@ def capacities(data, cuts, allow):
     return results
 
 
-def reverse(data, low, high):
+def reverse(data, low, high, relations):
     limits = np.unique(high)
     accept = (low <= limits[:, None]) & (high >= limits[:, None])
     maxima = [max(len(set(data[row, 0])) for row in accept)]
-    for relation in graphs(data):
+    for relation in relations:
         # Extend through later rows from the end using upper endpoints.
         depth = np.zeros((len(data), len(limits)), int)
         for i in reversed(range(len(data))):
@@ -82,23 +98,43 @@ def reverse(data, low, high):
     return maxima
 
 
-def run(data):
-    unlimited = capacities(data, np.array([0]), np.ones((1, len(data)), bool))
-    print("unrestricted", *(x[0] for x in unlimited))
+def run(data, speed):
+    unlimited = capacities(
+        data, np.array([0]), np.ones((1, len(data)), bool), graphs(data)
+    )
+    if not speed:
+        print("unrestricted", *(x[0] for x in unlimited))
     d = (data[:, 2:4] - data[:, :2]).min(axis=1)
     for w, e, r in [(5, 0.002, 20), (15, 0.004, 20), (15, 0.004, 40)]:
         lo = np.maximum(0, d - e - 2 * r / (1500 - w))
         hi = (d + e) * (1500 + w) / (1500 - w)
         qs = np.unique(np.r_[0, lo])
         eligible = (qs[:, None] >= lo) & (qs[:, None] <= hi)
-        result = capacities(data, qs, eligible)
-        assert [x[0] for x in result] == reverse(data, lo, hi)
+        if speed:
+            cross, reaction = speed_tests(data, w, e)
+            ones = np.ones((1, len(data)), bool)
+            count = capacities(data, np.array([0]), ones, [cross])[1][0]
+            assert (
+                count
+                == reverse(data, np.zeros(len(data)), np.ones(len(data)), [cross])[1]
+            )
+            result = capacities(data, qs, eligible, [reaction])[1]
+            assert result[0] == reverse(data, lo, hi, [reaction])[1]
+            print(w, e, r, count, f"{result[0]}@{result[1] * 1000:.3f}")
+            continue
+        result = capacities(data, qs, eligible, graphs(data))
+        assert [x[0] for x in result] == reverse(data, lo, hi, graphs(data))
         print(w, e, r, *(f"{n}@{q * 1000:.3f}" for n, q in result))
 
 
 def main(folder):
     parents, options_all = options(folder)
-    print("distinct order smooth-A smooth-local")
+    speed = sys.argv[2:] == ["--speed"]
+    print(
+        "speed error radius dual-arrivals fixed-latency"
+        if speed
+        else "distinct order smooth-A smooth-local"
+    )
     for drop, accepted in product((False, True), repeat=2):
         pool = options_all
         count = len(parents)
@@ -117,7 +153,7 @@ def main(folder):
             "alternatives",
             len(pool),
         )
-        run(pool)
+        run(pool, speed)
 
 
 if __name__ == "__main__":
