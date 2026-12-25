@@ -56991,3 +56991,20 @@ with the linked commands. Expect 386 forecasts, 165 matched outcomes
 and −0.273 points per check versus local history. Each date weighted
 equally gives +0.431. Neither interval excludes zero.
 
+## T-3090 · Hunting whales and codas
+
+[Result](../theories/failed/coda-hunters.md) · [plan](coda-hunters/plan.md) · [coda finder](coda-hunters/codas.py), [count](coda-hunters/count.py), [listeners](coda-hunters/listeners.py) · [second program](coda-hunters/recount.py) · [clicks of known codas in the table](coda-hunters/missing.py) · [runs found](coda-hunters/codas.csv) · [outputs](coda-hunters/results)
+
+Python 3 with numpy, scipy and duckdb. The first program downloads the click tables of [#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986) into a folder of yours, about 220 MB for these four recorders, checks them against [inputs.csv](coda-hunters/inputs.csv) and removes them again. With `--keep` they stay for the other programs.
+
+```sh
+E=experiments/coda-hunters; D=your-folder; T="BLE2017-501 BLE2018-508 BLE2019-705"
+python3 $E/codas.py $D $T BLE2018-384 --keep
+python3 $E/count.py $D $T --after
+python3 $E/count.py $D $T --without experiments/adeon-codas-hours.csv
+python3 $E/listeners.py $D BLE2017-501 BLE2018-508 --gate
+python3 $E/listeners.py $D BLE2018-384
+python3 $E/missing.py AMAR384=$D/BLE2018-384.parquet AMAR705=$D/BLE2019-705.parquet --list experiments/adeon-codas-dev.csv experiments/adeon-codas-held.csv
+```
+
+Two minutes for the first with eight cores, under a minute for each of the others. Expect `BLE (tested): 25 encounters, more forwards in 16, more reversed in 9, sign test p = 0.23`. The other 27 deployments take five minutes more: give their names from `inputs.csv`. **Do not run `listeners.py` on the three tested recorders without `--gate`:** by the plan their true moments stay unseen until someone has a new plan.
