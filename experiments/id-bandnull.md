@@ -26,3 +26,5 @@ python3 -IB experiments/id_bandnull.py ../inputs
 [Maximum disjoint selections](id-bandnull-pack.md) fit 22 triangles. The nearer rival wins between 37.62% and 80.21% across these selections.
 
 [Overlapping codas](id-bandnull-overlap.md) offer four pairs with comparable timing among 25 with detections. All four differ in rhythm class and click count.
+
+[Two May tags](id-bandnull-may.md) yield 20 strict links but no time-matched rival at the same click position across 4,458 opportunities.
