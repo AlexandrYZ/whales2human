@@ -106,6 +106,31 @@ Expect seven tests and first overall row beginning
 `verdict retire`. Errors are in m/s. Use the case header for the
 per-call columns and the summary header for the aggregate rows.
 
+## Paired crossing
+
+[T-2935 result](../theories/failed/paired-crossing.md) · [Frozen plan](paired-crossing-plan.md) · [Peru archive check](paired-crossing-archive.md)
+
+Use the [paired swing download](#paired-swing) with the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external directory D. Hashes checked. Python 3.13.18, NumPy
+2.5.5 and SciPy 1.18.1. No manual matching.
+
+```sh
+python3 -I experiments/test_paired_crossing.py
+python3 -I experiments/paired_crossing.py "$D" > "$D/crossing.txt"
+grep -E '^(equal dates |verdict)' "$D/crossing.txt"
+awk '/^scenario/{if (++n>1) exit}
+     /^case / && $10=="True" {
+       d=substr($2,1,3); w=(d=="078"?1/6:(d=="090"?1/72:1/45))
+       p+=w*$15; x+=w*($26=="True"); s+=w
+     }
+     END {print p/s,x/s}' "$D/crossing.txt"
+```
+
+Expect four tests, first equal-date errors .09380 and .10865,
+six reruns and `verdict retire`. Among flagged cases the weighted
+baseline and observed frequency are .237931 and .0574713.
+
 ## Paired anchor
 
 [T-2661 result](../theories/failed/paired-anchor.md) · [Frozen plan](paired-anchor-plan.md) · [Norway archive replay](paired-anchor-archive.md)
