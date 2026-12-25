@@ -228,7 +228,9 @@ earlier measurements. The comparison already has pooled pulse counts.
 This saves **1.503** on five positive dates out of seven. It meets the
 score and sensitivity rules, but none of three planned comparisons
 passes the corrected sign test. Give both models the wearer's recent
-starts and clicks and the gain falls to **0.136**. There is still
+starts and clicks and the gain falls to **0.136**. That small remainder
+[changes sign](../../experiments/delayed-roles/README.md#what-the-role-controls-say)
+when the test grid shifts by 100 ms (−0.085). There is still
 room for another voice to help. Its actual label adds **0.588** to
 that richer comparison.
 

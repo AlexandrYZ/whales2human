@@ -156,6 +156,16 @@ the other 0.278.
 | [#2616](../../theories/failed/join-pulse-clock.md) | One earlier pulse could help before three are available | BP +1.503. Add recent wearer starts and clicks to both sides and the increment is +0.136 | Different target from the 159 cases in #2616 |
 | [#737](../../theories/current/wearer-join.md) | A forecasting gain measures information from the other voice | With the wearer controls the actual nonwearer flag still adds +0.588 on five dates with worst deletion +0.273 | Shared activity, source attribution and arrival remain open. Its conditional rate is unchanged |
 
+A [review check](https://github.com/DenisSergeevitch/whales2human/pull/2884#pullrequestreview-6508115727)
+by @DenisSergeevitch raised the sensitivity of the remaining pulse
+gain to the grid origin. We repeated BQ versus BQV with the original
+training ticks, shifting only the test grid by 100 ms. The gain
+changes from +0.136126 to −0.085235 nats per 1,000 ticks. Five of
+seven dates still favour BQV, but the average changes sign. See
+the final three lines of [the replay](results.txt). This post hoc
+check concerns the increment after supplying wearer history to both
+models. The planned BP contrast stays positive on both grids.
+
 Among 333 wearer-only cue ticks and 120 mixed ones there are no hits.
 There are 22 hits in 233 nonwearer-only ticks. On those last ticks
 BP contributes 1.141 on the full denominator. Knowing recent wearer

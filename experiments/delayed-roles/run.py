@@ -363,10 +363,8 @@ def main(root):
             alternatives(sub, train, tag if day is None else day)
             if tag != "May":
                 pooled(train, sub, beta)
-    for r in raw[0]["sw140b_Coda_25"]:
-        if 51 <= r.row <= 54:
-            print("clip 25", r.row, int(r.wearer), r.t, r.clicks[-1])
-
+            if tag == "offset":
+                challenge(train, sub, old.fit, pulse_only=True)
 
 
 def alternatives(d, train, tag):
@@ -436,7 +434,7 @@ def pooled(train, test, beta):
               fmt([daily(test, (l[k]-l["P"])*mask).mean() for k in "BJS"]))
 
 
-def challenge(train, test, fit):
+def challenge(train, test, fit, pulse_only=False):
     """How much of the gain can a recent wearer start explain?
 
     B includes the intercept. W and N are the two privileged onset flags,
@@ -462,8 +460,13 @@ def challenge(train, test, fit):
         return np.logaddexp(0, z) - test["y"] * z
 
     models = "B BW BN BWN BU BV BUV BQ BQN BQU BQV BQUV"
+    if pulse_only:
+        # Reviewer sensitivity. Shift test ticks only, preserving training.
+        models = "BQ BQV"
+        print("Post hoc 100 ms test shift | nats saved per 1000 ticks")
+    else:
+        print("Recent wearer history | nats saved per 1000 ticks")
     losses = {name: loss(name) for name in models.split()}
-    print("Recent wearer history | nats saved per 1000 ticks")
     print("contrast mean positive_dates minimum_drop_one", *days)
 
     def report(label, x):
@@ -474,6 +477,9 @@ def challenge(train, test, fit):
 
     comparisons = ("B:BW B:BN BW:BWN BN:BWN B:BWN B:BV BU:BV BU:BUV "
                    "BQ:BQN BQ:BQV BQU:BQUV BQU:BQV")
+    if pulse_only:
+        report("BQ:BQV", losses["BQ"] - losses["BQV"])
+        return
     for label in comparisons.split():
         base, full = label.split(":")
         report(label, losses[base] - losses[full])
