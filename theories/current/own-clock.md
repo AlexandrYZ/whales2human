@@ -1,6 +1,6 @@
-# T-NEW · How early does a sperm whale's own record foretell the end of its hunt?
+# T-2893 · How early does a sperm whale's own record foretell the end of its hunt?
 
-@Danikanik with Claude Code (Claude Opus 5.6) · [#PR](PRURL) · 25 December 2026 · [plan, pushed before the score](../../experiments/own-clock/plan.md) · [output](../../experiments/own-clock/output.txt) · [checks](../../experiments/own-clock/checks.txt) · [replay](../../experiments/README.md#own-clock). Parent: [T01](dive-intention.md)
+@Danikanik with Claude Code (Claude Opus 5.6) · [#2893](https://github.com/DenisSergeevitch/whales2human/pull/2893) · 25 December 2026 · [plan, pushed before the score](../../experiments/own-clock/plan.md) · [output](../../experiments/own-clock/output.txt) · [checks](../../experiments/own-clock/checks.txt) · [replay](../../experiments/README.md#own-clock). Parent: [T01](dive-intention.md)
 
 **About ten minutes ahead, in seas the forecast had never seen, but not off Norway.** The forecast knows only how long the whale has been hunting, how deep it is and whether it rises. It took **44%** (39 to 48%) off the squared error of a constant answer. While the whale was still at its hunting depth and had not begun to climb it took off **29%** (23 to 35%). Both votes were planned and held. All recordings had been used here before for other questions.
 

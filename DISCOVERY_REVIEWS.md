@@ -1843,7 +1843,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#962](https://github.com/DenisSergeevitch/whales2human/pull/962). No discovery changed. [Rounding click times](theories/current/click-rounding.md) tests precision sensitivity within annotated calls. It cannot identify a biological timing rule or a recipient.*
 
-*Reviewed 2026-12-25 in [#PR](PRURL). No discovery changed. [Own clock of a hunt](theories/current/own-clock.md) forecasts the end of a hunt from the whale's own minutes, depth and climb, held in six seas and not off Norway. [After a slow click on the way up](discoveries/slow-click-hunt-over.md) rests on Norwegian whales, where this clock fails.*
+*Reviewed 2026-12-25 in [#2893](https://github.com/DenisSergeevitch/whales2human/pull/2893). No discovery changed. [Own clock of a hunt](theories/current/own-clock.md) forecasts the end of a hunt from the whale's own minutes, depth and climb, held in six seas and not off Norway. [After a slow click on the way up](discoveries/slow-click-hunt-over.md) rests on Norwegian whales, where this clock fails.*
 
 *Reviewed 2026-12-21 in [#963](https://github.com/DenisSergeevitch/whales2human/pull/963). No discovery changed. [All training endings](theories/current/foreign-endings.md) leaves unique gap assignments open on reused dates and makes no inference about the listener.*
 
