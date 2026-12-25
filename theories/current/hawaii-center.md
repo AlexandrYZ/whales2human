@@ -189,8 +189,9 @@ traced the near-zero answer to faulty phones. We measured the recordings
 again with [our own program](../../experiments/hawaii_phones.py). The
 explanation holds for nearly all of these answers. One number needs a
 more careful reading. A "phone" here is its channel in the file: the
-fault may sit anywhere from the hydrophone to the recorder. Levels are at 3–20 kHz in raw 16-bit counts, as the
-median over the 10 ms cells of a file.
+fault may sit anywhere from the hydrophone to the recorder. Levels are
+at 3–20 kHz in raw 16-bit counts, as the median over the 10 ms cells of a
+file.
 
 - **Phone 1 was nearly silent for part of July 15.** In six of the 12
   added minutes (15:44, 15:54, 16:08, 22:11, 22:21 and 22:34) its level
@@ -230,18 +231,19 @@ median over the 10 ms cells of a file.
   on phone 3.
 - **Four near-zero matches do not fit.** There the pulse on phone 3 is at
   21% to 510% of phone 2 ([lines 174, 262, 373 and 421](../../experiments/hawaii-phones-tests.tsv)).
-  Two of them have no copy to speak of (.01 and −.09) and stay near zero
-  after the subtraction.
+  Two of them have no upright copy (.01 and −.09) and stay near zero
+  after the subtraction. We cannot explain these four.
 
-So the near-zero peaks of July 16 give no evidence of a second whale, a
-second path or a channel swap. The cause of the fault is unknown. Where
+The other near-zero peaks of July 16 give no evidence of a second whale,
+a second path or a channel swap, and four single tests are too few to
+show one. The cause of the fault is unknown. Where
 the front phones work, the listed spacing holds: in September and
 October outside the pilot phone 3 follows it in **441 of 442** tests.
 
 A leak alone does not make the near-zero answer. On July 19 at 00:40
 phones 2 and 3 share more noise than in any other file (correlation .51),
-yet 57 of 62 tests follow the spacing. The shared noise of July 19 likely explains the whole seconds near zero
-in [the last section](#seconds-and-short-pulses-can-disagree).
+yet 57 of 62 tests follow the spacing. The shared noise of July 19
+likely explains the whole seconds near zero in [the last section](#seconds-and-short-pulses-can-disagree).
 
 **When to be careful.** Check the levels of phones 1, 2 and 3 before
 timing sounds between them from July 15 to August 1 and from August 23
@@ -275,16 +277,26 @@ We did not check the notes in that comment about other studies.
 listed by @sergey-nechaev and equal to our own.
 
 <details>
-<summary>How we measured this</summary>
+<summary>How we measured this, and what differs from the plan of this check</summary>
+
+We [wrote a plan for this check](../../experiments/hawaii-phones-plan.md)
+after we had read the recount and before we opened a recording. It is
+not the plan of the main test. Six points differ from it. The first four
+were **chosen after looking**:
+
+| Planned | What came out | What the page uses |
+| --- | --- | --- |
+| Compare levels with the recount by the plain RMS of the first 4 s | 59 of 84 values agree (within 10% or 1 count), because loud bursts pull the RMS up | The median of 10 ms cells in the same 4 s: 81 of 84 agree |
+| Leak in the 33 files; typical quiet cell or all pooled was left open | Pooled, 1 of the 18 later files passes, because a few strong cells can decide it | The typical cell: 0 of 18. The table has both |
+| A copy shows a nearly constant size | It does: the middle half spans 19 to 25% of the median. But a real arrival can be as constant | Also the delay at 500 kHz and the 208 other tests |
+| Leak from phone 3 to 2 in the quiet cells | .15, .17 and .16, but in the first minute that does not show a direction | The bursts of phone 3 |
+| First 3 s of the 33 files | Same counts as with 4 s, typical and pooled | The first 4 s |
+| Quiet cells chosen by phones 4 to 6 | From August 28, 17:50 on files have three channels, and a first try stopped there | In those files, quiet cells by all three |
 
 - **Filter.** 3–20 kHz, third-order Butterworth, forward only, at the
   original 500 kHz. Pulses are measured on the 100 kHz signal of the
   frozen scorer.
 - **Level.** RMS in 10 ms cells, then the median over seconds 1 to 59.
-  **Chosen after looking:** our plan compared the plain RMS of the first
-  4 s with the level table of the recount. Only 59 of its 84 values agreed
-  (within 10% or 1 count), because loud bursts pull the RMS up. With the
-  median of the 10 ms cells in the same 4 s 81 agree, so we use that.
   We call a phone weak when its level is under a third of the median of
   phones 4 to 6. That alone marks no fault: on August 11 and 12 all
   three front phones are weak without a leak.
@@ -296,7 +308,9 @@ listed by @sergey-nechaev and equal to our own.
   sum of products of the two windows over the sum of squares on phone 2.
   We take the value that is largest without its sign within ±80 µs of
   the expected delay, or the value at exactly zero. "Under 20%" and the
-  medians also ignore the sign. The table keeps it.
+  medians also ignore the sign. The table keeps it. The plan had a second
+  size, the RMS on phone 3 over the RMS on phone 2 with the noise
+  included: by that one 386 of 578 are under 20%.
 - **Sign.** On phone 1 the pulse is upside down against phone 2 in all
   578 tests of July 16. This follows the array in use: upside down in all
   tests with the array of July 11 to 16 and August 28, upright in all
@@ -308,24 +322,19 @@ listed by @sergey-nechaev and equal to our own.
 - **Leak.** Correlation of two phones at zero delay in 10 ms cells,
   median over the cells at or under the file's median level on phones
   4, 5 and 6. We call it a leak when the value, rounded to three decimals
-  and without its sign, is .1 or more. **Chosen after looking:** the plan
-  did not say whether to take the typical cell or to pool all quiet cells.
-  Pooled, August 21 at 06:00 passes too. A few strong cells can decide a
-  pooled value, so we use the typical cell. The table has both.
+  and without its sign, is .1 or more.
 - **Share in the bursts.** For each cell the sum of products with phone 3
   over the sum of squares of phone 3, then the median over the burst
   cells of a minute. All burst cells added up, phone 2 carries .17, .14
   and .21.
 - **Taking the copy off.** Before the filter of the scorer. The noise
   floor of phone 3 is then computed again. The limit of 20% and the 15%
-  are those of the recount.
+  are those of the recount. With 10, 12.5, 16, 17 and 20% taken off 61, 19,
+  6, 9 and 30 of the 240 are left. In the October pilot 15% changes nothing
+  (219 of 222 on the spacing before and after).
 - **Sampled files.** The first 4 s of each file, without the first 10 ms.
-  Our plan said 3 s. With 3 s all these counts are the same, typical and
-  pooled.
   Files of over 100 MB only. One file counts once when it is the nearest
-  to both times. From August 28, 17:50 on they have three channels, so
-  there the quiet cells come from those three. We added that rule after
-  a first try stopped at such a file.
+  to both times.
 
 </details>
 

@@ -168,6 +168,10 @@ def summary():
         print("part of 3 on 2 in quiet cells:", f["part_of_3_on_2"])
     print("All three, under 20%:", sum(abs(float(r["size3"])) < 0.2 for r in july), "of", len(july))
     zero = [r for r in july if r["phone3"] == "zero"]
+    odd = [(i, r["size3"], r["size3_at_zero"]) for i, r in enumerate(tests, 2) if r in zero and abs(float(r["size3"])) >= 0.2]
+    print("Near-zero matches under 20%:", len(zero) - len(odd), "of", len(zero), "; the others (line, size, copy):", odd)
+    print("Copy in single near-zero matches:", *(f(float(r["size3_at_zero"]) for r in zero) for f in (min, max)))
+    print("Matches on the spacing under 20%:", sum(r["phone3"] == "line" and abs(float(r["size3"])) < 0.2 for r in july))
     for k in (*OFF, "off15_late"):
         print(f"{k}: of {len(zero)} near-zero matches left", sum(r[k] == "zero" for r in zero), end="; ")
         print("near zero in all tests", sum(r[k] == "zero" for r in july), end="; ")

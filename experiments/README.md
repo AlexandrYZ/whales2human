@@ -14651,7 +14651,8 @@ spacing window on 3. Both dates fall short of 25. In the primary
 band, the quiet warning fires on 0 and 4 files out of 12 per date.
 The optional earlier-file check does not count toward either date.
 
-**Phone levels, added after the result.** This check needs no audio.
+**Phone levels, added after the result.** [Its plan](hawaii-phones-plan.md)
+is separate from the plans above. This check needs no audio.
 It prints most numbers of [the section on faulty phones](../theories/current/hawaii-center.md#found-after-the-result-faulty-front-phones)
 from the three tables:
 
@@ -14674,13 +14675,14 @@ do
 done
 python3 -I experiments/hawaii_phones.py files "$D" "$D"
 python3 -I experiments/hawaii_phones.py dates "$D/start" "$D"
-for t in hawaii-phones hawaii-phones-tests hawaii-phones-dates; do diff "$D/$t.tsv" "experiments/$t.tsv"; done
+for t in hawaii-phones hawaii-phones-tests hawaii-phones-dates; do diff "$D/$t.tsv" "experiments/$t.tsv" || true; done
 python3 -I experiments/hawaii_phones.py july16 "$D"
 ```
 
 Expect no difference, or only in a last digit. The program checks every
-SHA-256 before it measures. `dates "$D/start" "$D" 3` reads 3 s instead of
-4. The last command prints
+SHA-256 before it measures. To read 3 s instead of 4, run `mkdir "$D/three"`
+and then `hawaii_phones.py dates "$D/start" "$D/three" 3`. The program
+appends, so do not reuse a folder. The last command above prints
 the delay at 500 kHz and the shares in the bursts. The tables hold levels,
 delays in microseconds and answers, no audio. In the table of tests
 `phone3` and `phone5` are the frozen answers (`line` is the spacing),
