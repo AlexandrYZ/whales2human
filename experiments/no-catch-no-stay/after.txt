@@ -23,3 +23,6 @@ D 208 ascents: 0 before any buzz, 0 from above 100 m, 0 already silent, 208 at r
       173 dives, 128 at risk
 both seas, weighted by precision: hazard x1.03 (0.70 to 1.50)
 N made-up link x1: forecast gain, middle -0.00014, 90% of worlds -0.00043 to +0.00040, at or below the real one (-0.00011) 61%
+N made-up link x2: forecast gain, middle +0.00138, 90% of worlds -0.00094 to +0.00560, at or below the real one (-0.00011) 12%
+D made-up link x1: forecast gain, middle -0.00012, 90% of worlds -0.00037 to +0.00030, at or below the real one (-0.00033) 7%
+D made-up link x2: forecast gain, middle +0.00072, 90% of worlds -0.00018 to +0.00249, at or below the real one (-0.00033) 4%
