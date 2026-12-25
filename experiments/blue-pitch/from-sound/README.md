@@ -2,7 +2,7 @@
 
 25 December 2026 · @GusevV1987 with Claude Code (Opus 5.6) · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · a recalculation of [@crimeacs's result](../../../discoveries/other-whales.md) on the same recordings. An agent did this work. No person has checked it.
 
-**What was seen.** B calls are long, low, slowly falling tones, part of the blue whale's song. In @crimeacs's detector table their pitch in Monterey Bay falls by 0.24 Hz a year. We read 652 random hours from MBARI's original files, found the calls with another program and measured their pitch without a list of allowed pitches. Measured in several other ways the pitch also comes out falling, by **0.20 to 0.27 Hz a year** between autumn 2015 and autumn 2026. Every 95% range in the first table below stays under zero.
+**What was seen.** The whole recount is exploratory: we had read @crimeacs's results before we measured. B calls are long, low, slowly falling tones, part of the blue whale's song. In @crimeacs's detector table their pitch in Monterey Bay falls by 0.24 Hz a year. We read 652 random hours from MBARI's original files, found the calls with another program and measured their pitch without a list of allowed pitches. Measured in several other ways the pitch also comes out falling, by **0.20 to 0.27 Hz a year** between autumn 2015 and autumn 2026. Every 95% range in the first table below stays under zero.
 
 **The verdict by our own plan is "undecided".** The plan first asks whether blind readers confirm at least 85% of the calls that *our* finder lists. They confirmed 79.5%. When this mark is missed, no later step can change the verdict. So by this plan the check settles none of three things: whether the pitch really falls, how fast, and how much of the published number comes from the detector. The plan did not say exactly which answers of the readers confirm a call. [We say below](#the-verdict-step-by-step) how we counted and what the other way of counting gives.
 
@@ -10,7 +10,7 @@
 
 The recordings are the same as in the published table, so this is not new evidence that the fall happens. It says nothing about other places, the cause, or whether whales listen to the pitch.
 
-**Exploratory** marks every comparison on this page that was chosen after its results, or results close to them, had been seen.
+**Added later** marks every comparison on this page that our plans did not name. It was chosen after its results, or results close to them, had been seen.
 
 ## The answers side by side
 
@@ -25,7 +25,7 @@ Hz a year, straight line through 11 autumns (2024 has no September or October so
 | Our finder, 1 s after the start, strict list | 408 | −0.270 (−0.299 to −0.240) | 45.14 | 42.30 |
 | Our finder, middle of the call, strict list | 408 | −0.232 (−0.256 to −0.208) | 43.71 | 41.25 |
 | No finder: the hump that the calls leave in the average spectrum | 638 | −0.235 (−0.267 to −0.202) | 43.67 | 41.21 |
-| Exploratory: read off the pictures by three blind readers, 1 s after the start | | −0.270 (−0.285 to −0.255) | 45.56 | 42.58 |
+| Added later: read off the pictures by three blind readers, 1 s after the start | | −0.270 (−0.285 to −0.255) | 45.56 | 42.58 |
 
 "Hours" counts those with 3 or more calls, of 638 that could be used. Our finder gives every call a score. The looser list holds 26,069 calls, the strict one the clearest 11,139 of them. The pictures were planned, but not this line through the pitches read off them. It uses 380 confirmed pictures of both lists, which show 378 different calls. Two calls were drawn from both lists.
 
@@ -76,7 +76,7 @@ Other marks set in advance, with no vote in v2's verdict:
 
 By v1's words this is "trend reproduced, details not" on both lists: the slope agrees, single calls and years do not. Its "undecided" does not apply, because the added calls pass and the pooled ranges are narrower than 0.05 either way. (v1's second value, the mean of day means, has a range of ±0.065 on the looser list.) Its "cannot be reproduced" does not apply either: our ranges lie below zero, the slopes differ by less than 0.05, 89% of the published detections were confirmed where 80% was asked, and the confirmed ones alone give −0.253. v1 names the start pitch only. In the middle of the call no year is off, on either list and with either constant, and the slopes of the difference are +0.010 (−0.010 to +0.029) and +0.002 (−0.007 to +0.012). v2 replaced v1's verdicts before any sampled hour was opened, so v1 has no vote.
 
-## Exploratory: other sounds in our own looser list
+## Added later: other sounds in our own looser list
 
 Eight hours lie more than 3 Hz from the median hour of their year ([list](outputs/mine_9.txt)). Every hour with 3 or more calls counts the same, whether it has 3 or 97. Three hours of 2026 weigh most: 17 September 19 h, 22 September 14 h and 25 October 17 h, with 4, 6 and 5 calls. Without these three the slopes are −0.250 and −0.216. The hour with the most odd calls, 13 October 2022 17 h, moves them by 0.002 at most. Most of its 97 look like short units of another animal's song. By their pitch, four of the eight hours hold two likely B calls each beside the false ones. The critics found these hours after scoring, so the planned numbers stay in the first table.
 
@@ -90,11 +90,11 @@ Eight hours lie more than 3 Hz from the median hour of their year ([list](output
 
 The same on the strict list gives −0.27 to −0.28 and −0.24. All this was chosen with the slopes in view, so it cannot repair the missed mark.
 
-## Exploratory: a third finder
+## Added later: a third finder
 
 One of the critics made it before opening our programs, but knew the published number. It searches for straight falling lines of 8 s, with no call shape. By the critic's own rule, the median of the hour medians, it gives −0.250 (−0.273 to −0.227) at the start of the line and −0.236 (−0.255 to −0.217) about 6 s into it, from 15,206 lines in 487 hours. The critic also counted lines in the minute before and after each hour, and in some hours that this page drops. With the hours and limits of this page 14,712 lines in 483 hours are left, and the slopes are −0.249 (−0.272 to −0.227) and −0.235 (−0.255 to −0.216). Other cutoffs give −0.22 to −0.26. With means in place of medians the numbers are −0.240 and −0.217, and at the loosest cutoff −0.17 to −0.20. [Program](programs/critic_lines.py), [output](outputs/critic_lines.txt).
 
-## Exploratory: what the published "start pitch" may follow
+## Added later: what the published "start pitch" may follow
 
 It seems to follow the part of the call that we measure 3 to 8 s after the start more than the first second. We did not measure other parts.
 
@@ -125,20 +125,20 @@ Two numbers are the pitch 1 s after the start and the middle of the call, both f
 | --- | --- |
 | The published pitches come in steps of 0.5 Hz | Rounding our own start pitches to such steps changes the slope by 0.001 Hz a year or less and no yearly value by more than 0.010 Hz. By place between two steps the published pitch is off by 0.03 Hz at most. |
 | Calls beyond the ends of the published pitch list | 58 of 210,331 published calls sit at an end. By the letter of v1 (our start pitch above 47.25 or below 39.75 Hz) 296 of our 26,069 calls lie beyond the ends, 0.2% to 2.6% of a year. We first counted with our pitch moved to the published scale (+0.52 Hz, not in the plan): 379, 0.3% to 2.7%. Without them the slope of all calls pooled is −0.269 or −0.267, with them −0.257. |
-| Other sounds taken for B calls, published table | Of 220 published detections shown blind, 201 have a B call starting within 4 s, 89% when weighted by year and score. The lowest years are 2022 (74%) and 2020 (83%). In the other 19 the readers saw a B call, but none starting there. Exploratory: in a second look, not blind, a critic and the agent that did this work placed all 19 inside a B call that began 4 to 17 s before the marked moment, five of them in the pause between its two parts. The 201 confirmed ones alone give −0.253 (−0.267 to −0.239). |
-| Other sounds taken for B calls, our own list | 79.5% start there, with 2026 (62%) and 2019 (68%) the lowest years. Exploratory: 93 hours have 3 or more of our calls and none in the published table, 51 of them in 2023, 2025 and 2026. See also [the odd hours](#exploratory-other-sounds-in-our-own-looser-list). |
+| Other sounds taken for B calls, published table | Of 220 published detections shown blind, 201 have a B call starting within 4 s, 89% when weighted by year and score. The lowest years are 2022 (74%) and 2020 (83%). In the other 19 the readers saw a B call, but none starting there. Added later: in a second look, not blind, a critic and the agent that did this work placed all 19 inside a B call that began 4 to 17 s before the marked moment, five of them in the pause between its two parts. The 201 confirmed ones alone give −0.253 (−0.267 to −0.239). |
+| Other sounds taken for B calls, our own list | 79.5% start there, with 2026 (62%) and 2019 (68%) the lowest years. Added later: 93 hours have 3 or more of our calls and none in the published table, 51 of them in 2023, 2025 and 2026. See also [the odd hours](#added-later-other-sounds-in-our-own-looser-list). |
 | Louder or nearer calls in some years | All calls pooled: −0.257 and −0.226. Equal weight for four classes of level: the same. |
 | Three hydrophones, one after another | The second one alone, 2017 to 2023: −0.209 (−0.244 to −0.174) and −0.177 (−0.218 to −0.135). With a step allowed at each change, all years: −0.196 (−0.286 to −0.106) and −0.167 (−0.250 to −0.083). |
 | Different days in different years | Day of the year held constant: −0.232 and −0.199, unchanged. |
-| Calls that one of the lists lacks | Our looser list has 84% of the published calls (65% to 94% by year, lowest in 2025 and 2026). The table has 28% of ours (18% to 34%). By level see [below](#calls-that-the-published-table-lacks). Exploratory: one reason for calls that *we* miss is that our finder asks for a fall of 1.5 Hz or more, and calls have become flatter. The share just above this limit (under 1.8 Hz) grows from 10% in 2015 to 21% to 25% since 2023. |
-| A wrong clock or sample rate | See [the hum](#exploratory-the-hum-as-a-clock) below. The files all have the length of exactly 86,400 s. The headers of 33 of them, three a year, all say 2,000 samples a second and 24 bits. |
+| Calls that one of the lists lacks | Our looser list has 84% of the published calls (65% to 94% by year, lowest in 2025 and 2026). The table has 28% of ours (18% to 34%). By level see [below](#calls-that-the-published-table-lacks). Added later: one reason for calls that *we* miss is that our finder asks for a fall of 1.5 Hz or more, and calls have become flatter. The share just above this limit (under 1.8 Hz) grows from 10% in 2015 to 21% to 25% since 2023. |
+| A wrong clock or sample rate | See [the hum](#added-later-the-hum-as-a-clock) below. The files all have the length of exactly 86,400 s. The headers of 33 of them, three a year, all say 2,000 samples a second and 24 bits. |
 | Gaps where files meet | At 1,287 ten-minute marks inside nine days the sound runs on: 67 look unusual by a rule that flags 5% by chance (64), and one of them (22 August 2022) has a larger jump than any place without a mark. At midnight, where two day files meet, 8 of 36 joins look unusual (2 by chance). Some sound may be missing at midnight. That could move the time of a call, not its pitch. No run of zeros or of one repeated value is longer than 3 samples at any mark or join. We did not look for a stretch of sound that is repeated. |
 | Our own finder drifts | We put 1,800 calls of known pitch into 22 of the sampled hours, two a year. 124 were left out because our finder lists a real call at that moment, 1,676 were scored. The looser list has 1,203 of them (72%), the strict one 883 (53%). The error changes by +0.003 ± 0.008 Hz a year at the start and −0.001 ± 0.002 in the middle. |
-| The same without an hour that this page drops (exploratory) | One of the 22 hours, 25 September 2019 22 h, is an hour this page drops, because 46% of it is empty. 80 scored calls lie in it, 37 of them wholly in empty sound. Without it 1,158 (73%) and 851 (53%) of 1,596 are found, and all error limits still hold. |
+| The same without an hour that this page drops (added later) | One of the 22 hours, 25 September 2019 22 h, is an hour this page drops, because 46% of it is empty. 80 scored calls lie in it, 37 of them wholly in empty sound. Without it 1,158 (73%) and 851 (53%) of 1,596 are found, and all error limits still hold. |
 | Our finder's error depends on pitch or level | −0.004 ± 0.006 Hz for each Hz and +0.004 ± 0.005 Hz for each dB at the start, 0.000 ± 0.002 and +0.003 ± 0.002 in the middle. The start is read 0.09 to 0.21 Hz too low, depending on the pitch. Without the dropped hour the finder has 62% to 64% of calls at 40 to 44 Hz and 81% to 84% at 46 to 50, and 25% of the faintest (8 to 11 dB) against 90% of the loudest (23 to 26 dB). |
-| Our finder reports calls that are not there | In the same sound played backwards it lists 7.8% as many as forwards (strict list 4.2%), and 11% and 12% in 2025 and 2026. In 54 hours of April to June, when song is nearly absent, it lists 30, of them 7 on the strict list. (Of 55 planned hours one, 10 April 2019 09 h, is empty.) Exploratory: the agent that did this work looked at six of the 7, not blind. All are B calls, one of them listed twice. **The other 24 were not looked at**, though the plan asked what the spring finds are. |
-| Not whales at all | A B call has tones at one third, two thirds and four thirds of this pitch. They stand in 86%, 88% and 80% of 1,320 strict calls, against 38%, 8% and 19% at a place 2 Hz beside. The limit for "stand in" was set after the comparison was seen (exploratory). |
-| The other tones of the call | The planned measure misses near 15 Hz, see the marks above. Exploratory, in 10 years: in the spectrum of the median moment the lowest tone moves from 14.33 to 13.56 Hz, −0.070 Hz a year (−0.075 to −0.064). Three times that is −0.21. |
+| Our finder reports calls that are not there | In the same sound played backwards it lists 7.8% as many as forwards (strict list 4.2%), and 11% and 12% in 2025 and 2026. In 54 hours of April to June, when song is nearly absent, it lists 30, of them 7 on the strict list. (Of 55 planned hours one, 10 April 2019 09 h, is empty.) Added later: the agent that did this work looked at six of the 7, not blind. All are B calls, one of them listed twice. **The other 24 were not looked at**, though the plan asked what the spring finds are. |
+| Not whales at all | A B call has tones at one third, two thirds and four thirds of this pitch. They stand in 86%, 88% and 80% of 1,320 strict calls, against 38%, 8% and 19% at a place 2 Hz beside. The limit for "stand in" was set after the comparison was seen (added later). |
+| The other tones of the call | The planned measure misses near 15 Hz, see the marks above. Added later, in 10 years: in the spectrum of the median moment the lowest tone moves from 14.33 to 13.56 Hz, −0.070 Hz a year (−0.075 to −0.064). Three times that is −0.21. |
 
 ### Calls that the published table lacks
 
@@ -153,7 +153,7 @@ Our calls of the looser list in four equal classes of level. The pitch is the mi
 
 All classes together, the calls that the table lacks are 0.03 to 0.41 Hz lower. This gap shrinks by 0.02 Hz a year (0.00 to 0.04), too little to make the fall. Every year and class is in the [expected output](output.txt).
 
-### Exploratory: the hum as a clock
+### Added later: the hum as a clock
 
 Plan v2 asked for a steady line in the spectrum as a test of the clock. Our first, coarser look found none. A critic found one after scoring: a hum at 60 Hz. In the mean spectrum of the hours its peak stands within 0.013 Hz of 60 in each of the 11 years. A sample rate that drifted enough to make the whole fall would have moved it by about 0.3 Hz more every year.
 
@@ -215,7 +215,7 @@ This speaks against such a drift if the hum is a fair reference. We take it for 
 - **Ends of the pitch list, chance level, cutoff for the sample calls, answers that confirm a call:** both versions are given above.
 - **Size of the sample.** v1 reckoned with a scatter of 0.4 Hz inside an autumn. The hours scatter by 0.48 Hz in the median year (start pitch, looser list), but by 0.94 to 1.65 Hz in 2022, 2023, 2025 and 2026.
 
-**Added after scoring, all exploratory:** the hours of other sounds, the 93 hours without a published call, the third finder, the imitation of a detector, the hum, the limit for tones at other multiples, the lowest tone, the share of flat calls, the added calls without the dropped hour, the second look at the 19 detections, the look at six spring finds, and the slope of the pitches read off the pictures.
+**Added later, after scoring:** the hours of other sounds, the 93 hours without a published call, the third finder, the imitation of a detector, the hum, the limit for tones at other multiples, the lowest tone, the share of flat calls, the added calls without the dropped hour, the second look at the 19 detections, the look at six spring finds, and the slope of the pitches read off the pictures.
 
 ## What we do not know
 
