@@ -56556,3 +56556,11 @@ python3 -I experiments/caller-own-climb/check.py --retag "$D/S01/retag.csv" --ta
 
 `--dev` prints 1,506 development points (414 cue), C1 −0.000089 (2/7), C2 −0.000067 (3/7) and `chosen C1 (default: neither positive)`. `--held` (about a minute) prints 818 later points (228 cue), gain +0.000047 on 3/7 dates, rotation p 0.344, placebo −0.000223, contrast p 0.604 and `NOT HELD` ([output](caller-own-climb/held-output.txt)). The check is separate code and prints the same counts and gains, rotation p 0.333 and `verdict NOT HELD`. Fixed seeds, no manual step. `--out FILE` copies the printed output to a file.
 
+Post hoc, after the result and after independent review (verdict unchanged):
+
+```sh
+python3 -I experiments/caller-own-climb/posthoc.py --retag "$D/S01/retag.csv" --tags "$D/S06"
+```
+
+It prints P1, disputed credits excluded: 690 later points (100 cue), gain +0.000003 on 2/4 dates, rotation p 0.276; and P2, no absolute pitch: +0.000061 on 5/7, rotation p 0.362 ([output](caller-own-climb/posthoc-output.txt)).
+

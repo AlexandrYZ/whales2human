@@ -46,9 +46,20 @@ def n_in(sorted_times, lo, hi):
     return np.searchsorted(sorted_times, hi, side="right") - np.searchsorted(sorted_times, lo, side="right")
 
 
+def pinned():
+    """post hoc after review: the prh SHA-256 values pinned in score.py, read as text (no code shared)"""
+    import re
+    txt = (Path(__file__).with_name("score.py")).read_text(encoding="utf-8")
+    return dict(re.findall(r'"(sw\d\d_\d{3}[a-z]prh\d+\.mat)": "([0-9a-f]{64})"', txt))
+
+
+PINNED = pinned()
+
+
 def tag_frame(tag, codas, folder):
     from scipy.ndimage import median_filter
     path, full = prh_path(folder, tag)
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == PINNED[path.name], f"{path.name} checksum"
     m = s06.loadmat(str(path), squeeze_me=True, variable_names=["p", "pitch", "roll", "fs"])
     fs = float(m["fs"])
     z = median_filter(np.asarray(m["p"], float), size=5, mode="nearest")
