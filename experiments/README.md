@@ -54870,6 +54870,19 @@ WORK="$WORK" python3 second/recount.py score 2022 2023 2024   # the second progr
 
 Expected: [score](slow-click-beat/score.txt), [second program](slow-click-beat/second/score.txt), [after the score](slow-click-beat/after_score.txt), [sensitivity](slow-click-beat/development.txt). The published sensitivity was run on the 101 recordings of 2023 that were ready then, so a new run differs a little.
 
+## T-2827 off-mask pace reference audit
+
+[#3075](https://github.com/DenisSergeevitch/whales2human/pull/3075) · [Result](../theories/current/slow-click-beat.md#does-the-mask-protect-the-pace-reference) · [Frozen plan](recheck-slow-click-mask/plan.md) · [Expected output](recheck-slow-click-mask/score.json)
+
+From the repository root with Git and NumPy, tested on Python 3.11.9 and NumPy 1.26.4. Both scripts use one numerical thread and read the same pinned timing exports from local Git history. They do not need the audio.
+
+```sh
+python -I experiments/recheck-slow-click-mask/score.py
+python -I experiments/recheck-slow-click-mask/check.py
+```
+
+Expect the original off-mask excess +0.272817, and on the same 15,704 focal intervals +0.262868 before and +0.384280 after screening the references. The independent recount verifies the shared paired difference −0.121412 and its week SE 0.071360.
+
 ## T-2620 Hunting depth and the tide, by pressure
 
 [Result](../theories/current/tide-by-pressure.md) · [plan](tide-by-pressure/plan.md) · [replay guide](tide-by-pressure/README.md). Python 3.11 or newer with NumPy and SciPy, run with 2.5.5 and 1.18.1. `$D` holds `accessory.csv.zip` and `gps.csv` of [S-GOC](../SOURCES.md#s-goc-gulf-of-california-depth-tags) and `BEHAV.csv` of [S2620B](../SOURCES.md#s2620b-bahamas-dive-records).
