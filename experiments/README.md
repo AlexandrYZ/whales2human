@@ -11578,6 +11578,8 @@ python3 recount_second.py whole-recount.csv > recount_second.txt
 python3 ways_by_eye.py draw ways
 python3 ways_by_eye.py join ways words5.txt
 python3 ways_by_eye.py
+python3 sure.py keep
+python3 on_the_move.py > on_the_move.txt
 python3 figure.py figure.png calls.csv
 python3 figure.py leaving leaving.png around.csv
 ```
