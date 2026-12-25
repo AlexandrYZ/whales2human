@@ -21,8 +21,8 @@ sys.path.insert(0, str(DEEP))
 import rock  # noqa: E402
 
 REPEATS = "dep04_s9", "20200402"
-NEAR, REPS, FADE, JOBS = (0.5, 3.1), 4000, 4.0, 12
-SEA = dict(stray=0.3, lost=0.1, spell=15, shared=0.5, planted=0.0)   # share of clicks from no whale, clicks missed, mean length of audible spells and of the gaps between (s, 0: always heard), likeness of the hour, % for each doubling
+NEAR, REPS, FADE, JOBS = (0.5, 3.1), 4000, 4.0, 12                  # the last: programs at once
+SEA = dict(stray=0.3, lost=0.1, spell=15, shared=0.5, planted=0.0, slower=0.0)   # share of clicks from no whale, clicks missed, mean length of audible spells and of the gaps between (s, 0: always heard), likeness of the hour, % for each doubling, whales slower than the trains found (in normal scores)
 
 
 def real():
@@ -129,8 +129,8 @@ def whales(folder):
     print(f"{len(N)} nearly lone trains with {sum(N)} clicks, {sum(map(len, S))} clicks in no train, from {len(S)} recordings")
 
 
-def sea(a):
-    """one made-up sea on the real recordings"""
+def sea(a, truth=None):
+    """one made-up sea on the real recordings. truth, if given, takes recording and pace of every whale put in"""
     seed, o = a
     o = dict(SEA, **o)
     rng = np.random.default_rng([7, seed])
@@ -156,8 +156,10 @@ def sea(a):
         n = rng.poisson(F["clicks"][i] * o["stray"])
         t, l = [rng.uniform(0, 110, n)], [rng.choice(stray, n)]
         for _ in range(whale[i]):
-            z = np.sqrt(o["shared"]) * hour[i] + np.sqrt(1 - o["shared"]) * rng.normal()
+            z = np.sqrt(o["shared"]) * hour[i] + np.sqrt(1 - o["shared"]) * rng.normal() + o["slower"]
             p = np.quantile(usual[F["rec"][i]], norm.cdf(z)) * (1 + o["planted"] / 100) ** x[i]
+            if truth is not None:
+                truth.append((i, p))
             k = rng.integers(len(at) - 1)
             m = int(110 / p * 1.3) + 2
             q = np.arange(m) + rng.integers(at[k + 1] - at[k])
