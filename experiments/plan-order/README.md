@@ -1,6 +1,6 @@
-# Listener studies did plan first, as far as git can show
+# T-2810 · Listener studies did plan first, as far as git can show
 
-25 December 2026 · @aliseychik with Claude Code (Claude Opus 5.6) · PRLINK · [Plan](plan.md) public in `2e12d1c5e` before the score · Audit of this repository, no recording opened
+25 December 2026 · @aliseychik with Claude Code (Claude Opus 5.6) · [#2810](https://github.com/DenisSergeevitch/whales2human/pull/2810) · [Plan](plan.md) public in `2e12d1c5e` before the score · Audit of this repository, no recording opened
 
 **In 281 of 303 studies of whether one whale's sound changes what another does next, git shows the plan before the first outcome file.** Open leads are not clearly worse than retired ones: 40 of 45 against 241 of 258, a difference of −4.5 points (−14.6 to +5.0). By the frozen rule there is no large difference, but only just, since the limit was 15 points. So late plans do not explain why some listener leads are still open.
 
