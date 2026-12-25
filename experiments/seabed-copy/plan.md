@@ -139,7 +139,7 @@ Only 1 decides. With so few places 2 to 4 are descriptions.
 
 **After it:** does looking for click, copy and echo together find more whales at the same number of false finds?
 
-## Added on 25 December 2026, 10:46 UTC
+## Added on 25 December 2026, 10:44 UTC
 
 **The comparison by the rules above is done.** It stands on the result page. The samples and photos at the islands lie 2 to 10 km from the recorders, and the ground of an island's flank changes over shorter distances than that. So the forecasts have been compared with the neighborhood, not with the spot.
 
@@ -149,3 +149,14 @@ Only 1 decides. With so few places 2 to 4 are descriptions.
 - Where there is only the strength of the ship's sound: the mean within 250 m against all cells of the same map whose depth differs by less than 30%. Above their median is hard, below is soft. Both ways count a place only if at least ten cells are filled.
 - The sound of the whales says hard for Pearl and Hermes B, Saipan and Kona, and soft for Wake and Pearl and Hermes A.
 - **Wake's place.** The archive lists 166.31 E for the recorder. That is a slip: [Baumann-Pickering and others 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC3899217) give 166° 41' E for the same recorder, and 166.317 is 167 less .683. We take 166.683, 166.693 and 166.695 E for the three deployments.
+
+## Added on 25 December 2026, 10:55 UTC
+
+**Kona, written down before it is opened.** That center has no such map for the coast of Kona, and Kona is the place that decides the test one way or the other. The same institute has another one, the [backscatter synthesis of the Main Hawaiian Islands](https://www.soest.hawaii.edu/HMRG/multibeam/backscatter.php) with cells of 60 m. It covers Kona and Kauai. The same rule is used: the mean within 250 m against the median of all cells of the map whose depth differs by less than 30%. Kauai has no forecast, so only its word is noted.
+
+What has been seen by now:
+
+- Pearl and Hermes A and B: both spots send the ship's sound back a little weaker than the median of their depth.
+- Wake and Saipan: the strength maps end before the recorders.
+
+This stays outside the test. Its result is undecided by the rule fixed above, and nothing found here changes that.
