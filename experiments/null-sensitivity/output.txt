@@ -274,6 +274,10 @@ recipient-pitch 93 0 | 62 0
 recipient-roll 99 100 | 70 90
 vowel-move 95 100 | 62 100
 depth-order 61 91 | 20 0
+depth-order, gain at or below zero on the seven development tags, on 103a, on at least one of the two:
+  moved 20 50 61
+  in place 0 91 91
+  nothing planted 70 60 90
 
 worlds {'b1': (1000, 1000, 400), 'a4': (1000, 1000, 400), 'a7': (1000, 1000, 400), 'a3': (1000, 1000, 400), 'a5': (1000, 1000, 400), 'b2': (1000, 1000, 400), 'a1': (1000, 1000, 400), 'a2': (2000, 2000, 400), 'a6': (2000, 2000, 400), 'a8': (1000, 1000, 400)}
 zero pass {'b1': np.float64(0.0), 'a4': np.float64(0.0), 'a7': np.float64(0.001), 'a3': np.float64(0.018), 'a5': np.float64(0.019), 'b2': np.float64(0.027), 'a1': np.float64(0.002), 'a2': np.float64(0.0), 'a6': np.float64(0.0465), 'a8': np.float64(0.0)}

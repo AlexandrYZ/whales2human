@@ -27,6 +27,13 @@ def no_gain(rows):
     return (x[np.isfinite(x)] <= 0).mean()
 
 
+def two_panels(rows):
+    """depth-order asks for a gain on two sets of tags. Shares with none on the first, on the second, on at least one."""
+    a = np.array([r.num(v["stat"]) for v in rows]) <= 0
+    b = np.array([float(v["note"].split("transfer_gain=")[1].split()[0]) for v in rows]) <= 0
+    return a.mean(), b.mean(), (a | b).mean()
+
+
 if __name__ == "__main__":
     S = {t: {k: r.summary(v, r.PUBLISHED[t]) for k, v in r.load(t).items() if k != "errors"} for t in ORDER}
     join = lambda t, ks, f: " / ".join(pct(S[t][k][f]) for k in ks)
@@ -44,5 +51,8 @@ if __name__ == "__main__":
     for t in ORDER:
         c, g = r.load(t), r.GRID[t]
         print(NAME[t][0], *(pct(S[t][k]["support"] - S[t][k]["survive"]) for k in (g[0], g[4])), "|", *(pct(no_gain(c[k])) for k in (g[0], g[4])))
+    print("depth-order, gain at or below zero on the seven development tags, on 103a, on at least one of the two:")
+    for k, name in ((r.GRID["a8"][0], "moved"), (r.GRID["a8"][4], "in place"), ("zero", "nothing planted")):
+        print(" ", name, *(pct(x) for x in two_panels(r.load("a8")[k])))
     print("\nworlds", {t: (S[t]["zero"]["n"], S[t][r.GRID[t][0]]["n"], S[t][r.GRID[t][4]]["n"]) for t in ORDER})
     print("zero pass", {t: round(S[t]["zero"]["passed"], 4) for t in ORDER})

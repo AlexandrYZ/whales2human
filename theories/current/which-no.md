@@ -83,9 +83,9 @@ A test can be too weak to say yes, and its number can still be too low for a wor
 | recipient-pitch | a gain of 0.25° or more, and nose down after fast openings in every fit | 93% | 62% |
 | recipient-roll | a gain of 0.01 or more, and more roll after slow openings in every fit | 99% | 70% |
 | vowel-move | a gain on average and on three of four dates, *p* at most .05, better than a placebo, and still a gain without the largest date | 95% | 62% |
-| depth-order | a gain on both sets of tags, and the predicted sign | 61% | 20% |
+| depth-order | a gain on both sets of tags (seven tags, then tag 103a), and the predicted sign | 61% | 20% on the seven, 50% on 103a, 61% on at least one |
 
-So the forecast itself gets no better in more than half of the worlds for the first three. For the speeding opening it mostly does get better, and the further conditions turn it down. **A "no" from these four should be read as "not shown".** *Corrected on 25 December after review: an earlier version called the shares under *Fails that rule* a gain below zero.*
+So the forecast itself gets no better in more than half of the worlds for the first three. For the speeding opening it mostly gets better on the first seven tags, then fails on 103a in about half of the worlds. A missing gain on one of the two sets accounts for all its failures here. **A "no" from these four should be read as "not shown".** *Corrected on 25 December after review: an earlier version called the shares under "Fails that rule" a gain below zero.*
 
 ## Where our own plan failed
 
