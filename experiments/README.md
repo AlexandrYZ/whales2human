@@ -54376,3 +54376,23 @@ python3 -I $E/corrections.py $E/leaps.py $D trial 400
 
 Expect `chances  191 days 20  started 0.115  expected 0.107` and `VERDICT NO`. The score takes seconds, made-up worlds some minutes. Fixed seeds, no manual step. `after.txt` prints 7 of 8 for groups noted by two teams, which counts three events twice. Use the 4 of 5 of `corrections.txt`.
 
+## T-2790 Dolphins with two kinds of clicks
+
+[Result](../theories/failed/two-dialects.md) · [plan](two-dialects/plan.md) · [program](two-dialects/apart.py), [made-up worlds](two-dialects/plan-output.txt), [score](two-dialects/output.txt) · [second count](two-dialects/check.py), [output](two-dialects/check.txt) · [after the score](two-dialects/after.py), [output](two-dialects/after.txt) · [reviewer's count](two-dialects/review.py), [output](two-dialects/review.txt) · [reviewer's test of double labels](two-dialects/review_labels.py), [output](two-dialects/review_labels.txt) · [after the review](two-dialects/labels.py), [output](two-dialects/labels.txt). Python 3.11 or newer with NumPy; `check.py` and `review.py` need none.
+
+The input is ten CSV files of [S2790D](../SOURCES.md#s2790d-two-click-types-of-pacific-white-sided-dolphins), kept outside the repository in one folder `$D`. Checksums are in the plan, and `apart.py` stops if a file differs.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/two-dialects
+python3 -I $E/apart.py score "$D"           # output.txt, seconds
+python3 -I $E/check.py score "$D"           # check.txt
+python3 -I $E/review.py "$D"                # review.txt
+python3 -I $E/review_labels.py "$D" 300     # some minutes
+python3 -I $E/labels.py "$D" 300            # half an hour
+python3 -I $E/after.py "$D" 300             # half an hour or more
+python3 -I $E/apart.py worlds "$D" 400      # 40 minutes
+python3 -I $E/apart.py rule "$D" 800        # 20 minutes
+```
+
+Expect from `score` `visits 230  heard  46  expected  34.5  ratio 1.33 (1.06 to 1.59)` and `VERDICT NO, together more often than expected`. Fixed seeds, no manual step.

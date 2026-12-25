@@ -137,4 +137,4 @@ python3 -I experiments/two-dialects/check.py score "$D"
 
 ---
 
-*Added after the score, 25 December 2026. Nothing above was changed.* Result: [T-2790](../../theories/failed/two-dialects.md). The checks chosen after the score run with `python3 -I experiments/two-dialects/after.py "$D" 300` (about an hour, expect `screened 1.19`).
+*Added after the score, 25 December 2026. Nothing above was changed.* Result: [T-2790](../../theories/failed/two-dialects.md). The checks chosen after the score run with `python3 -I experiments/two-dialects/after.py "$D" 300` (about an hour, expect `screened 1.19`). After review the result page no longer says "dialect": the authors think these clicks differ by the shape of the head and are not learned. Hours with both labels were tested with `python3 -I experiments/two-dialects/labels.py "$D" 300`.
