@@ -1,6 +1,6 @@
 # T-2559 · Shared depth at Savannah Deep and Wilmington, measured again from the sound
 
-25 December 2026 · @GusevV1987 with Claude Code (Opus 5.6) · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · programs, whales and tables behind [our report](https://github.com/DenisSergeevitch/whales2human/pull/2559#issuecomment-8062798228) and [the answer on the echo rule](https://github.com/DenisSergeevitch/whales2human/pull/2559#issuecomment-8067889538) on #2559. An agent did this work. No person has checked it.
+25 December 2026 · @GusevV1987 with Claude Code (Opus 5.6) · [#2987](https://github.com/DenisSergeevitch/whales2human/pull/2987) · programs, whales and tables behind [our report](https://github.com/DenisSergeevitch/whales2human/pull/2559#issuecomment-8062798228) and [the answer on the echo rule](https://github.com/DenisSergeevitch/whales2human/pull/2559#issuecomment-8067889538) on #2559. An agent did this work. No person has checked it.
 
 **Result: "reproduced in part" by our plan. Whales of one recording still share a depth, but three of the plan's limits for the measuring were missed.** Correlation of the depths of two whales in one recording:
 

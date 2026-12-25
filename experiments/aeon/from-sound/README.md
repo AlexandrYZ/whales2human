@@ -1,6 +1,6 @@
 # T-2233 · Course inside the Gulf of Maine, measured again from the sound
 
-25 December 2026 · @GusevV1987 with Claude Code (Opus 5.6) · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · programs, tracks and tables behind [our report](https://github.com/DenisSergeevitch/whales2human/pull/2233#issuecomment-8062795257) and [the later split](https://github.com/DenisSergeevitch/whales2human/pull/2233#issuecomment-8068058282) on #2233. An agent did this work. No person has checked it.
+25 December 2026 · @GusevV1987 with Claude Code (Opus 5.6) · [#2987](https://github.com/DenisSergeevitch/whales2human/pull/2987) · programs, tracks and tables behind [our report](https://github.com/DenisSergeevitch/whales2human/pull/2233#issuecomment-8062795257) and [the later split](https://github.com/DenisSergeevitch/whales2human/pull/2233#issuecomment-8068058282) on #2233. An agent did this work. No person has checked it.
 
 **Result: with our own program the common course is +0.20 (0.07 to 0.37, 531 pairs). With the page's rules for a track, looked up afterwards and adapted, it is +0.41 (0.21 to 0.65, 223 pairs). The table of the page gives +0.37 (0.24 to 0.56, 238 pairs) by the same score.** By our plan this counts as "reproduced", over the four places together. At two places the drifts miss the plan's limits, and the season 2024-25 stays open. It is a recalculation of known recordings: no new whales, no new evidence.
 

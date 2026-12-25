@@ -1,6 +1,6 @@
 # T-2122 · Slow clicks and the whales around them, counted again from the sound
 
-25 December 2026 · @GusevV1987 with Claude Code (Opus 5.6) · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · programs and tables behind [our report on #2122](https://github.com/DenisSergeevitch/whales2human/pull/2122#issuecomment-8062792179). An agent did this work. No person has checked it.
+25 December 2026 · @GusevV1987 with Claude Code (Opus 5.6) · [#2987](https://github.com/DenisSergeevitch/whales2human/pull/2987) · programs and tables behind [our report on #2122](https://github.com/DenisSergeevitch/whales2human/pull/2122#issuecomment-8062792179). An agent did this work. No person has checked it.
 
 **Result: with our own click detector 58 of the 97 listed rows of slow clicks come back (59.8%). Our plan asked for 85%, and by its letter less than 60% means "the table cannot be reproduced". With the page's rules for picking clicks and its calibration, a later and exploratory run, all 97 do, with no other row and the same number of whales in each of 205 recordings.** So the table can be repeated, but its rows hang on details that stand in the program and not in the text. We find nothing against "no audience effect" (x1.02). The margin is thinner than on the page if some rows are chance. It is a recount of known recordings: no new evidence about whales.
 
