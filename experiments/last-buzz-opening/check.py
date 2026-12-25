@@ -281,7 +281,11 @@ def load_c1(data_dir: Path) -> list[dict]:
                 continue
             tag = p[2].strip('"')
             if tag in non_dom:
-                raw[tag].append((float(p[1]), float(p[3])))
+                if p[1] in ("NA", "NaN", "nan", "") or p[3] in ("NA", "NaN", "nan", ""):
+                    continue
+                tv, zv = float(p[1]), float(p[3])
+                if math.isfinite(tv) and math.isfinite(zv):
+                    raw[tag].append((tv, zv))
     all_rows = []
     for tag in sorted(raw.keys()):
         pts = sorted(raw[tag], key=lambda q: q[0])

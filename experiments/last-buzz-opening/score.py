@@ -411,8 +411,12 @@ def extract_s429c_rows(data_dir: Path) -> tuple[list[dict], dict]:
             tag = parts[2].strip('"')
             if tag not in meta:
                 continue
+            if parts[1] in ("NA", "NaN", "nan", "") or parts[3] in ("NA", "NaN", "nan", ""):
+                continue
             t_val = float(parts[1])
             z_val = float(parts[3])
+            if not (math.isfinite(t_val) and math.isfinite(z_val)):
+                continue
             raw[tag][0].append(t_val)
             raw[tag][1].append(z_val)
 
