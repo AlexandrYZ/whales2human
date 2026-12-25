@@ -1051,6 +1051,10 @@ python3 -I experiments/search-irregularity-coupling/check.py --data-dir "$D" --c
 
 Expect `VERDICT: NOT_SUPPORTED`, 6,958 directed opportunities on 8 dates, primary LODO `+1.90%` (`ΔMSE = +0.002792`, exact *p* = .00781, 7/8 dates improved, 8/8 positive `beta_A`, 500-shift *p*_shift = .0020), concurrent placebo `A_{k+1}` `+27.41%` vs past `A_k` `+2.14%`, post hoc strictly-future `A_{k+2}` `+4.52%` vs past `A_k` `+1.85%` (`n = 6,575`), post hoc pre-filter overlap limits `n = 6,943` (`+2.24%` primary; `+2.43%` vs `+24.16%` concurrent), and `INDEPENDENT_CHECK PASS (exact agreement < 1e-9)`.
 
+## T-2912 · Can rejecting delayed replicas rescue both labelled edges on masked mixtures?
+
+[T-2912 · Can rejecting delayed replicas rescue both labelled edges on masked mixtures?](blind-replica-test/README.md) · [Result](../theories/current/blind-replica-test.md)
+
 ## T-2445 · Hunting whale course straightness alone vs in company
 
 [Result](../theories/failed/adeon-company-straightness.md) · [Frozen plan](adeon-company-straightness/plan.md) · [Scorer](adeon-company-straightness/score.py) · [Independent checker](adeon-company-straightness/check.py). Runs offline directly on `experiments/adeon/season-windows.csv` and `experiments/adeon/heading-windows.csv` (no external downloads required). Scorer requires `numpy` and `pandas`; checker uses only the Python standard library.
