@@ -54662,3 +54662,22 @@ python3 -I moments.py read moments.csv.gz    # needs only the committed table
 
 Expect `27 of 51   expected  31.5` and `IT DOES NOT ADD WHAT THE FINDING HAS` from `score`, and `24 of 51   expected  29.6` with `UNDECIDED` for three hunting clicks or more from `returns.py`. The sound is about 20 GB, `made-up` and `pools.py` take an hour or more from nothing, the rest a minute or a few each. Fixed seeds.
 
+## T-2760 Dolphin masking
+
+[Result](../theories/current/dolphin-masking.md) · [plan](dolphin-masking/plan.md) · [program](dolphin-masking/masking.py), [counts](dolphin-masking/results/count.txt), [made-up visits](dolphin-masking/results/trials.txt), [score](dolphin-masking/results/score.txt) · [checks after the score](dolphin-masking/after.py), [output](dolphin-masking/results/after.txt) · reviewer's [count and attacks](dolphin-masking/check.py), [output](dolphin-masking/check.txt) · [whales named as dolphins](dolphin-masking/names.py), [output](dolphin-masking/results/names.txt). Python with NumPy.
+
+Put the five CSV files of [S2760C](../SOURCES.md#s2760c-toothed-whales-of-the-western-north-atlantic) into `$T`, outside the repository, and compare them with [inputs.sha256](dolphin-masking/inputs.sha256). No manual step.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/dolphin-masking
+python3 -I $E/masking.py "$T" count
+python3 -I $E/masking.py "$T" score
+python3 -I $E/after.py "$T"
+python3 -I $E/check.py "$T"
+python3 -I $E/names.py "$T"
+python3 -I $E/masking.py "$T" trials 200 7
+```
+
+Expect `visits scored 24727`, `all dolphin pieces +0.308 +0.284 to +0.333` and `answer 1: machine    answer 2: stay`. Fixed seeds, so all outputs repeat. The trials take about half an hour, the others one to a few minutes each.
+
