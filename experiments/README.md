@@ -6,6 +6,19 @@
 
 [Faster calling and the next 20 seconds](../theories/failed/eight-onsets.md#replay) · [Plan](eight-onsets/plan.md) and [checks](eight-onsets/notes.md).
 
+## T-2926 · Post-buzz locomotor effort in regular search trains (S299R)
+
+[Results](../theories/failed/s299r-post-buzz-kinematic-effort.md) · [Plan](s299r-post-buzz-kinematic-effort/plan.md) · [Scorer](s299r-post-buzz-kinematic-effort/score.py) · [Independent stdlib check](s299r-post-buzz-kinematic-effort/check.py).
+Requires Python 3.11+ with NumPy (`score.py`) and pure Python stdlib (`check.py`), plus pinned external `s299r_supplement.csv` (`S299R`) in `$D` (seed `20261224`):
+
+```sh
+python3 -I experiments/s299r-post-buzz-kinematic-effort/score.py --self-test
+python3 -I experiments/s299r-post-buzz-kinematic-effort/score.py --data-dir "$D" --json-out "$D/t2926.json"
+python3 -I experiments/s299r-post-buzz-kinematic-effort/check.py --data-dir "$D" --score-json "$D/t2926.json"
+```
+
+Expect `VERDICT: NOT_SUPPORTED`, `3,016` strictly pre-exposure deduplicated trains (`12` day-clusters), `P1: ln(odba_rms)` `rel=-0.199%` (`p_cl=0.4648`, `p_sh=0.5170`), `S1: fluken/duration` `-0.077%`, and `check.py PASSED` (`5` evaluations, max abs diff `7.172e-14 < 1e-9`).
+
 ## Paired delay
 
 [T-2665 result](../theories/failed/paired-delay.md) · [Frozen plan](paired-delay-plan.md) · [Japan archive replay](paired-delay-archive.md)
