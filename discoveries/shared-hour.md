@@ -4,6 +4,8 @@
 
 > **Checked in [#2725](https://github.com/DenisSergeevitch/whales2human/pull/2725).** This page said that all four are gone after three days. For depth, pace and going up or down the site average was taken out, so the likeness of distant days is about zero by the way it is computed. The forecast below also holds against each deployment's own average: 13% for course, 17% for pace, 10% instead of 18% for depth, where a wider interval reaches zero. [Accepted findings, checked again](accepted-again.md).
 
+> **Checked on 2026-12-25 with another person's vertical, stands.** With the shape and vertical of the recorders by @lemonleks ([#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986)) whales go up and down together at +0.20 (0.10 to 0.36), and a later whale's depth goes with the earlier ones at +0.27 (0.20 to 0.44). All planned votes hold, also widened for heavy days. [Four tests on depth again](../experiments/upright/README.md).
+
 **So whales heard earlier foretell a little how the next one will hunt.** We foretold a whale from those heard 12 to 90 minutes before it. The squared error fell by 13% for its course, 18% for its depth and 15% for its pace. With only those that are too far away to be the same animal at 2 m/s it fell by 8%, 3% and 6% ([forecast](#a-forecast-that-looks-only-back)). **The forecast tells the hour and not the whale:** one common value for all whales of a recording does as well.
 
 **This is no sign that they listen.** It fits a cause that all whales of a place and an hour share, and we do not know which. Whales heard in the same minutes are a little more alike than whales half an hour apart in one set of seasons and not in the other.

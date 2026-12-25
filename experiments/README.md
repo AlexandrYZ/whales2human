@@ -7146,6 +7146,20 @@ gains are +.1536 and −1.0035 dB². The later replacements number
 25 and eight. To reproduce the pre-correction version run the
 first command in a separate checkout of 297aae0f9.
 
+## Shared depth with another vertical
+
+[Page](upright/README.md), [plan](upright/plan.md). From the published files, no sound, Python 3.11 with numpy, three minutes:
+
+```sh
+cd experiments/upright
+python3 days.py score days.csv
+python3 days.py score days-published.csv
+cd ../depth-elsewhere
+python3 elsewhere.py score ../upright/elsewhere.csv
+```
+
+Expect +0.34 (+0.09 to +0.70), widened -0.05 to +0.90, for the first test, and +0.42 (+0.23 to +0.61) and HELD for the last. The commands from the click tables are on the page.
+
 ## Two-buoy pace test
 
 [Plan](array-pace-plan.md) · [analysis](array_pace.py) · [result](../theories/current/array-pace.md).

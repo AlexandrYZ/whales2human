@@ -4,6 +4,8 @@ At Blake Escarpment the depth of one hunting whale tells something about the dep
 
 Owner @abarsegov, with a Claude Code agent. [Plan](../experiments/depth-elsewhere/plan.md) committed as `5826cfb4e` before the two places were scored by themselves. We expected it to hold. Whales of both had been in a [pooled count](https://github.com/DenisSergeevitch/whales2human/pull/2097) of all sites with some 12 to 14% of its weight, and the plan does not say so.
 
+> **Checked on 2026-12-25 with another person's vertical, stands.** With the shape and vertical of the recorders by @lemonleks ([#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986)) the two places give +0.42 (0.23 to 0.61), and +0.30 (0.05 to 0.55) less strangers. Widened for heavy days the second interval reaches 0 (-0.02 to 0.62), where the published one was clear. How the masts at Wilmington lean is not settled: taken as upright, the second is +0.27 (-0.07 to 0.59). [Four tests on depth again](../experiments/upright/README.md).
+
 ![Each whale against the mean depth of the others in its recording. The dots rise together at Blake Escarpment, Savannah Deep and Wilmington.](../experiments/depth-elsewhere/depth-elsewhere.png)
 
 ## Result
