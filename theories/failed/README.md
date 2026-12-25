@@ -668,6 +668,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-199 Trio choice](trio-choice.md) | A 10 m advantage for the nearer companion raised error on both dates. | Measure horizontal separation and prey layers. |
 | [T-196 · Update only from same-sex companions](sex-pairs.md) | On later dates, keeping all companions at their earlier rates beat the update. | Sex and life stage gave identical forecasts in all nine cases with companions of both sexes. |
 | [T-213 Next marked turn](next-turn.md) | Only 35.8% of the delayed excess survived requiring adjacency by onset. | Separate starts already known by the last click. |
+| [T-124 · Reply adjacency audit](reply-adjacency.md) | Allowing intervening marks recovered 10.2% of the deficit, below the planned half. | Test the listener hypothesis on fresh synchronized tags with continuous coverage. |
 | [T-227 · Follow the caller’s earlier vertical pace](vertical-pace.md) | On 53 paired openings the five-second depth error rose from 0.28119 to 0.28250 m. | Separate shared motion before the first click from a later change by the second animal. |
 | [T-288 · Adult clicks predict contact with a calf](calf-contact.md) | Raising the chance of a new rubbing mark increased error on both test dates. | Match dive phase and distance, then verify contact independently. |
 | [T-216 · Regular activity on a second tag](regular-time.md) | Small gains against motion and feeding context lost to B history on two pairs. | Require measured range and enough low-activity minutes. |
