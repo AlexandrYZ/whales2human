@@ -52751,6 +52751,8 @@ Follow-up to [T-1866](../theories/current/tempo-agreement-scale.md) scoring lag 
 - Independent verifier: [experiments/tempo-agreement-windows/check.py](tempo-agreement-windows/check.py)
 - Report: [theories/current/tempo-agreement-windows.md](../theories/current/tempo-agreement-windows.md)
 
+[T-2936 · Can pulse-linked history reconstruct the missing direction of a coda?](bearing-from-voice/README.md) · [Result](../theories/failed/bearing-from-voice.md)
+
 ## Accent inside one clan
 
 [Page](../theories/current/accent-one-clan.md) · [Plan](accent-one-clan/plan.md) · [Second plan](accent-one-clan/plan-2.md) · [Saved output](accent-one-clan/results/)
