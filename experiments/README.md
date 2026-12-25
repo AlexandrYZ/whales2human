@@ -56412,7 +56412,7 @@ python -I experiments/recheck-bahamas-surfacing-risk-sets/score.py BEHAV.csv
 python -I experiments/recheck-bahamas-surfacing-risk-sets/check.py BEHAV.csv
 ~~~
 
-Under strict coverage the forward comparison contains 10/79 and 16/59 matched endpoints in the two encounters, with 0 returns in either arm. The lead has 21/79 and 29/59 matched endpoints. In case/control order the 2012 lead cells are [20, 0, 0, 1] and the 2013 cells are [28, 1, 0, 0]. The scorer can export the full private audit with `--cases PRIVATE_CASES.json`. Pass that file to the independent checker with `--against PRIVATE_CASES.json` to verify all 32 directional comparisons. No manual decisions after the input is supplied.
+Under strict coverage the forward comparison contains 10/79 and 16/59 matched endpoints in the two encounters, with 0 returns in either arm. The lead has 21/79 and 29/59 matched endpoints. Recipient Message coverage is absent at 58 forward and 61 lead issue times, compared with 10 and 6 covered issues without an ongoing dive listed. Both scripts report the per-tag Message coverage and split the exclusions. In case/control order the 2012 lead cells are [20, 0, 0, 1] and the 2013 cells are [28, 1, 0, 0]. The scorer can export the full private audit with `--cases PRIVATE_CASES.json`. Pass that file to the independent checker with `--against PRIVATE_CASES.json` to verify matched IDs, endpoint labels and exclusion counts in all 32 directional comparisons. No manual decisions after the input is supplied.
 
 ## T-2805 Chance summary
 

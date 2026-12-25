@@ -1,6 +1,7 @@
 """Independent direct recount using minute maps and ranked donor windows."""
 import argparse
 import csv
+from collections import Counter
 from datetime import datetime, timedelta
 from hashlib import sha256
 import json
@@ -61,7 +62,7 @@ def minute_maps(records, low, stop, shift, bridge):
     single = {tick: value[0] for tick, value in active.items()
               if len(value) == 1 and value[0][0] < tick and coverage.get(tick) is not None
               and coverage.get(tick) == coverage.get(value[0][0])}
-    return dives, coverage, single, history
+    return dives, coverage, single, history, active
 
 
 def pair_histories(left, right, history):
@@ -83,9 +84,10 @@ def end_label(row, issue, records, coverage):
 
 
 def recount(a, b, low, stop, offset):
-    ad, ac, aa, ah = a
-    bd, bc, ba, bh = b
+    ad, ac, aa, ah, _ = a
+    bd, bc, ba, bh, active = b
     cases = 0
+    failures = Counter()
     selected = []
     for exposure in ad:
         start, end, depth = exposure
@@ -93,14 +95,34 @@ def recount(a, b, low, stop, offset):
             continue
         cases += 1
         t = end + offset
-        if t not in ba:
+        if not low <= t < stop:
+            failures["issue_outside_band"] += 1
             continue
         if offset < 0:
             if aa.get(t) != exposure:
+                failures["a_not_ongoing_on_cue_dive"] += 1
                 continue
-        elif (ac.get(start) is None or ac.get(start) != ac.get(t)
-              or sum(row[1] == end for row in ad) > 1
-              or any(row != exposure and row[0] < end < row[1] for row in ad)):
+        else:
+            if ac.get(start) is None or ac.get(start) != ac.get(t):
+                failures["a_issue_coverage"] += 1
+                continue
+            if (sum(row[1] == end for row in ad) > 1
+                    or any(row != exposure and row[0] < end < row[1] for row in ad)):
+                failures["a_conflicting_cue"] += 1
+                continue
+        if t not in ba:
+            at_issue = active.get(t, [])
+            if t not in bc:
+                reason = "b_issue_coverage"
+            elif not at_issue:
+                reason = "b_no_ongoing_dive"
+            elif len(at_issue) > 1:
+                reason = "b_conflicting_dives"
+            elif at_issue[0][0] == t:
+                reason = "b_start_at_issue"
+            else:
+                reason = "b_dive_start_coverage"
+            failures[reason] += 1
             continue
         recipient = ba[t]
         candidates = []
@@ -119,7 +141,9 @@ def recount(a, b, low, stop, offset):
             c = rank[3]
             selected.append((end, t, c, donor[0], recipient[0], control[0],
                              end_label(recipient, t, bd, bc), end_label(control, c, bd, bc)))
-    return cases, selected
+        else:
+            failures["unmatched"] += 1
+    return cases, selected, failures
 
 
 def main():
@@ -141,25 +165,34 @@ def main():
             low, stop = base.toordinal() * 1440, (base + timedelta(days=duration)).toordinal() * 1440
             a, b = (minute_maps(records[tag], low, stop, index * shift, gap)
                     for index, tag in enumerate(tags))
+            for tag, track in zip(tags, (a, b)):
+                cover = track[1]
+                minutes = len(cover) - len(set(cover.values()))
+                print(f"{setting:7s} {year} {tag} Message coverage {minutes}/{stop - low} min "
+                      f"({minutes / (stop - low):.1%})")
             for arm, offset in (("post", 2), ("lead", -7)):
                 total = 0
                 endings = []
+                excluded = Counter()
                 for tag, case_a, case_b in ((tags[0], a, b), (tags[1], b, a)):
-                    candidates, rows = recount(case_a, case_b, low, stop, offset)
+                    candidates, rows, failures = recount(case_a, case_b, low, stop, offset)
+                    excluded.update(failures)
                     total += candidates
                     endings.extend(row[-2:] for row in rows)
                     if archived is not None:
                         primary = [row for row in archived if row["setting"] == setting and row["group"] == year
                                    and row["arm"] == arm and row["from"] == tag]
                         scored = [tuple(row[key] for key in fields) for row in primary if "case" in row]
-                        if candidates != len(primary) or set(rows) != set(scored) or len(rows) != len(scored):
+                        scorer_failures = Counter(row["failure"] for row in primary if "failure" in row)
+                        if (candidates != len(primary) or Counter(rows) != Counter(scored)
+                                or failures != scorer_failures):
                             raise AssertionError(f"Disagreement for {setting} {year} {arm} {tag}")
                         checks += 1
                 counts = [endings.count(pair) for pair in ((0, 0), (0, 1), (1, 0), (1, 1))]
                 print(f"{setting:7s} {year} {arm:4s} {len(endings):2d}/{total} matched; cells {counts}; "
-                      f"missing {len(endings) - sum(counts)}")
+                      f"missing {len(endings) - sum(counts)}; exclusions {dict(sorted(excluded.items()))}")
     if archived is not None:
-        print(f"Matched IDs and endpoint labels agree in all {checks} directional comparisons.")
+        print(f"Matched IDs, endpoint labels and exclusion counts agree in all {checks} directional comparisons.")
 
 
 if __name__ == "__main__":

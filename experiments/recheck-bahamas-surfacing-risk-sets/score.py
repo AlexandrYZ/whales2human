@@ -37,6 +37,8 @@ class Track:
         return any(left <= start <= end <= right for left, right in self.blocks)
 
     def ongoing(self, issue):
+        if not self.covers(issue, issue):
+            return None, "issue_coverage"
         active = [dive for dive in self.dives if dive.start <= issue < dive.end]
         if not active:
             return None, "no_ongoing_dive"
@@ -46,7 +48,7 @@ class Track:
         if dive.start == issue:
             return None, "start_at_issue"
         if not self.covers(dive.start, issue):
-            return None, "issue_coverage"
+            return None, "dive_start_coverage"
         return dive, None
 
     def history(self, current):
@@ -251,7 +253,11 @@ def main():
         for group, pair, start, end in GROUPS:
             lo, hi = minute(start + " 00:00"), minute(end + " 00:00")
             tracks = [build(raw[tag], lo, hi, index * shift, bridge) for index, tag in enumerate(pair)]
-            settings[group] = {"coverage_minutes": [sum(b - a for a, b in track.blocks) for track in tracks]}
+            coverage = {}
+            for tag, track in zip(pair, tracks):
+                minutes = sum(end - start for start, end in track.blocks)
+                coverage[tag] = {"minutes": minutes, "fraction": minutes / (hi - lo)}
+            settings[group] = {"message_coverage": coverage, "band_minutes": hi - lo}
             for arm, offset in DIRECTIONS.items():
                 combined, directions = [], {}
                 for index, tag in enumerate(pair):
