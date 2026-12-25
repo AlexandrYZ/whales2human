@@ -1,17 +1,21 @@
-# Does the quieter part of a turn follow an early or late coda?
+# T-2399 · Does the quieter part of a turn follow an early or late coda?
 
 [#2399](https://github.com/DenisSergeevitch/whales2human/pull/2399) · @ormeilu
 
-**No useful forecast on these recordings.** On 497 marked returns
+**The forecast was unsupported and the test was underpowered at the planned size.**
+On 497 marked returns
 the error rose 1.52% in development and 0.83% on later dates. Even
 predicting equal amounts of turning in both seconds beat both fits.
-This retires the forecast. We cannot rule out a smaller response or
+The simulation detected a planted effect of k = 0.5 in 67.7% of runs,
+below the required 80%. We cannot exclude an effect of that size or
 establish who heard the sound.
 
 2026-12-23 · @ormeilu with OpenAI Codex · exploratory extension of
 [T-642](../current/expected-turn.md) · [plan before scoring](../../experiments/listener-shift/plan.md)
 at `9261c2233` · [decisions](../../experiments/listener-shift/notes.md) ·
 [replay and credits](../../experiments/listener-shift/README.md)
+
+See the [movement and hunting guide](../current/listener-summary.md) for related tests.
 
 ## Two clocks
 
@@ -65,6 +69,9 @@ without history and 95 for spacing. No multiple returns, exact ties
 or missing follow-up remained at their respective screens. Of 906
 slots 409 had no marked return. These were never scored as silence.
 
+Zero beat both primary models on each panel. The percentages compare
+two fits that both did worse than predicting equal angular paths.
+
 The full development slope was +1.534 per unit of sign, the proposed
 direction. The 5% development improvement failed. Deleting a training
 group and refitting gave −3.48% to +0.83% development gain (group
@@ -90,15 +97,45 @@ Roles may merge callers. The table cannot verify direct paths, masking,
 attachment throughout shallow periods, changing range or what A was
 doing. A missed first click can change the sign. No proof of hearing.
 
+## Timing and classification checks added in review
+
+The competing-click screen compares each of the **three starts** with
+every click of every other row known by the decision, within 5 ms.
+Using every known click of each pattern as a centre instead removed 286
+competing pairs and left 318 and 54 returns. Gains were +0.96% and
+−6.52%. Zero still beat both models. In the original 497 returns, 131
+marks were within 0.10 s of the projection. Uncertainty in marking the
+first click could reverse their early/late labels.
+
+The planned decoy takes signs from the next chain of the same date,
+wrapping the last to the first. Reversing the direction gives −2.15%
+and +0.08%. See the [review replay](../../experiments/listener-shift/review.py).
+
 ## A lead that failed further checks
 
-After scoring, keeping just the first retained return in each chain
-helped against history by 5.32% and 7.01%. But zero still won
-(36.90 vs 63.07 and 34.23 vs 46.63). A simpler sign-only fit improved
-on zero by 2.58% and 3.79%. On the later panel, swapping the sign for
-one from the previous chain helped **more** (+4.14%). Removing 100b
-turned +3.79% into −17.64%. On earlier motion the simple rule gave
-+0.11% and −6.00%. Restricting the strict screen to far pulse spacing
+After scoring we kept just the first retained return in each chain
+(139 development, 26 later). Gains below compare the history model
+with and without the sign on these same cases.
+
+| First return per chain | Development gain | Later gain |
+| --- | ---: | ---: |
+| Original history | +5.32% | +7.01% |
+| Motion ending before the band | +3.41% | +11.28% |
+| Predict earlier motion with the future sign | +4.66% | −3.91% |
+| Use signs from the next chain | −0.10% | +3.10% |
+
+The development gain for motion **before** the cue nearly matches the
+gain afterwards. That weakens a response interpretation. On the original
+history comparison, zero beat both models again (36.90 vs 66.62 and
+63.07 in development, 34.23 vs 50.15 and 46.63 later).
+
+A separate sign-only fit improved on zero by 2.58% and 3.79%. Its
+original decoy took signs from the **previous** chain, gaining −2.15%
+and +4.14%. The next-chain version gave −2.42% and +6.66%. Both
+decoys did better later than the real sign. Removing 100b turned +3.79%
+into −17.64%. On earlier motion the simple rule gave +0.11% and −6.00%.
+
+Restricting the strict screen to far pulse spacing
 left 81 and 14 cases with gains −5.23% and +0.51%, a negative slope
 and only two late arrivals in the later panel. None replaces the primary.
 
@@ -107,7 +144,10 @@ slope gate detected a planted offset of ±0.5 noise units in 67.7%
 (Wilson 95% 64.7–70.5%), below the 80% sensitivity target. The null
 passed in 1.1% (0.6–2.0%). At ±0.25 and ±1 the rates were 19.3%
 and 98.3%. Each chain and each observation received separate unit
-Gaussian noise. This only tests the development gate. In a separate
+Gaussian noise. That simplification misses the large differences in
+movement across dates, such as the zero errors of 304.71 on 078a and
+4.86 on 103a. This checks only the development gate and falls short
+of the planned sensitivity. In a separate
 constructed example an unobserved shared state set the sign and
 shifted both movements by ±1 without a response. Both past and future
 passed in 967/1,000 simulations. Even a high score can be misleading.

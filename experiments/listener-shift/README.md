@@ -16,6 +16,7 @@ python3 -IB experiments/listener-shift/run.py "$ROOT" "$NORWAY" inventory
 python3 -IB experiments/listener-shift/run.py "$ROOT" "$NORWAY" score
 python3 -IB experiments/listener-shift/check.py "$ROOT"
 python3 -IB experiments/listener-shift/test_shift.py "$ROOT"
+python3 -IB experiments/listener-shift/review.py "$ROOT"
 ```
 
 * ROOT/retag.csv from [S19A](../../SOURCES.md#s19a-retagged-deployment),
@@ -47,6 +48,13 @@ both new implementations. They share inputs and the 114b repair.
 row by row and errors by panel. Without ROOT it runs synthetic tests
 only. Source assignment and sensor validity were not independently
 reannotated. No original data are included.
+
+The [review checks](review.py) reuse the scorer. Expect 131 returns
+within 100 ms of the projected start and 318 + 54 retained under the
+all-click reading. For first returns compare the lines first-preband,
+first-placebo and first-decoy in the original score output.
+The primary forecast lacked support. Detection at the planned k = 0.5
+was 67.7% against the required 80%, so the test was underpowered.
 
 ## Coverage
 

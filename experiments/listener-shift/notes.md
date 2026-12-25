@@ -1,6 +1,8 @@
-# Decisions before movement scoring · 2026-12-23
+# Decision record · 2026-12-23
 
-After [the plan](plan.md) and inventory, before Y. There were 430 and
+The [plan](plan.md) is the first commit. These notes describe the
+decisions recorded with the scorer. The commit order alone cannot
+establish whether the outcome had already been seen. There were 430 and
 67 signed arrivals. The simulated k=0.5 gate detected 677/1000, below
 800. The data cannot exclude this effect with the planned sensitivity.
 Proceed to report the predictive errors without changing any threshold.
@@ -62,3 +64,15 @@ The post hoc single-coefficient model on first returns beat zero in
 both panels (MSE 35.95 and 32.94). Check the same rule by date, before
 the cue, with the original decoy and under the grouped omissions. Report
 all. These follow-ups reuse the outcomes that suggested them.
+
+
+## Review checks · 25 December 2026
+
+The original five-millisecond test checks only the starts of the three
+patterns against every available click from other rows. The primary
+decoy borrows from the next chain within date. For unequal lengths
+target index j takes donor index floor(j × donor size / target size),
+zero-based. The first-return sign-only decoy used the previous chain.
+[review.py](review.py) checks the alternative reading of the centres
+and both opposite donor directions, keeping the original comparisons.
+These checks followed review. No original plan or score was replaced.
