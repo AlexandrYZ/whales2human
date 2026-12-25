@@ -41,3 +41,12 @@ The published test of "down or up together" had two parts. The second, more alik
 - **A. The published test without doubtful days**, 2017-2018 and 2019-2020. It **holds** if the interval is above 0 **and** the score is above 95% of 100 draws with second whales from three days away or more. What is usual at a depth is taken from the kept days only.
 - **B. The season in which we had found it, 2018-2019.** It had no part in the first step. Doubtful are 10 of 33 days with 24% of the weight. **Prediction: without them the score falls, lower than after 95% of random choices of days with as much weight.** If it does, other animals carry a good part of this likeness in all seasons. If not, the first step may be luck, and we say so. The lander that moved in autumn 2019 has its [corrected tracks](https://github.com/DenisSergeevitch/whales2human/pull/2968) here.
 - **Without a vote:** the doubtful days alone, second whales 0.2 to 1.5 hours away, widened intervals.
+
+## Outcome of the second step, 25 December 2026, 17:07 UTC
+
+Scored once with the program of 0afb2362572 ([output](updown.txt)).
+
+- **A does not hold:** +0.063 (+0.004 to +0.135), and 95% of draws with whales three days away lie below +0.080.
+- **B came out as foretold, narrowly:** from +0.187 to +0.124, as low after 4.2% of random choices of days. Our limit was 5%.
+
+**Looked at afterwards, 17:20 UTC, no vote:** with the shape, vertical and lean of the recorders by @lemonleks the test A holds, +0.137 (+0.053 to +0.256) against +0.111 ([output](updown-vertical.txt)). We had written "taken back" on our pages by then and changed it to "undecided" before the pull request was opened.

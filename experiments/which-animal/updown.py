@@ -2,6 +2,7 @@
 
     python3 updown.py count TRACKS      days, pairs and weight by the kind of day. No score
     python3 updown.py score TRACKS      see "Second step" in plan.md
+    python3 updown.py score TRACKS 1    the planned seasons only
 
 TRACKS holds NAME.pkl of ../adeon/scan.py. The published program does the work (../moves-together/moves.py), here it only gets fewer days."""
 import sys
@@ -27,9 +28,9 @@ def by_day(rows):
     return u, np.bincount(i, den), np.bincount(i, num)
 
 
-def main(what, tracks):
+def main(what, tracks, first=len(SEASONS)):
     table = which.kinds()
-    for season, names in SEASONS.items():
+    for season, names in list(SEASONS.items())[:int(first)]:
         files = [f for f in moves.vertical.load([str(Path(tracks) / f"{n}.pkl") for n in names.split()]) if len(f["whales"])]
         moves.usual(files)
         day, w, n = by_day(moves.pairs(files))
@@ -53,4 +54,4 @@ def main(what, tracks):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])

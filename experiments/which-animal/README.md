@@ -1,14 +1,15 @@
-# Were they sperm whales? One of our four likenesses does not hold without the days of other animals
+# Were they sperm whales? One of our four likenesses leans on days of other animals and is no longer sure
 
 Owner @abarsegov, with a Claude Code agent. [Plan](plan.md) public in `7fa5c992ee9` before any score by kind of day, its second step in `0afb2362572` before those scores. 25 December 2026.
 
 We found that sperm whales that hunt within the same hours go the same way, at a similar depth, with a similar click pace, and tend to go down or up together. We told species by rhythm and pitch only. Pilot whales hunt with clicks too and travel in tight groups. **So we asked each finding: does it need the days when other animals were probably there?**
 
 - **Course, depth, click pace and "side by side" do not need them.** Ten scores hardly move. At Cape Hatteras there is no such day.
-- **"Down or up together" does. The planned test no longer holds without those days:** +0.06 (0.00 to 0.14), where whales three days apart reach +0.08 by chance. Published was +0.15 (0.06 to 0.30).
+- **"Down or up together" leans on them.** Without those days our planned test no longer holds: +0.06 (0.00 to 0.14), where whales three days apart reach +0.08 by chance. Published was +0.15 (0.06 to 0.30).
 - **The other season says the same.** We foretold that the likeness would fall in 2018-2019 as well, by more than chance. It did, from +0.19 to +0.12, just past our limit (4.2%, limit 5%). There something is left, above 0 and above whales of other days, but that is the season in which we had found it, and widened for few days it reaches 0 too.
+- **But it holds with another person's vertical of the recorders:** +0.14 (0.05 to 0.26), chance +0.11. Nobody knows which vertical is right. So "down or up" is **undecided**, neither shown nor refuted.
 
-This says nothing new about what whales do. It takes one sentence back and makes the others safer.
+This says nothing new about what whales do. It makes one sentence unsure and the others safer.
 
 ## Which days
 
@@ -52,11 +53,12 @@ The sums above cannot say whether whales of other days are as much alike. So the
 | Whales 0.2 to 1.5 hours apart | +0.06 | +0.02 |
 | Doubtful days alone | +1.37 (0.18 to 2.67), 11 days | +0.39 (0.13 to 1.18), 10 days |
 | So low after random days | none of 2,000 | 4.2% |
-| **Verdict** | **not held any more** | **falls as foretold** |
+| **Verdict by our plan** | **not held any more** | **falls as foretold** |
 
+- **With another vertical it holds.** @lemonleks worked out the shape, vertical and lean of each recorder by a method of their own, and we have [made the tracks again with it](https://github.com/DenisSergeevitch/whales2human/pull/3016). We asked this after both steps, so it had no vote ([output](updown-vertical.txt)). Without doubtful days the published test gives **+0.14 (0.05 to 0.26)**, whales three days apart +0.11, on 742 pairs. All days gave +0.20. A third is lost here and not half. So low after random days: 2 of 2,000. The echoes do not tell which vertical is better.
 - **It is not one day.** Without the heaviest, 3 May 2020, the score is +0.12, and without either of the next two +0.13 and +0.14 ([output](after.txt)). It takes several.
 - **Both signs count.** In the planned seasons mostly the days on which JASCO marks pilot whales make the difference, in 2018-2019 those without pulses.
-- **An hour apart hardly anything is left either.** So the whales of an hour do not surely share whether they are going down or up.
+- **An hour apart hardly anything is left either,** +0.06 and +0.02, or +0.07 with the other vertical. So the whales of an hour do not surely share whether they are going down or up.
 
 **Why these days?** Three ways, and we cannot choose. The animals are pilot whales, which dive in groups and faster: movements up and down are half as large again on these days in the planned seasons, but not in 2018-2019. Or they are sperm whales that move together while pilot whales are near: on 28 April 2018 JASCO marks both. Or our depths are poor there, since they need an echo, and clicks of other animals can be matched wrongly.
 
@@ -83,6 +85,7 @@ The second step needs the tracks of [`scan.py`](../adeon/scan.py), which are too
 
 ```sh
 python3 updown.py score TRACKS         # three minutes
+python3 updown.py score TRACKS 1       # with the tracks of ../upright/tracks.py from #3016
 python3 after.py TRACKS
 ```
 
