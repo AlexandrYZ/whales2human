@@ -1476,6 +1476,10 @@ The post hoc script counts 5836, 34194, 37796 and 5836 shifts
 respectively matching or beating the observed gain out of 144144.
 
 
+## T-2902 · Can a warning of the last two clicks locate the exact end?
+
+[T-2902 · Can a warning of the last two clicks locate the exact end?](closing-as-cut/README.md) · [Result](../theories/failed/closing-as-cut.md)
+
 ## T-2076: between-unit catalogue and acoustic overlap
 
 [Plan](between-unit-overlap-plan.md) · [Result](../theories/failed/unit-overlap.md) ·
