@@ -1,6 +1,6 @@
-# NEW · Does a whale's click tell what the sea floor is made of?
+# T-2959 · Does a whale's click tell what the sea floor is made of?
 
-25 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [PR to follow](https://github.com/DenisSergeevitch/whales2human/pulls/Tenischev) · [Plan](../../experiments/seabed-copy/plan.md) · [Replay](../../experiments/README.md#what-the-copy-of-a-click-tells-about-the-sea-floor)
+25 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [#2959](https://github.com/DenisSergeevitch/whales2human/pull/2959) · [Plan](../../experiments/seabed-copy/plan.md) · [Replay](../../experiments/README.md#what-the-copy-of-a-click-tells-about-the-sea-floor)
 
 **Undecided.** A microphone 10 m above the bottom hears each click of a sperm whale twice within a few thousandths of a second: straight, and off the sea floor. From this second one, the copy, we said for twelve places whether the ground is mud or rock. All of it was online before we opened any map. Then we looked the ground up. The stronger the copy, the harder the ground, but only by a little: +0.51, where 1 is a perfect order and 0 is none. Chance does as well in 5.5 of 100 tries, and the plan allowed 5.
 
@@ -19,7 +19,7 @@ There is a use for it. The copy tells at what angle the sound came in. The echo 
 ## The idea, step by step
 
 1. The copy travels a little further than the click. From a whale straight above it comes 13.3 ms late, from one far away hardly late at all. **So its delay is the angle.**
-2. Rock and sand carry sound faster than water. For sound that comes in flat they are a mirror. At steep angles they still send back a third to a half of its height.
+2. Rock and sand carry sound faster than water. For sound that comes in flat they are a mirror. At steep angles they still send back a quarter of its height or more.
 3. Soft mud is heavier than water, but sound is a little slower in it. Then something odd happens. At flat angles the copy is upside down. At one angle nothing comes back at all. At steeper angles a little comes back, a twentieth of the height, the right way up.
 4. **So the height of the copy at steep angles, and which way up it is, should tell the ground.** The [plan](../../experiments/seabed-copy/plan.md#the-equation) has the equation and its table.
 
