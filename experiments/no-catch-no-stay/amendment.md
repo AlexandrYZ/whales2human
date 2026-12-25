@@ -27,3 +27,7 @@ Extra checks, all printed:
 600 made-up seas per case, now with all Norwegian dates, the corrected Dominica and the wider interval. New worlds: a link that differs between dates (sd 0.5 of the log hazard) around none and around a doubling, and buzzes that stop three minutes before the climb because the whale has already decided (this one shows how much of a yes could come from that, and has no limit to pass). Required in Norway: a doubling found in 80%, also when the link differs between dates; at most 5% false in each direction in rival worlds. A cell within sampling error above 5% is run again with 3,000 worlds, and that run counts. We also print how often "no doubling and no halving" comes out when there is no link. If Norway misses the limits, the new dates are not scored.
 
 **This is the last look.** Whatever comes out is reported. No further Norwegian table with buzzes and depth is known to us.
+
+## Gate passed, 25 December 2026, before the second score
+
+[Output](gate.txt). Norway: a doubling is found in 98% of worlds, in 90% if the link differs between dates, in 85% if one buzz minute in five is missing. No rival world is above 5% in either direction. "No doubling and no halving" comes out in 91% of worlds without a link and in 1 to 3% of worlds with a doubling (14% if one buzz minute in five is missing). A link of ×1.5 is found in 61%. Dominica alone finds a doubling in 72% and is reported beside it.
