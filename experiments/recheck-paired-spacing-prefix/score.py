@@ -174,6 +174,9 @@ def relate(b, full, prefix, pair, visible, limit):
         ),
         "full_wearer_credit": {tag: bool(rows) for tag, rows in old_wearers.items()},
         "prefix_wearer_credit": {tag: bool(rows) for tag, rows in wearers.items()},
+        "full_only_wearer_credit_lines": {
+            tag: rows for tag, rows in old_wearers.items() if not wearers[tag]
+        },
     }
 
 
@@ -185,6 +188,10 @@ def evaluate(tags, limit, start_credit=False):
         pair = Pair(tags[x], tags[y], offset)
         full = pair.snapshot(pair.marks.keys(), limit)
         full_states, graph, exclusions, _, _ = full
+        late = max(max(mark.start, mark.end or mark.start) for mark in pair.rows)
+        late_visible = pair.visibility(pair.rows[0], late, late, True)
+        if pair.snapshot(late_visible, limit) != full:
+            raise AssertionError("All-marks comparator changed")
         baselines[date] = (len(graph), len(full_states),
                            dict(Counter(exclusions.values())))
         classes = defaultdict(set)
@@ -218,8 +225,6 @@ def evaluate(tags, limit, start_credit=False):
                 if state != reference or incident_rejected:
                     diagnostics[key] = relate(b, full, snapshot, pair, visible, limit)
             nominal = states[str(nominal_a.normalize())]
-            if pair.snapshot(set(pair.marks), limit) != full:
-                raise AssertionError("All-marks comparator changed")
             records.append({
                 "date": date, "tag": b.tag, "line": b.line, "full": reference,
                 "nominal": nominal, "states": states, "diagnostics": diagnostics,

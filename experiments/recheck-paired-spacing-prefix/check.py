@@ -40,8 +40,7 @@ def index_matches(left, right, offset):
             continue
         for j in by_count[len(intervals)]:
             other = right[j]
-            discrepancy = max(map(abs, map(lambda ab: ab[0] - ab[1],
-                                           zip(intervals, other[2]))))
+            discrepancy = max(abs(a - b) for a, b in zip(intervals, other[2]))
             if discrepancy > F(".002000000001"):
                 continue
             if wearer and other[3]:
@@ -101,7 +100,7 @@ def select(rows, cutoff, start_credit):
     return visible
 
 
-def check_case(engine, left, right, offset, tag, primary_rows, limit, start_credit):
+def check_case(left, right, offset, tag, primary_rows, limit, start_credit):
     timing, self_coda = index_matches(left, right, offset)
     full = reconstruct(left, right, timing, self_coda, limit)
     labels = defaultdict(set)
@@ -195,7 +194,7 @@ def main():
                               if end is not None and outside and len(gaps) == 4}
             if {row["line"] for row in by_date} != expected_lines:
                 raise ValueError(f"Opportunity denominator disagrees on {date}")
-            totals.update(check_case(engine, left, right, F(offset), left | right, by_date,
+            totals.update(check_case(left, right, F(offset), left | right, by_date,
                                      F(raw_limit), start_credit))
         checks = mutate_future(engine, marks, rows, decimal_limit, start_credit)
         print(raw_limit, start_credit, dict(totals), "future-mutated opportunities", checks)

@@ -8,7 +8,7 @@ The forecast under audit was a five-second change in B tag depth after one secon
 
 ## Sources and groups
 
-Read only the [S19A ledger-pinned Assayag et al. annotation CSV](../../SOURCES.md#s19a-retagged-deployment), SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856. DSWP collected the observations. The data license is unclear. Cite the original, keep the input and any per-call audit trail private, and publish counts and original code. Use the same already examined 2015 deployment dates as [T-2670](https://github.com/DenisSergeevitch/whales2human/pull/2670), T-2913 and T-2915. Keep all views including overlapping S01 views together by date. No fit or holdout.
+Read only the [S19A ledger-pinned Assayag et al. annotation CSV](../../SOURCES.md#s19a-retagged-deployment), SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`. DSWP collected the observations. The data license is unclear. Cite the original, keep the input and any per-call audit trail private, and publish counts and original code. Use the same already examined 2015 deployment dates as [T-2670](https://github.com/DenisSergeevitch/whales2human/pull/2670), T-2913 and T-2915. Keep all views including overlapping S01 views together by date. No fit or holdout.
 
 | Date | Tag X | Tag Y | Published Y-minus-X seconds |
 | --- | --- | --- | ---: |
