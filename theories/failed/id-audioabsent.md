@@ -9,3 +9,7 @@ Profile ranks members higher in 77.13% of comparisons by date. After removing mi
 Exploratory analysis of reused recordings. Related work [#2144](https://github.com/DenisSergeevitch/whales2human/pull/2144) · [#2534](https://github.com/DenisSergeevitch/whales2human/pull/2534) · [#2539](https://github.com/DenisSergeevitch/whales2human/pull/2539).
 
 [Plan](../../experiments/id-audioabsent-plan.md) · [Evidence and replay](../../experiments/id-audioabsent.md)
+
+## Sensitivity to tied click alignments
+
+[#2993](https://github.com/DenisSergeevitch/whales2human/pull/2993) · @alitsvin with Codex · Five consistent timing rules gave 440 to 638 correct offers and zero wrong names on 1,753 reused comparisons. One historical alignment change can reverse a refusal under two rules. The original rule needs at least five changes. Both failures involve the same query. [Exact minima](../../experiments/id-fineminimal.md) · [Calibration check](../../experiments/id-finedeviation.md)
