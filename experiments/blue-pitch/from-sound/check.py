@@ -86,7 +86,8 @@ for mine, least in (("mine9", 0), ("mine12", 12)):
         shared = M[M.my_score >= least]
         one = (shared["my_" + point] - shared.author_pitch).median()
         far = [", ".join(f"{a} {b:+.2f}" for a, b in (d - c).items() if abs(b) > 0.25) or "none" for c in (one, d.mean())]
-        print(f"  {'looser' if least == 0 else 'strict'} list, {point:6s} {len(q)} hours, slope of mine minus the author's {slope(d)}; years more than 0.25 Hz off after the constant of single calls ({one:+.2f}): {far[0]}; after the mean difference ({d.mean():+.2f}): {far[1]}")
+        own = pooled(f"{mine}_{point}", mine + "_calls")
+        print(f"  {'looser' if least == 0 else 'strict'} list, {point:6s} {len(q)} hours, own slope {slope(own)}, slope of mine minus the author's {slope(d)}; years more than 0.25 Hz off after the constant of single calls ({one:+.2f}): {far[0]}; after the mean difference ({d.mean():+.2f}): {far[1]}")
 
 # ---------- no finder ----------
 S = table("spectrum.csv")
@@ -157,6 +158,8 @@ for name, parts in (("mine, looser list", ("mine_9_12", "mine_12up")), ("author'
         open_ones = q[q.verdict.isin(["cannot_tell", "no majority"])]
         yes = (q.assign(here=q.here | q.index.isin(open_ones.index)).groupby(["year", "source"]).here.mean().unstack()[list(parts)] * n).sum().sum() / n.sum().sum()
         print(f"  {name}: {len(open_ones)} picture without a clear majority; counted as no {(w[list(parts)] * n).sum().sum() / n.sum().sum():.2%}, counted as yes {yes:.2%}")
+        v = q.assign(k=q.verdict.isin(["here", "elsewhere"])).groupby(["year", "source"]).k.mean().unstack()[list(parts)]
+        print(f"  {name}: not confirmed {(~q.here).sum()} of {len(q)}: " + ", ".join(f"{b} {a}" for a, b in q.verdict[~q.here].value_counts().items()) + f"; with a B call elsewhere in the picture counted as confirmed too: {(v * n).sum().sum() / n.sum().sum():.2%}, strict list {q.verdict[q.source == 'mine_12up'].isin(['here', 'elsewhere']).sum()} of {(q.source == 'mine_12up').sum()}")
         print(f"  mine, strict list alone: {q[q.source == 'mine_12up'].here.sum()} of {(q.source == 'mine_12up').sum()} = {q[q.source == 'mine_12up'].here.mean():.1%}, weighted by the calls of each year {(w['mine_12up'] * n['mine_12up']).sum() / n['mine_12up'].sum():.2%}")
 q = R[R.here & R.source.isin(["mine_9_12", "mine_12up", "author_2_3", "author_3up"])]
 near = q.sort_values(["date", "second_of_day"])
@@ -184,7 +187,8 @@ print("not here:", "; ".join(f"row {r.row} {r.source_file} {r.start_s:.0f} s, st
 M["hour"] = M.second_of_day // 3600
 rng = np.random.default_rng(0)
 more = M.groupby(["date", "hour"]).date.transform("size") > 1
-once = M.groupby(["date", "hour"]).author_pitch.transform(lambda v: np.roll(v.to_numpy(), 1))
+once = M.groupby(["date", "hour"]).author_pitch.transform(lambda v: np.roll(v.to_numpy(), 1))  # the row before, not in order of time
+intime = M.sort_values(["date", "second_of_day"]).groupby(["date", "hour"]).author_pitch.transform(lambda v: np.roll(v.to_numpy(), 1)).reindex(M.index)
 print(f"\n{len(M):,} calls on both lists = {len(M) / U.author2_calls.sum():.0%} of the author's and {len(M) / U.mine9_calls.sum():.0%} of mine; of mine by year",
       ", ".join(f"{a} {b:.0%}" for a, b in (M.groupby("year").size() / U.groupby("year").mine9_calls.sum()).items()))
 print("  of the author's by year", ", ".join(f"{a} {b:.0%}" for a, b in (M.groupby("year").size() / U.groupby("year").author2_calls.sum()).items()))
@@ -192,7 +196,7 @@ for col in ("my_start", "my_middle"):
     x = M[col] - M.author_pitch
     c = x.median()
     mixed = [((M[col] - M.groupby(["date", "hour"]).author_pitch.transform(lambda v: rng.permutation(v.to_numpy())) - c)[more].abs() <= 0.5).mean() for _ in range(20)]
-    print(f"  {col}: {-c:.2f} Hz below the author's pitch; after that one constant {(x.sub(c).abs() <= 0.5).mean():.1%} within 0.5 Hz (author's calls of the same hour mixed up, a call may keep its own: {np.mean(mixed):.1%}; every call with the one before it: {((M[col] - once - c)[more].abs() <= 0.5).mean():.1%}; {(~more).sum()} calls alone in their hour left out); by year",
+    print(f"  {col}: {-c:.2f} Hz below the author's pitch; after that one constant {(x.sub(c).abs() <= 0.5).mean():.1%} within 0.5 Hz (author's calls of the same hour mixed up, a call may keep its own: {np.mean(mixed):.1%}; every call with another of its hour, the row before it in the table: {((M[col] - once - c)[more].abs() <= 0.5).mean():.1%}, the call before it in time: {((M[col] - intime - c)[more].abs() <= 0.5).mean():.1%}; {(~more).sum()} calls alone in their hour left out); by year",
           ", ".join(f"{a} {-b:.2f}" for a, b in x.groupby(M.year).mean().items()))
 e = M.my_middle + rng.normal(0, 0.38, len(M))  # the middle pitch made as inexact as the start pitch (0.40 against 0.13 Hz for planted calls)
 x = e - M.author_pitch

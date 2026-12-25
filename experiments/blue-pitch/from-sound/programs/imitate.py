@@ -25,7 +25,8 @@ if sys.argv[2]!='sum':slide(float(sys.argv[2])).to_csv(f'data/imitate_{sys.argv[
 print('shape, Hz below the start',dict(zip(kn,g.round(2).tolist())),'| calls',len(q));b=q[COL];H=q.assign(p=b).groupby(['date','hour']).p;k=H.transform('size')>1
 print('chance: the published pitch of another shared call of the same hour;',int((~k).sum()),'calls that are alone in their hour are left out')
 rng=np.random.default_rng(1584);print('  first version, a call could keep its own pitch (random order in the hour, seed 1584):',share((H.transform(lambda v:rng.permutation(v.values))-b)[k]))
-print('  second version, every call gets the pitch of the one before it in the hour:',share((H.transform(lambda v:np.roll(v.values,1))-b)[k]))
+print('  second version, every call gets the pitch of another call of its hour, the row before it in our table (not in order of time):',share((H.transform(lambda v:np.roll(v.values,1))-b)[k]))
+o=q.assign(p=b).sort_values(['date','hour','day_s']);print('  the same with the call before it in time:',share((o.groupby(['date','hour']).p.transform(lambda v:np.roll(v.values,1)).reindex(q.index)-b)[k]))
 for dur in(8,3):
     v=pd.read_csv(f'data/imitate_{dur}.csv',index_col=0).pitch;x=v-b;print(f'\none shape of {dur} s against the published pitch: as it comes, {share(x)}\n  after taking off the median difference of {x.median():+.1f} Hz, {share(x-x.median())}')
     for c in('chirp_hz','mid_hz'):
