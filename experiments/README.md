@@ -645,6 +645,14 @@ Run `python3 -I experiments/dive-trend/check.py` with NumPy and SciPy.
 Expect `OK` without recordings. Replaying the three panels gives upper
 tails .14904, .19142 and .00002 under the specified order model.
 
+## T-2863 · Issue a departure forecast from the past
+
+[Results](../theories/current/dive-risk.md) · [plan](dive-risk/plan.md) · [replay and inputs](dive-risk/README.md#replay)
+
+Run `python3 -I experiments/dive-risk/check.py` with NumPy and SciPy.
+Expect `clock OK` and 17 versus 470 alarms on the same constructed
+surface observations. Replaying T-1577 finds 457 pending moments.
+
 ## T-2524 Second voice
 
 [Result](../theories/current/second-voice.md) · [plan](second-voice/plan.md) · [program](second-voice/second_voice.py), [score](second-voice/output.txt), [made-up worlds](second-voice/synth.txt) · [our second count](second-voice/check.py), [output](second-voice/check.txt) · after the score: [direction and marks](second-voice/after.py), [output](second-voice/after.txt), [pulse interval from the sound](second-voice/after2.py), [output](second-voice/after2.txt) · [review by a second agent](second-voice/review_check.py), [output](second-voice/review_check.txt).
