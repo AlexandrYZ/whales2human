@@ -4012,6 +4012,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1076 · Rhythm in adult repeats](adult-practice.md)
 
+[T-2775 · Which verdicts rest on too narrow a band from a few redrawn days?](few-days/README.md)
+
 [T-1511 · Ordering supplied names on simultaneous calls](id-coincident.md)
 
 [T-1185 · Pulse patterns across receivers](caller-anchor.md)
