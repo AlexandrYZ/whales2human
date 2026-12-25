@@ -4,13 +4,14 @@ Looked at after the result of hawaii_center.py, to check a point raised by
 @sergey-nechaev in #433. No score of that program is changed here.
 
   hawaii_phones.py files FOLDER OUT [filename ...]   whole FLACs -> two tables
-  hawaii_phones.py dates FOLDER OUT                  first 20 MB of 33 FLACs -> one table
+  hawaii_phones.py dates FOLDER OUT [seconds]        first 20,000,000 bytes of 33 FLACs -> one table (4 s)
   hawaii_phones.py july16 FOLDER                     the three July 16 FLACs -> delay at 500 kHz, bursts
   hawaii_phones.py summary                           the numbers of the page, from the tables
 """
 
 from collections import Counter
 import csv
+from hashlib import sha256
 from pathlib import Path
 import sys
 
@@ -27,7 +28,7 @@ BAND = butter(3, [3000, 20000], btype="bandpass", fs=500000, output="sos")
 OFF = {"off10": 0.10, "off15": 0.15, "off20": 0.20}
 FILES = "file tests level1 level2 level3 level4 level5 level6 start1 start2 start3 start4 start5 start6 leak12 leak13 leak23 quiet_cells part_of_3_on_2 part_of_2_on_3".split()
 TESTS = "file time_s lag12 lag14 lag46 phone3 phone5 size1 size3 size3_at_zero off10 off15 off20 off15_late".split()
-DATES = "file generation channels quiet_cells level1 level2 level3 level4 level5 level6 leak12 leak13 leak23 other_leaks".split()
+DATES = "file generation channels quiet_cells level1 level2 level3 level4 level5 level6 leak12 leak13 leak23 pooled12 pooled13 pooled23 other_leaks".split()
 
 
 def products(y):
@@ -50,6 +51,16 @@ def level(s):
 def leak(s, i, j):
     """Correlation of two phones at zero delay in the typical quiet cell."""
     return float(np.median(s[:, i, j] / np.sqrt(s[:, i, i] * s[:, j, j])))
+
+
+def pooled(s, i, j):
+    """The same with all quiet cells added up, so a few strong cells can decide it."""
+    b = s.sum(axis=0)
+    return float(b[i, j] / np.sqrt(b[i, i] * b[j, j]))
+
+
+def pins(name):
+    return dict(reversed(r.split()) for r in (HERE / name).read_text().splitlines())
 
 
 def size(ref, other, t, lags):
@@ -88,16 +99,18 @@ def whole(path, row):
     return line, tests
 
 
-def start(path, row):
-    """The first 4 s of a file cut off by a byte range."""
+def start(path, row, pin, seconds):
+    """The first seconds of a file cut off by a byte range."""
+    if sha256(path.read_bytes()).hexdigest() != pin:
+        raise ValueError(f"SHA-256 mismatch: {path.name}")
     with sf.SoundFile(path) as f:
-        x = f.read(2000000, dtype="int16").T.astype(float)
-    if len(x) not in (3, 6) or x.shape[1] != 2000000:
+        x = f.read(500000 * seconds, dtype="int16").T.astype(float)
+    if len(x) not in (3, 6) or x.shape[1] != 500000 * seconds:
         raise ValueError("Unsupported format, abstain")
     s = products(sosfilt(BAND, x))[1:]
     q = quiet(s)
     pairs = {f"{i + 1}{j + 1}": round(leak(s[q], i, j), 3) for i in range(len(x)) for j in range(i + 1, len(x))}
-    front = [pairs.pop(k) for k in ("12", "13", "23")]
+    front = [pairs.pop(k) for k in ("12", "13", "23")] + [round(pooled(s[q], *p), 3) for p in ((0, 1), (0, 2), (1, 2))]
     other = " ".join(f"{k}:{v}" for k, v in pairs.items() if abs(v) >= 0.1)
     levels = [*level(s).round(1), "", "", ""][:6]
     return [row["file"], row["generation"], len(x), int(q.sum()), *levels, *front, other or "none"]
@@ -180,28 +193,31 @@ def summary():
     print("Sampled dates with a leak:")
     for a, b, name in (("20170714", "20170715_12", "14 July to 15 July 12:00"), ("20170715_12", "20170802", "15 July 18:00 to 1 August"), ("20170802", "20170825", "11 to 24 August"), ("20170825", "20170901", "27 to 30 August")):
         part = [r for r in dates if a <= r["file"][5:20] < b]
-        hit = [r for r in part if max(abs(float(r[k])) for k in ("leak12", "leak13", "leak23")) >= 0.1]
-        print(f"  {name}: {len(hit)} of {len(part)}; other phones:", [(r["file"][5:20], r["other_leaks"]) for r in part if r["other_leaks"] != "none"])
+        hit, hit_pooled = (sum(max(abs(float(r[k + p])) for p in ("12", "13", "23")) >= 0.1 for r in part) for k in ("leak", "pooled"))
+        print(f"  {name}: {hit} of {len(part)}, with the quiet cells pooled {hit_pooled}; other phones:", [(r["file"][5:20], r["other_leaks"]) for r in part if r["other_leaks"] != "none"])
 
 
 if __name__ == "__main__":
     mode, args = sys.argv[1], [Path(a) for a in sys.argv[2:]]
     if mode == "files":
         every = {r["filename"]: r for r in manifest() + rows()}
-        pins = dict(reversed(r.split()) for r in (HERE / "hawaii-center.sha256").read_text().splitlines())
-        assert set(pins) == set(every)
+        pin = pins("hawaii-center.sha256")
+        assert set(pin) == set(every)
         for name in [a.name for a in args[2:]] or sorted(every, key=lambda n: n[5:]):
-            if check(args[0] / name, every[name]) != pins[name]:
+            if check(args[0] / name, every[name]) != pin[name]:
                 raise ValueError("SHA-256 mismatch")
             line, tests = whole(args[0] / name, every[name])
             append(args[1] / "hawaii-phones.tsv", FILES, [line])
             append(args[1] / "hawaii-phones-tests.tsv", TESTS, tests)
     elif mode == "dates":
-        lines = [start(args[0] / r["file"], r) for r in table("hawaii-phones-dates.tsv")]
+        pin, seconds = pins("hawaii-phones-dates.sha256"), int(str(args[2])) if args[2:] else 4
+        lines = [start(args[0] / r["file"], r, pin[r["file"]], seconds) for r in table("hawaii-phones-dates.tsv")]
         append(args[1] / "hawaii-phones-dates.tsv", DATES, lines)
     elif mode == "july16":
         for r in manifest():
             if r["filename"][5:13] == "20170716":
+                if check(args[0] / r["filename"], r) != pins("hawaii-center.sha256")[r["filename"]]:
+                    raise ValueError("SHA-256 mismatch")
                 july16(args[0], r)
     elif mode == "summary":
         summary()

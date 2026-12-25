@@ -12,7 +12,7 @@ from these counts.
 
 **Found after the result:** in our three July 16 minutes phone 3 worked
 only now and then. It mostly missed the pulse and carried a faint copy
-of phone 2, which explains the near-zero answer. @sergey-nechaev found
+of phone 2, which explains nearly all near-zero answers. @sergey-nechaev found
 this in an [independent recount](https://github.com/DenisSergeevitch/whales2human/pull/433#issuecomment-8025924475),
 and [our own check](#found-after-the-result-faulty-front-phones) agrees.
 The planned verdict stays inconclusive.
@@ -187,9 +187,9 @@ from all 46 recordings ([S08](../../SOURCES.md#s08-hawaiian-array))
 with their own program. Every number they repeated agrees, and they
 traced the near-zero answer to faulty phones. We measured the recordings
 again with [our own program](../../experiments/hawaii_phones.py). The
-explanation holds. One number needs a more careful reading. A "phone"
-here is its channel in the file: the fault may sit anywhere from the
-hydrophone to the recorder. Levels are at 3–20 kHz in raw 16-bit counts, as the
+explanation holds for nearly all of these answers. One number needs a
+more careful reading. A "phone" here is its channel in the file: the
+fault may sit anywhere from the hydrophone to the recorder. Levels are at 3–20 kHz in raw 16-bit counts, as the
 median over the 10 ms cells of a file.
 
 - **Phone 1 was nearly silent for part of July 15.** In six of the 12
@@ -202,19 +202,21 @@ median over the 10 ms cells of a file.
 - **Phone 3 mostly missed the pulse on July 16.** We used three minutes
   in a row, 03:50 to 03:53, pilot included. At the expected time the
   pulse on phone 3 has under 20% of its size on phone 2 in **444 of 578**
-  tests. On phone 1 the median is 83%. The fault came and went: 65 tests
-  match the spacing, and there the median size is 95%. In the first
+  tests, and in 236 of the 240 near-zero matches. On phone 1 the median is
+  83%. The fault came and went: 65 tests match the spacing, and there the
+  median size is 95%, with eight under 20%. In the first
   4 s of a file at 05:26 we found no leak and no weak phone.
 - **It carried a copy of phone 2.** In the 240 near-zero matches the
-  size at exactly zero delay is .17, .16 and .17 of phone 2 in the three
-  minutes. At 500 kHz phone 3 follows phone 2 there by about 4.5 µs (90%
-  within 2 to 6 µs), where the spacing asks for 560 to 640 µs. A sound
+  median size at exactly zero delay is .17, .16 and .17 of phone 2 in the
+  three minutes (single tests: −.09 to .26). At 500 kHz phone 3 follows
+  phone 2 there by a median of about 4.5 µs (90% within 2 to 6 µs), where
+  the spacing asks for 560 to 640 µs. A sound
   in the water would have to come exactly from the side, each time
   together with a pulse that runs along the line. The copy is also there in the 208 tests in which phone 3
-  misses the pulse but gave another answer: .14, .14 and .12.
+  misses the pulse but gave another answer: medians .14, .14 and .12.
 - **The leak runs both ways.** Phone 3 has loud bursts. In the 10 ms
   cells where it is over ten times its median level, phone 2 carries
-  .17, .17 and .16 of it, and phone 1 .17, .17 and .14. A leak in either
+  a median of .17, .17 and .16 of it, and phone 1 .17, .17 and .14. A leak in either
   direction can set off the quiet-stretch warning above.
 - **Without the copy the near-zero answer goes away.** As in the recount,
   we took 15% of phone 2 off phone 3 and ran the frozen match again.
@@ -224,18 +226,21 @@ median over the 10 ms cells of a file.
   one is left, and the match ignores the sign. Together they are most likely the 25 in
   the recount, which says that they were left of the 240. Taking the same
   15% off 50 ms too late leaves 204 of 240. Matches on the spacing do not
-  rise (65 before, 61 after), because the pulse itself is missing on
-  phone 3.
+  rise (65 before, 61 after), because the pulse itself is mostly missing
+  on phone 3.
+- **Four near-zero matches do not fit.** There the pulse on phone 3 is at
+  21% to 510% of phone 2 ([lines 174, 262, 373 and 421](../../experiments/hawaii-phones-tests.tsv)).
+  Two of them have no copy to speak of (.01 and −.09) and stay near zero
+  after the subtraction.
 
-So the near-zero peaks of July 16 are no sign of a second whale, a
+So the near-zero peaks of July 16 give no evidence of a second whale, a
 second path or a channel swap. The cause of the fault is unknown. Where
 the front phones work, the listed spacing holds: in September and
 October outside the pilot phone 3 follows it in **441 of 442** tests.
 
 A leak alone does not make the near-zero answer. On July 19 at 00:40
 phones 2 and 3 share more noise than in any other file (correlation .51),
-yet 57 of 62 tests follow the spacing. It takes a leak between phones 2
-and 3 and a missing pulse on phone 3. The shared noise of July 19 likely explains the whole seconds near zero
+yet 57 of 62 tests follow the spacing. The shared noise of July 19 likely explains the whole seconds near zero
 in [the last section](#seconds-and-short-pulses-can-disagree).
 
 **When to be careful.** Check the levels of phones 1, 2 and 3 before
@@ -248,10 +253,12 @@ to 28.
   from August 23, 21:58 on, phone 1 was weak.
 - We took a different sample: on every date with recordings of the same
   [S08](../../SOURCES.md#s08-hawaiian-array) cruise from July 14 to
-  August 31 the files nearest 06:00 and 18:00 UTC, 33 in all and none
-  of them used above. The leak is there in 11 of 12 files from July 15,
-  18:00 to August 1, in none of the 3 before and in none of the 18 from
-  August 11 on.
+  August 31 the files nearest 06:00 and 18:00 UTC, 33 in all. None is
+  among our 46. We do not know how many are among the 78. In the typical
+  quiet cell the leak is there in 11 of 12 files from July 15, 18:00 to
+  August 1, in none of the 3 before and in none of the 18 from August 11
+  on. With the quiet cells pooled the counts are 11, 0 and 1: August 21 at
+  06:00 reaches .13.
 - Two files of this page lie between those samples. August 27 at 21:30
   has weak phones 1 and 3. August 28 at 02:04 has a weak phone 3 and a
   leak of .53 between phones 1 and 3.
@@ -262,7 +269,8 @@ to 28.
 We did not check the notes in that comment about other studies.
 [Levels of all 46 files](../../experiments/hawaii-phones.tsv) ·
 [every test, with sizes](../../experiments/hawaii-phones-tests.tsv) ·
-[33 sampled files](../../experiments/hawaii-phones-dates.tsv) ·
+[33 sampled files](../../experiments/hawaii-phones-dates.tsv), with the
+[SHA-256 of the part we read](../../experiments/hawaii-phones-dates.sha256) ·
 [SHA-256 of the 46 recordings](../../experiments/hawaii-center.sha256),
 listed by @sergey-nechaev and equal to our own.
 
@@ -273,12 +281,16 @@ listed by @sergey-nechaev and equal to our own.
   original 500 kHz. Pulses are measured on the 100 kHz signal of the
   frozen scorer.
 - **Level.** RMS in 10 ms cells, then the median over seconds 1 to 59.
+  **Chosen after looking:** our plan compared the plain RMS of the first
+  4 s with the level table of the recount. Only 59 of its 84 values agreed
+  (within 10% or 1 count), because loud bursts pull the RMS up. With the
+  median of the 10 ms cells in the same 4 s 81 agree, so we use that.
   We call a phone weak when its level is under a third of the median of
   phones 4 to 6. That alone marks no fault: on August 11 and 12 all
   three front phones are weak without a leak.
 - **Expected delay.** From phone 2 to phone 3 it is the measured delay
   from 1 to 2 times 1.00/.98, the listed spacing, rounded to 10 µs. From
-  phone 2 back to phone 1 it is the measured delay itself.
+  phone 2 back to phone 1 it is the negative of the measured delay.
 - **Size of a pulse.** Window of 80 samples at 100 kHz, from 25 before
   the pulse on phone 2 to 55 after it, as in the scorer. The size is the
   sum of products of the two windows over the sum of squares on phone 2.
@@ -295,7 +307,11 @@ listed by @sergey-nechaev and equal to our own.
   the best three values.
 - **Leak.** Correlation of two phones at zero delay in 10 ms cells,
   median over the cells at or under the file's median level on phones
-  4, 5 and 6. We call .1 or more a leak.
+  4, 5 and 6. We call it a leak when the value, rounded to three decimals
+  and without its sign, is .1 or more. **Chosen after looking:** the plan
+  did not say whether to take the typical cell or to pool all quiet cells.
+  Pooled, August 21 at 06:00 passes too. A few strong cells can decide a
+  pooled value, so we use the typical cell. The table has both.
 - **Share in the bursts.** For each cell the sum of products with phone 3
   over the sum of squares of phone 3, then the median over the burst
   cells of a minute. All burst cells added up, phone 2 carries .17, .14
@@ -303,7 +319,9 @@ listed by @sergey-nechaev and equal to our own.
 - **Taking the copy off.** Before the filter of the scorer. The noise
   floor of phone 3 is then computed again. The limit of 20% and the 15%
   are those of the recount.
-- **Sampled files.** The first 4 s of each file (our plan said 3 s).
+- **Sampled files.** The first 4 s of each file, without the first 10 ms.
+  Our plan said 3 s. With 3 s all these counts are the same, typical and
+  pooled.
   Files of over 100 MB only. One file counts once when it is the nearest
   to both times. From August 28, 17:50 on they have three channels, so
   there the quiet cells come from those three. We added that rule after

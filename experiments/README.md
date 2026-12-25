@@ -14661,8 +14661,9 @@ python3 -I experiments/hawaii_phones.py summary
 
 Expect 444 of 578 pulses under 20%, and 10 of 240 near-zero matches
 left after 15% of phone 2 is taken off, 25 with the new ones. To make
-the tables again from the recordings above and from the first 20 MB of
-33 sampled files (660 MB):
+the tables again from the recordings above and from the first 20,000,000
+bytes (0 to 19,999,999) of 33 sampled files, 660 MB in all, with their
+[SHA-256](hawaii-phones-dates.sha256):
 
 ```bash
 mkdir "$D/start"
@@ -14677,7 +14678,9 @@ for t in hawaii-phones hawaii-phones-tests hawaii-phones-dates; do diff "$D/$t.t
 python3 -I experiments/hawaii_phones.py july16 "$D"
 ```
 
-Expect no difference, or only in a last digit. The last command prints
+Expect no difference, or only in a last digit. The program checks every
+SHA-256 before it measures. `dates "$D/start" "$D" 3` reads 3 s instead of
+4. The last command prints
 the delay at 500 kHz and the shares in the bursts. The tables hold levels,
 delays in microseconds and answers, no audio. In the table of tests
 `phone3` and `phone5` are the frozen answers (`line` is the spacing),
