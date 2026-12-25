@@ -55,3 +55,11 @@ episode then episodes equally. Show omissions and both channel directions.
 Require pulse spectrum above half and earlier spectrum overall and under
 each omission in both panels. Test added value over pulse level separately
 under the same rule. No fitting. One file cannot establish transfer.
+
+Pre-score calibration amendment. A concurrent metadata audit found
+iXML track names MixL and Track 1. Treat the planned 0.9999 check as
+a near-copy flag only. Stop at support if the tracks show strong
+dependence (median absolute same-mark pulse correlation ≥0.95,
+equivalent to ≥90.25% explained under a linear fit, or the independent
+audit establishes a common feed). No evidence that a recorder mix is
+a separate hydrophone. No retrieval scores have been computed.
