@@ -40,6 +40,14 @@ IF THE POSITIONS OF 2002 TO 2005 BELOW CLASS 1 WERE CLASSES 0, A AND B IN THE SH
   T-2418, real table, one more dose              ratio 1.41 (1.15 to 1.68) {'NO': 10, 'UNDECIDED': 50}
   T-2496, real table, one more dose              strangers 0.57 (0.45 to 0.73); companions 0.83 (0.78 to 0.87); gap 0.25 (0.10 to 0.39) {'UNDECIDED': 46, 'PLACE': 13, 'COMPANY': 1}
   T-2551, real table, one more dose              average 0.85 (0.81 to 0.88) {'UNDECIDED': 36, 'GENERAL': 24}
+BAHAMAS: ERRORS FROM THE SATELLITE COMPANY'S OWN ELLIPSES, beside the same ellipses in the Gulf of Mexico
+  Bahamas, all classes: over 16 km 20%, over 40 km 10%
+  class 3, median size of the ellipse: Bahamas 0.4 km, Gulf 0.4 km. True error in the Gulf against GPS: 0.5 km
+  class 2, median size of the ellipse: Bahamas 1.0 km, Gulf 0.9 km. True error in the Gulf against GPS: 1.2 km
+  class 1, median size of the ellipse: Bahamas 3.5 km, Gulf 2.8 km. True error in the Gulf against GPS: 3.0 km
+  class 0, median size of the ellipse: Bahamas 23.3 km, Gulf 18.6 km. True error in the Gulf against GPS: 5.2 km
+  T-2551, one more dose, ellipses as given       average 0.78 (0.71 to 0.84) {'UNDECIDED': 64, 'GENERAL': 36}
+  T-2551, one more dose, ellipses shrunk to the true errors of their class in the Gulf average 0.81 (0.76 to 0.87) {'GENERAL': 52, 'UNDECIDED': 48}
 HOW MANY WILD POSITIONS (50 km on each axis) DOES IT TAKE?  60 made-up tables each, ratio of T-2418
   groups never part, 0% wild                     ratio 0.82 (0.09 to 1.90) {'NO': 16, 'UNDECIDED': 42, 'ONLY SHORT': 2}
   groups never part, 1% wild                     ratio 0.89 (0.00 to 2.14) {'NO': 12, 'UNDECIDED': 46, 'ONLY SHORT': 1, 'YES': 1}

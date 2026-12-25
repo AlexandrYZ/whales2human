@@ -2,7 +2,7 @@
 The score of T-2418 is written anew here (and tested against the published 117 losses, 38 meetings, 719 watched days).
 T-2496 and T-2551 are scored with the pages' own programs, as the plan says.
 
-  python3 -I review_check.py REPO INPUTS DIVER.csv PART...    parts: errors dose st15 low wild diver
+  python3 -I review_check.py REPO INPUTS DIVER.csv PART...    parts: errors dose st15 low bahamas wild diver
 
 Standard library only.
 """
@@ -301,6 +301,50 @@ if "low" in parts:
         for name, data, f, keys in PAGES:
             rng = random.Random(3)
             told(name + ", real table, one more dose", [f(blur(data, Q, rng)) for _ in range(60)], keys)
+
+if "bahamas" in parts:
+    # point 2 of @DenisSergeevitch's review of 24 December: errors off the Bahamas from the satellite company's own ellipses
+    print("BAHAMAS: ERRORS FROM THE SATELLITE COMPANY'S OWN ELLIPSES, beside the same ellipses in the Gulf of Mexico")
+    half = lambda a, b: math.hypot(float(a), float(b)) / 1000
+    G, B, true, oval = collections.defaultdict(list), collections.defaultdict(list), collections.defaultdict(list), {}
+    for r in rows(ARGOS):
+        if usable(r) and r["argos:lc"] in "0123" and r["argos:semi-major"]:
+            G[r["argos:lc"]].append(half(r["argos:semi-major"], r["argos:semi-minor"]))
+    for k, c, e in found:
+        if c in "0123" and size(e) < 100:
+            true[c].append(size(e))
+    for r in rows(BAH):
+        if r["Species"] == "Sperm whale" and r["Class"] in ("0", "1", "2", "3") and r["LastOfSemi.major.axis"] not in ("", "NA"):
+            B[r["Class"]].append(half(r["LastOfSemi.major.axis"], r["LastOfSemi.minor.axis"]))
+            oval[when(r["Date"], "%m/%d/%y %H:%M"), float(r["LastOfLatitude"]), float(r["LastOfLongitude"])] = (
+                float(r["LastOfSemi.major.axis"]) / 1000, float(r["LastOfSemi.minor.axis"]) / 1000, math.radians(float(r["LastOfEllipse.orientation"])), r["Class"])
+    allb = [x for v in B.values() for x in v]
+    print("  Bahamas, all classes: over 16 km %.0f%%, over 40 km %.0f%%" % (share(allb, 16), share(allb, 40)))
+    for c in "3210":
+        print("  class %s, median size of the ellipse: Bahamas %.1f km, Gulf %.1f km. True error in the Gulf against GPS: %.1f km" % (c, st.median(B[c]), st.median(G[c]), st.median(true[c])))
+    fit = {c: st.median(true[c]) / st.median(G[c]) for c in "0123"}
+
+    def ovals(data, rng, scale):
+        out = {y: W for y, W in blur(data, P, rng).items()}
+        for y in out:
+            if y[0] == "B":
+                out[y] = {}
+                for w, v in data[y].items():
+                    new = []
+                    for p in v:
+                        if tuple(p[:3]) in oval:
+                            a, b, o, c = oval[tuple(p[:3])]
+                            f = (fit[c] if scale else 1) / 2 ** .5             # the axes of the ellipse are 1.41 standard deviations
+                            x, z = rng.gauss(0, a * f), rng.gauss(0, b * f)
+                            e, n = x * math.sin(o) + z * math.cos(o), x * math.cos(o) - z * math.sin(o)
+                        else:
+                            e, n = error(kind_of[tuple(p[:3])], P, rng)
+                        new.append((p[0], p[1] + n / 111.2, p[2] + e / 111.2 / math.cos(math.radians(p[1]))) + tuple(p[3:]))
+                    out[y][w] = new
+        return out
+    for name, scale in (("ellipses as given", False), ("ellipses shrunk to the true errors of their class in the Gulf", True)):
+        rng = random.Random(3)
+        told("T-2551, one more dose, " + name, [page3(ovals(seas, rng, scale)) for _ in range(100)], ("average",))
 
 if "wild" in parts:
     print("HOW MANY WILD POSITIONS (50 km on each axis) DOES IT TAKE?  60 made-up tables each, ratio of T-2418")
