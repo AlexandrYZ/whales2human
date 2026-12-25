@@ -14,7 +14,7 @@ Written on 2026-12-25, before the slope of any made-up sea was computed. Owner @
 ## Data
 
 - [`trains.csv.gz`](../deep-gulf/trains.csv.gz) of [T-2666](../deep-gulf/plan.md): deployments `dep02`, `dep03` and `dep04`, without the files of `dep04_s9` from 2 April 2020 on, which repeat others. 7,732 recordings with a train.
-- **From the public sound** ([SRHGOM](../../SOURCES.md#srhgom-gulf-rockhopper-recordings)): six recordings of each of the fourteen deployments, drawn with seed 11 among those with a train, first 40 MB (about two minutes). [`read.py`](read.py) runs the finder of T-2666 and gives all 243 trains of the table again ([list](read.txt)). Kept are click times and levels, and of these only [`whales.npz`](whales.npz): 26 nearly lone trains, step by step in level and interval, and the levels of the clicks in no train.
+- **From the public sound** ([SRHGOM](../../SOURCES.md#srhgom-gulf-rockhopper-recordings)): six recordings of each of the fourteen deployments, drawn with seed 11 among those with a train, first 40 MB (about two minutes). [`read.py`](read.py) runs the finder of T-2666 and gives all 243 trains of the table again ([list](read.txt)). Kept are click times and levels, and of these only [`whales.csv.gz`](whales.csv.gz): 26 nearly lone trains, step by step in level and interval, and the levels of the clicks in no train.
 - A nearly lone train has 25 clicks or more, 50% or more of the clicks while it lasts, more than 20 steps within a factor e^0.4 of its middle interval, and those steps differ from the next by less than 4.5% (median).
 
 ## A made-up sea
@@ -58,3 +58,5 @@ With "not shown any more" the result of #2852 is withdrawn to "not shown" there.
 - Real paces are drawn from trains that the finder kept, so the slowest whales are too rare in the seas.
 - The number of whales is taken from the number of clicks. Dolphins and echoes are only in the seas as random clicks.
 - A real slope could also come from food, place, size or season. This plan is only about the counting.
+
+**Added on 2026-12-25, 06:04 UTC, before any slope of a made-up sea was seen:** the nearly lone trains were missing in the first commit, because this repository leaves out files of their kind. They are now a table with the same values.

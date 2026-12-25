@@ -1,6 +1,6 @@
 """Made-up seas in which company has nothing to do with the pace: what slope does the counting make by itself? See plan.md.
 
-    python3 sea.py whales FOLDER     clicks of single whales from read.py -> whales.npz, levels and evenness only
+    python3 sea.py whales FOLDER     clicks of single whales from read.py -> whales.csv.gz, levels and evenness only
     python3 sea.py fit               yield and likeness of made-up and real trains, by crowd. No pace is set against company
     python3 sea.py score             the slope of #2852 less that of the made-up seas"""
 import csv
@@ -122,7 +122,10 @@ def whales(folder):
                 n = min(len(o), len(c))
                 L.append(a[c][:n]), G.append(o[:n] - o[:n].mean()), N.append(n)
         S.append(a[~used])
-    np.savez_compressed(HERE / "whales.npz", level=np.concatenate(L).astype(np.float16), step=np.concatenate(G).astype(np.float16), length=N, stray=np.concatenate(S).astype(np.float16))
+    with gzip.GzipFile(HERE / "whales.csv.gz", "wb", mtime=0) as z:       # train 0 to 25, or -1 for clicks in no train
+        z.write(b"train,level,step\n")
+        z.write("".join(f"{k},{np.float16(l)},{np.float16(g)}\n" for k, (x, y) in enumerate(zip(L, G)) for l, g in zip(x, y)).encode())
+        z.write("".join(f"-1,{np.float16(l)},\n" for l in np.concatenate(S)).encode())
     print(f"{len(N)} nearly lone trains with {sum(N)} clicks, {sum(map(len, S))} clicks in no train, from {len(S)} recordings")
 
 
@@ -132,9 +135,11 @@ def sea(a):
     o = dict(SEA, **o)
     rng = np.random.default_rng([7, seed])
     F, f, T = real()
-    W = np.load(HERE / "whales.npz")
-    at = np.r_[0, np.cumsum(W["length"])]
-    level, step, stray = (W[k].astype(float) for k in ("level", "step", "stray"))
+    W = [r for r in csv.DictReader(gzip.open(HERE / "whales.csv.gz", "rt"))]
+    k = np.array([int(r["train"]) for r in W])
+    a = np.array([float(r["level"]) for r in W])
+    at = np.r_[0, np.cumsum(np.bincount(k[k >= 0]))]
+    level, step, stray = a[k >= 0], np.array([float(r["step"]) for r in W if r["step"]]), a[k < 0]
     even = T[:, 4] < 0.045
     usual = [np.sort(T[even & (F["rec"][f] == u), 3]) for u in range(F["rec"].max() + 1)]
     per = 110 / np.mean(T[even, 3]) * (1 - o["lost"]) / (2 if o["spell"] else 1)        # clicks of one whale in a recording of 110 s
