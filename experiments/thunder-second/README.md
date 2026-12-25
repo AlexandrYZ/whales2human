@@ -9,6 +9,10 @@ Programs and outputs of [T-2866](../../theories/failed/thunder-second.md). The [
 | [hour.py](hour.py) | reads an hour of raw sound as a stream, keeps click times and levels |
 | [score.py](score.py) | the checks and the vote: [heard](results/heard.txt), [planted](results/planted.txt), [clicks](results/clicks.txt) |
 | [recount.py](recount.py) | second count, no shared code: [output](results/recount.txt) |
+| [inputs/sound.csv](inputs/sound.csv) | the 26 files of sound: name, size and MD5 of the archive, clicks, flashes within 15 km that count. Hour 8 has none, its five fall in the last minute of the file |
+| [inputs/satellite.csv](inputs/satellite.csv) | the 92 satellite hours read, 16,514 files, none failed. 42 of them overlap the sound, the others served to pick the hours |
+| [inputs/near.csv](inputs/near.csv), [inputs/clicks.csv.gz](inputs/clicks.csv.gz) | every flash within 60 km and every click we found, in seconds from the start of the file. Made by [inputs.py](inputs.py) |
+| [from_lists.py](from_lists.py) | the vote, the control and the first flashes from these lists alone: [output](results/from_lists.txt) |
 | [flashes.csv](flashes.csv) | our counts for every flash within 15 km: clicks 20 s before and after, change of level. Made by [table.py](table.py) |
 | [longer.py](longer.py), [longer_recount.py](longer_recount.py) | after the review: 20, 60 and 120 s around the first flash after two quiet minutes: [output](results/longer.txt), [second count](results/longer_recount.txt) |
 | [byday.py](byday.py) | after the review: the vote with whole storm days drawn anew: [output](results/byday.txt) |
@@ -18,6 +22,7 @@ Anyone can repeat the vote in seconds, with Python alone:
 
 ```sh
 python3 -I from_table.py flashes.csv
+python3 from_lists.py inputs        # needs NumPy, with the flash times moved round the hour
 ```
 
 From the start, with NumPy, SciPy, h5py and `ffmpeg` (26 hours of sound, about 1.3 GB each, read one by one and not kept):
