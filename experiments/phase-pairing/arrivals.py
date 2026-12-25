@@ -55,7 +55,7 @@ def directions(stem, tracks):
     return result
 
 
-def detections(audio, curves):
+def detections(audio, curves, audit=None):
     check(
         SOURCE / "vla.py",
         "736d3a86baea32120766a22d522fbcd7151f9b6a51f8aaf32d4076d14cb07f74",
@@ -74,7 +74,9 @@ def detections(audio, curves):
         audio.seek(start * RATE)
         samples = audio.read(duration * RATE, dtype="float32")
         assert len(samples) == duration * RATE
-        rows, _ = vla.clicks(samples)
+        rows, _ = (
+            vla.clicks(samples) if audit is None else audit.capture(vla, samples, start)
+        )
         rows[:, 0] += start
         z = rows.astype("float32")
         out.append(rows[z[:, 11] > z[:, 13], :4])
@@ -82,7 +84,7 @@ def detections(audio, curves):
     return rows[:, 0], rows[:, 1:].astype("float32").astype(float)
 
 
-def match(t, delays, left, right):
+def match(t, delays, left, right, audit=None):
     offsets = np.array([-25, 50, 75])
     s = delays / (offsets * RATE / 1500)
     mean = np.average(s, axis=1, weights=offsets**2)
@@ -138,23 +140,33 @@ def match(t, delays, left, right):
     )
     stamps = t[:, None] * RATE + np.insert(delays, 1, 0, axis=1)
     assert np.all(np.diff(t[first]) > 0)
+    if audit is not None:
+        audit.select(t, delays, np.column_stack([first, second]))
     return np.stack([stamps[first], stamps[second]], axis=1)
 
 
-def inputs(folder):
+def inputs(folder, *, audit=None):
     check(MINUTES, "2203329afb06ce582e713e0c3f72cd73a0cd6d73c60447daf464aabb76709fb3")
     for stem, (sha, tracks) in FILES.items():
         file = folder / f"SHRU_{stem}.flac"
         check(file, sha)
         curves = directions(stem, tracks)
+        if audit is not None:
+            audit.blocks.clear()
         with sf.SoundFile(file) as f:
             assert (f.samplerate, f.channels, f.subtype) == (RATE, 4, "PCM_16")
-            t, dt = detections(f, curves)
+            t, dt = detections(f, curves, audit)
             seen = set()
             for k, n in tracks:
                 print(file.name, k, k + 1)
-                stamps = match(t, dt, curves[k], curves[k + 1])
-                assert stamps.shape == (n, 2, 4)
+                stamps = match(t, dt, curves[k], curves[k + 1], audit)
+                assert stamps.shape[1:] == (2, 4)
+                if len(stamps) != n:
+                    if audit is None:
+                        raise ValueError(
+                            f"Expected {n} links, found {len(stamps)}. Run rounding.py for a diagnostic."
+                        )
+                    print("different link count, expected", n)
                 marks = set(stamps[:, :, 1].ravel())
                 sig = hashlib.sha256(stamps.astype("<f8").tobytes()).hexdigest()
                 print("shared 200 m marks", len(marks & seen), "time hash", sig)

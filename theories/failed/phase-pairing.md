@@ -4,7 +4,7 @@
 
 **On four Gulf hydrophones, nearby waves sometimes matched the early pulse better than its timing partner did.** In August, after we removed that partner, the phase rule still accepted a match in 13 of 27 cases. Even with the answers in hand, changing how much confidence to require fell short on all three track pairs.
 
-Consider the July group starting at link 324 in tracks 303/304, counting from zero. We took the first and last of five pulse pairs as references. Given the early pulse of pair 326, could we recover its later partner? Of the three candidates, the timing partner scored **0.614**, the preceding wave **0.864** and the following wave **0.894**. Both neighbors cleared the 0.809 cutoff. Removing the timing partner left the same confident choice. This is the strongest false match in that track pair.
+In the Linux replay, consider the July group starting at link 324 on tracks 303/304, counting from zero. We took the first and last of five pulse pairs as references. Given the early pulse of pair 326, could we recover its later partner? Of the three candidates, the timing partner scored **0.614**, the preceding wave **0.864** and the following wave **0.894**. Both neighbors cleared the 0.809 cutoff. Removing the timing partner left the same confident choice. This is the strongest false match in that track pair.
 
 ## Why the first result looked promising
 
@@ -45,6 +45,10 @@ After seeing the failure we let the acceptance rule see the answers. Hold false 
 | 671/672 | 4 | 27 | 4 | 5 | **13** |
 
 The last column allows any rule that keeps accepting if the winner's score rises or its rival's falls. For a given winning score, accepted rival scores form an initial segment from weakest upward. As the winning score rises, that segment can only expand. The [calculation](../../experiments/phase-pairing/confidence.py) checks all such boundaries and all allocations of the false answers across minutes. A separate calculation from the same timing lists reproduced the three bounds. Level with this much freedom can reach 315, 234 and 28 correct, passing the two-option criterion on the small August sample alone.
+
+## Why a recount can differ
+
+[An independent recount by @GusevV1987](https://github.com/DenisSergeevitch/whales2human/pull/2838#issuecomment-8070834333) first obtained 406 links and a limit of 241 on 303/304. We [separated two effects](../../experiments/phase-pairing/README.md#when-the-counts-differ) on Linux. The early 275 m peak near 7539.6538 s lies exactly halfway between samples. After the planned time and delay conversions it falls just below halfway. Rounding that one peak directly raises 238 to 239, still short of 327. Separately, varying which of four borderline pulses pass the color screen gives 405–409 links and limits of 237–240 against 326–329 needed. All 16 selections give 17 false acceptances. The [original counts](../../experiments/phase-pairing/choice.txt) describe one reconstruction.
 
 ## Did we miss the peak by rounding the time?
 
