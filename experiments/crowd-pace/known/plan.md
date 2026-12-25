@@ -56,3 +56,29 @@ With "not shown" the finding is withdrawn for that sea in the README and on its 
 - Whales that are never heard, in company or alone, are missing here as in the published tables.
 - The other whales of the recording may be mixed up already. Their number is taken as published.
 - If large slow whales hunt alone, the slope is real and says nothing about company. This plan is only about the counting.
+
+---
+
+# Part 2, off Virginia to Florida only
+
+**Added on 2026-12-25 at 07:08 UTC. The planted whales of part 1 were being computed. No slope of part 1 or of part 2 had been printed.**
+
+**Why.** At 07:04 UTC we read [#2864](https://github.com/DenisSergeevitch/whales2human/pull/2864) and the plan of [#2869](https://github.com/DenisSergeevitch/whales2human/pull/2869) by @cheack. They found a way to a false slope that part 1 does not hold: **whales of one hour click alike, fast ones are found more easily, so a fast hour looks full.** One planted whale in a real crowd cannot show this, because its pace is ours and the crowd is not. So the sentence in part 1 that it "holds everything that the way of counting does" is wrong.
+
+@cheack tests this for the Gulf of Mexico in #2869. We leave it to them and do the coast, which #2869 leaves out.
+
+**Seas.** Every whale of every recording is taken out and all of them are replaced by ours, in the real rest of the sound. Numbers are set so that as many are heard as in the real recordings, recorder by recorder. Whales of one hour share part of their pace, which fades over days. **No pace knows how many whales there are.**
+
+| Setting | Values |
+| --- | --- |
+| Where the whales are that nobody heard | anywhere; half of them near a heard one (30 degrees); nine in ten close to one (10 degrees) |
+| Common part of the pace | 0.47, as alike as real whales of one recording (+0.42 for even tracks) come out; 0.75 |
+| Clicks missed, besides those that the lone whales had lost already | none; 15% |
+
+**All twelve seas vote**, six rounds each. What is left = published slope - mean slope of the sea, with days drawn and the uncertainty of that mean.
+
+**The verdict off Virginia to Florida is now:** *stands* if part 1 says so **and** what is left lies below 0 in all twelve seas. *Not shown* if part 1 says so or if it reaches 0 in more than six. *Depends on the sea* otherwise.
+
+**The verdict of part 1 in the Gulf of Mexico** is about mixed and lost clicks only, whatever it is. For the full hour see #2869.
+
+**Seen before:** in five seas made while the program was built, with a common part of 0.47 and no more clicks missed, whales of one recording came out alike by +0.36 to +0.40, and 2 to 9% of the tracks were not even (real 8 to 27%). Their slope was not computed.
