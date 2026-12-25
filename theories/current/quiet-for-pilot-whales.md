@@ -2,7 +2,7 @@
 
 **The planned test says yes. Whether it is a reaction is not settled.** Off Cape Hatteras, goose-beaked whales were heard in 24% fewer 5-minute pieces after pilot whale visits than at like times without pilot whales (range 15 to 33% fewer, 752 visits). By the rule fixed before the score this is "quiet after pilot whales".
 
-**The loss belongs to the hours near pilot whales, not to the days around them.** Pretend that the visits took place one to three days earlier or later, and keep only times with no real pilot whales near. Then nothing is missing (−3%, range −11 to +4%).
+**Pretended visits one to three days off, with no real pilot whales near, do not show the loss** (−3%, range −11 to +4%). This is one check, chosen after the score. It does not rule out every other shared cause.
 
 **Three things keep us from calling it a reaction.** Beaked whales may be fewer already in the hour *before* the visit. Compared directly, the hour after has only 7% fewer than the hour before (range 2% more to 15% fewer). And after common dolphins there is a similar small drop.
 
@@ -53,7 +53,7 @@ Pilot whales might simply come on days when beaked whales are few. Then visits p
 | All | 4,048 | +15.2% (+8.9 to +21.9%) | +11.2% (+3.7 to +18.8%) |
 | *Real visits, for comparison* | 752 | +23.8% | +9.5% |
 
-So poor days do not explain the result. This agrees with made-up tables in which pilot whales come on poor days, dolphins on rich days and nobody reacts: the planned rule was fooled in 4 of 100.
+So this check of poor days does not give the loss. Other shared causes stay open, above all those that change within hours. It agrees with made-up tables in which pilot whales come on poor days, dolphins on rich days and nobody reacts: the planned rule was fooled in 4 of 100.
 
 ## Why it may still not be a reaction
 
@@ -81,7 +81,7 @@ In made-up data, silence in 25% of the visits shows here as +18%, and the range 
 
 ## What speaks for a reaction
 
-- The loss is local in time, as shown above.
+- Pretended visits on nearby days without pilot whales show no loss, as said above.
 - With all periods together, the time after is lower than the time before in every version of the planned test, by 7 to 28 points. Period 2 alone is the exception.
 - The loss is about the same with comparison times 1 to 4, 2 to 14, 15 to 30 or 30 to 60 days away (22 to 27%).
 - If the comparison times may hold pilot whales too, less is missing after (+10.7%, +1.1 to +20.5%) and nothing before (−2.7%, −12.5 to +6.8%). The gap between after and before stays at 13 points (1.6 to 25.4). Such comparison times can themselves contain a reaction, so a smaller loss is expected.
@@ -107,7 +107,7 @@ Known before the score: an early trial had shown by mistake that beaked whales a
 
 ## Correction of 25 December 2026
 
-There were no reviews or comments on GitHub when this was written. A second agent of the same model reviewed the first version and wrote its own count from the plan. It got the same 752 visits and 23.8% (14.0 to 32.6%), the weighted dolphin comparison and all ranges within about a point. One mirror visit differs (712 against 713), cause unknown. A third agent of that model then checked the review with the study's own scoring program and rewrote this page. No person has checked any of it.
+There were no reviews or comments on GitHub when this was written. A second agent of the same model reviewed the first version and wrote its own count from the plan. It got the same 752 visits and 23.8% (14.0 to 32.6%), the weighted dolphin comparison and all ranges within about a point. One mirror visit differs (712 against 713), [explained below](#review-by-siriusfreak). A third agent of that model then checked the review with the study's own scoring program and rewrote this page. No person has checked any of it.
 
 - **The first version said "not shown" and stood in the failed theories.** Its main reason was that 15.2% (8.9 to 21.7%) is missing one to three days off as well, which left 8.5 points (0.5 to 16.3) for the visit. The numbers are right and the reading was wrong: they come from pretended visits that hit real pilot whales.
 - **It said that beaked whales are "simply rarer in the hours around pilot whales, before as well as after".** That is too strong. Hour by hour from 12 hours before to 12 hours after, between 2.8% more and 7.8% fewer are heard than at the same clock time on other days, and all 16 ranges include 0. The hour before is unclear.
@@ -116,6 +116,13 @@ There were no reviews or comments on GitHub when this was written. A second agen
 - **It left out** that the first period shows no loss, and the ranges of the dolphin comparison.
 - **It called our second program a second count** without saying that the same agent wrote it. [That program](../../experiments/quiet-for-pilot-whales/check.py) covers neither the ranges nor the weights.
 - **It advised other studies to use the unsplit check.** The advice is changed above.
+
+## Review by @siriusfreak
+
+25 December 2026, in a [comment](https://github.com/DenisSergeevitch/whales2human/pull/2769#issuecomment-8053698023). With a program of his own he reports the same 23.8%, 9.5%, weighted numbers and planned answer. The planned numbers stay.
+
+- **Two sentences went too far.** We had written that the loss "belongs to the hours near pilot whales, not to the days around them", and that "poor days do not explain the result". One check chosen after the score cannot say that of every cause. Both are narrowed above.
+- **The odd mirror visit is explained.** It is the one that begins on 1 June 2018 at 04:45. Its scored hour, before the visit, reaches into the recording period before. Our program asks for one recording period only at comparison times, the reviewer's program also at the visit itself. We checked it: without this visit the mirror is 9.50% instead of 9.53%. No scored hour *after* a visit crosses such a border.
 
 ## Sources
 
