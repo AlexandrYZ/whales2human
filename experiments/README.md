@@ -20175,6 +20175,26 @@ python3 same_range.py strict corrected/echo-strict.csv
 
 The first has the right range only: expect +0.1320 (0.0656 to 0.2480), with both ranges +0.0774 (0.0044 to 0.2026). The second keeps the whales whose echoes fit: +0.1321 (0.0541 to 0.2560) and +0.0293 (-0.0376 to 0.1085). [`corrected/echo-tracks.csv`](adeon/corrected/echo-tracks.csv) has the check of every track, 14,002 rows. 2,748 have fewer than 15 fitting echoes and go.
 
+## One echo for two whales
+
+[T-2370](../discoveries/depth-by-angle.md) · [plan](one-echo/plan.md) · [program](one-echo/score.py), [output](one-echo/output.txt) · [second program and planted errors](one-echo/check.py), [output](one-echo/check.txt) · [after the review](one-echo/after_review.py), [output](one-echo/after-review.txt). Python 3.11 or newer, standard library only, no download. Reads the four tables of [shared depth](#shared-depth) in `adeon/`.
+
+```sh
+python3 -I experiments/one-echo/score.py    # 1 s
+python3 -I experiments/one-echo/check.py    # about 20 s
+```
+
+**The third season, after review.** [Program](one-echo/third_season.py), [output](one-echo/third-season.txt). The two tables belong to [#2325](https://github.com/DenisSergeevitch/whales2human/pull/2325) and are checked by SHA-256:
+
+```sh
+R=https://raw.githubusercontent.com/abarsegov/whales2human/56dd0e1f92c344e6cb89f69f016a05bb2238bd0f/experiments/leaders
+for F in third-minutes third-pairs; do curl -fLsS "$R/$F.csv.gz" -o "$D/$F.csv.gz"; done
+python3 -I experiments/one-echo/third_season.py "$D"    # 3 s
+python3 -I experiments/one-echo/after_review.py "$D"    # how far an echo can be lent, heavy days, strangers of the same day; 3 s
+```
+
+Expect `PRIMARY, 20 degrees and more: 2361 pair-minutes, 35 days; real +0.30, strangers +0.12, E +0.19 (+0.03 to +0.42)` and `VERDICT: not a borrowed echo or a split track`. The second program gives `30%: close +0.39` over 500 plantings, seen in 16%. Fixed seeds, no manual step.
+
 ## T-1692 Opposite depth cues
 
 When the current neighbours and the older layer straddled a whale,
