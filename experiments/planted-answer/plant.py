@@ -47,11 +47,20 @@ def rhythm(r):
 
 
 def link(a, b):
-    """S01 row number -> S19A row number, by the click rhythm inside one tag. The same codas stand in both tables."""
-    at = defaultdict(list)
+    """S01 row number -> S19A row number, by the click rhythm inside one tag. The same codas stand in both tables. A row whose rhythm
+    differs between the tables is found by its time."""
+    at, when = defaultdict(list), defaultdict(list)
     for i, r in enumerate(b):
         at[r["REC"][:6], rhythm(r)].append(i)
-    return {j: at[r["REC"][:6], rhythm(r)][0] for j, r in enumerate(a) if len(at[r["REC"][:6], rhythm(r)]) == 1}
+        when[r["REC"][:6], round(float(r["TsTo"]), 4)].append(i)
+    twin = {j: at[r["REC"][:6], rhythm(r)][0] for j, r in enumerate(a) if len(at[r["REC"][:6], rhythm(r)]) == 1}
+    used = set(twin.values())
+    for j, r in enumerate(a):
+        same = when[r["REC"][:6], round(float(r["TsTo"]), 4)]
+        if j not in twin and len(same) == 1 and same[0] not in used:
+            twin[j] = same[0]
+            used.add(same[0])
+    return twin
 
 
 class Coda:
@@ -176,9 +185,9 @@ def run(tables, kind, share, seed, sham):
             info |= dict(sham_moves=len(moves), sham_lost=lost)
         info["median_shift"] = round(sorted(d for _, d in moves)[len(moves) // 2], 1) if moves else 0
         for c, d in moves:
-            b[c.row]["TsTo"] = repr(round(c.t, 4))
-            for j in back[c.row]:
-                a[j]["TsTo"] = repr(round(float(a[j]["TsTo"]) - d, 4))
+            old, b[c.row]["TsTo"] = float(b[c.row]["TsTo"]), repr(round(c.t, 4))
+            for j in back[c.row]:                        # the two clocks of a coda stay as far apart as they were
+                a[j]["TsTo"] = repr(round(round(c.t, 4) + (float(a[j]["TsTo"]) - old), 4))
     else:
         both = [(x, y, v) for v in (found[k] for k in sorted(found)) for x, y in pairs(v)]
         other = [(x, y, v) for x, y, v in both if b[x.row]["guy_coda_type"] != b[y.row]["guy_coda_type"]]

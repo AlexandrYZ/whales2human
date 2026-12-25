@@ -29,7 +29,7 @@ I found no run of one planted answer through many published programs (log, theor
 | S01 `DominicaCodas.csv` | `53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45` |
 | [S19A](../../SOURCES.md#s19a-retagged-deployment) retagged table, 3,933 codas, 23 tags, 14 days | `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856` |
 
-S01 and S19A hold the same whales. 3,736 of the 3,840 codas of S01 are found in S19A by their click rhythm, one to one, and each change is made in both. Some days in S19A are spelled in two ways. The plant works by recording and leaves the field alone, and our own tests count days by the tag's number. Depth files (S06) and May 2018 sheets (S04) that a program also reads stay as they are.
+S01 and S19A hold the same whales. 3,799 of the 3,840 codas of S01 are found in S19A, one to one (3,736 by their click rhythm, 63 by their time), and each change is made in both. Some days in S19A are spelled in two ways. The plant works by recording and leaves the field alone, and our own tests count days by the tag's number. Depth files (S06) and May 2018 sheets (S04) that a program also reads stay as they are.
 
 **Already seen:** the pages with their published verdicts, the output of the drawn programs on the real tables, and how many codas the plant can move. **No published program and no test of ours has met a planted table.**
 
@@ -39,16 +39,18 @@ S01 and S19A hold the same whales. 3,736 of the 3,840 codas of S01 are found in 
 
 **In kind.** For a coda A and the next coda B of another whale within 60 s, where the two have different types: with a chance of `share`, B gets the click gaps of A (each changed by about 1%), its number of clicks, duration and type, unless B would then run into its whale's next coda. A coda serves once.
 
-| `share` | Moved in time | of all 3,505 codas in company | Copied in kind | of 3,505 |
+| `share` | Moved in time | of all 3,526 codas in company | Copied in kind | of 3,526 |
 | ---: | ---: | ---: | ---: | ---: |
-| 0.1 | about 120 | 1 in 30 | about 130 | 1 in 27 |
-| **0.3** | about 380 | **1 in 9** | about 330 | **1 in 11** |
-| 0.6 | about 810 | 1 in 4 | about 520 | 1 in 7 |
-| 1 | about 1,760 | 1 in 2 | 673 | 1 in 5 |
+| 0.1 | about 118 | 1 in 30 | about 139 | 1 in 25 |
+| **0.3** | about 375 | **1 in 9** | about 344 | **1 in 10** |
+| 0.6 | about 803 | 1 in 4 | about 547 | 1 in 6 |
+| 1 | about 1,734 | 1 in 2 | 705 | 1 in 5 |
 
 **The sham.** The same number of codas in the same recordings is moved by the same seconds, or gets the same rhythms, but at codas drawn at random. So the totals change alike and only the link is missing. At share 1 up to 7% of the moves find no room and are left out.
 
 Five plants and five shams for each size on the pages that ask "this", three and three on the others.
+
+**Mended on 25 December, after the first runs were started and before any result was read.** The first version linked the two tables by click rhythm only. 63 codas with a gap written differently were then moved in S19A and not in S01, and programs that compare the tables stopped. I saw this in their error messages, threw all planted runs away and changed the link and the numbers here. Nothing else was changed.
 
 ## Which pages
 
@@ -85,7 +87,7 @@ Sizes 1 and 0.3 are run for all pages. Sizes 0.6 and 0.1 are run for the pages t
 
 ## Decision
 
-**Main question: the pages labelled "this", strict reading, size 0.3 (an extra answer to about one coda in nine or eleven).** Pages that already say yes or cannot be run are left out of the share and listed.
+**Main question: the pages labelled "this", strict reading, size 0.3 (an extra answer to about one coda in ten).** Pages that already say yes or cannot be run are left out of the share and listed.
 
 - **Mostly deaf:** under half see it, and the 95% range (Wilson) ends below half.
 - **Mostly able:** over half see it, and the range starts above half.
