@@ -173,7 +173,7 @@ So every step gets a second look ([second_pulse.py](second_pulse.py)). The botto
 
 **Corrections to what stands above.** The note on Kona says 10:55 UTC, it went online at 10:52. It says that Kauai has no forecast. Kauai has one that does not count, soft. The clean version of the second program has run: under 12 degrees it sees the copy upside down in 104 of 131 clear cases, at 22 degrees or more the right way up in 17 and upside down in 13. So it confirms the flat part of the curve and not the steep one.
 
-## Added on 25 December 2026, 11:35 UTC
+## Added on 25 December 2026, 11:33 UTC
 
 **Every sample gets a reason.** @Tenischev asked for this: the first picture shows 301 samples of the Gulf, and a later one showed only the 106 with a sure sign. So now all are drawn at their old spots, and each belongs to one group ([figure_places.py](figure_places.py), [every_sample.csv](every_sample.csv)). The groups never look at the side on which a sample lies, except to part *on the line* from *off the line*. The counts of the Gulf stand once more with nothing left out ([places.txt](places.txt)).
 
