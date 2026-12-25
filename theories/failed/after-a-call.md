@@ -4,13 +4,13 @@
 
 **When a sperm whale in the Gulf of Mexico begins to call, the whales that hunt around it go on as before.** We followed 298 of them by their echoes, up to the call and beyond, on 50 days. After the call they do not fall silent, turn, come up or end their hunt more than at quiet moments of the same hours. With made-up answers put into the real sound, an answer by half of them is seen in 79 to 100 of 100 tries, one by a fifth in only 9 to 44.
 
-**At the surface there is a lead, not a result.** Twice as many whales leave it in the quarter hour after a call as their own movement foretells, 26 against 12.6. But the plan had asked for whales beyond the first of each encounter, because the first may be the caller. There are 7 of them against 1.9, and that does not pass its strict rule. New sound will decide.
+**At the surface there is a lead, not a result.** Twice as many whales leave it in the quarter hour after a call as their own movement foretells, 26 against 12.6. But the plan had asked for whales beyond the first of each encounter, because the first may be the caller. There are 7 of them against 1.9, and that does not pass its strict rule. New sound from the Pacific points the same way and is [undecided](#next) as well.
 
 No tag was needed: a microphone on the sea floor hears every whale around it.
 
 ![Top: the echo lines of several hunting whales before and after another one begins to call. Bottom: four things the listeners could do, each near zero on a scale that ends where every listener would answer](../../experiments/after-a-call/figure.png)
 
-*Top: a training encounter, 17 January 2019. Every dark line is the echo of one whale: the later the echo, the deeper the whale. Circles mark the whales that we follow at the moment of the call. Bottom: the test. At 0% the listeners do the same as without a call, at 100% every one of them would answer.*
+*Top: a training encounter, 17 January 2019. Every dark line is the echo of one whale: the later the echo, the deeper the whale, if it comes off the sea surface. Circles mark the whales that we follow at the moment of the call. Bottom: the test. At 0% the listeners do the same as without a call, at 100% every one of them would answer.*
 
 ## Why ask
 
@@ -20,7 +20,7 @@ A microphone on the sea floor has both. It needs no tag, and it hears every whal
 
 ## How one microphone follows a listener
 
-The recorder hangs 10 m above the bottom and hears every click twice, straight and off the sea surface. The deeper the whale, the later the second one. A whale that hunts clicks about once a second, for half an hour or longer. So its echoes draw a line, and the line moves when the whale goes up or down.
+The recorder hangs 10 m above the bottom and hears every click twice: straight, and a second time, most likely off the sea surface. For a single echo that is [still open](#what-else-could-explain-it). If it comes from there, the second one is the later the deeper the whale. A whale that hunts clicks about once a second, for half an hour or longer. So its echoes draw a line, and the line moves when the whale goes up or down.
 
 - **How we know that they hunt.** We do not see it, we hear it. Tags on 37 whales of three seas, the Gulf among them, showed that they click steadily for 81% of a dive ([Watwood and colleagues 2006](https://doi.org/10.1111/j.1365-2656.2006.01101.x), [S814W](../../SOURCES.md#s814w-published-dive-cycles)). "Hunting" here means deep and clicking steadily for at least three minutes. Whether a whale catches something at that moment we do not know.
 - **The call** is the first one after at least two minutes without any. A blind look had struck out what is no call.
@@ -62,7 +62,7 @@ Here the question is another one. Whales gather at the surface, call, and then d
 
 **By the rule that we set before the test this does not hold.** It asked for p ≤ .01 in three ways of counting and got .032, .027 and .009. The blind look agrees with the count: 12 lines beyond the first after the calls, 1 after the other moments, p = .008.
 
-**All whales together are a strong lead.** The first one that leaves may be the caller, and so the rule threw it out. That left few whales. With the first ones 26 leave against 12.6, 2.1 times as many as foretold (95% limits 1.2 to 3.1, p = .005). By eye it is 36 lines after the calls and 12 after other moments. Quarter hours that do not overlap this one have at most 1.4 times their forecast. Those that overlap it share its whales, and the one from 6 to 21 minutes after the call has just as many, 26 against 12 ([output](../../experiments/after-a-call/surface.txt)). This had no vote here, so it counts for nothing yet. It has one in the [Pacific plan](https://github.com/Tenischev/whales2human/blob/pacific-deep-callers/experiments/deep-callers/plan.md#third-count-does-a-call-foretell-that-whales-leave-the-surface).
+**All whales together are a strong lead.** The first one that leaves may be the caller, and so the rule threw it out. That left few whales. With the first ones 26 leave against 12.6, 2.1 times as many as foretold (95% limits 1.2 to 3.1, p = .005). By eye it is 36 lines after the calls and 12 after other moments. Quarter hours that do not overlap this one have at most 1.4 times their forecast. Those that overlap it share its whales, and the one from 6 to 21 minutes after the call has just as many, 26 against 12 ([output](../../experiments/after-a-call/surface.txt)). This had no vote here, so it counts for nothing yet. It had one in the [Pacific plan](https://github.com/Tenischev/whales2human/blob/pacific-deep-callers/experiments/deep-callers/plan.md#third-count-does-a-call-foretell-that-whales-leave-the-surface), and that count is [undecided](#next).
 
 **They leave 6 to 12 minutes after the call.** @solucas1 [read this off our table](https://github.com/DenisSergeevitch/whales2human/pull/2886#issuecomment-8066798118) after the count, so it is a hint:
 
@@ -93,6 +93,15 @@ A delay that changes by .4 ms/s means .3 m/s up or down for a whale right above 
 
 ## What else could explain it
 
+- **The echoes may not come from the sea surface. This doubt is open.** An echo off the surface should be upside down, and in these recordings only about half of them are, as by chance. [Our page on fast calls](gulf-fast-start.md#what-else-could-explain-it) has what speaks for the surface and what against it, [T-2800](../current/echo-direction.md#in-the-gulf) what others found. Not every measure here needs it to the same degree:
+
+  | Measure | Does it need the echo to come off the surface? |
+  | --- | --- |
+  | come up | **Yes.** By another way the same drift can mean the opposite |
+  | whales that leave the surface | **Yes.** A line that begins at zero and grows is a whale that leaves the surface only if the echo is made there |
+  | turn | In part. The line would still say that the whale moves in another way than before, but not that it goes up or down |
+  | fall silent, end the hunt | Hardly. A line stops when its whale stops clicking, whichever way the second sound came |
+
 - **They did not hear the call.** Caller and listeners are all within reach of one microphone, some 4 km. A call that reaches the bottom should reach them too, but nobody measured that it did.
 - **The calling had begun before.** The program misses faint calls. So a listener may have heard others before the first one that we count, and may have answered then.
 - **They answer where one microphone cannot see it:** with a call of their own, by swimming to the side, by coming closer to the caller.
@@ -106,6 +115,7 @@ A delay that changes by .4 ms/s means .3 m/s up or down for a whale right above 
 - **Blind looks.** The agent saw the calls that begin the bouts as pictures in random order, without place, date or listeners, and struck out 17 of 172. Later it wrote down how many lines leave the surface on 174 pictures of 20 minutes, half of them after calls and half after other moments, without knowing which. All words went online before the counts. It was one agent, not a person.
 - **Made-up answers** went through every step from the finding of a line on (table above).
 - **Counted again by somebody else.** @solucas1 recounted both parts from our tables with their own programs and found the same numbers and no reason to change a verdict ([note](https://github.com/DenisSergeevitch/whales2human/pull/2886#issuecomment-8066798118)). They did not check the sound, the finding of the lines or the blind look.
+- **Every recording can be opened.** All 676 behind this page are pinned by SHA-256 in [recordings.csv](../../experiments/gulf-fast-start/recordings.csv).
 - **Every listener can be looked up** in [listeners.csv](../../experiments/after-a-call/listeners.csv): encounter, moment, delay, age and strength of its line, and what it does next.
 
 ## What changed on the way
@@ -130,7 +140,7 @@ A delay that changes by .4 ms/s means .3 m/s up or down for a whale right above 
 
 ## Next
 
-- **Do whales leave the surface after a call in the Pacific too, and 6 to 12 minutes after it?** The [plan](https://github.com/Tenischev/whales2human/blob/pacific-deep-callers/experiments/deep-callers/plan.md) for eight recorders that nobody here has used was public before any of them was opened. It also asks whether deep callers are on the move and whether a fast call marks the way down there.
+- **Do whales leave the surface after a call in the Pacific too, and 6 to 12 minutes after it?** Counted since on seven recorders that nobody here had used, by a [plan](https://github.com/Tenischev/whales2human/blob/pacific-deep-callers/experiments/deep-callers/plan.md) that was public before any of them was opened: 7 leave in the quarter hour after the call where 3.2 were forecast, 5 of them after 6 to 12 minutes where 1.6 are expected. But 3 of the 7 are from one encounter, and 34 encounters had whole sound where the plan asked for 40. **Undecided** ([#2994](https://github.com/DenisSergeevitch/whales2human/pull/2994), open). So the next test has to put this one question to new days, and say whether it is the caller that leaves or another whale.
 - **With known companions:** two lines that run side by side for a whole hunt are probably two whales that belong together. Whether such a pair answers to each other's calls can be asked of the same table. We have not looked.
 
 ## Closest results, and thanks
