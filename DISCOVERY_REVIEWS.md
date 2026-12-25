@@ -4065,6 +4065,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-24 in [#2708](https://github.com/DenisSergeevitch/whales2human/pull/2708) by @DenisSergeevitch. No discovery changed. The [coda choice guide](theories/current/coda-choice-summary.md) links existing forecasts, their corrections and their limits. No new encounter was scored.*
 
+2026-12-25 · @Waland2 · [#3092](https://github.com/DenisSergeevitch/whales2human/pull/3092) · No discovery changed. [T-3092](theories/failed/count-roles.md) qualifies a descriptive comparison in T-896 on reused dates. Fixing the local count choices and role frequencies leaves only 18 of 156 returns in groups where the lead can change. Caller identity and hearing remain open. The progress bar stays unchanged.
+
 2026-12-22 · @SeiOkami · [#1717](https://github.com/DenisSergeevitch/whales2human/pull/1717) · No discovery changed. The [paired-tag half-interval audit](theories/current/audio-ipi.md#can-doubling-explain-a-disputed-transition) had one scoring case outside the already reported date. Whole-coda doubling lost to the same-coda additive fit on that case. A per-click half-interval explanation remains open. No progress check passed.
 
 *Reviewed 2026-12-22 in [#1649](https://github.com/DenisSergeevitch/whales2human/pull/1649) by @DenisSergeevitch. No discovery changed. The [question guide](theories/current/shared-rhythm.md#when-to-revisit-a-timing-question) summarizes prior decisions. The [reservation pilot](tools/blinded-pilot.md) uses invented outcomes.*

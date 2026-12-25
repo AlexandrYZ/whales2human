@@ -81,7 +81,7 @@ def read(root):
         if rec == "sw061b00":
             section, = names[Decimal(r["TsTo"])]
         n = int(float(r["nClicks"]))
-        gaps = tuple(float(r[f"ICI{k}"]) for k in range(1, min(n, 41)))
+        gaps = tuple(float(r[f"ICI{k}"] or "0") for k in range(1, min(n, 41)))
         ok = len(gaps) == n - 1 and all(g > 0 for g in gaps)
         start = float(r["TsTo"])
         end = start + (sum(gaps) if ok else float(r["Duration"]))
@@ -98,7 +98,7 @@ def disputes(calls):
     bad = set()
     for group in groups.values():
         for a, b in combinations(group, 2):
-            if a.tag != b.tag and all(abs(x-y) < .002 for x, y in zip(a.gaps, b.gaps)):
+            if a.tag != b.tag and all(abs(x - y) < .002 for x, y in zip(a.gaps, b.gaps)):
                 bad.update((a.row, b.row))
     return bad
 
@@ -169,6 +169,28 @@ def rotations(cell):
             for k in range(len(cell))]
 
 
+def order_check(trials, level):
+    """Post hoc. Extreme margins if even cyclic order can change."""
+    low = high = movable = 0
+    for (_, _, (small, large)), cell in groups(trials, level).items():
+        m = sum(t.p.label == small for t in cell)
+        values = sorted((t.q.label == small) - (t.q.label == large) for t in cell)
+        # Rows assigned small have positive sign, the remaining rows negative.
+        worst = 2 * sum(values[:m]) - sum(values)
+        best = 2 * sum(values[len(values) - m:]) - sum(values)
+        low += worst
+        high += best
+        if worst < best:
+            movable += len(cell)
+    print("  any permutation: range", low, high, "variable rows", movable)
+    for role in ("P", "A", "neither"):
+        subset = [t for t in trials if role == (
+            "P" if t.p.label == 5 else "A" if t.a.label == 5 else "neither")]
+        hits = Counter(t.margin for t in subset)
+        print("  five from", role, "n/P/A/neither/five", len(subset),
+              hits[1], hits[-1], hits[0], sum(t.q.label == 5 for t in subset))
+
+
 def summary(name, trials, level="section", detail=False):
     wins = Counter(t.margin for t in trials)
     n = len(trials)
@@ -198,6 +220,8 @@ def summary(name, trials, level="section", detail=False):
                       "mean", Fraction(sum(scores), len(scores)), "range", min(scores), max(scores))
     extra = d - expected
     test = "clears" if d > 0 and 2 * extra >= d else "fails"
+    if not variable:
+        test = "fixed" if n else "no rows"
     rate = f"{float(extra/n):+.4f}" if n else "NA"
     balanced = f"{float(repeat/weight):.4f}/{float(copy/weight):.4f}" if weight else "NA"
     print(f"{name:15} {n:3} {wins[1]:3} {wins[-1]:2} {wins[0]:2} {five:3} {d:3}"
@@ -205,10 +229,23 @@ def summary(name, trials, level="section", detail=False):
           f" {len(cells):3} {both:3} {variable:3} {weight:3} {balanced:>13} {test}")
     if detail:
         print("  exact E", expected, "extra", extra, "max extra", hi - expected)
+        order_check(trials, level)
+
+
+def inventory(calls):
+    print("date tag sections calls focal first_mark_s last_mark_s fallback strict_view")
+    for tag, day in DAY.items():
+        view = [c for c in calls if c.tag == tag]
+        print(day, tag, len({c.section for c in view}), len(view),
+              sum(c.focal for c in view), min(c.start for c in view),
+              max(c.end for c in view), sum(not c.complete for c in view),
+              tag == DATES[day][1])
 
 
 def main(root, cases):
     calls, linked = read(root)
+    if cases:
+        inventory(calls)
     disputed = disputes(calls)
     repairs = [c for c in calls if c.rec != c.section]
     print(len(calls), "calls including", sum(c.focal for c in calls), "focal,",
@@ -218,7 +255,7 @@ def main(root, cases):
             991, 406, {1: 101, -1: 21, 0: 34}):
         raise ValueError("Resolve T-896 discrepancy before comparing roles")
     restored, _ = reconstruct(calls, False)
-    print("Lost/gained triplets", len(set(raw)-set(restored)), len(set(restored)-set(raw)))
+    print("Lost/gained triplets", len(set(raw) - set(restored)), len(set(restored) - set(raw)))
     flags = {t: exclusion(t, linked, disputed) for t in restored}
     strict = [t for t in restored if flags[t] == "keep"]
     print("Strict filter", dict(Counter(flags.values())))
@@ -242,6 +279,6 @@ def main(root, cases):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
-    parser.add_argument("--cases", action="store_true")
+    parser.add_argument("--cases", action="store_true", help="show tag inventory and trial locators")
     args = parser.parse_args()
     main(args.root, args.cases)
