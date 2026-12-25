@@ -19,7 +19,7 @@
 
 **The sound alone can not show the quiet in the window that was asked about, 10 to 30 s.** Few clips reach that far, so only 2 calls were due there, and chance gives none in 13% of made-up sets. The .04 of the wider row becomes about .05 when we allow for calls our own listening misses.
 
-**The low count also hangs on where one starts to count.** From 0 to 30 s there are 9 calls where 8.8 were due: nothing unusual. Only from 4 or 5 s on is it low. Five of the 8 calls at 0 to 5 s are the weak finds. More under [Where the count starts](#where-the-count-starts).
+**The low count also hangs on where one starts to count.** From 0 to 30 s there are 9 calls where 8.8 were due: nothing unusual. Counted from 4 s on there are few, 2 where 5.9 were due (chance .07), and from the planned 5 s on 1 of 5.1 (.04). Five of the 8 calls at 0 to 5 s are the weak finds. More under [Where the count starts](#where-the-count-starts).
 
 This is about Bryde's whales, not sperm whales.
 
@@ -96,12 +96,15 @@ Every find was made 3 to 15 s from a listed call of another whale. The list hold
 | Seconds after an arrival | All finds: calls of due | no link gives as few | 9 clear finds: calls of due | no link gives as few |
 | --- | ---: | ---: | ---: | ---: |
 | 0 to 30 | 9 of 8.8 | .62 | 4 of 8.6 | .08 |
-| 3 to 30 | 5 of 6.6 | .37 | 3 of 6.4 | .12 |
-| 4 to 30 | 1 of 5.9 | .02 | 1 of 5.7 | .02 |
+| 3 to 30 | 6 of 6.6 | .52 | 3 of 6.4 | .12 |
+| 4 to 30 | 2 of 5.9 | .07 | 1 of 5.7 | .02 |
 | **5 to 30 (planned)** | **1 of 5.1** | **.04** | **1 of 5.0** | **.05** |
-| 6 to 30 | 0 of 4.5 | .01 | 0 of 4.3 | .01 |
-| 8 to 30 | 0 of 3.2 | .04 | 0 of 3.1 | .05 |
+| 6 to 30 | 1 of 4.4 | .06 | 1 of 4.3 | .07 |
+| 7 to 30 | 0 of 3.8 | .02 | 0 of 3.7 | .03 |
+| 8 to 30 | 0 of 3.1 | .05 | 0 of 3.1 | .05 |
 | 10 to 30 | 0 of 2.1 | .15 | 0 of 2.0 | .15 |
+
+*Corrected on 25 December 2026 after a recount by @DenisSergeevitch: the first table had the found calls in whole seconds. [Old and new numbers](#changed-after-review).* Two single calls decide the rows near 5 s: one 4.03 s after an arrival, a weak find, and the clear one at 15:36:02.8, 6.4 s after.
 
 The shares differ a little from the first table because the made-up sets are drawn anew. So over the whole 30 s these whales do not call less than usual if the weak finds are calls. The weak finds matter, and they are not sure: when we tuned the listening on 26 January, one false sound of 18.3 dB came up at the whale's own place in 268 s, and two of the five weak finds (17 and 18 dB) are no louder. In 6,259 s of 29 January away from any neighbour's call one such sound came up, and it was not from the whale's place.
 
@@ -159,13 +162,26 @@ For anyone who counts calls of two whales in a list: ask first how many calls th
 
 A second program with the standard library only gives the same counts ([output](../../experiments/panama-quiet/check.txt)). The same agent wrote it. Three finds were also looked at as curves of all recorders: a second caller with its own order of arrival is plain.
 
-A second agent of the same model reviewed the study. It wrote its [own program](../../experiments/panama-quiet/check-review.py) for list and sound from the plan's text and found the same counts and the same 14 calls ([output](../../experiments/panama-quiet/check-review.txt)). **No person has checked this.**
+A second agent of the same model reviewed the study. It wrote its [own program](../../experiments/panama-quiet/check-review.py) for list and sound from the plan's text and found the same counts and the same 14 calls ([output](../../experiments/panama-quiet/check-review.txt)).
+
+The maintainer, @DenisSergeevitch, [recounted it from the Zenodo files](https://github.com/DenisSergeevitch/whales2human/pull/2785#pullrequestreview-6508466487): the same planned results for the list (0 of 13.1 and 0 of 12.8), 152 of 152 listed calls heard, 1 unlisted call 5 to 30 s after an arrival, and the same 14 calls found after the score. He did not recount the planted calls. He found the error in the table of other starts.
 
 ## Changed after review
 
-25 December 2026. No count and no verdict changed. The wording did.
+25 December 2026. No planned count and no verdict changed.
 
-After the review of [@DenisSergeevitch](https://github.com/DenisSergeevitch/whales2human/pull/2785#pullrequestreview-6502623839), the maintainer, who has not checked the counts against the source files:
+**A table was wrong.** After the [recount of @DenisSergeevitch](https://github.com/DenisSergeevitch/whales2human/pull/2785#pullrequestreview-6508466487): `boundary.py` had the 14 found calls in whole seconds, cut off, so calls slipped to the wrong side of a start. It now uses the times to 0.1 s from `sound.py`. In [the first output](https://github.com/DenisSergeevitch/whales2human/blob/aa23c633fafd570c73a8dddb90e7437b60880833/experiments/panama-quiet/boundary.txt) these rows were different:
+
+| Seconds after an arrival | All finds, before | now | 9 clear finds, before | now |
+| --- | ---: | ---: | ---: | ---: |
+| 2 to 30 | 6 of 7.3 (.42) | 7 of 7.3 (.57) | 3 of 7.2 (.08) | 3 of 7.1 (.08) |
+| 3 to 30 | 5 of 6.6 (.37) | 6 of 6.6 (.52) | 3 of 6.4 (.12) | 3 of 6.4 (.12) |
+| 4 to 30 | 1 of 5.9 (.02) | 2 of 5.9 (.07) | 1 of 5.7 (.02) | 1 of 5.7 (.02) |
+| 6 to 30 | 0 of 4.5 (.01) | 1 of 4.4 (.06) | 0 of 4.3 (.01) | 1 of 4.3 (.07) |
+
+The other rows keep their counts. The page had said "Only from 4 or 5 s on is it low". The low count is weaker than that: with all finds a start at 4 s or 6 s gives .06 to .07, not .01 to .02. The other programs with whole seconds (`check.py`, `after_review.py` and part a of `after2.py`) give the same output with the exact times.
+
+After the first review of [@DenisSergeevitch](https://github.com/DenisSergeevitch/whales2human/pull/2785#pullrequestreview-6502623839), the maintainer:
 
 - The later pile-up of calls is no longer used against lost calls. The waiting model was missing beside it, and it fits no better.
 - The low count depends on the 5 s start: from 0 to 30 s it is 9 of 8.8. A table with other starts is new. The page now says that five of the 8 calls at 0 to 5 s are weak finds, and names the false sound of 18.3 dB from the tuning.
