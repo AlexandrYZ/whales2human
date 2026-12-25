@@ -7,6 +7,7 @@ Start it in the root of a checkout. The only thing added to tools/rerun.py (T-26
 a program is picked if it, or a program that it imports, names or is given, holds BOTH a name of the table (NAMES) and the word Date.
 A program outside this list can touch the field only without naming it. sample() draws some of those as a check.
 """
+import hashlib
 import random
 import subprocess
 import sys
@@ -42,6 +43,17 @@ def guard(limit=1000):
                 subprocess.run(["kill", "-9", pid])
 
 
+def fewer(home, work, names, all_steps, changed, limit, passes, first=rerun.run_block):
+    """The computer is shared. `nothing` runs on a fifth of the blocks, drawn by the names of their programs. `other` and `swap` run
+    where `one` prints something else than the published table."""
+    fifth = int(hashlib.sha256(" ".join(s["program"] for s in all_steps).encode()).hexdigest(), 16) % 5 == 0
+    now = first(home, work, names, all_steps, {k: v for k, v in changed.items() if k not in ("other", "swap") and (k != "nothing" or fifth)}, limit, passes)
+    a, b = passes["plain"], passes.get("one", passes["plain"])
+    if any((x["out"], x["files"], x["code"]) != (y["out"], y["files"], y["code"]) for x, y in zip(a, b)):
+        now = first(home, work, names, all_steps, {k: v for k, v in changed.items() if k in ("other", "swap")}, limit, passes)
+    return now
+
+
 class OneCore(subprocess.Popen):
     """Programs that start one worker for each core get one here (Python 3.13 or later)."""
     def __init__(self, command, env=None, **k):
@@ -53,7 +65,7 @@ if __name__ == "__main__":
     if "run" in sys.argv:
         WORK = str(Path(sys.argv[2]).resolve()) + "/"
         threading.Thread(target=guard, daemon=True).start()
-    rerun.chosen = chosen
+    rerun.chosen, rerun.run_block = chosen, fewer
     if "--reads" not in sys.argv:
         sys.argv += ["--reads", "dates"]
     rerun.main()

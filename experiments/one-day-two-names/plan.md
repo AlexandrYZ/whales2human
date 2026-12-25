@@ -98,3 +98,7 @@ python3 -I experiments/one-day-two-names/spell.py "$D/retag.csv" "$D/DominicaCod
 python3 -I experiments/one-day-two-names/again.py run "$WORK" "$D" nothing="$FIX/nothing" one="$FIX/one" other="$FIX/other" swap="$FIX/swap" split="$FIX/split" --jobs 1
 python3 -I experiments/one-day-two-names/sort.py "$WORK" programs.csv
 ```
+
+## Notes added before any corrected table was run
+
+**25 December 2026, after 16 blocks of commands on the published tables.** Running all copies on all commands would take a day on this shared computer. So `nothing` runs on a fifth of the blocks of commands, drawn by a hash of the names of their programs. `other` and `swap` run on the blocks in which `one` prints something else than the published table: they only sort changes that `one` has shown. `one` and `split` run on every block that opens a table. The classes and rules above stay.

@@ -40,13 +40,15 @@ def plain_dates(run):
 
 def moves(work, row, name):
     """'no', 'label', 'number', 'stops' or 'slow' for one command on one copy."""
+    passes = json.loads((work / "runs" / row["file"]).read_text())["passes"]
+    if name not in passes:                                         # see fewer() in again.py
+        return ""
     if row["result"] in ("same", "not read"):
         return "no"
     if row["result"] == "stops":
         return "stops"
     if row["result"] != "differs":
         return "slow"
-    passes = json.loads((work / "runs" / row["file"]).read_text())["passes"]
     a, b = (plain_dates(passes[n][row["step"]]) for n in ("plain", name))
     return "label" if a == b else "number"
 
@@ -64,7 +66,7 @@ def classes(work):
         m = {n: moves(work, t[key], n) for n, t in tables.items() if key in t}
         kind = {"no": "same", "label": "label only", "stops": "stops"}.get(m["one"])
         if not kind:
-            kind = "spelling" if m["swap"] not in ("no", "label") else "two names" if m["other"] not in ("no", "label") else "other"
+            kind = "spelling" if m["swap"] not in ("", "no", "label") else "two names" if m["other"] not in ("", "no", "label") else "other"
         yield out | m | {"class": kind}
 
 
@@ -89,7 +91,8 @@ def main():
         print(f"{n:6} {k:12} {len({r['program'] for r in rows if r['class'] == k})} programs")
     tested = [r for r in rows if "one" in r]
     print("commands that move a number under `split` (they group by the text of the date):", sum(r["split"] in ("number", "stops") for r in tested))
-    print("commands that move on the same bytes:", sum(r["nothing"] != "no" for r in tested))
+    twice = [r["nothing"] for r in tested if r["nothing"]]
+    print("commands that move on the same bytes:", sum(x != "no" for x in twice), "of", len(twice))
 
 
 if __name__ == "__main__":
