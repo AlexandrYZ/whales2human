@@ -47,7 +47,7 @@ Changes were planted in the real tables before the score, 32 sets each.
 | 30% fewer, but growing slowly with height and phase of the moon | 13 | 0 |
 | 20% fewer, growing slowly | 3 | 7 |
 
-So a quick change of a fifth would nearly always have been seen, a slow one often not. Made-up tides and dolphins that hide whale clicks never gave a "yes" for whales in 160 sets.
+So a quick change of a fifth would have been seen in about nine of ten cases, a slow one often not. Made-up tides and dolphins that hide whale clicks never gave a "yes" for whales in 160 sets.
 
 ## Is the test blind to the moon?
 
