@@ -18,10 +18,22 @@ def table(kind):
 whales = table("whales")
 ```
 
+**Which rows are safe?** Leave out animals that are not sperm whales, recordings in which the array does not fit, and for anything about pace also the uneven rows:
+
+```python
+days = pd.read_csv("experiments/whale-minutes/days.csv", dtype=str, keep_default_na=False)
+whales["day"] = whales.recording.str[:8]                    # the UTC day on which the recording begins
+whales = whales.merge(days[["recorder", "day", "kind"]]).merge(table("recordings")[["recorder", "recording", "fit"]])
+sure = whales[(whales.kind != "other") & (whales.fit >= 70)]     # SAFEALL
+paced = sure[sure.uneven <= 6]                                   # SAFEPACE
+```
+
+Where `kind` is empty we cannot tell. Keep these days, and see whether your answer stays without them. **Never add up whales over recordings:** a whale gets a new number in each.
+
 | Folder | One row is | Rows |
 | --- | --- | ---: |
-| `hours` | an hour in which the recorder worked: recordings in the archive, and how many of them were listened to | HOURS |
-| `recordings` | a recording that was listened to, five to eleven minutes long | RECORDINGS |
+| `hours` | an hour in which the recorder worked: recordings that began in it, and how many of them were listened to | HOURS |
+| `recordings` | a recording that was listened to, most of them 5 or 9 minutes long, up to 19 | RECORDINGS |
 | `whales` | a whale in a recording, followed for three minutes or more | WHALES |
 | `minutes` | such a whale in one minute | MINUTES |
 | `slow` | a row of five or more [slow clicks](../discoveries/slow-click-listeners.md) of a male | SLOW |
@@ -37,26 +49,34 @@ duckdb.sql("select * from 'RELEASEURL/BLE2018-384.parquet' where recording = '20
 
 ### Columns
 
-| Column | Meaning |
-| --- | --- |
-| `recording` | when it begins, UTC. The name in the archive has the number of the recorder in front of it |
-| `seconds`, `clicks`, `whales` | length, clicks heard on all four hydrophones, whales followed |
-| `fit` | share of the loud clicks, in %, whose delays fit the array. Usually over 90. **Do not trust directions under 70** |
-| `noise` | background between 2 and 7.6 kHz, dB of full scale (recordings at 8 kHz: 1.4 to 3.7 kHz) |
-| `hz16` to `hz4096` | background in nine octaves around these frequencies, middle value of the minutes, dB of full scale |
-| `whale` | its number in this recording. It means nothing in another one |
-| `first`, `last` | middle of the first and last minute in which it was followed, s |
-| `bearing` | where it is, degrees. **Zero is not north** but the arm of hydrophone 2, and the other level arm lies at 90. The recorders have no compass |
-| `turn` | how fast the bearing changes, degrees a minute |
-| `height` | degrees above the horizon of the recorder |
-| `depth`, `range` | how deep the whale is and how far away on the map, m. From the height of its clicks, the height of their echoes off the surface and the delay between the two. Empty if there are fewer than 8 echoes in the minute, if the three do not fit together within 3 degrees, or beyond six times the depth of the recorder |
-| `clicks`, `interval` | clicks heard, and the middle value of the steady intervals between them, s |
-| `steady` | number of steady intervals. #1978 and what builds on it use whales with 60 or more |
-| `uneven` | how much an interval differs from the one before, %. About 3 for a sperm whale. **Do not use the pace of rows above 6.** Above 10 they are mixtures: several whales in one direction, or chance rhythms in the clicks of dolphins ([why](../discoveries/crowd-pace.md)) |
-| `loud` | middle value of the clicks above the background, dB |
-| `low` | share of the energy of a click below 4 kHz |
-| `pulses` | time between the pulses inside a click, ms. It grows with the length of the whale. Empty if it is not clear, and always at 8 kHz |
-| `begin`, `end`, `gap`, `scatter` | rows of slow clicks: first and last click, s, usual gap, s, and how much it varies |
+Times are UTC. A recording belongs to the hour and the day in which it begins. Between recordings the recorders sleep, most made three an hour. Bearings run from -180 to 180, so take differences round the circle: `(a - b + 180) % 360 - 180`.
+
+| In | Column | Meaning |
+| --- | --- | --- |
+| all | `recording` | when it begins. The name in the archive has the number of the recorder in front of it |
+| `hours` | `hour`, `recordings`, `listened` | YYYYMMDDThh, recordings that began in it, and how many of them we listened to |
+| `recordings` | `seconds`, `clicks`, `whales` | length, clicks heard on all four hydrophones, whales followed |
+| | `fit` | share of the loud clicks, in %, whose delays fit the array. Usually over 90. **Do not trust directions under 70** |
+| | `noise` | background between 2 and 7.6 kHz, dB of full scale (recordings at 8 kHz: 1.4 to 3.7 kHz) |
+| | `hz16` to `hz4096` | background in nine octaves around these frequencies, middle value of the minutes, dB of full scale |
+| `whales` | `whale` | its number in this recording. It means nothing in another one |
+| | `first`, `last` | it was followed from 30 s before `first` to 30 s after `last`, s from the beginning of the recording |
+| | `bearing` | where it is, degrees. **Zero is not north** but the arm of hydrophone 2, and the other level arm lies at 90. The recorders have no compass |
+| | `turn` | how fast the bearing changes, degrees a minute |
+| | `height` | degrees above the horizon of the recorder |
+| | `depth`, `range` | how deep the whale is and how far away on the map, m. From the height of its clicks, the height of their echoes off the surface and the delay between the two. Empty if there are fewer than 8 echoes in the minute, if the three do not fit together within 3 degrees, or beyond six times the depth of the recorder. Here the middle value of its minutes. Off a slope a whale can be deeper than the recorder |
+| | `clicks`, `interval` | clicks heard, and the middle value of the steady intervals between them, s |
+| | `steady` | number of steady intervals. #1978 and what builds on it use whales with 60 or more |
+| | `uneven` | how much an interval differs from the one before, %. About 3 for a sperm whale. **Do not use the pace of rows above 6.** Above 10 they are mixtures: several whales in one direction, or chance rhythms in the clicks of dolphins ([why](../discoveries/crowd-pace.md)) |
+| | `loud` | middle value of the clicks above the background, dB |
+| | `low` | share of the energy of a click below 4 kHz |
+| | `pulses` | time between the pulses inside a click, ms. It grows with the length of the whale. Empty if it is not clear, and always at 8 kHz |
+| `minutes` | `minute` | whole minutes from the beginning of the recording, the first is 0. A half minute at the end of the time in which the whale was followed is not among them, so the clicks of the minutes do not always add up to those of the whale |
+| | the others | as in `whales`, for this minute |
+| `slow` | `begin`, `end`, `clicks` | first and last slow click, s from the beginning of the recording, and how many |
+| | `gap`, `scatter` | usual time between them, s, and how much it varies |
+| `days.csv` | `with_pulses`, `jasco_…`, `kind` | see below |
+| `recorders.csv` | `corner`, `x_cm`, `y_cm`, `up_cm`, `lean`, `toward` | the hydrophone in which the three arms meet, their lengths, how far the recorder leans, degrees, and toward which bearing |
 
 ## Are they all sperm whales?
 
