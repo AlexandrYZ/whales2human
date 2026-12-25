@@ -26,3 +26,14 @@ Test 1 was scored with Charleston Bump, which gave 5 of 1,818 pair-minutes. We l
 **Without a vote:** the same with the mast taken as upright, no lean. The intervals widened for few days as in [#2716](https://github.com/DenisSergeevitch/whales2human/pull/2716).
 
 **Cannot say:** anything new about whales. The recordings and days are the same. If all stands, one way to be wrong is gone. A bend of the sound in layers of water stays.
+
+## Again with corrected leans, planned on 25 December 2026, 17:18 UTC
+
+The first scores are in ([page](README.md)), all four tests stood. Since then @lemonleks [found the first leans too small](https://github.com/DenisSergeevitch/whales2human/pull/2986#issuecomment-8071663889), most of all at Wilmington, and asks us to take new ones. Some recorders also moved in mid-season. So the first scores rest on a vertical that its author has withdrawn, and we make every track again.
+
+- **New input:** [recorders.csv](recorders.csv) and [moved.csv](moved.csv) from #2986. The first table stays as [recorders-first.csv](recorders-first.csv).
+- **Seen before the score** ([output](verticals.txt)): the new verticals are much closer to ours than the first ones were ([first](verticals-first.txt)). At WIL2018-379 1.8 degrees instead of 11.9, at WIL2018-504 0.4 instead of 3.8, at SAV2019-679 0.4 instead of 4.0. Up to 24 May 2018 WIL2017-511 is 8 degrees off, and up to 6 April 2020 WIL2019-532 6 degrees. No depth, pair or score has been worked out.
+- **Rule:** the same four tests, each by the rule in the table above. **These scores replace the first ones**, whatever comes out, and the first stay on the page.
+- **We expect** that all stand, as with our vertical, since the two are close. A failure would point to Wilmington.
+- **AMAR384** is in no test. Test 3 takes one coefficient from its published tracks, as before.
+- **Also made, for [another question](https://github.com/abarsegov/whales2human/tree/claude/which-animal):** tracks of AMAR384 with its four verticals.
