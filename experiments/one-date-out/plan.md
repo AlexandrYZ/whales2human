@@ -135,3 +135,11 @@ python3 -I experiments/one-date-out/score.py "$W"
 - *coda-order* cannot be tested this way. It reads its codas from a third table (S82R), and S01 only names the recordings. It is counted as not read. **31 findings** are left.
 
 These runs are made again. The copies, the rules and the decision stay as they are.
+
+## Notes added after the score, 25 December 2026
+
+- [output.txt](output.txt) is the frozen score, pushed before anything else was run. Run again, score.py also prints the `other` copies, which were made afterwards, as planned.
+- Four pages counted as "not read" can be read: their programs leave out a line when too few cases are left. `rules.mended` reads them as "condition not met", `score.py --mended` prints the result and the checks added after the score ([output-mended.txt](output-mended.txt)). No verdict of a day changes.
+- Twenty more even cuts for the six cases that rest on a day.
+- The counts in the even cuts are up to 7% below those of the day, not 5% as written above.
+- spectrum-depth prints the same without any of the days. It is not "untouched" in the sense meant above: it takes its codas from another table of the same days, so it was not tested.

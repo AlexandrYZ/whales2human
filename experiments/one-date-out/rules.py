@@ -320,9 +320,30 @@ def read(page, runs):
     return {k: bool(v) for k, v in ok.items()}, float(effect)
 
 
+def mended(page, runs):
+    """Added after the score. On some smaller tables a program does not print a part of its rule, because too few cases are left to work it
+    out. The first reader called that "not read". Here it is a condition that is not met, as each program itself says or shows."""
+    r, t, none = read(page, runs), runs[0]["out"], float("nan")
+    if isinstance(r, tuple) or not t:
+        return r
+    if page == "discoveries/smooth-cut" and any(int(n) < 4 for n in re.findall(r"(?m)^\{'eligible'.* dates (\d+)", t)):
+        return {"cases": False}, none
+    if page == "current/role-arrival" and "Decision rule: inconclusive" in t and "no  20 pairs of each kind" in t:
+        return {"cases": False}, none
+    if page == "current/way-down" and re.search(r"(?m)^\{'\w+': np.float64", t):              # the whales no longer all agree, so it gives no p
+        d = [float(x) for x in re.findall(r"np\.float64\((\S+?)\)", t)]
+        return {"chance": False}, 100 * sum(d) / len(d)
+    if page == "current/caller-depth" and "ZeroDivisionError" in runs[0]["err"]:              # no whale with codas both deep and shallow is left
+        return {"chance": False}, num(r"balanced accuracy {}\n", t)[0] - .5
+    return r
+
+
+MEND = False
+
+
 def got(work, page, name):
     f = Path(work) / "out" / page.replace("/", "_") / f"{name}.json"
-    return read(page, json.loads(f.read_text())) if f.exists() else None
+    return (mended if MEND else read)(page, json.loads(f.read_text())) if f.exists() else None
 
 
 if __name__ == "__main__":

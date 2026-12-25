@@ -1,6 +1,7 @@
 """Which findings rest on one recording day? Reads the runs of run.py with the rules of rules.py.
 
   python3 -I score.py WORK           the tables and the verdict
+  python3 -I score.py WORK --mended  the same, with the readers mended after the score (rules.mended), and the checks added after it
   python3 -I score.py --test         made-up findings only (numpy)
 
 For one page and one day:
@@ -44,7 +45,7 @@ def main(work):
     text = lambda p, n: [r["out"] for r in json.loads((Path(work) / "out" / p.replace("/", "_") / f"{n}.json").read_text())]
     failed = lambda r: ", ".join(k for k, v in r[0].items() if not v)
     print("page | plain effect | day: state, share of the effect left (lowest and highest of the even draws), what fails | whole other days")
-    alarms, tries = 0, 0
+    alarms, tries, share = 0, 0, {d: [] for d in DAYS}
     for p in pages:
         plain = rules.got(work, p, "plain")
         if not isinstance(plain, tuple) or not yes(plain):
@@ -57,6 +58,9 @@ def main(work):
                 line.append(f"{d}: not run")
                 continue
             good = [r for r in draws if isinstance(r, tuple)]
+            if isinstance(day, tuple) and len(good) == DRAWS:
+                left = sorted(r[1] / plain[1] for r in good)
+                share[d].append((day[1] / plain[1], left, p))
             if text(p, f"day-{d}") == text(p, "plain"):
                 rows[p, d] = "untouched"
                 line.append(f"{d}: untouched")
@@ -88,6 +92,35 @@ def main(work):
     print(f"an even draw played as the day is called 'rests' in {alarms} of {tries} = {alarms / max(tries, 1):.1%}")
     kinds = Counter(d for (p, d), s in rows.items() if s == "rests")
     print("rests by day:", dict(kinds))
+    if not rules.MEND:
+        return
+    print("\nadded after the score")
+    for d in DAYS:
+        x = [(a, b) for a, b, p in share[d] if rows[p, d] != "untouched" and all(v == v for v in b)]
+        low = sum(a < b[0] for a, b in x)
+        mid = sorted(a for a, _ in x)
+        print(f"day {d}: effect left without it, median {mid[len(mid) // 2]:.2f}, lowest {mid[0]:.2f} of {len(x)} findings | "
+              f"below all six even draws in {low}, by luck {len(x) / 7:.1f} | above all six in {sum(a > b[-1] for a, b in x)}")
+    for d in DAYS:
+        p_ = [p for (p, e), s in rows.items() if e == d and s in ("holds", "rests", "thin")]
+        no = [sum(not yes(rules.got(work, p, f"even-{d}-{k}")) for p in p_) for k in range(1, DRAWS + 1)]
+        print(f"day {d}: verdicts lost without the day {sum(rows[p, d] != 'holds' for p in p_)} of {len(p_)}, in the even draws {no}, mean {sum(no) / DRAWS:.1f}")
+    for need in (4, 6):
+        print(f"'rests' if {need} of 6 even draws must say yes:", {d: sum(1 for (p, e), s in rows.items() if e == d and s in ("rests", "thin")
+              and sum(yes(rules.got(work, p, f"even-{d}-{k}")) for k in range(1, DRAWS + 1)) >= need) for d in DAYS})
+    groups = {"discoveries/closing": 1, "discoveries/closing-gap-order": 1, "discoveries/closing-retagged": 1, "discoveries/smooth-cut": 1,
+              "discoveries/fourth-click-dominica": 2, "discoveries/fourth-click-tails": 2}
+    for d in DAYS:
+        g = {}
+        for (p, e), s in rows.items():
+            if e == d and s in ("holds", "rests", "thin"):
+                g.setdefault(groups.get(p, p), []).append(s == "rests")
+        k, n = sum(sum(v) / len(v) for v in g.values()), len(g)
+        print(f"day {d}, one vote for each group of pages: {k:.2f} of {n} = {k / n:.0%}")
+    for (p, d), s in rows.items():
+        more = [rules.got(work, p, f"even-{d}-{k}") for k in range(DRAWS + 1, 27)]
+        if s != "holds" and None not in more:
+            print(f"{p}, day {d}: twenty more even draws say yes in {sum(isinstance(r, tuple) and yes(r) for r in more)} of 20")
 
 
 def test(worlds=400):
@@ -154,4 +187,10 @@ def test(worlds=400):
 
 
 if __name__ == "__main__":
-    test() if sys.argv[1:] == ["--test"] else main(sys.argv[1])
+    if sys.argv[1:] == ["--test"]:
+        test()
+    else:
+        if "--mended" in sys.argv:
+            import rules
+            rules.MEND = True
+        main(sys.argv[1])
