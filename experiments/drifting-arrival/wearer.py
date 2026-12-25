@@ -84,7 +84,7 @@ def analyze(edges, w, e, radius, fixed):
     for role, d in zip(["A", "B", "either"], [*lags.T, short], strict=True):
         low = np.maximum(0, d - e - 2 * radius / (1500 - w))
         n, q = maximum(edges, low, high)
-        print(role, n, f"at {1000 * q:.4f}", end="  ")
+        print(role, n, f"at {1000 * q:.4f}", end="" if role == "either" else "  ")
         if fixed:
             overlap = sum((low[:, None] <= high) & (high[:, None] >= high))
             assert max(overlap) == n

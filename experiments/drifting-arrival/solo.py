@@ -29,7 +29,7 @@ def choose(y, t, origin):
     )
     ok = np.all((endpoints >= 30) & (endpoints <= 260), axis=1)
     s, m = slopes[ok], centres[ok]
-    k = t + np.rint(m[:, None] * 60 + s[:, None] * (t - 23 * HZ) / 10000).astype(int)
+    k = np.rint(t + m[:, None] * 60 + s[:, None] * (t - 23 * HZ) / 10000).astype(int)
     z = energy(k)
     hit = (z > 0) & (z >= 4 * floor)
     count = hit.sum(1)
