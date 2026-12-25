@@ -1,6 +1,6 @@
 # Do different clicks match across the two channels of CETI22-027?
 
-Exploratory @alitsvin study with Codex, separate from [typed replication](id-bandstereo-replication.md).
+Exploratory @alitsvin study with Codex, separate from [typed matching](id-bandstereo-plan.md).
 This 9 July 2022 recording has known whole-file channel correlation
 0.96115, 91 marked rows, five 10-second episodes and no type column.
 [Hidden openings](../theories/failed/hidden-opening-pairs.md) repeated

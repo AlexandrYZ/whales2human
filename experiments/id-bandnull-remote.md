@@ -2,6 +2,8 @@
 
 The [Remote](../SOURCES.md#s62r-remote-codas) WAV identifies its first interleaved channel as **MixL** (iXML channel 1) and its second as **Track 1** (iXML channel 3). The file contains 38,217,638 simultaneous stereo frames at 96 kHz, signed 16-bit. The track names are consistent with a recorder mix and an input. The metadata and [prior receiver audit](third-pulse-views.md) do not establish microphone spacing, routing or independent hydrophones. Treating the tracks as independent receivers would be unwarranted.
 
+[The separate 10 ms window check](id-bandstereo-remote.md) also stopped before scoring. It uses centered Pearson correlations, whereas the 2 ms results below use uncentered dot products.
+
 ## What the recording supports
 
 The [planned](id-bandnull-remote-plan.md) fixed-gain zero-lag test failed its strong redundancy criterion. A gain of 0.219553 fitted on the first ten seconds left 16.26% of MixL energy unexplained on the next 388 complete seconds and 16.26% including the tail. Only 13.54% of complete held-out samples matched within two PCM counts. Pooled uncentered correlation was 0.96731 on the 387 blocks with a preceding held-out block and 0.00262 against Track 1 one second earlier. Across the entire recording 196,971 sample pairs were identical. MixL reached neither rail while Track 1 reached one of them 87 times.
@@ -25,3 +27,7 @@ Run [the script](id_bandnull_remote.py) with Python 3.11, NumPy, SciPy and xlrd.
 ```sh
 python3 -IB experiments/id_bandnull_remote.py ../inputs
 ```
+
+## Scope for earlier results
+
+The [T-187 plan](third-pulse-views-plan.md) already noted uncertain sensor geometry. Read its [CETI22-027 comparison](third-pulse-views.md) as agreement across two tracks of one file. This audit leaves the reported errors and the separate S04 tag comparisons unchanged. Single-track analyses such as [paired openings](../theories/current/paired-opening.md) do not require independent stereo inputs.

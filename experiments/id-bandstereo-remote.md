@@ -5,8 +5,9 @@ two tracks MixL and Track 1 in iXML. Across all 453 worksheet marks,
 median absolute zero-lag correlation was 0.958729 in 10 ms pulse
 windows and 0.991578 in windows 30 ms earlier. Pulse correlation
 exceeded the 0.95 stop in the [pre-score amendment](id-bandstereo-remote-plan.md)
-at d3a92b84f after the routing metadata surfaced. The earlier
-[whole-file test](id-bandstereo-replication.md) alone missed this risk.
+at dce15dec3 after the routing metadata surfaced. The whole-file
+zero-lag Pearson correlation of 0.96115 missed the original 0.9999
+near-copy flag. See the [separate delay audit](id-bandnull-remote.md).
 
 Independent peak searches never differed by more than one sample.
 After the stop, a separate block audit suggested testing a one-sample
