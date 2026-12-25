@@ -97,4 +97,57 @@ The first step needed p ≤ .01. All three steps fail. The earlier independent r
 with its own cutoff. The direction agrees. Leaving out 2016-05-12, the date of the unlabelled
 tag, gives .027 in the 4,000-rotation omission check. This sensitivity was already known
 and is separate from the primary test. Shared movement, incomplete assignments and missed
-weak responses remain possible. There are no fresh encounters.
+weak responses remain possible. There are no fresh encounters. Of the 2,071 codas, 211 also match another tag,
+which credits 107 to its own wearer under the [original matching rule](same_call.py).
+For this descriptive check, on each pair of tags from the same date use all pairs of codas
+differing by <2 ms in every interval. Among their start-time offsets take the first with
+the most offsets <1 s away (itself included). Require at least five and use all matches
+in that group. For a repeated row the last match wins in input tag order, then sorted
+row order. Count only the selected codas. This rule can match similar rhythms by chance
+and does not change who enters the score.
+
+### Controls and other listeners
+
+**2026-12-25, after scoring.** This extends the same correction to the [original calibration](plan.md#what-this-can-see)
+and [follow-up](plan.md#addendum-written-after-the-first-score). No change to the rule.
+For all rotation tests use (1 + number at least as high, allowing 1e−9 for ties) / (1 + draws).
+Step 2 tests the after-minus-before difference for the winning measure. Step 3 uses that
+measure alone without 2015-03-02, whereas .3643 above is for the largest of the five there.
+
+The [calibration](cut_calibration.txt) uses default_rng(1), 1,000 rotations per test.
+Shift the sensor clock by −60 to −6 then +6 to +60 minutes in steps of three,
+selecting afresh each time. One of 38 reaches .05. None passes all three steps.
+Then rotate the movement and history together by a random nonzero step per exchange.
+Draw one sign per coda kind per trial. Start the push one second after each other coda ends.
+It lasts until the next push or 30 seconds, whichever comes first, or adds for 20 seconds
+in the lasting version. Apply its window mean to both the movement and its history.
+Run 50 trials in each of the 16 conditions, in file order.
+
+With pushes of 0.1 m/s or about 6°, 84–98% reach .05 and 70–98% pass all three steps
+(originally 68–98%). The smaller, replaced activity push of 0.1 log units passes in
+6/50 vs 12/50 originally. Even a regular response of that size could be missed.
+These are simulated changes in movement measures. They do not establish the sensitivity
+to a particular natural response or the number of whales that heard a coda.
+
+For the [follow-up](cut_follow.txt), use default_rng(3) and the original command order.
+Vertical-speed forecast error drops 1.55% after a coda but already 1.09% before it.
+Removing exchange means and drift leaves 0.48% after. Learning the wearer's baseline
+from every tag gives p = .0400 for the largest of five, short of the .01 first step.
+
+Without sw133b, the post hoc belly-down lead persists at 10 and 20 seconds (p = .0021
+and .0061). At 5 and 30 seconds it misses (p = .0470 and .0821). On the same six dates,
+the other six listeners still do not follow it over 362 codas. The prespecified 10 s comparison
+uses 20,000 rotations and tests the observed belly-down change against that expected
+from first listeners on other dates. The sensitivity check excludes the second listeners,
+the scored date and the same wearer's other records from fitting the expectation.
+
+| 10 s comparison | Original p | Corrected z | Corrected p | Earlier control p |
+| --- | ---: | ---: | ---: | ---: |
+| Original fit | .584 | −0.25 | .590 | .531 |
+| Exclusions above | .617 | −0.31 | .619 | .552 |
+
+With those exclusions the test detects a lasting push of 0.1 of gravity in only 31%
+of 200 simulations at p ≤ .05 (1,000 rotations each), and 0.2 in 70%.
+These listeners share encounters with the first ones. This result leaves a small shift open.
+The [movement and hunting guide](../../theories/current/listener-summary.md) also covers
+the separate date-weighted analysis, which was not rerun here.
