@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Is the length of a whale read better without the echo, and does the echo tell how far away the whale is?
 
-    python3 judge.py minutes.csv whales.csv
+    python3 judge.py minutes.csv.gz whales.csv
 
 Length. Each whale is read twice, from the first and from the last of its minutes. It keeps its length, its echo moves. Two readings agree if they lie within .15 ms of each other.
 Sham: the way of another whale's echo is taken out, 20 times by lot.
@@ -10,13 +10,16 @@ Distance. From the delay of the surface echo, for a whale 430 m deep. The judge 
 Depth. From both echoes together, without a guess. The judge is the water again: of two whales with the same delay of the surface echo the one higher up is nearer, so it sounds brighter.
 Intervals: 95%, by drawing days of a recorder.
 """
-import csv, pathlib, sys
+import csv, gzip, pathlib, sys
 import numpy as np
 
 RIGHT, AWAY, FEW, LEAST, DEEP = .15, 5., 4, .4, 430.          # ms; minutes; minutes; share; m
 DEPTH = {r["deployment"]: float(r["depth_m"]) for r in csv.DictReader(open(pathlib.Path(__file__).resolve().parent.parent / "seabed-copy" / "moorings.csv"))} | {"dep02_s7": 440., "dep04_s7": 440.}
 WAYS = ("raw", "cut", "right", "mud", "sand", "rock", "early2", "early1", "late1", "late2")
 NAME = dict(raw="echo left in", cut="echo taken out, no ground", right="echo taken out, right ground", mud="ground taken to be mud", sand="ground taken to be sand", rock="ground taken to be rock", early2="a place 1.2 ms before the echo", early1="a place .8 ms before the echo", late1="a place .8 ms after the echo", late2="a place 1.2 ms after the echo", sham="the echo of another whale")
+
+
+def text(path): return gzip.open(path, "rt") if str(path).endswith(".gz") else open(path)
 
 
 def draws(day, d, runs=10000):
@@ -83,7 +86,7 @@ def deep(R, few=3, shams=200, runs=10000):
     k = sorted(set(day)); L = [np.flatnonzero([x == q for x in day]) for q in k]; g = np.random.default_rng(0); every = np.arange(len(K)); B = [f(z, np.concatenate([L[i] for i in g.integers(len(k), size=len(k))])) for _ in range(runs)]; place = np.array([q[0] for q in K]); S = []
     for _ in range(shams):
         p = every.copy()
-        for q in set(place): i = np.flatnonzero(place == q); p[i] = g.permutation(i)
+        for q in sorted(set(place)): i = np.flatnonzero(place == q); p[i] = g.permutation(i)
         S.append(f(np.array([np.median(both(T[i], np.median(G[j]), H[i])[1]) for i, j in zip(every, p)]), every))
     return dict(keys=K, km=d, depth=z, km_both=near, tones=y, off=off, own=f(z, every), low=float(np.quantile(B, .025)), high=float(np.quantile(B, .975)), sham=np.array(S), days=len(k))
 
@@ -94,7 +97,7 @@ def corr(X, runs=10000):
 
 
 if __name__ == "__main__":
-    M, V = [list(csv.DictReader(open(f))) for f in sys.argv[1:3]]; print(len({(r["deployment"], r["file"], r["whale"]) for r in M}), "whales,", len(M), "minutes,", len({(r["deployment"], r["file"]) for r in M}), "recordings with whales;", len(V), "whales read twice")
+    M, V = [list(csv.DictReader(text(f))) for f in sys.argv[1:3]]; print(len({(r["deployment"], r["file"], r["whale"]) for r in M}), "whales,", len(M), "minutes,", len({(r["deployment"], r["file"]) for r in M}), "recordings with whales;", len(V), "whales read twice")
     pct = lambda x: f"{100 * x[0]:+.1f} ({100 * x[1]:+.1f} to {100 * x[2]:+.1f})"
     for long in (0., 10.):
         day, A, C = twice(V, long); print(f"\nLENGTH, whales{' followed for 10 minutes or more' if long else ''}: {len(day)}, {len(set(day))} days. The two readings agree for so many of 100 (by chance)")

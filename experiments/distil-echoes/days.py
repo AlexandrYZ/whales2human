@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """How sure are the four results if few days carry them? Every interval once more by days of a recorder, and widened.
 
-    python3 days.py pacific_pairs.csv gulf_pairs.csv [minutes.csv whales.csv]
+    python3 days.py pacific_pairs.csv gulf_pairs.csv [minutes.csv.gz whales.csv]
 
 The rule is that of @cheack (#2716), as told by @abarsegov (#2969), in a program of our own. Drawing days again gives an interval that is too narrow where few days weigh much. So we make 4,000 worlds with our own days and weights and a known truth, of six kinds: the values of heavy days scatter as much as those of light ones, half as in between, or less, each with a bell or a lopsided shape. Both arms of the interval are multiplied by the smallest number that holds the truth in 95% of the worst kind.
 Worth: the number of equal days that would weigh as much, the squared sum of the weights over the sum of their squares.
@@ -36,5 +36,5 @@ if __name__ == "__main__":
     for name, f in (("JOB 1, Pacific, the test: of 100 overlapping pairs are one call heard twice", sys.argv[1]), ("JOB 1, Gulf, known before", sys.argv[2])): O = [r for r in csv.DictReader(open(f)) if r["kind"] != "row"]; mean(name, [(r["deployment"], date(r["file"])) for r in O], [r["kind"] == "copy" for r in O])
     if sys.argv[3:]:
         import judge
-        M, V = [list(csv.DictReader(open(f))) for f in sys.argv[3:5]]; day, A, _ = judge.twice(V); mean("RULE 1, right ground less echo left in", day, A["right"] - A["raw"]); mean("RULE 1, right ground less the echo of another whale", day, A["right"] - A["sham"]); mean("RULE 2, right ground less wrong ground", day, A["right"] - (A["sand"] + A["rock"]) / 2)
+        M, V = [list(csv.DictReader(judge.text(f))) for f in sys.argv[3:5]]; day, A, _ = judge.twice(V); mean("RULE 1, right ground less echo left in", day, A["right"] - A["raw"]); mean("RULE 1, right ground less the echo of another whale", day, A["right"] - A["sham"]); mean("RULE 2, right ground less wrong ground", day, A["right"] - (A["sand"] + A["rock"]) / 2)
         X = judge.tones(M, 4, 2); c = judge.corr(X); w = np.unique([str(x[0]) for x in X], return_counts=True)[1].astype(float); line("RULE 3, distance against high tones", *c[:3], w, 1); q = judge.deep(M, shams=2); w = np.unique([str((k[0], k[1][:8])) for k in q["keys"]], return_counts=True)[1].astype(float); line("RULE 4, depth against the tones beyond the distance", q["own"], q["low"], q["high"], w, 1)

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """The picture at the top of the page: the three ways of a click, one call without its echoes, and what a listener gains.
 
-    python3 figure.py top example.csv pacific_pairs.csv whales.csv minutes.csv OUT.png
-    python3 figure.py whale CURVES.npz "deployment file whale" minutes.csv whales.csv one_whale.csv      one whale minute by minute as a table (CURVES: what lengths.py keeps of a recording)
+    python3 figure.py top example.csv pacific_pairs.csv whales.csv minutes.csv.gz OUT.png
+    python3 figure.py whale CURVES.npz "deployment file whale" minutes.csv.gz whales.csv one_whale.csv      one whale minute by minute as a table (CURVES: what lengths.py keeps of a recording)
     python3 figure.py draw_whale one_whale.csv OUT.png
+    python3 figure.py water every_distance.csv OUT.png      every whale with a depth, in the water
 """
 import csv, sys
 import numpy as np
@@ -33,7 +34,7 @@ def one_call(a, path):
 
 
 def keep_whale(path, name, minutes, whales, out):
-    d, f, w = name.split(); z = np.load(path); C, x = z["c" + w], z["x"]; pick = lambda p: [r for r in csv.DictReader(open(p)) if (r["deployment"], r["file"], r["whale"]) == (d, f, w)]; Q, V = pick(minutes), pick(whales); assert len(Q) == len(C)
+    d, f, w = name.split(); z = np.load(path); C, x = z["c" + w], z["x"]; pick = lambda p: [r for r in csv.DictReader(judge.text(p)) if (r["deployment"], r["file"], r["whale"]) == (d, f, w)]; Q, V = pick(minutes), pick(whales); assert len(Q) == len(C)
     with open(out, "w") as g: g.write(f"# {name}, likeness of the sound after a click to the click itself, in units of its scatter; own pulse {V[0]['right1'].split()[0]} ms\nminute,ground_ms," + ",".join(f"{v:.2f}" for v in x) + "\n" + "".join(f"{float(q['minute']):.1f},{q['way_right']}," + ",".join(f"{v:.1f}" for v in c) + "\n" for q, c in zip(Q, C)))
 
 
@@ -58,17 +59,29 @@ def lengths(a, rows):
     for s in a.spines.values(): s.set_visible(False)
 
 
-def address(a, minutes):
-    q = judge.deep(minutes, shams=2, runs=2); d, z = q["km_both"], q["depth"]; s = a.scatter(d, z, c=np.clip(q["tones"], -24, -4), cmap=matplotlib.colors.LinearSegmentedColormap.from_list("one", ["#b7d3f6", "#3987e5", "#0d366b"]), s=20, edgecolor="white", lw=.4); a.set_xscale("log"); t = [.3, .5, 1, 2, 5, 10]; a.set_xticks(t, [f"{v:g}" for v in t]); a.minorticks_off(); a.invert_yaxis(); a.set_xlabel("km away, from both echoes", fontsize=9.5, color=SOFT); a.set_ylabel("m deep", fontsize=9.5, color=SOFT); a.tick_params(colors=SOFT, labelsize=9); a.grid(color="#ececea", lw=.8); a.set_axisbelow(True)
+def far(a, minutes):
+    X = judge.tones(minutes, 4, 2); d, y = np.array([x[1] for x in X]), np.array([x[2] for x in X]); o = np.argsort(d); a.scatter(d, y, s=15, color=BLUE, edgecolor="white", lw=.4); a.plot(d[o], judge.middle(y, d)[o], color=INK, lw=1.4)
+    a.set_xscale("log"); t = [.2, .5, 1, 2, 5, 10]; a.set_xticks(t, [f"{v:g}" for v in t]); a.minorticks_off(); a.set_xlabel("km away, from the surface echo", fontsize=9.5, color=SOFT); a.set_ylabel("high tones left, dB", fontsize=9.5, color=SOFT); a.tick_params(colors=SOFT, labelsize=9); a.grid(color="#ececea", lw=.8); a.set_axisbelow(True)
     for e in a.spines.values(): e.set_visible(False)
-    b = a.figure.colorbar(s, ax=a, pad=.02, shrink=.9); b.outline.set_visible(False); b.set_label("high tones left, dB", fontsize=9, color=SOFT); b.ax.tick_params(colors=SOFT, labelsize=8.5); return len(d)
+    return len(d)
+
+
+def water(path, out):
+    """Every whale that both echoes give a place, with a ring where its tones speak against that place (from draw_distance.py)."""
+    R = [r for r in csv.DictReader(open(path)) if r["depth_both"]]; d, z, y, off = (np.array([float(r[k]) for r in R]) for k in ("km_both", "depth_both", "tones_db", "off_line_both_db")); o = np.argsort(-y); fig, a = plt.subplots(figsize=(12, 7.4), dpi=110); fig.subplots_adjust(left=.07, right=.99, top=.845, bottom=.17)
+    s = a.scatter(d[o], z[o], c=np.clip(y[o], -24, -4), cmap=matplotlib.colors.LinearSegmentedColormap.from_list("one", ["#b7d3f6", "#3987e5", "#0d366b"]), s=34, edgecolor="white", lw=.5, zorder=3); N = []
+    for k, c, words in ((off < -6, ORANGE, "tones of a whale much farther away"), (off > 6, "#e34948", "tones of a whale much nearer")): a.scatter(d[k], z[k], s=95, facecolor="none", edgecolor=c, lw=1.8, zorder=4); N.append((int(k.sum()), c, words))
+    a.set_xscale("log"); t = [.1, .2, .5, 1, 2, 5, 10]; a.set_xticks(t, [f"{v:g}" for v in t]); a.minorticks_off(); a.invert_yaxis(); a.set_xlabel("km from the microphone, from both echoes", color=SOFT); a.set_ylabel("m deep, from both echoes", color=SOFT); a.tick_params(colors=SOFT); a.grid(color="#ececea", lw=.8); a.set_axisbelow(True); [e.set_visible(False) for e in a.spines.values()]
+    b = fig.colorbar(s, ax=a, pad=.015, shrink=.85); b.outline.set_visible(False); b.set_label("high tones left, dB", color=SOFT); b.ax.tick_params(colors=SOFT, labelsize=9); fig.text(.012, .962, f"The test: how deep is the whale? All {len(R)} whales with both echoes", fontsize=14, fontweight="bold", color=INK, va="center"); fig.text(.012, .912, "Each dot is one whale. A dark one has kept its high tones, a pale one has lost them on a long way. A ring: the tones do not fit the place by more than 6 dB.", fontsize=10.2, color=INK, va="center")
+    for i, (n, c, words) in enumerate(N): fig.text(.075 + .33 * i, .045, "\u25cb", fontsize=15, color=c, va="center", fontweight="bold"); fig.text(.093 + .33 * i, .045, f"{n} whales: {words}", fontsize=10, color=INK, va="center")
+    fig.savefig(out, facecolor="white"); plt.close(fig); Image.open(out).convert("RGB").quantize(256).save(out); print(len(R), "whales", [(n, w) for n, _, w in N])
 
 
 def top(example, pairs, whales, minutes, out):
-    M, V = (list(csv.DictReader(open(f))) for f in (minutes, whales)); fig = plt.figure(figsize=(14, 9.6), dpi=110); sketch(fig.add_axes([.02, .50, .47, .42])); one_call(fig.add_axes([.54, .545, .44, .385]), example)
-    n = calls(fig.add_axes([.02, .06, .27, .31]), pairs); lengths(fig.add_axes([.485, .10, .165, .27]), V); k = address(fig.add_axes([.72, .10, .25, .27]), M)
-    for x, y, words in ((.02, .965, "Every click arrives three times"), (.54, .965, "One call, before and after"), (.02, .40, f"Who is calling? {n} pairs of overlapping calls"), (.32, .40, "How long is the whale?"), (.72, .40, f"How far and how deep? {k} whales")): fig.text(x, y, words, fontsize=13, fontweight="bold", color=INK)
+    M, V = (list(csv.DictReader(judge.text(f))) for f in (minutes, whales)); fig = plt.figure(figsize=(14, 9.6), dpi=110); sketch(fig.add_axes([.02, .50, .47, .42])); one_call(fig.add_axes([.54, .545, .44, .385]), example)
+    n = calls(fig.add_axes([.02, .06, .27, .31]), pairs); lengths(fig.add_axes([.485, .10, .165, .27]), V); k = far(fig.add_axes([.725, .10, .26, .27]), M)
+    for x, y, words in ((.02, .965, "Every click arrives three times"), (.54, .965, "One call, before and after"), (.02, .40, f"Who is calling? {n} pairs of overlapping calls"), (.32, .40, "How long is the whale?"), (.72, .40, f"How far away is it? {k} whales")): fig.text(x, y, words, fontsize=13, fontweight="bold", color=INK)
     fig.savefig(out, facecolor="white"); plt.close(fig); Image.open(out).convert("RGB").quantize(256).save(out)
 
 
-if __name__ == "__main__": dict(top=top, whale=keep_whale, draw_whale=draw_whale)[sys.argv[1]](*sys.argv[2:])
+if __name__ == "__main__": dict(top=top, whale=keep_whale, draw_whale=draw_whale, water=water)[sys.argv[1]](*sys.argv[2:])

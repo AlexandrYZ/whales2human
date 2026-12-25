@@ -48,7 +48,7 @@ DISTANCE by the echo against the tones that the water swallows
    10 to 16 less 6 to 10 kHz: rank -0.58 (-0.67 to -0.48), -0.58 dB a km; 359 whales, 69 days
 
 DEPTH from both echoes, 295 whales, 65 days: 319 to 536 m for half of the whales, 434 m in the middle
-   RULE 4  depth against the tones beyond the distance: rank -0.21 (-0.34 to -0.05); with the ground's copy of another whale -0.02, 0.000 of 200 shams are as low
+   RULE 4  depth against the tones beyond the distance: rank -0.21 (-0.34 to -0.05); with the ground's copy of another whale -0.03, 0.000 of 200 shams are as low
    0 to 200 m: 23 whales, +3.3 dB
    200 to 300 m: 41 whales, +0.7 dB
    300 to 400 m: 59 whales, +0.3 dB

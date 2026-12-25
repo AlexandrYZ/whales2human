@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Second count of all four jobs, written apart from who.py and judge.py: other formulas, other ways to an interval.
 
-    python3 recount.py pacific_calls.csv whales.csv minutes.csv ../seabed-copy/moorings.csv
+    python3 recount.py pacific_calls.csv whales.csv minutes.csv.gz ../seabed-copy/moorings.csv
 
 Calls: lags in whole tenths of a millisecond, a window of 1.5 ms laid over all differences, no pairing of clicks.
 Length: counted by hand, interval by leaving out one day at a time.
 Distance and depth: no formula. The whale is moved through the water until its echoes come at the right moment, with the exact ways (microphone 10 m above a flat ground, 1,500 m/s).
 """
-import csv, math, random, sys
+import csv, gzip, math, random, sys
 from collections import Counter, defaultdict
 from scipy.optimize import brentq
 from scipy.stats import spearmanr
@@ -68,7 +68,7 @@ def main(pacific, whales, minutes, moorings):
     say = lambda x: f"{100 * x[0]:+.1f} ({100 * x[1]:+.1f} to {100 * x[2]:+.1f})"
     print("   right less left in ", say(leave_one_out([(d, b - a) for d, a, b in zip(day, ok["raw"], ok["right"])]))); print("   right less sham    ", say(leave_one_out([(d, b - s) for d, s, b in zip(day, sham, ok["right"])]))); print("   right less wrong   ", say(leave_one_out([(d, b - (s + r) / 2) for d, s, r, b in zip(day, ok["sand"], ok["rock"], ok["right"])])))
     H = {r["deployment"]: float(r["depth_m"]) for r in csv.DictReader(open(moorings))} | {"dep02_s7": 440., "dep04_s7": 440.}; M = defaultdict(list)
-    for r in csv.DictReader(open(minutes)):
+    for r in csv.DictReader(gzip.open(minutes, "rt") if minutes.endswith(".gz") else open(minutes)):
         if r["bands"]: M[r["deployment"], r["file"], r["whale"]].append(r)
     X = []
     for (d, f, _), q in M.items():

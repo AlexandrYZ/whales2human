@@ -2,7 +2,7 @@
 """How long and how far away is each whale, with its echoes left in and taken out.
 
     python3 lengths.py HOURS [PROCESSES]        reads the first 43.75 minutes of the recordings of hours.csv, in its order; can be stopped and started again
-    python3 lengths.py HOURS join               HOURS/* -> minutes.csv and whales.csv
+    python3 lengths.py HOURS join               HOURS/* -> minutes.csv.gz and whales.csv
 
 Per whale: its minutes by the line of its surface echo (whales.py of ../seabed-copy), the way of the bottom's copy through them (way.py there), and the delay at which its clicks repeat themselves, which tells the length of the whale.
 raw      nothing taken out
@@ -10,9 +10,9 @@ right, mud, sand, rock   the place of the bottom's copy taken out, its way found
 cut      the same, the way found without a ground
 early2, early1, late1, late2     controls: a place 1.2 and .8 ms before and after that of right taken out
 sham     control: the way of another whale taken out, 20 times by lot; the share of times that the two readings agree
-minutes.csv has a reading for every minute. whales.csv has two for each whale: one from the first and one from the last of its minutes, with 2 minutes left out between them.
+minutes.csv.gz has a reading for every minute. whales.csv has two for each whale: one from the first and one from the last of its minutes, with 2 minutes left out between them.
 """
-import csv, pathlib, sys, time
+import csv, gzip, io, pathlib, sys, time
 from multiprocessing import get_context
 import numpy as np
 HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(1, str(HERE.parent / "seabed-copy"))
@@ -105,7 +105,7 @@ def say(v): return f"{v[0]:.3f} {v[1]:.1f} {v[2]:.1f}"
 
 
 def rows(head, x, C, M, G):
-    """The lines of one whale for minutes.csv, and its line for whales.csv if it can be read twice."""
+    """The lines of one whale for minutes.csv.gz, and its line for whales.csv if it can be read twice."""
     T = np.array([m["mid"] for m in M]); O = [dict(head, minute=round(m["mid"], 3), clicks=m["n"], surface=round(m["ms"], 2), loud=round(m["loud"], 1), bands=" ".join(f"{v:.1f}" for v in m["k"]) if "k" in m else "", **{k: say(reading(x, C[q:q + 1], None if g is None else g[q:q + 1])) for k, g in G.items()}, **{"way_" + k: "" if G[k] is None else round(float(G[k][q]), 2) for k in ("cut", *KNOWN)}) for q, m in enumerate(M)]
     a, b = halves(T)
     if min(len(a), len(b)) < 2: return O, []
@@ -141,7 +141,9 @@ if __name__ == "__main__":
         def curves(k): z = np.load(out / f"{k[0]}_{k[1]}.curves.npz"); return z["x"], z["c" + k[2]]
         sham(O, V, curves)
         for f, Q in (("minutes", O), ("whales", V)):
-            with open(HERE / f"{f}.csv", "w", newline="") as g: o = csv.DictWriter(g, list(Q[0])); o.writeheader(); o.writerows(Q)
+            g = io.StringIO(); o = csv.DictWriter(g, list(Q[0]), lineterminator="\n"); o.writeheader(); o.writerows(Q)
+            if f == "whales": (HERE / "whales.csv").write_text(g.getvalue())
+            else: (HERE / "minutes.csv.gz").write_bytes(gzip.compress(g.getvalue().encode(), 9, mtime=0))
         print(sum((out / f"{h['deployment']}_{h['start']}.whales.csv").exists() for h in H), "hours read,", len(O), "minutes,", len(V), "whales read twice")
     else:
         names = {}; [names.update({(d, w.stamp(n)): (n, s) for n, s, _ in w.recordings(d)}) for d in sorted({h["deployment"] for h in H})]; J = [(h["deployment"], h["start"], *names[h["deployment"], h["start"]], out) for h in H if not (out / f"{h['deployment']}_{h['start']}.whales.csv").exists()]; w.clicks(np.random.default_rng(0).normal(size=w.FS * 2).astype("f4") * 1e-3); t = time.time()
