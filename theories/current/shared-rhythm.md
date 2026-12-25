@@ -151,6 +151,13 @@ raised log RMSE 10.71% on 161 marked returns. Screening sub-ms openings
 after scoring gave a 1.36% gain. An older opening still beat the current
 one on the comparable cases. Verify very short intervals against audio.
 
+At those same deadlines, [the middle click](../failed/second-click-forecast.md)
+([#2914](https://github.com/DenisSergeevitch/whales2human/pull/2914), @weals-theater)
+worsened a joint forecast of start and opening. A later start-only model
+gained on both May dates. Given the number of starts per clip, it lost
+on 20 May and gained on 23 May. Test both parts separately before linking
+a particular opening to a subsequent start.
+
 The [projected collision test](projected-clash.md) could not reliably beat a constant delay on three dates.
 
 ## When both voices return

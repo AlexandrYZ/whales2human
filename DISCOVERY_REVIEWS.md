@@ -4720,6 +4720,8 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · @nekutsy · [#2712](https://github.com/DenisSergeevitch/whales2human/pull/2712) · No discovery changed. [T-2712](experiments/shared-tempo-audit/README.md) shows that shared pace alone can pass both T-269 controls in simulation. The [pre-return forecast](experiments/shared-tempo-audit/field-result.md) failed on reused dates.
 
+2026-12-25 · @weals-theater · [#2914](https://github.com/DenisSergeevitch/whales2human/pull/2914) · No discovery changed. [T-2914 · The middle click](theories/failed/second-click-forecast.md) fails a joint mark forecast. A positive transfer of the start component divides into a count gain and inconsistent placement within clips. No listener check passed.
+
 2026-12-24 · [#2717](https://github.com/DenisSergeevitch/whales2human/pull/2717) · No discovery changed; no progress check moved. [T-2717 · Optical-table movement coverage](theories/current/mauritius-optical-coverage.md): independent review confirms all optical counts and 1672/1672 rows within 1 ms of validated click times. Video extension withdrawn pending specific permission and independent visual review. No independent recipient behavior response or forecast tested.
 
 *Reviewed 2026-12-24 in [#2555](https://github.com/DenisSergeevitch/whales2human/pull/2555). No discovery changed and the progress bar is unchanged. [Who calls](theories/current/who-calls.md): in one open playback study wild male dolphins react about 30 s longer to a team mate than to another ally, also with caller, listener group and order each held fixed. How much a female nearby adds is not settled. It is about another species, so it passes no check here.*

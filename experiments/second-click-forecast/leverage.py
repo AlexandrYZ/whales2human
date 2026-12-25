@@ -48,9 +48,12 @@ def effects(x, z, y, g, i):
             a, b, label = x[train], x[test], y[train, j]
             model = np.column_stack((a, z[train]))
             _, slope = fit(model, label, np.column_stack((b, z[test])))
+            # Check the algebraic sign flip against a fresh held-out prediction.
+            mirrored, _ = fit(model, label, np.column_stack((b, -z[test])))
             sd = z[train].std()
             beta = slope / (sd if sd >= 1e-10 else 1.)
             direct[test, j] = beta*(z[test]-z[train].mean())
+            assert np.allclose(full[test, j]-2*beta*z[test], mirrored, atol=1e-10, rtol=0)
             slopes[test, j] = beta
             bounded = np.clip(b, a.min(0), a.max(0))
             c0, _ = fit(a, label, bounded)
