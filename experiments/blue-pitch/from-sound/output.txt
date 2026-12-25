@@ -60,8 +60,22 @@ planted calls: does the error depend on the true pitch or on the level put in? (
   all, score 12: found 883 of 1676; Hz per Hz of true pitch: start +0.0037 +-0.0059, middle +0.0019 +-0.0014; Hz per dB: start -0.0025 +-0.0062, middle +0.0003 +-0.0015; Hz a year: start -0.0003 +-0.0062, middle +0.0006 +-0.0015
   without the hour that this page drops, score 9: found 1158 of 1596; Hz per Hz of true pitch: start -0.0043 +-0.0065, middle -0.0004 +-0.0022; Hz per dB: start +0.0042 +-0.0051, middle +0.0026 +-0.0017; Hz a year: start +0.0022 +-0.0066, middle -0.0011 +-0.0022
   without the hour that this page drops, score 12: found 851 of 1596; Hz per Hz of true pitch: start +0.0029 +-0.0060, middle +0.0017 +-0.0014; Hz per dB: start -0.0032 +-0.0063, middle +0.0003 +-0.0015; Hz a year: start -0.0005 +-0.0062, middle +0.0006 +-0.0015
-  by true start pitch, Hz: 38 to 40: found 71% (strict 55%), error start -0.09, middle -0.02; 40 to 42: found 62% (strict 47%), error start -0.12, middle -0.02; 42 to 44: found 64% (strict 44%), error start -0.17, middle -0.02; 44 to 46: found 77% (strict 57%), error start -0.19, middle -0.05; 46 to 48: found 81% (strict 59%), error start -0.21, middle -0.03; 48 to 50: found 84% (strict 63%), error start -0.16, middle -0.03
-  by level put in, dB: 8 to 11: found 25% (strict 0%), error start -0.32, middle -0.10; 11 to 14: found 63% (strict 8%), error start -0.19, middle -0.04; 14 to 17: found 79% (strict 51%), error start -0.15, middle -0.03; 17 to 20: found 87% (strict 81%), error start -0.13, middle -0.02; 20 to 23: found 88% (strict 87%), error start -0.14, middle -0.03; 23 to 26: found 90% (strict 90%), error start -0.18, middle -0.02
+  by true start pitch (1 s after the start), Hz: 124 + 256 + 237 + 264 + 291 + 262 + 162 = 1596 of 1596 calls
+    36 to 38: 124 calls; looser list found 87 = 70%, error start -0.262, middle -0.046; strict list found 61 = 49%, error start -0.302, middle -0.052
+    38 to 40: 256 calls; looser list found 183 = 71%, error start -0.088, middle -0.021; strict list found 141 = 55%, error start -0.123, middle -0.025
+    40 to 42: 237 calls; looser list found 148 = 62%, error start -0.123, middle -0.017; strict list found 111 = 47%, error start -0.160, middle -0.030
+    42 to 44: 264 calls; looser list found 168 = 64%, error start -0.168, middle -0.022; strict list found 115 = 44%, error start -0.141, middle -0.028
+    44 to 46: 291 calls; looser list found 224 = 77%, error start -0.188, middle -0.050; strict list found 166 = 57%, error start -0.148, middle -0.024
+    46 to 48: 262 calls; looser list found 212 = 81%, error start -0.209, middle -0.032; strict list found 155 = 59%, error start -0.179, middle -0.021
+    48 to 50: 162 calls; looser list found 136 = 84%, error start -0.157, middle -0.034; strict list found 102 = 63%, error start -0.141, middle -0.023
+  by level put in, dB: 257 + 260 + 277 + 263 + 270 + 269 = 1596 of 1596 calls
+    8 to 11: 257 calls; looser list found 65 = 25%, error start -0.324, middle -0.101; strict list found none
+    11 to 14: 260 calls; looser list found 164 = 63%, error start -0.195, middle -0.043; strict list found 21 = 8%, error start -0.105, middle -0.021
+    14 to 17: 277 calls; looser list found 219 = 79%, error start -0.148, middle -0.030; strict list found 140 = 51%, error start -0.158, middle -0.034
+    17 to 20: 263 calls; looser list found 230 = 87%, error start -0.130, middle -0.021; strict list found 214 = 81%, error start -0.158, middle -0.025
+    20 to 23: 270 calls; looser list found 237 = 88%, error start -0.143, middle -0.026; strict list found 234 = 87%, error start -0.147, middle -0.027
+    23 to 26: 269 calls; looser list found 243 = 90%, error start -0.181, middle -0.023; strict list found 242 = 90%, error start -0.182, middle -0.025
+  true start pitch from 36.25 to 49.62 Hz: the program draws the frequency at the very start from 38 to 50 Hz, and the pitch is judged 1 s later
 
 blind readers, majority of three
 verdict     cannot_tell  elsewhere  here  no majority  nothing  other_whale

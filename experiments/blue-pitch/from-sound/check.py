@@ -126,12 +126,19 @@ for name, q0 in (("all", P), ("without the hour that this page drops", P[~P.empt
         e1, e2 = q.read_start - q.true_start, q.read_middle - q.true_middle
         print(f"  {name}, score {cut}: found {len(q)} of {len(q0)}; Hz per Hz of true pitch: start {drift(q.true_start, e1)}, middle {drift(q.true_middle, e2)}; Hz per dB: start {drift(q.level_in, e1)}, middle {drift(q.level_in, e2)}; Hz a year: start {drift(q.year, e1)}, middle {drift(q.year, e2)}")
 q = P[~P.empty_hour].copy()
-for name, col, edges in (("true start pitch, Hz", "true_start", [38, 40, 42, 44, 46, 48, 50]), ("level put in, dB", "level_in", [8, 11, 14, 17, 20, 23, 26])):
+for name, col, edges in (("true start pitch (1 s after the start), Hz", "true_start", list(range(36, 51, 2))), ("level put in, dB", "level_in", list(range(8, 27, 3)))):
     g = pd.cut(q[col], edges)
-    a = pd.DataFrame({c: q[(q.found == 1) & (q.score >= c)].groupby(g, observed=True).size() / q.groupby(g, observed=True).size() for c in (9, 12)}).fillna(0)
-    k = (q.found == 1) & (q.score >= 9)
-    b = (q.read_start - q.true_start)[k].groupby(g[k], observed=True).mean(), (q.read_middle - q.true_middle)[k].groupby(g[k], observed=True).mean()
-    print(f"  by {name}:", "; ".join(f"{i.left:.0f} to {i.right:.0f}: found {a[9][i]:.0%} (strict {a[12][i]:.0%}), error start {b[0][i]:+.2f}, middle {b[1][i]:+.2f}" for i in a.index))
+    assert g.notna().all(), "a call lies in no group"
+    n = q.groupby(g, observed=False).size()
+    print(f"  by {name}: {' + '.join(map(str, n))} = {n.sum()} of {len(q)} calls")
+    for i in n.index:
+        p = q[g == i]
+        parts = []
+        for cut, title in ((9, "looser"), (12, "strict")):
+            f1 = p[(p.found == 1) & (p.score >= cut)]
+            parts.append(f"{title} list found none" if not len(f1) else f"{title} list found {len(f1)} = {len(f1) / len(p):.0%}, error start {(f1.read_start - f1.true_start).mean():+.3f}, middle {(f1.read_middle - f1.true_middle).mean():+.3f}")
+        print(f"    {i.left} to {i.right}: {len(p)} calls; " + "; ".join(parts))
+print(f"  true start pitch from {q.true_start.min():.2f} to {q.true_start.max():.2f} Hz: the program draws the frequency at the very start from 38 to 50 Hz, and the pitch is judged 1 s later")
 
 # ---------- blind readers ----------
 R = table("readers.csv")
@@ -140,6 +147,7 @@ ans = R[["reader1", "reader2", "reader3"]]
 R["verdict"] = [c[0][0] if (c := Counter(r).most_common())[0][1] >= 2 else "no majority" for r in ans.to_numpy().tolist()]
 print("\nblind readers, majority of three")
 print(pd.crosstab(R.source, R.verdict).to_string())
+assert pd.crosstab(R.source, R.verdict).to_numpy().sum() == len(R) == 484
 R["here"] = R.verdict == "here"
 pairs = [(ans.iloc[:, a] == ans.iloc[:, b]).mean() for a, b in ((0, 1), (0, 2), (1, 2))]
 print("two readers give the same answer:", ", ".join(f"{p:.0%}" for p in pairs))
