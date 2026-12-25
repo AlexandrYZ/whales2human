@@ -102,6 +102,15 @@ echo-like distinct pairs (same count, all gaps within 5 ms): 7; of them separate
 later row quieter than earlier in 106/190 distinct pairs; median level difference -1.5 dB
 not separated (file, group): [('CETI23-037', np.float64(0.6)), ('CETI23-157', np.float64(0.6)), ('CETI23-163b', np.float64(0.33)), ('CETI23-163b', np.float64(0.71)), ('CETI23-190', np.float64(0.36)), ('CETI23-203', np.float64(0.2)), ('CETI23-203b', np.float64(0.43)), ('CETI23-222', np.float64(0.71)), ('CETI23-222', np.float64(0.62)), ('CETI23-222', np.float64(0.52)), ('CETI23-224', np.float64(0.52)), ('CETI23-224', np.float64(0.2)), ('CETI23-225', np.float64(0.37)), ('CETI23-232', np.float64(0.72))]
 
+$ python3 -I experiments/hear-overlap-split/posthoc_review.py <S62R folder>     (post hoc after review)
+1. wider grid: dev choice r=3 C=0.6 dev 109/259 = 0.421 (R0 dev 131/259 = 0.506)
+   test R0 444 R1 434 of 925; diff -0.0108 [-0.0276, +0.0121]
+2. pairs not eligible (plan rule): {'duplicate row in pair': 76, 'a row has <3 clicks after 3 ms rule': 11}
+4. strict exclusion: pairs 164/178 separated, size-matched chance 12.0 (0.068); controls 24/191, chance 37.6 (0.197); median clicks per pair 10, per control 7
+   pairs: observed minus size-matched chance share +0.8538 [+0.7818, +0.8913] over 15 groups
+3/4. loose exclusion: pairs 164/178 separated, size-matched chance 11.8 (0.066); controls 24/191, chance 37.7 (0.197); median clicks per pair 10, per control 7
+   pairs: observed minus size-matched chance share +0.8552 [+0.7841, +0.8915] over 15 groups
+
 $ python3 -I experiments/hear-overlap-split/stereo027.py <S62R folder>     (post hoc, exploratory; per-pair lines omitted, all 24 read "sep 0.00  median delay -0.010 vs -0.010 ms")
 channel correlation (whole file, band-passed): 0.936
 interleaved pairs 24, eligible 24; delay-separated 0/24

@@ -10,6 +10,7 @@ python3 -I experiments/hear-overlap-split/split.py <S62R folder> --wide   # date
 python3 -I experiments/hear-overlap-split/recount.py <S62R folder>        # separately written recount of (A) and (B)
 python3 -I experiments/hear-overlap-split/posthoc.py <S62R folder>        # post hoc: duplicate rows, echo-like pairs
 python3 -I experiments/hear-overlap-split/stereo027.py <S62R folder>      # post hoc: channel delay on CETI22-027
+python3 -I experiments/hear-overlap-split/posthoc_review.py <S62R folder> # post hoc after review: wider grid, exclusions, size-matched chance
 ```
 
 Expected output: [score.txt](score.txt). Key lines: `(A) test recall R1 - R0 = -0.0108  95% group bootstrap [-0.0276, +0.0121]` → FAIL; `(B) share difference +0.7957  95% group bootstrap [+0.6422, +0.8490]` → PASS. Run time is a few minutes, mostly band-pass filtering of the WAVs. No manual step.
