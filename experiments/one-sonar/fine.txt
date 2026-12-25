@@ -1,0 +1,12 @@
+cut    cut    all    | start: 1.106, lower limit 1.004, p high 0.0220, lowest without sw21_215 1.019 | end: 1.069, lower limit 0.972, p high 0.0599, lowest without sw21_215 1.001
+cut    cut    usual  | start: 1.111, lower limit 1.008, p high 0.0189, lowest without sw21_215 1.024 | end: 1.074, lower limit 0.976, p high 0.0501, lowest without sw21_215 1.006
+cut    whole  all    | start: 1.107, lower limit 1.004, p high 0.0214, lowest without sw21_215 1.020 | end: 1.077, lower limit 0.979, p high 0.0447, lowest without sw21_215 1.009
+cut    whole  usual  | start: 1.112, lower limit 1.009, p high 0.0183, lowest without sw21_215 1.025 | end: 1.082, lower limit 0.984, p high 0.0374, lowest without sw21_215 1.015
+moment cut    all    | start: 1.117, lower limit 1.012, p high 0.0156, lowest without sw21_215 1.030 | end: 1.065, lower limit 0.967, p high 0.0696, lowest without sw21_215 0.997
+moment cut    usual  | start: 1.122, lower limit 1.017, p high 0.0134, lowest without sw21_215 1.035 | end: 1.070, lower limit 0.971, p high 0.0588, lowest without sw21_215 1.002
+moment whole  all    | start: 1.118, lower limit 1.013, p high 0.0151, lowest without sw21_215 1.032 | end: 1.073, lower limit 0.974, p high 0.0529, lowest without sw21_215 1.005
+moment whole  usual  | start: 1.123, lower limit 1.018, p high 0.0128, lowest without sw21_215 1.037 | end: 1.078, lower limit 0.979, p high 0.0445, lowest without sw21_215 1.010
+kept   cut    all    | start: 1.133, lower limit 1.028, p high 0.0090, lowest without sw21_215 1.047 | end: 1.079, lower limit 0.980, p high 0.0438, lowest without sw21_215 1.011
+kept   cut    usual  | start: 1.137, lower limit 1.032, p high 0.0074, lowest without sw21_215 1.052 | end: 1.084, lower limit 0.985, p high 0.0365, lowest without sw21_215 1.017
+kept   whole  all    | start: 1.134, lower limit 1.029, p high 0.0085, lowest without sw21_215 1.048 | end: 1.087, lower limit 0.988, p high 0.0320, lowest without sw21_215 1.019
+kept   whole  usual  | start: 1.139, lower limit 1.033, p high 0.0071, lowest without sw21_215 1.053 | end: 1.092, lower limit 0.993, p high 0.0267, lowest without sw21_215 1.025

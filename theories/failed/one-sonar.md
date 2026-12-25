@@ -8,6 +8,8 @@
 
 This is exploratory. All nine dates had been used for other questions.
 
+*Added on 25 December 2026:* the plan left four rules open, found by @Danikanik in [#2598](https://github.com/DenisSergeevitch/whales2human/pull/2598), and in one of them its word "unchanged" was wrong. [All 24 readings](../../experiments/one-sonar/plan.md#added-on-25-december-2026-rules-this-text-left-open) give 1.09 to 1.11 for the planned ratio and 1.07 to 1.09 from the end of the dive. No conclusion of this page changes.
+
 ## The idea
 
 A hunting sperm whale clicks once or twice a second and listens for echoes. A companion close by hears them too. We asked, second by second, whether one whale's silences fall where the other clicks.

@@ -59,3 +59,21 @@ Where half of the gaps are buzzes, 20% of gaps is about 40% of real silences.
 ## Order of work
 
 Plan and scorer are committed, then `--score` runs once. A second agent recounts from this plan without the code. Every result is reported.
+
+## Added on 25 December 2026: rules this text left open
+
+@Danikanik's audit ([#2598](https://github.com/DenisSergeevitch/whales2human/pull/2598)) found four rules that a reader cannot take from the text above. The program, the score and the conclusions stay as they were. The program does this:
+
+- **11 September 2002:** only clicks from 15:20 on count, an hour after the air guns stopped, as in T-1229.
+- **A dive across a clock skip** (sw15_078c, sw15_091a) is cut there, and the part counts if it is still a hunting dive.
+- **Seconds left out beside shared clicks** move along with the rolled record.
+- **Shared clicks** are looked for among all listed clicks and on all nine dates. T-1229 looks among usual clicks and on seven dates, so "unchanged" above was wrong here.
+
+**Does it matter?** Scored afterwards in all 24 combinations of the possible readings ([rules.py](rules.py), [output](rules.txt), and the last line with 200,000 draws: [fine.py](fine.py), [output](fine.txt)):
+
+| | Published | All readings |
+| --- | --- | --- |
+| Planned ratio | 1.089, p .016 | 1.086 to 1.108, p .005 to .017 |
+| Same time before the dive ended, added in review | 1.069, p .062 | 1.065 to 1.092, p .027 to .070 |
+
+"Silent together" stays withdrawn: the second test misses its limit of .025 in every reading, in the widest one only just. Taking turns is still not seen: no lower limit is below .96, and a fifth of the meeting silences dropped would give about .91.
