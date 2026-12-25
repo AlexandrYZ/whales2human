@@ -4,8 +4,6 @@ T-2969 · [#2969](https://github.com/DenisSergeevitch/whales2human/pull/2969) ·
 
 **Two of six planned results that had held are weaker than we said: the common course off Cape Hatteras, and the common click pace in the first of its two tests that held.** Their intervals began at +0.22 and +0.21. Made for so few days they begin at about 0. Two tests without such an interval still tell both from 0, but not by much. Both come from the season of 2017-2018, 15 days each, 13 of them off Hatteras. The other four stay well clear.
 
-**Added on 2026-12-25.** @GusevV1987 [tracked the whales off Hatteras again](https://github.com/DenisSergeevitch/whales2human/pull/2969#issuecomment-8075454369) from the sound, with programs and a plan of their own. On the 60 pairs that both have the course comes back, +0.62 (0.39 to 0.89). With all 235 pairs that their plan lets in it is +0.37 (-0.05 to 0.70), or -0.32 to 0.91 when widened by this rule. By their plan that does not agree. So "at the edge" is not too cautious for the course off Hatteras. [More](../../discoveries/shared-course-hatteras.md). The pace was not checked.
-
 ## Why
 
 We draw whole days again and take the middle 95% of the scores. @cheack [showed](https://github.com/DenisSergeevitch/whales2human/pull/2716) for Blake Escarpment that such intervals miss the truth too often when a few days carry the weight. The same holds for our results elsewhere. In worlds without any effect, made with our real days and weights, the published kind of interval holds the truth in **81 to 94%** of cases instead of 95% ([output](fresh.txt)).
