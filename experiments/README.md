@@ -18175,6 +18175,8 @@ Expect +0.0561 bits for everything on 915 gaps with weighted dates and p = 0.002
 `replies.py` takes 3 to 5 minutes for each set, `moves.py` about one, `sensitivity.py` up to two, the other two a few seconds. [pool.py](date-weights/pool.py)
 can weight any other table: give it a CSV with the columns date, estimate and se. Only `check.py` needs pandas.
 
+[Date weights follow-up](recheck-belly-projection/README.md) decomposes the belly-down projection into pitch and roll and compares the roll contrast after marks with the same contrast before them. See that page for the pinned inputs and commands.
+
 ## Alike codas, alike moves
 
 [T-1079](../theories/failed/same-call.md) · [plan and definitions](same-call/plan.md) ·

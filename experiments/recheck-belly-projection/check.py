@@ -6,6 +6,7 @@ from io import StringIO
 import json
 import math
 import os
+import random
 from pathlib import Path
 import sqlite3
 import subprocess
@@ -185,10 +186,22 @@ def check(connection, excluded, report):
         days = report[panel]["days"]
         if not days:
             continue
+        rng = random.Random(2251)
+        samples = [[days[int(rng.random() * len(days))] for _ in days] for _ in range(9999)]
         for i in range(3):
             for j in range(3):
-                value = math.fsum(rebuilt[d][i][j] for d in days) / len(days)
+                values = {d: rebuilt[d][i][j] for d in days}
+                value = math.fsum(values.values()) / len(days)
                 error = max(error, abs(value - report[panel]["mean"][i][j]))
+                means = sorted(math.fsum(values[d] for d in draw) / len(days) for draw in samples)
+                for q, bound in ((.025, "lower"), (.975, "upper")):
+                    rank = q * (len(means) - 1)
+                    floor = math.floor(rank)
+                    interpolated = means[floor] + (rank - floor) * (means[floor + 1] - means[floor])
+                    error = max(error, abs(interpolated - report[panel][bound][i][j]))
+                for day, estimate in report[panel]["omit"].items():
+                    omit = math.fsum(v for d, v in values.items() if d != day) / (len(days) - 1)
+                    error = max(error, abs(omit - estimate[i][j]))
     assert error <= 1e-10, error
     print(f"INDEPENDENT_CHECK PASS ({len(excluded)} marked rows, {len(actual_cells)} strata, "
           f"{len(rebuilt)} dates; max error {error:.3g})")
