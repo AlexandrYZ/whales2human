@@ -10,8 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import predict as p  # noqa: E402
 
 
-def select(f, h, t):
-    base, x, y, mast = p.filtered(f, [2, 1, 3, 0])
+def classify(f, h, t, base, x, y, mast):
     a, b = t.T
     z, good, _ = p.lead(base, mast, a)
     good &= abs(z) <= 1.05 * p.K
@@ -46,15 +45,25 @@ def select(f, h, t):
         sum(repeat),
     )
     kept = echo | repeat
-    zlate, quality, _ = p.lead(base, mast, b[kept])
+    root = p.K * np.sqrt(np.maximum(0, 1 - (norm(late) / p.K) ** 2)) - z
+    return np.rec.fromarrays(
+        [x[kept] for x in [a, b, g, u, z, echo, predicted, root]],
+        names="a,b,g,u,z,echo,D,root",
+    )
+
+
+def select(f, h, t):
+    waves = p.filtered(f, [2, 1, 3, 0])
+    chosen = classify(f, h, t, *waves)
+    zlate, quality, _ = p.lead(waves[0], waves[3], chosen.b)
     return np.rec.fromarrays(
         [
-            a[kept],
-            g[kept],
-            u[kept],
-            echo[kept],
-            predicted[kept],
-            zlate - z[kept],
+            chosen.a,
+            chosen.g,
+            chosen.u,
+            chosen.echo,
+            chosen.D,
+            zlate - chosen.z,
             quality,
         ],
         names="a,g,u,echo,D,Z,quality",
