@@ -55465,3 +55465,6 @@ python3 -I $E/mates.py worlds 100 7 "halves 2 km apart,boat stays with a cluster
 
 Expect `mates 52.6, non-mates 46.4, difference +6.2 (-11.1 to +23.4)` and `VERDICT: no`. The made-up seas take over an hour in all, the rest some minutes. Their label "yes, beyond habit" in `worlds.txt` was renamed by hand before the score. `after.txt` and `check.txt` say "each pair one vote" in places: that is each pair of dives. Fixed seeds, no other manual step.
 
+### Coherent delay calibration for floor holding
+
+[Outcome and commands](../theories/current/coherent-floor-delay.md) · [Frozen plan](recheck-coherent-floor-delay/plan.md) · [Scorer](recheck-coherent-floor-delay/score.py) · [Independent recount](recheck-coherent-floor-delay/check.py). Use the pinned S01 dialogue CSV. Expect 0 matched pairs, 8 geometrically feasible target shifts and 4 lower-run control anchors on 2 dates. The 64 iterations produce one unchanged timeline, so positive-dose sensitivity is open.
