@@ -129,6 +129,7 @@ A named echo can be taken out of the recording. [clean.py](../experiments/distil
 
 - **Plan first.** Rules, programs and the list of hours were public at 12:53 UTC on 25 December, before the first hour was read. Rule 4 came at 13:13, with 64 of 260 hours finished and nothing of them looked at. The last hour was read at 13:53, all 260 count.
 - **A second count.** [recount.py](../experiments/distil-echoes/recount.py) shares no line with the first. It moves the whale through the water until both echoes come right, where the first uses a formula. It finds 19 of 34 pairs, 335 and 352 of 561 whales, −.77 for the distance and −.16 for the depth, the same as the first.
+- **A third count, by another contributor.** @siriusfreak [wrote programs of their own](https://github.com/DenisSergeevitch/whales2human/pull/2975#pullrequestreview-6508523780) and found the same 19 of 34 pairs, 335 and 352 of 561 whales, −.77 and −.16. They worked from our tables, not from the sound.
 - **Limits by days,** widened as for the calls: rule 1 +.7 to +5.4, rule 3 −.82 to −.70, rule 4 −.28 to −.05.
 - **Places where no echo is.** The same width taken out .8 and 1.2 ms before or after the copy costs .9 to 2.1 of 100.
 - **By chance** 13 of 100 agree: first reading of one whale, second one of a whale of another day.
@@ -141,7 +142,7 @@ A named echo can be taken out of the recording. [clean.py](../experiments/distil
 - **The program guards the whale's own pulse.** A way that stays on the commonest delay of the whale is not taken for the copy. That rule was made on known whales. The sham does not need it, so part of the gain could come from it.
 - **High tones also fade when a whale faces away.** That blurs the picture of the distance. It cannot draw it, for the delay of an echo does not care where the whale looks.
 - **Loud whales only.** The hours were chosen because a train of clicks stood 28 dB above the noise.
-- **Nobody has measured these whales.** Two readings that agree can both be wrong. And the distance has the water as its judge, not a second microphone.
+- **Nobody has measured these whales.** Two readings that agree can both be wrong. And the distance has the water as its judge, not a second microphone. What would decide more, says @siriusfreak too, is a whale whose distance or depth has been measured, or a second microphone on the same clock.
 
 ## What it does not do
 
