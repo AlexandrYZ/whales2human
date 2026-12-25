@@ -143,3 +143,12 @@ These runs are made again. The copies, the rules and the decision stay as they a
 - Twenty more even cuts for the six cases that rest on a day.
 - The counts in the even cuts are up to 7% below those of the day, not 5% as written above.
 - **A fault of the runner.** S19A lay in the input folder under one more name than the runner knew, and that copy was not cut. spectrum-depth had read it and so looked "untouched". run.py now finds all copies by their content. The lists of opened files show that no other program had read an uncut copy. spectrum-depth was run again on all copies: [output-repaired.txt](output-repaired.txt), same rules as the frozen score.
+
+## Notes added after the review, 25 December 2026
+
+The plan above is unchanged. A second agent of the same model read the study, wrote its own programs ([check.py](check.py), [check_draws.py](check_draws.py), [check_extra.py](check_extra.py)) and ran all programs again. The new counts are in [reviewed.py](reviewed.py) and [output-reviewed.txt](output-reviewed.txt).
+
+- **The count with one vote for each group of pages,** promised under "Which findings", was not in the frozen output, and `--mended` prints it without its range. As planned it is 3.67 of 23 for 2 March (6.1 to 35.5%), undecided.
+- **Six even cuts were too few.** Every finding that loses its verdict without a day, and that kept it in three or more of six even cuts, now has 26 cuts or more. "Rests" still asks for five in six.
+- **next-move** is also run through [gap.py](../next-move/gap.py), the correction that its own page publishes. I had taken the uncorrected program.
+- **Runs of next-move are not the same twice.** Its random slides change from start to start. p moves by a few thousandths (.020 or .023 on the full tables) and single even cuts can change side at .025: even-085-2 and even-090-5 did. All other programs print the same each time.
