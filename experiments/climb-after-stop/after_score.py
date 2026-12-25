@@ -7,13 +7,16 @@
 2. Two readings whose interval lay above 0 (season 2018-2019, recordings of 9 or 18 minutes), the short recordings beside
    them, and the reading with the most cue cases (every stop as one cue): how often do stops dealt at random inside the
    recordings give as much?
-Uses the functions of climb_after_stop.py unchanged. Seeds 20261255 to 20261259.
+3. Added on the day of publication: the open correction #2968 says that the lander AMAR384 at Blake Escarpment leaned
+   another way from autumn 2019 on, so that its depths of those weeks are off. The estimate without every recording of
+   AMAR384 from 1 October 2019 on, for all seasons and for the season 2018-2019 that holds them.
+Uses the functions of climb_after_stop.py unchanged. Seeds 20261255 to 20261261.
 """
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from climb_after_stop import A, B, BOOT, DEALS, FULL, K, M, P, D, SEED, Y, Lcg, add, by_group, cases, centre, deal, encounters, load, moments, solve, total, with_flags  # noqa: E402
+from climb_after_stop import A, B, BOOT, DEALS, FULL, K, M, P, D, SEED, Y, Lcg, add, by_group, cases, centre, deal, encounters, load, moments, report, solve, total, with_flags  # noqa: E402
 
 
 def main():
@@ -62,6 +65,15 @@ def main():
         above = sum(v >= real for v in dealt)
         say(f"  {label}: {real:+.3f} m, {int(sum(z[A] for z in r))} cue cases in {len(r)}; dealt mean {mean:+.3f}, sd {sd:.3f}; "
             f"{above} at or above, p = {(1 + above) / (1 + DEALS):.4f} (one-sided, seed {SEED + 31 + n})")
+    say()
+    say("Without the recordings of the lander AMAR384 from 1 October 2019 on (open correction #2968)")
+    tilted = [c["recording"].startswith("AMAR384.") and c["day"][3:] >= "20191001" for c in cs]
+    say(f"  left out: {sum(tilted)} cases, {int(sum(z[A] for z, t in zip(rows, tilted) if t))} of them A, on {len({c['day'] for c, t in zip(cs, tilted) if t})} station-days")
+    for n, (label, keep) in enumerate((("all seasons", lambda c: True), ("season 2018-2019", lambda c: c["season"] == "2018-2019"))):
+        k = [i for i, c in enumerate(cs) if keep(c) and not tilted[i]]
+        q = report([rows[i] for i in k], [recs[i] for i in k], [groups[i] for i in k], SEED + 35 + n)
+        say(f"  {label}: {q['estimate']:+.3f} m (95% {q['low']:+.3f} to {q['high']:+.3f}), {q['a']} A in {q['cases']} cases, {q['groups']} encounters, "
+            f"{q['valid_resamples']} resamples, seed {SEED + 35 + n}")
     (Path(__file__).resolve().parent / "after-score.txt").write_text("\n".join(lines) + "\n")
 
 

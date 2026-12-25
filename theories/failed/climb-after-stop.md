@@ -62,7 +62,7 @@ Other readings without a vote, as planned:
 | Stopped whale within 494 m of the listener's range | +2.96 m (−1.46 to +8.05) | 112 |
 | Stopped whale farther than that | +3.76 m (−5.47 to +10.75) | 111 |
 
-**Two intervals lie above 0: the season 2018-2019 and the longer recordings.** Neither has a vote, and the interval is too narrow by itself: with stops dealt at random it lay above 0 in 7 of 100 trials where 2.5 are expected ([design run](../../experiments/climb-after-stop/design.txt)). Dealt stops, counted after the score, reach the value of 2018-2019 in 101 of 1,999 deals (p = .051, one-sided) and that of the longer recordings in 185 (p = .093); every stop as one cue, 202 (p = .10). Among three seasons and fourteen readings without a vote this is what chance gives. It is a lead for a fourth season, not a finding.
+**Two intervals lie above 0: the season 2018-2019 and the longer recordings.** Neither has a vote, and the interval is too narrow by itself: with stops dealt at random it lay above 0 in 7 of 100 trials where 2.5 are expected ([design run](../../experiments/climb-after-stop/design.txt)). Dealt stops, counted after the score, reach the value of 2018-2019 in 101 of 1,999 deals (p = .051, one-sided) and that of the longer recordings in 185 (p = .093); every stop as one cue, 202 (p = .10). Among three seasons and fourteen readings without a vote this is what chance gives. It is a lead for a fourth season, not a finding, and for 2018-2019 a weak one: without the weeks of one lander whose depths are under correction its interval reaches below 0 (see below).
 
 ## What the test could see
 
@@ -75,9 +75,10 @@ One in eight would have been called by the interval in 64 of 100 trials only. On
 - **Whales that leave quietly.** Regular clicks end early in the ascent (Watwood et al. 2006). The listener has no depth in minute `s+1` in 98 of 321 cases after A (30.5%), 99 of 315 after B (31.4%) and 424 of 1,999 otherwise (21.2%). The 9 points are equal for A and B, as a shared break of the tracker would give. They may also hold listeners that left. I saw this figure by accident before the freeze; the plan says how.
 - **Who heard whom.** The range is a distance from the recorder, not between whales.
 - **Other places.** 218 of the 223 A cases are from Blake Escarpment, and one encounter holds 70 of them.
+- **One lander's depths may be off.** The open correction [#2968](https://github.com/DenisSergeevitch/whales2human/pull/2968) of @abarsegov says that the lander AMAR384 at Blake Escarpment leaned another way from autumn 2019 on, so that its depths of those weeks are off. 331 of the 2,011 cases and 49 of the 223 A come from that lander from 3 October 2019 on, 8 station-days, all in the season named 2018-2019. Its corrected tables are not merged and were not used here. Without those recordings, counted on the day of publication: **+1.87 m (−3.18 to +6.43)**, 174 A in 35 encounters, so the verdict does not rest on them. The season 2018-2019 without them: +6.14 m (−5.64 to +12.93), 28 A.
 - **Independence.** Every recording was scored before for other questions. Nothing here is a confirmation on new encounters.
 
-**Next test.** Take the end of clicking from click trains and not from depth rows, so that a stop is a silence, on recordings longer than nine minutes; count the listener's own silence as a second outcome beside its climb; and score 2018-2019 against a fourth season under a new plan.
+**Next test.** Take the end of clicking from click trains and not from depth rows, so that a stop is a silence, on recordings longer than nine minutes; count the listener's own silence as a second outcome beside its climb; and score 2018-2019 against a fourth season under a new plan, once the depths of #2968 are settled. The open [#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986) of @lemonleks offers a table of who clicked in which minute at these recorders, which may give silence itself.
 
 ## Checked how
 
