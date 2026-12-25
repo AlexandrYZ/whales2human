@@ -108,3 +108,5 @@ If deep callers are on the move here too, that is a rule found in one population
 ---
 
 *Note of 06:22 UTC, 25 December 2026, before any recording of the test was opened:* **the first count now needs a line beyond doubt.** We looked again at the 19 deep callers of the Gulf that this question comes from. A call whose echo stands on few clicks fits many lines, and nine in ten of the lines that we try belong to a moving whale. So chance could make callers look as if they were on the move, but not hunting whales, which click all the time. Rule G was made against this and tried on the Gulf only. There it leaves 15 of 16 callers and 140 of 403 hunting whales on the move. The second program finds 16 of 17. The count by rule E alone, as the first version of this plan had it, is printed without a vote. The second count stays as it was.
+
+*Note of 06:30 UTC, still before any recording was opened:* the blind look also shows up to ten calls of every encounter with an echo at 90 ms or more whose way the first program cannot tell. The second program may read a way there, and then it needs the word of the eye. No vote of the first program changes.

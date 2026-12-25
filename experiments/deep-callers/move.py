@@ -17,11 +17,11 @@ MOVES = ("up", "down")
 every = q.deep                                                     # all calls with an echo and a way by rule E, for the second count
 
 
-def by_lot(R, group):
+def by_lot(R, group, most=TRIES):
     """The first five by lot of each group."""
     G = {}
     for r in sorted(R, key=q.lot): G.setdefault(group(r), []).append(r)
-    return [r for C in G.values() for r in C[:TRIES]]
+    return [r for C in G.values() for r in C[:most]]
 
 
 def fast_or_not(R): return by_lot(every(R), lambda r: (r["encounter"], r["kind"]))
@@ -75,8 +75,13 @@ def main():
     R = q.calls(); eye, _ = q.words(); print("ARE DEEP CALLERS ON THE MOVE?"); print("  ", move(R, eye).upper()); more(R, eye); print("\nDOES A FAST CALL MARK THE WAY DOWN?"); q.deep = fast_or_not; q.count()
 
 
+def also(R):
+    """Ten calls by lot of every encounter with an echo at 90 ms or more, whatever its way: the second program may read a way there."""
+    return by_lot([r for r in R if r["new"] and readable(r) and heard(r) and delay(r) >= .9 * DEEP], lambda r: r["encounter"], 2 * TRIES)
+
+
 def draw(keep, folder):
-    q.deep = lambda R: list({key(r): r for r in fast_or_not(R) + deep(R)}.values()); q.draw(keep, folder)
+    q.deep = lambda R: list({key(r): r for r in fast_or_not(R) + deep(R) + also(R)}.values()); q.draw(keep, folder)
 
 
 if __name__ == "__main__": {"draw": draw, "join": q.join}.get(sys.argv[1] if sys.argv[1:] else "", lambda *a: main())(*sys.argv[2:])
