@@ -54143,6 +54143,24 @@ awk -F, -f $D/recount.awk $IN/Haifa_annotations.csv                      # recou
 Expect `quick even five, before the first feeding dive: BELOW`, `25 of 2326 calls`, and `quick opening, before the first feeding dive: ABOVE`, `178 of 2326 calls`. The second vote decides nothing, see the page. Fixed seeds, no manual step. Every program but `check.py` and the awk count stops if an input has another SHA-256.
 
 
+## A hidden change in the listeners of T-2038
+
+[T-2748 result](../theories/current/slow-two-ways.md) · [Plan](slow-two-ways/plan.md), version 4 frozen in `c53d94d9c` · [Failed versions](slow-two-ways/trials.txt). Reads the tables of [Slow clicks and hunting whales](#slow-clicks-and-hunting-whales) in `slow-listeners/`. `ways.py`, `after.py` and `audit_2748.py` check their SHA-256 before they score. `recount.py` does not, so run it after `ways.py` on the same folder. Standard library only, tested with Python 3.13. No manual step.
+
+```sh
+cd experiments/slow-two-ways
+python3 -I ways.py count ../slow-listeners 2023
+python3 -I ways.py score ../slow-listeners 2023                 # the season of the plan
+python3 -I ways.py score ../slow-listeners 2022 2024 --frozen   # 7 s, the test
+python3 -I recount.py ../slow-listeners 2022 2024               # 8 s, a second program from the plan text
+python3 -I ways.py plant ../slow-listeners 2022 2024 --frozen   # reactions put in by hand
+python3 -I toy.py                                               # an hour, six kinds of made-up tables
+python3 -I after.py ../slow-listeners                           # 20 s, looked at after the test
+python3 -I audit_2748.py ../slow-listeners                      # 5 s, a third program, by ChatGPT, unchanged
+```
+
+Expected: the test gives **-0.0124 (-0.0321 to +0.0051)** over 611 cases and "open" ([test](slow-two-ways/test.txt)); 2023 gives +0.0038 (-0.0232 to +0.0266) over 311 cases ([output](slow-two-ways/development.txt)). After the test: [output](slow-two-ways/after.txt), [third program](slow-two-ways/audit.txt). Output of the earlier versions: [1](slow-two-ways/development-v1.txt), [2](slow-two-ways/development-v2.txt), [3](slow-two-ways/development-v3.txt); [`v1_null.py`](slow-two-ways/v1_null.py) scores version 1 with no reaction.
+
 ## T-2620 Hunting depth and the tide, by pressure
 
 [Result](../theories/current/tide-by-pressure.md) · [plan](tide-by-pressure/plan.md) · [replay guide](tide-by-pressure/README.md). Python 3.11 or newer with NumPy and SciPy, run with 2.5.5 and 1.18.1. `$D` holds `accessory.csv.zip` and `gps.csv` of [S-GOC](../SOURCES.md#s-goc-gulf-of-california-depth-tags) and `BEHAV.csv` of [S2620B](../SOURCES.md#s2620b-bahamas-dive-records).
@@ -54175,6 +54193,35 @@ python3 -I $E/boxes.py MOESM1.csv DCLDE
 ```
 
 Fixed seeds. Each prints its text file, and `count` the first lines of `score.txt`. All together take about ten minutes. Two labels need care. In `trial.txt` the name of the third verdict was changed by hand from "matching" to "within seconds". In `after.txt` the line "the most it can be" is not the most: `check.txt` has a higher figure, 1.14, and `boxes.txt` with a wider search 1.20. After the score the last line of `overlap.py` was changed so that the other programs can load it without running it. Expect `VERDICT no: ratio 0.99 (0.79 to 1.16)`.
+
+## T-2749 Lunges in step
+
+[Result](../theories/current/lunge-step.md) · [plan](lunge-step/plan.md) · [reading of the tags](lunge-step/rows.py), [program](lunge-step/step.py), [first output](lunge-step/output.txt) · **[corrected count](lunge-step/again.py), [output](lunge-step/again.txt)** · [made-up whales](lunge-step/planted.py), [output](lunge-step/planted.txt) · [published measure](lunge-step/ladder.py), [output](lunge-step/ladder.txt) · [checks after the score](lunge-step/after.py), [output](lunge-step/after.txt) · [second program](lunge-step/recount.py), [output](lunge-step/recount.txt) · second agent: [own count](lunge-step/check.py) and [ties](lunge-step/check_ties.py), [output of both](lunge-step/check.txt)
+
+The input is [S2749M](../SOURCES.md#s2749m-lunges-of-antarctic-minke-whales), kept outside the repository. Python 3 with numpy and scipy. Unpack `AntarcticfeedingIndices.zip` in an empty folder `$D`, so that `$D/feedingIndices` holds the lunge files, and compare its SHA-256 with [inputs.sha256](lunge-step/inputs.sha256). `depth.py` then reads the depth of the tags over the net (about 4.7 GB) and keeps 49 MB. The programs import each other, so they run without `-I`. They read number tables only.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/lunge-step
+python3 $E/depth.py "$D"
+python3 $E/step.py "$D" 4999        # first output, with ties left to rounding
+python3 $E/again.py "$D" 200 4999   # corrected count
+python3 $E/check_ties.py "$D" 4999
+python3 $E/check.py "$D" 4999
+python3 $E/check.py "$D" 999 more
+python3 $E/planted.py "$D" 40 199
+python3 $E/ladder.py "$D" 300
+python3 $E/after.py "$D" 499
+python3 $E/recount.py "$D" 99
+```
+
+**Without the depth archive.** [dives.csv](lunge-step/dives.csv) holds the start and end of every dive of the 15 tags (CC BY-NC-SA 4.0, derived from S2749M). [dives.py](lunge-step/dives.py) makes the table, checks that it gives the same rows as the depth files, and repeats the planned count from the lunge archive alone ([output](lunge-step/dives.txt) with 99 chance worlds; with 4,999 it takes about two minutes):
+
+```sh
+python3 $E/dives.py read "$D/feedingIndices" $E/dives.csv 4999
+```
+
+Expect `VERDICT YES ['3', '4', '5']` from `step.py`, which is the superseded verdict, and `group 4 ... order 0.245 tied +0.0986` from `again.py`, which is below the limit of 0.10. Fixed seeds, no manual step. Each program takes from one to about ten minutes on one core.
 
 ## T-2628 Longer is faster in Risso's dolphins
 
