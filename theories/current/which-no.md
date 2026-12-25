@@ -34,7 +34,7 @@ How often each test says **yes**, in percent, when all / half / a fifth of the c
 | --- | --- | --- | ---: | ---: |
 | [buzz-depth-target](../failed/buzz-depth-target.md) · towards the depth of a feeding buzz | 70 m, at most 90 m | 33 m | 32 / 1 / 0 | 43 / 0 / 0 |
 | [level-pitch](../failed/level-pitch.md) · flatter posture after shrinking gaps | tilt halved | 8° flatter | 9 / 1 / <1 | <1 / 0 / 0 |
-| [pitch-neighbour](../failed/pitch-neighbour.md) · nose follows the rhythm of the other's gaps | 3.3° for each step of the rhythm | 2.2° | 74 / 37 / 4 | 100 / 0 / 0 |
+| [pitch-neighbour](../failed/pitch-neighbour.md) · nose follows the rhythm of the other's gaps | 3.3° for each step of the rhythm | 2.2° | 74 / 38 / 4 | 100 / 0 / 0 |
 | [turn-window](../failed/turn-window.md) · less turning after a coda | turning halved | about 21% less turning | 55 / 21 / 5 | 0 / 0 / 0 † |
 | [delayed-motion](../failed/delayed-motion.md) · a jerk 4 to 6 s after a coda | one jolt of 1 s | a jerk in 21 more calls of 100 | 99 / 74 / 21 | 4 / 0 / 0 † |
 | [delayed-buzz](../failed/delayed-buzz.md) · own feeding 11 to 13 min after a buzz | a feeding minute after each fifth buzz minute | 5 more feeding minutes in 100 | 10 / 5 / 2 | 0 / 0 / 0 † |
@@ -64,10 +64,10 @@ A test can be too weak to say yes, and its number can still be too low for a wor
 | vowel-move | 54 | 56 | 54 | 52 |
 | depth-order | 54 | 16 | 34 | 47 |
 
-- **Nose and rhythm** speaks against an answer to all calls, also with its largest day left unanswered (1.5%). Half of the calls answered would look like this in 5%.
+- **Nose and rhythm** speaks against an answer to all calls, also with its largest day left unanswered (1.5% of the worlds). With half of the calls answered, 6% look like this.
 - **Flatter posture** depends on 31 March 2015. If the whale of that day does not answer, 15% of the worlds with answers score as low.
 - **Towards the buzz** depends on who could hear whom. Only one of its four pairs has [good evidence](../failed/norway-pair-separation.md) of having been close. If only that pair answers, 7% of the worlds score as low, just over our line, and 16% with half of the answers. And the planted move is large: with 5 m, the step its rule asks for, 32% score as low.
-- **Roll, and the two depth tests:** worlds with answers look like worlds without. They say nothing either way.
+- **Roll and the two depth tests** say nothing either way. For depth the published number is common with answers too, for roll it is rare with and without.
 - **† Turning, the jerk, delayed feeding and pitch:** the published number lies outside the middle 95% of the worlds *without* an answer. The real minutes differ from the moved ones by something else, so the comparison is not fair. Roll is just inside. For pitch the number is unusually **high**. Taken alone, that leans towards a difference at the true time, not against one.
 
 ## Why the tests miss answers that are there

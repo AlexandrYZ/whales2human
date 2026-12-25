@@ -117,9 +117,9 @@ q1_m0.5        n   200 pass 0.440 (0.373-0.509) survive 0.440 support 1.00 | as 
 q1_m1          n  1000 pass 0.739 (0.711-0.765) survive 0.739 support 1.00 | as low 0.0000 (0.000-0.004) median +5.512145 change +2.1980 no stat 0
 q1_m2          n   200 pass 0.730 (0.665-0.787) survive 0.730 support 1.00 | as low 0.0000 (0.000-0.019) median +24.039195 change +4.3664 no stat 0
 q1_m4          n   200 pass 0.815 (0.755-0.863) survive 0.815 support 1.00 | as low 0.0000 (0.000-0.019) median +88.761828 change +8.5405 no stat 0
-q0.5_m1        n   948 pass 0.374 (0.344-0.406) survive 0.374 support 1.00 | as low 0.0622 (0.049-0.079) median +0.696214 change +1.0961 no stat 0
+q0.5_m1        n  1000 pass 0.381 (0.351-0.412) survive 0.381 support 1.00 | as low 0.0620 (0.049-0.079) median +0.701666 change +1.0961 no stat 0
 q0.5_m2        n   200 pass 0.685 (0.618-0.745) survive 0.685 support 1.00 | as low 0.0100 (0.003-0.036) median +4.701515 change +2.2080 no stat 0
-q0.2_m1        n   500 pass 0.036 (0.023-0.056) survive 0.036 support 1.00 | as low 0.3080 (0.269-0.350) median -0.595515 change +0.4440 no stat 0
+q0.2_m1        n   609 pass 0.036 (0.024-0.054) survive 0.036 support 1.00 | as low 0.3038 (0.269-0.341) median -0.591095 change +0.4440 no stat 0
 q0.2_m2        n   200 pass 0.145 (0.103-0.200) survive 0.145 support 1.00 | as low 0.1900 (0.142-0.250) median -0.063968 change +0.8673 no stat 0
 vary_m1        n   500 pass 0.660 (0.617-0.700) survive 0.660 support 1.00 | as low 0.0060 (0.002-0.017) median +3.104338 change +1.7640 no stat 0
 real_q1_m1     n   400 pass 1.000 (0.990-1.000) survive 1.000 support 1.00 | as low 0.0000 (0.000-0.010) median +2.688913 change +2.3069 no stat 0
@@ -198,7 +198,7 @@ table.py
 | --- | --- | --- | ---: | ---: |
 | [buzz-depth-target](../failed/buzz-depth-target.md) · towards the depth of a feeding buzz | 70 m, at most 90 m | 33 m | 32 / 1 / 0 | 43 / 0 / 0 |
 | [level-pitch](../failed/level-pitch.md) · flatter posture after shrinking gaps | tilt halved | 8° flatter | 9 / 1 / <1 | <1 / 0 / 0 |
-| [pitch-neighbour](../failed/pitch-neighbour.md) · nose follows the rhythm of the other's gaps | 3.3° for each step of the rhythm | 2.2° | 74 / 37 / 4 | 100 / 0 / 0 |
+| [pitch-neighbour](../failed/pitch-neighbour.md) · nose follows the rhythm of the other's gaps | 3.3° for each step of the rhythm | 2.2° | 74 / 38 / 4 | 100 / 0 / 0 |
 | [turn-window](../failed/turn-window.md) · less turning after a coda | turning halved | about 21% less turning | 55 / 21 / 5 | 0 / 0 / 0 † |
 | [delayed-motion](../failed/delayed-motion.md) · a jerk 4 to 6 s after a coda | one jolt of 1 s | a jerk in 21 more calls of 100 | 99 / 74 / 21 | 4 / 0 / 0 † |
 | [delayed-buzz](../failed/delayed-buzz.md) · own feeding 11 to 13 min after a buzz | a feeding minute after each fifth buzz minute | 5 more feeding minutes in 100 | 10 / 5 / 2 | 0 / 0 / 0 † |
@@ -211,7 +211,7 @@ table.py
 | --- | ---: | ---: | ---: | ---: |
 | buzz-depth-target | 54 | 0 | <1 | 10 |
 | level-pitch | 27 | 0 | 1 | 12 |
-| pitch-neighbour | 39 | 0 | 6 | 31 |
+| pitch-neighbour | 39 | 0 | 6 | 30 |
 | turn-window † | 0 | 0 | <1 | 0 |
 | delayed-motion † | <1 | 0 | 0 | 0 |
 | delayed-buzz † | 2 | <1 | 1 | 1 |
