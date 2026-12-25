@@ -19812,6 +19812,24 @@ control enumeration and rational scores. It recovered all 28 nominal
 matches and control lists, both rates at each of 401 alignments
 per date for all and fixed pairs and the joint shift count.
 
+## Turns elsewhere
+
+[T-2613](../theories/failed/turns-elsewhere.md) · [Plan](turns-elsewhere/plan.md) · [Outputs](turns-elsewhere/results/). Ten public tables of bearings, 2 MB, are fetched into a directory `D` outside the checkout and checked against [SHA-256](turns-elsewhere/inputs.sha256). We used Python 3.13 with NumPy 2.5.3. No audio.
+
+```sh
+python3 -I experiments/turns-elsewhere/elsewhere.py fetch "$D"
+python3 -I experiments/turns-elsewhere/check.py "$D"               # seconds, second program
+python3 -I experiments/turns-elsewhere/elsewhere.py score "$D"     # four minutes, the first line after ten seconds
+python3 -I experiments/turns-elsewhere/elsewhere.py fit "$D"       # seconds
+python3 -I experiments/turns-elsewhere/elsewhere.py straight "$D" 200  # a minute on two cores
+python3 -I experiments/turns-elsewhere/elsewhere.py plant "$D" 400 # seven minutes
+python3 -I experiments/turns-elsewhere/elsewhere.py hide "$D" 400  # seven minutes
+python3 -I experiments/turns-elsewhere/later.py "$D"               # quarter of an hour, looks after the score
+python3 -I experiments/turns-elsewhere/twins.py "$D"               # seconds, could one whale count as a pair?
+```
+
+Expect **+0.055 (−0.204 to +0.300)** on 1,943 pairs in 185 weeks, and +0.398 on average with 80% copying hidden in the mirrored tracks. `check.py` gives +0.055 (−0.215 to +0.317): it draws other weeks, so its range differs in the second digit.
+
 ## Unseen turns
 
 [T-2229](../theories/current/unseen-turns.md) · Three plans: [first](unseen-turns/plan.md), [second](unseen-turns/plan-2.md), [third](unseen-turns/plan-3.md) · [Outputs](unseen-turns/results/). Without the audio it reads small tables in [unseen-turns](unseen-turns/) and [adeon](adeon/). We used Python 3.13 with NumPy 2.5.3. The second programs, `check.py` and `check2.py`, need no packages.
