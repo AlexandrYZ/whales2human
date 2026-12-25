@@ -62,16 +62,16 @@ All of this was chosen after the score.
 
 | Check | Missing | Upper end of the 95% range |
 | --- | --- | --- |
-| 14 other settings: visits end after 1 to 6 h without pilot whales, single pieces, visits up to 24 h, other comparison days and hours, other scored times | −6.1 to +2.6% | 4.6 to 8.6% |
+| 13 other settings: visits end after 1 to 6 h without pilot whales, single pieces, visits up to 24 h, other comparison days and hours, other scored times | −6.1 to +2.6% | 4.6 to 8.6% |
 | Blocks of 2, 4 and 8 weeks instead of one | −2.8% | 4.1 to 5.4% |
-| Each of the three years | −6.8 to −0.4% | 9.7 to 15.4% |
+| Each of the three years (297 to 319 visits) | −6.8 to −0.4% | 9.7 to **15.4%** |
 | Norfolk, Hatteras and the south, where the label is safest | −0.6% (334 visits) | **12.4%** |
 | Hatteras and the south alone | −2.9% (172 visits) | **13.8%** |
 | Loudest quarter of visits | −1.7% (190 visits) | **16.5%** |
 | No dolphins within an hour of the visit | −8.4% (220 visits) | 6.0% |
 | Sperm whales in more than half of the hour before | −4.9% (219 visits) | 6.7% |
 
-- **No setting and no large group brings the loss back.** The groups in bold are small. For them alone a loss of 12% is not excluded.
+- **No setting and no group brings the loss back.** But where the upper end is in bold, the group is too small to exclude a loss of 12% by itself. That includes the southern recorders, where the pilot whales are most like those of the Gulf.
 - **A small tilt.** The comparison times began with slightly fewer sperm whales: 33.2% of pieces in the two hours before, against 34.3% at the real visits. Even if all of this carried over into the two hours after, the upper end would rise from about 6 to about 9%, still below 12%.
 - **The program reacts to these very visits.** If 12% of the real visits are made to empty the next two hours, the result moves from −2.8 to +9.9%.
 
