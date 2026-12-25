@@ -14,13 +14,26 @@ Each was committed before its score. Later notes are dated. The first pushes, in
 | [plan-3.md](plan-3.md) | Raw sound at S3 and S1 against both sides | passed, [output](results/hole.txt) |
 | [plan-4.md](plan-4.md) | The hour table of T-2666 at S1, S3, S7, S9 | failed, [vote](results/deep.txt), [by place](results/places.txt), [by depth](results/slope.txt) |
 | [plan-5.md](plan-5.md) | 712 m against 1,375 m and deeper | both passed, [output](results/deepvote.txt) |
-| [plan-6.md](plan-6.md) | Eleven places in the Atlantic | passed by its letter, no hole, [output](results/atlantic.txt) |
-| [plan-7.md](plan-7.md) | S9 over 1,067 m | passed, -25%, [output](results/s9.txt) |
+| [plan-6.md](plan-6.md) | Eleven places in the Atlantic | passed by its letter, no hole, [output](results/atlantic.txt). Each side alone, after review: [output](results/atlantic-sides.txt) |
+| [plan-7.md](plan-7.md) | S9 over 1,067 m | passed, -25%, [output](results/s9.txt). At 1,526 m -13%, no vote, [output](results/s9-deep.txt) |
 | [plan-8.md](plan-8.md) | GPS tags: more time at the surface? | failed, [output](results/surface.txt) |
 
 Plan 3 is headed "Fourth plan" and plan 5 "Sixth plan" and so on: the headings count [plan-light.md](plan-light.md) too. Plan 5 foretold that the vote of plan 3 "should now fail". It passed.
 
 **Slips in frozen files.** [listen.py](listen.py) took S6 at 88.5 W. It lies at 89.685 W, so all its times are 4.7 minutes earlier from sunrise than labelled. S3 was read with one position in all four deployments and S1 in all three, though both were moved after the second: sunrise is off by 1.6 minutes at most. [sites.py](sites.py) got patient retries after its first deployment, and places for S9 before plan 7. The rule for clicks did not change. The link from plan.md to the plan for the human week was pointed to its pull request, [#2732](https://github.com/DenisSergeevitch/whales2human/pull/2732).
+
+## Our own counts
+
+[pieces/](pieces/) holds what `listen.py` and `sites.py` wrote, one row per piece of about 7 seconds and 18,500 rows in all: hours from sunrise, date, seconds read, clicks of sperm whales (`sperm`), other clicks in the same band (`other`), high clicks (`high`) and three noise levels in dB. The place in the file, the time and the sound are not included. `dep04_s9.csv` ends on 1 April 2020, because the archive holds sound of another place after that. From these tables anyone can repeat the votes in seconds:
+
+```sh
+python3 vote.py pieces/dep0?_s6.csv                    # results/listen.txt
+python3 hole.py pieces/dep0?_s[13].csv                 # results/hole.txt
+python3 deepvote.py pieces                             # results/deepvote.txt
+python3 hole.py pieces/dep02_s9_2.csv                  # results/s9.txt
+python3 hole.py pieces/dep03_s9.csv pieces/dep04_s9.csv # results/s9-deep.txt
+python3 -I recount.py pieces pieces pieces             # results/recount.txt
+```
 
 ## Inputs, none republished
 
@@ -48,6 +61,7 @@ python3 -I recount.py fresh s6 s9
 python3 bydepth.py fresh s6 five.npz s9
 python3 slope.py trains.csv.gz files.csv positions.csv
 python3 atlantic.py SpermWhale_5minBin.csv --real
+python3 atlantic_sides.py SpermWhale_5minBin.csv
 python3 surface.py gps.csv etopo.csv --real
 python3 move.py gps.csv etopo.csv
 python3 figure.py five.npz results/bydepth.txt results/atlantic.txt dawn.png

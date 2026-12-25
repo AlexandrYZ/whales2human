@@ -1,12 +1,12 @@
 # T-2802 · Before sunrise the Gulf's sperm whales go quiet, where the bottom lies near 700 to 1,100 m
 
-**In the half hour before sunrise a recorder on the slope of the northern Gulf of Mexico hears sperm whales a fifth to a third less often than an hour or two earlier or later.** Over a bottom of 712 m the drop is **-35% (-44 to -26)**, over 1,067 m **-25% (-35 to -13)**, over 1,375 m and more only **-8% (-14 to -3)**. These numbers come from votes that were fixed before the sound was read, and the one at 1,067 m was foretold as about -20%. It is not a rule for sperm whales in general: at eleven recorders in the Atlantic there is no such hole.
+**In the half hour before sunrise a recorder on the slope of the northern Gulf of Mexico hears sperm whales a fifth to a third less often than an hour or two earlier or later.** Over a bottom of 712 m the drop is **-35% (-44 to -26)**, over 1,067 m **-25% (-35 to -13)**, over 1,375 m and more only **-8% (-14 to -3)**. The votes were fixed before the sound was read, and the one at 1,067 m was foretold as about -20%. Only S6 (685 m, **-22%, -31 to -13**) was new in every way. S3 and S9 were read on the same mornings as the table that suggested the rule of depth. It is not a rule for sperm whales in general: eleven recorders in the Atlantic together show no such hole, though one of them, BC, falls by 12%.
 
 ![Time with clicks around sunrise at two recorders of the Gulf, and the change before sunrise by depth of the bottom](../experiments/twilight/dawn.png)
 
 *Left: the two recorders where the drop was first seen. Right: the change at each place with its 95% range. Open circles were seen before any plan. S6 is compared with hours 3 hours away, the others with 1 to 2 hours. Four Atlantic recorders with ranges wider than 30 points are left out and are in the [output](../experiments/twilight/results/atlantic.txt).*
 
-2026-12-25 · held in planned tests at S6, S3 and S9, three places other than those where it was seen · @boris-timofeenko · [#2802](https://github.com/DenisSergeevitch/whales2human/pull/2802) · [All plans, commands and outputs](../experiments/twilight/README.md)
+2026-12-25 · held in planned tests at S6, S3 and S9. S6 was new, S3 and S9 were read again on mornings already in a table · @boris-timofeenko · [#2802](https://github.com/DenisSergeevitch/whales2human/pull/2802) · [All plans, commands and outputs](../experiments/twilight/README.md)
 
 ## How it was found
 
@@ -22,8 +22,9 @@ After that every step had a [plan](../experiments/twilight/README.md#the-plans) 
 | Is it there in the hour table of [T-2666](pace-hours-apart.md) at S1, S3, S7 and S9 together? | -2% (-15 to +12) | failed |
 | Raw sound at S3 and S1 together, compared with both sides | -15% (error 3%), lower than each side, 1,189 days | **passed** |
 | **Does S3 over 712 m drop, and more than the places over 1,375 m and deeper?** | **-35% (-44 to -26), and by 26 points more (16 to 37)** | **both passed** |
-| Eleven Atlantic recorders, 750 to 1,210 m | -5% (-8 to -2), but no hole: whales are heard in 7% of the bins by night and 10% by day, and the bend of that step makes the -5% | passed by its letter only |
+| Eleven Atlantic recorders, 750 to 1,210 m | -5% (-8 to -2), but no hole: whales are heard in 7% of the bins by night and 10% by day, and the bend of that step makes the -5%. BC alone falls by 12% (5 to 19) | passed by its letter only |
 | **S9 over 1,067 m, raw sound, about -20% foretold** | **-25% (-35 to -13)**, lower than each side, 187 days | **passed** |
+| S9 over 1,526 m, -20% to +5% foretold | -13% (-22 to -2), 331 days | none planned |
 | Are GPS-tagged whales at the surface more often before sunrise? | +4% (-9 to +18), 128 whale-days | failed |
 
 The guess about depth came from the failed fourth line. S3 was moved from 712 m to 1,375 m in May 2019, and its drop did not come along. The raw sound that then tested the guess is of the same mornings as that table, heard by another program in other minutes. It checks the ear and the measure, not new whales. The same holds for S9, where that table gave an unsure -23% (-52 to +9). S6 was new in place, years and instrument.
@@ -35,6 +36,17 @@ The guess about depth came from the failed fourth line. S3 was moved from 712 m 
 - **A slide from night to day.** Dawn is compared with both sides at equal distance, so a straight slide cancels, and at S3 over 712 m it is below each side alone, by 27 to 43%.
 - **One season or year.** Both deployments at 712 m drop (-30% and -41%). In the same months S1, over 1,413 m, gives -3% and -20%.
 - **The clock.** Times are UTC on all sides, and the dip follows the sun, not the clock.
+
+## The Atlantic, looked at again
+
+In review @DenisSergeevitch pointed out that BC, Babylon Canyon over 1,000 m, falls by 12% and by 14% in the windows used in the Gulf. We then compared each recorder with each side alone ([output](../experiments/twilight/results/atlantic-sides.txt), not planned). A hole has to be below both.
+
+| | Both sides | Night before | Morning after |
+| --- | ---: | ---: | ---: |
+| BC | -14% (-21 to -7) | -8% (-18 to +3) | -20% (-28 to -11) |
+| all eleven | -6% (-9 to -3) | +10% (+5 to +15) | -18% (-21 to -14) |
+
+At eight of the eleven, dawn lies above the night before, and all of them together are 10% above it. **BC is the exception.** Its dawn lies below the night in the estimate, but the range includes zero. OC (-2%) and BS (-15%, -41 to +13, few whales) say nothing either way. So a shallow dip there is likely and a hole like that of the Gulf is not shown. One of eleven looked at afterwards is a lead, not a finding.
 
 ## What the whales may be doing
 
@@ -62,10 +74,10 @@ We found no one who measured the half hour before sunrise, gave its size or comp
 
 - Recorders hear clicks, not whales. "Heard less" may be fewer whales, fewer clicks or worse hearing.
 - Depth goes with place here: S6 and S3 near 700 m lie 42 km apart, S9 89 km from S6. Only S3 was heard at both depths, one year after the other.
-- S9 after its move to 1,526 m is still being read. Its number will be added, whatever it says ([plan 7](../experiments/twilight/plan-7.md) gives it no vote).
+- The drop does not stop over deep water. With S9 at 1,526 m, read last, all places over 1,375 m and more give -10% (-14 to -4), and one of its two deployments alone gives -25% (error 10%). The depth makes the drop larger or smaller, it does not switch it.
 - MC lay at 980 m and later at 800 m. Its two places are not told apart here.
 - Five tagged whales in two summers, four of them at the same time.
-- One listener program for the raw sound. The table of T-2666, made by another person's program, shows the same split (-40% and +12%), but it is where the split was seen.
+- One listener program for the raw sound. Its counts for every piece are [published](../experiments/twilight/pieces/). The table of T-2666, made by another person's program, shows the same split (-40% and +12%), but it is where the split was seen.
 - A click cannot be given to a whale, and nothing here says what one whale does after hearing another.
 
 **Next decisive test.** New water over a known bottom between 600 and 1,100 m: the LISTEN recorders AC and MR lie at 1,100 m. Their click tables for 2020 to 2023 are not open. A tag with sound on a whale over the slope at dawn would show whether it pauses or hunts higher up.

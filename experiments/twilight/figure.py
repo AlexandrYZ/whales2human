@@ -9,6 +9,7 @@ for k,c,nm in (('MC',BL,'MC, 980 m'),('GC','#1baf7a','GC, 1,100 m')):
 a.axvline(0,color=GR,lw=.8); a.axhline(0,color=GR,lw=.8); a.set_xlim(-4.6,4.1); a.set_ylim(-32,32); a.set_xlabel('hours from sunrise'); a.set_ylabel('time with clicks, % from the usual'); a.set_title('Two recorders, 2010 to 2017',loc='left',fontsize=10)
 R=[]
 for l in open(byd):
+    if l.startswith('all'): continue
     m=re.match(r'(.*?)\s+([+-]\d+)% \(([+-]\d+) to ([+-]\d+)\)',l); d=int(re.search(r'(\d+) m',l)[1]); R.append((d,m[1].split(',')[0].replace(' m','').split()[0],*map(int,m.groups()[1:]),'first' in l,0))
 for l in open(atl):
     m=re.match(r'  ([A-Z]+), (\d+) m\s+([+-]\d+)% \(([+-]\d+) to ([+-]\d+)\)',l)

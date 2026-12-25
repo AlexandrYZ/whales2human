@@ -22,4 +22,7 @@ for k,nm in (('MC','MC 980 m, seen first'),('GC','GC 1100 m, seen first'),('DT',
     x=np.array(x,float).T; out(nm,x.sum(0),boot(x))
 if len(S9): raw('S9 1067 m',[S9[0]+'/dep02_s9_2.csv'])
 raw('S3 1375 m',[f+'/dep03_s3.csv',f+'/dep04_s3.csv'])
-raw('S1 1413 m',[f+'/dep01_s1.csv',f+'/dep02_s1.csv']); raw('S1 2148 m',[f+'/dep03_s1.csv'])
+raw('S1 1413 m',[f+'/dep01_s1.csv',f+'/dep02_s1.csv'])
+if len(S9): raw('S9 1526 m',[S9[0]+'/dep03_s9.csv',S9[0]+'/dep04_s9.csv'])
+raw('S1 2148 m',[f+'/dep03_s1.csv'])
+if len(S9): raw('all at 1375 m and deeper',[f+'/%s.csv'%n for n in ('dep03_s3','dep04_s3','dep01_s1','dep02_s1','dep03_s1')]+[S9[0]+'/dep03_s9.csv',S9[0]+'/dep04_s9.csv'])
