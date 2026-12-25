@@ -16,6 +16,19 @@ python3 -I experiments/peak-spacing/report.py experiments/peak-spacing/slots.csv
 
 [T-2856 · Two high-pass cutoffs on the Mauritius array](optical-times/README.md) · [Arrival measurements](optical-times/audit.txt) · [Any-range check](optical-times/range.txt) · [Which part sets the direction?](optical-times/direction.md).
 
+## Tail-slap photo coverage
+
+[T-3070](../theories/current/tail-slap-photo-coverage.md) · [Plan](recheck-tail-slap-photo-allocation/plan.md) · [Replay](recheck-tail-slap-photo-allocation/score.py) · [Independent check](recheck-tail-slap-photo-allocation/check.py)
+
+Use the pinned [S1645B](../SOURCES.md#s1645b-dominica-sighting-records) workbook as `PHOTO_XLSX`, outside the repository. Both programs check the digest. The main replay uses the standard library. The independent check uses openpyxl.
+
+```sh
+python -I experiments/recheck-tail-slap-photo-allocation/score.py PHOTO_XLSX
+python -I experiments/recheck-tail-slap-photo-allocation/check.py PHOTO_XLSX
+```
+
+Expect 53 splash and 131 quiet-act bouts, then zero qualifying splash rosters and two quiet rosters covering three adults. To compare row-level reconstruction directly, supply the same private `--cases CASES_JSON` path to both commands. The replay writes the cases and the independent check compares them.
+
 ## Ascent vs. descent transit click-pause asymmetry across seven regions (`S429C`)
 
 [T-2960 result](../theories/current/s429c-ascent-descent-pause-asymmetry.md) · [Frozen plan](s429c-ascent-descent-pause-asymmetry/plan.md)
