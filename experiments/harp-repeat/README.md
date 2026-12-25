@@ -41,3 +41,7 @@ The CINMS dates in [T-1425](../dclde15-manifest.tsv) and
 16, 17, 20 and November 2, 5 of 2012. No shared intervals identified
 in those studies or the open PR search. The same hardware and background
 conditions can recur. Unknown animals could occur repeatedly.
+
+[OpenWhale](../openwhale-click-coda-fastscan/detector_check.csv) used
+later clips on both B dates. See the [pre-score audit](plan.md) for
+times. Count only the four C dates as fresh dates.

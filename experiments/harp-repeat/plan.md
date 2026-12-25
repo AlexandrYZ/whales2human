@@ -47,3 +47,12 @@ A synthetic 410-second file revealed an arithmetic mistake in the coverage
 limit. The last control ends at 4.45 + 300 + 30 + 76 + 0.30 = 410.75 s.
 Require 411 seconds instead of 410. All planned windows, comparisons,
 dates and decision rules stay fixed.
+
+## 25 December, additional overlap check before scoring
+
+[OpenWhale detector check](../openwhale-click-coda-fastscan/detector_check.csv)
+has six eight-second CINMS-B excerpts on the two DL68 dates, earliest
+08:38:29 on April 15 and 09:15:33 on April 21 by filename. Our intervals
+end at 00:14:22 and 00:36:52 respectively. Treat DL68 as shared dates
+with separate windows. Report the four C dates with no known prior use
+separately (the already planned DL68 omission). No change to scoring.
