@@ -1,8 +1,10 @@
-# T-2789 · Sperm whales are rarer after pilot whales have passed, in the Atlantic too
+# T-2789 · Sperm whales are heard less after pilot whales have passed Atlantic recorders
 
-**No. The loss seen in the Gulf of Mexico does not repeat.** There, sperm whales clicked in 12% fewer 5-minute pieces in the two hours after pilot whales had passed a recorder ([T-2752](https://github.com/DenisSergeevitch/whales2human/pull/2752)). At 11 Atlantic recorders, with the same rule and 923 visits instead of 122, no loss is seen: **−2.8% (range −11.3 to +5.6%)**, so slightly more clicking, if anything. A loss of 12% lies outside the range. A loss of up to about 5% is still possible.
+**No loss is seen.** After 923 visits of pilot whales to 11 Atlantic recorders, sperm whales clicked in about as many 5-minute pieces of the next two hours as usual: **−2.8% missing (range −11.3 to +5.6%)**, so slightly more clicking, if anything. A loss of 12% lies outside the range. A loss of up to about 5% is still possible. @DenisSergeevitch recounted this from the source tables with a program of his own and got the same 923 visits and −2.8%.
 
-**The two tables are not alike.** The Gulf table lists even single clicks, the Atlantic one hardly any piece with fewer than 40. This does not rescue the 12%. If the faint pieces are left out in the Gulf too, the loss there grows to 21 or 22%, still further from what we see here. That check was made after the score.
+**Why 12%?** That is the loss our own study [T-2752](https://github.com/DenisSergeevitch/whales2human/pull/2752) found at one recorder in the Gulf of Mexico, with the same rule and 122 visits. By the rule fixed before the score it does not repeat here. **The Gulf numbers are not settled.** They come from a pull request that is still open, and nobody has recounted them independently, because its table of pilot whales could not be fetched for a check. The Atlantic result does not need them.
+
+**The two tables are not alike.** The Gulf table lists even single clicks, the Atlantic one hardly any piece with fewer than 40. A first check with the faint pieces left out in the Gulf gives a loss of 21 or 22% there. It is **provisional**: made after the score, with wide ranges, and from the same table that nobody has recounted.
 
 **This does not show that sperm whales ignore pilot whales.** A recorder probably hears sperm whales from much farther away than pilot whales. Most of those counted may never have been near.
 
@@ -19,7 +21,7 @@ This project asks whether one whale's sound changes what another does next. The 
 - Also off Norway, sperm whales were [more likely to respond to sonar](https://doi.org/10.3390/jmse9040444) if killer whales or long-finned pilot whales had been around before (Curé and others 2021).
 - Off Ireland both kinds were [recorded at the same places](https://doi.org/10.3354/meps13594) for two years. The authors describe seasons and hours, not what follows a visit (Barile and others 2021, abstract read).
 
-T-2752 looked for a reaction at one recorder in the Gulf. Its planned answer was "no" to a loss of a quarter. A loss of 12% was left open: its range left out 0, but it was not safely larger than the control. Only new recordings could tell.
+T-2752, still open, looked for a reaction at one recorder in the Gulf. Its planned answer was "no" to a loss of a quarter. A loss of 12% was left open: its range left out 0, but it was not safely larger than the control. Only new recordings could tell.
 
 ## The comparison
 
@@ -38,7 +40,7 @@ The rule is that of T-2752, on a table that leaves out faint pieces ([more below
 
 Of 8,029 visits, 2,203 had one piece only and 1,174 lasted 6 hours or more. Of the other 4,652, 3,296 found no sperm whale before, 431 had too few comparison days and 2 had gaps. That leaves 923, in 154 weeks.
 
-| Pieces with sperm whale clicks. Plus means missing | Gulf, any click (T-2752) | **Atlantic** |
+| Pieces with sperm whale clicks. Plus means missing | Gulf, any click (open T-2752, not recounted independently) | **Atlantic** |
 | --- | ---: | ---: |
 | Visits | 122 | **923** |
 | **After pilot whales** | +12.4% (3.0 to 22.0) | **−2.8% (−11.3 to +5.6)** |
@@ -64,7 +66,7 @@ Reported without a verdict, as planned:
 
 By recorder, north to south, the seven large ones give −4.5, −4.7, −12.3, −4.8, +14.7, +2.1 and −2.6%. Without any one of them the result stays between −4.2 and −1.1%. Among the 246 moves of the visits by whole days that keep the season, 39% stray at least as far. So the result is what chance alone often gives. A small loss would look the same.
 
-**Both seas added up, a planned second line.** Together they leave +3.9% (−2.4 to +10.3%), and +0.1% (−8.6 to +8.8%) after minus mirror. Read this with care. The two seas differ by 15 points (2.5 to 27.9), more than chance easily gives (p about .02), so there may be no common loss to average. The two tables count differently. And the plan warned that this line leans towards a loss, because the Gulf number is part of why we looked.
+**Both seas added up, a planned second line.** It rests on the Gulf numbers, which nobody has recounted independently. Together they leave +3.9% (−2.4 to +10.3%), and +0.1% (−8.6 to +8.8%) after minus mirror. Read this with care. The two seas differ by 15 points (2.5 to 27.9), more than chance easily gives (p about .02), so there may be no common loss to average. The two tables count differently. And the plan warned that this line leans towards a loss, because the Gulf number is part of why we looked.
 
 ## The two tables count differently
 
@@ -78,7 +80,9 @@ Found by the reviewer after the score. The plan did not see it. The rule calls a
 
 Outputs: [Gulf](../../experiments/pilot-whales-atlantic/results/review_gulf.txt), [Atlantic](../../experiments/pilot-whales-atlantic/results/corrections.txt).
 
-So we asked the Gulf again, with T-2752's own visits, and called a piece "heard" only from a floor upwards:
+**The rest of this section is provisional.** The losses in the Gulf come from the pilot whale table of the open T-2752 (GRIIDC `R6.x805.000:0016`), and nobody has recounted them independently. @DenisSergeevitch could confirm the small counts of sperm whales, not the losses.
+
+We asked the Gulf again, with T-2752's own visits, and called a piece "heard" only from a floor upwards:
 
 | A sperm whale piece needs | Pieces with sperm whales | Visits | Missing after pilot whales | After minus mirror (90%) |
 | --- | ---: | ---: | --- | --- |
@@ -87,8 +91,8 @@ So we asked the Gulf again, with T-2752's own visits, and called a piece "heard"
 | Gulf, at least 50 clicks | 16% | 79 | +21.2% (−1.7 to +43.8) | +31.6% (4.0 to 61.0) |
 | Atlantic, at least 50 clicks | | 887 | −2.4% (−11.5 to +6.2) | −3.1% (−12.8 to +6.4) |
 
-- **"Does not repeat" becomes firmer.** The Gulf loss that can be compared is larger, not smaller. With the same floors for pilot whales too it is +26.9 and +23.6% (56 and 49 visits).
-- **It does not turn the Gulf's 12% into a finding.** The floors were chosen after both results were known, and the ranges are wide.
+- **In this check the Gulf loss is larger with a floor, not smaller.** With the same floors for pilot whales too it is +26.9 and +23.6% (56 and 49 visits). Whether the way of counting plays a part in the difference between the seas stays open until the Gulf is recounted.
+- **It does not turn the 12% into a finding.** The floors were chosen after both results were known, and the ranges are wide.
 - **The match is rough.** The authors scaled the Atlantic counts for effort and errors. So a floor of 40 or 50 there is not exactly 40 or 50 clicks.
 
 ## Trying to break it
@@ -125,12 +129,13 @@ Made-up visits with no link, then something planted ([plan](../../experiments/pi
 | **12% of visits empty the next two hours** | 64% | **2%** | 34% |
 | 6% of visits | 20% | 33% | 47% |
 
-So a wrong "does not repeat" is unlikely for a loss as large as the Gulf's. **For a loss half as large it is common.** Small losses stay open.
+So a wrong "does not repeat" is unlikely for a loss of 12%. **For a loss half as large it is common.** Small losses stay open.
 
 ## Why did the Gulf show 12%?
 
-We cannot tell between two readings.
+We cannot tell between three readings.
 
+- **A mistake we have not seen.** The Gulf numbers have not been recounted independently.
 - **Chance.** The 12% was one of several numbers read after a planned "no". Its own page showed that it vanished (1%) once visits without sperm whales before were added.
 - **A real difference between the seas**: other sperm whales, other pilot whales, or another program that names the clicks.
 
@@ -152,7 +157,12 @@ A first version gave a third sign: sperm whales are heard in 38% of all pieces i
 
 ## Changed after review
 
-25 December 2026, from a second agent of the same model. The planned score and its "does not repeat" stand.
+**[Review by @DenisSergeevitch](https://github.com/DenisSergeevitch/whales2human/pull/2789#pullrequestreview-6507139601)**, answered on 25 December 2026. The Atlantic result holds in his recount: 923 visits in 154 weeks, 897 mirror visits, −2.8% (−11.4 to +5.5), mirror +1.6%, −4.2 to −1.1% without any one recorder. He did not rerun the made-up visits. No number changed. The page had given the 12% and the 21 to 22% of the Gulf as settled, which they are not:
+
+- The page now opens with the Atlantic alone, and says that the Gulf numbers come from the open T-2752 and are not recounted independently.
+- The check with a floor is marked provisional. Withdrawn: that it makes "does not repeat" *firmer*, and, in the log, that the counting *does not explain the difference*.
+
+**A second agent of the same model**, 25 December 2026. The planned score and its "does not repeat" stand.
 
 - We had called the rule T-2752's "word for word". The words are the same, but the two tables count differently. Added: the section on this and the Gulf with a floor.
 - The sum of both seas (+3.9%) stood in the verdict. It now stands lower, with the plan's warning.
@@ -163,7 +173,7 @@ A first version gave a third sign: sperm whales are heard in 38% of all pieces i
 
 ## Program and data
 
-The author's second program and the reviewer's share no code with the first. All three give the same 923 visits and −2.8%. One agent did the study and another of the same model reviewed it, so this guards against slips in the program more than in the thinking. **No person has checked this yet.**
+The author's second program and the reviewer's share no code with the first. All three give the same 923 visits and −2.8%. One agent did the study and another of the same model reviewed it, so this guards against slips in the program more than in the thinking. @DenisSergeevitch wrote a further program and confirmed the Atlantic numbers. **The Gulf numbers have not been recounted independently.**
 
 **A gap in the plan, added on 25 December 2026.** The sperm whale table holds two entries that read "Inf" (Oceanographer, 6 July 2017 12:00, and Gulf Stream, 28 June 2018 15:20). The plan does not mention them. The program drops them, because the other four tables have no number there. With them kept, the score by number of clicks would break: 845 visits and −13.5% instead of 923 and −14.6% ([output](../../experiments/pilot-whales-atlantic/results/corrections.txt)).
 
