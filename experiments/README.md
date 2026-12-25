@@ -54134,6 +54134,12 @@ python3 check.py
 
 It compares the tables with the paces, pulses, slow clicks and depths that were published from the same recordings before. Expect [these numbers](whale-minutes/check.txt).
 
+**A finding from the tables**, seconds, with numpy, scipy and numba. The program of [T-1978](../discoveries/shared-pace.md) scores the published whales and ours ([expect this](whale-minutes/findings.txt)). It shows how to feed the tables to a program that was written for others:
+
+```sh
+python3 check.py findings
+```
+
 **Two failed tests once more, with the right vertical** ([plan, public before the numbers](whale-minutes/recount-plan.md)), a minute, with numpy, scipy and numba:
 
 ```sh

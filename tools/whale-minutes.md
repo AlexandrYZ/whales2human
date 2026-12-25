@@ -69,7 +69,7 @@ Times are UTC. A recording belongs to the hour and the day in which it begins. B
 | | `steady` | number of steady intervals. #1978 and what builds on it use whales with 60 or more |
 | | `uneven` | how much an interval differs from the one before, %, measured as in [#2564](../discoveries/crowd-pace.md). About 3 for a sperm whale, 17 for clicks at random. **Do not use the pace of rows of 10 or more:** they are several whales in one direction, or chance rhythms in the clicks of dolphins. Under 0.5 it is no whale but a machine, such as an echo sounder |
 | | `loud` | middle value of the clicks above the background, dB |
-| | `low` | share of the energy of a click below 4 kHz |
+| | `low` | share of the energy of a click below 4 kHz. Always 1 at 8,000 samples a second |
 | | `pulses` | time between the pulses inside a click, ms. It grows with the length of the whale. Empty if it is not clear, and always at 8 kHz |
 | `minutes` | `minute` | whole minutes from the beginning of the recording, the first is 0. A half minute at the end of the time in which the whale was followed is not among them, so the clicks of the minutes do not always add up to those of the whale |
 | | the others | as in `whales`, for this minute |

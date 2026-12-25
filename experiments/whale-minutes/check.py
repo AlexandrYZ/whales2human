@@ -1,6 +1,7 @@
 """Do the tables agree with what was published from the same sound before?
 
   python3 check.py              the tables of this folder against published paces, pulses, slow clicks and depths. A minute, needs only this repository
+  python3 check.py findings     the shared pace of #1978 and #2022, scored by its own program on the published whales and on ours from the same recordings. Needs numpy, numba, scipy
   python3 check.py clicks OUT   what listen.py kept in OUT, with the arrays of #2069, against its starts and stops: are the clicks the same?
   python3 check.py directions OUT   how far apart are the directions that the arrays of #2069 and ours give for the same clicks of whales?
 
@@ -16,6 +17,7 @@ import multiprocessing
 import pathlib
 import statistics
 import sys
+import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 OTHER = HERE.parent
@@ -147,6 +149,39 @@ def published():
     return out
 
 
+def findings():
+    """Our whales, written in the form of the published tables of paces, go through the published score"""
+    sys.path.append(str(OTHER / "adeon"))
+    import pace
+
+    def score(some):
+        with tempfile.TemporaryDirectory() as folder:
+            path = pathlib.Path(folder) / "whales.csv"
+            with path.open("w", newline="") as f:
+                w = csv.DictWriter(f, pace.FIELDS, extrasaction="ignore")
+                w.writeheader()
+                w.writerows(some)
+            d = pace.read([path])
+        pairs = pace.pairs(d)
+        z = pace.centred(d, pairs)
+        value, (low, high), days, _ = pace.score_of(d["station_day"][pairs[:, 0]], z[pairs[:, 0]], z[pairs[:, 1]])
+        return f"{value:+.2f} ({low:+.2f} to {high:+.2f}), {len(some)} whales, {len(pairs)} pairs, {len(days)} station-days"
+
+    whales, heard = ours("whales"), ours("recordings")
+    for f in PACES:
+        every = [r for r in rows(OTHER / f"{f}.csv") if r["recording"] in heard]
+        days = {r["recording"]: r["station_day"] for r in every}
+        if len(set(days.values())) < 10:
+            continue
+        mine = [
+            dict(w, recording=name, station_day=day, hour=0, start=w["first"], end=w["last"], pace=w["interval"], early="", late="", snr=w["loud"], noise="")
+            for name, day in days.items()
+            for w in whales.get(name, ())
+            if int(w["steady"]) >= pace.LEAST and 0.5 < float(w["uneven"] or 99) < 10
+        ]
+        print(f"{f}\n  published    {score(every)}\n  this table   {score(mine)}")
+
+
 def again(job):
     sys.path[:0] = [str(OTHER / "start-stop"), str(OTHER / "adeon")]
     import numpy as np
@@ -272,6 +307,8 @@ def directions(kept):
 if __name__ == "__main__":
     if len(sys.argv) == 1:
         tables()
+    elif sys.argv[1:] == ["findings"]:
+        findings()
     elif sys.argv[1] in ("clicks", "directions") and len(sys.argv) == 3:
         (clicks if sys.argv[1] == "clicks" else directions)(sys.argv[2])
     else:
