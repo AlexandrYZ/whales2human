@@ -18,6 +18,10 @@ python3 -I experiments/peak-spacing/report.py experiments/peak-spacing/slots.csv
 
 [T-2981 · Buzz duration vs. post-buzz pause duration (`S299R`)](s299r-post-buzz-pause-vs-buzz-dur/plan.md) · [`score.py`](s299r-post-buzz-pause-vs-buzz-dur/score.py) · [`check.py`](s299r-post-buzz-pause-vs-buzz-dur/check.py) · [Report](../theories/failed/s299r-post-buzz-pause-vs-buzz-dur.md).
 
+[T-2983 · Cross-ocean coda interior vs. edge timing variability (`S02`, `S782M`, `S01`, `S19A`)](cross-ocean-coda-interior-vs-edge-var/plan.md) · [`score.py`](cross-ocean-coda-interior-vs-edge-var/score.py) · [`check.py`](cross-ocean-coda-interior-vs-edge-var/check.py) · [Report](../theories/failed/cross-ocean-coda-interior-vs-edge-var.md).
+
+[T-2984 · Cross-ocean lag-1 coda tempo autocorrelation (`S02`, `S782M`, `S01`, `S19A`)](cross-ocean-coda-tempo-lag1-autocorr/plan.md) · [`score.py`](cross-ocean-coda-tempo-lag1-autocorr/score.py) · [`check.py`](cross-ocean-coda-tempo-lag1-autocorr/check.py) · [Report](../theories/current/cross-ocean-coda-tempo-lag1-autocorr.md).
+
 [T-2717 · Mauritius optical-table eligibility](mauritius-optical-coverage/README.md) · [Report and independent review](../theories/current/mauritius-optical-coverage.md). Video review deferred pending specific permission; optical-only replay.
 
 [Replay the four-second phase forecast](../theories/current/phase-history.md#replay) on 18 SADEON files.
@@ -4980,6 +4984,7 @@ Keep both arms of each comparison inside one recording window. Compare frozen pa
 The optional [encounter register](../tools/encounter-register.md) checks known overlaps and spent dates. Check the original records and open PRs for other views.
 
 Programs that open S06 files can get them without their known errors from [s06.py](../tools/s06.md), also unchanged old ones.
+Questions about hunting whales at the 32 sea-floor recorders of ADEON and AEON need no sound: [who clicked when](../tools/whale-minutes.md) has the whales minute by minute.
 The optional [null bench](../tools/null-bench.md) measures how often a chance comparison finds something when nothing is there.
 
 The optional [affected-studies lookup](../tools/affected.md) lists the studies that a dataset error may have touched.
@@ -22527,6 +22532,12 @@ The first is the planned test. Expect **Gulf of Mexico -3.2% (-4.5 to -2.1)**, *
 
 The whales of the Gulf of Mexico are those of [the pace of the hour](#the-pace-of-the-hour). `atlantic.csv.gz` was made with `python3 crowd.py atlantic FOLDER`, where the folder is `experiments/daylight` of [#2273](https://github.com/DenisSergeevitch/whales2human/pull/2273). With that folder as an argument `after.py` also prints the three lines on noise, hour and month off the coast. `thin.py` needs the click tables of the Gulf of Mexico, which are not published but can be made again from the audio. No step needs a manual decision.
 
+**Measured from the sound** ([#2985](https://github.com/DenisSergeevitch/whales2human/pull/2985)): [method and results](crowd-pace/from-sound/README.md) · [plan](crowd-pace/from-sound/plan.md) · [expected output](crowd-pace/from-sound/output.txt). Our planned number cannot decide the question. Needs numpy, pandas and scipy, no sound, half a minute:
+
+```sh
+python3 experiments/crowd-pace/from-sound/check.py
+```
+
 ## Fifth spectrum
 
 [T-517](../theories/failed/fifth-spectrum.md) uses the same seven pairs
@@ -33523,6 +33534,19 @@ python3 phases.py phases.png $E --gulf $G
 The first two commands are the planned tests of the course. Expect **+0.37 (0.24 to 0.56)** ([output](aeon/inner.txt)), then +0.16 from 22 pairs on two days, **no verdict** ([output](aeon/course.txt)). `inner_days.py` compares with whales of the same day in other recordings, expect a mean of +0.206 and p .023 ([output](aeon/inner-days.txt)). The whales of other days in the planned test are drawn from all five recorders together. Drawn within each recorder, none of 2,000 draws comes as high either, as @siriusfreak found. `carried.py score tides.json` is the planned test of the tide. Expect whales **0.8 hours before the model (0.1 to 1.4)** and p 0.0000, none of 2,000 draws or p .0005, for the smaller tides ([output](tide/score.txt), [planted](tide/plant.txt)). For all eight recorders inside the Gulf give `inner.py` both pairs of tables ([output](aeon/course-all.txt)). Other outputs: [checks](aeon/course-after.txt), [planted tides inside](aeon/inner-tide.txt), second model [in the middle](tide/score-necofs.txt) and [near the floor](tide/score-necofs-bottom.txt), [strength and likeness without the tide](tide/reads.txt), [each recorder](tide/inside.txt), [days apart](tide/phases.txt).
 
 **From the audio**: as for [click pace in the Gulf](#click-pace-in-the-gulf-of-maine), with `aeon4/aeon_aeon4_amar679`, `aeon3/aeon_aeon3_amar509` and `aeon3-geb/aeon_aeon3-geb_amar501`, the last with `flat.py track`. **The currents**, some 2 GB read and not kept, with h5py: `python3 water.py read series.npz`, `python3 water.py fit series.npz tides.json`, `python3 depths.py series.npz`, `python3 second_model.py read necofs.npz` and `python3 second_model.py fit necofs.npz tides.json`. No step needs a manual decision.
+
+## Course, depth and slow clicks, measured again from the sound
+
+[Course inside the Gulf of Maine](aeon/from-sound/README.md) · [Shared depth at two more places](depth-elsewhere/from-sound/README.md) · [Slow clicks and company](slow-audience/from-sound/README.md). Rebuilds of T-2233, T-2559 and T-2122 with other programs. From the repository root, **without the audio**, under a minute each with Python 3, numpy, pandas and scipy:
+
+```sh
+python3 experiments/aeon/from-sound/check.py
+python3 experiments/depth-elsewhere/from-sound/check.py
+python3 experiments/depth-elsewhere/from-sound/two-verticals/check.py
+python3 experiments/slow-audience/from-sound/check.py
+```
+
+Each prints the numbers posted on the pull requests beside those from the committed tables. Expect **ALL AGREE** with 77 of 77, 29 of 29, 48 of 48 and 30 of 30 lines. The third holds the shared depth as corrected, the second as first posted. The READMEs say how to read the sound again.
 
 ## Risk from the previous coda
 
@@ -56322,6 +56346,54 @@ python3 -I experiments/dolphin-buzz-law/drop.py "$F"
 ```
 
 Expect `published recipe, all 12: slope -0.420 (-0.448 to -0.392)`, `TEST 1: undecided`, `TEST 2: undecided` and, in the review, ceilings of 17.1, 19.2 and 26.2%. `drop.py` should give −0.380 with 980 pieces. Each takes about a minute or less. Fixed seeds, no manual step. The word "burst" in the outputs means a listed call.
+
+## Who clicked when
+
+[Page](../tools/whale-minutes.md) with the meaning of every column. Programs in [whale-minutes](whale-minutes). **Without the sound**, one minute, with Python 3.11 and the repository alone:
+
+```sh
+cd experiments/whale-minutes
+python3 check.py
+```
+
+It compares the tables with paces, pulses, slow clicks and depths that others published from the same recordings. Expect [these numbers](whale-minutes/check.txt).
+
+**A finding from the tables**, seconds, with numpy, scipy and numba. The score of [T-1978](../discoveries/shared-pace.md) on the published whales and, from the same recordings, on ours ([expect this](whale-minutes/findings.txt)). Of ours only the uneven and the short rows are left out, not the days of other animals. It is the score alone, not every rule of that study. It shows how to feed the tables to a program that was written for others:
+
+```sh
+python3 check.py findings
+```
+
+**Do two recorders agree on a depth?** Two of them lay side by side for three weeks and heard the same whales. Seconds, with numpy, scipy, numba, pyarrow and the files of both from [the release](https://github.com/lemonleks/whales2human/releases/tag/whale-minutes) in a folder CLICKS. Expect [this](whale-minutes/two.txt):
+
+```sh
+python3 check.py two CLICKS                   # needs BLE2018-384.parquet and BLE2019-705.parquet
+```
+
+**Two failed tests once more, with our verticals** ([plan, public before the numbers](whale-minutes/recount-plan.md)), a minute, with numpy, scipy and numba. Expect [this](whale-minutes/recount.txt). It reads the new tracks and starts that stand beside it:
+
+```sh
+python3 recount.py score
+```
+
+**From the sound**, 1.9 TB streamed and not kept, about 80 hours on one core and a fast line. Needs numpy, scipy, numba, soundfile and google's public archive. It can be stopped and started again:
+
+```sh
+python3 listen.py files files.json            # names, sizes and MD5, checked against the list of #2069
+python3 listen.py run files.json OUT 8        # 8 processes, 2 GB in OUT. Add names of recorders to take only these
+python3 place.py arms OUT                     # the lengths of the three arms of each recorder, for recorders.csv. Expect arms.txt
+python3 place.py lean OUT                     # after that how far each recorder leans and from which day on, for recorders.csv and moved.csv. Expect lean.txt
+python3 heights.py OUT                        # a check of these leans from the heights of clicks and echoes alone. Expect heights.txt
+python3 tables.py files.json OUT 8 CLICKS     # the tables, and with a folder CLICKS every single click (needs pyarrow)
+python3 days.py HourlyPresenceSpreadsheets.zip   # sperm whales or others, day by day, and how often that is a mistake. The zip is JASCO's, 1.4 MB, see the docstring. Expect days.txt
+python3 check.py clicks OUT                   # do our clicks give the starts, stops and slow clicks of #2069 and #2038?
+python3 check.py directions OUT               # how far do the directions of #2069 lie from these?
+python3 planted.py OUT                        # are whales found again in a crowd, and are some invented?
+python3 recount.py same OUT                   # with the verticals of #2069, do the published rows come back? The plan asks for 95% before any score
+python3 recount.py make OUT 8                 # the new tracks and starts for `recount.py score`
+```
+
+With the list of recordings of #2069, with recorders.csv and with moved.csv no step needs a decision by hand: `place.py` prints what stands in both. On another kind of processor a few rows can come out differently, because equal numbers are then sorted in another order.
 
 ## Company after a loss
 
