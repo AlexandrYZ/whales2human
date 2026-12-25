@@ -58,8 +58,8 @@ They cannot estimate real echo behavior or identify an emitter.
 
 [Plan](id-bandcopy-residual-plan.md) · [Code](id_bandcopy_residual.py).
 Supply the [copy inputs](id-bandcopy.md) and the frozen
-[residual tables](https://github.com/alitsvin/whales2human/blob/cf10f582f0b1227695c75a7294158d62e849c746/experiments/id-bandnull-residual.md)
-from cf10f582f in the second argument. In a combined checkout use
+[residual tables](https://github.com/alitsvin/whales2human/blob/cfe8b258e9bcc075a4d272b3d50ce49a56e2aef0/experiments/id-bandnull-residual.md)
+from cfe8b258e in the second argument. In a combined checkout use
 Python with NumPy 2.3.5, SciPy 1.17.1 and soundfile 0.13.1.
 
 ```sh

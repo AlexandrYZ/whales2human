@@ -23,3 +23,5 @@ Exploratory analysis of reused recordings. Related work [#1399](https://github.c
 [Export audit](../../experiments/id-bandstereo-exports.md) · S19A gaps preserve all selected centers but its count field excludes three of 231 pairs. [Doubled marks](../../experiments/id-bandnull-double.md) · The dominant stereo peak at one opening resembles the ongoing series. A second arrival remains possible.
 
 [Residual energy](../../experiments/id-bandnull-residual.md) rejects 763 of 809 previously accepted constructed mixtures. Correct solo coverage falls from 11 to 10 of 14 distinct clicks. [One-input copies](../../experiments/id-bandcopy.md) also produce refusals under the original decision rule, though later weaker exact copies leave decisions unchanged.
+
+[Transfer to 45 disjoint pairs](../../experiments/id-bandnull-transfer.md) reduces the rejection rate among previously accepted sums from 94.3% on one pair to 44.21% with equal episode weighting. Correct solo offers fall by 7.59%. [A shifted copy](../../experiments/id-bandcopy-residual.md) can trigger the veto even with a single donor. Both checks reuse one day.

@@ -1,7 +1,7 @@
 # Does the fixed residual veto also reject one-donor copies?
 
 Exploratory T-2538 specificity audit by @alitsvin with Codex. The known
-[residual replay](https://github.com/alitsvin/whales2human/blob/cf10f582f0b1227695c75a7294158d62e849c746/experiments/id-bandnull-residual.md)
+[residual replay](https://github.com/alitsvin/whales2human/blob/cfe8b258e9bcc075a4d272b3d50ce49a56e2aef0/experiments/id-bandnull-residual.md)
 lost five solo offers and retained 46 two-donor sums. The [copy grid](id-bandcopy.md)
 tested M1 alone. A gate sensitive to changing channel delay could
 also reject a repeated waveform. Test this after observing the whole
@@ -16,7 +16,7 @@ separately under right-copy offsets −1, 0 and +1 sample, with gain
 120, −12 or −6), also report all settings and both-solos-correct
 panel from original M1. Never select by residual score.
 
-Use only the original cf10f582f limit for the same held-out donors.
+Use only the original cfe8b258e limit for the same held-out donors.
 Verify the maximum among the remaining 12 solo scores. At the original
 M1 peak use its delay in samples to shift filtered right toward left
 by normalized Hann-tapered sinc at integer offsets −16 through 16.
