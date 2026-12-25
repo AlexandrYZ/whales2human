@@ -30,7 +30,9 @@ def midpoint(values):
     return (values[(len(values) - 1) // 2] + values[len(values) // 2]) / 2
 
 
-def select(series, centre, end, sensitivity):
+def select(series, centre, end, sensitivity, *, include_rounded_decision=False):
+    half = Q(1, 2000000)
+    limit = centre + min(24, end + half) if include_rounded_decision else centre + end
     early, late = [], []
     for points in series:
         left, right = [], []
@@ -38,8 +40,8 @@ def select(series, centre, end, sensitivity):
             if centre - 24 <= time < centre - 1:
                 if not sensitivity or min(time - (centre - 24), centre - 1 - time) > Q(1, 2000000):
                     left.append((time, delay))
-            if centre + 1 < time <= centre + end:
-                if not sensitivity or min(time - (centre + 1), centre + end - time) > Q(1, 2000000):
+            if centre + 1 < time <= limit:
+                if not sensitivity or all(abs(time - (centre + edge)) > half for edge in (1, end, 24)):
                     right.append((time, delay))
         early.append(left)
         late.append(right)
@@ -127,7 +129,7 @@ def main():
             full = select(series, centre, 24, sensitivity)
             full_gap, original_gate = guard(full)
             orientation = (1 if full_gap[0] > 0 else -1) if original_gate else 0
-            short = select(series, centre, cutoff, sensitivity)
+            short = select(series, centre, cutoff, sensitivity, include_rounded_decision=True)
             short_gap, short_gate = guard(short)
             if not sensitivity:
                 assert result["original_guard"] == original_gate, k
@@ -143,7 +145,8 @@ def main():
                 if sensitivity:
                     continue
                 assert labels[-1] == result[name]["label"], (k, name)
-                for guess, confirmed in zip(result[name]["sides"], calculated):
+                for guess, confirmed, side in zip(result[name]["sides"], calculated, window):
+                    assert guess["counts"] == list(map(len, side)), (k, name)
                     assert (guess["issue"] is None) == (confirmed is not None), (k, name)
                     if confirmed is not None:
                         values = tuple(Q(guess[field]) for field in ("linear", "lower", "max_bracket", "duration"))
@@ -151,6 +154,7 @@ def main():
                         verified_sides += 1
             if sensitivity:
                 assert labels == result["sensitivity_labels"], k
+                assert short_gate == result["sensitivity_short_guard"], k
     assert not expected, expected
     print(f"OK: {len(inventory)} inventory rows, {len(fitted)} fitted keys, "
           f"{verified_sides} covered sides, both windows and boundary sensitivity.")

@@ -2,16 +2,22 @@
 
 @SeiOkami with OpenAI Codex · 25 December 2026 · [#3071](https://github.com/DenisSergeevitch/whales2human/pull/3071) · [plan](https://github.com/SeiOkami/whales2human/blob/159896128155c7bfa29374a92c7895f5d6f8dc0b/experiments/recheck-concurrent-guard-rank/plan.md) · exploratory reuse.
 
-[T-2877](https://github.com/DenisSergeevitch/whales2human/pull/2877) used the stable sign of separate median delays on a guard axis as a reference for assigning tracks across a gap. Those two medians can represent different times. We predicted that at least one fitted crossing would show the opposite rank when the two traces were evaluated at the same time. **No comparison did.** At the published short decision, all 12 kept the median order on both sides of the gap even when each between-click guard delay could take any value between its neighboring measured delays. The full-window medians agreed in 12 of 12. Applying the original median screen to the shorter available windows gave 11 of 12 because one branch on 7 December had only three later clicks. That comparison still had 4.076 s of shared support after the gap and a 8.14 ms minimum separation under the between-click bounds.
+[T-2877](https://github.com/DenisSergeevitch/whales2human/pull/2877) used the stable sign of separate median delays on a guard axis as a reference for assigning tracks across a gap. Those two medians can represent different times. We predicted that at least one fitted crossing would show the opposite rank when the two traces were evaluated at the same time. **No comparison did.** At the published short decision, all 12 kept the median order on both sides of the gap even when each between-click guard delay could take any value between its neighboring measured delays. The separate median screen also passed in 12 of 12 comparisons in each timing window. On 7 December both branches had four later clicks by the short decision, giving 4.622 s of shared support after the gap and an 8.00 ms lower bound for that comparison.
 
 | Selected fitted rows | Opportunities | Full median passes | Short median passes | Range order at short decision | Opposite linear order | Published short disagreements | Published learned disagreements |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| All fitted | 12 | 12 | 11 | 12 | 0 | 3 | 2 |
-| Also reversed raw median on tested axis | 7 | 7 | 6 | 7 | 0 | 2 | 2 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| All fitted | 12 | 12 | 12 | 12 | 0 | 3 | 2 |
+| Also reversed raw median on tested axis | 7 | 7 | 7 | 7 | 0 | 2 | 2 |
 | Received late update | 9 | 9 | 9 | 9 | 0 | 2 | 1 |
 | Without 7 December | 11 | 11 | 11 | 11 | 0 | 3 | 2 |
 
 All 12 also passed the full-window range test. None became uncovered or unresolved under the boundary sensitivity, and all bounds survived perturbation at half the printed delay unit. The tightest short-window bound was 0.64 ms, corresponding to a strict independent perturbation of less than 0.32 ms to every guard-delay mark. The largest such allowance was 20.46 ms. These are margins of the range test. Sensor errors, echo paths and shared detector choices are unmeasured.
+
+## Decision precision correction
+
+25 December 2026. Maintainer review identified a rounding error in the original 11/12 short median count. At `2023-12-07--01-30-00.flac`, tracks `0:1`, branch 1 click `39` is printed at `21.549850` s. The sum of the printed centre and decision time is `21.549849999999999` s. The difference is `10⁻¹⁵` s. The [original scorer](https://github.com/DenisSergeevitch/whales2human/blob/cc40391037d70d749363df322d04c7b249490ee9/experiments/motion-memory/replay.py) defines this decision at the later of the two fourth clicks and includes the decision click.
+
+After the first score, both programs were corrected to admit clicks at most half the printed time unit (`0.0000005` s) beyond the short decision, subject to the unchanged 24 s cap. This deviates from the first plan's exact cutoff on displayed times and restores one click in these exports. The conservative sensitivity still deletes clicks within half a printed unit of a window endpoint. It again gives 11/12 short median passes while all 12 retain the same range certificate. The export cannot resolve the order of click and cutoff within the rounding interval by timestamps alone. The inclusion here follows the original decision rule. The correction uses the same pinned rows.
 
 ## Every fitted comparison
 
@@ -22,7 +28,7 @@ The file stem and zero-based `i:j` identify the branches in `margins.csv`. All 1
 | 2023-11-26--00-10-00 | 2:3 | 1 | 1.40 | Yes | Yes |
 | 2023-11-26--00-40-00 | 17:19 | 1 | 1.36 | No | No |
 | 2023-12-01--01-20-00 | 18:19 | 1 | 38.76 | No | No |
-| 2023-12-07--01-30-00 | 0:1 | 0 | 8.14 | No | No |
+| 2023-12-07--01-30-00 | 0:1 | 0 | 8.00 | No | No |
 | 2023-12-14--01-40-00 | 2:5 | 1 | 0.64 | No | No |
 | 2023-12-16--01-40-00 | 0:1 | 1 | 18.84 | Yes | Yes |
 | 2023-12-17--01-20-00 | 13:14 | 1 | 2.80 | Yes | No |

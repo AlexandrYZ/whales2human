@@ -34,15 +34,18 @@ def key(row):
     return row["pair"], int(row["axis"])
 
 
-def separate(branches, cutoff, boundary_sensitivity):
+def separate(branches, cutoff, boundary_sensitivity, *, short=False):
     windows = []
     for start, end, before in [(-24, -1, True), (1, cutoff, False)]:
         def eligible(time):
-            if boundary_sensitivity and min(abs(time - start), abs(time - end)) <= TIME_UNIT_HALF:
+            edges = (start, end) if before else (start, end, 24)
+            if boundary_sensitivity and min(abs(time - edge) for edge in edges) <= TIME_UNIT_HALF:
                 return False
             if before:
                 return start <= time < end
-            return start < time <= end
+            # The decision may be a click rounded to six decimal places in the export.
+            upper = min(24, end + TIME_UNIT_HALF) if short else end
+            return start < time <= upper
 
         windows.append([[(t, d) for t, d in branch if eligible(t)] for branch in branches])
     return windows
@@ -150,7 +153,7 @@ def load():
 
 def take(row, tracks, sensitivity):
     full = separate(tracks, 24, sensitivity)
-    short = separate(tracks, min(24, Fraction(row["decision_s"])), sensitivity)
+    short = separate(tracks, min(24, Fraction(row["decision_s"])), sensitivity, short=True)
     full_gaps, original_guard = medians(full)
     short_gaps, short_guard = medians(short)
     orientation = (1 if full_gaps[0] > 0 else -1) if original_guard else 0
@@ -186,6 +189,7 @@ def run():
                             changed_at_printed_boundary=any(result[window]["label"] != sensitivity[window]["label"]
                                                            for window in ("short", "full")),
                             sensitivity_labels=[sensitivity[w]["label"] for w in ("short", "full")],
+                            sensitivity_short_guard=sensitivity["short_guard"],
                             observed=row["observed"] == "1", updated=row["updated"] == "1"))
     dates = sorted({row["date"] for row in by_key.values()})
     subsets = {
