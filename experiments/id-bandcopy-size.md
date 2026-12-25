@@ -62,7 +62,7 @@ to 20,287.22 of 35,213 mixture offers, from 201 to 337.45 of
 The [script](id_bandcopy_size.py) checks hashes of the original
 selection and results and verifies the counts for every pair.
 Supply the [T-914 inputs](stereo-caller-label.sha256) and the frozen
-[transfer code](https://github.com/alitsvin/whales2human/blob/0d3f9af1364338b33162cf325b0c35450d6200a4/experiments/id_bandnull_transfer.py)
+[transfer code](https://github.com/alitsvin/whales2human/blob/3eeb18e3207509d24fd8c251098d7b6e8e9280b0/experiments/id_bandnull_transfer.py)
 in the second argument with stereo_caller_label.py and its manifest.
 Use NumPy 2.3.5, SciPy 1.17.1 and soundfile 0.13.1. In a combined
 checkout run

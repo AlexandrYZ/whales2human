@@ -1,7 +1,7 @@
 # Does calibrating the maximum on more clicks explain weaker rejection?
 
 Exploratory T-2538 sensitivity audit by @alitsvin with Codex. The known
-[transfer replay](https://github.com/alitsvin/whales2human/blob/0d3f9af1364338b33162cf325b0c35450d6200a4/experiments/id-bandnull-transfer.md)
+[transfer replay](https://github.com/alitsvin/whales2human/blob/3eeb18e3207509d24fd8c251098d7b6e8e9280b0/experiments/id-bandnull-transfer.md)
 rejected 44.21% of issued sums, losing 7.59% of correct isolated
 offers. [Audiorank](id-audiorank.md) studied gallery calibration ranks.
 Here isolate the number of observations setting the local residual
@@ -10,7 +10,7 @@ also more isolated donors. Template separation and local path
 conditions could account for differences between pairs. No global
 cutoff, biological label, behavioral forecast or independent day.
 
-Use the 45 fixed disjoint W/O pairs of 0d3f9af13. Reproduce
+Use the 45 fixed disjoint W/O pairs of 3eeb18e32. Reproduce
 [transfer](id-bandcopy-residual.md) inputs and decisions with the
 original 25 gain and offset settings. Keep all 1,806 folds having
 both donors withheld, ≥3 calibration clicks per row and >4 µs
