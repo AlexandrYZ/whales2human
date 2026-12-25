@@ -71,15 +71,16 @@ def main() -> None:
         assert ok.returncode == 0 and "HYGIENE PASS" in ok.stdout, f"{ok.stdout} {ok.stderr}"
         assert "3 manifests, 4 hashes" in ok.stdout and "local-path, secret, and markdown-link checks" in ok.stdout, ok.stdout
 
-        # 1b. Markdown relative link checks: valid links, directory links, anchors, external URLs,
-        #     inline code spans, and fenced code blocks pass; broken link and root escape fail.
+        # 1b. Markdown relative link checks: valid inline & reference-style links, directory links, anchors,
+        #     external URLs, inline code spans, and fenced code blocks pass; broken inline/ref links and root escape fail.
         run(["git", "checkout", "-b", "md-links-ok", "main"], cwd=repo)
         (repo / "docs").mkdir()
         (repo / "docs" / "guide.md").write_text(
             "# Guide\n\n"
-            "See [root](../README.md#seed), [dir](../experiments/), [ext](https://example.com), "
+            "See [root](../README.md#seed), [dir](../experiments/), [ref][rd], [ext](https://example.com), "
             "inline `[fake](../no-such.md)`, and [tpl](../experiments/<name>/plan.md).\n\n"
-            "```md\n[fenced](../also-missing.md)\n```\n",
+            "[rd]: ../README.md\n\n"
+            "```md\n[fenced](../also-missing.md)\n[fref]: ../fenced-missing.md\n```\n",
             encoding="utf-8",
         )
         run(["git", "add", "docs/guide.md"], cwd=repo)
@@ -89,7 +90,10 @@ def main() -> None:
 
         run(["git", "checkout", "-b", "md-links-bad", "md-links-ok"], cwd=repo)
         with (repo / "docs" / "guide.md").open("a", encoding="utf-8") as mf:
-            mf.write("\nBroken [missing](../theories/missing.md) and [escape](../../outside.md).\n")
+            mf.write(
+                "\nBroken [missing](../theories/missing.md), [escape](../../outside.md), and [badref][missing-ref].\n\n"
+                "[missing-ref]: ../theories/ref-missing.md\n"
+            )
         run(["git", "add", "docs/guide.md"], cwd=repo)
         run(["git", "commit", "-m", "Broken markdown links"], cwd=repo)
         run(["git", "checkout", "main"], cwd=repo)
@@ -97,6 +101,7 @@ def main() -> None:
         assert md_bad.returncode == 1, f"{md_bad.stdout} {md_bad.stderr}"
         assert "broken relative link '../theories/missing.md'" in md_bad.stderr, md_bad.stderr
         assert "escapes repository root" in md_bad.stderr, md_bad.stderr
+        assert "broken relative link '../theories/ref-missing.md'" in md_bad.stderr, md_bad.stderr
 
         # 2. Dirty branch catches extension, size, second manifest, source copied to experiments/<entry>,
         #    filename-first manifest entry renamed to .txt, deleted-checksum bypass attempt, bare home path, and secret

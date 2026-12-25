@@ -63,6 +63,9 @@ HUNK_RE = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@")
 FENCE_RE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
 INLINE_CODE_RE = re.compile(r"(`+)([^`]*?)\1")
 MD_LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+[\"'][^\"']*[\"'])?\)")
+MD_REF_DEF_RE = re.compile(r"^\s{0,3}\[([^\]]+)\]:\s*(?:<([^>\s]+)>|([^\s]+))")
+MD_REF_USE_RE = re.compile(r"!?\[([^\]]*)\]\[([^\]]*)\]")
+MD_SHORTCUT_REF_RE = re.compile(r"!?\[([^\]]+)\](?![(\[:])")
 URL_SCHEME_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
 
 
@@ -182,6 +185,36 @@ def added_line_numbers(patch_text: str) -> set[int]:
     return added
 
 
+def _validate_md_target(
+    rel_path: str,
+    lineno: int,
+    raw_target: str,
+    base_dir: str,
+    head_files: set[str],
+    head_dirs: set[str],
+) -> str | None:
+    raw_target = raw_target.strip()
+    if not raw_target or raw_target.startswith("#"):
+        return None
+    if URL_SCHEME_RE.match(raw_target):
+        return None
+    target = raw_target.split("#", 1)[0].split("?", 1)[0]
+    if not target or any(ch in target for ch in "<>{}*"):
+        return None
+    target = urllib.parse.unquote(target)
+    if target.startswith("/"):
+        norm = posixpath.normpath(target.lstrip("/"))
+    else:
+        norm = posixpath.normpath(posixpath.join(base_dir, target))
+    if norm == ".":
+        norm = ""
+    if norm == ".." or norm.startswith("../"):
+        return f"{rel_path}:{lineno}: broken relative link '{raw_target}' escapes repository root"
+    if norm not in head_files and norm not in head_dirs:
+        return f"{rel_path}:{lineno}: broken relative link '{raw_target}' (resolved '{norm}' not in head tree)"
+    return None
+
+
 def check_markdown_links(
     rel_path: str,
     text: str,
@@ -189,11 +222,15 @@ def check_markdown_links(
     head_files: set[str],
     head_dirs: set[str],
 ) -> list[str]:
-    """Validate relative links on added Markdown lines outside code fences and inline code."""
+    """Validate inline and reference-style relative links on added Markdown lines."""
     findings: list[str] = []
+    base_dir = posixpath.dirname(rel_path)
+
+    # Pass 1: collect non-fenced lines and all reference-style definitions [label]: target
+    non_fenced: list[tuple[int, str]] = []
+    ref_defs: dict[str, str] = {}
     in_fence_char: str | None = None
     in_fence_len = 0
-    base_dir = posixpath.dirname(rel_path)
 
     for lineno, line in enumerate(text.splitlines(), 1):
         fm = FENCE_RE.match(line)
@@ -206,31 +243,46 @@ def check_markdown_links(
                 in_fence_char = None
                 in_fence_len = 0
             continue
-        if in_fence_char is not None or lineno not in added_lines:
+        if in_fence_char is not None:
+            continue
+        non_fenced.append((lineno, line))
+        dm = MD_REF_DEF_RE.match(line)
+        if dm:
+            label = " ".join(dm.group(1).split()).lower()
+            target = dm.group(2) or dm.group(3)
+            ref_defs.setdefault(label, target)
+
+    # Pass 2: validate inline links, reference definitions, and reference uses on added lines
+    for lineno, line in non_fenced:
+        if lineno not in added_lines:
+            continue
+        dm = MD_REF_DEF_RE.match(line)
+        if dm:
+            target = dm.group(2) or dm.group(3)
+            err = _validate_md_target(rel_path, lineno, target, base_dir, head_files, head_dirs)
+            if err:
+                findings.append(err)
             continue
 
         stripped = INLINE_CODE_RE.sub("", line)
         for m in MD_LINK_RE.finditer(stripped):
-            raw_target = m.group(1).strip()
-            if not raw_target or raw_target.startswith("#"):
-                continue
-            if URL_SCHEME_RE.match(raw_target):
-                continue
-            target = raw_target.split("#", 1)[0].split("?", 1)[0]
-            if not target or any(ch in target for ch in "<>{}*"):
-                continue
-            target = urllib.parse.unquote(target)
-            if target.startswith("/"):
-                norm = posixpath.normpath(target.lstrip("/"))
-            else:
-                norm = posixpath.normpath(posixpath.join(base_dir, target))
-            if norm == ".":
-                norm = ""
-            if norm == ".." or norm.startswith("../"):
-                findings.append(f"{rel_path}:{lineno}: broken relative link '{raw_target}' escapes repository root")
-                continue
-            if norm not in head_files and norm not in head_dirs:
-                findings.append(f"{rel_path}:{lineno}: broken relative link '{raw_target}' (resolved '{norm}' not in head tree)")
+            err = _validate_md_target(rel_path, lineno, m.group(1), base_dir, head_files, head_dirs)
+            if err:
+                findings.append(err)
+        for m in MD_REF_USE_RE.finditer(stripped):
+            ref_key = " ".join((m.group(2) or m.group(1)).split()).lower()
+            if ref_key in ref_defs:
+                err = _validate_md_target(rel_path, lineno, ref_defs[ref_key], base_dir, head_files, head_dirs)
+                if err:
+                    findings.append(err)
+        # Remove inline & full/collapsed ref links before checking shortcut [label] refs
+        rem = MD_REF_USE_RE.sub("", MD_LINK_RE.sub("", stripped))
+        for m in MD_SHORTCUT_REF_RE.finditer(rem):
+            ref_key = " ".join(m.group(1).split()).lower()
+            if ref_key in ref_defs:
+                err = _validate_md_target(rel_path, lineno, ref_defs[ref_key], base_dir, head_files, head_dirs)
+                if err:
+                    findings.append(err)
     return findings
 
 
