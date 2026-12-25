@@ -91,3 +91,35 @@ Before scoring, the program invents outcomes on the real cases and runs the rule
 - `sw061b` dominates development. The later panel has 69 cases and no date above 17.
 - Roles are the source authors' labels. No A call has a verified caller. We do not know that B heard A.
 - The expected length uses A's complete annotated duration, so the cue exists only at A's last click.
+
+## Amendment A · added before any real outcome was computed
+
+The planted runs above were made first ([output](results/power.txt)). They use invented outcomes only. They show that the rule as first frozen cannot see what it is meant to see:
+
+| Planted difference in the chance of a start | First rule passes | First rule fails |
+| ---: | ---: | ---: |
+| none | 0 of 200 | 182 of 200 |
+| 0.10 | 2 of 200 | 152 of 200 |
+| 0.20 | 11 of 200 | 112 of 200 |
+
+A fail would be the usual outcome whatever the whales do. A first replacement that kept equal weight for each date did no better (44 passes of 200 at 0.20), because `sw061b` holds 277 of the 426 development cases and five small dates carried five sixths of the weight. The verdict is therefore moved, **before scoring**, to this statistic. The first rule is still computed and printed in full.
+
+- Inside each date, replace the cue by its rank from 0 to 1, ties sharing the mean rank.
+- **Link** = mean over all cases of (outcome − baseline forecast, centred inside its date) × (rank − ½). The baseline forecast is the held-out one defined above. Each case counts once, so a date counts by its size.
+- Permute the ranks inside each date, 9,999 times for the score, seed 20261225. The one-sided p is the share of permutations with a link at or below the real one. The prediction is a **negative** link.
+- **Fail:** development p above .05.
+- **Pass:** development p of .05 or less, a negative development link without `sw061b`, and a negative link on the later dates.
+- **Inconclusive:** development p of .05 or less, but one of the two signs is not negative.
+
+| Planted difference | Pass | Fail | Inconclusive |
+| ---: | ---: | ---: | ---: |
+| none | 6 of 200 | 189 | 5 |
+| 0.05 | 38 | 147 | 15 |
+| 0.10 | 89 | 81 | 30 |
+| 0.20 | 183 | 4 | 13 |
+
+**A fail will therefore speak against a difference of 0.20 in the chance of a start between the more and the less surprising half. It will say little about 0.10 and nothing about 0.05.** With no effect the development p falls under .05 in 11 of 200 tries.
+
+What this costs: the verdict now leans on `sw061b`. The sign without that date is part of the pass rule and both weightings are reported.
+
+**Corrections to the text above, also before scoring.** Another non-wearer call is in progress at A's last click in 44 cases, not 46. The programs are `reply.py` (scorer) and `check.py`; the second count compares cases, outcomes and cues with the scorer and gives an unadjusted contrast inside dates, not the link.
