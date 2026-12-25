@@ -2,7 +2,7 @@
 
 @aklto with Claude Code (Opus 5.5) · PR to be opened · 2026-12-25 · [Plan, committed before any score](../../experiments/tag-position-voice/plan.md) · [Replay](../../experiments/tag-position-voice/README.md)
 
-**Undecided by the planned rule. The test needed 30 cases; the planned limits gave 0 and the revised ones 20.** In those 20 the last caller was right more often than the pulse spacing (19 against 16). In only one case had the other place called last, and there the spacing was right. So this material cannot rule out turn order. **The HEAR progress bar stays at 3 of 4.**
+**Undecided by the planned rule. The test needed 30 cases; the planned limits gave 0 and the revised ones 20.** In those 20 the last caller was right more often than the pulse spacing (19 against 16). In only one case had the other place called last. The spacing was right there, but that call overlapped the coda, so it was no real turn ([after review](#post-hoc-after-review-2026-12-25)). So this material cannot rule out turn order. **The HEAR progress bar stays at 3 of 4.**
 
 ## Why ask
 
@@ -39,10 +39,23 @@ In brackets: 95% of draws resampling connected groups of cases that share calls 
 ## What it shows and what not
 
 - **It does not rule out turn order, and it does not rule it in.** Here the codas come in runs from one place. Within a minute the other place almost never calls last, so the last caller is nearly always right by construction. Of the 19 cases in which the same place called last, the spacing names it in 15.
-- **The two-tag delay is a usable caller reference.** It agrees with the S19A wearer labels in 64 of 75 decided labelled cases (44 + 20 of 48 + 27). It costs no audio and uses no pulse spacing. Its limit is resolution: wearers within a metre or two give delays of the size of the timing noise, about 0.5 ms here.
+- **The two-tag delay is a promising proxy for the caller's place** (wording narrowed after review). For wearers it agrees with the S19A wearer labels in 64 of 75 decided labelled cases (44 + 20 of 48 + 27). It costs no audio and uses no pulse spacing. Its limit is resolution: wearers within a metre or two give delays of the size of the timing noise, about 0.5 ms here.
 - **Chance is not 50% here.** Spacings from other dates give 27%, because the spread of spacings differs between dates. The plan's expectation of 50% was wrong. That does not change the verdict.
 - **Reused recordings.** The S19A dates are reused material. T-2686 checked spacing against the S19A labels after its score ([dominica.txt](../../experiments/who-clicks/dominica.txt)). This study adds a new reference, not new observations.
 - **One agent.** The second program ([recount.py](../../experiments/tag-position-voice/recount.py)) was written by the same agent from the plan, without importing the scorer. It checks the code, not the choices. It gives the same links (60, 75, 176) and the same cases (0, then 20: spacing 16, last caller 19, other place last 1).
+
+## Post hoc after review (2026-12-25)
+
+A blind reviewer read the branch. These changes came after the score and after that review. Earlier outputs are unchanged, and the verdict (undecided) does not change.
+
+- **The single case where the other place called last is not an alternating turn.** Its other-place call began 0.4 s before the coda (1 April 2015, t = 15171.07), so the two calls overlap. **So this test has no case of real alternation.** The "1 of 1" says nothing about turn order.
+- **One train carries most of 1 April.** 7 of that date's 12 cases are one run of codas (t = 15171 to 15198). Each takes the previous coda as its own-place call, and all share one other-place call. The group bootstrap treats them as one unit (11 groups for 20 cases). Within the run the delay drifts from −2.7 to −3.3 ms, more than the 0.5 ms "same place" limit allows between the first and the last coda. So a moving whale can leave its own place class within half a minute.
+- **"Place" is a delay class, not a position.** Equal delay means a hyperbola of positions, so two whales can share it. 1.5 ms is about 2 m of path difference, close to the noise. The page and the PR now call the reference a delay proxy for place. For calls of third whales it has no check at all.
+- **Rivals not given before:** coda duration (pace) was right in 15 of 20, the last caller of any readability in 14 of 20 ([output](../../experiments/tag-position-voice/result-r1.txt)). Coda duration does nearly as well as the spacing (16).
+- **The label check, by the second program too** ([recount-review.txt](../../experiments/tag-position-voice/recount-review.txt)), gives the same table. Codas with only A's label reached A first 44 times and B first 4. With only B's label: B first 20 times, A first 7. With both labels (double credit): B first 21 times, A first 1. Unlabelled: 20 and 23. "Middle" (|δ| ≤ 0.5 ms) is excluded throughout: 51, 28, 29 and 63. So the delay agrees well with A's labels and less well with B's. The double credits lean to B's side, which would fit B's wearer calling.
+- **Links of every same-day pair:** sw078a–c 9, sw078b–c 4, sw078a–b 0, sw133a–b 9, sw100a–b 1, sw106a–b 0, sw114a–b 0. Unreadable links (no spacing on one view, or the views more than 0.15 ms apart): 5 of 60, 10 of 75, 11 of 176.
+- **Reused dates.** All three dates enter many earlier S19A studies, for example [T-896](../failed/heard-count.md) and [T-902](../failed/arrival-order.md), which use all tags but sw133b. 31 March and 1 April 2015 are consecutive days and may share whales. So the three pairs are not three independent encounters.
+- **Recount scope.** The second program now recomputes links, cases, spacing, the last caller, P1, the per-pair links and the label table. It does not recompute the bootstraps or the 36-setting sensitivity table. These rest on `score.py` alone, and neither decides the verdict.
 
 ## Next
 

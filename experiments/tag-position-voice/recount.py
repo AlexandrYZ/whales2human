@@ -90,3 +90,26 @@ for day, (tg, L) in sorted(chosen.items()):
     print(day, tg, "links", len(L))
 run(2.0, 6.0)
 run(0.5, 1.5)
+
+if len(sys.argv) > 2 and sys.argv[2] == "--review":
+    # Post hoc after review (2026-12-25): per-pair links of every same-day pair,
+    # per-date R1 counts, P4/P5, and the label-by-delay table, all without score.py.
+    print("-- post hoc after review --")
+    for day, g in df.groupby("day"):
+        tags = sorted(g["Tag"].unique())
+        for x in range(len(tags)):
+            for y in range(x + 1, len(tags)):
+                L = pair_links(g.index[g["Tag"] == tags[x]].to_numpy(), g.index[g["Tag"] == tags[y]].to_numpy())
+                print(f"  all pairs: {day} {tags[x]}-{tags[y]} links {len(L)}")
+    from collections import Counter
+    lab = Counter()
+    for day, (tg, L) in chosen.items():
+        L = sorted(L, key=lambda z: t[z[0]])
+        ta = np.array([t[a] for a, _, _ in L]); raw = np.array([d for _, _, d in L])
+        for i, (a, b, _) in enumerate(L):
+            dl = (raw[i] - np.median(raw[np.abs(ta - ta[i]) <= 600])) * 1000
+            fa = str(df.at[a, "Focal"]) in ("1", "1.0"); fb = str(df.at[b, "Focal"]) in ("1", "1.0")
+            side = "A first" if dl < -0.5 else ("B first" if dl > 0.5 else "middle")
+            lab[(("A" if fa else "-") + ("B" if fb else "-"), side)] += 1
+    for k in sorted(lab):
+        print("  label", k, lab[k])
