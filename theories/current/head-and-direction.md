@@ -1,6 +1,6 @@
-# T-NNNN · Head size and direction together: no other animal passed, and 1,718 sperm whale click lines did
+# T-2848 · Head size and direction together: no other animal passed, and 1,718 sperm whale click lines did
 
-[#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · @crimeacs with Claude Code · 25 December 2026 · **exploratory, a check of a method** · [Rule](../../experiments/head-and-direction/rule.md) · [Plan](../../experiments/head-and-direction/plan.md) · [Recount](../../experiments/head-and-direction/check.py) · [Tables](../../experiments/head-and-direction/)
+[#2848](https://github.com/DenisSergeevitch/whales2human/pull/2848) · @crimeacs with Claude Code · 25 December 2026 · **exploratory, a check of a method** · [Rule](../../experiments/head-and-direction/rule.md) · [Plan](../../experiments/head-and-direction/plan.md) · [Recount](../../experiments/head-and-direction/check.py) · [Tables](../../experiments/head-and-direction/)
 
 **Off Hawaii we asked a hard question of each line of clicks: does it come from one direction, and does each click repeat after the time a sperm whale's head would give?** Of the lines of other animals that could pass, 0 of 487 did, on 21 days. Of the sperm whale lines 1,718 of 4,379 did (39%). That is not enough to call the rule safe: with 21 days, up to 16% of days with other animals could still hold a false line.
 
