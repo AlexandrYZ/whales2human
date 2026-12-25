@@ -54596,3 +54596,15 @@ python3 after.py $C/705 geometry-amar705.json --recorder AMAR705
 ```
 
 The commands for 2017-2018 and for the ten full days are in the [notes](accepted-again/course/notes.md). Expected: [score](accepted-again/course/score-amar705.txt), [2017-2018](accepted-again/course/score-season.txt), [ten days](accepted-again/course/score-ten-days.txt), [comparison](accepted-again/course/compare.txt), [after](accepted-again/course/after.txt), [part 2](accepted-again/hour/score.txt).
+
+## No catch, no stay
+
+[Page](../theories/current/no-catch-no-stay.md) · [plan and gate](no-catch-no-stay/plan.md). Needs numpy, pandas, scipy and rdata. Put the files of [S148M](../SOURCES.md#s148m-norwegian-minute-records) (`Manuscript_mtab_etab.Rd` as `s148m/mtab.Rd`) and of [S590Z](../SOURCES.md#s590z-dominica-feeding-buzzes) (`buzz_events.csv` and `trajectory_index.csv` in `zaffina/`, the 228 paths in `zaffina/tr/`) under one folder `$C`.
+
+```sh
+cd experiments/no-catch-no-stay
+python3 build.py $C                       # minute table, 5 s
+python3 score.py $C/minutes.csv           # 2 s, expected: score.txt
+python3 after.py $C/minutes.csv           # 1 min on 4 cores, expected: after.txt
+python3 gate.py $C/minutes.csv 600 ND     # 13 min on 4 cores, expected: gate.txt
+```
