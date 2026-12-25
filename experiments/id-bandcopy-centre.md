@@ -1,0 +1,39 @@
+# End agreement changed coverage and three winning references
+
+In the [Hawaii direction task](who-clicks/codas-plan.md), 45 queries received an answer under both rules. **All 45 kept the same binary choice** between the query's direction and the rival direction, with 40 matching the query direction. The pair of references changed six times. Three of those changes replaced the winning recording. The 39 unchanged triples mechanically retained their decisions. Only six offered a chance to change the binary answer.
+
+## What this checks
+
+[#2848](https://github.com/DenisSergeevitch/whales2human/pull/2848) screens lines by species. [#3065](https://github.com/DenisSergeevitch/whales2human/pull/3065) and its review discuss a recount using separately scored peaks. The public group summaries omit the qualifying delay bins on each end. Sightings do not adjudicate individual assignments. The Norwegian [arrival comparison](https://github.com/DenisSergeevitch/whales2human/pull/3061) has separate receiver checks but uses different recordings.
+
+Our [plan](id-bandcopy-centre-plan.md) tests the related geometry on **one archived peak estimate per end** from [#2686](who-clicks/codas-voices.csv). It cannot reconstruct the #2848 grid search over multiple peaks. With continuous centres, the two closed intervals of radius 0.100 ms overlap exactly when the reported spacings differ by at most 0.200 ms. The direct rule allows only 0.100 ms between estimates. Both use the same pooled spacing decision and quality floor. Direction comes from arrival times and shares audio with the spacing estimates. No independent receiver or known individual establishes identity.
+
+## Same 142 possible queries
+
+| Selection | Readable runs | Choices | Spacing correct | Last readable correct | Last including unreadable correct |
+|---|---:|---:|---:|---:|---:|
+| Direct | 216 | 46 | 41 | 41 | 38 |
+| Common centre | 229 | 53 | 47 | 47 | 44 |
+| Shared, either rule | — | 45 | 40 | 40 | 38 |
+| Direct only | — | 1 | 1 | 1 | 0 |
+| Centre only | — | 8 | 7 | 7 | 6 |
+
+Four new choices came from newly readable queries and four from newly available histories. One formerly correct answer disappeared because the latest readable references were now too close in spacing (query index 178). There were no ties. Holds for unreadable query, missing history or insufficient spacing separation were 42, 46 and 8 under direct agreement and 35, 44 and 10 under common-centre agreement.
+
+| Encounter | Direct correct / choices | Centre correct / choices | Changed reference pairs | Changed winners |
+|---|---:|---:|---:|---:|
+| 1706-41 | 5/6 | 8/9 | 3 | 0 |
+| 1706-77 | 9/9 | 9/9 | 0 | 0 |
+| 1706-121 | 5/6 | 5/6 | 1 | 1 |
+| 1706-168 | 0/0 | 0/0 | 0 | 0 |
+| 1705-97 | 6/6 | 7/7 | 0 | 0 |
+| 1706-285 | 12/14 | 14/16 | 1 | 1 |
+| 1705-264 | 4/5 | 4/6 | 1 | 1 |
+
+Dropping one encounter left four to seven additional choices and three to six additional correct answers. Under common-centre agreement the difference in correct counts versus last readable ranged from −1 to +1 across omissions.
+
+The [published path and echo diagnostic](who-clicks/codas_after.py) leaves 29/31 and 35/39 correct, respectively. On the 30 shared queries without either flag under either rule, both give 28 correct versus 25 for last readable. Four reference pairs and one winning reference changed there. This retrospective screen can use later movements. The limited number of altered histories and repeated use of runs preclude a general stability guarantee.
+
+## Reproduction
+
+Run `../inputs/env/bin/python -IB experiments/id_bandcopy_centre.py` from the repository root with Git object 134c8a46e available. The [script](id_bandcopy_centre.py) checks all direct triples against the archived scorer. A separate integer-distance replay from the original CSVs agreed on all queries, references and decisions. [Query table](id-bandcopy-centre-queries.csv) uses zero-based catalogue indices. Answer, recent and last use +1 for the query direction and −1 for the other. [Summary](id-bandcopy-centre-results.csv) includes omissions and both sensitivity screens.
