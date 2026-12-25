@@ -151,7 +151,7 @@ class World:
         w.crowd() if w.still is None else 0; return World(o, w.ta + np.where(w.ca >= 0, m[w.ca], 0), w.ra, w.ca, w.s, w.still)
 def load(work, years):
     O, A, n = [], [], 0
-    for y in years:
+    for y in sorted(years, key=int):                         # sources() needs calls in order of time
         o, a = np.load(os.path.join(work, f'calls_{y}.npy')), np.load(os.path.join(work, f'arrivals_{y}.npy')); a[:, 2] = np.where(a[:, 2] >= 0, a[:, 2] + n, -1); O.append(o); A.append(a); n += len(o)
     return World(np.vstack(O), *np.vstack(A).T)
 
