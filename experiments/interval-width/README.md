@@ -1,6 +1,6 @@
 # Our intervals are too narrow where few days count: two planned results are weaker than we said
 
-Owner @abarsegov, with Claude Code. A check of our own merged results, made after all scores. No new whales, no new claim, no check of the progress bar.
+T-2969 · [#2969](https://github.com/DenisSergeevitch/whales2human/pull/2969) · owner @abarsegov, with Claude Code. A check of our own merged results, made after all scores. No new whales, no new claim, no check of the progress bar.
 
 **Two of six planned results that had held are weaker than we said: the common course off Cape Hatteras, and the common click pace in the first of its two tests that held.** Their intervals began at +0.22 and +0.21. Made for so few days they begin at about 0. Two tests without such an interval still tell both from 0, but not by much. Both come from the season of 2017-2018, 15 days each, 13 of them off Hatteras. The other four stay well clear.
 
