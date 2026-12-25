@@ -125,3 +125,113 @@ Retain misses and unsupported groups. A second implementation will
 reconstruct the primary comparison blind to the new code. A field test
 would require recordings with independently localized sources, echo
 paths, missed marks and continuous background detections.
+
+## Timing and stereo cross-check before scoring
+
+S07 DSWP 120 kHz, Paradise et al. a2e5d6d. Use the same
+[delay code](../stereo_caller_label.py) and clip join as
+[#914](../../theories/current/stereo-caller-label.md), no new
+recording. This test uses measured directions conditional on
+supplied onset times. Report the original pair class from median
+delay per row, threshold >4 µs and three clicks each. Join clips
+as below. Keep every accepted click's position to associate its
+delay with the decoded membership, the supplied membership and
+alternation. T-914 windows use row start to locate a clip, reject
+any competing row mark in [−3,3) ms on the tag, peak ±240 frames
+with 1200 frames of edge clearance, then the amplitude and correlation
+gates below. For each partition require three measured clicks per
+side. On comparable pairs report whether EVERY measured click of one
+track is >4 µs to the same side of EVERY click of the other. Also
+report the gap at zero and median separations as sensitivity. Compare
+on common support. No ground truth, no inference about direct paths.
+
+Historical dates normalize / to - and parse day first. Use one
+earliest row per date and rounded vector regardless of type. Show the
+same two-coordinate alert before/after the copy veto with and without
+NOISE (upper case substring). For missed marks apply deletions to
+eligible test pairs. Omit newly ineligible deletions. All decoding
+and controls use sorted times rounded after accumulation. No score
+for an impossible start. Suppressions apply to alerts only.
+
+## Stereo challenge with a known partial copy
+
+Can the timing alert and T-914 direction test both fire on two paths
+made from the **same five cutouts**? Does a partial-copy check catch
+the error? Paths are known by construction. One cutout might itself
+include several arrivals. The experiment measures neither natural
+echo frequency nor whale identity.
+
+**Before scoring.** We know the T-914 and #2887 stereo results,
+#2524 possible copy offsets and #2456 planted short-delay results.
+The new mixtures are unscored. #2456 tested links near 8–10 ms.
+Here we use longer delays, one missed pulse and a decoder given only
+detected times. Expect some timing alerts in both arms, more joint
+alerts with the channel shift. One strict success falsifies absolute
+specificity in this construction. A failure to find one cannot
+establish specificity.
+
+**Inputs.** Verify the 220 hashes in
+`experiments/stereo-caller-label.sha256` for S19A and S07. Use
+T-914's sequence join of lines 2–219 to clips 1204–1422 excluding
+1390. Require stereo 120 kHz and duration plus 1 s within 2.5 frames.
+Include 1390 in T-83 exact PCM overlap grouping. One previously
+studied date on sw061b, 2 March 2015.
+
+* Take every complete mapped row with at least five marks. Test its
+  first five without substitutions. Each needs 28 ms crop margin
+  and no other mark within 28 ms inclusive in its REC, including
+  its own other marks. Use all positive-gap prefixes on sw061b for
+  competitors. Map to nearest frame at 0.5 s plus elapsed row time.
+* As in T-914, filter with a fourth-order 2–45 kHz Butterworth
+  bandpass, SOS forward and backward. Center each pulse on the first
+  maximum summed absolute channel amplitude within ±240 frames of
+  the mark. Require raw absolute amplitude below .999 in ±60 frames,
+  filtered peak on each channel within ±3 frames above ten times its
+  median absolute filtered amplitude, and an interior T-914 M1 lag
+  peak with normalized correlation ≥.70 on [−60,60). Use all passing
+  rows. Also tally just the lowest passing clip ID per component,
+  chosen before mixing.
+
+**Plant.** Take both raw channels in [−80,80] frames inclusive at
+each center. Scale each cut with one common gain for its channels
+to peak absolute amplitude .5 to favor detection. Preserve the five
+center spacings. Pad 50 ms before and 150 ms after. Add independent
+Gaussian background per channel at SD .001 using NumPy PCG64 seeded
+by 2887000 plus clip ID, reusing the same background across arms.
+Add a copy at .4 times the direct amplitude delayed by 50, 58 or
+67 ms on the left, omitting click three or five. On the right use
+the same delay or one extra frame (8.33 µs). Sum in floating point
+without clipping. Twelve trials per row. Save no audio.
+
+**Blind measurement.** Give the peak finder only the mixed waveform.
+Reapply the bandpass. Use SciPy `find_peaks` on summed absolute
+filtered amplitude, height ≥.05 and distance ≥240 frames. For nine
+detections pass only sorted times rounded to integer microseconds to
+`run.decode`. No planted positions, lags, levels, clip IDs or arm
+labels enter the decoder. Measure M1 on the mixture at detected peaks
+using the same quality gates. Require ≥3 accepted peaks in each
+decoded track for a comparison. Flag median lags differing by >4 µs.
+Missing measurements abstain.
+
+**Audit.** After inference require exactly nine peaks within 12 frames
+of planted left-channel centers in sorted order. For strict success
+require the original direct/copy partition up to label exchange.
+Require starts <150 ms apart, no between-track marks ≤1 ms apart
+and no between-track gap in [1,20) ms. The full-rhythm copy screen
+cannot fire on a 5/4 partition. Require both decoder alert and
+direction flag. Show losses from attempted mixtures through detection,
+eligibility, partition, alert and direction. Separate arms, delays
+and omissions. Count strict successes where the no-shift arm also
+recovers the eligible partition and alert with measurable direction
+but stays at or below 4 µs. Give the first strict success if any.
+Count distinct donors and components. Repeated trials are dependent.
+
+**Partial copies.** Apply `run.copy_veto(times, labels)` to decoded
+tracks. Require order-preserving one-to-one matches to one signed
+delay within ±2 ms, ≥3 matches and ≥90% coverage of the shorter
+track. A range of differences ≤4 ms fits. Report remaining strict
+successes. Given true partition recovery all four copied clicks must
+match by construction and the 12-frame tolerance, a positive control
+for suppression. Separately count joint alerts on eligible decoded
+tracks including wrong partitions, before and after suppression.
+A successful veto does not identify a real pair as a copy.
