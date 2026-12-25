@@ -22,12 +22,12 @@ On the strictly pre-exposure Norwegian `S299R` baseline, intra-train search-clic
 | Evaluation | Clusters / Tags / Pairs | `MSE_M0` | `MSE_M1` | `dMSE` | `%dMSE` | Pos / 12 | Exact `p_cluster` | `p_shift` / 95% CI |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | **`P1` pre-sonar LODCO** | **12 / 13 / 838** | **0.256381** | **0.259364** | **`-0.002984`** | **`-1.16%`** | **2 / 12** | **`0.0068` (neg)** | **`p_sh = 0.8822`**, `[-0.006021, -0.000884]` |
-| `G1` `depth_last >= 200 m` | 12 / 13 / 602 | 0.316873 | 0.321469 | `-0.004596` | `-1.45%` | 2 / 12 | `0.0605` | `p_sh = 0.7705` |
+| `G1` `depth_last >= 200 m` | 12 / 13 / 602 | 0.316604 | 0.321200 | `-0.004596` | `-1.45%` | 2 / 12 | `0.0605` | `p_sh = 0.7705` |
 | `G2a` `+ln(ICI_med)` alone | 12 / 13 / 838 | 0.256381 | 0.258859 | `-0.002478` | `-0.97%` | 4 / 12 | `0.0103` | — |
 | `G2b` `+ln_accel` alone | 12 / 13 / 838 | 0.256381 | 0.256800 | `-0.000419` | `-0.16%` | 5 / 12 | `0.0503` | — |
-| `G3` all-`BP` LODCO | 12 / 13 / 1,285 | 0.273517 | 0.275475 | `-0.001958` | `-0.72%` | 2 / 12 | `0.0098` (neg) | `p_sh = 0.9561` |
+| `G3` all-`BP` LODCO | 12 / 13 / 1,285 | 0.273369 | 0.275326 | `-0.001958` | `-0.72%` | 2 / 12 | `0.0098` (neg) | `p_sh = 0.9561` |
 
 ## 4. What to Preserve
 
-- Preceding regular search-train acoustics (`ln ICI_med`, `ln_accel`) do not improve out-of-day forecasts of ensuing feeding-buzz duration on `S299R`; every guard (`depth >= 200 m`, both single-feature ablations, and all-`BP` rows) is negative (`-0.16%` to `-1.45%`).
-- Once prey-approach transitions into a terminal buzz, buzz duration appears governed by real-time prey evasion/capture dynamics during the buzz itself rather than pre-buzz search-train summary statistics. Any further test of buzz duration should use click-by-click terminal approach kinematics and prey-echo range tracks.
+- Adding the preceding search train's median click interval (`ln ICI_med`) and intra-train acceleration (`ln_accel`) adds nothing beyond depth, 3D movement, and train duration when forecasting ensuing feeding-buzz duration out-of-day on `S299R`; every guard (`depth >= 200 m`, both single-feature ablations, and all-`BP` rows) is negative (`-0.16%` to `-1.45%`).
+- Note that the six pre-buzz baseline features themselves already substantially reduce `ln(buzz_dur)` error relative to the training-day mean (MSE `0.256` vs. `0.432`, with `depth_last` alone at `0.289` as noted in review); what fails here is specifically the incremental addition of `ln(ICI_med)` and `ln_accel` beyond those kinematic and duration baselines. Any further test of buzz duration should use click-by-click terminal approach tracks or other acoustic features not captured by `ICI_med` and `ln_accel`.
