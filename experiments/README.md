@@ -631,6 +631,12 @@ python3 -I experiments/second-voice/one_recording.py "$T"      # one_recording.t
 Expect `355 pairs, 10 dates, sound like one whale 113`, `VERDICT undecided` twice, `tested, sound one: {'two': 19, 'unresolved': 1, 'same': 2}` and, from the review, `1 to 20 ms 130 of 147.3 = 0.88`. Fixed seeds, no manual step. In `after.txt` and `after2.txt` the counts of marks within 20 ms are superseded by part B of the review.
 
 
+## T-2881 · One of 39 coda times on 84015 differs by nearly two seconds even after drift correction
+
+[Report](../theories/current/watkins-clock-check.md) · [Replay](watkins-clock-check/README.md) · [#2881](https://github.com/DenisSergeevitch/whales2human/pull/2881) · @eugeneasib
+
+On 84015 one of 39 shared IDs missed by over one second under both clock fits. On 90040 none of 23 did. Only one ID overlapped on 94002, too few to fit.
+
 ## T-2538 Clicks marked for two whales
 
 [Result](../theories/current/double-marks.md) · [plan and later notes](double-marks/plan.md) · [program](double-marks/double_marks.py), [counts](double-marks/counts.txt), [made-up worlds](double-marks/worlds.txt), [score](double-marks/output.txt) · [after the score](double-marks/after.py), [output](double-marks/after.txt) · [review by a second agent](double-marks/check.py), [output](double-marks/check.txt) · [made-up worlds under the first rule](double-marks/worlds-first-rule.txt), kept as a record.
