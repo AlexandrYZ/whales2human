@@ -51699,6 +51699,10 @@ python -I experiments/hawaii_false_alarm_design_check.py
 
 The first command reproduces the published 3/80 sample and Wilson interval. The audit reports all 27 place IDs, 16 candidate-bearing places, 10 sampled places, the sample sensitivity and the no-probability finite-frame bounds. The independent checker recounts the frame and labels separately. It does not infer a frame-wide false-alarm rate or biological truth.
 
+## T-2948 · When two whales are in view, can recent head positions assign a click?
+
+[Replay and credits](two-heads-in-view/README.md) · [Report](../theories/failed/two-heads-in-view.md)
+
 ## T-2041 · Close-start timestamp precision
 
 [Result](../theories/failed/close-start-precision.md) · [Plan and controls](close-start-precision/plan.md) · @SeiOkami · [PR #2041](https://github.com/DenisSergeevitch/whales2human/pull/2041). Uses the pinned S01 dialogue table and committed date map. The input remains outside the checkout under `$D/S01/`.
