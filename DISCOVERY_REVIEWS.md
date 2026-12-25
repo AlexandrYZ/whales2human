@@ -30,6 +30,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-23 in [#1916](https://github.com/DenisSergeevitch/whales2human/pull/1916). No discovery changed. The [input audit](theories/current/turn-forecast.md) restores earlier recording links for #1522. Joining dates leaves the pooled interval across zero. The LISTEN track product supplies no sperm whale test. Progress unchanged.*
 
 
+2026-12-25 · @loglapa · [#2932](https://github.com/DenisSergeevitch/whales2human/pull/2932) · No discovery changed. T-2932 · [Slowing toward a partner](theories/failed/paired-coast.md) failed against persistence. No progress check changed.
+
 2026-12-24 · @karasunokami · [#2569](https://github.com/DenisSergeevitch/whales2human/pull/2569) · No discovery changed. [T-2569 · Next rhythm](theories/current/next-rhythm-selection.md) found a small gain on omitted windows but the wider forecast failed its context check on reused dates. Listener identity and reception remain unresolved. The progress bar is unchanged.
 
 2026-12-25 · @crimeacs · [#2848](https://github.com/DenisSergeevitch/whales2human/pull/2848) · No discovery changed and the progress bar is unchanged. [Head size and direction together](theories/current/head-and-direction.md): a rule for sperm whale click lines passed none of 487 lines of other animals on 21 days, and 1,718 of 4,379 sperm whale lines. Its locked test on closed days failed before that: whales found on 2 of 8 days, 4 needed. Exploratory, too few days to call it safe.
