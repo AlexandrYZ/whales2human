@@ -68,11 +68,11 @@ def tables():
         return min((v for v in there if v[0] < 5), key=lambda v: v[0], default=(0, None))[1]
 
     match = {}
-    print("Pace of the published whales that the tables follow through the same minutes in the same direction, by our column `uneven`")
+    print("Pace of the published whales that the tables follow through the same minutes in the same direction")
     for f in PACES:
         every = [r for r in rows(OTHER / f"{f}.csv") if r["recording"] in after]
         match |= {(r["recording"], r["whale"]): w for r in every if (w := same(r, r["recording"]))}
-        seen = {"even": ([], []), "uneven": ([], [])}
+        here, there = [], []
         for amar in {r["recording"].split(".")[0] for r in every}:  # the zero of a published bearing is arbitrary, and it may run the other way round
             mine = [r for r in every if r["recording"].startswith(amar)]
             both = [(float(r["bearing"]), float(w["bearing"])) for r in mine for w in beside(r, r["recording"])]
@@ -83,15 +83,14 @@ def tables():
                 ((m, t) for m in (1, -1) for t in range(-180, 180, 2)), key=lambda h: sum(abs((h[0] * a + h[1] - b + 180) % 360 - 180) < 4 for a, b in some)
             )
             for r in mine:
-                for where, name in enumerate((r["recording"], after[r["recording"]])):
+                for found, name in (here, r["recording"]), (there, after[r["recording"]]):
                     if w := nearest(r, name, *how):
-                        seen["even" if float(w["uneven"] or 99) <= 6 else "uneven"][where].append(abs(float(w["interval"]) / float(r["pace"]) - 1))
-        for k, (here, there) in seen.items():
-            if len(here) > 20:
-                chance = f"{sum(x <= 0.02 for x in there) / len(there):.0%} of {len(there)}" if there else "none"
-                print(
-                    f"  {f:24s} {k:7s} {len(here):5d} of {len(every)}, {sum(x <= 0.02 for x in here) / len(here):.0%} within 2%, half within {statistics.median(here):.1%} (in the next recording {chance})"
-                )
+                        found.append(abs(float(w["interval"]) / float(r["pace"]) - 1))
+        if len(here) > 20:
+            chance = f"{sum(x <= 0.02 for x in there) / len(there):.0%} of {len(there)}" if there else "none to compare"
+            print(
+                f"  {f:24s} {len(here)} of {len(every)} published, {sum(x <= 0.02 for x in here) / len(here):.0%} within 2%, half within {statistics.median(here):.1%} (in the next recording {chance})"
+            )
     print("Pulses inside the clicks of these whales")
     for f in LENGTHS:
         d = [

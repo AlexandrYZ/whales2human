@@ -55,12 +55,12 @@ def middle(v):
     return np.median(v) if len(v) else np.nan
 
 
-def uneven(t):
-    """How much an interval differs from the one before, in %, the middle value. About 3 for a sperm whale, 17 for clicks at random"""
+def uneven(t, usual):
+    """By how much of the usual interval one interval differs from the one before, in %, the middle value, as in gulf-pace/dolphins.py: about 3 for a sperm whale, 17 for clicks at random"""
     i = np.diff(t)
-    ok = (i > 0.35) & (i < 2)
+    ok = (i > 0.7 * usual) & (i < 1.3 * usual)
     k = ok[1:] & ok[:-1]
-    return 100 * np.median(abs(np.diff(i))[k] / i[1:][k]) if k.sum() >= 5 else np.nan
+    return 100 * np.median(abs(np.diff(i))[k]) / usual if k.sum() >= 10 else np.nan
 
 
 def alone(whales):
@@ -116,7 +116,7 @@ def one(job):
         where = places(trains, own[:, 0], last, cal)
         bearing = np.unwrap(lander.azel(g, cal["up"])[0], period=360)
         turn = np.polyfit(s / 60, bearing, 1)[0]
-        v = [i, s[0], s[-1], compass(bearing.mean()), turn, np.median(height), len(t), middle(steady), len(steady), uneven(t)]
+        v = [i, s[0], s[-1], compass(bearing.mean()), turn, np.median(height), len(t), middle(steady), len(steady), uneven(t, middle(steady))]
         v += [np.median(own[:, 1]), np.median(own[:, 9]), body[i], middle(where[:, 0]), middle(where[:, 1])]
         out["whales"].append(row(stamp, v, [0, 0, 0, 1, 2, 0, 0, 3, 0, 1, 1, 2, 2, 0, 0]))
         for m in range(int(max(s[0] - 30, 0) // 60), last):
