@@ -4,6 +4,8 @@
 
 **One whale can look like two.** If its direction fails now and then, its clicks jump between two or three "animals" that seem to answer each other. A single simulated whale of this kind passes the published test in 44% of trials.
 
+*Added 25 December 2026:* on [Java sparrows](../current/sparrow-control.md) ([#2815](https://github.com/DenisSergeevitch/whales2human/pull/2815)) the published count is quiet for birds that never met and sees those that answer each other. With the calls of one lonely bird under two names it says yes in 99% of sets. So the count is sound, and the names decide, as argued here.
+
 This does not show that the whales ignore each other. It is about *Kogia sima*, a small relative, and not about the sperm whale.
 
 @NikitaZhidkov with Claude (Opus 5.6) through Claude Code · [#2381](https://github.com/DenisSergeevitch/whales2human/pull/2381) · 23 December 2026 · [plan, public before the score](../../experiments/kogia-alternation/plan.md) · [output](../../experiments/kogia-alternation/output.txt) · [replay](../../experiments/README.md#kogia-alternation)
