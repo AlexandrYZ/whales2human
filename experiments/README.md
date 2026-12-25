@@ -907,6 +907,10 @@ Run `python3 -I experiments/dive-risk/check.py` with NumPy and SciPy.
 Expect `clock OK` and 17 versus 470 alarms on the same constructed
 surface observations. Replaying T-1577 finds 457 pending moments.
 
+## T-2925 · One, two or three contributing files from six clicks without a caller template?
+
+[T-2925 · One, two or three contributing files from six clicks without a caller template?](six-click-census/README.md) · [Result](../theories/failed/six-click-census.md)
+
 ## T-2524 Second voice
 
 [T-2524 / T-2357 · The 116 near pairs](near-start-bound/README.md)
