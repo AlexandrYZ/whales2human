@@ -167,3 +167,12 @@ The plan above is unchanged. The score is in [output.txt](output.txt). One plann
 - Same pairs, same measure, same range.
 - **Seen again** if the range lies above 1. **Not seen** if the upper end is below 1.48. Else cannot tell.
 - Shown beside it: the same words for common dolphins of the same firm, and the reverse for sperm whales: "Fluke", "Mid-water dive" or "Foraging" named.
+
+## Added on 25 December 2026, after the review
+
+Nothing above is changed. Four of its sentences are wrong or too strong. The [page](../../theories/failed/azores-afternoon.md) has the corrected reading.
+
+- **"Season, year, place and firm drop out"** (rule 5). Place does not. The two halves lie 10 km apart in the middle pair.
+- **"Boats here meet hardly any whale before 9"** is true by the clock only. By the sun two thirds of the morning meetings lie before 9. The clock runs almost two hours ahead of the sun off the Azores and a quarter of an hour off Dominica, so the same clock hours were not the same hours of the day.
+- **"The 2.8 of the lead would look like 1.5 to 2.2."** The ranges are wide (0.84 to 2.72 and 1.05 to 5.95), and with whole years side by side the same output gives 1.19 and 1.67.
+- **"A yes can be fooled, a no hardly."** Afternoon crews who miss 3 to 4% of the whales would turn this NO into "cannot tell".
