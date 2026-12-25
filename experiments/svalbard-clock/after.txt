@@ -52,7 +52,8 @@
    September 2016 alone: 0.65 (0.31 to 1.35), p = 0.199, 27 days, 8 blocks
    sunlit share of the recorded hours, August to October only: 45.9%; spring days without a heard hour: 115
    the two months the authors checked in full: 372 and 30 heard hours of 720 and 744 in the table; the authors found 623 of 1,464 by hand and give 64% for the program
-   if whales were equally present and 64% of their hours were found in all: found around noon 57%, around midnight 71%
+   hypothetical, for the two counts only: if clicks were audible in as many hours of both halves and 64% of those hours were found in all,
+      57% found around noon and 71% around midnight would give 318 and 400
    clock 1 hour behind UTC: 0.65 (0.43 to 0.97), p = 0.037, 74 days, 25 blocks
 8. Asked for by a review of the first version
    counts alone, dates ignored: noon half against midnight half 0.77, sun up against sun down 1.11
@@ -71,3 +72,14 @@
    with the rougher formula 120 hours change season: 0.613 (0.375 to 0.99976), p = 0.0499, 74 days, 26 blocks
    if 57% of the hours were found around noon and 71% around midnight on every date: ratio within dates 0.64
    but then at most 15 hours of a full day would be found, and 16 dates with 331 heard hours have more
+9. Asked for by three agents that checked the repaired text
+   hours in the table on the eligible dates: 5217 of 5232; the only short date is 2018-09-08 with 9 hours (3 around noon), 2 heard
+   autumn dates alone: 318 of 1227 around noon, 400 of 1230 around midnight; spring dates: 1380 and 1380 hours, 0 heard
+   counts alone on the 74 dates that count, dates ignored: noon half against midnight half 0.67
+   sequences ended by 12 hours as units: 0.59 (0.40 to 0.85), p = 0.009, 74 days, 27 units
+      the longest, 2016-09-19 18:00:00 to 2016-09-28 04:00:00, holds 161 of 718 heard hours; without it 0.62 (0.40 to 0.96), p = 0.034, 68 days, 24 blocks
+   sequences ended by 24 hours as units: 0.59 (0.39 to 0.88), p = 0.020, 74 days, 19 units
+      the longest, 2016-08-29 17:00:00 to 2016-09-18 02:00:00, holds 247 of 718 heard hours; without it 0.52 (0.31 to 0.88), p = 0.019, 53 days, 20 blocks
+   sequences ended by 48 hours as units: 0.59 (0.32 to 1.08), p = 0.061, 74 days, 11 units
+      the longest, 2016-08-29 17:00:00 to 2016-10-11 13:00:00, holds 508 of 718 heard hours; without it 0.68 (0.35 to 1.35), p = 0.237, 33 days, 13 blocks
+   the rates 57% and 71% again, but the 16 dates keep their heard hours, split in the same proportion as far as a half has room: ratio within dates 0.58

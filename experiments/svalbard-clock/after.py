@@ -132,8 +132,8 @@ both = [(site, first, last) for site, first, last in (('Eastern_Fram_Strait', '2
 found = [[v for k, v in table[s].items() if score.hour_of(f) <= k < score.hour_of(l)] for s, f, l in both]
 print('   the two months the authors checked in full: %d and %d heard hours of %d and %d in the table; the authors found 623 of 1,464 by hand and give 64%% for the program' % (
     sum(found[0]), sum(found[1]), len(found[0]), len(found[1])))
-print('   if whales were equally present and 64%% of their hours were found in all: found around noon %.0f%%, around midnight %.0f%%' % (
-    64 * 318 / 359, 64 * 400 / 359))
+print('   hypothetical, for the two counts only: if clicks were audible in as many hours of both halves and 64% of those hours were found in all,')
+print('      %.0f%% found around noon and %.0f%% around midnight would give 318 and 400' % (64 * 318 / 359, 64 * 400 / 359))
 print('   clock 1 hour behind UTC: %s' % show(score.odds(score.pick(*[(z := score.lay_out(table, score.MAIN, zone=-1)), z['season'] == 0]))))
 
 print('8. Asked for by a review of the first version')
@@ -177,6 +177,42 @@ print('   if %.0f%% of the hours were found around noon and %.0f%% around midnig
     100 * pN, 100 * pM, (a * (last - b) / n).sum() / ((first - a) * b / n).sum()))
 print('   but then at most %.0f hours of a full day would be found, and %d dates with %d heard hours have more' % (
     12 * (pN + pM), (h > first * pN + last * pM).sum(), h[h > first * pN + last * pM].sum()))
+
+print('9. Asked for by three agents that checked the repaired text')
+for k in np.flatnonzero(n != 24):
+    i = d == k
+    print('   hours in the table on the eligible dates: %d of %d; the only short date is %s with %d hours (%d around noon), %d heard' % (
+        len(x), 24 * len(n), (score.EPOCH + score.dt.timedelta(days=int(q['day'][i][0]))).date(), i.sum(), (i & noon).sum(), (i & x).sum()))
+autumn = np.isin((np.datetime64('1899-12-30', 'D') + q['day'].astype('timedelta64[D]')).astype('datetime64[M]').astype(int) % 12, (7, 8, 9))
+print('   autumn dates alone: %d of %d around noon, %d of %d around midnight; spring dates: %d and %d hours, %d heard' % (
+    (x & noon & autumn).sum(), (noon & autumn).sum(), (x & ~noon & autumn).sum(), (~noon & autumn).sum(), (noon & ~autumn).sum(), (~noon & ~autumn).sum(), x[~autumn].sum()))
+count = ((h > 0) & (h < n))[d]
+print('   counts alone on the 74 dates that count, dates ignored: noon half against midnight half %.2f' % (
+    (x & noon & count).sum() * (~x & ~noon & count).sum() / ((~x & noon & count).sum() * (x & ~noon & count).sum())))
+blocks_of = score.blocks_of
+for g in (12, 24, 48):                                       # whole sequences as units; two sequences on one date are joined
+    s = gap(g)
+    unit = np.arange(s.max() + 1)
+    for k in np.unique(d[x]):
+        on = np.unique(unit[s[d[x] == k]])
+        unit[np.isin(unit, on)] = on[0]
+    of_date = np.full(len(n), -1)
+    of_date[d[x]] = unit[s]
+    of_date[of_date < 0] = 10 ** 6 + np.flatnonzero(of_date < 0)
+    score.blocks_of = lambda w, size=0: np.unique(of_date[d], return_inverse=True)[1]
+    r = score.odds(q)
+    score.blocks_of = blocks_of
+    longest = np.bincount(s).argmax()
+    t = q['utc'][x][s == longest]
+    w = {a: b.copy() for a, b in q.items()}
+    w['heard'][np.flatnonzero(x)[s == longest]] = 0
+    print('   sequences ended by %d hours as units: %s' % (g, show(r).replace('blocks', 'units')))
+    print('      the longest, %s to %s, holds %d of %d heard hours; without it %s' % (
+        score.EPOCH + score.dt.timedelta(hours=int(t[0])), score.EPOCH + score.dt.timedelta(hours=int(t[-1])), len(t), x.sum(), show(score.odds(w))))
+share = h / (first * pN + last * pM)
+a, b = np.minimum(first, first * share * pN), np.minimum(last, last * share * pM)      # a half has no more hours than it has
+print('   the rates 57%% and 71%% again, but the 16 dates keep their heard hours, split in the same proportion as far as a half has room: ratio within dates %.2f' % (
+    (a * (last - b) / n).sum() / ((first - a) * b / n).sum()))
 
 if len(sys.argv) > 2:                       # one row per solar day of Eastern Fram Strait, enough to recompute the main number
     w = score.lay_out(table, score.MAIN)
