@@ -54407,11 +54407,11 @@ python3 -I $E/corrections.py $E/leaps.py $D trial 400
 
 Expect `chances  191 days 20  started 0.115  expected 0.107` and `VERDICT NO`. The score takes seconds, made-up worlds some minutes. Fixed seeds, no manual step. `after.txt` prints 7 of 8 for groups noted by two teams, which counts three events twice. Use the 4 of 5 of `corrections.txt`.
 
-## T-2952 Cross-pulse duplicate sources in #2762 Watkins master click tables
+## T-2952 One-sided arrival-time collisions in #2762 Watkins master click tables
 
-[Report](../theories/current/watkins-crosspulse-ghosts.md), [Frozen plan](watkins-crosspulse-ghosts/plan.md), [Primary audit](watkins-crosspulse-ghosts/audit.py) ([output](watkins-crosspulse-ghosts/result.txt)), [Independent blind recount](watkins-crosspulse-ghosts/recount.py) ([output](watkins-crosspulse-ghosts/recount.txt)), [Pinned inputs](watkins-crosspulse-ghosts/inputs.sha256), [Replay notes](watkins-crosspulse-ghosts/README.md)
+[Report](../theories/current/watkins-crosspulse-ghosts.md), [Frozen plan](watkins-crosspulse-ghosts/plan.md), [Primary audit](watkins-crosspulse-ghosts/audit.py) ([output](watkins-crosspulse-ghosts/result.txt)), [Independent blind recount](watkins-crosspulse-ghosts/recount.py) ([output](watkins-crosspulse-ghosts/recount.txt)), [Post-review controls](watkins-crosspulse-ghosts/posthoc.py) ([output](watkins-crosspulse-ghosts/posthoc.txt)), [Pinned inputs](watkins-crosspulse-ghosts/inputs.sha256), [Replay notes](watkins-crosspulse-ghosts/README.md)
 
-Pure Python 3.10+ standard library (no third-party packages, no raw audio, no manual step). Place the 36 pinned files (`tapes.csv`, `clicks.csv`, `lines.csv`, `separate.py`, and `clicks/*.csv.gz`) from `@ponikarovskii`'s [#2762](https://github.com/DenisSergeevitch/whales2human/pull/2762) (`ponikarovskii/whales2human` commit `9a224fa134aab37dd9d3e5de34f42d7fa4485183`; [S1818M](../SOURCES.md#s1818m-watkins-master-tapes), non-commercial use) in an external directory `$D`. Both scripts verify SHA-256 digests against `inputs.sha256` before reading any table.
+Pure Python 3.10+ standard library (no third-party packages, no raw audio, no manual step). Place all 36 pinned files (`tapes.csv`, `clicks.csv`, `lines.csv`, `separate.py`, and `clicks/*.csv.gz`) from `@ponikarovskii`'s [#2762](https://github.com/DenisSergeevitch/whales2human/pull/2762) (`ponikarovskii/whales2human` commit `9a224fa134aab37dd9d3e5de34f42d7fa4485183`; [S1818M](../SOURCES.md#s1818m-watkins-master-tapes), non-commercial use) in an external directory `$D` (also consult `#2762` `count.txt` for the shift-gate tape list behind the W01 `7 -> 10` summary). All three scripts verify SHA-256 digests against `inputs.sha256` before reading any table (`recount.py` also verifies Git blob OIDs; `posthoc.py` and `recount.py` fail closed if any of the 36 files is missing).
 
 ```sh
 python3 -I experiments/watkins-crosspulse-ghosts/audit.py "$D" \
@@ -54420,8 +54420,10 @@ python3 -I experiments/watkins-crosspulse-ghosts/audit.py "$D" \
 
 python3 -I experiments/watkins-crosspulse-ghosts/recount.py "$D" \
   --verify-hashes experiments/watkins-crosspulse-ghosts/inputs.sha256
+
+python3 -I experiments/watkins-crosspulse-ghosts/posthoc.py "$D" \
+  --verify-hashes experiments/watkins-crosspulse-ghosts/inputs.sha256
 ```
 
-Expect `Verified SHA-256 checksums for 36 pinned input files.`, `POOLED SCORING TRUSTED: tables_pass_asym=12/12, dates_pass_asym=5/5, med_date_g50=17.6%, dates_pass_5x_placebo=5/5, louder_share=228/1018 (22.4%), burst_overlaps=1698 -> 691 (-59.3%)`, and `OVERALL PRE-REGISTERED VERDICT: CONFIRMED` (matching `result.txt` byte-for-byte). No W01 clicks 10+ and no listener response are evaluated.
-
+Expect `Verified SHA-256 checksums for 36 pinned input files.`, `POOLED SCORING TRUSTED: tables_pass_asym=12/12, dates_pass_asym=5/5, med_date_g50=17.6%, dates_pass_5x_placebo=5/5, louder_share=228/1018 (22.4%), burst_overlaps=1698 -> 691 (-59.3%)`, `OVERALL PRE-REGISTERED VERDICT: CONFIRMED`, and exact byte-for-byte matches against `result.txt`, `recount.txt`, and `posthoc.txt`. No W01 forecast, ending, or listener outcome is scored.
 
