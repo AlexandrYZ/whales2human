@@ -104,6 +104,18 @@ None of these tries said "no". To bring a loss of 23% down to the 0.8% we saw, s
 
 These tries start from the real passages, so they show how the rule reacts, without the luck of which weeks were recorded.
 
+## A second reading on other years
+
+@crimeacs [asked the same question](https://github.com/DenisSergeevitch/whales2human/pull/2706#issuecomment-8049115006) of other recordings: NOAA's deep recorders in the Gulf, 302 days from 2018 to 2020. The measure is another one, half-minutes with a steady click train, probably of sperm whales. The hour after the ship is the same.
+
+| Ship came within | Passages | Trains missing | Range (95%) |
+| --- | ---: | ---: | --- |
+| 2 km (the planned line) | 68 | −10% | −85 to +40% |
+| 6 km | 231 | +12% | −22 to +43% |
+| Here, 6 km | 757 | +0.8% | −14.4 to +14.0% |
+
+Both of the new lines are undecided. **They neither support nor weaken our "no":** a loss of a fifth fits inside both ranges. The numbers are those of the [output](https://github.com/crimeacs/whales2human/blob/f8a5fa3680e36f1d24f859d9e1b13ad62daf75a9/experiments/gulf-train-checks/ships.txt) that goes with the comment. We did not run it again. The plan was written before the result, but in a place that is not public, as @crimeacs says.
+
 ## What could this study detect?
 
 The [trials in the plan](../../experiments/ship-passes/plan.md#can-the-test-see-it-can-it-be-fooled) used about 920 made-up passages and gave 96% for a loss of 23% and 43% for one of 12%. The plan warned that the real power is lower. We now drew the weeks of the 757 real passages again and took clicks away:
@@ -151,7 +163,7 @@ Chosen after the score, all in [after.txt](../../experiments/ship-passes/results
 
 The first run stopped at the empty line for fishing vessels, so the lines for long ships and for 3 km were missing. @DenisSergeevitch saw this fault in the program. The score had been run right after the plan was pushed, before his review. We added one line to [ships.py](../../experiments/ship-passes/ships.py) that skips an empty table. A new run gives the same planned result, digit for digit, and the two missing lines. [score.txt](../../experiments/ship-passes/results/score.txt) is the first run as it was. The plan is unchanged.
 
-**Who checked what.** @DenisSergeevitch recomputed the counts and cut-out matches for MC before he knew a result, later also the score there (+8.4% in 2015, −20.5% in 2016, together +3.4%). N, S and W still wait for his check. @crimeacs got nearly the same ship counts for all six recordings, without looking at a result. One agent did the study and a second agent of the same model reviewed it. Its [own program](../../experiments/ship-passes/check.py) gives the same answer with 759 passages. It was written from the plan, but one fault and two rules were changed after reading ours, so it is not fully blind. No person has checked the score at N, S and W, or the two halves together. Closest approaches were not computed again, because the ship track files (2.8 GB each) were deleted. The ship tracks of 2016 were read in part, so [inputs.sha256](../../experiments/ship-passes/inputs.sha256) gives a checksum of the parts used instead of the whole file.
+**Who checked what.** @DenisSergeevitch recomputed the counts and cut-out matches for MC before he knew a result, later also the score there (+8.4% in 2015, −20.5% in 2016, together +3.4%). He then got 0.8% missing over all 757 passages from our rows, but these rows have not been compared with the click table of N, S and W (599 passages). **So the planned "no" is not confirmed by anybody outside this study yet.** He [asked](https://github.com/DenisSergeevitch/whales2human/pull/2706#pullrequestreview-6501785984) for a copy of the table on a host that allows automated download. There is none yet. @crimeacs got nearly the same ship counts for all six recordings, without looking at a result. One agent did the study and a second agent of the same model reviewed it. Its [own program](../../experiments/ship-passes/check.py) gives the same answer with 759 passages. It was written from the plan, but one fault and two rules were changed after reading ours, so it is not fully blind. No person has checked the score at N, S and W, or the two halves together. Closest approaches were not computed again, because the ship track files (2.8 GB each) were deleted. The ship tracks of 2016 were read in part, so [inputs.sha256](../../experiments/ship-passes/inputs.sha256) gives a checksum of the parts used instead of the whole file.
 
 All commands: [experiments](../../experiments/README.md#t-2706-ship-passes).
 
