@@ -2,7 +2,7 @@
 
 **Ten tests here asked whether one whale's sound foretells what another whale does next. All said no. We gave them whales that do answer, and most of the time they still said no.**
 
-- **Every whale answers, with a move of ordinary size:** no test says yes in 80% of the worlds under both ways of counting. Two do under one of them.
+- **Every whale answers, with a move of ordinary size:** no test says yes in 80% of the worlds (copies of the records with answers added) under both ways of counting. Two do under one of them.
 - **Half of the answers:** no test reaches 80% under either.
 - **Four rejections tell us almost nothing.** [Pitch after a fast opening](../failed/recipient-pitch.md), [roll](../failed/recipient-roll.md), [depth after an *a* coda](../failed/vowel-move.md) and [depth after a speeding opening](../failed/depth-order.md) mostly reject the idea when it is true.
 - **One result speaks against an answer in all the checks we made**, and only if every call is answered: [nose and click rhythm](../failed/pitch-neighbour.md). [Swimming towards a feeding buzz](../failed/buzz-depth-target.md) and [a flatter posture](../failed/level-pitch.md) seem to at first, but this hangs on whales that may have been far apart, and on one day.
@@ -66,13 +66,13 @@ A test can be too weak to say yes, and its number can still be too low for a wor
 
 - **Nose and rhythm** speaks against an answer to all calls, also with its largest day left unanswered (1.5% of the worlds). With half of the calls answered, 6% look like this.
 - **Flatter posture** depends on 31 March 2015. If the whale of that day does not answer, 15% of the worlds with answers score as low.
-- **Towards the buzz** depends on who could hear whom. Only one of its four pairs has [good evidence](../failed/norway-pair-separation.md) of having been close. If only that pair answers, 7% of the worlds score as low, just over our line, and 16% with half of the answers. And the planted move is large: with 5 m, the step its rule asks for, 32% score as low.
+- **Towards the buzz** depends on who could hear whom. Only one of its four pairs has [good evidence](../failed/norway-pair-separation.md) of having been close. If only that pair answers, 7% of the worlds score as low, just over our line, and 16% with half of the answers. And the planted move is large: with 5 m, the step its rule assumes, about a third score as low.
 - **Roll and the two depth tests** say nothing either way. For depth the published number is common with answers too, for roll it is rare with and without.
 - **† Turning, the jerk, delayed feeding and pitch:** the published number lies outside the middle 95% of the worlds *without* an answer. The real minutes differ from the moved ones by something else, so the comparison is not fair. Roll is just inside. For pitch the number is unusually **high**. Taken alone, that leans towards a difference at the true time, not against one.
 
 ## Why the tests miss answers that are there
 
-- **The answer has to beat the whale's own habits on other days.** With four to seven dates, what is learned on some fits the others badly. In the *a* coda test the listeners already went down 6.6 m after *a* and 1.1 m after *i*. Adding 0.9 m after *a* made the forecast worse.
+- **The answer has to beat the whale's own habits on other days.** With four to seven dates, what is learned on some fits the others badly. In the *a* coda test, 0.9 m more depth after *a* on the real record (in place) made the forecast worse in every world.
 - **The bar can be high.** The roll test counts turns of 10° or more. An ordinary roll of 4 to 9° seldom crosses it.
 - **Many conditions at once.** The buzz test finds a gain in nearly all worlds with answers, and still asks for four refits, three subsets and a random check on top.
 
@@ -82,7 +82,7 @@ A program that finds a gain below zero *rejects* the idea by its own rule. With 
 
 The plan says that the study fails if an independent program differs by more than 10 points in any pass rate. A second agent wrote its own code from the plan alone for three tests, 300 worlds a cell. Two agree. For **towards the buzz** it says yes in 0% of the moved worlds and 0% in place, where ours says 32% and 43%. Two extra checks that the plan left unclear account for 4 and 1 points.
 
-The rest has one reason. In each pair both whales answer, and our plan did not say whether a whale swims to the depth where the other *was recorded* or where it is *after its own answer*. With the recorded depth our program says yes in 6% and 0% too. The test is then even weaker, and none of the worlds score as low as the published number.
+The rest has one reason. In each pair both whales answer, and our plan did not say whether a whale swims to the depth where the other *was recorded* or where it is *after its own answer*. With the recorded depth our program says yes in only 6% and 0%. The test is then even weaker, and none of the worlds score as low as the published number.
 
 **A second check passed.** With half the range of shifts, 200 worlds a cell, the reading changes for one test. The plan allows two. The one is delayed feeding: its published number now lies just inside the middle 95% of the worlds without an answer (3% score as low, not 2%), and still below nearly all worlds with one. So whether it can be read at all hangs on the shift. No rate of yes moved by more than 7 points, and with nothing planted it reached 6% at most. For roll, 6 to 9% of the worlds score as low instead of 3 to 5%, again with and without answers alike.
 
