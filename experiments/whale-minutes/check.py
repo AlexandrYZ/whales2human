@@ -141,6 +141,8 @@ def again(job):
 
 
 def clicks(kept):
+    import listen
+
     want, count = published(), collections.defaultdict(collections.Counter)
     bouts = collections.defaultdict(list)
     for y in YEARS:
@@ -148,7 +150,7 @@ def clicks(kept):
             bouts[y, r["recording"]].append((float(r["begin"]), int(r["clicks"])))
     arrays = json.loads((OTHER / "start-stop/array.json").read_text()) | json.loads((OTHER / "start-stop/others-array.json").read_text())
     jobs = [(p.parent.name, p, arrays[p.parent.name]) for p in sorted(pathlib.Path(kept).glob("*/*Z.npz"))]
-    with multiprocessing.Pool(2) as pool:
+    with multiprocessing.Pool(listen.JOBS) as pool:
         for key, got, slow_rows in pool.imap_unordered(again, jobs, chunksize=20):
             c = count[key[0]]
             c["recordings"] += 1
@@ -221,6 +223,7 @@ def turned(job):
 
 
 def directions(kept):
+    import listen
     import numpy as np
 
     arrays = json.loads((OTHER / "start-stop/array.json").read_text()) | json.loads((OTHER / "start-stop/others-array.json").read_text())
@@ -231,7 +234,7 @@ def directions(kept):
     print(
         "recorder, recordings, clicks | half of them move by more than, in height and in bearing | clicks more than 5 degrees below the horizon, #2069 and here"
     )
-    with multiprocessing.Pool(2) as pool:
+    with multiprocessing.Pool(listen.JOBS) as pool:
         for recorder, n, clicks_, down, height, bearing, (here, there) in sorted(pool.imap_unordered(turned, jobs), key=lambda v: -v[4] - v[5]):
             print(f"{recorder:12s} {n:5d} {clicks_:7d} | {height:4.0f} {bearing:4.0f} | {there:3.0f}% {here:3.0f}%{'  upside down' if down else ''}")
 
