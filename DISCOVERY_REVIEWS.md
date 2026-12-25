@@ -4395,6 +4395,8 @@ Reviewed 2026-12-25 in [#2908](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-20 in [#307](https://github.com/DenisSergeevitch/whales2human/pull/307). No discovery changed. The [joint acceleration forecast](theories/current/conductor.md) lacked training support.*
 
+Reviewed 2026-12-25 in [#2909](https://github.com/DenisSergeevitch/whales2human/pull/2909) by @eugeneasib. No discovery changed. [T-2909 · Can stereo templates recover both spans in overlapping click sequences?](theories/failed/mixed-coda-edges.md) Spliced clips identify file contributions only. Even the calibration snippets came from the target files. HEAR stays at 3/4.
+
 *Reviewed 2026-12-23 in [#1806](https://github.com/DenisSergeevitch/whales2human/pull/1806), author @venglov. No discovery changed and the progress bar is unchanged. After a companion joins a coda it calls next [less often than two independent clocks predict](theories/current/after-overlap.md), on reused recordings. A turn rule is not shown and a prediction for May 2018 is undecided. Revised the same day after review: three [corrections](theories/current/after-overlap.md#corrections), no reading changed.*
 
 *Reviewed 2026-12-23 in [#2401](https://github.com/DenisSergeevitch/whales2human/pull/2401). No discovery changed. The [trio order audit](theories/current/feasible-trio.md) uses one date for all common changes and leaves progress unchanged.*
