@@ -3,7 +3,7 @@
 - **PR:** [#2957](https://github.com/DenisSergeevitch/whales2human/pull/2957) (`@kviz781`)
 - **Stage:** Stage 2 (within-coda motor-timing contour decomposition across 3 ocean archives + single-wearer tag control; zero listener claim)
 - **Frozen plan:** [`experiments/cross-ocean-coda-linear-vs-curved-contour/plan.md`](../../experiments/cross-ocean-coda-linear-vs-curved-contour/plan.md) (committed and pushed at `e835aea07` before scoring)
-- **Verdict:** **`LINEAR_RAMP_DOMINANT`** — after removing each `(date, group, coda_type, m)` cell's rhythm template and each coda's global multiplicative tempo, individual sperm whale codas concentrate **`+7.8%` to `+10.7%` excess variance** (above the exact permutation baseline `1/(m-1)`) in the **monotonic linear tempo ramp** across all `3/3` ocean archives (`S02 +0.0948`, `p = 0.0001`; `S782M` `clean` `+0.1069`, `p = 0.0098`; `S01 +0.0782`, `p = 0.0001`) and single-wearer Dominica tags (`S19A +0.0834`, `p = 0.0244`), whereas the orthogonal **quadratic arch/U-curve** (`G2_quad`) shows **zero excess variance** (`S02 -0.0095`, `S782M +0.0122`, `S01 -0.0254`, `S19A +0.0100`).
+- **Verdict:** **`LINEAR_RAMP_DOMINANT`** — after removing each `(date, group, coda_type, m)` cell's rhythm template and each coda's global multiplicative tempo, individual sperm whale codas show `+0.078` to `+0.107` excess variance share (above the equal-variance permutation baseline `1/(m-1)`) on the monotonic linear basis across all `3/3` ocean archives (`S02 +0.0948`, `p = 0.0001`; `S782M` `clean` `+0.1069`, `p = 0.0098`; `S01 +0.0782`, `p = 0.0001`) and the overlapping single-wearer Dominica tag subset (`S19A +0.0834`, `p = 0.0244`), whereas the orthogonal **quadratic contour** (`G2_quad`) shows **no positive excess** and a **deficit in `S01`** (`-0.0254`, `p = 0.0154`). Post hoc review checks narrow the mechanism: in uneven 5-click `S01`/`S19A` codas (`1+1+3`), a two-block step `(-1, -1, +1, +1)/2` beats the linear ramp (`+0.145` vs. `+0.094`), and between-neighbor differences erase the uneven ramp (`+0.012`), leaving even codas as the clearest support for a single-coda linear tilt.
 
 ## 1. Motivation and Scope
 
@@ -11,7 +11,7 @@ Open PR [#2955](https://github.com/DenisSergeevitch/whales2human/pull/2955) (sti
 
 ## 2. Dataset Hygiene and Verification
 
-- **Pinned SHA-256 verified inputs (never committed):** `pacific_coda_data.csv` (`S02`), `med.csv` (`S782M`, strictly `codacontam == 'clean'`), `DominicaCodas.csv` (`S01`, parsing both `DD/MM/YYYY` and `DD-MM-YYYY`), and `S19A.csv` (`S19A`, `Focal in {'1', '1.0'}`, modal tag date via `S01` `codaNUM2018`, excluding **both** copies of cross-tag duplicates within `(date, m)` at `<= 0.002 s`).
+- **Pinned SHA-256 verified inputs (never committed; all four tables were previously used in earlier studies):** `pacific_coda_data.csv` (`S02`), `med.csv` (`S782M`, strictly `codacontam == 'clean'`), `DominicaCodas.csv` (`S01`, parsing both `DD/MM/YYYY` and `DD-MM-YYYY`), and `S19A.csv` (`S19A`, `Focal in {'1', '1.0'}`, modal tag date via `S01` `codaNUM2018`, excluding **both** copies of cross-tag duplicates within `(date, m)` at `<= 0.002 s`). Note that `998` of the `1,010` scored `S19A` codas are also among the scored `S01` codas, so `S19A` is an overlapping single-wearer subset rather than an independent fourth archive (`16,652` codas across the three ocean archives `S02` + `S782M` + `S01`).
 - **Self-test & independent verification:**
   - `score.py --self-test`: exchangeable null gave `lin = +0.0002` (`p = 0.9859`), `quad = +0.0005` (`p = 0.9574`); planted linear ramp gave `lin = +0.3884` (`p = 0.0001`); planted quadratic arch gave `quad = +0.3711` (`p = 0.0001`).
   - Independent pure-Python stdlib `check.py` (zero `numpy`/`scipy`) verified all 24 dataset × metric counts and means to `max abs diff = 5.690e-16 < 1e-9`.
@@ -36,8 +36,20 @@ Open PR [#2955](https://github.com/DenisSergeevitch/whales2human/pull/2955) (sti
 | **`G3` (`uneven`, ratio `> 1.5`)** | **`+0.0913`** (`0.0001`, 70 d) | **`+0.1027`** (`0.0234`, 9 d) | **`+0.0913`** (`0.0001`, 52 d) | `+0.0662` (`0.0820`, 10 d) |
 | **`G4` (`m >= 5`, `>= 6` clicks)** | **`+0.1067`** (`0.0001`, 91 d) | `+0.1591` (`0.1250`, 4 d) | **`+0.0897`** (`0.0225`, 11 d) | `+0.0870` (`1.0000`, 1 d) |
 
+### Post-Hoc Rival Checks (Added 2026-12-25 After Review by `@DenisSergeevitch` and `@solucas1`)
+
+*Chosen after seeing the frozen results above (5-click / 4-gap cells):*
+
+1. **Two-block step rival `(-1, -1, +1, +1)/2` vs. linear ramp:**
+   - In uneven `S01` codas (mostly `1+1+3`), the step carries `+0.145` excess vs. `+0.094` for the linear ramp (step minus ramp `+0.051`, 95% CI `[+0.032, +0.069]`); similarly in uneven `S19A` (`+0.142` vs. `+0.066`, diff `+0.077`).
+   - In **even** codas, the linear ramp beats the step (`S01`: `+0.080` vs. `+0.045`, diff `-0.035`; `S02`: `+0.090` vs. `+0.048`, diff `-0.042`).
+2. **Between-neighbor differences (testing whether the tilt is drawn anew in each coda vs. shared across neighboring codas):**
+   - `S01` even stays `+0.058` (`[+0.033, +0.082]`) and `S19A` even stays `+0.121` (`[+0.042, +0.208]`).
+   - `S01` uneven drops to `+0.012` (`[-0.014, +0.038]`, `p = 0.39`) and `S19A` uneven to `-0.035`; `S02` drops roughly by half (`+0.034` even, `+0.044` uneven).
+3. **Unequal-variance baseline limit:** `1 / (m - 1)` is the exact noise floor only when all gap positions share equal variance. Independent gap noise with each gap's empirical variance yields ~`+0.01` to `+0.05` excess on the linear basis; the observed linear excess remains above that floor in all archives, but the true excess over independent-gap noise is smaller than the raw `val_bar` printed above.
+
 ## 4. Interpretation and Limits
 
-1. **Monotonic linear tempo ramps explain the within-coda smoothness (zero listener claim):** Across `17,662` codas spanning three oceans and single-wearer tags, within-coda timing residuals carry a consistent `+7.8%` to `+10.7%` excess variance share in the monotonic linear ramp (holding equally in `even` and `uneven` codas, under `min_ICI > 50 ms`, and for `m >= 5`), whereas the orthogonal quadratic arch/U-curve carries zero excess variance (`-0.0254` to `+0.0122`).
-2. **Motor-production implication:** Beyond a discrete coda-type rhythm template and global multiplicative tempo, sperm whale codas carry an active **first-order (linear) acceleration/deceleration degree of freedom** (a continuous tilt of click rate from opening to closing) rather than curved higher-order tempo contours.
-3. **Next evidence needed:** Test on raw-waveform single-caller deployments whether the linear ramp correlates with instantaneous dive/pitch/air-sac pressure changes during vocalization, and whether individual callers maintain consistent ramp magnitudes across encounters.
+1. **Linear projection exceeds `1/(m-1)` across all three oceans, with key caveats (zero listener claim):** Across `16,652` codas in three ocean archives (`S02`, `S782M` `clean`, `S01`) and the overlapping `S19A` subset (`998/1,010` codas in `S01`), the linear basis carries `+0.078` to `+0.107` excess above `1/(m-1)` (and stays above the `+0.01` to `+0.05` unequal-variance independent-noise baseline), while `G2_quad` shows **no positive excess** and a statistically significant **deficit in `S01`** (`-0.0254`, `p = 0.0154`, CI `[-0.0458, -0.0056]`). Note that `S782M` does not reach significance under `G1` (`>50 ms`, 5 d, `p = 0.2500`) or `G4` (`m >= 5`, 4 d, `p = 0.1250`).
+2. **Narrowed motor-production reading:** The shape and time-scale differ between even and uneven codas. In uneven Dominica `1+1+3` codas, the signal is better described by a two-block step (long-vs-short ratio shared across neighboring codas) than a continuous single-coda linear ramp. For a coda-by-coda linear tilt degree of freedom, **even codas** (especially `S01` and `S19A` even) provide the clearest support.
+3. **Next evidence needed:** Test on raw-waveform single-caller deployments (separating even from uneven architectures) whether single-coda linear tilts in even codas track instantaneous dive/pitch/air-sac pressure changes during vocalization.
