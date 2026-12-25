@@ -3,14 +3,22 @@ import csv
 from collections import Counter, defaultdict
 from decimal import Decimal as D
 from pathlib import Path
-import subprocess
+from hashlib import sha256
 
-REF = '134c8a46e5189ab56f957459d065f6b47d9ef5fd'
+# Files from 134c8a46e5189ab56f957459d065f6b47d9ef5fd.
+pinned = {
+    'hawaii-codas.csv': '04df1e8bec4fb3bce690b22d05907c230fab2968a7a2e4c9f48d2c12a0f99ba0',
+    'hawaii-codas-encounters.csv': '5967a39e721ffb9d7ab20a0d706ecfa26fd75d4eb28d6e7bb45540c433f7ea66',
+    'who-clicks/codas-voices.csv': '879389406673e17bd6e079bd2721025f433a3f36cd6bd66ad8345a7f4e9d59dc',
+}
 TEST = {'1706-41','1706-77','1706-121','1706-168','1705-97','1706-285','1705-264'}
 
 
 def read(name):
-    data = subprocess.check_output(['git','show',REF+':experiments/'+name],text=True)
+    raw = (Path(__file__).parent / name).read_bytes()
+    if sha256(raw).hexdigest() != pinned[name]:
+        raise ValueError(f'Input differs from 134c8a46e: {name}')
+    data = raw.decode('utf-8')
     return list(csv.DictReader(data.splitlines()))
 
 

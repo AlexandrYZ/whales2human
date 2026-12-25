@@ -35,4 +35,6 @@ Only five fields yielded any decision. The direct switch count rests on three fi
 
 ## Replay
 
-Run `../inputs/env/bin/python -IB experiments/id_bandcopy_history.py` from the repository root with Git object 134c8a46e available. The [script](id_bandcopy_history.py) uses published derived rows only. [Queries](id-bandcopy-history-queries.csv) use zero-based row indices. [Counts](id-bandcopy-history-results.csv) include encounter omissions, label breakdown and the additional offers only in rows marked added.
+Run `python3 -IB experiments/id_bandcopy_history.py` from the repository root. Input digests are pinned to 134c8a46e. The [script](id_bandcopy_history.py) uses published derived rows only. [Queries](id-bandcopy-history-queries.csv) use zero-based row indices. [Counts](id-bandcopy-history-results.csv) include encounter omissions, label breakdown and the additional offers only in rows marked added.
+
+Exploratory T-2686 replay by @alitsvin with Codex, using the same [S08 sources and credits](id-bandcopy-centre.md#reproduction).

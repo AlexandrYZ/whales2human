@@ -40,6 +40,8 @@ Dropping one encounter left four to seven additional choices and three to six ad
 
 The [published path and echo diagnostic](who-clicks/codas_after.py) leaves 29/31 and 35/39 correct, respectively. On the 30 shared queries without either flag under either rule, both give 28 correct versus 25 for last readable. Four reference pairs and one winning reference changed there. This retrospective screen can use later movements. The limited number of altered histories and repeated use of runs preclude a general stability guarantee.
 
+[Selecting references before using the query direction](id-bandcopy-history.md) leaves 141 pairs. Just one of twelve outside queries has a complete triple and that triple fails quality.
+
 ## Reproduction
 
 Run `python3 -IB experiments/id_bandcopy_centre.py` with Python 3.11 and NumPy from the repository root. Six input files are checked against SHA-256 digests of revision 134c8a46e. The [script](id_bandcopy_centre.py) checks all direct triples against the archived scorer. A separate integer-distance replay from the original CSVs agreed on all queries, references and decisions. [Query table](id-bandcopy-centre-queries.csv) uses zero-based catalogue indices. Answer, recent and last use +1 for the query direction and −1 for the other. [Summary](id-bandcopy-centre-results.csv) includes omissions and both sensitivity screens.
