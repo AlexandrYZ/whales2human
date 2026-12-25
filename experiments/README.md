@@ -1119,6 +1119,51 @@ python3 -I experiments/who-clicks/atlantic.py
 uv run --no-project --python '>=3.12' --with numpy==2.5.5 python -I experiments/who-clicks/codas.py experiments experiments/who-clicks score test
 ```
 
+## What if both directions are wrong?
+
+[T-2933](../theories/failed/missing-candidate.md) ·
+[Plan](missing-candidate/plan.md) ·
+[Checks after scoring](missing-candidate/checks.md) ·
+[Data and credits](who-clicks/README.md)
+
+Run from the repository root with Python 3.12 (tested 3.12.10).
+The counts use only the standard library and the committed T-2686
+tables by @gulldan with Claude from [Rychen et al., WhaleSonic
+S09 v1.0](../SOURCES.md#s09-whalesonic), CC BY 4.0. Keep
+`voices.csv.gz`, `delays.csv.gz` and `decisive-A.csv.gz` and
+`decisive-B.csv.gz` in `experiments/who-clicks/` compressed.
+The programs check the hashes in the two plans. No sound download,
+training or manual decisions. The last command is optional and
+redraws the chart with Matplotlib (tested 3.11.2).
+
+```sh
+python3 -I experiments/missing-candidate/test.py
+python3 -I experiments/missing-candidate/run.py --details
+python3 -I experiments/missing-candidate/check.py
+python3 -I experiments/missing-candidate/overlap.py
+python3 -I experiments/missing-candidate/figure.py
+```
+
+Expect seven tests, parent counts 851/922 and 2,078/2,473 and two
+`retire` decisions. For 321 later queries and 163 distant readings
+expect 216/125 and 123/61 correct/false with the fixed tolerance.
+Respective ceilings at 10% false acceptance are 85 and 37.
+The simultaneous overlap and delay checks together keep 163 and
+86, with 110/62 and 71/29 correct/false.
+
+Each `case` gives the query line in the voices table (header 1),
+query receiver, I/J/K reference lines, night, lag in seconds,
+flags for I and K closer than 0.100 ms, angles ≥20° and passing
+the delay check. Then come absolute distances to I/J/K in
+thousandths of a millisecond and, for later queries, also thousandths
+of a second for pace and thousandths of a dB for level. With the
+first three distances i,j,k, a correct name needs i < j and i ≤ 100.
+A false match needs min(j,k) ≤ 100. Both programs hash these lines
+without the `case ` prefix, joined by LF without a final newline.
+
+- Later `bb7c6bacb4eb3bcb7419aea1444aed86b0d3e471d83fc45444e192ff5fcd07bb`
+- Distant `e1e2528a2ac22f61939a03c2b5e974e8067a514eaebfc91cd6d45da48c848c79`
+
 ## S09 wideband (`100 kHz`) click attribution and cross-buoy transfer
 
 [T-2110](../theories/current/s09-wideband-hear.md) ([#2110](https://github.com/DenisSergeevitch/whales2human/pull/2110)) ·

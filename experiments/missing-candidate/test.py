@@ -64,6 +64,14 @@ class Matched(unittest.TestCase):
             self.assertEqual(run["limit"]([dict(pulse=r) for r in seq], "pulse"),
                              check["sweep"](seq, 0))
 
+    def test_joint_click_window(self):
+        overlap = runpy.run_path(str(HERE / "overlap.py"))["overlap"]
+        trains = [list(range(1, 12)), list(range(2, 9)), list(range(-1, 10))]
+        self.assertEqual(overlap(trains), 5)
+        self.assertEqual(overlap([*trains[:2], [1, 2, 3, 4, 5, 6, 8]]), 4)
+        self.assertEqual(overlap([*trains[:2], [12, 13]]), 0)
+        self.assertIsNone(overlap([*trains[:2], None]))
+
 
 if __name__ == "__main__":
     unittest.main()
