@@ -24,3 +24,5 @@ python3 -IB experiments/id_bandnull.py ../inputs
 ```
 
 [Maximum disjoint selections](id-bandnull-pack.md) fit 22 triangles. The nearer rival wins between 37.62% and 80.21% across these selections.
+
+[Overlapping codas](id-bandnull-overlap.md) offer four pairs with comparable timing among 25 with detections. All four differ in rhythm class and click count.

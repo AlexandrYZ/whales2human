@@ -13,3 +13,5 @@ Exploratory analysis of reused recordings. Related work [#1399](https://github.c
 ## Timing and channel agreement
 
 [#3023](https://github.com/DenisSergeevitch/whales2human/pull/3023) · @alitsvin with Codex · Six spectral bands matched the opposite channel 87.59% versus 58.54% for earlier sound and 87.86% for level. Timing alone selected the correct alternative in all 1,848 directions. [Spectrum](../../experiments/id-bandstereo.md) · [Timing control](../../experiments/id-bandnull.md). Neither identifies the caller.
+
+[Overlapping codas](../../experiments/id-bandnull-overlap.md) offer four pairs with comparable timing among 25 with detections. All four differ in rhythm class and click count.
