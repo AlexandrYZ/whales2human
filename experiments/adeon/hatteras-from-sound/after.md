@@ -46,7 +46,7 @@ The numbers stood. Three things that we had not done were run by the checking ag
 **Where the plan's words and the program differ.** Scored again, two of them change nothing:
 
 - Random signs are all patterns up to 20 days, 400,000 at random above. With all patterns for our 22 days p is 0.151 too.
-- Half-empty windows at both ends of a recording count, so 34 of 573 tracks cover less than the stated three minutes, 21 of them about 150 s (`outputs/later/cover.txt`). With whole windows only: +0.37 (-0.07 to 0.72).
+- Half-empty windows at both ends of a recording count, so 34 of 573 tracks cover less than the stated three minutes, 21 of them about 150 s (`outputs/later/cover.txt`). With whole windows only: +0.37 (-0.07 to 0.72). `outputs/critic/edge.txt` says 21 because its limit was 179 s.
 
 Not scored again:
 
