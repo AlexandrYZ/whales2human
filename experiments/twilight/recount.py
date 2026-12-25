@@ -1,4 +1,4 @@
-"""recount.py FOLDER_FRESH FOLDER_S6: the votes of plan-5.md counted again without numpy and without the other programs.
+"""recount.py FOLDER_FRESH FOLDER_S6 [FOLDER_S9]: the votes of plan-5.md counted again without numpy and without the other programs.
 Another test: within each day the names 'dawn' and 'side' are dealt out anew. Also: days with equal noise, days without dolphins, each year alone, the median count"""
 import sys,csv,glob,random,os,collections
 R=random.Random(20261225)
@@ -23,3 +23,5 @@ quiet=lambda r:float(r['noise'])<-60; nodol=lambda r:float(r['high'])<10
 for nm,k in (('pieces under -60 dB noise',quiet),('pieces without dolphins',nodol)):
     line('712 m, '+nm,g(SH,keep=k),200); line('deep, '+nm,g(DE,keep=k),200)
 S6=[d for f in sorted(glob.glob(sys.argv[2]+'/dep0?_s6.csv')) for d in days(f)]; line('685 m (S6, sides 3 hours away)',S6)
+if len(sys.argv)>3:
+    c,qc=line('1,067 m (S9, plan 7)',days(os.path.join(sys.argv[3],'dep02_s9_2.csv'))); print('against the deep places %+.0f points, as low or lower in %d of %d deals'%(100*(c-b),sum(x-y<=c-b for x,y in zip(qc,qb)),len(qc)))

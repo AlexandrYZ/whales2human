@@ -6,3 +6,5 @@ deep, pieces under -60 dB noise     573 days  dawn 0.282 sides 0.314  -10%  as l
 712 m, pieces without dolphins      292 days  dawn 0.144 sides 0.215  -33%  as low or lower in 0 of 200 deals
 deep, pieces without dolphins       851 days  dawn 0.213 sides 0.232  -8%  as low or lower in 2 of 200 deals
 685 m (S6, sides 3 hours away)      617 days  dawn 0.199 sides 0.256  -22%  as low or lower in 0 of 400 deals
+1,067 m (S9, plan 7)                187 days  dawn 0.256 sides 0.339  -24%  as low or lower in 0 of 400 deals
+against the deep places -16 points, as low or lower in 1 of 400 deals

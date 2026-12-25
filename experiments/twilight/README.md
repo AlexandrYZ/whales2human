@@ -4,7 +4,7 @@ Page: [Before sunrise the Gulf's sperm whales go quiet](../../discoveries/before
 
 ## The plans
 
-Each was committed before its score. Later notes are dated.
+Each was committed before its score. Later notes are dated. The first pushes, in another branch of the fork, keep the true order: [plan.md](https://github.com/boris-timofeenko/whales2human/commit/cbbbb00c8e8b45e1c8a05abe2730ecc8fe5ec7ad), [plan-2.md](https://github.com/boris-timofeenko/whales2human/commit/9eaa8e1218e3fb4d85c09ab5e8979952822ac772), [plan-light.md](https://github.com/boris-timofeenko/whales2human/commit/af0bbbda4583d61a23e7c0c556c881f4d58c621a), [plan-3.md](https://github.com/boris-timofeenko/whales2human/commit/030ff78e40cc2b3773cefc82a2fe5adcac07f2d8), [plan-4.md](https://github.com/boris-timofeenko/whales2human/commit/30665d64aad4a53ace54401a8377d4c436ccbafc), [plan-5.md](https://github.com/boris-timofeenko/whales2human/commit/aa66a5f68f929071c2e8213c3128cd81ac89fedb), [plan-6.md](https://github.com/boris-timofeenko/whales2human/commit/791dc3134e52b19ed87aed2fbb56a6fb776eacdb), [plan-7.md](https://github.com/boris-timofeenko/whales2human/commit/65b152367535e5fe3a9ce1564a94aac1a1e5a9ad). Here they were copied onto the current main. plan-8.md was written in this branch.
 
 | Plan | Question | Outcome |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ Each was committed before its score. Later notes are dated.
 | [plan-4.md](plan-4.md) | The hour table of T-2666 at S1, S3, S7, S9 | failed, [vote](results/deep.txt), [by place](results/places.txt), [by depth](results/slope.txt) |
 | [plan-5.md](plan-5.md) | 712 m against 1,375 m and deeper | both passed, [output](results/deepvote.txt) |
 | [plan-6.md](plan-6.md) | Eleven places in the Atlantic | passed by its letter, no hole, [output](results/atlantic.txt) |
-| [plan-7.md](plan-7.md) | S9 over 1,067 m | {S9R} |
+| [plan-7.md](plan-7.md) | S9 over 1,067 m | passed, -25%, [output](results/s9.txt) |
 | [plan-8.md](plan-8.md) | GPS tags: more time at the surface? | failed, [output](results/surface.txt) |
 
 Plan 3 is headed "Fourth plan" and plan 5 "Sixth plan" and so on: the headings count [plan-light.md](plan-light.md) too. Plan 5 foretold that the vote of plan 3 "should now fail". It passed.
@@ -42,9 +42,9 @@ python3 vote.py s6/dep0?_s6.csv
 for d in dep01_s3 dep02_s3 dep03_s3 dep04_s3 dep01_s1 dep02_s1 dep03_s1; do python3 sites.py $d fresh/$d.csv; done
 python3 hole.py fresh/dep0?_s?.csv
 python3 deepvote.py fresh
-python3 -I recount.py fresh s6
 for d in dep02_s9_2 dep03_s9 dep04_s9; do python3 sites.py $d s9/$d.csv 10; done
 python3 hole.py s9/dep02_s9_2.csv
+python3 -I recount.py fresh s6 s9
 python3 bydepth.py fresh s6 five.npz s9
 python3 slope.py trains.csv.gz files.csv positions.csv
 python3 atlantic.py SpermWhale_5minBin.csv --real
@@ -53,4 +53,4 @@ python3 move.py gps.csv etopo.csv
 python3 figure.py five.npz results/bydepth.txt results/atlantic.txt dawn.png
 ```
 
-[recount.py](recount.py) is the second count of plan 5. It shares no code with the first, uses no NumPy and another test: within each morning the names "dawn" and "side" are dealt out anew. It gives the same shares, and no deal of 400 reaches the drop at 712 m or the difference between the depths. It reads the same pieces, so it does not check the ear. [shru.py](shru.py) is the counter for two moorings that we gave up before looking at dawn ([why](plan-7.md)).
+[recount.py](recount.py) is the second count of plan 5. It shares no code with the first, uses no NumPy and another test: within each morning the names "dawn" and "side" are dealt out anew. It gives the same shares, and no deal of 400 reaches the drop at 712 m or the difference between the depths, nor the drop at S9 over 1,067 m. It reads the same pieces, so it does not check the ear. [shru.py](shru.py) is the counter for two moorings that we gave up before looking at dawn ([why](plan-7.md)).
