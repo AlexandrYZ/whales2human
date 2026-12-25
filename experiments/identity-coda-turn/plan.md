@@ -158,6 +158,11 @@ class, F and the pass rule.
   and F04, T-1943, T-1667, T-325, T-90 among them). This is exploratory.
   Confirmation would need new paired tags.
 
+**Post hoc note, added 23 December 2026 after the result and the
+pre-publication review, and corrected the same day after the independent
+review (the plan above is unchanged).** The S590Z DSWP buzz table was read
+once during planning. S590Z is not used in this study.
+
 ## Related work
 
 - [T-1943](../../theories/failed/unanswered-turn.md) (merged): own coda with no

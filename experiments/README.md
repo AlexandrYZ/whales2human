@@ -44378,6 +44378,20 @@ python3 -I experiments/unanswered_turn_latency.py "$D/S19A/dswp-2014-2016-retagg
 
 Measured run times: about 2 s for the scorer, 35 s for the recount, which also reruns every sensitivity, and 20 s for the latency script. Expect 497 wearer codas, 74 used (36 unanswered) in 9 episodes, `F +2.12 deg [-2.72, +10.13]`, `D +4.93`, held-out error rising on every date (575.3 -> 586.1, 608.6 -> 729.1 and the extrapolated 2015-03-31), criteria all `False` and `VERDICT: NOT SUPPORTED`. The recount prints the same counts, `F` and verdict; its bootstrap interval (−2.70 to +9.84) differs by resampling only. `POST HOC` sections were added after the result, sections 0 and 7–12 after the pre-publication review, and the latency script (POST HOC 13) after the independent review. Expect a leak-free rival at `F +2.12 CI [-2.82, +9.90]` and a pre-coda rival at `F -4.82 CI [-9.19, +1.73]`. The latency script prints 16 answers that began during the wearer's coda and 16 at 2–3 s; of the 36 unanswered codas, 18 had a reply within 10 s (9 at 3–4 s) and 16 none within 30 s. Its descriptive `F` with no reply within 10 s or 30 s, +7.09 and +9.61, uses information after the prediction time.
 
+## A partner's identity coda and the listener's turn
+
+[Plan](identity-coda-turn/plan.md) · [scorer](identity_coda_turn.py) · [separate recount](identity_coda_turn_check.py) · [post hoc checks after the independent review](identity_coda_turn_review.py) · [result](../theories/failed/identity-coda-turn.md) · [expected output](identity-coda-turn/output.txt) · [recount output](identity-coda-turn/check-output.txt) · [post hoc output](identity-coda-turn/review-output.txt).
+
+Needs the [S19A](../SOURCES.md#s19a-retagged-deployment) table and the [S06](../SOURCES.md#s06-depth-and-posture) v2 prh10 files of 119a/b, 078a/c, 090a/b and 091a/b; both scripts check every file against [inputs.sha256](inputs.sha256). The scorer imports the pair, offset and heading helpers of [unanswered_turn.py](unanswered_turn.py) unchanged. Python 3.13, numpy, scipy, pandas.
+
+```sh
+python3 -I experiments/identity_coda_turn.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
+python3 -I experiments/identity_coda_turn_check.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
+python3 -I experiments/identity_coda_turn_review.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
+```
+
+Measured run times: about 3 s each for the scorer and the recount, 1 s for the post hoc script. Expect 497 partner codas, 138 used, `1+1+3 121 in 12, other 17 in 5 -> NOT met`, raw means 16.47 and 16.40, `F +8.84 deg`, `P +11.97`, `D -3.14` and `VERDICT: INSUFFICIENT (minimum sample not met)`. The recount prints the same counts, `F +8.84`, `P +11.97` and the verdict; its bootstrap intervals come from other draws, and its F interval (−0.28 to +20.63) crosses zero where the scorer's does not. Its `POST HOC` section (added after the pre-publication review) prints the per-date F, F without each date, held-out SSE `361528 -> 359681` and criteria `a False, b False, c True, d False`. The seven sensitivities are not recounted. The post hoc script (added after the independent review) imports the scorer unchanged and prints the scorer's bootstrap replayed with 0 of 2,000 draws dropped; partner codas logged on the other tag and double credits by date (`74`, `0`, `16`, `12`), with 19 March shared codas only at `721-875 s` on 078c's clock; `outside 54 of 138` listener REC segments and, on the 84 covered moments, `F +31.14 [+8.57, +144.22]`; within-episode turn contrasts `+21.1`, `+24.1`, `+4.7`, `+4.2`, `+1.3`; placebo overlap `same listener 122 of 138`; the 225 other-type partner codas by exclusion step; and (section 5, added 25 December 2026) the refit without moments that read sw14_119b's faulty heading, `F +8.42 [+0.34, +19.09]`, with `0 of 63` moments reaching 090b's drifting stretch.
+
 ## W01 against a missed click
 
 [Plan](w01-missed-click-plan.md) · [scorer](w01_missed_click.py) · [separate recount](w01_missed_click_recount.py) · [checks after the second review](w01_missed_click_review.py) · [result](w01-missed-click-results.md).
