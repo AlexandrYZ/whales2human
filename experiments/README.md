@@ -14675,7 +14675,7 @@ do
 done
 python3 -I experiments/hawaii_phones.py files "$D" "$D"
 python3 -I experiments/hawaii_phones.py dates "$D/start" "$D"
-for t in hawaii-phones hawaii-phones-tests hawaii-phones-dates; do diff "$D/$t.tsv" "experiments/$t.tsv" || true; done
+for t in hawaii-phones hawaii-phones-tests hawaii-phones-dates; do diff "$D/$t.tsv" "experiments/$t.tsv" || [ $? -eq 1 ]; done
 python3 -I experiments/hawaii_phones.py july16 "$D"
 ```
 
