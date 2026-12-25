@@ -69,3 +69,7 @@ Check digests, section assignments, rejected and issued opportunities, labeled t
 ### Implementation details fixed before the first score
 
 Normalize native S19A day-month-year dates with numeric month or Hebrew month (March, April, May). A missing/unparsed native date leaves the registered tag assignment in place. Treat two identical possible-focal onsets as one ambiguous boundary which cannot anchor a forecast. The two observed anchor clicks must be conflict-free using marks strictly before A starts. A collision checks only those clicks through its own cutoff, while a late historical contour checks clicks three through five through the historical query time. The exact-type control fits on typed opportunities and compares on held cases whose exact type pair also occurs in the fit dates. If both models tie on a row it is not a miss.
+
+### Section crosswalk correction after first execution
+
+The initial scorer counted dialogue rows instead of unique matching sections. Four exact start times each matched two S01 rows in one section, as checked directly from the pinned files. The plan calls for a unique section, so deduplicate matching section IDs before checking uniqueness. Initial execution quarantined 834 placed marks and scored 93 of 133 issued forecasts (equal-date MSE 0.013906911 without and 0.015351052 with the cue). Keep that run visible and correct the implementation before rerunning. No scoring rules or thresholds changed.

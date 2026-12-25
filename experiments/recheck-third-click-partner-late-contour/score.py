@@ -72,7 +72,6 @@ class Forecast:
     target_prefix: tuple | None = None
     response: float | None = None
     reason: str = ""
-    conflicts: int = 0
 
 
 def number(text):
@@ -97,11 +96,11 @@ def load(paths):
         observed = hashlib.sha256(path.read_bytes()).hexdigest()
         if observed != expected:
             raise ValueError(f"Unexpected digest for {path.name}: {observed}")
-    crosswalk = defaultdict(list)
+    crosswalk = defaultdict(set)
     with paths[1].open(encoding="utf-8-sig", newline="") as source:
         for row in csv.DictReader(source):
             if re.fullmatch(r"sw061b00[234](?:_.*)?", row["REC"]):
-                crosswalk[number(row["TsTo"])].append(row["REC"][:9])
+                crosswalk[number(row["TsTo"])].add(row["REC"][:9])
     tags = {tag: date for date, views in VIEWS.items() for tag in views}
     streams = defaultdict(list)
     exclusions = Counter()
@@ -130,7 +129,7 @@ def load(paths):
                     exclusions["merged REC unmatched" if not candidates else "merged REC ambiguous"] += 1
                     broken = True
                     continue
-                rec = candidates[0]
+                rec = next(iter(candidates))
                 exclusions["merged REC reassigned"] += 1
             if not rec:
                 exclusions["no REC"] += 1
@@ -507,7 +506,7 @@ def save_cases(path, forecasts, results):
         for row in forecasts:
             base, fresh = errors.get(row.cue.line, (None, None))
             miss = (abs(row.response - fresh) > abs(row.response - base)) if base is not None else ""
-            writer.writerow((*row_key(row)[:1], row.cue.tag, row.cue.rec, row.cue.line, row.cutoff,
+            writer.writerow((row.cue.date, row.cue.tag, row.cue.rec, row.cue.line, row.cutoff,
                              row.target.line if row.target else "", row.reason, row.response, base, fresh, miss))
 
 
