@@ -7776,6 +7776,17 @@ improved. Run `python3 -I experiments/pitch-phase/bound.py` without any
 downloads to check why no fixed shift can pass both score thresholds
 on these later pairs. The sum of the gains is at most .003923.
 
+## T-2826 · How far does the surface path exclusion go?
+
+[One Gulf example](../theories/current/canyon-ray.md) · [Data, protocol and replay](canyon-ray/README.md#reproduce). The two timing bounds use the posted marks. From the repository root run
+
+```sh
+python3 -I experiments/canyon-ray/curvature.py
+python3 -I experiments/canyon-ray/layers.py
+```
+
+Expect the 25 and 100 m bound to be positive through 1401 microseconds and the 100 m nonincreasing-speed bound to give a critical lateral offset of 15.981773 m at 5 ms. The separate audio replay requires one 463 MB NOAA file.
+
 ## Vertical array
 
 [Plan](vertical-plan.md) · [detector](vertical.py) · [independent check](vertical_check.py) · [result](../theories/failed/vertical-order.md).
@@ -23836,6 +23847,16 @@ python3 -m venv "$D/env"
 The script checks all hashes. Expect 11, 10 and 10 groups, delay score
 sums +1, −4 and −1 vs previous GPS trend +3, +6 and +6. Verdict fail.
 No manual choices, simulated data, GPS coordinates or cached models.
+
+## T-2812 · A moving source and a surface return
+
+[Result](../theories/current/second-emitter.md) · [Full replay](hidden-hydrophone/README.md#replay). A calculation with no recordings needs uv and runs from the repository root.
+
+```sh
+uv run --no-project --python 3.12.13 --with numpy==2.2.6 --with scipy==1.15.3 --with soundfile==0.13.1 python -IW error experiments/hidden-hydrophone/alternative.py
+```
+
+Expect maximum 0.00133813 sample on the compact array and minimum 52.11937753 on the hypothetical distant receiver. The separate ADEON replay uses 70 four-channel FLACs from NOAA NCEI. Both fitted paths win the same 4,950 of 4,996 comparisons with unchanged direction.
 
 ## Surface echo clock
 
@@ -54785,6 +54806,55 @@ python3 after.py $C/705 geometry-amar705.json --recorder AMAR705
 ```
 
 The commands for 2017-2018 and for the ten full days are in the [notes](accepted-again/course/notes.md). Expected: [score](accepted-again/course/score-amar705.txt), [2017-2018](accepted-again/course/score-season.txt), [ten days](accepted-again/course/score-ten-days.txt), [comparison](accepted-again/course/compare.txt), [after](accepted-again/course/after.txt), [part 2](accepted-again/hour/score.txt).
+
+## T-2824 One day out
+
+[Result](../theories/current/one-date-out.md) · [plan and later notes](one-date-out/plan.md) · [copies of the tables](one-date-out/less.py), [runner](one-date-out/run.py), [rule of each page](one-date-out/rules.py), [score](one-date-out/score.py) · [made-up findings](one-date-out/test.txt) · [first output](one-date-out/output.txt), [after the repair of the runner](one-date-out/output-repaired.txt), [mended reading](one-date-out/output-mended.txt) · **[counts after the review](one-date-out/reviewed.py), [output](one-date-out/output-reviewed.txt)** · [reviewer's program](one-date-out/check.py), [output](one-date-out/check.txt), [500 even cuts](one-date-out/check_draws.py), [output](one-date-out/check_draws.txt), [extra runs](one-date-out/check_extra.py), [output](one-date-out/check_extra.txt)
+
+Python 3.14, numpy 2.5.5, scipy 1.18.1, pandas 3.1.2, xlrd 2.0.2, macOS (the runner fences the programs in with `sandbox-exec`). `$D` holds the inputs under the names that the pages use, `$W` is a new folder outside the checkout. Each copy of the inputs is made with hard links where it can be.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/one-date-out
+python3 -I $E/less.py --test
+python3 -I $E/less.py "$D" --count
+python3 -I $E/score.py --test
+python3 -I $E/rules.py jobs > jobs.json
+python3 $E/run.py "$W" "$D" jobs.json plain day-{061,090,085} even-{061,090,085}-{1,2,3,4,5,6}   # about an hour and a half
+python3 -I $E/score.py "$W"                 # output-repaired.txt, which also shows the runs with whole other days below
+# after the score: more even cuts, whole other days, the corrected next-move
+for p in closing double-marks next-move after-overlap; do python3 $E/run.py "$W" "$D" jobs.json even-061-{7..26} other-061-{1,2,3} --only $p; done
+for p in spectrum-depth uneven-return setting-dive role-arrival; do python3 $E/run.py "$W" "$D" jobs.json even-090-{7..26} --only $p; done
+for p in setting-dive hush-then-call; do python3 $E/run.py "$W" "$D" jobs.json even-085-{7..26} --only $p; done
+python3 $E/run.py "$W" "$D" jobs.json other-090-{1,2,3} even-090-{27..100} --only spectrum-depth
+python3 $E/run.py "$W" "$D" jobs.json other-085-{1,2,3} even-085-{27..100} --only setting-dive
+python3 -I $E/reviewed.py jobs > gap.json
+python3 $E/run.py "$W" "$D" gap.json plain day-061 day-090 even-061-{1..6} even-090-{1..26}
+python3 -I $E/score.py "$W" --mended        # output-mended.txt, plus four lines on the cuts added in the review
+python3 -I $E/reviewed.py "$W"              # output-reviewed.txt
+python3 -I $E/check.py "$D" "$W"
+python3 -I $E/check_draws.py "$D" 500
+python3 -I $E/check_extra.py "$W"
+```
+
+Expect `day 061: ... rests 5 of 26 = 19% (9% to 38%) | undecided` and 1 of 28 for each of the other two days. No manual step, but the rules were read from the pages by hand. All programs print the same each time except next-move, whose random slides move p by a few thousandths, so single even cuts near .025 can change side. The [first output](one-date-out/output.txt) came from a run in which one copy of S19A was not cut and is kept as a record. The runner as it is now gives the repaired one.
+
+## Joint starts by stage
+
+[Page](../theories/current/joint-starts-by-stage.md) · [Plan](joint-starts-by-stage/plan.md) · [Made-up worlds](joint-starts-by-stage/worlds.txt) · [Output](joint-starts-by-stage/output.txt) · [Checks after the score](joint-starts-by-stage/posthoc.txt) · [Second program](joint-starts-by-stage/check.py), [output](joint-starts-by-stage/check.txt)
+
+Python 3.11 or newer, standard library only. `$D` holds `S19A` and `S01` as for [T-2357](#whales-that-only-answer). The first program checks all three SHA-256 values and reads the stages from [bouts.csv](behaviour-labels/bouts.csv).
+
+```sh
+E=experiments/joint-starts-by-stage
+python3 -I $E/score.py --test
+python3 -I $E/score.py "$D" --worlds
+python3 -I $E/score.py "$D" --score      # about two minutes
+python3 -I $E/posthoc.py "$D"
+python3 -I $E/check.py "$D" experiments/behaviour-labels/bouts.csv
+```
+
+Expect `down 32 / 6.6 = 4.84; not down 66 / 34.2 = 1.93; ratio inside a date 2.65 on 7 dates` and `VERDICT: MORE ON THE WAY DOWN`. Fixed seeds, no manual step.
 
 ## T-2806 Planted answers
 
