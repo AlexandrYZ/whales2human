@@ -55465,3 +55465,6 @@ python3 -I $E/mates.py worlds 100 7 "halves 2 km apart,boat stays with a cluster
 
 Expect `mates 52.6, non-mates 46.4, difference +6.2 (-11.1 to +23.4)` and `VERDICT: no`. The made-up seas take over an hour in all, the rest some minutes. Their label "yes, beyond habit" in `worlds.txt` was renamed by hand before the score. `after.txt` and `check.txt` say "each pair one vote" in places: that is each pair of dives. Fixed seeds, no other manual step.
 
+## T-3013 Fresh versus stale opening-gap change
+
+[Plan](recheck-fresh-stale-opening-gap/plan.md) · [Replay and checks](../theories/failed/fresh-stale-opening-gap.md#replay) · [Aggregate results](recheck-fresh-stale-opening-gap/results.json). Across 14 reused S19A dates, the latest nonwearer gap change gave 54.31 ms held-date absolute error, versus 54.10 ms for the older change and 24.84 ms for wearer persistence. The directional decision is inconclusive because only eight cases separate the two cue models.
