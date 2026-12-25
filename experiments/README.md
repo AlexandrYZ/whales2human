@@ -171,6 +171,9 @@ per-call columns and the summary header for the aggregate rows.
 The [T01 turn-pause calibration](turn-pause-resolution/README.md#replay-and-scope) replays three planted motion sequences on S06 and compares two causal readouts and their controls.
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
+## T-2641 · IPI mirror
+
+[Result and limits](../theories/current/ipi-mirror.md) · [Plan](ipi-mirror/plan.md) · [Replay and expected outputs](ipi-mirror/README.md). Standard-library scorer and independent checker reconstruct B1–A–B2 sequences from pinned S19A. The frozen result is underpowered: 30 development sequences on two dates and zero later sequences.
 
 
 Replay [T-2107's click bandwidth comparison](click-bandwidth/README.md) on California and Svalbard audio, [two synchronized hydrophones](click-bandwidth/README.md#two-synchronized-hydrophones) and [the four-channel path check](click-bandwidth/README.md#four-synchronized-hydrophones) in Norway.
@@ -229,6 +232,16 @@ Run `python3 -I experiments/joint-cue-controls/check.py` with NumPy.
 Expect `OK`. The full replay checks synthetic signals and the same
 twenty [S01](../SOURCES.md#s01-dominica-dialogues) studies as T-2103.
 On seven dates, three exact joint tests cannot reach 1/420.
+
+## T-2795 · One wait across two stretches
+
+[Conditional counterexample](../theories/failed/fixed-reply.md) · [Plans, eleven S04 inputs and ten checks](drifting-arrival/README.md#how-to-reproduce). With uv installed and S04 set to the audio folder, run
+
+```sh
+sh experiments/drifting-arrival/replay.sh "$S04"
+```
+
+Expect at most 53 links after reassignment at 40 m, 15 m/s and 4 ms, and 137/192 energy hits for the B-only forecast.
 
 ## T-2557 · Late arrivals on two tags
 
@@ -4300,6 +4313,8 @@ The optional [null bench](../tools/null-bench.md) measures how often a chance co
 The optional [affected-studies lookup](../tools/affected.md) lists the studies that a dataset error may have touched.
 
 The optional [cutoff check](../tools/cutoff-check.md) shows whether a forecast counts the event it predicts.
+
+The optional [guide-number lookup](../tools/guide-numbers.md) looks up each number of a question guide on the pages linked beside it. Its [output for the five guides](guide-numbers/output.txt) is saved.
 
 The [Dominica dialogue file](../SOURCES.md#s01-dominica-dialogues) has 13 dates. Its development dates are 2014-04-16, 2014-04-24, 2014-04-29, 2015-03-02, 2015-03-19, 2015-03-26 and 2015-03-31. The six remaining dates from 2015-04-01 onward have already been scored. [F04](../theories/failed/dive-state.md) preserves the result. They cannot provide another unseen test. Do not select settings on them.
 
@@ -8771,6 +8786,10 @@ An independent check using positional fields from the Drive CSV,
 integer opening thresholds, a fixed list of candidate layer numbers
 and a search over all later starts agreed on all short counts,
 transition counts, switch totals, median ratios and successor totals.
+
+## One whale read as two because it turned
+
+[Page](../discoveries/turned-whale.md), [plan and commands](turned/README.md). Without the audio, a minute with Python 3.11, numpy and scipy: `python3 turned.py score test` in `experiments/turned`. Expect 3.9% (1.7% to 6.6%) by time and 0.8% (0.0% to 2.2%) by loudness, EXCLUDED ([output](turned/test.txt)).
 
 ## Whose past foretells the pace
 
@@ -53880,6 +53899,9 @@ python3 -I check_attack.py "$D" "$W" minutes.csv
 
 Expect -0.024 (-0.131 to +0.152), "NOT AS AT THE LANDER", and the saved outputs beside the programs. With the course over one hour `after.py` gives -0.196 (-0.407 to -0.006). The score takes a second, the made-up whales about two minutes for each part, `lander.py` two to three minutes, `after.py` about five. `check.py` is by a second agent, from the plan's text and the standard library only, and gives -0.0237. Two rows of `test.txt` are named "as at the lander"; the page explains why the row "first season" is the fairer one. Do not commit `minutes.csv`.
 
+## T-2716 · Intervals when few days carry the weight
+
+[Report and commands](day-intervals/README.md) · [Plan](day-intervals/plan.md). Checked-in tables only, no audio. `factor` in [`cover.py`](day-intervals/cover.py) gives the widening for any set of day weights.
 ## T-2715 · Shared depth by month
 
 [Result](../theories/failed/depth-by-month.md) · [Plan](depth-by-month/plan.md) · [Commands and expected output](depth-by-month/README.md). Six checked-in depth tables, no audio.
@@ -54711,6 +54733,27 @@ python3 after.py $C/705 geometry-amar705.json --recorder AMAR705
 
 The commands for 2017-2018 and for the ten full days are in the [notes](accepted-again/course/notes.md). Expected: [score](accepted-again/course/score-amar705.txt), [2017-2018](accepted-again/course/score-season.txt), [ten days](accepted-again/course/score-ten-days.txt), [comparison](accepted-again/course/compare.txt), [after](accepted-again/course/after.txt), [part 2](accepted-again/hour/score.txt).
 
+## T-2791 A humpback calf in step
+
+[Result](../theories/failed/calf-step.md) · [plan](calf-step/plan.md) · [program](calf-step/calf.py), output: [counts](calf-step/counts.txt), [made-up pairs](calf-step/trials.txt), [score](calf-step/output.txt) · [second program](calf-step/check.py), [output](calf-step/check.txt) · [after the score](calf-step/after.py), [output](calf-step/after.txt) · [reviewer's program](calf-step/review.py), [output](calf-step/review.txt)
+
+The input is [S2474H](../SOURCES.md#s2474h-humpback-tags-of-the-antarctic-peninsula), kept outside the repository. Python 3 with numpy and scipy. `depth.py` reads single files out of the 4.1 GB archive over the net, about 115 MB, and stores 3 MB in the empty folder `$D`.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/calf-step
+python3 -I $E/depth.py "$D"
+cp $E/inputs.sha256 "$D"/ && (cd "$D" && shasum -a 256 -c inputs.sha256)
+python3 -I $E/calf.py "$D" structure
+python3 -I $E/calf.py "$D" score 4999
+python3 -I $E/check.py "$D" 1000
+python3 -I $E/calf.py "$D" trials 200 499
+python3 -I $E/after.py "$D" 1999 200
+python3 -I $E/review.py "$D" 4999 200
+```
+
+Expect `inner lunges 49 of the mother, 38 of the calf`, `real share 0.115, shift s [-13.0, 0.5]` and `NO THE VOTE`. The score takes under a minute, the made-up pairs and `after.py` some minutes each, `review.py` about a minute and 1.4 GB of memory. Fixed seeds, no manual step.
+
 ## Pace on one day off Dominica
 
 [T-2768](../theories/current/pace-one-day.md) · [plan](pace-dominica/plan.md) · [program](pace-dominica/pace_day.py), [power](pace-dominica/power.txt), [score](pace-dominica/score.txt) · [second program](pace-dominica/second.py), [output](pace-dominica/second.txt) · [checks after the score](pace-dominica/after.py), [output](pace-dominica/after.txt)
@@ -54807,3 +54850,37 @@ python3 -I $E/after.py clicks "$O" $E/tapes.csv "$O/clicks"
 ```
 
 Expect `NO-GO` with 7 clean openings on the scoring dates (3, 2, 1 and 1). `second_count.py` does not leave out tapes, so its total is 8, with one on 87005. `gate.py score` refuses to run after a NO-GO. `after.py planted` runs three tapes at a time and needs several GB for each. In zsh, write `${=T}` for `$T`.
+
+## T-2794 Porpoises and ships
+
+[Result](../theories/failed/porpoise-ships.md) · [plan](porpoise-ships/plan.md) · [program](porpoise-ships/porpoises.py) · counts for [2017](porpoise-ships/results/count_2017.txt), [2018 and 2019](porpoise-ships/results/count_2018_2019.txt) · scores for [2017](porpoise-ships/results/score_2017.txt), [2018 and 2019](porpoise-ships/results/score_2018_2019.txt), [all years](porpoise-ships/results/score_all_years.txt) · made-up arrivals for [2017](porpoise-ships/results/trials_2017.txt), [2018 and 2019](porpoise-ships/results/trials_2018_2019.txt), [all years](porpoise-ships/results/trials_all_years.txt), first runs, replaced: [2017 before the tables were corrected](porpoise-ships/results/trials_2017_first.txt), [2018 and 2019 with 60 sets](porpoise-ships/results/trials_2018_2019_first.txt) · [thinned arrivals](porpoise-ships/results/thin_2017.txt) · [after the score](porpoise-ships/after.py), [output](porpoise-ships/results/after.txt) · [second count](porpoise-ships/second_count.py) · [reviewer's count](porpoise-ships/check.py), [output](porpoise-ships/results/check.txt).
+
+Keep the eleven files of [S2794P](../SOURCES.md#s2794p-porpoises-and-ships-in-the-moray-firth) (about 65 MB) in one folder outside the repository. Their names and SHA-256 are in [inputs.sha256](porpoise-ships/inputs.sha256). The two rule programs come from their own pull requests, #2706 and #2757, and `porpoises.py` stops if they differ. Python 3 with NumPy, one processor. `second_count.py` needs the standard library only.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/porpoise-ships
+DATA=porpoise-data        # the eleven files
+RULES=porpoise-rules      # an empty folder for the two rule programs
+git fetch origin pull/2706/head pull/2757/head
+git show 5309d7d5894acbacc5831a1434f6f8f71d90cc5d:experiments/ship-passes/ships.py > $RULES/ships.py
+git show 66bf779287a993bc0af3b5271dbfd390ffe37454:experiments/boat-starts/boats.py > $RULES/boats.py
+python3 -I $E/porpoises.py $DATA $RULES 2017 count
+python3 -I $E/porpoises.py $DATA $RULES 2018,2019 count
+python3 -I $E/porpoises.py $DATA $RULES 2017 score
+python3 -I $E/porpoises.py $DATA $RULES 2018,2019 score
+python3 -I $E/porpoises.py $DATA $RULES 2017,2018,2019 score
+for c in clock known piling dose; do python3 -I $E/after.py $DATA $RULES $c; done
+python3 -I $E/second_count.py $DATA 2017
+python3 -I $E/second_count.py $DATA 2018,2019
+python3 -I $E/after.py $DATA $RULES years
+python3 -I $E/check.py $DATA
+# made-up arrivals, long
+python3 -I $E/porpoises.py $DATA $RULES 2017 trials 200 7
+python3 -I $E/porpoises.py $DATA $RULES 2018,2019 trials 200 7 rules
+python3 -I $E/porpoises.py $DATA $RULES 2017,2018,2019 trials 60 7 curve
+python3 -I $E/porpoises.py $DATA $RULES 2017 thin 100 3
+```
+
+Expect `PLANNED T-2757, a ship comes, hours +1 to +4: fewer, perhaps hidden. scored 634, weeks 43. missing +0.165 (+0.022 to +0.274)` for 2017 and `no. scored 1278, weeks 102. missing -0.037 (-0.117 to +0.047)` for 2018 and 2019. The scores and checks take a few minutes, each long line 10 to 60 minutes. Fixed seeds, no manual step.
+

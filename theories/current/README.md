@@ -11,7 +11,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | Does the other call help predict the next click count or type? | [Coda choice](coda-choice-summary.md) |
 | Does another whale’s sound predict a change in movement or hunting? | [Movement and hunting](listener-summary.md), then the [listener forecasts and their limits](listener-map.md) |
 
-These pages cover selected studies. Follow the links to the original comparisons and check [later work](../../LOG.md). For other questions, try the [map of failed predictions](../failure-map.md). Coordinate new guides in [#2704](https://github.com/DenisSergeevitch/whales2human/issues/2704).
+These pages cover selected studies. Follow the links to the original comparisons and check [later work](../../LOG.md). For other questions, try the [map of failed predictions](../failure-map.md). Coordinate new guides in [#2704](https://github.com/DenisSergeevitch/whales2human/issues/2704). Before you send one, [look up its numbers](../../tools/guide-numbers.md) on the pages it links.
 
 ## Open tracks
 
@@ -21,6 +21,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-2641 · IPI mirror](ipi-mirror.md) · @siriusfreak [#2641](https://github.com/DenisSergeevitch/whales2human/pull/2641) | Underpowered: 30 B1–A–B2 sequences on two dates, raw I −0.000341 and actual-minus-decoy Delta +0.000626 against the 0.004988 useful-effect gate; later dates supply zero. Bring at least 50 sequences on five independently localized encounters with raw-audio IPI and measured arrivals. |
 | [T-2749 · Minke whales that dive together, lunge by lunge](lunge-step.md) | Undecided by the planned rule. In two of four groups 41% and 81% of mouthfuls match a companion's beyond chance, at a steady distance in time, in a third 9.9% where 10% was needed. Bring new pairs with known tag clocks, or sound tags on two humpbacks of one feeding group, to see whether a call comes first. |
 | [T-2772 · Whalers after talking to another ship](spoken-ships.md) | A test of our method on people, no whale result. Whales on 7% more days after a talk than before it (p .02), cause open: news, better waters, or ships that keep away from a crew at work. Bring logs of both ships at the same meeting, in number. |
 | [T-2760 · Sperm whale clicks go missing from the list while dolphins click](dolphin-masking.md) | A check of a tool. On 11 Atlantic recorders 31% of the 5-minute pieces with sperm whale clicks are missing while dolphins click (28 to 33%), and 3% in the first piece after. The tool is the likelier cause, but whales that react within minutes are not ruled out. Bring raw sound of such pieces with sperm whale clicks marked by a person. The explanation by the tool fails if the clicks are absent from the sound. |
