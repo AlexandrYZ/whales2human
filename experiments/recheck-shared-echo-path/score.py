@@ -39,31 +39,37 @@ def load_wavs(directory, manifest):
 
 
 def overlap_groups(raws):
-    signatures = {}
+    anchors = {}
     for clip, raw in raws.items():
-        blocks = (raw[:24000], raw[-24000:])
-        signatures[clip] = [
-            block for block in blocks
-            if len(block) == 24000 and len(np.unique(np.frombuffer(block, "<i2")[::2])) >= 16
-        ]
+        for block in (raw[:24000], raw[-24000:]):
+            if len(block) != 24000:
+                continue
+            samples = np.frombuffer(block, "<i2")[::2]
+            if len(np.unique(samples)) < 16:
+                continue
+            anchor_frame = int(np.argmax(np.abs(samples.astype(np.int32))))
+            anchor_byte = anchor_frame * 4
+            word = int.from_bytes(block[anchor_byte:anchor_byte + 4], "little")
+            anchors.setdefault(word, []).append((clip, anchor_byte, block))
 
-    def contains(raw, block):
-        start = raw.find(block)
-        while start >= 0 and start % 4:
-            start = raw.find(block, start + 1)
-        return start >= 0
+    words = np.array(sorted(anchors), dtype="<u4")
+    edge_set = set()
+    if len(words):
+        for clip, raw in raws.items():
+            frames = np.frombuffer(raw, "<u4")
+            positions = np.searchsorted(words, frames)
+            matches = np.flatnonzero(words[np.minimum(positions, len(words) - 1)] == frames)
+            for frame in matches:
+                for source, anchor_byte, block in anchors[int(frames[frame])]:
+                    start = int(frame) * 4 - anchor_byte
+                    if source != clip and start >= 0 and raw[start:start + 24000] == block:
+                        edge_set.add(tuple(sorted((source, clip))))
 
     groups = {clip: clip for clip in CLIPS}
-    edges = []
-    for first, raw in raws.items():
-        for second in range(first + 1, CLIPS.stop):
-            other = raws[second]
-            if any(contains(other, block) for block in signatures[first]) or any(
-                contains(raw, block) for block in signatures[second]
-            ):
-                edges.append((first, second))
-                left, right = sorted((groups[first], groups[second]))
-                groups = {clip: left if group == right else group for clip, group in groups.items()}
+    edges = sorted(edge_set)
+    for first, second in edges:
+        left, right = sorted((groups[first], groups[second]))
+        groups = {clip: left if group == right else group for clip, group in groups.items()}
     return groups, edges
 
 
