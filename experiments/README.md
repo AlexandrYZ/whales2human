@@ -54668,10 +54668,16 @@ python3 check.py
 
 It compares the tables with paces, pulses, slow clicks and depths that others published from the same recordings. Expect [these numbers](whale-minutes/check.txt).
 
-**A finding from the tables**, seconds, with numpy, scipy and numba. The score of [T-1978](../discoveries/shared-pace.md) on the published whales and on ours ([expect this](whale-minutes/findings.txt)). It is the score alone, not every rule of that study. It shows how to feed the tables to a program that was written for others:
+**A finding from the tables**, seconds, with numpy, scipy and numba. The score of [T-1978](../discoveries/shared-pace.md) on the published whales and, from the same recordings, on ours ([expect this](whale-minutes/findings.txt)). Of ours only the uneven and the short rows are left out, not the days of other animals. It is the score alone, not every rule of that study. It shows how to feed the tables to a program that was written for others:
 
 ```sh
 python3 check.py findings
+```
+
+**Do two recorders agree on a depth?** Two of them lay 280 m apart for three weeks and heard the same whales. Seconds, with numpy, pyarrow and the files of both from [the release](https://github.com/lemonleks/whales2human/releases/tag/whale-minutes) in a folder CLICKS. Expect [this](whale-minutes/two.txt):
+
+```sh
+python3 check.py two CLICKS                   # needs BLE2018-384.parquet and BLE2019-705.parquet
 ```
 
 **Two failed tests once more, with our verticals** ([plan, public before the numbers](whale-minutes/recount-plan.md)), a minute, with numpy, scipy and numba. Expect [this](whale-minutes/recount.txt). It reads the new tracks and starts that stand beside it:
@@ -54684,18 +54690,19 @@ python3 recount.py score
 
 ```sh
 python3 listen.py files files.json            # names, sizes and MD5, checked against the list of #2069
-python3 listen.py run files.json OUT 8        # 8 processes, about 10 GB in OUT. Add names of recorders to take only these
-python3 place.py arms OUT                     # the lengths of the three arms of each recorder
-python3 place.py lean OUT                     # how far each recorder leans. Both results stand in recorders.csv
+python3 listen.py run files.json OUT 8        # 8 processes, 2 GB in OUT. Add names of recorders to take only these
+python3 place.py arms OUT                     # the lengths of the three arms of each recorder, for recorders.csv. Expect arms.txt
+python3 place.py lean OUT                     # after that how far each recorder leans and from which day on, for recorders.csv and moved.csv. Expect lean.txt
 python3 tables.py files.json OUT 8 CLICKS     # the tables, and with a folder CLICKS every single click (needs pyarrow)
 python3 days.py HourlyPresenceSpreadsheets.zip   # sperm whales or others, day by day. The zip is JASCO's, 1.4 MB, see the docstring
-python3 check.py clicks OUT                   # are the clicks those of #2069?
+python3 check.py clicks OUT                   # do our clicks give the starts, stops and slow clicks of #2069 and #2038?
+python3 check.py directions OUT               # how far do the directions of #2069 lie from these?
 python3 planted.py OUT                        # are whales found again in a crowd, and are some invented?
 python3 recount.py same OUT                   # with the verticals of #2069, do the published rows come back? The plan asks for 95% before any score
 python3 recount.py make OUT 8                 # the new tracks and starts for `recount.py score`
 ```
 
-With the list of recordings of #2069 and with recorders.csv no step needs a decision by hand. The lean follows a [fixed rule](whale-minutes/recount-plan.md#what-changes-and-what-does-not).
+With the list of recordings of #2069, with recorders.csv and with moved.csv no step needs a decision by hand: `place.py` prints what stands in both. On another kind of processor a few rows can come out differently, because equal numbers are then sorted in another order.
 
 ## Company after a loss
 
