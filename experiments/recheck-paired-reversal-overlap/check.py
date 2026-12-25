@@ -167,7 +167,6 @@ def check(table, data):
         cases.sort()
     original = list(shifted(groups, 1, False))
     by_day, subsets, composition, span_groups = defaultdict(list), defaultdict(list), defaultdict(Counter), Counter()
-    date_counts = {}
     for tag, row, donor, spans in original:
         d = tag[:3]
         shared = "shared" if spans[0] else "disjoint"

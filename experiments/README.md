@@ -55465,3 +55465,16 @@ python3 -I $E/mates.py worlds 100 7 "halves 2 km apart,boat stays with a cluster
 
 Expect `mates 52.6, non-mates 46.4, difference +6.2 (-11.1 to +23.4)` and `VERDICT: no`. The made-up seas take over an hour in all, the rest some minutes. Their label "yes, beyond habit" in `worlds.txt` was renamed by hand before the score. `after.txt` and `check.txt` say "each pair one vote" in places: that is each pair of dives. Fixed seeds, no other manual step.
 
+## Paired reversal rotation overlap audit
+
+[T-2941 follow-up](../theories/failed/paired-reversal-overlap.md) · [#3127](https://github.com/DenisSergeevitch/whales2human/pull/3127) · [Frozen plan and SHA-256 pins](recheck-paired-reversal-overlap/plan.md)
+
+Pass a local copy of the S19A retagged CSV and a folder with the six S06 v2 `prh10.mat` inputs. Install NumPy and SciPy. Neither program uses the network.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -I experiments/recheck-paired-reversal-overlap/score.py RETAG_CSV S06_DIR
+python -I experiments/recheck-paired-reversal-overlap/check.py RETAG_CSV S06_DIR
+```
+
+The scorer prints JSON summaries. Expect 123 parent rows, parent scores .090786, .090331, .089279 and .089493, and 95 shared / 28 disjoint at the original offset. The independent checker prints agreement for 123 rows, all 62 offsets and zero supported offsets. If tracing individual errors, pass `--private-cases` with an output path outside the public tree. That file includes row locators and depth values.
