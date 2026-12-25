@@ -50,3 +50,11 @@ links a change. Do not reassign the S19A recording timeline, background
 guard, crop components or episode boundaries, or recompute performance.
 Report aggregate counts only. Matching is a diagnostic of exports,
 never independent evidence of a source.
+
+Post-score sensitivity note. Two of 98 matched clips had a different
+annotated count in DominicaCodas and S19A despite identical selected
+centers. Before checking affected pairs, add an alternative reading
+using retagged or linked dialogue counts for the original equal-count
+gate. Report how many existing pairs would fail this gate. Separately
+count unequal linked onsets and incomplete marked vectors. No new
+pairs or acoustic scores. Original center-only result remains primary.
