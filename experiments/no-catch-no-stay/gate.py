@@ -35,9 +35,11 @@ def one(a):
 W=[('clock',dict()),('clock, unit factor',dict(frail=.5)),('drift .3',dict(drift=.3)),('drift .6',dict(drift=.6)),('one buzz minute in five missed',dict(miss=.2)),
    ('hazard x1.5',dict(hr=1.5)),('hazard x2',dict(hr=2)),('hazard x2, unit factor',dict(hr=2,frail=.5)),('hazard x3',dict(hr=3)),('hazard x2, one in five missed',dict(hr=2,miss=.2)),('hazard x0.5',dict(hr=.5))]
 if __name__=='__main__':
-    n=int(sys.argv[2]); print('sea, world: primary p<=.05 (+ / -) | full verdict (+ / -) | median hazard ratio')
+    n=int(sys.argv[2]); s0,only=(int(sys.argv[4]),sys.argv[5]) if len(sys.argv)>5 else (0,'')
+    print('sea, world: primary p<=.05 (+ / -) | full verdict (+ / -) | median hazard ratio')
     with Pool(4) as P:
         for sea in sys.argv[3]:
             for nm,kw in W:
-                r=np.array(P.map(one,[(sea,kw,s) for s in range(n)],chunksize=5))
+                if only and nm!=only: continue
+                r=np.array(P.map(one,[(sea,kw,s) for s in range(s0,s0+n)],chunksize=5))
                 print(sea,nm.ljust(32),f'{(r[:,2]>0).mean():.3f} / {(r[:,2]<0).mean():.3f} | {(r[:,3]>0).mean():.3f} / {(r[:,3]<0).mean():.3f} | {np.exp(np.nanmedian(r[:,0])):.2f}',flush=True)

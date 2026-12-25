@@ -58,3 +58,7 @@ The clicking rule for Norway is not in the made-up seas, so its cost in power is
 
 Number and length of dives, spread of ascent minutes, number and spacing of buzzes, each by itself. Of the model choices, the architect's first score (matched dives and sign flips) was replaced after a pilot of 60 made-up worlds, because it was weaker (55 to 60% for a doubling in Dominica) and called poor short dives a yes in 12 to 20%. Risk sets of the whole sea were turned down for the second reason.
 The architect's version of rule 1 cut dives where `depth_mean` rose above 100 m. It was changed to surface to surface, so that each dive has one last climb.
+
+## Gate, 25 December 2026, before the score
+
+[Output](gate.txt). Norway finds a doubled hazard in 85% of worlds (85% with the unit factor) and the whole verdict in 80%. Dominica finds it in 76 and 72%, the whole verdict in 65 and 63%. No rival world is called a yes or a no in more than 5% in either direction, with one cell to explain: in Dominica with missed buzzes 31 of 600 worlds (5.2%) fell below 1. We ran that cell again with 3,000 new worlds and got 3.6%. Both seas are scored. What the gate cannot see: an effect of one half more is found in 46% (Norway) and 34% (Dominica), and if one buzz minute in five is missing a doubling is found in 68 and 43% and looks smaller (1.67 and 1.41).
