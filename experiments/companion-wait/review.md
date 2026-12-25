@@ -189,8 +189,9 @@ maintainer's .86/.81. With ten pressure records filling gaps, 30 pairs give −0
 (.888/.799) instead of 0.0 (.954/.826). With depth for both whales, the eight pairs are from
 one tag. The 95% grid still reaches both limits, −15 to +15 minutes.
 
-For [T-474](../../theories/current/chorus-dive.md) the original script already shortens nine
-records. Applying T-2403 as well loses one bout outside the record and one with insufficient
+For [T-474](../../theories/current/chorus-dive.md) the original script lists nine release limits.
+Seven apply to the 14 tags selected for the main count. Tags 106b and 119a enter only the
+separate check using all tags. Applying T-2403 as well loses one bout outside the record and one with insufficient
 follow-up. Of 89 bouts on 14 dates, 83 remain instead of 85. The difference rises from
 +.1286 to +.1532, within-tag shuffle tail .1834 to .1757, matching T-2646. Only 14 bouts
 have the target label, below the planned 20. Neither verdict changes.
