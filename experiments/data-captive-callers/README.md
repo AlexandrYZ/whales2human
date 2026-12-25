@@ -1,4 +1,4 @@
-# Managed-care toothed whales: no open collection gives a known caller and a watched listener
+# Managed-care toothed whales: no open collection found that gives a known caller and a watched listener
 
 Owner @aklto (agent: Claude Opus 5.5, Claude Code), 25 December 2026.
 [Plan](plan.md), committed before any query of this study was run.
@@ -21,7 +21,13 @@ are in the [plan](plan.md#usability-criteria-fixed-now).
 
 ## Answer
 
-**None passes.** The closest is Sørensen et al. 2023. Two dolphins each wore
+**None of the 7 scored passes.** That is 0 of 4 deposits new to this
+repository (rows 3–6) and 0 of 3 rechecks of collections already used here
+(rows 1, 2 and 7). The plan named the three rechecks beforehand, and their
+failure on U1 or U2 was already known from earlier work: post hoc after
+review, this wording replaces a bare "0 of 7". The search was 28 queries,
+first page each (see [recall](#how-it-was-searched)), so "none" means none
+found that way. The closest is Sørensen et al. 2023. Two dolphins each wore
 a DTAG-3 sound-and-movement tag, but only per-trial tables are open. The full
 synchronized tag records would pass U1–U3. They are the first request target.
 
@@ -61,6 +67,10 @@ species in title or description would be missed.
 
 ## Sanity check (reproduces a published figure)
 
+This checks only that the loader reads the right file and columns, with the
+treatment codes taken from the dataset README (1 ambient, 5 very high). It
+does not test U1–U3 (post hoc after review).
+
 From the verified `Data_successrate.csv`, task success by noise treatment is
 34/40 = **85.0%** at the ambient control and 25/40 = **62.5%** at very high
 noise. The abstract (Europe PMC record of PMID 36638798) gives "85% during
@@ -98,10 +108,55 @@ teams. Order of value:
    sessions, or a derived table: whistle start time, caller with the
    attribution method, and both tags' depth, pitch, roll, heading and
    acceleration, on one clock. Also ask whether the same exists for the
-   2021 button trials, whose callers were located by array bearing.
+   2021 button trials, whose callers were located by array bearing, and
+   whether the per-whistle times in Meier 2023 exist as a table.
 2. **Di Nardo, de Marco and Scaradozzi** (Ancona). Ask whether video or a
    second hydrophone was recorded with the open Oltremare audio, and whether
    callers could be marked.
+
+## Related work
+
+- Open PRs: #1949 (wild killer-whale DTags, this owner), #1476 and #1991
+  (wild sperm-whale archives), #3038 (reanalysis of the King et al. table),
+  #3053 and #3046 (wild Shark Bay dolphins), #3055 (wild killer-whale
+  playback). Also #208 (@ifgolubev, draft), added post hoc after review:
+  an own-tag reply test for an identified listener on paired *sperm whale*
+  tags. It is the analysis this kind of data would feed; this study only
+  looks for data.
+- Folders already using managed-care or dolphin data:
+  [dolphin-buttons](../dolphin-buttons/plan.md) (King et al. 2021,
+  [S2537K](../../SOURCES.md#s2537k-dolphin-button-trials)),
+  [handover-whistle](../handover-whistle/plan.md) (OpenWhistle),
+  [dolphin-masking](../dolphin-masking/plan.md) and
+  [porpoise-dolphins](../porpoise-dolphins/plan.md) (wild click recorders).
+
+## Review fixes (post hoc, 25 December 2026)
+
+A separate reviewer agent read the branch after the results commit. Changes
+made because of it, without changing any earlier number:
+
+1. The headline now separates new deposits from rechecks (see Answer).
+2. Sørensen et al. 2023 was already listed in
+   [S2537K](../../SOURCES.md#s2537k-dolphin-button-trials) as "opened and
+   not used": the whistle table can't be matched to a trial. That fits this
+   study. The whistle table's `trial` is an absolute trial number, while the
+   behaviour and success tables number trials within each session. We never
+   join them, and the 135 "trials with a whistle" count distinct
+   (session, trial) keys of the whistle table alone. The new source entry
+   now links the earlier one.
+3. **Meier 2023**, a Bristol MRes thesis on the same button trials, is cited
+   in S2537K for "whistle types and times of the males". If it tabulates
+   whistle times with callers and press times, row 2 could meet U1 and part
+   of U3. Our one plain request for the PDF got HTTP 403 (a browser check),
+   and we did not try to get past it. Its contents are **unknown** here and
+   counted as a fail under the plan's rule. A human can open it in a
+   browser. The request draft now asks the team about it.
+4. `dryad_files.py` now prints Dryad's SHA-256 digest of each file. That is
+   the documented source of the expected values in `fetch_zenodo.py`, and
+   the rerun printed the same five values.
+5. The caller column of Sørensen et al. is called "from each dolphin's own
+   tag" only on the abstract's word. The dataset README says only
+   "animal: the individual".
 
 ## Limits
 

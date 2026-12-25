@@ -41,7 +41,9 @@ def main(out, dois):
         files = json.loads(fb).get("_embedded", {}).get("stash:files", [])
         print(f"   files={len(files)} files_sha256={h2}")
         for f in files:
-            print(f"     {f.get('path')}\t{f.get('size')}\t{f.get('mimeType')}")
+            # Post hoc after review (2026-12-25): also print Dryad's digest,
+            # the source of the expected SHA-256 values used by fetch_zenodo.py.
+            print(f"     {f.get('path')}\t{f.get('size')}\t{f.get('mimeType')}\t{f.get('digestType')}:{f.get('digest')}")
 
 
 if __name__ == "__main__":
