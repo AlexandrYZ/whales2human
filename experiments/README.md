@@ -54376,3 +54376,30 @@ python3 -I $E/corrections.py $E/leaps.py $D trial 400
 
 Expect `chances  191 days 20  started 0.115  expected 0.107` and `VERDICT NO`. The score takes seconds, made-up worlds some minutes. Fixed seeds, no manual step. `after.txt` prints 7 of 8 for groups noted by two teams, which counts three events twice. Use the 4 of 5 of `corrections.txt`.
 
+## T-2819 Companions at a fishing ship
+
+[Result](../theories/failed/ship-companions.md) · [plan](ship-companions/plan.md) · [program](ship-companions/companions.py), [counts](ship-companions/count.txt), [test on made-up tables](ship-companions/test.txt), [score](ship-companions/score.txt) · [planned and later rows](ship-companions/rows.py), [output](ship-companions/rows.txt) · after the score: [coming together](ship-companions/after.py), [output](ship-companions/after.txt), [new arrivals](ship-companions/fresh.py), [output](ship-companions/fresh.txt), [company by year](ship-companions/yearly.py), [output](ship-companions/yearly.txt) · [second program](ship-companions/check.py), [output](ship-companions/check.txt) · [reviewer's program](ship-companions/review_check.py), [output](ship-companions/review_check.txt), [invented sea](ship-companions/review_sea.py), [output](ship-companions/review_sea.txt)
+
+Python 3 with NumPy and SciPy. The input is `global.csv` (18 MB) of [S2819K](../SOURCES.md#s2819k-killer-whale-families-at-crozet-ships), kept outside the repository. Check its SHA-256 there. `$B` is a folder for the made-up tables, about 18 MB.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/ship-companions
+python3 -I $E/companions.py global.csv count
+python3 -I $E/companions.py global.csv worlds 3000 101 $B/train.npz     # the four: about 15 minutes
+python3 -I $E/companions.py global.csv worlds 1500 201 $B/one.npz 1
+python3 -I $E/companions.py global.csv worlds 500 202 $B/two.npz 2
+python3 -I $E/companions.py global.csv worlds 500 203 $B/three.npz 3
+python3 -I $E/companions.py global.csv test $B
+python3 -I $E/companions.py global.csv score $B
+python3 -I $E/rows.py global.csv
+python3 -I $E/after.py global.csv $B 60
+python3 -I $E/fresh.py global.csv $B
+python3 -I $E/yearly.py global.csv company      # first part of yearly.txt
+python3 -I $E/yearly.py global.csv worlds 60 5  # second part
+python3 -I $E/check.py global.csv
+python3 -I $E/review_check.py global.csv
+python3 -I $E/review_sea.py                     # needs no input
+```
+
+Expect `turned up 95 of 1678; none there 484 of 8417; odds ratio 1.00` and `VERDICT NO`. The verdict line is what the planned rule prints. The page explains why it is not used. "None there" in the outputs means none at the last haul. Fixed seeds, no manual step.
