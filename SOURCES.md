@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-25 | @loglapa · [#2913](https://github.com/DenisSergeevitch/whales2human/pull/2913) | T-2913 · [Spacing at fixed sequence position](theories/failed/paired-spacing.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S2913A](#s2913a-alaska-release-search) checks availability. |
 | 2026-12-24 | @cheack · [#2711](https://github.com/DenisSergeevitch/whales2human/pull/2711) | [T-1254 · Shared course of 2017-2018, every day alike](discoveries/shared-course-leverage.md#the-season-2017-2018-with-every-day-alike) | Reuse the published [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) tables of @abarsegov: season-windows.csv and season-pairs.csv of [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522), SHA-256 pinned in [the program](experiments/course-equal-days/days.py), and the heading tables of [#1254](https://github.com/DenisSergeevitch/whales2human/pull/1254) through the audit of @SeiOkami, [#1731](https://github.com/DenisSergeevitch/whales2human/pull/1731). Range repaired as in [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272). No audio, no new material. |
 | 2026-12-24 | @cheack · [#2714](https://github.com/DenisSergeevitch/whales2human/pull/2714) | [T-1522 · Neighbours' forecast, every day alike](discoveries/group-keeps-course.md#every-day-alike) | Reuse the two published [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) forecast tables of @abarsegov, season-forecasts.csv and later-forecasts.csv of [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522), SHA-256 pinned in [the program](experiments/forecast-equal-days/forecast.py). Scored again on the corrected ones of the open [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272), which are not copied here. No audio, no new material. |
 | 2026-12-24 | @cheack · [#2715](https://github.com/DenisSergeevitch/whales2human/pull/2715) | [T-2715 · Shared depth by month](theories/failed/depth-by-month.md) | Reuse the published [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) tables of @abarsegov: minute depths and pairs of three seasons and the two forecast tables, from [#1257](https://github.com/DenisSergeevitch/whales2human/pull/1257) and [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522), SHA-256 pinned in the programs. The echo counts by recorder are cited from [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272). No audio, no new material. |
@@ -2718,6 +2719,10 @@ DataverseNO catalogue and release notes, 24 December 2026. [Researchers, deposit
 ## S2610A Sound and depth metadata
 
 DataCite dataset metadata, 24 December 2026. [Researchers, records and query](experiments/paired-rebound-archive.md). Availability only. No recordings copied.
+
+## S2913A Alaska release search
+
+DataCite, Dryad and Crossref metadata, 25 December 2026. [Credits and replay](experiments/paired-spacing-archive.md). Availability only. No recordings copied.
 
 ## Which recordings overlap
 
