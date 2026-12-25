@@ -1,0 +1,10 @@
+POST HOC after review: python3 -I experiments/ornament_echo_check.py ... --posthoc
+(the lines before "== POST HOC" are identical to ornament-echo-check.txt)
+
+== POST HOC (after review) ==
+primary: echoes 2, date-stratified expectation 1.90, P(>= 2) = 0.580
+mirror heard: echoes 0, date-stratified expectation 1.17, P(>= 0) = 1.000
+mirror unheard: echoes 0, date-stratified expectation 1.47, P(>= 0) = 1.000
+one-sided 95% Clopper-Pearson upper bound 2/46: 0.131
+turns whose T or H matches a coda on another same-date tag: 192 of 1177
+without them: turns 985, cue+ 42, echoes 2, expectation 1.86, P(>= 2) = 0.568

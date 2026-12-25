@@ -36,19 +36,22 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dialogues", required=True)
     ap.add_argument("--ornaments", required=True)
+    ap.add_argument("--posthoc", action="store_true", help="post hoc section added after review")
     a = ap.parse_args()
     lab = labels_from(a.ornaments)
     recs = defaultdict(list)
     with open(a.dialogues, newline="") as f:
         for k, r in enumerate(csv.DictReader(f)):
             s = float(r["TsTo"])
-            recs[r["REC"]].append((s, k, s + float(r["Duration"]), int(r["Whale"]), lab[k]))
+            nc = int(r["nClicks"])
+            ici = tuple(float(r[f"ICI{i}"]) for i in range(1, min(nc, 29)))
+            recs[r["REC"]].append((s, k, s + float(r["Duration"]), int(r["Whale"]), lab[k], (nc, ici)))
     ex = Counter()
     turns = []
     for rec, cs in recs.items():
         cs.sort()
         date = DEP_DATE[rec[:6]]
-        for j, (s, k, e, w, o) in enumerate(cs):
+        for j, (s, k, e, w, o, sg) in enumerate(cs):
             ex["targets"] += 1
             # heard cue: other-role coda with the latest end <= s
             h = None
@@ -77,7 +80,8 @@ def main():
                 continue
             fut = [c for c in cs if c[3] == h[3] and c[0] > s and c[0] - e <= 10.0]
             fo = min(fut)[4] if fut else None
-            turns.append(dict(date=date, y=o, x=h[4], f=fo, wear=(w == 1 or h[3] == 1)))
+            turns.append(dict(date=date, y=o, x=h[4], f=fo, wear=(w == 1 or h[3] == 1),
+                              dep=rec[:6], ici_T=sg[1], ici_H=h[5][1]))
     ex["eligible"] = len(turns)
     print("eligibility:", dict(ex))
 
@@ -102,6 +106,71 @@ def main():
     tab([u for u in turns if u["wear"]], "x", "wearer subset")
     abst = ncue < 20 or both < 5
     print(f"abstain rule (cue+ >= 20 and cue+&outcome+ >= 5 needed): {'ABSTAIN' if abst else 'score'}")
+    if a.posthoc:
+        posthoc(turns, recs)
+
+
+def strat(ts, cue):
+    """Date-stratified expectation and exact P(>= observed) under within-date shuffles."""
+    from math import comb
+    by = defaultdict(list)
+    for u in ts:
+        by[u["date"]].append(u)
+    dist, exp, obs = [1.0], 0.0, 0
+    for g in by.values():
+        n = len(g)
+        K = sum(u["y"] for u in g)
+        m = sum(u[cue] for u in g)
+        obs += sum(u["y"] * u[cue] for u in g)
+        exp += m * K / n
+        pmf = [comb(K, i) * comb(n - K, m - i) / comb(n, m) for i in range(min(K, m) + 1)]
+        new = [0.0] * (len(dist) + len(pmf) - 1)
+        for i, p in enumerate(dist):
+            for j, q in enumerate(pmf):
+                new[i + j] += p * q
+        dist = new
+    return obs, exp, sum(dist[obs:])
+
+
+def cp_upper(x, n, a=0.05):
+    from math import comb
+    lo, hi = x / n, 1.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        cdf = sum(comb(n, i) * mid ** i * (1 - mid) ** (n - i) for i in range(x + 1))
+        lo, hi = (mid, hi) if cdf > a else (lo, mid)
+    return hi
+
+
+def posthoc(turns, recs):
+    """POST HOC after review: independent recount of the post hoc numbers, plus a
+    duplicate-view check (one call logged on two same-date tags)."""
+    print("\n== POST HOC (after review) ==")
+    for name, ts, cue in (("primary", turns, "x"),
+                          ("mirror heard", [u for u in turns if u["f"] is not None], "x"),
+                          ("mirror unheard", [u for u in turns if u["f"] is not None], "f")):
+        o, e, p = strat(ts, cue)
+        print(f"{name}: echoes {o}, date-stratified expectation {e:.2f}, P(>= {o}) = {p:.3f}")
+    ncue = sum(u["x"] for u in turns)
+    both = sum(u["x"] * u["y"] for u in turns)
+    print(f"one-sided 95% Clopper-Pearson upper bound {both}/{ncue}: {cp_upper(both, ncue):.3f}")
+    # duplicate views: a target coda whose click count and every interval match
+    # (within 2 ms) a coda of another deployment on the same date
+    sig = defaultdict(list)
+    for rec, cs in recs.items():
+        for c in cs:
+            sig[(DEP_DATE[rec[:6]], len(c[5][1]))].append((rec[:6], c[5][1], c[1]))
+    def dup(date, ici, dep):
+        return any(d != dep and len(i2) == len(ici) and all(abs(p - q) <= 0.002 for p, q in zip(ici, i2))
+                   for d, i2, _ in sig[(date, len(ici))])
+    for u in turns:
+        u["dupT"] = dup(u["date"], u["ici_T"], u["dep"])
+        u["dupH"] = dup(u["date"], u["ici_H"], u["dep"])
+    nd = [u for u in turns if not (u["dupT"] or u["dupH"])]
+    print(f"turns whose T or H matches a coda on another same-date tag: {len(turns) - len(nd)} of {len(turns)}")
+    o, e, p = strat(nd, "x")
+    print(f"without them: turns {len(nd)}, cue+ {sum(u['x'] for u in nd)}, echoes {o}, "
+          f"expectation {e:.2f}, P(>= {o}) = {p:.3f}")
 
 
 if __name__ == "__main__":
