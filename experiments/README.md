@@ -16,6 +16,8 @@ python3 -I experiments/peak-spacing/report.py experiments/peak-spacing/slots.csv
 
 [T-2979 · Body pitch vs. regular click pace (`S299R`)](s299r-rc-pitch-vs-click-pace/plan.md) · [`score.py`](s299r-rc-pitch-vs-click-pace/score.py) · [`check.py`](s299r-rc-pitch-vs-click-pace/check.py) · [Report](../theories/failed/s299r-rc-pitch-vs-click-pace.md).
 
+[T-2981 · Buzz duration vs. post-buzz pause duration (`S299R`)](s299r-post-buzz-pause-vs-buzz-dur/plan.md) · [`score.py`](s299r-post-buzz-pause-vs-buzz-dur/score.py) · [`check.py`](s299r-post-buzz-pause-vs-buzz-dur/check.py) · [Report](../theories/failed/s299r-post-buzz-pause-vs-buzz-dur.md).
+
 [T-2717 · Mauritius optical-table eligibility](mauritius-optical-coverage/README.md) · [Report and independent review](../theories/current/mauritius-optical-coverage.md). Video review deferred pending specific permission; optical-only replay.
 
 [Replay the four-second phase forecast](../theories/current/phase-history.md#replay) on 18 SADEON files.
