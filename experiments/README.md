@@ -57679,4 +57679,12 @@ python3 -I $E/corrections.py gales $P $I
 
 All of it takes some hours. Seeds are fixed, and there is no manual step.
 
+## Whales off Hatteras, placed again from the sound
 
+[T-1976](adeon/hatteras-from-sound/README.md) · [plan](adeon/hatteras-from-sound/plan.md) · [what came after the score](adeon/hatteras-from-sound/after.md) · [output](adeon/hatteras-from-sound/output.txt). From the repository root, **without the audio**, under a minute with Python 3, numpy, pandas and scipy:
+
+```sh
+python3 experiments/adeon/hatteras-from-sound/check.py
+```
+
+It makes the pairs again from our tracks, sets them beside the table of T-1976 and prints the numbers posted on [#2969](https://github.com/DenisSergeevitch/whales2human/pull/2969) beside the new ones. Expect **ALL AGREE: 36 of 36 posted lines**.
