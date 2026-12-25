@@ -115,3 +115,24 @@ Output: [development.txt](development.txt). What it means:
 ## After the score
 
 A second program is written from this text alone by an agent that has not seen ours, and it is run on the same click tables. Anything we look at after the score is labelled as such.
+
+## Spelled out before the score
+
+Added on 24 December 2026, before any real pair was scored. The agent who wrote the second program listed 30 places where this text left a choice. Below is what [beat.py](beat.py) does. **Nothing in it was changed.** The second program keeps its own choices, so that a result that hangs on one of them would show. In 2023 the first finds 291 cases, the second 290.
+
+| Place | What beat.py does | What the second program does |
+| --- | --- | --- |
+| Slow clicks | Within 6 degrees of the published direction, inside the published row ± 0.02 s. Missing ends are not added | Within 4 degrees, ± 0.1 s, missing ends are added |
+| Filling | A gap of D seconds is cut into D / (usual gap of the row) equal parts, rounded, at least one | The same |
+| Hunting clicks | A group is all clicks within 0.2 s of its first. Clicks up to 8 s before and after the row are kept for the neighbours | Each click within 0.2 s of the one before joins. The whole recording is kept |
+| Neighbours | At least two of the four must be usual intervals | The same |
+| Where a value stands | At the click that begins the interval, for delay and pause | The delay at the click that ends it |
+| Scale | Mean 0 and spread 1 in a case, cut at 3, then mean 0 again | Without the last step |
+| Too little in a case | Fewer than 10 values, or no pause at all: the case counts nothing for that score | It counts zero, and its clicks stay in the sum |
+| Deaf partners | For each case 400 draws with replacement from the slow clicks of all cases of other days, all scored seasons together. A row that is too short goes on with gaps drawn from its own | For each row, from the same season. A short row is repeated |
+| Weeks | Begin on Monday | Begin on Thursday |
+| Planted reaction | Each case has it with a chance of 0.75. One lag for a case, even between 0 and 10 s. Delay and pause are planted apart from each other | The same |
+| "Adds more than the real slow clicks did" | (Planted score − real score) − real score. Its error is the root of the sum of both squared errors | The same difference, with its own error from leaving out weeks |
+| Two answers for one score | Undecided | The same |
+
+**If the two programs differ in the verdict, the answer is undecided.**
