@@ -42,7 +42,7 @@ Rank and same-minute depth come back on the second program's full set of whales.
 
 The programs are in `sound/`. They ran in a private folder and expect `../data/snd` (sound), `../data/clk` (clicks) and the folders `dev` and `trk`. With `PYTHONPATH=.:sound`: `fetch.py`, `clicks705.py`, `calib705.py`, `calib_period.py`, `ghost705.py` (gate 1), `tracks705.py`, `export.py`, then `final.py trk/base out.json`. Gate 2 is `gate_world.py`.
 
-Written after the first score: `alike.py`, `only.py`, `check.py`, `sound/split.py`, `sound/theirrule.py`, `sound/guide.py`, `sound/two_up.py`, `sound/theirframe.py`, `sound/lean384.py`, `sound/fetch_md5.py`. `sound/two.py` was repaired after it: it had looked for the difference of the two clocks within 20 s only, and they are 51 s apart. All others are as frozen, except that `match.py` no longer writes a side file and names the mirror, `published.py` prints plain names of the sites, and `tables.py` reads the column `author_rule`.
+Written after the first score: `alike.py`, `only.py`, `check.py`, `deep.py`, `sound/split.py`, `sound/theirrule.py`, `sound/guide.py`, `sound/two_up.py`, `sound/theirframe.py`, `sound/lean384.py`, `sound/fetch_md5.py`. `sound/two.py` was repaired after it: it had looked for the difference of the two clocks within 20 s only, and they are 51 s apart. All others are as frozen, except that `match.py` no longer writes a side file and names the mirror, `published.py` prints plain names of the sites, and `tables.py` reads the column `author_rule`.
 
 ## The rule for the course
 
@@ -57,6 +57,13 @@ This is the rule of [`formation.py`](../formation.py) by @abarsegov. We opened t
 ## Range removed
 
 Noted after the score, on 25 December 2026. The page takes out of every depth what a parabola in the logarithm of range explains (`without_range` in [`vertical.py`](../vertical.py)). `score.py` takes a parabola in range itself. The first output stays as it is, and `check.py` prints the page's way beside it: ours +0.23 (0.09 to 0.47) instead of +0.23 (0.08 to 0.51), the published positions of this site +0.16 (0.03 to 0.47) instead of +0.13 (-0.01 to 0.45).
+
+## Two questions after the score
+
+@solucas1 looked for our whales in their own tracks of the same 345 recordings ([#2725](https://github.com/DenisSergeevitch/whales2human/pull/2725)), which use no echo delay and no range ([their check, with program](https://github.com/DenisSergeevitch/whales2human/pull/3034#issuecomment-8072480449)). No new evidence, the recordings are the same.
+
+- **Are the whales that only this program has real?** At least half are. By their count 58% of our 394 are in their tracks in bearing and height, 2% would be by chance, and 90% of the 442 that the published tables have too. On pairs of which both whales are in their tracks the rank is -0.47 (widened -0.55 to -0.36) and the depth in the same minute +0.39 (widened 0.08 to 0.83). Beyond strangers it stays open, +0.12 (widened -0.28 to 0.48).
+- **The deepest whales are doubtful.** 13 of 836 have a middle depth beyond 800 m, four of them beyond 868 m, the floor at the lander. In these four the echo comes from 2.7 to 4.5 degrees higher than its delay asks for. For the middle half of all whales that is -0.7 to 0.5 degrees, and for the nine between 800 and 868 m it is +1.8 in the middle. So delay and height do not fit each other there, and such a depth can be far off. We do not know the floor under the whales; some may be right. Without the four the depth in the same minute is +0.42 (widened 0.13 to 0.80) and beyond strangers +0.11 (widened -0.25 to 0.46), without all 13 it is +0.38 (widened 0.10 to 0.68) and +0.08 (widened -0.30 to 0.38). No verdict changes. `python3 deep.py` prints this ([output](outputs/deep.txt)).
 
 ## What both programs share
 
