@@ -75,14 +75,14 @@ The [plan of T-1530](../call-memory-plan.md#predictions) calls P4 **supported** 
 
 | | Fitted gain | p | Held-out gain | By the old plan |
 | --- | ---: | ---: | ---: | --- |
-| Published, our rule | +.007 | .31 | +.009 | Not shown |
+| Published, our rule | +.007 | .31 | +.009, p .017 | Not shown |
 | Listed types, files as they are | +.012 | .0125 | −.004, p .70 | Supported, unconfirmed |
 | Second list, files as they are | +.015 | .035 | +.010, p .32 | Not shown |
 | **Listed types, numbers renewed** | +.014 | .010 | +.007 (−.009 to +.021), p .43 | Supported |
 | Listed types, by conversation | +.012 | .032 | +.005, p .52 | Not shown |
 
-- **The answer turns with the reading and the list.** The gains are alike, +.012 to +.015, and p lies on both sides of the limit.
-- **It is no evidence of an answer between whales.** The plan of T-1530 said before any score that a hit could be a shared mood: in made-up worlds without any effect of others but with a common mood, the test found a pull in 3 of 24. T-1560 shows that whales of one episode do share kinds. The gain on held-out dates cannot be told from zero in any reading, and the dates are spent.
+- **The answer turns with the reading and the list.** The fitted gains of the four new rows are alike, +.012 to +.015, and p lies on both sides of the limit.
+- **It is no evidence of an answer between whales.** The plan of T-1530 said before any score that a hit could be a shared mood: in made-up worlds without any effect of others but with a common mood, the test found a pull in 3 of 24. T-1560 shows that whales of one episode do share kinds. With the listed types the gain on held-out dates cannot be told from zero in any of the four rows, and the dates are spent.
 
 ### Checks
 
