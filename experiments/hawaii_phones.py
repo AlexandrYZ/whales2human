@@ -5,6 +5,7 @@ Looked at after the result of hawaii_center.py, to check a point raised by
 
   hawaii_phones.py files FOLDER OUT [filename ...]   whole FLACs -> two tables
   hawaii_phones.py dates FOLDER OUT                  first 20 MB of 33 FLACs -> one table
+  hawaii_phones.py july16 FOLDER                     the three July 16 FLACs -> delay at 500 kHz, bursts
   hawaii_phones.py summary                           the numbers of the page, from the tables
 """
 
@@ -102,6 +103,31 @@ def start(path, row):
     return [row["file"], row["generation"], len(x), int(q.sum()), *levels, *front, other or "none"]
 
 
+def july16(folder, row):
+    """Exact delay from phone 2 to 3 in the near-zero matches, and what 1 and 2 carry of the bursts on 3."""
+    got = measure(read(folder / row["filename"]), row, True)["calls"]
+    y = np.concatenate([32768 * v[:3].astype("f4") for v in stream(folder / row["filename"], "low")], axis=1)
+    s = np.concatenate([products(v.astype(float)) for v in np.split(y, 60, axis=1)])[100:5900]
+    loud = np.sqrt(s[:, 2, 2])
+    burst = s[loud > 10 * np.median(loud)]
+    b = burst.sum(axis=0)
+    typical = np.median(burst[:, :, 2] / burst[:, 2, 2, None], axis=0)
+    delays = []
+    for t, m, *_, answer, _ in got:
+        if answer != "zero":
+            continue
+        at = 5 * (t + m) + 2
+        x, z = y[1, at - 125 : at + 275].astype(float), y[2, at - 185 : at + 335].astype(float)
+        e = np.cumsum(np.r_[0.0, z * z])
+        c = abs(np.correlate(z, x, "valid")) / np.sqrt(e[400:] - e[:-400])
+        i = min(max(int(c.argmax()), 1), 119)
+        u, v, w = c[i - 1 : i + 2]
+        delays.append(2 * (i - 60 + 0.5 * (u - w) / (u - 2 * v + w)))
+    print(row["filename"], len(delays), "near-zero matches, delay in us, percentiles 5 25 50 75 95:", np.percentile(delays, [5, 25, 50, 75, 95]).round(1))
+    for i in (0, 1):
+        print(f"  {len(burst)} burst cells on phone 3: phone {i + 1} carries {typical[i]:.3f} in the typical cell, {b[i, 2] / b[2, 2]:.3f} over all together", flush=True)
+
+
 def table(name):
     return list(csv.DictReader((HERE / name).open(), delimiter="\t"))
 
@@ -133,6 +159,12 @@ def summary():
         print(f"{k}: of {len(zero)} near-zero matches left", sum(r[k] == "zero" for r in zero), end="; ")
         print("near zero in all tests", sum(r[k] == "zero" for r in july), end="; ")
         print("spacing", sum(r["phone3"] == "line" for r in july), "->", sum(r[k] == "line" for r in july))
+    other = [r for r in july if r["phone3"] != "zero" and abs(float(r["size3"])) < 0.2]
+    print("Pulse missing, another answer:", len(other), "copy of 2 on 3, median by minute:", [round(float(np.median([float(r["size3_at_zero"]) for r in other if r["file"] == f])), 2) for f in sorted({r["file"] for r in other})])
+    made = [float(r["size3_at_zero"]) for r in july if r["off15"] == "zero" and r["phone3"] != "zero"]
+    print("New near-zero matches after 15%:", len(made), "copy before:", min(made), "to", max(made))
+    print("Matches on the spacing, median size on phone 3:", np.median([abs(float(r["size3"])) for r in july if r["phone3"] == "line"]).round(2))
+    print("Pulse on phone 1 upright, by date:", {d: f"{sum(float(r['size1']) > 0 for r in tests if r['file'][9:13] == d)} of {sum(r['file'][9:13] == d for r in tests)}" for d in sorted({r["file"][9:13] for r in tests})})
     pilot = "1705_20171028_204027_033.flac"
     fine = [r for r in tests if r["file"][5:11] in ("201709", "201710")]
     print("October pilot, spacing before and after 15%:", [sum(r[k] == "line" for r in fine if r["file"] == pilot) for k in ("phone3", "off15")])
@@ -167,6 +199,10 @@ if __name__ == "__main__":
     elif mode == "dates":
         lines = [start(args[0] / r["file"], r) for r in table("hawaii-phones-dates.tsv")]
         append(args[1] / "hawaii-phones-dates.tsv", DATES, lines)
+    elif mode == "july16":
+        for r in manifest():
+            if r["filename"][5:13] == "20170716":
+                july16(args[0], r)
     elif mode == "summary":
         summary()
     else:

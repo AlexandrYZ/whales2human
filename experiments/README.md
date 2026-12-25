@@ -14652,7 +14652,7 @@ band, the quiet warning fires on 0 and 4 files out of 12 per date.
 The optional earlier-file check does not count toward either date.
 
 **Phone levels, added after the result.** This check needs no audio.
-It prints the numbers of [the section on faulty phones](../theories/current/hawaii-center.md#found-after-the-result-two-front-phones-were-faulty)
+It prints most numbers of [the section on faulty phones](../theories/current/hawaii-center.md#found-after-the-result-faulty-front-phones)
 from the three tables:
 
 ```bash
@@ -14674,14 +14674,17 @@ done
 python3 -I experiments/hawaii_phones.py files "$D" "$D"
 python3 -I experiments/hawaii_phones.py dates "$D/start" "$D"
 for t in hawaii-phones hawaii-phones-tests hawaii-phones-dates; do diff "$D/$t.tsv" "experiments/$t.tsv"; done
+python3 -I experiments/hawaii_phones.py july16 "$D"
 ```
 
-Expect no difference, or only in a last digit. The tables hold levels,
+Expect no difference, or only in a last digit. The last command prints
+the delay at 500 kHz and the shares in the bursts. The tables hold levels,
 delays in microseconds and answers, no audio. In the table of tests
 `phone3` and `phone5` are the frozen answers (`line` is the spacing),
-`size1`, `size3` and `size3_at_zero` are shares of the pulse on phone 2,
-and the last four columns are the answer on phone 3 after 10, 15 or
-20% of phone 2 is taken off, or 15% of it 50 ms too late.
+`size1`, `size3` and `size3_at_zero` are shares of the pulse on phone 2
+(a minus means upside down), and the last four columns are the answer
+on phone 3 after 10, 15 or 20% of phone 2 is taken off, or 15% of it
+50 ms too late.
 
 ## BOMBYX two gaps
 
