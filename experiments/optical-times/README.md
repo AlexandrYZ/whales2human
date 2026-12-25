@@ -4,6 +4,8 @@
 
 The recovered delays also expose a limitation of the geometry check. In the released calculation the second 10 cm test is mathematically implied by the first. A consistent set of delays can still be physically impossible for a single wave. See [the geometry](#what-the-two-geometry-checks-measure).
 
+**Which part of the sound sets the direction?** In [a separate check of the recovered delays](direction.md), changing only the later part of an arrival can move the fitted direction while the start stays identical. [Code](lock.py) · [Counts](lock.txt).
+
 [Full plan, changes and prior knowledge](plan.md) · [Program](audit.py) · [All counters](audit.txt) · [Source ledger](../../SOURCES.md#s130-mauritius-sparring)
 
 ## Repeat from source
