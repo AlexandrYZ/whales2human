@@ -54145,10 +54145,12 @@ python3 recount.py score
 ```sh
 python3 listen.py files files.json            # names, sizes and MD5, checked against the list of #2069
 python3 listen.py run files.json OUT 8        # 8 processes, about 10 GB in OUT. Add names of recorders to take only these
-python3 place.py lean OUT                     # how far each recorder leans. The result stands in recorders.csv
+python3 place.py arms OUT                     # the lengths of the three arms of each recorder
+python3 place.py lean OUT                     # how far each recorder leans. Both results stand in recorders.csv
 python3 tables.py files.json OUT 8 CLICKS     # the tables, and with a folder CLICKS every single click (needs pyarrow)
 python3 days.py HourlyPresenceSpreadsheets.zip   # sperm whales or others, day by day. The zip is JASCO's, 1.4 MB, see the docstring
 python3 check.py clicks OUT                   # are the clicks those of #2069?
+python3 planted.py OUT                        # are whales found again that we put into the recordings of others?
 ```
 
 No step needs a decision by hand. The lean follows a [fixed rule](whale-minutes/recount-plan.md#what-changes-and-what-does-not).
