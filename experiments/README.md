@@ -221,6 +221,15 @@ forecasts, outcome and errors. The post hoc coverage check should
 report 52, 54, 27, 30 and 48 usable windows and 12 complete cases.
 
 
+## T-2728 · Joint cue controls
+
+[Result](../theories/current/joint-cue-controls.md) · [Plan](joint-cue-controls/plan.md) · [Inputs and commands](joint-cue-controls/README.md#replay)
+
+Run `python3 -I experiments/joint-cue-controls/check.py` with NumPy.
+Expect `OK`. The full replay checks synthetic signals and the same
+twenty [S01](../SOURCES.md#s01-dominica-dialogues) studies as T-2103.
+On seven dates, three exact joint tests cannot reach 1/420.
+
 ## T-2557 · Late arrivals on two tags
 
 [Replay instructions and result](../theories/failed/echo-ridges.md#replay) · [Plan](echo-ridges/plan.md) · [Code](echo-ridges/replay.py)
@@ -3216,6 +3225,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-2436 · Does the ending rule need a listener?](ending-without-listener/README.md)
 
+[W01 · Which Dominica calls count twice?](second-view/README.md)
+
 [T-1833 · The beat of hunting clicks through a silence](silent-beat/README.md)
 
 [T-1794 · Calls broken off and started again](slips/README.md)
@@ -4292,7 +4303,7 @@ The optional [cutoff check](../tools/cutoff-check.md) shows whether a forecast c
 
 The [Dominica dialogue file](../SOURCES.md#s01-dominica-dialogues) has 13 dates. Its development dates are 2014-04-16, 2014-04-24, 2014-04-29, 2015-03-02, 2015-03-19, 2015-03-26 and 2015-03-31. The six remaining dates from 2015-04-01 onward have already been scored. [F04](../theories/failed/dive-state.md) preserves the result. They cannot provide another unseen test. Do not select settings on them.
 
-One event can appear on multiple tags. W01 keeps the first view of equal-length Dominica or May sequences whose gaps differ by less than 2 ms on different recorders that day. A study assigning calls to wearers must instead exclude disputed credits. Never count multiple views as independent evidence. The dialogue table is a partial annotation. An empty interval cannot establish silence.
+One event can appear on multiple tags. W01 keeps the first view of equal-length Dominica or May sequences whose gaps differ by less than 2 ms on different recorders that day. This misses second views with a click marked further away ([recount](second-view/README.md)). A study assigning calls to wearers must instead exclude disputed credits. Never count multiple views as independent evidence. The dialogue table is a partial annotation. An empty interval cannot establish silence.
 
 [T-207 · First interval and preceding wearer motion](translator/README.md) reproduces the date splits and conflicting assignments from S19A, S01 and S06. The already scored dates remain exploratory.
 
@@ -45061,6 +45072,28 @@ For the descriptive support check, group the scored rows returned by
 containing both dense values. An unseen cell has no equal keys on any
 other tag. No outside data or fitted quantities enter this check.
 
+## Whose past foretells the course
+
+[Page](../discoveries/own-course.md). [Plan](who/way-plan.md). Four minutes with Python 3.11, numpy and matplotlib, without the audio:
+
+```sh
+cd experiments/who
+G="georges2022 georges2023 georges2024 jordan2023 wilkinson2024 basin2023"
+python3 way.py score $G
+python3 way.py score 2023 2024
+python3 way_after.py $G
+python3 way_after.py 2023 2024
+python3 way_break.py $G
+python3 way_break.py 2023 2024
+python3 way_noise.py $G
+python3 way_noise.py 2023 2024
+python3 way_edge.py                 # after the reviews: other seeds, one week less, plain counts
+python3 way_width.py                # after #2716: intervals made for few weeks
+python3 way_figure.py way.png
+```
+
+The first two scores are the planned tests. Expect for another whale **+0.27 (+0.00 to +0.53)** ([output](who/way-inside.txt)) and **+0.21 (+0.04 to +0.37)** ([output](who/way-entrance.txt)). Both together: [output](who/way-both.txt). These intervals are too narrow. `way_width.py` widens them: expect **-0.142 to +0.667** and **-0.006 to +0.411**, and both together +0.057 to +0.422 ([output](who/way-width.txt)). The tables of spacings come from [the pace](#whose-past-foretells-the-pace), the directions from [the Gulf of Maine](#course-inside-the-gulf-of-maine). No step needs a manual decision.
+
 ## MBARC_FLIP 4-HARP archive feasibility audit (SMBARC)
 
 [#1207](https://github.com/DenisSergeevitch/whales2human/pull/1207) · [exploratory plan](mbarc-flip-audit-plan.md) · [report](../theories/failed/mbarc-flip-array.md) · [core checksums](mbarc-flip-audit.sha256) (53 unmodified GCS files/slices, 165.53 MB) · [optional FLIP07-1N LTSA checksums](mbarc-flip-ltsa.sha256) (7 unmodified files, 401.40 MB). Requires Python 3.11+ with `numpy` and `scipy`, plus `flac` (or `ffmpeg`) on `PATH` to decode mid-file FLAC byte-range slices bit-for-bit without modifying files on disk.
@@ -49036,26 +49069,6 @@ A separate local pass checked contiguity, selected A by time
 inequalities, enumerated eligible control rows directly and used
 rational weights. It reproduced all 107 match lists, outcomes,
 four primary contrasts and both device tables.
-
-## Null sensitivity
-
-[T-2818](../theories/current/which-no.md) · [plan and amendments](null-sensitivity/plan.md) · [expected output](null-sensitivity/output.txt) · choices for each test in `null-sensitivity/notes-*.md`. Runs ten published programs unedited. Needs NumPy, SciPy, pandas and rdata (run with 2.5.3, 1.18.1, 3.0.5 and 1.1.0 on Python 3.13). No manual steps.
-Inputs go in `data/` under the names in [inputs.sha256](null-sensitivity/inputs.sha256): [S01](../SOURCES.md#s01-dominica-dialogues), [S06](../SOURCES.md#s06-depth-and-posture), [S19A](../SOURCES.md#s19a-retagged-deployment), [S58B](../SOURCES.md#s58b-spectral-labels), [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) and `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), which has no licence and must not be shared. Run from the repository root.
-
-```sh
-sh experiments/null-sensitivity/layout.sh
-export OPENBLAS_NUM_THREADS=1 W2H_REPO=$PWD W2H_DATA=$PWD/data W2H_REV=$PWD/rev
-cd experiments/null-sensitivity; mkdir -p res
-for t in a1 a2 a3 a4 a5 a6 a7 a8 b1 b2; do python $t.py; done           # published numbers and the checks of the wrapper
-for t in a1 a2 a3 a4 a5 a6 a7 a8 b1 b2; do python jobs.py $t 4; done
-for t in a2 a5 a6 a7; do python jobs.py $t 4 extend; done
-for t in a1 a2 a3 a4 a5 a6 a7 a8 b1 b2; do W2H_HALF=1 python jobs.py $t 4; done
-python extra.py 4
-mkdir -p check; for t in a2 a6 b1; do for c in zero q1m1 q.5m1 q1m4 real; do python check.py $t $c 300 1e9; done; done; (cd check; python ../check_summary.py)
-python report.py; python table.py; python half.py
-```
-
-On four cores the scoring takes about eight hours, `a7` alone two. A stopped run goes on where it was. The first loop gives the ten published numbers, for example **−4.866237** for `b1`. The scores of single worlds are not in the repository, the counts are in [output.txt](null-sensitivity/output.txt).
 
 ## Frog control
 
@@ -54268,6 +54281,7 @@ awk -F, -f $D/recount.awk $IN/Haifa_annotations.csv                      # recou
 
 Expect `quick even five, before the first feeding dive: BELOW`, `25 of 2326 calls`, and `quick opening, before the first feeding dive: ABOVE`, `178 of 2326 calls`. The second vote decides nothing, see the page. Fixed seeds, no manual step. Every program but `check.py` and the awk count stops if an input has another SHA-256.
 
+## Accepted findings, again
 
 ## Spoken ships
 
@@ -54532,3 +54546,53 @@ python3 -I $E/corrections.py $E/leaps.py $D trial 400
 
 Expect `chances  191 days 20  started 0.115  expected 0.107` and `VERDICT NO`. The score takes seconds, made-up worlds some minutes. Fixed seeds, no manual step. `after.txt` prints 7 of 8 for groups noted by two teams, which counts three events twice. Use the 4 of 5 of `corrections.txt`.
 
+## T-2642 Largest hidden effect
+
+[Result](../theories/current/largest-hidden-effect.md) · [plan](largest-hidden-effect/plan.md) · [program](largest-hidden-effect/limit.py), [output](largest-hidden-effect/output.txt), [counts before the score](largest-hidden-effect/structure.txt), [trial on planted answers](largest-hidden-effect/made-up.txt), [the same with more dates](largest-hidden-effect/more.txt) · [second count](largest-hidden-effect/check.py), [output](largest-hidden-effect/check.txt) · [after the score](largest-hidden-effect/after.py), [output](largest-hidden-effect/after.txt) · [review](largest-hidden-effect/review_check.py), [output](largest-hidden-effect/review_check.txt), [its made-up whales](largest-hidden-effect/review_artefact.py), [output](largest-hidden-effect/review_artefact.txt) · [after review](largest-hidden-effect/after_review.py), [output](largest-hidden-effect/after_review.txt).
+
+Python 3.11 or later with NumPy and SciPy (run with 2.5.5 and 1.18.1). Take the table of [S19A](../SOURCES.md#s19a-retagged-deployment) as `S19A.csv`, the `prh` files of its 22 tags without sw16_133b from [S06](../SOURCES.md#s06-depth-and-posture) in the folder `S06`, and `sw16_133bprh13.mat` in `S06-133b`, all outside the repository in a folder `D`. Hashes are in [inputs.sha256](inputs.sha256).
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/largest-hidden-effect
+python3 -I $E/limit.py structure "$D/S19A.csv" "$D/S06"
+python3 -I $E/limit.py made-up "$D/S19A.csv" "$D/S06" 200
+python3 -I $E/limit.py more "$D/S19A.csv" "$D/S06" 100
+python3 -I $E/limit.py score "$D/S19A.csv" "$D/S06"
+python3 -I $E/check.py "$D/S19A.csv" "$D/S06"
+python3 -I $E/after.py "$D/S19A.csv" "$D/S06" 100
+python3 -I $E/review_check.py "$D/S19A.csv" "$D/S06" "$D/S06-133b"
+python3 -I $E/review_artefact.py "$D/S19A.csv" "$D/S06" 100
+python3 -I $E/after_review.py "$D/S19A.csv" "$D/S06"
+python3 -I $E/from_note.py "$D/S19A.csv" "$D/S06"     # turns and effort from the step list in the plan's notes: 150 / 88.6 and 135 / 63.6
+```
+
+Expect from `score`: `UPPER LIMIT 0.72: a doubling is excluded` for going down, `UPPER LIMIT inf` for coming up, `UPPER LIMIT 3.45` for turns and `UPPER LIMIT 5.30: the recordings cannot tell. Rise shown: yes` for effort. The page withdraws that rise. `made-up` takes about 20 minutes, `more`, `after.py` and `review_artefact.py` some minutes each, the rest under a minute. Fixed seeds, no manual step.
+
+[T-2725](../discoveries/accepted-again.md) scores two findings of @abarsegov again. [Plan](accepted-again/plan.md) · [amendments](accepted-again/amendment.md) · [notes on part 1](accepted-again/course/notes.md) · [on part 2](accepted-again/hour/notes.md). Python 3.13 with numpy, scipy and soundfile.
+
+Part 2 needs only committed tables:
+
+```sh
+python3 experiments/accepted-again/hour/again.py --reproduce   # seconds, the published numbers
+python3 experiments/accepted-again/hour/gate.py --repair       # 3 minutes, made-up worlds
+python3 experiments/accepted-again/hour/again.py --score       # half a minute
+(cd experiments/accepted-again/hour && python3 half.py)        # after the score
+(cd experiments/accepted-again && python3 widen.py)            # after the score, a minute: wider intervals
+```
+
+Part 1 reads 10 GB of audio into folders outside the repository, here `$A` (sound) and `$C` (clicks). About half an hour, then 15 to 25 minutes for the made-up worlds.
+
+```sh
+cd experiments/accepted-again/course
+python3 fetch.py ../../adeon/test-files.csv $A/705 --match ble/adeon_ble_amar705
+python3 clicks.py ../../adeon/test-files.csv $A/705 $C/705 --match ble/adeon_ble_amar705
+python3 geometry.py $C/705 geometry-amar705.json --recorder AMAR705
+python3 gate_audio.py $A/705 $C/705 geometry-amar705.json
+python3 gate_tracks.py $C/705 geometry-amar705.json --recorder AMAR705
+python3 score.py $C/705 geometry-amar705.json --recorder AMAR705 --sensitivities --out pairs-amar705.csv
+python3 compare.py pairs-amar705.csv $C/705 geometry-amar705.json --recorder AMAR705
+python3 after.py $C/705 geometry-amar705.json --recorder AMAR705
+```
+
+The commands for 2017-2018 and for the ten full days are in the [notes](accepted-again/course/notes.md). Expected: [score](accepted-again/course/score-amar705.txt), [2017-2018](accepted-again/course/score-season.txt), [ten days](accepted-again/course/score-ten-days.txt), [comparison](accepted-again/course/compare.txt), [after](accepted-again/course/after.txt), [part 2](accepted-again/hour/score.txt).
