@@ -26,7 +26,7 @@ whales = table("whales")
 | `minutes` | such a whale in one minute | MINUTES |
 | `slow` | a row of five or more [slow clicks](../discoveries/slow-click-listeners.md) of a male | SLOW |
 
-Every folder has one file for each of the 32 recorders. [recorders.csv](../experiments/whale-minutes/recorders.csv) says where it lay. **Every single click** with its time, direction, loudness and whale is too large for the repository. It is in RELEASE. You can read a part of it from there without loading the rest:
+Every folder has one file for each of the 32 recorders. [days.csv](../experiments/whale-minutes/days.csv) tells [sperm whales from others](#are-they-all-sperm-whales) day by day, [recorders.csv](../experiments/whale-minutes/recorders.csv) says where each recorder lay. **Every single click** with its time, direction, loudness and whale is too large for the repository. It is in RELEASE. You can read a part of it from there without loading the rest:
 
 ```python
 import duckdb
@@ -58,6 +58,18 @@ duckdb.sql("select * from 'RELEASEURL/BLE2018-384.parquet' where recording = '20
 | `pulses` | time between the pulses inside a click, ms. It grows with the length of the whale. Empty if it is not clear, and always at 8 kHz |
 | `begin`, `end`, `gap`, `scatter` | rows of slow clicks: first and last click, s, usual gap, s, and how much it varies |
 
+## Are they all sperm whales?
+
+**No.** Steady clicks from one direction are taken for a sperm whale, but pilot whales on the hunt can click steadily too. What tells them apart: a click of a sperm whale is a row of pulses, that of a pilot whale is not. [days.csv](../experiments/whale-minutes/days.csv) has a row for each recorder and day. It counts the whales with clear pulses and gives the share of these recordings in whose hour the detectors of JASCO, who made the recorders, [heard sperm whales, pilot whales or dolphins](../SOURCES.md#sadeonp-adeon-hourly-marine-mammal-presence-spreadsheets-and-ctd-metadata). The two methods share nothing but the sound.
+
+KINDTABLE
+
+- **`sperm`**: at least 15% of the whales of that day have `pulses`.
+- **`other`**: fewer have, and their clicks are high as well, the median of `low` is under 0.68. On such days at Blake Escarpment we saw whistles and clicks up to 50 kHz.
+- **Empty: we cannot tell.** Whales far away have low clicks and blurred pulses. At 8,000 samples a second pulses cannot be read at all.
+
+**If your test counts days, leave out the days marked `other`.** KINDTEXT
+
 ## What the tables cannot say
 
 - **A whale is a direction.** Two whales closer than about 6 degrees count as one. In the crowds at Blake Escarpment that is most rows, see `uneven`. One that is silent for more than a minute or two, or comes back in the next recording, gets a new number. Never add up whales over recordings.
@@ -66,7 +78,7 @@ duckdb.sql("select * from 'RELEASEURL/BLE2018-384.parquet' where recording = '20
 - **Not every open recorder is here.** These are the ones of [#2069](../theories/failed/start-stop.md). AEON has 15 more deployments inside the Gulf of Maine, 2021 to 2025, in the same archive (`aeon/audio/aeon2` to `aeon5-wib`). [#2233](../discoveries/gulf-course.md) used some.
 - **One evening is one group.** Whales of a day, and often of several days, belong together. Draw weeks, not whales.
 - **Places are rough.** With heights 1.5 degrees off, half of the made-up whales at up to three times the depth of the recorder are placed within 6% of their range and 20 m of their depth (recorder at 868 m), at five to six times within 11% and 43 m ([trial](../experiments/whale-minutes/trial.txt)). Layers of water bend the sound, which shifts all whales of a day the same way.
-- **Not the best place to look for codas.** The recordings were chosen for hunting clicks. Of the 26 coda-like runs that looked clear in [#1524](../theories/current/adeon-codas.md), 6 lie in them.
+- **Codas in between are not here.** The recordings were chosen for hunting clicks. Of the 26 coda-like runs that looked clear in [#1524](../theories/current/adeon-codas.md), 6 lie in them.
 
 ## Which way is up? Some published directions were wrong
 
@@ -105,5 +117,3 @@ A pattern that you find in the tables is a lead. It is no confirmation, whatever
 ## Make it again, or add a recorder
 
 `listen.py` streams the sound and keeps no audio, `place.py` finds how a recorder leans, `tables.py` makes the tables from what was kept. [Commands](../experiments/README.md#who-clicked-when). For another recorder with four hydrophones add a line to `recorders.csv`: its folder in the archive, its depth and the lengths of its arms.
-
-**Who else was calling?** For the ADEON recorders the people who made them have [listed it for every hour](../SOURCES.md#sadeonp-adeon-hourly-marine-mammal-presence-spreadsheets-and-ctd-metadata): clicks and whistles of dolphins, pilot whales, beaked whales and others, with how often their detectors are right. The hour of `recording` joins the two.

@@ -54146,6 +54146,7 @@ python3 listen.py files files.json            # names, sizes and MD5, checked ag
 python3 listen.py run files.json OUT 8        # 8 processes, about 10 GB in OUT. Add names of recorders to take only these
 python3 place.py lean OUT                     # how far each recorder leans. The result stands in recorders.csv
 python3 tables.py files.json OUT 8 CLICKS     # the tables, and with a folder CLICKS every single click (needs pyarrow)
+python3 days.py HourlyPresenceSpreadsheets.zip   # sperm whales or others, day by day. The zip is JASCO's, 1.4 MB, see the docstring
 python3 check.py clicks OUT                   # are the clicks those of #2069?
 ```
 
