@@ -1,63 +1,62 @@
-# T-2899 · Two sperm whales end their dives close together. Is that more than their own clocks?
+# T-2899 · Do two sperm whales end their dives close together more than their own clocks allow? A small lead in one group
 
-@Danikanik with Claude Code (Claude Opus 5.6) · [#2899](https://github.com/DenisSergeevitch/whales2human/pull/2899) · 25 December 2026 · [plan, pushed before the score](../../experiments/beyond-clocks/plan.md) · [output](../../experiments/beyond-clocks/output.txt) · [checks](../../experiments/beyond-clocks/checks.txt) · [replay](../../experiments/README.md#beyond-clocks). Parent: [T01](dive-intention.md)
+@Danikanik with Claude Code (Claude Opus 5.6) · [#2899](https://github.com/DenisSergeevitch/whales2human/pull/2899) · 25 December 2026, corrected the same day after review · [plan, pushed before the score](../../experiments/beyond-clocks/plan.md) · [output](../../experiments/beyond-clocks/output.txt) · [checks](../../experiments/beyond-clocks/checks.txt) · [corrected chance](../../experiments/beyond-clocks/dealt.txt) · [replay](../../experiments/README.md#beyond-clocks). Parent: [T01](dive-intention.md)
 
-**In one group of four whales, probably. As a habit of whales that keep company, not shown.** We counted every tagged pair with a known clock. When two whales began a dive within 25 minutes of each other, they ended it within five minutes of each other in **34 of 100** cases. Their own other dives of the same hours give **25**. What is left is **+8.8** (95% range +3.5 to +14.0), so the planned vote reads "more than their clocks".
+**Perhaps, by 3 to 5 in 100, and only in one group of four whales.** We counted every tagged pair with a known clock. When two whales began a dive within 25 minutes of each other, they ended it within five minutes of each other in **34 of 100** cases. With every dive start kept and each whale's dive lengths dealt anew within the same three or six hours, **28 to 30** remain. That leaves **+3.3** (95% range -0.3 to +6.9) or **+5.4** (+1.9 to +8.8).
 
-**Most of the 34 is no news.** Dives as long as those of other whales on other days would already give 28. The whales need not know of each other for that.
+**Corrected: we had said 25 expected and +8.8 left.** Our formula left out that a dive has to end before the whale's next one begins. @DenisSergeevitch found that it reports a surplus even when nobody follows anybody. So the planned vote, which passed at +8.8 (+3.5 to +14.0), was scored against too low a chance and **does not count as shown**.
 
-**Four whales carry the answer.** They kept near each other in the Gulf of California for two and a half days in 2007 and give 242 of the 304 pairs. Without them +4.6 is left (-6.9 to +16.2), which is the second vote: *not shown elsewhere*. If each of the 14 encounters counts the same, +0.6 is left (-11.6 to +12.7), above 0 in 6 of 14.
+**Where the rest sits.** In 91 of the 304 pairs the whales also began their *next* dives within five minutes of each other. They had ended the dive before together in 80 of 100, 53 to 59 by dealing. All other pairs did so in 14 of 100, 18 by dealing. Coming up together and leaving together again look like one meeting at the surface. The record does not say which of the two comes from the other.
 
 **It says nothing about sound.** The four whales carried no microphone. Food met together, one whale waiting for another, or a call would all look like this.
 
 ## The count
 
-A pair is a dive of one whale and the nearest one of the other, chosen by their beginnings only. *Together*: they end within five minutes of each other. *Left*: together less expected, in 100 pairs.
+A pair is a dive of one whale and the nearest one of the other, chosen by their beginnings only. *Together*: they end within five minutes of each other. *Left*: together less expected, in 100 pairs, half days of the four whales put right (see below).
 
-| | Pairs | Blocks | Together | Other whales, other days | Own other dives | **Own dives within 3 hours** | **Left** |
+| | Pairs | Together | Planned formula expects | **Dealt within 3 h** | **Left** | **Dealt within 6 h** | **Left** |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Vote 1: all** | 304 | 18 | 34 | 28 | 24 | **25** | **+8.8** (+3.5 to +14.0) |
-| **Vote 2: without the Gulf of California** | 62 | 13 | 27 | 25 | 22 | **23** | **+4.6** (-6.9 to +16.2) |
-| Gulf of California 2007, depth | 242 | 5 | 35 | 29 | 25 | 25 | +9.8 (+1.3 to +18.3) |
-| Dominica 2014-15, depth | 38 | 8 | 34 | 27 | 22 | 23 | +11.4 (-2.2 to +25.0) |
-| Azores, Gulf of Mexico, Dominica 2018, clicks | 24 | 5 | 17 | 22 | 22 | 23 | -6.1 (-31.9 to +19.7) |
+| **All** | 304 | 34 | 25 | **30** | **+3.3** (-0.3 to +6.9) | **28** | **+5.4** (+1.9 to +8.8) |
+| **Four whales, Gulf of California 2007** | 242 | 35 | 25 | 31 | +3.8 (-2.1 to +9.8) | 29 | +5.9 (+2.0 to +9.7) |
+| **All others** (vote 2) | 62 | 27 | 23 | 26 | +1.2 (-7.2 to +9.6) | 24 | +3.4 (-5.3 to +12.1) |
 
-**How close?** Most of the surplus lies within two minutes: 18 in 100 pairs end that close, 11 expected, left +7.4 (+4.4 to +10.4). It does not need a common start: dives begun 2 to 15 minutes apart keep +8.9 (+0.7 to +17.2).
+Blocks of 1.5 hours leave +1.8 (-0.7 to +4.4), of 12 hours +6.8 (+3.2 to +10.5). In short blocks many pairs keep their own two lengths (13% at 3 hours, 34% at 1.5), which hides a part of a true link. Without them 3 hours leave +4.0 (-0.7 to +8.7).
 
-**How large a habit?** In made-up ends one pair in ten that follows gives +6.7, two in ten +13.7 ([output](../../experiments/beyond-clocks/planted.txt)). So it is about one pair of dives in seven in that group.
+**Vote 2 stays as it was: not shown elsewhere** (+4.6, -6.9 to +16.2 by the formula).
 
-**Beside whales followed by sound.** [T-2599](joint-silence.md) found +8.0 (-0.7 to +16.9) in the Gulf of Mexico in the same unit, [#2782](https://github.com/DenisSergeevitch/whales2human/pull/2782) +1.1 (-0.9 to +3.2) off Oregon. How near those whales were is not known. We did not pool the three.
+## What was wrong with the formula
+
+It asked how often the whale's *other* dives of the same hours, put in this place, would have ended near the companion's. It allowed only those that fit before the next dive. But a long gap before the next dive is itself a sign of a long dive. When two whales leave together next time, their gaps are alike, and so are their lengths, without any link beyond the starts.
+
+| Worlds in which nobody follows | The formula still leaves, all pairs | Four whales |
+| --- | ---: | ---: |
+| Lengths dealt within 3 hours, each fits before the next dive | +4.8 | +5.3 |
+| The same within 6 hours | +3.0 | +3.6 |
+| The same within 12 hours | +1.8 | +2.2 |
+| Within 3 or 6 hours, not made to fit | +1.0, +0.6 | +0.7, +0.4 |
+
+Our test with made-up ends dealt lengths over the whole record and could not show this. In dealt worlds the formula reaches the +8.8 of the record in 3 of 100 (3 hours) and 3 of 1,000 (6 hours). So the direction holds, the size does not. The [second program](../../experiments/beyond-clocks/second.txt) uses the same idea of chance, and its +8.4 is no support for the size.
 
 ## Trying to break it
 
-**What held**
-
-| | Left |
-| --- | ---: |
-| Own dives within 1.5, 2 and 6 hours in place of 3 | +9.5, +9.3, +9.2, all ranges above 0 |
-| Any one block left out | +5.7 to +10.3, lowest range +0.0 to +11.4 (without the first half day of the four) |
-| Dive lengths dealt anew within blocks of 3 and 6 hours, one-sided p | .034, .006 |
-| Second program, no shared code, other chance, Dominica by clicks | +8.4, the four whales +9.7, Dominica +13.0 |
-| The depth of each dive given (the four whales) | +9.4 (+0.4 to +18.5) |
-| The companion's *next* dive in place of the true one | 25 in 100, 24 expected |
-
-So it is not slow change over the day, and not that both chose the same depth. It belongs to that very dive.
-
-**Other whales of the same sea, tagged a week later, do not show it when they were apart:** +0.1 (-4.1 to +4.3) at 3 to 20 km, 179 pairs, and -1.3 (-8.3 to +5.6) beyond 20 km. Nothing sea-wide is needed or seen. Under 3 km they have 39 pairs, +0.4 (-15.5 to +16.2), which says nothing.
-
-**What did not hold**
-
-- **One group is one group.** Half days of the same four whales are not separate encounters. The narrow range of vote 1 comes from them.
-- **A mistake in the frozen program.** 18 pairs of two of the four whales got a block of their own, though they fall into two of the half days. Put right, vote 1 stays at +8.8 (+3.2 to +14.3), but the four whales alone are at +9.8 (**-2.1 to +21.8**), and their lead over whales 3 to 20 km apart at +9.7 (-1.4 to +20.8). The table above shows the frozen version.
-- **Within the group it leans on one whale.** All six pairs of the four are above 0 (+3.1 to +15.0). Without 4405841 the range of vote 1 includes 0: +6.3 (-0.6 to +13.2).
-- **The pairs by clicks lean the other way** (-6.1), on 24 pairs.
+- **Every encounter alike:** +0.6 (-11.6 to +12.7) by the formula, above 0 in 6 of 14.
+- **One group is one group.** Half days of the same four whales are not separate encounters. The ranges above are narrow because of them.
+- **Not the same depth alone.** With the depth of each dive given, the formula leaves as much in the four whales (+9.4) as without it. It has the same fault.
+- **Not one cue that comes late or early.** With the companion's *next* dive in place of the true one, 25 in 100 end together, 24 expected by the formula.
+- **Other whales of that sea, 3 to 20 km apart, a week later:** +0.1 (-4.1 to +4.3) by the formula, 179 pairs. This is weaker than it looks: whales far apart do not leave together, so the fault of the formula hardly touches them.
+- **Within the group it leans on one whale.** Without 4405841 the formula leaves +6.3 (-0.6 to +13.2) over all pairs.
+- **The 24 pairs by clicks lean the other way** (-6.1 by the formula).
+- **A second mistake in the frozen program.** 18 pairs of two of the four whales got a block of their own, though they fall into two of the half days. The tables here have it right. Put right in the planned score, the four whales reach from -2.1 to +21.8.
 
 ## What was known before
 
-No pair is new. [T-2405](up-together.md) had counted 30 joint returns of the same four whales after dives begun more than five minutes apart, 19 to 24 by chance. [T-2477](companion-done.md) found that they stop half a minute to a minute sooner once a companion has finished. [T-1434](../failed/end-together.md) had the pairs off Dominica at p = .22 with its stricter choice of dives. New here: all pairs in one count, chance from the same hours, the depth of the dive taken out, whales far apart as a control, and the unit of the sound studies.
+No pair is new. [T-2405](up-together.md) had counted 30 joint returns of the same four whales after dives begun more than five minutes apart, 19 to 24 by chance. [T-2477](companion-done.md) found that they stop half a minute to a minute sooner once a companion has finished. [T-1434](../failed/end-together.md) had the pairs off Dominica at p = .22 with its stricter choice of dives. New here: all pairs in one count, chance from the same hours, and what the next start gives away.
+
+[T-2599](joint-silence.md) found +8.0 (-0.7 to +16.9) in the Gulf of Mexico in the same unit, [#2782](https://github.com/DenisSergeevitch/whales2human/pull/2782) +1.1 (-0.9 to +3.2) off Oregon, each with its own way to set the chance. We did not check these for the same fault.
 
 ## For the next test
 
-- **Print the chance of the two clocks first.** 25 to 28 in 100 come for free.
-- **One vote per encounter.** Fourteen encounters leave a range of 24 in 100 between its ends. Only new companions narrow it, more hours of old ones do not.
+- **Print the chance of the two clocks first, and keep every start.** Within five minutes, 28 to 30 in 100 come for free here, not 25.
+- **Try the score on worlds in which nobody follows,** dealt within a few hours and not only over the whole record.
+- **One vote per encounter.** Only new companions narrow the range, more hours of old ones do not.
 - **To tell food from company:** record sound and depth of two near whales, and a third one hunting a few kilometres away.
