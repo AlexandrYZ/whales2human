@@ -52697,7 +52697,7 @@ python3 -I experiments/hear_med_check.py $D/S782M/mediterranean_codas.csv
 python3 -I experiments/hear_med_posthoc.py --codas $D/S782M/mediterranean_codas.csv
 ```
 
-Expect 5,271 rows kept (line 4382 invalid, 19 duplicates), 1,755 test codas on 66 area-dates, `full rule 1284/1755 = 0.7316 [0.6929, 0.7732]`, count only 300, 13 of 20 large dates below 0.80, `-> BROKEN`. The recount prints the same counts and `BROKEN` for the primary and both area splits. The post hoc script (written after the result) prints 0.7668 in-sample on all rows and mean `codamax` 0.8405 on the test codas.
+Expect 5,271 rows kept (line 4382 invalid, 19 duplicates), 1,755 test codas on 66 area-dates, `full rule 1284/1755 = 0.7316 [0.6929, 0.7732]`, count only 300, 13 of 20 large dates below 0.80, `-> BROKEN`. The recount prints the same counts and `BROKEN` for the primary and both area splits; its block added post hoc after review prints S1 0.7476, S2 0.8447, the rhythm-close pairs 41/43, 43/46, 45/48 and `library-label codas only: 1284/1734 = 0.7405`. The post hoc script (written after the result) prints 0.7668 in-sample on all rows and mean `codamax` 0.8405 on the test codas.
 
 ## W01 previous-coda template against the counting rival
 

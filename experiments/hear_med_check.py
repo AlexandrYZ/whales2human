@@ -107,3 +107,29 @@ def score(tr, te, name):
 score(df[df.year <= 2009], df[df.year >= 2013], "primary <=2009 -> >=2013")
 score(df[df["loc"] == "BAL"], df[df["loc"] == "HEL"], "area BAL -> HEL")
 score(df[df["loc"] == "HEL"], df[df["loc"] == "BAL"], "area HEL -> BAL")
+
+# ---- POST HOC, added after the independent review (2026-12-25) ----
+print("\nPOST HOC after review")
+tr, te = df[df.year <= 2009], df[df.year >= 2013]
+score(tr[tr.codacontam == "clean"], te[te.codacontam == "clean"], "S1 clean only")
+score(tr, te[te.codamax >= 0.90], "S2 test codamax>=0.90")
+# P3 applicability rule of the plan, recomputed: same-n library pairs whose rhythm templates
+# differ by < 0.02 in every rhythm feature
+vc = tr["codatype"].value_counts()
+lib = list(vc[vc >= 20].index)
+nt = {t: tr.loc[tr.codatype == t, "n"].mode().iloc[0] for t in lib}
+mt = {t: X(tr[(tr.codatype == t) & (tr.n == nt[t])], nt[t], "rhythm").mean(0) for t in lib}
+pairs = sorted((a, b) for a in lib for b in lib if a < b and nt[a] == nt[b]
+               and np.all(np.abs(mt[a] - mt[b]) < 0.02))
+print("P3 rhythm-close pairs:", pairs)
+full, _ = predict(tr, te, "full")
+inlib = te.codatype.isin(lib)
+abst = full.isna()
+print("test codas with label outside library: %d; abstained: %d; abstained AND outside library: %d" % (
+    (~inlib).sum(), abst.sum(), (abst & ~inlib).sum()))
+print("library-label codas only: %d/%d = %.4f" % (
+    (full[inlib] == te.codatype[inlib]).sum(), inlib.sum(), (full[inlib] == te.codatype[inlib]).mean()))
+vd = te.groupby(["loc", "grpvar"])["date"].nunique()
+print("test visits spanning >1 date:", vd[vd > 1].to_dict())
+dv = te.groupby(["loc", "date"])["grpvar"].nunique()
+print("test dates holding >1 visit:", dv[dv > 1].to_dict())

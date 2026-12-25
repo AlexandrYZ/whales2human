@@ -11,7 +11,9 @@ tempo frozen on 2003–2009 Mediterranean codas assign the published type of
 **1,284 of 1,755** codas from 2013–2021 visits (**73.2%**, 95% date-bootstrap
 interval 69.3–77.3%), below the plan's break line of 80% and far below the
 90% bar that the Caribbean re-check ([#1948](https://github.com/DenisSergeevitch/whales2human/pull/1948))
-met. The rule still beats click count by a wide margin (+56.1 points, interval
+met. Like for like (post hoc after review): 74.0% of the 1,734 codas with a
+library label here, against 91.3% in #1948; 73.2% of all codas here, against
+89.9% there. The rule still beats click count by a wide margin (+56.1 points, interval
 +47.9 to +63.8), and tempo adds to rhythm (+27.9 points). Post hoc, the same
 recipe scores only 76.7% even on the codas it was fitted on, so the shortfall
 is not a change between years: the published Mediterranean types overlap more
@@ -40,9 +42,13 @@ looser key that does not include `file`; the plan's key is stricter.
 | --- | ---: | ---: | ---: | ---: |
 | Primary, ≤ 2009 → ≥ 2013 | 3,516 | 1,755 (BAL 1,427, HEL 328) | 66 | 23 |
 
-Test codas abstained (no library type with that click count): 11, all
-scored wrong. Test codas whose published label is not in the library (fewer
-than 20 training codas): 21, all necessarily wrong.
+Test codas whose published label is not in the library (fewer than 20
+training codas): 21, all necessarily wrong. The 11 abstained codas (no
+library type with that click count) are among these 21 (post hoc after
+review), so 21 codas, not 32, are wrong by construction. On the 1,734 codas
+with a library label the rule gets 1,284 = **0.7405** (post hoc after review;
+#1948's like-for-like Dominica figures are 0.9128 on library labels and
+0.8991 on all codas).
 
 ## Primary result (time split)
 
@@ -91,8 +97,15 @@ numpy, no shared code), reads the same file, and recomputes exclusions,
 templates, all four criteria and the verdict for the primary split and both
 area splits. It reproduces every count: invalid line 4382, 19 duplicates,
 1,284/794/300 of 1,755, P4 13 of 20 below, and BROKEN on all three splits.
-Its bootstrap draws differ, so lower bounds differ in the fourth decimal
-(0.6938 against 0.6929). See [check.txt](check.txt).
+Its bootstrap draws and percentile index differ, so lower bounds differ in
+the fourth decimal (0.6938 against 0.6929). See [check.txt](check.txt).
+
+As first committed, the recount did not recompute the P3 applicability
+rule (it assumed close pairs exist) and did not cover S1–S3. **Post hoc after
+review**, it now recomputes the rhythm-close pairs (41/43, 43/46, 45/48, the
+same as the scorer), S1 (0.7476, broken) and S2 (0.8447, qualified). S3, S5
+and the post hoc diagnostics are not recounted; none of them decides the
+verdict.
 
 ## Post hoc diagnostics (written after the planned result was seen)
 
@@ -115,11 +128,11 @@ and its exploratory Pacific year split gave 0.7376 on 10,544 S02 codas
 recipe miss). So
 the recipe reaches the Caribbean bar only in Dominica; in the Pacific (the
 basis of the transferred step) and now the Mediterranean it lands near 0.74.
-D3 says the source model itself assigns its own labels with an
-average probability of 0.84, below the 0.90 bar, so the published
-Mediterranean types are not sharply separated even by the model that made
-them. (D3 reads `codamax` as calibrated; that is the source's model, not
-checked here.)
+D3: the source model gives its own labels an average maximum probability of
+0.84, below the 0.90 bar. *If* those probabilities are calibrated, the
+published types overlap even under the model that made them. Calibration is
+not checked here, so this is a hint, not a finding (wording softened post hoc
+after review).
 
 ## Limits
 
@@ -133,11 +146,27 @@ checked here.)
   categories the way the Caribbean ones do.
 - The 0.90 and 0.80 lines were set for the Caribbean re-check. With 9 types of
   four clicks against Dominica's few, the Mediterranean task is harder; the
-  plan kept the same lines on purpose.
+  plan kept the same lines on purpose. "Broken" therefore means "misses the
+  bar that held in Dominica", not a threshold calibrated to this catalogue
+  (stated post hoc after review).
 - Codas, not whales, are the unit. Bootstrap clusters are area-dates (66 in
-  the test); visits (`grpvar`, 65) almost coincide with them.
+  the test); visits (`grpvar`, 65): one Balearic visit (52) spans two dates,
+  both in the test (post hoc after review). The same units and clans recur in
+  training and test years; this favours the rule.
+- P4's "eligible codas" was implemented as all test codas of a date,
+  including abstained and out-of-library ones (clarified post hoc). Excluding the
+  21 such codas could at most drop a date from the ≥ 30 set; with 13 of 20
+  dates below 0.80, including dates of 221 and 126 codas, P4 fails either way.
 - These dates were used before for timing questions (T-805, T-1925, T-2124,
-  T-2459 and others), never to choose a coda-type assignment rule.
+  T-2459 and others), never to choose a coda-type assignment rule. They are
+  not in [which recordings count](../README.md#which-recordings-count),
+  which covers the launch data.
+- Timeline: git shows the plan commit (`dfcabd9ea`) before the scorer and
+  results commit (`5daae04cc`) and the plan unchanged between them; git shows
+  order, not that nothing was run in between. The scorer was written after the
+  plan commit.
+- The Dominica (0.9775 in-sample) and Pacific (0.7376) comparators are quoted
+  from #1948, not recomputed here.
 
 ## Commands
 
