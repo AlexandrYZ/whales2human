@@ -6,7 +6,9 @@
 [replay, checks, sources](../../experiments/dive-transfer/README.md)
 
 **A depth forecast trained in the Gulf of California beat the running mean in
-both Japanese campaigns. A simple half blend did slightly better in both.**
+both Japanese campaigns. A simple half blend did slightly better in both.
+In Ogasawara both the latest dive alone and the mean of the latest two
+also beat the Gulf blend.**
 The improvement can disappear when the surrounding conditions change.
 Before crediting a companion with predicting depth, give the whale's own
 recent history a fair chance too. See the [listener guide](listener-summary.md).
@@ -45,6 +47,45 @@ These dates are now used. In Nemuro we give half to 18 July and half to
 26–27 July together. The latter two may be one animal. The match between
 archive 141 and paper 118 is unresolved. The duration caps start at the first
 sample. Only one file has a documented detachment time.
+
+### Which simple forecasts did better?
+
+These [planned comparisons](../../experiments/dive-transfer/plan.md#challenges-on-the-same-keys)
+use the same 21 Nemuro and eight Ogasawara targets. Each number is the
+running mean's MSE minus the forecast's MSE in m². Larger savings are
+better. Savings use unrounded errors. Bold marks alternatives that beat
+the frozen Gulf blend within a column.
+
+| Forecast | Nemuro | Ogasawara |
+|---|---:|---:|
+| Frozen Gulf blend | +6,186.71 | +16,147.77 |
+| Half running mean, half latest | **+6,242.85** | **+16,556.46** |
+| Latest depth alone | +2,899.05 | **+23,183.11** |
+| Mean of the latest two depths | +3,022.98 | **+21,232.04** |
+| Median of all earlier depths | −4,279.27 | −3,733.46 |
+| Gulf weight on the penultimate depth | −4,314.47 | +8,311.94 |
+| Average loss over all choices of one earlier dive to emphasize | −2,296.75 | −1,330.84 |
+
+In Nemuro only the half blend improved on the Gulf blend, by 56 m².
+In Ogasawara the latest depth alone did best. Even the mean of the latest
+two saved 5,084 m² more than the Gulf blend. These rankings leave the
+original transfer decision against the running mean unchanged.
+
+Three further comparisons have different target sets. Parentheses give
+the number scored. The interval runs from the end of the last complete
+deep dive to the next scored dive's start. For the first two rows, compare
+the Gulf blend with the running mean within each interval band. Apply the
+original weights to nonempty units. The last row requires three prior
+dives and compares a line fitted to those three with **their own mean**.
+
+| MSE saved in m² (targets) | Nemuro | Ogasawara |
+|---|---:|---:|
+| Gulf blend, interval under 600 s | +1,371.17 (19) | +59,429.21 (2) |
+| Gulf blend, interval at least 600 s | +51,411.68 (2) | +1,720.62 (6) |
+| Three-dive line against the mean of those three | −24,844.09 (17) | +8,926.25 (7) |
+
+Each campaign's larger interval-specific saving rests on two dives.
+[Reproduce these comparisons using only the five Japanese files](../../experiments/dive-transfer/README.md#japanese-comparisons).
 
 ### What survived the planned challenges?
 

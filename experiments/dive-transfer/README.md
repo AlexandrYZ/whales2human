@@ -26,6 +26,41 @@ Evaluate checks the locked weight, the Japanese counts and every gain against
 its algebraic form. It prints per-file, date and group deletions, the planned
 challenges and a separate exploratory section. Only nonempty units count.
 
+### Japanese comparisons
+
+To check the [full table of alternatives](../../theories/current/dive-transfer.md#which-simple-forecasts-did-better)
+without the Gulf or Dominica files, use the same five Japanese files and the
+checked-in weight. Run this from the repository root with `D` set as above.
+
+```sh
+python3 -I - "$D/Japan" <<'PYTHON'
+import sys
+from pathlib import Path
+import pandas as pd
+
+e = Path("experiments/dive-transfer")
+sys.path.insert(0, str(e))
+from records import dives, japan
+from forecast import average, estimates, score
+
+weight = float((e / "weight.txt").read_text().splitlines()[0])
+records = pd.DataFrame(dives(japan(Path(sys.argv[1]))))
+x = estimates(score(records), weight)
+cols = ["locked", "half", "last_only", "two", "median", "lag2", "sham"]
+print(average(x, cols).T.round(2).to_string())
+for label, mask, col in [("under 600 s", x.gap < 600, "locked"),
+                         ("at least 600 s", x.gap >= 600, "locked"),
+                         ("three-dive line", x.trend.notna(), "trend")]:
+    part = x[mask]
+    print(label, part.groupby("group").size().to_dict(),
+          average(part, [col])[col].round(2).to_dict())
+PYTHON
+```
+
+Expect savings of +3,022.98 and +21,232.04 m² for `two` against +6,186.71
+and +16,147.77 m² for `locked` in Nemuro and Ogasawara respectively.
+The line uses the mean of the same three prior dives as its comparator.
+
 ### Inputs and credits
 
 * [S-GOC](../../SOURCES.md#s-goc-gulf-of-california-depth-tags), Irvine,
