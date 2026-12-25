@@ -124,11 +124,18 @@ def issues_for_tag(tag, all_t, all_z, cohort, attrition):
     if len(retained) < 3:
         attrition[site]["tags_without_brackets"] += 1
         return
-    cohort[site].append((tag, len(retained) - 2))
+    parent_hunts = 0
     attrition[site]["unbracketed_retained_hunts"] += 2
     earlier_lengths = []
     for n, (lo, hi) in enumerate(retained[1:-1], 1):
         t, z = all_t[lo:hi], all_z[lo:hi]
+        grid = t[0] + 60 * np.arange(1, int((t[-1] - t[0]) // 60) + 1)
+        seen = t[np.searchsorted(t, grid, side="right") - 1]
+        if not np.any(grid - seen <= 30):
+            attrition[site]["without_parent_moment"] += 1
+            earlier_lengths.append((t[-1] - t[0]) / 60)
+            continue
+        parent_hunts += 1
         # The preceding retained cluster's last mark is over 480 s in the past.
         earlier_mean = sum(earlier_lengths) / len(earlier_lengths) if earlier_lengths else 0
         running_depth = np.maximum.accumulate(z)
@@ -143,7 +150,7 @@ def issues_for_tag(tag, all_t, all_z, cohort, attrition):
             if k < 301:
                 counts["short_prefix"] += 1
                 continue
-            reason, features = history(t, z, k, running_depth[k])
+            reason, features = history(t[:k + 1], z[:k + 1], k, running_depth[k])
             if features is None:
                 counts[reason] += 1
                 continue
@@ -158,6 +165,8 @@ def issues_for_tag(tag, all_t, all_z, cohort, attrition):
             # Preserve all deployment views on the same encoded date.
             yield Issue(site, tag[2:8], tag, n, float(t[k]), int(t[-1] <= t[k] + 600), context, cue)
         earlier_lengths.append((t[-1] - t[0]) / 60)
+    if parent_hunts:
+        cohort[site].append((tag, parent_hunts))
 
 
 def reconstruct(source):
@@ -296,7 +305,10 @@ def self_test():
     crossed = history(t, z, int(np.searchsorted(t, 675)), 700)
     included = history(t, z, int(np.searchsorted(t, 690)), 700)
     assert crossed[1][1] == 0 and included[1][1] == 25
-    assert (675 <= 675 + 600) and not (1275.01 <= 675 + 600)
+    track = np.r_[np.arange(701), np.arange(1200, 1861), np.arange(2400, 3101)].astype(float)
+    rows = list(issues_for_tag("sw14_119a", track, np.full(track.shape, 700.0),
+                               defaultdict(list), defaultdict(Counter)))
+    assert len(rows) == 1 and rows[0].time == 1860 and rows[0].target == 1
 
 
 def main():
