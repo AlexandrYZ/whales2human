@@ -21,7 +21,7 @@ Training-set median error was 113.65 ms. Taiwan reversed the comparison with int
 
 ## Coverage and provenance
 
-The [retrospective plan](../../experiments/masked-neighbors/plan.md) describes the fixed loss audit. We screened 1,823 files or segments plus 151 WhaleSonic bottom-file detection tables. Supplier selection remains. No third-party timing or voice labels entered the model. Detector thresholds and front ends differ. Of the original inventory, 1,501 short WAVs and 13 MBARI files gave no triples and no model inputs. The following source codes identify our transformations. See the linked ledger for original teams, permissions and releases.
+The [retrospective plan](../../experiments/masked-neighbors/plan.md) describes the fixed loss audit. We screened 1,823 files or segments plus 151 WhaleSonic bottom-file detection tables. Supplier selection remains. No third-party timing or voice labels entered the model. Detector thresholds and front ends differ. Of the original inventory, 1,501 short WhAM WAVs by Paradise and colleagues [S07](../../SOURCES.md#s07-wham-clips) and 13 Pacific Sound excerpts from the MBARI Ocean Soundscape Team [S470M](../../SOURCES.md#s470m-monterey-recordings), CC BY 4.0, gave no triples and no model inputs. The following source codes identify our transformations. See the linked ledger for original teams, permissions and releases.
 
 * Dominica. Gubnitsky, Mevorach, Gero, Gruber and Diamant with DSWP and CETI, [S04](../../SOURCES.md#s04-may-recordings), 30 tag clips from May 2018 (245 windows, tags), including potentially repeated views from 20 and 23 May. Jacobs and colleagues [S06](../../SOURCES.md#s06-depth-and-posture), v2, 30 vertical array segments from 13 April 2018 (21, DM). Project CETI, DSWP and Haifa [S62R](../../SOURCES.md#s62r-remote-codas), 13 remote files from March 2023 (9, CETI). All held together, including uncertain dates.
 * Mauritius. Berkenbaum and colleagues [S130](../../SOURCES.md#s130-mauritius-sparring), three CIANSCAPE WAVs from 4 May 2023 (21, MU). One date.
@@ -30,8 +30,22 @@ The [retrospective plan](../../experiments/masked-neighbors/plan.md) describes t
 
 Local peak contrast at least 8 where recorded (tags, TW, ADEON), detector peaks for CETI, coincident arrivals for DM and MU, aligned train detections for WS. For each held collection we fit a 20 to 32 to 16 to 10 network with SiLU hidden layers on all other collections. AdamW, 100 full-batch passes at 0.008, seed 709. Absolute losses on scaled interval count, mean of eight log grid errors and log median, weighted 3, 1, 1. The median head was auxiliary. The score uses the median of decoded intervals.
 
+## How much does the gap vary?
+
+[Recording and date breakdown](../../experiments/masked-neighbors/spread.csv). Positive values favor interpolation. Average network minus interpolation error within a file or date, then give each file or date equal weight. Both arrays and all overlapping windows stay together within a bottom file. These estimates answer a different question from the window-weighted table.
+
+| Collection | Files | Mean gap by file (ms) | Dates | Mean gap by date (ms) | Date bootstrap 95% (ms) |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Dominica | 37 | 15.18 | 8 | 16.06 | 1.65 to 30.02 |
+| Mauritius | 3 | 1.39 | 1 | 1.00 | undefined |
+| Taiwan | 5 | -12.43 | 3 | -9.52 | -16.80 to -5.29 |
+| ADEON | 12 | 12.13 | 3 | 0.77 | -13.23 to 15.00 |
+| WhaleSonic | 66 | 13.14 | 22 | 12.29 | 1.33 to 23.60 |
+
+Sample dates with replacement within collection, 10,000 draws of the observed date count, seed 2878, percentile ranks 250 and 9,750. This describes the observed date mixture with fixed predictions. Three dates give very coarse limits, one gives no interval, and adjacent dates may share animals or instruments. The 275 Dominica windows include 192 from 20 May 2018 alone. These intervals cannot establish independent replication.
+
 ## Recount
 
-Run `python3 -I experiments/masked-neighbors/check.py` from the root with Python 3.11 or later. [Window losses](../../experiments/masked-neighbors/losses.csv) are absolute errors in ms, with binary exact-count flags. Blank within-file cells have no eligible alternative. Expect 836 windows, 611 matched controls and the means above. Separate arithmetic on the export verified both primary means and hit counts. This checks derived scores only, without regenerating detections or models. A new test should reserve encounters with verified separate callers and compare against interpolation within the same bout before attributing a gain to a partner.
+Run `python3 -I experiments/masked-neighbors/check.py` from the root with Python 3.11 or later. [Window losses](../../experiments/masked-neighbors/losses.csv) are absolute errors in ms, with binary exact-count flags. Blank within-file cells have no eligible alternative. Expect 836 windows, 611 matched controls and the means above. Separate arithmetic on the export verified both primary means and hit counts. The [reproduction guide](../../experiments/masked-neighbors/README.md) includes the detection scripts, input hashes, actual and decoded intervals, and the five refits from detected times. All 836 rows reproduced within 0.00001 ms. A new test should reserve encounters with verified separate callers and compare against interpolation within the same bout before attributing a gain to a partner.
 
 Selection used the observed middle run to define eligibility before masking. Like the [overlap audit](../../experiments/masked-overlap.md), this makes membership informative. We only compare methods on the same eligible windows. We do not predict whether a call occurred.
