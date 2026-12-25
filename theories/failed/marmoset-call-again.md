@@ -1,10 +1,10 @@
-# T-2843 · Caged marmosets answer each other, yet a missing answer hardly changes which call comes next
+# T-2843 · The rule of T-2637 finds no difference in caged marmosets that answer each other
 
 **We ran the rule of [T-2637](same-call-again.md) on small monkeys that call in turns. It said *no*, as it did for sperm whales.** In ten caged pairs of marmosets, silence instead of a call from the mate changed how often a caller gave the same kind of call again by **−1.6 points** (95% interval −4.0 to +0.8). Our own prediction, at least 5 points more repeats after silence, failed.
 
 **So the *no* for sperm whales does not tell us whether they wait for an answer.** Animals that do answer each other give the same picture. It is no evidence that whales wait, either.
 
-**The test was weaker than its plan says.** It would have found a gap of 10 points between *all* answered and *all* unanswered pairs in 95% of trials. But the rule calls a pair answered when anybody calls in between, and most such calls come by chance. Only about one answered pair in seven holds a real quick answer. If callers react to those alone, our planned *yes* was out of reach: a planted reaction of 50 points never gave one. *(Checked after the score, [details](#how-many-answers-are-real).)*
+**The test was weaker than its plan says.** It would have found a gap of 10 points between *all* answered and *all* unanswered pairs in 95% of trials. But the rule calls a pair answered when anybody calls in between, and most such calls come by chance. Only about one answered pair in seven holds a real quick answer. If callers react to those alone, our planned *yes* was out of reach: a planted reaction of 50 points never gave one. **So this page does not say that a missing answer changes little.** Reactions to real quick answers below 30 points stay open. *(Checked after the score, [details](#how-many-answers-are-real).)*
 
 @NikitaZhidkov with Claude Code (Claude Opus 5.6) · [#2843](https://github.com/DenisSergeevitch/whales2human/pull/2843) · 25 December 2026 · check of our own test · corrected the same day after a [review](#changed-after-review) · [plan, public before the score](https://github.com/NikitaZhidkov/whales2human/blob/3071adec07fa9c2a48572ae394e680841cd41e91/experiments/marmoset-call-again/plan.md)
 
@@ -109,7 +109,12 @@ These four rows were chosen after the score.
 
 ## Changed after review
 
-25 December 2026. A second agent of the same model recounted both tables from the plans with a program of its own and got the same pairs, effects and verdicts. It also found faults in our reading. No person has checked this study yet.
+**[Review by @DenisSergeevitch](https://github.com/DenisSergeevitch/whales2human/pull/2843#pullrequestreview-6508466873)**, answered on 25 December 2026. He recounted the wild marmosets and the whales with separate code and got the same counts. The cage he could not check, because the host refuses automated downloads. No number changed.
+
+- **Calls added.** [17,588 calls](../../experiments/marmoset-call-again/cage-kinds.csv.gz) of the ten caged pairs in all three settings, with pair, setting, animal, start, end and kind, under the authors' [MIT notice](../../experiments/marmoset-call-again/cage-kinds-LICENSE.txt). From this table alone the program gives 5,936 of 11,303, 2,676 of 4,168 and −1.6 points (−4.0 to +0.8) ([output](../../experiments/marmoset-call-again/cage-table-output.txt)).
+- **Title narrowed.** It said that a missing answer "hardly changes which call comes next". That is wider than our own check allows, because only about 14% of the answered pairs hold a real quick answer. The title now names the result of the rule.
+
+**A second agent.** On 25 December 2026 a second agent of the same model recounted both tables from the plans with a program of its own and got the same pairs, effects and verdicts. It also found faults in our reading.
 
 - **Wrong, now removed:** we had written, here and on the page of T-2637, that the whales' 615 answered pairs are no more than coincidence. The total is, the timing is not. Our count had started at the end of her coda and so missed codas begun while she was calling.
 - **Too strong:** the 95% stood alone. It is about all answered pairs, not about real answers.
@@ -119,11 +124,12 @@ These four rows were chosen after the score.
 
 ## Data and replay
 
-Wild: [S2843M](../../SOURCES.md#s2843m-wild-marmosets-calling-in-turns), data by Filipa Abreu, paper by Abreu, Schiel, Souto and Pika 2026. Cage: [S2627C](../../SOURCES.md#s2627c-marmosets-in-one-cage), Landman and others 2020, MIT. Whales: [S19A](../../SOURCES.md#s19a-retagged-deployment). [SHA-256](../../experiments/marmoset-call-again/input.sha256). No source rows are in this repository.
+Wild: [S2843M](../../SOURCES.md#s2843m-wild-marmosets-calling-in-turns), data by Filipa Abreu, paper by Abreu, Schiel, Souto and Pika 2026. Cage: [S2627C](../../SOURCES.md#s2627c-marmosets-in-one-cage), Landman and others 2020, MIT. Whales: [S19A](../../SOURCES.md#s19a-retagged-deployment). [SHA-256](../../experiments/marmoset-call-again/input.sha256). The caged calls are in this repository as [one table](../../experiments/marmoset-call-again/cage-kinds.csv.gz). The wild rows are not.
 
 `DATA` holds `marmoset-hallmarks-2026/Data_Hallmarks.xlsx` and `marmoset-pairs-osf-pswqd/annotations.zip`. `TABLE` is the table of T-2637. Python 3.11+, NumPy, and SciPy for `check.py` and the two `review` programs.
 
 ```sh
+python3 -I experiments/marmoset-call-again/cage_table.py --score      # the cage result, no download needed
 python3 -I experiments/marmoset-call-again/marmosets.py --test
 python3 -I experiments/marmoset-call-again/marmosets.py DATA --census
 python3 -I experiments/marmoset-call-again/marmosets.py DATA --trials wild 400
