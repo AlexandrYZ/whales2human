@@ -229,7 +229,7 @@ def evaluate(a, b, shift, stress, marks, wear, motion, rests):
     local_a = [mark for mark in initial_a if wearing(mark, wear[a])]
     local_b = [mark for mark in initial_b if wearing(mark, wear[b])]
     invalid_b = [mark for mark in initial_b if math.isfinite(mark.first) and not math.isfinite(mark.last)]
-    overlap = overlap_flags(local_a)
+    overlap = overlap_flags([mark for mark in initial_a if math.isfinite(mark.last)])
     all_donors = [mark for mark in local_a if mark.role == "wearer"]
     donors = [mark for mark in all_donors if mark.line not in overlap]
     labels = match_labels(local_a, local_b, invalid_b, shift, stress)

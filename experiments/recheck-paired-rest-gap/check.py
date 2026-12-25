@@ -169,8 +169,9 @@ def audit(a, b, shift, error, depth, resting, wear, notes):
     src, rec, labels = paired_audio(notes[a], notes[b], wear[a], wear[b], shift, error)
     overlaps = set()
     farthest, farthest_line = -math.inf, None
-    for line in sorted(src, key=lambda key: src[key][0]):
-        start, finish, _, _ = src[line]
+    timed = {line: row for line, row in notes[a].items() if row[1] is not None}
+    for line in sorted(timed, key=lambda key: timed[key][0]):
+        start, finish, _, _ = timed[line]
         if start <= farthest:
             overlaps.update((line, farthest_line))
         if finish > farthest:
