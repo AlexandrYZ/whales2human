@@ -486,7 +486,12 @@ def test_check_tables_subcommand() -> None:
         assert bad.returncode == 1
         assert "SOURCES.md (Use log):" in bad.stderr and "has 0 columns (expected 4)" in bad.stderr, bad.stderr
         assert "LOG.md (Open tracks):" in bad.stderr and "row is detached from the table" in bad.stderr, bad.stderr
-    print("PASS: check-tables verifies clean shared tables and flags malformed/detached rows")
+
+        # Heading-only file with deleted table must fail (not silently pass)
+        (repo / "theories" / "current" / "README.md").write_text("# Current\n\nNo table here.\n", encoding="utf-8")
+        missing_tbl = run([sys.executable, "-I", str(TOOL), "--root", str(repo), "check-tables", "--only", "theories/current/README.md"])
+        assert missing_tbl.returncode == 1 and "no valid 2-column GFM table" in missing_tbl.stderr, missing_tbl.stderr
+    print("PASS: check-tables verifies clean shared tables and flags malformed/detached/missing tables")
 
 
 def main() -> None:

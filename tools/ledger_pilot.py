@@ -578,6 +578,7 @@ def _scan_table_lines(label: str, lines: list[str], expected_cols: int, line_off
     """Validate every pipe block and data row in lines against expected_cols."""
     errors: list[str] = []
     data_rows = 0
+    valid_tables = 0
     idx = 0
     while idx < len(lines):
         if not lines[idx].strip().startswith("|"):
@@ -602,11 +603,14 @@ def _scan_table_lines(label: str, lines: list[str], expected_cols: int, line_off
                     f"(block has no {expected_cols}-column GFM header/separator)"
                 )
         else:
+            valid_tables += 1
             for ridx in range(b_start + 2, b_end):
                 data_rows += 1
                 cols = split_markdown_row(lines[ridx])
                 if len(cols) != expected_cols:
                     errors.append(f"{label}: line {line_offset + ridx + 1} has {len(cols)} columns (expected {expected_cols})")
+    if valid_tables == 0:
+        errors.append(f"{label}: no valid {expected_cols}-column GFM table (header + separator) found")
     return data_rows, errors
 
 
