@@ -1046,6 +1046,17 @@ python3 -I experiments/coda-contour-contagion/check.py --data-dir "$D" --compare
 
 Expect `VERDICT (per-tag modal-date rule): SUPPORTED_EXPLORATORY` (409 clean triples across 12 dates, 483 unscreened, 660 duplicate rows flagged; LODO MSE `0.144323 -> 0.135023`, `ΔMSE = +0.009301`, `+6.44%`, exact *p* = 0.01221, 12/12 positive folds, 1,000-perm *p*_shift = 0.0020; matched future placebo `+2.50%` vs past `+7.11%`), `VERDICT (literal row-by-row S01 date rule): INCONCLUSIVE` (371 triples across 12 dates, `+4.97%`, exact *p* = 0.04248), post hoc coda-type control `+5.11%` alone (*p* = 0.0037), `+0.98%` for `s_A` beyond type (*p* = 0.3149), and `−1.59%` within same-type triples (*p* = 0.9932), and `INDEPENDENT_CHECK PASS (exact agreement < 1e-9)`.
 
+## T-2434 · Third-click forecast of the partner's late contour
+
+[Result](../theories/failed/third-click-partner-late-contour.md) · [Plan](recheck-third-click-partner-late-contour/plan.md) · [Scorer](recheck-third-click-partner-late-contour/score.py) · [Independent checker](recheck-third-click-partner-late-contour/check.py). Use the pinned [S19A](../SOURCES.md#s19a-retagged-deployment) retagged CSV and [S01](../SOURCES.md#s01-dominica-dialogues) dialogues CSV as external inputs. The scorer uses NumPy. The checker uses the standard library and optionally accepts the scorer's private case CSV as its third positional argument.
+
+```sh
+python3 -I experiments/recheck-third-click-partner-late-contour/score.py "$D/retag.csv" "$D/sperm-whale-dialogues.csv"
+python3 -I experiments/recheck-third-click-partner-late-contour/check.py "$D/retag.csv" "$D/sperm-whale-dialogues.csv"
+```
+
+Expect 191 forecasts issued and 129 scored on 11 reused dates, with equal-date MSE 0.012094767 to 0.012555865. Without the dominant date (63 returns), refitting gives 0.012112248 to 0.011973078. Add `--cases "$D/private-cases.csv"` to the scorer to audit the individual exclusions and counterexamples privately.
+
 ## T-2415 · Coda impact on active echolocation
 
 [Result](../theories/failed/coda-echolocation-pause.md) · [Frozen plan](coda-echolocation-pause/plan.md) · [Scorer](coda-echolocation-pause/score.py) · [Independent checker](coda-echolocation-pause/check.py). Place the pinned [S19A](../SOURCES.md#s19a-retagged-deployment) CSV as `S19A.csv`, [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) as `clall.txt`, and [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` in an external directory `$D`. Both programs verify all three SHA-256 digests before scoring. Scorer requires `numpy` and `pandas`; checker uses only the Python standard library.
