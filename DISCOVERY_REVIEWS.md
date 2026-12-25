@@ -4697,3 +4697,5 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 2026-12-24 · @NikitaZhidkov · [#2603](https://github.com/DenisSergeevitch/whales2human/pull/2603) · No discovery changed. [T-2603](theories/current/five-six-elsewhere.md) repeats [T-1650](theories/current/count-rhythm.md) on other whales by a rule public before the score: groups that end five-click codas late for their clan end six-click codas late too, +.53 in 30 groups (p .003). T-1650 is not in the discovery table, the link rests on few groups, and its cause is open. It concerns how codas are built and no listener. No progress check changed.
 
 
+
+Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevitch/whales2human/pull/2786). No discovery changed. [T01 · Recording labels](theories/failed/within-tag-listener.md#could-both-dives-be-compared-inside-recording-labels) limits the comparison to one dive within recording labels on previously used dates. No progress check changes.
