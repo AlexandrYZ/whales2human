@@ -38,3 +38,13 @@ python3 -I "$E/opener_tipping.py" /tmp/opener-bounds.json > /tmp/opener-tipping.
 python3 -I "$E/opener_tipping_check.py" /tmp/opener-bounds.json /tmp/opener-tipping.json
 ```
 Expected all 8,192 completions positive conditional on original labels, +11.63% to +50.89% relative. Two adversarial retained H0→H1 evaluation-label changes can erase gain; conditional hypothetical, not a measured error. See report for limitations, independent checks and hashes.
+
+## Cross-export opener labels and audio placement
+
+[Report](opener-crosswalk.md) · [frozen plan](opener-crosswalk-plan.md). Use the original S19A input and the external pinned S01 CSV specified in the report (s01.csv).
+```sh
+python3 -I "$E/opener_crosswalk.py" "$INPUT_DIR/s19a.csv" "$INPUT_DIR/s01.csv" "$E/opener-bounds.json" > /tmp/crosswalk.json
+python3 -I "$E/opener_crosswalk_check.py" "$INPUT_DIR/s19a.csv" "$INPUT_DIR/s01.csv" "$E/opener-bounds.json" /tmp/crosswalk.json > /tmp/crosswalk-check.json
+sha256sum /tmp/crosswalk.json /tmp/crosswalk-check.json
+```
+Expected 34/45 scoreable alternate labels, 33/33 agreement where both scored, 0 complete known mapped response windows. Same encounters, no independent acoustic evidence. See report for conditional bounds, exact hashes and checker.
