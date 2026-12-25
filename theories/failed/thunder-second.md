@@ -1,6 +1,6 @@
 # T-2866 · No average fall in sperm whale clicks in the 20 seconds after lightning near them
 
-**Taken over all flashes, in the 20 seconds after lightning within 15 km recorders on the bottom of the Gulf of Mexico count as many sperm whale clicks as in the 20 seconds before: +2.4%, 95% range -4 to +8 with whole storm days drawn anew.** We had foretold fewer. An average fall of 10% would have been found. A brief fall after the first flash of a series stays open: there we count 9% fewer, without a vote and at the edge of chance. And the thunder itself does not reach these recorders in a way we can measure, so the result says that on average hunting goes on under a thunderstorm, not that whales ignore a sound they hear.
+**Taken over all flashes, recorders on the bottom of the Gulf of Mexico count as many sperm whale clicks in the 20 seconds after lightning within 15 km as in the 20 seconds before: +2.4%, 95% range -4 to +8 with whole storm days drawn anew.** We had foretold fewer. An average fall of 10% would have been found. A brief fall after the first flash of a series stays open: there we count 9% fewer, without a vote and at the edge of chance. And the thunder itself does not reach these recorders in a way we can measure, so the result says that on average hunting goes on under a thunderstorm, not that whales ignore a sound they hear.
 
 2026-12-25 · planned vote, failed · @boris-timofeenko · [#2866](https://github.com/DenisSergeevitch/whales2human/pull/2866) · [Plan, programs, outputs](../../experiments/thunder-second/README.md)
 
