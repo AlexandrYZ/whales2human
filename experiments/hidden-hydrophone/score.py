@@ -17,7 +17,7 @@ def measure(folder, pairs):
     rows = np.genfromtxt(pairs, names=True, delimiter=",", encoding="ascii", dtype=None)
     data = []
     for path, h, _ in p.recordings(folder):
-        match = rows[rows["file"] == path.name]
+        match = rows[rows["file_"] == path.name]
         assert (match["H"] == h).all() and len(match) > 1
         a, b = match["a"], match["b"]
         peaks = np.stack([a, b]).reshape(-1)
@@ -32,7 +32,7 @@ def measure(folder, pairs):
         actual = np.diff(obs.reshape(2, -1), axis=0)[0]
         out = np.rec.fromarrays(
             [
-                match["file"],
+                match["file_"],
                 a,
                 b,
                 match["u"],
