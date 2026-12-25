@@ -81,7 +81,7 @@ Commands, seeds, the fairer band, the sieve, the three answers and the second ch
 
 ## Commands that the runner had missed
 
-*25 December 2026, 03:20 Moscow time, before their output was read.*
+*25 December 2026, 03:30 Moscow time, after their output was read. The commands were picked by the program alone, before they ran.*
 
 - **The program that reads the commands forgot the folder at each new code block.** 27 commands of 16 programs rely on a `cd` from an earlier block of their page, so they had never been tried. [audit.py](audit.py) now carries the folder over and puts these blocks at the end of the list, so that the numbers of the others stay the same.
 - **Side by side** has no program that runs without its tracks. Its band is computed from the published table of days ([side.py](side.py)).
