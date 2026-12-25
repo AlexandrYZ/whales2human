@@ -1,5 +1,19 @@
 # Reproduce the findings
 
+## Opening vs. closing gap relative variability across four coda archives (`S02`, `S782M`, `S01`, `S19A`)
+
+[T-2953 result](../theories/current/cross-ocean-coda-opening-vs-closing-var.md) · [Frozen plan](cross-ocean-coda-opening-vs-closing-var/plan.md)
+
+Place pinned `pacific_coda_data.csv` (`S02`, `SHA-256 96bbf264...`), `med.csv` (`S782M`, `SHA-256 67148f6e...`), `DominicaCodas.csv` (`S01`, `SHA-256 53dd44fb...`), and `S19A.csv` (`S19A`, `SHA-256 17b37605...`) in external directory `D`. Seed `20261224`.
+
+```sh
+python3 -I experiments/cross-ocean-coda-opening-vs-closing-var/score.py --self-test
+python3 -I experiments/cross-ocean-coda-opening-vs-closing-var/score.py --data-dir "$D" --json-out "$D/t2953.json"
+python3 -I experiments/cross-ocean-coda-opening-vs-closing-var/check.py --data-dir "$D" --score-json "$D/t2953.json"
+```
+
+Expect `P1`: `S02 -0.2160` (`p=0.0002`, 118 d), `S782M -0.1532` (`p=0.2129`, 10 d), `S01 -0.1614` (`p=0.0004`, 75 d), `S19A -0.0315` (`p=0.8633`, 13 d); `G3_even` flat (`S02 +0.0339`, `S01 -0.0424`); `G3_uneven` negative (`S02 -0.4058`, `S01 -0.2612`, `p=0.0001`); `VERDICT: PARTIAL_OR_MIXED`; and `check.py PASSED (max abs diff = 5.551e-17 < 1e-9)`.
+
 [T-2717 · Mauritius optical-table eligibility](mauritius-optical-coverage/README.md) · [Report and independent review](../theories/current/mauritius-optical-coverage.md). Video review deferred pending specific permission; optical-only replay.
 
 [Replay the four-second phase forecast](../theories/current/phase-history.md#replay) on 18 SADEON files.
