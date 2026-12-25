@@ -2,6 +2,8 @@
 
 [T-2846 · Watkins cross-pair ordinary track audit](watkins-track-crosscheck/README.md) · [Report](../theories/failed/watkins-track-crosscheck.md) · Full-match and [four-click prefix-only](watkins-track-crosscheck/README.md#four-click-prefix-follow-up) engineering gates failed on both main tapes; replay needs six pinned derived gzip tables only.
 
+[T-3123 · One reference per click train](../theories/failed/one-use-pulse-matching.md#replay) · [Plan and four pinned inputs](recheck-one-use-pulse-matching/plan.md) · [Focal decisions](recheck-one-use-pulse-matching/decisions.csv). Both implementations recover a bound of 89 correct of 321 at the 10% false-acceptance limit, versus 85 with independent matching.
+
 [T-2873 · Peak spacing in paired recordings](../theories/failed/peak-spacing.md#replay) · [Plan](peak-spacing/plan.md) · [Results](peak-spacing/results.txt). Recount the 46 pairs with NumPy. Expect +0.2178 points and `retire`.
 
 ```sh
