@@ -127,16 +127,16 @@ We took whales that the tables follow alone, put their clicks among those of oth
 
 | Whales already there | Times | Found | Pace within 2% if found | The same by the bearing alone, nearly as in [#1978](../discoveries/shared-pace.md) |
 | --- | ---: | ---: | ---: | ---: |
-| 0 | 1,378 | 88% | 97% | 85%, 92% |
-| 1 | 1,518 | 85% | 95% | 81%, 91% |
-| 2 | 1,470 | 85% | 94% | 80%, 92% |
-| 3 to 4 | 1,299 | 84% | 94% | 77%, 90% |
-| 5 to 7 | 587 | 73% | 90% | 66%, 83% |
-| 8 or more | 145 | 80% | 93% | 69%, 78% |
+| 0 | 1,402 | 89% | 96% | 85%, 92% |
+| 1 | 1,494 | 86% | 95% | 82%, 92% |
+| 2 | 1,492 | 85% | 94% | 81%, 90% |
+| 3 to 4 | 1,320 | 85% | 93% | 78%, 89% |
+| 5 to 7 | 607 | 74% | 90% | 66%, 82% |
+| 8 or more | 154 | 79% | 92% | 62%, 77% |
 
-We did it 8,945 times with 2,276 clear whales of 31 recorders. The table has only the 6,397 times in which the whale kept 60 steady intervals between the other clicks and the background there. We left out the other 2,548. So this is the rate for clear whales. We did not measure it for faint ones.
+We did it 9,022 times with 2,297 clear whales of 31 recorders. The table has only the 6,469 times in which the whale kept 60 steady intervals between the other clicks and the background there. We left out the other 2,553. So this is the rate for clear whales. We did not measure it for faint ones.
 
-**Does the program invent whales?** We gave the clicks of 4,426 recordings random times within 20 seconds, so that the directions stay and the rhythm goes. It then followed 168 whales that do not exist, where the real recordings give 1,630. With 60 steady intervals and `uneven` from 0.5 to 10, none of the invented ones are left, and 1,390 of the real ones.
+**Does the program invent whales?** We gave the clicks of 4,426 recordings random times within 20 seconds, so that the directions stay and the rhythm goes. It then followed 168 whales that do not exist, where the real recordings give 1,624. With 60 steady intervals and `uneven` from 0.5 to 10, none of the invented ones are left, and 1,389 of the real ones.
 
 ## Which way is up? Some published directions were wrong
 
