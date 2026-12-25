@@ -1,5 +1,5 @@
 """Fetches single clips out of the 870 MB archive matfiles.zip of doi:10.5281/zenodo.14998950, without loading the rest.
-  python3 -I clips.py FOLDER/clips 2015_01_26_2 2015_01_29      about 170 files, 180 MB
+  python3 -I clips.py FOLDER/clips 2015_01_26_2 2015_01_29      180 files, 252 MB
 """
 import io, os, sys, time, urllib.request, zipfile
 
