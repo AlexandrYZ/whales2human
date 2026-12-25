@@ -5077,3 +5077,5 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 2026-12-24 · [#2765](https://github.com/DenisSergeevitch/whales2human/pull/2765) · No discovery changed and the progress bar is unchanged. [Penguins that answer a played call](theories/current/penguin-answer.md): of 23 groups that swam to the boat 17 had already called back, 8.9 expected from groups still waiting (p .001, planned). A forecast on left-out dates did not improve, and alertness could explain both. External finding on another species, no whale was scored.
 
 
+2026-12-25 · @NikitaZhidkov · [#2779](https://github.com/DenisSergeevitch/whales2human/pull/2779) · No discovery changed. [T-2779](theories/current/one-scale.md) measures 44 finished tests on whale calls and no whale. With the dates they had, 9 of 44 could see a link half as strong as the one in geese, 27 of 44 one as strong, and 1 of 44 the weakest one published for olive baboons. The main planned rule is undecided, the second held, the third failed. No verdict of another page changes, and no progress check changed.
+
