@@ -42,6 +42,8 @@ CHOSEN AFTER THE SCORE
       a warning, 1 to 10 min before: 12 stays beside a companion, 6 blocks; companion gone in the 10 min before the end in 1, expected 1.5; -4.5 in 100 stays (-25.4 to +16.5)
    first clicks of two whales less than 5 s apart at the end of a long stay, and how far apart they had left 10 m (min): sw15_061 -0.25; sw15_090 -0.06; sw15_090 +0.00; sw15_091 -0.11; sw15_091 -0.46; sw15_091 -0.10; 
    four near whales, dives from 100 m on in place of 200: 45 stays beside a companion, 5 blocks; companion gone in the 10 min before the end in 13, expected 8.6; +9.9 in 100 stays (-5.4 to +25.2)
+      ALL near companions with that rule, the vote made again: 114 stays beside a companion, 18 blocks; companion gone in the 10 min before the end in 29, expected 18.5; +9.2 in 100 stays (+0.3 to +18.1)
+      the same from one minute on: 114 stays beside a companion, 18 blocks; companion gone in the 10 min before the end in 20, expected 14.5; +4.8 in 100 stays (-3.8 to +13.4)
    four near whales, the 252 dives of #1540, which second.py reads: 28 stays beside a companion, 4 blocks; companion gone in the 10 min before the end in 8, expected 5.5; +8.8 in 100 stays (-2.6 to +20.2)
    Dominica only: 48 stays beside a companion, 9 blocks; companion gone in the 10 min before the end in 11, expected 7.4; +7.5 in 100 stays (-7.6 to +22.6)
    Azores and Gulf of Mexico: 21 stays beside a companion, 4 blocks; companion gone in the 10 min before the end in 5, expected 2.6; +11.6 in 100 stays (-48.6 to +71.8)

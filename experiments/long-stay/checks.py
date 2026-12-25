@@ -92,7 +92,12 @@ print()
 A = b.f.load(str(Path(D) / "GOC"))
 first = min(G[w][0, 0] for w in b.NEAR)
 low = {w: b.f.dives(*A[w], deep=100)[:, :2] / 60 for w in b.NEAR}
-b.say("four near whales, dives from 100 m on in place of 200", b.stays(low, {}, lambda e: f"{int((e - first) // 720)}"))
+low = b.stays(low, {}, lambda e: f"{int((e - first) // 720)}")
+b.say("four near whales, dives from 100 m on in place of 200", low)
+b.say("   ALL near companions with that rule, the vote made again", low + heard)
+b.recent = early
+b.say("   the same from one minute on", low + heard)
+b.recent = keep
 T = defaultdict(list)
 for line in (b.HERE.parent / "company-below/dives.csv").read_text().split()[1:]:
     w, *q = line.split(",")
