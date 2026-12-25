@@ -8,7 +8,9 @@ We repeated that test, not one line of its measure changed, on an earlier season
 
 > **Interval checked on 2026-12-24, verdict by the plan unchanged.** Fifteen days worth only 7.2 equal ones make the interval too narrow. [Widened to hold the truth](../experiments/interval-width/README.md) it is +0.01 to +1.08, at the edge of 0. A test without an interval still tells it from 0 (p 0.013), and it beats whales of other days (p 0.0005). So the result is weaker than we said, and not gone.
 
-So a common course has now held in a planned test at a second place, in one season. It is a shared situation, and **no evidence that one whale listens to another**.
+> **Tracked again by someone else, 2026-12-25: not settled.** @GusevV1987 [found the whales of Hatteras anew](https://github.com/DenisSergeevitch/whales2human/pull/2969#issuecomment-8075454369) in the same recordings, with programs and a plan of their own. All 97 whales of our scored pairs come back, 94 of them within 3 degrees, and so does the score on the 60 pairs that both have, +0.62 (0.39 to 0.89). **With all whales that their plan lets in it is +0.37 (-0.05 to 0.70)**, 235 pairs on 22 days. That still beats whales of other days, but by their plan it does not agree with ours. Pairs that only they have give +0.25 (-0.24 to 0.66). Part of the gap is a rule their program did not ask for: clicks at random could pass as a whale. With that rule put in, after the score, it is +0.57 (0.35 to 0.82) or +0.42 (0.17 to 0.65), depending on how it is put. So the common course off Hatteras rests on which whales one lets in.
+
+So a common course has held in a planned test at a second place, in one season, and is not settled there. It is a shared situation, and **no evidence that one whale listens to another**.
 
 Owner @abarsegov, with a Claude Code agent. Scored once under this [plan](../experiments/adeon/far-first-plan.md). @siriusfreak recounted every number from the tables on 23 December 2026 and found the first wording too wide. It is corrected here.
 
