@@ -4,7 +4,7 @@
 
 **Undecided.** A microphone 10 m above the bottom hears each click of a sperm whale twice within a few thousandths of a second: straight, and off the sea floor. From this second one, the copy, we said for twelve places whether the ground is mud or rock. All of it was online before we opened any map. Then we looked the ground up. The stronger the copy, the harder the ground, but only by a little: +0.51, where 1 is a perfect order and 0 is none. Chance does as well in 5.5 of 100 tries, and the plan allowed 5.
 
-**One part shows clearly: the mud of the Gulf of Mexico.** Where the sound meets the bottom at a flat angle, the copy comes back weak and upside down. Where it is steep, it is weaker still and the right way up. The equation says both for mud. Sand or rock would send back at least four times as much. All seven places there are mud, and the pattern holds with every sample counted. But we had seen it before the forecasts were written, so it is no blind test.
+**The sound of the Gulf of Mexico is consistent with mud, but it does not identify it.** Where the sound meets the bottom at a flat angle, the copy comes back weak and upside down. Where it is steep, it is weaker still and the right way up. The equation says both for mud, all seven places there are mud, and the pattern holds with every sample counted. But three things speak against more. We had seen it before the forecasts were written, so it is no blind test. Our second program does not confirm the steep part. And two places known as rock, Wake and Pearl and Hermes A, send back as little as the Gulf does ([numbers](#does-a-weak-copy-tell-mud-from-rock)).
 
 **Beside islands the sound has not earned trust yet.** It named two of five grounds right. A simple guess, "the Gulf is soft, islands are hard", is right for eleven of the twelve places. The sound is right for nine.
 
@@ -50,6 +50,21 @@ There is a use for it. The copy tells at what angle the sound came in. The echo 
 
 *p is the share of tries in which chance does as well. Outputs: [the test](../../experiments/seabed-copy/compare.txt), [heights as planned](../../experiments/seabed-copy/forecast.txt), [without the pulse](../../experiments/seabed-copy/forecast_clean.txt).*
 
+## Does a weak copy tell mud from rock?
+
+**By the equation it should. At our known places it does not.** The numbers are the height of the copy over that of the click, in the middle of all samples of a place ([output](../../experiments/seabed-copy/forecast.txt)).
+
+| Place | Flat angles | Steep angles | Samples, flat and steep | In plain words |
+| --- | ---: | ---: | ---: | --- |
+| seven places in the Gulf, mud | 0.13 to 0.22 | 0.033 to 0.077 | 119 and 120 | weak, as the equation says for mud |
+| Wake, rock | 0.12 | 0.045 | 3 and 10 | as weak as the mud |
+| Pearl and Hermes A, rock | 0.19 | 0.078 | 2 and 5 | as weak as the mud |
+| Pearl and Hermes B, rock | 0.23 | 0.290 | 2 and 21 | stronger, but only at steep angles |
+| Saipan, rock | none | 0.209 | 0 and 27 | stronger |
+| *rock and sand by the equation* | *0.9* | *0.2 or more* | | *a mirror when the sound comes in flat* |
+
+At flat angles no place known as rock sends back anything near 0.9. They have only seven such samples, so this is thin. Rough rock may scatter the sound, or the sample a few kilometres away is not the ground under the microphone. Either way, **how weak the copy is does not name the ground.** What is left for the Gulf is which way up the copy is. That fits mud, but by our own table sand would turn a copy over as well, near 14 degrees.
+
 ## All 301 samples of the Gulf, and a reason for each
 
 ![Nine panels with every sample. In the seven places of the Gulf black dots lie on a blue line that starts upside down and turns over between 8 and 20 degrees. Rings and grey dots are scattered on both sides of zero. Four orange diamonds in the Gulf and two beside islands lie off the line](../../experiments/seabed-copy/places.png)
@@ -88,7 +103,7 @@ The height needs no sign, and there grey samples agree with black ones: signs in
 
 ## What else could explain it
 
-- **Sand or rock in the Gulf.** Our plan says that neither turns a copy over. **That was wrong.** By our own table sand does it too, near 14 degrees, and limestone near 30. What sets mud apart is how little comes back: 0.17 of the click at flat angles and 0.05 at steep ones. Sand and rock send back 0.9 and 0.2 or more.
+- **Sand or rock in the Gulf.** Our plan says that neither turns a copy over. **That was wrong.** By our own table sand does it too, near 14 degrees, and limestone near 30. By the equation mud sends back less, and in the Gulf little comes back: 0.17 of the click at flat angles and 0.05 at steep ones. But two of our known rock places send back as little ([table](#does-a-weak-copy-tell-mud-from-rock)), so this does not rule rock out.
 - **A program that finds what is not there.** Between 13.7 and 19.3 ms nothing can come from the bottom. There it finds a line for 4% of 364 whales, before that for 39%. Copies laid in by hand are found in 97 of 100 cases in the Gulf, but only in 68 in the Pacific ([output](../../experiments/seabed-copy/laid_in.txt)).
 - **One program.** A [second one](../../experiments/seabed-copy/second_program.txt) confirms the flat part in the Gulf, 104 of 131 upside down. It does not confirm the steep part, 17 the right way up and 13 upside down. It did not read the islands.
 - **Rules made while looking.** The way to measure was found on this same sound. So heights that lie near a curve prove nothing. Only the maps were a blind test.
@@ -96,7 +111,7 @@ The height needs no sign, and there grey samples agree with black ones: signs in
 
 ## The mud in numbers
 
-The angle at which nothing comes back tells how fast sound is in the mud, if its weight is known. Cores of the International Ocean Discovery Program from the same slope weigh about 1.25 times as much as water at the sea floor ([Site U1322](https://publications.iodp.org/proceedings/308/106/106_7.htm), 21 km from one of our places, and [U1324](https://publications.iodp.org/proceedings/308/108/108_7.htm)). Then our angle of 11 degrees (9 to 21) makes sound in the mud 1.0% slower than in water (0.7 to 3.4%). The cores say 2 to 3%. So the two agree, but our range is wide.
+If the ground is mud, the angle at which nothing comes back tells how fast sound is in it, once its weight is known. Cores of the International Ocean Discovery Program from the same slope weigh about 1.25 times as much as water at the sea floor ([Site U1322](https://publications.iodp.org/proceedings/308/106/106_7.htm), 21 km from one of our places, and [U1324](https://publications.iodp.org/proceedings/308/108/108_7.htm)). Then our angle of 11 degrees (9 to 21) makes sound in the mud 1.0% slower than in water (0.7 to 3.4%). The cores say 2 to 3%. So the two agree, but our range is wide.
 
 **Below the sea floor.** Sound that goes into the ground comes back a little later from the layers there.
 
