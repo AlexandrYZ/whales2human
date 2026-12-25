@@ -54811,6 +54811,34 @@ python3 after.py $C/705 geometry-amar705.json --recorder AMAR705
 
 The commands for 2017-2018 and for the ten full days are in the [notes](accepted-again/course/notes.md). Expected: [score](accepted-again/course/score-amar705.txt), [2017-2018](accepted-again/course/score-season.txt), [ten days](accepted-again/course/score-ten-days.txt), [comparison](accepted-again/course/compare.txt), [after](accepted-again/course/after.txt), [part 2](accepted-again/hour/score.txt).
 
+## T-2854 When the moon rises
+
+[Result](../theories/failed/moonrise.md) · [plan](moonrise/plan.md) · [program](moonrise/moonrise.py), [sun and moon](moonrise/sky.py), [score](moonrise/results/score.txt), [cases](moonrise/results/cases.csv), [planted changes](moonrise/results/trials.txt) · [after the score](moonrise/after.py), [output](moonrise/results/after.txt) · [second count](moonrise/check.py), [output](moonrise/results/check.txt) · [reviewer's count](moonrise/review_check.py), [output](moonrise/results/review_check.txt) · [after the review](moonrise/after_review.py), [output](moonrise/results/after_review.txt). Python with NumPy and SciPy.
+
+The answer from the table of cases, without a download, in a second:
+
+```sh
+python3 -I experiments/moonrise/moonrise.py again experiments/moonrise/results/cases.csv
+```
+
+Expect `both sperm rise dark +3.2% (-7.3 to +13.6)` and `ANSWER sperm whales: no`. The cases are rounded, so three ranges for the Atlantic and the thin moon differ from `score.txt` in the last digit.
+
+For the whole way, get the CSV files of [S2854C](../SOURCES.md#s2854c-toothed-whales-at-eleven-atlantic-recorders) into a folder A, and the ZIPs of [S397G](../SOURCES.md#s397g-gulf-click-classes) and [S2854G](../SOURCES.md#s2854g-dolphins-at-the-three-gulf-recorders) as S and D. Keep them outside the repository and compare [inputs.sha256](moonrise/inputs.sha256). BINS is a file you make, 6 MB.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/moonrise
+python3 -I $E/moonrise.py read "$A" "$S" "$D" "$BINS"
+python3 -I $E/moonrise.py count "$BINS"
+python3 -I $E/moonrise.py score "$BINS" cases-again.csv
+python3 -I $E/after.py "$BINS"
+python3 -I $E/check.py "$A" "$S"
+python3 -I $E/review_check.py "$A" "$S" "$D"
+python3 -I $E/after_review.py "$BINS"
+```
+
+Each prints its file in `results/`. The last two and `after.py` take about ten minutes each. False moons and planted changes: commands in the [plan](moonrise/plan.md#commands). Fixed seeds, no manual step.
+
 ## T-2829 Recordings stored twice
 
 [Result](../theories/failed/stored-twice.md) · [plan](stored-twice/plan.md) · [program](stored-twice/search.py), [output](stored-twice/score.txt), [alarms](stored-twice/alarms.csv), [tests](stored-twice/tests.txt) · after the score: [repaired look](stored-twice/after.py), [output](stored-twice/after.txt), [planted copies](stored-twice/planted.py), [output](stored-twice/planted.txt) · [second program](stored-twice/check.py), [output](stored-twice/check.txt) · [checksums of the sound for one row](stored-twice/headers.py), [output](stored-twice/headers.txt). Python with NumPy, and SciPy for `check.py`.
