@@ -145,3 +145,15 @@ D=~/whales-data
 python3 -I experiments/recheck-closing-disjoint/recheck.py \
   "$D/pacific_coda_data.csv" "$D/S05/Haifa_annotations.csv"
 ```
+
+## Notes settled while coding, before any score · 25 December 2026
+
+- S05 rule 6 also keeps the launch check that the first two gaps are
+  ≤ 0.23 + 1e−10 s before rounding to 7 decimals
+  ([closing.py](../closing.py) line 114).
+- The second calculation of the bounds is one lexicographic MILP per bound
+  (weight 1000 per pair plus or minus the score) instead of an
+  augmenting-path matcher, because a row can be forecast and peer and the
+  graph need not be bipartite. Brute force on dates with ≤ 22 candidate
+  pairs is kept. Both checks run on R and B1 (S02); B2 and B3 use the
+  two-step MILP only.
