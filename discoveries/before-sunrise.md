@@ -1,4 +1,4 @@
-# T-NNNN · Before sunrise the Gulf's sperm whales go quiet, where the bottom lies near 700 to 1,100 m
+# T-2802 · Before sunrise the Gulf's sperm whales go quiet, where the bottom lies near 700 to 1,100 m
 
 **In the half hour before sunrise a recorder on the slope of the northern Gulf of Mexico hears sperm whales a fifth to a third less often than an hour or two earlier or later.** Over a bottom of 712 m the drop is **-35% (-44 to -26)**, over 1,067 m **-25% (-35 to -13)**, over 1,375 m and more only **-8% (-14 to -3)**. These numbers come from votes that were fixed before the sound was read, and the one at 1,067 m was foretold as about -20%. It is not a rule for sperm whales in general: at eleven recorders in the Atlantic there is no such hole.
 
@@ -6,7 +6,7 @@
 
 *Left: the two recorders where the drop was first seen. Right: the change at each place with its 95% range. Open circles were seen before any plan. S6 is compared with hours 3 hours away, the others with 1 to 2 hours. Four Atlantic recorders with ranges wider than 30 points are left out and are in the [output](../experiments/twilight/results/atlantic.txt).*
 
-2026-12-25 · held in planned tests at S6, S3 and S9, three places other than those where it was seen · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [All plans, commands and outputs](../experiments/twilight/README.md)
+2026-12-25 · held in planned tests at S6, S3 and S9, three places other than those where it was seen · @boris-timofeenko · [#2802](https://github.com/DenisSergeevitch/whales2human/pull/2802) · [All plans, commands and outputs](../experiments/twilight/README.md)
 
 ## How it was found
 
