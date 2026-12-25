@@ -29,3 +29,9 @@ The last step uses g_O≤s_max−b and remains safe if the bracket becomes negat
     e + max [ b − F(h,b) ].
 
 Evaluate just the four corners of the h,b box. The maximand is affine in b and convex in h since j>s_max−b. Intersect this bound with the existing upper endpoint before rounding and padding. All other rules are unchanged. The interval for the lead alone remains that of step 2. In the same synthetic cases verify that the true direct time is no later than the new bound **before** adding a direct-pick error. Keep all original scores and all three refinements in order.
+
+## Is quiet unusual in the neighborhood?
+
+25 December, 13:18 JST. Exploratory check after seeing the original results. A separate program testing [this very case](plan.md) found that seven of eight substituted windows also give a bound below one. Reproduce that control from the original samples. Even an unrelated time window near two selected high peaks could be quiet. A low ceiling on the direct path at the physically required time and an ability to locate an echo by quietness are different propositions.
+
+Original broad box, both readouts, ±125 μs, N at twice the median. Move the *entire* eligible direct window earlier by 25,50,…,200 ms (nearest sample, ties even), retaining the same first peak and 80 background controls. Use the same maxima, saturation check and ratio on every shifted window. Require no shifted window to share any of its 34-sample cuts with the real one or any background cut. Report both sets of eight upper bounds and count how many are below one and how many are at least as low as the real bound. The controls are in one short episode. No independence, significance or new decision rule.
