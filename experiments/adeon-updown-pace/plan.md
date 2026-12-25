@@ -1,6 +1,6 @@
 # Plan: at the same depth, does a whale on its way up click at another pace than one on its way down?
 
-Written on 2026-12-25, before the pace of any whale was compared with its direction. Owner @apodgaiko, with Claude Code (Claude Fable 5.2, high). T-TBD, PR #TBD. Stage 3 · Caller: the clicks of one whale against its own movement. No listener is tested.
+Written on 2026-12-25, before the pace of any whale was compared with its direction. Owner @apodgaiko, with Claude Code (Claude Fable 5.2, high). T-2991, PR #2991. Stage 3 · Caller: the clicks of one whale against its own movement. No listener is tested.
 
 ## Why
 
