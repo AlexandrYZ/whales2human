@@ -137,3 +137,8 @@ python3 -I experiments/dive-mates/mates.py score  PHOTOS FAMILIES
 ```
 
 Python 3 with numpy.
+
+## Notes added after the score
+
+- The rules, the program's rules and the score are unchanged. Result: [theories/current/dive-mates.md](../../theories/current/dive-mates.md).
+- On the real pairs the rule says NO more easily than on the made-up seas: with a true difference of 10 points in 41% of trials, with 15 points in 21% ([part 4](after.txt)). We should have run this before the score. So the NO is read as "undecided, no very strong tie seen".
