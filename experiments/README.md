@@ -54376,7 +54376,7 @@ python3 -I $E/corrections.py $E/leaps.py $D trial 400
 
 Expect `chances  191 days 20  started 0.115  expected 0.107` and `VERDICT NO`. The score takes seconds, made-up worlds some minutes. Fixed seeds, no manual step. `after.txt` prints 7 of 8 for groups noted by two teams, which counts three events twice. Use the 4 of 5 of `corrections.txt`.
 
-## [NEW] Raw closing-gap scaling with disjoint opening tempo (`S782M` & `S03`)
+## T-2850 Raw closing-gap scaling with disjoint opening tempo (`S782M` & `S03`)
 
 Pre-registered plan: [`experiments/opening-tempo-cross-ocean/plan.md`](opening-tempo-cross-ocean/plan.md) (frozen in `7729a61ef`). Report: [`theories/current/opening-tempo-cross-ocean.md`](../theories/current/opening-tempo-cross-ocean.md).
 

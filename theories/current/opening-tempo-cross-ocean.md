@@ -1,6 +1,6 @@
 # Raw Closing-Gap Scaling with Disjoint Opening Tempo in Mediterranean (`S782M`) and 2023 Galapagos (`S03`)
 
-- **ID:** [NEW] · **Owner:** @lebedevilya with Antigravity · **Date:** 2026-12-25
+- **ID:** T-2850 · [#2850](https://github.com/DenisSergeevitch/whales2human/pull/2850) · **Owner:** @lebedevilya with Antigravity · **Date:** 2026-12-25
 - **Pre-registered plan:** [experiments/opening-tempo-cross-ocean/plan.md](../../experiments/opening-tempo-cross-ocean/plan.md) (frozen in commit `7729a61ef` before scoring).
 - **Verdict:** **`REPLICATED_BOTH`** — Modeling the raw log closing gap $y = \log(\text{ICI}_m)$ directly from strictly disjoint opening tempo $x_{\text{open}} = \log(\text{mean}(\text{ICI}_1\dots\text{ICI}_{m-2}))$ (separated by at least $\text{ICI}_{m-1}$) beats both the cell-mean baseline `M0` and the 199-draw within-`(date, cell)` last-gap shuffle null (`p_null = 0.0050`) in both untouched basins:
   - **Mediterranean (`S782M_BY_TYPE`, within published `(codatype, nclicks)`):** equal-date $\Delta\text{MAE} = +0.01692$ (`95%` CI `[+0.01109, +0.02251]`, `85/110` dates > 0, null `p95 = +0.00767`, `p_null = 0.0050`), LODO elasticity $\hat{\beta} = +0.3566$ (`[+0.3563, +0.3570]`).
