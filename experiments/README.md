@@ -11871,6 +11871,10 @@ Edit loss falls from 0.346385 to 0.342964 with the richer design.
 Use the hidden call’s order within each file for the displaced
 duration control.
 
+## Hidden rhythm without caller labels
+
+[T-2878 · Does a network beat interpolation of two adjacent rhythms?](../theories/failed/masked-neighbors.md) · [Plan](masked-neighbors/plan.md) · [Recount](masked-neighbors/check.py)
+
 ## Missing coda
 
 [T-114](../theories/failed/masked.md) · @weals-theater with OpenAI Codex · [#114](https://github.com/DenisSergeevitch/whales2human/pull/114) · [Plan](masked-plan.md)
