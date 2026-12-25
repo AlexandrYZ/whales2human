@@ -158,6 +158,12 @@ gained on both May dates. Given the number of starts per clip, it lost
 on 20 May and gained on 23 May. Test both parts separately before linking
 a particular opening to a subsequent start.
 
+[T-2623](../../experiments/number-scope/README.md) found that the
+rotation depends on conversation boundaries. In a [post hoc check](joint-cue-controls.md)
+keeping all 559 cases and forecasts fixed, rotating within conversations
+instead of the original recording groups raised the add-one tail from
+294/10,001 to 4,978/10,001.
+
 The [projected collision test](projected-clash.md) could not reliably beat a constant delay on three dates.
 
 ## When both voices return
