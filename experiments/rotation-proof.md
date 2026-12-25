@@ -92,7 +92,10 @@ start at the projection stage. They do not test waveform picking.
 
 ## Input credits
 
-These are the same source IDs as in the linked timing studies.
+These are the same source IDs as in the linked timing studies. The full
+entries are in the ledger under [S279A](../SOURCES.md#s279a-california-current-audio),
+[S279R](../SOURCES.md#s279r-california-current-field-methods),
+[S285A](../SOURCES.md#s285a-adrift-markers) and [S2BM](../SOURCES.md#s2bm-bombyx).
 We use their file selection, detector versions and assignments.
 No raw samples, location or per-pulse tables are redistributed.
 
@@ -111,7 +114,7 @@ No raw samples, location or per-pulse tables are redistributed.
   T. Sakai and A. Simonis (2024), [Adrift survey and companion
   records](https://github.com/SAEL-SWFSC/Adrift/tree/b2a26508f8e19e3606fb503770e9b51c05ca07d9),
   CC0 1.0. The original study selected files from the [pinned
-  marker table](https://github.com/GusevV1987/whales2human/blob/719a25b225def51a97621d873544abd339d39185/SOURCES.md#s285a-adrift-markers).
+  marker table](../SOURCES.md#s285a-adrift-markers).
   Here we reuse its manifest, without fitting an annotation clock.
 - **S2BM** · M. Poupard, M. Ferrari, P. Best and H. Glotin (2022),
   [Passive acoustic monitoring of sperm whales and anthropogenic

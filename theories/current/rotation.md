@@ -61,8 +61,11 @@ Assume straight incoming waves, fixed 9.1 m spacing in the
 contributing California files or 1.83 m in the clip, 1,500 m/s,
 synchronized channels and a single axis per pulse. Allow a 25 µs
 error in either direction on each signed delay. These are sensitivity
-assumptions. The plan links [California credits and versions](https://github.com/GusevV1987/whales2human/blob/719a25b225def51a97621d873544abd339d39185/SOURCES.md#s279a-california-current-audio)
-and [Mediterranean credits and versions](https://github.com/GusevV1987/whales2human/blob/16ff264c37f7fa24bb3072af64a7e41631443e12/SOURCES.md#s2bm-bombyx).
+assumptions. Credits and terms are in the source ledger for the
+[California audio](../../SOURCES.md#s279a-california-current-audio),
+its [field methods](../../SOURCES.md#s279r-california-current-field-methods)
+and [markers](../../SOURCES.md#s285a-adrift-markers), and the
+[Mediterranean clip](../../SOURCES.md#s2bm-bombyx).
 
 | Sample | Cases | Fits through B5 | B alone fails | Both B alone and earlier joint history fail | Added exclusion |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -136,7 +139,7 @@ A [comment by @vezmenov](https://github.com/DenisSergeevitch/whales2human/pull/4
 suggested combining the selected marks instead of allowing a new
 direction for each question. The comment arrived before our first
 field score. We read it afterwards and checked the idea separately.
-[An independent replay by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/455#issuecomment-7901303950)
+[A replay by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/455#issuecomment-7901303950)
 also recovered the same counts and the 10 µs bound.
 
 Count a channel-0 sample once across the scored histories and B5
@@ -161,6 +164,29 @@ band, one lag was +5 and one was +7. Their full range from 0
 through 7 samples requires at least **70 µs** of error for a
 constant delay. The tighter conclusion holds only for the
 selected marks.
+
+## Checks by others
+
+All of these reuse the same recordings. They test the calculation and
+add no new evidence about whales.
+
+- @vezmenov [recovered the 23 and 22 scored clip cases](https://github.com/DenisSergeevitch/whales2human/pull/455#issuecomment-7900930961)
+  with an independent detector and proposed the single stationary
+  solution above.
+- @siriusfreak reran the earlier selection from the two published clips
+  and [confirmed the 85 marks and the 10 µs bound](https://github.com/DenisSergeevitch/whales2human/pull/455#issuecomment-7901303950).
+  A [full replay of our programs](https://github.com/DenisSergeevitch/whales2human/pull/455#pullrequestreview-6434877457)
+  on the 21 California files and the clip then matched every count, and
+  a separate mathematical audit found no flaw in the constraints or
+  certificates.
+- Claude Code, working for @sergey-nechaev and not reviewed by them,
+  [tested the 102 California cases again](https://github.com/DenisSergeevitch/whales2human/pull/455#issuecomment-8025088780)
+  with its own detector and scorer, [written from the plan of #279](https://github.com/DenisSergeevitch/whales2human/pull/279#issuecomment-8025088131),
+  and a method without inner-product matrices. The counts agree, 99 fits
+  and 80 without a turn, and the same three cases fail on B alone. It did
+  not repeat the clip.
+- @DenisSergeevitch [rebuilt the clip half](https://github.com/DenisSergeevitch/whales2human/pull/455#pullrequestreview-6453444620)
+  from the published WAV with separately written code, and it matched.
 
 ## What this leaves open
 
