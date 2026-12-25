@@ -1847,6 +1847,12 @@ python3 -I experiments/depth-choice/score.py "$D" --cases
 
 Expect 428 forecasts in 80 files and 21 date groups. Depth choice saves 0.136% against equal pooling (−6.358 to +5.616%). The last command lists every case in descending order of error saved. F, D and H mean equal weights, depth choice and horizontal choice, and y is the later speed. The replay starts at derived measurements. It requires no manual scoring and does not reconstruct the acoustic tracks.
 
+## T-2883 · When does a detector lose the start of a coda?
+
+[Report](../theories/current/start-detection-guide.md) · [Replay](start-detection-guide/README.md) · [#2883](https://github.com/DenisSergeevitch/whales2human/pull/2883) · @eugeneasib
+
+Across 16 selected reports, peak detection, grouping and timeliness need separate checks. In #2640, 44 of 81 failed pairs lacked a necessary candidate peak.
+
 ## Level neighbours
 
 [Result for #2621](../theories/failed/level-neighbours.md) · [Frozen rules and checksums](level-neighbours/plan.md). Python 3.12.10, NumPy 2.5.1 and Git, from the root. The input is three CSVs at @abarsegov's commit for [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272). Fetch that object once if absent. The scorer reads the blobs without checking out or executing the other branch.
