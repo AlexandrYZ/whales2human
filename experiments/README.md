@@ -52165,6 +52165,8 @@ Expect 22 sequences, +0.019 and `A SHIFT OF .2 EXCLUDED`. The first group of com
 
 [T-2101 · HARP sample clock](harp-clock/) · Eight recordings, two rates, no consistent advantage over elapsed time.
 
+[T-2872 · HARP waveform recurrence](harp-repeat/) · Four of six dates passed both controls and the best-cycle check.
+
 ### Cross-view callers
 
 [T-1940 page](../theories/current/cross-view-callers.md) · [plan](hear-who-cross-view-plan.md). Uses [S19A](../SOURCES.md#s19a-retagged-deployment) `retag.csv` (SHA-256 `17b37605…069856`, printed by the matcher). `$D` is a local copy of the source files listed in SOURCES.md. pandas and NumPy for the matcher, scorer and the first two post hoc scripts, standard library for the check and the R1 arrival script. Keep `OUT` outside the checkout.
