@@ -54376,3 +54376,15 @@ python3 -I $E/corrections.py $E/leaps.py $D trial 400
 
 Expect `chances  191 days 20  started 0.115  expected 0.107` and `VERDICT NO`. The score takes seconds, made-up worlds some minutes. Fixed seeds, no manual step. `after.txt` prints 7 of 8 for groups noted by two teams, which counts three events twice. Use the 4 of 5 of `corrections.txt`.
 
+## Heard company
+
+[T-2814](../theories/failed/heard-company.md) · [#2814](https://github.com/DenisSergeevitch/whales2human/pull/2814) · [Plan](heard-company/plan.md). Python 3.12, `numpy` and `openpyxl` (tested with 2.5.3 and 3.1.5). The input is one file of 46 KB, [S2814B](../SOURCES.md#s2814b-beaked-whales-heard-on-a-tag). Keep it in a folder `$D` outside the repository.
+
+```sh
+curl -fsSL https://zenodo.org/api/records/4306814/files/Blainvilles_per_min.xlsx/content -o "$D/Blainvilles_per_min.xlsx"
+python3 experiments/heard-company/heard.py "$D/Blainvilles_per_min.xlsx" --score
+python3 experiments/heard-company/check.py "$D/Blainvilles_per_min.xlsx"
+python3 experiments/heard-company/heard.py "$D/Blainvilles_per_min.xlsx" --power
+```
+
+Expect [output.txt](heard-company/output.txt), [check.txt](heard-company/check.txt) and [power.txt](heard-company/power.txt). The score takes about half a minute, the last command about five minutes. `heard.py` stops if the file differs from [the checksum](heard-company/inputs.sha256).
