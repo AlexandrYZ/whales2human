@@ -19441,6 +19441,9 @@ python3 steer.py score 2022 2024
 
 The first command is the planned test. Expect **-0.010 (-0.027 to +0.005)** and "they go on hunting", then **-0.012 (-0.049 to +0.026)** and "not answered". `match.py` is the [plan](slow-listeners/match-plan.md) on the pace of two callers, expect **0.27** against 0.23 and "not confirmed" ([output](slow-listeners/match-test.txt), [2023](slow-listeners/match-development.txt)). Outputs: [test](slow-listeners/test.txt), [2023](slow-listeners/development.txt), [checks](slow-listeners/after.txt).
 
+How often would the plan's rules notice a silence? `python3 -I power.py` in the same folder (needs numpy and scipy), about ten seconds with six cores, from the published tables ([output](slow-listeners/power.txt)).
+Expect "they react" with one listener in ten silent in **55 to 67%** of trials for 2023 and **86 to 91%** for the test years, with one in twenty in 13 to 25% and 32 to 36%. This replaces the reading of `slow.py plant 2023`, which still prints 100% and 71%.
+
 `steer.py` is the [plan](slow-listeners/steer-plan.md) on swimming towards the caller, expect **+0.00 (-0.13 to +0.13)** and "no strong steering" ([output](slow-listeners/steer-test.txt), [2023](slow-listeners/steer-development.txt), [planted](slow-listeners/steer-plant.txt), [with noise](slow-listeners/steer-noise.txt)). Its tables hold one drift per whale and recording ([2022](slow-listeners/2022-drifts.csv), [2023](slow-listeners/2023-drifts.csv), [2024](slow-listeners/2024-drifts.csv)), made with [`far.py`](https://github.com/abarsegov/whales2human/blob/claude/adeon-far-bearings/experiments/adeon/far.py).
 
 For each year there are three tables: recordings ([2022](slow-listeners/2022-recordings.csv), [2023](slow-listeners/2023-recordings.csv), [2024](slow-listeners/2024-recordings.csv)), bouts ([2022](slow-listeners/2022-bouts.csv), [2023](slow-listeners/2023-bouts.csv), [2024](slow-listeners/2024-bouts.csv)) and listeners ([2022](slow-listeners/2022-listeners.csv), [2023](slow-listeners/2023-listeners.csv), [2024](slow-listeners/2024-listeners.csv)). The last one holds the clicks of a whale in every 5 s, written with one letter or digit, and its pace in every 10 s.
@@ -52499,9 +52502,11 @@ for w in phase phase_placebo mem0 mem0.1 mem0.15 mem0.3 whale bout; do python3 -
 python3 -I $E/score.py S19A.csv S06 --score
 python3 -I $E/score.py S19A.csv S06 --score --fine
 python3 -I $E/check.py S19A.csv S06
+python3 -I $E/kinds.py S19A.csv S06         # correction: other names for the kinds, 3 minutes
+python3 -I $E/check.py S19A.csv S06 listed  # the same by the second program, also with split
 ```
 
-Expect a gain of +0.0749 without phase and +0.0749 with it from both programs, +0.0658 with finer phases, and PASS for all eight worlds. Each world takes about a minute, the scores less than two.
+Expect a gain of +0.0749 without phase and +0.0749 with it from both programs, +0.0658 with finer phases, and PASS for all eight worlds. Each world takes about a minute, the scores less than two. With the listed type names expect +0.1758 and +0.0676 from both programs.
 
 ## Neighbour style
 [Finding](../theories/current/neighbour-style.md) · [plan](neighbour-style-plan.md). Needs Python 3.10 or later with NumPy and SciPy, `pacific_coda_data.csv` from
@@ -54221,6 +54226,46 @@ awk -F, -f $D/recount.awk $IN/Haifa_annotations.csv                      # recou
 
 Expect `quick even five, before the first feeding dive: BELOW`, `25 of 2326 calls`, and `quick opening, before the first feeding dive: ABOVE`, `178 of 2326 calls`. The second vote decides nothing, see the page. Fixed seeds, no manual step. Every program but `check.py` and the awk count stops if an input has another SHA-256.
 
+
+## Spoken ships
+
+[T-2772 result](../theories/current/spoken-ships.md) · [plan](spoken-ships/plan.md) · [program](spoken-ships/spoken.py), [made-up whales](spoken-ships/trials.txt), [score](spoken-ships/output.txt) · [checks after the score](spoken-ships/after.py), [output](spoken-ships/after.txt) · [second count](spoken-ships/check.py), [output](spoken-ships/check.txt) · [count and attacks by the reviewing agent](spoken-ships/check_review.py), [output](spoken-ships/check_review.txt) · [rows added after the review](spoken-ships/review_rows.py), [output](spoken-ships/review_rows.txt) · [stage of the voyage](spoken-ships/stage.py), [output](spoken-ships/stage.txt) · [counts of every voyage](spoken-ships/voyages.csv). Python 3.14 with NumPy 2.5 and SciPy 1.18.
+
+**Without any download**, from the counts of every voyage, standard library only:
+
+```sh
+python3 -I experiments/spoken-ships/from_counts.py experiments/spoken-ships/voyages.csv
+```
+
+Expect `1553 before, 1667 after, gain +0.071, p 0.021`. **From the logs:** the inputs are [S2772W](../SOURCES.md#s2772w-whaling-logs-day-by-day), kept outside the repository. The commands fetch about 36 MB into `$D`. The site with the voyage files may have changed. The programs built on `spoken.py` stop if a file differs.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/spoken-ships
+D="$(mktemp -d)"
+for f in coml/CoMLLogbookData aowl/AmericanOffshoreWhalingLogbookData; do
+  curl -fLsS "https://whalinghistory.org/$f.zip" -o "$D/$(basename $f).zip"
+  unzip -q "$D/$(basename $f).zip" -d "$D/$(basename $f)"
+done
+ATLAS="$D/atlas"
+mkdir -p "$ATLAS/voyages"
+awk '{print $2}' $E/atlas.sha256 | while read -r f; do
+  curl -fLsS "https://whaling-logs.rmcentush.com/data/$f" -o "$ATLAS/$f"
+done
+(cd "$ATLAS" && shasum -a 256 -c "$OLDPWD/$E/atlas.sha256")
+COML="$(dirname "$(find "$D" -name 'coml_spoken*.txt')")"
+AOWL="$(find "$D" -name aowl_20250916.txt)"
+python3 -I $E/spoken.py counts "$COML" "$ATLAS"
+python3 -I $E/spoken.py score "$COML" "$ATLAS" "$AOWL"
+python3 -I $E/after.py "$COML" "$ATLAS"
+python3 -I $E/check.py "$COML" "$ATLAS"
+python3 -I $E/check_review.py "$COML" "$ATLAS"
+python3 -I $E/review_rows.py "$COML" "$ATLAS"
+python3 -I $E/stage.py "$COML" "$ATLAS" "$D/voyages.csv"
+python3 -I $E/spoken.py trials "$COML" "$ATLAS" 200
+```
+
+Expect `VERDICT after, cause open` and `2972  160  1553  1667  +0.071 (+0.015 to +0.128)  p 0.0222`. The verdict block prints p .0204 from another draw of the same test. Seconds each, the trials about two minutes. Fixed seeds, no manual step.
 
 ## T-2763 Grunt yardstick
 
