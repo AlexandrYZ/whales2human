@@ -40,6 +40,15 @@ minute 127 36 14 0 0 72 0 36
 leave one out: top right false 0.4127..0.5587 0.0115..0.0607 0.0283..0.0675
 disjoint starts 66 34 9 4 119 4 66
 strongest absent: start and left middle right 324 0.863806 0.613670 0.893837
+oracle: subset method n budget track-max min-false minute-max min-false unrestricted
+full phase 327 49 79 228 181 177 402
+full level 327 49 209 93 250 75 539
+full shape 327 49 101 181 212 133 471
+full late 327 49 63 - 143 - 318
+disjoint phase 66 9 17 43 52 24 82
+disjoint level 66 9 51 19 69 9 109
+disjoint shape 66 9 14 40 51 21 92
+disjoint late 66 9 6 - 28 - 61
 track 306 groups 274 minutes 5
 method cut n top right wrong abstain false always
 phase 0.809168 274 108 8 5 535 5 274
@@ -59,6 +68,15 @@ leave one out: top right false 0.3665..0.4298 0.0050..0.0176 0.0100..0.0262
 disjoint starts 54 23 1 2 105 2 54
 without 19 269 103 8 5 525 5 269
 strongest absent: start and left middle right 166 0.861921 0.819201 0.784161
+oracle: subset method n budget track-max min-false minute-max min-false unrestricted
+full phase 274 41 74 223 93 211 318
+full level 274 41 100 109 168 90 406
+full shape 274 41 87 185 106 165 363
+full late 274 41 27 - 49 - 234
+disjoint phase 54 8 18 41 28 32 65
+disjoint level 54 8 16 25 35 17 75
+disjoint shape 54 8 16 34 30 23 72
+disjoint late 54 8 3 - 13 - 46
 track 671 groups 27 minutes 2
 method cut n top right wrong abstain false always
 phase 0.763706 27 11 10 12 32 13 27
@@ -74,3 +92,12 @@ minute 63 7 3 0 2 12 1 7
 leave one out: top right false 0.4000..0.4286 0.0000..0.2500 0.1429..0.6000
 disjoint starts 5 2 2 2 6 2 5
 strongest absent: start and left middle right 14 0.827322 0.782068 0.700458
+oracle: subset method n budget track-max min-false minute-max min-false unrestricted
+full phase 27 4 4 23 4 21 33
+full level 27 4 17 11 21 6 39
+full shape 27 4 6 22 8 19 30
+full late 27 4 0 - 2 - 16
+disjoint phase 5 0 0 4 0 3 7
+disjoint level 5 0 10 0 10 0 10
+disjoint shape 5 0 0 - 0 - 3
+disjoint late 5 0 0 - 0 - 2
