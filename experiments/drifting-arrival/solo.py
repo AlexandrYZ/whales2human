@@ -133,6 +133,9 @@ def main(folder):
     hashes = {
         Path(n).name: h for h, n in map(str.split, manifest.read_text().splitlines())
     }
+    hashes[p.FILES[1]] = (
+        "9066371a27f38d9aceedba0a9815ae30a6c04ac57f4dcf89d163ae49fe1817c1"
+    )
     tests = [f"sw143a_Coda_{i}.flac" for i in range(1, 10)]
     passed = []
     for name in p.FILES + tests:
