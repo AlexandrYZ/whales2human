@@ -57,7 +57,7 @@ Only the inner lunges of a common dive count, not its first and last. Both chanc
 | 50%, but within about 3 s (after the score) | 39% | |
 | All, but within about 5 s (after the score) | 46.5% | |
 
-In the made-up pairs the rule never ended in "undecided". So a "no" says only that the rule for "yes" failed, and it is worth what this table says.
+In the made-up pairs the rule never ended in "undecided", and in the reviewer's in at most 1 of 200. So a "no" says only that the rule for "yes" failed, and it is worth what this table says.
 
 A tight tie of four in ten of the calf's lunges or more is unlikely. In the reviewer's made-up pairs, those with 50 or 60% tied (share found 38 and 46%, about the weaker minke group) were called "no" in 3.5% and 0%. **A small tie, or a loose one that wavers by several seconds, would often be missed.** If all of the calf's lunges followed hers that loosely, hits counted within 10 s would show it in 98.5% of made-up pairs. In the real pair they do not (p .38 and .17, next table). A loose tie of half of them would show in 38% only.
 
