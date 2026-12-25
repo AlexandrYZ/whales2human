@@ -37,19 +37,31 @@ for (d, n), g in w[w.nClicks >= 2].groupby(["d", "nClicks"]):
 nanrows = df[df["Focal"].isna()]
 
 
+TALLY = {}
+
+
+def tick(k):
+    TALLY[k] = TALLY.get(k, 0) + 1
+
+
 def rows_from(seq, tag_of, nan_times=None):
     """seq: list of (index, time, nclicks) of one record sorted by time."""
     out = []
+    for _ in seq:
+        tick("wearer")
+    for _ in range(min(2, len(seq))):
+        tick("fewer than 2 earlier")
     for j in range(2, len(seq)):
         i0, t0, n0 = seq[j]; i1, t1, n1 = seq[j - 1]; i2, t2, n2 = seq[j - 2]
         if min(n0, n1, n2) < 3:
-            continue
+            tick("<3 clicks"); continue
         if not (0 < t0 - t1 <= 120 and 0 < t1 - t2 <= 120):
-            continue
+            tick("gap rule"); continue
         if nan_times is not None and np.any((nan_times > t2) & (nan_times < t0)):
-            continue
+            tick("missing Focal between"); continue
         if i0 in bad or i1 in bad or i2 in bad:
-            continue
+            tick("disputed"); continue
+        tick("scored")
         prev = [lab(s[2]) for s in seq[:j] if s[2] >= 3]
         rec5 = [lab(s[2]) for s in seq[max(0, j - 6): j - 1] if s[2] >= 3]
         l3 = lab(seq[j - 3][2]) if j >= 3 and seq[j - 3][2] >= 3 else None
@@ -57,16 +69,18 @@ def rows_from(seq, tag_of, nan_times=None):
     return out
 
 
-dev = []
+print("recount S19A disputed rows flagged: %d; tags spanning >1 date: %d" % (len(bad), int((w.groupby("Tag")["d"].nunique() > 1).sum())))
+dev, later = [], []
 for tag, g in w.groupby("Tag"):
-    if g["d"].iloc[0] not in DEVD:
-        continue
     g = g.sort_values("TsTo")
     nt = nanrows[nanrows.Tag == tag]["TsTo"].to_numpy(float)
-    dev += rows_from(list(zip(g.index, g.TsTo.astype(float), g.nClicks.astype(int))), tag, nt)
+    rr = rows_from(list(zip(g.index, g.TsTo.astype(float), g.nClicks.astype(int))), tag, nt)
+    (dev if g["d"].iloc[0] in DEVD else later).extend(rr)
+print("recount S19A tally:", TALLY, "dev", len(dev), "later", len(later))
+TALLY.clear()
 
-# ---- S04
-test = []
+# ---- S04 (post hoc after review: also screen sw140a vs sw140b for codas credited to both wearers)
+test, mayseq = [], {}
 for tg, nums in KEEP.items():
     for k in nums:
         fn = "%s_Coda_%d" % (tg, k)
@@ -76,10 +90,19 @@ for tg, nums in KEEP.items():
             v = sh.row_values(r)
             t = [x for x in v[4:] if isinstance(x, float)]
             if t and v[1] == 1:
-                seq.append(((fn, r), t[0], len(t)))
-        seq.sort(key=lambda s: s[1])
-        for row in rows_from(seq, tg):
-            row["file"] = fn; test.append(row)
+                seq.append(((fn, r), t[0], len(t), np.diff(t)))
+        mayseq[fn] = sorted(seq, key=lambda s: s[1])
+A = [s for f, q in mayseq.items() if f.startswith("sw140a") for s in q]
+B = [s for f, q in mayseq.items() if f.startswith("sw140b") for s in q]
+for x in A:
+    for y in B:
+        if x[2] == y[2] and x[2] >= 2 and np.all(np.abs(x[3] - y[3]) <= 0.002):
+            bad.add(x[0]); bad.add(y[0])
+print("recount S04 sw140a/sw140b disputed rows flagged:", sum(1 for s in A + B if s[0] in bad))
+for fn, seq in mayseq.items():
+    for row in rows_from([s[:3] for s in seq], fn[:6]):
+        row["file"] = fn; test.append(row)
+print("recount S04 tally:", TALLY)
 
 share = np.bincount([r["y"] for r in dev], minlength=9) + 0.5
 share = share / share.sum()
@@ -145,3 +168,34 @@ gc = (ll2(t3, "two", bC) - base).mean(); gp = (ll2(t3, "three", bP) - base).mean
 print("  placebo rows %d: cue %+.4f, t-3 placebo %+.4f" % (len(t3), gc, gp))
 p1 = G > 0 and lo > 0; p3 = gc > gp
 print("RECOUNT VERDICT:", "PASS" if p1 and p2 and p3 else ("FAIL" if G <= 0 else "INCONCLUSIVE"))
+
+# ---- added after review (post hoc): later S19A dates, and post hoc lines (a) and (c)
+gl = ll2(later, "two", bC) - ll2(later, None, bR)
+print("recount S19A later: n %d, gain %+.4f" % (len(later), gl.mean()))
+
+
+def drop4(rows, mode):  # rival without the recent-five mix (column 19)
+    return np.delete(feats(rows, mode), 19, axis=2)
+
+
+def train_x(X, y):
+    pen = np.r_[np.zeros(8), np.ones(X.shape[2] - 8)]
+
+    def f(b):
+        s = np.einsum("nkf,f->nk", X, b); mx = s.max(1); ls = mx + np.log(np.exp(s - mx[:, None]).sum(1))
+        P = np.exp(s - ls[:, None]); Y = np.eye(9)[y]
+        return -(s[np.arange(len(y)), y] - ls).sum() + 0.5 * (pen * b * b).sum(), -np.einsum("nk,nkf->f", Y - P, X) + pen * b
+    return minimize(f, np.zeros(X.shape[2]), jac=True, method="L-BFGS-B", options={"maxiter": 5000}).x
+
+
+def ll2_x(X, rows, b):
+    y = np.array([r["y"] for r in rows]); s = np.einsum("nkf,f->nk", X, b)
+    mx = s.max(1); ls = mx + np.log(np.exp(s - mx[:, None]).sum(1))
+    return (s[np.arange(len(y)), y] - ls) / math.log(2)
+
+
+yd = np.array([r["y"] for r in dev])
+b0 = train_x(drop4(dev, None), yd); b0c = train_x(drop4(dev, "two"), yd)
+ga = ll2_x(drop4(test, "two"), test, b0c) - ll2_x(drop4(test, None), test, b0)
+gcx = ll2(test, None, bR) - ll2_x(drop4(test, None), test, b0)
+print("recount post hoc (a) cue over lane rival, S04: %+.4f; (c) recent mix over lane rival, S04: %+.4f" % (ga.mean(), gcx.mean()))

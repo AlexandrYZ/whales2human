@@ -4589,7 +4589,7 @@ python3 -I experiments/two-back/check.py "$D/S01/retag.csv" "$D/S04"
 python3 -I experiments/two-back/posthoc.py --retag "$D/S01/retag.csv" --may "$D/S04"
 ```
 
-`run.py` writes `two-back/weights.json` and prints [output.txt](two-back/output.txt): 890 development and 192 S04 rows, `S04 PRIMARY: scored 192, gain G -0.0167 bits/coda, file bootstrap 95% [-0.0669, +0.0419]` and `VERDICT: FAIL`. `check.py` is separate code and prints the same G, interval, tag gains, placebo and `RECOUNT VERDICT: FAIL`. `posthoc.py` (after the result) prints [posthoc-output.txt](two-back/posthoc-output.txt).
+`run.py` writes `two-back/weights.json` and prints [output.txt](two-back/output.txt): 890 development and 192 S04 rows, `S04 PRIMARY: scored 192, gain G -0.0167 bits/coda, file bootstrap 95% [-0.0669, +0.0419]` and `VERDICT: FAIL`. `check.py` is separate code and prints the same G, interval, tag gains, placebo and `RECOUNT VERDICT: FAIL`. `posthoc.py` (after the result) prints [posthoc-output.txt](two-back/posthoc-output.txt). After review, `check.py` also recounts every exclusion, the later dates and post hoc lines (a) and (c) ([check-output.txt](two-back/check-output.txt)). `python3 -I experiments/two-back/review_posthoc.py --retag "$D/S01/retag.csv" --may "$D/S04"` (post hoc) prints [review-posthoc-output.txt](two-back/review-posthoc-output.txt).
 
 ## T-1893 · Does rapid tag motion coincide with disagreement on coda vowels?
 
