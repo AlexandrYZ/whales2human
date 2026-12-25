@@ -1,4 +1,4 @@
-"""Invented tracks only. Test boundary rules before opening follow-up."""
+"""Invented tracks only. Boundary rules and exact assignment checks."""
 import sys
 import unittest
 from dataclasses import replace
@@ -74,6 +74,48 @@ class Tests(unittest.TestCase):
             self.assertAlmostEqual(r['gain'],sgn*6)
             self.assertEqual(r['replace'],1)
             self.assertAlmostEqual(sum(r['bounds']),sgn*6)
+
+
+class AssignmentTests(unittest.TestCase):
+    def test_one_target_cannot_help_twice(self):
+        import numpy as np
+        from relink import solve
+        from audit import optimal
+        # Independently each would take column zero. The best legal sum is 12, not 17.
+        costs = np.array([[9.,2.,1.],[8.,3.,-2.]])
+        edges = {i:{j:(v,0,1) for j,v in enumerate(row)} for i,row in enumerate(costs)}
+        lo,hi,choice,number = optimal(edges)
+        self.assertEqual((lo,hi,number),(0.,12.,6))
+        self.assertEqual(choice,{0:0,1:1})
+        self.assertAlmostEqual(solve(costs)[0],lo)
+        self.assertAlmostEqual(solve(-costs)[0],-hi)
+
+    def test_ties_and_blocked_columns(self):
+        import numpy as np
+        from relink import first_minimum
+        costs = np.array([[1.,1.,1.],[1.,np.inf,np.inf]])
+        self.assertEqual(list(first_minimum(costs)),[1,0])
+
+    def test_tiny_graphs(self):
+        import itertools
+        import numpy as np
+        from audit import optimal
+        from relink import first_minimum
+        from weights import components
+        for flags in itertools.product([0,1],repeat=6):
+            include = np.eye(3,dtype=bool)
+            include[~include] = flags
+            vals = np.arange(9).reshape((3,3))%5
+            feasible = [v for v in itertools.permutations(range(3))
+                        if all(include[i,j] for i,j in enumerate(v))]
+            solutions = [(sum(vals[i,j] for i,j in enumerate(v)),v) for v in feasible]
+            edges = {i:{j:(vals[i,j],vals[i,j],1) for j in range(3) if include[i,j]}
+                     for i in range(3)}
+            lo,hi,choice,num = optimal(edges)
+            self.assertEqual((lo,hi,num),(min(solutions)[0],max(solutions)[0],len(feasible)))
+            self.assertEqual(np.prod(list(components(edges))),num)
+            self.assertEqual(tuple(choice.values()),min(solutions)[1])
+            self.assertEqual(tuple(first_minimum(np.where(include,vals,np.inf))),min(solutions)[1])
 
 
 if __name__ == '__main__':
