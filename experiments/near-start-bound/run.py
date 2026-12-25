@@ -344,6 +344,50 @@ def curve(rows):
         print("release", k, summary([r for r in rows if r not in gone]))
 
 
+def review_budget(rows, two, labels):
+    """Original protections may fail. Further verifications count as certain."""
+    free = sorted([r for r in rows if r.n and allowed(r) and r not in two],
+                  key=lambda r: (round(r.e, 10), r.other.line))
+    fixed = [r for r in rows if r.n and r not in free]
+    for level in [1.33, 1.35, 1.36, 1.50]:
+        price = lambda r: advantage(r, level)
+        assert all(price(r) > 0 for r in free + fixed)
+        weakest = sorted(fixed, key=price, reverse=True)
+        for errors in [0, 1, 2, 5]:
+            adverse = set(free+weakest[:errors])
+            start = fsum(price(r) for r in rows if r not in adverse)
+            need = []
+            for order in [free, free[::-1]]:
+                need.append(next(i for i, z in enumerate(accumulate(
+                    map(price, order), initial=start)) if z > 1e-10))
+            print("level", level, "failures", errors, "targeted / any", *need)
+    print("audit: tag wearer_line other_line mark stereo shift_mass review_priority")
+    for r in sorted(free + fixed, key=lambda z: z.other.line):
+        w, = r.partners
+        print(r.other.tag, w.line, r.other.line, int(not allowed(r)),
+              labels.get(r, "unavailable"), f"{r.e:.10f}",
+              free.index(r)+1 if r in free else "-")
+
+
+def donor_capacity(graph):
+    """Maximum bipartite matching via augmenting paths."""
+    owner = {}
+
+    def add(row, seen):
+        for c in graph[row]:
+            if c in seen:
+                continue
+            seen.add(c)
+            if c not in owner or add(owner[c], seen):
+                owner[c] = row
+                return True
+        return False
+
+    for row in graph:
+        add(row, set())
+    return len(owner)
+
+
 def match_shape(records, streams, chosen, rows, may_rows):
     """An illustration of support, not an estimator for a real cut rate."""
     from statistics import median
@@ -399,10 +443,25 @@ def match_shape(records, streams, chosen, rows, may_rows):
               "medians", *(f"{median(x):.5f}" for x in zip(*matched)))
 
 
+    # Does a count-specific maximum sometimes reject ordinary isolated strings?
+    sizes = {r.other.n+r.partners[0].n for r in choices}
+    for short in (False, True):
+        maps = []
+        for n in sorted(sizes):
+            ok = [c for c in lone[n] if min(np.diff(c.clicks)) > 0]
+            for c in ok:
+                if short and c.clicks[1]-c.t >= NEAR:
+                    continue
+                others = [d for d in ok if d.tag != c.tag]
+                maps.append(None if not others else
+                            rough(c.clicks) > max(rough(d.clicks) for d in others))
+        print("isolated above other-date maximum, early only", short, "total", len(maps),
+              "unsupported", maps.count(None), "outside", maps.count(True))
     for label, target in [("S19A", rows), ("May", may_rows)]:
         free = minimum(target)[0]
         for relax in range(3):
             outside, support, donors, sites, interior = set(), 0, set(), set(), []
+            graph = {}
             for r in free:
                 w, = r.partners
                 q, side = zip(*sorted([(t, 1) for t in w.clicks]+[(t, 0) for t in r.other.clicks]))
@@ -414,6 +473,7 @@ def match_shape(records, streams, chosen, rows, may_rows):
                             and (relax >= 2 or length/1.5 <= a.end-a.t <= length*1.5)
                             and (relax >= 1 or match(side, length, a))]
                 if controls:
+                    graph[r] = controls
                     support += 1
                     donors.update(controls)
                     sites.add(w.tag)
@@ -421,6 +481,9 @@ def match_shape(records, streams, chosen, rows, may_rows):
                         outside.add(r)
                 if min(len(w.clicks), len(r.other.clicks)) >= 4:
                     interior.append(rough(q) > max(rough(w.clicks), rough(r.other.clicks)))
+            print("maximum disjoint matches", donor_capacity(graph),
+                  "one control", sum(len(v) == 1 for v in graph.values()),
+                  "largest reuse", max(Counter(c for v in graph.values() for c in v).values(), default=0))
             print(label, "relaxation", relax, "support", support, "tags", len(sites),
                   "donors", len(donors), "above largest", len(outside),
                   "rougher than both parts", sum(interior), "of", len(interior))
@@ -471,12 +534,13 @@ def stereo(root, rows):
     mod.measure(codas, root / "S07", Counter())
     lookup = {q["line"]: q for q in codas if q["line"] in mod.STEREO_LINES}
     status = Counter()
-    two = set()
+    two, labels = set(), {}
     for r in rows:
         for w in r.partners:
             a, b = ordered(w, r.other)
             if a.line in lookup and b.line in lookup:
                 label = mod.pair_class(lookup[a.line], lookup[b.line])
+                labels[r] = label
                 status[label, witness(a, b)] += 1
                 if label == "two":
                     two.add(r)
@@ -484,6 +548,7 @@ def stereo(root, rows):
     print("direction, mark", sorted(status.items()))
     report("protect two directions too", rows, lambda r: allowed(r) and r not in two)
     protect(rows, two)
+    review_budget(rows, two, labels)
 
 
 def controls():
@@ -532,6 +597,8 @@ def main(root):
     assert n41 == overlaps and {key(p): witness(*p) for p in p41} == {
         key(p): witness(*p) for p in wide}
     print("40 vs 41 mark ceiling on the wide table: same near pairs and flags")
+    assert len(kept) == len(ticks) == len({r.other for r in rows if r.n})
+    assert len({w for r in rows for w in r.partners}) == len(ticks)
     print("broad split: in target, pairs, witnesses, shared")
     for selected in (True, False):
         sub = [p for p in wide if (key(p) in kept) == selected]

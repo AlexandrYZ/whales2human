@@ -241,3 +241,14 @@ other dates for the same count. Restrict counts to those of the
 first gap <150 ms among the tested singles. Any error removes a
 literal reading as a hard separator. Do not use this timing screen
 as another source label.
+
+## Refit with the stereo rows held
+
+The preceding 56 and 70 merge examples can combine pairs with
+different measured directions. Before fitting new worlds, restrict
+the last comparison to the 61 pairs with neither protection. Merge
+all 61, then retain the top five, then the top seven of the row
+list, merging the other 56 or 54. Keep the same refit rule and
+seeds. This distinguishes the fixed 1.33 arithmetic from the model's
+tail after new fitting. No claim that these are optimal for the
+refitted simulator or that the five or seven are verified.
