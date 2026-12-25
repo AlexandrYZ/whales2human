@@ -17,3 +17,7 @@
 **Shown without a vote.** Shallow minus deep, each place, other limits (1 and 6 clicks), crowded pieces with more than 4 clicks a second, dolphins. The crowded ones carried most of the drop at dawn.
 
 **If it fails,** the second hole is a feature of MC and GC in 2010 to 2017, and T-2802 stays a matter of the morning.
+
+---
+
+**Note, 25 December 2026, 08:16 Moscow time, while the sound is being read and before any of it was counted.** In the review of T-2802 @sergey-nechaev showed that a passed vote against the mean of both sides can hide a curved step from day to night. So the word "hole" gets a stricter rule here: the share after sunset must lie below the time before **and** below the time after, each at one-sided p < .025. If only the vote passes, we say "lower than the mean of both sides" and no more.
