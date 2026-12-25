@@ -25,7 +25,7 @@ Hz a year, straight line through 11 autumns (2024 has no September or October so
 
 "Hours" counts those with 3 or more calls, of 638 that could be used. The row of the pictures uses the 380 confirmed calls of both lists. The looser list holds 26,069 calls, the strict one 11,139.
 
-**A few hours of other sounds in our own list flatten our looser line.** Eight hours lie more than 3 Hz from the median hour of their year. Every hour counts once, however few calls it has. Three hours of 2026 weigh most: 17 September 19 h, 22 September 14 h and 25 October 17 h, with 4, 6 and 5 calls. Without these three the slopes are −0.250 and −0.216. The hour with the most such calls, 13 October 2022 17 h, changes little (0.002). Most of its 97 look like short units of another animal's song. Two of the eight hours hold two real B calls each beside false ones. Both critics found all this after scoring, so the planned numbers stay in the table above. Four ways to limit the effect agree:
+**A few hours of other sounds in our own list flatten our looser line.** Eight hours lie more than 3 Hz from the median hour of their year. Every hour with 3 or more calls counts the same, whether it has 3 or 97. Three hours of 2026 weigh most: 17 September 19 h, 22 September 14 h and 25 October 17 h, with 4, 6 and 5 calls. Without these three the slopes are −0.250 and −0.216. The hour with the most such calls, 13 October 2022 17 h, changes little (0.002). Most of its 97 look like short units of another animal's song. By their pitch, four of the eight hours hold two likely B calls each beside the false ones ([list](outputs/mine_9.txt)). The critics found this after scoring, so the planned numbers stay in the table above. Four ways to limit the effect agree:
 
 | Looser list | Hours | 1 s after the start | Middle of the call |
 | --- | ---: | ---: | ---: |
@@ -55,7 +55,7 @@ It seems to follow the body of the call more than its first second. All of this 
 | One fixed shape of 3 s | 32% | 85% |
 | Chance: another published call of the same hour | 43% | 84% |
 
-Both shapes repeat the yearly differences, so these alone do not tell a long shape from a short one. The single calls do.
+With both shapes the difference to our start pitch grows as it does for the published pitch (0.03 Hz a year), so this growth alone does not tell a long shape from a short one. The single calls speak for the long one.
 
 **Our two pitches, call by call.** After one constant (the median difference, 1.85 Hz) the published pitch agrees with our middle pitch within 0.5 Hz in 91% of calls, and with our start pitch in 71% (median difference 0.52 Hz). With the published calls of the same hour mixed up it is 72% and 58%. This comparison alone settles nothing: our start pitch is three times less exact than our middle pitch, and with the same error added the 91% drops to 70%.
 
@@ -86,7 +86,7 @@ Where a row gives two numbers, the first is the pitch 1 s after the start and th
 
 [calls33.csv](calls33.csv) lists all of them with the published pitch, our measurement, the three readings and a SHA-256 of the bytes we read. Rows are counted from 0, in the order of [sample_calls.csv](../sample_calls.csv).
 
-- **Readers:** in 32 of 33 a B call starts there, each time by all three readers. The start they read lies within 1 s of the listed time in 27 calls and within 2.2 s in all 32.
+- **Readers:** in 32 of 33 a B call starts within 4 s of the marked moment (second 0, see Method 7), each time by all three readers. The start they read lies within 1 s of the listed time in 27 calls and within 2.2 s in all 32.
 - **The exception is row 30**, 2 September 2026, 08:59:22 UTC. The B call is clear, but the readers do not see it start there. In our picture it begins about 5 s before the listed time. That number was read off by the agent that did this work.
 - **Our finder** has a call within 4 s of the listed time for 28 of 33. One of them is row 30: it starts half a second before the listed time, against the readers, so both programs seem to enter this call late. It lacks rows 11, 16, 24, 27 and 28, where the pictures show a B call.
 - **Pitch:** in 27 of these 28 the published pitch and our middle pitch agree within 0.5 Hz after one constant (the median difference, 1.74 Hz). Row 30 is the one that does not.
@@ -148,7 +148,7 @@ The first row decides: v2 says "undecided" when it is missed. Without that row t
 ## What we do not know
 
 - **Whether it holds at another place.** All of this is one position. [Rice et al. 2022](../../../SOURCES.md#s1574r-blue-whale-pitch) report −0.27 Hz a year off Southern California for 2006 to 2019, on other recordings and at another point of the call (10 s). No range is given there.
-- **The exact rate.** The choice of list and of the point in the call moves it between −0.20 and −0.27, or −0.22 and −0.28 without the hours of other sounds. The median call of each year gives −0.28 (start) and −0.24 (middle). The second hydrophone alone and the fits with steps give less, down to −0.17, with wide ranges. The published range (−0.262 to −0.218) covers the scatter of the years around a line, not these choices.
+- **The exact rate.** The choice of list and of the point in the call moves it between −0.20 and −0.27, or −0.22 and −0.28 without the hours of other sounds. The median call of each year gives −0.28 (start) and −0.24 (middle). The second hydrophone alone, the fits with steps and the third finder at its loosest cutoff give less, down to −0.17, with wide ranges. The published range (−0.262 to −0.218) covers the scatter of the years around a line, not these choices.
 - **How sure a single year is.** By blocks of 7 days most yearly values are uncertain by 0.02 to 0.14 Hz (one standard error), but by 0.20 to 0.28 in 2023 and 2026, and by 0.47 in 2026 on the strict list. The line gives all years the same weight.
 - **How many whales called.** A few singers may supply many calls of an hour.
 - **Why the pitch falls, and whether whales notice.**
@@ -157,7 +157,7 @@ MBARI's own notebook [Blue B Call Index](../../../SOURCES.md#sPRNUMn-blue-b-call
 
 ## Repeat it
 
-Most numbers of this page, in a few seconds and without a download ([expected output](output.txt)):
+Most numbers of this page, in a few seconds and without a download ([expected output](output.txt)). It needs numpy and pandas.
 
 ```sh
 python3 experiments/blue-pitch/from-sound/check.py

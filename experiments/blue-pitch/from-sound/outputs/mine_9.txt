@@ -29,3 +29,11 @@ middle (b) 2017 to 2023, one hydrophone -0.177 (-0.218 to -0.135)
 middle     with a step allowed at each change of hydrophone -0.167 (-0.250 to -0.083) steps [-0.26 -0.16]
 middle (d) day of year held constant -0.199 (-0.235 to -0.162) per 30 days -0.07
 middle leave one year out -0.222 to -0.181
+hour more than 3 Hz from the median hour of its year (43.5 Hz): 2016-09-02 19 h, 3 calls, 2 within 1.2 Hz of it; middle pitches 33.9 43.7 43.8 
+hour more than 3 Hz from the median hour of its year (41.9 Hz): 2022-10-13 17 h, 97 calls, 17 within 1.2 Hz of it; middle pitches 36.2 40.3 41.3 41.4 41.4 41.5 41.5 41.5 ...
+hour more than 3 Hz from the median hour of its year (41.7 Hz): 2023-09-21 08 h, 3 calls, 1 within 1.2 Hz of it; middle pitches 41.6 47.3 50.3 
+hour more than 3 Hz from the median hour of its year (41.7 Hz): 2023-10-16 18 h, 4 calls, 2 within 1.2 Hz of it; middle pitches 41.2 41.5 51.1 53.0 
+hour more than 3 Hz from the median hour of its year (41.2 Hz): 2025-10-08 01 h, 5 calls, 0 within 1.2 Hz of it; middle pitches 35.2 35.5 35.7 36.0 40.0 
+hour more than 3 Hz from the median hour of its year (41.2 Hz): 2026-09-17 19 h, 4 calls, 2 within 1.2 Hz of it; middle pitches 40.9 42.2 50.8 51.1 
+hour more than 3 Hz from the median hour of its year (41.2 Hz): 2026-09-22 14 h, 6 calls, 1 within 1.2 Hz of it; middle pitches 42.2 50.1 50.2 50.3 50.5 51.0 
+hour more than 3 Hz from the median hour of its year (41.2 Hz): 2026-10-25 17 h, 5 calls, 2 within 1.2 Hz of it; middle pitches 41.2 42.2 49.4 50.7 50.9 

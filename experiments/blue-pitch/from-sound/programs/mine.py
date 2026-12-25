@@ -26,3 +26,6 @@ if __name__=='__main__':
         h=hours(C,m);D=pd.get_dummies(h.year).astype(float);u=(h.doy.values-274)/30;M=np.c_[D.values,u,u**2];b=np.linalg.lstsq(M,h['mean'].values,rcond=None)[0];print(k,'(d) day of year held constant',s(ols(D.columns.values,b[:len(D.columns)])),'per 30 days %+.2f'%b[-2])
         l=[ols(np.delete(Y,i),np.delete(T[k].values,i))[0] for i in range(len(Y))];print(k,'leave one year out %+.3f to %+.3f'%(min(l),max(l)))
     T.round(4).to_csv(f'data/my_years_{int(cut)}.csv')
+    h=C.groupby(['date','hour','year']).mid_hz.agg(['mean','size']).reset_index();h=h[h['size']>=3];h['usual']=h.year.map(h.groupby('year')['mean'].median())
+    for _,r in h[(h['mean']-h.usual).abs()>3].iterrows():
+        v=C[(C.date==r.date)&(C.hour==r.hour)].mid_hz;print('hour more than 3 Hz from the median hour of its year (%.1f Hz):'%r.usual,r.date,'%02d h,'%r.hour,len(v),'calls,',int(((v-r.usual).abs()<=1.2).sum()),'within 1.2 Hz of it; middle pitches',' '.join('%.1f'%x for x in sorted(v)[:8]),'...' if len(v)>8 else '')
