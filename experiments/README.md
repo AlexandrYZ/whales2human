@@ -57275,6 +57275,23 @@ Expect 269 pages listed, 261 by the opening and 8 by a link, at `a483215b1`. Tha
 
 In the table `scope` and `kinds` are the judgement of five agents, one per page. The lookup is `python3 -I tools/check_guide_numbers.py theories/current/chance-summary.md --all --chance`, with [the tool](../tools/guide-numbers.md) of [#2796](https://github.com/DenisSergeevitch/whales2human/pull/2796). The two attack reports are kept as written; their line numbers are those of the first draft.
 
+## Leaving along
+
+[T-2966](../theories/failed/leaving-along.md) · [plan](leaving-along/plan.md) · [program](leaving-along/along.py), [counts and power](leaving-along/power.txt), [score](leaving-along/score.txt) · [checks after the score](leaving-along/after.py), [output](leaving-along/after.txt) · [second program](leaving-along/second.py), [output](leaving-along/second.txt)
+
+Python 3 with numpy. The photographs of [S1645B](../SOURCES.md#s1645b-dominica-sighting-records) and the coda table of [S19A](../SOURCES.md#s19a-retagged-deployment) are kept outside the repository. `along.py` loads `photo-departures/sizing.py`, which checks the SHA-256 of both.
+
+```sh
+E=experiments/leaving-along
+P="$D/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx"; C="$D/retag.csv"
+A="experiments/labels-use/dives.csv experiments/behaviour-labels/deployments.csv"
+python3 -I $E/along.py "$P" "$C" $A --score
+python3 -I $E/after.py "$P" "$C" $A
+python3 -I $E/second.py "$P" "$C" $A
+```
+
+In zsh write `${=A}` for `$A`. Under a minute in all. Expect `both  7, expected  6.2, p 0.411` and `VERDICT NOT SHOWN`. Without `--score` the first program prints counts and power only. Chances are counted exactly, without random numbers. No manual step.
+
 ## Untagged listeners
 
 [T-2892](../theories/failed/untagged-listeners.md) · [plan](untagged-listeners/plan.md) · [program](untagged-listeners/leave.py), [counts and power](untagged-listeners/power.txt), [score](untagged-listeners/score.txt) · [checks after the score](untagged-listeners/after.py), [output](untagged-listeners/after.txt) · [second program](untagged-listeners/second.py), [output](untagged-listeners/second.txt)
