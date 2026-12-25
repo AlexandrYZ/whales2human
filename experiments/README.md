@@ -54786,3 +54786,37 @@ python3 -I $E/after.py clicks "$O" $E/tapes.csv "$O/clicks"
 ```
 
 Expect `NO-GO` with 7 clean openings on the scoring dates (3, 2, 1 and 1). `second_count.py` does not leave out tapes, so its total is 8, with one on 87005. `gate.py score` refuses to run after a NO-GO. `after.py planted` runs three tapes at a time and needs several GB for each. In zsh, write `${=T}` for `$T`.
+
+## T-2794 Porpoises and ships
+
+[Result](../theories/failed/porpoise-ships.md) · [plan](porpoise-ships/plan.md) · [program](porpoise-ships/porpoises.py) · counts for [2017](porpoise-ships/results/count_2017.txt), [2018 and 2019](porpoise-ships/results/count_2018_2019.txt) · scores for [2017](porpoise-ships/results/score_2017.txt), [2018 and 2019](porpoise-ships/results/score_2018_2019.txt), [all years](porpoise-ships/results/score_all_years.txt) · made-up arrivals for [2017](porpoise-ships/results/trials_2017.txt), [2018 and 2019](porpoise-ships/results/trials_2018_2019.txt), [all years](porpoise-ships/results/trials_all_years.txt), first runs, replaced: [2017 before the tables were corrected](porpoise-ships/results/trials_2017_first.txt), [2018 and 2019 with 60 sets](porpoise-ships/results/trials_2018_2019_first.txt) · [thinned arrivals](porpoise-ships/results/thin_2017.txt) · [after the score](porpoise-ships/after.py), [output](porpoise-ships/results/after.txt) · [second count](porpoise-ships/second_count.py) · [reviewer's count](porpoise-ships/check.py), [output](porpoise-ships/results/check.txt).
+
+Keep the eleven files of [S2794P](../SOURCES.md#s2794p-porpoises-and-ships-in-the-moray-firth) (about 65 MB) in one folder outside the repository. Their names and SHA-256 are in [inputs.sha256](porpoise-ships/inputs.sha256). The two rule programs come from their own pull requests, #2706 and #2757, and `porpoises.py` stops if they differ. Python 3 with NumPy, one processor. `second_count.py` needs the standard library only.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/porpoise-ships
+DATA=porpoise-data        # the eleven files
+RULES=porpoise-rules      # an empty folder for the two rule programs
+git fetch origin pull/2706/head pull/2757/head
+git show 5309d7d5894acbacc5831a1434f6f8f71d90cc5d:experiments/ship-passes/ships.py > $RULES/ships.py
+git show 66bf779287a993bc0af3b5271dbfd390ffe37454:experiments/boat-starts/boats.py > $RULES/boats.py
+python3 -I $E/porpoises.py $DATA $RULES 2017 count
+python3 -I $E/porpoises.py $DATA $RULES 2018,2019 count
+python3 -I $E/porpoises.py $DATA $RULES 2017 score
+python3 -I $E/porpoises.py $DATA $RULES 2018,2019 score
+python3 -I $E/porpoises.py $DATA $RULES 2017,2018,2019 score
+for c in clock known piling dose; do python3 -I $E/after.py $DATA $RULES $c; done
+python3 -I $E/second_count.py $DATA 2017
+python3 -I $E/second_count.py $DATA 2018,2019
+python3 -I $E/after.py $DATA $RULES years
+python3 -I $E/check.py $DATA
+# made-up arrivals, long
+python3 -I $E/porpoises.py $DATA $RULES 2017 trials 200 7
+python3 -I $E/porpoises.py $DATA $RULES 2018,2019 trials 200 7 rules
+python3 -I $E/porpoises.py $DATA $RULES 2017,2018,2019 trials 60 7 curve
+python3 -I $E/porpoises.py $DATA $RULES 2017 thin 100 3
+```
+
+Expect `PLANNED T-2757, a ship comes, hours +1 to +4: fewer, perhaps hidden. scored 634, weeks 43. missing +0.165 (+0.022 to +0.274)` for 2017 and `no. scored 1278, weeks 102. missing -0.037 (-0.117 to +0.047)` for 2018 and 2019. The scores and checks take a few minutes, each long line 10 to 60 minutes. Fixed seeds, no manual step.
+
