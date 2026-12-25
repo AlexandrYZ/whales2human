@@ -161,3 +161,21 @@ python3 -I experiments/sun-clock/sunclock.py INPUTS score
 - First version of this plan (`071e5452d`) went out with four places not yet filled in. `0ada1b3a2` filled in the numbers of the trials. No rule changed, and no hour of day had been looked at.
 - Each date of a ship survey was drawn again, not each week, because a survey lasts two to eight weeks.
 - `after.py`, `starts.py` and `first_files.py` were written after the score.
+
+## Notes after the review (25 December 2026)
+
+The review found that the text above does not suffice to reach the counts. These rules stood only in [sunclock.py](sunclock.py), which was public with the plan and has not changed since.
+
+- **Places used for the sun**, degrees north and west. The Atlantic ones come from the readme of the table, those of the Gulf from the list of recorders in its archive, those of the white-sided dolphins from the table in Alksne 2024. For Hawaii we did not note the source. An error of one degree of longitude moves the result by four minutes, so it would not matter here.
+
+| Table | Places |
+| --- | --- |
+| Western North Atlantic | HZ 41.06, 66.35 · OC 40.23, 67.98 · NC 39.83, 69.98 · BC 39.19, 72.23 · WC 38.37, 73.37 · NFC 37.16, 74.47 · HAT 35.30, 74.88 · GS 33.67, 76.00 · BP 32.11, 77.09 · BS 30.58, 77.39 · JAX 30.28, 80.22 |
+| Hawaii | Hawaii 19.58, 156.02 · Kauai 21.95, 159.89 · Manawai 27.73, 175.64 |
+| Gulf | MC 28.85, 88.47 · GC 27.56, 91.17 · DT 25.54, 84.63 |
+| White-sided dolphins | OCNMS 47.50, 125.35 · PS 36.30, 122.39 · CINMS_C 34.32, 120.81 · SCB_H 32.84, 119.17 · SCB_T 32.89, 117.56 |
+
+- **Legal time of the ships**, by the place of each sighting. South of 23° N and east of 72° W: universal minus 4 hours all year. South of 31° N and west of 85° W: minus 6 hours. All else: minus 5 hours. The last two gain an hour in American summer time, by the rules of each year.
+- **Weight of a date.** Each date gives an arrow on the 24-hour circle. Its pieces are averaged as shares, so the number of clicks does not count, but the arrow keeps its length: a date whose clicks are spread over the day has a short one and counts less. The arrows of a series, and then those of the series, are averaged in the same way. "One vote" can also be read as arrows of equal length. Then the dates give Gulf −0.18, white-sided dolphins −0.71, Atlantic −0.37 and Hawaii −9.80 hours in place of −0.21, −0.79, −0.49 and −9.80. All answers stay, also for summer time ([review.txt](results/review.txt), part 1).
+- **Alaska.** The table above says that T-2784 showed the whole table to be universal. It checked one recorder of seven (CB) against drawings. At the other six only the jump of the size labels falls on the same hour.
+- [check.py](check.py) is the program of the second agent. [review.py](review.py) holds the checks its review asked for. Both were written after the score.
