@@ -36,12 +36,13 @@ run_analysis transfer panel held.csv results.csv >transfer.txt
 run_analysis features panel features.csv >feature-run.txt
 cmp "$here/feature-run.txt" feature-run.txt
 run_analysis lag features.csv lag.csv >lag.txt
+run_analysis alternative features.csv held.csv alternative.csv >alternative.txt
 run_analysis identity >identity.txt
 run_analysis extent . extent.csv >extent.txt
 run_analysis shape panel held.csv features.csv shape.csv >shape.txt
 for f in vertical.txt verify.txt projection.txt results.csv transfer.txt lag.csv lag.txt \
-    identity.txt extent.csv extent.txt shape.csv shape.txt
+    identity.txt extent.csv extent.txt shape.csv shape.txt alternative.csv alternative.txt
 do
     cmp "$here/$f" "$f"
 done
-echo "All 15 summaries match."
+echo "All 17 summaries match."
