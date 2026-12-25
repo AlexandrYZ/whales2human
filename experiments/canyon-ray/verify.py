@@ -30,10 +30,10 @@ def reconstruct(row):
     )
     assert 0.1 <= x <= 5000 and 0.001 * h - 1e-8 <= z <= h
     hydro = receivers(h, v, k, u)
-    O = hydro[0]
+    corner = hydro[0]
     a = (x, 0, z)
     mirror = (x, 0, -z)
-    b = tuple(t + f * (m - t) for t, m in zip(O, mirror, strict=True))
+    b = tuple(t + f * (m - t) for t, m in zip(corner, mirror, strict=True))
     tx = dist(mirror, b) / c
     if model == "surface":
         assert f == 1
@@ -60,7 +60,7 @@ def reconstruct(row):
     if model != "surface":
         print(
             "A to B, B depth, range, available ms",
-            *[round(q, 6) for q in (dist(a, b), b[2], dist(b, O), latency)],
+            *[round(q, 6) for q in (dist(a, b), b[2], dist(b, corner), latency)],
         )
     return maximum, dist(a, b), latency
 
