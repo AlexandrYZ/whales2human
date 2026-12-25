@@ -46,7 +46,7 @@ So the direction of question 1 was known. It is a fair recount of known recordin
 
 **Clock.** We take `dttime` as universal time. The table and the paper name no time zone. Solar time = UTC + 5 minutes + longitude/15 hours + equation of time (NOAA solar calculator). The solar day runs from one solar midnight to the next.
 
-**Halves.** Noon half: solar time from 6 to before 18. Midnight half: the rest. The nearest hour is 21 minutes from a border, so a slightly different sun formula changes nothing.
+**Halves.** Noon half: solar time from 6 to before 18. Midnight half: the rest. The nearest hour is 13 minutes from a border, so a slightly different sun formula changes nothing.
 
 **Seasons,** by the height of the sun's centre without refraction, from latitude and the sun's declination at solar noon of that day. Polar night: 90° − |latitude − declination| is 0 or less. Midnight sun: |latitude + declination| − 90° is 0 or more. Day and night: all other days. For the deciding site:
 
@@ -64,6 +64,21 @@ The spring days stay in, but should carry no weight, as the paper heard no whale
 **Abstain** if fewer than eight blocks have weight, or if one of the two sums is zero.
 
 **Season ratio.** Odds ratio in the season of day and night divided by that in the polar night. The squared standard errors of the logs add up. Degrees of freedom: the smaller of the two.
+
+## Steps the second scorer found open
+
+**Note, 25 December 2026, before the score.** A second agent wrote a program from this plan without seeing `score.py`. On four made-up tables both gave the same numbers to four decimals. It found one wrong number (21 minutes to a border, now 13) and these gaps, which `score.py` had already filled as follows. No rule changed.
+
+- The five minutes belong to solar time only. The paper's sun classes use the start of the hour.
+- Blanks are left out before double hours are compared. "Agree" means both heard or both not heard.
+- A recorder-year keeps its own position. Days are counted by the calendar, so a day without recordings would not shift the blocks. Part days at the ends stay in.
+- If test 1 abstains, nothing is claimed. If only the polar night abstains, test 2 "stays open".
+- Season borders are finer than the halves: on 18 April the lowest sun is only 0.015° from the limit. The dates in the table above are binding.
+- Sun up against sun down uses the same day tables and blocks. The split of the polar night uses the noon height of each day.
+- Other sites: positions of each recorder-year are in `score.py`, from Table 1 of the paper. The five minutes apply there too.
+- Strength of a cycle of *P* hours: with *t* the clock of each heard hour (solar time for 24 and 12 h, universal time for 24.84 and 12.42 h), 2·|Σ exp(2π*i* *t*/*P*)| divided by the heard hours. For chance, the sum of each block is turned by its own random angle. Best seven hours: the largest share of heard hours in seven solar clock hours in a row, over all 24 starts. For chance, each block is turned by 0 to 23 whole hours. p = (1 + turns at least as strong)/(1 + 9,999).
+
+The file is named `sperm_whale_vocal_presence_all_locations.xlsx` in the archive. We call it `presence.xlsx`.
 
 ## What decides
 
