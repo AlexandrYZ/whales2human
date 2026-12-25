@@ -21,6 +21,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 For T01, check the [blinded inventory proposal](paired-data.md) before requesting new paired records. The [six paired-descent cases](paired-descent-sources.md) agree within the broader agreement between overlapping annotation exports.
 
+[T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) documents which group decisions the released summaries can certify and asks for separate delay scores from both ends.
+
 | Track | What a new contributor could bring |
 | --- | --- |
 | [T-2641 · IPI mirror](ipi-mirror.md) · @siriusfreak [#2641](https://github.com/DenisSergeevitch/whales2human/pull/2641) | Underpowered: 30 B1–A–B2 sequences on two dates, raw I −0.000341 and actual-minus-decoy Delta +0.000626 against the 0.004988 useful-effect gate; later dates supply zero. Bring at least 50 sequences on five independently localized encounters with raw-audio IPI and measured arrivals. |
