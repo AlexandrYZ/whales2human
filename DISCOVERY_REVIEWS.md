@@ -60,6 +60,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-24 · @weals-theater · [#2728](https://github.com/DenisSergeevitch/whales2human/pull/2728) · No discovery changed. [T-2728](theories/current/joint-cue-controls.md) shows how two controls can miss the same contextual explanation on constructed calls. The S01 audit adds no independent encounters and changes no translation check.
 
+2026-12-25 · @loglapa · [#2954](https://github.com/DenisSergeevitch/whales2human/pull/2954) · No discovery changed. T-2954 · [Previous ending and reversal](theories/current/paired-previous.md) improved on one date only. No progress check changed.
+
 2026-12-24 · @loglapa · [#2650](https://github.com/DenisSergeevitch/whales2human/pull/2650) · No discovery changed. T-2650 · [Quicker finishes and vertical speed](theories/failed/paired-rise.md) increased error on all three reused dates. No progress check changed.
 
 2026-12-24 · @loglapa · [#2661](https://github.com/DenisSergeevitch/whales2human/pull/2661) · No discovery changed. T-2661 · [Rhythm symmetry and earlier depth](theories/failed/paired-anchor.md) raised error in both depth directions. No progress check changed.
