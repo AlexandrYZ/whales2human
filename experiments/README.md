@@ -256,6 +256,8 @@ earlier and later year, distances to self, mean peer and nearest peer, and
 the nearest-match result. `without_repeats` removes four rows and repeats
 the analysis. No manual annotation or external data service is required.
 
+[Crossed company support audit](recheck-returning-caller-company/README.md) uses the same pinned S01 file. The scorer and separate recount reconstruct the 60 parent triples and find 0 of 26 complete roster × year comparisons.
+
 ## Paired bend
 
 [T-2645 result](../theories/failed/paired-bend.md) · [Frozen plan](paired-bend-plan.md) · [DataverseNO replay](paired-bend-archive.md)
