@@ -36,6 +36,8 @@ Two of the eight are probably whales:
 
 By chance it would be about 7%. The numbers in the last column are theirs.
 
+**The other six stay open.** On 25 December @abarsegov looked at them the same way ([comment](https://github.com/DenisSergeevitch/whales2human/pull/2727#issuecomment-8056132798)). On `dep01_s1`, 16 August 2018, three click trains hold 11%, 7% and 4% of the sounds on the beat, about what chance gives. On the other five no train of 25 clicks or more was found. A faint whale can escape that check, so this does not make them machines.
+
 **Can the spread over the five minutes tell a whale from a machine? Not here.** We scored each half alone, at the same period and phase. The whale-like beat of 0.493 s is in both halves (3.7 and 7.3). The very strong one of 0.702 s on `dep02_s7` is almost only in the second (1.4 and 185.6), as a ship that comes nearer would be. The strength of the score says more. [Both halves of all 37 beats](gulf-beats/halves.csv).
 
 They also tested 16,872 even click trains on these recorders: 0.24% keep time like a clock, where chance gives 1%. So the trains used on other pages are not these machines.
