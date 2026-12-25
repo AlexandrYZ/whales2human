@@ -1683,6 +1683,17 @@ python3 -I experiments/s03-tempo-rhythm-transfer/check.py --data-dir "$DATA" --p
 Expect `S03` primary `(date, nClicks) >= 8` `mean_rho = −0.4088` (`p = .0002` vs 0, but post hoc gap-shuffle null `−0.3975 ± 0.0390`, `p_shuf = .402`), `IQR = −0.3408` (vs `−0.3557` shuffled, `p_shuf = .646`), planned `>= 8` `S02`-GAL template `−0.2564` (`p = .160`, CI includes 0; vs `−0.2541` shuffled), exploratory `min_ICI > 0.05 s` `−0.3876` vs `−0.2603` shuffled (`p_shuf = .0010`), and `INDEPENDENT_CHECK PASS` (`max_abs_diff < 1e-9`).
 
 
+## T-3064 · Common gap shifts and proportional scaling in Galápagos codas
+
+[Result](../theories/current/s03-whole-profile-null.md) · [Frozen plan](recheck-s03-whole-profile-null/plan.md). Point `S03` to the pinned [Galápagos CSV](../SOURCES.md#s03-galapagos-codas). Python standard library only.
+
+```sh
+python3 -I experiments/recheck-s03-whole-profile-null/score.py "$S03"
+python3 -I experiments/recheck-s03-whole-profile-null/check.py "$S03"
+```
+
+Expect 563 eligible codas and 291 scored codas in 25 cells across 17 dates, observed −0.4088. The additive and proportional null averages are −0.5382 and −0.0004. Independent replay uses a different matching direction and seeds.
+
 ## T-2463 · Depth-matched ascent vs. descent click pace across seven regions (S429C)
 
 [Result](../theories/current/ascent-descent-click-pace.md) · [Plan](ascent-descent-click-pace/plan.md) · [Primary scorer](ascent-descent-click-pace/score.py) · [Independent stdlib checker](ascent-descent-click-pace/check.py). Place the pinned [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) `clall.txt` and `ListOfTagsUsed.txt` files in `$DATA` outside the checkout. Both scripts verify SHA-256 digests before scoring.
