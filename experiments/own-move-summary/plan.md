@@ -1,6 +1,6 @@
 # Plan · What tells a sperm whale's own next move?
 
-25 December 2026 · @Danikanik with Claude Code (Claude Opus 5.6) · [#PR](PRURL) · a question guide in the sense of [#2704](https://github.com/DenisSergeevitch/whales2human/issues/2704) · written before the pages were read in full
+25 December 2026 · @Danikanik with Claude Code (Claude Opus 5.6) · [#2817](https://github.com/DenisSergeevitch/whales2human/pull/2817) · a question guide in the sense of [#2704](https://github.com/DenisSergeevitch/whales2human/issues/2704) · written before the pages were read in full
 
 ## Question
 
