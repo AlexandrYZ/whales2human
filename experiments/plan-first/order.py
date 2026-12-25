@@ -95,11 +95,11 @@ def result_name(path, stem):
 def pages(h, plans):
     """plan -> pages that link it, and the number of plans each page links."""
     names = [f for f in h.files if f.endswith('.md') and f not in SHARED and 'plan' not in norm(f.split('/')[-1])]
-    text = h.blobs(h.versions[f][-1][1] for f in names)
+    text = h.blobs(h.now[f] for f in names)
     by, many = collections.defaultdict(list), {}
     for f in sorted(names):
         found = set()
-        for m in LINK.findall(text[h.versions[f][-1][1]]):
+        for m in LINK.findall(text[h.now[f]]):
             if m.startswith('http'):
                 if '/experiments/' not in m:
                     continue
@@ -231,8 +231,9 @@ def share(rows):
 
 def count(h, table, path):
     own = owners(h)
-    text = h.blobs({b for x in table.values() for _, b in h.versions[x['plan']]}
-                   | {h.versions[f][-1][1] for x in table.values() for f in x['page']})
+    stood = h.text_at((x['R'], x['plan']) for x in table.values() if x['R'] is not None)
+    text = h.blobs({b for x in table.values() for _, b in h.versions[x['plan']]} | {b for b in stood.values() if b}
+                   | {h.now[f] for x in table.values() for f in [x['plan']] + x['page']})
     rows = []
     for s, x in sorted(table.items()):
         r = dict(study=s, order='no result found', lead='', lead_saved='', rebased='', text='', owner='', pr='', kind='')
@@ -246,9 +247,9 @@ def count(h, table, path):
             r['lead_saved'] = h.saved[x['R']] - h.saved[x['P']]
             r['rebased'] = int(any(abs(h.when[c] - h.saved[c]) > 60 for c in (x['P'], x['R'])))
             v = h.versions[x['plan']]
-            upto = [(c, b) for c, b in v if c == x['R'] or h.is_before(c, x['R'])]
-            r['text'] = change(text[(upto or v)[-1 if upto else 0][1]], text[v[-1][1]])
-            own_words = text[v[-1][1]] + '\n' + '\n'.join(text[h.versions[f][-1][1]] for f in x['page'])
+            old = stood[x['R'], x['plan']] or v[0][1]  # not there under this name: its first version
+            r['text'] = change(text[old], text[h.now[x['plan']]])
+            own_words = text[h.now[x['plan']]] + '\n' + '\n'.join(text[h.now[f]] for f in x['page'])
             r['says_late'], r['says_seen'] = int(bool(LATE.search(own_words))), int(bool(SEEN.search(own_words)))
             r['P'], r['R'] = h.names[x['P']][:12], h.names[x['R']][:12]
             r['plan'], r['result'] = x['plan'], ' '.join(x['result'][:3])
@@ -276,7 +277,7 @@ def report(rows, me='NikitaZhidkov'):
         by[r['owner'].lower()].append(r)
     ls = [share(v)[2:] for v in by.values()]
     b = (statistics.mean(x[0] for x in ls), statistics.mean(x[1] for x in ls))
-    print(f'every contributor alike ({len(ls)}): share first {100 * b[0]:.1f} to {100 * b[1]:.1f}%')
+    print(f'every contributor alike ({len(ls)}): share first {100 * b[0]:.2f} to {100 * b[1]:.2f}%')
     line('with an output file', [r for r in got if 'output' in r['kind']])
     line('dated by the page alone', [r for r in got if r['kind'] == 'page'])
     line("this contributor's own", [r for r in got if r['owner'] == me])

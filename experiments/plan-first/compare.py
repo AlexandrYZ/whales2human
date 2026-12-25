@@ -52,7 +52,7 @@ def matched(rows, h, most=150):
 def headline(h, table, s, text):
     own = sorted(table[s]['page'], key=lambda f: (f.startswith('experiments/'), len(f)))
     for f in own:
-        t = text[h.versions[f][-1][1]]
+        t = text[h.now[f]]
         title = next((x for x in t.split('\n') if x.startswith('# ')), '')
         bold = re.findall(r'\*\*([^*]{12,}?)\*\*', t)[:3]
         return f"{f.split('/')[0]}/{f.split('/')[1] if f.count('/') > 1 else ''} | {title[:200]} | " + ' // '.join(re.sub(r'\s+', ' ', b)[:260] for b in bold)
@@ -133,7 +133,7 @@ def public(rows, h, folder):
             tally[r['order'], 'commits not in the list'] += 1
             continue
         t = lambda x: datetime.datetime.fromisoformat(x['timestamp'].replace('Z', '+00:00')).timestamp()
-        kind = 'plan in an earlier push' if t(p) < t(q) else 'one push'
+        kind = 'plan in an earlier push' if t(p) < t(q) else 'result in an earlier push' if t(q) < t(p) else 'one push'
         tally[r['order'], kind + (', branch was rewritten' if lost else '')] += 1
         gap.append((t(p) - h.when[P]) / 60)
         if r['order'] == 'first':
@@ -164,7 +164,7 @@ if __name__ == '__main__':
     if what == 'list':
         T, _ = O.pairs(H)
         names = [r['study'] for p in got for r in p]
-        text = H.blobs({H.versions[f][-1][1] for s in names for f in T[s]['page']})
+        text = H.blobs({H.now[f] for s in names for f in T[s]['page']})
         names.sort(key=lambda s: rank('mix ', s))
         with open(sys.argv[4], 'w') as f:
             for s in names:

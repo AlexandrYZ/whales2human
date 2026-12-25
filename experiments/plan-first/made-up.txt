@@ -22,10 +22,13 @@ pressed/       planted cannot tell  read cannot tell
 rebased/       planted first        read first
 grown/         planted first        read first
 altered/       planted first        read first
+sides/         planted first        read first
+paged/         planted first        read first
 grown/         plan text note, planted note
 altered/       plan text rewritten, planted rewritten
 one/           plan text none, planted none
-wrong 0 of 27
+sides/         plan text none, planted none
+wrong 0 of 30
 planted extra yes   0 points: plain comparison says "different" 0.36, matched by contributor 0.04  (pairs about 107)
 planted extra yes  10 points: plain comparison says "different" 0.94, matched by contributor 0.33  (pairs about 129)
 planted extra yes  20 points: plain comparison says "different" 1.00, matched by contributor 0.85  (pairs about 119)

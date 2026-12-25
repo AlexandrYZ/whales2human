@@ -105,6 +105,20 @@ def planted(root):
         r.save({f'experiments/{n}/plan.md': text}); r.save({f'experiments/{n}/output.txt': '12 of 40\n'})
         r.save({f'experiments/{n}/plan.md': new}); r.merge(n, 205)
         r.want[n + '/'] = 'first'
+    # a page and a plan changed on two branches: the side branch is listed last, but main keeps the other text
+    page = PAGE.format('sides/', 'plan.md')
+    r.branch('sides')
+    r.save({'experiments/sides/plan.md': text}); r.save({'experiments/sides/output.txt': '12 of 40\n'})
+    r.merge('sides', 206)
+    r.branch('paged'); r.save({'experiments/paged/plan.md': text}); r.save({'theories/failed/paged.md': page.replace('sides/', 'paged/')})
+    r.merge('paged', 207)
+    r.branch('stale')
+    r.save({'experiments/sides/plan.md': text.replace('rule 5', 'law 5'), 'theories/failed/paged.md': '# T\n\nAn older text without a link.\n'})
+    r.git('checkout', '-q', 'main')
+    r.t += 60
+    r.git('merge', '-q', '--no-ff', '-s', 'ours', '-m', 'Merge pull request #208 from someone/stale', 'stale',
+          GIT_AUTHOR_DATE=f'{r.t} +0000', GIT_COMMITTER_DATE=f'{r.t} +0000')
+    r.want['sides/'] = r.want['paged/'] = 'first'
     return r
 
 
@@ -119,11 +133,11 @@ def cases():
             bad += got != want
             print(f'{s:14s} planted {want:12s} read {got}{"" if got == want else "   <-- WRONG"}')
         rows = {x['study']: x for x in O.count(h, t, os.path.join(d, 'x.csv'))}
-        for s, want in (('grown/', 'note'), ('altered/', 'rewritten'), ('one/', 'none')):
+        for s, want in (('grown/', 'note'), ('altered/', 'rewritten'), ('one/', 'none'), ('sides/', 'none')):
             bad += rows[s]['text'] != want
             print(f'{s:14s} plan text {rows[s]["text"]}, planted {want}')
         assert rows['one/']['lead'] == 600 and rows['one/']['owner'] == 'someone' and rows['one/']['pr'] == '100'
-        print('wrong', bad, 'of', len(r.want) + 3)
+        print('wrong', bad, 'of', len(r.want) + 4)
         return bad
 
 

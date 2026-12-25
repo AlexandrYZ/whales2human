@@ -4745,3 +4745,4 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · @NikitaZhidkov · [#2744](https://github.com/DenisSergeevitch/whales2human/pull/2744) · No discovery changed and the progress bar is unchanged. [Positions of the ship](experiments/swss-ship-positions/README.md) is a source note: two open tables of Gulf sightings give the ship's position, so distances between whales cannot be read from them. No finding on record uses these tables.
 
+2026-12-25 · @NikitaZhidkov · [#2811](https://github.com/DenisSergeevitch/whales2human/pull/2811) · No discovery changed and the progress bar is unchanged. [Plan first](experiments/plan-first/README.md) is about our records: in 95% of 2,652 studies the plan's commit comes before the result's, undecided by its own planned rule. In a sample of 98, plan and result reached GitHub in one push in a third. No published result is judged by it.

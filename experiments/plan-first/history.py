@@ -28,7 +28,13 @@ class History:
             self.saved.append(int(c))
             self.author.append(who)
             self.title.append(title)
-        self.files = set(self.git('ls-tree', '-r', '--name-only', at, '--', *AREAS).split('\n')) - {''}
+        # path -> blob at the pinned commit. The last entry of versions can be a side branch's text, so it is not used for this.
+        self.now = {}
+        for line in self.git('ls-tree', '-r', at, '--', *AREAS).split('\n'):
+            if line:
+                head, path = line.split('\t', 1)
+                self.now[path] = head.split()[2]
+        self.files = set(self.now)
         self.adds = {}      # path -> [(commit, old path or None)]
         self.versions = {}  # path -> [(commit, blob)], parents first
         self.read_changes()
@@ -83,6 +89,14 @@ class History:
             if older is not None:
                 return older
         return c
+
+    def text_at(self, wanted):
+        """(commit, path) -> blob of the file as it stood in that commit, None if it was not there."""
+        wanted = sorted(set(wanted))
+        ask = '\n'.join(f'{self.names[c]}:{f}' for c, f in wanted) + '\n'
+        r = subprocess.run(['git', '-C', self.root, 'cat-file', '--batch-check=%(objectname) %(objecttype)'], input=ask.encode(),
+                           capture_output=True, check=True).stdout.decode().split('\n')
+        return {k: (x.split()[0] if x.endswith(' blob') else None) for k, x in zip(wanted, r)}
 
     def blobs(self, wanted):
         """Texts of many blobs in one call."""

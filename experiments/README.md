@@ -3311,6 +3311,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-2460 · Do our result pages report what their plans promised?](plan-kept/README.md)
 
+[T-2811 · Is the plan in our history before the result?](plan-first/README.md#repeat-it)
+
 [T-2598 · Plans written after the rule on methods: 16 recalculated from the text](text-after-rule/README.md)
 
 [T-1541 · Do our pages say what the cited papers say? 64 statements read against their papers](source-quotes/README.md)
