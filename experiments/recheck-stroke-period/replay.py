@@ -340,32 +340,42 @@ def direction(rate):
     return -1 if rate < -.3 else 1 if rate > .3 else 0
 
 
-def matching(cue, grid, used, sensor):
+def matching(cue, grid, used, sensor, audit):
     duration = cue["t"] - cue["start"]
     _, cue_starts, _ = blocks(cue, sensor)
     distances = []
+    passed = set()
     for control in grid:
         t = control["t"]
         lag = cue["t"] - t
         if t in used or not 30 <= lag <= 600 or control["phase"] >= 1:
             continue
+        passed.add("candidate 30-600 seconds earlier")
         if control["dive"] != cue["dive"] or direction(control["rate"]) != direction(cue["rate"]):
             continue
+        passed.add("same dive and direction")
         deltas = {key: float(cue[key] - control[key]) for key in
                   ("depth", "rate", "phase", "period", "pitch", "cv", "rms", "density")}
         if any(abs(deltas[key]) > limit for key, limit in
-               (("depth", 25), ("phase", .20), ("period", 1), ("density", 2))):
+               (("depth", 25), ("phase", .20), ("period", 1))):
             continue
+        passed.add("within depth, phase and period calipers")
+        if abs(deltas["density"]) > 2:
+            continue
+        passed.add("within density caliper")
         data, starts, length = blocks(control, sensor, t - duration)
         if any(block is None for block in data) or starts[-1] + length > cue_starts[0]:
             continue
+        passed.add("covered nonoverlapping windows")
         distance = (float(lag) / 600) ** 2 + sum((deltas[key] / scale) ** 2 for key, scale in
                     (("depth", 25), ("rate", .30), ("phase", .20), ("period", 1),
                      ("pitch", 10), ("cv", .10), ("rms", 1), ("density", 2)))
         distances.append((distance, t, control, data))
+    audit.update(passed)
     for _, t, control, data in sorted(distances):
         outcome = phenotype(data, float(control["period"]), float(sensor[0]))
         if outcome["kind"] != "prior unstable":
+            audit["stable match"] += 1
             return control, outcome, t - duration
     return None, None, None
 
@@ -398,7 +408,7 @@ def joint(case, result):
     return int(case["late"] and result["kind"] == "sustained attenuation")
 
 
-def summary(records, diagnostics):
+def summary(records, diagnostics, attrition):
     late = [item for item in records if item["cue"]["late"]]
     fixed_loss = {"period-compatible motion", "sustained attenuation", "ambiguous fixed loss"}
     print("date tag cue (late) grid (late) late classes")
@@ -409,11 +419,13 @@ def summary(records, diagnostics):
               dict(sorted(classes.items())))
         for kind in ("cue", "grid"):
             print(" ", kind, dict(sorted(counts[kind].items())))
+    print("Cues with any remaining comparator by screen", dict(sorted(attrition.items())))
     print("Late examples by S19A source line")
     for item in late:
         result, cue = item["result"], item["cue"]
         print(item["tag"], cue["line"], f"dive {cue['dive']}", result["kind"],
               "early", result["early"] if result["early_available"] else None,
+              "shifted classes", {name: value["kind"] for name, value in item["cue_shifts"].items()},
               "comparative grid", item.get("control", {}).get("t"))
     for selection in ("all dates", "omit 061b"):
         subset = [item for item in records if selection == "all dates" or item["tag"] != "061b"]
@@ -490,6 +502,7 @@ def main():
     print("Date groups", len(set(aliases.values())), "duplicate row flags", len(flags),
           "unassignable starts", dict(unassignable))
     records, diagnostics = [], {}
+    attrition = Counter()
     for tag in sorted(VIEWS):
         sensor = load_sensors(args.data, tag, args.manifest)
         rows = annotations[tag]
@@ -501,19 +514,23 @@ def main():
             result = sensor_result(cue, sensor)
             entry = {"tag": tag, "date": aliases[tag], "cue": cue, "result": result}
             records.append(entry)
+            steps = round(sensor[0])
+            if cue["late"]:
+                entry["cue_shifts"] = {name: sensor_result(cue, sensor, shift=shift)
+                                       for name, shift in (("minus second", -steps),
+                                                           ("plus second", steps))}
             if not useful(result):
                 continue
-            control, comparison, start = matching(cue, opportunities["grid"], used, sensor)
+            control, comparison, start = matching(cue, opportunities["grid"], used, sensor, attrition)
             if control is None:
                 continue
             used.add(control["t"])
             control = dict(control, start=start)
-            steps = round(sensor[0])
             entry.update(control=control, comparison=comparison, shifts={
                 name: [sensor_result(cue, sensor, shift=shift), sensor_result(control, sensor, shift=shift)]
                 for name, shift in (("minus second", -steps), ("plus second", steps))
             }, next_mark=other_start(cue, rows, sensor) or other_start(control, rows, sensor))
-    summary(records, diagnostics)
+    summary(records, diagnostics, attrition)
     if args.cases:
         args.cases.write_text(json.dumps(safe(records), indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
