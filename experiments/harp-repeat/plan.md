@@ -40,3 +40,10 @@ rule. Report all cycles, date range and leave-one-device-out means.
 Recompute from source with separate indexing and scalar sums. No
 inference from treating cycles as independent. Replay with
 `python3 -I experiments/harp-repeat/score.py DATA_DIR` on verified FLACs.
+
+## 25 December, before scoring any archive recording
+
+A synthetic 410-second file revealed an arithmetic mistake in the coverage
+limit. The last control ends at 4.45 + 300 + 30 + 76 + 0.30 = 410.75 s.
+Require 411 seconds instead of 410. All planned windows, comparisons,
+dates and decision rules stay fixed.
