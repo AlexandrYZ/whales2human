@@ -2622,6 +2622,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-24 | @NikitaZhidkov · [#2740](https://github.com/DenisSergeevitch/whales2human/pull/2740) | [T-2740 Company after a loss](theories/failed/after-a-loss.md) | New [S2740D](#s2740d-crozet-killer-whale-photographs): encounter, date, whale and place (ship or shore) of all 251,951 identifications, SHA-256 `79b85a7e…`. New [S2740C](#s2740c-crozet-killer-whale-catalogue): the table of 23 families and the named whales that changed family, `1fb46910…`. Claim, periods and index values from Busson et al. 2019 and earlier work in [S2740B](#s2740b-company-after-losses). Both CC BY 4.0. Published: counts, changes by family and episode, the whales by family with our verdict on each, and the last sighting of the 43 that our rule calls lost. No rows of the photograph table, no photographs. For the choice of question only, the count of [T-2632](theories/failed/newborn-company.md). |
 | 2026-12-24 | @NikitaZhidkov · [#2741](https://github.com/DenisSergeevitch/whales2human/pull/2741) | [T-2741 Goat calls](theories/failed/goat-calls.md) | New source [S2741G](#s2741g-goat-calls-and-positions), O'Bryan et al., CC BY 4.0: place of 16 goats every second and who called, 10 to 18 September 2015. The program of [T-2629](theories/failed/voice-or-mover.md) is reused, its data are not. Ariza-Echeverri et al. (alpacas) cited, no data used. No whale recordings, no source rows published. |
 | 2026-12-25 | @lari4 · [#2748](https://github.com/DenisSergeevitch/whales2human/pull/2748) | [T-2748 · A hidden change in the listeners of T-2038](theories/current/slow-two-ways.md) | Reuse of [S-AEONL](#s-aeonl-aeon-slow-clicks) through the nine tables that [#2038](https://github.com/DenisSergeevitch/whales2human/pull/2038) derived from it: recordings, bouts and listeners of 2022, 2023 and 2024, SHA-256 checked by [`ways.py`](experiments/slow-two-ways/ways.py) before it scores; the recount does not check it and follows a run of `ways.py` on the same folder. Recomputed from those tables, no audio read. No new data or external material, nothing redistributed. |
+| 2026-12-25 | @GusevV1987 · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) | [T-1574 The falling blue whale pitch, checked in the sound](experiments/blue-pitch/from-sound/README.md) | One hour of each of 652 September and October days, 2015 to 2026, 55 spring hours, 58 pilot hours of August and November and 20 min around each of 33 sample calls from MBARI's 2 kHz day files ([S470M](#s470m-monterey-recordings), CC BY 4.0), read by byte ranges; dates, hours and SHA-256 in [hours.csv](experiments/blue-pitch/from-sound/hours.csv) and [calls33.csv](experiments/blue-pitch/from-sound/calls33.csv). Compared with `calls.parquet` of [S1574O](#s1574o-openwhale-findings), SHA-256 8b7571dd…, first used in [#1574](https://github.com/DenisSergeevitch/whales2human/pull/1574). Rates cited from [S1574R](#s1574r-blue-whale-pitch) and [SPRNUMN](#sPRNUMn-blue-b-call-index-notebook). Derived times, pitches and spectra published, no sound. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -5253,6 +5254,11 @@ Bay National Marine Sanctuary](https://doi.org/10.1109/OCEANS.2016.7761363).
 all 3,816 that hold a whole day (4,147,200,332 bytes each, 15.8 TB together). Dates of the
 [test](experiments/killer-whales-monterey/days-test.txt) and of the
 [development](experiments/killer-whales-monterey/days-development.txt).
+
+[T-1574, checked in the sound](experiments/blue-pitch/from-sound/README.md) reads single hours of the
+[2 kHz day files](https://registry.opendata.aws/pacific-sound/) (bucket `pacific-sound-2khz`, 24-bit, whole days of
+518,400,332 bytes, listed on 2026-12-25), CC BY 4.0. Three hydrophones, one after another: to 13 June 2017,
+to 7 August 2024, from 10 April 2025.
 
 ## S470O Monterey catalogue
 
@@ -10202,7 +10208,15 @@ A fuller ledger entry for the dataset is proposed in
 **Ally Rice, Ana Širović, John A. Hildebrand, Megan Wood, Alex Carbaugh-Rutland
 and Simone Baumann-Pickering** (2022). [Update on frequency decline of Northeast
 Pacific blue whale (Balaenoptera musculus) calls](https://doi.org/10.1371/journal.pone.0266469),
-*PLOS ONE*, CC BY 4.0. Abstract read. Rate cited, no data used.
+*PLOS ONE*, CC BY 4.0. Abstract read. Rate cited, no data used. For [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) the full text and S1 Table were read.
+
+## SPRNUMN Blue B Call Index notebook
+
+**John Ryan, MBARI**. [Blue B Call Index](https://docs.mbari.org/pacific-sound/notebooks/bluewhales/classify/blueB/PacificSoundBlueBCallIndex/),
+notebook of the Pacific Sound project, revised December 2026, GPL. It fits the
+centre of the B call's third harmonic at MARS, the recordings of
+[S470M](#s470m-monterey-recordings), as 43.72 − 0.222 × (year − 2016) Hz. No range
+for the slope and no peer review. Read on 2026-12-25. Rate cited, no code or data used.
 
 ## S1574D Dolphins and echo phase
 

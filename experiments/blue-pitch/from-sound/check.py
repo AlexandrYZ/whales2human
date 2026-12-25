@@ -1,0 +1,135 @@
+"""Every number on the page from the small tables beside this file. No download. Needs numpy and pandas.
+
+    python3 check.py
+"""
+import os
+from collections import Counter
+
+import numpy as np
+import pandas as pd
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+T95 = {3: 3.182, 4: 2.776, 5: 2.571, 9: 2.262}  # two-sided 95% t values by degrees of freedom
+
+
+def table(name):
+    return pd.read_csv(os.path.join(HERE, name))
+
+
+def slope(by_year):
+    """Straight line through yearly values, with a 95% t interval."""
+    x, y = by_year.index.to_numpy(float), by_year.to_numpy(float)
+    b, a = np.polyfit(x, y, 1)
+    se = np.sqrt(((y - a - b * x) ** 2).sum() / (len(x) - 2) / ((x - x.mean()) ** 2).sum())
+    h = T95[len(x) - 2] * se
+    return f"{b:+.3f} ({b - h:+.3f} to {b + h:+.3f})"
+
+
+def drift(x, e):
+    """Slope of single errors on x, with 1.96 standard errors."""
+    b, a = np.polyfit(x, e, 1)
+    return f"{b:+.4f} +-{1.96 * np.sqrt((e - a - b * x).var() / len(x) / x.var()):.4f}"
+
+
+# ---------- hours ----------
+H = table("hours.csv")
+H["year"] = H.date.str[:4].astype(int)
+H["doy"] = pd.to_datetime(H.date).dt.strftime("%j").astype(int)
+U = H[H.used == 1]
+print(f"hours read {len(H)}, used {len(U)}; calls: mine {U.mine9_calls.sum():,} (strict list {U.mine12_calls.sum():,}), "
+      f"author's {U.author2_calls.sum():,}, on both lists {U.both_calls.sum():,}; false alarms in sound played backwards, strict list {U.backwards12.sum()}")
+print("\nHz a year, mean of the hours with 3 or more calls")
+for name, col in (("my start pitch", "mine9_start"), ("my middle pitch", "mine9_middle"), ("my start pitch, strict list", "mine12_start"),
+                  ("my middle pitch, strict list", "mine12_middle"), ("author's pitch, same hours", "author2_pitch"), ("author's, 3.0 and more", "author3_pitch")):
+    q = U[U[col.split("_")[0] + "_calls"] >= 3]
+    y = q.groupby("year")[col].mean()
+    days = np.c_[pd.get_dummies(q.year).to_numpy(float), (q.doy - 274) / 30, ((q.doy - 274) / 30) ** 2]
+    held = pd.Series(np.linalg.lstsq(days, q[col], rcond=None)[0][: len(y)], index=y.index)
+    print(f"  {name:30s} {slope(y)} | 2017 to 2023, one hydrophone {slope(y.loc[2017:2023])} | day of year held {slope(held)}")
+    print("     ", ", ".join(f"{a} {b:.2f}" for a, b in y.items()))
+print("\nmine minus the author's, hours where both have 3 or more calls")
+for mine in ("mine9_start", "mine9_middle", "mine12_start", "mine12_middle"):
+    q = U[(U[mine.split("_")[0] + "_calls"] >= 3) & (U.author2_calls >= 3)]
+    d = (q[mine] - q.author2_pitch).groupby(q.year).mean()
+    print(f"  {mine:14s} slope of the difference {slope(d)}, constant {d.mean():+.2f} Hz, yearly rest rms {np.sqrt(((d - d.mean()) ** 2).mean()):.2f} Hz, {len(q)} hours")
+
+# ---------- no finder ----------
+S = table("spectrum.csv")
+f = S.hz.to_numpy()
+
+
+def centre(v, lo, hi, base):
+    """Centre of the upper half of the hump between lo and hi, above a straight line through the base bands."""
+    k = np.any([(f >= a) & (f <= b) for a, b in base], axis=0)
+    e = v - np.polyval(np.polyfit(f[k], v[k], 1), f)
+    q = (f >= lo) & (f <= hi)
+    w = np.clip(e[q], 0, None)
+    c = w >= w.max() / 2
+    return (f[q][c] * w[c]).sum() / w[c].sum()
+
+
+y = pd.Series({int(c): centre(S[c].to_numpy(), 37, 50, ((30, 36), (52, 58))) for c in S.columns[1:]})
+print("\nhump of the average spectrum, no finder:", slope(y), "|", ", ".join(f"{a} {b:.2f}" for a, b in y.items()))
+
+# ---------- planted calls ----------
+P = table("planted.csv")
+P["year"] = P.hour.str[:4].astype(float)
+for cut in (9, 12):
+    q = P[(P.found == 1) & (P.score >= cut)]
+    e1, e2 = q.read_start - q.true_start, q.read_middle - q.true_middle
+    print(f"\nplanted calls {len(P)}, found at score {cut}: {len(q)}; error by year, Hz a year: start {drift(q.year, e1)}, middle {drift(q.year, e2)}; "
+          f"spread start {e1.std():.2f}, middle {e2.std():.2f} Hz")
+
+# ---------- blind readers ----------
+R = table("readers.csv")
+R["year"] = R.year.astype(int)
+ans = R[["reader1", "reader2", "reader3"]]
+R["verdict"] = [c[0][0] if (c := Counter(r).most_common())[0][1] >= 2 else "no majority" for r in ans.to_numpy().tolist()]
+print("\nblind readers, majority of three")
+print(pd.crosstab(R.source, R.verdict).to_string())
+R["here"] = R.verdict == "here"
+pairs = [(ans.iloc[:, a] == ans.iloc[:, b]).mean() for a, b in ((0, 1), (0, 2), (1, 2))]
+print("two readers give the same answer:", ", ".join(f"{p:.0%}" for p in pairs))
+for name, parts in (("mine, looser list", ("mine_9_12", "mine_12up")), ("author's, 2.0 and more", ("author_2_3", "author_3up"))):
+    q = R[R.source.isin(parts)]
+    w = q.groupby(["year", "source"]).here.mean().unstack()
+    n = pd.DataFrame({"a": U.groupby("year").mine9_calls.sum() - U.groupby("year").mine12_calls.sum(), "b": U.groupby("year").mine12_calls.sum()}) if "mine_9_12" in parts else \
+        pd.DataFrame({"a": U.groupby("year").author2_calls.sum() - U.groupby("year").author3_calls.sum(), "b": U.groupby("year").author3_calls.sum()})
+    n.columns = parts
+    share = (w[list(parts)] * n).sum(axis=1) / n.sum(axis=1)
+    print(f"  {name}: a B call starts there in {(w[list(parts)] * n).sum().sum() / n.sum().sum():.0%} when weighted to the real mix; by year", ", ".join(f"{a} {b:.0%}" for a, b in share.items()))
+q = R[R.here & R.source.isin(["mine_9_12", "mine_12up", "author_2_3", "author_3up"])]
+y = q.groupby("year").read_hz.mean()
+print("  pitch read off the pictures, axis shifted by a hidden amount:", slope(y), "|", ", ".join(f"{a} {b:.2f}" for a, b in y.items()))
+
+# ---------- the 33 sample calls ----------
+C = table("calls33.csv")
+C["here"] = [Counter(r).most_common(1)[0] == ("here", 3) or Counter(r)["here"] >= 2 for r in C[["reader1", "reader2", "reader3"]].to_numpy().tolist()]
+print(f"\n33 sample calls: readers see a B call starting there in {C.here.sum()}, my finder has one in {C.my_score.notna().sum()}, both {(C.here & C.my_score.notna()).sum()}, neither {(~C.here & C.my_score.isna()).sum()}")
+d = (C.author_pitch - C.my_middle).dropna()
+print(f"author's pitch minus my middle pitch in the {len(d)} calls my finder has: within 0.5 Hz after one constant ({d.median():.2f} Hz) in {((d - d.median()).abs() <= 0.5).sum()}")
+print("not here:", "; ".join(f"row {r.row} {r.source_file} {r.start_s:.0f} s, starts elsewhere" for r in C[~C.here].itertuples()))
+
+# ---------- single calls on both lists ----------
+M = table("matched.csv")
+M["year"] = M.date.str[:4].astype(int)
+M["hour"] = M.second_of_day // 3600
+rng = np.random.default_rng(0)
+more = M.groupby(["date", "hour"]).date.transform("size") > 1
+print(f"\n{len(M):,} calls on both lists")
+for col in ("my_start", "my_middle"):
+    x = M[col] - M.author_pitch
+    c = x.median()
+    mixed = [((M[col] - M.groupby(["date", "hour"]).author_pitch.transform(lambda v: rng.permutation(v.to_numpy())) - c)[more].abs() <= 0.5).mean() for _ in range(20)]
+    print(f"  {col}: {-c:.2f} Hz below the author's pitch; after that one constant {(x.sub(c).abs() <= 0.5).mean():.1%} within 0.5 Hz (author's calls of the same hour mixed up: {np.mean(mixed):.1%}); by year",
+          ", ".join(f"{a} {-b:.2f}" for a, b in x.groupby(M.year).mean().items()))
+y = (M.my_start - M.my_middle).groupby(M.year).mean()
+print("  my start minus my middle pitch, by year:", slope(y))
+
+# ---------- louder and fainter calls ----------
+L = table("levels.csv")
+print("\nfour equal classes of level")
+for (cut, col) in ((9, "start"), (9, "middle"), (12, "start"), (12, "middle")):
+    w = L[L.cutoff == cut].pivot(index="year", columns="level_class", values=col)
+    n = L[L.cutoff == cut].pivot(index="year", columns="level_class", values="calls")
+    print(f"  {'looser' if cut == 9 else 'strict'} list, {col}: all calls pooled {slope((w * n).sum(axis=1) / n.sum(axis=1))} | equal weight to each class {slope(w.mean(axis=1))} | each class", ", ".join(slope(w[i]).split()[0] for i in w))

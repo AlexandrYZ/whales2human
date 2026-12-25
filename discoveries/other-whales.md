@@ -15,6 +15,16 @@ The inputs come from the OpenWhale MBARI MARS `2 kHz` detector table (`calls.par
 | **Blue whale B-call start pitch in Monterey Bay drops over 11 autumns (`2015–2026`, Sep–Oct only; `2024` has 0 Sep–Oct recordings in MBARI coverage).** | `score >= 2.0`: `210,331` calls on `638` days, `45.57 Hz` (2015) to `43.10 Hz` (2026), slope **`−0.240 Hz/yr`** (**OLS 95% t-CI across 11 annual means `[−0.262, −0.218]`**, leave-one-year-out `[−0.250, −0.233]`, day-of-year-adjusted **`−0.240 Hz/yr`**). `score >= 3.0`: `36,158` calls on `524` days, **`−0.245 Hz/yr`** (**OLS 95% t-CI `[−0.264, −0.225]`**, leave-one-year-out `[−0.252, −0.241]`, DOY-adjusted **`−0.244 Hz/yr`**). **Including 2024 across all 12 months** (`100` days in Jan–Aug & Nov 2024): **`−0.252 Hz/yr`** (`[−0.291, −0.213]`) at `>= 2.0` (`−0.235` excl. 2024) and **`−0.262 Hz/yr`** (`[−0.312, −0.212]`) at `>= 3.0` (`−0.240` excl. 2024). Matches the direction of [Rice et al. 2022](https://doi.org/10.1371/journal.pone.0266469) (`−0.27 Hz/yr` off Southern California). | Whales can shift a call parameter together over years. A rule fixed on old recordings can fail on new ones for that reason alone. The matching sperm whale question is [T-1421](../theories/current/tempo-decades.md), where no shift has been shown. |
 | **Blue whale consecutive detections peak at `53 s` and fin whale pulses at `41–45 s`.** | Across all `< 200 s` gaps in [spacing_1s.csv](../experiments/blue-pitch/spacing_1s.csv): `blue` (`478,921` gaps) peaks in the `[53, 54) s` bin (`26,658` pairs, followed by `54 s`: `24,609` and `52 s`: `23,954`); `fin` (`474,219` gaps) peaks across `[41, 46) s` (`15,879–16,979` pairs per `1 s` bin, mode `44 s`: `16,979`). No ratio against a long-lag tail is reported here because consecutive-gap distributions decay with lag even without rhythm; consecutive detections can also mix whales. | One singer's steady rhythm puts calls at a fixed delay after another call. Any reply test must beat the caller's own rhythm. |
 
+### Checked in the sound, 25 December 2026
+
+[#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) went back to MBARI's files with another finder and another way of measuring pitch: [method, numbers and limits](../experiments/blue-pitch/from-sound/README.md).
+
+- **The fall is in the recordings.** 638 random hours give −0.20 to −0.27 Hz a year, depending on the method, and every 95% range stays below zero. The table above gives −0.238 in the same hours. One planned mark was missed, so by the letter of its plan that check is undecided: blind readers confirmed 80% of the calls its own finder lists, 85% was asked.
+- **The detections are B calls.** All 220 shown blind hold one, and 201 start where the table says. So do 32 of the 33 sample calls. The last one (2 September 2026, 08:59:22 UTC) starts about 5 s earlier.
+- **"Start pitch" here follows the body of the call.** It stays a steady 1.8 Hz above the pitch measured 3 to 8 s into the call. The first second may fall a little faster.
+
+The readers were AI agents. The recordings are the same, so this is not independent evidence for the trend. MBARI's own [notebook](../SOURCES.md#sPRNUMn-blue-b-call-index-notebook) gives −0.222 Hz a year for the centre of the call.
+
 ## Archive & literature cautions (cited, not new detector measurements)
 
 | Caution | Source and exact scope | What it changes here |
@@ -27,4 +37,4 @@ The inputs come from the OpenWhale MBARI MARS `2 kHz` detector table (`calls.par
 
 See [Blue whale pitch by year](../experiments/README.md#blue-whale-pitch-by-year) for exact commands and expected output — either zero-download from committed [daily.csv](../experiments/blue-pitch/daily.csv) and [spacing_1s.csv](../experiments/blue-pitch/spacing_1s.csv) (`--from-tables`), or from the pinned `calls.parquet` (`8b7571ddb8307716c62b029416ec18ce5d9c7b6274f1c219b9c8b1c04f939c31`). Individual detections can be checked against MBARI's `pacific-sound-2khz` WAVs using [sample_calls.csv](../experiments/blue-pitch/sample_calls.csv).
 
-**What would change this page:** independent human verification of the sample calls against MBARI's WAVs, a second microphone showing the same blue whale pitch trend, or a direct phase-hearing test on any large whale.
+**What would change this page:** a person's look at the sample calls in MBARI's WAVs (AI agents have [checked them](../experiments/blue-pitch/from-sound/README.md#the-33-sample-calls)), a second microphone showing the same blue whale pitch trend, or a direct phase-hearing test on any large whale.
