@@ -78,6 +78,8 @@ def wanted(work, page, name, hopeful):
         return True
     kind, _, seed, *_ = name.split("-")
     plain = score.got(work, page, "plain")
+    if kind in ("soon", "heard"):                        # after the score, for the pages that ask for the planted answer
+        kind = dict(soon="time", heard="type")[kind] if rules.PAGES[page][1] == "this" else ""
     if kind != rules.PAGES[page][0] or int(seed) > score.DRAWS[rules.PAGES[page][1]][0] or not isinstance(plain, tuple) or plain[0] and plain[1]:
         return False
     seen = [score.got(work, page, f"{kind}-{s}-{n}") for s in ("1", "0.3") for n in range(1, 6)] if hopeful else [(True, True)]

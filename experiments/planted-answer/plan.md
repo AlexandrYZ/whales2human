@@ -122,3 +122,5 @@ python3 -I experiments/planted-answer/rules.py > "$W.jobs.json"
 python3 experiments/planted-answer/run.py "$W" "$D" "$W.jobs.json" plain
 python3 -I experiments/planted-answer/score.py "$W"
 ```
+
+**Added after the score:** [plant.py](plant.py) knows two more answers, `soon` and `heard`, [after.py](after.py) and [window.py](window.py) hold the checks chosen later. Five planned tables written again came out byte for byte as before.

@@ -1,6 +1,6 @@
 """Write copies of the main coda tables with a planted answer, or with a sham of the same size.
 
-  python3 -I plant.py D OUT KIND SHARE SEED [--sham]     KIND is time or type
+  python3 -I plant.py D OUT KIND SHARE SEED [--sham]     KIND is time or type (after the score: soon or heard)
   python3 -I plant.py --test                              made-up whales only
 
 D holds S01/sperm-whale-dialogues.csv, S01/DominicaCodas.csv and the retagged table S19A/dswp-2014-2016-retagged-maor-2025.csv.
@@ -91,24 +91,24 @@ def room(line, c, t):
     return (not before or max(x.t + x.d for x in before) + REST <= t) and (not after or t + c.d + REST <= min(x.t for x in after))
 
 
-def chances(line):
+def chances(line, quiet=QUIET):
     """(cue, next coda of another whale) for cues after which every other whale is silent for QUIET seconds and one speaks within FAR."""
     out = []
     for k, a in enumerate(line):
         n = next((b for b in line[k + 1:] if b.who != a.who and b.t > a.t), None)
-        if n and QUIET < n.t - a.t <= FAR:
+        if n and quiet < n.t - a.t <= FAR:
             out.append((a, n))
     return out
 
 
-def plant_time(found, share, rng):
+def plant_time(found, share, rng, quiet=QUIET, low=LOW, high=HIGH):
     """Walk through each recording. After a cue that would stay unanswered, with chance `share`, the next coda of the partner starts
     2 to 4 s after the start of the cue. Returns the moves (coda, seconds) and the number of chances."""
     moves, seen = [], 0
     for rec in sorted(found):
         line, done = found[rec], set()
         while True:
-            pair = next(((a, n) for a, n in chances(line) if id(a) not in done), None)
+            pair = next(((a, n) for a, n in chances(line, quiet) if id(a) not in done), None)
             if not pair:
                 break
             a, n = pair
@@ -116,7 +116,7 @@ def plant_time(found, share, rng):
             seen += 1
             if n.moved or rng.random() >= share:
                 continue
-            t = a.t + rng.uniform(LOW, HIGH)
+            t = a.t + rng.uniform(low, high)
             if room(line, n, t):
                 moves.append((n, n.t - t))
                 n.t, n.moved = t, True
@@ -182,8 +182,8 @@ def run(tables, kind, share, seed, sham):
         back[i].append(j)
     found = groups(b, {i: a[j]["REC"] for i, js in back.items() for j in js})
     rng, info = random.Random(f"{kind} {share} {seed}"), {}
-    if kind == "time":
-        moves, seen = plant_time(found, share, rng)
+    if kind in ("time", "soon"):                         # soon, chosen after the score: 0.3 to 1.5 s after a coda left alone for 1.5 s
+        moves, seen = plant_time(found, share, rng) if kind == "time" else plant_time(found, share, rng, 1.5, 0.3, 1.5)
         info = dict(chances=seen, answers=len(moves), codas=len(b), in_company=sum(len(v) for v in found.values() if len({c.who for c in v}) > 1))
         if sham:
             plan = [(c.rec, d) for c, d in moves]
@@ -197,6 +197,8 @@ def run(tables, kind, share, seed, sham):
                 a[j]["TsTo"] = repr(round(round(c.t, 4) + (float(a[j]["TsTo"]) - old), 4))
     else:
         both = [(x, y, v) for v in (found[k] for k in sorted(found)) for x, y in pairs(v)]
+        if kind == "heard":                              # chosen after the score: B starts when A has ended, so that B can have heard it all
+            both = [(x, y, v) for x, y, v in both if y.t >= x.t + x.d]
         whole = {i for i, r in enumerate(b) if clean(r) and all(clean(a[j]) for j in back[i])}
         other = [(x, y, v) for x, y, v in both if b[x.row]["guy_coda_type"] != b[y.row]["guy_coda_type"] and {x.row, y.row} <= whole]
         done, copies = set(), []
