@@ -249,3 +249,5 @@ python3 -I review_trial.py heard.csv LEVELS rules
 python3 -I review_listen.py finder.py names.json heard.csv 6 ESRF_stn5_SpermWhale_Presence.csv go     # streams 1.1 GB of sound
 python3 -I review_day13.py finder.py names.json                                                       # streams about 0.7 GB
 ```
+
+**The scored table, added on 25 December 2026** at the request of @DenisSergeevitch: [heard.csv.gz](heard.csv.gz), 49,650 rows, one for each recording: start, whale heard (0 or 1), clicks in the 22 seconds, background in dB. These are our own measurements, no sound. Unpacked it has the SHA-256 given above, now also pinned in [inputs.sha256](inputs.sha256). Without the rows of September 2015 and September 2016 it is the table that was used before the plan, also pinned there.
