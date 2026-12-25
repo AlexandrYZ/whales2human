@@ -176,6 +176,7 @@ The plan was public at `1c272d980`. The first runs then stopped with error messa
 - **Two labels were wrong.** [Coda-1095](coda-1095.md) compares two codas of the *same* whale. [Dialogue-history](../failed/dialogue-history.md) asks what older codas add to the latest one, so our copy sits in its baseline. Without them: 0 of 20 (0 to 16%).
 - **Five pages of the draw ask the question and were overlooked.** We wrote the rules for four of them, made them public in `d91174118`, and then ran them: [reversal](../failed/reversal.md), [reply-tempo](reply-tempo.md), [even-opening](../failed/even-opening.md), [opening-memory](../failed/opening-memory.md). None notices the answer ([output](../../experiments/planted-answer/added.txt)). With them, and without the wrong labels: **0 of 24 (0 to 14%)**, at the largest size 2 of 23. They also say yes to a sham now and then, so with them "at least one yes" is 4 of 5 with copies and 3 of 5 with the sham. The fifth, [tempo-window](../failed/tempo-window.md), insists on its published number of cases.
 - **T-1111 was not credited,** and its withdrawn condition was presented as a working one.
+- **The reviewer's own time test gave slightly other chance values in each run** (section 7 of its output, 783 to 791 where the real count is 681). The order of the whales was not fixed. It is now, and the output is replaced. No reading changes.
 - "By their own full rule" is now "by the main conditions", and the early copies, the double marks and the demands on May 2018 are named.
 
 ## What next

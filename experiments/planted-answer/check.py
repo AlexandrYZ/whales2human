@@ -318,7 +318,7 @@ def yardstick(recs, share, seed, turns=99):
         n = 0
         for v in use:
             low, long = v[0]["t"], v[-1]["t"] + 2 - v[0]["t"]
-            d = {w: rng.uniform(0, long) for w in {c["w"] for c in v}}
+            d = {w: rng.uniform(0, long) for w in sorted({c["w"] for c in v})}
             n += soon(sorted((dict(c, t=low + (c["t"] - low + d[c["w"]]) % long) for c in v), key=lambda c: c["t"]))
         null.append(n)
     return real, round(sum(null) / turns), (1 + sum(n >= real for n in null)) / (turns + 1)
