@@ -156,3 +156,10 @@ Python with numpy. TABLES is the folder `analyses` of the unpacked supplement.
     python3 -I experiments/lemur-next/lemur_next.py TABLES --simulate 200
     python3 -I experiments/lemur-next/lemur_next.py --whales PHOTOS.xlsx
     python3 -I experiments/lemur-next/lemur_next.py TABLES --score
+
+## Added after the review, 25 December 2026
+
+Nothing above was changed. The review of the finished study found two gaps in this plan.
+
+- **Rule 5 has no guard.** Rule 12 keeps the two departures on either side of a block out of training. Rule 5 does not keep them out of an animal's record. With them out, the test reads 58.5% of 305 (50.0 to 67.0) instead of 61.3%. The verdict stays *not shown* ([part 8 of the checks](after.txt), [reviewer's count](review_check.txt)).
+- **"What is known" missed the closest study.** Armand Jacobs, Cédric Sueur, Jean Louis Deneubourg and Odile Petit (2011), [brown lemurs](https://doi.org/10.1007/s10764-011-9497-8), found that a model in which animals join their friends explains the order of departure in one group. Lennart W. Pyritz, Peter M. Kappeler and Claudia Fichtel (2011) described [how red-fronted lemurs set off](https://doi.org/10.1007/s10764-011-9549-0) in the same forest.

@@ -44,3 +44,20 @@
   spread 0.5                                       mean gain +1.62%, as low as ours in 0.0%
   draws friends, 0.25 for each root of the index   mean gain -0.72%, as low as ours in 12.0%
   draws friends, 0.5                               mean gain +0.42%, as low as ours in 0.0%
+8. Added after the review. T-2531's rule with the departures next to a block also kept out of the record
+  0 kept out, two females                       61.3% of 305 (52.6 to 70.0)
+  0 kept out, two males                         59.5% of 215 (52.3 to 66.7)
+  0 kept out, all adults                        58.7% of 1322 (55.6 to 61.8)
+  0 kept out, females and males, no mixed pair  60.6% of 520 (54.8 to 66.4)
+  2 kept out, two females                       58.5% of 305 (50.0 to 67.0)
+  2 kept out, two males                         60.2% of 215 (53.0 to 67.5)
+  2 kept out, all adults                        58.4% of 1322 (55.6 to 61.2)
+  2 kept out, females and males, no mixed pair  59.2% of 520 (53.7 to 64.7)
+  5 kept out, two females                       58.5% of 305 (51.5 to 65.6)
+  5 kept out, two males                         58.8% of 215 (51.9 to 65.8)
+  5 kept out, all adults                        58.7% of 1322 (55.7 to 61.6)
+  5 kept out, females and males, no mixed pair  58.7% of 520 (54.2 to 63.1)
+  two females, same order in neighbouring departures, group A: 32 of 58
+  two females, same order in neighbouring departures, group B: 9 of 17
+  two females, same order in neighbouring departures, group F: 8 of 19
+  two females, same order in neighbouring departures, group J: 67 of 94

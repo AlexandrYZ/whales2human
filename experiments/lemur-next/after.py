@@ -12,7 +12,7 @@ L = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(L)
 deps, _ = L.load(sys.argv[1])
 dsi = L.friends(sys.argv[1])
-PARTS = sys.argv[2:] or ["counts", "settings", "distance", "mood", "order", "friends", "limits"]
+PARTS = sys.argv[2:] or ["counts", "settings", "distance", "mood", "order", "friends", "limits", "review"]
 groups = [L.Group(deps, g) for g in L.CLASS]
 arrs = [g.arrays() for g in groups]
 block = np.concatenate([g.block for g in groups])
@@ -132,7 +132,8 @@ if "friends" in PARTS:
     print("6. The paper's friendship effect on our steps, all data at once: log odds for each root of the index")
 
     def slope(as_):
-        """One slope for all groups on top of each animal's own eagerness; range by leaving out blocks (jackknife)."""
+        """One slope for all groups on top of each animal's own eagerness; range from the curvature of the fit,
+        steps taken as independent (review_check.py leaves out blocks instead)."""
         num, den, parts = 0.0, 0.0, []
         for g, a in zip(groups, as_):
             X, lam = L.features(g, a, "friend", dsi)
@@ -160,3 +161,36 @@ if "limits" in PARTS:
                 O[s:s + 25] += o.sum(1); T[s:s + 25] += t.sum(1)
         x = 1 - T / O
         print("  %-48s mean gain %+.2f%%, as low as ours in %.1f%%" % (name, 100 * x.mean(), 100 * (x <= -0.0135).mean()), flush=True)
+
+if "review" in PARTS:
+    print("8. Added after the review. T-2531's rule with the departures next to a block also kept out of the record")
+    male = lambda g, w: L.CLASS[g][w] == "m"
+    place = {d["e"]: d["i"] for d in deps}
+    ends = {b: (min(d["i"] for d in deps if d["block"] == b), max(d["i"] for d in deps if d["block"] == b)) for b in {d["block"] for d in deps}}
+
+    def marks(js, guard):
+        """Right, wrong or tie (1, 0, 0.5) for every joint departure, with its block."""
+        out = []
+        for b, (lo, hi) in sorted(ends.items()):
+            won, n = collections.Counter(), collections.Counter()
+            for j in js:
+                if j["day"][0] == b[0] and not lo - guard <= place[j["cluster"]] <= hi + guard:
+                    won[j["a"]] += j["sign"]; won[j["b"]] -= j["sign"]; n[j["a"]] += 1; n[j["b"]] += 1
+            for j in js:
+                if j["day"] == b:
+                    d = won[j["a"]] / (n[j["a"]] + 2) - won[j["b"]] / (n[j["b"]] + 2)
+                    out.append((b, 0.5 if abs(d) < 1e-12 else float((d > 0) == (j["sign"] > 0))))
+        return out
+    sets = {name: L.joint(deps, 1, 300, who) for name, who in (("two females", L.female), ("two males", male), ("all adults", L.adult))}
+    for g in (0, 2, 5):
+        got = {name: marks(js, g) for name, js in sets.items()}
+        got["females and males, no mixed pair"] = got["two females"] + got["two males"]
+        for name, m in got.items():
+            s = L.LEAD.share(m)
+            print("  %d kept out, %-33s %.1f%% of %d (%.1f to %.1f)" % (g, name, 100 * s["est"], s["n"], 100 * s["low"], 100 * s["high"]))
+    by = collections.defaultdict(dict)
+    for j in sets["two females"]:
+        by[j["a"], j["b"]][place[j["cluster"]]] = j["sign"]
+    for g in L.CLASS:
+        v = [w[i] == w[i + 1] for (a, _), w in by.items() if a[0] == g for i in w if i + 1 in w]
+        print("  two females, same order in neighbouring departures, group %s: %d of %d" % (g, sum(v), len(v)))
