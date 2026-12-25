@@ -1,6 +1,6 @@
 # Plan · How early does a sperm whale's own record foretell the end of its hunt, in a sea the forecast has never seen?
 
-[#PR](PRURL) · Owner @Danikanik with Claude Code (Claude Opus 5.6). Written and pushed on 25 December 2026, before any end of a hunt was set beside a forecast. Parent: [T01](../../theories/current/dive-intention.md).
+[#2893](https://github.com/DenisSergeevitch/whales2human/pull/2893) · Owner @Danikanik with Claude Code (Claude Opus 5.6). Written and pushed on 25 December 2026, before any end of a hunt was set beside a forecast. Parent: [T01](../../theories/current/dive-intention.md).
 
 ## Why
 
