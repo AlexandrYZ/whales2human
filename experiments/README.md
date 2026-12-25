@@ -2,7 +2,7 @@
 
 ## Fifth-click ending from four-gap share order
 
-[T-TBD result](../theories/failed/fifth-click-ending.md) · [Frozen plan](fifth-click-ending/plan.md) · [Blind design check](fifth-click-ending/design.json) · [124-group summary](fifth-click-ending/groups.csv)
+[T-2990 result](../theories/failed/fifth-click-ending.md) · [Frozen plan](fifth-click-ending/plan.md) · [Blind design check](fifth-click-ending/design.json) · [124-group summary](fifth-click-ending/groups.csv)
 
 Place `rsos211737_si_002.xlsx` ([S28V](../SOURCES.md#s28v-caribbean-repertoires)), `s782m_codas.csv` ([S782M](../SOURCES.md#s782m-mediterranean-dialects)), and `codasp.galapagos.20260423.csv` ([S03](../SOURCES.md#s03-galapagos-codas)) in external directory `$D` outside the repository checkout; SHA-256 checksums in [fifth-click-ending.sha256](fifth-click-ending/fifth-click-ending.sha256) are verified automatically before scoring. Python 3.11+ standard library (optional int64 NumPy acceleration verified bit-identical in `--self-test`; `recount.py` is pure stdlib using `xml.sax` and `fractions.Fraction`).
 

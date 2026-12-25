@@ -1,9 +1,9 @@
-# T-TBD · Tempo-normalized four-gap order loses to raw gap multiset when forecasting call termination at click five
+# T-2990 · Tempo-normalized four-gap order loses to raw gap multiset when forecasting call termination at click five
 
-- **Track / PR:** `T-TBD` · `#TBD`
+- **Track / PR:** `T-2990` · [#2990](https://github.com/DenisSergeevitch/whales2human/pull/2990)
 - **Owner:** `@apodgaiko` (with Antigravity, Gemini 4 Carbon, effort `high`)
 - **Stage:** Stage 2 · Pattern (paired with a Stage 1/2 millisecond-quantization measurement audit; zero listener, movement, or semantic claims)
-- **Frozen plan:** [experiments/fifth-click-ending/plan.md](../../experiments/fifth-click-ending/plan.md) (`514b83aa2823ab55a39c5596a6b13b6e3d411ae7`) · [Blind design check](../../experiments/fifth-click-ending/design.json) · [Derived 124-group summary](../../experiments/fifth-click-ending/groups.csv)
+- **Frozen plan:** [experiments/fifth-click-ending/plan.md](../../experiments/fifth-click-ending/plan.md) ([`514b83aa2`](https://github.com/apodgaiko/whales2human/commit/514b83aa2823ab55a39c5596a6b13b6e3d411ae7)) · [Blind design check](../../experiments/fifth-click-ending/design.json) · [Derived 124-group summary](../../experiments/fifth-click-ending/groups.csv)
 - **Verdict:** **`REFUTED`** (`ORD_SHARE` Equal-Group Brier `0.182892` vs strongest simple baseline `RAW_SORT` `0.140071`; observed gain **`-0.042821`**, adaptive 95% group-bootstrap CI **`[-0.055628, -0.030293]`**, strictly below $K^* = +0.015$ and negative across **124 / 124** full-refit group omissions `[-0.044433, -0.041168]`, structural decoy $p = 1.0000$).
 
 ---
