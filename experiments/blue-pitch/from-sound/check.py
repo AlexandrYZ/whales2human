@@ -56,6 +56,10 @@ for col in ("mine9_start", "mine9_middle", "mine12_start", "mine12_middle"):
     both, one = q[q.author2_calls >= 3], q[q.author2_calls >= 1]
     print(f"  {col:14s} without {(off > 3).sum()} of {len(q)} hours {slope(q[off <= 3].groupby('year')[col].mean())} | {len(both)} shared hours {slope(both.groupby('year')[col].mean())}")
     print(f"                 without the {(off > 1.5).sum()} hours more than 1.5 Hz away {slope(q[off <= 1.5].groupby('year')[col].mean())} | {len(one)} hours with 1 or more of the author's calls {slope(one.groupby('year')[col].mean())} | median hour of each year {slope(q.groupby('year')[col].median())}")
+late26 = ["2026-09-17", "2026-09-22", "2026-10-25"]
+for col in ("mine9_start", "mine9_middle"):
+    q = U[U.mine9_calls >= 3]
+    print(f"  {col:14s} without 17 and 22 September and 25 October 2026 only {slope(q[~q.date.isin(late26)].groupby('year')[col].mean())} | without 13 October 2022 only {slope(q[q.date != '2022-10-13'].groupby('year')[col].mean())}")
 q = U[(U.mine9_calls >= 3) & (U.author2_calls == 0)]
 print(f"  hours with 3 or more calls of mine and none in the author's table: {len(q)}, by year", ", ".join(f"{a} {b}" for a, b in q.groupby("year").size().items()))
 print("\nmine minus the author's, hours where both have 3 or more calls")
@@ -113,20 +117,25 @@ for name, parts in (("mine, looser list", ("mine_9_12", "mine_12up")), ("author'
         pd.DataFrame({"a": U.groupby("year").author2_calls.sum() - U.groupby("year").author3_calls.sum(), "b": U.groupby("year").author3_calls.sum()})
     n.columns = parts
     share = (w[list(parts)] * n).sum(axis=1) / n.sum(axis=1)
+    k, nn = q.groupby(["year", "source"]).here.sum().unstack()[list(parts)].to_numpy(), q.groupby(["year", "source"]).size().unstack()[list(parts)].to_numpy()
+    draw = (np.random.default_rng(0).binomial(nn, k / nn, (4000, *k.shape)) / nn * n.to_numpy()).sum(axis=(1, 2)) / n.sum().sum()
+    print(f"  {name}: 95% range of the weighted share {np.percentile(draw, 2.5):.0%} to {np.percentile(draw, 97.5):.0%}")
     print(f"  {name}: a B call starts there in {(w[list(parts)] * n).sum().sum() / n.sum().sum():.0%} when weighted to the real mix; by year", ", ".join(f"{a} {b:.0%}" for a, b in share.items()))
 q = R[R.here & R.source.isin(["mine_9_12", "mine_12up", "author_2_3", "author_3up"])]
 y = q.groupby("year").read_hz.mean()
 print("  pitch read off the pictures, axis shifted by a hidden amount:", slope(y), "|", ", ".join(f"{a} {b:.2f}" for a, b in y.items()))
 
 q = R[R.here & R.source.isin(["author_2_3", "author_3up"])]
+print(f"  the {len(q)} author's calls that readers confirm: largest distance of the start read from the listed time {(q.read_start_s + 0.85).abs().max():.2f} s")
 print(f"  the {len(q)} author's calls that readers confirm: pitch in the table", slope(q.groupby("year").table_hz.mean()), "| read off the pictures", slope(q.groupby("year").read_hz.mean()))
 
 # ---------- the 33 sample calls ----------
 C = table("calls33.csv")
 C["here"] = [Counter(r).most_common(1)[0] == ("here", 3) or Counter(r)["here"] >= 2 for r in C[["reader1", "reader2", "reader3"]].to_numpy().tolist()]
 print(f"\n33 sample calls: readers see a B call starting there in {C.here.sum()}, my finder has one within 4 s in {C.my_score.notna().sum()}, both {(C.here & C.my_score.notna()).sum()}, neither {(~C.here & C.my_score.isna()).sum()}")
-late = C[C.here].read_start_s.abs()
-print(f"start read by the readers (median of three), distance from the listed time: within 1 s in {(late <= 1).sum()}, within 2 s in {(late <= 2).sum()}, largest {late.max():.1f} s")
+for name, shift in (("the listed time", 0.85), ("second 0 of the picture, the listed time + 0.85 s", 0)):
+    late = (C[C.here].read_start_s + shift).abs()
+    print(f"start read by the readers (median of three), distance from {name}: within 1 s in {(late <= 1).sum()}, within 2 s in {(late <= 2).sum()}, largest {late.max():.2f} s")
 d = (C.author_pitch - C.my_middle).dropna()
 print(f"author's pitch minus my middle pitch in the {len(d)} calls my finder has: within 0.5 Hz after one constant ({d.median():.2f} Hz) in {((d - d.median()).abs() <= 0.5).sum()}")
 print("not here:", "; ".join(f"row {r.row} {r.source_file} {r.start_s:.0f} s, starts elsewhere" for r in C[~C.here].itertuples()))

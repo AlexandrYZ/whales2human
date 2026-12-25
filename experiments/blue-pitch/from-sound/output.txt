@@ -24,6 +24,8 @@ hours that hold something else (seen after scoring): the same slopes without hou
                  without the 4 hours more than 1.5 Hz away -0.272 (-0.304 to -0.240) | 406 hours with 1 or more of the author's calls -0.274 (-0.302 to -0.246) | median hour of each year -0.277 (-0.303 to -0.252)
   mine12_middle  without 3 of 408 hours -0.240 (-0.262 to -0.218) | 387 shared hours -0.237 (-0.261 to -0.213)
                  without the 5 hours more than 1.5 Hz away -0.240 (-0.261 to -0.220) | 406 hours with 1 or more of the author's calls -0.238 (-0.260 to -0.216) | median hour of each year -0.242 (-0.265 to -0.220)
+  mine9_start    without 17 and 22 September and 25 October 2026 only -0.250 (-0.278 to -0.222) | without 13 October 2022 only -0.234 (-0.274 to -0.195)
+  mine9_middle   without 17 and 22 September and 25 October 2026 only -0.216 (-0.242 to -0.191) | without 13 October 2022 only -0.201 (-0.239 to -0.162)
   hours with 3 or more calls of mine and none in the author's table: 93, by year 2015 6, 2016 11, 2018 5, 2019 5, 2020 7, 2021 8, 2023 17, 2025 17, 2026 17
 
 mine minus the author's, hours where both have 3 or more calls
@@ -54,13 +56,17 @@ mine_12up             0          8   100            0        0            2
 mine_9_12             0         29    79            1        1            0
 planted               0          1    21            0        0            0
 two readers give the same answer: 98%, 97%, 98%
+  mine, looser list: 95% range of the weighted share 74% to 85%
   mine, looser list: a B call starts there in 80% when weighted to the real mix; by year 2015 80%, 2016 80%, 2017 80%, 2018 74%, 2019 68%, 2020 100%, 2021 79%, 2022 79%, 2023 90%, 2025 83%, 2026 62%
+  author's, 2.0 and more: 95% range of the weighted share 83% to 95%
   author's, 2.0 and more: a B call starts there in 89% when weighted to the real mix; by year 2015 89%, 2016 94%, 2017 91%, 2018 88%, 2019 100%, 2020 83%, 2021 100%, 2022 74%, 2023 92%, 2025 90%, 2026 88%
   pitch read off the pictures, axis shifted by a hidden amount: -0.270 (-0.285 to -0.255) | 2015 45.56, 2016 45.44, 2017 45.01, 2018 44.77, 2019 44.68, 2020 44.25, 2021 44.00, 2022 43.81, 2023 43.52, 2025 42.92, 2026 42.58
+  the 201 author's calls that readers confirm: largest distance of the start read from the listed time 2.65 s
   the 201 author's calls that readers confirm: pitch in the table -0.253 (-0.267 to -0.239) | read off the pictures -0.276 (-0.298 to -0.253)
 
 33 sample calls: readers see a B call starting there in 32, my finder has one within 4 s in 28, both 27, neither 0
-start read by the readers (median of three), distance from the listed time: within 1 s in 28, within 2 s in 31, largest 3.0 s
+start read by the readers (median of three), distance from the listed time: within 1 s in 27, within 2 s in 31, largest 2.15 s
+start read by the readers (median of three), distance from second 0 of the picture, the listed time + 0.85 s: within 1 s in 28, within 2 s in 31, largest 3.00 s
 author's pitch minus my middle pitch in the 28 calls my finder has: within 0.5 Hz after one constant (1.74 Hz) in 27
 not here: row 30 MARS-20260902T000000Z-2kHz.wav 32362 s, starts elsewhere
 

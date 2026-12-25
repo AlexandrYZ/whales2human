@@ -8,6 +8,8 @@ C=pd.read_csv('data/my_calls.csv');C['year']=C.date.str[:4].astype(int)
 m=pd.read_csv('data/matched_9_2.csv');m['year']=m.date.str[:4].astype(int);m=m[m.score>=12];q=m.groupby('year',group_keys=False)[m.columns.tolist()].apply(lambda d:d.sample(min(200,len(d)),random_state=1583)).reset_index(drop=True)
 R=C[C.score>=16].copy();R['c0']=R.chirp_hz-R.chirp_rate;kn=[0,1,3,5,5.5,8];g=R.groupby('year')[['c0','chirp_hz','hz_3s','hz_5s','mid_hz','hz_8s']].median().mean();g=(g-g.c0).values
 sh=PchipInterpolator(kn,np.minimum.accumulate(g));print('shape, Hz below the start',dict(zip(kn,g.round(2).tolist())),'| calls',len(q));pit=np.arange(39.5,47.51,.5)
+b=q[sys.argv[1]];w=q.assign(p=b).groupby(['date','hour']).p.transform(lambda v:np.roll(v.values,1));k=q.groupby(['date','hour'])[sys.argv[1]].transform('size')>1;x=(w-b)[k]
+print(f'chance: published pitch of another shared call of the same hour, same step {(x.abs()<.26).mean():.0%}, within one step {(x.abs()<.51).mean():.0%}')
 for dur in(8.,3.):
     G=sh(np.arange(0,dur+.01,.5));out={}
     for (d,h),k in q.groupby(['date','hour']):

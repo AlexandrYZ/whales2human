@@ -53,7 +53,7 @@ def summary():
     d=pd.concat([pd.read_csv(f) for f in sorted(glob.glob('data/lines_*.csv'))]);d['year']=d.file.str[:4].astype(int)
     def show(q,name):
         for c,n in(('f0','start of the line'),('f1','about 1 s in'),('f3','about 3 s in'),('f6','about 6 s in')):
-            h=q.groupby(['year','file'])[c].agg(['median','size']).reset_index();h=h[h['size']>=3];y=h.groupby('year')['median'].median();print(f'  {n:18s} {s(ols(y.index.values,y.values))} | {len(h)} hours |',y.round(2).to_dict())
+            h=q.groupby(['year','file'])[c].agg(['median','size']).reset_index();h=h[h['size']>=3];y=h.groupby('year')['median'].median();u=q.groupby(['year','file'])[c].agg(['mean','size']).reset_index();u=u[u['size']>=3].groupby('year')['mean'].mean();print(f'  {n:18s} {s(ols(y.index.values,y.values))} | {len(h)} hours |',y.round(2).to_dict(),'| with means in place of medians',s(ols(u.index.values,u.values)))
     q=d[(d.score>=10)&(d.slope>=-.7)&(d.slope<=-.2)];print('score 10 and more, falling 0.2 to 0.7 Hz a second:',len(q),'lines; yearly value: median of hour medians, hours with 3 or more');show(q,'')
     for m in(8,10,12,15):q=d[(d.score>=m)&(d.slope<=-.1)];print(f'score {m} and more, falling 0.1 Hz a second or more: {len(q)} lines');show(q,'')
 if __name__=='__main__':

@@ -16,7 +16,7 @@ def blockse(C,m,B=1000,seed=0):
 if __name__=='__main__':
     H=pd.read_csv('data/my_hours.csv');H['year']=H.date.str[:4].astype(int);print('cutoff',cut,'calls',len(C),'hours used',H.used.sum(),'of',len(H),'hours with 3 or more calls',len(hours(C,'mid_hz')))
     T=pd.DataFrame({'hours':H[H.used==1].groupby('year').size(),'hours3':hours(C,'mid_hz').groupby('year').size(),'calls':C.groupby('year').size(),'start':yearly(C,'chirp_hz'),'start_se':blockse(C,'chirp_hz'),'middle':yearly(C,'mid_hz'),'middle_se':blockse(C,'mid_hz'),'start_pooled':C.groupby('year').chirp_hz.mean(),'middle_pooled':C.groupby('year').mid_hz.mean(),'start_median':C.groupby('year').chirp_hz.median(),'middle_median':C.groupby('year').mid_hz.median(),'level':C.groupby('year').level_db.median(),'noise':C.groupby('year').noise_db.median(),'fall':C.groupby('year').fall_hz.median(),'backwards':H.groupby('year').backwards12.sum()})
-    print(T.round(3).to_string());Y=T.index.values;R={}
+    print(T.round(3).to_string());print('share of calls that fall by 1.5 to 1.8 Hz, just above the limit',C.assign(k=C.fall_hz<1.8).groupby('year').k.mean().round(3).to_dict());Y=T.index.values;R={}
     for k in('start','middle','start_pooled','middle_pooled','start_median','middle_median','fall'):R[k]=ols(Y,T[k]);print('slope',k,s(R[k]))
     for m,k in(('chirp_hz','start'),('mid_hz','middle')):
         q=pd.qcut(C.level_db,4,labels=False);L=pd.DataFrame({i:C[q==i].groupby('year')[m].mean() for i in range(4)})
