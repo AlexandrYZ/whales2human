@@ -4,6 +4,8 @@ At Blake Escarpment the depth of one hunting whale tells something about the dep
 
 Owner @abarsegov, with a Claude Code agent. [Plan](../experiments/depth-elsewhere/plan.md) committed as `5826cfb4e` before the two places were scored by themselves. We expected it to hold. @GusevV1987 [measured the depths again from the sound](#measured-again-from-the-sound) and finds the likeness weaker. By the letter of their own plan it is not reproduced. Whales of both had been in a [pooled count](https://github.com/DenisSergeevitch/whales2human/pull/2097) of all sites with some 12 to 14% of its weight, and the plan does not say so.
 
+> **Checked on 2026-12-25 with another person's vertical, stands.** With the shape and vertical of the recorders by @lemonleks ([#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986)) the two places give +0.38 (0.22 to 0.55), and +0.37 (0.19 to 0.54) less strangers, also clear of 0 when widened for heavy days. With all masts at Wilmington taken as upright the second is +0.27 (-0.07 to 0.59), but the echoes [speak for the lean](../experiments/upright/README.md#two-people-nearly-one-vertical). [Four tests on depth again](../experiments/upright/README.md).
+
 ![Each whale against the mean depth of the others in its recording. The dots rise together at Blake Escarpment, Savannah Deep and Wilmington.](../experiments/depth-elsewhere/depth-elsewhere.png)
 
 ## Result
