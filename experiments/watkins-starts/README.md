@@ -83,7 +83,28 @@ Before this plan, [starts.py](starts.py) turned the sources of all tapes into ca
 - The nine tapes come from six dates. Tapes 84015, 90036, and 90040 were already in #2095, #1818 and #2762.
 - The audit reads clicks past the ninth, which #2762 keeps closed for [W01](../../discoveries/closing.md). It prints nothing about gaps, pace, or endings.
 
-## What would settle joint starts here
+## The evidence without tags
+
+This part came after the result. It collects published numbers and one new count, and it scores nothing.
+
+**Without tags, codas cluster in time within 2 s. No source found here shows it within one second, and none shows that one whale prompts the other.**
+
+- **Published:** a [2008 study by Schulz, Whitehead, Gero, and Rendell](https://doi.org/10.1016/j.anbehav.2008.07.032) looked at social units in two oceans. In the words of the [abstract](https://cgi.cse.unsw.edu.au/~cs6714/bio/archives/html/bioacoustics-l/2008-11/msg00003.html), "Codas were more likely to be made within 2 s of another coda than expected by chance." It describes "duet-like sequences" between pairs of whales. This page rests on the abstract alone. The abstract does not say how the authors told callers apart, and it does not separate a reply from a shared moment.
+- **In this project, within one second:** three attempts, all undecided. Each row uses one measure for both columns, and 1 means no link:
+
+| Recordings without tags | Without tags | The same measure on tags |
+| --- | ---: | ---: |
+| Hawaii, four encounters, callers by direction ([T-1437](../../theories/current/near-join.md)) | 1.19 (0.63 to 2.25) | 3.58 (1.88 to 6.83) |
+| Hawaii, one group, callers by direction and pulse spacing ([T-1475](../../theories/failed/hawaii-within-group-join.md)) | 1.02 (0.73 to 1.43), corrected for missed calls | 1.42 (1.24 to 1.64) |
+| Remote recorders off Dominica, callers by pulse spacing ([T-1068](../../theories/current/remote-join.md), [T-1081](../../theories/current/listener-rule.md)) | 1.11 (0.69 to 1.76) | 1.43 (0.88 to 2.32) |
+
+- **A fourth look at a shorter time:** at the birth of 2023, starts within 0.15 s were no denser than chance (0.87, 0.74 to 0.99). A program had separated the voices there and may miss close pairs ([T-2357](../../theories/failed/answering-alone.md)).
+- **Watkins tapes:** all 11 tapes where marked codas have a direction give 11 pairs of starts from two directions, of about 80 needed. This count adds the directions that @ponikarovskii published beside #2095 and uses only hydrophones that share a clock ([pool.txt](pool.txt)). It has 9 pairs on 81019 where the audit has 8, because one pair sits at the limit of 1 ms after rounding.
+- **Prompting is open even with tags.** The tagged whale starts just before the other whale about as often as just after it (331 against 301 pairs per second of lag, T-1437). A coda that it cannot have heard yet goes with its start too, 1.91 times chance against 2.99 for a heard one ([T-865](../../theories/current/lead-placebo.md)). A reaction is still possible.
+
+**What could decide it:** the five hydrophones that Jacobs and colleagues hung beside Dominican families in 2018. @ponikarovskii asked for four more deployments on December 22 and reported no answer a day later ([#1062](https://github.com/DenisSergeevitch/whales2human/issues/1062)). T-1437 estimates that five bouts show joining as strong as on the tags in 69% of cases, and twelve bouts in 97%. That would show timing. Prompting needs the order of the two starts at both whales, or a playback experiment.
+
+## What would settle joint starts on these tapes
 
 A separation that uses all hydrophones at once, on 84015 (one clock on all four) and 81019 (busy, with codas to check against). At least 80% of the marked codas should begin a source of their own before anyone counts a lag. [located.csv](located.csv) gives 139 marked codas of the nine tapes a time and a direction, plus those of 81019 and of the other pairs, so the check takes minutes.
 
@@ -91,6 +112,6 @@ A related question is open in [#2821](https://github.com/DenisSergeevitch/whales
 
 ## Sources and how to check
 
-Click tables: @ponikarovskii, [#2762](https://github.com/DenisSergeevitch/whales2human/pull/2762) at `9a224fa1`. Recordings by William A. Watkins and colleagues, **William A. Watkins Collection, courtesy of the New Bedford Whaling Museum and WHOI**, non-commercial use only. The coda gaps come from Vachon, Hersh, Rendell, Gero, and Whitehead 2022, S28V, CC BY 4.0. Times for the check: @vsem-azamat, [#2095](https://github.com/DenisSergeevitch/whales2human/pull/2095) at `88f90787`. The page holds no sound. Use [located.csv](located.csv) on the terms of both sources.
+Click tables: @ponikarovskii, [#2762](https://github.com/DenisSergeevitch/whales2human/pull/2762) at `9a224fa1`. Recordings by William A. Watkins and colleagues, **William A. Watkins Collection, courtesy of the New Bedford Whaling Museum and WHOI**, non-commercial use only. The coda gaps come from Vachon, Hersh, Rendell, Gero, and Whitehead 2022, S28V, CC BY 4.0. Times for the check: @vsem-azamat, [#2095](https://github.com/DenisSergeevitch/whales2human/pull/2095) at `88f90787`. Directions for the later count: @ponikarovskii, [watkins-pair-delays](https://github.com/ponikarovskii/whales2human/tree/d7d92b5a85ad3fe344f26e91dd1a2dfa2d5baa75/experiments/watkins-pair-delays) at `d7d92b5a`. The page holds no sound. Use [located.csv](located.csv) on the terms of both sources.
 
 [Commands and expected output](../README.md#t-2823-watkins-sources-against-marked-codas)
