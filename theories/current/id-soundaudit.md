@@ -1,0 +1,17 @@
+# When can sound help choose a previous bearing?
+
+T-3137 · [#3144](https://github.com/DenisSergeevitch/whales2human/pull/3144) · @alitsvin with Codex
+
+The [original comparison](https://github.com/DenisSergeevitch/whales2human/pull/3137) asks which of two previous calls matches a query when one direction is guaranteed to match. For an incoming call, neither previous direction may fit. Both tests below reuse the same Hawaiian recordings.
+
+## What changes with the reference list?
+
+[Keeping the original triples](../../experiments/id-bandnull-nuisance.md), the sound score improved prediction beyond recency, shared recording file and received level on held dates. The fitted models got 209 and 219 of 240 correct. The gain in average log loss survived every date omission, although two calls on one date had considerable weight. On comparisons deliberately selected for an older match the combined model got only 33 of 123 correct. Sound alone got 85.
+
+[Fixing the references first](../../experiments/id-bandcopy-sound.md), the 120-second window supplied two measured alternatives for 235 of 744 queries. On the 121 with one clear directional match, switching only for a strong acoustic advantage corrected nine errors and introduced one, from 96 to 104 correct. Among all 165 judged queries, including 44 outside both directions, that is 104 of 165. Another 70 decisions had uncertain labels. The switching threshold always returns a choice.
+
+## What would establish identity?
+
+The single microphone and direction estimates share recordings. Propagation and motion can alter both. A nearby bearing need not be the same animal and a distant one need not be a new animal. Catalogue filtering also uses later information. This retrospective test cannot establish individual recognition or live tracking.
+
+Use independently localized animals on unseen recording days, including queries where neither reference animal is present. Fix the rule before inspecting the new recordings. Report correct assignments, wrong assignments and refusals separately on the same opportunities.
