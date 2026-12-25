@@ -55,6 +55,8 @@ Development dates (2 Mar 2015, 16 Apr 2014, 24 Apr 2016) share no date with a te
     - **Failed**: gate passed, ≥ 3 units qualify, and the held conditions are not all met.
     - **Not testable**: fewer than 3 units qualify. If the gate fails, no rule is carried: the result is "not found", and the test numbers of the top type are printed for the record only.
 
+**Dated note, 25 Dec 2026, while coding and before scoring.** (a) The `Date` column spells some dates with Hebrew month names (`19-מרץ-2015`), so one day can carry two strings. For "leave one date out" the date key is the tag's day number (`078` for 078a/b/c); no two years share a day number among these tags. (b) If the Mantel–Haenszel sums are zero in either direction (rule 12), the statistic is undefined; such a shift draw is dropped from the null and counted in the printout. (c) Rule 11 and 12 shift only the stays that hold codas of the development or the test units respectively; other stays are left unshifted (they hold no scored coda).
+
 ## Expected direction
 
 Not predicted for a named type; the rule picks it on Unit A. Our guess, written now: `1+1+3` (the identity coda of EC1) will be commoner when quiet, and long or fast types (`10i`, `5R1`-like) when active. A guess has no vote.
