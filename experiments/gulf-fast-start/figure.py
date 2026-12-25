@@ -52,8 +52,8 @@ def below(a, table):
     W = lambda r: way.get(c.key(r), "cannot tell") if c.heard(r) else "no echo"; S = np.mean([seen(r) for (e, k), r in V.items() if k == "fast"])
     for y, k, colour, text in ((1, "fast", ORANGE, "fast calls"), (0, "slower", INK, "slower calls")):
         X = [W(r) for (e, q), r in V.items() if q == k]; n = X.count("down"); lo, hi = c.limits(n, len(X)); a.plot([lo, hi], [y, y], color=colour, lw=2, solid_capstyle="round"); a.scatter([n / len(X)], [y], s=60, color=colour, edgecolor="white", linewidth=1.5, zorder=3); a.text(-.012, y, f"{text}, {n} of {len(X)}", ha="right", va="center", color=INK)
-    a.scatter([.98 * S], [2], s=60, facecolor="white", edgecolor=GREY, linewidth=1.8, zorder=3); a.text(-.012, 2, "if fast callers dived as off Dominica", ha="right", va="center", color=INK); a.axvline(.98 * S, color=GREY, lw=1.2, ls=(0, (6, 4)), zorder=1)
-    a.set_xlim(0, max(.5, .98 * S + .08)); a.set_ylim(-.6, 2.6); a.set_yticks([]); a.xaxis.set_major_formatter(lambda x, _: f"{x:.0%}"); a.set_xlabel("callers seen going down, one vote of each kind per encounter, 95% limits"); a.set_title("In the Gulf fast callers are not on their way down", loc="left", fontsize=11, fontweight="bold", color=INK)
+    a.scatter([.91 * S], [2], s=60, facecolor="white", edgecolor=GREY, linewidth=1.8, zorder=3); a.text(-.012, 2, "if fast callers dived as off Dominica", ha="right", va="center", color=INK); a.axvline(.91 * S, color=GREY, lw=1.2, ls=(0, (6, 4)), zorder=1)
+    a.set_xlim(0, max(.5, .91 * S + .08)); a.set_ylim(-.6, 2.6); a.set_yticks([]); a.xaxis.set_major_formatter(lambda x, _: f"{x:.0%}"); a.set_xlabel("callers seen going down, one vote of each kind per encounter, 95% limits"); a.set_title("In the Gulf fast callers are not on their way down", loc="left", fontsize=11, fontweight="bold", color=INK)
     for k in ("left", "right", "top"): a.spines[k].set_visible(False)
 
 
