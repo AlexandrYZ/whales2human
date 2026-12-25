@@ -5,7 +5,7 @@
     python3 leaving.py join FOLDER words.txt leaving.csv               adds the look: lines like "7 leaves 1.5" (minutes after the call), "8 none", "9 cannot tell"
     python3 leaving.py around calls.csv looks.csv around.csv           third count: an hour before and after one call of every encounter
 
-KEEP=folder also keeps levels and clicks, for recount_leaving.py.
+KEEP=folder also keeps levels and clicks, for recount_leaving.py, and takes from there what an earlier run has kept.
 """
 import csv, os, pathlib, sys, warnings
 import numpy as np
@@ -104,6 +104,8 @@ def curves(A, N, H):
 
 def span(dep, clock, before, after):
     """Levels and clicks around a moment on one axis, across pieces and files. Holes stay at zero."""
+    kept = pathlib.Path(KEEP or ".") / f"{dep}_{clock:.3f}_{before:.0f}.npz"
+    if KEEP and kept.exists(): y = np.load(kept); return {k: y[k] for k in ("L", "t", "s")}
     F = w.recordings(dep); C = np.array([w.clock(n) for n, _, _ in F]); a0 = clock - before; n = int((before + after) * FB) + 1; L = np.zeros(n, np.uint8); T, S = [np.zeros(0)], [np.zeros(0)]
     for i in range(max(0, int(np.searchsorted(C, a0)) - 1), min(len(F), int(np.searchsorted(C, clock + after)) + 1)):
         name, size, _ = F[i]; long = w.length(name)
@@ -112,7 +114,7 @@ def span(dep, clock, before, after):
             if e - b < 1: continue
             x, t0 = w.sound(name, size, max(0., b - 1.3), min(long, e + 1.3)); z = w.clicks(x); k = (z["t"] + t0 >= b) & (z["t"] + t0 < e); T.append(z["t"][k] + t0 + C[i] - a0); S.append(z["s"][k].astype("f8")); j = int(round((b - t0) * FB)); o = int(round((b + C[i] - a0) * FB)); P = z["L"][j:j + int(round((e - b) * FB))][:max(0, n - o)]; L[o:o + len(P)] = P
     z = dict(L=L, t=np.concatenate(T), s=np.concatenate(S))
-    if KEEP: pathlib.Path(KEEP).mkdir(parents=True, exist_ok=True); np.savez(pathlib.Path(KEEP) / f"{dep}_{clock:.3f}_{before:.0f}.npz", before=before, **z)
+    if KEEP: kept.parent.mkdir(parents=True, exist_ok=True); half = kept.with_name("half_" + kept.name); np.savez(half, before=before, **z); half.replace(kept)
     return z
 
 
