@@ -8,6 +8,6 @@
 59 callers with an echo after 100 ms or more, in 16 encounters
       30  way not beyond doubt
        5  the eye does not take it for a call: 0 up, 3 level, 2 down
-       2  not looked at: five other calls of its encounter came first by lot: 1 up, 1 level, 0 down
+       2  passed over: five other calls of its encounter came first by lot: 1 up, 1 level, 0 down
       13  another call of its encounter has the vote by lot: 1 up, 10 level, 2 down
        9  votes: 1 up, 5 level, 3 down

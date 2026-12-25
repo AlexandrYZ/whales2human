@@ -10,7 +10,7 @@ from score import CLEAN, OPEN, PLACES, delay, heard, key, readable, strong
 
 CLASSES = ("no open space after its clicks: other clicks hide more than half of it", "other sound right before its clicks is as loud as an echo would be", "no echo heard: near the surface, or too far away",
            "echo after less than 100 ms: at least 16 m deep", "echo after 100 ms or more: at least 75 m deep")
-WHY = {"": "way not beyond doubt", "struck": "the eye does not take it for a call", "later": "not looked at: five other calls of its encounter came first by lot", "lot": "another call of its encounter has the vote by lot", "vote": "votes"}
+WHY = {"": "way not beyond doubt", "struck": "the eye does not take it for a call", "later": "passed over: five other calls of its encounter came first by lot", "lot": "another call of its encounter has the vote by lot", "vote": "votes"}
 
 
 def place(r):
@@ -19,14 +19,14 @@ def place(r):
 
 
 def main():
-    R = q.calls(); eye, saw = q.words(); G = {r["name"]: r for r in q.rows("sure-callers.csv") if r["turned"] == "0"}; E = {r["call"]: r for r in q.rows("whole-ways.csv")}
+    R = q.calls(); eye, saw = q.words(); late = {r["call"]: r["eye"] + ", after the count" for r in q.rows("looks-after.csv")}; G = {r["name"]: r for r in q.rows("sure-callers.csv") if r["turned"] == "0"}; E = {r["call"]: r for r in q.rows("whole-ways.csv")}
     looked, V = {key(r) for r in m.deep(R)}, {key(r) for r in m.votes(R, eye)}; both = {key(r) for r in q.votes(R, eye).values()}; A, D = [], []
     for r in R:
         k, c = key(r), place(r); A.append(dict(call=k, recorder=r["deployment"], encounter=r["encounter"], kind=r["kind"], reason=CLASSES[c], echo_ms=f"{delay(r):.1f}" if c > 2 else "", eye=eye.get(k, ""), votes=" and ".join(w for w, S in (("first count", V), ("second count", both)) if k in S)))
         if c == 4:
             g, known = G.get(k, {}), G.get(k, {}).get("way") in q.KNOWN
             why = "" if not known else "struck" if eye.get(k) == "not" else "later" if k not in looked else "vote" if k in V else "lot"
-            D.append(dict(call=k, recorder=r["deployment"], encounter=r["encounter"], kind=r["kind"], echo_ms=f"{delay(r):.0f}", at_least_m=f"{.75 * delay(r):.0f}", way=g.get("way", "cannot tell"), ms_per_s=(g["speed"] if g["way"] in m.MOVES else g["level_speed"]) if known else "", moving_line=g.get("move", ""), level_line=g.get("level", ""), before_clicks=g.get("back", ""), way_rule_e=E[k]["way"], eye=eye.get(k, ""), why=WHY[why]))
+            D.append(dict(call=k, recorder=r["deployment"], encounter=r["encounter"], kind=r["kind"], echo_ms=f"{delay(r):.0f}", at_least_m=f"{.75 * delay(r):.0f}", way=g.get("way", "cannot tell"), ms_per_s=(g["speed"] if g["way"] in m.MOVES else g["level_speed"]) if known else "", moving_line=g.get("move", ""), level_line=g.get("level", ""), before_clicks=g.get("back", ""), way_rule_e=E[k]["way"], eye=eye.get(k) or late.get(k, ""), why=WHY[why]))
     for name, T in (("every-call.csv", A), ("every-deep-caller.csv", D)):
         with open(q.HERE / name, "w", newline="") as f: w = csv.DictWriter(f, list(T[0]), lineterminator="\n"); w.writeheader(); w.writerows(T)
     print(len(A), "calls in", len({r["encounter"] for r in A}), "encounters"); n = Counter(r["reason"] for r in A)

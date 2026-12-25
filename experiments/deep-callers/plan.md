@@ -146,3 +146,14 @@ If deep callers are on the move here too, that is a rule found in one population
 *Note of 14:49 UTC, 25 December 2026.* The first two counts ran at 14:41 and the second programs at 14:42, after the words were online: [move.txt](move.txt), [recount_second.txt](recount_second.txt), [recount_move.txt](recount_move.txt). Both are undecided by the rules above, by both programs. Three things in the programs had to be mended for this, none of them touches a vote: a call without any line stopped a part of the count that has no vote (move.py), the second programs wanted empty tables of a first round (work.py), and on_the_move.py can only run after the words are there. New is [every_call.py](every_call.py), which says for each of the 1,770 calls where it went and why. Nothing of the third count has been looked at yet.
 
 *Note of 14:54 UTC, 25 December 2026, after the look at the pictures of the third count and before its key is opened or anything is counted:* the sound around 44 encounters is read, 34 of them have both pictures. The agent has seen all 68 and enlarged the upper part of each. It found 25 lines that leave the surface, in 17 pictures ([words](surface/words.txt), in the order of the pictures), by the working rule of the Gulf and its two additions. Two more cases that the rule does not name: at places where every line has a weaker twin 14 ms beside it, line and twin count as one whale. A line in pieces counts if the pieces lie on one smooth curve.
+
+*Note of 15:29 UTC, 25 December 2026, after all counts.* The third count ran at 14:54:40, after the words of its look were online ([depart.txt](depart.txt)), the second program for it at 14:59 ([recount_depart.txt](recount_depart.txt)). Undecided too. New programs, none of them with a vote:
+
+- [recount_depart.py](recount_depart.py), the second program of the third count: `python3 recount_depart.py around whole.csv around.csv departures.csv recount-depart.csv`.
+- [aside.py](aside.py), what the page says beside the counts: every count without its biggest encounter, level whales that call together, the Gulf beside the Pacific, how sure so small a test can be.
+- [recordings.py](recordings.py): checksums of the lists of files, and name, size and MD5 of the 382 files around the calls.
+- [figure.py](figure.py), the picture of the page.
+
+Every deep caller now has a word. Five had been passed over by lot or had no way that is known. We looked at them after the counts, mixed in their order, without a vote ([looks-after.csv](looks-after.csv)): one "call", three "not". The fifth, `20200611_220115@1728.9085`, had its word already from the blind look, "call". This time the agent wrote "not", without knowing. The table keeps the first word.
+
+One line of this plan is wrong: "no pauses". `hawaii_k_33` rests after most of its files, mostly for 5 to 12 minutes. That is why nine of its encounters have no whole quarter hour after the call.
