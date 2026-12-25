@@ -39,3 +39,6 @@ python3 -I "$E/test.py" INPUT_DIR/s19a.csv > result.json
 python3 -I "$E/recount.py" INPUT_DIR/s19a.csv > recount.json
 ```
 Python 3.12 / NumPy, standard SQLite. No researcher contact. 
+
+### Implementation freeze before outcome scoring
+The structural preflight yielded 260 turn, 105 timing, 105 content, 171 repair, 32 initiation, 267 ending, 3 adaptation cases across 14/12/12/13/11/14/2 dates respectively. These are case geometry, not model results; 12 invalid rows, 1482 overlap/near-contact rows and 1549 clean rows. Finite positive reported duration required; prior focal history must precede issue, and incident anchor/target must share an uninterrupted clean run. Selection is retrospectively constrained by annotations and does not support streaming/raw detection. Brier is sum across classes, date-equal; movable means at least two distinct extra feature vectors in stratum. Dropout simulation uses fixed held-out predictions and reevaluates remaining coverage, including next-largest-date omission. Adaptation below descriptive coverage is unscored, initiation below primary coverage is descriptive only. Python 3.12.16 / NumPy 2.3.5. No outcome scores inspected.
