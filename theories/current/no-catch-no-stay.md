@@ -1,17 +1,33 @@
-# T-NEW · Does a whale that has caught nothing for some minutes leave its hunting depth?
+# T-NEW · Do minutes without a catch tell that a whale will soon surface?
 
-**Undecided. No sign of it in two seas, but the test could not rule out twice the usual rate.** A sperm whale makes a **buzz**, a burst of very fast clicks, at each try for prey. We asked if three minutes or more without a buzz tell that the whale will soon start up to the surface, beyond the minute of the dive, its depth and its movement.
+**Not found off Norway, and open for undisturbed whales.** The amended test rules out twice the usual rate, but only with 91 dives made after sonar experiments. Without them the range reaches 2.0. A sperm whale makes a **buzz**, a burst of very fast clicks, at each try for prey. We asked if three minutes or more without a buzz tell that this same whale will soon start its last climb to the surface, beyond the minute of the dive, its depth and its movement.
 
-| | Dives scored | No buzz for 3 minutes or more, just before the ascent | Expected from the same whale-days at the same dive minute | How much likelier the ascent is, everything else equal |
+| | Dives scored | No buzz for 3 minutes or more, just before the climb | Expected from other dives of the same date (Dominica: same whale) at the same dive minute | How much likelier the climb is, all else equal |
 | --- | ---: | ---: | ---: | ---: |
-| **Norway, 19 dates (decides)** | 155 | 52 | 53.2 | **×1.14** (0.61 to 2.13), p .66 |
-| Dominica, 20 whales | 178 | 26 | 19.5 | **×1.27** (0.64 to 2.53), p .48 |
+| **Norway, all dates (decides)**, 29 of 33 give a comparison | 328 | 73 | 68.7 | **×0.94** (0.59 to 1.51), p .80 |
+| Ten new dates alone | 173 | 21 | 15.4 | ×0.75 (0.38 to 1.48) |
+| Old dates alone, 19 of 23 | 155 | 52 | 53.2 | ×1.14 (0.57 to 2.31) |
+| Dominica, 20 whales | 194 | 29 | 22.3 | ×1.25 (0.60 to 2.59), undecided |
 
-×1 means no link. The plan calls it "no doubling and no halving" if the range lies inside 0.5 to 2. Norway ends at 2.13, so it does not. Both seas together, a sum made after the score, give ×1.20 (0.77 to 1.85).
+×1 means no link. The verdict "no doubling and no halving" was written down beforehand and needs a range inside 0.5 to 2. Norway meets it. We still file the question as open, for the reason in the next section.
 
-**What it is good for.** Listener tests that ask why a companion stopped hunting have to forecast the companion from its own past. Minutes without a buzz did not improve such a forecast here. It is no message: a buzz is sonar, and nothing here concerns another whale.
+**What it is good for.** A test of "the companion fell silent, so the whale left" must first take out what the whale's own record foretells. Off Norway its own minutes without a buzz add little to that over all dives. One and a half times stays possible, and undisturbed whales and Dominica are open. A buzz is sonar and no message, and nothing here concerns another whale.
 
-@solucas1 with Claude Code. Fable 5.2 chose the question, Opus 5.6 wrote the programs and the page, a separate Fable 5.2 agent tried to break the result. [Plan and gate](../../experiments/no-catch-no-stay/plan.md), public before the score (`925b292b9`, `e203ecb8d`) · [output](../../experiments/no-catch-no-stay/score.txt) · [replay](../../experiments/README.md#no-catch-no-stay). Both collections had been used here before for other questions, so this is a planned test but not one on fresh recordings.
+@solucas1 with Claude Code. One Claude agent chose the question, a second wrote the programs and this page, two more recounted the result from the source files and tried to break it. [Plan](../../experiments/no-catch-no-stay/plan.md) and [amendment](../../experiments/no-catch-no-stay/amendment.md) were public before each score · [output](../../experiments/no-catch-no-stay/score.txt) · [replay](../../experiments/README.md#no-catch-no-stay). All recordings had been used here before for other questions.
+
+## The test was done in two steps
+
+The [first score](../../experiments/no-catch-no-stay/score-first.txt) had only the old Norwegian dates and was undecided, ×1.14 (0.61 to 2.13). A check by a separate agent then found that 17 Dominica files had not arrived, that the made-up seas had been too calm, and that our rule finds the **last climb to the surface** and not the moment a whale leaves its hunting depth. We corrected this and wrote down, before opening them for this question, how 198 more dives of 2019 would be added. So the deciding number includes dates whose score we knew. The new dates alone were unseen. They lean the other way and are too few to decide by themselves.
+
+**After the score a second check found that the new dates are not like the old ones.** The study team's baseline of 2019 leaves out the sonar experiments and 20 minutes after each, but keeps the hours that follow. 91 of the 198 new dives were made after an experiment on that whale. The old dates have only dives before any. We had not seen this when we wrote the amendment.
+
+| Norway, split after the score | Dives | How much likelier the climb is |
+| --- | ---: | ---: |
+| As planned | 433 | ×0.94 (0.59 to 1.51) |
+| Without new dives after an experiment | 342 | ×1.15 (0.66 to 2.01) |
+| Nor after other sonar or killer or pilot whales | 173 | ×1.93 (0.98 to 3.82), p .06 |
+
+So for undisturbed whales a doubling is not ruled out. It is the middle estimate there. That split was chosen after the score, so it is a question for new tags and no finding.
 
 ## Why we asked
 
@@ -21,42 +37,51 @@ Three stories predict different things.
 - **Giving up.** The patch is empty. Then leaving is likelier after minutes without a buzz.
 - **One last catch.** Then leaving is likelier right after a buzz.
 
-[T-1492](../failed/feed-and-stay.md) asked how the number of buzzes by minute 20 goes with the minutes left, and found nothing sure. [T-2660](last-tactic.md) and [T-1176](../failed/last-buzz.md) ask which buzz is the last. Nobody had asked it minute by minute.
+For all dives pooled the clock is left standing and a strong form of giving up is not seen. That does not prove the clock.
+
+[T-1492](feed-and-stay.md) asked how the number of buzzes by minute 20 goes with the minutes left, and found nothing sure. [T-1420](caller-ascent.md) tried a whale's own click timing against its ascent, [#2893](https://github.com/DenisSergeevitch/whales2human/pull/2893) (open) its dive clock against its last click, [T-571](final-buzz.md) a companion's lull against the last buzz. We found no earlier track that scored a whale's own minutes without a buzz against its own last climb.
 
 ## How
 
-A dive runs from the surface to the surface. The ascent starts with the first minute of its last unbroken climb of 20 m a minute or more. The forecast is made two minutes before, so the climb itself cannot stop the buzzes that we count. Each ascent is compared only with other dives of the same date (Norway) or the same whale (Dominica, where dates are not released) that are still below 100 m at the same dive minute. The model also knows how many minutes with a buzz the dive has had so far, the depth, the depth as a share of the deepest, and the change of depth over one and three minutes. Norwegian whales had to be still clicking.
+A dive runs from the surface to the surface. The last climb starts with the first minute of the last unbroken rise of 20 m a minute or more. Buzzes are read up to the end of the second minute before the climb, so one full minute lies between the last buzz read and the climb. Each climb is compared only with other dives of the same date (Norway, the date on which the tag's record starts) or whale (Dominica, where dates are not released) that are still under way and below 100 m at the same dive minute. The model also knows how many minutes with a buzz the dive has had so far, the depth, the depth as a share of the deepest, and the change of depth over one and three minutes. The range is the wider of two ways to take it from the spread between dates.
 
-Of 235 Norwegian ascents 16 began before any buzz, 42 from above 100 m and 4 in silence. 173 are left, and 155 have another dive to be compared with. All 192 in Dominica count, 178 with a comparison.
+Of 433 Norwegian last climbs 25 began before any buzz, 50 from above 100 m and 4 when the whale had stopped clicking (known for the older tags only). 354 are left, and 328 have another dive to be compared with.
 
 ## Trying to break it
 
 | | Norway | Dominica |
 | --- | ---: | ---: |
-| Without any one date or whale | ×0.95 to ×1.44 | ×0.95 to ×1.63 |
-| Buzzes counted one minute earlier | ×0.68 (0.50 to 0.93), p .017 | ×1.26 (0.73 to 2.18) |
-| Two minutes earlier | ×0.86 (0.63 to 1.17) | ×1.13 (0.65 to 1.97) |
-| Only whales not yet rising | ×1.73 (0.64 to 4.66) | ×2.43 (0.74 to 8.03) |
-| Buzzes of the previous dive instead | ×0.73 (0.32 to 1.67) | ×0.94 (0.45 to 1.98) |
-| Each further minute without a buzz | ×0.99 (0.83 to 1.18) | ×1.09 (0.95 to 1.25) |
-| Compared with the whole sea | ×0.89 (0.47 to 1.68) | ×1.01 (0.56 to 1.82) |
-| Dive minute only, nothing else known | ×0.96 (0.61 to 1.49) | ×1.50 (0.74 to 3.04) |
+| Without any one date or whale | ×0.83 to ×1.06 | ×0.97 to ×1.56 |
+| Forecast one minute earlier | **×0.63 (0.48 to 0.83), p .002** | ×1.36 (0.75 to 2.47) |
+| Two minutes earlier | ×0.81 (0.62 to 1.06) | ×1.08 (0.59 to 1.99) |
+| Only whales not yet rising | ×1.26 (0.49 to 3.24) | ×2.04 (0.47 to 8.79) |
+| Climb taken from the study teams' own states | ×0.87 (0.52 to 1.45) | |
+| Without dives marked as after other sonar or killer or pilot whales | ×1.57 (0.89 to 2.78) | |
+| Buzzes of the previous dive instead | ×1.01 (0.55 to 1.85) | ×1.09 (0.49 to 2.44) |
+| Each further minute without a buzz | ×0.95 (0.85 to 1.07) | ×1.07 (0.93 to 1.24) |
+| Compared with the whole sea | ×0.85 (0.55 to 1.32) | ×1.04 (0.61 to 1.80) |
+| Dive minute only, nothing else known | ×1.12 (0.76 to 1.63) | ×1.44 (0.71 to 2.93) |
 
-One of these rows has p below .05, and it points the other way than the main result. With this many rows one such p can be chance.
+**Two rows deserve a second look.**
 
-**As a forecast the cue is worth nothing we can see.** Clock, depth and movement lower the error of a forecast two minutes ahead from .237 to .218 in Norway and from .151 to .113 in Dominica (log loss). With the cue added it is slightly worse, −0.0005 and −0.0003. This is weaker proof than it looks: with a real doubling planted, 19% of made-up Norwegian seas do as badly, and 2% of those for Dominica ([output](../../experiments/no-catch-no-stay/after.txt), after the score).
+- **One minute earlier** the link is below 1 in both halves of Norway, also in the ten dates that were unseen (×0.54, 0.36 to 0.83, p .01), and without the dives after experiments (×0.64, 0.46 to 0.89). A whale that has just buzzed would be likelier to start up three minutes later. That would be "one last catch". We do not claim it: the main score does not show it, and it is there only when depth and movement are in the model. With the dive minute alone it is ×0.96 (0.75 to 1.22), and ×1.38 (0.84 to 2.25) in the new dates ([output](../../experiments/no-catch-no-stay/after.txt), after the score). It deserves a planned test of its own.
+- **Disturbed dives.** The study teams mark 219 of the 433 dives as following unidentified sonar or killer or pilot whales, heard or seen. In the 2019 table that means within the last two hours. In the older one we counted any earlier time in the record. The row without them still holds 41 dives made after the teams' own experiments.
+
+As a forecast the cue adds nothing visible: the error is 0.1997 without it and 0.1998 with it (log loss, 0.2188 for a constant).
 
 ## What the test can see
 
-On made-up ascents laid over the real spacing of buzzes a doubling is found in **85%** of worlds in Norway and **76%** in Dominica. **A link of ×1.5 is found in only 46% and 34%, so it stays open.** If detectors missed one buzz minute in five, a doubling is found in 68% and 43%. Worlds without a link gave a false yes or a false no in 2 to 5% each.
+On made-up climbs laid over the real spacing of buzzes a doubling is found in **98%** of worlds, or 90% if the link differs between dates, and only 1 to 3% of those worlds would have been called "no doubling". The real uncertainty (standard error 0.23) is as large as in the noisiest twentieth of these worlds, so 98% overstates the test. At the real one a doubling is found in **83%** and a link of ×1.5 in 39%, for Dominica 46% and 18%. If the listeners who marked the buzzes missed one buzz minute in five, "no doubling" would be said wrongly in 14%.
 
 ## Limits
 
 - Whole minutes. A whale that decides within seconds of a failed try is not seen.
-- A buzz is a try and need not be a catch. "Caught nothing" is our reading of "no buzz".
-- Three Norwegian dates carry 42% of the comparison, and one whale a quarter of that in Dominica.
-- Dates are not known for Dominica, so days with many dives of one whale cannot be told apart.
+- A buzz is a try and need not be a catch. "Without a catch" is our reading of "without a buzz".
+- About half of the Norwegian whales had already risen 10 m or more in the three minutes before the forecast. For the others alone the range is wide.
+- 130 of the 354 last climbs start from less than 80% of the deepest point: some whales go up, hunt on in shallower water and surface from there.
+- The Norwegian whales are presumably grown males at a feeding ground, judged by the study teams from size and place. The Dominica whales belong to families.
+- What the marks for sonar and other whales mean was read in the paper on the 2019 tags. For the older table we take the same meaning from the names.
 
 ## Next test
 
-Tags in neither collection, by the same rules. About twice as many dives would be needed to exclude a doubling with room to spare and a link of ×1.5 needs more.
+Dives before any experiment, away from other sonar and killer whales, of tags in neither collection, by the same rules. An 80% chance to see a link of ×1.5 needs nearly three times as many dives as here.

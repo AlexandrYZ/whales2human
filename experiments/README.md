@@ -54599,12 +54599,18 @@ The commands for 2017-2018 and for the ten full days are in the [notes](accepted
 
 ## No catch, no stay
 
-[Page](../theories/current/no-catch-no-stay.md) · [plan and gate](no-catch-no-stay/plan.md). Needs numpy, pandas, scipy and rdata. Put the files of [S148M](../SOURCES.md#s148m-norwegian-minute-records) (`Manuscript_mtab_etab.Rd` as `s148m/mtab.Rd`) and of [S590Z](../SOURCES.md#s590z-dominica-feeding-buzzes) (`buzz_events.csv` and `trajectory_index.csv` in `zaffina/`, the 228 paths in `zaffina/tr/`) under one folder `$C`.
+[Page](../theories/current/no-catch-no-stay.md) · [plan](no-catch-no-stay/plan.md) · [amendment and second gate](no-catch-no-stay/amendment.md). Needs numpy, pandas, scipy and rdata. Put these files under one folder `$C`:
+
+- `s148m/mtab.Rd` is `Manuscript_mtab_etab.Rd` of [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+- `s160w/s.Rdata` is `Supplementary_data.Rdata` of [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+- `zaffina/` holds `buzz_events.csv` and `trajectory_index.csv` of [S590Z](../SOURCES.md#s590z-dominica-feeding-buzzes), and `zaffina/tr/` all 228 paths that the index names (T001 to T245 with gaps)
 
 ```sh
 cd experiments/no-catch-no-stay
-python3 build.py $C                       # minute table, 5 s
-python3 score.py $C/minutes.csv           # 2 s, expected: score.txt
-python3 after.py $C/minutes.csv           # 1 min on 4 cores, expected: after.txt
-python3 gate.py $C/minutes.csv 600 ND     # 13 min on 4 cores, expected: gate.txt
+python3 build.py $C                       # minute table, 10 s
+python3 score.py $C/minutes.csv           # 20 s, expected: score.txt
+python3 after.py $C/minutes.csv           # 3 min on 4 cores, expected: after.txt
+python3 gate.py $C/minutes.csv 600 ND     # 45 min on 4 cores, expected: gate.txt
 ```
+
+`score-first.txt`, `gate-first.txt` and `after-first.txt` keep the first round. Its programs are in commit `81605a2b5`.

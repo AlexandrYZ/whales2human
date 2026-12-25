@@ -31,3 +31,7 @@ Extra checks, all printed:
 ## Gate passed, 25 December 2026, before the second score
 
 [Output](gate.txt). Norway: a doubling is found in 98% of worlds, in 90% if the link differs between dates, in 85% if one buzz minute in five is missing. No rival world is above 5% in either direction. "No doubling and no halving" comes out in 91% of worlds without a link and in 1 to 3% of worlds with a doubling (14% if one buzz minute in five is missing). A link of ×1.5 is found in 61%. Dominica alone finds a doubling in 72% and is reported beside it.
+
+## Correction after the second score, 25 December 2026
+
+"It leaves out the sonar experiments" above is incomplete. `fitBool_baseline` leaves out each experiment and the 20 minutes after it (Wensveen et al. 2025, section 2.4) but keeps the later hours. 91 of the 198 new dives start after the first exposure of that whale. The old tags have only dives before any exposure. The planned score stands as planned, and the page shows it without these dives. Also, the 15 tags were worn by 14 whales: sw19_253b and 253c are one animal and share one date.

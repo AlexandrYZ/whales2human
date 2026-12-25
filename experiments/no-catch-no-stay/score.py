@@ -12,8 +12,8 @@ def state_start(x):
     m=a[-1]
     while m-1 in a: m-=1
     return m
-def load(sea,new=None,state=False,quiet=False):
-    x=T[T.sea==sea]; x=x if new is None else x[x.new==new]; x=x[~x.dist.astype(bool)] if quiet else x
+def load(sea,new=None,state=False,quiet=False,before=False):
+    x=T[T.sea==sea]; x=x if new is None else x[x.new==new]; x=x[~x.dist.astype(bool)] if quiet else x; x=x[~x.after.astype(bool)] if before else x
     if state: x=x[x.dive.isin([d for d,g in x.groupby('dive',sort=False) if state_start(g)>=0])]
     us=sorted(x.unit.unique()); g=list(x.groupby('dive',sort=False)); n=len(g)
     z=dict(u=np.array([us.index(x.unit.iloc[0]) for _,x in g]),names=us,A=np.zeros(n,int),b=np.zeros((n,H),bool))
