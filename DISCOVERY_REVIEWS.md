@@ -1357,6 +1357,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#153](https://github.com/DenisSergeevitch/whales2human/pull/153). No discovery changed. After the clock correction, the [pause forecast](theories/failed/buzz-pause.md) increased error on one date and changed no decision on either date.*
 
+*Reviewed 2026-12-25 in [#2809](https://github.com/DenisSergeevitch/whales2human/pull/2809). No discovery changed. [What whales near each other do alike](theories/current/together-summary.md) puts 135 pages on one, among them those on the shared course, depth and pace. It has no new result.*
+
 *Reviewed 2026-12-20 in [#182](https://github.com/DenisSergeevitch/whales2human/pull/182). No discovery changed. The [caller classifier](theories/failed/acoustic-id.md) issued 21 names on later dates and all were wrong.*
 
 *Reviewed 2026-12-20 in [#190](https://github.com/DenisSergeevitch/whales2human/pull/190). No discovery changed. [Early renewal](theories/current/renew.md) occurred in 33 buzzes, none among 40 forecast targets.*

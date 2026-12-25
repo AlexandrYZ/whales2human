@@ -30108,6 +30108,16 @@ Expect paired means of 211.556 / 216.316 ms on A and 213.204 /
 218.120 ms on B over six windows each. This verifies the ordinals
 and rotation sums conditional on the cross-tag matches.
 
+## Together, summary
+
+[T-2809](../theories/current/together-summary.md) · [Table of the 135 pages](together-summary/pages.csv) · [Number check](together-summary/check.py). Python 3, no packages, no input outside this repository
+
+```sh
+python3 -I experiments/together-summary/check.py
+```
+
+It looks up every number of the guide on the pages linked beside it and lists those it does not find. It cannot tell whether the words around a number are right.
+
 ## T-789 whole-coda search
 
 [Plan](quietjoin_pairs_plan.md) · [Report](../theories/current/quietjoin.md#another-wearer-pair-gives-a-longer-maximum-on-both-receivers)
