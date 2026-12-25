@@ -4,7 +4,7 @@
 - **PR:** [#2978](https://github.com/DenisSergeevitch/whales2human/pull/2978)
 - **Frozen plan:** [`experiments/s429c-ascent-descent-depth-span/plan.md`](../../experiments/s429c-ascent-descent-depth-span/plan.md)
 - **Scorer & independent verifier:** [`score.py`](../../experiments/s429c-ascent-descent-depth-span/score.py) · [`check.py`](../../experiments/s429c-ascent-descent-depth-span/check.py) (pure Python stdlib, max diff `5.684e-14`)
-- **Dataset:** `S429C` (`clall.txt` + `ListOfTagsUsed.txt`, `117` qualifying listed tags across 7 regions; SHA-256 verified at runtime; Isojunno et al. / Watwood et al. / Miller et al. DTAG archive cited in [`SOURCES.md`](../../SOURCES.md))
+- **Dataset:** `S429C` (`clall.txt` + `ListOfTagsUsed.txt`, `117` qualifying listed tags across 7 regions; SHA-256 verified at runtime; Tiago A. Marques and the original multi-site tag teams, including the Dominica Sperm Whale Project, cited in [`SOURCES.md`](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales))
 
 ## Plain-language summary
 
