@@ -1,0 +1,20 @@
+# Replay seven dialogue forecasts
+
+[T-2937 report](../../theories/current/dialogue-seven-forecast.md) · [Frozen plan](plan.md) · [PR #2937](https://github.com/DenisSergeevitch/whales2human/pull/2937).
+
+Input: [S19A retagged coda table from Maor Assayag, Shane Gero, Orr Paradise and Roee Diamant](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv), Dominica Sperm Whale Project field recordings. Obtain original CSV from that pinned version yourself, name it s19a.csv in an external input directory. Table SHA-256 17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856. Git blob 2a84f92cfd0ca4472e30b9913afc2c291b261834. Source [terms and caveats](../../SOURCES.md#s19a-retagged-deployment): repository LICENSE Apache 2.0, README MIT, no separate dataset license identified. Link only. No raw source rows included. The plan's source and analysis references describe overlap with prior S19A results.
+
+Python 3.12.16, NumPy 2.3.5, standard-library SQLite. From repository root, with INPUT_DIR set to the external input directory:
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+E=experiments/dialogue-seven-forecast
+python3 -I "$E/test.py" "$INPUT_DIR/s19a.csv" > /tmp/dialogue-result.json
+python3 -I "$E/recount.py" "$INPUT_DIR/s19a.csv" > /tmp/dialogue-recount.json
+python3 -I "$E/verify.py" /tmp/dialogue-result.json /tmp/dialogue-recount.json
+sha256sum /tmp/dialogue-result.json /tmp/dialogue-recount.json
+```
+
+Original run and repeated run produce byte-identical primary output SHA-256 3c21ea32b2cbbfa18e2d94b969161f7f5daad52e3ba01b702b56e48a2fc14065. Independent output SHA-256 2a0da82feb6ddaede43fd733f7905db7aabc39812580586b85486e9ed9106cc2. Last bits may vary across BLAS versions. Verification: all case digests match, maximum absolute per-date Brier discrepancy 2.55351295663786e-14 (tolerance 1e-9). Independent SQLite selection and direct augmented least-squares fits share the primary frozen features but do not import primary scoring. Full results in result.json and recount.json.
+
+The expected counts are 260/105/105/171/32/267/3, corresponding to turn/timing/content/repair/initiation/ending/adaptation. No positive candidate. Any numerical loss improvements below all gates remain descriptive. No new discovery.

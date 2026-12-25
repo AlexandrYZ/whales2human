@@ -1,0 +1,51 @@
+# T-2937 — Seven dialogue questions, no robust extra-cue forecast
+
+2026-12-25 · @hey-dmitri with ChatGPT · [PR #2937](https://github.com/DenisSergeevitch/whales2human/pull/2937) · [Pre-score plan](../../experiments/dialogue-seven-forecast/plan.md) (first commit f31c3c8f; structural freeze d6ee61c2) · [Replay](../../experiments/dialogue-seven-forecast/README.md).
+
+**Decision: inconclusive as a family; no discovery changed.** The four adequately covered endpoints miss the frozen positive forecast rule. Two additional endpoints are descriptive only. The seventh cannot be scored. This is evidence against these particular incremental forecast models, not evidence that whales do not coordinate, reply, repair, initiate, end or adapt conversations.
+
+## What was measured
+
+One focal tag per encounter date (largest raw row count, fixed tie break), excluding attachment/focal-assignment problems; group by date, tag, REC and Bout. S19A annotation table, not underwater ground truth. A nonfocal row's local role is not a named whale. 2,353 nonfocal source rows have IDN=0. Reused 2014–2016 dates are not independent replication. 3,933 rows total; selected 3,043 (262 excluded-tag rows, 628 alternate-view rows); 12 invalid, 1,482 overlapping/near-contact rows set aside, 1,549 clean. 184 groups, 452 uninterrupted runs, 211 with >=3 marks. The rules break runs at invalid/overlap rows and gaps >60 s. All forecasts require prior focal marks. No prediction of unmarked sound or physical movement. Selecting a subsequently observed mark restricts the population retrospectively; this is an annotation-conditioned forecast, not an operational detector.
+
+Same ridge model, fixed features and penalty, date-equal Brier loss, leave-one-date-out. Compare own form, earlier calls, local tempo/context against that baseline plus newly available current cue (repair: presence/shape of other completed marks by +3 s). Conditional endpoints are not population-level probabilities. 199 within-date / anchor focal / prior gap phase permutations of extra feature blocks, each fit from scratch. Date bootstrap 1,999 draws. The tail is a descriptive shuffled contrast, not a formal causal or exchangeability p-value. Seven-task Bonferroni descriptive correction, including unscored adaptation.
+
+## Results
+
+Positive percentages mean reduced prediction loss; negative percentages mean worse. CI is absolute Brier gain (baseline minus added), not relative percent. Targets and case geometry overlap across tasks. Full date losses, target counts, shuffles, sensitivity and detection simulation are in [result.json](../../experiments/dialogue-seven-forecast/result.json).
+
+| Endpoint | Cases / dates | Baseline → added Brier | Relative gain | 95% date-bootstrap absolute gain | Adjusted tail | Decision |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Turn-taking: next mark from tagged whale within 10 s | 260 / 14 | .3890 → .4003 | −2.89% | −.0598 to +.0366 | 1.000 | Miss |
+| Reply timing: conditional next-focal reply ≤2 s | 105 / 12 | .7086 → .6960 | +1.78% | −.0911 to +.1028 | 1.000 | Miss |
+| Reply content: conditional next-focal 23-class source type | 105 / 12 | .5578 → .5751 | −3.10% | −.0578 to +.0191 | 1.000 | Miss |
+| Repair: next same focal type, given observed completed other mark by +3 s | 171 / 13 | .3254 → .3782 | −16.23% | −.1581 to +.0127 | 1.000 | Descriptive; 80/171 movable <50% |
+| Initiation: after observed gap ≥5 s, next focal ≤5 s | 32 / 11 | .4016 → .2328 | +42.04% | −.0094 to +.3955 | .035 | Descriptive; only 5/32 qualifying replies, inadequate cases/classes, CI crosses zero |
+| Ending: next-mark gap ≥5 s (not literal end of exchange) | 267 / 14 | .3078 → .2909 | +5.51% | −.0333 to +.0710 | .490 | Miss |
+| Adaptation: earlier returns after same/different local role | 3 / 2 | — | — | — | — | No score; identities absent |
+
+The strongest apparent effect is initiation, but its 5 qualifying replies precede any accepted evidence on new encounters. An adjusted shuffle tail .035 does not overcome coverage and interval gates. Ending gains on 9/14 dates; after omitting largest date, absolute gain +.0160; still misses interval and shuffle gate. Timing gain on 6/12 dates, below 2% threshold, with wide interval. Turn, content and repair worsen. Repair has 151 cases without a *marked completed* other call in the 3-second interval, only 20 with one; repetition is highly imbalanced (146/171 same type). "No marked response" is not silence or failed understanding; selection requires next focal 3.05–30 s later. 
+
+Sensitivity excluding exact REC sw061b00: turn −3.05%, timing +0.70%, content −4.42%, repair −4.05%, ending +7.43%. Initiation 24 cases across 11 dates, unscored because largest-date-heldout training has fewer than 20; adaptation 3/2. These are sensitivity-only gains, no revised decision. Strong rival: history/cadence and common activity explain marked exchanges, while pooling voices, unmarked calls, and annotation censoring distort the apparent cue. No click attributions/recipient arrival verified acoustically.
+
+## What could this study detect?
+
+Conditional synthetic binary targets generated on fixed feature/case geometry with probability shifts of 0, .10 or .20 per clipped standardized cue unit, 100 draws each, full decision gates. Content uses an intentionally simpler binary target, not realistic 23-class power. Results: pass counts out of 100 under the full decision rule, with largest-date omitted in parentheses.
+
+| Endpoint | Null | +.10 | +.20 |
+| --- | ---: | ---: | ---: |
+| Turn | 2 (2) | 0 (0) | 0 (0) |
+| Timing | 1 (0) | 0 (0) | 0 (1) |
+| Content | 0 (0) | 1 (1) | 0 (0) |
+| Repair | 0 (1) | 0 (0) | 0 (2) |
+| Initiation | 0 (0) | 0 (0) | 0 (0) |
+| Ending | 1 (0) | 3 (2) | 1 (1) |
+| Adaptation | — | — | — |
+
+All 1,800 synthetic worlds completed without errors; largest-date drop is aggregation of fixed fits, not refitting. No endpoint attains 80% plant recovery. Thus even a planted cue of this artificial size usually fails this strict, high-dimensional prediction screen; no useful biological effect upper bound. No inference of absent listener response is warranted. False-positive figures are only for this conditional toy design, not general Type I error. No post-score change to gates or models.
+
+## Next decision
+
+Do not further tune this reused table to chase the initiation signal. Freeze a replication design on independent paired tags with verified individual identities, arrival times, acoustic detection coverage and preregistered opening windows; first require enough actual qualifying replies and synthetic detection before proceeding. For adaptation, stable identified counterpart, within-caller cross-partner repetition and independent days are prerequisites. For endings, explicitly labeled encounter boundaries rather than a gap proxy; for repair, independently confirmed audible opportunity and response absence. If such data cannot be accessed under its terms, leave these questions open.
+
+Independent SQLite eligibility reconstruction matched all exact anchor-target ID hashes in main and sensitivity sets; independent augmented weighted least-squares fit matched date-level scores to max absolute difference 2.554e-14, using same feature arrays (not independent feature reconstruction). Repeated primary output byte-identical. No raw input copied into repository; source terms uncertain. No researcher contacted. Original researchers credited in [S19A](../../SOURCES.md#s19a-retagged-deployment).
