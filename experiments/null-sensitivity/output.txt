@@ -262,17 +262,18 @@ table.py
 | vowel-move | 54 | 56 | 54 | 52 |
 | depth-order | 54 | 16 | 34 | 47 |
 
-rejects although all respond, moved / in place
-buzz-depth-target <1 0
-level-pitch <1 0
-pitch-neighbour 26 0
-turn-window 29 100
-delayed-motion 0 72
-delayed-buzz 42 66
-recipient-pitch 93 0
-recipient-roll 99 100
-vowel-move 95 100
-depth-order 61 91
+When all calls are answered, moved / in place. First: enough cases, but the rule for the idea to survive fails
+(for vowel-move and pitch-neighbour: any condition of the rule fails). Second: gain at or below zero, other conditions ignored
+buzz-depth-target <1 0 | 0 0
+level-pitch <1 0 | <1 0
+pitch-neighbour 26 0 | 0 0
+turn-window 29 100 | 7 100
+delayed-motion 0 72 | 0 72
+delayed-buzz 42 66 | <1 0
+recipient-pitch 93 0 | 62 0
+recipient-roll 99 100 | 70 90
+vowel-move 95 100 | 62 100
+depth-order 61 91 | 20 0
 
 worlds {'b1': (1000, 1000, 400), 'a4': (1000, 1000, 400), 'a7': (1000, 1000, 400), 'a3': (1000, 1000, 400), 'a5': (1000, 1000, 400), 'b2': (1000, 1000, 400), 'a1': (1000, 1000, 400), 'a2': (2000, 2000, 400), 'a6': (2000, 2000, 400), 'a8': (1000, 1000, 400)}
 zero pass {'b1': np.float64(0.0), 'a4': np.float64(0.0), 'a7': np.float64(0.001), 'a3': np.float64(0.018), 'a5': np.float64(0.019), 'b2': np.float64(0.027), 'a1': np.float64(0.002), 'a2': np.float64(0.0), 'a6': np.float64(0.0465), 'a8': np.float64(0.0)}

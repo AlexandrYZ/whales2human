@@ -21,6 +21,12 @@ def pct(x):
     return "0" if x == 0 else "100" if x == 1 else "<1" if x < .005 else ">99" if x > .995 else f"{100*x:.0f}"
 
 
+def no_gain(rows):
+    """Share of the worlds with a gain at or below zero, among those where the program prints one."""
+    x = np.array([r.num(v["stat"]) for v in rows])
+    return (x[np.isfinite(x)] <= 0).mean()
+
+
 if __name__ == "__main__":
     S = {t: {k: r.summary(v, r.PUBLISHED[t]) for k, v in r.load(t).items() if k != "errors"} for t in ORDER}
     join = lambda t, ks, f: " / ".join(pct(S[t][k][f]) for k in ks)
@@ -33,9 +39,10 @@ if __name__ == "__main__":
     print("\n| Test | No answer | All | Half | A fifth |\n| --- | ---: | ---: | ---: | ---: |")
     for t in ORDER:
         print(f"| {NAME[t][0]}{star(t)} | " + " | ".join(pct(S[t][k]["low"]) for k in ["zero"] + r.GRID[t][:3]) + " |")
-    print("\nrejects although all respond, moved / in place")
+    print("\nWhen all calls are answered, moved / in place. First: enough cases, but the rule for the idea to survive fails")
+    print("(for vowel-move and pitch-neighbour: any condition of the rule fails). Second: gain at or below zero, other conditions ignored")
     for t in ORDER:
-        g = r.GRID[t]
-        print(NAME[t][0], *(pct(S[t][c]["support"] - S[t][c]["survive"]) for c in (g[0], g[4])))
+        c, g = r.load(t), r.GRID[t]
+        print(NAME[t][0], *(pct(S[t][k]["support"] - S[t][k]["survive"]) for k in (g[0], g[4])), "|", *(pct(no_gain(c[k])) for k in (g[0], g[4])))
     print("\nworlds", {t: (S[t]["zero"]["n"], S[t][r.GRID[t][0]]["n"], S[t][r.GRID[t][4]]["n"]) for t in ORDER})
     print("zero pass", {t: round(S[t]["zero"]["passed"], 4) for t in ORDER})

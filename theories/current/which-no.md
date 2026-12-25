@@ -4,7 +4,7 @@
 
 - **Every whale answers, with a move of ordinary size:** no test says yes in 80% of the worlds (copies of the records with answers added) under both ways of counting. Two do under one of them.
 - **Half of the answers:** no test reaches 80% under either.
-- **Four rejections tell us almost nothing.** [Pitch after a fast opening](../failed/recipient-pitch.md), [roll](../failed/recipient-roll.md), [depth after an *a* coda](../failed/vowel-move.md) and [depth after a speeding opening](../failed/depth-order.md) mostly reject the idea when it is true.
+- **Four rejections tell us almost nothing.** [Pitch after a fast opening](../failed/recipient-pitch.md), [roll](../failed/recipient-roll.md), [depth after an *a* coda](../failed/vowel-move.md) and [depth after a speeding opening](../failed/depth-order.md) mostly turn the idea down by their own rules when it is true.
 - **One result speaks against an answer in all the checks we made**, and only if every call is answered: [nose and click rhythm](../failed/pitch-neighbour.md). [Swimming towards a feeding buzz](../failed/buzz-depth-target.md) and [a flatter posture](../failed/level-pitch.md) seem to at first, but this hangs on whales that may have been far apart, and on one day.
 
 **Our own plan failed one of its checks**, and for that case it asked for no table of verdicts. So these are readings of single tests, given with their numbers, and provisional ([why](#where-our-own-plan-failed)). No page changes its verdict. Nothing here shows that whales do or do not listen.
@@ -76,7 +76,16 @@ A test can be too weak to say yes, and its number can still be too low for a wor
 - **The bar can be high.** The roll test counts turns of 10° or more. An ordinary roll of 4 to 9° seldom crosses it.
 - **Many conditions at once.** The buzz test finds a gain in nearly all worlds with answers, and still asks for four refits, three subsets and a random check on top.
 
-A program that finds a gain below zero *rejects* the idea by its own rule. With all calls answered, that happens in 93% of the moved worlds for pitch, 99% for roll, 95% for *a* codas and 61% for the speeding opening. **A rejection there should be read as "not shown".**
+**Two different numbers.** A test can miss an answer because the forecast with the call is no better than the one without (a gain at or below zero), or because one of its further conditions fails. In moved worlds where all calls are answered:
+
+| Test | What its rule asks before the idea survives | Fails that rule | Gain at or below zero |
+| --- | --- | ---: | ---: |
+| recipient-pitch | a gain of 0.25° or more, and nose down after fast openings in every fit | 93% | 62% |
+| recipient-roll | a gain of 0.01 or more, and more roll after slow openings in every fit | 99% | 70% |
+| vowel-move | a gain on average and on three of four dates, *p* at most .05, better than a placebo, and still a gain without the largest date | 95% | 62% |
+| depth-order | a gain on both sets of tags, and the predicted sign | 61% | 20% |
+
+So the forecast itself gets no better in more than half of the worlds for the first three. For the speeding opening it mostly does get better, and the further conditions turn it down. **A "no" from these four should be read as "not shown".** *Corrected on 25 December after review: an earlier version called the first column a gain below zero.*
 
 ## Where our own plan failed
 
