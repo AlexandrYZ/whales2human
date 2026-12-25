@@ -138,3 +138,14 @@ Only 1 decides. With so few places 2 to 4 are descriptions.
 **A no** would mean that something else sets the height of the copy, most likely the roughness and the slope of the ground right below the recorder, which no map shows.
 
 **After it:** does looking for click, copy and echo together find more whales at the same number of false finds?
+
+## Added on 25 December 2026, 10:46 UTC
+
+**The comparison by the rules above is done.** It stands on the result page. The samples and photos at the islands lie 2 to 10 km from the recorders, and the ground of an island's flank changes over shorter distances than that. So the forecasts have been compared with the neighborhood, not with the spot.
+
+**One extra look, written down before it is opened.** It is not part of the test. The Pacific Islands Benthic Habitat Mapping Center in Hawaii has maps from ship sonar around many of these islands: hard or soft bottom, and how strongly the bottom sends the ship's sound back. Their cells are 2 to 60 m wide.
+
+- For each recorder beside an island: the share of hard cells within 250 m. More than half is hard, less is soft.
+- Where there is only the strength of the ship's sound: the mean within 250 m against all cells of the same map whose depth differs by less than 30%. Above their median is hard, below is soft. Both ways count a place only if at least ten cells are filled.
+- The sound of the whales says hard for Pearl and Hermes B, Saipan and Kona, and soft for Wake and Pearl and Hermes A.
+- **Wake's place.** The archive lists 166.31 E for the recorder. That is a slip: [Baumann-Pickering and others 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC3899217) give 166° 41' E for the same recorder, and 166.317 is 167 less .683. We take 166.683, 166.693 and 166.695 E for the three deployments.
