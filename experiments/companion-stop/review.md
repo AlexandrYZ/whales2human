@@ -75,6 +75,11 @@ clock-shift comparison (âˆ’1.27 min, p .0376) and the same-minute comparison (âˆ
 are untouched. The three-band selection check concerns the shuffled-duration score, not the shortest
 count. No multiplicity correction makes that post-score count a planned test.
 
+The fitted shuffle consumes a different part of the random stream in `lead()`. In the later
+same-minute sensitivity runs the largest p across borders moves from .054 to .043 and across
+date omissions from .008 to .007. The candidate sets there did not change. Treat those small
+differences as simulation variation, including the crossing of .05.
+
 ### Which stops share a dive?
 
 Of 43 cases on seven dates, 40 have another eligible dive at that age. For the lead, 12 of 13 do.
