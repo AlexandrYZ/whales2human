@@ -110,6 +110,8 @@ The planned score comes from [visitors.py](../../experiments/azores-visitors/vis
 
 A second agent of the same model then wrote [its own count from the plan alone](../../experiments/azores-visitors/check_review.py). It got the same arrivals, exclusions and 266 days, with 290.3 expected and 8.4% missing (+1.5 to +15.0%). After it had read our program and followed our reading of two rules, it got 290.9 and 8.6%. Its other checks gave the corrections below. **No person has recounted this yet.**
 
+**Why the two programs count doubles differently.** Ours prints 297 doubles and 2,994 days off São Miguel, the second agent's 300 and 2,992. Three MONICET trips (7 and 16 January and 3 September 2010) match only Futurismo trips whose rows carry two dates. Our program leaves such Futurismo trips out first and so keeps the MONICET copy. The other program drops both. On the two days in January there was no other trip, so they vanish there. None of these trips met sperm whales, pilot whales or false killer whales. Arrivals and score are the same. @DenisSergeevitch asked where the difference comes from.
+
 One detail was in the program and not in the plan: trip numbers are also joined if fewer than 30 days would be left above them. Without this the expected number is the same, 290.9, and 8.5% is missing.
 
 ```sh
