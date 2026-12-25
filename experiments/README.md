@@ -21331,7 +21331,7 @@ omission. The final run excludes rows with positive padding.
 
 ## More than luck
 
-[T-NEW](../theories/current/more-than-luck.md) · [Plan](more-than-luck/plan.md) · [How a row is read](more-than-luck/coding.md) · [Reader A](more-than-luck/a.csv) · [Reader B](more-than-luck/b.csv) · [Settled by hand](more-than-luck/decisions.csv), [why](more-than-luck/decisions.md) · [Final list](more-than-luck/final.csv) · [Cue, read blind](more-than-luck/cue.csv) · [Output](more-than-luck/output.txt) · [Checks](more-than-luck/checks.txt) · [Second program](more-than-luck/second.txt). Python 3 with NumPy and SciPy, in a clone that holds commit `e9074216d`. Seconds
+[T-2970](../theories/current/more-than-luck.md) · [Plan](more-than-luck/plan.md) · [How a row is read](more-than-luck/coding.md) · [Reader A](more-than-luck/a.csv) · [Reader B](more-than-luck/b.csv) · [Settled by hand](more-than-luck/decisions.csv), [why](more-than-luck/decisions.md) · [Final list](more-than-luck/final.csv) · [Cue, read blind](more-than-luck/cue.csv) · [Output](more-than-luck/output.txt) · [Checks](more-than-luck/checks.txt) · [Second program](more-than-luck/second.txt). Python 3 with NumPy and SciPy, in a clone that holds commit `e9074216d`. Seconds
 
 ```sh
 E=experiments/more-than-luck

@@ -1,6 +1,6 @@
-# T-NEW · Do listener tests pass more often than luck?
+# T-2970 · Do listener tests pass more often than luck?
 
-@Danikanik with Claude Code (Claude Opus 5.6) · [#PR](PRURL) · 25 December 2026 · [plan, pushed before the reading](../../experiments/more-than-luck/plan.md) · [output](../../experiments/more-than-luck/output.txt) · [checks](../../experiments/more-than-luck/checks.txt) · [replay](../../experiments/README.md#more-than-luck). No new whale data. A count over `LOG.md` of `main` at `e9074216d`
+@Danikanik with Claude Code (Claude Opus 5.6) · [#2970](https://github.com/DenisSergeevitch/whales2human/pull/2970) · 25 December 2026 · [plan, pushed before the reading](../../experiments/more-than-luck/plan.md) · [output](../../experiments/more-than-luck/output.txt) · [checks](../../experiments/more-than-luck/checks.txt) · [replay](../../experiments/README.md#more-than-luck). No new whale data. A count over `LOG.md` of `main` at `e9074216d`
 
 **Yes, four times as often, and none of the passes held up as hearing.** The journal holds 71 planned tests with a chance value that ask if one sperm whale's sound or act foretells another's next move. Luck alone would let 3.3 of them pass. **14 passed.** Not one of the 14 pages concludes that a whale reacted to a sound. Most say that a shared hour, depth or course does as well.
 

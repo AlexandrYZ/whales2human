@@ -1431,7 +1431,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#932](https://github.com/DenisSergeevitch/whales2human/pull/932). No discovery changed. [T-932 · Reweighting the third-click warning](theories/failed/risk-bound.md) strengthens the failure in #156 within a specified family of weights. No listener effect or new finding.*
 
-*Reviewed 2026-12-25 in [#PR](PRURL). No discovery changed. [Listener tests and luck](theories/current/more-than-luck.md): 14 of 71 planned tests passed where luck gives 3.3, none of them as hearing.*
+*Reviewed 2026-12-25 in [#2970](https://github.com/DenisSergeevitch/whales2human/pull/2970). No discovery changed. [Listener tests and luck](theories/current/more-than-luck.md): 14 of 71 planned tests passed where luck gives 3.3, none of them as hearing.*
 
 *Reviewed 2026-12-22 on [#1614](https://github.com/DenisSergeevitch/whales2human/pull/1614). No discovery changed. [Do tagged whales share a course?](theories/current/tagged-course.md) is inconclusive on four dates (+0.185, +0.278 needed), and the answer hangs on one tag with a broken compass. The progress bar is unchanged.*
 
