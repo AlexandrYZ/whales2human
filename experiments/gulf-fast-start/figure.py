@@ -3,7 +3,7 @@
 
     python3 figure.py OUT.png [calls.csv]        top: one practice hour, the depth of several whales at once from one microphone, with their calls (fetches 340 MB)
                                                  middle, with calls.csv: how many callers go down, beside what this test would see if they dived as off Dominica
-                                                 bottom: the same among callers that are surely deep, beside the tags off Dominica
+                                                 bottom: which way callers go that are surely deep, in the second round, beside the tags off Dominica
     python3 figure.py leaving OUT.png around.csv    top: a practice call and a whale that leaves the surface (fetches 280 MB)
                                                  bottom: how often a whale leaves around the call and at other times
 """
@@ -64,10 +64,10 @@ def axis(a, top, label, title):
 
 
 def deep(a):
-    """Callers that are surely deep and whose way is known (deep.py), beside the counts of T-1947 on the tags off Dominica."""
-    import deep as d
-    say = d.said(); Q = d.shares([r for r in d.DEEP if say[c.key(r)] == "call"])
-    for y, k, colour in ((1, "fast", ORANGE), (0, "slower", INK)): n, l, u, lo, hi, _ = Q[k]; bar(a, y, n, n + l + u, lo, hi, colour, f"Gulf, {k} calls")
+    """Callers that are surely deep and whose way is known, in the new sound of the second round (second.py), beside the counts of T-1947 on the tags off Dominica."""
+    import second as q
+    eye = q.words()[0]; N, share, _ = q.shares([r for r in q.deep(q.calls()) if eye[c.key(r)] == "call"])
+    for y, k, colour, x in ((1, "fast", ORANGE, share[0]), (0, "slower", INK, share[1])): bar(a, y, N[k]["down"], sum(N[k].values()), x[0], x[3], colour, f"Gulf, {k} calls")
     for y, x, colour, text in ((3, .98, ORANGE, "Dominica, fast calls: 98% of 281"), (2, .17, INK, "Dominica, slower calls: 17% of 574")): a.scatter([x], [y], s=60, facecolor="white", edgecolor=colour, linewidth=1.8, zorder=3); a.text(-.024, y, text, ha="right", va="center", color=INK)
     axis(a, 3.6, "share that goes down among callers that are surely deep, 95% limits", "Deep fast callers go down no more often than slower ones, unlike off Dominica")
 
