@@ -2260,7 +2260,7 @@ python3 -IB experiments/northeast-dip/run.py sw16_134aprh13.mat "$D/S06/sw16_134
 
 ## T-3063 · Can a second recorder confirm two active tracks in the same minute?
 
-[Replay and credits](two-track-minutes/README.md) · [Report](../theories/current/two-track-minutes.md)
+[Replay and credits](two-track-minutes/README.md) · [Report](../theories/current/two-track-minutes.md) · [Same-recording checks and cases](two-track-minutes/followup/README.md)
 
 ## T-1809
 
