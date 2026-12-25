@@ -117,10 +117,10 @@ def parts(times):
     return np.split(np.arange(len(times)), np.flatnonzero(np.diff(times) > 300) + 1)
 
 
-def log_gaps(times, depth=None):
+def log_gaps(times, depth=None, *, filter_near=True):
     if len(times) < 3:
         return np.empty(0)
-    keep = np.r_[True, np.diff(times) > .02]
+    keep = np.r_[True, np.diff(times) > .02] if filter_near else slice(None)
     times = times[keep]
     gaps = np.diff(times)
     eligible = (gaps > .3) & (gaps < 1.5)
@@ -174,10 +174,14 @@ def worn(rows, on, off):
 
 
 def pace(times, depths, start, first, last, need):
+    if len(times) == 0:
+        return None
+    keep = np.r_[True, np.diff(times) > .02]
+    times, depths = times[keep], depths[keep]
     paces = []
     for minute in range(first, last):
         a, b = np.searchsorted(times, [start + 60 * minute, start + 60 * (minute + 1)])
-        gaps = log_gaps(times[a:b], depths[a:b])
+        gaps = log_gaps(times[a:b], depths[a:b], filter_near=False)
         if len(gaps) >= 15:
             paces.append(float(np.median(gaps)))
     return float(np.mean(paces)) if len(paces) >= need else None
