@@ -20,3 +20,18 @@ Written on 25 December 2026, before the program had run on any recording. Owner 
 **Limits.** A false echo 5 s late is a stand-in for a false echo at the right time. In a crowd there are as many clicks at both, but a whale's own next clicks also come late: a very even click train could pass for a late echo and never for a real one. So the count is rather too high.
 
 **Already seen:** the numbers of @GusevV1987 above, and all published scores.
+
+## Outcome, 25 December 2026
+
+Run once on all recordings with tracks of the twelve recorders ([output](late-echo.txt), [every whale found](late-echo.csv)). At 0 s all 4,050 published whales come back.
+
+| | Published | 4.0 s late | 5.5 s late | 7.0 s late |
+| --- | ---: | ---: | ---: | ---: |
+| Savannah Deep and Wilmington | 667 | 0 | 0 | 0 |
+| Blake Escarpment | 3,383 | 0 | 1 | 0 |
+
+The one false whale is in a recording without a whale in the table, `ble501 20180121T104031`. Fewer than 5%, and nothing to compare in depth, so by the plan the page gets one line.
+
+**Added after the first result, because zero can also mean a blind test:** real echoes moved by 4 s, in 25 recordings each of `sav509` and `wil504`. Of 107 whales the program finds 92 at 4 s. 19 are still found at 0 s, by echoes that it had not used before. So a steady echo at a wrong time would be seen.
+
+**What it does not show.** The test counts whales that do not exist at all. Single wrong echoes within a real whale's track are the matter of #2272.

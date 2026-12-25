@@ -1,7 +1,8 @@
 """How many whales does our program find with an echo that cannot be one? The echo is sought some seconds too late, all else as published.
 
     python3 late_echo.py find OUT.csv ECHO_CHECK_DIR NAME=tracks.pkl:clicks_dir [...] [--jobs N]     tracks of ../adeon/scan.py
-    python3 late_echo.py score OUT.csv TABLE.csv
+    python3 late_echo.py control ECHO_CHECK_DIR TABLE.csv NAME=tracks.pkl:clicks_dir [...]           25 recordings each, every real echo moved 4 s later
+    python3 late_echo.py score OUT.csv TABLE.csv                                                    without the audio
 
 ECHO_CHECK_DIR: folder with echo_check.py of #2272, the check that the published depths went through.
 Asked by @GusevV1987 on #2559, whose own program finds 141 and 144 such whales beside 465."""
@@ -36,10 +37,11 @@ def late(by):
 
 
 def one(job):
-    name, file, path, cal, depth = job
+    name, file, d, cal, depth = job                        # d: the clicks, or the file that holds them
     from echo_check import LEAST, LIMIT, misfit
-    with np.load(path) as q:
-        d = q["d"]
+    if isinstance(d, Path):
+        with np.load(d) as q:
+            d = q["d"]
     rows = []
     for by in LATE:
         lander.cand = late(by)
@@ -97,6 +99,35 @@ def find(out, check, *sources):
             f.flush()
 
 
+def control(check, table, *sources):
+    """would a steady echo at the wrong time be found at all? Move the real ones"""
+    sys.path.insert(0, check)
+    pub = E.load(table)
+    before, after = 0, dict.fromkeys(LATE, 0)
+    for s in sources:
+        name, q = s.split("=")
+        tracks, clicks = q.split(":")
+        x = pickle.load(open(tracks, "rb"))
+        cal = x["cal"]
+        files = {f[len(name):] for f in sorted(set(pub.file[pub.dep == name]))[:25]}
+        for f in sorted(x["files"]):
+            if re.search(r"\d{8}T\d{6}", f).group() not in files:
+                continue
+            with np.load(Path(clicks) / (f.split("/")[-1].replace(".flac", "") + ".npz")) as z:
+                d = z["d"]
+            _, more = lander.whales(d, cal, x["depth"])
+            echo = {tuple(np.round(v, 6)) for v in more["echo"]}
+            u = d[:, 2:5].astype(float) @ cal["T"].T       # directions as lander.directions has them
+            u /= np.linalg.norm(u, axis=1)[:, None]
+            moved = d.copy()
+            moved[[tuple(np.round(v, 6)) in echo for v in u], 0] += LATE[1]
+            moved = moved[np.argsort(moved[:, 0], kind="stable")]
+            before += sum(r[0] == 0 for r in one((name, f, d, cal, x["depth"])))
+            for r in one((name, f, moved, cal, x["depth"])):
+                after[r[0]] += 1
+    print(f"{before} whales as they are. Echoes moved by {LATE[1]} s: " + ", ".join(f"{n} found at {by} s" for by, n in after.items()))
+
+
 def score(found, table):
     R = defaultdict(list)
     for r in csv.DictReader(open(found)):
@@ -105,8 +136,8 @@ def score(found, table):
     names = list(dict.fromkeys(pub.dep))
     key = lambda q: q[0] + q[1]
     print("echo sought late by; whales found; " + ", ".join(names) + "; in recordings")
-    for by, v in sorted(R.items()):
-        v = [q for q in v if q[0] in names]
+    for by in LATE:
+        v = [q for q in R[by] if q[0] in names]
         print(f"   {by:3.1f} s: {len(v):5d}; " + ", ".join(str(sum(q[0] == n for q in v)) for n in names) + f"; {len({key(q) for q in v})}")
     same = {(q[0], q[1], round(q[2]), round(q[3])) for q in R[0.0]}
     print(f"published whales found again at 0 s: {sum((a, b[len(a):], round(z), round(r)) in same for a, b, z, r in zip(pub.dep, pub.file, pub.z, pub.r))} of {len(pub.z)}")
@@ -140,4 +171,4 @@ def score(found, table):
 
 
 if __name__ == "__main__":
-    {"find": find, "score": score}[sys.argv[1]](*sys.argv[2:])
+    {"find": find, "control": control, "score": score}[sys.argv[1]](*sys.argv[2:])

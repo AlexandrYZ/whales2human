@@ -2,7 +2,7 @@
 
 At Blake Escarpment the depth of one hunting whale tells something about the depth of another ([shared depth](shared-depth.md)). All of that came from one place. **It now held at two others, Savannah Deep and Wilmington, in a test planned beforehand: two whales of one recording correlate at +0.43 (0.27 to 0.58) in depth.**
 
-Owner @abarsegov, with a Claude Code agent. [Plan](../experiments/depth-elsewhere/plan.md) committed as `5826cfb4e` before the two places were scored by themselves. We expected it to hold. Whales of both had been in a [pooled count](https://github.com/DenisSergeevitch/whales2human/pull/2097) of all sites with some 12 to 14% of its weight, and the plan does not say so.
+Owner @abarsegov, with a Claude Code agent. [Plan](../experiments/depth-elsewhere/plan.md) committed as `5826cfb4e` before the two places were scored by themselves. We expected it to hold. @GusevV1987 [measured the depths again from the sound](#measured-again-from-the-sound) and found the likeness too. Whales of both had been in a [pooled count](https://github.com/DenisSergeevitch/whales2human/pull/2097) of all sites with some 12 to 14% of its weight, and the plan does not say so.
 
 ![Each whale against the mean depth of the others in its recording. The dots rise together at Blake Escarpment, Savannah Deep and Wilmington.](../experiments/depth-elsewhere/depth-elsewhere.png)
 
@@ -39,7 +39,25 @@ Whales of one size could keep company and hunt at one depth for that reason. Siz
 - **One day?** Without the three heaviest days +0.47 (0.29 to 0.63). 34 of 45 days are above 0.
 - **One whale counted twice?** A second track of the same whale would run at a steady delay behind the first. None of 347 pairs does ([output](../experiments/depth-elsewhere/twins.txt)). The same whale could also be heard again later in a recording. Pairs in which both whales click at the same time for 30 s or longer are surely two, and they give the same: +0.43 (0.25 to 0.60), 123 pairs on 29 days, +0.35 (0.15 to 0.52) less strangers at the spot ([output](../experiments/depth-by-distance/same_time.txt)).
 - **Bent sound?** Layers of water shift the depths of a whole day, most of all for far whales. Nearer than 2 km it is +0.47 (0.27 to 0.65).
+- **Whales that are not there?** In a crowd the click of another whale can pass for the echo that gives the depth. So we looked for echoes 4, 5.5 and 7 s too late, where there can be none, an idea of @GusevV1987. In all recordings with tracks, Blake Escarpment included, where it finds 4,050 whales by real echoes, our program then finds **one** whale, in a recording that is not in the table. It is able to: with real echoes moved by 4 s it finds 92 of 107 whales. [Plan](../experiments/depth-elsewhere/late-echo-plan.md), [output](../experiments/depth-elsewhere/late-echo.txt).
 - **Bad echoes?** With [echoes that do not fit](https://github.com/DenisSergeevitch/whales2human/pull/2272) left in, +0.34 (0.17 to 0.50).
+
+## Measured again from the sound
+
+@GusevV1987 took 70 recordings with a scored pair and 90 others ([report](https://github.com/DenisSergeevitch/whales2human/pull/2559#issuecomment-8062798228)). Clicks, echoes and depths are their own, the depth of the sea floor is ours. They call it "reproduced in part".
+
+| Depths of two whales in one recording | Plain | Less strangers at the spot |
+| --- | --- | --- |
+| Their whales, their score, fixed beforehand | +0.20 (0.08 to 0.35) | +0.28 (0.14 to 0.41) |
+| Their whales, our score, afterwards | +0.29 (0.17 to 0.44) | +0.23 (0.06 to 0.42) |
+| Our table | +0.43 (0.27 to 0.58) | +0.37 (0.18 to 0.54) |
+
+- **One depth from them, one from us:** +0.40 (0.25 to 0.55). So an error in one of the two programs hardly makes it. The sea floor and bent sound are common to both.
+- **What missed their limits:** 70% of our whales found again (75% wanted), 75% of the bearings within 3 degrees (90%), and a tilt of 18.5 to 20.5 degrees at three of eight recorders (15).
+- **Depths agree:** middle difference 26 m, 85% within 100 m.
+- Their first run had a wrong vertical at one recorder. The numbers above are from the second.
+
+**Rules that stood in the program only:** "usual" is one fit for each site, on the recorder, the distance, its square and the bearing, divided by the spread. Strangers are three or more whales from any recorder of the site. The way down begins above 650 m, at 0.6 to 2.2 m/s for 60 s and 60 m or more.
 
 ## What it does not show
 
@@ -51,7 +69,7 @@ Whales of one size could keep company and hunt at one depth for that reason. Siz
 
 ## Weak points
 
-- **Wilmington in 2019 to 2020 shows nothing by itself:** +0.08 (-0.21 to 0.23), 81 pairs. The two seasons before it carry the result there. We have no explanation.
+- **Wilmington in 2019 to 2020 shows nothing by itself:** +0.08 (-0.21 to 0.23), 81 pairs. The two seasons before it carry the result there. We have no explanation. In the count of @GusevV1987 Wilmington as a whole is weak: +0.20, and +0.14 (-0.05 to 0.36) less strangers.
 - The recorder off Wilmington lies at 460 m, and our method cannot place a whale below its recorder. Deeper whales are missing.
 - Savannah Deep had been looked at before, with 33 pair-minutes (+0.28, -0.26 to 0.94).
 - All three places belong to one project off the southeastern United States. Whales may travel between them.
