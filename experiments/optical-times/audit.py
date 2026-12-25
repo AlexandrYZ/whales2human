@@ -38,7 +38,7 @@ def paired(rows, s):
     )
 
 
-def pressure(path):
+def pressure(path, cutoff=5000):
     with sf.SoundFile(path) as f:
         assert (f.samplerate, f.channels, f.subtype, len(f)) == (
             FS,
@@ -51,7 +51,7 @@ def pressure(path):
         for block in f.blocks(blocksize=65536):
             x[:, offset : offset + len(block)] = block[:, [0, 1, 4]].T
             offset += len(block)
-    sos = butter(4, 5000, "highpass", fs=FS, output="sos")
+    sos = butter(4, cutoff, "highpass", fs=FS, output="sos")
     for channel in x:
         channel[:] = sosfiltfilt(sos, channel)
     x[2] *= -3
@@ -269,6 +269,61 @@ def offsets(x, ids, loc, stored, base, named):
             )
 
 
+def transfer():
+    optical = read(ROOT / "ground_truth_optical/localization_optical_dataset.csv")
+    intervals = []
+    for session in ("081356", "085315", "085452"):
+        print("3000 Hz", session)
+        x = pressure(ROOT / f"raw_audio/20230504_{session}UTC_V12.wav", 3000)
+        h = x[0]
+        y = np.sqrt(np.maximum(0, h[1:-1] ** 2 - h[2:] * h[:-2]))
+        y /= np.median(y)
+        manual = read(
+            ROOT / f"ground_truth_acoustic/20230504_{session}_validated_clicks.csv"
+        )
+        rows = [m for m in optical if int(m["session_id"]) == int(session)]
+        loc = samples(rows, "T_H0_loc")
+        clust = samples(rows, "T_H0_clust")
+        first = triggers(y, 40)[1:]
+        strict = triggers(y, 80)[1:]
+        print(
+            "permissive",
+            len(first),
+            "validated",
+            np.isin(samples(manual, "T_H0"), first).sum(),
+            "clust",
+            np.isin(clust, first).sum(),
+        )
+        current = y[loc + 1]
+        previous = np.array([max(y[j + 1 - D : j + 1]) for j in loc])
+        intervals.append((previous, current))
+        bound(previous, current)
+        close = nearest(strict, loc)
+        print("strict", len(strict), "exact", sum(close == loc), "of", len(loc))
+        stored = np.array(
+            [[float(m[f"B{tag}_samples"]) for tag in ("01", "02", "12")] for m in rows]
+        )
+        db = np.array([float(m["energy_dB"]) for m in rows])
+        for tag, keys in (("supplied", loc), ("nearest", close)):
+            pred, energy = delays(x, keys)
+            match = abs(pred - stored).max(axis=1) <= 1e-6
+            power = abs(db - energy) <= 1e-6
+            print(
+                tag,
+                "lag triplets",
+                match.sum(),
+                "energy",
+                power.sum(),
+                "pass loop",
+                sum(loop(pred) * 154100 / FS <= 10),
+                "joint",
+                sum(match & power & (keys == loc)),
+            )
+        del h, x, y
+    print("common strict at 3000 Hz")
+    bound(*(np.concatenate(a) for a in zip(*intervals)))
+
+
 def main():
     state = 256.0
     for _ in range(D):
@@ -353,3 +408,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    transfer()
