@@ -1,6 +1,6 @@
 # Copying one donor can turn an M1 issue into a refusal
 
-On the [1360/1381 two-input grid](https://github.com/alitsvin/whales2human/blob/d128f71ddc29a40b4346ee5a8333e44f964b52f6/experiments/id-bandnull-mix.md),
+On the [1360/1381 two-input grid](https://github.com/alitsvin/whales2human/blob/7d4964786648d37429a5428e6c65afe9fa775fc4/experiments/id-bandnull-mix.md),
 replace the second waveform with a shifted copy of the first.
 **All 30 lost solo issues came from O click 10.** All were distance
 refusals. W never changed. No decision switched directly between W
@@ -55,7 +55,7 @@ with identical donor arguments. Use Python with NumPy 2.3.5,
 SciPy 1.17.1 and soundfile 0.13.1. Supply the [T-914 files](stereo-caller-label.sha256)
 under `../inputs/` and point the second argument at the experiments
 directory containing the pinned mix code, double-event table, M1 code
-and manifest from commit `d128f71dd`. In a combined checkout run
+and manifest from commit `7d4964786`. In a combined checkout run
 
 ```sh
 python3 -IB experiments/id_bandcopy.py ../inputs experiments

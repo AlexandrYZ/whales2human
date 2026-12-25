@@ -1,7 +1,7 @@
 # Do copies of one donor change the dominant stereo decision?
 
 Exploratory T-2538 audit by @alitsvin with Codex. The known
-[two-donor grid](https://github.com/alitsvin/whales2human/blob/d128f71ddc29a40b4346ee5a8333e44f964b52f6/experiments/id-bandnull-mix.md)
+[two-donor grid](https://github.com/alitsvin/whales2human/blob/7d4964786648d37429a5428e6c65afe9fa775fc4/experiments/id-bandnull-mix.md)
 tests mixtures on 1360/1381. [Path veto](stereo-path-veto/plan.md)
 plants distant copies to test linkage across a train, [coincident
 stereo](coincident-stereo/plan.md) tests reconstruction at 48 kHz,
@@ -11,7 +11,7 @@ on its sum with its own nearby copy. No new separation algorithm.
 This is constructed input sensitivity after both cuts end, without
 a known physical echo, emitter, recipient, behavior or prediction.
 
-Use the frozen d128f71dd grid and reconstruct all original solo and
+Use the frozen 7d4964786 grid and reconstruct all original solo and
 mixture decisions first. Retain all 45 W/O folds, holding one click
 from each template out (four W and eight O delays left, medians
 >4 µs apart). For each fold test W plus W and O plus O separately.

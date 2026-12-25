@@ -21,3 +21,5 @@ Exploratory analysis of reused recordings. Related work [#1399](https://github.c
 [Two May tags](../../experiments/id-bandnull-may.md) yield 20 strict links but no time-matched rival at the same click position across 4,458 opportunities.
 
 [Export audit](../../experiments/id-bandstereo-exports.md) · S19A gaps preserve all selected centers but its count field excludes three of 231 pairs. [Doubled marks](../../experiments/id-bandnull-double.md) · The dominant stereo peak at one opening resembles the ongoing series. A second arrival remains possible.
+
+[Residual energy](../../experiments/id-bandnull-residual.md) rejects 763 of 809 previously accepted constructed mixtures. Correct solo coverage falls from 11 to 10 of 14 distinct clicks. [One-input copies](../../experiments/id-bandcopy.md) also produce refusals under the original decision rule, though later weaker exact copies leave decisions unchanged.
