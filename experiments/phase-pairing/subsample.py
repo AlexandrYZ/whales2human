@@ -35,8 +35,8 @@ def maxima(z, r, s, i, j):
     return curves.mean(axis=-2)
 
 
-def moved_points(scores, favorable):
-    up, down = (ERROR, 0) if favorable else (0, ERROR)
+def moved_points(scores, favorable, width):
+    up, down = (width, 0) if favorable else (0, width)
     for left, target, right in scores:
         for rival in (left, right):
             if target + up > rival + down:
@@ -46,12 +46,14 @@ def moved_points(scores, favorable):
             yield high + down, low + up, 1
 
 
-def ceilings(s, minutes):
+def ceilings(s, minutes, width):
     groups = [s[minutes == m] for m in np.unique(minutes)]
 
     def limit(favorable):
         def solve(group):
-            return confidence.boundary(moved_points(group, favorable), len(group))
+            return confidence.boundary(
+                moved_points(group, favorable, width), len(group)
+            )
 
         return frontier.combine(groups, solve)
 
@@ -67,11 +69,11 @@ def ceilings(s, minutes):
     )
 
 
-def bounds(x, y):
-    return int(np.sum(x > y + ERROR)), int(np.sum(x + ERROR > y))
+def bounds(x, y, width=ERROR):
+    return int(np.sum(x > y + width)), int(np.sum(x + width > y))
 
 
-def report(k, all_data):
+def report(k, all_data, width):
     starts, minutes, adj, values = all_data[k]
     calibration = np.concatenate(
         [
@@ -95,14 +97,14 @@ def report(k, all_data):
         "continuous: adjacent",
         *bounds(adj[:, -1], 0),
         "top",
-        *bounds(target, high),
+        *bounds(target, high, width),
         "right",
-        *bounds(target[:, None], np.maximum(sides, cut[-1])),
+        *bounds(target[:, None], np.maximum(sides, cut[-1]), width),
         "false",
-        sum((high > low + ERROR) & (high > cut[-1] + ERROR)),
-        sum(high + ERROR > cut[-1]),
+        sum((high > low + width) & (high > cut[-1] + width)),
+        sum(high + width > cut[-1]),
     )
-    ceilings(s, minutes)
+    ceilings(s, minutes, width)
     print("finest grid: n top right wrong abstain false always")
     for minute in np.unique(minutes):
         print("minute", minute, *c.summary(trial[minutes == minute]))
@@ -113,7 +115,7 @@ def report(k, all_data):
 
 def main(folder):
     print("upper error including numerical allowance", f"{ERROR:.12f}")
-    data = {}
+    data, contrast = {}, {}
     for track, marks, audio in c.inputs(folder):
         ticks = np.rint(marks).astype(int)
         times = marks[:, 0, 1] / c.RATE
@@ -123,12 +125,17 @@ def main(folder):
         adj = maxima(z, i, i, i + 1, i + 1) - maxima(z, i, i + 1, i + 1, i)
         idx = c.groups(ticks, times, good, 5)
         j = idx[:, None]
-        scores = (
-            sum(maxima(z, a, a, j + 2, j + np.arange(1, 4)) for a in (j, j + 4)) / 2
-        )
-        data[track] = idx, np.floor(times[idx] / 60).astype(int), adj, scores
+        options = j + np.arange(1, 4)
+        scores = sum(maxima(z, a, a, j + 2, options) for a in (j, j + 4)) / 2
+        swapped = sum(maxima(z, a, options, j + 2, a) for a in (j, j + 4)) / 2
+        minutes = np.floor(times[idx] / 60).astype(int)
+        data[track] = idx, minutes, adj, scores
+        contrast[track] = idx, minutes, adj, scores - swapped
     for track in data:
-        report(track, data)
+        report(track, data, ERROR)
+    print("Subtract swapped agreement from each candidate score")
+    for track in contrast:
+        report(track, contrast, 2 * ERROR)
 
 
 if __name__ == "__main__":
