@@ -160,11 +160,12 @@ def compare(marks, pressure, step):
         assert len(x) == 34 and min(x) > -32768 and max(x) < 32767
         return math.sqrt(int(np.sum(np.diff(x) ** 2)) / 33)
 
-    controls = sorted(
-        rms(zero + sign * round(F((240 + 10 * k) * RATE, 1000)))
+    nearby = [
+        zero + sign * round(F((240 + 10 * k) * RATE, 1000))
         for k in range(40)
         for sign in (-1, 1)
-    )
+    ]
+    controls = sorted(map(rms, nearby))
     median = (controls[39] + controls[40]) / 2
     noise = [0, median, 2 * median, controls[75], controls[-1]]
     positive = [rms(int(i)) for i in LOCATORS[:, 0]]
@@ -227,6 +228,24 @@ def compare(marks, pressure, step):
                     "minimum nuisance for equality",
                     round(max(0, (level - d) / 2), 4),
                 )
+                if step == 0 and label == "broad" and us == 125:
+                    shifted = []
+                    for ms in range(25, 201, 25):
+                        lag = round(F(ms * RATE, 1000))
+                        assert direct[-1] - lag + 34 <= direct[0]
+                        assert (
+                            min(abs(t - lag - c) for t in direct for c in nearby) >= 34
+                        )
+                        high = max(rms(t - lag) for t in direct)
+                        shifted.append((high + noise[2]) / (level - noise[2]))
+                    print(
+                        "earlier",
+                        *np.round(shifted, 5),
+                        "below one",
+                        sum(x < 1 for x in shifted),
+                        "at most observed",
+                        sum(x <= ratios[2] for x in shifted),
+                    )
 
 
 if __name__ == "__main__":
