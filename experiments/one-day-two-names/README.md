@@ -39,7 +39,7 @@ The class is the strongest of the plan that applies: number, interval or p, verd
 
 @DenisSergeevitch counted the "whales mixed" line of T-1374 again on his own in his [review](https://github.com/DenisSergeevitch/whales2human/pull/2793#pullrequestreview-6507911350) and got the same effects and dates. No random draw decides the p here: with every pattern of signs counted out they are .021 to .0012, .147 to .024 and .030 to .0002 ([second count](check.txt)).
 
-[T-1290](../../theories/failed/final-gap-latency.md) and [the joining test](../../theories/current/near-join.md) met the trap too and mended it before. Their programs print the same now. We changed no page of others. No page of @NikitaZhidkov is concerned.
+[T-1290](../../theories/failed/final-gap-latency.md) and [the joining test](../../theories/current/near-join.md) met the trap too and mended it before. Their programs print the same now. We changed no number on the pages of others. T-338 and T-1374 have a dated note that links here. No page of @NikitaZhidkov is concerned.
 
 **T-338 is a fragile side check.** Its program looks for the ending `03/2015`, so 762 rows of March 2015 written `03-2015` lose their label. It does not count a day twice, it drops rows. What it prints depends on how the days are written:
 
@@ -111,7 +111,7 @@ We read every line in them that takes the date ([list](reading.csv)). Nearly all
 - **The 80% was reached late.** The first passes gave 54% and 71%, the first version 77% by the plan's count. Each time we added files, time or the right paths until it was reached. We chose the added programs by what was untested, not by results, but we had seen outputs by then. The reading of the rest does not depend on this line.
 - "Same" is about what a program prints. It does not show that a study is right.
 - Small tables in this repository that were once made from S19A stay as they are.
-- The run is about main at `f5762c9fa`. Since then 434 pull requests were merged (to `e56b15b19`). Six of their programs name a table and read the date. We read them and did not run them: five bring the two ways together, and one uses only the older days, which have one name. Open pull requests were not looked at.
+- The run is about main at `f5762c9fa`. Since then 95 pull requests were merged (to `528b0854f`). 15 of their programs name a table and read the date. We read those lines and did not run them: 14 bring the two ways together, and one uses only the older days, which have one name. Open pull requests were not looked at.
 - One of the ten run folders of the first version was lost. The two programs that hung on it ran again, with the same result.
 - One reader judged the pages. We did not read every program that ran, only those whose output moved or that did not run. They ran without network and could not write outside their own folder.
 
@@ -132,7 +132,7 @@ Bring the date to one form before you group by it, or take the day from the name
 
 ## Repeat it
 
-Check out @REV@, since the list of programs grows with every merge. `$D` holds the inputs under the names that the pages use, `$FIX` and `$WORK` are new folders outside the checkout. Several hours. Python 3.14, numpy 2.5.5, scipy 1.18.1, pandas 3.1.2.
+Check out `41150e8f4`, since the list of programs grows with every merge. `$D` holds the inputs under the names that the pages use, `$FIX` and `$WORK` are new folders outside the checkout. Several hours. Python 3.14, numpy 2.5.5, scipy 1.18.1, pandas 3.1.2.
 
 ```sh
 E=experiments/one-day-two-names
