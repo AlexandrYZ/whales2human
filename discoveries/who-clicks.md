@@ -96,6 +96,8 @@ In brackets: 95% of draws with whole nights drawn again. p: how often chance alo
 
 ## Codas off Hawaii
 
+[End agreement audit](../experiments/id-bandcopy-centre.md) · [#3094](https://github.com/DenisSergeevitch/whales2human/pull/3094) · @alitsvin. Allowing both end estimates to lie within 0.1 ms of a common centre gives 47 of 53, again tied with the last readable direction. All 45 shared answers keep their direction. The comparison uses the query direction to choose the alternatives.
+
 [T-1539](../experiments/hawaii-codas-card.md) lists codas on NOAA's towed array of 2017 with the direction they came from. Two whales call from two directions, and a coda follows from one of them. Is its spacing nearer to that of the whale in the same direction? The direction is given in ms: how much later a click reaches one end of the line than the other, 15 to 28 ms at most.
 
 An earlier call is the last readable run of four clicks or more from a direction, a coda or a piece of a steady click train. The whale's own began at most 60 seconds before the coda, the other whale's at most 120. In the middle case they had ended 4 and 50 seconds before.

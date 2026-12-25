@@ -1,6 +1,6 @@
 # End agreement changed coverage and three winning references
 
-In the [Hawaii direction task](who-clicks/codas-plan.md), 45 queries received an answer under both rules. **All 45 kept the same binary choice** between the query's direction and the rival direction, with 40 matching the query direction. The pair of references changed six times. Three of those changes replaced the winning recording. The 39 unchanged triples mechanically retained their decisions. Only six offered a chance to change the binary answer.
+In the [Hawaii direction task](who-clicks/codas-plan.md), 45 queries received an answer under both rules. **All 45 kept the same binary choice** between the query's direction and the rival direction, with 40 matching the query direction. The pair of references changed six times. Three of those changes replaced the winning run. Only one changed the underlying audio file. The 39 unchanged triples mechanically retained their decisions. Only six offered a chance to change the binary answer.
 
 ## What this checks
 
@@ -22,6 +22,8 @@ This is retrospective. The [catalogue](hawaii-codas-card.md) eligibility score u
 | Direct only | — | 1 | 1 | 1 | 0 |
 | Centre only | — | 8 | 7 | 7 | 6 |
 
+A paired recount shows that spacing and the last readable baseline differ on ten direct choices, with five wins each. Under the common centre they differ on twelve choices, with six wins each.
+
 Four new choices came from newly readable queries and four from newly available histories. One formerly correct answer disappeared because the latest readable references were now too close in spacing (query index 178). There were no ties. Holds for unreadable query, missing history or insufficient spacing separation were 42, 46 and 8 under direct agreement and 35, 44 and 10 under common-centre agreement.
 
 | Encounter | Direct correct / choices | Centre correct / choices | Changed reference pairs | Changed winners |
@@ -42,4 +44,4 @@ The [published path and echo diagnostic](who-clicks/codas_after.py) leaves 29/31
 
 Run `python3 -IB experiments/id_bandcopy_centre.py` with Python 3.11 and NumPy from the repository root. Six input files are checked against SHA-256 digests of revision 134c8a46e. The [script](id_bandcopy_centre.py) checks all direct triples against the archived scorer. A separate integer-distance replay from the original CSVs agreed on all queries, references and decisions. [Query table](id-bandcopy-centre-queries.csv) uses zero-based catalogue indices. Answer, recent and last use +1 for the query direction and −1 for the other. [Summary](id-bandcopy-centre-results.csv) includes omissions and both sensitivity screens.
 
-Exploratory T-2686 replay by @alitsvin with Codex. Credit to @gulldan for the original direction comparison, the [T-1539 catalogue](hawaii-codas-card.md), NOAA PIFSC for [S08](../SOURCES.md#s08-hawaiian-array) and @SeiOkami for the agreement audit in #3065. No new audio or encounters.
+Exploratory T-2686 replay by @alitsvin with Codex. Credit to @gulldan for the original direction comparison, @yesetsissenov for the [T-1539 catalogue](hawaii-codas-card.md), NOAA PIFSC for [S08](../SOURCES.md#s08-hawaiian-array) and @SeiOkami for the agreement audit in #3065. No new audio or encounters.
