@@ -4,7 +4,7 @@
 
 - **Every whale answers, with a move of ordinary size:** no test says yes in 80% of the worlds (copies of the records with answers added) under both ways of counting. Two do under one of them.
 - **Half of the answers:** no test reaches 80% under either.
-- **Four rejections tell us almost nothing.** [Pitch after a fast opening](../failed/recipient-pitch.md), [roll](../failed/recipient-roll.md), [depth after an *a* coda](../failed/vowel-move.md) and [depth after a speeding opening](../failed/depth-order.md) mostly turn the idea down by their own rules when it is true.
+- **Four rejections tell us almost nothing.** [Pitch after a fast opening](../failed/recipient-pitch.md), [roll](../failed/recipient-roll.md), [depth after an *a* coda](../failed/vowel-move.md) and [depth after a speeding opening](../failed/depth-order.md) mostly turn the idea down by their own rules when it is true (moved worlds).
 - **One result speaks against an answer in all the checks we made**, and only if every call is answered: [nose and click rhythm](../failed/pitch-neighbour.md). [Swimming towards a feeding buzz](../failed/buzz-depth-target.md) and [a flatter posture](../failed/level-pitch.md) seem to at first, but this hangs on whales that may have been far apart, and on one day.
 
 **Our own plan failed one of its checks**, and for that case it asked for no table of verdicts. So these are readings of single tests, given with their numbers, and provisional ([why](#where-our-own-plan-failed)). No page changes its verdict. Nothing here shows that whales do or do not listen.
@@ -85,7 +85,7 @@ A test can be too weak to say yes, and its number can still be too low for a wor
 | vowel-move | a gain on average and on three of four dates, *p* at most .05, better than a placebo, and still a gain without the largest date | 95% | 62% |
 | depth-order | a gain on both sets of tags, and the predicted sign | 61% | 20% |
 
-So the forecast itself gets no better in more than half of the worlds for the first three. For the speeding opening it mostly does get better, and the further conditions turn it down. **A "no" from these four should be read as "not shown".** *Corrected on 25 December after review: an earlier version called the first column a gain below zero.*
+So the forecast itself gets no better in more than half of the worlds for the first three. For the speeding opening it mostly does get better, and the further conditions turn it down. **A "no" from these four should be read as "not shown".** *Corrected on 25 December after review: an earlier version called the shares under *Fails that rule* a gain below zero.*
 
 ## Where our own plan failed
 
