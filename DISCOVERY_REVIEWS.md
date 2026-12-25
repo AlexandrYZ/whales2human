@@ -3272,6 +3272,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#1382](https://github.com/DenisSergeevitch/whales2human/pull/1382). No discovery changed. [T-1382](theories/failed/coda-1382.md) Synthetic mixtures give a negative label recovery result under known edges. No caller or receiver was assigned.
 
+2026-12-25 · @weals-theater · [#2895](https://github.com/DenisSergeevitch/whales2human/pull/2895) · No discovery changed. [T-2895 · Recovering two rhythms](theories/failed/blind-gap-tracks.md) tests retrospective row membership on reused near starts. The delayed-copy counterexample limits a diagnostic and leaves animal identity open.
+
 *Reviewed 2026-12-21 in [#803](https://github.com/DenisSergeevitch/whales2human/pull/803). No discovery changed. [Local spectral order](theories/current/spectral-rank.md) held as a within-receiver comparison on two dates. The sound path remains unresolved. No new pattern stage check or caller assignment.*
 
 2026-12-22 · @weals-theater · [#1381](https://github.com/DenisSergeevitch/whales2human/pull/1381). No discovery changed. [T-1381](theories/current/coda-1381.md) Matched synthetic faults separate at a supplied seam, but 86 of 382 unedited reversals triggered the rule. No new behavioral evidence.
