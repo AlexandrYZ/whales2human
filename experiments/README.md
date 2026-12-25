@@ -52687,6 +52687,18 @@ Post hoc after review: `python3 -I experiments/hear_catalogue_posthoc.py $D/S01/
 
 Post hoc after an independent review: `python3 -I experiments/hear_catalogue_posthoc2.py $D/S01/DominicaCodas.csv $D/S01/retag.csv $D/pacific_coda_data.csv` prints the denominator table, the label-scheme figures and the Pacific filter count ([saved output](hear-catalogue/posthoc2.txt)). Expect every all-coda variant of the frozen rule to fail P1 (0.8933–0.8996) and every library-label variant to pass (0.9064–0.9196). 1-NN, 5-NN and pooled covariance give 0.9108–0.9153 on all codas. The frozen rule matches the catalogue's own 2014–2016 labels on 0.9876 and its 2005–2012 training labels on 0.9775. The ≥3-click filter removes 0 of 23,429 labelled S02 codas.
 
+## Mediterranean coda types and the rhythm-and-tempo recipe
+
+[Hear · transferred re-check](hear-med/README.md) ([plan](hear-med/plan.md)). The rule of the section above, frozen on 2003–2009 [S782M](../SOURCES.md#s782m-mediterranean-dialects) codas, is scored against the published `codatype` of 2013–2021 visits. Set `D` to the folder holding `S782M/`.
+
+```sh
+python3 -I experiments/hear_med.py --codas $D/S782M/mediterranean_codas.csv
+python3 -I experiments/hear_med_check.py $D/S782M/mediterranean_codas.csv
+python3 -I experiments/hear_med_posthoc.py --codas $D/S782M/mediterranean_codas.csv
+```
+
+Expect 5,271 rows kept (line 4382 invalid, 19 duplicates), 1,755 test codas on 66 area-dates, `full rule 1284/1755 = 0.7316 [0.6929, 0.7732]`, count only 300, 13 of 20 large dates below 0.80, `-> BROKEN`. The recount prints the same counts and `BROKEN` for the primary and both area splits. The post hoc script (written after the result) prints 0.7668 in-sample on all rows and mean `codamax` 0.8405 on the test codas.
+
 ## W01 previous-coda template against the counting rival
 
 [Result](../theories/current/w01-previous-template.md) · [Plan](w01-previous-template-plan.md) (committed before any fit).

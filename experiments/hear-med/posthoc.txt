@@ -1,0 +1,45 @@
+POST HOC (written after the planned result was seen). Bootstrap here uses 999 draws.
+$ python3 -I experiments/hear_med_posthoc.py --codas <data>/S782M/mediterranean_codas.csv
+== D1a in-sample, all rows ==
+train codas 5271, test codas 5271, library types 23, abstained 42
+test codas whose label is not in the library: 117
+full rule   4042/5271 = 0.7668  [0.7468, 0.7882]
+rhythm only 3043/5271 = 0.5773
+tempo only  2668/5271 = 0.5062
+count only  1786/5271 = 0.3388
+P4 clusters with >=30 codas: 59; below 0.80: 40
+P1 False  P2 True  P3 True  P4 False  -> BROKEN
+
+== D1b in-sample, test years only ==
+train codas 1755, test codas 1755, library types 13, abstained 68
+test codas whose label is not in the library: 142
+full rule   1295/1755 = 0.7379  [0.7048, 0.7698]
+rhythm only 743/1755 = 0.4234
+tempo only  799/1755 = 0.4553
+count only  716/1755 = 0.4080
+P4 clusters with >=30 codas: 20; below 0.80: 16
+P1 False  P2 True  P3 True  P4 False  -> BROKEN
+
+== D1c in-sample, training years only ==
+train codas 3516, test codas 3516, library types 23, abstained 31
+test codas whose label is not in the library: 96
+full rule   2686/3516 = 0.7639  [0.7404, 0.7852]
+rhythm only 2221/3516 = 0.6317
+tempo only  1910/3516 = 0.5432
+count only  1144/3516 = 0.3254
+P4 clusters with >=30 codas: 39; below 0.80: 29
+P1 False  P2 True  P3 True  P4 False  -> BROKEN
+
+D3 mean codamax: test 0.8405, train 0.8500
+
+== D2 absolute ICIs as the 'full' features, time split ==
+train codas 3516, test codas 1755, library types 23, abstained 11
+test codas whose label is not in the library: 21
+full rule   1181/1755 = 0.6729  [0.6250, 0.7209]
+rhythm only 794/1755 = 0.4524
+tempo only  757/1755 = 0.4313
+count only  300/1755 = 0.1709
+P4 clusters with >=30 codas: 20; below 0.80: 16
+P1 False  P2 True  P3 True  P4 False  -> BROKEN
+
+(Lines for P2, P3, S5 and per-date lists are printed by the command and omitted here.)
