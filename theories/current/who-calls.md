@@ -107,7 +107,7 @@ Team mates nearly always spend more time together. Of 400 pairs of one team-mate
 
 @SeiOkami with OpenAI Codex · [#3053](https://github.com/DenisSergeevitch/whales2human/pull/3053) · 25 December 2026 · [frozen plan](../../experiments/recheck-dolphin-crossover/plan.md) · [audit](../../experiments/recheck-dolphin-crossover/output.json) · [replay](../../experiments/README.md#can-reciprocal-playbacks-separate-team-from-familiarity)
 
-**Zero of three reciprocal comparisons qualified.** The same 40 trials contain eight complete four-trial sets where two exact receiver sets each heard the same two callers. In three sets the callers' alliance status switched between receivers. These three sets cover 12 trials, six receiver sets and six callers. Such a comparison cancels stable receiver differences and additive caller effects when the two within-receiver reaction gaps are added.
+**Three of eight complete four-trial sets were reciprocal.** In each complete set two exact receiver sets heard the same two callers. In the three reciprocal sets the callers' alliance status switched between receivers. These three sets cover 12 trials, six receiver sets and six callers. Such a comparison cancels stable receiver differences and additive caller effects when the two within-receiver reaction gaps are added.
 
 | Condition | Reciprocal sets passing out of 3 |
 | --- | ---: |
@@ -116,7 +116,7 @@ Team mates nearly always spend more time together. Of 400 pairs of one team-mate
 | The third-order ally's SRI is at least the teammate's at both receivers | 0 |
 | All three conditions | 0 |
 
-The four familiarity reversals or ties among 400 unrestricted cross-status pairs include three strict reversals and one tie. They use just two third-order playbacks, both with a female listed. Even dropping female and order restrictions gives zero reciprocal sets with familiarity ordered against alliance at both receivers. The second implementation joins receiver pairs with flipped caller roles and agrees with the cell-based count and every blocker combination.
+The joint female and familiarity screen was already known to leave zero possible comparisons. Before this audit, T-2555 had reported that all four familiarity reversals or ties among 400 unrestricted cross-status pairs used just two third-order playbacks, both with a female listed. The main screen excludes both. The audit adds the reciprocal counts and the separate blockers: zero of three match order, and zero of three have familiarity ordered against alliance at both receivers even when order and female restrictions are dropped. The separate implementation joins receiver pairs with flipped caller roles and agrees with the cell-based count and every blocker combination. [@DenisSergeevitch also independently recounted the design](https://github.com/DenisSergeevitch/whales2human/pull/3053) and agreed.
 
 No reaction durations were scored for this audit. The playback table shows within-day order without calendar dates. The counts establish the coverage limit of these same trials. An exact comparison would need two identified callers crossed over two receiver sets, comparable playback context, and familiarity overlap favoring the other ally at each receiver. Recording identity and receiver behavior before playback would help interpret the contrast.
 
