@@ -4,12 +4,11 @@ from collections import Counter, defaultdict
 from datetime import datetime
 from hashlib import sha256
 from pathlib import Path
-import subprocess
 import sys
 
 here = Path(__file__).resolve().parent
 root, ledger = map(Path,sys.argv[1:])
-rev = '134c8a46e5189ab56f957459d065f6b47d9ef5fd'
+pinned = {'pulse_portability.py': '6103bd0803efbabf09cc2bc8ec9099e52b3e11047cd8ff545b9f47c948129f04', 'id-offerstable-queries.csv': 'c4859878e435ef8f389be4e15e67be034dc8e43b22db98334488d73ffdf1ed39'}
 
 
 def verified(path,digest):
@@ -19,7 +18,9 @@ def verified(path,digest):
 
 
 def archived(name):
-    return subprocess.check_output(['git','show',rev+':experiments/'+name]).decode()
+    raw = (here/name).read_bytes()
+    assert sha256(raw).hexdigest() == pinned[name]
+    return raw.decode()
 
 
 pairs = verified(ledger,'61ef598949fd2ba1bf3dacbc674aa67f7cd0dfe9d4046959bfd87bea0fb45c8b')
