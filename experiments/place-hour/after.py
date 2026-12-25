@@ -1,7 +1,8 @@
-"""Two looks after the score, without a vote.
+"""Three looks after the score, without a vote.
 
     python3 after.py power     how often the planned test finds a shared way that is only as strong as the pairs turned out
-    python3 after.py common    drifts of whole tracks, as in hour.py, beside drifts over the time both whales are heard, as published"""
+    python3 after.py common    drifts of whole tracks, as in hour.py, beside drifts over the time both whales are heard, as published
+    python3 after.py tide      the strangers of the same hour, split by the lunar tide. After a remark of @solucas1 on #3007"""
 import sys
 
 import numpy as np
@@ -44,9 +45,22 @@ def common(group):
     print(f"{group:9s} {len(P):5d} pairs: whole tracks {a:+.2f}, common time {b:+.2f}, more by {b - a:+.2f} ({q[0]:+.2f} to {q[1]:+.2f}, not widened)")
 
 
+def tide(group):
+    d, P = T.load(group)
+    Q, moon = T.strangers(d, P), 12.4206                                              # h, the main lunar tide
+    late = abs((d[3][Q[:, 2]] - d[3][Q[:, 1]] + moon / 2) % moon - moon / 2)          # h between the two in the course of that tide
+    for name, q in (("all, as planned", Q), ("within 1.5 h of the same tide", Q[late <= 1.5]), ("within 1.5 h of the opposite tide", Q[late >= moon / 2 - 1.5])):
+        t = T.Test(d, P, q).widen(d[5])
+        v, r = t.score(d[5], 10000)
+        print(f"{group:13s} {name:34s} " + "   ".join(f"{k} {a:+.2f} ({l:+.2f} to {h:+.2f})" for k, a, (l, h) in zip(("pairs", "strangers", "more by"), v, r)) + f"   {len(t.pairs)} pairs")
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "power":
         power()
+    elif sys.argv[1] == "tide":
+        for group in ("entrance", "inside,south"):
+            tide(group)
     else:
         for group in ("inside", "south", "entrance"):
             common(group)
