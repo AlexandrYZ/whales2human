@@ -9,7 +9,7 @@ rub=L('rub',sys.argv[1]); rows=rub.read(sys.argv[2]); runs,_=rub.runs_of(rows)
 def info(rs):
     big=[r for r in rs if 0<r['g'].sum()<len(r['g']) and len(r['g'])>2]
     return len(big), sum((np.diff(r['t'])<=60).sum() for r in big), sum(0<r['g'].sum()<len(r['g']) for r in rs)
-print('real runs>=3 touches with both givers, scored steps in them, runs with both givers',info(runs))
+print('real runs>=3 touches with both givers, scored steps in them, runs with both givers',tuple(map(int,info(runs))))
 for sp in (4,1,.5,.3):
   for a in (0,.2,.3):
     rng=np.random.default_rng(9); z=np.array([info(rub.makeup(runs,rng,answer=a,spread=sp)) for _ in range(1000)])
