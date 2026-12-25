@@ -54380,7 +54380,7 @@ Expect `chances  191 days 20  started 0.115  expected 0.107` and `VERDICT NO`. T
 
 [Result](../theories/failed/svalbard-clock.md) · [plan](svalbard-clock/plan.md) · [program](svalbard-clock/score.py), [output](svalbard-clock/result.json) · [made-up tables](svalbard-clock/made_up.py), [error rates](svalbard-clock/error-rates.txt) · [second program](svalbard-clock/second.py), [output](svalbard-clock/second.txt) · [after the score](svalbard-clock/after.py), [output](svalbard-clock/after.txt) · [one row per day](svalbard-clock/days.csv). Python 3 with NumPy and SciPy.
 
-The input is `sperm_whale_vocal_presence_all_locations.xlsx` (5.6 MB) of [SNEW](../SOURCES.md#snew-svalbard-hours-with-sperm-whales), kept outside the repository. SHA-256 `b35de706a4ab89019afe37ff5c33139ce856267e5fbae0b97d6b21575196da4f`.
+The input is `sperm_whale_vocal_presence_all_locations.xlsx` (5.6 MB) of [SNEW](../SOURCES.md#snew-svalbard-hours-with-sperm-whales), kept outside the repository. SHA-256 `b35de706a4ab89019afe37ff5c33139ce856267e5fbae0b97d6b21575196da4f`. [inputs.sha256](svalbard-clock/inputs.sha256) also lists the Alaska rows behind the made-up tables and the appendix and two figures of the paper, which we read after the score.
 
 ```sh
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
@@ -54390,7 +54390,8 @@ python3 -I $E/score.py $X
 python3 -I $E/second.py $X
 python3 -I $E/after.py $X days.csv
 python3 -I $E/hours.py $X > hours.csv
-python3 -I $E/made_up.py hours.csv experiments/killer-whale-visits/hourly rates 101 600
+python3 -I $E/made_up.py hours.csv experiments/killer-whale-visits/hourly rates 101 600     # first half of error-rates.txt
+python3 -I $E/made_up.py hours.csv experiments/killer-whale-visits/hourly rates 102 600     # second half; the page gives the mean of both
 ```
 
 Expect `"odds ratio": 0.5876637093367132` first and `"reading": "Reversed: heard more around midnight while day and night alternate."`. The score takes seconds, the made-up tables some minutes. Fixed seeds, no manual step. `days.csv` is enough to recompute the main number without the download.

@@ -1,12 +1,12 @@
-# T-NEW · West of Svalbard, sperm whales are heard more by day
+# T-NEW · West of Svalbard, sperm whales are not heard more by day on the same date
 
 **The prediction failed, and the sign points the other way.** A 2024 paper compared the hours by eye. It read that, while day and night alternate, "most detections occurred during daylight" at its site west of Svalbard. We asked the same table a stricter question: on the **same date**, are whales heard more in the half of the day around noon than in the half around midnight? They were heard less, in 318 of 2,607 hours around noon and 400 of 2,610 around midnight. The odds ratio is **0.59 (0.39 to 0.89)**, p = .016.
 
-**Why the count pointed to daylight.** 51% of the hours with whales were sunlit, but so were 48% of all hours recorded. Whales were also heard most in September 2016, when the sun was still up more than half of the time. Had every date been even round the clock, 389 of the 718 hours with whales would have been sunlit. 364 were. The published count is right. It is not a sign of a daily habit.
+**Why the count pointed to daylight.** 51% of the hours with whales were sunlit, but so were 48% of all hours recorded, or 46% without the spring days, when no whale was heard. Whales were also heard most in September 2016, when the sun was still up more than half of the time. Had every date been even round the clock, 389 of the 718 hours with whales would have been sunlit. 364 were. The published share in daylight is right. It is not a sign of a daily habit.
 
-**How far to trust it.** Two autumns, each with its own recorder, 23 km apart, and 19 visits (24 hours without whales end a visit). The first autumn carries it (0.50). The second alone could go either way (0.86, 0.36 to 2.10). Year, place and recorder cannot be told apart. The program behind the table also finds only about two thirds of the hours with whales, and we found no check of whether it finds as many around noon as around midnight. So we do not say that Arctic sperm whales prefer the night. We say that this record gives no reason to expect them by day. Taken together, the two years do not fit twice the odds by day.
+**How far to trust it.** Two autumns, each with its own recorder, 23 km apart, and 19 visits (24 hours without whales end a visit, a rule that stood in the program before the score but not in the text of the plan). The first autumn carries it (0.50). The second alone could go either way (0.86, 0.36 to 2.10). Split by sunlight, as in the paper, instead of by noon and midnight, the sign is the same but the range includes 1 (0.67, 0.42 to 1.07). Year, place and recorder cannot be told apart. The program behind the table also finds only about two thirds of the hours with whales, and we found no check of whether it finds as many around noon as around midnight. So we do not say that Arctic sperm whales prefer the night. We say that this record gives no reason to expect more of them by day than by night. Taken together, the two years do not fit twice the odds by day.
 
-@GusevV1987 with Claude Code (Claude Opus 5.6) · PR number to be filled in · 25 December 2026 · [Plan](../../experiments/svalbard-clock/plan.md) · [Output](../../experiments/svalbard-clock/result.json) · [Second program](../../experiments/svalbard-clock/second.txt) · [After the score](../../experiments/svalbard-clock/after.txt) · [Commands](../../experiments/README.md#t-new-svalbard-clock)
+@GusevV1987 with Claude Code (Claude Opus 5.6) · PR number to be filled in · 25 December 2026 · [Plan](../../experiments/svalbard-clock/plan.md) · [Output](../../experiments/svalbard-clock/result.json) · [Second program](../../experiments/svalbard-clock/second.txt) · [After the score](../../experiments/svalbard-clock/after.txt) · [Commands](../../experiments/README.md#t-new-svalbard-clock) · [Checksums](../../experiments/svalbard-clock/inputs.sha256)
 
 **The plan was fixed in private.** It was committed on the owner's computer before the score and was not public, which is weaker than a public plan. [Commits and times](#the-plan-and-what-changed).
 
@@ -51,6 +51,7 @@ The dip is shallow: 318 hours with whales around noon, 359 due, 11% fewer. It lo
 
 **Chosen after the score** ([program](../../experiments/svalbard-clock/after.py), [output](../../experiments/svalbard-clock/after.txt)).
 
+- All numbers "due if every date were even" (389, 359, 90 and 58) and the table in steps of three hours. They explain the result and decide nothing.
 - Noon and midnight swapped at random in each block: p = .017. In 17 blocks whales were heard less around noon, in 7 more, in one equally.
 - Without each of the 19 visits in turn: 0.52 to 0.64, upper end up to 0.999. Two visits hold 415 of the 718 hours with whales, so few animals may stand behind this.
 - Whole visits as units instead of four-day blocks: 0.39 to 0.88.
@@ -73,7 +74,7 @@ The paper calls an hour night when the sun is below −24° and reports few dete
 
 **That was too simple.** After the score we opened the paper's figure 6. It shows about 11% night at both places. A limit of −12° would give 10% and 16% in the table, −24° gives none, so the figure was probably drawn with another limit than the one printed. We cannot tell which.
 
-It does not rescue the pattern. Below −12° whales were heard in 72 hours at Eastern Fram Strait, and 58 were due if every date were even. Few hours with whales are dark there because few hours are dark, 14% of those recorded.
+It does not rescue the pattern. Below −12° whales were heard in 72 hours at Eastern Fram Strait, and 58 were due if every date were even. Below −18° it was 11 heard and 11 due. Few hours with whales are dark there because few hours are dark, 14% of those recorded.
 
 ## What else changes between noon and midnight
 
@@ -90,7 +91,7 @@ It does not rescue the pattern. Below −12° whales were heard in 72 hours at E
 
 Clicks are also not a count of whales. A single recorder cannot tell how many there were, who they were, or whether they hunted.
 
-**Elsewhere** whales are heard mostly by day in the [Antarctic in ice-free months](https://doi.org/10.1038/s41598-018-23752-1), and in the Ross Sea [more by day at one place with no clear difference at another](https://doi.org/10.3389/frsen.2023.940627). Around two sub-Antarctic islands they were heard [more at night](https://doi.org/10.1016/j.marenvres.2025.107805), and that abstract names wind noise as a likely mask. Over many Pacific recorders they were heard [slightly more at night](https://doi.org/10.3354/esr00960) (cited in [T-2636](pacific-pace-hour.md)). Another study [near Svalbard](https://doi.org/10.1121/10.0039060) heard them all year, and its abstract names no daily pattern. We know these five only from abstracts, short extracts and that page. In this project, slow click trains off Monterey showed [no confirmed difference by night](monterey-night.md). [#2802](https://github.com/DenisSergeevitch/whales2human/pull/2802) (open) finds a short quiet time before sunrise in the Gulf of Mexico. Our halves of the day are too coarse to see such a hole.
+**Elsewhere** whales are heard mostly by day in the [Antarctic in ice-free months](https://doi.org/10.1038/s41598-018-23752-1), and in the Ross Sea [more by day at one place with no clear difference at another](https://doi.org/10.3389/frsen.2023.940627). Around two sub-Antarctic islands they were heard [more at night](https://doi.org/10.1016/j.marenvres.2025.107805), and that abstract names wind noise as a possible mask. Over many Pacific recorders they were heard [slightly more at night](https://doi.org/10.3354/esr00960) (cited in [T-2636](pacific-pace-hour.md)). Another study [near Svalbard](https://doi.org/10.1121/10.0039060) heard them all year, and its abstract names no daily pattern. We know these five only from abstracts, short extracts and that page. In this project, slow click trains off Monterey showed [no confirmed difference by night](monterey-night.md). [#2802](https://github.com/DenisSergeevitch/whales2human/pull/2802) (open) finds a short quiet time before sunrise in the Gulf of Mexico. Our halves of the day are too coarse to see such a hole.
 
 ## The plan and what changed
 
@@ -105,7 +106,7 @@ The scoring program did not change after the first commit. SHA-256 `8e29aae53bde
 
 ## What would settle it
 
-**The sound is public.** The Alfred Wegener Institute has released the recordings behind this table, [2016/17](https://doi.org/10.1594/PANGAEA.956286) and [2018/19](https://doi.org/10.1594/PANGAEA.967551), about 11.6 GB a day. So the noise and the missed whales of each hour can be checked in the very autumn that carries the result. The authors' own hand count of September 2016, set beside the table by hour of day, would show at once whether the program misses more whales around noon. We did not find that count in the archive.
+**The sound is public.** The Alfred Wegener Institute has released the recordings behind this table, [2016/17](https://doi.org/10.1594/PANGAEA.956286) and [2018/19](https://doi.org/10.1594/PANGAEA.967551), about 11.6 GB a day. The paper itself cites the first of them. We overlooked that until after the score. So the noise and the missed whales of each hour can be checked in the very autumn that carries the result. The authors' own hand count of September 2016, set beside the table by hour of day, would show at once whether the program misses more whales around noon. We did not find that count in the archive.
 
 **So are later years nearby:** [2019/20](https://doi.org/10.1594/PANGAEA.967512), [2020/21](https://doi.org/10.1594/PANGAEA.967475), and two recorders of 2022/23 ([one](https://doi.org/10.1594/PANGAEA.986815), [two](https://doi.org/10.1594/PANGAEA.997273)). One of 2022/23 (two) stands at the site of our first recorder and 2020/21 at the site of our second, both at about 300 m depth instead of 808 and 836 m. That can separate year from place. We found them after the score and have not opened any sound. Someone must first search them for clicks, in the first ten minutes of each hour. Then score them the same way, with a public plan that names the midnight half as the one expected to have more.
 
