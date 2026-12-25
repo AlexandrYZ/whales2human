@@ -11,6 +11,10 @@ stayed in the band. The two definitions cannot be used interchangeably.
 [Plan before matching](../../experiments/click-descent-lag/plan.md) d8bcab145 ·
 [post hoc checks](../../experiments/click-descent-lag/notes.md).
 
+The [listener guide](../current/listener-summary.md) asks whether a
+companion's last click predicts the end of another whale's hunt. This
+check concerns which pairs enter that comparison.
+
 ## Which pairs change?
 
 Use all retained search runs on the five Dominica dates in T-1799.
