@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""A second program for the planned score, written from plan.md. It shares no code with visitors.py and needs no numpy.
+"""A second program for the planned score, written from plan.md and one rule of visitors.py (trip numbers are also joined
+if fewer than 30 days would be left above them). It copies no code from visitors.py and needs no numpy. check_review.py was written from the plan alone.
   python3 -I check.py MONICET_DIR FUTURISMO_DIR"""
 import csv, sys
 from datetime import date, datetime, timedelta

@@ -39,7 +39,7 @@ print('1. The zero point'); t = v.table(S, A)[0]; b = v.table(S, A, True)[0]; x,
 say('as planned, expected numbers raised by 3.5%', t, b); z = v.ZERO; v.ZERO = 1.0; both('not raised'); v.ZERO = z
 for own in (False, True):
     F = fakes(2000, own); d = F[:, 0] - F[:, 1]
-    print(f'  2,000 made-up sets{", only days with the same class of before" if own else ""}: mean missing {F[:, 0].mean():+.3f}, sd {F[:, 0].std():.3f}, mirror {F[:, 1].mean():+.3f}; at least as much missing as seen {np.mean(F[:, 0] >= x):.3f}; at least as far from their mean on either side {np.mean(abs(F[:, 0] - F[:, 0].mean()) >= abs(x - F[:, 0].mean())):.3f}; after minus mirror at least as large {np.mean(d >= x - m):.3f}')
+    print(f'  2,000 made-up sets{", only days with the same class of before" if own else ""}: mean missing {F[:, 0].mean():+.3f}, sd {F[:, 0].std():.3f}, mirror {F[:, 1].mean():+.3f}{' (not meaningful: these days were picked for having sperm whales in the same three days)' if own else ''}; at least as much missing as seen {np.mean(F[:, 0] >= x):.3f}; at least as far from their mean on either side {np.mean(abs(F[:, 0] - F[:, 0].mean()) >= abs(x - F[:, 0].mean())):.3f}; after minus mirror at least as large {np.mean(d >= x - m):.3f}{' (not meaningful either)' if own else ''}')
 print('2. Other settings')
 for name, val in (('NEAR, FAR = 7, 21', (7, 21)), ('NEAR, FAR = 7, 45', (7, 45)), ('NEAR, FAR = 7, 60', (7, 60)), ('NEAR, FAR = 10, 30', (10, 30))): v.NEAR, v.FAR = val; both(name)
 v.NEAR, v.FAR = 7, 30
