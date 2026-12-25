@@ -20,6 +20,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-1984 · Broken click matches](paired-dive.md) needs comparable movement histories and verified arrivals on new dives.
 
+[T-3110 · Can we recover every emitter in a crowded mixture?](multi-split.md)
+
 For T01, check the [blinded inventory proposal](paired-data.md) before requesting new paired records. The [six paired-descent cases](paired-descent-sources.md) agree within the broader agreement between overlapping annotation exports.
 
 | Track | What a new contributor could bring |
