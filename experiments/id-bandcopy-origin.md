@@ -35,10 +35,12 @@ The repeated comparisons share outcomes and one deployment. The original example
 
 ## Reproduction
 
-Use the S07 and S19A inputs and the transfer scripts from 0d3f9af13 in the second directory. The [script](id_bandcopy_origin.py) verifies the files and regenerates the original panel in temporary storage.
+Use the S07 and S19A inputs and the transfer scripts from 3eeb18e32 in the second directory. The [script](id_bandcopy_origin.py) verifies the files and regenerates the original panel in temporary storage.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/env/bin/python -IB experiments/id_bandcopy_origin.py ../inputs ../research-id-bandnull/experiments
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_bandcopy_origin.py ../inputs experiments
 ```
 
 [Source comparisons](id-bandcopy-origin-sources.csv) include counts and matched outcomes. Blank omit means all eligible episodes. [Summary](id-bandcopy-origin-summary.csv) reports differences as alternate minus original in fractional units. Below and above compare limits to the original ceiling and other metrics to zero.
+
+[Plan](id-bandcopy-origin-plan.md) · [Input manifest](stereo-caller-label.sha256). Credit to DSWP, Paradise et al. for S07 and Assayag et al. for S19A. Exploratory check by @alitsvin with Codex.

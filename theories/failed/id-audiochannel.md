@@ -27,3 +27,5 @@ Exploratory analysis of reused recordings. Related work [#1399](https://github.c
 [Transfer to 45 disjoint pairs](../../experiments/id-bandnull-transfer.md) reduces the rejection rate among previously accepted sums from 94.3% on one pair to 44.21% with equal episode weighting. Correct solo offers fall by 7.59%. [A shifted copy](../../experiments/id-bandcopy-residual.md) can trigger the veto even with a single donor. Both checks reuse one day.
 
 [Fixing the limit from the original pair](../../experiments/id-bandnull-frozen.md) removes 79.93% of prior mixture offers at a cost of 27.64% of correct solo offers. [Equalizing local calibration size](../../experiments/id-bandcopy-size.md) changes the difference between rejection rates by only 0.30 percentage points. Neither test establishes a field operating point.
+
+[Counting distinct clicks](../../experiments/id-bandnull-solos.md) reduces 31 repeated mistakes to five. At equal coverage, the advantage over normalized correlation turns on one click. [Rotating the calibration pair](../../experiments/id-bandcopy-origin.md) reduces the rejection gap for all 45 alternatives on their matched test episodes.
