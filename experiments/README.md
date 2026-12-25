@@ -54137,6 +54137,8 @@ Expect `MAIN all heard, 5 minutes  days 18 against 65  rate x 1.20 (0.90 to 1.61
 
 The full chain reads about 2.6 GB from the public archive, takes over an hour and needs `ffmpeg`. The commands are in the [plan](quake-silence/plan.md#commands). `CAT` is a folder with the four earthquake tables, `WORK` an empty folder outside the repository. `later.py plant` and `later.py loudest` read the sound too. `python3 -I $E/files.py WORK`, after `quake.py index`, writes the list of files again. It reads only their heads, about a minute, and prints [files.txt](quake-silence/files.txt).
 
+[T-2912 · Can rejecting delayed replicas rescue both labelled edges on masked mixtures?](blind-replica-test/README.md) · [Result](../theories/current/blind-replica-test.md)
+
 ## Who calls
 
 [T-2555](../theories/current/who-calls.md) · [plan](who-calls/plan.md) · [program](who-calls/score.py), [made-up trials](who-calls/synthetic.txt), [output](who-calls/output.txt) · [after the score](who-calls/posthoc.py), [output](who-calls/posthoc.txt) · [second count](who-calls/check.py), [output](who-calls/check.txt) · [review recount](who-calls/check_review.py), [output](who-calls/check_review.txt). Python 3.11 or newer, standard library only. Input: the source data of [S2555K](../SOURCES.md#s2555k-dolphin-alliance-playbacks).
