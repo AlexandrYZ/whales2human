@@ -2,7 +2,7 @@
 
 [Hunting whales share a depth for an hour or two](../../discoveries/shared-hour.md) at Blake Escarpment. That page says what would refute it: whales an hour apart at another site, too far away to be one animal, that are no more alike than whales of other days. **We ran that test for depth at two other sites. It is undecided.** Only 84 whales have a partner far enough away, on 16 station-days.
 
-@cheack with Claude Code · 2026-12-25 · [Plan, public before the score](plan.md) · Published table, no audio
+@cheack with Claude Code · 2026-12-25 · [#3108](https://github.com/DenisSergeevitch/whales2human/pull/3108) · [Plan, public before the score](plan.md) · Published table, no audio
 
 ## Planned result
 
