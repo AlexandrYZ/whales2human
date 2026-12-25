@@ -1,0 +1,120 @@
+"""Checks chosen AFTER the score. They explain the result and decide nothing.
+
+    python3 -I after.py presence.xlsx > after.txt"""
+import os, sys
+import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import score
+
+table, _ = score.read(sys.argv[1])
+c = score.lay_out(table, score.MAIN)
+rng = np.random.default_rng(score.SEED)
+NAME = {0: 'day and night', 1: 'midnight sun', 2: 'polar night'}
+show = lambda r: ('%.2f (%.2f to %.2f), p = %.3f, %d days, %d blocks' % (r['odds ratio'], r['low'], r['high'], r['p'],
+                  r['days that count'], r['blocks that count'])) if 'odds ratio' in r else 'abstain, %d blocks' % r.get('blocks that count', 0)
+
+
+def even(q, inside):
+    """Heard hours inside, and the number due if every date's heard hours were spread evenly over its recorded hours."""
+    d = np.unique(q['deployment'] * 10 ** 6 + q['day'], return_inverse=True)[1]
+    share = np.bincount(d, inside.astype(float)) / np.bincount(d)
+    return int(q['heard'][inside].sum()), float((np.bincount(d, q['heard']) * share).sum())
+
+
+def halves(q):
+    """The two sums of the odds ratio for each block, as in score.odds."""
+    x, into = q['heard'] > 0, (q['solar'] >= 6) & (q['solar'] < 18)
+    _, at, d = np.unique(q['deployment'] * 10 ** 6 + q['day'], return_index=True, return_inverse=True)
+    a, b, e, f = (np.bincount(d, w.astype(float)) for w in (into & x, into & ~x, ~into & x, ~into & ~x))
+    k = score.blocks_of(q)[at]
+    A, B = np.bincount(k, a * f / (a + b + e + f)), np.bincount(k, b * e / (a + b + e + f))
+    return A[A + B > 0], B[A + B > 0]
+
+
+print('1. Daylight by count, by rate and by date, day and night season')
+q = score.pick(c, c['season'] == 0)
+up = q['height'] > 0
+print('   heard with the sun up %d of %d hours heard (%.1f%%); recorded with the sun up %d of %d (%.1f%%)' % (
+    q['heard'][up].sum(), q['heard'].sum(), 100 * q['heard'][up].sum() / q['heard'].sum(), up.sum(), len(up), 100 * up.mean()))
+print('   heard in %.1f%% of sunlit hours and %.1f%% of the others' % (100 * q['heard'][up].mean(), 100 * q['heard'][~up].mean()))
+print('   with the sun up %d, due if each date were even round the clock %.0f' % even(q, up))
+print('   noon half %d, due %.0f' % even(q, (q['solar'] >= 6) & (q['solar'] < 18)))
+
+print('2. Autumn by half month: hours heard, noon half and midnight half, days with weight')
+date = np.datetime64('1899-12-30', 'D') + q['day'].astype('timedelta64[D]')
+half = np.array(['%s-%s' % (str(x)[:7], 'a' if int(str(x)[8:]) < 16 else 'b') for x in np.unique(date)])[np.unique(date, return_inverse=True)[1]]
+noon = (q['solar'] >= 6) & (q['solar'] < 18)
+for m in np.unique(half):
+    k = half == m
+    if q['heard'][k].sum():
+        r = score.odds(score.pick(q, k))
+        print('   %s: %3d and %3d of %3d and %3d recorded; sun up %.0f%% of the time; %d days' % (
+            m, q['heard'][k & noon].sum(), q['heard'][k & ~noon].sum(), (k & noon).sum(), (k & ~noon).sum(), 100 * up[k].mean(), r['days that count']))
+
+print('3. How firm is the reversal?')
+for s in (0, 1, 2):
+    A, B = halves(score.pick(c, c['season'] == s))
+    seen = abs(np.log(A.sum() / B.sum()))
+    turn = rng.random((99999, len(A))) < .5
+    P, Q = np.where(turn, A, B).sum(1), np.where(turn, B, A).sum(1)
+    print('   %s: noon and midnight swapped at random in each block, p = %.3f; blocks with fewer / more around noon %d / %d'
+          % (NAME[s], (1 + (np.abs(np.log(P / Q)) >= seen - 1e-12).sum()) / 100000, (A < B).sum(), (A > B).sum()))
+t = q['utc'][q['heard'] > 0]
+visit = np.zeros(len(q['utc']), int)
+starts = t[np.concatenate([[True], np.diff(t) > 24])]
+visit = np.searchsorted(starts, q['utc'], 'right')
+out = []
+for v in np.unique(visit[q['heard'] > 0]):
+    k = ~((visit == v) & (q['heard'] > 0))
+    w = {a: b.copy() for a, b in q.items()}
+    w['heard'][~k] = 0
+    out.append((score.odds(w), int((~k).sum()), str(np.datetime64('1899-12-30T00') + np.timedelta64(int(starts[v - 1]), 'h'))))
+out.sort(key=lambda r: r[0]['odds ratio'])
+print('   leaving out one visit of %d (heard hours of the visit set to not heard):' % len(out))
+for r, n, day in (out[0], out[-1]):
+    print('      without the visit from %s, %d hours: %s' % (day, n, show(r)))
+print('      highest upper end %.3f; visits with more than 24 heard hours %d' % (max(r[0]['high'] for r in out), sum(n > 24 for _, n, _ in out)))
+
+print('4. All seasons and sites together, noon half against midnight half')
+for site in score.SITES:
+    w = score.lay_out(table, site)
+    for s in (0, 1, 2):
+        print('   %s, %s: %s' % (site, NAME[s], show(score.odds(score.pick(w, w['season'] == s)))))
+print('   Eastern Fram Strait, whole record:', show(score.odds(c)))
+
+print('5. The class "night" of the paper, opened after the score: figure 6 shows 11% night, 39% twilight, 50% day at Eastern Fram Strait')
+print('   and 11%, 59%, 30% at Atwain (read from the picture). The text gives -24 degrees as the limit of night.')
+for site in (score.MAIN, 'Atwain'):
+    w = score.lay_out(table, site)
+    w = score.pick(w, w['season'] == 0)
+    x, e = w['heard'] > 0, w['height']
+    for limit in (-24, -18, -12):
+        print('   %s, below %d: %d of %d heard hours (%.0f%%), %.1f%% of recorded hours; due if each date were even %.0f; sun up %.0f%%' % (
+            site, limit, (e[x] < limit).sum(), x.sum(), 100 * (e[x] < limit).mean(), 100 * (e < limit).mean(), even(w, e < limit)[1],
+            100 * (e[x] > 0).mean()))
+
+print('6. The clock at Eastern Fram Strait, solar time, three hours at a time: hours heard, and due if each date were even round the clock')
+for name, code in (('day and night', 0), ('polar night', 2), ('midnight sun', 1)):
+    w = score.lay_out(table, score.MAIN)
+    w = score.pick(w, w['season'] == code)
+    for years, part in (('both', w), ('first', score.pick(w, w['deployment'] == 0)), ('second', score.pick(w, w['deployment'] == 1))):
+        if years != 'both' and code:
+            continue
+        cells = []
+        for start in range(0, 24, 3):
+            inside = (part['solar'] >= start) & (part['solar'] < start + 3)
+            cells.append('%d-%d h %d (%.0f)' % (start, start + 3, part['heard'][inside].sum(), even(part, inside)[1]))
+        print('   %s, %s: %s' % (name, dict(both='both recorder-years', first='first', second='second')[years], ' · '.join(cells)))
+
+if len(sys.argv) > 2:                       # one row per solar day of Eastern Fram Strait, enough to recompute the main number
+    w = score.lay_out(table, score.MAIN)
+    noon = (w['solar'] >= 6) & (w['solar'] < 18)
+    key = np.unique(np.stack([w['deployment'], w['day']]), axis=1).T
+    with open(sys.argv[2], 'w') as out:
+        out.write('recorder_year,solar_day,season,block,noon_heard,noon_recorded,midnight_heard,midnight_recorded\n')
+        for n, day in key:
+            on = (w['deployment'] == n) & (w['day'] == day)
+            i = np.flatnonzero(on)[0]
+            out.write('%d,%s,%s,%d,%d,%d,%d,%d\n' % (
+                n + 1, (score.EPOCH + score.dt.timedelta(days=int(day))).date(), ('day and night', 'midnight sun', 'polar night')[w['season'][i]],
+                w['run'][i] * 1000 + w['offset'][i] // 4, w['heard'][on & noon].sum(), (on & noon).sum(), w['heard'][on & ~noon].sum(), (on & ~noon).sum()))

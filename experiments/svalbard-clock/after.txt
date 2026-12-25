@@ -1,0 +1,48 @@
+1. Daylight by count, by rate and by date, day and night season
+   heard with the sun up 364 of 718 hours heard (50.7%); recorded with the sun up 2530 of 5217 (48.5%)
+   heard in 14.4% of sunlit hours and 13.2% of the others
+   with the sun up 364, due if each date were even round the clock 389
+   noon half 318, due 359
+2. Autumn by half month: hours heard, noon half and midnight half, days with weight
+   2016-08-b:  29 and  40 of  96 and  96 recorded; sun up 84% of the time; 6 days
+   2016-09-a:  87 and  89 of 180 and 180 recorded; sun up 66% of the time; 15 days
+   2016-09-b:  87 and 109 of 180 and 180 recorded; sun up 49% of the time; 12 days
+   2016-10-a:  34 and  64 of 180 and 180 recorded; sun up 31% of the time; 12 days
+   2016-10-b:   1 and  11 of  72 and  72 recorded; sun up 12% of the time; 3 days
+   2018-09-a:  37 and  41 of  87 and  90 recorded; sun up 62% of the time; 8 days
+   2018-09-b:  21 and  26 of 180 and 180 recorded; sun up 50% of the time; 8 days
+   2018-10-a:  12 and   9 of 180 and 180 recorded; sun up 31% of the time; 6 days
+   2018-10-b:  10 and  11 of  72 and  72 recorded; sun up 12% of the time; 4 days
+3. How firm is the reversal?
+   day and night: noon and midnight swapped at random in each block, p = 0.017; blocks with fewer / more around noon 17 / 7
+   midnight sun: noon and midnight swapped at random in each block, p = 0.683; blocks with fewer / more around noon 15 / 11
+   polar night: noon and midnight swapped at random in each block, p = 0.406; blocks with fewer / more around noon 25 / 15
+   leaving out one visit of 19 (heard hours of the visit set to not heard):
+      without the visit from 2016-08-29T17, 247 hours: 0.52 (0.31 to 0.88), p = 0.019, 53 days, 20 blocks
+      without the visit from 2016-10-02T10, 90 hours: 0.64 (0.42 to 0.98), p = 0.041, 64 days, 22 blocks
+      highest upper end 0.999; visits with more than 24 heard hours 6
+4. All seasons and sites together, noon half against midnight half
+   Eastern_Fram_Strait, day and night: 0.59 (0.39 to 0.89), p = 0.016, 74 days, 25 blocks
+   Eastern_Fram_Strait, midnight sun: 0.89 (0.52 to 1.53), p = 0.655, 61 days, 26 blocks
+   Eastern_Fram_Strait, polar night: 0.86 (0.61 to 1.22), p = 0.384, 95 days, 42 blocks
+   Atwain, day and night: abstain, 7 blocks
+   Atwain, midnight sun: abstain, 1 blocks
+   Atwain, polar night: 0.24 (0.09 to 0.61), p = 0.010, 17 days, 12 blocks
+   Isfjorden, day and night: abstain, 3 blocks
+   Isfjorden, midnight sun: abstain, 1 blocks
+   Isfjorden, polar night: 0.81 (0.50 to 1.32), p = 0.379, 52 days, 19 blocks
+   Eastern Fram Strait, whole record: 0.77 (0.61 to 0.98), p = 0.033, 230 days, 93 blocks
+5. The class "night" of the paper, opened after the score: figure 6 shows 11% night, 39% twilight, 50% day at Eastern Fram Strait
+   and 11%, 59%, 30% at Atwain (read from the picture). The text gives -24 degrees as the limit of night.
+   Eastern_Fram_Strait, below -24: 0 of 718 heard hours (0%), 0.0% of recorded hours; due if each date were even 0; sun up 51%
+   Eastern_Fram_Strait, below -18: 11 of 718 heard hours (2%), 3.5% of recorded hours; due if each date were even 11; sun up 51%
+   Eastern_Fram_Strait, below -12: 72 of 718 heard hours (10%), 14.3% of recorded hours; due if each date were even 58; sun up 51%
+   Atwain, below -24: 0 of 70 heard hours (0%), 0.0% of recorded hours; due if each date were even 0; sun up 31%
+   Atwain, below -18: 0 of 70 heard hours (0%), 0.0% of recorded hours; due if each date were even 0; sun up 31%
+   Atwain, below -12: 11 of 70 heard hours (16%), 8.7% of recorded hours; due if each date were even 8; sun up 31%
+6. The clock at Eastern Fram Strait, solar time, three hours at a time: hours heard, and due if each date were even round the clock
+   day and night, both recorder-years: 0-3 h 106 (90) · 3-6 h 100 (90) · 6-9 h 83 (90) · 9-12 h 80 (90) · 12-15 h 79 (90) · 15-18 h 76 (90) · 18-21 h 100 (90) · 21-24 h 94 (90)
+   day and night, first: 0-3 h 82 (69) · 3-6 h 81 (69) · 6-9 h 63 (69) · 9-12 h 60 (69) · 12-15 h 57 (69) · 15-18 h 58 (69) · 18-21 h 75 (69) · 21-24 h 75 (69)
+   day and night, second: 0-3 h 24 (21) · 3-6 h 19 (21) · 6-9 h 20 (21) · 9-12 h 20 (21) · 12-15 h 22 (21) · 15-18 h 18 (21) · 18-21 h 25 (21) · 21-24 h 19 (21)
+   polar night, both recorder-years: 0-3 h 111 (111) · 3-6 h 109 (112) · 6-9 h 113 (112) · 9-12 h 100 (112) · 12-15 h 111 (112) · 15-18 h 108 (112) · 18-21 h 115 (112) · 21-24 h 127 (112)
+   midnight sun, both recorder-years: 0-3 h 65 (64) · 3-6 h 69 (64) · 6-9 h 61 (64) · 9-12 h 59 (64) · 12-15 h 67 (64) · 15-18 h 60 (64) · 18-21 h 69 (65) · 21-24 h 63 (65)
