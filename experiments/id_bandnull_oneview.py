@@ -8,16 +8,17 @@ from itertools import product
 from math import dist
 from pathlib import Path
 from statistics import mean
-import subprocess
 import sys
 
 here = Path(__file__).resolve().parent
 root, ledger = map(Path,sys.argv[1:])
-rev = '2794acc8757280c7b642428a311730963e8f1053'
+pinned = {'pulse_portability.py': '6103bd0803efbabf09cc2bc8ec9099e52b3e11047cd8ff545b9f47c948129f04', 'id-pairlabels-oneview.csv': '9dd75d9b6cef5be8b15e83a3087a5bba343767d86225f915d85c3d0a7875faef', 'id-pairlabels-summary.csv': '91a967ab5c0732625cddd54009c1d25b43aef3dd9f64a5c0ab71a1a6eb70f19a'}
 
 
 def source(name):
-    return subprocess.check_output(['git','show',rev+':experiments/'+name]).decode()
+    raw = (here/name).read_bytes()
+    assert sha256(raw).hexdigest() == pinned[name]
+    return raw.decode()
 
 
 def load(path,pin):
