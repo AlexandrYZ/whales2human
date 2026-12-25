@@ -47,3 +47,7 @@ Let D be hits for P minus hits for A. **Prediction under test** — at least hal
 - Give dates separately and omit each date in turn, including the largest. Treat the conclusion as sensitive if the half decision changes on deletion or under the strict screen. Use exact fractions for contrasts. Recount independently by class frequencies and inspect opposing cases from line numbers. No repeated-click confidence intervals or claims about new dates.
 
 Run `python -I experiments/count-roles/audit.py DATA` with the three files above in DATA. Include a `--cases` option to print each disagreement's source line numbers, both hits/misses and exclusions locally. A decisive new study would need localized callers in recordings with the same count choices in both directions and enough history to control for each caller's local repertoire.
+
+## After scoring · 25 December 2026
+
+The restored lead was 80, the rotation mean 72.87 and even the best shift 82. To check whether preserving cyclic order alone causes this narrow range, relax that constraint in a post hoc arithmetic bound. Keep the same groups, choices, role totals and answers. Assign the smaller choice to P first where Q chose it, next where Q chose neither, last where Q chose the larger. This maximizes D. Reverse that order for the minimum. Compare with the original 40-hit target and show the split of hits by which role, if any, offered five. No new forecast or changed decision rule.
