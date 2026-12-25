@@ -1,7 +1,5 @@
 # Reproduce the findings
 
-[T-3138 · Fourth-channel timing on Watkins tapes](id-bandcopy-master.md) · [Open question](../theories/current/id-masterpeak.md)
-
 [T-2846 · Watkins cross-pair ordinary track audit](watkins-track-crosscheck/README.md) · [Report](../theories/failed/watkins-track-crosscheck.md) · Full-match and [four-click prefix-only](watkins-track-crosscheck/README.md#four-click-prefix-follow-up) engineering gates failed on both main tapes; replay needs six pinned derived gzip tables only.
 
 [T-2873 · Peak spacing in paired recordings](../theories/failed/peak-spacing.md#replay) · [Plan](peak-spacing/plan.md) · [Results](peak-spacing/results.txt). Recount the 46 pairs with NumPy. Expect +0.2178 points and `retire`.
@@ -57,6 +55,10 @@ Expect eight tests and first overall row beginning
 `overall 102 49 42 23 60 19 0.285817316`, then eight reruns and
 `verdict retire`. Errors are in metres. Use the case header for the
 per-call columns and the summary header for the aggregate rows.
+
+## Watkins fourth-channel check
+
+[T-3138 · Fourth-channel timing on Watkins tapes](id-bandcopy-master.md) · [Open question](../theories/current/id-masterpeak.md)
 
 ## Paired horizon
 
