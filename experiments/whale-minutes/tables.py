@@ -1,7 +1,7 @@
 """From what listen.py kept to the tables, without any sound: python3 tables.py FILES.json OUT JOBS [CLICKS]
 
 Each of the five folders hours, recordings, whales, minutes and slow gets one file for each recorder. The columns are explained in tools/whale-minutes.md.
-With a folder CLICKS every single click is written there too, one Parquet file for each recorder (needs pyarrow)."""
+With a folder CLICKS every single click is written there too, one Parquet file for each recorder, and the background by the minute in noise.parquet (needs pyarrow)."""
 
 import gzip
 import json
@@ -104,7 +104,7 @@ def one(job):
         d, noise, back = z["d"], z["noise"], z["background"]
         whales = alone(listen.whales(d, cal, len(noise)))
         body = [pulses(z, t) for *_, t in whales]
-    noise = noise[np.isfinite(noise)]
+    noise_by_second, noise = noise, noise[np.isfinite(noise)]
     sound = np.median(back, 0) if len(back) else np.full(len(listen.OCTAVES), np.nan)
     out["recordings"].append(row(stamp, [len(noise), len(d), fit(d, cal), len(whales), middle(noise), *sound], [0, 0, 0, 0, 1] + [0] * len(sound)))
     trains = list(place.echoes(d[d[:, 8] < far.KHZ], cal)) if whales else []
@@ -129,7 +129,7 @@ def one(job):
         if len(c) >= 5:
             for v in slow.bouts(c[:, 0].astype(float), lander.azel(u, cal["up"])[0], c[:, 1], c[:, 9]):
                 out["slow"].append(row(stamp, [*v[:5], compass(v[5]), *v[6:]], [1, 1, 0, 2, 3, 1, 1, 2]))
-    return out, every_click(stamp, d, cal, whales)
+    return out, every_click(stamp, d, cal, whales), by_minute(stamp, noise_by_second, back)
 
 
 def every_click(stamp, d, cal, whales):
@@ -157,6 +157,19 @@ def every_click(stamp, d, cal, whales):
     }
 
 
+def by_minute(stamp, noise, back):
+    """The background of every full minute: where the clicks are, and in nine octaves"""
+    n = min(len(back), len(noise) // 60)
+    band = np.where(np.isfinite(noise[: 60 * n]), noise[: 60 * n], np.nan).reshape(n, 60)
+    with np.errstate(all="ignore"):
+        first = {
+            "recording": np.full(n, stamp),
+            "minute": np.arange(n, dtype="i2"),
+            "noise": np.nanmedian(band, 1).round(1).astype("f4") if n else np.zeros(0, "f4"),
+        }
+    return first | {f"hz{c:.0f}": back[:n, i].round(1).astype("f4") for i, c in enumerate(listen.OCTAVES)}
+
+
 def write(path, header, rows):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(gzip.compress("\n".join([",".join(header), *rows, ""]).encode(), 9, mtime=0))
@@ -167,7 +180,7 @@ if __name__ == "__main__":
         sys.exit(__doc__)
     lists, kept = json.loads(pathlib.Path(sys.argv[1]).read_text()), pathlib.Path(sys.argv[2])
     folder = pathlib.Path(sys.argv[4]) if len(sys.argv) == 5 else None
-    total = dict.fromkeys(COLUMNS, 0) | {"clicks": 0}
+    total, quiet = dict.fromkeys(COLUMNS, 0) | {"clicks": 0}, []
     with multiprocessing.Pool(int(sys.argv[3])) as pool:
         for r in listen.ARRAYS:
             take, leave = ([j for j in lists[k] if j[0] == r] for k in ("take", "leave"))
@@ -181,11 +194,12 @@ if __name__ == "__main__":
                     c[0] += 1
                     c[1] += listened
             every, clicks = {k: [] for k in COLUMNS} | {"hours": [f"{h},{a},{b}" for h, (a, b) in sorted(hours.items())]}, []
-            for out, c in pool.imap(one, jobs, chunksize=20):
+            for out, c, q in pool.imap(one, jobs, chunksize=20):
                 for k, rows in out.items():
                     every[k] += rows
                 if folder:
                     clicks.append(c)
+                    quiet.append({"recorder": np.full(len(q["minute"]), r)} | q)
             for k, rows in every.items():
                 write(OUT / k / f"{r}.csv.gz", COLUMNS[k], rows)
                 total[k] += len(rows)
@@ -207,4 +221,7 @@ if __name__ == "__main__":
                 ", ".join(f"{len(v)} {k}" for k, v in every.items() if k not in ("hours", "recordings")),
                 flush=True,
             )
+    if folder:
+        table = pa.table({k: np.concatenate([q[k] for q in quiet]) for k in quiet[0]})
+        pq.write_table(table, folder / "noise.parquet", compression="zstd", compression_level=9)
     print(total)

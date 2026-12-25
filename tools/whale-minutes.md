@@ -26,12 +26,14 @@ whales = table("whales")
 | `minutes` | such a whale in one minute | MINUTES |
 | `slow` | a row of five or more [slow clicks](../discoveries/slow-click-listeners.md) of a male | SLOW |
 
-Every folder has one file for each of the 32 recorders. [recorders.csv](../experiments/whale-minutes/recorders.csv) says where it lay. **Every single click** with its time and direction is too large for the repository. It is in RELEASE, and you can read a part of it from there without loading the rest:
+Every folder has one file for each of the 32 recorders. [recorders.csv](../experiments/whale-minutes/recorders.csv) says where it lay. **Every single click** with its time, direction, loudness and whale is too large for the repository. It is in RELEASE. You can read a part of it from there without loading the rest:
 
 ```python
 import duckdb
 duckdb.sql("select * from 'RELEASEURL/BLE2018-384.parquet' where recording = '20190416T010434Z' and not echo")
 ```
+
+`RELEASEURL/noise.parquet` has the background of every single minute, where the clicks are and in nine octaves, for example to find ships.
 
 ### Columns
 
@@ -61,6 +63,7 @@ duckdb.sql("select * from 'RELEASEURL/BLE2018-384.parquet' where recording = '20
 - **A whale is a direction.** Two whales closer than about 6 degrees count as one. In the crowds at Blake Escarpment that is most rows, see `uneven`. One that is silent for more than a minute or two, or comes back in the next recording, gets a new number. Never add up whales over recordings.
 - **No row does not mean no whale.** Clicks are beamed forward, so a whale that turns away disappears too. Noise hides faint ones: compare hours with a like background.
 - **The recordings are chosen.** @abarsegov listened to the first 45 seconds of every hour and took the hours with clicks. The folder `hours` shows which hours were left out.
+- **Not every open recorder is here.** These are the ones of [#2069](../theories/failed/start-stop.md). AEON has 15 more deployments inside the Gulf of Maine, 2021 to 2025, in the same archive (`aeon/audio/aeon2` to `aeon5-wib`). [#2233](../discoveries/gulf-course.md) used some.
 - **One evening is one group.** Whales of a day, and often of several days, belong together. Draw weeks, not whales.
 - **Places are rough.** With heights 1.5 degrees off, half of the made-up whales at up to three times the depth of the recorder are placed within 6% of their range and 20 m of their depth (recorder at 868 m), at five to six times within 11% and 43 m ([trial](../experiments/whale-minutes/trial.txt)). Layers of water bend the sound, which shifts all whales of a day the same way.
 - **Not the best place to look for codas.** The recordings were chosen for hunting clicks. Of the 26 coda-like runs that looked clear in [#1524](../theories/current/adeon-codas.md), 6 lie in them.
