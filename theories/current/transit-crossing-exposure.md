@@ -4,6 +4,8 @@ On the 501 dives of [T-2960](s429c-ascent-descent-pause-asymmetry.md), including
 
 @SeiOkami · [#3015](https://github.com/DenisSergeevitch/whales2human/pull/3015) · [Frozen plan](../../experiments/recheck-transit-crossing-exposure/plan.md) · [Replay](../../experiments/README.md#transit-depth-band-crossings)
 
+**Erratum (2026-12-25).** The first version of this page and the frozen plan misidentified the S429C region `GoM` as the Gulf of Maine. The tag list and [regional tag inventory](../../experiments/caller-ascent-plan.md) identify it as the Gulf of Mexico, including the [2002 SWSS trio](../../SOURCES.md#s174g-gulf-trio). The scorer used the original `GoM` code throughout.
+
 ## Same dives, different exposure
 
 In strict transit (depth at most 75% of the deepest listed click), the parent correction used successive detections with both endpoints inside the band. It discarded intervals with endpoints on either side of the boundary. The recheck holds all eligible dive pairs fixed and adds the part of each crossing interval inside the band under linear interpolation. The original full interval still determines whether the gap exceeds 2.5 seconds. In the bounds analysis, the two-in-band-endpoint terms stay fixed and the included time of each observed crossing interval can vary from zero to its whole duration.
@@ -20,7 +22,7 @@ These estimates average dives within tags and then weight tags equally. Equal-re
 | Azores | 28 | +9.84 → +11.23 | 28 | +4.00 → +11.81 |
 | Delaware | 6 | +3.89 → +4.89 | 6 | +4.69 → +4.65 |
 | Dominica | 31 | −0.34 → −0.13 | 31 | +0.12 → +0.06 |
-| Gulf of Maine | 19 | +1.87 → +2.73 | 21 | +0.65 → +2.35 |
+| Gulf of Mexico | 19 | +1.87 → +2.73 | 21 | +0.65 → +2.35 |
 | Kaikoura | 6 | +18.34 → +20.76 | 6 | +11.97 → +15.74 |
 | Mediterranean | 6 | +43.06 → +43.51 | 5 | +30.99 → +32.35 |
 | Norway | 9 | +11.31 → +12.17 | 8 | +14.94 → +16.53 |
