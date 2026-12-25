@@ -212,3 +212,18 @@ python3 -I quiet.py heard.csv LEVELS rules trials 1
 python3 -I quiet.py heard.csv LEVELS rules more 60 2
 python3 -I quiet.py heard.csv LEVELS rules score               # after the plan, with the two Septembers
 ```
+
+## Notes after the score, 25 December 2026
+
+The text above was not changed. The two Septembers were read after the plan was public (a192d9dbd), the score was run once with the programs of that commit. Answer: none of the four, the block rule prints *loss*. [Result page](../../theories/current/went-quiet.md).
+
+- `heard.csv` with both Septembers: 49,650 recordings, SHA-256 `59ece712bd88edb67a5e333f572c84eb97a1cdd9f204f1356b60327279909bc3`. One of the 49,651 recordings, the test of 29 July 2015, was not read.
+- With both Septembers in the table 167 moved dates are rich in whales, not 122. The score uses those.
+- Real clicks in the 104 recordings with sonar: [results/plant_real.txt](results/plant_real.txt), from [results/stamps_sonar.txt](results/stamps_sonar.txt).
+- **Chosen after the score:** everything in [after.py](after.py), and [check.py](check.py), the second count.
+
+```sh
+python3 -I finder.py plant names.json results/stamps_sonar.txt 20161122T071509 5
+python3 -I after.py heard.csv LEVELS rules
+python3 -I check.py CLICKS heard.csv LEVELS          # CLICKS: folder with 201609.npz and 201610.npz, one month a file
+```
