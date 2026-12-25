@@ -55465,3 +55465,6 @@ python3 -I $E/mates.py worlds 100 7 "halves 2 km apart,boat stays with a cluster
 
 Expect `mates 52.6, non-mates 46.4, difference +6.2 (-11.1 to +23.4)` and `VERDICT: no`. The made-up seas take over an hour in all, the rest some minutes. Their label "yes, beyond habit" in `worlds.txt` was renamed by hand before the score. `after.txt` and `check.txt` say "each pair one vote" in places: that is each pair of dives. Fixed seeds, no other manual step.
 
+## T-3071 · Guard rank at shared times
+
+[Report](../theories/failed/concurrent-guard-rank.md) · [Plan and input pins](recheck-concurrent-guard-rank/plan.md). Run `python -I experiments/recheck-concurrent-guard-rank/score.py` and `python -I experiments/recheck-concurrent-guard-rank/check.py` from the repository root. The audit certifies 12 fitted guard orders at the short decision from the same T-2877 exports. The second replay verifies the geometry by direct interval overlap.
