@@ -5133,6 +5133,60 @@ The [audio audit](../theories/current/annotation-coverage.md) uses the 47 [WhAM 
 python3 -I experiments/source_replay.py "$D/S01/sperm-whale-dialogues.csv"
 ```
 
+## Departure coverage
+
+Start with the [W02 control](../discoveries/dive.md#hold-earlier-movement-fixed).
+It uses the 45 local decisions and the standard library.
+
+```sh
+python3 -I experiments/dive_conditional.py
+```
+
+Expect 42 sound hits against 40.80 within tag and prior descent.
+Both forecasts score 43/45 with each date held out. We use the majority
+outcome in each training group. Ties use the descent flag. For probability
+estimates we use (long trips + 1) / (trips + 2). Empty joint groups use
+the movement group. We average squared errors within dates, then across dates.
+
+For [T01](../theories/failed/fast-departure.md), use the same S01 file
+and 12 W02 tags as above. Add the [S19A table](../SOURCES.md#s19a-retagged-deployment).
+We used Python 3.12.11, NumPy 2.4.6 and SciPy 1.15.3.
+
+```sh
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+.venv/bin/python -I experiments/departure.py "$D" --details
+```
+
+Expect **87** primary departures, **1 before** and **16 after**.
+The [independent count](departure-events.csv) uses zero-based samples and
+one flag per window. We counted fast and slower fifth clicks, fast fifth
+clicks from possible other voices (`other`) and first clicks at any tempo.
+We used sorted windows, consecutive runs and decimal times for the
+independent count. We compared all 87 rows after we selected the exits.
+The two calculations share recordings. An incorrect flag or exit stops the replay.
+
+Use `--details` for exit samples, exclusions, source rows and false alarms.
+Source rows count the header as row one. For the exploratory alerts we
+used the last 50 depth samples through click five on 10 Hz tags.
+We required 120 s of history and 360 s of follow-up. Expect 3/92 fast
+and 21/361 slower hits. The [plan](departure-plan.md) separates the
+original test from the later checks.
+
+For the additional checks, put all 23 S06 files in `$D/S06`. The
+[version 2 archive](https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2)
+includes the files in [inputs.sha256](inputs.sha256). Select the listed
+MAT files by name. The replay checks their hashes before use.
+
+```sh
+.venv/bin/python -I experiments/departure.py "$D" --extra --details
+```
+
+Expect 0 before and 7 after on 43 departures from the spent dates,
+apart from `sw133a`. The script reports both clocks for that tag.
+We used 12.5 Hz for `sw133b` and `sw134a`, and 10 Hz elsewhere.
+We applied W02 release limits where available and used file end elsewhere.
+
 ## Paired starts
 
 The [prior-history audit](w03-history-audit/README.md) replays W03 under S01
