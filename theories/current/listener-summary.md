@@ -35,6 +35,8 @@
 
 Most near companions hunt in the same minutes (+.39, [T-1351](hunt-together.md)) and often begin together. In 14 of 38 such starts the second whale had left the surface before either of the two clicked ([T-1362](first-click-cue.md)). Whales of one place and hour share [course, depth and pace](../../discoveries/shared-hour.md). So the others of an hour foretell a little of what one whale does, and no page shows that sound is the reason.
 
+On the reused T-2911 click records, the retrospective hunt-start flag gave 16 hits against 9.96 expected on 69 long-stay comparisons. Six hits remained, against 5.53 expected, when the recorded bout had to reach click 302 before the focal whale's next listed hunt click. The earlier marker remains plausible. [T-2911 availability audit](../failed/long-stay-cue-availability.md)
+
 ## How much a "no" is worth
 
 **A "no" excludes only what its interval leaves out, or what its page planted and found.** Of 49 failed whale tests on any question, drawn at random, at most about a third (35%) could have found an effect of plausible size ([T-1467](fair-chance.md)). Tests with a known or planted answer:
