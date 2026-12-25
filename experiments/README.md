@@ -57053,6 +57053,30 @@ python3 -I $E/synthetic.py "$D" 200        # the trials of the plan, about 45 mi
 
 Expect `lift  1.43  (1.23 to 1.66)` for near, `1.23  (1.05 to 1.45)` for far and `VERDICT  width: no answer | lasting: short`. The first four take one to four minutes each. Fixed seeds, no manual step. `synthetic.py` also prints its running time, which is left out of the committed file. Only the main table's checksum is enforced by the programs.
 
+## Bryde's whales of the Panama Basin after a neighbour's call
+
+[T-2785](../theories/current/panama-quiet.md) · [plan](panama-quiet/plan.md) · list: [program](panama-quiet/panama.py), [counts](panama-quiet/counts.txt), [made-up lists](panama-quiet/made-up.txt), [output](panama-quiet/output-list.txt) · sound: [program](panama-quiet/sound.py), [tuning](panama-quiet/tune.txt), [seconds covered](panama-quiet/cover.txt), [output](panama-quiet/output-sound.txt); [invented clips](panama-quiet/fake.py), [loop](panama-quiet/made-up-sound.sh), [output](panama-quiet/made-up-sound.txt) · [second count](panama-quiet/check.py), [output](panama-quiet/check.txt) · after the score: [first](panama-quiet/after.py), [output](panama-quiet/after.txt); [second](panama-quiet/after2.py), [output](panama-quiet/after2.txt) · [reviewer's count](panama-quiet/check-review.py), [output](panama-quiet/check-review.txt) · after the review: [couples of calls](panama-quiet/after_review.py), [output](panama-quiet/after-review.txt); [other starts of the count](panama-quiet/boundary.py), [output](panama-quiet/boundary.txt). Python 3.11 or newer with numpy and scipy; `check.py` needs only the standard library. Input: [S2785P](../SOURCES.md#s2785p-brydes-whale-calls-in-the-panama-basin), kept outside this repository in `$P`, [SHA-256](panama-quiet/inputs.sha256). Put the three text files and `whale_call_labels.xlsx` of the Zenodo record into `$P` first. No manual decisions.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python3 -I experiments/panama-quiet/clips.py "$P/clips" 2015_01_26_2 2015_01_29   # 180 files, 252 MB
+python3 -I experiments/panama-quiet/panama.py counts "$P"
+python3 -I experiments/panama-quiet/panama.py made-up "$P" 300 20261225
+python3 -I experiments/panama-quiet/sound.py tune "$P"
+python3 -I experiments/panama-quiet/sound.py cover "$P"
+sh experiments/panama-quiet/made-up-sound.sh "$P" "$NEWFOLDER"                    # about 20 minutes, invented clips
+python3 -I experiments/panama-quiet/panama.py score "$P"
+python3 -I experiments/panama-quiet/sound.py score "$P"
+python3 -I experiments/panama-quiet/check.py "$P"
+python3 -I experiments/panama-quiet/after.py "$P"
+python3 -I experiments/panama-quiet/after2.py "$P"
+python3 -I experiments/panama-quiet/check-review.py "$P"
+python3 -I experiments/panama-quiet/after_review.py "$P"
+python3 -I experiments/panama-quiet/boundary.py "$P"
+```
+
+Expect `VERDICT of the list: undecided`, `0 seen, 13.1 due`, and in the sound `not listed: 1`. `after.py` counts 14 calls the list lost, `after_review.py` gives `15 counts, 8 couples of calls`, `boundary.py` `9 calls, 8.8 due` from 0 to 30 s. Fixed seeds.
+
 ## T-2779 One scale
 
 [Result](../theories/current/one-scale.md) · [plan](one-scale/plan.md) · [program](one-scale/scale.py), [score](one-scale/output.txt), [cases](one-scale/counts.txt), [made-up trials](one-scale/trial.txt) · [counts of the 45 tests as scored](one-scale/whales.csv), [seven rows corrected](one-scale/corrected.csv) · [correction](one-scale/corrected.py), [output](one-scale/corrected.txt) · [second correction, without T-420](one-scale/without_420.py), [output](one-scale/without_420.txt), [what each test compares](one-scale/kinds.csv) · [after the score](one-scale/after.py), [output](one-scale/after.txt) · [second program](one-scale/check.py), [output](one-scale/check.txt) · [reviewer's own count](one-scale/review_check.py), [output](one-scale/review_check.txt) · [pages in or out](one-scale/pages.csv), [written search](one-scale/search.py), [its list](one-scale/search.txt).
