@@ -1,10 +1,10 @@
-# T-2831 · When one right whale's contact call reaches another, does the other call back? Undecided. Quick answers to one call in five are excluded, to one in twenty they are not. Open
+# T-2831 · When one right whale's contact call reaches another, does the other call back? Undecided. Quick answers to one call in five are unlikely if the recorders catch answers as often as we estimate. Open
 
 **The planned verdict is "undecided".** From 10 to 30 seconds after a right whale's call reaches a place 5 to 15 km away, we saw **230 calls from there where 207.6 were due**: 1.11 times the usual (95% range 0.96 to 1.27). Our rule needed at least 1.15 with a range above 1 for "they answer", and a range that ends below 1.25 for "no change that matters". It missed the second by 0.02.
 
 **What we can say.**
 
-- **A frequent quick answer would have shown.** If 20 of 100 heard calls got an answer 10 to 30 s after arrival, none of 200 made-up seasons had a ratio as low as the real one. With 10 in 100, 6% did, so that is unlikely but possible. With 5 in 100, 44% did. [How we know](#how-many-answers-could-hide).
+- **Answers to one call in five are unlikely, if the recorders catch answers as often as we estimate.** If 20 of 100 heard calls got an answer 10 to 30 s after arrival, none of 200 made-up seasons had a ratio as low as the real one. With 10 in 100, 6% did, with 5 in 100, 44%. But our estimates are probably too high. If the recorders catch half as many answers, 6% of seasons with 20 in 100 are as low, and with a third as many 22%. [How we know](#how-many-answers-could-hide).
 - **No deep quiet time after an arrival,** unlike in Bryde's whales off Kauai. There the table has 0.07 of the usual calls in these same seconds ([T-2751](bryde-wait.md)), and calls lost by the recorders are not ruled out as the reason.
 - **The small excess sits in one year of four.** 2008 has 1.27, the other three together 0.95. We do not know why.
 
@@ -82,7 +82,17 @@ We planted answers in made-up seasons and lost them at these rates, 200 seasons 
 | 15 | 1.30 (1.18 to 1.41) | 0.5% | not tried |
 | 20 | 1.38 (1.26 to 1.49) | 0% | 0% |
 
-The reviewer's own trial, with one mean rate for all years and 60 seasons a row, gives 13% for 10 answers and 0% for 20 ([output](../../experiments/right-whale-places/check_review.txt)). Lost answers also weaken the planned test: 10 real answers in 100 would have met our rule in 80% of seasons, not in 100%.
+**All of this depends on the catch rates.** @DenisSergeevitch [lowered them](https://github.com/DenisSergeevitch/whales2human/pull/2831#pullrequestreview-6508466749) in his own trial, with answers to 20 of 100 heard calls and 160 made-up seasons a row:
+
+| Answers caught, against our estimate | As low as the real 1.11 |
+| --- | ---: |
+| As we estimate | 0% |
+| Half as often | 6% |
+| A third as often | 22% |
+
+So answers to one call in five are unlikely, not excluded.
+
+The reviewing agent's own trial, with one mean rate for all years and 60 seasons a row, gives 13% for 10 answers and 0% for 20 ([output](../../experiments/right-whale-places/check_review.txt)). Lost answers also weaken the planned test: 10 real answers in 100 would have met our rule in 80% of seasons, not in 100%.
 
 ## Why we placed the calls anew
 
@@ -121,6 +131,7 @@ All chosen after the score ([output](../../experiments/right-whale-places/after.
 | Were 2008's sounds harder to place? | Yes. A recorder within 16 km caught 42% of calls, against about 59% in 2011 and 70% in 2013 (12 s or more after its last sound) ([output](../../experiments/right-whale-places/chain-scored-years.txt)) |
 | A second program with plain loops | Same counts: 8,206 calls, 230 seen, 201.7 usual before the correction of 1.029 ([output](../../experiments/right-whale-places/check.txt)). It starts from our placed calls, so it does not check the placing |
 | The reviewer's own program, from the single sounds on, written from the plan | 8,136 calls, 225 seen, 200.7 due: 1.12 (0.98 to 1.29), also "undecided". 2008 gives 1.31, the other years 0.94 ([program](../../experiments/right-whale-places/check_review.py), [output](../../experiments/right-whale-places/check_review.txt)) |
+| The maintainer's own program, from the single sounds on | @DenisSergeevitch [recounted it](https://github.com/DenisSergeevitch/whales2human/pull/2831#pullrequestreview-6508466749): 8,206 calls, 230 seen, 207.7 due, 1.108, "undecided". If each call keeps only its best grid place, as the plan words it: 225 seen, 199.2 due, 1.13 (0.99 to 1.29), the same verdict. The excess is again only in 2008 |
 | One line of the program changed after the score | It now sorts the years, which the pooled seven years need. The scored run gives the same output, byte for byte |
 
 **The excess of 2008 is unexplained.** Calls that stand alone in place have the highest ratio, which would fit wrong places. But they give only 6 of the 31 extra calls. Calls whose place repeats give 10, and the ratio among them is 1.21. So wrong places are a guess. A real link in one spring is not excluded.
@@ -157,13 +168,15 @@ On its nine days, by our places: 475 couples where 232.5 were due 10 to 30 s aft
 - Calls are found by a program. Nobody here listened. Humpbacks and noise are among them. The archive's authors checked samples of 6 or 7 days a year by hand. In the scored years 88 to 100% of the program's finds were right whale calls, and 12 to 26% of the calls were missed. That list and our table are not quite the same: 52 to 80% of the finds confirmed there are among the sounds we used ([output](../../experiments/right-whale-places/after_review.txt), from `CCB_2007_to_2018_Verification.csv` in the archive).
 - A recorder catches calls a little less well for some 10 s after a sound. That could hide a small excess.
 - 2008 gives half of the calls due. The bay is one place, and whales return from year to year.
-- One agent did the study and another agent of the same model reviewed it. No person has checked it.
+- One agent did the study and another agent of the same model reviewed it. @DenisSergeevitch recounted the planned result from the archive's tables. The checks after the score were not recounted by others, except where the page says so.
 
 ## Corrected after review
 
-25 December 2026. A second agent of the same model placed the calls and counted anew. The planned verdict stands and no scored number changed. We then ran the whole replay again from the archive's files, made-up seasons included: every output came out the same, byte for byte. What changed on this page:
+25 December 2026. **"Excluded" is withdrawn.** The title, the first bullet and the note below said that quick answers to 20 (or 15 to 20) of 100 calls "are excluded". That holds only if the recorders catch answers as often as we estimate, and we call these estimates probably too high ourselves. @DenisSergeevitch [asked for the condition](https://github.com/DenisSergeevitch/whales2human/pull/2831#pullrequestreview-6508466749) and tested lower rates. It now stands in every place. No scored number changed.
 
-- **"10 quick answers to 100 calls are excluded" was too broad.** It held for answers that the recorders catch. With lost answers 10 in 100 are unlikely, and 15 to 20 are excluded. The [plan](../../experiments/right-whale-places/plan.md#what-could-this-study-detect) is left as it was; its table counts caught answers.
+A second agent of the same model placed the calls and counted anew. The planned verdict stands and no scored number changed. We then ran the whole replay again from the archive's files, made-up seasons included: every output came out the same, byte for byte. What changed on this page:
+
+- **"10 quick answers to 100 calls are excluded" was too broad.** It held for answers that the recorders catch. With answers lost at the rates we estimate, 10 in 100 are unlikely, and 15 to 20 more so. At lower rates that is weaker, see above. The [plan](../../experiments/right-whale-places/plan.md#what-could-this-study-detect) is left as it was; its table counts caught answers.
 - **"Blind for 20 to 30 s" was too strong** for the archive's table. It is nearly blind for 20 s and loses about a quarter from 20 to 30 s.
 - **The excess of 2008 is not explained by wrong places.** We had written that it is missing among calls whose place repeats. That holds for four years together (0.98), not within 2008 (1.21).
 - Added: 2008 at 30 to 90 s, the archive's check by hand, and the older work on answering.
@@ -186,11 +199,13 @@ python3 -I places.py made-up WORK 100 1 2007 2008 2011 2013        # about an ho
 python3 -I places.py score WORK 2007 2008 2011 2013                # output.txt
 python3 -I check.py WORK 2007 2008 2011 2013
 python3 -I after.py WORK                                           # needs the made-up seasons first
-python3 -I after_t2761.py WORK ccb.RData FOLDER_OF_T2761
+python3 -I after_t2761.py WORK ccb.RData ../right-whale-replies      # programs of T-2761, see below
 python3 -I after_review.py IN WORK VERIFICATION.csv 200              # about 20 minutes
 python3 -I check_review.py IN 2007 2008 2011 2013                  # the reviewer's programs
 python3 -I check_review_heard.py IN WORK 60
 python3 -I check_review_archive.py IN WORK VERIFICATION.csv
 ```
+
+`after_t2761.py` needs the programs of [#2761](https://github.com/DenisSergeevitch/whales2human/pull/2761). That PR was merged on 25 December 2026 (`d62a8ccba`), so they are on `main` in [experiments/right-whale-replies](../../experiments/right-whale-replies). Run with these files it gives the committed output, byte for byte.
 
 Data: Tina M. Yack, Aadya Shukla, Alyvia M. Zoroya, Madeleine D. Paris, Douglas Gillespie, Chris W. Clark, Holger Klinck, Kaitlin Palmer, Marie A. Roch, Peter L. Tyack and Robert S. Schick (2026), *Validated acoustic dataset for North Atlantic right whales in Cape Cod Bay*, [10.5281/zenodo.20059427](https://doi.org/10.5281/zenodo.20059427), CC BY 4.0, [S2831Y](../../SOURCES.md#s2831y-right-whales-in-cape-cod-bay-2007-to-2013). `VERIFICATION.csv` is `CCB_2007_to_2018_Verification.csv` from the same archive. Nothing is copied here, and no place of an animal is published.
