@@ -25,7 +25,7 @@ python3 tools/originals.py get "$D" 'S01/|S19A'          # the Dominica tables, 
 - 164 pinned files without an address lie in this repository, often under another name. They are copied from there.
 - The files come as their owners published them. The movement records of S06 hold known errors, which [s06.py](s06.md) repairs when it reads them.
 
-**Add an address.** It is fetched and compared before it goes into the register:
+**Add an address,** best in the same pull request that pins a new file. It is fetched and compared before it goes into the register:
 
 ```sh
 python3 tools/originals.py add SHA256 URL
