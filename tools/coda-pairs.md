@@ -19,7 +19,7 @@ coda_pairs.second("S19A")    # the lines to leave out so that every coda counts 
 
 **When to leave a row out.** Where you count cases, every coda should count once. Where you ask what one tag heard in the last minute, keep both rows: each belongs to the record of its own tag.
 
-**Does a published result hang on the missed pairs?** This writes a table in which the row to leave out has the clicks of the row that stays. So the old rule finds the pair, and the old program can stay as it is:
+**Does a published result hang on the missed pairs?** This writes a table in which the row to leave out has the clicks and the coda type of the row that stays. So the old rule finds the pair, and the old program can stay as it is:
 
 ```sh
 python3 tools/coda_pairs.py alike "$D/S19A.csv" S19A-alike.csv      # the same for the two tables of S01
@@ -27,7 +27,7 @@ python3 tools/coda_pairs.py alike "$D/S19A.csv" S19A-alike.csv      # the same f
 
 It is made for this test and is no better record of the clicks. With it the rule finds all pairs but the six with a row that holds two codas. It also pairs three more codas that are not the same.
 
-A first version copied the row with more clicks, and so a click entered twice could replace a good row. @DenisSergeevitch and @GusevV1987 found that in [the review](https://github.com/DenisSergeevitch/whales2human/pull/3074). All numbers here are from the mended version.
+A first version copied the row with more clicks, and so a click entered twice could replace a good row. A second one left the old coda type beside the new clicks. @DenisSergeevitch and @GusevV1987 found that in [the review](https://github.com/DenisSergeevitch/whales2human/pull/3074). All numbers here are from the mended version.
 
 ## How the pairs were found
 
