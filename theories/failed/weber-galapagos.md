@@ -1,6 +1,6 @@
 # Fixed-ms vs Fixed-% Click-Timing Tolerance in 2023 Galapagos Sperm Whales (`S03`)
 
-- **ID:** [NEW] · **Owner:** @lebedevilya with Antigravity · **Date:** 2026-12-25
+- **ID:** T-2841 · [#2841](https://github.com/DenisSergeevitch/whales2human/pull/2841) · **Owner:** @lebedevilya with Antigravity · **Date:** 2026-12-25
 - **Pre-registered plan:** [experiments/weber-galapagos/plan.md](../../experiments/weber-galapagos/plan.md) (frozen in commit `952292928` before scoring).
 - **Verdict:** **`MIXED_OR_TIE`** — On the 2023 Galapagos campaign catalogue ([S03](../../SOURCES.md#s03-galapagos-codas)), rhythm-clustered click-timing scatter does **not** favour fixed milliseconds (`M_ms`): primary `ALL_4_10_CLUSTER` yields $\Delta\text{NLL} = -0.15305$ (`95%` date-bootstrap CI `[-0.53236, +0.09537]`, equal-date mean `-0.13424`, `9/21` dates favouring `M_ms`), with an intermediate fitted power-law exponent $\beta_{\text{fit}} = +0.5738$ and positive within-group uneven slope `pos_beta` $= +0.3534$.
 

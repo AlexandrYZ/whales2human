@@ -54376,7 +54376,7 @@ python3 -I $E/corrections.py $E/leaps.py $D trial 400
 
 Expect `chances  191 days 20  started 0.115  expected 0.107` and `VERDICT NO`. The score takes seconds, made-up worlds some minutes. Fixed seeds, no manual step. `after.txt` prints 7 of 8 for groups noted by two teams, which counts three events twice. Use the 4 of 5 of `corrections.txt`.
 
-## [NEW] Fixed-ms vs fixed-% click-timing tolerance in 2023 Galapagos (`S03`)
+## T-2841 Fixed-ms vs fixed-% click-timing tolerance in 2023 Galapagos (`S03`)
 
 Pre-registered plan: [`experiments/weber-galapagos/plan.md`](weber-galapagos/plan.md) (frozen in `952292928`). Report: [`theories/failed/weber-galapagos.md`](../theories/failed/weber-galapagos.md).
 
