@@ -2563,6 +2563,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#2253](https://github.com/DenisSergeevitch/whales2human/pull/2253). No discovery changed. [T-2253](theories/failed/id-controlgate.md) Unmarked controls may contain real clicks. Only one S04 day supported a direct comparison.*
 
+*Reviewed 2026-12-25 in [#2903](https://github.com/DenisSergeevitch/whales2human/pull/2903). **One finding qualified**: [clicks and company](discoveries/crowd-pace.md#does-our-way-of-counting-make-it). Does our way of counting make whales in company look fast? In the Gulf of Mexico it does not make all of it but may make part. The harder part of our test was not run there, @cheack's own for it, [#2869](https://github.com/DenisSergeevitch/whales2human/pull/2869), leaves -1.5 to -1.7% of -2.3% at the worst rate of loss that we had measured, and the check on whales heard alone is still open. **Off Virginia to Florida it is undecided:** in made-up seas, corrected for the slow whales that they lose too rarely, some of the effect is left in all cases but one, and our rule asked for all. The title and the row in the table of discoveries say so now. The progress bar is unchanged.*
+
 *Reviewed 2026-12-23 in [#2302](https://github.com/DenisSergeevitch/whales2human/pull/2302). No discovery changed. [T-2302](theories/failed/id-namesupport.md) Most offers lacked four clean references. Equal-volume agreement did not consistently improve the result. Row labels cannot verify source count.*
 
 *Reviewed 2026-12-23 in [#2312](https://github.com/DenisSergeevitch/whales2human/pull/2312). No discovery changed. [T-2312](theories/failed/id-namewindow.md) The 13-peak scan uses annotations to verify timing. No caller or interaction claim.*
