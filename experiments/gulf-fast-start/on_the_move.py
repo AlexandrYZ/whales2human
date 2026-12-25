@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Found after both counts, without a vote: are deep callers on their way up or down more often than whales that hunt at the same depth?
 
-    python3 on_the_move.py            from the tables
+    python3 on_the_move.py            from the tables, also those of sure.py
     python3 on_the_move.py KEEP       writes control-echo.csv first: how loud the echoes of the hunting whales of control.csv are. KEEP: the folder that scan.py filled
 """
 import csv, pathlib, sys
@@ -34,6 +34,11 @@ def main():
         X = [r for r in C if low <= delay(r) < high]; Y = [r for r in H if low <= float(r["own_ms"]) < high]; Z = {r["call"]: r for r in again if r["ms"] and low <= float(r["ms"]) < high}
         print(f"{low} to {high} ms\n  callers: {share(X, lambda r: r['encounter'])} encounters\n  hunting whales: {share(Y, lambda r: (r['deployment'], r['stretch'][:8]))} days\n  callers that would go up or down if they did as hunting whales whose delay is within a fifth of theirs: {sum(moves[abs(np.log(ms / delay(r))) < np.log(1.2)].mean() for r in X):.1f} of {len(X)}\n  callers by the second program: {dict(Counter(r['way'] for r in Z.values()))}")
         for k in ("fast", "slower"): print(f"  {k} callers: {dict(Counter(r['way'] for r in X if r['kind'] == k))}")
+    print("\nbeyond doubt (sure.py): the best line scores 6 or more and 2 more than the best one of the other kind, moving or level"); W = {r["name"]: r["way"] for r in q.rows("sure-callers.csv") if r["turned"] == "0"}; S = [dict(r, way=W[key(r)]) for r in q.calls() if W.get(key(r)) in q.KNOWN and eye.get(key(r), "call") == "call"]; B = [r for r in q.rows("sure-callers.csv") if r["turned"] == "1" and float(r["ms"]) >= 100]
+    for low, high in ((21, 50), (50, 100), (100, 900)):
+        X = [r for r in S if low <= delay(r) < high]; Y = [r for r in q.rows("sure-hunting.csv") if r["way"] in q.KNOWN and low <= float(r["ms"]) < high]; print(f"  {low} to {high} ms, callers: {share(X, lambda r: r['encounter'])} encounters\n  {low} to {high} ms, hunting whales: {share(Y, lambda r: (r['deployment'], r['name'][:8]))} days")
+    T = {r["name"]: max(float(r["move"]), float(r["level"])) for r in q.rows("sure-callers.csv") if r["turned"] == "0" and r["move"]}; n = Counter(r["way"] for r in S if delay(r) >= 100 and T[key(r)] >= 8); print(f"  callers at 100 ms or more whose line scores 8 or more: {n['up']} up, {n['down']} down, {n['level']} level")
+    print(f"  with time turned round, where no echo can be: {len(B)} calls with an echo at 100 ms or more, {sum(r['way'] in q.KNOWN for r in B)} of them with a way\n")
     E = {}
     for r in C:
         if delay(r) >= 100: E.setdefault(r["encounter"], []).append(r["way"])

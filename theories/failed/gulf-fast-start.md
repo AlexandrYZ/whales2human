@@ -82,6 +82,8 @@ Most whales that hunt at 75 m and deeper swim level. Those that call there are o
 
 Off Dominica it looks alike. On 13 tags none of 604 marked calls fell where the whale with the tag was deep and level. On one more tag 113 did, 110 of them calls of another whale ([T-362](../current/deep-rise.md)). It stayed open there whether such calls are rare or were only not marked. Here a program found the calls without knowing the way of the whale, so this speaks for rare. But the way itself is another one. Of 511 calls between 60 and 250 m off Dominica 65% were made going down and 18% coming up ([T-1947](../current/way-down.md)). So whales there may call mostly when the hunt begins, and these when it is over.
 
+The way of a deep caller often rests on few clicks, and then many lines fit. So we asked for more: the best line must beat the best one of the other kind, moving or level, by a third of what it needs to count. That leaves 15 of 16 callers and 140 of 403 hunting whales (35%) on the move ([sure.py](../../experiments/gulf-fast-start/sure.py)). Six of these 16 lines are weak even so. Of the ten strong ones eight go up, one goes down and one is level.
+
 Do we hear a whale better when it comes up? The hunting whales say no. Their echoes are equally loud on the way up and down, within 1.5 dB, and an echo as loud as the click itself is more common on the way down (48 of 160) than on the way up (15 of 143). We chose the depth and the words after the counts, though, so new sound has to decide.
 
 ## Do whales leave the surface around a call?
