@@ -64,7 +64,8 @@ def read_inputs():
         for series in collection.values():
             for series_id, times in series.items():
                 series[series_id] = sorted(set(times))
-    if len(meta) != 19 or set(meta) != set(reference) or "2023-12-15" in meta:
+    expected_ref_dates = {day for day, info in meta.items() if info["n_sw_clicks"] > 0}
+    if len(meta) != 19 or expected_ref_dates != set(reference) or "2023-12-15" in meta:
         raise ValueError("Unexpected frozen date inventory")
     return meta, reference, partner, nav
 
