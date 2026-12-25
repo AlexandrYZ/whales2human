@@ -34,3 +34,7 @@ Then the share of the water is taken off the likeness of the depths in two ways:
 In the first two worlds the water alone makes a likeness of +0.00 to +0.04. **So we expect HOLDS at Blake Escarpment.** What could surprise us is a trace in the depths far beyond what the rays foretell. At the other two places a miss would say little.
 
 **Cannot say.** Whether whales attend to each other. Whether the depth of single whales is right. Water that moves depths but no echo angle would escape us. Misfits beyond 5 degrees were taken out before, so very strong bends are not seen.
+
+## Outcome, added after the score
+
+HOLDS at both ([output](test.txt), [page](../../discoveries/bent-sound.md)). **One thing we had not foretold:** at Blake Escarpment the trace of the water in the depths has the wrong sign, -2.27 (-3.08 to -1.49). Most of it goes once the own depth of each whale is taken out of its echo error ([later looks](after.txt)). The program changed after the score in one way: the made worlds are now drawn by a function of their own, so that `after.py` can use it. Score and planted worlds come out the same, digit by digit.

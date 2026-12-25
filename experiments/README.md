@@ -36308,6 +36308,23 @@ python3 after.py development.csv test.csv
 
 Expect a slope of **+0.17 (-0.11 to +0.51), NOT CONFIRMED** and +0.50 (+0.21 to +0.69) for the first seasons. `python3 newcomer.py power test.csv` takes ten minutes. The tables come from the same tracks: `python3 newcomer.py table test.csv ble508=ble508.pkl` and so on in the order of [the count](newcomer-depth/count.txt).
 
+## Bent sound
+
+[Page](../discoveries/bent-sound.md), [plan](bent-sound/plan.md). Whether water that bends the sound makes whales of one recording look equally deep. From the tables, no sound, Python 3.11 with numpy and scipy, three minutes:
+
+```sh
+cd experiments/bent-sound
+python3 bent.py score escarpment.csv elsewhere.csv
+python3 bent.py water escarpment.csv elsewhere.csv
+python3 bent.py planted escarpment.csv elsewhere.csv
+python3 after.py escarpment.csv elsewhere.csv
+python3 causes.py
+```
+
+The first command is the planned score. Expect `escarpment, planned` with +0.47, +0.40 and +0.46 and `elsewhere, planned` with +0.43, +0.43 and +0.38, both HOLDS ([output](bent-sound/test.txt)). The lines marked "not planned" came after. The third puts whales into bent water ([output](bent-sound/planted.txt)). `python3 figure.py escarpment.csv bent-sound.png` draws the figure and needs matplotlib.
+
+The two tables have one row for each whale. `python3 bent.py table` makes them from the tracks and clicks of [`adeon/scan.py`](adeon/scan.py) before `echo_check.py`, ten minutes, and for the lander that tilted from the verticals of [#2968](https://github.com/DenisSergeevitch/whales2human/pull/2968). The depths of Savannah Deep and Wilmington are those of [T-2559](depth-elsewhere/elsewhere.csv), row by row.
+
 ## Click eleven and vertical movement
 
 [T-601](../theories/failed/early-bend.md) · [Frozen plan](early-bend-plan.md)

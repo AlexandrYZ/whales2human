@@ -177,37 +177,42 @@ def water(rows, name):
             print(f"    {s}: {elsewhere.text(W.alike(d, W.dep == s))}")
 
 
-def planted(rows, name, n=60):
+def planted_rows(W, P, real, times, n, rng):
     """bends drawn anew for each day and recording, as strong as the echoes say. Depths of whales of other days (nothing shared), or each whale's own"""
-    sites = dict.fromkeys(r[0][:3] for r in rows)
-    P = {s: paths(WATER[s]) for s in sites}
-    W, rng = Bent(rows, P), np.random.default_rng(1)
     spread = rest(W.sums()[0].sum(0))[3]
-    H = np.array([WATER[s] for s in W.station])
+    for _ in range(n):
+        depth = W.z.copy()
+        if not real:
+            for q in dict.fromkeys(W.dep):
+                k = np.flatnonzero(W.dep == q)
+                depth[k] = rng.permutation(depth[k])
+        bend = np.zeros(len(depth))
+        for key, share in ((W.day, 0.45), (W.file, 0.55)):                      # the echoes: 0.45 of what whales of one recording share they share with the rest of the day
+            u, k = np.unique(key, return_inverse=True)
+            bend += rng.normal(0, times * spread * share ** 0.5, len(u))[k]
+        bend = np.clip(0.75 + bend, 0, 3)
+        low, high = rng.normal(0, 0.7, (2, len(depth)))                         # degrees, so that the misfits spread as they do
+        r, d, m = (np.zeros(len(depth)) for _ in range(3))
+        for s in dict.fromkeys(W.station):
+            k = W.station == s
+            r[k], d[k], m[k] = seen(P[s], WATER[s], bend[k], np.clip(depth[k], 101, WATER[s] - 61), np.clip(W.r[k], 101, 5000), low[k], high[k])
+        ok = np.isfinite(d) & np.isfinite(m) & (abs(m) < 5) & (r < 4000) & (d > 150)
+        yield [(W.dep[q], W.file[q][len(W.dep[q]):], d[q], r[q], W.a[q], m[q]) for q in np.flatnonzero(ok)]
+
+
+def planted(rows, name, n=60):
+    P = {s: paths(WATER[s]) for s in dict.fromkeys(r[0][:3] for r in rows)}
+    W = Bent(rows, P)
+    spread = rest(W.sums()[0].sum(0))[3]
     print(f"{name}: spread of the bend between recordings {spread:.2f}, 1 is the sharp column")
+    rng = np.random.default_rng(1)
     for real, times in ((False, 1), (False, 4), (True, 1)):
         got = []
-        for _ in range(n):
-            depth = W.z.copy()
-            if not real:
-                for q in dict.fromkeys(W.dep):
-                    k = np.flatnonzero(W.dep == q)
-                    depth[k] = rng.permutation(depth[k])
-            bend = np.zeros(len(depth))
-            for key, share in ((W.day, 0.45), (W.file, 0.55)):                  # the echoes: 0.45 of what whales of one recording share they share with the rest of the day
-                u, k = np.unique(key, return_inverse=True)
-                bend += rng.normal(0, times * spread * share ** 0.5, len(u))[k]
-            bend = np.clip(0.75 + bend, 0, 3)
-            low, high = rng.normal(0, 0.7, (2, len(depth)))                     # degrees, so that the misfits spread as they do
-            r, d, m = (np.zeros(len(depth)) for _ in range(3))
-            for s in sites:
-                k = W.station == s
-                r[k], d[k], m[k] = seen(P[s], WATER[s], bend[k], np.clip(depth[k], 101, WATER[s] - 61), np.clip(W.r[k], 101, 5000), low[k], high[k])
-            ok = np.isfinite(d) & np.isfinite(m) & (abs(m) < 5) & (r < 4000) & (d > 150)
-            V = Bent([(W.dep[q], W.file[q][len(W.dep[q]):], d[q], r[q], W.a[q], m[q]) for q in np.flatnonzero(ok)], P)
-            got.append((*judge(V, reps=400)[:1], judge(V, reps=400)[3], V.m.std(), rest(V.sums()[0].sum(0))[3]))
-        mid = np.median([g[0] for g in got], 0)
-        words = [g[1] for g in got]
+        for new in planted_rows(W, P, real, times, n, rng):
+            V = Bent(new, P)
+            q = judge(V, reps=400)
+            got.append((q[0], q[3], V.m.std()))
+        mid, words = np.median([g[0] for g in got], 0), [g[1] for g in got]
         print(f"  {'each whale at its own depth' if real else 'depths of whales of other days'}, bends spread {times * spread:.2f}: plain {mid[0]:+.2f}, less the water {mid[1]:+.2f} and {mid[2]:+.2f}, bend {mid[3]:.2f}, trace {mid[4]:+.2f}, spread of the misfit {np.median([g[2] for g in got]):.2f} degrees. "
               + ", ".join(f"{w} {words.count(w) / n:.0%}" for w in ("HOLDS", "WEAKENED", "THE WATER CAN DO IT")), flush=True)
 
