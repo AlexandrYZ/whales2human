@@ -106,6 +106,10 @@ Rules 1 to 3 stay as they are.
 
 Still nobody has looked at the hours of the test. The plan draws whole recordings for job 1. Its 34 overlapping pairs come from 24 recordings, but from 14 days only, and one day has 9 of them. So we count its limits by days as well, and for all rules we show how much wider they get where few days weigh much, as @cheack and @abarsegov do in [#2716](https://github.com/DenisSergeevitch/whales2human/pull/2716) and [#2969](https://github.com/DenisSergeevitch/whales2human/pull/2969) ([days.py](days.py)). For job 1 that gives .38 to .80 by days and .28 to .92 widened, so one in three lies inside the widened limits. **The verdicts follow the rules above. The wider limits stand beside them.**
 
+## Note of 13:41 UTC: reasons for dots off the line of job 3
+
+Still nobody has looked at the hours of the test. [draw_distance.py](draw_distance.py) now draws every whale twice, with the distance from the surface echo alone and with that from both echoes, and gives a whale that is more than 6 dB too bright the reason "higher up" only if both echoes put it above 300 m. On the known sound that holds for 10 of the 20 bright ones, and all ten come back to the line. **But for the whales as a whole both echoes are no better than the guess of 430 m:** rank -.76 against -.80 for the same 295 whales. The way of the ground's copy is rough. So we expect it to explain the odd ones, not to sharpen the rest.
+
 ## Run it
 
     export KEEP=levels PACIFIC=pacific-work            # as in ../seabed-copy
