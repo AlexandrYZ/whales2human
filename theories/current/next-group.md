@@ -87,7 +87,7 @@ The plan named this risk but did not test it. The reviewing agent built made-up 
 How wide is one group? Feeding females usually spread over [1 to 2 km](https://doi.org/10.1046/j.1439-0310.2001.00666.x), and that is too narrow to make our result. But off Greece one family was found [up to 20 km around while feeding](https://doi.org/10.1002/aqc.2435), and loose company of males usually up to 10 km around. Our logs do not say which kind a ship met.
 
 - **Within 20 km** either sea could be explained by loose groups alone.
-- **At 20 to 50 km** the Pacific excess is not explained by groups up to 10 km in radius. As high a value came in 3 to 8% of such seas. Groups 20 km in radius reach it in 27%.
+- **At 20 to 50 km** the Pacific excess is not explained by groups up to 10 km in radius. As high a value came in 3 to 8% of such seas. Groups 20 km in radius reach it in 10 to 52%, depending on how many of their whales are written down.
 - Our own check, one meeting kept per 10 km, does not settle it. At 10 to 20 km it gives 4.3 in the Pacific and 2.0 in the Atlantic. Loose groups 10 km in radius give 9.6 and 2.3.
 
 ## Beside the whaling ships
