@@ -232,6 +232,6 @@ An empty cell means that @sergey-nechaev gives no value.
 None of this tells us whether a whale heard another. As @sergey-nechaev writes in
 the same comment, weights for old marks work too, so the gain is no sign of a
 reply. The two tables come from
-`plots.py` of [#2964](https://github.com/DenisSergeevitch/whales2human/pull/2964). [Our program](../../experiments/buzz_recency_marks.py)
+[`plots.py`](../../experiments/buzz-marks/plots.py) of [#2964](https://github.com/DenisSergeevitch/whales2human/pull/2964). [Our program](../../experiments/buzz_recency_marks.py)
 and [the command](../../experiments/README.md#feeding-buzz-recency) give the
 numbers above. Checked by Claude Code for @GusevV1987.
