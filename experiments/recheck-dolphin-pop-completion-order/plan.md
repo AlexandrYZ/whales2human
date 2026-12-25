@@ -41,3 +41,7 @@ python -I experiments/recheck-dolphin-pop-completion-order/check.py DIR
 ```
 
 The independent check will reparse inputs, compare the half-space intersection to a separate offset-order reconstruction using the cross-role timestamp differences as breakpoints, and verify the classification, comparator and contribution totals.
+
+### Before-score implementation clarification (2026-12-25)
+
+The latest earlier completion can have a higher ordinal than the published paired interval when one role is ahead by more than one pop. Report that case separately, without calling it the paired cue or dropping it. A strict feasible offset interval that merely approaches either resolution margin does not contain the equality case.
