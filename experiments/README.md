@@ -54716,6 +54716,17 @@ python3 -I experiments/who-calls/check_review.py "$D/king.xlsx"
 
 The first two programs stop if the checksum differs. Expect `+32.72 s`, `+28.69 s`, `+36.50 s` and `VERDICT: YES`. `score` also prints all trials as part 5, which the saved output leaves out. "Same whistle" in the output means the same caller. Fixed seeds, no manual step.
 
+## Can reciprocal playbacks separate team from familiarity?
+
+[T-2555 follow-up](../theories/current/who-calls.md#can-reciprocal-playbacks-separate-team-from-familiarity) · [plan](recheck-dolphin-crossover/plan.md) · [aggregate output](recheck-dolphin-crossover/output.json) · [#3053](https://github.com/DenisSergeevitch/whales2human/pull/3053). Use Python 3.11 or newer and the pinned [S2555K workbook](../SOURCES.md#s2555k-dolphin-alliance-playbacks) stored outside the repository. Substitute the local workbook path for `FILE.xlsx`.
+
+```sh
+python3 -I experiments/recheck-dolphin-crossover/score.py FILE.xlsx
+python3 -I experiments/recheck-dolphin-crossover/check.py FILE.xlsx
+```
+
+Expect 8 complete rectangles, 3 reciprocal and 0 eligible. Of the three reciprocal rectangles, two pass only the female annotation gate and one passes none. Both scripts check the workbook hash. The second counts complete rectangles using row combinations and reciprocal rectangles by joining pairs with reversed caller roles. No duration is read when no rectangle qualifies.
+
 ## T-2707 Ashore together
 
 [Result](../theories/failed/ashore-together.md) · [plan](ashore-together/plan.md) · [program](ashore-together/strand.py), [score](ashore-together/output.txt), [made-up tables](ashore-together/plan-output.txt) · [checks](ashore-together/check.py), [output](ashore-together/check.txt) · [what could be missed](ashore-together/missed.py), [output](ashore-together/missed.txt) · [second reader](ashore-together/second-reader.py), [output](ashore-together/second-reader.txt) · [attacks](ashore-together/second-attack.py), [output](ashore-together/second-attack.txt) · [rows added after review](ashore-together/review-rows.py), [output](ashore-together/review-rows.txt). Python with NumPy. `second-reader.py` needs only the standard library.
