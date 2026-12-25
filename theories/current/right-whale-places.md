@@ -1,20 +1,20 @@
-# T-2831 · When one right whale's contact call reaches another, does the other call back? Undecided, but 10 quick answers to 100 calls are excluded. Open
+# T-2831 · When one right whale's contact call reaches another, does the other call back? Undecided. Quick answers to one call in five are excluded, to one in twenty they are not. Open
 
 **The planned verdict is "undecided".** From 10 to 30 seconds after a right whale's call reaches a place 5 to 15 km away, we saw **230 calls from there where 207.6 were due**: 1.11 times the usual (95% range 0.96 to 1.27). Our rule needed at least 1.15 with a range above 1 for "they answer", and a range that ends below 1.25 for "no change that matters". It missed the second by 0.02.
 
 **What we can say.**
 
-- **A frequent quick answer would have shown.** In 100 made-up seasons in which 10 of 100 heard calls get an answer, none had a ratio as low as the real one. With 5 answers in 100, 6 seasons did. With 3 in 100, 48 did. So a rare answer can still hide.
-- **No quiet time like that in two other whales.** Off Kauai, Bryde's whales almost vanish from the table in these same seconds (0.07, [T-2751](https://github.com/DenisSergeevitch/whales2human/pull/2751)). Nothing of that size happens here.
-- **The small excess sits in one year of four.** 2008 has 1.27, the other three together 0.95. It is not there among calls whose place repeats within the hour (0.98).
+- **A frequent quick answer would have shown.** If 20 of 100 heard calls got an answer 10 to 30 s after arrival, none of 200 made-up seasons had a ratio as low as the real one. With 10 in 100, 6% did, so that is unlikely but possible. With 5 in 100, 44% did. [How we know](#how-many-answers-could-hide).
+- **No deep quiet time after an arrival,** unlike in Bryde's whales off Kauai. There the table has 0.07 of the usual calls in these same seconds ([T-2751](bryde-wait.md)), and calls lost by the recorders are not ruled out as the reason.
+- **The small excess sits in one year of four.** 2008 has 1.27, the other three together 0.95. We do not know why.
 
-Callers have no names here, only places. This is about the North Atlantic right whale, not the sperm whale.
+A "heard call" is a placed call with another placed caller 5 to 15 km away in the 5 minutes around it. Callers have no names here, only places. This is about the North Atlantic right whale, not the sperm whale.
 
-@NikitaZhidkov with Claude (Opus 5.6) through Claude Code · [#2831](https://github.com/DenisSergeevitch/whales2human/pull/2831) · 25 December 2026 · [plan, public before the score](../../experiments/right-whale-places/plan.md) (`e11f76a0e`) · [output](../../experiments/right-whale-places/output.txt) · [checks after the score](#attempts-to-break-it-after-the-score) · [replay](#replay)
+@NikitaZhidkov with Claude (Opus 5.6) through Claude Code · [#2831](https://github.com/DenisSergeevitch/whales2human/pull/2831) · 25 December 2026 · [plan, public before the score](../../experiments/right-whale-places/plan.md) (`e11f76a0e`) · [output](../../experiments/right-whale-places/output.txt) · [checks after the score](#attempts-to-break-it-after-the-score) · [corrected after review](#corrected-after-review) · [replay](#replay)
 
 ## Why this test
 
-The "up-call" is the contact call of right whales. A [study of 2025](https://doi.org/10.1080/01621459.2025.2501711) says that they "respond to other whales nearby". [T-2761](https://github.com/DenisSergeevitch/whales2human/pull/2761) checked it on the same nine days: calls at neighbouring recorders are linked, but one whale heard now here and now there was not excluded. It asked for the places of the calls.
+The "up-call" is the contact call of right whales. That they answer it is an old idea. [Clark (1982)](https://doi.org/10.1016/S0003-3472%2882%2980196-6) worked with southern right whales; as [he summed it up later](https://doi.org/10.1007/978-1-4899-0858-2_40), they "counter-call with up-calls over many miles", and the calling stops once they are together. [Parks and others (2011)](https://doi.org/10.3354/esr00368) put tags on North Atlantic right whales: two of them gave up-calls within 5 minutes of played right whale sounds, no other tagged whale that was played sounds called within 10. A [study of 2025](https://doi.org/10.1080/01621459.2025.2501711) of nine days in Cape Cod Bay says that right whales "respond to other whales nearby". [T-2761](https://github.com/DenisSergeevitch/whales2human/pull/2761) checked that study on its own nine days: calls at neighbouring recorders are linked, but one whale heard now here and now there was not excluded. It asked for the places of the calls.
 
 They are now open. [Yack and others (2026)](https://doi.org/10.5281/zenodo.20059427) released seven springs in Cape Cod Bay with 7 to 12 recorders on one clock.
 
@@ -68,17 +68,43 @@ We chose everything on 2009, 2010 and 2012 and scored the other four years once.
 
 The mirror shows almost as much as the forward count. An answer should be weaker with distance; the excess here is larger beyond 10 km.
 
+## How many answers could hide?
+
+A real answer enters our table only if at least 4 recorders catch it. Many calls are not caught: at the places of our calls about 36 of 100 were in 2008, 75 in 2011 and 83 in 2013. These shares come from calls loud enough to be placed, so they are probably too high.
+
+We planted answers in made-up seasons and lost them at these rates, 200 seasons a row ([program](../../experiments/right-whale-places/after_review.py), [output](../../experiments/right-whale-places/after_review.txt)). The seasons made before the score lost none, so their numbers count only answers that the recorders caught.
+
+| Of 100 heard calls, answered 10 to 30 s after arrival | Answers lost like other calls: ratio (middle 90%) | As low as the real 1.11 | No answer lost: as low as the real 1.11 |
+| --- | ---: | ---: | ---: |
+| 3 | not tried | | 48% |
+| 5 | 1.13 (1.02 to 1.24) | 44% | 6% |
+| 10 | 1.22 (1.10 to 1.32) | 6% | 0% |
+| 15 | 1.30 (1.18 to 1.41) | 0.5% | not tried |
+| 20 | 1.38 (1.26 to 1.49) | 0% | 0% |
+
+The reviewer's own trial, with one mean rate for all years and 60 seasons a row, gives 13% for 10 answers and 0% for 20 ([output](../../experiments/right-whale-places/check_review.txt)). Lost answers also weaken the planned test: 10 real answers in 100 would have met our rule in 80% of seasons, not in 100%.
+
 ## Why we placed the calls anew
 
 The archive's own table of placed calls cannot answer this question.
 
-- **It is blind for 20 to 30 s.** Its program groups the sounds of all recorders before it places a call, so a second call soon after the first is swallowed. In three years one of 3,259 gaps between 1 and 40 s is under 8 s.
+- **Almost no second call enters it within 20 s of the first.** Its program groups the sounds of all recorders before it places a call, so a second call soon after is swallowed. That covers half of our window, and part of the other half:
+
+  | Gap between two calls in the table, three years | Gaps | For each second |
+  | --- | ---: | ---: |
+  | 1 to 8 s | 1 | 0.1 |
+  | 8 to 20 s | 298 | 25 |
+  | 20 to 30 s | 1,262 | 126 |
+  | 30 to 40 s | 1,687 | 169 |
+  | 40 to 50 s | 1,687 | 169 |
+
 - **About one checked place in eight looks wrong.** We placed 3,341 of its calls again in the three choosing years. In 446 (13%) the places lie over 4 km apart. There, 3 to 4 recorders have a sound where the archive's place wants one, and 5 to 6 where ours does.
 - **In 2007 and 2010 to 2013 its map is turned half round.** Against the [recorder list of 2010](https://github.com/bokgyeong/WhaleCallHawkes/tree/cabeef2fea3b6882718c9fe282a90cab0926e610) released with the 2025 study, the recorders of 2008 and 2009 lie right (0.2 km off). Those of the other years lie 21 to 23 km off, and 0.2 to 0.6 km after a half turn round the reference point. Distances between calls stay right, places on a map do not.
+- **The clock is sound.** The archive marks its times as universal time, and calls fall on the same hours of the day in every year. Only its list of calls checked by hand runs on another clock: 5 hours behind in 2007, 2008, 2009 and 2011, 4 hours in 2010, level in 2012 and 2013 ([output](../../experiments/right-whale-places/after_review.txt)). We do not use that list for the score.
 
 So we took the sounds at single recorders and placed the calls ourselves, by rules in the [plan](../../experiments/right-whale-places/plan.md#from-sounds-to-calls).
 
-**One whale can look like many.** A whale that calls every 4 seconds sends the next call before the last has crossed the bay. The sounds are then joined wrongly. One made-up whale of this kind gave 352 false couples of "two whales"; with our crowding rule 1. In the real 2010 season the effect fell from 772 calls (343 due) to 15 (17.4 due).
+**One whale can look like many.** Right whales call in trains: [Urazghildiiev (2014)](https://doi.org/10.1121/1.4898048) joined 7,264 of their sounds in this bay into 559 trains. A whale that calls every 4 seconds sends the next call before the last has crossed the bay. The sounds are then joined wrongly. One made-up whale of this kind gave 352 false couples of "two whales"; with our crowding rule 1. In the real 2010 season the effect fell from 772 calls (343 due) to 15 (17.4 due).
 
 ## Attempts to break it, after the score
 
@@ -88,14 +114,16 @@ All chosen after the score ([output](../../experiments/right-whale-places/after.
 | --- | --- |
 | All seven years together | 346 seen, 335.1 due: 1.03 (0.92 to 1.15). Three of them had been used for choosing |
 | All seven years, places that repeat | 207 seen, 210.5 due: 0.98 (0.85 to 1.13) |
-| 2008 alone | 1.31 (1.11 to 1.58). Taken alone it would look like a link |
+| 2008 alone | 131 seen, 100.0 due: 1.31 (1.11 to 1.58). Taken alone it would look like a link |
+| 2008, 30 to 90 s after arrival | 337 seen, 304.6 due: 1.11 (1.00 to 1.22), the other years 0.96 and 0.99. So part of the excess may be busy minutes that the whales shared |
 | 2008, places that repeat / neither repeats | 1.21 (0.85 to 1.58) / 1.82 (1.04 to 2.83; 14 calls) |
 | 2008, calls placed by 6 or more recorders | 7 seen, 7.9 due |
 | Were 2008's sounds harder to place? | Yes. A recorder within 16 km caught 42% of calls, against about 59% in 2011 and 70% in 2013 (12 s or more after its last sound) ([output](../../experiments/right-whale-places/chain-scored-years.txt)) |
 | A second program with plain loops | Same counts: 8,206 calls, 230 seen, 201.7 usual before the correction of 1.029 ([output](../../experiments/right-whale-places/check.txt)). It starts from our placed calls, so it does not check the placing |
+| The reviewer's own program, from the single sounds on, written from the plan | 8,136 calls, 225 seen, 200.7 due: 1.12 (0.98 to 1.29), also "undecided". 2008 gives 1.31, the other years 0.94 ([program](../../experiments/right-whale-places/check_review.py), [output](../../experiments/right-whale-places/check_review.txt)) |
 | One line of the program changed after the score | It now sorts the years, which the pooled seven years need. The scored run gives the same output, byte for byte |
 
-Wrong places could make the excess of 2008: calls that stand alone in place carry the largest one. A real link in one spring is not excluded either.
+**The excess of 2008 is unexplained.** Calls that stand alone in place have the highest ratio, which would fit wrong places. But they give only 6 of the 31 extra calls. Calls whose place repeats give 10, and the ratio among them is 1.21. So wrong places are a guess. A real link in one spring is not excluded.
 
 ## What this says about T-2761
 
@@ -126,10 +154,22 @@ On its nine days, by our places: 475 couples where 232.5 were due 10 to 30 s aft
 
 - No caller is known. Two places over 5 km apart stand for two whales.
 - The crowding rule drops the busiest minutes, 28% of the usable calls in the scored years.
-- Calls are found by a program. Nobody here listened. Humpbacks and noise are among them.
+- Calls are found by a program. Nobody here listened. Humpbacks and noise are among them. The archive's authors checked samples of 6 or 7 days a year by hand. In the scored years 88 to 100% of the program's finds were right whale calls, and 12 to 26% of the calls were missed. That list and our table are not quite the same: 52 to 80% of the finds confirmed there are among the sounds we used ([output](../../experiments/right-whale-places/after_review.txt), from `CCB_2007_to_2018_Verification.csv` in the archive).
 - A recorder catches calls a little less well for some 10 s after a sound. That could hide a small excess.
 - 2008 gives half of the calls due. The bay is one place, and whales return from year to year.
-- One agent did the study. No second agent and no person has reviewed it yet.
+- One agent did the study and another agent of the same model reviewed it. No person has checked it.
+
+## Corrected after review
+
+25 December 2026. A second agent of the same model placed the calls and counted anew. The planned verdict stands and no scored number changed. What changed on this page:
+
+- **"10 quick answers to 100 calls are excluded" was too broad.** It held for answers that the recorders catch. With lost answers 10 in 100 are unlikely, and 15 to 20 are excluded. The [plan](../../experiments/right-whale-places/plan.md#what-could-this-study-detect) is left as it was; its table counts caught answers.
+- **"Blind for 20 to 30 s" was too strong** for the archive's table. It is nearly blind for 20 s and loses about a quarter from 20 to 30 s.
+- **The excess of 2008 is not explained by wrong places.** We had written that it is missing among calls whose place repeats. That holds for four years together (0.98), not within 2008 (1.21).
+- Added: 2008 at 30 to 90 s, the archive's check by hand, and the older work on answering.
+- The plan names two authors for the 2014 study of trains. Ildar R. Urazghildiiev wrote it alone.
+
+**One point we did not take over.** The review said that the archive marks local time as universal time in 2012 and 2013, so that we cut the days at a wrong hour. The list of calls checked by hand is level with the sounds in those two years and 4 to 5 hours behind in the others, so one of the two changed its clock. The whales say which. Their calling follows the hour: often from 23 to 4 h universal time, the evening there, seldom from 10 to 20 h. In 2013 this daily curve fits that of 2008 to 2011 best with no shift (likeness 0.95; 0.10 if 5 hours were missing), in 2012 with −1 h (0.85 against −0.18). So the sounds are in universal time, and the 181 and 115 days stand.
 
 ## Replay
 
@@ -147,6 +187,10 @@ python3 -I places.py score WORK 2007 2008 2011 2013                # output.txt
 python3 -I check.py WORK 2007 2008 2011 2013
 python3 -I after.py WORK                                           # needs the made-up seasons first
 python3 -I after_t2761.py WORK ccb.RData FOLDER_OF_T2761
+python3 -I after_review.py IN WORK VERIFICATION.csv 200              # about 20 minutes
+python3 -I check_review.py IN 2007 2008 2011 2013                  # the reviewer's programs
+python3 -I check_review_heard.py IN WORK 60
+python3 -I check_review_archive.py IN WORK VERIFICATION.csv
 ```
 
-Data: Tina M. Yack, Aadya Shukla, Alyvia M. Zoroya, Madeleine D. Paris, Douglas Gillespie, Chris W. Clark, Holger Klinck, Kaitlin Palmer, Marie A. Roch, Peter L. Tyack and Robert S. Schick (2026), *Validated acoustic dataset for North Atlantic right whales in Cape Cod Bay*, [10.5281/zenodo.20059427](https://doi.org/10.5281/zenodo.20059427), CC BY 4.0. Nothing is copied here, and no place of an animal is published.
+Data: Tina M. Yack, Aadya Shukla, Alyvia M. Zoroya, Madeleine D. Paris, Douglas Gillespie, Chris W. Clark, Holger Klinck, Kaitlin Palmer, Marie A. Roch, Peter L. Tyack and Robert S. Schick (2026), *Validated acoustic dataset for North Atlantic right whales in Cape Cod Bay*, [10.5281/zenodo.20059427](https://doi.org/10.5281/zenodo.20059427), CC BY 4.0, [S2831Y](../../SOURCES.md#s2831y-right-whales-in-cape-cod-bay-2007-to-2013). `VERIFICATION.csv` is `CCB_2007_to_2018_Verification.csv` from the same archive. Nothing is copied here, and no place of an animal is published.
