@@ -2,18 +2,37 @@
 
 25 December 2026 · @GusevV1987 with Claude Code (Opus 5.6) · [#2987](https://github.com/DenisSergeevitch/whales2human/pull/2987) · programs, whales and tables behind [our report](https://github.com/DenisSergeevitch/whales2human/pull/2559#issuecomment-8062798228) and [the answer on the echo rule](https://github.com/DenisSergeevitch/whales2human/pull/2559#issuecomment-8067889538) on #2559. An agent did this work. No person has checked it.
 
-**Result: "reproduced in part" by our plan. Whales of one recording still share a depth, but three of the plan's limits for the measuring were missed.** Correlation of the depths of two whales in one recording:
+**Result, corrected the same day: with all recorders, our plain score fixed beforehand now reaches 0, and by the letter of our plan that is "not reproduced". Without one recorder, which tilted during its season, whales of one recording share a depth by our tables too.** Correlation of the depths of two whales in one recording:
 
 | | Plain | Less strangers at the spot |
 | --- | --- | --- |
-| Our whales, second run, score fixed beforehand | **+0.20** (0.08 to 0.35) | **+0.28** (0.14 to 0.41) |
-| The table of the page, the same score | +0.46 (0.25 to 0.64) | +0.32 (0.08 to 0.57) |
-| The same whales, definitions of the page, looked up afterwards | **+0.29** (0.17 to 0.44) | **+0.23** (0.06 to 0.42) |
-| The table of the page, definitions of the page | +0.43 (0.27 to 0.58) | +0.37 (0.18 to 0.54) |
+| **Score fixed beforehand** | | |
+| Our whales, second run, as posted | +0.20 (0.08 to 0.35) | +0.28 (0.14 to 0.41) |
+| **Our whales, `wil532` with two verticals** | **+0.09** (−0.10 to 0.33) | **+0.22** (0.03 to 0.42) |
+| Our whales without `wil532` | +0.29 (0.11 to 0.44) | +0.35 (0.17 to 0.51) |
+| The table of the page | +0.46 (0.25 to 0.64) | +0.32 (0.08 to 0.57) |
+| The table without `wil532` | +0.50 (0.25 to 0.69) | +0.36 (0.09 to 0.63) |
+| **Definitions of the page, looked up afterwards** | | |
+| Our whales, second run, as posted | +0.29 (0.17 to 0.44) | +0.23 (0.06 to 0.42) |
+| **Our whales, `wil532` with two verticals** | **+0.22** (0.05 to 0.43) | **+0.25** (0.09 to 0.43) |
+| Our whales without `wil532` | +0.38 (0.20 to 0.55) | +0.33 (0.10 to 0.58) |
+| The table of the page | +0.43 (0.27 to 0.58) | +0.37 (0.18 to 0.54) |
+| The table without `wil532` | +0.53 (0.36 to 0.68) | +0.45 (0.24 to 0.62) |
 
-By both scores our plain correlation is well below that of the table. It is a recalculation of known recordings: no new evidence about whales.
+It is a recalculation of known recordings: no new evidence about whales.
 
-**A limit found later the same day, exploratory.** Held against the new table of whales in [#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986) by @lemonleks: 640 of our 1,038 pairs come from recordings in which that table follows nobody. In the recordings in which it follows a whale our fixed score is −0.02 (−0.15 to 0.14), less strangers −0.14 (−0.36 to 0.40), on 167 of our 465 whales, 17 and 6 days. The table of the page keeps +0.48 (0.25 to 0.60) in its recordings of that kind (123 pairs, 22 days), less strangers +0.22 (−0.15 to 0.37; 46 pairs, 9 days). So our own confirmation rests mostly on whales that a stricter finder does not follow. `check.py` does not recalculate these numbers.
+## The recorder that tilted
+
+**What was wrong.** @lemonleks found in [#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986) that WIL2019-532 (`wil532` here) changed its lean on 6 April 2020. Our tables used one vertical for its whole season, 12.1 degrees from the mast. Cut at that day, our own clicks give 20.7 degrees before and 9.5 after it. A wrong vertical makes wrong depths, so the whales of this recorder were placed again, every other step as before ([plan](two-verticals/plan.md), written after the new leans were known, before the new scores).
+
+- **By the letter of our plan** the plain score now says "not reproduced": its interval reaches 0, and that of the table on the whales we found, +0.44 (0.25 to 0.59), does not. Less strangers, and by the definitions of the page, it stays above 0.
+- **It is this one recorder.** It holds 458 of our 1,115 pairs, on 7 days, and by itself shows nothing: −0.13 (−0.34 to 0.21) by the fixed score, −0.11 (−0.28 to 0.25) by the definitions of the page, and the table +0.11 (−0.04 to 0.23). The tilt does not explain that: with the right verticals it is no better. Without this recorder all scores are above 0. We left it out after seeing the new scores, so this is exploratory.
+- **The table of the page has the same fault there.** It rests on one vertical for the season as well, 11.9 degrees from the mast ([verticals.txt](https://github.com/DenisSergeevitch/whales2human/blob/515e85a9fc93053d74d1f6320fa6b882a38b320c/experiments/upright/verticals.txt) of #3016). For 12 whales that both have before 6 April ours now lie deeper by 104 m and 1.37 times as far away (middle values). For the 48 after it the difference is 15 m, and the distances are equal.
+- **The other seven recorders.** Our verticals and the new leans of #2986 lie 1.3 to 2.6 degrees apart at five of them. At `wil511` it is 5.8 until 24 May 2018, with an uncertainty of about the same size. After that day `wil511` has 12 pairs of click and echo, and `sav510` has one day: too few ([all ten periods](two-verticals/leans.txt)). They were not changed.
+- **The crowded recordings.** Without the 19 recordings with impossible echoes (6. below) the fixed score is +0.27 (0.08 to 0.44) and +0.37 (0.12 to 0.58), as good as before. These 19 were chosen with the one vertical.
+- **Not made again:** the test with impossible echoes, everything under "Changed or added" below unless it says so, and the next paragraph. They use the one vertical.
+
+**Another limit, exploratory.** Held against the first table of whales in [#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986) by @lemonleks: 640 of our 1,038 pairs come from recordings in which that table follows nobody. In the recordings in which it follows a whale our fixed score is −0.02 (−0.15 to 0.14), less strangers −0.14 (−0.36 to 0.40), on 167 of our 465 whales, 17 and 6 days. The table of the page keeps +0.48 (0.25 to 0.60) in its recordings of that kind (123 pairs, 22 days), less strangers +0.22 (−0.15 to 0.37; 46 pairs, 9 days). So our own confirmation rests mostly on whales that a stricter finder does not follow. `check.py` does not recalculate these numbers.
 
 **What was asked.** Does a program written from the text of [the page](../../../discoveries/shared-depth-elsewhere.md) by @abarsegov find the same whales at the same bearing, distance and depth, and do its own depths give the same answer?
 
@@ -23,7 +42,13 @@ By both scores our plain correlation is well below that of the table. It is a re
 python3 experiments/depth-elsewhere/from-sound/check.py
 ```
 
-Python 3 with numpy, pandas and scipy, no download, under a minute on a laptop. It rebuilds every table that stands between our whales and the posted numbers, prints each posted number beside the recalculated one, and ends with one line. Expect **ALL AGREE: 29 of 29 posted lines**, 2 listed as not recalculated ([output](output.txt), [everything the programs print](programs-output.txt)). It uses one file from another folder, [recalc.py](../../aeon/from-sound/recalc.py).
+Python 3 with numpy, pandas and scipy, no download, under a minute on a laptop. It rebuilds every table that stands between our whales and the posted numbers, prints each posted number beside the recalculated one, and ends with one line. Expect **ALL AGREE: 29 of 29 posted lines**, 2 listed as not recalculated ([output](output.txt), [everything the programs print](programs-output.txt)). It uses one file from another folder, [recalc.py](../../aeon/from-sound/recalc.py). These are the numbers as posted. The corrected ones:
+
+```sh
+python3 experiments/depth-elsewhere/from-sound/two-verticals/check.py
+```
+
+The same way, under a minute. Expect **ALL AGREE: 28 of 28 posted lines**, 2 listed as not recalculated ([output](two-verticals/output.txt), [everything the programs print](two-verticals/programs-output.txt)).
 
 ## Files
 
@@ -36,6 +61,7 @@ Python 3 with numpy, pandas and scipy, no download, under a minute on a laptop. 
 | whales-first.csv.gz | the same for the first run |
 | late-echo.csv.gz | the test with impossible echoes: `off` is how many seconds too late the echo was sought |
 | [arrays.json](arrays.json) | array `S` and vertical `up` of each recorder, second run, as `upfit.py` wrote them, one entry for each recorder |
+| [two-verticals/](two-verticals) | the correction: `whales-wil532.csv.gz` has the new rows of this recorder, in the columns of `whales.csv.gz`; `verticals.json` its two verticals, made by `fit.py`; `leans.py` compares all ten periods with #2986 (`leans-2986.csv`, copied from its `recorders.csv` and `moved.csv` at `f0f44276e`); `leave.py` scores with and without this recorder |
 | [programs/](programs) | as they ran. Sound to whales: `clicks`, `calib`, `track`, `mine`, `upfit`, `mine2`, `ghost`. Whales to numbers: the others |
 
 **Columns from others.** Which recordings are in the sample, and in which group, comes from @abarsegov's [elsewhere.csv](../elsewhere.csv), and so do the depths of the sea floor. The check reads the page's whales from that file (checked by SHA-256) and does not copy them. All rows of the three `.gz` tables are ours.
@@ -73,12 +99,14 @@ Two whales make a pair if they are 15 degrees apart or more.
 
 | Plan | Found | |
 | --- | --- | --- |
-| Both scores above 0 with 95% | see above | met |
+| Both scores above 0 with 95% | see above | met as posted; with two verticals the plain one is not |
 | 75% of the whales of the table found | 236 of 336 (70%); chance, against the next recording, 14% | missed |
 | 90% of bearings within 3 degrees | 177 of 236 (75%) | missed |
 | Vertical within 15 degrees of the mast | 18.5 to 20.5 at three of eight recorders, kept in | missed |
 | Distance: middle ratio 0.9 to 1.1, 75% within 20% | 1.01, 211 of 236 (89%) | met |
 | Depth: middle difference 50 m, 75% within 100 m | 26 m, 201 of 236 (85%) | met |
+
+With two verticals: 232 of 336 found (69%), 72% of the bearings, 84% of the distances within 20%, depth 32 m and 81%. No other line of the table changes its verdict. As to the vertical, our limit was wrong and not the measurement: three masts off Wilmington lean by 15 to 26 degrees in #2986 too, and by 18 to 22 in the page's own program.
 
 The recorders have no compass, so each is turned or mirrored to fit the bearings and distances of the table. The bearing row is measured on the whales it was fitted to. The fixed score does not depend on the turn; the other one, never turned, is +0.27 and +0.30.
 
@@ -93,7 +121,7 @@ The first comparison ran at 02:10 UTC, the second at 02:27. From 02:34 we looked
 5. **Whales without a partner.** 262 of our 465 have none under the strict matching; the plan called more than 30% a finding. The plan also promised them one by one; we posted the number only. 152 of these have a whale of the table within 6 degrees that went to another track.
 6. **Impossible echoes** ([ghost.py](programs/ghost.py), a critic's program). Sought 4.3 and 6.9 s too late, our program still makes 141 and 144 whales, beside 465 with real echoes. All are in 19 of the 68 recordings that hold a whale of ours, most at `wil532` (92 and 94, beside 159). This is not the share of false ones among the 465, and it may be too high: a whale's own later clicks can pass as late echoes, and real echoes take clicks away from false ones. This split was made after the score. Without those 19 recordings the fixed score gives +0.28 (0.08 to 0.46) and +0.37 (0.12 to 0.58), and the table +0.50 and +0.34. The definitions of the page give +0.35 (0.14 to 0.55) and +0.41 (0.24 to 0.57), and the table +0.51 and +0.42. If their whales still count for "usual" and as strangers, it is, by the same definitions, +0.41 (0.21 to 0.60) and +0.42 (0.25 to 0.58) without them, and +0.19 (0.07 to 0.41) and +0.08 (-0.12 to 0.36) in them alone.
 7. **One depth from the table and one from us,** definitions of the page: +0.40 (0.25 to 0.55). The matching, the turn and the sea floor are common to both.
-8. **Wilmington alone,** definitions of the page: +0.20, less strangers +0.14 (-0.05 to 0.36).
+8. **Wilmington alone,** definitions of the page: +0.20, less strangers +0.14 (-0.05 to 0.36). With two verticals +0.11 (-0.06 to 0.35) and +0.18 (0.00 to 0.38).
 
 ## Limits
 
@@ -129,6 +157,13 @@ python3 mine2.py whales-2-all.csv 790 460 sav679         # second run, recorders
 
 ```sh
 python3 -c "import json; [json.dump(v, open(f'upfit-{k}.json', 'w')) for k, v in json.load(open('arrays.json')).items()]"
+```
+
+For `wil532` with two verticals, once with the click files before 6 April 2020 alone in `out/` and once with the others:
+
+```sh
+cp $OLDPWD/$E/two-verticals/fit.py .; python3 fit.py arrays.json      # writes upfit-wil532.json
+python3 mine2.py whales-new.csv 790 460 wil532
 ```
 
 On 25 December we did that for `sav679 20200503T093359` with the committed programs: all six tracks came out as in `whales.csv.gz`, to the last digit. The other recordings were not read a second time. `ghost.py` has the paths of our folders in its first lines.
