@@ -693,6 +693,20 @@ histories, outcome and errors in the printed header order.
 
 [T-2662 · Spectral class and next annotated other-role coda timing](spectral-reply/README.md) · [Result](../theories/current/spectral-reply.md), [frozen plan](spectral-reply/plan.md), and [post-score review audit](spectral-reply/review-audit.md).
 
+## T-3041 Spectral coda timing across annotation exports
+
+[Result](../theories/current/spectral-annotation-portability.md) · [Frozen plan and input digests](recheck-spectral-annotation-portability/plan.md)
+
+From the repository root, supply external paths for the pinned S19A retagged CSV, S58B codamd.csv and S01 sperm-whale-dialogues.csv, in that order. No additional packages or manual matches are required.
+
+~~~sh
+python -I experiments/recheck-spectral-annotation-portability/score.py RETAG_CSV CODAMD_CSV DIALOGUES_CSV
+python -I experiments/recheck-spectral-annotation-portability/check.py RETAG_CSV CODAMD_CSV DIALOGUES_CSV
+~~~
+
+Both report 873 eligible cues, 660 with shared section support, 169 portable cues out of 177 clean with a target in S19A, and eight unresolved. The independent recount also reports the four changes of selected annotated start outside the clean subset. For private case-by-case verification, add the scorer's `--cases PATH` and the checker's `--compare-cases PATH` using the same external output path. Both scripts accept `--self-test` for synthetic checks. Verified with Python 3.11.9.
+
+
 ## Paired quiet
 
 [T-2123 result](../theories/failed/paired-quiet.md) · [Frozen plan](paired-quiet-plan.md) · [DataONE and Atlantic inventory](paired-quiet-archive.md)
