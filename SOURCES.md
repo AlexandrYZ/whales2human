@@ -2589,7 +2589,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-24 | @nekutsy · [#2712](https://github.com/DenisSergeevitch/whales2human/pull/2712) | [T-2712 · Shared pace without copying](experiments/shared-tempo-audit/README.md) and [Field test](experiments/shared-tempo-audit/field-result.md) | [S01](#s01-dominica-dialogues), Sharma et al., Project CETI and DSWP. Simulate gaps on 2,491 starts using REC, Whale, TsTo and order on seven dates. Compare S01 starts, REC and intervals to [S19A](#s19a-retagged-deployment), Assayag et al., DSWP. Rebuild openings by Tag, REC, Bout, time, count, gaps and focal role on 13 reused dates. Check other tags and wearer IDs. [S06](#s06-depth-and-posture), Jacobs et al. v2, CC BY 4.0, p, A and fs on the same tags with [T-1632](experiments/behaviour-labels/README.md) bounds and movement flags. Link only for both tables |
 | 2026-12-24 | @NikitaZhidkov · [#2592](https://github.com/DenisSergeevitch/whales2human/pull/2592) | [T-2592 · Killer whales during a playback](theories/current/killer-whale-flight.md) | New [S2592K](#s2592k-killer-whales-hearing-pilot-whales): positions every 5 minutes of eight killer whales (supplement file 6) and the published direction score (file 3), SHA-256 checked. Speeds, forecasts and tests are ours. No source rows published. [S81D](#s81d-dolphin-response-time) cited for the dolphin times, no data used. |
 | 2026-12-24 | @NikitaZhidkov · [#2603](https://github.com/DenisSergeevitch/whales2human/pull/2603) | [T-2603 · Fives and sixes elsewhere](theories/current/five-six-elsewhere.md) | Reuse Vachon et al. [S28V](#s28v-caribbean-repertoires) v1 (`0fbb7f49…`, sheet `FULL`: date, `FVUnit`, click count, intervals; `LocName` in the review only; clans read from the colours of figure 1) and Hersh et al. [S782M](#s782m-mediterranean-dialects) analyzed codas (`67148f6e…`: date, `socunit`, `dialectname`, `loc`, click count, intervals). Hashes checked. The parent [T-1650](theories/current/count-rhythm.md) used [S02](#s02-pacific-codas), which shares no codas with either. Only group means and counts are published, under the terms of the tables (CC BY 4.0 and CC BY-SA 4.0). No new source. |
-| 2026-12-24 | @solucas1 · [#2782](https://github.com/DenisSergeevitch/whales2human/pull/2782) | [T-2782 · Hunts off Oregon](theories/failed/oregon-ends.md) | [S-OOI](#s-ooi-oregon-offshore-hydrophones): 36 whole days of HYDBBA105 and HYDBBA110, October 2023 to August 2024, 8,945 slots of five minutes, 684 GB, streamed and not kept, and two more days for development. Dates chosen from the presence table of [#1778](https://github.com/DenisSergeevitch/whales2human/pull/1778), whose sampled files are partly the same. That work computed no timing between whales. Its reserved dates were not opened. No audio included. |
+| 2026-12-24 | @solucas1 · [#2782](https://github.com/DenisSergeevitch/whales2human/pull/2782) | [T-2782 · Hunts off Oregon](theories/failed/oregon-ends.md) | [S-OOI](#s-ooi-oregon-offshore-hydrophones): 36 days of HYDBBA105 and HYDBBA110, October 2023 to August 2024, 8,945 of 10,368 slots of five minutes, 684 GB, fetched by program on 2026-12-24 and not kept, and two more days for development. Dates chosen from the presence table of [#1778](https://github.com/DenisSergeevitch/whales2human/pull/1778), whose sampled files are partly the same. That work computed no timing between whales. Its reserved dates were not opened. No audio included. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -9961,8 +9961,8 @@ accessed 2026-12-22.
   [files.csv](experiments/oregon-pair/files.csv). Names, sizes and SHA-256
   values are in [inputs.csv](experiments/oregon-pair/inputs.csv), taken on
   2026-12-23 from a live folder that OOI may change. Streamed, not kept.
-- **Also used, whole days:** the 36 dates of [T-2782](theories/failed/oregon-ends.md), both hydrophones, names, sizes and
-  SHA-256 in [inputs.csv.gz](experiments/oregon-ends/inputs.csv.gz), read on 2026-12-24. 2024-08-02 and 2024-06-28 were read for development.
+- **Also used, all slots listed for both hydrophones:** the 36 dates of [T-2782](theories/failed/oregon-ends.md), 8,945 of 10,368
+  slots, names, sizes and SHA-256 in [inputs.csv.gz](experiments/oregon-ends/inputs.csv.gz), read by program on 2026-12-24. 2024-08-02 and 2024-06-28 were read for development.
 - **Terms:** "All OOI data are freely available to everyone who has an
   Internet connection. The only requirement for use of OOI data is to
   acknowledge OOI as its source, provide citations where appropriate,
@@ -9977,6 +9977,11 @@ accessed 2026-12-22.
   funded by the US National Science Foundation under Cooperative
   Agreement No. 2244833, and the Woods Hole Oceanographic Institution
   OOI Program Office.
+- **Automated access:** the server's `robots.txt` disallows it for everyone. OOI's
+  [help page](https://oceanobservatories.org/knowledgebase/how-do-i-download-an-entire-raw-data-directory/)
+  tells users to fetch whole folders from this server with
+  `wget -r -np -e robots=off`. Both read on 2026-12-25. Decide for yourself
+  before fetching.
 - **Reserved, not opened:** 2024-01-08 to 2024-03-24 and all dates from
   2025-01-01, for a later repeat of #1651 and #1673.
 

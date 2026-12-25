@@ -18,7 +18,9 @@ The sound comes from the seabed station of the US Ocean Observatories Initiative
 
 A hunt is a track of steady clicks from one delay for 8 minutes or more. A pair is two tracks from clearly different delays, heard at once for five minutes or more. Left out beforehand: echoes, tracks cut by gaps, tracks that seem to resume, uneven tracks (chance rhythms, as [@abarsegov found among dolphin clicks](https://github.com/DenisSergeevitch/whales2human/pull/2560)), the station's own knocking, and ends in rising noise. For chance, the lengths of the hunts that began in the same four hours are dealt anew over their beginnings.
 
-**36 whole days in 16 stays of whales, October 2023 to August 2024, 684 GB of sound.** 1,478 hunts on 35 days in 15 stays were kept.
+**8,945 of the 10,368 five-minute slots of 36 days (86%), in 16 stays of whales, October 2023 to August 2024, 684 GB of sound.** That is all the archive lists for both hydrophones. 18 days are complete. The thinnest are 20 July (19 of 288 slots), 5 July (53) and 24 November (109). Missing slots are gaps, and hunts that begin or end at a gap were left out. 1,478 hunts on 35 days in 15 stays were kept.
+
+**How the sound was fetched:** by our program from the [raw data archive](https://rawdata.oceanobservatories.org/files/CE04OSBP/LJ01C/) of the Ocean Observatories Initiative, on 24 December 2026, six files at a time, and not kept. The `robots.txt` of that server turns away all automated access. OOI's own [help page](https://oceanobservatories.org/knowledgebase/how-do-i-download-an-entire-raw-data-directory/) tells users to download whole folders with `wget -r -np -e robots=off`. We read both only after the maintainer pointed to the first.
 
 | | Near ends | Expected | More in 100 pairs, 95% over stays | p |
 | --- | ---: | ---: | --- | ---: |
@@ -64,4 +66,4 @@ A hunt is a track of steady clicks from one delay for 8 minutes or more. A pair 
 
 Pairs whose distance is known, or tagged companions. More days of this kind would only narrow a small number further. Do not rescore these days with other windows.
 
-This material is based upon work supported by the [Ocean Observatories Initiative](../../SOURCES.md#s-ooi-oregon-offshore-hydrophones), a major facility fully funded by the US National Science Foundation.
+This material is based upon work supported by the [Ocean Observatories Initiative](../../SOURCES.md#s-ooi-oregon-offshore-hydrophones), a major facility fully funded by the US National Science Foundation, and the Woods Hole Oceanographic Institution OOI Program Office.
