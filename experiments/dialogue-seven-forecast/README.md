@@ -90,3 +90,16 @@ python3 -I "$E/adaptation_support_check.py" "$INPUT_DIR/s19a.csv" "$INPUT_DIR/s0
 sha256sum /tmp/adaptation-support.json /tmp/adaptation-support-check.json
 ```
 Expected 397 prefix anchors, 105 parent content cases, 28/7-date optimistic history ceiling after excluding sw061b00; 3/2-date actual adaptation candidates; 141/146 joint prior pair instances, no relation flips. No outcome score; see precise scope and limits in report.
+
+## Triadic local-role selection, sequence order, and prospective design
+
+[Report](triad-order.md) · [Frozen empirical plan](triad-order-plan.md) · [Frozen synthetic design](triad-prospective-plan.md). Same pinned S19A/S01 and parent result. Python 3, NumPy; SciPy required for exact prospective binomial calculation only.
+```sh
+export OPENBLAS_NUM_THREADS=1
+python3 -I "$E/triad_order.py" "$INPUT_DIR/s19a.csv" "$INPUT_DIR/s01.csv" "$E/result.json" > /tmp/triad-order.json
+python3 -I "$E/triad_order_check.py" "$INPUT_DIR/s19a.csv" "$INPUT_DIR/s01.csv" "$E/result.json" /tmp/triad-order.json > /tmp/triad-order-check.json
+python3 -I "$E/triad_prospective.py" > /tmp/triad-prospective.json
+python3 -I "$E/triad_prospective_check.py" /tmp/triad-prospective.json > /tmp/triad-prospective-check.json
+sha256sum /tmp/triad-order.json /tmp/triad-order-check.json /tmp/triad-prospective.json /tmp/triad-prospective-check.json
+```
+Expected 46/1549 triadic anchors, primary 23 with 5 conditional B/C and 3 grammar-qualified all B; no fit. Primary 4/5 jointly scoreable cross-export and 2/3 sequence eligible. Synthetic hypothetical 70% conditional win requires 80 groups under complete coverage or 195 at 90% coverage for conservative three-claim joint assurance ≥80%; no empirical power estimate.

@@ -1,6 +1,6 @@
 # Reproduce the findings
 
-[T-2937 · Seven dialogue forecasts](dialogue-seven-forecast/README.md) · [Report](../theories/current/dialogue-seven-forecast.md) · [Selection audit](dialogue-seven-forecast/selection-audit.md) · [Opener bounds](dialogue-seven-forecast/opener-bounds.md) · [Cross-export audit](dialogue-seven-forecast/opener-crosswalk.md) · [Conditional audit budget](dialogue-seven-forecast/opener-audit-budget.md) · [Immediate-transition crosswalk](dialogue-seven-forecast/transition-crosswalk.md) · [Repair issue crosswalk](dialogue-seven-forecast/repair-crosswalk.md) · [Adaptation support](dialogue-seven-forecast/adaptation-support.md). Negative family result, differential observed selection, conditional label bounds and agreement without acoustic validation.
+[T-2937 · Seven dialogue forecasts](dialogue-seven-forecast/README.md) · [Report](../theories/current/dialogue-seven-forecast.md) · [Selection audit](dialogue-seven-forecast/selection-audit.md) · [Opener bounds](dialogue-seven-forecast/opener-bounds.md) · [Cross-export audit](dialogue-seven-forecast/opener-crosswalk.md) · [Conditional audit budget](dialogue-seven-forecast/opener-audit-budget.md) · [Immediate-transition crosswalk](dialogue-seven-forecast/transition-crosswalk.md) · [Repair issue crosswalk](dialogue-seven-forecast/repair-crosswalk.md) · [Adaptation support](dialogue-seven-forecast/adaptation-support.md) · [Triadic order and prospective design](dialogue-seven-forecast/triad-order.md). Negative family result, differential observed selection, conditional label bounds and agreement without acoustic validation.
 
 [T-2846 · Watkins cross-pair ordinary track audit](watkins-track-crosscheck/README.md) · [Report](../theories/failed/watkins-track-crosscheck.md) · Full-match and [four-click prefix-only](watkins-track-crosscheck/README.md#four-click-prefix-follow-up) engineering gates failed on both main tapes; replay needs six pinned derived gzip tables only.
 
@@ -4014,6 +4014,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1076 · Rhythm in adult repeats](adult-practice.md)
 
+[T-2775 · Which verdicts rest on too narrow a band from a few redrawn days?](few-days/README.md)
+
 [T-1511 · Ordering supplied names on simultaneous calls](id-coincident.md)
 
 [T-1185 · Pulse patterns across receivers](caller-anchor.md)
@@ -4655,6 +4657,16 @@ python3 -m venv .venv
 ```
 
 We ran the pressure replay with NumPy 2.4.6 and SciPy 1.15.3. It reconstructs the three decisions on all 45 original rows. It replaces the first pressure sample, stops before possible tag release, and requires complete coverage. This run keeps the sample fixed. It cannot test the original caller assignments or independently reselect the excursions. The medians in the report come from the original continuous-time analysis.
+
+## T01 local support within recording labels
+
+[Plan](t01-local-support/plan.md) · [Result](../theories/failed/within-tag-listener.md#could-both-dives-be-compared-inside-recording-labels) · [PR #2786](https://github.com/DenisSergeevitch/whales2human/pull/2786). Run from the repository root with Python 3.10+ and the checked-in manifest.
+
+```sh
+python3 -I experiments/t01-local-support/audit.py
+```
+
+Expect 5, 4 and 4 supported departure rows covering 2, 1 and 1 dives respectively when grouping by tag, then also recording label, then also role and prior descent.
 
 ## T01 within-tag listener test
 
@@ -53450,6 +53462,10 @@ P="$D/env/bin/python"; E=experiments/deaf-minute
 
 `mended.py` runs all five programs, unchanged, on records without the faults of the depth sensor. Expect 18 rests of 116, 0 against 4.43 and 2 against 6.97, and `silence starts long before leaving`: this is the result. The original score gives 19 rests of 120, 0 against 4.97 and 3 against 7.95, and the same verdict. `checks.py` was written after the score. No step is manual.
 
+## T-2776 Click letters
+
+T-2776 · [#2776](https://github.com/DenisSergeevitch/whales2human/pull/2776) · [Plan](click-letters/plan.md) · [Replay](click-letters/README.md) · [Result](../theories/current/click-letters.md). Run `python3 check.py` in `experiments/click-letters`. Expect `22200 clicks` and, for all known callers, `0.025, shuffled 0.012, p 0.0975`.
+
 ## Buzz dispersion and depth
 
 T-1995 · [#1995](https://github.com/DenisSergeevitch/whales2human/pull/1995) · [Plan](buzz-depth-band-plan.md) · [Result](../theories/failed/buzz-depth-band.md)
@@ -54334,6 +54350,58 @@ python3 -I experiments/newborn-company/mothers.py "$P" "$G"
 ```
 
 Expect from `score` `mean +0.047, 90% range -0.058 to +0.151: NOT AS IN F`. All outputs replay to the letter except `synthetic.txt`, which moves by up to 3 points between runs. By hand: the points of Figure 2a were read off the paper with [figure.py](newborn-company/figure.py) and typed into `after.py`, and the births and mothers were typed into `company.py` from the sources named in the plan.
+
+## Hunts off Oregon ending together
+
+[T-2782](../theories/current/oregon-ends.md) asks whether two hunting whales off Oregon stop clicking together. [Plan](oregon-ends/plan.md). Python 3.11+ with NumPy; for the sound also SciPy, ObsPy, numba and soundfile.
+
+From the table of tracks, no download, about a minute each. The programs load `pair.py` of #1778 and so need all of the above:
+
+```sh
+cd experiments/oregon-ends
+python3 score.py score tracks      # output.txt: +1.1 in 100 (-0.9 to +3.2), p 0.1610, 301 of 1267
+python3 recount.py tracks 2000     # recount.txt, the second program, dealt without a fixed order of days: +1.1 (-1.1 to +3.0)
+python3 score.py power tracks 0.68 2000    # power.txt, about 20 minutes on four cores
+python3 silent.py score tracks     # silent.txt, from ends.csv: +2.1 (-0.5 to +5.5) without the 392 doubtful ends
+python3 after.py thin tracks       # after.txt, first part, asked by the reviewer after the score, 8 minutes
+python3 after.py cut tracks        # after.txt, second part, 8 minutes
+```
+
+The ends compared with the sound, from the tables in the branch, no download, ten seconds:
+
+```sh
+cd sound-check
+python3 ridge.py targets.csv judged.csv      # follows every delay, does not know the ends
+python3 join.py > classes.txt                # 48.8% of the ends of pairs not confirmed, upper limit 60.5%, by the reader 45.3%
+python3 ridge.py targets.csv other.csv 0 && python3 join.py other.csv > noflanks.txt    # 43.1% without the flanks
+python3 draw.py PICTURES                     # the pictures the reader saw, cut to 0.2 ms around the targets, needs matplotlib
+python3 sample.py ../tracks                  # sample.csv, slots.txt: how the ends were drawn
+python3 worlds.py ../tracks > worlds.txt    # worlds.txt, 40 minutes: how large the habit looks if a share of the ends is false
+```
+
+On another machine `judged.csv` can differ slightly: on Windows with NumPy 2.5.3 in 11 of 208 rows, by a few arrivals and third decimals. `classes.csv` and `classes.txt` came out the same there.
+
+From the sound, 684 GB, streamed and not kept, about ten hours on four cores. `$D` is a folder outside the checkout:
+
+```sh
+python3 scan.py "$D" 6 $(cat dates.txt) $(cat dates-added.txt)               # clicks and delays, resumes where it stopped
+python3 score.py tracks "$D" tracks $(cat dates.txt) $(cat dates-added.txt) > count.txt    # also tracks.csv, tracks-moments.csv.gz
+python3 echo.py "$D" $(cat dates.txt) $(cat dates-added.txt) > echo.txt
+python3 seam.py "$D" $(cat dates.txt) $(cat dates-added.txt) > seam.txt
+python3 silent.py count "$D" tracks    # ends.csv, clicks before and after every end, asked after the score
+python3 scan.py "$D" 6 2024-08-02 && python3 plant.py "$D" "$D-plants" && python3 gate.py "$D-plants" > plant.txt
+```
+
+For the comparison with the sound, 140 slots, 10 GB, `$S` for the sound, `$A` for the arrivals. Read [what OOI says about programs](../SOURCES.md#s-ooi-oregon-offshore-hydrophones) first:
+
+```sh
+cd sound-check
+python3 fetch.py "$S" $(cat dev.txt) $(cat slots.txt)      # one file at a time
+python3 plants.py "$S" "$D" 12 > plants.txt                # known ends: 30 of 32 found, 3 of 64 false
+python3 gcc.py "$S" "$A" > clock.txt && python3 targets.py "$D" "$A" && python3 table.py "$A"
+```
+
+Fixed seeds, no manual step but the reader of the pictures. OOI may change its live folder: compare with [inputs.csv.gz](oregon-ends/inputs.csv.gz).
 
 ## Falling silent together
 
@@ -55284,6 +55352,25 @@ python3 -I $E/check_power.py "$P" "$D/report.txt" 400      # 10 minutes or more
 
 Expect from `score` `MAIN corrected -0.10 (-0.54 to +0.34), 13 families` and `VERDICT NO LARGE RISE`. No manual step. `inputs.sha256` calls the photographs `photoid.xlsx` and the report `tixier-2021-report.pdf`. The sum of `report.txt` is for `pdftotext` 26.02.0.
 
+## T-2780 Groups apart
+
+[Result](../theories/failed/groups-apart.md) · [plan](groups-apart/plan.md) · [program](groups-apart/apart.py), [score](groups-apart/output.txt), [made-up tables](groups-apart/madeup.txt) · [checks after the score](groups-apart/after.py), [output](groups-apart/after.txt) · [second program](groups-apart/check.py), [output](groups-apart/check.txt) · [recount in review](groups-apart/check_review.py), [output](groups-apart/check_review.txt). Python with NumPy. `check_review.py` needs only the standard library.
+
+The inputs are [S2780M](../SOURCES.md#s2780m-azores-whale-watch-notes) and [S2780F](../SOURCES.md#s2780f-futurismo-whale-watch-notes), kept outside the repository. Fetch each `dwca.zip`, compare its SHA-256 with the [plan](groups-apart/plan.md#data) and unpack it into a folder of its own. No other manual step.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/groups-apart
+python3 -I $E/apart.py supply MONICET_FOLDER
+python3 -I $E/apart.py score MONICET_FOLDER FUTURISMO_FOLDER
+python3 -I $E/check.py MONICET_FOLDER
+python3 -I $E/check_review.py MONICET_FOLDER
+python3 -I $E/after.py MONICET_FOLDER 400
+python3 -I $E/apart.py madeup MONICET_FOLDER 500 11
+```
+
+Expect `VERDICT: NO SHARED SITUATION OF 5 POINTS; nothing local shown` and, for far pairs, `-0.9 -3.5 +1.8 points`. `check.py` gives `far 4119 pairs, 352 dates, excess -0.87 points`. `after.py` and `madeup` take about two minutes each, the others seconds. Fixed seeds, so the outputs repeat to the last digit with the same NumPy.
+
 ## T-2774 After a gale
 
 [Result](../theories/failed/gale-leave.md) · [plan](gale-leave/plan.md) · [program](gale-leave/gale.py), [counts](gale-leave/results/count.txt), [made-up records](gale-leave/results/trials.txt), [score](gale-leave/results/score.txt) · [checks after the score](gale-leave/after.py), [output](gale-leave/results/after.txt) · [checks after the review](gale-leave/after_review.py), [output](gale-leave/results/after_review.txt) · [second count](gale-leave/check.py), [output](gale-leave/results/check.txt) · reviewer's [count and attacks](gale-leave/review_check.py), [output](gale-leave/results/review_check.txt). Python with NumPy.
@@ -55446,6 +55533,31 @@ python3 after.py $C/705 geometry-amar705.json --recorder AMAR705
 ```
 
 The commands for 2017-2018 and for the ten full days are in the [notes](accepted-again/course/notes.md). Expected: [score](accepted-again/course/score-amar705.txt), [2017-2018](accepted-again/course/score-season.txt), [ten days](accepted-again/course/score-ten-days.txt), [comparison](accepted-again/course/compare.txt), [after](accepted-again/course/after.txt), [part 2](accepted-again/hour/score.txt).
+
+## T-2777 Visitors off the Azores
+
+[T-2777](../theories/failed/azores-visitors.md) · [plan](azores-visitors/plan.md) · [program](azores-visitors/visitors.py), its [counts](azores-visitors/results/count.txt), [trials](azores-visitors/results/trials.txt) and [score](azores-visitors/results/score.txt) · [after the score](azores-visitors/after.py), [output](azores-visitors/results/after.txt) · [wider windows](azores-visitors/wide.py), [output](azores-visitors/results/wide.txt) · [second program](azores-visitors/check.py), [output](azores-visitors/results/check.txt) · [reviewer's recount](azores-visitors/check_review.py), [output](azores-visitors/results/check_review.txt)
+
+Python 3.12 or newer. NumPy for `visitors.py`, `after.py` and `wide.py`, the other two need the standard library only. `$D` is an empty folder outside the repository. The inputs are [S2777M](../SOURCES.md#s2777m-monicet-whale-watching-records) and [S2777F](../SOURCES.md#s2777f-futurismo-whale-watching-records), 10 MB together.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E="$PWD/experiments/azores-visitors"
+mkdir -p "$D/monicet" "$D/futurismo"
+curl -fLsS 'https://ipt.vliz.be/upload/archive.do?r=monicet&v=1.8' -o "$D/monicet/dwca.zip"
+curl -fLsS 'https://ipt.gbif.pt/ipt/archive.do?r=futurismo_sm_0818&v=1.5' -o "$D/futurismo/dwca.zip"
+for f in monicet futurismo; do unzip -q "$D/$f/dwca.zip" event.txt occurrence.txt -d "$D/$f"; done
+(cd "$D" && shasum -a 256 -c "$E/inputs.sha256")
+python3 -I "$E/visitors.py" "$D/monicet" "$D/futurismo" count
+python3 -I "$E/visitors.py" "$D/monicet" "$D/futurismo" trials 300 11
+python3 -I "$E/visitors.py" "$D/monicet" "$D/futurismo" score
+python3 -I "$E/check.py" "$D/monicet" "$D/futurismo"
+python3 -I "$E/after.py" "$D/monicet" "$D/futurismo"
+python3 -I "$E/wide.py" "$D/monicet" "$D/futurismo"
+python3 -I "$E/check_review.py" "$D/monicet" "$D/futurismo"
+```
+
+Expect `visits  160  expected  290.9  seen  266.0  missing +0.086  (+0.018, +0.154)` and `ANSWER BY THE RULE: no change by a fifth`. Each command takes from seconds to a few minutes. Fixed seeds, no manual step.
 
 ## T-2761 Right whale replies
 
@@ -55807,3 +55919,26 @@ python3 -I $E/still.py $D
 
 Expect `PLANNED: no. starts 106 (quiet hours 77, mirror 94), weeks 46. missing +0.068 (-0.053 to +0.178)` in seconds and `PLANNED, +1 to +4: 106 starts, 46 weeks, heard 2618, expected 2808, missing +0.068` from the reviewer's program. All eight take about four minutes together. Fixed seeds: a repeat gives the committed files byte for byte.
 
+## T-2778 Gathering width
+
+[Result](../theories/current/gathering-width.md) · [plan](gathering-width/plan.md) · [position errors](gathering-width/blur.txt), [trials](gathering-width/synthetic.txt), [score](gathering-width/output.txt), [second program](gathering-width/check.txt) · after the score: [checks](gathering-width/after.txt), [company](gathering-width/company.txt), [honesty of the limits](gathering-width/limits.txt), [checks asked for by the reviews](gathering-width/review_checks.txt), [runs](gathering-width/runs.txt) · by the reviewing agent: [own program](gathering-width/recheck.txt), [short without company](gathering-width/recheck_company.txt).
+
+Unpack three archives of [S2778W](../SOURCES.md#s2778w-two-whaling-ships-on-one-day) into one folder `$D`, so that it holds `AmericanOffshoreWhalingLogbookData`, `MauryLogbookData` and `CoMLLogbookData`. Python 3.11 or newer with NumPy, run on 3.14. Up to 1.5 GB of memory. Set `OMP_NUM_THREADS=1`.
+
+```sh
+(cd "$D" && shasum -a 256 -c -) < experiments/gathering-width/inputs.sha256
+E=experiments/gathering-width
+python3 -I $E/blur.py "$D"                 # position errors, no whales
+python3 -I $E/score.py "$D"                # the planned score, output.txt
+python3 -I $E/check.py "$D"                # second program
+python3 -I $E/after.py "$D"                # checks after the score
+python3 -I $E/company.py "$D" 60           # some 10 minutes
+python3 -I $E/limits.py "$D" 300           # some 10 minutes
+python3 -I $E/review_checks.py "$D" 200    # some 10 minutes
+python3 -I $E/runs.py "$D"                 # joint meetings joined into runs
+python3 -I $E/recheck.py "$D"              # the reviewing agent's own program
+python3 -I $E/recheck_company.py "$D"
+python3 -I $E/synthetic.py "$D" 200        # the trials of the plan, about 45 minutes
+```
+
+Expect `lift  1.43  (1.23 to 1.66)` for near, `1.23  (1.05 to 1.45)` for far and `VERDICT  width: no answer | lasting: short`. The first four take one to four minutes each. Fixed seeds, no manual step. `synthetic.py` also prints its running time, which is left out of the committed file. Only the main table's checksum is enforced by the programs.
