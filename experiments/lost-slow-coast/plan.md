@@ -51,3 +51,17 @@ Even tracks are shown without a vote. A slope of -2.3% is planted in the closest
 - The whales are built from whales that were found.
 - Echoes and dolphins are only there as random clicks.
 - Size, food, place and season can make a real slope. This is only about counting.
+
+## Added on 25 December 2026, evening: the seas again with the measured loss
+
+Written and pushed before any of these runs. The score above is unchanged and stays on the page.
+
+**What is new.** @abarsegov measured the loss on the real clicks in [#2903](https://github.com/DenisSergeevitch/whales2human/pull/2903), on all 4,335 recordings: L_real = −ln(n₁ / n₀) / ln(1.1) = 0.88 (0.77 to 1.00), with all click times stretched by 10% ([output](https://github.com/abarsegov/whales2human/blob/de981e81e/experiments/crowd-pace/known/loss-rate.txt)). We have not recounted it.
+
+**The rule** is the one this author wrote down for it in `experiments/coast-loss/plan.md` (commit ff0f90e8b, [PR 2889](https://github.com/DenisSergeevitch/whales2human/pull/2889)) before the number existed. For each of the 40 voting seas, L_made is measured the same way on its made-up whales (seeds (900 + k, sign +1), k = 0, 1, all recordings), and X = L_real − L_made is the loss the sea lacks. Each sea is run again as in `sea.py score` with X added as in `forced.py`: a found whale of log pace y stays with chance min(1, exp(−X (y − q))), q the 5th percentile of its recorder's log paces if X > 0 and the 95th if X < 0, with more extra whales so that as many are found. Twice: X at L_real = 0.88 and at 1.00.
+
+- **Stands:** what is left is below 0 in all 40 seas at 1.00.
+- **Not shown any more:** at 0.88, what is left reaches 0 in more than half of the seas.
+- **Undecided:** everything else.
+
+**Seen before:** everything on the page, including the forced losses of 0.6 to 4%; that #2903 finds the coast undecided in its own seas; and L_made on a third of the recordings, median 0.39 (0.18 to 0.87). Since three seas already reach 0 without a forced loss, "stands" is not expected.
