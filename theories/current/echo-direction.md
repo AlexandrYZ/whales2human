@@ -1,6 +1,6 @@
-# T-NNNN · Checked on a tag: the drift of an echo tells diving from rising
+# T-2800 · Checked on a tag: the drift of an echo tells diving from rising
 
-[#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · @crimeacs with Claude Code · 25 December 2026 · **exploratory** · [Rules](../../experiments/echo-direction/plan.md) · [Program](../../experiments/echo-direction/check.py) · [Gulf lines](../../experiments/echo-direction/gulf_lines.csv)
+[#2800](https://github.com/DenisSergeevitch/whales2human/pull/2800) · @crimeacs with Claude Code · 25 December 2026 · **exploratory** · [Rules](../../experiments/echo-direction/plan.md) · [Program](../../experiments/echo-direction/check.py) · [Gulf lines](../../experiments/echo-direction/gulf_lines.csv)
 
 **On one tagged whale the echo gave the right direction in all 64 pieces of 30 s in which it moved up or down.** A model says the sign should survive at a hydrophone kilometers away, unless the echo came by the seabed. Nobody has yet compared it with a known dive at a far hydrophone.
 

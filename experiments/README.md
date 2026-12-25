@@ -53972,7 +53972,7 @@ Expect `other output` for the three commands, and the seven published tables byt
 
 ## Diving or rising from an echo
 
-[T-NNNN](../theories/current/echo-direction.md). `python -I experiments/echo-direction/check.py INPUT_DIR` with three files of [S-AZORES-ECHO](../SOURCES.md#s-azores-echo-surface-returns-and-pressure), numpy and scipy, about 2 seconds. Expect `down 28 of 28, up 16 of 16` for the bottom echo. [Rules](echo-direction/plan.md).
+[T-2800](../theories/current/echo-direction.md). `python -I experiments/echo-direction/check.py INPUT_DIR` with three files of [S-AZORES-ECHO](../SOURCES.md#s-azores-echo-surface-returns-and-pressure), numpy and scipy, about 2 seconds. Expect `down 28 of 28, up 16 of 16` for the bottom echo. [Rules](echo-direction/plan.md).
 
 ## Last tactic
 

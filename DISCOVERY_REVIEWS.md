@@ -4501,7 +4501,7 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · @Shalimov04 · [#2536](https://github.com/DenisSergeevitch/whales2human/pull/2536) · No discovery changed. [Pitch swing on the other tag](theories/failed/pitch-neighbour.md) lost to B's own history and the fitted slopes had the wrong sign. Short timing matches still slip through. No listener check passed.
 
-2026-12-25 · @crimeacs · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · No discovery changed and the progress bar is unchanged. [Diving or rising from an echo](theories/current/echo-direction.md): on one tag the drift of the echo, read as in [T-2639](theories/current/pacific-fast-start.md), gave the direction in all 64 moving pieces. Exploratory, one whale, not checked at a far hydrophone.
+2026-12-25 · @crimeacs · [#2800](https://github.com/DenisSergeevitch/whales2human/pull/2800) · No discovery changed and the progress bar is unchanged. [Diving or rising from an echo](theories/current/echo-direction.md): on one tag the drift of the echo, read as in [T-2639](theories/current/pacific-fast-start.md), gave the direction in all 64 moving pieces. Exploratory, one whale, not checked at a far hydrophone.
 
 2026-12-24 · @Shalimov04 · [#2541](https://github.com/DenisSergeevitch/whales2human/pull/2541) · No discovery changed. [The 300–800 ms forecast](theories/failed/early-return.md) lost to B alone. The later check of earlier starts missed the gain requirement on reused dates. The two gap flags disagreed on only eight early returns. No listener check passed.
 
