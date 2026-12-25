@@ -58,7 +58,7 @@ A hunt is a track of steady clicks from one delay for 8 minutes or more. A pair 
 | **Not confirmed (this one was to decide)** | **49%** | **60%** |
 | Of these "lost" or "late": the whale clicked on, or was hardly heard before our end | 28% | 41% |
 | A second reader, by eye from pictures, also blind | 45% | 57% |
-| Not confirmed by either of the two | 36% | 49% |
+| Not confirmed by either of the two | 36.5% | 49% |
 
 - **What goes wrong.** Mostly the whale goes on after a pause or a weak stretch and our program loses it. Sometimes it takes up another whale at nearly the same angle, or runs on after the whale has stopped.
 - **Our estimate errs upwards.** A neighbor that clicks on can hide a true end, and the check hears a whale between two others badly. Without the rule that causes this, 43% are not confirmed ([output](../../experiments/oregon-ends/sound-check/noflanks.txt)). The check can also err the other way: it called 13 of 79 tracks silent that should run through their window. Every upper limit in the table stays above 30%.
