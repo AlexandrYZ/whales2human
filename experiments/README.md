@@ -16667,6 +16667,8 @@ for how the original bouts were selected.
 
 ## Pair distance
 
+[Reciprocal timing on the April pair](recheck-reciprocal-range/README.md) reconstructs the S19A links and compares local clock-canceling brackets with earlier reciprocal pairs.
+
 [T-297](../theories/current/pair-range.md) uses the
 [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV and `DominicaCodas.csv`,
 the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table for date
