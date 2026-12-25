@@ -54762,3 +54762,19 @@ python3 -I $E/after.py clicks "$O" $E/tapes.csv "$O/clicks"
 ```
 
 Expect `NO-GO` with 7 clean openings on the scoring dates (3, 2, 1 and 1). `second_count.py` does not leave out tapes, so its total is 8, with one on 87005. `gate.py score` refuses to run after a NO-GO. `after.py planted` runs three tapes at a time and needs several GB for each. In zsh, write `${=T}` for `$T`.
+
+## T-TBD Climb after a stop
+
+[Result](../theories/failed/climb-after-stop.md) · [plan](climb-after-stop/plan.md) · [program](climb-after-stop/climb_after_stop.py), [blind design run](climb-after-stop/design.txt), [score](climb-after-stop/output.txt), [numbers](climb-after-stop/results.json), [by encounter](climb-after-stop/encounters.csv) · [second count](climb-after-stop/recount.py), [output](climb-after-stop/recount.txt) · [checks after the score](climb-after-stop/after_score.py), [output](climb-after-stop/after-score.txt). Python 3, standard library only.
+
+Nine tables of [SADEON](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) that are checked in under `experiments/adeon/`. No audio, no download, no manual step. The programs stop if a table differs from the checksums of the plan.
+
+```sh
+E=experiments/climb-after-stop
+python3 -I $E/climb_after_stop.py design
+python3 -I $E/climb_after_stop.py score
+python3 -I $E/recount.py
+python3 -I $E/after_score.py
+```
+
+Expect `all checks: PASS` and `nothing planted: CONFIRMED 0, REFUTED 20, INCONCLUSIVE 0` in the design run, `+3.500 m (95% -1.030 to +7.336)` and `Verdict by the frozen rule: REFUTED` in the score, and `167 of 167 numbers agree with results.json` with `PASS` from the second count. Fixed seeds, so all outputs repeat. The design run takes about two minutes, the others under half a minute each. In `results.json` the readings without a vote are the first item of the list `sensitivity`.

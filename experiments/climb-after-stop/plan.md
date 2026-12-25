@@ -167,4 +167,9 @@ None after the freeze.
 
 ## Found after scoring
 
-Nothing yet.
+Scored once on 2026-12-25, after the commit `0bdf06fb0` that holds this plan. Verdict REFUTED: [result](../../theories/failed/climb-after-stop.md). The text above this heading is unchanged since that commit.
+
+1. **Layout of `results.json`.** A chained assignment in `score()` stores the readings without a vote as a list of two items, the readings and the next unused seed, where one table was meant. No number is affected. The frozen program is left as it was, and `recount.py` reads the first item.
+2. **Questions added after the score**, in [`after_score.py`](after_score.py) ([output](after-score.txt)), seeds 20261255 to 20261259, none with a vote: the difference of the coefficients of A and B with an interval over encounters; and stops dealt again inside the recordings for the season 2018-2019, for recordings of 9 or 18 minutes, for recordings of 4 or 5 minutes and for every stop as one cue. They were chosen because two unplanned intervals lay above 0.
+3. **A second upper end**, from the spread of the deals in place of the interval (estimate + 1.96 × sd of the deals = 10.5 m), is given on the result page. The plan's rule uses the interval alone; both are below K\*.
+4. `recount.py` was written after the score, from this text. Its first version summed 1,999 unlike fractions for a mean and did not finish in six minutes; the mean and sd of the decoys and deals are now taken in floats from the exact values. Everything else in it is exact.
