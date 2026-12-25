@@ -150,6 +150,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-24 · @weals-theater · [#2729](https://github.com/DenisSergeevitch/whales2human/pull/2729) · No discovery changed. [T-2729](theories/current/hunt-clock.md) separates depth at clicks from depth over time. Order survives on reused hunts under stated bounds. Slower changes remain a rival, no recipient identified and no translation check passed.
 
+2026-12-25 · @weals-theater · [#2996](https://github.com/DenisSergeevitch/whales2human/pull/2996) · No discovery changed. [The earlier overlap](theories/failed/four-second-return.md) missed the forecast gate on reused tags. The additional selection check does not establish a listener response or change the progress bar.
+
 2026-12-25 · @weals-theater · [#2855](https://github.com/DenisSergeevitch/whales2human/pull/2855) · No discovery changed. [T-2855](theories/current/dive-trend.md) tests depth order on reused dives. The Gulf result assumes independent rearrangements of stretches. No listener or new progress check.
 
 2026-12-24 · @Waland2 · [#2608](https://github.com/DenisSergeevitch/whales2human/pull/2608) · No discovery changed. [Six shared sequences](experiments/paired-arrival/arrival-result.md) from #2126 left recorder order unresolved and the frozen 23 May timing check failed. No evidence of reception or change to the progress checks.
