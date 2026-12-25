@@ -5,6 +5,7 @@ audit.py times LOCATED.csv ANCHORS.csv    the check against the times of #2095 (
 audit.py crowd CLICKS LOCATED.csv TABLE ...   added after the score: are starts lost beside other sources?
 audit.py strict CLICKS LOCATED.csv TABLE ...   added after the second count: does the source begin with the coda?
 audit.py pool LOCATED.csv DELAYS.csv   added later: close starts from two directions on every tape with directions
+audit.py fix CLICKS S28V.xlsx LOCATED.csv OUT.csv   added after review: the located codas without two wrong places
 audit.py power   how often a table of a given quality gets each reading
 audit.py test
 
@@ -27,6 +28,7 @@ SURE, FAIR, SLACK = 0.0005, 0.001, 20.0  # s: tolerance per click of anchors and
 SHARE, QUIET, SPREAD = 0.75, 0.3, 0.4  # clicks one source must hold; s of its silence before a start; ms around one delay
 TRAIN = 0.6  # s of silence that ends a train in #2762
 ENOUGH, CHANCE = 10, 0.2  # located codas a table needs for a reading, and the most of them that may be chance
+WRONG = {("84015_12", "19840134")}  # a chance match 2 s before the coda, found by @eugeneasib in #2881, cause by the maintainer
 PAIRS = 80  # pairs of starts at 0.15 to 3 s that a test of joint starts needs, see plan.md
 
 
@@ -232,6 +234,38 @@ def pool(located, delays):
     print(f"all {len(codas)} tapes: {sum(map(len, codas.values()))} codas, {sum(map(len, near.values()))} pairs (a test needs {PAIRS})")
 
 
+def doubles(found):
+    """Pairs of located codas that share clicks, with the number shared."""
+    keys = sorted(found)
+    return [(a, b, n) for i, a in enumerate(keys) for b in keys[i + 1 :] if (n := len(set(found[a]) & set(found[b])))]
+
+
+def fix(folder, book, located, out):
+    """Counts one set of clicks once, for the coda that fits it as an anchor, and drops the places in WRONG."""
+    rows, drop = load(located), set(WRONG)
+    for name in dict.fromkeys(r["table"] for r in rows):
+        with gzip.open(Path(folder) / f"{name}.csv.gz", "rt") as f:
+            times = sorted(float(r["t_s"]) for r in csv.DictReader(f))
+        names, codas = zip(*marked(book, name.split("_")[0]))
+        chain = anchors(codas, times)
+        found = {**chain, **between(codas, times, chain)}
+        for a, b, n in doubles(found):
+            same = found[a] == found[b]
+            if same:
+                drop.add((name, str(names[a if b in chain else b])))
+            print(f"{name}: {names[a]} and {names[b]} share {n} of {len(found[a])} and {len(found[b])} clicks" + (", counted once" if same else ", left as they are"))
+    kept = [r for r in rows if (r["table"], r["coda"]) not in drop]
+    assert len(rows) - len(kept) == len(drop)
+    with open(out, "w", newline="") as f:
+        w = csv.DictWriter(f, rows[0], lineterminator="\n")
+        w.writeheader()
+        w.writerows(kept)
+    for name in sorted({t for t, _ in drop}):
+        for word, part in (("planned", rows), ("corrected", kept)):
+            v = [int(r["start_kept"]) for r in part if r["table"] == name]
+            print(f"{name} {word}: " + "start kept {} of {} = {:.0%} ({:.0%} to {:.0%}), ".format(sum(v), len(v), sum(v) / len(v), *wilson(sum(v), len(v))) + reading(sum(v), len(v)))
+
+
 def test():
     rng, coda = random.Random(1), [0.2, 0.2, 0.15, 0.15]
     codas = [[g * rng.uniform(0.7, 1.3) for g in coda] for _ in range(30)]
@@ -245,6 +279,7 @@ def test():
     found = {**chain, **between(codas, times, chain)}
     assert len(found) == 30 and all(abs(times[i[0]] - 20 * k) < 1e-6 for k, i in found.items())
     assert all(all(judge(i, clicks, by).values()) for i in found.values())
+    assert not doubles(found) and doubles({0: [1, 2, 3], 1: [1, 2, 3], 2: [3, 4]}) == [(0, 1, 3), (0, 2, 1), (1, 2, 1)]
     split = [(t, s if n % 2 else s + 500, d) for n, (t, s, d) in enumerate(clicks)]
     by = defaultdict(list)
     for t, s, _ in split:
@@ -259,7 +294,7 @@ def test():
 if __name__ == "__main__":
     if sys.argv[1:] in (["test"], ["power"]):
         globals()[sys.argv[1]]()
-    elif sys.argv[1:2] in (["times"], ["crowd"], ["strict"], ["pool"]):
+    elif sys.argv[1:2] in (["times"], ["crowd"], ["strict"], ["pool"], ["fix"]):
         globals()[sys.argv[1]](*sys.argv[2:])
     elif len(sys.argv) > 4:
         with open(sys.argv[3], "w", newline="") as f:
