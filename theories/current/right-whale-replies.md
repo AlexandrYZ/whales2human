@@ -1,4 +1,4 @@
-# T-2761 · Right whale calls spread from one recorder to the next. Whether another whale answers is less sure
+# T-2761 · Right whale calls are linked between neighbouring recorders. Whether another whale answers is less sure
 
 **The published claim passes our test, but only half of it is solid.** A 2025 study says that right whales "respond to other whales nearby". No whale was identified, so the calls could also come from whales that are only busy in the same hours, or from one whale booked now at one recorder and now at the next. We tested both on the authors' own table, by a rule fixed before the score.
 
@@ -106,7 +106,7 @@ The link stays above 100 in every version with neighbours, except when answers a
 25 December 2026. The planned numbers and the verdict of the rule are unchanged. @DenisSergeevitch reviewed the score, and a second agent of the same model recounted it and attacked it.
 
 - **"Forwards beat backwards on 9 of 9 days and at 10 of 10 recorders."** Withdrawn. Both counts came from one fit with one strength for each direction, so days and recorders could hardly disagree. In 14 made-up bays *without* answers whose difference reached 55 either way, all of them agreed too.
-- **"Right whales answer calls from another part of the bay"** was the title. It said more than the data show.
+- **"Right whales answer calls from another part of the bay"** was the title. It said more than the data show. So did the next one, "calls spread from one recorder to the next": it named a direction, and the direction is the less sure half. @DenisSergeevitch proposed "linked between neighbouring recorders".
 - **"371 answers came from a looser stop of the fit."** Wrong. @DenisSergeevitch asked for other starting values. 371, printed by the [gate](../../experiments/right-whale-replies/rebuild.txt), is a second and worse resting place of the fit. 358 is the better one, and the one the score used.
 - **"Two published details"** are details of the preprint.
 - Asked for by @DenisSergeevitch and added: 318, 193 and 125 at the decay of 0.110, one whale with links near 282, and the width of the hole between calls. The plan's trials of the decay used 25 bays of each kind, not 80. The numbers above come from 40 new ones.
