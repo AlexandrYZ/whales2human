@@ -1,8 +1,8 @@
 # T-3013 · A fresh gap change did not improve the wearer's next marked opening
 
-The wearer's previous first gap predicted its next marked first gap with **24.84 ms** mean absolute error. Adding the latest gap change from a different locally labeled voice gave **54.31 ms**, versus **54.10 ms** for the same model using an older change and **53.23 ms** for the model using prior history alone. All errors weight the 14 recording dates equally. The fresh model lost to persistence on all 14 dates.
+**Planned verdict: inconclusive.** After the wearer-ID correction, the fresh and stale models disagreed on eight earlier/later predictions, below the required ten. Fresh got two right and stale got six. The error comparisons describe this sample.
 
-The earlier/later comparison is **inconclusive** under the plan. The fresh and stale models made opposite predictions on eight cases across four dates, short of ten required. The fresh model got three right and the stale model five. This coverage limit does not erase the observed MAE deficit. It limits conclusions to the rule and sample evaluated here.
+Corrected equal-date mean absolute errors were **57.08 ms fresh, 56.86 ms stale, 55.95 ms history and 26.07 ms persistence** on 275 cases across 13 reused dates. The three fitted models all trailed the wearer's previous gap by more than 28 ms. This deficit reflects their shared model as well as the cue. The fresh cue also increased error by 1.12 ms against the same fit without either cue.
 
 @SeiOkami with OpenAI Codex · [#3013](https://github.com/DenisSergeevitch/whales2human/pull/3013) · 2026-12-25. The agent designed the comparison, froze the [plan](https://github.com/SeiOkami/whales2human/blob/dbf7e803d39bda2beaec4f4797cd75767c4d9455/experiments/recheck-fresh-stale-opening-gap/plan.md), wrote the replay and checked it using a separate SQLite selector and fit. [Implementation decisions](../../experiments/recheck-fresh-stale-opening-gap/implementation.md) were committed before scoring. No settings changed after scoring.
 
@@ -12,7 +12,23 @@ Use the [S19A](../../SOURCES.md#s19a-retagged-deployment) annotations by Assayag
 
 The fresh model adds the nonwearer's change from its latest previous first gap. The equally specified stale model instead uses the change between that role's two previous first gaps. The tag wearer's two previous gaps, both roles' timing history and recent annotation activity enter both fits. Each fit excludes the scored date and all dates with a known wearer shared with it. Its primary rival is own pace persistence and shared bout activity. The strongest simple rival repeats the wearer's last gap. These data do not measure movement at the time of the opportunity. [T-2861](https://github.com/DenisSergeevitch/whales2human/pull/2861) tested whether within-date calibration could recover opposite planted signs. The proposed coverage failed. The present test asks about predictive transfer across dates for a signed difference in one role's own gaps, finishing before the wearer begins. All 14 dates were already used. See the [plan](../../experiments/recheck-fresh-stale-opening-gap/plan.md) for differences from [T-2332](https://github.com/DenisSergeevitch/whales2human/pull/2332), [#1270](https://github.com/DenisSergeevitch/whales2human/pull/1270) and related forecasts.
 
-## Date results and checks
+## Review correction · 2026-12-25
+
+[Denis Sergeevitch's review](https://github.com/DenisSergeevitch/whales2human/pull/3013#pullrequestreview-6509348159) identified that the first implementation accepted positive integer IDN `9999` as a known wearer. S19A treats it as unknown on sw103a (see the [precedent](https://github.com/DenisSergeevitch/whales2human/blob/87e5dc7/experiments/coda-boundary-tempo/plan.md#L106)). The frozen plan excludes dates with an unknown wearer from both fitting and scoring. Removing 12 April 2016 and refitting implements that rule after the original scoring. The 618 issued and 281 resolved opportunities are otherwise the same. Six resolved opportunities are on the excluded date. The source annotations and eligibility criteria were unchanged.
+
+The [S19A source notes](../../SOURCES.md#s19a-retagged-deployment) also flag that local role 2 in sw061b00 may mix two voices. It supplied the candidate cue on 58 resolved exchanges. Its previous gap may belong to another whale. The post-review sensitivity removes these cases from both fitting and scoring, keeping the corrected identity rule and using the same remaining inputs and fold rules. The fresh model still trails history and persistence. Under the original ID policy with only the role screen, the 223 cases give 53.84, 54.01, 53.19 and 25.09 ms in the same order, consistent with the reviewer. This screen does not validate the remaining caller labels.
+
+| Analysis | Cases / dates | Fresh (ms) | Stale (ms) | History (ms) | Persistence (ms) | Opposed predictions: fresh vs stale correct |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Corrected ID screen | 275 / 13 | 57.08 | 56.86 | 55.95 | 26.07 | 2 vs 6 of 8 |
+| Corrected ID screen, ambiguous cue omitted | 217 / 13 | 56.39 | 56.67 | 55.86 | 26.34 | 0 vs 5 of 5 |
+| Original ID screen | 281 / 14 | 54.31 | 54.10 | 53.23 | 24.84 | 3 vs 5 of 8 |
+
+Fresh trailed persistence on all 13 corrected dates. The added error is +25.89 to +33.16 ms against persistence and +0.79 to +1.48 ms against history as each date is omitted in turn. Omitting the largest date gives 57.83, 57.66, 56.57 and 25.16 ms. The 192-case first-mark horizon gives 68.86, 68.04, 67.50 and 34.09 ms. Removing two double wearer claims after fitting gives 57.43, 57.19, 56.29 and 26.19 ms. A positive fresh coefficient in 10/13 fits did not yield a gain in mean error. No new dates were examined.
+
+## Original date results and checks
+
+The table and diagnostics below preserve the first scoring run before the wearer-ID correction. Its eight disagreements also fell below the planned support requirement, so these comparisons were descriptive.
 
 | Date | Scored | Persistence (ms) | History (ms) | Stale (ms) | Fresh (ms) |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -49,4 +65,11 @@ python -B -I experiments/recheck-fresh-stale-opening-gap/score.py /path/to/S19A.
 python -B -I experiments/recheck-fresh-stale-opening-gap/check.py /path/to/S19A.csv /tmp/t3013-score.json /tmp/t3013-cases.json
 ```
 
-The SQLite replay independently reproduced all 281 six-mark tuples and the date errors, agreeing across all four predictions within 1.02e−14 s. The [aggregate output](../../experiments/recheck-fresh-stale-opening-gap/results.json) contains date counts, losses and diagnostics. The full list of misses can be reproduced locally with the command above. It stays private along with all source rows.
+Run the separate ambiguity sensitivity with refitting:
+
+```sh
+python -B -I experiments/recheck-fresh-stale-opening-gap/score.py /path/to/S19A.csv --exclude-ambiguous-cue --private /tmp/t3013-role-cases.json > /tmp/t3013-role-score.json
+python -B -I experiments/recheck-fresh-stale-opening-gap/check.py /path/to/S19A.csv /tmp/t3013-role-score.json /tmp/t3013-role-cases.json --exclude-ambiguous-cue
+```
+
+SQLite window selection and independent weighted ridge normal equations reproduced all 275 corrected tuples and 217 sensitivity tuples, training-fold dates, directional counts and all four predictions within 1.39e−15 s. See the [corrected aggregate](../../experiments/recheck-fresh-stale-opening-gap/results.json) and the [original aggregate](https://github.com/SeiOkami/whales2human/blob/e5cb0e98cd179a713f6cf163c8fa6e5b6b76a910/experiments/recheck-fresh-stale-opening-gap/results.json). Detailed cases and misses stay local with the source rows.

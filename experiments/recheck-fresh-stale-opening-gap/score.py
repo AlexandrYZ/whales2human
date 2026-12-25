@@ -86,10 +86,13 @@ def load(path):
             if explicit and date(*map(int, explicit.groups()[::-1])).isoformat() != day:
                 raise ValueError(f"Explicit date disagrees on input line {line}")
             focal, role = map(number, (raw["Focal"], raw["Whale"]))
+            wearer_id = number(raw["IDN"])
+            if wearer_id == 9999:
+                wearer_id = math.nan  # S19A's unknown wearer sentinel
             credited = (focal == 1 and role == 1) or (focal == 0 and role >= 2 and role.is_integer())
             result.append(Row(line, day, tag, label(raw["REC"]), label(raw["Bout"]),
                               number(raw["TsTo"]), role if credited else math.nan,
-                              number(raw["IDN"]), number(raw["nClicks"]),
+                              wearer_id, number(raw["nClicks"]),
                               tuple(number(raw[f"ICI{i}"]) for i in range(1, 4))))
     if set(TAG_BY_DAY.items()) - {(row.day, row.tag) for row in result}:
         raise ValueError("Pinned roster is missing a tag")
@@ -312,15 +315,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv", type=Path)
     parser.add_argument("--private", type=Path, help="private destination for case-level diagnostics")
+    parser.add_argument("--exclude-ambiguous-cue", action="store_true",
+                        help="post-review sensitivity: omit sw061b00 role 2 cues before fitting")
     args = parser.parse_args()
     rows = load(args.csv)
     cases, counts = opportunities(rows)
+    ambiguous = {case[0].line for case in cases
+                 if (case[0].tag, case[0].rec, case[0].role) == ("sw061b", "sw061b00", 2)}
+    if args.exclude_ambiguous_cue:
+        cases = [case for case in cases if case[0].line not in ambiguous]
     scores, coefficients, identified, resolved_days = evaluate(cases, rows)
     audit_scores, audit_counts, links = paired_audit(rows, scores)
     full = aggregate(scores)
     absolute_window = [(r, p) for r, p in scores if 1 <= r[5].start - r[0].start <= 10]
     result = {"input_rows": len(rows), "selection": dict(counts), "identified_dates": identified,
-              "resolved_by_date": resolved_days, "main": full, "folds": coefficients,
+              "resolved_by_date": resolved_days, "ambiguous_cue_count": len(ambiguous),
+              "excluded_ambiguous_cues": args.exclude_ambiguous_cue, "main": full, "folds": coefficients,
               "first_mark_horizon": aggregate(absolute_window), "credit_audit": audit_counts,
               "cross_tag_pairs": links, "credit_audit_subset": aggregate(audit_scores)}
     print(json.dumps(result, indent=2, sort_keys=True))

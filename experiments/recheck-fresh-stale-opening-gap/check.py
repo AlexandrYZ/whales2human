@@ -50,7 +50,7 @@ def dataset(path):
                                                   whale >= 2 and int(whale) == whale)):
                 whale = None
             primary = PRIMARY[day] == tag
-            if whale == 1 and wearer is not None and wearer > 0 and wearer == int(wearer) and tag != "sw133b":
+            if whale == 1 and wearer is not None and wearer > 0 and wearer != 9999 and wearer == int(wearer) and tag != "sw133b":
                 all_ids[day].add(int(wearer))
                 if primary:
                     primary_ids[day].add(int(wearer))
@@ -95,8 +95,13 @@ WHERE b.role=1 AND b.gap IS NOT NULL AND b.t-(p.t+p.gap) BETWEEN 0.10 AND 10
 ORDER BY p.day,p.id
 """
 
-def rows(db):
-    for line in db.execute(QUERY):
+def rows(db, exclude_ambiguous=False):
+    query = QUERY
+    if exclude_ambiguous:
+        query = query.replace("ORDER BY p.day,p.id",
+                              "AND NOT (p.day='2015-03-02' AND p.rec='sw061b00' AND p.role=2) "
+                              "ORDER BY p.day,p.id")
+    for line in db.execute(query):
         day, *ids = line[:7]
         at, ag, a0t, a0g, a1g, b0t, b0g, b1t, b1g, bt, bg, own, other = line[7:]
         yield day, ids, bg, b0g, [math.log(b0g), math.log(b1g), math.log(a0g),
@@ -131,14 +136,22 @@ def main():
     parser.add_argument("source", type=Path)
     parser.add_argument("summary", type=Path)
     parser.add_argument("details", type=Path)
+    parser.add_argument("--exclude-ambiguous-cue", action="store_true")
     args = parser.parse_args()
     db, all_ids, primary_ids = dataset(args.source)
-    cases = list(rows(db))
     summary = json.loads(args.summary.read_text(encoding="utf-8-sig"))
+    all_cases = list(rows(db))
+    restricted = list(rows(db, exclude_ambiguous=True))
+    cases = restricted if args.exclude_ambiguous_cue else all_cases
+    if (summary["excluded_ambiguous_cues"] != args.exclude_ambiguous_cue or
+            summary["ambiguous_cue_count"] != len(all_cases) - len(restricted)):
+        raise AssertionError("Ambiguous cue screening differs")
     details = {tuple(r["lines"]): r for r in json.loads(args.details.read_text(encoding="utf-8-sig"))}
     if dict(Counter(r[0] for r in cases)) != summary["resolved_by_date"]:
         raise AssertionError("Per-date resolved case counts differ")
     eligible = {d for d, ids in primary_ids.items() if len(ids) == 1}
+    if eligible != set(summary["identified_dates"]):
+        raise AssertionError("Wearer ID eligibility differs")
     generated = set()
     differences = []
     for day in sorted(eligible):
@@ -146,10 +159,25 @@ def main():
         score = [r for r in cases if r[0]==day]
         if not score or len({r[0] for r in train}) < 3:
             continue
+        if sorted({r[0] for r in train}) != summary["folds"][day]["training_dates"]:
+            raise AssertionError("Training fold differs")
         base = list(range(8))
         columns = (base, base+[8], base+[9])
         fixed = [[r[3] for r in score]] + [predict(train, score, cols) for cols in columns]
         predictions = dict(zip(MODELS, fixed))
+        direction_counts = Counter()
+        for case, stale, fresh in zip(score, predictions["stale"], predictions["fresh"]):
+            signs = [0 if abs(gap - case[3]) <= 1e-12 else (1 if gap > case[3] else -1)
+                     for gap in (case[2], stale, fresh)]
+            truth, old, new = signs
+            if not all(signs):
+                direction_counts["ties"] += 1
+            elif old != new:
+                direction_counts["disagreements"] += 1
+                direction_counts["fresh_correct"] += truth == new
+                direction_counts["stale_correct"] += truth == old
+        if dict(direction_counts) != summary["main"]["dates"][day]["directions"]:
+            raise AssertionError("Directional counts differ")
         for model, forecasts in predictions.items():
             errors = []
             for r, p in zip(score, forecasts):
