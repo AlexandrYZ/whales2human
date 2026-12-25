@@ -3,7 +3,6 @@ from collections import Counter
 import csv
 from decimal import Decimal as D
 from pathlib import Path
-import subprocess
 
 base = Path(__file__).parent
 read = lambda name: list(csv.DictReader((base/f'id-bandcopy-recover-{name}.csv').read_text().splitlines()))
@@ -11,8 +10,9 @@ features = {int(r['row']):r for r in read('features')}
 files = read('files')
 assert len(files)==19 and sum(int(r['bytes_charged']) for r in files)<=160000000
 assert len(features)==sum(int(r['measured']) for r in files)
-code = subprocess.check_output(['git','show','12982dbf5:experiments/id_bandcopy_history.py'],text=True)
-history = {}
+script = base/'id_bandcopy_history.py'
+code = script.read_text()
+history = {'__file__': str(script)}
 exec(code[:code.index('def summarize')],history)
 original = history['pulse']
 targets = [r for r in history['rows'] if r['label']=='outside']

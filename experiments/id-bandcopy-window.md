@@ -8,4 +8,4 @@ The [original selector](who-clicks/codas.py) never requested 31 of 32 missing ru
 
 Preserve the 10400 frames and isolated 1/5 resampling at each original channel index. The query delay and array ratio position these windows. The earlier references were chosen without that delay. Restoring selectively missing features tests this direction-assisted pipeline on outside queries.
 
-Run `../inputs/env/bin/python -IB experiments/id_bandcopy_window.py` from the repository root with Git objects 134c8a46e and 12982dbf5 available. The [script](id_bandcopy_window.py) uses local files only.
+Run `python3 -IB experiments/id_bandcopy_window.py` from the repository root. The [script](id_bandcopy_window.py) uses local files only.

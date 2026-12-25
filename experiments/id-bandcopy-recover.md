@@ -21,13 +21,19 @@ The [range adapter](id_bandcopy_recover.py) checks HTTP 206, byte offsets and le
 
 Only the original transport and array storage change. The loop extracted from [codas.py](who-clicks/codas.py) uses the original global sample indices, channel-dependent delays and 200-frame padding. The original voice function then works on the float32 cuts. Each run belongs to its starting file only. The query delay aligns channels. The gallery precedes the query, but measuring the query still depends on direction. This check addresses selective feature availability on a diagnostic subset chosen by direction. It cannot validate blind assignment or biological source identity.
 
+## Further checks
+
+[Exact reference matching](id-bandnull-gallery.md) found no shared historical pair between the eleven complete outside queries and the 101 uniquely matching ones. A separate [artificial removal test](id-bandcopy-mask.md) left twelve outside pairs after deleting nearby directions. Ten failed quality and two failed end agreement. Neither test estimates the error rate on readable unfamiliar directions.
+
+The [window inventory](id-bandcopy-window.md) defines the missing runs. A [synthetic FLAC test](id-bandnull-seek.md) independently checks the window geometry.
+
 ## Reproduction
 
-The [offline check](id_bandcopy_recover_check.py) applies the frozen history rules and verifies the decisions separately using integer microseconds. It needs Git objects 134c8a46e and 12982dbf5. The optional range replay additionally uses 3dcac13c7 and NOAA HICEAS 2017 via [DCLDE](https://www.soest.hawaii.edu/ore/dclde/dataset/). Python 3.11.6, NumPy 2.3.5, SciPy 1.17.1, SoundFile 0.13.1 and libsndfile 1.2.2 were used.
+The [offline check](id_bandcopy_recover_check.py) applies the frozen history rules and verifies the decisions separately using integer microseconds. The optional range replay additionally uses NOAA HICEAS 2017 via [DCLDE](https://www.soest.hawaii.edu/ore/dclde/dataset/). Python 3.11.6, NumPy 2.3.5, SciPy 1.17.1, SoundFile 0.13.1 and libsndfile 1.2.2 were used.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_bandcopy_recover_check.py
+python3 -IB experiments/id_bandcopy_recover_check.py
 # Optional fresh network replay, capped at 160 MB of FLAC ranges
-../inputs/env/bin/python -IB experiments/id_bandcopy_recover.py
-../inputs/env/bin/python -IB experiments/id_bandcopy_recover_check.py
+python3 -IB experiments/id_bandcopy_recover.py
+python3 -IB experiments/id_bandcopy_recover_check.py
 ```

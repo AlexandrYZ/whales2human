@@ -11,4 +11,4 @@ Both end rules produced the same exclusions. No skipping or replacement was allo
 
 All artificial outside triples already had archived measurements. The two that reached end agreement failed even the common-centre criterion. No readable case remained for false assignment testing. Artificial removal uses the query label. Neither panel establishes rejection reliability or supplies independent animals or encounters.
 
-[Counts by field](id-bandcopy-mask-counts.csv) · [Query exclusions](id-bandcopy-mask-queries.csv) · [Code](id_bandcopy_mask.py). Run `../inputs/env/bin/python -IB experiments/id_bandcopy_mask.py` with local Git objects 134c8a46e, 12982dbf5 and 4be2dbea9. The script rechecks the previous gallery and verifies the masked selection by a reverse chronological scan.
+[Counts by field](id-bandcopy-mask-counts.csv) · [Query exclusions](id-bandcopy-mask-queries.csv) · [Code](id_bandcopy_mask.py). Run `python3 -IB experiments/id_bandcopy_mask.py`. The script rechecks the previous gallery and verifies the masked selection by a reverse chronological scan.

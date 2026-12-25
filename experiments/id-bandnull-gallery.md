@@ -11,4 +11,4 @@ This follows partly from the [history rule](https://github.com/DenisSergeevitch/
 
 Counts weight queries. The 85 matched queries reuse one pair. The sole outside pair above the 1.2 quality floor belongs to query 1356, which fails individually. These unmatched differences cannot separate reference quality from query quality, selective measurement or recording conditions. No comparison of unfamiliar-direction rejection is supported.
 
-[Plan](id-bandnull-gallery-plan.md) · [Pairs](id-bandnull-gallery-pairs.csv) · [Field counts](id-bandnull-gallery-quality.csv) · [Code](id_bandnull_gallery.py). Run `python3 -IB experiments/id_bandnull_gallery.py` with local Git object 4be2dbea9. Uses only derived NOAA HICEAS tables from #2686 and #3094.
+[Plan](id-bandnull-gallery-plan.md) · [Pairs](id-bandnull-gallery-pairs.csv) · [Field counts](id-bandnull-gallery-quality.csv) · [Code](id_bandnull_gallery.py). Run `python3 -IB experiments/id_bandnull_gallery.py`. Uses only derived NOAA HICEAS tables from #2686 and #3094.

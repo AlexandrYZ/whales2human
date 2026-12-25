@@ -3,21 +3,20 @@ import csv
 from collections import Counter
 from decimal import Decimal as D
 from pathlib import Path
-import subprocess
 
 
-def read(ref,path):
-    return subprocess.check_output(['git','show',ref+':experiments/'+path],text=True)
+def read(path):
+    return (Path(__file__).parent/path).read_text()
 
 
-code = read('12982dbf5','id_bandcopy_history.py')
-env = {}
+code = read('id_bandcopy_history.py')
+env = {'__file__': __file__}
 exec(code[:code.index('rows = []')],env)
 runs,pulse = env['runs'],env['pulse']
 delay,gallery,label = env['delay'],env['gallery'],env['label']
-history = list(csv.DictReader(read('12982dbf5','id-bandcopy-history-queries.csv').splitlines()))
+history = list(csv.DictReader(read('id-bandcopy-history-queries.csv').splitlines()))
 archived = set(pulse)
-for row in csv.DictReader(read('4be2dbea9','id-bandcopy-recover-features.csv').splitlines()):
+for row in csv.DictReader(read('id-bandcopy-recover-features.csv').splitlines()):
     i = int(row['row'])
     if i in archived:
         assert all(pulse[i][k]==v for k,v in row.items())

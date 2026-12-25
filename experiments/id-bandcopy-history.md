@@ -1,4 +1,6 @@
-# Prior directions leave third directions almost unmeasured
+# The archive rarely covers directions outside both earlier alternatives
+
+[Follow-up](id-bandcopy-recover.md) recovered 31 missing readings. The counts below describe the original archive.
 
 Selecting the latest pair before consulting the query left 141 galleries for 439 Hawaiian queries. The archive has all three measurements for **101 of 101** queries close to one direction and far from the other, but only **one of 12** outside both directions. That one failed quality. Neither rule had an opportunity to demonstrate rejection of a third direction on readable input.
 

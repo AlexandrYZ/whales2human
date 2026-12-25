@@ -2,11 +2,10 @@
 from decimal import Decimal as D
 from pathlib import Path
 import csv
-import subprocess
 
 
 def table(name):
-    data = subprocess.check_output(['git','show','4be2dbea9:experiments/'+name+'.csv'],text=True)
+    data = (Path(__file__).parent/(name+'.csv')).read_text()
     return list(csv.DictReader(data.splitlines()))
 
 

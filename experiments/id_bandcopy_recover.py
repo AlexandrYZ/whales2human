@@ -3,20 +3,36 @@ from collections import Counter, defaultdict
 import csv
 from pathlib import Path
 import runpy
-import subprocess
+import hashlib
 from tempfile import TemporaryDirectory
 
-ref = '134c8a46e5189ab56f957459d065f6b47d9ef5fd'
 fs = 500000
 block = 192*1024
 
 
-def source(name,rev=ref):
-    return subprocess.check_output(['git','show',rev+':experiments/'+name])
+pinned = {
+    'hawaii-codas.csv': '04df1e8bec4fb3bce690b22d05907c230fab2968a7a2e4c9f48d2c12a0f99ba0',
+    'hawaii-codas-minutes.csv': 'f99bafc2a8d71b2bba0a93c9436eb7cd1e423d7e06c8159ae1d3ecbb8f7532e8',
+    'hawaii-codas-encounters.csv': '5967a39e721ffb9d7ab20a0d706ecfa26fd75d4eb28d6e7bb45540c433f7ea66',
+    'who-clicks/codas.py': 'e7448d79aca00673a32b0e8acca91686761b6657043de4835b8c8e6643def948',
+    'who-clicks/codas-voices.csv': '879389406673e17bd6e079bd2721025f433a3f36cd6bd66ad8345a7f4e9d59dc',
+    'far-groups.sha256': '4d2fdaa877f3c9b1e15ab521b4498bdd43126f07e321ad2d3451a8159ceb9bd7',
+    'beat-clicks.md5': 'dc3f61c22729caebf280d5829c0ba186f3821a83dcff2c9241c792a294ce489c',
+    'hawaii-codas.md5': '8d35bd7fc231087d44e7a054ca3c4f17e8a9d6168844dfa42e1a6bc22d25fbb8',
+    'id-bandcopy-history-queries.csv': '1c05d7786811fc6beeb3918d6a7410f8b836268efbbbad579adbf92209e8abdc',
+    'id-bandcopy-window-spans.csv': 'da7353e5f1d73fba1daa1de7ab711db881cf71948b1a3d124e36287be7924988',
+}
 
 
-def read(name,rev=ref):
-    return list(csv.DictReader(source(name,rev).decode().splitlines()))
+def source(name):
+    raw = (Path(__file__).parent / name).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != pinned[name]:
+        raise ValueError(name)
+    return raw
+
+
+def read(name):
+    return list(csv.DictReader(source(name).decode().splitlines()))
 
 
 def write(key,rows):
@@ -26,7 +42,7 @@ def write(key,rows):
         out.writerows(rows)
 
 
-outside = [r for r in read('id-bandcopy-history-queries.csv','12982dbf5') if r['label']=='outside']
+outside = [r for r in read('id-bandcopy-history-queries.csv') if r['label']=='outside']
 assert len(outside)==12
 used = Counter(int(r[k]) for r in outside for k in ('query','recent','rival'))
 minutes = {r['file']:int(r['seconds'])*fs for r in read('hawaii-codas-minutes.csv')}
@@ -165,7 +181,7 @@ jobs = defaultdict(list)
 for i in sorted(keep):
     jobs[index[i]['file']].append(i)
 spans = defaultdict(list)
-for r in read('id-bandcopy-window-spans.csv','3dcac13c7'):
+for r in read('id-bandcopy-window-spans.csv'):
     if r['mode']=='envelope':
         spans[r['file']].append((int(r['start']),int(r['stop'])))
 checks = sorted(f for f in jobs if set(jobs[f]).intersection(archive))

@@ -14,8 +14,20 @@ from scipy.signal import resample_poly
 import soundfile as sf
 
 
-def source(name, rev='134c8a46e'):
-    return subprocess.check_output(['git', 'show', rev+':experiments/'+name])
+pinned = {
+    'hawaii-codas.csv': '04df1e8bec4fb3bce690b22d05907c230fab2968a7a2e4c9f48d2c12a0f99ba0',
+    'hawaii-codas-minutes.csv': 'f99bafc2a8d71b2bba0a93c9436eb7cd1e423d7e06c8159ae1d3ecbb8f7532e8',
+    'hawaii-codas-encounters.csv': '5967a39e721ffb9d7ab20a0d706ecfa26fd75d4eb28d6e7bb45540c433f7ea66',
+    'who-clicks/codas.py': 'e7448d79aca00673a32b0e8acca91686761b6657043de4835b8c8e6643def948',
+    'id-bandcopy-history-queries.csv': '1c05d7786811fc6beeb3918d6a7410f8b836268efbbbad579adbf92209e8abdc',
+}
+
+
+def source(name):
+    raw = (Path(__file__).parent / name).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != pinned[name]:
+        raise ValueError(name)
+    return raw
 
 
 class Reader:
@@ -58,7 +70,7 @@ class Reader:
 fs = 500000
 size = 60*fs
 ids = {int(r[k]) for r in csv.DictReader(io.StringIO(source(
-    'id-bandcopy-history-queries.csv','12982dbf5').decode()))
+    'id-bandcopy-history-queries.csv').decode()))
        if r['label']=='outside' for k in ('recent','rival','query')}
 assert len(ids)==36
 with TemporaryDirectory() as tmp:
