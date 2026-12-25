@@ -8,6 +8,8 @@
 python3 -I experiments/peak-spacing/report.py experiments/peak-spacing/slots.csv
 ```
 
+[T-2813 · Last hunting buzz opening (T-2660 cross-ocean replication)](../theories/failed/last-buzz-opening.md) · [Plan](last-buzz-opening/plan.md) · [Results JSON](last-buzz-opening/results.json) · [Check](last-buzz-opening/check.py) (zero `S590Z` overlap; `FAIL` on `open_gap_15`, pure-Python verifier `PASS max_err=4.547e-13`).
+
 [T-2717 · Mauritius optical-table eligibility](mauritius-optical-coverage/README.md) · [Report and independent review](../theories/current/mauritius-optical-coverage.md). Video review deferred pending specific permission; optical-only replay.
 
 [Replay the four-second phase forecast](../theories/current/phase-history.md#replay) on 18 SADEON files.
@@ -15,6 +17,32 @@ python3 -I experiments/peak-spacing/report.py experiments/peak-spacing/slots.csv
 [Faster calling and the next 20 seconds](../theories/failed/eight-onsets.md#replay) · [Plan](eight-onsets/plan.md) and [checks](eight-onsets/notes.md).
 
 [T-2856 · Two high-pass cutoffs on the Mauritius array](optical-times/README.md) · [Arrival measurements](optical-times/audit.txt) · [Any-range check](optical-times/range.txt) · [Which part sets the direction?](optical-times/direction.md).
+
+## T-2807 · Pacific continental-slope pre-sunrise silence test (`T-2802` replication)
+
+[Results](../theories/failed/pacific-sunrise.md) · [Frozen plan](pacific-sunrise/plan.md) · [Pinned input SHA-256s](pacific-sunrise/inputs.sha256).
+Python 3.11+ with `numpy`, `scipy`, and `matplotlib` (plus pure stdlib for `check.py`). No raw data committed; `daily-windows.csv` (`93 KB`) enables instant offline replay:
+
+```sh
+# 1. Self-test (NOAA sunrise accuracy, planted -30% hole, Atlantic curved-step trap, flat null)
+python3 -IB experiments/pacific-sunrise/score.py --self-test
+
+# 2. Offline replay & independent stdlib check (no downloads required)
+python3 -IB experiments/pacific-sunrise/score.py \
+  --replay-daily experiments/pacific-sunrise/daily-windows.csv
+python3 -IB experiments/pacific-sunrise/check.py \
+  --replay-daily experiments/pacific-sunrise/daily-windows.csv \
+  --summary experiments/pacific-sunrise/summary.json
+
+# 3. Full raw-input replay (keep downloads outside repo in $DATA)
+python3 -IB experiments/pacific-sunrise/score.py --data-dir "$DATA" \
+  --out-json /tmp/ps-summary.json --out-daily /tmp/ps-daily.csv --figure /tmp/ps-results.png
+python3 -IB experiments/pacific-sunrise/check.py \
+  --replay-daily /tmp/ps-daily.csv --summary /tmp/ps-summary.json \
+  --raw-clicks "$DATA/clicks_soldeg.csv" --sha-file experiments/pacific-sunrise/inputs.sha256
+```
+
+Expect: `VERDICT: FAIL` (`2,519` effort-eligible days, `before=0.03235, dawn=0.03280, after=0.03938, pct_vs_mid=-8.54% [-18.80, +2.17], p_vs_mid=0.0553, pct_vs_before=+1.38% p=0.5896, pct_vs_after=-16.70% p=0.0022`; `fixed_utc_1400=-14.98%`; `sunset=+6.59%`; `SDCLDE15` upper `n=10, +12.59%` after `DCPP-C` coordinate fix [pre-fix `+8.57%`]; `check.py`: `VERIFY: PASS`, Spencer 1971 raw cross-check `vs_mid=-8.02%`).
 
 ## Ascent vs. descent transit click-pause asymmetry across seven regions (`S429C`)
 
@@ -30082,6 +30110,16 @@ Expect paired means of 211.556 / 216.316 ms on A and 213.204 /
 218.120 ms on B over six windows each. This verifies the ordinals
 and rotation sums conditional on the cross-tag matches.
 
+## Together, summary
+
+[T-2809](../theories/current/together-summary.md) · [Table of the 135 pages](together-summary/pages.csv) · [Number check](together-summary/check.py). Python 3, no packages, no input outside this repository
+
+```sh
+python3 -I experiments/together-summary/check.py
+```
+
+It looks up every number of the guide on the pages linked beside it and lists those it does not find. It cannot tell whether the words around a number are right.
+
 ## T-789 whole-coda search
 
 [Plan](quietjoin_pairs_plan.md) · [Report](../theories/current/quietjoin.md#another-wearer-pair-gives-a-longer-maximum-on-both-receivers)
@@ -43196,6 +43234,10 @@ both sets of strata sum to the full count for each draw. The earlier omission
 was in reporting. The public output contains aggregate counts. Source rows and
 event locators stay in the private graph.
 
+## T-3022 · Activity and overlap on the same wearer
+
+[Five replays and source checks](within-wearer/README.md) · [Result](../theories/current/within-wearer.md). The primary contrast needs all four activity and overlap combinations on a deployment. Follow each earlier call into the next activity window before interpreting changes.
+
 ## Joining when others are calling
 
 [Result](../theories/current/joining-when-busy.md) · [plan](joining-when-busy-plan.md) · [first program](joining_when_busy.py), [output](joining-when-busy.txt) · [second program](joining_when_busy_check.py), [output](joining-when-busy-check.txt). Inputs in `$D` as for [joining beyond the own cycle](#joining-beyond-the-own-cycle). Python 3.12 and numpy 2.3.5.
@@ -55535,6 +55577,20 @@ python3 after.py $C/705 geometry-amar705.json --recorder AMAR705
 ```
 
 The commands for 2017-2018 and for the ten full days are in the [notes](accepted-again/course/notes.md). Expected: [score](accepted-again/course/score-amar705.txt), [2017-2018](accepted-again/course/score-season.txt), [ten days](accepted-again/course/score-ten-days.txt), [comparison](accepted-again/course/compare.txt), [after](accepted-again/course/after.txt), [part 2](accepted-again/hour/score.txt).
+
+## Heard company
+
+[T-2814](../theories/failed/heard-company.md) · [#2814](https://github.com/DenisSergeevitch/whales2human/pull/2814) · [Plan](heard-company/plan.md). Python 3.12, `numpy` and `openpyxl` (tested with 2.5.3 and 3.1.5). The input is one file of 46 KB, [S2814B](../SOURCES.md#s2814b-beaked-whales-heard-on-a-tag). Keep it in a folder `$D` outside the repository.
+
+```sh
+curl -fsSL https://zenodo.org/api/records/4306814/files/Blainvilles_per_min.xlsx/content -o "$D/Blainvilles_per_min.xlsx"
+python3 experiments/heard-company/heard.py "$D/Blainvilles_per_min.xlsx" --score
+python3 experiments/heard-company/check.py "$D/Blainvilles_per_min.xlsx"
+python3 experiments/heard-company/heard.py "$D/Blainvilles_per_min.xlsx" --power
+python3 experiments/heard-company/few.py "$D/Blainvilles_per_min.xlsx"
+```
+
+Expect [output.txt](heard-company/output.txt), [check.txt](heard-company/check.txt), [power.txt](heard-company/power.txt) and [few.txt](heard-company/few.txt). The score takes about half a minute, `--power` about five minutes. `heard.py` stops if the file differs from [the checksum](heard-company/inputs.sha256).
 
 ## T-2797 Would our rules notice narwhals near a ship
 
