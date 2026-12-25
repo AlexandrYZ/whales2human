@@ -72,7 +72,8 @@ def more(R, eye):
 
 
 def main():
-    R = q.calls(); eye, _ = q.words(); print("ARE DEEP CALLERS ON THE MOVE?"); print("  ", move(R, eye).upper()); more(R, eye); print("\nDOES A FAST CALL MARK THE WAY DOWN?"); q.deep = fast_or_not; q.count()
+    R = q.calls(); eye, _ = q.words(); print("ARE DEEP CALLERS ON THE MOVE?"); print("  ", move(R, eye).upper()); more(R, eye); print("\nDOES A FAST CALL MARK THE WAY DOWN?"); q.deep = fast_or_not
+    rows = q.rows; q.rows = lambda name: [dict(r, speed=r["speed"] or 0) if "speed" in r else r for r in rows(name)]; q.count()  # a call without any line has no speed, and second.py stops at it in a part without a vote
 
 
 def also(R):
