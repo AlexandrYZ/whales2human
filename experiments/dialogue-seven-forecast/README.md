@@ -103,3 +103,14 @@ python3 -I "$E/triad_prospective_check.py" /tmp/triad-prospective.json > /tmp/tr
 sha256sum /tmp/triad-order.json /tmp/triad-order-check.json /tmp/triad-prospective.json /tmp/triad-prospective-check.json
 ```
 Expected 46/1549 triadic anchors, primary 23 with 5 conditional B/C and 3 grammar-qualified all B; no fit. Primary 4/5 jointly scoreable cross-export and 2/3 sequence eligible. Synthetic hypothetical 70% conditional win requires 80 groups under complete coverage or 195 at 90% coverage for conservative three-claim joint assurance ≥80%; no empirical power estimate.
+
+## Three physical tags opportunity audit
+
+[Report](tag-triad.md) · [Frozen plan](tag-triad-plan.md). Use pinned S19A as s19a.csv plus the following text files from the exact upstream commit a50e2eb9c602170325099b3abb2340e6a849d6f3: experiments/behaviour-labels/deployments.csv, experiments/next_click.py and experiments/dive-order/clocks.txt, saved by basename in INPUT_DIR with LF and one final newline. No sensor inputs accessed.
+```sh
+python3 -I "$E/tag_triad.py" "$INPUT_DIR" > /tmp/tag-triad.json
+python3 -I "$E/tag_triad_check.py" "$INPUT_DIR" /tmp/tag-triad.json > /tmp/tag-triad-check.json
+cmp /tmp/tag-triad.json "$E/tag-triad.json"
+cmp /tmp/tag-triad-check.json "$E/tag-triad-check.json"
+```
+Expected three three-tag dates, two unresolved third clocks, one nominal overlap 16346.25 s. Strict whole-tag identity filter zero; focal-only sensitivity 37 anchors, seven five-minute bins, one date in all margins. No behavior or acoustic score. All results reused encounters.
