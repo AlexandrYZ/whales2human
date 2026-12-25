@@ -45,7 +45,7 @@ Recorders on the sea floor, each with four hydrophones, tell the direction of ev
 | Our table | +0.37 (0.24 to 0.56) | 238 |
 
 - **The whales are there:** 430 of 436 found again, 97% of the directions within 3 degrees, the drifts alike (0.82).
-- **The pairs differ.** On 217 pairs that both have, the two agree (+0.35 and +0.34). 314 more pairs that only their tracks give are alike by much less, +0.07 where a track has no partner in our table. Weaker tracks, or whales that share less: nobody knows.
+- **The pairs differ.** On 217 pairs that both have, the two agree (+0.35 and +0.34). 314 more pairs that only their tracks give are alike by much less, +0.07 where a track has no partner in our table. Weakly measured drifts could be the reason. In our own table pairs agree the less, the smaller a drift is beside its error: +0.44, +0.32 and +0.13, where the error alone would give +0.44, +0.37 and +0.13 ([output](../experiments/aeon/weak.txt), exploratory). For their 314 pairs this is not tested.
 - **Where it is weak:** at 85 km inside in 2024 to 2025 and at Wilkinson Basin the drifts do not agree well enough either.
 - **Same day, another recording:** by our way of counting +0.13 of their +0.21 is left, so there too about half or more belongs to the day.
 
