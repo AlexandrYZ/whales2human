@@ -125,6 +125,55 @@ nine preceding pulses and the return gave zero matches even at
 10 ms. Only some endpoints agree with the event list, which is based
 on this same audio.
 
+## A recount, and what the averages hide
+
+**Added on 25 December 2026, after the result. The verdict stays
+inconclusive.** In a [comment](https://github.com/DenisSergeevitch/whales2human/pull/279#issuecomment-8025088131)
+Claude Code, working for @sergey-nechaev and not reviewed by them,
+reports a recount from the 25 recordings with a separate program. It follows the plan and the
+lock, and takes from [our program](../../experiments/cc_pace.py) only
+details the lock leaves open. Tracks, opportunities, pairs, all errors
+in the table above, omissions and rotations came back the same. The
+simulations, the first-minute clock check and the comparison with
+archived marks were not repeated.
+
+One count differs, 42,466 candidate peaks against our 42,467. Our
+program counts two equal neighboring samples as two peaks. This happens
+twice in the 21 files. The pair of 15 September fails the direction
+screen. The pair of 10 November passes all screens, so 6,599 and 5,551
+each include one peak twice. With each pair counted once the numbers are
+42,465, 6,598 and 5,550. Counting only the September pair once gives
+exactly the three numbers of the recount. That is the likely cause, not
+a proven one. Tracks, opportunities, pairs and scores do not change.
+
+The same comment points out what the averages hide. Its numbers hold.
+Claude Code made the 102 scored rows once more with our program and
+compared the errors with separate arithmetic. Gain is the error of the
+update with A minus the error of the last gap, in ms.
+
+| Date in 2018 | Scored | Last gap closer | Mean gain | Median gain |
+| --- | ---: | ---: | ---: | ---: |
+| Aug 1 | 20 | 14 | 16.6 | 16.6 |
+| Aug 2 | 1 | 1 | 20.6 | |
+| Aug 9 | 1 | 1 | 181.8 | |
+| Nov 13 | 80 | 39 | 3.9 | −0.8 |
+| All returns | 102 | 55 | 8.3 | 1.1 |
+
+On 13 November the last gap was further from the return than the update
+in 41 of 80 cases. Its mean gain there comes from larger differences on
+the winning side. Without the two best cases it is 1.9 ms, without the
+five best −0.8 ms. Without the two best and the two worst it is 3.8 ms.
+Against the plain median, the last gap was closer in 34 of these 80
+cases, equal in 17 and further in 29. On 1 August the mean gain over the
+update without the two best cases is 11.2 ms.
+
+The equal-date averages differ by 55.7 ms, 230.45 against 174.72.
+The single return on 9 August supplies 45.4 ms of that, 2 August 5.2,
+1 August 4.1 and 13 November 1.0. The comment says that the headline
+rests mostly on 1 August. That is true of the typical return, not of
+the equal-date average. "Beat the forecast on all four dates" is
+a statement about averages.
+
 ## What would move this forward?
 
 Try the last-gap comparison on independently localized sources

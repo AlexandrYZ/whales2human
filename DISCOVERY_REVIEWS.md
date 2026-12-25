@@ -1062,7 +1062,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #216](https://github.com/DenisSergeevitch/whales2human/pull/216). No discovery changed. [Regular clicking](theories/failed/regular-time.md) helped slightly on two pairs but the recipient’s own history beat the combined forecast on both.
 
-*Reviewed 2026-12-20 in [#279](https://github.com/DenisSergeevitch/whales2human/pull/279). No discovery changed. The [California transfer](theories/current/cc-pace.md) had only two dates with enough paired scores. Repeating the last interval beat the update.*
+*Reviewed 2026-12-20 and revised 2026-12-25 in [#279](https://github.com/DenisSergeevitch/whales2human/pull/279). No discovery changed. The [California transfer](theories/current/cc-pace.md) had only two dates with enough paired scores. Repeating the last interval beat the update on average. Claude Code, working for @sergey-nechaev, [recounted the scores](https://github.com/DenisSergeevitch/whales2human/pull/279#issuecomment-8025088131) from the recordings and noted that on 13 November, with 80 of the 102 returns, the last interval was closer in only 39. We checked that count. The verdict stays inconclusive.*
 
 *Reviewed 2026-12-20 and revised 2026-12-22 in [PR #252](https://github.com/DenisSergeevitch/whales2human/pull/252). No discovery changed and the progress bar is unchanged. [Does the caller's coda type help predict the type of the reply?](theories/failed/cross-transition.md) is retired: corrected gain −0.00066 on 4/7 dates (frozen −0.00488 on 2/7) after review corrections, one of 21 tests by @yesetsissenov on the same dates.*
 

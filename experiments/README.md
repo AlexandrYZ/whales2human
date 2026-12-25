@@ -6456,6 +6456,8 @@ from this directory's parent. They use an external directory D and
 create new files. Allow about 1.3 GB for the recordings plus working
 space. Rebuilding the prefixes of paired histories takes several
 minutes. The fixed files can be replayed without refreshing the catalog.
+The download step checks size and MD5 and prints the SHA-256 of each file.
+Compare it with the last column of the [inputs](cc-pace-files.tsv).
 The fresh simulation JSON gave SHA-256
 `355818eb6b80509d4f6306a4845eccc88bea8e6a57819d336c6d5260efb86652`.
 Expect 125 paired opportunities, 102 scores on four dates, two dates
