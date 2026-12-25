@@ -1,5 +1,19 @@
 # Reproduce the findings
 
+## Within-coda adjacent-gap timing residual correlation across four coda archives (`S02`, `S782M`, `S01`, `S19A`)
+
+[T-2955 result](../theories/current/cross-ocean-coda-adjacent-gap-corr.md) · [Frozen plan](cross-ocean-coda-adjacent-gap-corr/plan.md)
+
+Place pinned `pacific_coda_data.csv` (`S02`, `SHA-256 96bbf264...`), `med.csv` (`S782M`, `SHA-256 67148f6e...`), `DominicaCodas.csv` (`S01`, `SHA-256 53dd44fb...`), and `S19A.csv` (`S19A`, `SHA-256 17b37605...`) in external directory `D`. Seed `20261224`.
+
+```sh
+python3 -I experiments/cross-ocean-coda-adjacent-gap-corr/score.py --self-test
+python3 -I experiments/cross-ocean-coda-adjacent-gap-corr/score.py --data-dir "$D" --json-out "$D/t2955.json"
+python3 -I experiments/cross-ocean-coda-adjacent-gap-corr/check.py --data-dir "$D" --score-json "$D/t2955.json"
+```
+
+Expect `P1`: `S02 +0.0899` (`p=0.0001`, 118 d), `S782M +0.1512` (`p=0.0039`, 10 d), `S01 +0.0870` (`p=0.0001`, 75 d), `S19A +0.1226` (`p=0.0010`, 13 d); positive across `G1` (`>50 ms`), `G2` (`even` and `uneven`), and `G3` (`m >= 5`); `VERDICT: CROSS_OCEAN_ADJACENT_COUPLING`; and `check.py PASSED (max abs diff = 4.163e-16 < 1e-9)`.
+
 [T-2717 · Mauritius optical-table eligibility](mauritius-optical-coverage/README.md) · [Report and independent review](../theories/current/mauritius-optical-coverage.md). Video review deferred pending specific permission; optical-only replay.
 
 [Replay the four-second phase forecast](../theories/current/phase-history.md#replay) on 18 SADEON files.
