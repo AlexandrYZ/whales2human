@@ -89,3 +89,17 @@ python3 -I experiments/loudness-mirror/score.py --test
 ```
 
 The programs verify all input hashes. The second implementation reconstructs level measurement, sequences and scores without importing the first. Publish aggregate outputs and locators only. Independent arithmetic is not independent biological replication.
+
+## Post-review correction frozen before any further calculation · 25 December 2026
+
+The maintainer's review of [#2651](https://github.com/DenisSergeevitch/whales2human/pull/2651) identifies a score-construction error in our interpretation, not a new biological result. When B1, B2, A and the decoys lie on the same side of one another, moving B2 a fixed distance toward A changes actual and decoy improvements equally. Delta is then exactly zero by algebra. The 28 ties therefore cannot be read as evidence that the whales did not match level, and the later near-zero Delta is not evidence against transfer.
+
+The 964/2000 and 961/2000 alternative-detection counts are **withdrawn**. Adding 1 dB directly to simulated Delta does not implement the planned intervention of moving B2 1 dB toward A and does not measure sensitivity of the frozen endpoint. No replacement detection frequency will be estimated from these two dates. The original outputs remain as history, with this withdrawal attached wherever they are discussed.
+
+The overall deletion diagnostic will use the plan's equal-date weighting: delete a clip within its date, average the remaining clip means within that date, then average the two date means. It will not use nine equal clip weights. This is an arithmetic correction to an existing result, not a new score.
+
+[T-1616](../../theories/current/louder.md) already reports a rank link of −.02 (p = .75) over 195 steps between the wearer's level steps and those of the other whale's preceding call on these tags. Cite it as the closest direct result, not merely as a company-versus-alone comparison.
+
+For any future collection, do not subtract same-B1/B2 decoy improvements from the actual improvement as the primary endpoint. Freeze instead the raw actual improvement `I = |B1-A| - |B2-A|` and compare it with matched wearer call pairs having no intervening other-voice call, preserving B1 level, own recent trend, elapsed time, clip and orientation. This contrast responds to a fixed 1 dB movement toward A even when every voice is quieter than B. Same-clip decoys may remain descriptive, not a subtraction that can cancel the intervention. Before scoring biological recordings, a synthetic responsiveness check must move B2 1 dB toward A and require the new actual-minus-control score to change by 1 dB.
+
+This correction performs no new acoustic outcome scoring and changes no eligibility rule, threshold, clip or split. The existing result remains inconclusive about the frozen Delta endpoint, not evidence for or against received-level accommodation.
