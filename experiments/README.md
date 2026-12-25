@@ -54339,6 +54339,58 @@ python3 -I experiments/newborn-company/mothers.py "$P" "$G"
 
 Expect from `score` `mean +0.047, 90% range -0.058 to +0.151: NOT AS IN F`. All outputs replay to the letter except `synthetic.txt`, which moves by up to 3 points between runs. By hand: the points of Figure 2a were read off the paper with [figure.py](newborn-company/figure.py) and typed into `after.py`, and the births and mothers were typed into `company.py` from the sources named in the plan.
 
+## Hunts off Oregon ending together
+
+[T-2782](../theories/current/oregon-ends.md) asks whether two hunting whales off Oregon stop clicking together. [Plan](oregon-ends/plan.md). Python 3.11+ with NumPy; for the sound also SciPy, ObsPy, numba and soundfile.
+
+From the table of tracks, no download, about a minute each. The programs load `pair.py` of #1778 and so need all of the above:
+
+```sh
+cd experiments/oregon-ends
+python3 score.py score tracks      # output.txt: +1.1 in 100 (-0.9 to +3.2), p 0.1610, 301 of 1267
+python3 recount.py tracks 2000     # recount.txt, the second program, dealt without a fixed order of days: +1.1 (-1.1 to +3.0)
+python3 score.py power tracks 0.68 2000    # power.txt, about 20 minutes on four cores
+python3 silent.py score tracks     # silent.txt, from ends.csv: +2.1 (-0.5 to +5.5) without the 392 doubtful ends
+python3 after.py thin tracks       # after.txt, first part, asked by the reviewer after the score, 8 minutes
+python3 after.py cut tracks        # after.txt, second part, 8 minutes
+```
+
+The ends compared with the sound, from the tables in the branch, no download, ten seconds:
+
+```sh
+cd sound-check
+python3 ridge.py targets.csv judged.csv      # follows every delay, does not know the ends
+python3 join.py > classes.txt                # 48.8% of the ends of pairs not confirmed, upper limit 60.5%, by the reader 45.3%
+python3 ridge.py targets.csv other.csv 0 && python3 join.py other.csv > noflanks.txt    # 43.1% without the flanks
+python3 draw.py PICTURES                     # the pictures the reader saw, cut to 0.2 ms around the targets, needs matplotlib
+python3 sample.py ../tracks                  # sample.csv, slots.txt: how the ends were drawn
+python3 worlds.py ../tracks > worlds.txt    # worlds.txt, 40 minutes: how large the habit looks if a share of the ends is false
+```
+
+On another machine `judged.csv` can differ slightly: on Windows with NumPy 2.5.3 in 11 of 208 rows, by a few arrivals and third decimals. `classes.csv` and `classes.txt` came out the same there.
+
+From the sound, 684 GB, streamed and not kept, about ten hours on four cores. `$D` is a folder outside the checkout:
+
+```sh
+python3 scan.py "$D" 6 $(cat dates.txt) $(cat dates-added.txt)               # clicks and delays, resumes where it stopped
+python3 score.py tracks "$D" tracks $(cat dates.txt) $(cat dates-added.txt) > count.txt    # also tracks.csv, tracks-moments.csv.gz
+python3 echo.py "$D" $(cat dates.txt) $(cat dates-added.txt) > echo.txt
+python3 seam.py "$D" $(cat dates.txt) $(cat dates-added.txt) > seam.txt
+python3 silent.py count "$D" tracks    # ends.csv, clicks before and after every end, asked after the score
+python3 scan.py "$D" 6 2024-08-02 && python3 plant.py "$D" "$D-plants" && python3 gate.py "$D-plants" > plant.txt
+```
+
+For the comparison with the sound, 140 slots, 10 GB, `$S` for the sound, `$A` for the arrivals. Read [what OOI says about programs](../SOURCES.md#s-ooi-oregon-offshore-hydrophones) first:
+
+```sh
+cd sound-check
+python3 fetch.py "$S" $(cat dev.txt) $(cat slots.txt)      # one file at a time
+python3 plants.py "$S" "$D" 12 > plants.txt                # known ends: 30 of 32 found, 3 of 64 false
+python3 gcc.py "$S" "$A" > clock.txt && python3 targets.py "$D" "$A" && python3 table.py "$A"
+```
+
+Fixed seeds, no manual step but the reader of the pictures. OOI may change its live folder: compare with [inputs.csv.gz](oregon-ends/inputs.csv.gz).
+
 ## Falling silent together
 
 [T-2599](../theories/current/joint-silence.md) asks whether hunting whales of the Gulf of Mexico stop clicking together. [Plan](joint-silence/plan.md). Python 3.11+ and NumPy (2.5.5 tested), for the noise also SciPy and soundfile. The inputs are tables of [#2560](https://github.com/DenisSergeevitch/whales2human/pull/2560), kept outside the checkout in a folder `$D`.
