@@ -219,3 +219,25 @@ The first three full-model fits are already known. No further
 re-tuning. In the code controls the second synthetic example originally
 locked an extra row that happened to have the same expectation as the
 protected fixture. Changed the guard to select the intended row.
+
+## Last stress after the acoustic join
+
+On the single stereo day T-914 assigns two directions to 16/17,
+including nine missing the mark test. This leaves five targeted
+or six arbitrary verifications to exceed 1.33 under both protections.
+Show how the number changes at 1.35, 1.36 and 1.50 (published or
+observed endpoints of sensitivity scenarios) and if one, two or five
+protected rows can fail. At each size give failures to the adversary,
+rank them by reduction in the margin. Print a row-level audit table
+with the prospective review order. This is an allocation aid only.
+Keep the actual review blind and do not contact anyone.
+
+The 39 cross-date comparisons all exceeded even the largest control.
+A separate analyst found only 14 could use distinct controls. Verify
+that capacity. To check specificity in the broadest control, compare
+each isolated single sequence with the largest irregularity on the
+other dates for the same count. Restrict counts to those of the
+70 candidates. Show support, errors and the same control with a
+first gap <150 ms among the tested singles. Any error removes a
+literal reading as a hard separator. Do not use this timing screen
+as another source label.

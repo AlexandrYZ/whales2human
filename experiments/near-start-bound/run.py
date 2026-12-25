@@ -344,7 +344,7 @@ def curve(rows):
         print("release", k, summary([r for r in rows if r not in gone]))
 
 
-def match_shape(records, streams, chosen):
+def match_shape(records, streams, chosen, rows, may_rows):
     """An illustration of support, not an estimator for a real cut rate."""
     from statistics import median
     from math import log
@@ -397,6 +397,46 @@ def match_shape(records, streams, chosen):
               "matched", len(matched), "donors", len(donors),
               "rougher", sum(a > b for a, b in matched),
               "medians", *(f"{median(x):.5f}" for x in zip(*matched)))
+
+
+    for label, target in [("S19A", rows), ("May", may_rows)]:
+        free = minimum(target)[0]
+        for relax in range(3):
+            outside, support, donors, sites, interior = set(), 0, set(), set(), []
+            for r in free:
+                w, = r.partners
+                q, side = zip(*sorted([(t, 1) for t in w.clicks]+[(t, 0) for t in r.other.clicks]))
+                if len(q) != w.n+r.other.n or min(np.diff(q)) <= 0:
+                    continue
+                length = q[-1]-q[0]
+                controls = [a for a in lone[len(q)] if a.tag != w.tag
+                            and min(np.diff(a.clicks)) > 0
+                            and (relax >= 2 or length/1.5 <= a.end-a.t <= length*1.5)
+                            and (relax >= 1 or match(side, length, a))]
+                if controls:
+                    support += 1
+                    donors.update(controls)
+                    sites.add(w.tag)
+                    if rough(q) > max(rough(c.clicks) for c in controls):
+                        outside.add(r)
+                if min(len(w.clicks), len(r.other.clicks)) >= 4:
+                    interior.append(rough(q) > max(rough(w.clicks), rough(r.other.clicks)))
+            print(label, "relaxation", relax, "support", support, "tags", len(sites),
+                  "donors", len(donors), "above largest", len(outside),
+                  "rougher than both parts", sum(interior), "of", len(interior))
+            # Allow every unmatched row. The paid rows here are only the
+            # above-range cases. Original witnesses stay ineligible throughout.
+            possible = sorted((r for r in free if r not in outside),
+                              key=lambda r: -advantage(r, LIMIT))
+            debt = fsum(advantage(r, LIMIT) for r in target if r not in possible)
+            cost = 0
+            for r in sorted(outside, key=lambda r: -advantage(r, LIMIT)):
+                if debt <= 0:
+                    break
+                debt -= advantage(r, LIMIT)
+                cost += 1
+            print("required outside", cost if debt <= 0 else "unattainable",
+                  "delete all inside and unmatched", summary([r for r in target if r not in possible]))
 
 
 def protect(rows, blocked=frozenset()):
@@ -536,7 +576,7 @@ def main(root):
         g = select(files)
         print("May", tag, len(files), "files", len(g), "clusters", sum(len(c) for c, _ in g), "calls")
         report(tag, score(g))
-    match_shape(records, streams, chosen)
+    match_shape(records, streams, chosen, rows, score(select(m)))
     protect(rows)
     if (root / "S07").is_dir():
         stereo(root, rows)
