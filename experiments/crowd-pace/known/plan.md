@@ -90,3 +90,33 @@ With "not shown" the finding is withdrawn for that sea in the README and on its 
 - **It stopped at the start:** two files are called `pace.py`, and the wrong one was loaded. One line repairs that.
 - **Too few whales came in twos.** The first sea gave 495 recordings with two whales heard, the real ones 904. The program had smoothed over neighbouring numbers of whales and so mixed up one and two. The smoothing is gone, and small numbers get more tries. Now it is 860 to 910. We looked only at the columns up to `alike`. The run was stopped and its table deleted, unread to the right of them.
 - Settings, votes and verdicts are as planned.
+
+---
+
+# Part 3, off Virginia to Florida only: does our sea lose slow whales as easily as the real one?
+
+**Added on 2026-12-25, after the scores of parts 1 and 2, before any loss below was counted, in a real recording or in a sea.**
+
+**Why.** @cheack did their own seas for the coast in [#2876](https://github.com/DenisSergeevitch/whales2human/pull/2876). In them counting explains 0 to 1.2% of the slope and what is left is below 0 in 37 of 40, so their verdict is "undecided". They name what is missing: **how many whales the programs lose on real clicks for each 1% of slower clicking.** If it is much more than in made-up seas, counting can explain the whole slope. The same doubt holds for our twelve seas. The whales in them have the clicks of lone whales that were heard well, and real ones may be closer to the edge of being missed. @cheack plans to measure it from the sound in [#2889](https://github.com/DenisSergeevitch/whales2human/pull/2889). We have the click tables of all 4,335 recordings and need no sound, so we take their measure from that plan.
+
+**The measure.** Every click time of a recording is multiplied by 1.1, clicks past its end are dropped, and the programs look again. Loss = share of whales gone, as a logarithm, for each 1% of slower clicking. A second way, which @cheack also names: 10% of all clicks are left out at random. Both ways vote. 20% is shown and does not vote.
+
+The same is done to the twelve seas of part 2, two rounds each. **What a sea lacks** = loss in the real recordings - loss in the sea. Range: 95%, whole days of a recorder drawn 4,000 times, with the uncertainty of the sea.
+
+**Then the seas are made again** and what they lack is taken out by force, as in #2876: a heard whale stays with the chance (interval / a fast one of its recorder, the 5th percentile)^(-what is lacking), at most 1. More whales are put in, until as many are heard as in reality. Four rounds, for both ways, with what is lacking as counted and at the upper end of its range. A sea that loses more than the real recordings is left as it is.
+
+| Verdict off Virginia to Florida | If what is left of the published slope lies below 0 |
+| --- | --- |
+| **Stands** | in all twelve seas, both ways, with the upper end |
+| **Not shown any more** | in fewer than half of the seas, one of the ways, with what is lacking as counted |
+| **Undecided** | anything else |
+
+"Not shown any more" or "undecided" replaces the verdict of part 2 for the coast. The page, the title and the table of discoveries then have to say so.
+
+**Check first:** with the clicks as they are, the program must hear at least 98% of the published whales again. In a trial on 217 recordings it was 418 of 418.
+
+**Already seen.** Everything in parts 1 and 2, #2876 with its forced losses, and the plan of #2889. In #2876 1.9% taken out on top made -1.9 to -3.2% by itself. In the Gulf of Mexico the program there lost 0.5 to 0.7% with slower clicks and 1.4 to 1.9% with clicks left out. No loss off Virginia to Florida.
+
+**We expect** that real whales go more easily than ours, by a few tenths of a percent. If it is one percent or more, the result will not survive.
+
+**What it cannot tell.** Slower clicks also stretch gaps and echoes. Whales that are never heard at their real pace are not counted.

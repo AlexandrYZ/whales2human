@@ -48,7 +48,8 @@ def empty(a):
     return t[free], az[free], s[free], seconds, [(whales[n][0, 0], whales[n][-1, 0], whales[n][:, 1].mean(), p, u) for n, p, u in got]
 
 
-def one(a):
+def clicks(a):
+    """the clicks of one recording of a made-up sea"""
     k, seed, logs, spots, missed = a
     rng = np.random.default_rng(seed)
     t, az, s, seconds, _ = SEA[k]
@@ -62,10 +63,18 @@ def one(a):
     X = np.concatenate(X)
     X = X[np.argsort(X[:, 0], kind="stable")]
     X = X[C.louder(X[:, 0], X[:, 2])]
-    return [(p, u) for _, p, u in C.accept(X[:, 0], X[:, 1], C.find(X[:, 0], X[:, 1], seconds))]
+    return X[:, 0], X[:, 1], seconds
 
 
-def sea(pool, seed, N, angle, shared, missed):
+def heard(t, az, seconds):
+    return [(p, u) for _, p, u in C.accept(t, az, C.find(t, az, seconds))]
+
+
+def one(a):
+    return heard(*clicks(a))
+
+
+def sea(pool, seed, N, angle, shared, missed, what=one):
     rng = np.random.default_rng(seed)
     near, wide = ANGLES[angle]
     normal = np.empty(len(KEYS))
@@ -85,7 +94,7 @@ def sea(pool, seed, N, angle, shared, missed):
         z = normal[k] + np.sqrt(1 - sum(SHARED[shared])) * rng.normal(size=n)
         q = [0.5 * (1 + erf(v / sqrt(2))) for v in z]
         todo.append((k, int(rng.integers(2 ** 31)), np.quantile(PACES[key[0]], q) if n else [], spots, missed))
-    return pool.map(one, todo, chunksize=16)
+    return pool.map(what, todo, chunksize=16)
 
 
 def numbers(rng, N, heard):
@@ -132,7 +141,8 @@ def alike(y, unit, rec):
     return float((a * a - b).sum() / ((c - 1) * b).sum())
 
 
-def main(work, out, rounds):
+def prepare(work):
+    """the real recordings, with and without their whales, and the lone whales"""
     global KEYS, SEA, DONORS, OWN, PACES, SPANS, UNIT, HOUR, DAY
     want = {(r["recorder"], r["recording"]): r["recorder"] + r["day"] for r in csv.DictReader(gzip.open(C.HERE.parent / "atlantic.csv.gz", "rt")) if r["region"] == C.REGION}
     where = {}
@@ -153,6 +163,11 @@ def main(work, out, rounds):
     logs = {u: np.log([w[3] for k, v in zip(KEYS, SEA) if k[0] == u for w in v[4] if w[4] < C.EVEN]) for u in set(UNIT)}
     spread = np.concatenate([logs[u] - logs[u].mean() for u in sorted(logs) if len(logs[u]) >= 100])
     PACES = {u: v if len(v) >= 100 else v.mean() + spread for u, v in logs.items()}
+    return where
+
+
+def main(work, out, rounds):
+    prepare(work)
     real = np.bincount(np.minimum([len(v[4]) for v in SEA], 9), minlength=10)
     with Pool(4) as pool, open(out, "w") as f:
         f.write("angle,shared,missed,round,whales_put_in,recordings_by_whales_heard,not_even_by_whales_heard,alike,slope,slope_on_true_number\n")
