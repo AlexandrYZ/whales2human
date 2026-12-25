@@ -50,3 +50,14 @@ Scored once with the program of 0afb2362572 ([output](updown.txt)).
 - **B came out as foretold, narrowly:** from +0.187 to +0.124, as low after 4.2% of random choices of days. Our limit was 5%.
 
 **Looked at afterwards, about 17:12 UTC, no vote:** with the shape, vertical and lean of the recorders by @lemonleks the test A holds, +0.137 (+0.053 to +0.256) against +0.111 ([output](updown-vertical.txt)). We had written "taken back" on our pages by then and changed it to "undecided" before the pull request was opened.
+
+## Third step, planned on 25 December 2026, 17:16 UTC
+
+**One more finding was never asked this question:** [off Virginia to Florida whales click faster where more of them are heard](../../discoveries/crowd-pace.md), -2.3% for each doubling (-3.6 to -1.2). Pilot whales travel in groups and may click at another pace, so they could make it or hide it. It is unsure already, because slow whales are lost more easily by our count. This step cannot lift that doubt.
+
+- **Data:** the published table, 8,459 whales on 22 recorders. 1,030 of them were heard on 102 doubtful days ([counts](crowd-count.txt)). They are heard alone more often than others, 40 against 23%. For 104 whales there is no kind, and they stay in. No pace by kind of day has been looked at.
+- **Planned:** the published slope and its 98.33% interval without the doubtful days ([`crowd_kinds.py`](crowd_kinds.py)). **It does not rest on other animals** if the interval stays below 0 and at least half of the published size is left. Otherwise **it leans on them**.
+- **We expect** that it stays: with as many days left out at random it did in 200 of 200 draws ([output](crowd-power.txt)). So a failure would mean something.
+- **Is it the kind of day?** Yes if fewer than 5% of 1,000 random choices, equal in recorder and in whales a day, give so weak or so strong a slope.
+- **Without a vote:** doubtful and sure days alone, JASCO's pilot whales and the label `other` each by itself, even tracks only, and the middle interval by company.
+- **What could mislead:** the label `other` asks for clear pulses. A day of small or distant sperm whales can get it by mistake. JASCO's marks do not depend on our clicks.
