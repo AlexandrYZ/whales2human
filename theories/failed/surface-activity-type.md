@@ -1,6 +1,6 @@
 # [NEW] · At the surface, a coda type did not go with being active or quiet in a way that carries to other units
 
-**Not found.** Off Dominica we asked whether, during long stays at the surface, the type of coda a tagged whale makes goes with what its body is doing (active or quiet), and whether the type chosen on one social unit does the same in the others. On Unit A the rule chose `10i`, made only while quiet (0 of 15 active), but circularly shifted activity records gave as large a difference in 16% of draws (gate p = .157, limit .05). So no rule was carried. **The other units could not have carried it anyway: none of their 63 own codas in the active or quiet thirds is a `10i`.** Off Unit A, nearly every own coda in those thirds is `1+1+3`.
+**Not found.** Off Dominica we asked whether, during long stays at the surface, the type of coda a tagged whale makes goes with what its body is doing (active or quiet), and whether the type chosen on one social unit does the same in the others. On Unit A the rule chose `10i`, made only while quiet (0 of 15 active), but circularly shifted activity records gave as large a difference in 16% of draws (gate p = .157, limit .05). So no rule was carried. **The other units could not have carried it anyway: none of their 63 own codas in the active or quiet thirds is a `10i`.** Off Unit A, 52 of those 63 are `1+1+3`; the other 11 are quiet codas of FORK on 085a.
 
 25 December 2026 · owner to be assigned · Claude Code (Claude Opus 5.5) chose the question, wrote the plan, both programs and this page · PR pending · [Plan, committed before the score](../../experiments/arrive-leave/plan.md) (`b3940eb39`, dated coding note `4678988f3`, scorer `git log` before the first run) · [Output](../../experiments/arrive-leave/results/) · [Replay](../../experiments/arrive-leave/README.md) · Stage 6 Meaning, check *found*: **not passed**.
 
@@ -37,12 +37,13 @@ T\* = `10i`, log odds ratio −1.85. The test statistic is undefined, since no t
 *Seen after the score.*
 
 - **Units do not share surface types other than `1+1+3`.** The types that sorted Unit A (`10i`, `4R2`) are ATWOOD's. Outside Unit A only FORK (Unit U) uses several types in long stays (`1+1+3` 148 of 177 on 085a). TWEAK, TBB and the eligible codas of PINCHY are all `1+1+3`. So "the same type in another group" can only be asked of `1+1+3`. Forced post hoc, its test is undefined as well: within each test tag either all codas in both thirds are `1+1+3`, or one third is empty.
-- **Codas fall in one third per tag.** FORK on 085a: 19 quiet, 0 active. PINCHY: 0 quiet, 7 active. SALLY: 12 quiet, 0 active. Calling comes in bouts, and a bout sits at one level of activity. The real number of independent cases is closer to the number of bouts (not counted) than to the 168 codas.
+- **Codas fall in one third per tag.** FORK on 085a: 19 quiet, 0 active. PINCHY: 0 quiet, 7 active. SALLY: 12 quiet, 0 active. Calling comes in bouts, and a bout sits at one level of activity. The real number of independent cases is closer to the number of bouts than to the 168 codas. *Post hoc after review:* with a new bout after a gap of more than 5 min, the active and quiet own codas form 4 bouts in Unit A and 11 in the test units, and the 15 `10i` codas fall in 2 bouts ([recount](../../experiments/arrive-leave/results/check.txt)). The gate's null shifts whole activity records, so it keeps the bouts together, but with 2 bouts it can only see a very large tie.
 - **One whale chose the rule.** Unit A's long-stay codas are all ATWOOD's, on one day.
+- **Fewer encounters than tags.** Test tags 078a/078c and 119a/119b share days, and FORK wears 078a and 085a.
 
 ## Rivals, as measured
 
-- **Depth.** Unit A: median 4.4 m quiet, 2.8 m active. Test units: 10.1 and 10.0 m. Depth bands could not be scored (test statistic undefined).
+- **Depth.** Unit A: median 4.4 m quiet, 2.8 m active. Test units: 10.1 and 10.0 m. Depth bands could not be scored (test statistic undefined), so depth is not separated from type here. How complete the annotation is in the top metre ([T-1487](../current/deaf-surface.md)) was named in the plan and not measured.
 - **Time in the stay.** Unit A: quiet codas 19 min after the stay began, active 45 min. Test: 64 and 18 min. The direction differs, so a type tied to time in the stay would not look the same in both.
 - **Group repertoire.** This decides the outcome: see above.
 
@@ -51,6 +52,7 @@ T\* = `10i`, log odds ratio −1.85. The test statistic is undefined, since no t
 - **Not that surface types carry no information about activity.** Only a strong tie in a shared type could have been seen, and the shared type leaves nothing to sort within tags.
 - **Not a test of socialising as observers define it.** Activity is from one accelerometer. No group size, contact or behaviour notes.
 - **Reused tags.** All of them served earlier questions. The rule was chosen on Unit A only, but the plan's author knew the type tables of T-1947 by depth (not by activity).
+- **Order of work, as git can show it.** The plan (`b3940eb39`), the dated coding note (`4678988f3`) and the scorer (`838f91d2f`) were committed minutes apart, and the scorer was written between the first two. The feasibility counts that led to long stays were run before the plan commit with `windows.py`, which the plan commit holds. Git cannot prove that no type was looked at beside activity before the plan. We state it, and the result files came only with `e0e3c6b05`.
 
 ## Next test
 

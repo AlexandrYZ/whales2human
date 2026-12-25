@@ -116,3 +116,22 @@ p = (1 + np.sum(np.array(null) >= abs(v) - 1e-12)) / 2001
 tt = t0[(t0.unit != "A") & t0.s.isin([-1, 1])]
 print(f"T* {T}, log OR {v:+.3f}, gate p {p:.4f} -> {'passed' if p < .05 else 'FAILED'}; test codas of T* in active/quiet: {int((tt.type == T).sum())} of {len(tt)}")
 print("VERDICT (recount):", "not found (gate failed)" if p >= .05 else "gate passed: see score.py for the test")
+
+# POST HOC, added after the review of 2026-12-25: per-unit test table, the forced 1+1+3 tags, and bouts
+print("\nPOST HOC after review")
+for u, g in tt.groupby("unit"):
+    print(f"  unit {u}: active {int((g.s == 1).sum())} quiet {int((g.s == -1).sum())}; 1+1+3 active {int(((g.s == 1) & (g.type == '1+1+3')).sum())} quiet {int(((g.s == -1) & (g.type == '1+1+3')).sum())}")
+for tg, g in tt.groupby("tag"):
+    a, q = g[g.s == 1], g[g.s == -1]
+    print(f"  tag {tg}: active {len(a)} ({int((a.type == '1+1+3').sum())} 1+1+3), quiet {len(q)} ({int((q.type == '1+1+3').sum())} 1+1+3); MH stratum defined: "
+          f"{len(a) > 0 and len(q) > 0 and 0 < int((g.type == '1+1+3').sum()) < len(g)}")
+# bouts: own codas of active or quiet on one tag, a new bout after a gap of more than 300 s
+tt2 = []
+for tag, unit, typ, sid, k, L, state in rows:
+    if abs(state[k]) == 1:
+        tt2.append((tag, unit, typ, state[k], sid, k))
+b = pd.DataFrame(tt2, columns=["tag", "unit", "type", "s", "sid", "k"]).sort_values(["tag", "sid", "k"])
+b["new"] = (b.groupby(["tag", "sid"])["k"].diff().fillna(1e9) > 300)
+b["bout"] = b["new"].cumsum()
+print(f"  bouts (gap > 300 s) among active/quiet own codas: Unit A {b[b.unit == 'A'].bout.nunique()}, test units {b[b.unit != 'A'].bout.nunique()};"
+      f" Unit A 10i codas in {b[(b.unit == 'A') & (b.type == '10i')].bout.nunique()} bouts")
