@@ -693,6 +693,10 @@ python3 -I experiments/tempo-repeats/run.py "$D/S82R/Results.xlsx" "$D/S782M/med
 python3 -I experiments/tempo-repeats/check.py "$D/S82R/Results.xlsx" "$D/S782M/med.csv"
 ```
 
+## T-2939 · Can earlier pulse measurements identify a return after a long gap?
+
+[T-2939 · Can earlier pulse measurements identify a return after a long gap?](after-an-absence/README.md) · [Result](../theories/failed/after-an-absence.md)
+
 ## Next rhythm without later clicks from both tags
 
 [T-2569 report](../theories/current/next-rhythm-selection.md) · [Plan and date groups](next-rhythm-selection-plan.md) · [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
