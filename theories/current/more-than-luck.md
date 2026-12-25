@@ -6,6 +6,8 @@
 
 **So a pass against shuffled time is weak news here.** One listener test in five gets one. What no lead about a *sound* has done yet is pass again on new recordings: **0 of 7**.
 
+**If you cite 14 of 71, cite this with it.** The tests share whales, dates and ideas, so 14 passes are not 14 independent findings. The count does not say what share of them is false. That none held up as hearing is our summary of 14 pages, not a result of the count.
+
 ## The two planned votes
 
 | | Found | By luck | Difference, 97.5% range | Verdict |
@@ -61,13 +63,13 @@ A reader who saw only the questions, not the results, marked the tests that ask 
 
 - **Vote 1 is not safe.** In two of the named checks its range takes in 0. The lean stays in both.
 - **Two named checks say nothing.** Only one of the 71 rows prints a limit, for the others we took .05. No listener row prints p with "<".
-- **How wrong would the tests have to be?** If one in eight passed by mistake and not one in twenty, 14 of 71 would be no great surprise (chance .04 at 12%, .07 at 13%). Shuffles that break up a shared hour could do that. We cannot tell this from a true link by timing.
+- **How wrong would the tests have to be?** If one in eight passed by mistake and not one in twenty, 14 of 71 would be no great surprise (chance .04 at 12%, .07 at 13%, if the tests were independent, which they are not). Shuffles that break up a shared hour could do that. We cannot tell this from a true link by timing.
 - **A second program** without shared code gives the same counts and both ranges.
 
 ## Limits
 
 - **Only tests that print a chance value.** That is 454 of 2,646 dated rows. Forecasts judged by a gain alone are missing. If chance values are printed more often when they are small, the count is too high. An extreme case: [T-2703](listener-summary.md) counts 318 pages on this question. If each held one test at .05, luck would give 16 passes.
-- **Tests share whales.** Half of the 71 come from Dominica. The range leaves out one of six kinds of recording at a time, which is a rough guard.
+- **Tests share whales.** Half of the 71 come from Dominica. The range leaves out one of six kinds of recording at a time. It shows how much the count hangs on one kind. It is not an interval over separate encounters.
 - **Read by Claude agents.** Two readers of different models agreed on the question in 91% of rows, on p in 96%, on one- or two-sided in 70%. [27 rows](../../experiments/more-than-luck/decisions.csv) were settled by hand under [five rules](../../experiments/more-than-luck/decisions.md), written after I had seen the p values and before any count. For differences that cannot change the score I did not open the pages, which the plan had foreseen.
 - **Corrections of one test can count twice.** T-426 is in the list with its first and its corrected value.
 
