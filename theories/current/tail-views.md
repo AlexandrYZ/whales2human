@@ -65,7 +65,7 @@ ended first 0 times and the near view 3 times.
 ## What this cannot exclude
 
 - **Not independent marking.** The marks of the two views are never identical
-  to a microsecond, but half agree within 0.1 ms. One team marked both tags,
+  to a microsecond, but 33 of the 77 agree within 0.1 ms. One team marked both tags,
   possibly looking at both. A shared convention would make the ends agree.
 - **Calls not linked.** Linking needs three shared clicks. On the held dates
   20 credited-wearer calls and 67 others in accepted file pairs had nothing
