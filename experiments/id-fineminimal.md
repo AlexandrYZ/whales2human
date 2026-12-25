@@ -19,10 +19,15 @@ Each partial historical assignment bounds every triple by its largest remaining 
 
 This is an alignment sensitivity result on marked [S07](../SOURCES.md#s07-wham-clips) recordings with inherited [S01](../SOURCES.md#s01-dominica-dialogues) catalogue labels. It does not estimate the probability of joint changes or verify the emitter. The next useful check would independently resolve the timing choices for 172 and the shared historical clips.
 
+## Independent enumeration
+
+After the search, [a separate check](id_fineminimal_check.py) enumerated every combination of tied center sets for the two comparisons involving 216. It rebuilds daily medians from triples without using search bounds. Each comparison has 165,888 combinations of the relevant choices. For references 172 and 185, six combinations attain the minimum of five changed clips and 4,416 combinations yield an error in total. For 172 and 196, four attain the minimum of six and 1,152 yield an error. Repeated lag values can come from different center sets. These counts give no probability model for the choices.
+
 ## Replay
 
-[Code](id_fineminimal.py) checks hashes of the frozen tables. Use the same three external CSV inputs as [audioguardwitness](id-audioguardwitness.md) in the inputs directory, namely id-audioindependence-components.csv, id-audiolink-triples.csv and id-audioscreen-clips.csv. @alitsvin with Codex, local exploratory analysis.
+[Search code](id_fineminimal.py) checks hashes of the frozen tables. Use Python 3.11 with NumPy 2.4.6. From the repository root, save the [components](https://github.com/alitsvin/whales2human/blob/9b268fb332c15303455960873776184ffd7c496f/experiments/id-audioindependence-components.csv), [triples](https://github.com/alitsvin/whales2human/blob/30d757392f5c7cfdbdda9a11001efc344d3a5448/experiments/id-audiolink-triples.csv) and [screen](https://github.com/alitsvin/whales2human/blob/30d757392f5c7cfdbdda9a11001efc344d3a5448/experiments/id-audioscreen-clips.csv) under `../inputs/` with their original filenames. Credit to Sharma et al., Paradise et al. and the Dominica Sperm Whale Project for S01 and S07. @alitsvin with Codex.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_fineminimal.py ../inputs
+python3 -IB experiments/id_fineminimal.py ../inputs
+python3 -IB experiments/id_fineminimal_check.py ../inputs
 ```
