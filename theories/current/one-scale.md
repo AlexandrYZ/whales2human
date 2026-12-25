@@ -16,19 +16,19 @@ This measures our tests. **It does not show that whales have such a link, or tha
 
 ## The scale
 
-**Of 100 listeners of whom 30 would act anyway, how many act after the call?** 30 means that the call tells nothing. Ranges are 95%, with whole dates drawn again. **Pending** marks pull requests that were still open on 25 December 2026, so their numbers may change.
+**Of 100 listeners of whom 30 would act anyway, how many act after the call?** 30 means that the call tells nothing. Ranges are 95%, with whole dates drawn again. **Pending** marks the one pull request that was still open late on 25 December 2026, so its numbers may change.
 
 | | Who acts? | After the call | Dates it takes to see it, see the note |
 | --- | --- | ---: | ---: |
-| Geese: a neighbour that answers flies along ([T-2755](https://github.com/DenisSergeevitch/whales2human/pull/2755), **pending**) | **the caller itself** | **77** (42 to 100) | 25 |
+| Geese: a neighbour that answers flies along ([T-2755](goose-answer.md)) | **the caller itself** | **77** (42 to 100) | 25 |
 | Penguins: a group that answers a played call comes ([T-2765](https://github.com/DenisSergeevitch/whales2human/pull/2765), **pending**) | **the caller itself** | **66** (54 to 84) | 5 |
-| Baboons: a female that grunts is friendly ([T-2763](https://github.com/DenisSergeevitch/whales2human/pull/2763), **pending**) | **the caller itself** | **66** (62 to 70) | 30 pairs, no dates |
+| Baboons: a female that grunts is friendly ([T-2763](../failed/grunt-yardstick.md)) | **the caller itself** | **66** (62 to 70) | 30 pairs, no dates |
 | Meerkats: one leaves after two others called ([T-2406](meerkat-control.md)) | another | 40 (31 to 50) | 30 |
 | Goats: a companion comes to the caller ([T-2741](../failed/goat-calls.md)) | another | 33 (20 to 46) | not told from 30 |
 | Humpbacks: a group leaps after another ([T-2746](../failed/leap-follow.md)) | another | 32 (23 to 41) | not told from 30 |
 | Meerkats: a companion comes to the caller ([T-2629](../failed/voice-or-mover.md)) | another | 30 (28 to 32) | not told from 30 |
 | Bonobos: others begin something after a yelp, not a peep ([T-2745](ape-call-forecast.md)) | another | 28 (18 to 39) | not told from 30 |
-| Baboons: the *other* female is friendly (T-2763, **pending**) | another | 21 (12 to 35) | not told from 30 |
+| Baboons: the *other* female is friendly (T-2763) | another | 21 (12 to 35) | not told from 30 |
 
 **"Dates it takes" is not a fair race between animals.** We drew the real dates again until a plain test saw the link in 80% of draws. Geese, baboons and bonobos are compared inside a date or a pair, where a date with only one kind of case adds nothing. For the geese that is **12 of 21 dates**. Penguins, meerkats, humpbacks and goats are set against an expected number, so there every case counts. T-2755's own test finds the goose link with 15 dates in 86% of draws. With that test our "20 or fewer" would have held for the geese. The rule was fixed for this one, so prediction 3 stays failed.
 
@@ -42,7 +42,7 @@ The numbers are rough too. With 21 other goose dates like these the 25 would lie
 
 **Where the scale is unfair.** It holds only the date equal, or in baboons the pair and situation.
 - The bonobo page also held the circumstances equal and found +10 points (−1 to +21). Our plain number misses that.
-- **Both chacma baboon lines are bent by one trap.** A grunt needs a moment, so an act that comes at once counts as "no grunt". This raises the caller's line: where the other female did not give way at once it is x4.1 and not x4.5. It lowers the other female's line. In made-up baboons without any link, with friendly acts that come early, her line shows x0.31, and it is as low as our x0.63 in 99% of tables ([T-2763](https://github.com/DenisSergeevitch/whales2human/pull/2763)). @DenisSergeevitch found the trap on the caller's line. So 21 of 100 is no sign that a grunt puts the other off.
+- **Both chacma baboon lines are bent by one trap.** A grunt needs a moment, so an act that comes at once counts as "no grunt". This raises the caller's line: where the other female did not give way at once it is x4.1 and not x4.5. It lowers the other female's line. In made-up baboons without any link, with friendly acts that come early, her line shows x0.31, and it is as low as our x0.63 in 99% of tables ([T-2763](../failed/grunt-yardstick.md)). @DenisSergeevitch found the trap on the caller's line. So 21 of 100 is no sign that a grunt puts the other off.
 - The meerkats' link is as strong with calls that came *after* the leaving, so it may be a restless moment and no answer.
 - Our "half" is half the logarithm of the geese's x15.3. That is the count over all dates. Inside dates the geese give x7.7. Half of *that* is x2.8, and 7 of the 44 whale tests could see it.
 - **Call against silence, or one kind of call against another.** Geese, penguins, baboons, meerkats, goats and humpbacks compare a call with none. Bonobos compare a yelp with a peep, and so do 31 of our 44 whale tests with their own kinds. Our plan did not ask for silence. So we were wrong to leave out the second goose question partly because it has "no silence to compare with". It asks if birds that add a loud call fly more often than birds with the common call only: 54 of 93 against 226 of 505, about x1.7, or 42 of 100. T-2755 calls it undecided. Two kinds of call may well differ less than a call and silence, so for the 31 the geese are an even more generous yardstick.
@@ -161,7 +161,7 @@ After the score, with the corrected rows. "Half of the geese's link", number of 
 1. **T-420 is out.** [Its page](../failed/return-competition.md) compares next starts that came 100 to 300 ms after a click with next starts at least a second into the call, and asks who made them. No call is the cue, so it fails criterion 3 of our plan. With it the counts for x3.91 were 10 and 23 of 45, without it they are 9 and 22 of 44 ([program](../../experiments/one-scale/without_420.py), [output](../../experiments/one-scale/without_420.txt)). The scored files stay as they were.
 2. **Kinds of call and silence** are now told apart, test by test, and the wrong reason for leaving out the second goose question is named.
 3. **"20 have a range that still includes a link that strong"** counted six that hold only the opposite. It is 14. And "28 of 45" stood beside "77 to 87 of 100" although it belongs to 87 only. At 77 it is 20 of 44.
-4. **Open sources are marked pending,** and the two penguin numbers are explained. #2741, #2745, #2746 and #2751 were merged while we worked on this. Their numbers here are those of the merged pages.
+4. **Open sources are marked pending,** and the two penguin numbers are explained. #2741, #2745, #2746 and #2751 were merged while we worked on this. Their numbers here are those of the merged pages. *Later the same day:* #2755 and #2763 have been merged too, with the numbers used here, so their marks are gone. Only #2765 (penguins) is still pending in the table.
 
 ## Sources
 

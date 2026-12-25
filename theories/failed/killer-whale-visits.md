@@ -13,7 +13,7 @@
 - **Sperm whales:** an hourly table of clicks from recorders in the Gulf of Alaska, made with a program and checked by analysts, by [Posdaljian and others (2024)](../../SOURCES.md#s2672g-gulf-of-alaska-recorders).
 - **Killer whales:** we found no released table of their calls there. But reports of the Scripps Institution for the US Navy [draw every bout of calls](../../SOURCES.md#s2672g-gulf-of-alaska-recorders) by day and hour. We read the times off the drawings.
 
-Different people marked the two species, so attention to one did not cost marks of the other. Only hours without killer whale calls are compared, so the calls could not hide the clicks.
+Different people marked the two species, so attention to one did not cost marks of the other. Only hours without killer whale calls are compared, so the calls could not hide the clicks. Dolphins were not cut. (Note of 25 December 2026: on Atlantic recorders with a related program, a third of the sperm whale entries is missing [while dolphins click](../current/dolphin-masking.md). Whether dolphins matter here has not been checked.)
 
 ## Result
 
@@ -114,3 +114,7 @@ A second agent of the same model reviewed the first version. No person has check
 - **The check with exact times looked better than it is.** We wrote that 44 exact times fell on the right day and hour. 27 of them are from Quinault, which gives no scored visit. In the Gulf it is 17 of 24, at the Kenai recorder 12 of 15, in the coarse drawing 1 of 2. Some of these times were used to set the axes, so they are not an independent check.
 - **A count file had been cut.** It left out the numbers that were seen by mistake. The full output is back.
 - The constants for reading the drawings were only in the program. They are now in the [notes to the plan](../../experiments/killer-whale-visits/plan.md#notes-added-after-the-score), with [new checks of the axes](../../experiments/killer-whale-visits/results/recheck.txt).
+
+## Later: beaked whales and pilot whales
+
+25 December 2026. [T-2769](../current/quiet-for-pilot-whales.md) ([#2769](https://github.com/DenisSergeevitch/whales2human/pull/2769)) used a like method for goose-beaked whales off Cape Hatteras. After pilot whale visits 24% of the 5-minute pieces were missing (15 to 33%), a yes by its rule. It is not settled that this is a reaction, so it does not give the example of a sure reaction that this page was looking for either.
