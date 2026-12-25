@@ -22,3 +22,19 @@
   outside caller's annotated span      copy   14   no copy   14
   a whale shallower than 5 m           copy   20   no copy   60
   eligible                             copy  160   no copy    0
+
+5. 'Outside listener's annotated span' split: truly outside first..last row vs only inside the -60/+30 s margin
+  truly outside                  copy    0   no copy  107
+  inside span, within margin     copy   19   no copy    1
+
+6. Clock: spread of start differences of strict matched codas around the listed constant (s)
+  2014-04-29: n 75  median +0.000  5-95% -0.012 to +0.010  max |res| 0.014  share > 1 s 0.000
+  2015-03-19: n 9  median -0.000  5-95% -0.048 to +0.009  max |res| 0.048  share > 1 s 0.000
+  2015-03-31: n 176  median -0.000  5-95% -0.090 to +0.069  max |res| 0.091  share > 1 s 0.000
+  2015-04-01: n 60  median -0.000  5-95% -0.042 to +0.006  max |res| 0.043  share > 1 s 0.000
+
+7. Strict exposure: listener calls within 10 s, split by the listener calling while the call arrives
+  L-strict=1 overlapB=0: 5/91
+  L-strict=1 overlapB=1: 23/27
+  L-strict=0 overlapB=0: 3/28
+  L-strict=0 overlapB=1: 14/14

@@ -103,6 +103,41 @@ def main():
                 "a whale shallower than 5 m", "eligible"]:
         print(f"  {why:36s} copy {tab[(why, True)]:4d}   no copy {tab[(why, False)]:4d}")
 
+    # POST HOC after review (25 Dec 2026): parts 5 and 6.
+    print("\n5. 'Outside listener's annotated span' split: truly outside first..last row vs only inside the -60/+30 s margin")
+    sp = Counter()
+    for a, b, off, date in score.PAIRS:
+        for X, Y, conv in ((a, b, off), (b, a, -off)):
+            cX, cY = rows[X], rows[Y]
+            ownY = [d for d in cY if d["focal"]]
+            other = [d for d in cY if not d["focal"]]
+            lo, hi = cY[0]["s"], cY[-1]["s"]
+            for c in cX:
+                if not c["focal"]:
+                    continue
+                arr = c["s"] + conv
+                if any(score.same_call(c, d) and abs(d["s"] - arr) <= 2 for d in ownY):
+                    continue
+                if lo <= arr - 60 and hi >= arr + 30:
+                    continue
+                where = "truly outside" if (arr < lo or arr > hi) else "inside span, within margin"
+                sp[(where, any(abs(d["s"] - arr) <= 1.0 for d in other))] += 1
+    for w in ("truly outside", "inside span, within margin"):
+        print(f"  {w:30s} copy {sp[(w, True)]:4d}   no copy {sp[(w, False)]:4d}")
+
+    print("\n6. Clock: spread of start differences of strict matched codas around the listed constant (s)")
+    for a, b, off, date in score.PAIRS:
+        res = np.array([d["s"] - c["s"] - off for c in rows[a] if c["ok"] and c["n"] >= 3
+                        for d in rows[b] if score.same_call(c, d) and abs(d["s"] - c["s"] - off) <= 2])
+        print(f"  {date}: n {len(res)}  median {np.median(res):+.3f}  5-95% {np.percentile(res, 5):+.3f} to "
+              f"{np.percentile(res, 95):+.3f}  max |res| {np.max(np.abs(res)):.3f}  share > 1 s {np.mean(np.abs(res) > 1):.3f}")
+
+    print("\n7. Strict exposure: listener calls within 10 s, split by the listener calling while the call arrives")
+    for L in (1, 0):
+        for ov in (0, 1):
+            g = [r["y"] for r in data_s if r["L"] == L and r["overlapB"] == ov]
+            print(f"  L-strict={L} overlapB={ov}: {sum(g)}/{len(g)}")
+
 
 if __name__ == "__main__":
     main()
