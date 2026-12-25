@@ -57269,3 +57269,51 @@ with the linked commands. Expect 386 forecasts, 165 matched outcomes
 and −0.273 points per check versus local history. Each date weighted
 equally gives +0.431. Neither interval excludes zero.
 
+## T-2798 When nobody came
+
+[Result](../theories/failed/nobody-came.md) · [plan and later notes](nobody-came/plan.md) · [program](nobody-came/bench.py), [score](nobody-came/results/score.txt), [all moved tables](nobody-came/results/tables), [set-up check](nobody-came/results/real.txt), [dates found](nobody-came/results/count.txt), made-up whales [1](nobody-came/results/made.txt), [2](nobody-came/results/made2.txt) and [without matching](nobody-came/results/controls.txt) · [after the score](nobody-came/after.py), [output](nobody-came/results/after.txt) · [second look](nobody-came/check.py), [output](nobody-came/results/check.txt) · [after a review](nobody-came/after_review.py), [output](nobody-came/results/after_review.txt) · [second program, by a reviewing agent](nobody-came/skeptic_check.py), [output](nobody-came/results/skeptic_check.txt) · [corrections](nobody-came/corrections.py), [output](nobody-came/results/corrections.txt)
+
+Python 3.11 or newer with NumPy, one processor. The first block needs no input and takes seconds:
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/nobody-came
+python3 -I $E/bench.py judge $E/results/tables/*.csv          # the planned score
+python3 -I $E/corrections.py tables $E/results/tables
+python3 -I $E/check.py tables $E/results/tables/*.csv
+python3 -I $E/skeptic_check.py tables $E/results/tables
+python3 -I $E/skeptic_check.py more $E/results/tables
+```
+
+Expect `ANSWER: mixed`, and `T-2769 days ... missing -0.011 sd 0.033`.
+
+To move the arrivals again, put the seven programs and the two passage lists into a folder `$P`, each at the commit [named in the plan](nobody-came/plan.md#data-and-programs), with `git show COMMIT:PATH`. The bench checks the SHA-256 of the programs. `$I` is a text file with one line "name path" for each input. Keep the inputs outside the repository:
+
+| Name | Input | Page with source and checksum |
+| --- | --- | --- |
+| `sperm5`, `toothed` | R4.x267.180.0012.zip, R6.x805.000.0016.zip | [S397G](../SOURCES.md#s397g-gulf-click-classes), [S2798T](../SOURCES.md#s2798t-gulf-toothed-whales-for-t-2752) |
+| `cohen` | folder with the CSV files of Zenodo 10017459 | [T-2769](https://github.com/DenisSergeevitch/whales2human/pull/2769), [T-2774](https://github.com/DenisSergeevitch/whales2human/pull/2774) |
+| `alaska`, `bars` | hourly table; folder with bars.csv and quinault_sperm.csv, made by its `read_plots.py` | [T-2672](#killer-whale-visits) |
+| `ladc` | R4.x261.000.0022.zip | [S2798L](../SOURCES.md#s2798l-gulf-clicks-per-minute-for-t-2706). The two passage lists: [S2798A](../SOURCES.md#s2798a-gulf-ship-tracks-for-t-2706) |
+| `guadalupe` | Hourly_sums.xlsx | [T-2757](https://github.com/DenisSergeevitch/whales2human/pull/2757) |
+| `wind` | folder with the seven wind files | [T-2774](https://github.com/DenisSergeevitch/whales2human/pull/2774) |
+| `monicet`, `futurismo` | folders with event.txt and occurrence.txt | [S2777M](../SOURCES.md#s2777m-monicet-whale-watching-records), [S2777F](../SOURCES.md#s2777f-futurismo-whale-watching-records) |
+
+```sh
+python3 -I $E/bench.py $P $I real                                  # the seven published losses
+python3 -I $E/bench.py $P $I run T-2752 days 400 T-2752-days.csv   # one of the 13 planned sets
+python3 -I $E/bench.py $P $I naive 100
+python3 -I $E/after.py $P $I $E/results/tables
+python3 -I $E/after_review.py $P $I $E/results/tables quick
+python3 -I $E/after_review.py $P $I $E/results/tables slow
+python3 -I $E/check.py $P $I clear
+python3 -I $E/skeptic_check.py rigid $P $I                         # whole bunches
+python3 -I $E/skeptic_check.py bunches $P $I
+python3 -I $E/skeptic_check.py gales $P $I
+python3 -I $E/corrections.py bunches $P $I
+python3 -I $E/corrections.py gales $P $I
+```
+
+All of it takes some hours. Seeds are fixed, and there is no manual step.
+
+
