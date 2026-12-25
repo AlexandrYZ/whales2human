@@ -12073,6 +12073,68 @@ for names, skipping undefined scores. The development range is
 .5229 (TBB) to .5343 (PINCHY). The replay range is .3516 (SAM)
 to .4567 (LAIUS).
 
+## Fast calls and diving in the Gulf of Mexico
+
+[Page](../theories/failed/gulf-fast-start.md) · [Plan and its notes](gulf-fast-start/plan.md) · [Plan of the second round](gulf-fast-start/plan-whole.md) · Output: [the counts](gulf-fast-start/score.txt), [the main count by a second program](gulf-fast-start/recount.txt), [whales that leave by a second program](gulf-fast-start/recount_leaving.txt), [what the rule sees of whales that hunt](gulf-fast-start/control.txt), [attempts to break it](gulf-fast-start/afterwards.txt), [deep callers of the first round](gulf-fast-start/deep.txt), [the second round](gulf-fast-start/second.txt), [the same by a second program](gulf-fast-start/recount_second.txt) · Tables: [every call](gulf-fast-start/calls.csv), [the blind look](gulf-fast-start/looks.csv), [whales that leave around the votes](gulf-fast-start/leaving.csv), [and in the hour before and after](gulf-fast-start/around.csv), [the new calls of the second round](gulf-fast-start/whole.csv), [their blind look](gulf-fast-start/whole-looks.csv) · Programs: [reader](gulf-fast-start/scan.py), [clicks, echoes and calls](gulf-fast-start/whale.py), [table of calls](gulf-fast-start/collect.py), [pictures for the blind look](gulf-fast-start/cards.py), [up or down](gulf-fast-start/direction.py), [whales that leave](gulf-fast-start/leaving.py), [could we hear a dive](gulf-fast-start/hearing.py), [control](gulf-fast-start/control.py), [the counts](gulf-fast-start/score.py), [second program](gulf-fast-start/recount.py), [and for whales that leave](gulf-fast-start/recount_leaving.py), [attempts to break it](gulf-fast-start/afterwards.py), [deep callers](gulf-fast-start/deep.py), [reader of the second round](gulf-fast-start/whole.py), [its counts](gulf-fast-start/second.py), [its second program](gulf-fast-start/recount_second.py), [figures](gulf-fast-start/figure.py), [checksums of the lists](gulf-fast-start/files.py), [and of the recordings](gulf-fast-start/recordings.py) · [Plan for the next count](gulf-fast-start/plan-after.md)
+
+**The counts need no sound,** only the tables here, Python 3.10 or later, NumPy and SciPy.
+
+```sh
+python3 experiments/gulf-fast-start/score.py
+python3 experiments/gulf-fast-start/second.py
+```
+
+Expect [score.txt](gulf-fast-start/score.txt) and [second.txt](gulf-fast-start/second.txt): first `VERDICT on fast calls and diving: undecided`, with 0 of 71 fast and 1 of 60 slower votes going down, then `BOTH ROUNDS TOGETHER: does not carry over`, with 5 of 45 fast and 2 of 15 slower deep callers going down.
+
+**From the sound.** Needs NumPy 2.5.5, SciPy 1.18.1, Numba 0.68.1, SoundFile 0.14.0 (libsndfile 1.2.2) and, for pictures, Matplotlib 3.11.2. The programs fetch the sound from [NOAA's public bucket](../SOURCES.md#srhgom-gulf-rockhopper-recordings), only the seconds they need. The reader takes about four hours on four cores and a fast line for 68,286 files, and the one of the second round about 40 minutes. [files.csv](gulf-fast-start/files.csv) pins the list of files of every deployment, with the checksums that NOAA gives. [recordings.csv](gulf-fast-start/recordings.csv) pins the 348 recordings behind the counts and 328 around them by SHA-256, and says what each one holds. The first line below reads the three that weigh most (3.9 GB) and compares them.
+
+```sh
+python3 experiments/gulf-fast-start/recordings.py 20191115_235931 20181107_084236 20190117_041506
+```
+
+The whole way from the sound to the counts:
+
+```sh
+cd experiments/gulf-fast-start && mkdir scan keep levels cards pictures
+ALL=$(tail -n +2 deployments.csv | cut -d, -f2)
+KEEP=keep python3 scan.py scan 8 $ALL
+python3 collect.py scan keep calls.csv $ALL
+python3 cards.py calls.csv keep cards looks.csv
+python3 cards.py join cards words.txt looks.csv
+python3 direction.py calls.csv ways.csv
+python3 hearing.py keep calls.csv hearing.csv
+python3 control.py keep control.csv
+KEEP=levels python3 leaving.py votes calls.csv looks.csv leaving.csv pictures
+python3 leaving.py join pictures words2.txt leaving.csv
+KEEP=levels python3 leaving.py around calls.csv looks.csv around.csv
+python3 score.py > score.txt
+python3 recount.py calls.csv looks.csv hearing.csv recount.csv > recount.txt
+python3 recount_leaving.py levels leaving.csv around.csv > recount_leaving.txt
+python3 afterwards.py > afterwards.txt
+python3 deep.py draw keep deep
+python3 deep.py join deep words3.txt
+python3 deep.py > deep.txt
+mkdir whole && ln scan/*.look.json whole/
+KEEP=keep python3 whole.py calls.csv whole 9 scan
+python3 collect.py whole keep all.csv $ALL
+python3 second.py new whole all.csv
+python3 direction.py whole.csv whole-ways.csv
+python3 second.py draw keep cards2
+python3 second.py join cards2 words4.txt
+python3 second.py leave
+python3 second.py > second.txt
+python3 recount_second.py whole-recount.csv > recount_second.txt
+python3 ways_by_eye.py draw ways
+python3 ways_by_eye.py join ways words5.txt
+python3 ways_by_eye.py
+python3 sure.py keep
+python3 on_the_move.py > on_the_move.txt
+python3 pause.py keep > pause.txt
+python3 echo_shape.py keep > echo-shape.txt
+python3 figure.py figure.png calls.csv
+python3 figure.py leaving leaving.png around.csv
+```
+
 ## Buzzes and tail strokes
 
 [T-148 plan](buzz-strokes-plan.md) · [result](../theories/failed/buzz-strokes.md) ·
