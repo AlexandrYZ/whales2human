@@ -37,6 +37,12 @@ The published odds and the trial inside the Gulf. Of this trial only four record
 
 **We expect** a loss of 1 to 4% for each whale, so either of the first and the third verdict can come.
 
+## Outcome, 25 December 2026
+
+Scored once. **No audience effect, as published.** Published x1.02 (0.87 to 1.21), the loss alone x1.02 (0.99 to 1.06), without the loss **x1.00 (0.86 to 1.18)**, 421 sets of the test seasons ([output](in-sound.txt)). Without a vote: 2022 x0.87 (0.66 to 1.12), 2023 x0.89 (0.75 to 1.07), 2024 to 2025 x1.18 (0.87 to 1.56), all three x0.95 (0.83 to 1.09). Found with 0, 1, 2, 3, 4, 5 and six or more hunting whales: 58.5, 60.4, 60.7, 58.4, 55.7, 57.6 and 52.5%.
+
+The loss for each further whale is 2% in the test seasons and 5% in 2022. We had expected 1 to 4%.
+
 ## Not covered
 
 - Whales that are not counted because their usual clicks are hidden.
