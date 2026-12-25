@@ -19359,6 +19359,26 @@ For each year there are three tables: recordings ([2022](slow-listeners/2022-rec
 
 **From the audio**, 600 GB streamed and not kept: `python3 slow.py clicks 2022-recordings.csv "$D/2022"`, then `python3 slow.py table "$D/2022" 2022 2022`. A quick check needs only the recordings with a bout: `python3 slow.py clicks sha256.csv "$D/bouts"`. [`array.json`](slow-listeners/array.json) holds the shape of the three arrays, found from the loud clicks of each year. No step needs a manual decision.
 
+## Answers to slow clicks
+
+[T-2619](../theories/current/slow-click-answers.md) · [plan](slow-answers/plan.md). Does a second male begin slow clicks soon after the first? Python 3.12 with numpy 1.26.4. Inputs are the tables of [T-2038](#slow-clicks-and-hunting-whales), already here. The published numbers are from the first four commands, the correction, the reviewer's count and the exact chance from the last three.
+
+```sh
+cd experiments/slow-answers
+python3 -I answers.py supply
+python3 -I answers.py worlds
+python3 -I answers.py score
+python3 -I check.py
+python3 -I after.py read
+python3 -I after_review.py
+python3 -I review_check.py
+python3 -I exact.py
+```
+
+About a minute each at most. Expect `18 of 56,  15.4 by chance, p 0.251` and `undecided`, then 15.7 in shuffles and 15.5 in the reviewer's count. Outputs: [counts](slow-answers/supply.txt), [made-up whales](slow-answers/worlds.txt), [score](slow-answers/score.txt), [shuffles](slow-answers/check.txt), [after the score](slow-answers/after.txt), [after the review](slow-answers/after_review.txt), [reviewer](slow-answers/review_check.txt), [exact chance](slow-answers/exact.txt), 15.4 to 15.5 under the plan. Seeds are fixed. `answers.py score` writes [the 56 cases](slow-answers/cases.csv) again.
+
+**From the audio**, streamed and not kept, also with scipy 1.15.3, numba 0.61.2 and soundfile 0.13.1: `python3 -I overlap.py overlap.csv 36` (about 5 GB, [table](slow-answers/overlap.csv)) and `python3 -I after.py audio` (about 3 GB, [table](slow-answers/heard.csv)). No step needs a manual decision.
+
 ## T-393 Rhythm at re-entry
 
 [Plan](bridge-plan.md) · [Results](../theories/failed/bridge.md)
@@ -53659,6 +53679,44 @@ python3 -I $E/review_check.py whistles.csv
 Expect `B another name starts within 5.94 s    n 7684 effect +0.002` and `VERDICT NOT BEYOND THE NAME`. Each takes from seconds to about two minutes. Fixed seeds, no manual step. `output.txt` prints the planned ranges, which are too narrow. The result page uses the wider ones from section 7 of `after.txt`.
 
 
+## Known callers
+
+[T-2627](../theories/current/known-callers.md) · [plan](known-callers/plan.md) · [program](known-callers/score.py), [output](known-callers/output.txt), [structure](known-callers/counts.txt), [made-up whales](known-callers/worlds.txt), [with fresh seeds](known-callers/worlds-fresh.txt) · [after the score](known-callers/posthoc.py), [output](known-callers/posthoc.txt) · [second count](known-callers/check.py), [output](known-callers/check.txt) · [recount in review](known-callers/review-check.py) and [planted wrong labels](known-callers/review-planted.py), [output of both](known-callers/review-check.txt) · [after the review](known-callers/after-review.py), [output](known-callers/after-review.txt). Standard library only, run with Python 3.14.3 on macOS. `$D` holds [S19A](../SOURCES.md#s19a-retagged-deployment) and [S01](../SOURCES.md#s01-dominica-dialogues) as for [T-2357](#whales-that-only-answer), and about 27 MB of new files:
+
+```sh
+cd "$D" && mkdir -p marmoset-model-11505713 marmoset-pairs-osf-pswqd AMI bushcricket-4986196 treefrog-rsos191693
+curl -fLsS https://zenodo.org/api/records/11505713/files/vocal_turn_taking_data.zip/content -o marmoset-model-11505713/data.zip
+curl -fLsS https://osf.io/download/khcxp/ -o marmoset-pairs-osf-pswqd/annotations.zip
+curl -fLsS https://groups.inf.ed.ac.uk/ami/AMICorpusAnnotations/ami_public_manual_1.6.2.zip -o AMI/ami_public_manual_1.6.2.zip
+Z=https://zenodo.org/api/records/4986196/files
+curl -fLsS "$Z/Chorus_vs_Solo%20Chirp%20period.xlsx/content" -o bushcricket-4986196/Chorus_vs_Solo_Chirp_period.xlsx
+curl -fLsS "$Z/Mean%20time%20lag%20in%20a%20chorus.xlsx/content" -o bushcricket-4986196/Mean_time_lag_in_a_chorus.xlsx
+curl -fLsS "$Z/DeltaT%20vs%20rmsAmplitude%20.xlsx/content" -o bushcricket-4986196/DeltaT_vs_rmsAmplitude_.xlsx
+for f in 21947820 21947823 21947826 21947832; do curl -fLsS https://ndownloader.figshare.com/files/$f -o treefrog-rsos191693/f$f; done
+```
+
+Then from the root of the clone:
+
+```sh
+E=experiments/known-callers
+python3 -I $E/score.py "$D" --test
+python3 -I $E/score.py "$D" --counts
+python3 -I $E/score.py "$D" --worlds together:0.1 --n 100 --first 1000   # none and busy with --n 200; quick, together and turn at 0.1 and 0.2 with --n 100
+python3 -I $E/score.py "$D" --worlds quick:0.1 --n 160 --first 5000      # fresh seeds after the review; none, busy, together:0.1, together:0.2, quick:0.2 and turn:0.2 with --n 100
+python3 -I $E/score.py "$D" --score       # the planned score, about 9 minutes
+python3 -I $E/posthoc.py "$D"             # over 10 minutes
+python3 -I $E/check.py "$D"
+python3 -I $E/review-check.py "$D" counts
+python3 -I $E/review-check.py "$D" attack
+python3 -I $E/review-planted.py "$D"
+python3 -I $E/after-review.py "$D"        # about 20 minutes
+python3 -I $E/cage_calls.py "$D" $E/cage-calls.csv --score   # the caged marmosets from the table in the folder, no download: 0.42, 9 near starts, 1.42
+```
+
+**How the AMI meetings are read** (in [readers.py](known-callers/readers.py), not all of it in the plan). A person is the `global_name` of `meetings.xml`, not the letter of the microphone. Words with letters or digits count, punctuation does not. Pieces of one person less than 0.5 s apart are joined inside each meeting. The meetings of a group are set 10,000 s apart on one time axis, in the order of their names, so no silence and no answer runs from one into the next. The person with most calls in the whole group plays the wearer, for talk and for laughs separately. The group is cut at that person's 200th call. Other readings move the numbers a little: @siriusfreak got 0.89 and 1.48 for talking where we have 0.85 and 1.56.
+
+The readers stop if a new file does not have its [SHA-256](known-callers/input.sha256). Expect `people laughing, main: starts 1289 | join 2.53 (2.06 to 3.07)` and `marmosets apart, main: starts 1427 | join 0.20 (0.13 to 0.35)`. Two processes, fixed seeds, no manual step.
+
 ## One name, one whale
 
 [T-2595](../theories/current/one-name.md) · [plan](one-name/plan.md) · [program](one-name/one_name.py), outputs [counts](one-name/counts.txt), [made-up whales](one-name/synth.txt), [score](one-name/output.txt) · [after the score](one-name/after.py), [output](one-name/after.txt) · [second count](one-name/check.py), [output](one-name/check.txt) · [reviewer's count](one-name/review_check.py), [output](one-name/review_check.txt) · [after the review](one-name/followup.py), [output](one-name/followup.txt) · [whose row is cut](one-name/wearer.py), [output](one-name/wearer.txt). Inputs: the dialogue table of [S01](../SOURCES.md#s01-dominica-dialogues) and the table of [S19A](../SOURCES.md#s19a-retagged-deployment). Python 3.14.3 and NumPy 2.5.5, the last program standard library only. It uses `agreement_scale.py`, `joint_switch.py` and `tempo-agreement-windows/score.py` unchanged.
@@ -53861,6 +53919,36 @@ awk -F, -f $D/recount.awk $IN/Haifa_annotations.csv                      # recou
 Expect `quick even five, before the first feeding dive: BELOW`, `25 of 2326 calls`, and `quick opening, before the first feeding dive: ABOVE`, `178 of 2326 calls`. The second vote decides nothing, see the page. Fixed seeds, no manual step. Every program but `check.py` and the awk count stops if an input has another SHA-256.
 
 ## T-2779 One scale
+
+## T-2620 Hunting depth and the tide, by pressure
+
+[Result](../theories/current/tide-by-pressure.md) · [plan](tide-by-pressure/plan.md) · [replay guide](tide-by-pressure/README.md). Python 3.11 or newer with NumPy and SciPy, run with 2.5.5 and 1.18.1. `$D` holds `accessory.csv.zip` and `gps.csv` of [S-GOC](../SOURCES.md#s-goc-gulf-of-california-depth-tags) and `BEHAV.csv` of [S2620B](../SOURCES.md#s2620b-bahamas-dive-records).
+
+```sh
+python3 -I experiments/tide-by-pressure/tide.py "$D/accessory.csv.zip" "$D/BEHAV.csv" experiments/adeon --score
+python3 -I experiments/tide-by-pressure/dealt.py "$D/accessory.csv.zip" "$D/BEHAV.csv"
+python3 -I experiments/tide-by-pressure/review.py "$D/accessory.csv.zip" "$D/BEHAV.csv" "$D/gps.csv"
+python3 -I experiments/tide-by-pressure/checks.py "$D/accessory.csv.zip" "$D/BEHAV.csv" "$D/gps.csv"
+```
+
+Expect `VERDICT HELD` and `swing 25 m (95% 13 to 37), p 0.0050`, for the Gulf `plan's chance 0.0014`, and in the review `p by dealt stretches 0.0050`. The first three take up to a minute each, the last about four. Fixed seeds, no manual step. Trial on made-up whales and counts are in the guide.
+
+## T-2628 Longer is faster in Risso's dolphins
+
+[Result](../theories/current/dolphin-buzz-law.md) · [plan](dolphin-buzz-law/plan.md) · [program](dolphin-buzz-law/score.py), [output](dolphin-buzz-law/output.txt), [made-up dolphins](dolphin-buzz-law/synth.txt) · [after the score](dolphin-buzz-law/after.py), [output](dolphin-buzz-law/after.txt) · [second count](dolphin-buzz-law/check.py), [output](dolphin-buzz-law/check.txt) · [review](dolphin-buzz-law/review_check.py), [output](dolphin-buzz-law/review_check.txt) · [effect of the place](dolphin-buzz-law/position.py), [output](dolphin-buzz-law/position.txt) · [without pieces that could be calls](dolphin-buzz-law/drop.py), [output](dolphin-buzz-law/drop.txt). Python 3.11 or newer with numpy. `check.py` and `position.py` also need pandas, openpyxl and statsmodels, `review_check.py` needs openpyxl. `$F` is `Grampus_griseus_pulsed_sound_discrimination.xlsx` of [S1767C](../SOURCES.md#s1767c-click-times-outside-s429c), SHA-256 `780b6f6aad0d5de3b8dd3c961b84641af075170ad631a896631773637c6c7a21`. The programs do not check it.
+
+```sh
+shasum -a 256 "$F"
+python3 -I experiments/dolphin-buzz-law/score.py synth
+python3 -I experiments/dolphin-buzz-law/score.py score "$F"
+python3 -I experiments/dolphin-buzz-law/after.py "$F"
+python3 -I experiments/dolphin-buzz-law/check.py "$F"
+python3 -I experiments/dolphin-buzz-law/review_check.py "$F"
+python3 -I experiments/dolphin-buzz-law/position.py "$F"
+python3 -I experiments/dolphin-buzz-law/drop.py "$F"
+```
+
+Expect `published recipe, all 12: slope -0.420 (-0.448 to -0.392)`, `TEST 1: undecided`, `TEST 2: undecided` and, in the review, ceilings of 17.1, 19.2 and 26.2%. `drop.py` should give −0.380 with 980 pieces. Each takes about a minute or less. Fixed seeds, no manual step. The word "burst" in the outputs means a listed call.
 
 [Result](../theories/current/one-scale.md) · [plan](one-scale/plan.md) · [program](one-scale/scale.py), [score](one-scale/output.txt), [cases](one-scale/counts.txt), [made-up trials](one-scale/trial.txt) · [counts of the 45 tests as scored](one-scale/whales.csv), [seven rows corrected](one-scale/corrected.csv) · [correction](one-scale/corrected.py), [output](one-scale/corrected.txt) · [after the score](one-scale/after.py), [output](one-scale/after.txt) · [second program](one-scale/check.py), [output](one-scale/check.txt) · [reviewer's own count](one-scale/review_check.py), [output](one-scale/review_check.txt) · [pages in or out](one-scale/pages.csv), [written search](one-scale/search.py), [its list](one-scale/search.txt).
 
