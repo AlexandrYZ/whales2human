@@ -7,6 +7,7 @@ import csv, pathlib, sys
 from collections import defaultdict
 from multiprocessing import Pool
 import numpy as np
+from numba import njit
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "gulf-fast-start"))
 from recount_leaving import BIN, BINS, STEP
@@ -57,23 +58,28 @@ def minutes(V):
     top[:, :40] = -np.inf; k, d = np.nonzero(top >= 7); return [(int(k[i]), int(d[i]), float(way[k[i], d[i]])) for i in np.lexsort((d, k, -top[k, d]))]
 
 
+@njit(cache=True)
 def best_path(V, k, x, v, sign, steps):
     """Rule 3: bins and ways of the best path from bin x at step k with way v."""
-    here = int(round(4 * x)); bins = (here + np.arange(-240, 241) + 2) // 4; legal = (bins >= 20) & (bins < BINS - 1); B = np.full((41, 481), -np.inf); B[v, 240] = 0; came = []
-    for i in range(1, steps + 1):
-        if not 0 <= k + sign * i < len(V): break
-        lower, upper = np.full_like(B, -np.inf), np.full_like(B, -np.inf); lower[1:] = B[:-1] - .35; upper[:-1] = B[1:] - .35; three = np.stack([lower, B, upper]); pick = three.argmax(0); three = three.max(0); worth = np.where(legal, V[k + sign * i, np.clip(bins, 0, BINS - 1)], -np.inf); N = np.full_like(B, -np.inf); C = np.zeros(B.shape, np.int8)
+    here = int(round(4 * x)) - 240; score = np.full((41, 481), -np.inf); score[v, 240] = 0; came = np.zeros((steps, 41, 481), np.int8); n = 0
+    for i in range(steps):
+        row = k + sign * (i + 1); new = np.full((41, 481), -np.inf); alive = False
+        if row < 0 or row >= len(V): break
         for a in range(41):
             s = GO[a] * sign
-            if s >= 0: N[a, s:] = three[a, :481 - s]; C[a, s:] = pick[a, :481 - s] - 1
-            else: N[a, :s] = three[a, -s:]; C[a, :s] = pick[a, -s:] - 1
-        N = N + worth
-        if not np.isfinite(N).any(): break
-        B = N; came.append(C)
-    if not came: return np.zeros(0), np.zeros(0, int)
-    p, a = divmod(int(B.T.argmax()), 41); X, A = [], []
-    for C in came[::-1]: X.append((here + p - 240) / 4); A.append(a); step = C[a, p]; p -= GO[a] * sign; a += step
-    return np.array(X[::-1]), np.array(A[::-1])
+            for p in range(max(0, s), min(481, 481 + s)):
+                d = (here + p + 2) // 4
+                if d < 20 or d >= V.shape[1] - 1: continue
+                low = score[a - 1, p - s] - .35 if a > 0 else -np.inf; stay = score[a, p - s]; high = score[a + 1, p - s] - .35 if a < 40 else -np.inf; top = max(low, stay, high)
+                if top > -np.inf: new[a, p] = top + V[row, d]; came[i, a, p] = -1 if low == top else 0 if stay == top else 1; alive = True
+        if not alive: break
+        score = new; n = i + 1
+    X, A = np.zeros(n), np.zeros(n, np.int64); a, p, top = 0, 0, -np.inf
+    for q in range(481):
+        for w_ in range(41):
+            if score[w_, q] > top: a, p, top = w_, q, score[w_, q]
+    for i in range(n - 1, -1, -1): X[i] = (here + p) / 4; A[i] = a; step = came[i, a, p]; p -= GO[a] * sign; a += step
+    return X, A
 
 
 def worth(V, k, X): return V[k, np.clip(np.floor(X + .5).astype(int), 0, BINS - 1)]

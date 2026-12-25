@@ -72,3 +72,7 @@ Without any answer it says so in 1 of 100 tries. A delay that changes by .4 ms/s
 A yes is a forecast: after a call on new recordings, whales that hunt do something that neither their own last minutes nor other moments of the same encounter foretell. It would not show that the call was meant for them. A no says that hunting whales go on as before when another one begins to call, within the limits given. It says nothing about whales at the surface, about moves to the side, or about answers in sound.
 
 A second program, [recount_listeners.py](recount_listeners.py), is written from this text and not from [follow.py](follow.py) or listeners.py.
+
+---
+
+*Note of 05:31 UTC, 25 December, before any look at the test encounters after a call:* **the two programs agree on the training encounters.** The second one makes its own list of the 2,249 moments, and it is the same list. It follows 3,077 listeners, the first one 3,084, and 3,043 of them are the same (delays within 3 ms). Its four numbers are +.006, +.009, +.006 and -.041 where the first program has +.015, +.009, +.008 and -.039. Its search for the best path was rewritten to run faster. On 150 made-up tables old and new gave the same path.
