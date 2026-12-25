@@ -79,7 +79,7 @@ A tight tie of four in ten of the calf's lunges or more is unlikely. In the revi
 | The calf's inner lunges in the 20 s after one of hers | 24 of 38, chance 18 to 19, p .06 and .015 |
 | The same in the 20 s before one of hers | **6 of 38, chance 13 to 15, p .003 and .001** |
 
-The last four rows, repeated in the reviewer's count, point to a calf that lunges loosely behind its mother. We found this by looking, in the same 38 lunges, and count it as an idea. The paper too has the mother first, in 60%.
+The last two rows, which the reviewer's count repeats, and the row with 35% point to a calf that lunges loosely behind its mother. We found this by looking, in the same 38 lunges, and count it as an idea. The paper too has the mother first, in 60%.
 
 ## What it means
 
@@ -98,7 +98,7 @@ The last four rows, repeated in the reviewer's count, point to a calf that lunge
 
 ## Other sets we looked at
 
-We left these after quick counts of dives and lunges, before setting the lunges of any two whales against each other. The programs for those counts are not published, so take this as our reasons and not as results.
+We left these after quick counts of dives and lunges, before setting the single lunges of any two whales against each other. The programs for those counts are not published, so take this as our reasons and not as results.
 
 - **Humpbacks of Monterey Bay, 2014 to 2023** ([Cade 2026](https://doi.org/10.25740/cj696yz9785)). They mostly make one or two lunges in a dive, and this rule needs three. Some pairs seem to dive together. For them a test with one lunge a dive would have to be made.
 - **Blue whales off California, 2010 and 2011** ([Sweeney and colleagues 2019](https://doi.org/10.5281/zenodo.4947777)). Too few common dives with three lunges of both.
