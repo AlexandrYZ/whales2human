@@ -53,7 +53,7 @@ Off California [the same was seen](https://github.com/DenisSergeevitch/whales2hu
 
 ## Does our way of counting make it?
 
-Added on 2026-12-25 in [NEW, @abarsegov](https://github.com/abarsegov/whales2human/tree/claude/known-whale). In a crowd the program may mix up clicks, or lose slow whales more easily. Both would make company look fast. The [plan](../experiments/crowd-pace/known/plan.md) was public before any slope below was seen. **By its rule the result stands in both seas.**
+Added on 2026-12-25 in [#2903](https://github.com/DenisSergeevitch/whales2human/pull/2903). In a crowd the program may mix up clicks, or lose slow whales more easily. Both would make company look fast. The [plan](../experiments/crowd-pace/known/plan.md) was public before any slope below was seen. **By its rule the result stands in both seas.**
 
 **One known whale in a real crowd.** We took each published whale out of its recording. In its place we put the clicks of another real whale, one that had been alone, at a pace that has nothing to do with company. Then our programs looked for it ([output](../experiments/crowd-pace/known/score.txt)).
 
