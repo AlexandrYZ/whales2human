@@ -223,16 +223,25 @@ def history(event, bout, day, shift, magnitude, signals):
 
 def select(histories):
     edges = []
+    rejected = Counter()
     for quick, slow in product((h for h in histories if h.event.quick),
                                (h for h in histories if not h.event.quick)):
-        if (quick.bout == slow.bout or quick.event.measured.tag != slow.event.measured.tag
-                or quick.run != slow.run or quick.phase != slow.phase):
+        if quick.bout == slow.bout:
+            rejected['same_bout'] += 1
+            continue
+        if quick.event.measured.tag != slow.event.measured.tag or quick.run != slow.run:
+            rejected['different_tag_or_run'] += 1
+            continue
+        if quick.phase != slow.phase:
+            rejected['different_phase'] += 1
             continue
         issue_gap = abs(quick.event.issue - slow.event.issue)
         if issue_gap > 600 or max(abs(a - b) for a, b in zip(quick.depth, slow.depth)) > 10:
+            rejected['outside_time_or_depth_caliper'] += 1
             continue
         differences = tuple(abs(a - b) for a, b in zip(quick.fraction, slow.fraction))
         if max(differences) > .10:
+            rejected['outside_history_caliper'] += 1
             continue
         ordering = sum(differences), issue_gap, quick.event.lines, slow.event.lines
         edges.append((ordering, quick, slow))
@@ -241,7 +250,7 @@ def select(histories):
         if quick.bout not in used and slow.bout not in used:
             selected.append((quick, slow))
             used.update((quick.bout, slow.bout))
-    return len(edges), selected
+    return len(edges), selected, rejected
 
 
 def evaluate(day, events, signals, shift, magnitude, details):
@@ -254,7 +263,11 @@ def evaluate(day, events, signals, shift, magnitude, details):
             details.append(('history_exclusion', event.lines, reason))
         else:
             accepted.append(row)
-    edges, selected = select(accepted)
+    edges, selected, rejected = select(accepted)
+    matched = {row.event.lines for pair in selected for row in pair}
+    for row in accepted:
+        if row.event.lines not in matched:
+            details.append(('unmatched', row.event.lines, row.bout))
     differences = []
     for pair in selected:
         changes = []
@@ -282,6 +295,7 @@ def evaluate(day, events, signals, shift, magnitude, details):
         'eligible_bouts': len({row.bout for row in accepted}),
         'eligible_quick_slow': [sum(row.event.quick == quick for row in accepted) for quick in (True, False)],
         'excluded': {f'{reason}:{int(quick)}': n for (reason, quick), n in sorted(excluded.items())},
+        'failed_edge_guards': dict(sorted(rejected.items())),
         'edges': edges, 'matched': len(selected), 'complete': len(differences),
         'contrast': list(map(mean, zip(*differences))) if differences else None,
         'later_minus_early_wins_ties_losses': [

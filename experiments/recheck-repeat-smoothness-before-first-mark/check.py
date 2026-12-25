@@ -144,7 +144,8 @@ def independently_match(day, cases, spans, signals, shift, magnitude):
         if not occupied.intersection((spans[q], spans[s])):
             pairs.append((key[-2:], q, s, qr, sr))
             occupied.update((spans[q], spans[s]))
-    return len(candidates), pairs
+    eligible = sum(len(group) for group in by_stratum.values())
+    return len(candidates), pairs, eligible
 
 
 def differences(pairs, cases, samples, shift, magnitude):
@@ -172,14 +173,26 @@ def main(paths):
     for day, a, b, offset in primary['DATES']:
         edges, marks = bind(records[a], records[b], offset)
         cases = opportunities(marks, b, offset)
+        cases.sort(key=lambda case: (case[0].line, case[1].line))
+        _, _, events = primary['cohort'](records, a, b, offset)
         counts = [edges, len(marks), sum(c[4] for c in cases), sum(not c[4] for c in cases)]
         assert counts == reference['cohort'][day], (day, counts)
         spans = group_components(cases)
         for mode, shift, magnitude in (('nominal', 0, False), ('earlier', -5, False),
                                        ('later', 5, False), ('magnitude', 0, True)):
-            n_edges, pairs = independently_match(day, cases, spans, signals, shift, magnitude)
+            n_edges, pairs, eligible = independently_match(day, cases, spans, signals, shift, magnitude)
             contrasts, ids = differences(pairs, cases, signals, shift, magnitude)
             row = reference['results'][mode]['dates'][day]
+            assert eligible == sum(row['eligible_quick_slow']), (day, mode)
+            for case, event in zip(cases, sorted(events, key=lambda item: item.lines)):
+                a_mark, b_mark, *_ = case
+                assert (a_mark.line, b_mark.line) == event.lines
+                independent = acceptable(case, day, signals, shift, magnitude)
+                _, baseline = primary['history'](event, 0, day, shift, magnitude, signals)
+                assert (independent is None) == (baseline is None), event.lines
+                if independent is not None:
+                    assert all(isclose(a, b, abs_tol=1e-12)
+                               for a, b in zip(independent[-1], baseline.fraction)), event.lines
             assert (len(set(spans)), n_edges, len(pairs), len(contrasts)) == (
                 row['bouts'], row['edges'], row['matched'], row['complete']), (day, mode)
             primary_locs = {loc for kind, loc, *_ in reference_details[mode][day]
