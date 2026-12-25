@@ -231,7 +231,7 @@ def score(out, draws=2000):
         show = lambda c, d: f"x{np.exp(c):.2f} ({np.exp(np.percentile(d, 2.5)):.2f} to {np.exp(np.percentile(d, 97.5)):.2f})"
         lo, hi = np.exp(np.percentile(seen - lost, [2.5, 97.5]))
         verdict = "" if "test" not in name else "\n   -> " + ("NO AUDIENCE EFFECT, AS PUBLISHED" if hi < A.LIMIT and lo <= 1 else "THE CROWD HID AN AUDIENCE EFFECT" if lo > 1 else "UNDECIDED, THE PUBLISHED VERDICT FALLS")
-        print(f"{name}, {len(M)} sets, for each other whale: published {show(b, seen)}, the loss alone {show(f, lost)}, without the loss {show(b - f, seen - lost)}{verdict}", flush=True)
+        print(f"{name}, {len(M)} sets, for each other whale: published {show(b, seen)}, added rows found {show(f, lost)}, corrected for it {show(b - f, seen - lost)}{verdict}", flush=True)
 
 
 if __name__ == "__main__":

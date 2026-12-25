@@ -39,9 +39,9 @@ The published odds and the trial inside the Gulf. Of this trial only four record
 
 ## Outcome, 25 December 2026
 
-Scored once. **No audience effect, as published.** Published x1.02 (0.87 to 1.21), the loss alone x1.02 (0.99 to 1.06), without the loss **x1.00 (0.86 to 1.18)**, 421 sets of the test seasons ([output](in-sound.txt)). Without a vote: 2022 x0.87 (0.66 to 1.12), 2023 x0.89 (0.75 to 1.07), 2024 to 2025 x1.18 (0.87 to 1.56), all three x0.95 (0.83 to 1.09). Found with 0, 1, 2, 3, 4, 5 and six or more hunting whales: 58.5, 60.4, 60.7, 58.4, 55.7, 57.6 and 52.5%.
+Scored once. **No audience effect, as published.** Published x1.02 (0.87 to 1.21), share of added rows found x1.02 (0.99 to 1.06), corrected for it **x1.00 (0.86 to 1.18)**, 421 sets of the test seasons ([output](in-sound.txt)). Without a vote: 2022 x0.87 (0.66 to 1.12), 2023 x0.89 (0.75 to 1.07), 2024 to 2025 x1.18 (0.87 to 1.56), all three x0.95 (0.83 to 1.09). Found with 0, 1, 2, 3, 4, 5 and six or more hunting whales: 58.5, 60.4, 60.7, 58.4, 55.7, 57.6 and 52.5%.
 
-The loss for each further whale is 2% in the test seasons and 5% in 2022. We had expected 1 to 4%.
+**No loss was seen for the whales that the test counts, and we had the sign wrong.** They are more than 90 degrees from the caller. For each further one the detector found 2% more of the added rows in the test seasons and 5% more in 2022, not fewer, where we had expected a loss of 1 to 4%. Dividing by that factor is right, so the scores stay. @DenisSergeevitch [noticed it](https://github.com/DenisSergeevitch/whales2human/pull/3019#pullrequestreview-6509350043), and in an unplanned look of their own found that whales nearer than 90 degrees do hide rows: x0.96 (0.92 to 1.00) for each in the test seasons. The fall to 53% with six or more whales compares unlike recordings and counts all hunting whales, near ones too. It is a separate result.
 
 ## Not covered
 

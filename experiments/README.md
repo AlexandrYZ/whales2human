@@ -34625,7 +34625,7 @@ cd experiments/slow-audience
 python3 in_sound.py score .
 ```
 
-Expect "without the loss x1.00 (0.86 to 1.18)" and "NO AUDIENCE EFFECT, AS PUBLISHED" ([output](slow-audience/in-sound.txt)). To add the rows anew, `waves` and `run` of the same program need the sound of the 1,905 recordings.
+Expect "corrected for it x1.00 (0.86 to 1.18)" and "NO AUDIENCE EFFECT, AS PUBLISHED" ([output](slow-audience/in-sound.txt)). To add the rows anew, `waves` and `run` of the same program need the sound of the 1,905 recordings. Their SHA-256: 704 in [`slow-listeners`](slow-listeners/sha256.csv), 1,201 [here](slow-audience/in-sound-sha256.csv), made by `in_sound_sha256.py`.
 
 ## Slow clicks in company
 
