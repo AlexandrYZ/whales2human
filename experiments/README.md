@@ -49084,6 +49084,7 @@ for t in a1 a2 a3 a4 a5 a6 a7 a8 b1 b2; do python jobs.py $t 4; done
 for t in a2 a5 a6 a7; do python jobs.py $t 4 extend; done
 for t in a1 a2 a3 a4 a5 a6 a7 a8 b1 b2; do W2H_HALF=1 python jobs.py $t 4; done
 python extra.py 4
+python marks.py 4
 mkdir -p check; for t in a2 a6 b1; do for c in zero q1m1 q.5m1 q1m4 real; do python check.py $t $c 300 1e9; done; done; (cd check; python ../check_summary.py)
 python report.py; python table.py; python half.py
 ```

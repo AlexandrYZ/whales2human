@@ -193,6 +193,20 @@ recorded-q1          n 400 pass 0.060 as low as published 0.000 (0.000-0.010) me
 recorded-real_q0.5   n 400 pass 0.000 as low as published 0.000 (0.000-0.010) median +9.86
 recorded-real_q1     n 400 pass 0.003 as low as published 0.000 (0.000-0.010) median +19.40
 
+marks.py: the two feeding tests without the dives whose marks are missing
+baseline minutes left out: 487
+b1 real record: {'stat': -5.433965, 'support': 1, 'survive': 0, 'passed': 0, 'cases': 1450} published -4.866237
+b2 real record: {'stat': -0.00064042, 'support': 1, 'survive': 0, 'passed': 0, 'cases': 3061} published 6.12446e-05
+b1-zero        n 200 pass 0.000 as low as the real record 0.395 (0.330-0.464)
+b1-q1_m1       n 200 pass 0.260 as low as the real record 0.000 (0.000-0.019)
+b1-q0.5_m1     n 200 pass 0.000 as low as the real record 0.005 (0.001-0.028)
+b1-real_q1_m1  n 200 pass 0.145 as low as the real record 0.000 (0.000-0.019)
+b2-zero        n 200 pass 0.020 as low as the real record 0.055 (0.031-0.096)
+b2-r.20        n 200 pass 0.125 as low as the real record 0.010 (0.003-0.036)
+b2-r.10        n 200 pass 0.035 as low as the real record 0.015 (0.005-0.043)
+b2-real_r.20   n 200 pass 0.000 as low as the real record 0.015 (0.005-0.043)
+
+
 check.py: a second agent's own program, 300 worlds a cell. pass = every condition, alt = without two checks that the plan left unclear
 a2     zero   n300 pass 0.000 alt 0.000 surv 0.007 s2 nan core nan <=pub 0.017 med -0.00045 [-0.004, 0.0076] chg 0.0000 chg2 0.0000 touch 0.000 sup 1.000 n 367 cue 317 dup 0
 a2     q1m1   n300 pass 0.000 alt 0.000 surv 0.007 s2 nan core nan <=pub 0.057 med -0.00091 [-0.0069, 0.0048] chg 0.7498 chg2 0.0244 touch 0.978 sup 1.000 n 367 cue 317 dup 0
