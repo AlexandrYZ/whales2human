@@ -1,0 +1,136 @@
+{
+  "input_sha256": {
+    "s782m": "67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71",
+    "s03": "7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d"
+  },
+  "verdict": "REPLICATED_BOTH",
+  "hygiene": {
+    "s782m": {
+      "total_rows": 5291,
+      "eligible_calls": 4375,
+      "drop_contam": 412,
+      "drop_nc_range": 412,
+      "drop_dup": 91,
+      "drop_bad_gap": 1
+    },
+    "s03": {
+      "total_rows": 687,
+      "eligible_calls": 529,
+      "drop_nc_range": 150,
+      "drop_dup": 2,
+      "drop_bad_gap": 6
+    }
+  },
+  "subsets": {
+    "S782M_BY_TYPE": {
+      "dates": 110,
+      "cells": 21,
+      "calls": 4315,
+      "eq_mae_m0": 0.14788,
+      "eq_mae_m1": 0.13096,
+      "eq_date_mae_gain": 0.01692,
+      "boot_ci95_gain": [
+        0.01109,
+        0.02251
+      ],
+      "pooled_mae_gain": 0.01692,
+      "dates_positive": 85,
+      "median_beta": 0.3566,
+      "boot_ci95_beta": [
+        0.3563,
+        0.357
+      ],
+      "null_mean_gain": 0.00671,
+      "null_p95_gain": 0.00767,
+      "p_null": 0.005
+    },
+    "S782M_BAL_BY_TYPE": {
+      "dates": 71,
+      "cells": 13,
+      "calls": 2219,
+      "eq_mae_m0": 0.11953,
+      "eq_mae_m1": 0.09656,
+      "eq_date_mae_gain": 0.02297,
+      "boot_ci95_gain": [
+        0.01547,
+        0.03154
+      ],
+      "pooled_mae_gain": 0.02194,
+      "dates_positive": 59,
+      "median_beta": 0.3802,
+      "boot_ci95_beta": [
+        0.3793,
+        0.3819
+      ],
+      "null_mean_gain": 0.0078,
+      "null_p95_gain": 0.00937,
+      "p_null": 0.005
+    },
+    "S782M_HEL_BY_TYPE": {
+      "dates": 41,
+      "cells": 20,
+      "calls": 2069,
+      "eq_mae_m0": 0.19257,
+      "eq_mae_m1": 0.18279,
+      "eq_date_mae_gain": 0.00978,
+      "boot_ci95_gain": [
+        0.00437,
+        0.01536
+      ],
+      "pooled_mae_gain": 0.00916,
+      "dates_positive": 26,
+      "median_beta": 0.3307,
+      "boot_ci95_beta": [
+        0.3291,
+        0.3321
+      ],
+      "null_mean_gain": 0.00405,
+      "null_p95_gain": 0.00518,
+      "p_null": 0.005
+    },
+    "S782M_BY_NC": {
+      "dates": 110,
+      "cells": 7,
+      "calls": 4375,
+      "eq_mae_m0": 0.34771,
+      "eq_mae_m1": 0.21338,
+      "eq_date_mae_gain": 0.13433,
+      "boot_ci95_gain": [
+        0.11483,
+        0.1536
+      ],
+      "pooled_mae_gain": 0.10674,
+      "dates_positive": 102,
+      "median_beta": 0.3631,
+      "boot_ci95_beta": [
+        0.3628,
+        0.3633
+      ],
+      "null_mean_gain": 0.08338,
+      "null_p95_gain": 0.08653,
+      "p_null": 0.005
+    },
+    "S03_BY_NC": {
+      "dates": 23,
+      "cells": 6,
+      "calls": 522,
+      "eq_mae_m0": 0.53015,
+      "eq_mae_m1": 0.4592,
+      "eq_date_mae_gain": 0.07095,
+      "boot_ci95_gain": [
+        0.02086,
+        0.12009
+      ],
+      "pooled_mae_gain": 0.08192,
+      "dates_positive": 17,
+      "median_beta": 0.417,
+      "boot_ci95_beta": [
+        0.4118,
+        0.4276
+      ],
+      "null_mean_gain": 0.03781,
+      "null_p95_gain": 0.04805,
+      "p_null": 0.005
+    }
+  }
+}
