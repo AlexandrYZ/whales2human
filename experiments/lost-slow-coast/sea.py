@@ -152,7 +152,7 @@ def sea(a, truth=None, part=1):
                 if copy:                                   # a whale that was not found: near this one, or anywhere
                     b0 += 5 * move[0] if o["near"] else 180 * (2 * norm.cdf(move[0]) - 1)
                 z = o.get("sign", 1) * (np.sqrt(o["shared"]) * common[f["name"]] + np.sqrt(1 - o["shared"]) * own) + o["slower"]
-                y = np.quantile(usual[f["unit"]], norm.cdf(z))
+                y = np.quantile(usual[f["unit"]], norm.cdf(z)) + np.log1p(o.get("stretch", 0.0))   # all whales slower, only in natural.py
                 if o.get("planted"):
                     y += np.log1p(o["planted"] / 100) * (np.log2(f["n"]) - m[f["unit"]])
                 lo, hi = max(0.0, w["a"] - 30), min(f["seconds"], w["b"] + 30)
