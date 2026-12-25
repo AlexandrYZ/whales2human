@@ -50687,6 +50687,24 @@ the same-elapsed expectation and the ratio. The classes add back to
 `disagree-not-overdue` were added after scoring. Expect 184 vs 147.614
 and 36 vs 33.910 on the last.
 
+## Next type and stage
+
+[Page](../theories/failed/next-type-stage.md) · [Plan](next-type/plan.md) · [Saved output](next-type/results/)
+
+NumPy and SciPy, pandas for the second program. Inputs: `retag.csv` of [S19A](../SOURCES.md#s19a-retagged-deployment) and 22 files of [S06](../SOURCES.md#s06-depth-and-posture), [hashes](memory-or-dive/S06.sha256). The programs refuse other files.
+
+```sh
+E=experiments/next-type
+python3 -I $E/score.py "$D/retag.csv" "$D/S06" --counts
+for c in 0 0.05 0.1 0.2; do python3 -I $E/score.py "$D/retag.csv" "$D/S06" --planted $c 24; done
+python3 -I $E/score.py "$D/retag.csv" "$D/S06" --score
+python3 -I $E/after.py "$D/retag.csv" "$D/S06"
+python3 -I $E/check.py "$D/retag.csv" "$D/S06"
+python3 -I $E/supply.py "$D/retag.csv" "$D/S06"
+```
+
+Expect 1.260, 1.278, 1.244 and 1.267 bits and +0.011 for the other whale with the stage known, from both programs. Each run takes about a minute or less.
+
 ## Coda context
 
 [T-1111](../theories/failed/coda-context.md) · [Plan](coda-context-plan.md). Python 3.11 and NumPy. Put
@@ -54666,3 +54684,86 @@ python3 after.py $C/705 geometry-amar705.json --recorder AMAR705
 ```
 
 The commands for 2017-2018 and for the ten full days are in the [notes](accepted-again/course/notes.md). Expected: [score](accepted-again/course/score-amar705.txt), [2017-2018](accepted-again/course/score-season.txt), [ten days](accepted-again/course/score-ten-days.txt), [comparison](accepted-again/course/compare.txt), [after](accepted-again/course/after.txt), [part 2](accepted-again/hour/score.txt).
+
+## T-2759 Slow click or silence
+
+[Result](../theories/failed/slow-or-silent.md) · [plan](slow-or-silent/plan.md) · [program](slow-or-silent/silence.py), [counts](slow-or-silent/count.txt), [score](slow-or-silent/score.txt), [made-up whales](slow-or-silent/made-up.txt) · [larger made-up sets](slow-or-silent/pools.py), [output](slow-or-silent/pools.txt) · [false callers](slow-or-silent/null.py), [2023](slow-or-silent/null-2023.txt), [test years](slow-or-silent/null-test.txt) · [second count](slow-or-silent/check.py), [output](slow-or-silent/check.txt) · [attacks](slow-or-silent/after.py), [output](slow-or-silent/after.txt) · [what the returns consist of](slow-or-silent/returns.py), [output](slow-or-silent/returns.txt) · [the trap](slow-or-silent/range.py), [output](slow-or-silent/range.txt) · [second agent's count](slow-or-silent/recount.py), [output](slow-or-silent/recount.txt) · [our measurements, one row a moment](slow-or-silent/moments.csv.gz), [program](slow-or-silent/moments.py), [output](slow-or-silent/moments.txt): `python3 -I moments.py read moments.csv.gz` gives the score without the sound.
+
+Python 3.12 with numpy 2.5.5, scipy 1.18.1, numba 0.68.1 and soundfile 0.14.0. The sound is [S-AEONL](../SOURCES.md#s-aeonl-aeon-slow-clicks). `clicks` streams it, checks every file against [sha256.csv](slow-listeners/sha256.csv) and keeps only click times. No manual step.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+cd experiments/slow-or-silent
+W="$(mktemp -d)"; mkdir "$W/worlds"
+python3 -I silence.py clicks "$W" 2022 2023 2024
+python3 -I silence.py rows "$W"
+python3 -I silence.py count "$W" 2022 2024
+python3 -I silence.py score "$W" 2022 2024
+python3 -I check.py "$W" score
+python3 -I after.py "$W"
+python3 -I returns.py "$W"
+python3 -I recount.py "$W"
+python3 -I null.py "$W" 2023
+python3 -I null.py "$W" 2022 2024
+python3 -I silence.py made-up "$W/worlds" 56 193
+python3 -I pools.py "$W/worlds"
+python3 -I range.py "$W"
+python3 -I moments.py write "$W" moments.csv.gz
+python3 -I moments.py read moments.csv.gz    # needs only the committed table
+```
+
+Expect `27 of 51   expected  31.5` and `IT DOES NOT ADD WHAT THE FINDING HAS` from `score`, and `24 of 51   expected  29.6` with `UNDECIDED` for three hunting clicks or more from `returns.py`. The sound is about 20 GB, `made-up` and `pools.py` take an hour or more from nothing, the rest a minute or a few each. Fixed seeds.
+
+## T-2760 Dolphin masking
+
+[Result](../theories/current/dolphin-masking.md) · [plan](dolphin-masking/plan.md) · [program](dolphin-masking/masking.py), [counts](dolphin-masking/results/count.txt), [made-up visits](dolphin-masking/results/trials.txt), [score](dolphin-masking/results/score.txt) · [checks after the score](dolphin-masking/after.py), [output](dolphin-masking/results/after.txt) · reviewer's [count and attacks](dolphin-masking/check.py), [output](dolphin-masking/check.txt) · [whales named as dolphins](dolphin-masking/names.py), [output](dolphin-masking/results/names.txt). Python with NumPy.
+
+Put the five CSV files of [S2760C](../SOURCES.md#s2760c-toothed-whales-of-the-western-north-atlantic) into `$T`, outside the repository, and compare them with [inputs.sha256](dolphin-masking/inputs.sha256). No manual step.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/dolphin-masking
+python3 -I $E/masking.py "$T" count
+python3 -I $E/masking.py "$T" score
+python3 -I $E/after.py "$T"
+python3 -I $E/check.py "$T"
+python3 -I $E/names.py "$T"
+python3 -I $E/masking.py "$T" trials 200 7
+```
+
+Expect `visits scored 24727`, `all dolphin pieces +0.308 +0.284 to +0.333` and `answer 1: machine    answer 2: stay`. Fixed seeds, so all outputs repeat. The trials take about half an hour, the others one to a few minutes each.
+
+## T-2762 Whole Watkins tapes
+
+[Result](watkins-masters/README.md) · [plan](watkins-masters/plan.md) · programs [separate.py](watkins-masters/separate.py), [gate.py](watkins-masters/gate.py), [inject.py](watkins-masters/inject.py) and, written after the count, [after.py](watkins-masters/after.py) · [count](watkins-masters/count.txt), [other pair](watkins-masters/confirm.txt), [bouts for #1415](watkins-masters/listener.txt), [recount without sound](watkins-masters/recount.txt), [stricter readings](watkins-masters/strict.txt), [planted trains](watkins-masters/planted.csv), [scorer](watkins-masters/scorer.txt) · second program [second_count.py](watkins-masters/second_count.py), [second_edges.py](watkins-masters/second_edges.py), [output](watkins-masters/second_count.txt)
+
+Python 3.10 or newer with NumPy, SciPy and SoundFile.
+
+**Without the sound**, the count from the published click tables, and the scorer on [S01](../SOURCES.md#s01-dominica-dialogues) (`sperm-whale-dialogues.csv`, kept outside the repository):
+
+```sh
+E=experiments/watkins-masters
+python3 -I $E/after.py recount $E/clicks $E/tapes.csv $E/clicks.csv
+python3 -I $E/second_count.py $E
+python3 -I $E/second_edges.py $E
+python3 -I $E/after.py lines $E/clocks.csv
+python3 -I $E/after.py scorer sperm-whale-dialogues.csv
+```
+
+**With the sound** ([S1818M](../SOURCES.md#s1818m-watkins-master-tapes), 87 files, 19 GB). Getting the files is the manual step. Put each tape in `$M/<tape>/` and compare them with [inputs.sha256](watkins-masters/inputs.sha256).
+
+```sh
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+T="$(tail -n +2 $E/tapes.csv | cut -d, -f1)"
+O="$(mktemp -d)"
+python3 -I $E/gate.py "$O" separate "$M" $T
+python3 -I $E/gate.py "$O" count $E/tapes.csv
+python3 -I $E/gate.py "$O" confirm $E/tapes.csv "$M"
+python3 -I $E/gate.py "$O" listener $E/tapes.csv
+python3 -I $E/after.py strict "$O" $E/tapes.csv
+python3 -I $E/after.py planted "$O" "$M" $T
+python3 -I $E/after.py clocks "$M" $T
+python3 -I $E/after.py clicks "$O" $E/tapes.csv "$O/clicks"
+```
+
+Expect `NO-GO` with 7 clean openings on the scoring dates (3, 2, 1 and 1). `second_count.py` does not leave out tapes, so its total is 8, with one on 87005. `gate.py score` refuses to run after a NO-GO. `after.py planted` runs three tapes at a time and needs several GB for each. In zsh, write `${=T}` for `$T`.
