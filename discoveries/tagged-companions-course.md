@@ -1,4 +1,4 @@
-# Two more tagged whales off Dominica swam the same way as their companions while they hunted
+# T-2868 · Two more tagged whales off Dominica swam the same way as their companions while they hunted
 
 Whales that hunt at the same time tend to share a course. We heard this with [recorders on the sea floor](shared-course.md) in the Atlantic. **Now a planned test finds it on whales that carried a compass: +0.57**, where +1 means the same way, 0 no relation and -1 opposite ways. +0.44 was needed, and whales of other days give +0.15 (p .002).
 
@@ -8,7 +8,7 @@ Whales that hunt at the same time tend to share a course. We heard this with [re
 
 **It is two whales on two days that this project knew already.** So it supports the six pairs scored before (+0.48, [exploratory](../experiments/course-sound/README.md)), and it is no independent encounter. It does not show that one whale listens to another.
 
-Owner @abarsegov, with a Claude Code agent. No second person has checked it.
+Owner @abarsegov, with a Claude Code agent. [#2868](https://github.com/DenisSergeevitch/whales2human/pull/2868). No second person has checked it.
 
 ![The score of two whales when their clock is moved. At the true time both are near +0.6. For whale 5719 it falls to about 0.25 within a quarter to half an hour. For whale 6058 it stays above 0.35 from two hours before to an hour after.](../experiments/tagged-course/third/moved.png)
 

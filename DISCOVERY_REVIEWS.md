@@ -2058,7 +2058,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#765](https://github.com/DenisSergeevitch/whales2human/pull/765). No discovery changed. [T-765](theories/current/idle-roles.md) concerns local role assignments on reused records. Their continuity cannot independently establish individual behavior.*
 
-*Reviewed 2026-12-25 on [NEW, @abarsegov](https://github.com/abarsegov/whales2human/tree/claude/third-whale). Adds a finding. Off Dominica [two more tagged whales swam the same way as their companions](discoveries/tagged-companions-course.md) while they hunted: +0.57 in a frozen test that asked for +0.44, p .002. Both dates were known before, so it is no independent encounter. [T-1614](theories/current/tagged-course.md) keeps its own answer, inconclusive. The progress bar is unchanged.*
+*Reviewed 2026-12-25 in [#2868](https://github.com/DenisSergeevitch/whales2human/pull/2868). Adds a finding. Off Dominica [two more tagged whales swam the same way as their companions](discoveries/tagged-companions-course.md) while they hunted: +0.57 in a frozen test that asked for +0.44, p .002. Both dates were known before, so it is no independent encounter. [T-1614](theories/current/tagged-course.md) keeps its own answer, inconclusive. The progress bar is unchanged.*
 
 *Reviewed 2026-12-21 in [#766](https://github.com/DenisSergeevitch/whales2human/pull/766). No discovery changed. [Click order across receivers](theories/failed/audio-index.md) tied both controls on a separate date. No evidence about a listener.*
 
