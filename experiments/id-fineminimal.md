@@ -37,3 +37,5 @@ After the search, [a separate check](id_fineminimal_check.py) enumerated every c
 python3 -IB experiments/id_fineminimal.py ../inputs
 python3 -IB experiments/id_fineminimal_check.py ../inputs
 ```
+
+[Five-way agreement](id-fineconsent.md) keeps three unmixed errors. They survive [all 6,912 joint assignments](id-fineadversary.md). Requiring [two disjoint reference pairs](id-finequorum.md) rejects those queries regardless of sound.

@@ -13,3 +13,5 @@ Exploratory analysis of reused recordings. Related work [#2144](https://github.c
 ## Sensitivity to tied click alignments
 
 [#2993](https://github.com/DenisSergeevitch/whales2human/pull/2993) · @alitsvin with Codex · Five consistent timing rules gave 440 to 638 correct offers and zero wrong names on 1,753 reused comparisons. One historical alignment change can reverse a refusal under two rules. The original rule needs at least five changes. Both failures involve the same query. [Exact minima](../../experiments/id-fineminimal.md) · [Calibration check](../../experiments/id-finedeviation.md)
+
+[Five-way agreement](../../experiments/id-fineconsent.md) keeps three unmixed errors. They survive [all 6,912 joint assignments](../../experiments/id-fineadversary.md). Requiring [two disjoint reference pairs](../../experiments/id-finequorum.md) rejects those queries regardless of sound.
