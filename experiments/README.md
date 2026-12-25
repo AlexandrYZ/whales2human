@@ -54376,3 +54376,6 @@ python3 -I $E/corrections.py $E/leaps.py $D trial 400
 
 Expect `chances  191 days 20  started 0.115  expected 0.107` and `VERDICT NO`. The score takes seconds, made-up worlds some minutes. Fixed seeds, no manual step. `after.txt` prints 7 of 8 for groups noted by two teams, which counts three events twice. Use the 4 of 5 of `corrections.txt`.
 
+## T-2923 — Two listener echo tracks after a call
+
+[Failed prediction](../theories/failed/gulf-listener-convergence.md) · [plan](gulf-listener-convergence/plan.md) · [test](gulf-listener-convergence/test.py) · [score](gulf-listener-convergence/result.json) · [independent recount](gulf-listener-convergence/recount.py) and [output](gulf-listener-convergence/recount.json) · [post-score challenge](gulf-listener-convergence/challenge.py) and [output](gulf-listener-convergence/challenge.json). Python 3.12.16/NumPy 2.3.5. Two pinned input CSVs from #2886 outside repo; check hashes in plan. `OPENBLAS_NUM_THREADS=1 python3 -I experiments/gulf-listener-convergence/test.py INPUT_DIR`; expect 58 calls, 44 lead pairs, primary −.0630430050314 ms/s, positive false. Recount and challenge same INPUT_DIR. Reused derived echo paths, no new acoustic or biological observations.
