@@ -12,6 +12,8 @@ Written on 25 December 2026 before any of these runs. @makifag with Claude Opus 
 
 **Prediction.** T-1560 and P1 stay. P2, that the habit reaches past the last call, stays but shrinks below the +.182 bits of the split. P3, P4 and T-1752 stay not shown.
 
+> **Correction, 25 December, after review.** The line above on P3 and P4 misstates the plan of T-1530. That plan asks for a fitted gain of at least .01 bits and p < .025 against **400** rotations, and calls a supported result with a held-out gain of zero or less unconfirmed. The runs were repeated with 400 and are judged by that rule. The text above and below is left as written.
+
 ## Added on 25 December, after the results above and before these runs: both repairs at once
 
 **Why.** Two faults of our old programs were mended one at a time: caller numbers that start again in a new conversation ([#2605](../by-conversation/README.md), [T-2595](../../theories/current/one-name.md), [T-2618](../../theories/current/number-two.md)) and mixed kinds (above). Nobody has run both together. And [T-1751](../../theories/failed/order-arrow.md) used the same rule of kinds for its Dominica row and was never run with the listed types.

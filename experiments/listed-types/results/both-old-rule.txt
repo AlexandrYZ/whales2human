@@ -29,8 +29,8 @@ P2 whole memory over last call only: held-out +0.1010 [+0.0354, +0.1646], 11/13 
 P3 WEAR other calls weaken memory: held-out +0.0004 [-0.0081, +0.0083], 6/13 dates, p 0.9336, without best date -0.0015
 P4 PULL other calls join memory: held-out +0.0018 [-0.0137, +0.0115], 10/13 dates, p 0.9285, without best date +0.0001
 -- time over own calls, not separable: held-out -0.0034 [-0.0331, +0.0250], 6/13 dates, p 0.8240, without best date -0.0116
-WEAR: fitted gain +0.0018; rotated mean +0.0050, 95th +0.0078, p 0.9802 of 100; NOT SHOWN
-PULL: fitted gain +0.0068; rotated mean +0.0051, 95th +0.0099, p 0.2574 of 100; NOT SHOWN
+WEAR: fitted gain +0.0018; rotated mean +0.0049, 95th +0.0074, p 0.9800 of 400; NOT SHOWN
+PULL: fitted gain +0.0068; rotated mean +0.0051, 95th +0.0102, p 0.2444 of 400; NOT SHOWN
 by date: targets, bits with T, gains P1 P2 P3 P4
   sw061 1166 1.665 +0.133 +0.103 +0.015 +0.020
   sw078  204 1.750 +0.079 -0.027 +0.008 -0.002

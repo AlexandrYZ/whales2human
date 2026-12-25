@@ -72,7 +72,7 @@ def run(rows):
             code = np.unique([c["kind"] for c in r], return_inverse=True)[1]
             print(f"joint change: correlation {s.score(code)[0][0]:+.3f}; {s.pairs.shape[1]} pairs")
             return
-        sys.argv = [test, "--dialogues", path] + (["--turns", "100"] if test == "memory" else [])
+        sys.argv = [test, "--dialogues", path] + (["--turns", "400"] if test == "memory" else [])
         program.main()
 
 

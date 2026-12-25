@@ -53828,7 +53828,7 @@ C="$D/S01/sperm-whale-dialogues.csv"
 for L in guy_coda_type decision_tree_coda_type; do
   python3 -I $E/rerun.py $L "$D/retag.csv" agreement_scale.py --dialogues "$C"
   python3 -I $E/rerun.py $L "$D/retag.csv" joint_switch.py --dialogues "$C"
-  python3 -I $E/rerun.py $L "$D/retag.csv" call_memory.py --dialogues "$C" --turns 100
+  python3 -I $E/rerun.py $L "$D/retag.csv" call_memory.py --dialogues "$C" --turns 400
 done
 python3 -I $E/rerun.py guy_coda_type "$D/retag.csv" joint_switch.py --dialogues "$C" --two-voices
 for p in agreement_scale joint_switch call_memory; do python3 -I $E/rerun_check.py "$D/retag.csv" ${p}_check.py "$C"; done
@@ -53841,7 +53841,7 @@ python3 -I $E/arrow_after.py "$C" "$D/retag.csv"
 for p in agreement_scale joint_switch call_memory arrow; do python3 -I $E/both_check.py "$D/retag.csv" "$C" $p; done
 ```
 
-Expect a moment over episode of -0.003, P2 of +0.0831 and a joint change of -0.043. With both repairs (`numbers`) expect -0.003, P2 of +0.1041, a joint change of +0.050 with p 0.0400 and 58.7% for `arrow`. Each run takes about a minute or less, the check of `call_memory` up to two.
+Expect a moment over episode of -0.003, P2 of +0.0831 and a joint change of -0.043. With both repairs (`numbers`) expect -0.003, P2 of +0.1041, a joint change of +0.050 with p 0.0400 and 58.7% for `arrow`. For P4 of `call_memory.py` expect p 0.0125 with the first list, 0.0349 with the second, 0.0100 with `numbers` and 0.0324 with `talk`. `memory-first.txt` and `memory-second.txt` are the first runs with 100 rotations. Each run takes about a minute or less, `call_memory` with 400 rotations two to four.
 
 ## Memory or dive
 

@@ -1,14 +1,17 @@
-# T-3106 · With types and caller numbers mended, two verdicts hold and one "not shown" does not
+# T-3106 · With types and caller numbers mended, the main verdicts hold and two old "not shown" do not
 
 **Our old programs had two faults: they mixed types of call, and on some files they took several whales for one.** With both mended ([below](#both-repairs-at-once)):
 
-- **T-1560 and T-1530 stand.** Whales of one episode share kinds whether or not one has just called. The habit of a caller fades and reaches past its last call.
+- **T-1560 stands, and so do P1 to P3 of T-1530.** Whales of one episode share kinds whether or not one has just called. The habit of a caller fades and reaches past its last call, and calls of others are not shown to wear it away.
+- **P4 of T-1530, "other calls pull it", no longer reads "not shown".** By the rule of its plan the answer now depends on how callers are followed ([below](#p4-other-calls-pull-it)). **It is no evidence that whales answer each other.**
 - **T-1752 no longer reads "not shown".** Two voices change their kind together more often than chance, +.050, p .04. **This is a lead and not a finding:** we had seen it on these dates before, and the margin is small.
 - **T-1751 has a new lead off Dominica.** Some types come mostly one way round, 58.7%, p .003. The plan gave this small set no verdict, and the Pacific with 11,593 neighbors shows nothing (49.5%).
 
+**Corrected after review.** The first version said that all three tests keep their verdicts. @DenisSergeevitch found that this is wrong for P4: we had misstated the rule of our own plan and used 100 shuffled copies where it asks for 400.
+
 ## The types alone
 
-**With only the types mended all three of our tests keep their verdict, and one size shrinks.** They had named a call by a rhythm rule of our own that mixes types. @solucas1 showed for [T-2265](../../theories/failed/memory-or-dive.md#correction-the-kinds-were-mixed) that this can decide an answer. So we ran our own three again with the types listed in the table.
+**With only the types mended the verdicts of our three tests stay but for P4 of T-1530, and one size shrinks.** They had named a call by a rhythm rule of our own that mixes types. @solucas1 showed for [T-2265](../../theories/failed/memory-or-dive.md#correction-the-kinds-were-mixed) that this can decide an answer. So we ran our own three again with the types listed in the table.
 
 2026-12-25 · exploratory, on spent dates · @makifag with Claude Opus 5.6 · [#3106](https://github.com/DenisSergeevitch/whales2human/pull/3106) · [Plan before the runs](plan.md) · [Replay](../README.md#listed-types) · [S01](../../SOURCES.md#s01-dominica-dialogues), [S19A](../../SOURCES.md#s19a-retagged-deployment)
 
@@ -19,15 +22,14 @@
 | [T-1530](../../theories/failed/call-memory.md) P1: the habit fades, bits per call | +.124 | +.138 | **+.121** (+.069 to +.174), p .001 | Held, stays |
 | T-1530 P2: it reaches past the last call | +.097 | +.182 | **+.083** (+.033 to +.135), p .01 | Held, stays, **less than half of the split** |
 | T-1530 P3: other calls wear it away | +.005 | −.000 | **+.017** (−.000 to +.033), p .08 | Not shown, stays |
-| T-1530 P4: other calls pull it | +.009 | +.008 | **−.004** (−.023 to +.013), p .70 | Not shown, stays |
+| T-1530 P4: other calls pull it | +.009 | +.008 | **−.004** (−.023 to +.013), p .70. Fitted gain +.012, p .0125 | **Changes: supported, unconfirmed** |
 | [T-1752](../../theories/current/joint-switch.md): two voices change together | −.023, p .75 | −.018, p .68 | **−.043**, p .94 | Not shown, stays |
 
-All predictions of the plan came true.
+The prediction for P4 failed, the others of the plan came true.
 
 - **The +.182 bits of the split should not be quoted as the size of the habit.** With all types apart the last call says more by itself (1.50 bits against 1.76), so less is left for the calls before it.
-- **P4 is the least settled.** Its fitted gain passes the shuffled copies (p .04 of 100), its gain on held-out dates does not. The plan of T-1530 asks for both. The second list gives p .09.
 - **The side lead of T-1752 does not come from our rule.** With exactly two voices on the twelve dates without 2 March 2015 it is +.209 (385 pairs, p .0005), before +.185. On 2 March it is +.016. It was found on these very dates, so this confirms nothing.
-- A second list in the table, `decision_tree_coda_type`, gives [the same verdicts](results/), with P2 at +.082.
+- A second list in the table, `decision_tree_coda_type`, gives [the same verdicts](results/), with P2 at +.082, but leaves P4 not shown.
 
 ## How sure is this?
 
@@ -47,11 +49,11 @@ All predictions of the plan came true.
 | T-1530 P1: the habit fades | +.121 | **+.132** (+.087 to +.174), p .0005 | +.129 | Held, stays |
 | T-1530 P2: it reaches past the last call | +.083 | **+.104** (+.052 to +.158), p .002 | +.106 | Held, stays |
 | T-1530 P3: other calls wear it away | +.017 | **−.013**, p .06 | −.011 | Not shown, stays |
-| T-1530 P4: other calls pull it | −.004 | **+.007**, p .43 | +.005 | Not shown, stays, see below |
+| T-1530 P4: other calls pull it, held-out | −.004 | **+.007**, p .43 | +.005 | **Depends on the reading**, see below |
 | **T-1752: two voices change together** | −.043, p .94 | **+.050, p .040** | +.077, p .008 | **Passes the old rule** |
 | **T-1751: one way round, Dominica** | 57.5%, p .004 | **58.7%, p .003** | 58.7%, p .002 | None by its plan |
 
-**What we had predicted.** T-1560, P1 and P2 hold, P3 and P4 do not, T-1752 rises above zero: true. P1 and P2 came out a little above our ranges (+.10 to +.13, +.07 to +.10). T-1751 was to lie between 52% and 56%: wrong.
+**What we had predicted.** T-1560, P1 and P2 hold, P3 does not, T-1752 rises above zero: true. P4 not shown: wrong in the main reading. P1 and P2 came out a little above our ranges (+.10 to +.13, +.07 to +.10). T-1751 was to lie between 52% and 56%: wrong.
 
 ### T-1752, a lead
 
@@ -67,9 +69,20 @@ All predictions of the plan came true.
 - The clearest pairs: `5R2` before `1+1+3` in 21 of 32 (more often so on five dates, less often on none), `8R` before `5R1` in 8 of 10 (five dates to none), `5R1` before `1+1+3` in 13 of 20 (five to one). These are small numbers, picked after the result.
 - **Next test:** these three directions, fixed now, on Caribbean recordings of other years. If codas have an order here, each should come this way round in more than half of the cases.
 
-### P4
+### P4, other calls pull it
 
-The fitted gain of P4 passes the shuffled copies in the main reading (p .01, the lowest that 100 copies allow), and the gain on held-out dates does not (p .43). The plan of T-1530 asks for both. So it stays not shown, and it is the one most worth a new date.
+The [plan of T-1530](../call-memory-plan.md#predictions) calls P4 **supported** if the fitted gain is at least .01 bits and p < .025 against 400 copies with the other voices moved in time. If the gain on held-out dates is zero or less, it is **unconfirmed**. Our plan here said p < .05 against 100 copies, and this page said that a held-out gain is needed too. Both were wrong. With 400 copies:
+
+| | Fitted gain | p | Held-out gain | By the old plan |
+| --- | ---: | ---: | ---: | --- |
+| Published, our rule | +.007 | .31 | +.009 | Not shown |
+| Listed types, files as they are | +.012 | .0125 | −.004, p .70 | Supported, unconfirmed |
+| Second list, files as they are | +.015 | .035 | +.010, p .32 | Not shown |
+| **Listed types, numbers renewed** | +.014 | .010 | +.007 (−.009 to +.021), p .43 | Supported |
+| Listed types, by conversation | +.012 | .032 | +.005, p .52 | Not shown |
+
+- **The answer turns with the reading and the list.** The gains are alike, +.012 to +.015, and p lies on both sides of the limit.
+- **It is no evidence of an answer between whales.** The plan of T-1530 said before any score that a hit could be a shared mood: in made-up worlds without any effect of others but with a common mood, the test found a pull in 3 of 24. T-1560 shows that whales of one episode do share kinds. The gain on held-out dates cannot be told from zero in any reading, and the dates are spent.
 
 ### Checks
 
