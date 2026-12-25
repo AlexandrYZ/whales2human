@@ -29,7 +29,7 @@ Lift = how many times more often the second ship met sperm whales than ships in 
 | **100 to 200 km, planned test** | **1.23** (1.05 to 1.45) | 1.42 (1.18 to 1.72) | 1.09 (0.97 to 1.24) |
 | 200 to 400 km | 0.95 (0.74 to 1.22) | 0.95 (0.70 to 1.29) | 1.03 (0.91 to 1.17) |
 
-The near lift rests on 247 joint meetings, the far lift on 167.
+The near lift rests on about 247 joint meetings, the far lift on about 167 (the output counts each from both ships).
 
 | Planned verdict | Needed | Found | Verdict |
 | --- | --- | --- | --- |
@@ -50,8 +50,8 @@ All days apart, 0 to 200 km together (put together after the score):
 
 - **Second program.** Own reading of the files, no shared code: the same four counts and lifts ([check.txt](../../experiments/gathering-width/check.txt)).
 - **Weather or a keen lookout is not excluded.** On such days the other ship did not meet other named kinds more often (1.05, 0.82 to 1.33), but it did report more *unnamed* whales (1.25, 1.01 to 1.55). Some of those may be sperm whales. Against everything else together, sperm whales stand out by 1.15 times (0.95 to 1.41).
-- **The far lift is weak.** In made-up seas where nothing is shared from day to day, slow change of season alone gives 1.04 to 1.09, and 4 to 6% of trials reach the real 1.23. For the near lift it is about 1% ([limits.txt](../../experiments/gathering-width/limits.txt)). Without the equator between 120 and 90 W, or any other one ground, the far lift can fall to 1.16 (lower limit 0.96). Even years give 1.09, odd years 1.32. Position errors of one spot would carry only about 8% of the near excess that far, so they do not explain it.
-- **It rests on ships that worked a ground together.** Without pairs of ships that were within 100 km on 3 days of any 11, 92% of the near pairs go and nothing is left: 0.89 near (0.32 to 2.43), 0.49 far (0.24 to 1.00), from only 4 and 6 joint meetings. In made-up seas with wide gatherings this filter does not remove the lift ([company.txt](../../experiments/gathering-width/company.txt)). There, however, ships do not stay where the whales are, as real ones did. A milder filter, 25 km, leaves 1.23 near (0.89 to 1.71) and 1.29 far (1.01 to 1.63). Ships in company that log one school are therefore a live explanation of the near lift. The logs of Maury almost never say whom a ship met.
+- **The far lift is weak.** In made-up seas where nothing is shared from day to day, slow change of season alone gives 1.04 to 1.09, and 4 to 6% of trials reach the real 1.23. For the near lift it is about 1% ([limits.txt](../../experiments/gathering-width/limits.txt)). Without one ground, the sea east of Japan (30 to 50 N, 150 to 180 E), the far lift is 1.16 (lower limit 0.96). Even years give 1.09, odd years 1.32. Position errors of one spot would carry only about 8% of the near excess that far, so they do not explain it.
+- **It rests on ships that worked a ground together.** Without pairs of ships that were within 100 km on 3 days of any 11, 92% of the near pairs go and nothing is left: 0.89 near (0.32 to 2.43), 0.49 far (0.24 to 1.00), from only about 4 and 6 joint meetings. In made-up seas with wide gatherings this filter does not remove the lift ([company.txt](../../experiments/gathering-width/company.txt)). There, however, ships do not stay where the whales are, as real ones did. A milder filter, 25 km, leaves 1.23 near (0.89 to 1.71) and 1.29 far (1.01 to 1.63). Ships in company that log one school are therefore a live explanation of the near lift. The logs of Maury almost never say whom a ship met.
 
 ## What follows for pages that read closeness as company
 
