@@ -84,6 +84,21 @@ def main(mon, fut):
     print('pairs by "any big meeting": morning only %d, afternoon only %d, both %d, none %d; ratio %.2f' % (c[1, 0], c[0, 1], c[1, 1], c[0, 0], c[0, 1]/c[1, 0]))
     x = clogit(S, y); print('conditional logistic regression, pairs as strata: %.2f' % math.exp(x))
 
+    print('\n6. Words: whales or crews?')
+    print('second table, halves swapped by chance are as strong in %.4f' % swap(T2, words(T2)))
+    def against(name, A, B):
+        a, b = words(A), words(B); wk = np.unique(np.concatenate([A.week, B.week])); d = H.draw(wk, rng, 4000); u, v = A.weekly(a, wk), B.weekly(b, wk); q = H.ratio(*u, d)-H.ratio(*v, d)
+        print('%-62s %5.2f (%.2f to %.2f)' % (name, math.exp(H.ratio(*u)-H.ratio(*v)), *np.exp(H.ends(q))))
+    against('MONICET, sperm whales over common dolphins', T, H.Table([e for e in E if e['kind'] == 'common' and len(e['state']) == 1]))
+    against('MONICET, sperm whales over four kinds of dolphins', T, H.Table([e for e in E if e['kind'] != 'sperm' and len(e['state']) == 1], key=lambda e: (e['day'], e['firm'], e['kind'])))
+    against('second table, sperm whales over common dolphins', T2, D2)
+    r2 = H.fresh(Q); show('second table, days with one half only', r2, words(r2)); n2 = H.mirror(Q); show('second table, afternoon against the next morning', n2, words(n2))
+    r3 = H.fresh([e for e in E if e['kind'] == 'common' and len(e['state']) == 1]); show('MONICET, common dolphins, days with one half only', r3, words(r3))
+    used = {e['day'] for e, _, _ in T.rows if e['isl'] == 'Sao Miguel'}; X = H.Table([e for e in Q if e['day'] not in used]); show('second table, dates that MONICET does not use there', X, words(X))
+    for k in ('resting', 'socialising', 'logging'): show('second table, %s named' % k, T2, words(T2, {k}))
+    n1 = H.Table([e for e in Q if e['n'] and e['n'] < 4]); show('second table, one to three whales', n1, words(n1))
+    print('meetings with words, second table: %d of %d' % (len(Q), sum(e['kind'] == 'sperm' for e in F)))
+
 def clogit(T, y):
     """Exact conditional likelihood for a 2 x 2 table a stratum: the big meetings of a pair are spread over its halves."""
     a = np.bincount(T.i, y*(T.b == 1), T.k).astype(int); t = np.bincount(T.i, y, T.k).astype(int); m1, m0 = T.m[1].astype(int), T.m[0].astype(int); lo, hi = -3., 3.

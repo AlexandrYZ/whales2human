@@ -155,6 +155,8 @@ python3 -I experiments/azores-afternoon/hours.py score    MONICET FUTURISMO SHIP
 
 MONICET and FUTURISMO are the unpacked archives. Needs numpy. The scoring was rehearsed only on numbers dealt out again at random among all meetings of a kind.
 
+Added after the score: `python3 -I experiments/azores-afternoon/after.py MONICET FUTURISMO` and `python3 -I experiments/azores-afternoon/recount.py MONICET`.
+
 ## Added on 25 December 2026, after the score
 
 The plan above is unchanged. The score is in [output.txt](output.txt). One planned side row rose clearly: crews of MONICET write "resting" or "socialising" 1.48 times as often after 14:00 (1.17 to 1.87). It was one of some 45 rows. So it needs another table.
