@@ -1,9 +1,10 @@
-# T02 · Repeating the last gap beat the two-path forecast on all four scored dates
+# T02 · Repeating the last gap had a lower average error than the two-path forecast, but was closer in only 55 of 102 returns
 
 **Inconclusive.** On 102 verified returns in the California Current,
 adding the other path's pace change improved the three-gap median
-on every scored date. But repeating the most recent gap alone beat
-that update on all four. Two dates provided only one score apiece.
+on every scored date. But repeating the most recent gap alone had a
+lower average error than that update on all four. Two dates provided
+only one score apiece.
 We needed at least four dates with 20 or more. We got two, both from
 the same recorder on different deployments.
 
@@ -171,8 +172,9 @@ The equal-date averages differ by 55.7 ms, 230.45 against 174.72.
 The single return on 9 August supplies 45.4 ms of that, 2 August 5.2,
 1 August 4.1 and 13 November 1.0. The comment says that the headline
 rests mostly on 1 August. That is true of the typical return, not of
-the equal-date average. "Beat the forecast on all four dates" is
-a statement about averages.
+the equal-date average. The first headline of this page,
+"Repeating the last gap beat the two-path forecast on all four scored
+dates", was a statement about averages.
 
 ## What would move this forward?
 
