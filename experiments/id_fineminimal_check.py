@@ -68,6 +68,13 @@ def check(rival):
         for name, center in centers.items():
             changed = indices[issued] != [center[i] for i in vary]
             counts[name].update(np.count_nonzero(changed, axis=1).tolist())
+    expected_minima = {
+        row["policy"]: int(row["min_changes"])
+        for row in read(here / "id-finedeviation-search.csv")
+        if row["query"] == query and row["pair"] == f"{first} {rival}"
+    }
+    expected_minima["original"] = expected_minima["high_high"]
+    assert {name: min(hist) for name, hist in counts.items()} == expected_minima
     for name, hist in counts.items():
         print(rival, name, min(hist), hist[min(hist)])
     counts = counts["original"]

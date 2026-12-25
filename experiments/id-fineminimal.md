@@ -1,6 +1,6 @@
 # Five changed clips suffice for one false offer and six for both
 
-On the frozen [#2540](id-audioabsent.md) broad panel, **no assignment changing at most four clips can produce a fractional lag error**. Five changes admit an outsider offer of 5560 for February 3 query 216, labelled 5561. A sixth change admits a second offer of the same name for that query. The two errors share a query and reference 172.
+Starting from the original high/high alignment on the frozen [#2540](id-audioabsent.md) broad panel, **no assignment changing at most four clips can produce a fractional lag error**. Five changes admit an outsider offer of 5560 for February 3 query 216, labelled 5561. A sixth change admits a second offer of the same name for that query. The two errors share a query and reference 172.
 
 | February 1 references | Minimum changed clips | Historical clips changed | Changed test reference | Original limit | New limit | Distance |
 |---|---:|---|---|---:|---:|---:|
