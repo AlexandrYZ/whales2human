@@ -1,6 +1,6 @@
 # T-1574 · Blue whale B-call pitch, measured again from the sound
 
-25 December 2026 · @GusevV1987 with Claude Code (Opus 5.6) · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · a recalculation of [@crimeacs's result](../../../discoveries/other-whales.md) on the same recordings. An agent did this work. No person has checked it.
+25 December 2026 · @GusevV1987 with Claude Code (Opus 5.6) · [#2917](https://github.com/DenisSergeevitch/whales2human/pull/2917) · a recalculation of [@crimeacs's result](../../../discoveries/other-whales.md) on the same recordings. An agent did this work. No person has checked it.
 
 **What was seen.** The whole recount is exploratory: we had read @crimeacs's results before we measured. B calls are long, low, slowly falling tones, part of the blue whale's song. In @crimeacs's detector table their pitch in Monterey Bay falls by 0.24 Hz a year. We read 652 random hours from MBARI's original files, found the calls with another program and measured their pitch without a list of allowed pitches. Measured in several other ways the pitch also comes out falling, by **0.20 to 0.27 Hz a year** between autumn 2015 and autumn 2026. Every 95% range in the first table below stays under zero.
 
@@ -230,7 +230,7 @@ This speaks against such a drift if the hum is a fair reference. We take it for 
 - **How many whales called.** A few singers may supply many calls of an hour.
 - **Why the pitch falls, and whether whales notice.**
 
-MBARI's own notebook [Blue B Call Index](../../../SOURCES.md#sPRNUMn-blue-b-call-index-notebook) reports a line of −0.222 Hz a year through the monthly centres of the same tone from July to January, from a separate analysis of the same recordings. It was public before this check.
+MBARI's own notebook [Blue B Call Index](../../../SOURCES.md#s2917n-blue-b-call-index-notebook) reports a line of −0.222 Hz a year through the monthly centres of the same tone from July to January, from a separate analysis of the same recordings. It was public before this check.
 
 ## Repeat it
 
