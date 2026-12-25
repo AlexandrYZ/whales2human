@@ -17,3 +17,9 @@
 **What could fool us.** Thunder hides clicks from the counter for a moment. Clicks lie above 3 kHz, and the level of that band is shown beside. A silence of the whole band with a raised level is hiding, not silence. A fall without a raised level is not.
 
 **If it fails,** we give the range and say how large a silence it leaves open.
+
+---
+
+**Note, 25 December 2026, 07:53 Moscow time. No click has been laid beside a flash yet.** The flash times of June to August 2018 were wrong. Up to October 2018 the satellite files give the time inside a 20-second file in milliseconds, later in seconds, and our program read all as seconds, so flashes were spread over hours. We saw it because the count of flashes did not match between two programs. By then the first check (is thunder heard?) had been run once on 27 hours, 13 of them with these wrong times: +0.02 dB (error 0.09) at 20 to 200 Hz, nothing heard. That run is void.
+
+What changes: [glm.py](glm.py) reads the unit from the file. The flashes of 2018 are fetched again and the hours picked again by the rule above with [pick.py](pick.py). Hours of sound that no longer meet the rule leave the count, new ones come in. The checks, the vote and the limits stay. [recount.py](recount.py) is a second count of the vote that shares no code with the first, written before the vote.

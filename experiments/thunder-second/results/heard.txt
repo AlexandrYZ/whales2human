@@ -1,0 +1,16 @@
+hours 27 near flashes 337 flashes at 25 to 60 km 3396
+ 0 to 15 km low    +0.022 dB (error 0.086) p 0.4352, 337 flashes
+ 0 to 15 km mid    +0.026 dB (error 0.032) p 0.1296, 337 flashes
+ 0 to 15 km sperm  +0.049 dB (error 0.051) p 0.1196, 337 flashes
+ 0 to  5 km low    +0.056 dB (error 0.683) p 0.4551, 8 flashes
+ 0 to  5 km mid    +0.217 dB (error 0.208) p 0.1595, 8 flashes
+ 0 to  5 km sperm  +0.088 dB (error 0.312) p 0.4086, 8 flashes
+ 5 to 10 km low    -0.082 dB (error 0.176) p 0.6777, 90 flashes
+ 5 to 10 km mid    -0.011 dB (error 0.056) p 0.5880, 90 flashes
+ 5 to 10 km sperm  +0.080 dB (error 0.089) p 0.1894, 90 flashes
+10 to 15 km low    +0.060 dB (error 0.102) p 0.2492, 239 flashes
+10 to 15 km mid    +0.034 dB (error 0.037) p 0.1030, 239 flashes
+10 to 15 km sperm  +0.036 dB (error 0.056) p 0.1395, 239 flashes
+25 to 60 km low    -0.015 dB (error 0.022) p 0.6910, 3396 flashes
+25 to 60 km mid    -0.001 dB (error 0.011) p 0.3189, 3396 flashes
+25 to 60 km sperm  +0.019 dB (error 0.016) p 0.0498, 3396 flashes

@@ -11,12 +11,15 @@ def ls(day,hh):
 def sc(v):
     a=v[()].astype('f8') if v.attrs.get('_Unsigned',b'') not in (b'true','true') else v[()].astype(v.dtype.str.replace('i','u')).astype('f8')
     return a*float(np.ravel(v.attrs.get('scale_factor',1))[0])+float(np.ravel(v.attrs.get('add_offset',0))[0])
+def sec(v):
+    """offsets in seconds: the files give milliseconds up to October 2018 and seconds from November 2018"""
+    u=v.attrs['units']; u=u.decode() if isinstance(u,bytes) else str(u); return sc(v)/{'milliseconds':1000.,'seconds':1.}[u.split()[0]]
 def rd(k):
     b=get(B+k)
     if not b: return []
     h=h5py.File(io.BytesIO(b)); la,lo=sc(h['flash_lat']),sc(h['flash_lon'])
     t0=re.search(r'_s(\d{4})(\d{3})(\d\d)(\d\d)(\d\d)(\d)',k); base=D.datetime(int(t0[1]),1,1,tzinfo=D.timezone.utc)+D.timedelta(days=int(t0[2])-1,hours=int(t0[3]),minutes=int(t0[4]),seconds=int(t0[5])+int(t0[6])/10)
-    r=111.2*np.hypot(la-LA,(lo-LO)*np.cos(np.radians(LA))); t=sc(h['flash_time_offset_of_first_event']); e=sc(h['flash_energy']); m=r<60
+    r=111.2*np.hypot(la-LA,(lo-LO)*np.cos(np.radians(LA))); t=sec(h['flash_time_offset_of_first_event']); e=sc(h['flash_energy']); m=r<60
     return [(base.timestamp()+a,b,c) for a,b,c in zip(t[m],r[m],e[m]*1e15)]
 if __name__=='__main__':
     mode=sys.argv[1]; J=[]
