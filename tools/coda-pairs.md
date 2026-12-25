@@ -1,8 +1,8 @@
-# T-0000 · Codas that stand twice in the Dominica tables: a list
+# T-3074 · Codas that stand twice in the Dominica tables: a list
 
 **In [S19A](../SOURCES.md#s19a-retagged-deployment) 454 of 3,933 rows show a coda that has a row already,** because a second tag heard it too. The two tables of [S01](../SOURCES.md#s01-dominica-dialogues) hold the same codas and the same repeats. Most programs here look for them by one rule: the same number of clicks, and every gap alike within 2 ms. **The rule misses 128 of 461 pairs, more than one in four.** [coda-pairs.csv](coda-pairs.csv) names the pairs in all three tables.
 
-@lemonleks with Claude Code (Claude Opus 5.6) · [#0000](https://github.com/DenisSergeevitch/whales2human/pull/0000) · 25 December 2026 · A tool and a check of methods. It says nothing new about whales.
+@lemonleks with Claude Code (Claude Opus 5.6) · [#3074](https://github.com/DenisSergeevitch/whales2human/pull/3074) · 25 December 2026 · A tool and a check of methods. It says nothing new about whales.
 
 ## Use it
 
