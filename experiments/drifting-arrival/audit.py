@@ -100,8 +100,12 @@ def combinations(folder):
     return chosen, any_pair
 
 
-def bounds(chosen, edges, w, e, r):
+def bounds(chosen, edges, w, e, r, body):
     def constraint(a, b):
+        if body:
+            return max(0, min(a, b) - e - 2 * r / (1500 - w)), max(a, b) + e + r / (
+                1500 - w
+            )
         return max(0, min(a, b) - e - 2 * r / (1500 - w)), (e + min(a, b)) * (
             1500 + w
         ) / (1500 - w)
@@ -144,8 +148,9 @@ def bounds(chosen, edges, w, e, r):
     )
 
 
-def main(folder):
-    independent(folder)
+def main(folder, body):
+    if not body:
+        independent(folder)
     chosen, edges = combinations(folder)
     for w, e, r in [(5, 0.002, 20), (15, 0.004, 20), (15, 0.004, 40)]:
         print("speed error radius", w, e, r)
@@ -156,8 +161,9 @@ def main(folder):
                 w,
                 e,
                 r,
+                body,
             )
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    main(Path(sys.argv[1]), sys.argv[2:] == ["--body"])

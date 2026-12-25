@@ -77,12 +77,16 @@ def width(lo, hi, n):
     return min(max(0, np.sort(lo[hi >= q])[n - 1] - q) for q in hi if sum(hi >= q) >= n)
 
 
-def analyze(edges, w, e, radius, fixed):
+def analyze(edges, w, e, radius, fixed, body):
     lags = edges[:, 3:]
     short = lags.min(axis=1)
-    high = (short + e) * (1500 + w) / (1500 - w)
     for role, d in zip(["A", "B", "either"], [*lags.T, short], strict=True):
         low = np.maximum(0, d - e - 2 * radius / (1500 - w))
+        if body:
+            lag = lags.max(1) if role == "either" else d
+            high = lag + e + radius / (1500 - w)
+        else:
+            high = (short + e) * (1500 + w) / (1500 - w)
         n, q = maximum(edges, low, high)
         print(role, n, f"at {1000 * q:.4f}", end="" if role == "either" else "  ")
         if fixed:
@@ -99,7 +103,7 @@ def analyze(edges, w, e, radius, fixed):
         )
 
 
-def main(folder):
+def main(folder, body):
     fixed, free = extract(folder)
     for g, mask in [("early", [0]), ("late", [13]), ("all", [0, 13])]:
         selected = fixed[np.isin(fixed[:, 0], mask)]
@@ -112,10 +116,10 @@ def main(folder):
         for w, e, r in [(5, 0.002, 20), (15, 0.004, 20), (15, 0.004, 40)]:
             print("speed lag_error radius", w, e, r)
             print("fixed", end=" ")
-            analyze(selected, w, e, r, True)
+            analyze(selected, w, e, r, True, body)
             print("free", end=" ")
-            analyze(rematched, w, e, r, False)
+            analyze(rematched, w, e, r, False, body)
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    main(Path(sys.argv[1]), sys.argv[2:] == ["--body"])
