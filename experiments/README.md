@@ -44545,7 +44545,8 @@ python3 -I -u experiments/first-buzz/score.py "$D/clall.txt" "$D/ListOfTagsUsed.
 python3 -I -u experiments/first-buzz/recount.py "$D/clall.txt" "$D/ListOfTagsUsed.txt"
 python3 -I -u experiments/first-buzz/explore.py "$D/clall.txt" "$D/ListOfTagsUsed.txt"   # exploratory, after the verdict
 python3 -I -u experiments/first-buzz/review.py "$D/clall.txt" "$D/ListOfTagsUsed.txt"    # post hoc after review: events, site labels, site-year bootstrap, stale cue on common rows
+python3 -I -u experiments/first-buzz/sonar.py "$D/clall.txt" "$D/ListOfTagsUsed.txt"     # post hoc after the second review: held-out gain split by sonar-exposure and listed tags
 ```
 
-A few minutes each. Expect 48 qualifying tags (12 development, 36 held out), held-out gain −0.00235 nats per point (date interval about −0.006 to +0.0015) and `VERDICT: NOT HELD`. Bootstrap bounds differ slightly between `score.py` and `recount.py` (other random draws).
+A few minutes each. Expect 48 qualifying tags (12 development, 36 held out), held-out gain −0.00235 nats per point (date interval about −0.006 to +0.0015) and `VERDICT: NOT HELD`. Bootstrap bounds differ slightly between `score.py` and `recount.py` (other random draws). `sonar.py` checks that the 32 tags absent from the tag list are the sonar-exposure tags named in #1953 (`True`) and, with the frozen fit, prints −0.01473 for the 13 listed held-out tags and +0.00001 for the 23 sonar tags. The study is related to the caller stage, not a Stage 3 test.
 

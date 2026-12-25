@@ -1,5 +1,5 @@
 $ python3 -I -u experiments/first-buzz/score.py clall.txt ListOfTagsUsed.txt
-(lines listing eligible and non-eligible tags are omitted here; they are identical to the --count run quoted in the README)
+(the two lines listing eligible and non-eligible tags are omitted here; `score.py --count` prints them, and sonar.py below lists the 48 eligible tags by split, site and tag-list status)
 tags in table 150, eligible 48
   dev: tags 12 dates 9 hunts 133 sites {'Norway': 5, 'Mediterranean': 4, 'Kaikoura': 3}
   held: tags 36 dates 29 hunts 700 sites {'Norway': 27, 'Dominica': 5, 'Azores': 4}
@@ -105,3 +105,32 @@ same rows for current and stale cue: 33405
 [stale cue, common rows]   site Norway     points  24321 events 3176 gain +0.00255
 (In the score.py output, "events" are positive grid points: one first buzz is positive at up to 6 grid points 10 s apart.
  The true event count is hunts with a first buzz in the risk set: 126 development, 643 held out.)
+
+$ python3 -I -u experiments/first-buzz/sonar.py clall.txt ListOfTagsUsed.txt      (post hoc after the second review, no vote: sonar-exposure tags)
+tags in clall.txt 150, in the tag list 118, absent from it 32; absent tags are exactly the 32 sonar tags named by #1953: True
+dev: tags 12, years 2003-2013, listed 10, sonar 2
+   Kaikoura      listed tags  3: pm13_056a pm13_061a pm13_061b
+   Mediterranean listed tags  4: sw03_249c sw03_253a sw03_253b sw03_253c
+   Norway        listed tags  3: sw05_196a sw09_153a sw10_150a
+   Norway        sonar  tags  2: sw05_199c sw09_160a
+held: tags 36, years 2016-2021, listed 13, sonar 23
+   Azores        listed tags  4: sw21_196a sw21_209a sw21_211a sw21_215a
+   Dominica      listed tags  5: sw17_119c sw18_083a sw18_140a sw18_140b sw18_143a
+   Norway        listed tags  4: sw16_131a sw16_134a sw19_253b sw19_259a
+   Norway        sonar  tags 23: sw16_126a sw16_130a sw16_134b sw16_135a sw16_136a sw17_180a sw17_182a sw17_184a sw17_186a sw17_186b sw17_188a sw17_191a sw19_241a sw19_241b sw19_243a sw19_245a sw19_248b sw19_250a sw19_253c sw19_254a sw19_255b sw19_255c sw19_259b
+[primary (t+10, t+70]] frozen fit, all held-out: points 30832, gain -0.00235
+[primary (t+10, t+70]]   listed tags 13 dates 12 points   4929 (16.0%) hunts with a first buzz 114 gain -0.01473  95% date CI -0.02404 .. -0.00478
+[primary (t+10, t+70]]      listed Azores    tags  4 points   2285 gain -0.02694
+[primary (t+10, t+70]]      listed Dominica  tags  5 points   1037 gain -0.00409
+[primary (t+10, t+70]]      listed Norway    tags  4 points   1607 gain -0.00423
+[primary (t+10, t+70]]   sonar  tags 23 dates 20 points  25903 (84.0%) hunts with a first buzz 529 gain +0.00001  95% date CI -0.00336 .. +0.00388
+[primary (t+10, t+70]]      sonar  Norway    tags 23 points  25903 gain +0.00001
+[primary (t+10, t+70]]   dates holding both listed and sonar tags: 3 Norway:sw16_134 Norway:sw19_253 Norway:sw19_259
+[rule 4 (t+30, t+90]] frozen fit, all held-out: points 29483, gain -0.00269
+[rule 4 (t+30, t+90]]   listed tags 13 dates 12 points   4698 (15.9%) hunts with a first buzz 114 gain -0.01184  95% date CI -0.01997 .. -0.00335
+[rule 4 (t+30, t+90]]      listed Azores    tags  4 points   2201 gain -0.02216
+[rule 4 (t+30, t+90]]      listed Dominica  tags  5 points    971 gain +0.00326
+[rule 4 (t+30, t+90]]      listed Norway    tags  4 points   1526 gain -0.00655
+[rule 4 (t+30, t+90]]   sonar  tags 23 dates 20 points  24785 (84.1%) hunts with a first buzz 521 gain -0.00096  95% date CI -0.00396 .. +0.00239
+[rule 4 (t+30, t+90]]      sonar  Norway    tags 23 points  24785 gain -0.00096
+[rule 4 (t+30, t+90]]   dates holding both listed and sonar tags: 3 Norway:sw16_134 Norway:sw19_253 Norway:sw19_259
