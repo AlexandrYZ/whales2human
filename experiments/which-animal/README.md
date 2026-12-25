@@ -15,7 +15,7 @@ We found that sperm whales that hunt within the same hours go the same way, at a
 
 **So "down or up" is undecided, neither shown nor refuted. One set of tracks in three passes.** By the letter of our plan it holds, by a hair with our vertical (+0.0626 against +0.0619). Ten times the draws turn that round ([output](edge.txt)), so we do not call it held.
 
-This says nothing new about what whales do. It makes one sentence unsure and the others safer.
+This says nothing new about what whales do. It makes two of our tests weaker and the others safer.
 
 ## Which days
 
