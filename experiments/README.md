@@ -1070,6 +1070,10 @@ See the [bottom echo range replay](../theories/failed/bottom-beam-path.md#covera
 
 See the [paired-tag listing coverage replay](listing-disjoint/README.md#timing-limit-and-replay) for a clock fitted outside each test cell and a separate recount.
 
+## T-2920 · Can the number of peaks alone beat counting the fitted voices?
+
+[T-2920 · Can the number of peaks alone beat counting the fitted voices?](count-shortcut/README.md) · [Result](../theories/failed/count-shortcut.md)
+
 ## T-1479 · G4 missing-type bound
 
 [#2050](https://github.com/DenisSergeevitch/whales2human/pull/2050) · [Result and limits](greeting/g4-label-bound/README.md) · [Frozen plan](greeting/g4-label-bound/plan.md). With the pinned S02 v2 CSV outside the checkout at `$D/S02/pacific_coda_data.csv`, run:

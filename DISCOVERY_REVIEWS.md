@@ -4467,6 +4467,8 @@ Reviewed 2026-12-25 in [#2912](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-23 in [#1933](https://github.com/DenisSergeevitch/whales2human/pull/1933), @SeiOkami. No translation discovery changed. The T-680 catalogue follow-up finds same-clan cross-area categorical form profiles beat same-area other-clan profiles by 1.378 nats/coda (95% date interval 1.196–1.567; 72/76 dates) after excluding `#N/A` labels. This remains an exploratory result on reused S02, not an independent biological test. The first run included unclassified labels and is marked invalid in the result page; the corrected rule was committed before rescoring and independently recounted. No progress-bar change. Next: new recordings with clan assignment independent of target forms.
 
+Reviewed 2026-12-25 in [#2920](https://github.com/DenisSergeevitch/whales2human/pull/2920) by @eugeneasib. No discovery changed. [T-2920 · Can the number of peaks alone beat counting the fitted voices?](theories/failed/count-shortcut.md) The files in these constructed scenes are known. Their biological source counts are not. HEAR stays at 3/4.
+
 *Reviewed 2026-12-23 in [#1896](https://github.com/DenisSergeevitch/whales2human/pull/1896). No discovery changed. [Delaware braking](theories/failed/delaware-braking.md) lost to shared pace on both reused dates without verified callers or arrivals. No progress check passed.*
 
 *Reviewed 2026-12-23 in [#1975](https://github.com/DenisSergeevitch/whales2human/pull/1975). No discovery changed. [Shrinking delay](theories/failed/dive-coupling.md) increased forecast error on one reused pair under all three clocks. No progress check passed.*
