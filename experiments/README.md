@@ -56544,3 +56544,14 @@ python3 -I $E/hunt_pairs.py "$D/clall.txt" experiments/behaviour-labels/deployme
 
 Under a minute each. Expect `tags with a wearer in S19A that the rule names: 12, as in S19A: 12` and `new: 1 of 5 bouts at the surface fall in a dive of the tag`. Fixed seeds, no manual step.
 
+## T-PR pending · Entry gap of a second voice and exchange length
+
+[Result](../theories/failed/entry-gap-length.md) · [Plan](exchange-entry-length/plan.md) · [Scorer](exchange-entry-length/score.py) ([output](exchange-entry-length/score.txt)) · [Recount](exchange-entry-length/check.py) ([output](exchange-entry-length/check.txt)). Input: the pinned [S01](../SOURCES.md#s01-dominica-dialogues) `sperm-whale-dialogues.csv` (SHA-256 in [inputs.sha256](inputs.sha256)), kept outside the checkout. Python 3 with NumPy; the recount also needs pandas and SciPy.
+
+```sh
+python3 -I experiments/exchange-entry-length/score.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/exchange-entry-length/check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+About a minute each. Expect `test 43 (censored 16, scored 27) on 6 dates`, `mean gain -0.01199 nats`, `VERDICT (primary rule): FAIL`; the recount prints the same gain and bootstrap interval and a shuffle tail of 0.3898 (scorer 0.3908, different draw order). Fixed seeds, no manual step.
+
