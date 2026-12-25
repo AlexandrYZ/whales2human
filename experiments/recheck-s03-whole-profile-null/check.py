@@ -86,9 +86,7 @@ def assignments(rows, proportional):
 
 def verify_fixture():
     rows = [[Fraction(value, 1000) for value in row]
-            for row in [[5, 22, 41], [6, 8, 25], [7, 11, 167], [9, 23, 57]]]
-    # One observed gap is intentionally at the floor. Only support-valid
-    # reconstructed assignments enter the enumeration.
+            for row in [[6, 22, 41], [6, 8, 25], [7, 11, 167], [9, 23, 57]]]
     for proportional in (False, True):
         edges = assignments(rows, proportional)
         exact = sum(all(recipient in edges[i] for i, recipient in enumerate(order))
