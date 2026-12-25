@@ -3,7 +3,6 @@ import csv
 from collections import defaultdict
 from hashlib import sha256
 from pathlib import Path
-import subprocess
 import sys
 import numpy as np
 from scipy.optimize import minimize
@@ -11,7 +10,7 @@ from scipy.special import expit
 
 base = Path(sys.argv[1])
 here = Path(__file__).parent
-rev = '134c8a46e5189ab56f957459d065f6b47d9ef5fd'
+pins = {'': '04df1e8bec4fb3bce690b22d05907c230fab2968a7a2e4c9f48d2c12a0f99ba0', '-minutes': 'f99bafc2a8d71b2bba0a93c9436eb7cd1e423d7e06c8159ae1d3ecbb8f7532e8', '-encounters': '5967a39e721ffb9d7ab20a0d706ecfa26fd75d4eb28d6e7bb45540c433f7ea66'}
 
 
 def local(file,pin):
@@ -21,7 +20,8 @@ def local(file,pin):
 
 
 def archive(suffix):
-    src = subprocess.check_output(['git','show',rev+':experiments/hawaii-codas'+suffix+'.csv'])
+    src = (here / ('hawaii-codas'+suffix+'.csv')).read_bytes()
+    assert sha256(src).hexdigest()==pins[suffix]
     return list(csv.DictReader(src.decode().splitlines()))
 
 

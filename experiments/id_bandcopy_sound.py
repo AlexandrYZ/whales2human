@@ -1,12 +1,13 @@
 """Retrospective fixed-gallery check of #3137 on public derived tables."""
 import csv
+import sys
 import hashlib
 from collections import defaultdict
 from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-DATA = HERE.parent.parent / 'inputs/id-bandcopy-sound'
+DATA = Path(sys.argv[1])
 
 
 def read(path, digest):
@@ -165,7 +166,7 @@ def summary(window, group, rows):
 
 
 def main():
-    rows = read(DATA/'hawaii-codas.csv', '04df1e8bec4fb3bce690b22d05907c230fab2968a7a2e4c9f48d2c12a0f99ba0')
+    rows = read(HERE/'hawaii-codas.csv', '04df1e8bec4fb3bce690b22d05907c230fab2968a7a2e4c9f48d2c12a0f99ba0')
     sounds = decode(read(DATA/'near.csv', '971554627355299e2fff600de86c58c3d72a89d99e16e1f24dff6f9a26889143'))
     cases = read(DATA/'every-case.csv', 'a692a83c59cdc6f1c050e1012c920a56d76bae3218a75fbb2fcaa21715c55434')
     by = dict(eligible(rows))
