@@ -14,3 +14,8 @@ share of lines that pass, by level (could pass only)
   20 to 25 dB:  sperm whales 0.467 of 1408  other animals 0.000 of 94
   25 to 99 dB:  sperm whales 0.679 of 1014  other animals 0.000 of 72
 clicks in passing whale lines 92149 | without another of the line in the 90 ms before 89811 | lines 1718 | the same lines as above: True
+other animals, slow groups over the size bar 6 of 2972 {"1705_20170902 Risso's dolphin": 4, '1706_20170913 False killer whale + Rough-toothed dolphin': 1, '1706_20170712 Melon-headed whale': 1}
+closed days: whale days with a passing line 2 of 8 | whale lines passing 30 of 246
+  other animals: passing 0 of 46 lines on 7 days | could pass 7 lines on 4 days {'other': 15, 'heard dolphin': 8, 'quiet': 1, 'pilot': 22}
+  groups over the bar: one direction 0.269, mixed 0.049, other window 0.024
+  verdict FAILS {'a': False, 'b': True, 'c': True, 'd': True}

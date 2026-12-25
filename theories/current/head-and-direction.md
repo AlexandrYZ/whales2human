@@ -4,6 +4,8 @@
 
 **Off Hawaii we asked a hard question of each line of clicks: does it come from one direction, and does each click repeat after the time a sperm whale's head would give?** Of the lines of other animals that could pass, 0 of 487 did, on 21 days. Of the sperm whale lines 1,718 of 4,379 did (39%). That is not enough to call the rule safe: with 21 days, up to 16% of days with other animals could still hold a false line.
 
+**The rule's own locked test, on fewer minutes the same day, had FAILED.** It found sperm whales on 2 of 8 days and needed 4. No other animal passed there either, but only 7 of their lines could have.
+
 It says which clicks are likely a sperm whale's. It says nothing about what they mean.
 
 ## The idea
@@ -12,7 +14,23 @@ Inside a sperm whale's head a click bounces, so a second pulse follows after a f
 
 A **line** is six or more clicks from one direction within a minute. It passes if two groups of up to 10 clicks show the second pulse 2.5 to 9.5 ms later, at both ends of the towed microphone line, with delays within .2 ms of each other. It must also click no faster than five times a second there. A line **could pass** if it has two groups that slow.
 
-## Result
+## First the locked test: it failed
+
+The rule named four conditions before the closed days were opened, and all four had to hold. The first version of this page left the result out. That was a mistake, found by @DenisSergeevitch.
+
+| Closed days, read once on 24 December | Result | Needed | |
+| --- | ---: | ---: | --- |
+| Sperm whale days with a passing line | **2 of 8** | 4 | **missed** |
+| Passing lines of other animals | 0 of 46, 7 days | 0 | held |
+| Groups with the second pulse, by direction against mixed directions | 27% against 5% | 1.3 times | held |
+| The same score in a later window, 10.5 to 17.5 ms | 2.4% | a third or less | held |
+
+**Verdict: FAILS.** The rule misses whales: 30 of 246 lines passed, 29 of them on one day. The second condition is weak: only 7 of the 46 other lines, on 4 days, had the two slow groups a line needs to pass, and just 1 of those was a pilot whale's.
+
+The larger run below used the same rule, unchanged, on full recordings. Its [plan](../../experiments/head-and-direction/plan.md) came after this failure. It asked only whether another animal passes, so it does not undo the verdict.
+
+## Result of the larger run
+
 
 | Seen by people on the ship | Lines that could pass | Passed | Days that could | Days with a passing line (95% range) |
 | --- | ---: | ---: | ---: | ---: |
@@ -22,6 +40,8 @@ A **line** is six or more clicks from one direction within a minute. It passes i
 | Risso's dolphin alone | 37 | 0 | 5 | 0 (0 to 52%) |
 | short-finned pilot whale alone | 35 | 0 | 4 | 0 (0 to 60%) |
 | **Sperm whales** | 4,379 | **1,718** | 6 | 5 |
+
+The set of other animals was 969 minutes on 32 days; on 21 of those days a line could pass. **Near misses:** 6 of their 2,972 slow groups were over the size bar, 4 of them from Risso's dolphins on 2 September. A line needs two such groups at the same delay, and none had them.
 
 **Louder lines pass more often, and only for sperm whales.** So a line that fails is not shown to be another animal. It is often just faint.
 
