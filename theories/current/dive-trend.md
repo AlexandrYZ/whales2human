@@ -57,8 +57,12 @@ where the score could change was 16/18, 39/43 and 206/206. No new dates.
   +.148 to +.191, omitting one tagging cohort +.153 to +.208. Seven animals
   come from two cohorts with overlapping recording time in 2007. Two more
   were tagged separately in 2008. The planned first stretch of the first
-  eligible ID per cohort gives p=.03644. The four timestamp gaps on 4405963
-  start at least 18,961 seconds after its last retained dive.
+  eligible ID per cohort gives **exact p=.036640008974** under independent
+  orders. Our original Monte Carlo value .03644 and the .03612 in
+  [independent review](https://github.com/DenisSergeevitch/whales2human/pull/2855#issuecomment-8059949366)
+  both exceed .05/3. [Exact count and sampling conventions](../../experiments/dive-trend/README.md#four-gulf-representatives-after-review).
+  The four timestamp gaps on 4405963 start at least 18,961 seconds after
+  its last retained dive.
 
 ## Attempts to break the comparison
 

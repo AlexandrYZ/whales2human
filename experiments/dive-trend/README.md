@@ -137,3 +137,48 @@ Use the checked-in T-1632 release inventory (hash in plan), T-2373 roster
 (pin checked by T-2729 reader only) and four revised times in the plan from
 [the T-2572 proposal](https://github.com/yesetsissenov/whales2human/blob/58d5108f9c0e78db03634713bfd1e92b828dd5b8/experiments/behaviour-labels/deployments-2.csv).
 No extra source files required.
+
+### Four Gulf representatives after review
+
+[Independent check by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/2855#issuecomment-8059949366)
+· [exact replay](cohort.py). Only the pinned S-GOC archive is needed under
+`$D/GULF/`. Same Python dependencies as the raw replay above.
+
+```sh
+python3 -I experiments/dive-trend/cohort.py "$D"
+```
+
+For the fixed-slope comparison, take the first ten retained dives of
+4400829, 4400837, 4700837 and 4810843. They have 45,496, 47,036, 12,141
+and 14,519 allowed orders. All use doubled ranks −9, −7, …, 9 so the
+adjacent-product sums have the same denominator 297. Convolve four
+integer histograms. Include every sum at least 43 + 29 + 31 + 135 = 238.
+The exact upper tail is **13,821,345,794,127,379 / 377,220,043,917,424,224
+= .036640008974**. The exact range across all 12 representative choices
+is .012018–.410809, with one below .05/3.
+
+The original .03644 used 1,821 hits in 49,999 draws, adding one to
+both counts. The panel generator starts at 20261225, consumes an index
+vector for each of the 206 stretches in panel order, then uses only
+the draw vectors of the four selected stretches. The review found .03612
+(1,805 hits). In our replay, drawing only for the four chosen stretches
+gives .03678 and sorting each pool by score before using the full-panel
+indices gives .03750. The parent uses the default argsort on slopes,
+which does not specify a fixed order among equal slopes. For the same fixed ranks the exact
+count needs neither a sampling seed nor a particular order.
+
+We reproduced both numbers on the same Linux x86 machine with NumPy
+2.3.5. The default run gave 1,821. Changing only the CPU features
+available to NumPy gave 1,805. To repeat the latter on that setup:
+
+```sh
+NPY_DISABLE_CPU_FEATURES=AVX2,AVX512F,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR python3 -I experiments/dive-trend/cohort.py "$D"
+```
+
+An independent check changed only the ordering of equal slope keys.
+It also reproduced both counts. Sorting the scores within slope instead
+gives the same 1,874 in both runs. The exact fraction is invariant.
+The comparison does not identify the reviewer's hardware. All four
+first-ID estimates exceed .05/3. The reference assumes
+independent orders even though the two 2007 cohorts overlap. The main
+test and the separate bend-and-step extension are unchanged.
