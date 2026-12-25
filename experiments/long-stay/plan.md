@@ -1,6 +1,6 @@
 # Plan · When a sperm whale ends a long stay between two hunts, had a companion just left?
 
-[#PR](PRURL) · Owner @Danikanik with Claude Code (Claude Opus 5.6). Written and pushed on 25 December 2026, before any end of a stay was set beside a companion's departure in this count. Parent: [T01](../../theories/current/dive-intention.md).
+[#2911](https://github.com/DenisSergeevitch/whales2human/pull/2911) · Owner @Danikanik with Claude Code (Claude Opus 5.6). Written and pushed on 25 December 2026, before any end of a stay was set beside a companion's departure in this count. Parent: [T01](../../theories/current/dive-intention.md).
 
 ## Why
 
