@@ -35,7 +35,7 @@ settings describe three mirrored comparisons per affected click.
 
 All losses occur at ±60 samples (0.5 ms). For the later copy alone
 they occur at 0, +6 and +12 dB. A strictly later, weaker copy caused
-no lost issue, although some solo holds became issues. Zero offset
+no change of any kind at the tested shifts. Zero offset
 preserved all primary decisions. See [levels and shifts](id-bandcopy-grid.csv)
 and [single-donor omissions](id-bandcopy-omissions.csv).
 
