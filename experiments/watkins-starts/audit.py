@@ -1,6 +1,9 @@
 """Do the sources in the direction tables of #2762 start where the codas that people marked start? See plan.md.
 
 audit.py CLICKS S28V.xlsx OUT.csv TABLE ...   tables such as 84015_34; OUT.csv gets the located codas
+audit.py times LOCATED.csv ANCHORS.csv    the check against the times of #2095 (w04-order-align-anchors.csv)
+audit.py crowd CLICKS LOCATED.csv TABLE ...   added after the score: are starts lost beside other sources?
+audit.py strict CLICKS LOCATED.csv TABLE ...   added after the second count: does the source begin with the coda?
 audit.py power   how often a table of a given quality gets each reading
 audit.py test
 
@@ -155,6 +158,54 @@ def power():
             print(f"located {n}, starts kept {p:.0%}: " + ", ".join(f"{w} {chance[w]:.0%}" for w in ("USABLE", "UNDECIDED", "NOT USABLE")))
 
 
+def load(path):
+    with open(path, newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def times(located, anchors):
+    theirs = {r["coda"]: float(r["start_s"]) for r in load(anchors)}
+    lag = defaultdict(list)
+    for r in load(located):
+        if r["coda"] in theirs:
+            lag[r["table"]].append(float(r["start_s"]) - theirs[r["coda"]])
+    for table, d in lag.items():
+        off = [abs(x - median(d)) for x in d]
+        k = sum(x <= 1 for x in off)
+        print(f"{table}: {len(d)} codas in both, offset {median(d):+.3f} s, within 1 s of it {k} = {k / len(d):.0%}, half within {median(off):.3f} s, worst {max(off):.2f} s")
+
+
+def crowd(folder, located, *tables):
+    """Kept starts by how many clicks of other directions lie within 1 s of the start of the coda."""
+    cells = defaultdict(list)
+    for name in tables:
+        with gzip.open(Path(folder) / f"{name}.csv.gz", "rt") as f:
+            clicks = [(float(r["t_s"]), float(r["delay_ms"])) for r in csv.DictReader(f)]
+        rows = [r for r in load(located) if r["table"] == name]
+        near = [sum(abs(t - float(r["start_s"])) < 1 and abs(d - float(r["delay_ms"])) >= 1 for t, d in clicks) for r in rows]
+        for r, n in zip(rows, near):
+            cells[name, n > 0].append(int(r["start_kept"]))
+            cells["all", n > 0].append(int(r["start_kept"]))
+    for name in (*tables, "all"):
+        print(name + ": " + ", ".join(f"{w} {sum(cells[name, x])} of {len(cells[name, x])} kept" for x, w in ((False, "alone"), (True, "beside others"))))
+
+
+def strict(folder, located, *tables):
+    """Starts kept if the coda's first click is the very first of the source that holds it."""
+    for name in tables:
+        by = defaultdict(list)
+        with gzip.open(Path(folder) / f"{name}.csv.gz", "rt") as f:
+            for r in csv.DictReader(f):
+                by[r["source"]].append(float(r["t_s"]))
+        firsts = {f"{min(v):.4f}" for v in by.values()}
+        rows = [r for r in load(located) if r["table"] == name]
+        begins = {r["start_s"] for r in rows if r["start_kept"] == "1"} & firsts
+        k, n = sum(r["start_kept"] == "1" and r["start_s"] in firsts for r in rows), len(rows)
+        easy = sum(b - a >= QUIET for v in by.values() for a, b in zip(sorted(v), sorted(v)[1:])) + len(by)
+        lo, hi = wilson(k, n)
+        print(f"{name}: {k} of {n} = {k / n:.0%} ({lo:.0%} to {hi:.0%}), {reading(k, n)}; sources {len(by)}, {len(begins)} begin with a placed coda; {easy / sum(map(len, by.values())):.0%} of all clicks follow {QUIET} s of silence")
+
+
 def test():
     rng, coda = random.Random(1), [0.2, 0.2, 0.15, 0.15]
     codas = [[g * rng.uniform(0.7, 1.3) for g in coda] for _ in range(30)]
@@ -180,6 +231,8 @@ def test():
 if __name__ == "__main__":
     if sys.argv[1:] in (["test"], ["power"]):
         globals()[sys.argv[1]]()
+    elif sys.argv[1:2] in (["times"], ["crowd"], ["strict"]):
+        globals()[sys.argv[1]](*sys.argv[2:])
     elif len(sys.argv) > 4:
         with open(sys.argv[3], "w", newline="") as f:
             out = csv.writer(f, lineterminator="\n")
