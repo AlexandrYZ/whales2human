@@ -34,7 +34,7 @@ print(f"{n} tests, {k} passed, luck {sum(luck):.2f}, {len(kinds)} kinds of recor
 print("passes less luck, in 100: %+.1f (%+.1f to %+.1f)" % tuple(100 * x for x in span(lambda d: d[1] - d[2])))
 print("lean, sd: %+.2f (%+.2f to %+.2f)" % span(lambda d: d[3]))
 for x in kinds:
-    print(f"   {x:9s} {sum(d[0] == x for d in D):3d} tests, {sum(d[1] for d in D if d[0] == x)} passed, luck {sum(d[2] for d in D if d[0] == x):.3f}")
+    print(f"   {x:9s} {sum(d[0] == x for d in D):3d} tests, {sum(d[1] for d in D if d[0] == x)} passed, luck {sum(d[2] for d in D if d[0] == x):.5f}")
 chance = [1.]
 for a in luck:
     chance = [(chance[i] if i < len(chance) else 0) * (1 - a) + (chance[i - 1] * a if i else 0) for i in range(len(chance) + 1)]
