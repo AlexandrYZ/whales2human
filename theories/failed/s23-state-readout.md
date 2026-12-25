@@ -1,4 +1,4 @@
-# T-2058 · Nearest centroid loses to persistence on S23 state labels
+# T-2058 · A nearest-centroid rule using depth, depth change and buzz lost to persistence on S23
 
 **The frozen nearest-centroid rule lost to persistence.** On the same 5,293 contiguous minute-to-minute rows from all 12 S23 tags, after excluding rows labeled as post-exposure phases, a leave-one-tag-out nearest-centroid classifier using current depth, one-minute depth change and buzz presence reached **0.513 macro accuracy**. Predicting the previous minute's state reached **0.859**. The classifier lost on **11 of 12 tags**. The result applies to this classifier on the released proxies.
 
@@ -14,7 +14,7 @@ The first plan commit is `e69f929e33a394bdc87f362bbf8f84cef383f0d2` ([plan](../.
 
 The fixed target is the current state code. Rows whose `experiment` label begins with `post` after trimming and case-folding are excluded; other experiment labels are not predictors. Both methods use rows where consecutive remaining tag rows have valid state codes 1–6, finite depths and buzz values 0/1. The classifier is nearest centroid on current depth, current-minus-previous depth and current buzz; depth features are standardized within each training fold. Each test fold holds out one full tag, uses all other tags for training and resolves distance ties to the lower state code. The comparator predicts that tag's previous state unchanged. Exposure flags, `state_prob` and ODBA are not used. Accuracy is summarized per tag and macro-averaged, without treating minutes or tags as independent population samples.
 
-| Held-out tag | Rows | Proxy accuracy | Persistence accuracy | Difference |
+| Held-out tag | Rows | Nearest-centroid accuracy | Persistence accuracy | Difference |
 | --- | ---: | ---: | ---: | ---: |
 | sw05_196a | 1,248 | 0.403 | 0.875 | −0.472 |
 | sw05_199a | 71 | 0.394 | 0.887 | −0.493 |
