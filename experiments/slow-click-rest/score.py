@@ -18,7 +18,12 @@ BUZZ, DUR = 2, 0   # columns of rest.nextdive()
 def test_tables(svg, depths, fit=True):
     spec = importlib.util.spec_from_file_location("t2258_test", os.path.join(HERE, "..", "slow-click-hunt-over", "test.py"))
     m = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(m)
+    argv = sys.argv[:]
+    sys.argv[:] = [spec.origin, os.path.join(HERE, "..", "slow-click-hunt-over")]   # test.py puts argv[1] on the import path
+    try:
+        spec.loader.exec_module(m)
+    finally:
+        sys.argv[:] = argv
     return m.tables(svg, depths, fit)[0]
 
 

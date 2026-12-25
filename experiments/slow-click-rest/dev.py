@@ -8,7 +8,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import numpy as np  # noqa: E402
 import rest  # noqa: E402
+
+# development.py puts sys.argv[1] on the import path; point it at the trusted T-2258 folder while importing.
+_argv = sys.argv[:]
+sys.argv[1:2] = [os.path.join(HERE, "..", "slow-click-hunt-over")] if len(sys.argv) > 1 else []
 from development import NEW, OLD, tag  # noqa: E402
+sys.argv[:] = _argv
 from plots import read  # noqa: E402
 from tables import s148m, s160w  # noqa: E402
 
