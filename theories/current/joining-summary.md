@@ -67,6 +67,8 @@ The gain is a log score: +0.065 makes the forecast about 7% better per start. In
 
 **A smaller one, without new whales:** listen blind to the pairs within 0.15 s of 2014–2016, beside pairs 0.15 to 0.5 s apart. Are there two whales in both? If not, the fastest starts are a matter of labels ([T-2357](../failed/answering-alone.md#next-test)).
 
+**Check which calls overlap.** In [T-2992](may-long-gaps.md) most of the difference between archives in the last second of selected longer waits comes from calls still under way when the tag role starts again. Re-mark overlapping and separated calls blind under the same rules in both collections.
+
 ## The 21 pages
 
 Pages that test whether, when or why two whales start within a second of each other. Left out: pages on what a joined coda looks like (T-552, T-1164), on checking labels (T-762) and on single close pairs.
