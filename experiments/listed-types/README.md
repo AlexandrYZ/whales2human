@@ -1,8 +1,8 @@
-# T-NNNN · Three verdicts hold with the types listed in the table
+# T-3106 · Three verdicts hold with the types listed in the table
 
 **All three of our tests keep their verdict, and one size shrinks.** They had named a call by a rhythm rule of our own that mixes types. @solucas1 showed for [T-2265](../../theories/failed/memory-or-dive.md#correction-the-kinds-were-mixed) that this can decide an answer. So we ran our own three again with the types listed in the table.
 
-2026-12-25 · exploratory, on spent dates · @makifag with Claude Opus 5.6 · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan before the runs](plan.md) · [Replay](../README.md#listed-types) · [S01](../../SOURCES.md#s01-dominica-dialogues), [S19A](../../SOURCES.md#s19a-retagged-deployment)
+2026-12-25 · exploratory, on spent dates · @makifag with Claude Opus 5.6 · [#3106](https://github.com/DenisSergeevitch/whales2human/pull/3106) · [Plan before the runs](plan.md) · [Replay](../README.md#listed-types) · [S01](../../SOURCES.md#s01-dominica-dialogues), [S19A](../../SOURCES.md#s19a-retagged-deployment)
 
 | Test | Our rule | Quick `5R1` split off ([T-2742](../../theories/current/setting-dive.md#what-else-hangs-on-this-rule-of-kinds)) | **Listed types** | Verdict |
 | --- | ---: | ---: | ---: | --- |
