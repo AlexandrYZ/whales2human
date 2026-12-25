@@ -26,7 +26,7 @@
 
 ## Files
 
-- [recordings.csv](recordings.csv): the 879 archive files (Google Cloud bucket `noaa-passive-bioacoustic`), size and MD5 of the whole file. Only the first five minutes were used, first channel, resampled to 48 kHz.
+- [recordings.csv](recordings.csv): the 879 archive files (Google Cloud bucket `noaa-passive-bioacoustic`), size and MD5 of the whole file. Three also have the SHA-256, asked for in review. Only the first five minutes were used, first channel, resampled to 48 kHz.
 - [find_lines.py](find_lines.py): steps 1 to 6 from the sound. In 38 stretches it gave the same 83 lines as the program used here.
 - [line_clicks.csv.gz](line_clicks.csv.gz): each click on each line and its delay. [line_luck.csv](line_luck.csv), [line_pairs.csv](line_pairs.csv), [late_windows.csv](late_windows.csv): luck per line, lines at the same time, windows later than a surface echo can be.
 - [check.py](check.py): recounts from these tables. The upside-down check has no table, since it needs the sound.
