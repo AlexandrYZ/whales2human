@@ -115,11 +115,11 @@ This looks like company that on average lasts some days and is mostly gone after
 ## Limits
 
 - **One ground each, and mostly different years.** 590 of 596 and 450 of 457 humpback cases lie off north Iceland, 407 of 419 sperm whale cases over years off the central Azores. Of the first days over years, 390 of 457 are from 2022 or later for humpbacks and 409 of 419 from before for sperm whales. Habits of photographing and matching may differ. This is no verdict on humpbacks elsewhere.
-- **It weakens one doubt, not all.** On made-up animals that keep to corners, place alone made less than one point over years for sperm whales and humpbacks. So a humpback number near zero was the likely outcome, and this was a mild test. Nor can humpbacks show that sperm whales do not share a liking for the same moving food.
+- **It weakens one doubt, not all.** On made-up animals that keep to corners, place alone made less than one point over years for sperm whales and humpbacks. So a humpback number near zero was the likely outcome, and this was a mild test. Nor can humpbacks show that sperm whales do not share a liking for the same moving food, or tell what kind of tie brings them back together.
 - **We do not say that killer whales keep closer company than sperm whales.** They came out higher, but in made-up seas with equal company they did so too in half to nine tenths of the runs, because whole groups are photographed.
 - **The killer whale YES within days is weak alone.** Where each made-up animal kept to its own corner, a plain YES came falsely in 9 of 90 runs within days and 1 of 90 over years. Our reading also accepts "YES, place not excluded". With it the counts are 21 and 5 of 90. The real result was the plain YES both times.
 - "Not there" means not photographed, not named or not sent in. Half of the humpbacks and a third of the killer whales were seen on one date only and tell nothing.
-- One agent wrote plan and programs. A second agent of the same model wrote [its own program](../../experiments/two-yardsticks/review_check.py) from the plan's text and got the same cases, dates, shares and readings ([output](../../experiments/two-yardsticks/review_check.txt)). No person has checked it. The made-up seas were not run again.
+- One agent wrote plan and programs. A second agent of the same model wrote [its own program](../../experiments/two-yardsticks/review_check.py) from the plan's text and got the same cases, dates, shares and readings ([output](../../experiments/two-yardsticks/review_check.txt)). @siriusfreak [reports](https://github.com/DenisSergeevitch/whales2human/pull/2828#issuecomment-8056554049) an independent reconstruction of the draft with the same six counts, shares and readings. That audit does not cover the checks added after the review. The made-up seas were not run again.
 
 ## What to keep
 
@@ -143,7 +143,9 @@ The numbers of cases, the order and the two readings stay: open within two weeks
 
 ## What the review changed
 
-**25 December 2026.** A second agent of the same model reviewed the draft. No planned number and no verdict changed. What we say about them did.
+**25 December 2026, audit by @siriusfreak** of the draft (`c758957d`), in a [comment](https://github.com/DenisSergeevitch/whales2human/pull/2828#issuecomment-8056554049). It asked for no change in substance. The six counts and shares and both readings were found again. Two of its points we took up: its table from GBIF gave every result but not our checksums, so [fetch.py](../../experiments/two-yardsticks/fetch.py) now says exactly how the files are written. And the humpbacks remove one simple explanation, returning boats, not shared prey or social ties in general. The days stay OPEN.
+
+**25 December 2026, review by a second agent.** A second agent of the same model reviewed the draft. No planned number and no verdict changed. What we say about them did.
 
 - **Titles.** They said that humpbacks "do not come back with a companion after years". The rule said UNDECIDED, on one ground.
 - **Killer whale kinds.** We had called this rival untestable. The names tell the kind, and the row is new.
@@ -153,7 +155,7 @@ The numbers of cases, the order and the two readings stay: open within two weeks
 - **The weight in the plan, the hints of a weak humpback link within days, the second count of false YES and the different years** are now named.
 - **The reading for days sits on its line.** The upper end was +0.5 in the score. With 40,000 draws it lies between 0.0 and +0.4 in eight tries. OPEN stays.
 - **The score did not repeat to the last digit**, because one loop ran in another order each time. #2799 had the same fault, and we took over its corrected line. The [new output](../../experiments/two-yardsticks/score_again.txt) repeats. It differs from the [first](../../experiments/two-yardsticks/score.txt) by at most 0.3 points in some ranges, and in two p values (.0134 for .0100, .2586 for .2610).
-- **The input tables** can now be made again with [fetch.py](../../experiments/two-yardsticks/fetch.py). On 25 December it gave the same three files, byte for byte.
+- **The input tables** can now be made again. On 25 December `fetch.py` gave the same three files, byte for byte.
 
 ## Credit
 
