@@ -118,7 +118,7 @@ On the development recorder, true moments, first with the plain difference of th
 then with the score above ([output](results/development-score.txt)): any silence +0.019 (−0.019 to +0.056), after a speed-up +0.027 (−0.045 to +0.099), within 1,000 m
 −0.054 (−0.182 to +0.075). For the tested recorders: the numbers of whales, pairs and recordings in the public tables, the coda-like runs of #3090, and the results of T-1060 and T-1255.
 
-## Note of 26 December 2026, 02:25 (UTC+5), before the score
+## Note of 26 December 2026, 02:09 (UTC+5), before the score
 
 The gate has run on the 31 tested recorders, moved moments only ([output](results/gate.txt), [20 s late](results/gate-late.txt)). There are 2,504 recordings with two or more whales, 2,351 with a silence, and 15,578 silences,
 2,765 of them after a speed-up. The whales can be told less often than at the development recorder, so there are fewer listeners than its pairs let us expect:
