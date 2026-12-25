@@ -55465,3 +55465,15 @@ python3 -I $E/mates.py worlds 100 7 "halves 2 km apart,boat stays with a cluster
 
 Expect `mates 52.6, non-mates 46.4, difference +6.2 (-11.1 to +23.4)` and `VERDICT: no`. The made-up seas take over an hour in all, the rest some minutes. Their label "yes, beyond habit" in `worlds.txt` was renamed by hand before the score. `after.txt` and `check.txt` say "each pair one vote" in places: that is each pair of dives. Fixed seeds, no other manual step.
 
+## T-3058 Paired minke next starts
+
+[Result](../theories/failed/minke-next-start.md) · [frozen plan](recheck-minke-next-start/plan.md) · [scorer](recheck-minke-next-start/score.py) · [independent recount](recheck-minke-next-start/check.py).
+
+Use Python 3 and Git from the repository root. The programs verify and read the two pinned Git blobs from T-2749, including in a sparse checkout. No Python dependencies, archives to download, or manual alignment.
+
+```sh
+python -I experiments/recheck-minke-next-start/score.py
+python -I experiments/recheck-minke-next-start/check.py
+```
+
+Expect 373 retained landmarks and 291 paired next starts on the recorded clocks. Equal-group Brier loss is 0.24041 using past timing and 0.24018 adding order, below the 0.01 gain criterion. The checker confirms counts and scores at all five offsets. For a local case audit, pass `--private-cases` and a path outside the contribution tree to the scorer.
