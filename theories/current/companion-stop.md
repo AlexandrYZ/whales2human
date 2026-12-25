@@ -141,6 +141,8 @@ is nothing to cut, and after 15 minutes the gap is too wide. Whether it goes by 
 
 ## What would settle it
 
+See the [movement and hunting guide](listener-summary.md#what-would-settle-it).
+
 New paired tags on one measured clock. Score each listener against its own other dives at the same minute, not against moved clocks.
 Name dives begun 3 to 15 minutes apart in advance and keep the others as the control. The original planning estimate of 10 to 35 new dates used the unrestricted shuffle. Recalculate it for schedules that fit before collecting a new sample.
 More tests on these ten dates will not help.
