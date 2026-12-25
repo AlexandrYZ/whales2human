@@ -28,8 +28,8 @@ fits = table("recordings")[["recorder", "recording", "fit"]]
 whales["day"] = whales.recording.str[:8]                    # the UTC day on which the recording begins
 whales = whales.merge(days[["recorder", "day", "kind"]], how="left", on=["recorder", "day"], validate="many_to_one")
 whales = whales.merge(fits, how="left", on=["recorder", "recording"], validate="many_to_one")
-likely = whales[(whales.kind != "other") & (whales.fit >= 70)]                         # 15,459 of 15,832 rows
-paced = likely[likely.uneven.between(0.5, 10, inclusive="left") & (likely.steady >= 60)]   # 13,290 rows
+likely = whales[(whales.kind != "other") & (whales.fit >= 70)]                         # 15,573 of 15,832 rows
+paced = likely[likely.uneven.between(0.5, 10, inclusive="left") & (likely.steady >= 60)]   # 13,369 rows
 ```
 
 This is a first screen and no proof that a row is a sperm whale. Where `kind` is empty we cannot tell. Keep these days, and see whether your answer stays without them.
@@ -92,20 +92,22 @@ Times are UTC. A recording belongs to the hour and the day in which it begins. M
 **No.** Steady clicks from one direction are taken for a sperm whale, but other toothed whales on the hunt, such as pilot whales, can click steadily too. A click of a sperm whale is a row of pulses, that of the others is not. [days.csv](../experiments/whale-minutes/days.csv) sorts whole days by this, not single whales. It is a rule of thumb and no proof:
 
 - **`sperm`**: at least 15% of the whales of that day have `pulses`.
-- **`other`**: fewer have, and their clicks are high as well: the middle value of `low` is under 0.68 before rounding. Most of them are probably not sperm whales, but on five of these days one or more have clear pulses.
-- **Empty: we cannot tell.** Whales far away have low clicks and blurred pulses, and some days have one whale only. At 8,000 samples a second pulses cannot be read at all.
+- **`other`**: fewer have, their clicks are high as well (the middle value of `low` is under 0.68 before rounding), and there are four whales or more. Most of them are probably not sperm whales, but on five of these 18 days one or more have clear pulses.
+- **Empty: we cannot tell.** Whales far away have low clicks and blurred pulses. And 77 days look like `other`, but have fewer than four whales. So few sperm whales would often look like that by chance, as @DenisSergeevitch found. At 8,000 samples a second pulses cannot be read at all.
 
-JASCO, who made the recorders, [marked sperm whales, pilot whales and dolphins hour by hour](../SOURCES.md#sadeonp-adeon-hourly-marine-mammal-presence-spreadsheets-and-ctd-metadata), with programs, of which half a percent was checked by hand. Some of these programs are often wrong, the marks for pilot whales include killer whales, and those for dolphins can be either. They speak about an hour, not about one of our tracks. Still, on days of the kind `other` there are fewer marks for sperm whales and more for pilot whales:
+JASCO, who made the recorders, [marked sperm whales, pilot whales and dolphins hour by hour](../SOURCES.md#sadeonp-adeon-hourly-marine-mammal-presence-spreadsheets-and-ctd-metadata), with programs, of which half a percent was checked by hand. Some of these programs are often wrong, the marks for pilot whales include killer whales, and those for dolphins can be either. They speak about an hour, not about one of our tracks. Still, on days of the kind `other` there are fewer marks for sperm whales and more for pilot whales. The list has a column for pilot whales on 16 of them, and marks some on 10. Of the kind `sperm` it is 22 of 444:
 
 | `kind` | Days | Whales | Days in JASCO's list | Sperm whales marked in | Pilot whales in | Dolphins in |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `sperm` | 939 | 12,145 | 444 to 469 | 43% | 1% | 56% |
-| `other` | 95 | 354 | 65 to 67 | 12% | 19% | 69% |
-| empty | 330 | 3,333 | 293 to 305 | 19% | 8% | 42% |
+| `other` | 18 | 240 | 16 to 17 | 6% | 34% | 57% |
+| empty | 407 | 3,447 | 343 to 355 | 18% | 9% | 46% |
 
 `jasco_sperm`, `jasco_pilot` and `jasco_dolphin`: of the recordings of that day with a whale, the share in whose hour there is such a mark. The table gives the mean over the days that JASCO's list covers. Zero means no mark, not that no such animal was there. Empty means that the list does not have the hour, or no column for that animal.
 
-**If your test counts days, leave out the days marked `other`.** Of the 1,175 days with a whale in recordings at 16,000 samples a second these are 95: 4 of 15 at Charleston Bump, 33 of 171 at Blake Escarpment, 14 of 95 at Wilmington, 8 of 57 at Savannah Deep, 4 of 45 at Jacksonville, 4 of 52 at the second site in the Gulf of Maine, 20 of 443 at the Northeast Channel, 3 of 108 at Cape Hatteras and 5 of 189 at the Virginia Canyons.
+**If your test counts days, leave out the 18 days marked `other`:** 12 of 171 at Blake Escarpment, 3 of 57 at Savannah Deep, and one each at Wilmington, Charleston Bump and Jacksonville. See too whether your answer stays without the days that are empty.
+
+**How often is that a mistake?** We drew as many whales for each day as it has from clear sperm whale days of the same place (ten whales or more, 40% with pulses). If all animals were sperm whales, about one of the 1,175 days with 16,000 samples a second would still be called `other`, most likely at the Northeast Channel, where there is none. Without the limit of four whales it would be 44 days, 20 of them at the Northeast Channel, and we had marked just 20 there ([all places](../experiments/whale-minutes/days.txt)). So the days at Blake Escarpment have support: 12 found, 0.1 expected.
 
 ## What the tables cannot say
 
@@ -116,7 +118,7 @@ JASCO, who made the recorders, [marked sperm whales, pilot whales and dolphins h
 - **Not every open recorder is here.** AEON has 15 more deployments inside the Gulf of Maine, 2021 to 2025, in the same archive (`aeon/audio/aeon2` to `aeon5-wib`). [#2233](../discoveries/gulf-course.md) used some.
 - **The same whales may stay for days.** So whales and days are not independent. For a range of error draw blocks of days at each place, not whales.
 - **Places are rough.** In a made-up sea where sound runs straight, with errors of 1.5 degrees for both heights together, 0.7 for each alone and 0.3 ms for the delay (standard deviations), and a recorder at 868 m, the middle error is 6% of the range and 20 m of depth at two to three times that depth, 11% and 43 m at five to six times ([trial](../experiments/whale-minutes/trial.txt)). Layers of water bend the sound, which can shift several whales together. In the real sea the depths by two recorders side by side differ by 32 m in the middle case ([below](#which-way-is-up-some-published-directions-were-wrong)).
-- **Few whales have a depth at the same time.** Of the 3,303 recordings with two likely whales or more, 828 have two depths in one minute. Compare depths minute by minute, not whale by whale.
+- **Few whales have a depth at the same time.** Of the 3,310 recordings with two likely whales or more, 829 have two depths in one minute. Compare depths minute by minute, not whale by whale.
 - **Codas are not marked,** and many recordings with codas are missing, because these were chosen for hunting clicks. Of the 26 coda-like runs that looked clear in [#1524](../theories/current/adeon-codas.md) 6 lie in them.
 
 ## Is a whale found again in a crowd?
