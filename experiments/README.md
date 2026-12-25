@@ -3424,6 +3424,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-1607 · The last call of an exchange](last-word/README.md)
 
+[T-2825 · Reply or silence](reply-or-silence/README.md)
+
 [T-1832 · Type-change turn point](coda-boundary/README.md)
 [T03 · Anticipated ending](anticipated-ending/README.md)
 
@@ -55643,6 +55645,60 @@ python3 after.py $C/705 geometry-amar705.json --recorder AMAR705
 
 The commands for 2017-2018 and for the ten full days are in the [notes](accepted-again/course/notes.md). Expected: [score](accepted-again/course/score-amar705.txt), [2017-2018](accepted-again/course/score-season.txt), [ten days](accepted-again/course/score-ten-days.txt), [comparison](accepted-again/course/compare.txt), [after](accepted-again/course/after.txt), [part 2](accepted-again/hour/score.txt).
 
+## T-2828 Two yardsticks
+
+[Result](../theories/current/two-yardsticks.md) · [plan](two-yardsticks/plan.md) · [input](two-yardsticks/fetch.py) · [rule of #2799](two-yardsticks/comeback.py), [program](two-yardsticks/yard.py), [counts](two-yardsticks/supply.txt), [made-up animals](two-yardsticks/worlds.txt), [first output](two-yardsticks/score.txt), [output that repeats](two-yardsticks/score_again.txt) · [second count](two-yardsticks/check.py), [output](two-yardsticks/check.txt) · [after the score](two-yardsticks/after.py), [output](two-yardsticks/after.txt) · [reviewer's program](two-yardsticks/review_check.py), [output](two-yardsticks/review_check.txt) · [after the review](two-yardsticks/after_review.py), [output](two-yardsticks/after_review.txt). Python 3 with NumPy. `fetch.py` and `check.py` need none.
+
+The input is [S2828H](../SOURCES.md#s2828h-named-humpbacks-and-killer-whales-of-happywhale), 16 MB, kept outside the repository. `fetch.py` reads the three datasets from GBIF without a login and compares the SHA-256.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/two-yardsticks
+D="$(mktemp -d)"
+python3 -I $E/fetch.py "$D"
+python3 -I $E/yard.py supply "$D"
+python3 -W ignore -I $E/yard.py score "$D"     # score_again.txt
+python3 -I $E/check.py "$D/humpback.jsonl" humpback
+python3 -I $E/check.py "$D/killer.jsonl" killer
+python3 -W ignore -I $E/after.py "$D"
+python3 -W ignore -I $E/review_check.py "$D"
+python3 -W ignore -I $E/after_review.py "$D"
+python3 -W ignore -I $E/yard.py worlds "$D" "groups" 40 2   # other societies are named in worlds.txt
+```
+
+Expect three times `same file as in the plan`, then `near 0.037, far 0.033` for humpbacks over years, `READING days: OPEN` and `READING years: THE SCALE HOLDS`. The score takes some minutes, the made-up animals hours. No manual step.
+
+**One line changed after the score.** A loop over a set ran in another order each time, so `score.txt` cannot be repeated to the last digit. `comeback.py` now sorts it, as #2799 does. It was byte for byte the program of `f9dc795d6` when the score was made. `score_again.txt` differs in some ranges by at most 0.0034 and in two p values. `worlds.txt` was made before that change and was not run again.
+
+## T-2822 Porpoises and dolphins
+
+[Result](../theories/current/porpoise-dolphins.md) · [plan and later notes](porpoise-dolphins/plan.md) · [program](porpoise-dolphins/visitors.py), its [counts](porpoise-dolphins/results/count.txt), [made-up tables](porpoise-dolphins/results/trials.txt), [score](porpoise-dolphins/results/score.txt), [planned mixing, faulty](porpoise-dolphins/results/thin.txt) · [second count](porpoise-dolphins/check.py), [output](porpoise-dolphins/results/check.txt) · after the score: [checks](porpoise-dolphins/after.py), [output](porpoise-dolphins/results/after.txt), [mixing](porpoise-dolphins/mix.py), [output](porpoise-dolphins/results/mix.txt) · [reviewer's program](porpoise-dolphins/review_check.py), [output](porpoise-dolphins/results/review_check.txt) · [after the review](porpoise-dolphins/after_review.py), [output](porpoise-dolphins/results/after_review.txt), [why one check bends its mirror](porpoise-dolphins/mirror_choice.py), [output](porpoise-dolphins/results/mirror_choice.txt).
+
+Python 3.11 or newer with numpy. The input is [S2822G](../SOURCES.md#s2822g-porpoises-and-dolphins-in-the-moray-firth), about 2.4 MB, kept outside the repository. Save the files of the Zenodo record in the folder `$D`, with `_` for each space in a name, and compare them with [inputs.sha256](porpoise-dolphins/inputs.sha256). The four rules come from earlier commits of this project. Three of them are in open pull requests, so fetch those first. `visitors.py` stops if a rule differs.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/porpoise-dolphins
+R="$(mktemp -d)"
+git fetch https://github.com/DenisSergeevitch/whales2human.git pull/2752/head pull/2769/head pull/2757/head
+git show 0cbf79c8c:experiments/pilot-whale-visits/arrivals.py > "$R/arrivals.py"
+git show 01a189d22:experiments/quiet-for-pilot-whales/quiet.py > "$R/quiet.py"
+git show 66bf77928:experiments/boat-starts/boats.py > "$R/boats.py"
+git show b0a770703:experiments/killer-whale-visits/visits.py > "$R/visits.py"
+python3 -I $E/visitors.py "$D" "$R" count
+python3 -I $E/visitors.py "$D" "$R" score
+python3 -I $E/check.py "$D"
+python3 -I $E/after.py "$D" "$R"
+python3 -I $E/mix.py "$D" "$R" 30 200 5
+python3 -I $E/review_check.py "$D"
+python3 -I $E/after_review.py "$D" "$R" 1000
+python3 -I $E/mirror_choice.py "$D" "$R" 20
+python3 -I $E/visitors.py "$D" "$R" thin 40 3
+python3 -I $E/visitors.py "$D" "$R" trials 60 7
+```
+
+Expect `PLANNED T-2752: fewer. scored 89, mirror 97. missing +0.471 (+0.181 to +0.633)`. The score takes seconds, the others up to some minutes, `trials` an hour or more. Fixed seeds, no manual step.
+
 ## T-2820 The next meeting with sperm whales
 
 [Result](../theories/current/next-group.md) · [plan](next-group/plan.md) · [counts and rule](next-group/near.py), [score](next-group/score.py), [output](next-group/output.txt) · made-up seas: [program](next-group/synthetic.py), [Pacific](next-group/synthetic-pacific.txt), [Atlantic](next-group/synthetic-atlantic.txt) · after the score: [checks](next-group/after.py), [output](next-group/after.txt), [by hours](next-group/lag.py), [output](next-group/lag.txt), [time held still](next-group/samehour.py), [output](next-group/samehour.txt), [second program](next-group/check.py), [output](next-group/check.txt) · review: [own recount](next-group/review_check.py), [output](next-group/review_check.txt), [spread-out groups](next-group/review_spread.py), [output](next-group/review_spread.txt) · after the review: [spread-out groups again](next-group/spread.py), [output](next-group/spread.txt), [odd surveys](next-group/recheck.py), [output](next-group/recheck.txt)
@@ -56183,3 +56239,30 @@ python3 -I $E/synthetic.py "$D" 200        # the trials of the plan, about 45 mi
 ```
 
 Expect `lift  1.43  (1.23 to 1.66)` for near, `1.23  (1.05 to 1.45)` for far and `VERDICT  width: no answer | lasting: short`. The first four take one to four minutes each. Fixed seeds, no manual step. `synthetic.py` also prints its running time, which is left out of the committed file. Only the main table's checksum is enforced by the programs.
+
+## T-2831 Right whales placed in Cape Cod Bay
+
+[T-2831](../theories/current/right-whale-places.md) · [plan](right-whale-places/plan.md) · [program](right-whale-places/places.py), [counts before the score](right-whale-places/counts.txt), [checks of the placing](right-whale-places/chain.txt), [one made-up whale](right-whale-places/one-whale.txt), [choosing years](right-whale-places/choosing-years.txt), [made-up seasons](right-whale-places/made-up.txt), [output](right-whale-places/output.txt) · [second count](right-whale-places/check.py), [output](right-whale-places/check.txt) · after the score: [checks](right-whale-places/after.py), [output](right-whale-places/after.txt); [T-2761's calls](right-whale-places/after_t2761.py), [output](right-whale-places/after_t2761.txt); [placing in the scored years](right-whale-places/chain-scored-years.txt) · reviewer's [own placing and count](right-whale-places/check_review.py), [answers that are caught](right-whale-places/check_review_heard.py), [archive](right-whale-places/check_review_archive.py), [output of all three](right-whale-places/check_review.txt) · after the review: [lost answers, clock, check by hand](right-whale-places/after_review.py), [output](right-whale-places/after_review.txt). Used: Python 3.14 with numpy. Input: [S2831Y](../SOURCES.md#s2831y-right-whales-in-cape-cod-bay-2007-to-2013), kept outside this repository, [SHA-256](right-whale-places/inputs.sha256). No manual decisions.
+
+`$IN` and `$W` are folders outside the repository. `$V` is `CCB_2007_to_2018_Verification.csv` from `Full_Dataset.zip` of the same archive. `$K` is `ccb.RData` of Kang et al., and `$R` the folder [`experiments/right-whale-replies`](right-whale-replies) of [#2761](https://github.com/DenisSergeevitch/whales2human/pull/2761), on `main` since the merge `d62a8ccba` of 25 December 2026.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/right-whale-places
+python3 -I $E/places.py fetch "$IN"
+python3 -I $E/places.py build "$IN" "$W" 2007 2008 2009 2010 2011 2012 2013
+python3 -I $E/places.py counts "$W" 2009 2010 2012 2007 2008 2011 2013
+python3 -I $E/places.py chain "$IN" "$W" 2009 2010 2012
+python3 -I $E/places.py one-whale "$IN"
+python3 -I $E/places.py score "$W" 2007 2008 2011 2013
+python3 -I $E/check.py "$W" 2007 2008 2011 2013
+python3 -I $E/places.py made-up "$W" 100 1 2007 2008 2011 2013
+python3 -I $E/after.py "$W"
+python3 -I $E/after_t2761.py "$W" "$K" "$R"
+python3 -I $E/after_review.py "$IN" "$W" "$V" 200
+python3 -I $E/check_review.py "$IN" 2007 2008 2011 2013
+python3 -I $E/check_review_heard.py "$IN" "$W" 60
+python3 -I $E/check_review_archive.py "$IN" "$W" "$V"
+```
+
+`build` takes up to ten minutes, `score` one. Expect `MAIN seen 230 due 207.6` and `VERDICT undecided`. `made-up` takes about an hour and must run before `after.py`, `after_review.py` about 25 minutes. Fixed seeds, no manual step. `choosing-years.txt` is `score` run on 2009, 2010 and 2012 one by one, `chain-scored-years.txt` is `chain` on the four scored years, and `check_review.txt` also holds `check_review.py` on 2009, 2010 and 2012.
