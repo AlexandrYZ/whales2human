@@ -209,4 +209,5 @@ python3 -I after.py DATA RULES
 python3 -I mix.py DATA RULES 30 200 5
 python3 -I review_check.py DATA
 python3 -I after_review.py DATA RULES 1000
+python3 -I mirror_choice.py DATA RULES 20
 ```

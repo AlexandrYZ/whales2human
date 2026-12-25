@@ -135,13 +135,16 @@ From before the score, 60 tables a row. Dolphin visits were moved to times witho
 | Suspicion | Check | Result |
 | --- | --- | --- |
 | **The sorting program does not name both species in one minute** | time from one to two hours after the last dolphin click, T-2752 | still 48% missing (22 to 63) |
-| Dolphin clicks taken for porpoises just before a visit | porpoise pieces within 15 min of dolphins struck out | T-2752 45%, T-2769 55%. Struck out only before dolphins: T-2672 44%, T-2757 35%. Same answers |
+| Dolphin clicks taken for porpoises just before a visit | first version: only visits with porpoises more than 15 min before the first dolphin click | T-2752 45% (85 visits), T-2672 38% (167), T-2757 38% (90): same answers. **T-2769 becomes "undecided"**: 55% missing (36 to 73, 236 visits), but its mirror reads −138% (77 visits) and stops it. We think the choice of visits makes that mirror, see below |
+| The same | second version: porpoise pieces within 15 min of dolphins struck out | T-2752 45%, T-2769 55%. Struck out only before dolphins: T-2672 44%, T-2757 35%. Same answers |
 | Different tides | tide matched or not | 51% and 46% missing after |
 | Pile driving | without all such days in 2014 | 47% |
 | One summer | 2013, 2014 | 40% (17 to 58), 62% (48 to 77) |
 | One recorder or week | each left out | 44 to 53%, 50 to 56% |
 | Overlapping encounters | without recorders 1, 117 and 124 | 36%, 52%, 27%, 17%. T-2757 is no longer a loss |
 | A slip in the program | [the reviewer's own program](../../experiments/porpoise-dolphins/review_check.py), no shared code | same visits and losses for all four rules and the own curve |
+
+**Why the mirror of T-2769 fails in the first version.** The mirror looks at 15 to 75 minutes before the first dolphin click. The first version keeps only visits with porpoises 15 to 120 minutes before it. So at many mirrored visits porpoises are there only because we chose the visits that way. In 20 made-up tables without any reaction the mirror of T-2769 reads −5% with all visits and **−126%** (−202 to −83) with this choice, while the loss after dolphins stays at 0 to 1% ([output](../../experiments/porpoise-dolphins/results/mirror_choice.txt)). So the "undecided" says nothing against the loss. By the letter of the rule it stands. (First version added on 25 December 2026 after a review by @DenisSergeevitch; until then the table showed only the second.)
 
 **The sorting program.** For the successor of this recorder [Cosentino and others (2024)](https://doi.org/10.1121/10.0025304) found "virtually no detections of both species" in the same minute, against 10% of minutes when the two species were searched one after the other. Whether the older C-POD used here does the same is not tested there. In our table 0.7% of porpoise encounters overlap a dolphin encounter, against 3.0% when the porpoise table is moved by some days. Real avoidance would do that too. This fault can explain T-2757. It cannot reach T-2752 and T-2769, which start 15 minutes after the last dolphin click, unless dolphins stay on unnoticed.
 
@@ -184,5 +187,6 @@ From before the score, 60 tables a row. Dolphin visits were moved to times witho
 - "They catch a loss of this size" had no number behind it. Now it has.
 - The rival of the sorting program, the study on killed porpoises, the Danish work and the doubts of Williamson and others were missing.
 - "Fewer porpoises" is now "porpoises in fewer pieces of time". The last hour is compared with the same hour a day away (22 points), before with three hours (20 points).
+- One check had two versions and the page showed one. The first, in which T-2769 becomes "undecided", now stands [in the table](#attempts-to-break-it). @DenisSergeevitch asked for it.
 
 The planned score and its output did not change.
