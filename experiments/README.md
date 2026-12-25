@@ -23,9 +23,10 @@ python3 -I experiments/peak-spacing/report.py experiments/peak-spacing/slots.csv
 Download and SHA-256 verify the 92 held-out scoring FLACs from `S63W` into an external directory `D` (requires `numpy`, `scipy`, `soundfile`), then run frozen `audit.py` and independent blind `recount.py`:
 
 ```sh
-python3 -I experiments/watkins-s63w-waveform-validation/fetch_s63w.py --out-dir "$D" --role scoring
-python3 -I experiments/watkins-s63w-waveform-validation/audit.py --audio-dir "$D" --role scoring --workers 4
-python3 -I experiments/watkins-s63w-waveform-validation/recount.py --audio-dir "$D" --role scoring --workers 2
+E=experiments/watkins-s63w-waveform-validation
+python3 -I "$E/fetch_s63w.py" "$E/inputs.sha256" experiments/w01-watkins-gap/groups.txt "$D" --role scoring
+python3 -I "$E/audit.py" "$D" --repo-root . --role scoring --workers 4
+python3 -I "$E/recount.py" --audio-dir "$D" --role scoring --workers 2
 ```
 
 Expect `CLAIM 1 (T-2952 4-ch validation): FAIL` (`18` trusted pairs / `4` dates, `ref_match 17/17`, `R_asym 14.1x`, `R_ctrl 7.9x`, `D/F/U = 40/10/154`, `placebo_plus 0/204`, net `+25.2 pp` date-equal / `+19.6 pp` pooled, `S2b_u_collide_4ch 8/121 = 6.6%`), `CLAIM 2 (confirmatory V3_uwave_echo): FAIL` (fixed-catalog coverage `-1.1 pp` date-equal / `-2.1 pp` pooled, excess/100 `-29.5%` date-equal / `-26.1%` pooled, `S1a -3.9 pp`, `S3 -4.2 pp`, `V4_refract12` `-35.5 pp` on `S2_close_2w`), and blind `recount.py` confirming both `FAIL` verdicts (`all-46 g50 = 465`, `pl+ = 0`, `F = 13`).

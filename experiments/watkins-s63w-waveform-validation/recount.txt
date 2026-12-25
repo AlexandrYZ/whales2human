@@ -7,7 +7,7 @@ total_duration=49.39 min, total_pairs=46, trusted_pairs=20
 ==========================================================================
 TRUST GATE TABLE (all pairs, unchanged V0_base)
 ==========================================================================
-gid      date        pair trusted given   shifted ref inf tr   N_dom  N_opp g50 
+gid      date        pair trusted given   shifted ref inf tr   N_dom  N_opp g50
 s84016a  20-Mar-1984 1-2  yes      0.2500  0.0000   1   1   11     18     0    4
 s84016a  20-Mar-1984 3-4  yes      0.1838  0.0000   0   0   13     68     0    3
 s84016b  20-Mar-1984 1-2  yes      0.4266  0.0033   0   0   15     49     1    5
@@ -131,14 +131,14 @@ PART 1: PHYSICAL 4-CHANNEL VALIDATION OF T-2952
 PART 2: FIXED INDEPENDENT CROSS-PAIR CATALOG (Primary trusted=yes)
 ==========================================================================
 catalog_events=155, dual_source_pairs=62
-variant        cov_pool cov_deq  exc_pool exc_deq  dual_pl  dual_dq  g50_res    
-V0_base          36.13%   41.98%   503.87   497.40   12.90%   17.42%  253/1294  
-V1_u_earlier     35.48%   41.63%   372.90   351.38   12.90%   17.42%    0/1039  
-V1_u_louder      34.84%   40.24%   403.23   384.02   12.90%   17.42%   74/1090  
-V1_u_waveform    35.48%   41.63%   373.55   351.96   12.90%   17.42%    0/1043  
-V2_echo_noamp    35.48%   41.63%   416.77   390.97   12.90%   17.42%  117/1124  
-V3_uwave_echo    35.48%   41.63%   357.42   334.25   12.90%   17.42%    0/1007  
-V4_refract12     25.81%   27.49%   218.06   206.13    4.84%    9.09%   16/604   
+variant        cov_pool cov_deq  exc_pool exc_deq  dual_pl  dual_dq  g50_res
+V0_base          36.13%   41.98%   503.87   497.40   12.90%   17.42%  253/1294
+V1_u_earlier     35.48%   41.63%   372.90   351.38   12.90%   17.42%    0/1039
+V1_u_louder      34.84%   40.24%   403.23   384.02   12.90%   17.42%   74/1090
+V1_u_waveform    35.48%   41.63%   373.55   351.96   12.90%   17.42%    0/1043
+V2_echo_noamp    35.48%   41.63%   416.77   390.97   12.90%   17.42%  117/1124
+V3_uwave_echo    35.48%   41.63%   357.42   334.25   12.90%   17.42%    0/1007
+V4_refract12     25.81%   27.49%   218.06   206.13    4.84%    9.09%   16/604
 
   V3_uwave_echo vs V0_base: cov_drop pooled=+0.65 pp, deq=+0.35 pp | exc/100 reduction pooled=29.1%, deq=32.8%
   [Sensitivity 1 (all pairs), n_ev=214]: V0 cov=38.3% (deq 47.0%), exc/100=659.3 (deq 483.9) -> V3 cov=37.9% (deq 46.7%), exc/100=482.2 (deq 340.6, red 26.9% pool / 29.6% deq), g50_res=0/1659
@@ -151,7 +151,7 @@ PART 3: CONTROLLED 1-TO-1 SYNTHETIC BENCHMARK
 trusted_template_groups=12
 
   Scenario: S0_bg_only (planted=271)
-    variant        matched    recall   d_rec_pp  excess  exc_red  
+    variant        matched    recall   d_rec_pp  excess  exc_red
     V0_base           0/271      0.00%    +0.00       0     +0.0%
     V1_u_earlier      0/271      0.00%    +0.00       0     +0.0%
     V1_u_louder       0/271      0.00%    +0.00       0     +0.0%
@@ -161,7 +161,7 @@ trusted_template_groups=12
     V4_refract12      0/271      0.00%    +0.00       0     +0.0%
 
   Scenario: S1a_p1_louder (planted=237)
-    variant        matched    recall   d_rec_pp  excess  exc_red  
+    variant        matched    recall   d_rec_pp  excess  exc_red
     V0_base         219/237     92.41%    +0.00     211     +0.0%
     V1_u_earlier     51/237     21.52%   -70.89     207     +1.9%
     V1_u_louder     219/237     92.41%    +0.00      52    +75.4%
@@ -171,7 +171,7 @@ trusted_template_groups=12
     V4_refract12    221/237     93.25%    +0.84      16    +92.4%
 
   Scenario: S1b_p0_louder (planted=230)
-    variant        matched    recall   d_rec_pp  excess  exc_red  
+    variant        matched    recall   d_rec_pp  excess  exc_red
     V0_base         206/230     89.57%    +0.00      57     +0.0%
     V1_u_earlier    204/230     88.70%    -0.87      47    +17.5%
     V1_u_louder     205/230     89.13%    -0.43      46    +19.3%
@@ -181,7 +181,7 @@ trusted_template_groups=12
     V4_refract12    214/230     93.04%    +3.48      15    +73.7%
 
   Scenario: S1c_ref_echo (planted=245)
-    variant        matched    recall   d_rec_pp  excess  exc_red  
+    variant        matched    recall   d_rec_pp  excess  exc_red
     V0_base         220/245     89.80%    +0.00     151     +0.0%
     V1_u_earlier    219/245     89.39%    -0.41      18    +88.1%
     V1_u_louder     115/245     46.94%   -42.86     137     +9.3%
@@ -191,7 +191,7 @@ trusted_template_groups=12
     V4_refract12    157/245     64.08%   -25.71     128    +15.2%
 
   Scenario: S1d_2ch_echo (planted=251)
-    variant        matched    recall   d_rec_pp  excess  exc_red  
+    variant        matched    recall   d_rec_pp  excess  exc_red
     V0_base         194/251     77.29%    +0.00     181     +0.0%
     V1_u_earlier    192/251     76.49%    -0.80      70    +61.3%
     V1_u_louder     104/251     41.43%   -35.86     163     +9.9%
@@ -201,7 +201,7 @@ trusted_template_groups=12
     V4_refract12    137/251     54.58%   -22.71     142    +21.5%
 
   Scenario: S2_close_2w (planted=542)
-    variant        matched    recall   d_rec_pp  excess  exc_red  
+    variant        matched    recall   d_rec_pp  excess  exc_red
     V0_base         519/542     95.76%    +0.00       5     +0.0%
     V1_u_earlier    513/542     94.65%    -1.11       4    +20.0%
     V1_u_louder     519/542     95.76%    +0.00       4    +20.0%
@@ -211,7 +211,7 @@ trusted_template_groups=12
     V4_refract12    331/542     61.07%   -34.69       3    +40.0%
 
   Scenario: S2b_u_collide_2w (planted=340)
-    variant        matched    recall   d_rec_pp  excess  exc_red  
+    variant        matched    recall   d_rec_pp  excess  exc_red
     V0_base         332/340     97.65%    +0.00       4     +0.0%
     V1_u_earlier    330/340     97.06%    -0.59       2    +50.0%
     V1_u_louder     332/340     97.65%    +0.00       1    +75.0%
@@ -221,7 +221,7 @@ trusted_template_groups=12
     V4_refract12    336/340     98.82%    +1.18       0   +100.0%
 
   Scenario: S3_mixed_2w (planted=542)
-    variant        matched    recall   d_rec_pp  excess  exc_red  
+    variant        matched    recall   d_rec_pp  excess  exc_red
     V0_base         476/542     87.82%    +0.00     297     +0.0%
     V1_u_earlier    306/542     56.46%   -31.37     269     +9.4%
     V1_u_louder     464/542     85.61%    -2.21     115    +61.3%

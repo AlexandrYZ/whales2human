@@ -2212,7 +2212,7 @@ def main():
     print("\n==========================================================================")
     print("TRUST GATE TABLE (all pairs, unchanged V0_base)")
     print("==========================================================================")
-    print(f"{'gid':8s} {'date':11s} {'pair':4s} {'trusted':7s} {'given':7s} {'shifted':7s} {'ref':3s} {'inf':3s} {'tr':4s} {'N_dom':6s} {'N_opp':5s} {'g50':4s}")
+    print(f"{'gid':8s} {'date':11s} {'pair':4s} {'trusted':7s} {'given':7s} {'shifted':7s} {'ref':3s} {'inf':3s} {'tr':4s} {'N_dom':6s} {'N_opp':5s} g50")
     for p in all_pairs:
         tr_s = "yes" if p["trusted"] else "no"
         print(
@@ -2269,7 +2269,7 @@ def main():
     print(f"catalog_events={v0_p2['n_ev']}, dual_source_pairs={v0_p2['dual_tot']}")
     print(
         f"{'variant':14s} {'cov_pool':8s} {'cov_deq':8s} {'exc_pool':8s} {'exc_deq':8s} "
-        f"{'dual_pl':8s} {'dual_dq':8s} {'g50_res':11s}"
+        f"{'dual_pl':8s} {'dual_dq':8s} g50_res"
     )
     for vn in VARIANT_NAMES:
         r = p2_primary[vn]
@@ -2277,7 +2277,7 @@ def main():
             f"{vn:14s} {r['cov_pool']:7.2f}% {r['cov_deq']:7.2f}% "
             f"{r['exc100_pool']:8.2f} {r['exc100_deq']:8.2f} "
             f"{r['dual_pool']:7.2f}% {r['dual_deq']:7.2f}% "
-            f"{r['g50_resid']:4d}/{r['n_tracks']:<6d}"
+            f"{r['g50_resid']:4d}/{r['n_tracks']}"
         )
 
     v3_p2 = p2_primary["V3_uwave_echo"]
@@ -2328,7 +2328,7 @@ def main():
     for sc in SCEN_NAMES:
         b = p3_agg[sc]["V0_base"]
         print(f"\n  Scenario: {sc} (planted={b['n_pl']})")
-        print(f"    {'variant':14s} {'matched':10s} {'recall':8s} {'d_rec_pp':9s} {'excess':7s} {'exc_red':9s}")
+        print(f"    {'variant':14s} {'matched':10s} {'recall':8s} {'d_rec_pp':9s} {'excess':7s} exc_red")
         for vn in VARIANT_NAMES:
             r = p3_agg[sc][vn]
             d_rec = r["recall"] - b["recall"]
