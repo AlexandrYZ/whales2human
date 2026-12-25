@@ -4239,6 +4239,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · [#1812](https://github.com/DenisSergeevitch/whales2human/pull/1812) · No discovery changed. The [Gulf receiver audit](theories/failed/gulf-receiver.md) found no second view above threshold on one previously examined date. No recipient was identified.
 
+*Reviewed 2026-12-25 in [#2834](https://github.com/DenisSergeevitch/whales2human/pull/2834) by @gulldan. No discovery changed. [A pressure bound on one selected pair](theories/current/quiet-direct.md) leaves both a weak direct path and independent emissions possible. Seven of eight [earlier windows](experiments/quiet-direct/geometry.md#is-quiet-unusual-in-the-neighborhood) also give a ceiling below one. It makes no reassignment in T-2560 and changes no progress check.*
+
 2026-12-23 · [#1774](https://github.com/DenisSergeevitch/whales2human/pull/1774) · No discovery changed. [Vertical retracing](theories/current/vertical-retrace.md) lacked three sufficiently sampled dates and verified arrivals. No progress check passed.
 
 2026-12-23 · [#1823](https://github.com/DenisSergeevitch/whales2human/pull/1823) · No discovery changed. [T02 · Late confirmations](theories/failed/pulse-origin.md) · Eight frames started after B’s mark, making the two-date criterion impossible. All four testable frames on May 20 passed at the mark and one at −2 ms. May 23 had none. The post hoc rescan identified no source. No progress check changes.
