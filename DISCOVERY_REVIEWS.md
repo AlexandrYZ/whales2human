@@ -4751,3 +4751,8 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · @NikitaZhidkov · [#2751](https://github.com/DenisSergeevitch/whales2human/pull/2751) · No discovery changed and the progress bar is unchanged. [Bryde's whales after a neighbour's call](theories/current/bryde-wait.md): in an open table of placed calls off Kauai a whale has 4 calls where 61 were due from 10 to 30 s after a neighbour's call arrives (0.07, range 0.02 to 0.13), by a rule public before the score. Whether the whales wait, skip calls, or calls are lost by the recorders is open: lost calls meet the same rule. Another species, nothing about sperm whales follows, and [T-2687](theories/current/boing-answer.md) on minke whales stays exploratory.
 
+### [NEW] — Fixed-ms vs fixed-% click-timing tolerance in 2023 Galapagos (`S03`)
+
+- **Pre-registration:** `experiments/weber-galapagos/plan.md` committed in `952292928` before writing or running `score.py`.
+- **Independent verification:** `python3 -I experiments/weber-galapagos/check.py` (zero imports from `score.py`) verified SHA-256, all 6 subsets, and verdict `MIXED_OR_TIE`.
+- **Verdict:** Ready for review. Report placed in `theories/failed/weber-galapagos.md`.
