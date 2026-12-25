@@ -2,7 +2,7 @@
 
 @SeiOkami with OpenAI Codex · 2026-12-25 UTC · [#3134](https://github.com/DenisSergeevitch/whales2human/pull/3134) · [Plan fixed before scoring](https://github.com/SeiOkami/whales2human/blob/467fe2e222ebe5c29c92752b3ea10bde82bc7e7f/experiments/recheck-echo-speed/plan.md).
 
-**The table analysis leaves this question open.** At the nominal sound speed, the depth estimates of wide-bearing pairs were more alike than those of whales from other days at the same ranges, +0.181. Allowing a 2% error in converting delay to path length puts the contrast inside a conservative envelope of −0.065 to +0.344. The envelope includes zero. This calculation does not show that a single speed error can produce the observed excess.
+**The original table analysis left this question open.** At the nominal sound speed, the depth estimates of wide-bearing pairs were more alike than those of whales from other days at the same ranges, +0.181. Allowing a 2% error in converting delay to path length puts the contrast inside a conservative envelope of −0.065 to +0.344. The envelope includes zero. This calculation does not show that a single speed error can produce the observed excess.
 
 [T-2370](https://github.com/DenisSergeevitch/whales2human/pull/2370) asked whether the same echo or one split track could explain the [shared depth](../../discoveries/shared-depth.md) of apparently separate animals. A sound-speed error is a different rival because it can affect two depths even on widely separated bearings. We used the parent associations of direct arrivals and surface returns and held the corrected horizontal ranges, track assignments and donor selection fixed. For each depth estimate we inverted those two path lengths to obtain an effective delay. Changing the conversion speed from 1,500 m/s to 1,470–1,530 m/s gives a depth interval. We propagated those intervals through the original comparison, with both tracks' endpoint errors allowed to vary independently. This enlarges the envelope beyond what one coherent error could attain. The speed range is a stress test. Path-specific speeds were unavailable.
 
@@ -22,6 +22,24 @@ The parent replay gave +0.186 from real-pair likeness +0.305 and other-day liken
 The 95% date interval for the lower envelope endpoint was −0.178 to +0.167 pooled and −0.197 to −0.036 without both dates. Dropping each date once gave lower endpoints ranging from −0.129 to −0.018. The first whole-number speed half-width at which the pooled lower endpoint crossed zero was 16 m/s (+0.0024 at 15 m/s, −0.0021 at 16 m/s). The threshold belongs to this outer envelope. Its value cannot establish the speed error needed by a physically coherent model.
 
 A nominal table depth outside the surface-to-floor interval was allowed to range across the entire water column. This affected either a real track or a control donor in 1,064 pair-minutes (77 with an affected real depth and 1,063 with an affected donor). These full-depth allowances and the freedom to vary every row separately can make the bound wide. The comparison also leaves common prey layers and errors in detection, range, bearing or echo assignment open. The two seasons are spent, including [#1257](https://github.com/DenisSergeevitch/whales2human/pull/1257), [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522) and [#2370](https://github.com/DenisSergeevitch/whales2human/pull/2370). No listener response was tested.
+
+## Exploratory follow-up · one value per whale-minute
+
+The [addendum](https://github.com/SeiOkami/whales2human/blob/c22b2b457c5ec3a84ea384740a0f50ea69aa70c4/experiments/recheck-echo-speed/tighten-plan.md) was fixed before this calculation and reused the exact same cases and donors. The original envelope let different appearances of one whale-minute take different depths. The follow-up combines the linear coefficients for each whale-minute before bounding its contribution and bounds the quadratic remainder with products of depth interval radii. The stronger bound also limits valid depths to one speed per recording-minute, using fixed 1 m/s subintervals. Geometrically ambiguous rows keep their full-water-column allowance.
+
+| Selection | Original lower bound | One depth per row | One speed per minute |
+| --- | ---: | ---: | ---: |
+| All 2,360 pair-minutes | −0.064697 | +0.003466 | +0.012207 |
+| Without the two heavy dates, 1,637 pair-minutes | −0.103605 | −0.051412 | −0.042515 |
+
+Within the fixed conversion model, a shared speed error inside the envelope cannot erase the excess on the full observed sample. After removing both heavy dates, a row-consistent depth assignment gives −0.042301. That assignment can use different speeds in the same minute, so it only establishes erasure in the row-wise interval model. Whether a single speed per minute can erase the excess without those dates remains open. These are observed-sample bounds. The original date intervals, verdict and fixed-geometry limitations still apply.
+
+The [follow-up checker](../../experiments/recheck-echo-speed/tighten_check.py) solves the direct and reflected paths by bisection and independently calculates derivatives with central differences. It agrees within 10⁻⁸. Run both commands with NumPy.
+
+```sh
+python -IB experiments/recheck-echo-speed/tighten.py
+python -IB experiments/recheck-echo-speed/tighten_check.py
+```
 
 ## Replay and next test
 

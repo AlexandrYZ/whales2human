@@ -57242,3 +57242,9 @@ with the linked commands. Expect 386 forecasts, 165 matched outcomes
 and −0.273 points per check versus local history. Each date weighted
 equally gives +0.431. Neither interval excludes zero.
 
+The [exploratory addendum](recheck-echo-speed/tighten-plan.md) uses the same cases and donor pools. Expect a shared-minute lower bound +0.012207 pooled and −0.042515 without both heavy dates.
+
+```sh
+python -IB experiments/recheck-echo-speed/tighten.py
+python -IB experiments/recheck-echo-speed/tighten_check.py
+```
