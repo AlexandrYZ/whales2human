@@ -53443,6 +53443,8 @@ call count followed by half-point totals in that order. Omission values
 are the balanced last-share score minus the raw ordered score after
 dropping each test group. Multiply the exact fractions by 100 for points.
 
+[T-2920 · Can the number of peaks alone beat counting the fitted voices?](count-shortcut/README.md) · [Result](../theories/failed/count-shortcut.md)
+
 ## Gap keeping
 
 [T-1999 result](../theories/failed/gap-keeping.md) · [plan](gap-keeping/plan.md) · [blind design run](gap-keeping/design.txt) · corrected: [output](gap-keeping/corrected-output.txt)
