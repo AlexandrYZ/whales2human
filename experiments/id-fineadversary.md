@@ -25,3 +25,5 @@ python3 -IB experiments/id_fineadversary.py ../inputs
 ```
 
 This reuses [S07](../SOURCES.md#s07-wham-clips) clips and [S01](../SOURCES.md#s01-dominica-dialogues) catalogue labels from Paradise et al., Sharma et al. and the Dominica Sperm Whale Project. One date and a repeated reference pair cannot validate emitter identity or a population error rate. Independent reference recordings and source verification on another encounter would test transfer. @alitsvin with Codex.
+
+[Pulse profile agreement](id-finefusion.md) keeps all three persistent false offers and 11 of 13 correct ones. [Click spectrum agreement](id-finechannel.md) keeps two false offers and eight correct ones. The comparison uses six query clips on one date.

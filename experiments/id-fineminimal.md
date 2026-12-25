@@ -39,3 +39,5 @@ python3 -IB experiments/id_fineminimal_check.py ../inputs
 ```
 
 [Five-way agreement](id-fineconsent.md) keeps three unmixed errors. They survive [all 6,912 joint assignments](id-fineadversary.md). Requiring [two disjoint reference pairs](id-finequorum.md) rejects those queries regardless of sound.
+
+[Pulse profile agreement](id-finefusion.md) keeps all three persistent false offers and 11 of 13 correct ones. [Click spectrum agreement](id-finechannel.md) keeps two false offers and eight correct ones. The comparison uses six query clips on one date.
