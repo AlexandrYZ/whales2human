@@ -38,4 +38,3 @@ edge (+0.183). Keep those post hoc. The questions below remain exploratory.
   +0.10 rule. This broader outcome is a different estimand.
 * Require a second implementation for decisive counts on the broader
   sample. Keep the original verdict unchanged. No new split or inference.
-
