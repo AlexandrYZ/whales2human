@@ -126,6 +126,26 @@ Expect eight tests and first overall row beginning
 `verdict retire`. Errors are in metres. Use the case header for the
 per-call columns and the summary header for the aggregate rows.
 
+## Paired calibration
+
+[T-2941 result](../theories/failed/paired-calibration.md) · [Frozen plan](paired-calibration-plan.md) · [Gulf of California check](paired-calibration-archive.md)
+
+Use the [paired swing download](#paired-swing) with the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external directory D. Hashes checked. Python 3.13.18, NumPy
+2.5.5 and SciPy 1.18.1. No manual matching.
+
+```sh
+python3 -I experiments/test_paired_calibration.py
+python3 -I experiments/paired_calibration.py "$D" > "$D/calibration.txt"
+grep -E '^(scenario |equal_dates |verdict)' "$D/calibration.txt"
+```
+
+Expect six tests, first equal-date errors .090786 and .090331,
+seven reruns and `verdict retire`. The second equal-date line in
+each scenario is the earlier target. Training columns 2 and 3 refer
+to actual and cyclically shifted flags respectively.
+
 ## Vocal preferences
 
 [T-2736 · Returning callers](../theories/current/vocal-preferences.md) · [Plan](vocal-preferences/plan.md) · [Additional checks](vocal-preferences/checks.md)
