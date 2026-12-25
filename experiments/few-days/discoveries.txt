@@ -1,0 +1,7 @@
+The pace of the hour (hour.py)
+C, 15 minutes ahead: +0.30, 19 days, +0.068 to +0.539, one day left out +0.23 to +0.35
+A, heard at once: +0.52, 30 days, +0.282 to +0.751, one day left out +0.43 to +0.56
+The pace off California (california.py)
+1. heard together: +0.53, 10 encounters, +0.250 to +0.807, one left out +0.45 to +0.60
+2. neighbours beyond length: +0.42, 10 encounters, +0.162 to +0.674, one left out +0.34 to +0.46
+3. longer whales click more slowly: +0.36, 10 encounters, +0.034 to +0.686, one left out +0.32 to +0.49

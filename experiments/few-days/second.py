@@ -52,3 +52,21 @@ turns.shared([(turns.read(n), step, lags) for n, step, lags in turns.TABLES])
 units, ratio = kept["units"], kept["make"]
 for name, f in (("ratio", ratio), ("log of the ratio", lambda s: np.log(ratio(s)))):
     print(f"T-2229, first score, {name:22s}", band(lambda k: f([sum(units[u][i] for u in k) for i in range(4)]), sorted(units)))
+
+windows = module("experiments/tempo-agreement-windows/score.py")
+
+
+def by_day(rows, vals, _, records):
+    """step of every day, for the t range"""
+    out = {}
+    for day, _, i, near, far in records:
+        out.setdefault(day, []).append(np.mean([abs(vals[i] - vals[j]) for j in far]) - np.mean([abs(vals[i] - vals[j]) for j in near]))
+    return {d: np.mean(v) for d, v in out.items()}
+
+
+windows.score_contrast = by_day
+for name, load, path in (("S01", windows.load_s01_keep_one, sys.argv[2]), ("S19A", windows.load_s19a_keep_one, sys.argv[1])):
+    steps = windows.analyze_corpus(name, *load(Path(path)))
+    for what in ("W_0_5", "W_5_10", "W_10_15", "W_5_15"):
+        v = steps[what] if what in steps else steps["contrasts"][what]
+        print(f"T-2068, {name:4s} {what[2:].replace('_', ' to '):8s} s against > 15 s  ", band(lambda k: np.mean([v[d] for d in k]), sorted(v)))

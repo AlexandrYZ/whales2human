@@ -59,3 +59,40 @@ voice_reply.py,T-386,95% point of a shuffle −.001 → +.0003,does not count,"T
 s09_3of4_pace_replay_table.py,T-1469,share of made-up sets that pass .002 → 0,does not count,Made-up data
 rubato-consistency/history_check.py,T-34,stops,does not count,"Compares its band with the published one and stops, as it should"
 coda_819_revise.py,T-819,"second question, later dates +.072 → −.103",side result,"Not started by the runner, run by hand. Added after a review"
+opening_pause_invites.py,T-259,95% point of moved cues −.00007 → +.00009,side result,"p .64 as before, the test had failed"
+agreement_scale.py,T-1560,"counts of made-up worlds, NO AGREEMENT 7 → 13 of 40 in one mix",does not count,"Made-up data. The verdict on real calls, upper end below .5, stays: .27 → .30"
+call_memory.py,T-1530,"WEAR +.0004 → −.0003, PULL +.0000 → +.0002",side result,"Both stay not shown, p .09 and .25 decide too"
+call_memory_check.py,T-1530,direct count +.003 → −.003,side result,Added count with the other sign. The page does not claim it
+coda_context.py,T-1111,partner against unheard future −.0008 → +.0027,side result,The test had failed
+pacific-pace/score.py,T-1979,"PASCAL alone +.15 → −.24, development data",side result,"The three rules of the plan hold, one row without a vote and the data used to build the rules cross"
+moves-together/hour.py,T-2097,vertical speed of one recording +.011 → +.000,side result,Stays above 0
+moves-together/review.py,T-2097,one recording less neighbours in time +.01 → .00,side result,"Asked for in the review, no vote"
+instruments/forecast.py,T-2135,"Hatteras 2017, earlier whales −5% → +3% and −.2% → +2.7%",side result,One site in one season. The planned rows of all sites stay
+instruments/after.py,T-2135,single rows of one site or one instrument,side result,Added after the score
+adeon/season_tables.py,T-1522,4 to 12 h apart −.001 → +.007,side result,The planned rows hold
+slow-listeners/steer.py,T-2038,15 to 45 minutes before +.01 → .00,side result,"Control row, stays above 0"
+aeon/aeon.py,T-2022,"one side only +.01 → −.00, 12 to 45 degrees +.02 → −.01",side result,"The planned rows of pace hold, those of course stay not confirmed"
+aeon/sides.py,T-2022,12 to 25 degrees +.06 → −.01,side result,No vote. Near whales hold in both years
+aeon/after.py,T-2022,names of temporary files,does not count,No number changes its side
+aeon/inner.py,T-2022,"opposite sides +.03 → −.17, 12 to 45 degrees +.04 → −.00, a subset of 4 weeks",side result,The planned course holds and pace stays not confirmed
+aeon/inner_after.py,T-2022,45 degrees or more +.04 → +.00,side result,Added after the score
+adeon/pace.py,T-1978,"12 to 45 degrees +.02 → +.00, 95% point of other days",side result,The planned rows of tests 2 and 3 hold
+adeon/pace_after.py,T-1978,depths 200 to 900 m apart +.03 → +.00,side result,Added after the score
+adeon/length.py,T-1978,both spacings short +.01 → +.00,side result,Development data
+adeon/far_after.py,T-1976,days used by an earlier study +.07 → +.00,side result,Added after the score
+adeon/far_first_after.py,T-1976,20 to 30 degrees apart +.05 → −.06,side result,Added after the score. The page quotes it
+adeon/far_first_review.py,T-1976,"24 to 72 h, 4 days, .00 → +.04",side result,Added in the review
+adeon/far_tilts.py,T-1976,95% point of whales of other days +.24 → +.39,does not count,"A percentile of shuffled whales, not a band from redrawn days"
+adeon/tide.py,T-1977,"11.4 to 13.4 h, 4 runs of days, −.043 → +.025",side result,One lag of many
+crowd-pace/crowd.py,T-2564,three others or more −.0 → +.1,side result,No vote. The planned rows hold
+crowd-pace/even.py,T-2564,nobody else at the same time +.7 → +1.1,side result,Crossed 0 as published
+gulf-pace/more.py,T-2560,5 minutes ahead on 9 new days +.01 → −.17,side result,"No vote. The rules on the new hours hold, the new days had no vote on C"
+gulf-pace/selves.py,T-2560,"itself and companion where angles never cross +.03 → −.03, +.06 → +.01",side result,A subset of 11 days. The page quotes it
+gulf-pace/atlantic.py,T-2560,"Blake Escarpment, itself +.18 → −.08, 7 days",side result,The page says may be so
+gulf-pace/day.py,T-2560,evening against day +0% → +1%,side result,Stays not confirmed
+gulf-pace/breaks.py,T-2560,rule C on whales heard for 12 and 16 minutes +.05 → −.01,side result,Subsets. Rule C itself holds
+gulf-pace/heard.py,T-2560,rule C with lost clicks +.01 → −.02,side result,A subset of 14 days. Rule C itself holds
+gulf-pace/after.py,T-2560,rule C without the heaviest day +.02 → −.01,side result,Leaving out each day in turn gives +.07 to +.54 for all days
+gulf-pace/dolphins.py,T-2560,rule C on even tracks only +.02 → −.00,side result,A check of the page. Rule C itself holds
+tempo-agreement-windows/score.py,T-2068,"5 to 15 s on S19A +.0027 → −.0011, 5 to 10 s +.0004 → −.0064, 10 to 15 s +.0007 → −.0027",changes,Planned verdict: BROAD_15S_LOCAL → INCONCLUSIVE. It asks for a lower end above 0 on both tables. The shuffles (p .005) and the other table stay
+tempo-agreement-windows/check.py,T-2068,stops,does not count,"Compares its band with the published one and stops, as it should"

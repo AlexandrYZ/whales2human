@@ -1,7 +1,7 @@
 """Which published commands say something else when bands from few redrawn units are made fairer?
 
   python3 audit.py run INPUTS WORK [PART ...]    run every command that may take such a band, as published (0) and with wider.py (1)
-  python3 audit.py table WORK [OUT.csv]          sort the commands
+  python3 audit.py table WORK[,WORK2] [OUT.csv]   sort the commands, the best run of each if there are several folders
   python3 audit.py show WORK PART                the lines in which a verdict word or a sign changes, or a number crosses 1
 
 Start it in the root of a checkout of main that holds experiments/fault-audit (#2032 by @sergey-nechaev), whose reading and fenced running of
@@ -184,19 +184,22 @@ def crossings(a, b):
 
 
 def results(work):
-    rows = {}
-    for f in sorted((Path(work) / "runs").glob("*.json")):
+    """The best run of every command. WORK may be several folders, joined by commas."""
+    rows, stopped = {}, ("error", "input missing", "too slow")
+    for f in [f for w in str(work).split(",") for f in sorted((Path(w) / "runs").glob("*.json"))]:
         block = json.loads(f.read_text())
         for n, s in enumerate(block["steps"]):
             a = block["passes"]["0"][n]
             b = block["passes"].get("1", block["passes"]["0"])[n]
             key = s["program"], a["args"]
-            if s["id"] is None or key in rows and rows[key]["result"] not in ("error", "input missing", "no such band"):
+            if s["id"] is None or key in rows and rows[key]["result"] not in (*stopped, "no such band"):
                 continue
             found = crossings(a, b) if a["code"] == b["code"] == 0 else []
             order = [k for k in ("word", "sign", "one", "length", "moved") if any(k == x[0] for x in found)]
-            result = ("too slow" if a["code"] == "time" else "input missing" if a["code"] == "stdin" or re.search(r"No such file|FileNotFound|input missing", a["err"]) and a["code"]
+            result = ("too slow" if "time" in (a["code"], b["code"]) else "input missing" if a["code"] == "stdin" or re.search(r"No such file|FileNotFound|input missing", a["err"]) and a["code"]
                       else "error" if a["code"] else "no such band" if not few(a) else "stops" if b["code"] else order[0] if order else "same")
+            if key in rows and (result in stopped) and not (result == "too slow" and rows[key]["result"] in stopped):
+                continue
             rows[key] = dict(page=block["page"], program=s["program"], arguments=a["args"], sec=a["sec"], units=" ".join(map(str, few(a))), result=result, found=found, error=a["err"][-200:])
     return list(rows.values())
 

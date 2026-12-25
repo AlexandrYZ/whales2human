@@ -69,3 +69,12 @@ The recount of #2742, which is open and not part of the audit. Four blocks of ou
 - **About 50 commands expect to be started in the folder of their program.** The runner now does that when a missing file lies there.
 
 Commands, seeds, the fairer band, the sieve, the three answers and the second check stay as they are. Programs behind the README table are read first. **Expectation:** again 3% of the programs or fewer change a planned verdict. For the discoveries I expect none, because most of them come from many days.
+
+## Added after the second pass
+
+*25 December 2026, 03:15 Moscow time.*
+
+- **The expectation held for the discoveries and nearly for the rest:** one more study changes its planned verdict, T-2068. It was one of the slow ones. With it, 9 of 278 programs change, 3%.
+- **Slow programs whose band is not known came last.** 188 of them are not in the counts of the page.
+- **The second check now has the t distribution for T-2068**, and leaves out each day or encounter for the two discoveries whose lower ends lie nearest to 0 or that rest on ten encounters ([hour.py](hour.py), [california.py](california.py)). This was decided after their fairer bands were known.
+- **A command that finishes with the usual band but runs out of time with the fairer one** is now counted as too slow and not as stopped.
