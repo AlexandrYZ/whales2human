@@ -251,7 +251,9 @@ def cutoff(old, data, rows):
             mutated.append(replace(tag, marks=marks, samples=after))
         original_x, original_cue = old.inputs(a, b, u, t)
         new_x, new_cue = old.inputs(mutated[0], mutated[1], u, t)
-        assert original_cue == new_cue and original_x == new_x
+        assert original_cue == new_cue, (r.key, original_cue, new_cue)
+        np.testing.assert_allclose(original_x, new_x, atol=1e-12, rtol=0,
+                                   err_msg=f"Cutoff change: {r.key}")
         tested.add(r.raw.b)
     return len(tested)
 
@@ -262,9 +264,9 @@ def verify(old, data):
     second = {name: apply(old, *entry) for name, entry in data.items()}
     for key in whole:
         np.testing.assert_allclose(whole[key].samples, second[key].samples, atol=1e-12, rtol=0)
+    cutoff_count = cutoff(old, data, reconstruct(old, data, whole, 0)[1])
     report_1, cases_1, coverage_1 = analyze(old, data, whole, reconstruct, fit)
     report_2, cases_2, coverage_2 = analyze(old, data, second, separate, nearest)
-    cutoff_count = cutoff(old, data, reconstruct(old, data, whole, 0)[1])
     per_clock = {}
     for clock in CLOCKS:
         raw1, _, _ = reconstruct(old, data, whole, clock)
