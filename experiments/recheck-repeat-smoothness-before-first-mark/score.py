@@ -82,7 +82,7 @@ def load(paths):
     records = {tag: [] for tag in tags}
     with open(paths[0], newline='', encoding='utf-8-sig') as source:
         for i, row in enumerate(csv.DictReader(source), 2):
-            tag = row['Tag'][5:]
+            tag = row['Tag'].removeprefix('sw')
             if tag not in records:
                 continue
             count = int(row['nClicks'])
@@ -97,6 +97,8 @@ def load(paths):
                 role = 'B'
             start = float(row['TsTo'])
             records[tag].append(Mark(i, tag, start, start + sum(gaps), gaps, role))
+    if not all(records.values()):
+        raise ValueError('Missing one or more pinned annotation tags')
     signals = {}
     for tag, path in zip(tags, paths[1:]):
         mat = loadmat(path, squeeze_me=True, variable_names=['p', 'A', 'fs'])
