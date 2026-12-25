@@ -35571,6 +35571,15 @@ New tables hold the directions of the whales that hunt in each recording ([2022]
 
 **From the audio:** [`slow.py`](slow-listeners/slow.py) makes the clicks as described [above](#slow-clicks-and-hunting-whales), then `python3 hours.py table "$D/2022" 2022`. Slow clicks planted in crowds: `python3 audience.py plant "$D/2022" 2022`, 90% found ([other seasons](slow-audience/audience-planted.txt)). No step needs a manual decision.
 
+**Slow clicks added to the sound**, [plan](slow-audience/in-sound-plan.md). From the [published table](slow-audience/in-sound.csv.gz) of 12,474 rows, a minute with numpy:
+
+```sh
+cd experiments/slow-audience
+python3 in_sound.py score .
+```
+
+Expect "corrected for it x1.00 (0.86 to 1.18)" and "NO AUDIENCE EFFECT, AS PUBLISHED" ([output](slow-audience/in-sound.txt)). To add the rows anew, `waves` and `run` of the same program need the sound of the 1,905 recordings. Their SHA-256: 704 in [`slow-listeners`](slow-listeners/sha256.csv), 1,201 [here](slow-audience/in-sound-sha256.csv), made by `in_sound_sha256.py`.
+
 ## Slow clicks in company
 
 [Page](../discoveries/slow-click-company.md) and [plan](slow-per-whale/plan.md). **Without the audio**, about three minutes with Python 3.12, numpy and matplotlib. The tables are those of the two sections on slow clicks above.
