@@ -62,7 +62,7 @@ Two measures, printed by `--chance`. The first asks how often a number is found 
 
 | | Found on a file of another line | Still found with the last digit raised by one |
 | --- | ---: | ---: |
-| Numbers of one or two digits, such as 7, 36% or 0.05 | 4,143 of 8,571 (48%) | 167 of 247 (68%) |
+| Numbers of one or two digits, such as 7, 36% or 0.05 | 4,144 of 8,571 (48%) | 167 of 247 (68%) |
 | Numbers of three digits or more, such as 254 or 2.54 | 770 of 4,788 (16%) | 44 of 147 (30%) |
 
 So with its last digit raised by one, more than half of the numbers would still pass, 211 of 394. A found number of one or two digits says next to nothing. A longer one is some evidence that the link is right. Before #2737 the last column was 64% and 21%.
@@ -74,11 +74,12 @@ So with its last digit raised by one, more than half of the numbers would still 
 - **A line** is one line of the file: a paragraph, a table row or a list item. Fenced code is left out, and so is text between backticks. A fenced block ends as Markdown ends it: on a fence of the same character, at least as long as the opening one, with nothing after it. A second ` ```sh ` inside an open block is code.
 - **A linked file** is a link on that line to a file inside the repository, with any ending. The whole file counts, not only the part under the heading named. Links to addresses with a scheme and to the guide itself are passed over and not counted.
 - **A link that does not lead where it says** goes to a missing file, to a file outside the repository or to a heading that the page does not have. It is listed and counts for `--strict`. A missing file and a file outside are not read. A page with a wrong heading is read.
-- **A link that is not read** goes to a folder, to a file that is not text, such as a picture, or to a file over 5 MB. It leads where it says, so it is counted apart, listed only with `--all` and does not count for `--strict`.
-- **A ledger is not used:** a file with more than 1,000 different numbers. Among the 135 files these guides link, two are over it (`experiments/README.md` with 11,764 and `SOURCES.md` with 1,420). The next has 446.
+- **A link that is not read** goes to a folder, to a file that is not text, such as a picture, to a picture in `.svg`, or to a file over 5 MB. It leads where it says, so it is counted apart, listed only with `--all` and does not count for `--strict`.
+- **A ledger is not used:** a file with more than 1,000 different numbers. Among the 135 files these guides link, two are over it (`experiments/README.md` with 11,764 and `SOURCES.md` with 1,422). The next has 446.
 - **A number** is written with digits, with or without sign, thousands commas, decimals and %. A dash or hyphen between two numbers makes a range of two numbers. The words of a link count, its address does not.
 - **Not a number:** digits inside a word or an ID (`T-1402`, `sw14_119a`, `#2704`, `091a`, `2nd`), a longer dotted number (`3.11.1`), digits joined by a colon, which is a time of day (`14:36:04`) or a ratio (`3:1`), a date written `2026-12-24` and the mark of a numbered list.
-- **On a linked file** the same two rules hold, with three differences. Code counts, fenced or between backticks: on a study page it is often the evidence itself. The mark of a numbered list is left out only on a Markdown page and only outside fenced code. In a `.csv` file a comma separates cells, so `87,254` is 87 and 254, and a quoted cell `"1,944"` is one number. In every other file a comma between digits groups thousands.
+- **The mark of a numbered list** is digits, a dot or a bracket and a space at the start of a line, where Markdown would begin a list item: at the start of the file, after an empty line, a heading or a fenced block, when the number is 1, or when it is the next number of a numbered list that is open at the same indentation. A list stays open until a heading, or until a line that starts at the margin after an empty line and is no item. Anywhere else such digits are a number: a sentence that wraps before `1390) are joined` keeps its 1390.
+- **On a linked file** the same three rules hold, with three differences. Code counts, fenced or between backticks: on a study page it is often the evidence itself. The mark of a numbered list is left out only on a Markdown page and only outside fenced code. In a `.csv` file a comma separates cells, so `87,254` is 87 and 254, and a quoted cell `"1,944"` is one number. In every other file a comma between digits groups thousands.
 - **Not looked up:** a whole number from 1900 to 2099 without comma, sign or %, taken for a year, and a whole number from 1 to 31 next to the name of a month.
 - **Found** means the same value is on a linked file of the line. Sign and % are ignored and 8.0 equals 8, so +8.0% is found where the page says 8.
 - **Found rounded** means the file has a longer number that rounds to it, half up or half to even. Only a number written with decimals can be a rounded one: 0.03 for 0.0312, never 7 for 6.58.
@@ -98,18 +99,19 @@ So with its last digit raised by one, more than half of the numbers would still 
 - [The tests](test_check_guide_numbers.py) build a made-up guide with cases for the rules above and a file outside the folder, which must not be read. They hold a count by hand of what `--chance` must find there, and they compare every file of the made-up folders before and after the runs.
 - `count.py` reports no missing number on the movement guide after leaving out two lines by hand. This tool agrees: its three are on one of those lines.
 - The 25 rounded numbers were printed beside the longer numbers they match, for example 40.4 beside 40.42 and 0.00002 beside 0.000018. We did not check that each pair is the same quantity.
-- No second program checked the tool, and no person other than its owner read it. The seventeen numbers were read by the agent that wrote it. A review by other agents found the faults below.
+- No second program checked the tool, and its only reviewers so far were agents. The seventeen numbers were read by the agent that wrote it. The reviewing agents found the faults below.
 
 ## Changed after review, 25 December
 
-Four reviewing agents read the first version (three on Claude Opus 5.6, one on GPT-6.2, run with revmux). They found two wrong results on pages outside the five guides and smaller faults. All are corrected here. The counts of the five guides are the same before and after, except 4,146 of 8,571 in the table above, which is now 4,143.
+Four reviewing agents read the first version (three on Claude Opus 5.6, one on GPT-6.2, run with revmux). They found two wrong results on pages outside the five guides and smaller faults. Two agents then read the corrections and found one fault more, the pictures in `.svg` below. All are corrected here. The counts of the five guides are the same before and after, except 4,146 of 8,571 in the table above, which is now 4,144.
 
 | What was wrong | Now |
 | --- | --- |
 | A working link to a folder, a picture or a file over 5 MB was listed as not leading where it says, and `--strict` failed on it. Example: the picture on line 7 of [shared depth](../discoveries/shared-depth.md). | Such a link is counted apart as not read. |
 | In a linked `.csv` file two cells side by side were read as one number with a thousands comma. So 28,329 and 21,433 on line 71 of [drifting posture](../discoveries/drifting-posture.md) were called not found, though both stand in the linked `nose.csv`. | A comma separates cells there. |
 | A second ` ```sh ` inside an open block was taken for its end. After such a block in `experiments/README.md` the headings were lost, and links to four of them were called wrong, for example on line 12 of [companion-done.md](../theories/current/companion-done.md). | A block ends as Markdown ends it. |
-| The marks of a numbered list on a linked page counted as its numbers. | They are left out. This is the change from 4,146 to 4,143. |
+| The marks of a numbered list on a linked page counted as its numbers. In the guide every number at the start of a line was dropped as a mark, also where a sentence only wraps there. | A mark is left out where a list item begins, in the guide and on a linked page, and nowhere else. This is the change from 4,146 to 4,144. |
+| A picture in `.svg` is text, so it was read like a page. The three numbers in the words of the picture on line 9 of [air-gun-beat.md](../theories/current/air-gun-beat.md) were looked up among its coordinates and called not found. | An `.svg` file is a picture and is not read. |
 | Only the first three other files with a missing number were named, without a word that more exist. For 1.40 and 0.76 of joint starts, line 18, the page that holds them, `may-join.md`, was not among the three. Eleven of the seventeen lists were cut. | The cut is said, and a file with more of the line's missing numbers comes first. |
 | If the index table had lost its form, the tool reported "0 pages" and ended as if all were well. | It stops with exit 2. |
 | This page said that more than half of all slips of one digit would pass. Only one slip for each number was tried. | The sentence says what was tried, with the recount for two other slips. |

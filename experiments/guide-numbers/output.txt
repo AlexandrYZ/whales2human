@@ -37,7 +37,7 @@ theories/current/listener-map.md
   9 links to files and folders here: 0 do not lead where they say, 0 lead to a folder or to a file that is not read, 1 lead to a file with more than 1000 different numbers, which is not used
 
 What a found number is worth
-  numbers of one or two digits: on a file linked on another line of the guide 4143 of 8571 (48%); still found with the last digit raised by one 167 of 247 (68%)
+  numbers of one or two digits: on a file linked on another line of the guide 4144 of 8571 (48%); still found with the last digit raised by one 167 of 247 (68%)
   numbers of three digits or more: on a file linked on another line of the guide 770 of 4788 (16%); still found with the last digit raised by one 44 of 147 (30%)
 
 5 pages, 17 numbers or links to look at by hand.

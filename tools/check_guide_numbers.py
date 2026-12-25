@@ -43,7 +43,7 @@ FENCE = re.compile(r"^\s*(`{3,}|~{3,})(.*)$")
 CODE = re.compile(r"`[^`]*`")
 LINK = re.compile(r"!?\[((?:[^\[\]]|\[[^\]]*\])*)\]\(\s*<?([^)\s>]*)>?(?:\s+\"[^\"]*\")?\s*\)")
 BARE_URL = re.compile(r"https?://[^\s)>\]]+")
-LIST_MARK = re.compile(r"^\s*\d+[.)]\s")
+LIST_MARK = re.compile(r"^(\s*)(\d+)[.)]\s")
 TABLE_ROW = re.compile(r"^ {0,3}\|")
 # A number: optional sign, digits with optional thousands commas or a decimal part, optional %.
 # Not inside a word, an ID (T-1402, sw14_119a, #2704), a longer dotted number (3.11.1)
@@ -110,6 +110,38 @@ def marked(text: str):
             yield line, "text"
 
 
+def unlisted(text: str):
+    """The lines of marked(), each text line without the mark of a numbered list.
+
+    "12. " at the start of a line is a mark only where Markdown would begin a list item:
+    at the start of the file, after an empty line, a heading or a fenced block; when the
+    number is 1; or when it is the next number of a numbered list that is open at the same
+    indentation. A list stays open until a heading, or until a line that starts at the margin
+    after an empty line and is no item. Anywhere else the digits are a number of the text:
+    a sentence that wraps before "1390) are joined" keeps its 1390.
+    """
+    fresh = True  # nothing, an empty line, a heading or a fenced block stands before this line
+    open_lists: dict[int, int] = {}  # indentation of an open numbered list -> its next number
+    for line, kind in marked(text):
+        if kind != "text" or not line.strip():
+            fresh = True
+            yield line, kind
+            continue
+        m = LIST_MARK.match(line)
+        if m and (fresh or int(m.group(2)) == 1 or open_lists.get(len(m.group(1))) == int(m.group(2))):
+            indent = len(m.group(1))
+            open_lists = {at: number for at, number in open_lists.items() if at < indent}
+            open_lists[indent] = int(m.group(2)) + 1
+            fresh = False
+            yield line[m.end():], kind
+            continue
+        heading = bool(HEADING.match(line))
+        if heading or (fresh and not line[0].isspace()):
+            open_lists = {}
+        fresh = heading
+        yield line, kind
+
+
 def slug(heading: str) -> str:
     """The anchor GitHub gives a heading."""
     heading = LINK.sub(lambda m: m.group(1), heading)
@@ -132,14 +164,14 @@ def anchors(text: str) -> set[str]:
 
 def source_text(path: Path, text: str) -> str:
     """The text of a linked file as it is searched for numbers."""
-    if path.suffix == ".csv":
+    if path.suffix.lower() == ".csv":
         # A comma separates cells there, it does not group thousands: 87,254 is 87 and 254.
         # A quoted cell such as "1,944" stays one number.
         text = "\n".join(" ".join(row) for row in csv.reader(io.StringIO(text, newline="")))
-    if path.suffix == ".md":
+    if path.suffix.lower() == ".md":
         # The mark of a numbered list is not a number, as in the guide. Code stays: a value
         # in a code block or between backticks of a study page is often the evidence itself.
-        text = "\n".join(LIST_MARK.sub("", line) if kind == "text" else line for line, kind in marked(text))
+        text = "\n".join(line for line, _ in unlisted(text))
     # Numbers inside addresses are no evidence: pull/2708 is not a count.
     return BARE_URL.sub(" ", LINK.sub(lambda m: f" {m.group(1)} ", text))
 
@@ -164,6 +196,9 @@ class Sources:
             return UNREAD, "a folder", set(), set()
         if not path.is_file():
             return BROKEN, "no such file", set(), set()
+        if path.suffix.lower() == ".svg":
+            # Text, but a picture: its coordinates and font sizes are no numbers of a study.
+            return UNREAD, "a picture", set(), set()
         if path.stat().st_size > MAX_BYTES:
             return UNREAD, "too large to read", set(), set()
         try:
@@ -171,7 +206,7 @@ class Sources:
         except UnicodeDecodeError:
             return UNREAD, "not text", set(), set()
         values = {abs(n["value"]) for n in numbers(source_text(path, text))}
-        return "", "", values, anchors(text) if path.suffix == ".md" else set()
+        return "", "", values, anchors(text) if path.suffix.lower() == ".md" else set()
 
     def values(self, path: Path) -> set[Decimal]:
         return self.load(path)[2]
@@ -210,7 +245,7 @@ def check_page(page: Path, sources: Sources) -> dict:
     per_line: list[tuple[int, list[dict], list[Path]]] = []
     looked: list[tuple[dict, list[Path]]] = []
     linked_anywhere: dict[Path, int] = {}
-    for lineno, (raw, kind) in enumerate(marked(page.read_text(encoding="utf-8")), 1):
+    for lineno, (raw, kind) in enumerate(unlisted(page.read_text(encoding="utf-8")), 1):
         if kind != "text" or not raw.strip():
             continue
         line = CODE.sub(" ", raw)
@@ -225,7 +260,7 @@ def check_page(page: Path, sources: Sources) -> dict:
                 continue
             counts["links"] += 1
             state, why, _, heads = sources.load(target)
-            if not state and fragment and target.suffix == ".md" and fragment.lower() not in heads:
+            if not state and fragment and target.suffix.lower() == ".md" and fragment.lower() not in heads:
                 # The file itself was read, so its numbers still count below.
                 counts["bad_links"] += 1
                 findings.append({"line": lineno, "kind": "link", "text": address, "why": f"no heading #{fragment}"})
@@ -243,8 +278,8 @@ def check_page(page: Path, sources: Sources) -> dict:
             if target not in targets:
                 targets.append(target)
             linked_anywhere.setdefault(target, lineno)
-        # The words of a link stay, its address goes. A leading "1. " is a list mark.
-        shown = BARE_URL.sub(" ", LINK.sub(lambda m: f" {m.group(1)} ", LIST_MARK.sub("", line)))
+        # The words of a link stay, its address goes. The mark of a numbered list is gone already.
+        shown = BARE_URL.sub(" ", LINK.sub(lambda m: f" {m.group(1)} ", line))
         per_line.append((lineno, numbers(shown), targets))
 
     for lineno, found, targets in per_line:

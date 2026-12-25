@@ -35,14 +35,27 @@ A second heading of the same name.
 <a name="old-name"></a>
 """
 
-# The marks of the numbered list are no values of this page. Its code is: the 0.25 between
-# backticks, the 77 in the block and the 9 that begins a line of the block.
+# The marks of the numbered lists are no values of this page: 1 to 3, also after a line that
+# wraps, and the 1 and 2 of the list inside the first item. A number that begins a wrapped line
+# of prose is one: 1390 and 293, and the 4 after the paragraph that ended the list.
+# Its code counts: the 0.25 between backticks, the 77 in the block and the 9 that begins a line there.
 OTHER = """# T-2 · Another study
 
 Here 12 of 40 cases, and 0.5 s, with `0.25` between backticks.
 
-1. A first point.
+The clips 1204 to 1422 (no
+  1390) are joined, and the score worsened
+293. M and R each missed one.
+
+1. A first point that wraps
+   onto a second line.
+   1. A point inside the first.
+   2. Another one inside.
 2. A second point.
+3. A third point.
+
+A later paragraph ends the list, so the count
+4. is a number here.
 
 ```
 77 in a block
@@ -85,7 +98,7 @@ Written 24 December 2026 on the tags of 2014\u20132016, see [the study](pages/st
 Tag sw14_119a, track T-1402, version 3.11.1 and [a run](https://example.org/runs/555) gave 41%, [by hand](pages/study.md#by-hand).
 Outside: [far](../../outside.md) says 8.
 
-Folder [here](pages/) and picture ![chart](pages/chart.png) and big [dump](pages/big.txt) with 6 whales.
+Folder [here](pages/) and picture ![chart](pages/chart.png), drawing ![sketch](pages/sketch.svg) and big [dump](pages/big.txt) with 6 whales.
 Itself: [this guide](guide.md) and [top](#a-guide) say 4.
 Table file: [cells](pages/cells.csv) has 87 and 254 and 1,944 but not 87,254.
 Lists: [T-2](pages/other.md) has 2 points, 77 in a block and 12 cases.
@@ -100,6 +113,9 @@ After the block: [T-1](pages/study.md#old-name) found 87.
 Odds of 3:1 at 14:36 for [T-1](pages/study.md).
 Hints: [a](pages/h2.md), [b](pages/h3.md), [c](pages/h1.md) and [d](pages/h4.md).
 Lost: [T-2](pages/other.md) had 909 and 808.
+
+A line of the guide that wraps before its number
+1390. So that number is no list mark.
 """
 
 # What a found number is worth on the made-up guide, counted by hand from the texts above.
@@ -126,12 +142,13 @@ def build(root: Path) -> Path:
     for name, text in HINTS.items():
         (pages / name).write_text(text, encoding="utf-8")
     (pages / "chart.png").write_bytes(b"\x89PNG\r\n\x1a\n\xff\xfe")  # not text
+    (pages / "sketch.svg").write_text('<svg><text x="6" y="87">6 whales</text></svg>\n', encoding="utf-8")  # text, but a picture
     (pages / "big.txt").write_bytes(b"6 " * (cgn.MAX_BYTES // 2 + 1))  # over the limit; holds the 6 of line 23
     guide = root / "guides" / "guide.md"
     guide.write_text(GUIDE, encoding="utf-8")
     # A page with nothing to look at: its folder and its picture are there, only not read.
     (root / "guides" / "clean.md").write_text(
-        "[T-1](pages/study.md#the-result) found 87 of 254. See [the folder](pages/) and ![chart](pages/chart.png).\n", encoding="utf-8")
+        "[T-1](pages/study.md#the-result) found 87 of 254. See [the folder](pages/), ![chart](pages/chart.png) and ![sketch](pages/sketch.svg).\n", encoding="utf-8")
     return guide
 
 
@@ -192,6 +209,12 @@ def main() -> None:
     assert fenced == {"after-it", "after-the-long-one", "after-the-tildes"}, fenced
     kinds = [kind for _, kind in cgn.marked("a\n```sh\nb\n```sh\nc\n```\nd")]
     assert kinds == ["text", "fence", "code", "code", "code", "fence", "text"], kinds
+    # The mark of a numbered list goes only where a list item begins: at the start, after a heading
+    # or a fenced block, with the number 1, or as the next number of an open list. A heading ends a list.
+    lines = [line for line, _ in cgn.unlisted("5. first of the file\nprose that wraps\n1390) kept\n## Steps\n7. after a heading\n"
+                                              "```\n9. code\n```\n30. after a block\n1. one\n## Next\n  indented\n2. kept too")]
+    assert lines == ["first of the file", "prose that wraps", "1390) kept", "## Steps", "after a heading",
+                     "```", "9. code", "```", "after a block", "one", "## Next", "  indented", "2. kept too"], lines
 
     with tempfile.TemporaryDirectory() as tmp:
         top = Path(tmp).resolve()
@@ -222,13 +245,15 @@ def main() -> None:
         whys = {f["text"]: f["why"] for f in result["findings"] if f["kind"] == "link"}
         assert whys == {"pages/other.md#no-such-heading": "no heading #no-such-heading",
                         "pages/missing.md": "no such file", "../../outside.md": "outside the repository"}, whys
-        # A link that leads where it says but is not read: a folder, a picture, a file over the limit.
+        # A link that leads where it says but is not read: a folder, two pictures, a file over the limit.
         unread = {f["text"]: f["why"] for f in result["findings"] if f["kind"] == "unread"}
-        assert unread == {"pages/": "a folder", "pages/chart.png": "not text", "pages/big.txt": "too large to read"}, unread
+        assert unread == {"pages/": "a folder", "pages/chart.png": "not text", "pages/sketch.svg": "a picture",
+                          "pages/big.txt": "too large to read"}, unread
         # Neither kind is read, and neither are a ledger and the guide itself,
         # so the numbers beside them have no linked file.
-        assert by_kind["unlinked"] == [(11, "5"), (11, "9"), (12, "5001"), (14, "3"), (21, "8"), (23, "6"), (24, "4")], by_kind["unlinked"]
-        assert (c["links"], c["bad_links"], c["unread"], c["ledgers"]) == (23, 3, 3, 1), c
+        # Line 14 begins a list item, so its "1." is a mark. Line 40 continues a sentence, so its 1390 is a number.
+        assert by_kind["unlinked"] == [(11, "5"), (11, "9"), (12, "5001"), (14, "3"), (21, "8"), (23, "6"), (24, "4"), (40, "1390")], by_kind["unlinked"]
+        assert (c["links"], c["bad_links"], c["unread"], c["ledgers"]) == (24, 3, 4, 1), c
         assert c["dates"] == 4 and c["lines"] == 9, c
         assert c["looked_up"] == c["exact"] + c["rounded"] + c["missing"] == 26, c
         assert (c["exact"], c["rounded"], c["missing"]) == (16, 2, 8), c
@@ -236,7 +261,7 @@ def main() -> None:
         assert not any(line == 10 for line, _ in by_kind["missing"])
         # What a linked file holds: cells of a table file, code, no list marks of a page, no addresses.
         assert sources.values(pages / "cells.csv") == {Decimal(n) for n in (87, 254, 1944, 2546, 88, 255)}
-        assert sources.values(pages / "other.md") == {Decimal(n) for n in ("12", "40", "0.5", "0.25", "77", "9")}
+        assert sources.values(pages / "other.md") == {Decimal(n) for n in ("12", "40", "0.5", "0.25", "1204", "1422", "1390", "293", "4", "77", "9")}
         assert sources.values(pages / "notes.txt") == {Decimal(n) for n in (1, 1200, 87254, 2)}
         assert not {Decimal(77), Decimal(4321)} & sources.values(pages / "study.md")
         # The block of lines 28 to 32 is one block: its 222 is not looked up, the 87 after it is.
@@ -264,7 +289,7 @@ def main() -> None:
                                   capture_output=True, text=True, check=False, cwd=elsewhere)
         plain = run(str(guide))
         assert plain.returncode == 0 and "16 found, 2 found rounded, 8 not found" in plain.stdout, plain.stdout + plain.stderr
-        assert "3 do not lead where they say, 3 lead to a folder or to a file that is not read, 1 lead to a file with more" in plain.stdout, plain.stdout
+        assert "3 do not lead where they say, 4 lead to a folder or to a file that is not read, 1 lead to a file with more" in plain.stdout, plain.stdout
         assert "11 numbers or links to look at by hand" in plain.stdout, plain.stdout
         assert "line 9: 88 not on guides/pages/study.md  (but on guides/pages/cells.csv, linked on line 25)" in plain.stdout, plain.stdout
         assert "; and 1 more)" in plain.stdout, plain.stdout
@@ -276,9 +301,9 @@ def main() -> None:
         assert "numbers of three digits or more: on a file linked on another line of the guide 11 of 72 (15%); still found with the last digit raised by one 1 of 12 (8%)" in worth, worth
         assert run(str(guide), "--strict").returncode == 1
         assert run(str(root / "nothing.md")).returncode == 2
-        # A folder and a picture are no reason to fail: they lead where they say.
+        # A folder and two pictures are no reason to fail: they lead where they say.
         clean = run(str(root / "guides" / "clean.md"), "--strict")
-        assert clean.returncode == 0 and "0 do not lead where they say, 2 lead to a folder or to a file that is not read" in clean.stdout, clean.stdout
+        assert clean.returncode == 0 and "0 do not lead where they say, 3 lead to a folder or to a file that is not read" in clean.stdout, clean.stdout
 
         # 8. The default pages come from the table under the index heading, also when its rows are indented.
         assert [p.name for p in cgn.default_pages(root)] == ["one-summary.md", "two-map.md"]
