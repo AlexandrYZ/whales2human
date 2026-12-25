@@ -9,7 +9,7 @@
 | Job | With the echoes left in | With the echoes named or taken out | The rule | In plain words |
 | --- | --- | --- | --- | --- |
 | **Who is calling?** 34 pairs of overlapping calls, Pacific | two whales in every pair | one call heard twice in 19 of 34, .56 (.38 to .74) | **held** | more than half of the "second whales" are not there |
-| **How far away is the whale?** 828 whales, Gulf | the click itself does not tell | the distance by the echo goes with the loss of high tones, −.77 (−.82 to −.70) | **held** | one microphone tells roughly how far away a whale is |
+| **How far away is the whale?** 828 whales, Gulf | the click itself does not tell | the distance by the echo goes with the loss of high tones, −.77 (−.82 to −.70) | **held** | one microphone tells roughly how far away a whale is, tested up to 3 km |
 | **How long is it?** 561 whales, Gulf | two readings of a whale agree for 60 of 100 | for 63 of 100, +3.0 (+.9 to +5.3) | **held** | a small gain: 3 more whales in 100 are read right |
 | the same: does it pay to know the ground? | with the wrong ground 63 of 100 | with the right one 63, +.1 (−2.4 to +2.6) | undecided | no gain seen. The echo gives itself away by moving, whatever the ground |
 | **How deep is it?** 707 whales, Gulf | a guess, 430 m for all | higher whales sound nearer, −.16 (−.27 to −.06) | **held** | better than chance, far too rough for a single whale |
@@ -85,6 +85,8 @@ The second pulse inside a click tells the length of a whale. Nobody has measured
 *All 828 whales with three minutes or more.*
 
 Sea water swallows high tones, more on a longer way. So the water is the judge. **Rule 3, held.** With the surface echo alone, and every whale taken to be 430 m deep, the high tones fade with the distance, −.77 (−.82 to −.70). −1 would be perfect order, the plan asked for the whole interval below −.5.
+
+**It is right in km too, as far as the water can judge.** Up to 2 km the tones fall by 4.8 dB per km (3.9 to 5.6), and sea water takes 4.9 to 5.4 ([scale.py](../experiments/distil-echoes/scale.py), written after the count). Beyond 3 km the highest tones are lost in the noise, so there nothing is tested.
 
 **The dots off the line,** 48 of 828 by more than 6 dB:
 

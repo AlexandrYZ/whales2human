@@ -25892,7 +25892,7 @@ Expect [compare.txt](seabed-copy/compare.txt): rank correlation 0.51 and p = 0.0
 
 ## Take the echoes out first, then listen
 
-[Page](../discoveries/distil-echoes.md) · [Plan, with its dated notes](distil-echoes/plan.md) · Output: [the test](distil-echoes/test_whales.txt), [the calls](distil-echoes/pacific_calls.txt), [the second count](distil-echoes/recount.txt), [limits by days](distil-echoes/days.txt), [the same on sound we knew](distil-echoes/known_whales.txt), [its calls](distil-echoes/gulf_calls.txt), [the sound without echoes](distil-echoes/before_after.txt) · Tables: [every pair of calls with its reason](distil-echoes/pacific_explained.csv), [of the Gulf](distil-echoes/gulf_explained.csv), [every whale read twice](distil-echoes/every_whale.csv), [every whale with a distance](distil-echoes/every_distance.csv), [every minute of every whale](distil-echoes/minutes.csv.gz), [the hours](distil-echoes/hours.csv)
+[Page](../discoveries/distil-echoes.md) · [Plan, with its dated notes](distil-echoes/plan.md) · Output: [the test](distil-echoes/test_whales.txt), [the calls](distil-echoes/pacific_calls.txt), [the second count](distil-echoes/recount.txt), [limits by days](distil-echoes/days.txt), [the scale of the distance](distil-echoes/scale.txt), [the same on sound we knew](distil-echoes/known_whales.txt), [its calls](distil-echoes/gulf_calls.txt), [the sound without echoes](distil-echoes/before_after.txt) · Tables: [every pair of calls with its reason](distil-echoes/pacific_explained.csv), [of the Gulf](distil-echoes/gulf_explained.csv), [every whale read twice](distil-echoes/every_whale.csv), [every whale with a distance](distil-echoes/every_distance.csv), [every minute of every whale](distil-echoes/minutes.csv.gz), [the hours](distil-echoes/hours.csv)
 
 **The test needs no sound,** only the tables here, Python 3.10 or later, NumPy and SciPy, and matplotlib with Pillow for the pictures. It takes about a minute.
 
@@ -25902,6 +25902,7 @@ python3 who.py pacific_calls.csv pacific_pairs.csv > pacific_calls.txt
 python3 judge.py minutes.csv.gz whales.csv > test_whales.txt
 python3 recount.py pacific_calls.csv whales.csv minutes.csv.gz ../seabed-copy/moorings.csv > recount.txt
 python3 days.py pacific_pairs.csv gulf_pairs.csv minutes.csv.gz whales.csv > days.txt
+python3 scale.py minutes.csv.gz > scale.txt
 python3 draw_pairs.py pacific_pairs.csv pairs_pacific.png "Pacific, the test: all 38 pairs of calls that start less than half a second apart" pacific_explained.csv
 python3 draw_lengths.py whales.csv lengths_test.png "The test: every whale that could be read twice" every_whale.csv
 python3 draw_distance.py minutes.csv.gz distance_test.png "The test: how far is the whale?" every_distance.csv
