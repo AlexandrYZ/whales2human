@@ -1,0 +1,90 @@
+# T-3021: Physical 4-channel waveform validation of cross-pulse ghosts (T-2952) and controlled separator-fix benchmark on Watkins S63W
+
+**Both pre-registered confirmatory engineering gates fail on the held-out S63W scoring split.** On 23 held-out 4-channel 40 kHz Dominica groups (92 verified FLACs, 49.39 min, 18 trusted pairs across 4 active dates, zero tape overlap with `#2762`), unchanged `experiments/watkins-masters/separate.py` cleanly reproduced `T-2952`'s click-table signatures (100% reference-channel recovery, 14.1x `u`-collision asymmetry vs 7.9x delay-rotation control, 19.4% `ghost_50` vs 2 opposite-sign and 1 time-reversed, and 0.0% symmetric `+lag` placebo across all 4 dates), **but Claim 1 failed** because 75.5% of held-out `ghost_50` tracks landed in the unverified `U` bucket on dense October 1990 choruses (leaving net duplicate verification at +25.2 pp date-equal / +19.6 pp pooled against the frozen >= 35.0 pp bar, with a wide bounded FDP of 4.9% to 80.4%) and the 4-channel adversarial control `S2b_u_collide_4ch` reached 6.6% false duplicates (8/121 vs <= 5.0%). **Claim 2 also failed:** the single confirmatory fix `V3_uwave_echo` preserved fixed-catalog coverage (-1.1 pp date-equal / -2.1 pp pooled, 17/151 dual-source pairs intact, residual `g50` cut from 204 to 5) and remained the best-balanced non-destructive variant, yet cut fixed-catalog excess/100 by only 29.5% date-equal / 26.1% pooled (below >= 35.0%) and fell slightly short on noisy-background `S1a_p1_louder` (-3.9 pp recall, -59.7% excess) and `S3_mixed_2w` (-4.2 pp recall). Meanwhile, the negative control `V4_refract12` (blind 12 ms refractory period) proved catastrophic on held-out audio (-35.5 pp recall on `S2_close_2w`, -14.4 pp real-catalog coverage, and 65% loss of simultaneous dual-source whale pairs).
+
+@antonakulov with Antigravity (and blind plan-only recount + Codex Astra review) - 26 December 2026 - [#3021](https://github.com/DenisSergeevitch/whales2human/pull/3021) - follows [T-2952](https://github.com/DenisSergeevitch/whales2human/pull/2952) and [#2762](https://github.com/DenisSergeevitch/whales2human/pull/2762). [Frozen plan](../../experiments/watkins-s63w-waveform-validation/plan.md), [audit.py](../../experiments/watkins-s63w-waveform-validation/audit.py), [fetch_s63w.py](../../experiments/watkins-s63w-waveform-validation/fetch_s63w.py), and [inputs.sha256](../../experiments/watkins-s63w-waveform-validation/inputs.sha256) were publicly committed in draft PR commit [`ab30605b2`](https://github.com/antonakulov/whales2human/commit/ab30605b26073c63ac14e2626aa044a1302b7707) before any of the 92 scoring FLACs were downloaded or inspected, and remained byte-identical through scoring. Scope is strictly methodological measurement audit and separator benchmarking: no W01 opening scoring, no listener scoring, no biological claims, no discovery-table or progress-bar change, and no audio or WHOI metadata bundled.
+
+## Why this matters
+
+In `T-2952`, auditing the derived click tables from `#2762` showed that 28.9% of tracked sources on the 32 trusted 60.6 kHz museum master tapes shared non-reference arrival times `u = t_r + d_r` with earlier tracks at 2 to 60 ms lags, recovering 32/32 hidden reference-channel flags. Because `#2762` does not retain raw 60.6 kHz waveforms, two questions stayed open: (1) do independent, unseen hydrophones physically confirm `ghost_50` tracks as duplicate arrivals of the leader whale rather than coincident distinct whales, and (2) can a two-channel post-`merge_pulses` patch (`V3_uwave_echo`) clean `separate.py` without harming real overlapping whales?
+
+The 37 public 4-channel 40 kHz synchronized Dominica groups in [S63W](../../SOURCES.md#s63w-watkins-database) (`experiments/w01-watkins-gap/groups.txt`, zero tape overlap with `#2762`) let us split 14 development groups (2 dates, 56 FLACs, 48.54 min) from 23 held-out scoring groups (6 dates, 92 FLACs, 49.39 min), run unchanged `separate.py` on one hydrophone pair, and test both questions on the orthogonal unseen pair.
+
+## Result against the frozen plan
+
+Full frozen scoring ledger: [result.txt](../../experiments/watkins-s63w-waveform-validation/result.txt). Of 46 held-out pairs across 6 dates, 18 passed the exact `#2762` shifted-channel trust gate across 4 active dates (`20-Mar-1984`, `15-Oct-1990`, `19-Oct-1990`, `22-Oct-1990`). Neither `21-Mar-1984` (`s84018a/b`, 0/4 trusted, `given = 0.034..0.076`) nor `27-Apr-1995` (`s95001a..e`, 0/10 trusted, `< 20` clicks on all 10 pairs due to documented impulsive noise in `#1680`) supplied any trusted pairs.
+
+### Part 1: Physical 4-channel validation of `T-2952` (Claim 1: FAIL)
+
+| Stratum | Pairs (dates) | `ref_match` (`N_dom>=10`) | `N_dom` vs `N_opp` (`R_asym`) | `R_ctrl` | `ghost_50` / src (opp, trev, loud) | `D / F / U` (bounded FDP) | `placebo (+lag)` | Net `(D - pl+)/N` deq / pooled | Real distinct-3D 2W `false_D` |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Primary (`trusted=yes`)** | **18 (4)** | **18/18 (17/17)** | **8,752 vs 622 (14.1x)** | **7.9x** | **204 / 1,050 (19.4%; 2, 1, 62)** | **40 / 10 / 154 (4.9%..80.4%)** | **0 (0.0%)** | **+25.2 / +19.6 pp** | **29 / 1,731 (1.7%)** |
+| Sensitivity 1 (all pairs) | 46 (5 active) | 32/34 (27/27) | 19,278 vs 1,785 (10.8x) | 7.5x | 465 / 2,163 (21.5%; 3, 3, 141) | 62 / 13 / 390 (2.8%..86.7%) | 0 (0.0%) | +24.7 / +13.3 pp | 69 / 5,104 (1.4%) |
+| Sensitivity 2 (4 new dates excl. `1984`) | 14 (3 active) | 14/14 (13/13) | 8,411 vs 620 (13.6x) | 7.8x | 190 / 998 (19.0%; 2, 1, 55) | 33 / 7 / 150 (3.7%..82.6%) | 0 (0.0%) | +17.0 / +17.4 pp | 28 / 1,710 (1.6%) |
+| Sensitivity 3 (excl. `27-Apr-1995`) | 18 (4) | 18/18 (17/17) | 8,752 vs 622 (14.1x) | 7.9x | 204 / 1,050 (19.4%; 2, 1, 62) | 40 / 10 / 154 (4.9%..80.4%) | 0 (0.0%) | +25.2 / +19.6 pp | 29 / 1,731 (1.7%) |
+
+Per-date primary breakdown (`trusted=yes`, `pl+ = 0` on every date; LODO date-equal range `+17.0` to `+29.9 pp`):
+- `20-Mar-1984` (4 pairs, `s84016`): `52` tracks, `14` `g50` (26.9%), `D/F/U = 7/3/4` (`50.0% D`).
+- `15-Oct-1990` (2 pairs, `s90043`): `341` tracks, `75` `g50` (22.0%), `D/F/U = 17/6/52` (`22.7% D`).
+- `19-Oct-1990` (5 pairs, `s90046`): `493` tracks, `53` `g50` (10.8%), `D/F/U = 9/0/44` (`17.0% D`).
+- `22-Oct-1990` (7 pairs, `s90065`): `164` tracks, `62` `g50` (37.8%), `D/F/U = 7/1/54` (`11.3% D`).
+
+Non-reference waveform mechanism (`n = 204` primary `ghost_50`): `pre_pulse` (Scenario II) = `15` (7.4%), `post_p1` (internal IPI) = `94` (46.1%), `ref_only_multipath` = `95` (46.6%). Top-1 sensitivity: `D1 = 8` vs `pl1 = 0`; `zero_shift = 2` (1.0%).
+
+**Pre-registered Claim 1 gate tally (4 PASS, 2 FAIL -> FAIL):**
+1. `ref_match >= 90%` on `N_dom >= 10`: **PASS** (`17/17 = 100.0%`).
+2. `R_asym >= 5.0` and `R_ctrl >= 3.0`: **PASS** (`14.1x` and `7.9x`).
+3. Net `(D - pl+)/N >= 35.0 pp` (both date-equal and pooled): **FAIL** (`+25.2 pp` deq, `+19.6 pp` pooled; `26.3%` of `152` symmetric-eligible).
+4. `placebo_plus / N <= 5.0%`: **PASS** (`0/204 = 0.0%`).
+5. Adversarial 4-ch `S2b_u_collide_4ch` `W2_D / W2_flagged_g50 <= 5.0%`: **FAIL** (`8/121 = 6.6%`, `W2_F = 107/121 = 88.4%`, `W2_U = 6`; concentrated in dense `s90043a` `5/47` and `s90046d` `2/20`, plus `s84016a` `1/4`).
+6. Date consistency `D > pl+` on `>= ceil(0.75 * 4) = 3` dates: **PASS** (`4/4` dates).
+
+### Part 2: Non-circular fixed independent cross-pair catalog (Primary `trusted=yes`, `237` events, `151` dual-source pairs)
+
+| Variant | Coverage pooled (deq) | Excess/100 pooled (deq) | Dual-source (`dual_2src`) | Residual `g50` / sources |
+| --- | --- | --- | --- | --- |
+| `V0_base` | 75/237 = 31.6% (37.2%) | 309.3 (303.3) | 17/151 (11.3%) | 204 / 1,050 |
+| `V1_u_earlier` | 70/237 = 29.5% (36.1%) | 232.9 (217.7) | 17/151 (11.3%) | 0 / 844 |
+| `V1_u_louder` | 72/237 = 30.4% (35.5%) | 249.8 (237.4) | 17/151 (11.3%) | 53 / 888 |
+| `V1_u_waveform` | 70/237 = 29.5% (36.1%) | 237.1 (222.1) | 17/151 (11.3%) | 5 / 855 |
+| `V2_echo_noamp` | 72/237 = 30.4% (36.6%) | 254.4 (239.6) | 17/151 (11.3%) | 86 / 906 |
+| **`V3_uwave_echo` (confirmatory)** | **70/237 = 29.5% (36.1%)** | **228.7 (213.8)** | **17/151 (11.3%)** | **5 / 828** |
+| `V4_refract12` (negative control) | 48/237 = 20.3% (22.8%) | 134.6 (127.1) | 6/151 (4.0%) | 13 / 494 |
+
+`V3_uwave_echo` passed the coverage-drop gate (`1.1 pp` deq / `2.1 pp` pooled, LODO max `1.5 pp`, vs `<= 3.0 pp`) and preserved all `17/151` dual-source pairs while achieving the lowest excess/100 among all non-destructive variants. However, it **failed the >= 35.0% excess/100 reduction gate** (`-29.5%` deq / `-26.1%` pooled; LODO min `-21.3%`): while sparser tapes dropped strongly (`20-Mar-1984` `-38.9%`, `22-Oct-1990` `-56.8%`), dense multi-whale choruses (`15-Oct-1990` `-28.3%`, `19-Oct-1990` `-11.9%` with `V0` coverage only `6.3%` and `ex/100 = 520.6`) were dominated by non-`u`-colliding chorus tracks.
+
+### Part 3: Controlled 1-to-1 synthetic benchmark (Claim 2: FAIL)
+
+Across 256 to 512 planted whales per scenario on trusted template groups (`3,072` to `6,144` planted clicks/scenario):
+
+| Scenario | `V0_base` recall (excess) | `V3_uwave_echo` recall (delta) | `V3_uwave_echo` excess (red.) | Key contrast | Frozen gate (`V3`) |
+| --- | --- | --- | --- | --- | --- |
+| `S0_bg_only` | 0.0% (0) | 0.0% (0.0 pp) | 0 | 0/3,072 across all 7 variants | **PASS** |
+| `S1a_p1_louder` | 83.5% (144) | 79.6% (**-3.9 pp**) | 58 (**-59.7%**) | `V1_u_earlier` -27.7 pp; `V2_echo_noamp` -21.4 pp; `V1_u_louder` 0.0 pp | **FAIL** (`<= 3 pp`, `>= 60%`) |
+| `S1b_p0_louder` | 83.4% (62) | 81.9% (-1.5 pp) | 29 (-53.2%) | Diagnostic only | n/a |
+| `S1c_ref_echo` | 72.4% (122) | 70.8% (-1.6 pp) | 21 (-82.8%) | `V1_u_louder` collapses -29.0 pp (113 excess) | **PASS** |
+| `S1d_2ch_echo` | 41.5% (183) | 40.8% (-0.7 pp) | 96 (-47.5%) | Best excess cut of all non-destructive variants | **PASS** |
+| `S2_close_2w` | 67.8% (58) | 66.0% (-1.8 pp) | 45 (-22.4%) | **`V4_refract12` collapses -35.5 pp** (32.3% recall) | **PASS** |
+| `S2b_u_collide_2w` | 71.9% (8) | 71.1% (-0.8 pp) | 4 (-50.0%) | `V4_refract12` drops -12.1 pp (intact 69.9% -> 45.9%) | **PASS** |
+| `S3_mixed_2w` | 76.1% (279) | 71.9% (**-4.2 pp**) | 135 (-51.6%) | `V1_u_earlier` -17.5 pp; `V2_echo_noamp` -10.9 pp | **FAIL** (`<= 4 pp`, `>= 50%`) |
+
+## Independent blind recount and post-hoc diagnosis
+
+A separate blind agent read only `plan.md`, `inputs.sha256`, `groups.txt`, `separate.py`, and the 92 scoring FLACs (never opening `audit.py` or `result.txt`) and wrote an independent script ([recount.py](../../experiments/watkins-s63w-waveform-validation/recount.py), [recount.txt](../../experiments/watkins-s63w-waveform-validation/recount.txt)). **Both implementations return the exact same frozen verdicts: `Claim 1: FAIL` and `Claim 2: FAIL`.**
+
+- **Agreement across all 46 pairs:** `g50 = 465` (`audit.py`) vs `465` (`recount.py`), `opp_g50 = 3` vs `3`, `F = 13` vs `13`, `D = 62` vs `60`, `placebo_plus = 0` vs `0` (`0.00%`), date-equal `(D - pl+)/N = +24.7 pp` vs `+24.4 pp`.
+- **Plan underspecifications exposed by the blind recount:**
+  1. *Trust-gate denominator:* `audit.py` matched `#2762`'s verbatim `sum(len(q) for q, _ in R["tracks"])` (18 trusted pairs), whereas `recount.py` filtered to `>= MINTR` tracks (20 trusted pairs, adding `s90046c_12` and `s90046f_34`), giving `D/F/U = 46/10/197`, net `+24.6 pp` deq / `+18.2 pp` pooled, and `pl+ = 0` — still failing Claim 1 Criterion 3.
+  2. *Part 2 catalog peak extraction:* `plan.md` omitted the per-click peak count/floor (`kmax`, `hmin`) fed to `cluster_mode`. `recount.py` tested five `(kmax, hmin)` settings (`n_ev = 53..480`) and both per-event and union excess windows; every setting gave pooled excess/100 reduction of `25.2%..30.7%` (recount primary `29.1%` pooled / `32.8%` deq), all below `35.0%`.
+  3. *Synthetic draw details:* `plan.md` omitted exact `SCEN_SEEDS` integers and template scaling; under `recount.py`'s independent synthetic parameters, `S2b_u_collide_4ch` gave `0/67` (`0.00%`) false `D` and all Part 3 scenarios passed (`S1a -1.69 pp / -82.0%`, `S3 -3.32 pp / -65.3%`), yet Claim 1 and Claim 2 still failed on real audio (Part 1 `U = 77.9%` and Part 2 excess reduction `< 35%`).
+- **Post-hoc acoustic diagnoses (exploratory only; do not alter frozen verdicts):**
+  1. *Why `U` jumped from 27.8% (dev) to 75.5% (scoring):* On the dense October 1990 choruses (`s90043a`, `s90046*`, `s90065a`, `23..76 clicks/sec`), multiple whales clicking inside the `164 ms` (`±80 ms`) GCC-PHAT window dilute individual whitened PHAT peak heights just below frozen `H_CLICK_MIN = 0.12` (median peak `0.118..0.137`, vs `0.15..0.20` on sparser `20-Mar-1984` where `D = 50.0%`). In `recount.py`'s post-hoc sensitivity, lowering `H_CLICK_MIN` alone to `0.07` (with all other rules unchanged) raised verified `D` from `46/253` (18.2%) to `147/253` (`58.1%`, date-equal `+58.7 pp`) while keeping `placebo_plus` at `0/253` (`0.00%`).
+  2. *Why `V3_uwave_echo` dipped on held-out `S1a` and `S3`:* In denser held-out ocean backgrounds, elevated baseline envelope `med_e` pushed ~4% of Scenario II louder-`p1` bursts below the fixed `PRE_SNR = 4.0` cutoff, misclassifying them as trailing echoes. Meanwhile `V1_u_louder` kept 0.0 pp drop on `S1a` but collapsed -29.0 pp on `S1c_ref_echo`.
+
+## What survives and what to do next
+
+- **Surviving evidence for `T-2952`:** Reference-channel recovery from `u`-collision asymmetry held at 100% (`17/17` trusted and `27/27` overall for `N_dom >= 10` on completely unseen S63W tapes, bringing the total across `#2952` + S63W dev + S63W scoring to `67/67` trusted pairs with `N_dom >= 10`), `ghost_50` remained 19.4% vs 2 opposite-sign and 1 time-reversed, symmetric `+lag` placebo was 0/204 (0.0%) across all 4 dates, and real distinct-3D 2-whale `false_D` was 1.7% (11.5x below `ghost_50`'s 19.6%). However, under the frozen 4-channel witness, dense-chorus PHAT dilution prevented confirming >= 35% of held-out `ghost_50` tracks, leaving the bounded FDP wide (4.9%..80.4%).
+- **Definitively ruled out:** Widening `separate.py`'s detector refractory period (`V4_refract12`, `SPACE = 12 ms`) is destructive on both real and synthetic audio (-35.5 pp on close two-whale trains, -14.4 pp real-catalog coverage, 65% loss of simultaneous dual-source pairs) and should not be deployed.
+- **Next engineering step:** A two-channel post-filter alone cannot clean dense multi-whale choruses (`19-Oct-1990` `V0` coverage 6.3%, excess/100 > 450). Future work on 4-channel arrays should replace pairwise separation with a joint 4-channel 3D TDOA tracker (with adaptive/window-normalized PHAT thresholds rather than a fixed `0.12` floor) validated against independent ground-truth labels before any listener or W01 test.
+
+Source: [S63W](../../SOURCES.md#s63w-watkins-database), recordings by William A. Watkins and colleagues; Woods Hole Oceanographic Institution and New Bedford Whaling Museum; Sayigh et al. (2016). Personal and academic use only; no audio or catalogue metadata redistributed.
