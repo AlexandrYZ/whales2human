@@ -44,10 +44,10 @@ def guard(limit=1000):
 
 
 def fewer(home, work, names, all_steps, changed, limit, passes, first=rerun.run_block):
-    """The computer is shared. `nothing` runs on a fifth of the blocks, drawn by the names of their programs. `other` and `swap` run
+    """The computer is shared. `nothing` and `split` run on a fifth of the blocks, drawn by the names of their programs. `other` and `swap` run
     where `one` prints something else than the published table."""
     fifth = int(hashlib.sha256(" ".join(s["program"] for s in all_steps).encode()).hexdigest(), 16) % 5 == 0
-    now = first(home, work, names, all_steps, {k: v for k, v in changed.items() if k not in ("other", "swap") and (k != "nothing" or fifth)}, limit, passes)
+    now = first(home, work, names, all_steps, {k: v for k, v in changed.items() if k not in ("other", "swap") and (k not in ("nothing", "split") or fifth)}, limit, passes)
     a, b = passes["plain"], passes.get("one", passes["plain"])
     if any((x["out"], x["files"], x["code"]) != (y["out"], y["files"], y["code"]) for x, y in zip(a, b)):
         now = first(home, work, names, all_steps, {k: v for k, v in changed.items() if k in ("other", "swap")}, limit, passes)

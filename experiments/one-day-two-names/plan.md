@@ -102,3 +102,5 @@ python3 -I experiments/one-day-two-names/sort.py "$WORK" programs.csv
 ## Notes added before any corrected table was run
 
 **25 December 2026, after 16 blocks of commands on the published tables.** Running all copies on all commands would take a day on this shared computer. So `nothing` runs on a fifth of the blocks of commands, drawn by a hash of the names of their programs. `other` and `swap` run on the blocks in which `one` prints something else than the published table: they only sort changes that `one` has shown. `one` and `split` run on every block that opens a table. The classes and rules above stay.
+
+**The same day, after 155 of the blocks, before anyone looked at an output on a corrected table.** `split` too now runs on that fifth of the blocks only, to save time. In the first 155 blocks it ran on all. `one`, which decides the question, still runs on every block that opens a table.
