@@ -54,6 +54,13 @@ for name, up in (("going down", False), ("going up", True)):
 for name, f in (("deeper than 60 m", lambda d: d >= 60), ("above 20 m", lambda d: d < 20)):
     q = [[int(v) for v in r["shape"].split()] for r in T if f(float(r["depth_m"]))]; print(f"   strongest pitch {name}: {K[np.mean(q, 0).argmax()]:.1f} kHz ({len(q)} calls)")
 
+print("   the old alphabet, one change at a time, all 28 calls: share of dull letters down / up, %")
+for name, col in (("our first recipe", "old_letters"), ("only the 48 dB cut removed", "old_no_cut"), ("only one background per recording", "old_shared_background"), ("both", "old_both")):
+    v = []
+    for up in (False, True):
+        a = "".join(r[col] for r in T if float(r["depth_m"]) >= 60 and (float(r["vertical_ms"]) < -.5 if up else float(r["vertical_ms"]) > .5)); v.append(sum(a.count(c) for c in "AOU") / len(a) * 100)
+    print(f"   {name:34s} {v[0]:.0f} / {v[1]:.0f}")
+
 print("\n5. Sound and rhythm together: a symbol is a letter plus a mark, 5 x 6 = 30 in calls of three clicks or more")
 U = defaultdict(list)
 for i, r in enumerate(R): U[r["source"], r["recording"], r["call"]].append(i)
@@ -62,7 +69,15 @@ for k, v in enumerate(U): call[v] = k
 print(f"   marks given again from the times: {np.mean([a == R[i]['mark'] for v in U for a, i in zip(marks([float(R[i]['t']) for i in v]), v)]):.3f} the same (a click shared by two calls is listed once)")
 H = {s: np.bincount(S[sea == s], minlength=30) for s in ("Dominica", "US Atlantic", "Hawaii")}
 for s, h in H.items(): print(f"   {s:12s} symbols used at least five times: {(h >= 5).sum()} of 30")
-print("   in all three:", (np.array(list(H.values())) >= 5).all(0).sum()); print("   share of clicks by mark, %" + "".join(f"{m:>6}" for m in MK))
+print("   in all three:", (np.array(list(H.values())) >= 5).all(0).sum(), "; expected if letter and mark were independent:", sum(all(np.bincount(L[sea == s], minlength=5)[j] * np.bincount(M[sea == s], minlength=6)[m] / (sea == s).sum() >= 5 for s in H) for j in range(5) for m in range(6)))
+import re; from datetime import date
+def day(r):
+    m = re.search(r"_(\d{2})(\d{2})(\d{2})\d{6}\.", r["recording"]) if r["source"] == "SanctSound" else re.search(r"20(\d{2})(\d{2})(\d{2})", r["recording"]); return date(2000 + int(m[1]), int(m[2]), int(m[3])).toordinal()
+print("   encounters (recording days at most one day apart count once), and in how many each letter is used at least five times")
+for s in ("US Atlantic", "Hawaii"):
+    D = np.array([day(r) for r in R if SEA[r["source"]] == s]); l = L[sea == s]; u = np.unique(D); e = np.searchsorted(u[np.r_[True, np.diff(u) > 1]], D, "right")
+    print(f"   {s:12s} {len(set(e))} encounters on {len(u)} days; " + " ".join(f"{n} {sum((l[e == k] == j).sum() >= 5 for k in set(e))}" for j, n in enumerate(NAMES)))
+print("   share of clicks by mark, %" + "".join(f"{m:>6}" for m in MK))
 for s in H: print(f"   {s:26s}" + "".join(f"{v:6.0f}" for v in np.bincount(M[sea == s], minlength=6) / (sea == s).sum() * 100))
 def info(a, b):
     p = np.bincount(a * 6 + b, minlength=30).reshape(5, 6) / len(a); e = p.sum(1, keepdims=True) * p.sum(0); return (p[p > 0] * np.log2(p[p > 0] / e[p > 0])).sum()

@@ -71,12 +71,12 @@ def main():
     import soundfile as sf
     if sys.argv[1] == "--rebuild":
         base = Path(sys.argv[2]); groups, rows = {}, list(csv.DictReader(gzip.open(HERE / "clicks.csv.gz", "rt")))
-        found = {p.name: p for p in base.rglob("*") if p.suffix in (".wav", ".flac")}
+        found = {p.stem.lower(): p for p in base.rglob("*") if p.suffix.lower() in (".wav", ".flac")}   # the archive may use another ending
         for r in rows: groups.setdefault((r["source"], r["deployment"] or r["recording"] + "|" + r["channel"]), []).append(r)
         w = csv.writer(sys.stdout); w.writerow(["source", "recording", "t", "letter"]); same = total = 0
         for g in groups.values():
             files = {}
-            for r in g: files.setdefault((r["recording"], int(r["channel"])), []).append(r)
+            for r in g: files.setdefault((Path(r["recording"]).stem.lower(), int(r["channel"])), []).append(r)
             if any(f not in found for f, _ in files): continue
             a, b, o = [], [], []
             for (f, ch), q in files.items():

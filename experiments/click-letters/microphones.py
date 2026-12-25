@@ -10,8 +10,8 @@ import numpy as np, soundfile as sf
 from letters import HERE, BEFORE, STEPS, power, standard, vector
 from check_tools import centres
 
-base = {p.name: p for p in Path(sys.argv[1]).rglob("*") if p.suffix in (".wav", ".flac")}
-R = [r for r in csv.DictReader(gzip.open(HERE / "clicks.csv.gz", "rt")) if r["recording"] in base]
+base = {p.stem.lower(): p for p in Path(sys.argv[1]).rglob("*") if p.suffix.lower() in (".wav", ".flac")}
+R = [r for r in csv.DictReader(gzip.open(HERE / "clicks.csv.gz", "rt")) if Path(r["recording"]).stem.lower() in base]
 def full(x, sr, t): t = np.asarray(t); return power(x, sr, t[:, None] + STEPS), np.median(power(x, sr, t[:, None] + BEFORE), 1)
 def old(a, b):
     q = np.clip(a - b[:, None], -1.5, 11); m = np.maximum(np.percentile(q, 99.2, axis=(1, 2)), 2.5)[:, None, None]
@@ -26,7 +26,7 @@ F = {}
 for r in R: F.setdefault((r["source"], r["recording"], int(r["channel"])), []).append(float(r["t"]))
 fit = {"old": [], "new": []}; pairs = {}; loud = []; noise = None
 for (s, f, ch), t in sorted(F.items()):
-    x, sr = sf.read(base[f], always_2d=True, dtype="float32"); a, b = full(x[:, ch], sr, t)
+    x, sr = sf.read(base[Path(f).stem.lower()], always_2d=True, dtype="float32"); a, b = full(x[:, ch], sr, t)
     if s != "SanctSound": fit["old"].append((s, old(a, b))); fit["new"].append((s, new(a, b)))
     if s in ("S08", "SADEON") and x.shape[1] >= 3 and (s, f) not in pairs:
         t2 = [q for (s2, f2, _), v in F.items() if (s2, f2) == (s, f) for q in v][:150]

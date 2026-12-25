@@ -30,13 +30,21 @@
    going up   17 calls; old: dull 14; new: A 0 O 0 U 0 E 68 I 32
    strongest pitch deeper than 60 m: 7.1 kHz (28 calls)
    strongest pitch above 20 m: 3.8 kHz (56 calls)
+   the old alphabet, one change at a time, all 28 calls: share of dull letters down / up, %
+   our first recipe                   84 / 14
+   only the 48 dB cut removed         36 / 0
+   only one background per recording  19 / 1
+   both                               2 / 0
 
 5. Sound and rhythm together: a symbol is a letter plus a mark, 5 x 6 = 30 in calls of three clicks or more
    marks given again from the times: 0.998 the same (a click shared by two calls is listed once)
    Dominica     symbols used at least five times: 30 of 30
    US Atlantic  symbols used at least five times: 28 of 30
    Hawaii       symbols used at least five times: 28 of 30
-   in all three: 27
+   in all three: 27 ; expected if letter and mark were independent: 27
+   encounters (recording days at most one day apart count once), and in how many each letter is used at least five times
+   US Atlantic  11 encounters on 16 days; A 4 O 4 U 9 E 6 I 10
+   Hawaii       17 encounters on 20 days; A 7 O 6 U 9 E 13 I 14
    share of clicks by mark, %     b     s     m     l     .     +
    Dominica                      30    27    18    11    13     1
    US Atlantic                   15    16    13    45    10     1

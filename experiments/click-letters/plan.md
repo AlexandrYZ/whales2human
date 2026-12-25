@@ -22,6 +22,8 @@ Our first recipe sorted the spectrum of single clicks into six groups. On the ta
 
 - Rhythm marks were added last, with the limits of our first alphabet unchanged. The five-use floor for a symbol was chosen without trying others.
 
+- After review, 24 December 2026: added the quiet moments, the count of encounters and the one-step runs of the old recipe. The first version's answer, "shared", is withdrawn.
+
 ## Next test, fixed now
 
 New calls of Scar (IDN 5727), named by the original researchers from a photograph or a tag, on at least three new dates, with at least three other whales of similar inter-pulse interval (within .2 ms) on the same dates. **Prediction:** at least 80% of Scar's clicks are letter I, and the other whales' share is at least 20 points lower. Fewer dates or no whale of similar size: no verdict.
