@@ -183,3 +183,25 @@ listener IDs, target values, primary models and week/season scores.
 Preserve input hashes, full aggregate output, independent check and
 frozen code. No per-case data redistributed. Report any unresolved
 differences, no source row data or credentials in branch.
+
+## 2026-12-25 pre-score implementation clarification
+
+The recorder date ranges are disjoint but a Thursday-based week may straddle
+two season files. Before reading any case outcome, exclude the entire UTC
+week from every season if any recording ID in that week is present in
+more than one season's recording table (check all recordings, even those
+without bouts). Report excluded dates/recordings. This keeps week blocks
+intact. Case order for simulations and checks is season 2022, 2023, 2024,
+recording name lexicographic, then original listener row ID. A source bout
+that rounds to a boundary of the original detection thresholds is still
+a supplied bout; do not re-screen rounded thresholds. Invalid finite
+or nonpositive gap/count and invalid duration/barrier are counted; negative
+scatter invalid. Use strictly overlapping half-open intervals for the
+post-cutoff no-other-bout diagnostic (other.end > cutoff). A row with
+invalid base36 count, negative/noninteger pace, or nonfinite bearing is
+invalid; counts use coverage checks in the plan. Uncertainty includes all
+eligible weeks unless a named sensitivity subset is being reported.
+For synthetic and placebo matrices, sort globally by name where the
+plan says sorted recording (the recording ID is globally unique).
+No outcomes from individual table rows have been scored; file transfers
+verified hashes only. No change to the hypothesis or decision rule.
