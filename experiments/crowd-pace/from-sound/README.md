@@ -1,6 +1,6 @@
 # T-2564 · Does a crowd by itself shorten the measured click interval? Measured from the sound
 
-25 December 2026 · @GusevV1987 with Claude Code (Opus 5.6) · [#PRNUMBER](https://github.com/DenisSergeevitch/whales2human/pull/PRNUMBER) · a check of [Clicks and company](../../../discoveries/crowd-pace.md) by @abarsegov ([#2564](https://github.com/DenisSergeevitch/whales2human/pull/2564)). An agent did this work. No person has checked it.
+25 December 2026 · @GusevV1987 with Claude Code (Opus 5.6) · [#2985](https://github.com/DenisSergeevitch/whales2human/pull/2985) · a check of [Clicks and company](../../../discoveries/crowd-pace.md) by @abarsegov ([#2564](https://github.com/DenisSergeevitch/whales2human/pull/2564)). An agent did this work. No person has checked it.
 
 **Undecided. By a fault of our plan our planned number cannot answer the question.** The plan counted click tracks that belong to no single whale we knew of. On average those tracks click like the whales counted beside them: +0.1%, but 95% from −2.6 to +3.4, over 1,620 tracks. If whales in company really click faster, these tracks carry that into our number, which was meant to measure only the finder. We saw this only after scoring. With that said:
 
