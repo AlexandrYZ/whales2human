@@ -1,11 +1,8 @@
-"""recount.py HOURS.csv FILES.csv TRAINS.csv.gz WIND_FOLDER: a second count of the vote of plan.md. Python alone, no shared code, dictionaries by date instead of arrays"""
+"""recount.py HOURS.csv FILES.csv TRAINS.csv.gz wind.csv.gz [--first]: a second count of the vote of plan.md. Python alone, no shared code, dictionaries by date instead of arrays"""
 import csv,gzip,sys,datetime as D,bisect
-H=D.timedelta(hours=1); wind={}; whales={}
+TABLE=list(csv.DictReader(gzip.open(sys.argv[4],'rt'))); H=D.timedelta(hours=1); wind={}; whales={}
 def readwind(k,name):
-    wind[k]={}
-    for line in open(sys.argv[4]+'/'+name+'.csv'):
-        c=line.split(',')
-        if len(c)>=2 and c[0][:2]=='20' and c[1]: wind[k][D.datetime.fromisoformat(c[0])]=float(c[1])
+    wind[k]={D.datetime.fromisoformat(r['utc_hour']):float(r[name]) for r in TABLE if r[name]}
 for k in ('MC','GC','DT'): readwind(k,k); whales[k]={}
 for r in csv.DictReader(open(sys.argv[1])):
     if float(r['effort'])>=6: whales[r['site']][D.datetime.fromisoformat(r['hour']+':00')]=min(1.,float(r['pos'])/float(r['effort']))
@@ -16,6 +13,7 @@ place={'dep01_s1':'C','dep02_s1':'C','dep03_s1':'D','dep01_s3':'B','dep02_s3':'B
 for r in csv.DictReader(open(sys.argv[2])):
     d=r['deployment']
     if d not in seen: continue
+    if d=='dep04_s9' and r['start']>='2020-04-02' and '--first' not in sys.argv: continue   # sound of S7 from 2018
     if d not in wind: readwind(d,place.get(d) or ('A' if d.endswith('s6') else 'G')); whales[d]={}
     whales[d][D.datetime.fromisoformat(r['start']).replace(minute=0,second=0)]=float(d+r['name'] in found)
 kind=lambda v:0 if v<5 else 1 if v<7.5 else 2 if v<10 else 3

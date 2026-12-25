@@ -1,9 +1,11 @@
-"""before.py HOURS.csv FILES.csv TRAINS.csv.gz WIND_FOLDER [--real]: are sperm whales heard less in the three days before a gale? (plan.md)
-HOURS.csv is made by gulf-calendar/hours.py from S397G, FILES.csv and TRAINS.csv.gz are of deep-gulf by @abarsegov, WIND_FOLDER holds hourly ERA5 wind.
-Without --real the wind is only ever laid over the whales at a wrong date"""
+"""before.py HOURS.csv FILES.csv TRAINS.csv.gz wind.csv.gz [--real] [--first]: are sperm whales heard less in the three days before a gale? (plan.md)
+HOURS.csv is made by gulf-calendar/hours.py from S397G, FILES.csv and TRAINS.csv.gz are of deep-gulf by @abarsegov, wind.csv.gz holds hourly ERA5 wind.
+Without --real the wind is only ever laid over the whales at a wrong date.
+S9 from 2 April 2020 on is left out, those files are sound of S7 from 2018 (SOURCES.md, SRHGOM). --first keeps them, as in the first count"""
 import sys,csv,gzip,datetime as D,numpy as np
-REAL='--real' in sys.argv; rng=np.random.default_rng(25); hrs=lambda t,t0:int((t-t0).total_seconds()//3600)
-def wind(n,N): return np.array([float(l.split(',')[1] or 'nan') for l in open(sys.argv[4]+'/'+n+'.csv').read().split('\n')[4:4+N]])
+REAL='--real' in sys.argv; FIRST='--first' in sys.argv; rng=np.random.default_rng(25); hrs=lambda t,t0:int((t-t0).total_seconds()//3600)
+W=list(csv.reader(gzip.open(sys.argv[4],'rt')))
+def wind(n,N): c=W[0].index(n); v=[float(r[c]) for r in W[1:] if r[c]]; return np.array(v[:N])
 def first():
     """share of the five-minute bins of an hour with clicks, 2010 to 2017"""
     T0=D.datetime(2010,5,1); N=63600; S=('MC','GC','DT'); P=np.full((3,N),np.nan)
@@ -17,6 +19,7 @@ def second():
     K={(r['recorder'],r['file']) for r in csv.DictReader(gzip.open(sys.argv[3],'rt'))}; S=sorted({r[0] for r in K}); P=np.full((len(S),N),np.nan)
     for r in csv.DictReader(open(sys.argv[2])):
         i=hrs(D.datetime.fromisoformat(r['start']),T0)
+        if r['deployment']=='dep04_s9' and r['name']>='20200402' and not FIRST: continue
         if r['deployment'] in S and 0<=i<N: P[S.index(r['deployment']),i]=(r['deployment'],r['name']) in K
     w={n:wind(n,N) for n in 'ABCDEFG'}; return S,P,np.array([w[near(s)] for s in S])
 def zones(v,lim,H=72):
@@ -46,17 +49,21 @@ def tally(i,lim,k=0,pick=0,plant=0.,only=None):
         e=expect(p,V[s],Z[3],cls); w=Z[pick]&(cls<3)&np.isfinite(e)&np.isfinite(p); o+=p[w].sum(); u+=e[w].sum()
     return np.array([o,u])
 rel=lambda t:t[0]/t[1]-1
+def block(a):
+    """one line of the result for each record: a limit of wind and before (0) or after (1)"""
+    lim,pick,sh=a; K=len(sh[0]); nm=('three days BEFORE','three days after')[pick]; out=[]
+    T=np.array([[tally(i,lim,sh[i][j],pick) for i in (0,1)] for j in range(K)]); Q={'both sets':T.sum(1),'2010 to 2017':T[:,0],'2018 to 2020':T[:,1]}
+    for n,t in Q.items():
+        q=t[:,0]/t[:,1]-1; out.append('%.1f m/s, %s, %s: wrong dates %+.1f%%, spread %.1f%%, 5%% lie below %+.1f%%'%(lim,nm,n,100*q.mean(),100*q.std(),100*np.quantile(q,.05)))
+        if REAL: r=sum(tally(i,lim,0,pick) for i in ((0,1) if n[0]=='b' else (0,) if n[3]=='0' else (1,))); out[-1]+=' | REAL %+.1f%% (%.0f hours with whales, usual %.0f), one-sided p %.4f'%(100*rel(r),*r,(1+(q<=rel(r)).sum())/(K+1))
+        if n[0]=='b' and pick==0 and lim==12.5:
+            for x in (.10,.15,.19): z=np.array([rel(sum(tally(i,lim,sh[i][j],0,x) for i in (0,1))) for j in range(200)]); out.append('   planted loss of %.0f%%: found %.0f%% of the time'%(100*x,100*np.mean(z<np.quantile(q,.05))))
+    return '\n'.join(out)
 if __name__=='__main__':
+    from multiprocessing import Pool
     for i in (0,1): print(('2010 to 2017','2018 to 2020')[i],' '.join('%s %d'%(s,len(ZN[i,12.5,j][4])) for j,s in enumerate(SET[i][0])),'gales from 12.5 m/s')
-    K=1000; sh=[rng.integers(24*45,len(SET[i][2][0])-24*45,K) for i in (0,1)]; q5=None
-    for lim in LIM:
-        for pick,nm in ((0,'three days BEFORE'),(1,'three days after')):
-            T=np.array([[tally(i,lim,sh[i][j],pick) for i in (0,1)] for j in range(K)]); Q={'both sets':T.sum(1),'2010 to 2017':T[:,0],'2018 to 2020':T[:,1]}
-            for n,t in Q.items():
-                q=t[:,0]/t[:,1]-1; print('%.1f m/s, %s, %s: wrong dates %+.1f%%, spread %.1f%%, 5%% lie below %+.1f%%'%(lim,nm,n,100*q.mean(),100*q.std(),100*np.quantile(q,.05)),end='')
-                if REAL: r=sum(tally(i,lim,0,pick) for i in ((0,1) if n[0]=='b' else (0,) if n[3]=='0' else (1,))); print(' | REAL %+.1f%% (%.0f hours with whales, usual %.0f), one-sided p %.4f'%(100*rel(r),*r,(1+(q<=rel(r)).sum())/(K+1)),end='')
-                print()
-                if n[0]=='b' and pick==0 and lim==12.5:
-                    for x in (.10,.15,.19): z=np.array([rel(sum(tally(i,lim,sh[i][j],0,x) for i in (0,1))) for j in range(200)]); print('   planted loss of %.0f%%: found %.0f%% of the time'%(100*x,100*np.mean(z<np.quantile(q,.05))))
+    K=1000; sh=[rng.integers(24*45,len(SET[i][2][0])-24*45,K) for i in (0,1)]
+    with Pool(4) as p: print('\n'.join(p.map(block,[(l,k,sh) for l in LIM for k in (0,1)])))
     if REAL:
-        for i in (0,1): print(' '.join('%s %+.0f%%'%(s,100*rel(tally(i,12.5,only=(j,)))) for j,s in enumerate(SET[i][0])))
+        for i in (0,1):
+            t=[tally(i,12.5,only=(j,)) for j in range(len(SET[i][0]))]; print(' '.join('%s %+.0f%%'%(s,100*rel(x)) if x[1] else '%s no scored hour'%s for s,x in zip(SET[i][0],t)))

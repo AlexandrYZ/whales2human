@@ -28,3 +28,7 @@
 **Shown without a vote:** each record, each recorder, the three days after, 15 m/s, day by day.
 
 **If it fails,** the hint of T-2774 has no support outside its own record, and a loss of 15% or more before gales is unlikely in the Gulf. If it passes, the first rival is hearing: swell and noise ahead of the wind. Then loud and faint trains and the noise at the recorder must be compared before anybody speaks of whales.
+
+---
+
+**Note, 25 December 2026, 21:07 Moscow time, after the vote.** The rules above are unchanged, but the count held files it should not. S9 from 2 April 2020 on is sound of S7 from 2018 under a wrong date, which [SOURCES.md](../../SOURCES.md#srhgom-gulf-rockhopper-recordings) had said and we had missed. @DenisSergeevitch found it in review. We left these files out and ran everything again, the power too. Before: -5.2%, p .19. After: -5.1%, p .20. Also, four of the 18 deployments (summer 2018) have no hour that counts, so the second record is 14 deployments.
