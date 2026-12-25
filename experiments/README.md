@@ -55044,3 +55044,26 @@ python3 -I $E/porpoises.py $DATA $RULES 2017 thin 100 3
 
 Expect `PLANNED T-2757, a ship comes, hours +1 to +4: fewer, perhaps hidden. scored 634, weeks 43. missing +0.165 (+0.022 to +0.274)` for 2017 and `no. scored 1278, weeks 102. missing -0.037 (-0.117 to +0.047)` for 2018 and 2019. The scores and checks take a few minutes, each long line 10 to 60 minutes. Fixed seeds, no manual step.
 
+## T-2844 Dive mates
+
+[Result](../theories/current/dive-mates.md) · [plan](dive-mates/plan.md) · [program](dive-mates/mates.py), [counts before the score](dive-mates/supply.txt), [made-up seas](dive-mates/worlds.txt), [score](dive-mates/score.txt) · [after the score](dive-mates/after.py), [output](dive-mates/after.txt) · [second count](dive-mates/recount.py), [output](dive-mates/recount.txt) · [second agent's program](dive-mates/check.py), [output](dive-mates/check.txt) · [after the review, families](dive-mates/families.py), [output](dive-mates/families.txt)
+
+Python 3 with numpy. `$P` is `Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx` of [S1645B](../SOURCES.md#s1645b-dominica-sighting-records), SHA-256 `10b03068bc973250912de0b312e4845053d4be6cf3f2c62ac65d247fe7d1a30f`. `$F` is `GeneticData_byInd.xlsx` of [S2632G](../SOURCES.md#s2632g-dominica-family-list), SHA-256 `8311bd2328b095054605a8bc30f3512b4fb5318d2ebbfd34bb4b7859f1908fd1`. Both are CC0. Keep them outside the repository.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/dive-mates
+P=Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx
+F=GeneticData_byInd.xlsx
+python3 -I $E/mates.py supply $P $F     # supply.txt
+python3 -I $E/mates.py score $P $F      # score.txt
+python3 -I $E/after.py $P $F            # after.txt
+python3 -I $E/recount.py $P             # recount.txt
+python3 -I $E/check.py $P $F            # check.txt
+python3 -I $E/families.py $P $F         # families.txt
+python3 -I $E/mates.py worlds 200 7 "dealt anew,some days big clusters,friends for years"
+python3 -I $E/mates.py worlds 100 7 "halves 2 km apart,boat stays with a cluster,all fakes together,place alone 300 m,place alone 1 km,one family sticks,company of the day,memory .2,memory .4,memory .6,memory .4 with all fakes"
+```
+
+Expect `mates 52.6, non-mates 46.4, difference +6.2 (-11.1 to +23.4)` and `VERDICT: no`. The made-up seas take over an hour in all, the rest some minutes. Their label "yes, beyond habit" in `worlds.txt` was renamed by hand before the score. `after.txt` and `check.txt` say "each pair one vote" in places: that is each pair of dives. Fixed seeds, no other manual step.
+
