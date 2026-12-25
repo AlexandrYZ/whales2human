@@ -16,7 +16,7 @@ Of 209 eligible site-minute galleries, 13 had no subsequent non-echo row and 29 
 
 There were no acceptance ties. Of the outside cases, 26 had a nearby unreadable prior train (12 accepted), four had only a borderline prior direction (zero accepted), and **86 were at least 3° from every prior non-echo bearing** (41 accepted). Three evenings supplied 109/116 outside queries and 95/114 present queries. Sites can hear the same signals.
 
-[Within the same reference pairs](id-bandcopy-paired.md), the result persists after balancing evenings and screening for potential sample overlap.
+[Within the same reference pairs](id-bandcopy-paired.md), the result persists after balancing evenings and screening for potential sample overlap. [Using only separate receivers](id-bandcopy-remote.md) left too few readable triples to score.
 
 ## Meaning and replay
 

@@ -17,4 +17,4 @@ Counts are query opportunities. The finite-triple and clear-reference columns ar
 
 [WhaleSonic S09 v1.0](../SOURCES.md#s09-whalesonic), Rychen et al., ETH Zurich, CC BY 4.0, via [T-2686](who-clicks/README.md). [Train extraction](who-clicks/voices.py) uses the local anchor to find remote matches. Pooled readability already influenced selection. Even the separate-channel estimates cannot establish independently detected sources.
 
-[Coverage by evening](id-bandcopy-remote-coverage.csv) · [Per-query support](id-bandcopy-remote-queries.csv) · [Code](id_bandcopy_remote.py). Run `../inputs/env/bin/python -IB experiments/id_bandcopy_remote.py` with local Git objects 134c8a46e and a3a775777. A separate floating-point check reproduced all 588 support flags.
+[Coverage by evening](id-bandcopy-remote-coverage.csv) · [Per-query support](id-bandcopy-remote-queries.csv) · [Code](id_bandcopy_remote.py). Run `python3 -IB experiments/id_bandcopy_remote.py`. A separate floating-point check reproduced all 588 support flags.

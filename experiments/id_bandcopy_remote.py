@@ -5,11 +5,10 @@ from decimal import Decimal as D
 import gzip
 from hashlib import sha256
 from pathlib import Path
-import subprocess
 
 
-def source(rev,path):
-    return subprocess.check_output(['git','show',rev+':experiments/'+path])
+def source(path):
+    return (Path(__file__).parent/path).read_bytes()
 
 
 def write(key,rows):
@@ -19,10 +18,10 @@ def write(key,rows):
         out.writerows(rows)
 
 
-raw = source('134c8a46e','who-clicks/voices.csv.gz')
+raw = source('who-clicks/voices.csv.gz')
 assert sha256(raw).hexdigest()=='eee7e74a960096c22a32f81af5fb56680d6ae0109124bdc7fffd4a87972603e1'
 voices = dict(enumerate(csv.DictReader(gzip.decompress(raw).decode().splitlines()),2))
-cases = list(csv.DictReader(source('a3a775777','id-bandcopy-next-choices.csv').decode().splitlines()))
+cases = list(csv.DictReader(source('id-bandcopy-next-choices.csv').decode().splitlines()))
 assert len(cases)==len({r['query'] for r in cases})==294
 roles = ('first','second','query')
 rows = []
