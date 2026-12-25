@@ -60,7 +60,7 @@ def same_bytes(d):
     return len(twins) - len(far), far, tiny
 
 
-def chains(d, off=0, first=4):
+def chains(d, off=0, first=4, telling=None, part=20_000):
     """Longest runs of files that follow each other in both places, forward or backward, with sizes equal to within TOL bytes (after a shift off).
     Runs shorter than first are not seen. Returns [(length, folder a, place a, folder b, place b, direction, clock a, clock b, spread of the sizes)] or None if there are too many."""
     names = sorted(d)
@@ -71,6 +71,8 @@ def chains(d, off=0, first=4):
         s[a], t[a], f[a] = [x[1] for x in d[k]], [x[0] for x in d[k]], i
     idx = np.arange(len(s) - first)
     good = idx[(f[idx] >= 0) & (f[idx + first - 1] == f[idx])]
+    if telling:                                              # after the score, see after.py: only rows whose sizes say something
+        good = good[np.concatenate([np.append(telling[k], np.zeros(first)) for k in names])[good + np.arange(first)[:, None]].sum(0) >= first]
     if not len(good):
         return []
     win, cell = np.stack([s[good + m] for m in range(first)], 1), 4 * TOL
@@ -81,8 +83,8 @@ def chains(d, off=0, first=4):
     kb, out, hits = kb[o], set(), 0
     for sg in (1, -1):
         q = win[:, ::sg] + off
-        for z in range(0, len(q), 20_000):                                            # one part after the other keeps the memory small
-            rows = np.arange(z, min(z + 20_000, len(q)))
+        for z in range(0, len(q), part):                                            # one part after the other keeps the memory small
+            rows = np.arange(z, min(z + part, len(q)))
             low, side = (q[rows] - TOL) // cell, (q[rows] + TOL) // cell              # every cell that a size within TOL can lie in
             todo = [(np.arange(len(rows)), low)]
             for m in range(first):
