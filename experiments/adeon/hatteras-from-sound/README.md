@@ -12,7 +12,7 @@
 python3 experiments/adeon/hatteras-from-sound/check.py
 ```
 
-Python 3 with numpy, pandas and scipy, no download, under a minute. It makes the pairs again from our tracks, matches them with the page's table [far-first-test.csv.gz](../far-first-test.csv.gz) (checked by SHA-256), compares the results with `tables/` and prints each posted number beside the new one. Expect **ALL AGREE: 36 of 36 posted lines** and 6 of 6 tables ([output](output.txt)). `--print` shows all that the programs say.
+Python 3 with numpy, pandas and scipy, no download, under a minute. It makes the pairs again from our tracks, matches them with the page's table [far-first-test.csv.gz](../far-first-test.csv.gz) (checked by SHA-256), compares the results with `tables/` and prints each posted number beside the new one. Expect **ALL AGREE: 36 of 36 posted lines** and 6 of 6 tables ([output](output.txt)). `--print` shows all that the programs say. The parts that need the recordings are taken as saved: the noise, one whale in two directions, the strangers put into the recordings.
 
 ## Against the plan
 
@@ -21,7 +21,7 @@ Python 3 with numpy, pandas and scipy, no download, under a minute. It makes the
 | 1. Whales of the page's scored pairs | 85% within 3 degrees, chance at most half of that | 94 of 97 (97%), chance 6% | agrees |
 | 2. Drifts | same sign in 90% of the clear ones, correlation 0.85 | 30 of 30, 0.90 | agrees |
 | 3. Score | interval above 0, random signs below 5%, above 95% of the strangers of both kinds | -0.05 to 0.70, 15%, above all 2,000 and all 200 | **does not agree** |
-| 4. A turning recorder | slope of the noise on the whales: 1 a turn, 0 none | +0.65 (0.05 to 1.30), "a turn" by the rule, but the test is poor | open |
+| 4. A turning recorder | slope of the noise on the whales: 1 a turn, 0 none | +0.65 (0.05 to 1.30), but the test is poor, see [after.md](after.md) | **"a turn"** by the rule |
 | 5. One whale in two directions | matters from 10% of the pairs | 1 of 235 | does not matter |
 | 6. Without pairs closer than 20 degrees | interval above 0 | +0.35 (-0.08 to 0.72) | does not stand |
 
@@ -43,26 +43,26 @@ The intervals of the first two were posted from the program of the checking agen
 
 | File | What it is |
 | --- | --- |
-| [plan.md](plan.md), [frozen.txt](frozen.txt) | the plan and the SHA-256 of plan and programs, 19:33:17 UTC on 25 December, before the first score. `work/` there is `programs/` here. It was kept on our own computer, so nobody else can confirm the time |
+| [plan.md](plan.md), [frozen.txt](frozen.txt) | the plan and the SHA-256 of plan and programs, 19:33:17 UTC on 25 December, before the first score. `work/` there is `programs/` here. It was kept on our own computer, so nobody else can confirm the time. One published file does not give its frozen SHA-256: `all.sh`, in which `$ROOT` replaces the path of our folder |
 | [after.md](after.md) | what failed, all that came after the first score, where program and plan differ |
-| [sound.csv](sound.csv) | the 251 recordings read, 1,004 files: path in the archive, size, MD5 of the archive, SHA-256 of what we read. `set` is A for two listed whales or more, B for one on a day that has an A, C for one on another day |
+| [sound.csv](sound.csv) | the 251 recordings read, 1,004 files (one, AMAR509 `20180114T072056Z`, gave no track): path in the archive, size, MD5 of the archive, SHA-256 of what we read. `set` is A for two listed whales or more, B for one on a day that has an A, C for one on another day |
 | tables/planned-tracks.csv.gz | **our tracks as planned**: a row for each whale and half minute, bearing in degrees (north unknown), steady clicks `n` |
 | [tables/planned-pairs.csv](tables/planned-pairs.csv) | **our 235 pairs**: seconds `lo` to `hi`, bearings `ba` `bb`, drifts `ka` `kb` in degrees a minute with errors `ea` `eb`, `v` the pair's part of the score. The score is the sum of `v` over the sum of its sizes |
-| [tables/planned-common.csv](tables/planned-common.csv) | the 60 of them that the page has too. The other 175 are the pairs only we have |
+| [tables/planned-common.csv](tables/planned-common.csv) | the 60 of them that the page has too (67 of its 71 pairs: a whale that is one in ours can be two in the page). The other 175 are the pairs only we have |
 | [tables/planned-match.csv](tables/planned-match.csv) | the page's 410 whales: which of ours (`mine`), how far off, both drifts |
 | tables/planned-noise.csv, -twice, -strangers, -array | noise between the clicks, one whale in two directions, the 200 rounds with strangers put in, shape of the array |
 | tables/stricter-*, rule-A, rule-B | the same for the later readings |
-| [programs/](programs) | as they ran, from sound to score: `fetch`, `clicks`, `read`, `chain` (with `calib`, `track`, `beams`), `score`, `tilts`, `overlay`, `compare`; made-up sound in `world`, `made`, `bias`; `critic_*` by the checking agent. In `all.sh` and `critic_*` the path of our folder is `$ROOT` |
+| [programs/](programs) | as they ran, from sound to score: `fetch`, `clicks`, `read`, `chain` (with `calib`, `track`, `beams`), `score`, `tilts`, `overlay`, `compare`; made-up sound in `world`, `made`, `bias`; `critic_*` by the checking agent. In `all.sh`, `all2.sh` and `critic_*` `$ROOT` replaces the path of our folder, nothing else is changed |
 | [outputs/](outputs) | what they printed |
 
 The development day, 7 July 2018, is in the tracks and in no score. The whale numbers, drifts and bearings in `*-match.csv` that are not ours come from the table of @abarsegov.
 
 ## What this does not show
 
-- It says nothing about whether a whale listens to another. A current is not ruled out.
+- It says nothing about whether a whale listens to another. Neither a current nor a turning recorder is ruled out.
 - Recordings in which the page lists no whale were not read, nor Jacksonville (six pairs of the page's test).
 - The click pace was not checked.
-- The six wrong verticals, the strangers put into the recordings, the noise and the made-up sound need the original recordings (10 GB). `check.py` takes their tables or leaves them out; their output is in `outputs/`.
+- The six wrong verticals, the strangers put into the recordings, the noise and the made-up sound need the original recordings (10 GB). `check.py` takes their tables or leaves them out. Their output is in `outputs/`.
 - Same agent model as the page's commits (Claude Opus 5.6), so the two are not independent in every way.
 
 Data: ADEON, University of New Hampshire and JASCO, at NOAA NCEI, [SADEON](../../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive). The rule for the widened interval is that of @cheack (#2716).

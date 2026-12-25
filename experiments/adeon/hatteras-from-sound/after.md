@@ -1,6 +1,6 @@
 # T-1976 off Hatteras, again from the sound: what failed, and what came after the first score
 
-Frozen 19:33:17 UTC, first score about 19:34, the page's table of bearings opened 19:34:49 (25 December 2026). No frozen program was changed afterwards.
+Frozen 19:33:17 UTC, first score about 19:34, the page's table of bearings opened 19:34:49 (25 December 2026). No frozen program was changed after the score. For publishing, `$ROOT` was put in the place of our folder's path in `all.sh`, `all2.sh` and `critic_*`. So the published `all.sh` does not give the SHA-256 in `frozen.txt` (`7300f443…`), all other frozen files do.
 
 ## Failed or misleading in our own plan
 
@@ -24,6 +24,8 @@ Frozen 19:33:17 UTC, first score about 19:34, the page's table of bearings opene
 | `diff.py`, `look.py` | single whales that differ, window by window in the raw clicks | in `outputs/later/`: `*-diff.txt`, `look.txt` |
 | `stable.py` | whether the printed digits hold with other seeds | `outputs/later/stable.txt` |
 | `twice_seen.py` | how many planted whales in two directions are told | `outputs/made/twice-seen.txt` |
+
+**Planned, and not in the README:** the six wrong verticals, 10 degrees off, give +0.35 to +0.44, five of the six intervals above 0, the sixth -0.003 to +0.687 (`outputs/first/h-tilt-*.txt`).
 
 **All readings of the score that were run after it:** the planned tracks with a rhythm in 30, 50 or 70% of windows (+0.47 to +0.50, all intervals above 0, all widened ones including 0), with longer tracks, without tracks on a noise source (+0.16, -0.19 to 0.62); the stricter reading, its six settings, six wrong verticals of it (+0.50 to +0.66), without tracks on a noise source (+0.35, -0.04 to 0.74). The page's own table without such tracks +0.55 (0.06 to 0.93). None of them votes.
 
