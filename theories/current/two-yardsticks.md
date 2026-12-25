@@ -78,7 +78,7 @@ We had guessed 25% and 17% for humpbacks within days and 8% and 6% over years, 5
 | Sperm whales | **+8 (−6 to +24)**, 54 dates | +14 (+10 to +19) |
 | Humpbacks | +1 (−5 to +10) | +1 (−1 to +3) |
 
-**So for sperm whales the yes over years stands this look, the one within two weeks is not clear in it.** That row had no vote in our plan and is not part of #2799.
+**So for sperm whales the yes over years stands this look, the one within two weeks is not clear in it.** This row was planned, but would have had a vote only if humpbacks had come out high. Its error rate is not known, and it is not part of #2799.
 
 ## Humpbacks close together: company for a few days?
 
