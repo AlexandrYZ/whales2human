@@ -194,6 +194,12 @@ every unmatched candidate. There are 45 comparison strings but
 21 targets have just one option. One string is reused 19 times.
 At most 14 comparisons are possible without reuse.
 
+**Coverage check added in review.** Of the 39 target pairs, 29
+come from 2 March. Removing that day from both sides leaves ten
+matched targets and at most five disjoint matches. None of the
+seven listening priorities above has a strict match. The rhythm
+comparison cannot vouch for any of those seven.
+
 Even matching only count, 57/70 exceed every isolated counterpart
 from other dates. That rule would also flag 12/110 isolated series,
 including 6/83 with a short first gap. It cannot certify an extra

@@ -481,6 +481,14 @@ def match_shape(records, streams, chosen, rows, may_rows):
                         outside.add(r)
                 if min(len(w.clicks), len(r.other.clicks)) >= 4:
                     interior.append(rough(q) > max(rough(w.clicks), rough(r.other.clicks)))
+            if label == "S19A" and relax == 0:
+                print("strict match counts by target tag",
+                      sorted(Counter(r.other.tag for r in graph).items()))
+                print("strict match other lines", sorted(r.other.line for r in graph))
+                reduced = {r: [c for c in v if c.tag != "061b"]
+                           for r, v in graph.items() if r.other.tag != "061b"}
+                print("exclude 061b on both sides, supported and disjoint",
+                      sum(bool(v) for v in reduced.values()), donor_capacity(reduced))
             print("maximum disjoint matches", donor_capacity(graph),
                   "one control", sum(len(v) == 1 for v in graph.values()),
                   "largest reuse", max(Counter(c for v in graph.values() for c in v).values(), default=0))

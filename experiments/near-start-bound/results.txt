@@ -96,6 +96,9 @@ shape same tag incomplete 0 matched 4 donors 12 rougher 4 medians 0.75087 0.1003
 shape other dates incomplete 0 matched 39 donors 45 rougher 39 medians 0.66922 0.06897
 isolated above other-date maximum, early only False total 110 unsupported 0 outside 12
 isolated above other-date maximum, early only True total 83 unsupported 0 outside 6
+strict match counts by target tag [('061b', 29), ('085a', 4), ('090a', 1), ('097a', 1), ('100b', 2), ('115b', 1), ('133a', 1)]
+strict match other lines [10, 20, 33, 94, 112, 142, 172, 237, 242, 247, 328, 345, 358, 420, 514, 515, 521, 565, 587, 593, 596, 772, 774, 776, 781, 782, 863, 1185, 1193, 1670, 1885, 1887, 1889, 2279, 2840, 3084, 3089, 3464, 3715]
+exclude 061b on both sides, supported and disjoint 10 5
 maximum disjoint matches 14 one control 21 largest reuse 19
 S19A relaxation 0 support 39 tags 7 donors 45 above largest 39 rougher than both parts 57 of 65
 required outside 25 delete all inside and unmatched 85/46.769937=1.817407
