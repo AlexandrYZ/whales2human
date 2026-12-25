@@ -3424,6 +3424,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-1607 · The last call of an exchange](last-word/README.md)
 
+[T-2825 · Reply or silence](reply-or-silence/README.md)
+
 [T-1832 · Type-change turn point](coda-boundary/README.md)
 [T03 · Anticipated ending](anticipated-ending/README.md)
 
@@ -55606,6 +55608,31 @@ python3 after.py $C/705 geometry-amar705.json --recorder AMAR705
 ```
 
 The commands for 2017-2018 and for the ten full days are in the [notes](accepted-again/course/notes.md). Expected: [score](accepted-again/course/score-amar705.txt), [2017-2018](accepted-again/course/score-season.txt), [ten days](accepted-again/course/score-ten-days.txt), [comparison](accepted-again/course/compare.txt), [after](accepted-again/course/after.txt), [part 2](accepted-again/hour/score.txt).
+
+## T-2828 Two yardsticks
+
+[Result](../theories/current/two-yardsticks.md) · [plan](two-yardsticks/plan.md) · [input](two-yardsticks/fetch.py) · [rule of #2799](two-yardsticks/comeback.py), [program](two-yardsticks/yard.py), [counts](two-yardsticks/supply.txt), [made-up animals](two-yardsticks/worlds.txt), [first output](two-yardsticks/score.txt), [output that repeats](two-yardsticks/score_again.txt) · [second count](two-yardsticks/check.py), [output](two-yardsticks/check.txt) · [after the score](two-yardsticks/after.py), [output](two-yardsticks/after.txt) · [reviewer's program](two-yardsticks/review_check.py), [output](two-yardsticks/review_check.txt) · [after the review](two-yardsticks/after_review.py), [output](two-yardsticks/after_review.txt). Python 3 with NumPy. `fetch.py` and `check.py` need none.
+
+The input is [S2828H](../SOURCES.md#s2828h-named-humpbacks-and-killer-whales-of-happywhale), 16 MB, kept outside the repository. `fetch.py` reads the three datasets from GBIF without a login and compares the SHA-256.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/two-yardsticks
+D="$(mktemp -d)"
+python3 -I $E/fetch.py "$D"
+python3 -I $E/yard.py supply "$D"
+python3 -W ignore -I $E/yard.py score "$D"     # score_again.txt
+python3 -I $E/check.py "$D/humpback.jsonl" humpback
+python3 -I $E/check.py "$D/killer.jsonl" killer
+python3 -W ignore -I $E/after.py "$D"
+python3 -W ignore -I $E/review_check.py "$D"
+python3 -W ignore -I $E/after_review.py "$D"
+python3 -W ignore -I $E/yard.py worlds "$D" "groups" 40 2   # other societies are named in worlds.txt
+```
+
+Expect three times `same file as in the plan`, then `near 0.037, far 0.033` for humpbacks over years, `READING days: OPEN` and `READING years: THE SCALE HOLDS`. The score takes some minutes, the made-up animals hours. No manual step.
+
+**One line changed after the score.** A loop over a set ran in another order each time, so `score.txt` cannot be repeated to the last digit. `comeback.py` now sorts it, as #2799 does. It was byte for byte the program of `f9dc795d6` when the score was made. `score_again.txt` differs in some ranges by at most 0.0034 and in two p values. `worlds.txt` was made before that change and was not run again.
 
 ## T-2822 Porpoises and dolphins
 
