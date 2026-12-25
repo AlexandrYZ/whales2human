@@ -68,17 +68,21 @@ If the fast callers dived as off Dominica, we would see about 24 of these 87 go 
 
 **What this round cannot do.** The encounters are the same ones, so these are not other whales. And the hours were chosen because the first look had heard something like a call there, which a long session makes more likely than a short burst.
 
-## Found afterwards: the deepest callers come up
+## Found afterwards: deep callers are on the move
 
-Nobody planned this look, so it is a lead and not a result ([output](../../experiments/gulf-fast-start/coming_up.txt)). It takes the callers of both rounds by the delay of their echo:
+Nobody planned this look, so it is a lead and not a result ([output](../../experiments/gulf-fast-start/on_the_move.txt)). It takes the callers of both rounds by the delay of their echo:
 
-| Echo after the click | Whale at least this deep | Callers coming up | Hunting whales coming up |
+| Echo after the click | Whale at least this deep | Callers going up or down | Whales hunting at that depth |
 | --- | ---: | ---: | ---: |
-| 21 to 50 ms | 16 m | 17 of 82 (21%) | 15 of 94 (16%) |
-| 50 to 100 ms | 38 m | 9 of 27 (33%) | 19 of 146 (13%) |
-| **100 ms and more** | 75 m | **12 of 19 (63%)**, 30% to 90% | 109 of 579 (19%), 14% to 24% |
+| 21 to 50 ms | 16 m | 32 of 82 (39%) | 35 of 94 (37%) |
+| 50 to 100 ms | 38 m | 12 of 27 (44%) | 51 of 146 (35%) |
+| **100 ms and more** | 75 m | **16 of 19 (84%)**, 65% to 100% | 217 of 579 (37%), 32% to 43% |
 
-Fast and slower callers do the same there, 8 of 13 and 4 of 6. The 19 calls come from 12 encounters, and in 7 of these the callers come up. The second program has 10 of 16. Off Dominica it is the other way round: of 511 calls between 60 and 250 m, 65% were made going down and 18% coming up ([T-1947](../current/way-down.md)). So whales off Dominica may call when the hunt begins, and these when it is over. Two warnings. We looked at several depths and ways after the counts. And a caller with its nose up sends more of its click to the surface, so we may hear its echo more easily than that of a caller going down. New sound has to decide.
+Most whales that hunt at 75 m and deeper swim level. Those that call there are on their way: 12 come up, 4 go down, 3 are level. Fast and slower callers do the same, 11 of 13 and 5 of 6. The 19 calls come from 12 encounters. The second program has 14 of 16.
+
+Off Dominica it looks alike. On 13 tags none of 604 marked calls fell where the whale with the tag was deep and level. On one more tag 113 did, 110 of them calls of another whale ([T-362](../current/deep-rise.md)). It stayed open there whether such calls are rare or were only not marked. Here a program found the calls without knowing the way of the whale, so this speaks for rare. But the way itself is another one. Of 511 calls between 60 and 250 m off Dominica 65% were made going down and 18% coming up ([T-1947](../current/way-down.md)). So whales there may call mostly when the hunt begins, and these when it is over.
+
+Do we hear a whale better when it comes up? The hunting whales say no. Their echoes are equally loud on the way up and down, within 1.5 dB, and an echo as loud as the click itself is more common on the way down (48 of 160) than on the way up (15 of 143). We chose the depth and the words after the counts, though, so new sound has to decide.
 
 ## Do whales leave the surface around a call?
 
@@ -141,7 +145,7 @@ Each change has a dated note in the [plan](../../experiments/gulf-fast-start/pla
 ## Next
 
 - **On the same sound, a harder question:** after a call, do several whales leave the surface, more than their own movement before it foretells? Nearly every listener test here rests on the same tags ([T-2703](../current/listener-summary.md)). A microphone on the bottom sees every whale around it, tagged or not. The [plan](../../experiments/gulf-fast-start/plan-after.md) has been public since 00:37 UTC on 25 December, before anything about it was counted. A [second plan](https://github.com/Tenischev/whales2human/blob/gulf-after-a-call/experiments/after-a-call/plan.md), public since 05:18 UTC, asks the same of whales that hunt below: do they fall silent, turn, come up or stop when another begins to call?
-- **In a third population: do deep callers come up?** The network of recorders that we used [in the Pacific](../current/pacific-fast-start.md) also exists at full quality, folder `pifsc/audio/pipan_200` of the same public bucket. We tried one of the recordings that we had used before, and whole dives show in it as clearly as here. Eight of its deployments from 2019 to 2024 (Pearl and Hermes Reef, American Samoa, Hawaii) are not named on any page of this project. The question comes from the lead above, and there nobody has looked.
+- **In a third population: are deep callers on the move, and which way?** The network of recorders that we used [in the Pacific](../current/pacific-fast-start.md) also exists at full quality, folder `pifsc/audio/pipan_200` of the same public bucket. We tried one of the recordings that we had used before, and whole dives show in it as clearly as here. Eight of its deployments from 2019 to 2024 (Pearl and Hermes Reef, American Samoa, Hawaii) are not named on any page of this project. The question comes from the lead above, and there nobody has looked.
 - **With tags:** the two recordings from Woods Hole named above.
 
 ## Closest results, and thanks
