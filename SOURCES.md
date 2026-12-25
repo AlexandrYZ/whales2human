@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-25 | @boris-timofeenko · [#2866](https://github.com/DenisSergeevitch/whales2human/pull/2866) | [T-2866 Thunder by the second](theories/failed/thunder-second.md) | New [S2866G](#s2866g-lightning-seen-by-goes-16): times and places of flashes within 100 km of S6. Raw sound of [SRHGOM](#srhgom-gulf-rockhopper-recordings), 26 whole hours, streamed and not kept. The table of trains and the positions of @abarsegov ([T-2666](discoveries/pace-hours-apart.md)) to pick hours with whales, and the daily counts of [S2732L](#s2732l-daily-lightning-counts) to pick 30 days. Our counts around every flash are [published](experiments/thunder-second/flashes.csv), no sound and no source rows. |
 | 2026-12-24 | @cheack · [#2711](https://github.com/DenisSergeevitch/whales2human/pull/2711) | [T-1254 · Shared course of 2017-2018, every day alike](discoveries/shared-course-leverage.md#the-season-2017-2018-with-every-day-alike) | Reuse the published [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) tables of @abarsegov: season-windows.csv and season-pairs.csv of [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522), SHA-256 pinned in [the program](experiments/course-equal-days/days.py), and the heading tables of [#1254](https://github.com/DenisSergeevitch/whales2human/pull/1254) through the audit of @SeiOkami, [#1731](https://github.com/DenisSergeevitch/whales2human/pull/1731). Range repaired as in [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272). No audio, no new material. |
 | 2026-12-24 | @cheack · [#2714](https://github.com/DenisSergeevitch/whales2human/pull/2714) | [T-1522 · Neighbours' forecast, every day alike](discoveries/group-keeps-course.md#every-day-alike) | Reuse the two published [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) forecast tables of @abarsegov, season-forecasts.csv and later-forecasts.csv of [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522), SHA-256 pinned in [the program](experiments/forecast-equal-days/forecast.py). Scored again on the corrected ones of the open [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272), which are not copied here. No audio, no new material. |
 | 2026-12-24 | @cheack · [#2715](https://github.com/DenisSergeevitch/whales2human/pull/2715) | [T-2715 · Shared depth by month](theories/failed/depth-by-month.md) | Reuse the published [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) tables of @abarsegov: minute depths and pairs of three seasons and the two forecast tables, from [#1257](https://github.com/DenisSergeevitch/whales2human/pull/1257) and [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522), SHA-256 pinned in the programs. The echo counts by recorder are cited from [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272). No audio, no new material. |
@@ -10298,6 +10299,15 @@ License CC BY-NC-ND 4.0, so the files are linked and not copied. We publish our 
 - `nldn-tiles-2016.csv.gz`: `be50ec161328171323a912614dcc73f3b902fd21ea1f3272ac39a289d486c7e7`
 - `nldn-tiles-2017.csv.gz`: `4396d73d9d40d1ccdfbb224ef06d5cd00f5ddeb4aed5dee2b32c662a345c8f5b`
 - [T-2732](theories/failed/gulf-calendar.md) counts strikes within 15 km and at 60 to 120 km from the recorders of [S397G](#s397g-gulf-click-classes).
+
+## S2866G Lightning seen by GOES-16
+
+**Geostationary Lightning Mapper of the satellite GOES-16**, NOAA and NASA, product GLM-L2-LCFA (events, groups and flashes, one file for every 20 seconds), from the [open bucket of NOAA](https://registry.opendata.aws/noaa-goes/), 25 December 2026. Open data of the US government. The instrument: Steven J. Goodman and colleagues (2013), [The GOES-R Geostationary Lightning Mapper (GLM)](https://doi.org/10.1016/j.atmosres.2013.01.006), *Atmospheric Research* 125-126, 34-49.
+
+- **Read the unit of `flash_time_offset_of_first_event` from each file.** In the files we opened it is milliseconds from June to October 2018 and seconds from November 2018.
+- It sees flashes inside clouds as well as strokes to the ground or sea and does not tell them apart.
+- That lightning can be heard under water in the Gulf: Roy T. Arnold, Henry E. Bass and Anthony A. Atchley (1984), [Underwater sound from lightning strikes to water in the Gulf of Mexico](https://doi.org/10.1121/1.391065), *Journal of the Acoustical Society of America* 76, 320-322, abstract.
+- [T-2866](theories/failed/thunder-second.md) uses the flashes within 60 km of three recorders on 30 days of 2018 to 2020.
 
 ## S1850K Killer whale tags
 

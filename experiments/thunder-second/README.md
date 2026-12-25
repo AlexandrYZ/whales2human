@@ -1,6 +1,6 @@
 # Thunder by the second
 
-Programs and outputs of [T-NNNN](../../theories/failed/thunder-second.md). The [plan](plan.md) was public before any sound of a stormy hour was read.
+Programs and outputs of [T-2866](../../theories/failed/thunder-second.md). The [plan](plan.md) was public before any sound of a stormy hour was read.
 
 | File | What it does |
 | --- | --- |
@@ -34,4 +34,4 @@ python3 recount.py HOURS FLASHES
 
 `trains.csv.gz` and `positions.csv` are of [deep-gulf](../deep-gulf/) by @abarsegov. `positions.csv` puts one deployment of S7 at 82.257 W, a slip for 89.258 W, which the programs correct.
 
-Inputs, none republished: [GOES-16 GLM](../../SOURCES.md#snnnng-lightning-seen-by-goes-16), [SRHGOM](../../SOURCES.md#srhgom-gulf-rockhopper-recordings), [S2732L](../../SOURCES.md#s2732l-daily-lightning-counts).
+Inputs, none republished: [GOES-16 GLM](../../SOURCES.md#s2866g-lightning-seen-by-goes-16), [SRHGOM](../../SOURCES.md#srhgom-gulf-rockhopper-recordings), [S2732L](../../SOURCES.md#s2732l-daily-lightning-counts).

@@ -1,8 +1,8 @@
-# T-NNNN · Sperm whales do not fall silent when lightning strikes near them
+# T-2866 · Sperm whales do not fall silent when lightning strikes near them
 
 **In the 20 seconds after a lightning flash within 15 km, recorders on the bottom of the Gulf of Mexico count as many sperm whale clicks as in the 20 seconds before: +2.4%, 95% range -2 to +7.** We had foretold fewer. A fall of 10% would have been found. But the thunder itself does not reach these recorders in a way we can measure, so this says that hunting goes on under a thunderstorm, not that whales ignore a sound they hear.
 
-2026-12-25 · planned vote, failed · @boris-timofeenko · {PR} · [Plan, programs, outputs](../../experiments/thunder-second/README.md)
+2026-12-25 · planned vote, failed · @boris-timofeenko · [#2866](https://github.com/DenisSergeevitch/whales2human/pull/2866) · [Plan, programs, outputs](../../experiments/thunder-second/README.md)
 
 ## The question
 
