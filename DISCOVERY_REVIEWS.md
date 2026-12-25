@@ -2046,6 +2046,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1820](https://github.com/DenisSergeevitch/whales2human/pull/1820). No discovery changed. [Acceleration at the first click](theories/failed/click-edge.md) missed the planned retention threshold without 2 March. The same recordings cannot establish a listener response or settle the sensor clock. No progress check changed.*
 
+*Reviewed 2026-12-25 on [NEW, @abarsegov](https://github.com/abarsegov/whales2human/tree/claude/near-and-quiet). No discovery changed. A frozen test inside the Gulf of Maine of the lead of [#2803](https://github.com/DenisSergeevitch/whales2human/pull/2803): a hunting whale makes [fewer slow clicks when another hunts near its direction](theories/current/near-quiet.md), x0.60 (0.39 to 0.90), held by the rule. Only 21% of the listed directions have the steady beat of a sperm whale, and with those alone it is undecided, x0.74 (0.30 to 1.42). The lead stays open. The progress bar is unchanged.*
+
 *Reviewed 2026-12-21 in [#761](https://github.com/DenisSergeevitch/whales2human/pull/761). No discovery changed. [Recover a masked length class](theories/failed/date-transfer.md) failed its own T02 test. These day aggregates cannot identify a response by another animal or alter W03.*
 
 *Reviewed 2026-12-20 and revised 2026-12-22 in [PR #263](https://github.com/DenisSergeevitch/whales2human/pull/263). No discovery changed and the progress bar is unchanged. [Does a more regular coda invite a quicker reply?](theories/failed/regular-invites.md) is retired: corrected gain −0.00047 on 1/7 dates (frozen −0.00045 on 1/7) after review corrections, one of 21 tests by @yesetsissenov on the same dates.*

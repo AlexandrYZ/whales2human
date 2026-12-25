@@ -75,3 +75,7 @@ So an effect as large as at the entrance is found in about four of five studies,
 - **Near in direction is not near.** Two whales 20 degrees apart may be kilometres from each other. This blurs an effect of closeness and does not make one.
 - **One whale written down twice** would give each entry half of the calls. We looked at this at the entrance. The clicks of a near pair fall at all places between each other's, as those of pairs far apart do, and with as little scatter.
 - **The same whales** may return, and 36 of the 83 calls come from one recorder.
+
+---
+
+**Two names corrected after the score, 2026-12-25.** The plan above is as frozen. It says five places and puts more than half of the 83 callers at Georges Basin. The places are four. The callers, 52 of 83, belong to `georges2022` and `georges2024`, which is AEON2, 85 km inside the Northeast Channel. Our short name was misleading. Data, count and rule are not touched.
