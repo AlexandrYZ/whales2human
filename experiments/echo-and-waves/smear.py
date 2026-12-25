@@ -2,7 +2,7 @@
 """How long is the tail of the surface echo? From sound alone, for every minute of every echo line around the encounters of the Gulf test.
 
     KEEP=levels python3 smear.py pieces.pkl            every minute of every line; levels as kept by ../gulf-fast-start/leaving.py around
-    python3 smear.py table pieces.pkl waves.csv        one row for each encounter
+    python3 smear.py table pieces.pkl waves.csv        one row for each encounter; pieces.csv beside it holds the pieces that count
 
 A piece is one minute of one line (../gulf-fast-start/after.py). Around the expected place of the echo we take the energy after every click of 22 dB or more,
 divide it by the energy of the click, cap it at .3 and take the mean over the clicks. To this we fit an exponential tail of length T.
@@ -114,9 +114,13 @@ def middle(a):
     return float(np.mean(a[len(a) // 5:len(a) - len(a) // 5]))
 
 
+def counts(z):
+    return z["out"] >= FIT and SHORT < z["T"] < LONG and z["ms"] >= EARLY
+
+
 def table(Z):
     """One value for each encounter: how long the tail is for an echo 200 ms after its click."""
-    good = [z for z in Z if z["out"] >= FIT and SHORT < z["T"] < LONG and z["ms"] >= EARLY]
+    good = [z for z in Z if counts(z)]
     call = np.array([z["call"] for z in good])
     t, d = np.log([z["T"] for z in good]), np.log([z["ms"] / 200 for z in good])
     names, at = np.unique(call, return_inverse=True)
@@ -149,11 +153,18 @@ def table(Z):
 
 if __name__ == "__main__":
     if sys.argv[1] == "table":
-        rows = table(pickle.load(open(sys.argv[2], "rb")))
+        Z = pickle.load(open(sys.argv[2], "rb"))
+        rows = table(Z)
         with open(sys.argv[3], "w", newline="") as f:
             w = csv.DictWriter(f, list(rows[0]), lineterminator="\n")
             w.writeheader()
             w.writerows(rows)
+        number = {r["call"]: i for i, r in enumerate(rows)}
+        with open(pathlib.Path(sys.argv[3]).with_name("pieces.csv"), "w") as f:
+            f.write("encounter,middle,delay,way,clicks,tail,begin,out\n")
+            for z in sorted(filter(counts, Z), key=lambda z: (number.get(z["call"], -1), z["mid"], z["ms"])):
+                if z["call"] in number:
+                    f.write(f"{number[z['call']]},{z['mid']:.0f},{z['ms']:.2f},{z['way']:.1f},{z['n']},{z['T']:.2f},{z['shift']:.2f},{z['out']:.0f}\n")
     else:
         gulf = HERE.parent / "gulf-fast-start"
         at = {key(r): l.middle(r) for r in load(gulf / "calls.csv")}
