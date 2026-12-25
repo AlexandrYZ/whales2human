@@ -178,3 +178,14 @@ we record two challenges. All are post hoc and cannot promote a claim.
    Finally split B→P into labels 0/1 on the full denominator and
    check the wearer-only and pooled alternatives on the shifted grid.
    Report each result, with no selection of a winning substitute.
+
+3. Extra counterexample from adversarial review, after the first
+   results and before computing it. Within each tick keep the exact
+   number k of openings and all m clicks in the band. Average V over
+   all k-subsets of the m clicks. Compare this three-column probability
+   vector instead of V and alongside V, training afresh beside B.
+   Also average **loss** over these assignments with P weights fixed.
+   Report the number of ticks and positives where V can vary, and
+   their contributions. This breaks the association of pulse with the
+   designated opening while preserving pulse composition and opening
+   count. It can violate series structure across ticks. No p-value.
