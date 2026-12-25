@@ -54524,7 +54524,7 @@ It compares the tables with paces, pulses, slow clicks and depths that others pu
 python3 check.py findings
 ```
 
-**Two failed tests once more, with our verticals** ([plan, public before the numbers](whale-minutes/recount-plan.md)), a minute, with numpy, scipy and numba. It reads the new tracks and starts that stand beside it:
+**Two failed tests once more, with our verticals** ([plan, public before the numbers](whale-minutes/recount-plan.md)), a minute, with numpy, scipy and numba. Expect [this](whale-minutes/recount.txt). It reads the new tracks and starts that stand beside it:
 
 ```sh
 python3 recount.py score
