@@ -56544,3 +56544,15 @@ python3 -I $E/hunt_pairs.py "$D/clall.txt" experiments/behaviour-labels/deployme
 
 Under a minute each. Expect `tags with a wearer in S19A that the rule names: 12, as in S19A: 12` and `new: 1 of 5 bouts at the surface fall in a dive of the tag`. Fixed seeds, no manual step.
 
+## Caller-own-climb
+
+[Does a whale's own coda at depth say it will climb?](../theories/failed/caller-own-climb.md) asks whether the tag wearer's own coda in the past 5 s, at 20 m or deeper, forecasts the change of its vertical velocity over the next 30 s beyond its own depth, vertical motion, posture, time since the surface and calling. [Plan](caller-own-climb/plan.md) committed first, [development choice](caller-own-climb/dev-note.md) committed before the later dates were loaded. The later dates are the reused dates of [Which recordings count](#which-recordings-count) plus 2016-04-12. It reads [S19A](../SOURCES.md#s19a-retagged-deployment) `retag.csv` and 22 [S06](../SOURCES.md#s06-depth-and-posture) v2 prh files (SHA-256 pinned in the script) through [tools/s06.py](../tools/s06.md) with its default repairs. `D` holds `S01/retag.csv` and `S06/`.
+
+```sh
+python3 -I experiments/caller-own-climb/score.py --retag "$D/S01/retag.csv" --tags "$D/S06" --dev
+python3 -I experiments/caller-own-climb/score.py --retag "$D/S01/retag.csv" --tags "$D/S06" --held
+python3 -I experiments/caller-own-climb/check.py --retag "$D/S01/retag.csv" --tags "$D/S06"
+```
+
+`--dev` prints 1,506 development points (414 cue), C1 −0.000089 (2/7), C2 −0.000067 (3/7) and `chosen C1 (default: neither positive)`. `--held` (about a minute) prints 818 later points (228 cue), gain +0.000047 on 3/7 dates, rotation p 0.344, placebo −0.000223, contrast p 0.604 and `NOT HELD` ([output](caller-own-climb/held-output.txt)). The check is separate code and prints the same counts and gains, rotation p 0.333 and `verdict NOT HELD`. Fixed seeds, no manual step. `--out FILE` copies the printed output to a file.
+
