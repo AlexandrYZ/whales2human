@@ -2,6 +2,8 @@
 
 [T-2256 · Search-click phase after a coda](../theories/current/coda-search-phase.md#replay) · [Frozen plan](recheck-coda-search-phase/plan.md). Rebuild the four spent Hawaiian click tables from pinned blobs. Expect 26 eligible opportunities, one matched shift and zero scorable interrupted pairs.
 
+[T-1443 · Three-way wearer-form audit](recheck-wearer-repertoire/README.md) · [Frozen plan](recheck-wearer-repertoire/plan.md) · Reconstruct the original 145 corrected returns and the only eligible three-way comparison with two standard-library replays.
+
 [T-2937 · Seven dialogue forecasts](dialogue-seven-forecast/README.md) · [Report](../theories/current/dialogue-seven-forecast.md) · [Selection audit](dialogue-seven-forecast/selection-audit.md) · [Opener bounds](dialogue-seven-forecast/opener-bounds.md) · [Cross-export audit](dialogue-seven-forecast/opener-crosswalk.md) · [Conditional audit budget](dialogue-seven-forecast/opener-audit-budget.md) · [Immediate-transition crosswalk](dialogue-seven-forecast/transition-crosswalk.md) · [Repair issue crosswalk](dialogue-seven-forecast/repair-crosswalk.md) · [Adaptation support](dialogue-seven-forecast/adaptation-support.md) · [Triadic order and prospective design](dialogue-seven-forecast/triad-order.md). Negative family result, differential observed selection, conditional label bounds and agreement without acoustic validation. · [Three physical tags](dialogue-seven-forecast/tag-triad.md): one conditional date, 37 focal-ID windows, no movement score. · [AEON three-track and pace audit](dialogue-seven-forecast/aeon-neighbour.md): strict zero test, acoustic-only nearest gain zero.
 
 [T-2846 · Watkins cross-pair ordinary track audit](watkins-track-crosscheck/README.md) · [Report](../theories/failed/watkins-track-crosscheck.md) · Full-match and [four-click prefix-only](watkins-track-crosscheck/README.md#four-click-prefix-follow-up) engineering gates failed on both main tapes; replay needs six pinned derived gzip tables only.
@@ -1158,6 +1160,14 @@ tails .14904, .19142 and .00002 under the specified order model.
 Run `python3 -I experiments/dive-risk/check.py` with NumPy and SciPy.
 Expect `clock OK` and 17 versus 470 alarms on the same constructed
 surface observations. Replaying T-1577 finds 457 pending moments.
+
+## T-3000 · Equal weight for each return period
+
+[Result](../theories/failed/return-period-weights.md) · [plan](recheck-return-period-weights/plan.md) · [inputs and replay](recheck-return-period-weights/README.md#replay)
+
+Run with the frozen S06/S19A subset and the pinned T-2863 forward clock.
+Expect 7,661 scored ticks across 110 periods, with +0.278760 and +0.172931
+joint bits per 1,000 ticks under the two score weights.
 
 ## T-2925 · One, two or three contributing files from six clicks without a caller template?
 
