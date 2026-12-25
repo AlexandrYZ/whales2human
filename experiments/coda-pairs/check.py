@@ -72,6 +72,10 @@ for table, path in zip(("S19A", "dialogues"), sys.argv[1:3], strict=True):
         f"with wrong clocks {total['chance']:.1f}" + (f"; credited to both wearers {total['both wearers']}" if table == "S19A" else "")
     )
     print(f"rows that are another view of a coda in the table: {len(coda_pairs.second(table))}, {len(coda_pairs.second(table)) / len(rows):.1%}")
+    twice = [r for r in coda_pairs.listed(table) if r["click_twice"]]
+    print(
+        f"pairs in which one row has a click twice and the other has not: {len(twice)}, in {sum(r['click_twice'] < max(r['line'], r['other_line']) for r in twice)} of them the first row"
+    )
     if table == "S19A":
         print("time between pulses alike within 0.1 ms, which the pairing does not use:")
         for kind in "by both", "by time only", "by the rule only":

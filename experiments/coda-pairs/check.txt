@@ -14,6 +14,7 @@ sw119a/b     95   94      94                 75                         2       
 sw133a/b     52  157      10                  9                         0                             0.0   -1 to +1
 all: 461 pairs, 6 of them with a row that holds two codas; the usual rule finds 333 and pairs 35 others; with wrong clocks 1.5; credited to both wearers 51
 rows that are another view of a coda in the table: 454, 11.5%
+pairs in which one row has a click twice and the other has not: 12, in 4 of them the first row
 time between pulses alike within 0.1 ms, which the pairing does not use:
   pairs found by both           290 of 333, 87%
   pairs found by time only      91 of 122, 75%
@@ -35,5 +36,6 @@ sw119a/b     95   94      94                 75                         2       
 sw133a/b     52  158      10                  9                         0                             0.0   -1 to +1
 all: 462 pairs, 0 of them with a row that holds two codas; the usual rule finds 339 and pairs 35 others; with wrong clocks 1.5
 rows that are another view of a coda in the table: 457, 11.9%
+pairs in which one row has a click twice and the other has not: 3, in 0 of them the first row
 
 DominicaCodas: 448 pairs by the numbers of the codas, the usual rule finds 336

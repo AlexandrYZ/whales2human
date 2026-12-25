@@ -15,15 +15,19 @@ coda_pairs.second("S19A")    # the lines to leave out so that every coda counts 
 
 `"dialogues"` is `sperm-whale-dialogues.csv`, `"DominicaCodas"` is `DominicaCodas.csv`. The list belongs to the pinned versions of the three files.
 
+**Which row stays.** The first one of a coda, unless one click is entered twice in it, as two marks under 15 ms apart or with a gap of 0. In 12 pairs of S19A one row has that and the other has not, and in four of them it is the first row. The column `click_twice` names it.
+
 **When to leave a row out.** Where you count cases, every coda should count once. Where you ask what one tag heard in the last minute, keep both rows: each belongs to the record of its own tag.
 
-**Does a published result hang on the missed pairs?** This writes a table in which both rows of a missed pair have the same clicks, so the old rule finds it and the old program can stay as it is:
+**Does a published result hang on the missed pairs?** This writes a table in which the row to leave out has the clicks of the row that stays. So the old rule finds the pair, and the old program can stay as it is:
 
 ```sh
 python3 tools/coda_pairs.py alike "$D/S19A.csv" S19A-alike.csv      # the same for the two tables of S01
 ```
 
-It is made for this test and is no better record of the clicks. With it the rule also pairs three more codas that are not the same.
+It is made for this test and is no better record of the clicks. With it the rule finds all pairs but the six with a row that holds two codas. It also pairs three more codas that are not the same.
+
+A first version copied the row with more clicks, and so a click entered twice could replace a good row. @DenisSergeevitch and @GusevV1987 found that in [the review](https://github.com/DenisSergeevitch/whales2human/pull/3074). All numbers here are from the mended version.
 
 ## How the pairs were found
 
@@ -48,19 +52,20 @@ The clocks agree with those of [T-1940](../theories/current/cross-view-callers.m
 In the dialogues of S01 the rule finds 339 of 462, in `DominicaCodas.csv` 336 of 448 ([output](../experiments/coda-pairs/check.txt)).
 
 - **A second program agrees.** Another model (GPT-6.3 Astra) wrote it from the text of this page and got the same 458 pairs that a first version of the list had. Then it read the rows and found the three that hold two codas.
+- **Two more searches agree.** @DenisSergeevitch got the same 462 pairs in the dialogues and all 455 pairs of S19A without a row that holds two codas. @GusevV1987 wrote a program with rules of its own before he opened this list. It found 445 of the 461 pairs of S19A, and he took the other 16 for one coda when he looked at their clicks.
 - **With the clocks set wrong by 20 to 400 s** the same search gives 1.5 pairs on average.
 - **What others found by hand is in it:** the missed pairs named in [the ends of codas](../discoveries/closing.md), [its repeat on S19A](../discoveries/closing-retagged.md) and [the depth of dives](../theories/current/dive-depth.md).
 - **The time between the pulses inside a click, which we did not use,** is alike within 0.1 ms in 87% of the pairs that both ways find, in 75% of those found by time alone, and in 42% of any two codas of these tags. The 75% may mean that the clicks of these rows were marked less well, or that some pairs are wrong.
 - **Why the rule misses them:** in 102 pairs at least one gap differs by more than 2 ms, in 20 one tag has more clicks, and 6 belong to the rows with two codas.
 - **The rule also pairs 35 codas that are not the same.** On 1 April 2015 one rhythm comes again and again. There 28 pairs of different codas pass, five of them less than a minute apart.
-- **One pair may be missing:** lines 2188 and 2475 of S19A start at the same moment, but only two of their clicks fall together.
+- **One pair may be missing:** lines 2188 and 2475 of S19A start within about 1 ms of the clock, but only two of their clicks fall together. @GusevV1987 also takes them for one coda.
 
 ## What changes in published results
 
-**Two so far.**
+**So far one result, by one call.**
 
 - **[W01](../discoveries/closing.md):** right in 69 of 72 cases, with the old rule in 71 of 74. @maksim201242 had found both repeats by hand ([#2697](https://github.com/DenisSergeevitch/whales2human/pull/2697)).
-- **[Its repeat on S19A](../discoveries/closing-retagged.md):** right in 63 of 68, before in 65 of 70. Against matched codas 47 of 49 where 30.33 are expected, before 49 of 51 against 31.17. One of the two repeats was known.
+- **[Its repeat on S19A](../discoveries/closing-retagged.md):** right in 64 of 69, and against matched codas in 48 of 50 where 30.83 are expected. That page says so already, there is no new repeat.
 
 Neither verdict changes. **All other published commands that read these tables are running again.** Their list comes here before this page is proposed for merging.
 
