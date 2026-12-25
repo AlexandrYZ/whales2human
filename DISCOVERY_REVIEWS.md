@@ -2142,6 +2142,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#794](https://github.com/DenisSergeevitch/whales2human/pull/794). No discovery changed. The [fixed-clock forecast](theories/failed/marked-grid.md) improved on six later dates but lost on May 23. A marked start does not identify a listener or a response.*
 
+2026-12-25 · @weals-theater · [#2884](https://github.com/DenisSergeevitch/whales2human/pull/2884) · No discovery changed. [T02 · One second without voice labels](theories/failed/marked-grid.md#one-second-without-voice-labels) finds that the issue rule can reverse an anonymous opening coefficient. Same recordings and unresolved roles. The conditional joining results and progress bar stay unchanged.
+
 *Reviewed 2026-12-21 in [#795](https://github.com/DenisSergeevitch/whales2human/pull/795). No discovery changed. [Time on both sides of one buzz](theories/current/split-budget.md) is bounded under disjoint annotation and alignment assumptions. No identified recipient or independent field confirmation.*
 
 *Reviewed 2026-12-22 on [#1613](https://github.com/DenisSergeevitch/whales2human/pull/1613). **One measurement finding added, one earlier result qualified.** [Three Dominica tags](discoveries/compass-repair.md) have a sign error in one sensor, so their published headings and turns are wrong. After the repair prediction 1 of [T-429](theories/current/stillness.md) is inconclusive under its own rule. Thirteen other programs keep their verdict. The progress bar does not move.*
