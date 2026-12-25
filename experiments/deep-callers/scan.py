@@ -20,6 +20,7 @@ DEPTH = {r["deployment"]: float(r["depth_m"]) for r in csv.DictReader(open(pathl
 def look(a):
     name, size = a; o = []
     try:
+        if w.silent(name): return name, o
         for q in PLACES:
             at = int(size * q)
             if at and size - at < PIECE / 4: continue
@@ -55,11 +56,11 @@ def main(out, procs, deps):
             t = time.time(); F = w.recordings(dep); f = out / f"{dep}.look.json"
             if f.exists(): L = json.loads(f.read_text())
             else:
-                L = {}
-                for n, o in pool.imap_unordered(look, [(n, s) for n, s, _ in F], chunksize=2):
+                half = out / f"{dep}.look.half.json"; L = json.loads(half.read_text()) if half.exists() else {}      # so that a stopped run can go on
+                for n, o in pool.imap_unordered(look, [(n, s) for n, s, _ in F if n not in L], chunksize=2):
                     L[n] = o
-                    if len(L) % 500 == 0: print(dep, len(L), "of", len(F), round(time.time() - t), "s", flush=True)
-                f.write_text(json.dumps(L))
+                    if len(L) % 500 == 0: print(dep, len(L), "of", len(F), round(time.time() - t), "s", flush=True); half.write_text(json.dumps(L))
+                f.write_text(json.dumps(L)); half.unlink(missing_ok=True)
             lost = [n for n, o in L.items() if isinstance(o, str)]; at = {n: i for i, (n, s, _) in enumerate(F)}; end = {}; todo = set(); seen = {}; hints = 0
             for n, o in L.items():
                 for p in o if not isinstance(o, str) else []:

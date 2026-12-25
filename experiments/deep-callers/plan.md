@@ -124,3 +124,5 @@ If deep callers are on the move here too, that is a rule found in one population
 *Note of 06:35 UTC, still before any recording was opened:* one more control without a vote, for calls that hide between the clicks of the caller itself (strongest rivals, above).
 
 *Note of 07:23 UTC, still before any recording was opened:* the third count is new. The first two stay as they were.
+
+*Note of 11:52 UTC, 25 December 2026, while the sound is being read.* Four deployments are done: phr_b_16 has 312 calls, phr_b_15 193, phr_b_13 733 and hawaii_k_36 22. Besides these numbers we looked at how many of the calls are fast (183, 116, 459, 16) and on how many days they fall (10, 10, 15, 11). Nobody has looked at an echo yet. **744 of the 5,573 files of hawaii_k_31 hold no sound.** From 17 November 2019, 18:36, to 25 January 2020, 20:58, every sample is one and the same value. The head of each file says so: its longest frame has 15 bytes for 4,096 samples. Our program hung on them. Now it takes them as looked into and empty (`silent` in whale.py). It also saves what it has after every 500 files, so that a stopped run can go on. No rule of the count changed.

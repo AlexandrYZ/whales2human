@@ -113,8 +113,14 @@ def place(name, size, t):
     return lo[0]
 
 
+def silent(name):
+    """A file without any sound: no frame of it is longer than 19 bytes, so each holds one and the same value from its first sample to its last."""
+    return 0 < int.from_bytes(head(name)[2][7:10], "big") < 20
+
+
 def sound(name, size, a, b):
     """Sound from second a to second b, a little more on both sides: samples, time of the first one."""
+    if silent(name): return np.zeros(int((b - a) * FS), "f4"), a
     A = place(name, size, a); first = A <= head(name)[0]; A = 0 if first else A; B = size if b >= length(name) - 1 else min(size, place(name, size, b + .6) + 30000)
     return decode(fetch(name, A, B), name, first)
 
