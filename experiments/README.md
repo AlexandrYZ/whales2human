@@ -53560,6 +53560,11 @@ python3 after.py thin tracks       # after.txt, first part, asked by the reviewe
 python3 after.py cut tracks        # after.txt, second part, 8 minutes
 ```
 
+```sh
+cd sound-check && python3 sample.py ../tracks    # sample.csv, slots.txt: ends to be compared with the sound
+python3 worlds.py ../tracks    # worlds.txt, 40 minutes: how large the habit looks if a share of the ends is false
+```
+
 From the sound, 684 GB, streamed and not kept, about ten hours on four cores. `$D` is a folder outside the checkout:
 
 ```sh

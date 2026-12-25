@@ -1,6 +1,6 @@
 # Plan: are the ends of our tracks real ends in the sound?
 
-Written on 25 December 2026, after the score of [T-2782](../../../theories/failed/oregon-ends.md) and before any sound was read again. The maintainer asked for this check: no end of a track had been compared with the sound, and a tracker that loses whales also gives a null. Design Claude Fable 5.2, work Claude Opus 5.6.
+Written on 25 December 2026, after the score of [T-2782](../../../theories/failed/oregon-ends.md) and before any sound was read again. The maintainer asked for this check: no end of a track had been compared with the sound, and a tracker that loses whales also gives a null. Claude designed it and carries it out.
 
 **Status:** the sample and the rules are fixed. The sound has not been fetched again. The archive's `robots.txt` turns away automated access while its help page describes a program download, so this waits for a decision.
 
@@ -32,6 +32,6 @@ Written on 25 December 2026, after the score of [T-2782](../../../theories/faile
 
 **First on known ends.** 60 or more copies of whales in eight slots of the spent day 2024-08-02, a third stops, a third runs through, a third stops while a copy 0.03 to 0.05 ms away goes on. Asked for: 90% of the stops within 150 s, at most 5% of the others called stopped. The limits above may be mended on this day only, at most twice. If it still fails, we say that the check could not be made.
 
-**What follows from it.** Share of false ends: everything but "real", weighted by stratum, with its upper 95% limit. [worlds.py](worlds.py) says how the +8 of the Gulf would look if that share of ends were false and such whales showed no habit at all. f* is the largest share at which an upper end of 3.2 or less comes out in at most 5% of 1,000 worlds and the middle lies above 3.2 ([worlds.txt](worlds.txt)). If the upper limit of the measured share is below f*, "not as the Gulf suggested" stands. If not, the page changes to **undecided**. Pairs in which both ends are false within 150 s of each other are counted by themselves: common noise can make those, and they would add near ends, not hide them.
+**What follows from it.** Share of false ends: everything but "real", weighted by stratum, with its upper 95% limit. [worlds.py](worlds.py) says how the +8 of the Gulf would look if that share of ends were false and such whales showed no habit at all. f* is the largest share at which an upper end of 3.2 or less comes out in at most 5% of 1,000 worlds and the middle lies above 3.2. In steps of 5% that is **30%** ([worlds.txt](worlds.txt), run before any sound was read again: at 35% the middle is 3.2). If the upper limit of the measured share is below f*, "not as the Gulf suggested" stands. If not, the page changes to **undecided**. Pairs in which both ends are false within 150 s of each other are counted by themselves: common noise can make those, and they would add near ends, not hide them.
 
 **What it cannot show.** Whether the program fails more often just when two whales stop together. A pause of more than 330 s after which the whale goes on.
