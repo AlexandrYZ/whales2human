@@ -1236,6 +1236,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1810](https://github.com/DenisSergeevitch/whales2human/pull/1810). No discovery changed. [State before joining](theories/failed/earlier-state.md) found almost identical timing gains with and without earlier state. Reused dates and uncertain caller assignments leave the listener check open.*
 
+2026-12-25 · @weals-theater · [#2919](https://github.com/DenisSergeevitch/whales2human/pull/2919) · No discovery changed. [T-2919 · Neighbouring waits](theories/current/neighbouring-waits.md) finds a small local scoring gain that misses the May criterion. Comparing actual wait ends changes the sign between panels. No hearing inference.
+
 *Reviewed 2026-12-22 in [#1243](https://github.com/DenisSergeevitch/whales2human/pull/1243). No discovery changed. [Projected beat](theories/failed/projected-beat.md) uses spent observations. Retire this beat rule. No new check on the progress bar.*
 *Reviewed 2026-12-20 in [#326](https://github.com/DenisSergeevitch/whales2human/pull/326) by @ildarshidullin-png. No discovery changed. [T-326](theories/failed/buzz-layer-depth.md) · A conditional depth forecast at a different animal’s first marked buzz does not change the caller’s long-dive comparison in W02. The [review correction](https://github.com/DenisSergeevitch/whales2human/pull/326#pullrequestreview-6453436787) affects two errors in one example only. The means, verdict and progress bar are unchanged.*
 

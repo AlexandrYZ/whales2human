@@ -53,6 +53,13 @@ The gain is a log score: +0.065 makes the forecast about 7% better per start. In
 
 ## What is open
 
+- **Which of two neighbouring waits?** In [T-2919](neighbouring-waits.md)
+  (@weals-theater, [#2919](https://github.com/DenisSergeevitch/whales2human/pull/2919))
+  the earlier onset helped pick the wait ending first at equal elapsed
+  time, below the planned gain in May. When both clocks were taken to the
+  actual next start, more cues occurred at long ends in 2014–16 and at
+  short ends in May. Keep unequal waits when checking this contrast.
+
 - **Reaction, or the same moment?** On the tags of 2014–2016 answers alone do not fit. Two whales start within 0.15 s of each other 2.40 times as often as chance, simulated whales that only answer 1.06 times (0.81–1.33). The real ratio is above 1 on 13 of 14 dates, and without the largest date it is 2.76. The 0.15 s come from trained dolphins, nobody knows how fast a sperm whale can answer ([T-2357](../failed/answering-alone.md)). One coda split between two whales would have to explain 45% of these pairs, and the marks allow at most about 22% ([T-2524](second-voice.md)). In May 2018 and in the remote recordings it is undecided, and at the birth of 2023 it failed its rule. What else links the whales is not known. (*Later:* [T-2507](push-from-outside.md) tried calling that people started, in dolphins. It could not decide either.)
 - **Does it exist outside the tags?** Not shown, and not excluded:
   - four encounters off Hawaii, callers told apart by direction: 1.19 (0.63–2.25), where the same count on tags gives 3.58 (1.88–6.83). These callers did not call in shared spells, so perhaps they were not talking to each other ([T-1437](near-join.md));
