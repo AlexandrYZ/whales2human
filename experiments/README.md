@@ -52477,9 +52477,11 @@ for w in phase phase_placebo mem0 mem0.1 mem0.15 mem0.3 whale bout; do python3 -
 python3 -I $E/score.py S19A.csv S06 --score
 python3 -I $E/score.py S19A.csv S06 --score --fine
 python3 -I $E/check.py S19A.csv S06
+python3 -I $E/kinds.py S19A.csv S06         # correction: other names for the kinds, 3 minutes
+python3 -I $E/check.py S19A.csv S06 listed  # the same by the second program, also with split
 ```
 
-Expect a gain of +0.0749 without phase and +0.0749 with it from both programs, +0.0658 with finer phases, and PASS for all eight worlds. Each world takes about a minute, the scores less than two.
+Expect a gain of +0.0749 without phase and +0.0749 with it from both programs, +0.0658 with finer phases, and PASS for all eight worlds. Each world takes about a minute, the scores less than two. With the listed type names expect +0.1758 and +0.0676 from both programs.
 
 ## Neighbour style
 [Finding](../theories/current/neighbour-style.md) · [plan](neighbour-style-plan.md). Needs Python 3.10 or later with NumPy and SciPy, `pacific_coda_data.csv` from
