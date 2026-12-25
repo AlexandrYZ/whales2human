@@ -87,10 +87,8 @@ def calibrate(raw):
     )
 
 
-def triggers(y, delta):
+def triggers(y, ready, end):
     rms = np.sqrt(np.convolve(y * y, np.full(12, 1 / 12), "full")[: len(y)])
-    ready = START + delta
-    end = END + delta
     events = []
     for sec in range(ready // HZ, (end - 1) // HZ + 1):
         a = sec * HZ
@@ -99,24 +97,29 @@ def triggers(y, delta):
         while (i := np.searchsorted(candidates, ready)) < len(candidates):
             events.append(candidates[i])
             ready = candidates[i] + HZ // 4
-    return np.array(events)
+    return np.array(events, dtype=int)
+
+
+def feedback(y, k):
+    shifts = np.arange(-480, 481, 15)
+    power = (y[k + shifts[:, None] + np.arange(-60, 60)] ** 2).sum(1)
+    inc = 0.0
+    if power.max() > 0 and power.max() >= 2 * np.median(power):
+        inc = 0.25 * np.clip(shifts[power.argmax()], -240, 240)
+    return inc
 
 
 def track(raw, delta, fit):
     y = sosfilt(tag.bandpass(HZ), raw)
-    ticks = triggers(y, delta)
+    ticks = triggers(y, START + delta, END + delta)
     line = ticks * (1 + fit[1]) + HZ * fit[0]
-    shifts = np.arange(-480, 481, 15)
     corrections = [0.0]
     complete = [-10 * HZ]
     for t, estimate in zip(ticks, line, strict=True):
         assert complete[-1] < t
         k = round(estimate + corrections[-1])
         assert 600 <= k - t <= 13200 and k + 540 <= len(y)
-        power = (y[k + shifts[:, None] + np.arange(-60, 60)] ** 2).sum(1)
-        inc = 0.0
-        if power.max() > 0 and power.max() >= 2 * np.median(power):
-            inc = 0.25 * np.clip(shifts[power.argmax()], -240, 240)
+        inc = feedback(y, k)
         corrections.append(np.clip(corrections[-1] + inc, -3600, 3600))
         complete.append(k + 539)
     return y, ticks, line, np.array(complete), np.array(corrections)
