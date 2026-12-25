@@ -56544,3 +56544,21 @@ python3 -I $E/hunt_pairs.py "$D/clall.txt" experiments/behaviour-labels/deployme
 
 Under a minute each. Expect `tags with a wearer in S19A that the rule names: 12, as in S19A: 12` and `new: 1 of 5 bouts at the surface fall in a dive of the tag`. Fixed seeds, no manual step.
 
+## T-NEW · After a slow click on the way up, a male hunts more on its next deep dive
+
+[Page](../theories/failed/slow-click-next-dive.md) · [Plan](slow-click-rest/plan.md) · Programs: [rules and score](slow-click-rest/rest.py), [the one score](slow-click-rest/score.py), [second program](slow-click-rest/recount.py), [slow-click times for it](slow-click-rest/export.py); development only: [surface time](slow-click-rest/dev.py), [dive start](slow-click-rest/dev2.py), [next dive](slow-click-rest/dev3.py), [power](slow-click-rest/power.py)
+
+Same inputs as [T-2258](#t-2258--after-a-slow-click-on-the-way-up-a-male-sperm-whale-seldom-hunts-again-in-that-dive), all checksums as in [its list](slow-click-hunt-over/inputs.sha256) (rechecked: identical, including the poppler page files), and its readers unchanged. Python 3.13 with NumPy, pandas and rdata, poppler 26.04.0. Put `appB.pdf`, `thesis.pdf`, `Manuscript_mtab_etab.Rd` and `2019.Rdata` in `$D`, outside the repository, and make `p106.svg` and `pages/N.svg` as T-2258 says.
+
+```sh
+E=experiments/slow-click-rest; set -- $D/pages $D/Manuscript_mtab_etab.Rd $D/2019.Rdata
+python3 -I $E/dev.py "$@" > $E/dev.txt; python3 -I $E/dev2.py "$@" > $E/dev2.txt
+python3 -I $E/dev3.py "$@" > $E/dev3.txt; python3 -I $E/power.py "$@" > $E/power.txt
+python3 -I $E/score.py blind "$@" $D/p106.svg > $E/blind.txt
+python3 -I $E/score.py score "$@" $D/p106.svg > $E/score.txt
+python3 -I $E/export.py "$@" $D/p106.svg $D/slow_times.json
+python3 -I $E/recount.py $D/Manuscript_mtab_etab.Rd $D/2019.Rdata $D/slow_times.json > $E/recount.txt
+```
+
+A few minutes in all, fixed seeds, no manual step. Expect [5 whales, 32 marked and 60 unmarked dives, mean +0.290, 4 to 1, sign test .1250, roll .2615, NOT HELD](slow-click-rest/score.txt), and the same mean, whales and sign test from the [second program](slow-click-rest/recount.txt).
+
