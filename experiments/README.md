@@ -56243,6 +56243,33 @@ Expect `chances  191 days 20  started 0.115  expected 0.107` and `VERDICT NO`. T
 ## T-2022 · The moment or the hour
 [Report and commands](together-or-hour/README.md) · [Plan](together-or-hour/plan.md). Checked-in tables only, no audio. Expect +0.033 (−0.052 to +0.118).
 
+## T-2815 Sparrow control
+
+[Result](../theories/current/sparrow-control.md) · [plan](sparrow-control/plan.md) · [program](sparrow-control/score.py) with [two faster steps](sparrow-control/fast.py) ([same results](sparrow-control/same.txt)), [invented birds](sparrow-control/made-up.txt), [output](sparrow-control/output.txt) · after the score: [own code](sparrow-control/check.py) ([output](sparrow-control/check.txt)), [dates and birds](sparrow-control/after.py) ([output](sparrow-control/after.txt)), [T-465](sparrow-control/edge.py) ([output](sparrow-control/edge.txt)) · reviewer: [second program](sparrow-control/review_check.py) ([output](sparrow-control/review_check.txt)), [attacks](sparrow-control/review_attack.py) ([output](sparrow-control/review_attack.txt)) · after the review: [corrections](sparrow-control/corrections.py) ([output](sparrow-control/corrections.txt)). Python 3.14, NumPy 2.5, SciPy 1.18, pandas 3.1.
+
+`$B` is a folder with the two CSV files of [S2815J](../SOURCES.md#s2815j-java-sparrows-alone-and-face-to-face), `$W` the table of [S19A](../SOURCES.md#s19a-retagged-deployment), `$O` an empty folder, all outside the repository. The programs stop if a [checksum](sparrow-control/inputs.sha256) differs.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+S=experiments/sparrow-control
+for t in T-124 T-178 T-1027 T-2381 "T-2381 whole" T-2408 T-2573; do python3 -I $S/score.py score "$B" "$O" "$t" 200; done
+for t in T-124 T-178 T-1027; do python3 -I $S/score.py whales "$W" "$O" $t 200; done
+for t in T-465 T-548; do python3 -I $S/score.py score "$B" "$O" $t 100; python3 -I $S/score.py whales "$W" "$O" $t 100; done
+python3 -I $S/score.py score "$B" "$O" T-866 40
+python3 -I $S/score.py whales "$W" "$O" T-866 40
+python3 -I $S/score.py table "$O"                  # output.txt
+python3 -I $S/check.py "$B"
+python3 -I $S/after.py "$B" 100
+python3 -I $S/edge.py "$B" 60
+python3 -I $S/review_check.py "$B" 200
+python3 -I $S/review_attack.py "$B" 100 40
+python3 -I $S/corrections.py "$B" "$W" "$O" all
+python3 -I $S/groups.py "$B" T-548 60               # these two lines: groups.txt
+for t in T-2381 "T-2381 whole" T-1027; do python3 -I $S/groups.py "$B" "$t" 100; done
+```
+
+Expect for T-124 `lonely                 sets  200  notices 23.5%  says yes  2.0%`, and from `corrections.py` `578 of 4123 = 14.0%`. Fixed seeds, no manual step. The first line of commands takes about 20 minutes, T-465, T-548 and T-866 about two and a half hours together, the checks another two on a busy machine.
+
 ## T-2789 Pilot whales in the Atlantic
 
 [Result](../theories/failed/pilot-whales-atlantic.md) · [plan](pilot-whales-atlantic/plan.md) · [program](pilot-whales-atlantic/atlantic.py), its [counts](pilot-whales-atlantic/results/count.txt), [made-up visits](pilot-whales-atlantic/results/trials.txt) and [score](pilot-whales-atlantic/results/score.txt) · [after the score](pilot-whales-atlantic/after.py), [output](pilot-whales-atlantic/results/after.txt) · [second program](pilot-whales-atlantic/check.py), [output](pilot-whales-atlantic/results/check.txt) · [reviewer's recount](pilot-whales-atlantic/review_check.py), [output](pilot-whales-atlantic/results/review_check.txt) · [reviewer's check of the Gulf](pilot-whales-atlantic/review_gulf.py), [output](pilot-whales-atlantic/results/review_gulf.txt) · [small counts and "Inf"](pilot-whales-atlantic/corrections.py), [output](pilot-whales-atlantic/results/corrections.txt)
