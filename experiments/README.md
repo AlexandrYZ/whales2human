@@ -34,6 +34,26 @@ python3 -I experiments/peak-spacing/report.py experiments/peak-spacing/slots.csv
 
 [Faster calling and the next 20 seconds](../theories/failed/eight-onsets.md#replay) · [Plan](eight-onsets/plan.md) and [checks](eight-onsets/notes.md).
 
+## Paired pursuit and stroke-drop order
+
+[T-3014 result](../theories/current/pursuit-before-stroke-drop.md) · [Frozen plan](recheck-pursuit-before-stroke-drop/plan.md) · [Aggregate output](recheck-pursuit-before-stroke-drop/output.json).
+
+Place the pinned [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) `Supplementary_data.Rdata` and all case outputs in an external directory `D`. Verified with Python 3.11.9, rdata 1.0.0, NumPy 1.26.4 and pandas 2.2.3. The parser warns about the time classes and returns the numeric UTC seconds.
+
+```sh
+python -I experiments/recheck-pursuit-before-stroke-drop/score.py --self-test
+python -I experiments/recheck-pursuit-before-stroke-drop/score.py "$D/Supplementary_data.Rdata" --cases "$D/pursuit-cases.csv"
+python -I experiments/recheck-pursuit-before-stroke-drop/check.py "$D/Supplementary_data.Rdata" "$D/pursuit-cases.csv"
+```
+
+Expect 283 scored opportunities, 2 follow-up abstentions and equal-deployment log loss 1.250941 → 1.244356 nats. The independent check reports 285 issued opportunities. The case file includes all changed-loss cases with source locators and must stay outside the public tree.
+
+The post-review sensitivity drops 244a/245a and 255b/c from both training and testing, using the same pinned file. Expect 105 scores and log loss 1.340337 → 1.321384 nats.
+
+```sh
+python -I experiments/recheck-pursuit-before-stroke-drop/omit_affected.py "$D/Supplementary_data.Rdata"
+```
+
 ## Regular search-click level vs. click interval beyond 3D kinematics (`S299R`)
 
 [T-2963 result](../theories/current/s299r-rc-source-level-vs-pace.md) · [Frozen plan](s299r-rc-source-level-vs-pace/plan.md)
