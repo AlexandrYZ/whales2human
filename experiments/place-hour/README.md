@@ -21,7 +21,7 @@ What this says and what not:
 
 **What would decide it:** about twice as many weeks with two whales at once, or tracks with distances.
 
-Owner @abarsegov, with a Claude Code agent. [Plan, public before the score](plan.md). Outputs: [planned](score.txt), [inside the Gulf](score-inside.txt), [four sites](score-south.txt), [entrance](score-entrance.txt), [made-up worlds](worlds.txt). Data: [AEON](../../SOURCES.md#s-aeon-aeon-recordings) and [ADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), only the published tables of tracks.
+Owner @abarsegov, with a Claude Code agent. [#3007](https://github.com/DenisSergeevitch/whales2human/pull/3007). [Plan, public before the score](plan.md). Outputs: [planned](score.txt), [inside the Gulf](score-inside.txt), [four sites](score-south.txt), [entrance](score-entrance.txt), [made-up worlds](worlds.txt). Data: [AEON](../../SOURCES.md#s-aeon-aeon-recordings) and [ADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), only the published tables of tracks.
 
 ## Repeat it
 
