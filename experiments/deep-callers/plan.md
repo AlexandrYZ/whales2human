@@ -1,0 +1,104 @@
+# Plan · Are deep callers on the move in the Pacific too, and does a fast call mark the way down there?
+
+@Tenischev with Claude Code (Claude Opus 5.6) · 25 December 2026 · fixed before we opened any recording of the test
+
+## Two questions
+
+A deep recorder hears every click twice, straight and off the sea surface. The second comes later the deeper the whale is. So one call tells how deep its caller is, and the clicks around it tell whether that whale goes down, stays level or comes up.
+
+**1. Are deep callers on the move?** In the Gulf of Mexico 16 of 19 callers at least 75 m deep were going up or down (84%). Of the whales that hunted at the same depth 37% were, and the rest swam level ([Gulf page](../../theories/failed/gulf-fast-start.md)). We saw this after the counts there, so it is a lead. Off Dominica none of 604 marked calls on 13 tags fell where the whale with the tag was deep and level, but such calls may only not have been marked ([T-362](../../theories/current/deep-rise.md)). If it holds in new sound of a third population, deep calls belong to the way between the surface and the hunt, and not to the hunt.
+
+**2. Is a whale that makes a fast call on its way down?** Fast means that the first five clicks take less than half a second. Off Dominica the answer is yes ([W02](../../discoveries/dive.md), 98% against 17% of the slower calls below 10 m, [T-1947](../../theories/current/way-down.md)). In the Gulf it is no. Our first test in the Pacific, on copies of older recordings at 10 kHz, stayed undecided ([T-2639](../../theories/current/pacific-fast-start.md)).
+
+The acoustic event is a call. The behaviour is the caller's own depth and way at that moment. No listener is studied. The unit is the encounter.
+
+## What was seen before this plan
+
+- **Practice: `phr_a_04`,** Pearl and Hermes Reef, March to July 2011, a recording that our first Pacific test had used. The reader works there: 4,172 files, 726 calls in 9 encounters. 89 callers have an echo, 75 of them from one evening of whales that rest near the surface. Only 8 have it 100 ms or more after the click, and the way of only one of these is known (up). Of 50 whales that hunt or travel at that depth 38 are on the move, in few stretches. So **the first comparison may turn out weak here,** if whales near calls are on the move anyway.
+- **The recordings of the test:** we have the list of files with sizes and check sums and opened none of them. No page or table of this project names these eight deployments (checked on 25 December 2026, 06:05 UTC). Others took short clips of older recordings off Hawaii from the same collection ([OpenWhale](../../theories/current/ais-quiet-windows-and-openwhale.md)). A check of file sizes finds no stretch of it stored twice ([#2829](https://github.com/DenisSergeevitch/whales2human/pull/2829), open).
+- **The Gulf** gave the first question and every number below.
+
+**Our bet:** yes to the first question, no to the second.
+
+## Recordings
+
+NOAA Pacific Islands Fisheries Science Center, *Pacific Islands Passive Acoustic Network (PIPAN) 200 kHz Data*, [doi:10.25921/69ge-bc95](https://doi.org/10.25921/69ge-bc95), CC0 1.0. One microphone 10 m above the bottom, 200,000 samples a second, no pauses, files of 37.5 minutes, folder `pifsc/audio/pipan_200` of the public bucket `noaa-passive-bioacoustic`. The test is all eight deployments that nobody here has used, read in the order of [deployments.csv](deployments.csv):
+
+| Deployment | Place | Bottom, m | From | To | Files |
+| --- | --- | ---: | --- | --- | ---: |
+| `phr_b_16` | Pearl and Hermes Reef | 1,173 | 2023-08-30 | 2024-09-08 | 14,443 |
+| `phr_b_15` | same | 1,081 | 2022-09-07 | 2023-07-01 | 11,388 |
+| `phr_b_13` | same | 1,000 | 2019-08-08 | 2020-08-22 | 13,916 |
+| `hawaii_k_36` | Hawaii, Kona coast | 665 | 2023-06-23 | 2024-09-28 | 16,381 |
+| `hawaii_k_31` | same | 730 | 2019-10-03 | 2020-02-27 | 5,573 |
+| `hawaii_k_32` | same | 645 | 2020-02-24 | 2020-07-25 | 5,692 |
+| `hawaii_k_33` | same | 619 | 2020-09-08 | 2021-01-09 | 3,176 |
+| `amsam_a_01` | American Samoa | 750 | 2023-07-14 | 2024-05-08 | 11,523 |
+
+Our first Pacific test used `phr_b_08` and older recordings of the other places. No recording is shared, but some whales may be.
+
+## Reading
+
+1. **First look** ([scan.py](scan.py)). Of every file four pieces of 2,500,000 bytes (about 18 s) that begin at 0, 1/4, 1/2 and 3/4 of its bytes. A *hint* (rule C) opens the four minutes in which it starts. While such a stretch holds a hint, the stretches on both sides are read too, also across files.
+2. **Encounters:** calls less than 6 h apart at one recorder.
+3. **Every minute around them** ([whole.py](../gulf-fast-start/whole.py)): every stretch of four minutes from 60 min before the first call of an encounter to 60 min after its last one. **All calls of all these stretches count alike.** Encounters are then made anew from them.
+4. **End:** when the list is done, or at 18:00 UTC on 25 December. Deployments that are not finished then are dropped, by the order of the list. While reading we look only at how many calls there are.
+
+## First count: are deep callers on the move?
+
+1. **Deep caller:** a readable call whose echo is heard 100 ms or more after the click (rule D) and whose way is known (rule E). An echo after 100 ms means a whale at least 75 m deep.
+2. **Vote:** one from each encounter, by lot. The lot is the smallest SHA-256 of the name of the call, as in `20190701_163711@3144.2595` (start of the file, start of the call in it in seconds with four digits). The blind look comes first. If the eye does not take it for a call, the next one by lot votes, up to the fifth.
+3. **On the move:** the way is up or down.
+4. **Whales at the same depth:** the hunting whales of rule F in all stretches that were read. For each vote we take those whose echo comes within a factor of 1.2 of its delay, at the same place if there are 30 or more, else at all places. Their share on the move is the chance of the vote.
+5. **p:** 2,000 times we draw whole days (recorder and date) of hunting whales with replacement, work out the shares again and draw every vote 50 times with its share. p is the part of these 100,000 draws with at least as many votes on the move as were seen.
+
+| Verdict | Condition |
+| --- | --- |
+| **On the move here too** | p ≤ .025, at least 2/3 of the votes are on the move, and the second program finds p ≤ .05 and at least 2/3 |
+| **Not so here** | the upper 97.5% limit (Clopper–Pearson) of the share of votes on the move is below 2/3 |
+| **Undecided** | anything else, or fewer than 8 votes |
+
+With 12 votes the first verdict comes in 89 of 100 tries if 84% of callers are on the move and 40% of the others, as in the Gulf. It comes in 2 if callers do as the others. If 75% of the others are on the move, as on the practice recorder, no number of votes that we expect can tell them apart.
+
+**Which way?** Only if the first verdict holds: of the votes on the move the share that comes up, with 95% limits. "Mostly up" if the lower limit is above one half, "mostly down" if the upper one is below, else open. In the Gulf 12 of 16 came up. Off Dominica 65% of 511 calls between 60 and 250 m were made going down and 18% coming up.
+
+**Strongest rivals.** *Whales near calls may all be on the move.* That is what the comparison in the same hours is for. *The line may belong to another whale.* Then callers would look like the others, which works against us. *A whale on its way may be heard better.* In the Gulf the echoes of hunting whales were equally loud on the way up, down and level. We print the same here. *Pieces of ordinary clicking may pass for calls.* The blind look strikes them out.
+
+## Second count: does a fast call mark the way down?
+
+The two questions of the second Gulf round ([plan-whole.md](../gulf-fast-start/plan-whole.md)), with the same rules and lines:
+
+- **Which way do deep callers go?** Readable calls with an echo and a known way, at most five of each kind from an encounter, by lot, after the blind look. *No tie* if at least 10 encounters have such a fast caller, the upper 97.5% limit of the share of fast ones going down is below 2/3, and the lower 5% limit of the difference (fast less slower) is not above 0. *A tie* if the share is 2/3 or more and that lower limit is above 0. Limits come from 10,000 drawings of whole encounters. New is only the "at most five", because one evening can hold most of the calls.
+- **How many fast callers go down?** One vote of each kind from each encounter, by lot among the readable calls, after the blind look, up to the fifth. S is the share of dives that this test would notice: the share of hunting whales whose echo is heard less the share that is heard with time turned round (rule F, for each place with 50 or more of them), times the share of Dominica-like dives that fall into the window and are steep enough (`dives_seen`), times the part of the window that the clicks of the voting call leave open. *Does not carry over* if the upper 98.75% limit of the share of fast votes that go down or cannot be told, divided by S, is below 2/3. *Carries over* if fast votes go down more often than slower ones (one-sided Fisher p ≤ .025) and at least 2/3 of those with a known way go down. Both by the program and with the echoes as the eye sees them.
+
+**The link does not carry over** if the first says "no tie" and the second "does not carry over", by the program and by the eye. **It carries over** if they say "a tie" and "carries over". Else **undecided**.
+
+## The blind look
+
+Pictures of all calls that a count needs, mixed with a quarter as many without an echo, in an order drawn by lot, without place, date, kind or what the program found ([cards.py](../gulf-fast-start/cards.py)). The agent writes "call" or "not": a group that stands by itself, not a piece of a train or clicks of several whales. For the votes of the second count it also looks at a picture of the echo, in another order, and writes "echo", "none" or "cannot tell". The words go online before the counts.
+
+## Second program
+
+[recount.py](../gulf-fast-start/recount.py) and [recount_second.py](../gulf-fast-start/recount_second.py) read every call again from the archive and count the second question. [recount_move.py](recount_move.py) counts the first one from their table. It is written from this text and not from [move.py](move.py). From the first program they take the list of calls, the words of the look and the hunting whales. On the calls of the Gulf both give what stands on that page.
+
+## Rules taken over from the Gulf
+
+They are those of the [Gulf plan](../gulf-fast-start/plan.md) with all its notes, here in their last form. Nothing is tuned for the Pacific. A step is 12 thinned samples, .24 ms (there .2432).
+
+**A. Clicks** ([whale.py](whale.py)). Thin the sound by four (low pass at 20.5 kHz, 56 taps, Kaiser window with beta 6) and pass what lies above 2.5 kHz (Butterworth, order 4, forward only). Average the energy over 10 samples. The *level* of a step is its largest value over the noise, in quarter dB from 0 to 63.75. The noise is the median of every seventh step within 4,112 steps on either side, taken every 1,028 steps and interpolated. A click is the highest point within 4 ms either way, 18 dB or more above the noise. Its shape is 444 samples from 48 before the peak, scaled to its largest value.
+
+**B. Rows of clicks of one whale.** Two clicks are *alike* if their shapes (samples 10 to 400) correlate by .65 or more at the best shift of up to 6 samples. If that is below .72, shifts are also tried that lay the main pulse of one on another pulse of the other (up to two pulses of 55% of the height or more, at least 30 samples away, 3 samples either way). These must be better by .08. Every click is tied to the next one that is alike, 12 to 600 ms later and within 9 dB. One up to 40 ms after that wins if its likeness is higher by .1. If two clicks are tied to the same one, the more alike keeps it. Gaps are corrected by the shifts.
+
+**C. Calls.** A row of 4 to 20 clicks with a median gap of 40 to 300 ms that stands alone: no click within 9 dB of its median level, up to 600 ms before its first or after its last click, is alike to its first, middle or last click. Its *colour* is the louder of the bands 25 to 40 and 40 to 60 kHz less the louder of 6 to 10 and 10 to 16 kHz (512 samples of the raw sound from 128 before the peak, Hann window, median over the clicks). It must be −7 dB or less. Neighbouring gaps change by a factor below e^.75, with one exception allowed. A **call** has 5 to 9 clicks, a median level of 24 dB or more and gaps of 30 to 500 ms. **Fast:** the first four gaps add up to less than 500 ms. **Slower:** 500 to 850 ms, and not evenly spaced (every gap within .13, natural logarithm, of the median gap, its double or its triple) with a median gap of 150 ms or more. A **hint** has 4 to 20 clicks, 21 dB, no gap below 30 ms, a median gap below 200 ms, first four gaps of at most 850 ms (three gaps: 640 ms), and is not evenly spaced with a median gap of 140 ms or more.
+
+**D. The caller's own echo.** Lay the level after each click of the call one above the other, each click at its highest step within 3 steps. At every delay take the mean energy of 8 steps from there on, relative to the median level of the call. Leave out the surroundings of all clicks not more than 9 dB fainter than the call, except within 18 steps of the click itself: from 8 steps before to 123 after (62 after clicks more than 6 dB fainter). At least 6 of the 8 steps must remain. The value of a delay is the 30% point over the clicks: number ceil(.3 n) from below, with n at least 3 and at least 60% of the clicks. The *rise* is the value less the median of the values 20 to 163 steps before and after it, from step 57 on, at least 60 of them. The echo is the highest rise among delays whose value is the highest within 16 steps either way. The *window* runs from 21 ms to ((x² + 9H²)^½ − (x² + H²)^½) / 1.5 ms with x² = 34,000 H, at most 400 ms, where H is the depth of the microphone in metres. *Clutter* is the highest value in the window when the same is read with delays before the clicks. A call is **readable** if its clutter is −24 dB or less and half of the delays in the window have a value. An echo is **heard** if its rise is 5 dB or more and its value 4 dB or more above the clutter. A **loud echo:** take the clicks down to 9 dB below the level of the call that are not the caller's own. If at least 80% of the clicks of the call, and at least four, are followed by one of them at the same delay (to .75 ms either way, within the window), this is the echo, and the call is readable however many delays are left out.
+
+**E. The way** ([direction.py](../gulf-fast-start/direction.py)). Take all clicks within 45 s of the middle of the call, down to 8 dB below its level, at most 300 (evenly thinned) and at least 15. In bins of 4 steps take the mean level, capped at 16 dB, less the mean of the bins 14 to 4 before and 6 to 19 after. Bins from 2 before to 7 after another click not more than 8 dB fainter are left out, but not for a loud echo. A line d + v t starts within 3 ms of the call's own echo, v runs from −2.5 to 2.5 ms/s in steps of .1. Its score is the sum along it over the root of the number and over the root mean square of all values, averaged over three neighbouring delays, times the root of 3. It needs 30% of the clicks. The way is known if the best score is 6 or more and the same reading before the clicks stays below 6. If both reach 6, the clicks that follow another one (down to 8 dB below the level of the call) at the delay of the backward line, within 4 ms, are left out, and both are read once more. At least 15 clicks must remain, and the backward score must stay below 6 or below half of the forward one. **Down:** v is .3 ms/s or more, at recorders in less than 1,000 m of water .2. **Up:** the same with a minus sign. **Level:** between.
+
+**F. Hunting whales** ([hearing.py](../gulf-fast-start/hearing.py), [control.py](../gulf-fast-start/control.py)). In the stretches that were read: clicks tied as in rule B to the first one that is alike, .3 to 1.2 s later. From each start of such a train the first eight clicks, if the median gap is .35 to 1 s, every gap lies within a factor e^.2 of it, the gaps scatter by 2 ms or more and the colour is −7 dB or less. Clicks 3 to 7 are read as a call of 24 dB or more would be (rules D and E). At most six trains from a stretch, drawn at random.
+
+## What the answers would mean
+
+If deep callers are on the move here too, that is a rule found in one population that held in another, by a program that fixed it before. It would say when whales call at depth, not why. The next question would be what they do after the call: does a caller on its way up stop its hunt for good, and one on its way down begin it? If they are not, the Gulf lead was chance or a habit of the Gulf.
+
+**How to run it.** `work.py WORK` puts the programs of the Gulf and of this folder into one folder. There: `KEEP=keep scan.py FIRST 16 phr_b_16 ...`, `collect.py FIRST keep first.csv`, `KEEP=keep whole.py first.csv OUT 8 FIRST`, `collect.py OUT keep whole.csv`, `direction.py whole.csv whole-ways.csv`, `control.py keep control.csv`, `hearing.py keep - hearing.csv`, `on_the_move.py keep` (only for how loud the echoes are), `move.py draw keep cards`, `move.py join cards words.txt`, `move.py`, `recount_second.py whole-recount.csv`, `recount_move.py`. Python 3 with numpy, scipy, numba and soundfile.
