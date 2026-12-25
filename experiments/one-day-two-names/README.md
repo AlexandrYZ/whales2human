@@ -48,7 +48,7 @@ The list holds 1,549 programs that name one of the tables and the date, and 192 
 | Stop on the changed table, see below | 5 |
 | Ran, but opened neither table | 127 |
 | Could not be tested, read instead | 373 |
-| Not started: they do not read the date themselves, and the programs that they use show how they bring the two ways together | 222 |
+| Not started: all but one do not read the date themselves, and the text of the programs that they use shows how the two ways are brought together | 222 |
 
 The class "something moves" holds the four studies above that we ran and these, which we read one by one: programs that count the ways of writing on purpose ([the check for new work](../../tools/corpus-hygiene.md), a recount), checks that print a hash or how many dates are written in numbers, one label of a row count (901 or 1,203 of the 1,270 rows of 2 March), and one program that cannot read the new spelling and prints the same with the other one.
 
@@ -61,11 +61,11 @@ The class "something moves" holds the four studies above that we ran and these, 
 - **A second count.** A few lines of our own code, written apart, give the same groups for T-1374: 31 groups on 16 dates by the text, 29 on 13 with one name.
 - **It finds the known ones.** For T-1090 it gives the interval of the page's own recount to the last digit, and for T-743 the 94 dates of its own correction.
 - **A made-up case.** On a made-up table a test that leaves one date out prints "held" only because half of the day stays in training. With one name it prints "failed", and the chain reports it. [All 13 made-up programs](test.txt) are sorted right.
-- **A planted second name for a clean day** moved a number in 2 of the 309 commands that got it. So hardly any of our programs group by the text of a date. This is why so little changes.
+- **A planted second name for a clean day** moved a number in 2 of the 309 commands that got it. So few of our programs group by the text of a date, and this is why so little changes. The copy ran on a part of the commands only, and none of the studies in the table above was among them.
 - **The same bytes again** moved nothing in 182 commands. At first 11% moved. That was a fault of our setting, a newer Python, and is mended ([note](plan.md)).
 - **A sham**, where the two names change places, showed what moves for silly reasons. In T-1374 it moves p by 0.004 at most, the right reading by 0.12.
 
-**Our guess was partly wrong.** We expected 10 to 60 programs with a number that moves. It is 14, and most of them are trivial. We expected 0 to 2 verdicts, and it is none.
+**Two of our three guesses held.** We expected 10 to 60 programs with a number that moves: it is 14, most of them trivial. We expected 0 to 2 changed verdicts: it is none. We also expected that more than half of the programs that move with the planted name would move with the right reading. Neither of the two did: they are the programs of the joining test, where joining the two halves of 2 March happens to change nothing.
 
 ## Limits
 
