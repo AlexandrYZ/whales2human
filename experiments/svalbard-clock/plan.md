@@ -137,3 +137,15 @@ python3 -I score.py presence.xlsx > result.json
 ```
 
 `hours.csv` is the table without its last column (`location,year,month,dttime`). Python 3, NumPy, SciPy.
+
+## Corrections after the score
+
+**Added on 25 December 2026, after the score and after a review. Everything above stands as it was at the score (`f1cfa9097`), and its rules decide.**
+
+- **Recording.** "At Eastern Fram Strait only the first ten minutes of the hour were recorded" is wrong. Both recorders were set to run without pause. The authors analysed the first ten minutes of each hour. "A blank or NA is an hour not recorded" should read: an hour the table does not cover. A row that is missing does not prove that no sound exists.
+- **First day of the second recorder.** The archive of the sound calls it good from 9 September 2018, 14:54 UTC. The table starts 24 hours earlier, and the test uses those hours.
+- **"The paper's night is empty."** True for the printed limit of −24°, but the paper's figure 6 shows about 11% night, so it was probably drawn with another limit.
+- **Tide.** "Both autumns have the same phase" was not measured. A tide that keeps the same solar hour stays an open possibility.
+- **Visits.** The number of visits in the output uses a rule that stands only in `score.py`: more than 24 hours without a heard hour ends one.
+- **Error rate.** 3.0% "yes" and 3.1% "reversed" with nothing planted make 6.1% wrong calls in the two directions together, not 5%.
+- **Name.** We knew the paper's reading before we wrote this plan. By the project's rules the result is exploratory, though planned before our score.

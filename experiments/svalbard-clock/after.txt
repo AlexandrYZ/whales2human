@@ -54,3 +54,20 @@
    the two months the authors checked in full: 372 and 30 heard hours of 720 and 744 in the table; the authors found 623 of 1,464 by hand and give 64% for the program
    if whales were equally present and 64% of their hours were found in all: found around noon 57%, around midnight 71%
    clock 1 hour behind UTC: 0.65 (0.43 to 0.97), p = 0.037, 74 days, 25 blocks
+8. Asked for by a review of the first version
+   counts alone, dates ignored: noon half against midnight half 0.77, sun up against sun down 1.11
+   sun up against sun down, same date: 0.67 (0.42 to 1.07), p = 0.087, 74 days, 25 blocks
+   eligible dates 218: no heard hour 141, every hour heard 3, some 74
+   sequences of heard hours if a gap of more than 12, 24 or 48 hours ends one: 35, 19, 11
+   of the 19 with 24 hours, 7 cross a block border; the longest has 247 heard hours and touches 6 blocks
+   hours of recorder-year 1 in the table: 8638
+   hours of recorder-year 2 in the table: 7855
+   longest step between hours inside a run of the test: 1 hour; hours of Atwain in the table: 31934
+   without the 24 hours (10 heard) before the good sound of the second recorder: 0.59 (0.38 to 0.90), p = 0.018, 73 days, 25 blocks
+   equinox 2016-09-22 14:21, declination should be 0: score.py -0.003, rougher formula 0.211
+   equinox 2017-03-20 10:29, declination should be 0: score.py 0.002, rougher formula -0.486
+   equinox 2018-09-23 01:54, declination should be 0: score.py -0.001, rougher formula 0.412
+   equinox 2019-03-20 21:58, declination should be 0: score.py -0.002, rougher formula -0.297
+   with the rougher formula 120 hours change season: 0.613 (0.375 to 0.99976), p = 0.0499, 74 days, 26 blocks
+   if 57% of the hours were found around noon and 71% around midnight on every date: ratio within dates 0.64
+   but then at most 15 hours of a full day would be found, and 16 dates with 331 heard hours have more

@@ -136,6 +136,48 @@ print('   if whales were equally present and 64%% of their hours were found in a
     64 * 318 / 359, 64 * 400 / 359))
 print('   clock 1 hour behind UTC: %s' % show(score.odds(score.pick(*[(z := score.lay_out(table, score.MAIN, zone=-1)), z['season'] == 0]))))
 
+print('8. Asked for by a review of the first version')
+import second                                                # only for its rougher sun formula (Spencer)
+EFS = score.SITES[score.MAIN]
+q = score.pick(c, c['season'] == 0)
+x, noon, up = q['heard'] > 0, (q['solar'] >= 6) & (q['solar'] < 18), q['height'] > 0
+pooled = lambda i: (x & i).sum() * (~x & ~i).sum() / ((~x & i).sum() * (x & ~i).sum())
+print('   counts alone, dates ignored: noon half against midnight half %.2f, sun up against sun down %.2f' % (pooled(noon), pooled(up)))
+print('   sun up against sun down, same date: %s' % show(score.odds(q, inside=up)))
+d = np.unique(q['deployment'] * 10 ** 6 + q['day'], return_inverse=True)[1]
+h, n, first = np.bincount(d, x), np.bincount(d), np.bincount(d, noon.astype(float))
+print('   eligible dates %d: no heard hour %d, every hour heard %d, some %d' % (len(h), (h == 0).sum(), (h == n).sum(), ((h > 0) & (h < n)).sum()))
+gap = lambda g: np.cumsum(np.concatenate([[0], np.diff(q['utc'][x]) > g]))
+print('   sequences of heard hours if a gap of more than 12, 24 or 48 hours ends one: %d, %d, %d' % tuple(gap(g).max() + 1 for g in (12, 24, 48)))
+in_block = [len(np.unique(score.blocks_of(q)[x][gap(24) == s])) for s in np.unique(gap(24))]
+print('   of the %d with 24 hours, %d cross a block border; the longest has %d heard hours and touches %d blocks' % (
+    len(in_block), sum(k > 1 for k in in_block), np.bincount(gap(24)).max(), in_block[np.bincount(gap(24)).argmax()]))
+for n_year, (a, b, _, _) in enumerate(EFS):
+    print('   hours of recorder-year %d in the table: %d' % (n_year + 1, sum(score.hour_of(a) <= k < score.hour_of(b) + 24 for k in table[score.MAIN])))
+print('   longest step between hours inside a run of the test: %d hour; hours of Atwain in the table: %d' % (
+    max(np.diff(q['utc'][(q['deployment'] == a) & (q['run'] == b)]).max() for a, b in set(zip(q['deployment'], q['run']))), len(table['Atwain'])))
+good = (score.dt.datetime(2018, 9, 9, 14, 54, 58) - score.EPOCH).total_seconds() / 3600        # PANGAEA 967551, metadata sheet
+early = (q['deployment'] == 1) & (q['utc'] < good)
+print('   without the %d hours (%d heard) before the good sound of the second recorder: %s' % (early.sum(), x[early].sum(), show(score.odds(score.pick(q, ~early)))))
+exact, rough = score.sun, lambda hours: second.sun_spencer(np.asarray(hours, float) / 24)
+for when in ('2016-09-22 14:21', '2017-03-20 10:29', '2018-09-23 01:54', '2019-03-20 21:58'):
+    k = (score.dt.datetime.strptime(when, '%Y-%m-%d %H:%M') - score.EPOCH).total_seconds() / 3600
+    print('   equinox %s, declination should be 0: score.py %.3f, rougher formula %.3f' % (when, exact([k])[0][0], rough([k])[0][0]))
+score.sun = rough
+w = score.lay_out(table, score.MAIN)
+r = score.odds(score.pick(w, w['season'] == 0))
+score.sun = exact
+print('   with the rougher formula %d hours change season: %.3f (%.3f to %.5f), p = %.4f, %d days, %d blocks' % (
+    (w['season'] != c['season']).sum(), r['odds ratio'], r['low'], r['high'], r['p'], r['days that count'], r['blocks that count']))
+pN, pM = .64 * 318 / 359, .64 * 400 / 359                    # no measured rates: they only make the two counts equal
+last = n - first
+share = np.minimum(1, h / (first * pN + last * pM))          # share of hours with audible clicks on a date, the same in both halves
+a, b = first * share * pN, last * share * pM
+print('   if %.0f%% of the hours were found around noon and %.0f%% around midnight on every date: ratio within dates %.2f' % (
+    100 * pN, 100 * pM, (a * (last - b) / n).sum() / ((first - a) * b / n).sum()))
+print('   but then at most %.0f hours of a full day would be found, and %d dates with %d heard hours have more' % (
+    12 * (pN + pM), (h > first * pN + last * pM).sum(), h[h > first * pN + last * pM].sum()))
+
 if len(sys.argv) > 2:                       # one row per solar day of Eastern Fram Strait, enough to recompute the main number
     w = score.lay_out(table, score.MAIN)
     noon = (w['solar'] >= 6) & (w['solar'] < 18)
