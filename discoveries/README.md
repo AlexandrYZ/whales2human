@@ -68,4 +68,4 @@ A **coda** is a short pattern of clicks. A **gap** is the interval from one clic
 
 Some findings predict recorded structure. Others describe the caller's own behavior. A within-tag test of the [recipient question](../theories/current/dive-intention.md) was inconclusive — two dives on one date cannot separate the tempos — and now sits in [unsuccessful tests](../theories/failed/within-tag-listener.md); the two-tag test remains open. See [unsuccessful tests](../theories/failed/) before proposing a new experiment.
 
-For results from other teams, with how firmly each is supported and which have an open rival explanation, see [What published research already supports](published.md). Nothing on that page counts as a check here.
+For results from other teams, with how firmly each is supported and which have an open rival explanation, see [What published research already supports](published.md), including the [playback statistics](published.md#responses-shown-by-experiment). Nothing on that page counts as a check here.
