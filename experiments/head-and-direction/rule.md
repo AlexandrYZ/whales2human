@@ -1,4 +1,4 @@
-*Copied unchanged from our own files, so it names some that are not here. `ECHO_RULE.md` is the echo rule of our [#2753](https://github.com/DenisSergeevitch/whales2human/pull/2753), the score itself is in `score.py`. "The parked 95% rule" is our own bar for counting a click as confirmed.*
+*Copied unchanged from our own files, so it names some that are not here. `ECHO_RULE.md` is an earlier rule of ours for one microphone, not public. The score it describes is in `score.py`. "The parked 95% rule" is our own bar for counting a click as confirmed.*
 
 # Size and direction together, Hawaii towed line 2017: the rule, locked before the closed days (24 December 2026)
 Programs: `files.py`, `split.py` (days split before any score), `dirs.py`, `score.py`, `read.py`. Only sound already on this Mac. Practice half seen; the closed half not opened by these programs.
