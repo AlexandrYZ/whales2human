@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import frontier  # noqa: E402
 from arrivals import RATE, inputs  # noqa: E402
 
 FREQUENCY = np.fft.rfftfreq(256, 1 / RATE)
@@ -150,6 +151,7 @@ def display(track, sample, all_data):
     starts, minutes, methods = sample
     print("track", track, "groups", len(starts), "minutes", len(set(minutes)))
     print("method cut n top right wrong abstain false always")
+    reports = {}
     for name, scores in methods.items():
         # A different list from July is not an independent calibration date.
         training = np.concatenate(
@@ -164,7 +166,7 @@ def display(track, sample, all_data):
             if len(training)
             else np.inf
         )
-        result = evaluate(scores, cut)
+        result = reports[name] = evaluate(scores, cut)
         print(name, f"{cut:.6f}", *summary(result))
         if name == "phase":
             phase = result
@@ -193,6 +195,8 @@ def display(track, sample, all_data):
             starts[i],
             *[f"{x:.6f}" for x in methods["phase"][i]],
         )
+
+    frontier.report(starts, minutes, methods, reports)
 
 
 def main(folder):
