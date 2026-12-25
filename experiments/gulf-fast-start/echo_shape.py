@@ -54,10 +54,10 @@ def main():
     print(f"{len(R)} hunting whales with a known way, {len(Z)} with six or more pairs of a click and its echo"); say = lambda e: f"upside down {(e[:, 1] > e[:, 0]).mean():.0%} of {len(e)}, likeness {np.median(e.max(1)):.2f}"
     for lo in (.5, .8, .9):
         Q = [z for z in Z if z["real"] >= lo]; print(f"at least {lo:.0%} of the pairs real: {len(Q)} whales. Echo: {say(np.concatenate([z['echo'] for z in Q]))}. Another click just as loud, beside the echo: {say(np.concatenate([z['other'] for z in Q]))}")
-    Q = [z for z in Z if z["real"] >= .8 and z["back"] is not None and z["click"] is not None]; print(f"Fall of the loudness after the peak, {len(Q)} whales with at least 80% real pairs and an echo at 45 ms or more:")
+    Q = [z for z in Z if z["real"] >= .8 and z["back"] is not None and z["click"] is not None]; print(f"Fall of the loudness after the peak, {len(Q)} whales with at least 80% real pairs and an echo at 45 ms or more (middle whale, in brackets the middle half):")
     for name in ("click", "back"):
-        P = np.median([z[name] for z in Q], 0); at = [round(100 * float(P[2 + int(round(m * FB / 1e3)) - 1:2 + int(round(m * FB / 1e3)) + 2].mean()), 1) for m in (1, 2, 3, 5, 8, 12)]; x = np.maximum(P[:2 + int(16e-3 * FB)], 0); c = np.cumsum(x) / x.sum()
-        print(f"  {'the click' if name == 'click' else 'its echo '}: % of the peak after 1, 2, 3, 5, 8, 12 ms: {at}; 90% of the energy after {max(0, np.searchsorted(c, .9) - 2) / FB * 1e3:.1f} ms")
+        P = np.array([z[name] for z in Q]); x = np.maximum(P[:, :2 + int(16e-3 * FB)], 0); t = [max(0, np.searchsorted(c, .9) - 2) / FB * 1e3 for c in np.cumsum(x, 1) / x.sum(1, keepdims=True)]; q = lambda v: "{1:.1f} ({0:.1f} to {2:.1f})".format(*np.quantile(v, [.25, .5, .75]))
+        at = [f"{m} ms {q(100 * P[:, 1 + int(round(m * FB / 1e3)):4 + int(round(m * FB / 1e3))].mean(1))}" for m in (1, 2, 3, 5, 8, 12)]; print(f"  {'the click' if name == 'click' else 'its echo '}: 90% of the energy after {q(t)} ms. % of the peak left after " + ", ".join(at))
 
 
 if __name__ == "__main__": main()
