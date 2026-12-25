@@ -37,7 +37,7 @@ The class is the strongest of the plan that applies: number, interval or p, verd
 | [Width of a forecast](../../theories/current/width-library.md) T-743 | The withdrawn first analysis: dates in the library, and the gain over a fixed width | 98 dates, 0.0325 (0.0097 to 0.0554) | 94 dates, 0.0331 (0.0102 to 0.0562) | Interval. **The page already says 94** |
 | [Vowels and length](../../theories/current/vowel-length.md) | Codas credited to two whales | The planned check missed 10 of 29 | | **The page already corrects it.** Not run here: no command in a page |
 
-@DenisSergeevitch counted the "whales mixed" line of T-1374 again on his own in his [review](https://github.com/DenisSergeevitch/whales2human/pull/2793#pullrequestreview-6507911350) and got the same effects and dates. No random draw decides the p here: with every pattern of signs counted out they are .021 to .0012, .147 to .024 and .030 to .0002 ([second count](check.txt)).
+@DenisSergeevitch rebuilt T-1374 and T-338 from the source tables in his reviews ([one](https://github.com/DenisSergeevitch/whales2human/pull/2793#pullrequestreview-6507911350), [two](https://github.com/DenisSergeevitch/whales2human/pull/2793#pullrequestreview-6508331841)) and got the same effects, dates and triples. He also asked for the "whales mixed" line. No random draw decides the p here: with every pattern of signs counted out they are .021 to .0012, .147 to .024 and .030 to .0002 ([second count](check.txt)).
 
 [T-1290](../../theories/failed/final-gap-latency.md) and [the joining test](../../theories/current/near-join.md) met the trap too and mended it before. Their programs print the same now. We changed no number on the pages of others. T-338 and T-1374 have a dated note that links here. No page of @NikitaZhidkov is concerned.
 
@@ -82,7 +82,7 @@ The class "something moves" holds the four studies above that we ran and these, 
 | A Python package that we did not install | 16 |
 | Other: an older Python, an argument to fill in by hand, a check inside the program | 52 |
 
-We read every line in them that takes the date ([list](reading.csv)). Nearly all bring the two ways together first, or use only the year. Five group by the text, but only on days up to 2012, and those have one name. For 254 more programs our runner found no command in a page (some turned up later, [see below](#corrected-after-review)). Among them only the one of the vowel study groups by the text of these days.
+We read every line in them that takes the date ([list](reading.csv)). Nearly all bring the two ways together first, or use only the year. @DenisSergeevitch read the date lines of the ones without a sign of it in the first version and found no further fault. Five group by the text, but only on days up to 2012, and those have one name. For 254 more programs our runner found no command in a page (some turned up later, [see below](#corrected-after-review)). Among them only the one of the vowel study groups by the text of these days.
 
 **Coverage.** The plan counts programs with a command that name `Date` in quotes in their own text, without those that opened neither table.
 
@@ -123,7 +123,8 @@ Why 645 and not 644: with the right file 12 programs turned out to open neither 
 - **`.Date`.** @DenisSergeevitch found that our rule for programs at risk missed dates taken as `t.Date`. We had written that of the programs not started "all but one do not read the date themselves". It was seven. All seven ran now and print the same, but for a label in one. 15 more programs with `.Date` name neither table; we read them, and those that take a date from a table bring the two ways together.
 - **Hidden commands.** Code marks out of step in experiments/README.md hid the commands of 32 programs from our list. Main has repaired this since. They ran too: 14 print the same, 2 change only a label, 1 opened neither table, 15 could not be tested and were read.
 - **Programs not started and the 60 drawn ones** were missing in the tables. They are listed now, as he asked.
-- **Rules asked for in his two reviews**, on dropped rows, random draws and the 60 programs, are [answered in the plan](plan.md#notes-written-after-the-results), after the results. A heading in the plan was wrong and is corrected.
+- **Coverage has a committed count** now, [sort.txt](sort.txt), printed by `sort.py`. @DenisSergeevitch had counted 451 of 552 from our first tables, against our 450 of 553.
+- **Rules asked for in his reviews**, on dropped rows, random draws and the 60 programs, are [answered in the plan](plan.md#notes-written-after-the-results), after the results. A heading in the plan was wrong and is corrected.
 - **T-338**: the table of copies, and that the number stands on the page.
 - **The planted name** had not run on any study that moves. It has now.
 
