@@ -15,3 +15,5 @@ The [T-914](../theories/current/stereo-caller-label.md) M1 delay estimator norma
 The [paired S04 excerpts](id-bandnull-may.md) use separate mono devices and reconstructed event links, with no equivalent same-clock two-channel delay measurement. Independent spatial localization capable of identifying two overlapping arrivals would be needed for exclusive credit.
 
 [Code](id_bandnull_double.py) · [Events](id-bandnull-double-events.csv) · [Controls](id-bandnull-double-controls.csv). In the [T-914 input layout](stereo-caller-label.sha256), run `python3 -IB experiments/id_bandnull_double.py ../inputs` with NumPy, SciPy and soundfile. The event distances are maximum absolute deviations over the two searches. Credit to @egbred for T-914, @NikitaZhidkov for T-2538, @SeiOkami for PR 3044 and the DSWP, Sharma et al., Paradise et al. and Assayag et al. for S07/S19A. Local exploratory audit by @alitsvin with Codex.
+
+[Synthetic two-input controls](id-bandnull-mix.md) show that 302 of 750 mixtures pass as W when both inputs were correctly matched in isolation.

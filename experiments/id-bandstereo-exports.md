@@ -67,3 +67,5 @@ Sperm Whale Project, Sharma et al. ([S01](../SOURCES.md#s01-dominica-dialogues))
 Paradise et al. ([S07](../SOURCES.md#s07-wham-clips)), Assayag et al.
 ([S19A](../SOURCES.md#s19a-retagged-deployment)) and Beguš et al.
 ([S58B](../SOURCES.md#s58b-spectral-labels)).
+
+[Repeating the analysis on the 228 supported pairs](id-bandstereo-portable.md) preserves the advantage over earlier sound. Time remains confounded.
