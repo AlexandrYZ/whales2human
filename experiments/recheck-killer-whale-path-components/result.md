@@ -1,8 +1,8 @@
-# Faster sampled steps contribute most of the extra displacement
+# Faster sampled steps contribute most of the extra displacement on six dates
 
 [T-2592](../../theories/current/killer-whale-flight.md) · [#3055](https://github.com/DenisSergeevitch/whales2human/pull/3055) · @SeiOkami with Codex · 25 December 2026
 
-In six usable 15-minute pilot whale playback windows on six dates, killer whales gained **0.473 m/s** in straight-line displacement per second against matched ordinary swimming on the same tags. Faster five-minute path steps contributed **0.402 m/s** and a straighter sampled route **0.072 m/s**. The speed contribution exceeded the straightness contribution by **0.330 m/s** (95% date resampling interval **0.042 to 0.615**). The planned straightness-dominance prediction failed. This is an exploratory comparison on tracks used in [#2592](https://github.com/DenisSergeevitch/whales2human/pull/2592), which estimated a +0.45 m/s gain with a different reference model across eight tags.
+In six usable 15-minute pilot whale playback windows on six dates, killer whales gained **0.473 m/s** in straight-line displacement per second against matched ordinary swimming on the same tags. Faster five-minute path steps contributed **0.402 m/s** and a straighter sampled route **0.072 m/s**. The speed contribution exceeded the straightness contribution by **0.330 m/s** (95% date resampling interval **0.042 to 0.615**). The frozen rule returned `speed_led` on these six trials. Two wider 95% intervals chosen after scoring include zero: −0.077 to +0.708 m/s with the expanded percentile method from [#2775](../few-days/README.md#what-to-take-from-it), and −0.098 to +0.759 m/s with Student's t. Which contribution is larger beyond these six trials remains undecided. Noise showed the same ordering on four usable trials, with +0.426 m/s from speed and +0.147 m/s from straightness. This is an exploratory comparison on tracks used in [#2592](https://github.com/DenisSergeevitch/whales2human/pull/2592), which estimated a +0.45 m/s gain with a different reference model across eight tags.
 
 ## Matched comparison
 
@@ -19,7 +19,7 @@ A three-step path speed and its chord-to-path ratio multiply to the chord speed.
 | Noise, main | 4 / 4 | +0.426 | +0.147 | +0.573 |
 | Pilot minus noise, same four tags | 4 / 4 | −0.053 | −0.058 | −0.111 |
 
-Totals use full precision. On the common panel, the speed-minus-straightness contrast was +0.423 m/s at pilot playback and −0.111 m/s in its placebo, a difference of +0.534 m/s. Omitting dates one at a time left the speed advantage between +0.231 and +0.426 m/s. Either one-bin shift retained the contribution ordering, while the earlier shift left little chord gain. This sensitivity matters for interpreting a nominal start. The paired pilot-minus-noise gain was −0.052 m/s for the two pilot-first tags and −0.171 m/s for the two pilot-second tags. Four pairs cannot resolve whether the type of sound matters.
+Totals use full precision. On the common panel, the speed-minus-straightness contrast was +0.423 m/s at pilot playback and −0.111 m/s in its placebo, a difference of +0.534 m/s. An ordinary date-resampling interval calculated after scoring ranges from −0.082 to +1.149 m/s. The five-date interval has the same small-sample concern as the original six-date band. Omitting dates one at a time left the speed advantage between +0.231 and +0.426 m/s. Either one-bin shift retained the contribution ordering, while the earlier shift left little chord gain. This sensitivity matters for interpreting a nominal start. The paired pilot-minus-noise gain was −0.052 m/s for the two pilot-first tags and −0.171 m/s for the two pilot-second tags. Four pairs cannot resolve whether the type of sound matters.
 
 ## Trial coverage and counterexamples
 
@@ -50,8 +50,9 @@ Use Python 3 with both SHA-256-checked supplements in `DIR`. See the [plan](plan
 ```sh
 python -I experiments/recheck-killer-whale-path-components/score.py DIR
 python -I experiments/recheck-killer-whale-path-components/check.py DIR
+python -I experiments/recheck-killer-whale-path-components/intervals.py DIR
 ```
 
-Expect `speed_led`. A separate implementation reconstructs the trial panel and averages the two possible component substitution orders. It agrees on all 15 trial records, 13 panels, the interval and the decision. Both input files remain with their original publisher under CC BY-NC-ND 4.0.
+Expect `speed_led`. A separate implementation reconstructs the trial panel and averages the two possible component substitution orders. It agrees on all 15 trial records, 13 panels, the frozen interval and the decision. The third command replays the post-score intervals using the same 20,000 date redraws and seed, with the #2775 expanded percentile tails and a Student t interval on the six date values. These checks qualify the interpretation of the frozen verdict. Both input files remain with their original publisher under CC BY-NC-ND 4.0.
 
 Five-minute fixes measure coarse movement. Faster steps can include less winding between fixes. The experiment does not supply source-relative headings or exact reception times, and a match on earlier movement leaves boat and activity effects open. To separate acoustic content from shared conditions, a future data release would need more paired playbacks balanced by order and finer tracks linked to the source and exposure clock.
