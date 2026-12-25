@@ -1,6 +1,6 @@
-# T-2911 · When can a companion's recorded hunt be identified?
+# T-3103 · When can a companion's recorded hunt be identified?
 
-On 69 long-stay comparisons from 13 reused encounters, a companion's first listed hunt click fell within ten minutes before the next hunt of the focal whale **16 times, against 9.96 expected** from other landmarks in those same stays. The archive needs at least 302 distinct clicks to classify the bout by the published rule. Requiring click 302 before the comparison time left **6 hits against 5.53 expected**. The excess fell from **+8.76 to +0.68 per 100 comparisons**, a reduction of **8.07 per 100**.
+On 69 long-stay comparisons from 13 reused encounters, a companion's first listed hunt click fell within ten minutes before the next hunt of the focal whale **16 times, against 9.96 expected** from other landmarks in those same stays. The archive needs at least 302 distinct clicks to classify the bout by the published rule. Requiring click 302 before the comparison time left **6 hits against 5.53 expected**. The excess fell from **+8.76 to +0.68 per 100 comparisons**, a reduction of **8.07 per 100** (95% encounter jackknife range −2.39 to +18.54).
 
 2026-12-25 · @SeiOkami with OpenAI Codex · [#3103](https://github.com/DenisSergeevitch/whales2human/pull/3103) · [Frozen plan](https://github.com/SeiOkami/whales2human/blob/1cc2940d3b43f4ea2b92391d682bf30993eafffe/experiments/recheck-long-stay-cue-availability/plan.md) · [Parent T01](../current/dive-intention.md) · [Original T-2911](https://github.com/DenisSergeevitch/whales2human/blob/7a9de66af43a81953691d8bdce150682aebfb3d5/theories/failed/long-stay.md).
 
@@ -10,13 +10,21 @@ The published click-only result was 16 against 10.0 rounded. For each focal stay
 
 | Cue flag | Endpoint hits / 69 | Expected | Excess per 100 |
 | --- | ---: | ---: | ---: |
-| Retrospective hunt start | 16 | 9.96 | +8.76 |
+| Retrospective hunt start | 16 | 9.96 | +8.76 (−5.10 to +22.61) |
 | Same start with click 302 strictly before decision | 6 | 5.53 | +0.68 |
 | Secondary: ten minutes since click 302 | 13 | 9.72 | +4.76 |
 
 Ten of the 16 original hits were unavailable by the prefix rule, with no exact confirmation ties. Of the six kept, two had up to 60 seconds of positive lead and four had more than 60 through 300 seconds. The rule removed the retrospective flag at 336 landmarks, including the ten endpoints. Starting the ten-minute window at confirmation introduced seven endpoint hits beyond the original flag.
 
-In the early-candidate check all 36 distinct eligible first clicks in the nominal windows eventually qualified for the archive class, including all 15 distinct endpoint candidates. There were zero observed-gap short bouts or terminal-short candidates in these selected windows. This leaves the earlier marker plausible within the observed sample. These windows use a cohort selected from recorded hunts and do not establish first-click specificity around arbitrary silences. The comparison could not admit truncation beyond its last retained hunt. No continuous recording coverage or silence was inferred from the click list.
+The two-sided 95% encounter jackknife range for the reduction of +8.07 per 100 is **−2.39 to +18.54**. Both ranges follow T-2911's use of leave-one-encounter-out jackknife standard errors with a Student's t critical value (12 degrees of freedom). Both include zero.
+
+In the early-candidate check all 36 distinct eligible first clicks in the nominal windows eventually qualified for the archive class, including all 15 distinct endpoint candidates. There were zero observed-gap short bouts or terminal-short candidates in these selected windows. These windows use a cohort selected from recorded hunts and do not establish first-click specificity around arbitrary silences. The comparison could not admit truncation beyond its last retained hunt. No continuous recording coverage or silence was inferred from the click list.
+
+## Post-review check of the ten lost hits
+
+The companion's first click led the focal whale's first click by **0.2, 0.3, 0.4, 0.5, 2.4, 3.5, 33.9, 150.0, 151.5 and 252.2 s**, rounded to a tenth of a second. In six cases the first clicks were nearly simultaneous under the published clocks. The focal whale's own first listed click was already at about **210–410 m** in those six cases, just 0.2–3.5 s after the companion's. The focal whale was deep by its first click, so this timing does not support interpreting the companion's click as advance warning of its departure from the surface. The depth is measured at the focal click and does not give the exact departure time.
+
+T-2911's post-score comparison excluded the last minute, leaving **9 hits vs 8.4 expected on 69 click-only rows**, or **+0.8 per 100** (95% range −8.1 to +9.7). The follow-up code reproduces those counts to the reported precision. That excess is close to +0.68 per 100 after the prefix requirement, although the two checks use different cue rules. These checks were added after review and leave the frozen comparison intact. [Original one-minute comparison](https://github.com/DenisSergeevitch/whales2human/blob/7a9de66af43a81953691d8bdce150682aebfb3d5/theories/failed/long-stay.md)
 
 ## Encounter and clock sensitivity
 
@@ -42,15 +50,16 @@ On the 68 endpoint rows and 9,491 landmarks supported across all four fixed cloc
 
 ## What is resolved
 
-The planned reduction occurs. It characterizes the information needed to apply the archive rule to the already-studied records. The focal outcome is a first recorded hunt click, and the comparison is retrospective. A first click could convey useful information sooner than click 302. The study cannot establish when the focal whale left the surface or heard the companion, and common recovery timing remains a rival. T-2911's Gulf of California depth analysis was outside this check. Continuous synchronized sound and pressure on independently assigned tags would let a future study test an early marker against the focal whale's movement and shared context.
+The planned reduction occurs. It characterizes the information needed to apply the archive rule to the already-studied records. The focal outcome is a first recorded hunt click, and the comparison is retrospective. The recorded timing gives little support for a first click as advance warning of physical departure. It leaves other forms of early information open. The study cannot establish when the focal whale left the surface or heard the companion, and common recovery timing remains a rival. T-2911's Gulf of California depth analysis was outside this check. Continuous synchronized sound and pressure on independently assigned tags would let a future study test an early marker against the focal whale's movement and shared context.
 
 ## Replay
 
 Tiago A. Marques and the original multi-site field and annotation teams, including the Dominica Sperm Whale Project, supplied [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales). Use the pinned supplement version and file digest in the plan. No source records are redistributed.
 
-From the checkout, with Python 3.11+ and the locally obtained click table, run both readers. The independent reader uses rational timestamps and counts the union of exposure intervals as grid indices. It matched all thirteen nominal encounter totals, 336 lost flags and all ten endpoint losses with the optional private case comparison. The primary reader also checked prefix flags after removing marks at and after each of the 9,492 decision landmarks. No scoring rule changed after the outcome was viewed.
+From the checkout, with Python 3.11+ and the locally obtained click table, run both readers. The independent reader uses rational timestamps and counts the union of exposure intervals as grid indices. It matched all thirteen nominal encounter totals, 336 lost flags and all ten endpoint losses with the optional private case comparison. The primary reader also checked prefix flags after removing marks at and after each of the 9,492 decision landmarks. No scoring rule changed after the outcome was viewed. The third command reproduces the post-review timing and rounded depth checks, the parent's one-minute exclusion and both encounter ranges.
 
 ```sh
 python -I experiments/recheck-long-stay-cue-availability/score.py INPUT/clall.txt
 python -I experiments/recheck-long-stay-cue-availability/check.py INPUT/clall.txt
+python -I experiments/recheck-long-stay-cue-availability/review.py INPUT/clall.txt
 ```
