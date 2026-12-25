@@ -129,3 +129,7 @@ All 260 hours are read, the last one at 13:53:12 UTC. The first count followed a
 - The lots of the shams of rule 4 came out in another order each time, so their middle was +.05 or +.06. Now it is the same every time. None of 200 was as low, before and after.
 - A picture of every whale with a depth (`figure.py water`), because the count showed a cluster of whales near the surface that sound much too far away. The reason for it on the page was found after the count.
 - [scale.py](scale.py) asks whether the distance is right in km and not only in order. It has no rule and was written after the count.
+
+## Note of 15:17 UTC: checksums
+
+[recordings.csv](recordings.csv) has name, size and MD5 of the 260 hours of the Gulf and of the 122 Pacific recordings with a call, as the public bucket gives them. The maintainer had asked for this on the page of the sea floor. Nothing else has changed.
