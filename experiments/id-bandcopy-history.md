@@ -17,6 +17,8 @@ Of 439 eligible queries outside development, 436 belong to the seven original te
 
 The query must lie within 0.300 ms of one direction and at least 1 ms from the other for a unique match. Either assignment would be wrong at ≥1 ms from both. The query itself has a spacing in only two of the twelve outside cases.
 
+A post-score join by query index to the [original eligible set](id-bandcopy-centre-queries.csv) places all 101 unique direction matches in that set, versus zero of twelve outside cases. The archive also measured earlier references, so two outside queries have pulse measurements despite never qualifying as original queries. Only index 1356 has a complete triple. This selection makes missingness informative.
+
 ## Decisions and holds
 
 The direct rule made 19 offers with 16 correct, one wrong and two unjudged. The common centre made 21 with 17 correct, two wrong and two unjudged. Every shared answer is fixed by the same triple. One extra switch was recovered in 1706-41 and one extra stay was missed in 1705-264. Always choosing the latest on the same judged offers gave 13/17 and 14/19. Both spacing rules gained three correct decisions. Dropping one field left a gain of one to four for direct and one to three for common centre.
