@@ -26,10 +26,14 @@ def margin(group):
 
 
 def monotone(group):
-    items = sorted(points(group))
+    return boundary(points(group), len(group))
+
+
+def boundary(events, n):
+    items = sorted(events)
     rank = {y: k for k, y in enumerate(sorted({b for a, b, c in items}), 1)}
     prefixes = np.arange(len(rank) + 1)
-    budgets = np.arange(len(group) + 1)
+    budgets = np.arange(n + 1)
     table = np.zeros((len(prefixes), len(budgets)), int)
     for _, rows in itertools.groupby(items, key=lambda p: p[0]):
         # With a stronger winner we can retain or grow the accepted prefix.
