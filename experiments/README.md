@@ -765,6 +765,11 @@ Expect `OK`. The full replay checks synthetic signals and the same
 twenty [S01](../SOURCES.md#s01-dominica-dialogues) studies as T-2103.
 On seven dates, three exact joint tests cannot reach 1/420.
 
+The [fixed-start reply-window audit](recheck-cue-tempo-window/README.md#replay)
+checks the implied cue ends under the two class-preserving controls on
+both spent T-269 panels. The independent check agrees on 722 pairs and
+417 incompatible transfers across the two controls.
+
 ## T-2795 · One wait across two stretches
 
 [Conditional counterexample](../theories/failed/fixed-reply.md) · [Plans, eleven S04 inputs and ten checks](drifting-arrival/README.md#how-to-reproduce). With uv installed and S04 set to the audio folder, run
