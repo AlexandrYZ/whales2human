@@ -3,6 +3,7 @@
 python3 own_clock.py clall.txt --count      hunts and moments, no outcome
 python3 own_clock.py clall.txt --planted    made-up hunts on the real records: false alarms and what the score means
 python3 own_clock.py clall.txt --score      the planned score
+python3 own_clock.py clall.txt --fit        after the score: writes forecast.json for chance.py, warm seas only
 Python 3 with NumPy and pandas. exposed.txt lists the 32 tags on whales exposed to sonar, which are left out.
 """
 import re
@@ -47,13 +48,13 @@ def hunts(s):
     return [(i, j) for i, j in zip(np.r_[0, k + 1], np.r_[k, len(s) - 1]) if j - i > CLICKS]
 
 
-def moments(data):
+def moments(data, first=1):
     """whole minutes of every hunt but the first and the last of a record, if a click fell in the 30 s before"""
     rows = []
     for tag, (s, z) in data.items():
         h = hunts(s)
         date, past = re.sub("[a-z]$", "", tag), []
-        for n, (i, j) in enumerate(h[1:-1], 1):
+        for n, (i, j) in enumerate(h[first:-1], first):
             a, b = s[i], s[j]
             for e in range(1, int((b - a) // 60) + 1):
                 t = a + 60 * e
@@ -95,6 +96,7 @@ def fit(X, y, w, ridge=1.0):
         b += step
         if np.abs(step).max() < 1e-8:
             break
+    fit.last = {"mean": m.tolist(), "sd": [v if v > 1e-6 else 1. for v in sd], "slopes": b.tolist()}
     return lambda Q: 1 / (1 + np.exp(-(np.column_stack([np.ones(len(Q)), (Q - m) / sd]) @ b).clip(-30, 30)))
 
 
@@ -204,3 +206,11 @@ if __name__ == "__main__":
         planted(d)
     if "--score" in sys.argv:
         score(d, rng)
+    if "--fit" in sys.argv:
+        import json
+        w, out = d[d.sea != "Norway"].reset_index(drop=True), {}
+        for name, k in ((MODEL, w), ("all, own earlier hunts", w[w.before.notna()].reset_index(drop=True))):
+            for ahead in (5, 10, 20):
+                fit(columns(k, name), (k.left <= ahead).to_numpy(float), each_date(k))
+                out[f"{name}, {ahead} min"] = {q: [float(f"{x:.6g}") for x in v] for q, v in fit.last.items()}
+        (HERE / "forecast.json").write_text(json.dumps(out, indent=1) + "\n")
