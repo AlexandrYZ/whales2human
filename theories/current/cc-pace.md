@@ -147,9 +147,9 @@ exactly the three numbers of the recount. That is the likely cause, not
 a proven one. Tracks, opportunities, pairs and scores do not change.
 
 The same comment points out what the averages hide. Its numbers hold.
-Claude Code made the 102 scored rows once more with our program and
-compared the errors with separate arithmetic. Gain is the error of the
-update with A minus the error of the last gap, in ms.
+Claude Code, working for @GusevV1987, made the 102 scored rows again
+with our own program and compared the errors separately. Gain is the
+error of the update with A minus the error of the last gap, in ms.
 
 | Date in 2018 | Scored | Last gap closer | Mean gain | Median gain |
 | --- | ---: | ---: | ---: | ---: |
