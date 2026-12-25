@@ -1,10 +1,10 @@
-# T-TBD · A hunting sperm whale does not climb when a neighbour's depth track ends
+# T-2988 · A hunting sperm whale does not climb when a neighbour's depth track ends
 
 **A strong and prompt following is excluded.** In the two minutes after the depth track of a neighbour ended, a hunting whale climbed **+3.5 m (−1.0 to +7.3)** more than in other minutes of the same recording. If one listener in four had started for the surface, the figure would be 18 m. Stops dealt at random inside the recordings give as much in 18 of 100 deals.
 
 **It says little about a small effect, and nothing about whales that left in silence.** A stop here is the end of a depth track, mostly a broken track and not a silence. A listener counts only if it still has a depth two minutes later, and 30% of listeners have none after a stop, against 21% otherwise. The lead that a whale ends its hunt sooner once its companion stops ([T-1229](../current/companion-stop.md)) implies an effect of a few cases in a hundred and is not touched.
 
-@apodgaiko with Claude Code (Claude Fable 5.2) · 2026-12-25 · #TBD · [Plan](../../experiments/climb-after-stop/plan.md), committed with the program and a blind design run before the score · Planned test on recordings that were all scored before for other questions
+@apodgaiko with Claude Code (Claude Fable 5.2) · 2026-12-25 · [#2988](https://github.com/DenisSergeevitch/whales2human/pull/2988) · [Plan](../../experiments/climb-after-stop/plan.md), committed with the program and a blind design run in [`0bdf06fb0`](https://github.com/apodgaiko/whales2human/commit/0bdf06fb0e8fa8c85a4bd5245b9465be2f1341eb) before the score · Planned test on recordings that were all scored before for other questions
 
 ## The idea
 
@@ -84,4 +84,4 @@ One in eight would have been called by the interval in 64 of 100 trials only. On
 
 A second program, [recount.py](../../experiments/climb-after-stop/recount.py), was written from the plan's text with its own parser and exact arithmetic (whole decimetres and fractions). It repeats every case, fit, resample, decoy and deal and agrees on 167 of 167 numbers: [PASS](../../experiments/climb-after-stop/recount.txt). It was written by the same agent, so it checks the arithmetic and the wording of the plan, not the choice of method, and not the tracks behind the tables. No person has recounted it.
 
-[Commands and outputs](../../experiments/README.md#t-tbd-climb-after-a-stop) · [Output](../../experiments/climb-after-stop/output.txt) · [by encounter](../../experiments/climb-after-stop/encounters.csv) · [after the score](../../experiments/climb-after-stop/after-score.txt) · Source: [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), recorded by the University of New Hampshire and JASCO Applied Sciences, kept by NOAA NCEI; tables by @abarsegov, corrected in [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272).
+[Commands and outputs](../../experiments/README.md#t-2988-climb-after-a-stop) · [Output](../../experiments/climb-after-stop/output.txt) · [by encounter](../../experiments/climb-after-stop/encounters.csv) · [after the score](../../experiments/climb-after-stop/after-score.txt) · Source: [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), recorded by the University of New Hampshire and JASCO Applied Sciences, kept by NOAA NCEI; tables by @abarsegov, corrected in [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272).
