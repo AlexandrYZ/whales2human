@@ -115,3 +115,5 @@ These are leads and not tests.
 **Next.** On tags in neither release, with the raw clicks at hand: fix where a buzz begins, for example at the first three gaps faster than 15 clicks a second,
 and ask whether its opening is slower before the end of a dive, with the motion before and after known. If the last buzz
 shows no excess there, or the second to last shows the same one, the lead is gone.
+
+**Depth-clock follow-up ([#3017](https://github.com/DenisSergeevitch/whales2human/pull/3017)).** On the same release, the [new analysis](../../experiments/recheck-buzz-before-final-ascent/README.md) dates the final sustained rise from depth independently of the buzz list. At the click completing three rapid intervals, 201 of 204 last listed buzzes were already at or after that onset. For issues at least one second before onset, adding the acoustic build-up to movement and history worsened Brier loss from 0.034344431 to 0.034419631 on 1,551 issues. The estimated direction depended on the depth rule. The parent mixed sound and movement classification remains a separate open question.
