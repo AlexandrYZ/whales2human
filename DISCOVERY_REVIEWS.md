@@ -4693,4 +4693,4 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · @NikitaZhidkov · [#2603](https://github.com/DenisSergeevitch/whales2human/pull/2603) · No discovery changed. [T-2603](theories/current/five-six-elsewhere.md) repeats [T-1650](theories/current/count-rhythm.md) on other whales by a rule public before the score: groups that end five-click codas late for their clan end six-click codas late too, +.53 in 30 groups (p .003). T-1650 is not in the discovery table, the link rests on few groups, and its cause is open. It concerns how codas are built and no listener. No progress check changed.
 
-
+2026-12-25 · @NikitaZhidkov · [#2779](https://github.com/DenisSergeevitch/whales2human/pull/2779) · No discovery changed. [T-2779](theories/current/one-scale.md) measures 45 finished tests on whale calls and no whale. With the dates they had, 10 of 45 could see a link half as strong as the one in geese, 28 of 45 one as strong, and 1 of 45 the weakest one published for olive baboons. The main planned rule is undecided, the second held, the third failed. No verdict of another page changes, and no progress check changed.

@@ -141,3 +141,7 @@ The second recount tried both for T-264 and found 24 / 28 with the tests' own co
 ## Next
 
 For a new reply test, plant the effect with the final rule before scoring, and state its size in odds as well. Compare the coefficient as well as the gain. No test of this set is put first for new recordings. T-251 is the one where S01 leaves a doubling open, and for T-256, T-257 and T-268 one more long date would show whether the reading holds without 2 March 2015.
+
+## Beside a count by dates
+
+*Added 2026-12-25 in [#2779](https://github.com/DenisSergeevitch/whales2human/pull/2779).* [T-2779](one-scale.md) asks a stricter question of 45 yes-or-no tests: would a date-by-date test find the link in 80% of tries? For odds of x3.91 between "with" and "without", about a doubling for each standard step of an evenly split cue, that holds for 10 of 45 with their real dates and for 27 if every case stood by itself. This page uses all cases with a fitted forecast. Its readings stand. The gap shows how much rests on trusting cases of one day to be separate.

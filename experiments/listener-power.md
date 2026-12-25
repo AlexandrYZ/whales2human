@@ -138,3 +138,5 @@ python3 -I experiments/listener_power_review.py --self-test
 The first command is the frozen script on the first table and still prints the first version's six tests. The second reads the corrected table and prints the dispositions, the power table, the median that is not claimed, the paired tests and the date-level tests. No external material, no network, no third-party package.
 
 [Plan](listener-power-plan.md) · [Corrected dispositions and quotations](listener-power-rows-reviewed.csv) · [First table](listener-power-rows.csv) · [#955](https://github.com/DenisSergeevitch/whales2human/pull/955) (unmerged) · [T-89](../theories/failed/positive-control.md)
+
+**Later, by dates.** This audit warned that treating cases as independent is optimistic. [T-2779](../theories/current/one-scale.md) puts a number on it for 45 tests on calls: a link of x3.91 is found in 80% of tries by 27 of them if every case stands by itself, and by 10 if whole dates are the unit. *Added 2026-12-25 in [#2779](https://github.com/DenisSergeevitch/whales2human/pull/2779).*
