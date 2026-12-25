@@ -10,8 +10,8 @@ experiments/audio_ipi_bound_t297.py,does not read the field itself,
 experiments/audio_ipi_bound_t403.py,does not read the field itself,
 experiments/before_final.py,does not read the field itself,
 experiments/before_final_audio.py,does not read the field itself,
-experiments/birth_endings_repeats.py,does not read the field itself,
-experiments/bout_opening_repeat.py,brings the names together,"historic_dates = {r[""codaNUM2018""]: iso(r[""Date""]) for r in historic}"
+experiments/body-clocks/check.py,does not read the field itself,
+experiments/burst_phases.py,does not read the field itself,
 experiments/buzz-after-gap/challenge.py,does not read the field itself,
 experiments/buzz-agreement/check.py,does not read the field itself,
 experiments/buzz-direction/check.py,does not read the field itself,
@@ -21,56 +21,43 @@ experiments/buzz-placement/check.py,does not read the field itself,
 experiments/buzz-start-credit/check.py,does not read the field itself,
 experiments/buzz-stroke-coincidence/check.py,does not read the field itself,
 experiments/buzz-within/check.py,does not read the field itself,
-experiments/call-entropy/miscount.py,does not read the field itself,
 experiments/called-over/check.py,"carries the date along, groups by tag","tags[r[""Tag""]].append((t, int(float(r[""nClicks""])) == len(t), r[""Whale""] or None, r[""Date""]))"
 experiments/catch_up.py,does not read the field itself,
+experiments/check_inputs.py,does not read the field itself,
 experiments/clan_mixture_gate_check.py,does not read the field itself,
 experiments/click-edge/check.py,brings the names together,"r[""codaNUM2018""]: r[""Date""].replace(""/"", ""-"")"
 experiments/click-imprint/lag_scan.py,does not read the field itself,
 experiments/click-imprint/score.py,does not read the field itself,
+experiments/click_permutation.py,does not read the field itself,
 experiments/click_vowel.py,brings the names together,"dates[r[""codaNUM2018""].strip()] = iso(r[""Date""])"
 experiments/click_vowel_check.py,brings the names together,s01 = {int(float(r['codaNUM2018'])): parse_date(r['Date']) for r in csv.DictReader(fh)}
 experiments/coda-hush/after_review.py,does not read the field itself,
-experiments/coda_1094.py,brings the names together,"date = datetime.strptime(r[""Date""].replace(""-"", ""/""), ""%d/%m/%Y"").date()"
-experiments/coda_1107.py,brings the names together,"day = datetime.strptime(r['Date'].replace('-','/'),'%d/%m/%Y').date()"
+experiments/coda_1117.py,does not read the field itself,
 experiments/coda_1117_check.py,does not read the field itself,
 experiments/coda_1119_check.py,does not read the field itself,
-experiments/coda_1122.py,brings the names together,"d = datetime.strptime(r['Date'].replace('-','/'),'%d/%m/%Y').date()"
-experiments/coda_1130.py,brings the names together,"d = datetime.strptime(r['Date'],'%d/%m/%Y').date()"
-experiments/coda_1131.py,brings the names together,"d = datetime.strptime(r['Date'],'%d/%m/%Y').date()"
-experiments/coda_1139.py,brings the names together,"d=datetime.strptime(r['Date'],'%d/%m/%Y').date()"
+experiments/coda_1143.py,does not read the field itself,
 experiments/coda_1148_check.py,does not read the field itself,
-experiments/coda_1151.py,brings the names together,"d=datetime.strptime(r['Date'],'%d/%m/%Y').date()"
-experiments/coda_1386.py,brings the names together,"day = datetime.strptime(r['Date'], '%d/%m/%Y').date()"
-experiments/coda_808.py,brings the names together,"out.append(Row(i,r['Date'].date(),r['Unit'],r['REC'],"
-experiments/coda_808_check.py,brings the names together,date = line[head.index('Date')].date()
-experiments/coda_815.py,brings the names together,"out.append(Row(i,r['Date'].date(),r['Unit'],r['REC'],"
-experiments/coda_815_check.py,brings the names together,date = line[head.index('Date')].date()
-experiments/coda_817.py,brings the names together,"date = datetime.strptime(r[""Date""].replace(""-"", ""/""), ""%d/%m/%Y"").date()"
-experiments/coda_818.py,brings the names together,"date = datetime.strptime(r[""Date""].replace(""-"", ""/""), ""%d/%m/%Y"").date()"
+experiments/coda_1236.py,does not read the field itself,
 experiments/coda_820_revise.py,does not read the field itself,
-experiments/coda_824.py,brings the names together,"date = datetime.strptime(r[""Date""].replace(""-"", ""/""), ""%d/%m/%Y"").date()"
 experiments/coda_end.py,does not read the field itself,
-experiments/coda_order.py,a real date of another table,if r['codaNUM2018'] and r['Tag'] and r['Date']:
 experiments/coda_order_reversibility.py,brings the names together,"day = _parse_s19a_date(r[""Date""])"
 experiments/coda_order_reversibility_check.py,brings the names together,"day_iso = parse_s19a_date(row[""Date""])"
 experiments/coda_order_reversibility_diagnostics.py,brings the names together,"day = primary._parse_s19a_date(r[""Date""])"
 experiments/companion-stop/checks.py,does not read the field itself,
 experiments/companion-stop/slots.py,does not read the field itself,
+experiments/compass-audit/companions_check.py,does not read the field itself,
 experiments/content_match.py,does not read the field itself,
+experiments/content_test.py,does not read the field itself,
 experiments/course-sound/course_sound.py,does not read the field itself,
 experiments/course-sound/exact.py,does not read the field itself,
 experiments/course-sound/nose.py,does not read the field itself,
 experiments/cross-ocean-gap-shuffle-audit/check.py,brings the names together,"dt = (r.get(""Date"") or """").strip().replace(""/"", ""-"")"
-experiments/crossings.py,brings the names together,"text = r[""Date""].replace(""-"", ""/"") if key == ""S01"" else r[""date""]"
 experiments/cue_sources.py,does not read the field itself,
 experiments/date-weights/replies.py,does not read the field itself,
-experiments/dialogue_audit.py,does not read the field itself,
 experiments/dialogue_unit.py,checks one fixed date,assert r['Tag'] == tag and r['Date'] == '12-04-2016'
+experiments/discovery-numbers/match.py,does not read the field itself,
 experiments/discovery-numbers/smooth_starts.py,does not read the field itself,
 experiments/early-arrival/replay.py,does not read the field itself,
-experiments/escape_window.py,brings the names together,"stamp=r[""Date""].replace(""-"",""/"") if key==""S01"" else r[""date""]"
-experiments/escape_window_check.py,does not read the field itself,
 experiments/fair-chance-replay/reach_three.py,does not read the field itself,
 experiments/fair-chance-replay/replay.py,does not read the field itself,
 experiments/fast-call-surface/by_type.py,does not read the field itself,
@@ -79,27 +66,19 @@ experiments/fast-call-surface/pairs.py,does not read the field itself,
 experiments/fast-call-surface/tags.py,does not read the field itself,
 experiments/fault-audit/audit.py,does not read the field itself,
 experiments/fault-audit/mended.py,does not read the field itself,
+experiments/fifth_owner_check.py,does not read the field itself,
 experiments/file-shape-transfer/check.py,does not read the field itself,
-experiments/five-click-scaling.py,"a heading, not the field; brings the names together",if not v['codaNUM2018'] or not v['Date']:
-experiments/foreign_endings.py,brings the names together,"stamp = r['Date'].replace('-', '/') if key == 'S01' else r['date']"
-experiments/foreign_endings_check.py,does not read the field itself,
+experiments/forecast-peeks/layout.py,does not read the field itself,
 experiments/fourth-return/extra.py,does not read the field itself,
 experiments/fourth-return/run.py,does not read the field itself,
 experiments/fourth-return/views.py,does not read the field itself,
 experiments/fourth_return.py,does not read the field itself,
-experiments/gap-order/audit.py,does not read the field itself,
 experiments/gate_mae.py,does not read the field itself,
-experiments/gero2016_paper_check.py,brings the names together,"g[""day""] = [dt.date(1899, 12, 30) + dt.timedelta(days=int(d)) for d in g[""Date""]]"
 experiments/hawaii_codas.py,does not read the field itself,
 experiments/hawaii_codas_quality.py,does not read the field itself,
 experiments/hawaii_codas_second.py,does not read the field itself,
-experiments/hidden-second/hidden_time.py,brings the names together,"s = r['Date'].replace('-','/') if key=='S01' else r['date']"
-experiments/hidden-second/hidden_time_check.py,does not read the field itself,
-experiments/hidden-second/hidden_time_transfer.py,does not read the field itself,
-experiments/hidden_beats.py,brings the names together,"datetime.strptime(r[""Date""].replace(""-"",""/""),""%d/%m/%Y""))"
-experiments/hidden_beats_check.py,does not read the field itself,
-experiments/hidden_dates_check.py,does not read the field itself,
 experiments/hidden_position_repeats.py,does not read the field itself,
+experiments/human_control_after.py,does not read the field itself,
 experiments/id_asymmetric.py,does not read the field itself,
 experiments/id_audioablate.py,does not read the field itself,
 experiments/id_audioguardassign.py,brings the names together,"date = datetime.strptime(r['Date'].replace('-','/'),'%d/%m/%Y').date().isoformat()"
@@ -120,6 +99,7 @@ experiments/id_audioguardreject.py,brings the names together,"date = datetime.st
 experiments/id_audioguardrejectpair.py,brings the names together,"date = datetime.strptime(r['Date'].replace('-','/'),'%d/%m/%Y').date().isoformat()"
 experiments/id_audioguardroster.py,brings the names together,"date = datetime.strptime(r['Date'].replace('-','/'),'%d/%m/%Y').date().isoformat()"
 experiments/id_audioguardseparate.py,brings the names together,"date = datetime.strptime(r['Date'].replace('-','/'),'%d/%m/%Y').date().isoformat()"
+experiments/id_audiohub.py,does not read the field itself,
 experiments/id_audioprovenance.py,brings the names together,"d,m,y = source[int(r['line'])-2]['Date'].replace('-','/').split('/')"
 experiments/id_audiorhythmenergy.py,brings the names together,"date = r['iso'] = datetime.strptime(r['Date'].replace('-', '/'),'%d/%m/%Y').date().isoformat()"
 experiments/id_audiorhythmguard.py,brings the names together,"date = datetime.strptime(r['Date'].replace('-','/'),'%d/%m/%Y').date().isoformat()"
@@ -193,7 +173,6 @@ experiments/next-collection/review_attack.py,does not read the field itself,
 experiments/next-collection/review_check.py,a real date of another table,"P['Bahamas', r['PTT']].add((T(r['Date'], '%m/%d/%y %H:%M'), float(r['LastOfLatitude']), float(r['LastOfLongitude'])))"
 experiments/next_role_april.py,does not read the field itself,
 experiments/next_role_transfer.py,does not read the field itself,
-experiments/noise_gaps.py,a real date of another table,if r['codaNUM2018'] and r['Tag'] and r['Date']:
 experiments/number-two/added.py,does not read the field itself,
 experiments/number-two/after.py,does not read the field itself,
 experiments/number-two/list.py,a real date of another table,"elif s.level and isinstance(n,ast.Call) and getattr(n.func,'attr','')=='groupby' and 'Whale' in (names:={const(e) for a "
@@ -202,13 +181,9 @@ experiments/obs403.py,does not read the field itself,
 experiments/off-beat/challenge.py,does not read the field itself,
 experiments/off-beat/simulate.py,does not read the field itself,
 experiments/off-whale-audit/inside.py,does not read the field itself,
-experiments/one-day-two-names/spell.py,"a heading, not the field","assert ""Date"" in head.split("","")"
-experiments/one-day-two-names/test.py,a real date of another table,"READ = ""import csv,sys,collections\nR=list(csv.DictReader(open(sys.argv[1],encoding='utf-8')))  # retag.csv\nD=[r['Date'"
 experiments/opening-effort/threshold.py,does not read the field itself,
-experiments/opening-vertical-speed.py,"a heading, not the field; brings the names together",if not v['codaNUM2018'] or not v['Date']:
-experiments/order_cost.py,brings the names together,"stamp=r[""Date""].replace(""-"",""/"") if key==""S01"" else r[""date""]"
-experiments/order_cost_check.py,does not read the field itself,
 experiments/overlap-gap-repair/analysis.py,brings the names together,"day = date(int(r[""Date""][-4:]), 1, 1) + timedelta(days=int(tag[2:5])-1)"
+experiments/overlap-suite/iter02/check.py,does not read the field itself,
 experiments/own_cycle.py,brings the names together,"dates[r[""codaNUM2018""]] = iso(r[""Date""])"
 experiments/own_cycle_2018.py,does not read the field itself,
 experiments/own_cycle_check.py,brings the names together,"ds = d[""Date""].strip().replace(""-"", ""/"")"
@@ -221,13 +196,14 @@ experiments/pacific-fast-start/figure.py,does not read the field itself,
 experiments/pacific-fast-start/lines.py,does not read the field itself,
 experiments/paired_interruption.py,does not read the field itself,
 experiments/paired_wait_controls.py,does not read the field itself,
-experiments/partner-step.py,"a heading, not the field; brings the names together",if not v['codaNUM2018'] or not v['Date']:
 experiments/path_profile.py,does not read the field itself,
 experiments/path_profile_witness.py,does not read the field itself,
-experiments/pause-after-repeats.py,"a heading, not the field; brings the names together",if not v['codaNUM2018'] or not v['Date']:
+experiments/peak_choice_check.py,does not read the field itself,
 experiments/peak_returns.py,brings the names together,"d, m, y = r[""Date""].replace(""מרץ"", ""03"").replace(""מאי"", ""05"").split(""-"")"
 experiments/peak_returns_check.py,uses only the year,"year = int(r[""Date""][-4:])"
+experiments/phase-echo/verify.py,does not read the field itself,
 experiments/photo-encounter-clock/check.py,brings the names together,"d, m, y = map(int, re.split(""[-/]"", row[""Date""]))"
+experiments/pitch_delay.py,does not read the field itself,
 experiments/plan-kept/count.py,does not read the field itself,
 experiments/prefix-order/analyze.py,does not read the field itself,
 experiments/prefix-order/benchmark.py,does not read the field itself,
@@ -235,9 +211,6 @@ experiments/prefix-order/guards.py,does not read the field itself,
 experiments/prefix-order/independent.py,brings the names together,"raw = s[""Date""].replace(""מרץ"", ""03"").replace(""מאי"", ""05"").replace(""/"", ""-"")"
 experiments/prefix-order/verify.py,"groups by the text, only on days up to 2012, which have one name",days[r['IDN']].add(r['Date'])
 experiments/prefix_spectrum.py,does not read the field itself,
-experiments/pulse_octave.py,uses only the year,"day = fields[""Date""][-4:] + ""-"" + tag[2:5]"
-experiments/pulse_trim.py,brings the names together,"dd,mm,yyyy = r['Date'].replace('מרץ','03').replace('מאי','05').split('-')"
-experiments/pulse_trim_check.py,does not read the field itself,
 experiments/quietjoin_calibration.py,does not read the field itself,
 experiments/quietjoin_edges.py,brings the names together,"day = datetime.strptime(row['Date'].replace('/', '-'), '%d-%m-%Y').date().isoformat()"
 experiments/quietjoin_envelope.py,does not read the field itself,
@@ -265,29 +238,24 @@ experiments/recurrence_input.py,does not read the field itself,
 experiments/remote-reply-blind/check_controls.py,does not read the field itself,
 experiments/remote-reply-gap/priority.py,does not read the field itself,
 experiments/remote-reply-gap/replay.py,does not read the field itself,
-experiments/remote_endings.py,brings the names together,"stamp = r['Date'].replace('-', '/') if key == 'S01' else r['date']"
-experiments/remote_endings_check.py,does not read the field itself,
 experiments/remote_join.py,does not read the field itself,
 experiments/remote_join_check.py,does not read the field itself,
 experiments/remote_join_posthoc.py,does not read the field itself,
 experiments/remote_peaks_forecast.py,brings the names together,"stamp = r['Date'].replace('-', '/') if key == 'S01' else r['date']"
 experiments/remote_shortage_check.py,does not read the field itself,
 experiments/remote_shortage_posthoc.py,a real date of another table,"d, n = head.index(""Date""), head.index(""Name"")"
-experiments/repeat_grid.py,brings the names together,"d = datetime.strptime(row['Date'].strip().replace('-','/'),'%d/%m/%Y').date()"
-experiments/repeat_grid_check.py,does not read the field itself,
 experiments/reply-source/transfer.py,does not read the field itself,
 experiments/reply_direction_2018.py,does not read the field itself,
 experiments/reply_gap_audio.py,does not read the field itself,
 experiments/reply_gap_audio_check.py,does not read the field itself,
 experiments/restart_exchange.py,does not read the field itself,
 experiments/retained_pauses.py,does not read the field itself,
+experiments/return_shape.py,does not read the field itself,
 experiments/reversal.py,does not read the field itself,
 experiments/reverse_spectrum.py,does not read the field itself,
 experiments/rhythm_audio.py,does not read the field itself,
 experiments/rhythm_sex_check.py,brings the names together,"data[i] = (r[""Date""].date().isoformat(), r[""REC""], r[""IDN""], intervals(r))"
 experiments/role_holdout.py,"a heading, not the field; brings the names together","d,m,y = r[""Date""].replace(""מרץ"",""03"").replace(""מאי"",""05"").split(""-"")"
-experiments/round_order.py,brings the names together,"datetime.strptime(r['Date'].replace('-','/'),'%d/%m/%Y')).date()"
-experiments/round_order_check.py,does not read the field itself,
 experiments/s07-join-audit/check.py,brings the names together,"day, mon, yr = r[""Date""].replace(""-"", ""/"").split(""/"")"
 experiments/s07-join-audit/edge_rank.py,does not read the field itself,
 experiments/s07-join-audit/group_search.py,does not read the field itself,
@@ -308,21 +276,20 @@ experiments/s62r_seven_ceiling_review3.py,does not read the field itself,
 experiments/s62r_seven_merge.py,does not read the field itself,
 experiments/s62r_seven_merge_posthoc.py,does not read the field itself,
 experiments/s62r_seven_merge_review2.py,does not read the field itself,
-experiments/scale_overlap.py,brings the names together,raw_date = r['Date' if dom else 'date'].strip()
 experiments/second-voice/after.py,does not read the field itself,
 experiments/second-voice/after2.py,does not read the field itself,
 experiments/second-voice/review_check.py,brings the names together,"d, m, y = x['Date'].split('-'); s.date = (int(y), HEB[m] if m in HEB else int(m), int(d))"
 experiments/selection_audit.py,"a heading, not the field","if len(cells) < 8 or cells[0] == ""Date"" or set(cells[0]) <= set(""- ""):"
 experiments/selection_audit_review.py,"a heading, not the field","if len(c) < 8 or c[0] == ""Date"" or set(c[0]) <= set(""- ""):"
 experiments/sequence-cue/check.py,does not read the field itself,
-experiments/session-rhythm-trough/check.py,"a heading, not the field","date_key, count_key = ""Date"", ""nClicks"""
-experiments/session-rhythm-trough/score.py,brings the names together,"date = row[""Date""].strip().replace(""-"", ""/"")"
 experiments/session-trend/blocks.py,"groups by the text, only on days up to 2010, which have one name",d = d[d.Date.str[-4:].astype(int) <= 2010]
 experiments/session-trend/order.py,brings the names together; uses only the year,year = c.Date.str[-4:].astype(int)
+experiments/seven_delay.py,does not read the field itself,
 experiments/sex_turn_check.py,a real date of another table; brings the names together,"if r[""Unit""] not in (""F"", ""U"") or r[""Date""].year > max(years):"
 experiments/ship-noise-classifier/noise_codas.py,a real date of another table,"key=r[""codaNUM2018""], date=str(r[""Date""])[:10], tag=r[""Tag""], whale=r[""Name""],"
 experiments/ship-noise-classifier/posthoc.py,does not read the field itself,
 experiments/ship-noise-classifier/review_check.py,a real date of another table,"rows.append((str(r[col[""Date""]])[:10], r[col[""Tag""]], num(r[col[""TsTo""]]), int(r[col[""URN""]]),"
+experiments/stage_inputs.py,does not read the field itself,
 experiments/steady_strokes.py,does not read the field itself,
 experiments/stereo-path-veto/check.py,does not read the field itself,
 experiments/stereo-path-veto/no_donor_margin.py,does not read the field itself,
@@ -332,12 +299,13 @@ experiments/stereo-tail-steering/run.py,checks one fixed date,"if line <= 219 an
 experiments/suffix-scaling/score.py,brings the names together,"day = datetime.strptime(row['Date'].replace('מרץ', '03').replace('מאי', '05'), '%d-%m-%Y')"
 experiments/switch_transfer.py,does not read the field itself,
 experiments/t1421-clock-contrast/check.py,does not read the field itself,
+experiments/tempo-agreement-windows/score.py,does not read the field itself,
 experiments/tempo-decades-confounds/score.py,brings the names together,"d_parsed = parse_s01_date(r.get(""Date"") or """")"
 experiments/tempo-rhythm-invariance/check.py,brings the names together,"dt = (row.get(""Date"") or """").strip().replace(""/"", ""-"")"
 experiments/test_obs403.py,does not read the field itself,
 experiments/tilt-mismatch/links.py,does not read the field itself,
 experiments/tilt-mismatch/score.py,does not read the field itself,
-experiments/timing_links.py,brings the names together,"r['day'] = (date(1899, 12, 30) + timedelta(days=int(r['Date']))).isoformat()"
+experiments/turn_credit.py,does not read the field itself,
 experiments/turns_long.py,does not read the field itself,
 experiments/turns_long_check.py,does not read the field itself,
 experiments/turns_onset.py,does not read the field itself,
@@ -347,17 +315,15 @@ experiments/turns_rhythm_check.py,does not read the field itself,
 experiments/two-whales/gates.py,does not read the field itself,
 experiments/two-whales/net.py,does not read the field itself,
 experiments/two-whales/score.py,does not read the field itself,
-experiments/unit-split-annotations/check.py,does not read the field itself,
-experiments/unit-split-annotations/run.py,brings the names together,"parts = re.split(r""[-/]"", row[""Date""].strip())"
 experiments/unit_pairs.py,brings the names together,"d = datetime.strptime(row[""Date""], ""%d/%m/%Y"").date()"
 experiments/variety_sex_check.py,a real date of another table; brings the names together; checks one fixed date,"if r[""Unit""] not in units or (not full and r[""Date""].year > 2005):"
 experiments/vowel.py,does not read the field itself,
 experiments/vowel_switch.py,brings the names together,"dates[r[""codaNUM2018""]] = iso(r[""Date""])"
 experiments/w02_overlap.py,does not read the field itself,
-experiments/w04_fifth_remote.py,does not read the field itself,
 experiments/w04_transfer.py,brings the names together,"d, m, y = map(int, re.split(r""[/-]"", row[""Date""]))"
 experiments/wait-count/check.py,brings the names together,"d, m, y = r['Date'].split('-')"
 experiments/wait-count/score.py,brings the names together,"text = r['Date'].replace('מרץ', '03').replace('מאי', '05')"
+experiments/warning_deadlines.py,does not read the field itself,
 experiments/way_down_prefix.py,"a heading, not the field; brings the names together","required = {""Tag"", ""TsTo"", ""guy_coda_type"", ""Focal"", ""nClicks"", ""ICI1"", ""Date""}"
 experiments/way_down_prefix_check.py,"a heading, not the field","d = date_key(r[""Date""])"
 experiments/wearer_join_check.py,brings the names together,ds = r['Date'].strip()
@@ -368,6 +334,7 @@ experiments/who-comes-next/check.py,a real date of another table,"t = pd.read_cs
 experiments/who-comes-next/gate.py,does not read the field itself,
 experiments/who-comes-next/posthoc.py,does not read the field itself,
 experiments/who-comes-next/score.py,does not read the field itself,
+experiments/yield_turn_check.py,does not read the field itself,
 tools/recheck.py,does not read the field itself,
 tools/run_checks.py,does not read the field itself,
 tools/test_recheck.py,does not read the field itself,

@@ -1,0 +1,16 @@
+coverage, first list only: 455 of 553 = 82.3%
+coverage, all listed programs, the rule of the plan: 522 of 632 = 82.6%
+listed programs that no run has started: 215
+why not tested, programs: {'another file that we do not hold': 117, 'sound that we do not hold': 97, 'another error': 48, 'too slow or too much memory': 38, 'a Python package': 15}
+drawn as a check: {'same': 27, 'not tested': 25, 'no table': 8}
+1758 commands, 1216 programs
+   897 same         734 programs
+   502 not tested   373 programs
+   327 no table     242 programs
+    12 spelling     9 programs
+     8 label only   8 programs
+     5 stops        5 programs
+     5 two names    5 programs
+     2 other        2 programs
+commands that move a number under `split` (they group by the text of the date): 10
+commands that move on the same bytes: 0 of 195

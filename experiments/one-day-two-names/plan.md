@@ -99,7 +99,16 @@ python3 -I experiments/one-day-two-names/again.py run "$WORK" "$D" nothing="$FIX
 python3 -I experiments/one-day-two-names/sort.py "$WORK" programs.csv
 ```
 
-## Notes added before any corrected table was run
+## Notes added during the run
+
+*Heading corrected on 25 December 2026 after the reviews of @DenisSergeevitch. It said "before any corrected table was run", which is true of the first note only. The notes themselves are unchanged.*
+
+| Note | Blocks of commands done | Outputs on a corrected table seen |
+| --- | ---: | --- |
+| 1 | 16, on the published tables | None existed |
+| 2 | 155 | No |
+| 3 | 158 | Yes: the classes of 338 commands, no number moved |
+| 4 | 212 | Yes, the same classes |
 
 **25 December 2026, after 16 blocks of commands on the published tables.** Running all copies on all commands would take a day on this shared computer. So `nothing` runs on a fifth of the blocks of commands, drawn by a hash of the names of their programs. `other` and `swap` run on the blocks in which `one` prints something else than the published table: they only sort changes that `one` has shown. `one` and `split` run on every block that opens a table. The classes and rules above stay.
 
@@ -122,3 +131,14 @@ Eight of the 14 stopped on that message or on the file it left out. Five of the 
 - **A sixth copy, `slash`.** Some programs look for `03/2015` in `DominicaCodas.csv`. For them neither `one` nor `other` is the full right reading. `slash` writes every date of that table with `/`.
 - **Reading.** For every program that could not be tested I read the lines that take the date ([reading.py](reading.py)). This was not planned.
 - **Order.** I looked at outputs while the run went on. The last passes were chosen to reach the 80%, and the programs in them by what had not been tested, not by any result.
+
+## Notes written after the results
+
+**25 December 2026.** @DenisSergeevitch asked in two formal reviews of [#2793](https://github.com/DenisSergeevitch/whales2human/pull/2793) to settle these points before changed outputs were opened. We did not: the first result page went out 27 minutes after the second review and did not mention them. They are answered here with the results known, so they are not rules fixed in advance.
+
+- **Dropped rows count as a yes.** If a program loses rows because it cannot read one of the two names, and the verdict of its page changes, that is a yes, also when `swap` changes it too. The sentence above that such a verdict "does not count" is withdrawn for this case. No verdict changes under this rule either. The one study that loses rows is T-338, and the result page gives its count on every copy.
+- **A p from a random draw.** A page's verdict would count as changed only if an exact p, or the median p of 20 seeds, crosses the page's own limit. No page's verdict came to hang on such a p. For the one side check near a limit, T-1374, [check.py](check.py) goes through every pattern of signs, so there is no draw: p .0209 becomes .0012, and .1465 becomes .0244.
+- **The 60 programs drawn as a check.** Had one of them moved, the list would have missed programs, and all other programs that name a table but not the date would have had to run. None moved.
+- **`.Date`.** The rule for programs at risk looked for `Date` in quotes and missed `t.Date`. It now takes both. The program that @DenisSergeevitch named, `inner-clock/rivals.py`, had run by then in a later pass and is in the result. Seven listed programs had not run and read the date themselves; they run now.
+- **Coverage.** The first result page counted 450 of 553 programs, 81%, and left out the programs that we had added during the run. A second agent found this. By the sentence above, "programs with a command that name `Date` in quotes in their own text", they belong in the count, and it was 494 of 644, 77%: undecided, not no. 47 programs had failed only because our runner gave them the folder of inputs where the page means one file. They ran again after that review with the right file. The result page gives the count before and after.
+- **The planted name on the studies that move.** `split` had not run on any of them. It now has.

@@ -21,26 +21,21 @@ B. T-1374, tag wearers of S19A
     one whale at a time                D +0.1299  exact p 0.0012  dates 13  groups 29  calls 1080
     one whale, uneven                  D +0.1004  exact p 0.0244  dates 12  groups 24  calls 956
 C. Coverage
-   programs.csv: 1210 programs; {'label only': 8, 'no table': 127, 'not tested': 373, 'other': 1, 'same': 683, 'spelling': 8, 'stops': 5, 'two names': 5}
-   commands.csv: 1915 commands; {'label only': 8, 'no table': 320, 'not tested': 721, 'other': 1, 'same': 844, 'spelling': 11, 'stops': 5, 'two names': 5}
-   only the 1,549 programs of the first list (the count of the page): 450 of 553 = 81.37%
-   added during the run, with Date in quotes: 112 {'no table': 21, 'not tested': 47, 'same': 44}
-   with all of the added programs (the sentence of the plan): 494 of 644 = 76.71%
-   added, not tested, and holding the SHA-256 of one of the two tables: 24
-   with the added programs that were tested or hold that SHA-256: 494 of 621 = 79.55%
-   not tested because the runner handed over a folder in place of a file: 47 programs, 20 of them hold that SHA-256
-   not started: 222 - of these read the field themselves: 7
-      experiments/coda-delay/score.py
-      experiments/hear_catalogue_posthoc.py
-      experiments/hear_catalogue_posthoc2.py
-      experiments/pressure-tempo/check.py
-      experiments/silent-sleep/score.py
-      experiments/slow-ending-caller/run.py
-      experiments/swim-rhythm/check.py
+   programs.csv: 1491 programs; {'label only': 8, 'no table': 149, 'not started': 215, 'not tested': 340, 'other': 2, 'same': 758, 'spelling': 9, 'stops': 5, 'two names': 5}
+   commands.csv: 1838 commands; {'label only': 8, 'no table': 338, 'not tested': 542, 'other': 2, 'same': 926, 'spelling': 12, 'stops': 5, 'two names': 5}
+   only the 1,549 programs of the first list (the count of the page): 455 of 553 = 82.28%
+   added during the run, with Date in quotes: 112 {'no table': 33, 'not tested': 12, 'other': 1, 'same': 66}
+   with all of the added programs (the sentence of the plan): 522 of 632 = 82.59%
+   added, not tested, and holding the SHA-256 of one of the two tables: 1
+   with the added programs that were tested or hold that SHA-256: 522 of 621 = 84.06%
+   not tested because the runner handed over a folder in place of a file: 2 programs, 0 of them hold that SHA-256
+   not started: 215 - of these read the field themselves: 0
+      
 D. Raw run records
-   programs that ran on the published tables: 785
-   print something else on `one`: 14
+   programs that ran on the published tables: 838
+   print something else on `one`: 16
        experiments/caller_history.py | author: other
+       experiments/coda_1139.py | author: other
        experiments/count_convergence.py | author: two names
        experiments/discovery-numbers/recount.py | author: spelling
        experiments/far_groups.py | author: two names
@@ -48,13 +43,14 @@ D. Raw run records
        experiments/number-two/rerun.py | author: spelling
        experiments/sequence_heldout.py | author: spelling
        experiments/sequence_heldout_check.py | author: spelling
+       experiments/silent-sleep/score.py | author: spelling
        experiments/wearer_join_interval_check.py | author: spelling
        experiments/width-library.py | author: two names
        experiments/width_library_repair.py | author: two names
        experiments/width_library_transfer.py | author: two names
        experiments/within_rhythm.py | author: spelling
        tools/check_corpus_hygiene.py | author: spelling
-   fail on `one`: 53 {'same': 47, 'stops': 5, 'not tested': 1}
+   fail on `one`: 57 {'same': 51, 'stops': 5, 'not tested': 1}
    author says something moves, not seen here: []
    T-338 on `plain`: 95 triples, Repeat 2.755, Local 6.863, Copy 4.315
    T-338 on `one`: 10 triples, Repeat 0.594, Local 4.389, Copy 1.110

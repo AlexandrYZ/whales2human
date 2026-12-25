@@ -1,6 +1,7 @@
 """Sort the commands that again.py has run into classes, by the outputs on the five copies of the table.
 
   python3 -I experiments/one-day-two-names/sort.py WORK[,WORK2 ...] OUT.csv [PROGRAMS.csv]     one row for each command, one for each program
+  ... --drawn WORK4                                                           adds the 60 programs drawn as a check, marked "drawn"
   python3 -I experiments/one-day-two-names/sort.py WORK --show PART [COPY]    the lines that differ on a copy (`one`), dates in one spelling
 
 not tested   ended in an error or too slow on the published table (the note says why)
@@ -11,6 +12,7 @@ two names    a number moves, also with the other name for the whole day (`other`
 spelling     a number moves, and it moves under `swap` too: the order or the text of the names matters, for example to a seeded random draw or
              to a program that drops names it cannot read. It may count a day twice as well: `swap` shows the size of the silly part. Read by hand
 other        a number moves under `one` alone. Read by hand
+not started  a listed program with a command that no run has started (see fewer() in again.py). Not tested
 stops        runs on the published table and stops on both corrected ones. If it cannot read the spelling of `one` only, `other` decides
 """
 import csv
@@ -20,7 +22,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-sys.path.insert(0, str(Path("tools").resolve()))
+sys.path[:0] = [str(Path("tools").resolve()), str(Path(__file__).resolve().parent)]
+import again  # noqa: E402
 import rerun  # noqa: E402
 
 MONTH = {"מרץ": "03", "מאי": "05", "\\u05de\\u05e8\\u05e5": "03", "\\u05de\\u05d0\\u05d9": "05"}
@@ -79,6 +82,35 @@ def classes(work):
         yield out | m | {"class": kind}
 
 
+def why(note):
+    """The reason why a command could not be tested, in one of a few words."""
+    for word, sign in (("too slow or too much memory", r"^too slow|too much memory"), ("a Python package", r"ModuleNotFound"),
+                       ("sound that we do not hold", r"(?i)\.(wav|flac|mp3|aif)|/S07|audio|sndfile"), ("a folder in place of a file", r"IsADirectory"),
+                       ("another file that we do not hold", r"No such file|[Mm]issing|MISSING|not permitted")):
+        if re.search(sign, note):
+            return word
+    return "another error"
+
+
+def lists():
+    """{program: "first" or "added"} for all listed programs with a command: those that name a table and the date, and those whose page hands them one."""
+    out = {}
+    for name, reads in (("first", "dates"), ("added", "unnamed")):
+        programs, wanted, _ = again.chosen(reads, "")
+        out |= {k[0]: name for k in rerun.blocks(wanted, programs)[1]}
+    return out
+
+
+def coverage(rows):
+    """The rule of the plan: of the programs with a command that name "Date" in quotes in their own text, those tested, without those that open no table."""
+    own = [r for r in rows if r["reads the date"] == "quoted"]
+    for label, some in (("first list only", [r for r in own if r["list"] == "first"]), ("all listed programs, the rule of the plan", own)):
+        some = [r for r in some if r["class"] != "no table"]
+        tested = [r for r in some if r["class"] not in ("not tested", "not started")]
+        print(f"coverage, {label}: {len(tested)} of {len(some)} = {len(tested) / max(1, len(some)):.1%}")
+    print("listed programs that no run has started:", sum(r["class"] == "not started" for r in rows))
+
+
 ORDER = ("two names", "spelling", "other", "stops", "label only", "same", "not tested", "no table")      # the strongest of its commands stands for a program
 
 
@@ -93,37 +125,61 @@ def main():
                 print("##", r["program"], r["arguments"], "|", r["page"], "|", r["result"], r["note"])
                 print("\n".join(sorted([f"- {x}" for x in (a - b).elements()] + [f"+ {x}" for x in (b - a).elements()], key=lambda x: x[2:])))
         return
+    drawn = []
+    if "--drawn" in sys.argv:
+        k = sys.argv.index("--drawn")
+        drawn = [r | {"list": "drawn"} for r in classes(Path(sys.argv[k + 1]).resolve())]
+        del sys.argv[k:k + 2]
     rows, seen = [], set()
-    for w in sys.argv[1].split(","):                               # a later folder adds commands, and replaces those not tested before
-        for r in classes(Path(w).resolve()):
+    for w in sys.argv[1].split(","):                               # a later folder adds commands and copies, and replaces those not tested before
+        new = list(classes(Path(w).resolve()))
+        count = Counter((r["program"], r["page"]) for r in new)
+        for key, n in count.items():                               # the same commands of a page with other inputs in place of its variables
+            old = [r for r in rows if (r["program"], r["page"]) == key and r["class"] == "not tested"]
+            if len(old) <= n:
+                rows = [r for r in rows if r not in old]
+                seen -= {(r["program"], r["arguments"]) for r in old}
+        for r in new:
             key = r["program"], r["arguments"]
             old = next((x for x in rows if (x["program"], x["arguments"]) == key), None) if key in seen else None
             if old and old["class"] == "not tested" and r["class"] != "not tested":
                 rows.remove(old)
-            elif old:
+            elif old:                                              # a copy that had not run on this command
+                old |= {n: r[n] for n in COPIES if r.get(n) and not old.get(n)}
                 continue
-            r["note"] = re.sub(r"'~[^']*python'", "'python'", r["note"])
             seen.add(key)
             rows.append(r)
+    listed = lists()
+    rows = [r | {"list": listed.get(r["program"], "extra")} for r in rows if again.HERE not in r["program"]]       # extra: chosen by hand
+    for r in rows + drawn:
+        r["note"] = re.sub(r"'~[^']*python'", "'python'", r["note"])
     rows.sort(key=lambda r: (r["program"], r["arguments"]))
     with open(sys.argv[2], "w", newline="") as f:
-        w = csv.DictWriter(f, ("program", "arguments", "class", *COPIES, "read", "tables", "note", "page"), lineterminator="\n", restval="")
+        w = csv.DictWriter(f, ("program", "list", "arguments", "class", *COPIES, "read", "tables", "note", "page"), lineterminator="\n", restval="", extrasaction="ignore")
         w.writeheader()
-        w.writerows(rows)
+        w.writerows(rows + drawn)
+    out = []
+    for p in sorted({r["program"] for r in rows + drawn} | set(listed)):
+        mine = [r for r in rows + drawn if r["program"] == p]
+        best = min(mine, key=lambda r: ORDER.index(r["class"])) if mine else {"class": "not started", "list": listed[p], "note": "", "page": ""}
+        text = Path(p).read_text(errors="replace")
+        own = "quoted" if re.search(again.QUOTED, text) else "dotted" if re.search(again.FIELD, text) else "no"
+        out.append({"program": p, "list": best["list"], "commands": len(mine), "class": best["class"], "reads the date": own,
+                    "why not": why(best["note"]) if best["class"] == "not tested" else "", "page": best["page"]})
     if len(sys.argv) > 3:
         with open(sys.argv[3], "w", newline="") as f:
-            w = csv.writer(f, lineterminator="\n")
-            w.writerow(("program", "commands", "class", "page"))
-            for p in sorted({r["program"] for r in rows}):
-                mine = [r for r in rows if r["program"] == p]
-                best = min(mine, key=lambda r: ORDER.index(r["class"]))
-                w.writerow((p, len(mine), best["class"], best["page"]))
+            w = csv.DictWriter(f, list(out[0]), lineterminator="\n")
+            w.writeheader()
+            w.writerows(out)
+    coverage([r for r in out if r["list"] != "drawn"])
+    print("why not tested, programs:", dict(Counter(r["why not"] for r in out if r["why not"] and r["list"] != "drawn").most_common()))
+    print("drawn as a check:", dict(Counter(r["class"] for r in out if r["list"] == "drawn").most_common()))
     print(len(rows), "commands,", len({r["program"] for r in rows}), "programs")
     for k, n in Counter(r["class"] for r in rows).most_common():
         print(f"{n:6} {k:12} {len({r['program'] for r in rows if r['class'] == k})} programs")
     tested = [r for r in rows if "one" in r]
-    print("commands that move a number under `split` (they group by the text of the date):", sum(r["split"] in ("number", "stops") for r in tested))
-    twice = [r["nothing"] for r in tested if r["nothing"]]
+    print("commands that move a number under `split` (they group by the text of the date):", sum(r.get("split") in ("number", "stops") for r in tested))
+    twice = [r["nothing"] for r in tested if r.get("nothing")]
     print("commands that move on the same bytes:", sum(x != "no" for x in twice), "of", len(twice))
 
 

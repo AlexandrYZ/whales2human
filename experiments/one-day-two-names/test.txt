@@ -1,3 +1,8 @@
+coverage, first list only: 11 of 12 = 91.7%
+coverage, all listed programs, the rule of the plan: 11 of 12 = 91.7%
+listed programs that no run has started: 0
+why not tested, programs: {'another error': 1}
+drawn as a check: {}
 13 commands, 13 programs
      4 two names    4 programs
      4 same         4 programs

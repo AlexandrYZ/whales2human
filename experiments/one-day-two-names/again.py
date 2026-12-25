@@ -21,7 +21,8 @@ import rerun  # noqa: E402
 
 NAMES, DATE = r"S19A|s19a|[Rr]etag|RETAG|dswp-2014|DominicaCodas", r"\bDate\b"
 # A program may fall into the trap if it, or a program that it follows, reads the field and shows no sign of bringing the two ways together.
-FIELD = r"""["']Date["']"""
+QUOTED = r"""["']Date["']"""
+FIELD = rf"(?:{QUOTED}|\.Date\b)"                                  # `.Date` was missing until the review by @DenisSergeevitch
 HEBREW = r"מרץ|מאי|u05de|x9e|05DE|[Hh]ebrew|HEBREW|normali[sz]e_s19a"
 SLASH = r"""replace\(\s*["']/["']|\[/-\]|\[-/\]|split\(["']/|%d/%m|translate|\[\^|\\D|findall|\(\\d"""
 picked = rerun.chosen
@@ -34,7 +35,7 @@ def chosen(reads, only):
     (programs that read a field "Date" and name neither table: the page may hand them one), or a file with one program a line."""
     programs, table, a = picked(NAMES, only)
     if reads == "unnamed":
-        _, field, c = picked(FIELD, only)
+        _, field, c = picked(QUOTED, only)                      # the .Date of such programs was read, not run
         return programs, field - table, sorted(set(c) - set(a))
     if Path(reads).is_file():
         return programs, set(Path(reads).read_text().split()), []
@@ -53,14 +54,22 @@ SET = re.compile(rf"(?:\b(?:[Ss]et|and)|,)\s+({NAME}(?:(?:\s*,\s+and\s+|\s*,\s*|
 
 
 FIVE = {"D": "$D/DominicaCodas.csv", "P": "$D/pacific_coda_data.csv", "M": "$D/med.csv", "G": "$D/S03.csv"}
+BOOK = "$D/rsos211737_si_002.xlsx"
 TAGS = {"A": "$D/retag.csv", "R": "$D/retag.csv", "T": "$D/retag.csv"}
 OWN = {**{f"experiments/{x}": TAGS for x in ("online_pace", "gap_domains", "pulse_range", "fourth_cross", "fourth_library", "fourth_tail")},
-       "experiments/quietjoin_order": TAGS | {"C": "$D/DominicaCodas.csv"}, "experiments/pulse_trim": TAGS | {"X": "$D/Results.xlsx"},
+       "experiments/quietjoin_order": TAGS | {"C": "$D/DominicaCodas.csv"}, "experiments/pulse_trim": TAGS | {"X": "$D/IPI_dataset.xlsx"},
        "experiments/coda_1440": {"DIALOG": "$D/S01/sperm-whale-dialogues.csv", "MAY": "$D/S04", "BIRTH": "$D/Haifa_annotations.csv"},
        "experiments/coda_1251": {"CODAS": "$D/DominicaCodas.csv"}, "experiments/second-voice/": {"T": "$D/retag.csv"}, "experiments/unanswered": {"R": "$D/retag.csv"},                           # read by hand
        "experiments/held_marks": FIVE | {"C": "$D/rsos211737_si_002.xlsx", "R": "$D/retag.csv"}, "experiments/wait-count/": {"S01.csv": "$D/S01/sperm-whale-dialogues.csv"},
        "experiments/hidden_dates": FIVE | {"A": "$D/S04", "R": "$D/S62R", "X": "$D/S62R", "I": "$D/IPI_dataset.xlsx", "B": "$D/Haifa_annotations.csv"},
-       "experiments/id_fourjoin_check": {"D": "$D"}}
+       "experiments/id_fourjoin_check": {"D": "$D"},
+       # added after the review: these had been handed the folder of inputs in place of a file
+       **{f"experiments/{x}": FIVE | {"C": BOOK, "V": BOOK} for x in ("crossings", "escape_window", "foreign_endings", "hidden_beats", "round_order", "hidden-second/", "order_cost", "repeat_grid")},
+       "experiments/scale_overlap": FIVE | {"m": "full"}, "experiments/remote_endings": FIVE | {"V": BOOK, "A": "$D/S04", "R": "$D/S62R", "I": "$D/IPI_dataset.xlsx"},
+       "experiments/birth_endings": FIVE | {"H": "$D/Haifa_annotations.csv", "R": "$D/S62R"},
+       "experiments/bout_opening_repeat": {"R": "$D/retag.csv", "H": "$D/DominicaCodas.csv", "D": "$D/S01/sperm-whale-dialogues.csv"},
+       "experiments/dialogue_": {"$(mktemp/s01.csv": "$D/S01/sperm-whale-dialogues.csv", "$(mktemp/s19.csv": "$D/retag.csv"},
+       "experiments/unit-split-annotations/": {"S01": "$D/DominicaCodas.csv", "S28V": BOOK}}
 
 
 def meant(text):
@@ -92,7 +101,9 @@ PLAIN = {"S01.csv", "S02.csv", "S03.csv", "S19A.csv", "S782M.csv", "Results.xlsx
          "roles.csv", "rsos211737_si_002.xlsx", "S28V.xlsx", "pinned-s19a.csv"}
 WORDS = {"TABLE": "$D/retag.csv", "PATH_TO_DominicaCodas.csv": "$D/DominicaCodas.csv", "PATH_TO_pacific_coda_data.csv": "$D/pacific_coda_data.csv",
          "WORKBOOK.xlsx": "$D/independentset/photo.xlsx", "DATA_DIR": "$D", "PATH_TO_DOMINICA_CODAS": "$D/DominicaCodas.csv", "S19A_CSV": "$D/retag.csv", "RETAG_CSV": "$D/retag.csv", "RETAG.csv": "$D/retag.csv", "S06_FOLDER": "$D/S06",
-         "S120.csv": "$D/S120.csv"}
+         "S120.csv": "$D/S120.csv",
+         "$DOMINICA": "$D/DominicaCodas.csv", "$DOM": "$D/DominicaCodas.csv", "$PACIFIC": "$D/pacific_coda_data.csv", "$MED": "$D/med.csv", "$GALAPAGOS": "$D/S03.csv", "$BOOK": "$D/Results.xlsx",
+         "$S19A_CSV": "$D/retag.csv", "$IDCALL": "$D/IDcallR_SpermWhaleCodas.csv", "$SURVEY": BOOK, "$REMOTE": "$D/S62R"}
 
 
 def filled(wanted, programs, first=rerun.blocks):
@@ -105,13 +116,13 @@ def filled(wanted, programs, first=rerun.blocks):
                 own = next((v for start, v in OWN.items() if s["program"].startswith(start)), {})
                 name = (re.findall(r"^\$\{?(\w+)\}?$", a) or [""])[0]
                 new = name in ("O", "OUT") or len(name) == 1 and name != "D"
-                s["given"][k] = (own | known).get(name, f"/tmp/{name}.tsv" if new else WORDS.get(a, a))
+                s["given"][k] = (known | own).get(name, f"/tmp/{name}.tsv" if new else WORDS.get(a, a))
                 if a in own:
                     s["given"][k] = own[a]
                 elif a[:1] != "$" and Path(a).name in PLAIN:         # a bare name, or one beside the checkout
                     s["given"][k] = f"$D/{Path(a).name}"
-                if a == "PATH" and s["given"][k - 1] == "--dominica":
-                    s["given"][k] = "$D/DominicaCodas.csv"
+                if a == "PATH":
+                    s["given"][k] = {"--dominica": "$D/DominicaCodas.csv", "--idcall": "$D/IDcallR_SpermWhaleCodas.csv"}.get(s["given"][k - 1], a)
     return out, number
 
 
