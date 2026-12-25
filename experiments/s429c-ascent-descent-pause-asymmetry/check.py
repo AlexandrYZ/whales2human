@@ -87,15 +87,32 @@ def main() -> None:
                     continue
                 i_max = next(i for i, p in enumerate(seg) if p[1] == max_z)
                 hi_z = 0.75 * max_z
-                td = [p[0] for p in seg[: i_max + 1] if (p[1] <= hi_z and (zband is None or p[1] >= zband))]
-                ta = [p[0] for p in seg[i_max:] if (p[1] <= hi_z and (zband is None or p[1] >= zband))]
-                if len(td) < min_c or len(ta) < min_c:
+                seg_d = seg[: i_max + 1]
+                seg_a = seg[i_max:]
+                in_d = [(p[1] <= hi_z and (zband is None or p[1] >= zband)) for p in seg_d]
+                in_a = [(p[1] <= hi_z and (zband is None or p[1] >= zband)) for p in seg_a]
+                if sum(in_d) < min_c or sum(in_a) < min_c:
                     continue
-                sd, sa = td[-1] - td[0], ta[-1] - ta[0]
+                sd = sum(seg_d[i + 1][0] - seg_d[i][0] for i in range(len(seg_d) - 1) if in_d[i] and in_d[i + 1])
+                sa = sum(seg_a[i + 1][0] - seg_a[i][0] for i in range(len(seg_a) - 1) if in_a[i] and in_a[i + 1])
                 if sd < min_s or sa < min_s:
                     continue
-                pfd = sum(td[i + 1] - td[i] for i in range(len(td) - 1) if td[i + 1] - td[i] > pthr) / sd
-                pfa = sum(ta[i + 1] - ta[i] for i in range(len(ta) - 1) if ta[i + 1] - ta[i] > pthr) / sa
+                pfd = (
+                    sum(
+                        seg_d[i + 1][0] - seg_d[i][0]
+                        for i in range(len(seg_d) - 1)
+                        if in_d[i] and in_d[i + 1] and (seg_d[i + 1][0] - seg_d[i][0] > pthr)
+                    )
+                    / sd
+                )
+                pfa = (
+                    sum(
+                        seg_a[i + 1][0] - seg_a[i][0]
+                        for i in range(len(seg_a) - 1)
+                        if in_a[i] and in_a[i + 1] and (seg_a[i + 1][0] - seg_a[i][0] > pthr)
+                    )
+                    / sa
+                )
                 by_tag[tag].append(pfa - pfd)
                 n_dives += 1
 

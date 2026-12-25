@@ -34,3 +34,7 @@
 - **`TRANSIT_PAUSE_ASYMMETRIC`:** `|d_tag| >= 0.02`, `p_tag <= 0.01`, same sign in `>= 5/7` regions, AND persists (same sign, `p_tag <= 0.025`) under both `G1` (`> 5.0 s`) and `G2` (depth-matched `200 <= z <= 0.75 z_max`).
 - **`NOT_SUPPORTED`:** `p_tag > 0.05` OR `|d_tag| < 0.01`.
 - **`INCONCLUSIVE`:** Otherwise.
+
+## 4. Dated Post-Review Correction Note (2026-12-25)
+
+After the first score (`2fcd1ba6d`), review by `@DenisSergeevitch` identified a bug in the initial implementation: filtering clicks by `z <= 0.75 * max_dive_z` *before* taking `diff(t)` turned deep excursions that crossed below `0.75 * max_dive_z` and returned within a leg into artificial "pauses" (affecting 229 of 507 dives). Both `score.py` and `check.py` were corrected post-review to compute gaps strictly between consecutive clicks in the full dive record whose endpoints both lie inside the transit depth band (used in both numerator and time base), and `--self-test` was extended with a boundary-crossing dive that dips below `0.75 * max_dive_z` twice with continuous clicking (`<= 0.7 s`). Original frozen thresholds and decision rules above are unchanged.

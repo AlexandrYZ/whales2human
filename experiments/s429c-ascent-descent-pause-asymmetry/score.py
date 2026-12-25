@@ -143,18 +143,18 @@ def eval_cohort(
                 md = (z_d >= z_min_band) & (z_d <= hi_z)
                 ma = (z_a >= z_min_band) & (z_a <= hi_z)
 
-            td_tr = t_d[md]
-            ta_tr = t_a[ma]
-            if len(td_tr) < min_clicks or len(ta_tr) < min_clicks:
+            dtd = np.diff(t_d)
+            dta = np.diff(t_a)
+            vd = md[:-1] & md[1:]
+            va = ma[:-1] & ma[1:]
+            if int(np.sum(md)) < min_clicks or int(np.sum(ma)) < min_clicks:
                 continue
-            span_d = float(td_tr[-1] - td_tr[0])
-            span_a = float(ta_tr[-1] - ta_tr[0])
+            span_d = float(np.sum(dtd[vd]))
+            span_a = float(np.sum(dta[va]))
             if span_d < min_span or span_a < min_span:
                 continue
-            dtd = np.diff(td_tr)
-            dta = np.diff(ta_tr)
-            pf_d = float(np.sum(dtd[dtd > pause_thr]) / span_d)
-            pf_a = float(np.sum(dta[dta > pause_thr]) / span_a)
+            pf_d = float(np.sum(dtd[vd & (dtd > pause_thr)]) / span_d)
+            pf_a = float(np.sum(dta[va & (dta > pause_thr)]) / span_a)
             by_tag[tag].append(pf_a - pf_d)
             desc_by_tag[tag].append(pf_d)
             asc_by_tag[tag].append(pf_a)
@@ -244,6 +244,41 @@ def run_self_test() -> None:
             assert res["p_tag"] > 0.10
         else:
             assert res["d_tag"] > 0.05 and res["p_tag"] < 0.01
+
+    # Boundary-crossing guard: continuous clicking (0.7 s) that crosses 0.75 * max_z twice on ascent must give 0.0 pause
+    ts_b, zs_b = [], []
+    t_c = 0.0
+    for step in range(250):
+        ts_b.append(t_c)
+        zs_b.append(800.0 * step / 250.0)
+        t_c += 0.7
+    ts_b.append(t_c)
+    zs_b.append(800.0)
+    t_c += 0.7
+    # Ascent crosses above 600 m (0.75*800), dips back to 700 m for 100 s of continuous clicking, then ascends to 0 m
+    for z_val in (
+        list(np.linspace(780.0, 520.0, 80))
+        + list(np.linspace(525.0, 720.0, 70))
+        + list(np.linspace(715.0, 500.0, 70))
+        + list(np.linspace(495.0, 680.0, 60))
+        + list(np.linspace(675.0, 50.0, 150))
+    ):
+        ts_b.append(t_c)
+        zs_b.append(float(z_val))
+        t_c += 0.7
+    res_b = eval_cohort(
+        {"TB": (np.asarray(ts_b, dtype=np.float64), np.asarray(zs_b, dtype=np.float64))},
+        {"TB": {"region": "R0"}},
+        True,
+        2.50,
+        None,
+        200.0,
+        20,
+        60.0,
+        SEED + 2,
+    )
+    print(f"  [Boundary-crossing 0-pause] desc={res_b['mean_desc']:.6f}, asc={res_b['mean_asc']:.6f}")
+    assert res_b["mean_desc"] == 0.0 and res_b["mean_asc"] == 0.0, f"Boundary crossing inflated pause: {res_b}"
     print("Self-test PASSED.")
 
 

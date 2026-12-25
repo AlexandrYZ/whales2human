@@ -12,7 +12,7 @@ python3 -I experiments/s429c-ascent-descent-pause-asymmetry/score.py --data-dir 
 python3 -I experiments/s429c-ascent-descent-pause-asymmetry/check.py --data-dir "$D" --score-json "$D/t2960.json"
 ```
 
-Expect `P1 | tags=106 dives=507 | d_tag=+0.1110 (pos=70/106) p_tag=0.0001`, equal-region `+0.1567` (`7/7`, `p_reg=0.0156`), `G1 +0.1092`, `G2 +0.0833`, `G3 +0.1261`, `VERDICT: TRANSIT_PAUSE_ASYMMETRIC`, and `check.py PASSED (max abs diff = 2.776e-17 < 1e-9)`.
+Expect `P1 | tags=105 dives=501 | d_tag=+0.0756 (pos=69/105) p_tag=0.0001`, equal-region `+0.1257` (`6/7`, `p_reg=0.0312`), `G1 +0.0733`, `G2 +0.0480`, `G3 +0.1011`, `VERDICT: TRANSIT_PAUSE_ASYMMETRIC`, and `check.py PASSED (max abs diff = 1.388e-17 < 1e-9)`.
 
 [T-2717 · Mauritius optical-table eligibility](mauritius-optical-coverage/README.md) · [Report and independent review](../theories/current/mauritius-optical-coverage.md). Video review deferred pending specific permission; optical-only replay.
 
