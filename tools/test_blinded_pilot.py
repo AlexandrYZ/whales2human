@@ -45,10 +45,16 @@ def main() -> None:
     assert "consumed-uncertain" in statuses
     assert "failed" in statuses
     assert "no-score" in statuses
-    # Ensure no private alias or encounter key leaks into the public log
+    # Ensure no private alias or encounter key leaks into any log field or serialized CLI output
+    private_tokens = {
+        "dm119", "S01:119a", "S19A:119b", "tag", "excerpt", "retagged",
+        "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth",
+    }
     for row in log:
-        assert "dm119" not in row
-        assert "S19A:119b" not in row
+        for field in row:
+            s = str(field)
+            for tok in private_tokens:
+                assert tok not in s, f"Private token {tok!r} leaked in field {s!r}"
 
     # 3. CLI execution under python3 -I
     res = subprocess.run([sys.executable, "-I", str(TOOL)], capture_output=True, text=True, check=False)
@@ -56,6 +62,8 @@ def main() -> None:
     lines = res.stdout.strip().splitlines()
     assert lines[0] == "batch draft plan code status"
     assert len(lines) == len(log) + 1
+    for tok in private_tokens:
+        assert tok not in res.stdout, f"Private token {tok!r} leaked in CLI output"
 
     print("All blinded_pilot tests passed.")
 
