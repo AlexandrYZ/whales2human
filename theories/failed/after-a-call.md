@@ -2,7 +2,7 @@
 
 25 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [#2886](https://github.com/DenisSergeevitch/whales2human/pull/2886) · [Plan for whales that hunt](../../experiments/after-a-call/plan.md) · [Plan for whales at the surface](../../experiments/gulf-fast-start/plan-after.md) · [Replay](../../experiments/README.md#after-a-call-in-the-gulf-of-mexico)
 
-**When a sperm whale in the Gulf of Mexico begins to call, the whales that hunt around it go on as before.** We followed 298 of them by their echoes, up to the call and beyond, on 50 days. After the call they do not fall silent, turn, come up or end their hunt more than at quiet moments of the same hours. If half of them had answered, we would have seen it. An answer by one in five could be missed.
+**When a sperm whale in the Gulf of Mexico begins to call, the whales that hunt around it go on as before.** We followed 298 of them by their echoes, up to the call and beyond, on 50 days. After the call they do not fall silent, turn, come up or end their hunt more than at quiet moments of the same hours. With made-up answers put into the real sound, an answer by half of them is seen in 79 to 100 of 100 tries, one by a fifth in only 9 to 44.
 
 **At the surface there is a lead, not a result.** Twice as many whales leave it in the quarter hour after a call as their own movement foretells, 26 against 12.6. But the plan had asked for whales beyond the first of each encounter, because the first may be the caller. There are 7 of them against 1.9, and that does not pass its strict rule. New sound will decide.
 
@@ -36,14 +36,14 @@ The training encounters, 35 of the 120, served to set the rules and have no vote
 
 298 listeners heard 190 calls in 56 encounters, on 50 days.
 
-**How to read the table.** "Change" is what the listeners do after a call, less what they do at quiet moments. 0 means no difference. The limits say where the true number lies with 95% confidence, and with 0 inside them nothing is shown. "If all answered" is what we would see if every listener did it. The first line is the strength of the echo line, the next two are ms/s, the last is a share.
+**How to read the table.** "Change" is what the listeners do after a call, less what they do at quiet moments. 0 means no difference. The limits say where the true number lies with 95% confidence, and with 0 inside them nothing is shown. "If all answered" is what we would see if every listener did it, known from made-up answers ([output](../../experiments/after-a-call/power.txt)). For the last line these end every hunt within 5 minutes, and we count the lines that are over within 10. The first line is the strength of the echo line, the next two are ms/s, the last is a share.
 
 | After the call, do the listeners … | Change | 95% limits | If all answered | In plain words |
 | --- | ---: | ---: | ---: | --- |
 | fall silent for 30 s? | −0.07 | −0.18 to +0.04 | −0.86 | Not seen (p = 0.20). At most 20% of them could do it |
 | turn by 0.4 ms/s, up or down? | −0.002 | −0.021 to +0.014 | +0.10 | Not seen (p = 0.84). At most 14% |
 | come up by 0.4 ms/s more? | −0.011 | −0.042 to +0.020 | −0.19 | Not seen (p = 0.50). At most 22% |
-| end their hunt within 5 minutes? | 0.00 | −0.09 to +0.08 | +0.31 | Not seen (p = 0.93). At most 24% |
+| end their hunt within 10 minutes? | 0.00 | −0.09 to +0.08 | +0.31 | Not seen (p = 0.93). At most 24% |
 
 *An answer needed p ≤ .0125, had to be new at the call and had to be seen by a second program. "At most" is the 95% limit.*
 
@@ -62,7 +62,7 @@ Here the question is another one. Whales gather at the surface, call, and then d
 
 **By the rule that we set before the test this does not hold.** It asked for p ≤ .01 in three ways of counting and got .032, .027 and .009. The blind look agrees with the count: 12 lines beyond the first after the calls, 1 after the other moments, p = .008.
 
-**All whales together are a strong lead.** The first one that leaves may be the caller, and so the rule threw it out. That left few whales. With the first ones 26 leave against 12.6, 2.1 times as many as foretold (95% limits 1.2 to 3.1, p = .005). By eye it is 36 lines after the calls and 12 after other moments. No other quarter hour of these two hours has more than 1.4 times its forecast. This had no vote here, so it counts for nothing yet. It has one in the [Pacific plan](https://github.com/Tenischev/whales2human/blob/pacific-deep-callers/experiments/deep-callers/plan.md#third-count-does-a-call-foretell-that-whales-leave-the-surface).
+**All whales together are a strong lead.** The first one that leaves may be the caller, and so the rule threw it out. That left few whales. With the first ones 26 leave against 12.6, 2.1 times as many as foretold (95% limits 1.2 to 3.1, p = .005). By eye it is 36 lines after the calls and 12 after other moments. Quarter hours that do not overlap this one have at most 1.4 times their forecast. Those that overlap it share its whales, and the one from 6 to 21 minutes after the call has just as many, 26 against 12 ([output](../../experiments/after-a-call/surface.txt)). This had no vote here, so it counts for nothing yet. It has one in the [Pacific plan](https://github.com/Tenischev/whales2human/blob/pacific-deep-callers/experiments/deep-callers/plan.md#third-count-does-a-call-foretell-that-whales-leave-the-surface).
 
 **They leave 6 to 12 minutes after the call.** @solucas1 [read this off our table](https://github.com/DenisSergeevitch/whales2human/pull/2886#issuecomment-8066798118) after the count, so it is a hint:
 
@@ -78,18 +78,18 @@ It could be an answer that takes time. It could also be the usual time at the su
 
 ## How big an answer could be missed
 
-Before the test we put made-up answers into the real sound of the training encounters and let the whole count look for them. Of 100 tries it saw an answer in so many:
+Before the test we put made-up answers into the real sound of the training encounters and let the whole count look for them ([every made-up answer](../../experiments/after-a-call/planted.csv), [output](../../experiments/after-a-call/power.txt)). Of 100 tries it saw an answer in so many (1,000 tries each, counted again on 25 December; the [plan](../../experiments/after-a-call/plan.md) has 400, at most 4 of 100 apart):
 
 | What the listeners do | one in five of them | half of them | all of them |
 | --- | ---: | ---: | ---: |
-| silent for 15 s | 10 | 85 | 100 |
-| silent for 30 s | 42 | 100 | 100 |
-| turn by .4 ms/s, up or down | 25 | 100 | 100 |
-| come up by .2 ms/s more | 15 | 88 | 100 |
-| come up by .4 ms/s more | 43 | 100 | 100 |
-| end their hunt within 5 minutes | 9 | 80 | 100 |
+| silent for 15 s | 9 | 81 | 100 |
+| silent for 30 s | 41 | 100 | 100 |
+| turn by .4 ms/s, up or down | 28 | 99 | 100 |
+| come up by .2 ms/s more | 15 | 90 | 100 |
+| come up by .4 ms/s more | 44 | 100 | 100 |
+| end their hunt within 5 minutes | 11 | 79 | 100 |
 
-A delay that changes by .4 ms/s means .3 m/s up or down for a whale right above the recorder, more for one to the side. Without any answer the count says "seen" in 1 of 100 tries. So a "no" here speaks against an answer that is common among these whales. **It does not speak against one that only a few of them give,** such as a companion or a calf.
+A delay that changes by .4 ms/s means .3 m/s up or down for a whale right above the recorder, more for one to the side. Without any answer the count says "seen" in 2 of 100 tries. So a "no" here speaks against an answer that is common among these whales. **It does not speak against one that only a few of them give,** such as a companion or a calf.
 
 ## What else could explain it
 
