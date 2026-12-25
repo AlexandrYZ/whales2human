@@ -57030,6 +57030,28 @@ python3 -I $E/synthetic.py "$D" 200        # the trials of the plan, about 45 mi
 
 Expect `lift  1.43  (1.23 to 1.66)` for near, `1.23  (1.05 to 1.45)` for far and `VERDICT  width: no answer | lasting: short`. The first four take one to four minutes each. Fixed seeds, no manual step. `synthetic.py` also prints its running time, which is left out of the committed file. Only the main table's checksum is enforced by the programs.
 
+## T-2765 Penguin answer
+
+[Result](../theories/current/penguin-answer.md) · [plan](penguin-answer/plan.md) · [program](penguin-answer/penguin.py), [score](penguin-answer/output.txt), [counts before the plan](penguin-answer/count.txt), [made-up groups](penguin-answer/trial.txt) · [checks after the score](penguin-answer/after.py), [output](penguin-answer/after.txt) · [plain recount](penguin-answer/check.py), [output](penguin-answer/check.txt) · [second agent](penguin-answer/check_second.py), [output](penguin-answer/check_second.txt) · [rows added after review](penguin-answer/review.py), [output](penguin-answer/review.txt)
+
+The input is [S2765P](../SOURCES.md#s2765p-african-penguins-and-played-calls), one table of 29 kB, kept outside the repository. No manual step.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/penguin-answer
+D="$(mktemp -d)/penguins.csv"
+curl -L -o "$D" https://zenodo.org/records/21376649/files/Data02_AfricanPenguins_playbacks_data.csv
+python3 -I $E/penguin.py "$D" count
+python3 -I $E/penguin.py "$D" score
+python3 -I $E/check.py "$D"
+python3 -I $E/check_second.py "$D"
+python3 -I $E/after.py "$D" $E/penguin.py
+python3 -I $E/review.py "$D" $E/penguin.py
+python3 -I $E/penguin.py "$D" trial 1000
+```
+
+Expect `had answered 17 of 23, waiting groups 8.9`, `p 0.0010` and `VERDICT yes`. Seconds to two minutes each. NumPy, and SciPy for `check_second.py`. Fixed seeds. `penguin.py` stops if the table has another SHA-256.
+
 ## T-2831 Right whales placed in Cape Cod Bay
 
 [T-2831](../theories/current/right-whale-places.md) · [plan](right-whale-places/plan.md) · [program](right-whale-places/places.py), [counts before the score](right-whale-places/counts.txt), [checks of the placing](right-whale-places/chain.txt), [one made-up whale](right-whale-places/one-whale.txt), [choosing years](right-whale-places/choosing-years.txt), [made-up seasons](right-whale-places/made-up.txt), [output](right-whale-places/output.txt) · [second count](right-whale-places/check.py), [output](right-whale-places/check.txt) · after the score: [checks](right-whale-places/after.py), [output](right-whale-places/after.txt); [T-2761's calls](right-whale-places/after_t2761.py), [output](right-whale-places/after_t2761.txt); [placing in the scored years](right-whale-places/chain-scored-years.txt) · reviewer's [own placing and count](right-whale-places/check_review.py), [answers that are caught](right-whale-places/check_review_heard.py), [archive](right-whale-places/check_review_archive.py), [output of all three](right-whale-places/check_review.txt) · after the review: [lost answers, clock, check by hand](right-whale-places/after_review.py), [output](right-whale-places/after_review.txt). Used: Python 3.14 with numpy. Input: [S2831Y](../SOURCES.md#s2831y-right-whales-in-cape-cod-bay-2007-to-2013), kept outside this repository, [SHA-256](right-whale-places/inputs.sha256). No manual decisions.

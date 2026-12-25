@@ -5072,3 +5072,6 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 *Reviewed 2026-12-23 in [#2505](https://github.com/DenisSergeevitch/whales2human/pull/2505). No discovery changed. [T03 · Context and continuation](theories/failed/context-continuation.md) finds that the surprise of a call's shape did not improve the forecast of its duration (−1.22%, −2.98%; a small shortening is not excluded), and leaves undecided whether more clicks than expected from another voice in the next half second bring more clicks from the wearer (+3.96%, −6.38%, 29 later cases). Reused dates; the progress bar stays where it is.*
 
+2026-12-24 · [#2765](https://github.com/DenisSergeevitch/whales2human/pull/2765) · No discovery changed and the progress bar is unchanged. [Penguins that answer a played call](theories/current/penguin-answer.md): of 23 groups that swam to the boat 17 had already called back, 8.9 expected from groups still waiting (p .001, planned). A forecast on left-out dates did not improve, and alertness could explain both. External finding on another species, no whale was scored.
+
+
