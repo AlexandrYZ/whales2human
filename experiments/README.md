@@ -3417,6 +3417,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-2535 · Switching stereo channels changes 17 of 172 profile-based name predictions](id-audiochannel.md)
 
+[T-2535 · Six bands across stereo channels](id-bandstereo.md) · [Timing control](id-bandnull.md)
+
 [T-1484 · Matched mixtures and delayed copies](id-mixture.md)
 
 [T-1200 · Agreement and absent caller names](name-or-abstain.md)

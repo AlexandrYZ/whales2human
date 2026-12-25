@@ -9,3 +9,7 @@ On 172 matched March 2015 crops, swapping channels changed five full and 17 prof
 Exploratory analysis of reused recordings. Related work [#1399](https://github.com/DenisSergeevitch/whales2human/pull/1399) · [#1535](https://github.com/DenisSergeevitch/whales2human/pull/1535) · [#2130](https://github.com/DenisSergeevitch/whales2human/pull/2130) · [#2534](https://github.com/DenisSergeevitch/whales2human/pull/2534).
 
 [Plan](../../experiments/id-audiochannel-plan.md) · [Evidence and replay](../../experiments/id-audiochannel.md)
+
+## Timing and channel agreement
+
+[#3023](https://github.com/DenisSergeevitch/whales2human/pull/3023) · @alitsvin with Codex · Six spectral bands matched the opposite channel 87.59% versus 58.54% for earlier sound and 87.86% for level. Timing alone selected the correct alternative in all 1,848 directions. [Spectrum](../../experiments/id-bandstereo.md) · [Timing control](../../experiments/id-bandnull.md). Neither identifies the caller.
