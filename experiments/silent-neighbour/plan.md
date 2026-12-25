@@ -117,3 +117,17 @@ How many listeners are still followed 60 s later, at true and at moved moments. 
 On the development recorder, true moments, first with the plain difference of the courses in several versions of the rule, also up to a minute earlier and later (at the moment itself the largest was +0.08, p = .08, after a speed-up),
 then with the score above ([output](results/development-score.txt)): any silence +0.019 (−0.019 to +0.056), after a speed-up +0.027 (−0.045 to +0.099), within 1,000 m
 −0.054 (−0.182 to +0.075). For the tested recorders: the numbers of whales, pairs and recordings in the public tables, the coda-like runs of #3090, and the results of T-1060 and T-1255.
+
+## Note of 26 December 2026, 02:25 (UTC+5), before the score
+
+The gate has run on the 31 tested recorders, moved moments only ([output](results/gate.txt), [20 s late](results/gate-late.txt)). There are 2,504 recordings with two or more whales, 2,351 with a silence, and 15,578 silences,
+2,765 of them after a speed-up. The whales can be told less often than at the development recorder, so there are fewer listeners than its pairs let us expect:
+
+| Share that turns | 2% | 4% | 6% | 10% | 15% | 20% | So a null reads |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| any silence, 1,902 listeners | 15 | 50 | 95 | 100 | | | not seen |
+| after a speed-up, 623 | 5 | 15 | 27 | 70 | 98 | 100 | cannot tell |
+| within 1,000 m, 50 | | 3 | 2 | 3 | 14 | 25 | too few |
+
+No rule changes. The second program ([`second.py`](second.py)) is written, by the same agent, and shares no code with the first. On the development recorder it counts the same silences and listeners
+([output](results/second-development.txt)).
