@@ -68,7 +68,7 @@ def cluster_union_find(calls_ms: list[list[float]], tol: float = 0.12) -> list[l
     return list(buckets.values())
 
 
-def load_s03_groups(path: Path, lo_nc: int, hi_nc: int, do_cluster: bool) -> list[dict]:
+def load_s03_groups(path: Path, lo_nc: int, hi_nc: int, do_cluster: bool, tol: float = 0.12) -> list[dict]:
     seen: dict[tuple[str, int], list[list[float]]] = defaultdict(list)
     grouped: dict[tuple[str, int], list[list[float]]] = defaultdict(list)
 
@@ -113,7 +113,7 @@ def load_s03_groups(path: Path, lo_nc: int, hi_nc: int, do_cluster: bool) -> lis
 
     out: list[dict] = []
     for (d, nc), calls in sorted(grouped.items()):
-        parts = cluster_union_find(calls) if do_cluster else [calls]
+        parts = cluster_union_find(calls, tol) if do_cluster else [calls]
         for part in parts:
             n = len(part)
             if n < 5:
@@ -174,7 +174,7 @@ def mle_power(preds: list[float], r2s: list[float]) -> tuple[float, float]:
     return a_opt, b_opt
 
 
-def evaluate(groups: list[dict]) -> dict | None:
+def _lodo_per_date(groups: list[dict]) -> tuple[list[str], dict[str, tuple[float, float, float, int]], list[float]] | None:
     by_d: dict[str, list[dict]] = defaultdict(list)
     for g in groups:
         by_d[g["date"]].append(g)
@@ -202,6 +202,14 @@ def evaluate(groups: list[dict]) -> dict | None:
             for p, r in zip(te_p, te_r)
         )
         per_date[hold] = (l_ms, l_pc, l_ft, len(te_p))
+    return dates, per_date, betas
+
+
+def evaluate(groups: list[dict]) -> dict | None:
+    lodo = _lodo_per_date(groups)
+    if lodo is None:
+        return None
+    dates, per_date, betas = lodo
 
     gaps = sum(v[3] for v in per_date.values())
     nll_ms = sum(v[0] for v in per_date.values()) / gaps
@@ -247,6 +255,54 @@ def evaluate(groups: list[dict]) -> dict | None:
     }
 
 
+def evaluate_fit_vs_pct(groups: list[dict]) -> dict | None:
+    lodo = _lodo_per_date(groups)
+    if lodo is None:
+        return None
+    dates, per_date, _betas = lodo
+
+    gaps = sum(v[3] for v in per_date.values())
+    nll_pct = sum(v[1] for v in per_date.values()) / gaps
+    nll_fit = sum(v[2] for v in per_date.values()) / gaps
+    eq_ds = [(per_date[d][2] - per_date[d][1]) / per_date[d][3] for d in dates]
+
+    rng = random.Random(20261225)
+    boots = sorted(
+        (lambda picks: (sum(per_date[d][2] for d in picks) - sum(per_date[d][1] for d in picks)) / sum(per_date[d][3] for d in picks))(
+            [dates[rng.randrange(len(dates))] for _ in range(len(dates))]
+        )
+        for _ in range(1000)
+    )
+
+    return {
+        "dates": len(dates),
+        "gaps": gaps,
+        "nll_fit": round(nll_fit, 5),
+        "nll_pct": round(nll_pct, 5),
+        "delta_nll_fit_minus_pct": round(nll_fit - nll_pct, 5),
+        "boot_ci95": [round(boots[25], 5), round(boots[975], 5)],
+        "equal_date_delta_nll_fit_minus_pct": round(sum(eq_ds) / len(eq_ds), 5),
+        "dates_favour_fit": sum(1 for v in eq_ds if v < 0),
+    }
+
+
+def _assert_subset_equal(label: str, rec: dict | None, val: dict | None) -> None:
+    if val is None:
+        assert rec is None, f"{label}: expected None, got {rec}"
+        return
+    assert rec is not None, f"{label}: unexpected None"
+    for field in ("dates", "groups", "calls", "gaps", "dates_favour_ms"):
+        assert rec[field] == val[field], f"{label}.{field}: {rec[field]} != {val[field]}"
+    for field in ("nll_ms", "nll_pct", "nll_fit", "delta_nll_pct_minus_ms", "equal_date_delta_nll", "median_beta_fit", "median_rms_ms", "median_mad_ms"):
+        assert abs(rec[field] - val[field]) <= 1e-4, f"{label}.{field}: {rec[field]} != {val[field]}"
+    for i in (0, 1):
+        assert abs(rec["boot_ci95"][i] - val["boot_ci95"][i]) <= 1e-4, f"{label}.boot_ci95[{i}]"
+    if val["pos_beta_uneven"] is None:
+        assert rec["pos_beta_uneven"] is None
+    else:
+        assert abs(rec["pos_beta_uneven"] - val["pos_beta_uneven"]) <= 1e-4
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Independent check for experiments/weber-galapagos.")
     ap.add_argument("--s03", type=Path, required=True)
@@ -269,21 +325,7 @@ def main() -> int:
     }
 
     for key, val in recomputed.items():
-        rec = recorded["subsets"][key]
-        if val is None:
-            assert rec is None, f"{key}: expected None, got {rec}"
-            continue
-        assert rec is not None, f"{key}: unexpected None"
-        for field in ("dates", "groups", "calls", "gaps", "dates_favour_ms"):
-            assert rec[field] == val[field], f"{key}.{field}: {rec[field]} != {val[field]}"
-        for field in ("nll_ms", "nll_pct", "nll_fit", "delta_nll_pct_minus_ms", "equal_date_delta_nll", "median_beta_fit", "median_rms_ms", "median_mad_ms"):
-            assert abs(rec[field] - val[field]) <= 1e-4, f"{key}.{field}: {rec[field]} != {val[field]}"
-        for i in (0, 1):
-            assert abs(rec["boot_ci95"][i] - val["boot_ci95"][i]) <= 1e-4, f"{key}.boot_ci95[{i}]"
-        if val["pos_beta_uneven"] is None:
-            assert rec["pos_beta_uneven"] is None
-        else:
-            assert abs(rec["pos_beta_uneven"] - val["pos_beta_uneven"]) <= 1e-4
+        _assert_subset_equal(key, recorded["subsets"][key], val)
 
     prim = recomputed["ALL_4_10_CLUSTER"]
     assert prim is not None
@@ -293,7 +335,28 @@ def main() -> int:
         else "MIXED_OR_TIE"
     )
     assert recorded["verdict"] == expected_verdict, f"Verdict mismatch: {recorded['verdict']} != {expected_verdict}"
-    print(f"CHECK PASS: all 6 subsets and verdict ({expected_verdict}) independently verified.")
+
+    # Verify post-hoc sensitivities
+    posthoc = recorded["posthoc"]
+    fvp_val = evaluate_fit_vs_pct(g_all_c)
+    fvp_rec = posthoc["fit_vs_pct_all_4_10_cluster"]
+    assert fvp_val is not None and fvp_rec is not None
+    for field in ("dates", "gaps", "dates_favour_fit"):
+        assert fvp_rec[field] == fvp_val[field], f"posthoc.fit_vs_pct.{field}: {fvp_rec[field]} != {fvp_val[field]}"
+    for field in ("nll_fit", "nll_pct", "delta_nll_fit_minus_pct", "equal_date_delta_nll_fit_minus_pct"):
+        assert abs(fvp_rec[field] - fvp_val[field]) <= 1e-4, f"posthoc.fit_vs_pct.{field}: {fvp_rec[field]} != {fvp_val[field]}"
+    for i in (0, 1):
+        assert abs(fvp_rec["boot_ci95"][i] - fvp_val["boot_ci95"][i]) <= 1e-4, f"posthoc.fit_vs_pct.boot_ci95[{i}]"
+
+    for tol in (0.06, 0.08, 0.10, 0.12, 0.15):
+        tol_k = f"{tol:.2f}"
+        tol_val = evaluate(load_s03_groups(args.s03, 4, 10, True, tol=tol))
+        _assert_subset_equal(f"posthoc.rhythm_tol_sensitivity.{tol_k}", posthoc["rhythm_tol_sensitivity"][tol_k], tol_val)
+
+    drop_val = evaluate([g for g in g_all_c if g["date"] != "2023-05-02"])
+    _assert_subset_equal("posthoc.drop_2023_05_02", posthoc["drop_2023_05_02"], drop_val)
+
+    print(f"CHECK PASS: all 6 subsets, verdict ({expected_verdict}), and post-hoc sensitivities independently verified.")
     return 0
 
 

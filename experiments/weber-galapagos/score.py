@@ -137,7 +137,9 @@ def build_group_record(date: str, nc: int, cluster_id: int, calls: list[list[flo
     }
 
 
-def load_groups(path: Path, min_nc: int, max_nc: int, clustered: bool) -> tuple[list[dict], dict[str, int]]:
+def load_groups(
+    path: Path, min_nc: int, max_nc: int, clustered: bool, tol: float = RHYTHM_TOL
+) -> tuple[list[dict], dict[str, int]]:
     if sha256_file(path) != S03_SHA:
         raise ValueError("S03 SHA-256 mismatch")
 
@@ -196,7 +198,7 @@ def load_groups(path: Path, min_nc: int, max_nc: int, clustered: bool) -> tuple[
 
     groups: list[dict] = []
     for (iso, nc), calls in sorted(by_date_nc.items()):
-        parts = connected_components_rhythm(calls, RHYTHM_TOL) if clustered else [calls]
+        parts = connected_components_rhythm(calls, tol) if clustered else [calls]
         for cid, part in enumerate(parts):
             if len(part) < MIN_GROUP_CALLS:
                 stats["small_group_calls"] += len(part)
@@ -264,7 +266,9 @@ def pos_slope_uneven(groups: list[dict]) -> float | None:
     return sum(slopes) / len(slopes) if slopes else None
 
 
-def eval_subset(groups: list[dict]) -> dict | None:
+def _lodo_date_nlls(
+    groups: list[dict],
+) -> tuple[list[str], dict[str, tuple[float, float, float, int]], list[float]] | None:
     by_date: dict[str, list[dict]] = defaultdict(list)
     for g in groups:
         by_date[g["date"]].append(g)
@@ -274,8 +278,6 @@ def eval_subset(groups: list[dict]) -> dict | None:
 
     date_nlls: dict[str, tuple[float, float, float, int]] = {}
     betas: list[float] = []
-    tot_ms = tot_pct = tot_fit = 0.0
-    tot_gaps = 0
 
     for d_hold in dates:
         tr_p: list[float] = []
@@ -309,12 +311,21 @@ def eval_subset(groups: list[dict]) -> dict | None:
             v_fit = max(a_fit2 * ((p / 200.0) ** (2.0 * b_fit)), 1e-12)
             s_fit += 0.5 * (LOG_2PI + math.log(v_fit) + r2 / v_fit)
 
-        ng = len(te_p)
-        date_nlls[d_hold] = (s_ms, s_pct, s_fit, ng)
-        tot_ms += s_ms
-        tot_pct += s_pct
-        tot_fit += s_fit
-        tot_gaps += ng
+        date_nlls[d_hold] = (s_ms, s_pct, s_fit, len(te_p))
+
+    return dates, date_nlls, betas
+
+
+def eval_subset(groups: list[dict]) -> dict | None:
+    lodo = _lodo_date_nlls(groups)
+    if lodo is None:
+        return None
+    dates, date_nlls, betas = lodo
+
+    tot_ms = sum(v[0] for v in date_nlls.values())
+    tot_pct = sum(v[1] for v in date_nlls.values())
+    tot_fit = sum(v[2] for v in date_nlls.values())
+    tot_gaps = sum(v[3] for v in date_nlls.values())
 
     nll_ms = tot_ms / tot_gaps
     nll_pct = tot_pct / tot_gaps
@@ -361,6 +372,56 @@ def eval_subset(groups: list[dict]) -> dict | None:
     }
 
 
+def eval_fit_vs_pct(groups: list[dict]) -> dict | None:
+    """Post-hoc LODO NLL difference (M_fit - M_pct) and 95% date-cluster bootstrap CI."""
+    lodo = _lodo_date_nlls(groups)
+    if lodo is None:
+        return None
+    dates, date_nlls, _betas = lodo
+
+    tot_pct = sum(v[1] for v in date_nlls.values())
+    tot_fit = sum(v[2] for v in date_nlls.values())
+    tot_gaps = sum(v[3] for v in date_nlls.values())
+    nll_pct = tot_pct / tot_gaps
+    nll_fit = tot_fit / tot_gaps
+    delta = nll_fit - nll_pct
+
+    eq_deltas = [(date_nlls[d][2] - date_nlls[d][1]) / date_nlls[d][3] for d in dates]
+    eq_mean = sum(eq_deltas) / len(eq_deltas)
+    dates_favour_fit = sum(1 for v in eq_deltas if v < 0)
+
+    rng = random.Random(SEED)
+    boots: list[float] = []
+    nd = len(dates)
+    for _ in range(BOOT_B):
+        b_pct = b_fit = 0.0
+        b_g = 0
+        for _ in range(nd):
+            d = dates[rng.randrange(nd)]
+            _sm, sp, sf, ng = date_nlls[d]
+            b_pct += sp
+            b_fit += sf
+            b_g += ng
+        boots.append((b_fit - b_pct) / b_g)
+    boots.sort()
+    ci_lo = boots[int(0.025 * BOOT_B)]
+    ci_hi = boots[int(0.975 * BOOT_B)]
+
+    return {
+        "dates": nd,
+        "gaps": tot_gaps,
+        "nll_fit": round(nll_fit, 5),
+        "nll_pct": round(nll_pct, 5),
+        "delta_nll_fit_minus_pct": round(delta, 5),
+        "boot_ci95": [round(ci_lo, 5), round(ci_hi, 5)],
+        "equal_date_delta_nll_fit_minus_pct": round(eq_mean, 5),
+        "dates_favour_fit": dates_favour_fit,
+    }
+
+
+POSTHOC_TOLS = (0.06, 0.08, 0.10, 0.12, 0.15)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Score Weber's law on S03 (2023 Galapagos).")
     ap.add_argument("--s03", type=Path, required=True)
@@ -394,12 +455,24 @@ def main() -> int:
         else:
             verdict = "MIXED_OR_TIE"
 
+    rhythm_tol_sensitivity: dict[str, dict | None] = {}
+    for tol in POSTHOC_TOLS:
+        g_tol, _ = load_groups(args.s03, 4, 10, clustered=True, tol=tol)
+        rhythm_tol_sensitivity[f"{tol:.2f}"] = eval_subset(g_tol)
+
+    posthoc = {
+        "fit_vs_pct_all_4_10_cluster": eval_fit_vs_pct(g_all_c),
+        "rhythm_tol_sensitivity": rhythm_tol_sensitivity,
+        "drop_2023_05_02": eval_subset([g for g in g_all_c if g["date"] != "2023-05-02"]),
+    }
+
     out = {
         "input_sha256": S03_SHA,
         "verdict": verdict,
         "hygiene_clustered": stats_all_c,
         "hygiene_unclustered": stats_all_u,
         "subsets": subsets,
+        "posthoc": posthoc,
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
@@ -413,6 +486,24 @@ def main() -> int:
                 f"gaps={res['gaps']} dNLL={res['delta_nll_pct_minus_ms']:+.5f} "
                 f"CI={res['boot_ci95']} beta={res['median_beta_fit']} pos_beta={res['pos_beta_uneven']}"
             )
+    fvp = posthoc["fit_vs_pct_all_4_10_cluster"]
+    if fvp is not None:
+        print(
+            f"  [posthoc] M_fit - M_pct (ALL_4_10_CLUSTER): "
+            f"{fvp['delta_nll_fit_minus_pct']:+.5f} CI={fvp['boot_ci95']}"
+        )
+    for tol_k, res in rhythm_tol_sensitivity.items():
+        if res is not None:
+            print(
+                f"  [posthoc] tol={tol_k}: dates={res['dates']} groups={res['groups']} "
+                f"calls={res['calls']} dNLL={res['delta_nll_pct_minus_ms']:+.5f} CI={res['boot_ci95']}"
+            )
+    d_drop = posthoc["drop_2023_05_02"]
+    if d_drop is not None:
+        print(
+            f"  [posthoc] drop_2023_05_02: dates={d_drop['dates']} groups={d_drop['groups']} "
+            f"calls={d_drop['calls']} dNLL={d_drop['delta_nll_pct_minus_ms']:+.5f} CI={d_drop['boot_ci95']}"
+        )
     return 0
 
 
