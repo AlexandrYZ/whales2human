@@ -34,3 +34,10 @@ It needs no estimate of what we miss, because it only compares callers whose ech
 **What this round cannot do.** The encounters are the same ones, so these are not other whales. The hours were chosen because the first look had heard something like a call there, which a long session makes more likely than a short burst. Within the hours everything counts alike.
 
 **Without a vote:** whether a whale leaves the surface around the new votes (by the program only), and the shares by place and season. A second program repeats both counts from the raw sound.
+
+*Note of 02:52 UTC, 25 December 2026, while the reader was at the eighth of 17 deployments, before any call of the new sound was put into a table or looked at:* the counting programs are [second.py](second.py) and [recount_second.py](recount_second.py). We tried both on calls of the first round, with words made up by lot. Four things that the text above leaves open:
+
+1. Encounters are made anew from the calls of both rounds, by the rule of plan.md. So two encounters of the first round may become one.
+2. A call that had its blind look in the first round keeps its words.
+3. The calls without an echo that are mixed into the look are drawn by the same lot as the votes.
+4. The second program can only use words for calls that the first one chose. It passes over the others and says how many there are.
