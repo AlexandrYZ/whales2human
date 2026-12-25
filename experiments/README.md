@@ -55465,3 +55465,13 @@ python3 -I $E/mates.py worlds 100 7 "halves 2 km apart,boat stays with a cluster
 
 Expect `mates 52.6, non-mates 46.4, difference +6.2 (-11.1 to +23.4)` and `VERDICT: no`. The made-up seas take over an hour in all, the rest some minutes. Their label "yes, beyond habit" in `worlds.txt` was renamed by hand before the score. `after.txt` and `check.txt` say "each pair one vote" in places: that is each pair of dives. Fixed seeds, no other manual step.
 
+## T-2370 · Sound-speed sensitivity of wide ADEON pairs
+
+[Report](../theories/current/wide-pair-sound-speed.md) · [Frozen plan and Git inputs](recheck-echo-speed/plan.md). Run from the repository root. The scorer requires NumPy and the checker uses SQLite from the Python standard library.
+
+```sh
+python -I experiments/recheck-echo-speed/score.py
+python -I experiments/recheck-echo-speed/check.py
+```
+
+Expect 2,360 corrected pair-minutes, nominal excess +0.180700 and envelope [−0.064697, +0.343641] at ±30 m/s. The scorer can print local case locators with `--cases`.
