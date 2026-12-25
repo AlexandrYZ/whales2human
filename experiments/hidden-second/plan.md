@@ -121,3 +121,34 @@ untouched dates, time-stamped recognition and independent caller labels.
 
 Replay from the root with Python, NumPy and SciPy:
 `python3 -I experiments/hidden-second/run.py "$D"`, external D as in #794.
+
+## Adversarial checks fixed before new scores
+
+After the first commit, before any new scores, add the following
+diagnostics suggested by the independent critique. They cannot change
+the primary decision. All 17 May files and sensor inputs are available.
+May uses C plus the two roles as its privileged alternative because
+pulse values are unavailable. Use development fits throughout.
+
+- Partition the B→R gain between wearer W and nonwearer N by adding
+  them in each order, average their respective marginal gains. Include
+  each alone. On the same clocks give both sides Q (three flags of
+  wearer starts and three counts of wearer clicks in C's three bands).
+  Test adding N, adding P's three flags V, adding V after an anonymous
+  opening U and replacing U with V. Also add V after U without Q. Show
+  B→P contributions from each W/N combination. The same score, positive
+  dates and deletion thresholds after Q would challenge a purely
+  refractory explanation for this model. No new claim via these checks.
+- Follow [#879](../../theories/failed/burst-timing.md) using the first
+  click and any gap ≥608928 microseconds, now in one pooled click
+  stream without voice labels. Replace U and V beside B by flags from
+  such clicks. Count disagreement and hits. These are still hand-picked
+  clicks. Compare B+U to P for incremental pulse value.
+- Use all nonzero cyclic shifts within each test tag and capped cue-band
+  click count among cue ticks for V, keep singletons, average their
+  losses analytically. Train unchanged. The rotation need not preserve
+  the joint pulse counts, so is a reliance check only. Use 20,000 date
+  bootstrap draws with seed 794. Sign calibration uses Gaussian panels
+  with all three means equal. Show S19A 091a omission in the same
+  deletion diagnostic. Check older labels by flipping recent roles,
+  retaining older roles, and checking the whole blind design.
