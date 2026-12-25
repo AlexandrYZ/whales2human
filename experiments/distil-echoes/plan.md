@@ -74,6 +74,18 @@ The click of a sperm whale is a row of pulses that run to and fro in its head. T
 
 A rival: a whale that faces away sounds duller too. But the delay of its echo does not depend on where it faces. So this can blur the picture, not draw it.
 
+## Job 4. How deep is it?
+
+**Added at 13:13 UTC, while the hours were being read. Nobody has looked at anything that came out of them. We know only how many are finished (64 of 260).** It is where the two models meet, and nothing is guessed any more.
+
+The copy off the ground tells the angle under which the microphone sees the whale: sine s = its delay / 13.3 ms. The surface echo tells the detour t over the surface. With u the depth of the microphone, the distance is r = (4 u² - t²) / (2 t + 4 u s), and the whale is at the depth u - r s.
+
+**How we came to it.** On the known sound 20 of 359 whales sound at least 6 dB brighter than rule 3 allows for their distance. Seven of them come from one hour with eight whales (dep04_s6, 24 December 2019, 06:17). Both echoes together put all eight at 80 to 230 m, not at 430 m. So they were nearer than we had thought. Of all 295 known whales with a way of the copy half are at 319 to 536 m.
+
+**Rule 4.** Two whales have the same delay of the surface echo. The one that hunts higher up must then be nearer, so more of its high tones are left. We take the brightness of each whale less the middle of the 41 whales nearest to it in the distance of rule 3, and compare it with the depth from both echoes, as ranks. The distance of rule 3 and the depth of the place are taken off both. **Held** if the whole 95% interval (days of a recorder) lies below 0 **and** at most one sham in 40 is as low: the ground's copy of another whale of the same recorder, 200 times by lot. Failed if the interval lies above 0, undecided otherwise. On the known whales: -.21 (-.34 to -.05), shams -.02, none of 200 as low ([known_whales.txt](known_whales.txt)). We expect it to hold, 3 in 5.
+
+Rules 1 to 3 stay as they are.
+
 ## What we will show
 
 - Every overlapping pair, every whale that was read twice and every whale with a distance, each with its place in the picture and a reason. No sample is left out. Groups that lie off a line get their own count and explanation.
