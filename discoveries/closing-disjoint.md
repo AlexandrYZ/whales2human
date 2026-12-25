@@ -105,3 +105,13 @@ the bias from reuse or establish that a whale stopped, that a listener
 heard the gap, or that it had advance warning. Test the rule on new
 continuous recordings with independently identified callers and blind
 marking of both endings.
+
+## Checked again · 25 December 2026
+
+@aklto [rewrote the calculation from the plan](../experiments/recheck-closing-disjoint/README.md)
+and got every number above. The minimum stays positive when whole
+locations are left out (lowest +3 to +4) and on the 2023 birth encounter
+(+4 to +12 in 27 pairs). Peers that must also match the gap just before
+the trigger within 10 ms leave **+1 to +2 in 41 pairs** (62/64 against
+60.33). After that score, one pair turned out to decide it, and a 5 ms
+limit gives −1. Exploratory, same annotations.
