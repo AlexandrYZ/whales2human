@@ -61,6 +61,13 @@ All must hold:
 
 Fails "settled" if any of P2 to P5 fails with P1 met. **Undecided** if P1 fails (too few cases). A pass would rule out turn order as the explanation of the coda spacing match on this material; it would not rule out position-shaped IPI, nor show identity over hours or days.
 
+## Notes settled while coding, before any score (2026-12-25)
+
+1. **Dates.** Some `Date` cells use Hebrew month names (`31-מרץ-2015`, `12-מאי-2016`, `19-מרץ-2015`, `02-מרץ-2015`, `26-מרץ-2015`). They are mapped to month numbers (מרץ 03, אפריל 04, מאי 05) so that tags of one day pair up. Without this, 31 March 2015 (sw090a/b) did not form a pair.
+2. **Offset bin.** O is the centre of the modal 0.5 s bin.
+3. **Pairs found.** Three pairs reach 10 links: sw091a–b (60 links), sw119a–b (75), sw090a–b (176). sw078a–c and sw133a–b have 9 links each and drop out by rule 3.
+4. **Delay spread, seen before any spacing was compared.** Over all links of the three pairs the delay δ lies mostly within ±1 ms (10th to 90th percentile about −1.8 to +2.0 ms; extremes −14 and +3 ms). With the planned place limits (same ≤ 2 ms, other ≥ 6 ms) very few targets can have an other-place call. **Revision R1, fixed now and before any score:** same place |Δδ| ≤ 0.5 ms, other place |Δδ| ≥ 1.5 ms (0.5 ms is about the spread of delays I saw on three consecutive codas in the example above; 1.5 ms is three times that). Every other rule and every pass condition stay. The planned limits (2 / 6 ms) are scored and reported first as the planned result; **the verdict is taken from the planned limits if they give P1 (≥ 30 cases on ≥ 3 pairs), otherwise from R1**, and R1 is then labelled as a revision made after seeing the delay spread. A rival worth stating: with limits this small, timing noise in the annotated click times can put a call of the same whale in the "other" class or of another whale in the "same" class; both errors push the spacing score towards 50%, not up.
+
 ## Order of work
 
 1. Commit this plan. 2. Write `score.py` (all rules above), run once. 3. A second program written separately from this text (`recount.py`) recomputes links, places, cases and P1 to P5. 4. Post hoc checks, labelled as such: thresholds 1/4, 3/10 ms; windows 15/30, 60/120 s; IPI agreement 0.10/0.25 ms; agreement of place with the `Focal` labels (report only).
