@@ -41,12 +41,12 @@ Chosen after the score ([output](after.txt)), 12 seas each. "Distance" says how 
 | Sea | Slope without a link | Distance | Alike |
 | --- | --- | --- | --- |
 | Closest | -0.2% | 0.100 | +0.13 |
-| Whales of a recording share 0.7 of their pace, not 0.5 | -0.7% | 0.095 | |
-| Whales slower than the trains found | -0.7% | 0.104 | |
+| Whales of a recording share 0.7 of their pace, not 0.5 | -0.7% | 0.095 | +0.18 |
+| Whales slower than the trains found | -0.7% | 0.104 | +0.14 |
 | **20% stray, 20% missed, share 0.7** | **-1.2%** | 0.108 | +0.15 |
 | **The same, and slower whales** | **-1.6%** | 0.117 | +0.17 |
 | 20% stray, 25% missed | -1.2% | 0.179 | +0.09 |
-| 30% missed | -2.4% | 0.340 | |
+| 30% missed | -2.4% | 0.340 | +0.07 |
 
 The plan let three settings vary and fixed the shared pace at 0.5. It should have let that vary too, and the slowness of the whales. The real recordings do not tell the bold rows from the closest sea.
 
