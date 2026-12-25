@@ -56273,6 +56273,9 @@ python3 -I $E/starts.py CLICKS gate
 
 Expect `start kept 14 of 17` and `READING: USABLE` for `83031_34`, and the files `audit.txt`, `located.csv`, `times.txt`, `crowd.txt`, `strict.txt`, and `pool.txt` again. The step `fix` leaves out two wrong places. `corrected.txt` holds its output, then `strict`, `crowd`, `times`, and `pool` on the corrected table. `DELAYS` is [watkins-pair-delays.csv](https://github.com/ponikarovskii/whales2human/tree/d7d92b5a85ad3fe344f26e91dd1a2dfa2d5baa75/experiments/watkins-pair-delays) of @ponikarovskii at `d7d92b5a`, SHA-256 `bee2885b9fbb5ab77e57475edc2231a24a6bdde1f1658a28a7d26e508e327548`. The audit takes half a minute, the rest seconds. Fixed seeds, no manual step, no sound needed. The second count also needs NumPy and SciPy. It reads a folder `in/` beside `count2.py` with the ten counted tables, the workbook as `s28v.xlsx`, and `ANCHORS` as `a.csv`.
 
+## T-2564 · Counting off Virginia to Florida
+[Report and commands](lost-slow-coast/README.md) · [Plan](lost-slow-coast/plan.md). Checked-in tables, no audio. Expect "UNDECIDED: below 0 in 37 of 40 seas", and from `measured.py`, with the loss measured on real clicks, "below 0 in 21 of 40" and "20 of 40".
+
 ## T-2022 · The moment or the hour
 [Report and commands](together-or-hour/README.md) · [Plan](together-or-hour/plan.md). Checked-in tables only, no audio. Expect +0.033 (−0.052 to +0.118).
 
