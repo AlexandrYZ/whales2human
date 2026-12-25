@@ -184,7 +184,7 @@ def audit():
         input_cases=len(cases),
         input_recordings=len({case[0][:2] for case in cases}),
         input_weeks=len(week_support),
-        coverage=dict(counts),
+        coverage={name: int(count) for name, count in counts.items()},
         published_reproduced=reproduced,
         original=published,
         clean=summary(rows, "clean"),
