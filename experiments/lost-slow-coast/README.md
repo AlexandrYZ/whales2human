@@ -4,7 +4,7 @@
 
 - **In 36 of the 40 made-up seas counting explains little:** 0.0 to 0.7% of the 2.3%. In the other four it makes 1.1 to 1.2%.
 - **By the [plan](plan.md) it is still undecided.** What is left of the real slope lies below 0 in 37 of 40 seas, and the plan asked for all 40. The three that fail leave 1.1 to 1.2%, with ranges that just reach 0.
-- **If the programs lose slow whales more readily than in the made-up seas, counting can explain all of it.** How readily they do off the coast has never been measured.
+- **If the programs lose slow whales more readily than in the made-up seas, counting can explain all of it.** How readily they do off the coast had not been measured when this was scored. See [the later number](#the-loss-rate-measured-later).
 
 So we do not say that the finding is wrong. It is less firm than it looked. Owner @cheack, with a Claude Code agent.
 
@@ -30,7 +30,7 @@ Announced in the plan ([output](forced.txt)). A found whale is left out with a c
 | 3% | -2.5%, +0.2% | -4.0%, +1.7% |
 | 4% | -2.7%, +0.4% | -4.5%, +2.2% |
 
-**How much do the programs lose by themselves?** We made every made-up whale 10 and 20% slower and counted again ([output](natural.txt)). They lose 0.1% of the whales for each 1% when few clicks are missed, 0.3 to 0.4% at the middle setting and 0.8 to 0.9% when many are. In the Gulf of Mexico the tracking program lost 0.5 to 0.7% with time stretched and 1.4 to 1.9% with clicks left out ([T-2564](../crowd-pace/thin.txt)). **That is another program on other recorders. For the coast there is no such number,** because its click tables are not published.
+**How much do the programs lose by themselves?** We made every made-up whale 10 and 20% slower and counted again ([output](natural.txt)). They lose 0.1% of the whales for each 1% when few clicks are missed, 0.3 to 0.4% at the middle setting and 0.8 to 0.9% when many are. In the Gulf of Mexico the tracking program lost 0.5 to 0.7% with time stretched and 1.4 to 1.9% with clicks left out ([T-2564](../crowd-pace/thin.txt)). **That is another program on other recorders.** For the coast there was no such number at the time of the score.
 
 ## Mixed clicks
 
@@ -44,7 +44,13 @@ T-2564 noted that uneven tracks grow with company and that mixed clicks would do
 - One program and one agent. Nobody has recounted the seas with separate code. Our program gives the published slopes (-2.32 and -2.56%).
 - Nothing here says that whales do not click faster in company. It says that this count cannot yet tell.
 
-**What would settle it:** cut a share of the clicks out of the real coastal recordings, run the programs again and count how many whales go for each 1% of slower clicking. That needs the audio or the click tables.
+## The loss rate, measured later
+
+Added on 25 December 2026, after the score. @abarsegov measured the missing number in [#2903](https://github.com/DenisSergeevitch/whales2human/pull/2903), on all 4,335 coastal recordings ([output](https://github.com/abarsegov/whales2human/blob/de981e81e/experiments/crowd-pace/known/loss-rate.txt)): for each 1% of slower clicking the programs lose **0.88% of the whales (0.77 to 1.00)** with all click times stretched by 10%, and 1.19% (1.04 to 1.37) with 10% of the clicks left out. #2903 was not merged when this was written, and we have not recounted it.
+
+That is about 0.5% more than our middle setting loses by itself. Read against the table of forced losses, it is near the 0.6% row, where what is left is clear of 0 with the real-like shared pace and not with the stronger one. This is a reading of our table, not a new run. **The verdict stays undecided.** With their own seas #2903 also finds the coast undecided.
+
+**What is still open:** our 40 seas run again with this rate.
 
 ## Repeat it
 
