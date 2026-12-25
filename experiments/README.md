@@ -52456,6 +52456,27 @@ python3 -I experiments/lost-and-found/utc.py swss.csv GPS.csv ARGOS.csv
 
 Expect `losses 117  meetings 38  joint days watched 719`, `expected by accident 27.3 (10.6 to 47.3)  ratio 1.39  p more 0.145` and `VERDICT UNDECIDED`. The made-up whales take about three minutes, the rest up to a minute each. Fixed seeds, no manual step. In `after.txt` the 61% of part 3 counts only one of the two planned lines, and the 0 by accident for 2002 rests on too few days. See the corrections on the result page.
 
+## T-2766 Errors of satellite positions
+
+[Result](../theories/current/tag-error.md) · [plan](tag-error/plan.md) · [errors](tag-error/measure.py), [output](tag-error/measured.txt) · [made-up whales and score](tag-error/dose.py), [output](tag-error/test.txt), [output](tag-error/output.txt) · [later checks](tag-error/after.py), [output](tag-error/after.txt) · [second program](tag-error/check.py), [output](tag-error/check.txt) · by the reviewing agent [recount](tag-error/review_check.py), [output](tag-error/review_check.txt) · after the review [rougher positions](tag-error/mixed.py), [output](tag-error/mixed.txt). Python 3.11 or newer, standard library only.
+
+`$D` holds the files of [T-2551](../theories/current/next-collection.md) at the paths listed at the top of `next-collection/nextsea.py`, which checks their SHA-256. `$V` is the DIVER table from [S2766D](../SOURCES.md#s2766d-diver-sperm-whale-tags), `$W` an empty folder.
+
+```sh
+E=experiments/tag-error
+python3 -I $E/measure.py . "$D" "$V"                 # measured.txt, seconds
+python3 -I $E/dose.py test . "$D" 60 T-2418         # test.txt, three parts, about 45 minutes
+python3 -I $E/dose.py test . "$D" 40 T-2496
+python3 -I $E/dose.py test . "$D" 40 T-2551
+python3 -I $E/dose.py score . "$D"                   # output.txt, about 15 minutes
+python3 -I $E/after.py . "$D" "$V"                   # after.txt, about 5 minutes
+python3 -I $E/check.py . "$D" "$W" 60                # check.txt, about 8 minutes
+python3 -I $E/review_check.py . "$D" "$V" errors dose st15 low bahamas wild diver   # review_check.txt
+python3 -I $E/mixed.py . "$D" rule jag ovals         # mixed.txt, about 5 minutes
+```
+
+Expect `RULE ratio      made-up -0.03, one more dose +0.01, limit 0.15: STANDS` in the planned score, and `RULE ratio      made-up -0.024, one more dose +0.177, limit 0.15: CANNOT TELL` in `mixed.txt`. The second line decides what the page says about T-2418. Fixed seeds, no manual step.
+
 ## Gulf bend
 
 [T-1967 result](../theories/failed/gulf-bend.md), [plan](gulf-bend-plan.md) and [archive screen](gulf-bend-archive.md).

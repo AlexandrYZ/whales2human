@@ -133,7 +133,7 @@ So a coast, a season or a lasting current is not the reason. Something in the wa
 
 ### How far off are the positions?
 
-*Added on 25 December 2026.* [T-2766](tag-error.md) measured it: two tags on one whale lie 4.8 km apart, and one whale's movement agrees with itself at +0.95. With one more dose of the same error strangers stay at +0.60 and the surplus of companions goes from +0.27 to +0.23. **So error neither makes nor hides these two numbers.** It almost never turns companions into "strangers". The word "undecided" held in 79 of 100 such tables, in the other 21 it became "place".
+*Added on 25 December 2026.* [T-2766](tag-error.md) measured it on whales of 2011 and 2013: two tags on one whale lie 4.8 km apart, and one whale's movement agrees with itself at +0.95. With one more dose of that error strangers stay at +0.60 and the surplus of companions goes from +0.27 to +0.23. The class of the positions of 2002 to 2005 is not public. If they are rougher, as their tracks suggest, strangers fall to +0.55 and the surplus is +0.25. **So error does not make these two numbers, and the one for strangers may be a little too low.** Error almost never turns companions into "strangers". The word "undecided" held in 73 to 81 of 100 such tables, in most others it became "place".
 
 ## What it does not show
 

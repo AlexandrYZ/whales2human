@@ -129,3 +129,11 @@ python3 -I experiments/tag-error/measure.py . INPUTS DIVER.csv   # part 1
 python3 -I experiments/tag-error/dose.py test  . INPUTS 40       # part 2, T-2418 was run with 60 (last argument: name of one page)
 python3 -I experiments/tag-error/dose.py score . INPUTS          # part 3
 ```
+
+## Added on 25 December 2026, after the score and the review
+
+Everything above is as it was before the score. Three things in it are wrong or incomplete. The [page](../../theories/current/tag-error.md) has the corrected result.
+
+- **"Drawing an error":** the report does not say that the kept positions of 2002 to 2005 below class 1 were of class 0. It puts 0, A, B, Z and X into one group. [mixed.py](mixed.py) repeats the rule with 0, A and B in the shares of the ST15 tags of 2011 and class B errors of those tags. Then T-2418 comes out as "cannot tell" and the strangers of T-2496 as "weakened by error".
+- **"The same kind of tag in 2011":** the errors drawn for 2002 to 2005 come to 96 to 97% from the other tag, the Mk10.
+- **"The nearer place is 6 to 8 km from the GPS track, the farther 20 to 31 km":** sorting any two distances gives such a table. It does not show that one tag is better.
