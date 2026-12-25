@@ -11514,8 +11514,9 @@ IDs, calls, unit accuracy, unit chance and cohort-restricted accuracy.
 - `python3 near.py score`, some minutes. Expect x0.60 (0.39 to 0.90) ([output](near-quiet/test.txt)). `near.py known` gives the entrance, `near.py power` the planted studies.
 - `python3 after.py`, ten minutes, made after the score. Expect x0.74 (0.30 to 1.42) inside the Gulf for directions with a steady beat ([output](near-quiet/after.txt)).
 - `python3 same.py`, ten minutes, made after the score. Each whale of the entrance compared with itself, x0.54 (0.25 to 0.92) ([output](near-quiet/same.txt)).
+- `python3 sound.py score . gulf` and `python3 sound.py score . entrance`, some minutes. Slow clicks put into the sound, [plan](near-quiet/plan-sound.md) public before the run. Expect "the loss alone would give x0.89 (0.82 to 0.95)" and "without the loss x0.69 (0.47 to 1.01)" inside the Gulf ([output](near-quiet/sound.txt)).
 
-From the audio, 0.8 TB: `near.py clicks WORK`, `near.py tables WORK`, then `beat.py` and `hidden.py`. The head of each program says what it needs.
+From the audio, 0.8 TB: `near.py clicks WORK`, `near.py tables WORK`, then `beat.py` and `hidden.py`. `sound.py rows`, `waves` and `run WORK OUT gulf` (or `entrance`) make `found-gulf.csv.gz` and `found-entrance.csv.gz`, one hour on four cores. The head of each program says what it needs.
 
 ## Caller variability
 

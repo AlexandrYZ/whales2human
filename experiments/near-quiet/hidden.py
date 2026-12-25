@@ -1,4 +1,5 @@
-"""Made after the score. Are slow clicks harder to find beside other whales inside the Gulf of Maine?
+"""Made after the score. Is the search for rows of slow clicks disturbed by other whales inside the Gulf of Maine?
+The rows go into the click tables, after detection. Whether the clicks are lost in the sound is not seen here: that is sound.py.
 
     python3 hidden.py WORK        clicks as made by `near.py clicks`, ten minutes
 

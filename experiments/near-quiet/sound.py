@@ -3,7 +3,9 @@
     python3 sound.py rows WORK OUT [PLACE]     loudness of the real steady rows, in dB above the usual noise of their day, to OUT/rows.csv
     python3 sound.py waves WORK OUT [PLACE]    wave forms of real slow clicks, from the audio, to OUT/waves.npy
     python3 sound.py run WORK OUT [PLACE]      made-up rows added to the sound of the days that carry the result, OUT/found.csv
-    python3 sound.py score OUT [PLACE]         what the loss alone would give, and the result with the loss taken out
+    python3 sound.py score OUT [PLACE]         what the loss alone would give, and the result with the loss taken out. OUT may be `.`, where the published tables lie
+
+    python3 sound.py company OUT               exploratory: does the loss move the main number of T-2803, the growth g of calls with the whales in a recording?
 
 PLACE is `gulf` (13 recorders, the test) or `entrance` (the three seasons where the lead was found).
 WORK holds RECORDER/clicks/*.npz as made by near.py clicks, or by slow.py clicks of ../slow-listeners for the entrance."""
@@ -219,7 +221,8 @@ def curve(level, found, at):
 
 def score(out, place="gulf", draws=2000):
     R, names = lists(place)
-    V = list(csv.DictReader(open(Path(out) / "found.csv")))
+    packed = Path(out) / f"found-{place}.csv.gz"
+    V = list(csv.DictReader(gzip.open(packed, "rt") if packed.exists() else open(Path(out) / "found.csv")))
     col = lambda k, T=float: np.array([T(v[k]) for v in V])
     index, whale, near, far, found, above, faint, heard, clicks = (col(k) for k in "index whale near farther found above fainter heard clicks".split())
     index, whale, loud = index.astype(int), whale.astype(int), faint == 0
@@ -260,10 +263,39 @@ def score(out, place="gulf", draws=2000):
         print("      -> " + ("THE LOSS DOES NOT EXPLAIN IT" if b < 0 else "THE LOSS MAY EXPLAIN IT"))
 
 
+def company(out, draws=1000):
+    """If every whale called at its own pace, calls would grow as N ** g with g = 1. What does g become when rows are lost as in found-entrance.csv.gz?"""
+    from scipy.optimize import brentq
+    R, _ = lists("entrance")
+    V = [v for v in csv.DictReader(gzip.open(Path(out) / "found-entrance.csv.gz", "rt")) if float(v["fainter"]) == 0]
+    index, near, far, found, above = (np.array([float(v[k]) for v in V]) for k in "index near farther found above".split())
+    alone = (near == 0) & (far == 0)
+    found = found / np.maximum(curve(above[alone], found[alone], above), 0.1)       # as in score: real rows are those that were found
+    rec, at = np.unique(index.astype(int), return_inverse=True)
+    size = np.array([len(R[i][3]) for i in rec], float)
+    calls, x = np.bincount(at, found) / np.bincount(at) * size, np.log(size)
+    days = np.unique([str(day(R[i])) for i in rec], return_inverse=True)[1]
+    weeks = np.unique([f"{R[i][0]} {R[i][1] // 10080}" for i in rec], return_inverse=True)[1]
+
+    def fit(v):
+        q = v[weeks]
+        y = np.bincount(days, q * calls)
+
+        def slope(g):
+            e, m = np.bincount(days, q * size ** g), np.bincount(days, q * x * size ** g)
+            return (q * calls * x).sum() - (y[e > 0] * m[e > 0] / e[e > 0]).sum()
+        return brentq(slope, -3, 4)
+    n, r = weeks.max() + 1, np.random.default_rng(0)
+    B = [fit(r.multinomial(n, np.full(n, 1 / n)).astype(float)) for _ in range(draws)]
+    print(f"entrance, {len(rec)} recordings: if every whale called at its own pace, the loss would give g = {fit(np.ones(n)):.2f} ({np.percentile(B, 2.5):.2f} to {np.percentile(B, 97.5):.2f}) instead of 1")
+
+
 if __name__ == "__main__":
     what, *a = sys.argv[1:]
     if what == "score":
         score(*a)
+    elif what == "company":
+        company(*a)
     else:
         place = a[2] if len(a) > 2 else "gulf"
         Path(a[1]).mkdir(parents=True, exist_ok=True)

@@ -36,3 +36,7 @@ The first line, with the loss that real rows have, decides. The line with rows 5
 - Whether a listed direction is a whale at all. That is the open point of the page and is not touched here.
 - A caller that also stops being *listed*, because its usual clicks are hidden.
 - The usual clicks of the calling whale stay in the sound during detection. This hides a little more than in life, for all whales alike.
+
+## Outcome, 25 December 2026
+
+Inside the Gulf **the loss may explain it**, x0.69 (0.47 to 1.01) is left. At the entrance **the loss does not explain it**, x0.59 (0.43 to 0.75) is left ([output](sound.txt)). `sound.py company` was added after these scores.
