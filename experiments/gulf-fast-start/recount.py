@@ -186,7 +186,7 @@ def main(calls, looks, hearing, out):
     for text, V in zip(("all calls", "only calls that the first look heard itself"), Q):
         F, S = [[r["vote"] for r in V if r["kind"] == k] for k in ("fast", "slower")]; n, m = len(F), len(S); print(text)
         for k, X in (("fast", F), ("slower", S)): print(k, len(X), "votes:", {w: X.count(w) for w in ("down", "level", "up", "cannot tell", "no echo")})
-        sense = np.mean([(ears[P[r["deployment"]]["place"]][0] / ears[P[r["deployment"]]["place"]][1] if ears[P[r["deployment"]]["place"]][1] >= 50 else every) * float(P[r["deployment"]]["dives_seen"]) for r in V if r["kind"] == "fast"])
+        sense = np.mean([(ears[P[r["deployment"]]["place"]][0] / ears[P[r["deployment"]]["place"]][1] if ears[P[r["deployment"]]["place"]][1] >= 50 else every) * float(P[r["deployment"]]["dives_seen"]) * float(r["open"]) for r in V if r["kind"] == "fast"])
         k = F.count("down") + F.count("cannot tell"); most = beta.ppf(.975, k + 1, n - k) / sense if k < n else 1 / sense; told = n - F.count("cannot tell") - F.count("no echo"); p = fisher(F.count("down"), n, S.count("down"), m)
         print(f"p = {p:.3g}; S = {sense:.2f}; at most {most:.0%} of fast callers go down"); said.append("carries over" if p <= .05 and told and F.count("down") >= 2 / 3 * told else "does not carry over" if most < 2 / 3 else "undecided"); print(said[-1])
     print("VERDICT of the second program, without the eye's reading of echoes and without the whales that leave the surface:", "undecided" if said[0] == "does not carry over" != said[1] else said[0])

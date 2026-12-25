@@ -7,7 +7,7 @@ import score as s
 from scipy.stats import mannwhitneyu, binomtest
 
 R = s.encounters(s.load(HERE / "calls.csv")); J = list(csv.DictReader(open(HERE / "looks.csv"))); eye, saw = {r["call"]: r["eye"] for r in J}, {r["call"]: r["echo"] for r in J}; way = {r["call"]: r["way"] for r in csv.DictReader(open(HERE / "ways.csv"))}
-V = s.votes(R, eye); W = lambda r: way.get(s.key(r), "cannot tell") if s.heard(r) else "near"; share = s.hearing(HERE / "hearing.csv"); S = lambda r: share(r["deployment"]) * s.DIVES[r["deployment"]]
+V = s.votes(R, eye); W = lambda r: way.get(s.key(r), "cannot tell") if s.heard(r) else "near"; S = s.notice(HERE / "hearing.csv")
 F, L = [[r for (e, k), r in V.items() if k == q] for q in ("fast", "slower")]
 print("1. Are the two kinds of vote alike in what makes an echo readable? median fast, median slower, p (Mann-Whitney)")
 for name, f in (("clutter, dB", lambda r: r["clutter"]), ("level of the call, dB", lambda r: r["level"]), ("clicks", lambda r: r["clicks"]), ("depth of the recorder, m", lambda r: s.DEPTH[r["deployment"]]), ("share of dives the test would see", S)):

@@ -48,8 +48,8 @@ def main(out, table=None):
 
 
 def below(a, table):
-    R = c.encounters(c.load(table)); J = {r["call"]: r["eye"] for r in csv.DictReader(open(c.HERE / "looks.csv"))}; way = {r["call"]: r["way"] for r in csv.DictReader(open(c.HERE / "ways.csv"))}; V = c.votes(R, J); share = c.hearing(c.HERE / "hearing.csv")
-    W = lambda r: way.get(c.key(r), "cannot tell") if c.heard(r) else "no echo"; S = np.mean([share(r["deployment"]) * c.DIVES[r["deployment"]] for (e, k), r in V.items() if k == "fast"])
+    R = c.encounters(c.load(table)); J = {r["call"]: r["eye"] for r in csv.DictReader(open(c.HERE / "looks.csv"))}; way = {r["call"]: r["way"] for r in csv.DictReader(open(c.HERE / "ways.csv"))}; V = c.votes(R, J); seen = c.notice(c.HERE / "hearing.csv")
+    W = lambda r: way.get(c.key(r), "cannot tell") if c.heard(r) else "no echo"; S = np.mean([seen(r) for (e, k), r in V.items() if k == "fast"])
     for y, k, colour, text in ((1, "fast", ORANGE, "fast calls"), (0, "slower", INK, "slower calls")):
         X = [W(r) for (e, q), r in V.items() if q == k]; n = X.count("down"); lo, hi = c.limits(n, len(X)); a.plot([lo, hi], [y, y], color=colour, lw=2, solid_capstyle="round"); a.scatter([n / len(X)], [y], s=60, color=colour, edgecolor="white", linewidth=1.5, zorder=3); a.text(-.012, y, f"{text}, {n} of {len(X)}", ha="right", va="center", color=INK)
     a.scatter([.98 * S], [2], s=60, facecolor="white", edgecolor=GREY, linewidth=1.8, zorder=3); a.text(-.012, 2, "if fast callers dived as off Dominica", ha="right", va="center", color=INK); a.axvline(.98 * S, color=GREY, lw=1.2, ls=(0, (6, 4)), zorder=1)

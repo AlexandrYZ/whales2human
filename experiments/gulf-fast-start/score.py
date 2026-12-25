@@ -125,12 +125,17 @@ def hearing(path):
     a, n = map(sum, zip(*H.values())); return lambda d: H[PLACES[d]["place"]][0] / H[PLACES[d]["place"]][1] if H.get(PLACES[d]["place"], [0, 0])[1] >= 50 else a / n
 
 
+def notice(path):
+    """For one call: the share of dives like those off Dominica that we would see if every such caller dived. Echoes heard from hunting whales, times the dives that fall into our window, times the share of the window that the clicks around the call leave open."""
+    share = hearing(path); return lambda r: share(r["deployment"]) * DIVES[r["deployment"]] * r["open"]
+
+
 if __name__ == "__main__":
     path = next((a for a in sys.argv[1:] if not a.startswith("-")), HERE / "calls.csv"); R = encounters(load(path))
     if "--count" in sys.argv:
         B = ballots(R); print(len(R), "calls,", sum(readable(r) for r in R), "readable, in", len({r["encounter"] for r in R}), "encounters. Can vote:", {q: sum(k[1] == q for k in B) for q in ("fast", "slower")}); sys.exit()
     J = list(csv.DictReader(open(HERE / "looks.csv"))); eye, saw = {r["call"]: r["eye"] for r in J}, {r["call"]: r["echo"] for r in J}; way = {r["call"]: r["way"] for r in csv.DictReader(open(HERE / "ways.csv"))}
-    share = hearing(HERE / "hearing.csv"); seen = lambda r: share(r["deployment"]) * DIVES[r["deployment"]]; V = votes(R, eye)
+    seen = notice(HERE / "hearing.csv"); V = votes(R, eye)
     print(len(R), "calls,", sum(readable(r) for r in R), "readable, in", len({r["encounter"] for r in R}), "encounters\n"); one = verdict(V, way, seen); print("by the program:", one, "\n")
     print("with the eye's reading of the echoes"); by_eye = {k: dict(r, loud=0., ms=delay(r) or 0., rise=99. if saw[key(r)] == "echo" else -99., db=99.) for k, r in V.items()}; two = verdict(by_eye, way, seen); print("by the eye:", two, "\n\nonly calls that the first look heard itself, each with the same chance wherever it is made"); three = verdict(votes([r for r in R if r["looked"]], eye), way, seen); print("by these calls:", three, "\n\nsecond count"); final = one if one == two else "undecided"
     if final == "does not carry over" and three != final: final = "undecided"
