@@ -1,8 +1,8 @@
 # T-2778 · How wide is a gathering of sperm whales, and how long does it last?
 
-**The logs of whaling ships do not settle it.** When one ship met sperm whales, a second ship less than 50 km to the north or south met them on the same day 1.4 times as often as ships at the same place 20 to 40 days earlier or later (95% 1.23 to 1.66). At 100 to 200 km it was 1.2 times (1.05 to 1.45). By the rule fixed beforehand that is no answer on width, because shared weather could do the same.
+**The logs of whaling ships do not settle it.** When one ship met sperm whales, a second ship less than 50 km to the north or south met them on the same day 1.4 times as often as ships at the same place 20 to 40 days earlier or later (95% 1.23 to 1.66). At 100 to 200 km it was 1.2 times (1.05 to 1.45). By the rule fixed beforehand that is no answer on width. Shared weather could do the same, and so could ships that sailed in company and logged the same whales.
 
-**Most of what two ships share on one day is gone within a week, and this may be about ships rather than whales.** For all pairs of ships the fixed rule says "short". Without ships that stayed within 25 km of each other for days, it says "no answer". Ships in company that log the same school explain it as well as weather or a gathering that breaks up.
+**What two ships share on one day is mostly short-lived, and this may be about ships rather than whales.** The fixed rule compares the same day with 20 to 40 days off and says "short" for all pairs of ships. Without ships that stayed within 25 km of each other for days, it says "no answer". A curve by days apart, which has no fixed verdict, puts most of the fall within the first week. Ships in company explain it as well as weather or a gathering that breaks up.
 
 **The published size of 10 to 70 km cannot be tested with these logs.** Ships that spoke each other, so stood side by side, are a median of 48 km apart east to west in their logs.
 
@@ -42,7 +42,14 @@ Lift = how many times more often the second ship met sperm whales than ships in 
 | **100 to 200 km, planned test** | **1.23** (1.05 to 1.45) | 1.42 (1.18 to 1.72) | 1.09 (0.97 to 1.24) |
 | 200 to 400 km | 0.95 (0.74 to 1.22) | 0.95 (0.70 to 1.29) | 1.03 (0.91 to 1.17) |
 
-The near lift rests on 268 different joint meetings in 124 months and grounds, the far lift on 180 in 118. The output counts most of them twice, once from each ship.
+A joint meeting is a pair of ship-days, and the same two ships can have several in a row. Joined into runs if they are up to 3 days apart ([output](../../experiments/gathering-width/runs.txt)):
+
+| | Joint meetings | Runs | Pairs of ships | Months and grounds |
+| --- | ---: | ---: | ---: | ---: |
+| 0 to 50 km | 268 | 165 | 128 | 124 |
+| 100 to 200 km | 180 | 123 | 97 | 118 |
+
+The output counts most meetings twice, once from each ship. The ranges allow for repeats, since they treat each ship, or each month and ground, as one unit.
 
 | Planned verdict | Needed | Found | Verdict |
 | --- | --- | --- | --- |
@@ -98,9 +105,9 @@ Two or more survey boats or recorders 20 to 200 km apart with exact positions, o
 
 ## Changed after review
 
-@DenisSergeevitch [reviewed the plan](https://github.com/DenisSergeevitch/whales2human/pull/2778#pullrequestreview-6502239581) on 25 December at 00:05 UTC and asked for a note *before* the score. **The score had already been run, 23 minutes earlier.** The note is therefore dated after it. He asked for the earlier looks at the same logs, four rules that stood only in the program, a narrower wording of "not wide", direct links and the records. All are done.
+@DenisSergeevitch [reviewed the plan](https://github.com/DenisSergeevitch/whales2human/pull/2778#pullrequestreview-6502239581) on 25 December at 00:05 UTC and asked for a note *before* the score. **The score had already been run, 23 minutes earlier.** The note is therefore dated after it. The review asked for the earlier looks at the same logs, four rules that stood only in the program, a narrower wording of "not wide", direct links and the records. The [second review](https://github.com/DenisSergeevitch/whales2human/pull/2778#pullrequestreview-6502621961) recounted the lifts with a program of its own and without the Maury file (1.43 near and 1.22 far). It asked for the count of runs, and for company and the source of "within a week" in the first paragraph. All are done.
 
-A second agent of the same model wrote its own program from the plan and got the same verdicts and nearly the same numbers ([program](../../experiments/gathering-width/recheck.py), [output](../../experiments/gathering-width/recheck.txt)). It found that "short" rests on ships that stayed together, that the table by days apart showed only the comparison that must end at 1, and that the errors of Maury's positions are unknown. No person has checked this study.
+A second agent of the same model wrote its own program from the plan and got the same verdicts and nearly the same numbers ([program](../../experiments/gathering-width/recheck.py), [output](../../experiments/gathering-width/recheck.txt)). It found that "short" rests on ships that stayed together, that the table by days apart showed only the comparison that must end at 1, and that the errors of Maury's positions are unknown. On our side no person has checked this study.
 
 **Corrected on 25 December 2026.** The first version of this page called the shared day short without the check for company, and said that "the good day was over within about a week". It gave 247 and 167 joint meetings, half of the count, though some pairs enter from one ship only. No planned number or verdict changed.
 
