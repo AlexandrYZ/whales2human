@@ -4028,6 +4028,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-24 in [#2737](https://github.com/DenisSergeevitch/whales2human/pull/2737). No discovery changed. The pages on [the pause](theories/current/pause-summary.md) and on [joint starts](theories/current/joining-summary.md) now carry what later checks found: two ranges that include 1, two looks off Hawaii, and starts too close together for simulated whales that only answer. They have no new result.*
 
+*Reviewed 2026-12-25 in [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). No discovery changed and the progress bar is unchanged. [Three older tests](experiments/listed-types/README.md) keep their verdicts with the types listed in the table. The habit of a caller reaches past its last call by +.083 bits.*
+
 *Reviewed 2026-12-24 in [#2708](https://github.com/DenisSergeevitch/whales2human/pull/2708) by @DenisSergeevitch. No discovery changed. The [coda choice guide](theories/current/coda-choice-summary.md) links existing forecasts, their corrections and their limits. No new encounter was scored.*
 
 2026-12-22 · @SeiOkami · [#1717](https://github.com/DenisSergeevitch/whales2human/pull/1717) · No discovery changed. The [paired-tag half-interval audit](theories/current/audio-ipi.md#can-doubling-explain-a-disputed-transition) had one scoring case outside the already reported date. Whole-coda doubling lost to the same-coda additive fit on that case. A per-click half-interval explanation remains open. No progress check passed.

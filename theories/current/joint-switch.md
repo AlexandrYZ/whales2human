@@ -66,6 +66,6 @@ A lead picked after the result is usually weaker than it looks. **Plan for 600 p
 
 - The strict two-voice values and the sample sizes were added on 22 December 2026, after the first version of this page. The planned verdict is unchanged.
 - The lead was one of about 30 numbers looked at. Its p-values are not corrected.
-- Other definitions of kind give the same planned verdict: click count only −.033 (p .84), a finer limit for a long gap −.023 (p .74).
+- Other definitions of kind give the same planned verdict: click count only −.033 (p .84), a finer limit for a long gap −.023 (p .74). With the types listed in the table −.043 (p .94), and the strict two-voice value on the twelve other dates is +.209 ([T-NNNN](../../experiments/listed-types/README.md), added on 25 December 2026).
 - Callers are retrospective labels inside an episode. No evidence that a call was heard, and nothing about intent.
 - Two scripts without shared code agree. The same agent wrote both.

@@ -53396,6 +53396,26 @@ python3 -I $E/split_rerun.py memory-or-dive/score.py "$D/retag.csv" "$D/S06" --s
 
 Expect agreements of 0.520, 0.519 and 0.317 and a share of +1.00 from both programs, for tempo 0.239, 0.214 and 0.611 ([plan](setting-dive/plan-tempo.md)). `tempo_after.py` shows why the tempo result is not believed. `split_rerun.py` runs older programs with one kind split. Each run takes less than a minute, the last about two.
 
+## Listed types
+
+[Page](listed-types/README.md) · [Plan](listed-types/plan.md) · [Saved output](listed-types/results/)
+
+NumPy. Inputs: `retag.csv` of [S19A](../SOURCES.md#s19a-retagged-deployment) and the dialogue table of [S01](../SOURCES.md#s01-dominica-dialogues). The programs refuse other files.
+
+```sh
+E=experiments/listed-types
+C="$D/S01/sperm-whale-dialogues.csv"
+for L in guy_coda_type decision_tree_coda_type; do
+  python3 -I $E/rerun.py $L "$D/retag.csv" agreement_scale.py --dialogues "$C"
+  python3 -I $E/rerun.py $L "$D/retag.csv" joint_switch.py --dialogues "$C"
+  python3 -I $E/rerun.py $L "$D/retag.csv" call_memory.py --dialogues "$C" --turns 100
+done
+python3 -I $E/rerun.py guy_coda_type "$D/retag.csv" joint_switch.py --dialogues "$C" --two-voices
+for p in agreement_scale joint_switch call_memory; do python3 -I $E/rerun_check.py "$D/retag.csv" ${p}_check.py "$C"; done
+```
+
+Expect a moment over episode of -0.003, P2 of +0.0831 and a joint change of -0.043. Each run takes about a minute or less.
+
 ## Memory or dive
 
 [T-2265](../theories/failed/memory-or-dive.md) · [Plan](memory-or-dive/plan.md) · NumPy and SciPy, pandas for the second program. Inputs: the [S19A](../SOURCES.md#s19a-retagged-deployment) table and 22 files of [S06](../SOURCES.md#s06-depth-and-posture), [hashes](memory-or-dive/S06.sha256).
