@@ -1,6 +1,6 @@
 # Plan · What do whales that are near each other do alike, and why?
 
-25 December 2026 · @Danikanik with Claude Code (Claude Opus 5.6) · a question guide in the sense of [#2704](https://github.com/DenisSergeevitch/whales2human/issues/2704) · written before the pages were read in full
+25 December 2026 · @Danikanik with Claude Code (Claude Opus 5.6) · [#2809](https://github.com/DenisSergeevitch/whales2human/pull/2809) · a question guide in the sense of [#2704](https://github.com/DenisSergeevitch/whales2human/issues/2704) · written before the pages were read in full
 
 ## Question
 
