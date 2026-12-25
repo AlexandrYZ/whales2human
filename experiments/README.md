@@ -54051,6 +54051,8 @@ python3 experiments/surely-other/parts.py DATA          # 5 s, recount of the cu
 
 Expected: [check](surely-other/check.txt), [gates](surely-other/gates.txt), [score](surely-other/score.txt), [after](surely-other/after.txt), [bands](surely-other/bands.txt), [parts](surely-other/parts.txt).
 
+[T-2905 · Does a short delay at one buoy still fit a surface return at all four?](surface-delay-budget/README.md) · [Result](../theories/current/surface-delay-budget.md)
+
 ## A yardstick for companions
 
 [T-2750](../theories/current/diver-yardstick.md) · [plan](diver-yardstick/plan.md) · [program](diver-yardstick/yardstick.py) · output: [cases](diver-yardstick/counts.txt), [made-up seas](diver-yardstick/simulation.txt), [score](diver-yardstick/output.txt) · [after the score](diver-yardstick/after.py), [output](diver-yardstick/after.txt) · [second program](diver-yardstick/check.py), [output](diver-yardstick/check.txt) · [count on seconds](diver-yardstick/check_joint.py), [output](diver-yardstick/check_joint.txt) · reviewer's [own program](diver-yardstick/review_check.py), [output](diver-yardstick/review_check.txt), [attacks](diver-yardstick/review_attacks.py), [output](diver-yardstick/review_attacks.txt), [moves in the same minute](diver-yardstick/review_lag.py), [output](diver-yardstick/review_lag.txt) · without the three whales of 2011: [all rows](diver-yardstick/after_groups.py), [output](diver-yardstick/after_groups.txt), [by the reviewer's program](diver-yardstick/check_groups.py), [output](diver-yardstick/check_groups.txt), [made-up seas](diver-yardstick/power_groups.py), [output](diver-yardstick/power_groups.txt) · [joint moves by exact times, both species](diver-yardstick/seconds.py), [output](diver-yardstick/seconds.txt)
