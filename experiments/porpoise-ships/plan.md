@@ -186,3 +186,20 @@ The files of 2018 and 2019 were fetched after the first commit (58f5d0ab7). Thei
 | Enough comparison days | **1,278** | not counted |
 
 73 recorders, 572 dates, 102 weeks. Own curve, all three years: 1,923 visits beside the ship, 1,839, 1,764, 1,684, 1,313 and 815 in the five blocks after.
+
+## Notes of 25 December 2026, after the score
+
+Nothing above was changed. These lines make the method complete for a reader without the programs.
+
+**T-2706, classes and comparison hours in words.** This text sent the reader to the program `ships.py` for them.
+
+- *Before:* only passages with porpoises in the hour before the ship's hour. The class is made of that hour, in thirds, times the hour before it: none, up to the median, above the median. Thirds and median come from all hours with porpoises **of that recorder** (in T-2757 from all recorders together). An hour exactly on a cut falls into the lower class, in both rules.
+- *Comparison hours:* same recorder, 2 to 30 days away, at the same time of day or one hour to either side, same class. No ship and no pile driving in the hour itself or within 2 hours on either side. The two hours before and the hour after must be recorded. At least 5 different days. If there are too few, the class of the last hour alone. If still too few, the passage is left out.
+- *Expected:* the plain mean over all comparison hours, so a day with three such hours counts three times. The same holds for T-2757.
+- *Weeks* are blocks of seven days that begin on a Thursday, as the program counts from 1 January 1970.
+
+**The published fall was misread above.** "Up to 35% less with ships at 2 km" is a fall from 37 to 2% of the hours, 35 points. It belongs to 9.8 ship minutes per square kilometre in the hour, about 13 ships at once within 5 km, and not to one ship.
+
+**When a rule "misses" a reaction.** @DenisSergeevitch [pointed out](https://github.com/DenisSergeevitch/whales2human/pull/2794#pullrequestreview-6502930770) that the decision above asks only for a loss while the ship is there, while both rules score the hours after. The scores had already been run when he wrote, so this is no change made before the score. The [result page](../../theories/failed/porpoise-ships.md#changed-after-review) gives the meaning to use in a later test.
+
+**The trials of 2017 were run again** on the tables without recorder 108 ([new](results/trials_2017.txt), [as quoted above](results/trials_2017_first.txt)). The rule trials for 2018 and 2019 ran after the score, first with 60 sets ([kept](results/trials_2018_2019_first.txt)), then with 200 ([new](results/trials_2018_2019.txt)).
