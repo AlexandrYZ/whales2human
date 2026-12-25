@@ -64,11 +64,31 @@ def margin(t, labels, delays):
     return max(min(b)-max(a),min(a)-max(b)), abs(np.median(a)-np.median(b))
 
 
+def alternatives(t, h, delays):
+    """Fractions among competing complete partitions, averaging within a pair."""
+    labels = run.words(len(t))[0]
+    events = np.array([delays.get(x, np.nan) for x in t])
+    feasible = np.array(t)[np.argmax(labels,axis=1)]-t[0] < 150000
+    feasible &= (labels != h).any(axis=1)
+    for side in (0,1):
+        feasible &= ((labels == side) & np.isfinite(events)).sum(axis=1) >= 3
+    labels = labels[feasible]
+    if not len(labels):
+        return [(0, 0, 0)]*2
+    a,b = [np.where(labels == i, events, np.nan) for i in (0,1)]
+    edge = np.maximum(np.nanmin(b,1)-np.nanmax(a,1), np.nanmin(a,1)-np.nanmax(b,1))
+    med = np.abs(np.nanmedian(a,1)-np.nanmedian(b,1))
+    sizes = labels.sum(axis=1)
+    keep = (sizes == sum(h)) | (sizes == len(t)-sum(h))
+    return [(len(med), int(sum(med>4)), int(sum(edge>4))),
+            (int(sum(keep)), int(sum(med[keep]>4)), int(sum(edge[keep]>4)))]
+
+
 def main(root):
     found = directions(root)
     cases = run.attempts(run.near(run.s19(root/run.CSV)[0])[2])
     support = Counter()
-    common = []
+    common, rivals = [], []
     print('lines original-class status. Each column = minimum separation / abs median difference (us)')
     print('Order supplied, local, constant, alternating. Negative minimum means interleaved delays.')
     for a,b,t,h,_,reason in cases:
@@ -88,11 +108,22 @@ def main(root):
               *['NA' if v is None else '%.3f/%.3f'%v for v in values])
         if None not in values:
             common.append(values)
+            rivals.append((a.line, len(la)+len(lb)==len(t), alternatives(t,h,la|lb)))
     print('covered', sorted(support.items()), 'common', len(common))
     arr = np.array(common)
     for gate in (0,4):
         print('all >',gate,*(arr[:,:,0] > gate).sum(axis=0))
     print('medians > 4',*(arr[:,:,1] > 4).sum(axis=0))
+
+    print('Follow-up. Wearer line, complete delays, triples: (competing, median, all), any and same sizes')
+    for line,ok,counts in rivals:
+        print(line,ok,*counts)
+    for full in (False,True):
+        for i in (0,1):
+            triples = np.array([q[i] for _,ok,q in rivals if (ok or not full) and q[i][0]])
+            rates = (triples[:,1:]/triples[:,:1]).mean(axis=0)
+            print('complete only',full,'size fixed',bool(i),'supported',len(triples),
+                  'sums',*triples.sum(axis=0),'pair means',run.ave(rates))
 
 
 if __name__ == '__main__':

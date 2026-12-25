@@ -332,3 +332,27 @@ after the scores. No revision of the initial recovery verdict.
    biological sources were present. Preserve the original table at
    T-914, including the one repeated rounded time on line 106 which
    is outside these pairs.
+
+## Final diagnostic after seeing the competing assignments
+
+On 13 usable pairs the median comparison passed on 1,865 of 2,868
+competing words, the full separation on four. On the eleven complete
+pairs the latter still passed on two alternatives. Does a *unique*
+assignment survive a second estimator? This question follows the
+M1 results. Reuse the M1 peak locations and the M2 calculation from
+[T-914](../stereo_caller_label_posthoc.py), eightfold interpolation,
+time-domain correlation, quadratic peak, correlation >=.70, no
+boundary peak. No new sound. Take only the same eligible S07 unions
+with every click measured, no separate track lengths. No partitions
+if coverage is incomplete. For each estimator sort the clicks by
+delay. A partition passes if a cut after >=3 marks with >=3 left
+has a strict adjacent delay gap >4 µs, and the two starts in time
+are <150 ms apart. Compare all such cuts with full enumeration.
+Report ambiguity and disagreement with the supplied labels. Keep
+only cases having one and the same unique partition under both
+estimators, without the supplied labels or counts. Stress a ±1 µs
+error per mark by requiring that same cut at >6 µs in both.
+No accuracy gate or new validation. This is a diagnostic for choosing
+which labels to recheck. The timing and delay controls share mark
+locations with the annotators and every sound comes from one tag.
+Stop after this check. Additional classifiers require new evidence.

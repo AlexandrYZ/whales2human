@@ -23,3 +23,21 @@ covered [('two', 16), ('unmeasured', 1)] common 13
 all > 0 12 8 2 0
 all > 4 11 7 1 0
 medians > 4 13 13 12 10
+Follow-up. Wearer line, complete delays, triples: (competing, median, all), any and same sizes
+9 False (69, 69, 1) (54, 54, 1)
+21 True (111, 111, 0) (69, 69, 0)
+32 True (111, 111, 0) (69, 69, 0)
+34 False (99, 81, 1) (69, 51, 1)
+72 True (167, 167, 0) (104, 104, 0)
+93 True (111, 111, 1) (69, 69, 0)
+95 True (111, 111, 0) (69, 69, 0)
+116 True (1001, 287, 0) (239, 75, 0)
+137 True (74, 19, 0) (44, 5, 0)
+143 True (49, 19, 0) (29, 15, 0)
+173 True (491, 491, 0) (251, 251, 0)
+184 True (237, 189, 0) (69, 69, 0)
+190 True (237, 99, 1) (69, 39, 0)
+complete only False size fixed False supported 13 sums 2868 1865 4 pair means 0.76651 0.00291
+complete only False size fixed True supported 13 sums 1204 939 2 pair means 0.78839 0.00254
+complete only True size fixed False supported 11 sums 2700 1715 2 pair means 0.74058 0.00120
+complete only True size fixed True supported 11 sums 1081 834 0 pair means 0.77363 0.00000
