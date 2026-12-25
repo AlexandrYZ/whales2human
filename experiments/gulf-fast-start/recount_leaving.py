@@ -4,6 +4,7 @@
     python3 recount_leaving.py KEEP leaving.csv around.csv
 """
 import csv, pathlib, sys
+from multiprocessing import Pool
 import numpy as np
 
 STEP = 12 / (197368 / 4)                      # s
@@ -52,18 +53,24 @@ def chance(cases):
     seen = sum(y for y, _ in cases); return seen, len(cases), round(sum(p for _, p in cases), 2), round(float(P[seen:].sum()), 4)
 
 
+def read(job): f, H = job; y = np.load(f); return whales(y["L"], y["t"], y["s"].astype("f8"), H, float(y["before"])), y["t"]
+
+
 def main(keep, votes, around):
     depth = {r["deployment"]: float(r["depth_m"]) for r in csv.DictReader(open(pathlib.Path(__file__).with_name("deployments.csv")))} | {"dep01_s6": 685.}; files = {}
     for f in pathlib.Path(keep).glob("*.npz"): d, c, b = f.stem.rsplit("_", 2); files.setdefault((d, b), []).append((float(c), f))
     calls = {f"{r['file']}@{float(r['start']):.4f}": float(r["clock"]) + sum(map(float, r["gaps"].split())) / 2e3 for r in csv.DictReader(open(pathlib.Path(votes).with_name("calls.csv")))}
 
-    def again(r, b): c, f = min(files[r["deployment"], b], key=lambda x: abs(x[0] - calls[r["call"]])); y = np.load(f); assert abs(c - calls[r["call"]]) < .01; return whales(y["L"], y["t"], y["s"].astype("f8"), depth[r["deployment"]] - 10, float(y["before"])), y["t"]
+    def again(rows, b):
+        jobs = []
+        for r in rows: c, f = min(files[r["deployment"], b], key=lambda x: abs(x[0] - calls[r["call"]])); assert abs(c - calls[r["call"]]) < .01; jobs.append((f, depth[r["deployment"]] - 10))
+        with Pool(4) as p: return zip(rows, p.map(read, jobs, chunksize=1))
 
     same = lambda a, b: sum(any(abs(x - y) <= 30 for y in b) for x in a); one = two = both = 0; yes = {"fast": [0, 0], "slower": [0, 0]}
-    for r in csv.DictReader(open(votes)): mine, _ = again(r, "300"); first = [float(x) for x in r["at"].split()]; one += len(first); two += len(mine); both += same(first, mine); yes[r["kind"]][0] += any(-240 <= x < 120 for x in mine); yes[r["kind"]][1] += 1
+    for r, (mine, _) in again(list(csv.DictReader(open(votes))), "300"): first = [float(x) for x in r["at"].split()]; one += len(first); two += len(mine); both += same(first, mine); yes[r["kind"]][0] += any(-240 <= x < 120 for x in mine); yes[r["kind"]][1] += 1
     print(f"second count: a whale leaves the surface around {yes['fast'][0]} of {yes['fast'][1]} fast and {yes['slower'][0]} of {yes['slower'][1]} slower votes; whales found by the first program {one}, by this one {two}, by both {both}"); one = two = both = 0; far, close = [], []
-    for r in csv.DictReader(open(around)):
-        mine, t = again(r, "4080"); first = [float(x) for x in r["at"].split()]; one += len(first); two += len(mine); both += same(first, mine); W = {}
+    for r, (mine, t) in again(list(csv.DictReader(open(around))), "4080"):
+        first = [float(x) for x in r["at"].split()]; one += len(first); two += len(mine); both += same(first, mine); W = {}
         for k in range(-9, 10):
             a = 4080 - 240 + 360 * k; heard = np.unique(t[(t >= a) & (t < a + 600)] // 5)
             if len(heard) >= 60: W[k] = any(-240 + 360 * k <= x < 120 + 360 * k for x in mine)
