@@ -2672,6 +2672,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-25 | @ponikarovskii with Claude Code · [#2762](https://github.com/DenisSergeevitch/whales2human/pull/2762) | [T-2762 · W01 on whole Watkins tapes](experiments/watkins-masters/README.md) | [S1818M](#s1818m-watkins-master-tapes): 87 channel files of 22 tapes from 12 dates, [SHA-256](experiments/watkins-masters/inputs.sha256). Clicks were detected and given to sources by arrival delay, the first nine clicks of each train were read to count openings for [W01](discoveries/closing.md), and the offset between hydrophones was measured. Published: click times, delays, source numbers, levels, counts and clock offsets. [S01](#s01-dominica-dialogues) reused with the reader of [#1680](https://github.com/DenisSergeevitch/whales2human/pull/1680) to check the scorer on W01's own table. No sound, clip or catalogue text included. |
 | 2026-12-25 | @lari4 with Claude Code · [#2796](https://github.com/DenisSergeevitch/whales2human/pull/2796) | [T-2796 · Guide numbers](tools/guide-numbers.md) | No external material and no recordings. Reads the five question guides and the 135 files of this repository that they link, at `6b00e8d6d`. The lookup follows `experiments/listener-summary/count.py` of [#2703](https://github.com/DenisSergeevitch/whales2human/pull/2703) by @AndreyBobrov. Earlier lookups of numbers: [T-2244](experiments/discovery-numbers/README.md) by @makifag ([#2244](https://github.com/DenisSergeevitch/whales2human/pull/2244)), which sets discovery pages beside what their commands print and already measures how often an altered number is still found, and [T-2625](experiments/stale-quotes/README.md) ([#2625](https://github.com/DenisSergeevitch/whales2human/pull/2625)), which searches quotes for numbers that the quoted page has dropped. This tool sets a guide beside the pages it links, so the open track of T-2244 stays open. No source rows published. |
 | 2026-12-25 | @NikitaZhidkov · [#2854](https://github.com/DenisSergeevitch/whales2human/pull/2854) | [T-2854 When the moon rises](theories/failed/moonrise.md) | New [S2854C](#s2854c-toothed-whales-at-eleven-atlantic-recorders): clicks per 5 minutes of sperm whales, common and Risso's dolphins and pilot whales at 11 Atlantic recorders. New [S2854G](#s2854g-dolphins-at-the-three-gulf-recorders): clicks of dolphins at three Gulf recorders. Reuse Hildebrand [S397G](#s397g-gulf-click-classes): all 218 files of sperm whale counts, earlier uses are listed there. New [S2854H](#s2854h-rises-and-sets-of-the-moon): times of the moon, to check our formula. New [S2854L](#s2854l-whale-sounds-and-the-moon), read for their results. [SHA-256](experiments/moonrise/inputs.sha256) checked. Published: counts, ranges and a table of [7,974 cases](experiments/moonrise/results/cases.csv) with shares worked out by us, no rows of the archives. No sound. |
+| 2026-12-25 | @AlexandrYZ · [#2873](https://github.com/DenisSergeevitch/whales2human/pull/2873) | [T-2873 · Peak spacing](theories/failed/peak-spacing.md) | [S2873D](#s2873d-dclde-2018-recordings) pairs 92 excerpts on 46 dates using five HF evaluation tables. Reuse [S2107C](#s2107c-california-click-bandwidth) for two California pulse shapes and two HF labels. Compare planted detections at two spacings. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -11354,6 +11355,35 @@ For [T-2747](theories/failed/orca-overlap.md), accessed 24 December 2026. Every 
 - **Used in** [T-2794](theories/failed/porpoise-ships.md). Another species and place than every sperm whale source here, so not in the [encounter register](tools/encounter-register.md).
 
 **Cited in T-2794 or its plan, no data used.** Aude Benhemma-Le Gall, Paul Thompson, Nathan Merchant and Isla Graham (2023), [Vessel noise prior to pile driving at offshore windfarm sites deters harbour porpoises from potential injury zones](https://doi.org/10.1016/j.eiar.2023.107271), *Environmental Impact Assessment Review* 103, 107271. Caitlin K. Frankish, Alexander M. von Benda-Beckmann, Jonas Teilmann, Jakob Tougaard, Rune Dietz, Signe Sveegaard, Bas Binnerts, Christ A. F. de Jong and Jacob Nabe-Nielsen (2023), [Ship noise causes tagged harbour porpoises to change direction or dive deeper](https://doi.org/10.1016/j.marpolbul.2023.115755), *Marine Pollution Bulletin* 197, 115755. Rémi Pigeault, Andreas Ruser, Nadya C. Ramírez-Martínez, Steve C. V. Geelhoed, Jan Haelters, Dominik A. Nachtsheim, Tobias Schaffeld, Signe Sveegaard, Ursula Siebert and Anita Gilles (2024), [Maritime traffic alters distribution of the harbour porpoise in the North Sea](https://doi.org/10.1016/j.marpolbul.2024.116925), *Marine Pollution Bulletin* 208, 116925, read for the 8 to 20 minutes until porpoises return, which it takes from Goodwin 2007, Oakley et al. 2017 and Roberts et al. 2019. Paul M. Thompson, Kate L. Brookes, Isla M. Graham, Tim R. Barton, Keith Needham, Gareth Bradbury and Nathan D. Merchant (2013), [Short-term disturbance by a commercial two-dimensional seismic survey does not lead to long-term displacement of harbour porpoises](https://doi.org/10.1098/rspb.2013.2001), *Proceedings of the Royal Society B* 280, 20132001. Jeroen Hubert, Benoît Bergès, Clea Parcerisas, Elisabeth Debusschere, Joost A. C. de Bruijn, Jozefien M. Demuynck, Carlota Muñiz and Hans Slabbekoorn (2026), [Echosounders for fish detection disturb harbour porpoises](https://doi.org/10.1016/j.envpol.2025.127569), *Environmental Pollution* 391, 127569.
+
+## S2873D DCLDE 2018 recordings
+
+**Scripps Institution of Oceanography** (2023).
+[DCLDE 2018 Datasets](https://doi.org/10.25921/400a-tf35).
+NOAA National Centers for Environmental Information, accessed 25 December
+2026. Citation year follows the [NCEI metadata](https://data.noaa.gov/waf/NOAA/NESDIS/NGDC/MGG/passive_acoustic/iso/xml/DCLDE_2018.xml)
+(DataCite lists 2025). Credit the Scripps HARP field teams, Simone
+Baumann-Pickering and Kait Frasier, and the [DCLDE workshop](https://sabiod.lis-lab.fr/DCLDE/challenge.html)
+analysts for encounter labels. Public access under NCEI attribution,
+distribution and liability terms. No separate audio license identified.
+No audio or annotation rows redistributed.
+
+[T-2873](theories/failed/peak-spacing.md) uses the 200 kHz mono HF
+recordings at HAT-A, GofMX-DT, JAX-D, WAT-NC and WAT-HZ in 2014–15.
+From each of [92 files](experiments/peak-spacing/files.csv) read
+the first 30 s. [Five HF evaluation CSVs](experiments/peak-spacing/labels.sha256)
+supply encounter classes and boundaries. [S1425D](#s1425d-open-data-scout-screen-2026-12-22)
+previously screened the labels. GofMX-DT may share sound with
+[S2164F](#s2164f-gulf-clicks-one-by-one) and [S397G](#s397g-gulf-click-classes).
+Treat all views of these dates together.
+
+Add a windowed 10 ms waveform from each of two reused
+[S2107C](#s2107c-california-click-bandwidth) Pm intervals, one per panel.
+The first 120 s of SOCAL-R on 10 November 2009 and DCPP-C on 6 February
+2013 supply the shapes. Verify those labels in the two HF development
+tables above. [SHA-256](experiments/peak-spacing/prefixes.sha256) covers
+the first 16 MiB per test file and 64 MiB per donor, relative to the
+[NOAA public bucket](https://storage.googleapis.com/noaa-passive-bioacoustic/).
 
 ## S2854C Toothed whales at eleven Atlantic recorders
 
