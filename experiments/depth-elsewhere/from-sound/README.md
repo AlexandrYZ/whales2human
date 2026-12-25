@@ -13,6 +13,8 @@
 
 By both scores our plain correlation is well below that of the table. It is a recalculation of known recordings: no new evidence about whales.
 
+**A limit found later the same day, exploratory.** Held against the new table of whales in [#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986) by @lemonleks: 640 of our 1,038 pairs come from recordings in which that table follows nobody. In the recordings in which it follows a whale our fixed score is −0.02 (−0.15 to 0.14), less strangers −0.14 (−0.36 to 0.40), on 167 of our 465 whales, 17 and 6 days. The table of the page keeps +0.48 (0.25 to 0.60) in its recordings of that kind (123 pairs, 22 days), less strangers +0.22 (−0.15 to 0.37; 46 pairs, 9 days). So our own confirmation rests mostly on whales that a stricter finder does not follow. `check.py` does not recalculate these numbers.
+
 **What was asked.** Does a program written from the text of [the page](../../../discoveries/shared-depth-elsewhere.md) by @abarsegov find the same whales at the same bearing, distance and depth, and do its own depths give the same answer?
 
 ## Run it
