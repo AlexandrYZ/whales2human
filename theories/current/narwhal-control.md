@@ -21,7 +21,7 @@ Pages here say that sperm whales did not go quiet after a ship, after pilot whal
 
 **The known reaction.** [Tervo and others (2021)](https://doi.org/10.1098/rsbl.2021.0220) put tags on six narwhals off East Greenland and sent a ship with air guns past them. They counted **buzzes**, the fast runs of clicks with which a whale closes in on prey. Buzzing was halved at 12 km from the ship and gone at 7 to 8 km.
 
-**The rules.** We took every rule of the project that asks for such a loss, did not find it, and needs only event times and counts. The programs run as committed. Three things were changed by a rule written down before: comparison days (these records last 4 to 8 days), the unit that is drawn again (7 periods with a ship in place of weeks), and the event (ship in sight and within 12 km). The [plan](../../experiments/narwhal-control/plan.md#which-rules-and-why) lists the rules left out and why.
+**The rules.** We took the rules we found that ask for such a loss, did not find it, need only event times and counts, and have no later version. The programs run as committed. Three things were changed by a rule written down before: comparison days (these records last 4 to 8 days), the unit that is drawn again (7 periods with a ship in place of weeks), and the event (ship in sight and within 12 km). The [plan](../../experiments/narwhal-control/plan.md#which-rules-and-why) lists the rules left out and why.
 
 ## Is the loss in our tables?
 
