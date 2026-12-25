@@ -7,7 +7,7 @@ from fractions import Fraction as F
 from functools import cache
 from itertools import accumulate, combinations, permutations, product
 from pathlib import Path
-import sys
+import argparse
 
 DIGEST = "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2"
 SLACK = F(1, 500)
@@ -169,6 +169,7 @@ def recount(a, b, all_a, all_b):
     result = Counter()
     chosen, local_pairs, qualified_pairs = set(), set(), set()
     crossings = []
+    comparisons = []
     for x, y, i, j in local_patterns(a):
         result["local_ordinals"] += 1
         local_pairs.add((x[0], y[0]))
@@ -201,6 +202,7 @@ def recount(a, b, all_a, all_b):
             qualified_pairs.add((x[0], y[0]))
             result["eligible"] += 1
             da, db = y[2][j] - x[2][i], v[2][j] - u[2][i]
+            comparisons.append((i + 1, j + 1, da, db))
             if da * db < 0:
                 crossings.append(min(abs(da), abs(db)))
             for budget in (F(1, 2000), SLACK, F(1, 250)):
@@ -216,25 +218,48 @@ def recount(a, b, all_a, all_b):
                         result["survivors"] += 1
     result.update(local_pairs=len(local_pairs), one_view=len(local_pairs - qualified_pairs),
                   quartets=len(chosen), nominal_cross=len(crossings))
-    return result, crossings
+    return result, crossings, comparisons
 
 
-def main(path):
+def sensitivity(comparisons):
+    # A keeps its sign. Solve the strict budget inequality for the shift on B.
+    print("POST HOC fixed comparisons", len(comparisons))
+    print("Both tested ordinals within 1–5:", sum(i <= 5 and j <= 5 for i, j, _, _ in comparisons))
+    absolute = sorted(abs(a) for _, _, a, _ in comparisons)
+    middle = (absolute[(len(absolute) - 1) // 2] + absolute[len(absolute) // 2]) / 2
+    print("Median absolute tag-A separation (ms):", float(middle * 1000))
+    for ms in (0, -5, 5, -10, 10, -20, 20, -50, 50):
+        shift = F(ms, 1000)
+        count = sum((a > SLACK and shift < -SLACK - b)
+                    or (a < -SLACK and shift > SLACK - b)
+                    for _, _, a, b in comparisons)
+        print(f"Shift {ms:+} ms: {count}/{len(comparisons)}")
+
+
+def main(path, posthoc):
     rows, all_rows = read(path)
     total = Counter()
     crossings = []
+    comparisons = []
     for day in DAYS:
         a, b = day + "a", day + "b"
-        counts, margins = recount(rows[a], rows[b], all_rows[a], all_rows[b])
+        counts, margins, cases = recount(rows[a], rows[b], all_rows[a], all_rows[b])
         print(day, dict(sorted(counts.items())))
         total.update(counts)
         crossings.extend(margins)
+        comparisons.extend(cases)
     print("TOTAL", dict(sorted(total.items())))
     if crossings:
         print("Smaller nominal crossing margins (ms):",
               [float(1000 * margin) for margin in sorted(crossings)])
     print("Independent recount completed")
+    if posthoc:
+        sensitivity(comparisons)
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("dialogue", type=Path)
+    parser.add_argument("--posthoc", action="store_true", help="shift tag B after selection")
+    config = parser.parse_args()
+    main(config.dialogue, config.posthoc)

@@ -9,6 +9,7 @@ from decimal import Decimal, InvalidOperation
 from functools import cache
 from itertools import combinations, product
 from pathlib import Path
+from statistics import median
 
 DIGEST = "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2"
 DAYS = ("sw119", "sw090", "sw091")
@@ -312,16 +313,30 @@ def audit_day(rows_a, rows_b, day):
     return report, cases
 
 
-def run(path, details):
+def sensitivity(cases):
+    gaps = [(Decimal(case[3]), Decimal(case[4])) for case in cases]
+    print("POST HOC fixed comparisons", len(cases))
+    print("Both tested ordinals within 1–5:", sum(max(case[1:3]) <= 5 for case in cases))
+    print("Median absolute tag-A separation (ms):", median(abs(a) for a, _ in gaps) * 1000)
+    for shift_ms in (0, -5, 5, -10, 10, -20, 20, -50, 50):
+        shift = Decimal(shift_ms) / 1000
+        count = sum(sign_class(a, b + shift, TOL) == "cross" for a, b in gaps)
+        print(f"Shift {shift_ms:+} ms: {count}/{len(gaps)}")
+
+
+def run(path, details, posthoc):
     synthetic()
     calls, coverage = read_calls(path)
     reports = {}
+    eligible_cases = []
     for day in DAYS:
         for suffix in ("a", "b"):
             tag = day + suffix
             print(tag, dict(sorted(coverage[tag].items())))
         reports[day], cases = audit_day(calls[day + "a"], calls[day + "b"], day)
         print(day, dict(sorted(reports[day].items())))
+        if posthoc:
+            eligible_cases.extend(cases)
         if details:
             for case in cases:
                 print(day, case)
@@ -334,11 +349,14 @@ def run(path, details):
               "survivors", retained["survivors"])
     print("VERDICT", "witness" if total["survivors"] else
           "prediction fails" if total["eligible"] else "coverage stop")
+    if posthoc:
+        sensitivity(eligible_cases)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dialogue", type=Path)
     parser.add_argument("--details", action="store_true", help="print private source locators")
+    parser.add_argument("--posthoc", action="store_true", help="shift tag B after selection")
     config = parser.parse_args()
-    run(config.dialogue, config.details)
+    run(config.dialogue, config.details, config.posthoc)
