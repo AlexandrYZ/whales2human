@@ -67,8 +67,8 @@ As in [T-1079](plan.md), sort by start, drop starts less than 10 ms after the pr
 start and take the end as start plus all 40 intervals, blanks zero. Role 1 or focal 1.0 is
 the wearer's own. A start gap >60 s separates exchanges. Only other codas with both complete
 forecasts enter the primary comparison. Use floor for both window ends and exclude the
-right endpoint. No window may start before zero or finish after the last sample deeper
-than 5 m. Require finite movement and history and ≥5 usable other codas per exchange.
+right endpoint. No window may start before zero or finish after the end of the last sample deeper
+than 5 m, i.e. (last such zero-based index + 1) / fs. Require finite movement and history and ≥5 usable other codas per exchange.
 Take the tag with the most usable codas per date, breaking ties alphabetically.
 The original [date and tag list](output.txt) applies unchanged. This checks the effect of
 the filter alone. It does not correct the known caller-label and attachment uncertainties
@@ -118,7 +118,10 @@ The [calibration](cut_calibration.txt) uses default_rng(1), 1,000 rotations per 
 Shift the sensor clock by −60 to −6 then +6 to +60 minutes in steps of three,
 selecting afresh each time. One of 38 reaches .05. None passes all three steps.
 Then rotate the movement and history together by a random nonzero step per exchange.
-Draw one sign per coda kind per trial. Start the push one second after each other coda ends.
+Within a trial visit the after view first, then the earlier control, in date order within each.
+For each tag visit all other codas in order of end time (NumPy argsort). Draw a sign
+from (−1, +1) for every occurrence, including repeats. Use only the first sign drawn per
+kind across both views and all dates in that trial. Start the push one second after each other coda ends.
 It lasts until the next push or 30 seconds, whichever comes first, or adds for 20 seconds
 in the lasting version. Apply its window mean to both the movement and its history.
 Run 50 trials in each of the 16 conditions, in file order.
