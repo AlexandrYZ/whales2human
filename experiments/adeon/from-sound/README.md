@@ -2,10 +2,12 @@
 
 A second program for the positions behind [side by side](../../../discoveries/side-by-side.md) and [shared depth](../../../discoveries/shared-depth.md), both by @abarsegov. It starts from the same 345 recordings of the lander AMAR705 ([list with SHA-256](../test-files.csv)), those in which the first program had found whales. No new recordings. @GusevV1987 with Claude Code (Claude Opus 5.6), 25 December 2026.
 
+Rank and same-minute depth come back on the second program's full set of whales. On pairs both programs have, the depth is +0.26 (0.08 to 0.53) and its widened interval includes 0 (-0.06 to 0.75). Agreement of the rank pair by pair was not shown.
+
 - [`plan.md`](plan.md): the plan, frozen at 15:12:04 UTC before the score, with every change and its time. It was frozen by checksum in a private folder; nobody outside saw it before the score. Only its links were changed afterwards, to fit this folder. The `critic.md` it names is a private note: what that reader found before the score, and what was changed for it, stands in the plan.
 - **Two notes to the plan, made after the score.** It says only "one velocity" for the course; the full rule is [below](#the-rule-for-the-course). And it says "as on the page" for the depth with range removed, but `score.py` does it [in another way](#range-removed).
 - [`outputs/first.txt`](outputs/first.txt), `first.json`: the first output, 15:12:09 UTC.
-- [`outputs/gate-1.txt`](outputs/gate-1.txt), [`gate-2.txt`](outputs/gate-2.txt), [`gate-2-first-run.txt`](outputs/gate-2-first-run.txt): false whales, and the made-up seasons.
+- [`outputs/gate-1.txt`](outputs/gate-1.txt), [`gate-2.txt`](outputs/gate-2.txt), [`gate-2-first-run.txt`](outputs/gate-2-first-run.txt): false whales, and the made-up seasons. Three worlds beside no order and a planted rank (upright wrong by 2 degrees, motion that lasts an hour, whales in line) met their planned means. One limit for the planted rank was missed, see the plan.
 - [`outputs/check.txt`](outputs/check.txt): everything `check.py` prints.
 - [`outputs/split.txt`](outputs/split.txt): after the score, looks for one whale split in two (`sound/split.py`). Two halves of one whale cannot click within 0.15 s of each other. The count finds 93 to 100% of whales split on purpose, and calls 13 of 1,033 real pairs split.
 
@@ -15,7 +17,7 @@ A second program for the positions behind [side by side](../../../discoveries/si
 
 | Part | What it prints |
 | --- | --- |
-| `score` | every planned row for the scored positions, by `final.py`, and whether it equals the first output |
+| `score` | every planned row for the scored positions, by `final.py`, and whether it equals the first output. By nights, and once as "dates as on the pages" |
 | `course` | after the score: the same rank with plain least squares for the course |
 | `other` | upright fitted for seven parts of the season, echo height within 3 degrees, bent sound paths, also for the same whales and minutes; after the score: right-angled array |
 | `days` | after the score: without the days marked `other` in open [#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986) by @lemonleks, on our positions and on the published ones |
@@ -58,6 +60,6 @@ Noted after the score, on 25 December 2026. The page takes out of every depth wh
 
 ## What both programs share
 
-The choice of recordings, sound at 1,500 m/s on straight paths, the lander at 868 m, a band of about 2 to 7.6 kHz, pairs at least 5 degrees apart, the rule that a pair repeating a quarter of its clicks within 4 ms is one whale, and the rule for the course. An error there would be in both. That straight paths make far whales look too shallow was shown by @abarsegov in [`rays.py`](../rays.py) ([output](../rays.txt), [T-1977](../../../theories/current/tide-depth.md)). The definitions of the two scores come from @abarsegov's plans and from `strangers.py`, `others.py` and `same_range.py`, read before the score, like `rank.py`. The programs that turn sound into positions (`lander.py`, `scan.py`, `heading.py`, `formation.py`, `neighbours.py`, `vertical.py`) were opened only after it. But our tracker grew out of an earlier one of ours, for which `lander.py` had been read after its own first score.
+The choice of recordings, sound at 1,500 m/s on straight paths, the lander at 868 m, nearly the same band for the clicks (2 to 7.6 kHz in `lander.py`, 2 to 7.5 kHz here), pairs at least 5 degrees apart, the rule that a pair repeating a quarter of its clicks within 4 ms is one whale, and the rule for the course. An error there would be in both. That straight paths make far whales look too shallow was shown by @abarsegov in [`rays.py`](../rays.py) ([output](../rays.txt), [T-1977](../../../theories/current/tide-depth.md)). The definitions of the two scores come from @abarsegov's plans and from `strangers.py`, `others.py` and `same_range.py`, read before the score, like `rank.py`. The programs that turn sound into positions (`lander.py`, `scan.py`, `heading.py`, `formation.py`, `neighbours.py`, `vertical.py`) were opened only after it. But our tracker grew out of an earlier one of ours, for which `lander.py` had been read after its own first score.
 
 Sound: University of New Hampshire, JASCO Applied Sciences, the ADEON team and NOAA NCEI, [SADEON](../../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive). No sound is included.

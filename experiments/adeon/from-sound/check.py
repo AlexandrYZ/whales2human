@@ -2,7 +2,7 @@
 usage, in experiments/adeon/from-sound: python3 check.py [score|course|other|days|same|alike|two|draws]   without a word: all, about half a minute"""
 import os,sys,json; import numpy as np,pandas as pd,score,widen,final,tables
 os.chdir(os.path.dirname(os.path.abspath(__file__))); A,B,C=score.HOW
-# days of BLE2019-705 with kind = other in days.csv of open #2986 (@lemonleks), head 244d303a8
+# days of BLE2019-705 with kind = other in days.csv of open #2986 (@lemonleks), head 244d303a8; the same 12 days at ee9ae5120
 OTHER='20191215 20200129 20200312 20200314 20200315 20200317 20200407 20200411 20200503 20200520 20200708 20200814'.split()
 def head(t): print('\n== '+t,flush=True)
 def depth(D,label=''): return final.shared(D,label)
@@ -39,7 +39,7 @@ def other():
 def theirs(E,Z,label):
     o=score.shared(E,mins=Z); g=np.isfinite(o['met']); w=np.ones(o['n']); [final.say(label+'depth, '+n,o[m],o['day'],w) for n,m in (('same minute','real'),('range removed','free'))]; page_way(E,label,Z); [final.say(label+'depth, '+m,o[m],o['day'][g],w[g]) for m in ('strangers','less')]
 def days():
-    head('After the first score: without the days that open #2986 marks as `other`, most likely pilot whales')
+    head('After the first score: without the days marked `other` in open #2986 by @lemonleks')
     for s in ('base','guide'):
         D=tables.load('tables/'+s); m=[d['date'][3:] in OTHER for d in D]; print('\n'+s+':',len({d['date'] for d,k in zip(D,m) if k}),'marked dates with whales,',sum(m),'recordings'); E=[d for d,k in zip(D,m) if not k]; O=[d for d,k in zip(D,m) if k]; R=score.rows(D); print('  pair-minutes on marked days',sum(m[r[0]] for r in R),'of',len(R)); R,G=final.rank(E,s+' without, ',parts=('real','less')); 
         for h in (A,C): final.random_courses(E,R,h,G[h]['real']['value'])

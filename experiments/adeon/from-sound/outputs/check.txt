@@ -156,7 +156,7 @@ bent paths, same whales and minutes, depth, same minute            +0.345 (+0.19
 bent paths, same whales and minutes, depth, strangers              +0.209 (+0.128, +0.335) widened x1.69 (+0.072, +0.422) | 4215 on 24 days, worth 6.8, 0 below 0, largest ble20200706 23% 
 bent paths, same whales and minutes, depth, less                   +0.135 (-0.041, +0.327) widened x1.69 (-0.162, +0.459) | 4215 on 24 days, worth 6.8, 9 below 0, largest ble20200706 23% 
 
-== After the first score: without the days that open #2986 marks as `other`, most likely pilot whales
+== After the first score: without the days marked `other` in open #2986 by @lemonleks
 
 base: 7 marked dates with whales, 32 recordings
   pair-minutes on marked days 856 of 1438
