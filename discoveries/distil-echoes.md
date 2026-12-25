@@ -45,7 +45,7 @@ Whoever listens at the sea floor and does not think of echoes makes three mistak
 
 **The line of one in three is not beyond doubt.** The pairs come from 24 recordings, but from 14 days only. Drawn by days the limits are 38 to 80. Widened for so few days, as @cheack and @abarsegov do in [#2716](https://github.com/DenisSergeevitch/whales2human/pull/2716) and [#2969](https://github.com/DenisSergeevitch/whales2human/pull/2969), they are 28 to 92 ([days.txt](../experiments/distil-echoes/days.txt)). That echoes are among these pairs at all does not hang on it, for by chance there would be none.
 
-- **18 are a call and its echo.** Every click comes back at one lag, 4 to 47 ms later. In 6 of them the echo came off the sea surface for sure, because it is too late or too loud for the ground. The other 12 can be either.
+- **18 are a call and its echo.** Every click comes back at one lag, 4 to 47 ms later. In 6 of them the echo cannot come off the ground, because it is too late or too loud for that. The sea surface is its likely way, but which way a single echo took is an open question ([T-2800](../theories/current/echo-direction.md)). The other 12 can be either.
 - **One is no echo.** The finder had listed the same call twice, with one click more or less. Without this pair it is 18 of 33 (38 to 73 of 100).
 - **13 are two whales,** each with its own rhythm. One more pair is there only because of an echo: the same two whales, once with the call and once with its echo. In the last one four of six clicks stand at one lag. That may be an echo that the finder cut wrongly.
 - **The 4 that do not overlap** are one call after the end of another.
@@ -86,7 +86,7 @@ The second pulse inside a click tells the length of a whale. Nobody has measured
 
 Sea water swallows high tones, more on a longer way. So the water is the judge. **Rule 3, held.** With the surface echo alone, and every whale taken to be 430 m deep, the high tones fade with the distance, −.77 (−.82 to −.70). −1 would be perfect order, the plan asked for the whole interval below −.5.
 
-**It is right in km too, as far as the water can judge.** Up to 2 km the tones fall by 4.8 dB per km (3.9 to 5.6), and sea water takes 4.9 to 5.4 ([scale.py](../experiments/distil-echoes/scale.py), written after the count). Beyond 3 km the highest tones are lost in the noise, so there nothing is tested.
+**It fits the water in km too.** Up to 2 km the tones fall by 4.8 dB per km (3.9 to 5.6), and sea water takes 4.9 to 5.4 ([scale.py](../experiments/distil-echoes/scale.py), written after the count). Beyond 3 km the highest tones are lost in the noise, so there nothing is tested.
 
 **The dots off the line,** 48 of 828 by more than 6 dB:
 
@@ -161,6 +161,10 @@ A named echo can be taken out of the recording. [clean.py](../experiments/distil
 - **Read the copy of a far whale,** or leave it out by rule. That should take the rings out of the picture of the depth, and it can be tested on new hours.
 - **A model for rough ground.** Beside islands the rock should do to a click what the waves do: smear it. The equation of [T-2891](echo-and-waves.md) gives 1 to 3 ms for slopes of 15 to 25 degrees, 10 m under the microphone. So there one has to look for the energy of the copy, not for its shape. It would not mend the length. It would tell where the whale is.
 - **Who answers whom.** At one moment every whale near a microphone has its own delay of the echo. So the echo of a call can tell which whale has called, and whether the next call comes from the same one.
+
+## The recordings
+
+The hours of the Gulf and every Pacific recording with a call, 382 files of 369 GB, stand with name, size and MD5 in [recordings.csv](../experiments/distil-echoes/recordings.csv), as the public bucket gives them. No audio is copied.
 
 ## Closest results, and thanks
 
