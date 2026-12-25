@@ -1,0 +1,96 @@
+"""Sort the commands that again.py has run into classes, by the outputs on the five copies of the table.
+
+  python3 -I experiments/one-day-two-names/sort.py WORK OUT.csv        one row for each command, and the counts
+  python3 -I experiments/one-day-two-names/sort.py WORK --show PART [COPY]    the lines that differ on a copy (`one`), dates in one spelling
+
+not tested   ended in an error or too slow on the published table (the note says why)
+no table     opened neither table
+same         prints the same when each day has one name
+label only   only the spelling of a date or the order of lines moved: the same once dates are written in one way and lines are sorted
+two names    a number moves, also with the other name for the whole day (`other`), and not when the two names change places (`swap`)
+spelling     a number moves, and it moves under `swap` too: the order or the text of the names matters, for example to a seeded random draw or
+             to a program that drops names it cannot read. It may count a day twice as well: `swap` shows the size of the silly part. Read by hand
+other        a number moves under `one` alone. Read by hand
+stops        runs on the published table and stops on the corrected one
+"""
+import csv
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+sys.path.insert(0, str(Path("tools").resolve()))
+import rerun  # noqa: E402
+
+MONTH = {"מרץ": "03", "מאי": "05", "\\u05de\\u05e8\\u05e5": "03", "\\u05de\\u05d0\\u05d9": "05"}
+SIGN = r"dswp|retag|roles|codas\.csv|[Ss]19[Aa]\.csv"                   # names of S19A in the folder of inputs
+
+
+def plain_dates(run):
+    """The lines of an output, sorted, with every date in numbers."""
+    found = []
+    for name, text in sorted(rerun.texts(run).items()):
+        for word, n in MONTH.items():
+            text = text.replace(word, n)
+        text = re.sub(r"\b(\d\d)/(\d\d)/(20\d\d)\b", r"\1-\2-\3", text)
+        found += [f"[{name}] " + re.sub(r"\s+", " ", re.sub(r"-{3,}", "---", x)).strip() for x in rerun.lines(text)]
+    return sorted(found)
+
+
+def moves(work, row, name):
+    """'no', 'label', 'number', 'stops' or 'slow' for one command on one copy."""
+    if row["result"] in ("same", "not read"):
+        return "no"
+    if row["result"] == "stops":
+        return "stops"
+    if row["result"] != "differs":
+        return "slow"
+    passes = json.loads((work / "runs" / row["file"]).read_text())["passes"]
+    a, b = (plain_dates(passes[n][row["step"]]) for n in ("plain", name))
+    return "label" if a == b else "number"
+
+
+def classes(work):
+    tables = {n: {(r["program"], r["arguments"]): r for r in rerun.results(work, n)} for n in ("one", "other", "swap", "split", "nothing")}
+    for key, r in sorted(tables["one"].items()):
+        out = dict(program=key[0], arguments=key[1], page=r["page"], note=r["note"], tables=" ".join(t for t, sign in (("S19A", SIGN), ("S01", "DominicaCodas")) if re.search(sign, r["opened"])))
+        if r["result"] in ("error", "too slow", "not known"):
+            yield out | {"class": "not tested", "note": f'{r["result"]}: {r["note"]}'}
+            continue
+        if r["result"] == "not read":
+            yield out | {"class": "no table"}
+            continue
+        m = {n: moves(work, t[key], n) for n, t in tables.items() if key in t}
+        kind = {"no": "same", "label": "label only", "stops": "stops"}.get(m["one"])
+        if not kind:
+            kind = "spelling" if m["swap"] not in ("no", "label") else "two names" if m["other"] not in ("no", "label") else "other"
+        yield out | m | {"class": kind}
+
+
+def main():
+    work = Path(sys.argv[1]).resolve()
+    if sys.argv[2] == "--show":
+        copy = (sys.argv[4:] or ["one"])[0]
+        for r in rerun.results(work, copy):
+            if sys.argv[3] in r["program"] and r["result"] in ("differs", "stops"):
+                passes = json.loads((work / "runs" / r["file"]).read_text())["passes"]
+                a, b = (Counter(plain_dates(passes[n][r["step"]])) for n in ("plain", copy))
+                print("##", r["program"], r["arguments"], "|", r["page"], "|", r["result"], r["note"])
+                print("\n".join(sorted([f"- {x}" for x in (a - b).elements()] + [f"+ {x}" for x in (b - a).elements()], key=lambda x: x[2:])))
+        return
+    rows = list(classes(work))
+    with open(sys.argv[2], "w", newline="") as f:
+        w = csv.DictWriter(f, ("program", "arguments", "class", "one", "other", "swap", "split", "nothing", "tables", "note", "page"), lineterminator="\n", restval="")
+        w.writeheader()
+        w.writerows(rows)
+    print(len(rows), "commands,", len({r["program"] for r in rows}), "programs")
+    for k, n in Counter(r["class"] for r in rows).most_common():
+        print(f"{n:6} {k:12} {len({r['program'] for r in rows if r['class'] == k})} programs")
+    tested = [r for r in rows if "one" in r]
+    print("commands that move a number under `split` (they group by the text of the date):", sum(r["split"] in ("number", "stops") for r in tested))
+    print("commands that move on the same bytes:", sum(r["nothing"] != "no" for r in tested))
+
+
+if __name__ == "__main__":
+    main()

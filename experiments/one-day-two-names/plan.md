@@ -1,0 +1,100 @@
+# Plan: one day under two names. Do our results change when the dates are read right?
+
+@NikitaZhidkov with Claude (Opus 5.6) through Claude Code · 25 December 2026 · public before any program ran on a corrected table
+
+A check of our own records. It says nothing new about whales.
+
+## The question
+
+Two tables of Dominica codas (short click patterns of sperm whales) write four recording days in two ways. For a program that compares the text, one day is then two.
+
+| Day | [S19A](../../SOURCES.md#s19a-retagged-deployment), rows | written as | `DominicaCodas.csv` of [S01](../../SOURCES.md#s01-dominica-dialogues), rows | written as |
+| --- | ---: | --- | ---: | --- |
+| 2 March 2015 | 1,270 | 946 with March in Hebrew, 324 as `02-03-2015` | 1,205 | 902 with `/`, 303 with `-` |
+| 19 March 2015 | 254 | 72 and 182 | 249 | 71 and 178 |
+| 31 March 2015 | 628 | 333 and 295 | 607 | 326 and 281 |
+| 12 May 2016 | 209 | 157 and 52 | 206 | 154 and 52 |
+| All four | 2,361 of 3,933 | | 2,267 of 8,719 | |
+| Days, and names | 14 days, 18 names | | 97 days, 101 names | |
+
+This matters in two ways. "Held on N dates" comes out too high. And a test that leaves one date out keeps the other half of the same day, with the same whales, in its training part.
+
+**Which published programs count such a day twice, and does the verdict of any page change when each day has one name?**
+
+## Already known, and what is new
+
+The trap itself is known. [SOURCES.md](../../SOURCES.md#s19a-retagged-deployment) names it for S19A, [T-1290](../../theories/failed/final-gap-latency.md) fell into it and mended itself, and [T-1844](../../tools/corpus-hygiene.md) and T-1868 added a check for new work, which also reports the mixed `/` and `-` of `DominicaCodas.csv`. Several pages mended themselves in review. I searched LOG.md, SOURCES.md, DISCOVERY_REVIEWS.md and the pull requests on 25 December 2026 (main at `f5762c9fa`) and found no rerun of the older programs. Closest in kind: [T-2032](../fault-audit/README.md) and [T-2118](../compass-audit/README.md), which ran our programs again with mended depth and compass records. The runner is [T-2643](../../tools/rerun.md), unchanged.
+
+That the four days have two names in `DominicaCodas.csv` too I counted for this plan, from the date column alone.
+
+**Already seen.** The date column of both tables. The published outputs, as anyone can. While this is written, all commands run on the **published** tables and on a copy with the same bytes, to learn which of them work on this computer. No program has run on a table with another date in it, except the made-up ones of [test.py](test.py).
+
+## Which programs
+
+[again.py](again.py) picks a program if it, or a program that it imports, names or is given, holds both a name of one of the tables (`S19A`, `retag`, `dswp-2014`, `DominicaCodas`) and the word `Date`. That is 1,549 programs. 1,255 of them have 1,822 commands in our pages. 254 that can be started have no command in a page: they are not run, but listed. The rule is wide on purpose. Most of these programs never open the tables or never use the date.
+
+A program that never names `Date` could still pass the field on. As a check, 60 programs that name a table but not the field are drawn by chance (`--reads sample`, seed 8) and run too. I expect no change in them.
+
+## The copies
+
+[spell.py](spell.py) writes them. Only the text of dates differs, every other byte stays.
+
+| Copy | What it does | What it is for |
+| --- | --- | --- |
+| **one** | Every date as `02-03-2015`: one name for each day | The right reading |
+| other | The four days get the Hebrew name, or `/`, everywhere | One name again, but another. A change for the right reason shows here too |
+| swap | On the four days the two names change places | **Sham.** Still two names, and the same rows together. What moves here moves for a silly reason: the order of names in a seeded random draw, or a program that cannot read a name |
+| split | 26 March 2015, written in one way, gets a second name for the later half of its rows | **Planted fault.** Shows which programs would count a day twice |
+| nothing | The same bytes | Chance. Nothing may move |
+
+## What counts
+
+For each command, by [sort.py](sort.py), with the dates in the output brought to one spelling and its lines sorted:
+
+- **same**, or **label only** if nothing but the spelling of a date or the order of lines moves: not affected
+- **two names**: a number moves under `one` and `other` and not under `swap`
+- **spelling**: a number moves under `one` and under `swap`. Such a program may count a day twice as well. I read it and put the change under `one` beside the change under `swap`
+- **other**, **stops**: read by hand. If a program stops because it cannot read the spelling of `one`, the copy `other` takes its place
+- **not tested**: it ends in an error on the published table as well, or takes over 1 GB of memory, or is too slow. The limit is 45 seconds at first, because this computer is shared. Slow programs that open one of the tables get a second run of up to 10 minutes
+
+For each program whose number moves I open its page and give the strongest that applies:
+
+1. **Number changed.** A number moves that the page prints or could print.
+2. **Interval or p changed.** An error bar or a p value moves by a digit that the page prints.
+3. **Verdict changed.** The page's **own written rule** (a gate, a limit for p, "k of n dates") gives another answer. If the page has no rule, its headline sentence must be false with the new numbers. I do not judge whether an effect "looks" different.
+
+The program must first print the number of the page on the published table. If it does not, I say so and draw no conclusion. If `swap` alone also changes the verdict, that verdict hangs on a random draw and not on the dates. It is listed apart and does not count as a yes.
+
+## The answer
+
+- **Yes**: the verdict of at least one page changes under `one` and not under `swap`.
+- **No**: no verdict changes, and at least 80% of the programs with a command that name `Date` in quotes in their own text and open one of the tables, or stop before they can, were tested. A "no" gets the same weight as a "yes": it clears a doubt over all these pages.
+- **Undecided**: no verdict changes, but fewer were tested.
+
+If a number moves in more than 1% of the commands under `nothing`, the runner is mended first and this is written here.
+
+**Guess, before the run:** 10 to 60 programs move a number, most of them the count of dates or the third digit. The verdict of 0 to 2 pages changes. More than half of the programs that move under `split` move under `one` as well.
+
+## Can this find a fault?
+
+[test.py](test.py) runs the whole chain on a made-up table and eleven made-up programs. A planted effect: a leave-one-date-out test that prints "held" only because half of the day stays in training. It must come out as *two names*, and its twin that reads the dates right as *same*. A planted artefact: a seeded random draw over the sorted names, and a program that drops rows with a Hebrew month. Both must come out as *spelling*. All eleven are sorted right.
+
+On the real programs `split` does this job. If hardly any program moves under it, "no verdict changes" would mean only that our programs do not use the text of the date.
+
+## What it cannot show
+
+- It cannot test programs that need inputs we do not hold, mostly sound. They are listed.
+- Small tables in this repository that were made from S19A earlier stay as they are, unless the same block of commands makes them again.
+- *Same* does not show that a study is right. Only this one fault is looked for.
+- I read the programs whose output moves. The others were reviewed when they were merged; they run without network and cannot write outside their own folder.
+
+## After the run
+
+Each program with its class goes into a table here. Pages of @NikitaZhidkov get a dated correction. For all other pages the table gives page, old number and new number, and the change is left to their owners.
+
+```sh
+python3 -I experiments/one-day-two-names/test.py
+python3 -I experiments/one-day-two-names/spell.py "$D/retag.csv" "$D/DominicaCodas.csv" "$FIX"
+python3 -I experiments/one-day-two-names/again.py run "$WORK" "$D" nothing="$FIX/nothing" one="$FIX/one" other="$FIX/other" swap="$FIX/swap" split="$FIX/split" --jobs 1
+python3 -I experiments/one-day-two-names/sort.py "$WORK" programs.csv
+```
