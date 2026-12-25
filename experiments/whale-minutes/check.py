@@ -69,15 +69,15 @@ def tables():
         ]
         if d:
             print(f"  {f:24s} {len(d)} whales with both, {sum(abs(x) <= 0.1 for x in d)} within 0.1 ms")
-    print("Rows of slow clicks: the same beginning, end, number and gap")
+    print("Rows of slow clicks (with the array of #2069 our clicks give all of them, see `check.py clicks`)")
     for y in YEARS:
         every = [r for r in rows(OTHER / f"slow-listeners/{y}-bouts.csv") if r["recording"] in after]
-        keys = (("begin", 0.1), ("end", 0.1), ("clicks", 0), ("gap", 0.01))
-        n = sum(any(all(abs(float(r[k]) - float(q[k])) <= d + 1e-6 for k, d in keys) for q in slow.get(r["recording"], ())) for r in every)
         if every:
-            print(
-                f"  {y:24s} {len(every)} published, {n} found, {sum(len(v) for k, v in slow.items() if k.startswith(every[0]['recording'][:7]))} in our tables"
-            )
+            keys = (("begin", 0.1), ("end", 0.1), ("clicks", 0), ("gap", 0.01))
+            same_row = sum(any(all(abs(float(r[k]) - float(q[k])) <= d + 1e-6 for k, d in keys) for q in slow.get(r["recording"], ())) for r in every)
+            at_once = sum(any(float(q["end"]) > float(r["begin"]) and float(q["begin"]) < float(r["end"]) for q in slow.get(r["recording"], ())) for r in every)
+            here = sum(len(v) for k, v in slow.items() if k.startswith(every[0]["recording"][:7]))
+            print(f"  {y:24s} {len(every)} published, {at_once} found, {same_row} of them click for click, {here} in our tables")
     print("Depth and range")
     short = {}
     for name in minutes:
@@ -124,18 +124,35 @@ def again(job):
 
     recorder, path, array = job
     how = start_stop if recorder in YEARS else others
-    name, _, whales, events = how.recording((path, {k: np.array(v) for k, v in array.items()}))
-    return (recorder, name), (whales, [(i, int(f"{c:.0f}"), k, s) for i, c, k, s, *_ in events])
+    cal = {k: np.array(v) for k, v in array.items()}
+    name, _, whales, events = how.recording((path, cal))
+    rows_of_slow = []
+    if recorder in YEARS:
+        sys.path.append(str(OTHER / "slow-listeners"))
+        import lander
+        import slow
+
+        with np.load(path) as z:
+            c, u = lander.directions(z["d"], cal, 11.8)
+        if len(c) >= 5:
+            rows_of_slow = [(round(v[0], 1), int(v[2])) for v in slow.bouts(c[:, 0].astype(float), lander.azel(u, cal["up"])[0], c[:, 1], c[:, 9])]
+    return (recorder, name), (whales, [(i, int(f"{c:.0f}"), k, s) for i, c, k, s, *_ in events]), rows_of_slow
 
 
 def clicks(kept):
     want, count = published(), collections.defaultdict(collections.Counter)
+    bouts = collections.defaultdict(list)
+    for y in YEARS:
+        for r in rows(OTHER / f"slow-listeners/{y}-bouts.csv"):
+            bouts[y, r["recording"]].append((float(r["begin"]), int(r["clicks"])))
     arrays = json.loads((OTHER / "start-stop/array.json").read_text()) | json.loads((OTHER / "start-stop/others-array.json").read_text())
     jobs = [(p.parent.name, p, arrays[p.parent.name]) for p in sorted(pathlib.Path(kept).glob("*/*Z.npz"))]
     with multiprocessing.Pool(2) as pool:
-        for key, got in pool.imap_unordered(again, jobs, chunksize=20):
+        for key, got, slow_rows in pool.imap_unordered(again, jobs, chunksize=20):
             c = count[key[0]]
             c["recordings"] += 1
+            c["rows of slow clicks published"] += len(bouts[key])
+            c["the same rows"] += sum(any(abs(b - g) <= 0.1 and n == m for g, m in slow_rows) for b, n in bouts[key])
             if key in want:
                 c["compared"] += 1
                 c["same"] += got == want[key]
@@ -145,7 +162,22 @@ def clicks(kept):
                 c["not published"] += 1
     total = sum(count.values(), collections.Counter())
     for k, c in [*sorted(count.items()), ("all", total)]:
-        print(f"{k:12s} " + ", ".join(f"{c[n]} {n}" for n in ("recordings", "compared", "same", "starts and stops published", "the same", "not published")))
+        print(
+            f"{k:12s} "
+            + ", ".join(
+                f"{c[n]} {n}"
+                for n in (
+                    "recordings",
+                    "compared",
+                    "same",
+                    "starts and stops published",
+                    "the same",
+                    "not published",
+                    "rows of slow clicks published",
+                    "the same rows",
+                )
+            )
+        )
 
 
 if __name__ == "__main__":
