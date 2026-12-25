@@ -935,6 +935,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #225](https://github.com/DenisSergeevitch/whales2human/pull/225). No discovery changed. [Count repetition after overlap](theories/current/overlap-repeat.md) remains inconclusive. The [matching audit](theories/current/repeat-bounds.md) shows why the whole-date test needs new dates.*
 
+2026-12-25 · @mussolene [#2878](https://github.com/DenisSergeevitch/whales2human/pull/2878) · No discovery changed. [T-2878](theories/failed/masked-neighbors.md) Mean absolute error was 80.62 vs 67.30 ms across 836 windows. Exact counts 130 vs 190. Exploratory comparison only.
+
 *Reviewed 2026-12-20 in [#114](https://github.com/DenisSergeevitch/whales2human/pull/114). No discovery changed. Adding other voices increased the error when reconstructing a [missing coda](theories/failed/masked.md) on each of three transfer dates.*
 
 *Reviewed 2026-12-20 in [#36](https://github.com/DenisSergeevitch/whales2human/pull/36). No discovery changed. The [overdue-click audit](https://github.com/Bzunami/whales2human/blob/d6dc458ab6ea848bd5fa825e5218e4fe6f04c3a8/theories/current/overdue.md#two-races-against-the-clock) gives conditional upper bounds of 16.80 and 71.33 ms for extra travel plus reaction under direct paths and correct source assignments. The timer also produced a false alarm at S01 row 1297. Both hits came from one date.*
