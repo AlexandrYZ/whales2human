@@ -15,6 +15,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-3113 · Refitting the opener forecast](opener-completion-refits.md) finds that uncertain labels can reverse the apparent annotation-level gain when they enter training. The behavioral test needs new continuously recorded paired encounters. [#3113](https://github.com/DenisSergeevitch/whales2human/pull/3113)
+
 [T-2856 · Replaying the Mauritius directions](optical-times.md) recovers the measurement table and asks how another receiver could verify which arrival was picked.
 
 [T-1984 · Broken click matches](paired-dive.md) needs comparable movement histories and verified arrivals on new dives.

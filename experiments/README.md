@@ -16,6 +16,8 @@ python3 -I experiments/peak-spacing/report.py experiments/peak-spacing/slots.csv
 
 [T-2856 · Two high-pass cutoffs on the Mauritius array](optical-times/README.md) · [Arrival measurements](optical-times/audit.txt) · [Any-range check](optical-times/range.txt) · [Which part sets the direction?](optical-times/direction.md).
 
+[T-3113 · Opener completion refits](../theories/current/opener-completion-refits.md#scope-and-replay) · [Frozen plan](recheck-opener-completion-refits/plan.md). Pinned S19A CSV and T-2937 Git objects. Expect 52/8,192 negative refit gains, 0/8,192 for the fixed comparator, and independent SQL and least-squares agreement.
+
 ## Ascent vs. descent transit click-pause asymmetry across seven regions (`S429C`)
 
 [T-2960 result](../theories/current/s429c-ascent-descent-pause-asymmetry.md) · [Frozen plan](s429c-ascent-descent-pause-asymmetry/plan.md)
