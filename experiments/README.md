@@ -56255,6 +56255,28 @@ Expect `chances  191 days 20  started 0.115  expected 0.107` and `VERDICT NO`. T
 ## T-2022 · The moment or the hour
 [Report and commands](together-or-hour/README.md) · [Plan](together-or-hour/plan.md). Checked-in tables only, no audio. Expect +0.033 (−0.052 to +0.118).
 
+## T-2789 Pilot whales in the Atlantic
+
+[Result](../theories/failed/pilot-whales-atlantic.md) · [plan](pilot-whales-atlantic/plan.md) · [program](pilot-whales-atlantic/atlantic.py), its [counts](pilot-whales-atlantic/results/count.txt), [made-up visits](pilot-whales-atlantic/results/trials.txt) and [score](pilot-whales-atlantic/results/score.txt) · [after the score](pilot-whales-atlantic/after.py), [output](pilot-whales-atlantic/results/after.txt) · [second program](pilot-whales-atlantic/check.py), [output](pilot-whales-atlantic/results/check.txt) · [reviewer's recount](pilot-whales-atlantic/review_check.py), [output](pilot-whales-atlantic/results/review_check.txt) · [reviewer's check of the Gulf](pilot-whales-atlantic/review_gulf.py), [output](pilot-whales-atlantic/results/review_gulf.txt) · [small counts and "Inf"](pilot-whales-atlantic/corrections.py), [output](pilot-whales-atlantic/results/corrections.txt)
+
+Python with NumPy. Put the five CSV files of [S2789C](../SOURCES.md#s2789c-toothed-whales-at-11-atlantic-recorders) into `$T`, outside the repository, and compare them with [inputs.sha256](pilot-whales-atlantic/inputs.sha256). `$V` and `$S` are the two Gulf downloads named under S2789C and [S397G](../SOURCES.md#s397g-gulf-click-classes). No manual step.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/pilot-whales-atlantic
+V=R6.x805.000.0016.zip; S=R4.x267.180.0012.zip   # paths to the two Gulf downloads
+python3 -I $E/atlantic.py "$T" count
+python3 -I $E/atlantic.py "$T" score
+python3 -I $E/check.py "$T"
+python3 -I $E/after.py "$T"
+python3 -I $E/review_check.py "$T"
+python3 -I $E/review_gulf.py $V $S
+python3 -I $E/corrections.py "$T"
+python3 -I $E/atlantic.py "$T" trials 120 41
+```
+
+Expect `Against the Gulf's 12%: does not repeat` and `visits 923 (mirror 897) in 154 weeks. Missing -0.028 (-0.113 to +0.056)`. Fixed seeds. The made-up visits take about 50 minutes, the others seconds to ten minutes each.
+
 ## T-2923 — Two listener echo tracks after a call
 
 [Failed prediction](../theories/failed/gulf-listener-convergence.md) · [plan](gulf-listener-convergence/plan.md) · [test](gulf-listener-convergence/test.py) · [score](gulf-listener-convergence/result.json) · [independent recount](gulf-listener-convergence/recount.py) and [output](gulf-listener-convergence/recount.json) · [post-score challenge](gulf-listener-convergence/challenge.py) and [output](gulf-listener-convergence/challenge.json). Python 3.12.16/NumPy 2.3.5. Two pinned input CSVs from #2886 outside repo; check hashes in plan. `OPENBLAS_NUM_THREADS=1 python3 -I experiments/gulf-listener-convergence/test.py INPUT_DIR`; expect 58 calls, 44 lead pairs, primary −.0630430050314 ms/s, positive false. Recount and challenge same INPUT_DIR. Reused derived echo paths, no new acoustic or biological observations.
@@ -57066,6 +57088,56 @@ python3 -I $E/synthetic.py "$D" 200        # the trials of the plan, about 45 mi
 ```
 
 Expect `lift  1.43  (1.23 to 1.66)` for near, `1.23  (1.05 to 1.45)` for far and `VERDICT  width: no answer | lasting: short`. The first four take one to four minutes each. Fixed seeds, no manual step. `synthetic.py` also prints its running time, which is left out of the committed file. Only the main table's checksum is enforced by the programs.
+
+## Bryde's whales of the Panama Basin after a neighbour's call
+
+[T-2785](../theories/current/panama-quiet.md) · [plan](panama-quiet/plan.md) · list: [program](panama-quiet/panama.py), [counts](panama-quiet/counts.txt), [made-up lists](panama-quiet/made-up.txt), [output](panama-quiet/output-list.txt) · sound: [program](panama-quiet/sound.py), [tuning](panama-quiet/tune.txt), [seconds covered](panama-quiet/cover.txt), [output](panama-quiet/output-sound.txt); [invented clips](panama-quiet/fake.py), [loop](panama-quiet/made-up-sound.sh), [output](panama-quiet/made-up-sound.txt) · [second count](panama-quiet/check.py), [output](panama-quiet/check.txt) · after the score: [first](panama-quiet/after.py), [output](panama-quiet/after.txt); [second](panama-quiet/after2.py), [output](panama-quiet/after2.txt) · [reviewer's count](panama-quiet/check-review.py), [output](panama-quiet/check-review.txt) · after the review: [couples of calls](panama-quiet/after_review.py), [output](panama-quiet/after-review.txt); [other starts of the count](panama-quiet/boundary.py), [output](panama-quiet/boundary.txt). Python 3.11 or newer with numpy and scipy; `check.py` needs only the standard library. Input: [S2785P](../SOURCES.md#s2785p-brydes-whale-calls-in-the-panama-basin), kept outside this repository in `$P`, [SHA-256](panama-quiet/inputs.sha256). Put the three text files and `whale_call_labels.xlsx` of the Zenodo record into `$P` first. No manual decisions.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python3 -I experiments/panama-quiet/clips.py "$P/clips" 2015_01_26_2 2015_01_29   # 180 files, 252 MB
+python3 -I experiments/panama-quiet/panama.py counts "$P"
+python3 -I experiments/panama-quiet/panama.py made-up "$P" 300 20261225
+python3 -I experiments/panama-quiet/sound.py tune "$P"
+python3 -I experiments/panama-quiet/sound.py cover "$P"
+sh experiments/panama-quiet/made-up-sound.sh "$P" "$NEWFOLDER"                    # about 20 minutes, invented clips
+python3 -I experiments/panama-quiet/panama.py score "$P"
+python3 -I experiments/panama-quiet/sound.py score "$P"
+python3 -I experiments/panama-quiet/check.py "$P"
+python3 -I experiments/panama-quiet/after.py "$P"
+python3 -I experiments/panama-quiet/after2.py "$P"
+python3 -I experiments/panama-quiet/check-review.py "$P"
+python3 -I experiments/panama-quiet/after_review.py "$P"
+python3 -I experiments/panama-quiet/boundary.py "$P"
+```
+
+Expect `VERDICT of the list: undecided`, `0 seen, 13.1 due`, and in the sound `not listed: 1`. `after.py` counts 14 calls the list lost, `after_review.py` gives `15 counts, 8 couples of calls`, `boundary.py` `9 calls, 8.8 due` from 0 to 30 s. Fixed seeds.
+
+## T-2779 One scale
+
+[Result](../theories/current/one-scale.md) · [plan](one-scale/plan.md) · [program](one-scale/scale.py), [score](one-scale/output.txt), [cases](one-scale/counts.txt), [made-up trials](one-scale/trial.txt) · [counts of the 45 tests as scored](one-scale/whales.csv), [seven rows corrected](one-scale/corrected.csv) · [correction](one-scale/corrected.py), [output](one-scale/corrected.txt) · [second correction, without T-420](one-scale/without_420.py), [output](one-scale/without_420.txt), [what each test compares](one-scale/kinds.csv) · [after the score](one-scale/after.py), [output](one-scale/after.txt) · [second program](one-scale/check.py), [output](one-scale/check.txt) · [reviewer's own count](one-scale/review_check.py), [output](one-scale/review_check.txt) · [pages in or out](one-scale/pages.csv), [written search](one-scale/search.py), [its list](one-scale/search.txt).
+
+Python 3 with NumPy. Six commands need nothing outside the repository:
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+cd experiments/one-scale
+python3 -I scale.py count          # counts.txt
+python3 -I scale.py trial 1000     # trial.txt
+python3 -I corrected.py            # corrected.txt, half a minute
+python3 -I without_420.py          # without_420.txt, half a minute, the counts used on the page
+python3 -I check.py ../..          # check.txt, reads the pages of this checkout
+python3 -I review_check.py 4000    # review_check.txt
+```
+
+The score and the checks after it also read the [animal tables](../SOURCES.md#s2779a-animal-tables-on-one-scale), under `$IN` in the folders named in `scale.py`. `$CODE` holds the programs of the animal pages, taken with `git show` at the commits named in the [plan](one-scale/plan.md#data): `goose.py`, `penguin.py`, `ape.py` and `grunt.py` at its top, those of T-2406, T-2629 and T-2741 under `experiments/` as in the repository. The last two arguments are the committed outputs of T-2629 and T-2746.
+
+```sh
+python3 -I scale.py score "$IN" "$CODE" T2629-output.txt T2746-output.txt      # output.txt, about 2 minutes, 0.9 GB of memory
+python3 -I after.py scale.py "$IN" "$CODE" T2629-output.txt T2746-output.txt   # after.txt
+```
+
+Expect `PREDICTION 1 ... UNDECIDED`, `PREDICTION 2 ... HELD`, `PREDICTION 3 ... FAILED`, and in `corrected.txt` `half of it x3.91 11 / 24 / 27 | 10 / 23 / 27`, and in `without_420.txt` `half of the first x3.91 9 / 22 / 26`. Fixed seeds. By hand: the 45 rows of `whales.csv` were copied from their pages.
 
 ## T-2765 Penguin answer
 
