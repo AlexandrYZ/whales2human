@@ -54549,6 +54549,22 @@ python3 -I audit_2748.py ../slow-listeners                      # 5 s, a third p
 
 Expected: the test gives **-0.0124 (-0.0321 to +0.0051)** over 611 cases and "open" ([test](slow-two-ways/test.txt)); 2023 gives +0.0038 (-0.0232 to +0.0266) over 311 cases ([output](slow-two-ways/development.txt)). After the test: [output](slow-two-ways/after.txt), [third program](slow-two-ways/audit.txt). Output of the earlier versions: [1](slow-two-ways/development-v1.txt), [2](slow-two-ways/development-v2.txt), [3](slow-two-ways/development-v3.txt); [`v1_null.py`](slow-two-ways/v1_null.py) scores version 1 with no reaction.
 
+## Slow clicks and the hunting beat
+
+[T-2827](../theories/current/slow-click-beat.md) · [plan](slow-click-beat/plan.md). Does a hunting whale's beat keep step with another whale's slow clicks? Python 3.12 with numpy 2.5.5, and scipy, numba and soundfile for the sound. The score needs only the click times that are here. `$WORK` is an empty folder for the click tables, and the sound of the three seasons is about 41 GB, streamed and not kept.
+
+```sh
+cd experiments/slow-click-beat
+python3 check.py                              # made-up whales, 20 s
+python3 beat.py score 2022 2023 2024          # 20 s, the test
+python3 after_score.py                        # looked at after the test
+python3 beat.py develop 900 40                # 5 min, what the test can see
+for s in 2022 2023 2024; do python3 beat.py clicks $s "$WORK"; python3 beat.py trains $s "$WORK"; done   # from the sound, about 90 min
+WORK="$WORK" python3 second/recount.py score 2022 2023 2024   # the second program, needs the click tables
+```
+
+Expected: [score](slow-click-beat/score.txt), [second program](slow-click-beat/second/score.txt), [after the score](slow-click-beat/after_score.txt), [sensitivity](slow-click-beat/development.txt). The published sensitivity was run on the 101 recordings of 2023 that were ready then, so a new run differs a little.
+
 ## T-2620 Hunting depth and the tide, by pressure
 
 [Result](../theories/current/tide-by-pressure.md) · [plan](tide-by-pressure/plan.md) · [replay guide](tide-by-pressure/README.md). Python 3.11 or newer with NumPy and SciPy, run with 2.5.5 and 1.18.1. `$D` holds `accessory.csv.zip` and `gps.csv` of [S-GOC](../SOURCES.md#s-goc-gulf-of-california-depth-tags) and `BEHAV.csv` of [S2620B](../SOURCES.md#s2620b-bahamas-dive-records).
@@ -54806,6 +54822,24 @@ python3 after.py $C/705 geometry-amar705.json --recorder AMAR705
 ```
 
 The commands for 2017-2018 and for the ten full days are in the [notes](accepted-again/course/notes.md). Expected: [score](accepted-again/course/score-amar705.txt), [2017-2018](accepted-again/course/score-season.txt), [ten days](accepted-again/course/score-ten-days.txt), [comparison](accepted-again/course/compare.txt), [after](accepted-again/course/after.txt), [part 2](accepted-again/hour/score.txt).
+
+## T-2829 Recordings stored twice
+
+[Result](../theories/failed/stored-twice.md) · [plan](stored-twice/plan.md) · [program](stored-twice/search.py), [output](stored-twice/score.txt), [alarms](stored-twice/alarms.csv), [tests](stored-twice/tests.txt) · after the score: [repaired look](stored-twice/after.py), [output](stored-twice/after.txt), [planted copies](stored-twice/planted.py), [output](stored-twice/planted.txt) · [second program](stored-twice/check.py), [output](stored-twice/check.txt) · [checksums of the sound for one row](stored-twice/headers.py), [output](stored-twice/headers.txt). Python with NumPy, and SciPy for `check.py`.
+
+The inputs are lists of names, sizes and MD5, kept outside the repository. [list.py](stored-twice/list.py) names the folders and fetches them, 0.4 GB in all. SHA-256 in [lists.txt](stored-twice/lists.txt). The archive can change, and then the lists differ.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/stored-twice
+python3 -I $E/search.py score LISTS alarms.csv
+python3 -I $E/after.py CLEARED LISTS repeated.csv
+python3 -I $E/planted.py LISTS
+python3 -I $E/check.py LISTS
+python3 -I $E/headers.py LISTS
+```
+
+`search.py` can need about 5 GB of memory for the largest list, the others less than 1.2 GB. Expect 0 in the columns `same_bytes` and `chains` of `score.txt`, 31 in `traces` for PIPAN at 200 kHz, and `pairs with the same sound: 0 of 14` from `headers.py`. A 0 in `chains` with `telling_sizes` 0 means that the look broke off. Fixed seeds, no manual step. The [result page](../theories/failed/stored-twice.md#replay) has the remaining commands.
 
 ## T-2824 One day out
 
