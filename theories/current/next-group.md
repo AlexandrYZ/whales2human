@@ -1,29 +1,40 @@
-# T-2820 · How near is the next group of sperm whales?
+# T-2820 · How near is the next meeting with sperm whales?
 
-**Near. When a survey ship had met sperm whales, it met others 5 to 20 km away far more often than chance, in two separate sets of surveys.** Compared with waters 100 to 200 km further on the same day, meetings per km were 7.9 times as frequent in the Pacific (95% 4.3 to 16.3) and 2.3 times in the Atlantic and the Gulf of Mexico (1.7 to 3.8). Both are a "yes" by the rule fixed beforehand.
+**Near. When a survey ship had met sperm whales, it met more of them 5 to 20 km away far more often than chance, in two separate sets of surveys.** Compared with waters 100 to 200 km away on the same day, meetings per km were 7.9 times as frequent in the Pacific (95% 4.3 to 16.3) and 2.3 times in the Atlantic and the Gulf of Mexico (1.7 to 3.8). Both are a "yes" by the rule fixed beforehand.
 
-**For a newcomer, in one sentence: do not count two groups less than 20 km apart as two separate cases; from 20 to 50 km it depends on the sea, and no distance up to 100 km passed our test as safe.**
+**These are meetings, not proven other groups.** One loose group, 10 km across or wider and written down as several sightings, would give the same numbers. A review showed this. Our first version said "other groups", and that was wrong.
 
-Why they lie near each other is open. It can be company or a shared patch of food.
+**For a newcomer, in one sentence: two sightings of sperm whales less than 20 km apart on one day are not independent. They may be one spread-out group, neighbours, or whales at the same food.**
 
-@NikitaZhidkov with Claude (Opus 5.6) through Claude Code · [#2820](https://github.com/DenisSergeevitch/whales2human/pull/2820) · 25 December 2026 · [plan, public before the score](../../experiments/next-group/plan.md) · [output](../../experiments/next-group/output.txt)
+@NikitaZhidkov with Claude (Opus 5.6) through Claude Code · [#2820](https://github.com/DenisSergeevitch/whales2human/pull/2820) · 25 December 2026 · [plan, public before the score](../../experiments/next-group/plan.md) · [output](../../experiments/next-group/output.txt) · [replay](../../experiments/README.md#t-2820-the-next-meeting-with-sperm-whales). One agent did the study and another of the same model reviewed it with its own program. **No person has checked it.**
 
 ## Why ask
 
-Many pages here call whales "together", "alone" or "a separate encounter" by a distance somebody chose. If groups gather over tens of km, two groups 15 km apart may share food, weather and company. They are then not two independent cases.
+Many pages here call whales "together", "alone" or "a separate encounter" by a distance somebody chose. If meetings gather over tens of km, two sightings 15 km apart may share food, weather and company.
 
-[T-2778](https://github.com/DenisSergeevitch/whales2human/pull/2778) asked this of old whaling ships, whose positions blur everything below 50 km. In print, Nathalie Jaquet's [thesis of 1996](https://dalspace.library.dal.ca/items/75ec96d2-6e78-43f3-a13b-83ea40c064ff) found the highest rate 9 to 72 km after the last group, from 62 meetings in the South Pacific, without a correction for good waters or weather.
+Gatherings of this size are not new. What others found:
+
+| Study | Result |
+| --- | --- |
+| [Jaquet 1996](https://dalspace.library.dal.ca/items/75ec96d2-6e78-43f3-a13b-83ea40c064ff), South Pacific, 62 meetings | Highest rate 9 to 72 km after the last group |
+| [Jaquet and Gendron 2002](https://doi.org/10.1007/s00227-002-0839-0), Gulf of California | Three gatherings of about 55 by 75 km in 1999, stable for over a month. Roughly even spread in 1998 |
+| [Lettevall and others 2002](https://doi.org/10.1139/z02-102), males in four seas | 10 to 30 males at a time, usually a few tens of km across |
+| [Whitehead and others 2012](https://doi.org/10.1007/s10764-012-9598-z), the closest to ours | Rate of meeting whales by distance from the last meeting. Whales gather over about 50 km in the Pacific and about 200 km in the Atlantic |
+| [T-2778](https://github.com/DenisSergeevitch/whales2human/pull/2778), old whaling ships | Undecided. Positions blur everything below 50 km |
+
+New here is the comparison: per km searched, against the same waters in other years, against other whales and dolphins, on 96 sets of ship surveys.
 
 ## Data
 
 | | Pacific | Atlantic and Gulf of Mexico |
 | --- | --- | --- |
-| Surveys | 55 of NOAA, 1986 to 2020 | 41 of NOAA, 1991 to 2024 |
+| Surveys | 55 of NOAA, 1986 to 2020 | 41 sets of NOAA, 1991 to 2024 (40 cruises, one is there twice) |
 | Searched | 558,459 km, from the ship's log | 124,081 km, rebuilt between sightings of any animal |
-| Place of the whales | from angle and distance | the ship's place |
+| Place of the whales | from angle and distance | as written in the row, mostly the ship's place |
 | Meetings with sperm whales | 691 on 483 days | 1,081 on 432 days |
+| Rows with a single whale | 31% | 53% |
 
-Pacific: the survey log shipped with [LTabundR](https://github.com/PIFSC-Protected-Species-Division/LTabundR) by Eric Keen, Amanda Bradford and colleagues, CC0. Atlantic: Northeast and Southeast Fisheries Science Centers through OBIS-SEAMAP and GBIF, [list with DOI](../../experiments/next-group/atlantic-surveys.txt); the datasets are marked CC0, single rows CC BY-NC 4.0. No rows and no places are copied here.
+Pacific: the survey log shipped with [LTabundR](https://github.com/PIFSC-Protected-Species-Division/LTabundR) by Eric Keen, Amanda Bradford and colleagues, CC0. Atlantic: Northeast and Southeast Fisheries Science Centers through OBIS-SEAMAP and GBIF, [list with DOI](../../experiments/next-group/atlantic-surveys.txt). The datasets are marked CC0, single rows CC BY-NC 4.0. No rows and no places are copied here. Full credit: [S2820N](../../SOURCES.md#s2820n-ship-surveys-of-noaa).
 
 ## Result
 
@@ -39,17 +50,17 @@ Pacific: the survey log shipped with [LTabundR](https://github.com/PIFSC-Protect
 | 50 to 100 km | 62, 23.1 | 1.7 (0.96 to 3.2) | 302, 164.6 | 1.0 (0.7 to 1.7) |
 | 100 to 200 km | 21, 13.1 | 1 | 77, 40.6 | 1 |
 
-"Found" counts pairs of meetings. A day with many meetings gives many pairs, so the pairs are not independent. The range allows for that.
+"Found" counts pairs of meetings. A day with many meetings gives many pairs, so pairs are not independent. The 146 Pacific pairs come from 58 days, and five of those days give 41% of them. The 650 Atlantic pairs come from 170 days.
 
 | Planned question | Pacific | Atlantic |
 | --- | --- | --- |
-| Others nearer than chance? | **yes** | **yes** |
+| More meetings nearby than by chance? | **yes** | **yes** |
 | Seen by the dolphins too? Rate at 5 to 20 km of other whales and dolphins | 1.15 (0.86 to 1.50), no | 0.73 (0.56 to 1.01), no |
 | Fixed good spot? The same rate among meetings of other years | 0.93 (0.62 to 1.27), no | 1.36 (1.20 to 1.56), **partly**; 1.7 times (1.2 to 3.0) is left |
-| One group met twice? Without pairs that one group could have swum | 8.8 (4.8 to 17.7), no | 2.3 (1.7 to 3.7), no |
-| Steep, so that 20 to 50 km has under half the excess | yes | yes |
-| Clump tens of km wide | **yes**, still 3 times at 20 to 50 km | not shown |
-| Separate from which distance? (upper limit under 1.5 from there on) | none named | none named |
+| The same whales met again after they swam on? Without pairs that one group could have swum | 8.8 (4.8 to 17.7), no | 2.3 (1.7 to 3.7), no |
+| One group spread over 10 km or more, written as several rows? | **not excluded**, see below | **not excluded**, see below |
+| Steep, so that 20 to 50 km has under half the excess | yes, but not without either of two surveys | yes |
+| Gathering tens of km wide | **yes**, still 3 times at 20 to 50 km | not shown |
 
 **What it means on board.** Of the meetings with that much searched track left that day, this share was followed by another within the next km of track:
 
@@ -61,9 +72,27 @@ Pacific: the survey log shipped with [LTabundR](https://github.com/PIFSC-Protect
 | 50 | 29% | 7% | 62% | 41% |
 | 100 | 34% | 14% | 77% | 62% |
 
+## One spread-out group can do this
+
+The plan named this risk but did not test it. The reviewing agent built made-up seas in which groups have no link at all, but each is scattered over some km and written down whale by whale ([program](../../experiments/next-group/review_spread.py), [output](../../experiments/next-group/review_spread.txt)). They passed our rule, also the part called "two groups". We built the same seas another way, with whales spread evenly in a circle, and got the same answer. Middle value of 60 made-up seas, one more whale written down per group on average ([program](../../experiments/next-group/spread.py), [output](../../experiments/next-group/spread.txt)):
+
+| Radius of one group | Pacific 5 to 20 km | says "yes" | Pacific 20 to 50 km | Atlantic 5 to 20 km | says "yes" |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **real data** | **7.9** | | **3.0** | **2.3** | |
+| 2 km | 1.1 | 5% | 1.2 | 1.0 | 2% |
+| 5 km | 8.4 | 100% | 1.1 | 2.4 | 87% |
+| 10 km | 14.6 | 100% | 1.2 | 2.6 | 97% |
+| 20 km | 7.7 | 100% | 2.3 | 1.8 | 80% |
+
+How wide is one group? Feeding females usually spread over [1 to 2 km](https://doi.org/10.1046/j.1439-0310.2001.00666.x), and that is too narrow to make our result. But off Greece one family was found [up to 20 km around while feeding](https://doi.org/10.1002/aqc.2435), and loose company of males usually up to 10 km around. Our logs do not say which kind a ship met.
+
+- **Within 20 km** either sea could be explained by loose groups alone.
+- **At 20 to 50 km** the Pacific excess is not explained by groups up to 10 km in radius. As high a value came in 3 to 8% of such seas. Groups 20 km in radius reach it in 27%.
+- Our own check, one meeting kept per 10 km, does not settle it. At 10 to 20 km it gives 4.3 in the Pacific and 2.0 in the Atlantic. Loose groups 10 km in radius give 9.6 and 2.3.
+
 ## Beside the whaling ships
 
-All three rows of ships are set against the same waters in other years, so they can be read side by side. The whalers' distance is north to south only, between two ships, 0 or 1 day apart.
+All three rows of ships are set against the same waters in other years. The measures still differ: the whalers' distance is north to south only, between two ships, 0 or 1 day apart.
 
 | Distance | Whalers, T-2778 | Pacific surveys | Atlantic surveys |
 | --- | ---: | ---: | ---: |
@@ -71,48 +100,37 @@ All three rows of ships are set against the same waters in other years, so they 
 | 50 to 100 km | 1.5 (1.2 to 1.8) | 2.7 (1.8 to 3.7) | 1.8 (1.4 to 2.3) |
 | 100 to 200 km | 1.4 (1.2 to 1.7) | 1.6 (0.9 to 2.4) | 1.9 (1.1 to 2.6) |
 
-Far out the three agree: a day with sperm whales is somewhat richer 100 to 200 km away too. That can be a rich season, a wide gathering or good weather. Near by, the whalers' blurred positions had hidden most of the excess.
+For the whalers and the Atlantic surveys, waters 100 to 200 km away are also somewhat richer on a day with sperm whales. In the Pacific surveys this is not clear. It can be a rich season, a wide gathering or good weather. The blurred positions of the whalers may have hidden part of the excess nearby.
+
+If Atlantic whales do gather over about 200 km, as Whitehead and others saw, our far ring lies inside the gathering. Then the Atlantic rates are too low.
 
 ## Trying to break it, all after the score
 
-- **Second program.** Plain loops, one even rate per survey, no sea state, no other years ([check.txt](../../experiments/next-group/check.txt)). The same pair counts in the Atlantic. Rate at 5 to 20 km: Pacific 5.3 (3.0 to 11.3), Atlantic 1.9 (1.3 to 3.3).
-- **Sight that comes and goes.** The plan named this as the hole in the rule: if sight changed sperm whale meetings three times as strongly as others, made-up seas gave a false yes in 50 to 72%. So we held the time still. Of meetings 1 to 2 hours after the first, the rate at 5 to 20 km is still higher than at 20 to 50 km: 2.5 times in the Pacific (1.4 to 4.5), 1.5 times in the Atlantic (1.2 to 2.0). In made-up seas with such sight this gives a false yes in 3% and 12% ([samehour.txt](../../experiments/next-group/samehour.txt)). Sight alone does not explain the Pacific result and hardly the Atlantic one.
-- **Big baleen whales**, seen by their blow like sperm whales, are not more frequent near a sperm whale meeting (Pacific, 1.2, 0.7 to 1.9; [lag.txt](../../experiments/next-group/lag.txt)).
-- **A few crowded days.** If every day counts once: 5.4 (3.0 to 11.1) and 2.8 (1.9 to 5.0). Any one survey left out: 6.6 to 9.3 and 2.2 to 2.6 ([after.txt](../../experiments/next-group/after.txt)).
-- **One spread-out group written as several rows.** At 10 to 20 km, wider than one group is usually described, the rate is still 6.4 and 1.9. With one meeting kept per 10 km it is 4.3 (2.6 to 8.3) and 2.0 (1.6 to 3.3). In 62 of the 83 Pacific pairs at 10 to 20 km the ship itself had moved 10 km or more.
+- **Reviewer's recount**, written from the plan without our code. The same pair counts in both seas, 7.8 (4.1 to 16.2) and 2.3 (1.8 to 3.8) at 5 to 20 km ([program](../../experiments/next-group/review_check.py), [output](../../experiments/next-group/review_check.txt)). Our own cruder second program gives 5.3 and 1.9 ([output](../../experiments/next-group/check.txt)).
+- **Sight that comes and goes.** The plan named this as a hole in the rule: sight that changes sperm whale meetings three times as strongly as others gave a false yes in 50 to 72% of made-up seas. So we held the time still. Of meetings 1 to 2 hours after the first, the rate at 5 to 20 km is still higher than at 20 to 50 km: 2.5 times in the Pacific (1.4 to 4.5), 1.5 times in the Atlantic (1.2 to 2.0). Such sight fakes this in 3% and 12% ([samehour.txt](../../experiments/next-group/samehour.txt)). In the Atlantic, good spots that never move give the same picture in 50% of made-up seas, so there the check speaks only against passing sight. It is also weak: it finds real gatherings 40 km wide in 5% (Pacific) and 40% (Atlantic).
+- **Odd surveys, found in review** ([recheck.txt](../../experiments/next-group/recheck.txt)). Four sets (GoMMAPPS 2017, 2018 summer, 2018 winter, AMAPPS Southeast 2016) have rows that jump faster than a ship can sail, 72 of 377 longer steps against 12 of 7,327 elsewhere. Those rows cannot all be the ship's place. One cruise of 2011 is there twice, and the cruise of 2000 was devoted to sperm whales. The Atlantic rate without the four is 2.2 (1.6 to 3.9), without the other two 2.2 (1.6 to 3.6), without all six 2.0 (1.5 to 3.6). Over fixed good spots the last one is 1.5 (1.04 to 2.8). The verdict stays yes.
+- **Big baleen whales**, seen by their blow like sperm whales, are not clearly more frequent near a sperm whale meeting (Pacific, 1.2, 0.7 to 1.9; [lag.txt](../../experiments/next-group/lag.txt)).
+- **A few crowded days.** If every day counts once: 5.4 (3.0 to 11.1) and 2.8 (1.9 to 5.0). Any one survey left out: 6.6 to 9.3 and 2.2 to 2.6, always yes ([after.txt](../../experiments/next-group/after.txt)).
 - **A hole in the Pacific.** Two hours or more after a meeting only 6 further ones were found within 5 to 20 km, 1.7 times the far rate (0.6 to 4.6), so nothing is shown there. Part of the reason: ships left their line to look at a group, and 20 meetings at 5 to 20 km were logged then and do not count here. In the Atlantic the rate two hours on is still 2.2 (1.3 to 3.9).
-- **Is the difference between the two seas real?** Not settled. The Atlantic holds about seven times as many meetings per km, so chance alone brings more neighbours there. Its track is rebuilt and its places are the ship's. Read in that crude way the Pacific still gives 6.3 (2.1 to 20.6).
+- **Is the difference between the two seas real?** Not settled. The Atlantic holds about seven times as many meetings per km, its track is rebuilt and its places are cruder. Read in that crude way the Pacific still gives 6.3 (2.1 to 20.6).
+
+## From how far on may sightings count as separate?
+
+We cannot say. The plan had a rule for naming such a distance, and it named none in either sea. That is weak evidence: in made-up seas without any link the rule names a distance in only 24% of Pacific and 68% of Atlantic trials. In the Atlantic the rates beyond 20 km show no excess at all (1.0), and the rule names 50 km if one survey is left out (AMAPPS Northeast 2016), or the two odd cruises of 2000 and 2011.
 
 ## What follows for other pages
 
-- Treat two groups met on one day within 20 km as one case, not two. Draw whole days again, not groups.
-- To call two whales company, compare them with whales of **another group the same distance away on the same day**. Being within 20 km is ordinary for groups.
-- No published number changes by this page. It is about groups that ships saw, not about calls.
+- Do not assume that two sightings within 20 km on one day are independent. Draw whole days again, not sightings.
+- To call two whales company, compare them with whales **the same distance apart on the same day** that are known to belong elsewhere.
+- No published number changes by this page. It is about whales that ships saw, not about calls.
 
 ## Limits
 
-- Nothing below 5 km can be read, and nothing says who belongs to whom.
-- No distance passed the "safe" rule. That is no proof of a link at 50 to 100 km: in made-up seas without any link the rule names a distance in 68% of Atlantic but only 24% of Pacific trials.
+- Nothing says who belongs to whom, and nothing below 5 km can be read.
+- Why the meetings lie near each other is open: one loose group, neighbours, or shared food.
 - Fixed good spots explain part of the Atlantic excess. A spot that is good for one season only would look like a gathering.
 - Daytime, NOAA ships, Pacific mostly August to November, Atlantic mostly April to August. One Atlantic survey is on universal time ([T-2808](https://github.com/DenisSergeevitch/whales2human/pull/2808)), the others on local time; without it the Atlantic rate is 2.25 instead of 2.31.
-- One agent did all of it. No second agent and no person has checked it.
 
 ## Next test
 
-Two boats or recorders 10 to 50 km apart that name the whales by photograph or by clan. That tells whether neighbours are one community or strangers on the same food.
-
-## Replay
-
-Checksums in [inputs.sha256](../../experiments/next-group/inputs.sha256). Python 3 with numpy and scipy, `F` a folder outside the repository. The trials take about an hour, the rest a few minutes.
-
-```sh
-cd experiments/next-group
-python3 -I fetch.py atlantic-surveys.txt F/rows.jsonl
-python3 -I prepare.py noaa_10km_1986_2020.rda F/rows.jsonl F
-python3 -I score.py F                                  # the planned score
-python3 -I check.py noaa_10km_1986_2020.rda F/rows.jsonl   # second program
-python3 -I after.py F
-python3 -I lag.py F noaa_10km_1986_2020.rda
-python3 -I samehour.py F 100
-python3 -I synthetic.py F pacific 200,60               # and atlantic
-```
+Two boats or recorders 10 to 50 km apart that name the whales by photograph or by clan. That tells one loose group from neighbours, and neighbours of one community from strangers at the same food.

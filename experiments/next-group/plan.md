@@ -139,3 +139,14 @@ Meetings expected later the same day if the rate were even everywhere: Pacific 5
     python3 -I score.py FOLDER
 
 Needs numpy and scipy.
+
+## Notes after the score and the review, 25 December 2026
+
+Nothing above was changed. What we would now write differently:
+
+- **"Two groups, not one seen twice" does not test what it says.** It only leaves out pairs that one group could have *swum*. One group spread over 5 km or more around its middle and written as several rows mostly passes it, in 92 to 100% of made-up seas with one more row per group ([spread.txt](spread.txt), [review_spread.txt](review_spread.txt)). Read it as "not the same whales met again later". The risk is named under "What this cannot show", but the trials did not cover it.
+- **Closest results.** We missed Whitehead and others 2012, [doi:10.1007/s10764-012-9598-z](https://doi.org/10.1007/s10764-012-9598-z), whose Figure 2 gives the rate of meeting whales by distance from the last meeting in both oceans, and also Jaquet and Gendron 2002 and Lettevall and others 2002. They are on the result page.
+- **"41 ship surveys".** They are 40 cruises. `AMAPPS_NOAA/NMFS_NEFSCBoat2011` (nearly all seabirds) and `AMAPPS Northeast Shipboard Cruise Summer 2011` share 36 dates and the same places.
+- **"Song of the Whale" was dropped as a boat that follows sperm whales by ear.** That is our understanding, not checked in its papers. `Gomex Sperm Whale Survey 2000`, a cruise devoted to sperm whales, was kept, which is not consistent.
+- **"Places are the ship's".** Not in all rows of GoMMAPPS 2017, 2018 summer, 2018 winter and AMAPPS Southeast 2016, which jump faster than a ship.
+- The rates without these surveys are in [recheck.txt](recheck.txt). The verdicts "near", "steep" and "wide clump" stay. The rule for a separate distance names 50 km without the two cruises of 2000 and 2011, or without AMAPPS Northeast 2016.
