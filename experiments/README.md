@@ -53832,9 +53832,16 @@ for L in guy_coda_type decision_tree_coda_type; do
 done
 python3 -I $E/rerun.py guy_coda_type "$D/retag.csv" joint_switch.py --dialogues "$C" --two-voices
 for p in agreement_scale joint_switch call_memory; do python3 -I $E/rerun_check.py "$D/retag.csv" ${p}_check.py "$C"; done
+# types and caller numbers mended together
+for t in setting switch memory arrow; do for r in file numbers talk; do python3 -I $E/both.py "$C" "$D/retag.csv" $t $r; done; done
+for t in switch arrow; do for r in numbers talk; do python3 -I $E/both.py "$C" "$D/retag.csv" $t $r rule; done; done
+python3 -I $E/both.py "$C" "$D/retag.csv" memory numbers rule
+for r in numbers talk; do python3 -I $E/both.py "$C" "$D/retag.csv" switch $r --draws 40; done
+python3 -I $E/arrow_after.py "$C" "$D/retag.csv"
+for p in agreement_scale joint_switch call_memory arrow; do python3 -I $E/both_check.py "$D/retag.csv" "$C" $p; done
 ```
 
-Expect a moment over episode of -0.003, P2 of +0.0831 and a joint change of -0.043. Each run takes about a minute or less.
+Expect a moment over episode of -0.003, P2 of +0.0831 and a joint change of -0.043. With both repairs (`numbers`) expect -0.003, P2 of +0.1041, a joint change of +0.050 with p 0.0400 and 58.7% for `arrow`. Each run takes about a minute or less, the check of `call_memory` up to two.
 
 ## Memory or dive
 

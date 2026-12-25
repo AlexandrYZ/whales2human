@@ -25,7 +25,7 @@
 | **P3. Other calls wear it away** | +.005 [.000, .011], 7/13, p .09 | fitted gain .002, below the rotated mean of .005, p .98 | **Not shown** |
 | P4. Other calls pull it | +.009 [.003, .016], 10/13, p .017 | fitted gain .007, rotated 95th percentile .011, p .31 | Not shown |
 
-**With the types listed in the table all four outcomes stay.** *Added on 25 December 2026, [T-3106](../../experiments/listed-types/README.md).* P1 +.121, P2 +.083 (.033 to .135, p .01), P3 +.017, P4 −.004. The +.182 for P2 with quick calls of five clicks apart came from mending only one of several mixed types.
+**With the types listed in the table all four outcomes stay.** *Added on 25 December 2026, [T-3106](../../experiments/listed-types/README.md).* P1 +.121, P2 +.083 (.033 to .135, p .01), P3 +.017, P4 −.004. The +.182 for P2 with quick calls of five clicks apart came from mending only one of several mixed types. With the caller numbers renewed in each conversation as well, P1 is +.132, P2 +.104 (.052 to .158, p .002), P3 −.013 and P4 +.007. The outcomes stay.
 
 **Without the best date, and in halves.** The plan promised both and the page left them out until 24 December. No outcome changes.
 

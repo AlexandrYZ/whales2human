@@ -4071,7 +4071,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-24 in [#2737](https://github.com/DenisSergeevitch/whales2human/pull/2737). No discovery changed. The pages on [the pause](theories/current/pause-summary.md) and on [joint starts](theories/current/joining-summary.md) now carry what later checks found: two ranges that include 1, two looks off Hawaii, and starts too close together for simulated whales that only answer. They have no new result.*
 
-*Reviewed 2026-12-25 in [#3106](https://github.com/DenisSergeevitch/whales2human/pull/3106). No discovery changed and the progress bar is unchanged. [Three older tests](experiments/listed-types/README.md) keep their verdicts with the types listed in the table. The habit of a caller reaches past its last call by +.083 bits.*
+*Reviewed 2026-12-25 in [#3106](https://github.com/DenisSergeevitch/whales2human/pull/3106). No discovery changed and the progress bar is unchanged. [Older tests with types and caller numbers mended](experiments/listed-types/README.md): T-1560 and T-1530 keep their verdicts. T-1752 passes its old rule (p .04) and T-1751 leans off Dominica (58.7%, p .003). Both are leads on spent dates and not claimed.*
 
 *Reviewed 2026-12-24 in [#2708](https://github.com/DenisSergeevitch/whales2human/pull/2708) by @DenisSergeevitch. No discovery changed. The [coda choice guide](theories/current/coda-choice-summary.md) links existing forecasts, their corrections and their limits. No new encounter was scored.*
 
