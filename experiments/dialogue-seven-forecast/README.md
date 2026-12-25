@@ -79,3 +79,14 @@ python3 -I "$E/repair_crosswalk_check.py" "$INPUT_DIR/s19a.csv" "$INPUT_DIR/s01.
 sha256sum /tmp/repair-crosswalk.json /tmp/repair-crosswalk-check.json
 ```
 Expected 162/171 jointly scoreable, identical ordered cue and focal return identity; nine unresolved. Fixed gain −.052811 full vs −.005866 jointly scoreable, no acceptance. See report for bounds, reasons, independent checks; no acoustically confirmed absence.
+
+## Individual adaptation support and role partition audit
+
+[Report](adaptation-support.md) · [Frozen protocol](adaptation-support-plan.md). Same pinned S19A/S01 inputs and parent result.
+```sh
+export OPENBLAS_NUM_THREADS=1
+python3 -I "$E/adaptation_support.py" "$INPUT_DIR/s19a.csv" "$INPUT_DIR/s01.csv" "$E/result.json" > /tmp/adaptation-support.json
+python3 -I "$E/adaptation_support_check.py" "$INPUT_DIR/s19a.csv" "$INPUT_DIR/s01.csv" "$E/result.json" /tmp/adaptation-support.json > /tmp/adaptation-support-check.json
+sha256sum /tmp/adaptation-support.json /tmp/adaptation-support-check.json
+```
+Expected 397 prefix anchors, 105 parent content cases, 28/7-date optimistic history ceiling after excluding sw061b00; 3/2-date actual adaptation candidates; 141/146 joint prior pair instances, no relation flips. No outcome score; see precise scope and limits in report.
