@@ -931,6 +931,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Waland2 · [#287](https://github.com/DenisSergeevitch/whales2human/pull/287) | [T-287](theories/current/young-tilt.md) | Reuse [T-49](theories/current/convergence.md) and [T02](theories/failed/sustained-lead.md) sources. Match [S19A](#s19a-retagged-deployment) openings, roles, wearer IDs and pulse spacings against [S01](#s01-dominica-dialogues) starts, roles and intervals. Use [S06](#s06-depth-and-posture) v2 pitch, pressure and sample rates for [ten tags](experiments/young-tilt-files.txt), including both May tags. Extend [S-T18](#s-t18-tag-wearers) to five dates for field stages. Follow [#238](https://github.com/DenisSergeevitch/whales2human/pull/238) on the 133a time origin. No raw inputs included. |
 | 2026-12-20 | @Waland2 · [#288](https://github.com/DenisSergeevitch/whales2human/pull/288) | [T-288](theories/failed/calf-contact.md) | Reuse [S-T18](#s-t18-tag-wearers) Fig. 1a–c and Table 1 for ages, acoustic intervals, contact marks and depth. Check three [S06](#s06-depth-and-posture) pressure files against the plots. |
 | 2026-12-20 | @vezmenov · [PR #216](https://github.com/DenisSergeevitch/whales2human/pull/216) | [T-216](theories/failed/regular-time.md) | [S148M](#s148m-norwegian-minute-records), [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times) · Reuse the recording clock from [#148](https://github.com/DenisSergeevitch/whales2human/pull/148), check separate deployments and forecast regular activity on another tag. |
+| 2026-12-20 | @GusevV1987 · [#279](https://github.com/DenisSergeevitch/whales2human/pull/279) | [T02 California pace](theories/current/cc-pace.md) | [S279A](#s279a-california-current-audio) and [S279R](#s279r-california-current-field-methods) for the 2018 CCES audio and geometry. [S285A](#s285a-adrift-markers) for first-minute selection and separate time checks on CCES marks. Same table as [#285](https://github.com/DenisSergeevitch/whales2human/pull/285) with a different survey subset. We assigned paths and compared forecasts. Revised 25 December: SHA-256 for the same 25 files from [@sergey-nechaev’s list](https://github.com/DenisSergeevitch/whales2human/pull/279#issuecomment-8025088131), compared with our own download. No new recordings. |
 | 2026-12-20 | @Shalimov04 [#308](https://github.com/DenisSergeevitch/whales2human/pull/308) | [T-308](theories/failed/pace-choice.md) | Reused [S01](#s01-dominica-dialogues) from [T-88](theories/failed/third-click.md). Compare two recipient gaps with the intervening role's second gap on seven dates and rotate cues. |
 | 2026-12-20 | @siriusfreak · [#71](https://github.com/DenisSergeevitch/whales2human/pull/71) | [Voice marker](theories/current/voice-marker.md), [W02 caveat](discoveries/dive.md) | [S19A](#s19a-retagged-deployment) · Per-click inter-pulse intervals, wearer names and focal flags for 3,933 codas. [S01](#s01-dominica-dialogues) · Row join for the launch locators. Counts and medians only; no rows redistributed. |
 | 2026-12-20 | @weals-theater with OpenAI Codex · [#227](https://github.com/DenisSergeevitch/whales2human/pull/227) | [T-227](theories/failed/vertical-pace.md) | Reuse [S01](#s01-dominica-dialogues) onsets, intervals and local roles, [S06](#s06-depth-and-posture) pressure and pitch, and [S19A](#s19a-retagged-deployment) focal flags on [T-49](theories/current/convergence.md) pairs. Forecast B’s depth from recent motion and A’s earlier pace. Same recordings. Check contested credits from [#71](https://github.com/DenisSergeevitch/whales2human/pull/71) separately. |
@@ -9024,6 +9025,12 @@ Thanks to @GusevV1987 for the compendium lead in
 [#279](https://github.com/DenisSergeevitch/whales2human/pull/279),
 which uses a separate 2018 survey. No original table included.
 
+In [#279](https://github.com/DenisSergeevitch/whales2human/pull/279)
+use UTC, species and DriftName only, CCES Pm rows of 2018, to
+[select files by their first minute](experiments/cc-pace-plan.md) and for
+separate time checks. The PASCAL and CCES surveys have different audio.
+No table or locations included.
+
 In [#410](https://github.com/DenisSergeevitch/whales2human/pull/410)
 use those same fields to select overlaps and compare marker
 times with raw audio. Use two positions internally to estimate
@@ -9056,6 +9063,17 @@ NOAA National Centers for Environmental Information. Accessed
 [late arrivals](theories/failed/late-arrivals.md), disjoint in
 file from [#279](https://github.com/DenisSergeevitch/whales2human/pull/279).
 Stereo arrival times on drifts 4 and 17. No audio redistributed.
+
+In [#279](https://github.com/DenisSergeevitch/whales2human/pull/279)
+use [25 two-channel recordings](experiments/cc-pace-files.tsv) of 2018, pinned
+by generation, size, MD5 and SHA-256: four development files and 21
+reserved ones, the first qualifying file per drift and UTC date on six
+drifts. Refer to the original archive for file terms, which include
+NOAA's liability disclaimer. We resampled the signals, estimated
+arrival delays, checked possible echoes and compared timing forecasts
+for [California click trains](theories/current/cc-pace.md).
+@sergey-nechaev posted the [SHA-256 list](https://github.com/DenisSergeevitch/whales2human/pull/279#issuecomment-8025088131).
+All 25 values equal those of our own download. No audio or positions included.
 
 Accessed
 21 December 2026 under the [NCEI distribution, citation and liability terms](https://data.noaa.gov/waf/NOAA/NESDIS/NGDC/MGG/passive_acoustic/iso/xml/SWFSC-CCES_Raw_Audio.xml).
@@ -9092,6 +9110,14 @@ Tables 1–2, Figure 2 and §2.2.1 for deployments, 9.1 m
 separation and declination screen in [late arrivals](theories/failed/late-arrivals.md).
 Credit the survey teams and analysts. No separate license assumed,
 no report material included.
+
+Tables 1–4, Figure 2 and section 2.2 for the instruments, deployments,
+hydrophone spacings, analysts and selection of sperm whale events in
+[California click trains](theories/current/cc-pace.md),
+[#279](https://github.com/DenisSergeevitch/whales2human/pull/279).
+Spacings as reported, sampling rates from the file headers.
+[Report page](https://repository.library.noaa.gov/view/noaa/27223).
+Citation only. No separate license assumed, no report material included.
 
 Tables 1–2, Figure 2 and §2.2.1 for deployments, 9.1 m
 separation and travel time limit in [level and pace](theories/current/beam-pace.md).
