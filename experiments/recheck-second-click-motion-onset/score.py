@@ -526,7 +526,7 @@ def evaluate(csv_path, folders):
 def verify_prefix(field, calls, trace, bounds, moved, faults, case):
     q, d = case.q, case.d
     time, depth, a = trace
-    altered = a.copy()
+    altered = a.copy(order="K")
     altered[time >= d] += (1., -.5, .25)
     prefix = [c for c in calls if c.start < d]
     mark = field.Call(-1, q.cue.block, "1.0", (d,), (), True, "")
@@ -535,8 +535,9 @@ def verify_prefix(field, calls, trace, bounds, moved, faults, case):
     if current is None:
         raise AssertionError("a future change removed an already issued forecast")
     observed, reason = make_case(current, prefix + [mark], (time, depth, altered), bounds, moved, faults)
-    if reason != "risk" or observed.features != case.features or observed.z != case.z:
+    if reason != "risk" or observed.z != case.z:
         raise AssertionError("a future change affected the motion predictor")
+    np.testing.assert_allclose(observed.features, case.features, atol=1e-12, rtol=0)
 
 def write_cases(path, cases, y, early, starts, group_map):
     g = np.array([group_map[c.tag] for c in cases])
