@@ -2,7 +2,7 @@
 
 [Result](../../theories/failed/context-continuation.md) · @danissimov
 
-Two frozen tests on the Dominica tags. **H11:** is a call of the same shape shorter when the previous call made it more predictable? No. **H13:** when another voice runs longer than its opening suggested, does the tag wearer's next call run longer too? Inconclusive.
+Two frozen tests on the Dominica tags. **H11:** is a call of the same shape shorter when the previous call made it more predictable? Surprise did not improve the duration forecast; a small shortening is not excluded. **H13:** when another voice makes more clicks than expected in the half second after its third click, does the tag wearer make more clicks in its own next half second? Inconclusive.
 
 [Plan](plan.md) · [Result in full](results.md)
 

@@ -4754,4 +4754,4 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 
 
-*Reviewed 2026-12-23 in [#2505](https://github.com/DenisSergeevitch/whales2human/pull/2505). No discovery changed. [T03 · Context and continuation](theories/failed/context-continuation.md) finds that a call made more predictable by its context is not shorter (−1.22%, −2.98%), and leaves undecided whether another voice's unexpectedly long call lengthens the wearer's next one (+3.96%, −6.38%, 29 later cases). Reused dates; the progress bar stays where it is.*
+*Reviewed 2026-12-23 in [#2505](https://github.com/DenisSergeevitch/whales2human/pull/2505). No discovery changed. [T03 · Context and continuation](theories/failed/context-continuation.md) finds that the surprise of a call's shape did not improve the forecast of its duration (−1.22%, −2.98%; a small shortening is not excluded), and leaves undecided whether more clicks than expected from another voice in the next half second bring more clicks from the wearer (+3.96%, −6.38%, 29 later cases). Reused dates; the progress bar stays where it is.*

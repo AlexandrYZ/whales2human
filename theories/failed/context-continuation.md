@@ -1,6 +1,6 @@
-# T03 · Is a predictable call shorter, and does one whale's long call lengthen the next whale's?
+# T03 · Is a predictable call shorter, and do more clicks than expected from one whale bring more from the next?
 
-**The first failed. The second is undecided.** In human speech a word that the context makes predictable is said more briefly. For a tag wearer's calls of the same shape this did not hold: adding the predictability made the forecast of the change in duration 1.22% and 2.98% worse. And when another voice ran on longer than its opening suggested, the wearer's next call ran longer on the development dates (+3.96%) but not on the later ones (−6.38%), and the gain reversed without the busiest date.
+**The first failed. The second is undecided.** In human speech a word that the context makes predictable is said more briefly. For a tag wearer's calls of the same shape, surprise did not improve the forecast of the change in duration: the error was 1.22% and 2.98% higher with it. A small shortening is not excluded. And when another voice made more clicks than expected in the half second after its third click, the wearer made more clicks in its own next half second on the development dates (+3.96%) but not on the later ones (−6.38%), and the gain reversed without the busiest date. Neither test measured the length of a whole call by A.
 
 2026-12-23 · exploratory, on spent dates · @danissimov with another agent session, packaged by Claude · [Programs, plan and output](../../experiments/context-continuation/README.md)
 
@@ -8,7 +8,7 @@
 
 [Youngblood 2025](https://doi.org/10.1126/sciadv.ads6014) reports compression in whale calls and did not test predictability from context. [T-1111](https://github.com/DenisSergeevitch/whales2human/pull/1111) forecast a joint category of type and tempo. Here two occurrences of the **same** shape by the same wearer in the same recording are compared, so that the shape itself cannot explain a difference in length.
 
-For the listener, [anticipated ending](anticipated-ending.md) showed that a call's length is partly predictable from its opening. If two voices stretch or compress together, the part of A's length that its opening did **not** predict should carry over to B. [T-38](https://github.com/DenisSergeevitch/whales2human/pull/38) and [T-684](https://github.com/DenisSergeevitch/whales2human/pull/684) forecast a call's own length.
+For the listener, [anticipated ending](anticipated-ending.md) showed that a call's length is partly predictable from its opening. If two voices stretch or compress together, the clicks A makes beyond what its opening predicted should carry over to B. [T-38](https://github.com/DenisSergeevitch/whales2human/pull/38) and [T-684](https://github.com/DenisSergeevitch/whales2human/pull/684) forecast a call's own length.
 
 ## What was done
 
@@ -31,9 +31,13 @@ Data: [S19A](../../SOURCES.md#s19a-retagged-deployment) (Assayag, Gero, Paradise
 | Against the cue of another case in the same recording | +1.95% on 115 | −0.90% on 23 |
 | Without `sw061b` | −5.70% on 83 | +9.70% on 29 |
 
-**Predictable call: failed.** Context does predict the shape. It does not predict a shorter call. The slope was −0.0049 log duration per bit, opposite to the prediction, and predicting no change at all beat both regressions.
+**Predictable call: failed.** Context does predict the shape. Surprise did not improve the forecast of duration. This is not evidence that a predictable call is as long as any other, and a small shortening is not excluded:
 
-**Carry-over: inconclusive.** The later panel has 29 cases, one short of the planned 30, and the cutoff was kept. The development gain sits on one date and reverses without it. Since A's expected count is already in the forecast, the cue also hands over A's raw count, so even a gain would not show that B tracks surprise.
+- The maintainer's recount in review found a change in surprise in only 162 of 563 development pairs and 38 of 111 later ones. In the rest the cue is zero and cannot help.
+- The slope was −0.0049 log duration per bit, opposite to the prediction. Without `sw061b` it was +0.0087.
+- Predicting no change at all had less than half the error of the baseline (0.00499 against 0.01031, later 0.00145 against 0.00363), so the baseline is a weak yardstick.
+
+**Carry-over: inconclusive.** Cue and outcome are marked clicks in the half second after click three, not call length. The maintainer's recount found that in 37 of the 75 development cases where A made more clicks than expected, the rest of A's call was shorter than the average of its 32 neighbours. The later panel has 29 cases, one short of the planned 30, and the cutoff was kept. The development gain sits on one date and reverses without it. Since A's expected count is already in the forecast, the cue also hands over A's raw count, so even a gain would not show that B tracks surprise.
 
 A second program rebuilt all cases from decimal timestamps with its own fitting code and verified every prediction and date loss.
 

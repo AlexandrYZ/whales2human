@@ -1,4 +1,4 @@
-"""H11 and H13. See docs/context-plan.md for the two distinct clocks."""
+"""H11 and H13. See plan.md in this folder for the two distinct clocks."""
 
 import argparse
 from collections import Counter

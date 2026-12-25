@@ -162,9 +162,9 @@ cannot establish who heard whom or whether B chose to respond.
 
 ```sh
 out="$(mktemp -d)"
-python3 -I -B experiments/test_context.py
-python3 -I -B experiments/context.py "$T" --out "$out"
-python3 -I -B experiments/check_context.py "$T" "$out"
+python3 -I -B experiments/context-continuation/test_context.py
+python3 -I -B experiments/context-continuation/context.py "$T" --out "$out"
+python3 -I -B experiments/context-continuation/check_context.py "$T" "$out"
 ```
 
 Keep the generated CSVs private. For each primary CSV, rank rows by

@@ -1,4 +1,4 @@
-"""Exploratory H06–H08 checks. See docs/structure-plan.md for estimands."""
+"""Exploratory H06–H08 checks from the owner's local log. Only the shape encoding is used here."""
 
 import argparse
 from bisect import bisect_right
