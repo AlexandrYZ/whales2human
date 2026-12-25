@@ -55274,6 +55274,19 @@ python3 -I $E/check.py "$D" experiments/behaviour-labels/bouts.csv
 
 Expect `down 32 / 6.6 = 4.84; not down 66 / 34.2 = 1.93; ratio inside a date 2.65 on 7 dates` and `VERDICT: MORE ON THE WAY DOWN`. Fixed seeds, no manual step.
 
+### Stage contrast at fixed local coda counts
+
+[Audit #3082](../theories/current/joint-starts-by-stage.md#follow-up-hold-each-seconds-coda-counts) · [Frozen plan](recheck-joint-start-stage-local-density/plan.md) · [Scorer](recheck-joint-start-stage-local-density/score.py) · [Independent check](recheck-joint-start-stage-local-density/check.py)
+
+Python 3.11 or newer, standard library only. Supply the pinned S19A retag CSV outside the checkout and the pinned `bouts.csv` and `deployments.csv` from [T-1632](behaviour-labels/README.md). Both programs verify all three SHA-256 digests against the plan.
+
+```sh
+python3 -I experiments/recheck-joint-start-stage-local-density/score.py RETAG BOUTS DEPLOYMENTS
+python3 -I experiments/recheck-joint-start-stage-local-density/check.py RETAG BOUTS DEPLOYMENTS
+```
+
+Expect 29 descent and 65 rest-stage pairs, 1.325748 local versus 2.463675 wide, and `primary | UNRESOLVED | 7 days | 6 blocks`. The checker repeats the primary result and bootstrap, and the scorer additionally prints the frozen sensitivity analyses.
+
 ## T-2806 Planted answers
 
 [Result](../theories/current/planted-answer.md) · [plan and all commands](planted-answer/plan.md#replay) · [the draw](planted-answer/draw.py), [first 250 pages](planted-answer/drawn.csv) · [the plant](planted-answer/plant.py), [what it changed](planted-answer/planted.txt) · [rules of the pages](planted-answer/rules.py) · [runner](planted-answer/run.py) · [score](planted-answer/score.py), [output](planted-answer/output.txt), [page by page](planted-answer/pages.csv) · [yardstick](planted-answer/aimed.py), [output](planted-answer/yardstick.txt), [other windows](planted-answer/window.txt) · [later checks](planted-answer/after.py), [output](planted-answer/after.txt) · [second reading](planted-answer/check.py), [output](planted-answer/check.txt) · [pages added after the review](planted-answer/added.py), [output](planted-answer/added.txt) · [counts after the review](planted-answer/corrections.py), [output](planted-answer/corrections.txt)
