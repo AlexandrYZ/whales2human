@@ -86,6 +86,30 @@ Expect nine tests and first overall row beginning
 `verdict retire`. Errors are in metres. Use the case header for the
 per-call columns and the summary header for the aggregate rows.
 
+## Paired coast
+
+[T-2932 result](../theories/failed/paired-coast.md) · [Frozen plan](paired-coast-plan.md) · [Australian search](paired-coast-archive.md)
+
+Use the [paired swing download](#paired-swing) with the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external directory D. Hashes checked. Python 3.13.18, NumPy
+2.5.5 and SciPy 1.18.1. No manual matching.
+
+```sh
+python3 -I experiments/test_paired_coast.py
+python3 -I experiments/paired_coast.py "$D" > "$D/coast.txt"
+grep -E '^(summary pool |verdict)' "$D/coast.txt"
+awk '/^scenario / && $2!="main" {exit}
+     /^case / && $2!="A" {if ($6==0) {flag=$13; later+=($24!="[]")}
+                         else n[flag,$13]++}
+     END {print later,n["True","True"],n["True","False"],n["False","True"]}' "$D/coast.txt"
+```
+
+Expect five tests, first pool beginning `118 69 30 49 39 47 31 71 16`,
+seven reruns and `verdict retire`. The last line gives calls with later
+starts and counts of adjustments on both sides, at calls alone and
+earlier alone (`98 26 43 21`).
+
 ## Paired minimum
 
 [T-2658 result](../theories/failed/paired-minimum.md) · [Frozen plan](paired-minimum-plan.md) · [Gulf archive replay](paired-minimum-archive.md)
