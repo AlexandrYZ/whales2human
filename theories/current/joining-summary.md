@@ -76,6 +76,13 @@ rates above unchanged.
 
 **A smaller one, without new whales:** listen blind to the pairs within 0.15 s of 2014–2016, beside pairs 0.15 to 0.5 s apart. Are there two whales in both? If not, the fastest starts are a matter of labels ([T-2357](../failed/answering-alone.md#next-test)).
 
+**Check the individual clicks.** In [T-2895](../failed/blind-gap-tracks.md)
+even assigning alternating clicks to the two rows put the median
+delays more than 4 µs apart in ten of 13 pairs on one day. In none
+did every delay on one side clear every delay on the other by that
+much. Look for a partial echo before grouping clicks and retain
+unresolved assignments.
+
 ## The 21 pages
 
 Pages that test whether, when or why two whales start within a second of each other. Left out: pages on what a joined coda looks like (T-552, T-1164), on checking labels (T-762) and on single close pairs.
