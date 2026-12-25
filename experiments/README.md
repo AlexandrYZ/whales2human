@@ -16512,6 +16512,19 @@ A negative gain is a larger squared miss after the adjustment.
 The check reconstructs eligibility, refits and tests the scores without
 importing the main scorer. No manual matching.
 
+## Long stay
+
+[T-2911](../theories/failed/long-stay.md) · [Plan](long-stay/plan.md) · [Output](long-stay/output.txt) · [Checks](long-stay/checks.txt) · [Second program](long-stay/second.txt). `D` holds `clicks/clall.txt` ([S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), SHA-256 checked by the program), `GOC/accessory.csv.zip` and `GOC/gps.csv` (Irvine and others 2019, SHA-256 in [far-depth/inputs.sha256](far-depth/inputs.sha256)) and, for the checks, `S06/` (24 files of [S06](../SOURCES.md#s06-depth-and-posture)). Python 3.11 or newer, NumPy, SciPy and pandas. Each command takes under 30 seconds
+
+```sh
+E=experiments/long-stay
+python3 $E/long_stay.py D --count      # stays and companions
+python3 $E/long_stay.py D --planted    # made-up companions
+python3 $E/long_stay.py D --score      # the planned score
+python3 $E/checks.py D                 # attempts to break it
+python3 $E/second.py D/clicks/clall.txt
+```
+
 ## T-550 Contact by sex
 
 [Plan and follow-ups](contact-split-plan.md) · [Result](../theories/current/contact-split.md)
