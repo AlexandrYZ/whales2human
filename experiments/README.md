@@ -14,6 +14,32 @@ See the [skipped turn replay](../theories/current/skipped-turn.md#coverage-and-r
 See the [joint acceleration replay](../theories/current/conductor.md#coverage-and-replay) for S01 trio forecasts.
 
 See the [full-turn replay](../theories/current/tempo-loop.md#coverage-and-replay) for S01 acceleration sequences.
+
+## Caller-located papers screen
+
+[Results](caller-located-papers.md) · [plan committed before the searches](caller-located-papers-plan.md).
+A data search for Stage 1 Hear `settled`, with no scoring. Needs network
+access. It reads only metadata from the Hugging Face mirror of the Watkins
+database ([S63W](../SOURCES.md#s63w-watkins-database)) into `OUTDIR`,
+outside the repository. No audio is downloaded.
+
+```sh
+python3 -I experiments/caller_located_watkins.py OUTDIR              # search endpoint: 768 rows, 101 coda cuts, 36 flagged
+python3 -I experiments/caller_located_watkins.py OUTDIR --all-rows   # all 15,248 rows: 1,422 Physeter, 1,331 kept, 347 coda cuts, 247 flagged
+python3 -I experiments/caller_located_watkins.py OUTDIR --all-rows --post-hoc   # after review: 24 tapes, 76 notes; 189 not only 'locat'; 40 of 100 unflagged match extra terms
+python3 -I experiments/caller_located_units.py OUTDIR   # after the second review, cache only: tapes, days and distinct notes per count; 202 of 202 'locat' hits are storage lines
+```
+
+The last command reads only the pages cached by the first two and needs no
+network. Its saved output is
+[caller-located-units-output.txt](caller-located-units-output.txt); every
+hit of the two fixed searches is listed in
+[caller-located-papers-searches.md](caller-located-papers-searches.md).
+
+The `--all-rows` pass takes about 40 minutes the first time, because of
+rate limits and the fallback to small pages. Hand coding of the flagged
+notes is a manual step (see the results page).
+
 ## Mirror-rhythm reply
 
 [T-1775 failed prediction](../theories/failed/mirror-rhythm.md) ·
