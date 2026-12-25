@@ -34,7 +34,7 @@ This measures our tests. **It does not show that whales have such a link, or tha
 
 The numbers are rough too. With 21 other goose dates like these the 25 would lie between 12 and 40 in 80% of tries. The program also printed 300 dates for the goats and 1,000 for the humpbacks, but a table without any link often gives such a number too.
 
-**From counts on the pages only, without dates:** people on the telephone fall silent after hearing a goodbye (98 of 100, [T-2499](goodbye-control.md)). Humpbacks (26, [T-2408](../failed/humpback-reply.md)) and minke whales (29, [T-2687](boing-answer.md)) hardly change their calling after another's call. Bryde's whales drop to 3 of 100, but their page says that lost recordings would look the same ([T-2751](https://github.com/DenisSergeevitch/whales2human/pull/2751), **pending**). So a strong link between two animals can exist.
+**From counts on the pages only, without dates:** people on the telephone fall silent after hearing a goodbye (98 of 100, [T-2499](goodbye-control.md)). Humpbacks (26, [T-2408](../failed/humpback-reply.md)) and minke whales (29, [T-2687](boing-answer.md)) hardly change their calling after another's call. Bryde's whales drop to 3 of 100, but their page says that lost recordings would look the same ([T-2751](bryde-wait.md)). So a strong link between two animals can exist.
 
 **How much of a forecast's error can such a link take off?** At best 22% for the geese, 13% for penguins and baboon callers, and **about 1% for a link like the meerkats'**. A page that asks for 1% or more would drop a link of that kind even if it is real. On dates left out, the plainest forecast gained 34% for geese, 5% for penguins and 13% on pairs of baboons. It gained +0.4% for the other baboon and −0.4% for bonobos.
 
@@ -161,7 +161,7 @@ After the score, with the corrected rows. "Half of the geese's link", number of 
 1. **T-420 is out.** [Its page](../failed/return-competition.md) compares next starts that came 100 to 300 ms after a click with next starts at least a second into the call, and asks who made them. No call is the cue, so it fails criterion 3 of our plan. With it the counts for x3.91 were 10 and 23 of 45, without it they are 9 and 22 of 44 ([program](../../experiments/one-scale/without_420.py), [output](../../experiments/one-scale/without_420.txt)). The scored files stay as they were.
 2. **Kinds of call and silence** are now told apart, test by test, and the wrong reason for leaving out the second goose question is named.
 3. **"20 have a range that still includes a link that strong"** counted six that hold only the opposite. It is 14. And "28 of 45" stood beside "77 to 87 of 100" although it belongs to 87 only. At 77 it is 20 of 44.
-4. **Open sources are marked pending,** and the two penguin numbers are explained. #2741, #2745 and #2746 were merged while we worked on this. Their numbers here are those of the merged pages.
+4. **Open sources are marked pending,** and the two penguin numbers are explained. #2741, #2745, #2746 and #2751 were merged while we worked on this. Their numbers here are those of the merged pages.
 
 ## Sources
 
