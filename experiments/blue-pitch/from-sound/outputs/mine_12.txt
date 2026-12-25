@@ -19,11 +19,13 @@ slope middle_pooled -0.237 (-0.256 to -0.218)
 slope start_median -0.274 (-0.294 to -0.254)
 slope middle_median -0.242 (-0.261 to -0.224)
 slope fall -0.048 (-0.065 to -0.030)
+slope start_day_means -0.278 (-0.324 to -0.232)
 start (a) by level class ['-0.280 (-0.312 to -0.248)', '-0.263 (-0.281 to -0.245)', '-0.274 (-0.297 to -0.250)', '-0.257 (-0.281 to -0.233)'] equal weight -0.268 (-0.288 to -0.249)
 start (b) 2017 to 2023, one hydrophone -0.232 (-0.288 to -0.176)
 start     with a step allowed at each change of hydrophone -0.225 (-0.281 to -0.168) steps [-0.31 -0.27]
 start (d) day of year held constant -0.269 (-0.300 to -0.238) per 30 days -0.14
 start leave one year out -0.278 to -0.259
+slope middle_day_means -0.244 (-0.280 to -0.208)
 middle (a) by level class ['-0.242 (-0.269 to -0.215)', '-0.231 (-0.246 to -0.215)', '-0.238 (-0.259 to -0.217)', '-0.235 (-0.257 to -0.214)'] equal weight -0.236 (-0.254 to -0.219)
 middle (b) 2017 to 2023, one hydrophone -0.200 (-0.239 to -0.160)
 middle     with a step allowed at each change of hydrophone -0.194 (-0.238 to -0.149) steps [-0.25 -0.25]

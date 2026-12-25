@@ -55,6 +55,7 @@ def summary():
         for c,n in(('f0','start of the line'),('f1','about 1 s in'),('f3','about 3 s in'),('f6','about 6 s in')):
             h=q.groupby(['year','file'])[c].agg(['median','size']).reset_index();h=h[h['size']>=3];y=h.groupby('year')['median'].median();u=q.groupby(['year','file'])[c].agg(['mean','size']).reset_index();u=u[u['size']>=3].groupby('year')['mean'].mean();print(f'  {n:18s} {s(ols(y.index.values,y.values))} | {len(h)} hours |',y.round(2).to_dict(),'| with means in place of medians',s(ols(u.index.values,u.values)))
     q=d[(d.score>=10)&(d.slope>=-.7)&(d.slope<=-.2)];print('score 10 and more, falling 0.2 to 0.7 Hz a second:',len(q),'lines; yearly value: median of hour medians, hours with 3 or more');show(q,'')
+    H=pd.read_csv('data/my_hours.csv');u=set(H[H.used==1].date+'_'+H[H.used==1].hour.map('{:02d}'.format));h=q.file.str[-2:].astype(int)*3600;k=q[q.file.isin(u)&(q.t>=h)&(q.t<h+3600)];print('the same, only lines that start inside the sampled hour and only hours this page uses:',len(k),'lines');show(k,'')
     for m in(8,10,12,15):q=d[(d.score>=m)&(d.slope<=-.1)];print(f'score {m} and more, falling 0.1 Hz a second or more: {len(q)} lines');show(q,'')
 if __name__=='__main__':
     if sys.argv[1]=='sum':summary();sys.exit()

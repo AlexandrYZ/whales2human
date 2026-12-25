@@ -19,6 +19,7 @@ if __name__=='__main__':
     print(T.round(3).to_string());print('share of calls that fall by 1.5 to 1.8 Hz, just above the limit',C.assign(k=C.fall_hz<1.8).groupby('year').k.mean().round(3).to_dict());Y=T.index.values;R={}
     for k in('start','middle','start_pooled','middle_pooled','start_median','middle_median','fall'):R[k]=ols(Y,T[k]);print('slope',k,s(R[k]))
     for m,k in(('chirp_hz','start'),('mid_hz','middle')):
+        v=C.groupby(['year','date'])[m].mean().groupby('year').mean();print('slope',k+'_day_means',s(ols(v.index.values,v.values)))
         q=pd.qcut(C.level_db,4,labels=False);L=pd.DataFrame({i:C[q==i].groupby('year')[m].mean() for i in range(4)})
         print(k,'(a) by level class',[s(ols(L[i].dropna().index,L[i].dropna())) for i in L],'equal weight',s(ols(Y,L.mean(axis=1).loc[Y])))
         v=T[k].loc[2017:2023];print(k,'(b) 2017 to 2023, one hydrophone',s(ols(v.index,v)))

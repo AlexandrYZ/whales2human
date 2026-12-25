@@ -25,7 +25,7 @@ year
 2025  1149      40       35     0.03       0.88
 2026  1627      65       54     0.03       0.83
 matched 1260 = 5% of mine, 93% of the author's
-chirp_hz constant -0.470 Hz; within 0.5 Hz after it 79.7% (pairs shuffled inside the hour 71.0%); sd 0.44; correlation inside hours 0.50; matched only: slope of difference -0.012 (-0.032 to +0.007)
-mid_hz constant -1.825 Hz; within 0.5 Hz after it 95.3% (pairs shuffled inside the hour 83.0%); sd 0.25; correlation inside hours 0.71; matched only: slope of difference +0.005 (-0.003 to +0.014)
+chirp_hz constant -0.470 Hz; within 0.5 Hz after it 79.7% (pairs shuffled inside the hour, a call may keep its own: 71.0%; every call with the one before it: 69.6%; 61 calls alone in their hour left out); sd 0.44; correlation inside hours 0.50; matched only: slope of difference -0.012 (-0.032 to +0.007)
+mid_hz constant -1.825 Hz; within 0.5 Hz after it 95.3% (pairs shuffled inside the hour, a call may keep its own: 83.0%; every call with the one before it: 81.0%; 61 calls alone in their hour left out); sd 0.25; correlation inside hours 0.71; matched only: slope of difference +0.005 (-0.003 to +0.014)
 middle pitch of my calls the author does not have, minus those shared, by year {2015: -0.29, 2016: -0.33, 2017: -0.35, 2018: -0.31, 2019: -0.23, 2020: -0.22, 2021: -0.35, 2022: -0.14, 2023: -0.28, 2025: -0.34, 2026: -0.14} change a year +0.009 (-0.006 to +0.024)
 author calls with a partner in my looser list: 93%
