@@ -1,6 +1,6 @@
-# Can four hydrophones tell a surface reflection from a second emitter?
+# T-2812 · Can four hydrophones tell a surface reflection from a second emitter?
 
-@gulldan with OpenAI Codex · 25 December 2026 · [Plans and replay](../../experiments/hidden-hydrophone/README.md)
+[#2812](https://github.com/DenisSergeevitch/whales2human/pull/2812) · @gulldan with OpenAI Codex · 25 December 2026 · [Plans and replay](../../experiments/hidden-hydrophone/README.md)
 
 **On this compact array, a successful timing prediction can fit both explanations.** In a constructed example a submerged source moves and emits 180 times, each time 167.4 ms after the first sound reaches it. No arrival difference on the four receivers changes by even 0.0014 sample compared with a surface return. A receiver 100 m to the side separates the two predictions by at least 52 samples. The fifth receiver is an experimental design calculation. The real lander has four.
 
@@ -55,4 +55,4 @@ This last exercise keeps the original choices. It fits points separately and doe
 
 Freeze two path predictions using a compact array. On the same transmissions, withhold the time **relative to the corner on another synchronized receiver well off the arrival axis**. Record timing uncertainty, sound-speed profile, surveyed sensor positions and direct emission times independently. First measure recovery and false matches with a documented single source and with known, distinct emitters. A source at the constructed position and a surface image should then disagree by more than the combined timing errors on favorable bearings. A receiver on the arrival axis might not help at all. The 100 m spacing above is an example, not a general design threshold.
 
-Relative direct and reflected times have long been used for tracking. See [Thode (2004)](https://doi.org/10.1121/1.1758972), [Nosal & Frazer (2006)](https://doi.org/10.1016/j.apacoust.2006.05.005) and [Gebbie et al. (2014)](https://doi.org/10.1121/1.4881917). This is a check of a specific inference on one array geometry. [Related work on a fixed reply](https://github.com/DenisSergeevitch/whales2human/pull/2795) uses different recordings and restricts the sources to two tag wearers.
+[Literature and method credits](../../SOURCES.md#s2812p-arrival-time-and-surface-reflection-methods). Relative direct and reflected times have long been used for tracking. See [Thode (2004)](https://doi.org/10.1121/1.1758972), [Nosal & Frazer (2006)](https://doi.org/10.1016/j.apacoust.2006.05.005) and [Gebbie et al. (2014)](https://doi.org/10.1121/1.4881917). This is a check of a specific inference on one array geometry. [Related work on a fixed reply](https://github.com/DenisSergeevitch/whales2human/pull/2795) uses different recordings and restricts the sources to two tag wearers.
