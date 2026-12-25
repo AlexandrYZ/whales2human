@@ -71,18 +71,16 @@ def first_trigger(clicks):
     times = sorted(clicks)
     if not times:
         return None, "invalid_clicks"
-    first_index, first_time = times[0]
-    if first_index != 1 or not first_time.is_finite() or first_time != 0:
+    if ([index for index, _ in times] != list(range(1, len(times) + 1))
+            or any(not mark.is_finite() for _, mark in times) or times[0][1] != 0
+            or any(left[1] >= right[1] for left, right in zip(times, times[1:]))):
         return None, "invalid_clicks"
     gaps = []
-    for index, time in times[1:]:
-        if index != first_index + 1 or not time.is_finite() or time <= first_time:
-            return None, "invalid_clicks"
-        gap = time - first_time
+    for left, right in zip(times, times[1:]):
+        gap = right[1] - left[1]
         gaps = gaps[-2:] + [gap] if 15 * gap <= 1 else []
         if len(gaps) == 3:
-            return (time, math.log(1 / float(sorted(gaps)[1]))), "issue"
-        first_index, first_time = index, time
+            return (right[1], math.log(1 / float(sorted(gaps)[1]))), "issue"
     return None, "no_trigger"
 
 
