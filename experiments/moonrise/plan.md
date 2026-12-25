@@ -164,3 +164,12 @@ python3 -I moonrise.py trials BINS 32 1 real:0 made:0 ...              # results
 python3 -I moonrise.py score BINS results/cases.csv                    # the one score, results/score.txt
 python3 -I moonrise.py again results/cases.csv                         # the answer from the table of cases alone
 ```
+
+## Note after the score, 25 December 2026
+
+Nothing above was changed. Two programs were added, both after the score: [after.py](after.py) (checks, [output](results/after.txt)) and [check.py](check.py) (second count from the source files, [output](results/check.txt)). "MC, GC, DT, 800 to 1,300 m" and "450 to 1,210 m" are the depths the owners and T-2802 give, we did not check them.
+
+```sh
+python3 -I after.py BINS
+python3 -I check.py ATLANTIC_DIR SPERM_ZIP
+```
