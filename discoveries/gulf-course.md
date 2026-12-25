@@ -50,7 +50,7 @@ Recorders on the sea floor, each with four hydrophones, tell the direction of ev
 - **Where it is weak:** at 85 km inside in 2024 to 2025 and at Wilkinson Basin the drifts do not agree well enough either.
 - **Same day, another recording:** by our way of counting +0.13 of their +0.21 is left, so there too about half or more belongs to the day.
 
-**Rules that stood in the programs only:** a click counts from 11.8 dB above the noise and fits the array within 12%. In a window of 60 s, one every 30 s, a whale has 12 clicks or more and 10 steady intervals, each less than a fifth away from the one before, and clicks closer than 0.12 s count as one. Two whales are 6 degrees apart or more, and a track moves less than 3 degrees from step to step. The error of a drift is multiplied by the root of 2, with at least 0.05 degrees of scatter around the line. [All 9,888 recordings we read](../experiments/aeon/inner-read.csv.gz) are listed now, with the number of whales in each. In 8,570 it is 0.
+**Rules that stood in the programs only:** a click counts from 11.8 dB above the noise and fits the array within 12%. In a window of 60 s, one every 30 s, a whale has 12 clicks or more and 10 steady intervals, each less than a fifth away from the one before, and clicks closer than 0.12 s count as one. Two whales are 6 degrees apart or more, and a track moves less than 3 degrees from step to step. The error of a drift is multiplied by the root of 2, with at least 0.05 degrees of scatter around the line. [All 9,888 recordings we read](../experiments/aeon/inner-read.csv.gz) are listed now, with the number of whales in each, 1,757 together. In 8,570 it is 0.
 
 ## What a tide looks like
 
