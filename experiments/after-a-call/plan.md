@@ -76,3 +76,7 @@ A second program, [recount_listeners.py](recount_listeners.py), is written from 
 ---
 
 *Note of 05:31 UTC, 25 December, before any look at the test encounters after a call:* **the two programs agree on the training encounters.** The second one makes its own list of the 2,249 moments, and it is the same list. It follows 3,077 listeners, the first one 3,084, and 3,043 of them are the same (delays within 3 ms). Its four numbers are +.006, +.009, +.006 and -.041 where the first program has +.015, +.009, +.008 and -.039. Its search for the best path was rewritten to run faster. On 150 made-up tables old and new gave the same path.
+
+---
+
+*Note of 15:16 UTC, 25 December, after the maintainer's review:* the made-up answers behind the table above now have their own files. `KEEP=keep python3 listeners.py planted planted.csv` makes [planted.csv](planted.csv) from the sound, `python3 listeners.py power > power.txt` counts them without the sound, 1,000 tries for each line where the table above had 400. The numbers differ by at most 4 of 100. In that table "end their hunt within 5 minutes" is what the made-up listeners do. The measure is the one of the plan, an echo line that is over within 10 minutes.

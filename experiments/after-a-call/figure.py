@@ -16,7 +16,7 @@ import listeners as L
 INK, GREY, HAIR, BLUE, ORANGE = "#191919", "#666666", "#e3e3e3", "#257de0", "#f47230"
 EXAMPLE = "20190117_041506@1876.5875"                              # the call that begins the bout in the top picture
 SHOWN, TOP = 15., 420.                                             # minutes to each side; ms
-TEXT = {"hush": "falls silent for 30 s", "turn": "turns by .4 ms/s, up or down", "rise": "comes up by .4 ms/s more", "over": "ends its hunt within 5 minutes"}
+TEXT = {"hush": "falls silent for 30 s", "turn": "turns by .4 ms/s, up or down", "rise": "comes up by .4 ms/s more", "over": "ends its hunt within 10 minutes"}
 
 
 def example(a, call):
