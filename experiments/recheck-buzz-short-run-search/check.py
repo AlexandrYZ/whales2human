@@ -153,12 +153,11 @@ def reconstruct(a, b):
 
 
 def collect(records, groups, date, shift, direction):
+    group = groups[(date, shift)]
     for n, a in records.items():
         if a["status"] != "matched" or a["arm"] != "long":
             continue
         b = records[a["match"]]
-        key = (date, shift)
-        group = groups[key]
         group["pairs"].add((direction, n, a["match"]))
         both = a["y"] != "", b["y"] != ""
         group["availability"][f"{int(both[0])}{int(both[1])}"] += 1
