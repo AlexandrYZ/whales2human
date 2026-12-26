@@ -55461,6 +55461,17 @@ The gate takes about a minute on four cores, the score 40 seconds, the others un
 [check.txt](whale-accent/check.txt). `check.py` was written from the plan alone by a separate agent that saw no results. All counts
 and all whole-day distances agree, and the class means differ by less than .01.
 
+## T-3202 · Pacific identity coda placement
+
+[T-3202](../theories/current/pacific-identity-placement.md) compares own-clan identity coda labels at opposite edges of a listed repertoire-day within click count. Use the exact [S02 Pacific v2 file](../SOURCES.md#s02-pacific-codas). Both Python 3.11 scripts verify its SHA-256. The [frozen plan](recheck-pacific-identity-placement/plan.md) records selection, matching and decision rules.
+
+```sh
+python -I experiments/recheck-pacific-identity-placement/score.py PATH_TO_PACIFIC_V2_CSV
+python -I experiments/recheck-pacific-identity-placement/check.py PATH_TO_PACIFIC_V2_CSV
+```
+
+Each prints the [same JSON summary](recheck-pacific-identity-placement/results.json). Expect 3,814 pairs on 187 dates, 28.6643% versus 27.0406%, +1.6237 percentage points, p .162781 and verdict `UNRESOLVED`. To regenerate the full private miss list append `--cases PATH_OUTSIDE_THE_PUBLIC_TREE.json` to the first command. This includes every pair's own-clan indicators and excluded source row locators. Use source catalogue row numbers with the header counted as row 1. Keep this file local.
+
 ## Identity near
 [Finding](../theories/current/identity-near.md) · [plan](identity-near-plan.md). Needs Python 3.10 or later with NumPy and `rdata`, and `pacific_coda_data.csv` and `Figure4_Data.RData` from
 [S02](../SOURCES.md#s02-pacific-codas). Run from the repository root with both files in `$D`.

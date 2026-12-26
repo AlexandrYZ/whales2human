@@ -5608,3 +5608,5 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · @SeiOkami · [#3193](https://github.com/DenisSergeevitch/whales2human/pull/3193) · No discovery changed. The [April surface-path audit](experiments/recheck-reciprocal-surface-path/README.md) found 10 of 19 reversed caller assignments incompatible with the direct-path bound, and none still incompatible when own-side surface reflections were allowed. The result is conditional on the modeled paths and comes from one reused encounter.
 
+2026-12-26 · @SeiOkami · [#3202](https://github.com/DenisSergeevitch/whales2human/pull/3202) · No discovery changed. [Pacific identity coda placement](theories/current/pacific-identity-placement.md) remained unresolved on 3,814 same-count pairs from spent dates. The catalogue's early edge had 28.66% own-clan identity marks against 27.04% at its late edge after weighting, with p .163 under the frozen year reversals. [Independent replay and evidence](experiments/recheck-pacific-identity-placement/results.json). No acoustic exchange boundary or listener was observed. The progress bar stays as it is.
+

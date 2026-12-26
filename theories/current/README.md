@@ -17,6 +17,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-3202 · Pacific identity coda placement](pacific-identity-placement.md) remains unresolved after matching catalogue edges on click count. Continuous onset times and independently assigned callers and exchange boundaries would test acoustic beginnings.
+
 [T-3189 · Faster ongoing turns](ongoing-turn-innovation.md) had no matched comparison on eight reused dates. Check coverage and turn-phase support on synchronized paired tags before scoring heading changes.
 
 [T-2960 · Gaps within archive dives](transit-dive-boundaries.md) compares 437 Norwegian dives with 237 ten-minute segments. Continuous audio and measured strokes could distinguish silent glides from missed detections.
