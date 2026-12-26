@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Pre-registered scoring script for W2-4: within-coda per-click IPI drift
-and speed-stability / focal / overlap precision in S19A.
+"""Scoring script for T-3546: within-coda per-click IPI drift and
+speed-stability / focal / overlap precision in S19A.
+
+run_added() holds every analysis that is not in the plan (added after scoring).
 
 Standard library only (Python 3.11+).
 Frozen plan: experiments/within-coda-ipi-drift/plan.md (commit 294d743c9).
@@ -13,9 +15,13 @@ import hashlib
 import json
 import math
 import random
+import sys
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+import coda_pairs  # the list of codas recorded by two tags, T-3074
 
 EXPECTED_SHA256 = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
 HEBREW_MONTHS = {
@@ -46,6 +52,11 @@ SEED_T2B_PERM = 20261231
 SEED_T2B_BOOT_DATE = 20261232
 SEED_T2C_PERM = 20261233
 SEED_T2C_BOOT_DATE = 20261234
+
+# Added after scoring, not in the plan
+SEED_SIGN_PERM = 20261235
+TIE = 1e-5  # ms. The table is rounded at the 6th or 7th decimal, so smaller differences count as 0
+FAR_CLICK_MS = 0.05  # from the median of its coda
 
 
 def sha256_file(path: Path) -> str:
@@ -260,6 +271,7 @@ def load_and_parse(csv_path: Path) -> tuple[list[dict[str, Any]], dict[str, int]
                 "ipi_ys": valid_ipi_ys,
                 "icis": valid_icis,
                 "is_cross_tag_dup": False,
+                "look_alike": [],
             })
 
     # Cross-tag duplicate detection across all rows grouped by (tag_day, n_clicks)
@@ -285,6 +297,7 @@ def load_and_parse(csv_path: Path) -> tuple[list[dict[str, Any]], dict[str, int]
                             continue
                     ra["is_cross_tag_dup"] = True
                     rb["is_cross_tag_dup"] = True
+                    ra["look_alike"].append(rb["row_idx"])
                     dup_pairs += 1
 
     funnel["cross_tag_dup_pairs"] = dup_pairs
@@ -676,6 +689,7 @@ def run_matched_contrast(
     *,
     seed_perm: int,
     seed_boot: int,
+    equal_strata: bool = False,
 ) -> dict[str, Any]:
     """Matched two-arm contrast: arm_A minus arm_B within strata.
     strata_map maps stratum_key -> (iso_date, vals_A, vals_B).
@@ -685,7 +699,7 @@ def run_matched_contrast(
         d, va, vb = strata_map[k]
         if len(va) >= MIN_STRATUM_PER_ARM and len(vb) >= MIN_STRATUM_PER_ARM:
             na, nb = len(va), len(vb)
-            w = (2.0 * na * nb) / (na + nb)
+            w = 1.0 if equal_strata else (2.0 * na * nb) / (na + nb)
             diff = mean(va) - mean(vb)
             kept.append((k, d, va, vb, w, diff))
 
@@ -852,8 +866,103 @@ def judge_test2(res: dict[str, Any], p_key: str, ci_key: str, lodo_key: str) -> 
     return "MIXED"
 
 
+def signs(values: list[float]) -> dict[str, int]:
+    down = sum(1 for v in values if v < -TIE)
+    up = sum(1 for v in values if v > TIE)
+    return {"down": down, "up": up, "zero": len(values) - down - up}
+
+
+def run_added(eligible: list[dict[str, Any]], focal_1: list[dict[str, Any]], focal_0: list[dict[str, Any]]) -> dict[str, Any]:
+    """Not in the plan, added after scoring in answer to the review."""
+    slope = "slope_ms_per_click"
+    inner = [[(k, y) for k, y in zip(r["ipi_ks"], r["ipi_ys"]) if 1 < k < r["n_clicks"]] for r in focal_1]
+    by_date: dict[str, list[float]] = defaultdict(list)
+    for r in focal_1:
+        by_date[r["iso_date"]].append(r[slope])
+    date_signs = {d: signs(v) for d, v in sorted(by_date.items())}
+
+    # One test: more falling than rising codas than if the clicks of each coda had any order?
+    observed = signs([r[slope] for r in focal_1])
+    net = observed["down"] - observed["up"]
+    codas = []
+    for r in focal_1:
+        mk = mean(r["ipi_ks"])
+        den = sum((k - mk) ** 2 for k in r["ipi_ks"])
+        codas.append(([(k - mk) / den for k in r["ipi_ks"]], list(r["ipi_ys"])))
+    rng = random.Random(SEED_SIGN_PERM)
+    as_far = 0
+    for _ in range(N_PERM):
+        n = 0
+        for wts, ys in codas:
+            rng.shuffle(ys)
+            s = sum(w * y for w, y in zip(wts, ys))
+            n += (s < -TIE) - (s > TIE)
+        as_far += abs(n) >= abs(net)
+
+    # The slope without clicks far from the median of their coda
+    near, n_far = [], 0
+    for r in focal_1:
+        pts = [(k, y) for k, y in zip(r["ipi_ks"], r["ipi_ys"]) if abs(y - r["median_ipi_ms"]) < FAR_CLICK_MS - TIE]
+        n_far += len(r["ipi_ks"]) - len(pts)
+        if len(pts) < MIN_VALID_IPI:
+            continue
+        ks, ys = [p[0] for p in pts], [p[1] for p in pts]
+        s = ols_slope(ks, ys)
+        near.append({**r, "ipi_ks": ks, "ipi_ys": ys, slope: s, "rel_slope_pct_per_click": 100.0 * s / median(ys), "endpoint_shift_ms": ys[-1] - ys[0]})
+
+    # Look-alike rows beside the list of T-3074, and one coda with Focal 1 on one tag and 0 on the other
+    row = {r["row_idx"]: r for r in eligible}
+    listed = coda_pairs.listed("S19A")
+    listed_pairs = {frozenset((p["line"], p["other_line"])) for p in listed}
+    listed_rows = {i for p in listed_pairs for i in p}
+    alike_pairs = {frozenset((r["row_idx"], o)) for r in eligible for o in r["look_alike"]}
+    alike_rows = {i for p in alike_pairs for i in p}
+    both_wearer = 0
+    diffs: list[tuple[str, float, float]] = []
+    for p in listed:
+        a, b = row.get(p["line"]), row.get(p["other_line"])
+        if a is None or b is None:
+            continue
+        if a["focal"] == b["focal"] == 1:
+            both_wearer += 1
+        if {a["focal"], b["focal"]} == {0, 1}:
+            if a["focal"] == 0:
+                a, b = b, a
+            diffs.append((a["iso_date"], a["mad_ipi_ms"] - b["mad_ipi_ms"], a["cv_ipi"] - b["cv_ipi"]))
+
+    return {
+        "slope_signs": {
+            "focal_1": observed,
+            "focal_1_n3_4": signs([r[slope] for r in focal_1 if r["n_clicks"] < 5]),
+            "focal_1_n5": signs([r[slope] for r in focal_1 if r["n_clicks"] == 5]),
+            "focal_1_n6plus": signs([r[slope] for r in focal_1 if r["n_clicks"] >= 6]),
+            "focal_1_interior": signs([ols_slope([k for k, _ in p], [y for _, y in p]) for p in inner if len(p) >= MIN_VALID_IPI]),
+            "focal_0": signs([r[slope] for r in focal_0]),
+            "focal_1_dates_mostly_down": sum(1 for v in date_signs.values() if v["down"] > v["up"]),
+            "focal_1_dates_mostly_up": sum(1 for v in date_signs.values() if v["down"] < v["up"]),
+            "p_perm_focal_1_down_minus_up": round((1 + as_far) / (N_PERM + 1), 6),
+            "focal_1_median_last_minus_first_ms": round(median([r["endpoint_shift_ms"] for r in focal_1]), 6),
+        },
+        "without_far_clicks": {"n_far_clicks": n_far, **run_test1_stratum(near)},
+        "look_alike_rows_beside_the_list": {
+            "look_alike_pairs": len(alike_pairs),
+            "listed_pairs": len(listed_pairs),
+            "in_both": len(alike_pairs & listed_pairs),
+            "look_alike_rows_not_listed": len(alike_rows - listed_rows),
+            "listed_rows_missed": len(listed_rows - alike_rows),
+        },
+        "one_coda_two_labels": {
+            "listed_pairs_focal_1_on_both_tags": both_wearer,
+            "pairs_focal_1_and_0": len(diffs),
+            "mad_focal_1_minus_0": signs([d[1] for d in diffs]),
+            "cv_focal_1_minus_0": signs([d[2] for d in diffs]),
+            "mad_by_date": {d: signs([x[1] for x in diffs if x[0] == d]) for d in sorted({x[0] for x in diffs})},
+        },
+    }
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Score W2-4 within-coda IPI drift & precision on S19A.")
+    ap = argparse.ArgumentParser(description="Score T-3546 within-coda IPI drift & precision on S19A.")
     ap.add_argument("--s19a", type=Path, required=True, help="Path to S19A dswp-2014-2016-retagged-maor-2025.csv")
     ap.add_argument("--out", type=Path, required=True, help="Path to write results.json")
     args = ap.parse_args()
@@ -940,8 +1049,6 @@ def main() -> None:
     t2c_pri_cv = run_matched_contrast(build_t2c(eligible, "cv_ipi", ov_pri, nov_pri), seed_perm=SEED_T2C_PERM, seed_boot=SEED_T2C_BOOT_DATE)
     t2c_all_mad = run_matched_contrast(build_t2c(eligible, "mad_ipi_ms", ov_all, nov_all), seed_perm=SEED_T2C_PERM, seed_boot=SEED_T2C_BOOT_DATE)
     t2c_all_cv = run_matched_contrast(build_t2c(eligible, "cv_ipi", ov_all, nov_all), seed_perm=SEED_T2C_PERM, seed_boot=SEED_T2C_BOOT_DATE)
-    t2c_f1_mad = run_matched_contrast(build_t2c(focal_1, "mad_ipi_ms", ov_pri, nov_pri), seed_perm=SEED_T2C_PERM, seed_boot=SEED_T2C_BOOT_DATE)
-    t2c_f0_mad = run_matched_contrast(build_t2c(focal_0, "mad_ipi_ms", ov_pri, nov_pri), seed_perm=SEED_T2C_PERM, seed_boot=SEED_T2C_BOOT_DATE)
 
     verdicts = {
         "test1_focal1_drift": judge_test1(t1_primary, t1_f1_dd),
@@ -1012,8 +1119,36 @@ def main() -> None:
             "primary_overlap_vs_non_overlap_cv": t2c_pri_cv,
             "all_overlap_vs_non_overlap_mad": t2c_all_mad,
             "all_overlap_vs_non_overlap_cv": t2c_all_cv,
-            "focal_1_overlap_vs_non_overlap_mad": t2c_f1_mad,
-            "focal_0_overlap_vs_non_overlap_mad": t2c_f0_mad,
+        },
+    }
+
+    # Not in the plan. Added after scoring
+    listed_rows = set(coda_pairs.other("S19A"))
+    unlisted = [r for r in eligible if r["row_idx"] not in listed_rows]
+    seeds_b = {"seed_perm": SEED_T2B_PERM, "seed_boot": SEED_T2B_BOOT_DATE}
+    seeds_c = {"seed_perm": SEED_T2C_PERM, "seed_boot": SEED_T2C_BOOT_DATE}
+    ci_date = "boot_ci95_equal_date"
+    lodo = "lodo_equal_date_range"
+    output["added_after_scoring"] = {
+        **run_added(eligible, focal_1, focal_0),
+        "listed_pairs_out": {
+            "test1_focal_1": run_test1_stratum([r for r in unlisted if r["focal"] == 1]),
+            "test2b_mad": run_matched_contrast(build_t2b(unlisted, "mad_ipi_ms"), **seeds_b),
+            "test2b_cv": run_matched_contrast(build_t2b(unlisted, "cv_ipi"), **seeds_b),
+        },
+        "strata_alike_within_date": {
+            "test2b_mad": run_matched_contrast(build_t2b(eligible, "mad_ipi_ms"), **seeds_b, equal_strata=True),
+            "test2b_cv": run_matched_contrast(build_t2b(eligible, "cv_ipi"), **seeds_b, equal_strata=True),
+            "test2c_mad": run_matched_contrast(build_t2c(eligible, "mad_ipi_ms", ov_pri, nov_pri), **seeds_c, equal_strata=True),
+            "test2c_cv": run_matched_contrast(build_t2c(eligible, "cv_ipi", ov_pri, nov_pri), **seeds_c, equal_strata=True),
+        },
+        "verdict_if_equal_date_p_decides": {
+            "test2a_mad": judge_test2(t2a_f1_mad, "p_perm_equal_date_r", "boot_ci95_equal_date_r", "lodo_equal_date_r_range"),
+            "test2a_cv": judge_test2(t2a_f1_cv, "p_perm_equal_date_r", "boot_ci95_equal_date_r", "lodo_equal_date_r_range"),
+            "test2b_mad": judge_test2(t2b_mad, "p_perm_equal_date", ci_date, lodo),
+            "test2b_cv": judge_test2(t2b_cv, "p_perm_equal_date", ci_date, lodo),
+            "test2c_mad": judge_test2(t2c_pri_mad, "p_perm_equal_date", ci_date, lodo),
+            "test2c_cv": judge_test2(t2c_pri_cv, "p_perm_equal_date", ci_date, lodo),
         },
     }
 

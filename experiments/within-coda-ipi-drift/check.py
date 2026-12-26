@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
-"""Independent stdlib-only verifier for W2-4 (within-coda IPI drift & precision).
+"""Second program for T-3546, by the same agent as score.py, with no import from it.
 
-ZERO imports from score.py. Independently reads S19A CSV and verifies every
-key count, point estimate, permutation p-value direction, and verdict in
-experiments/within-coda-ipi-drift/results.json.
+Recomputed from S19A: the counts of rows and codas, and the slopes, correlations and
+differences of all planned runs. From the runs added after scoring: the signs of the
+slopes, the pair counts, the listed-pairs-out estimates and the same-coda comparison.
+
+Derived again from the values stored in results.json: the seven verdicts of the plan
+and those with the equal-date p.
+
+NOT recomputed: any p-value, bootstrap interval, leave-one-out range, Spearman rho, or
+the runs without far clicks and with all strata alike. They come from score.py alone.
 """
 from __future__ import annotations
 
@@ -13,8 +19,12 @@ import hashlib
 import json
 import math
 import statistics
+import sys
 from collections import defaultdict
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+import coda_pairs  # the list of codas recorded by two tags, T-3074
 
 PINNED_SHA = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
 HEB_MAP = {"מרץ": 3, "מאי": 5}
@@ -85,7 +95,7 @@ def eq(a: object, b: object, label: str = "") -> None:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Independent verifier for W2-4 results.json")
+    ap = argparse.ArgumentParser(description="Recount of T-3546 results.json")
     ap.add_argument("--s19a", type=Path, required=True)
     ap.add_argument("--results", type=Path, default=Path("experiments/within-coda-ipi-drift/results.json"))
     args = ap.parse_args()
@@ -100,7 +110,7 @@ def main() -> None:
     rows = []
     sentinel_skips = 0
     with args.s19a.open("r", newline="", encoding="utf-8-sig") as fh:
-        for rec in csv.DictReader(fh):
+        for line, rec in enumerate(csv.DictReader(fh), 2):
             dt = norm_date(rec["Date"])
             tag = rec["Tag"].strip()
             td = tag[:-1]
@@ -132,6 +142,7 @@ def main() -> None:
             i1 = to_float(rec.get("ICI1"))
             i2 = to_float(rec.get("ICI2"))
             rows.append({
+                "line": line,
                 "date": dt,
                 "tag": tag,
                 "td": td,
@@ -154,6 +165,7 @@ def main() -> None:
         if r["i1"] is not None and r["i2"] is not None:
             by_td_nc[(r["td"], r["nc"])].append(r)
     dup_pairs = 0
+    alike: set[frozenset[int]] = set()
     for grp in by_td_nc.values():
         for i in range(len(grp)):
             for j in range(i + 1, len(grp)):
@@ -166,6 +178,7 @@ def main() -> None:
                     a["dup"] = True
                     b["dup"] = True
                     dup_pairs += 1
+                    alike.add(frozenset((a["line"], b["line"])))
 
     elig = [r for r in rows if r["nc"] >= 3 and len(r["ks"]) >= 3]
     for r in elig:
@@ -220,6 +233,9 @@ def main() -> None:
     verify_t1(f0, t1["focal_0_secondary"], "t1.focal_0_secondary")
     verify_t1([r for r in f1 if not r["dup"]], t1["focal_1_drop_dups"], "t1.focal_1_drop_dups")
     verify_t1([r for r in f0 if not r["dup"]], t1["focal_0_drop_dups"], "t1.focal_0_drop_dups")
+    verify_t1([r for r in f1 if r["name"] != "UNID"], t1["focal_1_named_only"], "t1.focal_1_named_only")
+    verify_t1([r for r in f1 if r["nc"] == 5], t1["focal_1_n5"], "t1.focal_1_n5")
+    verify_t1([r for r in f1 if r["nc"] >= 6], t1["focal_1_n6plus"], "t1.focal_1_n6plus")
     verify_t1(f1, t1["focal_1_interior_only"], "t1.focal_1_interior_only", interior=True)
 
     # 3. Verify Test 2a
@@ -327,6 +343,84 @@ def main() -> None:
         "t2c.all_cv",
     )
 
+    # 5. Runs added after scoring
+    add = res["added_after_scoring"]
+
+    def signs(vals: list[float]) -> dict[str, int]:
+        kinds = [0 if abs(v) <= 1e-5 else (1 if v > 0 else -1) for v in vals]
+        return {"down": kinds.count(-1), "up": kinds.count(1), "zero": kinds.count(0)}
+
+    sg = add["slope_signs"]
+    eq(signs([r["slope"] for r in f1]), sg["focal_1"], "signs.focal_1")
+    eq(signs([r["slope"] for r in f1 if r["nc"] < 5]), sg["focal_1_n3_4"], "signs.n3_4")
+    eq(signs([r["slope"] for r in f1 if r["nc"] == 5]), sg["focal_1_n5"], "signs.n5")
+    eq(signs([r["slope"] for r in f1 if r["nc"] >= 6]), sg["focal_1_n6plus"], "signs.n6plus")
+    eq(signs([r["slope"] for r in f0]), sg["focal_0"], "signs.focal_0")
+    inner = [[(k, y) for k, y in zip(r["ks"], r["ys"]) if 1 < k < r["nc"]] for r in f1]
+    eq(signs([lin_slope([k for k, _ in p], [y for _, y in p]) for p in inner if len(p) >= 3]), sg["focal_1_interior"], "signs.interior")
+
+    listed = coda_pairs.listed("S19A")
+    pairs = {frozenset((p["line"], p["other_line"])) for p in listed}
+    in_list, in_alike = set().union(*pairs), set().union(*alike)
+    eq(
+        {
+            "look_alike_pairs": len(alike),
+            "listed_pairs": len(pairs),
+            "in_both": len(alike & pairs),
+            "look_alike_rows_not_listed": len(in_alike - in_list),
+            "listed_rows_missed": len(in_list - in_alike),
+        },
+        add["look_alike_rows_beside_the_list"],
+        "look_alike_rows_beside_the_list",
+    )
+    out = [r for r in elig if r["line"] not in in_list]
+    verify_t1([r for r in out if r["focal"] == 1], add["listed_pairs_out"]["test1_focal_1"], "listed_out.t1")
+    verify_contrast(strata_focal(out, "mad"), add["listed_pairs_out"]["test2b_mad"], "listed_out.t2b_mad")
+    verify_contrast(strata_focal(out, "cv"), add["listed_pairs_out"]["test2b_cv"], "listed_out.t2b_cv")
+
+    by_line = {r["line"]: r for r in elig}
+    two = [(by_line[p["line"]], by_line[p["other_line"]]) for p in listed if p["line"] in by_line and p["other_line"] in by_line]
+    mixed = [(a, b) if a["focal"] == 1 else (b, a) for a, b in two if {a["focal"], b["focal"]} == {0, 1}]
+    one = add["one_coda_two_labels"]
+    eq(sum(a["focal"] == b["focal"] == 1 for a, b in two), one["listed_pairs_focal_1_on_both_tags"], "one_coda.both")
+    eq(len(mixed), one["pairs_focal_1_and_0"], "one_coda.pairs")
+    eq(signs([a["mad"] - b["mad"] for a, b in mixed]), one["mad_focal_1_minus_0"], "one_coda.mad")
+    eq(signs([a["cv"] - b["cv"] for a, b in mixed]), one["cv_focal_1_minus_0"], "one_coda.cv")
+
+    # 6. Verdicts again, from the stored p-values and intervals
+    def off0(pair: list[float]) -> bool:
+        return pair[0] * pair[1] > 0
+
+    def rule1(r: dict, dd: dict) -> str:
+        d, w = r["equal_date_mean_ms_per_click"], r["equal_whale_mean_ms_per_click"]
+        pc, pd = r["p_perm_coda"], r["p_perm_date"]
+        cd, cw = off0(r["boot_ci95_equal_date"]), off0(r["boot_ci95_equal_whale"])
+        steady = off0(r["lodo_equal_date_range"]) and off0(r["lowo_equal_whale_range"]) and d * dd["equal_date_mean_ms_per_click"] > 0
+        if max(pc, pd) < 0.01 and cd and cw and d * w > 0 and abs(d) >= 0.002 and steady:
+            return "SUPPORTED"
+        return "NULL" if min(pc, pd) >= 0.05 or (not cd and not cw and abs(d) < 0.002) else "MIXED"
+
+    def rule2(r: dict, p: str) -> str:
+        r_ = "_r" if "equal_date_mean_r" in r else ""
+        ci = off0(r["boot_ci95_equal_date" + r_])
+        if r[p] < 0.01 and ci and off0(r["lodo_equal_date" + r_ + "_range"]):
+            return "SUPPORTED"
+        return "NULL" if r[p] >= 0.05 or not ci else "MIXED"
+
+    runs = {
+        "test2a_speed_stability_mad": (t2a["focal_1_mad"], "p_perm_pooled_r", "p_perm_equal_date_r", "test2a_mad"),
+        "test2a_speed_stability_cv": (t2a["focal_1_cv"], "p_perm_pooled_r", "p_perm_equal_date_r", "test2a_cv"),
+        "test2b_focal_precision_mad": (t2b["mad_all"], "p_perm_weighted", "p_perm_equal_date", "test2b_mad"),
+        "test2b_focal_precision_cv": (t2b["cv_all"], "p_perm_weighted", "p_perm_equal_date", "test2b_cv"),
+        "test2c_overlap_precision_mad": (t2c["primary_overlap_vs_non_overlap_mad"], "p_perm_weighted", "p_perm_equal_date", "test2c_mad"),
+        "test2c_overlap_precision_cv": (t2c["primary_overlap_vs_non_overlap_cv"], "p_perm_weighted", "p_perm_equal_date", "test2c_cv"),
+    }
+    eq(rule1(t1["focal_1_primary"], t1["focal_1_drop_dups"]), res["verdicts"]["test1_focal1_drift"], "verdict.test1")
+    for name, (r, p, p_date, short) in runs.items():
+        eq(rule2(r, p), res["verdicts"][name], f"verdict.{name}")
+        eq(rule2(r, p_date), add["verdict_if_equal_date_p_decides"][short], f"verdict_equal_date.{short}")
+
+    print("Recomputed: counts and estimates. Derived from stored values: verdicts. Not recomputed: p-values and intervals.")
     print("CHECK PASS")
 
 
