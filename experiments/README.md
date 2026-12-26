@@ -58452,3 +58452,14 @@ python3 -I $E/comeback.py worlds null 200 7   # also residents, place, names 200
 Expect `same file as in the plan`, then `near 0.332, far 0.126` with `VERDICT days: yes` and `near 0.222, far 0.092` with `VERDICT years: yes`. The score takes a minute or two, the made-up seas hours. No manual step.
 
 **One line changed after the score.** A loop over a set ran in another order each time, so `score.txt` cannot be repeated to the last digit. The program now sorts it and gives `score_again.txt`, which differs by at most 0.003 in some ranges and one mean. `worlds.txt` was made before that change and was not run again.
+
+## T-3242 · Blue whale feeding state after audit marks
+
+[Result](../theories/current/blue-whale-audit-state.md) · [Frozen plan](recheck-blue-whale-audit-state/plan.md). Use Python 3.12+ with SciPy and the four SHA-256-pinned original MATs in the plan. Place the two PRH and two lunge files in one external input directory with their original names. The second argument is a file outside this repository. It receives all selected anchors, rejected audit marks, pair memberships and follow-up cases for independent verification.
+
+```sh
+python -I -X utf8 experiments/recheck-blue-whale-audit-state/score.py INPUT_DIR PRIVATE_CASES_PATH
+python -I -X utf8 experiments/recheck-blue-whale-audit-state/check.py INPUT_DIR PRIVATE_CASES_PATH
+```
+
+Expect 0 matched acoustic pairs from 6 Call and 2 Interesting anchors. The 322 movement-only pairs have 13 ascent and 14 level sustained exits. The independent reconstruction checks 35,296 scalar case fields. No manual scoring.

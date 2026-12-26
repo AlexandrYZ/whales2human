@@ -3,6 +3,7 @@ import argparse
 from bisect import bisect_left, bisect_right
 from collections import Counter
 from dataclasses import asdict, dataclass
+from datetime import date, timedelta
 from hashlib import file_digest
 import json
 from pathlib import Path
@@ -84,9 +85,12 @@ class Deployment:
         self.depth[grid[valid]] = np.maximum(0, p[valid])
         self.segment_end = np.full(len(self.time), -1)
         for start, end in runs(np.isfinite(self.time)):
-            self.time[start : min(start + 30, end)] = np.nan
-            self.time[max(start, end - 30) : end] = np.nan
-            self.segment_end[start + 30 : end - 30 if end - start > 60 else start + 30] = end - 31
+            if end - start <= 60:
+                self.time[start:end] = np.nan
+                continue
+            self.time[start : start + 30] = np.nan
+            self.time[end - 30 : end] = np.nan
+            self.segment_end[start + 30 : end - 30] = end - 31
         self.depth[~np.isfinite(self.time)] = np.nan
 
         self.starts = np.full(len(self.time), -1)
@@ -244,6 +248,40 @@ def table(groups):
     return {key: dict(Counter(row["outcome"] for row in rows)) for key, rows in groups.items()}
 
 
+def day(row):
+    return date(1970, 1, 1) + timedelta(days=int(row["t"] // DAY))
+
+
+def by_day(groups):
+    return {d.isoformat(): table({key: [row for row in rows if day(row) == d]
+                                for key, rows in groups.items()})
+            for d in sorted({day(row) for rows in groups.values() for row in rows})}
+
+
+def pooled_background(cases):
+    left, right = [], []
+    same_dive = 0
+    for tag in TAGS:
+        tag_cases = cases[tag]
+        rows = tag_cases["background"]
+        for i, j in tag_cases["background_pairs"]:
+            a, b = rows["ascent"][i], rows["level"][j]
+            left.append(a)
+            right.append(b)
+            same_dive += a["start"] == b["start"]
+    pairs = [(i, i) for i in range(len(left))]
+    days = sorted({day(row) for row in left + right})
+    return {
+        "same_dive": same_dive,
+        "paired": paired(pairs, left, right),
+        "leave_one_day_out": {
+            d.isoformat(): paired([(i, j) for i, j in pairs
+                                   if d not in (day(left[i]), day(right[j]))], left, right)
+            for d in days
+        },
+    }
+
+
 def run(folder, **options):
     cases, summary = {}, {}
     for index, name in enumerate(TAGS):
@@ -258,11 +296,7 @@ def run(folder, **options):
         summary[name] = {
             "background": table(background),
             "background_paired": paired(bg_pairs, background["ascent"], background["level"]),
-            "background_days": {
-                day: table({phase: [row for row in rows if int(row["t"] // DAY) == day]
-                            for phase, rows in background.items()})
-                for day in sorted({int(row["t"] // DAY) for rows in background.values() for row in rows})
-            },
+            "background_days": by_day(background),
         }
         if index == 0:
             audit, rejected = data.audit_anchors()
@@ -271,6 +305,9 @@ def run(folder, **options):
             cases[name].update(audit=audit, audit_pairs=pairs, rejected=rejected)
             summary[name].update(
                 audit=table(audit), audit_paired=paired(pairs, audit["2"], audit["1"]),
+                audit_days=by_day(audit),
+                audit_phases={code: dict(Counter(row["phase"] for row in rows))
+                              for code, rows in audit.items()},
                 audit_non_ascent=paired(
                     [[i, j] for i, j in pairs if audit["2"][i]["phase"] != "ascent"],
                     audit["2"], audit["1"],
@@ -278,6 +315,7 @@ def run(folder, **options):
                 rejected={str(code): dict(Counter(reason for _, c, reason in rejected if c == code))
                           for code in CODES},
             )
+    summary["pooled_background"] = pooled_background(cases)
     return cases, summary
 
 
