@@ -1204,7 +1204,7 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1622 · Peak filtering across recording stations](id-peakquality.md)
 
-[T-2215 · Even optimal monotone abstention missed 25% on chronological queries](id-frontier.md)
+[T-2215 · Optimal monotone abstention fell one hit short of 25% on the natural schedule](id-frontier.md)
 
 [T-1802 · Calibrating rejection with known nonmembers](id-tailgate.md)
 

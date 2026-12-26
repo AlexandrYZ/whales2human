@@ -6,7 +6,10 @@ T-2215 · @alitsvin with Codex · [Plan 6c253da30](id-frontier-plan.md) · [Code
 coverage on the natural schedule within both error limits.** Even
 choosing after seeing every label gave at most 32 correct names among
 132 known trials (24.24%), one short. With zero errors, the ceiling
-was 30. Dropping February 18 reduced both ceilings to 2/104.
+was 30. Under the same 10% limits the masked schedule reached
+45/161 (28.0%) and its supported subset reached 45/126 (35.7%).
+The supported subset also crossed 25% with zero errors at 32/126
+(25.4%).
 
 The winner is fixed. The oracle can only choose whether to issue it
 using its score and its lead over the runner-up. If it issues at a
@@ -61,8 +64,24 @@ but a winning score of .8583 and margin of .1631. It alone dominates
 | Feb 18 |28|0|28|
 | Mar 2 |0|0|0|
 
-Removing February 1 removes all twelve natural absences. The resulting
-54/115 limited ceiling cannot test false acceptance of newcomers.
+## Sensitivity to the omitted query date
+
+**Four of seven omissions reversed the natural schedule's one-hit
+miss under the 10% limits.** Removing February 1 removes all twelve
+natural absences, so that comparison cannot test false acceptance
+of newcomers. Removing February 18 reduced both natural ceilings
+to 2/104.
+
+| Omitted date in 2005 | Natural ceiling under the 10% limits | Reaches 25% |
+|---|---:|---|
+| February 1 | 54/115 | Yes |
+| February 2 | 32/121 | Yes |
+| February 3 | 31/85 | Yes |
+| February 7 | 29/120 | No |
+| February 17 | 33/116 | Yes |
+| February 18 | 2/104 | No |
+| March 2 | 32/131 | No |
+
 When February 18 is dropped, the limited masked ceiling falls to
 16/133 and the supported subset to 16/98. Every schedule therefore
 fails the 25% screen on at least one omission. Date omissions keep
