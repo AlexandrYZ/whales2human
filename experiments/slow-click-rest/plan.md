@@ -81,3 +81,5 @@ python3 -I $E/score.py score $D/pages $D/Manuscript_mtab_etab.Rd $D/2019.Rdata $
 The blind run prints counts of case dives per test whale without any outcome. The score is run once.
 
 *26 December 2026: nothing above has changed since `120152a72`, before the score. Three statements above are corrected on the [result page](../../theories/failed/slow-click-next-dive.md#corrected-after-review): whose slow clicks the development pages mark, what had been read of the test whales, and the development numbers, which rest on a 2019 table with missing feeding marks.*
+
+*26 December 2026, after a second review: two more statements above are corrected there. For 95 of the 585 scored development dives the climb lies outside the plots that show the slow clicks. They were wrongly counted as unmarked. And other males have public slow-click times, though not assigned to the wearer.*

@@ -1,7 +1,9 @@
-"""POST HOC, 26 December 2026, after the score and an independent review. Nothing here decides; the verdict is in score.txt.
+"""POST HOC, 26 December 2026, after the score and two independent reviews. Nothing here decides; the verdict is in score.txt.
 
-1. The 2019 table (S160W) lacks feeding marks that the field team's own pages (S300F Appendix B) show, reported in open
-   PR #2964. Which minutes, what the development tries look like with them, and the test with a rival refitted on them.
+1. Two gaps in the development data. The 2019 table (S160W) lacks feeding marks that the field team's own pages (S300F
+   Appendix B) show (T-2964). And the drawing on a page often starts after its table and ends before it. Slow clicks are read
+   from the drawing, so a dive outside it cannot be marked, and rest.py counted it as unmarked. How large both gaps are,
+   what the development tries look like without them, and the test with a rival refitted without them.
 2. How often development whales pass the whole of plan rule 8. power.py did not apply all of its conditions at once.
 3. Raw buzzes of the test whales, 2019 sonar minutes, and case dives with minutes without sound.
 
@@ -16,20 +18,45 @@ import numpy as np  # noqa: E402
 import recount  # noqa: E402
 import rest  # noqa: E402
 from dev import NEW, OLD, load, read  # noqa: E402
-from rule import dives  # noqa: E402
+from rule import dives, moments  # noqa: E402
 from score import BUZZ, build, test_tables  # noqa: E402
+from tables import shift  # noqa: E402
 
-GAPS = ("sw19_244a", "sw19_255b")      # the two tags named in #2964
+GAPS = ("sw19_244a", "sw19_255b")      # the two tags named in T-2964
 TRIES = ("surface minutes before it, log", "next dive minutes, log", "next dive depth / 100 m", "next dive log(1 + buzzes)")
 
 
-def page_buzzes(T, page):
-    """Buzz marks of a page counted in the minute rows of its table, on the clock that dev.load() settled from the depths."""
-    slow = np.sort(page["marks"]["slow"][:, 0])
-    s = page["marks"]["buzz"][:, 0] - (slow[0] - T["slow"][0])
+def drawing(T, page):
+    """First and last second of the drawn depth curve, and the buzz marks, on the clock of the table (as development.tag settles it)."""
+    x = np.concatenate(page["trace"])
+    x = x[np.argsort(x[:, 0], kind="stable")]
+    day = (T["utc"] + T["t"][0]) % 86400 - T["t"][0]
+    d = min(shift(T, x[:, 0], x[:, 1], day + k * 86400, 90) for k in (-1, 0, 1))[1]
+    return x[0, 0] - d, x[-1, 0] - d, page["marks"]["buzz"][:, 0] - d
+
+
+def clock_error(T, a0, page):
+    """Seconds between the settled clock and the hours printed on the page, both UTC."""
+    first = min(q[:, 0].min() for q in page["trace"])
+    return (first - (T["utc"] + a0) + 43200) % 86400 - 43200
+
+
+def per_row(T, s):
+    """How many of the seconds s fall in the minute of each row."""
     i = np.searchsorted(T["t"], s, side="right") - 1
     ok = (i >= 0) & (s - T["t"][i] < 60)
     return np.bincount(i[ok], minlength=len(T["t"]))
+
+
+def cases(tables, drawn=None):
+    """R and Y of score.build(). With drawn: only case dives with a climbing minute that lies whole inside the drawing."""
+    R, Y, _ = build(tables)
+    if drawn:
+        for w in R:
+            M = moments(tables[w])
+            ok = np.isin(R[w][:, 0], M[drawn[w][M[:, 1].astype(int)], 0])
+            R[w], Y[w] = R[w][ok], Y[w][ok]
+    return {w: x for w, x in R.items() if len(x)}, Y
 
 
 def rolls(R, beta, whales=None):
@@ -78,29 +105,51 @@ if __name__ == "__main__":
     pages, a, b, svg = sys.argv[1:5]
     dev, rng = load(pages, a, b), np.random.default_rng(1)
 
-    print("1. BUZZ MINUTES OF 2019, TABLE (S160W) AGAINST PAGE (S300F)")
-    print("minutes with sound: in both, table only, page only; deep dives with no buzz in the table and buzzes on the page")
-    fixed = dict(dev)
-    for w, n in NEW.items():
+    print("1. TWO GAPS IN THE DEVELOPMENT DATA: TABLE (S148M, S160W) AGAINST PAGE (S300F)")
+    print("minutes with sound: all, inside the drawing; with a buzz in both, table only (of these inside the drawing), page only;")
+    print("deep dives with no buzz in the table and buzzes on the page; scored dives, of these without a drawn climbing minute")
+    fixed, drawn, total, partly, clocks = dict(dev), {}, np.zeros(9, int), 0, []
+    R0, Y0, _ = build(dev)
+    x0 = rest.outcome(R0, Y0, BUZZ)
+    for w, n in (OLD | NEW).items():
         if w not in dev:
             continue
         T = dev[w]
-        c = page_buzzes(T, read(f"{pages}/{n}.svg"))
-        h, tab, pag = T["heard"], T["buzz"] > 0, c > 0
+        page = read(f"{pages}/{n}.svg")
+        a0, b0, s = drawing(T, page)
+        drawn[w] = (T["t"] >= a0) & (T["t"] + 60 <= b0)
+        touched = (T["t"] + 60 > a0) & (T["t"] < b0)
+        h, tab, pag = T["heard"], T["buzz"] > 0, per_row(T, s) > 0
         lost = [e for e in dives(T["t"], T["z"]) if T["z"][slice(*e)].max() >= rest.DEEP_DIVE
                 and not T["buzz"][slice(*e)].any() and (h & pag)[slice(*e)].any()]
-        print(f"  {w} {(h & tab & pag).sum():>4} {(h & tab & ~pag).sum():>4} {(h & ~tab & pag).sum():>4} {len(lost):>3}" + ("   filled below" if w in GAPS else ""))
+        M = moments(T)
+        out = ~np.isin(x0[w][:, 0], M[drawn[w][M[:, 1].astype(int)], 0])
+        v = [h.sum(), (h & drawn[w]).sum(), (h & tab & pag).sum(), (h & tab & ~pag).sum(), (h & tab & ~pag & touched).sum(), (h & ~tab & pag).sum(), len(lost), len(out), out.sum()]
+        total += v
+        partly += (~np.isin(x0[w][:, 0], M[touched[M[:, 1].astype(int)], 0])).sum()
+        if v[5]:
+            own = clock_error(T, a0, page)
+            clocks.append(f"{w} {own:+.0f} s, {(h & ~tab & (per_row(T, s + own) > 0)).sum()}")
+        print(f"  {w} {v[0]:>5} {v[1]:>5}  {v[2]:>4} {v[3]:>4} ({v[4]}) {v[5]:>4}  {v[6]:>2}  {v[7]:>3} {v[8]:>3}" + (", marked among these " + str(int(x0[w][out, 3].sum())) if x0[w][out, 3].any() else "")
+              + ("   filled below" if w in GAPS else ""))
         if w in GAPS:
             fixed[w] = dict(T, buzz=np.where(h & ~tab & pag, 1., T["buzz"]))
-    print("'Filled' sets the page-only minutes of these two tags to one buzz mark, as the table does. No mark is removed.")
+    print(f"  all       {total[0]:>6} {total[1]:>5}  {total[2]:>4} {total[3]:>4} ({total[4]}) {total[5]:>4}  {total[6]:>2}  {total[7]:>3} {total[8]:>3}")
+    print(f"  scored dives without a climbing minute that touches the drawing at all: {partly}")
+    print("  clock settled from the depths minus the clock printed on the page, and page-only minutes by the printed clock: " + "; ".join(clocks))
+    print("'Filled' sets the page-only minutes of the two tags to one buzz mark, as the table does. No mark is removed.")
+    print("'Drawn dives' leaves out the scored dives of the last column. 'Drawn rows' counts sound only inside the drawing, as the plan does for the test whales.")
 
-    versions = {"as scored": dev, "two tags filled from the pages": fixed, "without the two tags": {w: T for w, T in dev.items() if w not in GAPS},
-                "2016 and 2017 only": {w: T for w, T in dev.items() if w in OLD}}
+    inside = lambda tables: {w: dict(T, heard=T["heard"] & drawn[w]) for w, T in tables.items()}
+    versions = {"as scored": (dev, None), "two tags filled from the pages": (fixed, None),
+                "without the two tags": ({w: T for w, T in dev.items() if w not in GAPS}, None), "2016 and 2017 only": ({w: T for w, T in dev.items() if w in OLD}, None),
+                "drawn dives": (dev, drawn), "filled and drawn dives": (fixed, drawn), "filled and drawn rows": (inside(fixed), None),
+                "2016 and 2017 only, drawn dives": ({w: T for w, T in dev.items() if w in OLD}, drawn)}
     print("\n2. DEVELOPMENT TRIES AGAIN, dives as cases (the fifth try, surface slow clicks, uses no buzzes)")
     print(f"  {'':<46}{'whl':>3}{'mean':>8}{'whales':>10}{'signs':>8}{'roll':>8}   (200,000 random turns)")
     beta, rows_ = {}, {}
-    for name, tables in versions.items():
-        R, Y, _ = build(tables)
+    for name, (tables, d) in versions.items():
+        R, Y = cases(tables, d)
         print(name)
         for j, t in enumerate(TRIES):
             x = R if j == 0 else rest.outcome(R, Y, j - 1)
@@ -108,7 +157,8 @@ if __name__ == "__main__":
             D = rolls(x, f)
             row(t, [v[0] for v in D.values()], roll_p(list(D.values()), rng, 200000))
         beta[name], rows_[name] = f, (D, {w: int(x[w][:, 3].sum()) for w in D})
-        print("    " + "".join(f"{w} {D[w][0]:+.3f}, " for w in GAPS if w in D) + "rival " + " ".join(f"{v:+.3f}" for v in f))
+        print("    " + "".join(f"{w} {D[w][0]:+.3f}, " for w in GAPS if w in D) + "rival " + " ".join(f"{v:+.3f}" for v in f)
+              + f"; {sum(map(len, x.values()))} dives, {sum(int(v[:, 3].sum()) for v in x.values())} marked")
 
     print("\n3. THE SIX TEST WHALES, untouched, with the rival of each version (not the planned score)")
     test = test_tables(svg, a)
@@ -125,7 +175,7 @@ if __name__ == "__main__":
         f"{w} {np.expm1(x[x[:, 3] == 1, 2]).mean():.1f} v {np.expm1(x[x[:, 3] == 0, 2]).mean():.1f}" for w, x in xt.items() if w in D))
 
     print("\n4. HOW OFTEN DEVELOPMENT WHALES PASS (4,000 draws, 4,000 turns each)")
-    for name in ("as scored", "two tags filled from the pages"):
+    for name in ("as scored", "two tags filled from the pages", "drawn dives", "filled and drawn dives", "filled and drawn rows"):
         for k in (6, 5):
             print(f"  {name}, {k} whales: {passes(*rows_[name], k)}")
     print(f"  smallest sign chance with five whales and one of them below zero: {rest.signflip([1, 1, 1, 1, -.01], 1):.4f}")
@@ -162,8 +212,11 @@ if __name__ == "__main__":
     print("\n7. THE REFITS AGAIN WITH THE DIVES, CASES AND FEATURES OF recount.py")
     second = lambda T: [c for c in recount.cases(dict(t=T["t"], z=T["z"], b=T["buzz"]), T["slow"], T["heard"]) if not np.isnan(c[1])]
     tc = {w: second(T) for w, T in test.items()}
-    for name, tables in versions.items():
-        C = {w: c for w, c in ((w, second(T)) for w, T in tables.items()) if c}
+    for name, (tables, d) in versions.items():
+        C = {w: second(T) for w, T in tables.items()}
+        if d:      # the same case dives once more, flagged by a made-up mark in every drawn minute
+            C = {w: [c for c, k in zip(C[w], second(dict(T, slow=T["t"][d[w]] + 30))) if k[0]] for w, T in tables.items()}
+        C = {w: c for w, c in C.items() if c}
         ws = sorted(C)
         X = np.array([c[2] + [float(v == w) for v in ws] for w in ws for c in C[w]])
         f = np.linalg.lstsq(X, np.array([c[1] for w in ws for c in C[w]]), rcond=None)[0][:5]
