@@ -2,7 +2,7 @@
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from fractions import Fraction
-from itertools import combinations, product
+from itertools import accumulate, combinations, product
 from math import prod
 from pathlib import Path
 from random import Random
@@ -14,6 +14,7 @@ import sys
 parent = runpy.run_path(str(Path(__file__).resolve().parents[1] / "paired_increment.py"))
 ctx, q, D = parent["ctx"], parent["q"], parent["D"]
 sign, stretch = parent["sign"], parent["stretch"]
+Case = parent["Case"]
 BONUS = D(".10")
 SKIPS = {"078c": 16346, "091a": 6432}
 
@@ -22,15 +23,32 @@ SKIPS = {"078c": 16346, "091a": 6432}
 class Slot:
     tag: str
     run: int       # B line of the first link, which supplies no forecast
-    case: parent["Case"]
+    case: Case
     block: tuple   # whole run split by current ending
     flags: tuple   # this position's previous flags at offsets 0,1,...
 
 
+def competing(calls):
+    """Same-tag marks within 1 ms in distinct annotations (secondary check)."""
+    flagged = set()
+    for tag, rows in calls.items():
+        marks = sorted((t, m.line) for m in rows
+                       for t in accumulate(m.gaps, initial=m.start))
+        # If any other row is close, at least one adjacent cross-row
+        # boundary in time order will flag this row.
+        for (t, i), (u, j) in zip(marks, marks[1:]):
+            if i != j and u-t <= D(".001"):
+                flagged.update((i, j))
+        print("marks", tag, len(rows), "start_only", sum(not m.gaps for m in rows),
+              "flagged", sum(m.line in flagged for m in rows))
+    return flagged
+
+
 def inventory(root):
     calls = ctx["markers"](root)
+    flagged, risky = competing(calls), set()
     depths = {tag: ctx["sensors"](root, tag) for tag in calls}
-    runs, suspect = defaultdict(list), set()
+    runs, suspect = {}, set()
     for x, y, offset in q["PAIRS"]:
         links = q["links"](calls[x], calls[y], D(offset), D(".5"))
         for tag in (x, y):
@@ -57,11 +75,14 @@ def inventory(root):
                 else:
                     reason = parent["proximity"](prior, (a, b), 10)
                     if reason == "local":
-                        case = parent["Case"](b.line, t, stretch(prior[1]), stretch(b),
-                                              past, recent, target)
+                        case = Case(b.line, t, stretch(prior[1]), stretch(b),
+                                    past, recent, target)
                         runs[tag, first].append(case)
+                        if any(m.line in flagged for m in (*prior, a, b)):
+                            risky.add(b.line)
                     else:
                         first = b.line
+                        runs[tag, first] = []
                     if any(k in SKIPS and m.end + 6 >= SKIPS[k]
                            for k, m in [(other, a), (tag, b)]):
                         suspect.add((tag, first))
@@ -75,12 +96,17 @@ def inventory(root):
             group = [c for c in cases if c.current == current]
             flags = tuple(c.previous for c in group)
             for i, case in enumerate(group):
-                slots[tag].append(Slot(tag, first, case, (tag, first, current),
-                                       flags[i:] + flags[:i]))
+                # All offsets of a constant list give the same assignment.
+                cycle = flags[i:] + flags[:i] if len(set(flags)) > 1 else flags[:1]
+                slots[tag].append(Slot(tag, first, case, (tag, first, current), cycle))
                 print("case", tag, first, case, "S+P S", *case.forecasts(BONUS)[:2],
                       "loss", case.loss)
-    print("runs with forecasts", len(runs), "post-skip", sorted(suspect & runs.keys()))
-    return slots, suspect
+    print("runs", len(runs), "with forecasts", sum(map(bool, runs.values())),
+          "post-skip", sorted(suspect))
+    print("risk counts by P and flag", Counter((s.case.previous, s.case.line in risky)
+                                               for group in slots.values() for s in group))
+    print("risk B lines", sorted(risky))
+    return slots, sorted(runs), suspect, risky
 
 
 @dataclass
@@ -132,9 +158,9 @@ def panels(slots):
 
 
 def phase_tail(day, pairs):
-    # Constant contributions cancel on both sides of the comparison.
-    moving = [p for p in pairs if len(p.orders) > 1]
-    keys = sorted({s.block: len(s.flags) for p in moving for s in (p.left, p.right)}.items())
+    # Wider margins cannot be overturned by this adjustment.
+    close = [p for p in pairs if p.near]
+    keys = sorted({s.block: len(s.flags) for p in close for s in (p.left, p.right)}.items())
     lengths = [n for _, n in keys]
     count = prod(lengths)
     if count <= 200_000:
@@ -145,8 +171,8 @@ def phase_tail(day, pairs):
         offsets = (tuple(rng.randrange(n) for n in lengths) for _ in range(100_000))
         count, method = 100_000, "sample"
     index = {k: i for i, (k, _) in enumerate(keys)}
-    lookups = [(index[p.left.block], index[p.right.block], p.credits) for p in moving]
-    threshold = sum(p.actual for p in moving)
+    lookups = [(index[p.left.block], index[p.right.block], p.credits) for p in close]
+    threshold = sum(p.actual for p in close)
     hits = sum(sum(table[o[i], o[j]] for i, j, table in lookups) >= threshold for o in offsets)
     print("phase_tail", day, method, hits, count, hits/count)
 
@@ -180,8 +206,8 @@ def panel(name, pairs):
         report(name, day, len(rows), scores(rows))
         print("support", day, "calls near variable fixed spoiled",
               len({s.case.line for p in rows for s in (p.left, p.right)}),
-              sum(p.near for p in rows), sum(len(p.orders)>1 for p in rows),
-              sum(p.actual>p.base for p in rows), sum(p.actual<p.base for p in rows))
+              sum(p.near for p in rows), sum(len(p.orders) > 1 for p in rows),
+              sum(p.actual > p.base for p in rows), sum(p.actual < p.base for p in rows))
         if name == "primary":
             phase_tail(day, rows)
     values = equal_dates(groups)
@@ -189,26 +215,38 @@ def panel(name, pairs):
     return values
 
 
-def stress(slots, suspect, fixed):
+def stress(runs, suspect, fixed):
     groups = dated(fixed)
     for day in groups:
         others = [p for p in fixed if p.left.tag[:3] != day]
         if others:
             report("omit_date", day, len(others), equal_dates(dated(others)))
-    runs = sorted({(s.tag, s.run) for group in slots.values() for s in group})
     for label, drop in [("skip_screen", suspect)] + [(str(k), {k}) for k in runs]:
         kept = [p for p in fixed if all((s.tag, s.run) not in drop
                                         for s in (p.left, p.right))]
         if dated(kept).keys() != groups.keys():
-            print("omit", label, "unsupported")
+            print("omit", label, "unsupported", {k: len(v) for k, v in dated(kept).items()})
         else:
             report("omit", label, len(kept), equal_dates(dated(kept)))
 
 
+def clean_comparison(fixed, risky):
+    kept = [p for p in fixed if not {p.left.case.line, p.right.case.line} & risky]
+    groups = dated(kept)
+    for day, rows in groups.items():
+        print("clean", day, len(rows), "fixed spoiled",
+              sum(p.actual > p.base for p in rows), sum(p.actual < p.base for p in rows),
+              "correct", sum(p.base for p in rows)/2, sum(p.actual for p in rows)/2)
+    if groups:
+        base, actual, _ = equal_dates(groups)
+        print("clean equal movement actual gain", float(base), float(actual), float(actual-base))
+
+
 def main(root):
-    slots, suspect = inventory(root)
+    slots, runs, suspect, risky = inventory(root)
     old, all_pairs, fixed = panels(slots)
-    movement, actual, _ = panel("replay", old)
+    movement, actual, _ = equal_dates(dated(old))
+    print("replay", len(old), float(movement), float(actual), float(actual-movement))
     if len(old) != 288 or round(float(actual-movement), 6) != .018596:
         raise ValueError("T-2989 replay differs")
     panel("bridge", all_pairs)
@@ -221,7 +259,8 @@ def main(root):
               int(a.current), u[1]-v[1], u[0]-v[0],
               a.loss-b.loss, p.base, p.actual, p.rotated, sorted(p.orders))
     panel("primary", fixed)
-    stress(slots, suspect, fixed)
+    stress(runs, suspect, fixed)
+    clean_comparison(fixed, risky)
 
 
 if __name__ == "__main__":

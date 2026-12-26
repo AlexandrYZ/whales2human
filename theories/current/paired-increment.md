@@ -97,3 +97,12 @@ removing each dive. [Replay](../../experiments/README.md#paired-increment)
 prints all comparisons, exclusions and deletions. Independent rational
 gap matching and scalar depth calculations reproduced every comparison,
 loss difference and all five scores with medians and means.
+
+## Does the position of that previous ending matter?
+
+[T-3610](../failed/ending-phase.md) reproduced all 288 comparisons.
+With the current ending matched and the same pairs kept for every
+shift, adding the previous ending scored 71.25% against 71.52% for
+movement and 71.55% after local shifts. All three April fixes above
+compared unlike current endings. Only March 31 had rankings that could
+change across shifts. Look for such contrasts on several new dives.
