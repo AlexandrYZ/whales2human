@@ -89,5 +89,6 @@ Scored once on 27 December 2026, after the plan was public in `16d8af9d7d`. **Fi
 - The first 20 ships at 360 s, 7.9%, are the only ones above 5%. New whales are not that far from their hunters: 232 s in the middle, half of them 210 to 255.
 - With each whale's own delay: new ships 2.4%, all ships 1.6%, drawn again 5.1 and 3.8%.
 
-**What this changes.** The README row of T-3175 no longer says that a turning recorder would do the same. It says that ships speak against a turn as the only cause. A turn that makes a part of the likeness is not excluded: strangers with turns are alike by +0.06 to +0.15 on average, the whales by +0.41. 
+**What this changes.** The README row of T-3175 no longer says that a turning recorder would do the same. It says that ships speak against a turn as the only cause. A turn that makes a part of the likeness is not excluded: strangers with turns are alike by +0.06 to +0.15 on average, the whales by +0.41.
+
 **Two whales heard at the same time,** the other reading of the program, stay open as expected: strangers reach the +0.30 of T-2233 in 84.9% of tries with the new ships and in 87.9% with all. So T-2233 keeps its caveat.

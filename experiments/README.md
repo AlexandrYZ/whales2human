@@ -42856,7 +42856,7 @@ Expect -0.06 m/s (-0.23 to +0.08) to the middle of the hunters, -0.07 (-0.25 to 
 python3 gulf-ships-again/new_ships.py new.csv                                 # one minute, the counts of count.txt. new.csv is gulf-ships-again/stretches.csv
 python3 newcomer-course/ship_drift.py whale-minutes/gulf/all old.csv          # one minute, the ships scored before
 (cat new.csv; tail -n +2 old.csv) > joined.csv
-python3 newcomer-course/ships_gulf.py score new.csv                           # a quarter of an hour, and the next line as well
+python3 newcomer-course/ships_gulf.py score new.csv                           # ten minutes, and the next line as well
 python3 newcomer-course/ships_gulf.py score joined.csv
 python3 gulf-ships-again/recount.py score new.csv                             # seconds, the second program
 python3 gulf-ships-again/recount.py score new.csv old.csv
