@@ -36,7 +36,7 @@ def recorder(root, title, marks, cases):
     edges = lookup(root, title)
     byline = {r.line: r for r in marks}
     blocks = s.group(sorted(marks, key=lambda r: (r.t, r.line)), lambda r: r.block)
-    issued = {c.target.line: c.r.line for c in cases if c.y}
+    issued = {c.target.line: (c.r.line, c.y) for c in cases if c.target}
     print('1 as entrant, incumbent or neither', sorted(Counter(
         'entrant' if c.target.slot == 1 else 'incumbent' if c.x[7] else 'neither'
         for c in cases if c.y).items()))
@@ -47,7 +47,7 @@ def recorder(root, title, marks, cases):
             for other, usual, common in edges[a.line]:
                 b = byline[other]
                 print(' ', context(a, blocks), 'to', context(b, blocks),
-                      'usual, together, forecast there', usual, common, issued.get(other))
+                      'usual, together, other (issue, outcome)', usual, common, issued.get(other))
                 for r in c.last:
                     for j, u, n in edges[r.line]:
                         q = byline[j]
