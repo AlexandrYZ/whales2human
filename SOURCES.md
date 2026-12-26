@@ -10673,6 +10673,7 @@ License CC BY-NC-ND 4.0, so the files are linked and not copied. We publish our 
 - [T-1856](theories/failed/orca-heart.md) uses acceleration, depth and pitch of 12 files, checksums in [inputs.sha256](experiments/orca-heart/inputs.sha256) and [inputs.md5](experiments/orca-heart/inputs.md5).
 - [T-1869](theories/current/orca-right.md) uses depth, roll and acceleration of all 25 files and the marks of catches, cut to 5 samples a second, checksums in [inputs.sha256](experiments/orca-right/inputs.sha256).
 - [T-1850](theories/current/orca-side.md) uses depth, pitch, roll and the raw axes of all 25 files, cut to 5 samples a second, checksums in [inputs.sha256](experiments/orca-side/inputs.sha256) and [inputs.md5](experiments/orca-side/inputs.md5).
+- [Listener data from other toothed whales](experiments/kw-dtag.md) ([#1949](https://github.com/DenisSergeevitch/whales2human/pull/1949)) uses `foraging_data.csv` (counts, `tagID`, population) and loads `oo11_224bprh50.mat` and `oo11_248aprh50.mat`. Their SHA-256 are the same as in [orca-side/inputs.sha256](experiments/orca-side/inputs.sha256). The headers of the audio files of the same study are [S-KW-DTAG](#s-kw-dtag-resident-killer-whale-dtag-audio).
 
 ## S2337A AIS audit inputs
 
@@ -11961,7 +11962,6 @@ Papers cited, no data used:
 - **Nathalie Jaquet and Diane Gendron** (2002), [doi:10.1007/s00227-002-0839-0](https://doi.org/10.1007/s00227-002-0839-0), *Marine Biology*. Abstract only.
 - **Hal Whitehead** (1996), Variation in the feeding success of sperm whales: temporal scale, spatial scale and relationship to migrations, *Journal of Animal Ecology* 65, 429–438, [doi:10.2307/5778](https://doi.org/10.2307/5778). Read in part.
 - **Nathalie Jaquet and Hal Whitehead** (1999), Movements, distribution and feeding success of sperm whales in the Pacific Ocean, over scales of days and tens of kilometers, *Aquatic Mammals* 25.1, 1–13, [PDF](https://aquaticmammalsjournal.org/wp-content/uploads/2009/12/25-01_Jaquet.pdf). Read in part.
-- [Listener data from other toothed whales](experiments/kw-dtag.md) ([#1949](https://github.com/DenisSergeevitch/whales2human/pull/1949)) uses `foraging_data.csv` (counts, `tagID`, population) and loads `oo11_224bprh50.mat` and `oo11_248aprh50.mat`. Their SHA-256 are the same as in [orca-side/inputs.sha256](experiments/orca-side/inputs.sha256). The headers of the audio files of the same study are [S-KW-DTAG](#s-kw-dtag-resident-killer-whale-dtag-audio).
 
 ## S-KW-DTAG Resident killer whale DTag audio
 
