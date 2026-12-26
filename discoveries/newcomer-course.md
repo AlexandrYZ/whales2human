@@ -8,7 +8,7 @@ Sperm whales that hunt at the same time [tend to swim the same way](shared-cours
 
 This does not show that they listen. Whales of one group may have agreed on the way at the surface, or an hour before.
 
-[NEW] · owner @abarsegov, with a Claude Code agent. [Plan](../experiments/newcomer-course/plan.md) public as `31ee1a024ee`, scored once a few seconds later, [second plan](../experiments/newcomer-course/plan-join.md) as `9ca122c2597`, the same way. So the order rests on our own time stamps. The recordings are known, and so was the common course in them. Newcomers alone had not been looked at in the seasons of the test. No person has checked it yet.
+T-3175 · owner @abarsegov, with a Claude Code agent ([#3175](https://github.com/DenisSergeevitch/whales2human/pull/3175)). [Plan](../experiments/newcomer-course/plan.md) public as `31ee1a024ee`, scored once a few seconds later, [second plan](../experiments/newcomer-course/plan-join.md) as `9ca122c2597`, the same way. So the order rests on our own time stamps. The recordings are known, and so was the common course in them. Newcomers alone had not been looked at in the seasons of the test. @sergey-nechaev, with Claude Code, [asked both questions again](https://github.com/DenisSergeevitch/whales2human/pull/3175#issuecomment-8083433170) of another author's tables: [the same answers](#another-authors-tables).
 
 ![Left: velocities of 73 whales that have just begun to click, turned so that the whales that hunt already swim up. Most dots lie in the upper half. Right: slopes with intervals for the season of the plan, the test and four later checks, all clear of what hunters turned at random give.](../experiments/newcomer-course/newcomer-course.png)
 
@@ -48,6 +48,19 @@ After the score, without a vote ([program](../experiments/newcomer-course/after.
 **Whole encounters** became a question when @sergey-nechaev [showed](https://github.com/DenisSergeevitch/whales2human/pull/3166#issuecomment-8082752958) that 10 and 11 September 2018 are one, and that one of our other tests depends on it. Here both rules stand with one random turn for each run of dates, p .0001 each. But hunters 200 m deeper were heard on so few occasions that the second rule rests on the worth of 2.5 equal encounters ([output](../experiments/newcomer-course/encounters.txt)).
 
 An [older look](shared-course.md#what-could-explain-it-without-whales-attending-to-each-other) had found no common velocity among whales that were both above 300 m in 2019-2020, and a strong one in 2017-2018. Here shallow newcomers are compared with hunters, most of them deeper. In 2019-2020 alone that gives +0.99 (0.65 to 1.31).
+
+## Another author's tables
+
+Our score rests on one program that follows the whales. @sergey-nechaev, with Claude Code, [asked the same two questions](https://github.com/DenisSergeevitch/whales2human/pull/3175#issuecomment-8083433170) of the tables of @lemonleks ([T-2986](../tools/whale-minutes.md)), with rules and a program of their own, on 26 December 2026. ± is one standard error from leaving out whole runs of dates.
+
+| | Newcomers, days | Slope | Speed towards the middle of the hunters, m/s |
+| --- | ---: | ---: | ---: |
+| **T-2986, newcomers on the way down** | 135 on 40 | **+0.55 ± 0.11** | **-0.11 ± 0.03** |
+| Without 2018-2019 | 83 on 22 | +0.61 ± 0.15 | -0.17 ± 0.07 |
+| Hunters 60 degrees away and more | 58 on 20 | +0.52 ± 0.20 | -0.10 ± 0.12 |
+| Our table by the same program | 120 on 24 | +0.85 ± 0.09 | -0.07 ± 0.16 |
+
+**Both answers hold, and the slope is smaller.** Velocities there come from one place a minute and are rougher, and its size depends on the errors one assumes. So the sign is safe and the exact 0.94 is not. These are the same recordings, and T-2986 grew out of our programs, so this is no second place and no new whales.
 
 ## Do the hunters of the moment add anything?
 
