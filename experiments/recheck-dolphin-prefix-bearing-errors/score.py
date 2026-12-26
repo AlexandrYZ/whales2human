@@ -27,7 +27,7 @@ def read_blocks(path):
                    for item in pool]
         sheet = ET.fromstring(book.read(DIRECTORY + "worksheets/sheet3.xml"))
     blocks = []
-    counts = Counter()
+    counts = Counter(ineligible_sheet_rows=0, unnamed_marks=0)
     previous = None
     current = None
     rows = sorted(sheet.findall("x:sheetData/x:row", ns), key=lambda row: int(row.attrib["r"]))
