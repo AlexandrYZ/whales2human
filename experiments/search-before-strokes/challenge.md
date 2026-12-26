@@ -22,3 +22,14 @@ and after rematching on the same 12, and the two arms' changes from h
 to k−1 and from k−1 to k. These are diagnostics of imbalance, including
 changes that could already be responses. No new cutoffs or conclusions
 about causality.
+
+## After the assignment bound, 26 December
+
+The median B depth mismatch rose from 110 to 295 m on the common 12.
+Before counting joint support, intersect the primary pool with the
+[existing closer comparison from #2885](https://github.com/alexalexalex333000-ctrl/whales2human/blob/6a1cf8e266dd7a20a411dbd863f440189f135c6c/experiments/break-control/challenge.md).
+Use its first screen exactly. Equal k−h, absolute B depth difference
+≤100 m and absolute B depth-change difference ≤20 m. Count real trains
+with any such control before and after applying the two search criteria.
+This counts opportunities only. Do not choose a new winner or estimate
+a new effect on this subset.
