@@ -4467,6 +4467,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-1838 · Hunting whales roll over by the left side](right-handed/README.md)
 
+
+[T-2267 · A close runner-up gap did not improve complete-time predictions](id-countambiguity.md)
 [T-1845 · The corkscrew of diving sperm whales](corkscrew/README.md)
 
 [T-1842 · Weber's law in hunting clicks](hunt-weber/README.md)
