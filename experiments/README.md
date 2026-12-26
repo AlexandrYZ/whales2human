@@ -41739,9 +41739,10 @@ python3 elsewhere.py count
 python3 elsewhere.py worlds
 python3 after-elsewhere.py angles
 python3 after-elsewhere.py turning
+python3 after-elsewhere.py doubtful
 ```
 
-Expect `THE TEST` with +0.33 (+0.12 to +0.53), p 0.0020, and `HOLDS`, one minute ([output](newcomer-course/test-elsewhere.txt)). `explore` is Blake Escarpment, where the settings were chosen ([output](newcomer-course/explore-elsewhere.txt)), then the [counts](newcomer-course/count-elsewhere.txt) and [made-up whales](newcomer-course/worlds-elsewhere.txt). `angles` and `turning` came after the score. `python3 after-elsewhere.py truth ble384.pkl` needs the tracks of [`adeon/scan.py`](adeon/scan.py) ([output of all three](newcomer-course/after-elsewhere.txt)).
+Expect `THE TEST` with +0.33 (+0.12 to +0.53), p 0.0020, and `HOLDS`, one minute ([output](newcomer-course/test-elsewhere.txt)). `explore` is Blake Escarpment, where the settings were chosen ([output](newcomer-course/explore-elsewhere.txt)), then the [counts](newcomer-course/count-elsewhere.txt) and [made-up whales](newcomer-course/worlds-elsewhere.txt). `angles`, `turning` and `doubtful` came after the score. `python3 after-elsewhere.py truth ble384.pkl` needs the tracks of [`adeon/scan.py`](adeon/scan.py) ([output of all four](newcomer-course/after-elsewhere.txt)).
 
 Expect -0.06 m/s (-0.23 to +0.08) to the middle of the hunters, -0.07 (-0.25 to +0.08) to the nearest one, and `GOING TO THE HUNTERS AT 0.30 m/s OR MORE IS RULED OUT` ([output](newcomer-course/test-join.txt)). The others make [explore-join.txt](newcomer-course/explore-join.txt), [count-join.txt](newcomer-course/count-join.txt), [worlds-join.txt](newcomer-course/worlds-join.txt) and, after the score, [after-join.txt](newcomer-course/after-join.txt).
 

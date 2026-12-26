@@ -2,8 +2,11 @@
 
     python3 after-elsewhere.py angles              does the likeness fall with the angle as the geometry alone would make it?
     python3 after-elsewhere.py turning             could a recorder that turns in the current do it? All whales heard at the same time, on opposite sides
+    python3 after-elsewhere.py doubtful            without days of other animals (../whale-minutes/days.csv) and without a recorder with two swapped hydrophones
     python3 after-elsewhere.py truth TRACKS.pkl    Blake Escarpment 2018-2019: the same whales in the tracks with echoes and depth (from ../adeon/scan.py)"""
 import collections
+import csv
+import datetime
 import sys
 from multiprocessing import Pool
 
@@ -67,6 +70,16 @@ def turning():
             print(f"  {name:28s} {title:26s} {A.sum() / B.sum():+.2f} ({lo:+.2f} to {hi:+.2f}), {g.sum()} pairs, {len(A)} encounters worth {B.sum() ** 2 / (B ** 2).sum():.1f}", flush=True)
 
 
+def doubtful():
+    R = e.load([e.HERE.parent / f"{x}.csv.gz" for x in e.INSIDE + e.SOUTH])
+    day = lambda c: (datetime.datetime(2018, 1, 1) + datetime.timedelta(hours=c[1])).strftime("%Y%m%d")
+    other = {(r["recorder"][:3].lower(), r["day"]) for r in csv.DictReader(open(e.HERE.parent / "whale-minutes" / "days.csv")) if r["kind"] == "other"}
+    C = [c for c in e.cases(R) if (c[0], day(c)) not in other]
+    print("doubtful days and recorders left out of the test")
+    e.say("without days of other animals", C, R)
+    e.say("and without Hatteras 2019-2020", [c for c in C if c[0] != "hat" or day(c) < "20191001"], R)
+
+
 def truth(path):
     sys.path[:0] = [str(e.HERE.parent / "adeon"), str(e.HERE.parent / "newcomer-depth")]
     import heading
@@ -106,4 +119,4 @@ def truth(path):
 
 
 if __name__ == "__main__":
-    {"angles": angles, "turning": turning, "truth": truth}[sys.argv[1]](*sys.argv[2:])
+    {"angles": angles, "turning": turning, "doubtful": doubtful, "truth": truth}[sys.argv[1]](*sys.argv[2:])

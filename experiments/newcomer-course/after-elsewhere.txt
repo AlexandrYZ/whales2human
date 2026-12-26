@@ -23,6 +23,10 @@ two whales heard at the same time for 120 s or more: plain product of their drif
   Northeast Channel            12 to 60 degrees apart     +0.09 (-0.04 to +0.27), 572 pairs, 64 encounters worth 15.2
   Northeast Channel            120 degrees apart or more  -0.06 (-0.21 to +0.11), 292 pairs, 30 encounters worth 6.4
 
+doubtful days and recorders left out of the test
+  without days of other animals                +0.32 (+0.11 to +0.53), p 0.0024, 153 newcomers, 66 encounters worth 27.1
+  and without Hatteras 2019-2020               +0.33 (+0.11 to +0.53), p 0.0025, 145 newcomers, 60 encounters worth 26.3
+
 164 newcomers by bearings alone. The two sets of bearings differ by -1.6 degrees: 151 pairs in that step of 3 degrees, 14 in the middle one
   of all 2212 whales with four windows 22% are in the tracks with echoes
    127 not in the tracks with echoes
