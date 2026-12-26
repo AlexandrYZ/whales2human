@@ -1,8 +1,8 @@
-# Reference counts alone cap coverage at three dates
+# Reference counts cap the calibrated subset at three dates
 
 All **46 losses among 50 calibrated omissions** occurred before edge clipping. Zero were lost to clipping. These are repeated omissions of partner buoys within 17 blocks on five dates. The original four eligible omissions covered two blocks and two dates.
 
-In 30 losses no possible early pair has five late clicks per label. In 16 losses at least one other early pair clears the count gate. The most optimistic ceiling is therefore **20 omissions in seven blocks on three dates**, still below the six-date requirement. It adds at most one date, January 11. One block on December 29 already has an eligible omission, so its two other omissions cannot add a block.
+In 30 losses no possible early pair has five late clicks per label. In 16 losses at least one other early pair clears the count gate. Within these 50 omissions the most optimistic ceiling is therefore **20 omissions in seven blocks on three dates**, still below the six-date requirement. It adds at most one date, January 11. One block on December 29 already has an eligible omission, so its two other omissions cannot add a block.
 
 | Date | Calibrated omissions | Actual eligible | Losses with a count-qualified alternative | Blocks at ceiling / calibrated |
 |---|---:|---:|---:|---:|
