@@ -19378,6 +19378,10 @@ To reproduce the original estimate on these same dates, average
 the seven original daily differences on dates scored in both main
 runs, retaining unrounded ratios of count difference to pairs.
 
+## Pooled clicks or marked starts
+
+[T02 · #3159](../theories/current/click-restart.md) · [Plan](click-restart/plan.md) · [Inputs, replay and independent check](click-restart/README.md). Expect 959 returns and +0.054266 nats for the gap rule against +0.053138 for the marked start.
+
 ## Count or presence
 
 [T02 · #1807](../theories/failed/recent-starts.md) · [Frozen method and post hoc note](recent-starts/plan.md).

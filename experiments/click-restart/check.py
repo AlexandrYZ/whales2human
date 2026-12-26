@@ -5,7 +5,7 @@ import math
 import os
 import sys
 from bisect import bisect_left as left, bisect_right as right
-from collections import defaultdict
+from collections import Counter, defaultdict
 from decimal import Decimal
 from pathlib import Path
 
@@ -19,6 +19,73 @@ wj = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(wj)
 
 
+def disagreement_audit(records, intervals):
+    """Post hoc. Repeated membership need not mean distinct calls."""
+    counts = Counter()
+    unique = set()
+    print("B line, recent A lines, preceding A line, gap ms, local label")
+    for tag, group in records.items():
+        marks, roles = [], {}
+        for s, line, row in group:
+            if row["Focal"].strip() != "0.0":
+                continue
+            roles[line] = row["Whale"].strip()
+            marks.append((s, line, True))
+            for j in range(1, min(int(row["nClicks"]), 41)):
+                dt = Decimal(row[f"ICI{j}"])
+                if dt <= 0:
+                    break
+                counts["within gaps"] += 1
+                counts["above one second"] += dt > 1
+                marks.append((marks[-1][0]+dt, line, False))
+        if not marks:
+            continue
+        marks.sort()
+        at = [c for c, _, _ in marks]
+        preceding = {}
+        for s, line, start in marks:
+            if not start:
+                continue
+            counts["A starts"] += 1
+            k = left(at, s)
+            if not k:
+                counts["first on tag"] += 1
+            elif s-at[k-1] <= 1:
+                prev = marks[left(at, at[k-1])][1]
+                same = "unknown" if not roles[line] or not roles[prev] else (
+                    "same" if roles[prev] == roles[line] else "different")
+                preceding[line] = prev, s-at[k-1], same
+                counts["A preceded within second"] += 1
+
+        for event in intervals[tag]:
+            if not event["event"]:
+                continue
+            for v in intervals[tag]:
+                if v["L"] + wj.U // 10**9 < event["L"]:
+                    continue
+                t = Decimal(v["E"]+event["L"])/wj.U
+                window = marks[left(at, t-1):left(at, t)]
+                starts = [line for _, line, start in window if start]
+                if event is v:
+                    counts["event first on tag"] += int(t-1 <= at[0] < t)
+                    counts["event C alone"] += int(bool(window) and not starts)
+                # When gaps never exceed one second within rows, R is a subset of P.
+                if not starts or any(line not in preceding for line in starts):
+                    continue
+                counts["P-only members"] += 1
+                for line in starts:
+                    if line not in unique:
+                        unique.add(line)
+                        counts["unique A "+preceding[line][2]] += 1
+                if event is v:
+                    prev, gap, label = preceding[starts[0]]
+                    print(event["target"], starts, prev, f"{gap*1000:.3f}", label)
+    assert not counts["above one second"] and counts["P-only members"] == 1555
+    print("Unique P-only A lines", len(unique))
+    for label in sorted(counts):
+        print(label, counts[label])
+
+
 def read(root):
     rows = wj.load(root, wj.manifest())
     intervals = wj.build(rows, wj.tag_dates(rows))[0]
@@ -30,6 +97,7 @@ def read(root):
         for i, row in enumerate(csv.DictReader(f), 2):
             records[row["Tag"]].append((Decimal(row["TsTo"]), i, row))
 
+    disagreement_audit(records, by_tag)
     design, offsets, days = [], [], []
     for tag, group in by_tag.items():
         a, b, clicks, beats = [], [], [], []

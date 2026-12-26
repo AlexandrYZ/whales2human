@@ -20,13 +20,13 @@ From each complete B end E exclude if flagged, any flagged span (start through r
 
 ## What the forecast gets
 
-Predict which interval ends in a marked B start now, conditional on one doing so. From all prior marks on that tag use the parent base:
+Predict which interval ends in a marked B start now, conditional on one doing so. The parent baseline has five terms from prior marks on that tag.
 
 - B due within ±0.5 s of its origin onset plus spacing from the previous B onset in the same cluster if spacing in [1.5,8] s, plus a missing-spacing bit.
 - log(1+count) of B starts in [t−60,t) and separately A starts in [t−60,t−1).
 - Any projected A beat within ±0.5 s. Project p and 2p after the later of successive onsets of each local Whale label within A, p their spacing in [1.5,8] s, projection length ≤12 s. Thus even the earliest contributing projection uses no onset later than t−1.
 
-Compare three single additions, each log(2) times a bit in [t−1,t):
+Compare three single additions. Each is log(2) times a bit in [t−1,t).
 
 - P, any A row starts (parent).
 - R, any pooled A click with **no** A click in the preceding second [click−1,click). Sort all recovered A clicks on that tag without boundaries or individual labels, coalescing ties. The first ever qualifies. One second reuses the parent's horizon as a memory length without tuning.
