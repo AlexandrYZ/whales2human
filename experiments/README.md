@@ -1032,6 +1032,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T02 · Does a listener follow the sound, or the beat?](#off-beat-starts)
 
+
+[T-2327 · Cross-receiver waveforms for reviewing track assignments](id-weakrecover.md)
 [T-1404 · Endings and events](ending-change/README.md)
 
 [T-1406 · One-sided listening](which-ear/README.md)
@@ -1273,8 +1275,6 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 [T-1074 · Repeating after three seconds](silent-repeat.md)
 
 [T-1193 · Change in resemblance to the mother](maternal-rhythm.md)
-
-[T-2327 · Cross-receiver waveforms for reviewing track assignments](id-weakrecover.md)
 
 [T-1468 · One new click on a stereo tag](id-stream.md)
 
