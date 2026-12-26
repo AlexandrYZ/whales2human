@@ -8910,6 +8910,25 @@ improved. Run `python3 -I experiments/pitch-phase/bound.py` without any
 downloads to check why no fixed shift can pass both score thresholds
 on these later pairs. The sum of the gains is at most .003923.
 
+## T-3114 · Common surface source across four buoys
+
+[Result](../theories/failed/common-surface-source.md) ·
+[Plan and SHA-256s](recheck-common-surface-source/plan.md) ·
+[S09](../SOURCES.md#s09-whalesonic) by Rychen et al., ETH Zürich, CC BY 4.0.
+Python 3.11+ standard library and Git. From the repository root run:
+
+```sh
+python -I experiments/recheck-common-surface-source/score.py
+python -I experiments/recheck-common-surface-source/check.py
+```
+
+Both scripts read the same four published T-1469 TSVs directly from the
+pinned Git revision, including under sparse checkout. At ±1 ms per mark
+and radius 0 m, expect 336 covered pairs, 108 reference passes, 3 separate
+four-buoy passes and 3 linked passes. The independent Decimal check gives
+the same counts and the three witness margins. All 166 selected under-buoy
+mirror controls pass, and their 166 splices also pass.
+
 ## T-2826 · How far does the surface path exclusion go?
 
 [One Gulf example](../theories/current/canyon-ray.md) · [Data, protocol and replay](canyon-ray/README.md#reproduce). The two timing bounds use the posted marks. From the repository root run
