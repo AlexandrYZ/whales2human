@@ -196,6 +196,8 @@ python -I experiments/recheck-tail-slap-photo-allocation/check.py PHOTO_XLSX
 
 Expect 53 splash and 131 quiet-act bouts, then zero qualifying splash rosters and two quiet rosters covering three adults. The quiet follow-up should give any dorsal 0, any dive fluke 1 and first other 3. To compare row-level reconstruction directly, supply the same private `--cases CASES_JSON` path to both commands. The replay writes the cases and the independent check compares them.
 
+[T-2856 · Matching and neighboring displacements](recheck-mauritius-displacement/README.md) · [#3081](https://github.com/DenisSergeevitch/whales2human/pull/3081) checks same-animal manual and acoustic displacement against two neighboring controls. The frozen criterion failed on 178 pairs.
+
 ## T-2807 · Pacific continental-slope pre-sunrise silence test (`T-2802` replication)
 
 [Results](../theories/failed/pacific-sunrise.md) · [Frozen plan](pacific-sunrise/plan.md) · [Pinned input SHA-256s](pacific-sunrise/inputs.sha256).
