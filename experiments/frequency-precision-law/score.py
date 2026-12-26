@@ -7,8 +7,8 @@ Stdlib-only implementation following experiments/frequency-precision-law/plan.md
   - S782M: 2 Mediterranean regions (BAL, HEL; clean codas)
   - S01: 2 Eastern Caribbean clans (EC1, EC2; mixed dates parsed, non-noise)
 
-With --added it writes only the analyses added after scoring. These need S02 and
-the per-type values in results.json. They never change results.json.
+With --added it writes only the analyses added after scoring, from the same three
+files and the per-type values in results.json. It never changes results.json.
 """
 
 from __future__ import annotations
@@ -479,6 +479,7 @@ def analyze_cohort(
     cohort_id: str,
     cohort_idx: int,
     calls: list[dict[str, Any]],
+    db_perm_seed: int | None = None,
 ) -> dict[str, Any]:
     cohort_dates = sorted({c["date"] for c in calls})
     n_cohort_dates = len(cohort_dates)
@@ -539,11 +540,8 @@ def analyze_cohort(
         ln_durs = [c["ln_dur"] for c in tcalls]
         db_rows.append(
             {
-                "coda_type": ctype,
                 "nclicks": nclicks,
-                "n_calls": len(tcalls),
                 "ln_count": math.log(len(tcalls)),
-                "n_dates": len(sorted_dates),
                 "mean_ln_dur": sum(ln_durs) / len(tcalls),
                 "tempo_mad": sum_mad / DATE_BAL_DRAWS,
                 "rhythm_l2": sum_l2 / DATE_BAL_DRAWS,
@@ -568,7 +566,7 @@ def analyze_cohort(
             y_db = [r[outcome] for r in db_rows]
             r_part = partial_r(x_db, y_db, design_db)
             ry_db = ols_residuals(y_db, design_db)
-            rng_perm = random.Random(BASE_SEED + 100 + cohort_idx)
+            rng_perm = random.Random(BASE_SEED + 100 + cohort_idx if db_perm_seed is None else db_perm_seed)
             ge_count = 0
             draws = []
             for _ in range(N_PERMS):
@@ -699,6 +697,7 @@ MAIN_KEYS = (
     "date_prevalence_vs_tempo_mad",
     "date_prevalence_vs_rhythm_l2",
 )
+T_975_DF10 = 2.2281388519649385  # t quantile for a 95% interval over 11 cohorts
 # S02 recordings of these months are timed in steps of about 12.5 ms.
 COARSE_FIRST, COARSE_LAST = "1992-06-01", "1993-04-30"
 
@@ -717,8 +716,13 @@ def synthesize_main(cohorts: list[dict[str, Any]]) -> dict[str, Any]:
     return out
 
 
-def added_after_scoring(res: dict[str, Any], s02_path: pathlib.Path) -> dict[str, Any]:
-    """Analyses that are not in plan.md. S01 and S782M come from the per-type values in results.json."""
+def added_after_scoring(
+    res: dict[str, Any],
+    calls_by_cohort: dict[str, list[dict[str, Any]]],
+    raw: list[dict[str, Any]],
+    kept: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Analyses that are not in plan.md. raw and kept are the S02 calls before and after the 2 ms rule."""
 
     def from_types(types: list[dict[str, Any]], cid: str, seed: int) -> dict[str, Any]:
         metrics, draws = type_metrics(types, seed)
@@ -734,13 +738,22 @@ def added_after_scoring(res: dict[str, Any], s02_path: pathlib.Path) -> dict[str
             raise SystemExit(f"per-type values do not give back the published {key}")
 
     plan_seed = synthesize_main([from_types(stored[cid], cid, BASE_SEED) for cid in order])
+    cohort_ocean = {cid: oc for cid, _, oc, _ in COHORT_SPECS}
+    db_cohorts = [analyze_cohort(cid, i, calls_by_cohort[cid], BASE_SEED) for i, cid in enumerate(order)]
+    plan_seed_db = {
+        key: synthesize_cross_cohort(db_cohorts, cohort_ocean, key, "date_balanced_metrics", "_db_perm_draws")
+        for key in MAIN_KEYS[:2]
+    }
+    t_interval = {}
+    for key in MAIN_KEYS[:2]:
+        rs = [c["metrics"][key]["r_partial"] for c in published]
+        half = T_975_DF10 * statistics.stdev(rs) / math.sqrt(len(rs))
+        t_interval[key] = [statistics.fmean(rs) - half, statistics.fmean(rs) + half]
     leave_one_out = {
         cid: synthesize_main([c for c in published if c["cohort_id"] != cid]) for cid in order
     }
 
     # S02 without the coarsely timed months. Cohorts without calls in them stay as published.
-    raw: list[dict[str, Any]] = []
-    kept, _ = load_s02(s02_path, raw)
     fine: list[dict[str, Any]] = []
     changed = {c["cohort"] for c in kept if in_coarse_window(c["date"])}
     n_types = {}
@@ -763,6 +776,11 @@ def added_after_scoring(res: dict[str, Any], s02_path: pathlib.Path) -> dict[str
         # A multiple of 12.5 ms, written as it is or rounded up to 5 ms (137.5 as 140).
         return min(abs(ms - 12.5 * round(ms / 12.5)), abs(ms - 2.5 - 12.5 * round((ms - 2.5) / 12.5))) < 0.05
 
+    by_date: dict[str, list[tuple[float, ...]]] = defaultdict(list)
+    for c in raw:
+        if in_coarse_window(c["date"]):
+            by_date[c["date"]].append(c["icis"])
+    share = {d: statistics.fmean(on_step(x * 1000) for icis in v for x in icis) for d, v in by_date.items()}
     n_raw = sum(in_coarse_window(c["date"]) for c in raw)
     n_kept = sum(in_coarse_window(c["date"]) for c in kept)
     coarse = {
@@ -774,6 +792,10 @@ def added_after_scoring(res: dict[str, Any], s02_path: pathlib.Path) -> dict[str
         "n_near_equal_dropped_all_s02": len(raw) - len(kept),
         "share_gaps_on_steps": sum(map(on_step, gaps)) / len(gaps),
         "share_gaps_on_steps_other_dates": sum(map(on_step, other)) / len(other),
+        "finely_timed_dates": {
+            d: {"calls": len(by_date[d]), "share_gaps_on_steps": share[d]} for d in sorted(share) if share[d] < 0.1
+        },
+        "lowest_share_on_the_rest": min(v for v in share.values() if v >= 0.1),
     }
 
     # How far the seven Pacific clans share their types and the spread of these types
@@ -792,11 +814,12 @@ def added_after_scoring(res: dict[str, Any], s02_path: pathlib.Path) -> dict[str
         "distinct_types": len(set().union(*pac.values())),
         "clan_pairs": len(rs),
         "mean_r_rhythm_spread": sum(rs) / len(rs),
-        "n_pairs_positive": sum(r > 0 for r in rs),
     }
     return {
         "note": "Added after scoring. Not in plan.md. results.json is unchanged.",
         "plan_seed": plan_seed,
+        "plan_seed_date_balanced": plan_seed_db,
+        "t_interval_95": t_interval,
         "leave_one_cohort_out": leave_one_out,
         "coarse_timing": coarse,
         "without_coarse_timing": without_coarse,
@@ -841,12 +864,6 @@ def main() -> None:
     if args.added:
         if args.out.resolve() == args.added.resolve() or args.out.name == "results.json":
             raise SystemExit("--added must not overwrite results.json: give another --out")
-        if sha256_file(args.s02) != EXPECTED_SHAS["S02"]:
-            raise SystemExit("SHA-256 mismatch for S02")
-        res = json.loads(args.added.read_text(encoding="utf-8"))
-        args.out.write_text(json.dumps(added_after_scoring(res, args.s02), indent=1) + "\n", encoding="utf-8")
-        print(f"Wrote {args.out}")
-        return
 
     paths = {"S02": args.s02, "S782M": args.s782m, "S01": args.s01}
     shas = {}
@@ -856,13 +873,21 @@ def main() -> None:
             raise SystemExit(f"SHA-256 mismatch for {sid}: got {digest}, expected {EXPECTED_SHAS[sid]}")
         shas[sid] = digest
 
-    s02_calls, s02_stats = load_s02(args.s02)
+    s02_raw: list[dict[str, Any]] = []
+    s02_calls, s02_stats = load_s02(args.s02, s02_raw)
     s782m_calls, s782m_stats = load_s782m(args.s782m)
     s01_calls, s01_stats = load_s01(args.s01)
 
     calls_by_cohort: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for c in s01_calls + s02_calls + s782m_calls:
         calls_by_cohort[c["cohort"]].append(c)
+
+    if args.added:
+        res = json.loads(args.added.read_text(encoding="utf-8"))
+        added = added_after_scoring(res, calls_by_cohort, s02_raw, s02_calls)
+        args.out.write_text(json.dumps(added, indent=1) + "\n", encoding="utf-8")
+        print(f"Wrote {args.out}")
+        return
 
     cohort_ocean = {cid: oc for cid, _, oc, _ in COHORT_SPECS}
 

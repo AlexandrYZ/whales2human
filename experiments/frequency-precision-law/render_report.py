@@ -124,7 +124,7 @@ def build_experiment_report(data: dict, added: dict) -> str:
         f"- **Pre-registered plan:** [plan.md](plan.md) (frozen at commit `{data['plan_commit']}` before any scoring code was written or executed)."
     )
     lines.append("- **Summary note:** [theories/failed/frequency-precision-law.md](../../theories/failed/frequency-precision-law.md).")
-    lines.append("- **Owner:** `@lebedevilya` with an AI agent · 2026-12-26, corrected 2026-12-27.")
+    lines.append("- **Owner:** `@lebedevilya` with Antigravity, corrected with an AI agent · 2026-12-26, corrected 2026-12-27.")
     lines.append(
         f"- **Verdict:** **`{verdicts['overall']}`** "
         f"(tempo spread `tempo_mad`: `{verdicts['tempo_mad']}`; "
@@ -246,7 +246,7 @@ def build_experiment_report(data: dict, added: dict) -> str:
     lines.append("")
     lines.append(
         "1. **Sign condition.** \"At least 9/11\" and `p_sign < 0.05` in the plan do not agree. Point 3 of the summary gives both readings. "
-        "The first version named only the sign test as the reason for the verdict."
+        "The first version gave the sign test and `date_prevalence` as the reasons, but did not mention the 9/11 reading."
     )
     lines.append(
         "2. **Seeds of the shuffles.** The plan fixes `random.Random(20261226)` for every cohort. The program used `20261226` plus the place "
@@ -260,10 +260,12 @@ def build_experiment_report(data: dict, added: dict) -> str:
         lines.append(
             f"   | `{key.replace('_vs_', '` -> `')}` | `{fmt_p(s['p_meta_perm_two_sided'])}` | `{fmt_p(ps[key]['p_meta_perm_two_sided'])}` |"
         )
+    for key, x in db_cross.items():
+        lines.append(
+            f"   | Date-balanced `{key.replace('_vs_', '` -> `')}` | `{fmt_p(x['p_meta_perm_two_sided'])}` | "
+            f"`{fmt_p(added['plan_seed_date_balanced'][key]['p_meta_perm_two_sided'])}` |"
+        )
     lines.append("")
-    lines.append(
-        "   For the date-balanced check we cannot give the second value: it needs the `S01` file, which was not available for this correction."
-    )
     reg = by_id["S02:REG"]
     lines.append(
         f"3. **Deleted sentence.** The first version said that well-sampled cohorts were positive or near zero. This is false: `S02:REG` has the most calls "
@@ -301,15 +303,30 @@ def build_experiment_report(data: dict, added: dict) -> str:
         f"With `p_sign < 0.05` as the sign condition, the verdict is `NULL_OR_MIXED` in all {len(loo)} cases."
     )
     lines.append("")
+    ti = added["t_interval_95"]
+    lines.append("### Interval for the Pooled Means")
+    lines.append("")
+    lines.append(
+        "A 95% t interval over the 11 cohort values gives "
+        + " and ".join(
+            f"`{fmt_r(ti[k][0])}` to `{fmt_r(ti[k][1])}` for {name}"
+            for k, name in (("ln_count_vs_tempo_mad", "tempo"), ("ln_count_vs_rhythm_l2", "rhythm"))
+        )
+        + " (`ln_count`). These intervals are too narrow: they count the cohorts as 11 independent groups, and they are not (limit 5 below)."
+    )
+    lines.append("")
     lines.append("### Pacific Recordings With Coarse Timing")
     lines.append("")
     n_win = co["n_kept"] + co["n_near_equal_dropped"]
     n_oth = inputs["S02"]["hygiene"]["kept_rows"] + inputs["S02"]["hygiene"]["drop_near_dup"] - n_win
     d_oth = co["n_near_equal_dropped_all_s02"] - co["n_near_equal_dropped"]
     lines.append(
-        f"The `S02` calls of June 1992 to April 1993 ({co['n_dates']} dates) are timed in steps of about 12.5 ms, written to 5 ms "
+        f"Most `S02` calls of June 1992 to April 1993 ({co['n_dates']} dates) are timed in steps of about 12.5 ms, written to 5 ms "
         f"(noted in [#3399](https://github.com/DenisSergeevitch/whales2human/pull/3399)): {co['share_gaps_on_steps']:.0%} of their gaps are on these steps, "
-        f"against {co['share_gaps_on_steps_other_dates']:.0%} on other dates. Such steps make different calls look equal. The 2 ms rule dropped "
+        f"against {co['share_gaps_on_steps_other_dates']:.0%} on other dates. A gap counts as on a step when it is within 0.05 ms of a multiple of 12.5 ms, or of such a multiple plus 2.5 ms "
+        f"(137.5 ms is written as 140). #3399 lists 21 of the {co['n_dates']} dates. The other is "
+        + ", ".join(f"{d} ({v['calls']} calls, {v['share_gaps_on_steps']:.0%} of gaps on a step)" for d, v in co["finely_timed_dates"].items())
+        + f": it is finely timed, but we left out the whole period. Such steps make different calls look equal. The 2 ms rule dropped "
         f"{co['n_near_equal_dropped']:,} of {n_win:,} calls there ({co['n_near_equal_dropped'] / n_win:.0%}), and {d_oth:,} of {n_oth:,} "
         f"on other dates ({d_oth / n_oth:.1%}). The steps can also change the measured spread."
     )
@@ -387,7 +404,7 @@ def build_experiment_report(data: dict, added: dict) -> str:
     lines.append(
         f"5. **The 11 cohorts are not 11 independent groups:** 7 of them come from one catalogue (`S02`) with shared type definitions. "
         f"Its {sh['units']} units are only {sh['distinct_types']} different types. For types that two clans share, the rhythm spread goes together "
-        f"between the clans (mean `r = {sh['mean_r_rhythm_spread']:.2f}` over {sh['clan_pairs']} pairs of clans, added after scoring). "
+        f"between the clans (mean `r = {sh['mean_r_rhythm_spread']:.2f}` over {sh['clan_pairs']} pairs of clans, each with at least 3 shared types; added after scoring). "
         f"The clans were also named from their codas ([T-2419](../../theories/current/clan-name-leak.md)). "
         f"So the sign test and `p_meta` look more certain than they are."
     )
@@ -414,8 +431,11 @@ def build_experiment_report(data: dict, added: dict) -> str:
     lines.append("  --s01 \"$INPUTS_DIR/S01/DominicaCodas.csv\" \\")
     lines.append("  --results experiments/frequency-precision-law/results.json")
     lines.append("")
-    lines.append("# analyses added after scoring: needs only S02 and results.json")
-    lines.append("python3 -I experiments/frequency-precision-law/score.py --s02 \"$INPUTS_DIR/S02/pacific_coda_data.csv\" \\")
+    lines.append("# analyses added after scoring: needs the same files and results.json")
+    lines.append("python3 -I experiments/frequency-precision-law/score.py \\")
+    lines.append("  --s02 \"$INPUTS_DIR/S02/pacific_coda_data.csv\" \\")
+    lines.append("  --s782m \"$INPUTS_DIR/S782M/data_MedSpermWhales_AnalysedCodas.csv\" \\")
+    lines.append("  --s01 \"$INPUTS_DIR/S01/DominicaCodas.csv\" \\")
     lines.append("  --added experiments/frequency-precision-law/results.json --out experiments/frequency-precision-law/added.json")
     lines.append("```")
     lines.append("")
@@ -425,10 +445,9 @@ def build_experiment_report(data: dict, added: dict) -> str:
     )
     lines.append("")
     lines.append(
-        "**The changed `check.py` has not been run end to end.** The first version only compared the verdict with a fixed text. "
-        "It was corrected on 2026-12-27 without the `S01` file. With `--without-s01` it recomputes `S02` and `S782M` from the files, "
-        "takes the `S01` values from `results.json`, does not check the date-balanced `p_meta`, and gives `PARTIAL CHECK PASS`. "
-        "The full path passed only on a test table in the `S01` format made from `S02` rows. Please run it once with the real file."
+        "The first version of `check.py` compared the verdict with a fixed text instead of deriving it. This was changed on 2026-12-27. "
+        "The changed program was then run on all three files and gave `CHECK PASS`. Without the `S01` file, `--without-s01` takes the `S01` "
+        "values from `results.json`, does not check the date-balanced `p_meta`, and gives `PARTIAL CHECK PASS`."
     )
     lines.append("")
     lines.append(
@@ -474,7 +493,7 @@ def build_theory_note(data: dict, added: dict) -> str:
         f"[report.md](../../experiments/frequency-precision-law/report.md) · "
         f"[results.json](../../experiments/frequency-precision-law/results.json)."
     )
-    lines.append("- **Owner:** `@lebedevilya` with an AI agent · 2026-12-26, corrected 2026-12-27.")
+    lines.append("- **Owner:** `@lebedevilya` with Antigravity, corrected with an AI agent · 2026-12-26, corrected 2026-12-27.")
     lines.append(
         f"- **Verdict:** **`{verdicts['overall']}`** "
         f"(tempo `tempo_mad`: `{verdicts['tempo_mad']}`; rhythm `rhythm_l2`: `{verdicts['rhythm_l2']}`)."

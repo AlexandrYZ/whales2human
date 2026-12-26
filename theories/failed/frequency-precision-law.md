@@ -2,7 +2,7 @@
 
 - **Status:** Pre-registered reanalysis of familiar coda catalogues ([S02](../../SOURCES.md#s02-pacific-codas), [S782M](../../SOURCES.md#s782m-mediterranean-dialects), [S01](../../SOURCES.md#s01-dominica-dialogues)) — **does not advance the translation progress bar**.
 - **Plan & full report:** [plan.md](../../experiments/frequency-precision-law/plan.md) (frozen at `ab3f1f050`) · [report.md](../../experiments/frequency-precision-law/report.md) · [results.json](../../experiments/frequency-precision-law/results.json).
-- **Owner:** `@lebedevilya` with an AI agent · 2026-12-26, corrected 2026-12-27.
+- **Owner:** `@lebedevilya` with Antigravity, corrected with an AI agent · 2026-12-26, corrected 2026-12-27.
 - **Verdict:** **`NULL_OR_MIXED`** (tempo `tempo_mad`: `NULL_OR_MIXED`; rhythm `rhythm_l2`: `NULL_OR_MIXED`).
 
 ## Concise Summary

@@ -3,7 +3,7 @@
 - **Status:** Pre-registered reanalysis of familiar coda catalogues ([S02](../../SOURCES.md#s02-pacific-codas), [S782M](../../SOURCES.md#s782m-mediterranean-dialects), [S01](../../SOURCES.md#s01-dominica-dialogues)) — **does not advance the translation progress bar**.
 - **Pre-registered plan:** [plan.md](plan.md) (frozen at commit `ab3f1f050` before any scoring code was written or executed).
 - **Summary note:** [theories/failed/frequency-precision-law.md](../../theories/failed/frequency-precision-law.md).
-- **Owner:** `@lebedevilya` with an AI agent · 2026-12-26, corrected 2026-12-27.
+- **Owner:** `@lebedevilya` with Antigravity, corrected with an AI agent · 2026-12-26, corrected 2026-12-27.
 - **Verdict:** **`NULL_OR_MIXED`** (tempo spread `tempo_mad`: `NULL_OR_MIXED`; rhythm-shape spread `rhythm_l2`: `NULL_OR_MIXED`).
 
 ## Scientific Question
@@ -71,7 +71,7 @@ The plan promised these. They were in [results.json](results.json) from the star
 
 The plan stays as frozen. These points came from the review of [#3550](https://github.com/DenisSergeevitch/whales2human/pull/3550).
 
-1. **Sign condition.** "At least 9/11" and `p_sign < 0.05` in the plan do not agree. Point 3 of the summary gives both readings. The first version named only the sign test as the reason for the verdict.
+1. **Sign condition.** "At least 9/11" and `p_sign < 0.05` in the plan do not agree. Point 3 of the summary gives both readings. The first version gave the sign test and `date_prevalence` as the reasons, but did not mention the 9/11 reading.
 2. **Seeds of the shuffles.** The plan fixes `random.Random(20261226)` for every cohort. The program used `20261226` plus the place of the cohort in the table (0 to 10), and `20261226 + 100` plus that place for the date-balanced check. Both sets are below. No condition of the plan changes.
 
    | Predictor -> Outcome | `p_meta`, published seeds | `p_meta`, seed of the plan |
@@ -80,8 +80,9 @@ The plan stays as frozen. These points came from the review of [#3550](https://g
    | `ln_count` -> `rhythm_l2` | `0.0010` | `0.0010` |
    | `date_prevalence` -> `tempo_mad` | `0.4070` | `0.4550` |
    | `date_prevalence` -> `rhythm_l2` | `0.1240` | `0.1410` |
+   | Date-balanced `ln_count` -> `tempo_mad` | `0.0010` | `0.0010` |
+   | Date-balanced `ln_count` -> `rhythm_l2` | `0.0010` | `0.0010` |
 
-   For the date-balanced check we cannot give the second value: it needs the `S01` file, which was not available for this correction.
 3. **Deleted sentence.** The first version said that well-sampled cohorts were positive or near zero. This is false: `S02:REG` has the most calls (8,017) and gives `-0.3262` for tempo and `-0.6634` for rhythm.
 4. **`date_prevalence`.** The first version said that it "failed completely and reversed sign" for tempo. The value is small and not separable from zero, so we now say that no association was detected.
 
@@ -107,9 +108,13 @@ None of this was in the plan. The numbers are in [added.json](added.json). They 
 
 The tempo result leans on one clan: without `S02:PO` the mean goes from `-0.2144` to `-0.1630` and `p_meta` from `0.0080` to `0.0520`. The rhythm result does not depend on one cohort. Without `S02:FP`, `date_prevalence` and rhythm reach `-0.1760` (`p_meta = 0.0330`). With `p_sign < 0.05` as the sign condition, the verdict is `NULL_OR_MIXED` in all 11 cases.
 
+### Interval for the Pooled Means
+
+A 95% t interval over the 11 cohort values gives `-0.4198` to `-0.0090` for tempo and `-0.5638` to `-0.1279` for rhythm (`ln_count`). These intervals are too narrow: they count the cohorts as 11 independent groups, and they are not (limit 5 below).
+
 ### Pacific Recordings With Coarse Timing
 
-The `S02` calls of June 1992 to April 1993 (22 dates) are timed in steps of about 12.5 ms, written to 5 ms (noted in [#3399](https://github.com/DenisSergeevitch/whales2human/pull/3399)): 82% of their gaps are on these steps, against 6% on other dates. Such steps make different calls look equal. The 2 ms rule dropped 684 of 2,617 calls there (26%), and 376 of 20,129 on other dates (1.9%). The steps can also change the measured spread.
+Most `S02` calls of June 1992 to April 1993 (22 dates) are timed in steps of about 12.5 ms, written to 5 ms (noted in [#3399](https://github.com/DenisSergeevitch/whales2human/pull/3399)): 82% of their gaps are on these steps, against 6% on other dates. A gap counts as on a step when it is within 0.05 ms of a multiple of 12.5 ms, or of such a multiple plus 2.5 ms (137.5 ms is written as 140). #3399 lists 21 of the 22 dates. The other is 1993-04-19 (30 calls, 2% of gaps on a step): it is finely timed, but we left out the whole period. Such steps make different calls look equal. The 2 ms rule dropped 684 of 2,617 calls there (26%), and 376 of 20,129 on other dates (1.9%). The steps can also change the measured spread.
 
 Without these months, five Pacific clans change (`S02:FP`, `S02:PALI`, `S02:PO`, `S02:SH`, `S02:SI`). All 11 cohorts stay eligible:
 
@@ -138,7 +143,7 @@ The planned `<= 2 ms` step drops a row when all its gaps are within 2 ms of an e
 2. **Coda-type clustering circularity caveat (strongest competing explanation):** Coda-type labels in `S02`, `S782M`, and `S01` are outputs of ICI clustering/classification pipelines. High-count canonical archetypes sit at dense cluster cores, while rare types (`n = 15–30`) can act as residual or stray bins that inflate rare-type spread without reflecting biological motor practice. Because `ln_count` is directly tied to cluster size, catalogue-defined types cannot separate motor practice from clustering geometry.
 3. **Substantial per-ocean and per-clan heterogeneity:** Even within `ln_count`, individual cohorts diverge sharply — `S01:EC1` (`+0.2950` tempo) and `S782M:BAL` (`+0.1115` tempo, `+0.1056` rhythm) trend positive, while `S01:EC2`, `S02:PALI`, `S02:PO`, `S02:REG`, `S02:SI`, and `S782M:HEL` drive the negative pooled average. A single universal cross-ocean law does not describe all cohorts.
 4. **Reanalysis of familiar catalogues:** This study reanalyzes existing catalogues (`S02`, `S782M`, `S01`) and therefore does not provide independent biological replication or advance the translation progress bar.
-5. **The 11 cohorts are not 11 independent groups:** 7 of them come from one catalogue (`S02`) with shared type definitions. Its 199 units are only 91 different types. For types that two clans share, the rhythm spread goes together between the clans (mean `r = 0.62` over 21 pairs of clans, added after scoring). The clans were also named from their codas ([T-2419](../../theories/current/clan-name-leak.md)). So the sign test and `p_meta` look more certain than they are.
+5. **The 11 cohorts are not 11 independent groups:** 7 of them come from one catalogue (`S02`) with shared type definitions. Its 199 units are only 91 different types. For types that two clans share, the rhythm spread goes together between the clans (mean `r = 0.62` over 21 pairs of clans, each with at least 3 shared types; added after scoring). The clans were also named from their codas ([T-2419](../../theories/current/clan-name-leak.md)). So the sign test and `p_meta` look more certain than they are.
 6. **Next step:** Test cluster-free local acoustic-neighbourhood density (e.g., k-NN dispersion in relative-ICI space without discrete coda-type labels) and individual-caller longitudinal recordings to separate clustering-boundary artifacts from genuine within-caller motor precision.
 
 ## Reproduce & Verify
@@ -158,13 +163,16 @@ python3 -I experiments/frequency-precision-law/check.py \
   --s01 "$INPUTS_DIR/S01/DominicaCodas.csv" \
   --results experiments/frequency-precision-law/results.json
 
-# analyses added after scoring: needs only S02 and results.json
-python3 -I experiments/frequency-precision-law/score.py --s02 "$INPUTS_DIR/S02/pacific_coda_data.csv" \
+# analyses added after scoring: needs the same files and results.json
+python3 -I experiments/frequency-precision-law/score.py \
+  --s02 "$INPUTS_DIR/S02/pacific_coda_data.csv" \
+  --s782m "$INPUTS_DIR/S782M/data_MedSpermWhales_AnalysedCodas.csv" \
+  --s01 "$INPUTS_DIR/S01/DominicaCodas.csv" \
   --added experiments/frequency-precision-law/results.json --out experiments/frequency-precision-law/added.json
 ```
 
 Expected verifier output: `CHECK PASS`. [check.py](check.py) imports nothing from `score.py`. It recomputes the planned numbers and derives the verdicts from them. It does not check [added.json](added.json).
 
-**The changed `check.py` has not been run end to end.** The first version only compared the verdict with a fixed text. It was corrected on 2026-12-27 without the `S01` file. With `--without-s01` it recomputes `S02` and `S782M` from the files, takes the `S01` values from `results.json`, does not check the date-balanced `p_meta`, and gives `PARTIAL CHECK PASS`. The full path passed only on a test table in the `S01` format made from `S02` rows. Please run it once with the real file.
+The first version of `check.py` compared the verdict with a fixed text instead of deriving it. This was changed on 2026-12-27. The changed program was then run on all three files and gave `CHECK PASS`. Without the `S01` file, `--without-s01` takes the `S01` values from `results.json`, does not check the date-balanced `p_meta`, and gives `PARTIAL CHECK PASS`.
 
 Regenerate this report and the short theory note from [results.json](results.json) and [added.json](added.json) with `python3 -I experiments/frequency-precision-law/render_report.py`.

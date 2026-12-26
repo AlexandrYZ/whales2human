@@ -88,6 +88,60 @@
   "verdict_tempo_mad": "NULL_OR_MIXED",
   "verdict_rhythm_l2": "NULL_OR_MIXED"
  },
+ "plan_seed_date_balanced": {
+  "ln_count_vs_tempo_mad": {
+   "n_cohorts": 11,
+   "mean_r_partial": -0.3239419623347743,
+   "median_r_partial": -0.22398794424218482,
+   "n_positive": 2,
+   "n_negative": 9,
+   "n_sig_pos_p05": 0,
+   "n_sig_neg_p05": 3,
+   "p_sign_two_sided": 0.0654296875,
+   "p_meta_perm_two_sided": 0.001,
+   "ocean_means": {
+    "Caribbean": -0.346546029286058,
+    "Mediterranean": -0.1453166660845974,
+    "Pacific": -0.36851945642017236
+   },
+   "ocean_counts": {
+    "Caribbean": 2,
+    "Mediterranean": 2,
+    "Pacific": 7
+   }
+  },
+  "ln_count_vs_rhythm_l2": {
+   "n_cohorts": 11,
+   "mean_r_partial": -0.37047337984593065,
+   "median_r_partial": -0.4482200123732307,
+   "n_positive": 2,
+   "n_negative": 9,
+   "n_sig_pos_p05": 0,
+   "n_sig_neg_p05": 4,
+   "p_sign_two_sided": 0.0654296875,
+   "p_meta_perm_two_sided": 0.001,
+   "ocean_means": {
+    "Caribbean": -0.5785493203342938,
+    "Mediterranean": -0.16853248777287666,
+    "Pacific": -0.368720508870128
+   },
+   "ocean_counts": {
+    "Caribbean": 2,
+    "Mediterranean": 2,
+    "Pacific": 7
+   }
+  }
+ },
+ "t_interval_95": {
+  "ln_count_vs_tempo_mad": [
+   -0.4198043131005792,
+   -0.008974904511063725
+  ],
+  "ln_count_vs_rhythm_l2": [
+   -0.5638003862599712,
+   -0.12788752841585255
+  ]
+ },
  "leave_one_cohort_out": {
   "S01:EC1": {
    "ln_count_vs_tempo_mad": {
@@ -1066,7 +1120,14 @@
   "n_near_equal_dropped": 684,
   "n_near_equal_dropped_all_s02": 1060,
   "share_gaps_on_steps": 0.8220908669448308,
-  "share_gaps_on_steps_other_dates": 0.05920319516312323
+  "share_gaps_on_steps_other_dates": 0.05920319516312323,
+  "finely_timed_dates": {
+   "1993-04-19": {
+    "calls": 30,
+    "share_gaps_on_steps": 0.016129032258064516
+   }
+  },
+  "lowest_share_on_the_rest": 0.40583232077764275
  },
  "without_coarse_timing": {
   "ln_count_vs_tempo_mad": {
@@ -1250,7 +1311,6 @@
   "units": 199,
   "distinct_types": 91,
   "clan_pairs": 21,
-  "mean_r_rhythm_spread": 0.6197967897317649,
-  "n_pairs_positive": 20
+  "mean_r_rhythm_spread": 0.6197967897317649
  }
 }
