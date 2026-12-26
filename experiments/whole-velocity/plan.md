@@ -18,7 +18,7 @@ Written on 2026-12-26, 01:19 UTC, before this speed was set beside another whale
 | 2018-2019, Blake Escarpment, for choosing | 762 | 28 | 13.2 | 579 |
 | **Test: 2017-2018, 2019-2020 there, and four deployments at Savannah Deep and Wilmington** | **1,121** | **43** | **9.7** | **1,092** |
 
-**Seen before.** These recordings are spent for other questions. In the test seasons we know depth, distance, pace and the speed *across* the line of sight, which neighbours foretell. Of the speed away from the recorder we have seen only how large it is and how large its errors are. The season 2018-2019 was looked at freely: [every look](explore.txt).
+**Seen before.** These recordings are spent for other questions. In the test seasons we know depth, distance, pace and the speed *across* the line of sight, which neighbours foretell. Of the speed away from the recorder we have seen only how large it is and how large its errors are. The season 2018-2019 was looked at freely: [every look](explore-as-scored.txt).
 
 **Measure** ([`velocity.py`](velocity.py)). Each forecast is a most likely velocity over the ground, made from measured speeds with their errors, then seen along the line of sight of the whale. The base (own past, older whales, place, instrument) is fitted on 2018-2019 only. **The slope** says how much of what the neighbours add beyond the base comes true: 0 if nothing, 1 if all. Weights of the cases by the error of the measured speed. Interval: whole days drawn, then widened for few and unequal days by the rule of [#2716](https://github.com/DenisSergeevitch/whales2human/pull/2716).
 
@@ -30,7 +30,7 @@ Written on 2026-12-26, 01:19 UTC, before this speed was set beside another whale
 
 We foretell HOLDS, with a slope between +0.3 and +0.8. In 2018-2019 it is +0.62 (0.22 to 0.99, widened 0.07 to 1.12), and +0.68 without days of other animals.
 
-**Could it fail, and could we see it?** Made-up whales in the places, minutes and errors of the real ones, 200 worlds each ([output](worlds.txt)):
+**Could it fail, and could we see it?** Made-up whales in the places, minutes and errors of the real ones, 200 worlds each ([output](worlds-as-scored.txt)):
 
 | World | Slope | Found in | With one velocity of older whales and neighbours in the base |
 | --- | ---: | ---: | ---: |
@@ -50,9 +50,9 @@ We foretell HOLDS, with a slope between +0.3 and +0.8. In 2018-2019 it is +0.62 
 - **That it is the whales that move.** Water that carries all of them would do the same. We tried to take the current of the day from two ocean models, and they do not agree with each other from day to day.
 - Bearings are smoothed over 15 clicks and delays over 5, so a window knows a few seconds of the next. The look at the two minutes after the next two is free of this.
 
-## Outcome, added after the score
+## Outcome of the first score, withdrawn
 
-HOLDS, narrowly: +0.79 (0.30 to 1.01, widened 0.01 to 1.15), and +0.77 (0.27 to 1.00, widened 0.01 to 1.12) without days of other animals ([output](test.txt), [page](../../discoveries/whole-velocity.md)). With other random numbers for the widening the first lower end stays above 0 every time, the second in five of nine ([later looks](after.txt)). **Not foretold:** whales of other days in the place of the neighbours give +0.20 and not 0, and two days in a row carry half of the weight.
+**This score did not follow the plan, see [below](#the-first-score-broke-the-plan-twice).** HOLDS, narrowly: +0.79 (0.30 to 1.01, widened 0.01 to 1.15), and +0.77 (0.27 to 1.00, widened 0.01 to 1.12) without days of other animals ([output](test-as-scored.txt), [page](../../theories/current/whole-velocity.md)). With other random numbers for the widening the first lower end stays above 0 every time, the second in five of nine ([later looks](after-as-scored.txt)). **Not foretold:** whales of other days in the place of the neighbours give +0.20 and not 0, and two days in a row carry half of the weight.
 
 ## Constants, written down on 26 December 2026 after the score
 
@@ -62,7 +62,7 @@ HOLDS, narrowly: +0.79 (0.30 to 1.01, widened 0.01 to 1.15), and +0.77 (0.27 to 
 - The errors of the fit get 0.05 + 0.1 m/s for each km of range (away) and 0.05 m/s (across) added in squares.
 - Variances per axis: 0.25 m²/s² for the common velocity, 0.40 for a whale's difference from it, 0.10 for the change of one whale between windows.
 - A case weighs 1 / (error² + 0.35 m²/s²).
-- The units of the rule were station-days in UTC. **That was a mistake of the plan:** 10 and 11 September 2018 are one encounter. [With whole encounters](encounters.txt) the rule is not met.
+- The units of the rule were station-days in UTC. **That was a mistake of the plan:** 10 and 11 September 2018 are one encounter. [With whole encounters](encounters-as-scored.txt) the rule is not met.
 
 ## The first score broke the plan twice
 
@@ -74,3 +74,7 @@ Written on 26 December 2026, 14:14 UTC, before anything was scored again. @Denis
 **Scored again once, with the rule and the measure above unchanged:** neighbours as the plan says, from both whole tracks of a recording, and every forecast seen along the bearing of the last window. The base is fitted on 2018-2019 in the same way. The verdict of the plan is the one that comes out of this. Beside it stand whole encounters and runs of dates as units, which were found to be the right ones after the first score. The first score stays on the page and can be made again with `python3 velocity.py test as-scored`.
 
 **What we know when we write this:** the first score, +0.79, its widened interval of 0.01 to 1.15, and that whole encounters do not show it. Fewer pairs can only make the interval wider, so NOT SHOWN is what we expect.
+
+## Outcome of the second score
+
+**NOT SHOWN.** +0.73 (0.24 to 0.93), widened −0.03 to 1.05, and +0.72 (0.22 to 0.94), widened −0.02 to 1.04, without days of other animals ([output](test.txt)). With runs of dates −0.19 to 1.10 ([output](encounters.txt)). The test has 989 cases on 33 days, worth 8.7 equal days, in place of 1,121 on 43. In made-up whales a common velocity as large as in 2018-2019 would be found by the corrected program in 94% of 200 worlds, half as much in common in 71% ([output](worlds.txt)). The slope is as large as we foretold. One encounter with half of the weight makes the interval wide. Every later look, from the bearings of the neighbours alone to the usual velocity of a season, is in [after.txt](after.txt) and [test.txt](test.txt).

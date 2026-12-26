@@ -76,7 +76,7 @@ if __name__ == "__main__":
     print("  the five days that count most: " + ", ".join(f"{days[i]} {a[i] / a.sum():.0%} of the weight, slope {g[i] / a[i]:+.2f}" for i in o[:5]))
     for n in (2, 3):
         V.say(f"  without the {n} heaviest", np.delete(a, o[:n]), np.delete(g, o[:n]))
-    print("2. Whales of other days gave +0.20 and not 0. Is it the usual velocity of that season?")
+    print("2. Whales of other days did not give 0. Is it the usual velocity of that season?")
     (Y, e), (T, _) = tagged(F), tagged(load(V.FIRST))
     y, u = Y[:, 2] == 0, T[:, 2] == 0
     last = Y.shape[1] - 6
