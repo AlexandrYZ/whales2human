@@ -56682,6 +56682,10 @@ END
 
 Expect `verdict undecided | pull 0.124 s`, 9,803 rows (called "intervals" in the outputs) from 9,217 different intervals, and `real: forward 0.124 s ... backward 0.097`. On a busy computer the score takes 2 minutes, `after.py real` 14 and `check2_after.py` 40. The trials of the plan take about 90. Fixed seeds.
 
+### T-3224 · Past localizations and order bounds
+
+The [coverage audit](../theories/current/fin-duet-source-order.md) reuses the verified S2754F CSV and the 46 spent dates. From the repository root, run the [scorer](recheck-fin-duet-prefix/score.py) with `python -I experiments/recheck-fin-duet-prefix/score.py NOTES_CSV` and the [independent recount](recheck-fin-duet-prefix/check.py) with `python -I experiments/recheck-fin-duet-prefix/check.py NOTES_CSV`. The scorer uses NumPy and the recount uses the standard library. Add `--compare SCORE_JSON` to compare both summaries, or `--private-cases CASES_CSV` to the scorer with a path outside the repository for individual audit records. Expect 4,626 opportunities, 4,626 witnesses under the main error allowances, and 2,370 strictly after against 3,152 after by the point clock. Both use the [frozen plan](recheck-fin-duet-prefix/plan.md).
+
 ## Company of a new mother
 
 [T-2632](../theories/failed/newborn-company.md) · [plan](newborn-company/plan.md) · [program](newborn-company/company.py), [output](newborn-company/output.txt) · [after the score](newborn-company/after.py), [output](newborn-company/after.txt) · [second count](newborn-company/recount.py), [output](newborn-company/recount.txt) · [reviewer's count](newborn-company/check.py), [output](newborn-company/check.txt) · [how each mother is known](newborn-company/mothers.py), [output](newborn-company/mothers.txt). Python 3.11 or newer, standard library only. Input, kept outside the repository: the photographs of [S1645B](../SOURCES.md#s1645b-dominica-sighting-records) and the family list of [S2632G](../SOURCES.md#s2632g-dominica-family-list), both CC0. Checksums in [inputs.sha256](newborn-company/inputs.sha256).
