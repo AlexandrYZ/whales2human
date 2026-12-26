@@ -40,6 +40,8 @@ On the reused T-2911 click records, the retrospective hunt-start flag gave 16 hi
 
 **Follow-up across recordings, 25 December.** [T-2310](../../discoveries/own-pace.md) compared earlier histories for tracks heard again. Starting with two tracks instead, [T-2930](../failed/forward-pace.md) could check the next pace in only 165 of 386 cases. Giving the other track a fifth of the forecast lost per check and gained per date. Neither interval excludes zero.
 
+[Forward pace follow-up](../failed/forward-pace-file-coverage.md). The published recording manifests attest a file start in 37 of 45 forecast windows with no later pace row. Sampled files alone cannot show whether the proposed listener continued hunting.
+
 
 ## How much a "no" is worth
 
