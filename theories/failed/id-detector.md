@@ -29,3 +29,20 @@ The [#1477 review](../../experiments/id-detector-settings.md) credited @yesetsis
 * [Agreement](../../experiments/id-centre-strictagree.md). Requiring both level and spectrum to emit the same proposal left 67/345 exact on Remote and 18/274 in May. Among children of actual splits, the corresponding counts were 34/70 and 13/40. The overall precision change reversed between collections.
 
 These recordings were used before. Missing worksheet matches can include unlisted real clicks. The next test needs independently reviewed proposals on new recording days. These checks do not identify individual whales.
+
+## Which proposals should be kept?
+
+These follow-ups use the same recordings as the detector comparison. We knew the earlier results. The score is the fraction of multi-mark proposals exactly matching a worksheet row. It does not measure source identity or the proportion of genuine clicks.
+
+| Fixed 24× detector and level split | Remote | May |
+|---|---:|---:|
+| Original | 118/866 (13.6%) | 137/1,224 (11.2%) |
+| [Apply the pause rule again](../../experiments/id-centre-strictregap.md) | 154/1,232 (12.5%) | 170/1,492 (11.4%) |
+| [Screen by timing](../../experiments/id-bandnull-strictgate.md) | 106/226 (46.9%) | 88/167 (52.7%) |
+| [Apply the pause rule again, then screen](../../experiments/id-masterpeak-strictjoint.md) | 139/316 (44.0%) | 106/217 (48.8%) |
+
+The timing screen borrows three conditions from @storozhukkk’s [#579](https://github.com/DenisSergeevitch/whales2human/pull/579). Keep four to seven peaks, gaps of 60–450 ms and a total span of at most two seconds. This discarded 12 correct Remote proposals and 49 in May. The duration limit alone made no further difference after the other two checks.
+
+Assigning nearby clicks to different groups can reveal pauses longer than 0.55 s inside a group. Splitting at these pauses before screening added 90 Remote proposals with 33 matches and 50 May proposals with 18 matches. The new proposals were less precise than those already passing the screen. Counting repeated row listings separately, the combination recovered 160/925 Remote and 106/758 May rows.
+
+[Upper bounds](../../experiments/id-bandcopy-strictbound.md) explain why grouping alone is limited. Even with the correct answers available, one split per original group can recover at most 362/925 Remote and 364/758 May rows simultaneously. Allowing ideal peak deletion before grouping raises these limits to 736 and 608. These bounds require the reference labels. Testing a real rejection rule requires independently reviewed recordings.

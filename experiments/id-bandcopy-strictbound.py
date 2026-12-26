@@ -13,7 +13,8 @@ name = 'id-centre-strictagree.py'
 ref = 'df756b02454c8374e69d5b9a6292fbcef3889285:experiments/'+name
 source = ((here/name).read_bytes() if (here/name).exists()
           else subprocess.check_output(['git','show',ref]))
-assert sha256(source).hexdigest()=='4db0549fe2c6046b6d36512122398828ec721da251b170c6453508216248f9cb'
+if sha256(source).hexdigest()!='4db0549fe2c6046b6d36512122398828ec721da251b170c6453508216248f9cb':
+    raise ValueError('Unexpected #3306 evaluator')
 d = {}
 exec(compile(source.decode().split('def audit(')[0],name,'exec'),d)
 GAP = 52800
