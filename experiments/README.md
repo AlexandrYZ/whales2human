@@ -788,6 +788,10 @@ Expect six tests and first overall row beginning
 `verdict retire`. Errors are in m/s. Use the case header for the
 per-call columns and the summary header for the aggregate rows.
 
+## T-2949 · Does an Ali-only reference separate his clicks from Daren’s on another recording?
+
+[Replay and credits](ali-one-reference/README.md) · [Report](../theories/failed/ali-one-reference.md)
+
 ## Paired rebound
 
 [T-2610 result](../theories/failed/paired-rebound.md) · [Frozen plan](paired-rebound-plan.md) · [DataCite search](paired-rebound-archive.md)
