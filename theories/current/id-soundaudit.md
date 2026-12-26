@@ -26,6 +26,8 @@ The [original comparison](https://github.com/DenisSergeevitch/whales2human/pull/
 
 [Removing triples with overlapping 50 ms windows](../../experiments/id-bandcopy-soundreuse.md) retained eight of the nine corrections. Both panels used the same eight calls. Each shared a minute file with the latest reference. The override never changed the choice when the query had a separate file, but that subset contained only seven turns on the original panel and three on the fixed panel. File sharing and short elapsed time remain confounded.
 
+[Shifting the minute boundaries](../../experiments/id-bandcopy-soundphase.md) kept all eight corrections in the same minute as at least one reference at 32 of 60 offsets. Short time gaps often reproduce this concentration. The overlapping offsets are a descriptive check. Rounded catalogue durations cannot establish continuous audio at sample precision.
+
 [Extending history to 300 seconds](../../experiments/id-bandnull-horizon.md) added 77 represented cases. The only two additional turns repeated earlier comparisons from a single encounter. No independent transfer test was possible.
 
 ## What would establish identity?
