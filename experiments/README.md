@@ -6,6 +6,8 @@
 [T-2907 · Late rest clock at the record edge](../theories/current/rest-clock-edge.md#replay) · [Plan](recheck-rest-clock-edge/plan.md) · [Score](recheck-rest-clock-edge/score.txt) · [Recount](recheck-rest-clock-edge/check.txt). Use the pinned S429C click file. Expect 445/5,914 versus 445–455/6,298 and +3.53 points across artificial cuts. With `--all-unexposed`, expect 445–460/6,527 and +3.79 points. [Expanded recount](recheck-rest-clock-edge/all-check.txt).
 
 [T-3117 · Signed Gulf echo-slope agreement](../theories/failed/gulf-echo-slope-agreement.md#replay-and-credits) · [Plan](recheck-gulf-echo-slope-agreement/plan.md) · [Score](recheck-gulf-echo-slope-agreement/result.json) · [Independent replay](recheck-gulf-echo-slope-agreement/recount.json). Expect 58 scored bouts and +7.53 pp relative to matched quiet, below the planned +10 pp.
+
+[T-2936 · Same-anchor delay controls](recheck-hawaii-delay-bracket/README.md) · [Report](../theories/failed/hawaii-delay-bracket.md) · Replay 75 spent Hawaiian brackets. The nearer endpoint beats interpolation on field-balanced mean absolute error.
 ## Fifth-click ending from four-gap share order
 
 [T-2990 result](../theories/failed/fifth-click-ending.md) · [Frozen plan](fifth-click-ending/plan.md) · [Blind design check](fifth-click-ending/design.json) · [124-group summary](fifth-click-ending/groups.csv)
