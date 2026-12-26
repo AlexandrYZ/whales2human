@@ -60577,12 +60577,33 @@ python3 experiments/adeon/hatteras-from-sound/check.py
 
 It makes the pairs again from our tracks, sets them beside the table of T-1976 and prints the numbers posted on [#2969](https://github.com/DenisSergeevitch/whales2human/pull/2969) beside the new ones. Expect **ALL AGREE: 36 of 36 posted lines**.
 
-## Cross-ocean scale-invariant rhythm evenness (`Delta_E`) scaling with click count
+## T-3551 · Evenness of codas and number of clicks
 
-Pre-registered plan: [`experiments/gap-entropy-scaling/plan.md`](gap-entropy-scaling/plan.md) (frozen in `30153da41`). Full report: [`experiments/gap-entropy-scaling/report.md`](gap-entropy-scaling/report.md). Summary: [`theories/failed/gap-entropy-scaling.md`](../theories/failed/gap-entropy-scaling.md).
+[Result](../theories/failed/gap-entropy-scaling.md) · [plan](gap-entropy-scaling/plan.md), frozen in `30153da41` · [report](gap-entropy-scaling/report.md). Python 3.11 or later, standard library only. Put the five files in one folder `$D`:
 
-```sh
-python3 -I experiments/gap-entropy-scaling/score.py --inputs-dir "$D" --out experiments/gap-entropy-scaling/results.json
-python3 -I experiments/gap-entropy-scaling/check.py --inputs-dir "$D"
+```text
+S02/pacific_coda_data.csv
+S782M/data_MedSpermWhales_AnalysedCodas.csv
+S01/DominicaCodas.csv
+S03/codasp.galapagos.20260423.csv
+S19A/dswp-2014-2016-retagged-maor-2025.csv
 ```
 
+The programs check the SHA-256 of each. From the root of the repository:
+
+```sh
+python3 -I experiments/gap-entropy-scaling/score.py --inputs-dir "$D" --out "$D/results.json" && cmp "$D/results.json" experiments/gap-entropy-scaling/results.json
+python3 -I experiments/gap-entropy-scaling/check.py --inputs-dir "$D"
+python3 -I experiments/gap-entropy-scaling/check.py --inputs-dir "$D" --sources S02 S782M S19A
+python3 -I experiments/gap-entropy-scaling/controls.py --inputs-dir "$D" && git diff --exit-code experiments/gap-entropy-scaling/controls.json
+```
+
+Expect no output from `cmp`, and from the second line `CHECK PASS within 1e-9: 5 of 5 files, 13 of 13 cohorts, 6 roll-ups, verdict HETEROGENEOUS_OR_NULL.` These two need all five files. We did not run `check.py` on all five after it was changed on 27 December. The third line was run and prints:
+
+```text
+PARTIAL CHECK PASS within 1e-9: 3 of 5 files, 10 of 13 cohorts, 6 roll-ups, verdict HETEROGENEOUS_OR_NULL.
+Roll-ups and verdict use the recorded values of: S01_EC1, S01_EC2, S03_GAL.
+Not checked: dataset_stats total_rows, excluded and duplicates; the parameters block; the plan commit.
+```
+
+The last line repeats the controls added after scoring for the same 10 cohorts, in about three minutes, and changes nothing in `controls.json`.

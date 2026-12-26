@@ -1,43 +1,98 @@
-# Cross-Ocean Scale-Invariant Rhythm Evenness (`Delta_E`) Scaling with Click Count
+# T-3551 · Do codas get less even with more clicks, in every ocean?
 
-- **Owner:** @lebedevilya with Antigravity · **Date:** 2026-12-26
-- **Pre-registered plan:** [`experiments/gap-entropy-scaling/plan.md`](../../experiments/gap-entropy-scaling/plan.md) (frozen in commit `30153da41` before scoring).
-- **Full report & data:** [`experiments/gap-entropy-scaling/report.md`](../../experiments/gap-entropy-scaling/report.md) · [`results.json`](../../experiments/gap-entropy-scaling/results.json).
-- **Verdict:** **`HETEROGENEOUS_OR_NULL`** — Pre-registered reanalysis of five familiar public catalogues ([S02](../../SOURCES.md#s02-pacific-codas), [S782M](../../SOURCES.md#s782m-mediterranean-dialects), [S01](../../SOURCES.md#s01-dominica-dialogues), [S03](../../SOURCES.md#s03-galapagos-codas), [S19A](../../SOURCES.md#s19a-retagged-deployment); `32,161` unique codas across 12 non-overlapping cohorts plus `1,353` focal-tag validation codas in `S19A_FOCAL`). Primary full-coda excess evenness $\Delta E = E - E_{\text{iid}}(\text{cohort}, n)$ failed the pre-registered `>= 9/12` consistency gate (`8/12` negative, `4/12` positive; `6/12` `NEGATIVE`, `1/12` `POSITIVE`; equal-cohort mean `+0.00235`, SD `0.06145`, IVW `-0.01058`, $I^2 = 88.5\%$).
+**Not shown. The slope of our measure is negative in 8 of 12 groups, one short of the 9 that the plan asked for. And the measure falls even when evenness is constant.** So a negative slope here says little about whales. The verdict of the plan stays `HETEROGENEOUS_OR_NULL`.
 
-## Why It Failed & What the Pre-Registered Confound Guards Showed
+@lebedevilya with an AI agent · 2026-12-26, corrected 2026-12-27 · [#3551](https://github.com/DenisSergeevitch/whales2human/pull/3551) · [Plan](../../experiments/gap-entropy-scaling/plan.md), frozen in `30153da41` before scoring · [Report](../../experiments/gap-entropy-scaling/report.md) · [Results](../../experiments/gap-entropy-scaling/results.json) · [Controls](../../experiments/gap-entropy-scaling/controls.json)
 
-1. **Finite-sample Shannon entropy bias (`raw E` vs `Delta_E`):** Uncorrected raw $E$ sloped positive in `8/12` cohorts (`4/12` `POSITIVE`, `0/12` `NEGATIVE`, equal-cohort mean `+0.02997`). Subtracting the exact cohort- and click-count-specific Monte Carlo i.i.d. null $E_{\text{iid}}$ reversed the cross-ocean majority to negative (`8/12` negative, `6/12` `NEGATIVE`).
-2. **Terminal-gap dilution (`Delta_E_no_last`, `n >= 5`):** Dropping the terminal gap (`ICI_m`) converged to **`11/12` negative** non-overlapping cohorts (`7/12` `NEGATIVE`, `0/12` `POSITIVE`; equal-cohort mean `-0.01997`, SD `0.01712`, IVW `-0.01839`, $I^2 = 87.7\%$), and `12/13` (`8/13` `NEGATIVE`) including `S19A_FOCAL` (`-0.04291`, `p = 0.0005`). Notably, `S782M_HEL` — the sole `POSITIVE` outlier on full-coda `Delta_E` (`+0.18405`, `p = 0.0001`) — flipped completely to strongly `NEGATIVE` (`-0.04442`, `p = 0.0001`) once the terminal gap was dropped.
-3. **Verdict discipline:** Because the frozen plan required **both** primary `Delta_E` and `Delta_E_no_last` to clear `>= 9/12` same sign and `>= 6/12` significance, primary `Delta_E`'s `8/12` negative count places the result in **`HETEROGENEOUS_OR_NULL`**.
+Parents: [T-1762](../current/rhythm-universals.md) asked which gap of a coda is the longest. [T-2471](interior-coda-deceleration.md) asked whether the gaps before the last one slow down. Here we ask whether one number for evenness changes with the number of clicks. What this adds is mostly a warning about that number.
 
-## Compact Summary Table (12 Primary Cohorts + `S19A_FOCAL` Validation)
+## What we measured
 
-| Cohort | Unique codas | Primary `Delta_E` (`D`, slope [95% CI], `p_flip`, class) | Guard `Delta_E_no_last` (`D`, slope [95% CI], `p_flip`, class) |
-| --- | ---: | --- | --- |
-| `S02_REG` | 8,145 | `D=50`, `-0.01009` `[-0.01555, -0.00587]`, `p=0.0001` (`NEGATIVE`) | `D=50`, `-0.01273` `[-0.01909, -0.00842]`, `p=0.0001` (`NEGATIVE`) |
-| `S02_SH` | 2,519 | `D=49`, `-0.01651` `[-0.03304, +0.00134]`, `p=0.0597` (`NULL`) | `D=46`, `-0.02473` `[-0.03941, -0.01100]`, `p=0.0004` (`NEGATIVE`) |
-| `S02_FP` | 2,200 | `D=26`, `-0.05442` `[-0.09530, -0.01187]`, `p=0.0221` (`NEGATIVE`) | `D=26`, `-0.02232` `[-0.05918, +0.01416]`, `p=0.2610` (`NULL`) |
-| `S02_PALI` | 1,985 | `D=15`, `-0.02692` `[-0.03620, -0.01691]`, `p=0.0010` (`NEGATIVE`) | `D=15`, `-0.00083` `[-0.01132, +0.01064]`, `p=0.8993` (`NULL`) |
-| `S02_PO` | 2,036 | `D=15`, `+0.00593` `[-0.00153, +0.01410]`, `p=0.1922` (`NULL`) | `D=15`, `-0.02299` `[-0.02685, -0.01954]`, `p=0.0003` (`NEGATIVE`) |
-| `S02_RI` | 1,501 | `D=19`, `+0.03349` `[-0.01016, +0.08225]`, `p=0.1884` (`NULL`) | `D=19`, `-0.04880` `[-0.07282, -0.02590]`, `p=0.0004` (`NEGATIVE`) |
-| `S02_SI` | 757 | `D=16`, `-0.01938` `[-0.03179, -0.00429]`, `p=0.0176` (`NEGATIVE`) | `D=16`, `+0.01226` `[-0.00551, +0.02992]`, `p=0.1988` (`NULL`) |
-| `S782M_BAL` | 2,256 | `D=24`, `+0.00512` `[-0.03246, +0.03588]`, `p=0.7782` (`NULL`) | `D=8`, `-0.00810` `[-0.02471, +0.01276]`, `p=0.4537` (`NULL`) |
-| `S782M_HEL` | 2,195 | `D=40`, `+0.18405` `[+0.13126, +0.23943]`, `p=0.0001` (`POSITIVE`) | `D=38`, `-0.04442` `[-0.05896, -0.02871]`, `p=0.0001` (`NEGATIVE`) |
-| `S01_EC1` | 7,173 | `D=74`, `-0.02284` `[-0.03486, -0.01135]`, `p=0.0005` (`NEGATIVE`) | `D=65`, `-0.03117` `[-0.03597, -0.02617]`, `p=0.0001` (`NEGATIVE`) |
-| `S01_EC2` | 849 | `D=6`, `-0.01220` `[-0.01967, -0.00761]`, `p=0.0314` (`NEGATIVE`) | `D=6`, `-0.01431` `[-0.01707, -0.01241]`, `p=0.0319` (`NEGATIVE`) |
-| `S03_GAL` | 545 | `D=23`, `-0.03800` `[-0.09435, +0.03618]`, `p=0.3271` (`NULL`) | `D=21`, `-0.02155` `[-0.06688, +0.02045]`, `p=0.3761` (`NULL`) |
-| `S19A_FOCAL` (val.) | 1,353 | `D=13`, `-0.01977` `[-0.03593, -0.00401]`, `p=0.0328` (`NEGATIVE`) | `D=13`, `-0.04291` `[-0.06425, -0.02466]`, `p=0.0005` (`NEGATIVE`) |
+`E` is the entropy of the gaps of a coda, divided by its largest possible value. It is 1 when all gaps are equal. Random gaps score higher when there are more of them. So the plan took away a baseline, `E_iid`: the mean `E` of 2,000 simulated codas with gaps drawn at random from the same group. The rest is `Delta_E`. For each day we fitted its slope on the logarithm of the number of gaps, and took the mean over days.
 
-## Limits & Next Step
+The data are 32,161 codas of 12 groups in four known catalogues: [S02](../../SOURCES.md#s02-pacific-codas), [S782M](../../SOURCES.md#s782m-mediterranean-dialects), [S01](../../SOURCES.md#s01-dominica-dialogues) and [S03](../../SOURCES.md#s03-galapagos-codas). A 13th group, `S19A_FOCAL` from [S19A](../../SOURCES.md#s19a-retagged-deployment), overlaps S01 and is not in the counts.
 
-- **Reanalysis only:** Uses five previously studied public catalogues; not an independent biological replication and not evidence of listener response, caller intent, or linguistic encoding.
-- **High cross-cohort heterogeneity:** Even on interior gaps, $I^2 = 87.7\%$; raw interior $E_{\text{no\_last}}$ is split `6/12` positive vs. `6/12` negative, so declining `Delta_E_no_last` reflects excess evenness shrinking relative to the rising i.i.d. finite-sample baseline rather than raw interior codas becoming markedly less even.
-- **Next step:** Pre-register interior-gap excess evenness (`Delta_E_no_last`) and coda-type-stratified evenness slopes as primary endpoints on new, unstudied multi-ocean recordings with verified caller IDs.
+## The planned result
 
-## Reproduce
+- **Whole coda:** 8 of 12 slopes negative, 6 of them `NEGATIVE` by the rule of the plan, 1 `POSITIVE` (`S782M_HEL`). Mean over groups +0.00235.
+- **Last gap dropped, codas of 5 clicks or more:** 11 of 12 negative, 7 `NEGATIVE`, none `POSITIVE`. Mean -0.01997. **This count is no evidence of a rule.** With equal gaps in every coda it would be 12 of 12.
+- **`E` without the baseline:** 8 of 12 positive for the whole coda, 6 of 12 with the last gap dropped.
 
-```sh
-python3 -I experiments/gap-entropy-scaling/score.py --inputs-dir "$D" --out experiments/gap-entropy-scaling/results.json
-python3 -I experiments/gap-entropy-scaling/check.py --inputs-dir "$D"
-```
+The plan asked for 9 of 12 on the first line.
+
+## Constant evenness gives a negative slope too
+
+*Added after scoring.* We gave every coda equal gaps, so that `E` is always 1, and kept the baseline. The slope is negative in all 12 groups on both measures: -0.007 to -0.056 for the whole coda, -0.009 to -0.039 with the last gap dropped. The reason is simple: the baseline rises on the whole with the number of clicks, so what is left falls. This follows from the recorded results alone, because the slope of `Delta_E` is the slope of `E` minus the slope of the baseline.
+
+With gaps that vary at random by 15% the slopes are again negative on both measures in all 9 groups of S02 and S782M. We did not run this for `S01_EC1`, `S01_EC2` and `S03_GAL`, because their files were not at hand.
+
+| Group | Codas | Planned: whole coda | Equal gaps: whole coda | Planned: last gap dropped, 5 clicks or more | Equal gaps: same |
+| --- | ---: | --- | ---: | --- | ---: |
+| `S02_REG` | 8,145 | -0.01009 [-0.01555, -0.00587], p .0001, NEGATIVE | -0.00702 | -0.01273 [-0.01909, -0.00842], p .0001, NEGATIVE | -0.00885 |
+| `S02_SH` | 2,519 | -0.01651 [-0.03304, +0.00134], p .0597, NULL | -0.02507 | -0.02473 [-0.03941, -0.01100], p .0004, NEGATIVE | -0.02098 |
+| `S02_FP` | 2,200 | -0.05442 [-0.09530, -0.01187], p .0221, NEGATIVE | -0.03529 | -0.02232 [-0.05918, +0.01416], p .2610, NULL | -0.02681 |
+| `S02_PALI` | 1,985 | -0.02692 [-0.03620, -0.01691], p .0010, NEGATIVE | -0.02643 | -0.00083 [-0.01132, +0.01064], p .8993, NULL | -0.02127 |
+| `S02_PO` | 2,036 | +0.00593 [-0.00153, +0.01410], p .1922, NULL | -0.01463 | -0.02299 [-0.02685, -0.01954], p .0003, NEGATIVE | -0.01121 |
+| `S02_RI` | 1,501 | +0.03349 [-0.01016, +0.08225], p .1884, NULL | -0.03600 | -0.04880 [-0.07282, -0.02590], p .0004, NEGATIVE | -0.02320 |
+| `S02_SI` | 757 | -0.01938 [-0.03179, -0.00429], p .0176, NEGATIVE | -0.01960 | +0.01226 [-0.00551, +0.02992], p .1988, NULL | -0.02079 |
+| `S782M_BAL` | 2,256 | +0.00512 [-0.03246, +0.03588], p .7782, NULL | -0.02460 | -0.00810 [-0.02471, +0.01276], p .4537, NULL | -0.02366 |
+| `S782M_HEL` | 2,195 | +0.18405 [+0.13126, +0.23943], p .0001, POSITIVE | -0.05619 | -0.04442 [-0.05896, -0.02871], p .0001, NEGATIVE | -0.03513 |
+| `S01_EC1` | 7,173 | -0.02284 [-0.03486, -0.01135], p .0005, NEGATIVE | -0.03780 | -0.03117 [-0.03597, -0.02617], p .0001, NEGATIVE | -0.03942 |
+| `S01_EC2` | 849 | -0.01220 [-0.01967, -0.00761], p .0314, NEGATIVE | -0.00874 | -0.01431 [-0.01707, -0.01241], p .0319, NEGATIVE | -0.01284 |
+| `S03_GAL` | 545 | -0.03800 [-0.09435, +0.03618], p .3271, NULL | -0.04007 | -0.02155 [-0.06688, +0.02045], p .3761, NULL | -0.03834 |
+| `S19A_FOCAL` (overlaps S01) | 1,353 | -0.01977 [-0.03593, -0.00401], p .0328, NEGATIVE | -0.03282 | -0.04291 [-0.06425, -0.02466], p .0005, NEGATIVE | -0.03723 |
+
+In square brackets: 95% interval from resampled days. `NEGATIVE` and `POSITIVE` need an interval on one side of zero and p below .05.
+
+## Two things changed at once
+
+*Added after scoring.* The planned guard drops the last gap **and** all codas of 4 clicks. The first version of this page credited only the last gap. Here each change is made alone, for the groups we had files for. Not covered: `S01_EC1`, `S01_EC2`, `S03_GAL`.
+
+| Group | 4-click codas, of all | Planned: whole coda | Whole coda, 5 clicks or more | Last gap dropped, 4-click codas kept | Planned: both changes |
+| --- | ---: | ---: | --- | --- | ---: |
+| `S02_REG` | 168 of 8,145 | -0.01009 | -0.01267 [-0.01929, -0.00720], p .0001 | -0.01339 [-0.01871, -0.00979], p .0001 | -0.01273 |
+| `S02_SH` | 857 of 2,519 | -0.01651 | -0.01961 [-0.03869, -0.00025], p .0651 | -0.02831 [-0.03751, -0.01839], p .0001 | -0.02473 |
+| `S02_FP` | 561 of 2,200 | -0.05442 | +0.04398 [-0.00499, +0.10199], p .1336 | -0.03729 [-0.06118, -0.01155], p .0128 | -0.02232 |
+| `S02_PALI` | 679 of 1,985 | -0.02692 | +0.00237 [-0.01550, +0.02247], p .8454 | -0.04029 [-0.04400, -0.03576], p .0001 | -0.00083 |
+| `S02_PO` | 234 of 2,036 | +0.00593 | -0.00525 [-0.01307, +0.00254], p .2295 | -0.01517 [-0.02510, +0.00132], p .0638 | -0.02299 |
+| `S02_RI` | 521 of 1,501 | +0.03349 | +0.06294 [-0.05616, +0.20593], p .3425 | +0.01838 [-0.00928, +0.04622], p .2209 | -0.04880 |
+| `S02_SI` | 275 of 757 | -0.01938 | +0.00638 [-0.00945, +0.02096], p .4321 | -0.01323 [-0.02683, +0.00500], p .1153 | +0.01226 |
+| `S782M_BAL` | 2,080 of 2,256 | +0.00512 | -0.01488 [-0.04907, +0.02355], p .4491 | -0.08425 [-0.16984, -0.03634], p .0001 | -0.00810 |
+| `S782M_HEL` | 1,215 of 2,195 | +0.18405 | -0.01442 [-0.03609, +0.00576], p .1962 | -0.10553 [-0.11504, -0.09539], p .0001 | -0.04442 |
+| `S19A_FOCAL` (overlaps S01) | 41 of 1,353 | -0.01977 | -0.02414 [-0.03983, -0.00828], p .0116 | -0.03945 [-0.05712, -0.02600], p .0004 | -0.04291 |
+
+- `S782M_HEL` turns from positive to negative with either change alone. More than half of its codas have 4 clicks, and in these the last gap is typically 5.5 times the mean of the other two. Without them the slope is no longer clearly different from zero.
+- `S02_RI` stays above zero with either change alone and is negative only with both. Neither interval excludes zero.
+- `S02_PO` is slightly negative with either change alone. Neither interval excludes zero.
+- `S02_FP` goes the other way: without 4-click codas its slope is positive, not clearly.
+
+Each run draws its baseline from its own codas. With the baseline of the plan, `S782M_HEL` with 5 clicks or more gives -0.0356, and all signs in that column stay the same.
+
+So we cannot say that the last gap makes the difference. **The strongest rival is the mix of coda types.** The catalogues count codas with different numbers of clicks as different types, and each type has its own rhythm. A slope over clicks then compares types.
+
+## The verdict is close to the random seed
+
+*Added after scoring.* The baseline is simulated, not exact. `S782M_BAL` counts as positive with +0.00512. With 200 other seeds and the same 2,000 draws the slope has a standard deviation of 0.0041 and is negative in 43 of 200. A negative slope there, with the other groups as scored, would make 9 of 12 and the verdict `CONSISTENT_NEGATIVE`. With 200,000 draws it is +0.0034 and +0.0033, so the planned sign holds. Either verdict would meet the problem above.
+
+## Corrections to the plan, 27 December 2026
+
+The frozen plan is unchanged. It has three mistakes. None of them changes a number.
+
+- It links T-2471 to the wrong page. The right one is [here](interior-coda-deceleration.md).
+- It says that codas of all three seas often end with a long gap. [T-1762](../current/rhythm-universals.md) finds the opposite for `EC1` in the Caribbean: the last gap is the longest only 0.6 times as often as chance.
+- Its date ranges are too short. The rows we kept run to 2017 in S02 (plan: 2014) and to 2021 in S782M (plan: 2018).
+
+## Limits
+
+- All five tables were studied here before. This is no new evidence from new whales, and it says nothing about listeners or meaning.
+- `S19A_FOCAL` is not a validation. T-2471 found all 389 codas that it used from S19A in S01 as well. `Focal` is a label in the table. It does not prove who called.
+- Callers are mixed within a day in all groups.
+- In S02, codas of June 1992 to April 1993 were partly timed in steps of 12.5 ms ([#3399](https://github.com/DenisSergeevitch/whales2human/pull/3399)). Without the 1,368 codas of that period no slope of the seven Pacific groups changes its sign (added after scoring).
+
+## Next step
+
+The first version proposed `Delta_E` with the last gap dropped as the main measure of a new study. **We withdraw that.** A new measure should first give a slope of zero when all gaps are equal. Then compare codas within the same family of types, on recordings not used here.
+
+## Repeat it
+
+Commands, folders and expected lines are in [experiments/README.md](../../experiments/README.md#t-3551--evenness-of-codas-and-number-of-clicks). A second program, by the same AI agent and not by another person, compares the results within 1e-9. By our first report it agreed on all 13 groups, but it compared fewer fields than we said: not the measures of spread between groups, nor two of the variants of the guard. The version of 27 December compares these too. It was run on S02, S782M and S19A (10 of 13 groups) and not on all five files. What it does not compare: the counts of rows read, excluded and doubled.
