@@ -1,6 +1,7 @@
 """T-3149. Partition T-2679's error savings without moving its grid."""
 import argparse
 from collections import Counter
+from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
 from types import SimpleNamespace
@@ -14,6 +15,26 @@ if sha256(PARENT.read_bytes()).hexdigest() != "ac1718ad75e974208d3cc6a54da312d61
 old = SimpleNamespace(**runpy.run_path(str(PARENT)))
 EPS = 1e-10
 LAGS = ("prior", "same", "future")
+
+
+@dataclass
+class Row:
+    direction: str
+    base: list | tuple
+    target: float
+    cues: list
+    # The remaining fields are for the fixed-grid audit only.
+    original_target: float | None = None
+    original_cues: list | None = None
+    original_history: float | None = None
+    pair_bin: tuple | None = None
+    new_b: bool = False
+    new_a: bool = False
+
+    def unchanged(self):
+        after = (self.base[0], self.target, *self.cues)
+        before = (self.original_history, self.original_target, *self.original_cues)
+        return all(abs(u-v) <= EPS for u, v in zip(after, before))
 
 
 def ordinary(raw):
@@ -54,6 +75,12 @@ def check_cutoff(raw, full, boundary, expected):
             raise AssertionError("A future edit changed the decision")
 
 
+def underway(t, cuts):
+    """Post hoc only. Does a long gap already straddle each boundary?"""
+    j = np.searchsorted(t, cuts)
+    return (t[j] > cuts) & (cuts - t[j-1] > 2.5)
+
+
 def prefix_rows(pair, raw, streams, flags, counts):
     start = max(t[0] for t, _ in raw)
     n = int((min(t[-1] for t, _ in raw) - start) // 30)
@@ -76,7 +103,7 @@ def prefix_rows(pair, raw, streams, flags, counts):
             counts[("positive_" if hist[a][0] > 0 else "zero_") + reason] += 1
             if reason == "scored":
                 cues = [hist[a][0], bins[a][k + 1]["pause"], bins[a][k + 2]["pause"]]
-                yield (pair[a] + "->" + pair[b], hist[b], bins[b][k + 1]["pause"], cues)
+                yield Row(pair[a] + "->" + pair[b], hist[b], bins[b][k + 1]["pause"], cues)
 
 
 def records(tags):
@@ -96,6 +123,9 @@ def records(tags):
             raise ValueError("Unexpected unsupported pair")
         after = [old.compute_bins(*s, start, n) for s in kept]
         before = [old.compute_bins(*s, start, n) for s in streams]
+        cuts = start + 30 * np.arange(1, n - 1)
+        new = [underway(u[0], cuts) & ~underway(v[0], cuts)
+               for u, v in zip(kept, streams)]
         initial = len(rows)
         for a, b in ((0, 1), (1, 0)):
             for k in range(n - 2):
@@ -109,8 +139,9 @@ def records(tags):
                 else:
                     base = [y[key] for key in ("pause", "pace", "depth_km", "vz")]
                     cues = [[r["pause"] for r in arm[a][k:k+3]] for arm in (after, before)]
-                    rows.append((pair[a] + "->" + pair[b], base, target["pause"], cues[0],
-                                 before[b][k+1]["pause"], cues[1], before[b][k]["pause"]))
+                    rows.append(Row(pair[a] + "->" + pair[b], base, target["pause"], cues[0],
+                                    before[b][k+1]["pause"], cues[1], before[b][k]["pause"],
+                                    (pair, k), new[b][k], new[a][k]))
         print(one, two, *[f"{len(u[0])}/{len(v[0])}" for u, v in (raw, streams)],
               f"{flags[0].sum()}/{flags[1].sum()}", n, len(rows) - initial)
         prospective.extend(prefix_rows(pair, raw, streams, flags, issue))
@@ -158,20 +189,25 @@ def partition(direction, date, err, cell, examples):
                     i = indices[0]
                     print("  example", direction[i], (direction[:i+1] == direction[i]).sum(),
                           "squared errors", *[f"{v:.7f}" for v in err[i]])
+            for label, subset in (("joint", mask),
+                                  ("joint B new", mask & [r.new_b for r in examples]),
+                                  ("joint both new", mask & [r.new_b and r.new_a for r in examples])):
+                unique = {examples[i].pair_bin for i in np.flatnonzero(subset)}
+                print("  post hoc", label, "rows", subset.sum(), "pair bins", len(unique),
+                      "points", f"{weight[subset] @ delta[subset]:+.6f}")
     assert abs(sum(parts) - gains(date, err).mean()) < 1e-9
     return parts[-1]
 
 
 def compare(label, rows, *, restore_a=False, restore_b=False, stress=False):
-    direction, base, y, cues = map(np.asarray, list(zip(*rows))[:4])
+    direction = np.array([r.direction for r in rows])
+    base = np.array([r.base for r in rows])
+    y = np.array([r.original_target if restore_b else r.target for r in rows])
+    cues = np.array([r.original_cues if restore_a else r.cues for r in rows])
     date = np.array([name[:8] for name in direction])
     dates = np.unique(date)
     if len(dates) != 8:
         raise ValueError("Missing deployment date")
-    if restore_a:
-        cues = np.array([r[5] for r in rows])
-    if restore_b:
-        y = np.array([r[4] for r in rows])
     print(f"\n{label} n={len(y)}")
     errors = [losses(date, base, y, cue) for cue in cues.T]
     avg = [gains(date, e).mean() for e in errors]
@@ -182,9 +218,10 @@ def compare(label, rows, *, restore_a=False, restore_b=False, stress=False):
         mse = np.mean([err[date == d].mean(0) for d in dates], axis=0)
         print(f"{lag:7} date MSE {mse[0]:.7f} -> {mse[1]:.7f}  gain {avg[j]:+.6f}%")
         if label == "parent":
-            cell = np.array([int(r[3][j] - r[5][j] > EPS) + 2 * int(r[2]-r[4] > EPS)
+            cell = np.array([int(r.cues[j] - r.original_cues[j] > EPS)
+                             + 2 * int(r.target - r.original_target > EPS)
                              for r in rows])
-            joint = partition(direction, date, err, cell, j == 0)
+            joint = partition(direction, date, err, cell, rows if j == 0 else None)
             if j == 0:
                 both = joint
     if stress:
@@ -212,8 +249,7 @@ def compare(label, rows, *, restore_a=False, restore_b=False, stress=False):
 def main(path):
     rows, prefix = records(old.load_paired_tags(path))
     gain, both = compare("parent", rows, stress=True)
-    stable = [r for r in rows if max(abs(a-b) for a, b in
-              zip([r[1][0], r[2], *r[3]], [r[6], r[4], *r[5]])) <= EPS]
+    stable = [r for r in rows if r.unchanged()]
     screened, _ = compare("unchanged", stable, stress=True)
     print("Both > half and unchanged < half:", both > gain / 2 and screened < gain / 2)
     compare("restore A", rows, restore_a=True)
