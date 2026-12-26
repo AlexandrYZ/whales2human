@@ -57,3 +57,9 @@ Thus the first-file rule of [T-1568](../monterey-codas/mars_scan.py)
 selects another file in the live listing. A past listing could differ.
 The 16 kHz stream in #2734 covers all 87 dates. Allow overlap down to
 the second with that view.
+
+Expected results are four synthetic tests, 87 distinct dates and hashes,
+37 first-run skips, then 26 supported dates and 596 beats. The last
+decision line is `fail fail retire` before the two additional year
+summaries. The independent check reports 0 and 596 beats, respectively.
+See the [result and limits](../../theories/failed/monterey-ping.md).
