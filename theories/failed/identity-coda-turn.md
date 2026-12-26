@@ -1,8 +1,8 @@
-# [NEW] · Too few other codas to tell whether a partner's identity coda turns a listener
+# T-3260 · Too few other codas to tell whether a partner's identity coda turns a listener
 
 *Corrected twice after review, post hoc (23 December, with one check added on 25 December); counts, F and the verdict are unchanged. After the pre-publication review: the recount covers the whole pass rule, criterion (a) is shown to flip between the scorer and the recount, and the "no difference" wording and the per-date reading are withdrawn. After the independent review: caller credit, listener coverage, within-episode contrasts, placebo overlap, exclusions by coda type and (25 December) a refit without the faulty sw14_119b compass come from a [post hoc script](../../experiments/identity_coda_turn_review.py); "the raw turns are equal" and the bootstrap bound are withdrawn; related work is added; and the S590Z section is corrected.*
 
-23 December 2026 · @aklto with Claude Code (Claude Opus 5.5) · PR pending ·
+23 December 2026 · @aklto with Claude Code (Claude Opus 5.5) · [#3260](https://github.com/DenisSergeevitch/whales2human/pull/3260) ·
 [Plan](../../experiments/identity-coda-turn/plan.md) (first commit) ·
 [scorer](../../experiments/identity_coda_turn.py) (second commit) ·
 [output](../../experiments/identity-coda-turn/output.txt) ·
