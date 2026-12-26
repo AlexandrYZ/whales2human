@@ -8643,6 +8643,33 @@ span in seconds, depths and saving in metres. Negative gain means a
 miss versus H. D projects the caller's vertical change onto B, L projects
 B's own change. The exact shift counts include the original arrangement.
 
+## Swim or drift
+
+[Page](../discoveries/swim-or-drift.md), [plan](swim-or-drift/plan.md). Whether water carries hunting whales on their common course. From a table, no sound, Python 3.11 with numpy:
+
+```sh
+cd experiments/swim-or-drift
+python3 drift.py test
+python3 drift.py count
+python3 drift.py explore
+python3 current.py
+```
+
+The first command is the planned score, ten seconds. Expect `THE TEST` with +0.09 (-0.00 to +0.15), widened -0.03 to +0.16, and `WATER ALONE IS RULED OUT` ([output](swim-or-drift/test.txt)). What follows "no vote" had none. `explore` is the season on which the method was chosen ([output](swim-or-drift/explore.txt)). `python3 drift.py worlds 200` makes the whales that are carried or choose, three minutes on four cores ([output](swim-or-drift/worlds.txt)). `python3 after.py` came after the score, 20 minutes ([output](swim-or-drift/after.txt)). `current.py` reads the [ocean model's currents](adeon/current-snapshots.csv) already in this repository ([output](swim-or-drift/current.txt)). `python3 encounters.py` repeats both tests with runs of dates in the place of days ([output](swim-or-drift/encounters.txt)). `python3 flagged.py` makes both decisions again without the days of other animals in [`whale-minutes/days.csv`](whale-minutes/days.csv), 20 seconds, expect `yes` in every line ([output](swim-or-drift/flagged.txt)). `python3 figure.py swim-or-drift.png` needs matplotlib. Where the outputs say "whales" they count tracks, one whale in one recording.
+
+[`windows.csv.gz`](swim-or-drift/windows.csv.gz) has one row for each whale and two minutes: speeds along and across the line of sight with their errors, bearing, distance, and which other whales are surely different ones. It comes from the tracks of [`adeon/scan.py`](adeon/scan.py) after `echo_check.py`, for the lander that tilted with the verticals of [#2968](https://github.com/DenisSergeevitch/whales2human/pull/2968). It is the table of [#3166](https://github.com/DenisSergeevitch/whales2human/pull/3166) without the whales that were heard alone.
+
+**Do they follow a line of the place?** [Second plan](swim-or-drift/plan-line.md), same table:
+
+```sh
+python3 line.py test
+python3 line.py explore
+python3 line.py worlds
+python3 after-line.py
+```
+
+Expect `3 days apart or more, same line` with +0.006 (-0.054 to +0.081), widened to +0.094, and `A LINE OF THE PLACE IS RULED OUT` ([output](swim-or-drift/test-line.txt)). The others make [explore-line.txt](swim-or-drift/explore-line.txt), [worlds-line.txt](swim-or-drift/worlds-line.txt) and, after the score, [after-line.txt](swim-or-drift/after-line.txt). Half a minute in all.
+
 ## Pace and company
 
 [Page](../theories/failed/pace-company.md) · [Plan](pace-company/plan.md) · [Saved output](pace-company/results/)

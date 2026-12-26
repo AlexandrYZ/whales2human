@@ -67,7 +67,8 @@ This is one encounter, and the rule that joins the pieces of a track was written
 ## What could explain it without whales attending to each other
 
 - **A current.** It would carry all whales alike, and the landers carried no current meter. We compared with an [ocean model](group-keeps-course.md#could-the-water-carry-them): currents alone give a shared velocity of about +0.02 here, against +0.173 for the whales.
-  That rules a current out under the plan of that test. A stricter version leaves it unlikely, not impossible, in this season. In 2017-2018 it is far too weak. We first argued from depth: the effect was stronger below 300 m (+0.236) than above (-0.038).
+  [The speeds of the whales](swim-or-drift.md) rule out that a current alone does it, in a later planned test without a model.
+  The model rules a current out under the plan of its own test. A stricter version leaves it unlikely, not impossible, in this season. In 2017-2018 it is far too weak. We first argued from depth: the effect was stronger below 300 m (+0.236) than above (-0.038).
   The later season does not show that difference, so we withdraw that argument. The effect also faded within hours, while a current of this region should last for days. That test passed only barely: the interval at 24 to 48 hours (-0.051 to 0.163) stops just below the main value.
   In the Bahamas the whales moved at 1 m/s. A 1964 survey reports near-bottom peaks of about 0.26 m/s ([source](../SOURCES.md#sautec-tongue-of-the-ocean-currents)).
   **A current that turns with the day** would escape the argument from fading, as @yesetsissenov pointed out, and would also give the negative value at 4 to 12 hours. The model has the turning currents that wind makes, but no tides. A tide would have to carry whales at 0.6 m/s, hundreds of metres down.
