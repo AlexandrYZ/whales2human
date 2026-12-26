@@ -1769,7 +1769,7 @@ python3 -I experiments/after-overlap/duration-risk-check.py "$D" "$OUT.positive"
 
 See the [repeat direction replay](../theories/failed/repeat-direction.md#coverage-and-replay) for S01 overlap controls.
 
-See the [opening memory replay](../theories/failed/address-memory.md#coverage-and-replay) for S01 two-candidate forecasts.
+See the [opening memory replay](../theories/failed/address-memory.md#coverage-and-replay) for S01 two-candidate forecasts. The [conversation-scope replay](recheck-follower-memory/README.md#replay) uses S01 and S19A and independently checks the 197 original and 148 revised choices.
 
 [T02 · Gap order and the next role](https://github.com/DenisSergeevitch/whales2human/pull/2102) · @ERuban · [Plan](who-next/plan.md) · [Results and replay](who-next/README.md#reproduce). Matching got 40 of 87 choices right versus 57 for recency. Keeping only consecutive clear choices guarantees the first hit.
 
