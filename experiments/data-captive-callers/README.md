@@ -43,9 +43,10 @@ trial), an open mirror on Zenodo and the score on U1–U5.
   codes per trial. The full tag records might pass U1–U3, if the caller was
   assigned by comparing the two tags and both tags cover the time around each
   call. Nobody here has seen them, so under the plan both points are unknown.
-- **Closest design, by its description:** Gallo et al. 2022 (row 8), tags on
-  captive bottlenose dolphins built to tell who called. Only one small table
-  is released.
+- **A method, not a data set:** Gallo et al. 2022 (row 8) tested cheap tags on
+  captive bottlenose dolphins. Unless every animal wears one, the tags can
+  exclude dolphins that did not call but cannot name the caller in the group
+  (abstract). Three of nine dolphins were tagged at once.
 
 "First failure" follows the order U1 to U5, and "unknown" counts as a fail, as
 the plan says. The plan rechecks rows 1, 2 and 7 on U2 and U3 only. Their U1
@@ -60,8 +61,8 @@ column was filled in anyway and does not decide the entry.
 | 5 | Vance et al. 2021, Dryad [n8pk0p2w1](https://doi.org/10.5061/dryad.n8pk0p2w1), CC0, trained porpoises Freja and Sif | no: echolocation clicks with times, which are not among the calls U1 names | own tag | no: one animal per trial, a moving sphere target | yes | 1.95 GB | U1 (was U3) |
 | 6 | Svarachorn 2015, thesis, Chulalongkorn [10.14457/cu.the.2015.488](https://doi.org/10.14457/cu.the.2015.488), captive Irrawaddy dolphins | unknown | not stated | not stated | no data deposit, no licence in the record | — | U1 (unknown; was U4) |
 | 7 | OpenWhistle, Mustun et al. 2026 (recheck, used in `experiments/handover-whistle/`) | yes | no: caller from the whistle contour (classifier) | no | yes | 5 months | U2 |
-| 8 | Gallo, Thieffry, Boye, Monmasson, Hausberger and Lemasson 2022, *Frontiers in Marine Science*, figshare [10.3389/fmars.2022.915168.s004](https://doi.org/10.3389/fmars.2022.915168.s004), CC BY 4.0, captive bottlenose dolphins (post hoc) | unknown: one Word table of 13,871 bytes, not opened | in the abstract: sonograms and amplitudes on wearable tags. Not a label per call in the release, as far as its record shows | not in the release, as far as its record shows | yes | unknown | U1 (unknown) |
-| 9 | Fu, Song, Xiang, Zhang, Yang, Xu and Zhang 2025, *PLOS One*, five figshare items of [10.1371/journal.pone.0336138](https://doi.org/10.1371/journal.pone.0336138), CC BY 4.0, captive bottlenose and rough-toothed dolphins (post hoc) | unknown: spreadsheets behind the figures, 199 MB, not opened | not in the abstract or the item records. A reviewer who read the paper found one recorder and no callers | feeding and training times only, as far as the item records show | yes | unknown | U1 (unknown); U2 fails too on the reviewer's reading |
+| 8 | Gallo, Thieffry, Boye, Monmasson, Hausberger and Lemasson 2022, *Frontiers in Marine Science*, figshare [10.3389/fmars.2022.915168.s004](https://doi.org/10.3389/fmars.2022.915168.s004), CC BY 4.0, 9 captive bottlenose dolphins (post hoc) | no, by the paper: the one released table (13,871 bytes, not opened) is cited for the statistics of the controlled tests | not in the release. The paper judged 9 dolphins for each of 136 whistles, 1,224 predictions: 0.08% "yes" (about 1) and 2.37% "very likely" (about 29) | not in the release. In the paper: two cameras to follow the tagged dolphins | yes | 17 spontaneous sessions, days not stated; about 30 callers at best, 50 needed | U1 |
+| 9 | Fu, Song, Xiang, Zhang, Yang, Xu and Zhang 2025, *PLOS One*, five figshare items of [10.1371/journal.pone.0336138](https://doi.org/10.1371/journal.pone.0336138), CC BY 4.0, captive bottlenose and rough-toothed dolphins (post hoc) | unknown: spreadsheets behind the figures, 199 MB, not opened | no: one recorder, and the paper attributes no call to an individual | no: feeding and training times only | yes | about 2 and 3 days, no caller labels | U1 (unknown); U2 and U3 fail too |
 
 Flagged but outside the managed-care scope, not scored: Moore et al. 2020
 Shark Bay pops (wild, Dryad r2280gb9h, already used by #2526); PAMGuard
@@ -108,8 +109,8 @@ neither its setting nor its species in title or description would be missed.
 **Papers.** The plan promised the data statements of the three rechecked papers
 and of papers that scored deposits point to. Read: King et al. 2021 (full
 text). Of Sørensen et al. 2023 only the abstract was read. The papers behind
-rows 3–7 were not read for this study. Those of rows 8 and 9 were read by the
-reviewer, not by the author.
+rows 3–7 were not read for this study. Those of rows 8 and 9 were read on the
+publishers' pages through a text service, on 26 December.
 
 ## Sanity check (reproduces a published figure)
 
@@ -156,29 +157,29 @@ Expected counts: [counts.txt](counts.txt) and
 
 ## Who should be asked (drafts kept outside the repository)
 
-No request was sent. The issue-1062 register, as saved on 25 December, and
-[who-was-asked](../../tools/who-was-asked.md) show no earlier request to these
-teams. A human decides on each. Order of value, changed on 26 December when
-row 8 was added (Sørensen et al. was first before):
+No request was sent, and a human decides on each. No earlier request to teams
+1 and 2 is on record. In the issue-1062 comments saved on 25 December, the only
+match for their names is a Jensen among the authors of an unrelated paper, and
+a reviewer's run of
+[`tools/who_was_asked.py`](../../tools/who-was-asked.md) on 26 December found
+0 posts in #1062 and #26. That does not prove that nobody asked, so run it
+again on the day of sending. Order of value:
 
-1. **Gallo, Lemasson, Hausberger and colleagues** (row 8). Ask for the tag
-   recordings or a table of call times and callers, with the positions of the
-   other dolphins on the same clock. First because, according to the reviewer
-   who read the paper, several dolphins were tagged at once, two cameras were
-   used to follow the positions of all dolphins, there were 17 spontaneous
-   sessions, and the authors offer the raw data. We did not read the paper ourselves, and whether the data pass U3
-   and U5 is unknown. No draft exists yet.
-2. **Sørensen, King, Jensen and colleagues** (University of Bristol, Dolphin
-   Research Center). Ask for the two DTAG-3 records of the 20 noise
-   sessions, or a derived table: whistle start time, caller with the
-   attribution method, and both tags' depth, pitch, roll, heading and
-   acceleration, on one clock. Also ask whether the same exists for the
-   2021 button trials, whose callers were located by array bearing, and
+1. **Sørensen, King, Jensen and colleagues** (University of Bristol, Dolphin
+   Research Center). Both dolphins of the pair wore a tag. Ask for the two
+   DTAG-3 records of the 20 noise sessions, or a derived table: whistle start
+   time, caller with the attribution method, and both tags' depth, pitch, roll,
+   heading and acceleration, on one clock. Also ask whether the same exists
+   for the 2021 button trials, whose callers were located by array bearing, and
    whether the per-whistle times in Meier 2023 exist as a table. #1949 also
    mentions request drafts; the team should get one letter, not two.
-3. **Di Nardo, de Marco and Scaradozzi** (Ancona). Ask whether video or a
+2. **Di Nardo, de Marco and Scaradozzi** (Ancona). Ask whether video or a
    second hydrophone was recorded with the open Oltremare audio, and whether
    callers could be marked.
+
+Gallo et al. (row 8) are not on this list. Their paper offers the raw data,
+but with three of nine dolphins tagged it names about 30 callers at best, so
+the data would very probably fail U2 and U5.
 
 Inside the project, the author of #2537 (@NikitaZhidkov) read the Meier thesis
 through a text service and could say what its whistle-time tables hold.
@@ -216,7 +217,8 @@ made because of it, without changing any earlier number:
    behaviour and success tables number trials within each session. We never
    join them, and the 135 "trials with a whistle" count distinct
    (session, trial) keys of the whistle table alone. The new source entry
-   now links the earlier one.
+   now links the earlier one. (Wrong about `trial`, see
+   [correction 7](#corrections-26-december-2026).)
 3. **Meier 2023**, a Bristol MRes thesis on the same button trials, is cited
    in S2537K for "whistle types and times of the males". If it tabulates
    whistle times with callers and press times, row 2 could meet U1 and part
@@ -268,6 +270,25 @@ deposit still fails.
    row per whistle; and #2537 opened the Sørensen tables without using them.
    Counts: [counts_posthoc.txt](counts_posthoc.txt).
 
+After a second review, the same day:
+
+7. **"135 trials with a whistle, 16 with both animals" does not count trials.**
+   Line 4 of [counts.txt](counts.txt) and this page treated `trial` in the
+   whistle table as one numbering. It is counted for each dolphin separately:
+   1 to 73 for Reese and 1 to 78 for Delta, without gaps, rising with the
+   session. So Reese whistled in 73 trials and Delta in 78, and how many are
+   shared cannot be read from the table. Of the 16 coinciding keys, one even
+   has different noise treatments. `count_sorensen.py` and its output are left
+   as they were; [counts_posthoc.txt](counts_posthoc.txt) has the right counts.
+   No score depends on this.
+8. **Gallo et al. were ranked first to ask, wrongly.** The first correction of
+   today called their tags "built to tell who called" and put the team before
+   Sørensen et al. Their abstract says that the tags cannot identify the caller
+   in the group unless every animal wears one. Sørensen et al. are first again.
+9. **The request guide is not a register.** This page cited
+   `tools/who-was-asked.md` as showing no earlier request. It only explains a
+   search tool. The search results are now given instead.
+
 ## Limits
 
 - Managed-care animals of another species are at most an analogue for sperm
@@ -275,8 +296,8 @@ deposit still fails.
   maintainer to decide.
 - The table scores what is released. Where a paper describes a caller method
   (rows 1, 2, 5 and 8), we did not verify it.
-- Rows 3–6, 8 and 9 are scored from public records; their files were not
-  opened. An unknown is a fail by the plan's rule, not a finding about the
+- Rows 3–6, 8 and 9 are scored from public records, rows 8 and 9 also from
+  their papers; their files were not opened. An unknown is a fail by the plan's rule, not a finding about the
   data.
 - No audio or video was downloaded. Only the 5 small Sørensen files
   (39,915 bytes) were downloaded and checked.
