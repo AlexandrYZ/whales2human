@@ -5,7 +5,6 @@ from fractions import Fraction as F
 from hashlib import sha256
 from pathlib import Path
 from itertools import product
-import subprocess
 import sys
 
 
@@ -18,7 +17,8 @@ def load(file, digest):
 days = load('days.csv','7a40706aeb37d98f87a3e8e8b6aeeac22936ba91e91339caa9192aa2c6b5ab99')
 periods = load('verticals.csv','6bbe944358b67fd80d9b2f38a9ba76e91b0a967792a0403e7534f393cfbfc7cb')
 bad = {(r['recorder'],r['day']) for r in days if r['kind']=='other'}
-source = subprocess.check_output(['git','show','bd29e8292:experiments/id-trackoverlap-minutes.csv'])
+source = Path(__file__).with_name('id-trackoverlap-minutes.csv').read_bytes()
+assert sha256(source).hexdigest() == '601f4a4cc73b2dfd00ed85084953252e95c2a227eb3a9a77d65710ea6d4e3f05'
 minutes = defaultdict(list)
 for r in csv.DictReader(source.decode().splitlines()):
     minutes[r['file']].append(r)
