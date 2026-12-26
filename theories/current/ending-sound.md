@@ -74,6 +74,10 @@ The score threshold matters. Counting any highest peak within 0.5 ms regardless 
 
 **Does the final match need stereo?** Keeping the stereo fit and subtraction, [scoring one channel at a time](../../experiments/id-bandnull-monoimp.md) gave 67 versus 26 recoveries on channel one and 63 versus 16 on channel two out of 288 placements per slot. Each channel had six alerts on 101 unchanged backgrounds, compared with five for stereo. Both channels retained a gap. They share the tag, processing and encounter.
 
+**Could different donors fix the imbalance?** [Enumerating all alternatives](../../experiments/id-bandcopy-poolimp.md) found two eligible nonfocal slots in only one of seven recording bouts with nonfocal donors. All 219 possible combinations drew on just 16 recording components and at most three combinations could avoid sharing one. Applying the Focal requirement before ranking by time retained the same eight backgrounds.
+
+**What distinguishes the sounds before mixing?** In a [direct comparison](../../experiments/id-bandnull-envelopeimp.md) with the template, six spectral bands favored the same slot in 48 of 72 cases. Full spectral magnitudes gave 40, waveform correlation 43 and phase alone 42. On 14 disjoint comparisons the six bands and waveform each gave nine. These counts give no consistent advantage to fine timing over the coarse spectrum.
+
 The offsets repeat the same waveforms. The slots are annotations from one encounter on 2 March 2015. The comparison measures how a detector responds to a planted sound. Recording geometry and level patterns can distinguish slots. Testing individual whales requires independent labels and other days. The two missing marks above remain unchanged.
 
 ## Credit
