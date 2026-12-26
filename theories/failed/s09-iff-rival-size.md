@@ -1,6 +1,6 @@
 # S09 Biometric Rival-Size ("Свой / Чужой" / IFF) Yielding and Asymmetric Pace/Level Test
 
-- **Status:** `FAILED` on both co-primary arms (Arm 1: `yield`; Arm 2: `did`). Post-review note: whole-night full-rule power reaches `>= 80%` for `1.5 dB` loudness (`82%`) and `+20 pp` yielding (`78–82%`), **not** for `+15 pp` yielding (`48–57%`) or `0.08–0.10 s` pace (`62–71%`).
+- **Status:** `FAILED` on both co-primary arms (Arm 1: `yield`; Arm 2: `did`). Post-review note: whole-night full-rule power reaches `>= 80%` for `1.5 dB` loudness (`82%`), straddles `80%` across scenarios for `+20 pp` yielding (`82%` with visits dealt out vs `78%` with nights drawn anew, so only the former reaches `80%`), and stays below `80%` for `+15 pp` yielding (`48–57%`) and `0.08–0.10 s` pace (`62–71%`).
 - **PR:** `T-3341` · [#3341](https://github.com/DenisSergeevitch/whales2human/pull/3341) (`@kirill-developer`, branch `research/s09-iff-rival-size`)
 - **Stage:** Stage 4: Listener (biometric size-badge rivalry over multi-hour visits)
 - **Frozen plan commit:** `6b93b149b` ([`plan.md`](../../experiments/s09-iff-rival-size/plan.md), [`iff_rival.py`](../../experiments/s09-iff-rival-size/iff_rival.py)) — committed **before** opening any row of `voices.csv.gz` or `delays.csv.gz`
