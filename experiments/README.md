@@ -1,4 +1,7 @@
 # Reproduce the findings
+
+[T02 · Trio pacing](../theories/current/trio-metronome.md#replay-and-limits) · [Plan](trio-metronome/plan.md). 16 repeats versus 8.92 uniform, 10.91 separate and 11.61 shared.
+
 [T-2859 · Final caller merge](../theories/current/near-quiet-pruning.md#replay) · [Plan](recheck-near-quiet-caller-pruning/plan.md). Recount 11 dropped rows and zero restorable direction credits on the pinned Gulf archive.
 
 **Inputs.** [`tools/originals.py`](../tools/originals.md) fetches the original files that a study pins, for example `python3 tools/originals.py get "$D" experiments/duet` ([#3093](https://github.com/DenisSergeevitch/whales2human/pull/3093)).
