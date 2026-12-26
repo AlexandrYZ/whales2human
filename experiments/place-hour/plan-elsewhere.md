@@ -53,3 +53,10 @@ The control is the same score for whales of one stay up to 1.6 hours apart. A cu
 Each place alone, any hour for all four, and whales of one stay from 0 to 72 hours apart.
 
 **What it cannot say.** A current or habit of one season escapes. An eddy of the Gulf Stream that comes for days escapes as well. Whatever comes out is published.
+
+## Added after the score, 26 December 2026
+
+The text above is as it was before the score. Two things in it are wrong or were done otherwise.
+
+- **The first score did not follow this plan.** It names "whales of different deployments", but the program told deployments apart by a year cut out of the name, so `JAX2018-494` and `JAX2018-511` counted as one. That left out 84 of 21,559 pairs of A. The [first output](score-elsewhere.txt) stays, the [corrected one](score-elsewhere-corrected.txt) has +0.052 in place of +0.051 and the same interval. B is unchanged. The [made-up whales](worlds-elsewhere.txt) were counted with the first set of pairs.
+- **"Other years" is not exact.** Different deployments can lie in one calendar year: 995 pairs of A and 8,004 of 79,064 pairs of B. Without them A is +0.058 (-0.037 to 0.169) and B +0.010 (-0.060 to 0.135), both undecided, no vote ([output](after-check.txt)).

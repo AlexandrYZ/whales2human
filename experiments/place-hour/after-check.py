@@ -17,24 +17,19 @@ def line(name, K, places):
 if __name__ == "__main__":
     A, B = D.pairs("HVJW", "hour"), D.pairs("H", "any")
     print("B, Cape Hatteras, any hour, one deployment left out")
-    names = {2017: "HAT2017-509", 2017.5: "HAT2018-381", 2018: "HAT2018-501", 2019: "HAT2019-378"}
-    for y, n in names.items():
-        k = D.year != y
+    for n in sorted(set(D.deployment[D.place == "H"])):
+        k = D.deployment != n
         line("without " + n, B & k[:, None] & k[None], "H")
-    print("A as the plan says it: two deployments of Jacksonville in 2018 are different ones")
-    rec = np.array([r[1:] for r in D.rec])
-    late = (D.place == "J") & (D.year == 2018) & (D.h > 24 * 290)          # JAX2018-511 begins in November 2018, JAX2018-494 ends in August
-    year = np.where(late, 2018.5, D.year)
-    same = D.place[:, None] == D.place[None]
-    use = np.isin(D.place, list("HVJW"))
-    lit = same & (year[:, None] != year[None]) & (D.gap > 24 * 30) & use[:, None] & use[None] & (D.clock <= E.HOUR)
-    line("as scored", A, "HVJW")
-    line("as planned", lit, "HVJW")
+    print("A as first scored, two deployments of Jacksonville in 2018 taken for one, and as planned, now corrected in elsewhere.py")
+    one = np.where(D.deployment == "JAX2018-511", "JAX2018-494", D.deployment)
+    line("as scored", A & (one[:, None] != one[None]), "HVJW")
+    line("as planned", A, "HVJW")
+    year = D.calendar[:, None] == D.calendar[None]
+    line("as planned, no pair in one calendar year", A & ~year, "HVJW")
+    line("B, no pair in one calendar year", B & ~year, "H")
     print("Only days surely of sperm whales (../whale-minutes/days.csv)")
     sure = {(x["recorder"], x["day"]) for x in csv.DictReader(open("../whale-minutes/days.csv")) if x["kind"] == "sperm"}
-    code = {(p, y): n for n in E.NORTH for p, y in [(n[0], 2017.5 if n == "HAT2018-381" else int(n[3:7]))] if n != "JAX2018-511"}
-    who = [("JAX2018-511" if l else code[p, y]) for p, y, l in zip(D.place, D.year, late)]
-    ok = np.array([(w, r[:8]) in sure for w, r in zip(who, rec)])
+    ok = np.array([(w, r[:8]) in sure for w, r in zip(D.deployment, (x[1:] for x in D.rec))])
     for name, K, pl in (("A", A, "HVJW"), ("B", B, "H")):
         i = np.isin(D.place, list(pl))
         line(f"{name}, {ok[i].sum()} of {i.sum()} whales", K & ok[:, None] & ok[None], pl)

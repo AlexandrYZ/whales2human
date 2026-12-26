@@ -27,11 +27,11 @@ if __name__ == "__main__":
         line("only drifts three times as large as their error", K & ~slow[:, None] & ~slow[None])
     print("Cape Hatteras, two deployments at a time, any hour")
     H = D.pairs("H", "any")
-    years = sorted(set(D.year[D.place == "H"]))
-    for a in range(len(years)):
+    names = sorted(set(D.deployment[D.place == "H"]))
+    for a in range(len(names)):
         for b in range(a):
-            p, q = D.year == years[a], D.year == years[b]
-            line(f"{years[b]:g} beside {years[a]:g}", H & (p[:, None] & q[None] | q[:, None] & p[None]))
+            p, q = D.deployment == names[a], D.deployment == names[b]
+            line(f"{names[b]} beside {names[a]}", H & (p[:, None] & q[None] | q[:, None] & p[None]))
     print("Cape Hatteras, the usual drift there, degrees a minute, clockwise, by where the whale is")
     for lo, hi, name in ((45, 135, "east"), (135, 225, "south")):
         i = (D.place == "H") & (D.b % 360 >= lo) & (D.b % 360 < hi)

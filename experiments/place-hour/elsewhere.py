@@ -1,8 +1,10 @@
-"""Do whales of other years go the same way at other places too? Bearings only, one compass (#3158), tables of #2986 in ../whale-minutes.
+"""Do whales of other deployments go the same way at other places too? Bearings only, one compass (#3158), tables of #2986 in ../whale-minutes.
 
   python3 elsewhere.py count          how much there is to compare, nothing of the drifts
   python3 elsewhere.py worlds 200     made whales with and without a usual way, at the real places and moments
-  python3 elsewhere.py score          the planned score
+  python3 elsewhere.py score          the planned score, deployments told apart by their names as the plan has it
+  python3 elsewhere.py score as-scored   the same as first run on 26 December 2026. It told deployments apart by a year cut out of the name, so JAX2018-494
+                                      and JAX2018-511 were one and 84 pairs were lost. Found by Codex, then by @DenisSergeevitch in review of #3007
 
 A whale at bearing b that swims with velocity V drifts round the recorder by V x (direction b) / distance. Two whales with one velocity: product of the drifts ~ cos(difference of bearings).
 Score = sum(cos * drift * drift) / sum(|cos * drift * drift|): 1 always the same way, 0 no relation, as in T-1256 and hour.py."""
@@ -19,11 +21,12 @@ from years import widening
 NORTH = {"HAT2017-509": -177.8, "HAT2018-381": 6.4, "HAT2018-501": -128.8, "HAT2019-378": -176.7, "VAC2018-510": -148.8, "VAC2019-510": 138.0,
          "JAX2017-504": 134.2, "JAX2018-494": -148.6, "JAX2018-511": -56.1, "JAX2020-495": 25.0, "WIL2017-511": -105.4, "WIL2018-504": 26.3, "WIL2019-532": 62.3}
 HOUR, DRAWS, LIMIT = 1.0, 4000, 0.125                                   # LIMIT: half of +0.25, what two whales of one recording scored in our two planned tests south of the Gulf of Maine
-VOTES = (("A. four places, another year, same hour", "HVJW", "hour"), ("B. Cape Hatteras, another year, any hour", "H", "any"))
+VOTES = (("A. four places, another deployment, same hour", "HVJW", "hour"), ("B. Cape Hatteras, another deployment, any hour", "H", "any"))
+AS_SCORED = "as-scored" in sys.argv
 
 
 def whales():
-    """place, year of the deployment, hours since 2018, date, recording, compass bearing in the middle, drift in degrees a minute, clockwise, and its error"""
+    """place, deployment, hours since 2018, date, recording, compass bearing in the middle, drift in degrees a minute, clockwise, and its error"""
     kind = {(x["recorder"], x["day"]): x["kind"] for x in csv.DictReader(open("../whale-minutes/days.csv"))}
     X = []
     for r, north in NORTH.items():
@@ -41,7 +44,7 @@ def whales():
             s = (t * b).sum() / (t * t).sum()
             e = np.sqrt(max(((b - b.mean() - s * t) ** 2).sum() / (len(p) - 2), 0.25) / (t * t).sum())
             at = datetime.datetime.strptime(rec[:15], "%Y%m%dT%H%M%S") - datetime.datetime(2018, 1, 1)
-            X.append((r[0], int(r[3:7]) if r != "HAT2018-381" else 2017.5, at.total_seconds() / 3600, at.days, rec, np.median(b) - north, s, e))
+            X.append((r[0], r, at.total_seconds() / 3600, at.days, rec, np.median(b) - north, s, e))
     return sorted(X, key=lambda x: (x[0], x[2]))
 
 
@@ -49,14 +52,16 @@ class Data:
     def __init__(self):
         X = whales()
         self.place, self.rec = np.array([x[0] for x in X]), np.array([x[0] + x[4] for x in X])
-        self.year, self.h, day, self.b, self.s, self.err = (np.array([x[k] for x in X], float) for k in (1, 2, 3, 5, 6, 7))
+        self.h, day, self.b, self.s, self.err = (np.array([x[k] for x in X], float) for k in (2, 3, 5, 6, 7))
+        self.deployment = np.array(["JAX2018-494" if AS_SCORED and x[1] == "JAX2018-511" else x[1] for x in X])
+        self.calendar = np.array([int(x[4][:4]) for x in X])
         new = np.r_[True, (self.place[1:] != self.place[:-1]) | (np.diff(day) > 2)]
         self.unit = np.cumsum(new) - 1                                  # runs of dates at most two apart at one place
         _, inv, n = np.unique(self.rec, return_inverse=True, return_counts=True)
         self.w = 1 / np.sqrt(n[inv])
         self.cos = np.cos(np.radians(self.b[:, None] - self.b[None]))
         same = self.place[:, None] == self.place[None]
-        self.other = same & (self.year[:, None] != self.year[None]) & (abs(self.h[:, None] - self.h[None]) > 24 * 30)
+        self.other = same & (self.deployment[:, None] != self.deployment[None]) & (abs(self.h[:, None] - self.h[None]) > 24 * 30)
         self.gap = abs(self.h[:, None] - self.h[None])
         self.clock = abs((self.h[:, None] - self.h[None] + 12) % 24 - 12)
         self.inside = same & (self.unit[:, None] == self.unit[None])
@@ -117,12 +122,14 @@ if __name__ == "__main__":
     if sys.argv[1] == "count":
         for p, name in zip("HVJW", ("Cape Hatteras", "Virginia Canyons", "Jacksonville", "Wilmington")):
             i = D.place == p
-            print(f"{name}: {i.sum()} whales in {len(set(D.rec[i]))} recordings, {len(set(D.unit[i]))} encounters, {len(set(D.year[i]))} deployments")
+            print(f"{name}: {i.sum()} whales in {len(set(D.rec[i]))} recordings, {len(set(D.unit[i]))} encounters, {len(set(D.deployment[i]))} deployments")
         for name, places, how in VOTES:
             A = (np.outer(D.w, D.w) * abs(D.cos) * D.pairs(places, how))
             one = np.eye(D.unit.max() + 1)[D.unit]
             m = (one.T @ A @ one).sum(0)
-            print(f"{name}: {D.pairs(places, how).sum() // 2} pairs of whales, {(m > 0).sum()} encounters, worth {m.sum()**2 / (m**2).sum():.1f} by numbers alone")
+            K = D.pairs(places, how)
+            print(f"{name}: {K.sum() // 2} pairs of whales, {(m > 0).sum()} encounters, worth {m.sum()**2 / (m**2).sum():.1f} by numbers alone. "
+                  f"{(K & (D.calendar[:, None] == D.calendar[None])).sum() // 2} pairs lie in one calendar year")
     elif sys.argv[1] == "worlds":
         rng, n = np.random.default_rng(20261226), int(sys.argv[2])
         for usual in (0, 0.25, 0.5, 1):
@@ -139,7 +146,7 @@ if __name__ == "__main__":
         for name, places, how in VOTES:
             o = interval(*D.sums(D.s, D.pairs(places, how)), np.random.default_rng(20261226))
             print(f"THE TEST {name}: {o[0]:+.3f}, widened {o[1]:+.3f} to {o[2]:+.3f}, {o[3]} encounters, worth {o[4]:.1f}. Whales of one stay up to 1.6 hours apart {D.near(D.s, places):+.3f}: {verdict(o, D.near(D.s, places))}")
-        for name, places, how in [("four places, another year, any hour", "HVJW", "any"), ("Cape Hatteras, same hour", "H", "hour"), ("Virginia Canyons, same hour", "V", "hour"), ("Virginia Canyons, any hour", "V", "any"),
+        for name, places, how in [("four places, another deployment, any hour", "HVJW", "any"), ("Cape Hatteras, same hour", "H", "hour"), ("Virginia Canyons, same hour", "V", "hour"), ("Virginia Canyons, any hour", "V", "any"),
                                   ("Jacksonville, any hour", "J", "any"), ("Wilmington, any hour", "W", "any")]:
             o = interval(*D.sums(D.s, D.pairs(places, how)), np.random.default_rng(20261226))
             print(f"no vote, {name}: {o[0]:+.3f}, widened {o[1]:+.3f} to {o[2]:+.3f}, {o[3]} encounters, worth {o[4]:.1f}")
