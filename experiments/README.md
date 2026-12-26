@@ -11546,6 +11546,51 @@ A continuation, within 25 ms of A forecast, B forecast and
 actual B, and target clashes. Expect 4116 training cases,
 819 May cases and 17 active. May future counts 17, 8, 5, 4, 2, 0.
 
+## Take the echoes out first, then listen
+
+[Page](../discoveries/distil-echoes.md) · [Details](distil-echoes/details.md) · [Plan, with its dated notes](distil-echoes/plan.md) · Output: [the test](distil-echoes/test_whales.txt), [the calls](distil-echoes/pacific_calls.txt), [without a call that is too faint](distil-echoes/faint.txt), [the second count](distil-echoes/recount.txt), [limits by days](distil-echoes/days.txt), [the scale of the distance](distil-echoes/scale.txt), [all hours read again with the call finder mended](distil-echoes/mended_whales.txt) with [its second count](distil-echoes/mended_recount.txt), [limits by days](distil-echoes/mended_days.txt) and [scale](distil-echoes/mended_scale.txt), [and with the grounds mended, too](distil-echoes/grounds_whales.txt) with [its second count](distil-echoes/grounds_recount.txt) and [limits by days](distil-echoes/grounds_days.txt), [near lines left out](distil-echoes/near_lines.txt), [the same on sound we knew](distil-echoes/known_whales.txt), [its calls](distil-echoes/gulf_calls.txt), [the sound without echoes](distil-echoes/before_after.txt) · Tables: [every pair of calls with its reason](distil-echoes/pacific_explained.csv), [of the Gulf](distil-echoes/gulf_explained.csv), [every whale read twice](distil-echoes/every_whale.csv), [every whale with a distance](distil-echoes/every_distance.csv), [every minute of every whale](distil-echoes/minutes.csv.gz), [the hours](distil-echoes/hours.csv), and from the mended reading [every whale read twice](distil-echoes/mended-every_whale.csv), [every whale with a distance](distil-echoes/mended-every_distance.csv), [every minute](distil-echoes/mended-minutes.csv.gz), [how wrong the noise had been](distil-echoes/mended-noise.csv), and with the grounds mended, too, [every whale read twice](distil-echoes/grounds-every_whale.csv), [every whale with a distance](distil-echoes/grounds-every_distance.csv), [every minute](distil-echoes/grounds-minutes.csv.gz)
+
+**The test needs no sound,** only the tables here, Python 3.10 or later, NumPy and SciPy, and matplotlib with Pillow for the pictures. It takes about three minutes.
+
+```sh
+cd experiments/distil-echoes
+python3 who.py pacific_calls.csv pacific_pairs.csv > pacific_calls.txt
+python3 faint.py pacific_calls.csv faint.csv mended-calls.csv > faint.txt
+python3 judge.py minutes.csv.gz whales.csv > test_whales.txt
+python3 recount.py pacific_calls.csv whales.csv minutes.csv.gz ../seabed-copy/moorings.csv > recount.txt
+python3 days.py pacific_pairs.csv gulf_pairs.csv minutes.csv.gz whales.csv > days.txt
+python3 scale.py minutes.csv.gz > scale.txt
+python3 draw_pairs.py pacific_pairs.csv pairs_pacific.png "Pacific, the test: all 38 pairs of calls that start less than half a second apart" pacific_explained.csv
+python3 draw_lengths.py whales.csv lengths_test.png "The test: every whale that could be read twice" every_whale.csv
+python3 draw_distance.py minutes.csv.gz distance_test.png "The test: how far is the whale?" every_distance.csv
+python3 figure.py water every_distance.csv depth_test.png
+python3 figure.py top example.csv pacific_pairs.csv whales.csv minutes.csv.gz grounds-whales.csv figure.png
+python3 figure.py draw_whale one_whale.csv one_whale.png
+# the same hours with the call finder mended
+python3 judge.py mended-minutes.csv.gz mended-whales.csv > mended_whales.txt
+python3 recount.py pacific_calls.csv mended-whales.csv mended-minutes.csv.gz ../seabed-copy/moorings.csv > mended_recount.txt
+python3 days.py pacific_pairs.csv gulf_pairs.csv mended-minutes.csv.gz mended-whales.csv > mended_days.txt
+python3 scale.py mended-minutes.csv.gz > mended_scale.txt
+python3 draw_lengths.py mended-whales.csv mended-lengths.png "The same hours with the call finder mended: every whale that could be read twice" mended-every_whale.csv
+python3 draw_distance.py mended-minutes.csv.gz mended-distance.png "The same hours with the call finder mended: how far is the whale?" mended-every_distance.csv
+python3 figure.py water mended-every_distance.csv mended-depth.png
+# and once more with the grounds of the sea floor page mended, too
+python3 judge.py grounds-minutes.csv.gz grounds-whales.csv > grounds_whales.txt
+python3 recount.py pacific_calls.csv grounds-whales.csv grounds-minutes.csv.gz ../seabed-copy/moorings.csv > grounds_recount.txt
+python3 days.py pacific_pairs.csv gulf_pairs.csv grounds-minutes.csv.gz grounds-whales.csv > grounds_days.txt
+python3 draw_lengths.py grounds-whales.csv grounds-lengths.png "The same hours with the call finder and the grounds mended: every whale that could be read twice" grounds-every_whale.csv
+python3 draw_distance.py grounds-minutes.csv.gz grounds-distance.png "The same hours with the call finder and the grounds mended: how far is the whale?" grounds-every_distance.csv
+python3 figure.py water grounds-every_distance.csv grounds-depth.png
+# all three readings without the shorter one of two near lines
+python3 near_lines.py > near_lines.txt
+```
+
+Expect [pacific_calls.txt](distil-echoes/pacific_calls.txt): 19 of 34 overlapping pairs are one call heard twice. And [test_whales.txt](distil-echoes/test_whales.txt): two readings of a whale agree for 59.7 of 100 whales with the echo left in, for 62.7 with it out, and for 60.1 with plain mud taken everywhere, the distance goes with the high tones at −.77, the depth at −.16. In [mended_whales.txt](distil-echoes/mended_whales.txt) it is 59.0, 60.9 and 59.5 of 100, −.77 and −.11, in [grounds_whales.txt](distil-echoes/grounds_whales.txt) 59.0, 60.1 and 59.5, −.77 and −.11.
+
+**Take the echoes out of a recording of your own:** `python3 clean.py IN.wav calls.csv OUT.wav`, with the start of each call in s and its gaps in ms. [clean.py](distil-echoes/clean.py) needs soundfile. [before_after.py](distil-echoes/before_after.py) did it for all known pairs of the Gulf and let the finder listen again, two minutes with the public recordings.
+
+**From the sound.** [lengths.py](distil-echoes/lengths.py) reads the hours of [hours.csv](distil-echoes/hours.csv) from [NOAA's public bucket](../SOURCES.md#srhgom-gulf-rockhopper-recordings), about 60 minutes on four cores, and needs numba and soundfile. [mended.py](distil-echoes/mended.py) does the same with the energy added up in 64 bits: `python3 mended.py HOURS 4 && python3 mended.py HOURS join`, with a folder HOURS of its own. [grounds.py](distil-echoes/grounds.py) does what mended.py does, with the grounds of the mended count of the sea floor page. It uses the programs of [the copy off the sea floor](#what-the-copy-of-a-click-tells-about-the-sea-floor). The Pacific calls come from the finder of a test that still runs. [list_calls.py](distil-echoes/list_calls.py) wrote its starts, gaps and loudness into the table here.
+
 ## Paired turns
 
 [Result](../theories/failed/turn-window.md) · [Plan and correction](turn-window-plan.md)
