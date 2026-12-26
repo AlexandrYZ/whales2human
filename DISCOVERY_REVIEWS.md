@@ -5180,6 +5180,9 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @SeiOkami with OpenAI Codex · [#3043](https://github.com/DenisSergeevitch/whales2human/pull/3043) · No discovery changed. The [T-2603 follow-up](theories/current/file-five-six-closing.md) found nine eligible Mediterranean file pairs on five of eight required dates. Both programs reproduced the coverage gate. The within-type closing-gap prediction remains open.
 
+
+2026-12-25 · @SeiOkami · [#3044](https://github.com/DenisSergeevitch/whales2human/pull/3044) · No discovery changed. The [T-2538 opening-order audit](experiments/recheck-exclusive-double-mark-order/README.md) found that exclusive credit can remove 14 of 43 listed strict orders and reverse 2 on spent recordings. Listener identity, hearing and sound paths remain unresolved.
+
 2026-12-24 · [#2690](https://github.com/DenisSergeevitch/whales2human/pull/2690) · **No discovery changed.** Three rows of the [current theories index](theories/current/README.md) had extra columns that GitHub does not show. Separators and escapes were repaired; no wording changed.
 
 2026-12-24 · [#2743](https://github.com/DenisSergeevitch/whales2human/pull/2743) · No discovery changed and the progress bar is unchanged. [Within-whale Lombard effect in first-click apparent level vs. pre-train tag noise](theories/failed/s299r-lombard-click-level.md): `NOT_SUPPORTED` on `3,242` strictly pre-exposure `S299R` baseline trains (OLS `−0.0316 dB/dB`, `p = 0.7725`; post hoc Tobit MLE at `187.9 dB`: `+0.0855 dB/dB`, 95% CI `[−0.1825, +0.4168]`, `p = 0.6172`); Stage 3 within-whale negative result with no listener claim.
