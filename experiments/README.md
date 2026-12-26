@@ -208,6 +208,10 @@ Expect six tests and first overall row beginning
 `verdict retire`. Errors are in m/s. Use the case header for the
 per-call columns and the summary header for the aggregate rows.
 
+## T-2239 after the ADEON recording audit
+
+[Results and replay](id-bandnull-revision.md) · [Plan](id-bandnull-revision-plan.md)
+
 ## Paired rebound
 
 [T-2610 result](../theories/failed/paired-rebound.md) · [Frozen plan](paired-rebound-plan.md) · [DataCite search](paired-rebound-archive.md)
