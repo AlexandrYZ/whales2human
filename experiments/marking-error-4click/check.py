@@ -19,7 +19,7 @@ HASHES = (
 )
 PLANNED = {"MED": 0.34815, "MED_NO_DATE": 0.27097, "PAC": 0.22734, "PAC_NO_COARSE": 0.25595}
 MISSING = ("", "NA", "#N/A", "N/A", "UNK", "UNKNOWN")
-# Each gap error as weights on the four click errors, for f = the gap's share of the call.
+# Each gap error as weights on the four click errors.
 CLICKS = ((-1, 1, 0, 0), (0, -1, 1, 0), (0, 0, -1, 1))
 
 
@@ -212,7 +212,6 @@ def main():
                     (r["mark_share"], (task[2] / limit) ** 2),
                     (r["redrawn_per_draw"], again / 1000),
                     *zip(r["range95"], bands[-1]),
-                    *zip(sum(r["range95_halves"], []), sum(split, [])),
                 ):
                     same(label, got, want)
                 assert r["scatter_ok"] == fits, label

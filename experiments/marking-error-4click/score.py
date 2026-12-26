@@ -177,7 +177,7 @@ def run_level(job):
         "fixed_ms": fixed,
         "median": statistics.median(scores),
         "range95": band(scores),
-        "range95_halves": [band(scores[:half]), band(scores[half:])],
+        "halves": [band(scores[:half]), band(scores[half:])],
         "scatter_ms": statistics.median(scatter),
         "redrawn_per_draw": redrawn / DRAWS,
     }
@@ -222,11 +222,12 @@ def main():
         *levels, true_ms = t["levels"]
         t["controls_pass"] = levels[0]["range95"][1] < 0 < true_ms["range95"][0]
 
-        def smallest(pick):
-            return next((r["level"] for r in levels if r["scatter_ok"] and pick(r)[0] <= t["score"] <= pick(r)[1]), None)
+        def smallest(ranges):
+            return next((r["level"] for r, (low, high) in zip(levels, ranges) if r["scatter_ok"] and low <= t["score"] <= high), None)
 
-        t["answer"] = smallest(lambda r: r["range95"])
-        t["answer_halves"] = [smallest(lambda r: r["range95_halves"][h]) for h in (0, 1)]
+        halves = [r.pop("halves") for r in t["levels"]]
+        t["answer"] = smallest([r["range95"] for r in levels])
+        t["answer_halves"] = [smallest([pair[h] for pair in halves]) for h in (0, 1)]
         print(f"{table}: real {t['score']:+.5f}, scatter {t['scatter_ms']:.2f} ms, limit {t['limit_ms']:.2f} ms per click")
         for r in t["levels"]:
             print(
