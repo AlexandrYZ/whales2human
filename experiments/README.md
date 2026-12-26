@@ -491,6 +491,10 @@ per-call columns and the summary header for the aggregate rows.
 
 [T-3138 · Fourth-channel timing on Watkins tapes](id-bandcopy-master.md) · [Open question](../theories/current/id-masterpeak.md)
 
+## Blake Escarpment track coverage
+
+[T-3139 · Close bearings on two recorders](id-bandnull-approach.md) · [Open question](../theories/current/id-bleclose.md)
+
 ## Paired horizon
 
 [T-2668 result](../theories/failed/paired-horizon.md) · [Frozen plan](paired-horizon-plan.md) · [Regional archive replay](paired-horizon-archive.md)
