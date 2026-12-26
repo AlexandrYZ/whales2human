@@ -59,7 +59,11 @@ def collect(table, sensors):
                      "later": [x.line for x in near if x.start >= m.end],
                      "own": [x.line for x in near if x.line in own],
                      "all": [x.line for x in near]}
-            groups[date, *m.group].append((m.line, m.target, value[:, 2], flags))
+            left = min((m.start-x.end for x in others if x.end < m.start),
+                       default=np.inf)
+            right = min((x.start-m.end for x in others if x.start > m.end),
+                        default=np.inf)
+            groups[date, *m.group].append((m.line, m.target, value[:, 2], flags, left, min(left, right)))
     print("initial", sum(counts.values()), counts)
     return {k: rows for k, rows in groups.items() if len({x[1] for x in rows}) == 2}
 
@@ -70,13 +74,13 @@ def panel(groups, mode):
     lost, kept, removed = Counter(), Counter(), Counter()
     for (date, bout, role), rows in sorted(groups.items()):
         arms = [[], []]
-        for line, target, v, flags in rows:
+        for line, target, v, flags, *_ in rows:
             if flags[mode]:
                 removed[int(target)] += 1
             else:
                 arms[target].append(v)
         weight = min(map(len, arms))
-        for line, target, v, flags in rows:
+        for line, target, v, flags, *_ in rows:
             status = "neighbor" if flags[mode] else ("kept" if weight else "unpaired")
             print("mark", mode, date, bout, role, line, int(target), status, *v, *flags[mode])
             if status != "neighbor":
@@ -104,7 +108,19 @@ def panel(groups, mode):
         raise ValueError("no parent support")
 
 
+def clearance(groups):
+    for index, kind in [(4, "prior"), (5, "both")]:
+        maximum = defaultdict(float)
+        for (date, _, _), rows in groups.items():
+            limit = min(max(x[index] for x in rows if x[1] == arm) for arm in (0, 1))
+            maximum[date] = max(maximum[date], limit)
+        for date, seconds in sorted(maximum.items()):
+            print("clearance", kind, date, seconds)
+        print("fourth", kind, sorted(maximum.values(), reverse=True)[3])
+
+
 if __name__ == "__main__":
     data = collect(*map(Path, sys.argv[1:]))
     for rule in ("full", "all", "prior", "later", "own"):
         panel(data, rule)
+    clearance(data)
