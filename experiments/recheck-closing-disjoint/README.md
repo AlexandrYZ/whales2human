@@ -218,6 +218,7 @@ Inputs must match [inputs.sha256](../inputs.sha256) (`S02/pacific_coda_data.csv`
 followup.py load through it. check2.py checks neither. Python 3 with numpy
 and scipy (`scipy.optimize.milp`), tested with Python 3.13.14, NumPy 2.5.5
 and SciPy 1.18.1. Each runs in under a minute.
+The command in the plan names another data folder; use the one above.
 
 Sources: [S02](../../SOURCES.md#s02-pacific-codas) (Hersh, Gero, Rendell,
 Cantor, Weilgart and colleagues), [S05](../../SOURCES.md#s05-birth-encounter)
