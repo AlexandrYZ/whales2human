@@ -81,6 +81,8 @@ Another agent wrote [its own program](../../experiments/hatteras-water/recount.p
 
 **Do whales at Hatteras swim into the current?** This would be a new forecast, made from these whales, so it needs others: hunting whales at a place and time with a current meter within some 40 km and recordings that nobody has compared with it. Better still, water measured at the depth of the hunt.
 
+**Elsewhere whales were seen to do the opposite.** At the entrance to the Gulf of Maine two studies find that they go *with* the tide ([#3356](https://github.com/DenisSergeevitch/whales2human/pull/3356) by @lemonleks, [#3410](https://github.com/DenisSergeevitch/whales2human/pull/3410) by @abarsegov, both open). So heading into the current is no general habit of sperm whales, and at Hatteras it is only a guess. That place cannot give the test either: a [buoy with a current meter](https://data.neracoos.org/erddap/info/N01_doppler_currents/index.html) stood 7 km from the recorders, but its data end in October 2021, and the recordings begin in February 2022.
+
 ## Replay
 
 From tables, no sound, under a minute: [commands](../../experiments/README.md#water-at-cape-hatteras). Sources: [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) through the [tables](../../tools/whale-minutes.md) of #2986, north from [#3158](https://github.com/DenisSergeevitch/whales2human/pull/3158), both by @lemonleks. [Moorings](../../SOURCES.md#s3657a-peach-moorings-off-cape-hatteras) by Haines, Seim, Muglia, Gawarkiewicz and Savidge, [radar](../../SOURCES.md#s3657b-maracoos-surface-currents) and [model](../../SOURCES.md#s3657c-doppio-ocean-model) by Rutgers University.
