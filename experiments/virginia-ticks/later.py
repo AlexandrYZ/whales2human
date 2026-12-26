@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Counted after two reviewers had read the page. Nothing here was planned.
+"""Counted after the page had been read by reviewers. Nothing here was planned.
 
   later.py nights OUT            do trains of different nights come from one direction?
   later.py hours                 how much of the night and of the day is in the click tables at all
   later.py rows OUT              which rows of the table rule were heard, and the days that lose the mark "sperm"
+  later.py others OUT CLICKS SOUND    the slow trains that fail the rule of test C: again with an earlier window, and their early echoes
+  later.py cases NEXT CLICKS SOUND [TABLE.csv]    are the slow trains in the forecasts of T-3642 the double click, and its slope without those; NEXT is experiments/next-way-elsewhere of #3642
   later.py pitch OUT SOUND CLICKS AUDIO_2 AUDIO_3    the sound from 100 Hz on, single clicks under the rule of test C, and the chorus the same way"""
 import collections
 import csv
@@ -20,6 +22,7 @@ import after
 import ticks
 
 VAC = ticks.SETS["virginia"]
+EARLY = 160          # samples, 10 ms: where the window of test C begins if the time in the table is that of the second beat
 KIND = lambda i: "slow" if ticks.SLOW[0] <= i < ticks.SLOW[1] else "usual" if ticks.USUAL[0] <= i < ticks.USUAL[1] else None
 
 
@@ -77,6 +80,86 @@ def rows(out):
     print("rows of the rule:", ", ".join(f"{a} {b}" for a, b in sorted(count.items())))
 
 
+def rule(y, t, lead=32):
+    """Test C on one train: likeness of a second beat, its delay in ms, double or not"""
+    same, apart, third = ticks.twin(y, t, lead); return same, apart, ticks.double(dict(twin=same, third=third))
+
+
+def again(job):
+    import soundfile
+    folder, name, rec, times = job; x, _ = soundfile.read(pathlib.Path(folder) / f"{name}.{rec}.flac", dtype="float32", always_2d=True); y = ticks.filtered(x.T, ticks.BANDS["high"][0]); return [rule(y, t, EARLY)[2] for t in times]
+
+
+def others(out, clicks, sound):
+    name = lambda r: (r["recorder"], r["recording"], int(r["first"]), int(r["last"]), r["bearing"]); slow, early = {}, {}
+    for f in ("virginia", "listed", "fresh"): slow.update({name(r): ticks.double(r) for r in ticks.read(pathlib.Path(out) / f"{f}-measured.csv") if r["role"] != "usual"})
+    fail = {k for k, d in slow.items() if not d}; want = {k[:2] for k in fail}; jobs = []
+    for n in VAC:
+        for rec, end, c in ticks.tables(clicks, n):
+            if (n, rec) in want: jobs.append(([k for v, _ in ticks.trains(end, c) for k in [(n, rec, v["first"], v["last"], v["bearing"])] if k in fail], (sound, n, rec, [t for v, t in ticks.trains(end, c) if (n, rec, v["first"], v["last"], v["bearing"]) in fail])))
+    with ProcessPoolExecutor(4) as pool:
+        for (names, _), got in zip(jobs, pool.map(again, [j for _, j in jobs])): early.update(zip(names, got))
+    print(f"{len(slow)} different slow trains measured, {len(fail)} fail test C. With the window begun 10 ms before the click, not 2, {sum(early.values())} of {len(early)} of these pass")
+    groups = collections.defaultdict(dict)
+    for r in (r for s in ("virginia,listed", "fresh") for r in after.load(out, s)):
+        k = name(r); g = ("usual" if r["role"] == "usual" else "double by test C" if slow[k] else "double with the earlier window only" if early[k] else "double with neither")
+        e = np.convolve(r["after"], np.ones(80) / 80, "valid")[3200 + 240:3200 + 960 - 80]
+        if r["role"] != "usual" or not ticks.double(r): groups[g][k] = 10 * np.log10(max(e.max(), 1e-5))
+    for g, v in groups.items(): v = np.array(list(v.values())); print(f"  {g}: {len(v)} trains, loudest 5 ms from 15 to 60 ms after the click {np.median(v):.1f} dB (middle train), above -20 dB in {(v > -20).sum()}")
+
+
+def scored(folder):
+    """The scored forecasts of T-3642 at its seven other places, and those with a slow train"""
+    sys.path.insert(0, folder); import live
+    here = pathlib.Path(folder); every = [r for r in live.load(here / "forecasts", live.FAMILIES["seven other places"]) if r["next"] == r["next"]]
+    return live, every, {key(r): r for r in csv.DictReader(open(here / "odd-trains.csv")) if max(float(r["own_s"]), float(r["slowest_neighbour_s"])) >= 1.5}
+
+
+def key(r):
+    return r["recorder"], r["recording"], int(r.get("c", r.get("half_minute"))), float(r["bearing"])
+
+
+def heard_before(job):
+    """Slow tracks of one recording: clicks of the four minutes before a forecast, as in find() of T-3642, and the rule of test C on them"""
+    import live
+    import soundfile
+    folder, name, rec, end, t, b, loud, rows = job; x, _ = soundfile.read(pathlib.Path(folder) / f"{name}.{rec}.flac", dtype="float32", always_2d=True); y = ticks.filtered(x.T, ticks.BANDS["high"][0]); out = []; tracks = live.follow(t, b, loud, int(end // live.BIN))
+    for r in rows:
+        c = r["c"]; roles = [("whale", r["bearing"])] + [("neighbour", a) for a, _ in r["near"]]
+        for tr in tracks:
+            past = [k for k in tr["way"] if c - live.BACK <= k < c]
+            if len(past) < 3: continue
+            role = [n for n, a in roles if abs(ticks.turn(tr["way"][max(past)], a)) < 0.01]
+            if not role: continue
+            at, db = (np.concatenate(v) for v in zip(*[(a[m], d[m]) for a, d in tr["t"] for m in [(a >= (c - live.BACK) * live.BIN) & (a < c * live.BIN)]]))
+            if live.steady(at, db)[0] < 1.5: continue
+            keep = []
+            for i in np.lexsort((at, -db)):
+                if all(abs(at[i] - k) >= live.CLOSE for k in keep): keep.append(at[i])
+            out.append((key(r), role[0], len(keep), *rule(y, np.sort(keep)), *rule(y, np.sort(keep), EARLY)))
+    return out
+
+
+def cases(folder, clicks, sound, table=None):
+    live, every, odd = scored(folder); slow = [r for r in every if key(r) in odd]; by = collections.defaultdict(list); of = collections.defaultdict(list)
+    print(f"{len(every)} forecasts of T-3642, {len(slow)} with a slow train, from {len({key(r)[:2] for r in slow})} recordings on {len({r['day'] for r in slow})} days")
+    for r in slow:
+        if r["recorder"] in VAC: by[r["recorder"], r["recording"]].append(r)
+    jobs = [(sound, n, rec, end, t, b, loud, by[n, rec]) for n in VAC for rec, end, t, b, loud in live.tables(clicks, n) if (n, rec) in by]
+    ticks.fetch("cases", by, sound)
+    with ProcessPoolExecutor(4) as pool:
+        for g in (x for v in pool.map(heard_before, jobs) for x in v): of[g[0]].append(g[1:])
+    double, wider = ({k for k, v in of.items() if any(g[i] for g in v)} for i in (4, 7)); wider |= double
+    if table:
+        with open(table, "w") as f: w = csv.writer(f, lineterminator="\n"); w.writerow(("recorder", "recording", "half_minute", "bearing", "double_click", "earlier_window")); w.writerows((*k, int(k in double), int(k in wider)) for k in sorted(of))
+    print(f"  {sum(map(len, by.values()))} at the two recorders, all slow trains of {len(of)} heard, with the clicks before the forecast alone: double click in {len(double)}, from {len({k[:2] for k in double})} recordings, none in {len(of) - len(double)}, from {len({k[:2] for k in of if k not in double})}. Not heard, at other recorders: {len(slow) - len(of)}")
+    print(f"  by that rule or with its window begun 10 ms before the click, not 2: double click in {len(wider)}, from {len({k[:2] for k in wider})} recordings, none in {len(of) - len(wider)}, from {len({k[:2] for k in of if k not in wider})}")
+    for k, v in sorted(of.items()): print(f"  {k[0]} {k[1]} half minute {k[2]}, whale at {k[3]:.0f}: " + "; ".join(f"{g[0]} {g[1]} clicks, second beat {g[2]:.3f} after {g[3]:.2f} ms, {'double' if g[4] else 'no'}, with the earlier window {g[5]:.3f}, {'double' if g[7] else 'no'}" for g in v))
+    print("slope of T-3642 by its own program")
+    for name, out in (("all", ()), ("without the double clicks", double), ("without those of either window", wider), ("without all slow trains", odd)):
+        T = live.Table([r for r in every if key(r) not in out]); live.say(f"  {name} ({len(T.next)})", live.slope(T.next.clip(-live.MOST, live.MOST), T.way, T.own + [T.spin], T.week))
+
+
 EDGES = ((100, 300), (300, 600), (600, 1000), (1000, 1500), (1500, 2000), (2000, 2500), (2500, 3500), (3500, 4300), (4300, 5500), (5500, 7500))
 
 
@@ -118,4 +201,4 @@ def pitch(out, sound, clicks, *chorus):
         show(f"New Jersey, {pathlib.Path(path).name}, loud pulses", [look(x, rate, find_peaks(e, height=8 * np.median(e), distance=320)[0] / ticks.FS)])
 
 
-if __name__ == "__main__": {"nights": nights, "hours": hours, "rows": rows, "pitch": pitch}[sys.argv[1]](*sys.argv[2:])
+if __name__ == "__main__": {"nights": nights, "hours": hours, "rows": rows, "others": others, "cases": cases, "pitch": pitch}[sys.argv[1]](*sys.argv[2:])

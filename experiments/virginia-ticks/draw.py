@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """The figure of the page.  draw.py OUT FIGURE.png"""
 import pathlib
-import pickle
 import sys
 
 import matplotlib
@@ -17,7 +16,7 @@ DOUBLE, USUAL, INK, SOFT = "#257de0", "#f47230", "#191919", "#666666"
 
 
 def draw(out, target):
-    out = pathlib.Path(out); d = pickle.load(open(out / "shapes-virginia,listed.pkl", "rb")); new = pickle.load(open(out / "shapes-fresh.pkl", "rb")); rows = ticks.read(out / "virginia-all.csv")
+    out = pathlib.Path(out); d = after.load(out, "virginia,listed"); new = after.load(out, "fresh"); rows = ticks.read(out / "virginia-all.csv")
     plt.rcParams.update({"font.size": 10, "text.color": INK, "axes.labelcolor": SOFT, "xtick.color": SOFT, "ytick.color": SOFT, "axes.edgecolor": "#cccccc", "axes.spines.top": False, "axes.spines.right": False, "axes.titlelocation": "left", "axes.titlesize": 11})
     fig, ax = plt.subplots(2, 2, figsize=(11, 7.4))
     a = ax[0, 0]; pick = lambda f, n: sorted([r for r in d if f(r)], key=lambda r: r["noise"])[:n]

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """After the score: what the double click looks like, and where the caller is.
 
-  after.py shape CLICKS OUT SOUND SET[,SET]    mean click and the sound after it, for every train of a set, OUT/shapes-SET[,SET].pkl
+  after.py shape CLICKS OUT SOUND SET[,SET]    mean click and the sound after it, for every train of a set, OUT/shapes-SET[,SET].npz
   after.py read OUT                            shape, direction and later sound (not planned)
   after.py echo OUT                            where the echo from the surface stands (not planned)
   after.py night OUT                           share of trains between sunset and sunrise (not planned)
@@ -13,8 +13,8 @@ import collections
 import csv
 import datetime
 import gzip
+import json
 import pathlib
-import pickle
 import sys
 from concurrent.futures import ProcessPoolExecutor
 
@@ -23,6 +23,15 @@ import numpy as np
 
 FS, UP = ticks.FS, 16
 BACK, ON = 160, 480                     # samples kept before and after a click
+ARRAYS = "beat", "mean", "after"
+
+
+def save(path, rows):
+    np.savez(path, rows=json.dumps([{k: v for k, v in r.items() if k not in ARRAYS} for r in rows], default=lambda v: v.item()), **{f"{k}{i}": r[k] for i, r in enumerate(rows) for k in ARRAYS})
+
+
+def load(out, sets):
+    z = np.load(pathlib.Path(out) / f"shapes-{sets}.npz"); return [dict(r, **{k: z[f"{k}{i}"] for k in ARRAYS}) for i, r in enumerate(json.loads(str(z["rows"])))]
 
 
 def lined_up(y, k):
@@ -58,11 +67,11 @@ def shapes(clicks, out, sound, sets):
         for r in ticks.read(out / f"{f}-measured.csv"):
             if r["role"] != "usual" or r["mate"] % 2 == 0: by[r["recorder"], r["recording"]].append(r)
         jobs += [(sound, by[n, rec], end, c) for n in ticks.SETS["virginia"] for rec, end, c in ticks.tables(clicks, n) if (n, rec) in by]
-    with ProcessPoolExecutor(4) as pool: pickle.dump([x for r in pool.map(shape, jobs, chunksize=4) for x in r], open(out / f"shapes-{sets}.pkl", "wb"))
+    with ProcessPoolExecutor(4) as pool: save(out / f"shapes-{sets}.npz", [x for r in pool.map(shape, jobs, chunksize=4) for x in r])
 
 
 def tell(out):
-    d = pickle.load(open(pathlib.Path(out) / "shapes-virginia,listed.pkl", "rb")); q = lambda v: "/".join(f"{x:.2f}" for x in np.percentile(v, (10, 50, 90))); day = lambda r: (r["recorder"], r["recording"][:8])
+    d = load(out, "virginia,listed"); q = lambda v: "/".join(f"{x:.2f}" for x in np.percentile(v, (10, 50, 90))); day = lambda r: (r["recorder"], r["recording"][:8])
     A = [r for r in d if r["role"] == "slow" and ticks.double(r)]; groups = {"double": A, "slow, not double": [r for r in d if r["role"] == "slow" and not ticks.double(r)], "usual": [r for r in d if r["role"] == "usual" and not ticks.double(r)]}
     for name, x in groups.items():
         print(f"{name}: {len(x)} trains. Second beat against the first {q([r['second'] for r in x])} dB. Its side delays differ from those of the first by {q([np.abs(np.subtract(*r['sides'])).max() for r in x])} millionths of a second. "
@@ -77,7 +86,7 @@ def tell(out):
 
 def stacked(out):
     """Sound after the click, all double trains of a recorder added up, quiet ones less: an echo from the surface over a caller on the floor is due after twice the depth, less R/c for a caller R away"""
-    d = pickle.load(open(pathlib.Path(out) / "shapes-virginia,listed.pkl", "rb"))
+    d = load(out, "virginia,listed")
     for n, depth in (("VAC2018-510", 212), ("VAC2019-510", 257)):
         for name, x in (("double", [r for r in d if r["recorder"] == n and ticks.double(r)]), ("usual", [r for r in d if r["recorder"] == n and r["role"] == "usual" and not ticks.double(r)])):
             w = np.array([1 / r["noise"] ** 2 for r in x]); w = np.minimum(w, np.median(w) * 4); a = np.average(np.clip([r["after"] for r in x], -1, 0.05), axis=0, weights=w); f = a[3200 + 240:-120]; b = f[: len(f) // 80 * 80].reshape(-1, 80).mean(1); at = np.arange(len(b)) * 5 + 17.5; m = np.median(b); s = 1.48 * np.median(abs(b - m)); top = np.argsort(-b)[:4]
@@ -150,15 +159,17 @@ def curve(x):
 
 
 def floor(out, sets):
-    d = pickle.load(open(pathlib.Path(out) / f"shapes-{sets}.pkl", "rb")); used = {(r["recorder"], r["recording"][:8]) for f in ("virginia", "listed") for r in ticks.read(pathlib.Path(out) / f"{f}.csv") if r["role"] != "usual"}; hits = []
+    d = load(out, sets); used = {(r["recorder"], r["recording"][:8]) for f in ("virginia", "listed") for r in ticks.read(pathlib.Path(out) / f"{f}.csv") if r["role"] != "usual"}; hits, rest = [], []
     for n, h in DEPTH.items():
         x = [r for r in d if r["recorder"] == n and r["role"] == "slow" or r["recorder"] == n and r["role"] == "listed"]; x = [r for r in x if ticks.double(r)]; late, early = 2000 * h / SPEED, 1000 * (np.hypot(2 * h, AWAY) - AWAY) / SPEED
         for name, y in (("all", x), ("days not used before", [r for r in x if (r["recorder"], r["recording"][:8]) not in used])):
             if len(y) < 5: continue
             c, mid = curve(y); i = int(c.argmax()); s = 1.48 * np.median(abs(c - np.median(c))); inside = early <= mid[i] <= late
             print(f"{n}, {name}: {len(y)} double trains, {len({r['recording'][:8] for r in y})} days. Due between {early:.0f} and {late:.0f} ms, highest at {mid[i]:.1f} ms ({(c[i] - np.median(c)) / s:.1f} scatters, {10 * np.log10(c[i]):.0f} dB): {'inside' if inside else 'outside'}")
-            if name == "all": hits.append(inside)
+            if name == "all": hits.append(inside); rest.append((n, y, i, early, late))
     print("TEST D:", ["NOT CONFIRMED", "ONE RECORDER ONLY", "THE CALLERS SIT CLOSE, ON OR NEAR THE FLOOR"][sum(hits)])
+    for n, y, i, early, late in rest:          # not planned
+        w = np.array([1 / r["noise"] ** 2 for r in y]); adds = np.minimum(w, np.median(w) * 4) * [curve([r])[0][i] - np.median(curve([r])[0]) for r in y]; c, mid = curve([y[j] for j in np.argsort(adds)[:-10]]); print(f"{n}, without the 10 trains that add most there: highest at {mid[c.argmax()]:.1f} ms: {'inside' if early <= mid[c.argmax()] <= late else 'outside'}")
 
 
 if __name__ == "__main__":

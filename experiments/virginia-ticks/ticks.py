@@ -228,8 +228,12 @@ def listing(folder):
 
 
 def sound(which, out, folder):
-    want = sorted({(r["recorder"], r["recording"]) for r in read(pathlib.Path(out) / f"{which}.csv")}); folder = pathlib.Path(folder); folder.mkdir(exist_ok=True)
-    want = [w for w in want if not (folder / f"{w[0]}.{w[1]}.flac").exists()]
+    fetch(which, {(r["recorder"], r["recording"]) for r in read(pathlib.Path(out) / f"{which}.csv")}, folder)
+
+
+def fetch(which, want, folder):
+    folder = pathlib.Path(folder); folder.mkdir(exist_ok=True)
+    want = [w for w in sorted(want) if not (folder / f"{w[0]}.{w[1]}.flac").exists()]
     with ThreadPoolExecutor(8) as pool:
         names = sorted({w[0] for w in want}); lists = dict(zip(names, pool.map(lambda n: listing(FOLDER[n]), names)))
         def one(w):
@@ -240,7 +244,7 @@ def sound(which, out, folder):
                 if base64.b64encode(hashlib.md5(b).digest()).decode() == md5: (folder / f"{w[0]}.{w[1]}.flac").write_bytes(b); return len(b)
             print("PROBLEM", w); return 0
         n = list(pool.map(one, want))
-    print(which, len(want), "recordings fetched,", round(sum(n) / 1e9, 2), "GB")
+    if want: print(which, len(want), "recordings fetched,", round(sum(n) / 1e9, 2), "GB")
 
 
 def filtered(x, low):
@@ -259,11 +263,11 @@ def pulses(ys, t):
     return next((v for v in out if v[2]), out[0])
 
 
-def twin(y, t):
-    """Amendment 3. Mean autocorrelation of the clicks with its sign: likeness of a second beat after 1.9 to 9 ms, its delay in ms (highest point of the envelope within 0.5 ms), likeness of a third one at twice the delay"""
+def twin(y, t, lead=32):
+    """Amendment 3. Mean autocorrelation of the clicks with its sign: likeness of a second beat after 1.9 to 9 ms, its delay in ms (highest point of the envelope within 0.5 ms), likeness of a third one at twice the delay. The window begins `lead` samples before the time of the click"""
     from scipy.signal import hilbert
-    k = np.round(t * FS).astype(int); k = k[(k > 200) & (k < y.shape[1] - 600)]; edge = np.r_[np.hanning(32)[:16], np.ones(304), np.hanning(64)[32:]]
-    q = np.fft.irfft(abs(np.fft.rfft(np.stack([y[:, i - 32:i + 320] for i in k]) * edge, 8192, axis=2)) ** 2, axis=2)[:, :, :400]; m = (q / q[:, :, :1]).mean((0, 1)); i = 30 + int(m[30:145].argmax()); e = abs(hilbert(m)); j = max(i - 8, 1) + int(e[max(i - 8, 1):i + 9].argmax())
+    k = np.round(t * FS).astype(int); k = k[(k > 200) & (k < y.shape[1] - 600)]; edge = np.r_[np.hanning(32)[:16], np.ones(lead + 272), np.hanning(64)[32:]]
+    q = np.fft.irfft(abs(np.fft.rfft(np.stack([y[:, i - lead:i + 320] for i in k]) * edge, 8192, axis=2)) ** 2, axis=2)[:, :, :400]; m = (q / q[:, :, :1]).mean((0, 1)); i = 30 + int(m[30:145].argmax()); e = abs(hilbert(m)); j = max(i - 8, 1) + int(e[max(i - 8, 1):i + 9].argmax())
     return float(m[i]), 1000 * j / FS, float(m[2 * i - 4:2 * i + 5].max())
 
 

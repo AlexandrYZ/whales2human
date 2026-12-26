@@ -9,7 +9,6 @@ import datetime
 import gzip
 import hashlib
 import pathlib
-import pickle
 import sys
 import urllib.parse
 import urllib.request
@@ -19,6 +18,7 @@ import numpy as np
 import soundfile
 from scipy.signal import find_peaks, resample_poly
 
+import after
 import ticks
 
 FOLDER = {"VAC2018-510": "adeon/audio/vac/amar510.1.512/audio/", "VAC2019-510": "adeon/audio/vac/adeon_vac_amar510.1.512/audio/"}
@@ -52,7 +52,7 @@ def spectrum(job):
 
 def main(out, folder):
     out, folder = pathlib.Path(out), pathlib.Path(folder); folder.mkdir(exist_ok=True); jobs = edges(out); key = lambda r: (r["recorder"], r["recording"], r["first"], r["bearing"])
-    shapes = {key(r): r["mean"] for r in pickle.load(open(out / "shapes-virginia,listed.pkl", "rb"))}; print(f"{len(jobs)} minutes at 512 kHz lie beside a double train, the loudest {MOST} are used")
+    shapes = {key(r): r["mean"] for r in after.load(out, "virginia,listed")}; print(f"{len(jobs)} minutes at 512 kHz lie beside a double train, the loudest {MOST} are used")
     def get(job):
         r, edge, k, name, md5, _ = job; p = folder / f"{r['recorder']}.{k}.flac"
         if not p.exists():

@@ -41,9 +41,46 @@ VAC2019-510, usual, loudest train of 14 days: dB over the background 100-300 Hz 
 New Jersey, Audio_2.WAV, loud pulses: dB over the background 100-300 Hz 2, 300-600 Hz 2, 600-1000 Hz 4, 1000-1500 Hz 4, 1500-2000 Hz 7, 2000-2500 Hz 9, 2500-3500 Hz 5, 3500-4300 Hz 3. Centre from 1 to 4.3 kHz 1.91 kHz
 New Jersey, Audio_3.WAV, loud pulses: dB over the background 100-300 Hz 2, 300-600 Hz 6, 600-1000 Hz 7, 1000-1500 Hz 6, 1500-2000 Hz 9, 2000-2500 Hz 11, 2500-3500 Hz 7, 3500-4300 Hz 3. Centre from 1 to 4.3 kHz 1.90 kHz
 
-T-3642's own program (experiments/next-way-elsewhere/live.py of pull request 3642) with trains of 1.5 s and more left out, slope (95%):
-  all (1344)                                                     +0.226 (-0.004 to +0.457)  p 0.0542  135 units worth 26.3
-  without 38 (1306)                                              +0.095 (-0.083 to +0.274)  p 0.2803  127 units worth 22.4
-  without the VA slow (1314)                                     +0.095 (-0.084 to +0.275)  p 0.2836  129 units worth 22.6
-  without VAC-510 slow (1315)                                    +0.121 (-0.065 to +0.307)  p 0.1917  130 units worth 22.9
-  without double recordings only (1323)                          +0.110 (-0.076 to +0.295)  p 0.2330  130 units worth 22.9
+285 different slow trains measured, 47 fail test C. With the window begun 10 ms before the click, not 2, 33 of 47 of these pass
+  usual: 110 trains, loudest 5 ms from 15 to 60 ms after the click -14.6 dB (middle train), above -20 dB in 83
+  double by test C: 238 trains, loudest 5 ms from 15 to 60 ms after the click -32.3 dB (middle train), above -20 dB in 0
+  double with the earlier window only: 33 trains, loudest 5 ms from 15 to 60 ms after the click -32.2 dB (middle train), above -20 dB in 0
+  double with neither: 14 trains, loudest 5 ms from 15 to 60 ms after the click -18.1 dB (middle train), above -20 dB in 7
+
+1344 forecasts of T-3642, 38 with a slow train, from 26 recordings on 23 days
+  29 at the two recorders, all slow trains of 29 heard, with the clicks before the forecast alone: double click in 17, from 15 recordings, none in 12, from 5. Not heard, at other recorders: 9
+  by that rule or with its window begun 10 ms before the click, not 2: double click in 23, from 18 recordings, none in 6, from 1
+  VAC2018-510 20190218T052139Z half minute 4, whale at -126: whale 34 clicks, second beat 0.108 after 4.94 ms, no, with the earlier window 0.106, no
+  VAC2018-510 20190218T052139Z half minute 4, whale at 55: neighbour 34 clicks, second beat 0.108 after 4.94 ms, no, with the earlier window 0.106, no
+  VAC2018-510 20190218T052139Z half minute 8, whale at -128: whale 89 clicks, second beat 0.117 after 4.94 ms, no, with the earlier window 0.114, no
+  VAC2018-510 20190218T052139Z half minute 8, whale at 54: neighbour 89 clicks, second beat 0.117 after 4.94 ms, no, with the earlier window 0.114, no
+  VAC2018-510 20190218T052139Z half minute 12, whale at -130: whale 120 clicks, second beat 0.130 after 4.94 ms, no, with the earlier window 0.125, no
+  VAC2018-510 20190218T052139Z half minute 12, whale at 55: neighbour 120 clicks, second beat 0.130 after 4.94 ms, no, with the earlier window 0.125, no
+  VAC2018-510 20190430T100139Z half minute 4, whale at -58: neighbour 32 clicks, second beat 0.195 after 4.25 ms, no, with the earlier window 0.251, double
+  VAC2018-510 20190430T100139Z half minute 8, whale at -56: neighbour 55 clicks, second beat 0.422 after 4.56 ms, double, with the earlier window 0.432, double
+  VAC2018-510 20190505T062139Z half minute 12, whale at 20: neighbour 49 clicks, second beat 0.329 after 4.19 ms, double, with the earlier window 0.443, double
+  VAC2018-510 20190518T042139Z half minute 4, whale at 90: neighbour 44 clicks, second beat 0.404 after 4.12 ms, double, with the earlier window 0.399, double; whale 52 clicks, second beat 0.365 after 4.31 ms, double, with the earlier window 0.349, double
+  VAC2018-510 20190520T060139Z half minute 12, whale at -154: whale 69 clicks, second beat 0.223 after 4.12 ms, double, with the earlier window 0.180, no; neighbour 43 clicks, second beat 0.368 after 4.25 ms, double, with the earlier window 0.339, double
+  VAC2018-510 20190527T032139Z half minute 12, whale at 61: neighbour 67 clicks, second beat 0.376 after 4.38 ms, double, with the earlier window 0.367, double
+  VAC2018-510 20190620T060139Z half minute 8, whale at 93: whale 49 clicks, second beat 0.352 after 4.25 ms, double, with the earlier window 0.323, double; neighbour 39 clicks, second beat 0.404 after 4.31 ms, double, with the earlier window 0.406, double
+  VAC2019-510 20191022T030101Z half minute 4, whale at 176: whale 58 clicks, second beat 0.328 after 4.31 ms, double, with the earlier window 0.305, double; neighbour 37 clicks, second beat 0.411 after 4.62 ms, double, with the earlier window 0.427, double
+  VAC2019-510 20200318T034101Z half minute 4, whale at -48: neighbour 76 clicks, second beat 0.132 after 4.31 ms, no, with the earlier window 0.284, double
+  VAC2019-510 20200421T024211Z half minute 4, whale at 162: neighbour 38 clicks, second beat 0.339 after 4.00 ms, double, with the earlier window 0.343, double
+  VAC2019-510 20200427T100213Z half minute 8, whale at -94: whale 54 clicks, second beat 0.072 after 1.56 ms, no, with the earlier window 0.196, no; neighbour 35 clicks, second beat 0.035 after 1.56 ms, no, with the earlier window 0.262, double
+  VAC2019-510 20200427T100213Z half minute 8, whale at 19: neighbour 54 clicks, second beat 0.072 after 1.56 ms, no, with the earlier window 0.196, no; whale 35 clicks, second beat 0.035 after 1.56 ms, no, with the earlier window 0.262, double
+  VAC2019-510 20200428T230211Z half minute 4, whale at -177: neighbour 47 clicks, second beat 0.390 after 4.12 ms, double, with the earlier window 0.384, double
+  VAC2019-510 20200502T044211Z half minute 4, whale at 178: whale 39 clicks, second beat 0.428 after 4.56 ms, double, with the earlier window 0.439, double; neighbour 35 clicks, second beat 0.259 after 4.06 ms, double, with the earlier window 0.319, double
+  VAC2019-510 20200521T060211Z half minute 12, whale at -22: whale 53 clicks, second beat 0.321 after 4.12 ms, double, with the earlier window 0.310, double; neighbour 43 clicks, second beat 0.440 after 4.69 ms, double, with the earlier window 0.454, double
+  VAC2019-510 20200525T070211Z half minute 8, whale at 131: whale 45 clicks, second beat 0.267 after 4.69 ms, double, with the earlier window 0.287, double; neighbour 35 clicks, second beat 0.372 after 4.62 ms, double, with the earlier window 0.371, double
+  VAC2019-510 20200525T070211Z half minute 12, whale at -25: neighbour 92 clicks, second beat 0.250 after 4.69 ms, double, with the earlier window 0.280, double; whale 40 clicks, second beat 0.311 after 4.12 ms, double, with the earlier window 0.274, double
+  VAC2019-510 20200526T070211Z half minute 4, whale at -20: neighbour 43 clicks, second beat 0.439 after 4.56 ms, double, with the earlier window 0.448, double; whale 33 clicks, second beat 0.290 after 4.06 ms, double, with the earlier window 0.273, double; neighbour 34 clicks, second beat 0.189 after 4.62 ms, no, with the earlier window 0.294, double
+  VAC2019-510 20200526T070211Z half minute 4, whale at 170: whale 43 clicks, second beat 0.439 after 4.56 ms, double, with the earlier window 0.448, double; neighbour 33 clicks, second beat 0.290 after 4.06 ms, double, with the earlier window 0.273, double; neighbour 34 clicks, second beat 0.189 after 4.62 ms, no, with the earlier window 0.294, double
+  VAC2019-510 20200526T072211Z half minute 8, whale at 168: neighbour 88 clicks, second beat 0.364 after 4.00 ms, double, with the earlier window 0.334, double; whale 41 clicks, second beat 0.405 after 4.50 ms, double, with the earlier window 0.386, double
+  VAC2019-510 20200526T082211Z half minute 4, whale at 174: neighbour 52 clicks, second beat 0.346 after 4.12 ms, double, with the earlier window 0.333, double; whale 38 clicks, second beat 0.422 after 4.69 ms, double, with the earlier window 0.444, double
+  VAC2019-510 20200527T102211Z half minute 4, whale at -118: neighbour 47 clicks, second beat 0.168 after 4.50 ms, no, with the earlier window 0.306, double; whale 41 clicks, second beat 0.131 after 1.62 ms, no, with the earlier window 0.295, double
+  VAC2019-510 20200527T102211Z half minute 8, whale at -122: neighbour 67 clicks, second beat 0.134 after 4.50 ms, no, with the earlier window 0.241, double; whale 106 clicks, second beat 0.128 after 1.62 ms, no, with the earlier window 0.297, double
+slope of T-3642 by its own program
+    all (1344)                                                   +0.226 (-0.004 to +0.457)  p 0.0542  135 units worth 26.3
+    without the double clicks (1327)                             +0.127 (-0.059 to +0.312)  p 0.1703  131 units worth 23.3
+    without those of either window (1321)                        +0.113 (-0.071 to +0.298)  p 0.2168  130 units worth 23.0
+    without all slow trains (1306)                               +0.095 (-0.083 to +0.274)  p 0.2803  127 units worth 22.4

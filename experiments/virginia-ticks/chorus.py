@@ -15,5 +15,6 @@ NAMES = {"4f9975bc9ac58295cc096ddec57a2f190ac37b00a7de0854ebcc7f6690a53653": "by
 for path in sys.argv[1:]:
     name = NAMES[hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()]; x, rate = soundfile.read(path, always_2d=True); q = Fraction(ticks.FS, int(rate)).limit_denominator(4000)
     y = sosfiltfilt(butter(4, [1500, 4300], "band", fs=ticks.FS, output="sos"), resample_poly(x[:, 0], q.numerator, q.denominator)); e = np.convolve(abs(hilbert(y)), np.ones(16) / 16, "same"); at = [i for i in find_peaks(e, height=8 * np.median(e), distance=320)[0] if 300 < i < len(y) - 700]
-    r = np.array([ticks.twin(np.stack([y] * 4), np.array([i / ticks.FS])) for i in at]).reshape(-1, 3); d = (r[:, 0] > ticks.TWIN) & (r[:, 2] < ticks.THIRD)
-    print(f"{name}, {len(x) / rate:.0f} s: {len(r)} loud pulses, {d.sum()} double" + (", 10/50/90% of the delay " + "/".join(f"{v:.2f}" for v in np.percentile(r[d, 1], (10, 50, 90))) + " ms" if d.any() else ""))
+    rule = lambda at: np.array([ticks.twin(np.stack([y] * 4), np.array([i / ticks.FS])) for i in at]).reshape(-1, 3); r = rule(at); double = lambda r: (r[:, 0] > ticks.TWIN) & (r[:, 2] < ticks.THIRD); near = lambda r: double(r) & (abs(r[:, 1] - 4.3) <= 0.3); d = double(r)
+    chance = rule(np.random.default_rng(3).integers(300, len(y) - 700, 2000))
+    print(f"{name}, {len(x) / rate:.0f} s: {len(r)} loud pulses, {d.sum()} double" + (", 10/50/90% of the delay " + "/".join(f"{v:.2f}" for v in np.percentile(r[d, 1], (10, 50, 90))) + " ms" if d.any() else "") + f". Double with a delay of 4.0 to 4.6 ms: {near(r).sum()}. Of 2000 random moments {double(chance).mean():.0%} are double, {near(chance).mean():.1%} with such a delay")
