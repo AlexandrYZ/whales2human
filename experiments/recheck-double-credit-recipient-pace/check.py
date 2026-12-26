@@ -304,7 +304,10 @@ class Recount:
             return dict(case, status="unclean-prefix")
         past_a, past_b = self.prior(b, False), self.prior(b, True)
         if past_a is None or past_b is None:
-            return dict(case, status="history-missing-or-ambiguous")
+            record = self.rec_rows[(0, b.rec)]
+            return dict(case, status="history-missing-or-ambiguous",
+                        s01_history_a=locator(self.latest_in(b, False, record)),
+                        s01_history_b=locator(self.latest_in(b, True, record)))
         for prior, focal in ((past_a, True), (past_b, False)):
             far = self.paired_tag(prior, a.tag)
             if far is None or far.role is not focal or far.rec != a.rec:
@@ -522,6 +525,12 @@ def main():
             "shifted_partners": shifts,
             "issued": len(issued), "known_release": sum(c["known_release"] for c in issued),
             "preferences": dict(Counter(c["preference"] for c in issued)),
+            "missing_local_s01_history": dict(
+                A=sum(c.get("status") == "history-missing-or-ambiguous"
+                      and c.get("s01_history_a") is None for c in primary),
+                B=sum(c.get("status") == "history-missing-or-ambiguous"
+                      and c.get("s01_history_b") is None for c in primary),
+            ),
             "shift_max_ms": float(max(movements)) if movements else None,
             "shifts_at_least_five_ms": sum(delta >= 5 for delta in movements),
             "paired": primary_scores(a), "largest_paired_date": max_a,

@@ -441,7 +441,9 @@ class Audit:
                 last_a = self.history_pair(b, False)
                 last_b = self.history_pair(b, True)
                 if last_a is None or last_b is None:
-                    case["status"] = "history-missing-or-ambiguous"
+                    case.update(status="history-missing-or-ambiguous",
+                                s01_history_a=line_or_none(self.history(b, False)),
+                                s01_history_b=line_or_none(self.history(b, True)))
                     continue
                 far_a = self.partner(last_a, tag_a)
                 far_b = self.partner(last_b, tag_a)
@@ -649,6 +651,11 @@ def summarize(ledger):
             "shifted_partners": ledger["shifted_partners"],
             "issued": len(issued), "known_release": sum(c["known_release"] for c in issued),
             "preferences": dict(Counter(c["preference"] for c in issued)),
+            "missing_local_s01_history": {
+                side: sum(c.get("status") == "history-missing-or-ambiguous"
+                          and c.get(f"s01_history_{side.lower()}") is None for c in pri)
+                for side in ("A", "B")
+            },
             "shift_max_ms": float(max(shifts)) if shifts else None,
             "shifts_at_least_five_ms": sum(shift >= 5 for shift in shifts),
             "paired": primary_losses(pri_targets),
