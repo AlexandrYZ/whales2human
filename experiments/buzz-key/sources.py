@@ -81,7 +81,7 @@ def vectors(b, n, width, names_at, wanted):
     return pd.DataFrame(out, index=np.arange(1, n + 1))
 
 
-def archive(path, follow_up=False):
+def archive(path, follow_up=False, *, all_years=False):
     """Never load an R workspace. Layout of the events follows T-2648's intervals.py."""
     check(path, ARCHIVE)
     with gzip.open(path) as f:
@@ -90,18 +90,20 @@ def archive(path, follow_up=False):
         full = vectors(b, 37301, 182, 230734158 - 177151528,
                        ["Deploy", "datetime", "sfromtot", "depth_first", "depth_mean",
                         "ind", "audits", "nBUZZ"] +
-                       (["nBUZZ2", "BUZZ", "BUZZ2"] if follow_up else []))
+                       (["nBUZZ2", "BUZZ", "BUZZ2", "aud_deploy"] if follow_up else []))
         del b
         f.seek(527381899)
         b = f.read(534988669 - 527381899 + 1024)
     events = vectors(b, 53567, 17, 534988669 - 527381899,
                      ["ind", "sfromtot", "GMTtime", "label"] +
-                     (["label_orig", "duration"] if follow_up else []))
+                     (["label_orig", "duration", "prev", "sfromFC", "FC"] if follow_up else []))
     loc = b.index(struct.pack(">II", 16, 44), 16 + 4 * len(events), 527596981 - 527381899)
     tags = list(strings(b, loc + 8, 44))
     if len(set(tags)) != 44 or not events.ind.isin(range(1, 45)).all():
         raise ValueError("Event deployment codes")
     events["Deploy"] = np.asarray(tags)[events.ind.to_numpy(int) - 1]
+    if all_years:
+        return events, full
     return events[events.Deploy.str.startswith("sw19_")], full[full.Deploy.str.startswith("sw19_")]
 
 

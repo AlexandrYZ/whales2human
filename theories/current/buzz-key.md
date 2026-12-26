@@ -7,7 +7,8 @@
 **Every one of the 257 repaired Norwegian minutes has a start time
 in a public event table.** Even the number of starts agrees in each
 minute. A forecast can now use the source rows behind these marks.
-Two other minutes have conflicting annotations. Keep them visible.
+Two more minutes count as positive only if we include starts
+that the archive labels as following another buzz.
 
 ## Which 257?
 
@@ -93,8 +94,34 @@ intervals or centring minutes at the timestamp gives 762 or 2,771
 disagreements with nBUZZ. Using elapsed time gives 16. The smaller
 release matches nBUZZ on all 12,416 joined records, with 1,463
 large-table rows left over. The [authors' analysis](../../SOURCES.md#s2648r-norwegian-sound-intervals)
-uses nBUZZ. We cannot tell why the two fields differ. **Keep both
-readings on 243a.** No known negative becomes a verified silence.
+uses nBUZZ.
+
+### What happens if we leave out repeat marks?
+
+In [review](https://github.com/DenisSergeevitch/whales2human/pull/3375#discussion_r5061042291),
+@storozhukkk suggested checking the event field `prev`. We repeated
+that check after seeing the results. In 2019, 12 of the 6,190 starts
+have `prev == "BUZZ"`. Seven are on 243a, two each on 253b and
+255b, and one on 244a. Leaving out exactly those 12 reproduces
+**nBUZZ on all 12,758 native minutes**. Counting them all reproduces
+**nBUZZ2**. Use the field itself. Row 32262, just above 32263 in the
+file, is labelled DW.
+
+On the S160W grid, only rows **3527 and 3561** change presence.
+Their starts have `sfromFC` values of 0.7 and 2.3 s respectively.
+Omitting repeats reduces disagreements with the repaired flags from
+two to zero in 15,711 minutes. Both readings still match the exact
+counts on all 257 additions.
+
+The simple exclusion fails on **four** minutes when extended to
+all years. On the archive's 37,301 native minutes, counting BUZZ
+starts with `FC == 1` matches nBUZZ2 throughout and differs from
+nBUZZ in 105. Excluding repeats only when `sfromFC < 15` s matches
+nBUZZ throughout. The reviewer chose 15 s after seeing the data.
+This [reconstruction](../../experiments/buzz-key/follow-up.md) cannot
+establish the authors' cutoff or tell us whether a repeated mark
+represents another prey attempt. **Keep both readings on 243a.**
+A zero in either field cannot establish silence.
 
 ## Does it touch paired forecasts?
 
@@ -106,13 +133,27 @@ All four flags agree with the event inventory after the 257-minute
 repair, versus 845 or 835 windows with at least one disagreement after
 shifting the list by a minute. Neither disputed 243a row is in a pair.
 
-| Tags | Windows | Changed cue | Changed target | Either | Sensitive to ±1 s |
+| Tags | Windows | Changed latest cue | Changed target | Either | Sensitive to independent ±1 s event errors |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 241a/b | 503 | 0 | 0 | 0 | 48 |
 | 244a/245a | 181 | 42 | 44 | 56 | 12 |
 | 255b/c | 259 | 46 | 50 | 60 | 14 |
 | 259a/b | 178 | 0 | 0 | 0 | 12 |
 | All | 1,121 | 88 | 94 | 116 | 86 |
+
+The repair changes a latest cue or target on at least one tag in
+**116** windows. Counting the four earlier history minutes too
+raises this to **130**. Both are counts of changed input or outcome
+flags. [The forecast replay](https://github.com/DenisSergeevitch/whales2human/pull/3425)
+checks the scores separately.
+
+The last column allows each event time to move separately. With
+one common shift, 53 windows change at −1 s and 31 at +1 s.
+Across the whole range, **84** distinct windows can change. The
+other two use minute 2047 on 241b. Starts 29657 and 29662 fall
+0.931 and 60.461 s after its left edge. A shared shift always
+leaves at least one inside. Moving the first earlier and the
+second later by one second puts both outside.
 
 The same minute can be a target and later a cue. Of 2,482 distinct
 minutes in those roles, 95 were restored and five of those lie close
@@ -131,8 +172,8 @@ of attachment, echo rejection, propagation delay, reception or prey
 capture. Keep the [original and repaired results](../../experiments/buzz-marks/README.md#the-verdicts-that-change)
 together. The model-derived states are still unrepaired.
 
-**Next test.** Resolve which count convention applies to 243a from
-the original annotations. On fresh pairs with verified attachment,
+**Next test.** Verify how the authors grouped repeated marks against
+the original annotation rules. On fresh pairs with verified attachment,
 synchronized direct arrivals and coverage, designate B in advance
 and score its absolute onset probability after A's arrival against
 B's history, depth and shared activity. Include windows in which

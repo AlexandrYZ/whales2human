@@ -29,6 +29,7 @@ def native(m, e, b, x, dest):
         t, s = ms(u.datetime), ms(y.GMTtime)
         u["tag"] = counts(np.sort(ms(y.sfromtot)), ms(u.sfromtot))
         u["start"] = counts(s, t)
+        u["no_repeat"] = counts(s[y.prev.ne("BUZZ").to_numpy()], t)
         u["centre"] = counts(s, t - 30000)
         v = y.loc[valid.reindex(y.index)]
         end = np.sort(ms(v.GMTtime) + ms(v.duration))
@@ -66,6 +67,83 @@ def native(m, e, b, x, dest):
             print(i, r.source_name, j, dt, 2000 <= dt < 58000, ix, lag.at[ix],
                   round(100 * (x.depth_first - r.depth_first)),
                   ms(y.sfromtot) - ms(x.sfromtot), int(x.nBUZZ), int(x.nBUZZ2))
+    return u
+
+
+def review_counts(m, b, u):
+    """Keep the planned counts. Change just the reading of a repeated BUZZ."""
+    repeats = b[b.prev == "BUZZ"]
+    print("review: 2019 BUZZ, prev BUZZ", len(b), len(repeats))
+    print("prev BUZZ by deployment", repeats.groupby("Deploy").size().to_dict())
+    print("native mismatches vs nBUZZ, nBUZZ2")
+    for rule in ["start", "no_repeat"]:
+        print(rule, *(u[rule].ne(u[c]).sum() for c in ["nBUZZ", "nBUZZ2"]))
+
+    q = m[m.supported & m.repaired.notna()]
+    removed = repeats.minute_row.value_counts().reindex(q.index, fill_value=0)
+    alt = q["count"] - removed
+    added = q["add"] > 0
+    print("S160W flags, additions", len(q), added.sum())
+    for name, n in [("start", q["count"]), ("no_repeat", alt)]:
+        print(name, "presence errors", n.gt(0).ne(q.repaired).sum(),
+              "exact chart counts", n[added].eq(q.loc[added, "add"]).sum())
+    changed = q.index[q["count"].gt(0) != alt.gt(0)]
+    print("presence changes: deployment, minute, excluded event, prev, sfromFC (s)")
+    for i, r in repeats[repeats.minute_row.isin(changed)].iterrows():
+        print(r.Deploy, r.minute_row, i, r.prev, f"{r.sfromFC:.1f}")
+
+
+def across_years(events, full):
+    """Separate post hoc check on the native grid. Keep raw seconds, including fractions."""
+    buzz = events[(events.label == "BUZZ") & (events.FC == 1) & finite(events.GMTtime)]
+    if not all(finite(full[c]).all() for c in ["datetime", "nBUZZ", "nBUZZ2"]):
+        raise ValueError("Missing native time or count")
+    if not set(full.aud_deploy) <= set(events.Deploy):
+        raise ValueError("Unmatched audit deployment")
+    errors = np.zeros((3, 2), dtype=int)
+    for tag, g in full.groupby("aud_deploy"):
+        t = g.datetime.to_numpy()
+        observed = g[["nBUZZ", "nBUZZ2"]].to_numpy()
+        y = buzz[buzz.Deploy == tag]
+        repeat = y.prev == "BUZZ"
+        # The reviewer chose 15 s after seeing the data. Do not fit a cutoff.
+        for j, rows in enumerate([y, y[~repeat], y[~(repeat & (y.sfromFC < 15))]]):
+            s = np.sort(rows.GMTtime.to_numpy())
+            n = s.searchsorted(t + 60) - s.searchsorted(t)
+            errors[j] += (n[:, None] != observed).sum(axis=0)
+    print("all years, native minutes", len(full), "errors vs nBUZZ, nBUZZ2")
+    for label, pair in zip(["FC", "FC without repeats", "FC without repeats <15 s"], errors):
+        print(label, *pair)
+
+
+def common_flips(starts, t):
+    """Does any shared offset in ±1 s change each minute's presence? Times are ms."""
+    # Half-open membership can change only at integer ms after the planned rounding.
+    offsets = np.arange(-1000, 1001)
+    shifted = counts(starts, t[:, None] - offsets) > 0
+    return (shifted != shifted[:, [1000]]).any(axis=1)
+
+
+def review_windows(m, b, w):
+    targets = w[["a_target", "b_target"]].to_numpy()
+    history = targets[:, :, None] - np.array([6, 5, 4, 3, 2, 0])
+    restored = m.index[m["add"] > 0]
+    print("repair: latest cue or target, any history or target",
+          w.changed.sum(), np.isin(history, restored).any(axis=(1, 2)).sum())
+
+    keys = w[["a_target", "b_target", "a_cue", "b_cue"]].to_numpy()
+    used = m.loc[np.unique(keys)]
+    unstable = used[(used.possible > 0) & (used.definite == 0)]
+    common = []
+    # A common shift is a special case of independent errors. Only these rows can flip.
+    for tag, g in unstable.groupby("ind"):
+        s = np.sort(ms(b.loc[b.Deploy == tag, "GMTtime"]))
+        flips = common_flips(s, ms(g.datetime))
+        common.extend(g.index[flips])
+    print("common offset: -1 s, +1 s, union, independent errors")
+    edges = [used.index[used[col].gt(0) != used["count"].gt(0)] for col in ["early", "late"]]
+    print(*(np.isin(keys, rows).any(axis=1).sum() for rows in [*edges, common, unstable.index]))
+    print("minutes sensitive only to independent errors", *unstable.index.difference(common))
 
 
 def eligible(g):
@@ -146,6 +224,7 @@ def pairs(m, b, dest, folder, verify_parent):
     print("R 32882, minute, event rows, offsets ms",
           row, *y.index, *(ms(y.GMTtime) - ms(m.datetime.at[row])))
     all_pairs.to_csv(dest / "pairs.csv", index=False, lineterminator="\n")
+    return all_pairs
 
 
 def main():
@@ -161,10 +240,15 @@ def main():
     dest.mkdir(exist_ok=True, parents=True)
     m, _ = minute_files(args.folder, follow_up=True)
     m = reference(m, HERE / "reference.csv")
-    e, x = archive(args.archive or args.folder / ARCHIVE, follow_up=True)
+    events, full = archive(args.archive or args.folder / ARCHIVE, follow_up=True, all_years=True)
+    e = events[events.Deploy.str.startswith("sw19_")]
+    x = full[full.Deploy.str.startswith("sw19_")]
     m, b = attach(m, e)
-    native(m, e, b, x, dest)
-    pairs(m, b, dest, args.folder, args.verify_parent)
+    u = native(m, e, b, x, dest)
+    w = pairs(m, b, dest, args.folder, args.verify_parent)
+    review_counts(m, b, u)
+    across_years(events, full)
+    review_windows(m, b, w)
 
 
 if __name__ == "__main__":

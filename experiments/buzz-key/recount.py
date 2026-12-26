@@ -20,6 +20,14 @@ def read(path, digest, start, n):
         return f.read(n)
 
 
+def column(data, pos, size):
+    for _ in range(size):
+        code, n = struct.unpack_from(">Ii", data, pos)
+        assert code & 255 == 9 and -1 <= n < 65536
+        yield data[pos+8:pos+8+max(0, n)]
+        pos += 8 + max(0, n)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("archive", type=Path)
@@ -49,12 +57,11 @@ def main():
     assert len(names) == len(set(names)) == 44
     tag_ids = struct.unpack_from(">53567i", a, 16)
     times = struct.unpack_from(">53567d", a, 528025533 - off)
-    pos = 528882697 - off
+    labels = column(a, 528882697 - off, len(times))
+    previous = column(a, 531754608 - off, len(times))
     links, covered, by_tag = {}, set(), defaultdict(list)
-    for i, (code, stamp) in enumerate(zip(tag_ids, times), 1):
-        n = struct.unpack_from(">i", a, pos + 4)[0]
-        label = a[pos+8:pos+8+max(0, n)]
-        pos += 8 + max(0, n)
+    nonrepeat = Counter()
+    for i, (code, stamp, label, prev) in enumerate(zip(tag_ids, times, labels, previous), 1):
         k = names[code - 1]
         if math.isfinite(stamp):
             covered.add(k)
@@ -68,6 +75,8 @@ def main():
             if j >= 0 and u < start[k][j] + 60000:
                 row = ticks[k][j]
         links[i] = row
+        if prev != b"BUZZ":
+            nonrepeat[row] += 1
     with (args.output / "events.csv").open(encoding="utf-8") as f:
         physical = list(csv.DictReader(f))
         assert len(physical) == len(links)
@@ -111,7 +120,9 @@ def main():
             totals["checked"] += 1
             totals["original_errors"] += (seen != bool(int(y)))
             totals["repaired_errors"] += (seen != (y == "1" or i in added))
+            totals["nonrepeat_errors"] += (bool(nonrepeat[i]) != (y == "1" or i in added))
             if i in added:
+                totals["nonrepeat_same_count"] += nonrepeat[i] == added[i]
                 totals["additions"] += 1
                 totals["supported"] += seen
                 totals["same_count"] += bins[i] == added[i]

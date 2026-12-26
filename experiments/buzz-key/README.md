@@ -25,6 +25,7 @@ The scripts check the SHA-256 values in the [plan](plan.md).
 
 ```sh
 python -m pip install numpy==2.5.5 pandas==3.1.2 rdata==1.1.0
+python -I experiments/buzz-key/test_diagnose.py
 python -I experiments/buzz-key/key.py "$D" --out "$OUT"
 python -I experiments/buzz-key/recount.py "$D/experiment_clean.RData" "$D/Supplementary_data.Rdata" "$OUT"
 python -I experiments/buzz-key/diagnose.py "$D" --out "$OUT"
@@ -39,6 +40,10 @@ recount checks all **6,190 event links and 17,710 minutes** using
 primitive byte offsets and a binary search instead of the primary
 reader and grid division. Expect 259 original disagreements, two
 after repair and 257/257 identical counts on the additions.
+The recount also reads the archived `prev` field independently.
+Expect `nonrepeat_errors` 0 and `nonrepeat_same_count` 257.
+The three data-free tests cover shared shifts, boundary inclusion
+and the choice of audit deployment in the all-year comparison.
 
 ## Rebuild the comparison from the charts
 
@@ -109,10 +114,32 @@ without running R. Do not publish working files.
   audits and nBUZZ. Compare depth_first at exact UTC matches.
   Match the smaller mtabs.rd mtab on ind, sfromtot and depth_mean.
   The follow-up reads nBUZZ2, event duration and label_orig.
+  The [review check](follow-up.md) excludes starts whose archived
+  `prev` equals BUZZ, regardless of the preceding physical row.
+  Of 6,190 starts in 2019, 12 qualify. Excluding these gives zero
+  errors against nBUZZ in 12,758 native minutes and zero against
+  the repaired presence flags in 15,711 S160W minutes. The original
+  all-start counts and the two additional positives remain in the
+  outputs above.
+- For the separate all-year comparison, match `mtab_all.aud_deploy`
+  to the deployment decoded from event `ind`. Count starts in
+  [datetime, datetime + 60 s) at unrounded UTC. Restrict to
+  `label == "BUZZ"` and `FC == 1`. Across 37,301 minutes the errors
+  against nBUZZ / nBUZZ2 are 105 / 0, then 4 / 107 without repeats
+  and 0 / 105 when dropping only repeats with `sfromFC < 15` s.
+  [@storozhukkk](https://github.com/DenisSergeevitch/whales2human/pull/3375#discussion_r5061042291)
+  chose 15 s after inspecting the data. Use this as a sensitivity check.
 - `pairs.csv` gives the two cue and two target positions per window,
   their event positions, repair and sensitivity flags and the three
   shift comparisons. Empty event lists mean no listed start.
-  116 windows change after the repair, 86 are sensitive to ±1 s.
+  The repair changes at least one tag's latest cue or target in
+  116 of 1,121 windows. Including all five history minutes gives
+  130. These counts do not measure probability changes.
+  Independent ±1 s errors on individual starts can change one of
+  the four flags in 86 windows. For one offset shared by all starts,
+  the union is 84. After rounding to milliseconds, membership in
+  a half-open minute is constant until the next integer millisecond.
+  Checking −1,000 through +1,000 ms covers the entire range.
 - In [summary.csv](summary.csv), compared counts finite supported
   minutes, positive counts those with a start and starts counts
   the events themselves. Original_only and event_only are the
