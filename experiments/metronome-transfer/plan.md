@@ -107,3 +107,20 @@ Report misses, check prefix-only predictions and independently
 recount with reverse histories and another quadrature. This tests
 a timing model on annotations. No absent response is scored.
 Run python3 -I experiments/metronome-transfer/run.py S01.csv S19A.csv.
+
+## 2026-12-26 · Post-score falsification
+
+No later common-change trios and just one forecastable ABC.
+The shared pair forecast has loss 0.192953 vs 0.211590 separate
+on 188 outside decisions. Saw outcomes, including 384/498 returns
+to A on March 2. Challenge the apparent improvement with that
+one fixed probability, using no interval or local history. Also
+average the shared forecast's Brier loss over all cyclic shifts
+of its probabilities within each Tag, REC, Bout among scored
+pairs (include zero and singleton blocks). Hold outcomes fixed,
+keep the same group weighting and repeat within the disjoint set.
+This breaks exact alignment while preserving bout-level rates.
+Count scores in blocks with both outcomes. A loss at least as
+large as either control blocks interpreting the original gain
+as evidence that precise shared timing is needed. No new test
+set or adjustment of the original forecasts.
