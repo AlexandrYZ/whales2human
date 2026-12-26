@@ -136,7 +136,7 @@ class Sensor:
         digest, name = pins[tag]
         path = directory / name
         check_hash(path, digest)
-        mat = reader.loadmat(path, variable_names=["p", "pitch", "head"], squeeze_me=True,
+        mat = reader.loadmat(path, variable_names=["fs", "p", "pitch", "head"], squeeze_me=True,
                              repair=("faults", "end", "compass"), blame="acc")
         self.fs = Decimal(str(mat["fs"]))
         if self.fs not in (10, Decimal("12.5")):
