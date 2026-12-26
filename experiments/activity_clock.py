@@ -1,4 +1,4 @@
-"""T-801 correction. Apply the 078c limit before choosing control blocks."""
+"""T-801 correction. Respect the 078c limit and 091a sensor skip."""
 import argparse
 from pathlib import Path
 import sys
@@ -6,6 +6,15 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gap_activity as ga
 import gap_clock as gc
+
+
+def sensor_index(tag, cutoff_cs):
+    """Map a click cutoff to 10 Hz sensors, rejecting straddling blocks."""
+    if tag == "091a" and cutoff_cs + 1000 >= 643200:
+        if cutoff_cs - 3000 < 643200 + 1123:
+            return None
+        cutoff_cs -= 1123
+    return cutoff_cs // 10
 
 
 def before(t, shift):
@@ -33,7 +42,7 @@ def run(table, root, details):
     print("original")
     old = ga.match(full)
     print("restricted")
-    groups = restrict(full)
+    groups = restrict(ga.sample(tracks, root, sensor_index=sensor_index))
     main = ga.match(groups, details=details)
     gc.membership(old, main)
     print("prior controls")
@@ -44,16 +53,22 @@ def run(table, root, details):
     ga.match({k: v for k, v in groups.items() if k[:3] != "091"})
     for shift in (-2, 2):
         print("rebuild", shift)
-        new = ga.match(restrict(ga.sample(tracks, root, shift), shift), details=details)
+        new = ga.match(restrict(ga.sample(tracks, root, shift, sensor_index), shift), details=details)
         gc.membership(main, new)
     changes = gc.coda_shifts(root)
+    # April coda times follow sensors. Convert to inter-click offset
+    # for these post-skip matches before mapping B to its own sensors.
+    assert all(r.t >= 6444 for (tag, _), pair in main.items()
+               if tag.startswith("091") for r in pair)
+    changes["091"] += 1123
+    print("April coda residual cs", changes["091"])
     for label, offsets in [("-2", dict.fromkeys(ga.OFF, -200)),
                            ("+2", dict.fromkeys(ga.OFF, 200)), ("coda", changes)]:
         print("move B", label)
         for (tag, _), pair in main.items():
             if tag == "078c":
                 assert all(before(r.t, offsets["078"]/100) for r in pair)
-        gc.fixed(main, norms, offsets, details)
+        gc.fixed(main, norms, offsets, details, sensor_index)
 
 
 if __name__ == "__main__":
