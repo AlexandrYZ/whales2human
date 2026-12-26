@@ -2,6 +2,7 @@
 import argparse
 import csv
 import hashlib
+from decimal import Decimal
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta
 from functools import lru_cache
@@ -63,7 +64,7 @@ def read(root):
             agree = (x["IDN"].isdecimal() and int(x["IDN"]) == who and
                      day == d and int(x["nClicks"]) == n)
         counts["linked"] += int(agree)
-        records.append((day, rec, who, n, agree))
+        records.append((day, rec, who, n, agree, k))
     book.close()
     assert len(seen) == 4930
     print("historical", len(seen), dict(counts))
@@ -112,7 +113,7 @@ def disjoint(days):
 
 def audit(rows, mode, details):
     groups = defaultdict(lambda: defaultdict(Counter))
-    for day, rec, who, n, agree in rows:
+    for day, rec, who, n, agree, _ in rows:
         if mode == "free":
             who = 1
         if who and (mode != "linked" or agree):
@@ -132,7 +133,7 @@ def audit(rows, mode, details):
                     print("pair", mode, day, rec, a, b, sep="\t")
     print(mode, records.total(), pairs if mode != "free" else "-", len(days),
           disjoint(days) if mode != "free" else "-")
-    if mode == "primary":
+    if mode == "primary" or mode.startswith("check_"):
         for day in sorted(days):
             print("date", day, records[day], len(days[day]))
         dates = set(d for d, *_ in rows)
@@ -140,10 +141,50 @@ def audit(rows, mode, details):
         print("drop", min(drop), max(drop))
 
 
+def overlap(root, rows, details):
+    folder = Path(__file__).resolve().parents[1]
+
+    def verified(file, digest):
+        if hashlib.sha256(file.read_bytes()).hexdigest() != digest:
+            raise ValueError(file)
+        with file.open(encoding="utf-8-sig") as f:
+            return list(csv.DictReader(f))
+
+    roster = verified(root / "codas.csv",
+                      "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856")
+    ids = {Decimal(x["IDN"]) for x in roster if x["Focal"] == "1.0" and x["IDN"]}
+    wearers = {int(x) for x in ids if x > 0 and x != 9999 and x == int(x)}
+    print("wearer codes", len(wearers))
+    audit([row for row in rows if row[2] not in wearers], "check_roster", details)
+
+    mapping = verified(folder / "s07-join-audit/clip-rows.csv",
+                       "32e6191d3bbe28b43680dcec09abe1e69843de86059a2cb1be63a83ea081ba55")
+    links = verified(folder / "borrow-links.csv",
+                     "75e311fa035b751639f2c059e75b8bceae54cd90f30a138d79abc33cc378a466")
+    groups = {(int(x["uid"]), int(x["clip"])): x["group"] for x in links
+              if x["clip"] and x["group"]}
+    with (root / "DominicaCodas.csv").open(encoding="utf-8-sig") as f:
+        codes = {i: int(x["codaNUM2018"]) for i, x in enumerate(csv.DictReader(f), 2)}
+    clips = {codes[int(x["line"])]: int(x["clip"]) for x in mapping}
+    assert len(clips) == len(mapping) == 1403
+    mapped = [row for row in rows if row[-1] in clips]
+    retained = [row for row in mapped if not (363 <= clips[row[-1]] <= 776
+                                              or 817 <= clips[row[-1]] <= 1201)]
+    within = []
+    for d, rec, who, n, agree, k in retained:
+        group = groups.get((k, clips[k]))
+        if group:
+            within.append((d, (rec, group), who, n, agree, k))
+    for name, sample in [("mapped", mapped), ("retained", retained), ("fragment", within)]:
+        print(name, "calls", len(sample), "named", sum(bool(r[2]) for r in sample))
+        audit(sample, "check_" + name, details)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--details", action="store_true", help="private locators and date inventory")
+    parser.add_argument("--overlap", action="store_true", help="also check S19A and S07")
     args = parser.parse_args()
     rows = read(args.root)
     print("dates recordings calls clicks", len(set(r[0] for r in rows)),
@@ -157,3 +198,5 @@ if __name__ == "__main__":
     print("rule recording-groups directed-pairs dates disjoint-dates")
     for mode in ["primary", "prefix", "copy", "equal", "day", "free", "linked"]:
         audit(rows, mode, args.details)
+    if args.overlap:
+        overlap(args.root, rows, args.details)
