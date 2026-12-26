@@ -61064,3 +61064,24 @@ python3 -I experiments/hear-who-copies/drift_check.py "$D/S429C/clall.txt"      
 
 Expected: shared blocks 14 (090a/b) and 12 (119a/b), 0 on 078a/c and 078b/c; 446 and 471 shared clicks; 0 decided; `OVERALL: insufficient`. Since 26 December 2026 the saved `output.txt` and `output-e2.txt` leave out the block rows, which locate clicks and which `score.py` prints. From `second_review.py`: 180 and 111 covered blocks before the 078c clock break, `at least 917 of 75007 = 1.22%`, and 0 of 458 blocks at 50 m or more by the chain screen. `second_review.py` takes about a minute, the others a few seconds.
 
+## Who clicks every 1.5 to 2 seconds at Virginia Canyons
+
+[Page](../theories/current/virginia-ticks.md), [plan](virginia-ticks/plan.md), [second program](virginia-ticks/second/README.md). `CLICKS` is a folder with the click tables of [T-2986](../tools/whale-minutes.md) (names and SHA-256 in [`inputs.csv`](virginia-ticks/inputs.csv)), `OUT` and `SOUND` are empty folders outside the repository. Python 3.11 with numpy, scipy, soundfile, pyarrow and matplotlib. The sound is 16 GB.
+
+```sh
+cd experiments/virginia-ticks
+for s in virginia listed pilot north sperm; do python3 ticks.py pick $s CLICKS OUT; python3 ticks.py sound $s OUT SOUND; python3 ticks.py measure $s CLICKS OUT SOUND; done
+python3 ticks.py tables OUT                             # results/tables.txt
+python3 ticks.py stay OUT                               # results/stay.txt: TEST A: IT MOVES LIKE THE WHALES
+python3 ticks.py score OUT                              # results/score.txt: slow trains: clear pulses in 76 of 80 (95%), 80 days
+python3 ticks.py twins OUT                              # results/twins.txt: TEST C: ONE KIND OF DOUBLE CLICK MAKES MOST OF THEM
+python3 after.py shape CLICKS OUT SOUND virginia,listed
+python3 after.py read OUT; python3 after.py echo OUT    # results/after.txt, not planned
+python3 after.py fresh OUT                              # the recordings of test D
+python3 ticks.py sound fresh OUT SOUND; python3 ticks.py measure fresh CLICKS OUT SOUND; python3 after.py shape CLICKS OUT SOUND fresh
+python3 after.py floor OUT fresh                        # results/floor.txt: TEST D: THE CALLERS SIT CLOSE, ON OR NEAR THE FLOOR
+python3 after.py night OUT; python3 after.py rest OUT; python3 after.py labels OUT
+python3 wide.py OUT WIDE                                # results/wide.txt, 16 minutes at 512 kHz
+python3 chorus.py Audio_1.WAV Audio_2.WAV Audio_3.WAV   # results/chorus.txt, sound of S671Z
+python3 draw.py OUT virginia-ticks.png
+```

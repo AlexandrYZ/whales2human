@@ -170,3 +170,15 @@ Twice the depth is 283 and 343 ms. A caller on the floor some 15 to 25 m away wo
 - **Prediction:** the highest one lies between 257 and 283 ms at VAC2018-510 and between 317 and 343 ms at VAC2019-510. These are callers on the floor from 0 to 40 m away. By chance this happens at one recorder in about 8% of cases, at both in under 1%.
 - **Reading:** both inside, "the callers sit close, on or near the floor". One: "one recorder only". None: not confirmed, and the finding above is reported as such.
 - The recordings are fresh, but many of the days are not. The result is also given for days not used before.
+
+## Notes after the score, 27 December 2026
+
+A second program, written by another agent from this text, found what the text had left out or got wrong. No verdict changes ([`second/`](second/)).
+
+- **The tracker is not quite "unchanged".** T-3642 counts only intervals under 3 s, our program those under 6 s, so that slow trains are not cut off. With 3 s the tables hold 876 slow trains instead of 790, and 558 instead of 460 up to 2.0 s. The gap between the usual and the slow ones is there with both.
+- **The highest false rate in [`score.txt`](results/score.txt) is too high.** The program left out the rule that usual trains must be clearer than those of others in 97.5% of the draws. With it the planned verdict holds up to 62%, not 72%.
+- **A share above 1 is no strong yes.** It means that the slow trains are no mixture of usual trains and trains of others, as the formula takes for granted.
+- **Test C counts too few.** Our window begins 2 ms before the listed time of a click. Sometimes that time is the second beat. With 4 ms 71 of 80 are double, with 10 ms 74 of 80. In the controls it stays at 0.
+- **Test A depends on how chance is counted.** Of eight readings of the text three give "moves like the whales", four "open" and one "sits still".
+- **Question 2 depends on the mean:** −1.5% (−5.7 to +3.0) with logarithms as in our program, −4% (−6 to −2) with medians. For a double click it means nothing.
+- **Trains slower than about 2.5 s are hard to find,** because the tracker asks for 10 clicks in each half minute.

@@ -1,0 +1,19 @@
+== virginia 341
+slow 120 | clear: both 112, first only 0, second only 0 | double: both 100, first only 0, second only 3 | halfway>2: both 7, first only 7, second only 0 | spacing differs by up to 0.011 over .1 ms in 0 | second beat first-second: middle -0.004 use equal 120
+    20190526T024139Z 25 clear 1 1 peak 75.04 75.0 41.7 twin 0.164 0.229 4 4.09 0.021 0.014
+    20200325T110211Z 53 clear 1 1 peak 15.18 3.7 15.7 twin 0.153 0.215 4.25 3.72 0.002 0.01
+    20190611T232139Z 84 clear 1 1 peak 53.06 53.1 69.8 twin 0.184 0.293 3.938 3.95 0.008 0.006
+usual 221 | clear: both 163, first only 0, second only 1 | double: both 1, first only 0, second only 0 | halfway>2: both 11, first only 2, second only 1 | spacing differs by up to 0.009 over .1 ms in 0 | second beat first-second: middle -0.003 use equal 221
+    20190529T202139Z 84 clear 0 1 peak 13.79 13.8 14.4 twin 0.023 0.037 2.562 2.86 0.004 0.007
+== listed 70
+listed 70 | clear: both 63, first only 0, second only 0 | double: both 55, first only 0, second only 3 | halfway>2: both 3, first only 3, second only 1 | spacing differs by up to 0.0 over .1 ms in 0 | second beat first-second: middle -0.005 use equal 70
+    20190509T094139Z 6 clear 1 1 peak 76.10 76.1 63.2 twin 0.153 0.262 4 4.12 0.012 -0.004
+    20190523T094139Z 16 clear 0 0 peak 35.52 35.5 52.9 twin 0.151 0.249 4.125 3.66 0.005 0.016
+    20190527T052139Z 22 clear 0 0 peak 41.32 41.3 59.9 twin 0.165 0.26 4 3.59 0.004 0.009
+== pilot 87
+pilot 87 | clear: both 13, first only 0, second only 0 | double: both 0, first only 0, second only 0 | halfway>2: both 9, first only 2, second only 2 | spacing differs by up to 0.001 over .1 ms in 0 | second beat first-second: middle 0.0 use equal 87
+== north 50
+slow 25 | clear: both 17, first only 0, second only 0 | double: both 0, first only 0, second only 0 | halfway>2: both 0, first only 0, second only 1 | spacing differs by up to 0.002 over .1 ms in 0 | second beat first-second: middle -0.006 use equal 25
+usual 25 | clear: both 20, first only 0, second only 0 | double: both 0, first only 0, second only 0 | halfway>2: both 1, first only 0, second only 0 | spacing differs by up to 0.002 over .1 ms in 0 | second beat first-second: middle -0.006 use equal 25
+== sperm 39
+sperm 39 | clear: both 19, first only 0, second only 0 | double: both 0, first only 0, second only 0 | halfway>2: both 2, first only 1, second only 0 | spacing differs by up to 0.0 over .1 ms in 0 | second beat first-second: middle -0.001 use equal 39
