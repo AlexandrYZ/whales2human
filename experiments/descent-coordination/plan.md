@@ -37,3 +37,9 @@ Use the simultaneous tag coverage audit in the review, verify identities, timing
 ## Rules
 
 Record implementation details, decisive thresholds and seeds before the corresponding score. Retain mistakes, changed definitions and deviations. Protect against testing many alternatives by treating added diagnostics as exploratory. Recheck key numbers with separate calculations. Distinguish the old data, simulations, withheld recording groups within old data and any actual independent observations. A failed gate does not erase useful narrower findings.
+
+## Publication note, 26 December 2026
+
+Added after analysis. The [first plan on this branch](https://github.com/yes-i-like-pina-coladas/whales2human/blob/0c453413ed09a6041055c7dcc8c9bde2bb78d051/experiments/descent-coordination/plan.md) preserves the text of local revision `6e0244e52`. The publication branch consolidates later development. Dates and hashes describe local work, without independent registration.
+
+The [joining guide](../../theories/current/joining-summary.md), [answer-only simulations (#2357)](https://github.com/DenisSergeevitch/whales2human/pull/2357) and [descent timing (#2821)](https://github.com/DenisSergeevitch/whales2human/pull/2821) concern the excess of close starts on these same Dominica dates. A caller could share the opening time without putting its later clicks between the other caller's clicks. This study tests that distinction with the two rhythms and coarse offset held fixed. The preliminary broad overlap comparison on these recordings informed the question. It is not a second confirmation.
