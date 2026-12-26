@@ -146,3 +146,14 @@ All of them would need some 33 GB of sound, and many trains of one day add littl
 Sperm whales differ in length, and so in spacing: the middle 80% of the control trains with clear pulses span 2.3 ms at Blake and Savannah and 4.8 ms at the Northeast Channel. One narrow delay on many days over two years would not look like many whales. It would not say what the maker is.
 
 **Test B, the echo from the surface,** gets no rule. With two suitable trains there is nothing to choose limits on. It is dropped as a test and may only be described.
+
+## Amendment 4, 27 December 2026, before the planned score and before the drawn recordings were opened
+
+From a review of the plan by another agent. No rule of a verdict changes.
+
+- **An old closing we had missed.** [T-1524](../adeon-codas-plan.md) left 2,259 recordings of VAC2018-510 unopened for its question about codas. Many of ours are among them. T-2986, #1782 and #3170 have read sound there since. We count no codas and publish no times of codas, and say so on the page.
+- **"Only sperm whales" is too strong** for the pulse rule. It passes 15% of the trains of pilot whale days, and a boat's sounder off Madeira has a double pulse of 2.00 ms ([@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/2666#issuecomment-8060118769)).
+- **Echoes from the surface** fall into 2 to 9 ms at this depth and mostly outside it at Blake. So the false rate from Blake is too low for Virginia Canyons, and point 5 of the reading matters more than the verdict.
+- Told beside, without a vote: trains with a spacing under 2.2 ms, and test C without the days before 1 January 2020, when [the ADEON report](https://espis.boem.gov/final%20reports/BOEM_2022-047.pdf) names an unknown noise at VAC2019-510.
+- VAC2019-510 stood at 257 m, not 212 m ([cruise report AR040](https://noaa-wcsd-pds.s3.amazonaws.com/data/raw/Stationary_Recorder/ADEON/docs/docs/AR040.Cruise.Report.Final.pdf)).
+- **Look above 8 kHz, without a verdict.** One minute of sound at 512 kHz lies directly before and after each recording. Where a double train reaches the edge we look for it there and describe its spectrum. A click with most of its energy far above 8 kHz would speak for a small toothed whale, one that ends near 3 kHz against it.
