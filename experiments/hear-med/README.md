@@ -20,7 +20,9 @@ the same 1,755 codas and clear all four of the plan's lines
 ([table](#other-rules-on-the-same-features-post-hoc)). They were run after the
 result was known, so they do not replace the planned verdict. They do show that
 the planned verdict says nothing against rhythm and tempo as such: here, both
-carry most of the published labelling from earlier to later years.
+carry most of the published labelling from earlier to later years. But the choice
+of rule decides the result here, which it did not in Dominica
+([comparison](#other-rules-on-the-same-features-post-hoc)).
 
 **Progress table.** Hear stays at 3 of 4, and this study gives no reason to
 change its wording. The transferred step rests on the Pacific catalogue, which
@@ -156,10 +158,22 @@ compared with the training codas changes. All 1,755 test codas are scored.
   dates, the first three rules of the table give 0.753, 0.792 and 0.782, and the
   last three give 0.906, 0.898 and 0.896. The earlier years alone already
   put the same three rules ahead. This was also computed after the result.
-- **Against Dominica.** #1948 printed neighbour rules with the same scaling as a
-  post hoc check: 0.9120 (one neighbour) and 0.9153 (five) on all codas. This study
-  copied its rule but not that check. Under neighbour rules the Mediterranean is not
-  behind Dominica (0.9236 and 0.9259).
+- **Against Dominica.** #1948 tried three other rules as a post hoc check. This study
+  copied its planned rule but not that check. On all codas:
+
+  | Rule | Dominica ([#1948](../hear-catalogue/README.md#2-p1-is-decided-by-the-denominator)) | Mediterranean (here) |
+  | --- | ---: | ---: |
+  | Nearest mean, pooled SD (planned) | 0.8991 | 0.7316 |
+  | One full covariance for all types | 0.9108 | 0.7322 |
+  | 1 nearest neighbour | 0.9120 | 0.9236 |
+  | 5 nearest neighbours | 0.9153 | 0.9259 |
+
+  The two rules that use one spread for all types fall 17–18 points behind
+  Dominica; the neighbour rules do not. In Dominica the choice of rule hardly
+  mattered. Here it decides the result, and that is a difference between the two
+  catalogues. Its cause was not tested. *(Corrected 26 December after a further
+  review: this passage had quoted only the two neighbour rules and left out the
+  shared covariance, which goes the other way.)*
 - **What it does not show.** The labels are the source model's partition of these
   same intervals, and that model may have been fitted on the test years too. A
   flexible rule can learn a stable partition whether or not whales use the types.
