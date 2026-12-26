@@ -51,7 +51,7 @@ Whales that hunt along the foot of a slope go one way or the other along it. The
 | **Heard 3 days apart or more** | **+0.01 (-0.05 to 0.08)** | **-0.06 to 0.09** |
 | Made-up whales that follow a line, 3 days apart or more | +0.36 (0.28 to 0.43) | |
 
-The plan asked for an end below +0.18, half of what a line would give: **a line of the place is ruled out** as the main cause ([output](../experiments/swim-or-drift/test-line.txt)). All three seasons together give +0.01 (-0.02 to 0.04). [Later looks](../experiments/swim-or-drift/after-line.txt): real groups turned as a whole onto a line give +0.35, so the score sees one. If they stray from it by 30 degrees +0.12 is left, and such a loose line stays possible. Whales 3 to 10 days apart share no line either (-0.05, -0.22 to 0.25), which speaks weakly against a recorder that turned on the floor.
+The plan asked for an end below +0.18, half of what a line would give: **a line of the place is ruled out** as the main cause ([output](../experiments/swim-or-drift/test-line.txt)). All three seasons together give +0.01 (-0.02 to 0.04). [Later looks](../experiments/swim-or-drift/after-line.txt): real groups turned as a whole onto a line give +0.35, so the score sees one. If they stray from it by 30 degrees +0.12 is left, and such a loose line stays possible. So does a line for a part of the whales: if 51% of the groups in the test were on one line, or 37% over all seasons, that would give no more than the upper ends of our widened intervals. Whales 3 to 10 days apart share no line either (-0.05, -0.22 to 0.25), which speaks weakly against a recorder that turned on the floor.
 
 ## Tried to break it
 
