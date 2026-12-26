@@ -421,7 +421,15 @@ def main():
     result = run(args.wavs, args.retag)
     args.cases.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n",
                           encoding="utf-8")
-    print(json.dumps(result["summary"], indent=2, allow_nan=False))
+    summary = result["summary"]
+    natural, panel, primary = (summary[k] for k in ("natural", "panel", "primary"))
+    print(f"mapped={summary['mapped']} eligible={summary['eligible']} "
+          f"pcm_components={summary['pcm_groups']}")
+    print(f"strict_pairs={primary['n']} primary={primary['decision']} "
+          f"scores={primary['scores']}")
+    print(f"natural_starts={natural['n']} brier={natural['brier']} "
+          f"calibration={natural['decision']}")
+    print(f"placebo_panel_starts={panel['n']} brier={panel['brier']}")
 
 
 if __name__ == "__main__":
