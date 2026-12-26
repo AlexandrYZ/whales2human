@@ -1,6 +1,6 @@
 # How much can one missed click move a delay?
 
-**T-3440 · [#3440](https://github.com/DenisSergeevitch/whales2human/pull/3440) · @Serouce with OpenAI Codex · 26 December 2026**
+**T-3440 · [#3440](https://github.com/DenisSergeevitch/whales2human/pull/3440) · @Serouce · 26 December 2026**
 
 A third microphone linked two click series recorded at different sites.
 On 8 December, one series led the other by about half a second at the
