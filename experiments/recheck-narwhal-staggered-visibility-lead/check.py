@@ -305,12 +305,24 @@ def main():
     case_path = args.cases or args.private_cases
     if case_path is None or (args.cases and args.private_cases):
         parser.error("specify one private case file to verify")
-    replayed = reconstruct(arrays(args.input))
+    tags = arrays(args.input)
+    replayed = reconstruct(tags)
     compare_rows(json.loads(case_path.read_text(encoding="utf-8")), replayed)
     rows = replayed["rows"]
     summary = {panel: summarize(rows, panel) for panel in ("paired", "specificity", "wide")}
     summary["wide_by_prior"] = {i: summarize(rows, "wide", activity=i, omissions=False)
                                 for i in range(3)}
+    early = []
+    full = []
+    for row in rows:
+        if row["paired"]["reason"] is None:
+            tag = tags[row["tag"]]
+            early.append(tag.count(row["second"], -60, -30))
+            full.append(tag.count(row["second"], -60, 0))
+    summary["post_score_floor"] = {
+        "early_zero": early.count(0),
+        "both_zero": full.count(0),
+    }
     summary["agreement"] = f"{len(rows)} full case records and {len(replayed['periods'])} periods agree"
     print(json.dumps(summary, indent=2, sort_keys=True))
 

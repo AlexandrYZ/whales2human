@@ -379,6 +379,13 @@ def main():
     tracks = load(args.input)
     cases = enumerate_cases(tracks, periods(tracks))
     summary = report(cases)
+    # Post-score description of how often the registered decline had room to occur.
+    paired = [(tracks[row["tag"]], row["second"]) for row in cases["rows"]
+              if row["paired"]["reason"] is None]
+    summary["post_score_floor"] = {
+        "early_zero": sum(track.minutes(second, -60, -30) == 0 for track, second in paired),
+        "both_zero": sum(track.minutes(second, -60, 0) == 0 for track, second in paired),
+    }
     case_path.write_text(json.dumps(cases, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2, sort_keys=True))
 
