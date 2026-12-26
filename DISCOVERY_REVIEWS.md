@@ -1025,6 +1025,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-24 in [#2698](https://github.com/DenisSergeevitch/whales2human/pull/2698). No count of a discovery changed and the progress bar is unchanged. [In the sound of 16 endings two clicks were never marked, and the forecast of W01 is right in all 16](theories/current/ending-sound.md): a search by the shape of the click finds no unmarked click of the caller in 14 calls of the tagged whale and one in each of 2 calls of other whales. One tag on one day, exploratory. The page of [W01](discoveries/closing.md) has a note on it.*
 
+*Reviewed 2026-12-26 in [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM). No discovery changed and the progress bar is unchanged. [45 hunting buzzes recorded on the sea floor slow down less steadily than long calls off Dominica](theories/current/buzz-ends-in-sound.md): "uneven" in two planned tests, each with a weak spot. This eases one doubt about a lead of [T-2436](theories/current/ending-without-listener.md), that long calls slow down more steadily than buzzes. The counts of W01 stand, and nothing is said about listeners.*
+
 *Reviewed 2026-12-20 in [#169](https://github.com/DenisSergeevitch/whales2human/pull/169). No discovery changed. The [listener audit](theories/failed/listener-clock.md) found an extra forecast built on a 0.3 µs interval. Counting close marks once left the result of [#1](https://github.com/DenisSergeevitch/whales2human/pull/1) unchanged.*
 
 *Reviewed 2026-12-20 in [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). No discovery changed. The [corrected pursuit forecast](theories/failed/buzz-peaks.md) missed the required improvement on both dates.*
