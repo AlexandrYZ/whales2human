@@ -358,6 +358,25 @@ def main():
         "separated_issued": len(separated), "first": averages(issued, first, 1),
         "first_on_two_mark_windows": averages([r for r in issued if len(r["follow"]) == 2], first, 1),
     }
+    coverage = {}
+    for day in TAG_DAYS.values():
+        rows = [item for item in ledger if item["date"] == day]
+        observed = {}
+        for horizon in (1, 2):
+            known = [item for item in rows if len(item.get("follow", [])) >= horizon]
+            count = 0
+            for item in known:
+                outsiders = set(item["roster"]).difference(item["anchor_roles"])
+                if any(r in outsiders for r in item["follow"][:horizon]):
+                    count += 1
+            observed[str(horizon)] = dict(windows=len(known), outsider=count)
+        coverage[day] = {
+            "issue": dict(Counter(item["issue"] for item in rows)),
+            "follow": dict(Counter(str(len(item["follow"])) + ":" + item["follow_status"]
+                                   for item in rows if item["issue"] == "issued")),
+            "observed": observed,
+        }
+    summary["coverage"] = coverage
     if opts.cases:
         archive = json.loads(opts.cases.read_text(encoding="utf-8"))
         for row in issued:

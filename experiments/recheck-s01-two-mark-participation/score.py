@@ -433,9 +433,11 @@ def analyze(records):
         comparison = summarize(issued, 2, two_base, placebo)
         if comparison["windows"]:
             control_gains.append(comparison["gain"])
-    movable = sum(record["b"] in two_base and len(record["follow"]) == 2
-                  and any(feature != record["partner"] for feature in record["controls"]) for record in issued)
-    control = {"movable": movable, "median": median(control_gains), "range": [min(control_gains), max(control_gains)]} if control_gains else {"movable": movable}
+    moved = [record for record in issued if any(feature != record["partner"] for feature in record["controls"])]
+    movable = sum(record["b"] in two_base and len(record["follow"]) == 2 for record in moved)
+    control = {"movable": movable, "issued_movable": len(moved)}
+    if control_gains:
+        control.update(median=median(control_gains), range=[min(control_gains), max(control_gains)])
     support = (primary["windows"] >= 60 and len(primary["dates"]) >= 4 and primary["outsider"] >= 15
                and any(day != "2015-03-02" and result["outsider"] for day, result in primary["dates"].items()))
     verdict = "insufficient_support"
@@ -453,7 +455,13 @@ def analyze(records):
     for date in DATES.values():
         refusals = Counter(r["issue"] for r in records if r["date"] == date)
         follow = Counter(f"{len(r['follow'])}:{r['follow_status']}" for r in issued if r["date"] == date)
-        by_day[date] = {"issue": refusals, "follow": follow}
+        observed = {}
+        for marks in (1, 2):
+            known = [r for r in issued if r["date"] == date and len(r["follow"]) >= marks]
+            outsiders = sum(bool(set(r["follow"][:marks]) & (set(r["roster"]) - set(r["anchor_roles"])))
+                            for r in known)
+            observed[str(marks)] = {"windows": len(known), "outsider": outsiders}
+        by_day[date] = {"issue": refusals, "follow": follow, "observed": observed}
     for record in issued:
         line = record["b"]
         for name, preds in (("two_base", two_base), ("two_partner", two_partner),
