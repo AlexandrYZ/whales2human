@@ -42,7 +42,7 @@ def select(margin):
                 counts['margin' if a else 'no_A'] += 1
                 continue
             x = [log(v) for v in prefix + [gap]] + [p['n'] >= 6]
-            group.append(dict(day=b['date'], row=b['row'], a=a['row'],
+            group.append(dict(group=(tag, rec), day=b['date'], row=b['row'], a=a['row'],
                               x=x, cue=int(a['n'] >= 6), y=int(b['n'] >= 6)))
         for i, case in enumerate(group):
             case['control'] = group[i-1]['cue']
@@ -84,9 +84,10 @@ def score(sample, omit=None):
     return avg[1]-avg[2]
 
 
-for margin in (0, .5):
-    cases = select(margin)
-    print(Counter((b['cue'], b['y']) for b in cases))
-    print('gain', score(cases))
-    for day in sorted({b['day'] for b in cases}):
-        print('without', day, score(cases, day))
+if __name__ == "__main__":
+    for margin in (0, .5):
+        cases = select(margin)
+        print(Counter((b['cue'], b['y']) for b in cases))
+        print('gain', score(cases))
+        for day in sorted({b['day'] for b in cases}):
+            print('without', day, score(cases, day))
