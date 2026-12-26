@@ -2624,6 +2624,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#2207](https://github.com/DenisSergeevitch/whales2human/pull/2207). No discovery changed. [T-2207](theories/failed/id-blockinfluence.md) Positive-pair ablation was post hoc and also changed scaling and weights.*
 
+2026-12-26 · @alitsvin · [#3172](https://github.com/DenisSergeevitch/whales2human/pull/3172) · No discovery changed. [T-2214](theories/failed/id-dualanchor.md) · [Gate audit](experiments/id-bandnull-anchor.md). Neither timing rule wins reliably. The mast screen leaves no unaffected pairs in T-2214 or T-1657.
+
 *Reviewed 2026-12-23 in [#2214](https://github.com/DenisSergeevitch/whales2human/pull/2214). No discovery changed. [T-2214](theories/failed/id-dualanchor.md) A tighter timing gate and normalized pairs reversed the ranking.*
 
 *Reviewed 2026-12-23 in [#2261](https://github.com/DenisSergeevitch/whales2human/pull/2261). No discovery changed. [T-2261](theories/failed/id-gapcontrols.md) Unmarked intervals may contain real clicks. Only one S04 date had both kinds of proposals.*
