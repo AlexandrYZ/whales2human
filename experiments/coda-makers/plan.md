@@ -20,8 +20,8 @@ the study back to draft. That was one look with one rule for codas. Here is the 
 
 ## The rows of clicks
 
-The rule and the lists are those of #3090 ([codas.py](https://github.com/sergey-nechaev/whales2human/blob/9183f6636eab/experiments/coda-hunters/codas.py),
-in words in [its plan](https://github.com/sergey-nechaev/whales2human/blob/9183f6636eab/experiments/coda-hunters/plan.md)): 5 to 14 clicks from one direction, gaps of 75 to
+The rule and the lists are those of #3090 ([codas.py](https://github.com/sergey-nechaev/whales2human/blob/9183f6636e0162574dcf8cdd0300be979df8fd15/experiments/coda-hunters/codas.py),
+in words in [its plan](https://github.com/sergey-nechaev/whales2human/blob/9183f6636e0162574dcf8cdd0300be979df8fd15/experiments/coda-hunters/plan.md)): 5 to 14 clicks from one direction, gaps of 75 to
 190 ms that are even but for the last ones, **the last gap the longest**, quiet before and after. It reads @lemonleks's table of
 clicks (T-2986, S2648R), not the sound. The same search on the same clicks in reversed time gives the rows that chance makes.
 
@@ -131,3 +131,13 @@ Blake Escarpment**, each marked as shown by its own pulses, by a neighbour (at m
 Whatever comes out: the page, every set with its numbers, and what it means for #3090 and #3099. A second program measures the spacing in another way, from
 the sound's own repetition instead of its spectrum. The other recordings, and other rules for codas, can be tested with
 the same program by anyone who holds the sound.
+
+## Notes after the score, 26 December 2026
+
+Nothing above this line was changed but the two links to the lists of #3090, which had led nowhere (@lemonleks saw it).
+
+- The table of clicks is made from the sound of SADEON and S-AEON. S2648R, named above, is another source and was not used.
+- The plan promises the list of all 186 rows at Blake Escarpment, but its own lists held 183. The other three lie in two recordings that we had opened to
+  check #3099. They were read after the score as the part `opened` and are in the list only, not in a test. All files together are 4.67 GB.
+- @lemonleks had wanted to look at this plan critically. We opened the test part four minutes after the plan was public, before the
+  [five points](https://github.com/DenisSergeevitch/whales2human/pull/3099#issuecomment-8082143636) came. We should have waited. What we did with them stands on the page, marked as after the score.

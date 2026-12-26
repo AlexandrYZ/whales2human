@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Do coda-like rows of clicks come from sperm whales? Looks for the row of pulses inside their clicks. Rules and limits stand in plan.md.
 
-  makers.py hear FOLDER [--split development|test] [--jobs 2] [--sound LOCAL]
+  makers.py hear FOLDER [--split development|test|opened] [--jobs 2] [--sound LOCAL]
                           reads the recordings of sound.csv and keeps only the clicks of sets.csv, one small file a recording in FOLDER.
                           They come from the open NOAA bucket (test: 4.2 GB), or from LOCAL if a file of that name lies there. Can be started again
   makers.py table FOLDER  measures the pulses of every set in FOLDER: results/sets.csv
   makers.py score         reads results/sets.csv, writes results/score.txt and results/blake.csv
   makers.py try           made-up clicks with and without pulses, to see what the measurement does
+
+--lists MINE reads sets.csv and sound.csv from the folder MINE and writes to MINE/results: for rows of clicks of your own (hear and table).
 
 score needs numpy and scipy, the others also soundfile and numba. The pulses are measured by adeon/length.py of @abarsegov, unchanged."""
 import argparse, base64, collections, csv, datetime as dt, hashlib, io, itertools, multiprocessing, os, pathlib, sys
@@ -173,8 +175,8 @@ def attempt(a):
 
 
 if __name__ == "__main__":
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); q = p.add_subparsers(dest="what", required=True)
-    h = q.add_parser("hear"); h.add_argument("folder", type=pathlib.Path); h.add_argument("--split", default="test", choices=("development", "test")); h.add_argument("--jobs", type=int, default=2); h.add_argument("--sound")
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("--lists", type=pathlib.Path, default=HERE, help=argparse.SUPPRESS); q = p.add_subparsers(dest="what", required=True)
+    h = q.add_parser("hear"); h.add_argument("folder", type=pathlib.Path); h.add_argument("--split", default="test", choices=("development", "test", "opened")); h.add_argument("--jobs", type=int, default=2); h.add_argument("--sound")
     q.add_parser("table").add_argument("folder", type=pathlib.Path); q.add_parser("score"); q.add_parser("try"); a = p.parse_args()
     if a.what != "score" and length is None: sys.exit(f"{a.what} needs adeon/length.py and what it imports: {WHY}")
     {"hear": hear, "table": table, "score": score, "try": attempt}[a.what](a)
