@@ -46,6 +46,8 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 [T-3207 · Adjacent gaps across paired coda views](../theories/current/interior-gap-covariance.md#replay-and-evidence-limits) · [Frozen plan](recheck-interior-gap-covariance/plan.md). Two replays reconstruct 243 links and compare the negative difference covariance against within-section rotations.
 
+[T-3208 · Stereo spectral tilt across marked clicks](../theories/current/stereo-tilt-locality.md#coverage-and-replay) · [Frozen plan](recheck-s07-interchannel-spectral-tilt-locality/plan.md). Replay and independently recount 836 matched next-click targets from 219 pinned S07 WAVs and S19A annotations.
+
 [T-2256 · Search-click phase after a coda](../theories/current/coda-search-phase.md#replay) · [Frozen plan](recheck-coda-search-phase/plan.md). Rebuild the four spent Hawaiian click tables from pinned blobs. Expect 26 eligible opportunities, one matched shift and zero scorable interrupted pairs.
 
 [T-1443 · Three-way wearer-form audit](recheck-wearer-repertoire/README.md) · [Frozen plan](recheck-wearer-repertoire/plan.md) · Reconstruct the original 145 corrected returns and the only eligible three-way comparison with two standard-library replays.
