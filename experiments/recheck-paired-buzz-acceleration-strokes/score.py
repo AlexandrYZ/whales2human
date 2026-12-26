@@ -318,5 +318,10 @@ if __name__ == "__main__":
     output = analyze(versions, dropped)
     destination.write_text(json.dumps(output, allow_nan=False) + "\n", encoding="utf-8")
     for version, result in output["versions"].items():
-        print(version, json.dumps(result["summary"], allow_nan=False))
-    print("repair comparisons", json.dumps(output["comparisons"], allow_nan=False))
+        measures = result["summary"]
+        for cohort in ("primary", "all_windows", "timing_common_after", "timing_common_before"):
+            row = measures[cohort]
+            print(version, cohort, "n =", row["n"], "MAE =", row["mae"])
+    for version, comparison in output["comparisons"].items():
+        print(version, "principal windows lost / gained:", comparison["lost_primary"], comparison["gained_primary"],
+              "issued cue changes / sign flips:", comparison["changed_cue"], comparison["flipped_cue_sign"])

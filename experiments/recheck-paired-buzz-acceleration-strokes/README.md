@@ -16,7 +16,7 @@ On 398 opportunities with coverage before and after the feeding series, adding o
 
 ## Missing marks and follow-up
 
-Of 8,774 candidate boundaries in the primary exclusion release, 2,300 failed recipient history, 3,089 failed donor history or lead, and 1,673 failed depth. Of 1,712 issued forecasts, 20 lacked follow-up and 1,692 had measured outcomes. Applying the main cue criterion left 537. The twelve dive locators reproduced the removal of 487 baseline rows. The repair based on the published vector-plot alignment independently recovered the two published totals of 140 and 117 missing minutes. [Missing-mark audit](https://github.com/DenisSergeevitch/whales2human/pull/2964)
+Of 8,774 candidate boundaries in the primary exclusion release, 2,300 failed recipient history, 3,089 failed donor history or lead, and 1,673 failed depth. Of 1,712 issued forecasts, 20 lacked follow-up and 1,692 had measured outcomes. Applying the main cue criterion left 537. The twelve dive locators reproduced the removal of 487 baseline rows. The repair based on the published vector-plot alignment reproduced the two published totals of 140 and 117 missing minutes. [Missing-mark audit](https://github.com/DenisSergeevitch/whales2human/pull/2964)
 
 | Flags and coverage | Principal windows | Recipient history | Joint history | Add feeding order |
 | --- | ---: | ---: | ---: | ---: |
