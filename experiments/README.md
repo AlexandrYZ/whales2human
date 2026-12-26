@@ -59919,3 +59919,7 @@ python3 -I experiments/tail_views_posthoc.py --s01 "$S01" --s19a "$S19A"
 
 Under a minute each. Expect `linked call pairs: 77` and `verdict: NO VERDICT` on the held dates, 377 pairs on development and `sum over the three dates: 88` from the checks. The frozen program joins the caller label on REC and TsTo and loses 176 of the 679 held rows. Take its wearer counts from the checks. Fixed seed, no manual step.
 
+## Coda type and activity near the surface
+
+[Replay and commands](arrive-leave/README.md) · [Plan](arrive-leave/plan.md) · [Result page](../theories/failed/surface-activity-type.md). Reuses S19A (all tags, own codas) and S06 through `tools/s06.py` (`faults,end`). Development: Unit A (in practice sw061b, 2 March 2015). Test: units F, J, S, U. Expected: gate p 0.1574 for `10i`, not found, and in `posthoc.txt` that 0 of 15 is a perfect split that could not pass (part 3), and how many codas would have (part 10).
+
