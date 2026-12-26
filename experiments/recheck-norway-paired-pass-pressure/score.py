@@ -416,9 +416,28 @@ def show(panels, summaries):
         print()
         if name == "primary":
             mo = summary["models"]
+            gains = {}
             for group in mo["D"]["groups"]:
                 print(group, *(f"{label}={metrics['groups'][group]:.6f}"
                                for label, metrics in mo.items()))
+                gains[group] = mo["D"]["groups"][group] - mo["D+A"]["groups"][group]
+            if len(gains) > 1:
+                for group in gains:
+                    without = mean(value for key, value in gains.items() if key != group)
+                    print(f"Without {group}: gain {without:+.6f} m")
+            affected = summary["case_losses"]
+            pairs = list(zip(affected["D"], affected["D+A"]))
+            print("Added mark", sum(before > after for before, after in pairs), "better,",
+                  sum(before < after for before, after in pairs), "worse,",
+                  sum(before == after for before, after in pairs), "tied")
+
+    common = set(summaries["common_0"]["keys"])
+    nominal = {r["key"]: r for r in panels["pair_0"] if r["key"] in common}
+    for shift in (-200, 200):
+        comparable = [r for r in panels[f"pair_{shift}"] if r["key"] in common]
+        changed_rows = sum(r["a_cue"] != nominal[r["key"]]["a_cue"] for r in comparable)
+        changed_marks = sum(r["mark"] != nominal[r["key"]]["mark"] for r in comparable)
+        print(f"{shift / 10:+g} s: {changed_rows} A cue rows and {changed_marks} marks changed")
 
 
 def arguments():
