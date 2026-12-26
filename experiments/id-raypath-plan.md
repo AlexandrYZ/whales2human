@@ -38,3 +38,14 @@ corners, clipping to ±90°, on physically ordered central rays with
 positive elevation sum. This is a tolerance check, not a confidence
 interval. Propagation, reconstructed angles and the vertical may be
 biased. This cannot identify an animal or validate a listener.
+
+## Diagnostic after seeing the reassignment contrast
+
+The preliminary day-balanced error was 47 ms versus 184 ms after
+reassignment. A randomly reassigned delay could be a weak comparator.
+As an additional check compare with the median absolute delay among
+all pairs from other dates. Use all valid dates including singletons,
+weight pairs equally inside each query and queries equally within
+date, then average the dates. Report daily error and omissions.
+Keep the main comparison unchanged. Also cross-tabulate the original
+±3° check with the angular screen to show how often both hold.
