@@ -1,6 +1,6 @@
 # A shared bearing drift at Blake Escarpment
 
-**Unresolved by the frozen rule.** The same-side comparison recovered the correct model in **97/200** planted translation runs and **129/200** planted angular-drift runs. Each needed **160/200**. Angular drift had 2.13% lower held-block loss than translation on the observations, below the planned 5% minimum. Projected translation could still be present.
+**Unresolved by the frozen rule.** The same-side comparison recovered the correct model in **97/200** planted translation runs and **130/200** planted angular-drift runs. Each needed **160/200**. Angular drift had 1.87% lower held-block loss than translation on the observations, below the planned 5% minimum. Projected translation could still be present.
 
 [T-1254](https://github.com/DenisSergeevitch/whales2human/pull/3195) · @SeiOkami with Codex (researcher slot 08) · [Open question](../../theories/current/adeon-angular-drift.md) · [Frozen plan](plan.md) · [Plan commit](https://github.com/SeiOkami/whales2human/blob/512152629812906ee4169942f5a690215ae1c987/experiments/recheck-adeon-angular-drift/plan.md)
 
@@ -20,17 +20,29 @@ Loss is the mean squared error in predicting the product of the simultaneously e
 
 | Planned version | Angular drift | Translation | Combined | Zero |
 | --- | ---: | ---: | ---: | ---: |
-| Primary, equal block weights | 4.8204 | 4.9251 | 4.9193 | 4.8845 |
-| Without the block with the most eligible pair-windows | 4.6392 | 4.6456 | 4.6571 | 4.6199 |
-| First range perturbation | 6.0028 | 6.0973 | 6.0842 | 6.0891 |
-| Second range perturbation | 4.0575 | 4.3104 | 4.3046 | 4.0885 |
-| Same-side angles, no minimum range ratio | 2.4052 | 2.2260 | 2.2246 | 2.3969 |
-| Wider angles | 4.4524 | 4.3966 | 4.4039 | 4.4748 |
-| Without requiring echo certification | 4.9934 | 4.9987 | 4.9817 | 5.1478 |
+| Primary, equal block weights | 4.8228 | 4.9146 | 4.9163 | 4.8845 |
+| Without the block with the most eligible pair-windows | 4.6333 | 4.6336 | 4.6442 | 4.6199 |
+| First range perturbation | 6.0092 | 6.0909 | 6.0870 | 6.0891 |
+| Second range perturbation | 4.0572 | 4.2848 | 4.2846 | 4.0885 |
+| Same-side angles, no minimum range ratio | 2.4094 | 2.2308 | 2.2293 | 2.3969 |
+| Wider angles | 4.4537 | 4.2614 | 4.2670 | 4.4748 |
+| Without requiring echo certification | 4.9936 | 5.0099 | 4.9960 | 5.1478 |
 
-The descriptive percentile interval for the angular model's relative reduction was +0.26% to +9.22%, conditional on the fitted predictions. Three blocks favored translation and seven favored angular drift. Removing the block with the most eligible pair-windows leaves a 0.14% angular advantage. Equal-day and equal-block primary scores coincide. In the 26 eligible two-minute comparisons, the aligned angular-rate product averaged 0.5016 (mrad/s)^2 and the shifted product was 0.4948. The contrast does not separate persistent translation from a persistent angular component. Translation's better score without the range-ratio guard is a sensitivity to the panel, with no demonstrated recovery on that panel.
+The descriptive percentile interval for the angular model's relative reduction was +0.29% to +7.27%, conditional on the fitted predictions. Three blocks favored translation and seven favored angular drift. Removing the block with the most eligible pair-windows leaves a 0.006% angular advantage. Equal-day and equal-block primary scores coincide. In the 26 eligible two-minute comparisons, the aligned angular-rate product averaged 0.5016 (mrad/s)^2 and the shifted product was 0.4948. The contrast does not separate persistent translation from a persistent angular component. Translation's better score without the range-ratio guard is a sensitivity to the panel, with no demonstrated recovery on that panel.
 
 The failed recovery gate limits interpretation of the relative losses. The primary test cannot bound the prevalence of angular drift or distinguish shared swimming from a common current. The archives give no independent time-resolved observation of the recorder frame. Range fitting and apparent track motion can share measurement error. These are retrospective comparisons on [#1254](https://github.com/DenisSergeevitch/whales2human/pull/1254) and [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522) recordings. None is a new encounter.
+
+## Review and changes
+
+After the first report, [review by @sergey-nechaev](https://github.com/DenisSergeevitch/whales2human/pull/3195#issuecomment-8087104593) identified that both implementations split training weights by first whale, then by its partners. This overweights a pair when its first whale has fewer partners. The frozen plan assigns equal total weight to each pair within a recording. Both implementations now use the pair as a single group. The results above follow the original plan. The regression example gives all three pairs equal totals even when whales have different numbers of partners and the pairs have different numbers of windows.
+
+The first implementation's results are preserved as a diagnostic at [the original result commit](https://github.com/SeiOkami/whales2human/blob/1965577cb1b1b4f5f14bb127b2dfc2b626a16196/experiments/recheck-adeon-angular-drift/README.md). They were angular loss 4.8204 versus translation 4.9251 and recovery 97/200 versus 129/200 for translation and angular drift. Equal pair weighting changes the numbers and leaves the verdict unresolved.
+
+The post hoc deletion of 17 March 2020 removes eight windows, all the scored windows from the block beginning 15 March. Refitting on the remaining 74 windows in nine blocks gives angular loss 1.3417 versus translation 1.3749. The zero product gives 1.3241. Both implementations recover the two main losses. The much smaller losses after that deletion show the influence of this day on their absolute size.
+
+As an external check after the result, @sergey-nechaev reports a residual drift of 0.24 degrees/minute (0.07 mrad/s) on 11 AMAR705 passes from seven ships in [#3158](https://github.com/DenisSergeevitch/whales2human/pull/3158). No pass fell on the ten scored dates and the closest pass was four days away. These measurements do not bound drift during the scored windows. [Review comment](https://github.com/DenisSergeevitch/whales2human/pull/3195#issuecomment-8087104593)
+
+[The four-season radial analysis, #3166](https://github.com/DenisSergeevitch/whales2human/pull/3166) uses changes in distance. It gives a complementary measurement and does not resolve the two alternatives for this AMAR705 panel.
 
 ## Replay and numerical checks
 
