@@ -1,12 +1,11 @@
-// Exhaustive prefix index for seven matched marks. Input lists are sorted.
+// Exhaustive bitset index for seven matched marks. Input lists are sorted.
 #include <algorithm>
 #include <vector>
 #include <cstdio>
+#include <cstdint>
+#include <cmath>
 using namespace std;
 
-struct Prefix { int j,k,l,next; };
-constexpr int stride=612;
-int bin(double v) { return int(v*100); }
 bool extend(double u,double v,double &lo,double &hi) {
     lo=max(lo,(v-u-.002)/u);
     hi=min(hi,(v-u+.002)/u);
@@ -29,17 +28,18 @@ int main() {
     if(scanf("%d%d",&m,&n)!=2) return 1;
     vector<double> y(n);
     for(double &v:y) if(scanf("%lf",&v)!=1) return 1;
-    vector<int> heads(stride*stride,-1);
-    vector<Prefix> index;
-    // At most one of the first three gaps can be omitted. Hence
-    // elapsed bounds 4 and 6 s before allowing slope and jitter.
+    // Each bit represents a possible target origin. Invert all elapsed
+    // times to the superset of compatible source milliseconds. Allow
+    // an extra bin on each side so roundoff cannot exclude a boundary.
+    const int words=(n+63)/64;
+    vector<uint64_t> masks(14002*words,0);
     for(int j=0;j<n;j++)
-        for(int k=j+1;k<n && y[k]-y[j]<4.01;k++)
-            for(int l=k+1;l<n && y[l]-y[j]<6.01;l++) {
-                int key=bin(y[k]-y[j])*stride+bin(y[l]-y[j]);
-                index.push_back({j,k,l,heads[key]});
-                heads[key]=int(index.size())-1;
-            }
+        for(int k=j+1;k<n && y[k]-y[j]<14.02;k++) {
+            double v=y[k]-y[j];
+            int a=max(0,int(floor(1000*(v-.002)/1.001))-1);
+            int b=min(14001,int(floor(1000*(v+.002)/.999))+1);
+            for(int t=a;t<=b;t++) masks[t*words+j/64]|=uint64_t(1)<<(j%64);
+        }
     for(int r=0;r<m;r++) {
         int i;
         double elapsed[7];
@@ -48,17 +48,18 @@ int main() {
         for(int skip=0;skip<6;skip++) {
             double u[6];
             for(int h=0;h<6;h++) u[h]=elapsed[h+(h>=skip)];
-            // Both prefix tolerances are below one 10 ms bin.
-            for(int a=bin(u[0])-1;a<=bin(u[0])+1;a++)
-                for(int b=bin(u[1])-1;b<=bin(u[1])+1;b++)
-                    for(int t=heads[a*stride+b];t!=-1;t=index[t].next) {
-                        auto [j,k,l,next]=index[t];
-                        double lo=-.001,hi=.001;
-                        if(extend(u[0],y[k]-y[j],lo,hi) &&
-                           extend(u[1],y[l]-y[j],lo,hi) &&
-                           finish(u,2,y.data()+l+1,y.data()+n,y[j],lo,hi))
-                            printf("%d %d\n",i,j);
-                    }
+            const uint64_t *bits[6];
+            for(int h=0;h<6;h++) bits[h]=masks.data()+int(1000*u[h])*words;
+            for(int w=0;w<words;w++) {
+                uint64_t candidates=bits[0][w]&bits[1][w]&bits[2][w]&
+                                    bits[3][w]&bits[4][w]&bits[5][w];
+                while(candidates) {
+                    int j=w*64+__builtin_ctzll(candidates);
+                    candidates &= candidates-1;
+                    if(finish(u,0,y.data()+j+1,y.data()+n,y[j],-.001,.001))
+                        printf("%d %d\n",i,j);
+                }
+            }
         }
     }
 }
