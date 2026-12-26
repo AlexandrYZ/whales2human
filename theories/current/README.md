@@ -17,6 +17,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-3325 · Can any displacement fit all BLE contrasts?](ble-common-vector.md) · @eugeneasib · [#3325](https://github.com/DenisSergeevitch/whales2human/pull/3325). No single deletion works across 60 file pairs or nine dates. After removing the known pair, the 139 remaining contrasts still require 121.59 m more tolerance on each side. Inspect the three binding minutes with independent clocks and path assignments.
+
 [T-2862 · Shared starts and incomplete coverage](shared-start-bounds.md) checks the limits of the click catalogue. Synchronized audio on both occupied tags through the descent is needed to tell which whale started.
 
 [T-3020 · Does the tag wearer start when the next click is overdue?](overdue-entry.md) had eight starts across 249 opportunities. Documented coverage and positively bracketed starts on separate tags would resolve the timing test.
