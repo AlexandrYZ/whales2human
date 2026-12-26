@@ -57029,7 +57029,7 @@ equally gives +0.431. Neither interval excludes zero.
 
 ## T-3112 · A neighbour falls silent
 
-[Result](../theories/failed/silent-neighbour.md) · [plan](silent-neighbour/plan.md) · [program](silent-neighbour/silent.py) · [second program](silent-neighbour/second.py) · [what a silence means on tags](silent-neighbour/tags.py) · [looks after the score](silent-neighbour/after.py) · [recordings left out](silent-neighbour/left-out.csv) · [recordings scored before by others](silent-neighbour/seen.csv) · [silences whose sound we looked at](silent-neighbour/results/loudest.csv) · [outputs](silent-neighbour/results)
+[Result](../theories/failed/silent-neighbour.md) · [plan](silent-neighbour/plan.md) · [program](silent-neighbour/silent.py) · [second program](silent-neighbour/second.py) · [what it can find, corrected](silent-neighbour/power.py) · [what a silence means on tags](silent-neighbour/tags.py) · [looks after the score](silent-neighbour/after.py) · [recordings left out](silent-neighbour/left-out.csv) · [recordings scored before by others](silent-neighbour/seen.csv) · [silences whose sound we looked at](silent-neighbour/results/loudest.csv) · [outputs](silent-neighbour/results)
 
 Python 3 with numpy, scipy and duckdb. The first command downloads the tables of [#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986) into a folder of yours, about 820 MB, and checks them against [inputs.csv](silent-neighbour/inputs.csv). Without `--keep` it removes the large ones again, but the second program needs them. `clall.txt` is the click list of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales).
 
@@ -57040,8 +57040,9 @@ python3 $E/silent.py gate $D tested
 python3 $E/silent.py score $D tested --weeks $D/weeks.csv
 python3 $E/second.py $D $D/second tested
 python3 $E/second.py --sum $D/second
+python3 $E/power.py $D
 python3 $E/after.py $D
 python3 $E/tags.py clall.txt $D
 ```
 
-The download takes a minute or two, everything else under half a minute each. Expect `any silence       2109 listeners, 153 weeks: +0.0128 (95% -0.0173 to +0.0429), p 0.339`.
+The download takes a minute or two, `power.py` about three minutes with six processes, everything else under half a minute each. Expect `any silence       2109 listeners, 153 weeks: +0.0128 (95% -0.0173 to +0.0429), p 0.339`, and from `power.py` [this](silent-neighbour/results/power.txt), `any silence       kept to the end      0%: 1  2%: 9  4%: 25  6%: 61  8%: 85  10%: 96  15%: 100   adds 0.57`. What `silent.py gate` and the second part of `after.py` say about planted turns [is too good](../theories/failed/silent-neighbour.md#what-the-first-version-got-wrong).

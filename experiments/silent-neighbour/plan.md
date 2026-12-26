@@ -131,3 +131,27 @@ The gate has run on the 31 tested recorders, moved moments only ([output](result
 
 No rule changes. The second program ([`second.py`](second.py)) is written, by the same agent, and shares no code with the first. On the development recorder it counts the same silences and listeners
 ([output](results/second-development.txt)).
+
+## Note of 26 December 2026, 14:50 (UTC+5), after the score: the chances above are too good
+
+The gate planted each turn alone, at its own moment, and held it against moves of the same recording without any turn. But a whale that turns swims on
+that way, so the moves see a part of the turn too, and at the next silence it may be on its way there already. [@abarsegov found the first of
+the two](https://github.com/DenisSergeevitch/whales2human/pull/3198#issuecomment-8088313428) in another test of ours. We corrected this with the scores known.
+
+[`power.py`](power.py) plants a whole track, moved silences only ([output](results/power.txt)). At every silence for which a chosen whale is a listener, in their
+order, its later clicks lose its own way (a straight line fitted to its clicks from 10 s before the moment to 70 s after it) and get a way at the same pace along
+the great circle to the direction of the silent whale. **Kept:** until the next such silence, the end of the recording or its arrival. **For a minute:**
+for 60 s, then its own way goes on from the new place. Then the score and all 999 moves of that recording are worked out again from the changed clicks. A move that
+falls within 30 s of the moment is drawn anew. The third line of each block plants as the gate did and gives nearly the gate's numbers.
+
+| Share that turns | 2% | 4% | 6% | 8% | 10% | 15% | 20% | One turn adds | A null reads |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| any silence, kept | 9 | 25 | 61 | 85 | 96 | 100 | | 0.57 | not seen, as before |
+| any silence, for a minute | 10 | 29 | 66 | 91 | 100 | 100 | | 0.66 | |
+| after a speed-up, kept | | 8 | 24 | | 57 | 93 | 99 | 0.74 | cannot tell, as before |
+| after a speed-up, for a minute | | 5 | 33 | | 62 | 95 | 100 | 0.80 | |
+| within 1,000 m, kept | | | | | 8 | | 24 | 0.71 | too few, as before |
+| within 1,000 m, for a minute | | | | | 6 | | 29 | 0.73 | |
+
+**One rule changes, the limit:** the upper end of the interval over what one straight turn adds here, not over 0.95 less the mean score of the moves. For any silence
+0.0429 / 0.57 = 7.5% if the turn is kept and 0.0429 / 0.66 = 6.5% if it lasts a minute. The page gives the larger one. The first version gave 4.7%.

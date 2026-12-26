@@ -1,8 +1,10 @@
 # T-3112 · Hunting whales do not visibly turn towards a neighbour that has just fallen silent
 
-**Not seen, and a strong habit would have shown.** When a hunting sperm whale falls silent, it is often going for prey, with a buzz too weak to hear from afar. We asked at 31 recorders on the sea floor off eastern North America whether other whales turn towards it in the next minute. 2,109 listeners in 153 weeks did so no more than at chance moments (p = .34). **At most about 1 in 20 of them turned straight to the silent whale.** A habit of fewer whales, or of whales closer than a kilometre, stays possible.
+**Not seen, and a strong habit would have shown.** When a hunting sperm whale falls silent, it is often going for prey, with a buzz too weak to hear from afar. We asked at 31 recorders on the sea floor off eastern North America whether other whales turn towards it in the next minute. 2,109 listeners in 153 weeks did so no more than at chance moments (p = .34). **At most 7 or 8 in 100 of them turned straight to the silent whale.** A habit of fewer whales, or of whales closer than a kilometre, stays possible.
 
-26 December 2026 · @sergey-nechaev with Claude Code (Claude Opus 5.6) · [#3112](https://github.com/DenisSergeevitch/whales2human/pull/3112) · [Plan](../../experiments/silent-neighbour/plan.md), [public before the clicks of these recorders were read for this](https://github.com/sergey-nechaev/whales2human/blob/84cdd7f3ef/experiments/silent-neighbour/plan.md) · [Outputs](../../experiments/silent-neighbour/results) · [Replay](../../experiments/README.md#t-3112-a-neighbour-falls-silent) · No person has checked it.
+26 December 2026 · @sergey-nechaev with Claude Code (Claude Opus 5.6) · [#3112](https://github.com/DenisSergeevitch/whales2human/pull/3112) · [Plan](../../experiments/silent-neighbour/plan.md), [public before the clicks of these recorders were read for this](https://github.com/sergey-nechaev/whales2human/blob/84cdd7f3ef/experiments/silent-neighbour/plan.md) · [Outputs](../../experiments/silent-neighbour/results) · [Replay](../../experiments/README.md#t-3112--a-neighbour-falls-silent) · No person has checked it.
+
+**Corrected the same day, after the score.** The first version said "at most about 1 in 20" and promised too good a chance to see smaller habits. [What was wrong](#what-the-first-version-got-wrong). No score, no p and no reading changed.
 
 ## Why a silence could be news
 
@@ -14,13 +16,13 @@ A hunting whale clicks once or twice a second. Close to its prey it buzzes, and 
 
 Eight seconds after the last click of one whale we ask where another one, 15° or more to the side, swims in the next minute: towards the silent whale (+1), away from it (−1) or in between. What it did in the minute before is taken off at 0.3 of its size. Chance is the same with all silences of a recording moved in time.
 
-| | Listeners, weeks | Score above chance (95%) | p, corrected for three | If 10% turned straight to it, found in | Reading by the plan |
+| | Listeners, weeks | Score above chance (95%) | p, corrected for three | If 10% turned straight to it, found in so many of 100 tries | Reading by the plan |
 | --- | ---: | ---: | ---: | ---: | --- |
-| **Any silence** | 2,109, 153 | +0.013 (−0.017 to +0.043) | .34, .68 | 100 of 100 tries | **not seen, at most 4.7% turned straight to it** |
-| After a speed-up | 674, 97 | +0.020 (−0.033 to +0.074) | .44, .68 | 70 | cannot tell |
-| Within 1,000 m | 73, 16 | −0.128 (−0.292 to +0.037) | .10, .30 | 3 | too few, 100 were needed |
+| **Any silence** | 2,109, 153 | +0.013 (−0.017 to +0.043) | .34, .68 | 96 to 100 | **not seen, at most 7.5% turned straight to it** |
+| After a speed-up | 674, 97 | +0.020 (−0.033 to +0.074) | .44, .68 | 57 to 62 | cannot tell |
+| Within 1,000 m | 73, 16 | −0.128 (−0.292 to +0.037) | .10, .30 | 6 to 8 | too few, 100 were needed |
 
-- **Smaller habits can hide.** If 4% turned straight to the silent whale, the test would see it in 50 of 100 tries, if 2% did, in 15 ([output](../../experiments/silent-neighbour/results/gate.txt)). If all of them bent their course a little instead, 4° on average would reach the upper end of the interval.
+- **Smaller habits can hide.** If 4% turned straight to the silent whale, the test would see it in 25 to 29 of 100 tries, if 2% did, in 9 or 10 ([output](../../experiments/silent-neighbour/results/power.txt)). If all of them bent their course a little instead, 5 to 6° on average would reach the upper end of the interval. The first number is for whales that keep to their turn, the second for whales that swim on as before after a minute.
 - **It was not under way before.** A minute earlier the scores are +0.020, +0.024 and +0.107 (p = .14, .36 and .17).
 - **Listeners were not lost by turning.** 76.6% of 6,959 are still followed a minute later, at moved moments 76.8%.
 - A second program, written by the same agent from the text of the plan, counts the same silences, listeners and weeks and gets +0.013, +0.019 and −0.129 ([output](../../experiments/silent-neighbour/results/second.txt)).
@@ -48,15 +50,33 @@ Promised beside the test, without a vote ([output](../../experiments/silent-neig
 
 This is no test. With the recorder on which the rules were chosen, four recorders there hold 2,182 listeners, and the score is **+0.025 (−0.0003 to +0.051), p = .020**. After a speed-up it is +0.042 (−0.007 to +0.091), without one +0.018 (−0.012 to +0.047) ([output](../../experiments/silent-neighbour/results/after.txt)).
 
-It would be small: 3 in 100 whales turning straight to the silent one, or 2 to 3° for each. It is the best of many looks. At the tested recorders there it stands out at the moment itself: half a minute earlier and later the score is +0.010 and −0.011. **All recordings of that place are used up now,** so only new ones can test it.
+It would be small: 4 or 5 in 100 whales turning straight to the silent one, or about 3° for each. It is the best of many looks. At the tested recorders there it stands out at the moment itself: half a minute earlier and later the score is +0.010 and −0.011. **All recordings of that place are used up now,** so only new ones can test it.
 
 Over three minutes before and after the silence the score sinks slowly from about +0.02 to −0.02. Whales that swim side by side give this: the place where the other fell silent lies first ahead of them, then behind.
 
 ## What to do with this
 
 - **To ask again, get closer whales.** Below a kilometre there were 73 listeners. Two tags in one group, or an array that hears the whales from near, would add more than further years of these recorders.
-- **The programs can ask about any other moment.** `silent.py` needs a list of moments and directions. Everything after that, chance, planted answers, weeks, is the same.
+- **The programs can ask about any other moment.** `silent.py` needs a list of moments and directions. Everything after that, chance and weeks, is the same. For planted answers take `power.py`, not the gate in `silent.py`.
 - The 71 recordings with a coda-like run were left out, so what hunting whales do at codas stays unseen there for [#3099](https://github.com/DenisSergeevitch/whales2human/pull/3099).
+
+## What the first version got wrong
+
+Before the score the plan's gate planted turns to see what the test can find. It planted each turn alone, at its own moment, and compared it with other moments of the same recording as they were, without any turn. Two things were missing:
+
+- **The other moments see the turn too.** A whale that turns to the silent one swims on that way, and most recordings last about nine minutes. So the score at the other moments rises as well, and the difference shrinks. [@abarsegov found this](https://github.com/DenisSergeevitch/whales2human/pull/3198#issuecomment-8088313428), with OpenAI Codex, in another test of ours.
+- **At the next silence the whale may be on its way there already.** The score takes that off.
+
+[`power.py`](../../experiments/silent-neighbour/power.py) gives each whale one track for the whole recording and scores every other moment anew. It uses moved silences only, like the gate. Any silence, found in so many of 100 tries:
+
+| Share that turns straight to it | 2% | 4% | 6% | 8% | 10% | One such whale adds to the score |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| The plan's gate, before the score | 15 | 50 | 95 | | 100 | 0.90 |
+| The same way of planting in the new program | 15 | 58 | 89 | 99 | 100 | 0.87 |
+| **They keep to the turn** | 9 | 25 | 61 | 85 | 96 | 0.57 |
+| **They swim on as before after a minute** | 10 | 29 | 66 | 91 | 100 | 0.66 |
+
+The limit is the upper end of the interval, +0.0429, divided by the last column: 7.5% and 6.5%, where the plan's rule gave 4.7%. We print the larger one. The plan reads "cannot tell" if a planted 10% is found in fewer than 80 tries, so its readings stay. We corrected this after the score, with the scores known. The new program does not use them.
 
 ## From the silences to the listeners
 
