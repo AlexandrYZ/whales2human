@@ -86,7 +86,10 @@ def fraction(x, t, smooth=False):
          if smooth else np.maximum(v, 0))
     weight = (q * h).sum(-1) / (q @ q)
     assert np.all((weight >= -1e-9) & (weight <= 1 + 1e-9))
-    return np.clip(weight, 0, 1)
+    # Exact endpoint classes when all centres are on the same side of the cue.
+    # The dot product alone can represent a value of exactly one as 1 - 1e-15.
+    edge = 30 if smooth else 0
+    return np.where(t <= x[0]-edge, 1., np.where(t >= x[-1]+edge, 0., np.clip(weight, 0, 1)))
 
 
 def fit(x, y):
@@ -113,7 +116,7 @@ def assemble(data):
         for i, d in enumerate(rows(data / f'{year}-drifts.csv'), 2):
             name = d['recording']
             D[name].append((i, d))
-            pool.append((minute(name), float(d['bearing']), float(d['z'])))
+            pool.append((minute(name), float(d['bearing']), float(d['z']), year, i))
         for p in rows(data / f'{table}-tracks.csv.gz'):
             name = p['recording']
             if int(p['tilt']) == 0 and name.startswith(station):

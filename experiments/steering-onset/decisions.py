@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import sys
+sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import audit as a
 import numpy as np
@@ -116,8 +117,8 @@ class RefittedDonors:
         self.base_num, self.base_den = z @ side, abs(z).sum(axis=1)
         first = {c.key: c for c in cases}
         minute = np.array([a.minute(first[k].name) for k in keys])
-        offset = int((pool[:, 0] < a.minute('AMAR370.20240401T000000Z')).sum())
-        rows = np.array([first[k].drift-2 + (offset if first[k].year==2024 else 0) for k in keys])
+        lookup = {(int(year), int(line)): i for i, (year, line) in enumerate(pool[:, 3:5])}
+        rows = np.array([lookup[first[k].year, first[k].drift] for k in keys])
         assert len(set(rows)) == len(keys) and np.array_equal(pool[rows,0], minute)
         assert np.array_equal(pool[rows,1], [first[k].bearing for k in keys])
         self.z = pool[rows,2]
