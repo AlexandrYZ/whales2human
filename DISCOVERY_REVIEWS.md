@@ -1744,8 +1744,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1446](https://github.com/DenisSergeevitch/whales2human/pull/1446). No discovery changed. [T-1446](theories/failed/id-margin.md) The measurement screen did not improve label selection.*
 
-*Reviewed 2026-12-23 in [#2333](https://github.com/DenisSergeevitch/whales2human/pull/2333). No discovery changed. [T-2333](theories/failed/id-fourblind.md) Only 5722 supplied later 4D returns. Shape got 16/28 of its issued return choices right versus 28/28 by prior frequency.*
-
 *Reviewed 2026-12-22 in [#1201](https://github.com/DenisSergeevitch/whales2human/pull/1201). No discovery changed. [T-1201](theories/failed/id-verification.md) The robustness test failed.*
 
 *2026-12-22 · @Nafarion · [#1275](https://github.com/DenisSergeevitch/whales2human/pull/1275). No discovery changed. [Caller by type](theories/current/caller-by-type.md) favored 5R1 over 1+1+3, but matching historical age and unit erased the gain over guessing. Reused catalogue IDs cannot establish listener recognition.*
@@ -1773,6 +1771,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#1054](https://github.com/DenisSergeevitch/whales2human/pull/1054). No discovery changed. [T-1054 · F and U](theories/failed/fusion-across-years.md) missed all three historical unit controls. The 2019 group labels cannot test individual responses or the existing fourth-click forecast.*
 
 *Reviewed 2026-12-21 in [#1056](https://github.com/DenisSergeevitch/whales2human/pull/1056). No discovery changed. In [remote shortage](theories/current/remote-shortage.md), T-465's own-cycle shortage was scored on the CETI 2022–23 remote recordings, with listeners told apart by pulse interval. They are a separate collection from the same Dominica population (units A, R and F&U per [S120](SOURCES.md#s120-dominica-pulse-intervals)). Under the frozen rule it is supported (hazard ratio 0.44, encounter jackknife 0.23–0.83), but fragile (post hoc). It is sensitive to missed quick codas (HR 0.60–0.61, interval includes 1), to listeners with overlapping own codas (0.59, 0.32–1.08) and to one recording day ([checks after an internal review](theories/current/remote-shortage.md#checks-added-after-an-internal-review-post-hoc)). Whether it matches the tags is open (added 22 December): on comparable cues the 2014–2016 tags show no shortage for labelled wearers (T-465: 0.946, 0.777–1.152), but the same listener rule on those tags gives 0.57 to 0.73 (#1081, post hoc). Listener identity has no ground truth, and timing alone cannot show who adjusts. Whether this counts as a transfer check for the listener stage is the maintainer's decision; the evidence argues against it. (Earlier version of this entry: "post hoc checks of the censoring rule and of missed annotations did not explain it".)*
+
+
+*Reviewed 2026-12-23 in [#2333](https://github.com/DenisSergeevitch/whales2human/pull/2333). No discovery changed. [T-2333](theories/failed/id-fourblind.md) Only 5722 supplied later 4D returns. Shape got 16/28 of its issued return choices right versus 28/28 by prior frequency.*
 
 *Reviewed 2026-12-21 · @artkruglov with OpenAI Codex · [#1057](https://github.com/DenisSergeevitch/whales2human/pull/1057). No discovery changed. [T02 · Acoustic rivals](theories/failed/shortlist.md) found that the apparent advantage of two random names vanished with the closest competitors. No recipient was identified.*
 

@@ -1118,6 +1118,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1796 · Bits a second in nine clans](bit-rate/README.md)
 
+
+[T-2333 · Of 61 calls in 15 label–date–type groups, gap shape misassigned 27](id-fourblind.md)
 [T-1784 · Which way sleeping whales face](sleepers-face/README.md)
 
 [T-1850 · The side of rolling killer whales](orca-side/README.md)
@@ -1209,8 +1211,6 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 [T-1814 · Pooling calls in reconstructed recording order](id-sequence.md)
 
 [T-1446 · Selecting by competing pulse peaks](id-margin.md)
-
-[T-2333 · Of 61 calls in 15 label–date–type groups, gap shape misassigned 27](id-fourblind.md)
 
 [T-1201 · Two known names across days](id-verification.md)
 
