@@ -9,6 +9,7 @@
 ```sh
 python3 -I tools/known_faults.py S06                        # all faults on the list for a source of SOURCES.md
 python3 -I tools/known_faults.py sw14_119a                  # for one tag or recorder. sw119a and 119a work too
+python3 -I tools/known_faults.py S-AEON/2023                # for one whose name says nothing without its source
 python3 -I tools/known_faults.py experiments/mine/plan.md   # for what a plan, program, page or folder names
 python3 -I tools/known_faults.py --check                    # is the list itself in order?
 ```
@@ -20,7 +21,7 @@ Best before the plan is public: "leave out what comes after the tag fell off" is
 | Column | Meaning |
 | --- | --- |
 | `sources` | IDs of SOURCES.md, several if they hold the same rows |
-| `recordings` | tags or recorders, `all`, or in words if there is no name for them |
+| `recordings` | tags or recorders, `all`, or in words if there is no name for them. A name that says nothing without its source stands with it: `S-AEON/2023` is the recorder that the [tables of AEON](whale-minutes.md) call `2023` |
 | `field` | the column or sensor that is wrong |
 | `fault`, `do` | what is wrong, and what to do |
 | `evidence` | the page on main that shows it |

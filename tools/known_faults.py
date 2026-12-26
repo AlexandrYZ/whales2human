@@ -2,6 +2,7 @@
 
     python3 -I tools/known_faults.py S06                        the faults on the list for one source of SOURCES.md
     python3 -I tools/known_faults.py sw14_119a                  for one recording. sw119a and 119a work too
+    python3 -I tools/known_faults.py S-AEON/2023                for one whose name says nothing without its source
     python3 -I tools/known_faults.py experiments/mine/plan.md   for all that a plan, program, page or folder names
     python3 -I tools/known_faults.py --check                    has every row a source, advice and a page that exists?
 
@@ -18,6 +19,8 @@ LIST = ROOT / "tools" / "known-faults.csv"
 COLUMNS = ["id", "sources", "recordings", "field", "fault", "do", "evidence", "found_by"]
 TAG = re.compile(r"(sw|pm)(\d\d)_(\d{3})([a-z]{1,2})")
 LANDER = re.compile(r"([A-Z]{3})(20\d\d)-(\d{3})")
+# a name that says nothing without its source: S-AEON/2023 is the recorder that the tables of AEON call 2023
+OWN = re.compile(r"(S[A-Z0-9-]+)/(\S+)")
 # a tag as people write it: sw14_119a, 14_119a, sw119a, 119a, 119a/b, 119ab, sw14_119aprh10
 WRITTEN = re.compile(r"(?<![0-9A-Za-z_.])(?:(?:sw|pm)?(\d\d)_|sw|pm)?(\d{3})([a-d](?:/?[a-d])*)(?=prh|[^0-9A-Za-z]|$)")
 
@@ -41,23 +44,33 @@ def tags_in(text):
 
 
 def names(row):
-    """Recordings of a row that can be looked for by name, or None if one of them cannot, as in "2005 to 2010"."""
-    found = row["recordings"].split()
-    return found if all(TAG.fullmatch(x) or LANDER.fullmatch(x) for x in found) else None
+    """Recordings of a row that can be looked for by name. Words, as in "2005 to 2010", are left out."""
+    return [x for x in row["recordings"].split() if any(kind.fullmatch(x) for kind in (TAG, LANDER, OWN))]
 
 
-def named(recording, text, tags):
+def for_all(row):
+    """Does everybody who names the source have to see the row? Yes, unless each recording has a name that means the same everywhere."""
+    return not all(TAG.fullmatch(x) or LANDER.fullmatch(x) for x in row["recordings"].split())
+
+
+def named(recording, text, tags, sources):
+    if m := OWN.fullmatch(recording):
+        return text == m[2] or word(m[2], text) and any(word(s, text) for s in sources)
     if m := LANDER.fullmatch(recording):
         return word(recording, text) or word("AMAR" + m[3], text) or word("AMAR-" + m[3], text)
     _, year, day, letters = TAG.fullmatch(recording).groups()
     return bool({(year, day, letters), (None, day, letters)} & tags)
 
 
+def ours_of(row, text, tags):
+    """Those recordings of a row that a text names"""
+    return [x for x in names(row) if named(x, text, tags, row["sources"].split())]
+
+
 def by_name(rows, name):
     """Rows for a source or a recording"""
-    tags = tags_in(name)
-    return [(r, [x for x in names(r) or [] if named(x, name, tags)]) for r in rows
-            if name in r["sources"].split() or any(named(x, name, tags) for x in names(r) or [])]
+    found = [(r, ours_of(r, name, tags_in(name))) for r in rows]
+    return [(r, ours) for r, ours in found if ours or name in r["sources"].split()]
 
 
 def by_text(rows, text):
@@ -66,10 +79,10 @@ def by_text(rows, text):
     sources = {s for r in rows for s in r["sources"].split() if word(s, text)}
     hits, rest = [], []
     for r in rows:
-        ours = [x for x in names(r) or [] if named(x, text, tags)]
+        ours = ours_of(r, text, tags)
         if sources and not sources & set(r["sources"].split()):
             continue
-        if ours or sources and names(r) is None:
+        if ours or sources and for_all(r):
             hits.append((r, ours))
         elif sources:
             rest.append(r)
@@ -96,6 +109,10 @@ def problems(rows, root=ROOT):
         out += [f"{me}: two rows with this id"] if me in seen else []
         seen.add(me)
         out += [f"{me}: no entry {s} in SOURCES.md" for s in r["sources"].split() if s not in known]
+        lost = [x for x in r["recordings"].split() if x not in names(r)]
+        if names(r) and lost:
+            out.append(f"{me}: no lookup finds {' '.join(lost)}. Write a name as SOURCE/NAME, or all of the field in words")
+        out += [f"{me}: {x} names no source of this row" for x in names(r) if (m := OWN.fullmatch(x)) and m[1] not in r["sources"].split()]
         page, _, anchor = r["evidence"].partition("#")
         if page not in pages:
             pages[page] = {slug(h) for h in headings(root / page)} if page and (root / page).is_file() else None
@@ -108,7 +125,7 @@ def problems(rows, root=ROOT):
 
 def show(row, ours):
     many = row["recordings"].split()
-    what = ", ".join(ours) or (f"{len(many)} recordings" if names(row) and len(many) > 8 else row["recordings"])
+    what = ", ".join(ours) or (f"{len(many)} recordings" if len(many) > 8 and not for_all(row) else row["recordings"])
     print(f"{' '.join(row['sources'].split())} · {what} · {row['field']}\n  {row['fault']}\n  Do: {row['do']}\n  See: {row['evidence']}\n")
 
 

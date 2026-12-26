@@ -30,7 +30,9 @@ class TheList(unittest.TestCase):
             (root / "page.md").write_text("# T-1 · A page\n\n## What is [wrong](x.md)?\n")
             self.assertEqual(problems([row(), row(id="y", evidence="page.md#what-is-wrong")], root), [])
             for bad, said in ((row(do=" "), "do is empty"), (row(sources="S1 S2"), "no entry S2"), (row(evidence="none.md"), "no page none.md"),
-                              (row(evidence="page.md#gone"), "no heading #gone")):
+                              (row(evidence="page.md#gone"), "no heading #gone"),
+                              (row(recordings="WIL2020-371 2023 CHB2018-507"), "no lookup finds 2023"),
+                              (row(recordings="S2/2023"), "S2/2023 names no source")):
                 self.assertEqual(len(problems([bad], root)), 1, bad)
                 self.assertIn(said, problems([bad], root)[0])
             self.assertIn("two rows", problems([row(), row()], root)[0])
@@ -66,6 +68,32 @@ class Lookup(unittest.TestCase):
         self.assertIn("lander-upside-down", ids(by_name(ROWS, "HAT2018-501")))
         self.assertEqual(by_name(ROWS, "S0"), [])
 
+    def test_a_recorder_with_two_faults(self):
+        """One entry without a name, 2023, once hid the lean of the nine other recorders."""
+        found = dict((r["id"], ours) for r, ours in by_name(ROWS, "WIL2020-371"))
+        self.assertEqual(found, {"lander-leaning": ["WIL2020-371"], "lander-dead-stretches": ["WIL2020-371"]})
+        ten = next(names(r) for r in ROWS if r["id"] == "lander-leaning")
+        self.assertEqual(len(ten), 10)
+        for recorder in ten:
+            self.assertIn("lander-leaning", ids(by_name(ROWS, recorder)), recorder)
+
+    def test_every_name_on_the_list_finds_its_row(self):
+        for r in ROWS:
+            for name in names(r):
+                self.assertIn(r["id"], ids(by_name(ROWS, name)), name)
+        for name in ("sw140a", "S04/sw140b", "CETI23-225", "90039001", "SOCAL-E", "GC", "S9"):
+            self.assertTrue(by_name(ROWS, name), name)
+
+    def test_a_name_that_says_nothing_without_its_source(self):
+        for name in ("S-AEON/2023", "2023"):
+            self.assertEqual([ours for r, ours in by_name(ROWS, name) if r["id"] == "lander-leaning"], [["S-AEON/2023"]], name)
+        hits, _ = by_text(ROWS, "The recorder 2023 of S-AEON.")
+        self.assertIn(("lander-leaning", ["S-AEON/2023"]), [(r["id"], ours) for r, ours in hits])
+        hits, _ = by_text(ROWS, "In 2023 we listened to HAT2018-501.")
+        self.assertNotIn("lander-leaning", ids(hits))
+        hits, _ = by_text(ROWS, "S120 holds CETI23-225 too.")
+        self.assertIn(("remote-225-clock", ["S62R/CETI23-225"]), [(r["id"], ours) for r, ours in hits])
+
     def test_a_text_that_names_source_and_tag(self):
         hits, rest = by_text(ROWS, "We read the heading of sw14_119b from S06.")
         self.assertEqual(dict((r["id"], ours) for r, ours in hits)["s06-mirrored-axis"], ["sw14_119b"])
@@ -93,8 +121,9 @@ class Lookup(unittest.TestCase):
 
 class Rows(unittest.TestCase):
     def test_recordings_that_can_be_looked_for(self):
-        self.assertIsNone(names(row(recordings="2005 to 2010")))
+        self.assertEqual(names(row(recordings="2005 to 2010")), [])
         self.assertEqual(names(row(recordings="sw14_119a HAT2018-501")), ["sw14_119a", "HAT2018-501"])
+        self.assertEqual(names(row(recordings="WIL2020-371 2023")), ["WIL2020-371"])
 
 
 if __name__ == "__main__":
