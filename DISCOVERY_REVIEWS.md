@@ -5619,3 +5619,5 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · @SeiOkami · [#3205](https://github.com/DenisSergeevitch/whales2human/pull/3205) · No discovery changed. [T-3205](theories/failed/next-pursuit-effort.md) found that adding peak buzz rate raised next-pursuit effort error from 0.134867 to 0.138622 on 843 scored continuations in three spent encounters. Independent replay verified the counts and fitted forecasts. This conditional same-wearer biosonar test passes no translation check.
 
+2026-12-26 · @SeiOkami · [#3210](https://github.com/DenisSergeevitch/whales2human/pull/3210) · No discovery changed. [T-3210 · Same-dive ascent transit](theories/failed/ascent-transit-history.md) found no forecast gain for the frozen pressure-only increment on 43 reused dives. The two algorithms matched the event and forecast counts.
+
