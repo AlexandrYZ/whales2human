@@ -222,6 +222,14 @@ python3 -I "$E/postreview.py" "$D" --repo-root . --role scoring --workers 4
 
 Expect `CLAIM 1 (T-2952 4-ch validation): FAIL` (`18` trusted pairs / `4` dates, `ref_match 17/17`, `R_asym 14.1x`, `R_ctrl 7.9x`, `D/F/U = 40/10/154`, `placebo_plus 0/204`, net `+25.2 pp` date-equal / `+19.6 pp` pooled, `S2b_u_collide_4ch 8/121 = 6.6%`), `CLAIM 2 (confirmatory V3_uwave_echo): FAIL` (frozen-catalog coverage `-1.1 pp` date-equal / `-2.1 pp` pooled, excess/100 `-29.5%` date-equal / `-26.1%` pooled, `S1a -3.9 pp`, `S3 -4.2 pp`, `V4_refract12` `-35.5 pp` on `S2_close_2w`), blind `recount.py` confirming both `FAIL` verdicts (`all-46 g50 = 465`, `pl+ = 0`, `F = 13`), and `postreview.py` confirming `47.9%` / `74.4%` false `D` at `0.25x` / `0.00x` C-D amplitude (`pl+ = 0`) and `25.2%` deq / `25.7%` pooled `V3` excess reduction on the unfiltered raw catalog (`387` events).
 
+## T-3212 · Who starts before click three?
+
+[T-3212](../theories/current/turn-clock.md) · [Replay, five programs and input versions](turn-clock/README.md)
+
+Run `python3 -IB experiments/turn-clock/score.py "$D"` from the root.
+On S19A expect 274 decisions, 187 usable revisions at click three
+and 101 at click five. Neither could gain on more than two dates.
+
 ## T-3048 · At which click does a third number enter?
 
 [T-3048](../theories/current/third-phase.md) · [Replay, inputs and checks](third-phase/README.md)
