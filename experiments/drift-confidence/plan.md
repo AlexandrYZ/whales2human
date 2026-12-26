@@ -55,3 +55,17 @@ from 20000 resampled blocks, Python Random(3245), sorted positions
 every prediction. Check independently by augmented regression and
 separate aggregation. No tuning. Python 3.11+, run
 python -I experiments/drift-confidence/score_confidence.py.
+
+## Extra checks after scoring
+
+The calibrated gain was +0.006336 but only 29 blocks improved.
+Keep the inconclusive decision. The planned fixed subtraction can
+cross 0.5 or even increase confidence when the learned B coefficient
+is negative. Add a second control that moves the calibrated forecast
+five points toward 0.5 at most, stopping there on nonflat B, leaving
+flat B unchanged. Count outright changes in the favored direction
+for the original five-point vote over the calibrated forecast,
+wins and losses on them, and moves on or off a tie separately.
+No refitting or decision change. After #3158 changed two CSVs the
+parent checksum check stopped the first runs. Use the pinned files
+and compare the actual fields used to the current snapshot.
