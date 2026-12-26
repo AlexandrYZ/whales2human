@@ -53,3 +53,13 @@ We foretell HOLDS, with a slope between +0.3 and +0.8. In 2018-2019 it is +0.62 
 ## Outcome, added after the score
 
 HOLDS, narrowly: +0.79 (0.30 to 1.01, widened 0.01 to 1.15), and +0.77 (0.27 to 1.00, widened 0.01 to 1.12) without days of other animals ([output](test.txt), [page](../../discoveries/whole-velocity.md)). With other random numbers for the widening the first lower end stays above 0 every time, the second in five of nine ([later looks](after.txt)). **Not foretold:** whales of other days in the place of the neighbours give +0.20 and not 0, and two days in a row carry half of the weight.
+
+## Constants, written down on 26 December 2026 after the score
+
+@sergey-nechaev [asked for them](https://github.com/DenisSergeevitch/whales2human/pull/3166#issuecomment-8082752958). They stood in the public program when the plan was made, but not in its text.
+
+- A window of two minutes needs 25 clicks over 75 s or more and a range of 150 to 4,000 m. A speed across the line of sight above 4 m/s drops the row, one away from the recorder above 4 m/s counts as unknown.
+- The errors of the fit get 0.05 + 0.1 m/s for each km of range (away) and 0.05 m/s (across) added in squares.
+- Variances per axis: 0.25 m²/s² for the common velocity, 0.40 for a whale's difference from it, 0.10 for the change of one whale between windows.
+- A case weighs 1 / (error² + 0.35 m²/s²).
+- The units of the rule were station-days in UTC. **That was a mistake of the plan:** 10 and 11 September 2018 are one encounter. [With whole encounters](encounters.txt) the rule is not met.

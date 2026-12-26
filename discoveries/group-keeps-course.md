@@ -82,7 +82,7 @@ This shows no attention of one whale to another, and it is no replication. [Comm
 
 ## The other half of the movement
 
-This page uses the speed across the line of sight only. [The speed away from the recorder](whole-velocity.md), from the echoes, goes with the neighbours too: a planned test on 26 December 2026 gives a slope of +0.79 (0.30 to 1.01) on 43 days, narrowly by its rule.
+This page uses the speed across the line of sight only. [The speed away from the recorder](whole-velocity.md), from the echoes, goes with the neighbours too: a planned test on 26 December 2026 gives a slope of +0.79 (0.30 to 1.01) on 43 days. It meets its rule by days, but not by whole encounters, one of which carries half of the weight.
 
 ## Could the water carry them?
 
