@@ -57,6 +57,15 @@ python3 -I experiments/peak-spacing/report.py experiments/peak-spacing/slots.csv
 
 [Faster calling and the next 20 seconds](../theories/failed/eight-onsets.md#replay) · [Plan](eight-onsets/plan.md) and [checks](eight-onsets/notes.md).
 
+## Completed click gaps before hunt end
+
+[T-3097 report](../theories/failed/hunt-gap-timing.md) · [Plan](recheck-hunt-gap-timing/plan.md) · [Aggregate output](recheck-hunt-gap-timing/output.json). Use the pinned [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt outside the clone. Both replays expect 10,542 forecasts and Brier 0.134281 vs 0.134591.
+
+~~~sh
+python -I experiments/recheck-hunt-gap-timing/score.py "$D/clall.txt"
+python -I experiments/recheck-hunt-gap-timing/check.py "$D/clall.txt"
+~~~
+
 ## Paired pursuit and stroke-drop order
 
 [T-3014 result](../theories/current/pursuit-before-stroke-drop.md) · [Frozen plan](recheck-pursuit-before-stroke-drop/plan.md) · [Aggregate output](recheck-pursuit-before-stroke-drop/output.json).
