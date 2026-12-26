@@ -1892,6 +1892,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-23 | @alitsvin · [#2249](https://github.com/DenisSergeevitch/whales2human/pull/2249) | [T-2249](theories/failed/id-peakcontrast.md) | Reuse Gubnitsky et al. [S04](#s04-may-recordings), Project CETI, DSWP and Haifa [S62R](#s62r-remote-codas). Replace the peak order in #2247 and use mirrored time windows as a diagnostic. |
 | 2026-12-23 | @alitsvin · [#2297](https://github.com/DenisSergeevitch/whales2human/pull/2297) | [T-2297](theories/failed/id-nameblind.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) and Paradise et al. and DSWP [S07](#s07-wham-clips). Hide the candidate names in #2296 and audit refusal using earlier references. |
 | 2026-12-22 | @alitsvin · [#1392](https://github.com/DenisSergeevitch/whales2human/pull/1392) | [T-1392](theories/failed/id-veto.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) full Dominica table with the #27 labels from Gero [S27G](#s27g-gero-thesis) and Konrad [S27K](#s27k-konrad-thesis). Check earlier rival days against the same anonymous bundles as #1204. |
+| 2026-12-25 | @Tenischev · [#2959](https://github.com/DenisSergeevitch/whales2human/pull/2959) | [T-2959 · Does a click tell what the sea floor is made of?](theories/current/seabed-copy.md) | Reuse [SRHGOM](#srhgom-gulf-rockhopper-recordings) (BOEM, Cornell University and WHOI): the four-minute windows with loud whales of 82 encounters, for the copy of each click off the sea floor. New [SPIPAN200](#spipan200-pacific-islands-seabed-recordings-at-full-quality): 107 recordings at 200 kHz from ten places, listed with their files in [recordings.csv](experiments/seabed-copy/recordings.csv). New [SSEAFLOOR](#sseafloor-known-sea-floor-at-the-recorders): samples, photos, world maps and ship's sonar of the sea floor at twelve recorders, opened only after the forecasts were public. No audio and no map copied, one table of what they say published. |
 | 2026-12-25 | @Tenischev · [#2891](https://github.com/DenisSergeevitch/whales2human/pull/2891) | [T-2891 · The echo of a click tells how rough the sea is](discoveries/echo-and-waves.md) | Reuse [SRHGOM](#srhgom-gulf-rockhopper-recordings) (BOEM, Cornell University and WHOI): 140 minutes around each of 87 encounters with calls that the page on [fast calls](theories/failed/gulf-fast-start.md) had found, for another question: how long the echo of every click off the sea surface is drawn out. The files and their checksums are in [files.csv](experiments/gulf-fast-start/files.csv). New: hourly wind, height and period of waves over the recorders from [SERA5G](#sera5g-hourly-wind-and-waves-of-era5), with checksums. No audio copied, 83 rows of weather published. |
 | 2026-12-23 | @alitsvin · [#2175](https://github.com/DenisSergeevitch/whales2human/pull/2175) | [T-2175](theories/failed/id-sevensearch.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues), Paradise et al. and DSWP [S07](#s07-wham-clips). Search coarsened #2172 intervals for seven peaks, holding both grouping rules fixed. |
 | 2026-12-23 | @alitsvin · [#2221](https://github.com/DenisSergeevitch/whales2human/pull/2221) | [T-2221](theories/failed/id-runoff.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) and Paradise et al. and DSWP [S07](#s07-wham-clips). Rerank the two leading #2218 names and check single-name omissions in the #2198 chronology. |
@@ -7324,6 +7325,56 @@ point dates only and cannot rule out overlapping deployments.
 - A daily series of the same record through Open-Meteo is [GAL-ERA5](#t-686-context-sources).
 
 Physics used on the same page, read as papers, no data taken: **Charles Cox and Walter Munk** (1954), [Measurement of the roughness of the sea surface from photographs of the sun's glitter](https://data-ww3.ifremer.fr/BIB/Cox_Munk_JOSA1954.pdf), *Journal of the Optical Society of America* 44, 838–850, the mean square slope of an oil-covered sea on page 847. **Eric I. Thorsos** (1984), [Surface forward scattering and reflection](https://apps.dtic.mil/sti/tr/pdf/ADA150115.pdf), report APL-UW 7-83, Applied Physics Laboratory, University of Washington. **Donald E. Barrick** (1968), [Rough surface scattering based on the specular point theory](https://doi.org/10.1109/TAP.1968.1139220), *IEEE Transactions on Antennas and Propagation* 16, 449–454, known to us from its record and from later papers that use the formula.
+
+## SPIPAN200 Pacific Islands seabed recordings at full quality
+
+**NOAA Pacific Islands Fisheries Science Center**, [Pacific Islands Passive Acoustic Network (PIPAN) 200 kHz Data](https://doi.org/10.25921/69ge-bc95). NOAA National Centers for Environmental Information, CC0 1.0. Public bucket `noaa-passive-bioacoustic`, folder `pifsc/audio/pipan_200`. Read on 25 December 2026. The same recorders as [SPIPAN](#spipan-pacific-islands-seabed-recordings), 200,000 samples a second instead of 10,000. Link only, no audio redistributed.
+
+- Used by [T-2959](theories/current/seabed-copy.md): 107 recordings of 37.5 to 75 minutes from ten places, with their files, sizes, MD5 checksums as the bucket gives them and SHA-256 in [recordings.csv](experiments/seabed-copy/recordings.csv) and the places in [moorings.csv](experiments/seabed-copy/moorings.csv).
+- **Before use.** At Pearl and Hermes B the copy of a click off the bottom comes up to 19.3 ms late, so the microphone hangs about 14.5 m above the ground and not 10 as listed. The longitude listed for Wake, 166.31 E, seems to be a slip for 166.69 ([Baumann-Pickering and others 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC3899217)).
+
+## SSEAFLOOR Known sea floor at the recorders
+
+What is known of the ground at the recorders of [SRHGOM](#srhgom-gulf-rockhopper-recordings) and [SPIPAN200](#spipan200-pacific-islands-seabed-recordings-at-full-quality). Opened on 25 December 2026 between 10:22 and 11:00 UTC, after the forecasts of [T-2959](theories/current/seabed-copy.md) were public. What each one says about each place, with distance and depth, is in [ground.csv](experiments/seabed-copy/ground.csv). No file of theirs is copied here. Terms, versions and queries were added on 25 December 2026 between 16:10 and 16:30 UTC, after the review of [T-2959](theories/current/seabed-copy.md), and every count came out as before.
+
+**Samples**
+
+- **Brian J. Buczkowski, Jane A. Reid, Chris J. Jenkins, Jamey M. Reid, S. Jeffress Williams and James G. Flocks** (2006), [usSEABED: Gulf of Mexico and Caribbean offshore surficial sediment data release](https://doi.org/10.3133/ds146), U.S. Geological Survey Data Series 146, version 1.0. Grain sizes and words at sites within 25 km of the Gulf recorders.
+  - Terms: public domain. The Survey asks to be named as the source.
+  - Version: `data/gmx_prs.zip`, 1,485,659 bytes, of 27 July 2006. In it `GMX_PRS.TXT`, 4,935,719 bytes, CRC-32 `2c8e9c74`.
+  - Query: rows within 25 km of the position in [moorings.csv](experiments/seabed-copy/moorings.csv) with a depth within 30% of that of the recorder, counted once for each position. S1 6, S3 3, S6 2, S9 11, S3 moved 7, S9 moved 4, S1 moved none.
+- **Curators of Marine and Lacustrine Geological Samples Consortium**, [The Index to Marine and Lacustrine Geological Samples (IMLGS)](https://doi.org/10.7289/V5H41PB8), NOAA National Centers for Environmental Information. Dredges at Pearl and Hermes and at Saipan.
+  - Terms: not subject to copyright in the United States, to be cited by its DOI.
+  - Version: NOAA closed the index on 5 May 2025. We read its last state, 235,669 records, at [imlgs.geosamples.org](https://imlgs.geosamples.org/). The file behind that page is `imlgs_full.parquet`, 17,371,391 bytes, SHA-256 `f9d123a6f501b59cd0868977e5f16661d65ea5a0992db1e0cfb7956c9cd24400`.
+  - Query: samples within 25 km of the recorder with a depth within 30% of its own. Pearl and Hermes A: `KK760806-1 STA18 RD7`. Pearl and Hermes B: the same one and `KK720702-2 STA10 RD24`. Saipan: `COOK07MV-026D` and `COOK07MV-027D`. Wake, Kona, Kauai and Tinian: none.
+- **Susie Bershad and Martin Weiss**, [Deck41 Surficial Seafloor Sediment Description Database](https://doi.org/10.7289/V5VD6WCZ), NOAA National Centers for Environmental Information, CC0 1.0. Nothing at the right depth.
+
+**Photos and dives**
+
+- **NOAA Deep Sea Coral Research and Technology Program**, [National Database for Deep-Sea Corals and Sponges](https://deepseacoraldata.noaa.gov/data), archived as [doi:10.25921/t8c0-yx22](https://doi.org/10.25921/t8c0-yx22). The ground noted at records within 10 km.
+  - Terms: free to use and to pass on, not meant for legal use, to be cited.
+  - Version: `DatabaseVersion` 20260416-1.
+  - Query: table [`deep_sea_corals`](https://www.ncei.noaa.gov/erddap/tabledap/deep_sea_corals.html), records within 10 km and a depth within 30%, counted by `Substrate`. Wake, 19.22 N 166.69 E, 850 m, the middle one of its three recorders: 89 records, 28 of dive EX1606-09 and 61 of EX1606-11 of NOAA Ship Okeanos Explorer. Limestone bedrock 53, bedrock 19, boulder 10, sediment 6, one without a word. Kona, 19.5831 N 156.0158 W, 710 m: 94 records, none with a word. Pearl and Hermes A, 27.727 N 175.6324 W, 752 m: 3 records of dive P4-104, none with a word.
+- **Hawaii Undersea Research Laboratory**, quick look reports of the submersible dives [P5-302](https://ftp.soest.hawaii.edu/hurlarchive/HURL_data/QuickLookReports/P5/P5-302_QLR.pdf) and [P5-303](https://ftp.soest.hawaii.edu/hurlarchive/HURL_data/QuickLookReports/P5/P5-303_QLR.pdf) off Kona, and for [P5-482](https://ftp.soest.hawaii.edu/hurlarchive/HURL_data/QuickLookReports/P5/P5-482_QLR.pdf) there and [P4-104](https://ftp.soest.hawaii.edu/hurlarchive/HURL_data/QuickLookReports/P4/P4-104_QLR.pdf) at Pearl and Hermes.
+  - Terms: none are stated. The [archive](https://www.soest.hawaii.edu/HURL/HURLarchive/index.php) calls itself a self-serve repository.
+  - Version: 1,482,938, 1,401,104, 1,714,901 and 23,341 bytes, all of 2017.
+
+**World maps**
+
+- **Adriana Dutkiewicz, R. Dietmar Müller, Simon O'Callaghan and Hjörtur Jónasson** (2015), [Census of seafloor sediments in the world's ocean](https://doi.org/10.1130/G36883.1), *Geology* 43, 795–798. Data from [EarthByte/seafloor_lithology](https://github.com/EarthByte/seafloor_lithology) at `415c378`, Apache License 2.0, University of Sydney.
+- **Markus Diesing** (2020), [Deep-sea sediments of the global ocean mapped with Random Forest machine learning algorithm](https://doi.org/10.1594/PANGAEA.911692), PANGAEA, CC BY 4.0.
+
+**Ship's sonar, looked at after the test and without a vote** ([spot.csv](experiments/seabed-copy/spot.csv))
+
+- **Pacific Islands Benthic Habitat Mapping Center**, University of Hawaii, with NOAA: [strength of the EM300 sonar at Pearl and Hermes](https://www.soest.hawaii.edu/pibhmc/cms/data-by-location/northwest-hawaiian-islands/pearl-and-hermes-atoll/backscatter/), 30 m grid `ph-em300-100-01.30.00m`, and depths there and at Wake, 60 m grids.
+  - Terms: open to all, not for navigation. NOAA and the Joint Institute for Marine and Atmospheric Research of the University of Hawaii ask to be named as the sources.
+- **Hawaii Mapping Research Group**, University of Hawaii: [backscatter synthesis of the Main Hawaiian Islands](https://www.soest.hawaii.edu/HMRG/multibeam/backscatter.php), 60 m grid, `MHI_backscatterSynthesis.zip`, 278,052,491 bytes, of 17 November 2014.
+  - Terms: the website asks to be named as the source.
+
+**Mud and physics, read as papers.** Numbers are quoted from them, no data file was taken.
+
+- **Expedition 308 Scientists** (2006), Sites [U1322](https://doi.org/10.2204/iodp.proc.308.106.2006) and [U1324](https://doi.org/10.2204/iodp.proc.308.108.2006), *Proceedings of the Integrated Ocean Drilling Program* 308. Weight and speed of sound of the uppermost mud on the slope of the Gulf.
+- **Charles W. Holland** (2002), [Geoacoustic inversion for fine-grained sediments](https://pure.psu.edu/en/publications/geoacoustic-inversion-for-fine-grained-sediments/), *Journal of the Acoustical Society of America* 111, 1560–1564. **Daniel D. Sternlicht and Christian P. de Moustier** (2003), [Time-dependent seafloor acoustic backscatter (10–100 kHz)](https://doi.org/10.1121/1.1608018), same journal 114, 2709–2725, the numbers for each grain size from its appendix A. **Adam Growcott, Brian Miller, Pascal Sirguey, Elisabeth Slooten and Stephen Dawson** (2011), [Measuring body length of male sperm whales from their clicks](https://doi.org/10.1121/1.3578455), same journal 130, 568–573, the length of a whale from the delay of its second pulse.
 
 ## S300D Atlantic archives and Azores tags
 

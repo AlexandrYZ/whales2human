@@ -27481,6 +27481,47 @@ KEEP=../gulf-fast-start/levels python3 second.py waves.csv pieces.csv weather.cs
 KEEP=../gulf-fast-start/levels python3 more_noise.py pieces.pkl waves.csv noise.csv
 ```
 
+## What the copy of a click tells about the sea floor
+
+[Page](../theories/current/seabed-copy.md) · [Plan, with its dated notes](seabed-copy/plan.md) · Output: [the test, first count](seabed-copy/compare.txt) and [with two slips mended](seabed-copy/compare_mended.txt), [how firm both are](seabed-copy/spread.txt), [heights and forecasts as planned](seabed-copy/forecast.txt), [without the whale's own second pulse](seabed-copy/forecast_clean.txt), [every sample by group](seabed-copy/places.txt), [the second pulse](seabed-copy/second_pulse.txt), [one sound or more](seabed-copy/one_or_two.txt), [copies laid in by hand](seabed-copy/laid_in.txt), [their signs](seabed-copy/signs.txt), [where nothing can be](seabed-copy/nothing_there.txt), [the second program](seabed-copy/second_program.txt), [the mud in numbers](seabed-copy/mud.txt), [layers](seabed-copy/layers.txt), [the equation](seabed-copy/equation.txt) · Tables: [every step of every whale](seabed-copy/steps.csv), [every sample with its reason](seabed-copy/every_sample.csv), [known ground](seabed-copy/ground.csv), [ship's sonar at the spots](seabed-copy/spot.csv), [recordings](seabed-copy/recordings.csv), [places](seabed-copy/moorings.csv)
+
+**The test needs no sound,** only the tables here, Python 3.10 or later, NumPy, and matplotlib for the pictures. It takes about a minute.
+
+```sh
+cd experiments/seabed-copy
+python3 equation.py > equation.txt
+python3 forecast.py steps.csv forecast.csv > forecast.txt
+python3 second_pulse.py clean steps.csv second_pulse.csv steps_clean.csv
+python3 forecast.py steps_clean.csv forecast_clean.csv > forecast_clean.txt
+python3 compare.py ground.csv forecast.csv forecast_clean.csv > compare.txt
+python3 forecast.py steps_exact.csv forecast_exact.csv > forecast_exact.txt
+python3 second_pulse.py clean steps_exact.csv second_pulse_exact.csv steps_exact_clean.csv
+python3 forecast.py steps_exact_clean.csv forecast_exact_clean.csv > forecast_exact_clean.txt
+python3 compare.py ground.csv forecast_exact.csv forecast_exact_clean.csv > compare_exact.txt
+python3 figure_places.py steps.csv second_pulse.csv every_sample.csv places.png > places.txt
+python3 figure_rank.py ground.csv forecast.csv forecast_clean.csv rank.png
+python3 figure_layers.py layers.csv layers.png
+```
+
+The same with two slips of our programs mended (26 December), and with the second one alone:
+
+```sh
+for x in mended sum; do
+  python3 forecast.py steps_$x.csv forecast_$x.csv > forecast_$x.txt
+  python3 second_pulse.py clean steps_$x.csv second_pulse_$x.csv steps_${x}_clean.csv
+  python3 forecast.py steps_${x}_clean.csv forecast_${x}_clean.csv > forecast_${x}_clean.txt
+  python3 compare.py ground.csv forecast_$x.csv forecast_${x}_clean.csv > compare_$x.txt
+done
+python3 spread.py ground.csv steps.csv steps_clean.csv steps_mended.csv steps_mended_clean.csv > spread.txt
+python3 figure_places.py steps_mended.csv second_pulse_mended.csv every_sample_mended.csv places_mended.png > places_mended.txt
+python3 mud.py steps_mended_clean.csv > mud_mended.txt
+python3 figure_rank.py ground.csv forecast_mended.csv forecast.csv rank_mended.png "the first count, before two slips were mended"
+```
+
+Expect [compare.txt](seabed-copy/compare.txt): rank correlation 0.51 and p = 0.055 as planned, 0.41 and 0.107 without the second pulse. [compare_exact.txt](seabed-copy/compare_exact.txt) is the same for island sound whose minutes begin up to half a second later: 0.31 and 0.184, then 0.41 and 0.107. Its steps were made with the lines of [exact_cut.py](seabed-copy/exact_cut.py) added to the reader. [compare_mended.txt](seabed-copy/compare_mended.txt) has both slips mended, with those lines and the ones of [mended_sum.py](seabed-copy/mended_sum.py): 0.15 and 0.341, then 0.26 and 0.230. [compare_sum.txt](seabed-copy/compare_sum.txt) has only the lines of mended_sum.py: 0.36 and 0.141, then 0.15 and 0.341. And [places.txt](seabed-copy/places.txt): 301 samples of the Gulf in the first picture, 161 of 226 on the side of mud, with the slips mended 297 and 161 of 225.
+
+**From the sound** the programs run in this order, each with its own help at the top: [keep_clicks.py](seabed-copy/keep_clicks.py), [pairs.py](seabed-copy/pairs.py), [way.py](seabed-copy/way.py), [first_return.py](seabed-copy/first_return.py), then the controls [laid_in.py](seabed-copy/laid_in.py), [nothing_there.py](seabed-copy/nothing_there.py), [signs.py](seabed-copy/signs.py), [one_or_two.py](seabed-copy/one_or_two.py) and [second_program.py](seabed-copy/second_program.py). For the mended reading the lines of [mended_sum.py](seabed-copy/mended_sum.py) and [exact_cut.py](seabed-copy/exact_cut.py) go into the readers first, as their heads say. They read [NOAA's public bucket](../SOURCES.md#spipan200-pacific-islands-seabed-recordings-at-full-quality) and, for the Gulf, the levels that [the fast calls](#fast-calls-and-diving-in-the-gulf-of-mexico) keep (about 4 GB).
+
 ## Another voice during the wearer's opening
 
 [T-631](../theories/failed/calling-listener.md) ·
