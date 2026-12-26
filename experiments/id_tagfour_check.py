@@ -3,6 +3,9 @@ from collections import defaultdict, Counter
 import csv
 from pathlib import Path
 import sys
+sys.path.insert(0,str(Path(__file__).parent.resolve()))
+from id_tagfour import annotations
+from id_tagfour_freeze import tag as load_grid
 
 
 def read(path):
@@ -10,8 +13,9 @@ def read(path):
         return list(csv.DictReader(f))
 
 
-tag = {(r['channel'],int(r['second'])):r for r in read(sys.argv[1])}
-roles = {int(r['second']):list(map(int,r['roles'].split())) for r in read(sys.argv[2])}
+grid = load_grid(Path(sys.argv[1]))
+marks,roles = annotations(Path(sys.argv[2]),grid)
+tag = {(r['channel'],int(r['second'])):r for r in grid}
 groups = defaultdict(dict)
 for r in read(Path(__file__).with_name('id-tagfour-decisions.csv')):
     groups[r['channel'],r['omit'],r['method']][int(r['second'])] = r
@@ -26,7 +30,7 @@ for (c,o,m),group in groups.items():
         counts[j]+=1
     for s,r in group.items():
         assert counts[s]==int(r['slots'])
-        targets = list(map(int,tag[c,s]['targets'].split()))
+        targets = marks[s]
         hits = Counter()
         top = Counter()
         for i,p in enumerate(map(int,tag[c,s]['picks'].split())):

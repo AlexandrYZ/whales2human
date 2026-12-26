@@ -64,6 +64,9 @@ with Python 3.11+, NumPy 2.3.5, SciPy 1.17.1, SoundFile 0.13.1 and
 xlrd 2.0.2. The script checks source hashes and full-grid log gaps.
 Separate checks verified quotas per file and the three match counts
 on all 2657 shared #2262 seconds using the archived peak positions.
+The external order uses the [cleaned #3441 table](https://github.com/alitsvin/whales2human/blob/75182865ba03176d8fad46f9fb122f50725b463b/experiments/id-heldlevel.md)
+for #2285. Only minimum and reverse are needed after joining by key.
+Worksheet times are reconstructed locally from the original files.
 
 ```bash
 set -eo pipefail
@@ -71,7 +74,7 @@ tmp=$(mktemp -d)
 base=https://raw.githubusercontent.com/alitsvin/whales2human
 curl -fsSL "$base/cbdc0af41655b8b630cd8851dcf17b6ff61c961c/experiments/id-gapempty-decisions.csv" -o "$tmp/count.csv"
 curl -fsSL "$base/592823efbd0a49ccf719e7bc27412c70dbfa12cd/experiments/id-gridbalance-seconds.csv" -o "$tmp/inside.csv"
-curl -fsSL "$base/c41f277d47331b6ac858751dd0aee79e785abc69/experiments/id-heldlevel-seconds.csv" -o "$tmp/outside.csv"
+curl -fsSL "$base/75182865ba03176d8fad46f9fb122f50725b463b/experiments/id-heldlevel-seconds.csv" -o "$tmp/outside.csv"
 python3 -IB experiments/id_wholebudget.py ../inputs "$tmp/count.csv" "$tmp/inside.csv" "$tmp/outside.csv"
 git diff --exit-code -- experiments/id-wholebudget-*.csv
 ```

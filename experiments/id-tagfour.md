@@ -48,20 +48,31 @@ row labels establish physical sources or successful classification.
 
 Paradise et al. and DSWP [S07](../SOURCES.md#s07-wham-clips) and
 Assayag et al. [S19A](../SOURCES.md#s19a-retagged-deployment)
-via [#2280](https://github.com/alitsvin/whales2human/blob/fd398f0de678397e7e5a0d1396afbf8f959751a3/experiments/id-taggrid.md)
-and [#2284](https://github.com/alitsvin/whales2human/blob/f5e91bbf8ac8297d3a14f0607bf53df89bdab2da/experiments/id-rolecoverage.md).
-Python 3.11.6 with NumPy 2.3.5. Inputs and frozen choices are
-SHA-256 checked. The scalar check reallocated all 36 budgets by
-repeated best-next selection and verified the matches and balance.
+provide the recording and annotation sources respectively.
+Use the [cleaned peak grid from #3442](https://github.com/alitsvin/whales2human/blob/f00c3743b0765293e10a420016862ed5ecda1f53/experiments/id-taggrid.md)
+and the original S19A file listed in [the manifest](stereo-caller-label.sha256).
+The script checks SHA-256 for the grid, frozen choices and S19A
+(`17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`).
+
+Freeze allocations before loading S19A. For sw061b, start at TsTo
+and add up to 40 successive positive ICIs, stopping at nClicks or
+the first missing or nonpositive interval. Round each cumulative
+time to the nearest 120 kHz sample, then split it into whole seconds
+and offsets. Order by offset within seconds, preserving worksheet
+order on ties. Use Focal only in seconds with both flags.
+The scorer and scalar check share this in-memory reconstruction.
+Neither exports the offsets or per-mark flags. The check independently
+reallocated all 36 budgets by repeated best-next selection and
+verified the matches and balance. All 4,170 decisions were unchanged.
+Use Python 3.11.6 with NumPy 2.3.5.
 
 ```sh
 set -eu
 d=$(mktemp -d)
 base=https://raw.githubusercontent.com/alitsvin/whales2human
 a="$d/id-taggrid-decisions.csv"
-b="$d/id-rolecoverage-decisions.csv"
-curl -fsSL "$base/fd398f0de678397e7e5a0d1396afbf8f959751a3/experiments/id-taggrid-decisions.csv" -o "$a"
-curl -fsSL "$base/f5e91bbf8ac8297d3a14f0607bf53df89bdab2da/experiments/id-rolecoverage-decisions.csv" -o "$b"
+b=../inputs/S19A/dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL "$base/f00c3743b0765293e10a420016862ed5ecda1f53/experiments/id-taggrid-decisions.csv" -o "$a"
 python -IB experiments/id_tagfour_freeze.py "$a"
 python -IB experiments/id_tagfour.py "$a" "$b"
 python -IB experiments/id_tagfour_check.py "$a" "$b"
