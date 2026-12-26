@@ -157,3 +157,16 @@ From a review of the plan by another agent. No rule of a verdict changes.
 - Told beside, without a vote: trains with a spacing under 2.2 ms, and test C without the days before 1 January 2020, when [the ADEON report](https://espis.boem.gov/final%20reports/BOEM_2022-047.pdf) names an unknown noise at VAC2019-510.
 - VAC2019-510 stood at 257 m, not 212 m ([cruise report AR040](https://noaa-wcsd-pds.s3.amazonaws.com/data/raw/Stationary_Recorder/ADEON/docs/docs/AR040.Cruise.Report.Final.pdf)).
 - **Look above 8 kHz, without a verdict.** One minute of sound at 512 kHz lies directly before and after each recording. Where a double train reaches the edge we look for it there and describe its spectrum. A click with most of its energy far above 8 kHz would speak for a small toothed whale, one that ends near 3 kHz against it.
+
+## Amendment 5, 27 December 2026, after the score, before the recordings of this test were opened
+
+**Seen after the score** ([`after.txt`](results/after.txt), not planned): the double click has the same shape on different days, both beats come from one direction, and almost nothing follows. Added up over all double trains, a faint sound does follow, at −36 to −37 dB: after 267 ms at VAC2018-510 and after 332 ms at VAC2019-510.
+Twice the depth is 283 and 343 ms. A caller on the floor some 15 to 25 m away would give just these numbers. The usual trains have their echoes in the first tens of milliseconds.
+
+**D. Does the echo come where a caller on the floor would have it? One test on sound that we have not opened.**
+
+- **Trains:** the loudest slow train (1.5 to 3 s, 20 dB or more) of each day, from recordings not used so far: 47 days at VAC2018-510, 55 at VAC2019-510 (`after.py fresh`). Only those that are double by the rule of test C count.
+- **Measure:** as in `after.py`, unchanged: the energy after the click in the four hydrophones, median over the clicks of a train, less the background, divided by the click, cut at 5%, averaged over trains with weights by quietness. Running means of 15 ms from 100 to 420 ms.
+- **Prediction:** the highest one lies between 257 and 283 ms at VAC2018-510 and between 317 and 343 ms at VAC2019-510. These are callers on the floor from 0 to 40 m away. By chance this happens at one recorder in about 8% of cases, at both in under 1%.
+- **Reading:** both inside, "the callers sit close, on or near the floor". One: "one recorder only". None: not confirmed, and the finding above is reported as such.
+- The recordings are fresh, but many of the days are not. The result is also given for days not used before.
