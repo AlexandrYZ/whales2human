@@ -439,6 +439,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-212 · Five clicks on two tags](stretch.md) | Check timing against measured separation, then predict the recipient's turn on new dates. |
 | [T02 · Three-role order](three-role-order.md) | Test repeated order against individual pace with three independent caller tracks and complete annotation. |
 | [T-158 · Same or different caller](partner-switch.md) | Compare replies to similar openings from two independently localized senders for the same recipient. |
+| [T-3047 · When a third number appears](third-entry.md) | Identify both partners on the same exchanges. Only two first appearances on FORK were strictly third and both came during its own call. |
 | [T-176 · Alternating voices](alternating-voices.md) | Check whether pulse intervals distinguish repeated callers on independently localized pairs, with two receiver views. |
 | [T02 · Sound or beat](off-beat-join.md) | A whale that starts off its own beat is followed as often as one on it (on/off 1.00, 0.83–1.20). A readable common beat is retired. Direction stays open. Run the unchanged scorer on new dates with audio-checked first clicks and both whales tagged. |
 | [T-865 · Lead placebo for wearer joining](lead-placebo.md) | A new annotated tag collection, to freeze onsets 0.2–1 s before the wearer's start against onsets after it. S19A favoured heard onsets (1.57); May 2018 was inconclusive (1.76, 0.82–3.69). |
