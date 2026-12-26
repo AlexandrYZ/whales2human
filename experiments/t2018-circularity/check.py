@@ -12,7 +12,7 @@ from statistics import median
 import sys
 
 SHA = "96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf"
-FIRST_SEED = {"B": 61000, "C": 62000, "D": 63000, "F": 64000}
+FIRST_SEED = {"B": 61000, "C": 62000, "D": 63000, "F": 64000, "G": 61000, "H": 61000}  # G and H added after scoring
 EMPTY = ("", "NA", "#N/A", "NaN")
 
 
@@ -88,7 +88,12 @@ def labelled(codas, arm, seed):
                 rng.shuffle(column)
                 for g, v in zip(gaps, column):
                     g[k] = v
-        shapes = [[v / sum(g) for v in g] for g in gaps]
+        if arm == "G":
+            shapes = gaps
+        elif arm == "H":
+            shapes = [[math.log(v) for v in g] for g in gaps]
+        else:
+            shapes = [[v / sum(g) for v in g] for g in gaps]
         picked = rng.sample(range(len(group)), len(set(forms)))
         centres = [shapes[i] for i in picked]
         out += [(c, nearest(s, centres), g) for c, s, g in zip(group, shapes, gaps)]
@@ -204,9 +209,13 @@ def main():
         bad += bool(wrong)
         if wrong:
             print(x["arm"], x["seed"], {k: (mine[k], x[k]) for k in wrong})
-    for arm in "ABCDEF":
+    for arm in "ABCDEFGH":
         xs = [x for x in published if x["arm"] == arm]
         print(arm, f"{sum(x['pass'] for x in xs)}/{len(xs)} pass")
+    for arm in "CD":
+        kept = [[len(g) for c, _, g in labelled(codas, arm, FIRST_SEED[arm] + t) if g == c["gaps"]] for t in range(20)]
+        print(f"{arm} codas with unchanged gaps: {len(kept[0])} of {len(codas)} in the first run, {kept[0].count(2)} with three clicks; "
+              f"{min(map(len, kept))} to {max(map(len, kept))} over 20 runs")
     print(f"CHECK {'FAILED' if bad else 'PASS'}: {len(published) - bad} of {len(published)} runs recounted the same")
     sys.exit(bool(bad))
 

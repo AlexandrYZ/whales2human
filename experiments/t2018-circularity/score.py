@@ -6,7 +6,7 @@ from fractions import Fraction
 from hashlib import sha256
 import importlib.util
 import json
-from math import dist, isfinite
+from math import dist, isfinite, log
 from multiprocessing import Pool
 from pathlib import Path
 from random import Random
@@ -18,8 +18,7 @@ spec = importlib.util.spec_from_file_location("t2018", HERE.parent / "coda_profi
 t2018 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(t2018)
 
-SHA = "96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf"
-SEEDS = {"B": 61000, "C": 62000, "D": 63000, "F": 64000}
+SEEDS = {"B": 61000, "C": 62000, "D": 63000, "F": 64000, "G": 61000, "H": 61000}  # G and H added after scoring
 RUNS = 20
 GATE = {"codas": 22068, "scored_cells": 3304, "dates": 195, "years": 21, "clans": 7,
         "mae": [0.109747, 0.205440, 0.198527], "ci": [[0.086382, 0.108274], [0.065354, 0.115317]], "wins": [2434, 2235]}
@@ -34,7 +33,7 @@ def collapse(rows):
 
 def load(path):
     raw = Path(path).read_bytes()
-    if sha256(raw).hexdigest() != SHA:
+    if sha256(raw).hexdigest() != t2018.SHA:
         raise SystemExit("Unexpected S02 digest")
     rows = []
     for r in csv.DictReader(raw.decode("utf-8-sig").splitlines()):
@@ -76,7 +75,7 @@ def relabel(rows, arm, seed):
                     rng.shuffle(c)
                 gaps = zip(*columns)
             gaps = [tuple(g) for g in gaps]
-            shapes = [[v / sum(g) for v in g] for g in gaps]
+            shapes = [g if arm == "G" else [log(v) for v in g] if arm == "H" else [v / sum(g) for v in g] for g in gaps]
             centres = [shapes[i] for i in rng.sample(range(len(where)), len(set(labels)))]
             labels = [str(min(range(len(centres)), key=lambda k: round(dist(s, centres[k]) ** 2, 12))) for s in shapes]
         for i, label, g in zip(where, labels, gaps):
@@ -123,7 +122,7 @@ def main():
     with Pool() as pool:
         runs = sorted([real] + pool.map(run, jobs, chunksize=1), key=lambda x: (x["arm"], x["seed"] or 0))
     (HERE / "results.json").write_text("[\n" + ",\n".join(json.dumps(x) for x in runs) + "\n]\n", encoding="utf-8")
-    for arm in "ABCDEF":
+    for arm in "ABCDEFGH":
         xs = [x for x in runs if x["arm"] == arm]
         spread = lambda values: f"{mean(values):.2f} ({min(values):.2f} to {max(values):.2f})"
         print(f"{arm} pass {sum(x['pass'] for x in xs)}/{len(xs)}",
