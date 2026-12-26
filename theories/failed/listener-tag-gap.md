@@ -1,10 +1,22 @@
 # [NEW] · A call missing from the listener's tag is a natural experiment
 
-@aklto with Claude Code (Claude Opus 5.5) · 25 December 2026 · exploratory (four tag pairs used before) · [plan](../../experiments/cause-logged-listener/plan.md) committed before any count · retired idea for **Stage 5, Cause**
+@aklto with Claude Code (Claude Opus 5.5, corrections with Claude Opus 5.6) · 25 December 2026, **corrected 26 December 2026** · exploratory (four tag pairs used before) · [plan](../../experiments/cause-logged-listener/plan.md) committed before the scorer and its outputs · retired idea for **Stage 5, Cause**
 
-Playback is not allowed here, so Stage 5 needs a natural experiment: something that takes a call away from one listener for a reason unrelated to the whales' behavior. The obvious candidate in two-tag data is a call made by whale A that is **written down on A's tag but not on the tag of whale B**. If B's tag missed it, maybe B was out of range or masked and missed it too. Comparing what B does next after logged and missed calls would then work like a coin-flip playback.
+Playback is not allowed here, so Stage 5 needs a natural experiment: something that takes a call away from one listener for a reason unrelated to the whales' behavior. A tempting candidate in two-tag data is a call made by whale A that is **written down on A's tag but not on the tag of whale B**. If B's tag missed it, maybe B missed it too. Comparing what B does next after logged and missed calls would then work like a coin-flip playback.
 
-**It does not work on the open Dominica tag pairs.** On the four clock-aligned pairs of S19A, inside the stretch where both tags have annotations (first to last logged row, with the plan's 60 s and 30 s margins) and with both whales at least 5 m deep, **160 of 160** calls of one wearer are logged on the other wearer's tag. There is no "missed" group to compare. All 182 calls without any copy (not counting 92 that the table credits to both wearers) fall where the listener's tag was not annotated or a whale was near the surface. A stricter definition (the copy must match every interval within 2 ms) does split the calls 118 to 42. That split is about measurement, not hearing, and it fails the balance test.
+**It gave no usable natural experiment on the four planned S19A tag pairs.** Inside the stretch where both tags have listed codas, and with both whales at least 5 m deep, **160 of 160** calls of one wearer are logged on the other wearer's tag. There is no "missed" group to compare. A stricter definition (the copy must match every interval within 2 ms) splits the calls 118 to 42, but all 42 still have the call on the listener's tag, and the split fails the plan's balance rule.
+
+**Calls without a copy do exist, and the table cannot say why.** After review we counted 46 of them with both whales deep and 300 m or more apart in depth: 26 on these four pairs and 20 on two pairs the plan had left out. None of the 46 has any coda listed on the listener's tag within 39 minutes. A call that did not reach the tag and a stretch nobody annotated look the same there.
+
+## What was already known
+
+The main fact was on record before this study, and the first version of this page did not say so.
+
+- [T-2304 follow-up](../current/receiver-listing.md) (@SeiOkami, [#2519](https://github.com/DenisSergeevitch/whales2human/pull/2519)) is the closest study. On the same four pairs it asked whether the listener moves differently before a wearer's coda that its table lists than before one it does not. It found 98 listed and 9 unlisted calls, all nine with the listener at the surface, and no comparable pair.
+- [T-1487](../current/deaf-surface.md) (@boris-timofeenko, [#1487](https://github.com/DenisSergeevitch/whales2human/pull/1487)) compared all listed calls on the same four pairs. A tag lists 97% of them at 5 to 50 m and 10% at 0 to 0.5 m. For calls of the second wearer, the unit used here, it is 125 of 128 at 2 to 50 m and 5 of 61 above 2 m. It places most of the loss in stretches where the table has nothing, "most likely" never annotated.
+- [T-1653](../../experiments/listing-share/README.md) (@yesetsissenov, [#1653](https://github.com/DenisSergeevitch/whales2human/pull/1653)) added 078b and 133a/b. It found 0 of 199 calls listed below 400 m and warned that depth and distance cannot be separated there.
+
+So 160 of 160 at depth and 20 of 80 near the surface re-check a known pattern on the same recordings. New here are the balance of the listener's own calling and heard calls, the listener's next call, the strict split, and the count of deep calls without a copy.
 
 ## What was tested
 
@@ -14,31 +26,52 @@ Plan: [experiments/cause-logged-listener/plan.md](../../experiments/cause-logged
 | --- | ---: |
 | Codas credited to a wearer, 4 pairs × 2 directions | 497 |
 | credited to both wearers | −102 |
-| outside either tag's annotated span | −155 |
+| outside either tag's first to last row, with margins of 60 and 30 s | −155 |
 | a whale shallower than 5 m | −80 |
 | **eligible** | **160** |
 | logged on the listener's tag (L) | **160** |
 | not logged | **0** |
 
-2015-03-19 (sw15_078a/c) gives no eligible call: none lies inside both annotated spans with both whales deep.
+2015-03-19 (sw15_078a/c) gives no eligible call: none lies inside both spans with both whales deep.
 
-## Where the missing calls are (post hoc)
+**The pairs were selected on the thing measured.** They have a shared clock because their tables list the same codas. That favors pairs in which the listener's table holds the caller's codas.
 
-Written after the first run, [diag.py](../../experiments/cause-logged-listener/diag.py), [output](../../experiments/cause-logged-listener/output-diag-posthoc.txt):
+## Where the calls without a copy are (post hoc)
 
-| First step the call fails | Copy within 1 s on the listener's tag | No copy |
-| --- | ---: | ---: |
-| credited to both wearers | 10 | 92 (logged as the listener's own) |
-| outside the listener's annotated span | 19 | 108 |
-| outside the caller's annotated span | 14 | 14 |
-| a whale shallower than 5 m | 20 | 60 |
-| eligible | 160 | 0 |
+Written after the first run: [diag.py](../../experiments/cause-logged-listener/diag.py), [output](../../experiments/cause-logged-listener/output-diag-posthoc.txt). The last column was added after review: [review.py](../../experiments/cause-logged-listener/review.py), [output](../../experiments/cause-logged-listener/output-review-posthoc.txt).
 
-A copy within 1 s happens by chance at 6.3% of decoy times shifted by ±30, ±60, ±90 s, so the 160 copies are almost all real. **Missing from the listener's tag means "that part of the tag was not annotated" or "near the surface", where S19A lists few codas ([T-1487](../current/deaf-surface.md)).** Neither is evidence that the listener did not hear.
+| First step the call fails | Copy within 1 s | No copy | Listener during the calls without a copy |
+| --- | ---: | ---: | --- |
+| credited to both wearers | 10 | 92 | logged as the listener's own |
+| before the listener's first row or after its last | 0 | 107 | 68 before its tag was on, 5 before the tag was on its whale, 8 above 2 m, **26 at 383 to 888 m** |
+| within the 60 or 30 s margin of the listener's rows | 19 | 1 | above 2 m |
+| within the same margin of the caller's rows | 14 | 14 | above 2 m |
+| a whale shallower than 5 m | 20 | 60 | at 1.53 m or less |
+| eligible | 160 | 0 | |
+
+- **The 26 deep calls** come in 3 bouts. The whales are 300 to 522 m apart in depth.
+- **The 60 calls at the 5 m gate** all have the *listener* at the surface. In 28 of them the caller is below 5 m, down to 19 m. A gate of 2 m already gives 168 of 168. The one call with only the caller shallow has a copy.
+- **Surface and missing annotation are mixed up.** 41 of the 60 fall in a stretch of more than 600 s without any row on the listener's tag.
+- **Chance.** An other-voice row lies within 1 s of the arrival moved by ±30, ±60 or ±90 s in 10.5% of cases for the eligible calls and 6.3% for all 497. Chance does not explain 160 of 160.
+
+## The other same-day pairs (post hoc)
+
+The plan named four pairs and did not mention the rest. With its rules unchanged:
+
+| Pair | Clock | Eligible | Logged | Not logged | Listener depth | Depth gap |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| sw15_078b/c | 4 shared codas | 7 | 0 | **7** | 627 to 635 m | 366 to 390 m |
+| sw15_100a/b | written tag-on times | 13 | 0 | **13** | 662 to 679 m | 542 to 633 m |
+| sw16_133a/b | 9 shared codas | 3 | 3 | 0 | | |
+| sw14_106a/b, sw14_114a/b, sw15_078a/b | | 0 | | | | |
+
+The 100a/b clock agrees with photographs to about 5 s ([#2023](https://github.com/DenisSergeevitch/whales2human/pull/2023), as used in [three more pairs](../current/three-more-pairs.md)). The nearest row on the listener's tag is 2,532 s away or more, so the result does not depend on it.
+
+**These 20 calls do not rescue the experiment.** They are 2 bouts. The median depth gap is 559 m, against 1.35 m for the 160, so pooling them would fail the balance rule by far (standardized difference −6.9). Their listeners' tables are empty for hours around them.
 
 ## The strict split
 
-[Output](../../experiments/cause-logged-listener/output-strict.txt). Requiring the copy to match click count and every interval within 2 ms leaves 118 logged and 42 "unlogged". Each of the 42 has a row within 1 s on B's tag: 36 with the same click count and one interval off by more than 2 ms, 3 with more clicks, 3 with fewer. These are the same call measured differently.
+[Output](../../experiments/cause-logged-listener/output-strict.txt). Requiring the copy to match click count and every interval within 2 ms leaves 118 logged and 42 "unlogged". Each of the 42 has a row within 1 s on B's tag: 36 with the same click count, 3 with more clicks, 3 with fewer. Of the 36, 15 have one interval off by more than 2 ms and 21 have two to four. Within 20 ms, 217 of the 220 clicks line up. These are the same calls measured differently.
 
 | Balance, strict exposure | Logged | Not | SMD (bout bootstrap 95%) |
 | --- | ---: | ---: | --- |
@@ -47,47 +80,64 @@ A copy within 1 s happens by chance at 6.3% of decoy times shifted by ±30, ±60
 | placebo: B coda in the 10 s before | 0.28 | 0.36 | −0.17; rate difference −0.077 (−0.253 to +0.048) |
 | all others | | | within ±0.16 |
 
-B then called within 10 s after 28 of 118 logged and 17 of 42 "unlogged" calls: −0.167 (−0.324 to −0.044), adjusted −0.095 (−0.216 to −0.030). By the plan this contrast is not interpreted, because balance failed. Both groups have a copy on B's tag, so it does not compare heard with missed calls. Only 3 dates and 19 bouts contribute, 2015-03-31 gives 91 of the 160 rows, and the per-direction depth-gap SMDs change sign (−0.57 to +0.65; [table](../../experiments/cause-logged-listener/output-strict.txt)). The balance failure therefore rests on the plan's point rule and is compatible with low power. It does not show a systematic imbalance.
+B then called within 10 s after 28 of 118 logged and 17 of 42 "unlogged" calls: −0.167 (−0.324 to −0.044), adjusted −0.095 (−0.216 to −0.030). **By the plan this contrast is not interpreted, because balance failed.** Both groups have the call on B's tag, so it does not compare heard with missed calls. It is also fragile. The 19 bouts are 14 exchanges once both directions are put on one clock, and resampling those gives −0.346 to +0.008 (post hoc).
 
-## Checks after review (post hoc)
+Only 3 dates contribute, 2015-03-31 gives 91 of the 160 rows, and the per-direction depth-gap SMDs change sign (−0.71 to +0.65; [table](../../experiments/cause-logged-listener/output-strict.txt)). The balance failure rests on the plan's point rule and is compatible with low power. It does not show a systematic imbalance.
 
-These were added after the self-review, using the same [diag.py](../../experiments/cause-logged-listener/diag.py) and [output](../../experiments/cause-logged-listener/output-diag-posthoc.txt), parts 5 to 7.
+**The planned flag for "B calling while the call arrives" contains part of the response (found at review).** It also counts a coda that B starts up to 1 s after the call. Of its 41 flagged rows, 8 are flagged only by such a coda, and all 8 count as a response. With codas started by the end of the call only, the SMD is −0.33 and fails the 0.25 rule as well. B then called within 10 s after 12 of 98 logged and 4 of 29 "unlogged" calls when it was not calling, and after 16 of 20 and 13 of 13 when it was. The verdict stays.
 
-- **Margin, or truly outside?** Of the 127 calls failing the listener-span step, 107 arrive before the first or after the last annotated row on the listener's tag, and none of these has a copy. The 20 that fall inside the span but within the 60 s or 30 s margin have a copy in 19 cases and lack one in 1.
-- **Clock.** For each pair, the start differences of strictly matched codas lie within 0.091 s of the constant (n = 75, 9, 176, 60). None is beyond 1 s. A real copy displaced out of the ±1 s window by clock or travel time is therefore unlikely on these pairs.
-- **Listener's own calling.** With the strict rule, B called within 10 s after 5/91 logged and 3/28 "unlogged" calls when B was not already calling, and after 23/27 and 14/14 when it was. Most of the raw −0.167 comes from B already calling in 33% of "unlogged" rows against 23% of logged rows. This is descriptive only, with no test.
+**Clock (post hoc).** For each pair, the start differences of strictly matched codas lie within 0.091 s of the constant (n = 75, 9, 176, 60).
 
 ## Verdict
 
-- **Primary exposure: no natural experiment.** 0 unlogged calls among 160 eligible. Assumptions untestable, Stage 5 Cause *found* **not passed**.
-- **Strict exposure: the plan's balance rule fails** on depth gap. Not passed. The strict split measures copies, not hearing.
-- **This 0 of 160 follows largely from the design.** Eligibility keeps only calls inside both tags' annotated stretches and below 5 m. Those are exactly where this table logs codas on both tags, so the test shows that in S19A a "miss" cannot be separated from missing annotation or the surface. It does not show that sperm whales never miss calls.
-- An independent recount ([recount.py](../../experiments/cause-logged-listener/recount.py), pandas and its own reader, [output](../../experiments/cause-logged-listener/output-recount.txt)) gives the same 497/102/155/80/160, 160/0 and 118/42, every point SMD, the placebo difference and 28/118 against 17/42. It reuses the plan's rules and the listed clock constants. It does not recompute bootstrap intervals, the adjusted difference, the date tables or diag.py, which imports score.py.
+- **Primary exposure: no natural experiment.** 0 unlogged calls among 160 eligible. The assumptions cannot be tested, Stage 5 Cause *found* **not passed**. The plan did not foresee an empty group. "Not passed" is the only reading its pass rule allows.
+- **Strict exposure: the plan's balance rule fails** on depth gap. Not passed.
+- **The 0 of 160 follows largely from the design.** Eligibility keeps calls inside both tables' listed stretches and below 5 m, on pairs chosen for shared codas. It does not show that sperm whales, or their tags, never miss calls.
+- An independent recount ([recount.py](../../experiments/cause-logged-listener/recount.py), pandas and its own reader, [output](../../experiments/cause-logged-listener/output-recount.txt)) gives the same 497/102/155/80/160, 160/0 and 118/42, every point SMD, the placebo difference and 28/118 against 17/42. It reuses the plan's rules and the listed clock constants. It does not recompute bootstrap intervals, the adjusted difference, the date tables, diag.py or review.py. Those two import score.py.
 
 ## What to preserve
 
-- **Before using a missing record as a missing call, cross-tabulate it against annotation coverage and depth.** Here every miss lies outside the annotated record or near the surface. This partly follows from the eligibility rules, and it is the point: the data contain no other kind of miss.
-- A 2 ms interval mismatch between two tags is not a miss. It is more common when the listener is calling at the same time.
-- The test needs a listener whose tag was annotated through the whole period, deep, with a caller far enough away to drop out. In S19A that never happens inside the annotated spans.
+- **Before using a missing record as a missing call, cross-tabulate it against annotation coverage and depth.** On these pairs each call without a copy has the listener without a tag, at the surface, or deep and far from the caller in a stretch where its table is empty.
+- A 2 ms interval mismatch between two tags is not a miss.
+- The test needs a listener whose tag was annotated through the whole period, deep, with a caller far enough away to drop out. The 46 deep calls have the depth and the distance, but not the annotation.
+
+## Corrections of 26 December 2026
+
+An independent review found these. The plan, the scorer, the outputs of 25 December and the verdict are unchanged.
+
+| First version | Now |
+| --- | --- |
+| "It does not work on the open Dominica tag pairs" | The four planned pairs only. Two others hold 20 eligible calls without a copy. |
+| All misses fall "where the listener's tag was not annotated or a whale was near the surface", and "the data contain no other kind of miss" | 26 of the 182 have both whales deep and at least 300 m apart in depth. Whether these calls reached the tag is unknown. |
+| A deep listener with a distant caller "never happens inside the annotated spans" | It happens 20 times on 078b/c and 100a/b, between the first and last row but far from any row. |
+| T-1487 cited only for few codas near the surface, T-2304 not at all | Both had the main fact. See [above](#what-was-already-known). |
+| "Most of the raw −0.167 comes from B already calling" | Withdrawn. A different share of flagged calls accounts for 53% with the planned flag and 64% with the cleaned one, on 14 exchanges and without a test. |
+| B called after "23/27 and 14/14" when already calling | Those rows include 8 calls where B started only afterwards. Without them 16/20 and 13/13. |
+| 36 rows with "one interval off" | 15 with one, 21 with two to four. |
+| A mismatch "is more common when the listener is calling at the same time" | Withdrawn. The interval of that difference includes zero. |
+| Gaps of annotation inside the span "are not known" | They can be read from the table. See the 41 of 60 above. |
+| Caller-shallow, listener-deep calls among the 80 are "the closest thing" to out of range | There is one, and it has a copy. |
+| Depth-gap SMDs by direction "−0.57 to +0.65" | −0.71 to +0.65. |
 
 ## Limits
 
-- Four pairs on four dates, all used before; this adds no independent encounter.
-- The clock offsets come from codas logged on both tags. They are constants and agree with earlier work to the ms, but a call with a very different travel time (> 1 s off the constant) would be counted as unlogged.
-- The "annotated span" uses the first and last logged row of each tag; gaps of annotation inside the span are not known. Real misses inside unannotated gaps would hide among the 160 only if a chance row fell within 1 s (6% rate).
-- Horizontal distance is not recorded; depth gap is the only separation proxy.
-- The 80 calls lost to the 5 m gate include caller-shallow, listener-deep cases, the closest thing to "out of range" here. They were not split, because surface annotation is incomplete. Not tested.
-- The plan header named the owner as @aklto; the GitHub handle is @aklto (corrected after the run, no rule changed).
-- **The plan text has the clock sign reversed** (found at review). It writes "t_A = t_B + offset" and "a = s − offset_dir". The code, like [unanswered_turn.py](../../experiments/unanswered_turn.py), uses time on the second tag = time on the first tag + listed offset (for example sw14_119b = sw14_119a − 1870.161 s). The re-estimated offsets confirm that sign. Followed literally, the plan's sentence would put every arrival at twice the offset.
-- **Independence.** The bout bootstrap resamples bouts separately within each date × direction. An exchange can appear as calls in A→B and as responses in B→A, and 10 s windows of neighbouring calls overlap. The strict-rule intervals are probably too narrow. The headline 160/0 needs no interval.
-- The listener's codas that the table also credits to the caller are removed from the response, the placebo and the 60 s own-call count, but not from `overlapB`.
-- score.py gained an early exit for an empty arm after the first run crashed there. No rule changed.
-- [#3024](https://github.com/DenisSergeevitch/whales2human/pull/3024) (other tag and coda gap before upright rest) uses the same tag pairs for a different outcome and was not cited before review.
+- Four pairs on four dates in the main count, all used before, and so are the dates of the other pairs. This adds no independent encounter.
+- The clock offsets come from codas logged on both tags. A call more than 1 s off the constant would be counted as unlogged.
+- Horizontal distance is not recorded. Depth gap is the only separation proxy.
+- **Callers.** The 102 double credits are 51 calls counted from both sides, 37 of them on 2014-04-29. [T-1940](../current/cross-view-callers.md) found the same 37 among 61 matched codas of that date. The caller of the 34 eligible calls of 2014-04-29 is therefore less certain.
+- **Independence.** The planned bootstrap resamples bouts separately within each date × direction, although an exchange can appear as calls in A→B and as responses in B→A. Resampled by joined exchange, the interval of the raw response difference is wider and includes zero, that of the depth gap is slightly wider and that of the placebo slightly narrower ([part G](../../experiments/cause-logged-listener/output-review-posthoc.txt)). The headline 160/0 needs no interval.
+- The listener's codas that the table also credits to the caller are removed from the response, the placebo and the 60 s own-call count, but not from the flag for B calling.
+- **The plan text has the clock sign reversed.** It writes "t_A = t_B + offset" and "a = s − offset_dir". The code, like [unanswered_turn.py](../../experiments/unanswered_turn.py), uses time on the second tag = time on the first tag + listed offset (for example sw14_119b = sw14_119a − 1870.161 s). The re-estimated offsets confirm that sign.
+- score.py gained an early exit for an empty group after the first run crashed there. No rule changed.
+- The owner's handle in the plan header was corrected after the run. No rule changed. The plan also mentions a "lane" and a "claims file", which are private working notes, and its commands name a local folder. Use `$D` as in the [replay](../../experiments/README.md#a-call-missing-from-the-listeners-tag-stage-5-natural-experiment).
+- [#3024](https://github.com/DenisSergeevitch/whales2human/pull/3024) (other tag and coda gap before upright rest, open) uses the same tag pairs for a different outcome.
 
 ## Next decisive test
 
-A recording where the listener's hearing is cut by something external and *documented*: a ship or sonar loud on the listener's tag and quiet on the caller's, with continuous annotation of both tags through the event. Candidate archives: the S06/S429C deployments with ship passes, or the Norwegian 3S tag pairs. Check annotation coverage before counting a miss.
+Listen to the listener's tag at the 46 deep calls. If the sound is there and the caller's codas are not, the tag did miss them, and the balance test can be tried on new pairs with both kinds of call. If the codas are audible, the table was not filled in.
+
+A stronger design needs something external and *documented* that cuts the listener's hearing: a ship or sonar loud on the listener's tag and quiet on the caller's, with both tags annotated through the event. We have not looked for such a recording.
 
 ## Sources
 
-[S19A](../../SOURCES.md#s19a-retagged-deployment) (Assayag, Gero, Paradise, Diamant; Dominica Sperm Whale Project), [S06](../../SOURCES.md#s06-depth-and-posture) (Jacobs and colleagues), depth only, read with [tools/s06.py](../../tools/s06.py) default repairs.
+[S19A](../../SOURCES.md#s19a-retagged-deployment) (Assayag, Gero, Paradise, Diamant; Dominica Sperm Whale Project), [S06](../../SOURCES.md#s06-depth-and-posture) (Jacobs and colleagues), depth only, read with [tools/s06.py](../../tools/s06.py) default repairs. Times on the whale from the [behaviour labels](../../experiments/behaviour-labels/deployments.csv).
