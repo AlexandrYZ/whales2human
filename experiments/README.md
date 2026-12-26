@@ -44,6 +44,8 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 [T-1443 · Three-way wearer-form audit](recheck-wearer-repertoire/README.md) · [Frozen plan](recheck-wearer-repertoire/plan.md) · Reconstruct the original 145 corrected returns and the only eligible three-way comparison with two standard-library replays.
 
+[T-1443 · Earlier own transitions](recheck-wearer-predecessor-form/README.md) · [Frozen plan](recheck-wearer-predecessor-form/plan.md) · Replay the 145 corrected returns. Ten forecasts differ from the intervening form and the unordered repertoire, zero from repeating the last form.
+
 [T01 · Two recent hunting depths](../theories/current/recent-buzz-layer.md#replay-and-evidence-limits) · [Plan](recheck-recent-buzz-layer/plan.md). Replay on pinned S160W. Expect 281 issues, 278 scores and only five band hits that can change cue under the local control.
 
 [T-3018 · Early and late coda tilt](recheck-disjoint-coda-tilt/README.md) · [Result](../theories/current/disjoint-coda-tilt.md). Replay and independently recount the late spacing forecast on four pinned CSVs.
