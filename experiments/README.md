@@ -884,7 +884,7 @@ python3 -I experiments/shared-gap-accounting/check.py "$D/clall.txt"
 python3 -I experiments/shared-gap-accounting/starts.py "$D/clall.txt"
 ```
 
-Expect 129 joint changes in 8,235 forecasts, +0.214068 of +0.308614 points and −0.118215% on the 7,649 unchanged rows. Counting [only newly starting gaps](shared-gap-accounting/starts.txt) gives +0.208560% on all rows and −0.230658% on the same subset.
+Expect 129 joint changes in 8,235 forecasts, +0.214068 of +0.308614 points and −0.118215% on the 7,649 unchanged rows. In the [post hoc check](shared-gap-accounting/restore.md), restoring one run shortens both gaps in 58 of 129 cases. Counting [only newly starting gaps](shared-gap-accounting/starts.txt) gives +0.208560% on all rows and −0.230658% on the same subset.
 
 ## T-2680 · Within-bout coda tempo drift and inter-coda gap coupling on single wearers (S19A)
 
