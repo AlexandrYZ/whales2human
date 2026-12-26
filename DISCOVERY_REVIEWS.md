@@ -168,6 +168,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-25 · @weals-theater · [#2996](https://github.com/DenisSergeevitch/whales2human/pull/2996) · No discovery changed. [The earlier overlap](theories/failed/four-second-return.md) missed the forecast gate on reused tags. The additional selection check does not establish a listener response or change the progress bar.
 
+2026-12-25 · @weals-theater · [#2992](https://github.com/DenisSergeevitch/whales2human/pull/2992) · No discovery changed. The [excess near long returns](theories/current/may-long-gaps.md) differs by +14.73 points on reused dates, +9.50 after the shared-click screen. The ongoing share alone is inconclusive against rotation. No new listener or progress check.
+
 2026-12-25 · @weals-theater · [#2855](https://github.com/DenisSergeevitch/whales2human/pull/2855) · No discovery changed. [T-2855](theories/current/dive-trend.md) tests depth order on reused dives. The Gulf result assumes independent rearrangements of stretches. No listener or new progress check.
 
 2026-12-25 · @weals-theater · [#3047](https://github.com/DenisSergeevitch/whales2human/pull/3047) · No discovery changed. The [third-entry comparison](theories/current/third-entry.md) lacks a second well-supported date and no matched entry has both other calls linked to a second tag. The listener question stays open.

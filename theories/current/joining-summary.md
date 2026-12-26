@@ -93,6 +93,8 @@ did every delay on one side clear every delay on the other by that
 much. Look for a partial echo before grouping clicks and retain
 unresolved assignments.
 
+**Check the shared clicks.** In [T-2992](may-long-gaps.md) the difference in excess over rotation falls from +14.73 to +9.50 points, below the +10 criterion, after screening shared clicks. An ongoing call is common under rotation too. Re-mark overlapping and separated calls blind under the same rules in both collections.
+
 ## The 21 pages
 
 Pages that test whether, when or why two whales start within a second of each other. Left out: pages on what a joined coda looks like (T-552, T-1164), on checking labels (T-762) and on single close pairs.

@@ -17909,6 +17909,10 @@ Expect 959 starts, 91/73 exposed, no overlap with the masking probes, 73 travel 
 
 [Result](../theories/failed/four-second-return.md) · [Five replays, inputs and plans](four-second-return/README.md). A previous overlap missed the one-second forecast gate. Test whether a decision could have been issued without a later cluster mark.
 
+## T-2992 · The last second of a long wait in May
+
+[Question and result](../theories/current/may-long-gaps.md) · [Plans, versions and commands](may-long-gaps/README.md). Compare 238 and 84 matched pairs, check every return, then locate unlisted May candidates from the sound.
+
 ## T-865 lead placebo for wearer joining
 
 [T-865](../theories/current/lead-placebo.md) · [plan](lead-placebo-plan.md) · [#865](https://github.com/DenisSergeevitch/whales2human/pull/865).
