@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Pre-registered scorer for pre-coda planning latency vs. post-coda recovery asymmetry.
 
-Implements experiments/pre-post-pause-asymmetry/plan.md verbatim using Python 3.11+
-standard library only. Deterministic seeds; no external data rows written to output.
+Implements experiments/pre-post-pause-asymmetry/plan.md using Python 3.11+ standard library
+only. Deterministic seeds; no external data rows written to output. Runs that are not in the
+plan stand under "Added after scoring" in main() and in the list "added_after_scoring" of the output.
 """
 from __future__ import annotations
 
@@ -14,17 +15,14 @@ import json
 import math
 import os
 import random
+import re
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 EXPECTED_SHAS = {
     "s19a": "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856",
     "s01_dialogues": "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2",
-    "s01_codas": "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45",
-    "s02": "96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf",
-    "s03": "7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d",
-    "s782m": "67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71",
 }
 
 HEBREW_MONTHS = {
@@ -45,7 +43,9 @@ HEBREW_MONTHS = {
 UNCLASSIFIED_TYPES = frozenset({"", "noise", "-noise", "i", "na", "#n/a"})
 MIN_ICI_S = 0.015
 DUP_TOL_S = 0.002
-SKIP_TAGS = frozenset({"sw15_091a", "sw15_078c"})
+SKIP_TAGS = frozenset({"sw15_091a", "sw15_078c"})  # planned, S06 names: match no tag in S19A
+SKIP_TAGS_S19A = frozenset({"sw091a", "sw078c"})  # the same two tags as S19A writes them
+LONG_CLICKS = 10
 
 BOOT_B = 2000
 BOOT_SEED = 20261226
@@ -721,7 +721,6 @@ def analyze_subset(
     res["bootstrap_95ci"] = boot_ci
     res["time_reversal_perm_p"] = perm_pvals
     res["lodo"] = lodo_summary
-    res["per_date"] = per_date_rows
     return res
 
 
@@ -729,6 +728,7 @@ def breakdown_by_group(
     interior: list[InteriorCoda],
     key_fn,
     min_n: int = 30,
+    centre_group: bool = False,
 ) -> list[dict]:
     demeaned, _ = demean_interior(interior)
     groups: dict[str, list[tuple[float, ...]]] = defaultdict(list)
@@ -740,6 +740,9 @@ def breakdown_by_group(
     for k, vecs in sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0])):
         if len(vecs) < min_n:
             continue
+        if centre_group:
+            means = [sum(col) / len(vecs) for col in zip(*vecs)]
+            vecs = [tuple(x - m for x, m in zip(v, means)) for v in vecs]
         m = metrics_from_gram(compute_gram(vecs))
         out.append(
             {
@@ -864,26 +867,14 @@ def main() -> None:
     paths = {
         "s19a": args.input_root / "S19A/dswp-2014-2016-retagged-maor-2025.csv",
         "s01_dialogues": args.input_root / "S01/sperm-whale-dialogues.csv",
-        "s01_codas": args.input_root / "S01/DominicaCodas.csv",
-        "s02": args.input_root / "S02/pacific_coda_data.csv",
-        "s03": args.input_root / "S03/codasp.galapagos.20260423.csv",
-        "s782m": args.input_root / "S782M/data_MedSpermWhales_AnalysedCodas.csv",
     }
 
     verified_shas = {}
     for key, p in paths.items():
-        if key in {"s19a", "s01_dialogues"}:
-            if not p.exists():
-                raise FileNotFoundError(f"Missing required input: {p}")
-            got = sha256_file(p)
-            if got != EXPECTED_SHAS[key]:
-                raise ValueError(f"SHA mismatch for {key}: got {got}, expected {EXPECTED_SHAS[key]}")
-            verified_shas[key] = got
-        elif p.exists():
-            got = sha256_file(p)
-            if got != EXPECTED_SHAS[key]:
-                raise ValueError(f"SHA mismatch for {key}: got {got}, expected {EXPECTED_SHAS[key]}")
-            verified_shas[key] = got
+        got = sha256_file(p)
+        if got != EXPECTED_SHAS[key]:
+            raise ValueError(f"SHA mismatch for {key}: got {got}, expected {EXPECTED_SHAS[key]}")
+        verified_shas[key] = got
 
     s19a_rows, s19a_load = load_s19a(paths["s19a"])
     s01_rows, s01_load = load_s01_dialogues(paths["s01_dialogues"])
@@ -942,12 +933,77 @@ def main() -> None:
         int_primary, lambda it: it.ctype if it.ctype_classified else None, min_n=30
     )
 
+    # Added after scoring
+    added = {"S19A_WITHIN_TYPE_DROP_BOTH": res_within_type_drop2}
+
+    int_fixed, diag_fixed = build_interior_codas(s19a_rows, cap_s=10.0, excluded_tags=SKIP_TAGS_S19A)
+    added["S19A_NO_SKIP_TAGS_FIXED"] = analyze_subset(int_fixed, diag_fixed)
+
+    # S01 grouped by real date. REC starts with the tag name that S19A dates.
+    tag_date = {r.tag: r.date for r in s19a_rows}
+    for cap, planned in ((10, int_s01), (5, int_s01_cap5), (20, int_s01_cap20)):
+        dated = [replace(it, date=tag_date[it.tag[:6]]) for it in planned]
+        added[f"S01_BY_EXCERPT_CAP{cap}"] = analyze_subset(dated, {})
+        added[f"S01_BY_TAG_CAP{cap}"] = analyze_subset(
+            [replace(it, stratum=(it.date, it.tag[:6])) for it in dated], {}
+        )
+
+    # The primary codas with other gap measures and other screens.
+    by_idx = {r.row_idx: r for r in s19a_rows}
+    s01_by_idx = {r.row_idx: r for r in s01_rows}
+    triples = [(it, *(by_idx[k] for k in it.row_indices)) for it in int_primary]
+
+    def regap(gap) -> list[InteriorCoda]:
+        return [
+            replace(it, g_pre=math.log(gap(a, b)), g_post=math.log(gap(b, c))) for it, a, b, c in triples
+        ]
+
+    added["S19A_START_TO_START"] = analyze_subset(regap(lambda a, b: b.tsto - a.tsto), {})
+    added["S19A_END_TO_END"] = analyze_subset(
+        regap(lambda a, b: b.tsto + b.duration - a.tsto - a.duration), {}
+    )
+    added["S19A_NO_LONG_CODA"] = analyze_subset(
+        [it for it, a, b, c in triples if max(a.nclicks, b.nclicks, c.nclicks) <= LONG_CLICKS], {}
+    )
+
+    other: dict[str, list[float]] = defaultdict(list)  # starts of codas labelled Focal == 0
+    with paths["s19a"].open(newline="", encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            if parse_float(r["Focal"]) == 0.0:
+                other[r["Tag"].strip()].append(float(r["TsTo"]))
+    clean = [
+        it for it, a, _, c in triples if not any(a.tsto <= t <= c.tsto + c.duration for t in other[it.tag])
+    ]
+    added["S19A_NO_OTHER_CODA"] = analyze_subset(clean, {})
+    in_gap = sum(
+        any(a.tsto + a.duration < t < b.tsto or b.tsto + b.duration < t < c.tsto for t in other[it.tag])
+        for it, a, b, c in triples
+    )
+
+    def signature(it: InteriorCoda, rows: dict[int, CodaRow]) -> tuple:
+        gaps = (math.exp(it.g_pre), math.exp(it.g_post), math.exp(it.d_curr))
+        return (it.tag[:6], *(rows[k].nclicks for k in it.row_indices), *(round(g, 2) for g in gaps))
+
+    in_s01 = {signature(it, s01_by_idx) for it in int_s01}
+    added["S19A_SHARED_WITH_S01"] = analyze_subset(
+        [it for it in int_primary if signature(it, by_idx) in in_s01], {}
+    )
+    s01_dur = {(r.tag[:6], round(r.tsto, 2)): r.duration for r in s01_rows}
+    longer = sum(r.duration > s01_dur.get((r.tag, round(r.tsto, 2)), math.inf) + 0.1 for r in s19a_rows)
+
+    planned_types = {r["group"] for r in per_type}
+    per_type_centred = breakdown_by_group(
+        int_within_type, lambda it: it.ctype if it.ctype in planned_types else None, min_n=2
+    )
+    per_type_regrouped = breakdown_by_group(
+        int_primary, lambda it: it.ctype if it.ctype_classified else None, centre_group=True
+    )
+
     verdict = evaluate_verdict(res_primary, res_cap5, res_cap20, res_keep1, res_drop2)
 
     out = {
         "meta": {
             "experiment": "pre-post-pause-asymmetry",
-            "plan_sha_note": "See git log for frozen plan.md commit prior to score.py",
             "boot_b": BOOT_B,
             "boot_seed": BOOT_SEED,
             "perm_p": PERM_P,
@@ -959,6 +1015,12 @@ def main() -> None:
             "s19a_cross_tag_dups": dup_info,
             "s01_dialogues": s01_load,
         },
+        "added_counts": {
+            "triples_with_other_coda_start": len(triples) - len(clean),
+            "triples_with_other_coda_start_in_a_gap": in_gap,
+            "s19a_codas_longer_than_same_start_in_s01": longer,
+        },
+        "added_after_scoring": list(added),
         "verdict": verdict,
         "analyses": {
             "S19A_PRIMARY": res_primary,
@@ -968,19 +1030,26 @@ def main() -> None:
             "S19A_DEDUP_DROP_BOTH": res_drop2,
             "S19A_NO_SKIP_TAGS": res_noskip,
             "S19A_WITHIN_TYPE": res_within_type,
-            "S19A_WITHIN_TYPE_DROP_BOTH": res_within_type_drop2,
             "S01_OVERLAP_CAP10": res_s01,
             "S01_OVERLAP_CAP5": res_s01_cap5,
             "S01_OVERLAP_CAP20": res_s01_cap20,
+            **added,
         },
         "breakdowns": {
             "S19A_PRIMARY_PER_WHALE": per_whale,
             "S19A_PRIMARY_PER_TYPE": per_type,
+            "ADDED_PER_TYPE_CENTRED": per_type_centred,
+            "ADDED_PER_TYPE_REGROUPED": per_type_regrouped,
         },
     }
+    for name, r in out["analyses"].items():
+        if name != "S19A_PRIMARY":
+            del r["lodo"]["per_date"]
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(out, indent=2, sort_keys=False) + "\n", encoding="utf-8")
+    # Put every innermost object or list on one line, so the file stays short.
+    text = re.sub(r"[\[{][^\[\]{}]*[\]}]", lambda m: " ".join(m.group().split()), json.dumps(out, indent=1))
+    args.out.write_text(text + "\n", encoding="utf-8")
 
     # Concise stdout summary
     pt = res_primary["point"]
