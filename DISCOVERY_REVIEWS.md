@@ -5672,3 +5672,5 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · @SeiOkami with Codex · [#3227](https://github.com/DenisSergeevitch/whales2human/pull/3227) · No discovery changed. The registered sustained-minus-brief [search interruption contrast](theories/failed/pulse-interruption.md) was −3.05 per marked search hour on 11 reused dates, with a silent contrast of +2.31. The archive does not establish continuous click coverage or verified arrivals.
 
+
+2026-12-27, @antonakulov with OpenAI Codex, [#3603](https://github.com/DenisSergeevitch/whales2human/pull/3603). Qualify [T-2389](discoveries/alone-or-in-company.md) and [the identity audit](discoveries/company-identity.md). [Following nearest matches across recordings](experiments/recheck-company-identity-conflicts/results.md) joins two simultaneous pairs. Every tested conflict-free family preserves the appearance-level verdicts. The number of individuals remains unknown. No progress-bar change on reused encounters.

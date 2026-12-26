@@ -4,7 +4,7 @@
 
 We can keep 386 matches and avoid both contradictions by changing which tracks are matched. The average interval between clicks then differs by **+0.24%** in company and the level reaching the recorder by **-0.013 dB**. Both 95% intervals include zero and stay inside the original limits under **all 378,307,260** allowed consistent choices, including abstentions. This is a statement about recorded appearances. **The requirement of at least 100 distinct whales remains unverified.**
 
-[Plan](plan.md) frozen in `ec840fa533d3b7742bb17253a1c48b24b7f7fcd2` before scoring alternatives. The two paths and preliminary four-link search were already known and are exploratory. This reuses [@abarsegov's #2389](../../discoveries/alone-or-in-company.md) and [@SeiOkami's #3130](../../discoveries/company-identity.md), including the post hoc comparison proposed for @sergey-nechaev. OpenAI Codex wrote both implementations. No new encounters, independent analyst or biological replication. See also the [hunting question guide](../../theories/current/listener-summary.md).
+[Plan](plan.md) frozen in `1e5807c7c1e3cb210e70eb9c54fa87f2bfe508b3` before scoring alternatives. The two paths and preliminary four-link search were already known and are exploratory. This reuses [@abarsegov's #2389](../../discoveries/alone-or-in-company.md) and [@SeiOkami's #3130](../../discoveries/company-identity.md), including the post hoc comparison proposed for @sergey-nechaev. OpenAI Codex wrote both implementations. No new encounters, independent analyst or biological replication. See also the [hunting question guide](../../theories/current/listener-summary.md).
 
 ## Two paths through the same night
 
