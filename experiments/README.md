@@ -54883,3 +54883,15 @@ python3 -I $E/porpoises.py $DATA $RULES 2017 thin 100 3
 
 Expect `PLANNED T-2757, a ship comes, hours +1 to +4: fewer, perhaps hidden. scored 634, weeks 43. missing +0.165 (+0.022 to +0.274)` for 2017 and `no. scored 1278, weeks 102. missing -0.037 (-0.117 to +0.047)` for 2018 and 2019. The scores and checks take a few minutes, each long line 10 to 60 minutes. Fixed seeds, no manual step.
 
+### T-3623 · S299R foraging buzz duration vs. body acceleration (`odba_rms`)
+
+[Result](../theories/failed/s299r-buzz-duration-vs-odba.md) · [plan](s299r-buzz-duration-vs-odba/plan.md) · [scorer](s299r-buzz-duration-vs-odba/score.py) · [independent stdlib check](s299r-buzz-duration-vs-odba/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s299r-buzz-duration-vs-odba/score.py --self-test
+python3 -I experiments/s299r-buzz-duration-vs-odba/score.py --data-dir "$D" --json-out "$D/t3623.json"
+python3 -I experiments/s299r-buzz-duration-vs-odba/check.py --data-dir "$D" --score-json "$D/t3623.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+0.2137`, `p = 0.00488`; `G1` deep `>= 200 m` `+0.0841`, `p = 0.3447`), and `CHECK_PASS max_diff=9.770e-15`.
+
