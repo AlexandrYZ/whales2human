@@ -1486,8 +1486,6 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1193 · Change in resemblance to the mother](maternal-rhythm.md)
 
-[T-2500 · Neither possible caller was in the historical gallery](id-calfset.md)
-
 [T-1468 · One new click on a stereo tag](id-stream.md)
 
 [T-1075 · Rhythm across three renditions](calf-practice.md)
