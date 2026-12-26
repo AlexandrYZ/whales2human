@@ -4,14 +4,17 @@ from collections import Counter, defaultdict
 from hashlib import sha256
 from pathlib import Path
 import subprocess
+import sys
 import numpy as np
 
 here = Path(__file__).resolve().parent
 name = 'id-bandnull-warddetect.py'
 ref = '9781fad3d362390e6bda7c7fa15b61ca9ad76ff3:experiments/'+name
-source = ((here/name).read_bytes() if (here/name).exists()
+external = Path(sys.argv[2]) if len(sys.argv)>2 else here/name
+source = (external.read_bytes() if external.exists()
           else subprocess.check_output(['git','show',ref]))
-assert sha256(source).hexdigest()=='6856cf2549ee6409a3838a3d7526d76ea42eaf48c91d4c07d4bd3763fa948231'
+if sha256(source).hexdigest()!='6856cf2549ee6409a3838a3d7526d76ea42eaf48c91d4c07d4bd3763fa948231':
+    raise ValueError('Unexpected #3292 evaluator')
 # Reviewed #3292 functions only. Omit the output driver.
 code = source.decode().split('\nresults = {}')[0]
 d = {}
@@ -93,7 +96,8 @@ with (here/'id-bandcopy-strictnull-shifts.csv').open('w',newline='') as f:
     for k,c in sorted(results.items()):
         assert c['aligned_exact']<=c['aligned_complete']<=c['rows']
         assert c['shifted_exact']<=c['shifted_complete']<=c['rows']
-        w.writerow([*k,*[c[col] for col in columns]])
+        if k[0]=='all':
+            w.writerow([*k,*[c[col] for col in columns]])
         if k[-1] or k[-2]=='full':
             summary[k[:-1]].append(c)
 out = []
