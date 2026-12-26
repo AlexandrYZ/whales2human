@@ -1,6 +1,6 @@
 # Does a close runner-up height gap flag an unreliable count and timing set?
 
-Exploratory by @alitsvin with Codex. [#2262](https://github.com/alitsvin/whales2human/blob/deebaa1c5602bc1de45a2c342d16fceb20acda03/experiments/id-gapcount.md)
+Exploratory by @alitsvin with Codex. [#2262](https://github.com/alitsvin/whales2human/blob/b3059b60fa736a8dd8c743c054b7a9c1ef67389d/experiments/id-gapcount.md)
 froze the predicted count and measured errors. #2255 and #2260 tested
 a fixed seven-pick quota. The separate id-gapempty study concerns
 any worksheet entry. Here forecast whether all times of the already

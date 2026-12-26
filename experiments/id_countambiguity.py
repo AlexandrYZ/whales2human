@@ -12,7 +12,7 @@ models = ('prior','M','MD','k','Mk','MDk')
 
 
 def read(table):
-    if sha256(table.read_bytes()).hexdigest()!='31ad58ae20c3e3bc0dee35c00caa2697a3740bc2677747f2e2e8036bd5682057':
+    if sha256(table.read_bytes()).hexdigest()!='abbb160399c14906fe60c82d6bcd2fc6fc23a709527e87fde03051799bd38f57':
         raise ValueError(table)
     with table.open() as f:
         for r in csv.DictReader(f):
@@ -23,11 +23,9 @@ def read(table):
             g[nz] = np.log(h[nz]/h[nz+1])
             k = int(g.argmax()+1)
             runner,m = sorted(g)[-2:]
-            p = sorted(map(int,r['picks'].split()[:k]))
-            times = sorted(map(int,r['targets'].split()))
-            tol = 192 if r['panel']=='Remote' else 120
-            full = int(k==len(p)==len(times) and all(abs(a-b)<=tol for a,b in zip(p,times)))
-            assert k==int(r['gap']) and full==int(r['gap_full'])
+            full = int(r['gap_full'])
+            assert k==int(r['gap']) and full in (0,1)
+            assert full<=int(r['gap_exact'])==int(k==int(r['count']))
             yield dict(panel=r['panel'],file=r['file'],day=r['day'],second=int(r['second']),
                        predicted=k,maximum=m,margin=m-runner,full=full,short=int(r['short']))
 

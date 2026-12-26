@@ -10,7 +10,7 @@ from scipy.special import expit
 
 here = Path(__file__).parent.resolve()
 source = Path(sys.argv[1])
-if sha256(source.read_bytes()).hexdigest()!='31ad58ae20c3e3bc0dee35c00caa2697a3740bc2677747f2e2e8036bd5682057':
+if sha256(source.read_bytes()).hexdigest()!='abbb160399c14906fe60c82d6bcd2fc6fc23a709527e87fde03051799bd38f57':
     raise ValueError(source)
 
 
@@ -19,6 +19,35 @@ def read(path):
         return list(csv.DictReader(f))
 
 
+def worksheet_times(root):
+    """Optional independent reconstruction of the #2262 target, kept in memory."""
+    import xlrd
+    from collections import defaultdict
+    marks = defaultdict(list)
+    for name in ('paired-opening','inputs','may-audio'):
+        for line in (here/(name+'.sha256')).read_text().splitlines():
+            if not line.strip():
+                continue
+            digest,rel = line.split(maxsplit=1)
+            if not rel.startswith(('Remote/','S04/')) or not rel.endswith('.xls'):
+                continue
+            path = root/rel
+            if sha256(path.read_bytes()).hexdigest()!=digest:
+                raise ValueError(path)
+            panel = rel.split('/')[0]
+            fs = 96000 if panel=='Remote' else 60000
+            sheet = xlrd.open_workbook(str(path)).sheet_by_index(0)
+            first,col = (0,0) if panel=='Remote' else (1,4)
+            rows = {tuple(round(v*fs) for v in sheet.row_values(i)[col:]
+                          if isinstance(v,(int,float))) for i in range(first,sheet.nrows)}
+            for row in rows:
+                for t in row:
+                    second,offset = divmod(t,fs)
+                    marks[panel,path.stem,second].append(offset)
+    return marks
+
+
+marks = worksheet_times(Path(sys.argv[2])) if len(sys.argv)>2 else None
 data = read(here/'id-countambiguity-decisions.csv')
 summaries = read(here/'id-countambiguity-summary.csv')
 x = []
@@ -34,11 +63,14 @@ for r,t in zip(data,read(source),strict=True):
     margin = m-max(delta)
     assert k==int(r['predicted']) and abs(m-float(r['maximum']))<1e-10
     assert abs(margin-float(r['margin']))<1e-10
-    picks = sorted(map(int,t['picks'].split()[:k]))
-    tol = 120 if t['panel']=='S04' else 192
-    truth = sorted(map(int,t['targets'].split()))
-    full = int(len(truth)==k and max(abs(a-b) for a,b in zip(picks,truth))<=tol)
-    assert full==int(r['full'])
+    full = int(t['gap_full'])
+    assert full==int(r['full']) and k==int(t['gap'])
+    if marks is not None:
+        picks = sorted(map(int,t['picks'].split()[:k]))
+        tol = 120 if t['panel']=='S04' else 192
+        truth = sorted(marks[t['panel'],t['file'],int(t['second'])])
+        assert len(truth)==int(t['count'])
+        assert full==int(len(truth)==k and max(abs(a-b) for a,b in zip(picks,truth))<=tol)
     x.append([m,margin]+[int(k==j) for j in range(1,13)])
     labels.append(full)
 
@@ -74,4 +106,6 @@ for panel in ('Remote','S04'):
                     groups.setdefault(r.get(s['weight'],'overall'),[]).append(err)
             assert sum(map(len,groups.values()))==int(s['n'])
             assert abs(sum(sum(v)/len(v) for v in groups.values())/len(groups)-float(s[name]))<1e-7
-print('Verified all gap choices, full-time flags, probabilities and Brier totals.')
+print('Verified all gap choices, probabilities and Brier totals.')
+if marks is not None:
+    print('Reconstructed all full-time flags from worksheets.')

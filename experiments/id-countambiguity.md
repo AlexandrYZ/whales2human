@@ -44,27 +44,61 @@ is sensitive to weighting and the planned composition check fails.
 | Equal predicted k |.14801|.14793|.18042|.17789|
 | Seconds excluding k=1 |.18302|.18112|.21363|.21395|
 
-On Remote only predicted counts 2, 3 and 4 improve within their own
-strata. On S04 counts 7–12 improve, with just 12–36 seconds per
-stratum. Predicted count 5 deteriorates by .0319 on 155 S04 seconds.
-Thus an equal-count average can favor the margin while performance
-on the actual mix deteriorates. A separate test could examine whether
-the differences by predicted count recur in new recordings.
+### Which predicted counts improved?
+
+This is an after-the-fact observation on reused recordings.
+**Predicted counts 2 and 4 were the only groups where adding D to
+M + k reduced Brier error on both panels.** Remote improved at
+2, 3 and 4. At 2 and 4 its scores fell from .23833 to .22789
+and from .24193 to .23567 respectively. The table shows all eight
+improving S04 groups. The largest S04 gain came at 2, the largest group.
+
+| Predicted k on S04 | Seconds | M + k | M + D + k |
+|---|---:|---:|---:|
+| 2 | 218 | .23099 | .21472 |
+| 4 | 162 | .23673 | .22831 |
+| 7 | 36 | .28890 | .27700 |
+| 8 | 29 | .15028 | .13959 |
+| 9 | 17 | .24576 | .24319 |
+| 10 | 13 | .09440 | .08478 |
+| 11 | 15 | .12601 | .11292 |
+| 12 | 12 | .07315 | .06898 |
+
+The S04 losses at 1, 3, 5 and 6 outweighed those gains when each
+second counted equally. At 5 alone, error rose by .0319 over 155
+seconds. Giving each predicted count equal weight instead puts
+more weight on the six small groups at 7–12 and reverses the
+pooled comparison. Whether the gains at 2 and 4 recur needs a test
+on new recordings. The planned comparison of M and M + D still failed.
 
 ## Replay
 
 Credit Project CETI, DSWP and University of Haifa
 [S62R](../SOURCES.md#s62r-remote-codas) and Gubnitsky et al.
-[S04](../SOURCES.md#s04-may-recordings). Reuse published measurements
-from [#2262](https://github.com/alitsvin/whales2human/blob/deebaa1c5602bc1de45a2c342d16fceb20acda03/experiments/id-gapcount-decisions.csv)
-under ../inputs. Python 3.11, NumPy 2.3.5 and SciPy 1.17.1. The check
-uses scalar log differences, an independent BFGS fit and separate
-grouped averages to verify all test probabilities and scores within 1e-7.
+[S04](../SOURCES.md#s04-may-recordings). Use the cleaned
+[#2262 decisions from #3455](https://github.com/alitsvin/whales2human/blob/b3059b60fa736a8dd8c743c054b7a9c1ef67389d/experiments/id-gapcount-decisions.csv)
+with SHA-256 `abbb160399c14906fe60c82d6bcd2fc6fc23a709527e87fde03051799bd38f57`.
+The scorer recomputes k, M and D from peak heights and reads the
+full-recovery outcome from gap_full. The check uses scalar log
+differences, an independent BFGS fit and separate grouped averages
+to verify all test probabilities and scores within 1e-7.
+With the optional worksheet directory it also verifies the source
+hashes and reconstructs all 2,657 outcomes in memory. All outcomes
+matched and both result tables were unchanged.
 
-```sh
+Use Python 3.11, NumPy 2.3.5 and SciPy 1.17.1. The optional
+worksheet check also needs xlrd 2.0.2 and the original Remote
+and S04 worksheets under the paths in the repository manifests.
+
+```bash
 set -eo pipefail
-table=../inputs/id-gapcount-decisions.csv
+tmp=$(mktemp -d)
+table="$tmp/id-gapcount-decisions.csv"
+base=https://raw.githubusercontent.com/alitsvin/whales2human
+curl -fsSL "$base/b3059b60fa736a8dd8c743c054b7a9c1ef67389d/experiments/id-gapcount-decisions.csv" -o "$table"
 python3 -IB experiments/id_countambiguity.py "$table" | cmp - experiments/id-countambiguity-results.txt
 python3 -IB experiments/id_countambiguity_check.py "$table"
+# Optional check against the originals
+python3 -IB experiments/id_countambiguity_check.py "$table" ../inputs
 git diff --exit-code -- 'experiments/id-countambiguity-*.csv'
 ```
