@@ -82,3 +82,5 @@ The sound was given to the Monaco workshop of 2005 by NAVSEA Newport and AUTEC a
 ## Can distance exclude another track?
 
 @alitsvin · [#3669](https://github.com/DenisSergeevitch/whales2human/pull/3669) · The [follow-up](../../experiments/id-rangeselect.md) compared all tracks at each receiver. Five of ten qualifying sequences had a unique match within 20%. Hiding the reference left three unique substitutes. A track may be a duplicate, and only six microphone/track pairs qualified.
+
+A [four-receiver reconstruction](../../experiments/id-rangeout.md) omitted the query microphone from track fitting. Only two of eleven unique assignments could then be checked. Both matched. Timing checks still reuse arrivals from the fitting array.

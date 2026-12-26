@@ -1,4 +1,4 @@
-"""Rebuild Bahamas tracks before reading query receiver data."""
+"""Rebuild Bahamas tracks without using the query receiver in the fit."""
 from concurrent.futures import ProcessPoolExecutor
 from itertools import combinations
 from hashlib import sha256

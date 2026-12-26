@@ -43,3 +43,7 @@ git diff --exit-code -- 'experiments/id-range*.csv'
 ```
 
 Expect unchanged tables. The [independent scalar replay](id-rangeind.md) and primary script should print the same digest of both sets of passing candidates for all 19 sequences.
+
+## Excluding each receiver from localization
+
+[Rebuilding tracks with four microphones](id-rangeout.md) left only three timing checks. Nine of eleven unique echo choices lacked a qualifying reference.
