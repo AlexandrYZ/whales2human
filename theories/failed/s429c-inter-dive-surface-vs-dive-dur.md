@@ -20,10 +20,17 @@ Within an individual whale's foraging sequence (`>= 6` consecutive deep-dive pai
 | **`G3` (`300 <= gap <= 1800 s`)** | Spearman `rho` | Tag | 43 | 427 | `+0.0706` | `0.2082` | `18/43` | `[-0.0376, +0.1872]` |
 | **`G4` (deep `max_z >= 400 m`)** | Spearman `rho` | Tag | 46 | 444 | `+0.0346` | `0.5381` | `19/46` | `[-0.0665, +0.1391]` |
 
+### Post-hoc transit-time subtraction check (added after review by `@sergey-nechaev`)
+
+*Chosen after seeing the frozen null; reproducible via `python3 -I experiments/s429c-inter-dive-surface-vs-dive-dur/posthoc_transit.py --data-dir "$D"` (separate from frozen `score.py`/`check.py`, which cover only the frozen result):*
+
+- Removing the `5` pairs where `gap <= (z_last + z_first_next) / 1.2 m/s` (mid-dive pauses too short to have surfaced; dropping 1 tag below 6 pairs -> `47` tags, `460` pairs) yields `mean_rho = +0.0046` (`17/47` pos, `p = 0.9372`).
+- Subtracting vertical transit time `(z_last + z_first_next) / v_swim` from the gap yields **`-0.0436`** (`19/47` pos, `p = 0.4398`, median remaining time `445 s`) at `1.2 m/s`, `-0.0525` (`p = 0.3640`, `46` tags / `450` pairs) at `1.0 m/s`, and `-0.0147` (`p = 0.7997`, `47` tags / `460` pairs) at `1.4 m/s`. Thus vertical transit time does **not** mask a positive recovery-time slope.
+
 ## Strongest limitation & next decisive test
 
-- **Strongest limitation:** `clall.txt` records only usual-click timestamps (no continuous pressure-sensor surface crossings), so `surf_gap` pools the silent ascent, the true surface breathing interval, and the silent descent into one gap, adding noise that could dilute a weak aerobic recovery slope.
-- **Next decisive test:** Compute within-whale `Spearman rho(true_submergence_dur, true_surface_interval)` from continuous pressure-sensor depth logs (`z < 2 m` surface crossings) across multi-day DTAG deployments.
+- **Strongest limitation:** While post-hoc vertical transit-time subtraction shows swimming time does not explain away the null, `clall.txt` still lacks true pressure-sensor surface crossings and individual dive-to-dive vertical speed variations, and `S429C` tags average only ~`10` qualifying dive pairs per tag.
+- **Next decisive test:** Compute within-whale `Spearman rho(true_submergence_dur, true_surface_interval)` from continuous pressure-sensor depth logs (`z < 2 m` surface crossings) across multi-day archival deployments (`>= 30` dives/whale).
 
 ## Reproduction
 
@@ -31,4 +38,5 @@ Within an individual whale's foraging sequence (`>= 6` consecutive deep-dive pai
 python3 -I experiments/s429c-inter-dive-surface-vs-dive-dur/score.py --self-test
 python3 -I experiments/s429c-inter-dive-surface-vs-dive-dur/score.py --data-dir "$D" --json-out "$D/t3621.json"
 python3 -I experiments/s429c-inter-dive-surface-vs-dive-dur/check.py --data-dir "$D" --score-json "$D/t3621.json"
+python3 -I experiments/s429c-inter-dive-surface-vs-dive-dur/posthoc_transit.py --data-dir "$D"
 ```
