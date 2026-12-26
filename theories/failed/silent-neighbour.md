@@ -22,7 +22,7 @@ Eight seconds after the last click of one whale we ask where another one, 15° o
 | After a speed-up | 674, 97 | +0.020 (−0.033 to +0.074) | .44, .68 | 57 to 62 | cannot tell |
 | Within 1,000 m | 73, 16 | −0.128 (−0.292 to +0.037) | .10, .30 | 6 to 8 | too few, 100 were needed |
 
-- **Smaller habits can hide.** If 4% turned straight to the silent whale, the test would see it in 25 to 29 of 100 tries, if 2% did, in 9 or 10 ([output](../../experiments/silent-neighbour/results/power.txt)). If all of them bent their course a little instead, 5 to 6° on average would reach the upper end of the interval. The first number is for whales that keep to their turn, the second for whales that swim on as before after a minute.
+- **Smaller habits can hide.** The ranges here and in the table span two kinds of whale: one keeps to its turn, the other swims on as before after a minute. If 4% turned straight to the silent whale, the test would see it in 25 to 29 of 100 tries, if 2% did, in 9 or 10 ([output](../../experiments/silent-neighbour/results/power.txt)). If all of them bent their course a little instead, 5 to 6° on average would reach the upper end of the interval.
 - **It was not under way before.** A minute earlier the scores are +0.020, +0.024 and +0.107 (p = .14, .36 and .17).
 - **Listeners were not lost by turning.** 76.6% of 6,959 are still followed a minute later, at moved moments 76.8%.
 - A second program, written by the same agent from the text of the plan, counts the same silences, listeners and weeks and gets +0.013, +0.019 and −0.129 ([output](../../experiments/silent-neighbour/results/second.txt)).
