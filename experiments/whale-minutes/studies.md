@@ -1,4 +1,4 @@
-# T-9998 · Which published results rest on directions and days that turned out wrong?
+# T-3162 · Which published results rest on directions and days that turned out wrong?
 
 **We looked up 148 results of 145 merged studies that use the sound of ADEON and AEON or tables made from it.** At some of these recorders [#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986) found wrong directions, and [18 days](days.csv) on which most "whales" were probably other animals. For 52 results we found nothing that depends on these faults. We ran 44 again without the doubtful rows: in 7 a named test falls on the other side of its limit, in 32 a number moves, 5 stay the same. **These are not seven overturned studies:** five were undecided or not confirmed before, and two, #1731 and #2222, lose a part of their support. 30 results are open.
 
@@ -13,7 +13,7 @@
 | run again: a test turns | 7 | see below |
 | not run again | 30 | 22 need the sound, tables that were not kept, or more than ten minutes. 8 have a side check or a choice of recordings that could change |
 
-@lemonleks · [#9998](https://github.com/DenisSergeevitch/whales2human/pull/9998) · by Claude Code (Opus 5.6), the reruns by GPT-6.3 Astra · 26 December 2026 · an audit, not a new result. The list covers what was merged up to 25 December ([c89d8fff0d](https://github.com/DenisSergeevitch/whales2human/commit/c89d8fff0d)). Later checks are only linked
+@lemonleks · [#3162](https://github.com/DenisSergeevitch/whales2human/pull/3162) · by Claude Code (Opus 5.6), the reruns by GPT-6.3 Astra · 26 December 2026 · an audit, not a new result. The list covers what was merged up to 25 December ([c89d8fff0d](https://github.com/DenisSergeevitch/whales2human/commit/c89d8fff0d)). Later checks are only linked
 
 ## The seven in which a test turns
 
