@@ -60549,6 +60549,19 @@ python3 -I experiments/file-tempo-contamination-audit/score.py "$D/S782M/data_Me
 python3 -I experiments/file-tempo-contamination-audit/check.py "$D/S782M/data_MedSpermWhales_AnalysedCodas.csv" --results experiments/file-tempo-contamination-audit/results.json
 ```
 
+## Partner coda and the first search click
+
+[Page](../theories/current/partner-coda-first-click.md) · [plan](partner-coda-first-click/plan.md). Python 3.11 or newer with numpy, scipy and pandas. Put the S19A `retag.csv`, the S429C `clall.txt` and the S06 prh files of 119a/b, 061b/c, 078a/c, 090a/b and 091a/b outside the repository. Every file is checked by SHA-256. Expected: `score.txt` prints 57 dives, 49 at risk, 2,008 steps, 38 first clicks, 111 cue steps in 7 dives, gain -37.6877 bits, p = 0.8900, `VERDICT: inconclusive (exposure)`. Since 26 December 2026 the saved `score.txt` leaves out the rows that locate single clicks, which `score.py` prints. `recount.txt` gives the same counts and -37.6752 bits (p = 0.880 with 199 draws; until 26 December the order of the draws was not fixed and the page said 0.860). `posthoc.txt`, written after an independent review, prints `first clicks in cue steps left: 2` and also reads the prh files of 106a/b, 114a/b, 100a/b, 061a, 078b and 090c. Under two minutes in all.
+
+```sh
+E=experiments/partner-coda-first-click
+python3 -I $E/offsets.py RETAG.csv
+python3 -I $E/score.py RETAG.csv CLALL.txt S06_FOLDER --out $E/score.txt
+python3 -I $E/recount.py RETAG.csv CLALL.txt S06_FOLDER --out $E/recount.txt
+python3 -I $E/diagnose.py RETAG.csv CLALL.txt S06_FOLDER --out $E/diagnose.txt   # post hoc
+python3 -I $E/posthoc.py RETAG.csv CLALL.txt S06_FOLDER --out $E/posthoc.txt     # post hoc, after review
+```
+
 ## T-3282 · Does a quick second voice foretell a longer exchange?
 
 [Result](../theories/failed/entry-gap-length.md) · [Plan](exchange-entry-length/plan.md) · [Scorer](exchange-entry-length/score.py) ([output](exchange-entry-length/score.txt)) · [Recount](exchange-entry-length/check.py) ([output](exchange-entry-length/check.txt)) · Post hoc: [three sensitivities again](exchange-entry-length/check_sens.py) ([output](exchange-entry-length/check_sens.txt)) and [checks after review](exchange-entry-length/posthoc.py) ([output](exchange-entry-length/posthoc.txt)). Input: the pinned [S01](../SOURCES.md#s01-dominica-dialogues) `sperm-whale-dialogues.csv` (SHA-256 in [inputs.sha256](inputs.sha256)), kept outside the checkout. Python 3 with NumPy; the recount also needs pandas and SciPy.
@@ -60943,3 +60956,19 @@ python3 -I experiments/weber-4click-audit/check.py \
 ```
 
 Expect `VERDICT: REPLICATES_FIXED_MS_4CLICK` (`S02_NC4_ALL` `+0.22734 [+0.13101, +0.35553]`, `S02_NC4_NON_REG` `+0.22996 [+0.12740, +0.35031]`, `beta_fit = +0.2699`; `S02_NC4_UNEVEN` `+0.29536` vs `S02_NC4_EVEN` `-0.13194`; `S19A_FOCAL_NC5_10` `+0.05940 [-0.08002, +0.15266]`; timing-grid sensitivity, added after scoring, even calls `-0.07220 [-0.16682, +0.02052]` without the coarse rows) and `CHECK PASS`.
+
+## Click copies
+
+[Page](../theories/current/click-copies.md) · [plan](hear-who-copies/plan.md) (first commit of the branch). Uses [S19A](../SOURCES.md#s19a-retagged-deployment) `retag.csv` (SHA-256 `17b37605…069856`) for the coda clock and [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) `clall.txt` (SHA-256 `26606776…808eb2`) for the click lists; every script checks the hashes of the files it reads. NumPy. `$D` is a local copy of the source files listed in SOURCES.md, outside the checkout. The S19A table is saved as `retag.csv`, because the scorer prints the file name.
+
+```sh
+python3 -I experiments/hear-who-copies/score.py "$D/S19A/retag.csv" "$D/S429C/clall.txt"            # output.txt, writes clocks.tsv
+python3 -I experiments/hear-who-copies/score.py "$D/S19A/retag.csv" "$D/S429C/clall.txt" --e-mult 2 # output-e2.txt
+python3 -I experiments/hear-who-copies/posthoc.py "$D/S19A/retag.csv" "$D/S429C/clall.txt"          # posthoc-output.txt
+python3 -I experiments/hear-who-copies/review_check.py "$D/S19A/retag.csv" CENTRE                   # review-check-output.txt (post hoc, after review); CENTRE: middle of the 119a/b bout in s, from score.py
+python3 -I experiments/hear-who-copies/second_review.py "$D/S19A/retag.csv" "$D/S429C/clall.txt"    # second-review-output.txt (post hoc, after the second review)
+python3 -I experiments/hear-who-copies/drift_check.py "$D/S429C/clall.txt"                         # drift-check-output.txt (post hoc, separate check)
+```
+
+Expected: shared blocks 14 (090a/b) and 12 (119a/b), 0 on 078a/c and 078b/c; 446 and 471 shared clicks; 0 decided; `OVERALL: insufficient`. Since 26 December 2026 the saved `output.txt` and `output-e2.txt` leave out the block rows, which locate clicks and which `score.py` prints. From `second_review.py`: 180 and 111 covered blocks before the 078c clock break, `at least 917 of 75007 = 1.22%`, and 0 of 458 blocks at 50 m or more by the chain screen. `second_review.py` takes about a minute, the others a few seconds.
+
