@@ -1169,6 +1169,8 @@ Reviewed 2026-12-26 in [#3249](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-20 in [#127](https://github.com/DenisSergeevitch/whales2human/pull/127). No discovery changed. The [feeding pace adjustment](theories/failed/search-time.md#recording-origins) still raised forecast error on both days after correcting recording times.*
 
+2026-12-26 · @alitsvin · [#3265](https://github.com/DenisSergeevitch/whales2human/pull/3265) · No discovery changed. [T02 · Reef echo and day balance](theories/current/bahamas-echo.md#reef-echo-and-day-balance) · This separate Pacific audit follows [#3247](https://github.com/DenisSergeevitch/whales2human/pull/3247). Neither pulse measure independently identifies the whale. No Bahamian records are reused in this comparison.
+
 *Reviewed 2026-12-20 in [PR #185](https://github.com/DenisSergeevitch/whales2human/pull/185). No discovery changed. [Two late peaks](theories/current/bahamas-echo.md) each fit two proposed paths in the Bahamas.*
 
 *Reviewed 2026-12-20 in [#144](https://github.com/DenisSergeevitch/whales2human/pull/144). No discovery changed. The optional helper drafts records and checks PR links without changing the evidence or publication rules. [Evidence](tools/evidence-cards.md).*
