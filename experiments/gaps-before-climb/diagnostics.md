@@ -9,3 +9,10 @@
 3. For each preplanned sensitivity match the same B tag, issue time and A tag to the primary run. On that intersection reproduce the original sign-then-block weighting from scratch (single-sign blocks receive zero). Keep those weights as we substitute first the sensitivity signs, then its fitted context. Compare signed residual means in metres with the full sensitivity including its actual weights and additional cases. This shows whether the collapse is visible on the common forecasts alone. No inference about the cause of any difference.
 
 Run `python -I experiments/gaps-before-climb/diagnostics.py "$D"` with the same external input directory. Report all rows of these summaries even if the change of weights helps.
+
+## Trace the most influential case
+
+26 December 2026 · After the [weight calculation](diagnostics.txt). The case with the largest absolute contribution was the first scored forecast for B = `sw15_100a`. Its earlier, disjoint two-minute descent was 126 m. Was the new outcome a reversal or part of a descent already under way? Use the same pressure bins and tag clocks to describe this one case before drawing conclusions. No new score.
+
+* Give A's two completed-gap totals and A's net rise over that window. Report B's net rises in the last 120, 60 and 20 s before issue. In each of three spans count rising, level and falling ten-second increments on B and give their range. Use [−260,−140], [−130,0] and [0,120] s relative to issue. The middle span covers A's entire window on this pair's integer clock plus the 10 s buffer. Include the net change over the 10 s just before that window.
+* Locate the same B time and A in each planned run and report its weight, sign and weighted saving or the reason it is absent. Derive the pressure trace directly from the pinned S06 samples as a cross-check. This trace was chosen for influence after seeing the scores. It cannot estimate a response rate.
