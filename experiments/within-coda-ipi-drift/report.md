@@ -1,7 +1,7 @@
 # T-3546 · Experiment Report: Within-Coda Per-Click IPI Drift and Speed–Stability / Focal / Overlap Precision (`S19A`)
 
 - **Track:** T-3546 · [#3546](https://github.com/DenisSergeevitch/whales2human/pull/3546) (`research/within-coda-ipi-drift`)
-- **Owner:** `@lebedevilya` with an AI agent
+- **Owner:** `@lebedevilya` with Antigravity, corrected with an AI agent
 - **Date:** 2026-12-26. Corrected 2026-12-27 after review: changed readings below, new runs in [section 9](#9-added-after-scoring-27-december-2026)
 - **Frozen plan:** [`plan.md`](plan.md) (commit `294d743c9`)
 - **Scorer:** [`score.py`](score.py) → [`results.json`](results.json)

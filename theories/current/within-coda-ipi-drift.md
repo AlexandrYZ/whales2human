@@ -1,6 +1,6 @@
 # T-3546 · Do the pulse intervals inside a coda drift, and when do they scatter?
 
-**Exploratory. All 14 dates were studied here before.** @lebedevilya with an AI agent · [#3546](https://github.com/DenisSergeevitch/whales2human/pull/3546) · 26 December 2026, corrected 27 December after review · [Plan](../../experiments/within-coda-ipi-drift/plan.md), frozen in `294d743c9` · [Report](../../experiments/within-coda-ipi-drift/report.md) · [Replay](../../experiments/README.md#t-3546-pulse-intervals-inside-a-coda)
+**Exploratory. All 14 dates were studied here before.** @lebedevilya with Antigravity, corrected with an AI agent · [#3546](https://github.com/DenisSergeevitch/whales2human/pull/3546) · 26 December 2026, corrected 27 December after review · [Plan](../../experiments/within-coda-ipi-drift/plan.md), frozen in `294d743c9` · [Report](../../experiments/within-coda-ipi-drift/report.md) · [Replay](../../experiments/README.md#t-3546-pulse-intervals-inside-a-coda)
 
 A sperm whale click is a short row of pulses. The time between them is the inter-pulse interval (IPI). [S19A](../../SOURCES.md#s19a-retagged-deployment) gives one IPI per click. We used 3,897 codas: 1,422 with `Focal` = 1 (labelled as the tag wearer), 2,336 with `Focal` = 0 (labelled as another whale) and 139 with no label.
 
