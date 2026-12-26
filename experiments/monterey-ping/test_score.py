@@ -16,6 +16,15 @@ class ClockTest(unittest.TestCase):
         self.assertEqual(score.clock(np.r_[high[:17], 30000])[1], None)
         self.assertEqual(score.clock(high[:18]), (18, 12500, 5000))
 
+    def test_two_phases(self):
+        starts = np.arange(0, 30000, 2500)
+        t = np.sort(np.r_[starts+1, starts+1122])
+        t[0] = 2499  # Same phase across the cycle boundary
+        self.assertEqual(score.alternating(t), (24, 1, 1122))
+        self.assertLess(score.clock(t)[0], 18)
+        self.assertEqual(score.alternating(starts)[0], 0)
+        self.assertEqual(score.schedule(700, 1800)[[0, -1]].tolist(), [614000, 1186000])
+
     def test_edges(self):
         marks = np.array([100, 200])
         centers = np.array([1599, 1600, 2400, 2401, 3599, 3600])

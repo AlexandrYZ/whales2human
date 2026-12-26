@@ -37,6 +37,11 @@ def fetch(item):
         name, size = struct.unpack_from("<4sI", header, pos)
         if name == b"fmt ":
             fmt = struct.unpack_from("<HHIIHH", header, pos + 8)
+            # WAVE_FORMAT_EXTENSIBLE with 24 valid bits and the PCM subformat.
+            if fmt[0] == 65534 and size >= 40:
+                ext, valid, _, guid = struct.unpack_from("<HHI16s", header, pos + 24)
+                if ext >= 22 and valid == 24 and guid.hex() == "0100000000001000800000aa00389b71":
+                    fmt = (1, *fmt[1:])
         pos += 8 + size + size % 2
     if fmt != (1, 1, 256000, 768000, 3, 24) or struct.unpack_from("<I", header, pos+4)[0] < 2 * MINUTE:
         raise ValueError((key, fmt))
@@ -49,6 +54,7 @@ def fetch(item):
 if __name__ == "__main__":
     folder = Path(sys.argv[1])
     folder.mkdir(parents=True, exist_ok=True)
-    with ThreadPoolExecutor(5) as pool:
-        list(pool.map(fetch, (line.split() for line in (HERE / "dates.txt").read_text().splitlines()
-                              if line.endswith(".wav"))))
+    dates = HERE / ("repeat.txt" if "--repeat" in sys.argv else "dates.txt")
+    items = [line.split() for line in dates.read_text().splitlines() if line.endswith(".wav")]
+    with ThreadPoolExecutor(8) as pool:
+        list(pool.map(fetch, items))

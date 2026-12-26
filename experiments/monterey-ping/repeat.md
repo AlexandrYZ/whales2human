@@ -44,3 +44,8 @@ This is a different quantity from a per-beat rate.
 
 Replay both panels with the same commands as before, adding --repeat
 to fetch.py, score.py and check.py for the second run.
+
+**26 December, retrieval note before scoring.** The first fetch stopped
+at the 2020-10-12 WAV header. It declares 24 valid bits and the PCM
+subformat via WAVE_FORMAT_EXTENSIBLE. The reader now checks that GUID
+and bit depth explicitly. No change of samples, exclusions or rules.

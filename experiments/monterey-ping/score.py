@@ -2,6 +2,7 @@
 import hashlib
 import sys
 from collections import defaultdict
+from itertools import combinations
 from pathlib import Path
 
 import numpy as np
@@ -55,25 +56,49 @@ def codes(hits):
     return ''.join(map(str, hits @ [4, 2, 1]))
 
 
-def score(day, raw):
+def alternating(high):
+    phases = high[high < 30000] % 2500
+    best = (0, 0, None, None)
+    if len(phases) >= 18:
+        errors = {a: np.abs((phases - a + 1250) % 2500 - 1250) for a in np.unique(phases)}
+        for a, b in combinations(errors, 2):
+            if 1000 <= b - a <= 1500:
+                distances = np.minimum(errors[a], errors[b])
+                hits = distances[distances <= 10]
+                best = min(best, (-len(hits), hits.sum(), a, b))
+    return -best[0], best[2], best[3]
+
+
+def schedule(a, b):
+    times = np.sort(np.r_[np.arange(a, 59301, 2500), np.arange(b, 59301, 2500)])
+    return times[times >= 30700] * 20
+
+
+def score(day, raw, repeat):
     words = np.frombuffer(raw, 'u1').reshape(-1, 3).astype('i4')
     pcm = words @ [1, 256, 65536]
     samples = (((pcm ^ 8388608) - 8388608) / 8388608).astype('f4')
     high, _ = pick(samples, (36000, 40000), 20, 300)
     low, env = pick(samples, (2000, 20000), 8, 40)
-    n, p, a = clock(high)
+    n, first, second = alternating(high) if repeat else clock(high)
     print(day, len(high), len(low), (high < 30000).sum(), end=' ')
     if n < 18:
         print("skip")
         return
-    beats = np.arange(a, 593001, p)
-    centers = 2 * beats[beats >= 307000, None] + [-p, 0, p]
+    equal = []
+    if repeat:
+        centers = schedule(first, second)[:, None] + [-12500, 0, 12500]
+        rival = schedule(first, (first + 1250) % 2500)
+        equal = [windows(high, rival).sum(), len(rival)]
+    else:
+        beats = np.arange(second, 593001, first)
+        centers = 2 * beats[beats >= 307000, None] + [-first, 0, first]
     h, l = windows(high, centers), windows(low, centers)
     db = np.array([[20 * np.log10(float(env[(c-400+19)//20:(c+400)//20+1].max()))
                     for c in row] for row in centers])
     gain = np.median(db[:, 1] - db[:, [0, 2]].mean(axis=1))
-    print(n, p, a, len(l), *h.sum(axis=0), *l.sum(axis=0), f"{gain:.3f}", codes(h), codes(l))
-    return contrast(h), contrast(l), gain, len(l), h.sum(axis=0), l.sum(axis=0)
+    print(n, first, second, len(l), *h.sum(axis=0), *l.sum(axis=0), f"{gain:.3f}", codes(h), codes(l), *equal)
+    return contrast(h), contrast(l), gain, len(l), h.sum(axis=0), l.sum(axis=0), *equal
 
 
 def report(name, dates):
@@ -86,6 +111,10 @@ def report(name, dates):
         return 'unsupported'
     rows = [r for month in sorted(groups) for r in groups[month]]
     print("beats", sum(r[3] for r in rows), "high", *sum(r[4] for r in rows), "low", *sum(r[5] for r in rows))
+    if len(rows[0]) > 6:
+        print("equal spacing", sum(r[6] for r in rows), sum(r[7] for r in rows))
+        if not any(r[5][1] for r in rows):
+            print("upper month probability", round(1 - .05**(1/len(groups)), 4))
     months = np.array([np.mean([r[:3] for r in groups[m]], axis=0) for m in sorted(groups)])
     control, effect, gain = months.mean(axis=0)
     x = months[:, 1]
@@ -101,23 +130,30 @@ def report(name, dates):
     return 'pass' if effect >= .05 and lo > 0 else 'unclear'
 
 
-def main(folder):
-    pins = [line.split() for line in (HERE / 'inputs.txt').read_text().splitlines()]
-    expected = [line[:8] for line in (HERE / 'dates.txt').read_text().splitlines() if line.endswith('.wav')]
+def main(folder, repeat):
+    source = 'repeat.txt' if repeat else 'dates.txt'
+    manifest = 'repeat-inputs.txt' if repeat else 'inputs.txt'
+    pins = [line.split() for line in (HERE / manifest).read_text().splitlines()]
+    expected = [line[:8] for line in (HERE / source).read_text().splitlines() if line.endswith('.wav')]
     if [day for day, _, _ in pins] != expected or len({r[2] for r in pins}) != len(expected):
         raise ValueError("incomplete manifest or repeated sound")
     panels = {'A': {}, 'B': {}}
-    print("date high low early_high hits period anchor beats H- H0 H+ L- L0 L+ dB high_codes low_codes")
+    fit = "phase1 phase2" if repeat else "period anchor"
+    extra = " equal_hits equal_total" if repeat else ""
+    print(f"date high low early_high hits {fit} beats H- H0 H+ L- L0 L+ dB high_codes low_codes{extra}")
     for day, _, digest in pins:
         raw = (folder / (day + '.pcm')).read_bytes()
         if len(raw) != 46080000 or hashlib.sha256(raw).hexdigest() != digest:
             raise ValueError(day)
-        panels['B' if day.startswith('2023') else 'A'][day] = score(day, raw)
+        panels['B' if day[:4] >= '2022' else 'A'][day] = score(day, raw, repeat)
     states = [report(name, dates) for name, dates in panels.items()]
     verdict = ('undecided' if 'unsupported' in states else 'retire' if 'fail' in states
                else 'retain' if states == ['pass', 'pass'] else 'undecided')
     print(*states, verdict)
+    if repeat:
+        for panel, year in zip(panels.values(), ('2021', '2022')):
+            report(year, {d: r for d, r in panel.items() if d.startswith(year)})
 
 
 if __name__ == '__main__':
-    main(Path(sys.argv[1]))
+    main(Path(sys.argv[1]), '--repeat' in sys.argv)
