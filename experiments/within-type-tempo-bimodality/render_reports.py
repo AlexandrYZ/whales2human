@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Programmatically render report.md and theories/failed/within-type-tempo-bimodality.md
-directly from experiments/within-type-tempo-bimodality/results.json (zero hand-copied numbers).
+"""Render report.md and theories/failed/within-type-tempo-bimodality.md.
+
+Result counts come from results.json; dates and cited facts are typed in.
+The S19A dates are copied by hand from its table and are not covered by check.py.
 """
 
 from __future__ import annotations
@@ -127,7 +129,7 @@ def main() -> None:
     lines.append("## 2. Overall & Per-Ocean Summary")
     lines.append("")
     lines.append(
-        f"Across **{ov['n_primary_cells']}** qualifying primary `(Catalogue, Cohort, CodaType)` cells "
+        f"Across **{ov['n_primary_cells']}** groups (one coda type in one clan or region), called cells below "
         f"(`n >= 50` calls across `>= 5` dates with `>= 3` calls/date):"
     )
     lines.append(
@@ -319,13 +321,16 @@ def main() -> None:
 
     # Build concise summary note in theories/failed/within-type-tempo-bimodality.md
     note: list[str] = []
+    only_p = " and ".join(
+        f"`{c['catalogue']} {c['cohort']} {c['coda_type']}`" for c in dem_both if fails_on(c["within_date_demeaned"]) == "`p`"
+    ) + " fails only"
     note.append(f"# {TITLE}")
     note.append("")
     note.append(f"{OWNER} · exploratory, reused recordings")
     note.append("")
     note.append(
-        f"**Once each day's average is taken out, {ov['n_bimodal_demeaned']} of {ov['n_primary_cells']} coda types pass the plan's test for two tempos. "
-        f"The test often misses two tempos that are there, so this does not show that a coda type has one tempo.** "
+        f"**Once each day's average is taken out, {ov['n_bimodal_demeaned']} of {ov['n_primary_cells']} groups (one coda type in one clan or region) pass the plan's test for two tempos. "
+        f"The test often misses two tempos that are there, so this does not show that a group has one tempo.** "
         f"Dominica's `1+1+3` does show two inside single days, as [T-1895](../current/exchange-state.md#one-call-at-two-speeds) had found."
     )
     note.append("")
@@ -340,7 +345,9 @@ def main() -> None:
     note.append("## Planned result")
     note.append("")
     note.append(
-        "A group passes when two bell curves fit the log durations much better than one (`Delta_BIC >= 10`), lie well apart (`D >= 2`), "
+        f"{ov['n_primary_cells']} groups qualified, with {len({c['coda_type'] for c in d['primary_cells']})} different type labels. "
+        "A group needs 50 calls or more on 5 dates or more, counting only dates with 3 of its calls or more. "
+        "A single-date group needs 30 calls or more. A group passes when two bell curves fit the log durations much better than one (`Delta_BIC >= 10`), lie well apart (`D >= 2`), "
         "each hold 10% of the calls or more, and Silverman's test rejects one mode (`p < 0.05`)."
     )
     note.append("")
@@ -354,8 +361,8 @@ def main() -> None:
         note.append(f"| {label} | " + " | ".join(f"{x[num]} of {x[den]}" for x in (po["S02"], po["S782M"], po["S01"], ov)) + " |")
     note.append("")
     note.append(
-        f"With day averages removed, {dem_bic} of {ov['n_primary_cells']} types reach `Delta_BIC`, {dem_d} reach `D`, {dem_pi} the 10% share and {dem_p} reject one mode. "
-        f"None does all four. `S01 EC1 7D1` fails only on Silverman's `p`. The day averages hold a median {pct(ov['median_r2_date'])} of the variance."
+        f"With day averages removed, {dem_bic} of {ov['n_primary_cells']} groups reach `Delta_BIC`, {dem_d} reach `D`, {dem_pi} the 10% share and {dem_p} reject one mode. "
+        f"None does all four. {only_p} on Silverman's `p`. The day averages hold a median {pct(ov['median_r2_date'])} of the variance."
     )
     note.append("")
     note.append("## What this cannot show")
@@ -396,7 +403,7 @@ def main() -> None:
     )
     s02_txt = ", ".join(f"`{c['cohort']} {c['coda_type']}` on {c['iso_date']} ({c['n_calls']} calls)" for c in s02_sd_bi)
     note.append(
-        f"- **Pacific:** {len(s02_sd_bi)} types on single dates pass: {s02_txt}. The first has coarse timing. "
+        f"- **Pacific:** {len(s02_sd_bi)} single-date groups of {len({(c['cohort'], c['coda_type']) for c in s02_sd_bi})} types pass: {s02_txt}. The first has coarse timing. "
         f"`REG 81` on 1989-05-01 is borderline: `p = {p_4000[('S02:REG:81', '1989-05-01')]:.3f}` with 4,000 resamples. "
         f"`REG 63` holds (`p = {p_4000[('S02:REG:63', '2003-08-09')]:.3f}`)."
     )
@@ -407,7 +414,7 @@ def main() -> None:
     note.append("")
     note.append('- *"Consistent with unimodal continuous rubato"* and *"unimodal heavy-tailed scale mixtures"*: the test cannot show one mode.')
     note.append(
-        f'- *"Recording-date mixing explains pooled bimodality"* for all {len(pooled_bi)} types: {len(pooled_also_single)} of the {len(pooled_bi)} also pass inside single dates ('
+        f'- *"Recording-date mixing explains pooled bimodality"* for all {len(pooled_bi)} groups: {len(pooled_also_single)} of the {len(pooled_bi)} also pass inside single dates ('
         + ", ".join(f"`{c['cohort']} {c['coda_type']}` {single_dates(c)[0]} of {single_dates(c)[1]}" for c in pooled_also_single)
         + "; the `FP 49` date has coarse timing)."
     )

@@ -22,7 +22,7 @@ The plan names 19 exact duplicates in `S782M`. Two of them are marked contaminat
 
 ## 2. Overall & Per-Ocean Summary
 
-Across **108** qualifying primary `(Catalogue, Cohort, CodaType)` cells (`n >= 50` calls across `>= 5` dates with `>= 3` calls/date):
+Across **108** groups (one coda type in one clan or region), called cells below (`n >= 50` calls across `>= 5` dates with `>= 3` calls/date):
 - **Primary (`WITHIN_DATE_DEMEANED`):** **0 / 108** (`0.00%`) pass all criteria, in **0 / 3** oceans. Median `Delta_BIC = -0.8731`, median Sarle `BC = 0.3194`.
 - **Secondary (`POOLED_RAW`, matched calls/dates):** **7 / 108** (`6.48%`) appear bimodal when dates are pooled. Median `Delta_BIC = +1.1290`, median Sarle `BC = 0.3723`, median between-date variance share `R^2_date = 0.3413` (`34.13%`).
 - **Within-single-date guard (`SINGLE_DATE`, `n >= 30`):** **17 / 179** (`9.50%`) pass all criteria.

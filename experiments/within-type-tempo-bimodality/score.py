@@ -483,12 +483,7 @@ def evaluate_sample(xs: list[float], cell_key: str) -> dict[str, Any]:
     gmm = gmm_1_vs_2(xs)
     bc, g1, g2 = sarle_bc(xs)
     silv = silverman_test(xs, cell_key)
-    is_bimodal = (
-        gmm["delta_bic"] >= 10.0
-        and gmm["ashman_d"] >= 2.0
-        and gmm["pi_min"] >= 0.10
-        and silv["p_unimodal"] < 0.05
-    )
+    is_bimodal = passes_fit(gmm) and silv["p_unimodal"] < 0.05
     return {
         "n": len(xs),
         "mean": round(gmm["mean"], 6),

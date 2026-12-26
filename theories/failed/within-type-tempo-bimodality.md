@@ -2,7 +2,7 @@
 
 @lebedevilya with Antigravity, corrected with an AI agent · [#3594](https://github.com/DenisSergeevitch/whales2human/pull/3594) · exploratory, reused recordings
 
-**Once each day's average is taken out, 0 of 108 coda types pass the plan's test for two tempos. The test often misses two tempos that are there, so this does not show that a coda type has one tempo.** Dominica's `1+1+3` does show two inside single days, as [T-1895](../current/exchange-state.md#one-call-at-two-speeds) had found.
+**Once each day's average is taken out, 0 of 108 groups (one coda type in one clan or region) pass the plan's test for two tempos. The test often misses two tempos that are there, so this does not show that a group has one tempo.** Dominica's `1+1+3` does show two inside single days, as [T-1895](../current/exchange-state.md#one-call-at-two-speeds) had found.
 
 - **Planned verdict:** `UNIMODAL_RUBATO`. This is the plan's name for under 10% on both counts below, not a finding of one tempo.
 - **Plan:** [frozen](../../experiments/within-type-tempo-bimodality/plan.md) in `cacf679c8` before scoring. [All tables](../../experiments/within-type-tempo-bimodality/report.md), [results](../../experiments/within-type-tempo-bimodality/results.json), [second program](../../experiments/within-type-tempo-bimodality/check.py).
@@ -10,7 +10,7 @@
 
 ## Planned result
 
-A group passes when two bell curves fit the log durations much better than one (`Delta_BIC >= 10`), lie well apart (`D >= 2`), each hold 10% of the calls or more, and Silverman's test rejects one mode (`p < 0.05`).
+108 groups qualified, with 76 different type labels. A group needs 50 calls or more on 5 dates or more, counting only dates with 3 of its calls or more. A single-date group needs 30 calls or more. A group passes when two bell curves fit the log durations much better than one (`Delta_BIC >= 10`), lie well apart (`D >= 2`), each hold 10% of the calls or more, and Silverman's test rejects one mode (`p < 0.05`).
 
 | Calls compared | Pacific | Mediterranean | Dominica | All |
 | --- | ---: | ---: | ---: | ---: |
@@ -18,7 +18,7 @@ A group passes when two bell curves fit the log durations much better than one (
 | All dates pooled | 4 of 76 | 0 of 18 | 3 of 14 | 7 of 108 |
 | Single dates, 30 calls or more | 5 of 106 | 0 of 18 | 12 of 55 | 17 of 179 |
 
-With day averages removed, 33 of 108 types reach `Delta_BIC`, 25 reach `D`, 89 the 10% share and 18 reject one mode. None does all four. `S01 EC1 7D1` fails only on Silverman's `p`. The day averages hold a median 34.13% of the variance.
+With day averages removed, 33 of 108 groups reach `Delta_BIC`, 25 reach `D`, 89 the 10% share and 18 reject one mode. None does all four. `S01 EC1 7D1` fails only on Silverman's `p`. The day averages hold a median 34.13% of the variance.
 
 ## What this cannot show
 
@@ -41,14 +41,14 @@ The more the mix changes from day to day, the more the primary test misses. Remo
 
 - **Dominica `1+1+3` (`EC1`):** 12 of 25 dates pass (31 to 716 calls), and no other Dominica type does. This is not new. [Sharma et al. 2024](https://doi.org/10.1038/s41467-024-47221-8) sort codas into tempo categories, [T-474](../current/chorus-dive.md) saw groups of `1+1+3` near 0.8, 1.0 and 1.25 s, and T-1895 found a fast and a slow form in 8 of 8 encounters and inside five single whales. 7 of our 12 dates are also in their table ([S19A](../../SOURCES.md#s19a-retagged-deployment)), so this is a reproduction on shared recordings.
 - **Inside one whale** (*added after scoring*): 2 of 10 groups of one whale on one date pass, both whale 5151: 2015-03-19 (52 calls, about 0.84 and 1.26 s) and 2015-03-26 (147 calls, about 0.93 and 1.27 s). The table's `IDN` is a name given to a call afterwards, not proof of who made it. If it is right, mixing of whales cannot be the whole cause.
-- **Pacific:** 5 types on single dates pass: `FP 49` on 1992-10-22 (35 calls), `REG 62` on 1991-04-05 (34 calls), `REG 63` on 2003-08-09 (157 calls), `REG 81` on 1989-05-01 (35 calls), `REG 81` on 1991-04-05 (48 calls). The first has coarse timing. `REG 81` on 1989-05-01 is borderline: `p = 0.062` with 4,000 resamples. `REG 63` holds (`p = 0.009`).
+- **Pacific:** 5 single-date groups of 4 types pass: `FP 49` on 1992-10-22 (35 calls), `REG 62` on 1991-04-05 (34 calls), `REG 63` on 2003-08-09 (157 calls), `REG 81` on 1989-05-01 (35 calls), `REG 81` on 1991-04-05 (48 calls). The first has coarse timing. `REG 81` on 1989-05-01 is borderline: `p = 0.062` with 4,000 resamples. `REG 63` holds (`p = 0.009`).
 
 ## Corrected on 27 December 2026
 
 The planned numbers stay. These readings on the first version of this page were wrong:
 
 - *"Consistent with unimodal continuous rubato"* and *"unimodal heavy-tailed scale mixtures"*: the test cannot show one mode.
-- *"Recording-date mixing explains pooled bimodality"* for all 7 types: 3 of the 7 also pass inside single dates (`FP 49` 1 of 1, `REG 81` 2 of 7, `EC1 1+1+3` 12 of 25; the `FP 49` date has coarse timing).
+- *"Recording-date mixing explains pooled bimodality"* for all 7 groups: 3 of the 7 also pass inside single dates (`FP 49` 1 of 1, `REG 81` 2 of 7, `EC1 1+1+3` 12 of 25; the `FP 49` date has coarse timing).
 - *"1 of 63"* Pacific dates as the count without coarse timing: that filter drops every year before 1994. The coarse rows run only from June 1992 to April 1993 (@sergey-nechaev, draft [#3399](https://github.com/DenisSergeevitch/whales2human/pull/3399)). Without them it is 4 of 91. Three of the four passing cells it drops are from 1989 and 1991. The plan's 10 ms rule misses most 12.5 ms steps, and `S02_FINE_GRID` removes nothing more than the year filter.
 - *"The table pools callers"*: `DominicaCodas.csv` has `Unit` and `IDN` columns.
 
