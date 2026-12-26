@@ -54883,3 +54883,15 @@ python3 -I $E/porpoises.py $DATA $RULES 2017 thin 100 3
 
 Expect `PLANNED T-2757, a ship comes, hours +1 to +4: fewer, perhaps hidden. scored 634, weeks 43. missing +0.165 (+0.022 to +0.274)` for 2017 and `no. scored 1278, weeks 102. missing -0.037 (-0.117 to +0.047)` for 2018 and 2019. The scores and checks take a few minutes, each long line 10 to 60 minutes. Fixed seeds, no manual step.
 
+### T-3634 · S299R explicitly labeled buzz depth vs. reliable RC depth
+
+[Result](../theories/failed/s299r-buzz-depth-vs-rc-depth.md) · [plan](s299r-buzz-depth-vs-rc-depth/plan.md) · [scorer](s299r-buzz-depth-vs-rc-depth/score.py) · [independent stdlib check](s299r-buzz-depth-vs-rc-depth/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s299r-buzz-depth-vs-rc-depth/score.py --self-test
+python3 -I experiments/s299r-buzz-depth-vs-rc-depth/score.py --data-dir "$D" --json-out "$D/t3634.json"
+python3 -I experiments/s299r-buzz-depth-vs-rc-depth/check.py --data-dir "$D" --score-json "$D/t3634.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+53.63 m`, `p = 0.00586`; `G1 >= 200 m` `+8.44 m`, `p = 0.6563`), and `CHECK_PASS max_diff=3.553e-14`.
+
