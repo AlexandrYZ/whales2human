@@ -1124,6 +1124,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1838 · Hunting whales roll over by the left side](right-handed/README.md)
 
+
+[T-2294 · A cutoff failed across all paired offers on one stereo tag](id-tagprefix.md)
 [T-1845 · The corkscrew of diving sperm whales](corkscrew/README.md)
 
 [T-1842 · Weber's law in hunting clicks](hunt-weber/README.md)
@@ -1213,8 +1215,6 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 [T-1201 · Two known names across days](id-verification.md)
 
 [T-1392 · Rival days and false names](id-veto.md)
-
-[T-2294 · A cutoff failed across all paired offers on one stereo tag](id-tagprefix.md)
 
 [T-1638 · Early grouping on one array only](id-oneanchor.md)
 
