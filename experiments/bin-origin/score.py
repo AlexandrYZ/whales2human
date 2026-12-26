@@ -28,10 +28,15 @@ def template(x):
     return pulse, e.argmax(), e.max()
 
 
-def masks(y, background, targets):
+def masks(y, background, targets, local=False):
     hits, above = [], []
     for origin in (0, 50):
-        ratio = energy(y[origin:origin+6000000]) / background
+        e = energy(y[origin:origin+6000000])
+        if local:  # Exploratory crossover only
+            med = np.median(e.reshape(-1, 4000), axis=1)
+            centres = 2000 + 4000 * np.arange(len(med))
+            background = np.interp(np.arange(len(e)), centres, med) + 1e-20
+        ratio = e / background
         peak, _ = find_peaks(ratio, height=10**1.4, distance=60)
         for bins, result in [(peak, hits), (np.flatnonzero(ratio >= 10**1.4), above)]:
             centres = origin + 100 * bins + 50
@@ -41,20 +46,20 @@ def masks(y, background, targets):
     return hits + above
 
 
-def score(x, donor):
+def score(x, donor, local=False):
     pulse, j, power = donor
     raw = sosfilt(SOS, x)
     background = np.median(energy(raw[:6000000])) + 1e-20
     targets = START + 100 * j + 50
     flags = [int(np.max(abs(x)) >= .98)]
-    bits = masks(raw, background, targets)[:2]
+    bits = masks(raw, background, targets, local)[:2]
     for level in (14, 20):
         mix = x.copy()
         add = pulse * np.sqrt(background * 10**(level / 10) / power)
         for s in START:
             mix[s:s+2000] += add
         flags.append(int(np.max(abs(mix)) >= .98))
-        bits.extend(masks(sosfilt(SOS, mix), background, targets))
+        bits.extend(masks(sosfilt(SOS, mix), background, targets, local))
     return flags + bits
 
 
