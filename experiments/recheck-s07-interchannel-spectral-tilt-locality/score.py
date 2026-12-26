@@ -11,6 +11,7 @@ import json
 import os
 from pathlib import Path
 from statistics import mean, median
+import subprocess
 import wave
 
 for key in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS"):
@@ -61,7 +62,14 @@ def finite(text):
 
 
 def read_inputs(audio, table):
-    hashes = dict(line.split()[::-1] for line in MANIFEST.read_text().splitlines())
+    if MANIFEST.is_file():
+        manifest_text = MANIFEST.read_text(encoding="ascii")
+    else:
+        manifest_text = subprocess.check_output(
+            ["git", "show", "b03d103cabc09ad190b9404eef9f31bd250adbb5:experiments/stereo-caller-label.sha256"],
+            cwd=MANIFEST.parents[1], encoding="ascii"
+        )
+    hashes = dict(line.split()[::-1] for line in manifest_text.splitlines())
     if sha256(table.read_bytes()).hexdigest() != CSV_HASH:
         raise ValueError("S19A hash mismatch")
     for clip in WAVS:
