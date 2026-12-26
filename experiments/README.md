@@ -54883,3 +54883,15 @@ python3 -I $E/porpoises.py $DATA $RULES 2017 thin 100 3
 
 Expect `PLANNED T-2757, a ship comes, hours +1 to +4: fewer, perhaps hidden. scored 634, weeks 43. missing +0.165 (+0.022 to +0.274)` for 2017 and `no. scored 1278, weeks 102. missing -0.037 (-0.117 to +0.047)` for 2018 and 2019. The scores and checks take a few minutes, each long line 10 to 60 minutes. Fixed seeds, no manual step.
 
+### T-3630 · S429C consecutive deep-dive acoustic duration autocorrelation
+
+[Result](../theories/failed/s429c-consecutive-dive-dur-autocorr.md) · [plan](s429c-consecutive-dive-dur-autocorr/plan.md) · [scorer](s429c-consecutive-dive-dur-autocorr/score.py) · [independent stdlib check](s429c-consecutive-dive-dur-autocorr/check.py). Reuses pinned `clall.txt` and `ListOfTagsUsed.txt` (`S429C`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s429c-consecutive-dive-dur-autocorr/score.py --self-test
+python3 -I experiments/s429c-consecutive-dive-dur-autocorr/score.py --data-dir "$D" --json-out "$D/t3630.json"
+python3 -I experiments/s429c-consecutive-dive-dur-autocorr/check.py --data-dir "$D" --score-json "$D/t3630.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+0.0696`, `p = 0.1858`; `G4` depth-residualized `+0.0223`, `p = 0.6600`), and `CHECK_PASS max_diff=1.388e-17`.
+
