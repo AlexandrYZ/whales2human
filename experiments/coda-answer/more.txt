@@ -38,3 +38,19 @@ only those 140 s or more from every moment that was (265 rows, 200 tries)
   pace   all listeners 10% slower                         +0.052 |  64% |  56% |   2% |  56%
   course 25% of whales turn straight to the caller        +0.140 |  27% |  22% |  15% |  26%
   course 40% of whales turn straight to the caller        +0.223 |  74% |  67% |   4% |  62%
+pace, every window looked at again (445 rows, 200 tries)
+  pace   all listeners 4% slower                          +0.021 |  10% |  10% |  59% |   8%
+  pace   all listeners 6% slower                          +0.032 |  26% |  24% |  32% |  18%
+  pace   all listeners 8% slower                          +0.043 |  56% |  52% |   9% |  44%
+  pace   all listeners 10% slower                         +0.052 |  76% |  73% |   2% |  65%
+  pace   all listeners 6% faster                          -0.034 |  34% |  33% |  24% |  28%
+  pace   all listeners 8% faster                          -0.046 |  62% |  60% |   6% |  49%
+  pace   all listeners 10% faster                         -0.057 |  82% |  78% |   0% |  72%
+pace, every window, more tries (445 rows, 999 tries)
+  pace   all listeners 10% slower                         +0.054 |  80% |  76% |   1% |  69%
+pace, every window, only the moments never looked at before (341 rows, 200 tries)
+  pace   all listeners 8% slower                          +0.043 |  45% |  44% |   8% |  30%
+  pace   all listeners 10% slower                         +0.053 |  67% |  63% |   1% |  58%
+pace, every window, only those 140 s or more from every moment that was (265 rows, 200 tries)
+  pace   all listeners 8% slower                          +0.043 |  38% |  34% |   4% |  30%
+  pace   all listeners 10% slower                         +0.052 |  61% |  55% |   2% |  53%

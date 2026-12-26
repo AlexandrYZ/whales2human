@@ -92,7 +92,7 @@ A moment is a row with its first click at *a*, its last click at *z* and the dir
 | Question | The interval lies within | Then we say: no change larger than | At that size we would say so wrongly in (200 tries) | in 999 tries ([output](more.txt)) |
 | --- | --- | --- | ---: | ---: |
 | **silent** | 10 more or fewer silences in 100 listeners | 15 in 100 listeners who fall silent | 2% | 1% |
-| **pace** | 6% | 10% for all listeners | 2% | 3% |
+| **pace** | 6% | 10% for all listeners | 2% | 1% |
 | **head** | 0.7 dB | 15 in 100 listeners who change by 10 dB | 2% | 1% |
 | **course** | 0.25 × (0.95 less the usual score) | 40 in 100 whales who turn straight to the caller and keep on. Such a turn scores 0.95 ([#3112](https://github.com/DenisSergeevitch/whales2human/pull/3112)) | 0% | 1% |
 
@@ -102,7 +102,7 @@ A moment is a row with its first click at *a*, its last click at *z* and the dir
 
 ## What could this study detect?
 
-All numbers are from moved moments ([gate.txt](gate.txt), seed in the program). **No row is looked at within 20 s of the true moment of any row.** That keeps the moments apart, not every click that is used. At the coda itself no true row lies in the clicks used for silent, pace and head, but in 3 to 6% of the cases they reach into the 17 s after one. A true row lies in the clicks of 5 to 15% of the looks before the coda, and of 28% of the cases of the course, which needs more than two minutes. So these averages can hold a small share of true answers. We use only moves that bring no row so near. Nine recordings with many rows have too few such moves, and there the rows that come so near are left out. These cases are left on average:
+All numbers are from moved moments ([gate.txt](gate.txt), for a changed pace [more.txt](more.txt), seed in the program). **No row is looked at within 20 s of the true moment of any row.** That keeps the moments apart, not every click that is used. At the coda itself no true row lies in the clicks used for silent, pace and head, but in 3 to 6% of the cases they reach into the 17 s after one. A true row lies in the clicks of 5 to 15% of the looks before the coda, and of 28% of the cases of the course, which needs more than two minutes. So these averages can hold a small share of true answers. We use only moves that bring no row so near. Nine recordings with many rows have too few such moves, and there the rows that come so near are left out. These cases are left on average:
 
 | Question | Cases | Encounters | Largest encounter | After callers with pulses | Usual value |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -118,7 +118,7 @@ All numbers are from moved moments ([gate.txt](gate.txt), seed in the program). 
 - **Any listener may answer at any row:** who answers is drawn anew for each listener at each row. In the lines "the same each time" so many whales are drawn for a recording, and these answer whenever they are listeners (a [question of @GusevV1987](https://github.com/DenisSergeevitch/whales2human/pull/3198#issuecomment-8088526897)). The tables follow a whale through a recording for three in four listeners. The others are drawn anew.
 - A planted silence lasts 4 to 30 s.
 - A planted turn of the head makes half of the listeners louder and half fainter for 30 s. Clicks that sink below the faintest one in the table are lost.
-- A slower pace moves the clicks themselves, for 30 s, after the first row of a bout.
+- A slower or faster pace moves the clicks themselves, for 30 s, after the first row of a bout. All later clicks of that whale come later or earlier with them, at 10% by 3 s, and the other moments see that too ([found by @raphaelorlev](https://github.com/DenisSergeevitch/whales2human/pull/3558) with OpenAI Codex).
 - A planted turn of the course goes straight to the caller at the whale's own speed, and the whale keeps on to the end of the recording. If it did so for a minute only, fewer other moments would see it, and we would find it more often.
 - **After callers known by the place and the hour, an answer is planted in 70 of 100 cases.** *p* is counted four times, the strictest case of the correction.
 
@@ -132,10 +132,13 @@ All numbers are from moved moments ([gate.txt](gate.txt), seed in the program). 
 | 10 of 100 whales, the same each time | 56% | 45% | 28% | 44% |
 | 15 of 100 whales, the same each time | 82% | 75% | 6% | 76% |
 | nothing, **pace** | 0% | 0% | 90% | 1% |
-| all click 4% slower | 16% | 15% | 64% | 10% |
-| **6% slower** | 34% | 32% | 35% | 22% |
-| 8% slower | 61% | 56% | 13% | 50% |
-| 10% slower | 81% | 76% | 2% | 69% |
+| all click 4% slower | 10% | 10% | 59% | 8% |
+| **6% slower** | 26% | 24% | 32% | 18% |
+| 8% slower | 56% | 52% | 9% | 44% |
+| 10% slower | 76% | 73% | 2% | 65% |
+| 6% faster | 34% | 33% | 24% | 28% |
+| 8% faster | 62% | 60% | 6% | 49% |
+| 10% faster | 82% | 78% | 0% | 72% |
 | nothing, **head** | 1% | 1% | 94% | 1% |
 | 10 of 100 change by 6 dB | 24% | 17% | 52% | 21% |
 | 20 of 100 by 6 dB | 79% | 73% | 9% | 72% |
@@ -242,8 +245,8 @@ If a change hangs on one encounter, the page names it and says how many of its c
 | 5 of 100 listeners fall silent | 22% | 13% | 8% | 64% | 50% |
 | **10 of 100 fall silent** | 72% | 47% | 40% | 20% | 18% |
 | 15 of 100 | 96% | 87% | 74% | 4% | 3% |
-| 8% slower | 61% | 48% | 44% | 10% | 8% |
-| 10% slower | 81% | 74% | 64% | 0% | 2% |
+| 8% slower | 56% | 45% | 38% | 8% | 4% |
+| 10% slower | 76% | 67% | 61% | 1% | 2% |
 | **10 of 100 listeners change by 10 dB** | 68% | 62% | 34% | 16% | 16% |
 | 15 of 100 by 10 dB | 92% | 90% | 62% | 4% | 4% |
 | **25 of 100 whales turn straight to the caller** | 44% | 47% | 27% | 27% | 15% |
@@ -287,6 +290,7 @@ python3 -I experiments/coda-answer/same_rows.py recount ~/coda-answer 500   # ab
 python3 -I experiments/coda-answer/same_rows.py rehearse ~/coda-answer      # a minute
 python3 -I experiments/coda-answer/unseen.py rehearse ~/coda-answer         # unseen.txt, a minute
 python3 -I experiments/coda-answer/more.py ~/coda-answer WORK "only the moments never looked at before" "only those 140 s or more from every moment that was"   # six minutes, into the new folder WORK
+python3 -I experiments/coda-answer/more.py ~/coda-answer WORK "pace, every window looked at again" "pace, every window, more tries" "pace, every window, only the moments never looked at before" "pace, every window, only those 140 s or more from every moment that was"   # about twenty minutes
 ```
 
 ## Changes since the plan is public
@@ -324,3 +328,9 @@ All on 26 December 2026, after the [first version](https://github.com/sergey-nec
   - **Rule 9 promised too much.** Its looks see other rows than the coda does. A shared change that sits only where codas stand close together is taken for an answer in 27% of moves for silent and 50% for head if it grows over two minutes, not in 5% and 6%. The words are narrower now, and a line without a vote compares each row with itself.
   - **The limits of "no change" were asked again** with every move counted at its own place. They stay.
 - **18:06 UTC: a program without a vote,** after a [review by @DenisSergeevitch](https://github.com/DenisSergeevitch/whales2human/pull/3198#pullrequestreview-6516149350). It keeps the 341 moments that nobody had looked at apart from the other 104, before the coda and without the encounter that carries most of a result ([section](#moments-that-somebody-had-looked-at)). `answer.py`, `same_rows.py`, the rows, the limits and the readings are the same to the byte, and the score still runs from `b3a80b1bfc`. `more.py`, which only asks what can be found, has two more runs.
+- **20:35 UTC: how often a change of pace is found,** after a [check by @raphaelorlev](https://github.com/DenisSergeevitch/whales2human/pull/3558) with OpenAI Codex. `answer.py`, the rows, the limits and the readings are the same to the byte, and the score still runs from `b3a80b1bfc`.
+  - A pace that is slower for 30 s moves every later click of that whale. We had counted what the other moments see of it only near the answer. Now each of their windows is looked at again, with the same seeds. All 6% slower is found in 26% of tries, not 34%. 8%: 56%, not 61%. 10%: 76%, not 81%. At the 341 moments alone 8% is found in 45%, not 48%, and 10% in 67%, not 74%.
+  - "No change" keeps its limit: with all 10% slower we would say it wrongly in 1% of 999 tries.
+  - New lines for a faster pace. 10% faster is found in 82% of tries, and "no change" would be said in none of 200.
+  - Silences (10 of 100) and loudness (15 of 100 by 10 dB) at the 265 moments, counted in the same way, give the stored numbers. Such an answer moves no click outside its own time.
+  - `more.py` makes the change in copies of the program, because the version for the score is agreed. `gate.txt` keeps the old lines for the pace.
