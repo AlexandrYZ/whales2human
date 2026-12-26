@@ -1,10 +1,12 @@
 """POST HOC diagnostics for experiments/hear-med (written after the planned result was seen).
 
 D1 in-sample ceiling: templates fitted on the same rows they score (all rows; test years only).
-   If in-sample accuracy is also far below 0.90, the shortfall is the recipe's feature space
-   against the source model's partition, not a change between years.
+   If in-sample accuracy is also far below 0.90, most of the shortfall is not a change between
+   years. (Corrected 2026-12-26: this line also blamed the feature space. hear_med_rules.py shows
+   that other rules on the same features recover 92-93%.)
 D2 absolute-interval templates (ICI_i in seconds, no division by duration), time split.
-D3 mean codamax of test codas (the source model's own average certainty in its labels).
+D3 mean codamax of test codas (the source model's average probability of the assigned type; not a
+   ceiling on agreement with the label).
 Usage: python3 -I experiments/hear_med_posthoc.py --codas PATH/mediterranean_codas.csv
 """
 import argparse

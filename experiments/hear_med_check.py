@@ -1,7 +1,8 @@
 """Separately written recount for experiments/hear-med (pandas/numpy, no code shared with hear_med.py).
 
-Recomputes exclusions, accuracy of the full / rhythm / tempo / count rules, P1-P4 and the verdict
-for the primary time split and both area splits, from the plan text.
+Recomputes exclusions, accuracy of the full / rhythm / count rules, P1-P4 and the verdict
+for the primary time split and both area splits, from the plan text. The tempo-only rule is
+recounted in hear_med_rules_check.py.
 Usage: python3 -I experiments/hear_med_check.py PATH/mediterranean_codas.csv
 """
 import sys

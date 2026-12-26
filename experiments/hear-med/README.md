@@ -190,8 +190,7 @@ recomputes exclusions, templates, the four criteria and the verdict for the
 primary split and both area splits. It gives the same counts and BROKEN on
 all three. Its bootstrap draws differ, so lower bounds differ in the third or
 fourth decimal. A block added after a first review covers S1, S2 and the
-rhythm-close pairs of the time split. Its docstring also promises the tempo-only
-rule, which it does not score.
+rhythm-close pairs of the time split. It does not score the tempo-only rule.
 
 [`hear_med_rules_check.py`](../hear_med_rules_check.py) (post hoc, again without
 shared code, by the same agent) fills that gap: tempo only 757, the counts by area
