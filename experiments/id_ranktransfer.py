@@ -64,3 +64,44 @@ def groups(root):
                 tuple(ticks[z][0][0] for z in (i,j)),tuple(ticks[z][-1][0] for z in (i,j)),
                 align(i,j)) for k,(i,j) in enumerate(links)]
         yield gid,key[0][0][:-1],len(raw[key]),bout
+
+
+def tally(rows):
+    return [len(rows),sum(r['a'] for r in rows),sum(r['b'] for r in rows),
+            sum(r['a']!=r['b'] for r in rows)]
+
+
+def run(root):
+    levels = defaultdict(list)
+    digest = sha256()
+    for gid,day,n,bout in groups(root):
+        rows = score(bout)
+        for r in rows:
+            digest.update((','.join(str(int(v)) for v in
+                          (gid,r['index'],r['a'],r['b'],r['a2'],r['b2']))+'\n').encode())
+        a = [r for r in rows if r['a2']]
+        b = [r for r in rows if r['b2']]
+        both = [r for r in a if r['b2']]
+        margin = sorted(rows,key=lambda r:-min(r['amargin'],r['bmargin']))[:len(both)]
+        counts = [n,len(bout),sum(r.values() is not None for r in bout)]
+        for selected in (rows,a,b,both,margin):
+            counts.extend(tally(selected))
+        counts.append(sum(r['a']==r['b'] and not (r['a2'] and r['b2']) for r in rows))
+        levels['group',str(gid),day].append(counts)
+        levels['day','',day].append(counts)
+        levels['all','','all'].append(counts)
+    days = sorted(day for unit,_,day in levels if unit=='day')
+    for day in days:
+        levels['without','',day] = [r for d in days if d!=day for r in levels['day','',d]]
+    print(digest.hexdigest())
+    with (HERE/'id-ranktransfer.csv').open('w',newline='') as f:
+        out = csv.writer(f,lineterminator='\n')
+        out.writerow(['scope','group','day','raw','unique','measured']+
+                     [m+'_'+k for m in ['all','a','b','both','margin']
+                      for k in ['n','high_a','high_b','errors']]+['lost_agree'])
+        for key,data in levels.items():
+            out.writerow([*key,*map(sum,zip(*data))])
+
+
+if __name__ == '__main__':
+    run(sys.argv[1])
