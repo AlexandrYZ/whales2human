@@ -33,3 +33,5 @@ python -I experiments/gaps-before-climb/diagnostics.py "$D"
 | [Post-score audit](diagnostics.txt) | The first forecast for B = `sw15_100a` contributes +116.50 m² out of +84.32 m² saved overall. Combining the three spans and the intervening 10 s gives 38/38 ten-second steps deeper. |
 
 [records.py](records.py) checks versions, aligns tag histories and selects opportunities. [score.py](score.py) trains and scores by block. [check.py](check.py) independently reconstructs them from source files. [diagnostics.py](diagnostics.py) accounts for the scores under the [later audit plan](diagnostics.md). The audit does not select new forecasts.
+
+For the later [clock review](diagnostics.md#replaying-the-clock-review), run `python -I experiments/gaps-before-climb/clock_review.py "$D" --cases "$D/cases-3357.csv"` after verifying the CSV. Expect [164 common forecasts](clock_review.txt) in 72 B bouts.

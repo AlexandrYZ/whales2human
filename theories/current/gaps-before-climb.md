@@ -59,6 +59,12 @@ That case contributed **+116.50 m²** to the saving. The other 224 together cont
 
 Holding all forecasts fixed, the gain stayed positive with equal weight per forecast (+35.62 m²), B bout (+71.81) or block without balancing order (+66.80). Without 10 April it was −49.10 m² even before refitting. On just the 103 forecasts shared with the A movement check, the original predictions already gave Z = −1.06 m with order and block weights recalculated. The [full breakdown](../../experiments/gaps-before-climb/diagnostics.txt) shows what changed on the common forecasts when we substituted the new signs and then the refitted predictions.
 
+## Which part of the clock check mattered?
+
+In a [review of these forecasts](https://github.com/DenisSergeevitch/whales2human/pull/3357#issuecomment-8092571846), @abarsegov with OpenAI Codex reproduced all three original clock comparisons with our scanner and another fit. At −3 s just **four of 204** retained forecasts changed gap order. Swapping only those four signs left a gain of **71.95 m²**. The full clock change cost 23.04 m². Reweighting retained forecasts accounted for 69.17 m² of the 107.36 m² swing under the review's symmetric calculation.
+
+We [repeated the review](../../experiments/gaps-before-climb/diagnostics.md#replaying-the-clock-review) with our second reconstruction. The 164 forecasts retained at every integer offset from −3 to +3 s kept the same signs. On those selected cases the step beat context at every offset. Removing 10 April reversed this at five of seven offsets. Restricting the sample to stable cases still leaves the result dependent on one day.
+
 ## Coverage, credit and limits
 
 Of 4,606 directed opportunities, 2,263 failed B depth and 1,010 A depth. Another 800 failed B's climb check, 97 B's click coverage, 108 A's, 76 the gap contrast and 22 the common-sound screens (7 delay clusters and 15 matching runs). All 230 eligible histories were identical with future inputs cut away. Five additional donors lost the alphabetical tie on the three-tag date. Neither order lost a case to missing follow-up. Both roles used 17 tags. Qualifying windows contained 46,357 B and 48,076 A detections counting reuse. Forecasts for B start at least 120 s apart. Adjacent forecasts can share a depth endpoint, earlier observations and the same dive. These are eight reused dates, with no independent replication.
