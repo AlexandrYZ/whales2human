@@ -56557,4 +56557,4 @@ python3 -I $E/posthoc.py "$T"
 python3 -I $E/recount_posthoc.py "$T"
 ```
 
-Expect 20 cases, spacing 16, last readable caller 19 and `verdict: UNDECIDED (too few cases)`. After the score: 18 of 28 pairs of overlapping codas get the same place, and with exact limits there are 23 cases, still undecided.
+Expect 20 cases, spacing 16, last readable caller 19 and `verdict: UNDECIDED (too few cases)`. After the score: 18 of 28 pairs of overlapping codas get the same place, 139 of 621 nearby pairs with one wearer label get different places, 55 of 285 readable targets have both earlier calls, and with exact limits there are 23 cases, still undecided.
