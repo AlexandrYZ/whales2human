@@ -50,3 +50,14 @@ and leaving out each train. No probabilities from correlated clicks.
 Verify independently by reconstructing gaps and testing feasibility
 without the same optimization routine. Run python -I
 experiments/train-clock/audit.py S19A.csv clall.txt S06.
+
+## After the primary score
+
+All eight assignments pass at 20 m when each may choose a clock.
+ABB needs 1.471 m and BAA 5.661 m. Can the very same clock pass
+all assignments? Stack constraints for AAA and BBB so that each mark
+must pass for both makers. Measure the bound with a free affine line
+and a constant correction. For the constant case derive the full
+interval at 20 m. Repeat after deleting each train to identify which
+one limits the ambiguity. Check for any reuse of a timestamp within
+or across trains. No new biological claim or change to the decision.
