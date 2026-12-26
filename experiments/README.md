@@ -58477,3 +58477,20 @@ python3 -I $E/comeback.py worlds null 200 7   # also residents, place, names 200
 Expect `same file as in the plan`, then `near 0.332, far 0.126` with `VERDICT days: yes` and `near 0.222, far 0.092` with `VERDICT years: yes`. The score takes a minute or two, the made-up seas hours. No manual step.
 
 **One line changed after the score.** A loop over a set ran in another order each time, so `score.txt` cannot be repeated to the last digit. The program now sorts it and gives `score_again.txt`, which differs by at most 0.003 in some ranges and one mean. `worlds.txt` was made before that change and was not run again.
+
+## T-3316 Does a quick hunting row end like a call
+
+[Page](../theories/current/hunting-rows.md) · [plan](hunting-rows/plan.md) · [program](hunting-rows/rows.py) · [output](hunting-rows/result.txt) · [checks after the score](hunting-rows/after.txt) · [inputs with SHA-256](hunting-rows/inputs.sha256)
+
+Python 3.10 or later, because `closing.py` needs it, with NumPy, and SciPy for the one `.mat` file. Put `clall.txt` and `ListOfTagsUsed.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), `sperm-whale-dialogues.csv` of [S01](../SOURCES.md#s01-dominica-dialogues) and `pacific_coda_data.csv` of [S02](../SOURCES.md#s02-pacific-codas) into the folder `D`. No sound is needed.
+
+```sh
+D=your-folder; H=$PWD/experiments/hunting-rows; mkdir -p "$D/gulf"
+curl -fLsS "https://zenodo.org/records/3981161/files/sw17_196a_data.mat?download=1" -o "$D/sw17_196a_data.mat"
+for n in 1 2; do curl -fLsS "https://raw.githubusercontent.com/Tenischev/whales2human/0c7dbb8e1aaacb63b0ffbf4dc803c7bf2279e518/experiments/own-clicks/calls-$n.csv" -o "$D/gulf/calls-$n.csv"; done
+(cd "$D" && shasum -a 256 -c "$H/inputs.sha256")
+python3 -I "$H/rows.py" "$D/clall.txt" "$D/sperm-whale-dialogues.csv" "$D/pacific_coda_data.csv" "$D/sw17_196a_data.mat" "$D/ListOfTagsUsed.txt" "$D/gulf" | cmp - "$H/result.txt" && echo "result.txt is the same"
+python3 -I "$H/after.py" "$D/clall.txt" "$D/sperm-whale-dialogues.csv" "$D/pacific_coda_data.csv" "$D/gulf" | cmp - "$H/after.txt" && echo "after.txt is the same"
+```
+
+Each program takes under half a minute. Expect 38 of 83 hunting forecasts right beside 93% in the calls, difference −0.47 (−0.73 to −0.25), verdict *it belongs to calls*. Counted a second time by the same agent with plain loops and with the reading rules as T-3250's `recount.py` has them: the same 83 forecasts, 38 right.
