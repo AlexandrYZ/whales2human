@@ -233,6 +233,14 @@ As we had promised them, tests 3 and 5 ran once more with their distances, nothi
 
 Without 24 to 27 April 2022 theirs give 3.2, **7.2**, 4.5 and **12.2%**, and 3.4, **8.8**, 3.8 and **9.1%** ([output](../experiments/gulf-water/near-water-score-theirs.txt), [output](../experiments/gulf-water/yardstick-score-theirs.txt)). **Water alone stays possible in both.** Their whales are nearer, and that moves little: water as strong as in the model falls short now in every row, water 1.5 times as strong does not.
 
+### Two later looks, and new whales that were too few to test them
+
+**Exploratory, and no verdict above rests on them.** Both used whales we knew, and both had a public plan that waited for new ones. They came on 26 December 2026, in [a table by @lemonleks](https://github.com/lemonleks/whales2human/blob/79931bd84a9/experiments/whale-distances/new/README.md): inside the Gulf 14 whales on 13 dates that nobody knew, and no two of them heard together. **Both plans say "too few", and nothing was scored.**
+
+- **85 km inside whales go along with 0.40 of the tide (0.10 to 0.68),** 1,034 whales ([plan and outcome](https://github.com/abarsegov/whales2human/blob/9c602db08be/experiments/tide-inside/plan.md)). Six hours earlier or later the sign turns round, as it must. It hangs on the recorder of 2023: without it 0.28 (-0.14 to 0.60).
+- **Time speaks against water that lasts for hours.** The tide comes back after 12 hours and a slow current stays for days. If they made the common course, whales 3 to 26 hours apart would be alike too. As a current that likeness is -0.01 (-0.17 to 0.12), and for whales heard together +0.32 (0.11 to 0.51), apart by 0.33 (0.06 to 0.62) ([plan and outcome](https://github.com/abarsegov/whales2human/blob/5c1d11cbcac/experiments/gulf-course-new-dates/plan.md)). With the whole tide of the model taken off, whales heard together keep +0.31.
+- **Water that changes within an hour or two is not touched by this.** Codex [built such currents](https://github.com/abarsegov/whales2human/blob/165a45d887a6c436e5423dcccadb35c9e950db6d/experiments/current-memory.md), and they pass. But if they turn within the hour, whales 12 to 60 minutes apart are not alike, and the real ones are, +0.27.
+
 ## What this does not say
 
 - **"With the tide" need not mean carried.** Whales that swim along with the stream look the same. **A recorder that leans with the tide does not make it.** @lemonleks [worked that out](https://github.com/DenisSergeevitch/whales2human/pull/3158#issuecomment-8093882058) for the entrance. Inside, a mast that leans by one degree for each 0.1 m/s, up to 3.6 degrees, would give 0.009 per km at most, even if all sounds came in from 20 degrees up and the lean came at any hour of the tide. Codex [worked that out](https://github.com/abarsegov/whales2human/blob/851798b6a1f1406c3a278ad7f7cbc3e0428ee68e/experiments/tide-compass.md#could-a-leaning-recorder-create-144). We had 0.003 for a lean that keeps time with the current ([output](../experiments/gulf-water/yardstick-break.txt)).
@@ -244,6 +252,6 @@ Without 24 to 27 April 2022 theirs give 3.2, **7.2**, 4.5 and **12.2%**, and 3.4
 - **Not that whales listen to each other.** Food, one bottom or a way agreed before would do as well.
 - **Not for one whale.** All numbers are averages, and one whale can be in several pairs.
 
-**Next.** More days with whales, since four of them decide here, or a current measured beside the recorder and not 38 km away. Or the hour itself: the model keeps forecasts for August and September 2024, when a recorder with a known north stood 85 km inside.
+**Next.** More days with whales, since four of them decide here. As of 26 December 2026 NOAA's archive has no recorder inside the Gulf that we have not searched. Or a current measured beside the recorder and not 38 km away. Or the hour itself: the model keeps forecasts for August and September 2024, when a recorder with a known north stood 85 km inside.
 
 Data: [AEON](../SOURCES.md#s-aeon-aeon-recordings), [currents](../SOURCES.md#s-gomofs-tides-in-the-gulf-of-maine). [How to repeat it](../experiments/README.md#water-in-the-gulf-of-maine).
