@@ -36,9 +36,11 @@ Recorders on the sea floor, each with four hydrophones, tell the direction of ev
 
 ## Could the recorders turn?
 
-**Added on 26 December 2026. We had not asked this, and it is not excluded.** A recorder that turns moves all whales round the same way, and whales on one side of it then seem to share a course. @sergey-nechaev measured on passing ships how much such recorders seem to turn further south, 0.5 to 0.8 degrees a minute at most ([#3294](https://github.com/DenisSergeevitch/whales2human/pull/3294)). In the Gulf of Maine nobody has measured it. If it is as much there, strangers would look alike by [about as much as our whales do](newcomer-course.md#could-the-recorders-turn).
+**Added on 26 December 2026. We had not asked this, and it is not excluded.** A recorder that turns moves all whales round the same way, and whales on one side of it then seem to share a course. @sergey-nechaev measured on passing ships how much such recorders seem to turn further south, 0.5 to 0.8 degrees a minute at most ([#3294](https://github.com/DenisSergeevitch/whales2human/pull/3294)). In the Gulf of Maine nobody has measured it. If it is as much there, two strangers heard at the same time would look alike by about as much as our whales do.
 
 Whales on opposite sides of the recorder can tell the two apart. Fitted at once to 472 pairs in 50 encounters, the common way is +1.31 (0.03 to 2.35) and the turn +0.07 (-0.80 to 1.10) ([output](../experiments/newcomer-course/after-turns.txt)). **So the whales speak for a common way and against a turn as the whole cause, but only just:** the interval begins at zero and is not widened for a few heavy encounters. A check after the scores, without a vote.
+
+Whales heard *one after the other* speak for a common way too. Further south the turns do not go on from one three minutes to the next, and [new whales here still move the way of those heard before them](newcomer-course.md#could-the-recorders-turn), +0.41 (0.13 to 0.63), which such turns reach in 0.9% of tries. That holds if the recorders here stand as still as those.
 
 ## Measured again from the sound
 

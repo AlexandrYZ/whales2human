@@ -6,7 +6,7 @@ Sperm whales that hunt at the same time [tend to swim the same way](shared-cours
 
 **And they do not head straight for the hunters.** The clicks of a hunting whale tell others where it hunts. If newcomers used that to find food they would head for it. In a [second planned test](#nor-do-they-go-to-the-hunters) they do not: -0.06 m/s towards the hunters (-0.23 to 0.08), beside a speed of about 1 m/s. That excludes 0.30 m/s and more. A slow drift towards them, such as 0.15 m/s, is not excluded.
 
-**At seven other places** the recorders tell only the direction of a whale. There a whale that is first heard later in a recording also moves the way of those heard before it: a [third planned test](#at-seven-other-places) gives a likeness of **+0.33 (0.12 to 0.53)**, p .002. **But there a recorder that turns a little would do the same.** Turns as large as passing ships allow reach this value in 40% of tries ([below](#could-the-recorders-turn)). So at these places the result is open to that rival. At Blake Escarpment, where distances are known, it is not. Such a whale also need not have just begun to click, so of the start of a dive this says nothing.
+**At seven other places** the recorders tell only the direction of a whale. There a whale that is first heard later in a recording also moves the way of those heard before it: a [third planned test](#at-seven-other-places) gives a likeness of **+0.33 (0.12 to 0.53)**, p .002. There a turning recorder is a rival. A first plan could not rule it out, a second one did, if the recorders in the Gulf of Maine stand as still as those further south ([below](#could-the-recorders-turn)). At Blake Escarpment, where distances are known, this rival is out. Such a whale also need not have just begun to click, so of the start of a dive this says nothing.
 
 This does not show that they listen. Whales of one group may have agreed on the way at the surface, or an hour before.
 
@@ -68,25 +68,28 @@ Nearly all of the above comes from Blake Escarpment. So we asked the same at thr
 - **Looked at in other ways** ([output](../experiments/newcomer-course/test-elsewhere.txt)): others from other encounters in their place +0.01. A new encounter after 6, 48 or 72 hours: p .002 or less each. Without the heaviest encounter +0.31. Without the days on which [other animals](../experiments/whale-minutes/days.csv) probably clicked, and without Hatteras 2019-2020, where two hydrophones were swapped, +0.33 (0.11 to 0.53), 145 whales. Only the new whale's first 150 s +0.38.
 - **It is a new whale to the recorder, not surely one that begins.** At Blake Escarpment, where we can look the same whales up in the tracks with echoes, 37 of 164 are found. 24 begin there too, 13 had been clicking for longer, and only 6 begin with a steady way down. None was one of its own hunters counted twice ([output](../experiments/newcomer-course/after-elsewhere.txt)).
 - **Whales far apart are not shown.** For others 40 degrees away and more the likeness is +0.04 (-0.36 to 0.46). Geometry alone makes it fall: whales with a common velocity as at Blake Escarpment would give +0.24 ± 0.15 there. So this is no contradiction, and no support.
-- **A recorder that turns** would move all whales round the same way. This stays possible, see below.
+- **A recorder that turns** would move all whales round the same way. That needs a section of its own, see below.
 - **Most of these whales are from two areas:** 83 from the Gulf of Maine and 49 from Virginia canyons. Hatteras has 16, Charleston Bump one, and Jacksonville five, all against the others.
 
 ### Could the recorders turn?
 
-**Yes, as far as we can tell from these whales. Our forecast failed.** @sergey-nechaev measured on passing ships how much such recorders seem to turn ([#3294](https://github.com/DenisSergeevitch/whales2human/pull/3294), with data of @lemonleks from [#3158](https://github.com/DenisSergeevitch/whales2human/pull/3158)). It is 0.5 to 0.8 degrees a minute, all errors of ships and hearing included, so an upper limit. We gave each new whale the hunters of another encounter, let the recorder turn that much, and asked how often this reaches the likeness of the real whales. Below 5% a turn alone would not make it. The [plan](../experiments/newcomer-course/plan-turns.md) was public as `84ca85446c2` before the score, and we had expected to pass.
+**They seem to, a little. But a turn does not go on for long enough to make this.** We needed two plans, and the first one failed.
 
-| | Whales | No turn | Turns as ships allow | Reached in |
-| --- | ---: | ---: | ---: | ---: |
-| **The seven places** | **+0.33** | +0.06 | **+0.30** (0.12 to 0.47) | **40%: a turn stays possible** |
-| No vote: Gulf of Maine | +0.41 | +0.12 | +0.34 | 30% |
-| No vote: Virginia to Charleston Bump | +0.25 | 0.00 | +0.26 | 54% |
-| No vote: Virginia canyons | +0.35 | 0.00 | +0.15 | 12% |
+@sergey-nechaev measured on passing ships how much such recorders seem to turn ([#3294](https://github.com/DenisSergeevitch/whales2human/pull/3294), with data of @lemonleks from [#3158](https://github.com/DenisSergeevitch/whales2human/pull/3158)). It is 0.5 to 0.8 degrees a minute, all errors of ships and hearing included, so an upper limit. We gave each new whale the hunters of another encounter, let the recorder turn, and asked how often this reaches the +0.33 of the real whales.
 
-- **It takes little.** Turns of 0.25 degrees a minute reach the likeness in 4% of tries, turns of 0.5 in 24% ([output](../experiments/newcomer-course/test-turns.txt)).
-- **In the Gulf of Maine no ships were measured.** There we used the ships of all other places, which is an assumption.
-- **The whales themselves can tell the two apart,** if some are on opposite sides. A common way moves these round opposite ways, a turn moves them the same way. We fitted both at once, after the score and without a vote ([output](../experiments/newcomer-course/after-turns.txt)). For *any* two whales heard at the same time at the seven places the common way stays: +1.55 (0.58 to 2.46), on a scale where Blake Escarpment has +1.91, and the turn is +0.33 (-0.40 to 1.12). No single encounter carries it (+1.23 to 1.84 without any one). **So whales share a course at these places too, and a steady turn does not make all of it.** In Virginia canyons in 2019-2020 the way is +3.76 (1.46 to 5.53), and there the ships of #3294 rule out a turn as well. In 2018-2019 neither whales (+0.44, -1.37 to 2.54) nor ships decide it. These intervals are not widened for a few heavy encounters.
-- **For the new whales alone** there are only 34 such pairs, and the fit cannot tell: way +1.16 (-0.59 to 3.05), turn +0.47 (-0.97 to 1.78).
-- **To settle it:** ships heard in the same hours as the whales, or more new whales on the other side of the recorder.
+| Plan, public before its score | How the recorder turns | Strangers | As high as the whales in | Limit | |
+| --- | --- | ---: | ---: | ---: | --- |
+| [First](../experiments/newcomer-course/plan-turns.md), `84ca85446c2` | At one rate for all ten minutes | +0.30 (0.12 to 0.47) | **40%** | 5% | **failed: a turn stays possible** |
+| [Second](../experiments/newcomer-course/plan-turns-on.md), `bcbe07dd091` | As ships show it, from one three minutes to the next | +0.06 (-0.15 to 0.25) | **0.3%** | 2.5% | **a turn alone does not make it** |
+| | The same, three minutes later still | +0.09 (-0.11 to 0.28) | **0.7%** | 2.5% | |
+
+- **Why a second plan?** The first gave the rival more than the ships allow. The new whale is heard *after* its hunters, by 225 s in the middle. A turn makes them alike only if it goes on at the same rate. We expected that it does not, made the limit half as large for the second try, and had not looked at how neighbouring stretches of ships go together.
+- **What ships show:** the rate of one stretch says little about the next, correlation +0.15 (110 pairs), and +0.26 one stretch further (53 pairs). To reach the likeness of the whales in 4% of tries it would have to be 0.5, in 16% it takes 0.75 ([output](../experiments/newcomer-course/test-turns-on.txt)).
+- **There are few ships,** 59 and 36 passages. Drawn again, they leave the share below 1.5% and 3.3% in 95% of draws, where the plan asked for 5%.
+- **Tried to break it, no vote** ([output](../experiments/newcomer-course/after-turns-on.txt)): with the wrong sounds left in, with stricter and looser choices of stretches, and without the ships of each place in turn the share is 0.1 to 1.0%. Only one is higher: 2.6% without Jacksonville, from 30 pairs.
+- **In the Gulf of Maine no ships were measured.** There the ships of the other places stand in. This is an assumption, and the weakest point. With it the Gulf alone gives 0.9%. The four southern places alone cannot tell, 6%, as they could not before.
+- **The whales themselves can tell a way from a turn too,** if some are on opposite sides. A common way moves these round opposite ways, a turn moves them the same way. We fitted both at once, after the score and without a vote ([output](../experiments/newcomer-course/after-turns.txt)). For *any* two whales heard at the same time at the seven places the common way stays: +1.55 (0.58 to 2.46), on a scale where Blake Escarpment has +1.91, and the turn is +0.33 (-0.40 to 1.12). No single encounter carries it (+1.23 to 1.84 without any one). In Virginia canyons in 2019-2020 the way is +3.76 (1.46 to 5.53), and there the ships of #3294 rule out a turn as well. In 2018-2019 neither whales (+0.44, -1.37 to 2.54) nor ships decide it. These intervals are not widened for a few heavy encounters. For the new whales alone there are only 34 such pairs, and the fit cannot tell: way +1.16 (-0.59 to 3.05).
+- **To settle it:** ships in the Gulf of Maine, heard by the same recorders.
 
 ## Another author's tables
 
@@ -141,7 +144,7 @@ The newcomer's velocity is explained by two things at once: the common way, and 
 
 - **Listening, following or a signal.** See above.
 - **That no whale ever joins another.** Slower than 0.30 m/s, later in the dive, or at the surface before we hear it, whales may go to each other. If a few do and most do not, the mean hides them.
-- **The start of the dive at other places.** 116 of the 120 newcomers of the first test are from Blake Escarpment, as are all of 2018-2019. The [other places](#at-seven-other-places) have new whales, but not surely ones that begin to dive, and a turning recorder is not excluded there. 30 are from one day, 10 September 2018, and 9 to 11 September are one encounter.
+- **The start of the dive at other places.** 116 of the 120 newcomers of the first test are from Blake Escarpment, as are all of 2018-2019. The [other places](#at-seven-other-places) have new whales, but not surely ones that begin to dive. A turning recorder is excluded there only if those in the Gulf of Maine stand as still as those further south. 30 are from one day, 10 September 2018, and 9 to 11 September are one encounter.
 - **The surface.** We hear a whale only when it clicks, in the middle at 276 m in these first minutes. What it did above we do not know.
 - **A forecast in use.** Who counts as a newcomer or a hunter is decided a little later: a newcomer by a minute of steady descent, a hunter by being heard for 30 s beside it, so that the two are surely two whales. The velocity of the hunters uses nothing after the first click.
 

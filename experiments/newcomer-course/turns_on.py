@@ -2,6 +2,7 @@
 
     python3 turns_on.py count stretches.csv     neighbouring stretches of ships, nothing of their rates
     python3 turns_on.py score stretches.csv     the tries, once
+    python3 turns_on.py after stretches.csv     after the score, no vote: other choices of stretches
 
 stretches.csv as for turns.py"""
 import csv
@@ -16,11 +17,11 @@ from turns import STEADY, WRONG
 LAGS, TRIES, REDRAWS, FEW = (180, 360), 4000, 200, 400
 
 
-def neighbours(path, lag):
+def neighbours(path, lag, steady=STEADY, wrong=WRONG, skip="-"):
     """rates of two stretches of one passage, the second begins lag s after the first. passage, first, second in degrees a minute"""
     K = {}
     for r in csv.DictReader(open(path)):
-        if float(r["by_wrong_place"]) < STEADY and abs(float(r["left_over"])) < WRONG:
+        if float(r["by_wrong_place"]) < steady and abs(float(r["left_over"])) < wrong and not r["recorder"].startswith(skip):
             K[r["recorder"], r["recording"], r["ship"], float(r["from_s"])] = float(r["left_over"])
     P = [(k[:3], v, K[(*k[:3], k[3] + lag)]) for k, v in sorted(K.items()) if (*k[:3], k[3] + lag) in K]
     names = sorted({p[0] for p in P})
@@ -70,6 +71,16 @@ if __name__ == "__main__":
     north = np.array([c[0].startswith("aeon") for c in C])
     a, b = E.parts(C)
     s = a.sum() / b.sum()
+    if sys.argv[1] == "after":
+        for name, kw in [("as planned", {}), ("wrong sounds left in", dict(wrong=999)), ("less than 1.5 degrees a minute", dict(wrong=1.5)), ("wrong place may change it by 0.4", dict(steady=0.4)), ("by 0.1 only", dict(steady=0.1))] + [(f"without the ships at {k}", dict(skip=k)) for k in ("BLE", "CHB", "HAT", "JAX", "SAV", "VAC", "WIL")]:
+            for lag in LAGS:
+                who, V = neighbours(path, lag, **kw)
+                x = tries(C, u, lambda r: V[r.integers(len(V))], 2000, 24)
+                print(f"{name:34s} {lag} s: {len(V):3d} pairs, mean product {V.prod(1).mean():+7.3f}, correlation {np.corrcoef(V.T)[0, 1]:+.2f}: {x.mean():+.2f}, as high as the whales in {(x >= s).mean():.2%}", flush=True)
+        for lag in LAGS:
+            for place in ("VAC", "HAT", "CHB", "JAX"):
+                print(f"{place} {lag} s: {len(neighbours(path, lag)[1]) - len(neighbours(path, lag, skip=place)[1])} pairs")
+        sys.exit()
     ok = []
     for lag in LAGS:
         who, V = neighbours(path, lag)
