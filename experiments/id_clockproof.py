@@ -40,7 +40,7 @@ def cases():
         yield 'word', x, np.r_[np.arange(n)*.001, y+30]
 
 
-def direct(windows, target):
+def direct(windows, target, capped):
     starts, elapsed = windows
     if not len(starts) or len(target)<7:
         return set()
@@ -55,18 +55,22 @@ def direct(windows, target):
             u = times[[*keep,6]]
             lower = np.maximum(-.001, ((v-u-.002)/u).max(axis=1))
             upper = np.minimum(.001, ((v-u+.002)/u).min(axis=1))
-            origins.update((int(i),int(j)) for j in paths[lower<=upper,0])
+            valid = lower<=upper
+            if capped:
+                limits = 3*np.diff([0,*[k+1 for k in keep],7])
+                valid &= (np.diff(paths,axis=1)<=limits).all(axis=1)
+            origins.update((int(i),int(j)) for j in paths[valid,0])
     return origins
 
 
-def check(folder, exe):
+def check(folder, exe, capped=False):
     scan = runpy.run_path(str(folder/'id_clockflex.py'))['scan']
     windows = runpy.run_path(str(folder/'broken_clocks.py'))['windows']
     tests = empty = origins = 0
     for name,x,y in cases():
         for direction,(a,b) in enumerate(((x,y),(y,x))):
             source = windows(a,8) if len(a)>=8 else (np.empty(0,int),np.empty((0,7)))
-            expected = direct(source,b)
+            expected = direct(source,b,capped)
             actual = scan(exe,source,b)
             if actual != expected:
                 raise AssertionError((name,tests,direction,expected-actual,actual-expected))
@@ -85,3 +89,5 @@ if __name__ == '__main__':
         exe = Path(temp)/'scan'
         subprocess.run(['c++','-std=c++17','-O3',folder/'id_clockflex.cpp','-o',exe],check=True)
         check(folder,exe)
+        subprocess.run(['c++','-std=c++17','-O3','-DCAP',folder/'id_clockflex.cpp','-o',exe],check=True)
+        check(folder,exe,True)

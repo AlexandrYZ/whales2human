@@ -12,8 +12,7 @@ Pair 19 (sw02_240, sw03_197) had the fewest combined original marks,
 | Four additions | 4 | 4 | 1 |
 | Joint loss and delay slope | 4 | 4 | 1 |
 
-The positive triggers include the planted-offset check. Comparison
-with primary counts is pending. This one pair cannot establish
+The positive triggers include the planted-offset check. All counts matched the primary scan. This one pair cannot establish
 performance on dense lists.
 
 The endpoint enumeration uses the longest possible elapsed time of

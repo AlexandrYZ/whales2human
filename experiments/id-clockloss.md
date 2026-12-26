@@ -41,3 +41,7 @@ git diff --exit-code -- 'experiments/id-clock*.csv'
 ```
 
 Expect unchanged tables. To reproduce the date ranges, sum extended_hit within each condition excluding combinations containing each date in turn.
+
+## Follow-up
+
+[Allowing a missing mark and changing delay together](id-clockflex.md) caused false triggers on 13/28 blanks. Limiting intervening clicks removed those triggers on these same lists.

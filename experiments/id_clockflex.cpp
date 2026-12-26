@@ -12,14 +12,18 @@ bool extend(double u,double v,double &lo,double &hi) {
     return lo<=hi;
 }
 bool finish(const double *u, int p, const double *y, const double *end,
-            double start, double lo, double hi) {
+            int skip, double start, double lo, double hi) {
     if(p==6) return true;
     // Scan through all possible marks, retaining ties at either boundary.
-    for(;y<end;++y) {
+    const double *stop=end;
+#ifdef CAP
+    stop=y+min<int>(end-y,p==skip ? 6 : 3);
+#endif
+    for(;y<stop;++y) {
         double v=*y-start;
         if((v-u[p]-.002)/u[p]>hi) break;
         double a=lo,b=hi;
-        if(extend(u[p],v,a,b) && finish(u,p+1,y+1,end,start,a,b)) return true;
+        if(extend(u[p],v,a,b) && finish(u,p+1,y+1,end,skip,start,a,b)) return true;
     }
     return false;
 }
@@ -56,7 +60,7 @@ int main() {
                 while(candidates) {
                     int j=w*64+__builtin_ctzll(candidates);
                     candidates &= candidates-1;
-                    if(finish(u,0,y.data()+j+1,y.data()+n,y[j],-.001,.001))
+                    if(finish(u,0,y.data()+j+1,y.data()+n,skip,y[j],-.001,.001))
                         printf("%d %d\n",i,j);
                 }
             }

@@ -20,8 +20,8 @@ def scan(exe, windows, y):
     return {tuple(map(int,row.split())) for row in hits.splitlines()}
 
 
-def evaluate(i,x,y):
-    lag,_,mix,starts,copies = api.plant(old,x,y,363900+i)
+def evaluate(i,x,y,seed=363900,method="free"):
+    lag,_,mix,starts,copies = api.plant(old,x,y,seed+i)
     source = x[np.array(starts)[:,None]+np.arange(8)]
     keep = np.ones(copies.shape,bool)
     keep[:2,3] = False
@@ -30,12 +30,17 @@ def evaluate(i,x,y):
                     two=np.union1d(y,copies[:2]))
     rows = []
     for arm,z in variants.items():
-        f = scan(exe,old.windows(x,8),z)
-        rev = {(a,b) for b,a in scan(exe,old.windows(z,8),x)}
-        origins = f|rev
-        n,edge = api.peak(origins,x,z)
+        if method == 'baseline':
+            n,edge = api.score(old,x,z)[-1]
+            origins = None
+        else:
+            binary = capped if method == 'cap' else exe
+            f = scan(binary,old.windows(x,8),z)
+            rev = {(a,b) for b,a in scan(binary,old.windows(z,8),x)}
+            origins = f|rev
+            n,edge = api.peak(origins,x,z)
         wrong = n>=3 and arm in ('original','joint') and abs(edge-lag)>2
-        rows.append((i,arm,len(origins),n,int(n>=3 and not wrong),int(wrong)))
+        rows.append((i,arm,len(origins) if origins is not None else "",n,int(n>=3 and not wrong),int(wrong)))
     return rows
 
 
@@ -54,3 +59,17 @@ if __name__ == '__main__':
         out = csv.writer(f,lineterminator='\n')
         out.writerow('pair condition origins minutes hit wrong'.split())
         out.writerows(rows)
+    if '--ablation' in sys.argv:
+        with tempfile.TemporaryDirectory() as tmp:
+            exe,capped = (Path(tmp)/name for name in ('free','cap'))
+            for binary,flags in [(exe,[]),(capped,['-DCAP'])]:
+                subprocess.run(['c++','-std=c++17','-O3',*flags,HERE/'id_clockflex.cpp','-o',binary],check=True)
+            with ThreadPoolExecutor(max_workers=3) as pool:
+                tasks = [(seed,m,pool.submit(evaluate,*args,seed,m))
+                         for seed,m in [(363900,'cap'),(363928,'baseline'),(363928,'free'),(363928,'cap')]
+                         for args in loss['pairs'](old,stamps)]
+                data = [(seed,m,*r) for seed,m,job in tasks for r in job.result()]
+            with (HERE/'id-clockcap.csv').open('w',newline='') as f:
+                out = csv.writer(f,lineterminator='\n')
+                out.writerow('seed_base method pair condition origins minutes hit wrong'.split())
+                out.writerows(data)
