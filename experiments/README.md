@@ -1204,7 +1204,7 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1622 · Peak filtering across recording stations](id-peakquality.md)
 
-[T-2237 · Dependent interval agreement increased false links on missing records](id-collisionaudit.md)
+[T-2237 · Agreement kept 19 missing-partner links versus 13 at equal volume by joint distance](id-collisionaudit.md)
 
 [T-1802 · Calibrating rejection with known nonmembers](id-tailgate.md)
 
