@@ -1,6 +1,7 @@
 """Run the published commands that read who called when in the Dominica exchanges again, on tables in which no whale can have answered another.
 
   python3 -I experiments/no-answer/again.py list                                 the commands
+  python3 -I experiments/no-answer/again.py inputs ORIGINALS INPUTS              the inputs under the names of inputs.csv, found in ORIGINALS by their SHA-256
   python3 -I experiments/no-answer/again.py lay TABLES INPUTS OUT                the tables of tools/no_answer.py under every name that INPUTS gives to them
   python3 -I experiments/no-answer/again.py run STAGE WORK INPUTS LAID [--jobs 4] [--limit 60] [--only FILE]
 
@@ -15,12 +16,14 @@ pages what to fill in for a variable. The stages, one after the other in the sam
 
 For a block with a program that needs over 25 s, `fresh` and `all` take ten tables of each world.
 """
+import csv
 import gzip
 import hashlib
 import importlib.util
 import json
 import os
 import queue
+import re
 import shutil
 import subprocess
 import sys
@@ -37,6 +40,26 @@ spec = importlib.util.spec_from_file_location("names_again", ROOT / "experiments
 names_again = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(names_again)
 
+DIALOG, RETAG, SOURCES = "$D/S01/sperm-whale-dialogues.csv", "$D/retag.csv", {"S01": "$D/S01/sperm-whale-dialogues.csv", "S02": "$D/pacific_coda_data.csv", "S03": "$D/S03.csv",
+                                                                                "S04": "$D/S04", "S05": "$D/Haifa_annotations.csv", "S782M": "$D/med.csv", "S28V": names_again.BOOK}
+WORN, PHOTOS = "experiments/behaviour-labels/deployments.csv", "$D/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx"
+# what a reader has to fill in for a variable or a word, read by hand from the pages of commands that had not found their files
+names_again.OWN.update({"experiments/fifth-uncertainty/": {"CSV": DIALOG}, "experiments/tempo-before-onset/": {"CSV": DIALOG}, "experiments/sixth-after-six/": {"CSV": RETAG},
+                        "experiments/coda_1485": {"DIALOG": DIALOG, "MAY": "$D/S04"}, "experiments/role_position_rank": {"DIALOG": DIALOG}, "experiments/offset-effort/": {"$D/S01/$f": DIALOG},
+                        "experiments/w01_count_hazard": SOURCES, "experiments/w01_birth_rival": SOURCES, "experiments/w02_conditional_return": {"FILE": DIALOG, "DIR": "$D/S06"},
+                        "experiments/recheck-exclusive-double-mark-order/": {"RETAG_CSV": RETAG, "DOMINICA_CODAS_CSV": "$D/DominicaCodas.csv"}, "experiments/third_pull": {"$(mktemp)": DIALOG},
+                        "experiments/called-over/": {"DIR": "$D"}, "experiments/known-callers/": {"INPUTS": "$D"}, "experiments/approval-notes/": {"INPUTS": "$D"}, "experiments/reinforcement": {"data": "$D"},
+                        "experiments/rhythm_specificity": {"INPUT": "$D"}, "experiments/paired_response": {"ROOT": "$D"}, "experiments/mismatch-risk/": {"ROOT": "$D"}, "experiments/receiver-listing/": {"S06": "$D/S06"},
+                        "experiments/compass-audit/companions_check": {"CODAS.csv": RETAG},
+                        "experiments/recheck-": {
+                            "RETAG": RETAG, "RETAG_CSV": RETAG, "DOMINICA_CODAS_CSV": "$D/DominicaCodas.csv", "CODAMD_CSV": "$D/codamd.csv", "S148M.Rd": "$D/S148M/Manuscript_mtab_etab.Rd", "S300F.pdf": "$D/PLOTS.pdf", "PHOTOGRAPHS": PHOTOS, "WEAR.csv": WORN,
+                            "DEPLOYMENTS": WORN, "DIVES": "experiments/labels-use/dives.csv", "BOUTS": "experiments/behaviour-labels/bouts.csv", "../private": "$D", "../private/surface-run": "/tmp/surface-run",
+                            **{x: "$D/S06" for x in ("S06", "S06_DIR", "MAT_DIR", "DATA/S06", "D/S06", "../private/S06")}, **{x: "$D/S04" for x in ("OTHER_MAT_DIR", "[S06_DIR", "...]")},   # S04 holds no record of a tag
+                            **{f"MAT{x}": f"$D/S06/sw15_{x.lower()}prh10.mat" for x in ("078A", "078C", "090A", "090B", "091A", "091B")}}})
+names_again.WORDS.update({"DIALOGUES.csv": DIALOG, "DIALOGUES_CSV": DIALOG, "S01_CSV": DIALOG, "PATH_TO_S01": DIALOG, "../s01.csv": DIALOG, "INPUT_DIR/s19a.csv": RETAG, "../overlap-s19a.csv": RETAG,
+                          "../s19a-audit.csv": RETAG, "../S04": "$D/S04", "~/whales-data/S04": "$D/S04", "../behaviour-labels/deployments.csv": WORN,
+                          **{x: "$D/clall.txt" for x in ("../private/clall.txt", "D/clall.txt", "DATA/clall.txt")}})
+NEW = re.compile(r"(?:\.\./private|/private|PRIVATE)/.+|(?:PRIVATE|LOCAL)_CASES[._]\w+")   # a file that the program makes itself
 HASHES = {"17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856": "retag.csv", "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2": "sperm-whale-dialogues.csv"}
 TABLE = r"S19A|s19a|[Rr]etag|RETAG|dswp-2014|sperm-whale-dialogues|\bS01\b|DIALOG|dialogues"
 TIME = r"TsTo"
@@ -48,6 +71,37 @@ def chosen():
     programs, a, _ = rerun.chosen(TABLE, "")
     _, b, _ = rerun.chosen(TIME, "")
     return programs, {f for f in a & b if not any(x in f for x in OWN)}
+
+
+def give(originals, out):
+    """Every input under each name that the commands use for it. What inputs.csv has from the repository or its history is taken from there."""
+    have, missing = {}, 0
+    for d, _, files in os.walk(originals, followlinks=True):
+        for f in files:
+            digest = hashlib.sha256()
+            with open(Path(d, f), "rb") as g:
+                for part in iter(lambda: g.read(1 << 22), b""):
+                    digest.update(part)
+            have[digest.hexdigest()] = Path(d, f)
+    for r in csv.DictReader(open(HERE.parent / "inputs.csv", newline="")):
+        to = Path(out, r["name"])
+        to.parent.mkdir(parents=True, exist_ok=True)
+        path, _, commit = r["from"].partition(" at ")
+        if to.exists():
+            continue
+        if r["sha256"] in have:
+            try:
+                os.link(have[r["sha256"]].resolve(), to)           # takes no space. No program can write there, see rerun.FENCE
+            except OSError:
+                shutil.copyfile(have[r["sha256"]], to)
+        elif commit or (ROOT / path).is_file():
+            to.write_bytes(subprocess.run(["git", "show", f"{commit or 'HEAD'}:{path}"], cwd=ROOT, capture_output=True, check=True).stdout)
+            if hashlib.sha256(to.read_bytes()).hexdigest() != r["sha256"]:
+                sys.exit(f"{path} is another file now. Take the checkout at bd0fae9077.")
+        else:
+            missing += 1
+            print("missing:", r["name"], r["from"], r["sha256"])
+    print(missing, "missing")
 
 
 def lay(tables, inputs, out):
@@ -109,6 +163,18 @@ def block(home, work, names, steps, changed, limit, before, stage):
         now["bare"], Bare.on.now = getattr(Bare.on, "now", False), False
 
 
+def results(s, k, a):
+    """A new temporary folder or file after another argument is for the results. rerun.put takes it for the inputs."""
+    before = s["given"][k - 1] if k else "-"
+    if a in ("$(mktemp", "$(mktemp -d)") and (before[:1] != "-" or before[:5] == "--out" or s["program"].startswith("experiments/closing-support/")):
+        return "@OUT"
+    return "/tmp/made.txt" if a == "$(mktemp)" and before[:1] != "-" else a
+
+
+put = rerun.put
+rerun.put = lambda given, root, out, names: [str(out) if a == "@OUT" else a for a in put(given, root, out, names)]
+
+
 def blocks():
     """The blocks with a chosen command, and the commands. A block gets the earlier steps of its page that make a file which it reads."""
     programs, wanted = chosen()
@@ -117,6 +183,12 @@ def blocks():
     for page, line, steps in every:
         if page != page_now:
             before, page_now = [], page
+        for s in steps:
+            s["given"] = [f"/tmp/{Path(a).name}" if NEW.fullmatch(a) else results(s, k, a) for k, a in enumerate(s["given"])]
+        kept = {s["stdout"] for s in steps if re.fullmatch(r"[\w-]+\.\w+", s["stdout"] or "")}   # "> score.json", read by the next command
+        for s in steps:
+            s["stdout"] = f"/tmp/{s['stdout']}" if s["stdout"] in kept else s["stdout"]
+            s["given"] = [f"/tmp/{a}" if a in kept else a for a in s["given"]]
         reads = set().union(*(rerun.tail(s) for s in steps if s["id"] is not None))
         made = [{**s, "id": None} for s in before if s["stdout"] and Path(s["stdout"]).name in reads or any(Path(w).name in reads for k, w in zip(s["given"], s["given"][1:]) if k.startswith("-") and "out" in k)]
         before += [{**s} for s in steps]
@@ -136,6 +208,8 @@ def run(work, inputs, tables, jobs, limit, stage, only):
         (work / "repo").mkdir()
         tar = subprocess.run(["git", "archive", "HEAD"], capture_output=True, check=True).stdout
         subprocess.run(["tar", "-x", "-C", str(work / "repo")], input=tar, check=True)
+        git = subprocess.run(["git", "rev-parse", "--absolute-git-dir"], capture_output=True, text=True, check=True).stdout
+        (work / "repo/.git").write_text("gitdir: " + git)          # some programs read an older revision with git. The fence lets them write nothing there
     todo, ran = queue.Queue(), {}
     for n, (page, line, steps) in enumerate(every):
         f = work / "runs" / f"{n:04d}.gz"
@@ -204,6 +278,8 @@ def main():
     if words == ["list"]:
         for n, k in enumerate(blocks()[1]):
             print(n, *k)
+    elif words[:1] == ["inputs"] and len(words) == 3:
+        give(*words[1:])
     elif words[:1] == ["lay"] and len(words) == 4:
         lay(*words[1:])
     elif words[:1] == ["run"] and len(words) == 5 and words[1] in ("plain", "screen", "fresh", "all"):

@@ -3,6 +3,7 @@
   python3 -I experiments/no-answer/sort.py read WORK VALUES.csv                  every p and every range of a difference, on each table. Prints counts only
   python3 -I experiments/no-answer/sort.py screen VALUES.csv FLAGGED.txt YES.txt  the commands to run on fresh tables: flagged by the first eight, or with a published yes
   python3 -I experiments/no-answer/sort.py decide VALUES.csv DECIDED.csv         each p and range with its count on the fresh tables. Also prints the commands for `all`
+  python3 -I experiments/no-answer/sort.py sample VALUES.csv SAMPLE.txt          60 commands that were not flagged: those whose program and arguments have the smallest SHA-256
 
 A p says yes at .05 or less, a range of a difference if it lies on one side of zero. A value depends on who answered whom if its line, or the one
 above or below it, is another one on at least two of the first tables, while a second run on the published tables prints them again. For a
@@ -10,6 +11,7 @@ program that prints something else each time, a number of the line has to move b
 """
 import csv
 import gzip
+import hashlib
 import json
 import os
 import re
@@ -119,6 +121,18 @@ def screen(path, out, claims):
           len(yes), "with a published yes,", len(yes & either), "of them flagged")
 
 
+def sample(path, out):
+    held, some = {}, set()
+    for r in rows(path):
+        if r["depends"]:
+            held[r["id"]] = f"{r['program']} {r['arguments']}"
+            if flagged(r):
+                some.add(r["id"])
+    rest = sorted(set(held) - some, key=lambda k: hashlib.sha256(held[k].encode()).hexdigest())
+    Path(out).write_text("".join(f"{k}\n" for k in sorted(rest[:60], key=int)))
+    print(len(rest), "commands with a value that depends, none of them flagged.", min(60, len(rest)), "drawn")
+
+
 def decide(path, out):
     often, more = {w: set() for w in FRESH}, set()
     with open(out, "w", newline="") as f:
@@ -146,7 +160,7 @@ def decide(path, out):
 if __name__ == "__main__":
     if sys.argv[1:] == ["--help"]:
         print(__doc__)
-    elif len(sys.argv) in (4, 5) and sys.argv[1] in ("read", "screen", "decide") and len(sys.argv) == 4 + (sys.argv[1] == "screen"):
-        dict(read=read, screen=screen, decide=decide)[sys.argv[1]](*sys.argv[2:])
+    elif len(sys.argv) in (4, 5) and sys.argv[1] in ("read", "screen", "decide", "sample") and len(sys.argv) == 4 + (sys.argv[1] == "screen"):
+        dict(read=read, screen=screen, decide=decide, sample=sample)[sys.argv[1]](*sys.argv[2:])
     else:
         sys.exit(__doc__)

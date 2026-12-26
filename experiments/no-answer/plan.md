@@ -105,3 +105,10 @@ I expect more than one in ten commands about two whales to be flagged in `family
   - Columns such as `min_omit` and `max_omit` were taken for a range of a difference, against the rule above for what is left out.
   - A few programs write a picture, and a p was read out of its bytes.
   - This takes away 381 of 18,338 values in the runs so far and adds none. 34 commands have no value left.
+- **26 December 2026, 22:55 UTC: the pass over the published tables is complete.** Still no result on a table without answers had been looked at.
+  - **How it went.** Of the 3,946 commands 2,798 end well. 656 lack a file: 238 of them a sound recording, 184 the output of another command, the rest a table or an older file that we do not hold. 178 take over 60 s, 43 over 900 MB, and 271 stop for another reason.
+  - **What goes on.** 796 commands of 607 programs end well, print a p or a range, and stand in a block that opens one of the two tables. Only these are run on tables without answers. An earlier pass had run 2,195 of the commands that end well: all printed the same values both times.
+  - **Which file stands under which name.** The commands ask for their inputs under 577 names, and many pages leave the name to the reader. [inputs.csv](inputs.csv) lists each name with the SHA-256 and the source of its file, and `again.py inputs` lays them out. A name got the file whose SHA-256 the program gives beside it. Without one it got the only file of this name among our inputs, in the repository or in its history. Words such as RETAG or S06_DIR, and variables that a page explains in its text, were filled in by hand. The list is at the top of [again.py](again.py).
+  - **Older revisions.** Some programs compare with an older state of the repository. They can now read its history, and write nothing there.
+  - **A longer limit.** On tables without answers a command gets 120 s instead of 60 s. Several run side by side, and the load of the computer should not decide which table counts.
+  - **The 60 commands of the denominator** are drawn by `sort.py sample`: the smallest SHA-256 of program and arguments with one space between them.
