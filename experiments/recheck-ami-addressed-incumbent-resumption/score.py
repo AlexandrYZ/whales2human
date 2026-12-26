@@ -405,8 +405,12 @@ class Panel:
                 continue
             fit = minimize(objective, np.zeros(x_train.shape[1]), jac=True, method="L-BFGS-B",
                            options={"ftol": 1e-14, "gtol": 1e-9, "maxiter": 500})
-            if not fit.success or np.max(np.abs(fit.jac)) > 1e-6:
-                raise RuntimeError(f"ridge optimizer failed: {fit.message}")
+            if np.max(np.abs(fit.jac)) > 1e-8:
+                fit = minimize(objective, fit.x, jac=True, method="BFGS",
+                               options={"gtol": 1e-9, "maxiter": 500})
+            if np.max(np.abs(fit.jac)) > 1e-8:
+                raise RuntimeError(f"ridge optimizer failed: {fit.message}; "
+                                   f"gradient {np.max(np.abs(fit.jac)):.3g}")
             predicted[test] = expit(x_test @ fit.x)
         return predicted
 
