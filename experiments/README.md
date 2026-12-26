@@ -1903,6 +1903,8 @@ On 149 matched queries over nine dates, pulse spacing scored 78.10% with one cli
 
 ## T-2686 · Who clicks
 
+[Hawaii end agreement and choice coverage](id-bandcopy-centre.md) · [Other evenings](id-bandcopy-next-evenings.md) · [Matched queries](id-bandcopy-next-outside.md)
+
 [Result](../discoveries/who-clicks.md) · [plan](who-clicks/plan.md) · [tables and replay](who-clicks/README.md) · [#2686](https://github.com/DenisSergeevitch/whales2human/pull/2686)
 
 Counts the 38 test nights again from the table with two programs, the look in the Atlantic and the codas off Hawaii ([plan](who-clicks/codas-plan.md)). A few minutes, no download. Expect 851 of 922, 2,078 of 2,473, 40 of 48 and 41 of 46.
