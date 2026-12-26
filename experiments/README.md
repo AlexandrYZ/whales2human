@@ -26036,7 +26036,7 @@ interpolant, threshold, pair excess and minimum absolute curvature bound.
 
 ## T-640 · Adjacent switches on one clock
 
-[Fixed separation and replay](id-bandcopy-jointpath.md) · [Variable separation and replay](id-bandnull-jointpath.md) · [Click position](id-bandnull-jointpath-ordinal.md) · [Clock error](id-bandcopy-jointpath-drift.md) · [All marks](id-jointpath-all.md)
+[Fixed separation and replay](id-bandcopy-jointpath.md) · [Variable separation and replay](id-bandnull-jointpath.md) · [Click position](id-bandnull-jointpath-ordinal.md) · [Clock error](id-bandcopy-jointpath-drift.md) · [All marks](id-jointpath-all.md) · [Run exclusion](id-bandcopy-blindpath.md)
 
 ## T-640 Vertical path
 

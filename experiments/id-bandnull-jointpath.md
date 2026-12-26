@@ -25,3 +25,7 @@ python3 -IB experiments/id-bandnull-jointpath.py ../inputs
 ```
 
 Source at the assigned tag, point depths, fixed sound speed and zero drift are assumptions. Fits cannot establish caller identity, resolve the path or support inference across encounters.
+
+## Run exclusion
+
+[Comparison](id-bandcopy-blindpath.md) · After excluding the whole tested run from clock calibration, the eight and ten events still link using the outer gaps. The three-event run loses its following reference. The two tables describe the same recordings.
