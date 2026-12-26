@@ -68,6 +68,7 @@ Of 318 pages picked by topic and title and read in full, 303 ask the question at
 - **It moved before the sound.** Look at the same time before the cue.
 - **The whale's own last move forecasts as well.** Beat that first.
 - **A cue that works before it exists.** In 90 dives a companion's *next* hunt told more than the one just heard ([T-1369](../failed/companion-depth.md)). Try the event after the decision too.
+- **Deleting shared clicks can make two apparent pauses.** In [T-2679](../failed/s429c-paired-pause-synchrony.md), 129 of 8,235 forecasts where both measures changed supplied 69% of a small gain. In the [T-3149 audit](../../experiments/shared-gap-accounting/README.md), the earlier pause on the other tag raised error by 0.118% on 7,649 rows with unchanged pause measures.
 - **Strangers pass as partners** when their first hunts begin together, in 52% of made-up studies by one usual way of counting chance ([T-1930](strangers.md)).
 - **Clocks and lists.** Seconds of clock error turn signs. One click may be listed for both whales. A call that is not listed is not silence. Even the published role and link decisions can use later marks. In the [T-2913 deadline audit](../failed/paired-spacing-prefix.md), five of 600 decisions changed when only completed marks were available at issue.
 - **One date carries the result.** Leave out the largest date and the strongest whale together.
