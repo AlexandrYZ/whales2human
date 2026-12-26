@@ -12,6 +12,7 @@ development dates
   2015-03-31 points  366: ascending 101 (cue   9), descending  265 (cue  49); of the descending, net ascent over t+2 to t+32 13 (cue 0), ascending over its last 10 s 17 (cue 0)
   all        points 1506: ascending 454 (cue 110), descending 1052 (cue 304); of the descending, net ascent over t+2 to t+32 52 (cue 6), ascending over its last 10 s 71 (cue 6)
   the 52 descending points with net ascent lie in 15 stretches on tags {'sw061b': 13, 'sw078b': 1, 'sw085a': 7, 'sw090a': 6, 'sw090b': 7, 'sw119a': 8, 'sw119b': 10}
+  at these points v0 is -0.288 to -0.004 m/s and the depth 21 to 174 m
   descending: median v0 -1.13 m/s, SD of y 0.138 m/s
   ascending: median v0 +1.13 m/s, SD of y 0.164 m/s
 
@@ -25,6 +26,7 @@ later dates
   2016-05-13 points   42: ascending   0 (cue   0), descending   42 (cue   6); of the descending, net ascent over t+2 to t+32  0 (cue 0), ascending over its last 10 s  0 (cue 0)
   all        points  818: ascending 184 (cue  39), descending  634 (cue 189); of the descending, net ascent over t+2 to t+32  1 (cue 0), ascending over its last 10 s  1 (cue 0)
   the 1 descending points with net ascent lie in 1 stretches on tags {'sw100b': 1}
+  at these points v0 is -0.004 to -0.004 m/s and the depth 21 to 21 m
   descending: median v0 -1.14 m/s, SD of y 0.171 m/s
   ascending: median v0 +1.33 m/s, SD of y 0.164 m/s
 

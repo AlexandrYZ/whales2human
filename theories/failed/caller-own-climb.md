@@ -13,7 +13,8 @@ rival's error. Plan verdict: **NOT HELD**.
 
 **The start of a climb could not be tested here.** On the later dates the whale was on its way down at 634
 of the 818 points. Only **1** of the 634 was followed by net ascent, and **none of the 189** of them with an
-own coda. At the other 184 points it was already climbing. So the score is about changes of speed within
+own coda. That one was hardly a descent: the whale was level at 21 m (−0.004 m/s). At the other 184 points it
+was already climbing. So the score is about changes of speed within
 descents and ascents already under way (standard deviation 0.17 m/s, at a median speed of 1.1 to 1.3 m/s).
 It does not say whether a coda comes before a climb. [T-362](../current/deep-rise.md) met the same lack of climb
 starts on tags of these dates and called it an evidence gap.
@@ -84,7 +85,7 @@ prh checksum check was added to it after review (post hoc; output unchanged).
 | Without 115b | −0.000010 | 2/6 | +0.0133 |
 | Rival and cue model without absolute pitch (drift not repaired) | +0.000061 | 5/7 | +0.0035 |
 | Drop 128 cue points with a heard coda within 1 s of the cue coda | +0.000028 | 3/4 | −0.0088 |
-| Deep only (≥ 100 m) | +0.000061 | 4/5 | −0.0066 |
+| Points at 100 m or deeper only | +0.000061 | 4/5 | −0.0066 |
 
 Removing each date in turn leaves −0.000010 to +0.000088. The `S06_COMPASS=mag` sensitivity named in
 the plan was first left out and was run on 26 December (D in the
@@ -92,7 +93,7 @@ the plan was first left out and was run on 26 December (D in the
 only turns the sign of the roll on 106b, 114b and 119b, and the model reads |roll|. All features, gains and p-values are the same.
 *Replaced:* "it would only change |roll| on three development tags".
 
-Three variants pass the date count alone (no absolute pitch 5/7, deep only 4/5, disputed cue points dropped
+Three variants pass the date count alone (no absolute pitch 5/7, 100 m or deeper 4/5, disputed cue points dropped
 3/4). The verdict rests on the rotation null, and on the gain being tiny: one tag (115b, 7 cue points,
 weighted like the 82 of 2015-04-01) makes the equal-date mean positive.
 
@@ -119,7 +120,7 @@ warned that `Focal` ≠ 1 includes blanks. The 22 tags used here have no blank `
 
 [posthoc2.py](../../experiments/caller-own-climb/posthoc2.py)
 ([output](../../experiments/caller-own-climb/posthoc2-output.txt)), written after the second review.
-The reviewer's own program, written separately, had given the same counts in A, B and C and the same gains for P3b.
+The reviewer's own program, written separately, had given the same main counts in A, B and C and the same gains for P3b.
 
 **A. What there was to forecast.** "Down" is v₀ < 0. Net ascent means v₊ > 0.
 

@@ -96,6 +96,8 @@ def part_a(name, pts, depth):
         tot = c
     print(f"  the {tot['up']} descending points with net ascent lie in {stretches(ups)} stretches on tags "
           f"{dict(Counter(p['tag'] for p in ups))}")
+    print(f"  at these points v0 is {min(p['v0'] for p in ups):+.3f} to {max(p['v0'] for p in ups):+.3f} m/s and the depth "
+          f"{min(p['depth'] for p in ups):.0f} to {max(p['depth'] for p in ups):.0f} m")
     v0, y = np.array([p["v0"] for p in pts]), np.array([p["y"] for p in pts])
     for lab, k in (("descending", v0 < 0), ("ascending", v0 >= 0)):
         print(f"  {lab}: median v0 {np.median(v0[k]):+.2f} m/s, SD of y {np.std(y[k]):.3f} m/s")
