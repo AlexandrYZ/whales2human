@@ -34653,6 +34653,7 @@ The first two are the planned scores. Expect `MEAN COSINE +0.85, limit 0.797: CA
 ```sh
 python3 hour_by_hour.py score      # hour-score.txt. Expect 0.43 (-0.10 to 1.02) of the tide, WATER ALONE STAYS POSSIBLE
 python3 hour_by_hour.py attacks    # hour-attacks.txt, one minute
+python3 tested_range.py            # tested-range.txt, seconds: near and far whales apart
 python3 hour_by_hour.py water      # hour-water.txt, the buoy against the model
 python3 hour_by_hour.py power      # hour-power.txt, ten minutes on four cores, made-up whales only
 ```
