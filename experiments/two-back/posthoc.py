@@ -1,6 +1,6 @@
 """POST HOC (after the frozen S04 result, not in the plan). Sensitivity of the two-back verdict to the rival.
 
-(a) Rival without the recent-five mix x4 (only the lane's three named rivals: repeat-last with time,
+(a) Rival without the recent-five mix x4 (three rival terms only: repeat-last with time,
     whole-record repertoire, class time slopes); cue = that rival + [c = type(t-2)].
 (b) Same with x4 kept but the whole-record repertoire x3 dropped.
 Everything else as run.py (same rows, dev fit, S04 score, file bootstrap).
@@ -41,7 +41,7 @@ def run(drop, label):
 run([base + 3], "(a) no recent-five mix")
 run([base + 2], "(b) no whole-record repertoire")
 
-# (c) Does the recent-five mix x4 itself add beyond the lane's rival (no x4, no cue)?
+# (c) Does the recent-five mix x4 itself add beyond the three-term rival (no x4, no cue)?
 yd = np.array([c["y"] for c in dev])
 D0 = lambda cases: np.delete(R.design(cases, pi, True, None), [base + 3], axis=2)
 D1 = lambda cases: R.design(cases, pi, True, None)
@@ -50,4 +50,4 @@ for name, rows, grp in (("S04", test, "rec"), ("S19A later", later, "date")):
     y = np.array([c["y"] for c in rows])
     g = R.logp2(D1(rows), y, w1) - R.logp2(D0(rows), y, w0)
     lo, hi = R.boot(g, [c[grp] for c in rows])
-    print(f"(c) recent-five mix over lane rival | {name}: n {len(rows)}, gain {g.mean():+.4f}, bootstrap [{lo:+.4f}, {hi:+.4f}]")
+    print(f"(c) recent-five mix over the three-term rival | {name}: n {len(rows)}, gain {g.mean():+.4f}, bootstrap [{lo:+.4f}, {hi:+.4f}]")

@@ -10,4 +10,4 @@ recount S04 G -0.0167, file bootstrap [-0.0669, +0.0419]
   placebo rows 175: cue -0.0214, t-3 placebo +0.0094
 RECOUNT VERDICT: FAIL
 recount S19A later: n 222, gain -0.0177
-recount post hoc (a) cue over lane rival, S04: +0.0529; (c) recent mix over lane rival, S04: +0.0373
+recount post hoc (a) cue over the three-term rival, S04: +0.0529; (c) recent mix over the three-term rival, S04: +0.0373

@@ -87,7 +87,7 @@ Closest result: same-call-again (S19A, 14 dates). Shared encounters: the S19A de
 ## Commands (to be filled with exact output after the run)
 
 ```sh
-D=~/whales-data
+D=/path/to/data   # folder with S01/, S04/ and S24G/
 python3 -I experiments/two-back/run.py --retag "$D/S01/retag.csv" --may "$D/S04" --gero "$D/S24G/gero2016_identity_cues_ici.xlsx"
 python3 -I experiments/two-back/check.py "$D/S01/retag.csv" "$D/S04"
 ```
@@ -97,3 +97,14 @@ python3 -I experiments/two-back/check.py "$D/S01/retag.csv" "$D/S04"
 **Dated note, 25 December 2026, after the run (the rules above are unchanged):** `check.py` was written to refit all three models from its own reading of the source files instead of reading `run.py`'s weights, so that it also checks the development rows and the placebo. The scorer printed `VERDICT: FAIL`; see [the result](../../theories/failed/two-back.md). The S04 wearer total over the 17 scored worksheets is 228 (the 274 above counts all 27 launch files). The rival sensitivity in `posthoc.py` was added after the result and is labelled post hoc.
 
 **Dated note, 25 December 2026, after the independent review:** the owner is @aklto. The commands above are the final ones; `check.py` refits rather than reading weights (see the note above). The sentence "never used for the type of a wearer's next coda" is too strong: [T-1901](../../theories/failed/export-runs.md) counted label changes between consecutive S04 codas and [T-1741](../../theories/current/count-surprise.md) scored count repeats on S04 returns. S04 is a reused collection whose coda sequences I had not looked at. The review sensitivities are in `review_posthoc.py`, post hoc.
+
+**Dated note, 26 December 2026, after a second independent review (the rules above are unchanged).** This study is a re-check, not a new question.
+
+- *Related work missed above.* [T-284](../../theories/failed/count-order.md) asked whether a second past click count helps predict the next coda, on the same seven dates that are used here for fitting (S01, 582 targets; and S19A sw103a, 12 April 2016). [T-1111](../../theories/failed/coda-context.md) tested the order of a caller's last two codas after its last eight. [Return after switching](../../theories/failed/return-after-switch.md) asked the opening A-B-A question. [T-1852](../../theories/current/coda-order-reversibility.md) scored A-B-A return, also on these 17 S04 worksheets. [T-1530](../../theories/failed/call-memory.md) tested a fading own history. The guide is [coda choice](../../theories/current/coda-choice-summary.md).
+- *S04 use.* The note above cites T-1901 wrongly. It counted changes of the `Focal` label, not of coda type. T-1852 was missing.
+- *Disputed credits.* The plan says that S04 cannot be screened against sw140b views 19, 21 and 26. [T-493](../../theories/current/may-join.md#corrections-after-review-493) had read them: nine sw140a wearer rows, three in clip 15 and six in clip 16, are credited to both wearers. `recheck.py` scores every possible placement of these rows.
+- *Departure.* The plan screens all sw140a and sw140b launch files. `run.py` and `check.py` screened the nine scored ones. The full screen in `recheck.py` flags no row.
+- *Checksums.* The shortened values in the data table are mistyped. The files and `run.py` have `17b37605…9856` and `832718e7…d6bc`.
+- *Wording.* "The lane" above means the list of open questions this study was picked from. Its three named rivals are repeat-last, repertoire and time since the last coda.
+- *Edit.* The line that sets `D` named a local folder and now shows a placeholder. The scorer was first committed together with its output.
+- *Post hoc files.* `recheck.py` and its separate recount `recheck_check.py`.

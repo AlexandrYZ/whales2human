@@ -4577,19 +4577,22 @@ One event can appear on multiple tags. W01 keeps the first view of equal-length 
 
 Check the [source overlap table](../SOURCES.md#which-recordings-overlap) for shared events across archives, partial dates and the limits of the launch list. When linking a wearer to movement, check the tag and time window. For example, [dive.py](dive.py) stops 30 seconds before a suspected release flag when one is available. That pressure cutoff alone cannot establish when a tag detached.
 
-## [NEW] · Does a whale's coda two back forecast its next coda?
+## T-284 re-check · Does a whale's coda two back forecast its next coda?
 
-[Result](../theories/failed/two-back.md) · [Plan](two-back/plan.md) · [Scorer](two-back/run.py) · [Recount](two-back/check.py) · [Post hoc](two-back/posthoc.py)
+[Result](../theories/failed/two-back.md) · [Plan](two-back/plan.md) · [Scorer](two-back/run.py) · [Recount](two-back/check.py) · Post hoc: [a to c](two-back/posthoc.py), [d to f](two-back/review_posthoc.py), [g to m](two-back/recheck.py) and [its recount](two-back/recheck_check.py)
 
-Uses [S19A](../SOURCES.md#s19a-retagged-deployment) `retag.csv`, 17 [S04](../SOURCES.md#s04-may-recordings) worksheets (SHA-256 checked by the scorer against [inputs.sha256](inputs.sha256)) and [S24G](../SOURCES.md#s24g-identity-cues). Set `D` to a folder holding `S01/retag.csv`, `S04/` and `S24G/`. Python 3 with NumPy, SciPy, pandas, xlrd and openpyxl. No manual steps.
+Re-check of [T-284](../theories/failed/count-order.md) on May 2018. Uses [S19A](../SOURCES.md#s19a-retagged-deployment) `retag.csv`, 17 [S04](../SOURCES.md#s04-may-recordings) worksheets (SHA-256 checked by the scorer against [inputs.sha256](inputs.sha256)), [S24G](../SOURCES.md#s24g-identity-cues) and, for `recheck.py`, the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue table and all 27 launch worksheets. Set `D` to a folder holding `S01/`, `S04/` and `S24G/`. Python 3.12 or later with NumPy, SciPy, pandas, xlrd and openpyxl. No manual steps.
 
 ```sh
-python3 -I experiments/two-back/run.py --retag "$D/S01/retag.csv" --may "$D/S04" --gero "$D/S24G/gero2016_identity_cues_ici.xlsx"
-python3 -I experiments/two-back/check.py "$D/S01/retag.csv" "$D/S04"
-python3 -I experiments/two-back/posthoc.py --retag "$D/S01/retag.csv" --may "$D/S04"
+python3 -I -B experiments/two-back/run.py --retag "$D/S01/retag.csv" --may "$D/S04" --gero "$D/S24G/gero2016_identity_cues_ici.xlsx"
+python3 -I -B experiments/two-back/check.py "$D/S01/retag.csv" "$D/S04"
+python3 -I -B experiments/two-back/posthoc.py --retag "$D/S01/retag.csv" --may "$D/S04"
+python3 -I -B experiments/two-back/review_posthoc.py --retag "$D/S01/retag.csv" --may "$D/S04"
+python3 -I -B experiments/two-back/recheck.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --retag "$D/S01/retag.csv" --may "$D/S04"
+python3 -I -B experiments/two-back/recheck_check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S01/retag.csv" "$D/S04"
 ```
 
-`run.py` writes `two-back/weights.json` and prints [output.txt](two-back/output.txt): 890 development and 192 S04 rows, `S04 PRIMARY: scored 192, gain G -0.0167 bits/coda, file bootstrap 95% [-0.0669, +0.0419]` and `VERDICT: FAIL`. `check.py` is separate code and prints the same G, interval, tag gains, placebo and `RECOUNT VERDICT: FAIL`. `posthoc.py` (after the result) prints [posthoc-output.txt](two-back/posthoc-output.txt). After review, `check.py` also recounts every exclusion, the later dates and post hoc lines (a) and (c) ([check-output.txt](two-back/check-output.txt)). `python3 -I experiments/two-back/review_posthoc.py --retag "$D/S01/retag.csv" --may "$D/S04"` (post hoc) prints [review-posthoc-output.txt](two-back/review-posthoc-output.txt).
+`run.py` writes `two-back/weights.json` and prints [output.txt](two-back/output.txt): 890 development and 192 S04 rows, `S04 PRIMARY: scored 192, gain G -0.0167 bits/coda, file bootstrap 95% [-0.0669, +0.0419]` and `VERDICT: FAIL`. `check.py` is separate code and prints the same G, interval, tag gains and placebo, `RECOUNT VERDICT: FAIL`, and post hoc lines (a) and (c) ([check-output.txt](two-back/check-output.txt)). The others print [posthoc-output.txt](two-back/posthoc-output.txt), [review-posthoc-output.txt](two-back/review-posthoc-output.txt), [recheck-output.txt](two-back/recheck-output.txt) and [recheck-check-output.txt](two-back/recheck-check-output.txt). `recheck.py` imports `count_order.py` and `count_order_release.py` of T-284 unchanged. Its recount shares no code with either and agrees within 0.0001 bits.
 
 ## T-1893 · Does rapid tag motion coincide with disagreement on coda vowels?
 

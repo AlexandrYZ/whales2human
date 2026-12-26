@@ -1,21 +1,31 @@
-# [NEW] · A whale's coda two back forecasts its next coda beyond its recent mix
+# T-284 re-check · A whale's coda two back forecasts its next coda beyond its recent mix
 
-**Failed on the planned test: no detectable gain.** The coda a whale made two codas ago did not measurably improve the forecast of the type of its next coda on the May 2018 recordings. The rival used three things: repeating the last coda (adjusted for the time since it), the whale's repertoire so far in the record, and the share of each type among its codas two to six back. On the May 2018 tags the cue lost **0.0167 bits per coda** (worksheet bootstrap −0.067 to +0.042, 192 codas; 3.2 bits in total). It also lost to a placebo that used the coda three back instead. The interval does not exclude a gain up to about +0.04 bits per coda, so this is a failed forecast, not proof that no effect exists.
+**Failed on the planned test: no gain found.** [T-284](count-order.md) (@eugeneasib) already asked whether a second past click count helps predict a whale's next coda, and found that it does not. This is a re-check on two dates that T-284 did not use. On the May 2018 tags the coda two back lost **0.0167 bits per coda** (worksheet bootstrap −0.067 to +0.042, 192 codas) against a rival that knows the last coda, the time since it, the whale's repertoire so far in the record and its recent mix of codas.
 
-The rival's recent-mix term was added by the plan beyond the lane's three named rivals. Against those three alone, the coda two back did help on S04 (post hoc: +0.053 bits, +0.026 to +0.083, positive on all three tags). The recent mix alone gives most of that (+0.037). The recent mix itself contains the coda two back, so the test compares an ordered order-2 term with an unordered order-5 mix. It shows that the coda two back adds nothing detectable beyond the whale's recent mix. It does not show that whales lack sequence memory. **Stage 2 "settled" is not passed and the progress bar does not move.**
+**The sign is weak.** Without one of the 17 worksheets the result is +0.005. The frozen rule still reads FAIL. It is a failed forecast, not proof that the coda two back carries no information. **Stage 2 "settled" is not passed and the progress bar does not move.**
 
-Owner @aklto, with Claude Code (Claude Opus 5.5), which chose the question, wrote the plan, the scorer and a separately written recount, and ran them. PR not yet opened. [Plan](../../experiments/two-back/plan.md), frozen in commit `99391c644` before any outcome was computed · [scorer](../../experiments/two-back/run.py) · [output](../../experiments/two-back/output.txt) · [recount](../../experiments/two-back/check.py) · [post hoc](../../experiments/two-back/posthoc.py) and its [output](../../experiments/two-back/posthoc-output.txt) · sources [S19A](../../SOURCES.md#s19a-retagged-deployment), [S04](../../SOURCES.md#s04-may-recordings), [S24G](../../SOURCES.md#s24g-identity-cues).
+Owner @aklto, with Claude Code (Claude Opus 5.5 for the study, Claude Opus 5.6 for the corrections of 26 December), which chose the question, wrote the plan, the scorer and the recounts, and ran them. PR not yet opened. [Plan](../../experiments/two-back/plan.md), committed in `99391c644` before the results · [scorer](../../experiments/two-back/run.py) · [output](../../experiments/two-back/output.txt) · [recount](../../experiments/two-back/check.py) · [replay](../../experiments/README.md#t-284-re-check--does-a-whales-coda-two-back-forecast-its-next-coda) · sources [S19A](../../SOURCES.md#s19a-retagged-deployment), [S01](../../SOURCES.md#s01-dominica-dialogues), [S04](../../SOURCES.md#s04-may-recordings), [S24G](../../SOURCES.md#s24g-identity-cues).
 
-## The question
+## What was already known
 
-Sperm whales repeat one coda type many times. When a whale switches (A, then B), does its next coda go back to A more often than repeating B, its repertoire and its pace predict? Put generally: does the coda two back (t−2) add held-out log-likelihood for the next coda (t) beyond the strongest simple rival? This was the lane's Stage 2 PATTERN question, check "settled".
+| Merged study | Rows it used | What it found |
+| --- | --- | --- |
+| [T-284](count-order.md), @eugeneasib. Do two past click-count classes predict the next better than one? | S01 wearer role on 7 dates (16, 24 and 29 April 2014; 2, 19, 26 and 31 March 2015), 582 targets; S19A sw103a, 12 April 2016, 18 targets | Failed: −0.0227 bits per target, −0.0164 on 568 targets after a tag-release screen, −0.054 on the extra date |
+| [T-1111](coda-context.md), @crimeacs. Does the order of a caller's last two codas add to its last coda and its last eight? | S19A, one tag on each of 14 dates, 2,739 codas | +0.002 bits (−0.004 to +0.006). This is the closest match to the frozen comparison here |
+| [Return after switching](return-after-switch.md), @Nafarion. After A then B, does A come back? | S19A wearer calls on the same 7 dates as T-284, 103 switches | 35 returned, about 34.4 expected when all adjacent transitions are kept |
+| [T-1852](../current/coda-order-reversibility.md), @Against61. Is A-B-A more common than shuffled order? | S19A tagged whale alone, click counts, repeats removed, 7 days | Yes: +0.081 (p .001). The shuffles keep the mix within blocks of ten, not the adjacent transitions. On the 17 May 2018 worksheets used here only one sequence qualified under its stricter count rule: −0.0425, p .881, too little support |
+| [T-1530](call-memory.md), @makifag. Does the habit reach past the last call? | S01, 13 dates, 3,115 calls | Own recent calls that fade with time gain +0.097 bits for rhythm kinds; for click count alone +0.017, p .55 |
+
+The guide [Does another whale's coda help?](../current/coda-choice-summary.md) covers the wider question in its row "Longer shared history helps". WhaleLM ([literature notes](../../LITERATURE.md)) is the published claim that longer coda context helps. None of these answers changes here.
+
+**What is new:** the test dates, 20 and 23 May 2018, and a rival that includes the recent mix. The fitting dates are the seven dates of T-284.
 
 ## Method (full rules in the plan)
 
 - **Type** = click count, in classes 3 to 10 and 11+. The wearer's codas are the rows flagged `Focal = 1`.
-- **Scored coda**: it and its two previous wearer codas have ≥ 3 clicks and sit in the same record (an S19A tag or an S04 worksheet), with start-to-start gaps of 0 to 120 s. Codas credited to the wearers of two tags on one day (equal clicks, every gap within 2 ms) abstain.
-- **Rival R**: class intercepts and class-specific slopes in log time since the last coda; repeat-last; repeat-last × log time; log of the whale's smoothed repertoire so far in the record; share of each class among codas t−2 … t−6. **Cue C** = R + [class = type(t−2)]. **Placebo** = R + [class = type(t−3)].
-- Conditional logit with an L2 penalty of 1, fitted only on the S19A development dates and scored once on S04.
+- **Scored coda**: it and its two previous wearer codas have ≥ 3 clicks and sit in the same record (an S19A tag or an S04 worksheet), with start-to-start gaps of 0 to 120 s. S19A codas credited to the wearers of two tags on one day (equal clicks, every gap within 2 ms) abstain. For S04 see [disputed credits](#disputed-credits-in-two-clips).
+- **Rival R**: class intercepts and class-specific slopes in log time since the last coda; repeat-last; repeat-last × log time; log of the whale's smoothed repertoire so far in the record; share of each class among codas t−2 … t−6 (the recent mix). **Cue C** = R + [class = type(t−2)]. **Placebo** = R + [class = type(t−3)].
+- Conditional logit with an L2 penalty of 1, fitted on the S19A development dates and scored on S04.
 
 ## Result
 
@@ -28,48 +38,102 @@ Sperm whales repeat one coda type many times. When a whale switches (A, then B),
 | S19A later dates (spent, sensitivity) | 222 on 7 dates | −0.0177 | −0.049 to +0.013 (dates) |
 | S24G 2005–2010, no time terms (secondary) | 1,279 | −0.0110 | −0.018 to −0.003 (dates) |
 
-P1 (G > 0 with the lower bound above 0), P2 (every tag with ≥ 10 codas positive) and P3 (beats the placebo) all fail. **VERDICT: FAIL.** The separately written recount rebuilt the 890 development, 222 later and 192 test rows from the source files. It recounted every exclusion and both dispute screens, refitted the models, and printed the same numbers and `RECOUNT VERDICT: FAIL` ([output](../../experiments/two-back/check-output.txt)). The S24G secondary line was not recounted.
+P1 (G > 0 with the lower bound above 0), P2 (every tag with ≥ 10 codas positive) and P3 (beats the placebo) all fail. **VERDICT: FAIL.** The separately written recount rebuilt the 890 development, 222 later and 192 test rows from the source files, refitted the models and printed the same numbers and `RECOUNT VERDICT: FAIL` ([output](../../experiments/two-back/check-output.txt)). The S24G line was not recounted. The scorer was first committed together with its output, so the commit history shows that the plan came before the results. It cannot show how often the scorer was run.
 
-The fitted weight on the coda two back was positive (θ = +0.87). Whales do return to an earlier type, but the recent-mix term already predicts this. With the cue in the model, the recent-mix weight turns from +0.36 to −0.45: the two terms carry the same information. After a switch on S04 the next coda returned to A 19 times, repeated B 26 times and was something else 8 times. On those 53 switch rows the cue gained +0.055; on the 139 others it lost 0.044.
+**Counts.** S19A 1,423 wearer codas: 43 had fewer than two earlier wearer codas, 162 failed the gap rule, 106 touched a disputed credit (109 flagged rows) and 1,112 were scored (890 development, 222 later). The missing-`Focal` rule removed none. S04: 399 rows on the 17 worksheets, 228 wearer codas, 34 with fewer than two earlier, 2 failing the gap rule, 192 scored. Click counts equal `Coda size` on every row.
 
-**Counts.** S19A 1,423 wearer codas: 43 had fewer than two earlier wearer codas, 162 failed the gap rule, 106 touched a disputed credit (109 flagged rows) and 1,112 were scored (890 development, 222 later). The missing-`Focal` rule removed none. S04: 399 rows on the 17 worksheets, 228 wearer codas, 34 with fewer than two earlier, 2 failing the gap rule, 192 scored; no disputed credits between sw140a and sw140b, and click counts equal `Coda size` on every row.
+## Checks after the result
 
-## Post hoc, after the result (not in the plan)
+All of this is **post hoc**: [recheck.py](../../experiments/two-back/recheck.py) and its [output](../../experiments/two-back/recheck-output.txt), lines (g) to (m), and a [separate recount](../../experiments/two-back/recheck_check.py) with its [output](../../experiments/two-back/recheck-check-output.txt). The recount agrees within 0.0001 bits. It does not cover the intervals, the shuffles, the tag and single-coda lines or line (m). Lines (a) to (c) are in [posthoc.py](../../experiments/two-back/posthoc.py), (d) to (f) in [review_posthoc.py](../../experiments/two-back/review_posthoc.py).
 
-| Rival changed | S04 gain of the cue | S19A later |
+### T-284's own forecast on May 2018 is undecided
+
+We ran T-284's program unchanged, trained on its own seven dates, and scored the 17 May worksheets. Its rival knows only the last class, so this is a different comparison from the frozen one.
+
+| Training rows | Two past classes over one, equal dates | Pooled, 138 targets | T-284's shuffles that keep adjacent pairs |
+| --- | ---: | --- | --- |
+| Original 858 codas | +0.0146 | +0.0190 (−0.158 to +0.220, worksheets) | 2,397 of 9,999 reach it |
+| 838 codas after the release screen | +0.0202 | +0.0191 (−0.149 to +0.197) | 640 of 9,999 reach it |
+
+By T-284's own support rule (four dates and ten blocks that can be reordered) this is **inconclusive**: there are two dates and seven such blocks. It neither repeats nor overturns the loss that T-284 reported.
+
+### Disputed credits in two clips
+
+The first version of this page said that no disputed credit linked sw140a and sw140b. **That was wrong.** The launch list omits sw140b views 19, 21 and 26. [T-493](../current/may-join.md#corrections-after-review-493) read them and blocked nine sw140a wearer rows, three in clip 15 and six in clip 16, that are credited to both wearers. These two clips give 18 of the 31 sw140a codas scored here.
+
+We do not have the three worksheets, so we cannot say which nine rows they are. A disputed row only removes scored codas and changes no model, so we scored **every possible placement**.
+
+| Placements of the nine rows | Number | Codas left | G | Placements with G > 0 |
+| --- | ---: | ---: | ---: | ---: |
+| Any three in clip 15 and six in clip 16 | 144,144 | 174 to 183 | −0.0323 to −0.0174 | 0 |
+| Only those that fit the rows printed in [T-202](sensor-shape.md) | 6,930 | 174 to 183 | −0.0312 to −0.0175 | 0 |
+
+The verdict is FAIL in every case. Without both clips G is −0.0303 on 174 codas. The sw140a gain is not settled: it lies between −0.029 and +0.126. The exact correction needs the three worksheets, whose hashes are in [sensor-shape.sha256](../../experiments/sensor-shape.sha256).
+
+### The coda two back and the recent mix cannot be told apart
+
+The recent mix contains the coda two back. The base below has the other three rival terms: repeat-last with time, the record repertoire and the class time slopes.
+
+| Comparison | S04 | S19A later dates |
 | --- | --- | --- |
-| (a) recent-five mix removed (only the lane's three named rivals) | **+0.0529** (+0.0256 to +0.0830), all three tags positive | +0.0003 (−0.018 to +0.027) |
-| (b) whole-record repertoire removed, recent mix kept | −0.0349 (−0.093 to +0.034) | −0.0180 |
-| (c) recent-five mix added to the lane rival, no cue | +0.0373 (+0.0150 to +0.0553) | +0.0076 (−0.002 to +0.025) |
+| Coda two back added to the base | +0.0529 (+0.026 to +0.083) | +0.0003 (−0.018 to +0.027) |
+| Recent mix added to the base | +0.0373 (+0.015 to +0.055) | +0.0076 (−0.002 to +0.025) |
+| Coda two back added after the mix (frozen test) | −0.0167 (−0.067 to +0.042) | −0.0177 (−0.049 to +0.013) |
+| Recent mix added after the coda two back | −0.0324 (−0.056 to −0.004) | −0.0105 (−0.029 to +0.002) |
+| Coda two back alone minus mix alone | +0.0157 (−0.015 to +0.051) | −0.0073 (−0.025 to +0.014) |
 
-Read (a) and (c) as a lead, not a result. The separately written recount reproduces (a) and (c) on S04 (+0.0529, +0.0373).
+On S04 each term helps alone and neither helps after the other. The first version gave only one side ("the recent mix absorbs the cue"). On the later S19A dates no line is clear of zero.
 
-## Post hoc, after the independent review
+### How much hangs on single worksheets and codas
 
-The reviewer asked whether the verdict depends on how a record is cut, on the dominant date or on the placebo fit. Three checks, [review_posthoc.py](../../experiments/two-back/review_posthoc.py) and its [output](../../experiments/two-back/review-posthoc-output.txt), all leave the verdict unchanged:
+- **Leaving out one worksheet** gives −0.0295 to +0.0050. Only one worksheet, sw140b clip 25, turns the sign when it is left out. The frozen rule would then read INCONCLUSIVE.
+- **Penalty.** The frozen value is 1. With 0.1, 0.3, 3 and 10 the result is −0.023, −0.022, −0.007 and +0.007.
+- **Tags.** Without sw140a the result is −0.033, without sw140b +0.050, without sw143a −0.059. Resampling the three tags spans −0.106 to +0.066. The worksheet interval is too narrow, so gains of +0.042 and somewhat more are not excluded.
+- **Cases against the forecast.** After 5, 5 the whale made 7 clicks (sw140b clip 11, sheet row 18, −1.74 bits) or 6 (clip 25, row 45, −1.60). **Cases for it.** 8, 9 then 8 (sw140a clip 15, row 18, +1.33 bits, in a clip with disputed credits) and 5, 6 then 5 (sw140b clip 25, row 47, +1.24). The first of these is most of the +2.06 bits of sw140a. The total is −3.21 bits.
+
+### Returns after a switch
+
+After a switch A, B on S04 the next coda was A 19 times, B 26 times and something else 8 times. The rival expected **9.7** returns (difference per coda +0.175, +0.120 to +0.212, 53 codas on 9 worksheets). On the later S19A dates 7 of 31 returned against 5.6 expected. So the first version was wrong to say that the recent mix already predicts the returns. On those 53 codas the cue gained +0.055 (−0.116 to +0.196). On the other 139 it lost 0.044 (−0.108 to +0.012).
+
+The May count points the same way as T-1852. "Return after switching" found no excess on S19A once adjacent transitions were kept. We did not test what makes these results differ. This is a lead from dates that are now spent.
+
+### Other checks
 
 | Check | S04 gain of the cue |
 | --- | --- |
-| (d) repertoire and recent mix also count earlier worksheets of the same tag (S19A records are whole-day tags; S04 worksheets are short); same 192 rows | −0.0141 (sw140a +0.064, sw140b −0.073, sw143a +0.016) |
-| (e) development fit without 2015-03-02 (373 of 890 rows) | −0.0195 (−0.068 to +0.036), θ +0.96 |
-| (f) placebo with rival, cue and placebo all fitted on the 880 development rows that have a t−3 | cue −0.0202 vs t−3 placebo +0.0037 on 175 rows |
-
-**S04 is not naive for sequence questions.** Two earlier studies used consecutive S04 codas. [T-1901](export-runs.md) counted label changes between consecutive May 2018 codas (272 changes in 389 steps). [T-1741](../current/count-surprise.md) scored count repeats when a whale called again after another whale (gain 0.014950 on 42 returns). Neither scored a wearer's next type against its own coda two back. We had not looked at S04 coda sequences before scoring, but S04 is a reused collection, not an unseen one. The first version of the plan and of this page called it "never used for the type of a wearer's next coda". That was too strong.
-
-**The bootstrap unit.** The interval resamples 17 worksheets. They come from 3 tags on 2 days, and sw140a and sw140b (same day) may hear one exchange. The effective sample is closer to 2 days than to 17 worksheets, so the interval is too narrow if anything. The verdict rests on the sign of G, which is negative. Line (c) suggests a new, testable pattern: the whale's recent five-coda mix forecasts its next coda beyond repeating the last coda, its record repertoire and the time since its last coda. It was chosen after seeing S04, so S04 cannot test it again. The later S19A dates do not show it clearly.
+| (b) whole-record repertoire removed, recent mix kept | −0.0349 (−0.093 to +0.034) |
+| (d) repertoire and recent mix also count earlier worksheets of the same tag; same 192 rows | −0.0141 |
+| (e) development fit without 2015-03-02 (373 of 890 rows) | −0.0195 (−0.068 to +0.036) |
+| (f) rival, cue and placebo all fitted on the 880 development rows that have a t−3 | cue −0.0202, t−3 placebo +0.0037, 175 rows |
+| (l) 25 sw106a codas after the suspected tag release removed from the fit, as T-284 does (869 rows) | −0.0158 (−0.065 to +0.042) |
+| (m) credit screen over all 18 sw140 launch worksheets, as the plan words it; the scorer screened the 9 scored ones | 0 rows flagged, no change |
 
 ## What this does and does not show
 
 - It does not show that whales lack sequence memory. With click count as the type, 1+1+3 and 5R1 (both 5 clicks) merge, and a return between them is invisible.
 - A missed or extra click creates false switches and false returns.
 - `Focal` is an annotation role. A nearby whale's codas may be mixed in.
-- S04 is two days and three tags (sw140a and sw140b on one day may hear one exchange). It shows transfer to another year and annotation team, not to another population.
-- The S24G secondary set has no times, uses the same recordings as S01 `DominicaCodas.csv`, and its date interval excludes zero on the losing side.
+- S04 is two days and three tags, and sw140a and sw140b on one day may hear one exchange. The effective sample is closer to 2 days than to 17 worksheets. It is another year and annotation team in the same population.
+- **S04 is a reused collection.** T-1852 scored A-B-A return for the tagged whale on the same 17 worksheets. [T-1741](../current/count-repeat-transfer.md) scored count repeats on S04 returns after another whale's call, and [T-1533](content-test.md) paired S04 types between whales. We had not looked at S04 coda sequences before scoring.
+- S24G has no times and uses the same recordings as S01 `DominicaCodas.csv`. Its interval excludes zero on the losing side.
 
-## Related work
+## Corrections of 26 December 2026
 
-Closest: [same-call-again](../../experiments/same-call-again/plan.md) and [T-1074](../current/silent-repeat.md) (same-type repeat after an unanswered coda, S19A). Open PRs [#3001](https://github.com/DenisSergeevitch/whales2human/pull/3001) (copying another whale's form vs returning to the wearer's repertoire), [#950](https://github.com/DenisSergeevitch/whales2human/pull/950) (cross-whale tempo drift), [#317](https://github.com/DenisSergeevitch/whales2human/pull/317) (copying a heard type), [#4](https://github.com/DenisSergeevitch/whales2human/pull/4) (partner's next coda) and [#1310](https://github.com/DenisSergeevitch/whales2human/pull/1310) (joining whale). All of these use another whale's coda as the cue. [#595](https://github.com/DenisSergeevitch/whales2human/pull/595) (runs of four identical opening rhythms, which five generators underestimated) is about run lengths of rhythms within excerpts; it does not score a forecast of the next type against a repeat-and-repertoire rival. Here the cue is the whale's own coda two back, fitted on S19A and scored on S04. [T-135](type-switch.md) is a switch spreading between whales.
+A second independent review found these errors in the first version of this page. The planned numbers and the verdict did not change.
+
+| First version | Now |
+| --- | --- |
+| Presented as a new question, tagged `[NEW]` | A re-check of T-284. The related-work search had missed T-284, T-1111, "Return after switching", T-1852 and T-1530 |
+| "No disputed credits between sw140a and sw140b" | Nine sw140a rows are disputed (T-493). FAIL for every placement of them |
+| Two earlier studies used consecutive S04 codas, T-1901 and T-1741 | T-1852 was missing. [T-1901](export-runs.md) counted changes of the `Focal` label, not of coda type |
+| "The recent-mix term already predicts" the returns | The rival expected 9.7 returns and 19 occurred |
+| The recent mix is "a new, testable pattern" | T-1111 had reported +0.146 bits for a caller's last eight codas and T-1530 had proposed a frozen own-history rule |
+| "A gain up to about +0.04 is not excluded" | The worksheet interval is too narrow, so this is a minimum |
+
+## Other related work
+
+[Same-call-again](../../experiments/same-call-again/plan.md) and [T-1074](../current/silent-repeat.md) ask about repeats after an unanswered coda. [T-135](type-switch.md) asks whether a switch spreads between whales. Open PRs [#3001](https://github.com/DenisSergeevitch/whales2human/pull/3001), [#950](https://github.com/DenisSergeevitch/whales2human/pull/950), [#317](https://github.com/DenisSergeevitch/whales2human/pull/317), [#4](https://github.com/DenisSergeevitch/whales2human/pull/4) and [#1310](https://github.com/DenisSergeevitch/whales2human/pull/1310) use another whale's coda as the cue. [#595](https://github.com/DenisSergeevitch/whales2human/pull/595) is about the length of runs.
 
 ## Next decisive test
 
-Freeze the post hoc lead (c), the recent five-coda mix beyond repeat-last, repertoire and time, and score it once on wearer codas from a collection not used here, for example the CETI 2023 tag sheets. Use rhythm types (separating 1+1+3 from 5R1) where the labels allow, so that a return between same-length types can be seen.
+Use wearer codas from a collection not scored here, with rhythm types where the labels allow. Freeze two rules: the own-history rule that T-1530 proposed, and a return term that acts only after a switch, scored against a rival that keeps adjacent transitions. S04 cannot test either again.
