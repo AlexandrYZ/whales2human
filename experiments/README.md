@@ -1607,7 +1607,7 @@ Expect 167, 114, 154 and 167 forecasts with 43, 29, 39 and 39 positive labels. P
 
 ## Paired smooth
 
-[T-2079 result](../theories/current/paired-smooth.md) · [Plan](paired-smooth-plan.md) · [Figshare inventory](paired-smooth-archive.md)
+[T-2079 result](../theories/current/paired-smooth.md) · [Plan](paired-smooth-plan.md) · [Figshare inventory](paired-smooth-archive.md) · [Pre-mark coverage follow-up](recheck-repeat-smoothness-before-first-mark/README.md)
 
 Follow the [paired swing download](#paired-swing) into external D.
 Only the S19A CSV and six S06 v2 MAT files named
