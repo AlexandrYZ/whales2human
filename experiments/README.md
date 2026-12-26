@@ -1,6 +1,10 @@
 # Reproduce the findings
+[T-2859 · Final caller merge](../theories/current/near-quiet-pruning.md#replay) · [Plan](recheck-near-quiet-caller-pruning/plan.md). Recount 11 dropped rows and zero restorable direction credits on the pinned Gulf archive.
 
 **Inputs.** [`tools/originals.py`](../tools/originals.md) fetches the original files that a study pins, for example `python3 tools/originals.py get "$D" experiments/duet` ([#3093](https://github.com/DenisSergeevitch/whales2human/pull/3093)).
+
+
+[T-2907 · Late rest clock at the record edge](../theories/current/rest-clock-edge.md#replay) · [Plan](recheck-rest-clock-edge/plan.md) · [Score](recheck-rest-clock-edge/score.txt) · [Recount](recheck-rest-clock-edge/check.txt). Use the pinned S429C click file. Expect 445/5,914 versus 445–455/6,298 and +3.53 points across artificial cuts. With `--all-unexposed`, expect 445–460/6,527 and +3.79 points. [Expanded recount](recheck-rest-clock-edge/all-check.txt).
 ## Fifth-click ending from four-gap share order
 
 [T-2990 result](../theories/failed/fifth-click-ending.md) · [Frozen plan](fifth-click-ending/plan.md) · [Blind design check](fifth-click-ending/design.json) · [124-group summary](fifth-click-ending/groups.csv)
@@ -47,6 +51,8 @@ Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal op
 [T-3103 · When a companion's recorded hunt is identifiable](../theories/failed/long-stay-cue-availability.md#replay) · Replay on pinned S429C clall.txt. Expect 16 vs 9.96 first-click hits and 6 vs 5.53 prefix-confirmed hits across 69 rows. The review replay checks all ten lost-hit lead times, the focal depth range, the original one-minute exclusion and both 95% encounter ranges.
 
 [T-3105 · Conditional forecast of detected activity clustering](../theories/failed/slow-click-activity-clustering.md#replay) · [Plan](recheck-slow-click-activity-clustering/plan.md) · [Aggregate result](recheck-slow-click-activity-clustering/result.json). Replay via the nine pinned T-2038 derived tables in Git. Expect Brier loss 0.255313 vs 0.260500 on 337 informative test cases.
+
+[T-2868 follow-up · Preceding companion turn](../theories/current/prior-companion-turn.md#replay) · [Frozen plan](recheck-prior-companion-turn/plan.md) · [Aggregate output](recheck-prior-companion-turn/result.json). Replay the six pinned S06 v2 files and recount 66 outcome-covered, 50 matched and 46 trio forecasts.
 
 [T-2937 · Seven dialogue forecasts](dialogue-seven-forecast/README.md) · [Report](../theories/current/dialogue-seven-forecast.md) · [Selection audit](dialogue-seven-forecast/selection-audit.md) · [Opener bounds](dialogue-seven-forecast/opener-bounds.md) · [Cross-export audit](dialogue-seven-forecast/opener-crosswalk.md) · [Conditional audit budget](dialogue-seven-forecast/opener-audit-budget.md) · [Immediate-transition crosswalk](dialogue-seven-forecast/transition-crosswalk.md) · [Repair issue crosswalk](dialogue-seven-forecast/repair-crosswalk.md) · [Adaptation support](dialogue-seven-forecast/adaptation-support.md) · [Triadic order and prospective design](dialogue-seven-forecast/triad-order.md). Negative family result, differential observed selection, conditional label bounds and agreement without acoustic validation. · [Three physical tags](dialogue-seven-forecast/tag-triad.md): one conditional date, 37 focal-ID windows, no movement score. · [AEON three-track and pace audit](dialogue-seven-forecast/aeon-neighbour.md): strict zero test, acoustic-only nearest gain zero.
 
@@ -194,6 +200,8 @@ python -I experiments/recheck-tail-slap-photo-allocation/check.py PHOTO_XLSX
 ```
 
 Expect 53 splash and 131 quiet-act bouts, then zero qualifying splash rosters and two quiet rosters covering three adults. The quiet follow-up should give any dorsal 0, any dive fluke 1 and first other 3. To compare row-level reconstruction directly, supply the same private `--cases CASES_JSON` path to both commands. The replay writes the cases and the independent check compares them.
+
+[T-2856 · Matching and neighboring displacements](recheck-mauritius-displacement/README.md) · [#3081](https://github.com/DenisSergeevitch/whales2human/pull/3081) checks same-animal manual and acoustic displacement against two neighboring controls. The frozen criterion failed on 178 pairs.
 
 ## T-2807 · Pacific continental-slope pre-sunrise silence test (`T-2802` replication)
 
@@ -1900,6 +1908,8 @@ On 149 matched queries over nine dates, pulse spacing scored 78.10% with one cli
 
 ## T-2686 · Who clicks
 
+[Hawaii end agreement and choice coverage](id-bandcopy-centre.md) · [Other evenings](id-bandcopy-next-evenings.md) · [Matched queries](id-bandcopy-next-outside.md)
+
 [Result](../discoveries/who-clicks.md) · [plan](who-clicks/plan.md) · [tables and replay](who-clicks/README.md) · [#2686](https://github.com/DenisSergeevitch/whales2human/pull/2686)
 
 Counts the 38 test nights again from the table with two programs, the look in the Atlantic and the codas off Hawaii ([plan](who-clicks/codas-plan.md)). A few minutes, no download. Expect 851 of 922, 2,078 of 2,473, 40 of 48 and 41 of 46.
@@ -2930,6 +2940,10 @@ do
 done | python3 -IB experiments/northeast-dip/extra.py
 python3 -IB experiments/northeast-dip/run.py sw16_134aprh13.mat "$D/S06/sw16_134aprh13.mat"
 ```
+
+## T-3063 · Can a second recorder confirm two active tracks in the same minute?
+
+[Replay and credits](two-track-minutes/README.md) · [Report](../theories/current/two-track-minutes.md) · [Same-recording checks and cases](two-track-minutes/followup/README.md)
 
 ## T-1809
 
@@ -58248,6 +58262,19 @@ python3 -I $E/check.py "$D" experiments/behaviour-labels/bouts.csv
 ```
 
 Expect `down 32 / 6.6 = 4.84; not down 66 / 34.2 = 1.93; ratio inside a date 2.65 on 7 dates` and `VERDICT: MORE ON THE WAY DOWN`. Fixed seeds, no manual step.
+
+### Stage contrast at fixed local coda counts
+
+[Audit #3082](../theories/current/joint-starts-by-stage.md#follow-up-hold-each-seconds-coda-counts) · [Frozen plan](recheck-joint-start-stage-local-density/plan.md) · [Scorer](recheck-joint-start-stage-local-density/score.py) · [Independent check](recheck-joint-start-stage-local-density/check.py)
+
+Python 3.11 or newer, standard library only. Supply the pinned S19A retag CSV outside the checkout and the pinned `bouts.csv` and `deployments.csv` from [T-1632](behaviour-labels/README.md). Both programs verify all three SHA-256 digests against the plan.
+
+```sh
+python3 -I experiments/recheck-joint-start-stage-local-density/score.py RETAG BOUTS DEPLOYMENTS
+python3 -I experiments/recheck-joint-start-stage-local-density/check.py RETAG BOUTS DEPLOYMENTS
+```
+
+Expect 29 descent and 65 rest-stage pairs, 1.325748 local versus 2.463675 wide, and `primary | UNRESOLVED | 7 days | 6 blocks`. The checker repeats the primary result and bootstrap, and the scorer additionally prints the frozen sensitivity analyses. Add `--distance-bands` to either command for the post hoc replay. Both print five wide-shift rows, including `16 / 6.136369; 57 / 33.889725; 2.086219 [1.111495, 4.537332]` for 0.15–0.30 s.
 
 ## T-2806 Planted answers
 
