@@ -183,7 +183,7 @@ python3 -I experiments/slow-click-guide/seeds.py    # post hoc: 7 of 10 seeds me
 python3 -I experiments/slow-click-guide/review.py   # post hoc: earlier baseline -0.038 [-0.126, +0.043]
 python3 -I experiments/slow-click-guide/chance.py   # post hoc: exact chance by season, moved bouts, width of the range
 python3 -I experiments/slow-click-guide/power.py    # post hoc: how often a next test would decide, by its size
-python3 -I experiments/slow-click-guide/supply.py   # post hoc: 94 pairs on 29 other recorders; needs experiments/whale-minutes of T-2986
+python3 -I experiments/slow-click-guide/supply.py   # post hoc: 94 pairs on 29 other recorders; reads the committed experiments/whale-minutes (T-2986)
 ```
 
 Sound: University of New Hampshire and JASCO Applied Sciences, [AEON](https://doi.org/10.25921/3xxc-dy12), [S-AEONL](../../SOURCES.md#s-aeonl-aeon-slow-clicks). Tables: @abarsegov, T-2038. S09: [WhaleSonic](../../SOURCES.md#s09-whalesonic), analysis @meowfield, T-1439.
