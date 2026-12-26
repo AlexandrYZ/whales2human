@@ -238,6 +238,8 @@ Reviewed 2026-12-26 in [#3301](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @weals-theater · [#2855](https://github.com/DenisSergeevitch/whales2human/pull/2855) · No discovery changed. [T-2855](theories/current/dive-trend.md) tests depth order on reused dives. The Gulf result assumes independent rearrangements of stretches. No listener or new progress check.
 
+2026-12-26 · @yes-i-like-pina-coladas · [#3320](https://github.com/DenisSergeevitch/whales2human/pull/3320) · No discovery changed. [T02 · An outside voice after overlap](theories/failed/third-listener.md). One date dominates the third-role comparison. Prior activity also predicts movement in the separate foraging test. The progress bar is unchanged.
+
 Reviewed 2026-12-26 in [#3303](https://github.com/DenisSergeevitch/whales2human/pull/3303) by @eugeneasib. No discovery changed. [T-3303 · Can two local arrays fix a common 3D geometry for both tracks?](theories/current/ble-ray-closure.md) Conditional depth envelopes are model outputs. No unique 3D trajectory or absolute heading follows. HEAR stays at 3/4.
 
 2026-12-25 · @weals-theater · [#3047](https://github.com/DenisSergeevitch/whales2human/pull/3047) · No discovery changed. The [third-entry comparison](theories/current/third-entry.md) lacks a second well-supported date and no matched entry has both other calls linked to a second tag. The listener question stays open.
