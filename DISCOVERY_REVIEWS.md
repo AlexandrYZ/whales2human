@@ -5877,3 +5877,5 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · @ormeilu · [#3368](https://github.com/DenisSergeevitch/whales2human/pull/3368) · No discovery changed. [T-3368 · Choosing a hunting depth by pace](theories/current/pace-depth-choice.md) saved 0.375 m against a 1 m target and lost to choosing the deeper track on reused observations. Shared depth and the progress bar stand.
 
+2026-12-26 · @EugenDeSavoyen · [#3557](https://github.com/DenisSergeevitch/whales2human/pull/3557) · T-3557 qualified [the search click trace](discoveries/click-imprint.md#what-moved). With the same weights, [shifting acceleration magnitude](theories/failed/clicks-without-direction.md#does-the-full-reading-use-the-timing-of-both-parts) reduced gap-order accuracy from 65.26% to 58.95%. Shifting direction gave 54.43%. Magnitude alone missed both thresholds. Same recordings, no independent caller or listener evidence. No progress check changed.
+
