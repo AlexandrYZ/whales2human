@@ -23,7 +23,7 @@ T-3175 · owner @abarsegov, with a Claude Code agent ([#3175](https://github.com
 | **2. The test, hunters 200 m deeper and more** | **+0.85 (0.73 to 1.12)** | **0.64 to 1.30** | **.0001** | 79 on 14 |
 | All together, a summary and no test | +0.79 (0.65 to 0.97) | 0.61 to 1.01 | | 211 on 45 |
 
-Both rules of the plan held (slope above 0, p below .025). For p, the course of the hunters is turned by a random angle, one for each time. None of 10,000 such draws reached the real slope. [Output](../experiments/newcomer-course/test.txt).
+Both rules of the plan held (slope above 0, p below .025). For p, the course of the hunters is turned by a random angle, one for each time. None of 10,000 such draws reached the real slope. [Output](../experiments/newcomer-course/test.txt). A newcomer is one whale in one recording. The same whale can be a newcomer again in a later one, so there are fewer whales than newcomers.
 
 **How good is the forecast?** For one whale it is modest. With the slope of 2018-2019, fixed before, the squared error is 14.5% smaller (9.6 to 23.0) than without the hunters, and smaller on 22 of 24 days. Most of the rest is how whales differ and how badly we see them. Of 35 newcomers whose speed is well measured, half go within 31 degrees of the hunters, where chance gives 90, and 6% go against them. In 2018-2019 it was less: half within 37 degrees, but 32% against them.
 
@@ -143,6 +143,7 @@ The newcomer's velocity is explained by two things at once: the common way, and 
 - **Would we have seen it?** Made-up newcomers that go to the hunters at 0.30 m/s are called "ruled out" in 1% of 400 tries, at 0.45 m/s never. But at 0.15 m/s 27% are called so too, so the test says little about such a slow approach. If every distance is wrong by 20%, a speed of 0.45 is still seen as 0.44 ([later look](../experiments/newcomer-course/after-join.txt)).
 - **The hunters are not simply in place around it.** They are ahead of the newcomer, beside it and behind it about as often as chance has it: 26%, 52% and 22% over all seasons, where chance gives 25, 50 and 25.
 - **Whole encounters as units:** -0.06 (-0.22 to 0.09), widened -0.29 to 0.17, and -0.07 widened to 0.09 for the nearest. The same verdict.
+- **Without the days of other animals,** 16 newcomers fewer: -0.05 for both, widened to 0.18 and 0.20 by days and to **0.27** and 0.17 by runs of dates. The same verdict, but close to the limit of 0.30 ([output](../experiments/newcomer-course/flagged.txt)). @DenisSergeevitch asked for this check on [#3173](https://github.com/DenisSergeevitch/whales2human/pull/3173#pullrequestreview-6514796848). The common way stays too, +0.78 and +0.83 for hunters 200 m deeper, p .0002 or less with one random turn for each run of dates.
 - **Nearer than 1.5 km** newcomers of the test even moved away a little, -0.18 m/s (-0.34 to -0.05, widened -0.41 to 0.00). In 2018-2019 they did not (-0.03). We do not count it.
 - Whales that hunt already [do not steer to one gap](../theories/failed/gap-keeping.md) between them either.
 
