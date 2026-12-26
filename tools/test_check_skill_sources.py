@@ -50,7 +50,8 @@ class CheckSkillSources(unittest.TestCase):
                 self.rejects(message)
 
     def test_changed_or_missing_file(self):
-        for name in ("K-Dense-LICENSE.md", "peer-review/assets/claim_evidence_matrix_template.csv"):
+        for name in ("K-Dense-LICENSE.md", "peer-review/assets/claim_evidence_matrix_template.csv",
+                     "hypothesis-generation/assets/prediction_rival_matrix_template.csv"):
             path = self.here / name
             original = path.read_bytes()
             with self.subTest("changed", name=name):
