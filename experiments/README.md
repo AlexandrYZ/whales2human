@@ -13434,6 +13434,8 @@ IDs, calls, unit accuracy, unit chance and cohort-restricted accuracy.
 
 ## Slow clicks beside another whale
 
+[T-3655 clock audit](trio-click-clock/README.md) checks depth and regular-click boundaries on the Norwegian trio.
+
 [Page](../theories/current/near-quiet.md), [plan](near-quiet/plan.md). Without the audio, with Python 3.11 and numpy, in `experiments/near-quiet`:
 
 - `python3 near.py score`, some minutes. Expect x0.60 (0.39 to 0.90) ([output](near-quiet/test.txt)). `near.py known` gives the entrance, `near.py power` the planted studies.

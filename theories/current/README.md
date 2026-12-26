@@ -52,6 +52,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3312 · Where are the whales that call at Blake Escarpment?](caller-place.md) Few calls seem to come from hunting depth. Tags on callers there, or a second recorder that hears the same calls, would settle the depths between 60 and 200 m, for which we are half blind.
 [T-2960 · Gaps within archive dives](transit-dive-boundaries.md) compares 437 Norwegian dives with 237 ten-minute segments. Continuous audio and measured strokes could distinguish silent glides from missed detections.
 
+[T-3655 Norwegian click clock](trio-click-clock.md) finds agreement at regular train ends despite a depth mismatch. Check the direct arrival on 199c.
+
 [T-3109 · Can an array distinguish moving sources from their images?](multi-scene.md)
 
 [T-2862 · Shared starts and incomplete coverage](shared-start-bounds.md) checks the limits of the click catalogue. Synchronized audio on both occupied tags through the descent is needed to tell which whale started.
