@@ -1,0 +1,10 @@
+# Clarifications before scoring
+
+2026-12-26 · Registered without inspecting results from the new comparison.
+
+- Read day and month from the Date field, including the supplied Hebrew March and May labels, and check against the pinned tag roster.
+- For a malformed nonwearer mark whose final click is unknown, block issuance when it starts within the observed history, from the earlier of the first of three B starts or b−3G. A malformed cue blocks issuance regardless. Do not extend an unknown duration to the beginning of the recording.
+- Ages and counts for history matching use start marks with valid reconstructed clocks. A later scan for the bracket ends at b+4.25G. An invalid wearer or nonwearer onset within the same REC prevents a reliable follow-up audit.
+- Chronological nonoverlap is based on decision time. The comparison uses the locked decisions and matching. Synthetic deletions are local to a follow-up, with denominators fixed at all original matched pairs, including ineligible pairs. They never change pre-cue histories of another opportunity.
+- The shared-ending synthetic variant in the plan represents the removal of A's future witness in addition to one B mark. Its later B marks remain visible. It is a test of the detector's dependence on evidence that A kept calling. It is not a simulation of broad recording interruption or a biological estimate.
+- Same-role markers on an alternate catalogue remain provisional. No zero count from the catalogues establishes a physical stop or proves the caller's identity. A missing verified input is reported at the stage it blocks.
