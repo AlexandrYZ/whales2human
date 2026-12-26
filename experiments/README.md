@@ -36252,6 +36252,38 @@ or more clicks (sevens: 224:77 of 11 after the end, 224:26 of 16 before the
 first click). It also checks that every match lies at least 5 ms from all
 6,221 annotated click times (closest 8.6 ms).
 
+## S62R end-click level margin
+
+[Plan](s62r-end-level-plan.md) · [scorer](s62r_end_level.py) · [separate recount](s62r_end_level_check.py) · [post hoc](s62r_end_level_posthoc.py) · [post hoc after review](s62r_end_level_review.py) · [post hoc after a second review](s62r_end_level_review2.py) · [recorded output](s62r-end-level-output.md) · [result](s62r-end-level-results.md) · [S62R](../SOURCES.md#s62r-remote-codas).
+Same inputs and folders as the S62R sections above; every file is checked
+against [paired-opening.sha256](paired-opening.sha256). The scorer imports
+`w04_remote.py`, `remote_shortage.py` and `s62r_seven_merge.py` unchanged; the
+recount imports none of them. Needs numpy, scipy, soundfile and xlrd. Each
+script takes one to two minutes on a loaded machine; the two review scripts
+take the longest (planted sets scored with 1,000 bootstrap draws each).
+
+~~~sh
+python3 -I experiments/s62r_end_level.py "$D/S62R" "$D/S62R/wav"
+python3 -I experiments/s62r_end_level_check.py "$D/S62R" "$D/S62R/wav"
+python3 -I experiments/s62r_end_level_posthoc.py "$D/S62R" "$D/S62R/wav"
+python3 -I experiments/s62r_end_level_review.py "$D/S62R" "$D/S62R/wav"
+python3 -I experiments/s62r_end_level_review2.py "$D/S62R" "$D/S62R/wav"
+~~~
+
+Expect 1,099 kept rows and 1,055 scored rows in 16 encounter groups; E_end
+0.0759 (95% [0.0706, 0.0908]), E_start 0.0630, trend 0.0777 and
+`VERDICT: FAINT TAIL RULED OUT on S62R`. The recount prints the same scores and
+`VERDICT (recount): FAINT TAIL RULED OUT on S62R`. The post hoc script (written
+after the verdict) prints the followed-click baseline (E_end 0.0775) and the
+planted shares; the review script prints R1 to R3. The last script (post hoc,
+after a second review) first prints the frozen scores again, then V1 to V7:
+median end minus start margin −0.53 dB (95% [−0.81, −0.41]), F 16.1 to 31.2 dB
+above the median 6 ms noise peak, and planted fades with a drift of 0 to −3 dB
+per click (with −1 to −3 dB, still "ruled out" in 0 to 2 of 10 seeds at a 5%
+share and 0 of 10 at 10%; "supported" reached at 100%). The full output is
+recorded in [s62r-end-level-output.md](s62r-end-level-output.md). No manual
+steps.
+
 ## Audio caller check
 
 [Plan](audio-caller-check-plan.md) · [scorer](audio_caller_check.py) · [independent recount](audio_caller_check_check.py) · [post hoc checks](audio_caller_check_posthoc.py) · [recorded outputs](audio-caller-check-checks.md) · [result](../theories/failed/audio-caller-check.md).
