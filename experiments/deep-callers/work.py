@@ -3,6 +3,7 @@
 
     python3 work.py WORK            fills the folder WORK. Then run everything there
     python3 work.py WORK samoa      the same with the tables of round two (samoa/) in place of those of round one
+    python3 work.py WORK mended     the same with the tables of the second reading (mended/), for which a fault of the call finder was mended
 
 The programs of ../gulf-fast-start come first, with 200,000 samples a second where 197,368 is written out. The programs and tables of this folder win over them.
 """
