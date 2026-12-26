@@ -405,13 +405,23 @@ class Panel:
                 continue
             fit = minimize(objective, np.zeros(x_train.shape[1]), jac=True, method="L-BFGS-B",
                            options={"ftol": 1e-14, "gtol": 1e-9, "maxiter": 500})
-            if np.max(np.abs(fit.jac)) > 1e-8:
-                fit = minimize(objective, fit.x, jac=True, method="BFGS",
-                               options={"gtol": 1e-9, "maxiter": 500})
-            if np.max(np.abs(fit.jac)) > 1e-8:
-                raise RuntimeError(f"ridge optimizer failed: {fit.message}; "
-                                   f"gradient {np.max(np.abs(fit.jac)):.3g}")
-            predicted[test] = expit(x_test @ fit.x)
+            beta = fit.x
+            for _ in range(5):
+                loss, gradient = objective(beta)
+                if np.max(np.abs(gradient)) <= 1e-9:
+                    break
+                p = expit(x_train @ beta)
+                curvature = weights * p * (1 - p)
+                hessian = x_train.T @ (curvature[:, None] * x_train)
+                hessian[1:, 1:] += np.eye(len(beta) - 1) * 0.01
+                step = np.linalg.solve(hessian, gradient)
+                updated = beta - step
+                if objective(updated)[0] > loss + 1e-14:
+                    raise RuntimeError(f"ridge refinement increased loss: {fit.message}")
+                beta = updated
+            else:
+                raise RuntimeError(f"ridge optimizer failed: {fit.message}")
+            predicted[test] = expit(x_test @ beta)
         return predicted
 
     def weighted(self, values, cue_mask=None):
