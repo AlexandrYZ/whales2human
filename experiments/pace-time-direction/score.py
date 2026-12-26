@@ -36,16 +36,17 @@ def gain(loss):
 
 
 def review():
-    tr.verify()
     for path, digest in [
         ("tracks.py", "9607a6e50af7a9718fb8b95fff4a263c553776fff5eef353ead50bfdc5d64066"),
         ("tables.sha256", "d0b1c3ff0493b9890c77c317c09d1bff1ebb55129c2d688a3802ef5ca9e19c4a"),
         ("results/decisions.csv", "b43425d8971b7b00a9b4dbf9cabcd61c86e6f4f02c942ffb5c5637fbcd6c11f1"),
     ]:
         assert hashlib.sha256((PARENT / path).read_bytes()).hexdigest() == digest
+    tr.verify()
     with (PARENT / "results/decisions.csv").open() as f:
         parent = {(r["deployment"], int(r["B"])): r for r in csv.DictReader(f)}
     records, flow, status = [], Counter(), defaultdict(Counter)
+    files_by_set = defaultdict(set)
     for name in tr.FILES:
         files = tr.read(name)
         stamp = {w.line: t for t, group in files.items() for w in group}
@@ -72,12 +73,16 @@ def review():
                         key=lambda d: (d[0], -d[1]), default=None)
             if cs["old"] is not None:
                 donors.append((i.t, i.b.num, i.a.log - cs["old"]))
-            lag = lambda x: abs((stamp[x.line]-i.t).total_seconds()) if x else None
+            files_by_set["issued"].add((name, i.t))
+            if f:
+                files_by_set["future"].add((name, i.t))
+            if p and f:
+                files_by_set["both"].add((name, i.t))
             row = dict(view=name, date=str(i.t.date()), week=i.week, B=i.b.line, A=i.a.line,
                        past=left, future=right, before=p.line if p else "", after=f.line if f else "",
                        old_history=int(cs["old"] is not None))
             if p and f:
-                row["similar"] = int(abs(lag(p)-lag(f)) <= 60)
+                row["similar"] = int(abs((i.t-stamp[p.line])-(stamp[f.line]-i.t)) <= timedelta(seconds=60))
                 row["cross_week"] = int(any(stamp[x.line].isocalendar()[:2] !=
                                             i.t.isocalendar()[:2] for x in (p, f)))
             for method, c in cs.items():
@@ -95,6 +100,7 @@ def review():
                 row["bound"] = 80 * abs(i.c-cs["row"])
             records.append(row)
     assert not parent
+    print("Index files", {k: len(v) for k, v in files_by_set.items()})
     print("Eligibility", dict(sorted(flow.items())))
     for k in sorted(status):
         print(*k, dict(sorted(status[k].items())))
@@ -131,6 +137,7 @@ def uncertainty(rows):
     bounds = np.array([r["bound"] for r in rows])
     assert np.all(abs(change) <= bounds+1e-10)
     print(f"Mean reduction {change.mean():+.6f}, bound {bounds.mean():.6f}")
+    print("Mean D at most half after exclusion:", bool(corrected.mean() <= original.mean()/2))
     print("Week crossings", sum(r["cross_week"] for r in rows))
     labels = np.array([r["week"] for r in rows])
     mat = np.array([[corrected[labels == w].sum(), change[labels == w].sum(),
@@ -156,6 +163,7 @@ def main():
     assert (len(rows), len(forward), len(both)) == (386,165,93)
     for side, ref in [("past", .656), ("future", -.355)]:
         assert abs(gains(both, "parent", side).mean()-ref) <= .0005
+    print("Two-sided dates", len({r["date"] for r in both}))
     print("Old history unavailable among issues", sum(not r["old_history"] for r in rows))
     for method in ("row", "file", "old"):
         sub = [r for r in both if method+"_future_Q" in r]
