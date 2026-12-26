@@ -93,6 +93,9 @@ Some encounters have more than a hundred pairs, others two. So one has to say ho
 - **At the recorders the answer does not hang on it.** The plan's line for "no step like the one off Dominica" is an upper limit below +18, half of Dominica's step. All three ways keep to it, in the Pacific and in the Gulf.
 - **Off Hawaii it does.** The step goes from −3 to +34. 46 of the 64 quick next calls and 102 of the 253 late ones come from 19 July 2017. No way of counting has a lower limit above 0. And by the plan an answer needs 12 encounters, there are 8.
 - **Off Dominica** two tags of one day can hear the same whales. With whole days instead of tags, 14 of them, the step is +38 (+27 to +51).
+- **How wide is one direction?** We took delays up to .3 ms apart for one. With .15 ms the step off Hawaii is +3 (−32 to +30), with .6 ms +24 (−2 to +43), likely calls, weights of the test ([output](direction.txt)). Open in both cases.
+- **The plan's second reading** lets a voice stay as like itself over a long pause as over a short one. Then the step is −18 (−35 to −2) in the Pacific and −17 (−24 to −10) in the Gulf ([Pacific](next.txt), [Gulf](gulf.txt)). The truth lies between the two readings, and neither shows Dominica's rule.
+- **How fast would a voice have to fade to hide the rule?** A whale that clicks alone keeps .79 of its likeness over a long pause. If callers kept only .70, the step would be −3 (−22 to +14), still no step like Dominica's. With .65 it would be +5 (−15 to +23) and undecided, with .55 +31 (+7 to +55). Off Hawaii callers keep .87 ([output](beside.txt)).
 
 ## Do two collections of one ocean differ?
 
@@ -186,7 +189,7 @@ No call in what we read: `kauai_a_01` (3386 min), `phr_a_05` (1795 min), `howlan
 
 - **Plan first.** Question, rules and programs were public at 17:50 UTC on 25 December 2026, before two calls of the Pacific were compared by voice and before any of the new recordings was opened. The words of the blind look went online at 18:45, the count ran at 18:47. The rule for the direction and the rule for the check came after the count, but before the look that each is for. All changes are dated notes in the [plan](plan.md).
 - **A second program,** written from the plan and not from the first one. It read the sound of 2,290 calls and 300 whales again and makes the voice in a simpler way. 28 encounters, 287 and 499 pairs, 67% and 52%, step −15 (−26 to −5): the same verdict ([output](recount.txt)).
-- **A blind look.** 265 calls as pictures in an order drawn by lot, without date, place or pause. The agent took 35 of them for no call. Without these the step is −19 (−38 to −4). Three recorders lost their vote by it, and with them in it is −14 (−33 to +1) ([output](next.txt), [the pictures](look/)).
+- **A blind look.** 265 calls as pictures in an order drawn by lot, without date, place or pause. The agent took 35 of them for no call: 15 of the 114 in short pairs, 10 of the 117 in long ones (7 calls are in both), and 11 of 41 that were drawn only to judge the recorders. Without these the step is −19 (−38 to −4). Three recorders lost their vote by it, and with them in it is −14 (−33 to +1) ([output](next.txt), [the pictures](look/)).
 - **What the test can detect.** With callers put into the real times by lot a step like Dominica's would have been found in 99 of 100 tries, half of it in 53 ([output](plant.txt)).
 - **SHA-256 of every recording behind the count** is in [recordings.csv](recordings.csv), 312 files, and of the 395 minutes of the check in [known-recordings.csv](known-recordings.csv). Five weigh most: `PHR_A_04_110618_145000`, `_133500`, `_141230`, `_152730` and `PHR_B_16_240626_211230` hold 230 of the 1,189 calls that count.
 
