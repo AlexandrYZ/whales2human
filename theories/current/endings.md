@@ -208,8 +208,9 @@ score 10.4% (3.9–16.5%) and are too few to tell; they are quieter rows
 overall rather than fading ends. A sudden drop after the last click
 cannot be seen by levels. See the
 [result](../../experiments/s62r-end-level-results.md) and
-[plan](../../experiments/s62r-end-level-plan.md). Untested: an
-annotation rule that cuts at a gap whatever the level, and two calls
+[plan](../../experiments/s62r-end-level-plan.md). Untested on this
+audio: an annotation rule that cuts at a gap whatever the level (on S01
+marks see [T-2902](../failed/closing-as-cut.md)), and two calls
 merged. [#1592](https://github.com/DenisSergeevitch/whales2human/pull/1592)
 (merged) found unmarked same-pulse-interval clicks of at least half the
 row's median amplitude no more often after the end than before the
