@@ -64,3 +64,19 @@ The program was tried on the ships further south, which we knew ([output](rehear
 ## Added at 09:25 UTC the same day, still before any ship was heard
 
 **Whales at the entrance of the Gulf limit the turn far more than ships do** ([output](still.txt), after the scores). Three recorders there turn by 0.19 degrees a minute at most, 0.26 by close bearings alone. So most of what ships leave over is error of ships and hearing. For reading 2 this means: "a turn stays possible" will then say little about the recorders. We will print the limit from the whales beside it and not call the result weaker for reading 2 alone, unless ships show turns that go on: a correlation of neighbouring stretches of +0.5 or more. The rules above stay, and so does what we expect.
+
+## Added at 10:51 UTC the same day: the ships are heard, we know their number and nothing else
+
+@lemonleks [handed over the ships](https://github.com/DenisSergeevitch/whales2human/pull/3158#issuecomment-8090872563) at 10:33 UTC and wrote how many there are, without a look at a reading. We have not opened the tables yet.
+
+| Ships | Stretches in passages | Pairs 180 s apart | 360 s apart |
+| --- | ---: | ---: | ---: |
+| Needed | 30 in 15 | 30 in 15 | 15 in 8 |
+| By this plan, [`gulf/`](https://github.com/lemonleks/whales2human/tree/5c83ea746e/experiments/whale-minutes/gulf) | 53 in 30 | 21 in 13 | 10 in 10 |
+| Every ship, and two days before and after too, [`gulf/all/`](https://github.com/lemonleks/whales2human/tree/5c83ea746e/experiments/whale-minutes/gulf/all) | 118 in 69 | 47 in 29 | 20 in 20 |
+
+- **Reading 2** has enough ships. It is scored on `gulf/` as planned, and that is its verdict.
+- **Reading 1** has too few by the plan. That is its verdict by the plan, "no verdict". **A change:** we go on in the same direction, to every ship and to two days before and after, and score reading 1 once on `gulf/all/` with the same program and the same limits. The page will say that this was decided after the number of ships was known, and before anything else about them.
+- Reading 2 on `gulf/all/` is printed beside, no vote.
+- **Two recorders, AMAR504 and AMAR507, hear the world mirrored,** as ships showed @lemonleks. A mirrored recorder changes the sign of all drifts at once. Both readings take products of two drifts of one recording, so they stay the same. In the tables of ships this is put right already.
+- **Rows to be used** at commit 5c83ea746e. If the program finds other counts than the table above, we say so and look for the reason before we read the score.
