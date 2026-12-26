@@ -46,3 +46,53 @@ native record with the same time rules. Also report how many of the
 257 minutes coincide exactly by UTC with a native row and compare
 both counts there. The count definition may matter. These checks
 cannot identify the annotation rule that produced either value.
+
+### 26 December 2026 · After the review, before our recount
+
+@storozhukkk [reported the counts](https://github.com/DenisSergeevitch/whales2human/pull/3375#discussion_r5061042291)
+before we ran this check. This is an exploratory reproduction. On the
+[same six 2019 blocks](plan.md) as T-3375, a difference in counting
+repeat marks could explain both extra zeros on 243a if excluding
+exactly the starts labelled with a previous buzz reproduces the
+other native count **and** the repaired presence flags, without
+changing the 257 chart counts. Keep the all-start result whatever
+happens. A single mismatch defeats an exact match.
+
+* On the pinned S2648R event frame, read `prev` directly on each
+  `BUZZ` row. Drop only `prev == "BUZZ"` for the second count.
+  Show `sfromFC` for the disputed starts. Never infer the predecessor
+  from physical row order or tune a time cutoff. Keep the original
+  UTC rounding, half-open minutes, deployment match and exclusions.
+  Compare both counts to `nBUZZ` and `nBUZZ2` in the same 12,758
+  native minutes and both presence flags to the repaired S160W
+  series on 15,711 known minutes. Check multiplicity on the 257,
+  list changes by deployment and verify them by a separate count.
+* As a separate test of whether the 2019 explanation generalizes
+  within this archive, reproduce the reviewer's all-year check.
+  On each of 37,301 native rows join `aud_deploy` to event deployment
+  (`ind`), keeping original unrounded UTC in [t, t + 60 s).
+  Count `BUZZ` with `FC == 1`, then omit previous-buzz rows either
+  unconditionally or only when `sfromFC < 15` s. Compare all three
+  to both fields. The reviewer chose 15 s after seeing the data.
+  No fitted cutoff or claim about the authors' intended definition.
+  Use only native fields here, with no transfer of labels to S160W.
+* On [T-1286's](../buzz-side/plan.md) unchanged four pairs, count
+  windows with a restored latest cue or target on either tag (t−2
+  or t), then any history or target (t−6 through t−2 or t).
+  Leave the gap at t−1 out. Count windows, **not** probability
+  changes. On the four original flags compare independent ±1 s
+  errors with one common offset applied to all starts. Count changes
+  from zero at −1 s and +1 s, and the union over [−1, +1] s.
+  Check every distinct membership between crossings, respecting
+  the half-open boundaries. Keep the event list fixed across windows.
+  [The separate score replay](https://github.com/DenisSergeevitch/whales2human/pull/3425)
+  addresses forecast performance.
+
+This checks definitions and timing sensitivity on known records.
+Keep [the listed faults](../../tools/known-faults.md) in view. We
+compare the 257 repairs themselves, with no score on dropped dives,
+no 243a click-list substitution, no use of 255d depth for a paired
+forecast and no assumption of unexposed baseline or verified
+attachment. Native rows sharing an audit or date stay together.
+No new encounters, test split, source attribution or inference
+about hearing or absence.
