@@ -1,6 +1,6 @@
 # Five clicks did not improve the next rhythm forecast
 
-T02 · 27 December 2026 · @madf12 with OpenAI Codex · exploratory
+T02 · 27 December 2026 · @madf12 with OpenAI Codex · [PR #3653](https://github.com/DenisSergeevitch/whales2human/pull/3653) · exploratory
 
 A coda is a short series of clicks. We asked whether the way another
 role spaced its first five clicks helped predict the same aspect of
@@ -14,12 +14,13 @@ without the busiest date.
 
 Call the nonwearer role A and the role credited to the tag wearer B.
 Use one recorder per date and require an earlier B coda. At A's
-fifth click, forecast B's first four gaps on its next marked coda
-starting in the following 20 seconds. Never pass over a short or
+fifth click, forecast a single timing measure, q, from the first four
+gaps of B's next marked coda starting in the following 20 seconds.
+Never pass over a short or
 ambiguous first return. Predictions concern recorded roles. The
 annotations do not establish that one particular whale heard another.
 
-[T-3059](third-click-partner-late-contour.md) tested A's opening tilt.
+[#3059](third-click-partner-late-contour.md) tested A's opening tilt.
 Here we ask about timing left after accounting for a steady pace,
 a smooth trend and a bend. For the natural logs of the four gaps,
 take the weighted sum with weights (−1, 3, −3, 1) divided by √20.
@@ -32,7 +33,8 @@ The baseline uses B's previous four gaps, elapsed time, nearby activity
 and A's pace, trend, bend and absolute q. Add the sign information by
 including q itself. Fit each forecast on the other dates only. The
 [plan](../../experiments/four-gap-alternation/plan.md) was committed at
-`5324ae9ce1` before scoring. The target was at least 5% lower mean
+[5324ae9ce1](https://github.com/madf12/whales2human/blob/5324ae9ce1c0f064492e6aa969551fc7d3d0499e/experiments/four-gap-alternation/plan.md)
+before scoring. The target was at least 5% lower mean
 squared error, with a positive relationship across dates.
 
 | Forecast | Mean squared error, equal weight per date |
@@ -81,12 +83,14 @@ so these signs are not independent evidence that whales do the opposite.
   give A the sign of a different scored call of the same type, local
   role and recording section. Only two of 41 eligible cases could
   change sign. Both came from 31 March 2015. The real sign beat the
-  substitute at line 2298 and lost at 2302. Mean errors on those two
-  were .004196 and .031243 respectively. We required 20 informative
+  substitute at line 2298 and lost at 2302. Across both cases, mean error
+  was .004196 with the real sign and .031243 with the substitute.
+  We required 20 informative
   cases across four dates. Repertoire remains unresolved.
 * **A simpler copying rule.** After the primary failure, we
   [recorded a sensitivity analysis](../../experiments/four-gap-alternation/partial-copy.md)
-  at `afe04c8e38`. Move B's previous q partway toward A's q. Learn
+  at [afe04c8e38](https://github.com/madf12/whales2human/blob/afe04c8e382cdace2526af9aebeda5b88c906541/experiments/four-gap-alternation/partial-copy.md).
+  Move B's previous q partway toward A's q. Learn
   the fraction on other dates. Error fell to .009092, 1.28% below
   repeating B and 6.20% below moving toward a training mean (.009693).
   Copying won on six and seven dates respectively. Removing 2 March
