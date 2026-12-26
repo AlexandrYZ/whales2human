@@ -90,3 +90,37 @@ H. Wearer codas by date
   2015-03-31: 182, credited to both wearers 16, eligible 91
   2015-04-01: 110, credited to both wearers 12, eligible 35
   102 double credits are 51 calls counted from both sides
+
+I. One definition on all ten same-day pairs: a wearer coda not credited to both wearers, no other-voice row within 1 s
+   on the listener's tag, both whales at 5 m or deeper, at any eligibility step. A call counts once per listener's tag.
+  caller -> listener       calls  no copy  bouts   under 100 m  100 to 300 m  300 m or more   listener, m    nearest row, s   by step
+  sw14_119a -> sw14_119b    18       0
+  sw14_119b -> sw14_119a    16       0
+  sw15_078a -> sw15_078c     0       0
+  sw15_078c -> sw15_078a    17      14      1           0            0            14     589 to 623   14200 to 14317   {'outside record': 14}
+  sw15_090a -> sw15_090b    75       1      1           0            0             1     888 to 888     2380 to 2380   {'outside record': 1}
+  sw15_090b -> sw15_090a    19       0
+  sw15_091a -> sw15_091b    30       0
+  sw15_091b -> sw15_091a    43      11      1           0            0            11     383 to 429   14888 to 14941   {'outside record': 11}
+  sw14_106a -> sw14_106b     3       3      2           0            2             1       6 to 362    9222 to 23444   {'outside record': 3}
+  sw14_106b -> sw14_106a     0       0
+  sw14_114a -> sw14_114b     1       1      1           0            1             0     550 to 550     2083 to 2083   {'caller margin': 1}
+  sw14_114b -> sw14_114a    16      16      4           0            6            10       8 to 620    2083 to 16173   {'outside record': 16}
+  sw15_078a -> sw15_078b     4       4      1           4            0             0       13 to 14     4222 to 4237   {'caller margin': 4}
+  sw15_078b -> sw15_078a     9       9      2           0            0             9     612 to 831     4222 to 4971   {'outside record': 9}
+  sw15_078b -> sw15_078c     9       9      2           0            0             9     627 to 905     9229 to 9978   {'eligible': 7, 'caller margin': 2}
+  sw15_078c -> sw15_078b     3       3      1           3            0             0       21 to 21           4 to 9   {'listener margin': 3}
+  sw15_100a -> sw15_100b    23      23      2          10            0            13     112 to 679     2532 to 3290   {'caller margin': 10, 'eligible': 13}
+  sw15_100b -> sw15_100a    18      18      1           0            0            18     533 to 600     6507 to 6607   {'outside record': 18}
+  sw16_133a -> sw16_133b     4       0
+  sw16_133b -> sw16_133a     0       0
+  four planned pairs     26 calls: under 100 m apart in depth 0, 100 to 300 m 0, 300 m or more 26
+  six other pairs        86 calls: under 100 m apart in depth 17, 100 to 300 m 9, 300 m or more 60
+  all ten               112 calls: under 100 m apart in depth 17, 100 to 300 m 9, 300 m or more 86
+  103 different calls, 19 bouts by direction
+  with a listed coda on the listener's tag within 60 s: 3, within 600 s: 3
+  not counted, because one of the two tags had come off its whale (tools/s06.py): {'sw14_106a -> sw14_106b': 25, 'sw14_106b -> sw14_106a': 35, 'sw15_078c -> sw15_078b': 14, 'sw15_100b -> sw15_100a': 11, 'sw16_133a -> sw16_133b': 17}
+  The calls under 100 m apart in depth, by bout
+    sw15_078a -> sw15_078b: 4 calls, listener at 13 to 14 m, caller at 68 to 85 m, depth gap 55 to 71 m, nearest listed coda 4221.8 to 4236.6 s away, step {'caller margin': 4}
+    sw15_078c -> sw15_078b: 3 calls, listener at 21 to 21 m, caller at 9 to 11 m, depth gap 10 to 12 m, nearest listed coda 4.0 to 8.7 s away, step {'listener margin': 3}
+    sw15_100a -> sw15_100b: 10 calls, listener at 112 to 161 m, caller at 157 to 200 m, depth gap 3 to 88 m, nearest listed coda 3254.3 to 3289.7 s away, step {'caller margin': 10}

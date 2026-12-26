@@ -6,7 +6,7 @@ Playback is not allowed here, so Stage 5 needs a natural experiment: something t
 
 **It gave no usable natural experiment on the four planned S19A tag pairs.** Inside the stretch where both tags have listed codas, and with both whales at least 5 m deep, **160 of 160** calls of one wearer are logged on the other wearer's tag. There is no "missed" group to compare. A stricter definition (the copy must match every interval within 2 ms) splits the calls 118 to 42, but all 42 still have the call on the listener's tag, and the split fails the plan's balance rule.
 
-**Calls without a copy do exist, and the table cannot say why.** After review we counted 46 of them with both whales deep and 300 m or more apart in depth: 26 on these four pairs and 20 on two pairs the plan had left out. None of the 46 has any coda listed on the listener's tag within 39 minutes. A call that did not reach the tag and a stretch nobody annotated look the same there.
+**Calls without a copy do exist, and the table cannot say why.** After review we counted them by one definition: both whales at 5 m or deeper, on any same-day pair, at any step of the plan. There are 112, 26 on these four pairs and 86 on the six the plan had left out. In 86 of the 112 the whales are 300 m or more apart in depth, in 17 less than 100 m. For all but 3 the listener's tag has no listed coda within 34 minutes. A call that did not reach the tag and a stretch nobody annotated look the same there.
 
 ## What was already known
 
@@ -56,7 +56,7 @@ Written after the first run: [diag.py](../../experiments/cause-logged-listener/d
 
 ## The other same-day pairs (post hoc)
 
-The plan named four pairs and did not mention the rest. With its rules unchanged:
+The plan named four pairs and did not mention the other six. With its rules unchanged:
 
 | Pair | Clock | Eligible | Logged | Not logged | Listener depth | Depth gap |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -68,6 +68,27 @@ The plan named four pairs and did not mention the rest. With its rules unchanged
 The 100a/b clock agrees with photographs to about 5 s ([#2023](https://github.com/DenisSergeevitch/whales2human/pull/2023), as used in [three more pairs](../current/three-more-pairs.md)). The nearest row on the listener's tag is 2,532 s away or more, so the result does not depend on it.
 
 **These 20 calls do not rescue the experiment.** They are 2 bouts. The median depth gap is 559 m, against 1.35 m for the 160, so pooling them would fail the balance rule by far (standardized difference −6.9). Their listeners' tables are empty for hours around them.
+
+**The plan's steps hide further calls.** This table drops the steps. It counts every wearer coda without a copy, not credited to both wearers, with both whales at 5 m or deeper ([part I](../../experiments/cause-logged-listener/output-review-posthoc.txt)).
+
+| Pairs | No copy, both deep | under 100 m apart in depth | 100 to 300 m | 300 m or more |
+| --- | ---: | ---: | ---: | ---: |
+| four planned pairs | 26 | 0 | 0 | 26 |
+| sw15_078b/c | 12 | 3 | 0 | 9 |
+| sw15_100a/b | 41 | 10 | 0 | 31 |
+| sw15_078a/b | 13 | 4 | 0 | 9 |
+| sw14_106a/b | 3 | 0 | 2 | 1 |
+| sw14_114a/b | 17 | 0 | 7 | 10 |
+| sw16_133a/b | 0 | 0 | 0 | 0 |
+| **all ten** | **112** | **17** | **9** | **86** |
+
+Distance in depth is no explanation for the 17 calls under 100 m apart:
+
+- **078c → 078b, 3 calls.** The listener is at 21 m and the caller at 9 to 11 m. The listener's table has a coda 4.0 to 8.7 s earlier and then nothing for hours. Only the 60 s margin removed them.
+- **100a → 100b, 10 calls.** The listener is at 112 to 161 m and the depth gap is 3 to 88 m. Only the caller's margin removed them. The nearest listed coda is 3,254 s away.
+- **078a → 078b, 4 calls.** The listener is at 13 to 14 m and the depth gap is 55 to 71 m. Only the caller's margin removed them. The nearest listed coda is 4,222 s away.
+
+The whales can still have been far apart horizontally. Calls made after one of the two tags had left its whale are not counted, because its depth then says nothing about the whale. For 106a → 106b that leaves out 25 calls.
 
 ## The strict split
 
@@ -97,13 +118,13 @@ Only 3 dates contribute, 2015-03-31 gives 91 of the 160 rows, and the per-direct
 
 ## What to preserve
 
-- **Before using a missing record as a missing call, cross-tabulate it against annotation coverage and depth.** On these pairs each call without a copy has the listener without a tag, at the surface, or deep and far from the caller in a stretch where its table is empty.
+- **Before using a missing record as a missing call, cross-tabulate it against annotation coverage and depth.** On the four planned pairs each call without a copy has the listener without a tag, at the surface, or deep and far from the caller in a stretch where its table is empty. On the other six, 17 calls fit none of these three.
 - A 2 ms interval mismatch between two tags is not a miss.
-- The test needs a listener whose tag was annotated through the whole period, deep, with a caller far enough away to drop out. The 46 deep calls have the depth and the distance, but not the annotation.
+- The test needs a listener whose tag was annotated through the whole period, deep, with a caller far enough away to drop out. The 86 calls with 300 m or more between the whales have the depth and the distance, but not the annotation.
 
 ## Corrections of 26 December 2026
 
-An independent review found these. The plan, the scorer, the outputs of 25 December and the verdict are unchanged.
+Two independent reviews found these. The plan, the scorer, the outputs of 25 December and the verdict are unchanged.
 
 | First version | Now |
 | --- | --- |
@@ -117,6 +138,7 @@ An independent review found these. The plan, the scorer, the outputs of 25 Decem
 | A mismatch "is more common when the listener is calling at the same time" | Withdrawn. The interval of that difference includes zero. |
 | Gaps of annotation inside the span "are not known" | They can be read from the table. See the 41 of 60 above. |
 | Caller-shallow, listener-deep calls among the 80 are "the closest thing" to out of range | There is one, and it has a copy. |
+| "46 deep calls" (first correction of 26 December) | That added 26 calls at any step to 20 eligible ones. By one definition there are 112, and 17 of them are less than 100 m apart in depth. |
 | Depth-gap SMDs by direction "−0.57 to +0.65" | −0.71 to +0.65. |
 
 ## Limits
@@ -129,12 +151,14 @@ An independent review found these. The plan, the scorer, the outputs of 25 Decem
 - The listener's codas that the table also credits to the caller are removed from the response, the placebo and the 60 s own-call count, but not from the flag for B calling.
 - **The plan text has the clock sign reversed.** It writes "t_A = t_B + offset" and "a = s − offset_dir". The code, like [unanswered_turn.py](../../experiments/unanswered_turn.py), uses time on the second tag = time on the first tag + listed offset (for example sw14_119b = sw14_119a − 1870.161 s). The re-estimated offsets confirm that sign.
 - score.py gained an early exit for an empty group after the first run crashed there. No rule changed.
-- The owner's handle in the plan header was corrected after the run. No rule changed. The plan also mentions a "lane" and a "claims file", which are private working notes, and its commands name a local folder. Use `$D` as in the [replay](../../experiments/README.md#a-call-missing-from-the-listeners-tag-stage-5-natural-experiment).
+- The owner's handle in the plan header was corrected after the run. For that the commits, not yet published, were rebuilt on 26 December with their dates kept. Nothing else in the plan changed. The plan also mentions a "lane" and a "claims file", which are private working notes, and its commands name a local folder. Use `$D` as in the [replay](../../experiments/README.md#a-call-missing-from-the-listeners-tag-stage-5-natural-experiment).
 - [#3024](https://github.com/DenisSergeevitch/whales2human/pull/3024) (other tag and coda gap before upright rest, open) uses the same tag pairs for a different outcome.
 
 ## Next decisive test
 
-Listen to the listener's tag at the 46 deep calls. If the sound is there and the caller's codas are not, the tag did miss them, and the balance test can be tried on new pairs with both kinds of call. If the codas are audible, the table was not filled in.
+Ask first whether sound of these tags exists. S19A is a table and S06 holds movement, so neither can settle it, and we have no sound of these tags. [T-1487](../current/deaf-surface.md) asks the same for the surface.
+
+If it exists, listen to the listener's tag at the 112 deep calls, starting with the 17 under 100 m apart in depth. If the sound is there and the caller's codas are not, the tag did miss them, and the balance test can be tried on new pairs with both kinds of call. If the codas are audible, the table was not filled in.
 
 A stronger design needs something external and *documented* that cuts the listener's hearing: a ship or sonar loud on the listener's tag and quiet on the caller's, with both tags annotated through the event. We have not looked for such a recording.
 

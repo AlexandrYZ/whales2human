@@ -11,6 +11,7 @@ E. How the 42 strict non-matches differ from the row beside them.
 F. overlapB without codas the listener starts after the call, and what the raw response difference consists of.
 G. The strict contrast with both directions of an exchange resampled together.
 H. Double credits and eligible calls by date.
+I. Added after a second review: calls without a copy with both whales deep, by one definition on all ten same-day pairs.
 It reuses the loader, the matcher and build() of score.py, so it is not an independent recount.
 """
 import csv
@@ -280,6 +281,43 @@ def part_h(w):
     print(f"  {n} double credits are {n // 2} calls counted from both sides")
 
 
+def part_i(rows, dep, pairs):
+    print("\nI. One definition on all ten same-day pairs: a wearer coda not credited to both wearers, no other-voice row within 1 s")
+    print("   on the listener's tag, both whales at 5 m or deeper, at any eligibility step. A call counts once per listener's tag.")
+    print("  caller -> listener       calls  no copy  bouts   under 100 m  100 to 300 m  300 m or more   listener, m    nearest row, s   by step")
+    pool, after = [], Counter()
+    for p in pairs:
+        every = [r for r in walk(rows, dep, [p[:4]]) if r["why"] != "double"]
+        after.update(f"{r['X']} -> {r['Y']}" for r in every if not r["copy"] and (r["c"]["s"] >= len(dep[r["X"]]) / score.FS or r["arr"] >= r["off"]))
+        w = [r for r in every if r["dX"] >= score.DEPTH_GATE and r["dY"] >= score.DEPTH_GATE]
+        for X, Y in ((p[0], p[1]), (p[1], p[0])):
+            k = [r for r in w if r["X"] == X]
+            g = [r for r in k if not r["copy"]]
+            pool += g
+            if not g:
+                print(f"  {X} -> {Y}  {len(k):4d}  {0:6d}")
+                continue
+            d = np.array([abs(r["dX"] - r["dY"]) for r in g])
+            print(f"  {X} -> {Y}  {len(k):4d}  {len(g):6d}  {len({r['bout'] for r in g}):5d}  {np.sum(d < 100):10d}  {np.sum((d >= 100) & (d < 300)):11d}  {np.sum(d >= 300):12d}   "
+                  f"{span([r['dY'] for r in g]):>12s}  {span([r['near'] for r in g]):>15s}   {dict(Counter(r['why'] for r in g))}")
+    d = np.array([abs(r["dX"] - r["dY"]) for r in pool])
+    four = {q for p in PLANNED for q in [(p[0], p[1]), (p[1], p[0])]}
+    mine = np.array([(r["X"], r["Y"]) in four for r in pool])
+    for name, m in (("four planned pairs", mine), ("six other pairs", ~mine), ("all ten", mine | True)):
+        print(f"  {name:20s} {m.sum():4d} calls: under 100 m apart in depth {np.sum(m & (d < 100))}, 100 to 300 m {np.sum(m & (d >= 100) & (d < 300))}, 300 m or more {np.sum(m & (d >= 300))}")
+    print(f"  {len({(r['X'], r['c']['s']) for r in pool})} different calls, {len({(r['X'], r['Y'], r['bout']) for r in pool})} bouts by direction")
+    print(f"  with a listed coda on the listener's tag within 60 s: {sum(r['near'] <= 60 for r in pool)}, within 600 s: {sum(r['near'] <= 600 for r in pool)}")
+    print(f"  not counted, because one of the two tags had come off its whale (tools/s06.py): {dict(after)}")
+    print("  The calls under 100 m apart in depth, by bout")
+    by = defaultdict(list)
+    for r, x in zip(pool, d):
+        if x < 100:
+            by[(r["X"], r["Y"], r["bout"])].append((r, x))
+    for (X, Y, _), v in by.items():
+        print(f"    {X} -> {Y}: {len(v)} calls, listener at {span([r['dY'] for r, _ in v])} m, caller at {span([r['dX'] for r, _ in v])} m, depth gap {span([x for _, x in v])} m, "
+              f"nearest listed coda {min(r['near'] for r, _ in v):.1f} to {max(r['near'] for r, _ in v):.1f} s away, step {dict(Counter(r['why'] for r, _ in v))}")
+
+
 def main():
     csv_path, s06dir = sys.argv[1:3]
     score.check_hash(csv_path)
@@ -304,6 +342,7 @@ def main():
     data = part_f(rows, dep, w)
     part_g(rows, data)
     part_h(w)
+    part_i(rows, dep, PLANNED + extra)
 
 
 if __name__ == "__main__":
