@@ -1692,6 +1692,8 @@ histories, outcome and errors in the printed header order.
 
 ## Paired posture
 
+[Every proportional reduction](posture-fraction/README.md) on published and corrected posture, with independent optimization.
+
 [T-2027 result](../theories/failed/paired-posture.md) · [Plan](paired-posture-plan.md) · [Independent recording search](paired-posture-archive.md)
 
 Follow the [paired swing download](#paired-swing) into external D.
