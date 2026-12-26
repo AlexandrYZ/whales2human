@@ -5391,3 +5391,4 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-25 · [#2754](https://github.com/DenisSergeevitch/whales2human/pull/2754) · No discovery changed and the progress bar is unchanged. [Do singing fin whales time their notes to each other?](theories/failed/fin-duet.md): the planned test is undecided (the next note moves by up to 0.124 s, p .001, where 0.15 s was needed), and the cause of this small link is unknown. Another species, and nothing about sperm whales follows.
 
+2026-12-26 · @SeiOkami with Codex · [#3234](https://github.com/DenisSergeevitch/whales2human/pull/3234) · No discovery changed. [T-3234](experiments/recheck-adeon-new-track-directional-pace/README.md) had 3 paired encounters against 15 required, all with the real and false source predicting the same direction of regular-click pace change.
