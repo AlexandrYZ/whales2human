@@ -1,6 +1,6 @@
 """Looks made after the score of velocity.py, none of them planned. See plan.md.
 
-    python3 after.py > after.txt          ten minutes"""
+    python3 after.py > after.txt          ten minutes. With as-scored behind it, the looks at the first score"""
 import collections
 
 import numpy as np
@@ -54,7 +54,7 @@ def tagged(F):
             m = sum(2 for k in W2 for i, a in W2[k].items() if i in W2.get(k + 1, ()) and any(j in a["apart"] for j in W2[k]))
             if k2 == key and m:
                 u = U[key[0], key[2]]
-                ang = [q for k in W2 for i, a in W2[k].items() if i in W2.get(k + 1, ()) and any(j in a["apart"] for j in W2[k]) for q in W2[k + 1][i]["u"] @ u]
+                ang = [q for k in W2 for i, a in W2[k].items() if i in W2.get(k + 1, ()) and any(j in a["apart"] for j in W2[k]) for q in (W2[k + 1][i] if V.AS_SCORED else a)["u"] @ u]
                 X.append(np.column_stack([x[n:n + m], ang]))
                 D.append(d[n:n + m])
             n += m

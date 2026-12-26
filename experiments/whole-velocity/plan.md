@@ -63,3 +63,14 @@ HOLDS, narrowly: +0.79 (0.30 to 1.01, widened 0.01 to 1.15), and +0.77 (0.27 to 
 - Variances per axis: 0.25 m²/s² for the common velocity, 0.40 for a whale's difference from it, 0.10 for the change of one whale between windows.
 - A case weighs 1 / (error² + 0.35 m²/s²).
 - The units of the rule were station-days in UTC. **That was a mistake of the plan:** 10 and 11 September 2018 are one encounter. [With whole encounters](encounters.txt) the rule is not met.
+
+## The first score broke the plan twice
+
+Written on 26 December 2026, 14:14 UTC, before anything was scored again. @DenisSergeevitch [found both](https://github.com/DenisSergeevitch/whales2human/pull/3166#pullrequestreview-6514745428).
+
+1. **Who is a neighbour.** The plan says 12 degrees away or more and heard at the same time for 120 s or more. The program took the flag of [`heading.read`](../adeon/heading.py), which asks for 5 degrees and 20 s. Nothing stricter stood before it.
+2. **What is known at the time of the forecast.** The forecast is a velocity over the ground, and the program looked at it along the bearing of the *next* window, which is not known yet. It changes by up to 33 degrees.
+
+**Scored again once, with the rule and the measure above unchanged:** neighbours as the plan says, from both whole tracks of a recording, and every forecast seen along the bearing of the last window. The base is fitted on 2018-2019 in the same way. The verdict of the plan is the one that comes out of this. Beside it stand whole encounters and runs of dates as units, which were found to be the right ones after the first score. The first score stays on the page and can be made again with `python3 velocity.py test as-scored`.
+
+**What we know when we write this:** the first score, +0.79, its widened interval of 0.01 to 1.15, and that whole encounters do not show it. Fewer pairs can only make the interval wider, so NOT SHOWN is what we expect.
