@@ -4322,6 +4322,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-1767 · A late click before a pause](late-click/README.md)
 
+[T03 · Original versus substituted endings](id-bandnull-impostor.md) · [Two external donors matched in time](id-bandcopy-impostor.md) · [Focal balance](id-bandcopy-roleimp.md) · [Single-channel scoring](id-bandnull-monoimp.md) · [Donor pool](id-bandcopy-poolimp.md) · [Before mixing](id-bandnull-envelopeimp.md) · S07 and S19A with the pinned #3235 scorer.
+
 [T-2698 · The sound of 16 endings that W01 forecasts](ending-sound/README.md)
 
 [T-1829 · The beat of resting whales after they turn head up](heart-turn/README.md)
