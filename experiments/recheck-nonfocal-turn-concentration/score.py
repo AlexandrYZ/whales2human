@@ -4,7 +4,7 @@ from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 import csv
 from dataclasses import dataclass
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 import hashlib
 from importlib.util import module_from_spec, spec_from_file_location
 import io
@@ -72,11 +72,16 @@ def read_marks(path):
     with path.open(newline="", encoding="utf-8-sig") as source:
         for line, row in enumerate(csv.DictReader(source), 2):
             tag = row["Tag"][2:]
+            if tag[:3] not in {candidate[:3] for candidate in TAGS}:
+                continue
             t = Decimal(row["TsTo"])
-            count = int(row["nClicks"])
-            voice = int(row["Whale"])
-            focal = Decimal(row["Focal"])
-            role = 1 if focal == 0 and voice > 1 else 0 if focal == 1 and voice == 1 else None
+            count = int(row["nClicks"] or 0)
+            try:
+                voice = int(row["Whale"])
+                focal = Decimal(row["Focal"])
+                role = 1 if focal == 0 and voice > 1 else 0 if focal == 1 and voice == 1 else None
+            except (InvalidOperation, ValueError):
+                role = None
             clicks = [t]
             for k in range(1, min(count, 41)):
                 gap = Decimal(row[f"ICI{k}"] or 0)
