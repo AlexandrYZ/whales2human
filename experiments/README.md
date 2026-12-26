@@ -146,6 +146,8 @@ Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal op
 
 [T-3263 · Two March dates decide the opener test](opener-stability/README.md) · [Study](../theories/failed/opener-stability.md) · [Plan](opener-stability/plan.md) · [Bounds](opener-stability/arithmetic.md). Reconstruct 45 windows, compare 8,192 completions, remove dates from scoring and training, and verify the decision and mixture bounds with Lean.
 
+[T-3302 · Disjoint clicks in two conversations](../theories/current/disjoint-clicks.md) · [Replay](disjoint-clicks/README.md). Compare all three-series orderings on paired clicks and check local arrival differences.
+
 [T-3036 · Calls off Dominica, labelled as diving or not](dive-call-labels/README.md). Python only: `python3 -I experiments/dive-call-labels/check.py` recomputes the 1,156 tag labels and should print [check.txt](dive-call-labels/check.txt).
 
 [T-2846 · Watkins cross-pair ordinary track audit](watkins-track-crosscheck/README.md) · [Report](../theories/failed/watkins-track-crosscheck.md) · Full-match and [four-click prefix-only](watkins-track-crosscheck/README.md#four-click-prefix-follow-up) engineering gates failed on both main tapes; replay needs six pinned derived gzip tables only.
@@ -47567,6 +47569,31 @@ python3 calls.py pulses FOUND.csv LISTS test.csv 1
 python3 calls.py company FOUND2.csv 1 20190101 20201231 KEPT     # after the score
 ```
 
+## T-3312 Where are the whales that call
+
+[Plan](caller-place/plan.md) · [program](caller-place/callers.py), [ways of the sound](caller-place/paths.py) · [calls](caller-place/calls.csv) and [rows without clear pulses](caller-place/unproven.csv) · recorded [calls](caller-place/open.txt), [test](caller-place/test.txt), [rows of 2018](caller-place/early.txt), [after the score](caller-place/after.txt) · [result](../theories/current/caller-place.md).
+
+Python 3 with numpy, scipy and duckdb. `CLICKS` is a folder with `BLE2018-384.parquet`, `BLE2018-508.parquet` and `BLE2019-705.parquet` of [this release](https://github.com/lemonleks/whales2human/releases/tag/whale-minutes) and `blake-codas-clicks.parquet` of [this one](https://github.com/lemonleks/whales2human/releases/tag/coda-clicks-2), 222 MB. No sound is needed, each step takes some seconds.
+
+```sh
+cd experiments/caller-place
+M=../whale-minutes/minutes; TWO=BLE2018-384,BLE2019-705
+python3 callers.py copies CLICKS calls.csv $TWO open.csv            # these five steps, one after the other: open.txt
+python3 callers.py planted CLICKS calls.csv $TWO
+python3 callers.py heights $M calls.csv
+python3 callers.py apart $M calls.csv $TWO
+python3 callers.py score open.csv $M calls.csv | tail -2
+python3 callers.py copies CLICKS unproven.csv $TWO test.csv         # the test. It names 17 rows that are not in the tables
+python3 callers.py score test.csv $M unproven.csv                   # with the next line: test.txt
+python3 callers.py heights $M unproven.csv
+python3 callers.py copies CLICKS calls.csv BLE2018-508 early.csv
+python3 callers.py score early.csv $M calls.csv                     # early.txt
+python3 callers.py after test.csv open.csv unproven.csv calls.csv $M    # with the next line: after.txt
+python3 callers.py tags S19A.csv                                    # the retagged table of S19A, SHA-256 17b37605
+python3 callers.py near $M calls.csv $TWO,BLE2018-508 near.csv
+python3 figure.py                                                   # places.svg
+```
+
 ## Side by side, the 4 ms limit
 
 [Results](travel-time-limit/results.md) · [plan](travel-time-limit/plan.md) · [settled before scoring](travel-time-limit/before-scoring.md) · [outside programs](travel-time-limit/outside/) · [on the page](../theories/current/side-by-side.md#for-which-pushes-does-the-4-ms-limit-hold) · [#2549](https://github.com/DenisSergeevitch/whales2human/pull/2549). Which planted pushes the score of [Side by side](#side-by-side) misses if the sound takes extra time, or if only one whale pushes. Runs from this repository alone in about ten minutes with 8 processes, with the [commands and expected output](travel-time-limit/results.md#repeat-it) on the page.
@@ -49530,6 +49557,25 @@ python -I experiments/known-stop/recount.py "$D"
 
 Expect 24 links, 12 early vs 5527/693 and 1 late vs 16319/19320.
 Deep late ends give 0 vs 43/28 with A's other durations. No manual classification.
+
+## Stop schedules
+
+[T-1328 audit](stop-schedules/README.md) · [Plan and versions](stop-schedules/plan.md) · [Shuffles and all links](stop-schedules/output.txt) · [Exact check](stop-schedules/exact.txt).
+
+Set `D` to an external directory containing Marques and the field teams’ [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+`clall.txt` ([download](#depth-at-click-times)) and Wensveen et al.’s [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+[Supplementary_data.Rdata](https://github.com/PaulWens/sperm-whale-RL-v-Distance/blob/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata).
+Both programs verify the file hashes. Tested with Python 3.12.14, no manual scoring.
+
+```sh
+python3.12 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.2.6 rdata==0.11.2 pandas==2.2.3 xarray==2026.9.0
+"$D/env/bin/python" -I experiments/stop-schedules/audit.py "$D"
+"$D/env/bin/python" -I experiments/stop-schedules/check.py "$D"
+```
+
+Expect 24 links on 23 later runs, 3 endings before and 13 after, only 1 after the gap is knowable.
+Keeping A fixed and requiring B’s run to fit gives pooled and contrast p .029405 and .048370 in simulation, .029057 and .048302 by exact count.
 
 ## Silence or schedule
 
@@ -59732,6 +59778,10 @@ python3 -I experiments/recheck-joint-start-stage-local-density/check.py RETAG BO
 ```
 
 Expect 29 descent and 65 rest-stage pairs, 1.325748 local versus 2.463675 wide, and `primary | UNRESOLVED | 7 days | 6 blocks`. The checker repeats the primary result and bootstrap, and the scorer additionally prints the frozen sensitivity analyses. Add `--distance-bands` to either command for the post hoc replay. Both print five wide-shift rows, including `16 / 6.136369; 57 / 33.889725; 2.086219 [1.111495, 4.537332]` for 0.15–0.30 s.
+
+## T-3315 How many distinct answers can a form test use?
+
+[Decision](../theories/failed/choice-information.md) · [Plan](choice-information/plan.md) · [Reproduction and versions](choice-information/README.md) · [Odds proof](choice-information/bounds.md) · [Blind rechecks](choice-information/followup.md). The [count screen](choice-information/gate.py) accepts a single approved upper count without reading any forms. Numerical certificates run without field inputs. Rebuilding the schedules additionally needs S19A and S04.
 
 ## T-2806 Planted answers
 
