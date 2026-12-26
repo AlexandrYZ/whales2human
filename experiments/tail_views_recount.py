@@ -1,9 +1,19 @@
-"""Independent recount of tail_views.py (post hoc after review, 2026-12-25).
+"""Second program for the held counts of tail_views.py (post hoc, 2026-12-25).
 
-Separately written: pandas + numpy, different matching (Hungarian-free
-nearest-difference voting), same plan rules 1-8. Recomputes the held
-tallies, exact binomial bounds and the verdict, and counts held rows that
-sit outside every accepted sound-file pair.
+Separately written in pandas and numpy, but with the same rules 1-7 of the
+plan: the same shifts tried, tolerance, bins, tie rule, mutual-best links and
+caller-label join. It is a check of the code and not an independent method,
+and it repeats the label-join error described in theories/current/tail-views.md.
+
+It recomputes for the held dates: rows, accepted file pairs, N, T, H, NF, F,
+Nr, the two sign tests and the sample minimum. It adds exact binomial bounds
+(calls taken as independent) and the held rows outside every accepted file
+pair. It does not recompute the bootstrap bounds, calls with equal counts,
+interior differences, closeness of the marks, the coverage table or any
+development number, and it would not print a verdict above the minimum.
+
+Docstring corrected 2026-12-26; it said "Independent recount" and "different
+matching". The code is unchanged.
 
 python3 -I experiments/tail_views_recount.py S01.csv S19A.csv
 """
