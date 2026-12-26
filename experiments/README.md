@@ -49755,6 +49755,19 @@ python3 -m venv "$D/env"; P="$D/env/bin/python"; E=experiments/two-tags-one-whal
 
 Under a minute each and 1.3 GB of memory. Expect −2.50 s on 248a/b and +5.17 s on 250a/b. `recount.py` shares no code and gives −2.51 and +5.17. `after.py` was chosen after the score and `review.py` in review: the error alone gives the Dominica medians in .033% and .002% of draws with a constant of up to 2.50 s. The wearers come from the field report, by hand. No other manual step.
 
+## First click followers
+
+[T-1362 audit](../theories/current/first-click-cue.md#counting-each-possible-follower-once) · [Plan](first-click-followers/plan.md) · [Output](first-click-followers/output.txt)
+
+Use Python 3.12 and NumPy 2.3.5. Download clall.txt via Related Files in the [Marques supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd) to an external directory D. Both programs check the [S429C digest and release](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales). Local use only.
+
+```sh
+python3 -I experiments/first-click-followers/score.py "$D/clall.txt"
+python3 -I experiments/first-click-followers/check.py "$D/clall.txt"
+```
+
+Expect 14 early and 24 possible pairs, 22 distinct possible second starts, 14.934 shifted and 74 of 999 shifts at least as high. The second program also reports 20 single and two double credits.
+
 ## First click cue
 
 [Result](../theories/current/first-click-cue.md) · [Plan](first-click-cue/plan.md) · [Expected output](first-click-cue/output.txt).
