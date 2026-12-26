@@ -22036,6 +22036,8 @@ Expect **+0.56 (0.22 to 0.88), p .0005** from 77 pairs on 15 station-days ([outp
 
 Tables: [every direction](adeon/far-first-test.csv.gz), [rhythm of every whale](adeon/far-first-whales.csv), [click lags of every pair](adeon/far-first-ghosts.csv), [pairs at BLE in the same season](adeon/far-first-control.csv), [currents](adeon/far-current.csv) in cm/s, [files read](adeon/far-first-files.csv), [SHA-256 of the 36 recordings with a pair](adeon/far-first-sha256.csv).
 
+**Could a turning recorder do it?** Our recount of [#3294](https://github.com/DenisSergeevitch/whales2human/pull/3294), five minutes, from `experiments/adeon` with its [`stretches.csv`](https://raw.githubusercontent.com/sergey-nechaev/whales2human/6b429cd3216/experiments/recorder-turns/stretches.csv) (SHA-256 `3bd865f70509ad5f6f16506e7b2e662a891c42c1008f449db21848b9c2c26a9f`): `python3 turn_check.py stretches.csv` ([output](adeon/turn-check.txt)). With `small` after it, turns as small as whales allow at the Northeast Channel ([output](adeon/turn-small.txt)).
+
 **From the audio**, for each of the eight recorders. This streams about 225 GB in five hours on four cores:
 
 ```sh
@@ -57978,6 +57980,28 @@ python3 -I experiments/goose-answer/goose.py "$T" trial 400                     
 `goose.py` stops if the table differs. Expect in the first `MAIN` row `22 of 28 (79%), without 5 of 32 (16%) | VERDICT yes`, in the second `VERDICT undecided`. Fixed seeds, no manual step beyond the typed list of spellings.
 
 ## Accepted findings, again
+
+## The hour of the place
+
+[Page and commands](place-hour/README.md). Ten minutes with Python 3.11 and numpy, from the tables of tracks in `aeon` and `adeon`. `python3 hour.py score inside,south` in `experiments/place-hour` compares two whales of one recording with whales of other days at the same place and hour. Expect "more by +0.17 (-0.02 to +0.39)" and "undecided" ([output](place-hour/score.txt)).
+
+## Whales of other years at the same hour
+
+[Page](../discoveries/way-of-the-place.md), [plan](place-hour/plan-years.md). Whether whales of different years at Blake Escarpment go the same way at the same hour. From tables, no sound, Python 3.11 with numpy, five minutes:
+
+```sh
+cd experiments/place-hour
+python3 years.py count
+python3 years.py score
+python3 after-years.py
+python3 recount-years.py
+```
+
+`score` is the planned one. Expect "these strangers +0.004, widened -0.026 to +0.037" and "NOT THE MAIN CAUSE" ([output](place-hour/score-years.txt)). What follows "no vote" had none. `after-years.py` came after the score ([output](place-hour/after-years.txt)), and so did `recount-years.py`, which reads [`whale-minutes`](../tools/whale-minutes.md) instead ([output](place-hour/recount-years.txt)). `python3 years.py worlds 200` makes the whales with a habit, four minutes ([output](place-hour/worlds-years.txt)). `figure-years.py` draws the picture and needs matplotlib.
+
+**Four other places**, bearings only, [plan](place-hour/plan-elsewhere.md): whales of other deployments, `python3 elsewhere.py score`, one minute. Expect +0.052 and "UNDECIDED", +0.005 and "NOT THE MAIN CAUSE" ([output](place-hour/score-elsewhere-corrected.txt)). `score as-scored` gives the first score with +0.051, which took two deployments for one ([output](place-hour/score-elsewhere.txt)). `count` ([now](place-hour/count-elsewhere-corrected.txt), [then](place-hour/count-elsewhere.txt)) and `worlds 60` belong to the plan (four minutes, [output](place-hour/worlds-elsewhere.txt)), `after-elsewhere.py` came after the score ([output](place-hour/after-elsewhere.txt)), and so did `after-check.py`, which repeats what an independent check found ([output](place-hour/after-check.txt), one minute). `near-days.py` asks for days 3 to 15 apart at Blake Escarpment, as @solucas1 proposed ([output](place-hour/near-days.txt), seconds).
+
+[`ways.csv`](place-hour/ways.csv) has one row for each whale and recording: velocity towards east and north in m/s, its variances and covariance, compass bearing from the recorder, and which other whales are surely different ones. `python3 years.py table WINDOWS.csv.gz` makes it from the windows of [#3166](https://github.com/DenisSergeevitch/whales2human/pull/3166).
 
 ## Spoken ships
 
