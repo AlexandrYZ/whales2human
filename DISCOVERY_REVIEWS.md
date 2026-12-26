@@ -2609,6 +2609,9 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-21 in [#1018](https://github.com/DenisSergeevitch/whales2human/pull/1018). No discovery changed. The [T-39 deployment audit](theories/current/paired-records.md) found that 12 of 56 shared dive numbers fail a depth check. The inspected records add no independent recipient turn and do not change the existing scores or progress bar.*
 
+
+*Reviewed 2026-12-23 in [#2215](https://github.com/DenisSergeevitch/whales2human/pull/2215). No discovery changed. [T-2215](theories/failed/id-frontier.md) Omitting February 18 reduced both ceilings to 2 of 104.*
+
 *Reviewed 2026-12-21 in [#1025](https://github.com/DenisSergeevitch/whales2human/pull/1025). No discovery changed. [Interior order](theories/failed/inner-order.md) shows that two local joins can defeat full-pattern comparisons against an artificial alternative.*
 
 *Reviewed 2026-12-21 in [#1026](https://github.com/DenisSergeevitch/whales2human/pull/1026) (owner @Waland2). No discovery changed. The [fourth-click dialect update](theories/failed/clan-pause.md) raised movement forecast error on both EC1 samples. On the single EC2 date it lost to repeating recent movement. The [between-call test](theories/failed/clan-pause.md#does-a-change-between-calls-help) also failed. Seven more EC2 dates tested acoustic resemblance alone. No listener check passed.*
