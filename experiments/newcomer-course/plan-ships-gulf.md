@@ -92,6 +92,6 @@ Tables opened after the addition above was public (6377cb3221f, 10:51 UTC). The 
 | **Reading 2, as planned** | **94.5%**, passages drawn again 100% | | **A turn stays possible** |
 | Reading 2, more ships, no vote | 88.4% and 96.8% | | |
 
-- **Reading 1 went against what we expected.** Neighbouring stretches are not alike at 180 s, correlation -0.05, and alike at 360 s, +0.70 (0.28 to 0.90, 20 pairs) ([output](lasting.txt)).
+- **Reading 1 went against what we expected.** Neighbouring stretches are not alike at 180 s, correlation -0.05, and alike at 360 s, +0.70 (0.28 to 0.90, 20 pairs) ([output](lasting.txt)). Much of that is one passage at Wilkinson Basin, `20230610T062117Z`, [@sergey-nechaev found](https://github.com/DenisSergeevitch/whales2human/pull/3294#issuecomment-8092539824) later. Without it 8.2% is 5.2%, and drawn again 14.5% ([output](one-passage.txt)). The verdict stays.
 - What follows is done as fixed above: the README row of T-3175 says that a turning recorder would do the same at the seven places. The caveat on T-2233 stays, with these numbers.
 - **"The limit from the whales beside it",** the second addition: 0.19 holds for steady turns only, as Codex found before the score. The [page](../../discoveries/gulf-course.md#could-the-recorders-turn) has the wider check. Ships at 360 s do go on by more than +0.5, so by that addition reading 2 counts against the result in full.

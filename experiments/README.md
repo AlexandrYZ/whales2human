@@ -41762,6 +41762,7 @@ Expect `A TURN STAYS POSSIBLE` from the first, five minutes ([output](newcomer-c
 ```sh
 python3 ship_drift.py FOLDER plan.csv && python3 ships_gulf.py score plan.csv
 python3 ship_drift.py FOLDER/all more.csv && python3 ships_gulf.py score more.csv
+python3 one_passage.py more.csv
 python3 family.py times; python3 family.py; python3 family.py 30; python3 family.py 90 half
 python3 lasting.py more.csv
 ```
