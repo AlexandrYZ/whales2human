@@ -59648,6 +59648,21 @@ python3 -I experiments/file-tempo-contamination-audit/score.py "$D/S782M/data_Me
 python3 -I experiments/file-tempo-contamination-audit/check.py "$D/S782M/data_MedSpermWhales_AnalysedCodas.csv" --results experiments/file-tempo-contamination-audit/results.json
 ```
 
+## Pulse spacing or turn order on two tags
+
+[Result](../theories/current/tag-position-voice.md) · [plan](tag-position-voice/plan.md) · [programs, outputs and replay](tag-position-voice/README.md) · @aklto
+
+One file, the coda table of [S19A](../SOURCES.md#s19a-retagged-deployment), in `$D` outside the repository. A few seconds each, no manual step.
+
+```sh
+E=experiments/tag-position-voice; T="$D/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -I $E/score.py "$T" --same 0.5 --other 1.5 --detail
+python3 -I $E/posthoc.py "$T"
+python3 -I $E/recount_posthoc.py "$T"
+```
+
+Expect 20 cases, spacing 16, last readable caller 19 and `verdict: UNDECIDED (too few cases)`. After the score: 18 of 28 pairs of overlapping codas get the same place, 139 of 621 nearby pairs with one wearer label get different places, 55 of 285 readable targets have both earlier calls, and with exact limits there are 23 cases, still undecided.
+
 ## T-3271 · After a slow click on the way up, a male hunts more on its next deep dive
 
 [Page](../theories/failed/slow-click-next-dive.md) · [Plan](slow-click-rest/plan.md) · Programs: [rules and score](slow-click-rest/rest.py), [the one score](slow-click-rest/score.py), [second program](slow-click-rest/recount.py), [slow-click times for it](slow-click-rest/export.py); development only: [surface time](slow-click-rest/dev.py), [dive start](slow-click-rest/dev2.py), [next dive](slow-click-rest/dev3.py), [power](slow-click-rest/power.py); after review, post hoc: [gaps in the development data, power, sonar](slow-click-rest/after.py)
