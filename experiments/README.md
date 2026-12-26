@@ -50509,6 +50509,17 @@ The scorer checks all three SHA-256 values. Python 3.12, numpy 2.2.6, rdata 0.11
 
 Each takes under a minute. Expect 46 hunts, +0.33, p .1944 and `not supported`. The recount gives +0.3305.
 
+## Comparing buzzes within hunts
+
+[T-2061 follow-up](buzz-hunt-control/README.md) · [Plan](buzz-hunt-control/plan.md) · [Output](buzz-hunt-control/output.txt) · [Independent recount](buzz-hunt-control/check.txt)
+
+Place [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) `clall.txt` outside the repository in `$D`. Both scripts check the digest. Python 3.12 and NumPy 2.3.5. Expect 440 cases on two reused dates and +6.99, +3.86 and +6.38 m in the three selected directions after matching hunts and depth order.
+
+```sh
+python3 -I experiments/buzz-hunt-control/score.py "$D/clall.txt"
+python3 -I experiments/buzz-hunt-control/check.py "$D/clall.txt"
+```
+
 ## Towards a buzz
 
 [Result](../theories/failed/towards-buzz.md) · [Plan](towards-buzz/plan.md) · [Expected output](towards-buzz/output.txt).

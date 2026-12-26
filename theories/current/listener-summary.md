@@ -32,6 +32,8 @@
 | **makes slow clicks** (males) | hunt less in the next minute? | No average change, 1,047 cases | [T-2038](../../discoveries/slow-click-listeners.md) |
 | **any of nine cues** | shift by 10 m on average, when deep? | Excluded in 24 of 27 pairs of cue and move, in 16 if one limit must hold for all. Codas partly open. A single 10 m descent was planted for one cue only, a companion that starts to click again: found in 10 to 79 of 200 trials, and in 6 to 10 with nothing planted | [T-1667](listener-map.md), [T-1791](restart-dose.md) |
 
+**Buzz depth, 26 December 2026.** In the [within-hunt audit of T-2061](../../experiments/buzz-hunt-control/README.md), the three directions selected for apparent approaches kept +3.86 to +6.99 m at the same depth order. Matching hunt phase reduced all three. They share two recipients on two reused dates. The next test needs measured arrivals and the recipient's pursuit history.
+
 ## What does recur: companions hunt at the same times
 
 Most near companions hunt in the same minutes (+.39, [T-1351](hunt-together.md)) and often begin together. In 14 of 38 such starts the second whale had left the surface before either of the two clicked ([T-1362](first-click-cue.md)). The other 24 pairings give [22 distinct later starts against 14.93 shifted](first-click-cue.md#counting-each-possible-follower-once), an unresolved excess. Whales of one place and hour share [course, depth and pace](../../discoveries/shared-hour.md). So the others of an hour foretell a little of what one whale does, and no page shows that sound is the reason.
