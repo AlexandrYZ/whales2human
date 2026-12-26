@@ -59656,3 +59656,7 @@ python -I -B experiments/recheck-descent-pause-resumption/score.py /path/to/reta
 python -I -B experiments/recheck-descent-pause-resumption/check.py /path/to/retag.csv /path/to/S06
 ```
 
+## T-3234 · Newly detected regular-click tracks
+
+[Coverage, source links and replay](recheck-adeon-new-track-directional-pace/README.md). The minute-table control paired three scorable newcomers with a false source, below the planned minimum of 15 encounters.
+
