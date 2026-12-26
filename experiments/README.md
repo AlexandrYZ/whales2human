@@ -59357,6 +59357,13 @@ Expect `same file as in the plan`, then `near 0.332, far 0.126` with `VERDICT da
 
 **One line changed after the score.** A loop over a set ran in another order each time, so `score.txt` cannot be repeated to the last digit. The program now sorts it and gives `score_again.txt`, which differs by at most 0.003 in some ranges and one mean. `worlds.txt` was made before that change and was not run again.
 
+[File-tempo contamination, confidence, and dialect-LOO audit of T-1882](../theories/current/file-tempo-contamination-audit.md) · [Frozen plan](file-tempo-contamination-audit/plan.md) · [Scorer](file-tempo-contamination-audit/score.py) · [Independent check](file-tempo-contamination-audit/check.py) · [Report renderer](file-tempo-contamination-audit/render_report.py). External `S782M` CSV (`data_MedSpermWhales_AnalysedCodas.csv`, SHA-256 `67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71`). Python 3.11+ stdlib only:
+
+```sh
+python3 -I experiments/file-tempo-contamination-audit/score.py "$D/S782M/data_MedSpermWhales_AnalysedCodas.csv" --json-out experiments/file-tempo-contamination-audit/results.json
+python3 -I experiments/file-tempo-contamination-audit/check.py "$D/S782M/data_MedSpermWhales_AnalysedCodas.csv" --results experiments/file-tempo-contamination-audit/results.json
+```
+
 ## T-2850 Raw closing-gap scaling with disjoint opening tempo (`S782M` & `S03`)
 
 Pre-registered plan: [`experiments/opening-tempo-cross-ocean/plan.md`](opening-tempo-cross-ocean/plan.md) (frozen in `7729a61ef`). Report: [`theories/current/opening-tempo-cross-ocean.md`](../theories/current/opening-tempo-cross-ocean.md).
