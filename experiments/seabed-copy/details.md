@@ -14,11 +14,15 @@ The first count is the one of the plan, made with the programs as they were. "Ow
 
 *p is the share of tries in which chance does as well. Outputs: [first count](compare.txt) with its heights [as planned](forecast.txt) and [without the pulse](forecast_clean.txt), [slips mended](compare_mended.txt) with its heights [as planned](forecast_mended.txt) and [without the pulse](forecast_mended_clean.txt).*
 
+![Twelve places by the height of the copy in the first count. Pearl and Hermes B and Saipan, known as rock, stand on top. Kona is third but counts as sediment. Pearl and Hermes A and Wake, known as rock, stand among the mud of the Gulf](rank.png)
+
+*How to read it: the first count, one row for each place, the strongest copy on top. If the sound told the ground perfectly, all squares would stand above all dots. Three places are out of order. The lines are 90% ranges.*
+
 ## Two slips of ours, and what they change
 
 Both came to light through second readings by @GusevV1987. Neither has to do with whales or mud.
 
-1. **Where a minute begins.** Our reader begins each piece of sound up to half a second before the second asked for, mostly a quarter, and the minutes count from there. They got 11 steep samples at Kona where we had 12, and that led us to it ([comment](https://github.com/DenisSergeevitch/whales2human/pull/2959#issuecomment-8073887561)).
+1. **Where a minute begins.** Our reader begins each piece of sound up to half a second before the second asked for, mostly a quarter, and the minutes count from there. @GusevV1987 got 11 steep samples at Kona where we had 12, and that led us to it ([comment](https://github.com/DenisSergeevitch/whales2human/pull/2959#issuecomment-8073887561)).
 2. **How loud the noise is.** Our click finder adds up the energy of the sound with numbers of 32 bits. After a very loud moment a rounding error stays in the sum. Then the noise is read wrong, and with it how far each click stands out ([comment](https://github.com/DenisSergeevitch/whales2human/pull/2975#issuecomment-8074478069)).
 
 So we read all 189 recordings again ([exact_cut.py](exact_cut.py) mends the first slip, [mended_sum.py](mended_sum.py) the second) and changed nothing else.
@@ -47,6 +51,13 @@ So we read all 189 recordings again ([exact_cut.py](exact_cut.py) mends the firs
 *Outputs with the slips mended: [heights](forecast_mended.txt), [samples by group](places_mended.txt) with [their picture](places_mended.png), [own pulse](second_pulse_mended.txt), [turn-over](mud_mended.txt).*
 
 **The sections below keep the numbers of the first count.** Every control of theirs is made again with the slips mended, and each says the same: the [second program](second_program_mended.txt), the [copies laid in by hand](laid_in_mended.txt) and [their signs](signs_mended.txt), [where nothing can be](nothing_there_mended.txt), [one sound or more](one_or_two_mended.txt). Only the [layers below the sea floor](#the-mud-in-numbers) move.
+
+## The known ground
+
+The table of the twelve places is on the page, every source with its distance and depth in [ground.csv](ground.csv).
+
+- **Ship's sonar** ([spot.csv](spot.csv)) was looked at after the test and has no vote. It also covers Kauai, where two whales had said soft. There it says hard. So it agrees with the sound at two spots of four.
+- **The queries.** For the ten places that samples or photos decide the exact query is in [SSEAFLOOR](../../SOURCES.md#sseafloor-known-sea-floor-at-the-recorders). After the review of 25 December we ran these queries again and every count was the same. One name was wrong in our table: the second dredge at Pearl and Hermes B is `KK720702` station 10. It also brought up volcanic rock.
 
 ## Does a weak copy tell mud from rock?
 
