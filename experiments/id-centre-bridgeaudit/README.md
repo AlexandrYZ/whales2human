@@ -1,6 +1,6 @@
 # The paired dates retain one extra movement peak in 30 pairs
 
-[Plan a69983fbb](plan.md) · [Calculation](audit.py) · [Every group deletion](scores.csv)
+[Plan](plan.md) · [Calculation](audit.py) · [Every group deletion](scores.csv)
 
 The five dates in [#3241](https://github.com/DenisSergeevitch/whales2human/pull/3241)
 can reach **at most 30 of the 54 matched pairs** in
@@ -63,7 +63,7 @@ April 1 remain together, as do April 7 and 10. The CSV reports fractions,
 with omission codes YYDDD for the first day of each group. Blank means
 no omission. Contributions use the original denominator of nine groups.
 
-From repository root, with the original commit available, run
+From repository root, with upstream commit `134c8a46e` available (the two input files are byte-identical to the planned revision), run
 `python3 -IB experiments/id-centre-bridgeaudit/audit.py`. Standard output
 recreates the CSV. Standard error gives the subset count. The audit uses
 published aggregates by @weals-theater and @Shalimov04 only. Underlying

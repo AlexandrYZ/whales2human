@@ -5,7 +5,7 @@ import subprocess
 import sys
 from fractions import Fraction as F
 
-REV = "eb58b80ff0468d05e11dc1a7e3b1041e9df2ad85"
+REV = "134c8a46e5189ab56f957459d065f6b47d9ef5fd"
 
 
 def read(page):
