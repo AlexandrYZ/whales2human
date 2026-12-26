@@ -22,7 +22,7 @@ if __name__ == "__main__":
     rows = list(csv.DictReader(open(sys.argv[1])))
     for name, keep in (("all passages", rows), (f"without {LEFT_OUT}", [r for r in rows if r["recording"] != LEFT_OUT])):
         path = E.HERE / "stretches.tmp"
-        with open(path, "w", newline="") as f:
+        with open(path, "x", newline="") as f:                              # "x": stops if there is such a file, never overwrites one
             w = csv.DictWriter(f, rows[0])
             w.writeheader()
             w.writerows(keep)
