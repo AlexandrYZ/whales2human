@@ -469,7 +469,7 @@ def evaluate(audio, table, match=best_match, fit=fit_nuisance, decide=decisions)
                               for n, triplets in table.values()])) if table else None
 
     comparable = {regime: {rec: (summary[regime]["support"][rec], summary[regime]["by_rec"][rec])
-                           for rec in supported} for regime in ("masked", "clean")}
+                           for rec in sorted(supported)} for regime in ("masked", "clean")}
     summary["rates"] = {
         regime: {"recovery": [rate(table, m, 0) for m in range(2)],
                  "negative": [rate(table, m, 2) for m in range(2)]}
