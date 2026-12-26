@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Pre-registered scorer for W2-6: Usage frequency vs. within-type timing precision.
+"""Pre-registered scorer for T-3550: Usage frequency vs. within-type timing precision.
 
 Stdlib-only implementation following experiments/frequency-precision-law/plan.md
 (frozen at commit ab3f1f050). Evaluates 11 cohorts across 3 oceans:
   - S02: 7 Pacific clans (FP, PALI, PO, REG, RI, SH, SI)
   - S782M: 2 Mediterranean regions (BAL, HEL; clean codas)
   - S01: 2 Eastern Caribbean clans (EC1, EC2; mixed dates parsed, non-noise)
+
+With --added it writes only the analyses added after scoring. These need S02 and
+the per-type values in results.json. They never change results.json.
 """
 
 from __future__ import annotations
@@ -14,6 +17,7 @@ import argparse
 import csv
 import datetime
 import hashlib
+import itertools
 import json
 import math
 import os
@@ -148,7 +152,9 @@ def dedup_calls(
     return kept, n_dup
 
 
-def load_s02(path: pathlib.Path) -> tuple[list[dict[str, Any]], dict[str, int]]:
+def load_s02(
+    path: pathlib.Path, all_calls: list[dict[str, Any]] | None = None
+) -> tuple[list[dict[str, Any]], dict[str, int]]:
     stats = defaultdict(int)
     raw_calls: list[dict[str, Any]] = []
     with path.open("r", encoding="utf-8-sig", newline="") as f:
@@ -191,6 +197,8 @@ def load_s02(path: pathlib.Path) -> tuple[list[dict[str, Any]], dict[str, int]]:
                     "rel_icis": tuple(x / dur for x in icis),
                 }
             )
+    if all_calls is not None:
+        all_calls.extend(raw_calls)
     kept, n_dup = dedup_calls(raw_calls)
     stats["drop_near_dup"] = n_dup
     stats["kept_rows"] = len(kept)
@@ -424,6 +432,49 @@ def exact_binomial_two_sided(n_pos: int, n_neg: int) -> float:
     return min(1.0, 2.0 * tail)
 
 
+def type_metrics(
+    type_rows: list[dict[str, Any]], perm_seed: int
+) -> tuple[dict[str, Any], dict[str, list[float]]]:
+    """Correlations of one cohort and their 999 random shuffles."""
+    metrics: dict[str, Any] = {}
+    perm_draws: dict[str, list[float]] = {}
+    design, cov_names = build_design_matrix(
+        [float(r["nclicks"]) for r in type_rows],
+        [r["mean_ln_dur"] for r in type_rows],
+    )
+    for pred in ("ln_count", "date_prevalence"):
+        x = [r[pred] for r in type_rows]
+        for outcome in ("tempo_mad", "rhythm_l2"):
+            y = [r[outcome] for r in type_rows]
+            r_part = partial_r(x, y, design)
+            r_raw = pearson_r(x, y)
+            rho_raw = spearman_rho(x, y)
+            # Pre-compute y residuals once: they are the same for all random shuffles
+            ry = ols_residuals(y, design)
+            rng_perm = random.Random(perm_seed)
+            ge_count = 0
+            draws: list[float] = []
+            for _ in range(N_PERMS):
+                xp = x[:]
+                rng_perm.shuffle(xp)
+                rxp = ols_residuals(xp, design)
+                rp = pearson_r(rxp, ry)
+                draws.append(rp)
+                if abs(rp) >= abs(r_part) - 1e-15:
+                    ge_count += 1
+            p_perm = (1 + ge_count) / (N_PERMS + 1)
+            key = f"{pred}_vs_{outcome}"
+            metrics[key] = {
+                "r_partial": r_part,
+                "p_perm": p_perm,
+                "r_pearson": r_raw,
+                "rho_spearman": rho_raw,
+                "covariates": cov_names,
+            }
+            perm_draws[key] = draws
+    return metrics, perm_draws
+
+
 def analyze_cohort(
     cohort_id: str,
     cohort_idx: int,
@@ -502,42 +553,8 @@ def analyze_cohort(
     eligible_for_partial = len(type_rows) >= MIN_COHORT_TYPES
     metrics: dict[str, Any] = {}
     perm_draws: dict[str, list[float]] = {}
-
     if eligible_for_partial:
-        design, cov_names = build_design_matrix(
-            [float(r["nclicks"]) for r in type_rows],
-            [r["mean_ln_dur"] for r in type_rows],
-        )
-        for pred in ("ln_count", "date_prevalence"):
-            x = [r[pred] for r in type_rows]
-            for outcome in ("tempo_mad", "rhythm_l2"):
-                y = [r[outcome] for r in type_rows]
-                r_part = partial_r(x, y, design)
-                r_raw = pearson_r(x, y)
-                rho_raw = spearman_rho(x, y)
-                # Pre-compute y residuals once for fast exact permutation
-                ry = ols_residuals(y, design)
-                rng_perm = random.Random(BASE_SEED + cohort_idx)
-                ge_count = 0
-                draws: list[float] = []
-                for _ in range(N_PERMS):
-                    xp = x[:]
-                    rng_perm.shuffle(xp)
-                    rxp = ols_residuals(xp, design)
-                    rp = pearson_r(rxp, ry)
-                    draws.append(rp)
-                    if abs(rp) >= abs(r_part) - 1e-15:
-                        ge_count += 1
-                p_perm = (1 + ge_count) / (N_PERMS + 1)
-                key = f"{pred}_vs_{outcome}"
-                metrics[key] = {
-                    "r_partial": r_part,
-                    "p_perm": p_perm,
-                    "r_pearson": r_raw,
-                    "rho_spearman": rho_raw,
-                    "covariates": cov_names,
-                }
-                perm_draws[key] = draws
+        metrics, perm_draws = type_metrics(type_rows, BASE_SEED + cohort_idx)
 
     db_metrics: dict[str, Any] = {}
     db_perm_draws: dict[str, list[float]] = {}
@@ -676,9 +693,120 @@ def evaluate_verdict(
     return "NULL_OR_MIXED"
 
 
+MAIN_KEYS = (
+    "ln_count_vs_tempo_mad",
+    "ln_count_vs_rhythm_l2",
+    "date_prevalence_vs_tempo_mad",
+    "date_prevalence_vs_rhythm_l2",
+)
+# S02 recordings of these months are timed in steps of about 12.5 ms.
+COARSE_FIRST, COARSE_LAST = "1992-06-01", "1993-04-30"
+
+
+def in_coarse_window(date_iso: str) -> bool:
+    return COARSE_FIRST <= date_iso <= COARSE_LAST
+
+
+def synthesize_main(cohorts: list[dict[str, Any]]) -> dict[str, Any]:
+    cohort_ocean = {cid: oc for cid, _, oc, _ in COHORT_SPECS}
+    out: dict[str, Any] = {k: synthesize_cross_cohort(cohorts, cohort_ocean, k) for k in MAIN_KEYS}
+    for outcome in ("tempo_mad", "rhythm_l2"):
+        out[f"verdict_{outcome}"] = evaluate_verdict(
+            out[f"ln_count_vs_{outcome}"], out[f"date_prevalence_vs_{outcome}"]
+        )
+    return out
+
+
+def added_after_scoring(res: dict[str, Any], s02_path: pathlib.Path) -> dict[str, Any]:
+    """Analyses that are not in plan.md. S01 and S782M come from the per-type values in results.json."""
+
+    def from_types(types: list[dict[str, Any]], cid: str, seed: int) -> dict[str, Any]:
+        metrics, draws = type_metrics(types, seed)
+        return {"cohort_id": cid, "metrics": metrics, "_perm_draws": draws}
+
+    stored = {c["cohort_id"]: c["types"] for c in res["cohorts"]}
+    order = [cid for cid, _, _, _ in COHORT_SPECS]
+    published = [from_types(stored[cid], cid, BASE_SEED + i) for i, cid in enumerate(order)]
+    again = synthesize_main(published)
+    for key in MAIN_KEYS:
+        got, exp = again[key], res["cross_cohort"][key]
+        if any(abs(got[k] - exp[k]) > 1e-9 for k in ("mean_r_partial", "p_meta_perm_two_sided")):
+            raise SystemExit(f"per-type values do not give back the published {key}")
+
+    plan_seed = synthesize_main([from_types(stored[cid], cid, BASE_SEED) for cid in order])
+    leave_one_out = {
+        cid: synthesize_main([c for c in published if c["cohort_id"] != cid]) for cid in order
+    }
+
+    # S02 without the coarsely timed months. Cohorts without calls in them stay as published.
+    raw: list[dict[str, Any]] = []
+    kept, _ = load_s02(s02_path, raw)
+    fine: list[dict[str, Any]] = []
+    changed = {c["cohort"] for c in kept if in_coarse_window(c["date"])}
+    n_types = {}
+    for i, cid in enumerate(order):
+        if cid in changed:
+            calls = [c for c in kept if c["cohort"] == cid and not in_coarse_window(c["date"])]
+            res_c = analyze_cohort(cid, i, calls)
+            fine.append(res_c)
+            n_types[cid] = {"calls": len(calls), "types": res_c["n_types_eligible"]}
+        else:
+            fine.append(published[i])
+    without_coarse = synthesize_main(fine)
+    without_coarse["changed_cohorts"] = n_types
+    without_coarse["r_partial"] = {c["cohort_id"]: {k: c["metrics"][k]["r_partial"] for k in MAIN_KEYS} for c in fine}
+
+    gaps = [x * 1000 for c in raw if in_coarse_window(c["date"]) for x in c["icis"]]
+    other = [x * 1000 for c in raw if not in_coarse_window(c["date"]) for x in c["icis"]]
+
+    def on_step(ms: float) -> bool:
+        # A multiple of 12.5 ms, written as it is or rounded up to 5 ms (137.5 as 140).
+        return min(abs(ms - 12.5 * round(ms / 12.5)), abs(ms - 2.5 - 12.5 * round((ms - 2.5) / 12.5))) < 0.05
+
+    n_raw = sum(in_coarse_window(c["date"]) for c in raw)
+    n_kept = sum(in_coarse_window(c["date"]) for c in kept)
+    coarse = {
+        "first_date": COARSE_FIRST,
+        "last_date": COARSE_LAST,
+        "n_dates": len({c["date"] for c in kept if in_coarse_window(c["date"])}),
+        "n_kept": n_kept,
+        "n_near_equal_dropped": n_raw - n_kept,
+        "n_near_equal_dropped_all_s02": len(raw) - len(kept),
+        "share_gaps_on_steps": sum(map(on_step, gaps)) / len(gaps),
+        "share_gaps_on_steps_other_dates": sum(map(on_step, other)) / len(other),
+    }
+
+    # How far the seven Pacific clans share their types and the spread of these types
+    pac = {
+        cid: {(t["coda_type"], t["nclicks"]): t["rhythm_l2"] for t in types}
+        for cid, types in stored.items()
+        if cid.startswith("S02:")
+    }
+    rs = []
+    for a, b in itertools.combinations(pac, 2):
+        both = sorted(pac[a].keys() & pac[b].keys())
+        if len(both) >= 3:
+            rs.append(pearson_r([pac[a][k] for k in both], [pac[b][k] for k in both]))
+    shared = {
+        "units": sum(map(len, pac.values())),
+        "distinct_types": len(set().union(*pac.values())),
+        "clan_pairs": len(rs),
+        "mean_r_rhythm_spread": sum(rs) / len(rs),
+        "n_pairs_positive": sum(r > 0 for r in rs),
+    }
+    return {
+        "note": "Added after scoring. Not in plan.md. results.json is unchanged.",
+        "plan_seed": plan_seed,
+        "leave_one_cohort_out": leave_one_out,
+        "coarse_timing": coarse,
+        "without_coarse_timing": without_coarse,
+        "shared_pacific_types": shared,
+    }
+
+
 def main() -> None:
     inputs_root = pathlib.Path(os.environ.get("INPUTS_DIR", str(pathlib.Path.home() / "whales2human-inputs")))
-    parser = argparse.ArgumentParser(description="Score W2-6 frequency-precision law across 3 oceans.")
+    parser = argparse.ArgumentParser(description="Score T-3550 (frequency-precision law) across 3 oceans.")
     parser.add_argument(
         "--s02",
         type=pathlib.Path,
@@ -703,7 +831,22 @@ def main() -> None:
         default=pathlib.Path("experiments/frequency-precision-law/results.json"),
         help="Output JSON path",
     )
+    parser.add_argument(
+        "--added",
+        type=pathlib.Path,
+        help="Read results.json from here and write only the analyses added after scoring to --out",
+    )
     args = parser.parse_args()
+
+    if args.added:
+        if args.out.resolve() == args.added.resolve() or args.out.name == "results.json":
+            raise SystemExit("--added must not overwrite results.json: give another --out")
+        if sha256_file(args.s02) != EXPECTED_SHAS["S02"]:
+            raise SystemExit("SHA-256 mismatch for S02")
+        res = json.loads(args.added.read_text(encoding="utf-8"))
+        args.out.write_text(json.dumps(added_after_scoring(res, args.s02), indent=1) + "\n", encoding="utf-8")
+        print(f"Wrote {args.out}")
+        return
 
     paths = {"S02": args.s02, "S782M": args.s782m, "S01": args.s01}
     shas = {}
@@ -722,7 +865,6 @@ def main() -> None:
         calls_by_cohort[c["cohort"]].append(c)
 
     cohort_ocean = {cid: oc for cid, _, oc, _ in COHORT_SPECS}
-    cohort_source = {cid: sid for cid, sid, _, _ in COHORT_SPECS}
 
     cohort_results = []
     for idx, (cid, sid, ocean, label) in enumerate(COHORT_SPECS):

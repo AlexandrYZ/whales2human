@@ -1,9 +1,9 @@
-# Usage Frequency vs. Within-Type Timing Precision Across Three Oceans (`S02`, `S782M`, `S01`): `NULL_OR_MIXED`
+# T-3550 · Usage Frequency vs. Within-Type Timing Precision Across Three Oceans (`S02`, `S782M`, `S01`): `NULL_OR_MIXED`
 
 - **Status:** Pre-registered reanalysis of familiar coda catalogues ([S02](../../SOURCES.md#s02-pacific-codas), [S782M](../../SOURCES.md#s782m-mediterranean-dialects), [S01](../../SOURCES.md#s01-dominica-dialogues)) — **does not advance the translation progress bar**.
 - **Pre-registered plan:** [plan.md](plan.md) (frozen at commit `ab3f1f050` before any scoring code was written or executed).
 - **Summary note:** [theories/failed/frequency-precision-law.md](../../theories/failed/frequency-precision-law.md).
-- **Owner:** `@lebedevilya` with Antigravity · 2026-12-26.
+- **Owner:** `@lebedevilya` with an AI agent · 2026-12-26, corrected 2026-12-27.
 - **Verdict:** **`NULL_OR_MIXED`** (tempo spread `tempo_mad`: `NULL_OR_MIXED`; rhythm-shape spread `rhythm_l2`: `NULL_OR_MIXED`).
 
 ## Scientific Question
@@ -14,8 +14,9 @@ Does coda-type usage frequency (`ln_count` primary; `date_prevalence` secondary)
 
 Across `34,131` kept calls (`38,247` raw rows) and `262` eligible `(coda_type, nclicks)` units (`n >= 15`, out of `586` total) spanning all **11/11** cohorts, neither a universal motor-practice law nor a universal phonetic-reduction law passed the pre-registered criteria:
 
-1. **Total call count (`ln_count`, primary predictor)** showed a negative pooled partial correlation in both tempo (`mean r_partial = -0.2144`, median `-0.1512`, `9/11` cohorts negative, cross-cohort permutation `p_meta = 0.0080`) and rhythm shape (`mean r_partial = -0.3458`, median `-0.5325`, `8/11` cohorts negative, `p_meta = 0.0010`), with negative means in all 3 oceans and under date-balanced rarefaction (`k = 5` dates, 1 call/date: tempo `-0.3239`, `p_meta = 0.0010`; rhythm `-0.3705`, `p_meta = 0.0010`; both `9/11` negative). However, **exact two-sided sign consistency failed `< 0.05`** for both outcomes (`p_sign = 0.0654` for `9/11` tempo; `p_sign = 0.2266` for `8/11` rhythm; with 11 cohorts, 10/11 is required for exact two-sided `p < 0.05`). Well-sampled cohorts were positive or near zero: tempo positive in `S01:EC1`, `S782M:BAL`; rhythm positive in `S02:FP`, `S02:RI`, `S782M:BAL`.
-2. **Date prevalence (`date_prevalence`, pre-registered secondary predictor) failed completely and reversed sign for tempo:** tempo spread shifted to positive (`mean r_partial = +0.0622`, `7/11` positive, `p_sign = 0.5488`, `p_meta = 0.4070`, positive in all 3 oceans: Pacific `+0.0166`, Mediterranean `+0.1280`, Caribbean `+0.1562`), and rhythm-shape spread collapsed to null (`mean r_partial = -0.1165`, `6/11` negative, `p_sign = 1.0000`, `p_meta = 0.1240`).
+1. **Total call count (`ln_count`, primary predictor)** showed a negative pooled partial correlation in both tempo (`mean r_partial = -0.2144`, median `-0.1512`, `9/11` cohorts negative, cross-cohort permutation `p_meta = 0.0080`) and rhythm shape (`mean r_partial = -0.3458`, median `-0.5325`, `8/11` cohorts negative, `p_meta = 0.0010`), with negative means in all 3 oceans and under date-balanced rarefaction (`k = 5` dates, 1 call/date: tempo `-0.3239`, `p_meta = 0.0010`; rhythm `-0.3705`, `p_meta = 0.0010`; both `9/11` negative). Tempo is positive in `S01:EC1`, `S782M:BAL`. Rhythm is positive in `S02:FP`, `S02:RI`, `S782M:BAL`.
+2. **`date_prevalence` (secondary predictor) shows no detectable association:** tempo `+0.0622` (`7/11` cohorts positive, `p_sign = 0.5488`, `p_meta = 0.4070`), rhythm `-0.1165` (`6/11` negative, `p_sign = 1.0000`, `p_meta = 0.1240`).
+3. **Why the plan's rule is not met:** The plan asks for `p_sign < 0.05` and adds "at least 9/11 negative". These two do not agree: 9/11 gives `p_sign = 0.0654`, and only 10/11 gives less than 0.05 (`0.0117`). **Read as `p_sign < 0.05`,** both outcomes fail the sign condition: tempo has 9/11 (`0.0654`), rhythm 8/11 (`0.2266`). **Read as 9/11,** tempo passes every condition on `ln_count` and fails only because of `date_prevalence`, which had to be negative with `p_meta < 0.05` and is `+0.0622` (`p_meta = 0.4070`). Rhythm fails under both readings: it has only 8/11, and `date_prevalence` is negative but not below 0.05 (`-0.1165`, `p_meta = 0.1240`). The verdict is `NULL_OR_MIXED` under both readings.
 
 ### Cross-Cohort Synthesis
 
@@ -44,11 +45,88 @@ Across `34,131` kept calls (`38,247` raw rows) and `262` eligible `(coda_type, n
 | `S782M:BAL` | Mediterranean | 2,542 | 71 | 13 / 22 | `+0.1115` (`0.7660`) | `+0.1056` (`0.7600`) | `+0.2459` (`0.4730`) | `+0.1302` (`0.7140`) | `+0.1333` / `+0.1112` (13 types) |
 | `S782M:HEL` | Mediterranean | 2,233 | 41 | 20 / 37 | `-0.3959` (`0.1180`) | `-0.5325` (`0.0220`) | `+0.0101` (`0.9630`) | `-0.1232` (`0.6250`) | `-0.4240` / `-0.4482` (19 types) |
 
+### Correlations Without the Covariates
+
+The plan promised these. They were in [results.json](results.json) from the start but missing on this page until 2026-12-27. Each cell is Pearson `r` / Spearman `rho`, without control for `nclicks` and `mean_ln_dur`.
+
+| Cohort | `ln_count` tempo | `ln_count` rhythm | `date_prev` tempo | `date_prev` rhythm |
+| --- | ---: | ---: | ---: | ---: |
+| `S01:EC1` | `+0.2629` / `+0.1616` | `-0.0946` / `-0.1056` | `+0.4887` / `+0.4785` | `+0.3055` / `+0.4016` |
+| `S01:EC2` | `+0.3671` / `+0.5543` | `-0.5828` / `-0.8314` | `+0.5084` / `+0.4564` | `-0.7927` / `-0.7303` |
+| `S02:FP` | `-0.1494` / `-0.0333` | `-0.0211` / `+0.0190` | `+0.3456` / `+0.4821` | `+0.5011` / `+0.4981` |
+| `S02:PALI` | `-0.5511` / `-0.5668` | `-0.5373` / `-0.6212` | `-0.1928` / `-0.1418` | `-0.3329` / `-0.4145` |
+| `S02:PO` | `-0.7169` / `-0.7585` | `-0.4960` / `-0.5150` | `-0.5986` / `-0.7104` | `-0.4010` / `-0.3557` |
+| `S02:REG` | `-0.3274` / `-0.3105` | `-0.6641` / `-0.7149` | `-0.0776` / `-0.0267` | `-0.5548` / `-0.6562` |
+| `S02:RI` | `+0.0420` / `+0.0482` | `+0.1564` / `+0.1846` | `+0.2974` / `+0.2836` | `+0.3314` / `+0.3446` |
+| `S02:SH` | `-0.0854` / `-0.1533` | `-0.3176` / `-0.3111` | `+0.3282` / `+0.3123` | `+0.1402` / `+0.1894` |
+| `S02:SI` | `-0.2657` / `-0.0836` | `-0.2846` / `-0.2178` | `-0.1900` / `-0.1523` | `-0.2855` / `-0.3270` |
+| `S782M:BAL` | `-0.2748` / `-0.2637` | `-0.3239` / `-0.3571` | `-0.1907` / `-0.1928` | `-0.3107` / `-0.3416` |
+| `S782M:HEL` | `-0.1927` / `-0.2122` | `-0.2043` / `-0.2619` | `+0.0417` / `+0.1416` | `+0.0834` / `+0.0949` |
+| Mean | `-0.1719` / `-0.1471` | `-0.3063` / `-0.3393` | `+0.0691` / `+0.0846` | `-0.1196` / `-0.1179` |
+| Negative cohorts (sign `p`) | 8/11 (`0.2266`) / 8/11 (`0.2266`) | 10/11 (`0.0117`) / 9/11 (`0.0654`) | 5/11 (`1.0000`) / 5/11 (`1.0000`) | 6/11 (`1.0000`) / 6/11 (`1.0000`) |
+
+**The result depends on the covariates.** With Pearson `r`, `ln_count` and rhythm are negative in 10/11 cohorts (sign `p = 0.0117`), against 8/11 after adjustment. For tempo the sign changes in `S01:EC2` (`+0.3671` to `-0.4364`), `S02:RI` (`+0.0420` to `-0.0788`), `S782M:BAL` (`-0.2748` to `+0.1115`). The plan fixed the adjusted values as the test, so the verdict uses those.
+
+## Corrections and Departures From the Plan (2026-12-27)
+
+The plan stays as frozen. These points came from the review of [#3550](https://github.com/DenisSergeevitch/whales2human/pull/3550).
+
+1. **Sign condition.** "At least 9/11" and `p_sign < 0.05` in the plan do not agree. Point 3 of the summary gives both readings. The first version named only the sign test as the reason for the verdict.
+2. **Seeds of the shuffles.** The plan fixes `random.Random(20261226)` for every cohort. The program used `20261226` plus the place of the cohort in the table (0 to 10), and `20261226 + 100` plus that place for the date-balanced check. Both sets are below. No condition of the plan changes.
+
+   | Predictor -> Outcome | `p_meta`, published seeds | `p_meta`, seed of the plan |
+   | --- | ---: | ---: |
+   | `ln_count` -> `tempo_mad` | `0.0080` | `0.0050` |
+   | `ln_count` -> `rhythm_l2` | `0.0010` | `0.0010` |
+   | `date_prevalence` -> `tempo_mad` | `0.4070` | `0.4550` |
+   | `date_prevalence` -> `rhythm_l2` | `0.1240` | `0.1410` |
+
+   For the date-balanced check we cannot give the second value: it needs the `S01` file, which was not available for this correction.
+3. **Deleted sentence.** The first version said that well-sampled cohorts were positive or near zero. This is false: `S02:REG` has the most calls (8,017) and gives `-0.3262` for tempo and `-0.6634` for rhythm.
+4. **`date_prevalence`.** The first version said that it "failed completely and reversed sign" for tempo. The value is small and not separable from zero, so we now say that no association was detected.
+
+## Added After Scoring
+
+None of this was in the plan. The numbers are in [added.json](added.json). They do not change the verdict.
+
+### One Cohort Left Out
+
+| Left out | Tempo mean `r_partial` | Negative | `p_meta` | Rhythm mean `r_partial` | Negative | `p_meta` |
+| --- | ---: | :---: | ---: | ---: | :---: | ---: |
+| `S01:EC1` | `-0.2653` | 9/10 | `0.0040` | `-0.3698` | 7/10 | `0.0010` |
+| `S01:EC2` | `-0.1922` | 8/10 | `0.0170` | `-0.3070` | 7/10 | `0.0010` |
+| `S02:FP` | `-0.2280` | 8/10 | `0.0100` | `-0.3806` | 8/10 | `0.0010` |
+| `S02:PALI` | `-0.1791` | 8/10 | `0.0290` | `-0.3211` | 7/10 | `0.0010` |
+| `S02:PO` | `-0.1630` | 8/10 | `0.0520` | `-0.3212` | 7/10 | `0.0010` |
+| `S02:REG` | `-0.2032` | 8/10 | `0.0160` | `-0.3141` | 7/10 | `0.0010` |
+| `S02:RI` | `-0.2279` | 8/10 | `0.0070` | `-0.3876` | 8/10 | `0.0010` |
+| `S02:SH` | `-0.2355` | 8/10 | `0.0070` | `-0.3629` | 7/10 | `0.0010` |
+| `S02:SI` | `-0.2207` | 8/10 | `0.0110` | `-0.3218` | 7/10 | `0.0010` |
+| `S782M:BAL` | `-0.2470` | 9/10 | `0.0030` | `-0.3910` | 8/10 | `0.0010` |
+| `S782M:HEL` | `-0.1962` | 8/10 | `0.0190` | `-0.3272` | 7/10 | `0.0010` |
+
+The tempo result leans on one clan: without `S02:PO` the mean goes from `-0.2144` to `-0.1630` and `p_meta` from `0.0080` to `0.0520`. The rhythm result does not depend on one cohort. Without `S02:FP`, `date_prevalence` and rhythm reach `-0.1760` (`p_meta = 0.0330`). With `p_sign < 0.05` as the sign condition, the verdict is `NULL_OR_MIXED` in all 11 cases.
+
+### Pacific Recordings With Coarse Timing
+
+The `S02` calls of June 1992 to April 1993 (22 dates) are timed in steps of about 12.5 ms, written to 5 ms (noted in [#3399](https://github.com/DenisSergeevitch/whales2human/pull/3399)): 82% of their gaps are on these steps, against 6% on other dates. Such steps make different calls look equal. The 2 ms rule dropped 684 of 2,617 calls there (26%), and 376 of 20,129 on other dates (1.9%). The steps can also change the measured spread.
+
+Without these months, five Pacific clans change (`S02:FP`, `S02:PALI`, `S02:PO`, `S02:SH`, `S02:SI`). All 11 cohorts stay eligible:
+
+| Predictor -> Outcome | Mean `r_partial`, all dates | Mean `r_partial`, without | Negative, without | `p_meta`, without |
+| --- | ---: | ---: | :---: | ---: |
+| `ln_count` -> `tempo_mad` | `-0.2144` | `-0.2650` | 9/11 | `0.0020` |
+| `ln_count` -> `rhythm_l2` | `-0.3458` | `-0.3883` | 9/11 | `0.0010` |
+| `date_prevalence` -> `tempo_mad` | `+0.0622` | `+0.0156` | 5/11 | `0.8350` |
+| `date_prevalence` -> `rhythm_l2` | `-0.1165` | `-0.1158` | 6/11 | `0.1420` |
+
+So the coarse timing does not create the negative `ln_count` result. `date_prevalence` still shows no detectable association, so the verdict is `NULL_OR_MIXED` under both readings of the sign condition.
+
 ## Input Hygiene & Exclusions
 
-The pre-registered `<= 2 ms` within-`(date, cohort, nclicks)` deduplication step automatically removes exact and near-duplicate rows across all three catalogues (including the `103` dropped near/exact-duplicate rows in `S782M`, which subsumes the 19 known exact-duplicate Balearic rows).
+The planned `<= 2 ms` step drops a row when all its gaps are within 2 ms of an earlier row of the same date, cohort and click count. These are near-equal rows, not proven copies. In `S02`, 684 of the 1,060 dropped rows are from the months with coarse timing (see above). The `103` near-equal rows dropped in `S782M` include the 19 known exact copies of Balearic rows.
 
-| Source | File | SHA-256 (prefix) | Raw rows | Dropped (cohort/contam) | Dropped (type/noise) | Dropped (date/ICI) | Dropped (`<=2ms` dup) | Kept calls |
+| Source | File | SHA-256 (prefix) | Raw rows | Dropped (cohort/contam) | Dropped (type/noise) | Dropped (date/ICI) | Dropped (`<=2ms` near-equal) | Kept calls |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `S02` | `pacific_coda_data.csv` | `96bbf264286e...` | 24,237 | 682 | 726 | 83 | 1,060 | 21,686 |
 | `S782M` | `data_MedSpermWhales_AnalysedCodas.csv` | `67148f6eed6d...` | 5,291 | 412 | 0 | 1 | 103 | 4,775 |
@@ -56,11 +134,12 @@ The pre-registered `<= 2 ms` within-`(date, cohort, nclicks)` deduplication step
 
 ## Honest Limitations, Competing Explanations & Caveats
 
-1. **Divergence between total count (`ln_count`) and cross-day prevalence (`date_prevalence`):** Types observed across many dates accumulate cross-day, cross-unit, and contextual tempo variation (pushing `date_prevalence` vs. `tempo_mad` slightly positive in all 3 oceans, `mean r_partial = +0.0622`), whereas types with high total call count (`ln_count`) show tighter rarefied rhythm and tempo scatter even under date-balanced rarefaction (`k = 5` dates: `-0.3239` tempo, `-0.3705` rhythm).
+1. **`ln_count` and `date_prevalence` do not agree:** we do not know why. One guess is that types heard on many dates mix more days, groups and situations, which widens their tempo. We did not test this, and `date_prevalence` itself shows no detectable association (tempo `+0.0622`, `p_meta = 0.4070`).
 2. **Coda-type clustering circularity caveat (strongest competing explanation):** Coda-type labels in `S02`, `S782M`, and `S01` are outputs of ICI clustering/classification pipelines. High-count canonical archetypes sit at dense cluster cores, while rare types (`n = 15–30`) can act as residual or stray bins that inflate rare-type spread without reflecting biological motor practice. Because `ln_count` is directly tied to cluster size, catalogue-defined types cannot separate motor practice from clustering geometry.
-3. **Substantial per-ocean and per-clan heterogeneity:** Even within `ln_count`, individual cohorts diverge sharply — `S01:EC1` (`+0.2950` tempo) and `S782M:BAL` (`+0.1115` tempo, `+0.1056` rhythm) trend positive, while `S02:PALI`, `S02:PO`, `S02:REG`, `S02:SI`, and `S782M:HEL` drive the negative pooled average. A single universal cross-ocean law does not describe all cohorts.
+3. **Substantial per-ocean and per-clan heterogeneity:** Even within `ln_count`, individual cohorts diverge sharply — `S01:EC1` (`+0.2950` tempo) and `S782M:BAL` (`+0.1115` tempo, `+0.1056` rhythm) trend positive, while `S01:EC2`, `S02:PALI`, `S02:PO`, `S02:REG`, `S02:SI`, and `S782M:HEL` drive the negative pooled average. A single universal cross-ocean law does not describe all cohorts.
 4. **Reanalysis of familiar catalogues:** This study reanalyzes existing catalogues (`S02`, `S782M`, `S01`) and therefore does not provide independent biological replication or advance the translation progress bar.
-5. **Next step:** Test cluster-free local acoustic-neighbourhood density (e.g., k-NN dispersion in relative-ICI space without discrete coda-type labels) and individual-caller longitudinal recordings to separate clustering-boundary artifacts from genuine within-caller motor precision.
+5. **The 11 cohorts are not 11 independent groups:** 7 of them come from one catalogue (`S02`) with shared type definitions. Its 199 units are only 91 different types. For types that two clans share, the rhythm spread goes together between the clans (mean `r = 0.62` over 21 pairs of clans, added after scoring). The clans were also named from their codas ([T-2419](../../theories/current/clan-name-leak.md)). So the sign test and `p_meta` look more certain than they are.
+6. **Next step:** Test cluster-free local acoustic-neighbourhood density (e.g., k-NN dispersion in relative-ICI space without discrete coda-type labels) and individual-caller longitudinal recordings to separate clustering-boundary artifacts from genuine within-caller motor precision.
 
 ## Reproduce & Verify
 
@@ -78,6 +157,14 @@ python3 -I experiments/frequency-precision-law/check.py \
   --s782m "$INPUTS_DIR/S782M/data_MedSpermWhales_AnalysedCodas.csv" \
   --s01 "$INPUTS_DIR/S01/DominicaCodas.csv" \
   --results experiments/frequency-precision-law/results.json
+
+# analyses added after scoring: needs only S02 and results.json
+python3 -I experiments/frequency-precision-law/score.py --s02 "$INPUTS_DIR/S02/pacific_coda_data.csv" \
+  --added experiments/frequency-precision-law/results.json --out experiments/frequency-precision-law/added.json
 ```
 
-Expected verifier output: `CHECK PASS` (independent Gram-Schmidt verifier with zero imports from `score.py`). Regenerate this report and the concise theory note from [results.json](results.json) with `python3 -I experiments/frequency-precision-law/render_report.py`.
+Expected verifier output: `CHECK PASS`. [check.py](check.py) imports nothing from `score.py`. It recomputes the planned numbers and derives the verdicts from them. It does not check [added.json](added.json).
+
+**The changed `check.py` has not been run end to end.** The first version only compared the verdict with a fixed text. It was corrected on 2026-12-27 without the `S01` file. With `--without-s01` it recomputes `S02` and `S782M` from the files, takes the `S01` values from `results.json`, does not check the date-balanced `p_meta`, and gives `PARTIAL CHECK PASS`. The full path passed only on a test table in the `S01` format made from `S02` rows. Please run it once with the real file.
+
+Regenerate this report and the short theory note from [results.json](results.json) and [added.json](added.json) with `python3 -I experiments/frequency-precision-law/render_report.py`.

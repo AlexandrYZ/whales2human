@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Programmatically render experiments/frequency-precision-law/report.md and
-theories/failed/frequency-precision-law.md directly from results.json."""
+theories/failed/frequency-precision-law.md directly from results.json (planned
+analyses) and added.json (analyses added after scoring)."""
 
 from __future__ import annotations
 
 import json
+import math
 import pathlib
 
 
@@ -28,7 +30,63 @@ def synth_row(label: str, s: dict) -> str:
     )
 
 
-def build_experiment_report(data: dict) -> str:
+def names(cids: list[str]) -> str:
+    return ", ".join(f"`{c}`" for c in cids)
+
+
+def positive(cohorts: list[dict], key: str) -> list[str]:
+    return [c["cohort_id"] for c in cohorts if c["metrics"][key]["r_partial"] > 0]
+
+
+def sign_p(n_neg: int, n: int) -> float:
+    k = min(n_neg, n - n_neg)
+    return min(1.0, 2.0 * sum(math.comb(n, i) for i in range(k + 1)) * 0.5**n)
+
+
+def why_not(data: dict) -> str:
+    """The conditions of the plan that failed, under both readings of the sign condition."""
+    lt = data["cross_cohort"]["ln_count_vs_tempo_mad"]
+    lr = data["cross_cohort"]["ln_count_vs_rhythm_l2"]
+    dt = data["cross_cohort"]["date_prevalence_vs_tempo_mad"]
+    dr = data["cross_cohort"]["date_prevalence_vs_rhythm_l2"]
+    return (
+        f"The plan asks for `p_sign < 0.05` and adds \"at least 9/11 negative\". These two do not agree: "
+        f"9/11 gives `p_sign = {fmt_p(sign_p(9, 11))}`, and only 10/11 gives less than 0.05 (`{fmt_p(sign_p(10, 11))}`). "
+        f"**Read as `p_sign < 0.05`,** both outcomes fail the sign condition: tempo has {lt['n_negative']}/11 "
+        f"(`{fmt_p(lt['p_sign_two_sided'])}`), rhythm {lr['n_negative']}/11 (`{fmt_p(lr['p_sign_two_sided'])}`). "
+        f"**Read as 9/11,** tempo passes every condition on `ln_count` and fails only because of `date_prevalence`, "
+        f"which had to be negative with `p_meta < 0.05` and is `{fmt_r(dt['mean_r_partial'])}` "
+        f"(`p_meta = {fmt_p(dt['p_meta_perm_two_sided'])}`). Rhythm fails under both readings: it has only {lr['n_negative']}/11, "
+        f"and `date_prevalence` is negative but not below 0.05 (`{fmt_r(dr['mean_r_partial'])}`, "
+        f"`p_meta = {fmt_p(dr['p_meta_perm_two_sided'])}`). The verdict is `NULL_OR_MIXED` under both readings."
+    )
+
+
+def unadjusted_lines(cohorts: list[dict]) -> list[str]:
+    keys = [f"{p}_vs_{o}" for p in ("ln_count", "date_prevalence") for o in ("tempo_mad", "rhythm_l2")]
+    lines = [
+        "| Cohort | `ln_count` tempo | `ln_count` rhythm | `date_prev` tempo | `date_prev` rhythm |",
+        "| --- | ---: | ---: | ---: | ---: |",
+    ]
+    for c in cohorts:
+        cells = [f"`{fmt_r(c['metrics'][k]['r_pearson'])}` / `{fmt_r(c['metrics'][k]['rho_spearman'])}`" for k in keys]
+        lines.append(f"| `{c['cohort_id']}` | " + " | ".join(cells) + " |")
+    for label, f in (("Mean", "mean"), ("Negative cohorts (sign `p`)", "neg")):
+        cells = []
+        for k in keys:
+            part = []
+            for field in ("r_pearson", "rho_spearman"):
+                vals = [c["metrics"][k][field] for c in cohorts]
+                n_neg = sum(v < 0 for v in vals)
+                part.append(
+                    f"`{fmt_r(sum(vals) / len(vals))}`" if f == "mean" else f"{n_neg}/{len(vals)} (`{fmt_p(sign_p(n_neg, len(vals)))}`)"
+                )
+            cells.append(" / ".join(part))
+        lines.append(f"| {label} | " + " | ".join(cells) + " |")
+    return lines
+
+
+def build_experiment_report(data: dict, added: dict) -> str:
     inputs = data["inputs"]
     cross = data["cross_cohort"]
     db_cross = data["date_balanced_cross_cohort"]
@@ -47,13 +105,13 @@ def build_experiment_report(data: dict) -> str:
     dbt = db_cross["ln_count_vs_tempo_mad"]
     dbr = db_cross["ln_count_vs_rhythm_l2"]
 
-    pos_tempo = [c["cohort_id"] for c in cohorts if c["metrics"]["ln_count_vs_tempo_mad"]["r_partial"] > 0]
-    pos_rhythm = [c["cohort_id"] for c in cohorts if c["metrics"]["ln_count_vs_rhythm_l2"]["r_partial"] > 0]
+    pos_tempo = positive(cohorts, "ln_count_vs_tempo_mad")
+    pos_rhythm = positive(cohorts, "ln_count_vs_rhythm_l2")
     s782m_dups = inputs["S782M"]["hygiene"].get("drop_near_dup", 0)
 
     lines: list[str] = []
     lines.append(
-        "# Usage Frequency vs. Within-Type Timing Precision Across Three Oceans (`S02`, `S782M`, `S01`): `NULL_OR_MIXED`"
+        "# T-3550 · Usage Frequency vs. Within-Type Timing Precision Across Three Oceans (`S02`, `S782M`, `S01`): `NULL_OR_MIXED`"
     )
     lines.append("")
     lines.append(
@@ -66,7 +124,7 @@ def build_experiment_report(data: dict) -> str:
         f"- **Pre-registered plan:** [plan.md](plan.md) (frozen at commit `{data['plan_commit']}` before any scoring code was written or executed)."
     )
     lines.append("- **Summary note:** [theories/failed/frequency-precision-law.md](../../theories/failed/frequency-precision-law.md).")
-    lines.append("- **Owner:** `@lebedevilya` with Antigravity · 2026-12-26.")
+    lines.append("- **Owner:** `@lebedevilya` with an AI agent · 2026-12-26, corrected 2026-12-27.")
     lines.append(
         f"- **Verdict:** **`{verdicts['overall']}`** "
         f"(tempo spread `tempo_mad`: `{verdicts['tempo_mad']}`; "
@@ -104,23 +162,16 @@ def build_experiment_report(data: dict) -> str:
         f"tempo `{fmt_r(dbt['mean_r_partial'])}`, `p_meta = {fmt_p(dbt['p_meta_perm_two_sided'])}`; "
         f"rhythm `{fmt_r(dbr['mean_r_partial'])}`, `p_meta = {fmt_p(dbr['p_meta_perm_two_sided'])}`; "
         f"both `{dbt['n_negative']}/{dbt['n_cohorts']}` negative). "
-        f"However, **exact two-sided sign consistency failed `< 0.05`** for both outcomes "
-        f"(`p_sign = {fmt_p(lt['p_sign_two_sided'])}` for `{lt['n_negative']}/{lt['n_cohorts']}` tempo; "
-        f"`p_sign = {fmt_p(lr['p_sign_two_sided'])}` for `{lr['n_negative']}/{lr['n_cohorts']}` rhythm; "
-        f"with 11 cohorts, 10/11 is required for exact two-sided `p < 0.05`). "
-        f"Well-sampled cohorts were positive or near zero: tempo positive in {', '.join(f'`{c}`' for c in pos_tempo)}; "
-        f"rhythm positive in {', '.join(f'`{c}`' for c in pos_rhythm)}."
+        f"Tempo is positive in {names(pos_tempo)}. Rhythm is positive in {names(pos_rhythm)}."
     )
     lines.append(
-        f"2. **Date prevalence (`date_prevalence`, pre-registered secondary predictor) failed completely and reversed sign for tempo:** "
-        f"tempo spread shifted to positive (`mean r_partial = {fmt_r(dt['mean_r_partial'])}`, "
-        f"`{dt['n_positive']}/{dt['n_cohorts']}` positive, `p_sign = {fmt_p(dt['p_sign_two_sided'])}`, "
-        f"`p_meta = {fmt_p(dt['p_meta_perm_two_sided'])}`, positive in all 3 oceans: "
-        f"Pacific `{fmt_r(dt['ocean_means']['Pacific'])}`, Mediterranean `{fmt_r(dt['ocean_means']['Mediterranean'])}`, "
-        f"Caribbean `{fmt_r(dt['ocean_means']['Caribbean'])}`), and rhythm-shape spread collapsed to null "
-        f"(`mean r_partial = {fmt_r(dr['mean_r_partial'])}`, `{dr['n_negative']}/{dr['n_cohorts']}` negative, "
+        f"2. **`date_prevalence` (secondary predictor) shows no detectable association:** "
+        f"tempo `{fmt_r(dt['mean_r_partial'])}` (`{dt['n_positive']}/{dt['n_cohorts']}` cohorts positive, "
+        f"`p_sign = {fmt_p(dt['p_sign_two_sided'])}`, `p_meta = {fmt_p(dt['p_meta_perm_two_sided'])}`), "
+        f"rhythm `{fmt_r(dr['mean_r_partial'])}` (`{dr['n_negative']}/{dr['n_cohorts']}` negative, "
         f"`p_sign = {fmt_p(dr['p_sign_two_sided'])}`, `p_meta = {fmt_p(dr['p_meta_perm_two_sided'])}`)."
     )
+    lines.append(f"3. **Why the plan's rule is not met:** {why_not(data)}")
     lines.append("")
     lines.append("### Cross-Cohort Synthesis")
     lines.append("")
@@ -156,15 +207,140 @@ def build_experiment_report(data: dict) -> str:
         )
     lines.append("")
 
+    ps = added["plan_seed"]
+    loo = added["leave_one_cohort_out"]
+    co = added["coarse_timing"]
+    wc = added["without_coarse_timing"]
+    sh = added["shared_pacific_types"]
+    by_id = {c["cohort_id"]: c for c in cohorts}
+
+    lines.append("### Correlations Without the Covariates")
+    lines.append("")
+    lines.append(
+        "The plan promised these. They were in [results.json](results.json) from the start but missing on this page until 2026-12-27. "
+        "Each cell is Pearson `r` / Spearman `rho`, without control for `nclicks` and `mean_ln_dur`."
+    )
+    lines.append("")
+    lines.extend(unadjusted_lines(cohorts))
+    lines.append("")
+    flips = [
+        c for c in cohorts
+        if c["metrics"]["ln_count_vs_tempo_mad"]["r_partial"] * c["metrics"]["ln_count_vs_tempo_mad"]["r_pearson"] < 0
+    ]
+    n_raw_neg = sum(c["metrics"]["ln_count_vs_rhythm_l2"]["r_pearson"] < 0 for c in cohorts)
+    lines.append(
+        f"**The result depends on the covariates.** With Pearson `r`, `ln_count` and rhythm are negative in {n_raw_neg}/11 cohorts "
+        f"(sign `p = {fmt_p(sign_p(n_raw_neg, 11))}`), against {lr['n_negative']}/11 after adjustment. For tempo the sign changes in "
+        + ", ".join(
+            f"`{c['cohort_id']}` (`{fmt_r(c['metrics']['ln_count_vs_tempo_mad']['r_pearson'])}` to "
+            f"`{fmt_r(c['metrics']['ln_count_vs_tempo_mad']['r_partial'])}`)"
+            for c in flips
+        )
+        + ". The plan fixed the adjusted values as the test, so the verdict uses those."
+    )
+    lines.append("")
+
+    lines.append("## Corrections and Departures From the Plan (2026-12-27)")
+    lines.append("")
+    lines.append("The plan stays as frozen. These points came from the review of [#3550](https://github.com/DenisSergeevitch/whales2human/pull/3550).")
+    lines.append("")
+    lines.append(
+        "1. **Sign condition.** \"At least 9/11\" and `p_sign < 0.05` in the plan do not agree. Point 3 of the summary gives both readings. "
+        "The first version named only the sign test as the reason for the verdict."
+    )
+    lines.append(
+        "2. **Seeds of the shuffles.** The plan fixes `random.Random(20261226)` for every cohort. The program used `20261226` plus the place "
+        "of the cohort in the table (0 to 10), and `20261226 + 100` plus that place for the date-balanced check. "
+        "Both sets are below. No condition of the plan changes."
+    )
+    lines.append("")
+    lines.append("   | Predictor -> Outcome | `p_meta`, published seeds | `p_meta`, seed of the plan |")
+    lines.append("   | --- | ---: | ---: |")
+    for key, s in cross.items():
+        lines.append(
+            f"   | `{key.replace('_vs_', '` -> `')}` | `{fmt_p(s['p_meta_perm_two_sided'])}` | `{fmt_p(ps[key]['p_meta_perm_two_sided'])}` |"
+        )
+    lines.append("")
+    lines.append(
+        "   For the date-balanced check we cannot give the second value: it needs the `S01` file, which was not available for this correction."
+    )
+    reg = by_id["S02:REG"]
+    lines.append(
+        f"3. **Deleted sentence.** The first version said that well-sampled cohorts were positive or near zero. This is false: `S02:REG` has the most calls "
+        f"({reg['n_calls_kept']:,}) and gives `{fmt_r(reg['metrics']['ln_count_vs_tempo_mad']['r_partial'])}` for tempo and "
+        f"`{fmt_r(reg['metrics']['ln_count_vs_rhythm_l2']['r_partial'])}` for rhythm."
+    )
+    lines.append(
+        "4. **`date_prevalence`.** The first version said that it \"failed completely and reversed sign\" for tempo. "
+        "The value is small and not separable from zero, so we now say that no association was detected."
+    )
+    lines.append("")
+
+    lines.append("## Added After Scoring")
+    lines.append("")
+    lines.append("None of this was in the plan. The numbers are in [added.json](added.json). They do not change the verdict.")
+    lines.append("")
+    lines.append("### One Cohort Left Out")
+    lines.append("")
+    lines.append("| Left out | Tempo mean `r_partial` | Negative | `p_meta` | Rhythm mean `r_partial` | Negative | `p_meta` |")
+    lines.append("| --- | ---: | :---: | ---: | ---: | :---: | ---: |")
+    for cid, v in loo.items():
+        cells = [
+            f"`{fmt_r(x['mean_r_partial'])}` | {x['n_negative']}/{x['n_cohorts']} | `{fmt_p(x['p_meta_perm_two_sided'])}`"
+            for x in (v["ln_count_vs_tempo_mad"], v["ln_count_vs_rhythm_l2"])
+        ]
+        lines.append(f"| `{cid}` | " + " | ".join(cells) + " |")
+    lines.append("")
+    po = loo["S02:PO"]["ln_count_vs_tempo_mad"]
+    fp = loo["S02:FP"]["date_prevalence_vs_rhythm_l2"]
+    lines.append(
+        f"The tempo result leans on one clan: without `S02:PO` the mean goes from `{fmt_r(lt['mean_r_partial'])}` to "
+        f"`{fmt_r(po['mean_r_partial'])}` and `p_meta` from `{fmt_p(lt['p_meta_perm_two_sided'])}` to `{fmt_p(po['p_meta_perm_two_sided'])}`. "
+        f"The rhythm result does not depend on one cohort. Without `S02:FP`, `date_prevalence` and rhythm reach "
+        f"`{fmt_r(fp['mean_r_partial'])}` (`p_meta = {fmt_p(fp['p_meta_perm_two_sided'])}`). "
+        f"With `p_sign < 0.05` as the sign condition, the verdict is `NULL_OR_MIXED` in all {len(loo)} cases."
+    )
+    lines.append("")
+    lines.append("### Pacific Recordings With Coarse Timing")
+    lines.append("")
+    n_win = co["n_kept"] + co["n_near_equal_dropped"]
+    n_oth = inputs["S02"]["hygiene"]["kept_rows"] + inputs["S02"]["hygiene"]["drop_near_dup"] - n_win
+    d_oth = co["n_near_equal_dropped_all_s02"] - co["n_near_equal_dropped"]
+    lines.append(
+        f"The `S02` calls of June 1992 to April 1993 ({co['n_dates']} dates) are timed in steps of about 12.5 ms, written to 5 ms "
+        f"(noted in [#3399](https://github.com/DenisSergeevitch/whales2human/pull/3399)): {co['share_gaps_on_steps']:.0%} of their gaps are on these steps, "
+        f"against {co['share_gaps_on_steps_other_dates']:.0%} on other dates. Such steps make different calls look equal. The 2 ms rule dropped "
+        f"{co['n_near_equal_dropped']:,} of {n_win:,} calls there ({co['n_near_equal_dropped'] / n_win:.0%}), and {d_oth:,} of {n_oth:,} "
+        f"on other dates ({d_oth / n_oth:.1%}). The steps can also change the measured spread."
+    )
+    lines.append("")
+    lines.append(f"Without these months, five Pacific clans change ({names(list(wc['changed_cohorts']))}). All 11 cohorts stay eligible:")
+    lines.append("")
+    lines.append("| Predictor -> Outcome | Mean `r_partial`, all dates | Mean `r_partial`, without | Negative, without | `p_meta`, without |")
+    lines.append("| --- | ---: | ---: | :---: | ---: |")
+    for key, s in cross.items():
+        w = wc[key]
+        lines.append(
+            f"| `{key.replace('_vs_', '` -> `')}` | `{fmt_r(s['mean_r_partial'])}` | `{fmt_r(w['mean_r_partial'])}` | "
+            f"{w['n_negative']}/{w['n_cohorts']} | `{fmt_p(w['p_meta_perm_two_sided'])}` |"
+        )
+    lines.append("")
+    lines.append(
+        "So the coarse timing does not create the negative `ln_count` result. `date_prevalence` still shows no detectable association, "
+        "so the verdict is `NULL_OR_MIXED` under both readings of the sign condition."
+    )
+    lines.append("")
+
     lines.append("## Input Hygiene & Exclusions")
     lines.append("")
     lines.append(
-        f"The pre-registered `<= 2 ms` within-`(date, cohort, nclicks)` deduplication step automatically removes "
-        f"exact and near-duplicate rows across all three catalogues (including the `{s782m_dups}` dropped near/exact-duplicate "
-        f"rows in `S782M`, which subsumes the 19 known exact-duplicate Balearic rows)."
+        f"The planned `<= 2 ms` step drops a row when all its gaps are within 2 ms of an earlier row of the same date, cohort and click count. "
+        f"These are near-equal rows, not proven copies. In `S02`, {co['n_near_equal_dropped']:,} of the {co['n_near_equal_dropped_all_s02']:,} "
+        f"dropped rows are from the months with coarse timing (see above). The `{s782m_dups}` near-equal rows dropped in `S782M` "
+        f"include the 19 known exact copies of Balearic rows."
     )
     lines.append("")
-    lines.append("| Source | File | SHA-256 (prefix) | Raw rows | Dropped (cohort/contam) | Dropped (type/noise) | Dropped (date/ICI) | Dropped (`<=2ms` dup) | Kept calls |")
+    lines.append("| Source | File | SHA-256 (prefix) | Raw rows | Dropped (cohort/contam) | Dropped (type/noise) | Dropped (date/ICI) | Dropped (`<=2ms` near-equal) | Kept calls |")
     lines.append("| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |")
     for sid in ("S02", "S782M", "S01"):
         inf = inputs[sid]
@@ -182,11 +358,9 @@ def build_experiment_report(data: dict) -> str:
     lines.append("## Honest Limitations, Competing Explanations & Caveats")
     lines.append("")
     lines.append(
-        f"1. **Divergence between total count (`ln_count`) and cross-day prevalence (`date_prevalence`):** "
-        f"Types observed across many dates accumulate cross-day, cross-unit, and contextual tempo variation "
-        f"(pushing `date_prevalence` vs. `tempo_mad` slightly positive in all 3 oceans, `mean r_partial = {fmt_r(dt['mean_r_partial'])}`), "
-        f"whereas types with high total call count (`ln_count`) show tighter rarefied rhythm and tempo scatter "
-        f"even under date-balanced rarefaction (`k = 5` dates: `{fmt_r(dbt['mean_r_partial'])}` tempo, `{fmt_r(dbr['mean_r_partial'])}` rhythm)."
+        f"1. **`ln_count` and `date_prevalence` do not agree:** we do not know why. One guess is that types heard on many dates "
+        f"mix more days, groups and situations, which widens their tempo. We did not test this, and `date_prevalence` itself shows no "
+        f"detectable association (tempo `{fmt_r(dt['mean_r_partial'])}`, `p_meta = {fmt_p(dt['p_meta_perm_two_sided'])}`)."
     )
     lines.append(
         "2. **Coda-type clustering circularity caveat (strongest competing explanation):** "
@@ -203,7 +377,7 @@ def build_experiment_report(data: dict) -> str:
     lines.append(
         f"3. **Substantial per-ocean and per-clan heterogeneity:** "
         f"Even within `ln_count`, individual cohorts diverge sharply — `S01:EC1` (`{fmt_r(ec1_t)}` tempo) and `S782M:BAL` "
-        f"(`{fmt_r(bal_t)}` tempo, `{fmt_r(bal_r)}` rhythm) trend positive, while `S02:PALI`, `S02:PO`, `S02:REG`, `S02:SI`, and `S782M:HEL` "
+        f"(`{fmt_r(bal_t)}` tempo, `{fmt_r(bal_r)}` rhythm) trend positive, while `S01:EC2`, `S02:PALI`, `S02:PO`, `S02:REG`, `S02:SI`, and `S782M:HEL` "
         f"drive the negative pooled average. A single universal cross-ocean law does not describe all cohorts."
     )
     lines.append(
@@ -211,7 +385,14 @@ def build_experiment_report(data: dict) -> str:
         "and therefore does not provide independent biological replication or advance the translation progress bar."
     )
     lines.append(
-        "5. **Next step:** Test cluster-free local acoustic-neighbourhood density (e.g., k-NN dispersion in relative-ICI "
+        f"5. **The 11 cohorts are not 11 independent groups:** 7 of them come from one catalogue (`S02`) with shared type definitions. "
+        f"Its {sh['units']} units are only {sh['distinct_types']} different types. For types that two clans share, the rhythm spread goes together "
+        f"between the clans (mean `r = {sh['mean_r_rhythm_spread']:.2f}` over {sh['clan_pairs']} pairs of clans, added after scoring). "
+        f"The clans were also named from their codas ([T-2419](../../theories/current/clan-name-leak.md)). "
+        f"So the sign test and `p_meta` look more certain than they are."
+    )
+    lines.append(
+        "6. **Next step:** Test cluster-free local acoustic-neighbourhood density (e.g., k-NN dispersion in relative-ICI "
         "space without discrete coda-type labels) and individual-caller longitudinal recordings to separate "
         "clustering-boundary artifacts from genuine within-caller motor precision."
     )
@@ -232,18 +413,33 @@ def build_experiment_report(data: dict) -> str:
     lines.append("  --s782m \"$INPUTS_DIR/S782M/data_MedSpermWhales_AnalysedCodas.csv\" \\")
     lines.append("  --s01 \"$INPUTS_DIR/S01/DominicaCodas.csv\" \\")
     lines.append("  --results experiments/frequency-precision-law/results.json")
+    lines.append("")
+    lines.append("# analyses added after scoring: needs only S02 and results.json")
+    lines.append("python3 -I experiments/frequency-precision-law/score.py --s02 \"$INPUTS_DIR/S02/pacific_coda_data.csv\" \\")
+    lines.append("  --added experiments/frequency-precision-law/results.json --out experiments/frequency-precision-law/added.json")
     lines.append("```")
     lines.append("")
     lines.append(
-        "Expected verifier output: `CHECK PASS` (independent Gram-Schmidt verifier with zero imports from `score.py`). "
-        "Regenerate this report and the concise theory note from [results.json](results.json) with "
+        "Expected verifier output: `CHECK PASS`. [check.py](check.py) imports nothing from `score.py`. It recomputes the planned numbers and derives "
+        "the verdicts from them. It does not check [added.json](added.json)."
+    )
+    lines.append("")
+    lines.append(
+        "**The changed `check.py` has not been run end to end.** The first version only compared the verdict with a fixed text. "
+        "It was corrected on 2026-12-27 without the `S01` file. With `--without-s01` it recomputes `S02` and `S782M` from the files, "
+        "takes the `S01` values from `results.json`, does not check the date-balanced `p_meta`, and gives `PARTIAL CHECK PASS`. "
+        "The full path passed only on a test table in the `S01` format made from `S02` rows. Please run it once with the real file."
+    )
+    lines.append("")
+    lines.append(
+        "Regenerate this report and the short theory note from [results.json](results.json) and [added.json](added.json) with "
         "`python3 -I experiments/frequency-precision-law/render_report.py`."
     )
     lines.append("")
     return "\n".join(lines)
 
 
-def build_theory_note(data: dict) -> str:
+def build_theory_note(data: dict, added: dict) -> str:
     inputs = data["inputs"]
     cross = data["cross_cohort"]
     db_cross = data["date_balanced_cross_cohort"]
@@ -263,7 +459,7 @@ def build_theory_note(data: dict) -> str:
 
     lines: list[str] = []
     lines.append(
-        "# Usage frequency vs. within-type timing precision across three oceans (`S02`, `S782M`, `S01`): `NULL_OR_MIXED`"
+        "# T-3550 · Usage frequency vs. within-type timing precision across three oceans (`S02`, `S782M`, `S01`): `NULL_OR_MIXED`"
     )
     lines.append("")
     lines.append(
@@ -278,7 +474,7 @@ def build_theory_note(data: dict) -> str:
         f"[report.md](../../experiments/frequency-precision-law/report.md) · "
         f"[results.json](../../experiments/frequency-precision-law/results.json)."
     )
-    lines.append("- **Owner:** `@lebedevilya` with Antigravity · 2026-12-26.")
+    lines.append("- **Owner:** `@lebedevilya` with an AI agent · 2026-12-26, corrected 2026-12-27.")
     lines.append(
         f"- **Verdict:** **`{verdicts['overall']}`** "
         f"(tempo `tempo_mad`: `{verdicts['tempo_mad']}`; rhythm `rhythm_l2`: `{verdicts['rhythm_l2']}`)."
@@ -308,16 +504,28 @@ def build_theory_note(data: dict) -> str:
     lines.append("## Why It Failed & Key Caveats")
     lines.append("")
     lines.append(
-        f"- **Sign consistency failed `< 0.05`:** `ln_count` was negative on average (`{fmt_r(lt['mean_r_partial'])}` tempo, "
-        f"`p_meta = {fmt_p(lt['p_meta_perm_two_sided'])}`; `{fmt_r(lr['mean_r_partial'])}` rhythm, "
-        f"`p_meta = {fmt_p(lr['p_meta_perm_two_sided'])}`), but only `{lt['n_negative']}/{lt['n_cohorts']}` cohorts were negative "
-        f"for tempo (`p_sign = {fmt_p(lt['p_sign_two_sided'])}`) and `{lr['n_negative']}/{lr['n_cohorts']}` for rhythm "
-        f"(`p_sign = {fmt_p(lr['p_sign_two_sided'])}`), with `S01:EC1` and `S782M:BAL` trending positive."
+        f"- **The plan's rule is not met.** {why_not(data)} (Corrected 2026-12-27.)"
     )
     lines.append(
-        f"- **Secondary predictor reversed / collapsed:** `date_prevalence` shifted slightly positive for tempo in all 3 oceans "
-        f"(`{fmt_r(dt['mean_r_partial'])}`, `p_meta = {fmt_p(dt['p_meta_perm_two_sided'])}`) and null for rhythm "
-        f"(`{fmt_r(dr['mean_r_partial'])}`, `p_meta = {fmt_p(dr['p_meta_perm_two_sided'])}`)."
+        f"- **Positive cohorts:** tempo {names(positive(cohorts, 'ln_count_vs_tempo_mad'))}; "
+        f"rhythm {names(positive(cohorts, 'ln_count_vs_rhythm_l2'))}."
+    )
+    n_raw_neg = sum(c["metrics"]["ln_count_vs_rhythm_l2"]["r_pearson"] < 0 for c in cohorts)
+    lines.append(
+        f"- **The result depends on the covariates.** Without them, `ln_count` and rhythm are negative in {n_raw_neg}/11 cohorts "
+        f"(Pearson, sign `p = {fmt_p(sign_p(n_raw_neg, 11))}`), and tempo changes sign in three cohorts."
+    )
+    po = added["leave_one_cohort_out"]["S02:PO"]["ln_count_vs_tempo_mad"]
+    wc = added["without_coarse_timing"]
+    lines.append(
+        f"- **Added after scoring.** Without `S02:PO` the tempo mean is `{fmt_r(po['mean_r_partial'])}` "
+        f"(`p_meta = {fmt_p(po['p_meta_perm_two_sided'])}`); rhythm does not depend on one cohort. Without the `S02` months with coarse timing "
+        f"(June 1992 to April 1993) the means are `{fmt_r(wc['ln_count_vs_tempo_mad']['mean_r_partial'])}` and "
+        f"`{fmt_r(wc['ln_count_vs_rhythm_l2']['mean_r_partial'])}`, both negative in 9/11 cohorts. The verdict stays the same."
+    )
+    lines.append(
+        "- **Not 11 independent groups.** 7 of the 11 cohorts share one catalogue and its type definitions, and its clans were named from their codas. "
+        "So the sign test looks more certain than it is."
     )
     lines.append(
         "- **Clustering circularity caveat:** Even the negative `ln_count` signal cannot distinguish biological motor practice "
@@ -336,11 +544,13 @@ def main() -> None:
     res_path = root / "experiments/frequency-precision-law/results.json"
     data = json.loads(res_path.read_text(encoding="utf-8"))
 
+    added = json.loads((root / "experiments/frequency-precision-law/added.json").read_text(encoding="utf-8"))
+
     report_path = root / "experiments/frequency-precision-law/report.md"
     theory_path = root / "theories/failed/frequency-precision-law.md"
 
-    report_path.write_text(build_experiment_report(data), encoding="utf-8")
-    theory_path.write_text(build_theory_note(data), encoding="utf-8")
+    report_path.write_text(build_experiment_report(data, added), encoding="utf-8")
+    theory_path.write_text(build_theory_note(data, added), encoding="utf-8")
     print(f"Wrote {report_path}")
     print(f"Wrote {theory_path}")
 

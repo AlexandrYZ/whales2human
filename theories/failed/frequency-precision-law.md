@@ -1,8 +1,8 @@
-# Usage frequency vs. within-type timing precision across three oceans (`S02`, `S782M`, `S01`): `NULL_OR_MIXED`
+# T-3550 · Usage frequency vs. within-type timing precision across three oceans (`S02`, `S782M`, `S01`): `NULL_OR_MIXED`
 
 - **Status:** Pre-registered reanalysis of familiar coda catalogues ([S02](../../SOURCES.md#s02-pacific-codas), [S782M](../../SOURCES.md#s782m-mediterranean-dialects), [S01](../../SOURCES.md#s01-dominica-dialogues)) — **does not advance the translation progress bar**.
 - **Plan & full report:** [plan.md](../../experiments/frequency-precision-law/plan.md) (frozen at `ab3f1f050`) · [report.md](../../experiments/frequency-precision-law/report.md) · [results.json](../../experiments/frequency-precision-law/results.json).
-- **Owner:** `@lebedevilya` with Antigravity · 2026-12-26.
+- **Owner:** `@lebedevilya` with an AI agent · 2026-12-26, corrected 2026-12-27.
 - **Verdict:** **`NULL_OR_MIXED`** (tempo `tempo_mad`: `NULL_OR_MIXED`; rhythm `rhythm_l2`: `NULL_OR_MIXED`).
 
 ## Concise Summary
@@ -20,7 +20,10 @@ Across `34,131` kept calls (`38,247` raw rows) and `262` eligible `(coda_type, n
 
 ## Why It Failed & Key Caveats
 
-- **Sign consistency failed `< 0.05`:** `ln_count` was negative on average (`-0.2144` tempo, `p_meta = 0.0080`; `-0.3458` rhythm, `p_meta = 0.0010`), but only `9/11` cohorts were negative for tempo (`p_sign = 0.0654`) and `8/11` for rhythm (`p_sign = 0.2266`), with `S01:EC1` and `S782M:BAL` trending positive.
-- **Secondary predictor reversed / collapsed:** `date_prevalence` shifted slightly positive for tempo in all 3 oceans (`+0.0622`, `p_meta = 0.4070`) and null for rhythm (`-0.1165`, `p_meta = 0.1240`).
+- **The plan's rule is not met.** The plan asks for `p_sign < 0.05` and adds "at least 9/11 negative". These two do not agree: 9/11 gives `p_sign = 0.0654`, and only 10/11 gives less than 0.05 (`0.0117`). **Read as `p_sign < 0.05`,** both outcomes fail the sign condition: tempo has 9/11 (`0.0654`), rhythm 8/11 (`0.2266`). **Read as 9/11,** tempo passes every condition on `ln_count` and fails only because of `date_prevalence`, which had to be negative with `p_meta < 0.05` and is `+0.0622` (`p_meta = 0.4070`). Rhythm fails under both readings: it has only 8/11, and `date_prevalence` is negative but not below 0.05 (`-0.1165`, `p_meta = 0.1240`). The verdict is `NULL_OR_MIXED` under both readings. (Corrected 2026-12-27.)
+- **Positive cohorts:** tempo `S01:EC1`, `S782M:BAL`; rhythm `S02:FP`, `S02:RI`, `S782M:BAL`.
+- **The result depends on the covariates.** Without them, `ln_count` and rhythm are negative in 10/11 cohorts (Pearson, sign `p = 0.0117`), and tempo changes sign in three cohorts.
+- **Added after scoring.** Without `S02:PO` the tempo mean is `-0.1630` (`p_meta = 0.0520`); rhythm does not depend on one cohort. Without the `S02` months with coarse timing (June 1992 to April 1993) the means are `-0.2650` and `-0.3883`, both negative in 9/11 cohorts. The verdict stays the same.
+- **Not 11 independent groups.** 7 of the 11 cohorts share one catalogue and its type definitions, and its clans were named from their codas. So the sign test looks more certain than it is.
 - **Clustering circularity caveat:** Even the negative `ln_count` signal cannot distinguish biological motor practice from ICI-clustering geometry (dense high-count canonical clusters vs. broad rare residual bins). See the [full report](../../experiments/frequency-precision-law/report.md) for per-cohort tables, hygiene counts, and replay instructions.
 - **Next:** Test cluster-free local k-NN acoustic dispersion in relative-ICI space and individual-caller longitudinal tracks.
