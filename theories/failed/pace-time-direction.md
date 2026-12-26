@@ -23,6 +23,8 @@ The reduction was **−0.073** (95% week resampling range −0.161 to −0.025).
 
 The difference after removing the row had a 95% range of +0.180 to +2.192 across 10,000 resamples of 22 whole weeks. Leaving out any single date gave +0.884 to +1.284, including +1.240 without 23 June 2023 (26 cases). Dropping one deployment gave +0.685 to +1.589. None of these omissions halved the original difference on the remaining cases. The weeks keep simultaneous views together and no three-file case crossed a week boundary. The same whales and history can recur between weeks. These ranges describe sensitivity on reused recordings.
 
+The gain in either direction **on its own** remains uncertain. In the [additional breakdown](../../experiments/pace-time-direction/check-plan.md) using the same draws, backward gain ranged from −0.117 to +1.832 and forward gain from −1.125 to +0.500. A difference between the two gains does not establish that either forecast beats its baseline.
+
 ## How often did A help?
 
 After removing the earlier row, A helped **43** forward forecasts and hurt **50**. It helped 50 backward estimates and hurt 43. The first example comes from [sides-pace.csv](../../experiments/aeon/sides-pace.csv) and the second from [inner-pace.csv](../../experiments/aeon/inner-pace.csv). Numbers count lines including the header.

@@ -16,9 +16,11 @@ row     future  93 H 15.134676 Q 15.477580 gain -0.342904 W/T/L 43/0/50
 Mean reduction -0.072830, bound 0.561497
 Mean D at most half after exclusion: False
 Week crossings 0
-Weeks 22 95% intervals for D and reduction
+Weeks 22 95% intervals for D, reduction, past and future gains
 [[ 0.18040729  2.19241669]
- [-0.1612465  -0.02502068]]
+ [-0.1612465  -0.02502068]
+ [-0.11664828  1.8318943 ]
+ [-1.12489454  0.49962385]]
 date n original_D corrected_D without_original without_corrected cut_at_least_half
 2022-06-24 1 +0.271833 +0.025507 +1.018973 +1.095272 False
 2022-07-09 2 +0.000000 -0.000000 +1.033158 +1.107588 False

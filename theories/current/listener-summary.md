@@ -37,6 +37,8 @@ Most near companions hunt in the same minutes (+.39, [T-1351](hunt-together.md))
 
 **Follow-up across recordings, 25 December.** [T-2310](../../discoveries/own-pace.md) compared earlier histories for tracks heard again. Starting with two tracks instead, [T-2930](../failed/forward-pace.md) could check the next pace in only 165 of 386 cases. Giving the other track a fifth of the forecast lost per check and gained per date. Neither interval excludes zero.
 
+On 93 cases with both earlier and later matches, the other track helped estimate the past more than the future. [Removing the earlier match from local history](../failed/pace-time-direction.md) slightly widened the gap (1.011 to 1.084 points). The matches still depend on which tracks were heard again.
+
 ## How much a "no" is worth
 
 **A "no" excludes only what its interval leaves out, or what its page planted and found.** Of 49 failed whale tests on any question, drawn at random, at most about a third (35%) could have found an effect of plausible size ([T-1467](fair-chance.md)). Tests with a known or planted answer:

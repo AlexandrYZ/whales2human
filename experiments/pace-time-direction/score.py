@@ -140,12 +140,13 @@ def uncertainty(rows):
     print("Mean D at most half after exclusion:", bool(corrected.mean() <= original.mean()/2))
     print("Week crossings", sum(r["cross_week"] for r in rows))
     labels = np.array([r["week"] for r in rows])
-    mat = np.array([[corrected[labels == w].sum(), change[labels == w].sum(),
-                     sum(labels == w)] for w in sorted(set(labels))])
+    columns = np.column_stack((corrected, change, gains(rows, "row", "past"),
+                               gains(rows, "row", "future"), np.ones(len(rows))))
+    mat = np.array([columns[labels == w].sum(axis=0) for w in sorted(set(labels))])
     k = len(mat)
-    draws = mat[np.random.default_rng(2930).integers(k, size=(10000,k))].sum(axis=1)
-    print("Weeks", k, "95% intervals for D and reduction")
-    print(np.percentile(draws[:,:2]/draws[:,2:], [2.5, 97.5], axis=0).T)
+    draws = mat[np.random.default_rng(2930).integers(k, size=(10000, k))].sum(axis=1)
+    print("Weeks", k, "95% intervals for D, reduction, past and future gains")
+    print(np.percentile(draws[:, :-1]/draws[:, -1:], [2.5, 97.5], axis=0).T)
     for field in ("date", "view"):
         labels = np.array([r[field] for r in rows])
         print(field, "n original_D corrected_D without_original without_corrected cut_at_least_half")
