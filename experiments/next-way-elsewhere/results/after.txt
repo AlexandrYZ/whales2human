@@ -6,6 +6,12 @@ seven other places, looked at after the score
   ... and no such slow whale (1306)                              +0.162 (+0.036 to +0.289)  p 0.0140  127 units worth 22.4
   Virginia Canyons, no such slow whale (718)                     +0.093 (-0.134 to +0.320)  p 0.3894  34 units worth 12.8
   the others, no such slow whale (588)                           +0.089 (-0.284 to +0.462)  p 0.5991  93 units worth 9.4
+  sound of the slow trains measured in 29 of 38 forecasts, a double click in 17, in 23 with the earlier window
+  no double click (1327)                                         +0.127 (-0.059 to +0.312)  p 0.1703  131 units worth 23.3
+  no double click with the earlier window either (1321)          +0.113 (-0.071 to +0.298)  p 0.2168  130 units worth 23.0
+  squared error with the numbers of Blake, own drift alone less with the neighbours: +4.7 of 2279, the 38 with a slow whale or neighbour +18.5, the others -13.8 (-0.64%)
+  with the dates that the plan leaves out (1549)                 +0.215 (+0.001 to +0.430)  p 0.0495  140 units worth 28.4
+  Northeast Channel, no slow whale (1109 of 1156)                +0.084 (-0.143 to +0.311)  p 0.4475  59 units worth 18.0
   without one forecast, VAC2019-510 20200526T0822                +0.186 (-0.007 to +0.379)  p 0.0578  135 units worth 25.8
   weeks drawn again instead of left out, 9,999 draws: +0.023 to +0.463
   signs of whole weeks drawn at random under no effect (wild bootstrap), 9,999 draws: p 0.041

@@ -3,7 +3,7 @@
 
   after.py OUT             one week or one forecast more or less, other intervals, forecasts with odd click trains, and how many weeks would settle it
   after.py find CLICKS OUT list the forecasts with odd trains, from the clicks (odd-trains.csv): a whale or neighbour that clicks every 1.5 s or slower,
-                           or two neighbours that are copies of each other"""
+                           or two neighbours that are copies of each other. Prints how fast the whales of the scored forecasts click (results/find.txt)"""
 import csv
 import pathlib
 import sys
@@ -14,10 +14,11 @@ import numpy as np
 import live
 
 ODD, SLOW = pathlib.Path(__file__).parent / "odd-trains.csv", 1.5
+DOUBLE = pathlib.Path(__file__).parent / "double-clicks.csv"          # measured in #3654, added on 27 December 2026
 
 
 def find(clicks, out, name):
-    rows = {}
+    rows, pace = {}, []
     for r in csv.DictReader(live.opened(pathlib.Path(out) / f"{name}.csv.gz")): rows.setdefault(r["recording"], []).append(r)
     found = []
     for rec, end, t, b, loud in live.tables(clicks, name) if rows else ():
@@ -30,10 +31,10 @@ def find(clicks, out, name):
                 if len(past) < 3: continue
                 x, y = (np.concatenate(v) for v in zip(*[(a[m], d[m]) for a, d in tr["t"] for m in [(a >= (c - live.BACK) * live.BIN) & (a < c * live.BIN)]]))
                 trains[f"{tr['way'][max(past)]:.3f}"] = live.steady(x, y)[0], x
-            near = [trains[n.split(":")[0]] for n in r["neighbours"].split(";")]; own = trains[r["bearing"]][0]; slowest = max(n[0] for n in near)
+            near = [trains[n.split(":")[0]] for n in r["neighbours"].split(";")]; own = trains[r["bearing"]][0]; pace.append(((name, rec, c, float(r["bearing"])), own)); slowest = max(n[0] for n in near)
             twice = any(live.copies(near[i][1], near[j][1]) >= live.COPY for i in range(len(near)) for j in range(i))
             if max(own, slowest) >= SLOW or twice: found.append((name, rec, c, r["bearing"], f"{own:.2f}", f"{slowest:.2f}", int(twice)))
-    return found
+    return found, pace
 
 
 def other_ways(out):
@@ -46,6 +47,12 @@ def other_ways(out):
     one("the score", every); one("no whale that clicks every 1.5 s or slower", ~slow); one("no two neighbours that are copies", ~double)
     one("outcome cut at 2 degrees a minute", every, 2.0); one("... and no such slow whale", ~slow, 2.0)
     one("Virginia Canyons, no such slow whale", ~slow, places=("Virginia Canyons",)); one("the others, no such slow whale", ~slow, places=live.FAMILIES["seven other places"][1:])
+    heard = {(r["recorder"], r["recording"], int(r["half_minute"]), float(r["bearing"])): (r["double_click"] == "1", r["earlier_window"] == "1") for r in csv.DictReader(open(DOUBLE))}; click, wider = np.array([heard.get((r["recorder"], r["recording"], r["c"], r["bearing"]), (False, False)) for r in rows]).T; scored = np.isfinite([r["next"] for r in rows])
+    print(f"  sound of the slow trains measured in {len(heard)} of {(slow & scored).sum()} forecasts, a double click in {(click & scored).sum()}, in {(wider & scored).sum()} with the earlier window"); one("no double click", ~click); one("no double click with the earlier window either", ~wider)
+    own = (T.next - np.column_stack(T.own) @ live.ALONE) ** 2; both = (T.next - np.column_stack(T.own + [T.way, T.spin]) @ live.TOGETHER) ** 2; s = slow[scored]
+    print(f"  squared error with the numbers of Blake, own drift alone less with the neighbours: {(own - both).sum():+.1f} of {own.sum():.0f}, the {s.sum()} with a slow whale or neighbour {(own - both)[s].sum():+.1f}, the others {(own - both)[~s].sum():+.1f} ({100 * (own - both)[~s].sum() / own[~s].sum():+.2f}%)")
+    seen, live.SEEN = live.SEEN, {}; X = live.Table(live.load(out, live.FAMILIES["seven other places"])); live.SEEN = seen; live.say(f"with the dates that the plan leaves out ({len(X.next)})", live.slope(X.next, X.way, X.own + [X.spin], X.week))
+    north = live.load(out, ("Northeast Channel",)); N = live.Table([r for r in north if not (m := odd.get((r["recorder"], r["recording"], r["c"], r["bearing"]))) or max(float(m["own_s"]), float(m["slowest_neighbour_s"])) < SLOW]); live.say(f"Northeast Channel, no slow whale ({len(N.next)} of {sum(r['next'] == r['next'] for r in north)})", live.slope(N.next, N.way, N.own + [N.spin], N.week))
     given = T.own + [T.spin]; full = live.quick(T.next, T.way, given); all_ = np.arange(len(T.next))
     alone = [live.quick(T.next[k], T.way[k], [x[k] for x in given]) for k in (all_ != i for i in all_)]; i = int(np.argmax(abs(np.array(alone) - full)))
     s = live.slope(np.delete(T.next, i), np.delete(T.way, i), [np.delete(x, i) for x in given], np.delete(T.week, i)); live.say(f"without one forecast, {T.recorder[i]} {T.recording[i][:13]}", s)
@@ -81,7 +88,11 @@ def more_weeks(task):
 
 if __name__ == "__main__":
     if sys.argv[1] == "find":
-        with ProcessPoolExecutor(6) as pool: rows = [r for x in pool.map(find, *zip(*[(sys.argv[2], sys.argv[3], n) for n in live.NAMES])) for r in x]
+        with ProcessPoolExecutor(4) as pool: got = list(pool.map(find, *zip(*[(sys.argv[2], sys.argv[3], n) for n in live.NAMES])))
+        rows = [r for x, _ in got for r in x]; pace = dict(p for _, x in got for p in x)
+        for family, places in (*live.FAMILIES.items(), ("Blake Escarpment", ("Blake Escarpment",))):
+            v = np.array([pace[r["recorder"], r["recording"], r["c"], r["bearing"]] for r in live.load(sys.argv[3], places) if r["next"] == r["next"]])
+            print(f"{family}: {len(v)} scored forecasts. The whale clicks every {v.min():.2f} to {v.max():.2f} s: under 1.4 s {(v < 1.4).sum()}, 1.4 to 1.5 s {((v >= 1.4) & (v < 1.5)).sum()}, 1.5 s or more {(v >= 1.5).sum()}")
         with open(ODD, "w") as f:
             w = csv.writer(f, lineterminator="\n"); w.writerow(("recorder", "recording", "half_minute", "bearing", "own_s", "slowest_neighbour_s", "neighbour_twice")); w.writerows(rows)
         sys.exit()
