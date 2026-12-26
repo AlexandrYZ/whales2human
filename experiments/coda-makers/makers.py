@@ -166,7 +166,7 @@ def score(a):
         beside = [q for q in blake if q is not r and q["clear"] == "1" and (q["recorder"], q["recording"]) == (r["recorder"], r["recording"]) and angle(q, r) <= BESIDE and abs(float(q["second"]) - float(r["second"])) <= SOON and abs(q["ms"] - r["ms"]) <= ALIKE]
         rows.append([r[k] for k in "recorder recording second clicks bearing height loud hours spacing peak".split()] + ["own pulses" if r["clear"] == "1" else "as its neighbour" if beside else "", r["split"]])
     write(HERE / "results/blake.csv", "recorder recording second clicks bearing height loud hours spacing peak shown_by split".split(), sorted(rows)); c = collections.Counter(r[-2] for r in rows)
-    say(f"\nBlake Escarpment, all {len(rows)} runs at 16,000 samples a second: {c['own pulses']} shown to be a sperm whale's by their own pulses, {c['as its neighbour']} more by a neighbour with the same spacing"); (HERE / "results/score.txt").write_text("\n".join(out) + "\n")
+    say(f"\nBlake Escarpment, all {len(rows)} runs at 16,000 samples a second: {c['own pulses']} with clear pulses of their own, {c['as its neighbour']} more with a clear neighbour of the same spacing"); (HERE / "results/score.txt").write_text("\n".join(out) + "\n")
 
 
 def made(rng, pulses, level, clicks, spacing=2.8):

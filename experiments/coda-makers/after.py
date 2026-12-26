@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Checks that came after the score. They have no vote. 1 and 2 answer comments of @lemonleks and take all rows, 3 and 4 came with the correction and take the corrected test.
+"""Checks that came after the score. They have no vote. 1 and 2 answer comments of @lemonleks and take all rows, 3 and 4 came with the correction and take the corrected test,
+5 and 6 come from the review by @crimeacs.
 
   after.py             reads results/sets.csv and the whales of experiments/whale-minutes, writes results/after.txt. Needs numpy and scipy
 
@@ -7,7 +8,10 @@
    spacing at most 0.2 ms from its own. By chance: the same rows against the whales near the rows of other encounters of the group.
 2. The share of clear rows over that of the hunting sets in the same recordings, with an interval from resampled encounters.
 3. How near to the limit does the test at Blake Escarpment end? All ways to draw its encounters again, not a random part of them.
-4. Rows with a sperm whale near at Blake Escarpment against rows with none near: how often is the difference as large if encounters are shuffled between the two?"""
+4. Rows with a sperm whale near at Blake Escarpment against rows with none near: how often is the difference as large if encounters are shuffled between the two?
+5. The corrected test at Blake Escarpment if each encounter counts the same, whatever number of rows it holds, again with all ways to draw the encounters.
+6. The list blake.csv: how many of its clear rows could be false? Of the rows of other animals a share f looks clear. If no unclear row were a sperm whale's, the false
+   ones would be f / (1 - f) times the unclear rows. That is an upper end. f comes from days with dolphins or pilot whales alone (plan.md) and from the rows with no sperm whale near."""
 import argparse, csv, datetime as dt, gzip, itertools, math, pathlib, sys
 import numpy as np
 
@@ -40,6 +44,11 @@ def main():
     say("3. The corrected test at Blake Escarpment, drawn again in every way"); say(f"  {n} encounters, {len(draws)} ways: {p[draws @ k / (draws @ v) <= M.LIMIT].sum():.1%} lie at or below {M.LIMIT:.0%}, the test asks for less than 2.5%")
     e = M.encounters(a + b); n = e.max() + 1; k, v = count(a + b, e, n); near = np.zeros(n, bool); near[e[:len(a)]] = True; gap = lambda m: k[m].sum() / v[m].sum() - k[~m].sum() / v[~m].sum(); times = 100000; more = sum(gap(rng.permutation(near)) >= gap(near) - 1e-9 for _ in range(times))
     say("4. The two groups of the corrected test against each other"); say(f"  {near.sum()} encounters against {(~near).sum()}: {gap(near) * 100:.0f} points more clear rows, as much or more in {more / times:.2%} of shuffles")
+    e = M.encounters(a); n = e.max() + 1; k, v = count(a, e, n); s = draws @ (k / v) / n; o = np.argsort(s); low, high = (s[o][np.searchsorted(np.cumsum(p[o]), q)] for q in (.025, .975))
+    say("5. The corrected test at Blake Escarpment, each encounter alike"); say(f"  {(k / v).mean():.0%} ({low:.0%} to {high:.0%}), {(k > 0).sum()} of {n} encounters have a clear row; {p[s <= M.LIMIT].sum():.1%} of the ways lie at or below {M.LIMIT:.0%}")
+    rows = M.read(HERE / "results/blake.csv"); own = [r for r in rows if r["shown_by"] == "own pulses"]; rest = len(rows) - len(own); far = [int(r["clear"]) for r in b]
+    say(f"6. The list blake.csv: {len(own)} of {len(rows)} rows have clear pulses, {sum(float(r['hours']) > 2 for r in own)} of them with no sperm whale followed within 2 hours")
+    for name, x, y in (("dolphins or pilot whales alone", 11, 66), ("no sperm whale near", sum(far), len(far))): say(f"  {name + ':':32s} {x} of {y} = {x / y:.0%} look clear, so at most {rest * x / (y - x):.1f} of the {len(own)} are false")
     (HERE / "results/after.txt").write_text("\n".join(out) + "\n")
 
 

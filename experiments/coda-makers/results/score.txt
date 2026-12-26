@@ -94,4 +94,4 @@ Development, on which the hypothesis was made
   runs                                                         65 of   93 =  70% (59% to 79%), 6 encounters, median level 23 dB
   hunting sperm whales there                                   27 of   96 =  28% (18% to 40%), 5 encounters, median level 22 dB
 
-Blake Escarpment, all 186 runs at 16,000 samples a second: 111 shown to be a sperm whale's by their own pulses, 15 more by a neighbour with the same spacing
+Blake Escarpment, all 186 runs at 16,000 samples a second: 111 with clear pulses of their own, 15 more with a clear neighbour of the same spacing
