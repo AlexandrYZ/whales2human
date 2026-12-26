@@ -108,3 +108,11 @@ both sources and measure tag positions. Test whether a newly credited
 switch violates this bound at measured errors and whether adding depth
 rules out any reversal that timing alone permits. Until then a compatible
 delay cannot show that the second whale heard or responded to the first.
+
+## Can one geometry explain adjacent switches?
+
+[#3201](https://github.com/DenisSergeevitch/whales2human/pull/3201) · @alitsvin with Codex · exploratory check on 1 April 2015. The [surface reflection test](https://github.com/DenisSergeevitch/whales2human/pull/3193) found examples for separate switches. Adjacent switches share a call, which must keep the same path. We used one clock offset per connected run, testing the first marked click of each coda after the run ended. Three runs contain at least two switches, covering 18 of 19 switches.
+
+With [constant horizontal separation](../../experiments/id-bandcopy-jointpath.md), both role assignments fit the eight-event and three-event runs. In the ten-event run neither fits at 1 ms. The smallest worst timing errors are 1.230 ms for listed and 4.364 ms for reversed roles. Allowing [separation to change](../../experiments/id-bandnull-jointpath.md) admits both. The smallest required span of horizontal separation in the longest run is 1.04–1.06 m for listed and 40.37–40.39 m for reversed roles.
+
+These are model requirements. The separation was never measured. Both checks assume a constant clock offset within each run, point depths, a source at the credited tag, a direct path to the other tag and a flat surface. Neither test establishes identity or a response. Independent range measurements and calibrated clocks could distinguish these explanations.

@@ -35,7 +35,7 @@ These results describe consistency under an idealized geometry in one reused enc
 
 ## Replay
 
-Use Python 3.11+, NumPy and SciPy. Under INPUT_DIRECTORY supply the pinned [S19A](../SOURCES.md#s19a-retagged-deployment) retagged.csv, [S01](../SOURCES.md#s01-dominica-dialogues) DominicaCodas.csv and [S06](../SOURCES.md#s06-depth-and-posture) sw15_091aprh10.mat and sw15_091bprh10.mat in subdirectories named for the source IDs. Credit DSWP, Project CETI, Assayag et al., Sharma et al. and the S06 depositors. The [#3074 ledger](https://github.com/lemonleks/whales2human/blob/62225543d3c77d654e315952f20748811cf00e5d/tools/coda-pairs.md) is required for the roster checks. No reserved data or audio are used.
+Use Python 3.11+, NumPy and SciPy. Under INPUT_DIRECTORY supply the pinned [S19A](../SOURCES.md#s19a-retagged-deployment) retagged.csv, [S01](../SOURCES.md#s01-dominica-dialogues) DominicaCodas.csv and [S06](../SOURCES.md#s06-depth-and-posture) sw15_091aprh10.mat and sw15_091bprh10.mat in subdirectories named for the source IDs. Credit DSWP, Project CETI, Assayag et al., Sharma et al. and the S06 depositors. The [#3074 ledger](https://github.com/lemonleks/whales2human/blob/62225543d3c77d654e315952f20748811cf00e5d/tools/coda-pairs.csv) is required for the roster checks. No reserved data or audio are used.
 
 The program reads id-bandcopy-creditpaths.py beside the script or from local Git revision 90cc794bea5872fd555caf2e7ab163edce39143a. Alternatively save [the pinned file](https://raw.githubusercontent.com/alitsvin/whales2human/90cc794bea5872fd555caf2e7ab163edce39143a/experiments/id-bandcopy-creditpaths.py) beside the script. It verifies SHA-256 before running our roster reconstruction in a temporary directory.
 

@@ -26034,6 +26034,10 @@ needs 2.439184 ms. All 51 repeat and 11 neither-credit controls pass at
 onset. The output lists each triple, the signed distance below the
 interpolant, threshold, pair excess and minimum absolute curvature bound.
 
+## T-640 · Adjacent switches on one clock
+
+[Fixed separation and replay](id-bandcopy-jointpath.md) · [Variable separation and replay](id-bandnull-jointpath.md)
+
 ## T-640 Vertical path
 
 [Plan](vertical-path-plan.md) · [Further checks](vertical-path-check.md)
