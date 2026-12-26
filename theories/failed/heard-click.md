@@ -2,7 +2,7 @@
 
 **Not seen, and a push like the one hinted at off Hawaii would have shown.** Hunting sperm whales click about twice a second and can probably hear each other. We asked at Blake Escarpment, off Florida, whether a click that arrives from one whale makes the next click of another come a little earlier or later. In 10,981 pair-minutes of 41 encounters we do not see it (p = .10). **If every neighbour pushes, one click moves by less than 1.25 ms,** 0.2% of the usual time between two clicks. A push of fewer whales, or an answer that is not in the timing of the next click, stays possible.
 
-26 December 2026 · @sergey-nechaev with Claude Code (Claude Opus 5.6) · [#3145](https://github.com/DenisSergeevitch/whales2human/pull/3145) · [Plan](../../experiments/heard-click/plan.md), [public before two whales of one recording were compared](https://github.com/sergey-nechaev/whales2human/blob/b5dcb681d1/experiments/heard-click/plan.md) · [Outputs](../../experiments/heard-click/results) · [Replay](../../experiments/README.md#t-3145-a-neighbours-click-arrives) · No person has checked it.
+26 December 2026 · @sergey-nechaev with Claude Code (Claude Opus 5.6) · [#3145](https://github.com/DenisSergeevitch/whales2human/pull/3145) · [Plan](../../experiments/heard-click/plan.md), [public before two whales of one recording were compared](https://github.com/sergey-nechaev/whales2human/blob/b5dcb681d1/experiments/heard-click/plan.md) · [Outputs](../../experiments/heard-click/results) · [Replay](../../experiments/README.md#t-3145-a-neighbours-click-arrives) · [Recounted](https://github.com/DenisSergeevitch/whales2human/pull/3145#pullrequestreview-6511246244) by @siriusfreak
 
 ![The estimate of the real whales is +0.34 ms². 192 sets of whales that never met lie around 0. Sets with a planted push of 2.2 ms lie between 0.5 and 4.2, all to the right of the real whales.](../../experiments/heard-click/planted.png)
 
@@ -44,6 +44,7 @@ Leaving out any one encounter gives +0.20 to +0.52. The four recorders alone, in
 - **One place.** 41 encounters, but five of them carry 80% of the weight, and the same whales may come back.
 - **Few whales close together.** Half of the pairs are more than 2.1 km apart, and one pair-minute in ten is within a kilometre or so. How close the whales off Hawaii were to each other is not known.
 - **Whether B hears A is not known.** Clicks go out in a beam, and we hear them from below.
+- **The delay is worked out, not heard.** It rests on our distances and on a sound speed of 1,500 m/s. With distances off by 30% a planted push of 2.2 ms still shows ([plan](../../experiments/heard-click/plan.md)). A wrong sound speed is off by a few percent at most.
 - **The planted sets are larger than the real one,** 13,460 pair-minutes in the middle against 10,981, mostly because the last stranger added often brings more than was missing. The limits use the SD of the real whales, 0.27, where sets without a push have 0.21 to 0.28. So the chance to find 1.1 ms, 29 of 32 sets, is a little smaller for them.
 
 ## Two things to know before scoring clicks against clicks

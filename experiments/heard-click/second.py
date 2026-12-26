@@ -170,9 +170,10 @@ def main():
                     if s: rows.append((name + " " + recording, name, n, m, minute, *s))
     best = {}
     for r in rows: k = (r[0], r[2], r[4]); best[k] = r if k not in best or r[5] < best[k][5] else best[k]
-    dates = sorted({datetime.date.fromisoformat(r[0].split()[1][:8]) for r in rows}); group, start = {}, None
+    day = lambda r: datetime.datetime.strptime(r[0].split()[1][:8], "%Y%m%d").date()  # date.fromisoformat reads 20180910 only since Python 3.11
+    dates = sorted({day(r) for r in rows}); group, start = {}, None
     for before, date in zip([None] + dates, dates): start = date if before is None or (date - before).days > 2 else start; group[date] = start
-    met = lambda r: group[datetime.date.fromisoformat(r[0].split()[1][:8])]; load = defaultdict(float)
+    met = lambda r: group[day(r)]; load = defaultdict(float)
     for r in rows: load[met(r)] += r[6][0][1]
     top = max(load, key=load.get); rng = np.random.default_rng(1); print("whale-minutes", sum(len(x.change) for s in sea for x in s[2].values()), "recordings", len(sea), "encounters", len(load), "the heaviest from", top)
     for label, part in (("all", rows), ("nearest", best.values()), ("all, without the heaviest encounter", [r for r in rows if met(r) != top]), ("all, without like beats", [r for r in rows if not r[7] < math.log(1.1)]), ("all, on 501 and 508", [r for r in rows if r[1] in PLACES[:2]]), ("all, on 384 and 705", [r for r in rows if r[1] in PLACES[2:]])): print(f"{label}: {estimate(part, rng)}")
