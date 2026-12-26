@@ -83,6 +83,50 @@ def earlier(x, y, p, side, cells):
     print(f"  earlier n={len(indices)} overlaps={overlap} pre={values[0]:+.4f} post={values[1]:+.4f}")
 
 
+def exclusions(x, y, g):
+    """First failed gate, counting buzzes rather than ticks."""
+    first = max(x.t[0], y.t[0]) + 70
+    grid = np.arange(first, min(x.t[-1], y.t[-1]) - 130, 5)
+    targets = x.buzz[:, 1] + 5
+    t = grid[np.searchsorted(grid, targets).clip(max=len(grid)-1)]
+    za, zb = x.depth(t - 5), y.depth(t)
+    reason = np.select([
+        (t < targets) | (t >= targets + 5),
+        ~np.isfinite(x.hunt(t-5)) | ~np.isfinite(y.hunt(t)) | (t-y.hunt(t) < 60),
+        ~np.isfinite(za + zb) | (za < 200) | (zb < 200) | (abs(za-zb) < 30),
+        ~np.isfinite(y.past(t)).all(axis=1),
+        (y.hunt(t+60) != y.hunt(t)) | ~np.isfinite(y.depth(t+60)),
+    ], [0, 1, 2, 3, 4], default=5)
+    np.testing.assert_array_equal(t[reason == 5], g)
+    print("  outside/hunts/depth/past/follow-up/kept", *np.bincount(reason, minlength=6))
+
+
+def pursuit(y, p, phase):
+    """Post hoc control for recipient buzz starts. See dated addendum."""
+    onset = y.buzz[:, 0]
+    recent = np.searchsorted(onset, p.g) > np.searchsorted(onset, p.g-60)
+    keys = list(zip(phase, recent))
+    score = center(p.s, keys)
+    groups = defaultdict(list)
+    for i, k in enumerate(keys):
+        groups[k].append(i)
+    counts = np.bincount(p.at, minlength=len(keys))
+    rng = np.random.default_rng(3156)
+    shifted = np.zeros(9999)
+    for indices in groups.values():
+        at = np.repeat(np.arange(len(indices)), counts[indices])
+        if len(at):
+            offsets = rng.integers(len(indices), size=len(shifted))
+            shifted += score[indices][(at + offsets[:, None]) % len(indices)].sum(axis=1)
+    shifted /= len(p.at)
+    observed = score[p.at].mean()
+    lo, hi = np.quantile(shifted, [.025, .975])
+    own = recent[p.at]
+    print("  split singleton/no distant alternative: %d/%d" % support(p.g, keys, p.at))
+    print(f"  own starts={own.sum()} without={score[p.at[~own]].mean():+.4f} "
+          f"with={score[p.at[own]].mean():+.4f} split={observed:+.4f} rotated=[{lo:+.4f},{hi:+.4f}] >=obs={(shifted >= observed-1e-9).sum()}/9999")
+
+
 def report(data, date, a, b, x, y, p):
     g, at, s = p.g, p.at, p.s
     side, hunts, cells = strata(x, y, g)
@@ -114,7 +158,9 @@ def report(data, date, a, b, x, y, p):
         j = within.argmin()
         print(f" worst case #{j+1} B hunt {ids[j]} score={s[at[j]]:+.4f} contrast={within[j]:+.4f}", end="")
     print()
+    exclusions(x, y, g[at])
     earlier(x, y, p, side, cells)
+    pursuit(y, p, phase)
     for delta in (-20, 20):
         u, v, q = build(data, date, a, b, delta)
         keys = strata(u, v, q.g)[2]
