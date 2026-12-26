@@ -5268,6 +5268,9 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @SeiOkami · [#3079](https://github.com/DenisSergeevitch/whales2human/pull/3079) · No discovery changed. The [common-date dusk recheck](theories/current/dusk-depth-cochanges.md) on 651 reused dates finds +2.63 points shallow and −1.52 deep, with alignment −4.11 points² (−46.20 to +36.95) against the within-week, same-station-set reference (p .4220). The proposed reciprocal detection pattern is unresolved. Counts alone cannot link the same animals across stations. No translation criterion moves.
 
+
+2026-12-25 · @SeiOkami · [#3083](https://github.com/DenisSergeevitch/whales2human/pull/3083) · No discovery changed. [T-3083](theories/current/coherent-floor-delay.md) found 0 matched delay–sham pairs against 12 required. Every iteration kept the same timeline, so sensitivity at a positive dose remains open.
+
 2026-12-24 · [#2690](https://github.com/DenisSergeevitch/whales2human/pull/2690) · **No discovery changed.** Three rows of the [current theories index](theories/current/README.md) had extra columns that GitHub does not show. Separators and escapes were repaired; no wording changed.
 
 2026-12-24 · [#2743](https://github.com/DenisSergeevitch/whales2human/pull/2743) · No discovery changed and the progress bar is unchanged. [Within-whale Lombard effect in first-click apparent level vs. pre-train tag noise](theories/failed/s299r-lombard-click-level.md): `NOT_SUPPORTED` on `3,242` strictly pre-exposure `S299R` baseline trains (OLS `−0.0316 dB/dB`, `p = 0.7725`; post hoc Tobit MLE at `187.9 dB`: `+0.0855 dB/dB`, 95% CI `[−0.1825, +0.4168]`, `p = 0.6172`); Stage 3 within-whale negative result with no listener claim.
