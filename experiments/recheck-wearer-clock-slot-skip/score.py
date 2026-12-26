@@ -216,6 +216,7 @@ def issue_all(tags):
         source = tags[tag]
         identities = {row.identity for row in source if row.wearer}
         if len(identities) != 1 or any(value is None or value <= 0 or value == 9999 for value in identities):
+            history.extend((row.line, "tag_identity_excluded") for row in source)
             counts["tag_identity_excluded"] += 1
             continue
         groups = defaultdict(list)
@@ -224,9 +225,11 @@ def issue_all(tags):
         issued = []
         for (_, rec, bout), rows in groups.items():
             if not rec or not bout or any(row.start is None for row in rows):
+                history.extend((row.line, "group_missing_fields") for row in rows)
                 counts["group_missing_fields"] += 1
                 continue
             if len({row.start for row in rows}) != len(rows):
+                history.extend((row.line, "group_tied_start") for row in rows)
                 counts["group_tied_start"] += 1
                 continue
             rows.sort(key=lambda row: row.start)
@@ -427,7 +430,7 @@ def align(item, tags):
             "shifted_links": [len(reciprocal(usable, offset + shift)) for shift in (-30, 30)]}
 
 
-def calibration(pairs, cases, tags):
+def calibration(pairs, cases, tags, opportunities):
     eligible = defaultdict(list)
     denominators = Counter(target.group for target, _ in pairs)
     for target, control in pairs:
@@ -437,12 +440,15 @@ def calibration(pairs, cases, tags):
             control_alone = outcome(control, tags, (c_deleted,))[0]
             shared_end = outcome(target, tags, (t_deleted,) + cases[target.line][2])[0]
             eligible[target.group].append((fresh_alone, control_alone, shared_end))
+    individual = Counter("fresh" if item.freshness else "control"
+                         for item in opportunities if cases[item.line][1] is not None)
     if not eligible:
-        return {"eligible_pairs": 0, "eligible_groups": {}, "max_realized_pairs": 0, "draws": {}}
+        return {"eligible_pairs": 0, "eligible_groups": {}, "max_realized_pairs": 0, "individually_deletable": individual, "draws": {}}
     specs = ("fresh", "control", "both", "shared_ending")
     results = {"eligible_pairs": sum(map(len, eligible.values())),
                "eligible_groups": {group: len(values) for group, values in eligible.items()},
-               "max_realized_pairs": sum(map(len, eligible.values())), "draws": {}}
+               "max_realized_pairs": sum(map(len, eligible.values())),
+               "individually_deletable": individual, "draws": {}}
     retained_groups = sorted(denominators)
     dropped = min(retained_groups, key=lambda group: (-denominators[group], group))
     for dose in (10, 20):
@@ -494,7 +500,7 @@ def run(input_path):
         "paired_catalogue_clock": dict(clocks),
         "paired_template_counterexamples_provisional": contradictions,
         "strict_audio_verified_pairs": 0,
-        "calibration": calibration(pairs, cases, tags),
+        "calibration": calibration(pairs, cases, tags, items),
     }
     detailed = {"summary": summary, "history": history,
                 "opportunities": [[x.line, x.group, x.freshness, cases[x.line]] for x in items],

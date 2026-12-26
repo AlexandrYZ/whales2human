@@ -8,3 +8,7 @@
 - Chronological nonoverlap is based on decision time. The comparison uses the locked decisions and matching. Synthetic deletions are local to a follow-up, with denominators fixed at all original matched pairs, including ineligible pairs. They never change pre-cue histories of another opportunity.
 - The shared-ending synthetic variant in the plan represents the removal of A's future witness in addition to one B mark. Its later B marks remain visible. It is a test of the detector's dependence on evidence that A kept calling. It is not a simulation of broad recording interruption or a biological estimate.
 - Same-role markers on an alternate catalogue remain provisional. No zero count from the catalogues establishes a physical stop or proves the caller's identity. A missing verified input is reported at the stage it blocks.
+
+## Reporting check after scoring
+
+2026-12-26 · The scorer's private miss list now includes the source locators for excluded groups and tags. It also displays the number of individually deletable windows, which the checker independently reports. The locked selector, matching rules, endpoint and calibration denominator are unchanged. The independent reader initially failed on click counts beyond the declared ICI columns, then read decimal Focal labels as strings and issued no windows. Accepting the defined 4–41 click interval range and numeric role credits corrected the reader. It then agreed on all retained case identities, classifications and pairs.
