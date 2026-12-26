@@ -89,6 +89,53 @@ def pair_comparison(cases, pool, sides, target, clean=None, extra=False):
     return results
 
 
+def coverage(cases, pool, lengths, sides, target):
+    """Check the role of tracks with no observed post-onset centre."""
+    z = np.array([c.z for c in cases])
+    later = np.array([c.x[-1] > c.t for c in cases])
+    both = np.array([c.x[0]+30 <= c.t <= c.x[-1]-30 for c in cases])
+    out = {}
+    null_s, null_z, _ = a.draws(a.rng(2039), z, 0, 2000)
+    for label, mask in [('has_later_centre', later), ('two_sided_windows', both)]:
+        subset = [c for c,ok in zip(cases,mask) if ok]
+        weeks = [c.week for c in subset]
+        score, ci, ok = a.Weeks(weeks, 4000).evaluate(np.array([c.side for c in subset]),z[mask])
+        assert ok
+        out[label] = dict(pairs=len(subset), files=len({c.name for c in subset}),
+                          weeks=len(set(weeks)), score=score, week_ci=ci,
+                          outside_span=sum(c.x[0]-30<0 or c.x[-1]+30>lengths[c.name]
+                                           for c in subset),
+                          at_20=pair_comparison(subset, pool, sides[:,mask], target[:,mask]),
+                          at_zero=pair_comparison(subset, pool, null_s[:,mask], null_z[:,mask]))
+    gen, move = a.rng(2038), a.rng(2717)
+    shifted = np.zeros_like(target)
+    assigned = transferred = invalid = 0
+    for row in range(len(target)):
+        direction = gen.choice([-1,1], len(z))
+        mark = gen.random(len(z)) < .2
+        noise = np.zeros_like(z)
+        noise[mark] = gen.normal(size=mark.sum())
+        assert np.array_equal(direction, sides[row])
+        assert np.array_equal(target[row],np.where(mark,np.clip(direction*abs(z)+noise,-3,3),z))
+        old = np.flatnonzero(mark & ~later)
+        avail = np.flatnonzero(~mark & later)
+        if len(avail) < len(old):
+            invalid += 1
+            shifted[row] = np.nan
+            continue
+        new = move.choice(avail, size=len(old), replace=False)
+        assigned += int(mark.sum())
+        transferred += len(old)
+        mark[old] = False
+        mark[new] = True
+        noise[new] = noise[old]
+        shifted[row] = np.where(mark, np.clip(direction*abs(z)+noise,-3,3), z)
+    moved = pair_comparison(cases, pool, sides, shifted)
+    assert moved['full']['invalid'] == moved['timed']['invalid'] == invalid
+    out['reassigned'] = dict(total=assigned, moved=transferred, unsupported=invalid, at_20=moved)
+    return out
+
+
 def pair_challenges(cases, pool, lengths):
     z = np.array([c.z for c in cases])
     out = {}
@@ -106,6 +153,7 @@ def pair_challenges(cases, pool, lengths):
     assert int((~keep).sum()) == 18
     out['complete_windows_20'] = pair_comparison([q for q, ok in zip(cases, keep) if ok],
                                                 pool, side[:,keep], target[:,keep])
+    out['coverage'] = coverage(cases, pool, lengths, side, target)
     return out
 
 
