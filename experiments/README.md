@@ -123,6 +123,8 @@ python3 -I experiments/peak-spacing/report.py experiments/peak-spacing/slots.csv
 
 [Faster calling and the next 20 seconds](../theories/failed/eight-onsets.md#replay) · [Plan](eight-onsets/plan.md) and [checks](eight-onsets/notes.md).
 
+[T-3211 · Past buzz adjacency and next marked minutes](../theories/failed/norwegian-buzz-adjacency.md) · [Frozen plan](recheck-norwegian-buzz-clustering-at-fixed-count-and-recency/plan.md) · [Scorer](recheck-norwegian-buzz-clustering-at-fixed-count-and-recency/score.py) · [Independent check](recheck-norwegian-buzz-clustering-at-fixed-count-and-recency/check.py). Pinned S23 input. Expect 660 windows in seven groups and MAE 0.613034 vs 0.617446.
+
 ## Completed click gaps before hunt end
 
 [T-3097 report](../theories/failed/hunt-gap-timing.md) · [Plan](recheck-hunt-gap-timing/plan.md) · [Aggregate output](recheck-hunt-gap-timing/output.json). Use the pinned [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt outside the clone. Both replays expect 10,542 forecasts and Brier 0.134281 vs 0.134591.
