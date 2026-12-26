@@ -17,6 +17,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-3109 · Can an array distinguish moving sources from their images?](multi-scene.md)
+
 [T-2862 · Shared starts and incomplete coverage](shared-start-bounds.md) checks the limits of the click catalogue. Synchronized audio on both occupied tags through the descent is needed to tell which whale started.
 
 [T-3020 · Does the tag wearer start when the next click is overdue?](overdue-entry.md) had eight starts across 249 opportunities. Documented coverage and positively bracketed starts on separate tags would resolve the timing test.
@@ -25,11 +27,15 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3014 · Pursuit before reduced stroking](pursuit-before-stroke-drop.md) scored event order on four reused Norway deployments. Only one met the frozen cue-arm floor. A new test needs verified arrivals and time-resolved strokes and pursuits on fresh pairs.
 
+[T-3113 · Refitting the opener forecast](opener-completion-refits.md) finds that uncertain labels can reverse the apparent annotation-level gain when they enter training. The behavioral test needs new continuously recorded paired encounters. [#3113](https://github.com/DenisSergeevitch/whales2human/pull/3113)
+
 [T-2856 · Replaying the Mauritius directions](optical-times.md) recovers the measurement table and asks how another receiver could verify which arrival was picked.
 
 The [click-to-click check](../../experiments/recheck-mauritius-displacement/README.md) failed its criterion on the released display axes. The relative scores for matching and preceding movements changed under the parent bearing convention. The full criterion also failed in the post hoc checks.
 
 [T-1984 · Broken click matches](paired-dive.md) needs comparable movement histories and verified arrivals on new dives.
+
+[T-3110 · Can we recover every emitter in a crowded mixture?](multi-split.md)
 
 For T01, check the [blinded inventory proposal](paired-data.md) before requesting new paired records. The [six paired-descent cases](paired-descent-sources.md) agree within the broader agreement between overlapping annotation exports.
 
@@ -212,6 +218,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1789 · How recent do the neighbours’ clicks have to be?](depth-refresh.md) · @ormeilu [#1789](https://github.com/DenisSergeevitch/whales2human/pull/1789) | Compare updated and projected depths with the same identified neighbour and an independent measure of the feeding layer. |
 | [T-1899 · Do different coda types rank recordings by speed alike in Dominica?](dominica-tempo.md) | On 29 eligible Dominica dates, ranking agreed for 58.90% of date-balanced comparisons versus 50% and 57.48% across click counts. Both pass the original thresholds, though the date resampling ranges include 50%. Compare repeated localized callers using calibrated clocks and independently assigned forms. |
 | [T-1801 · Keeping five clicks](keep-five.md) · @ormeilu [#1801](https://github.com/DenisSergeevitch/whales2human/pull/1801) | Inconclusive. Seek compressed and other five-click calls of equal duration in one caller and bout, with independent recipient tracks. |
+| [T01 · Marked pursuit episode endings](episode-cessation.md) | The end on A raised forecast loss on four reused pairs with the original buzz marks and on three after restoring missing marks. One pair fell below support in both runs. Seek continuous sound and more paired bouts with verified direct arrivals. |
 | [T-1805 · Order of calls beyond repeats, no direction in the Pacific](call-entropy.md) | In single callers of another clan the true order is no easier to guess than shuffles once repeats are out. Or a record that differs from itself read backward, which would point to a rule. |
 | [T-1923 · Does a recording rank carry from the focal role to other roles?](tempo-roles.md) | Only eight dates qualified against ten required. Across roles agreement was 67.07% with equal date weights and 61.07% when pooled. Requiring both forms in the focal role left 48.12% across roles versus 46.47% within the focal role on six dates. Collect more dates with both forms localized to both callers and compare the two directions on identical excerpts. |
 | [T-1834 · Whalers and learning between whales](whalers.md) | Whalers' success did fall on new grounds (1.8 times higher in the first 2.4 years), but 70 logbooks without recorded strikes made it look larger and faster. It is shown for one opening only, the grounds first sighted in 1822. Without the 70 a model of learning between family units no longer fits better than others. Check whether the scanned abstracts show the strikes, else the original logbooks are needed. |
@@ -327,7 +334,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-2821 · Two whales start codas at one moment more often while the tagged one goes down](joint-starts-by-stage.md) | Starts within 0.15 s are 4.8 times chance on the way down and 1.9 times at other stages. Inside a date 2.65 times as high, on seven spent dates. On matched support the ratio falls from 2.46 under wide shifts to 1.33 fixing each second's coda counts ([#3082 audit](joint-starts-by-stage.md#follow-up-hold-each-seconds-coda-counts), unresolved under the plan). Next: independently identified tagged callers with depth on both. |
 | [T-1560 · Alike by setting or by reply](agreement-scale.md) | Whales in one episode favor the same kinds of coda. A call just heard adds almost nothing to that. Find callers tracked across episodes and test who sets the kind. |
 | [T-2304 follow-up · Two-tag coda listing](receiver-listing.md) | Zero pairs met the same-direction comparison. Obtain verified sender times, both listing outcomes and stable receiver movement in the same calling direction. |
-| [T-1752 · Changing together](joint-switch.md) | Voices are not shown to change their kind of coda at the same time (p .75, but half of the pairs cross conversations, see [T-2595](one-name.md)). In episodes with two voices, outside one large date, they did (post hoc). Score the frozen rule on dates outside S01 with a caller for every call. [S19A sensitivity audit](../../experiments/recheck-joint-handoff/README.md): Outside 2 March the simpler score is −0.981 points, with rotation SD 1.175 and +0.857 on omitting two dates (18 pairs). Only 10/24 conversations vary. The 2 March excess has a 22.57% rotation tail. |
+| [T-1752 · Changing together](joint-switch.md) | Voices are not shown to change their kind of coda at the same time (p .75, but half of the pairs cross conversations, see [T-2595](one-name.md)). In episodes with two voices, outside one large date, they did (post hoc). With caller numbers and types mended the test passes, p .04, a lead on spent dates ([T-3106](../../experiments/listed-types/README.md#both-repairs-at-once)). Score the frozen rule on dates outside S01 with a caller for every call. [S19A sensitivity audit](../../experiments/recheck-joint-handoff/README.md): Outside 2 March the simpler score is −0.981 points, with rotation SD 1.175 and +0.857 on omitting two dates (18 pairs). Only 10/24 conversations vary. The 2 March excess has a 22.57% rotation tail. |
 | [T-1388 · Slow endings with labelled callers](slow-ending-caller.md) | Historical Dominica has zero eligible caller pairs. Identify the unit F `4R1` callers on both dates flagged by the post hoc geometry check. |
 | [T-1428 · Who bends first?](who-bends-first.md) | When companions leave the surface together, the second bends down a median 4.3 s after the first (corrected from 7.9 s). [Clock bounds](../../experiments/who-bends-first/clock-bounds.md) keep the 3 s verdict unsettled. Test pairs with better clocks and whales out of sight of each other. |
 | [T-2026 · Do clip edges change a stereo quality estimate?](window-padding.md) · Inconclusive for real clip-edge bias | Continuous stereo recordings with independently labelled clicks: compare full-context estimates with windows cut before filtering, using the same fixed candidates and exact edge distances. |
