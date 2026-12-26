@@ -8464,6 +8464,10 @@ bottom, and supply that external text file with --manual. Approximate
 crowded centers separately where visible. The hand sensitivity depends
 on this judgment. The paper's exposure interval is hard-coded.
 
+## Reef echo and day balance
+
+[T02 · Does echo agreement transfer across days?](id-masterpeak-reefaudit.md) · [Interpretation](../theories/current/bahamas-echo.md)
+
 ## Bahamas echo test
 
 [Evidence gap](../theories/current/bahamas-echo.md) · [Plan](bahamas-echo-plan.md) ·
