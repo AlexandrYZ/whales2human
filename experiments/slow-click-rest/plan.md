@@ -72,10 +72,12 @@ The first question (surface time) was the one claimed; it showed nothing on deve
 ## Commands
 
 ```sh
-D=~/whales-data/S300F-slowrest      # appB.pdf, thesis.pdf, Manuscript_mtab_etab.Rd, 2019.Rdata, p106.svg, pages/
+D=/path/to/inputs      # outside the repository: appB.pdf, thesis.pdf, Manuscript_mtab_etab.Rd, 2019.Rdata, p106.svg, pages/
 E=experiments/slow-click-rest
 python3 -I $E/score.py blind $D/pages $D/Manuscript_mtab_etab.Rd $D/2019.Rdata $D/p106.svg > $E/blind.txt
 python3 -I $E/score.py score $D/pages $D/Manuscript_mtab_etab.Rd $D/2019.Rdata $D/p106.svg > $E/score.txt
 ```
 
 The blind run prints counts of case dives per test whale without any outcome. The score is run once.
+
+*26 December 2026: a private folder name in the first command line was replaced by a placeholder. Nothing else above has changed since `120152a72`, before the score. Three statements above are corrected on the [result page](../../theories/failed/slow-click-next-dive.md#corrected-after-review): whose slow clicks the development pages mark, what had been read of the test whales, and the development numbers, which rest on a 2019 table with missing feeding marks.*

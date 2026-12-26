@@ -1,6 +1,6 @@
 """After a slow click on the climb: the caller's surface time (first question, development only) and its next deep dive.
 
-Post hoc note after review: rests() puts log surface minutes in column 2; for the scored test outcome.py replaces
+Post hoc note after review: rests() puts log surface minutes in column 2; for the scored test outcome() replaces
 column 2 by the next dive's log(1 + buzzes), and fit()/residual() use whatever column 2 holds.
 
 Shared rules: dives, cases, the rival and the score. Minute tables and slow clicks are read by the T-2258 programs in
