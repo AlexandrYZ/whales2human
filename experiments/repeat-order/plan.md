@@ -28,3 +28,7 @@ For each typed X, U is latest typed same-role end in [X start−30, X start]. V 
 No independently identified listener. Local roles can pool animals even within a bout, 133b has uncertain focal credit and 061b has known ambiguity. No audio to bound path, masking, sample timing or echoes. Order is annotation order at a receiver, not verified arrival at B. Missing marks cannot establish silence. Common habits, changing activity and reuse of one cue across targets remain possible.
 
 Run from root with Python 3.11+ using `python3 -I experiments/repeat-order/audit.py "$CSV"`. Independently rebuild from source and check every target, cue, outcome and control against the parent and order counts by a second method. Stop on discrepancies and document fixes. Next evidence would be new pairs with source-verified calls, pre-pair behavior, continuous coverage and contrasts within shared histories.
+
+### Implementation note, 2026-12-26 before scoring
+
+The first read stopped at missing column ICI41. One sw061b row declares 54 clicks. Follow the parent literally for reconstruction, using at most 40 gaps for end and twin length. Its true end is unresolved. As a separate check drop that mark entirely before constructing streams and reference shares and repeat the development analysis. No score was printed before this clarification.
