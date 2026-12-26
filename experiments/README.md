@@ -60969,4 +60969,3 @@ python3 -I experiments/pre-post-pause-asymmetry/check.py --input-root /path/to/i
 ```
 
 Verifies SHA-256 hashes of `S19A` (`17b37605…`) and `S01` (`1856c8bf…`), recomputes interior bout codas, within-`(Date, Tag)` and within-`(Date, Tag, guy_coda_type)` correlations, partial correlations, 2,000-draw date-cluster bootstrap CIs, 2,000-draw within-date time-reversal permutations, LODO, and per-whale/per-type breakdowns independently of `score.py`. Expect **PASS** and verdict `SYMMETRIC_OR_NULL`.
-
