@@ -46,10 +46,18 @@ int main() {
         }
     for(int r=0;r<m;r++) {
         int i;
+#ifdef SEVEN
+        double elapsed[6];
+#else
         double elapsed[7];
+#endif
         if(scanf("%d",&i)!=1) return 1;
         for(double &v:elapsed) if(scanf("%lf",&v)!=1) return 1;
+#ifdef SEVEN
+        for(int skip=6;skip<7;skip++) {
+#else
         for(int skip=0;skip<6;skip++) {
+#endif
             double u[6];
             for(int h=0;h<6;h++) u[h]=elapsed[h+(h>=skip)];
             const uint64_t *bits[6];
