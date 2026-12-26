@@ -1307,6 +1307,14 @@ Run with the frozen S06/S19A subset and the pinned T-2863 forward clock.
 Expect 7,661 scored ticks across 110 periods, with +0.278760 and +0.172931
 joint bits per 1,000 ticks under the two score weights.
 
+## T01 · Coda timing within the current shallow run
+
+[Result and replay](recheck-surface-run-coda/README.md) · [Plan](recheck-surface-run-coda/plan.md) · [#3188](https://github.com/DenisSergeevitch/whales2human/pull/3188)
+
+Use the frozen T-3000 S06/S19A subset. Expect 7,726 issued ticks and nine
+crossing ticks with a listed recent end. Seven have a wholly current
+coda and two are uncertain at the primary clock margin.
+
 ## T-2925 · One, two or three contributing files from six clicks without a caller template?
 
 [T-2925 · One, two or three contributing files from six clicks without a caller template?](six-click-census/README.md) · [Result](../theories/failed/six-click-census.md)
