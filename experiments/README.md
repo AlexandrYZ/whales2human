@@ -183,7 +183,7 @@ The [T01 turn-pause calibration](turn-pause-resolution/README.md#replay-and-scop
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 ## Stereo coverage for tag 061b
 
-[Inventory and replay](id-bandnull-wearer.md) · [Clock control plan](id-bandnull-wearer-sensitivity.md) · [Timing sensitivity](id-bandcopy-wearermarks.md)
+[Inventory and replay](id-bandnull-wearer.md) · [Clock control plan](id-bandnull-wearer-sensitivity.md) · [Timing sensitivity](id-bandcopy-wearermarks.md) · [Held-recording check](id-bandnull-tiltrole.md)
 
 ## T-2641 · IPI mirror
 

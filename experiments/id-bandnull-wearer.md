@@ -28,3 +28,7 @@ git diff --exit-code -- experiments/id-bandnull-wearer*.csv
 ## Timing sensitivity
 
 [Opening marks](id-bandcopy-wearermarks.md) · Four of 99 potential openings carry a timing warning at five seconds. Excluding them preserves the same three mixed groups and the same two at all margins.
+
+## Held-recording check
+
+[Comparison](id-bandnull-tiltrole.md) · Across 66 codas in three recordings, adding stereo tilt to level and lag reduced mean Focal AUC from 0.930 to 0.859. This is a label comparison on one tag, with no independent caller verification.
