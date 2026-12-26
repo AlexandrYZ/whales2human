@@ -26,6 +26,7 @@ class Slot:
     case: Case
     block: tuple   # whole run split by current ending
     flags: tuple   # this position's previous flags at offsets 0,1,...
+    offsets: tuple  # (whole-run shift, previous flag) preserving this C
 
 
 def competing(calls):
@@ -92,13 +93,22 @@ def inventory(root):
             print("cohort", tag, len(directed), dict(counts))
     slots = defaultdict(list)
     for (tag, first), cases in runs.items():
+        if not cases:
+            continue
+        endings = [cases[0].previous] + [c.current for c in cases]
+        assert all(c.previous == endings[i] for i, c in enumerate(cases))
+        positions = {c.line: i for i, c in enumerate(cases, 1)}
         for current in (False, True):
             group = [c for c in cases if c.current == current]
             flags = tuple(c.previous for c in group)
             for i, case in enumerate(group):
                 # All offsets of a constant list give the same assignment.
                 cycle = flags[i:] + flags[:i] if len(set(flags)) > 1 else flags[:1]
-                slots[tag].append(Slot(tag, first, case, (tag, first, current), cycle))
+                j = positions[case.line]
+                n = len(endings)
+                offsets = tuple((k, endings[(j-1+k) % n]) for k in range(n)
+                                if endings[(j+k) % n] == current)
+                slots[tag].append(Slot(tag, first, case, (tag, first, current), cycle, offsets))
                 print("case", tag, first, case, "S+P S", *case.forecasts(BONUS)[:2],
                       "loss", case.loss)
     print("runs", len(runs), "with forecasts", sum(map(bool, runs.values())),
@@ -172,9 +182,40 @@ def phase_tail(day, pairs):
         count, method = 100_000, "sample"
     index = {k: i for i, (k, _) in enumerate(keys)}
     lookups = [(index[p.left.block], index[p.right.block], p.credits) for p in close]
-    threshold = sum(p.actual for p in close)
-    hits = sum(sum(table[o[i], o[j]] for i, j, table in lookups) >= threshold for o in offsets)
+    baseline = sum(p.base for p in close)
+    threshold = sum(p.actual for p in close) - baseline
+    changes = Counter(sum(table[o[i], o[j]] for i, j, table in lookups) - baseline
+                      for o in offsets)
+    hits = sum(n for delta, n in changes.items() if delta >= threshold)
     print("phase_tail", day, method, hits, count, hits/count)
+    if method == "exact":
+        print("label_shifts", day, "twice_net_correct", dict(sorted(changes.items())))
+        assert Fraction(sum(d*n for d, n in changes.items()), count) == sum(
+            p.rotated - p.base for p in pairs)
+        return Fraction(min(changes), 2*len(pairs)), Fraction(max(changes), 2*len(pairs))
+
+
+def audit(day, rows):
+    """Conditional gain bound and pair-specific whole-run control (limits.md)."""
+    capacity = variable = 0
+    credit = Fraction()
+    for p in rows:
+        x, y = p.left, p.right
+        a, b = x.case, y.case
+        adjusted_a, movement_a = a.forecasts(BONUS)[:2]
+        adjusted_b, movement_b = b.forecasts(BONUS)[:2]
+        delta = movement_a - movement_b
+        capacity += abs(sign(adjusted_a - adjusted_b) - sign(delta))
+        # A single run must have one consistent offset at both positions.
+        orders = [sign(delta + BONUS * (u-v))
+                  for i, u in x.offsets for j, v in y.offsets
+                  if x.run != y.run or i == j]
+        assert orders[0] == sign(adjusted_a - adjusted_b)
+        variable += len(set(orders)) > 1
+        credit += Fraction(len(orders) + sum(orders)*sign(a.loss-b.loss), 2*len(orders))
+    bound = Fraction(capacity, 2*len(rows))
+    print("history", day, "bound", bound, "variable", variable, "correct", credit)
+    return bound, credit / len(rows)
 
 
 def scores(rows):
@@ -202,6 +243,7 @@ def report(name, day, n, values):
 
 def panel(name, pairs):
     groups = dated(pairs)
+    ranges, checks = [], []
     for day, rows in groups.items():
         report(name, day, len(rows), scores(rows))
         print("support", day, "calls near variable fixed spoiled",
@@ -209,9 +251,16 @@ def panel(name, pairs):
               sum(p.near for p in rows), sum(len(p.orders) > 1 for p in rows),
               sum(p.actual > p.base for p in rows), sum(p.actual < p.base for p in rows))
         if name == "primary":
-            phase_tail(day, rows)
+            ranges.append(phase_tail(day, rows))
+            checks.append(audit(day, rows))
     values = equal_dates(groups)
     report(name, "equal", len(pairs), values)
+    if checks:
+        bound, reference = map(mean, zip(*checks))
+        print("history equal bound reference", float(bound), float(reference))
+        if None not in ranges:
+            low, high = map(mean, zip(*ranges))
+            print("label_shifts equal min max gain", float(low), float(high))
     return values
 
 

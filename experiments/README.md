@@ -457,17 +457,19 @@ then seven reruns and `verdict retire`.
 ## Previous ending order
 
 [T-3610 evidence](../theories/failed/ending-phase.md) · [Plan](ending-phase/plan.md)
-· [Shared-mark check](ending-phase/competing.md) · [Scorer](ending-phase/score.py)
+· [Shared-mark check](ending-phase/competing.md) · [Gain and history audit](ending-phase/limits.md)
+· [Scorer](ending-phase/score.py)
 
 From the repository root, use the [paired swing download](#paired-swing)
-with the two sw14_119 lines omitted. Put the S19A CSV and six S06 v2
+through the closing `FILES` line, omitting the two sw14_119 lines.
+Put the S19A CSV and six S06 v2
 sw15_*prh10.mat files (078a/c, 090a/b, 091a/b) together in an external
 directory D. The reader checks all seven SHA-256 pins. No manual matching.
 Tested with Python 3.11.16, NumPy 2.4.6 and SciPy 1.17.1.
 
 ```sh
 python3 -I experiments/ending-phase/score.py "$D" > "$D/ending-phase.txt"
-grep -E '^(replay |bridge equal|primary equal|phase_tail |clean equal)' "$D/ending-phase.txt"
+grep -E '^(replay |bridge equal|primary equal|phase_tail |clean equal|history |label_shifts )' "$D/ending-phase.txt"
 ```
 
 Expect T-2989 gain +0.018596 on 288 comparisons, then +0.004847
@@ -475,6 +477,9 @@ on all 780. On 474 with the same current ending, movement 0.715178,
 adjusted 0.712546, shifted 0.715481. March 31 has 132/144 rotations
 tying or beating observed and April 1 has 1/1. Dropping cases with
 a competing mark leaves 301 comparisons and gain −0.009699.
+Expect a conditional gain bound of 0.016716 and a whole-run score
+of 0.714705. The `label_shifts` histogram counts twice the net change
+in correct rankings. Its equal-date gains range from −0.004392 to +0.004411.
 The full output gives every primary pair by S19A lines, twice the
 credit (0, 1 or 2), exclusions, runs and deletions.
 

@@ -104,5 +104,7 @@ loss difference and all five scores with medians and means.
 With the current ending matched and the same pairs kept for every
 shift, adding the previous ending scored 71.25% against 71.52% for
 movement and 71.55% after local shifts. All three April fixes above
-compared unlike current endings. Only March 31 had rankings that could
-change across shifts. Look for such contrasts on several new dives.
+compared unlike current endings. [Moving complete runs](../failed/ending-phase.md#what-if-each-call-keeps-one-ending)
+averaged 71.47%. Even nine successful changes could gain at most
+1.67 points on the matched panel. Check that the target is reachable
+on new dives before scoring.
