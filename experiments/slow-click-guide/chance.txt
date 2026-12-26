@@ -26,9 +26,6 @@ all three         1606    79   -6.9% (-15.0 to  +1.7)          -4.4% (-11.1 to  
     4000 cases: planned baseline +-4.9 points, earlier baseline +-4.2 points
     4500 cases: planned baseline +-4.6 points, earlier baseline +-4.1 points
     5000 cases: planned baseline +-4.4 points, earlier baseline +-3.8 points
-   1069 bouts of all three seasons, 580 with a scatter below 0.06, 1606 cases: 2.77 cases for each steady bout
-   AE22023-705: 26 steady rows (T-2859) would give about 72 cases, if whales and bouts are as here
-   WIL2020-371: 4 steady rows (T-2859) would give about 11 cases, if whales and bouts are as here
 
 4. An earlier bout still sounds in the last 20 s in 2 of 1047 test cases, in the earlier 20 s in 12
    T-1439, frozen rows: 16 pairs, 0.809 clicks/s in the 20 s before the forecast. Its -0.046 is -5.6% of that, and -5.6% of the 0.81 in the plan

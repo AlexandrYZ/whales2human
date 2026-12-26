@@ -7,7 +7,7 @@ The cases, windows and week bootstrap are those of plan.md. Two things differ fr
 - Two baselines are shown side by side: the last 20 s before the first slow click (the plan) and the 20 s before those.
 1. The three ratios by season.
 2. Bouts moved to the listeners of another recording of the same season and length, 400 times.
-3. The width of the range by the number of cases, and what the two unspent recorders could supply.
+3. The width of the range by the number of cases. What a next test needs is in power.py, what unspent recorders hold in supply.py.
 4. How often another bout still sounds in a baseline window, and T-1439's size over the earlier rate of its own rows."""
 import csv
 import math
@@ -171,12 +171,6 @@ def main():
     a, b = widths(test, sizes, PAIRS[0]), widths(test, sizes, PAIRS[1])
     for (n, p), (_, q) in zip(a, b):
         print(f"   {n:5d} cases: planned baseline +-{100 * p:.1f} points, earlier baseline +-{100 * q:.1f} points")
-    rows = [r for y in YEARS for r in table(y, "bouts")]
-    steady = sum(float(r["scatter"]) < 0.06 for r in rows)
-    n = len(sets[-1][1])
-    print(f"   {len(rows)} bouts of all three seasons, {steady} with a scatter below 0.06, {n} cases: {n / steady:.2f} cases for each steady bout")
-    for name, k in (("AE22023-705", 26), ("WIL2020-371", 4)):
-        print(f"   {name}: {k} steady rows (T-2859) would give about {k * n / steady:.0f} cases, if whales and bouts are as here")
 
     n, late, early = sounding(2022) + sounding(2024)
     print(f"\n4. An earlier bout still sounds in the last 20 s in {late} of {n} test cases, in the earlier 20 s in {early}")
