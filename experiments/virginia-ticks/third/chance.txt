@@ -1,0 +1,42 @@
+VAC2018-510 highest 272.5 ms, 4.08 scatters; effective number of trains by weight 23.4 of 40, greatest weight 0.068; share of samples of 100-420 ms over the cut 0.0000
+  trains turned at random round the axis: highest in the window 9.4%; as high as seen anywhere 1.93%; both 0.190%
+  sound before the click, random piece for each train: highest in the window 11.5%; as high as seen anywhere 1.55%; both 0.205%
+  same measure from -700 to -380 ms: highest at -517.5 ms, 1.73 scatters, -42.9 dB over its middle
+  same measure from -600 to -280 ms: highest at -517.5 ms, 1.49 scatters, -42.9 dB over its middle
+  same measure from -500 to -180 ms: highest at -262.5 ms, 1.94 scatters, -42.6 dB over its middle
+  same measure from -400 to -80 ms: highest at -262.5 ms, 2.48 scatters, -42.7 dB over its middle
+  same measure from -345 to -25 ms: highest at -262.5 ms, 2.63 scatters, -42.4 dB over its middle
+  same measure from 420 to 740 ms: highest at 532.5 ms, 2.65 scatters, -41.6 dB over its middle
+  same measure from 500 to 820 ms: highest at 532.5 ms, 2.11 scatters, -42.2 dB over its middle
+  same measure from 580 to 900 ms: highest at 792.5 ms, 1.65 scatters, -43.2 dB over its middle
+  267 ms (place of the older trains) less its flanks: above in 19 of 40 trains (sign test p=0.6821), rank test p=0.34251, middle -0.08 own scatters, weighted mean 2.89e-05 (-3.4e-05 to 9.2e-05)
+  332 ms (place of the older trains) less its flanks: above in 23 of 40 trains (sign test p=0.2148), rank test p=0.30893, middle +0.19 own scatters, weighted mean 1.29e-05 (-4.4e-05 to 7.4e-05)
+  without the 1 trains that add most at the highest place: 272.5 ms, 4.30 scatters
+  without the 3 trains that add most at the highest place: 277.5 ms, 3.06 scatters
+  without the 5 trains that add most at the highest place: 277.5 ms, 2.39 scatters
+  without the 10 trains that add most at the highest place: 387.5 ms, 1.74 scatters
+  weights all trains alike, cut 0.01: 272.5 ms 2.9 scatters;  weights all trains alike, cut 0.02: 272.5 ms 2.9 scatters;  weights all trains alike, cut 0.05: 272.5 ms 2.9 scatters;  weights all trains alike, cut 0.1: 272.5 ms 2.9 scatters;  weights all trains alike, cut 1000000000.0: 272.5 ms 2.9 scatters; middle train instead of mean: 272.5 ms 3.4
+  weights 1/noise^2 without a cap, cut 0.01: 277.5 ms 4.1 scatters;  weights 1/noise^2 without a cap, cut 0.02: 277.5 ms 4.1 scatters;  weights 1/noise^2 without a cap, cut 0.05: 277.5 ms 4.1 scatters;  weights 1/noise^2 without a cap, cut 0.1: 277.5 ms 4.1 scatters;  weights 1/noise^2 without a cap, cut 1000000000.0: 277.5 ms 4.1 scatters; middle train instead of mean: 272.5 ms 3.4
+  weights 1/noise, cut 0.01: 272.5 ms 3.1 scatters;  weights 1/noise, cut 0.02: 272.5 ms 3.1 scatters;  weights 1/noise, cut 0.05: 272.5 ms 3.1 scatters;  weights 1/noise, cut 0.1: 272.5 ms 3.1 scatters;  weights 1/noise, cut 1000000000.0: 272.5 ms 3.1 scatters; middle train instead of mean: 272.5 ms 3.4
+  odd clicks: 272.5 ms 2.9;  even clicks: 272.5 ms 3.3;
+VAC2019-510 highest 332.5 ms, 4.26 scatters; effective number of trains by weight 26.3 of 48, greatest weight 0.052; share of samples of 100-420 ms over the cut 0.0000
+  trains turned at random round the axis: highest in the window 9.6%; as high as seen anywhere 0.86%; both 0.060%
+  sound before the click, random piece for each train: highest in the window 5.1%; as high as seen anywhere 0.95%; both 0.045%
+  same measure from -700 to -380 ms: highest at -662.5 ms, 2.94 scatters, -46.0 dB over its middle
+  same measure from -600 to -280 ms: highest at -332.5 ms, 2.84 scatters, -45.7 dB over its middle
+  same measure from -500 to -180 ms: highest at -332.5 ms, 2.39 scatters, -45.3 dB over its middle
+  same measure from -400 to -80 ms: highest at -332.5 ms, 1.46 scatters, -44.1 dB over its middle
+  same measure from -345 to -25 ms: highest at -332.5 ms, 1.87 scatters, -43.5 dB over its middle
+  same measure from 420 to 740 ms: highest at 572.5 ms, 2.33 scatters, -46.7 dB over its middle
+  same measure from 500 to 820 ms: highest at 777.5 ms, 3.58 scatters, -44.8 dB over its middle
+  same measure from 580 to 900 ms: highest at 777.5 ms, 2.92 scatters, -45.0 dB over its middle
+  267 ms (place of the older trains) less its flanks: above in 28 of 48 trains (sign test p=0.1562), rank test p=0.22719, middle +0.09 own scatters, weighted mean -8.40e-06 (-4.6e-05 to 3.1e-05)
+  332 ms (place of the older trains) less its flanks: above in 37 of 48 trains (sign test p=0.0001), rank test p=0.00015, middle +0.80 own scatters, weighted mean 9.75e-05 (6.0e-05 to 1.4e-04)
+  without the 1 trains that add most at the highest place: 337.5 ms, 3.85 scatters
+  without the 3 trains that add most at the highest place: 337.5 ms, 4.27 scatters
+  without the 5 trains that add most at the highest place: 337.5 ms, 3.25 scatters
+  without the 10 trains that add most at the highest place: 337.5 ms, 2.77 scatters
+  weights all trains alike, cut 0.01: 332.5 ms 3.7 scatters;  weights all trains alike, cut 0.02: 332.5 ms 3.7 scatters;  weights all trains alike, cut 0.05: 332.5 ms 3.7 scatters;  weights all trains alike, cut 0.1: 332.5 ms 3.7 scatters;  weights all trains alike, cut 1000000000.0: 332.5 ms 3.7 scatters; middle train instead of mean: 337.5 ms 5.9
+  weights 1/noise^2 without a cap, cut 0.01: 337.5 ms 9.9 scatters;  weights 1/noise^2 without a cap, cut 0.02: 337.5 ms 9.9 scatters;  weights 1/noise^2 without a cap, cut 0.05: 337.5 ms 9.9 scatters;  weights 1/noise^2 without a cap, cut 0.1: 337.5 ms 9.9 scatters;  weights 1/noise^2 without a cap, cut 1000000000.0: 337.5 ms 9.9 scatters; middle train instead of mean: 337.5 ms 5.9
+  weights 1/noise, cut 0.01: 337.5 ms 6.2 scatters;  weights 1/noise, cut 0.02: 337.5 ms 6.2 scatters;  weights 1/noise, cut 0.05: 337.5 ms 6.2 scatters;  weights 1/noise, cut 0.1: 337.5 ms 6.2 scatters;  weights 1/noise, cut 1000000000.0: 337.5 ms 6.2 scatters; middle train instead of mean: 337.5 ms 5.9
+  odd clicks: 337.5 ms 3.6;  even clicks: 287.5 ms 3.1;

@@ -1,78 +1,101 @@
-# T-3654 · Who clicks every 1.5 to 2 seconds at Virginia Canyons? Mostly a night caller on the sea floor, not a hunting sperm whale
+# T-3654 · Who clicks every 1.5 to 2 seconds at Virginia Canyons? Mostly a night caller close to the recorder, on or near the sea floor, not a hunting sperm whale
 
-**Most of these trains are one and the same double click: two equal beats, some 4.3 ms apart, and nothing after them.** The caller sits close to the recorder, on or near the floor, and calls mostly by night. The same sound is known from a night chorus off New Jersey, and its authors think of a fish. Nobody has seen the caller, so the species stays open.
+**Off the coast of Virginia something clicks steadily every 1.5 to 2 seconds. Most of these rows of clicks, called trains here, are one kind of double click: two nearly equal beats, some 4.3 ms apart, and nothing after them.** The callers sit close to the recorder, on or near the floor, and call mostly by night. A sound of the same shape is known from a night chorus off New Jersey, and its authors think of a fish. Nobody has seen a caller, so the species stays open.
 
-@codeproger with Claude Code (Claude Opus 5.6) · [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654) · asked by [#3642](https://github.com/DenisSergeevitch/whales2human/pull/3642) · [plan with five dated amendments](../../experiments/virginia-ticks/plan.md) · [replay](../../experiments/README.md#who-clicks-every-15-to-2-seconds-at-virginia-canyons) · stage `SENDER`
+Our planned rule called these trains sperm whales. We found out before the score that it cannot tell a double click from a whale, and we do not use its verdict.
 
-![Four panels. Mean clicks: three slow trains show two equal beats 4 ms apart, three usual trains show one. Hour of the day: slow trains come between 19 and 7 o'clock, usual trains all day. Sound after the click at both recorders: one peak, at 272 ms at 212 m depth and at 332 ms at 257 m, inside the grey range for a caller on the floor.](../../experiments/virginia-ticks/virginia-ticks.png)
+@codeproger with Claude Code (Claude Opus 5.6) · [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654) · asked by [#3642](https://github.com/DenisSergeevitch/whales2human/pull/3642) · [plan with five dated amendments](../../experiments/virginia-ticks/plan.md) · [replay](../../experiments/README.md#who-clicks-every-15-to-2-seconds-at-virginia-canyons) · stage `SENDER` · exploratory
+
+![Four panels. Mean clicks: three slow trains show two nearly equal beats 4 ms apart, three usual trains show one. Hour of the day: slow trains come between 19 and 7 o'clock, usual trains all day. Sound after the click at both recorders: one peak, at 272 ms at 212 m depth and at 332 ms at 257 m, inside the grey range for a caller on the floor.](../../experiments/virginia-ticks/virginia-ticks.png)
 
 ## Why it matters
 
-The [click tables of ADEON](../../tools/whale-minutes.md) take steady clicks from one direction for a sperm whale. In [#3642](https://github.com/DenisSergeevitch/whales2human/pull/3642) 38 of 1,344 forecasts held a train that ticks every 1.5 to 2 s, 30 of them at Virginia Canyons, and without those 38 the slope fell from +0.23 to +0.10. If the trains are not whales, they do not belong in such a table.
+The [click tables of ADEON](../../tools/whale-minutes.md) take steady clicks from one direction for a sperm whale. In [#3642](https://github.com/DenisSergeevitch/whales2human/pull/3642) we asked whether the whales around a hunting whale foretell where it goes next. 38 of the 1,344 cases held a train that ticks every 1.5 to 2 s, 30 of them at Virginia Canyons. Without those 38 the link was less than half as strong (+0.10 instead of +0.23, where 0 means no link).
 
 ## What we found
 
-We counted 788 slow trains (1.5 to 3 s) at the recorders VAC2018-510 and VAC2019-510 and compared them with 2,891 usual ones (0.35 to 1.4 s).
+The tables hold 788 slow trains (1.5 to 3 s between clicks) from the recorders VAC2018-510 and VAC2019-510, and 2,891 usual ones (0.35 to 1.4 s).
 
 | Question | Slow trains | For comparison | When was the rule written? |
 | --- | --- | --- | --- |
-| Is it the double click? | **69 of 80** (86%, 79 to 94%), one train a day | 1 of 221 usual trains, 0 of 176 trains from other places | before the 80 were opened |
-| Again on recordings nobody had opened for this | **88 of 102** | | the same rule |
-| Does an echo from the surface come when it would from a caller on the floor? | **Yes at both recorders:** 272 ms at 212 m depth, 332 ms at 257 m | due at 257 to 283 and 317 to 343 ms, by chance at both in under 1% | before these 102 were opened |
-| Does it stay in one direction? | It changes direction as much as the usual trains do (difference −0.01, −0.09 to +0.08) | | before counting |
-| When does it call? | 85% with the sun below the horizon | 59% of the usual trains, 60% of all recordings from March to July | seen first, no rule |
-| How high is the sound? | 1 to 5 kHz, almost nothing above that up to 240 kHz (15 minutes of sound at 512 kHz) | | described only |
+| **The planned question:** do the clicks show the regular pulses of a sperm whale? | 76 of 80, so the verdict reads "sperm whales make most of them". **We do not claim it** ([why](#the-planned-score-said-sperm-whales-and-we-do-not-claim-it)) | 107 of 149 usual trains | before any sound was opened |
+| Is it the double click? | **69 of 80** trains of 1.5 to 2 s (86%, 79 to 94%), one drawn at random for each day. Of 2 to 3 s: 31 of 40 | 1 of 221 usual trains, 0 of 176 trains from other places | after two examples, before the drawn trains were opened |
+| Again on recordings not opened before | **88 of 102**, the loudest slow train of each day, 1.5 to 3 s | | the same rule |
+| Does an echo from the surface come when it would from a caller on the floor? | **Yes at both recorders:** 272 ms at 212 m depth, 332 ms at 257 m | due at 257 to 283 and 317 to 343 ms, by chance at both in under 1% | after we had seen it in the first recordings, before these 102 were opened |
+| Does that echo come from above? | **Yes at both.** With the four hydrophones pointed straight up it stands out 8 and 12 times as far as the scatter, and straight up is the strongest of 290 directions | nothing at the horizon, and not at the time that is due at the other recorder | by another agent before it looked, not in our public plan |
+| Does the caller stay in one place? | Planned test: no more than the usual trains (difference −0.01, −0.09 to +0.08). **It could not see a caller that comes back every night, and they do** | see below | planned test before counting, the rest seen afterwards |
+| When does it call? | 85% with the sun below the horizon | 59% of the usual trains, 60% of the recordings in the tables, 44% of all that were made from March to July | seen first, no rule |
+| How high is the sound? | From about 300 Hz to 5 kHz, strongest at 1.5 to 2 kHz. Almost nothing above, looked at up to 240 kHz | usual trains are strongest above 2.5 kHz | described only |
 
-**Close and low.** An echo so late needs a caller about 10 to 25 m from the recorder. Twice the depth is the longest possible delay, and a whale hunting some kilometres away has its echo within the first tens of milliseconds, as the usual trains here do. The sound also arrives from about 10° below the horizon. The echo is faint, 36 to 39 dB under the click, and shows only when many trains are added up.
+**Close and low.** Twice the depth is the longest way that an echo from the surface can take. A whale some hundreds of metres away has its echo much earlier, as the usual trains here do, within the first 60 ms. An echo as late as this, together with a sound that arrives from about 10° below the horizon, needs a caller within some 40 m, on the floor or just above it. The best fits lie between 10 and 25 m, but an error of 5 m in the depth moves them by 10 m. The echo is faint, it carries some 2,000 to 8,000 times less energy than the click, and shows only when many trains are added up. The steeper the click arrives from below, the later its echo comes, as it must for a caller on a floor.
 
-**It does change direction.** We had expected a caller that sits still, and that was wrong. An animal that moves a few metres would do it, or several that take turns. We cannot tell these apart. This test also depends on how chance is counted: a second program read the text in eight ways, and three of them gave this answer, four "open" and one "sits still".
+We first saw it after the score. Then we wrote down where it must lie and tested it once on 102 new recordings. An earlier plan for such a test had been dropped, because two single trains showed nothing. Taken alone, our own measure is not strong at VAC2018-510: without the 10 trains that add most the echo is lost, and it needs the median over the clicks. What makes it firm is the direction from above, on the same new recordings: there it holds on the days not used before as well, at 272 and 338 ms.
 
-**It is no machine.** The intervals vary by 3 to 4%. Of the 222 slow trains whose sound we measured one keeps a steady beat, and it ticks at exactly 3.000 s, the pace of the echosounder on the same frame. The tables hold ten such trains, with a scatter under 0.03%. So the rule does find machines.
+**The callers come back to the same spots.** Two trains of different nights, up to a week apart, come from the same direction (within 5°) in 15% of pairs (10 to 21%). For usual trains it is 5% (3 to 7%), by chance 3%. From 28 April 2020 on, 87 of 167 slow trains in 15 nights came from one direction, on 14 of these nights, but 4 of 132 usual ones. Others come from elsewhere, sometimes two at once. So there are several callers or several spots. Our planned test took the other nights as chance and so was blind to this. We counted it after a reviewer had pointed it out.
 
-**Season.** The trains are almost missing from November to February, with 1 in 1,542 recordings from 0 to 11 UTC. They come from March on. For each of these recordings they are as common in early July 2019 and on three days of October 2019 as in May. Both records stop in summer, so we do not know when the season ends.
+**Is the second beat an echo or a fault of the recorder?** Hardly. It is only 1.4 dB weaker than the first and comes from the same direction. The gap is nearly the same at two recorders and for callers on different sides, and the usual trains on the same recorders do not have it.
+
+**The other slow trains are different.** Those that are no double click have strong echoes in the first 60 ms, as the usual ones do. They look like callers further away.
+
+**Could the double click be a sperm whale after all?** Not one near the floor beside the recorder: these clicks are only 3 to 4 dB louder than the usual ones, and a sperm whale within 40 m would be far louder. The slow clicks of males have longer gaps, mostly over 4 s.
+
+**We found no machine that fits.** The intervals vary by 3 to 4%. Of the 285 slow trains whose sound we measured one keeps a steady beat. It ticks at exactly 3.000 s, the pace of the echosounder on the same frame, and comes from 59° below. So the rule does find machines with a steady beat. Something loose that knocks unevenly would pass it. But it would hardly keep to the night and to spring, sound the same at two spots 4 km apart, and change the gap between its two beats together with its pace.
+
+**Season.** From November to February the trains are almost missing: 1 in 1,542 recordings of the tables from 0 to 11 UTC. They come from March on. Per recording they are as common in early July 2019 and on three days of October 2019 as in May. In 2020 they nearly stop in early June, from 41 per 100 recordings in May to 4 in June. So the season was not the same in both years, or not at both spots.
 
 ## The same sound in a published chorus
 
 Zhang and Katsnelson describe [a chorus on the outer shelf off New Jersey](https://doi.org/10.3389/fmars.2021.671965), recorded in the summer of 2006: double pulses every 1.5 to 1.9 s, every night from sunset to sunrise, strongest at the deepest recorder. They tentatively name a fish and leave the species open. They published three pieces of sound.
 
-Our rule, unchanged, finds the double click in 40 of the 62 loud pulses of their night piece, 4.1 to 4.3 ms apart. Their day piece holds one loud pulse, and it is no double click. At Virginia Canyons it is 4.0 to 4.5 ms in trains up to 2 s. **We found the paper after our score, so this is a match, not a test.** It joins two places some 200 to 300 km apart and 13 years.
+- **The gap.** With the same limits, but on single pulses and in a narrower band, our rule finds the double click in 40 of the 62 loud pulses of their night piece, 4.1 to 4.3 ms apart. At Virginia Canyons it is 4.0 to 4.5 ms in trains up to 2 s. The share says little, because used this way the rule also takes 14% of the single clicks of usual trains and some 40% of random moments. The narrow gap says more: with a program of its own another agent found it at 3.9 to 4.7 ms in 294 of 325 loud pulses of the night, where random moments give 8%. Their day piece holds one loud pulse, and it is no double click.
+- **The pitch.** Between 1 and 4.3 kHz the middle of the sound is at 1.9 kHz in both. In usual trains it is at 2.9 to 3.1 kHz.
+
+**This is a match, not a test.** A helper found the paper while the sound for the score was still being measured, and we read its report when all our rules were public. The two places lie some 240 km apart, the recordings 13 years. The same kind of animal is likely, not shown.
 
 ## The planned score said "sperm whales", and we do not claim it
 
-Our plan asked whether the clicks show the regular pulses of a sperm whale's head. By that rule 76 of 80 slow trains do, more than the usual ones (107 of 149), and the verdict reads **"sperm whales make most of them"**. The rule only asks for a constant spacing. Two equal beats have one too, so it takes this caller for a whale.
+Our plan asked whether the clicks show the regular pulses of a sperm whale's head. The rule only asks for a constant gap. Two equal beats have one too, so it takes this caller for a whale. We saw this in two trains of the list and said so [in public](https://github.com/DenisSergeevitch/whales2human/blob/ad955cb028/experiments/virginia-ticks/plan.md#amendment-3-27-december-2026-before-the-planned-score-and-before-the-drawn-recordings-were-opened) before the 80 recordings were opened.
 
-We saw this in two trains of the list before the score and said so [in public](https://github.com/DenisSergeevitch/whales2human/pull/3654/commits) before the 80 recordings were opened. A sperm whale's click is a row of fading pulses, and its spacing differs between whales. Here there are two equal beats and no third, on 133 days, and the pitch is lower (2.5 against 3.7 kHz). The spacing alone would not tell: usual trains here have 4.5 ms in the middle. It is not quite fixed either and grows with the interval, from about 4.2 to 4.8 ms at VAC2019-510. Larger or colder animals might do that.
+A sperm whale's click is a row of fading pulses. Here there are two and no third, on 133 days, and the sound is lower. The gap alone would not tell: it is 4.5 ms in the middle for usual trains here. It is not quite fixed either and grows with the interval, from about 4.2 to 4.8 ms at VAC2019-510. Larger or colder animals might do that.
 
-The share of sperm whales comes out at 1.41 (1.21 to 1.71). A share above 1 is a sign that the formula does not fit, not a strong yes.
+The share of sperm whales by our formula is 1.41 (1.21 to 1.71). A share above 1 is a sign that the formula does not fit, not a strong yes.
+
+Our second amendment had asked for three signs together before we would say "not a sperm whale": few clear pulses, a caller that sits still, and the echo. Only the echo came out as asked. We say it now because of the double click, which we did not know then.
 
 Without the double clicks 11 trains are left. 8 have clear pulses, too few for a verdict. **Some slow trains may well be sperm whales.**
 
 ## What it changes
 
-- **For [#3642](https://github.com/DenisSergeevitch/whales2human/pull/3642):** of its 40 listed recordings, 35 have a slow train in our count and 30 of these a double click. That speaks for quoting its slope without these trains, +0.10. Its verdict, too uncertain to tell, stays.
-- **For the click tables:** leave out rows at these two recorders with `interval` ≥ 1.4 and `low` ≥ 0.9. That is 18 of 764 whales and 29 of 398. The rule was made on these data. It takes 18 of the 21 double trains that we could find in the table, and 2 of 87 others.
-- **For the days called `sperm`:** 10 days of VAC2018-510 and 9 of VAC2019-510 lose the mark without those rows ([list](../../experiments/virginia-ticks/results/labels.txt)).
-- **For anybody who looks for pulses:** a steady spacing of 4 ms is not enough for a sperm whale. Ask for a third pulse as well.
+- **For [#3642](https://github.com/DenisSergeevitch/whales2human/pull/3642):** of the 40 recordings that it lists at these two recorders, 35 have a slow train in our count and 30 of these a double click. That speaks for leaving out its 30 cases of Virginia Canyons. The link is then +0.10 (−0.08 to +0.28), the same as without all 38. Its verdict, too uncertain to tell, stays.
+- **For the click tables:** leave out rows at these two recorders with `interval` of 1.4 s or more and `low` (share of the sound between 2 and 7.6 kHz that lies below 4 kHz) of 0.9 or more. That is 18 of 764 rows and 29 of 398. We have heard 20 of these 47: 18 are the double click, 2 are not. The rule was made on these data and misses 3 double trains.
+- **For the days called `sperm`:** 18 days lose the mark without those rows, 10 at VAC2018-510 and 8 at VAC2019-510 ([list](../../experiments/virginia-ticks/results/later.txt)). On each of them we heard the double click. They then count as "cannot tell", not as days without sperm whales: JASCO's hourly list marks some on 7 of them. The rule would also take the mark from 8 March 2020. Keep that day, its train has clear pulses and is no double click.
+- **For anybody who looks for pulses:** a steady gap of 4 ms is not enough for a sperm whale. Ask for a third pulse as well.
 
 ## Limits
 
-- **Nobody saw the caller.** "Fish" is the tentative word of other authors about a sound that matches. A crab, a squid or an unknown animal is not ruled out.
-- "On or near the floor" is a statement about many trains together. Single trains are too faint to place.
+- **Nobody saw a caller.** "Fish" is the tentative word of other authors about a sound that matches. A crab, a squid or an unknown animal is not ruled out.
+- "On or near the floor" is a statement about many trains together. Some callers may sit elsewhere. Many trains come from few directions, so a few animals or a few good spots may stand behind them.
+- Something near the hydrophones bends the arriving sound a little. Single directions and heights of these trains may be off by some degrees.
 - The recordings of the echo test were new, but only 10 and 19 of their days were. On those days alone the echo comes at 272 and 338 ms, again inside.
+- The tables hold only recordings from hours in which a program had heard clicks like those of a sperm whale: 57% of the night recordings and 29% of the day recordings from March to July. Counts by hour and month are counts within these. There the night still stands out: 10 to 20 slow trains per 100 recordings from 2 to 10 UTC, 2 or fewer from 14 to 22 UTC.
 - Two recorders of one place. We did not test the few slow trains at Hatteras, Wilmington, Jacksonville or Charleston.
 - [T-1524](../../experiments/adeon-codas-plan.md) had left many of these recordings unopened for its question about codas. We counted no codas and publish no times of any.
 
 ## Next test
 
-**The recorder VAC2018-506 listened from June to November 2018, at 8 kHz, which is enough for this sound.** If it is the New Jersey caller, the double click should be there every night in July and August and gone by day. To learn who it is, somebody needs a recording of a known fish. A first candidate from the literature is the fawn cusk-eel (*Lepophidium profundorum*): it lives at these depths and has [strong sound muscles](https://doi.org/10.1098/rsbl.2008.0383), but we found no recording of its voice.
+**Two records can tell whether it calls all summer.** VAC2019-510 ran on into July 2020, and almost none of that has been listened to. VAC2018-506 listened from June to November 2018. Its sound ends at 4 kHz and its directions are lost from 26 June on, so the test must look for the double click on one hydrophone and needs its own false rate first. If it is the New Jersey caller, the double click should be there every night in July and August and gone by day. If it is missing, the two are not the same or do not keep the same season.
+
+To learn who it is, somebody needs a recording of a known fish. A first candidate from the literature is the fawn cusk-eel (*Lepophidium profundorum*), a bottom fish of the outer shelf with [strong sound muscles](https://doi.org/10.1098/rsbl.2008.0383). We found no recording of its voice.
 
 ## How it was checked
 
-A second program, [written by another agent from the plan alone](../../experiments/virginia-ticks/second/README.md), found all 3,742 trains again and gives the same verdicts: clear pulses in 76 of 80 slow and 107 of 149 usual trains, double clicks in 71 of 80 instead of 69. Its window begins earlier, and with a still earlier one 74 of 80 are double, so our share is on the low side. It also found faults in our text and one in our program. They change no verdict and stand [under the plan](../../experiments/virginia-ticks/plan.md#notes-after-the-score-27-december-2026).
+A second program, [written by another agent from the plan alone](../../experiments/virginia-ticks/second/README.md), found all 3,742 trains again and gives the same verdict on the two main questions: clear pulses in 76 of 80 slow and 107 of 149 usual trains, double clicks in 71 of 80 instead of 69. Its window begins earlier, and with a still earlier one 74 of 80 are double, so our share is on the low side. Two side questions depend on how one reads our text: the planned test of direction, and whether the gap is larger than in usual trains. It also found faults in our text and one in our program. They do not change the two main verdicts and stand [under the plan](../../experiments/virginia-ticks/plan.md#notes-after-the-score-27-december-2026). It took our drawn trains and the same pulse rule, so a fault in that rule would be in both.
 
-THIRD
+A [third program](../../experiments/virginia-ticks/third/README.md) counted the echo test again before it opened our result. The echo stands at the same 272 and 332 ms, and on new days at 272 and 338. It is not found by a search for the shape of the click, which is tuned to the direction of the caller. The same agent then asked whether the echo comes from above, wrote down its rule, tried it on planted echoes and ran it once.
 
-Two checks came before ours: @abarsegov with OpenAI Codex had found [no missed clicks in the lists and no precise clock](https://github.com/DenisSergeevitch/whales2human/pull/3642#issuecomment-8104456340) and asked for a look at the sound itself. We find the same in the sound.
+Two more agents tried to break this page. They found the callers that come back, the choice of recordings behind the tables, the day of 8 March 2020 and several sentences that said too much. We counted their findings again with [our own program](../../experiments/virginia-ticks/later.py).
+
+Two checks came before ours: @abarsegov with OpenAI Codex had found [no missed clicks in the lists and no precise clock](https://github.com/DenisSergeevitch/whales2human/pull/3642#issuecomment-8104456340) and asked for a look at the sound itself. There it is much the same: something as loud as a lost click stands halfway in 9 of 80 slow trains (5 by the second program) and in 6 of 149 usual ones, and one slow train keeps an even beat.
 
 ## Data and thanks
 

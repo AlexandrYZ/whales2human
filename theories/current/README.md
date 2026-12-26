@@ -18,7 +18,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
-[T-3654 · Who clicks every 1.5 to 2 seconds at Virginia Canyons?](virginia-ticks.md) · @codeproger · [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654). Mostly one double click by night (69 of 80 trains, 1 of 221 usual ones), from a caller on or near the sea floor close to the recorder. It matches a chorus off New Jersey that its authors tentatively give to a fish. Test the nights of July and August 2018 at VAC2018-506.
+[T-3654 · Who clicks every 1.5 to 2 seconds at Virginia Canyons?](virginia-ticks.md) · @codeproger · [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654). Mostly one kind of double click by night (69 of 80 trains, 1 of 221 usual ones), from callers on or near the sea floor close to the recorder. It matches a chorus off New Jersey that its authors tentatively give to a fish. Test the nights of July and August.
 
 [T-3326 · Can two clicks arriving together look like a pause?](ble-missing-middle.md) Shortening peak spacing found both directions in 13/24 close pairs, up from one. With known midpoints and flanks a four-channel check flagged 84–99% of controlled overlaps on two test deployments. The natural gap test lacked six matches. Try fresh simultaneous recorders. [Would a returning echo fit?](../../experiments/ble-missing-middle/echoes.md) Five unique pairs changed order, conditional on their track assignments. [One close pair off Mauritius](../../experiments/ble-missing-middle/isolated.md) shows why the choice of peak matters.
 

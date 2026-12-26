@@ -1,0 +1,19 @@
+VAC2018-510 up beam, fresh, days not used before: 10 trains in 8 weeks, 272.5 ms (7.0 scatters); whole weeks drawn again: inside 98.7%; axis of each train turned at random: as high in 12 of 20000
+VAC2018-510 up beam, fresh, all: 40 trains in 13 weeks, 272.5 ms (7.9 scatters); whole weeks drawn again: inside 100.0%; axis of each train turned at random: as high in 0 of 20000
+   loudness lowest third (middle 18.9): 262.5 ms (6.3 scatters), echo/click 14.7e-5 (6.9 to 24.9)
+   loudness middle (middle 22.4): 272.5 ms (6.2 scatters), echo/click 7.7e-5 (5.1 to 10.9)
+   loudness highest third (middle 26.0): 272.5 ms (14.3 scatters), echo/click 5.7e-5 (4.5 to 7.2)
+   height lowest third (middle -6.6): 267.5 ms (5.9 scatters), echo/click 7.5e-5 (5.0 to 10.8)
+   height middle (middle -11.6): 267.5 ms (13.5 scatters), echo/click 9.7e-5 (6.2 to 14.9)
+   height highest third (middle -17.8): 272.5 ms (8.1 scatters), echo/click 4.3e-5 (3.1 to 5.4)
+   loudness against depth of the height below the horizon, rank correlation [3.721e-01 1.000e-04] ; bearings by 45 degrees [14  5  2 17 13 29 19 13]
+VAC2019-510 up beam, fresh, days not used before: 19 trains in 12 weeks, 337.5 ms (9.0 scatters); whole weeks drawn again: inside 100.0%; axis of each train turned at random: as high in 3 of 20000
+VAC2019-510 up beam, fresh, all: 48 trains in 14 weeks, 332.5 ms (11.8 scatters); whole weeks drawn again: inside 100.0%; axis of each train turned at random: as high in 0 of 20000
+   loudness lowest third (middle 20.3): 332.5 ms (9.5 scatters), echo/click 9.1e-5 (2.8 to 16.4)
+   loudness middle (middle 23.6): 332.5 ms (12.3 scatters), echo/click 6.1e-5 (3.1 to 9.7)
+   loudness highest third (middle 27.2): 337.5 ms (20.5 scatters), echo/click 6.3e-5 (5.0 to 7.5)
+   height lowest third (middle -6.6): 332.5 ms (13.0 scatters), echo/click 10.6e-5 (7.4 to 14.5)
+   height middle (middle -10.0): 332.5 ms (19.9 scatters), echo/click 6.8e-5 (4.7 to 8.6)
+   height highest third (middle -12.9): 337.5 ms (11.5 scatters), echo/click 3.6e-5 (2.0 to 5.3)
+   loudness against depth of the height below the horizon, rank correlation [0.0712 0.428 ] ; bearings by 45 degrees [59  0  3 12  1  5 13 33]
+double rule by the mean click of the train instead of the single clicks: 89 double of 102 , same verdict as the column values in 97

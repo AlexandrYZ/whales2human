@@ -182,3 +182,11 @@ A second program, written by another agent from this text, found what the text h
 - **Test A depends on how chance is counted.** Of eight readings of the text three give "moves like the whales", four "open" and one "sits still".
 - **Question 2 depends on the mean:** −1.5% (−5.7 to +3.0) with logarithms as in our program, −4% (−6 to −2) with medians. For a double click it means nothing.
 - **Trains slower than about 2.5 s are hard to find,** because the tracker asks for 10 clicks in each half minute.
+
+From the review of the page, the same day:
+
+- **Test A was blind to a caller that comes back.** It takes the other nights as chance. Trains of different nights do come from the same direction more often than usual trains (15% against 5% of pairs, [`later.txt`](results/later.txt)).
+- **The echo test had a history that amendment 5 tells only in part.** Test B, planned in amendment 2, was dropped in amendment 3 because two single trains showed no echo. The windows of test D were set after the echo had been seen at 267 and 332 ms.
+- **The paper on the New Jersey chorus** was found by a helper while the sound for the score was being measured, and its sound compared with two trains opened before. Its report was read after amendment 5 had been published. No rule was changed because of it.
+- **Chance in test D** is 9.7% at one recorder, 6 of 62 places, not about 8%. At both it stays under 1%. The rule asks only where the highest place lies, not how high it is.
+- **Hour and month** are counted in recordings that a program had chosen because it heard clicks: 57% of the night recordings and 29% of the day recordings from March to July.

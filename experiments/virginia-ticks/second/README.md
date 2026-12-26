@@ -11,6 +11,7 @@ python3 count.py                                                              # 
 for f in virginia listed pilot north sperm; do python3 measure.py $f; done
 python3 score.py                                                              # score.txt
 python3 stay.py                                                               # stay.txt
+python3 earlier.py                                                            # earlier.txt, test C with an earlier window, after the comparison
 ```
 
 What it found is in the [notes at the end of the plan](../plan.md#notes-after-the-score-27-december-2026). `compare.txt` sets both programs side by side, train by train.

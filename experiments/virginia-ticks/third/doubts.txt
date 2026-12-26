@@ -1,0 +1,46 @@
+
+1. VAC2018-510 due (257, 283)
+   fresh double (40), plain: highest 100-420 ms at 272.5 (3.8 scatters, 9.5e-5); highest 17-100 ms at 59.5, 0.7e-5 = 0.3 of the same scatters; 420-790: 532.5 (2.1)
+   fresh double (40), up: highest 100-420 ms at 272.5 (7.9 scatters, 8.6e-5); highest 17-100 ms at 24.5, 0.8e-5 = 0.8 of the same scatters; 420-790: 712.5 (2.3)
+   old double (72), plain: highest 100-420 ms at 267.5 (3.8 scatters, 16.5e-5); highest 17-100 ms at 24.5, 3.9e-5 = 0.9 of the same scatters; 420-790: 432.5 (1.5)
+   old double (72), up: highest 100-420 ms at 267.5 (8.8 scatters, 12.1e-5); highest 17-100 ms at 24.5, 1.2e-5 = 0.8 of the same scatters; 420-790: 642.5 (3.1)
+   slow, not double (19), plain: highest 100-420 ms at 107.5 (9.5 scatters, 512.6e-5); highest 17-100 ms at 24.5, 1965.2e-5 = 36.4 of the same scatters; 420-790: 622.5 (1.7)
+   slow, not double (19), up: highest 100-420 ms at 107.5 (9.0 scatters, 135.7e-5); highest 17-100 ms at 24.5, 1116.9e-5 = 74.3 of the same scatters; 420-790: 677.5 (2.3)
+   usual (104), plain: highest 100-420 ms at 112.5 (2.9 scatters, 139.3e-5); highest 17-100 ms at 24.5, 949.2e-5 = 19.5 of the same scatters; 420-790: 647.5 (2.6)
+   usual (104), up: highest 100-420 ms at 162.5 (2.3 scatters, 44.5e-5); highest 17-100 ms at 24.5, 358.6e-5 = 18.8 of the same scatters; 420-790: 647.5 (4.8)
+
+1. VAC2019-510 due (317, 343)
+   fresh double (48), plain: highest 100-420 ms at 332.5 (3.9 scatters, 11.6e-5); highest 17-100 ms at 24.5, 2.4e-5 = 0.8 of the same scatters; 420-790: 777.5 (4.5)
+   fresh double (48), up: highest 100-420 ms at 332.5 (11.8 scatters, 8.4e-5); highest 17-100 ms at 44.5, 0.6e-5 = 0.8 of the same scatters; 420-790: 777.5 (1.9)
+   old double (78), plain: highest 100-420 ms at 332.5 (6.0 scatters, 17.8e-5); highest 17-100 ms at 24.5, 4.0e-5 = 1.4 of the same scatters; 420-790: 722.5 (2.0)
+   old double (78), up: highest 100-420 ms at 332.5 (21.9 scatters, 12.4e-5); highest 17-100 ms at 24.5, 0.5e-5 = 1.0 of the same scatters; 420-790: 727.5 (1.9)
+   slow, not double (28), plain: highest 100-420 ms at 157.5 (37.8 scatters, 118.7e-5); highest 17-100 ms at 39.5, 444.5e-5 = 141.8 of the same scatters; 420-790: 552.5 (61.0)
+   slow, not double (28), up: highest 100-420 ms at 157.5 (15.2 scatters, 21.9e-5); highest 17-100 ms at 39.5, 259.2e-5 = 180.2 of the same scatters; 420-790: 552.5 (191.7)
+   usual (116), plain: highest 100-420 ms at 127.5 (10.4 scatters, 212.8e-5); highest 17-100 ms at 54.5, 558.5e-5 = 27.3 of the same scatters; 420-790: 507.5 (1.1)
+   usual (116), up: highest 100-420 ms at 142.5 (9.8 scatters, 49.2e-5); highest 17-100 ms at 49.5, 151.0e-5 = 30.0 of the same scatters; 420-790: 542.5 (1.1)
+
+2. Strength of the echo and distance. Energy 0-20 ms round the click against the energy of the up beam (and the plain four) in the due window, all double trains; for a caller that calls alike in all directions, a flat mirror at the surface: distance/(path of the echo) = root of the ratio
+   VAC2018-510 up: echo/click -33.5 dB (-34.6 to -32.4); distance if the surface gives all back 9.0 m (7.9 to 10.2), if it gives back a quarter 17.9 m
+   VAC2018-510 plain: echo/click -33.2 dB (-36.5 to -31.4); distance if the surface gives all back 9.3 m (6.4 to 11.4), if it gives back a quarter 18.5 m
+   VAC2019-510 up: echo/click -33.5 dB (-34.5 to -32.7); distance if the surface gives all back 10.9 m (9.7 to 11.9), if it gives back a quarter 21.8 m
+   VAC2019-510 plain: echo/click -32.0 dB (-33.9 to -30.8); distance if the surface gives all back 12.8 m (10.4 to 14.8), if it gives back a quarter 25.7 m
+
+3. Any other bounce? Highest running mean of the up beam and the plain four outside the due window, double trains, against the echo itself
+   VAC2018-510 up: echo 10.3e-5, next 1.4e-5 at 309.5 ms, scatter 0.77e-5; at 80+-15 ms -1.0e-5
+   VAC2018-510 plain: echo 11.9e-5, next 3.8e-5 at 334.5 ms, scatter 2.64e-5; at 80+-15 ms -6.0e-5
+   VAC2019-510 up: echo 10.4e-5, next 0.8e-5 at 294.5 ms, scatter 0.40e-5; at 80+-15 ms -0.9e-5
+   VAC2019-510 plain: echo 14.6e-5, next 4.0e-5 at 24.5 ms, scatter 2.00e-5; at 80+-15 ms -3.7e-5
+
+4. Delay of the echo in single trains (own click envelope slid along the up beam, 100-420 ms) against the height of the direct click
+   VAC2018-510: strongest place inside the window in 48 of 112 trains (fresh 17 of 40; chance 9); among those over 6 scatters 9 of 10
+      delays 10/25/50/75/90%: [263.2 265.  266.5 269.1 273.5] ms, i.e. shorter than 2H/c (1500 m/s) by 24.3 m, at 1490 m/s by 26.9 m
+      height against delay in 32 trains: rank correlation -0.50 (p=0.0039; a caller on a flat floor gives a negative one: the steeper down, the nearer, the later). c*delay = 402.1 m -1.01 m (-2.75 to -0.23) / sin(angle below); minus the second number would be the height of the hydrophones over the floor
+   VAC2019-510: strongest place inside the window in 74 of 126 trains (fresh 29 of 48; chance 10); among those over 6 scatters 20 of 20
+      delays 10/25/50/75/90%: [326.5 329.4 331.5 333.5 334.4] ms, i.e. shorter than 2H/c (1500 m/s) by 16.8 m, at 1490 m/s by 20.1 m
+      height against delay in 43 trains: rank correlation -0.58 (p=0.0000; a caller on a flat floor gives a negative one: the steeper down, the nearer, the later). c*delay = 499.4 m -0.90 m (-1.37 to -0.42) / sin(angle below); minus the second number would be the height of the hydrophones over the floor
+
+5. Height of the direct sound against bearing (does the mast lean?): height = a + b cos(bearing - f)
+   VAC2018-510 double (112): a -10.8, b 4.7 toward -153; heights 10/50/90% [-20.4 -11.6  -4.7]; share below the horizon 98%
+   VAC2018-510 usual (104): a +0.3, b 4.6 toward -179; heights 10/50/90% [-5.9 -2.7  3.9]; share below the horizon 73%
+   VAC2019-510 double (126): a -10.6, b 1.4 toward 155; heights 10/50/90% [-13.4 -10.   -6. ]; share below the horizon 99%
+   VAC2019-510 usual (116): a -0.5, b 3.6 toward 120; heights 10/50/90% [-6.8 -1.2  6.8]; share below the horizon 59%

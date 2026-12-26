@@ -84,16 +84,19 @@ def stacked(out):
             print(f"{n} {name}, {len(x)} trains, twice the depth {2000 * depth / 1500:.0f} ms: greatest pieces of 5 ms at " + ", ".join(f"{at[i]:.0f} ms ({(b[i] - m) / s:.1f} scatters, {10 * np.log10(max(b[i], 1e-9)):.0f} dB)" for i in top))
 
 
+def sun(rec, minutes=4):
+    """Height of the sun at 37.2 N, 74.5 W some minutes after a time, to about half a degree"""
+    lat = np.radians(37.2)
+    t = datetime.datetime.strptime(rec, "%Y%m%dT%H%M%SZ") + datetime.timedelta(minutes=minutes); n = (t - datetime.datetime(2000, 1, 1, 12)).total_seconds() / 86400; g = np.radians(357.528 + 0.9856003 * n); l = np.radians(280.46 + 0.9856474 * n) + np.radians(1.915 * np.sin(g) + 0.02 * np.sin(2 * g))
+    e = np.radians(23.439); ra = np.arctan2(np.cos(e) * np.sin(l), np.cos(l)); dec = np.arcsin(np.sin(e) * np.sin(l)); hour = np.radians((280.46062 + 360.98564737 * n - 74.5) % 360) - ra; return np.degrees(np.arcsin(np.sin(lat) * np.sin(dec) + np.cos(lat) * np.cos(dec) * np.cos(hour)))
+
+
 def night(out):
-    """Height of the sun in the middle of each recording at 37.2 N, 74.5 W, to about half a degree"""
-    rows = ticks.read(pathlib.Path(out) / "virginia-all.csv"); lat = np.radians(37.2)
-    def sun(rec):
-        t = datetime.datetime.strptime(rec, "%Y%m%dT%H%M%SZ") + datetime.timedelta(minutes=4); n = (t - datetime.datetime(2000, 1, 1, 12)).total_seconds() / 86400; g = np.radians(357.528 + 0.9856003 * n); l = np.radians(280.46 + 0.9856474 * n) + np.radians(1.915 * np.sin(g) + 0.02 * np.sin(2 * g))
-        e = np.radians(23.439); ra = np.arctan2(np.cos(e) * np.sin(l), np.cos(l)); dec = np.arcsin(np.sin(e) * np.sin(l)); hour = np.radians((280.46062 + 360.98564737 * n - 74.5) % 360) - ra; return np.degrees(np.arcsin(np.sin(lat) * np.sin(dec) + np.cos(lat) * np.cos(dec) * np.cos(hour)))
+    rows = ticks.read(pathlib.Path(out) / "virginia-all.csv")
     for name, low, high in (("slow", *ticks.SLOW), ("usual", *ticks.USUAL)):
         h = np.array([sun(r["recording"]) for r in rows if low <= r["interval"] < high]); print(f"{name}: {np.mean(h < -0.8):.1%} of {len(h)} trains with the sun below the horizon, {np.mean(h < -6):.1%} with the sun more than 6 degrees below")
     every = [r["recording"] for n in ticks.SETS["virginia"] for r in csv.DictReader(gzip.open(ticks.MINUTES / f"recordings/{n}.csv.gz", "rt")) if "03" <= r["recording"][4:6] <= "07"]; low = np.array([sun(r) < -0.8 for r in every]); hour = np.array([int(r[9:11]) for r in every])
-    print(f"all {len(every)} recordings from March to July: {low.mean():.1%} with the sun below the horizon")
+    print(f"{len(every)} recordings of the tables from March to July: {low.mean():.1%} with the sun below the horizon")
     slow = collections.Counter(int(r["recording"][9:11]) for r in rows if ticks.SLOW[0] <= r["interval"] < ticks.SLOW[1]); print("slow trains per 100 recordings of March to July by hour UTC:", " ".join(f"{h}:{100 * slow[h] / max((hour == h).sum(), 1):.0f}" for h in range(24)))
     for n in ticks.SETS["virginia"]:
         heard = collections.Counter(r["recording"][:6] for r in csv.DictReader(gzip.open(ticks.MINUTES / f"recordings/{n}.csv.gz", "rt")) if r["recording"][9:11] < "11"); found = collections.Counter(r["recording"][:6] for r in rows if r["recorder"] == n and ticks.SLOW[0] <= r["interval"] < ticks.SLOW[1] and r["recording"][9:11] < "11")

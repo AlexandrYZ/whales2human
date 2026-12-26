@@ -1,0 +1,24 @@
+a1 from 1500 Hz, over 6 dB: 4 events (0 a minute), double 2 (50%), delay within 3.9-4.7 ms 0 (0% of them, 0.0 a minute); random moments: double 41.2%, delay 3.9-4.7 8.3%
+    delays from 1.9 ms in 0.4 ms steps: 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0
+a1 from 1500 Hz, over 10 dB: 1 events (0 a minute), double 0 (0%), delay within 3.9-4.7 ms 0 (0% of them, 0.0 a minute); 
+    delays from 1.9 ms in 0.4 ms steps: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+a2 from 1500 Hz, over 6 dB: 1906 events (89 a minute), double 1381 (72%), delay within 3.9-4.7 ms 994 (72% of them, 46.6 a minute); middle delay of these 4.22 ms, middle 80% 4.10-4.28; random moments: double 41.7%, delay 3.9-4.7 7.9%
+    delays from 1.9 ms in 0.4 ms steps: 5 6 7 16 258 917 77 47 19 13 6 5 1 2 2 0 0 0
+a2 from 1500 Hz, over 10 dB: 325 events (15 a minute), double 298 (92%), delay within 3.9-4.7 ms 294 (99% of them, 13.8 a minute); middle delay of these 4.24 ms, middle 80% 4.20-4.25; 
+    delays from 1.9 ms in 0.4 ms steps: 0 0 0 0 3 292 2 1 0 0 0 0 0 0 0 0 0 0
+a3 from 1500 Hz, over 6 dB: 40 events (120 a minute), double 33 (82%), delay within 3.9-4.7 ms 30 (91% of them, 90.0 a minute); middle delay of these 4.15 ms, middle 80% 4.04-4.20; random moments: double 42.7%, delay 3.9-4.7 7.3%
+    delays from 1.9 ms in 0.4 ms steps: 0 0 0 0 3 29 1 0 0 0 0 0 0 0 0 0 0 0
+a3 from 1500 Hz, over 10 dB: 12 events (36 a minute), double 12 (100%), delay within 3.9-4.7 ms 12 (100% of them, 36.0 a minute); middle delay of these 4.17 ms, middle 80% 4.16-4.20; 
+    delays from 1.9 ms in 0.4 ms steps: 0 0 0 0 0 12 0 0 0 0 0 0 0 0 0 0 0 0
+a1 from 300 Hz, over 6 dB: 26 events (1 a minute), double 0 (0%), delay within 3.9-4.7 ms 0 (0% of them, 0.0 a minute); random moments: double 37.3%, delay 3.9-4.7 4.7%
+    delays from 1.9 ms in 0.4 ms steps: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+a1 from 300 Hz, over 10 dB: 15 events (1 a minute), double 0 (0%), delay within 3.9-4.7 ms 0 (0% of them, 0.0 a minute); 
+    delays from 1.9 ms in 0.4 ms steps: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+a2 from 300 Hz, over 6 dB: 1420 events (67 a minute), double 1216 (86%), delay within 3.9-4.7 ms 932 (77% of them, 43.7 a minute); middle delay of these 4.22 ms, middle 80% 4.13-4.26; random moments: double 44.9%, delay 3.9-4.7 18.1%
+    delays from 1.9 ms in 0.4 ms steps: 4 10 8 11 221 921 11 11 2 9 4 2 1 0 1 0 0 0
+a2 from 300 Hz, over 10 dB: 64 events (3 a minute), double 64 (100%), delay within 3.9-4.7 ms 63 (98% of them, 3.0 a minute); middle delay of these 4.24 ms, middle 80% 4.20-4.25; 
+    delays from 1.9 ms in 0.4 ms steps: 0 0 0 1 0 63 0 0 0 0 0 0 0 0 0 0 0 0
+a3 from 300 Hz, over 6 dB: 34 events (102 a minute), double 30 (88%), delay within 3.9-4.7 ms 29 (97% of them, 87.0 a minute); middle delay of these 4.16 ms, middle 80% 4.04-4.20; random moments: double 43.0%, delay 3.9-4.7 15.0%
+    delays from 1.9 ms in 0.4 ms steps: 0 0 0 0 1 29 0 0 0 0 0 0 0 0 0 0 0 0
+a3 from 300 Hz, over 10 dB: 12 events (36 a minute), double 12 (100%), delay within 3.9-4.7 ms 12 (100% of them, 36.0 a minute); middle delay of these 4.17 ms, middle 80% 4.16-4.20; 
+    delays from 1.9 ms in 0.4 ms steps: 0 0 0 0 0 12 0 0 0 0 0 0 0 0 0 0 0 0
