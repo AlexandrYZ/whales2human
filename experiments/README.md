@@ -41744,6 +41744,17 @@ python3 after-elsewhere.py doubtful
 
 Expect `THE TEST` with +0.33 (+0.12 to +0.53), p 0.0020, and `HOLDS`, one minute ([output](newcomer-course/test-elsewhere.txt)). `explore` is Blake Escarpment, where the settings were chosen ([output](newcomer-course/explore-elsewhere.txt)), then the [counts](newcomer-course/count-elsewhere.txt) and [made-up whales](newcomer-course/worlds-elsewhere.txt). `angles`, `turning` and `doubtful` came after the score. `python3 after-elsewhere.py truth ble384.pkl` needs the tracks of [`adeon/scan.py`](adeon/scan.py) ([output of all four](newcomer-course/after-elsewhere.txt)).
 
+**Could the recorders turn there?** [Fourth plan](newcomer-course/plan-turns.md), with `stretches.csv` of [#3294](https://github.com/DenisSergeevitch/whales2human/pull/3294):
+
+```sh
+curl -fL https://raw.githubusercontent.com/sergey-nechaev/whales2human/6b429cd3216/experiments/recorder-turns/stretches.csv -o stretches.csv
+sha256sum stretches.csv   # 3bd865f70509ad5f6f16506e7b2e662a891c42c1008f449db21848b9c2c26a9f
+python3 turns.py score stretches.csv
+python3 after-turns.py
+```
+
+Expect `BY THE RULE: A TURN STAYS POSSIBLE`, about five minutes ([output](newcomer-course/test-turns.txt), [counts before the score](newcomer-course/count-turns.txt)). `after-turns.py` came after the score ([output](newcomer-course/after-turns.txt)).
+
 Expect -0.06 m/s (-0.23 to +0.08) to the middle of the hunters, -0.07 (-0.25 to +0.08) to the nearest one, and `GOING TO THE HUNTERS AT 0.30 m/s OR MORE IS RULED OUT` ([output](newcomer-course/test-join.txt)). The others make [explore-join.txt](newcomer-course/explore-join.txt), [count-join.txt](newcomer-course/count-join.txt), [worlds-join.txt](newcomer-course/worlds-join.txt) and, after the score, [after-join.txt](newcomer-course/after-join.txt).
 
 [`whales.csv`](newcomer-course/whales.csv) has one row for each newcomer and for each window of two minutes of a hunter before the newcomer's first click: speeds along and across the line of sight with their errors, bearing, distance, depth. `python3 newcomer_course.py table OUT.csv TRACKS.pkl` makes it, and `python3 after.py table TRACKS.pkl` makes [`context.csv`](newcomer-course/context.csv), from the tracks of [`adeon/scan.py`](adeon/scan.py) after `echo_check.py`, for the lander that tilted with the verticals of [#2968](https://github.com/DenisSergeevitch/whales2human/pull/2968).
