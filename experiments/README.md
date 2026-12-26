@@ -56972,6 +56972,17 @@ python3 -I $E/from_note.py "$D/S19A.csv" "$D/S06"     # turns and effort from th
 
 Expect from `score`: `UPPER LIMIT 0.72: a doubling is excluded` for going down, `UPPER LIMIT inf` for coming up, `UPPER LIMIT 3.45` for turns and `UPPER LIMIT 5.30: the recordings cannot tell. Rise shown: yes` for effort. The page withdraws that rise. `made-up` takes about 20 minutes, `more`, `after.py` and `review_artefact.py` some minutes each, the rest under a minute. Fixed seeds, no manual step.
 
+### T-3037 Clustered listener departures
+
+[Synthetic calibration](../theories/current/clustered-listener-departure.md) · [Frozen plan](recheck-clustered-listener-departure/plan.md). Python 3.11 or later, standard library only, no data inputs.
+
+```sh
+python -I experiments/recheck-clustered-listener-departure/score.py
+python -I experiments/recheck-clustered-listener-departure/check.py
+```
+
+Expect 120 verified rows. At 28 encounters and correlation .25, calibrated sensitivity to exclude fivefold is 0.542529825 under a true ratio of one.
+
 [T-2725](../discoveries/accepted-again.md) scores two findings of @abarsegov again. [Plan](accepted-again/plan.md) · [amendments](accepted-again/amendment.md) · [notes on part 1](accepted-again/course/notes.md) · [on part 2](accepted-again/hour/notes.md). Python 3.13 with numpy, scipy and soundfile.
 
 Part 2 needs only committed tables:
