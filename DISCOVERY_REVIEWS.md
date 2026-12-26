@@ -2924,6 +2924,9 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-23 in [#2333](https://github.com/DenisSergeevitch/whales2human/pull/2333). No discovery changed. [T-2333](theories/failed/id-fourblind.md) Only 5722 supplied later 4D returns. Shape got 16/28 of its issued return choices right versus 28/28 by prior frequency.*
 
+
+*Reviewed 2026-12-22 in [#1679](https://github.com/DenisSergeevitch/whales2human/pull/1679). No discovery changed. [T-1679](theories/failed/id-driftrank.md) The 30% recovery target failed despite high conditional agreement.*
+
 *Reviewed 2026-12-21 · @artkruglov with OpenAI Codex · [#1057](https://github.com/DenisSergeevitch/whales2human/pull/1057). No discovery changed. [T02 · Acoustic rivals](theories/failed/shortlist.md) found that the apparent advantage of two random names vanished with the closest competitors. No recipient was identified.*
 
 *Reviewed 2026-12-21 in [#1058](https://github.com/DenisSergeevitch/whales2human/pull/1058). No discovery changed. On 2022–2023 CETI remote sheets never used for W04, the frozen [fourth-click rule](theories/current/fourth-remote.md) gave 6/7 matched sevens vs 0.00 expected, on 2 recordings from one or two March 2023 days (inferred). The planned verdict is inconclusive. The cases form 4 peer-sharing groups. The contrast is mostly 7-click versus 5-click rows, possibly merged calls. At a 0.40 cutoff it is 4/13 vs 0.00. Same population, so no progress check passes.*
@@ -3072,6 +3075,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 *Reviewed 2026-12-22 in [#1438](https://github.com/DenisSergeevitch/whales2human/pull/1438). No discovery changed. [T-1438](theories/current/id-grid.md) This is a numerical improvement on the same sound.*
 
 *Reviewed 2026-12-22 in [#1074](https://github.com/DenisSergeevitch/whales2human/pull/1074). No discovery changed. [T-1074](theories/current/silent-repeat.md) had insufficient matched windows to resolve repeat frequency.*
+
+*Reviewed 2026-12-22 in [#1608](https://github.com/DenisSergeevitch/whales2human/pull/1608). No discovery changed. [T-1608](theories/current/id-crossvoice.md) Later windows gave 9/10 but missed the support floor. Tracks remain anonymous. Masking failed with 37/60 forced, 5/9 correct among accepted queries and 4/60 false assignments after removal.*
 
 *Reviewed 2026-12-22 in [#1193](https://github.com/DenisSergeevitch/whales2human/pull/1193). No discovery changed. [T-1193](theories/current/maternal-rhythm.md) Insufficient support for maternal convergence.*
 
@@ -3784,6 +3789,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 2026-12-22 · @weals-theater · [#1192](https://github.com/DenisSergeevitch/whales2human/pull/1192). No discovery changed. [T-1192](theories/failed/coda-1192.md) The short-profile choice lost to the same-clan average on reused archive labels. No independent recipient or behavior was measured.
 
 *Reviewed 2026-12-21 in [#1004](https://github.com/DenisSergeevitch/whales2human/pull/1004). No discovery changed. [Unit exclusions](theories/current/role-holdout.md) give no new independent encounters and only four jointly varying dates for the surviving threshold.*
+
+*Reviewed 2026-12-22 in [#1584](https://github.com/DenisSergeevitch/whales2human/pull/1584). No discovery changed. [T-1584](theories/failed/id-many.md) The 2% limit failed. Reweighting reduced errors to 4/312 on extra BLE dates but gained 4.58 points against a five-point target. Weight completed fewer five-step blocks than Direct (131/1,764 vs 154/1,764 originally and 63/1,756 vs 68/1,756 on repeat). It misassigned 7/174 unseeded repeat marks, above 2%. On 2026-12-26 the [fixed-fit comparison](experiments/id-seedmask.md) also failed the repeat limit. All seven errors occurred on blocks with only two seeds. The [first-error check](experiments/id-firstfail.md) places two first and five later. No new caller labels or stage change.*
 
 2026-12-22 · @weals-theater · [#1141](https://github.com/DenisSergeevitch/whales2human/pull/1141). No discovery changed. [T-1141](theories/current/coda-1141.md) One date lacked enough long intervals and the period substitution outperformed the proposed contrast on both panels.
 
