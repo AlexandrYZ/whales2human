@@ -234,12 +234,13 @@ None of the merged studies we found asks the same question. The closest come fir
   heading change after own codas; inconclusive.
 - [T-362 deep-rise](../current/deep-rise.md): heard codas and a deep listener's rise; an evidence gap, as almost no
   climb starts near a coda.
-- Open [#2817](https://github.com/DenisSergeevitch/whales2human/pull/2817) (@Danikanik, known to us from its title and
-  summary only): how well a sperm whale's own depth, motion and clicks foretell its next move. It bears on the rival
+- Merged [#2817](https://github.com/DenisSergeevitch/whales2human/pull/2817) (@Danikanik, a guide to merged pages):
+  how well a sperm whale's own depth, motion and clicks foretell its next move. It bears on the rival
   model here.
-- Open [#2932](https://github.com/DenisSergeevitch/whales2human/pull/2932) and
-  [#2935](https://github.com/DenisSergeevitch/whales2human/pull/2935): a presumed caller's vertical
-  travel or final gap and another whale's vertical travel or reversal (listener outcomes, paired tags).
+- Merged [#2932](https://github.com/DenisSergeevitch/whales2human/pull/2932) and
+  [#2935](https://github.com/DenisSergeevitch/whales2human/pull/2935), both retired: a presumed caller's reduced vertical
+  travel or longer final gap did not improve the forecast of another whale's vertical travel or reversal
+  (listener outcomes, paired tags).
 - Open [#1640](https://github.com/DenisSergeevitch/whales2human/pull/1640) (cited after review): a
   recent non-focal coda and upright rest beyond posture history on S19A + S06 (listener posture,
   not the caller's own vertical motion). Open [#2284](https://github.com/DenisSergeevitch/whales2human/pull/2284)
