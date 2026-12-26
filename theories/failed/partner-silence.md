@@ -135,7 +135,9 @@ the field teams supplied the click records.
 
 26 December 2026 · [#3154](https://github.com/DenisSergeevitch/whales2human/pull/3154) · @ivan-magda with OpenAI Codex · [Plan before scoring](https://github.com/ivan-magda/whales2human/blob/9299aa0658dde771462a3a17d1a4caa1374443d9/experiments/matched-silence-screen/plan.md) · [Replay](../../experiments/README.md#partner-silence) · [Every case](../../experiments/matched-silence-screen/output.txt)
 
-**Only 38 of the 42 final clicks were still ahead** when A's three-minute gap became known. The matched expectation for future endings was 39.51. Giving each of the ten dates equal weight puts the excess at +2.41 percentage points. The sign differs because the pooled count gives dates with many cases more weight. Neither view establishes a response.
+**Only 38 of the 42 final clicks were still ahead** when A's three-minute gap became known. The matched expectation for future endings was 39.51. Giving each of the ten dates equal weight puts the excess at +2.41 percentage points. The sign differs because the pooled count gives dates with many cases more weight.
+
+We kept all 110 cues and scored a past ending as no future ending. [Excluding already-ended bouts at both cues and controls](https://github.com/DenisSergeevitch/whales2human/pull/3154#issuecomment-8081321417) also gives a positive excess (+3.71 points, 38/106 vs 37.12), but that exclusion requires knowing at decision time which clicks will prove final. Neither comparison establishes a response.
 
 The scorer accepts B's latest click up to a minute ago. When that proves to be the final click of its bout, the scorer counts a hit even though the last click preceded the decision. The gap that confirms the end is still unfolding. On day 186 the example highlighted above had zero endings in 13 controls. B’s final click was already **53.0 seconds past**. A reaction to a shorter pause remains possible.
 
@@ -145,6 +147,8 @@ The scorer accepts B's latest click up to a minute ago. When that proves to be t
 | 15_078 c to d, 10 | 15.60 | 3/3 |
 | 17_182 b to a, 19 | 53.09 | 10/10 |
 | 17_186 b to a, 11 | 53.02 | 0/13 |
+
+As [@crimeacs pointed out](https://github.com/DenisSergeevitch/whales2human/pull/3154#issuecomment-8081082185), every matched bout also ended by the original deadline in three of these four cases. Only day 186 contributed a positive difference among the four under that scoring rule.
 
 The order survives shifting A's clock one second either way on those cases. That is a sensitivity check only. The true uncertainty in the clocks and travel time is unknown. [T-1799](known-stop.md) asked a related question with an eight-minute gap and a different deadline.
 
