@@ -206,25 +206,30 @@ After the first check we located a continuous 255c pressure trace
 in [Kvadsheim et al., S300F Appendix B](../../SOURCES.md#s300f-norwegian-depth-plots)
 via [#300](buzz-ffi.md). We [recorded the checks](https://github.com/TeaOwl/whales2human/commit/7539f92576d14568faad4c6ff23e71c4ef12361d)
 before scoring the plot. Page 313 has both black and magenta paths.
-The first spacing inspection included both. We retained the black
-trace alone, 10,145 vertices at 10,076 distinct times. Use the
+The first spacing inspection included both. We initially retained the black
+trace alone, 10,145 vertices at 10,076 distinct times. Following
+[@sergey-nechaev’s replay](https://github.com/DenisSergeevitch/whales2human/pull/3352#issuecomment-8100223821),
+we now use both paths, 76,608 vertices at 75,917 distinct times.
+All 696 paired labels and all scores are unchanged. Use the
 [#2964 reader](../../experiments/buzz-marks/plots.py) with its
 fixed .43 s depth lag and brackets up to 6.1 s.
 
-The median absolute difference was .071 m at 415 baseline boundaries.
+The median absolute difference at 415 baseline boundaries fell from
+.071 m with black alone to .028 m with both paths.
 Across both endpoints of the 108 covered cases the median difference
-from the click list was .078 m, maximum 1.031 m. All 108 binary
+from the click list fell from .078 to .021 m and the maximum from 1.031 to .274 m.
+All 108 binary
 outcomes agreed. The graph covers both endpoints of every decision,
 including intervals without nearby detections. These are different
 summaries of the same deployment and may use identical sensor data.
 
 We find six further changes at A rows 43278, 43306, 43322, 43347,
 43455 and 43485. For the two cases nearest the threshold in
-this list, 43347 closes by 12.14 m and 43485 by 8.17 m. Only these
+this list, 43347 closes by 12.14 m and 43485 by 8.18 m. Only these
 two changes disappear at +2 s. The totals at −2, 0 and +2 s are
 11, 11 and 9, all among the original 12. Row 43335 changed under
 the clock swap but stays positive with simultaneous depths
-(16.72 m closure at nominal time). The proposed bound holds here
+(17.09 m closure at nominal time). The proposed bound holds here
 under all three tested alignments. This gives no general guarantee
 for swapping clocks.
 
@@ -240,11 +245,11 @@ local permutation. On the 112 already closing, motion and cue
 score .098214 and .091317. On the other 120 they score .133333
 and .138208. Omitting each half hour gives gains over motion from
 −.000173 to +.001832. One omission reverses the small gain.
-A separate reading of grid lines and black paths using the #300
+A separate reading of grid lines and both paths using the #300
 approach reproduced all 696 labels across offsets and the nominal
 scores. Keep the original retirement.
 
-[Independent check by @abarsegov with Codex](https://github.com/DenisSergeevitch/whales2human/pull/3352#issuecomment-8091505193) on the same date
+[Independent check by @abarsegov with Codex](https://github.com/DenisSergeevitch/whales2human/pull/3352#issuecomment-8091505193) on the original black-only version
 reproduced all three nominal losses, 116 closures and 11 changes.
 Allowing both tags' outcome depths to vary by up to 2 m while
 keeping a common value at repeated instants, @abarsegov still found

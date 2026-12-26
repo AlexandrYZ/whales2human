@@ -43503,7 +43503,7 @@ always raising and local permutation. Keep individual outputs local.
 
 To repeat the [full comparison](../theories/failed/third-depth.md#checking-the-other-124-cases)
 use the separate [S300F Appendix B PDF](../SOURCES.md#s300f-norwegian-depth-plots).
-The same reader defaults to both colors for the original #2964 workflow.
+Use the original #2964 reader with both black and magenta paths.
 
 ~~~sh
 python -m pip install PyMuPDF==2.3

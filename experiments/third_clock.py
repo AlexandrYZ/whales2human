@@ -95,7 +95,7 @@ def plot_reader(path):
     import plots
 
     plots.pinned(path, "plots")
-    _, _, line, _ = plots.page((path, 313), black_only=True)
+    _, _, line, _ = plots.page((path, 313))
     t, first, counts = np.unique(line[:, 0], return_index=True, return_counts=True)
     z = line[first, 1]
     for k in np.flatnonzero(counts > 1):
