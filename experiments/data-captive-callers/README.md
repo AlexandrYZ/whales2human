@@ -189,11 +189,11 @@ through a text service and could say what its whistle-time tables hold.
 - Merged: [#2537](../dolphin-buttons/plan.md) opened the Sørensen tables first
   and dropped them; [#1950](../caller-truth-screen-plan.md) (this owner) is
   the model for U1–U5, on sperm whales.
+- Merged on 26 December: #3038 (reanalysis of the King et al. table), #3053
+  and #3046 (wild Shark Bay dolphins), #3055 (wild killer-whale playback).
 - Open PRs: #1949 (this owner; mostly wild killer-whale DTags, but its table
   also has the Sørensen et al. deposit, a captive pair), #1476 and #1991
-  (wild sperm-whale archives), #3038 (reanalysis of the King et al. table),
-  #3053 and #3046 (wild Shark Bay dolphins), #3055 (wild killer-whale
-  playback). Also #208 (@ifgolubev, draft), added post hoc after review:
+  (wild sperm-whale archives). Also #208 (@ifgolubev, draft), added post hoc after review:
   an own-tag reply test for an identified listener on paired *sperm whale*
   tags. It is the analysis this kind of data would feed; this study only
   looks for data.
