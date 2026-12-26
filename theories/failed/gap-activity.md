@@ -4,6 +4,8 @@
 · @TeaOwl with Codex · exploratory · [Plan](../../experiments/gap-activity-plan.md)
 · [Replay](../../experiments/README.md#t-801-gap-and-activity)
 
+See the [movement and hunting guide](../current/listener-summary.md) and [listener forecasts](../current/listener-map.md).
+
 ## Corrected activity comparison
 
 **The forecast remains retired.** In 15 of 38 comparisons, B's
