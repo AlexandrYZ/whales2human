@@ -23,7 +23,7 @@ Each row uses exactly the same queries across three arms. Local means another tw
 |---|---|---:|---:|---:|---:|
 | Same file | Base | 51 / 4 | 64.94 (45.10) | 33.65 (36.93) | 23.84 (26.47) |
 | Same file | Separations | 2 / 1 | 50 (50) | 50 (50) | 37.50 (37.50) |
-| Other file, same evening | Base | 113 / 6 | 55.43 (44.25) | 41.32 (39.09) | 30.05 (27.90) |
+| Other file, same evening | Base | 113 / 6 | 55.43 (44.25) | 41.36 (39.16) | 30.05 (27.90) |
 | Other file, same evening | Separations | 29 / 3 | 46.75 (37.93) | 41.95 (43.97) | 34.86 (30.71) |
 | Other file, same evening | Also midpoint | 9 / 2 | 58.33 (55.56) | 58.33 (55.56) | 48.84 (42.90) |
 
@@ -33,6 +33,6 @@ On the 29 matched queries, own minus another file that evening changes sign with
 
 Run `python3 -IB experiments/id_bandcopy_next_outside.py` with commit `8700deb52380335fe5b2c0203ea4231c409b580a` available locally. [Code](id_bandcopy_next_outside.py) reads only the two next-minute tables, voices and file list via git show. It verifies all 209 prospective galleries and the 116 outside decisions. Ten-minute recording membership uses listed UTC file starts and minute centers. No physical waveform comparison is implied. Other blocks can be later than the query, so this is retrospective.
 
-For each query, substitute intact same-site pairs with both bearings at least 3° away. Separation matching allows differences up to 5° in circular bearing separation and 0.100 ms in absolute spacing separation. The midpoint check adds a 0.100 ms tolerance. Accept a unique nearest reference within 0.100 ms inclusive. Average substitutes within each donor evening and then across donor evenings for each query. Query means average these values directly. Balanced means average queries within original blocks, blocks within evenings and then evenings equally.
+For each query, substitute intact same-site pairs with both bearings at least 3° away. Separation matching allows differences up to 5° in circular bearing separation and 0.100 ms in absolute spacing separation. The midpoint check adds a 0.100 ms tolerance. Count any nearest distance within 0.100 ms inclusive as accepted, including ties as in #3094. A post-score correction restored this convention. No original query tied. Only the base other-file arm had ties (2 of 2,916 links). Counting them raises its balanced rate from 41.32% to 41.36%. Average substitutes within each donor evening and then across donor evenings for each query. Query means average these values directly. Balanced means average queries within original blocks, blocks within evenings and then evenings equally.
 
 [Query table](id-bandcopy-next-outside-queries.csv) retains missing matches as blank rates. [Summary](id-bandcopy-next-outside-summary.csv) reports coverage, target evening omissions and the three-way intersections. In intersection rows donor counts refer to the local arm and cross columns to the other-evening arm. Delta always subtracts the indicated context from own acceptance.

@@ -75,13 +75,16 @@ for g, ids in tracks.items():
 blocks = list(csv.DictReader(read('id-bandcopy-next-blocks.csv')))
 assert len(blocks) == len(galleries) == 209
 assert {(b['site'], int(b['minute'])) for b in blocks} == set(galleries)
-queries, own, strict = {}, {}, set()
+queries, own, strict, ties = {}, {}, set(), set()
 for g, pair in galleries.items():
     for q in tracks.get((g[0], g[1] + 60), []):
         if q in voice and min(angle(q, i) for i in pair) >= 3:
             assert q not in queries
             queries[q] = g
-            own[q] = int(action(q, pair).isdigit())
+            original = action(q, pair)
+            own[q] = int(original != 'hold')
+            if original == 'tie':
+                ties.add(q)
             if min(angle(q, i) for i in tracks[g]) >= 3:
                 strict.add(q)
 choices = [c for c in csv.DictReader(read('id-bandcopy-next-choices.csv'))
@@ -126,7 +129,7 @@ def balanced(data):
 
 
 def rate(donors):
-    return mean(group_average({h: int(a.isdigit()) for h, a in donors.items()}, night).values())
+    return mean(group_average({h: int(a != 'hold') for h, a in donors.items()}, night).values())
 
 
 detail, summary = [], []
@@ -136,9 +139,9 @@ for level in levels:
         for q, g in sorted(queries.items()):
             d = pool.get(q, {})
             detail.append(dict(level=level, context=ctx, query=q, evening=night(g), site=g[0],
-                               minute=g[1], outside_all=int(q in strict), own=own[q],
+                               minute=g[1], outside_all=int(q in strict), own=own[q], own_tie=int(q in ties),
                                donors=len(d), evenings=len(set(map(night, d))),
-                               accepted=sum(a.isdigit() for a in d.values()),
+                               accepted=sum(a != 'hold' for a in d.values()),
                                ties=sum(a == 'tie' for a in d.values()),
                                mean_accept=rate(d) if d else ''))
         panels = {'available': set(pool), 'outside_all': strict.intersection(pool)}
@@ -160,6 +163,8 @@ for level in levels:
                            evenings=len({night(queries[q]) for q in qs}),
                            donors=len(donors), donor_evenings=len(set(map(night, donors))),
                            links=sum(len(pool[q]) for q in qs), accepted=sum(target.values()),
+                           own_ties=len(ties & qs),
+                           donor_ties=sum(a == 'tie' for q in qs for a in pool[q].values()),
                            raw_own='', raw_control='', balanced_own='', balanced_control='',
                            delta='', raw_cross='', balanced_cross='')
                 if qs:
