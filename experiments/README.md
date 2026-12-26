@@ -483,6 +483,10 @@ python3 -I experiments/s429c-inter-dive-surface-pause/check.py --data-dir "$D" -
 
 Expect `P1 LORO (listed) | regs=7 tags=102 pairs=665 | dMSE=-0.001036 (-1.15%) | pos=4/7 p_reg=0.8125 p_sh=0.8403`, `G1 LOTO +0.002057 (+2.78%, p_tag=0.1722)`, `G3 LOTO +0.004272 (+4.87%, p_tag=0.0307)`, `VERDICT: NOT_SUPPORTED`, and `check.py PASSED (max abs diff = 1.092e-13 < 1e-9)`.
 
+## T-3305 · Do two trajectories predict later arrivals better than one and its image?
+
+[Plan](ble-track-forecast/plan.md) · [Replay](ble-track-forecast/README.md) · [Result](../theories/current/ble-track-forecast.md)
+
 ## Within-dive initial-descent depth–click-pace scaling across seven regions (`S429C`)
 
 [T-2943 result](../theories/current/s429c-descent-click-pace-ramp.md) · [Frozen plan](s429c-descent-click-pace-ramp/plan.md)
