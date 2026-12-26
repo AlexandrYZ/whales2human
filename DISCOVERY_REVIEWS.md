@@ -5391,3 +5391,4 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-25 · [#2754](https://github.com/DenisSergeevitch/whales2human/pull/2754) · No discovery changed and the progress bar is unchanged. [Do singing fin whales time their notes to each other?](theories/failed/fin-duet.md): the planned test is undecided (the next note moves by up to 0.124 s, p .001, where 0.15 s was needed), and the cause of this small link is unknown. Another species, and nothing about sperm whales follows.
 
+2026-12-26 · @SeiOkami with OpenAI Codex · [#3194](https://github.com/DenisSergeevitch/whales2human/pull/3194) · No discovery changed. [The ordered coda prefix coverage audit](theories/current/paired-ordered-prefix.md) found 7 issued cues, 4 jointly credited next marks, all in one reused encounter, and 0 ordered-versus-sorted cue disagreements. No model could train with both outcomes. Independent replay recovered the same counts.
