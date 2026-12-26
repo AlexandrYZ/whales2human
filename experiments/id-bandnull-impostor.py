@@ -5,7 +5,6 @@ import hashlib
 import importlib.util
 import math
 from pathlib import Path
-import subprocess
 import sys
 import tempfile
 import numpy as np
@@ -15,7 +14,7 @@ root,external = map(Path,sys.argv[1:])
 source = external.read_bytes()
 if hashlib.sha256(source).hexdigest()!='8478170d4e4f33bf50722b5e58803c13f94b6bce37e6743be3f8717dc672de8a':
     raise ValueError('Expected score.py at SeiOkami/whales2human b33a42156bdf05bd0047870badb58dbfbb1ac8fe')
-manifest = subprocess.check_output(['git','show','134c8a46e:experiments/stereo-caller-label.sha256'])
+manifest = Path(__file__).with_name('stereo-caller-label.sha256').read_bytes()
 assert hashlib.sha256(manifest).hexdigest()=='1511145cda657fe198c5b96239d6ff5cba6b3770441ed182686dc362dab8f383'
 counts = Counter()
 with tempfile.TemporaryDirectory() as tmp:

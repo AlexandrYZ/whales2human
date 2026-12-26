@@ -35,7 +35,7 @@ One previously studied tag and day, sw061b on 2 March 2015. The substitute diffe
 
 ## Replay
 
-Use Python 3.11, NumPy and SciPy (local replay 2.4.6 and 1.17.1). Supply the [external score.py](https://github.com/SeiOkami/whales2human/blob/b33a42156bdf05bd0047870badb58dbfbb1ac8fe/experiments/recheck-s07-nuisance-terminal/score.py) by @SeiOkami outside this repository. SHA-256 must be `8478170d4e4f33bf50722b5e58803c13f94b6bce37e6743be3f8717dc672de8a`. The wrapper checks it before import and stages the verified manifest from Git object 134c8a46e in a temporary directory. Inputs are [S07](../SOURCES.md#s07-wham-clips) WhAM 1204–1422 from Paradise et al. and DSWP (CC BY 4.0) and [S19A](../SOURCES.md#s19a-retagged-deployment) from Assayag et al. under S19A/retagged.csv. No private cases or input rows are exported.
+Use Python 3.11, NumPy and SciPy (local replay 2.4.6 and 1.17.1). Supply the [external score.py](https://github.com/SeiOkami/whales2human/blob/b33a42156bdf05bd0047870badb58dbfbb1ac8fe/experiments/recheck-s07-nuisance-terminal/score.py) by @SeiOkami outside this repository. SHA-256 must be `8478170d4e4f33bf50722b5e58803c13f94b6bce37e6743be3f8717dc672de8a`. The wrapper checks it before import and stages the verified manifest from the checkout (experiments/stereo-caller-label.sha256) in a temporary directory. Inputs are [S07](../SOURCES.md#s07-wham-clips) WhAM 1204–1422 from Paradise et al. and DSWP (CC BY 4.0) and [S19A](../SOURCES.md#s19a-retagged-deployment) from Assayag et al. under S19A/retagged.csv. No private cases or input rows are exported.
 
 ```sh
 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id-bandnull-impostor.py ../inputs /path/to/score.py
