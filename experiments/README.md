@@ -8,6 +8,8 @@
 
 [T-3018 · Early and late coda tilt](recheck-disjoint-coda-tilt/README.md) · [Result](../theories/current/disjoint-coda-tilt.md). Replay and independently recount the late spacing forecast on four pinned CSVs.
 
+[T02 · A third listener](../theories/failed/third-listener.md) · [Methods and replay](third-listener/README.md) · [Archive search](third-listener/archives.md). Check the next local voice and wearer depth in Dominica. Compare Norwegian foraging trios separately.
+
 [T-3020 · Overdue clicks and wearer onset](../theories/current/overdue-entry.md#inputs-and-replay) · [Plan](recheck-overdue-entry/plan.md) · 249 opportunities and eight starts on reused dates. Recount all stops, order witnesses and at-risk time with pinned S19A and S06.
 
 [T-2531 · Earlier dorsal-photo order](../theories/current/dive-lead.md#can-earlier-dorsal-photographs-separate-pair-history-from-photo-order) · [Plan](recheck-dorsal-photo-order/plan.md) · [Aggregate counts](recheck-dorsal-photo-order/output.json). Pass the pinned S1645B workbook from outside the repository as PHOTOS.xlsx. The independent check requires openpyxl 3.1.5 and SQLite with window and FILTER support.

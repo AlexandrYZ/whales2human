@@ -628,6 +628,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T02 · Length and voice](length-and-voice.md) | Opening count and closing ID got both right on 7/94 calls vs 8/94 using opening twice. Closing change did not improve return timing. | Compare independently located senders to the same wearer. |
 | [T02 · Three-role timing](three-cadence.md) | Projecting the next start lost to longest wait, 68 vs 78 of 124. | Test localized trios on new dates. |
 | [T02 · Shifting toward a third role predicts its return](third-role-shift.md) | C started next on 49/203 issues. History beat the fixed update; an effect remains possible. | Compare within turn order in new localized trios. |
+| [T02 · A third listener](third-listener.md) | The named third role followed 20/52 overlaps and 14/33 controls. The movement forecast missed its target. | Verify arrivals on C and test prior behavior on independent trios. |
 | [T02 · Duration and shape](duration-shape.md) | The 5R1 duration gain failed one date deletion. Centered closing windows lost on three types. | Match both reference and test dates for peers. |
 | [T02 · Caller variability](caller-variability.md) | Individual spread raised matched accuracy from 61.51% to 64.18%, below the five-point target. | Test independently localized age-matched peers on new dates. |
 | [T02 · Fast openings predict continuation](sixth.md) | Refit Brier loss rose from .07886 to .08516. | Keep endings in the risk set. |

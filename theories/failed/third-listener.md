@@ -2,7 +2,7 @@
 
 **No reliable response to the combination emerged.** In the social recordings a third voice returned at similar rates after overlapping and less overlapping openings. Movement predictions did not improve consistently. In a separate foraging encounter an apparent difference between two groups of events was also present before the sounds. The tests leave open whether the third whale perceived or used the combination.
 
-T02 · local study for @yes-i-like-pina-coladas, analysis and checks by Codex · 22 December 2026. [Plans, sources and replay](../../experiments/third-listener/README.md) · [Archive search](../../experiments/third-listener/archives.md) · [Parent question](https://github.com/DenisSergeevitch/whales2human/blob/8f13f38fc71df10b6e41180145b2e83631bbf7d0/theories/current/shared-rhythm.md).
+T02 · exploratory work for @yes-i-like-pina-coladas, analysis and checks by Codex · 22 December 2026. [Plans, sources and replay](../../experiments/third-listener/README.md) · [Archive search](../../experiments/third-listener/archives.md) · [Parent question](https://github.com/DenisSergeevitch/whales2human/blob/8f13f38fc71df10b6e41180145b2e83631bbf7d0/theories/current/shared-rhythm.md).
 
 ## Three roles in a social exchange
 
