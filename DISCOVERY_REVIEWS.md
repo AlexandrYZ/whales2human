@@ -5396,3 +5396,6 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-25 · [#2754](https://github.com/DenisSergeevitch/whales2human/pull/2754) · No discovery changed and the progress bar is unchanged. [Do singing fin whales time their notes to each other?](theories/failed/fin-duet.md): the planned test is undecided (the next note moves by up to 0.124 s, p .001, where 0.15 s was needed), and the cause of this small link is unknown. Another species, and nothing about sperm whales follows.
 
+
+
+2026-12-26 · [#3290](https://github.com/DenisSergeevitch/whales2human/pull/3290) · No discovery changed. [The two quartets](theories/current/four-sources.md) remain ambiguous under the two-recorder pulse test. The conditional third group in the second bout depends on one series. No verified count or change in progress.
