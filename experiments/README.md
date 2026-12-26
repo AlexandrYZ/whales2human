@@ -1058,6 +1058,10 @@ Expect at most 53 links after reassignment at 40 m, 15 m/s and 4 ms, and 137/192
 
 [Replay instructions and result](../theories/failed/echo-ridges.md#replay) · [Plan](echo-ridges/plan.md) · [Code](echo-ridges/replay.py)
 
+## T-3310 · Do the separated tracks contain delayed copies of the same clicks?
+
+[Plan](ble-copy-test/plan.md) · [Replay](ble-copy-test/README.md) · [Result](../theories/current/ble-copy-test.md)
+
 ## T-2946 · Can tag rotation pick the wearer’s coda in a held-out recording block?
 
 [Replay and credits](wearer-rotation-match/README.md) · [Report](../theories/failed/wearer-rotation-match.md)
