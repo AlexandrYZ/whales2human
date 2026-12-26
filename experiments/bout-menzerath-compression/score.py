@@ -15,6 +15,7 @@ import json
 import math
 import os
 import random
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -422,6 +423,7 @@ def segment_time_bouts(
                 rec = dict(r)
                 rec["bout_id"] = bid
                 rec["bout_len"] = L
+                rec["order"] = pos_idx + 1
                 rec["pos_norm"] = (pos_idx / (L - 1) - 0.5) if L > 1 else 0.0
                 out.append(rec)
     return out
@@ -709,6 +711,63 @@ def fit_within_date_type(
     return res
 
 
+def order_control(rows: list[dict[str, Any]]) -> dict[str, float]:
+    """Added after scoring. Can pos_norm see a drift that follows the order of a coda in its bout?"""
+    strata: dict[tuple[str, str], list[dict[str, Any]]] = collections.defaultdict(list)
+    for r in rows:
+        if r["guy_type"]:
+            strata[(r["date"], r["guy_type"])].append(r)
+    cols = {
+        "len": lambda r: math.log(r["bout_len"]),
+        "pos": lambda r: r["pos_norm"],
+        "order": lambda r: math.log(r["order"]),
+        "real": lambda r: math.log(r["duration"]),
+        "drift": lambda r: -0.05 * math.log(r["order"]),
+    }
+    dev: dict[str, list[float]] = {k: [] for k in cols}
+    for srows in strata.values():
+        if len({r["bout_len"] for r in srows}) < 2:
+            continue
+        for k, fn in cols.items():
+            vals = [fn(r) for r in srows]
+            mean = sum(vals) / len(vals)
+            dev[k].extend(v - mean for v in vals)
+
+    def dot(a: str, b: str) -> float:
+        return sum(x * y for x, y in zip(dev[a], dev[b]))
+
+    def slope(y: str, ctrl: str) -> float:
+        det = dot("len", "len") * dot(ctrl, ctrl) - dot("len", ctrl) ** 2
+        return (dot(ctrl, ctrl) * dot("len", y) - dot("len", ctrl) * dot(ctrl, y)) / det
+
+    res = {
+        "r_pos_norm_with_len": dot("len", "pos") / math.sqrt(dot("len", "len") * dot("pos", "pos")),
+        "r_ln_order_with_len": dot("len", "order") / math.sqrt(dot("len", "len") * dot("order", "order")),
+        "real_given_ln_order": slope("real", "order"),
+        "drift_only_raw": dot("len", "drift") / dot("len", "len"),
+        "drift_only_given_pos_norm": slope("drift", "pos"),
+        "drift_only_given_ln_order": slope("drift", "order"),
+    }
+    return {k: round(v, 6) + 0.0 for k, v in res.items()}
+
+
+def by_tag(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Added after scoring. Groups are (tag, type). Limits resample dates, p shuffles bout lengths within a date or within a tag."""
+    grouped = [dict(r, tag_type=f"{r['tag']}|{r['guy_type']}" if r["guy_type"] else "") for r in rows]
+    res = fit_within_date_type(grouped, "tag_type")
+    res["perm_p_pooled_within_tag"] = fit_within_date_type(
+        [dict(r, date=r["tag"]) for r in rows], "guy_type"
+    )["perm_p_pooled"]
+    return res
+
+
+def dates_with_two_tags(rows: list[dict[str, Any]]) -> int:
+    tags: dict[str, set[str]] = collections.defaultdict(set)
+    for r in rows:
+        tags[r["date"]].add(r["tag"])
+    return sum(len(v) > 1 for v in tags.values())
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", default=None, help="Directory with S01/S19A/S782M/S03")
@@ -872,6 +931,37 @@ def main() -> None:
         verdict = "HETEROGENEOUS_OR_NULL"
         destination = "theories/failed/bout-menzerath-compression.md"
 
+    # Added after scoring. Nothing below enters the verdict.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+    import coda_pairs  # the register of codas that two tags recorded, tools/coda-pairs.md
+
+    partners = coda_pairs.other("S19A")
+    focal_lines = {r["orig_idx"] + 2 for r in s19a_focal}
+    in_register = {n for n in focal_lines if partners.get(n, set()) & focal_lines}
+    added = {
+        "order_control": order_control(s19a_b10),
+        "dates_with_two_or_more_tags": {
+            "all_valid_rows": dates_with_two_tags(s19a_all),
+            "focal_rows": dates_with_two_tags(s19a_focal),
+            "primary_bouts": dates_with_two_tags(s19a_b10),
+        },
+        "by_tag_10s": by_tag(s19a_b10),
+        "by_tag_20s": by_tag(s19a_b20),
+        "only_1+1+3": fit_within_date_type([r for r in s19a_b10 if r["guy_type"] == "1+1+3"], "guy_type"),
+        "without_1+1+3": fit_within_date_type([r for r in s19a_b10 if r["guy_type"] != "1+1+3"], "guy_type"),
+        "register_rows": len(in_register),
+        "register_rows_also_in_2ms_rule": len(in_register & {i + 2 for i in dup_ids}),
+        "register_dedup": fit_within_date_type(
+            segment_time_bouts([r for r in s19a_focal if r["orig_idx"] + 2 not in in_register], "tag", 10.0),
+            "guy_type",
+        ),
+        "units_below_the_cut": {
+            u: fit_within_date_type([r for r in s19a_b10 if r["unit"] == u], "guy_type", run_inference=False)
+            for u in all_units
+            if u not in per_unit_s19a
+        },
+    }
+
     output = {
         "experiment": "bout-menzerath-compression",
         "frozen_plan_commit": "c25ccc132",
@@ -898,6 +988,7 @@ def main() -> None:
         "S19A_per_unit": per_unit_s19a,
         "S01_overlap_check": s01_results,
         "S782M_coarse_file_proxy": s782m_results,
+        "added_after_scoring": added,
     }
 
     out_path = Path(args.out)

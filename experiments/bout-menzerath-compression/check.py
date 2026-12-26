@@ -2,13 +2,14 @@
 """Independent stdlib-only verifier for bout-menzerath-compression.
 
 Zero imports from score.py. Reads raw CSVs directly, verifies SHA-256 digests,
-recomputes primary and sensitivity estimands, bootstrap CIs, permutation
-p-values, LODO ranges, and verdict, and asserts exact agreement with results.json.
+recomputes every table, count, decision and the verdict, and asserts that
+results.json holds the same values and nothing else.
 """
 
 from __future__ import annotations
 
 import argparse
+import collections
 import csv
 import hashlib
 import json
@@ -38,6 +39,10 @@ EXPECTED_FILES = {
     ),
 }
 
+S03_REASON = (
+    "S03 contains only date and codanum with no within-recording timestamps and no recording/file/bout "
+    "identifier; any day-level count is constant within date and identically zeroed by within-date demeaning."
+)
 HEB_MONTH = {"מרץ": 3, "מאי": 5}
 
 
@@ -340,12 +345,14 @@ def make_id_bouts(rows: list[dict[str, Any]], key_fn, min_l: int) -> list[dict[s
 
 
 def assert_close(path: str, got: Any, exp: Any, diffs: list[str]) -> None:
-    if isinstance(exp, dict):
-        for k, v in exp.items():
-            if k not in got:
-                diffs.append(f"MISSING {path}.{k}")
-            else:
-                assert_close(f"{path}.{k}", got[k], v, diffs)
+    if isinstance(exp, dict) != isinstance(got, dict) or isinstance(exp, list) != isinstance(got, list):
+        diffs.append(f"TYPE {path}: got {got!r} != exp {exp!r}")
+    elif isinstance(exp, dict):
+        for k in sorted(set(got) ^ set(exp)):
+            diffs.append(f"ONLY IN {'results.json' if k in exp else 'the recount'} {path}.{k}")
+        for k in exp:
+            if k in got:
+                assert_close(f"{path}.{k}", got[k], exp[k], diffs)
     elif isinstance(exp, list):
         if len(got) != len(exp):
             diffs.append(f"LEN {path}: got {len(got)} != exp {len(exp)}")
@@ -356,11 +363,78 @@ def assert_close(path: str, got: Any, exp: Any, diffs: list[str]) -> None:
         if got != exp:
             diffs.append(f"MISMATCH {path}: got {got!r} != exp {exp!r}")
     elif isinstance(exp, (int, float)):
-        if abs(float(got) - float(exp)) > 1e-6:
+        if isinstance(got, str) or got is None or not abs(float(got) - float(exp)) <= 5e-7:
             diffs.append(f"NUM {path}: got {got} != exp {exp}")
     else:
         if got != exp:
             diffs.append(f"OTHER {path}: got {got!r} != exp {exp!r}")
+
+
+def center(groups: list[list[dict[str, Any]]], fn) -> list[float]:
+    out: list[float] = []
+    for g in groups:
+        vals = [fn(r) for r in g]
+        m = sum(vals) / len(vals)
+        out.extend(v - m for v in vals)
+    return out
+
+
+def fit1(x: list[float], y: list[float]) -> float:
+    return sum(a * b for a, b in zip(x, y)) / sum(a * a for a in x)
+
+
+def partial(x: list[float], ctrl: list[float], y: list[float]) -> float:
+    """Slope on x with one control: first take the control out of x"""
+    b = fit1(ctrl, x)
+    return fit1([a - b * c for a, c in zip(x, ctrl)], y)
+
+
+def fit_or_empty(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """A table without limits, or zeros where no group of one date and type holds two bout lengths"""
+    lens: dict[tuple[str, str], set[int]] = {}
+    for r in rows:
+        if r["guy"]:
+            lens.setdefault((r["date"], r["guy"]), set()).add(r["L"])
+    if not any(len(v) > 1 for v in lens.values()):
+        return {"n_codas": 0, "n_bouts": 0, "n_strata": 0, "n_dates": 0, "beta_pooled": None, "beta_eq_date": None}
+    return run_ols_suite(rows, "guy", "dur", False)
+
+
+def order_checks(rows: list[dict[str, Any]]) -> dict[str, float]:
+    by: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for r in rows:
+        if r["guy"]:
+            by.setdefault((r["date"], r["guy"]), []).append(r)
+    groups = [g for g in by.values() if len({r["L"] for r in g}) > 1]
+    x = center(groups, lambda r: math.log(r["L"]))
+    pos = center(groups, lambda r: r["pos"])
+    order = center(groups, lambda r: math.log(round((r["pos"] + 0.5) * (r["L"] - 1)) + 1))
+    dur = center(groups, lambda r: math.log(r["dur"]))
+    drift = [-0.05 * v for v in order]
+
+    def corr(a: list[float], b: list[float]) -> float:
+        return sum(p * q for p, q in zip(a, b)) / math.sqrt(sum(p * p for p in a) * sum(q * q for q in b))
+
+    res = {
+        "r_pos_norm_with_len": corr(x, pos),
+        "r_ln_order_with_len": corr(x, order),
+        "real_given_ln_order": partial(x, order, dur),
+        "drift_only_raw": fit1(x, drift),
+        "drift_only_given_pos_norm": partial(x, pos, drift),
+        "drift_only_given_ln_order": partial(x, order, drift),
+    }
+    return {k: round(v, 6) for k, v in res.items()}
+
+
+def tag_suite(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    out = run_ols_suite([{**r, "tt": (r["tag"] + "|" + r["guy"]) if r["guy"] else ""} for r in rows], "tt", "dur", True)
+    out["perm_p_pooled_within_tag"] = run_ols_suite([{**r, "date": r["tag"]} for r in rows], "guy", "dur", True)["perm_p_pooled"]
+    return out
+
+
+def two_tag_dates(rows: list[dict[str, Any]]) -> int:
+    pairs = {(r["date"], r["tag"]) for r in rows}
+    return sum(v > 1 for v in collections.Counter(d for d, _ in pairs).values())
 
 
 def main() -> None:
@@ -381,6 +455,7 @@ def main() -> None:
             raise SystemExit(f"FAIL: results.json SHA-256 mismatch on {cid}")
 
     # 2. Load S19A
+    h19, h01, h78, h03 = (collections.Counter() for _ in range(4))
     s19_all = []
     tag_date: dict[str, str] = {}
     with (data_dir / EXPECTED_FILES["S19A"][0]).open(newline="", encoding="utf-8-sig") as fh:
@@ -388,19 +463,24 @@ def main() -> None:
             tag = row["Tag"].strip()
             dt = parse_s19a_iso(row["Date"])
             tag_date[tag] = dt
+            h19["raw_rows"] += 1
             nc_f = to_num(row.get("nClicks"))
             dur = to_num(row.get("Duration"))
             ts = to_num(row.get("TsTo"))
             if nc_f is None or dur is None or ts is None or dur <= 0:
+                h19["dropped_invalid_core"] += 1
                 continue
             nc = int(round(nc_f))
             if nc < 2 or nc - 1 > 40:
+                h19["dropped_ici_hygiene"] += 1
                 continue
             icis = [to_num(row.get(f"ICI{k}")) for k in range(1, nc)]
             if any(v is None or v < 0.015 for v in icis):
+                h19["dropped_ici_hygiene"] += 1
                 continue
             clean_icis = [v for v in icis if v is not None]
             if abs(sum(clean_icis) - dur) > 0.005:
+                h19["dropped_dur_mismatch"] += 1
                 continue
             s19_all.append(
                 {
@@ -435,6 +515,12 @@ def main() -> None:
                         drop_ct.add(a["idx"])
                         drop_ct.add(b["idx"])
     s19_dedup = [r for r in s19_focal if r["idx"] not in drop_ct]
+    h19 += collections.Counter(
+        valid_rows=len(s19_all),
+        valid_focal_rows=len(s19_focal),
+        cross_tag_dup_rows_dropped=len(drop_ct),
+        valid_focal_dedup_rows=len(s19_dedup),
+    )
 
     # 3. Load S01
     s01_focal = []
@@ -443,24 +529,34 @@ def main() -> None:
         for idx, row in enumerate(csv.DictReader(fh)):
             rec = row["REC"].strip()
             tag = rec[:6]
-            if tag not in tag_date or row.get("Whale", "").strip() != "1":
+            h01["raw_rows"] += 1
+            if tag not in tag_date:
+                h01["dropped_unmapped_tag"] += 1
+                continue
+            if row.get("Whale", "").strip() != "1":
+                h01["non_focal_rows"] += 1
                 continue
             nc_f = to_num(row.get("nClicks"))
             dur = to_num(row.get("Duration"))
             ts = to_num(row.get("TsTo"))
             if nc_f is None or dur is None or ts is None or dur <= 0:
+                h01["dropped_invalid_core"] += 1
                 continue
             nc = int(round(nc_f))
             if nc < 2 or nc - 1 > 28:
+                h01["dropped_ici_hygiene"] += 1
                 continue
             icis = [to_num(row.get(f"ICI{k}")) for k in range(1, nc)]
             if any(v is None or v < 0.015 for v in icis):
+                h01["dropped_ici_hygiene"] += 1
                 continue
             clean_icis = [v for v in icis if v is not None]
             if abs(sum(clean_icis) - dur) > 0.005:
+                h01["dropped_dur_mismatch"] += 1
                 continue
             k = (tag, round(ts, 6), nc, tuple(round(v, 6) for v in clean_icis))
             if k in seen_s01:
+                h01["dropped_exact_dup"] += 1
                 continue
             seen_s01.add(k)
             s01_focal.append(
@@ -475,27 +571,38 @@ def main() -> None:
                     "nc": nc,
                 }
             )
+    h01["valid_focal_rows"] = len(s01_focal)
 
     # 4. Load S782M
     s78_dedup = []
     s78_allclean = []
     seen_78: set[tuple[Any, ...]] = set()
+    raw_seen: collections.Counter = collections.Counter()
     with (data_dir / EXPECTED_FILES["S782M"][0]).open(newline="", encoding="utf-8-sig") as fh:
         for idx, row in enumerate(csv.DictReader(fh)):
-            if row.get("codacontam", "").strip().lower() != "clean":
-                continue
+            h78["raw_rows"] += 1
             nc_f = to_num(row.get("nclicks"))
             dur = to_num(row.get("duration"))
             if nc_f is None or dur is None or dur <= 0:
+                h78["dropped_invalid_core"] += 1
                 continue
             nc = int(round(nc_f))
+            raw_gaps = [to_num(row.get(f"ICI{k}")) for k in range(1, nc)]
+            if None not in raw_gaps:
+                raw_seen[(parse_mdy_iso(row["date"]), row["loc"].strip(), nc, tuple(round(v, 6) for v in raw_gaps))] += 1
+            if row.get("codacontam", "").strip().lower() != "clean":
+                h78["dropped_contam"] += 1
+                continue
             if nc < 2 or nc - 1 > 9:
+                h78["dropped_ici_hygiene"] += 1
                 continue
             icis = [to_num(row.get(f"ICI{k}")) for k in range(1, nc)]
             if any(v is None or v < 0.015 for v in icis):
+                h78["dropped_ici_hygiene"] += 1
                 continue
             clean_icis = [v for v in icis if v is not None]
             if abs(sum(clean_icis) - dur) > 0.005:
+                h78["dropped_dur_mismatch"] += 1
                 continue
             dt = parse_mdy_iso(row["date"])
             loc = row["loc"].strip()
@@ -517,6 +624,24 @@ def main() -> None:
                 continue
             seen_78.add(k)
             s78_dedup.append(obj)
+    h78 += collections.Counter(
+        clean_valid_rows=len(s78_allclean),
+        clean_dedup_rows=len(s78_dedup),
+        clean_exact_dups_removed=len(s78_allclean) - len(s78_dedup),
+        raw_exact_dups=sum(v - 1 for v in raw_seen.values()),
+    )
+
+    # 5. Count S03
+    s03_dates = set()
+    with (data_dir / EXPECTED_FILES["S03"][0]).open(newline="", encoding="utf-8-sig") as fh:
+        for row in csv.DictReader(fh):
+            h03["raw_rows"] += 1
+            s03_dates.add(row["date"].strip())
+            gaps = []
+            while len(gaps) < 25 and (v := to_num(row.get(f"ICI{len(gaps) + 1}"))) is not None:
+                gaps.append(v)
+            dur = to_num(row.get("codadur"))
+            h03["valid_rows"] += bool(dur and dur > 0 and gaps and min(gaps) >= 0.015 and abs(sum(gaps) - dur) <= 0.005)
 
     # Recompute core tables & compare against results.json
     b10 = make_time_bouts(s19_focal, "tag", 10.0, False, 2)
@@ -568,9 +693,44 @@ def main() -> None:
         },
     }
 
-    diffs: list[str] = []
-    for section, val in recomputed.items():
-        assert_close(section, val, expected[section], diffs)
+    # Tables by type (planned cut) and by unit (cut not in the plan)
+    per_type, per_unit, small_units = {}, {}, {}
+    for t in sorted({r["guy"] for r in b10 if r["guy"]}):
+        sub = [r for r in b10 if r["guy"] == t]
+        fit = fit_or_empty(sub)
+        if fit["n_codas"] >= 20 and fit["n_dates"] >= 3:
+            per_type[t] = fit
+    for u in sorted({r["unit"] for r in b10 if r["unit"]}):
+        fit = fit_or_empty([r for r in b10 if r["unit"] == u])
+        (per_unit if fit["n_codas"] >= 20 and fit["n_dates"] >= 2 else small_units)[u] = fit
+
+    # Added after scoring. The register of shared codas is read directly, its lines count the header as 1
+    focal_lines = {r["idx"] + 2 for r in s19_focal}
+    register: set[int] = set()
+    with (Path(__file__).resolve().parents[2] / "tools" / "coda-pairs.csv").open(newline="", encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            pair = {int(row["line"]), int(row["other_line"])}
+            if row["table"] == "S19A" and pair <= focal_lines:
+                register |= pair
+    no_register = make_time_bouts([r for r in s19_focal if r["idx"] + 2 not in register], "tag", 10.0, False, 2)
+    recomputed["S19A_per_type"] = per_type
+    recomputed["S19A_per_unit"] = per_unit
+    recomputed["added_after_scoring"] = {
+        "order_control": order_checks(b10),
+        "dates_with_two_or_more_tags": {
+            "all_valid_rows": two_tag_dates(s19_all),
+            "focal_rows": two_tag_dates(s19_focal),
+            "primary_bouts": two_tag_dates(b10),
+        },
+        "by_tag_10s": tag_suite(b10),
+        "by_tag_20s": tag_suite(b20),
+        "only_1+1+3": run_ols_suite([r for r in b10 if r["guy"] == "1+1+3"], "guy", "dur", True),
+        "without_1+1+3": run_ols_suite([r for r in b10 if r["guy"] != "1+1+3"], "guy", "dur", True),
+        "register_rows": len(register),
+        "register_rows_also_in_2ms_rule": len({n - 2 for n in register} & drop_ct),
+        "register_dedup": run_ols_suite(no_register, "guy", "dur", True),
+        "units_below_the_cut": small_units,
+    }
 
     # Verify verdict independently
     p19 = recomputed["S19A_primary_duration"]
@@ -598,8 +758,29 @@ def main() -> None:
     )
     neg78 = p78["beta_pooled"] < 0.0 and p78["boot_ci95_pooled"][1] < 0.0 and p78["perm_p_pooled"] < 0.05
     verdict = "SUPPORTED_CROSS_OCEAN" if (neg19 and neg78) else ("REVERSED" if pos19 else "HETEROGENEOUS_OR_NULL")
-    if verdict != expected["verdict"]:
-        diffs.append(f"VERDICT: got {verdict} != exp {expected['verdict']}")
+    recomputed |= {
+        "experiment": "bout-menzerath-compression",
+        "frozen_plan_commit": "c25ccc132",
+        "seeds": {"bootstrap": 20261226, "permutation": 20261227},
+        "draws": {"bootstrap": 4000, "permutation": 4000},
+        "verified_sha256": {cid: sha for cid, (_, sha) in EXPECTED_FILES.items()},
+        "hygiene_counts": {
+            "S19A": dict(h19),
+            "S01": dict(h01),
+            "S782M": dict(h78),
+            "S03": {
+                "status": "INELIGIBLE_NO_TIMESTAMPS_OR_RECORDING_ID",
+                **h03,
+                "n_dates": len(s03_dates - {""}),
+                "reason": S03_REASON,
+            },
+        },
+        "decision_checks": {"s19a_neg_clear": neg19, "s19a_pos_clear": pos19, "s782m_neg_clear": neg78},
+        "verdict": verdict,
+        "destination": f"theories/{'current' if verdict == 'SUPPORTED_CROSS_OCEAN' else 'failed'}/bout-menzerath-compression.md",
+    }
+    diffs: list[str] = []
+    assert_close("results", recomputed, expected, diffs)
 
     if diffs:
         for d in diffs[:30]:
@@ -607,8 +788,8 @@ def main() -> None:
         raise SystemExit(f"FAIL: {len(diffs)} mismatches found")
 
     print(
-        f"PASS: independent check verified 4 SHA-256 digests, all primary/sensitivity "
-        f"estimands, CIs, permutation p-values, LODO ranges, and verdict={verdict}."
+        f"PASS: 4 SHA-256 digests, every value in results.json and verdict={verdict} "
+        f"(s19a_neg_clear={neg19}, s782m_neg_clear={neg78}) recounted."
     )
 
 
