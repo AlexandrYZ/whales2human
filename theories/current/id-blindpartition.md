@@ -27,4 +27,21 @@ The original Remote score was known before these follow-ups. All inputs are mark
 * [Transfer to S04](../../experiments/id-bandnull-wards04.md) raised spectral recovery from 350 to 519 of 758 rows. Rejecting cuts that touched near-full-scale audio left 415. All 65 remaining gains came from May 20. The screen rejected every proposed spectral cut on May 23.
 * [Agreement on S04](../../experiments/id-masterpeak-wardagree.md) kept 71 splits, 63 fully correct. Level alone gave 125 fully correct splits out of 179, spectrum 80 out of 117. With the near-limit screen, agreement kept 21 splits and 19 were exact. Requiring agreement reduced the number of proposed splits and recovered fewer rows.
 
-These measurements concern worksheet grouping on two previously studied collections. None establishes who made a click. The next test needs independently detected marks, verified sources and unclipped recordings from additional days.
+These measurements concern worksheet grouping on two previously studied collections. None establishes who made a click.
+
+## From continuous audio to complete rows
+
+**Only 51 of 925 rows matched exactly with the best of these three rules on detector output.** In [the full-recording test](../../experiments/id-bandnull-warddetect.md), the fixed [#1477 detector](https://github.com/DenisSergeevitch/whales2human/pull/1477) returned 36,120 peaks on 18 Remote recordings. Of 4,400 pooled marks, 4,089 had a unique counterpart within 2 ms. All marks were found for 767 rows. Extra peaks often joined the same predicted groups. Unmatched peaks could include real clicks missing from the worksheets.
+
+[Diagnostic edits](../../experiments/id-masterpeak-wardoracle.md) used the annotations to change the inputs in this order. All cells count exact rows out of 925.
+
+| Input | Gap | Spectrum | Level |
+|---|---:|---:|---:|
+| All detected peaks | 2 | 5 | 51 |
+| Only matched peaks at their detected times | 376 | 526 | 571 |
+| Same matches at their annotated times | 376 | 522 | 571 |
+| All annotated marks | 444 | 614 | 691 |
+
+Removing unmatched peaks made the largest difference in this sequence. The last three rows require the answers during preprocessing. These results motivate an independent way to reject competing peaks before grouping. They do not measure false alarm rates against a complete click inventory.
+
+Two more checks quantify the limits of grouping with supplied marks. [Removing one mark at a time](../../experiments/id-bandcopy-wardmiss.md) left both expected sets intact under every deletion for 59 of 74 initially exact spectral splits and 81 of 104 level splits. [With perfect knowledge](../../experiments/id-centre-wardbound.md) of which partition to choose, the same size and single-split restrictions allow at most 860/925 rows on Remote and 704/758 on S04. No test establishes individual identity.
