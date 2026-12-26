@@ -1,119 +1,79 @@
 # T-2975 · Take the echoes out first, then listen (sea floor recorders, planned test, three of five rules held)
 
-25 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [#2975](https://github.com/DenisSergeevitch/whales2human/pull/2975) · [Plan](../experiments/distil-echoes/plan.md) · [Replay](../experiments/README.md#take-the-echoes-out-first-then-listen)
+25 December 2026, corrected and shortened on 26 December · @Tenischev with Claude Code (Claude Opus 5.6) · [#2975](https://github.com/DenisSergeevitch/whales2human/pull/2975) · [Plan](../experiments/distil-echoes/plan.md) · [Details](../experiments/distil-echoes/details.md) · [Replay](../experiments/README.md#take-the-echoes-out-first-then-listen)
 
-**A microphone at the sea floor hears every click three times: straight from the whale, off the ground and off the sea surface.** [T-2891](echo-and-waves.md) told what the waves do to an echo, [T-2959](../theories/current/seabed-copy.md) what the ground does. Here we put both together, name the echoes first, take them out, and ask what a listener gains. The rules were public before any of the sound of the test was read for them.
+**A microphone at the sea floor hears every click three times: straight from the whale, off the ground and off the sea surface.** [T-2891](echo-and-waves.md) told what the waves do to an echo, [T-2959](../theories/current/seabed-copy.md) what the ground does. Here we name the echoes, take them out, and ask what a listener gains. The rules were public before any sound of the test was read for them.
 
-**All 260 hours of the Gulf and all calls of the Pacific were read a second time,** because our call finder had a fault: after a very loud moment it took the noise for lower or higher than it was. Three of the five rules hold both times: who is calling, how far, how deep. **The gain in length had met its rule as planned, but with the fault mended it is smaller, and its range reaches zero. So we count it as undecided.** The table has both counts.
+- **It pays most for the question who is calling.** At one site in the Pacific 19 of 34 pairs of calls that overlap are one call heard twice. There is no second whale.
+- **One microphone also tells roughly how far away a whale is.** For its length and its depth the echoes help little.
+- **The 260 hours of the Gulf were read three times,** because a fault came to light: after a very loud moment our call finder took the noise for lower or higher than it was. The second reading has the finder mended. The third also has the grounds mended that the program works with, for they came from T-2959, which had the same fault. Three of the five rules hold every time. The gain in length met its rule only as planned. At last it is +1.1 of 100 whales and can be chance, so we count it as undecided.
+- **Withdrawn on 26 December:** that the gain is lost when plain mud is taken for the ground everywhere. With the mended grounds this, too, can be chance.
 
-**How to read the table.** Four jobs of a listener, with the five rules of the plan. "Held" means that the rule was met with the whole 95% range, as planned and also with the call finder mended.
+**How to read the table.** Four jobs of a listener, with the five rules of the plan. "Held" means that the whole 95% range met the rule in every reading. Where "mended" has two numbers, the first is with the call finder mended, the second with the grounds mended, too.
 
-| Job | With the echoes left in | With the echoes named or taken out, as planned | The same with the call finder mended | The rule | In plain words |
+| Job | With the echoes left in | With the echoes named or taken out, as planned | The same, mended | The rule | In plain words |
 | --- | --- | --- | --- | --- | --- |
-| **Who is calling?** 34 pairs of overlapping calls at one site in the Pacific, Pearl and Hermes Reef, three deployments | two whales in every pair | one call heard twice in 19 of 34, .56 (.38 to .74). Without a pair with a call that is too faint 18 of 33, .55 (.37 to .73) | 20 of 35, .57 (.40 to .75) | **held** | at this site more than half of the "second whales" are not there |
+| **Who is calling?** 34 pairs of overlapping calls at one site in the Pacific, three deployments | two whales in every pair | one call heard twice in 19 of 34, .56 (.38 to .74) | 20 of 35, .57 (.40 to .75) | **held** | at this site more than half of the "second whales" are not there |
 | **How far away is the whale?** 828 whales, Gulf | the click itself does not tell | the distance by the echo goes with the loss of high tones, −.77 (−.82 to −.70) | −.77 (−.82 to −.71), 836 whales | **held** | one microphone tells roughly how far away a whale is, tested up to 3 km |
-| **How long is it?** 561 whales, Gulf | two readings of a whale agree for 60 of 100 | for 63 of 100, +3.0 (+.9 to +5.3) | 61 instead of 59 of 100, +1.9 (−.2 to +4.1), 571 whales | held as planned, **undecided** with the call finder mended | at most a small gain, and it can be chance. Two readings that agree can both be wrong |
-| the same: does it pay to know the ground? | with sand or rock taken for it 63 of 100 | with the right one 63, +.1 (−2.4 to +2.6) | +.6 (−1.7 to +2.9) | undecided | against sand or rock no gain is seen, and a search that assumes no ground does as well |
-| the same with plain mud taken everywhere, a control that the plan asked for | 60 of 100, no gain | the right ground beats it by 2.7 (+1.4 to +4.1) | by 1.4 (+.2 to +2.9) | no vote | a guess that is too soft loses what there is to gain |
-| **How deep is it?** 707 whales, Gulf | a guess, 430 m for all | higher whales sound nearer, −.16 (−.27 to −.06) | −.11 (−.24 to −.01), 716 whales | **held**, but only just | better than chance, far too rough for a single whale |
+| **How long is it?** 561 whales, Gulf | two readings of a whale agree for 60 of 100 | for 63 of 100, +3.0 (+.9 to +5.3) | +1.9 (−.2 to +4.1), then +1.1 (−.9 to +3.0), 571 whales | held as planned, **undecided** mended | at most a small gain, and it can be chance |
+| the same: does it pay to know the ground? | with sand or rock taken for it 63 of 100 | with the right one 63, +.1 (−2.4 to +2.6) | +.6 (−1.7 to +2.9), then −.3 (−2.5 to +1.9) | undecided | no gain is seen |
+| the same with plain mud taken everywhere, a control that the plan asked for | 60 of 100 | the right ground beats it by 2.7 (+1.4 to +4.1) | by 1.4 (+.2 to +2.9), then by .5 (−1.0 to +2.0) | no vote | it looked like a gain, but it can be chance |
+| **How deep is it?** 707 whales, Gulf | a guess, 430 m for all | higher whales sound nearer, −.16 (−.27 to −.06) | −.11 (−.24 to −.01), then −.11 (−.23 to −.01), 716 and 722 whales | **held**, but only just | better than chance, far too rough for a single whale |
 
 ![Five pictures: the three ways of a click, a call with and without its echoes, and what a listener gains in three jobs](../experiments/distil-echoes/figure.png)
 
-*Top right: one call that we knew, chosen because it is easy to see. All 61 of them stand [below](#the-sound-without-its-echoes). Bottom: the test. In the middle the thick lines are the count as planned, the thin ones the same with the call finder mended. The black line on the right is the middle of the 41 whales at about the same distance.*
+*Top right: one call that we knew, chosen because it is easy to see. All 61 of them stand [below](#the-sound-without-its-echoes). Bottom: the test. In the middle the thick lines are the count as planned, the thin ones the same with the call finder and the grounds mended. The black line on the right is the middle of the 41 whales at about the same distance.*
 
 ## Why ask
 
-@Tenischev asked for it: knowing the waves or the sea floor is not the goal. The goal is to hear the whales better once we know what the waves and the ground add to their sound.
-
-Whoever listens at the sea floor and does not think of echoes makes three mistakes. A sharp echo passes for a second whale. The copy off the ground passes for the second pulse inside the click, from which the length of a whale is read. And the one thing in the recording that tells where the whale is gets thrown away.
+@Tenischev asked for it: the goal is to hear the whales better. Whoever listens at the sea floor and does not think of echoes makes three mistakes. A sharp echo passes for a second whale. The copy off the ground passes for the second pulse inside the click, from which the length of a whale is read. And the one thing that tells where the whale is gets thrown away.
 
 ## The idea in four steps
 
-1. **Off the ground.** The microphone hangs 10 m above the bottom. This copy comes at most 13.3 ms after the click: 13.3 ms times the sine of the angle under which the microphone sees the whale. Mud sends back a twentieth to a fifth of the click, rock up to all of it.
-2. **Off the sea surface.** This echo comes from some milliseconds to a second later, the later the deeper the whale and the nearer it is. Waves smear it, but for a whale near the surface it is still as sharp as a click.
+1. **Off the ground.** The microphone hangs 10 m above the bottom. This copy comes at most 13.3 ms after the click: 13.3 ms times the sine of the angle under which the microphone sees the whale.
+2. **Off the sea surface.** This echo comes from some milliseconds to a second later, the later the deeper the whale and the nearer it is. For a whale near the surface it is as sharp as a click.
 3. **The whale's own second pulse stays where it is,** for the whale keeps its length. The copy off the ground moves while the whale swims. So the two can be told apart, and the copy can be taken out.
 4. **Both echoes together are the address of the whale.** The copy off the ground gives the angle, the echo off the surface the detour. With u the depth of the microphone, t the detour in m and s the sine: distance r = (4u² − t²) / (2t + 4us), depth u − r s.
 
 ![One whale over 17 minutes. A dark band at 4.2 ms stays where it is, another one wanders between 6 and 8 ms](../experiments/distil-echoes/one_whale.png)
 
-*Steps 3 and 1 in one whale of the test: of the whales whose two readings agree only without the echo, the one that was followed longest. A weaker line moves 1.0 to 1.4 ms ahead of the copy. Only 4 of 95 whales at this recorder show one, so it is not the ground. We cannot explain it.*
+*Steps 3 and 1 in one whale of the test, the one followed longest of those whose two readings agree only without the echo. A weaker line moves 1.0 to 1.4 ms ahead of the copy. We cannot explain it.*
 
 ## Who is calling? Every pair of calls
 
 ![Each row is a pair of calls, drawn click by click. In 18 of the 38 rows the second call repeats the first one a few thousandths of a second later](../experiments/distil-echoes/pairs_pacific.png)
 
-*All 38 pairs of calls that begin less than half a second apart. 34 of them overlap. We searched 1,260 calls of five recorders, and all pairs come from one site: three deployments at Pearl and Hermes Reef, with 20, 7 and 7 of the 34. The two recorders at Hawaii gave 22 calls and no such pair. The same picture for the [114 pairs of the Gulf](../experiments/distil-echoes/pairs_gulf.png), which we knew before.*
+*All 38 pairs that begin less than half a second apart, out of 1,260 calls of five recorders. 34 overlap. All come from one site, Pearl and Hermes Reef.*
 
-**Of 34 "whales that call over each other" at Pearl and Hermes Reef 19 are one call heard twice,** 56 of 100 (95% limits 38 to 74). The plan asked for the whole range above one in three, so the rule is met.
-
-**The line of one in three is not beyond doubt.** The pairs come from 24 recordings, but from 14 days only. Drawn by days the limits are 38 to 80. Widened for so few days, as @cheack and @abarsegov do in [#2716](https://github.com/DenisSergeevitch/whales2human/pull/2716) and [#2969](https://github.com/DenisSergeevitch/whales2human/pull/2969), they are 28 to 92 ([days.txt](../experiments/distil-echoes/days.txt)). That echoes are among these pairs at all does not hang on it, for by chance there would be none.
-
-- **18 are a call and a later copy of it, mostly an echo.** Every click comes back at one lag, 4 to 47 ms later. In 6 of them the copy cannot come off the ground, because it is too late or too loud for that. The sea surface is its likely way, but which way a single echo took is an open question ([T-2800](../theories/current/echo-direction.md)). The other 12 can be either. Three of these, at 4.4 to 5.5 ms, can also be the second pulse inside the whale's own click, as @GusevV1987 [heard](https://github.com/DenisSergeevitch/whales2human/pull/2975#issuecomment-8074478069). That is still one call. In one pair both calls of our list are copies, of a louder call that the list does not have.
-- **One is no echo.** The finder had listed the same call twice, with one click more or less. Without this pair it is 18 of 33 (38 to 73 of 100).
-- **One pair should not be in the list, by a fault of our call finder.** @GusevV1987 saw it in the sound: the second call at 660.58 s of `PHR_B_13_200623_151615` is only about 10 dB over the noise, and a call needs 24. We measured it again, 9.5 dB. The finder adds up the energy of the sound in a running sum of 32 bits. After a very loud moment an error of rounding can stay in that sum until the piece of four minutes ends. Then it takes the noise for nothing and lets every click pass. **Without this pair it is 18 of 33 (37 to 73 of 100), and without the call that is listed twice 17 of 32 (35 to 72).** The rule is met each time ([output](../experiments/distil-echoes/faint.txt)). Then we read all 449 pieces of four minutes with one of the 1,260 calls once more, with a sum of 64 bits. 10 calls fall out, 12 come in, nearly all of these at the edge of 24 dB, and it is **20 of 35 (40 to 75)**.
-- **13 are two whales,** each with its own rhythm. One more pair is there only because of an echo: the same two whales, once with the call and once with its echo. In the last one four of six clicks stand at one lag. That may be an echo that the finder cut wrongly.
-- **The 4 that do not overlap** are one call after the end of another.
-
-**Could a second whale answer so exactly?** It would have to begin before the first gap of the call is over, and then hit every gap to a thousandth of a second. Of 124 pairs that begin 1 to 3 s apart, where no such echo can be, none passes the rule. Of 100,000 calls laid over calls of other recordings by lot 14 do. And an echo has lost something on its way: the later one is the weaker one in 15 of 19, by 6.6 dB in the middle. Where two whales call it is 10 of 15, by .9 dB.
-
-**What it means for others.** Whoever counts calls that overlap, or answers that come within a tenth of a second, at a recorder on the sea floor, should lay the clicks of one on those of the other first. One lag for all clicks is an echo. [who.py](../experiments/distil-echoes/who.py) does it for any table with the start of a call and its gaps.
+- **18 of the 34 are a call and a later copy of it.** Every click comes back at one lag, 4 to 47 ms later. In 6 the copy is too late or too loud for the ground, so the surface is its likely way. The other 12 can be either, and three of them even the second pulse inside the whale's own click, as @GusevV1987 [heard](https://github.com/DenisSergeevitch/whales2human/pull/2975#issuecomment-8074478069). That is still one call.
+- **One is no echo.** Our finder had listed the same call twice.
+- **One pair has a call that is too faint,** through the fault of our finder. @GusevV1987 saw it. Without this pair it is 18 of 33 (37 to 73 of 100), with all these calls read again by the mended finder 20 of 35 (40 to 75).
+- **13 are two whales,** each with its own rhythm. [The others, one by one](../experiments/distil-echoes/details.md#who-is-calling-every-pair-of-calls).
+- **Could a second whale answer so exactly?** It would have to begin before the first gap of the call is over, and then hit every gap to a thousandth of a second. Of 124 pairs that begin 1 to 3 s apart none passes the rule. Of 100,000 calls laid over other recordings by lot 14 do.
+- **Few days.** The pairs come from 14 days. Limits widened for so few days are 28 to 92, so the line of one in three, which the rule asked for, is not beyond doubt. That echoes are among these pairs does not hang on it.
 
 ## How long is the whale? Every whale, read twice
 
 ![Two pictures of the same whales. Each dot is one whale, its length read from its first minutes and from its last. A few more dots lie on the line once the echo is taken out](../experiments/distil-echoes/lengths_test.png)
 
-*All 561 whales that were followed long enough, as planned. On the blue line both readings agree. The same picture for the [571 whales with the call finder mended](../experiments/distil-echoes/mended-lengths.png).*
+*All 561 whales that were followed long enough. On the blue line both readings agree. The same [with the call finder mended](../experiments/distil-echoes/mended-lengths.png), and [with the grounds mended, too](../experiments/distil-echoes/grounds-lengths.png).*
 
-The second pulse inside a click tells the length of a whale. Nobody has measured these whales. But a whale does not grow within the hour. So we read each one twice, from its first and from its last minutes. The two must agree within .15 ms, that is 20 cm of whale ([Growcott and colleagues 2011](https://doi.org/10.1121/1.3578455)).
+The second pulse inside a click tells the length of a whale. Nobody has measured these whales. But a whale does not grow within the hour. So we read each one twice, from its first and from its last minutes. The two must agree within .15 ms, that is 20 cm of whale.
 
-**How to read the table.** The echo that is left in is where we start. A sham, the echo of another whale taken out, should gain nothing. The gain is given with its 95% limits, drawn by days.
+- **A small gain, and not a sure one:** +3.0 of 100 whales (+.9 to +5.3) as planned, +1.9 (−.2 to +4.1) with the finder mended, +1.1 (−.9 to +3.0) with the grounds mended, too. A sham, the echo of another whale taken out, gains nothing: −.7 (−1.3 to −.2), at last −.3 (−.8 to +.3). The gain hangs on few whales: 28 came onto the line and 11 left it, then 25 and 14, then 19 and 13.
+- **The ground need not be known.** Sand or rock do as well as the right one, and so does a search that assumes none. The copy is found because it moves.
+- **Plain mud does as well. What stood here before is withdrawn.** With plain mud taken everywhere, a control that the plan asked for, the gain seemed lost: the right ground was better by 2.7 (+1.4 to +4.1), with the finder mended by 1.4 (+.2 to +2.9). But most of that lay at place S9, and with T-2959 mended S9 is softer than we had thought. Now the right ground is better by .5 (−1.0 to +2.0).
+- [Every dot off the line has a reason](../experiments/distil-echoes/details.md#how-long-is-the-whale-every-whale-read-twice), but for 31 whales, later 34 and 37.
 
-| Two readings of one whale agree | of 100 whales, as planned | gain | of 100, call finder mended | gain | In plain words |
-| --- | ---: | ---: | ---: | ---: | --- |
-| echo left in | 60 | | 59 | | for four whales in ten the readings differ |
-| the echo of another whale taken out | 59 | −.7 (−1.3 to −.2) | 58 | −.7 (−1.3 to −.2) | the sham gains nothing |
-| **the right echo, and the ground known** | **63** | **+3.0 (+.9 to +5.3)** | **61** | **+1.9 (−.2 to +4.1)** | a small gain, and not a sure one |
-| the right echo, but the ground taken for sand or rock | 63 | +2.9 (+.4 to +5.5) | 60 | +1.3 (−1.2 to +3.8) | about the same |
-| the right echo, but plain mud taken everywhere | 60 | +.4 (−1.7 to +2.4) | 60 | +.5 (−1.4 to +2.4) | no gain |
-| the right echo, nothing assumed about the ground | 63 | +3.6 (+1.0 to +6.2) | 62 | +3.3 (+.2 to +6.4) | about the same |
-| the right echo and ground, whales followed 10 minutes or more (166, mended 177) | 69 instead of 65 | +3.6 (.0 to +7.2) | 65 instead of 62 | +2.8 (−1.1 to +6.6) | |
-
-- **Rule 1, held as planned, undecided with the call finder mended.** The rule asks for two ranges above zero. Right ground less echo left in: +3.0 (+.9 to +5.3) as planned, +1.9 (−.2 to +4.1) mended. Right ground less the sham: +3.7 (+1.7 to +5.8), mended +2.7 (+.6 to +4.8). On sound that we knew the gain was 7.5, because more readings stood on the echo there.
-- **How can so small a repair change the answer?** The old sum put the noise more than 1 dB wrong in only 2.8% of the time ([every piece of sound](../experiments/distil-echoes/mended-noise.csv)), but small changes move the first and the last minute of many whales: only 326 begin at the same moment in both readings. And the gain hangs on few whales. As planned 28 came onto the line and 11 left it, now 25 and 14. **So 561 whales are too few to be sure of a gain of this size.**
-- **The search that assumes no ground keeps its gain,** +3.3 (+.2 to +6.4). But no rule asked for that, and it is not better than the right ground beyond chance. So it is a hint and no result.
-- **Rule 2, undecided both times.** Right ground less the wrong ones (sand, rock) +.1 (−2.4 to +2.6), mended +.6 (−1.7 to +2.9). The copy is found because it moves, so a search that assumes no ground does as well: the right ground less no ground is −.5 (−3.0 to +1.9), mended −1.4 (−3.8 to +1.0).
-- **Plain mud everywhere is another matter.** The plan promised this control, and the first version of this page left it out, until the [review](https://github.com/DenisSergeevitch/whales2human/pull/2975#pullrequestreview-6509126777) of 25 December. It gains nothing, and the right ground beats it by 2.7 (+1.4 to +4.1), mended by 1.4 (+.2 to +2.9). That is 15 of 561 whales: 9 at place S9, 5 at S6 and 1 at the moved S3. Mended it is 8 of 571: 7 at S9 and 1 at the moved S3. There [T-2959](../theories/current/seabed-copy.md) found a ground that sends back more than plain mud, most of all at S9. A program that expects a faint copy there follows the wrong line. Where the ground is like mud, both do the same.
-- **So what does it pay to know?** Not which kind of ground it is, as long as nothing is assumed. But whoever puts in a ground must not put in one that is too soft.
-
-**Every dot off the line has a reason in the picture.** 28 whales come onto the line when the echo is taken out, 11 leave it. One reading lay on the echo for 69 whales, afterwards for 36: there the copy is wider than our cut, or its way is a little off. For 69 whales two peaks are about as high, for 52 one part has 3 minutes or fewer, for 21 one reading is double the other or half as much again. For 31 we have no reason, but 20 of these miss the line by less than .3 ms. Every whale is a row in [every_whale.csv](../experiments/distil-echoes/every_whale.csv).
-
-**The same with the call finder mended:** 25 whales come onto the line, 14 leave it. One reading lies on the echo for 63 whales before and 35 after. Two peaks are about as high for 75, one part has 3 minutes or fewer for 57, one reading is double the other or half as much again for 22, and for 34 we have no reason ([every whale](../experiments/distil-echoes/mended-every_whale.csv)).
-
-## How far away? Every whale with a distance
+## How far away, and how deep?
 
 ![Each dot is a whale. The farther it is by its echo, the fewer high tones are left in its click](../experiments/distil-echoes/distance_test.png)
 
-*All 828 whales with three minutes or more, as planned. The same picture for the [836 whales with the call finder mended](../experiments/distil-echoes/mended-distance.png).*
+*All 828 whales with three minutes or more. [With the call finder mended](../experiments/distil-echoes/mended-distance.png).*
 
-Sea water swallows high tones, more on a longer way. So the water is the judge. **Rule 3, held both times.** With the surface echo alone, and every whale taken to be 430 m deep, the high tones fade with the distance, −.77 (−.82 to −.70), mended −.77 (−.82 to −.71). −1 would be perfect order, the plan asked for the whole interval below −.5.
+**Far or near can be heard.** Sea water swallows high tones, more on a longer way. So the water is the judge. With the surface echo alone, and every whale taken to be 430 m deep, the high tones fade with the distance, −.77. −1 would be perfect order, the plan asked for the whole range below −.5. Up to 2 km they fall by 4.8 dB per km (3.9 to 5.6), and sea water takes 4.9 to 5.4. Beyond 3 km the highest tones are lost in the noise, so there nothing is tested. 48 of 828 whales lie off the line by more than 6 dB. [What we know of each](../experiments/distil-echoes/details.md#how-far-away-every-whale-with-a-distance).
 
-**It fits the water in km too.** Up to 2 km the tones fall by 4.8 dB per km (3.9 to 5.6), and sea water takes 4.9 to 5.4 ([scale.py](../experiments/distil-echoes/scale.py), written after the count). With the call finder mended these numbers stay the same. Beyond 3 km the highest tones are lost in the noise, so there nothing is tested.
-
-**The dots off the line,** 48 of 828 by more than 6 dB (mended 47 of 836: 11, 17 and 19 of the three kinds):
-
-- **10 are too bright, and higher up.** Both echoes put them above 300 m, so they are nearer than whales at 430 m would be. In the right picture all 10 come back to the line.
-- **20 are too bright, and our rule for the reasons did not catch them.** For 7 we have both echoes. 6 of these lie at 316 to 378 m, just under our line of 300 m, and come back to the line on the right. For 13 the copy off the ground was not found. 10 of these were heard in the same hour as another bright one, so a group near the surface is likely.
-- **18 are too dull.** 14 of them are within 1.3 km, where a third of all whales are. A near whale is heard even when it faces away, and then its high tones go elsewhere.
-
-## How deep? Why we do not trust it for one whale
-
-![All whales with both echoes, drawn in the water. A cluster of rings under the surface marks whales that sound much farther away than their echoes say](../experiments/distil-echoes/depth_test.png)
-
-*All 707 whales with both echoes, as planned. In the middle they are 456 m deep, half of them between 350 and 554 m. The same picture for the [716 whales with the call finder mended](../experiments/distil-echoes/mended-depth.png): 457 m, half of them between 352 and 553 m.*
-
-**Rule 4, held, but weak, and only just with the call finder mended.** Of whales that seem equally far, the ones that both echoes put higher up should be nearer and sound brighter. −.16 (−.27 to −.06), mended −.11 (−.24 to −.01). With the ground's copy of another whale it is +.05, mended +.08, and none of 200 such shams is as low, both times. Limits widened for few days end at .00 for the mended reading. So there is some truth in the depth. But the distance gets no better by it: −.71 from both echoes, −.79 from the surface echo alone for the same whales.
-
-**The cluster of rings has a reason.** 31 whales sound much farther away than their place. 25 of them had been on the line with the surface echo alone. If they are as far as that one says, the ground's copy comes less than 1.7 ms after the click for 21 of the 25, too early for our program (131 of the 653 others). So it took something else for the copy, and that put them near and high. The other 6 are dull in the first picture too. 4 whales sound much nearer. For 3 of them the program took a line that comes too early, one we cannot explain. We found all this after the count. With the call finder mended 35 whales sound much farther away than their place. 26 of them had been on the line, and for 18 of these the copy would come too early. 7 sound much nearer.
+**The depth we do not trust for one whale.** Of whales that seem equally far, the ones that both echoes put higher up should sound brighter. They do, but only a little: −.16 (−.27 to −.06), mended −.11 (−.24 to −.01), with the grounds mended, too, −.11 (−.23 to −.01). With the ground's copy of another whale it is +.05. And the distance gets no better by it. 31 whales sound much farther away than their place. For 21 of them the copy off the ground should come too early for our program ([picture and reasons](../experiments/distil-echoes/details.md#how-deep-why-we-do-not-trust-it-for-one-whale)).
 
 ## The sound without its echoes
 
@@ -121,77 +81,40 @@ Sea water swallows high tones, more on a longer way. So the water is the judge. 
 
 *All 61 echoes that our finder had listed as calls of their own in the Gulf. We knew these calls, so this is a try and no test.*
 
-A named echo can be taken out of the recording. [clean.py](../experiments/distil-echoes/clean.py) presses the 13 ms behind it down to the noise around it and writes the sound again. We did this for all 98 stretches of the Gulf with a pair of calls and let the same finder listen again.
-
-| The call finder lists | before | after | In plain words |
-| --- | ---: | ---: | --- |
-| echoes as calls | 61 | 5 | one whole, four scraps that stand 5 to 47 ms behind a call |
-| the calls themselves | 181 | 181 | none is lost |
+A named echo can be taken out of the recording. [clean.py](../experiments/distil-echoes/clean.py) presses the 13 ms behind it down to the noise around it and writes the sound again. Then the same finder listened once more to all 98 stretches of the Gulf with a pair of calls. It lists 5 echoes as calls instead of 61, one whole and four scraps, and still all 181 other calls.
 
 ## How to use it
 
-- **You have a table of calls** from one microphone: `python3 who.py calls.csv pairs.csv` names every call that is the echo of another. It needs the start of each call and its gaps. This is the step that pays most.
+- **You have a table of calls** from one microphone: `python3 who.py calls.csv pairs.csv` names every call that is the echo of another. It needs the start of each call and its gaps. Do this before you count overlapping calls or quick answers.
 - **You have the recording as well:** `python3 clean.py IN.wav calls.csv OUT.wav` writes it again without these echoes.
-- **You want to know how far a whale is:** the delay of the surface echo is enough, `judge.distance(ms, water_depth)`. Look at the high tones as a check.
-- **You want its length:** we cannot promise a gain. `lengths.py` finds the copy off the ground by its way and reads the length without it. It has to know how high the microphone hangs. It need not know the ground, but it must not be told one that is too soft.
+- **You want its distance:** the delay of the surface echo is enough, `judge.distance(ms, water_depth)`. Look at the high tones as a check.
+- **You want its length:** we cannot promise a gain. `lengths.py` finds the copy off the ground by its way and reads the length without it. It has to know how high the microphone hangs, but not the ground.
 - **You want its depth:** `judge.both(surface_ms, ground_ms, water_depth, height)`. Use it for many whales, not for one, and only where the copy comes 1.7 ms or more after the click.
 
 ## How it was checked
 
-- **Plan first.** Rules, programs and the list of hours were public at 12:53 UTC on 25 December, before the first hour was read. Rule 4 came at 13:13, with 64 of 260 hours finished and nothing of them looked at. The last hour was read at 13:53, all 260 count.
-- **The sound read again with the fault mended.** The [review of 20:57 UTC](https://github.com/DenisSergeevitch/whales2human/pull/2975#pullrequestreview-6510317354) asked for it. [mended.py](../experiments/distil-echoes/mended.py) reads the same 260 hours with the energy added up in 64 bits instead of 32 and changes nothing else. The old sum had put the noise more than 1 dB wrong in 197 of 1,820 pieces of sound, in 87 of the 260 hours: too low in 1.7% of the time, too high in 1.1%. No rule was changed, and the numbers stand beside the planned ones above. Outputs: [the rules](../experiments/distil-echoes/mended_whales.txt), [the second count](../experiments/distil-echoes/mended_recount.txt), [limits by days](../experiments/distil-echoes/mended_days.txt), [the scale of the distance](../experiments/distil-echoes/mended_scale.txt).
-- **A second count.** [recount.py](../experiments/distil-echoes/recount.py) shares no line with the first. It moves the whale through the water until both echoes come right, where the first uses a formula. It finds 19 of 34 pairs, 335 and 352 of 561 whales, −.77 for the distance and −.16 for the depth, the same as the first. For the mended reading it finds 337 and 348 of 571 whales, −.77 and −.11, again the same.
-- **Counted twice more, by others.** @siriusfreak [wrote programs of their own](https://github.com/DenisSergeevitch/whales2human/pull/2975#pullrequestreview-6508523780) and found the same 19 of 34 pairs, 335 and 352 of 561 whales, −.77 and −.16. So did @DenisSergeevitch [with code of their own](https://github.com/DenisSergeevitch/whales2human/pull/2975#pullrequestreview-6509126777): 19 of 34 (38 to 74 of 100 by recordings, 37 to 80 by days), +3.0 for the length (.7 to 5.3), −.77, −.16, and all 260 hours meet our rule for loud trains. Both worked from our tables, not from the sound.
-- **Read again from the sound, by somebody else.** @GusevV1987 [read all 24 recordings with the 34 pairs](https://github.com/DenisSergeevitch/whales2human/pull/2975#issuecomment-8074478069) with a program of their own. By our rule the same 19 pairs come out, each lag within .2 ms of ours, and of 65 pairs that begin 1 to 3 s apart none passes. They call it a second reading and not a blind one: at first two pairs got a wrong peak and one faint copy was missed, and they mended that knowing our answers. A stricter rule of their own asked for two of three signs more, that the copy is weaker, duller and alike in its wave. By that rule 7 of 34 pass (.09 to .34) and the answer would be "undecided". They dropped the signs after they had seen this, and say so. **So that these pairs are one call heard twice no longer rests on our finder alone.**
-- **Limits by days,** widened as for the calls: rule 1 +.7 to +5.4, rule 3 −.82 to −.70, rule 4 −.28 to −.05. Mended: −.4 to +4.3, −.83 to −.70, −.25 to .00.
-- **Places where no echo is.** The same width taken out .8 and 1.2 ms before or after the copy costs .9 to 2.1 of 100, mended .2 to 2.1.
-- **By chance** 13 of 100 agree: first reading of one whale, second one of a whale of another day.
-- **Single minutes,** each held against the whale's other minutes at least 5 minutes away: 54 of 100 agree with the echo left in, 58 with it out, +4.3 (+2.8 to +6.0, 2,241 minutes of 114 days). Mended 51 and 55, +3.7 (+2.2 to +5.5, 2,247 minutes of 113 days). This count was in the plan as a look and has no rule.
-- **After the count** we packed the table of minutes and made the lots of the shams of rule 4 come out the same every time. Before and after none of 200 was as low.
+- **Plan first.** Rules, programs and the list of hours were public at 12:53 UTC on 25 December, before the first hour was read. Rule 4, the depth, came at 13:13, with 64 of 260 hours finished and nothing of them looked at.
+- **The sound read again, twice.** The [review of 20:57 UTC](https://github.com/DenisSergeevitch/whales2human/pull/2975#pullrequestreview-6510317354) asked for it. [mended.py](../experiments/distil-echoes/mended.py) adds up the energy in 64 bits instead of 32. The old sum had put the noise more than 1 dB wrong in 2.8% of the time. [grounds.py](../experiments/distil-echoes/grounds.py) also puts in the grounds of the [mended count](../experiments/seabed-copy/places_mended.txt) of T-2959. Nothing else was changed.
+- **Counted again.** [recount.py](../experiments/distil-echoes/recount.py) shares no line with the first program and finds the same. So did @siriusfreak and @DenisSergeevitch with code of their own, from our tables.
+- **Read again from the sound by somebody else.** @GusevV1987 [read all 24 recordings with the 34 pairs](https://github.com/DenisSergeevitch/whales2human/pull/2975#issuecomment-8074478069) with a program of their own. The same 19 come out, each lag within .2 ms of ours. By a stricter rule, dropped after they had seen its result, 7 of 34 pass.
+- **All of it, number by number:** [details](../experiments/distil-echoes/details.md#how-it-was-checked). The 382 recordings, 369 GB, stand with size, MD5 and SHA-256 in [recordings.csv](../experiments/distil-echoes/recordings.csv). No audio is copied.
 
 ## What speaks against it
 
-- **The gain in length may be nothing.** One of our two readings of the same hours says it is there, the other cannot tell it from chance.
-- **A copy that stands still fools both readings.** A whale that keeps its angle keeps the delay, so both halves agree on a wrong number. Taking the copy out then costs an agreement. This works against us.
-- **The program guards the whale's own pulse.** A way that stays on the commonest delay of the whale is not taken for the copy. That rule was made on known whales. The sham does not need it, so part of the gain could come from it.
-- **High tones also fade when a whale faces away.** That blurs the picture of the distance. It cannot draw it, for the delay of an echo does not care where the whale looks.
-- **Loud whales only.** The hours were chosen because a train of clicks stood 28 dB above the noise.
 - **One site for the calls.** How many overlapping calls are echoes elsewhere in the Pacific is open. In the Gulf it was 61 of 91, on calls that we knew.
-- **Nobody has measured these whales.** Two readings that agree can both be wrong. And the distance has the water as its judge, not a second microphone. What would decide more, says @siriusfreak too, is a whale whose distance or depth has been measured, or a second microphone on the same clock.
-
-## What it does not do
-
-- **It does not find more calls.** We tried. A program that marks echoes click by click in dense stretches found 30 new calls in 56 hours and lost 27. A sham that looks for echoes before the clicks did the same.
-- **It gains nothing for the length beside islands.** On rough rock 44 of 100 whales agree before and after (109 whales that we knew). There the echo is smeared and does not pass for a pulse of the whale: of 40 wrong readings only 4 lie on it, in the Gulf 42 of 113.
-- **Deep callers.** Only the echo of a caller near the surface is sharp enough to pass for a call. Two whales that call together at depth are heard as two either way.
-- **Nothing here says what a call means.** It says whose it is, and from where it came.
-
-## What changed on the way
-
-- **Rule 4 came later.** We wrote it into the plan at 13:13 UTC, while the hours were being read and before anybody looked at them. In the known sound seven whales of one hour were far too bright for their distance. Both echoes together put all eight whales of that hour at 80 to 230 m, not at 430 m.
-- **Which way up is an echo?** The sea surface turns a sound upside down, which would tell surface from ground. We tried it on the 18 echoes of the Pacific and the 61 of the Gulf. It cannot be told, the clicks of a call hold too few tones.
-- **After the review of 16:34 UTC** the control with plain mud is on the page, the calls are said to come from one site, and "read right" became "two readings agree". No number of the test changed.
-- **After the reading of @GusevV1987, 19:22 UTC,** the pair with the faint call is named and counted out beside the planned number, and the 18 are called copies, for three of them may be the whale's own second pulse.
-- **After the review of 20:57 UTC** all 260 hours were read again with the call finder mended, and rules 1 to 4 stand on the page twice. The headline went from four to three of five rules held.
-- **The sound without its echoes** was added at 13:32 UTC. What we had tried before stands in the [plan](../experiments/distil-echoes/plan.md), also what did not work.
+- **Nobody has measured these whales.** Two readings that agree can both be wrong, and the distance has the water as its judge. A whale whose distance has been measured, or a second microphone on the same clock, would decide more.
+- **Loud whales only.** The hours were chosen because a train of clicks stood 28 dB above the noise.
+- **What it does not do.** It finds no more calls. Beside rocky islands it gains nothing for the length, 44 of 100 whales before and after. And it says whose call it is, not what it means. [More](../experiments/distil-echoes/details.md#what-it-does-not-do).
 
 ## Next
 
-- **Read the copy of a far whale,** or leave it out by rule. That should take the rings out of the picture of the depth, and it can be tested on new hours.
-- **A model for rough ground.** Beside islands the rock should do to a click what the waves do: smear it. The equation of [T-2891](echo-and-waves.md) gives 1 to 3 ms for slopes of 15 to 25 degrees, 10 m under the microphone. So there one has to look for the energy of the copy, not for its shape. It would not mend the length. It would tell where the whale is.
-- **Who answers whom.** At one moment every whale near a microphone has its own delay of the echo. So the echo of a call can tell which whale has called, and whether the next call comes from the same one.
-
-## The recordings
-
-The hours of the Gulf and every Pacific recording with a call, 382 files of 369 GB, stand with name, size, MD5 and SHA-256 in [recordings.csv](../experiments/distil-echoes/recordings.csv). Each file was read once from the public bucket for that and had the MD5 that the bucket gives. No audio is copied.
+- **Read the copy of a far whale,** or leave it out by rule. That should take the 31 whales out of the picture of the depth, and it can be tested on new hours.
+- **A model for rough ground.** Beside islands the rock should smear a click as the waves do. So there one has to look for the energy of the copy, not for its shape.
+- **Which whale called?** At one moment every whale near a microphone has its own delay of the echo. Whether that tells the caller is asked in [#3247](https://github.com/DenisSergeevitch/whales2human/pull/3247).
 
 ## Closest results, and thanks
 
-- **The waves and the ground:** [T-2891](echo-and-waves.md) and [T-2959](../theories/current/seabed-copy.md), on which this rests.
 - **Distance and depth from two echoes are not our invention.** [Laplanche and colleagues 2005](https://doi.org/10.1121/1.2033567) did it for one microphone in open water. New here is the place: 10 m above the ground the copy falls inside the click, where it looks like the whale's own pulse.
-- **Nor is a rule for echoes in tables of calls.** [T-1437](../theories/current/near-join.md) and [T-1765](../theories/current/gulf-codas.md) by @ponikarovskii drop a call that repeats an earlier one at one offset, with nearly the same rule. [#2938](https://github.com/DenisSergeevitch/whales2human/pull/2938) by @eugeneasib checks such copies by their waveform at a second receiver. New is how many there are among overlapping calls at the sea floor, what made each of them, and the sound without them.
-- **Is the second voice a second whale?** [T-2524](../theories/current/second-voice.md) by @NikitaZhidkov asks this on tags off Dominica, where the pulses inside the clicks leave it open and a check by direction speaks for two whales. At the sea floor the lag of the clicks decides it.
-- **One lag leaves the distance open,** say [T-2591](../theories/current/echo-image-constraint.md) by @eugeneasib and [T-2800](https://github.com/DenisSergeevitch/whales2human/pull/2800) by @crimeacs. A guess of the depth closes it better than we had thought, the copy off the ground less well.
-- **The pulses inside a click:** [T-2686](who-clicks.md) by @gulldan tells two whales apart by them, [T-748](../theories/current/audio-ipi.md) by @egbred asks how far published ones can be trusted.
-- **Where loud whales are:** our 260 hours come from the list of [T-2666](pace-hours-apart.md) by @abarsegov.
+- **Nor is a rule for echoes in tables of calls.** [T-1437](../theories/current/near-join.md) and [T-1765](../theories/current/gulf-codas.md) by @ponikarovskii drop a call that repeats an earlier one at one offset, [#2938](https://github.com/DenisSergeevitch/whales2human/pull/2938) by @eugeneasib checks such copies by their waveform. New is how many there are among overlapping calls at the sea floor, what made each of them, and the sound without them.
+- **Others who work on this:** @NikitaZhidkov, @crimeacs, @gulldan, @egbred and @abarsegov, [each with their page](../experiments/distil-echoes/details.md#closest-results-and-thanks).
 - **Sound:** BOEM, Cornell University and WHOI, [doi:10.25921/5zsb-7z22](https://doi.org/10.25921/5zsb-7z22) ([SRHGOM](../SOURCES.md#srhgom-gulf-rockhopper-recordings)). NOAA Fisheries, Pacific Islands Fisheries Science Center, [doi:10.25921/69ge-bc95](https://doi.org/10.25921/69ge-bc95) ([SPIPAN200](../SOURCES.md#spipan200-pacific-islands-seabed-recordings-at-full-quality)).
