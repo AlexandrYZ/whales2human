@@ -56421,6 +56421,21 @@ python3 -I experiments/recheck-interior-click-order/check.py "$D/S01/sperm-whale
 
 Expect 268 qualified comparisons from 35 quartets, 5 nominal crossings, 0 resolved crossings, 260 same-order and 8 unresolved comparisons. The scorer prints `VERDICT prediction fails`. The independent checker recounts the same comparison and shifted-control totals. Add `--posthoc` to both commands for the fixed-roster sensitivity and the ordinal overlap with #383. At −10/+10 ms expect 2/1, and at −50/+50 ms expect 10/10 reversals in 268 comparisons. No manual steps.
 
+## T-3091 · Size of a hunting track's next pace change
+
+[Result](../theories/failed/pace-change-warning.md) · [Plan](pace-change-warning/plan.md) · [Commands, pinned inputs and checks](pace-change-warning/README.md)
+
+```sh
+python -I experiments/pace-change-warning/run.py ../pace-data ../pace-output
+python -I experiments/pace-change-warning/check.py ../pace-output/issues.csv ../pace-data
+python -I experiments/pace-change-warning/completion.py ../pace-output/issues.csv
+```
+
+Python 3.13, NumPy and PyArrow. Downloads about 220 MB outside the tree.
+Expect 3,139 measured outcomes in 5,259 forecasts. [Pace change and pace
+difference](pace-change-warning/scores.txt) cut error by 1.70% and 1.01%.
+Irregular spacing raised error by 1.28%.
+
 ## T-2086 · Size of a rate change
 
 [Finding](../theories/failed/pace-instability.md) · [Plan](pace-instability/plan.md) · [Output](pace-instability/output.txt)
@@ -60312,6 +60327,24 @@ A few minutes each. Expect 48 qualifying tags (12 development, 36 held out), hel
 
 The last two commands write [lists_score.txt](first-buzz/lists_score.txt) and [lists_check.txt](first-buzz/lists_check.txt) themselves. Expect −0.00292 without sw19_243a, whose list holds the clicks of sw19_241a ([#2964](https://github.com/DenisSergeevitch/whales2human/pull/2964)), and `NOT HELD` in all seven versions, then the fit without each development list in turn (−0.00939 to +0.00045 without sw19_243a) and the gap alone against a constant rate (+0.00612). The check also needs the minute tables of [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) and [S148M](../SOURCES.md#s148m-norwegian-minute-records), whose SHA-256 it tests. With NumPy 2.5 and pandas 3.1 the two lines of site counts in `score.py` print `np.int64(5)` where [output.txt](first-buzz/output.txt) has `5`. All its other lines come out the same.
 
+
+## T-3090 · Hunting whales and codas
+
+[Result](../theories/failed/coda-hunters.md) · [plan](coda-hunters/plan.md) · [coda finder](coda-hunters/codas.py), [count](coda-hunters/count.py), [listeners](coda-hunters/listeners.py) · [second program](coda-hunters/recount.py) · [clicks of known codas in the table](coda-hunters/missing.py) · [runs found](coda-hunters/codas.csv) · [outputs](coda-hunters/results)
+
+Python 3 with numpy, scipy and duckdb. The first program downloads the click tables of [#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986) into a folder of yours, about 220 MB for these four recorders, checks them against [inputs.csv](coda-hunters/inputs.csv) and removes them again. With `--keep` they stay for the other programs.
+
+```sh
+E=experiments/coda-hunters; D=your-folder; T="BLE2017-501 BLE2018-508 BLE2019-705"
+python3 $E/codas.py $D $T BLE2018-384 --keep
+python3 $E/count.py $D $T --after
+python3 $E/count.py $D $T --without experiments/adeon-codas-hours.csv
+python3 $E/listeners.py $D BLE2017-501 BLE2018-508 --gate
+python3 $E/listeners.py $D BLE2018-384
+python3 $E/missing.py AMAR384=$D/BLE2018-384.parquet AMAR705=$D/BLE2019-705.parquet --list experiments/adeon-codas-dev.csv experiments/adeon-codas-held.csv
+```
+
+Two minutes for the first with eight cores, under a minute for each of the others. Expect `BLE (tested): 25 encounters, more forwards in 16, more reversed in 9, sign test p = 0.23`. The other 28 deployments take five minutes more: give their names from `inputs.csv`. **Do not run `listeners.py` on the three tested recorders without `--gate`:** by the plan their true moments stay unseen until someone has a new plan.
 
 ## Two tag views of one call
 
