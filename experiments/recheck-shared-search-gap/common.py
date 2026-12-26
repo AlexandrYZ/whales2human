@@ -23,7 +23,7 @@ PAIRS = (
     ("2015-04-01", "sw15_091a", "sw15_091b", 2011.47),
 )
 SHIFTS = (-43, -31, -23, -17, 17, 23, 31, 43)
-ROOT = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parent
 CLALL = "266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2"
 WEAR = "a0b497060102af95b64392ffe0b38e2e4267d6804df58b6800853fcb45f6a4ee"
 FAULTS = {
@@ -80,7 +80,7 @@ def inputs(args):
     require(WEAR, hashlib.sha256(wear).hexdigest(), "wear table")
     spans = {row["tag"]: row for row in csv.DictReader(io.StringIO(wear.decode()))}
     pins = dict(line.split()[::-1] for line in
-                (ROOT / "experiments/after-tagging/inputs.sha256").read_text().splitlines()
+                (HERE / "inputs.sha256").read_text().splitlines()
                 if len(line.split()) == 2)
     additions = {tag: shift for _, a, b, seconds in PAIRS
                  for tag, shift in [(a, 0), (b, seconds)]}
