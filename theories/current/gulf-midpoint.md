@@ -90,6 +90,17 @@ On February 28 the midpoint beat its controls by 6.45 dB, yet a peak
 67247 had its maximum one frame before the predicted center. This
 exploratory check illustrates how two quiet controls can mislead.
 
+After scoring, [@crimeacs noted](https://github.com/DenisSergeevitch/whales2human/pull/2644#issuecomment-8034047936)
+that nine of ten RH408 interior peaks were 12.1–12.9 dB, just below
+the 13 dB threshold. The tenth was 11.2 dB. Our replay put the weaker
+of the two flanking clicks at 13.1–15.1 dB. All ten interior peaks fell within
+40 frames of the midpoint, compared with 10.5% of unmarked spans in
+that review. The wider window was chosen after seeing the offsets,
+and the comparison spans could fall outside click trains. On RH402
+both peaks were near 12.4 dB but 84 and 104 frames off center. The
+weaker flanking clicks there measured 14.8 and 18.7 dB, respectively.
+The original 25-frame window and coverage decision stand.
+
 Codex chose the question, wrote both implementations and ran them.
 A direct Fourier calculation with a separate peak finder reproduced
 all 616 quartets, window levels within 1e-8 dB and both date contrasts.

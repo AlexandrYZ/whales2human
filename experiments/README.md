@@ -939,6 +939,11 @@ python3 -I "$P/measure.py" "$D"
 python3 -I "$P/check.py" "$D"
 ```
 
+Expect `160 distinct decoded excerpts`. The scorer checks each compressed
+prefix, then compares SHA-256 hashes of the full 75 s decoded sample
+arrays before trimming incomplete frames. It stops on a duplicate.
+`exclusions.csv` records counts per recorder, including sequential
+exclusions for clipping, outer gaps and the middle gap ratio.
 `cases.csv` in the scratch folder gives every retained quartet, including
 misses. Multiply each zero-based frame number by 197 to get the first
 sample in that frame. `dates.csv` includes dates with no cases. Empty
@@ -950,6 +955,8 @@ and +6.78343 dB, or +4.89543 and +6.28690 after the guard. The audio
 check should report 616 quartets. For the later descriptive check run
 `python3 -I experiments/gulf-midpoint/interior.py "$D"` after measurement
 and compare with [all 12 interiors](gulf-midpoint/interiors.csv).
+The last column gives the lower of the two peak levels at frames
+`b` and `c`, added after review to compare with the 13 dB threshold.
 [Result](../theories/current/gulf-midpoint.md) · Inconclusive.
 
 ## T-34 · One duration per call

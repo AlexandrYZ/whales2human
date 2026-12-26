@@ -13,12 +13,17 @@ RATE = 197368
 FIELDS = 'file a b c d kind left middle right score miss'.split()
 
 
-def frames(path, digest):
+def frames(path, digest, seen=None):
     if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
         raise ValueError(f'Prefix checksum mismatch for {path.name}')
     x, rate = sf.read(path, frames=75 * RATE)
     if rate != RATE or x.shape != (75 * RATE,) or not np.all(np.isfinite(x)):
         raise ValueError(f'Incomplete or unexpected stream in {path.name}')
+    if seen is not None:
+        key = hashlib.sha256(x).digest()
+        if key in seen:
+            raise ValueError(f'Duplicate decoded samples in {path.name} and {seen[key]}')
+        seen[key] = path.name
     return x[:len(x) // 197 * 197].reshape(-1, 197)
 
 
@@ -124,11 +129,17 @@ def main(folder):
         raise ValueError('Manifest mismatch')
     daily = defaultdict(list)
     counts = defaultdict(Counter)
+    seen = {}
     for digest, name in hashes:
         sensor, day = name.split('_')[3:5]
-        samples = frames(folder / name, digest)
+        samples = frames(folder / name, digest, seen)
         clipped = (np.abs(samples) >= .98).any(axis=1)
         daily[sensor, day].extend(cases(name, levels(samples), clipped, counts[sensor]))
+    print(len(seen), 'distinct decoded excerpts')
+    fields = 'files marks quartets clipped flanks ratio ordinary double'.split()
+    write(folder / 'exclusions.csv',
+          [dict(sensor=s, **{k: totals[k] for k in fields}) for s, totals in counts.items()],
+          ['sensor', *fields])
     write(folder / 'cases.csv', [r for rows in daily.values() for r in rows], FIELDS)
     table = []
     decisions = []

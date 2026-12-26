@@ -15,14 +15,15 @@ def inspect(folder):
         rows = [r for r in csv.DictReader(f) if r['kind'] == 'double']
     digests = {name: sha for sha, name in
                (line.split() for line in (HERE / 'prefix.sha256').read_text().splitlines())}
-    print('file,b,c,peak_offset,peak_db,center_db,score_db')
+    print('file,b,c,peak_offset,peak_db,center_db,score_db,weaker_neighbor_db')
     for name, group in groupby(rows, key=lambda r: r['file']):
         db = levels(frames(folder / name, digests[name]))
         for row in group:
             b, c = int(row['b']), int(row['c'])
             peak = b + 101 + np.argmax(db[b + 101:c - 100])
             print(name, b, c, peak - (b + c) // 2, round(db[peak], 3),
-                  round(float(row['middle']), 3), round(float(row['score']), 3), sep=',')
+                  round(float(row['middle']), 3), round(float(row['score']), 3),
+                  round(min(db[b], db[c]), 3), sep=',')
 
 
 if __name__ == '__main__':
