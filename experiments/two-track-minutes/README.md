@@ -2,6 +2,8 @@
 
 [Report](../../theories/current/two-track-minutes.md) · [Plan](plan.md) · [Code](check.py) · [Output](result.txt)
 
+[Offline recount of all 570 windows and 166 original file hashes](audit/README.md) · No Parquet files needed for the recount.
+
 Python 3.12.16 with NumPy 2.3.5 and PyArrow 25.0.1. Run from the repository root. Use a temporary directory, as the [source PR](https://github.com/DenisSergeevitch/whales2human/pull/2986) need not be merged. About 122 MB of Parquet data. The programs read passive data only. Both verify the nine [SHA-256 pins](plan.md#immutable-inputs-sha-256) before scoring.
 
 ```sh

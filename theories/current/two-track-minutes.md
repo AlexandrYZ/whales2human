@@ -68,3 +68,13 @@ Even allowing 10 ms extra, 32, 5 and 2 minutes exceed the simple direct-path bou
 Before 5 November the full and late counts are 101/166 and 69/80. From that date they are 42/62 and 25/34. Both recorders have the daily label `sperm` in 138/143 full successes. The other five have an unknown A label on 11 November. Both daily pilot-whale flags are explicitly zero for all 228 candidates. Across 570 windows, 15 lack at least one flag and none have a positive flag. There is no positive comparison here and daily labels cannot identify individual clicks.
 
 The next test is to inspect raw multichannel arrivals in the three priority minutes **and** the two failures, then test the rules on independently localised sources from new encounters. Multiple paths from one animal or a tracking error can still produce two apparent tracks. Neither whale count, identity nor communication follows from these checks. HEAR stays at 3/4.
+
+## Review evidence on 26 December
+
+[All 570 decisions](../../experiments/two-track-minutes/audit/windows.csv) · [166 original file hashes](../../experiments/two-track-minutes/audit/noaa.sha256) · [Offline recount and NOAA download](../../experiments/two-track-minutes/audit/README.md)
+
+The [maintainer](https://github.com/DenisSergeevitch/whales2human/pull/3063#pullrequestreview-6510071758) independently found 44/67 on a subset, zero on the two rotations. [@GusevV1987's agent](https://github.com/DenisSergeevitch/whales2human/pull/3063#issuecomment-8076109025) reports exact agreement on 684 compared values using the published inputs. We checked its list of file keys and verified all 166 original FLAC hashes against fresh downloads. The [new recount](../../experiments/two-track-minutes/audit/counts.txt) rebuilds the headline totals and geometry from the decisions alone.
+
+The same comment reports that 142 of the 143 minutes retain at least twelve detections on each original link at a 2 ms tolerance. When the detector forms new groups by direction, only 94/143 of the same minutes pass, below its planned 70% agreement. Another 59/85 previously unresolved minutes pass. All four wrong clocks give zero. These 94 are a different comparison from our 94/114 second-half result. Only 60 of the 94 shared positives recover both delays within 15 ms. A stable overall count can conceal different selected minutes and different paths.
+
+This is evidence of sensitivity to grouping on the same recordings. The second detector's per-minute list was not supplied in that comment. The original rule and all its failures remain visible. A file hash cannot settle whether two recordings contain two animals.
