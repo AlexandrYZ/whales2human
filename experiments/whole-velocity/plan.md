@@ -49,3 +49,7 @@ We foretell HOLDS, with a slope between +0.3 and +0.8. In 2018-2019 it is +0.62 
 - **That whales attend to each other.** In all these worlds they do not, and the neighbours foretell all the same, as fresh samples of a velocity that changes within hours. This is true of the last column too, so a slope there is no sign of attention either.
 - **That it is the whales that move.** Water that carries all of them would do the same. We tried to take the current of the day from two ocean models, and they do not agree with each other from day to day.
 - Bearings are smoothed over 15 clicks and delays over 5, so a window knows a few seconds of the next. The look at the two minutes after the next two is free of this.
+
+## Outcome, added after the score
+
+HOLDS, narrowly: +0.79 (0.30 to 1.01, widened 0.01 to 1.15), and +0.77 (0.27 to 1.00, widened 0.01 to 1.12) without days of other animals ([output](test.txt), [page](../../discoveries/whole-velocity.md)). With other random numbers for the widening the first lower end stays above 0 every time, the second in five of nine ([later looks](after.txt)). **Not foretold:** whales of other days in the place of the neighbours give +0.20 and not 0, and two days in a row carry half of the weight.
