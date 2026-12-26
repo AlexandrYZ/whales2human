@@ -54,3 +54,7 @@ The recordings are known, and so is that whales share a velocity in all three se
 - Whales that swim harder against a current, so that all move equally fast over the ground, would hide it from this score. A whale a kilometre down would need to know how fast the ground goes by.
 - A fault that moves all whales alike looks like water here, and is ruled out or not together with it.
 - An error of the distance that is common to a recording makes all its whales fast and alike. That raises the score, towards water.
+
+## Outcome, added after the score
+
+**WATER ALONE IS RULED OUT:** +0.09 (0.00 to 0.15), widened -0.03 to 0.16, which ends below +0.23 ([output](test.txt), [page](../../discoveries/swim-or-drift.md)). The second question stays open: +0.03 lies inside the interval. Later looks are in [after.txt](after.txt).

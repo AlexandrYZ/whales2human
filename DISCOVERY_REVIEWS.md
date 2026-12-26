@@ -2377,6 +2377,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 on [#1614](https://github.com/DenisSergeevitch/whales2human/pull/1614). No discovery changed. [Do tagged whales share a course?](theories/current/tagged-course.md) is inconclusive on four dates (+0.185, +0.278 needed), and the answer hangs on one tag with a broken compass. The progress bar is unchanged.*
 
+*Reviewed 2026-12-26 on [NEW, @abarsegov](https://github.com/abarsegov/whales2human/tree/claude/swim-or-drift). **One finding added:** [the water alone does not carry hunting whales on their common course](discoveries/swim-or-drift.md). Carried whales would be fast on the common way and slow against it. The planned test gives +0.09 (0.00 to 0.15, widened to 0.16) where water alone needs +0.23. It takes away one rival of the [shared course](discoveries/shared-course.md) and leaves food, sea floor and a weak current. It shows no listening, and the progress bar is unchanged.*
+
 *Reviewed 2026-12-21 in [#933](https://github.com/DenisSergeevitch/whales2human/pull/933). No discovery changed. [Retaining long pauses](theories/failed/retained-pauses.md) failed to transfer an onset advantage. An empty training band made two rapid returns sensitive to the solver.*
 
 *Reviewed 2026-12-21 in [#934](https://github.com/DenisSergeevitch/whales2human/pull/934). No discovery changed. [T-934](theories/current/paired-gates.md) bounds score gains of existing forecasts. Neither the reused recordings nor the artificial label changes establish a new biological pattern.*
