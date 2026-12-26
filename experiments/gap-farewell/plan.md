@@ -54,3 +54,18 @@ runs or the full rule. Restrict to a descriptive timing audit.
 Retire the added value here if span does no better than last
 gap with >=8 comparisons, other misses inconclusive. No biological
 exclusion. Verify separately. Run python3 -I experiments/gap-farewell/run.py FILE.
+
+## 2026-12-26 · After scoring the planned deletion
+
+All three scores won 6/11, rising to 8, 9 and 10 after deleting
+only the penultimate onset. Test whether unequal thinning alone
+can create this warning. In the same runs with >=9 onsets take
+the final nine, index backwards from 0 at the final onset.
+Drop positions 1 and 5, so both comparison windows span four
+original intervals reduced to three, each merging the last two.
+Also drop only 1 (original sensitivity) and only 4 (merge just
+the final two of the earlier window while keeping the final
+three intervals intact). Recompute on the final seven retained
+starts. No change to decision. Also report relative frequencies
+of exact untied 10 or more wins in 11 fair independent pairs as
+an illustration only, no test of real independence.
