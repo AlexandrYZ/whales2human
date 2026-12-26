@@ -58,6 +58,12 @@ The two references were fixed before each query. On the [same 120-second panel](
 
 [Inner-field calibration](../../experiments/id-masterpeak-out3137.md) accepted 4/44 outside directions and got 60/121 represented choices right, below the target of 91. It made five wrong represented choices, withheld 56 and answered 20/70 unresolved queries. [Fixed-prediction bounds](../../experiments/id-centre-out3137.md) admit either sign of the improvement if 8–64 of those 70 are outside. These are retrospective bearings. We still need independently located callers.
 
+## Could recording quality explain the gain?
+
+On the same 165 resolved queries, adding sound to [context, levels, noise, sharpness and click counts](../../experiments/id-bandcopy-quality3137.md) reduced held-field log loss from 0.631 to 0.521. Both losses were higher than with the simpler feature sets. [Substituting another call](../../experiments/id-centre-quality3137.md) from the encounter gave 0.583. On 127 resolved same-minute substitutions the real query scored 0.538 versus 0.586. Substitutes can come from later calls. This only tests the effect of replacing the sound.
+
+[Training on earlier fields only](../../experiments/id-bandnull-quality3137.md) left 137 resolved queries in five fields. Sound reduced loss from 0.702 to 0.537 with quality controls and from 0.557 to 0.457 without them. The quality-adjusted comparison reversed on 28 October (0.661 to 0.666), with 22 of 35 outside cases. [Across separate files](../../experiments/id-masterpeak-quality3137.md), the original frozen model pair improved overall on 37 resolved queries but worsened on the 18 outside cases (0.577 to 0.601). Neither test isolates caller identity from the recording path.
+
 ## What would establish identity?
 
 The single microphone and direction estimates share recordings. Propagation and motion can alter both. A nearby bearing need not be the same animal and a distant one need not be a new animal. Catalogue filtering also uses later information. This retrospective test cannot establish individual recognition or live tracking.
