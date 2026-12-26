@@ -5287,6 +5287,9 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @SeiOkami · [#3098](https://github.com/DenisSergeevitch/whales2human/pull/3098) · No discovery changed. [Exact chance for paired dive endings](theories/current/beyond-clocks-exact-deal.md) gives 85/242 endings within five minutes versus 75.72 and 70.87 expected for 3 h and 6 h blocks. Finite swaps agree with the exact calculation within one per 100. One reused Gulf encounter, no progress check passed.
 
+
+2026-12-25 · @SeiOkami · [#3100](https://github.com/DenisSergeevitch/whales2human/pull/3100) · **No discovery changed.** [The two Dominica W01 scores](theories/current/w01-coda-support.md) replay. Zero matched forecasts per release pass the separate-event screen for both target and peer. The original finding concerns marked endings and the audit uses the same days.
+
 2026-12-24 · [#2690](https://github.com/DenisSergeevitch/whales2human/pull/2690) · **No discovery changed.** Three rows of the [current theories index](theories/current/README.md) had extra columns that GitHub does not show. Separators and escapes were repaired; no wording changed.
 
 2026-12-24 · [#2743](https://github.com/DenisSergeevitch/whales2human/pull/2743) · No discovery changed and the progress bar is unchanged. [Within-whale Lombard effect in first-click apparent level vs. pre-train tag noise](theories/failed/s299r-lombard-click-level.md): `NOT_SUPPORTED` on `3,242` strictly pre-exposure `S299R` baseline trains (OLS `−0.0316 dB/dB`, `p = 0.7725`; post hoc Tobit MLE at `187.9 dB`: `+0.0855 dB/dB`, 95% CI `[−0.1825, +0.4168]`, `p = 0.6172`); Stage 3 within-whale negative result with no listener claim.
