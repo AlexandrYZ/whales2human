@@ -1,4 +1,4 @@
-# [NEW] Two codas at once on the remote recordings: a rhythm tracker does not beat a gap threshold; a re-check finds level or spectrum separates most listed pairs
+# T-3276 · Two codas at once on the remote recordings: a rhythm tracker does not beat a gap threshold; a re-check finds level or spectrum separates most listed pairs
 
 Owner @aklto with Claude Code (Claude Opus 5.5; corrections of 26 December with Claude Opus 5.6). Stage 1, Hear, check "settled", the part about splitting clicks into calls when two whales call at once. [Plan](../../experiments/hear-overlap-split/plan.md) committed before any rule or audio was scored; [scorer](../../experiments/hear-overlap-split/split.py), [separately written recount](../../experiments/hear-overlap-split/recount.py), [output](../../experiments/hear-overlap-split/score.txt). Data: [S62R](../../SOURCES.md#s62r-remote-codas), the 33 Haifa sheets and WAV files of the CETI 2022 and 2023 remote recordings in Dominica. [Corrected after a second review](#corrected-26-december-2026).
 
