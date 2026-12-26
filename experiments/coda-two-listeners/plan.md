@@ -38,3 +38,10 @@ Letters by [letters.py](../click-letters/letters.py) unchanged, one background p
 ## What this cannot show
 
 That a whale hears, uses or means anything. The spectra are from the caller's own tag. No whale has been asked to choose between two codas. The share correct is for the stated listener only. No check of the progress bar is claimed.
+
+## Notes added after the score, 26 December 2026
+
+- **Part 3.1 was not new to us.** On 24 December we had compared letters with *a*/*i* labels on 71 of the same Atwood calls and not published it: 67 right, and depth alone did as well (balanced 93.6% against 92.9%). The agent that wrote this plan did not know. So 3.1 repeats a known result.
+- **The bar of 70% in 3.4 was too low.** The same unpublished work had fixed 80% for letters read from published spectra. It got 73% and did not use them. Here it is 71%. We show the table of the other whales as a lead only.
+- **Part 1 asks whether two codas differ, not whether one is *a* and the other *i*.** The recount pointed this out: the direction is learned anew for each pair, so pairs with one label are told apart too. We added those pairs, and a direction learned on the other whales.
+- Part 1 is scored here for the first time by the rule as written. An earlier program left out the variation between clicks and gave 68% and 92% instead of 62% and 90%.

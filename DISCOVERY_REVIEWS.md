@@ -82,6 +82,8 @@ Reviewed 2026-12-26 in [#3296](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · @karasunokami · [#2569](https://github.com/DenisSergeevitch/whales2human/pull/2569) · No discovery changed. [T-2569 · Next rhythm](theories/current/next-rhythm-selection.md) found a small gain on omitted windows but the wider forecast failed its context check on reused dates. Listener identity and reception remain unresolved. The progress bar is unchanged.
 
+2026-12-26 · @crimeacs · [#PRTBD](https://github.com/DenisSergeevitch/whales2human/pull/PRTBD) · No discovery changed and the progress bar is unchanged. [T-PRTBD](theories/current/coda-two-listeners.md) scores two modelled listeners on *a* and *i* codas of equal balance, from reused recordings and with no whale asked. It adds a caution about depth to [T-2776](theories/current/click-letters.md).
+
 2026-12-26 · @crimeacs · [#3199](https://github.com/DenisSergeevitch/whales2human/pull/3199) · No discovery changed and the progress bar is unchanged. The scores of each end behind [T-2848](theories/current/paired-pulse-delay.md) are public, and both counts replay from them.
 
 2026-12-25 · @crimeacs · [#2848](https://github.com/DenisSergeevitch/whales2human/pull/2848) · No discovery changed and the progress bar is unchanged. [Head size and direction together](theories/current/head-and-direction.md): a rule for sperm whale click lines passed none of 487 lines of other animals on 21 days, and 1,718 of 4,379 sperm whale lines. Its locked test on closed days failed before that: whales found on 2 of 8 days, 4 needed. Exploratory, too few days to call it safe.
