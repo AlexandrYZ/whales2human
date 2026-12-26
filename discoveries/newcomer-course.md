@@ -1,10 +1,10 @@
-# A whale that begins to click already swims the way of those that hunt, and not towards them
+# A whale that begins to click already swims the way of those that hunt, and does not head straight for them
 
-Sperm whales that hunt at the same time [tend to swim the same way](shared-course.md). Until now every whale in that finding had been clicking for a while. Here we take **whales that have only just begun to click, on their way down**. Of these we know nothing yet. All we have is the movement of the others, up to the moment of the newcomer's first click.
+Sperm whales that hunt at the same time [tend to swim the same way](shared-course.md). Until now every whale in that finding had been clicking for a while. Here we take **whales that have only just begun to click, on their way down**. Of its new dive we know nothing yet, though the recorder may have heard the whale on an earlier one. All we have is the movement of the others, up to the moment of the newcomer's first click.
 
 **That movement foretells the newcomer's.** In a planned test on 120 newcomers and 24 days they swam the way of the hunters from their first minutes, with a slope of **+0.94 (0.76 to 1.28)**, where 0 means that the hunters tell nothing and 1 that the newcomer moves as they do. It is so when the hunters are 200 m deeper and more, and when the newcomer is still above 200 m. **So whales do not first find the common way at the depth where they hunt. They bring it with them.**
 
-**And they do not swim to the hunters.** The clicks of a hunting whale tell others where it hunts. If newcomers used that to find food they would head for it. In a [second planned test](#nor-do-they-go-to-the-hunters) they do not: -0.06 m/s towards the hunters (-0.23 to 0.08), beside a speed of about 1 m/s.
+**And they do not head straight for the hunters.** The clicks of a hunting whale tell others where it hunts. If newcomers used that to find food they would head for it. In a [second planned test](#nor-do-they-go-to-the-hunters) they do not: -0.06 m/s towards the hunters (-0.23 to 0.08), beside a speed of about 1 m/s. That excludes 0.30 m/s and more. A slow drift towards them, such as 0.15 m/s, is not excluded.
 
 **At seven other places** the recorders tell only the direction of a whale. There a whale that is first heard later in a recording also moves the way of those heard before it: a [third planned test](#at-seven-other-places) gives a likeness of **+0.33 (0.12 to 0.53)**, p .002. Such a whale need not have just begun to click, so of the start of a dive this says nothing.
 
@@ -69,7 +69,7 @@ Nearly all of the above comes from Blake Escarpment. So we asked the same at thr
 - **It is a new whale to the recorder, not surely one that begins.** At Blake Escarpment, where we can look the same whales up in the tracks with echoes, 37 of 164 are found. 24 begin there too, 13 had been clicking for longer, and only 6 begin with a steady way down. None was one of its own hunters counted twice ([output](../experiments/newcomer-course/after-elsewhere.txt)).
 - **Whales far apart are not shown.** For others 40 degrees away and more the likeness is +0.04 (-0.36 to 0.46). Geometry alone makes it fall: whales with a common velocity as at Blake Escarpment would give +0.24 ± 0.15 there. So this is no contradiction, and no support.
 - **A recorder that turns in the current** would move all whales round the same way, also those on opposite sides. We looked at all whales heard at the same time there. Near each other they move round the same way, +0.41 (0.30 to 0.53). At 120 degrees and more it is -0.12 (-0.52 to 0.34), where a turning recorder would give +0.41 again. So it is unlikely as the only cause, but 91 pairs do not exclude a part of it.
-- Jacksonville has five new whales, all against the others.
+- **Most of these whales are from two areas:** 83 from the Gulf of Maine and 49 from Virginia canyons. Hatteras has 16, Charleston Bump one, and Jacksonville five, all against the others.
 
 ## Another author's tables
 
@@ -107,7 +107,7 @@ The newcomer's velocity is explained by two things at once: the common way, and 
 
 **Going to them at 0.30 m/s or more is ruled out** ([output](../experiments/newcomer-course/test-join.txt)). All seasons together, no test, give -0.03 (-0.15 to 0.08), widened -0.18 to 0.11, for 211 newcomers.
 
-- **Would we have seen it?** Made-up newcomers that go to the hunters at 0.30 m/s are called "ruled out" in 1% of 400 tries, at 0.45 m/s never. If every distance is wrong by 20%, a speed of 0.45 is still seen as 0.44 ([later look](../experiments/newcomer-course/after-join.txt)).
+- **Would we have seen it?** Made-up newcomers that go to the hunters at 0.30 m/s are called "ruled out" in 1% of 400 tries, at 0.45 m/s never. But at 0.15 m/s 27% are called so too, so the test says little about such a slow approach. If every distance is wrong by 20%, a speed of 0.45 is still seen as 0.44 ([later look](../experiments/newcomer-course/after-join.txt)).
 - **The hunters are not simply in place around it.** They are ahead of the newcomer, beside it and behind it about as often as chance has it: 26%, 52% and 22% over all seasons, where chance gives 25, 50 and 25.
 - **Whole encounters as units:** -0.06 (-0.22 to 0.09), widened -0.29 to 0.17, and -0.07 widened to 0.09 for the nearest. The same verdict.
 - **Nearer than 1.5 km** newcomers of the test even moved away a little, -0.18 m/s (-0.34 to -0.05, widened -0.41 to 0.00). In 2018-2019 they did not (-0.03). We do not count it.
