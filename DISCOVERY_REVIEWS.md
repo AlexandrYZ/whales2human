@@ -1738,8 +1738,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1729](https://github.com/DenisSergeevitch/whales2human/pull/1729). No discovery changed. [T-1729](theories/failed/id-coloration.md) Earlier-only recovery fell to 28/132, below 25%.*
 
-*Reviewed 2026-12-23 in [#2237](https://github.com/DenisSergeevitch/whales2human/pull/2237). No discovery changed. [T-2237](theories/failed/id-collisionaudit.md) Of 90 joint calls, 26 linked missing partners. Agreement retained 19 such links in 62 calls, against 13 when the same number of calls was chosen by joint distance. Both measurements share a score component.*
-
 *Reviewed 2026-12-23 in [#1802](https://github.com/DenisSergeevitch/whales2human/pull/1802). No discovery changed. [T-1802](theories/failed/id-tailgate.md) Rejection changed with the calibration animals and failed on later absences.*
 
 *Reviewed 2026-12-23 in [#1814](https://github.com/DenisSergeevitch/whales2human/pull/1814). No discovery changed. [T-1814](theories/failed/id-sequence.md) Nearest acoustic triples also left total known hits unchanged at 105/132.*
@@ -1769,6 +1767,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 by @artkruglov in [#1050](https://github.com/DenisSergeevitch/whales2human/pull/1050). No discovery changed. The [T02 forecast](theories/failed/trio-replies.md) lost to prior activity and tempo. A [corrected pulse lookup](theories/failed/caller-transfer.md) and a short audio overlap clarify coverage without establishing the recipient. No progress stage changed.*
 
 *Reviewed 2026-12-21 by @artkruglov in [#1051](https://github.com/DenisSergeevitch/whales2human/pull/1051). No discovery changed. The [T02 stereo comparison](theories/failed/channel-abx.md) missed its correction target in both directions. Matching synchronized windows cannot establish source identity or listener behavior.*
+
+
+*Reviewed 2026-12-23 in [#2237](https://github.com/DenisSergeevitch/whales2human/pull/2237). No discovery changed. [T-2237](theories/failed/id-collisionaudit.md) Of 90 joint calls, 26 linked missing partners. Agreement retained 19 such links in 62 calls, against 13 when the same number of calls was chosen by joint distance. Both measurements share a score component.*
 
 *Reviewed 2026-12-21 in [#1054](https://github.com/DenisSergeevitch/whales2human/pull/1054). No discovery changed. [T-1054 · F and U](theories/failed/fusion-across-years.md) missed all three historical unit controls. The 2019 group labels cannot test individual responses or the existing fourth-click forecast.*
 
