@@ -9,7 +9,7 @@ import numpy as np
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import makers
-PANELS = (("Blake Escarpment,\na sperm whale near", ("blake-near",)), ("Other places,\na sperm whale near", ("near",)), ("No sperm whale near", ("blake-far", "none")))
+PANELS = (("Blake Escarpment,\na sperm whale near", ("blake-near",)), ("Other places,\na sperm whale near", ("near",)), ("No whale with measured\npulses tracked nearby", ("blake-far", "none")))
 INK, SOFT = "#1f2430", "#5d6675"
 
 

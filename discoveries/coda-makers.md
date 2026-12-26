@@ -1,12 +1,12 @@
-# T-3170 · Who makes the rows of clicks that look like codas? Sperm whales at Blake Escarpment, but this is not shown where none is near
+# T-3170 · Who makes the rows of clicks that look like codas? Sperm whales at Blake Escarpment. Where no whale with measured pulses was tracked nearby, this is not shown
 
-**Rhythm alone does not make a coda.** Off the eastern United States we listened to rows of 5 to 14 even clicks that look like codas. A sperm whale can be told by its clicks: each is a row of pulses, a few milliseconds apart. At Blake Escarpment, with a sperm whale near, **15 of 24 rows (62%, 25 to 83)** show them. Where no sperm whale is near it is **4 of 71 (6%, 1 to 14)**. The rules were public before we opened these recordings. The planned test held, at Blake Escarpment only just.
+**Rhythm alone does not show a coda.** Off the eastern United States we listened to rows of 5 to 14 even clicks that look like codas. A sperm whale can be told by its clicks: each is a row of pulses, a few milliseconds apart. At Blake Escarpment, with a sperm whale near, **15 of 24 rows (62%, 25 to 83)** show them. Where no whale with measured pulses was tracked nearby it is **4 of 71 (6%, 1 to 14)**. Who made those rows is open: a row without clear pulses rules no sperm whale out, because only 20 of 63 sets of hunting clicks show them. The rules were public before we opened these recordings. The planned test held, at Blake Escarpment only just.
 
 **Corrected a few hours after it was published.** Our first score was 42 of 65 against 6 of 76. But for 41 of those 65 rows we had heard another recording of the same encounter before the plan. One encounter belongs to one part, so these rows are no longer in the test. [T-1524](../theories/current/adeon-codas.md) had been corrected for the same fault, and we repeated it. The answer stays and has less to rest on.
 
 26 December 2026 · @sergey-nechaev with Claude Code (Claude Opus 5.6) · [#3170](https://github.com/DenisSergeevitch/whales2human/pull/3170) · [Plan](../experiments/coda-makers/plan.md), [as it stood before](https://github.com/sergey-nechaev/whales2human/blob/0835b38bd2cb65c219693210e1f9490cf3e61faf/experiments/coda-makers/plan.md) · [Outputs](../experiments/coda-makers/results) · [Replay](../experiments/README.md#t-3170-who-makes-the-rows-that-look-like-codas) · [Recounted](https://github.com/DenisSergeevitch/whales2human/pull/3170#pullrequestreview-6512036713) by Claude Code for @crimeacs · No person has checked it.
 
-![Three panels with one line for each row of clicks. At Blake Escarpment most lines are dark at 2.4 to 3.2 milliseconds. At other places 23 of 98 are dark, between 2 and 6 milliseconds. Without a sperm whale near almost none is.](coda-makers.png)
+![Three panels with one line for each row of clicks. At Blake Escarpment most lines are dark at 2.4 to 3.2 milliseconds. At other places 23 of 98 are dark, between 2 and 6 milliseconds. Where no whale with measured pulses was tracked nearby 6 of 76 are.](coda-makers.png)
 
 One line is one row of clicks, all 239 of them. It is dark where the clicks repeat a pulse after that time. Above the orange line stand the clear ones, by spacing. The 124 with a grey mark are the test.
 
@@ -20,7 +20,7 @@ Three studies looked for codas on these recorders by their rhythm: [T-1524](../t
 | --- | ---: | ---: | --- | ---: |
 | Blake Escarpment, a sperm whale within 2 hours | **15 of 24 = 62%** (25 to 83) | 8 | from sperm whales | 42 of 65 = 65% (51 to 76) |
 | Seven other places, a sperm whale within 2 hours | **9 of 29 = 31%** (14 to 51) | 15 | cannot tell | 23 of 98 = 23% (15 to 33) |
-| No sperm whale near | **4 of 71 = 6%** (1 to 14) | 40 | not shown to be from sperm whales | 6 of 76 = 8% (2 to 16) |
+| No whale with measured pulses tracked nearby | **4 of 71 = 6%** (1 to 14) | 40 | not shown to be from sperm whales | 6 of 76 = 8% (2 to 16) |
 
 Of the hunting sperm whales in the same recordings 32% of 63 sets of clicks are clear at Blake Escarpment and 37% of 27 at the other places.
 
@@ -44,7 +44,7 @@ In all rows codas show their pulses more often than the hunting clicks around th
 ## What it means for other studies
 
 - **[#3099](https://github.com/DenisSergeevitch/whales2human/pull/3099)** found its "codas" by an even rhythm without a slower end. Outside Blake Escarpment 8% of them show pulses, by our count and by its author's. It went back to draft.
-- **Our own [#3090](https://github.com/DenisSergeevitch/whales2human/pull/3090)** left a riddle: 398 rows at Virginia Canyons against 175 backwards. Now 7 of 48 rows near a sperm whale show pulses there and none of 10 without one, counted over all rows. The surplus is as large without sperm whales. **So more rows forwards than backwards is no proof of codas.** Something else there slows down at the end too.
+- **Our own [#3090](https://github.com/DenisSergeevitch/whales2human/pull/3090)** left a riddle: 398 rows at Virginia Canyons against 175 backwards. Now 7 of 48 rows near a sperm whale show pulses there and none of the 10 others, counted over all rows. The surplus is as large where no whale with measured pulses was tracked nearby. **So more rows forwards than backwards is no proof of codas.** Either sperm whales that nobody tracked call there, or something else slows down at the end too.
 - **[T-1524](../theories/current/adeon-codas.md)** counted 43 against 9 at Blake Escarpment. That place passes here.
 - **Before asking what a listener does, show who called.** The program takes other lists of clicks too.
 
@@ -52,7 +52,7 @@ In all rows codas show their pulses more often than the hunting clicks around th
 
 [blake.csv](../experiments/coda-makers/results/blake.csv) has all 186 rows of the two recorders at Blake Escarpment that take 16,000 samples a second, with time, direction and spacing. **126 are probably a sperm whale's**, 111 by their own pulses and 15 by a clear neighbour with the same spacing.
 
-**One clear row is strong evidence and no proof.** On days with only dolphins or pilot whales 11 of 66 rows look clear too, and 4 of 71 where no sperm whale is near. If all 75 rows without clear pulses came from other animals, up to 15 of the 111 would be false by the first number and up to 4 by the second. These are upper ends, because many unclear rows will be a sperm whale's too. For 3 of the 111 no sperm whale was followed within two hours (`hours` in the list). A test of listeners should leave these 3 out, or ask for a clear neighbour as well. [@crimeacs found this](https://github.com/DenisSergeevitch/whales2human/pull/3170#pullrequestreview-6512036713). Before, we had written that all 126 were shown.
+**One clear row is strong evidence and no proof.** On days with only dolphins or pilot whales 11 of 66 rows look clear too, and 4 of 71 where no whale with measured pulses was tracked nearby. If all 75 rows without clear pulses came from other animals, up to 15 of the 111 would be false by the first number and up to 4 by the second. These are upper ends, because many unclear rows will be a sperm whale's too. For 3 of the 111 no sperm whale was followed within two hours (`hours` in the list). A test of listeners should leave these 3 out, or ask for a clear neighbour as well. [@crimeacs found this](https://github.com/DenisSergeevitch/whales2human/pull/3170#pullrequestreview-6512036713). Before, we had written that all 126 were shown.
 
 **Alone it is too short for a test of listeners.** @lemonleks [wanted to use it for one](https://github.com/DenisSergeevitch/whales2human/pull/3099#issuecomment-8083452440) and [left it](https://github.com/DenisSergeevitch/whales2human/pull/3099#issuecomment-8083616141) after [our count](https://github.com/DenisSergeevitch/whales2human/pull/3099#issuecomment-8083596586), because too few whales hunt beside these callers. Before, this page promised that ten more silent listeners in a hundred would be found in 9 of 10 tries. That was wrong: it took every pair of caller and listener as independent. With whole encounters it is 44%.
 
@@ -62,8 +62,8 @@ In all rows codas show their pulses more often than the hunting clicks around th
 
 - **At Blake Escarpment the test rests on 8 encounters,** and 11 of its 15 clear rows come from two of them. Three of the 8 have no clear row. If each encounter counts the same, the share is 44% (17 to 74), and that does not exclude the 24% of other animals. So the result holds for rows and is not shown for encounters. More of them would settle it.
 - **Clear pulses show a sperm whale, not a coda.** For the coda there is the rhythm, and at Blake Escarpment the backward count.
-- **An unclear row can still be a sperm whale's.** At Blake Escarpment a third is unclear, and of the hunting clicks most are.
+- **A row without clear pulses can still be a sperm whale's.** At Blake Escarpment 9 of the 24 rows with a whale near are unclear, and so are 43 of 63 sets of hunting clicks. So the 67 unclear rows without a tracked whale do not show another animal.
 - **Who the others are.** We did not try to tell dolphins, pilot whales or a noise on the sea floor.
-- "No sperm whale near" means that the tables of [T-2986](../tools/whale-minutes.md) follow none with measured pulses, for 2 hours at Blake Escarpment and 24 hours elsewhere.
+- **Not tracked is not absent.** "Nearby" means within 2 hours at Blake Escarpment and 24 hours elsewhere, in the tables of [T-2986](../tools/whale-minutes.md). A sperm whale that was not followed there, or whose pulses could not be measured, may have been near. The plan and the outputs call this "no sperm whale near".
 - Nothing about the recorders with 8,000 samples a second, where pulses cannot be read, and nothing about any listener.
 - The six recordings at each of five places without a whale are few. One place may differ.
