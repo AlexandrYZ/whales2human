@@ -14760,6 +14760,17 @@ The [plan](positive-control-plan.md) was frozen before any outcome. Expect 31 ex
 
 See the [early fluking follow-up](../theories/failed/sonar-fluke-onset.md#replay) for the active-versus-silent onset replay and independent check on S148M.
 
+## S23 state-label reconstruction
+
+[T-2058](../theories/failed/s23-state-readout.md) tests a frozen nearest-centroid classifier using released depth, depth change and buzz presence against previous-state persistence for the S23 categorical state labels.
+
+```sh
+python3 -I experiments/s23_state_readout.py "$D/S23/spermwhale_sonar_state_series.csv"
+python3 -I experiments/s23_state_readout_check.py "$D/S23/spermwhale_sonar_state_series.csv"
+```
+
+Both standard-library scripts check the pinned S23 SHA-256. Rows labeled as post-exposure phases are excluded before forming adjacent-minute pairs. Expect 5,293 eligible rows from all 12 tags; macro accuracy 0.513263 for nearest centroid and 0.859258 for previous-state persistence. The independent recount reproduces every tag count and the confusion table. The [post-hoc review comparison](https://github.com/DenisSergeevitch/whales2human/pull/2058#pullrequestreview-6488423582) used nearest neighbors on the same proxy data and is separate from this replay. No source rows are published.
+
 ## T-2056 · Norway state-change hazard
 
 [#2056](https://github.com/DenisSergeevitch/whales2human/pull/2056) · [Plan](norway-state-hazard-plan.md) · [Result](../theories/failed/state-onset-hazard.md) · [scorer](norway_state_hazard.py) · [independent check](norway_state_hazard_check.py). Exploratory S23 minute-label replay; only four of 31 exposure starts met the exact-match floor, leaving four groups. Equal-group mean risk difference was −0.0810 and exact one-sided group sign-flip p was .75. The nine-minute follow-up sensitivity omitted minute 10 and yielded −0.0384. The frozen minimum was five groups, so the result is inconclusive. No source rows are included.
