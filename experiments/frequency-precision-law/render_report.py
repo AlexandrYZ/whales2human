@@ -337,7 +337,7 @@ def build_experiment_report(data: dict, added: dict) -> str:
         f"The planned `<= 2 ms` step drops a row when all its gaps are within 2 ms of an earlier row of the same date, cohort and click count. "
         f"These are near-equal rows, not proven copies. In `S02`, {co['n_near_equal_dropped']:,} of the {co['n_near_equal_dropped_all_s02']:,} "
         f"dropped rows are from the months with coarse timing (see above). The `{s782m_dups}` near-equal rows dropped in `S782M` "
-        f"include the 19 known exact copies of Balearic rows."
+        f"include 17 exact copies of Balearic rows (corrected: the first version said 19, which also counts 2 rows that the clean filter had already removed)."
     )
     lines.append("")
     lines.append("| Source | File | SHA-256 (prefix) | Raw rows | Dropped (cohort/contam) | Dropped (type/noise) | Dropped (date/ICI) | Dropped (`<=2ms` near-equal) | Kept calls |")

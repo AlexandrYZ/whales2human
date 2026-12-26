@@ -124,7 +124,7 @@ So the coarse timing does not create the negative `ln_count` result. `date_preva
 
 ## Input Hygiene & Exclusions
 
-The planned `<= 2 ms` step drops a row when all its gaps are within 2 ms of an earlier row of the same date, cohort and click count. These are near-equal rows, not proven copies. In `S02`, 684 of the 1,060 dropped rows are from the months with coarse timing (see above). The `103` near-equal rows dropped in `S782M` include the 19 known exact copies of Balearic rows.
+The planned `<= 2 ms` step drops a row when all its gaps are within 2 ms of an earlier row of the same date, cohort and click count. These are near-equal rows, not proven copies. In `S02`, 684 of the 1,060 dropped rows are from the months with coarse timing (see above). The `103` near-equal rows dropped in `S782M` include 17 exact copies of Balearic rows (corrected: the first version said 19, which also counts 2 rows that the clean filter had already removed).
 
 | Source | File | SHA-256 (prefix) | Raw rows | Dropped (cohort/contam) | Dropped (type/noise) | Dropped (date/ICI) | Dropped (`<=2ms` near-equal) | Kept calls |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
