@@ -355,6 +355,10 @@ python3 -I experiments/s299r-lombard-click-level/check.py --data-dir "$D" --scor
 
 Expect `VERDICT: NOT_SUPPORTED`, `3,242` strictly pre-exposure trains (`15` tags, `12` day-clusters; `751` clipped `>= 187.9 dB`; `10` duplicate `(ind, sfromtot)` rows), `P1: zpeak0 ~ rms2_25` OLS `b=-0.0316 dB/dB` (`p_cl=0.7725`, `p_sh=0.4271`), post hoc Tobit MLE `+0.0855 dB/dB` (`p_cl=0.6172`, CI `[-0.1825, +0.4168]`; excl. `sw17_182b`: `-0.1004`), `P2` first-diff LODCO `+0.134%` (`p_cl=0.8940`), and `check.py PASSED` (`9` evaluations, max abs diff `4.665e-13 < 1e-7`).
 
+## T-3307 · Can the mapped seafloor supply the lateral reflection in the one-source example?
+
+[Plan](ble-reflector-map/plan.md) · [Replay](ble-reflector-map/README.md) · [Result](../theories/current/ble-reflector-map.md)
+
 ## T-2926 · Post-buzz locomotor effort in regular search trains (S299R)
 
 [Results](../theories/failed/s299r-post-buzz-kinematic-effort.md) · [Plan](s299r-post-buzz-kinematic-effort/plan.md) · [Scorer](s299r-post-buzz-kinematic-effort/score.py) · [Independent stdlib check](s299r-post-buzz-kinematic-effort/check.py).
