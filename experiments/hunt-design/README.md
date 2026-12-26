@@ -158,7 +158,7 @@ the rule. Eleven settings differ.
   The number of dates was not recalculated for moving starts.
 * **A start is the first listed click.** Timed by descent, one of eight
   covered pairs leaves the 3 to 15 minute band
-  (open [#2404](https://github.com/DenisSergeevitch/whales2human/pull/2404)).
+  ([#2404](https://github.com/DenisSergeevitch/whales2human/pull/2404)).
   Fix one definition before choosing pairs.
 * **A usable date is not a recording day.** All seven old dates were
   chosen because they had a case.
