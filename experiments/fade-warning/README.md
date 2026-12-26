@@ -5,7 +5,7 @@
 
 ## From the published counts
 
-From the repository root, Python 3.11+ with NumPy and SoundFile.
+From the repository root, use Python 3.11+ with NumPy alone.
 These commands need no recordings or network.
 
 ```sh
@@ -38,15 +38,20 @@ P=experiments/fade-warning
 D="$(mktemp -d)"
 python3 -I "$P/fetch.py" "$D/first" > "$D/audio.sha256"
 diff "$P/audio.sha256" "$D/audio.sha256"
-python3 -I "$P/score.py" "$D/first"
-diff "$P/dates.csv" "$D/first/dates.csv"
-python3 -I "$P/check.py" "$D/first"
 python3 -I "$P/fetch.py" "$D/winter" --extra > "$D/extra.sha256"
 diff "$P/extra.sha256" "$D/extra.sha256"
-python3 -I "$P/score.py" "$D/winter" --extra
+python3 -I "$P/score.py" "$D" --both
+diff "$P/dates.csv" "$D/first/dates.csv"
 diff "$P/winter.csv" "$D/winter/dates.csv"
+python3 -I "$P/check.py" "$D/first"
 python3 -I "$P/check.py" "$D/winter" --extra
 ```
+
+The combined run checks SHA-256 of the decoded 120 s sample arrays
+across both manifests. It stops on a duplicate and otherwise prints
+`2688 distinct decoded excerpts`. Each test retains its own matched
+pairs, weekly summaries and verdict. Running the two folders separately
+checks duplicates only within each folder.
 
 Each scratch folder gets a `pairs.csv` file with the matched decisions.
 `a_d` and `b_d` are the zero-based fourth peak frames, in units of

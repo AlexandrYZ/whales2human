@@ -1,15 +1,13 @@
 """T-3377. A warning about detectable returns on a single channel."""
+import argparse
 import csv
 import hashlib
-import sys
 from collections import Counter
 from datetime import date
 from pathlib import Path
 from typing import NamedTuple
 
 import numpy as np
-import soundfile as sf
-from scipy.ndimage import maximum_filter1d
 
 HERE = Path(__file__).resolve().parent
 N = 60000
@@ -25,6 +23,8 @@ class History(NamedTuple):
 
 
 def detect(x):
+    from scipy.ndimage import maximum_filter1d
+
     frames = x.reshape(-1, 16)
     power = np.sum(abs(np.fft.rfft(frames, axis=1)[:, 4:8])**2, axis=1)
     db = 10 * np.log10(np.maximum(power, 1e-24))
@@ -137,22 +137,26 @@ def summarize(days):
     return enough, above and decision['tight'], below
 
 
-def run(folder, extra):
+def run(folder, extra, seen):
+    import soundfile as sf
+
     with (HERE / ('extra.csv' if extra else 'inputs.csv')).open() as f:
         names = [row['file'] for row in csv.DictReader(f)]
     manifest = [line.split() for line in (HERE / ('extra.sha256' if extra else 'audio.sha256')).read_text().splitlines()]
     if names != [name for _, name in manifest] or len(set(names)) != (2048 if extra else 640):
         raise ValueError('Input list mismatch')
-    days, cases, seen = {}, [], set()
+    days, cases = {}, []
     for digest, name in manifest:
         path = folder / name
         if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             raise ValueError(name)
         x, rate = sf.read(path, frames=16*N)
         key = hashlib.sha256(x.tobytes()).digest()
-        if x.shape != (16*N,) or rate != 8000 or key in seen:
+        if x.shape != (16*N,) or rate != 8000:
             raise ValueError(name)
-        seen.add(key)
+        if key in seen:
+            raise ValueError(f'Duplicate decoded samples in {name} and {seen[key]}')
+        seen[key] = name
         day = name.split('.')[2][:8]
         counts, pairs = days.setdefault(day, (Counter(), []))
         counts['files'] += 1
@@ -172,10 +176,7 @@ def run(folder, extra):
     return table
 
 
-if __name__ == '__main__':
-    extra = '--extra' in sys.argv
-    inputs = [arg for arg in sys.argv[1:] if arg != '--extra']
-    dates = run(Path(inputs[0]), extra) if inputs else None
+def report(extra, dates=None):
     if dates is None:
         with (HERE / ('winter.csv' if extra else 'dates.csv')).open() as f:
             dates = [{k: v if k in ('day', 'week') else int(v) for k, v in row.items()}
@@ -191,3 +192,23 @@ if __name__ == '__main__':
         elif any(r[2] for r in scores):
             verdict = 'retire'
     print(verdict)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('folder', nargs='?', type=Path, help='Omit for published counts')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--extra', action='store_true', help='Winter repeat alone')
+    mode.add_argument('--both', action='store_true', help='Check first/ and winter/ together')
+    args = parser.parse_args()
+    if args.both:
+        if args.folder is None:
+            parser.error('--both needs the parent folder containing first/ and winter/')
+        seen = {}
+        for extra, subdir in [(False, 'first'), (True, 'winter')]:
+            report(extra, run(args.folder / subdir, extra, seen))
+        print(len(seen), 'distinct decoded excerpts')
+    elif args.folder is not None:
+        report(args.extra, run(args.folder, args.extra, {}))
+    else:
+        report(args.extra)
