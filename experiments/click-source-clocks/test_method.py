@@ -11,11 +11,24 @@ import clocks
 import movement
 from challenge import pairings
 from sensitivity import offsets, phases, residual
+from support import indices, separated
 
 import records
 
 
 class MeasurementTests(unittest.TestCase):
+    def test_expanded_training_and_test_intervals(self):
+        test = np.array([[17.4, 20.0]])
+        train = np.array([[21.0, 23.0], [54.8, 55.0], [54.81, 55.1]])
+        # The second block touches the end of the expanded test interval.
+        np.testing.assert_array_equal(separated(train, test), train[2:])
+        np.testing.assert_array_equal(separated(train, test[:0]), train)
+
+    def test_raw_indices_include_zero_weight_neighbour(self):
+        times = np.array([3.0, 4.05])
+        for t, j in zip(times, indices(times)):
+            self.assertEqual(set(j.ravel()), set(range(int(t * 10) - 3, int(t * 10) + 5)))
+
     def test_intercept_and_ties(self):
         # A tie at either endpoint gives no forced earlier side.
         r = np.array([-0.009, -0.003, 0.001, 0.007])

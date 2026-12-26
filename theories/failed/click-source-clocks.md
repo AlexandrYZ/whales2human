@@ -14,7 +14,7 @@ We reconstructed the calls from [S19A](../../SOURCES.md#s19a-retagged-deployment
 
 ## The movement prediction failed
 
-On each tag we learned a short three-axis acceleration pattern from [S06](../../SOURCES.md#s06-depth-and-posture) around separate, regular [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) trains. No training block came within 60 seconds of a local coda mark. There was a signal to learn. On held-out regular trains the real ordering of gaps beat the reversed ordering **480/705** times, against 337 and 342 wins after shifting by −17 and +17 seconds. The question was whether this would carry over to short calls and discriminate between two devices. We scored each pattern after the whole recording was available.
+On each tag we learned a short three-axis acceleration pattern from [S06](../../SOURCES.md#s06-depth-and-posture) around separate, regular [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) trains. No training block came within 60 seconds of a local coda mark. On regular trains held out by click list the real ordering of gaps beat the reversed ordering **480/705** times, against 337 and 342 wins after shifting by −17 and +17 seconds. Some raw sensor readings overlap after these shifts. A [review below](#what-can-the-positive-control-detect) checks this directly. The question was whether the long-train result would carry over to short calls and discriminate between two devices. We scored each pattern after the whole recording was available.
 
 | Date and tags | Wins when first credited | Wins when second credited | All wins | Mean of the two rates |
 | --- | ---: | ---: | ---: | ---: |
@@ -28,6 +28,17 @@ The [planned comparison](../../experiments/click-source-clocks/method.md#can-mov
 A tempting alternative is acceleration magnitude, at 56.80%. Moving that score 17 seconds later gives **58.07%**. The magnetic field magnitude gives 41.06%. In disjoint nearby pairs of calls where the credit changed sides, the score difference moved the expected way in 13/21 cases, against 9, 7, 11 and 10 under the four joint shifts above. Seventeen of those cases come from 1 April. On 31 March, S19A lines 2032/2317 and 2038/2323 both credit 090a. Its score minus 090b's was −1.14442 for the first and +0.75196 for the second. [All scores](../../experiments/click-source-clocks/results.txt).
 
 A shared vibration, a different click type, a change in mounting, sparse 10 Hz sampling or a mistaken credit could all hide a real difference. The failure retires this transfer rule. It leaves the physiology open.
+
+### What can the positive control detect?
+
+[@abarsegov's independent review](https://github.com/DenisSergeevitch/whales2human/pull/3643#issuecomment-8104066651) found two limits on the long-train control. We reproduced the [reviewer's result](https://github.com/abarsegov/whales2human/blob/23760c20e7f420602c27bb75f97f9560675333de/experiments/short-train.md) and extended it to the paired calls after [writing down the checks](../../experiments/click-source-clocks/support.md).
+
+- **Separate clicks can share movement samples.** After including the shifts used in training, 651/705 unshifted regular test blocks share a raw sensor index with fitting. Counting shifted tests too gives 700/705. The 60 s mask protects the **social** comparison. Zero of the 141 calls shared a reading with the original fit, even counting all ten settings.
+- **Short trains are a harder test.** Removing training intervals that could touch the regular tests leaves 1,120/2,841 training blocks and zero overlap. Equally weighting tags within dates then dates, the 48-click order score goes from 68.64% to **64.52%** (49.14% and 50.95% shifted). For the central five it goes from 54.54% to **52.07%** (49.61% and 49.77% shifted). Reversal moves a typical interior mark only 17.8 ms on five, against 291.3 ms on 48 and 39.5 ms on the paired social calls. A sample spans 100 ms. Averaging over fewer clicks also changes the task.
+- **Moving the whole five-click pattern** instead of reversing its gaps gives 57.27%, 57.94%, 61.29% and 60.08% for the reduced fit against −17, +17, −0.25 and +0.25 s respectively. On 19 March the first contrast is 46.27%. This misses the new requirement to reach 60% against each shift and beat half on every date.
+- **The paired conclusion survives.** The smaller fit changes 34/141 choices and yields **76/141**, 51.66% balanced against 55.98% reversed. Dropping a date gives 47.28–56.16%. Choosing the true local time over the four displaced patterns gives 54.87–62.41% on the credited device and 43.73–54.80% on the other, with large differences by date. This is a timing comparison on each device. It cannot certify the origin of the click.
+
+The smaller training set changes both overlap and sample size. The long-train check alone gives little assurance that this method would detect a small effect on a short call. [Full scores](../../experiments/click-source-clocks/support.txt) · [Second calculation](../../experiments/click-source-clocks/support_check.txt).
 
 ### Did earlier published illustrations drive the result?
 

@@ -314,7 +314,7 @@ def test_clocks(starts, used, reference, full, masked):
             )
 
 
-def learn(x, blocks):
+def learn(x, blocks, *, presplit=False):
     def representation(t):
         pos = np.asarray(t) * 10
         lower = np.floor(pos).astype(int)
@@ -327,7 +327,7 @@ def learn(x, blocks):
         size = np.sqrt(np.sum(z * z, axis=-1))
         return np.mean(z / np.where(size > 0, size, 1)[..., None], axis=-2)
 
-    train = np.array([v for i, v in enumerate(blocks) if i % 5 != 4])
+    train = np.array(blocks if presplit else [v for i, v in enumerate(blocks) if i % 5 != 4])
     positive = representation(train)
     background = np.mean([representation(train + 17), representation(train - 17)], axis=0)
     y = positive - background
