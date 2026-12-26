@@ -5154,6 +5154,9 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @SeiOkami · [#3032](https://github.com/DenisSergeevitch/whales2human/pull/3032) · No discovery changed. The [S09 prior-delay audit](theories/current/s09-wideband-hear.md#can-early-buoy-delays-support-source-labels-30-seconds-later) supports only four of 114 windows across three used dates. Same-label recovery averaged 55.1% versus 14.9% for a coactive label and 16.4% against shifted partner times. Three dates fall below the six-date coverage floor.
 
+
+2026-12-25 · @SeiOkami with OpenAI Codex · [#3033](https://github.com/DenisSergeevitch/whales2human/pull/3033) · No discovery changed. [T-2569 availability follow-up](theories/failed/next-rhythm-availability.md): adding the other tag’s width raised Brier loss from .015205265 to .015215292 on 7,990 issued releases, including 188 missing targets. The frozen rule failed on seven reused groups. Annotation availability does not establish a listener response. The progress bar is unchanged.
+
 2026-12-24 · [#2690](https://github.com/DenisSergeevitch/whales2human/pull/2690) · **No discovery changed.** Three rows of the [current theories index](theories/current/README.md) had extra columns that GitHub does not show. Separators and escapes were repaired; no wording changed.
 
 2026-12-24 · [#2743](https://github.com/DenisSergeevitch/whales2human/pull/2743) · No discovery changed and the progress bar is unchanged. [Within-whale Lombard effect in first-click apparent level vs. pre-train tag noise](theories/failed/s299r-lombard-click-level.md): `NOT_SUPPORTED` on `3,242` strictly pre-exposure `S299R` baseline trains (OLS `−0.0316 dB/dB`, `p = 0.7725`; post hoc Tobit MLE at `187.9 dB`: `+0.0855 dB/dB`, 95% CI `[−0.1825, +0.4168]`, `p = 0.6172`); Stage 3 within-whale negative result with no listener claim.
