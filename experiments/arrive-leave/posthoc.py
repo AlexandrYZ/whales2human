@@ -13,6 +13,7 @@ and answers what the review asked:
  7 the gate when only eligible seconds are shifted
  8 the all-callers run when one copy of a coda heard by two tags is kept
  9 how often a sign rule on 8 tags is met by chance
+10 how many quiet-only codas the gate would have needed, with the null computed anew (added after a second review)
 """
 import collections
 import math
@@ -123,9 +124,9 @@ print(f"ATWOOD's own `10i` in the long stay: {m.sum()} = active {np.sum(m & (st 
 wd.ANY = True
 anycalls = wd.read_codas(RETAG)
 wd.ANY = False
-own4 = collections.Counter(x[3] for t in calls for x in calls[t] if x[1] == "4R2")
+own4 = collections.Counter(x[3] for t in calls for x in calls[t] if x[1] == "4R2" and x[0] * records[t][0] < len(records[t][1]))
 print(f"`4R2` on sw061b: {sum(x[1] == '4R2' for x in anycalls['061b'])} of all callers, {sum(x[1] == '4R2' for x in calls['061b'])} of them the wearer's own;"
-      f" own `4R2` in the whole table by wearer: " + ", ".join(f"{k} {n}" for k, n in own4.most_common()))
+      f" own `4R2` in the table by wearer, up to the repaired end of each record: " + ", ".join(f"{k} {n}" for k, n in own4.most_common()))
 
 # ---------------------------------------------------------------- 3
 print("\n3. COULD THE GATE BE PASSED BY A QUIET-ONLY TYPE OF 15 CODAS?")
@@ -141,10 +142,8 @@ null = np.array([sc.pick(sc.states_for(stays, sub, {sid: s}), stypes, alltrue)[2
 q95 = np.quantile(null, .95)
 nA, nQ = int(np.sum(dev & (st == 1))), int(np.sum(dev & (st == -1)))
 print(f"all {len(null)} allowed shifts of ATWOOD's stay (L = {L} s): observed |log OR| {av:.3f} ({T}), share at or above it {np.mean(null >= av - 1e-12):.3f}, 95th percentile {q95:.3f}")
-print(f"with {nA} active and {nQ} quiet codas, a type with 0 active and n quiet codas reaches |log OR|: "
-      + ", ".join(f"n={n} {abs(sc.logor(0, n, nA, nQ - n)):.3f}" for n in (10, 15, 20, 25, 30, 31, 32, 35)))
-need = next(n for n in range(1, nQ + 1) if abs(sc.logor(0, n, nA, nQ - n)) > q95)
-print(f"0 of 15 is already complete separation in that direction; about {need} quiet-only codas would exceed the 95th percentile, if the null stayed as it is")
+print(f"with {nA} active and {nQ} quiet codas, a type with 0 active and 15 quiet codas reaches |log OR| {abs(sc.logor(0, 15, nA, nQ - 15)):.3f} and no more: "
+      "0 of 15 is already complete separation in that direction. For how many codas would do, see 10.")
 
 # ---------------------------------------------------------------- 4
 print("\n4. BOUTS of active or quiet own codas (a new bout after a gap of more than 300 s)")
@@ -241,3 +240,44 @@ wd.doubles, wd.ANY = real, False
 # ---------------------------------------------------------------- 9
 print("\n9. SIGN RULE ON 8 TAGS, chance of at least k of 8 with a fair coin")
 print("  " + ", ".join(f"k={k} {sum(math.comb(8, j) for j in range(k, 9)) / 256:.3f}" for k in (6, 7, 8)))
+
+# --------------------------------------------------------------- 10
+print("\n10. HOW MANY QUIET-ONLY `10i` WOULD HAVE PASSED THE GATE? (made-up labels on ATWOOD's own codas)")
+print("  Quiet `1+1+3` codas are renamed `10i` until n quiet codas carry the name; times and activity stay. The null over all allowed shifts is computed anew each time,")
+print("  because it takes the largest value over types and widens when `10i` has more codas. Renamed codas: one run in time, at every possible place, or drawn at random (20 draws).")
+idx = np.array([c["idx"] for c in sub])
+shifts = np.arange(sc.SHIFT_EDGE, L - sc.SHIFT_EDGE + 1)
+M = state[(idx[None, :] + shifts[:, None]) % L]
+now = state[idx]
+
+
+def top(S, ty):
+    """Rule 10 for many draws at once: largest |log OR| over types with >= 10 codas in active + quiet, per row of S."""
+    A, Q = (S == 1).astype(float), (S == -1).astype(float)
+    a, q = A.sum(1), Q.sum(1)
+    best = np.zeros(len(S))
+    for T in sorted(set(ty)):
+        aT, qT = A[:, ty == T].sum(1), Q[:, ty == T].sum(1)
+        best = np.maximum(best, np.where(aT + qT >= sc.MIN_DEV, np.abs(sc.logor(aT, qT, a - aT, q - qT)), 0))
+    return best
+
+
+assert np.allclose(top(M, stypes), null)
+order = np.argsort([c["t"] for c in sub])
+free = np.array([i for i in order if now[i] == -1 and stypes[i] == "1+1+3"])
+
+
+def planted_p(rows):
+    ty = stypes.copy()
+    ty[rows] = "10i"
+    assert np.sum((ty == "10i") & (now == 1)) == 0
+    return np.mean(top(M, ty) >= top(now[None, :], ty)[0] - 1e-12)
+
+
+rng = np.random.default_rng(0)
+for n in (15, 20, 25, 32, 35, 40, 45, 50, 55, 60):
+    k = n - 15
+    runs = np.array([planted_p(free[i:i + k]) for i in range(len(free) - k + 1)]) if k else np.array([planted_p(free[:0])])
+    rand = np.array([planted_p(rng.choice(free, k, replace=False)) for _ in range(20)]) if k else runs
+    print(f"  n={n}: in one run, p {runs.min():.3f} / {np.median(runs):.3f} / {runs.max():.3f} (smallest / median / largest), below .05 at {np.sum(runs < .05)} of {len(runs)} places;"
+          f" at random, p {rand.min():.3f} / {np.median(rand):.3f} / {rand.max():.3f}, below .05 in {np.sum(rand < .05)} of {len(rand)}")

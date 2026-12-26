@@ -6,13 +6,15 @@
 
 ## The question, and who came close to it
 
-A call that told a listener "I am active" or "I am resting", the same way in different units, would be a start of meaning beyond the dive. We found no merged study that sets the caller's coda type beside its activity near the surface. These come closest, all but the last on the same tags:
+A call that told a listener "I am active" or "I am resting", the same way in different units, would be a start of meaning beyond the dive. We found no merged study that sets the caller's coda type beside its activity near the surface. These come closest, all but the last two on the same tags:
 
 - [T-1947](../current/way-down.md), [T-2742](../current/setting-dive.md) and [F04](dive-state.md) tie types to the phase of the dive. The surface was one class there.
 - **[T-1897](gesture.md) (#1897) set the caller's own posture beside its coda type**, on 989 own codas of 16 wearers. Within a bout posture changed no more when the type changed (+2%, p .38). Over all codas the two go together, likely because of the dive. Here the measure is movement and not posture, and only at 20 m or shallower. *The plan missed this study.*
 - **[T-1895](../current/exchange-state.md) (#1895) set the duration of `1+1+3` beside movement while the whale kept its depth**: with turning −0.21 (p .15), with jerk 0.00 (p .52). It looked at the tempo of one type, not at types.
 - [T-1590](../current/surface-opening.md) (#1590, also @aklto) asked whether a fast opening in the top 10 m tells when the next dive starts. It could not be tested.
-- [T-2090](pacific-day-social-context.md) (#2090) set the diversity of coda types beside socialising by survey day off the Galápagos. Not supported.
+- [T-2090](pacific-day-social-context.md) (#2090) set the diversity of coda types beside socialising by survey day off the Galápagos. Not supported. [T-1655](day-talk.md) (#1655) did so with the length, rhythm and vowel of a day's codas. Not shown.
+
+Open pull requests were searched in a list of 25 December 2026. None sets coda type beside the caller's activity.
 
 ## What was done
 
@@ -64,9 +66,9 @@ T\* = `10i`, log odds ratio −1.85. The test statistic is undefined, since no t
 
 ## Why this test could not decide
 
-*All of this was computed after the score ([output](../../experiments/arrive-leave/results/posthoc.txt)).*
+*All of this was computed after the score ([output](../../experiments/arrive-leave/results/posthoc.txt)). The program imports the scorer, so it is no second count. A reviewer's own program got the same stage counts, types by unit, null and eligible-only p.*
 
-- **The gate was out of reach for `10i`.** With 15 active and 90 quiet codas, a type of 15 codas made only while quiet reaches a log odds ratio of 1.85 and no more. The 95th percentile of the null is 2.84. About 32 such codas would have been needed, if the null stayed as it is.
+- **The gate was out of reach for `10i`.** With 15 active and 90 quiet codas, a type of 15 codas made only while quiet reaches a log odds ratio of 1.85 and no more. The 95th percentile of the null is 2.84. **How many would have done depends on how they are spread.** We renamed quiet `1+1+3` codas of ATWOOD as `10i` and computed the null anew each time, since it widens with the size of the type. With the extra codas in one run, as real codas come, 45 pass at 19 of 36 places and 50 at 28 of 31. Drawn singly at random, 32 pass in 17 of 20 draws.
 - **The 15 codas are close to one event.** With a new bout after a gap of more than 5 min, 14 of them lie in one bout and 1 in another. All scored codas form 4 bouts in Unit A and 11 in the test units.
 - **One whale chose the rule**, on one day: Unit A's scored codas are all ATWOOD's.
 - **Few test codas are left to sort.** The test units' five `10i` (3 on 100b, 2 on 078a) are all in the middle third. For `1+1+3`, forced post hoc, the test is undefined too: on each test tag either all scored codas are `1+1+3`, or one of the two thirds is empty.
@@ -91,7 +93,7 @@ T\* = `10i`, log odds ratio −1.85. The test statistic is undefined, since no t
 
 ## Next test
 
-On new tags, with three things fixed before the score. **Enough codas:** take only types with so many codas that a perfect split would pass the gate, and count this without looking at activity. **One depth:** compare active and quiet within one band, for example 0 to 4 m, because T-1895 found `1+1+3` faster at the surface than in whales hanging at 8 to 25 m in 5 of 5 encounters. **A count that chance does not reach:** the same sign on at least 7 of 8 tags (chance .035).
+On new tags, with three things fixed before the score. **Enough codas:** with the real types hidden, name as many codas as the type in question has, in runs, as a made-up type made only while quiet. Put it through the whole gate on the new tags' activity, with the null computed anew. Go on only if it passes. This uses the activity, but not which real type goes with it. **One depth:** compare active and quiet within one band, for example 0 to 4 m, because T-1895 found `1+1+3` faster at the surface than in whales hanging at 8 to 25 m in 5 of 5 encounters. **A count that chance does not reach:** the same sign on at least 7 of 8 tags (chance .035).
 
 The fast and slow forms of `1+1+3` have the numbers, but T-1895 already set their duration beside turning and jerk in level whales and did not show a link. A repeat on the same tags would add nothing.
 
@@ -101,7 +103,7 @@ An independent review with its own program got the same table and the same verdi
 
 - *"Units do not share surface types other than `1+1+3`"*, and that group repertoire decides the outcome. **Wrong**, see above. The test units made five `10i`, in the discarded third.
 - *"Outside Unit A only FORK uses several types in long stays"*, and PINCHY's eligible codas "are all `1+1+3`". **Wrong.** PINCHY has four types (64 of 70 are `1+1+3`), SALLY three, SOPH two.
-- *"The types that sorted Unit A (`10i`, `4R2`) are ATWOOD's."* **Wrong for `4R2`.** 192 of the 195 on sw061b are other whales' codas. Of the wearers, FRUIT (17) and SOURSOP (12) make most.
+- *"The types that sorted Unit A (`10i`, `4R2`) are ATWOOD's."* **Wrong for `4R2`.** 192 of the 195 on sw061b are other whales' codas. Of the wearers, SOURSOP (12) and FRUIT (10 while the tag was on) make most.
 - *"`10i`, made only while quiet"*. It is 15 of ATWOOD's 19 in the stay. Two are in the middle third and two at seconds that are not eligible.
 - *"A bout sits at one level of activity."* **Wrong**, found while checking the review. Two of the 4 bouts in Unit A and 2 of the 11 in the test units hold both active and quiet codas.
 - *"15 codas in 2 bouts"* hid that 14 are in one.
@@ -109,7 +111,9 @@ An independent review with its own program got the same table and the same verdi
 - Not said before: that a perfect split could not pass, how many codas are left out, how deep the stays go, the fault in rule 12, the guess, T-1897, and T-1895's result on movement.
 - **Counts in the plan**, which stays as committed: "30 arriving and 23 leaving own codas, on 3 tags" reruns as 32 on 5 tags and 23 on one of them, and "44 own codas in short breaks on 6 tags" as 44 on 5 tags. Neither changes the choice of design ([counts](../../experiments/arrive-leave/results/feasibility-windows.txt), [stays](../../experiments/arrive-leave/results/feasibility-stays.txt)).
 
-One point of the review did not hold: the .062 for all callers does not depend on dropping codas heard by two tags. None of the 694 dropped rows is on ATWOOD's tag, and the value is the same if one copy, or both, are kept.
+**A second review on the same day** found a mistake in the corrections. They said that about 32 quiet-only codas would have passed. That held the null fixed, and it is too low for codas in runs. They also asked the next test to count enough codas without looking at activity, which cannot be done, because the threshold comes from the activity. And 7 of FRUIT's 17 `4R2` came after its tag was off.
+
+One point of the first review did not hold: the .062 for all callers does not depend on dropping codas heard by two tags. None of the 694 dropped rows is on ATWOOD's tag, and the value is the same if one copy, or both, are kept.
 
 ## Credit
 

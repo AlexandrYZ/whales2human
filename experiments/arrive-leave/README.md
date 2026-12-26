@@ -2,7 +2,7 @@
 
 [Plan](plan.md) · [Result page](../../theories/failed/surface-activity-type.md). The folder keeps the name of the first design (arriving and leaving windows), dropped for lack of codas before any type was seen; the plan says why.
 
-Inputs: S19A `retag.csv` (SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`) and the S06 `sw*prh*.mat` files (all 27 match `experiments/inputs.sha256`; the "S06 `expected.sha256`" of the plan is a local copy of these checksums). Python 3.13 with NumPy, SciPy, pandas (here 2.5.5, 1.18.1, 3.1.2). No manual step. Each run takes 1 to 7 s. *(Corrected 26 December 2026: the first version said about a minute.)*
+Inputs: S19A `retag.csv` (SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`) and the S06 `sw*prh*.mat` files (all 27 match `experiments/inputs.sha256`; the "S06 `expected.sha256`" of the plan is a local copy of these checksums). Python 3.13 with NumPy, SciPy, pandas (here 2.5.5, 1.18.1, 3.1.2). No manual step. Each run takes 1 to 10 s. *(Corrected 26 December 2026: the first version said about a minute.)*
 
 ```sh
 D=/path/to/data            # holds S01/retag.csv and S06/sw*prh*.mat

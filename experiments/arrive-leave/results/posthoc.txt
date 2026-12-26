@@ -36,16 +36,15 @@ types on eligible seconds in more than one unit (codas per unit):
   6i     A 7 (7 scored), U 9 (1 scored)
   9i     F 2 (0 scored), U 4 (0 scored)
   10R    A 1 (1 scored), U 4 (2 scored)
-  9R     A 1 (1 scored), U 3 (0 scored)
   6R     A 1 (1 scored), U 3 (0 scored)
+  9R     A 1 (1 scored), U 3 (0 scored)
 `10i` when activity is cut in halves, active / quiet: 061b 0/17, 078a 0/2, 100b 3/0
 ATWOOD's own `10i` in the long stay: 19 = active 0, middle 2, quiet 15, not eligible 2
-`4R2` on sw061b: 195 of all callers, 3 of them the wearer's own; own `4R2` in the whole table by wearer: FRUIT 17, SOURSOP 12, UNID 5, ATWOOD 3, NALGENE 1, PINCHY 1, SOPH 1
+`4R2` on sw061b: 195 of all callers, 3 of them the wearer's own; own `4R2` in the table by wearer, up to the repaired end of each record: SOURSOP 12, FRUIT 10, UNID 5, ATWOOD 3, NALGENE 1, PINCHY 1, SOPH 1
 
 3. COULD THE GATE BE PASSED BY A QUIET-ONLY TYPE OF 15 CODAS?
 all 4194 allowed shifts of ATWOOD's stay (L = 4793 s): observed |log OR| 1.851 (10i), share at or above it 0.154, 95th percentile 2.839
-with 15 active and 90 quiet codas, a type with 0 active and n quiet codas reaches |log OR|: n=10 1.397, n=15 1.851, n=20 2.199, n=25 2.491, n=30 2.749, n=31 2.798, n=32 2.846, n=35 2.987
-0 of 15 is already complete separation in that direction; about 32 quiet-only codas would exceed the 95th percentile, if the null stayed as it is
+with 15 active and 90 quiet codas, a type with 0 active and 15 quiet codas reaches |log OR| 1.851 and no more: 0 of 15 is already complete separation in that direction. For how many codas would do, see 10.
 
 4. BOUTS of active or quiet own codas (a new bout after a gap of more than 300 s)
   Unit A: 4 bouts, 2 with both active and quiet codas; 061b 5/45; 061b 0/1; 061b 10/36; 061b 0/8 (active/quiet)
@@ -85,3 +84,17 @@ with 15 active and 90 quiet codas, a type with 0 active and n quiet codas reache
 
 9. SIGN RULE ON 8 TAGS, chance of at least k of 8 with a fair coin
   k=6 0.145, k=7 0.035, k=8 0.004
+
+10. HOW MANY QUIET-ONLY `10i` WOULD HAVE PASSED THE GATE? (made-up labels on ATWOOD's own codas)
+  Quiet `1+1+3` codas are renamed `10i` until n quiet codas carry the name; times and activity stay. The null over all allowed shifts is computed anew each time,
+  because it takes the largest value over types and widens when `10i` has more codas. Renamed codas: one run in time, at every possible place, or drawn at random (20 draws).
+  n=15: in one run, p 0.154 / 0.154 / 0.154 (smallest / median / largest), below .05 at 0 of 1 places; at random, p 0.154 / 0.154 / 0.154, below .05 in 0 of 1
+  n=20: in one run, p 0.065 / 0.140 / 0.199 (smallest / median / largest), below .05 at 0 of 61 places; at random, p 0.062 / 0.103 / 0.149, below .05 in 0 of 20
+  n=25: in one run, p 0.055 / 0.104 / 0.230 (smallest / median / largest), below .05 at 0 of 56 places; at random, p 0.032 / 0.059 / 0.099, below .05 in 6 of 20
+  n=32: in one run, p 0.041 / 0.085 / 0.194 (smallest / median / largest), below .05 at 4 of 49 places; at random, p 0.021 / 0.032 / 0.065, below .05 in 17 of 20
+  n=35: in one run, p 0.048 / 0.070 / 0.166 (smallest / median / largest), below .05 at 3 of 46 places; at random, p 0.010 / 0.027 / 0.050, below .05 in 19 of 20
+  n=40: in one run, p 0.041 / 0.055 / 0.126 (smallest / median / largest), below .05 at 9 of 41 places; at random, p 0.005 / 0.017 / 0.046, below .05 in 20 of 20
+  n=45: in one run, p 0.028 / 0.049 / 0.067 (smallest / median / largest), below .05 at 19 of 36 places; at random, p 0.002 / 0.009 / 0.042, below .05 in 20 of 20
+  n=50: in one run, p 0.022 / 0.039 / 0.054 (smallest / median / largest), below .05 at 28 of 31 places; at random, p 0.001 / 0.006 / 0.021, below .05 in 20 of 20
+  n=55: in one run, p 0.020 / 0.032 / 0.047 (smallest / median / largest), below .05 at 26 of 26 places; at random, p 0.001 / 0.006 / 0.022, below .05 in 20 of 20
+  n=60: in one run, p 0.017 / 0.031 / 0.040 (smallest / median / largest), below .05 at 21 of 21 places; at random, p 0.000 / 0.007 / 0.015, below .05 in 20 of 20
