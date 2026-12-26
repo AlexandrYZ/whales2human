@@ -96,3 +96,13 @@ python3 experiments/virginia-ticks/ticks.py sound virginia OUT SOUND
 python3 experiments/virginia-ticks/ticks.py measure virginia CLICKS OUT SOUND
 python3 experiments/virginia-ticks/ticks.py score OUT
 ```
+
+## Amendment 1, 27 December 2026, after counting the trains and before opening any sound
+
+**Seen:** the first command found far more slow trains than T-3642 did, 790 from 1.5 to 3 s on 166 of the days, 460 of them up to 2.0 s. They are not the tail of the usual ones. Between 1.2 and 1.5 s there are 29 trains, from 1.6 to 2.25 s 606. At the Northeast Channel the numbers fall steadily. Nothing else was looked at: no direction, hour, season or loudness.
+
+All of them would need some 33 GB of sound, and many trains of one day add little, because the day is the unit. So:
+
+- **The test uses 80 days drawn at random with a train of 1.5 to 2.0 s, and one such train a day, drawn at random** (seed 1). Trains above 2.0 s: 40 days, one a day, as before without a vote. Usual trains are matched as planned. The verdict rule stays. With 80 trains of 80 days the test is at least as good as the line "80" in [`controls.txt`](results/controls.txt): "sperm whales" in 92% of draws if all are, "somebody else" in 100% if none is.
+- **Told beside it: every slow train in the 40 recordings that T-3642 listed** ([`listed.csv`](listed.csv)), because the question began with them. Share with clear pulses, machines, lost clicks. No verdict.
+- **Told beside it, from the click tables of all 790 slow and all usual trains:** hour, month, direction, angle above the horizon, loudness, unevenness, and how often a usual train comes from the direction of a slow one (within 8°) in the same recording. A fixed direction would speak for something moored, one minute or hour for a timer.

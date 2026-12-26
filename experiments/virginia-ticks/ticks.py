@@ -7,7 +7,8 @@
   ticks.py power OUT                    what the test can find, from the controls alone
   ticks.py score OUT                    the planned score
 
-SET: north (Northeast Channel, development), pilot (days with pilot whales, control), sperm (days with sperm whales, control), virginia (the test)."""
+SET: north (Northeast Channel, development), pilot (days with pilot whales, control), sperm (days with sperm whales, control), virginia (the test),
+listed (slow trains in the recordings that T-3642 listed, told beside the test)."""
 import base64
 import bisect
 import collections
@@ -35,13 +36,14 @@ FOLDER = {"VAC2018-510": "adeon/audio/vac/amar510.1-2-3-4.16/audio/", "VAC2019-5
           "2023": "aeon/audio/aeon1-nec/aeon_aeon1-nec_amar700.1-2-3-4.16000/audio/", "2024": "aeon/audio/aeon1-nec/aeon_aeon1-nec_amar370.1-2-3-4.16000/audio/",
           "BLE2018-384": "adeon/audio/ble/adeon_ble_amar384.1-2-3-4.16/audio/", "BLE2019-705": "adeon/audio/ble/adeon_ble_amar705.1-2-3-4.16/audio/",
           "SAV2018-509": "adeon/audio/sav/adeon_sav_amar509.1-2-3-4.16/audio/", "SAV2019-679": "adeon/audio/sav/adeon_sav_amar679.1-2-3-4.16/audio/"}
-SETS = {"virginia": ("VAC2018-510", "VAC2019-510"), "north": ("2023", "2024"), "pilot": tuple(n for n in FOLDER if n[:3] in ("BLE", "SAV")), "sperm": tuple(n for n in FOLDER if n[:3] in ("BLE", "SAV"))}
+SETS = {"virginia": ("VAC2018-510", "VAC2019-510"), "listed": ("VAC2018-510", "VAC2019-510"), "north": ("2023", "2024"), "pilot": tuple(n for n in FOLDER if n[:3] in ("BLE", "SAV")), "sperm": tuple(n for n in FOLDER if n[:3] in ("BLE", "SAV"))}
 
 BIN, WIDE, FEW, LEAST_APART, JUMP, HIGH, CLOSE, EDGE = 30.0, 2.5, 10, 5.0, 4.0, 60.0, 0.3, 1e-6   # the tracker of T-3642
 SLOW, USUAL, LONG = (1.5, 3.0), (0.35, 1.4), 6.0       # s: median interval of a slow and of a usual train; longer gaps are pauses
 ASKED = 2.0                                            # s: the question is about trains up to here, those above are told apart
 CLICKS, EVEN = 40, 0.5                                 # least clicks of a train, least share of even pairs of intervals
 MATES, DAYS, LEVEL = 2, 30, 3.0                        # usual trains for each slow one, at most so many days and dB apart
+DRAWN, DRAWN_ABOVE = 80, 40                            # days drawn at Virginia Canyons, one slow train each, up to ASKED and above
 MACHINE, CLOCK = 0.5, 5.0                              # a machine: intervals differ by less than so many %, or clicks keep an even beat to so many ms
 LOST = 2.0                                             # dB: something louder than this stands halfway between the clicks, so every second click was lost
 ECHO, LAG = 0.5, (6.0, 0.02)                           # copies: least share of clicks at one delay; longest delay and its width, s
@@ -173,12 +175,22 @@ def pick(which, clicks, out):
         if which == "sperm": i = sorted(rng.choice(len(at), min(20, len(at)), False)); at, some = [at[k] for k in i], [some[k] for k in i]
         chosen = {(k[0], str(r)) for k, v in zip(at, some) for r in rng.choice(sorted(v), min(len(v), 3 if which == "pilot" else 1), False)}
         rows = [dict(x, role=which, mate=i) for i, x in enumerate(r for r in rows if (r["recorder"], r["recording"]) in chosen)]
+    elif which == "listed":
+        listed = {tuple(l.split(",")) for l in open(HERE / "listed.csv").read().split()}
+        rows = [dict(x, role="listed", mate=i) for i, x in enumerate(r for r in rows if (r["recorder"], r["recording"]) in listed and SLOW[0] <= r["interval"] < SLOW[1])]
     else:
         slow = [x for x in rows if SLOW[0] <= x["interval"] < SLOW[1]]; usual = [x for x in rows if USUAL[0] <= x["interval"] <= USUAL[1]]; used, mates = set(), []
         if which == "north":                                              # 25 days, one slow train each
             by = collections.defaultdict(list)
             for x in slow: by[x["recorder"], x["recording"][:8]].append(x)
             slow = [by[at][rng.integers(len(by[at]))] for at in [sorted(by)[i] for i in sorted(rng.choice(len(by), 25, False))]]
+        if which == "virginia":
+            write(pathlib.Path(out) / "virginia-all.csv", FIELDS[2:], rows); print("all slow trains:", len(slow), "on", len({(x["recorder"], x["recording"][:8]) for x in slow}), "days"); drawn = []
+            for some, n in (([x for x in slow if x["interval"] <= ASKED], DRAWN), ([x for x in slow if x["interval"] > ASKED], DRAWN_ABOVE)):
+                by = collections.defaultdict(list)
+                for x in some: by[x["recorder"], x["recording"][:8]].append(x)
+                drawn += [by[at][rng.integers(len(by[at]))] for at in [sorted(by)[i] for i in sorted(rng.choice(len(by), min(n, len(by)), False))]]
+            slow = drawn
         for i, s in enumerate(slow):
             s.update(role="slow", mate=i)
             near = sorted((abs(when(u["recording"]) - when(s["recording"])), abs(u["loud"] - s["loud"]), j) for j, u in enumerate(usual)
