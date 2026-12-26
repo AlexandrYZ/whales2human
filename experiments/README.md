@@ -56621,6 +56621,8 @@ python3 recount-years.py
 
 `score` is the planned one. Expect "these strangers +0.004, widened -0.026 to +0.037" and "NOT THE MAIN CAUSE" ([output](place-hour/score-years.txt)). What follows "no vote" had none. `after-years.py` came after the score ([output](place-hour/after-years.txt)), and so did `recount-years.py`, which reads [`whale-minutes`](../tools/whale-minutes.md) instead ([output](place-hour/recount-years.txt)). `python3 years.py worlds 200` makes the whales with a habit, four minutes ([output](place-hour/worlds-years.txt)). `figure-years.py` draws the picture and needs matplotlib.
 
+**Four other places**, bearings only, [plan](place-hour/plan-elsewhere.md): `python3 elsewhere.py score`, one minute. Expect +0.051 and "UNDECIDED", +0.005 and "NOT THE MAIN CAUSE" ([output](place-hour/score-elsewhere.txt)). `count` and `worlds 60` belong to the plan (four minutes, [output](place-hour/worlds-elsewhere.txt)), `after-elsewhere.py` came after the score ([output](place-hour/after-elsewhere.txt)).
+
 [`ways.csv`](place-hour/ways.csv) has one row for each whale and recording: velocity towards east and north in m/s, its variances and covariance, compass bearing from the recorder, and which other whales are surely different ones. `python3 years.py table WINDOWS.csv.gz` makes it from the windows of [#3166](https://github.com/DenisSergeevitch/whales2human/pull/3166).
 
 ## Spoken ships

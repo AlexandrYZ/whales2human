@@ -1,6 +1,6 @@
 # Is the shared course only a habit of the place at that hour? Undecided at 24 recorders
 
-> **At Blake Escarpment the question is answered since 26 December 2026.** With north from passing ships whales of different years can be compared, and they do [not go one way at the same hour or tide](../../discoveries/way-of-the-place.md). This page is about 24 recorders elsewhere, where it stays undecided.
+> **At Blake Escarpment the question is answered since 26 December 2026.** With north from passing ships whales of different years can be compared, and they do [not go one way at the same hour or tide](../../discoveries/way-of-the-place.md). This page is about 24 recorders elsewhere, where it stays undecided. A second planned test, with whales of other years at four of these places, was [undecided too](../../discoveries/way-of-the-place.md#four-other-places): +0.051 (−0.041 to 0.150).
 
 **Question.** @solucas1 [found](../../discoveries/accepted-again.md#is-it-only-the-hour) that at Blake Escarpment whales of other days, heard at the same hour of the clock, swim nearly as alike as two whales of one recording. Two days held most of that weight. We asked the same of 24 recorders elsewhere that ran for months: inside the Gulf of Maine and at four sites between Virginia and Florida.
 

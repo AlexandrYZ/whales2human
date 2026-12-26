@@ -42,6 +42,20 @@ The daily tides were [left open](../theories/failed/tide-carries-whales.md) by o
 - **Other choices:** half an hour, two or three hours around the time of day, only recordings with two whales or more, direction without speed, dates within 45 days round the year, without the heaviest encounter, two years at a time. All between −0.003 and +0.018, and all intervals include 0.
 - **A usual way of a year** is not seen either. The mean velocity of each year is within 0.1 m/s of nothing, with intervals of about 0.2 to 0.3 m/s to each side.
 
+## Four other places
+
+@lemonleks found north for 13 more deployments, so the same can be asked further north and south. Here only bearings are known, no distances, and the tracks are [theirs](../tools/whale-minutes.md). The score is 1 if whales always go the same way and 0 for no relation. Two whales of one recording scored +0.25 in our earlier tests there. The [plan](../experiments/place-hour/plan-elsewhere.md) was public as `427a5c14943`, seconds before the score.
+
+| Planned, whales of other years | Score | Widened 95% | By the rule |
+| --- | ---: | ---: | --- |
+| Hatteras, Virginia, Jacksonville and Wilmington together, same hour | +0.051 | −0.041 to 0.150 | **undecided** |
+| **Cape Hatteras alone, any hour** | **+0.005** | −0.049 to 0.116 | **not the main cause** |
+
+- **The second line is about the Gulf Stream.** It runs along the edge there and was the [strongest rival](shared-course-hatteras.md#tried-to-break-it) of the shared course at Hatteras. A current that is the same every year would carry whales of all years one way, and they do not go one way.
+- **It passed by little.** The limit was 0.125. Without the heaviest encounter the upper end is 0.130, and by the rule that would be undecided. In made-up whales a steady current that makes *half* of the common way is wrongly called "not the main cause" in 17% of 60 worlds, one that makes all of it in none.
+- **Not touched:** a current that stays for hours or days, such as an eddy of the Gulf Stream. This remains the strongest rival at Hatteras. A current straight towards or away from the recorder makes no drift and would be missed too, but whales were heard to the east and to the south.
+- The same program sees whales of one stay as alike: +0.62 (0.47 to 0.78) up to 0.6 hours apart at the four places, +0.38 (0.20 to 0.58) up to 1.6 hours, then nothing clear. These can be the same whales again. All looks: [planned](../experiments/place-hour/score-elsewhere.txt), [after the score](../experiments/place-hour/after-elsewhere.txt).
+
 ## What is left
 
 Something that changes within hours and is common to whales kilometres apart: food that moves, a way agreed on before the dive, or whales that mind each other. [Water alone and a fixed line of the sea floor](https://github.com/DenisSergeevitch/whales2human/pull/3173) and [a recorder that turns](https://github.com/DenisSergeevitch/whales2human/pull/3166) were looked at too and do not make it.
@@ -49,14 +63,14 @@ Something that changes within hours and is common to whales kilometres apart: fo
 ## What it does not show
 
 - **That whales listen to each other.** One rival is gone, others stay.
-- **Another place.** At [24 recorders elsewhere](../experiments/place-hour/README.md) the question stays undecided, and inside the Gulf of Maine one side result speaks for a habit.
+- **A habit of the hour at other places.** It stays undecided at four of them, [as in our first test](../experiments/place-hour/README.md), and inside the Gulf of Maine one side result speaks for a habit.
 - **A habit that lasts for a few days.** One of some weeks would show in the row "same year, 3 to 30 days", but that row allows up to a third.
 - Tides inside the ocean that lose their phase within days would escape as well.
 
 ## Next test
 
-The same comparison at Cape Hatteras, where four deployments have a north, once there are enough encounters with two whales. And a partner that changes its way while the other is at the surface: that would part an old agreement from listening.
+Currents measured at Hatteras in 2018, to tell a current of some days from swimming. And a partner that changes its way while the other is at the surface: that would part an old agreement from listening.
 
 ## Replay
 
-From tables, no sound, five minutes: [commands](../experiments/README.md#whales-of-other-years-at-the-same-hour). Sources: [SADEON](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), our tracks of four deployments. North from [#3158](https://github.com/DenisSergeevitch/whales2human/pull/3158), ship positions from Marine Cadastre (NOAA, BOEM). The lander of 2018-2019 fell over on 3 October 2019. Later recordings are left out.
+From tables, no sound, ten minutes: [commands](../experiments/README.md#whales-of-other-years-at-the-same-hour). Sources: [SADEON](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), our tracks of four deployments. North from [#3158](https://github.com/DenisSergeevitch/whales2human/pull/3158), ship positions from Marine Cadastre (NOAA, BOEM). The lander of 2018-2019 fell over on 3 October 2019. Later recordings are left out.
