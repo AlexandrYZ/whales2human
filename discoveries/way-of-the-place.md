@@ -71,7 +71,7 @@ Something that changes within hours and is common to whales kilometres apart: fo
 
 - **That whales listen to each other.** One rival is gone, others stay.
 - **A habit of the hour at other places.** It stays undecided at four of them, [as in our first test](../experiments/place-hour/README.md), and inside the Gulf of Maine one side result speaks for a habit.
-- **A habit that lasts for a few days.** One of some weeks would show in the row "same year, 3 to 30 days", but that row allows up to a third.
+- **A habit that lasts for a few days.** One of some weeks would show in the row "same year, 3 to 30 days", but that row allows up to a third. @solucas1 [asked](https://github.com/DenisSergeevitch/whales2human/pull/3007#issuecomment-8093366732) for days 3 to 15 apart, the question of their own test. There is no sign of a likeness, −0.01 (−0.18 to 0.12) over all seasons, but in 2019-2020, the season of their test, it is +0.02 (−0.16 to 0.30) beside +0.14. That decides nothing ([output](../experiments/place-hour/near-days.txt), after the score, the numbers are theirs and ours).
 - Tides inside the ocean that lose their phase within days would escape as well.
 
 ## Next test

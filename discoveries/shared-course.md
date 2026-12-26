@@ -13,7 +13,7 @@ A seafloor lander with four hydrophones hears where each click comes from. The d
 on the same side of the lander, swimming the same way, drift the same way round. Two whales on opposite sides drift opposite ways round. A turning lander would
 move all whales the same way round, so it cannot copy this pattern. A tilting one could, but it would have to tilt by about 2 degrees a minute ([corrected in #2725](accepted-again.md#two-sentences-we-correct)).
 
-> **Checked from the sound in [#2725](https://github.com/DenisSergeevitch/whales2human/pull/2725).** New tracks by separate code give +0.29 (0.17 to 0.43, or 0.10 to 0.49 when widened for a few heavy days) on a scale where 1 is always the same way, the published ones +0.33, and +0.21 on the same 26 days. It stayed undecided there whether this is more than whales of other days share at the same hour. [Whales of other years](way-of-the-place.md) say that it is. [Accepted findings, checked again](accepted-again.md).
+> **Checked from the sound in [#2725](https://github.com/DenisSergeevitch/whales2human/pull/2725).** New tracks by separate code give +0.29 (0.17 to 0.43, or 0.10 to 0.49 when widened for a few heavy days) on a scale where 1 is always the same way, the published ones +0.33, and +0.21 on the same 26 days. It stayed undecided there whether this is more than whales of other days share at the same hour. [Whales of other years](way-of-the-place.md) say that it is more than a habit that is the same every year. Days 3 to 15 apart stay undecided. [Accepted findings, checked again](accepted-again.md).
 
 ![Whales on one side of the lander drift the same way and on opposite sides opposite ways. The effect fades within hours.](../experiments/adeon/heading.png)
 
