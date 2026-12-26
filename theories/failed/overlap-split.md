@@ -44,7 +44,7 @@ A pair is **interleaved** if the later row starts after the first click and befo
 
 Leaving out any one test group, R1 − R0 ranges from −1.6 to 0.0 points; it never turns positive. Without CETI23-221 to 225, one run of five files holding 535 of the 925 test rows, the difference is 0.0. Leaving out any one group, the audio difference ranges from +73 to +82 points.
 
-**Dates.** The sheets carry no dates, but 12 of the 33 recordings are dated in March 2023 ([table](../../experiments/reply-profile-plan.md#scope-and-prior-information), from [S120](../../SOURCES.md#s120-dominica-pulse-intervals)). Two days are in both halves: 4 March (109 development, 116 test) and 10 March (192 development, 184 test). Two test groups share 13 March (205 in one, 221 and 225 in the other); together these groups hold 708 of the 925 test rows. The plan treated all groups as separate. Post hoc, with shared days joined:
+**Dates.** The sheets carry no dates, but 12 of the 33 recordings are dated in March 2023 ([table](../../experiments/reply-profile-plan.md#scope-and-prior-information), from [S120](../../SOURCES.md#s120-dominica-pulse-intervals)). At least two days, probably three, are in both halves. Documented are 4 March (109 development, 116 test) and 10 March (192 development, 184 test). Two test groups share 13 March (205 in one, 221 and 225 in the other); together these groups hold 708 of the 925 test rows. The plan treated all groups as separate. Post hoc, with documented days joined:
 
 | | Difference | 95% interval |
 | --- | ---: | ---: |
@@ -54,8 +54,17 @@ Leaving out any one test group, R1 − R0 ranges from −1.6 to 0.0 points; it n
 | (B) as planned, 18 groups | +79.6 | +64.2 to +84.9 |
 | (B) 14 day blocks | +79.6 | +60.0 to +84.8 |
 
-The planned rows use the plan's 2,000 draws, the others 20,000. The 14 blocks also join file numbers up to 5 apart, as other pages here do.
-Tuning without the development groups on shared days picks the same three constants. No verdict changes. In the last row of (A) the tracker is worse than the gap threshold, on 6 blocks. CETI22-027's header gives 9 July 2022. The other 20 files have no documented date, so more days may be shared.
+The planned rows use the plan's 2,000 draws, the others 20,000. The 14 blocks also join file numbers up to 5 apart, as other pages here do. CETI22-027's header gives 9 July 2022. The other 20 files have no documented date.
+
+**By file number the third day is 13 March.** The numbers rise with the 12 known dates. Development files 213 and 213b (34 rows) lie between 205 and 221, both of 13 March, as [T-1056](../current/remote-shortage.md) and [seven ceiling](../current/seven-ceiling.md) already inferred. Test files 205 and 221 to 225 hold 546 of the 925 test rows. By the same argument development files 093 and 093b lie on 2 or 3 March, the days of test files 086 and 104, which would make a fourth. No record confirms either. Post hoc, for (A):
+
+| Development groups left out of tuning | Constants g, r, C | R1 against R0 of 925 | Difference, documented days joined |
+| --- | --- | ---: | ---: |
+| 109 and 190, 192 (documented) | 0.55, 3, 0.6 | 434 against 444 | −1.1 (−5.9 to +1.2) |
+| also 213, 213b | 0.55, **4**, 0.6 | 421 against 444 | −2.5 (−4.3 to −1.3) |
+| also 093, 093b | **0.50**, **6**, 0.6 | 420 against 451 | −3.4 (−5.2 to 0.0) |
+
+The choice of r is fragile: without 213 it rests on one row (71 against 70 of 175). If instead the planned constants are kept and the test files of 4, 10 and 13 March are left out, both rules reproduce 163 of 351 rows: 0.0 (−10.0 to +1.7). Also without 086 and 104 the tracker has 158 against 155 of 336: +0.9 (−4.0 to +2.1), on 4 blocks. (A) fails in every reading: the differences run from −3.4 to +0.9 points, and no interval lies above 0. (B) with 213 joined to 13 March is +79.6 (+57.8 to +84.7) on 13 blocks.
 
 ## What the tracker does
 
@@ -101,7 +110,7 @@ The audio does not separate 14 of the 190 distinct pairs that pass the first ech
 - **Audio support is not identity.** The Haifa annotation team may have used loudness to split interleaved clicks. If so, separation by level is partly built in. A separated pair is consistent with two sources. It is not proven to be two whales, and an unseparated pair is not proven to be one ([T-2524](../current/second-voice.md)).
 - **Merges.** 24 of 191 single rows look like two strictly alternating calls. A drift within a row can hide or mimic a merge, and merges in any other order are not tested.
 - **Drops** of whole calls are not measured here. See [#1592](https://github.com/DenisSergeevitch/whales2human/pull/1592) and [T-1647](../current/missing-codas.md).
-- **Reuse.** One population, and recordings that many pages have used: T02, T-126, T-1056, T-1068, [#1058](https://github.com/DenisSergeevitch/whales2human/pull/1058), [#1178](https://github.com/DenisSergeevitch/whales2human/pull/1178), [#1592](https://github.com/DenisSergeevitch/whales2human/pull/1592), [#1941](https://github.com/DenisSergeevitch/whales2human/pull/1941) and the pages [above](#what-was-already-known). Held-out means file groups not used to tune these rules. Two of their days were used for tuning.
+- **Reuse.** One population, and recordings that many pages have used: T02, T-126, T-1056, T-1068, [#1058](https://github.com/DenisSergeevitch/whales2human/pull/1058), [#1178](https://github.com/DenisSergeevitch/whales2human/pull/1178), [#1592](https://github.com/DenisSergeevitch/whales2human/pull/1592), [#1941](https://github.com/DenisSergeevitch/whales2human/pull/1941) and the pages [above](#what-was-already-known). Held-out means file groups not used to tune these rules. At least two of their days, probably three, were used for tuning.
 - **The score is agreement with the published rows,** which are detector output checked by hand (Gubnitsky et al. 2025), not ground truth. The 7-click ceiling of the sheets ([#1941](https://github.com/DenisSergeevitch/whales2human/pull/1941)) also caps what any rule can reproduce.
 - **History of the scorer.** `split.py` was first committed in `70b36ae80`, after (A) had been printed and before any audio was scored, with the stereo handling and the 348-pair option added. The version that first printed (A) was not kept. The order of the runs rests on our word.
 - **The recount** repeats the planned rules, so it checks the program and not the design. It does not cover the post hoc checks.
@@ -115,12 +124,12 @@ The splitting question needs a reference that is not level: two hydrophones far 
 A second reviewer reran everything and checked it with separate code. All planned numbers held. These statements of the first version did not:
 
 - It left T-2163 and the other pages above out of the earlier work and said that @alitsvin had split only single clicks out of a coda. The plan still says that none of the studies it lists split interleaved rows, which is true of its list and wrong as a picture of the field.
-- It said the dates were unknown. Twelve are known, and two days are in both halves. The plan still says so.
+- It said the dates were unknown. Twelve are known, and at least two days, probably three, are in both halves. The plan still says so. A first correction named only the two documented days and said that tuning without them keeps the constants. Without 213 as well, r becomes 4.
 - The title said "level and spectrum agree". Only 83 of 178 pairs separate on both.
 - It gave +80 points as the audio evidence, against a control that cancels drift, and read the control's low rate as no sign of merged rows.
 - It explained the tracker's failure by pairs "mostly" of the same rhythm and said timing alone does not decide the split. The counts above do not support the first, and the second was never tested.
 - It called the stereo channels copies of one hydrophone as a fact, and only 7 pairs echo-like by a screen that needs equal click counts.
-- It printed two start times and eight gaps from the sheets as an example. They are removed, because the source is link only.
+- It printed a few click times from the sheets as an example. They are removed, because the source is link only.
 - `score.txt` was put together by hand from the printed output. It is now written by [replay.sh](../../experiments/hear-overlap-split/replay.sh), and every number in it is the same.
 
 ## Related open work

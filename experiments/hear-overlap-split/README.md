@@ -17,7 +17,7 @@ python3 -I experiments/hear-overlap-split/recount.py "$D"          # separately 
 python3 -I experiments/hear-overlap-split/posthoc.py "$D"          # post hoc: duplicate rows, echo-like pairs
 python3 -I experiments/hear-overlap-split/stereo027.py "$D"        # post hoc: channel delay on CETI22-027
 python3 -I experiments/hear-overlap-split/posthoc_review.py "$D"   # post hoc, first review: wider grid, exclusions, size-matched chance
-python3 -I experiments/hear-overlap-split/posthoc_controls.py "$D" # post hoc, second review: known days, features, harder controls, tracker, echoes, stereo lag
+python3 -I experiments/hear-overlap-split/posthoc_controls.py "$D" # post hoc, later reviews: known and inferred days, features, harder controls, tracker, echoes, stereo lag
 ```
 
 Key lines: `(A) test recall R1 - R0 = -0.0108  95% group bootstrap [-0.0276, +0.0121]` → FAIL; `(B) share difference +0.7957  95% group bootstrap [+0.6422, +0.8490]` → PASS. In the last script, `(B) pair click order, numbers up to 5 apart + known days: +0.6791 [+0.5653, +0.7065]`.

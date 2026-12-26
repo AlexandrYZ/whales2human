@@ -218,8 +218,20 @@ $ python3 -I experiments/hear-overlap-split/posthoc_controls.py <S62R folder>
    (A) known days joined: R0 444 R1 434 of 925; -0.0108 [-0.0588, +0.0120] over 8 blocks
    (A) numbers up to 5 apart + known days: R0 444 R1 434 of 925; -0.0108 [-0.0526, +0.0119] over 7 blocks
    (A) known days joined, test groups on a dev day left out: R0 430 R1 418 of 897; -0.0134 [-0.1000, -0.0023] over 6 blocks
-   constants tuned without the dev groups on a test day (12 files): g 0.55 r 3 C 0.6
+   tuned without the dev groups on a documented test day (109, 190, 192)
+      12 files, 209 rows: g 0.55 r 3 C 0.6; listed rows reproduced by the tracker at C 0.6: r 2 65, r 3 84, r 4 83, r 6 80
    (A) those constants, known days joined: R0 444 R1 434 of 925; -0.0108 [-0.0588, +0.0120] over 8 blocks
+   file numbers rise with the 12 known dates: True
+   tuned also without 213 and 213b (13 March by number)
+      10 files, 175 rows: g 0.55 r 4 C 0.6; listed rows reproduced by the tracker at C 0.6: r 2 52, r 3 70, r 4 71, r 6 70
+   (A) those constants, plan groups: R0 444 R1 421 of 925; -0.0249 [-0.0374, -0.0082] over 9 blocks
+   (A) those constants, known days joined: R0 444 R1 421 of 925; -0.0249 [-0.0429, -0.0128] over 8 blocks
+   tuned also without 093 and 093b (2 or 3 March by number)
+      8 files, 159 rows: g 0.5 r 6 C 0.6; listed rows reproduced by the tracker at C 0.6: r 2 40, r 3 57, r 4 58, r 6 59
+   (A) those constants, plan groups: R0 451 R1 420 of 925; -0.0335 [-0.0462, -0.0034] over 9 blocks
+   (A) those constants, known days joined: R0 451 R1 420 of 925; -0.0335 [-0.0516, +0.0000] over 8 blocks
+   (A) planned constants, without test files of 4, 10 and 13 March (181 and 222 to 224 by number): R0 163 R1 163 of 351; +0.0000 [-0.1000, +0.0169] over 6 blocks
+   (A) planned constants, also without 086 and 104: R0 155 R1 158 of 336; +0.0089 [-0.0400, +0.0213] over 4 blocks
 2-3. separated at 0.8, by feature
    interleaved pairs [178]: level 136 (0.764), centroid 111 (0.624), both 83 (0.466), either 164 (0.921)
    pairs separated by centroid only 28, by level only 53
@@ -231,9 +243,11 @@ $ python3 -I experiments/hear-overlap-split/posthoc_controls.py <S62R folder>
    (B) odd/even, plan groups: +0.7957 [+0.6433, +0.8500] over 18 blocks
    (B) odd/even, known days joined: +0.7957 [+0.6023, +0.8489] over 15 blocks
    (B) odd/even, numbers up to 5 apart + known days: +0.7957 [+0.5996, +0.8478] over 14 blocks
+   (B) odd/even, the same with 213 on 13 March: +0.7957 [+0.5782, +0.8470] over 13 blocks
    (B) first/second half, numbers up to 5 apart + known days: +0.3978 [+0.3284, +0.5088] over 14 blocks
    (B) pair click order, plan groups: +0.6791 [+0.6104, +0.7067] over 18 blocks
    (B) pair click order, numbers up to 5 apart + known days: +0.6791 [+0.5653, +0.7065] over 14 blocks
+   (B) pair click order, the same with 213 on 13 March: +0.6791 [+0.5615, +0.7126] over 13 blocks
    (B) pair click order, pairs thinned, numbers up to 5 apart + known days: +0.6811 [+0.5868, +0.7056] over 14 blocks
    (B) pair click order, centroid alone, numbers up to 5 apart + known days: +0.4909 [+0.2030, +0.5551] over 14 blocks
    chance that a click of the later row comes after one of the earlier row: median 0.80; below 0.6 in 36 pairs, 30 of them separated

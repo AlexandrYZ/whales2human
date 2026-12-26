@@ -3,6 +3,8 @@
 Nothing here changes a planned rule, constant or verdict. split.py is loaded for its sheet reader, rules and AUC.
 1. Dates. 12 of the 33 recordings are dated in experiments/reply-profile-plan.md (names and dates from S120).
    Resample blocks that keep known shared days together, and tune without the days that dev shares with test.
+   File numbers rise with the known dates. If that holds for the undated files too, 213 (dev) lies on 13 March, between
+   205 and 221, and 093 (dev) on 2 or 3 March, between 086 and 104 (both test). Repeat both steps under that reading.
 2. Which feature separates the pairs: level, centroid, both or either.
 3. Harder controls on single rows of 6+ usable clicks, same features and same 0.8 rule:
    first half against second half; the click order of a random eligible pair laid on the row (200 draws per row);
@@ -99,19 +101,41 @@ reportA('numbers up to 5 apart + known days', test, by5)
 devdays = {by3[n] for n in dev}
 reportA('known days joined, test groups on a dev day left out', [n for n in test if by3[n] not in devdays], by3)
 testdays = {by3[n] for n in test}
+
+
+def tune(names):
+    def hits(rule):
+        return sum(sum(ns['score'](rule(data[n]['t']), data[n]['rs'])[0]) for n in names)
+    g = max(np.round(np.arange(0.10, 1.5001, 0.05), 2), key=lambda q: (hits(lambda t: ns['rule_gap'](t, q)), -q))
+    r, C = max(((r, C) for r in (1.5, 2, 3, 4, 6) for C in (0.6, 0.8, 1.0, 1.2, 1.5)),
+               key=lambda q: (hits(lambda t: ns['rule_track'](t, *q)), -q[0], -q[1]))
+    rows = sum(len(data[n]['rows']) for n in names)
+    print(f'      {len(names)} files, {rows} rows: g {g} r {r} C {C}; listed rows reproduced by the tracker at C 0.6: '
+          + ', '.join(f'r {q} {hits(lambda t: ns["rule_track"](t, q, 0.6))}' for q in (2, 3, 4, 6)))
+    return g, r, C
+
+
+print('   tuned without the dev groups on a documented test day (109, 190, 192)')
 clean = [n for n in dev if by3[n] not in testdays]
-
-
-def recall(rule):
-    h = [x for n in clean for x in ns['score'](rule(data[n]['t']), data[n]['rs'])[0]]
-    return sum(h) / len(h)
-
-
-g = max(np.round(np.arange(0.10, 1.5001, 0.05), 2), key=lambda q: (round(recall(lambda t: ns['rule_gap'](t, q)), 12), -q))
-r, C = max(((r, C) for r in (1.5, 2, 3, 4, 6) for C in (0.6, 0.8, 1.0, 1.2, 1.5)),
-           key=lambda q: (round(recall(lambda t: ns['rule_track'](t, *q)), 12), -q[0], -q[1]))
-print(f'   constants tuned without the dev groups on a test day ({len(clean)} files): g {g} r {r} C {C}')
-reportA('those constants, known days joined', test, by3, g, r, C)
+reportA('those constants, known days joined', test, by3, *tune(clean))
+rising = [DAY[k] for k in sorted(DAY)]
+print(f'   file numbers rise with the {len(rising)} known dates: {rising == sorted(rising)}')
+print('   tuned also without 213 and 213b (13 March by number)')
+clean = [n for n in clean if number(n) != 213]
+k213 = tune(clean)
+reportA('those constants, plan groups', test, gid, *k213)
+reportA('those constants, known days joined', test, by3, *k213)
+print('   tuned also without 093 and 093b (2 or 3 March by number)')
+k093 = tune([n for n in clean if number(n) != 93])
+reportA('those constants, plan groups', test, gid, *k093)
+reportA('those constants, known days joined', test, by3, *k093)
+late = [n for n in test if DAY.get(number(n)) not in (4, 10, 13) and number(n) not in (181, 222, 223, 224)]
+reportA('planned constants, without test files of 4, 10 and 13 March (181 and 222 to 224 by number)', late, by3)
+reportA('planned constants, also without 086 and 104', [n for n in late if number(n) not in (86, 104)], by3)
+by5n = dict(by5)
+for n in files:
+    if number(n) == 213:
+        by5n[n] = by5['CETI23-221']
 
 # ---------------- features, as in split.py
 sos = butter(4, [2000, 24000], btype='bandpass', fs=96000, output='sos')
@@ -229,9 +253,11 @@ def reportB(label, hits, ctl, lab, col=3):
 reportB('odd/even, plan groups', hp, he, gid)
 reportB('odd/even, known days joined', hp, he, by3)
 reportB('odd/even, numbers up to 5 apart + known days', hp, he, by5)
+reportB('odd/even, the same with 213 on 13 March', hp, he, by5n)
 reportB('first/second half, numbers up to 5 apart + known days', hp, hh, by5)
 reportB('pair click order, plan groups', hp, ho, gid)
 reportB('pair click order, numbers up to 5 apart + known days', hp, ho, by5)
+reportB('pair click order, the same with 213 on 13 March', hp, ho, by5n)
 reportB('pair click order, pairs thinned, numbers up to 5 apart + known days', ht, ho, by5)
 reportB('pair click order, centroid alone, numbers up to 5 apart + known days', hp, ho, by5, 1)
 ta = np.array([auc(X[~m, 0], X[m, 0]) for _, X, m, _, _ in P]); he_ = np.array([h[3] for h in hp])
