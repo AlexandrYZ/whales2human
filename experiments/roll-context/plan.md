@@ -43,3 +43,16 @@ later ones (from last click) or only wearer marks throughout. Report
 the largest group's influence and identify the 31 March comparator
 and competing lines. No inference of silence. Independently enumerate
 neighbors and recompute contrasts. Run python -I experiments/roll-context/audit.py S19A.csv S06.
+
+## Coverage bound after scoring
+
+The full span left three unpaired rows, and the prior side alone
+also left no comparison. Preserve these outcomes. For design only,
+compute the supremum of the interval clear of other recorded codas
+that could preserve both arms on four dates. Use prior-only and
+symmetric lengths measured from the first and last clicks respectively.
+For each row use the closest edge of any other interval on the
+recorder. An open end of the list gives infinite annotation clearance,
+not verified coverage. Take the maximum per arm, minimum across arms,
+maximum across strata per date, fourth greatest across dates. Check
+by enumerating pairs. Do not rescore movement at these lengths.
