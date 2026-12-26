@@ -24,3 +24,7 @@ After checking the five-second margin, we [specified a sensitivity check](id-ban
 python3 -IB experiments/id_bandnull_wearer.py /path/to/dswp-2014-2016-retagged-maor-2025.csv
 git diff --exit-code -- experiments/id-bandnull-wearer*.csv
 ```
+
+## Timing sensitivity
+
+[Opening marks](id-bandcopy-wearermarks.md) · Four of 99 potential openings carry a timing warning at five seconds. Excluding them preserves the same three mixed groups and the same two at all margins.

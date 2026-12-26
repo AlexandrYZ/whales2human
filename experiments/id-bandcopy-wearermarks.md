@@ -2,7 +2,7 @@
 
 [Plan and additional check](id-bandcopy-wearermarks-plan.md) · [Code](id_bandcopy_wearermarks.py) · [Summary](id-bandcopy-wearermarks-summary.csv) · [Groups](id-bandcopy-wearermarks-groups.csv)
 
-The [T-3161](https://github.com/alitsvin/whales2human/blob/7b2f0f6ed4421e7a68602a02960fcaa1808063bb/experiments/id-bandnull-wearer.md) inventory reproduces at all three clock margins. The [T-3171 list](https://github.com/sergey-nechaev/whales2human/blob/known-faults/tools/known-faults.csv) prompted two checks of the first four marks, after the inventory was known. Neither changes which REC groups contain both focal flags.
+The [T-3161](https://github.com/alitsvin/whales2human/blob/7b2f0f6ed4421e7a68602a02960fcaa1808063bb/experiments/id-bandnull-wearer.md) inventory reproduces at all three clock margins. The [T-3171 list](https://github.com/sergey-nechaev/whales2human/blob/1da103e58070ca0a30b6a236ff4339d233e2bbac/tools/known-faults.csv) prompted two checks of the first four marks, after the inventory was known. Neither changes which REC groups contain both focal flags.
 
 | Clock margin | Original joined in mixed groups | Drop other-row coincidences | Drop tiny gaps | Drop either | Both flags after both screens |
 |---|---:|---:|---:|---:|---:|
@@ -16,6 +16,5 @@ The second check was specified after seeing the collision counts and an unusuall
 
 After both screens 54 zero and 41 positive flags remain at five seconds. Groups 7071 and 7223 still have both flags at all margins. These are potential opening counts on one tag, before acoustic quality checks. No documented 061c coda counterpart, identity decision or independent emitter evidence is added. The original counts of catalogue coverage remain valid.
 
-For [T-3124](https://github.com/DenisSergeevitch/whales2human/pull/3124), none of the ten T-2127 flagged DominicaCodas keys is a five-click row. Dual credit was the subject of that audit. Its timing links already use the T-3074 ledger, and no movement-clock to coda join enters the one-view refits. No change to those estimates is justified by these entries.
 
 Use the original Assayag et al. S19A table from the Dominica Sperm Whale Project and the T-1632 deployment bounds at local Git revision 134c8a46e. The script checks their hashes and reads no audio. Run `python3 -IB experiments/id_bandcopy_wearermarks.py ../inputs/S19A/retagged.csv`.
