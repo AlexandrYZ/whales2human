@@ -255,8 +255,16 @@ def main():
             parent.append([rec, rows[i - 2][1], rows[i - 1][1], rows[i][1], outside])
             if outside:
                 meta = {"rec": rec, "date": GROUPS[rec[:6]]}
-                strict.append(meta | followup(i, rows, clicks, frequency, direct))
+                primary = followup(i, rows, clicks, frequency, direct)
+                strict.append(meta | primary)
                 relaxed.append(meta | followup(i, rows, clicks, frequency, filled))
+
+                cutoff = rows[i][3][-1]
+                visible = [row for row in rows if row[0] <= cutoff]
+                replay = followup(i, visible, [(t, line) for t, line in clicks if t <= cutoff],
+                                  Counter(row[0] for row in visible), direct[:len(visible)])
+                for decision in ("forecast", "clock", "scaled"):
+                    compare(primary[decision], replay[decision], f"{rec}/{rows[i][1]}/{decision}")
     if (len(parent), len(strict)) != (188, 77):
         raise AssertionError(f"Parent counts disagree: {len(parent)}, {len(strict)}")
     disjoint = []
