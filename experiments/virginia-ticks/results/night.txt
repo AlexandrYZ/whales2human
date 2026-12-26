@@ -1,0 +1,4 @@
+slow: 84.8% of 788 trains with the sun below the horizon, 76.5% with the sun more than 6 degrees below
+usual: 58.7% of 2891 trains with the sun below the horizon, 55.6% with the sun more than 6 degrees below
+all 8433 recordings from March to July: 59.8% with the sun below the horizon
+slow trains per 100 recordings of March to July by hour UTC: 0:5 1:7 2:10 3:13 4:18 5:16 6:20 7:20 8:10 9:14 10:19 11:5 12:4 13:5 14:0 15:0 16:1 17:0 18:1 19:0 20:0 21:1 22:2 23:6

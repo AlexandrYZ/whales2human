@@ -4,9 +4,13 @@
   after.py shape CLICKS OUT SOUND SET[,SET]    mean click and the sound after it, for every train of a set, OUT/shapes-SET[,SET].pkl
   after.py read OUT                            shape, direction and later sound (not planned)
   after.py echo OUT                            where the echo from the surface stands (not planned)
+  after.py night OUT                           share of trains between sunset and sunrise (not planned)
   after.py fresh OUT                           amendment 5: the loudest unopened slow train of each day, OUT/fresh.csv
   after.py floor OUT SET[,SET]                 amendment 5, test D: does the echo come where a caller on the floor would have it?"""
 import collections
+import csv
+import datetime
+import gzip
 import pathlib
 import pickle
 import sys
@@ -78,6 +82,19 @@ def stacked(out):
             print(f"{n} {name}, {len(x)} trains, twice the depth {2000 * depth / 1500:.0f} ms: greatest pieces of 5 ms at " + ", ".join(f"{at[i]:.0f} ms ({(b[i] - m) / s:.1f} scatters, {10 * np.log10(max(b[i], 1e-9)):.0f} dB)" for i in top))
 
 
+def night(out):
+    """Height of the sun in the middle of each recording at 37.2 N, 74.5 W, to about half a degree"""
+    rows = ticks.read(pathlib.Path(out) / "virginia-all.csv"); lat = np.radians(37.2)
+    def sun(rec):
+        t = datetime.datetime.strptime(rec, "%Y%m%dT%H%M%SZ") + datetime.timedelta(minutes=4); n = (t - datetime.datetime(2000, 1, 1, 12)).total_seconds() / 86400; g = np.radians(357.528 + 0.9856003 * n); l = np.radians(280.46 + 0.9856474 * n) + np.radians(1.915 * np.sin(g) + 0.02 * np.sin(2 * g))
+        e = np.radians(23.439); ra = np.arctan2(np.cos(e) * np.sin(l), np.cos(l)); dec = np.arcsin(np.sin(e) * np.sin(l)); hour = np.radians((280.46062 + 360.98564737 * n - 74.5) % 360) - ra; return np.degrees(np.arcsin(np.sin(lat) * np.sin(dec) + np.cos(lat) * np.cos(dec) * np.cos(hour)))
+    for name, low, high in (("slow", *ticks.SLOW), ("usual", *ticks.USUAL)):
+        h = np.array([sun(r["recording"]) for r in rows if low <= r["interval"] < high]); print(f"{name}: {np.mean(h < -0.8):.1%} of {len(h)} trains with the sun below the horizon, {np.mean(h < -6):.1%} with the sun more than 6 degrees below")
+    every = [r["recording"] for n in ticks.SETS["virginia"] for r in csv.DictReader(gzip.open(ticks.MINUTES / f"recordings/{n}.csv.gz", "rt")) if "03" <= r["recording"][4:6] <= "07"]; low = np.array([sun(r) < -0.8 for r in every]); hour = np.array([int(r[9:11]) for r in every])
+    print(f"all {len(every)} recordings from March to July: {low.mean():.1%} with the sun below the horizon")
+    slow = collections.Counter(int(r["recording"][9:11]) for r in rows if ticks.SLOW[0] <= r["interval"] < ticks.SLOW[1]); print("slow trains per 100 recordings of March to July by hour UTC:", " ".join(f"{h}:{100 * slow[h] / max((hour == h).sum(), 1):.0f}" for h in range(24)))
+
+
 LOUD, PIECE, SPAN, RUN, AWAY = 20.0, 5, (100, 420), 3, 40           # test D: least loudness, ms of a piece, ms searched, pieces in a row, m from the recorder
 DEPTH, SPEED = {"VAC2018-510": 212, "VAC2019-510": 257}, 1500
 
@@ -90,20 +107,23 @@ def fresh(out):
     ticks.write(out / "fresh.csv", ticks.FIELDS, [dict(r, role="slow", mate=i) for i, (_, r) in enumerate(sorted(best.items()))]); print(collections.Counter(k[0] for k in best))
 
 
+def curve(x):
+    """Sound after the click, added up over trains, running means of 15 ms and their middles in ms"""
+    at = np.arange(*SPAN, PIECE); w = np.array([1 / r["noise"] ** 2 for r in x]); w = np.minimum(w, np.median(w) * 4); f = np.average(np.clip([r["after"] for r in x], -1, 0.05), axis=0, weights=w)[3200:]
+    c = np.convolve([f[a * 16:(a + PIECE) * 16].mean() for a in at], np.ones(RUN) / RUN, "valid"); return c, at[:len(c)] + PIECE * RUN / 2
+
+
 def floor(out, sets):
-    d = pickle.load(open(pathlib.Path(out) / f"shapes-{sets}.pkl", "rb")); used = {(r["recorder"], r["recording"][:8]) for f in ("virginia", "listed") for r in ticks.read(pathlib.Path(out) / f"{f}.csv") if r["role"] != "usual"}; at = np.arange(*SPAN, PIECE); hits = []
-    def curve(x):
-        w = np.array([1 / r["noise"] ** 2 for r in x]); w = np.minimum(w, np.median(w) * 4); f = np.average(np.clip([r["after"] for r in x], -1, 0.05), axis=0, weights=w)[3200:]
-        b = np.array([f[a * 16:(a + PIECE) * 16].mean() for a in at]); return np.convolve(b, np.ones(RUN) / RUN, "valid")
+    d = pickle.load(open(pathlib.Path(out) / f"shapes-{sets}.pkl", "rb")); used = {(r["recorder"], r["recording"][:8]) for f in ("virginia", "listed") for r in ticks.read(pathlib.Path(out) / f"{f}.csv") if r["role"] != "usual"}; hits = []
     for n, h in DEPTH.items():
         x = [r for r in d if r["recorder"] == n and r["role"] == "slow" or r["recorder"] == n and r["role"] == "listed"]; x = [r for r in x if ticks.double(r)]; late, early = 2000 * h / SPEED, 1000 * (np.hypot(2 * h, AWAY) - AWAY) / SPEED
         for name, y in (("all", x), ("days not used before", [r for r in x if (r["recorder"], r["recording"][:8]) not in used])):
             if len(y) < 5: continue
-            c = curve(y); mid = at[:len(c)] + PIECE * RUN / 2; i = int(c.argmax()); s = 1.48 * np.median(abs(c - np.median(c))); inside = early <= mid[i] <= late
+            c, mid = curve(y); i = int(c.argmax()); s = 1.48 * np.median(abs(c - np.median(c))); inside = early <= mid[i] <= late
             print(f"{n}, {name}: {len(y)} double trains, {len({r['recording'][:8] for r in y})} days. Due between {early:.0f} and {late:.0f} ms, highest at {mid[i]:.1f} ms ({(c[i] - np.median(c)) / s:.1f} scatters, {10 * np.log10(c[i]):.0f} dB): {'inside' if inside else 'outside'}")
             if name == "all": hits.append(inside)
     print("TEST D:", ["NOT CONFIRMED", "ONE RECORDER ONLY", "THE CALLERS SIT CLOSE, ON OR NEAR THE FLOOR"][sum(hits)])
 
 
 if __name__ == "__main__":
-    {"shape": shapes, "read": tell, "echo": stacked, "fresh": fresh, "floor": floor}[sys.argv[1]](*sys.argv[2:])
+    {"shape": shapes, "read": tell, "echo": stacked, "night": night, "fresh": fresh, "floor": floor}[sys.argv[1]](*sys.argv[2:])
