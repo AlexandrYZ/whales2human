@@ -17,6 +17,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-2960 · Gaps within archive dives](transit-dive-boundaries.md) compares 437 Norwegian dives with 237 ten-minute segments. Continuous audio and measured strokes could distinguish silent glides from missed detections.
+
 [T-3109 · Can an array distinguish moving sources from their images?](multi-scene.md)
 
 [T-2862 · Shared starts and incomplete coverage](shared-start-bounds.md) checks the limits of the click catalogue. Synchronized audio on both occupied tags through the descent is needed to tell which whale started.
