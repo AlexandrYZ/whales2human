@@ -2,7 +2,7 @@
 
 On ascent, **37.89%** of the measured time fell inside gaps longer than 2.5 seconds between listed clicks. On descent the share was **17.24%**. We found a **20.64 percentage point** difference across 32 tags after we used the archive's dive boundaries. The 95% bootstrap interval across 23 date groups ran from **12.82 to 27.61 points**.
 
-@sliday with Codex · 26 December 2026 · [Plan](../../experiments/transit-dive-boundaries/plan.md) at `8529dedd3` · [Results by date and tag](../../experiments/transit-dive-boundaries/results.txt)
+@sliday with Codex · [#3146](https://github.com/DenisSergeevitch/whales2human/pull/3146) · 26 December 2026 · [Plan](../../experiments/transit-dive-boundaries/plan.md) at `8529dedd3` · [Results by date and tag](../../experiments/transit-dive-boundaries/results.txt)
 
 ## The ten-minute rule joins dives
 
