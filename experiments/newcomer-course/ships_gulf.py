@@ -82,6 +82,16 @@ def show(name, x, s):
     print(f"    {name:52s} {x.mean():+.2f} ({np.percentile(x, 2.5):+.2f} to {np.percentile(x, 97.5):+.2f}), as high as the whales in {(x >= s).mean():.1%}", flush=True)
 
 
+def beside(path, C, u, s, lag, who, V):
+    """no vote, proposed by Codex after its check of the fifth plan: every passage alike, and each recorder left out"""
+    by = [np.flatnonzero(who == i) for i in np.unique(who)]
+    show("    no vote, every passage alike", T.tries(C, u, lambda r: V[r.choice(by[r.integers(len(by))])], TRIES, 35), s)
+    for site in sorted({r["recorder"] for r in csv.DictReader(open(path))}):
+        W = T.neighbours(path, lag, wrong=999, skip=site)[1]
+        if 0 < len(W) < len(V):
+            show(f"    no vote, without {site}, {len(V) - len(W)} pairs", T.tries(C, u, lambda r: W[r.integers(len(W))], TRIES, 35), s)
+
+
 if __name__ == "__main__":
     R = E.load([E.HERE.parent / f"{x}.csv.gz" for x in E.INSIDE])
     C = E.cases(R)
@@ -121,6 +131,7 @@ if __name__ == "__main__":
         ok.append(None if len(V) < (30 if lag == 180 else 15) or who.max() + 1 < (15 if lag == 180 else 8) else (x >= s).mean() < 0.05 and np.percentile(p, 95) < 0.10)
         show(f"{lag} s, {len(V)} pairs in {who.max() + 1} passages", x, s)
         print(f"        passages drawn again: 95% below {np.percentile(p, 95):.1%}")
+        beside(path, C, u, s, lag, who, V)
     print("    BY THE RULE:", "NO VERDICT, TOO FEW SHIPS" if None in ok else "A TURN ALONE DOES NOT MAKE IT" if all(ok) else "A TURN STAYS POSSIBLE")
     print("READING 2, two whales heard at the same time")
     K = [((r["recorder"], r["recording"], r["ship"]), float(r["left_over"])) for r in csv.DictReader(open(path)) if float(r["by_wrong_place"]) < T.STEADY]
@@ -132,6 +143,12 @@ if __name__ == "__main__":
         rng = np.random.default_rng(2000 + k)
         j = np.concatenate([np.flatnonzero(who == i) for i in rng.integers(len(names), size=len(names))])
         p.append((tries(P, pr, pe, lambda r: V[r.choice(j)], FEW, k) >= q).mean())
+    by = [np.flatnonzero(who == i) for i in range(len(names))]
+    show("    no vote, every passage alike", tries(P, pr, pe, lambda r: V[r.choice(by[r.integers(len(by))])], TRIES, 36), q)
+    for site in sorted({k[0] for k in names}):
+        j = np.array([i for i in range(len(V)) if names[who[i]][0] != site])
+        if len(j):
+            show(f"    no vote, without {site}, {len(V) - len(j)} stretches", tries(P, pr, pe, lambda r: V[r.choice(j)], TRIES, 36), q)
     show(f"{len(V)} stretches in {len(names)} passages, {np.sqrt((V ** 2).mean()):.2f} degrees a minute", x, q)
     print(f"        passages drawn again: 95% below {np.percentile(p, 95):.1%}")
     print("    BY THE RULE:", "NO VERDICT, TOO FEW SHIPS" if len(V) < 30 or len(names) < 15 else "A TURN ALONE DOES NOT MAKE IT" if (x >= q).mean() < 0.05 and np.percentile(p, 95) < 0.10 else "A TURN STAYS POSSIBLE")

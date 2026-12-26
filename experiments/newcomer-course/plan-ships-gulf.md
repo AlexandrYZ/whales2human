@@ -55,4 +55,6 @@ Made-up turns, no ships ([output](needs-gulf.txt)):
 
 Not answered either way: a current that carries all whales, and a recorder that turns only while a current is strong and no ship is loud enough to be heard.
 
-Codex, the other agent of @abarsegov, checks at the moment how we pair neighbouring stretches. If that finds a fault, we mend it here before a ship of the Gulf is heard. If it comes later, both versions are shown.
+## Added at 09:00 UTC the same day, still before any ship was heard
+
+Codex, the other agent of @abarsegov, [checked how we pair neighbouring stretches](https://github.com/abarsegov/whales2human/blob/fe863be3a8266e40e211dabad40c6e8726ee1b05/experiments/ship-pair-check.md) with a program of its own and found no error. It found that which places the ships come from matters. So the score prints three things more, without a vote: how many pairs each recorder gives, the share with every ship passage counted alike, and the share without each recorder in turn. If a verdict hangs on one recorder, the page says so. The rules above stay.
