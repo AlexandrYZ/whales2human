@@ -54,13 +54,13 @@ This is no independent confirmation of T-2489. It is the same file, and T-2489 h
 
 The plan missed these three studies.
 
-- [T-692](../current/hinge.md) took the first four clicks when they held exactly one switch. The longest gap found the switch in 20 of 60 cases, the shortest in 23 of 60. By chance it is one in three. Our lean toward shorter gaps agrees with this, on the same recordings.
+- [T-692](../current/hinge.md) took the first four clicks when they held exactly one switch. The longest gap found the switch in 20 of 60 cases, the shortest in 23 of 60. By chance it is one in three. That test was inconclusive. It does not contradict our lean toward shorter gaps, on the same recordings.
 - Its follow-up, [#2393](../../experiments/reciprocal-spectral-gaps/README.md), compared `a->i` with `i->a` gaps. The difference fell from +0.204 to +0.011 after the usual gap at each place in the coda was removed. So the gap between `a->i` and `i->a` in our table below is not a lead.
 - [T-2489](../../experiments/galapagos-edge-labels/README.md) took codas with one odd click. A coda became all one letter after removing an end click in 33.3% of cases, and after removing an inner click in 12.8%.
 
 ## What this can miss
 
-To reach p < .01, the difference had to be larger than about 0.09 for the edges and 0.13 in ln gap (added after scoring). A true effect of that size would be missed about half of the time, and a smaller one more often.
+To reach p < .01, the difference had to be larger than about 0.09 for the edges and 0.13 in ln gap (added after scoring). A true effect of that size would be missed about half of the time, and a smaller one more often. This covers the p < .01 bar only, not the other conditions of the plan.
 
 Not tested: two whales calling at once, echoes, and a program that reads the letters differently when clicks are close together or at the start of a coda. S03 has no caller names, clans, coda types or sound files, so we cannot separate these from the way a whale makes the coda.
 

@@ -188,7 +188,6 @@ def compute_metrics(
     date_index: dict[str, int],
     n_dates: int,
 ) -> tuple[dict[str, float], dict[str, list[float | None]]]:
-    # Pooled accumulators
     sw_ln_sum = 0.0
     sw_ln_n = 0
     ns_ln_sum = 0.0
@@ -216,7 +215,6 @@ def compute_metrics(
     int_sw = 0
     int_n = 0
 
-    # Per-date accumulators
     d_sw_ln_sum = [0.0] * n_dates
     d_sw_ln_n = [0] * n_dates
     d_ns_ln_sum = [0.0] * n_dates
@@ -403,7 +401,6 @@ def bootstrap_ci(vals: list[float], n_boot: int, seed: int) -> list[float]:
 
 
 def compute_diagnostics(codas: list[dict[str, Any]]) -> dict[str, Any]:
-    # Transition direction breakdown
     trans_full: dict[str, list[float]] = defaultdict(list)
     trans_nl: dict[str, list[float]] = defaultdict(list)
     for c in codas:
@@ -426,7 +423,6 @@ def compute_diagnostics(codas: list[dict[str, Any]]) -> dict[str, Any]:
             }
         return out
 
-    # Length strata
     strata_defs = [
         ("n3", lambda n: n == 3),
         ("n4_5", lambda n: 4 <= n <= 5),
@@ -571,7 +567,6 @@ def main() -> None:
                     d_perm_sum[dk][di] += val
                     d_perm_cnt[dk][di] += 1
 
-    # Permutation summaries
     def perm_summary(obs_v: float, p_vals: list[float]) -> dict[str, float]:
         p_mean = mean(p_vals)
         adj = obs_v - p_mean
@@ -648,7 +643,6 @@ def main() -> None:
             "adj_max": max(lodo_adj),
         }
 
-    # Per-date table
     codas_by_date: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for c in codas:
         codas_by_date[c["date"]].append(c)

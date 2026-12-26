@@ -20,6 +20,8 @@ from pathlib import Path
 
 PINNED_SHA256 = "7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d"
 TOL = 1e-9
+PLAN_COMMIT = "7ca2402b9"
+MIN_GAP, MAX_GAP, COPY_TOL = 0.015, 5.0, 0.002
 
 
 def verify_sha256(path: Path) -> str:
@@ -177,7 +179,7 @@ def parse_rows(csv_path: Path) -> tuple[list[tuple], dict[str, int]]:
                 except ValueError:
                     bad = True
                     break
-                if not math.isfinite(x) or not (0.015 <= x <= 5.0):
+                if not math.isfinite(x) or not (MIN_GAP <= x <= MAX_GAP):
                     bad = True
                     break
                 gaps.append(x)
@@ -196,7 +198,7 @@ def parse_rows(csv_path: Path) -> tuple[list[tuple], dict[str, int]]:
 
             bkey = (iso_d, n_clicks)
             prevs = seen.setdefault(bkey, [])
-            dup = any(max(abs(u - v) for u, v in zip(gaps, p)) <= 0.002 for p in prevs)
+            dup = any(max(abs(u - v) for u, v in zip(gaps, p)) <= COPY_TOL for p in prevs)
             if dup:
                 stats["dropped_dedup_2ms"] += 1
                 continue
@@ -245,7 +247,6 @@ def eval_strings(records: list[tuple], strings: list[str], dates: list[str]) -> 
     p_last = [0, 0]
     p_int = [0, 0]
 
-    # Per-date counters
     d_ln_f = [[0.0, 0, 0.0, 0] for _ in range(nd)]
     d_z_f = [[0.0, 0, 0.0, 0] for _ in range(nd)]
     d_ln_nl = [[0.0, 0, 0.0, 0] for _ in range(nd)]
@@ -367,6 +368,12 @@ def main() -> None:
 
     verify_sha256(s03_path)
     expected = json.loads(res_path.read_text(encoding="utf-8"))
+
+    own = {
+        "sha256": PINNED_SHA256, "plan_commit": PLAN_COMMIT,
+        "min_ici_s": MIN_GAP, "max_ici_s": MAX_GAP, "dedup_tol_s": COPY_TOL,
+    }
+    compare("metadata", own, {k: expected["metadata"].get(k) for k in own})
 
     records, stats = parse_rows(s03_path)
     for k, v in stats.items():
