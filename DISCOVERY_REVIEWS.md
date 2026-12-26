@@ -5391,3 +5391,5 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-25 · [#2754](https://github.com/DenisSergeevitch/whales2human/pull/2754) · No discovery changed and the progress bar is unchanged. [Do singing fin whales time their notes to each other?](theories/failed/fin-duet.md): the planned test is undecided (the next note moves by up to 0.124 s, p .001, where 0.15 s was needed), and the cause of this small link is unknown. Another species, and nothing about sperm whales follows.
 
+
+2026-12-26 · @SeiOkami · [#3205](https://github.com/DenisSergeevitch/whales2human/pull/3205) · No discovery changed. [T-3205](theories/failed/next-pursuit-effort.md) found that adding peak buzz rate raised next-pursuit effort error from 0.134867 to 0.138622 on 843 scored continuations in three spent encounters. Independent replay verified the counts and fitted forecasts. This conditional same-wearer biosonar test passes no translation check.
