@@ -54885,13 +54885,14 @@ Expect `PLANNED T-2757, a ship comes, hours +1 to +4: fewer, perhaps hidden. sco
 
 ### T-3521 · S429C post-peak vs. pre-peak acoustic dive duration
 
-[Result](../theories/current/s429c-ascent-vs-descent-duration.md) · [plan](s429c-ascent-vs-descent-duration/plan.md) · [scorer](s429c-ascent-vs-descent-duration/score.py) · [independent stdlib check](s429c-ascent-vs-descent-duration/check.py). Reuses pinned `clall.txt` and `ListOfTagsUsed.txt` (`S429C`) outside the repository (SHA-256 verified).
+[Result](../theories/current/s429c-ascent-vs-descent-duration.md) · [plan](s429c-ascent-vs-descent-duration/plan.md) · [scorer](s429c-ascent-vs-descent-duration/score.py) · [independent stdlib check](s429c-ascent-vs-descent-duration/check.py) · [post-hoc equal-depth check](s429c-ascent-vs-descent-duration/posthoc_equal_depth.py). Reuses pinned `clall.txt` and `ListOfTagsUsed.txt` (`S429C`) outside the repository (SHA-256 verified).
 
 ```bash
 python3 -I experiments/s429c-ascent-vs-descent-duration/score.py --self-test
 python3 -I experiments/s429c-ascent-vs-descent-duration/score.py --data-dir "$D" --json-out "$D/t3521.json"
 python3 -I experiments/s429c-ascent-vs-descent-duration/check.py --data-dir "$D" --score-json "$D/t3521.json"
+python3 -I experiments/s429c-ascent-vs-descent-duration/posthoc_equal_depth.py --data-dir "$D"
 ```
 
-Expect `SELF_TEST_PASS`, `verdict: "SUPPORTED"` (`P1` `-0.3008`, `p = 0.0001`, `94` tags; `G2` `69` days `-0.3150`, `p = 0.0001`), and `CHECK_PASS max_diff=5.551e-17`.
+Expect `SELF_TEST_PASS`, `verdict: "SUPPORTED"` (`P1` `-0.3008`, `p = 0.0001`, `94` tags; `G2` `69` days `-0.3150`, `p = 0.0001`), `CHECK_PASS max_diff=5.551e-17` (frozen result only), and post-hoc equal-depth `P1_eq` `+0.1142` (`52/94` tags).
 
