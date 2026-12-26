@@ -21064,7 +21064,7 @@ python3 scale.py try table.csv.gz       # try.txt, the whole score on made-up ar
 python3 figure.py table.csv.gz two-landers.png
 ```
 
-`table.csv.gz` comes from the clicks and tracks that [`adeon/scan.py`](adeon/scan.py) makes from [SADEON](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive): `python3 table.py ble384.pkl ble384/clicks ble705.pkl ble705/clicks table.csv.gz`. Another processor may change the last digit.
+`table.csv.gz` comes from the clicks and tracks that [`adeon/scan.py`](adeon/scan.py) makes from [SADEON](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive): `python3 table.py ble384.pkl ble384/clicks ble705.pkl ble705/clicks table.csv.gz`. Another processor may change the last digit. `python3 both_heard.py ble384.pkl ble705.pkl` counts for @lwroo in how many pairs of [depth by distance](#the-shared-depth-by-distance) both whales were matched at both landers for more than half of their clicks with an echo. Expect 3 of 155 ([output](two-landers/both-heard.txt)).
 
 ## Shared course
 
