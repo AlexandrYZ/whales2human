@@ -5186,6 +5186,9 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @SeiOkami · [#3045](https://github.com/DenisSergeevitch/whales2human/pull/3045) · No discovery changed. The [T-2748 eligibility audit](experiments/recheck-slow-listener-prefix/README.md) finds 96 of 611 published direction cases below the count gate at the recorder onset. The interval leaves the leverage open. In a post hoc season- and duration-matched comparison, 98 of 400 transfers are as low as the observed −0.0259, and 15.88% fall below the count gate on average against 15.71% observed.
 
+
+2026-12-25 · @SeiOkami · [#3046](https://github.com/DenisSergeevitch/whales2human/pull/3046) · No discovery changed. The [completion-order audit](theories/current/dolphin-pop-tempo.md#can-we-tell-which-interval-ended-first) resolves 0 of 96 dolphin pop pairs under the planned rank join. Six orders in the count-only check depend on alternative matches to a single direction block. All 21 trains were reused from #2526.
+
 2026-12-24 · [#2690](https://github.com/DenisSergeevitch/whales2human/pull/2690) · **No discovery changed.** Three rows of the [current theories index](theories/current/README.md) had extra columns that GitHub does not show. Separators and escapes were repaired; no wording changed.
 
 2026-12-24 · [#2743](https://github.com/DenisSergeevitch/whales2human/pull/2743) · No discovery changed and the progress bar is unchanged. [Within-whale Lombard effect in first-click apparent level vs. pre-train tag noise](theories/failed/s299r-lombard-click-level.md): `NOT_SUPPORTED` on `3,242` strictly pre-exposure `S299R` baseline trains (OLS `−0.0316 dB/dB`, `p = 0.7725`; post hoc Tobit MLE at `187.9 dB`: `+0.0855 dB/dB`, 95% CI `[−0.1825, +0.4168]`, `p = 0.6172`); Stage 3 within-whale negative result with no listener claim.

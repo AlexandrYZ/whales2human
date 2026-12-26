@@ -55406,6 +55406,19 @@ They take 4, 15, 5 and 35 seconds, 3 and about 10 minutes, and 15 seconds, and p
 
 Expect 21 trains, 96 pairs of intervals, r = +0.913, following +0.415 against +0.221 by chance (p 0.1137) and `VERDICT: NOT SHOWN`. `followup.py` and `review_check.py` give UNDECIDED once the odd interval of train 14 is repaired, and 16 of 18 trains of two animals where `score.py` prints 15 of 17.
 
+## Dolphin pop completion order
+
+[T-2526 follow-up](../theories/current/dolphin-pop-tempo.md#can-we-tell-which-interval-ended-first) · [Plan](recheck-dolphin-pop-completion-order/plan.md) · [#3046](https://github.com/DenisSergeevitch/whales2human/pull/3046)
+
+Put the two CC0 files named in the plan in one directory. Both programs verify the pinned SHA-256 values. Python 3.10 or later, standard library only. Run from the project root.
+
+```sh
+python3 -I experiments/recheck-dolphin-pop-completion-order/score.py "$DATA"
+python3 -I experiments/recheck-dolphin-pop-completion-order/check.py "$DATA"
+```
+
+Here `$DATA` is the path to the input directory. Expect centered r +0.415304 and resolved counts of 0, 0, 6 and 4 out of 96 for the rank and count-only joins, each without and with a 1 ms margin. The count-only orders depend on alternative matches to one direction block. To inspect any interval's timing status, lead bounds, latest earlier cue or exclusion, pass `--cases` followed by a path in a private directory to the scoring command.
+
 ## T-2675 Do calls name the listener?
 
 [Result](../theories/current/bat-listener-names.md) · [plan](bat-listener-names/plan.md) · [program](bat-listener-names/bat_names.py), [score](bat-listener-names/score.txt), [made-up signs and worlds](bat-listener-names/calibration.txt) · [published kind of test](bat-listener-names/published_style.py), [output](bat-listener-names/published_style.txt) · after the score: [attempts to break it](bat-listener-names/checks.py), [output](bat-listener-names/checks.txt), [second count](bat-listener-names/recount.py), [output](bat-listener-names/recount.txt) · [check by a second agent](bat-listener-names/check.py), [output](bat-listener-names/check.txt) · [near and far pairs](bat-listener-names/gap.py), [output](bat-listener-names/gap.txt).
