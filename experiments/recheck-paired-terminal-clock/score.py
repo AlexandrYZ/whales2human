@@ -438,7 +438,46 @@ def summarize(result):
                       "pulse size support", sum(r["pulse_size_support"] for r in scored))
         if totals:
             print(mode, "group-equal ms", {f: str(round(mean(v), 6)) for f, v in totals.items()})
+        report_controls(records)
         print(mode, "physical eligible", 0)
+
+
+def report_controls(records):
+    scored = [r for r in records if r["stage"] == "scored"]
+    measurements = [r["metrics"] for r in scored]
+    if not measurements:
+        return
+    for comparator in ("start", "pace", "donor", "emission"):
+        differences = [row[comparator] - row["end"] for row in measurements if comparator in row]
+        if differences:
+            print(" End vs", comparator, "wins / ties / losses",
+                  sum(d > 0 for d in differences), sum(d == 0 for d in differences),
+                  sum(d < 0 for d in differences))
+    for omitted in sorted(set(GROUP.values())):
+        kept = defaultdict(list)
+        for row in scored:
+            if row["group"] != omitted:
+                kept[row["group"]].append(row["metrics"])
+        print(" Omit", omitted, "pairs", sum(len(v) for v in kept.values()))
+        for comparator in ("start", "pace", "donor", "emission"):
+            group_losses = []
+            for group in kept.values():
+                common = [r for r in group if comparator in r]
+                if common:
+                    group_losses.append(mean(r[comparator] - r["end"] for r in common))
+            if group_losses:
+                print("  End gain vs", comparator, round(1000 * mean(group_losses), 6), "ms")
+    for error, reference in measurements[0]["calibration"].items():
+        print(" Planted input mark error", error, "s, wins / ties / losses", {
+            key: [sum(r["calibration"][error][key][i] for r in measurements) for i in range(3)]
+            for key in reference})
+    if "lag_delta" in measurements[0]:
+        print(" Largest absolute terminal lag change (ms)", 1000 * max(
+            abs(r["lag_delta"]) for r in measurements))
+        for ppm in (50, 100):
+            low, high = zip(*(r[f"end_gain_{ppm}"] for r in measurements))
+            print(" End gain bounds at", ppm, "ppm (ms)", round(1000 * mean(low), 6),
+                  round(1000 * mean(high), 6))
 
 
 def main():
