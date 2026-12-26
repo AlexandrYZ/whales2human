@@ -40,3 +40,26 @@ Rematch within subsets. Ask whether primary agreement reduces missing
 issues without fewer hits or extra present errors against both single
 views overall and after each site or season omission. No biological
 attribution, tuning or independence claim on reused deployments.
+
+## Post-score review correction
+
+The [review](https://github.com/DenisSergeevitch/whales2human/pull/2237#pullrequestreview-6488459599)
+already reports an approximate 0 to 9 range. Keep all original scores
+and pools. Distinguish filtering the 90 joint calls from comparing
+different ways to keep 62. Verify the input digests at merged main
+and replay the existing arithmetic. No new audio check.
+
+For the primary nondev nearest panel resample complete station-day
+queries with replacement within each (site, season, AMAR), retaining
+each stratum's original size. Use 20,000 draws from Python's
+random.Random(2237), sorted strata, original row order and randrange
+per draw. Preserve each query's original pool, partner status and
+paired nominations. Within each draw rematch both distance budgets
+to the resampled agreement count per stratum with fractional boundary
+ties. Also recompute expected missing links under uniform retention
+of joint calls in each stratum. Report observed agreement minus each
+control in missing links and the nearest-rank 2.5% and 97.5%
+percentiles of those count contrasts. Verify original site and season
+omissions for both distance comparisons. This is a descriptive check
+conditional on shared pools and instruments, with no independent
+sampling of deployments or validation of interval extraction.
