@@ -12,13 +12,13 @@ Owner @aklto, with Claude Code (Claude Opus 5.5 for the study, Claude Opus 5.6 f
 | --- | --- | --- |
 | [T-284](count-order.md), @eugeneasib. Do two past click-count classes predict the next better than one? | S01 wearer role on 7 dates (16, 24 and 29 April 2014; 2, 19, 26 and 31 March 2015), 582 targets; S19A sw103a, 12 April 2016, 18 targets | Failed: −0.0227 bits per target, −0.0164 on 568 targets after a tag-release screen, −0.054 on the extra date |
 | [T-1111](coda-context.md), @crimeacs. Does the order of a caller's last two codas add to its last coda and its last eight? | S19A, one tag on each of 14 dates, 2,739 codas | +0.002 bits (−0.004 to +0.006). This is the closest match to the frozen comparison here |
-| [Return after switching](return-after-switch.md), @Nafarion. After A then B, does A come back? | S19A wearer calls on the same 7 dates as T-284, 103 switches | 35 returned, about 34.4 expected when all adjacent transitions are kept |
+| [Return after switching](return-after-switch.md), @Nafarion. After A then B, does A come back? | S19A wearer calls on the same 7 dates as T-284, 103 switches | For rhythm types 35 returned, about 34.4 expected when all adjacent transitions are kept. For click counts, the label used here, 40 of 110 returned, against 43.10 by its control that reshuffles what follows B inside each chain |
 | [T-1852](../current/coda-order-reversibility.md), @Against61. Is A-B-A more common than shuffled order? | S19A tagged whale alone, click counts, repeats removed, 7 days | Yes: +0.081 (p .001). The shuffles keep the mix within blocks of ten, not the adjacent transitions. On the 17 May 2018 worksheets used here only one sequence qualified under its stricter count rule: −0.0425, p .881, too little support |
 | [T-1530](call-memory.md), @makifag. Does the habit reach past the last call? | S01, 13 dates, 3,115 calls | Own recent calls that fade with time gain +0.097 bits for rhythm kinds; for click count alone +0.017, p .55 |
 
 The guide [Does another whale's coda help?](../current/coda-choice-summary.md) covers the wider question in its row "Longer shared history helps". WhaleLM ([literature notes](../../LITERATURE.md)) is the published claim that longer coda context helps. None of these answers changes here.
 
-**What is new:** the test dates, 20 and 23 May 2018, and a rival that includes the recent mix. The fitting dates are the seven dates of T-284.
+**What is new:** the test dates, 20 and 23 May 2018. Against T-284 the rival also includes the recent mix. T-1111 already had such a rival, with the caller's last eight codas, on S19A. The fitting dates are the seven dates of T-284.
 
 ## Method (full rules in the plan)
 
@@ -55,11 +55,13 @@ We ran T-284's program unchanged, trained on its own seven dates, and scored the
 | Original 858 codas | +0.0146 | +0.0190 (−0.158 to +0.220, worksheets) | 2,397 of 9,999 reach it |
 | 838 codas after the release screen | +0.0202 | +0.0191 (−0.149 to +0.197) | 640 of 9,999 reach it |
 
-By T-284's own support rule (four dates and ten blocks that can be reordered) this is **inconclusive**: there are two dates and seven such blocks. It neither repeats nor overturns the loss that T-284 reported.
+By T-284's own support rule (four dates and ten blocks that can be reordered) this is **inconclusive**: there are two dates and seven such blocks. It neither repeats nor overturns the loss that T-284 reported. T-284's own side check, with repeats collapsed, points the other way: −0.0509 (original) and −0.1382 (release screen) on 23 targets, below the 30 that T-284 asked for.
 
 ### Disputed credits in two clips
 
 The first version of this page said that no disputed credit linked sw140a and sw140b. **That was wrong.** The launch list omits sw140b views 19, 21 and 26. [T-493](../current/may-join.md#corrections-after-review-493) read them and blocked nine sw140a wearer rows, three in clip 15 and six in clip 16, that are credited to both wearers. These two clips give 18 of the 31 sw140a codas scored here.
+
+Among the scored worksheets no pair is flagged, but the closest one is near the 2 ms limit (2.167 ms, sw140a clip 16 and sw140b clip 12, four clicks).
 
 We do not have the three worksheets, so we cannot say which nine rows they are. A disputed row only removes scored codas and changes no model, so we scored **every possible placement**.
 
@@ -95,7 +97,7 @@ On S04 each term helps alone and neither helps after the other. The first versio
 
 After a switch A, B on S04 the next coda was A 19 times, B 26 times and something else 8 times. The rival expected **9.7** returns (difference per coda +0.175, +0.120 to +0.212, 53 codas on 9 worksheets). On the later S19A dates 7 of 31 returned against 5.6 expected. So the first version was wrong to say that the recent mix already predicts the returns. On those 53 codas the cue gained +0.055 (−0.116 to +0.196). On the other 139 it lost 0.044 (−0.108 to +0.012).
 
-The May count points the same way as T-1852. "Return after switching" found no excess on S19A once adjacent transitions were kept. We did not test what makes these results differ. This is a lead from dates that are now spent.
+The May count points the same way as T-1852's S19A result. T-1852's own figure for these May worksheets is negative (−0.0425), with too little support. "Return after switching" found no excess on S19A once adjacent transitions were kept. We did not test what makes these results differ. This is a lead from dates that are now spent.
 
 ### Other checks
 
