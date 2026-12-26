@@ -35,6 +35,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-3243 · Does the next turn follow whichever whale was ahead?](front-rank-turn-lag.md) · @SeiOkami with Codex · [#3243](https://github.com/DenisSergeevitch/whales2human/pull/3243) | Two groups have both spatial roles, one fewer than the planned floor. Bring synchronized positions or heading and shared-location coverage through turns in several groups. |
 | [T-2977 · Do minutes without a catch tell that a whale will soon surface?](no-catch-no-stay.md) | Not found off Norway (×0.94, 0.59 to 1.51), open for undisturbed whales and off Dominica. Bring depth and feeding buzzes of tags in neither collection, from dives before any sonar experiment. |
 | [T01 · Which recent hunting depth?](recent-buzz-layer.md) · @SeiOkami [#3003](https://github.com/DenisSergeevitch/whales2human/pull/3003) | Inconclusive on local-control support. Thirty band hits in 278 covered opportunities, five with a mutable cue. Bring new synchronized paired tags with verified incoming buzzes and depth at each start. |
 | [T02 · Paired recipient map](paired-recipient-map.md) | Zero of 497 cues qualified for a two-companion history map. Inventory continuous bouts with two independently localized candidates before testing the next caller. |
