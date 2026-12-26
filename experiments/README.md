@@ -36631,6 +36631,13 @@ returns and 81 paths at four click resolutions. Among unequal starts
 158 responses drew closer against 159.91 expected. Excess path
 shrinkage changed sign across panels.
 
+### T-3152 · Which approaches could a different call undo?
+
+[Plan](forced-approaches/plan.md) · [Results and replay](forced-approaches/README.md#replay).
+On 14 reused S19A dates 122 of 125 approaches survived every
+reassignment within conversation that kept the cue eligible.
+The independent check verifies 496 returns and seven changeable scores.
+
 ## Synchrony build-up
 
 Scores [T-1002](../theories/failed/sync-buildup.md): cross-role onsets within 0.5 s in the early and late halves of each S01 development recording, against within-half shifts. Needs the [quick-start file](#start-with-one-file); fixed seed, no third-party package, about a minute.
