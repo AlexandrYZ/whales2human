@@ -49,3 +49,14 @@ This tests specificity to the actual descent versus ordinary timing
 on that day, with unequal annotation and no exchangeability claim.
 No population inference. Independently rebuild from source locators.
 Run python -I experiments/first-click-controls/audit.py S19A.csv clall.txt S06.
+
+## Diagnostic after counting
+
+Neither hit had a control on 061c. Both pools had 141 steps and
+33 dives. Verify whether they are the same set, and count how many
+of the 48 exposed rows share it. Show the number of different
+controls from other 061c dives left by each of the two matching
+criteria alone. Of 24 assignments, 20 reached two. Remove every
+assignment that keeps even one history on its actual dive and
+report the nine remaining counts. Preserve the decision and timing
+matrix. No new outcome or threshold.
