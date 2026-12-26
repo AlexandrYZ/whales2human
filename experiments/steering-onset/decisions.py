@@ -11,7 +11,8 @@ import numpy as np
 def wilson(p, n):
     q = 1.96
     half = q * np.sqrt(p*(1-p)/n + q*q/(4*n*n))
-    return (p + q*q/(2*n) + np.array([-half, half])) / (1 + q*q/n)
+    limits = (p + q*q/(2*n) + np.array([-half, half])) / (1 + q*q/n)
+    return np.clip(limits, 0, 1)
 
 
 def intervals(book, side, values):

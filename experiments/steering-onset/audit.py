@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 import gzip
 import hashlib
+import io
 import json
 from pathlib import Path
 import re
@@ -26,7 +27,8 @@ wrap = lambda b: (b + 180) % 360 - 180
 
 
 def validate(path):
-    if path == ROOT or ROOT in path.parents:
+    repo = ROOT.parents[1] if ROOT.parent.name == 'experiments' else ROOT
+    if path == repo or repo in path.parents:
         raise ValueError('Use a data directory outside the study directory.')
     inputs = (ROOT / 'inputs.sha256').read_text().splitlines()
     assert len(inputs) == 8
@@ -41,6 +43,21 @@ def rows(path):
     handle = gzip.open(path, 'rt') if path.suffix == '.gz' else path.open()
     with handle:
         yield from csv.DictReader(handle)
+
+
+def save_ledger(path, records):
+    """Write once. Repeated runs check existing ledgers without changing them."""
+    stream = io.StringIO(newline='')
+    csv.writer(stream).writerows(records)
+    content = stream.getvalue().encode('utf-8')
+    if path.is_symlink():
+        raise SystemExit('Refusing a linked ledger. Use an empty data directory.')
+    if path.exists():
+        if path.read_bytes() != content:
+            raise SystemExit(f'Existing {path.name} differs. Use a fresh data directory.')
+        return
+    with path.open('xb') as f:
+        f.write(content)
 
 
 def minute(key):
@@ -154,8 +171,8 @@ def assemble(data):
                 decisions.append((name, bi, di, k, 'included'))
     if unmatched:
         raise ValueError(('Unmatched local track(s)', unmatched[:5]))
-    with (data / 'decisions.csv').open('w', newline='') as out:
-        csv.writer(out).writerows([('recording', 'bout_line', 'drift_line', 'track', 'fate'), *decisions])
+    save_ledger(data / 'decisions.csv',
+                [('recording', 'bout_line', 'drift_line', 'track', 'fate'), *decisions])
     info = dict(bout_rows=sum(map(len, B.values())), files_with_bouts=len(B),
                 input_drift_pool=len(pool), decisions=dict(Counter(t[-1] for t in decisions)),
                 pairs=len(cases), files=len({c.name for c in cases}),
@@ -183,13 +200,12 @@ def o_summary(cases, w, z, side):
 
 
 def summary_tables(data, cases, w, z, side):
-    with (data / 'cases.csv').open('w', newline='') as out:
-        writer = csv.writer(out)
-        writer.writerow(('recording', 'bout_csv_line', 'drift_csv_line', 'track', 'first', 'last',
-                         'onset', 'end', 'week', 'side', 'z', 'w', 'centres', 'nominal_end_before'))
-        for q, wx in zip(cases, w):
-            writer.writerow((q.name, q.bout, q.drift, q.track, int(q.x[0]), int(q.x[-1]), q.t, q.end,
-                             q.week, q.side, q.z, wx, len(q.x), q.x[-1]+30 <= q.t))
+    rows = [('recording', 'bout_csv_line', 'drift_csv_line', 'track', 'first', 'last',
+             'onset', 'end', 'week', 'side', 'z', 'w', 'centres', 'nominal_end_before')]
+    for q, wx in zip(cases, w):
+        rows.append((q.name, q.bout, q.drift, q.track, int(q.x[0]), int(q.x[-1]), q.t, q.end,
+                     q.week, q.side, q.z, wx, len(q.x), q.x[-1]+30 <= q.t))
+    save_ledger(data / 'cases.csv', rows)
     groups = {}
     for level in ('day', 'year'):
         keys = np.array([getattr(c, level) for c in cases])
@@ -199,10 +215,9 @@ def summary_tables(data, cases, w, z, side):
             agg[str(key)] = o_summary([c for c, ok in zip(cases, sel) if ok],
                                       w[sel], z[sel], side[sel])
         if level == 'day':
-            with (data / 'dates.csv').open('w', newline='') as out:
-                writer = csv.writer(out)
-                writer.writerow(('date', *next(iter(agg.values())).keys()))
-                writer.writerows((k, *v.values()) for k, v in agg.items())
+            save_ledger(data / 'dates.csv',
+                        [('date', *next(iter(agg.values())).keys()),
+                         *((k, *v.values()) for k, v in agg.items())])
         else:
             groups = agg
     return groups
@@ -253,7 +268,8 @@ def aggregate(s, ci, ok):
     p, q = detected.mean(), 1.96
     radius = q * np.sqrt(p*(1-p)/n + q*q/(4*n*n))
     limits = (p + q*q/(2*n) + np.array([-radius, radius])) / (1 + q*q/n)
-    return dict(trials=n, hits=int(detected.sum()), rate=p, wilson=limits, mean_score=s[ok].mean(),
+    return dict(trials=n, hits=int(detected.sum()), rate=p, wilson=np.clip(limits, 0, 1),
+                mean_score=s[ok].mean(),
                 invalid=int((~ok).sum())), detected
 
 

@@ -24,7 +24,8 @@ import numpy as np
 def check_files(folder):
     for line in (Path(__file__).parent/'inputs.sha256').read_text().splitlines():
         digest, filename = line.split()
-        assert hashlib.file_digest((folder/filename).open('rb'), 'sha256').hexdigest() == digest
+        with (folder/filename).open('rb') as f:
+            assert hashlib.file_digest(f, 'sha256').hexdigest() == digest
 
 
 def timing(times, onset):
@@ -131,6 +132,8 @@ def recount(pairs, donors):
         gen = np.random.default_rng(seed)
         hits = np.zeros((2,3), int)
         maximum = 0
+        tests = [np.random.default_rng(6813) for _ in range(2)]
+        alternatives = np.zeros(3, int)
         if seed == 3:
             for share in (0,.10):
                 for _ in range(count):
@@ -158,8 +161,26 @@ def recount(pairs, donors):
             strongest = np.maximum(d*z, after)
             maximum += summaries(np.bincount(slots, weights=strongest),
                                  np.bincount(slots, weights=abs(strongest)),idx)
+            if seed == 2038:
+                base = d*z
+                models = [base + weights*(abs(z)-base)*assignment]
+                for j, test in enumerate(tests):
+                    eligible = [k for k in range(len(z))
+                                if base[k] < 0 and (j == 0 or weights[k] > 0)]
+                    selected = test.choice(eligible, size=71, replace=False)
+                    alt = base.copy()
+                    alt[selected] *= (1-2*weights[selected])
+                    models.append(alt)
+                for j, model in enumerate(models):
+                    num = np.bincount(slots, weights=model)
+                    den = np.bincount(slots, weights=abs(model))
+                    if summaries(num,den,idx):
+                        alternatives[j] += (np.count_nonzero(
+                            tail >= abs(sum(num)/sum(den)-center)) < 100)
         replay[str(count)] = dict(full=hits[0].tolist(), timed=hits[1].tolist(),
                                   ceiling=int(maximum))
+        if seed == 2038:
+            replay[str(count)]['clean_and_selected_reversals'] = alternatives.tolist()
     return replay
 
 def path_counts(pairs, grouped, donor_z, donor_ids):
@@ -237,6 +258,7 @@ def verify(folder):
     assert out['2000']['full'] == [1635,1630,1580]
     assert out['2000']['timed'] == [703,687,625]
     assert out['2000']['ceiling'] == 857
+    assert out['2000']['clean_and_selected_reversals'] == [716,1765,1995]
     hits = path_counts(pairs, grouped, z, ids)
     print('Full decisions after path refit [whole, timed]:', hits)
     assert hits == [1506,648]
