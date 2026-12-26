@@ -76,6 +76,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-24 · @weals-theater · [#2728](https://github.com/DenisSergeevitch/whales2human/pull/2728) · No discovery changed. [T-2728](theories/current/joint-cue-controls.md) shows how two controls can miss the same contextual explanation on constructed calls. The S01 audit adds no independent encounters and changes no translation check.
 
+Reviewed 2026-12-26 in [#3299](https://github.com/DenisSergeevitch/whales2human/pull/3299) by @eugeneasib. No discovery changed. [T-3299 · Which original links survive redetection, regrouping and partner selection?](theories/current/ble-link-crosswalk.md) The external per-minute list is incomplete. Coverage and selected links have different denominators. HEAR stays at 3/4.
+
 2026-12-25 · @SeiOkami · [#3026](https://github.com/DenisSergeevitch/whales2human/pull/3026) · No discovery changed. The [T-2728 reply-window audit](experiments/recheck-cue-tempo-window/README.md) found that some caller-tempo assignments are incompatible with fixed starts on both spent T-269 panels. This changes neither the original forecast verdict nor a translation check.
 
 2026-12-25 · @loglapa · [#2954](https://github.com/DenisSergeevitch/whales2human/pull/2954) · No discovery changed. T-2954 · [Previous ending and reversal](theories/current/paired-previous.md) improved on one date only. No progress check changed.
