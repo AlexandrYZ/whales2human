@@ -121,3 +121,24 @@ Python 3.14 and NumPy 2.5.5 from the root, with both paths outside Git:
 ```sh
 python3 -I experiments/within-hunt-warning/check.py "$D/clall.txt" "$D/issues.csv"
 ```
+
+## 26 December, after the nominal audit
+
+The original calculation and recount gave 37.178% within and a rotation cost
+of 0.000605342. Keep that decision unchanged. There are two different operations
+here. Rotation holds fitted coefficients fixed, whereas recent versus rival
+also changes other coefficients. Diagnose this by removing the **variation**
+in the cue alone. With the nominal recent model fixed, replace its held cue
+by the weighted average of that cue in its ordered pair of runs. Split the
+difference in within losses at this intermediate forecast. This retrospective
+comparison uses the whole group, so it cannot be used to predict. It does
+not isolate refitting alone.
+
+Also apply three previously reported #3348 checks to the new decomposition.
+Refit from scratch after shifting A only, after trimming, by −60 s in the Gulf
+and −3 s elsewhere, then +60/+3. Separately refit nominal clocks requiring
+B d(j)−d(j−1) <20 m for all j=1…5. Retain the same weights and group definitions.
+Report all signs even when trial counts are too small for the primary decision.
+These are sensitivities selected after seeing the decomposition and knowing the
+parent's total gains. Compare changed forecast membership by B tag/run/minute
+and A tag, hard decisions on common rows and lost follow-up by cue sign.
