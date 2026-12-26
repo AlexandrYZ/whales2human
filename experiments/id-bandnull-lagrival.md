@@ -30,3 +30,7 @@ The replay checks original text and both CSVs byte for byte, runs the original c
 python3 -IB experiments/id_bandnull_lagrival.py /path/to/original-inputs /path/to/screens
 git diff --exit-code -- experiments/id-bandnull-lagrival-*.csv
 ```
+
+## T-2225 and T-2227 retrieval
+
+[Replay](id-bandnull-retrieval.md) · T-2225 retains 36.5 credits against 8 expected in 65 queries. T-2227 still links 12 of 34 missing cases and issues 38 links against 40 for retrospective eligibility.
