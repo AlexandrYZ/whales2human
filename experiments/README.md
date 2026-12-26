@@ -59618,6 +59618,23 @@ python3 -I experiments/file-tempo-contamination-audit/score.py "$D/S782M/data_Me
 python3 -I experiments/file-tempo-contamination-audit/check.py "$D/S782M/data_MedSpermWhales_AnalysedCodas.csv" --results experiments/file-tempo-contamination-audit/results.json
 ```
 
+## W01 against a frozen stopping model on the birth encounter
+
+[Result](../theories/failed/w01-birth-rival.md) · [Plan](w01-birth-rival-plan.md). T-1177's R2 and W are fitted on S01 development and all S02, then scored once on S05. The scorer imports T-1177's opportunities and bins and rewrites `design()` and `fit()` with a form and a ridge argument; the second-review script shows they give the same features, coefficients and losses as `w01_count_hazard.py`.
+Inputs: [S01](../SOURCES.md#s01-dominica-dialogues) `sperm-whale-dialogues.csv`, [S02](../SOURCES.md#s02-pacific-codas) `pacific_coda_data.csv` v2, [S05](../SOURCES.md#s05-birth-encounter) `Haifa_annotations.csv` and optional [S04](../SOURCES.md#s04-may-recordings) worksheets. All are checked against `inputs.sha256` by the scripts. Python 3.10+ with NumPy. The checker and both review scripts need SciPy, and `--may` needs xlrd. No manual steps.
+
+```sh
+python3 -I experiments/w01_birth_rival.py --dominica "$S01" --pacific "$S02" --birth "$S05" --may "$S04"
+python3 -I experiments/w01_birth_rival_check.py --dominica "$S01" --pacific "$S02" --birth "$S05"
+python3 -I experiments/w01_birth_rival_diag.py --dominica "$S01" --pacific "$S02" --birth "$S05"   # post hoc
+python3 -I experiments/w01_birth_rival_review.py --dominica "$S01" --pacific "$S02" --birth "$S05"   # post hoc, after review
+python3 -I experiments/w01_birth_rival_review2.py --dominica "$S01" --pacific "$S02" --birth "$S05"  # post hoc, after the independent review
+```
+
+The review script builds only on the checker. It re-derives the six withheld rows, then prints `omit two recordings: -0.06686 to +0.02294; 3/66 pairs leave a positive gain` and `coda-weighted gain -0.02324, recording-cluster bootstrap -0.05931 to +0.02302`. The second-review script builds its gains on the checker and its output is saved in [`w01-birth-rival-review2-output.txt`](w01-birth-rival-review2-output.txt). Expect `omit the two smallest: -0.00222`, `recordings with >= 4 codas (8, 80 codas): +0.02793`, `ridge 10: recordings equal -0.01183, coda-weighted +0.01278`, `dates with eligible codas: 5 of 7 development dates` and a largest difference of `0.0e+00` for `design()` and `fit()`.
+
+Expect `S05: 96 eligible, 6 shared rows withheld, 0 with a nonpositive gap excluded [], 90 scored in 12 recordings, 715 opportunities`, then `gain R2-W -0.03186 (-0.83% of R2), 95% recording bootstrap -0.11760 to +0.04129` and `VERDICT: FAIL`. The checker prints the same gain and interval and `VERDICT: FAIL`. The diagnostics print a trigger-click part of `+0.04470` and other clicks `-0.06793`.
+
 ## T-2850 Raw closing-gap scaling with disjoint opening tempo (`S782M` & `S03`)
 
 Pre-registered plan: [`experiments/opening-tempo-cross-ocean/plan.md`](opening-tempo-cross-ocean/plan.md) (frozen in `7729a61ef`). Report: [`theories/current/opening-tempo-cross-ocean.md`](../theories/current/opening-tempo-cross-ocean.md).
