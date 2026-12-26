@@ -11,13 +11,14 @@ import sys
 
 parent = runpy.run_path(str(Path(__file__).resolve().parents[1]
                             / "recheck-third-click-partner-late-contour/score.py"))
+Mark = parent["Mark"]
 Section, views = parent["Section"], parent["VIEWS"]
 minimum, quiet = parent["MIN_GAP"], parent["QUIET"]
 
 
 @dataclass(frozen=True)
 class Forecast:
-    cue: parent["Mark"]
+    cue: Mark
     anchor: int
     base: tuple
     q: float
@@ -129,6 +130,8 @@ def collect(folder):
     streams, audit = parent["load"]((folder/"dswp-2014-2016-retagged-maor-2025.csv",
                                      folder/"sperm-whale-dialogues.csv"))
     print("reader", dict(audit))
+    selected = [rows for (date, tag, _), rows in streams.items() if tag == views[date][0]]
+    print("selected sections rows", len(selected), sum(map(len, selected)))
     screen, outcome = Counter(), Counter()
     cases = []
     for date, (tag, *_) in views.items():
@@ -171,6 +174,7 @@ def fit(cases, label, reduced=False):
     if len(dates) < 3:
         print(label, "insufficient training dates")
         return []
+
     def features(c):
         base = c.forecast.base
         return base[:4] + base[-2:] if reduced else base
@@ -226,8 +230,44 @@ def repertoire(predictions):
             comparable[c.date].append(row)
             if len(set(signs)) == 2:
                 informative[c.date].append(row)
+                print("informative", c.date, c.forecast.cue.line, *row)
     summarize("donors", comparable)
     summarize("both_signs", informative)
+
+
+def partial_copy(cases, label):
+    """Compare copying the current cue with shrinking toward a fixed training mean."""
+    days = defaultdict(list)
+    for c in cases:
+        days[c.date].append((c.forecast.base[3], c.forecast.q, c.y))
+
+    def average(days, f):
+        return mean(mean(f(*row) for row in rows) for rows in days.values())
+
+    def fraction(train, constant=None):
+        def step(b, a):
+            return (a if constant is None else constant) - b
+        bottom = average(train, lambda b, a, y: step(b, a)**2)
+        top = average(train, lambda b, a, y: step(b, a)*(y-b))
+        return min(1., max(0., top/bottom)) if bottom else 0.
+
+    by_date = []
+    for day, rows in days.items():
+        train = {d: r for d, r in days.items() if d != day}
+        center = average(train, lambda b, a, y: a)
+        w, k = fraction(train), fraction(train, center)
+        forecasts = [(b, b+w*(a-b), b+k*(center-b), a) for b, a, y in rows]
+        errors = [mean((p-y)**2 for p, (_, _, y) in zip(column, rows))
+                  for column in zip(*forecasts)]
+        by_date.append(errors)
+        print("mix_date", label, day, len(rows), w, k, *errors)
+    repeat, copy, shrink, direct = map(mean, zip(*by_date))
+    best = fraction(days)
+    floor = average(days, lambda b, a, y: (b+best*(a-b)-y)**2)
+    print("mix", label, "repeat copy shrink direct", repeat, copy, shrink, direct,
+          "wins_vs_repeat_shrink", sum(e[1] < e[0] for e in by_date),
+          sum(e[1] < e[2] for e in by_date), "dates", len(days),
+          "gains", 1-copy/repeat, 1-copy/shrink, "hindsight", best, floor)
 
 
 def main(folder):
@@ -240,6 +280,9 @@ def main(folder):
     fit([c for c in cases if c.forecast.cue.tag[2:5] not in ("119", "090", "091", "078")],
         "clock_credit_screen")
     fit([c for c in cases if c.margin > 1.5], "later_start")
+    partial_copy(cases, "all")
+    for day in ("2016-04-12", "2015-03-02"):
+        partial_copy([c for c in cases if c.date != day], "without_"+day)
 
 
 if __name__ == "__main__":
