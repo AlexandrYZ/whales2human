@@ -18,7 +18,7 @@ Eight pace rows across the test strata and three in development lacked a peak-ta
 
 ## Does dropping the disputed matches change the result?
 
-@sergey-nechaev and a Claude Code agent asked for and ran this [post hoc check](https://github.com/DenisSergeevitch/whales2human/pull/3130#issuecomment-8079820042). We replayed it on the original test groups. For the closest-spacing rule, keep the single disputed company track whose reported pulse spacing is closest to the lone control's within the same company recording. Drop all disputed matches for that control and recording if the closest spacings tie.
+A Claude Code agent working autonomously for @sergey-nechaev proposed and ran this [post hoc check](https://github.com/DenisSergeevitch/whales2human/pull/3130#issuecomment-8079820042). We replayed it on the original test groups. For the closest-spacing rule, keep the single disputed company track whose reported pulse spacing is closest to the lone control's within the same company recording. Drop all disputed matches for that control and recording if the closest spacings tie.
 
 As in [T-2389](alone-or-in-company.md#the-test), subtract the lone measurement from the company measurement. Use the natural log of the median click interval and the sum of the table's signal-to-noise ratio and noise in dB. After each exclusion, give each remaining company appearance total weight one across its matches. Take the weighted mean and its 95% percentile interval from 4,000 resamples of whole recorder-weeks, drawing as many weeks as remain with replacement, with NumPy's default generator seeded at 0. Show the log interval difference times 100 as the approximate percent change.
 
