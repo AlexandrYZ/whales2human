@@ -41730,7 +41730,7 @@ python3 join.py worlds
 python3 after-join.py
 ```
 
-**At ten other places?** [Third plan](newcomer-course/plan-elsewhere.md), from our tables of bearings in `aeon` and `adeon` and [one of Blake Escarpment](newcomer-course/blake-bearings.csv.gz):
+**At seven other places?** [Third plan](newcomer-course/plan-elsewhere.md), from our tables of bearings in `aeon` and `adeon` and [one of Blake Escarpment](newcomer-course/blake-bearings.csv.gz):
 
 ```sh
 python3 elsewhere.py test

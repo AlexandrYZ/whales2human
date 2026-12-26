@@ -47,4 +47,6 @@ A current, a slope, food and a plan made at the surface would each do the same. 
 
 ## Outcome, added after the score
 
-**HOLDS:** +0.33 (0.12 to 0.53), p .002 ([output](test-elsewhere.txt), [page](../../discoveries/newcomer-course.md#at-ten-other-places)). Hunters 40 degrees away or more give +0.04 (-0.36 to 0.46), where made-up whales give +0.24 ± 0.15 ([later looks](after-elsewhere.txt)). At Blake Escarpment 13 of the 37 "newcomers" that can be looked up in the tracks with echoes had been clicking for longer. So this is a test of whales newly heard, not of whales that begin.
+**HOLDS:** +0.33 (0.12 to 0.53), p .002 ([output](test-elsewhere.txt), [page](../../discoveries/newcomer-course.md#at-seven-other-places)). Hunters 40 degrees away or more give +0.04 (-0.36 to 0.46), where made-up whales give +0.24 ± 0.15 ([later looks](after-elsewhere.txt)). At Blake Escarpment 13 of the 37 "newcomers" that can be looked up in the tracks with echoes had been clicking for longer. So this is a test of whales newly heard, not of whales that begin.
+
+**A wrong count above:** "ten other recorders" should read seven other places, several of them with more than one recorder over the years: 85 km inside the Northeast Channel, Jordan Basin and Wilkinson Basin in the Gulf of Maine, Virginia canyons, Hatteras, Jacksonville and Charleston Bump. Georges Basin has no such whale. The counts, the rule and the score are not touched.

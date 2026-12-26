@@ -1,4 +1,4 @@
-  THE TEST: ten other places                   +0.33 (+0.12 to +0.53), p 0.0020, 154 newcomers, 67 encounters worth 27.6
+  THE TEST: seven other places                 +0.33 (+0.12 to +0.53), p 0.0020, 154 newcomers, 67 encounters worth 27.6
   VERDICT: HOLDS
 no vote:
   hunters of other encounters in their place   +0.01, 95% below +0.19

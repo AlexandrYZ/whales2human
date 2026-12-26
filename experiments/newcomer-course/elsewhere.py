@@ -3,7 +3,7 @@
     python3 elsewhere.py explore     Blake Escarpment 2018-2019 with bearings only, where the answer is known
     python3 elsewhere.py count       the test: newcomers and encounters, nothing of their movement
     python3 elsewhere.py worlds      made-up whales in the places of the test
-    python3 elsewhere.py test        ten other places, once"""
+    python3 elsewhere.py test        seven other places, once"""
 import collections
 import csv
 import datetime
@@ -184,7 +184,7 @@ if __name__ == "__main__":
                 X, Y = (np.array(pool.map(one, [(c, w, s, common, errors) for s in range(400)])) for c, w in ((K, v), (C, u)))
                 print(f"common velocity {common:.2f} of 0.65 m2/s2 | Blake 2018-2019 {X[:, 0].mean():+.2f}, p < .025 in {(X[:, 1] < 0.025).mean():.1%} | the test {Y[:, 0].mean():+.2f}, p < .025 in {(Y[:, 1] < 0.025).mean():.1%}", flush=True)
     elif what == "test":
-        s = say("THE TEST: ten other places", C, R)
+        s = say("THE TEST: seven other places", C, R)
         print("  VERDICT:", "HOLDS" if s[0] > 0 and s[3] < 0.025 else "NOT CONFIRMED")
         print("no vote:")
         looks(C, R)
