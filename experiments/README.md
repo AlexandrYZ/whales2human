@@ -1310,6 +1310,10 @@ previous CSV lines, endpoints, flags, first B line of burst, depth run
 start, histories, target and errors in the printed header order.
 
 
+## T-3239 · Can a change of recorder tilt explain the two 5 November delay anomalies?
+
+[Plan](ble-vertical/plan.md) · [Replay](ble-vertical/README.md) · [Result](../theories/current/ble-vertical.md)
+
 ## T-1970 · After an intervening call, tempo drew closer in 80 of 161 comparisons
 
 [Retired result](../theories/failed/pace-turns.md) · [Plan](pace-turns/plan.md) · [Analysis](pace-turns/run.py) · [Independent check](pace-turns/check.py)
