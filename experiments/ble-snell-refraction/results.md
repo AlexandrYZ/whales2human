@@ -132,3 +132,46 @@ python -IB "$D/recount.py" "$C"
 ```
 
 Expect 5,196 DEV minutes and 6,342 held, 3,558 held supported pair-minutes and 2,360 parent cases. Boundary arrays give parent, supported and interpolable counts then real, donor and either in the stated model order. No manual assignments.
+
+## Post-hoc diagnostics — does not change the pre-registered verdict
+
+These three checks were chosen after seeing the results. They reuse the same 6,342 held track-minutes, assignments, models and donors. No threshold below enters the decision. After fetching the inputs above, run `python -IB experiments/ble-snell-refraction/posthoc_diagnostics.py "$C"` from the repository root. The [script](posthoc_diagnostics.py) checks the input digests and reproduces the frozen counts and contrasts before reporting the pooled diagnostics.
+
+### Why the excess rose
+
+On the same 3,558 supported pair-minutes, change the centering first, then the scale. Compute each mean and population standard deviation (SD) over all retained track-minutes of that deployment. Apply the same transformation to both real and donor depths.
+
+| Depths | Mean used | SD used | Excess |
+|---|---|---|---:|
+| 1500 | 1500 | 1500 | +0.20962 |
+| Snell | 1500 | 1500 | +0.66604 |
+| Snell | Snell | 1500 | +0.29251 |
+| Snell | Snell | Snell | +0.22794 |
+
+Of the +0.45642 rise, **+0.37352 (81.84%) disappears on recentering alone**. Changing the SD accounts for another +0.06457 (14.15%). With each model in its own units the difference is +0.01833 (4.02%). This decomposition depends on the stated order. BLE705 supplies 3,458 supported pairs. Its mean depth rose by 191.6 m and its SD rose from 190.1 to 215.6 m.
+
+A uniform offset alone need not raise excess. In the real product minus the donor product, the squared offset cancels. The remaining term is the mean shift in nominal SD units times the difference between the sum of the two real scores and the sum of their two donor means. The script verifies that identity. A large change therefore reflects both a shift of origin and an imbalance between focal and donor depths.
+
+### Why pair correlation fell
+
+Across all 6,342 track-minutes, the correlation of depth in metres with **the same nominal range** moved from -0.569 to -0.057. Using Snell's refitted range for Snell depths gives -0.083. The table below counts each wide pair once, uses both orders and keeps the original deployment-standardized depths. Tracks in several pairs contribute several times. Each two-value column gives 1500 then Snell.
+
+| Pair sample | Pairs | Correlation of nominal ranges | Depth with own nominal range | Pair depth r | Pair r after removing linear range trend |
+|---|---:|---:|---:|---:|---:|
+| All wide pairs | 3,598 | +0.634 | -0.635, -0.052 | +0.446, +0.239 | +0.235, +0.232 |
+| Both nominal ranges below 2.5 km | 651 | +0.222 | -0.162, +0.026 | +0.220, +0.229 | +0.230, +0.227 |
+
+For each row and model, fit one least-squares line with intercept to the pooled pair endpoints, predicting depth score from that endpoint's nominal range. Correlate the two residuals in each pair. The original gap of 0.207 falls to 0.003. Nearby pairs also show little gap without adjustment. The new 2.5 km cutoff is separate from the planned 2 km sign check.
+
+Partners tend to be at similar estimated ranges. A strong shared depth trend with range can therefore raise the straight-ray correlation. Snell removes much of that trend here. Both coordinates come from the same arrivals, and true hunting depth could also vary with range. These diagnostics cannot identify which depths are closer to reality.
+
+### What five profile nodes miss
+
+At every native WOA23 level from 400 to 700 m, recompute Mackenzie speed from the original annual temperature and salinity in the same two cells. Subtract the frozen linear segment from 300 to 850 m at BLE or 300 to 800 m at SAV. Average by trapezoidal integration over depth divided by 300 m, since level spacing changes.
+
+| Site | Levels | Native minus linear, min to max (m/s) | Depth-weighted mean (m/s) | Largest deficit at |
+|---|---:|---:|---:|---:|
+| BLE | 9 | +3.41 to +5.89 | +5.16 | 500 m |
+| SAV | 9 | +0.76 to +3.98 | +2.42 | 650 m |
+
+The sparse profile understates speed throughout the sampled layer, more at BLE. A single slope spreads the bending over different depths than the native profile would. This is a plausible contributor to the BLE losses against 1530 and the smaller error on SAV679. The offsets alone cannot establish the sign or size of a ray-fit change. No finer-profile fit was selected or scored here.
