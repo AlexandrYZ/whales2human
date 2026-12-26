@@ -32686,6 +32686,26 @@ and a solution at each extreme. Optimal pairs need not be unique.
 The [decimal check](../discoveries/closing-disjoint.md#two-checks-after-scoring)
 gives a hand calculation for the one changed match.
 
+### Pacific pairs without reuse, checked again
+
+[Result](recheck-closing-disjoint/README.md) · [Plan](recheck-closing-disjoint/plan.md) · [program](recheck-closing-disjoint/recheck.py), [score](recheck-closing-disjoint/score.txt) · after the score: [checks](recheck-closing-disjoint/after.py), [output](recheck-closing-disjoint/after.txt); [second recount](recheck-closing-disjoint/check2.py), [output](recheck-closing-disjoint/check2.txt); [follow-up](recheck-closing-disjoint/followup.py), [output](recheck-closing-disjoint/followup.txt).
+Use the S02 file above and the [S05 CSV](../SOURCES.md#s05-birth-encounter)
+as `$D/S05/Haifa_annotations.csv`. Tested with Python 3.13.14, NumPy 2.5.5
+and SciPy 1.18.1.
+
+```sh
+E=experiments/recheck-closing-disjoint
+set -- "$D/S02/pacific_coda_data.csv" "$D/S05/Haifa_annotations.csv"
+python3 -I $E/recheck.py "$@"
+python3 -I $E/after.py "$@"
+python3 -I $E/check2.py "$@"
+python3 -I $E/followup.py "$@"
+```
+
+Expect the four saved outputs, with `disjoint pairs 71, extra hits +6 to +10`
+and `survives` in the first and `the same 64, B1 peers: 62/64 vs 60.33` in the
+last. Under a minute each. No manual step.
+
 ## Shape spread by individual code
 
 [T-846](../theories/failed/code-spread.md) uses the original [S01](../SOURCES.md#s01-dominica-dialogues) historical table and Python 3.11+.
