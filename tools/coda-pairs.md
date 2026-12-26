@@ -62,12 +62,38 @@ In the dialogues of S01 the rule finds 339 of 462, in `DominicaCodas.csv` 336 of
 
 ## What changes in published results
 
-**So far one result, by one call.**
+**In what we could run no discovery changes its answer.** In 7 studies a test falls on the other side of its limit, in 31 a number of the page moves and the decision stays. [changed.csv](../experiments/coda-pairs/changed.csv) names them, with line, both numbers and one sentence each. **Look there for the name of your program.**
 
-- **[W01](../discoveries/closing.md):** right in 69 of 72 cases, with the old rule in 71 of 74. @maksim201242 had found both repeats by hand ([#2697](https://github.com/DenisSergeevitch/whales2human/pull/2697)).
-- **[Its repeat on S19A](../discoveries/closing-retagged.md):** right in 64 of 69, and against matched codas in 48 of 50 where 30.83 are expected. That page says so already, there is no new repeat.
+We ran the published commands that read these tables twice, on the tables as they are and with the missed pairs made alike as above ([the runner](rerun.md)):
 
-Neither verdict changes. **All other published commands that read these tables are running again.** Their list comes here before this page is proposed for merging.
+| Outcome | Commands |
+| --- | ---: |
+| the same output | 625 |
+| another output | 1,263 |
+| the command does not open these tables | 543 |
+| not tested: an input or a setting is missing here, or it starts another program | 1,286 |
+| not tested: more than two minutes | 191 |
+| the program stops on the new table, mostly at a check of its own | 222 |
+| not run yet | 205 |
+
+Of the 1,263 other outputs 1,078 differ in digits only. The rest changes a word like "fails", or a p that crosses a limit. These belong to 131 studies. We read the output, the page and the plan of each, and a second reader then tried to refute every changed test and most changed numbers.
+
+| A test turns | Before | After | Cases |
+| --- | --- | --- | ---: |
+| [Matching the caller's speed](../theories/failed/pace-adjustment.md), the main test | no better than shifted labels, 0.07277 against 0.07269 m/s | better, 0.07465 against 0.07502. It passes its plan now, by one date | 97 → 126 |
+| [Did the whale move less](../theories/current/turn-path.md), the corrected forecast | gains without any date | loses without 1 April. The original forecast had failed already | 769 → 718 |
+| [Which one turned](../theories/failed/alignment.md), the joint forecast | loses 0.48° | gains 0.14°, less than the 0.5° asked for | 66 → 80 |
+| [Closely spaced calls](../theories/failed/paired-context.md), against the opposite rule | loses | wins, but still loses to the whale's own past | 123 → 152 |
+| [A longer five-click call](../theories/failed/paired-path.md), against a shift by one call | wins | loses | 68 → 85 |
+| [When to borrow a turn](../theories/failed/turn-sign.md), against the last turn | loses 0.25° | gains 0.64°, but no turn at all is still the better forecast | 31 → 34 |
+| [Sound and tilt](../theories/failed/pitch-labels.md), without 31 March | loses | gains, on three dates. On all dates it still fails | 172 → 167 |
+
+**Mostly it is not that a coda counted twice.** Many programs find the time between two tags by the codas that both heard. With the missed pairs they can place more calls, so they get up to 30% more cases. If your program links two tags, use the list for that too.
+
+**What this cannot say.** In 78 rows the program compares the two rows of a pair, or takes the copied clicks as its cue. There we made the likeness ourselves, and the change means nothing. `changed.csv` marks them. Whoever wants to know more has to read the clicks of both rows. Of the 31 moved numbers 18 were read once only, all from theories that had failed and still do. Digits that changed in the other outputs were not read.
+
+- **[W01](../discoveries/closing.md)** is right in 69 of 72 cases, with the old rule in 71 of 74. @maksim201242 had found both repeats by hand ([#2697](https://github.com/DenisSergeevitch/whales2human/pull/2697)).
+- **[Its repeat on S19A](../discoveries/closing-retagged.md)** is right in 64 of 69, and against matched codas in 48 of 50 where 30.83 are expected. That page says so already, there is no new repeat.
 
 ## What it does not cover
 
