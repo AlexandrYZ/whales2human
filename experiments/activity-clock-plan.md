@@ -26,3 +26,15 @@ S19A/S01 coda alignment on fixed matches. Omit April as a check on
 the disputed offset. Keep the original scores visible. The strongest
 rivals remain dive phase, detection gaps and clock uncertainty.
 Abstain on receiver identity, actual reception and causal order.
+
+## Review amendment, 26 December 2026
+
+Post hoc. The maintainer supplied the expected 15/38 and 27/38
+before this rerun. Follow [the April clock audit](../theories/failed/next-click.md)
+for 091a depth and activity only. Subtract 11.23 seconds before
+rounding after the skip at 6432 s. Abstain on blocks spanning the
+missing segment. Preserve inter-tag click alignment, March cutoff,
+controls, thresholds and all sensitivity tests. For the coda check
+convert the sensor offset back to click time before mapping either
+recipient to its sensor. Independently regroup clicks and compare
+all matches and fixed readouts. Same replay command.
