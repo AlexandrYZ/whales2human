@@ -28,7 +28,7 @@ Of the hunting sperm whales in the same recordings 32% of 63 sets of clicks are 
 
 **Does the spacing belong to the caller?** The test has too few pairs to tell, 6 where the plan asks for 10. In all rows two clear ones from one direction in one recording have the same spacing within 0.1 ms in 64% of 11 pairs, rows of two encounters in 20%. In the development part it was 68% of 113 pairs.
 
-**It is no echo off the surface.** Such an echo would come later the higher the whale stands over the recorder (slope 1). In all rows the slope is +0.01 (−0.10 to +0.11), with 32 callers 12 to 80 degrees high. The 10 callers of the test stand too low to tell alone.
+**It is no echo off the surface.** Such an echo would come later the higher the whale stands over the recorder (slope 1). In all rows the slope is +0.01 (−0.10 to +0.11), with 32 callers 12 to 80 degrees high. The test alone has 10 callers, none seen higher than 38 degrees, and cannot tell: +0.09 (−0.04 to +1.80).
 
 **A second program** compares the sound with itself, without a spectrum. In all rows it finds the same spacing in 55 of the 65 clear ones with a whale near, and in 31 of the 98 unclear ones.
 
