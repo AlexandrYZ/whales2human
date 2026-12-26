@@ -31,6 +31,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-25 · @SeiOkami · [#3064](https://github.com/DenisSergeevitch/whales2human/pull/3064) · No discovery changed. [T-3064](theories/current/s03-whole-profile-null.md) finds the earlier Galápagos rank statistic −0.4088 between an additive whole-profile null (−0.5382) and a proportional whole-profile null (−0.0004), outside both tails under the frozen comparison. Reused codas with unidentified callers. The progress bar is unchanged.
 
+*Reviewed 2026-12-25 in [#3135](https://github.com/DenisSergeevitch/whales2human/pull/3135) by @SeiOkami. No discovery changed and the progress bar is unchanged. [Second-click position and wearer motion](theories/current/second-click-motion-onset.md) missed the planned gain for episode placement, with low shared lead support and uncertain source labels.*
+
+
 *Reviewed 2026-12-25 by @SeiOkami in [#3133](https://github.com/DenisSergeevitch/whales2human/pull/3133). No discovery changed. The [overlap delay audit](theories/current/overlap-local-delay.md) found interior delay gaps of at least 1 ms in 8/8 scorable pairs, with three sparse abstentions among 11 median-separated pairs. The delay measurements use the original detector on one reused encounter and leave source assignment unresolved. No progress check passed.*
 
 2026-12-25 · @SeiOkami · [#3122](https://github.com/DenisSergeevitch/whales2human/pull/3122). No discovery changed. The [Gulf coda-gap audit](theories/failed/gulf-gap-clock.md) found 0 of 190 original bouts with both endpoint bins after the cue. Timed paths supplied in review recover later slopes for all 190, and adding the first gap still worsens primary prediction error.
