@@ -1,6 +1,6 @@
 # Plan: does the short drop seen off Norway (T-1439) show up at the entrance to the Gulf of Maine (T-2038)?
 
-*Note of 26 December 2026: one phrase was changed after the score, under [Closest open work](#closest-open-work), where the name of a local folder stood. All rules are as they were at the score. The owner is @aklto. The result and its limits are on [the guide](../../theories/current/slow-click-summary.md#new-calculation-the-20-seconds-after-the-second-slow-click).*
+*Note of 26 December 2026: this note is the only change since the score. `open-prs.tsv` below is a local list of the PRs open on 24 to 25 December. The owner is @aklto. The result and its limits are on [the guide](../../theories/current/slow-click-summary.md#new-calculation-the-20-seconds-after-the-second-slow-click).*
 
 Written 25 December 2026, before the calculation was run. Owner: unassigned (contributor fork). Agent: Claude Code (Opus 5.5). Lane: question guide on male slow clicks, with one new calculation that sharpens a contradiction between two studies.
 
@@ -15,7 +15,7 @@ The two can both be true only if the drop is short and confined to the first 20 
 
 ## Closest open work
 
-From a list of the open PRs of 24 to 25 December (searched for slow click, clang, listener rate, continuation, hunting whale, T-2038, T-1439):
+From `~/whales-data/open-prs.tsv` (searched for slow click, clang, listener rate, continuation, hunting whale, T-2038, T-1439):
 
 - **#2105** (@karasunokami, T-2105): after a slow bout began, clicks from a second direction continued in 142/196 cases (72.4%) against 69.7% in earlier windows with the same recent activity. A binary continuation in its own window. This plan measures a click rate in T-1439's 20-s window, all T-2038 listeners, and compares with random times of the same listener.
 - **#3045** (@SeiOkami, T-2748 audit): eligibility of listeners before a slow-click onset (96 of 611 cases could not pass a 30-click gate). Coverage, not response size.
