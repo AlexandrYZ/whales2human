@@ -2,6 +2,7 @@
 import csv
 import sys
 from collections import Counter
+from itertools import product
 from pathlib import Path
 
 import numpy as np
@@ -73,7 +74,7 @@ def pool(series, b, t, indices, wait):
     h = tb.searchsorted(onset - 3) - 2
     j = ta.searchsorted(tb[h], side="right") - 1
     ok = (h >= 1) & (k < len(tb)) & (j >= 0) & (tb[h] - ta[j] < 60)
-    ok[ok] &= t[indices[ok] + 4] < tb[k[ok]]
+    ok[ok] = t[indices[ok] + 4] < tb[k[ok]]
     assert ok[0]
     i, k, h, j = (x[ok] for x in (indices, k, h, j))
     p = np.median(np.diff(t[i[:, None] + np.arange(4)]), axis=1)
@@ -92,7 +93,8 @@ def pool(series, b, t, indices, wait):
     time = t[i[candidates]]
     order = np.lexsort((time, abs(time - t[i[0]]), cost[candidates]))
     take = np.r_[0, candidates[order]]
-    return t[i[take]], t[i[take]+2], h[take], k[take]
+    differences = {key: abs(v[take] - v[0]) for key, v in values.items()}
+    return t[i[take]], t[i[take]+2], h[take], k[take], differences
 
 
 def outcome(series, b, h, k):
@@ -103,13 +105,13 @@ def outcome(series, b, h, k):
                 gain=abs(d) - abs(f[k] - max(0, f[h] - 1)))
 
 
-def compare(event, block, series, marks, run, free, coverage):
+def compare(event, block, series, marks, run, free, coverage, alternatives):
     b = 1 - event["sender"]
     t, tb = marks[b], series[b][0]
     first = run[0][b]
     wait = max(marks[j][run[11][j]] for j in (0, 1)) + 10 - t[first]
     nearby = free[b][abs(t[free[b]] - t[first]) <= 3600]
-    start, third, h, k = pool(series, b, t, np.r_[first, nearby], wait)
+    start, third, h, k, differences = pool(series, b, t, np.r_[first, nearby], wait)
     assert k[0] == event["k"]
     for name in VARIANTS:
         activity = coverage[b].get(name, coverage[b]["primary"])
@@ -128,10 +130,15 @@ def compare(event, block, series, marks, run, free, coverage):
         if keep.any():
             j = np.flatnonzero(keep)[0]
             activity.check_prefix(start[j], third[j], tb[k[j]])
-            row.update(b_mid=mid[j], prior_gap=round(abs(prior[0]-prior[j]), 5),
+            row.update(b_mid=mid[j], prior=prior[0], b_prior=prior[j],
+                       prior_gap=round(abs(prior[0]-prior[j]), 5),
                        recent_gap=round(abs(recent[0]-recent[j]), 5))
+            row.update({"diff_" + key: val[j] for key, val in differences.items()})
             row.update({"b_" + key: value for key, value in
                         outcome(series, b, h[j], k[j]).items()})
+            if name == "primary":
+                keys = sorted(set(zip(h[keep], k[keep])))
+                alternatives.append([outcome(series, b, ref, target) for ref, target in keys])
         yield row
 
 
@@ -147,6 +154,8 @@ def summarize(name, rows):
     def contrast(field):
         return col(field) - col("b_" + field)
 
+    print(name, "prior seconds", round(col("prior").mean(), 4), round(col("b_prior").mean(), 4))
+    print("  median differences", *(round(np.median(col("diff_"+s)), 4) for s in SCALES))
     delta = contrast("D")
     blocks = np.unique(col("block"))
     leave = [delta[col("block") != b].mean() for b in blocks if len(blocks) > 1]
@@ -157,8 +166,8 @@ def summarize(name, rows):
     for side in ("", "b_"):
         d = col(side+"D")
         print("  falls/ties/rises", sum(d < 0), sum(d == 0), sum(d > 0),
-              "mean D, repeat MAE, gain",
-              *(round(col(side+k).mean(), 4) for k in ("D", "error", "gain")))
+              "mean D, repeat MAE, gain, from last",
+              *(round(col(side+k).mean(), 4) for k in ("D", "error", "gain", "last")))
     print("  contrast, detrended, from last, gain difference",
           *(round(x.mean(), 4) for x in (delta, delta - contrast("P"),
                                          contrast("last"), contrast("gain"))))
@@ -168,6 +177,35 @@ def summarize(name, rows):
         part = delta[col(key) == value]
         if len(part):
             print(" ", key, value, len(part), round(part.mean(), 4))
+
+
+def challenge(rows, alternatives):
+    """Post-score range, counting each choice of control row pairs once."""
+    n = len(rows)
+    # Each matched run here is its own block, with both directions represented.
+    assert n == len(alternatives) == len({r["block"] for r in rows}) == 12
+    assert len({r["A"] for r in rows}) == 2
+    print("options", *(len(a) for a in alternatives))
+
+    def values(r):
+        return r["D"], r["D"] - r["P"], r["last"], r["gain"]
+
+    real = np.array([values(r) for r in rows])
+    for distinct in (False, True):
+        totals, passed = [], 0
+        for choice in product(*alternatives):
+            if distinct and len({c["row"] for c in choice}) != n:
+                continue
+            delta = real - np.array([values(c) for c in choice])
+            total = delta.sum(axis=0)
+            totals.append(total)
+            if (max(total[:2]) <= -n and total[3] > 0 and
+                    total[0] - delta[:, 0].min() < 0):
+                passed += 1
+        print("distinct required", distinct, "passes", passed, "of", len(totals))
+        if totals:
+            print("  D, detrended, last, gain difference min/max",
+                  np.round(np.percentile(totals, [0, 100], axis=0) / n, 4))
 
 
 def main(directory, output=None):
@@ -191,12 +229,13 @@ def main(directory, output=None):
                              minus1=Activity(full[b], offset - 1),
                              plus1=Activity(full[b], offset + 1),
                              soc=Activity(narrow[b], offset)))
-    rows = []
+    rows, alternatives = [], []
     block, last = 0, -np.inf
     for event in events:
         block += int(event["issue"] - last > 600)
         last = event["issue"]
-        rows.extend(compare(event, block, series, marks, runs[event["run"]-1], free, coverage))
+        rows.extend(compare(event, block, series, marks, runs[event["run"]-1],
+                            free, coverage, alternatives))
     if output:
         with open(output, "w", newline="") as file:
             writer = csv.DictWriter(file, fieldnames=list(dict.fromkeys(k for r in rows for k in r)))
@@ -209,6 +248,7 @@ def main(directory, output=None):
             shared = {r["run"] for r in keep}
             summarize("original on same runs", [r for r in rows if
                       r["rule"] == "original" and r["run"] in shared])
+            challenge(keep, alternatives)
 
 
 if __name__ == "__main__":
