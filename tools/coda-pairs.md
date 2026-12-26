@@ -64,23 +64,24 @@ In the dialogues of S01 the rule finds 339 of 462, in `DominicaCodas.csv` 336 of
 
 ## What changes in published results
 
-**Among the results that we could compare, the main conclusion of no discovery changes.** In 7 studies a test falls on the other side of its limit. On 30 more pages a number moves and the study keeps its reading. [changed.csv](../experiments/coda-pairs/changed.csv) names them, with line, both numbers and one sentence each. **Look there for the name of your program.**
+**Among the results that we could compare, the main conclusion of no discovery changes.** In 8 studies a test falls on the other side of its limit. On 32 more pages a number moves and the study keeps its reading. [changed.csv](../experiments/coda-pairs/changed.csv) names them, with line, both numbers and one sentence each. **Look there for the name of your program.**
 
-We ran the published commands that read these tables twice, on the tables as they are and with the missed pairs made alike as above ([the runner](rerun.md)). One part of ten is still running.
+We ran the published commands that read these tables twice, on the tables as they are and with the missed pairs made alike as above ([the runner](rerun.md)).
 
 | Outcome | Commands |
 | --- | ---: |
-| the same output | 625 |
-| another output | 1,263 |
-| the command does not open these tables | 543 |
-| not tested: an input or a setting is missing here, or it starts another program | 1,286 |
-| not tested: more than two minutes | 191 |
-| the program stops on the new table, mostly at a check of its own | 222 |
+| the same output | 676 |
+| another output | 1,363 |
+| the command does not open these tables | 583 |
+| not tested: an input or a setting is missing here, or it starts another program | 1,370 |
+| not tested: more than two minutes | 210 |
+| the program stops on the new table, mostly at a check of its own | 233 |
 
-Of the other outputs 185 have more or fewer words like "fails", or a p that crosses a limit, or another number of p. They belong to 146 studies, and we read all of these: the output, the page and the plan. A second reader then tried to refute every changed test and about half of the changed numbers, and a third one checked the list. We did not look at the other 1,078 one by one.
+Of the other outputs 201 have more or fewer words like "fails", or a p that crosses a limit, or another number of p. They belong to 157 studies, and we read all of these: the output, the page and the plan. A second reader then tried to refute every changed test and about half of the changed numbers, and a third one checked the list. We did not look at the other 1,162 one by one.
 
 | A test turns | Before | After | Cases |
 | --- | --- | --- | ---: |
+| [A slower opening and steadier movement](../theories/current/paired-evenness.md), the whole study | inconclusive: the gain is too small, but the forecast beats one that always adjusts, .3532 against .3676 | by its own plan the forecast is retired: always adjusting wins, .3592 against .3646. It depends on 31 March | 81 → 99 |
 | [Matching the caller's speed](../theories/failed/pace-adjustment.md), the main test | no better than shifted labels, 0.07277 against 0.07269 m/s | better, 0.07465 against 0.07502. It meets its planned tests on this table. But only 31 March tests the timing, and one call on 19 March brings 83% of the gain over the whale's own speed | 97 → 126 |
 | [Did the whale move less](../theories/current/turn-path.md), the corrected forecast | gains whichever date is left out | loses without 1 April. The original forecast had failed already | 769 → 718 |
 | [Which one turned](../theories/failed/alignment.md), the forecast of the listener alone | loses 0.52° | gains 0.12°. Both whales together still gain less than the 0.5° asked for, so the study still fails | 66 → 80 |
@@ -89,11 +90,11 @@ Of the other outputs 185 have more or fewer words like "fails", or a p that cros
 | [When to borrow a turn](../theories/failed/turn-sign.md), against the last turn | loses 0.25° | gains 0.64°, but no turn at all is still the better forecast | 31 → 34 |
 | [Sound and tilt](../theories/failed/pitch-labels.md), without 31 March | both forecasts lose | both gain on average over the three other dates. With all four they still lose | 96 → 94 |
 
-**Mostly it is not a coda that counted twice.** In 31 of 39 rows the program finds more calls that both tags recorded, and so gets more cases, often a fifth to a quarter more. Many programs set the clock between two tags by such calls. In the other 8 rows calls now count once. So if your program links two tags, use the list for that too.
+**Mostly it is not a coda that counted twice.** In 32 of 42 rows the program finds more calls that both tags recorded, and so gets more cases, often a fifth to a quarter more. Many programs set the clock between two tags by such calls. In the other 10 rows calls now count once. So if your program links two tags, use the list for that too.
 
-**What this cannot say.** To make the programs see the pair, we copied the click pattern of one recording into the other. That can change the very signal that a study tests, the answer that it forecasts, or whether a record can be matched to another file. In 90 rows it does, and there the change means nothing. `changed.csv` marks them. One of them is [the distance from arrival times](../theories/failed/receiver-bound.md): its program now passes its two-date test, but in nine of the added pairs the two tags do not start with the same click, and without these it fails as before.
+**What this cannot say.** To make the programs see the pair, we copied the click pattern of one recording into the other. That can change the very signal that a study tests, the answer that it forecasts, or whether a record can be matched to another file. In 96 rows it does, and there the change means nothing. `changed.csv` marks them. One of them is [the distance from arrival times](../theories/failed/receiver-bound.md): its program now passes its two-date test, but in nine of the added pairs the two tags do not start with the same click, and without these it fails as before.
 
-Of the 32 moved numbers 17 were read once only, all from theories that had failed and still do.
+Of the 34 moved numbers 17 were read once only, all from theories that had failed and still do.
 
 - **[W01](../discoveries/closing.md)** is right in 69 of 72 cases, with the old rule in 71 of 74. @maksim201242 had found both repeats by hand ([#2697](https://github.com/DenisSergeevitch/whales2human/pull/2697)).
 - **[Its repeat on S19A](../discoveries/closing-retagged.md)** is right in 64 of 69, and against matched codas in 48 of 50 where 30.83 are expected. That page says so already, there is no new repeat.
