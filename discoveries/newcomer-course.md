@@ -1,12 +1,14 @@
-# Whales that hunt already foretell where the next one swims, before its first click
+# A whale that begins to click already swims the way of those that hunt, and not towards them
 
 Sperm whales that hunt at the same time [tend to swim the same way](shared-course.md). Until now every whale in that finding had been clicking for a while. Here we take **whales that have only just begun to click, on their way down**. Of these we know nothing yet. All we have is the movement of the others, up to the moment of the newcomer's first click.
 
 **That movement foretells the newcomer's.** In a planned test on 120 newcomers and 24 days they swam the way of the hunters from their first minutes, with a slope of **+0.94 (0.76 to 1.28)**, where 0 means that the hunters tell nothing and 1 that the newcomer moves as they do. It is so when the hunters are 200 m deeper and more, and when the newcomer is still above 200 m. **So whales do not first find the common way at the depth where they hunt. They bring it with them.**
 
+**And they do not swim to the hunters.** The clicks of a hunting whale tell others where it hunts. If newcomers used that to find food they would head for it. In a [second planned test](#nor-do-they-go-to-the-hunters) they do not: -0.06 m/s towards the hunters (-0.23 to 0.08), beside a speed of about 1 m/s.
+
 This does not show that they listen. Whales of one group may have agreed on the way at the surface, or an hour before.
 
-[NEW] · owner @abarsegov, with a Claude Code agent. [Plan](../experiments/newcomer-course/plan.md) public as `31ee1a024ee`, scored once a few seconds later, so the order rests on our own time stamps. The recordings are known, and so was the common course in them. Newcomers alone had not been looked at in the seasons of the test. No person has checked it yet.
+[NEW] · owner @abarsegov, with a Claude Code agent. [Plan](../experiments/newcomer-course/plan.md) public as `31ee1a024ee`, scored once a few seconds later, [second plan](../experiments/newcomer-course/plan-join.md) as `9ca122c2597`, the same way. So the order rests on our own time stamps. The recordings are known, and so was the common course in them. Newcomers alone had not been looked at in the seasons of the test. No person has checked it yet.
 
 ![Left: velocities of 73 whales that have just begun to click, turned so that the whales that hunt already swim up. Most dots lie in the upper half. Right: slopes with intervals for the season of the plan, the test and four later checks, all clear of what hunters turned at random give.](../experiments/newcomer-course/newcomer-course.png)
 
@@ -55,16 +57,33 @@ The group has been there before. So we took the common course of recordings 0.2 
 
 The earlier course tells most, and the hunters of the moment add to it. **That is not yet a sign that newcomers follow.** Both are rough measurements of one course, and two rough measurements are better than one. The newcomer itself may be among the whales heard earlier.
 
+## Nor do they go to the hunters
+
+The newcomer's velocity is explained by two things at once: the common way, and the direction to the hunters as they were just before its first click. The second part is a speed towards them. The [plan](../experiments/newcomer-course/plan-join.md) asked for both widened intervals to end below +0.30 m/s. That is a third of a newcomer's speed, 0.9 to 1.0 m/s in the middle. The plan had said 1.1 and a quarter, from a rougher first look.
+
+| Speed towards the hunters, m/s | The test, 120 newcomers on 24 days | Widened | 2018-2019, used for the plan |
+| --- | ---: | ---: | ---: |
+| **To the middle of the hunters** | **-0.06 (-0.23 to 0.08)** | **-0.30 to 0.14** | -0.01 (-0.16 to 0.16) |
+| **To the nearest hunter** | **-0.07 (-0.25 to 0.08)** | **-0.33 to 0.15** | +0.02 (-0.14 to 0.19) |
+
+**Going to them at 0.30 m/s or more is ruled out** ([output](../experiments/newcomer-course/test-join.txt)). All seasons together, no test, give -0.03 (-0.15 to 0.08), widened -0.18 to 0.11, for 211 newcomers.
+
+- **Would we have seen it?** Made-up newcomers that go to the hunters at 0.30 m/s are called "ruled out" in 1% of 400 tries, at 0.45 m/s never. If every distance is wrong by 20%, a speed of 0.45 is still seen as 0.44 ([later look](../experiments/newcomer-course/after-join.txt)).
+- **The hunters are not simply in place around it.** They are ahead of the newcomer, beside it and behind it about as often as chance has it: 26%, 52% and 22% over all seasons, where chance gives 25, 50 and 25.
+- **Nearer than 1.5 km** newcomers of the test even moved away a little, -0.18 m/s (-0.34 to -0.05, widened -0.41 to 0.00). In 2018-2019 they did not (-0.03). We do not count it.
+- Whales that hunt already [do not steer to one gap](../theories/failed/gap-keeping.md) between them either.
+
 ## What it means
 
 - **A rival gets weaker.** If whales turned the same way only because each found the same food at depth, a whale that has just left the surface would not know that way. It does. Food can still be the reason for the way of the *group*, found on earlier dives.
 - **What remains:** a course the group keeps from dive to dive, set by listening, by habit or by moving food.
-- **For a listener:** a newcomer could hear the hunters from the first metre of its dive, and what they tell would be right. Whether it uses this we cannot say.
+- **For a listener:** what the clicks of the others foretell is the *way*, not a *place* to go to. A newcomer that listened for the whales with food and joined them would swim towards them, and that is not what we see in its first minutes. If the clicks are used at all here, then for keeping a course beside the others.
 - The way is easier to foretell than the depth. For the depth at which a newcomer stops [the same question](../theories/failed/newcomer-depth.md) was not confirmed.
 
 ## What it does not show
 
 - **Listening, following or a signal.** See above.
+- **That no whale ever joins another.** Slower than 0.30 m/s, later in the dive, or at the surface before we hear it, whales may go to each other. If a few do and most do not, the mean hides them.
 - **Other places.** 116 of the 120 newcomers of the test are from Blake Escarpment, as are all of 2018-2019. 30 are from one day, 10 September 2018.
 - **The surface.** We hear a whale only when it clicks, in the middle at 276 m in these first minutes. What it did above we do not know.
 - **A forecast in use.** Who counts as a newcomer or a hunter is decided a little later: a newcomer by a minute of steady descent, a hunter by being heard for 30 s beside it, so that the two are surely two whales. The velocity of the hunters uses nothing after the first click.

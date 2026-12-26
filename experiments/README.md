@@ -41720,6 +41720,18 @@ python3 after.py
 
 The first command is the planned score, ten seconds. Expect `1. all newcomers` with +0.94 (+0.76 to +1.28), `2. hunters 200 m deeper` with +0.85 (+0.73 to +1.12), and `1. HOLDS · 2. HOLDS` ([output](newcomer-course/test.txt)). What follows "no vote" had none. `explore` is the season on which the method was chosen ([output](newcomer-course/explore.txt)), `count` the numbers known before the score ([output](newcomer-course/count.txt)). `python3 newcomer_course.py worlds` makes newcomers with a known slope, half a minute on four cores ([output](newcomer-course/worlds.txt)). `after.py` came after the score ([output](newcomer-course/after.txt)). After the score we also corrected how many separate times the program prints for a part of the newcomers. No slope, interval or p changed. `python3 figure.py newcomer-course.png` needs matplotlib.
 
+**Does it swim towards them?** [Second plan](newcomer-course/plan-join.md), same table:
+
+```sh
+python3 join.py test
+python3 join.py explore
+python3 join.py count
+python3 join.py worlds
+python3 after-join.py
+```
+
+Expect -0.06 m/s (-0.23 to +0.08) to the middle of the hunters, -0.07 (-0.25 to +0.08) to the nearest one, and `GOING TO THE HUNTERS AT 0.30 m/s OR MORE IS RULED OUT` ([output](newcomer-course/test-join.txt)). The others make [explore-join.txt](newcomer-course/explore-join.txt), [count-join.txt](newcomer-course/count-join.txt), [worlds-join.txt](newcomer-course/worlds-join.txt) and, after the score, [after-join.txt](newcomer-course/after-join.txt).
+
 [`whales.csv`](newcomer-course/whales.csv) has one row for each newcomer and for each window of two minutes of a hunter before the newcomer's first click: speeds along and across the line of sight with their errors, bearing, distance, depth. `python3 newcomer_course.py table OUT.csv TRACKS.pkl` makes it, and `python3 after.py table TRACKS.pkl` makes [`context.csv`](newcomer-course/context.csv), from the tracks of [`adeon/scan.py`](adeon/scan.py) after `echo_check.py`, for the lander that tilted with the verticals of [#2968](https://github.com/DenisSergeevitch/whales2human/pull/2968).
 
 ## May deadline
