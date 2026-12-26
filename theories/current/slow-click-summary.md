@@ -133,7 +133,7 @@ Do not use these again for a slow-click question about listeners, answers or aud
 
 ## Related PRs
 
-As of 26 December 2026. The first three were merged after this page was begun, and their numbers are taken from their PR pages.
+As of 26 December 2026. The first three were merged after this page was begun, and their numbers are taken from their PR pages. The last two were open on 25 December.
 
 - [#3019](https://github.com/DenisSergeevitch/whales2human/pull/3019) and [#2967](https://github.com/DenisSergeevitch/whales2human/pull/2967) (@abarsegov, the second with measurements by @GusevV1987), merged on 25 December: T-2122 checked from the sound. Its verdict stands.
 - [#3045](https://github.com/DenisSergeevitch/whales2human/pull/3045) (@SeiOkami), merged on 26 December: which listeners of T-2748 had qualified before the onset. Its verdict is unresolved.
