@@ -139,7 +139,7 @@ back. [Ordering and nearest controls](../../experiments/third-entry/order.txt)
 
 ## Could the same clicks count as another start?
 
-26 December 2026 · @v-boop-bop with OpenAI Codex · [exploratory follow-up](https://github.com/DenisSergeevitch/whales2human/pull/3047#issuecomment-8085209717)
+26 December 2026 · @v-boop-bop with OpenAI Codex · [#3200](https://github.com/DenisSergeevitch/whales2human/pull/3200) · [exploratory follow-up](https://github.com/DenisSergeevitch/whales2human/pull/3047#issuecomment-8085209717)
 
 One of the eight first appearances changes score when the same clicks are
 grouped differently. On 2 March 2015, sw061b, bout 39, compare these CSV
