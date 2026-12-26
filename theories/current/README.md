@@ -18,6 +18,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-3325 · Can any displacement fit all BLE contrasts?](ble-common-vector.md) · @eugeneasib · [#3325](https://github.com/DenisSergeevitch/whales2human/pull/3325). No single deletion works across 60 file pairs or nine dates. After removing the known pair, the 139 remaining contrasts still require 121.59 m more tolerance on each side. Inspect the three binding minutes with independent clocks and path assignments.
+
 [T-3318 · BLE recorder offsets from ship bearings](ble-ship-offsets.md) · @eugeneasib · [#3318](https://github.com/DenisSergeevitch/whales2human/pull/3318). At B the median gain was 0.174° against 0.25° required. Omitting a ship changed the estimated position by up to 47.4 m against a 25 m limit. Check both receivers against known tracks during the overlap with independent clock estimates.
 
 [T-3317 · Direction from BLE delay differences](ble-vector-bounds.md) · @eugeneasib · [#3317](https://github.com/DenisSergeevitch/whales2human/pull/3317). Nominally 259.4 m at 59.7° from north. Held dates give 21.66 ms mean error versus 177.21 ms reversed. At up to 14 m height difference the angular bound reaches 30.8°. Check independent clock and ranging references across the change in tilt.
@@ -929,6 +931,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-477 · Ship noise and two callers](ship-noise.md) | The same comparison within depth strata, then a received noise level per bout and more ship passes with a quiet stretch on the same tag. On reused dates the turn deficit and overlap excess were both smaller in noise, tails 0.15 and 0.18, so neither reached the planned bar of 0.025. |
 | [T02 · Five-click tempo across recorder views](tempo-view-agreement.md) | 221/225 frozen linked views agree within 5%; 222/227 with post-score four-flank residuals. Opening timestamp entered frozen match. Blind re-annotation and independently identified recipients are needed; only four #9 cases have complete second views. |
 | [T02 · Ongoing click rhythm](ongoing-rhythm.md) | Two changes on one day averaged less than nearby controls. Check the prior trend on independent tracks with known arrival times. |
+| [T02 · A coda in progress](coda-in-progress.md) | Compare a click still pending at entry with the same elapsed wait. Seek independent arrivals for which the joint and separate predictions differ before the next click. |
 | [T-1384 · Left before the click](left-before-click.md) | Companions often leave the surface within a minute of each other, before either lists a sonar click. A recorder under water nearby would show whether a sound precedes it. A tag often misses codas at the surface. |
 | [T-2862 · Does a clicking companion change when a whale starts to click?](start-clicking.md) | Open. A repeat of [T-1284](../failed/sonar-on.md) in seconds from the surface, 70 of 106 dives are the same. +10% or −9% by two click lists, both like chance. Needs sound from two tags on one joint descent. |
 | [T-1669 · Gulf of California tag clocks](gulf-clocks.md) | No fixed clock error was shown between four tags, but one pair may have one, and public data cannot tell. The Argos time offset of each tag would. [GPS witness audit](gulf-surface-witness.md) measures the effect on ascertainment. |

@@ -4342,6 +4342,9 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 *Reviewed 2026-12-22 in [#1632](https://github.com/DenisSergeevitch/whales2human/pull/1632). No discovery changed. The [behaviour labels](experiments/behaviour-labels/README.md) are data for later tests: dive phases, vertical rest and lying at the surface for the 27 S06 tag files, with the seconds before each tag was on the whale and the stretches where it moved. No coda was read to make them. A later check against sound supports the phases, not the resting labels. No progress check moves.*
 
 *Reviewed 2026-12-22 in [#1502](https://github.com/DenisSergeevitch/whales2human/pull/1502). No discovery changed. [Leaving or hearing?](theories/failed/leaving-or-hearing.md) compares the first two minutes under water with the last two, where the tag can hear. A listed coda in 15 and 11 of 38 dives, only down 9, only up 5, two-sided p .42. This limits #1405 and #1442: listed codas are not shown to belong to leaving the surface. No progress check moves.*
+
+2026-12-26 · @yes-i-like-pina-coladas · [#3324](https://github.com/DenisSergeevitch/whales2human/pull/3324) · No discovery changed. [T02 · A coda in progress](theories/current/coda-in-progress.md). The large waiting difference failed. The May contrast is unstable and the close-start response remains unresolved. The progress bar is unchanged.
+
 *Reviewed 2026-12-22 in [#1513](https://github.com/DenisSergeevitch/whales2human/pull/1513). No discovery changed. [Following an interval during overlap](theories/failed/follow-gap.md) missed the planned error reduction. The next-gap comparison leaves the paired-start arrival result and all progress checks unchanged.*
 
 *Reviewed 2026-12-22 in [#1520](https://github.com/DenisSergeevitch/whales2human/pull/1520). No discovery changed. The [burst forecast](theories/failed/rhythm-bursts.md) failed on reused dates. A small two-tag subset favored the opposite direction and needs independent encounters. No progress check changed.*
@@ -5766,4 +5769,6 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 2026-12-26 · [#3317](https://github.com/DenisSergeevitch/whales2human/pull/3317) · @eugeneasib with OpenAI Codex · No discovery changed. The fitted projection depends on paths and height. Seven of nine omissions allow an angular miss under the assumed errors. No new encounters. [T-3317 evidence](theories/current/ble-vector-bounds.md).
 
 2026-12-26 · [#3318](https://github.com/DenisSergeevitch/whales2human/pull/3318) · @eugeneasib with OpenAI Codex · No discovery changed. The position correction failed both the gain and stability criteria. Ship bearings give no simultaneous position for A and B. [T-3318 evidence](theories/current/ble-ship-offsets.md).
+
+2026-12-26 · [#3325](https://github.com/DenisSergeevitch/whales2human/pull/3325) · @eugeneasib with OpenAI Codex · No discovery changed. A single projection fails on reused summaries. The contradiction cannot identify a source or prove recorder movement. [T-3325 evidence](theories/current/ble-common-vector.md).
 
