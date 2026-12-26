@@ -58,7 +58,10 @@ def inputs(root):
                 archive[path.name[:9]] = checksum, root / path
     assert len(archive) == 23 and set(tag[2:8].replace("_", "-") for tag in archive) == GROUPS.keys()
     archive.pop("sw16_133b")
-    for checksum, path in archive.values():
+    for tag, (checksum, path) in archive.items():
+        if tag == "sw15_061c" and not path.exists():
+            print("Inventory-only 061c pressure absent; no corresponding S19A rows expected.")
+            continue
         digest(path, checksum)
     inv = pinned("behaviour-labels/deployments.csv")
     if hashlib.sha256(inv).hexdigest() != INVENTORY:
@@ -69,6 +72,8 @@ def inputs(root):
         for line, row in enumerate(csv.DictReader(handle), 2):
             a, duration, focal = (number(row[key]) for key in ("TsTo", "Duration", "Focal"))
             calls[row["Tag"]].append((line, a, duration, focal))
+    if "sw061c" in calls:
+        raise ValueError("061c unexpectedly has local S19A rows")
     archive.pop("sw15_061c")
     return archive, inventory, calls
 
