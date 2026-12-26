@@ -125,7 +125,7 @@ def matching_rules(data: dict) -> list[str]:
         "- **Date of an S01 coda.** The first six characters of `REC` are the tag, for example `sw061b` in `sw061b001_124`. The date is the one S19A gives for that tag.",
         f"- **Listed in the same way ({n_shared} cases).** A case is a coda with the one before and the one after it, both gaps at most 10 s. It counts if S01 has a case with the same tag, the same click counts of the three codas, and the same gap before, gap after and length of the middle coda, each rounded to 0.01 s.",
         f"- **Long coda cut in S01 ({n_long} codas).** Same tag, same start rounded to 0.01 s, and the coda is more than 0.1 s longer in S19A.",
-        "- **The recount matches in another way.** `check.py` first takes 7,446.3355 s off the S01 starts of `sw133a`, a [known clock fault](../../tools/known-faults.md). It then pairs codas of the same tag whose starts differ by less than 0.005 s. For a case, all three codas need such a partner with the same click count. For a long coda, the 0.1 s rule is the same. Both ways give the same numbers.",
+        "- **The recount matches in another way.** `check.py` first takes 7,446.3355 s off the S01 starts of `sw133a`, a known clock fault ([`dialogue-133a-clock`](../../tools/known-faults.csv)). It then pairs codas of the same tag whose starts differ by less than 0.005 s. For a case, all three codas need such a partner with the same click count. For a long coda, the 0.1 s rule is the same. Both ways give the same numbers.",
     ]
 
 
