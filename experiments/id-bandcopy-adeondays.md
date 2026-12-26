@@ -36,3 +36,7 @@ Credit UNH and JASCO via [NOAA ADEON](https://doi.org/10.25921/0ysj-0c90), the a
 ```sh
 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_bandcopy_adeondays.py ../inputs
 ```
+
+## T-1641 gap transfer
+
+[Replay](id-bandcopy-adeongap.md) · Excluding one SAV training date leaves zero answers at 0.95. At fixed volume the natural outsider count among issued links rises from 7 to 10. Screening geometry leaves no BLE pairs.
