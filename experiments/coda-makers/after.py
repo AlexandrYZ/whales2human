@@ -11,7 +11,8 @@
 4. Rows with a sperm whale near at Blake Escarpment against rows with none near: how often is the difference as large if encounters are shuffled between the two?
 5. The corrected test at Blake Escarpment if each encounter counts the same, whatever number of rows it holds, again with all ways to draw the encounters.
 6. The list blake.csv: how many of its clear rows could be false? Of the rows of other animals a share f looks clear. If no unclear row were a sperm whale's, the false
-   ones would be f / (1 - f) times the unclear rows. That is an upper end. f comes from days with dolphins or pilot whales alone (plan.md) and from the rows with no sperm whale near."""
+   ones would be f / (1 - f) times the unclear rows. That is an upper end. f comes from days with dolphins or pilot whales alone (plan.md) and from the rows with no sperm whale near.
+7. The list blake.csv: whose listeners have been looked at already? The development run of #3090 took every row of BLE2018-384 up to 60 degrees high, at the real times."""
 import argparse, csv, datetime as dt, gzip, itertools, math, pathlib, sys
 import numpy as np
 
@@ -49,6 +50,8 @@ def main():
     rows = M.read(HERE / "results/blake.csv"); own = [r for r in rows if r["shown_by"] == "own pulses"]; rest = len(rows) - len(own); far = [int(r["clear"]) for r in b]
     say(f"6. The list blake.csv: {len(own)} of {len(rows)} rows have clear pulses, {sum(float(r['hours']) > 2 for r in own)} of them with no sperm whale followed within 2 hours")
     for name, x, y in (("dolphins or pilot whales alone", 11, 66), ("no sperm whale near", sum(far), len(far))): say(f"  {name + ':':32s} {x} of {y} = {x / y:.0%} look clear, so at most {rest * x / (y - x):.1f} of the {len(own)} are false")
+    seen = [r for r in rows if r["recorder"] == "BLE2018-384" and float(r["height"]) <= 60]; shown = [r for r in rows if r["shown_by"]]
+    say(f"7. Listeners looked at in the development run of #3090: {len(seen)} rows of the list, {sum(bool(r['shown_by']) for r in seen)} of the {len(shown)} that are probably a sperm whale's")
     (HERE / "results/after.txt").write_text("\n".join(out) + "\n")
 
 

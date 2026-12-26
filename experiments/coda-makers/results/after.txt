@@ -15,3 +15,4 @@
 6. The list blake.csv: 111 of 186 rows have clear pulses, 3 of them with no sperm whale followed within 2 hours
   dolphins or pilot whales alone:  11 of 66 = 17% look clear, so at most 15.0 of the 111 are false
   no sperm whale near:             4 of 71 = 6% look clear, so at most 4.5 of the 111 are false
+7. Listeners looked at in the development run of #3090: 148 rows of the list, 101 of the 126 that are probably a sperm whale's
