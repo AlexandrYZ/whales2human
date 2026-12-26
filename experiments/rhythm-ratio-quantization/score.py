@@ -17,6 +17,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import bisect
 import csv
 import datetime
 import hashlib
@@ -151,6 +152,12 @@ def normalize_hebrew_date(raw: str) -> str:
     return s
 
 
+def read_icis(row: dict[str, str], nc: int) -> list[float] | None:
+    """Gaps 1 to nc - 1 of a coda, or None if one is missing or below 15 ms."""
+    icis = [parse_float(row.get(f"ICI{k}")) for k in range(1, nc)]
+    return None if any(v is None or v < MIN_ICI_S for v in icis) else icis
+
+
 def load_s02(path: Path) -> tuple[list[dict[str, Any]], dict[str, int]]:
     codas: list[dict[str, Any]] = []
     stats = {
@@ -181,15 +188,8 @@ def load_s02(path: Path) -> tuple[list[dict[str, Any]], dict[str, int]]:
             if nc is None or nc < 3 or nc > 31:
                 stats["excluded_nclicks"] += 1
                 continue
-            icis: list[float] = []
-            ok = True
-            for k in range(1, nc):
-                v = parse_float(row.get(f"ICI{k}"))
-                if v is None or v < MIN_ICI_S:
-                    ok = False
-                    break
-                icis.append(v)
-            if not ok:
+            icis = read_icis(row, nc)
+            if icis is None:
                 stats["excluded_bad_ici"] += 1
                 continue
             codas.append({"date_unit": date_s, "nclicks": nc, "icis": icis, "clan": clan})
@@ -230,15 +230,8 @@ def load_s782m(path: Path) -> tuple[list[dict[str, Any]], dict[str, int]]:
             if nc is None or nc < 3 or nc > 10:
                 stats["excluded_nclicks"] += 1
                 continue
-            icis: list[float] = []
-            ok = True
-            for k in range(1, nc):
-                v = parse_float(row.get(f"ICI{k}"))
-                if v is None or v < MIN_ICI_S:
-                    ok = False
-                    break
-                icis.append(v)
-            if not ok:
+            icis = read_icis(row, nc)
+            if icis is None:
                 stats["excluded_bad_ici"] += 1
                 continue
             loc = (row.get("loc") or "").strip()
@@ -282,15 +275,8 @@ def load_s01(path: Path) -> tuple[list[dict[str, Any]], dict[str, int]]:
             if nc is None or nc < 3 or nc > 10:
                 stats["excluded_nclicks"] += 1
                 continue
-            icis: list[float] = []
-            ok = True
-            for k in range(1, nc):
-                v = parse_float(row.get(f"ICI{k}"))
-                if v is None or v < MIN_ICI_S:
-                    ok = False
-                    break
-                icis.append(v)
-            if not ok:
+            icis = read_icis(row, nc)
+            if icis is None:
                 stats["excluded_bad_ici"] += 1
                 continue
             codas.append({"date_unit": date_s, "nclicks": nc, "icis": icis})
@@ -380,21 +366,14 @@ def load_s19a(path: Path) -> tuple[list[dict[str, Any]], dict[str, int]]:
             if nc is None or nc < 3 or nc > 41:
                 stats["excluded_nclicks"] += 1
                 continue
-            icis: list[float] = []
-            ok = True
-            for k in range(1, nc):
-                v = parse_float(row.get(f"ICI{k}"))
-                if v is None or v < MIN_ICI_S:
-                    ok = False
-                    break
-                icis.append(v)
-            if not ok:
+            icis = read_icis(row, nc)
+            if icis is None:
                 stats["excluded_bad_ici"] += 1
                 continue
             tag = (row.get("Tag") or "").strip()
             tag_day = tag[:-1] if len(tag) >= 2 and tag[-1].isalpha() else tag
             by_tag_day[tag_day][tag].append(
-                {"date_unit": tag_day, "date_iso": date_s, "tag": tag, "nclicks": nc, "icis": icis}
+                {"date_unit": tag_day, "date_iso": date_s, "nclicks": nc, "icis": icis}
             )
 
     codas: list[dict[str, Any]] = []
@@ -535,7 +514,6 @@ def score_ratios_by_date(
         "_date_n_ratios": date_n_ratios,
         "_date_on_counts": date_on_counts,
         "_date_flank_counts": date_flank_counts,
-        "_dates": dates,
     }
 
 
@@ -721,11 +699,158 @@ def evaluate_subset(
     return out
 
 
+# ---- Added after scoring, 2026-12-27. Not in the plan. Written by --after. ----
+AFTER_SEED = SEED + 1  # new shuffles, not those of the planned test
+AFTER_NULL = 999
+AFTER_NULL_S782M_H2 = 9999
+PLANT_NULL = 199
+
+
+def ratios_of(codas: list[dict[str, Any]]) -> dict[str, list[float]]:
+    by_date: dict[str, list[float]] = defaultdict(list)
+    for c in codas:
+        g = c["icis"]
+        by_date[c["date_unit"]].extend(a / (a + b) for a, b in zip(g, g[1:]))
+    return by_date
+
+
+def shuffle_each_ratio(codas: list[dict[str, Any]], targets: list[tuple[str, float]], n_null: int) -> dict[str, Any]:
+    """The planned shuffle, scored for each ratio alone and for their sum."""
+    bins = []
+    for j, (_, on_lo, on_hi, lf_lo, lf_hi, rf_lo, rf_hi) in enumerate(build_bins(targets, PRIMARY_DELTA)):
+        bins += [(on_lo, on_hi, j, 1.0), (lf_lo, lf_hi, j, -0.5), (rf_lo, rf_hi, j, -0.5)]
+    # Two ratios can share a flank (1:3 and 1:2 share the one at 7/24), so one place can count for both.
+    cuts = sorted({x for lo, hi, _, _ in bins for x in (lo, math.nextafter(hi, 1.0))})
+    slot = [[]] + [[(j, w) for lo, hi, j, w in bins if lo <= x <= hi] for x in cuts]
+
+    strata: dict[tuple[str, int], list[list[float]]] = defaultdict(list)
+    for c in codas:
+        strata[(c["date_unit"], c["nclicks"])].append(c["icis"])
+    groups = [(d, [list(col) for col in zip(*strata[(d, n)])]) for d, n in sorted(strata)]
+    n_ratios: dict[str, int] = defaultdict(int)
+    for d, cols in groups:
+        n_ratios[d] += len(cols[0]) * (len(cols) - 1)
+
+    def score() -> list[float]:
+        by_date = {d: [0.0] * len(targets) for d in n_ratios}
+        for d, cols in groups:
+            for left, right in zip(cols, cols[1:]):
+                for a, b in zip(left, right):
+                    for j, w in slot[bisect.bisect_right(cuts, a / (a + b))]:
+                        by_date[d][j] += w
+        each = [sum(v[j] / n_ratios[d] for d, v in by_date.items()) / len(n_ratios) for j in range(len(targets))]
+        return each + [sum(sum(v) / n_ratios[d] for d, v in by_date.items()) / len(n_ratios)]
+
+    observed = score()
+    rng = random.Random(AFTER_SEED)
+    above = [0] * len(observed)
+    total = [0.0] * len(observed)
+    for _ in range(n_null):
+        for _, cols in groups:
+            if len(cols[0]) >= 2:
+                for col in cols:
+                    rng.shuffle(col)
+        for j, x in enumerate(score()):
+            total[j] += x
+            above[j] += x >= observed[j]
+    names = [name for name, _ in targets] + ["sum"]
+    return {
+        name: {"equal_date_excess": observed[j], "null_mean": total[j] / n_null, "n_null": n_null, "p_value": (1 + above[j]) / (n_null + 1)}
+        for j, name in enumerate(names)
+    }
+
+
+def interval(codas: list[dict[str, Any]], targets: list[tuple[str, float]]) -> list[float]:
+    base = score_ratios_by_date(ratios_of(codas), targets, PRIMARY_DELTA)
+    b = run_bootstrap(base["_date_excesses"], base["_date_n_ratios"], base["_date_on_counts"], base["_date_flank_counts"], N_BOOT, SEED)
+    return [b["eq_ci_lo"], b["eq_ci_hi"]]
+
+
+def leave_each_date_out(codas: list[dict[str, Any]], targets: list[tuple[str, float]]) -> dict[str, float]:
+    base = score_ratios_by_date(ratios_of(codas), targets, PRIMARY_DELTA)["_date_excesses"]
+    dates = sorted({c["date_unit"] for c in codas})
+    return {d: (sum(base) - e) / (len(base) - 1) for d, e in zip(dates, base)}
+
+
+def planted(codas: list[dict[str, Any]], gaps: tuple[int, ...], spread: float | None) -> dict[str, Any]:
+    """Locked codas on the dates and in the numbers of the given ones. Tempo: own duration, or random with this spread."""
+    rng = random.Random(AFTER_SEED)
+    out = []
+    for c in codas:
+        t = sum(c["icis"]) if spread is None else math.exp(rng.gauss(0.0, spread))
+        out.append({"date_unit": c["date_unit"], "nclicks": len(gaps) + 1, "icis": [t * g / sum(gaps) for g in gaps]})
+    r = shuffle_each_ratio(out, TARGETS_NONISO, PLANT_NULL)["1:2"]
+    return {**r, "share_kept_by_null": r["null_mean"] / r["equal_date_excess"]}
+
+
+def after_scoring(data: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
+    uneven = {ds: [c for c in codas if max(c["icis"]) / min(c["icis"]) >= REGULAR_RATIO_CUTOFF] for ds, codas in data.items()}
+    out: dict[str, Any] = {"note": "Added after scoring. Not in the plan.", "seed": AFTER_SEED, "each_ratio": {}, "leave_each_date_out_h2": {}}
+    for ds, codas in data.items():
+        h1 = shuffle_each_ratio(codas, TARGETS_ALL, AFTER_NULL)
+        h2 = shuffle_each_ratio(uneven[ds], TARGETS_NONISO, AFTER_NULL_S782M_H2 if ds == "S782M" else AFTER_NULL)
+        row = {"1:1": h1["1:1"], **{name: h2[name] for name, _ in TARGETS_NONISO}}
+        for name, t in TARGETS_ALL:
+            row[name]["ci"] = interval(codas if name == "1:1" else uneven[ds], [(name, t)])
+            row[name]["meets_limits"] = (
+                row[name]["equal_date_excess"] > (0.020 if name == "1:1" else 0.010)
+                and row[name]["ci"][0] > 0
+                and row[name]["p_value"] <= 0.05
+            )
+        out["each_ratio"][ds] = {**row, "h1_sum": h1["sum"], "h2_sum": h2["sum"]}
+        left = leave_each_date_out(uneven[ds], TARGETS_NONISO)
+        out["leave_each_date_out_h2"][ds] = {
+            f"{end}_without": [d, left[d]] for end, d in (("lowest", min(left, key=left.get)), ("highest", max(left, key=left.get)))
+        }
+
+    four = [c for c in uneven["S782M"] if c["nclicks"] == 4]
+    out["planted_s782m"] = {
+        **{f"1:2, tempo spread {s:.0%}": planted(uneven["S782M"], (1, 2), s) for s in (0.03, 0.05, 0.10)},
+        **{f"1:1:2, tempo spread {s:.0%}": planted(four, (1, 1, 2), s) for s in (0.03, 0.05, 0.10)},
+        "1:1:2, own durations": planted(four, (1, 1, 2), None),
+    }
+
+    no115 = [c for c in uneven["S19A"] if c["date_unit"] != "sw115"]
+    r = shuffle_each_ratio(no115, TARGETS_NONISO, AFTER_NULL)
+    out["s19a_without_sw115_h2"] = {
+        "dropped_codas": len(uneven["S19A"]) - len(no115),
+        "sum": {**r["sum"], "ci": interval(no115, TARGETS_NONISO)},
+        "2:1": {**r["2:1"], "ci": interval(no115, [TARGETS_NONISO[2]])},
+    }
+
+    s01: dict[tuple[str, int], list[list[float]]] = defaultdict(list)
+    for c in data["S01"]:
+        s01[(c["date_unit"], c["nclicks"])].append(c["icis"])
+    twin = sum(
+        any(max(abs(a - b) for a, b in zip(c["icis"], g)) <= DUP_TOL_S for g in s01[(c["date_iso"], c["nclicks"])])
+        for c in data["S19A"]
+    )
+    out["s19a_codas_also_in_s01"] = {"matched": twin, "of": len(data["S19A"])}
+
+    window = lambda c: "1992-06" <= c["date_unit"][:7] <= "1993-04"
+    out["s02_without_1992_06_to_1993_04"] = {
+        "dropped_codas": sum(map(window, data["S02"])),
+        "h1": shuffle_each_ratio([c for c in data["S02"] if not window(c)], TARGETS_ALL, PLANT_NULL)["sum"],
+        "h2": shuffle_each_ratio([c for c in uneven["S02"] if not window(c)], TARGETS_NONISO, PLANT_NULL)["sum"],
+    }
+    return out
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Score W2-2 rhythm-ratio quantization across 5 datasets.")
     parser.add_argument("--inputs-dir", type=Path, required=True, help="Directory containing S02/, S782M/, S01/, S03/, S19A/")
     parser.add_argument("--out", type=Path, required=True, help="Output JSON path")
+    parser.add_argument("--after", action="store_true", help="Write the analyses added after scoring instead of the planned ones")
     args = parser.parse_args()
+
+    if args.after:
+        data = {}
+        for ds_id, (rel_path, expected_sha, _) in EXPECTED_FILES.items():
+            if sha256_file(args.inputs_dir / rel_path) != expected_sha:
+                raise ValueError(f"SHA-256 mismatch for {ds_id}")
+            data[ds_id] = LOADERS[ds_id](args.inputs_dir / rel_path)[0]
+        args.out.write_text(json.dumps(after_scoring(data), indent=2) + "\n", encoding="utf-8")
+        return
 
     results: dict[str, Any] = {
         "protocol": {
@@ -831,6 +956,8 @@ def main() -> None:
 
     if len(h2_pass_datasets) >= 4 and len(h2_pass_basins) >= 3 and h2_lodo_positive >= 4:
         verdict = "SUPPORTED"
+    # The plan names these three labels but gives no rule that separates them.
+    # The rule below was written with this program, after the plan was frozen.
     elif len(h1_pass_datasets) >= 4 and len(h2_pass_datasets) == 0:
         verdict = "ISOCHRONY_ONLY"
     elif len(h2_pass_datasets) > 0:
