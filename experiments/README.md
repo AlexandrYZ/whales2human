@@ -1198,6 +1198,46 @@ python3 -I experiments/coda-bout-tempo-drift/check.py --data-dir "$D" --score-js
 
 Expect `VERDICT: NOT_SUPPORTED`, `84` bouts / `834` codas (`14` dates, after post-scoring `DD-MM-YYYY` fix and excluding both copies of cross-tag duplicates), `P1` `b_date=+0.0120` (`p_date=0.4570`, `p_perm=0.0819`), `P2` `rel=+2.481%` (pooled `+0.304%`, `p_date=0.8567`, `p_shift=0.0319`), `G2` (`dt<=10s`) `P2` `-6.087%` (`7/14` dates), and `check.py PASSED` (`7` evaluations, max abs diff `1.048e-13 < 1e-9`).
 
+## Double gaps in the Gulf
+
+[T-2644 plan](gulf-midpoint/plan.md) · [SRHGOM](../SOURCES.md#srhgom-gulf-rockhopper-recordings)
+· [All dates](gulf-midpoint/dates.csv)
+
+Run from the repository root with curl and a Python environment containing
+NumPy, SciPy and SoundFile. Tested with Python 3.12.13, NumPy 2.5.5,
+SciPy 1.18.1, SoundFile 0.14.0 and libsndfile 1.2.2. No manual steps
+or trained weights. Allow space for 5 GiB of partial FLACs outside the
+checkout. Hashes cover only the requested byte ranges.
+
+```sh
+D="$(mktemp -d)"
+P=experiments/gulf-midpoint
+python3 -I "$P/fetch.py" "$D" > "$D/prefix.sha256"
+diff "$P/prefix.sha256" "$D/prefix.sha256"
+python3 -I "$P/measure.py" "$D"
+python3 -I "$P/check.py" "$D"
+```
+
+Expect `160 distinct decoded excerpts`. The scorer checks each compressed
+prefix, then compares SHA-256 hashes of the full 75 s decoded sample
+arrays before trimming incomplete frames. It stops on a duplicate.
+`exclusions.csv` records counts per recorder, including sequential
+exclusions for clipping, outer gaps and the middle gap ratio.
+`cases.csv` in the scratch folder gives every retained quartet, including
+misses. Multiply each zero-based frame number by 197 to get the first
+sample in that frame. `dates.csv` includes dates with no cases. Empty
+means are undefined. The guard drops cases where a window reaches 13 dB.
+
+Run `python3 -I experiments/gulf-midpoint/replay.py` with NumPy alone to
+recompute the date contrasts from the published table. Expect +6.49241
+and +6.78343 dB, or +4.89543 and +6.28690 after the guard. The audio
+check should report 616 quartets. For the later descriptive check run
+`python3 -I experiments/gulf-midpoint/interior.py "$D"` after measurement
+and compare with [all 12 interiors](gulf-midpoint/interiors.csv).
+The last column gives the lower of the two peak levels at frames
+`b` and `c`, added after review to compare with the 13 dB threshold.
+[Result](../theories/current/gulf-midpoint.md) · Inconclusive.
+
 ## T-34 · One duration per call
 
 [Results](../theories/failed/rubato-consistency.md) · [Plan](rubato-consistency/plan.md) · [Expected output](rubato-consistency/output.txt).
@@ -3964,6 +4004,8 @@ python3 -I experiments/named-spread/check.py "$D/S01/DominicaCodas.csv"
 
 ## Level-invariant physical wearer-vs-other attribution
 
+
+[T-2293 · Scaling and timing did not consistently improve on the simple level gap](id-fourreject.md)
 [T-1418 retired report](../theories/failed/wearer-physics.md) · [Frozen plan](wearer-physics-plan.md) · [SHA-256 manifest](wearer-physics-archives.sha256)
 
 Offline replay (~30 s with 1,000 permutations and 2,000 recording-grouped bootstraps on both panels; zero audio downloads required) and independent zero-shared-code check (pure-NumPy Newton-Raphson solver, exact pairwise Mann-Whitney U AUC, <1 s):
@@ -4328,6 +4370,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T02 · Does a listener follow the sound, or the beat?](#off-beat-starts)
 
+
+[T-2327 · Cross-receiver waveforms for reviewing track assignments](id-weakrecover.md)
 [T-1404 · Endings and events](ending-change/README.md)
 
 [T-1406 · One-sided listening](which-ear/README.md)
@@ -4402,6 +4446,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-1616 · Loudness in company](louder/README.md)
 
+
+[T-2215 · Optimal monotone abstention fell one hit short of 25% on the natural schedule](id-frontier.md)
 [T-1512 · When silence in a tag table means silence](covered/README.md)
 
 [T-1621 · Rest in step](asleep/README.md)
@@ -4478,12 +4524,18 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-1796 · Bits a second in nine clans](bit-rate/README.md)
 
+
+[T-2333 · Of 61 calls in 15 label–date–type groups, gap shape misassigned 27](id-fourblind.md)
 [T-1784 · Which way sleeping whales face](sleepers-face/README.md)
 
 [T-1850 · The side of rolling killer whales](orca-side/README.md)
 
 [T-1838 · Hunting whales roll over by the left side](right-handed/README.md)
 
+
+[T-2267 · A close runner-up gap did not improve complete-time predictions](id-countambiguity.md)
+
+[T-2294 · A cutoff failed across all paired offers on one stereo tag](id-tagprefix.md)
 [T-1845 · The corkscrew of diving sperm whales](corkscrew/README.md)
 
 [T-1842 · Weber's law in hunting clicks](hunt-weber/README.md)
@@ -4623,6 +4675,10 @@ The [T02 disagreement replay](../theories/failed/veto.md#limits-and-replay) comp
 
 The [three-role order replay](three-order/README.md) measures sensitivity to missing starts, tests pulse separation and estimates which changes in repeat counts the pace comparison can detect.
 
+
+[T-2237 · Agreement kept 19 missing-partner links versus 13 at equal volume by joint distance](id-collisionaudit.md)
+
+[T-2291 · A fixed total peak budget favored matches over two-row coverage](id-wholebudget.md)
 [T-781 · Reproduce the even opening comparison](../theories/failed/even-opening.md#replay)
 
 [T-781 · Compare with the previous opening](rhythm-specificity.md#replay)
@@ -4887,6 +4943,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-1410 · Similarity on two dates](id-distance.md)
 
 [T-1066 · Body pitch and spectral category](spectrum-posture.md)
+
+[T-2160 · Transferring waveform matching to synchronous stereo](id-phasetransfer.md)
 
 [T-1615 · Single receiving channel without supplied marks](id-crossmono.md)
 
@@ -55438,6 +55496,8 @@ Expect 22 sequences, +0.019 and `A SHIFT OF .2 EXCLUDED`. The first group of com
 
 [T-2101 · HARP sample clock](harp-clock/) · Eight recordings, two rates, no consistent advantage over elapsed time.
 
+[T-2872 · HARP waveform recurrence](harp-repeat/) · Four of six dates passed both controls and the best-cycle check.
+
 ### Cross-view callers
 
 [T-1940 page](../theories/current/cross-view-callers.md) · [plan](hear-who-cross-view-plan.md). Uses [S19A](../SOURCES.md#s19a-retagged-deployment) `retag.csv` (SHA-256 `17b37605…069856`, printed by the matcher). `$D` is a local copy of the source files listed in SOURCES.md. pandas and NumPy for the matcher, scorer and the first two post hoc scripts, standard library for the check and the R1 arrival script. Keep `OUT` outside the checkout.
@@ -60133,3 +60193,11 @@ python3 -I "$H/after.py" "$D/clall.txt" "$D/sperm-whale-dialogues.csv" "$D/pacif
 
 Each program takes under half a minute. Expect 38 of 83 hunting forecasts right beside 93% in the calls, difference −0.47 (−0.73 to −0.25), verdict *it belongs to calls*. Counted a second time by the same agent with plain loops and with the reading rules as T-3250's `recount.py` has them: the same 83 forecasts, 38 right.
 
+## T-2841 Fixed-ms vs fixed-% click-timing tolerance in 2023 Galapagos (`S03`)
+
+Pre-registered plan: [`experiments/weber-galapagos/plan.md`](weber-galapagos/plan.md) (frozen in `952292928`). Report: [`theories/failed/weber-galapagos.md`](../theories/failed/weber-galapagos.md).
+
+```sh
+python3 -I experiments/weber-galapagos/score.py --s03 "$D/S03/codasp.galapagos.20260423.csv" --out experiments/weber-galapagos/results.json
+python3 -I experiments/weber-galapagos/check.py --s03 "$D/S03/codasp.galapagos.20260423.csv"
+```
