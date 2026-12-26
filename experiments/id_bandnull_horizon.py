@@ -5,7 +5,6 @@ from decimal import Decimal
 from hashlib import sha256
 from collections import Counter
 from pathlib import Path
-import subprocess
 import sys
 
 
@@ -14,10 +13,11 @@ def load(data,digest):
     return list(csv.DictReader(data.decode().splitlines()))
 
 
-calls = load(subprocess.check_output(['git','show','134c8a46e:experiments/hawaii-codas.csv']),
+here = Path(__file__).parent
+calls = load((here/'hawaii-codas.csv').read_bytes(),
              '04df1e8bec4fb3bce690b22d05907c230fab2968a7a2e4c9f48d2c12a0f99ba0')
 original = load(Path(sys.argv[1],'every-case.csv').read_bytes(),'a692a83c59cdc6f1c050e1012c920a56d76bae3218a75fbb2fcaa21715c55434')
-fixed = load(Path(sys.argv[1],'id-bandcopy-sound-queries.csv').read_bytes(),'744065f10beb8463b29f66a43802d3421369c9584dc99bd3be6f2cb53544013d')
+fixed = load((here/'id-bandcopy-sound-queries.csv').read_bytes(),'744065f10beb8463b29f66a43802d3421369c9584dc99bd3be6f2cb53544013d')
 ends = defaultdict(list)
 for r in calls:
     ends[r['encounter'],r['start']].append(Decimal(r['end']))
@@ -30,8 +30,10 @@ def end(e,q):
 
 clock = load(Path(sys.argv[1],'clock-every-case.csv').read_bytes(),
              'd65aff42d08d79a4e257a978a8335192e2bb7e2e8a9d0389d5225fee43553cc7')
-fields = {r['encounter']:r['field_encounter'] for r in csv.DictReader(subprocess.check_output(
-    ['git','show','134c8a46e:experiments/hawaii-codas-encounters.csv']).decode().splitlines())}
+fields = {r['encounter']: r['field_encounter'] for r in load(
+    (here/'hawaii-codas-encounters.csv').read_bytes(),
+    '5967a39e721ffb9d7ab20a0d706ecfa26fd75d4eb28d6e7bb45540c433f7ea66')}
+
 
 
 def key(r):

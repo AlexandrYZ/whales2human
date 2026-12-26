@@ -22,6 +22,12 @@ The [original comparison](https://github.com/DenisSergeevitch/whales2human/pull/
 
 [Holding both previous calls fixed](../../experiments/id-bandnull-opposite.md) left only three pairs with both a stay and a turn. Both panels used the same six queries. The two queries in each pair overlapped in time, leaving no disjoint comparison.
 
+## Repeated calls and recording context
+
+[Removing triples with overlapping 50 ms windows](../../experiments/id-bandcopy-soundreuse.md) retained eight of the nine corrections. Both panels used the same eight calls. Each shared a minute file with the latest reference. The override never changed the choice when the query had a separate file, but that subset contained only seven turns on the original panel and three on the fixed panel. File sharing and short elapsed time remain confounded.
+
+[Extending history to 300 seconds](../../experiments/id-bandnull-horizon.md) added 77 represented cases. The only two additional turns repeated earlier comparisons from a single encounter. No independent transfer test was possible.
+
 ## What would establish identity?
 
 The single microphone and direction estimates share recordings. Propagation and motion can alter both. A nearby bearing need not be the same animal and a distant one need not be a new animal. Catalogue filtering also uses later information. This retrospective test cannot establish individual recognition or live tracking.

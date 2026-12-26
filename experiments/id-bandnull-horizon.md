@@ -12,7 +12,7 @@ All 120 s two-reference decisions retain their gallery and labels at 300 s. Of 7
 
 [Code](id_bandnull_horizon.py) · [Coverage by date and encounter](id-bandnull-horizon.csv). Exact keys use encounter and catalogue start. Age uses unrounded catalogue end times. The primary column compares scored triples, new_query excludes even unscored primary queries, rule4 checks both references without regard to order, and new_any_role excludes all appearances in both tables. Only labelled stay and turn cases enter the counts.
 
-Place [every-case.csv and clock-every-case.csv](https://github.com/Tenischev/whales2human/tree/60142a08a1bb10f0c61ff318cead9adceb8f5973/experiments/who-called) and [id-bandcopy-sound-queries.csv](https://github.com/alitsvin/whales2human/blob/690a77eb3d45d29c5b2472f15bf691a8ab76c088/experiments/id-bandcopy-sound-queries.csv) together. With local Git object 134c8a46e for the NOAA HICEAS catalogue and encounters, run
+Place [every-case.csv and clock-every-case.csv](https://github.com/Tenischev/whales2human/tree/60142a08a1bb10f0c61ff318cead9adceb8f5973/experiments/who-called) together. The catalogue, encounters and [fixed queries](id-bandcopy-sound-queries.csv) are included. Run from the repository root.
 
 ```sh
 python3 -IB experiments/id_bandnull_horizon.py /path/to/derived-tables
