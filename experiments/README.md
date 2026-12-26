@@ -55266,6 +55266,14 @@ files. The track and bearing controls have no paired social call.
 
 ## Partner silence
 
+[Control screen and timing audit](../theories/failed/partner-silence.md#which-endings-were-still-ahead) · [Plan](matched-silence-screen/plan.md) · [Expected output](matched-silence-screen/output.txt). With the same S429C input below, Python 3.12.14 and NumPy 2.3.5, run from the repository root.
+
+```sh
+python3 -I experiments/matched-silence-screen/audit.py "$D/S429C/clall.txt"
+```
+
+Expect 42/110 vs 40.42, four past last clicks, then 40/104 vs 36.78 with screened controls. The first table counts directed cues and control uses. “Escaped” means a flag needed later clicks. The last table numbers cues within date in the original scorer's order before applying the date minimum. No manual steps after file acquisition.
+
 [Result](../theories/failed/partner-silence.md) · [Plan](partner-silence-plan.md). When one
 tagged whale stops clicking, does the other soon stop too? Get `clall.txt`
 (417 MB) through the authors' supplement as described under
