@@ -9,7 +9,8 @@ intervening fraction. These are sensitivity analyses on the same rows.
   three-minus-two contrast in returns that were not next (by-four
   minus next), pooled and on each day. Report equal-date ranges for
   all three quantities by averaging daily extrema. These can differ
-  from pooled bounds. For comparison, also select the final\n  eligible X per interval, explicitly a hindsight choice.
+  from pooled bounds. For comparison, also select the final
+  eligible X per interval, explicitly a hindsight choice.
 * For the first rule, within a three-slot decision call the slot
   different from X and B in the seven-second history C. Score B-next
   again after ignoring every C onset strictly after X and up to the
