@@ -56544,3 +56544,17 @@ python3 -I $E/hunt_pairs.py "$D/clall.txt" experiments/behaviour-labels/deployme
 
 Under a minute each. Expect `tags with a wearer in S19A that the rule names: 12, as in S19A: 12` and `new: 1 of 5 bouts at the surface fall in a dive of the tag`. Fixed seeds, no manual step.
 
+## Pulse spacing or turn order on two tags
+
+[Result](../theories/current/tag-position-voice.md) · [plan](tag-position-voice/plan.md) · [programs, outputs and replay](tag-position-voice/README.md) · @aklto
+
+One file, the coda table of [S19A](../SOURCES.md#s19a-retagged-deployment), in `$D` outside the repository. A few seconds each, no manual step.
+
+```sh
+E=experiments/tag-position-voice; T="$D/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -I $E/score.py "$T" --same 0.5 --other 1.5 --detail
+python3 -I $E/posthoc.py "$T"
+python3 -I $E/recount_posthoc.py "$T"
+```
+
+Expect 20 cases, spacing 16, last readable caller 19 and `verdict: UNDECIDED (too few cases)`. After the score: 18 of 28 pairs of overlapping codas get the same place, and with exact limits there are 23 cases, still undecided.
