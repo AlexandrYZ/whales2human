@@ -33,3 +33,9 @@ The target for planning is a 20 percentage-point change in five-click probabilit
 ## Cause
 
 Changing C's predicted next form would still leave social context, shared movement, cue audibility, onset errors, a common trigger or differential suppression of C calling as rivals. Evaluate how identical observable patterns can arise with and without a response. Define what evidence would rule out the strongest rival. Do not equate a change in count with a word, meaning or the entirety of what C communicates.
+
+## Publication note, 26 December 2026
+
+Added after analysis. The [first plan on this branch](https://github.com/yes-i-like-pina-coladas/whales2human/blob/5547656b7292b1138be347bc3f2d34f652b786d8/experiments/third-coda/plan.md) preserves the text of local revision `74b281921`. The publication branch consolidates later development. Dates and hashes describe local work, without independent registration.
+
+The [joining guide](../../theories/current/joining-summary.md) and [choice guide](../../theories/current/coda-choice-summary.md) distinguish a change in who starts from a change in what is recorded. The same Dominica recordings underlie [third-number entries (#3047)](https://github.com/DenisSergeevitch/whales2human/pull/3047) and [pair identity (#3005)](https://github.com/DenisSergeevitch/whales2human/pull/3005). The open [four-start comparison (#3264)](https://github.com/DenisSergeevitch/whales2human/pull/3264) raises a similar assignment problem. Here a return by the already selected C would need to have a different form at comparable opportunities, with both arrivals verified before C begins. Neither new labels nor a second microphone would supply a new encounter.
