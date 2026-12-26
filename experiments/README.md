@@ -60984,4 +60984,3 @@ python3 -I experiments/frequency-precision-law/render_report.py
 ```
 
 Expect `CHECK PASS` and verdict `NULL_OR_MIXED` across 11 cohorts (34,131 kept calls, 262 eligible types). `check.py` imports nothing from `score.py`. It was changed on 2026-12-27 without the `S01` file, so it has not been run end to end since. With `--without-s01` it gives `PARTIAL CHECK PASS`.
-
