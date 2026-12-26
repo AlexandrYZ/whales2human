@@ -56433,6 +56433,10 @@ python3 -I experiments/twain-matching/check.py TimelineOfInteraction.pdf        
 
 Expect `PLANNED: all 27 pairs ... r -0.17  upper p 0.7787 ... not shown`.
 
+### Twain playback schedule and next-call forecast
+
+[T-2689 follow-up](../theories/failed/twain-matching.md#next-call-forecast-against-the-operator-schedule) · [report and replay](recheck-twain-adaptive-schedule/README.md). The original timeline PDF gives 5 starts in 116 matched exposed seconds versus 11 in 294 controls, a weighted +0.84 percentage points (model tail .208). The broader comparison loses 0.465 log-score units on 676 held-forward seconds when recent playback is added.
+
 ## Dolphin pop tempo
 
 [T-2526](../theories/current/dolphin-pop-tempo.md) · [Plan](dolphin-pop-tempo/plan.md) · [Output](dolphin-pop-tempo/output.txt) · [S2526P](../SOURCES.md#s2526p-dolphin-pops)
