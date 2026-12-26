@@ -50,3 +50,7 @@ Run from root with Python, NumPy and SciPy, D containing both manifest paths. Re
 ### Inventory before scoring
 
 Inspected the tag/date key counts (normalize slash and hyphen as day/month/year). The date groups above in order have tags sw106a/b, sw114a/b, sw119a/b, sw061b, sw078a/b/c, sw085a, sw090a/b, sw091a/b, sw097a, sw100a/b, sw103a, sw115b, sw133a/b and sw134a. No conflicting parsed dates within tag. Keep rows without a key match in their tag's group. Report annotation bounds, not inferred coverage.
+
+### 26 December · after the primary score
+
+R retained 102.1% pooled and 100.5% after removing March 2. Only nine actual B events differed. Before examining their click histories, add a descriptive check of why the rules agreed. On all recovered A rows, count within-row gaps above one second, A starts with a preceding pooled click in [start−1,start), first-ever clicks on a tag and their occurrence at events. For the 1,555 P-only comparisons count unique recent A lines and list the nine target lines, their recent A lines and the immediately preceding pooled click's line and delay before the earliest of those starts. Count recent A lines with previous clicks assigned to the same vs a different local role (ties choose lowest line, blank abstains). Also count events with any click but neither P nor R. No new forecast or change to the verdict.
