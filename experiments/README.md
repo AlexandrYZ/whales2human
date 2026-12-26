@@ -56546,7 +56546,7 @@ Under a minute each. Expect `tags with a wearer in S19A that the rule names: 12,
 
 ## T-NEW · After a slow click on the way up, a male hunts more on its next deep dive
 
-[Page](../theories/failed/slow-click-next-dive.md) · [Plan](slow-click-rest/plan.md) · Programs: [rules and score](slow-click-rest/rest.py), [the one score](slow-click-rest/score.py), [second program](slow-click-rest/recount.py), [slow-click times for it](slow-click-rest/export.py); development only: [surface time](slow-click-rest/dev.py), [dive start](slow-click-rest/dev2.py), [next dive](slow-click-rest/dev3.py), [power](slow-click-rest/power.py)
+[Page](../theories/failed/slow-click-next-dive.md) · [Plan](slow-click-rest/plan.md) · Programs: [rules and score](slow-click-rest/rest.py), [the one score](slow-click-rest/score.py), [second program](slow-click-rest/recount.py), [slow-click times for it](slow-click-rest/export.py); development only: [surface time](slow-click-rest/dev.py), [dive start](slow-click-rest/dev2.py), [next dive](slow-click-rest/dev3.py), [power](slow-click-rest/power.py); after review, post hoc: [missing feeding marks, power, sonar](slow-click-rest/after.py)
 
 Same inputs as [T-2258](#t-2258--after-a-slow-click-on-the-way-up-a-male-sperm-whale-seldom-hunts-again-in-that-dive), all checksums as in [its list](slow-click-hunt-over/inputs.sha256) (rechecked: identical, including the poppler page files), and its readers unchanged. Python 3.13 with NumPy, pandas and rdata, poppler 26.04.0. Put `appB.pdf`, `thesis.pdf`, `Manuscript_mtab_etab.Rd` and `2019.Rdata` in `$D`, outside the repository, and make `p106.svg` and `pages/N.svg` as T-2258 says.
 
@@ -56559,7 +56559,8 @@ python3 -I $E/score.py score "$@" $D/p106.svg > $E/score.txt
 python3 -I $E/export.py "$@" $D/p106.svg $D/slow_times.json
 python3 -I $E/recount.py $D/Manuscript_mtab_etab.Rd $D/2019.Rdata $D/slow_times.json > $E/recount.txt
 python3 -I $E/recount.py $D/Manuscript_mtab_etab.Rd $D/2019.Rdata $D/slow_times.json --roll > $E/recount-roll.txt   # added after review
+python3 -I $E/after.py "$@" $D/p106.svg > $E/after.txt   # added after review
 ```
 
-A few minutes in all, fixed seeds, no manual step. Expect [5 whales, 32 marked and 60 unmarked dives, mean +0.290, 4 to 1, sign test .1250, roll .2615, NOT HELD](slow-click-rest/score.txt), and the same mean, whales and sign test from the [second program](slow-click-rest/recount.txt).
+A few minutes in all, fixed seeds, no manual step. Expect [5 whales, 32 marked and 60 unmarked dives, mean +0.290, 4 to 1, sign test .1250, roll .2615, NOT HELD](slow-click-rest/score.txt), and the same mean, whales and sign test from the [second program](slow-click-rest/recount.txt). `power.txt` prints "roll+loo" without the sign test; the share that meets every condition is in part 4 of [after.txt](slow-click-rest/after.txt).
 
