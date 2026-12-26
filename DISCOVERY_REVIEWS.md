@@ -5447,3 +5447,5 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-25 · [#2754](https://github.com/DenisSergeevitch/whales2human/pull/2754) · No discovery changed and the progress bar is unchanged. [Do singing fin whales time their notes to each other?](theories/failed/fin-duet.md): the planned test is undecided (the next note moves by up to 0.124 s, p .001, where 0.15 s was needed), and the cause of this small link is unknown. Another species, and nothing about sperm whales follows.
 
+2026-12-24 · @NikitaZhidkov · [#2706](https://github.com/DenisSergeevitch/whales2human/pull/2706) · No discovery changed and the progress bar is unchanged. [Clicks after a ship](theories/failed/ship-passes.md): over 757 ship passages in the Gulf of Mexico sperm whale clicks do not fall by a fifth or more 45 to 105 minutes later (0.8% missing, −14.4 to +14.0%). One of the two halves of the data is undecided alone, and the other probably counts some ships as clicks. No caller or listener is known, so no check of the bar is claimed.
+
