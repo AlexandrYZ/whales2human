@@ -5396,3 +5396,5 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-25 · [#2754](https://github.com/DenisSergeevitch/whales2human/pull/2754) · No discovery changed and the progress bar is unchanged. [Do singing fin whales time their notes to each other?](theories/failed/fin-duet.md): the planned test is undecided (the next note moves by up to 0.124 s, p .001, where 0.15 s was needed), and the cause of this small link is unknown. Another species, and nothing about sperm whales follows.
 
+2026-12-26 · @Serouce · [#3288](https://github.com/DenisSergeevitch/whales2human/pull/3288) · No discovery changed. [Reordering short gaps](theories/failed/gap-order-links.md) cut recovery from 100% to 96.93% on 80 previously scored choices. The original [ordered-arrival result](theories/current/pulse-after-arrival-order.md) stands. A measurement check on reused detections leaves the progress bar unchanged.
+

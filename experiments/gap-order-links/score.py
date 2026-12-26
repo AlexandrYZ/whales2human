@@ -161,6 +161,22 @@ def verdict(tables):
     return "held on this roster" if all(map(passes, keys)) else "inconclusive"
 
 
+def cases_by_query(rows):
+    """Locate fragile wins and report the post-score displacement subset."""
+    losses = []
+    subset = []
+    for r in rows:
+        hit = r["refs"].index(r["linked"])
+        kept = sum(x[2] == hit for x in r["within"])
+        if kept < N:
+            ties = sum(x[2] is None for x in r["within"])
+            losses.append((r["query"], kept, ties, N-kept-ties))
+        subset.extend(x[2] == hit for x in r["within"] if 2*x[3] >= r["sizes"][0])
+    print("Within-run exceptions (query, hits, ties, errors)", losses)
+    print("Queries winning every draw", len(rows)-len(losses))
+    print("Post-score: at least half displaced, hits / versions", sum(subset), len(subset))
+
+
 def report(panels):
     for name, (rows, funnel) in panels.items():
         print(name, len({r["minute"] for r in rows}), "minutes,", len(set(map(link, rows))), "links")
@@ -176,6 +192,7 @@ def report(panels):
         print("Equal evenings", equal)
         if name == "2942":
             print("Primary verdict", verdict(tables))
+        cases_by_query(rows)
 
 
 if __name__ == "__main__":
