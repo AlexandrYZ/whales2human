@@ -58468,6 +58468,7 @@ python3 $E/attack.py $D pace --sets 16             # whales that never met and c
 python3 $E/bands.py $D                             # 7 min, how alike their beats must be, results/bands.txt
 python3 $E/heard.py score $D                       # 15 s, results/score.txt
 python3 $E/second.py $D                            # 2 min, results/second.txt
+python3 $E/reserve.py                              # no clicks needed, results/reserve.txt
 python3 $E/figure.py
 ```
 

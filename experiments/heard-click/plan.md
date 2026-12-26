@@ -34,7 +34,7 @@ These are the counts before echoes and close clicks are taken out. Days with pai
 
 **Left out:** recordings with a `fit` below 70 or without one, days that `days.csv` marks `other`, and
 
-- **T-1545's 549 reserved files** ([list](../adeon-coupling-files.csv), split `held`). They stay closed.
+- **T-1545's 549 reserved files** ([list](../adeon-coupling-files.csv), split `held`). They stay closed. *Added on 26 December 2026, after the score:* we left out the files and not the days around them. 10 recordings that we scored lie within two days of 108 of these files ([`reserve.py`](reserve.py), [output](results/reserve.txt)).
 - **50 recordings with a coda-like run** of [#3090](https://github.com/DenisSergeevitch/whales2human/pull/3090) ([list](left-out.csv)). What hunting whales do around codas there is to stay unseen for [#3099](https://github.com/DenisSergeevitch/whales2human/pull/3099).
 - **`BLE2018-384` from 28 October 2019, 14:39:56 UTC on.** From then a second recorder stood beside it and heard the same whales.
 

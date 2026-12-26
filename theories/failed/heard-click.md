@@ -56,7 +56,7 @@ Leaving out any one encounter gives +0.20 to +0.52. The four recorders alone, in
 
 - **T-1171's lead stands or falls in its own waters.** Those were other whales in larger groups. But it is not something that hunting whales do everywhere.
 - **[#1863](https://github.com/DenisSergeevitch/whales2human/pull/1863) by @yesetsissenov is still worth scoring.** It has the same question frozen for the Northeast Channel, with other whales and another way to deal with the delay. We used none of its recordings.
-- **T-1545's 549 reserved files stay closed.** More recordings of this place would only lower the limit.
+- **T-1545's 549 reserved files stay closed, but 108 of them are no longer independent of this test.** On 18 December 2018, 20 to 21 June 2020 and 5 to 8 July 2020 they lie within two days of 10 recordings in which we compared whales, some within 20 minutes. So these are probably the same whales. Whoever scores the reserve for a push should count these days apart. Our result does not rest on the 10, which carry 0.5% of the weight ([output](../../experiments/heard-click/results/reserve.txt), found after the score). More recordings of this place would only lower the limit.
 - **The program can be used elsewhere.** It needs click times with whale numbers, bearings, and a range and depth now and then.
 
 The clicks are @lemonleks's ([T-2986](../../tools/whale-minutes.md)), told apart with the programs of @abarsegov, from the sound of [ADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), University of New Hampshire and JASCO, kept by NOAA. 50 recordings with a coda-like run were left out, so what hunting whales do at codas there stays unseen for [#3099](https://github.com/DenisSergeevitch/whales2human/pull/3099).
