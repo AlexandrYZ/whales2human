@@ -5260,6 +5260,9 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @SeiOkami · [#3077](https://github.com/DenisSergeevitch/whales2human/pull/3077) · No discovery changed. [T-2800](theories/current/echo-direction.md#what-can-be-read-within-one-marked-trace) reproduced all 64 correct tag directions and qualified their coverage. Within-trace pairs were available in 38 blocks and agreed with pressure in all 38, as did cross-trace pairs on those same blocks. Rising still falls short of the coverage floor. Same tag and encounter.
 
+
+2026-12-25 · @SeiOkami · [#3078](https://github.com/DenisSergeevitch/whales2human/pull/3078) · No discovery changed. [T-2844 date and gap audit](experiments/recheck-dive-mate-gap-support/result.md): 4.0% of mate target weight has a non-mate comparator in the same date and departure-gap band, and bounds of −44.5 to +51.5 points span the +25-point benchmark. Reused photo observations only.
+
 2026-12-24 · [#2690](https://github.com/DenisSergeevitch/whales2human/pull/2690) · **No discovery changed.** Three rows of the [current theories index](theories/current/README.md) had extra columns that GitHub does not show. Separators and escapes were repaired; no wording changed.
 
 2026-12-24 · [#2743](https://github.com/DenisSergeevitch/whales2human/pull/2743) · No discovery changed and the progress bar is unchanged. [Within-whale Lombard effect in first-click apparent level vs. pre-train tag noise](theories/failed/s299r-lombard-click-level.md): `NOT_SUPPORTED` on `3,242` strictly pre-exposure `S299R` baseline trains (OLS `−0.0316 dB/dB`, `p = 0.7725`; post hoc Tobit MLE at `187.9 dB`: `+0.0855 dB/dB`, 95% CI `[−0.1825, +0.4168]`, `p = 0.6172`); Stage 3 within-whale negative result with no listener claim.
