@@ -36536,7 +36536,7 @@ The original unadjusted margin is on click clocks only.
 
 ## Marked pursuit episode endings
 
-[Plan](episode-cessation/plan.md) and [result with replay commands](../theories/current/episode-cessation.md#replay-and-limits). Scored 312 decisions and 47 endings at the primary clock on four spent S160W pairs.
+[Plan](episode-cessation/plan.md) and [result with replay commands](../theories/current/episode-cessation.md#replay-and-limits). The original S160W run scored 312 decisions and 47 endings at the primary clock on four spent pairs. The [review replay](https://github.com/DenisSergeevitch/whales2human/pull/1718#issuecomment-8080512396) scored 347 decisions after restoring the missing buzz marks.
 
 ## Within pursuit
 

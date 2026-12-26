@@ -4,8 +4,9 @@
 
 **Inconclusive under the support rule.** Adding a newly confirmed end
 on A raised pair-equal Brier error from .096995 to .104349 on 312
-forecasts. It worsened the forecast in all four held pairs. One pair
-had five forecasts and one ending episode against 30 and five required.
+forecasts on the original S160W table. It worsened the forecast in all
+four held pairs. One pair had five forecasts and one ending episode
+against 30 and five required.
 The completed assay provides no reason to add the cue on these records.
 
 An episode begins with a deep minute with a marked buzz start after two
@@ -35,6 +36,8 @@ See the [transfer analysis in #363](buzz-gap.md).
 | 255b/c | 9/61 | 8 | 1/8 | .097596 | .099978 | .110291 |
 | 259a/b | 13/102 | 9 | 1/8 | .126885 | .135899 | .126045 |
 | Pair-equal | | | | .096995 | .104349 | .100460 |
+
+In the [review sensitivity replay by @sergey-nechaev with Claude Code](https://github.com/DenisSergeevitch/whales2human/pull/1718#issuecomment-8080512396) at the 60 s cutoff, [T-2964](https://github.com/DenisSergeevitch/whales2human/pull/2964)'s restoration of 257 missing S160W buzz marks on sw19_244a and sw19_255b increased scored forecasts from 312 to 347 and pair-equal Brier error from .0970 to .1192 for shared history and from .1043 to .1265 with the recent end cue. The cue worsened forecasts on three of four pairs, with a negligible gain of +.00003 on 244a/245a, which rose from 5 forecasts and 1 distinct ended episode to 17 and 3, below the required 30 and 5. Codex reproduced both sensitivity runs using T-2964's repair program on the pinned source files and the same scoring logic. Masking the affected dives from the baseline reproduced the original primary figures. Both runs remained inconclusive.
 
 A's latest bin boundary was 66.2–113.8 s behind B's decision. There
 were 30 scored cue rows across 24 B episodes, with confirmed ends in
