@@ -20,3 +20,7 @@ Written on 26 December 2026, 02:27 UTC, before the score. Owner @abarsegov, with
 **What we have seen.** That whales of the same time go the same way, and that those of other days do not share a direction, in all seasons. The line was looked at in 2018-2019 only.
 
 **What it cannot say.** Food that moves from day to day is not touched. A line that bends within the 1 to 2 km around the recorder would be missed, and so would one that differs with depth. If a recorder turned on the sea floor during its months, strangers would seem to go different ways.
+
+## Outcome, added after the score
+
+**A LINE OF THE PLACE IS RULED OUT:** +0.006 (-0.054 to 0.081), widened -0.064 to 0.094, which ends below +0.18 ([output](test-line.txt), [page](../../discoveries/swim-or-drift.md#nor-a-line-of-the-sea-floor)). [Later looks](after-line.txt): a line from which groups stray by 30 degrees or more would not be seen.
