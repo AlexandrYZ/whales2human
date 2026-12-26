@@ -78,6 +78,8 @@ The [paired-tag baseline-mask audit](../failed/buzz-target-coverage.md) excluded
 
 We found fast calls in the minute before [1 of 87 departures](../failed/fast-departure.md), even with all roles. The two tables share recordings. New encounters need continuous audio before the wearer leaves the surface.
 
+[Prefix shape and surfacing](external-prefix-surfacing.md) compares two shapes on already marked openings for the reverse endpoint. Only two dates support contrasting the shapes, and the source-confirmed estimate remains unavailable.
+
 ## Proposed test
 
 - Find independently identifiable callers and listeners with synchronized clocks and movement records. Document the uncertainty in role and propagation time. Use an existing observational recording.

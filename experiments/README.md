@@ -63,6 +63,25 @@ python3 -I experiments/peak-spacing/report.py experiments/peak-spacing/slots.csv
 
 [Faster calling and the next 20 seconds](../theories/failed/eight-onsets.md#replay) · [Plan](eight-onsets/plan.md) and [checks](eight-onsets/notes.md).
 
+## External prefix shape and surfacing
+
+[T01 report](../theories/current/external-prefix-surfacing.md) · [Frozen plan](recheck-external-prefix-surfacing/plan.md) · [Input hashes](recheck-external-prefix-surfacing/inputs.sha256).
+Use Python 3.11+, NumPy and SciPy with the pinned S19A CSV and the nine
+S06 MAT files from the plan in a local directory. Both commands run offline.
+
+```sh
+python -I experiments/recheck-external-prefix-surfacing/score.py DATA/retag.csv DATA/S06
+python -I experiments/recheck-external-prefix-surfacing/check.py DATA/retag.csv DATA/S06
+```
+
+Expect 102 cases and 12 visits, with Brier .139962 training rate,
+.101660 baseline and .100118 adding shape. Two dates supported the shape
+comparison. To reproduce the complete private list of misses, give the
+scorer `--cases PRIVATE/cases.csv` and pass the same optional argument to
+the independent checker. The rows reference source lines and are local
+working material. The checker fails on a key, outcome, probability or
+decision mismatch.
+
 ## Completed click gaps before hunt end
 
 [T-3097 report](../theories/failed/hunt-gap-timing.md) · [Plan](recheck-hunt-gap-timing/plan.md) · [Aggregate output](recheck-hunt-gap-timing/output.json). Use the pinned [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt outside the clone. Both replays expect 10,542 forecasts and Brier 0.134281 vs 0.134591.
