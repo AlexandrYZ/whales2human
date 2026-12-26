@@ -104,6 +104,38 @@ rule on untouched continuous dates with independent onset, overlap and
 background coverage labels, including an independently verified caller
 before making any source claim.
 
+## Post-hoc diagnostics
+
+These checks followed review. The frozen scores above retain all listed
+rows and the original gates.
+
+**Duplicate rows.** CETI23-037.xls has 42 distinct rows among 80.
+Four occur once and 38 occur twice. Of the 127 Remote rows marked dense,
+46 (23 pairs) qualified solely because their exact copy counted as another
+row. Keeping the first occurrence of each complete numeric sequence within
+each file, then recomputing density and matching, gives 66 dense rows among
+179. Dense hits change from six each to two for Level and four for Gap.
+Overall hits remain **13/179 for Level versus 26/179 for Gap**, with eight
+and 48 unmatched emissions respectively. The verdict holds.
+
+**Why Gap found one May 23 opening.** After the strength floor of 12 and
+10 ms suppression, May 23 had 9.98 accepted peaks/s versus 4.57 on Remote.
+Of 172 May 23 rows, 29 lacked an opening peak. In 130 of the remaining
+143, a preceding peak within 550 ms kept Gap's single track active at
+click one. In 12 more, an intervening peak took the second slot. Only
+one correct opening survived grouping, even before the strength gate.
+
+**Why Level lost Remote hits.** For each of marks one and two with an
+accepted peak within 2 ms, count its frame-normalized strength once per
+listed mark. The median was 408.8 on May 20 (1,040 matches), 474.2 on
+May 23 (310) and 60.5 on Remote (388). Both peaks must clear 128.
+With the same ratio of four and spacing rule, score timely proposals
+before that gate (Q = 12). Median weaker-peak strength was 237.4, 216.6
+and 75.0 respectively. The frozen gate retained 231/310, 76/110 and
+only 13/52 of those correct proposals. It also reduced unmatched Remote
+pairs from 177 to eight. This measures transfer of the gate across these
+recordings. It cannot identify the physical cause of the strength shift.
+
 ## Timing and independent verification
 
 The delivery clock includes a full 20 ms computation slot after frame
