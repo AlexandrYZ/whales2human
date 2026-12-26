@@ -74,3 +74,26 @@ The planned comparison with clips where a single channel issued just one proposa
 [Detection coverage varied with the Focal flag](../../experiments/id-bandnull-linebias.md). The left channel found all expected marks in 106/107 flag 1 clips and 71/108 flag 0 clips. Screened exact recovery fell to 28/107 and 21/108 respectively. Within recording and click count, the average screened difference reversed on both channels and changed sign across recording omissions. Only 35 clips in two recordings supported that comparison after also requiring the reference pattern to pass the timing rules. Focal does not independently establish who produced the sound.
 
 The [mono comparison](../../experiments/id-masterpeak-linemono.md) found no improvement across 362 crops. Linear padding left all 45 exact matches unchanged. Ignoring peaks within 10 ms of the edges lost two and gained none. On [27 full May files](../../experiments/id-centre-linemay.md), both changes raised recovery from 137 to 138 of 758 listed rows and screened recovery from 88 to 89. Only May 23 gained a match. The large improvement on stereo crops did not generalize to both dates.
+
+## How much do known boundaries help?
+
+We compared the same 754 of 758 May rows with enough surrounding audio in 27 files. [Restarting the detector on short clips](../../experiments/id-centre-cropmay.md) with half a second on either side gave 8 exact matches with default padding and 206 with linear padding. The full files gave 137. Incomplete peak windows blocked 709 of 745 eligible groups with default padding and 15 of 737 with linear padding.
+
+[Keeping the full waveform and detections fixed](../../experiments/id-bandnull-cropgroup.md) and limiting only the grouping step to those same intervals raised exact recovery from 137 to 211, with 76 gains and two losses. After the timing screen, 88 rose to 131. All changes involved cutting through existing groups. This isolates a benefit from knowing the target interval even without changing the detections.
+
+[Shifting the entire clip](../../experiments/id-bandcopy-cropshift.md) 250 ms earlier or later while retaining the target gave 216 and 220 exact matches with linear padding. Both beat the centered result on each date. Every placement still uses the annotated timing and length. None measures performance when the target is unknown.
+
+## What survives without annotated boundaries?
+
+The [fixed grid](../../experiments/id-masterpeak-cropgrid.md) uses three-second windows starting one second apart on the full-file detections. Keep a proposal only if the midpoint of its first and last peaks falls in the central second. The worksheet enters only at scoring. This comparison covers all 758 rows.
+
+| Screened output | May 20 matches / proposals | May 23 matches / proposals | Total |
+|---|---:|---:|---:|
+| Full file | 58/120 | 30/47 | 88/167 |
+| Fixed grid | 79/178 | 38/61 | 117/239 |
+| Grid, reject any shared peak after screening | 79/176 | 38/59 | 117/235 |
+| Grid, reject any shared peak before screening | 66/126 | 33/48 | 99/174 |
+
+The grid recovered 29 more rows in total. The fraction matching fell from 52.7% to 49.0%. Removing conflicts after screening retained all 117 hits but did not restore the May 20 fraction. Both primary comparisons failed.
+
+The planned secondary check removed conflicts **before** screening. It retained every baseline hit and added 11. The matching fraction rose to 56.9%, with gains on both dates. This order also checks for shared peaks with candidates that would later fail the timing rules. It needs a test on other recordings. These reused recordings have incomplete labels and cannot establish the identity of a caller.
