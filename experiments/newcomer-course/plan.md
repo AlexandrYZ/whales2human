@@ -50,3 +50,13 @@ Test: eleven deployments at Blake Escarpment, Savannah Deep and Wilmington, all 
 - **Whether the newcomer listens.** It may have come with the group, or hear the hunters from above. Both give the same.
 - **Whether it was heard before.** An hour earlier it may have hunted in the same group. Its own past is then behind the common course.
 - 30 of the 120 newcomers are from one day, 10 September 2018.
+
+## Added after the scores, 26 December 2026
+
+**Constants** that stood in the public program and not in this text:
+
+- A movement needs 25 clicks over 60 s or more and a range of 100 to 4,000 m. A speed across the line of sight above 4 m/s drops the row, one away from the recorder above 4 m/s counts as unknown.
+- Variances per axis: 0.25 m²/s² for the common velocity, 0.40 for a whale's difference from it. The errors of the fit get 0.05 + 0.1 m/s for each km of range (away) and 0.05 m/s (across) added in squares.
+- Hunters are taken in two windows of 120 s before the newcomer's first click.
+
+**Outcome:** both rules held, +0.94 (0.76 to 1.28) and +0.85 (0.73 to 1.12), p .0001 each ([output](test.txt), [page](../../discoveries/newcomer-course.md)). Newcomers up to 1.5 hours after one another shared one random turn. That was too short: 10 and 11 September 2018 are one encounter. With one turn for each run of dates both rules hold as well ([output](encounters.txt)).

@@ -38,3 +38,7 @@ For the middle of the hunters alone, 400 tries each. The nearest one is alike ([
 - Going to them more slowly than 0.30 m/s, or later in the dive than the first 150 s.
 - A whale may have gone to the others at the surface, before we hear it.
 - If only some newcomers go to the hunters, the mean shows their share.
+
+## Outcome, added after the score
+
+**GOING TO THE HUNTERS AT 0.30 m/s OR MORE IS RULED OUT:** -0.06 m/s (-0.23 to 0.08), widened -0.30 to 0.14, to the middle, and -0.07 (-0.25 to 0.08), widened -0.33 to 0.15, to the nearest ([output](test-join.txt), [page](../../discoveries/newcomer-course.md#nor-do-they-go-to-the-hunters)). The same with whole encounters as units ([output](encounters.txt)). The speed of newcomers is 0.9 to 1.0 m/s in the middle and not 1.1 as written above, so 0.30 m/s is a third of it and not a quarter.

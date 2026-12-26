@@ -38,10 +38,14 @@ After the score, without a vote ([program](../experiments/newcomer-course/after.
 | The recorder makes whales seem to move | Newcomers of other days, seen from the recorder as they were | 0.00, 97.5% of draws below +0.28 |
 | Other animals than sperm whales | Without [such days](../experiments/which-animal/README.md) | +0.78 (0.67 to 0.94) |
 | | Only days surely of sperm whales, 36 newcomers | +0.72 (0.52 to 0.94) |
+| Days are cut at midnight, encounters are not | Whole runs of dates as units, 19 | +0.94 (0.76 to 1.37), widened 0.66 to 1.60 |
+| One encounter carries it | Without 9 to 11 September 2018, 45% of the weight | +1.11 (0.80 to 1.49), widened 0.62 to 1.71 |
 | One day carries it | Without the heaviest | +0.99 (0.75 to 1.38) |
 | | Each day left out in turn | +0.87 to +1.01 |
 | Distances are wrong | Only the speed across the line of sight, from bearings | +0.92 (0.70 to 1.33) |
 | | Only along it, from echoes | +0.98 (0.63 to 1.42) |
+
+**Whole encounters** became a question when @sergey-nechaev [showed](https://github.com/DenisSergeevitch/whales2human/pull/3166#issuecomment-8082752958) that 10 and 11 September 2018 are one, and that one of our other tests depends on it. Here both rules stand with one random turn for each run of dates, p .0001 each. But hunters 200 m deeper were heard on so few occasions that the second rule rests on the worth of 2.5 equal encounters ([output](../experiments/newcomer-course/encounters.txt)).
 
 An [older look](shared-course.md#what-could-explain-it-without-whales-attending-to-each-other) had found no common velocity among whales that were both above 300 m in 2019-2020, and a strong one in 2017-2018. Here shallow newcomers are compared with hunters, most of them deeper. In 2019-2020 alone that gives +0.99 (0.65 to 1.31).
 
@@ -70,6 +74,7 @@ The newcomer's velocity is explained by two things at once: the common way, and 
 
 - **Would we have seen it?** Made-up newcomers that go to the hunters at 0.30 m/s are called "ruled out" in 1% of 400 tries, at 0.45 m/s never. If every distance is wrong by 20%, a speed of 0.45 is still seen as 0.44 ([later look](../experiments/newcomer-course/after-join.txt)).
 - **The hunters are not simply in place around it.** They are ahead of the newcomer, beside it and behind it about as often as chance has it: 26%, 52% and 22% over all seasons, where chance gives 25, 50 and 25.
+- **Whole encounters as units:** -0.06 (-0.22 to 0.09), widened -0.29 to 0.17, and -0.07 widened to 0.09 for the nearest. The same verdict.
 - **Nearer than 1.5 km** newcomers of the test even moved away a little, -0.18 m/s (-0.34 to -0.05, widened -0.41 to 0.00). In 2018-2019 they did not (-0.03). We do not count it.
 - Whales that hunt already [do not steer to one gap](../theories/failed/gap-keeping.md) between them either.
 
@@ -84,7 +89,7 @@ The newcomer's velocity is explained by two things at once: the common way, and 
 
 - **Listening, following or a signal.** See above.
 - **That no whale ever joins another.** Slower than 0.30 m/s, later in the dive, or at the surface before we hear it, whales may go to each other. If a few do and most do not, the mean hides them.
-- **Other places.** 116 of the 120 newcomers of the test are from Blake Escarpment, as are all of 2018-2019. 30 are from one day, 10 September 2018.
+- **Other places.** 116 of the 120 newcomers of the test are from Blake Escarpment, as are all of 2018-2019. 30 are from one day, 10 September 2018, and 9 to 11 September are one encounter.
 - **The surface.** We hear a whale only when it clicks, in the middle at 276 m in these first minutes. What it did above we do not know.
 - **A forecast in use.** Who counts as a newcomer or a hunter is decided a little later: a newcomer by a minute of steady descent, a hunter by being heard for 30 s beside it, so that the two are surely two whales. The velocity of the hunters uses nothing after the first click.
 
