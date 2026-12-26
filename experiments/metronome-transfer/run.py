@@ -127,7 +127,30 @@ def challenge(blocks):
         print('rivals', disjoint, 'overall', sum(mixed.values()), fmt(map(mean, zip(*means))))
 
 
+def fixed_clock(pairs):
+    period = median(m for tag, _, m, *_ in pairs if tag == '061b')
+    ref = mean(y for tag, _, _, y, *_ in pairs if tag == '061b')
+    print('fixed period', period)
+    by_group = defaultdict(list)
+    for tag, age, _, y, shared, keep in pairs:
+        if tag in ('061b', '091b'):
+            continue
+        p = race([age, 0.0], [period, period])
+        g = 'May' if tag in ('133a', '134a') else tag
+        by_group[g].append((keep, [(p-y)**2, (ref-y)**2, (shared-y)**2]))
+    for disjoint in (False, True):
+        group_loss = {}
+        for g, rows in sorted(by_group.items()):
+            v = [scores for keep, scores in rows if keep or not disjoint]
+            group_loss[g] = list(map(mean, zip(*v)))
+            print('fixed', disjoint, g, fmt(group_loss[g]))
+        for omit in [None, *group_loss]:
+            rows = [v for g, v in group_loss.items() if g != omit]
+            print('fixed', disjoint, 'omit', omit, fmt(map(mean, zip(*rows))))
+
+
 def run(groups, source):
+    pairs = []
     blocks = defaultdict(list)
     flow = defaultdict(Counter)
     repeats = defaultdict(list)
@@ -171,11 +194,14 @@ def run(groups, source):
                 group = 'May' if tag in ('133a', '134a') else tag
                 if k == 2:
                     blocks[key].append((keep, predictions[1], outcome))
+                    period = float(median(map(median, histories)))
+                    pairs.append((tag, float(ages[0]), period, outcome, predictions[1], keep))
                 loss = [(p-outcome)**2 for p in predictions]
                 losses[k, group].append((keep, loss))
                 print('next', k, tag, line, target, outcome, fmt(predictions), keep)
     if blocks:
         challenge(blocks)
+        fixed_clock(pairs)
     for tag in sorted(flow):
         print('flow', source, tag, dict(flow[tag]))
         print('conditional', source, tag, len(repeats[tag]), fmt(map(sum, zip(*repeats[tag]))))
