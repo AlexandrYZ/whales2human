@@ -45,17 +45,31 @@ The three restoration checks keep B's four baseline inputs fixed. They still giv
 
 **Follow-up chosen after seeing the score.** Within the 129 joint changes we checked whether more than 2.5 s had passed since B's last mark and the gap extended beyond the forecast boundary. This was true in 18 rows before removing shared marks and 60 afterwards. The **42 newly qualifying rows** (29 pair intervals) contributed +0.193 points, about 63% of the entire original gain. In 37 of them the same thing happened on A. A forecast of time inside a gap can reward continuation of an apparent pause that had already begun. This count cannot identify a new response.
 
+## What if we count only gaps that start in the next 30 seconds?
+
+In a [second post hoc check](https://github.com/ivan-magda/whales2human/commit/496a188484133af4743d8802a319cb840e555d8d), we kept every forecast and changed only what counted toward B's outcome. For example, a gap from five seconds before the boundary to ten seconds after it used to contribute ten seconds. Now it contributes zero. A gap starting exactly at the boundary still counts. We refitted the models to this new fraction.
+
+| Original sample | Rows with time carried in | Rows with new gaps | Gain with A before | During | After | Before, omitting one date at a time |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| All 8,235 | 1,482 | 4,296 | +0.209% | +0.644% | +0.585% | −0.027 to +0.500% |
+| 7,649 with unchanged pause measures | 1,283 | 3,877 | −0.231% | −0.030% | +0.045% | −0.273 to −0.010% |
+
+A row can contain both kinds of gap. **Continuation alone falls short as an explanation.** Some gain survived on the full sample, but information from after the target did better. Omitting the Norwegian sonar experiment reversed the gain. On the unchanged subset the earlier cue raised error even after dropping any one date. Selection and shared dive schedules remain plausible explanations. Matching and removing clicks can itself create a new gap. These are durations in a list of detections, with no reliable evidence of a new response.
+
+[starts.py](starts.py) adds up newly starting gaps and checks every target against a separate reconstruction that subtracts the part carried in. The two fits agreed on both earlier gains to within 0.000000001 percentage points. See [date scores and exclusions](starts.txt).
+
 ## Coverage, credit and replay
 
 [Plan commit b7c0c75b](https://github.com/ivan-magda/whales2human/commit/b7c0c75be90381c6ecc3e5091c6b14c5d184d2dd) · [implementation before scoring](https://github.com/ivan-magda/whales2human/commit/c6d9d3dba4074f022c832f36b03f5925098531cb) · [post hoc question](https://github.com/ivan-magda/whales2human/commit/1700b3448cd117af2199a812c00d8fdd64ea2aae) · [scores by date and pair counts](output.txt) · [independent calculation](recount.txt)
 
-Use [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) from Tiago A. Marques and colleagues. Follow “Related Files” in the [pinned supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd) and save clall.txt outside the repository. Both programs verify the [planned hash](plan.md#views-and-exclusions). Terms unspecified, local analysis only. Credit the original field and annotation teams including Shane Gero and the Dominica Sperm Whale Project, 3S-2019-OPS and the Azores team, and @lazarevtill for [T-429's corrected pair clocks](../../theories/failed/next-click.md).
+Use [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) from Tiago A. Marques and colleagues. Follow “Related Files” in the [pinned supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd) and save clall.txt outside the repository. All three programs verify the [planned hash](plan.md#views-and-exclusions). Terms unspecified, local analysis only. Credit the original field and annotation teams including Shane Gero and the Dominica Sperm Whale Project, 3S-2019-OPS and the Azores team, and @lazarevtill for [T-429's corrected pair clocks](../../theories/failed/next-click.md).
 
 From the repository root, with Python 3.12 and NumPy (tested with 2.3.5), replace DATA with the input directory.
 
 ```sh
 python3 -I experiments/shared-gap-accounting/score.py DATA/clall.txt
 python3 -I experiments/shared-gap-accounting/check.py DATA/clall.txt
+python3 -I experiments/shared-gap-accounting/starts.py DATA/clall.txt
 ```
 
 [score.py](score.py) uses the pinned T-2679 scorer's preprocessing, binning and regression helpers. The 11 paired stretches cover 9,386 full bins. Reserving two bins per direction leaves 18,728 candidates. Depth, activity and pace screens exclude 2,879, 7,073 and 541 in that order. [check.py](check.py) rereads the file, uses T-2679's separate standard-library matcher and control calculations, measures long gaps by subtracting time inside short ones and solves ridge by augmented least squares. It verifies 129 joint changes, +0.214068 of +0.308614 points and the −0.118215% refit. The boundary count agrees by two searches. The second program checks the primary result, not the rotations or separate history analysis. Codex wrote and ran both. No manual event selections or new encounters.

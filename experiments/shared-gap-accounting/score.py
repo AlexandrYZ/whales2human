@@ -30,6 +30,7 @@ class Row:
     pair_bin: tuple | None = None
     new_b: bool = False
     new_a: bool = False
+    started: float = 0.0
 
     def unchanged(self):
         after = (self.base[0], self.target, *self.cues)
@@ -106,6 +107,13 @@ def prefix_rows(pair, raw, streams, flags, counts):
                 yield Row(pair[a] + "->" + pair[b], hist[b], bins[b][k + 1]["pause"], cues)
 
 
+def new_fraction(times, cut):
+    # Only gaps whose left endpoint falls inside the forecast window.
+    lo, hi = np.searchsorted(times, [cut, cut + 30])
+    return sum(min(e, cut + 30) - s
+               for s, e in zip(times[lo:hi], times[lo+1:hi+1]) if e - s > 2.5) / 30
+
+
 def records(tags):
     rows, prospective = [], []
     excluded, issue = Counter(), Counter()
@@ -141,7 +149,8 @@ def records(tags):
                     cues = [[r["pause"] for r in arm[a][k:k+3]] for arm in (after, before)]
                     rows.append(Row(pair[a] + "->" + pair[b], base, target["pause"], cues[0],
                                     before[b][k+1]["pause"], cues[1], before[b][k]["pause"],
-                                    (pair, k), new[b][k], new[a][k]))
+                                    (pair, k), new[b][k], new[a][k],
+                                    new_fraction(kept[b][0], cuts[k])))
         print(one, two, *[f"{len(u[0])}/{len(v[0])}" for u, v in (raw, streams)],
               f"{flags[0].sum()}/{flags[1].sum()}", n, len(rows) - initial)
         prospective.extend(prefix_rows(pair, raw, streams, flags, issue))

@@ -49,7 +49,7 @@ def account(times, edges):
     return pause, np.array(underway)
 
 
-def rebuild(tags):
+def rebuild(tags, *, starts=False):
     for (first, second), shift in ref["PAIRS"].items():
         one = ref["usual_py"](tags[first])
         two = ref["usual_py"]([(t + shift, z) for t, z in tags[second]])
@@ -82,8 +82,19 @@ def rebuild(tags):
                 if min(own["dm"], bins[a][k]["dm"], bins[b][k+1]["dm"]) < 100:
                     continue
                 features = [pauses[b][k], own["pace"], own["dkm"], own["vz"], pauses[a][k]]
-                joint = changed[a][k] and changed[b][k+1]
                 keep = not (any(changed[a][k:k+3]) or any(changed[b][k:k+2]))
+                if starts:
+                    # Subtract the tail of the only gap that can cross this cut.
+                    cut = edges[k+1]
+                    times = kept[b]
+                    i = bisect_right(times, cut, key=lambda r: r[0])
+                    left, right = times[i-1][0], times[i][0]
+                    carry = 0.0
+                    if left < cut and right - left > 2.5:
+                        carry = min(30, right - cut) / 30
+                    yield first[:8], features, pauses[b][k+1] - carry, keep
+                    continue
+                joint = changed[a][k] and changed[b][k+1]
                 new_a = crossing[a][k] and not prior[a][k]
                 new_b = crossing[b][k] and not prior[b][k]
                 yield (first[:8], features, pauses[b][k+1], keep, joint, prior[b][k],
