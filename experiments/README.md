@@ -63,6 +63,8 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 [T-3227 · Marked search interruptions after pulsed sonar](../theories/failed/pulse-interruption.md#replay) · [Frozen plan](recheck-pulse-interruption/plan.md). Rebuild marked search time and endpoint classes on the pinned S299R supplement with two standard-library implementations.
 
+[T02 · A marked return and five-click rhythm](recheck-azores-return-rhythm/README.md#replay) · [Frozen plan](recheck-azores-return-rhythm/plan.md). Replay strict surface counts of 98 marked, 92 rotated and zero clean in 862 windows, with bottom returns as a separate comparison.
+
 [T-2256 · Search-click phase after a coda](../theories/current/coda-search-phase.md#replay) · [Frozen plan](recheck-coda-search-phase/plan.md). Rebuild the four spent Hawaiian click tables from pinned blobs. Expect 26 eligible opportunities, one matched shift and zero scorable interrupted pairs.
 
 [T-1443 · Three-way wearer-form audit](recheck-wearer-repertoire/README.md) · [Frozen plan](recheck-wearer-repertoire/plan.md) · Reconstruct the original 145 corrected returns and the only eligible three-way comparison with two standard-library replays.
