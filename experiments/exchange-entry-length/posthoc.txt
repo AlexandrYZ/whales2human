@@ -52,3 +52,24 @@ the 85 development and 27 later exchanges and their features are kept; outcomes 
   effect -1.00: prints FAIL 40.7%; gain, sign and interval pass 18.1%; shuffle passes too 14.3%
   effect -2.00: prints FAIL 26.2%; gain, sign and interval pass 29.5%; shuffle passes too 29.2%
 with 27 scored the first condition (at least 30) fails in every run, so HELD could not be printed
+
+8 LEFT-OUT EXCHANGES WHOSE END SHOWS IN THE NEXT EXCERPT OF THE TAG
+start of an excerpt's last coda to the first start in the tag's next excerpt: 197 steps, 2 of at most 10 s (3.6 after sw078c001_780, 4.0 after sw078c001_857), the next smallest 11.2 s, 49 from 10 to 20 s, 93 up to 60 s
+left out: 60, of which the exchange would go on in the next excerpt (at most 10 s): 2
+  development: 44 left out, next listed coda of the tag after more than 10 s and within 120 s: 21 (11.2 to 95.5 s)
+  later: 16 left out, next listed coda of the tag after more than 10 s and within 120 s: 9 (14.1 to 41.5 s)
+  both: 60 left out, next listed coda of the tag after more than 10 s and within 120 s: 30 (11.2 to 95.5 s)
+scored later exchanges that reach the excerpt's last coda: 22, followed the same way within 120 s: 13
+kept when the next listed coda comes within 60 s: development 102 (34 short), later 36 (13 short, 4 repeated pairs) on 6 dates; rival 0.71053, with gap 0.73072, constant 0.65577, gain -0.02019, cue -0.2926, date bootstrap 95% -0.04996 .. +0.01915; the scorer's order of tests gives FAIL
+  effect +0.00: prints FAIL 87.0%; gain, sign and interval pass 1.0%; shuffle passes too 0.0%
+  effect -0.29: prints FAIL 60.1%; gain, sign and interval pass 5.3%; shuffle passes too 3.5%
+  effect -1.00: prints FAIL 32.7%; gain, sign and interval pass 14.3%; shuffle passes too 12.0%
+  effect -2.00: prints FAIL 13.3%; gain, sign and interval pass 36.4%; shuffle passes too 36.3%
+kept when the next listed coda comes within 120 s: development 106 (38 short), later 36 (13 short, 4 repeated pairs) on 6 dates; rival 0.65498, with gap 0.66429, constant 0.65407, gain -0.00931, cue -0.1641, date bootstrap 95% -0.02368 .. +0.00887; the scorer's order of tests gives FAIL
+  effect +0.00: prints FAIL 84.4%; gain, sign and interval pass 1.6%; shuffle passes too 0.8%
+  effect -0.16: prints FAIL 69.5%; gain, sign and interval pass 3.5%; shuffle passes too 0.9%
+  effect -1.00: prints FAIL 28.9%; gain, sign and interval pass 19.8%; shuffle passes too 17.0%
+  effect -2.00: prints FAIL 13.4%; gain, sign and interval pass 38.5%; shuffle passes too 38.4%
+
+9 WITHOUT THE EXCHANGES AFTER THE RELEASE CUTOFF OF sw106a (30,625 s, the earlier of two in T-298)
+used development exchanges that begin after it: 3 (sw106a004_30637, sw106a004_30827, sw106a004_31356); K without them 10; gain -0.01436, cue -0.4043
