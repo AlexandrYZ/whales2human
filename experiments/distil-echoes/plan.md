@@ -153,3 +153,26 @@ The [review of 20:57 UTC](https://github.com/DenisSergeevitch/whales2human/pull/
 - **Rule 3, distance:** planned −.77 (−.82 to −.70), mended −.77 (−.82 to −.71). Held both times.
 - **Rule 4, depth:** planned −.16 (−.27 to −.06), mended −.11 (−.24 to −.01), none of 200 shams as low. Held both times, the second time only just.
 - **Which one counts?** The plan has no rule for two readings of the same hours. The mended one is the better reading, and it was made after we knew the planned count. So we take the more careful answer of the two: a rule counts as held only if it is met in both. That makes three of five, not four, and the page and its title say so.
+
+## Note of 11:59 UTC on 26 December: all 260 hours read a third time, with the grounds of the sea floor page mended
+
+lengths.py expects at each place the ground that [T-2959](../../theories/current/seabed-copy.md) had found in its first count. On 26 December that page was corrected, for it had used the same sum of 32 bits. With it mended some grounds of the Gulf come out different ([places_mended.txt](../seabed-copy/places_mended.txt)). So the numbers here that use a ground had to be read again.
+
+| Place | before: density, speed of sound (water = 1) | now | In plain words |
+| --- | --- | --- | --- |
+| S3 | 1.14, .985 | 1.12, .99 | nearly the same mud |
+| S6 | 1.16, .9825 | 1.18, .9875 | nearly the same mud |
+| S1 | 1.10, .9875 | 1.34, .98 | denser |
+| S3 moved | 1.30, .9725 | 1.20, .98 | less dense |
+| S9 | 1.42, .98 | 1.18, .98 | less dense |
+| S1 moved | 1.12, .9975 | 1.20, .9775 | a little denser, slower |
+| S9 moved | 1.10, .9925 | the same | |
+| S7 | 1.15, .985, never measured, taken as mud | the same | |
+
+- **How.** [grounds.py](grounds.py) uses the call finder of [mended.py](mended.py) and puts in the new grounds. Everything else is [lengths.py](lengths.py), unchanged. It read the hours from 11:12 to 11:47 UTC, and nobody had looked at a number of them before. At 148 of 260 hours one check asked only which columns differ from the reading before: those that use the ground, and no other. No rule, no hour and no program of the count was changed.
+- **Rule 1, length:** +1.1 (−.9 to +3.0), and less the echo of another whale +1.3 (−.6 to +3.2). Undecided, as with the finder mended alone.
+- **Rule 2, the right ground:** −.3 (−2.5 to +1.9). Undecided, as before.
+- **Rule 3, distance:** it uses no ground, so the numbers are those of the reading before.
+- **Rule 4, depth:** −.11 (−.23 to −.01), none of 200 shams as low. Held, only just.
+- **The control with plain mud** has no vote, but the page had drawn a warning from it: do not put in a ground that is too soft. The right ground had beaten plain mud by 2.7 (+1.4 to +4.1) and with the finder mended by 1.4 (+.2 to +2.9). Now it is .5 (−1.0 to +2.0), 9 whales against 6. **So the warning is withdrawn.**
+- **Which reading counts?** As in the note before: a rule counts as held only if it is met in every reading. It stays three of five.

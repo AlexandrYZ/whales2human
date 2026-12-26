@@ -9,7 +9,7 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from PIL import Image
 
-GROUND = {"phr_b": (19.3, 5.), "hawaii": (13.3, 12.), "dep": (13.3, 14.)}      # latest copy off the ground in ms; how many dB weaker than the click it is at least, as T-2959 measured (Pearl and Hermes B .29 of the click taken twice as high, Hawaii K .12, mud of the Gulf .2)
+GROUND = {"phr_b": (19.3, 5.), "hawaii": (13.3, 12.), "dep": (13.3, 14.)}      # latest copy off the ground in ms; how many dB weaker than the click it is at least, as the first count of T-2959 had it (Pearl and Hermes B .29 of the click taken twice as high, Hawaii K .12, mud of the Gulf .2). The mended count has .18 (.08 to .31) at Pearl and Hermes B; the larger one stays, as the careful side
 FIRST, LATER, INK, SOFT = "#2a78d6", "#eb6834", "#0b0b0b", "#6b6a63"
 GROUPS = [("surface", "A call and its echo off the sea surface"), ("either", "A call and its echo, off the surface or off the ground"), ("listed twice", "The same call, listed twice by the finder"), ("part", "Some clicks at one lag, not all"), ("two", "Two rhythms, no common lag: two whales"), ("row", "One call after the end of the other")]
 

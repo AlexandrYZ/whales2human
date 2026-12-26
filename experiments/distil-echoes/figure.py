@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The picture at the top of the page: the three ways of a click, one call without its echoes, and what a listener gains.
 
-    python3 figure.py top example.csv pacific_pairs.csv whales.csv minutes.csv.gz mended-whales.csv OUT.png
+    python3 figure.py top example.csv pacific_pairs.csv whales.csv minutes.csv.gz grounds-whales.csv OUT.png
     python3 figure.py whale CURVES.npz "deployment file whale" minutes.csv.gz whales.csv one_whale.csv      one whale minute by minute as a table (CURVES: what lengths.py keeps of a recording)
     python3 figure.py draw_whale one_whale.csv OUT.png
     python3 figure.py water every_distance.csv OUT.png      every whale with a depth, in the water
@@ -53,7 +53,7 @@ def calls(a, path):
 
 
 def lengths(a, planned, mended):
-    """Thick: as planned. Thin: the same with the call finder mended."""
+    """Thick: as planned. Thin: the same with the call finder and the grounds mended."""
     n = []
     for rows, up, thick, face in ((planned, .16, 5, INK), (mended, -.16, 2, "white")):
         day, A, _ = judge.twice(rows); n.append(len(day)); B = [("echo left in", A["raw"], GREY), ("echo of another whale taken out", A["sham"], GREY), ("taken out, plain mud everywhere", A["mud"], "#f6b48f"), ("taken out, sand or rock", (A["sand"] + A["rock"]) / 2, "#f6b48f"), ("taken out, right ground", A["right"], ORANGE)]
@@ -87,7 +87,7 @@ def top(example, pairs, whales, minutes, mended, out):
     M, V, W = (list(csv.DictReader(judge.text(f))) for f in (minutes, whales, mended)); fig = plt.figure(figsize=(14, 9.6), dpi=110); sketch(fig.add_axes([.02, .50, .47, .42])); one_call(fig.add_axes([.54, .545, .44, .385]), example)
     n = calls(fig.add_axes([.02, .06, .27, .31]), pairs); both = lengths(fig.add_axes([.485, .10, .16, .255]), V, W); k = far(fig.add_axes([.725, .10, .26, .27]), M)
     for x, y, words in ((.02, .965, "Every click arrives three times"), (.54, .965, "One call, before and after"), (.02, .40, f"Who is calling? {n} pairs of overlapping calls"), (.32, .40, "How long is the whale?"), (.72, .40, f"How far away is it? {k} whales")): fig.text(x, y, words, fontsize=13, fontweight="bold", color=INK)
-    fig.text(.32, .378, "Thick: as planned, {} whales. Thin: call finder mended, {}".format(*both), fontsize=9.5, color=SOFT)
+    fig.text(.32, .378, "Thick: as planned, {} whales. Thin: finder and grounds mended, {}".format(*both), fontsize=9.5, color=SOFT)
     fig.savefig(out, facecolor="white"); plt.close(fig); Image.open(out).convert("RGB").quantize(256).save(out)
 
 
