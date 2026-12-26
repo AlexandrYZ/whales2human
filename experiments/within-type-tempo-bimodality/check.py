@@ -160,6 +160,7 @@ def read_all(p_s02: Path, p_s782m: Path, p_s01: Path):
             s782m_recs.append(("S782M", loc, ct, d.isoformat(), d.year, icis, math.log(dur)))
 
     s01_recs = []
+    s01_whales: dict[tuple[str, str], list[float]] = {}
     seen = set()
     s01_raw = 0
     s01_dups = 0
@@ -194,6 +195,9 @@ def read_all(p_s02: Path, p_s782m: Path, p_s01: Path):
                 s01_dups += 1
                 continue
             seen.add(k)
+            whale = (r.get("IDN") or "").strip()
+            if (cl, ct) == ("EC1", "1+1+3") and whale not in ("", "0", "NA", "#N/A"):
+                s01_whales.setdefault((d.isoformat(), whale), []).append(math.log(dur))
             s01_recs.append(("S01", cl, ct, d.isoformat(), d.year, icis, math.log(dur)))
 
     hygiene = {
@@ -208,7 +212,7 @@ def read_all(p_s02: Path, p_s782m: Path, p_s01: Path):
         },
         "S01": {"raw_rows": s01_raw, "kept_rows": len(s01_recs), "exact_dups_dropped": s01_dups},
     }
-    return s02_recs, s782m_recs, s01_recs, hygiene
+    return s02_recs, s782m_recs, s01_recs, hygiene, s01_whales
 
 
 def qtile(arr: list[float], q: float) -> float:
@@ -336,7 +340,7 @@ def kde_modes(xs: list[float], h: float) -> int:
     return modes
 
 
-def silverman_p(xs: list[float], key: str) -> tuple[float, float]:
+def silverman_p(xs: list[float], key: str, boots: int = 200) -> tuple[float, float]:
     n = len(xs)
     mean = sum(xs) / n
     sd = math.sqrt(sum((x - mean) ** 2 for x in xs) / n)
@@ -352,11 +356,11 @@ def silverman_p(xs: list[float], key: str) -> tuple[float, float]:
     rng = random.Random(seed)
     sc = 1.0 / math.sqrt(1.0 + (h_crit / sd) ** 2)
     ge2 = 0
-    for _ in range(200):
+    for _ in range(boots):
         xb = [mean + (xs[rng.randrange(n)] - mean + h_crit * rng.gauss(0.0, 1.0)) * sc for _ in range(n)]
         if kde_modes(xb, h_crit) >= 2:
             ge2 += 1
-    return h_crit, (1 + ge2) / 201.0
+    return h_crit, (1 + ge2) / (boots + 1.0)
 
 
 def eval_vec(xs: list[float], key: str) -> dict:
@@ -422,6 +426,111 @@ def score_group(recs, prefix: str):
     return prim, sd_list
 
 
+def fit_ok(xs: list[float]) -> bool:
+    dbic, ash_d, pimin = fit_gmm(xs)
+    return dbic >= 10.0 and ash_d >= 2.0 and pimin >= 0.10
+
+
+def two_modes(xs: list[float], key: str) -> bool:
+    return fit_ok(xs) and silverman_p(xs, key)[1] < 0.05
+
+
+def planted_days(sizes: list[int], d: float, mix: str, key: str) -> list[list[float]]:
+    rng = random.Random(int.from_bytes(hashlib.sha256(f"planted:{key}".encode()).digest()[:8], "big"))
+    low, high = {"0.5": (0.5, 0.5), "0.2 to 0.8": (0.2, 0.8), "0 to 1": (0.0, 1.0)}[mix]
+    out = []
+    for n in sizes:
+        share = rng.uniform(low, high)
+        day = []
+        for _ in range(n):
+            centre = d if rng.random() < share else 0.0
+            day.append(centre + rng.gauss(0.0, 1.0))
+        out.append(day)
+    return out
+
+
+def minus_day_means(days: list[list[float]]) -> list[float]:
+    out = []
+    for day in days:
+        m = sum(day) / len(day)
+        out.extend(v - m for v in day)
+    return out
+
+
+def check_added(saved: dict, s02, everything, whales) -> str:
+    """Recompute every number in results.json["added_after_scoring"]."""
+    js = saved["added_after_scoring"]
+
+    def same(label, a, b):
+        if a != b:
+            raise SystemExit(f"FAIL: added after scoring, {label}: check={a} vs json={b}")
+
+    days: dict[tuple[str, str, str], dict[str, list[float]]] = {}
+    for cat, coh, ct, iso, _y, _i, lnd in everything:
+        days.setdefault((cat, coh, ct), {}).setdefault(iso, []).append(lnd)
+
+    big = sorted(k for k, v in whales.items() if len(v) >= 30)
+    same("whale cells", big, [(c["iso_date"], c["idn"]) for c in js["by_whale_ec1_113"]])
+    for (d, w), c in zip(big, js["by_whale_ec1_113"]):
+        got = eval_vec(whales[(d, w)], f"WHALE:{d}:{w}")
+        for metric in ("n", "delta_bic", "ashman_d", "pi_min", "p_unimodal"):
+            assert_close(f"whale {w} {d} {metric}", got[metric], c["metrics"][metric])
+        same(f"whale {w} {d}", got["is_bimodal"], c["metrics"]["is_bimodal"])
+
+    counts = [0] * 20
+    p4000 = []
+    for k in sorted(days, key=lambda k: (("S02", "S782M", "S01").index(k[0]), k)):
+        for d in sorted(days[k]):
+            xs = days[k][d]
+            if len(xs) < 30 or not fit_ok(xs):
+                continue
+            key = "PRIMARY:SD:" + ":".join(k) + ":" + d
+            for j in range(20):
+                counts[j] += silverman_p(xs, f"{key}:seed{j + 1}")[1] < 0.05
+            p4000.append((":".join(k), d, round(silverman_p(xs, f"{key}:B4000", 4000)[1], 6)))
+    same("counts over 20 seeds", counts, js["seed_counts_single_date"])
+    same("4000 resamples", p4000, [(c["cell"], c["iso_date"], c["p_unimodal"]) for c in js["p_4000_resamples"]])
+
+    kept: dict[tuple[str, ...], list[float]] = {}
+    for cat, coh, ct, iso, _y, icis, lnd in s02:
+        ms = [1000.0 * x for x in icis]
+        in_months = iso[:7] in ("1992-06", "1992-07", "1992-08", "1992-09", "1992-10", "1992-11", "1992-12",
+                                "1993-01", "1993-02", "1993-03", "1993-04")
+        if in_months and all(abs(v - 5.0 * round(v / 5.0)) <= 0.051 for v in ms):
+            continue
+        kept.setdefault((cat, coh, ct, iso), []).append(lnd)
+    cells = [(k, v) for k, v in kept.items() if len(v) >= 30]
+    hits = sum(two_modes(v, "PRIMARY:SD:" + ":".join(k)) for k, v in cells)
+    same("S02 without coarse rows", {"n_single_date_cells": len(cells), "n_bimodal_single_date": hits},
+         js["s02_without_coarse_rows"])
+
+    def sizes_of(k):
+        return [len(days[k][d]) for d in sorted(days[k]) if len(days[k][d]) >= 3]
+
+    for row in js["planted_two_modes"]:
+        tag = f"D{row['d']:g}:{row['mix']}"
+        dem = sd = 0
+        for c in saved["primary_cells"]:
+            k = (c["catalogue"], c["cohort"], c["coda_type"])
+            key = f"{tag}:DEM:" + ":".join(k)
+            dem += two_modes(minus_day_means(planted_days(sizes_of(k), row["d"], row["mix"], key)), key)
+        for c in saved["single_date_cells"]:
+            key = f"{tag}:SD:" + ":".join((c["catalogue"], c["cohort"], c["coda_type"], c["iso_date"]))
+            sd += two_modes(planted_days([c["n_calls"]], row["d"], row["mix"], key)[0], key)
+        same(f"planted {tag}", (dem, sd), (row["demeaned"], row["single_date"]))
+
+    for i_row, row in enumerate(js["planted_ec1_113"]["draws"]):
+        key = f"D5:EC1:1+1+3:{row['mix']}:{i_row % 4}"
+        pd = planted_days(sizes_of(("S01", "EC1", "1+1+3")), 5.0, row["mix"], key)
+        same(f"planted {key}", row, {
+            "mix": row["mix"],
+            "demeaned": two_modes(minus_day_means(pd), key + ":DEM"),
+            "pooled_raw": two_modes([v for day in pd for v in day], key + ":RAW"),
+            "single_date": sum(two_modes(v, f"{key}:SD{i}") for i, v in enumerate(pd) if len(v) >= 30),
+        })
+    return f"{len(big)} whale-and-date cells, 20 other seeds, coarse rows and planted modes"
+
+
 def assert_close(label: str, a: float, b: float, tol: float = 1e-3):
     if abs(a - b) > tol:
         raise SystemExit(f"FAIL: {label} mismatch: check={a} vs json={b} (tol={tol})")
@@ -451,7 +560,7 @@ def main() -> None:
     args = ap.parse_args()
 
     saved = json.loads(args.results.read_text(encoding="utf-8"))
-    s02, s782m, s01, hygiene = read_all(args.s02, args.s782m, args.s01)
+    s02, s782m, s01, hygiene, whales = read_all(args.s02, args.s782m, args.s01)
 
     if hygiene != saved["hygiene_stats"]:
         raise SystemExit(f"FAIL: hygiene mismatch:\ncheck={hygiene}\njson={saved['hygiene_stats']}")
@@ -537,9 +646,12 @@ def main() -> None:
     if verdict != saved["verdict"] or dest != saved["destination"]:
         raise SystemExit(f"FAIL: verdict mismatch {verdict}/{dest} vs {saved['verdict']}/{saved['destination']}")
 
+    added = check_added(saved, s02, s02 + s782m + s01, whales)
+
     print(
         f"PASS: verified all 3 SHA-256 hashes, hygiene counts, {len(all_p)} primary cells, "
-        f"{len(all_sd)} single-date cells, S02 timing-grid guards, and verdict {verdict} ({dest})."
+        f"{len(all_sd)} single-date cells, S02 timing-grid guards, verdict {verdict} ({dest}), "
+        f"and the checks added after scoring ({added})."
     )
 
 

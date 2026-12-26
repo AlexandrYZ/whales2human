@@ -263,6 +263,7 @@ def load_s01(path: Path) -> tuple[list[dict[str, Any]], dict[str, int]]:
                     "icis": icis,
                     "duration": dur,
                     "ln_dur": math.log(dur),
+                    "idn": (row.get("IDN") or "").strip(),
                 }
             )
             stats["kept_rows"] += 1
@@ -614,6 +615,135 @@ def filter_s02_timing_guards(s02_rows: list[dict[str, Any]]) -> tuple[list[dict[
     return post1993, fine_grid, guard_stats
 
 
+# ---- Added after scoring, on review. Not in the plan. ----
+
+
+def passes_fit(m: dict[str, Any]) -> bool:
+    return m["delta_bic"] >= 10.0 and m["ashman_d"] >= 2.0 and m["pi_min"] >= 0.10
+
+
+def is_bimodal_fast(xs: list[float], key: str) -> bool:
+    """Same rule as evaluate_sample; skips the bootstrap when the fit already fails."""
+    return passes_fit(gmm_1_vs_2(xs)) and silverman_test(xs, key)["p_unimodal"] < 0.05
+
+
+def is_coarse_1992_93(r: dict[str, Any]) -> bool:
+    """June 1992 to April 1993 with every gap on a 5 ms step (draft PR #3399)."""
+    return "1992-06-01" <= r["iso_date"] <= "1993-04-30" and all(
+        abs(x * 1000.0 - 5.0 * round(x * 200.0)) <= 0.051 for x in r["icis"]
+    )
+
+
+MIXES = {"0.5": (0.5, 0.5), "0.2 to 0.8": (0.2, 0.8), "0 to 1": (0.0, 1.0)}
+
+
+def plant_two_modes(sizes: list[int], d: float, mix: str, key: str) -> list[list[float]]:
+    """Two normal modes of equal width, d widths apart. The share of the slow mode is
+    drawn anew for each date, evenly within the range MIXES[mix]."""
+    rng = random.Random(int.from_bytes(hashlib.sha256(f"planted:{key}".encode("utf-8")).digest()[:8], "big"))
+    days = []
+    for n in sizes:
+        w = rng.uniform(*MIXES[mix])
+        days.append([(d if rng.random() < w else 0.0) + rng.gauss(0.0, 1.0) for _ in range(n)])
+    return days
+
+
+def demean(days: list[list[float]]) -> list[float]:
+    return [v - sum(day) / len(day) for day in days for v in day]
+
+
+def added_after_scoring(rows: list[dict[str, Any]], results: dict[str, Any]) -> dict[str, Any]:
+    prim = results["primary_cells"]
+    single = results["single_date_cells"]
+    dates: dict[tuple[str, str, str], dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
+    fine: dict[tuple[str, str, str], dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
+    whales: dict[tuple[str, str], list[float]] = defaultdict(list)
+    for r in rows:
+        k = (r["catalogue"], r["cohort"], r["coda_type"])
+        dates[k][r["iso_date"]].append(r["ln_dur"])
+        if r["catalogue"] == "S02" and not is_coarse_1992_93(r):
+            fine[k][r["iso_date"]].append(r["ln_dur"])
+        if k == ("S01", "EC1", "1+1+3") and r["idn"] not in ("", "0", "NA", "#N/A"):
+            whales[(r["iso_date"], r["idn"])].append(r["ln_dur"])
+
+    # 1. One whale on one date
+    by_whale = [
+        {"iso_date": d, "idn": w, "n_calls": len(v), "metrics": evaluate_sample(v, f"WHALE:{d}:{w}")}
+        for (d, w), v in sorted(whales.items())
+        if len(v) >= 30
+    ]
+
+    # 2. Other bootstrap seeds for the single-date count. Only cells that pass the fit can pass at all.
+    seed_counts = [0] * 20
+    p4000 = []
+    for c in single:
+        if not passes_fit(c["metrics"]):
+            continue
+        k = (c["catalogue"], c["cohort"], c["coda_type"])
+        xs = dates[k][c["iso_date"]]
+        key = "PRIMARY:SD:" + ":".join(k) + ":" + c["iso_date"]
+        for j in range(20):
+            seed_counts[j] += silverman_test(xs, f"{key}:seed{j + 1}")["p_unimodal"] < 0.05
+        p = silverman_test(xs, f"{key}:B4000", n_boot=4000)["p_unimodal"]
+        p4000.append({"cell": ":".join(k), "iso_date": c["iso_date"], "p_unimodal": round(p, 6)})
+
+    # 3. S02 single dates without the coarse rows of June 1992 to April 1993
+    saved = {(c["cohort"], c["coda_type"], c["iso_date"]): c for c in single if c["catalogue"] == "S02"}
+    n_fine = n_fine_bi = 0
+    for k, dm in fine.items():
+        for d, v in dm.items():
+            if len(v) < 30:
+                continue
+            n_fine += 1
+            c = saved[(k[1], k[2], d)]
+            n_fine_bi += (
+                c["metrics"]["is_bimodal"]
+                if len(v) == c["n_calls"]
+                else is_bimodal_fast(v, "PRIMARY:SD:" + ":".join(k) + ":" + d)
+            )
+
+    # 4. Two planted modes in cells of the real size
+    planted = []
+    for d in (3.0, 4.0):
+        for mix in MIXES:
+            tag = f"D{d:g}:{mix}"
+            n_dem = n_sd = 0
+            for c in prim:
+                k = (c["catalogue"], c["cohort"], c["coda_type"])
+                sizes = [len(dates[k][x]) for x in sorted(dates[k]) if len(dates[k][x]) >= 3]
+                key = f"{tag}:DEM:" + ":".join(k)
+                n_dem += is_bimodal_fast(demean(plant_two_modes(sizes, d, mix, key)), key)
+            for c in single:
+                key = f"{tag}:SD:" + ":".join((c["catalogue"], c["cohort"], c["coda_type"], c["iso_date"]))
+                n_sd += is_bimodal_fast(plant_two_modes([c["n_calls"]], d, mix, key)[0], key)
+            planted.append({"d": d, "mix": mix, "demeaned": n_dem, "single_date": n_sd})
+
+    # 5. The same for the date sizes of EC1 1+1+3, two modes 5 widths apart, four draws
+    k = ("S01", "EC1", "1+1+3")
+    sizes = [len(dates[k][x]) for x in sorted(dates[k]) if len(dates[k][x]) >= 3]
+    draws = []
+    for mix, j in [(mix, j) for mix in MIXES for j in range(4)]:
+        key = f"D5:EC1:1+1+3:{mix}:{j}"
+        days = plant_two_modes(sizes, 5.0, mix, key)
+        draws.append(
+            {
+                "mix": mix,
+                "demeaned": is_bimodal_fast(demean(days), key + ":DEM"),
+                "pooled_raw": is_bimodal_fast([v for day in days for v in day], key + ":RAW"),
+                "single_date": sum(is_bimodal_fast(v, f"{key}:SD{i}") for i, v in enumerate(days) if len(v) >= 30),
+            }
+        )
+
+    return {
+        "by_whale_ec1_113": by_whale,
+        "seed_counts_single_date": seed_counts,
+        "p_4000_resamples": p4000,
+        "s02_without_coarse_rows": {"n_single_date_cells": n_fine, "n_bimodal_single_date": n_fine_bi},
+        "planted_two_modes": planted,
+        "planted_ec1_113": {"n_single_date_cells": sum(n >= 30 for n in sizes), "draws": draws},
+    }
+
+
 def determine_verdict(
     overall: dict[str, Any],
     per_ocean: dict[str, dict[str, Any]],
@@ -663,11 +793,23 @@ def main() -> None:
         type=Path,
         default=Path("experiments/within-type-tempo-bimodality/results.json"),
     )
+    ap.add_argument(
+        "--added-only",
+        action="store_true",
+        help="keep the planned results in --out and redo only the checks added after scoring",
+    )
     args = ap.parse_args()
 
     s02_rows, s02_stats = load_s02(args.s02)
     s782m_rows, s782m_stats = load_s782m(args.s782m)
     s01_rows, s01_stats = load_s01(args.s01)
+
+    if args.added_only:
+        results = json.loads(args.out.read_text(encoding="utf-8"))
+        results["added_after_scoring"] = added_after_scoring(s02_rows + s782m_rows + s01_rows, results)
+        args.out.write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps(results["added_after_scoring"], indent=2))
+        return
 
     per_ocean = {
         "S02": analyze_catalogue_cells(s02_rows, "PRIMARY"),
@@ -758,12 +900,11 @@ def main() -> None:
             "S02_FINE_GRID": {
                 k: v for k, v in s02_fine_grid_res.items() if k not in ("primary_cells", "single_date_cells")
             },
-            "S02_POST1993_primary_cells": s02_post1993_res["primary_cells"],
-            "S02_FINE_GRID_primary_cells": s02_fine_grid_res["primary_cells"],
         },
         "primary_cells": all_primary_cells,
         "single_date_cells": all_sd_cells,
     }
+    results["added_after_scoring"] = added_after_scoring(s02_rows + s782m_rows + s01_rows, results)
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")

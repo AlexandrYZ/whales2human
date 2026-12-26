@@ -6,11 +6,39 @@ directly from experiments/within-type-tempo-bimodality/results.json (zero hand-c
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
 
 def pct(x: float) -> str:
     return f"{x * 100.0:.2f}%"
+
+
+TITLE = "T-3594 · Two tempos inside one coda type: not detected by this test"
+OWNER = "@lebedevilya with Antigravity, corrected with an AI agent · [#3594](https://github.com/DenisSergeevitch/whales2human/pull/3594)"
+SOURCES = (
+    "[S02](../../SOURCES.md#s02-pacific-codas), [S782M](../../SOURCES.md#s782m-mediterranean-dialects), "
+    "[S01](../../SOURCES.md#s01-dominica-dialogues)"
+)
+# The 14 dates in the `Date` column of the S19A table (pinned as 17b37605... in SOURCES.md).
+S19A_DATES = {
+    "2014-04-16", "2014-04-24", "2014-04-29", "2015-03-02", "2015-03-19", "2015-03-26", "2015-03-31",
+    "2015-04-01", "2015-04-07", "2015-04-10", "2016-04-12", "2016-04-24", "2016-05-12", "2016-05-13",
+}
+
+
+def fails_on(m: dict) -> str:
+    """Which of the plan's criteria a cell misses."""
+    out = []
+    if m["delta_bic"] < 10.0:
+        out.append("`Delta_BIC`")
+    if m["ashman_d"] < 2.0:
+        out.append("`D`")
+    if m["pi_min"] < 0.10:
+        out.append("`pi_min`")
+    if m["p_unimodal"] >= 0.05:
+        out.append("`p`")
+    return ", ".join(out) or "none"
 
 
 def main() -> None:
@@ -33,13 +61,49 @@ def main() -> None:
     s02_sd_bi = [c for c in sd_bi if c["catalogue"] == "S02"]
     s02_sd_bi_pre94 = [c for c in s02_sd_bi if int(c["iso_date"][:4]) <= 1993]
 
+    dem = [c["within_date_demeaned"] for c in d["primary_cells"]]
+    dem_bic = sum(m["delta_bic"] >= 10.0 for m in dem)
+    dem_d = sum(m["ashman_d"] >= 2.0 for m in dem)
+    dem_pi = sum(m["pi_min"] >= 0.10 for m in dem)
+    dem_p = sum(m["p_unimodal"] < 0.05 for m in dem)
+    dem_both = [c for c in d["primary_cells"] if c["within_date_demeaned"]["delta_bic"] >= 10.0 and c["within_date_demeaned"]["ashman_d"] >= 2.0]
+
+    def single_dates(c: dict) -> tuple[int, int]:
+        cells = [s for s in d["single_date_cells"] if all(s[k] == c[k] for k in ("catalogue", "cohort", "coda_type"))]
+        return sum(s["metrics"]["is_bimodal"] for s in cells), len(cells)
+
+    pooled_also_single = [c for c in pooled_bi if single_dates(c)[0]]
+    n113_bi, n113 = single_dates({"catalogue": "S01", "cohort": "EC1", "coda_type": "1+1+3"})
+    shared_s19a = [c for c in s01_sd_bi_113 if c["iso_date"] in S19A_DATES]
+
+    ad = d["added_after_scoring"]
+    whales = ad["by_whale_ec1_113"]
+    whales_bi = [w for w in whales if w["metrics"]["is_bimodal"]]
+    seeds = ad["seed_counts_single_date"]
+    n_sd = ov["n_single_date_cells"]
+    n_flip = sum(k / n_sd >= 0.10 for k in seeds)
+    n_4000 = sum(c["p_unimodal"] < 0.05 for c in ad["p_4000_resamples"])
+    p_4000 = {(c["cell"], c["iso_date"]): c["p_unimodal"] for c in ad["p_4000_resamples"]}
+    coarse = ad["s02_without_coarse_rows"]
+    planted = ad["planted_two_modes"]
+    draws = ad["planted_ec1_113"]["draws"]
+    mixes = list(dict.fromkeys(r["mix"] for r in draws))
+    planted_table = [
+        "| Distance between the modes (`D`, in widths of one mode) | Share of slow calls on a date | Found, day averages removed | Found, single dates |",
+        "| ---: | --- | ---: | ---: |",
+    ] + [
+        f"| {r['d']:g} | {r['mix']} | {r['demeaned']} of {ov['n_primary_cells']} | {r['single_date']} of {n_sd} |" for r in planted
+    ]
+
     # Build report.md
     lines: list[str] = []
-    lines.append("# Within-Type Tempo Bimodality Across Three Oceans (`S02`, `S782M`, `S01`)")
+    lines.append(f"# {TITLE}")
     lines.append("")
-    lines.append(f"- **Pre-registered verdict:** `{d['verdict']}` → [`{d['destination']}`](../../{d['destination']})")
+    lines.append(f"Tables for [the result page](../../{d['destination']}). {OWNER}.")
+    lines.append("")
+    lines.append(f"- **Planned verdict:** `{d['verdict']}`, the plan's name for under 10% on both counts. It does not show that calls have one tempo ([section 7](#7-added-after-scoring)).")
     lines.append(f"- **Frozen plan commit:** `{d['plan_commit']}` ([`plan.md`](plan.md))")
-    lines.append("- **Framing:** Exploratory reanalysis of three familiar public coda catalogues ([S02](../../SOURCES.md#s02-pacific-codas), [S782M](../../SOURCES.md#s782m-mediterranean-dialects), [S01](../../SOURCES.md#s01-dominica-dialogues)). Does not change any discovery or the progress bar.")
+    lines.append(f"- **Framing:** Exploratory reanalysis of three familiar public coda catalogues ({SOURCES}). Does not change any discovery or the progress bar.")
     lines.append("- **Inputs (SHA-256 verified, never redistributed):**")
     for k, h in d["inputs_sha256"].items():
         lines.append(f"  - `{k}`: `{h}`")
@@ -55,6 +119,11 @@ def main() -> None:
     )
     lines.append(f"| `S01` (Caribbean, `EC1`/`EC2`) | {hyg['S01']['raw_rows']} | — | {hyg['S01']['exact_dups_dropped']} | {hyg['S01']['kept_rows']} |")
     lines.append("")
+    lines.append(
+        f"The plan names 19 exact duplicates in `S782M`. Two of them are marked contaminated in both copies, so the clean filter "
+        f"removed them first and {hyg['S782M']['exact_dups_dropped']} were left to drop."
+    )
+    lines.append("")
     lines.append("## 2. Overall & Per-Ocean Summary")
     lines.append("")
     lines.append(
@@ -63,7 +132,7 @@ def main() -> None:
     )
     lines.append(
         f"- **Primary (`WITHIN_DATE_DEMEANED`):** **{ov['n_bimodal_demeaned']} / {ov['n_primary_cells']}** "
-        f"(`{pct(ov['frac_bimodal_demeaned'])}`) genuinely bimodal across **{ov['oceans_with_bimodal_demeaned']} / 3** oceans. "
+        f"(`{pct(ov['frac_bimodal_demeaned'])}`) pass all criteria, in **{ov['oceans_with_bimodal_demeaned']} / 3** oceans. "
         f"Median `Delta_BIC = {ov['median_delta_bic_demeaned']:+.4f}`, median Sarle `BC = {ov['median_sarle_bc_demeaned']:.4f}`."
     )
     lines.append(
@@ -74,7 +143,7 @@ def main() -> None:
     )
     lines.append(
         f"- **Within-single-date guard (`SINGLE_DATE`, `n >= 30`):** **{ov['n_bimodal_single_date']} / {ov['n_single_date_cells']}** "
-        f"(`{pct(ov['frac_bimodal_single_date'])}`) genuinely bimodal."
+        f"(`{pct(ov['frac_bimodal_single_date'])}`) pass all criteria."
     )
     lines.append("")
     lines.append("| Scope | Primary cells | Bimodal (Within-Date Demeaned) | Bimodal (Pooled Raw) | Single-Date cells (`n >= 30`) | Bimodal (Single-Date) |")
@@ -120,38 +189,58 @@ def main() -> None:
     lines.append("")
     lines.append(
         f"In `S02`, **{len(s02_sd_bi_pre94)} of {len(s02_sd_bi)}** bimodal single-date cells were recorded in `year <= 1993`, "
-        f"leaving only **{fg['n_bimodal_single_date']} / {fg['n_single_date_cells']}** (`{pct(fg['frac_bimodal_single_date'])}`) "
-        f"in post-1993 fine-grid Pacific data."
+        f"leaving **{fg['n_bimodal_single_date']} / {fg['n_single_date_cells']}** (`{pct(fg['frac_bimodal_single_date'])}`) from 1994 on. "
+        f"`S02_FINE_GRID` is not a second check: its {tg_stats['s02_coarse_date_cohort_pairs']} pairs are from 1993, so it removes nothing beyond the year filter."
+    )
+    lines.append("")
+    lines.append(
+        f"*Added after scoring.* The year filter also drops well-timed years. The coarse rows run from June 1992 to April 1993, in steps of 12.5 ms "
+        f"rounded to 5 ms (reported by @sergey-nechaev in draft [#3399](https://github.com/DenisSergeevitch/whales2human/pull/3399), see "
+        f"[the 4-click audit](../../theories/current/weber-4click-audit.md#timing-grid-sensitivity-added-after-scoring)). The planned 10 ms rule misses most of them. "
+        f"Without only these rows **{coarse['n_bimodal_single_date']} / {coarse['n_single_date_cells']}** `S02` single-date cells pass. "
+        f"The one that goes is `FP` `49` on 1992-10-22."
     )
     lines.append("")
     lines.append("## 4. Pooled-Raw Bimodal Cells That Collapse After Within-Date Demeaning")
     lines.append("")
-    lines.append("| Catalogue | Cohort | CodaType | `n` | Dates | `R^2_date` | Raw `Delta_BIC` | Raw `D` | Raw `p` | Demeaned `Delta_BIC` | Demeaned `D` | Demeaned `p` |")
-    lines.append("| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
+    lines.append("| Catalogue | Cohort | CodaType | `n` | Dates | `R^2_date` | Raw `Delta_BIC` | Raw `D` | Raw `p` | Demeaned `Delta_BIC` | Demeaned `D` | Demeaned `p` | Single dates that pass |")
+    lines.append("| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
     for c in pooled_bi:
         rw = c["pooled_raw"]
         dm = c["within_date_demeaned"]
         lines.append(
             f"| `{c['catalogue']}` | `{c['cohort']}` | `{c['coda_type']}` | {c['n_calls']} | {c['n_dates']} | "
             f"{c['r2_date']:.4f} | {rw['delta_bic']:+.4f} | {rw['ashman_d']:.4f} | {rw['p_unimodal']:.4f} | "
-            f"{dm['delta_bic']:+.4f} | {dm['ashman_d']:.4f} | {dm['p_unimodal']:.4f} |"
+            f"{dm['delta_bic']:+.4f} | {dm['ashman_d']:.4f} | {dm['p_unimodal']:.4f} | {single_dates(c)[0]} of {single_dates(c)[1]} |"
         )
     lines.append("")
-    lines.append("## 5. Top 10 Within-Date Demeaned Cells by `Delta_BIC` (Scale Mixtures, Not Separated Modes)")
-    lines.append("")
     lines.append(
-        "Even when `Delta_BIC` is large on within-date demeaned residuals, Ashman's `D` stays far below `2.0` and Sarle's `BC` "
-        "stays below `5/9 = 0.5556`: the 2-component GMM fits a narrow core plus heavier tails around the same center rather than two separated modes."
+        f"{len(pooled_also_single)} of the {len(pooled_bi)} also pass inside single dates, so mixing of dates cannot be their whole cause. "
+        f"For `FP` `49` that date is one with coarse timing."
     )
     lines.append("")
-    lines.append("| Catalogue | Cohort | CodaType | `n` | Dates | `Delta_BIC` | Ashman `D` | `pi_min` | Sarle `BC` | Silverman `p` | Bimodal? |")
+    lines.append("## 5. Top 10 Within-Date Demeaned Cells by `Delta_BIC`")
+    lines.append("")
+    lines.append(
+        f"Of the {ov['n_primary_cells']} cells, {dem_bic} reach `Delta_BIC >= 10`, {dem_d} reach `D >= 2`, {dem_pi} reach `pi_min >= 0.10` and "
+        f"{dem_p} reject one mode at `p < 0.05`. None does all four. Where `Delta_BIC` is high and `D` is close to 0, the two fitted parts share a centre "
+        f"and differ mainly in width. That is not true of the {len(dem_both)} cells with `Delta_BIC >= 10` and `D >= 2`: "
+        + "; ".join(
+            f"`{c['catalogue']} {c['cohort']} {c['coda_type']}` (`D = {c['within_date_demeaned']['ashman_d']:.2f}`, "
+            f"`pi_min = {c['within_date_demeaned']['pi_min']:.3f}`, fails on {fails_on(c['within_date_demeaned'])})"
+            for c in dem_both
+        )
+        + "."
+    )
+    lines.append("")
+    lines.append("| Catalogue | Cohort | CodaType | `n` | Dates | `Delta_BIC` | Ashman `D` | `pi_min` | Sarle `BC` | Silverman `p` | Fails on |")
     lines.append("| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |")
     for c in top_dem:
         dm = c["within_date_demeaned"]
         lines.append(
             f"| `{c['catalogue']}` | `{c['cohort']}` | `{c['coda_type']}` | {c['n_calls']} | {c['n_dates']} | "
             f"{dm['delta_bic']:+.4f} | {dm['ashman_d']:.4f} | {dm['pi_min']:.4f} | {dm['sarle_bc']:.4f} | "
-            f"{dm['p_unimodal']:.4f} | `{dm['is_bimodal']}` |"
+            f"{dm['p_unimodal']:.4f} | {fails_on(dm)} |"
         )
     lines.append("")
     lines.append("## 6. Single-Date Bimodal Cells (`n >= 30`)")
@@ -159,7 +248,7 @@ def main() -> None:
     lines.append(
         f"Across all `{ov['n_single_date_cells']}` single-date cells, `{ov['n_bimodal_single_date']}` (`{pct(ov['frac_bimodal_single_date'])}`) "
         f"pass the joint bimodality criteria: `{po['S782M']['n_bimodal_single_date']}/{po['S782M']['n_single_date_cells']}` in `S782M`, "
-        f"`{po['S02']['n_bimodal_single_date']}/{po['S02']['n_single_date_cells']}` in `S02` (`{fg['n_bimodal_single_date']}/{fg['n_single_date_cells']}` post-1993 fine-grid), "
+        f"`{po['S02']['n_bimodal_single_date']}/{po['S02']['n_single_date_cells']}` in `S02` (`{fg['n_bimodal_single_date']}/{fg['n_single_date_cells']}` from 1994 on), "
         f"and `{len(s01_sd_bi)}/{po['S01']['n_single_date_cells']}` in `S01` — where **all `{len(s01_sd_bi_113)}/{len(s01_sd_bi)}` bimodal `S01` single-date cells** "
         f"belong to a single coda type (`EC1 1+1+3`)."
     )
@@ -173,11 +262,55 @@ def main() -> None:
             f"{m['delta_bic']:+.4f} | {m['ashman_d']:.4f} | {m['pi_min']:.4f} | {m['sarle_bc']:.4f} | {m['p_unimodal']:.4f} |"
         )
     lines.append("")
-    lines.append("## 7. Replay & Independent Verification")
+    lines.append("## 7. Added after scoring")
+    lines.append("")
+    lines.append("None of this is in the plan. It was added on review and does not change the planned verdict.")
+    lines.append("")
+    lines.append("**Can the test find two tempos?** We planted two equally wide modes in cells of the real size and ran the same rule.")
+    lines.append("")
+    lines.extend(planted_table)
+    lines.append("")
+    lines.append(
+        f"With the real date sizes of `EC1 1+1+3`, modes 5 widths apart and four draws each "
+        f"({ad['planted_ec1_113']['n_single_date_cells']} single dates per draw):"
+    )
+    lines.append("")
+    lines.append("| Share of slow calls on a date | Found, dates pooled | Found, day averages removed | Single dates found, per draw |")
+    lines.append("| --- | ---: | ---: | --- |")
+    for mix in mixes:
+        ds = [r for r in draws if r["mix"] == mix]
+        lines.append(
+            f"| {mix} | {sum(r['pooled_raw'] for r in ds)} of {len(ds)} | {sum(r['demeaned'] for r in ds)} of {len(ds)} | "
+            f"{', '.join(str(r['single_date']) for r in ds)} |"
+        )
+    lines.append("")
+    lines.append(
+        f"**Other random draws.** With 20 other bootstrap seeds the single-date count runs from {min(seeds)} to {max(seeds)} of {n_sd}, "
+        f"and {n_flip} of the 20 reach 10% and would change the verdict. With 4,000 resamples it is {n_4000} of {n_sd}: "
+        f"`REG` `81` on 1989-05-01 has `p = {p_4000[('S02:REG:81', '1989-05-01')]:.3f}` there. "
+        f"Without `EC1 1+1+3` the planned count is {len(sd_bi) - n113_bi} of {n_sd - n113}."
+    )
+    lines.append("")
+    lines.append(
+        "**One whale on one date.** `EC1 1+1+3` by date and `IDN` (30 calls or more, `IDN` 0 left out). "
+        "`IDN` is a name given to the call afterwards, not proof of who made it."
+    )
+    lines.append("")
+    lines.append("| Date | `IDN` | `n` | Two tempos (s) | `Delta_BIC` | `D` | `pi_min` | `p` | Fails on |")
+    lines.append("| --- | --- | ---: | --- | ---: | ---: | ---: | ---: | --- |")
+    for w in whales:
+        m = w["metrics"]
+        lines.append(
+            f"| {w['iso_date']} | {w['idn']} | {w['n_calls']} | {math.exp(m['mu1']):.2f} and {math.exp(m['mu2']):.2f} | {m['delta_bic']:+.2f} | "
+            f"{m['ashman_d']:.2f} | {m['pi_min']:.3f} | {m['p_unimodal']:.3f} | {fails_on(m)} |"
+        )
+    lines.append("")
+    lines.append("## 8. Replay & Independent Verification")
     lines.append("")
     lines.append("```sh")
     lines.append('python3 -I experiments/within-type-tempo-bimodality/score.py --s02 "$D/S02/pacific_coda_data.csv" --s782m "$D/S782M/data_MedSpermWhales_AnalysedCodas.csv" --s01 "$D/S01/DominicaCodas.csv" --out experiments/within-type-tempo-bimodality/results.json')
     lines.append('python3 -I experiments/within-type-tempo-bimodality/check.py --s02 "$D/S02/pacific_coda_data.csv" --s782m "$D/S782M/data_MedSpermWhales_AnalysedCodas.csv" --s01 "$D/S01/DominicaCodas.csv"')
+    lines.append("python3 -I experiments/within-type-tempo-bimodality/render_reports.py")
     lines.append("```")
     lines.append("")
 
@@ -186,52 +319,121 @@ def main() -> None:
 
     # Build concise summary note in theories/failed/within-type-tempo-bimodality.md
     note: list[str] = []
-    note.append("# Within-Type Tempo Bimodality Across Three Oceans (`S02`, `S782M`, `S01`)")
+    note.append(f"# {TITLE}")
     note.append("")
-    note.append(f"- **Verdict:** `{d['verdict']}` (discrete fast/slow tempo sub-modes hypothesis **not supported** as a general within-type property; within-type tempo variation is consistent with unimodal continuous rubato once recording-date mixing is removed).")
-    note.append(f"- **Pre-registration:** Frozen plan in commit `{d['plan_commit']}` ([`plan.md`](../../experiments/within-type-tempo-bimodality/plan.md)) before scoring; full tables in [`report.md`](../../experiments/within-type-tempo-bimodality/report.md) and [`results.json`](../../experiments/within-type-tempo-bimodality/results.json), independently verified by stdlib-only [`check.py`](../../experiments/within-type-tempo-bimodality/check.py).")
-    note.append("- **Scope:** Exploratory reanalysis of familiar public catalogues ([S02](../../SOURCES.md#s02-pacific-codas), [S782M](../../SOURCES.md#s782m-mediterranean-dialects), [S01](../../SOURCES.md#s01-dominica-dialogues)). No discovery or progress bar changes.")
-    note.append("")
-    note.append("## Summary of Results")
+    note.append(f"{OWNER} · exploratory, reused recordings")
     note.append("")
     note.append(
-        f"Across **{ov['n_primary_cells']}** qualifying `(Catalogue, Cohort, CodaType)` cells "
-        f"(`S02`: `{po['S02']['n_primary_cells']}`, `S782M`: `{po['S782M']['n_primary_cells']}`, `S01`: `{po['S01']['n_primary_cells']}`; "
-        f"after dropping `{hyg['S782M']['contam_dropped']}` contaminated and `{hyg['S782M']['exact_dups_dropped']}` exact-duplicate Balearic rows in `S782M`, "
-        f"`{hyg['S02']['exact_dups_dropped']}` exact duplicates in `S02`, and `{hyg['S01']['exact_dups_dropped']}` in `S01`):"
+        f"**Once each day's average is taken out, {ov['n_bimodal_demeaned']} of {ov['n_primary_cells']} coda types pass the plan's test for two tempos. "
+        f"The test often misses two tempos that are there, so this does not show that a coda type has one tempo.** "
+        f"Dominica's `1+1+3` does show two inside single days, as [T-1895](../current/exchange-state.md#one-call-at-two-speeds) had found."
+    )
+    note.append("")
+    note.append(f"- **Planned verdict:** `{d['verdict']}`. This is the plan's name for under 10% on both counts below, not a finding of one tempo.")
+    note.append(
+        f"- **Plan:** [frozen](../../experiments/within-type-tempo-bimodality/plan.md) in `{d['plan_commit']}` before scoring. "
+        f"[All tables](../../experiments/within-type-tempo-bimodality/report.md), [results](../../experiments/within-type-tempo-bimodality/results.json), "
+        f"[second program](../../experiments/within-type-tempo-bimodality/check.py)."
+    )
+    note.append(f"- **Recordings:** {SOURCES}, all used before. No discovery and no progress bar change.")
+    note.append("")
+    note.append("## Planned result")
+    note.append("")
+    note.append(
+        "A group passes when two bell curves fit the log durations much better than one (`Delta_BIC >= 10`), lie well apart (`D >= 2`), "
+        "each hold 10% of the calls or more, and Silverman's test rejects one mode (`p < 0.05`)."
+    )
+    note.append("")
+    note.append("| Calls compared | Pacific | Mediterranean | Dominica | All |")
+    note.append("| --- | ---: | ---: | ---: | ---: |")
+    for label, num, den in (
+        ("Day averages removed (primary)", "n_bimodal_demeaned", "n_primary_cells"),
+        ("All dates pooled", "n_bimodal_pooled_raw", "n_primary_cells"),
+        ("Single dates, 30 calls or more", "n_bimodal_single_date", "n_single_date_cells"),
+    ):
+        note.append(f"| {label} | " + " | ".join(f"{x[num]} of {x[den]}" for x in (po["S02"], po["S782M"], po["S01"], ov)) + " |")
+    note.append("")
+    note.append(
+        f"With day averages removed, {dem_bic} of {ov['n_primary_cells']} types reach `Delta_BIC`, {dem_d} reach `D`, {dem_pi} the 10% share and {dem_p} reject one mode. "
+        f"None does all four. `S01 EC1 7D1` fails only on Silverman's `p`. The day averages hold a median {pct(ov['median_r2_date'])} of the variance."
+    )
+    note.append("")
+    note.append("## What this cannot show")
+    note.append("")
+    note.append("*Added after scoring.* We planted two equally wide modes in cells of the real size and counted how often the same rule found them.")
+    note.append("")
+    note.extend(planted_table)
+    note.append("")
+    wide = [r for r in draws if r["mix"] == mixes[-1]]
+    note.append(
+        f"The more the mix changes from day to day, the more the primary test misses. Removing a day's average moves both modes by a different amount each day and blurs them. "
+        f"With modes 5 widths apart, the real date sizes of `EC1 1+1+3` and a share anywhere from 0 to 1, "
+        f"it found them in {sum(r['demeaned'] for r in wide)} of {len(wide)} draws, and pooled dates in {sum(r['pooled_raw'] for r in wide)} of {len(wide)}."
     )
     note.append("")
     note.append(
-        f"1. **Primary (`WITHIN_DATE_DEMEANED`):** **`{ov['n_bimodal_demeaned']} / {ov['n_primary_cells']}` (`{pct(ov['frac_bimodal_demeaned'])}`)** "
-        f"cells meet the joint bimodality criteria (`Delta_BIC >= 10`, Ashman's `D >= 2.0`, `pi_min >= 0.10`, Silverman `p_unimodal < 0.05`). "
-        f"Median `Delta_BIC` falls from `{ov['median_delta_bic_pooled_raw']:+.4f}` (pooled raw) to `{ov['median_delta_bic_demeaned']:+.4f}` (demeaned), "
-        f"and median Sarle `BC` falls from `{ov['median_sarle_bc_pooled_raw']:.4f}` to `{ov['median_sarle_bc_demeaned']:.4f}` (well below `5/9 = 0.5556`). "
-        f"High-`Delta_BIC` demeaned cells (e.g., `S01 EC1 5R1` `{top_dem[0]['within_date_demeaned']['delta_bic']:+.4f}`, `D = {top_dem[0]['within_date_demeaned']['ashman_d']:.4f}`; "
-        f"`S02 REG 51` `{top_dem[1]['within_date_demeaned']['delta_bic']:+.4f}`, `D = {top_dem[1]['within_date_demeaned']['ashman_d']:.4f}`) "
-        f"are unimodal heavy-tailed scale mixtures, not separated fast/slow modes."
+        f"**The verdict is one cell from changing.** {ov['n_bimodal_single_date']} of {n_sd} is {pct(ov['frac_bimodal_single_date'])}, "
+        f"one more would be {pct((ov['n_bimodal_single_date'] + 1) / n_sd)}, over the limit of 10%. *Added after scoring:* with 20 other random seeds the count runs from "
+        f"{min(seeds)} to {max(seeds)}, and {n_flip} of 20 change the verdict. With 4,000 resamples it is {n_4000}. "
+        f"Without `EC1 1+1+3` it is {len(sd_bi) - n113_bi} of {n_sd - n113}."
+    )
+    note.append("")
+    note.append("## Where two tempos do show")
+    note.append("")
+    ns = [c["n_calls"] for c in s01_sd_bi_113]
+    note.append(
+        f"- **Dominica `1+1+3` (`EC1`):** {n113_bi} of {n113} dates pass ({min(ns)} to {max(ns)} calls), and no other Dominica type does. "
+        f"This is not new. [Sharma et al. 2024](https://doi.org/10.1038/s41467-024-47221-8) sort codas into tempo categories, "
+        f"[T-474](../current/chorus-dive.md) saw groups of `1+1+3` near 0.8, 1.0 and 1.25 s, and T-1895 found a fast and a slow form in 8 of 8 encounters and inside five single whales. "
+        f"{len(shared_s19a)} of our {n113_bi} dates are also in their table ([S19A](../../SOURCES.md#s19a-retagged-deployment)), so this is a reproduction on shared recordings."
     )
     note.append(
-        f"2. **Recording-date mixing explains pooled bimodality:** Between-date mean shifts account for a median **`{pct(ov['median_r2_date'])}`** "
-        f"(`R^2_date = {ov['median_r2_date']:.4f}`) of total within-type `ln(Duration)` variance and produce all **`{ov['n_bimodal_pooled_raw']} / {ov['n_primary_cells']}` (`{pct(ov['frac_bimodal_pooled_raw'])}`)** "
-        f"pooled-raw bimodal cells (`S02`: `{po['S02']['n_bimodal_pooled_raw']}`, `S01`: `{po['S01']['n_bimodal_pooled_raw']}`, `S782M`: `{po['S782M']['n_bimodal_pooled_raw']}`), "
-        f"every one of which collapses to non-bimodal once demeaned by date."
+        f"- **Inside one whale** (*added after scoring*): {len(whales_bi)} of {len(whales)} groups of one whale on one date pass, both whale {whales_bi[0]['idn']}: "
+        + " and ".join(
+            f"{w['iso_date']} ({w['n_calls']} calls, about {math.exp(w['metrics']['mu1']):.2f} and {math.exp(w['metrics']['mu2']):.2f} s)" for w in whales_bi
+        )
+        + ". The table's `IDN` is a name given to a call afterwards, not proof of who made it. If it is right, mixing of whales cannot be the whole cause."
+    )
+    s02_txt = ", ".join(f"`{c['cohort']} {c['coda_type']}` on {c['iso_date']} ({c['n_calls']} calls)" for c in s02_sd_bi)
+    note.append(
+        f"- **Pacific:** {len(s02_sd_bi)} types on single dates pass: {s02_txt}. The first has coarse timing. "
+        f"`REG 81` on 1989-05-01 is borderline: `p = {p_4000[('S02:REG:81', '1989-05-01')]:.3f}` with 4,000 resamples. "
+        f"`REG 63` holds (`p = {p_4000[('S02:REG:63', '2003-08-09')]:.3f}`)."
+    )
+    note.append("")
+    note.append("## Corrected on 27 December 2026")
+    note.append("")
+    note.append("The planned numbers stay. These readings on the first version of this page were wrong:")
+    note.append("")
+    note.append('- *"Consistent with unimodal continuous rubato"* and *"unimodal heavy-tailed scale mixtures"*: the test cannot show one mode.')
+    note.append(
+        f'- *"Recording-date mixing explains pooled bimodality"* for all {len(pooled_bi)} types: {len(pooled_also_single)} of the {len(pooled_bi)} also pass inside single dates ('
+        + ", ".join(f"`{c['cohort']} {c['coda_type']}` {single_dates(c)[0]} of {single_dates(c)[1]}" for c in pooled_also_single)
+        + "; the `FP 49` date has coarse timing)."
     )
     note.append(
-        f"3. **Within-single-date guard (`n >= 30`) & `S02` timing-grid sensitivity:** Overall **`{ov['n_bimodal_single_date']} / {ov['n_single_date_cells']}` (`{pct(ov['frac_bimodal_single_date'])}`)** "
-        f"single-date cells are bimodal (`< 10%` pre-registered threshold): `{po['S782M']['n_bimodal_single_date']}/{po['S782M']['n_single_date_cells']}` in `S782M`, "
-        f"`{po['S02']['n_bimodal_single_date']}/{po['S02']['n_single_date_cells']}` (`{pct(po['S02']['frac_bimodal_single_date'])}`) in `S02` — "
-        f"dropping to **`{fg['n_bimodal_single_date']}/{fg['n_single_date_cells']}` (`{pct(fg['frac_bimodal_single_date'])}`)** under `S02_POST1993` / `S02_FINE_GRID` "
-        f"because `{len(s02_sd_bi_pre94)}/{len(s02_sd_bi)}` Pacific single-date bimodal cells were pre-1994 — and "
-        f"`{len(s01_sd_bi)}/{po['S01']['n_single_date_cells']}` (`{pct(po['S01']['frac_bimodal_single_date'])}`) in `S01`."
+        f'- *"{fg["n_bimodal_single_date"]} of {fg["n_single_date_cells"]}"* Pacific dates as the count without coarse timing: that filter drops every year before 1994. '
+        f"The coarse rows run only from June 1992 to April 1993 (@sergey-nechaev, draft [#3399](https://github.com/DenisSergeevitch/whales2human/pull/3399)). "
+        f"Without them it is {coarse['n_bimodal_single_date']} of {coarse['n_single_date_cells']}. Three of the four passing cells it drops are from 1989 and 1991. "
+        f"The plan's 10 ms rule misses most 12.5 ms steps, and `S02_FINE_GRID` removes nothing more than the year filter."
     )
+    note.append('- *"The table pools callers"*: `DominicaCodas.csv` has `Unit` and `IDN` columns.')
+    note.append("")
+    note.append("Notes on the plan, which stays as it was:")
+    note.append("")
     note.append(
-        f"4. **Targeted exception (`S01 EC1 1+1+3`):** All **`{len(s01_sd_bi_113)}/{len(s01_sd_bi)}`** bimodal single-date cells in `S01` belong to a single Dominica coda type (`EC1 1+1+3`, `n = 31..716`, `D = 2.22..8.80`, `p <= 0.0348`), "
-        f"whereas every other `S01` coda type is `0` bimodal. Because `DominicaCodas.csv` pools callers/units within a date, this single-type signal may reflect multi-whale or multi-bout mixing on the same day."
+        f"- It names 19 exact duplicates in `S782M`, and {hyg['S782M']['exact_dups_dropped']} were dropped. The clean filter had already removed the other two, "
+        f"marked contaminated in both copies."
     )
+    note.append("- Both programs also drop types with `UNCLASS` in the name. The plan does not say so. No row in the three tables has such a type.")
     note.append("")
     note.append("## Next")
     note.append("")
-    note.append("Test whether the `S01 EC1 1+1+3` single-date bimodality persists **within individual caller-resolved whales and continuous bouts** (e.g., on `S19A` / `S01` dialogue records with `Whale`/`IDN` and onset timestamps), or whether it disappears once callers and bouts are separated.")
+    note.append(
+        f"New recordings with a known caller, to see whether each whale uses two tempos of `1+1+3`. S19A cannot serve, as it shares {len(shared_s19a)} of the {n113_bi} dates. "
+        f"T-1895 has a [plan and program ready for new tags](../../experiments/exchange-state/plan-new-tags.md). "
+        f"For the other types, first find a test that detects planted modes when the mix changes by day."
+    )
     note.append("")
 
     dest_path = Path(d["destination"])
