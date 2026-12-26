@@ -62,6 +62,8 @@ per-call columns and the summary header for the aggregate rows.
 
 [T-3137 · Similar ages](id-bandnull-age3137.md) · [Disjoint calls](id-centre-age3137.md) · [Held dates](id-masterpeak-age3137.md) · [Receiver changes](id-bandcopy-age3137.md)
 
+[T-3137 · Reading minimum](id-bandcopy-agree3137.md) · [Unanimity](id-masterpeak-agree3137.md) · [Threshold limits](id-centre-agree3137.md) · [Acoustic components](id-bandnull-agree3137.md)
+
 ## Paired horizon
 
 [T-2668 result](../theories/failed/paired-horizon.md) · [Frozen plan](paired-horizon-plan.md) · [Regional archive replay](paired-horizon-archive.md)

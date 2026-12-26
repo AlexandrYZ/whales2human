@@ -42,6 +42,16 @@ Sound agreed with the catalogue 73 times versus 58 for recency. [Twenty-two repe
 
 The acoustic score carries information in this selected comparison. Reuse and channel sensitivity limit what the total can tell us about individual animals.
 
+## Can agreement across readings tell us when to refuse?
+
+We used near and far measurements and [a second extraction of the near signal](https://github.com/Tenischev/whales2human/blob/53852a7c149c6e4d28e7b14b4d8850607a3f58cb/experiments/who-called/reread.py). The same 235 queries include 121 with a reference in the labelled direction, 44 outside both directions and 70 unresolved. We wanted at least 91 correct among the 121 while accepting at most four of the 44 outside cases. We never score the unresolved cases as correct or wrong.
+
+[Requiring all three readings to choose the same reference](../../experiments/id-masterpeak-agree3137.md) still accepted 39 of 44 outside directions. At the same daily volume the near receiver alone accepted 36. The three readings share the calls and a preference for the latest reference.
+
+We then [scored each reference by its lowest similarity across readings](../../experiments/id-bandcopy-agree3137.md). Cutoffs learned on other dates gave 60 correct and six outside acceptances, compared with 69 and six using near alone. Keeping the combined reference choice fixed, [row and tone gates](../../experiments/id-bandnull-agree3137.md) yielded 64 and 49 correct respectively, with seven and eight outside acceptances.
+
+[Searching every possible threshold](../../experiments/id-centre-agree3137.md) shows why adjusting the cutoff cannot reach our target on these data. With at most four outside acceptances, a single cutoff allows at most 66 correct for near and 52 for the three-reading minimum. Even choosing a separate cutoff for each field encounter with the answers visible raises the limits only to 78 and 67. These are upper bounds for the two fixed rankings and choice rules. Other scores could rank the calls differently.
+
 ## What would establish identity?
 
 The single microphone and direction estimates share recordings. Propagation and motion can alter both. A nearby bearing need not be the same animal and a distant one need not be a new animal. Catalogue filtering also uses later information. This retrospective test cannot establish individual recognition or live tracking.
