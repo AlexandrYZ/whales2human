@@ -1683,6 +1683,10 @@ See the [alternative surface echo replay](../theories/current/coherent-surface-a
 
 See the [bottom echo range replay](../theories/failed/bottom-beam-path.md#coverage-limits-and-replay) for the T-1793 follow-up.
 
+## T-3249 · Do the same two click trains survive a change of grouping?
+
+[Plan](ble-stable-pairs/plan.md) · [Replay](ble-stable-pairs/README.md) · [Result](../theories/current/ble-stable-pairs.md)
+
 ## S19A and S06 paired-tag listing coverage
 
 See the [paired-tag listing coverage replay](listing-disjoint/README.md#timing-limit-and-replay) for a clock fitted outside each test cell and a separate recount.
