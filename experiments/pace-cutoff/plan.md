@@ -111,3 +111,13 @@ Print misses and worst extra loss by date, with an option for every row.
 Replay from root with Python 3.11+ and NumPy 2.3.5:
 `python3 -I experiments/pace-cutoff/score.py` and
 `python3 -I experiments/pace-cutoff/check.py`.
+
+### 26 December, implementation details before scoring
+
+[T-1171 audit #3363](https://github.com/DenisSergeevitch/whales2human/pull/3363).
+A candidate bin has at least one click on each track in j (necessary
+for both measures). The scene count includes B and A, with no length or
+change gate on this count. Compare all four measurements per row, counting
+two missing values as unchanged in the intermediate comparison. A miss
+means strictly greater squared error with A. Check each prefix pace against
+replacing the suffix by marks at the boundary and half a second later.
