@@ -244,13 +244,13 @@ def main(table, folder, path):
                 done[task, key, short] += 1
                 name = (task, key, short, side, done[task, key, short])
                 target = reference.pop(name)
+                check(row.shape == target.shape and np.isfinite(row).all(), name)
                 check(np.array_equal(np.sign(row), np.sign(target)), name)
                 worst = max(worst, max(abs(row - target)))
                 checks[task] += len(row)
                 if short != "078a" and task in ("order", "list"):
-                    claims[task, key][short].append(
-                        (int(row[0] > 0), 0.5 * (int(row[1] > 0) + int(row[2] > 0)))
-                    )
+                    credits = [1.0 if x > 0 else 0.0 if x < 0 else 0.5 for x in row[:3]]
+                    claims[task, key][short].append((credits[0], sum(credits[1:]) / 2))
     check(not reference and worst < 1e-6, "Margin mismatch")
     print("case rows", sum(done.values()), "decisions", sum(checks.values()), "differences", 0)
     print("comparisons by task", sorted(checks.items()))
@@ -263,7 +263,7 @@ def main(table, folder, path):
             count += len(rows)
             correct += sum(x for x, _ in rows)
         real, shifted = np.mean([np.mean(v, axis=0) for v in days.values()], axis=0)
-        print(task, key, correct, count, f"{real:.8f}", f"{shifted:.8f}")
+        print(task, key, f"{correct:g}", count, f"{real:.8f}", f"{shifted:.8f}")
 
 
 if __name__ == "__main__":
