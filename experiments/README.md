@@ -1208,7 +1208,7 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1814 · Pooling calls in reconstructed recording order](id-sequence.md)
 
-[T-2293 · Level separation and timing failed to screen most wrong pair proposals](id-fourreject.md)
+[T-2293 · Scaling and timing did not consistently improve on the simple level gap](id-fourreject.md)
 
 [T-1446 · Selecting by competing pulse peaks](id-margin.md)
 

@@ -6,9 +6,12 @@ Local feasibility test. [Plan ee2d12b0e](id-fourreject-plan.md) · [Code](id_fou
 and two weakest issued peaks it lost one exact quartet on Remote and
 gained one on S04 versus the simple gap. Taking extremes rather than
 the leading four recovered more exact partitions at either priority,
-including after each date-group omission. Even the better count on
-each panel leaves 184 of 218 Remote and 204 of 228 S04 proposals
-unsupported or incorrect. These are unsuitable automatic labels.
+including after each date-group omission.
+
+Only 37 of 419 Remote and 26 of 444 S04 proposals were exact. The file quotas required 218 and 228 answers, leaving at least 181 and 202 errors even with perfect ranking. The simple gap refused 198 of 382 wrong Remote proposals and 213 of 418 wrong S04 proposals.
+Randomly filling each file quota would retain 19.08 and 13.50 exact
+groups on average (sum each file’s exact count times its issued fraction).
+The simple gap retained 34 and 23. Scaling retained 33 and 24.
 
 | Panel | Quartet | Priority | Issued / refused | Exact | False | Wrong row count | Unmatched or tied | Imbalanced | Wrong pairing | Exact withheld |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
