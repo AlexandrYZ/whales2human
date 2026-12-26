@@ -56267,6 +56267,13 @@ Expect `other output` for the three commands, and the seven published tables byt
 
 [T-2800](../theories/current/echo-direction.md). `python -I experiments/echo-direction/check.py INPUT_DIR` with three files of [S-AZORES-ECHO](../SOURCES.md#s-azores-echo-surface-returns-and-pressure), numpy and scipy, about 2 seconds. Expect `down 16 of 16, up 4 of 4` for the surface echo and `down 28 of 28, up 16 of 16` for the bottom echo. `python -I experiments/echo-direction/seabed_route.py` recomputes the earliest seabed route for each recorder, about 4 seconds, no input. [Rules](echo-direction/plan.md).
 
+[Native trace follow-up](../theories/current/echo-direction.md#what-can-be-read-within-one-marked-trace) · [Plan and input digests](recheck-echo-direction-native-traces/plan.md). With NumPy and SciPy, run both commands below against the three pinned MAT files. Expect 64/64 pooled directions and 38/38 within-trace and cross-trace directions on their common support, with 26 blocks supported only across traces. The reported counts are grouped by echo label, pressure direction and dive. The programs require no network or manual annotation.
+
+```sh
+python -I -X utf8 experiments/recheck-echo-direction-native-traces/score.py INPUT_DIR
+python -I -X utf8 experiments/recheck-echo-direction-native-traces/check.py INPUT_DIR
+```
+
 ## Last tactic
 
 [Page](../theories/current/last-tactic.md) · [Plan](last-tactic/plan.md). Python 3.11+ and `numpy` 2. Keep the release outside the repository.
@@ -57849,6 +57856,25 @@ Expect 373 retained landmarks and 291 paired next starts on the recorded clocks.
 ## T-3071 · Guard rank at shared times
 
 [Report](../theories/failed/concurrent-guard-rank.md) · [Plan and input pins](recheck-concurrent-guard-rank/plan.md). Run `python -I experiments/recheck-concurrent-guard-rank/score.py` and `python -I experiments/recheck-concurrent-guard-rank/check.py` from the repository root. The range and median screens each support 12 fitted guard orders at the short decision. See the [decision precision correction](../theories/failed/concurrent-guard-rank.md#decision-precision-correction). The second replay verifies the geometry by direct interval overlap.
+
+## T-2844 Follow-up · Matching date and departure gap
+
+[#3078](https://github.com/DenisSergeevitch/whales2human/pull/3078) · [plan](recheck-dive-mate-gap-support/plan.md) · [result and replay](recheck-dive-mate-gap-support/result.md). With Python 3.11+, substitute the original S1645B workbook for `PHOTOS` and run `python -I experiments/recheck-dive-mate-gap-support/score.py PHOTOS` and `python -I experiments/recheck-dive-mate-gap-support/check.py PHOTOS`. Both produce 4.0% joint coverage and bounds of −44.5 to +51.5 points on the 111 reused dates.
+
+## T-2900 Common-date Gulf dusk detections
+
+[Result](../theories/current/dusk-depth-cochanges.md) · [plan](recheck-dusk-depth-cochanges/plan.md) · [input checksums](recheck-dusk-depth-cochanges/inputs.sha256) · [aggregate output](recheck-dusk-depth-cochanges/score.json). Use Python 3 and the pinned Git object in the local repository.
+
+```sh
+python -I experiments/recheck-dusk-depth-cochanges/score.py
+python -I experiments/recheck-dusk-depth-cochanges/check.py
+```
+
+Run from the repository root. Expect 651 dates and 101 weeks, with alignment −4.11 points² and reference p .4220. The independent recount matches the date support and moments.
+
+### Coherent delay calibration for floor holding
+
+[Outcome and commands](../theories/current/coherent-floor-delay.md) · [Frozen plan](recheck-coherent-floor-delay/plan.md) · [Scorer](recheck-coherent-floor-delay/score.py) · [Independent recount](recheck-coherent-floor-delay/check.py). Use the pinned S01 dialogue CSV. Expect 0 matched pairs, 8 geometrically feasible target shifts and 4 lower-run control anchors on 2 dates. The 64 iterations produce one unchanged timeline, so positive-dose sensitivity is open.
 
 ## T-2805 Chance summary
 
