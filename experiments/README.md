@@ -58524,6 +58524,8 @@ python3 -I $E/corrections.py $E/leaps.py $D trial 400
 
 Expect `chances  191 days 20  started 0.115  expected 0.107` and `VERDICT NO`. The score takes seconds, made-up worlds some minutes. Fixed seeds, no manual step. `after.txt` prints 7 of 8 for groups noted by two teams, which counts three events twice. Use the 4 of 5 of `corrections.txt`.
 
+## T-2097 · Depth an hour apart at two other sites
+[Report and commands](depth-hour-elsewhere/README.md) · [Plan](depth-hour-elsewhere/plan.md). Checked-in tables, no audio. Expect "UNDECIDED", +0.20 and +0.14.
 ## T-2823 Watkins sources against marked codas
 
 [Result](watkins-starts/README.md) · [plan](watkins-starts/plan.md) · programs [audit.py](watkins-starts/audit.py), [starts.py](watkins-starts/starts.py) and the second count [count2.py](watkins-starts/count2.py) · [output](watkins-starts/audit.txt) · [placed codas](watkins-starts/located.csv), [corrected](watkins-starts/located-corrected.csv)
