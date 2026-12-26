@@ -38,6 +38,15 @@ def matches(rows, covered):
         if not r["cue"]:
             controls[r["cell"]].append(r)
     targets = [r for r in pool if r["cue"]]
+    if not covered:
+        for x in targets:
+            if x["ev"]:
+                same = [y for y in pool if not y["cue"] and y["L"] == x["L"]
+                        and y["dive"] != x["dive"]]
+                print("hit", *x["dive"], "cell", *x["cell"], "uses",
+                      sum(y["cell"] == x["cell"] for y in targets),
+                      "other dive controls by time or depth alone",
+                      *(sum(y["cell"][i] == x["cell"][i] for y in same) for i in (0, 1)))
     print("screen", covered, len(pool), len(targets), sum(r["ev"] for r in targets))
     for name, include in [
             ("original", lambda x, y: True),
@@ -81,6 +90,13 @@ def swap(rows, codas, clicks, depth):
         assert values[i] == r["cue"]
         matrix.append(values)
         print("assignment", i, *values)
+    deranged = Counter()
+    for order in permutations(range(4)):
+        if all(i != j for i, j in enumerate(order)):
+            trial = [matrix[i][j] for i, j in enumerate(order)]
+            if None not in trial:
+                deranged[sum(trial)] += 1
+    print("deranged", sorted(deranged.items()))
     for omit in [None, *range(4)]:
         ids = [i for i in range(4) if i != omit]
         counts = Counter()
