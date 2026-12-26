@@ -1307,6 +1307,10 @@ Run with the frozen S06/S19A subset and the pinned T-2863 forward clock.
 Expect 7,661 scored ticks across 110 periods, with +0.278760 and +0.172931
 joint bits per 1,000 ticks under the two score weights.
 
+## T-3246 · Does wave height improve an echo screen at Blake Escarpment?
+
+[Plan](ble-waves/plan.md) · [Replay](ble-waves/README.md) · [Result](../theories/current/ble-waves.md)
+
 ## T-2925 · One, two or three contributing files from six clicks without a caller template?
 
 [T-2925 · One, two or three contributing files from six clicks without a caller template?](six-click-census/README.md) · [Result](../theories/failed/six-click-census.md)
