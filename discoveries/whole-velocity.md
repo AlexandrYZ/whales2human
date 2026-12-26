@@ -43,7 +43,7 @@ Looked at after the score ([program](../experiments/whole-velocity/after.py), [o
 | **A shared fault of the echoes** | Neighbours from their bearings alone, without one echo of theirs | +0.59 (0.16 to 0.82), widened −0.12 to 0.97 |
 | **One whale counted twice** | Neighbours at least 12 degrees away and heard at the same time. Then 30 and 60 degrees | +0.63 (0.13 to 0.81) and +0.67 (0.18 to 0.86) |
 | **A window that knows a few seconds of the next,** because bearings and delays are smoothed | Two minutes left out between forecast and movement | +0.58 (−0.08 to 0.89), 584 cases, not sure |
-| **Water that carries them all** | Two models of the ocean give different currents for the same day here | **Open** |
+| **Water that carries them all** | Two models of the ocean give different currents for the same day here | **Open** here. The speeds of the same whales, looked at later, [rule out that water alone does it](https://github.com/DenisSergeevitch/whales2human/pull/3173) |
 
 ## What it does not show
 
