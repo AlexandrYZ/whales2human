@@ -46310,7 +46310,7 @@ Expect "READING: no change of more than 8 points" at the end. Without the 12 fil
 
 ## T-3213 Calls of any rhythm at Blake Escarpment
 
-[Plan](blake-calls/plan.md) · [program](blake-calls/calls.py) · recorded [open part](blake-calls/open.txt), [score](blake-calls/test.txt), [after the score](blake-calls/after.txt), [the same with other clicks beside a row](blake-calls/company.txt) · rows of the [open part](blake-calls/open.csv), the [test part](blake-calls/test.csv) and [with company](blake-calls/company.csv) · [calls that do not end late](blake-calls/others.csv) · [what the program said on the way](blake-calls/found.txt) · [result](../theories/current/blake-calls.md).
+[Plan](blake-calls/plan.md) · [program](blake-calls/calls.py) · recorded [open part](blake-calls/open.txt), [score](blake-calls/test.txt), [after the score](blake-calls/after.txt), [the same with other clicks beside a row](blake-calls/company.txt) · rows of the [open part](blake-calls/open.csv), the [test part](blake-calls/test.csv) and [with company](blake-calls/company.csv), those of 2018 [apart](blake-calls/company-open.csv) · [calls that do not end late](blake-calls/others.csv) · [what the program said on the way](blake-calls/found.txt) · [result](../theories/current/blake-calls.md).
 
 **From the tables here**, some seconds, with numpy and scipy. `DominicaCodas.csv` is that of [S01](../SOURCES.md#s01-dominica-dialogues), `pacific_coda_data.csv` that of [S02](../SOURCES.md#s02-pacific-codas), `KNOWN.csv` is `experiments/coda-listeners/blake-codas.csv` of [#3099](https://github.com/DenisSergeevitch/whales2human/pull/3099).
 
