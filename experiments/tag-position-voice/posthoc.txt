@@ -80,3 +80,16 @@ G. Spacing of another link in place of the target's, and the delay spread
    01-04-2015: readable spacing median 3.03 ms, SD 0.099 ms
    expected share right with a spacing from the other dates 0.276, from the same date 0.480
    delays: 223 of 311 within 1 ms; extremes -14.2 and +3.2 ms; 31st smallest and 31st largest of 311 (about the 10th and 90th percentile) -1.50 and +1.55 ms
+H. From readable targets to scored cases (rules 5, 8 and 9, R1 limits)
+   29-04-2014 / 31-03-2015 / 01-04-2015 / all
+   no readable other-place call within 60 s: 42 / 98 / 22 / 162
+   no readable own-place call within 30 s: 9 / 13 / 7 / 29
+   neither: 7 / 26 / 6 / 39
+   both, spacings less than 0.10 ms apart (rule 9): 6 / 21 / 8 / 35
+   scored: 1 / 7 / 12 / 20
+   readable targets: 65 / 165 / 55 / 285
+   rule 9 cases, single wearer labels of the two earlier calls: equal 10, opposite 0, not both singly labelled 25
+I. Labels against place classes, all dates
+   equal single labels, links at most 60 s apart: same 330, between 152, other 139 of 621
+   opposite single labels, links at most 60 s apart: same 42, between 72, other 158 of 272
+   the 51 last classed calls from the other place (part B, all links): opposite labels 17, equal labels 10, not both singly labelled 24

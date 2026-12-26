@@ -179,3 +179,28 @@ print(f"   settings with cases {len(full)}; spacing ahead in {sum(sum(x['right']
       f" {sum(sum(x['right'] - x['caller'] for x in r) == 0 for r in full)}, last caller ahead in"
       f" {sum(sum(x['right'] - x['caller'] for x in r) < 0 for r in full)}; other place last by readable calls at most"
       f" {max(sum(not x['caller'] for x in r) for r in full)}")
+
+print("added after the second review: stages from readable targets to scored cases, exact limits")
+stage, both = Counter(), []
+for day, L in pairs.items():
+    p = [spacing(x, F("0.15")) for x in L]
+    for i, c in enumerate(L):
+        if p[i] is None:
+            continue
+        o = [j for j in range(i) if p[j] is not None and 0 < c.t - L[j].t <= 30 and abs(L[j].med - c.med) <= F("0.5")]
+        x = [j for j in range(i) if p[j] is not None and 0 < c.t - L[j].t <= 60 and abs(L[j].med - c.med) >= F("1.5")]
+        if o and x:
+            both.append((abs(p[o[-1]] - p[x[-1]]) < F("0.10"), day))
+        else:
+            stage["no other-place call" if o else "no own-place call" if x else "neither"] += 1
+print(f"   readable {sum(stage.values()) + len(both)}: " + ", ".join(f"{k} {stage[k]}" for k in ("no other-place call", "no own-place call", "neither"))
+      + f", both {len(both)} on {len({d for _, d in both})} dates, of these too alike {sum(a for a, _ in both)}, scored {sum(not a for a, _ in both)}")
+print("   singly labelled links at most 60 s apart, place class same / between / other")
+for eq in (True, False):
+    out = []
+    for d, L in sorted(pairs.items()):
+        v = [abs(a.med - b.med) for a, b in combinations(L, 2) if b.t - a.t <= 60 and a.label in "AB" and b.label in "AB" and (a.label == b.label) == eq]
+        out.append((sum(z <= F("0.5") for z in v), sum(F("0.5") < z < F("1.5") for z in v), sum(z >= F("1.5") for z in v)))
+    out.append(tuple(map(sum, zip(*out))))
+    print(f"   {'equal' if eq else 'opposite'} labels: " + "; ".join(f"{n} {a} / {b} / {c}" for n, (a, b, c) in
+                                                                   zip(["-".join(map(str, d)) for d in sorted(pairs)] + ["all"], out)))

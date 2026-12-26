@@ -10,6 +10,9 @@ D  place classes against the S19A wearer labels, by date
 E  the two limits named in the plan and left out of sensitivity.py (1/4 and 3/10 ms)
 F  how far the clock median moves inside a comparison
 G  the chance figure and the delay spread quoted on the page
+Added after a second review on the same day:
+H  the stages from readable targets to scored cases
+I  part D's label pairs over the three dates, and the labels behind part B
 """
 import sys
 from collections import Counter
@@ -183,3 +186,52 @@ print(f"   expected share right with a spacing from the other dates {expected('o
 dl = sorted(x["delta"] for d in days for x in pairs[d][3])
 print(f"   delays: {sum(abs(x) <= 1 for x in dl)} of {len(dl)} within 1 ms; extremes {dl[0]:+.1f} and {dl[-1]:+.1f} ms;"
       f" 31st smallest and 31st largest of {len(dl)} (about the 10th and 90th percentile) {dl[30]:+.2f} and {dl[-31]:+.2f} ms")
+
+print("H. From readable targets to scored cases (rules 5, 8 and 9, R1 limits)")
+STAGES = ("no readable other-place call within 60 s", "no readable own-place call within 30 s", "neither",
+          "both, spacings less than 0.10 ms apart (rule 9)", "scored")
+flow, alike, ids = {d: Counter() for d in days}, Counter(), set()
+for d in days:
+    recs = pairs[d][3]
+    for c in recs:
+        if c["p"] is None:
+            continue
+        prev = [e for e in recs if 0 < c["t"] - e["t"] <= 60 and e["p"] is not None]
+        own = [e for e in prev if cls(e, c) == "same" and c["t"] - e["t"] <= 30]
+        oth = [e for e in prev if cls(e, c) == "other"]
+        if not own or not oth:
+            flow[d][STAGES[2 if not own and not oth else 0 if own else 1]] += 1
+        elif abs(own[-1]["p"] - oth[-1]["p"]) < 0.10:
+            flow[d][STAGES[3]] += 1
+            a, b = lab(own[-1]), lab(oth[-1])
+            alike["equal" if a == b and a in "AB" else "opposite" if {a, b} == {"A", "B"} else "unclear"] += 1
+        else:
+            flow[d][STAGES[4]] += 1
+            ids.add((d, c["key"]))
+assert ids == {(r["date"], r["c"]["key"]) for r in cases}
+print("   " + " / ".join(days) + " / all")
+for name in STAGES:
+    v = [flow[d][name] for d in days]
+    print(f"   {name}: {' / '.join(map(str, v))} / {sum(v)}")
+v = [sum(flow[d].values()) for d in days]
+print(f"   readable targets: {' / '.join(map(str, v))} / {sum(v)}")
+print(f"   rule 9 cases, single wearer labels of the two earlier calls: equal {alike['equal']}, opposite {alike['opposite']},"
+      f" not both singly labelled {alike['unclear']}")
+
+print("I. Labels against place classes, all dates")
+k, w = Counter(), Counter()
+for d in days:
+    recs = pairs[d][3]
+    for i, c in enumerate(recs):
+        for e in recs[:i]:
+            if c["t"] - e["t"] <= 60 and lab(e) in "AB" and lab(c) in "AB":
+                k[(lab(e) == lab(c), cls(e, c))] += 1
+        e = last_classed(recs, c)
+        if e and cls(e, c) == "other":
+            a, b = lab(e), lab(c)
+            w["equal" if a == b and a in "AB" else "opposite" if {a, b} == {"A", "B"} else "unclear"] += 1
+for same, name in ((True, "equal single labels"), (False, "opposite single labels")):
+    v = [k[(same, x)] for x in ("same", "between", "other")]
+    print(f"   {name}, links at most 60 s apart: same {v[0]}, between {v[1]}, other {v[2]} of {sum(v)}")
+print(f"   the {sum(w.values())} last classed calls from the other place (part B, all links): opposite labels {w['opposite']},"
+      f" equal labels {w['equal']}, not both singly labelled {w['unclear']}")
