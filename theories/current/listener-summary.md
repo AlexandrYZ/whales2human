@@ -35,7 +35,10 @@
 
 Most near companions hunt in the same minutes (+.39, [T-1351](hunt-together.md)) and often begin together. In 14 of 38 such starts the second whale had left the surface before either of the two clicked ([T-1362](first-click-cue.md)). Whales of one place and hour share [course, depth and pace](../../discoveries/shared-hour.md). So the others of an hour foretell a little of what one whale does, and no page shows that sound is the reason.
 
+On the reused T-2911 click records, the retrospective hunt-start flag gave 16 hits against 9.96 expected on 69 long-stay comparisons. Six hits remained, against 5.53 expected, when the recorded bout had to reach click 302 before the focal whale's next listed hunt click. Six of ten lost hits were within 3.5 seconds of the focal whale's first click, at which the focal whale was already about 210–410 m deep. Excluding the last minute in T-2911 left 9 hits against 8.4 expected. These timings give little support for advance warning of surface departure. [T-3103 availability audit](../failed/long-stay-cue-availability.md)
+
 **Follow-up across recordings, 25 December.** [T-2310](../../discoveries/own-pace.md) compared earlier histories for tracks heard again. Starting with two tracks instead, [T-2930](../failed/forward-pace.md) could check the next pace in only 165 of 386 cases. Giving the other track a fifth of the forecast lost per check and gained per date. Neither interval excludes zero.
+
 
 ## How much a "no" is worth
 
