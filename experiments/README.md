@@ -60286,6 +60286,24 @@ A few minutes each. Expect 48 qualifying tags (12 development, 36 held out), hel
 The last two commands write [lists_score.txt](first-buzz/lists_score.txt) and [lists_check.txt](first-buzz/lists_check.txt) themselves. Expect −0.00292 without sw19_243a, whose list holds the clicks of sw19_241a ([#2964](https://github.com/DenisSergeevitch/whales2human/pull/2964)), and `NOT HELD` in all seven versions, then the fit without each development list in turn (−0.00939 to +0.00045 without sw19_243a) and the gap alone against a constant rate (+0.00612). The check also needs the minute tables of [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) and [S148M](../SOURCES.md#s148m-norwegian-minute-records), whose SHA-256 it tests. With NumPy 2.5 and pandas 3.1 the two lines of site counts in `score.py` print `np.int64(5)` where [output.txt](first-buzz/output.txt) has `5`. All its other lines come out the same.
 
 
+## T-3090 · Hunting whales and codas
+
+[Result](../theories/failed/coda-hunters.md) · [plan](coda-hunters/plan.md) · [coda finder](coda-hunters/codas.py), [count](coda-hunters/count.py), [listeners](coda-hunters/listeners.py) · [second program](coda-hunters/recount.py) · [clicks of known codas in the table](coda-hunters/missing.py) · [runs found](coda-hunters/codas.csv) · [outputs](coda-hunters/results)
+
+Python 3 with numpy, scipy and duckdb. The first program downloads the click tables of [#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986) into a folder of yours, about 220 MB for these four recorders, checks them against [inputs.csv](coda-hunters/inputs.csv) and removes them again. With `--keep` they stay for the other programs.
+
+```sh
+E=experiments/coda-hunters; D=your-folder; T="BLE2017-501 BLE2018-508 BLE2019-705"
+python3 $E/codas.py $D $T BLE2018-384 --keep
+python3 $E/count.py $D $T --after
+python3 $E/count.py $D $T --without experiments/adeon-codas-hours.csv
+python3 $E/listeners.py $D BLE2017-501 BLE2018-508 --gate
+python3 $E/listeners.py $D BLE2018-384
+python3 $E/missing.py AMAR384=$D/BLE2018-384.parquet AMAR705=$D/BLE2019-705.parquet --list experiments/adeon-codas-dev.csv experiments/adeon-codas-held.csv
+```
+
+Two minutes for the first with eight cores, under a minute for each of the others. Expect `BLE (tested): 25 encounters, more forwards in 16, more reversed in 9, sign test p = 0.23`. The other 28 deployments take five minutes more: give their names from `inputs.csv`. **Do not run `listeners.py` on the three tested recorders without `--gate`:** by the plan their true moments stay unseen until someone has a new plan.
+
 ## Two tag views of one call
 
 [T03 · Does the fainter view of one call lose its last clicks?](../theories/current/tail-views.md) · [plan](tail-views-plan.md) · [program](tail_views.py), [annotated output](tail-views-output.md) · [second program](tail_views_recount.py) · [checks after the score](tail_views_posthoc.py) · files as printed: [held](tail-views/held.txt), [held with 10 ms](tail-views/held-tol10.txt), [development](tail-views/dev.txt), [recount](tail-views/recount.txt), [checks](tail-views/posthoc.txt)
