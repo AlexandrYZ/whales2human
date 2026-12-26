@@ -5,6 +5,8 @@ A neighbour is usually to the side, seldom ahead or behind.**
 
 Owner @abarsegov, with a Claude Code agent. [#1256](https://github.com/DenisSergeevitch/whales2human/pull/1256), builds on the [shared course](shared-course.md). **Exploratory.** The plan came first, but we dropped some test days after seeing the result of the main site ([below](#tried-to-break-it)), and the strongest check was made after the test. Four of the seven test deployments met the [entry rule](../experiments/adeon/heading-plan.md#outcome-2026-12-22). Nearly all data come from one of them.
 
+> **Corrected on 2026-12-23, verdict unchanged.** Our programs made whales slightly too near, as @GusevV1987 found. With the right range the main score is -0.474 (-0.576 to -0.249) and not -0.496 (-0.602 to -0.281). The numbers below are as first scored: [all numbers again](../experiments/adeon/range-fix.md).
+
 ![Positions of neighbours around a whale whose group swims up the page. They form a band across the course.](../experiments/adeon/formation.png)
 
 Each pair of whales is drawn once per minute, seen from both of its members. Only recordings with a group speed above 0.4 m/s are drawn.
@@ -81,6 +83,7 @@ The distances of the tables were [projected twice](https://github.com/DenisSerge
 
 - **Could one lander imitate a rank?** It places whales poorly along its line of sight and sees movement only across it. The random courses keep every position, time window and noise level. They give no rank.
 - **Whales close together in direction.** Without CHB, and with pairs at least 15 degrees apart, the score is -0.574 (-0.653 to -0.396).
+- **Other animals?** 3 May 2020 and five more days, 22% of the weight, may not be sperm whales. Without them the score is [-0.50 (-0.63 to -0.16)](../experiments/which-animal/README.md), the same.
 - **One heavy day.** Without it the score is -0.456 (-0.608 to -0.190).
 - **Course seen along one axis only.** When whales surround the lander and the course is well fixed on both axes, the score is -0.437 (-0.638 to 0.114). The sign holds, the interval does not exclude 0.
 - **Files of [#1060](https://github.com/DenisSergeevitch/whales2human/pull/1060).** Three of its recordings are in this test. Without them, and without CHB, the score is -0.482 (-0.608 to -0.263).
