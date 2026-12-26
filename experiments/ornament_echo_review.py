@@ -25,7 +25,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ornament_echo as oe  # noqa: E402
 
-NEIGHBOUR = 10.0    # s between starts, own-role reading of the ornament rule (as in T-1034, C5)
+NEIGHBOUR = 10.0    # s between starts; the looser "either neighbour" reading of T-1034, C5
 SHARES = (0.05, 0.10, 0.15, 0.20, 0.30)
 SHUFFLES = 199      # per draw; the frozen score used 2,000
 
