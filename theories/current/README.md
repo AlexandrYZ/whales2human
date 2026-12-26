@@ -560,7 +560,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-632 Pulse estimate warning](pulse-guard.md) | A .039% gain fell short on 23 dates. Compare to blinded waveform measurements for a known source. |
 | [T-636 · One new mark](fifth-stream.md) | Test the 120/127 worksheet result with independently localized tracks on new dates, including third sources. |
 | [T-638 · Reply delay curvature](reply-bend.md) | Resolve pulse picks and test the smooth track on independently localized sources with calibrated clocks and matched spacings. |
-| [T-640 Vertical path](vertical-path.md) | Test independently localized switches with measured source offsets. Depth added no exclusions on 27 switches. |
+| [T-640 Vertical path](vertical-path.md) | Depth added no exclusions on the original 27 switches. In a [reconstruction](../../experiments/recheck-reciprocal-surface-path/README.md) of 19 April switches, 10 direct-only reversal exclusions fell to zero when own-side surface reflections were allowed. Test switches with blind direct-path picks and independently measured separation. |
 | [T-642 · Expected returns and turning](expected-turn.md) | Identify both whales on continuously annotated recordings. Check whether a marked return improves the turn forecast on the returns themselves. |
 | [T-647 Prior delay](prior-delay.md) | Seek switches and repeats in the same paired recordings on several dates. None of six retained recordings had both. |
 | [T-659 · Paired clan labels](clan-pairs.md) | Compare earlier timing references with their midpoint on independently assigned repertoires in new areas. |
