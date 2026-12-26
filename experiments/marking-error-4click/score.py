@@ -25,6 +25,8 @@ PUBLISHED = {
 }
 BAD = {"", "NA", "#N/A", "N/A", "UNK", "UNKNOWN"}
 DRAWS = 1000
+# Smallest gap allowed in a surrogate, in ms. The second was added after scoring: any gap above 0.
+FLOORS = {"": 15, "_ANY_GAP": 0}
 
 
 def number(text):
@@ -135,7 +137,7 @@ def coefficients(plans):
     return [t / n for t in total]
 
 
-def surrogate(plans, rng, mark, percent, fixed):
+def surrogate(plans, rng, floor, mark, percent, fixed):
     out, redrawn = [], 0
     for date, _, calls in plans:
         fake = []
@@ -144,7 +146,7 @@ def surrogate(plans, rng, mark, percent, fixed):
             while True:
                 d = [rng.gauss(0, 1) * mark for _ in range(4)]
                 g = [m + rng.gauss(0, 1) * (percent * m + fixed) + d[k + 1] - d[k] for k, m in enumerate(mu)]
-                if all(v >= min(15, m) for v, m in zip(g, mu)):
+                if all(v > 0 and v >= min(floor, m) for v, m in zip(g, mu)):
                     break
                 redrawn += first
                 first = False
@@ -159,10 +161,10 @@ def band(values):
 
 
 def run_level(job):
-    table, plans, name, mark, percent, fixed = job
+    table, suffix, plans, name, mark, percent, fixed = job
     scores, scatter, redrawn = [], [], 0
     for b in range(DRAWS):
-        fake, r = surrogate(plans, random.Random(f"20261226|{table}|{name}|{b}"), mark, percent, fixed)
+        fake, r = surrogate(plans, random.Random(f"20261226|{table}|{name}|{b}"), FLOORS[suffix], mark, percent, fixed)
         s, z = evaluate(fake)
         scores.append(s)
         scatter.append(math.sqrt(z))
@@ -203,14 +205,15 @@ def main():
         plans = targets(groups)
         a, b, c = coefficients(plans)
         limit = math.sqrt(z / a)
-        out[table] = {"dates_groups_calls": found, "score": real, "scatter_ms": math.sqrt(z), "limit_ms": limit, "levels": []}
-        for m in sorted([0, 2.8, 7.4, *range(1, int(limit) + 1)]):
-            jobs.append((table, plans, f"{m:g}", m, math.sqrt((z - m * m * a) / b), 0.0))
-        jobs.append((table, plans, "limit", limit, 0.0, 0.0))
-        jobs.append((table, plans, "true_ms", 0, 0.0, math.sqrt(z / c)))
+        for suffix in FLOORS:
+            out[table + suffix] = {"dates_groups_calls": found, "score": real, "scatter_ms": math.sqrt(z), "limit_ms": limit, "levels": []}
+            for m in sorted([0, 2.8, 7.4, *range(1, int(limit) + 1)]):
+                jobs.append((table, suffix, plans, f"{m:g}", m, math.sqrt((z - m * m * a) / b), 0.0))
+            jobs.append((table, suffix, plans, "limit", limit, 0.0, 0.0))
+            jobs.append((table, suffix, plans, "true_ms", 0, 0.0, math.sqrt(z / c)))
     with Pool() as pool:
         for job, result in zip(jobs, pool.imap(run_level, jobs)):
-            t = out[job[0]]
+            t = out[job[0] + job[1]]
             result["mark_share"] = (result["mark_ms"] / t["limit_ms"]) ** 2
             result["scatter_ok"] = abs(result["scatter_ms"] / t["scatter_ms"] - 1) <= 0.03
             t["levels"].append(result)

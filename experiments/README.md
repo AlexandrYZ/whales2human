@@ -55290,7 +55290,7 @@ python3 -I experiments/marking-error-4click/score.py "$D/S782M/data_MedSpermWhal
 python3 -I experiments/marking-error-4click/check.py "$D/S782M/data_MedSpermWhales_AnalysedCodas.csv" "$D/S02/pacific_coda_data.csv"
 ```
 
-About 5 minutes each on 8 cores. The first writes `results.json`. Expect the smallest marking error to be 8 ms (`MED`), 7 ms (`MED_NO_DATE`), 11 ms (`PAC`) and 12 ms (`PAC_NO_COARSE`), with controls passing on all four, then `CHECK PASS: 4 tables, 74 levels, 1000 surrogates each`. Fixed seeds, no manual step.
+About 10 minutes each on 8 free cores. The first writes `results.json`. Expect the smallest marking error to be 8 ms (`MED`), 7 ms (`MED_NO_DATE`), 11 ms (`PAC`) and 12 ms (`PAC_NO_COARSE`), with controls passing on all four. With short gaps allowed (`_ANY_GAP`, added after scoring) expect 6, 5, 10 and 10 ms. The second ends with `CHECK PASS: 4 tables under 2 gap rules, 148 levels, 1000 surrogates each`. Fixed seeds, no manual step.
 
 ## Heading dwell during an ongoing turn
 

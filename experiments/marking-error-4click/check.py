@@ -127,7 +127,7 @@ def expected(groups, kind):
 
 
 def simulate(task):
-    groups, stem, mark, percent, fixed = task
+    groups, stem, mark, percent, fixed, floor = task
     intended = []
     for day, calls in groups:
         column = [sum(c[k] for c in calls) for k in range(3)]
@@ -141,7 +141,7 @@ def simulate(task):
             for mu in calls:
                 tries = 0
                 gaps = [0, 0, 0]
-                while any(v < 15 and v < target for v, target in zip(gaps, mu)):
+                while any(v <= 0 or v < min(floor, target) for v, target in zip(gaps, mu)):
                     tries += 1
                     late = [normal(0, 1) * mark for _ in range(4)]
                     noise = [normal(0, 1) for _ in range(3)]
@@ -175,18 +175,18 @@ def main():
     }
     saved = json.loads(Path(__file__).with_name("results.json").read_text())
     tasks, setup = [], {}
-    for name, groups in tables.items():
+    for name, table, groups, floor in [(n + s, n, g, f) for n, g in tables.items() for s, f in (("", 15), ("_ANY_GAP", 0))]:
         value, z = score(groups)
-        assert f"{value:.5f}" == f"{PLANNED[name]:.5f}", name
+        assert f"{value:.5f}" == f"{PLANNED[table]:.5f}", name
         assert saved[name]["dates_groups_calls"] == [len({g[0] for g in groups}), len(groups), sum(len(g[1]) for g in groups)]
         marks, percent, fixed = (expected(groups, kind) for kind in ("marks", "percent", "fixed"))
         limit = (z / marks) ** 0.5
         levels = {f"{m:g}": m for m in sorted({0, 2.8, 7.4} | {m for m in range(1, 100) if m <= limit})}
         assert [r["level"] for r in saved[name]["levels"]] == [*levels, "limit", "true_ms"], name
         for label, m in levels.items():
-            tasks.append((groups, f"20261226|{name}|{label}|", m, ((z - m * m * marks) / percent) ** 0.5, 0))
-        tasks.append((groups, f"20261226|{name}|limit|", limit, 0, 0))
-        tasks.append((groups, f"20261226|{name}|true_ms|", 0, 0, (z / fixed) ** 0.5))
+            tasks.append((groups, f"20261226|{table}|{label}|", m, ((z - m * m * marks) / percent) ** 0.5, 0, floor))
+        tasks.append((groups, f"20261226|{table}|limit|", limit, 0, 0, floor))
+        tasks.append((groups, f"20261226|{table}|true_ms|", 0, 0, (z / fixed) ** 0.5, floor))
         setup[name] = value, z, limit
         same(name, saved[name]["score"], value)
         same(name, saved[name]["scatter_ms"], z**0.5)
@@ -226,7 +226,7 @@ def main():
             assert (saved[name]["answer"], saved[name]["answer_halves"]) == (found, halves), name
             assert saved[name]["controls_pass"] == (bands[0][1] < 0 < bands[-1][0]), name
             print(f"{name}: smallest level {found}, halves {halves}, controls {'pass' if saved[name]['controls_pass'] else 'FAIL'}")
-    print(f"CHECK PASS: 4 tables, {compared} levels, 1000 surrogates each")
+    print(f"CHECK PASS: 4 tables under 2 gap rules, {compared} levels, 1000 surrogates each")
 
 
 if __name__ == "__main__":
