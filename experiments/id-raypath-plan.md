@@ -49,3 +49,15 @@ weight pairs equally inside each query and queries equally within
 date, then average the dates. Report daily error and omissions.
 Keep the main comparison unchanged. Also cross-tabulate the original
 ±3° check with the angular screen to show how often both hold.
+
+## Provenance sensitivity after seeing the aggregate results
+
+The frame audit found 66/145 directions with at least one inherited
+echo flag. We now know 53/77 pairs meet both angular and delay checks.
+To see how much already flagged detections account for, repeat the
+same screen on pairs where neither thinned early group has even one
+flagged or unresolved mark. Keep the others as a separate stratum.
+Show counts, supported dates and absolute error against same-stratum
+other queries on the same date, weighting as in the main comparison.
+Do not infer that an unflagged mark is a direct path. Retain the same
+20-query and five-date floor for the comparison.
