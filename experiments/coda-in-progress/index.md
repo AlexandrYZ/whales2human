@@ -42,7 +42,7 @@ Shared code covers [enumeration](pending.py), [assignment flags](flags.py) and [
 
 ## Timing after the first two clicks
 
-[The first C click with time to use both partners’ intervals](after-two.md) · [The time of the last marked click in one second](tail-time.md)
+[The first C click with time to use both partners’ intervals](after-two.md) · [The time of the last marked click in one second](tail-time.md) · [Can any continuation distinguish the two rules?](opportunity-plan.md)
 
 | Program | Scope | Tables |
 | --- | --- | --- |
@@ -50,6 +50,9 @@ Shared code covers [enumeration](pending.py), [assignment flags](flags.py) and [
 | [verify_after](verify_after.py) | Independent decimal census, pressure bounds and predictive scores at C2. | Log |
 | [tail_time](tail_time.py) | Last mark in one second after C2, and what changing the overlap width could buy. | [tail_bounds](results/tail_bounds.tsv) · [tail_cases](results/tail_cases.tsv) · [tail_comparison](results/tail_comparison.tsv) |
 | [verify_tail](verify_tail.py) | Last-mark replay from audited libraries, with a continuous linear-program check. | Log |
+| [prefixes](prefixes.py) | Export the earlier reference and the two partner timings, never C's continuation. | [opportunities](results/opportunities.tsv) |
+| [separable](separable.py) | Pre-response screen for a joint forecast distinct from four simpler forecasts. | [separable](results/separable.tsv) · [width_limits](results/width_limits.tsv) |
+| [verify_separable](verify_separable.py) | Check the attainable gaps by intersecting inequalities, with no suffix data. | Log |
 
 ## Other instruments and two-way timing
 

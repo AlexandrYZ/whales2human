@@ -15,7 +15,7 @@ from fetch import HERE, REPO, SOURCES, check, sha
 # Every string is sequential. Independent strings may run in parallel.
 CORE = ("score news audit verify_news",)
 TIMING = (
-    "context credit clock continuum verify_clock three joint_time budget verify_joint after_two verify_after tail_time verify_tail",
+    "context credit clock continuum verify_clock three joint_time budget verify_joint after_two verify_after tail_time verify_tail prefixes separable verify_separable",
     "coincidence local_path check_math feedback verify_feedback check_history",
 )
 PACIFIC = (
@@ -40,10 +40,10 @@ MASKS = set(
     "audit verify_news verify_clock verify_joint verify_inside verify_expected verify_extension verify_suffix verify_tiny verify_isolation verify_feedback verify_early verify_capacity verify_after".split()
 )
 ISOLATED = set(
-    "audit verify_joint verify_later verify_spectra verify_inside verify_pacific".split()
+    "audit verify_joint verify_later verify_spectra verify_inside verify_pacific separable".split()
 )
 NO_SITE = set(
-    "verify_news verify_expected verify_suffix verify_tiny verify_early verify_capacity check_geometry".split()
+    "verify_news verify_expected verify_suffix verify_tiny verify_early verify_capacity check_geometry verify_separable".split()
 )
 
 
@@ -52,8 +52,10 @@ def command(name, data, out):
     args = [data, out]
     if name in MASKS:
         args.insert(1, HERE.parent / "behaviour-labels/deployments.csv")
-    if name in ("power", "pacific", "verify_pacific", "check_math"):
+    if name in ("power", "pacific", "verify_pacific", "check_math", "verify_separable"):
         args = [out]
+    if name == "separable":
+        args = ["--write", out]
     if name == "check_history":
         args = [data]
     if name == "check_geometry":

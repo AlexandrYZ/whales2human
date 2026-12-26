@@ -50,6 +50,23 @@ That 21.48 ms improvement over C alone is real arithmetic. It does **not** isola
 
 The width here describes overlap of two equal time windows starting at the second clicks. It cannot represent every possible neural or acoustic combination. An informative new case would produce distinct single, additive and joint predictions from earlier information, far enough apart to distinguish despite timing and assignment errors. Designate such opportunities **before** reading C’s continuation.
 
+### Can the pair make a distinct prediction at all?
+
+[Check before scoring](opportunity-plan.md) by erasing the three continuations after the first two clicks. With the earlier isolated C reference and both partner histories, **zero of six** S19A combinations and **zero of seven** in the S01 retelling can separate the joint forecast from every rival at the specified settings. There are five near starts with both intervals by C2, two of which have references, in each annotation. Only C1175 has both intervals newly received inside that gap for certain under direct paths. These counts extend across only one date.
+
+For second-click separation the joint prediction always ties the additive one in these cases. For the overlap of two 150 ms windows, C560 ties A alone. Every other case ties at least the sum. All these equalities hold **before clipping**, regardless of C's own forecast. They survive any common multiplier. No continuation of C could break such a tie in that case. The rival can vary across cases. This result cannot decide whether a combination would outperform a particular fixed model on a richer set of encounters.
+
+At each window width take the smallest difference between the joint prediction and any of the four rivals. The largest such difference over **all** widths, before clipping, is an upper bound on how well the forecasts could separate.
+
+| S19A C | Start gap, ms | Earliest width giving the largest gap, ms | Largest gap at half weight, ms | Upper bound at any weight 0 to 1, ms |
+| --- | ---: | ---: | ---: | ---: |
+| 560 | 121.1 | 262.02 | 3.59 | 7.17 |
+| 1175 | 15.2 | 107.38 | 4.22 | 8.44 |
+
+Neither near start can reach 10 ms. With a ±5 ms target uncertainty, even a mark exactly on the joint prediction would not give a guaranteed strict win. This is a sufficient planning criterion. Outcomes away from that prediction can sometimes still distinguish rules. Among four offset starts only C499 can clear 10 ms at half weight before clipping. It has a disputed first C click and the partners’ intervals are already complete at C1. These are geometric limits, independent of how well the forecasts worked. [Inputs at C2](results/opportunities.tsv) · [Ties](results/separable.tsv) · [All widths](results/width_limits.tsv)
+
+A useful future target is a pair whose **second arrivals reverse their expected order**. This can cause the overlap prediction to move the other way from both separate updates. For example, take expected arrivals (−240, −180) and measured arrivals (−150, −270) ms from C2, with a 500 ms own forecast. Half of the change in 150 ms overlap predicts 470 ms, A or B alone 515 ms, both separately 530 ms. The nearest rival is C alone at 500 ms. The margin of 30 ms between predictions remains at least 20 ms if all four input times can each vary by ±5 ms with the other settings held fixed. This is a **constructed check of the design**, never an observation. Neither a reversal nor this separation proves anything about behavior. [Run this example](README.md#screen-new-opportunities) · [Independent inequality check](verify_separable.py)
+
 ## Can we see an interruption?
 
 A 20 ms **increase in the score** differs from adding 20 ms to every click still free to move. A late click can be near or beyond the 400 ms cap. Many clicks arrive too early. If annotations need three clicks, breaking a row after the second can remove both the response and its opportunity. Among the 107 eligible entries, 56 next marks are at least 100 ms after entry by the recorded clock. Removing those clicks and all later ones leaves 45 rows with fewer than three. Among the 102 with controls those counts are 53 and 43. The stricter propagation check below uses a different delay bound. This is a label-loss experiment. It does not show how the original annotators would have handled such cases.
