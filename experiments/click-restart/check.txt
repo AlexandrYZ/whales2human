@@ -1,0 +1,5 @@
+events members 959 100565
+P only, R only, both 1555 0 14589
+P only, R only, both 9 0 249
+959 P 0.05313799 R 0.05426573 R/P 1.021223
+581 P 0.04177576 R 0.04199339 R/P 1.005209
