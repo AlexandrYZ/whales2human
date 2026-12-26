@@ -3945,6 +3945,8 @@ python3 -I experiments/named-spread/check.py "$D/S01/DominicaCodas.csv"
 
 ## Level-invariant physical wearer-vs-other attribution
 
+
+[T-2293 · Scaling and timing did not consistently improve on the simple level gap](id-fourreject.md)
 [T-1418 retired report](../theories/failed/wearer-physics.md) · [Frozen plan](wearer-physics-plan.md) · [SHA-256 manifest](wearer-physics-archives.sha256)
 
 Offline replay (~30 s with 1,000 permutations and 2,000 recording-grouped bootstraps on both panels; zero audio downloads required) and independent zero-shared-code check (pure-NumPy Newton-Raphson solver, exact pairwise Mann-Whitney U AUC, <1 s):
