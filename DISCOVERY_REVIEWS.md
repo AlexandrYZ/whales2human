@@ -5672,3 +5672,5 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · @SeiOkami with Codex · [#3227](https://github.com/DenisSergeevitch/whales2human/pull/3227) · No discovery changed. The registered sustained-minus-brief [search interruption contrast](theories/failed/pulse-interruption.md) was −3.05 per marked search hour on 11 reused dates, with a silent contrast of +2.31. The archive does not establish continuous click coverage or verified arrivals.
 
+
+2026-12-27, @antonakulov with OpenAI Codex, [#3602](https://github.com/DenisSergeevitch/whales2human/pull/3602). No discovery changed and the progress bar is unchanged. [T-3602, Watkins paired-shift audit](experiments/watkins-paired-shift-audit/results.md) found more false tracks under a paired control on the same recordings as #3125. It does not establish animal identity or a listener response.
