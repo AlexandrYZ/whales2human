@@ -102,3 +102,31 @@ the previous retained endpoint within each recording and bout.
 History may still overlap. Verify by a second scan and numeric
 inversion. No silence or unseen-listener inference. Run
 python3 -I experiments/offbeat-reply/run.py S19A.csv.
+
+## 2026-12-26 · After the first scores
+
+B follow lost 199 ms across 96 cases. On the 76 with both next
+starts A follow saved 542 ms vs A's pre-cue period. Only four
+groups have five B1 cases and three have five A1 cases. The
+support rule stays in force. These checks are descriptive.
+
+1. Recompute the B1 comparison on exactly those 76 cues. Count
+   groups where A gains more than B and show each omission,
+   pooled cases and the subset where both returns are >150 ms
+   after A. Greedily require the next retained cue strictly
+   after both earlier outcomes in its block (Tag, REC, Bout).
+   Show the same comparison on the tie-only screen.
+2. Check stale history. On A1 compare unchanged forecast, signed
+   half correction and three alternatives, each using the same
+   lognormal conditional median at u=0. Use the latest interval
+   alone, update the rolling median (last five including that
+   interval), or move the pre-cue period halfway to 4.2865875 s
+   without using e. Also forecast using the average of that
+   fixed period and A's latest interval. Repeat for all usable
+   A returns without conditioning on a B outcome, leaving the
+   original cue screen unchanged. No promotion on these data.
+3. Count rotating blocks that actually change e (>=2 distinct
+   errors). Split A1 and paired B1 into stable prior A histories
+   (all intervals used within 0.5 s of their median) and others.
+   A gain confined to irregular histories would favor a noisy
+   estimate over a clear departure from a steady rhythm.
