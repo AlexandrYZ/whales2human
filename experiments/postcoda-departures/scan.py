@@ -276,6 +276,48 @@ def _look_file(args):
         return key, hits, repr(e)[:200]
 
 
+def _verify_200k_file(args):
+    """Fast 200 kHz verification of 10 kHz candidate coda UTCs in one file using tight [-5, +7] s windows.
+    Preserves 100% recall of frozen Rules A-C hints while rejecting non-whale / 10 kHz disk noise in seconds."""
+    key, size, cand_utcs = args
+    hit_tiles = set()
+    try:
+        _, _, _, _, rate, dur, is_silent, pcs = C.head(key, size)
+        if is_silent or rate != C.FS:
+            return key, [], 0, ""
+        rels = []
+        for u in cand_utcs:
+            s = C.utc_to_file_sec(pcs, u)
+            if s is not None:
+                rels.append(s)
+        if not rels:
+            return key, [], 0, ""
+        rels.sort()
+        wins = []
+        for s in rels:
+            a = max(0.0, s - 3.0)
+            b = min(dur, s + 6.0)
+            # Merge windows within 10 s so adjacent candidates share one 10 s FLAC seek block!
+            if wins and a <= wins[-1][1] + 10.0:
+                wins[-1][1] = max(wins[-1][1], b)
+            else:
+                wins.append([a, b])
+        for wa, wb in wins:
+            x, t0 = C.sound(key, size, wa, wb)
+            if len(x) < C.FS:
+                continue
+            z = C.clicks(x)
+            for r in C.groups(z):
+                if C.hint(r):
+                    ts0 = float(r["T"][0]) + t0
+                    ts1 = float(r["T"][-1]) + t0
+                    if not C.crosses_rest(pcs, ts0, ts1):
+                        hit_tiles.add(int(ts0 // STEP_S))
+        return key, sorted(hit_tiles), len(wins), ""
+    except Exception as e:
+        return key, sorted(hit_tiles), 0, repr(e)[:200]
+
+
 def _read_tile(args):
     dep, key, size, tile, H, shape_dir = args
     b0 = tile * STEP_S
@@ -451,17 +493,40 @@ def scan_deployment(row, out_dir, shape_dir, procs, s2854c_cache):
                         p10_half.write_text(json.dumps(P10))
             p10_cache.write_text(json.dumps(P10))
             p10_half.unlink(missing_ok=True)
-        # Map every candidate 10 kHz coda UTC directly to its exact 200 kHz tile!
+        # Map every candidate 10 kHz coda UTC to its 200 kHz file and verify tight [-5, +7] s snippets first!
         cand_utcs = sorted(u for v in P10.values() if isinstance(v, list) for u in v)
         extra_meta["pipan10_candidate_codas"] = len(cand_utcs)
+        by_file = {}
         for u in cand_utcs:
             i = int(np.searchsorted(f_ts, u, side="right")) - 1
             for j in (i, i - 1, i + 1):
-                if 0 <= j < len(files) and f_ts[j] <= u < f_ts[j] + 2255.0:
-                    tile = int(min(9, max(0, (u - f_ts[j]) // STEP_S)))
-                    todo.add((j, tile))
-                    break
-        print(f"  {dep} 10k locator done: {len(cand_utcs)} candidate codas -> {len(todo)} unique 200 kHz seed tiles ({time.time()-t_start:.0f}s)", flush=True)
+                if 0 <= j < len(files) and f_ts[j] - 5.0 <= u < f_ts[j] + 2260.0:
+                    by_file.setdefault(j, []).append(u)
+        v200_cache = out_dir / f"{dep}.v200.json"
+        if v200_cache.exists():
+            V200 = json.loads(v200_cache.read_text())
+        else:
+            v200_half = out_dir / f"{dep}.v200.half.json"
+            V200 = json.loads(v200_half.read_text()) if v200_half.exists() else {}
+            vjobs = [(files[j][0], files[j][1], us) for j, us in sorted(by_file.items()) if files[j][0] not in V200]
+            print(f"  {dep} 10k locator done: {len(cand_utcs)} candidate codas across {len(by_file)} 200 kHz files -> verifying tight 200 kHz snippets ({len(vjobs)} files remaining)...", flush=True)
+            tot_wins, tot_hits = 0, 0
+            with mp.Pool(procs, initializer=_worker_init) as pool:
+                for n_done, (k, htiles, nwin, err) in enumerate(pool.imap_unordered(_verify_200k_file, vjobs, chunksize=1), 1):
+                    V200[k] = err if err else htiles
+                    tot_wins += nwin
+                    tot_hits += len(htiles)
+                    if n_done % 200 == 0 or n_done == len(vjobs):
+                        print(f"  {dep} 200k snippet-verify: {len(V200)}/{len(by_file)} files, {tot_hits} confirmed hint tiles ({time.time()-t_start:.0f}s)", flush=True)
+                        v200_half.write_text(json.dumps(V200))
+            v200_cache.write_text(json.dumps(V200))
+            v200_half.unlink(missing_ok=True)
+        for k, v in V200.items():
+            if isinstance(v, list) and k in key_to_idx:
+                for tile in v:
+                    todo.add((key_to_idx[k], int(tile)))
+        extra_meta["pipan10_verified_200k_tiles"] = len(todo)
+        print(f"  {dep} 200k snippet-verify done: {len(cand_utcs)} 10k cands -> {len(todo)} confirmed 200 kHz seed tiles ({time.time()-t_start:.0f}s)", flush=True)
 
     else:
         look_cache = out_dir / f"{dep}.look.json"

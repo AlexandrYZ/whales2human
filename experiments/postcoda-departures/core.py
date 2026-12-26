@@ -75,6 +75,7 @@ V_TAPER[-V_EDGE:] = np.hanning(2 * V_EDGE)[V_EDGE:]
 # --- Process-local HTTP keep-alive & header cache ---
 _LINE = {}
 _HEAD = {}
+_SEEK = {}
 _CRC = []
 for _a in range(256):
     _c = _a
@@ -224,10 +225,10 @@ def _parse_harp(d):
 def head(key, size=None):
     """Cached FLAC header parse: (p0, mark, info, block, rate, dur_s, silent, pieces)."""
     if key not in _HEAD:
-        nbytes = 200000 if size is None else min(size, 200000)
+        nbytes = 120000 if size is None else min(size, 120000)
         b = fetch(key, 0, nbytes)
         p = 4
-        info, harp_pcs = None, None
+        info, harp_pcs, seek_raw = None, None, None
         while p + 4 <= len(b):
             t = b[p]
             n = int.from_bytes(b[p + 1 : p + 4], "big")
@@ -237,6 +238,8 @@ def head(key, size=None):
             kind = t & 127
             if kind == 0:
                 info = d
+            elif kind == 3:
+                seek_raw = d
             elif kind == 2 and b"harp" in d[:32]:
                 harp_pcs = _parse_harp(d)
             p += 4 + n
@@ -255,6 +258,12 @@ def head(key, size=None):
             harp_pcs = np.array([[0.0, t0, dur]], dtype=np.float64)
         if len(_HEAD) > 512:
             _HEAD.clear()
+            _SEEK.clear()
+        if seek_raw is not None and nsamp > 0:
+            q = np.frombuffer(seek_raw, dtype=[("s", ">u8"), ("b", ">u8"), ("n", ">u2")])
+            q = q[(q["s"] < nsamp) & (q["s"] != 0xFFFFFFFFFFFFFFFF)]
+            if len(q) and int(q["s"][0]) == 0:
+                _SEEK[key] = (q["s"].astype(np.int64), q["b"].astype(np.int64), int(nsamp))
         _HEAD[key] = (p, b[p : p + 4], info, block, rate, dur, is_silent, harp_pcs)
     return _HEAD[key]
 
@@ -267,6 +276,14 @@ def file_sec_to_utc(pcs, s):
     """Map file-local second s to true UTC via HARP sector table."""
     k = max(0, int(np.searchsorted(pcs[:, 0], s, "right")) - 1)
     return float(pcs[k, 1] + (s - pcs[k, 0]))
+
+
+def utc_to_file_sec(pcs, u):
+    """Map true UTC u to file-local second via HARP sector table, or None if outside file."""
+    for fs0, u0, dur in pcs:
+        if u0 - 1.0 <= u <= u0 + dur + 1.0:
+            return float(fs0 + max(0.0, min(dur, u - u0)))
+    return None
 
 
 def rests_in_file(pcs):
@@ -346,13 +363,36 @@ def place(key, size, t):
 
 
 def sound(key, size, a, b):
-    p0, _, _, _, _, dur, is_silent, _ = head(key, size)
+    p0, _, info, _, rate, dur, is_silent, _ = head(key, size)
     a = max(0.0, a)
     b = min(dur, b)
     if b <= a:
         return np.zeros(0, "f4"), a
     if is_silent:
         return np.zeros(int((b - a) * FS), "f4"), a
+    if rate != FS:
+        raise ValueError(f"Expected {FS} Hz, got {rate} Hz in {key}")
+    if key in _SEEK:
+        at_s, bt_s, nsamp = _SEEK[key]
+        a_s = int(round(a * FS))
+        b_s = min(nsamp, int(round(b * FS)))
+        if b_s <= a_s:
+            return np.zeros(0, "f4"), a
+        i = max(0, int(np.searchsorted(at_s, a_s, side="right")) - 1)
+        j = int(np.searchsorted(at_s, b_s))
+        ba = p0 + int(bt_s[i])
+        bb = p0 + int(bt_s[j]) if j < len(at_s) else size
+        n = int((at_s[j] if j < len(at_s) else nsamp) - at_s[i])
+        d = fetch(key, ba, min(size, bb))
+        inf = bytearray(info)
+        inf[13] = inf[13] & 0xF0 | n >> 32
+        inf[14:18] = (n & 0xFFFFFFFF).to_bytes(4, "big")
+        inf[18:34] = bytes(16)
+        with sf.SoundFile(io.BytesIO(b"fLaC\x80" + len(inf).to_bytes(3, "big") + bytes(inf) + d)) as f:
+            x = f.read(n, dtype="float32", always_2d=True)[:, 0]
+        off = int(a_s - at_s[i])
+        end = int(b_s - at_s[i])
+        return x[off:end], a_s / FS
     A = place(key, size, a)
     first = A <= p0
     A = 0 if first else A
