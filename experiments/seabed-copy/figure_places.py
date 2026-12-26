@@ -2,6 +2,7 @@
 """Every sample of the first picture (heights.png), each at the same spot as there, and a reason for each.
 
     python3 figure_places.py steps.csv second_pulse.csv every_sample.csv places.png > places.txt          needs matplotlib
+    The same with steps_mended.csv and second_pulse_mended.csv gives places_mended.txt
 
 A sample is one whale at one step of the angle. Each belongs to exactly one group, by the first that fits:
 the whale           second_pulse.py: its own second pulse is there as well (mixed)
@@ -43,13 +44,13 @@ def line(Q):
 
 
 if __name__ == "__main__":
-    A = samples(*sys.argv[1:3]); plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 12}); f, X = plt.subplots(5, 2, figsize=(10.4, 19.6), dpi=125, sharex=True, sharey=True); f.patch.set_facecolor(BACK)
+    A = samples(*sys.argv[1:3]); plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 12}); f, X = plt.subplots(5, 2, figsize=(10.4, 19.6), dpi=125, sharex=True, sharey=True); f.patch.set_facecolor(BACK); MUD = {}
     print("the line of each place, from its samples with a sure sign\n\nplace      density over water    speed over water          turns over at, speed for a density of 1.25 | height over the line's (median)")
     for ax, P in zip(X.flat, [(p,) for p in GULF] + [ROCK, MIXED]):
         Q = [d for d in A if d["place"] in P]; S = [d for d in Q if d["group"] == "on the line"]
         if P[0] in GULF:
-            r, n, dr, dn = line(S); turn = np.degrees(np.arcsin(min(1, np.sqrt((1 / n ** 2 - 1) / (r ** 2 - 1))))); firm = (r, n) if P == ("S9",) else firm if P[0] in ("S1 moved", "S9 moved") else None
-        else: r, n = firm
+            r, n, dr, dn = line(S); turn = np.degrees(np.arcsin(min(1, np.sqrt((1 / n ** 2 - 1) / (r ** 2 - 1))))); MUD[P[0]] = r, n
+        else: firm = max(MUD, key=lambda p: MUD[p][0]); r, n = MUD[firm]
         at = lambda a: loose(np.atleast_1d(float(a)), r, n).real[0]
         for d in S:
             if (d["signed"] < 0 and d["angle"] > 45) if P == ROCK else (np.sign(at(d["angle"])) != np.sign(d["signed"]) and abs(d["signed"] - at(d["angle"])) > .05): d["group"] = "off the line"
@@ -57,7 +58,7 @@ if __name__ == "__main__":
         for d in Q: d["line"] = float(abs(loose(np.array([d["angle"]]), r, n)[0])) if P[0] in GULF else np.nan; d["side"] = np.sign(at(d["angle"])) == np.sign(d["shown"])
         ax.set_facecolor(BACK); [ax.spines[s].set_visible(False) for s in ax.spines]; ax.tick_params(colors=SOFT, length=0, labelbottom=P[0] in ("S9 moved", "PHR B", "Wake")); ax.axhline(0, color=LINE, lw=1.2); at_10 = [np.degrees(np.arcsin(x * .75 / 10)) for x in (2.4, 3.8)]
         if P != ROCK: ax.axvspan(*at_10, color=BAND, lw=0, zorder=0)
-        a = np.arange(2, 88.1, .25); y = loose(a, r, n).real; ax.plot(a, squeeze(y), color=BLUE, lw=2.6, alpha=.85); ax.text(*((86.5, squeeze(y[-1]) - .045) if P[0] in GULF else (6.5, -.8)), "mud" if P[0] in GULF else "the firmest mud, S9", color=BLUE, fontweight="bold", ha="right" if P[0] in GULF else "left", va="top" if P[0] in GULF else "center")
+        a = np.arange(2, 88.1, .25); y = loose(a, r, n).real; ax.plot(a, squeeze(y), color=BLUE, lw=2.6, alpha=.85); ax.text(*((86.5, squeeze(y[-1]) - .045) if P[0] in GULF else (6.5, -.8)), "mud" if P[0] in GULF else f"the firmest mud, {firm}", color=BLUE, fontweight="bold", ha="right" if P[0] in GULF else "left", va="top" if P[0] in GULF else "center")
         for g, kw in ((("in between", "few minutes"), dict(marker="o", mfc=PALE, mec=BACK, mew=.6, ms=6.5)), (("the whale", "perhaps the whale"), dict(marker="o", mfc="none", mec=SOFT, mew=1.3, ms=7.5)), (("on the line",), dict(marker="o", mfc=INK, mec=BACK, mew=.8, ms=7.5, alpha=.82)), (("off the line",), dict(marker="D", mfc=ORANGE, mec=BACK, mew=.8, ms=8.5))):
             q = [d for d in Q if d["group"] in g and d["shown"] == d["shown"]]; ax.plot([d["angle"] for d in q], squeeze(np.array([d["shown"] for d in q])), ls="none", **kw)
         N = {g: sum(d["group"] == g and d["shown"] == d["shown"] for d in Q) for g in GROUPS}; ax.set_title({ROCK: "Pearl and Hermes B, Saipan, Kona", MIXED: "Wake, Pearl and Hermes A, Kauai, Tinian"}.get(P, f"Gulf, {P[0]}"), loc="left", fontsize=13, fontweight="bold", color=INK, pad=25)
