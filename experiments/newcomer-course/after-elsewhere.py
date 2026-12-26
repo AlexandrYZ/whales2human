@@ -1,0 +1,86 @@
+"""Later looks at the test of plan-elsewhere.md. No vote.
+
+    python3 after-elsewhere.py angles              does the likeness fall with the angle as the geometry alone would make it?
+    python3 after-elsewhere.py truth TRACKS.pkl    Blake Escarpment 2018-2019: the same whales in the tracks with echoes and depth (from ../adeon/scan.py)"""
+import collections
+import sys
+from multiprocessing import Pool
+
+import numpy as np
+
+import elsewhere as e
+
+EDGES = [(12, 25), (25, 40), (40, 90), (90, 181), (40, 181)]
+
+
+def ratio(C, lo, hi):
+    a = b = 0
+    for c in C:
+        for h in c[3]:
+            if lo <= abs(e.turn(h[3])) < hi:
+                x = h[0] * e.z(c[2]) * e.z(h[1:3]) / len(c[3]) ** 0.5
+                a, b = a + x, b + abs(x)
+    return a / b if b else np.nan
+
+
+def job(a):
+    C, u, seed, common, errors = a
+    M = e.made(C, u, np.random.default_rng(seed), common, errors)
+    return [ratio(M, *q) for q in EDGES]
+
+
+def angles():
+    here = lambda names: [e.HERE.parent / f"{x}.csv.gz" for x in names]
+    B = e.load([e.HERE / "blake-bearings.csv.gz"])
+    errors = [d[1] for c in e.cases(B) for d in (c[2], *(h[1:3] for h in c[3]))]
+    print("likeness by the angle between newcomer and hunter. Made: whales with a common velocity in 0.25 of 0.65 m2/s2, mean and spread of 300 trials")
+    with Pool(4) as pool:
+        for name, R in (("Blake Escarpment 2018-2019", B), ("the test", e.load(here(e.INSIDE + e.SOUTH))), ("Northeast Channel", e.load(here(e.ENTRANCE)))):
+            C = e.cases(R)
+            u = e.encounters(C, R)
+            X = np.array(pool.map(job, [(C, u, s, 0.25, errors) for s in range(300)]))
+            for (lo, hi), m, d in zip(EDGES, np.nanmean(X, 0), np.nanstd(X, 0)):
+                n = sum(lo <= abs(e.turn(h[3])) < hi for c in C for h in c[3])
+                print(f"  {name:28s} {lo:3d} to {min(hi, 180):3d} degrees: seen {ratio(C, lo, hi):+.2f}, made {m:+.2f} +- {d:.2f}, {n} pairs", flush=True)
+
+
+def truth(path):
+    sys.path[:0] = [str(e.HERE.parent / "adeon"), str(e.HERE.parent / "newcomer-depth")]
+    import heading
+    from newcomer import steps, way_down
+    Q = {round(q["hour"], 2): q for q in heading.read(path)}
+    B = e.load([e.HERE / "blake-bearings.csv.gz"])
+    C = [(hour, W, i) for site, hour, W in B for i in range(len(W)) if any(c[2] == e.drift(W[i]) for c in e.cases([(site, hour, W)]))]
+    away = lambda w, v, off: np.median(e.turn(v[:, 1] - off - np.interp(v[:, 0], w["t"], np.degrees(np.unwrap(np.radians(w["az"]))))))
+    D = np.array([away(w, v, 0) for hour, W, _ in C if round(hour, 2) in Q for w in Q[round(hour, 2)]["whales"] for v in W if ((v[:, 0] > w["t"][0]) & (v[:, 0] < w["t"][-1])).sum() >= 4])
+    n, edge = np.histogram(D, np.arange(-180, 181, 3))
+    off = np.median(D[abs(e.turn(D - edge[n.argmax()] - 1.5)) < 4])
+    print(f"{len(C)} newcomers by bearings alone. The two sets of bearings differ by {off:+.1f} degrees: {n.max()} pairs in that step of 3 degrees, {np.median(n):.0f} in the middle one")
+
+    def match(q, v):
+        d = [(abs(away(w, v[m], off)), j) for j, w in enumerate(q["whales"]) for m in [(v[:, 0] > w["t"][0] - 30) & (v[:, 0] < w["t"][-1] + 30)] if m.sum() >= 3]
+        return min(d)[1] if d and min(d)[0] < 4 else None
+
+    every = [match(Q[round(h, 2)], w) is not None for _, h, W in B if round(h, 2) in Q for w in W if len(w) >= e.LEAST]
+    print(f"  of all {len(every)} whales with four windows {np.mean(every):.0%} are in the tracks with echoes")
+    K = collections.Counter()
+    for hour, W, i in C:
+        q, w = Q.get(round(hour, 2)), W[i]
+        a = match(q, w) if q else None
+        if a is None:
+            K["not in the tracks with echoes"] += 1
+            continue
+        x = q["whales"][a]
+        J = [match(q, v) for j, v in enumerate(W) if j != i and v[0, 0] < w[0, 0] and v[-1, 0] >= w[0, 0] + e.STAYS and abs(e.turn(np.interp(w[0, 0], v[:, 0], v[:, 1]) - w[0, 1])) >= e.APART]
+        T, Z = steps(x)
+        K["in both"] += 1
+        K["  one of its hunters is the same whale there"] += a in J
+        K["  begins there too, 90 s earlier at most"] += x["t"][0] > w[0, 0] - 90
+        K["  heard there for longer"] += x["t"][0] <= w[0, 0] - 90
+        K["  begins there with a steady way down"] += len(T) > 3 and way_down(T, Z)[0] > 0
+    for k, v in K.items():
+        print(f"  {v:4d} {k}")
+
+
+if __name__ == "__main__":
+    angles() if sys.argv[1] == "angles" else truth(sys.argv[2])

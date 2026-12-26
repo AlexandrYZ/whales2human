@@ -44,3 +44,7 @@ As in [far.py](../adeon/far.py): a whale that is carried or swims with a common 
 ## What it cannot say
 
 A current, a slope, food and a plan made at the surface would each do the same. A recorder that slowly turns would do it too for whales on the same side.
+
+## Outcome, added after the score
+
+**HOLDS:** +0.33 (0.12 to 0.53), p .002 ([output](test-elsewhere.txt), [page](../../discoveries/newcomer-course.md#at-ten-other-places)). Hunters 40 degrees away or more give +0.04 (-0.36 to 0.46), where made-up whales give +0.24 ± 0.15 ([later looks](after-elsewhere.txt)). At Blake Escarpment 13 of the 37 "newcomers" that can be looked up in the tracks with echoes had been clicking for longer. So this is a test of whales newly heard, not of whales that begin.

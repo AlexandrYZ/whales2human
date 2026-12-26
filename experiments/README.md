@@ -41730,6 +41730,18 @@ python3 join.py worlds
 python3 after-join.py
 ```
 
+**At ten other places?** [Third plan](newcomer-course/plan-elsewhere.md), from our tables of bearings in `aeon` and `adeon` and [one of Blake Escarpment](newcomer-course/blake-bearings.csv.gz):
+
+```sh
+python3 elsewhere.py test
+python3 elsewhere.py explore
+python3 elsewhere.py count
+python3 elsewhere.py worlds
+python3 after-elsewhere.py angles
+```
+
+Expect `THE TEST` with +0.33 (+0.12 to +0.53), p 0.0020, and `HOLDS`, one minute ([output](newcomer-course/test-elsewhere.txt)). `explore` is Blake Escarpment, where the settings were chosen ([output](newcomer-course/explore-elsewhere.txt)), then the [counts](newcomer-course/count-elsewhere.txt) and [made-up whales](newcomer-course/worlds-elsewhere.txt). `angles` came after the score. `python3 after-elsewhere.py truth ble384.pkl` needs the tracks of [`adeon/scan.py`](adeon/scan.py) ([output of both](newcomer-course/after-elsewhere.txt)).
+
 Expect -0.06 m/s (-0.23 to +0.08) to the middle of the hunters, -0.07 (-0.25 to +0.08) to the nearest one, and `GOING TO THE HUNTERS AT 0.30 m/s OR MORE IS RULED OUT` ([output](newcomer-course/test-join.txt)). The others make [explore-join.txt](newcomer-course/explore-join.txt), [count-join.txt](newcomer-course/count-join.txt), [worlds-join.txt](newcomer-course/worlds-join.txt) and, after the score, [after-join.txt](newcomer-course/after-join.txt).
 
 [`whales.csv`](newcomer-course/whales.csv) has one row for each newcomer and for each window of two minutes of a hunter before the newcomer's first click: speeds along and across the line of sight with their errors, bearing, distance, depth. `python3 newcomer_course.py table OUT.csv TRACKS.pkl` makes it, and `python3 after.py table TRACKS.pkl` makes [`context.csv`](newcomer-course/context.csv), from the tracks of [`adeon/scan.py`](adeon/scan.py) after `echo_check.py`, for the lander that tilted with the verticals of [#2968](https://github.com/DenisSergeevitch/whales2human/pull/2968).

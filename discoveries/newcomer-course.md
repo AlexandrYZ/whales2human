@@ -6,9 +6,11 @@ Sperm whales that hunt at the same time [tend to swim the same way](shared-cours
 
 **And they do not swim to the hunters.** The clicks of a hunting whale tell others where it hunts. If newcomers used that to find food they would head for it. In a [second planned test](#nor-do-they-go-to-the-hunters) they do not: -0.06 m/s towards the hunters (-0.23 to 0.08), beside a speed of about 1 m/s.
 
+**At ten other places** the recorders tell only the direction of a whale. There a whale that is first heard later in a recording also moves the way of those heard before it: a [third planned test](#at-ten-other-places) gives a likeness of **+0.33 (0.12 to 0.53)**, p .002. Such a whale need not have just begun to click, so of the start of a dive this says nothing.
+
 This does not show that they listen. Whales of one group may have agreed on the way at the surface, or an hour before.
 
-T-3175 · owner @abarsegov, with a Claude Code agent ([#3175](https://github.com/DenisSergeevitch/whales2human/pull/3175)). [Plan](../experiments/newcomer-course/plan.md) public as `31ee1a024ee`, scored once a few seconds later, [second plan](../experiments/newcomer-course/plan-join.md) as `9ca122c2597`, the same way. So the order rests on our own time stamps. The recordings are known, and so was the common course in them. Newcomers alone had not been looked at in the seasons of the test. @sergey-nechaev, with Claude Code, [asked both questions again](https://github.com/DenisSergeevitch/whales2human/pull/3175#issuecomment-8083433170) of another author's tables: [the same answers](#another-authors-tables).
+T-3175 · owner @abarsegov, with a Claude Code agent ([#3175](https://github.com/DenisSergeevitch/whales2human/pull/3175)). [Plan](../experiments/newcomer-course/plan.md) public as `31ee1a024ee`, scored once a few seconds later, [second plan](../experiments/newcomer-course/plan-join.md) as `9ca122c2597` and [third](../experiments/newcomer-course/plan-elsewhere.md) as `706d595c079`, the same way. So the order rests on our own time stamps. The recordings are known, and so was the common course in them. Newcomers alone had not been looked at in the seasons of the test. @sergey-nechaev, with Claude Code, [asked both questions again](https://github.com/DenisSergeevitch/whales2human/pull/3175#issuecomment-8083433170) of another author's tables: [the same answers](#another-authors-tables).
 
 ![Left: velocities of 73 whales that have just begun to click, turned so that the whales that hunt already swim up. Most dots lie in the upper half. Right: slopes with intervals for the season of the plan, the test and four later checks, all clear of what hunters turned at random give.](../experiments/newcomer-course/newcomer-course.png)
 
@@ -48,6 +50,25 @@ After the score, without a vote ([program](../experiments/newcomer-course/after.
 **Whole encounters** became a question when @sergey-nechaev [showed](https://github.com/DenisSergeevitch/whales2human/pull/3166#issuecomment-8082752958) that 10 and 11 September 2018 are one, and that one of our other tests depends on it. Here both rules stand with one random turn for each run of dates, p .0001 each. But hunters 200 m deeper were heard on so few occasions that the second rule rests on the worth of 2.5 equal encounters ([output](../experiments/newcomer-course/encounters.txt)).
 
 An [older look](shared-course.md#what-could-explain-it-without-whales-attending-to-each-other) had found no common velocity among whales that were both above 300 m in 2019-2020, and a strong one in 2017-2018. Here shallow newcomers are compared with hunters, most of them deeper. In 2019-2020 alone that gives +0.99 (0.65 to 1.31).
+
+## At ten other places
+
+Nearly all of the above comes from Blake Escarpment. So we asked the same of five deployments inside the Gulf of Maine and of recorders at Virginia canyons, Hatteras, Jacksonville and Charleston Bump. All tables were published for older tests. They have bearings and no distances. A **new whale** here is one first heard 150 s or later in a recording, and the others are those heard in the four and a half minutes before it, 12 degrees away or more. Two whales that swim the same way turn round the recorder in the same sense, or in the opposite one if they are on opposite sides. +1 is always so, 0 no relation.
+
+[Plan](../experiments/newcomer-course/plan-elsewhere.md) public as `706d595c079`, scored once. This time the unit is a whole encounter. The rule asked for a score above 0 with p below .025.
+
+| | Likeness | p | New whales, encounters |
+| --- | ---: | ---: | ---: |
+| **The test, ten places** | **+0.33 (0.12 to 0.53)** | **.002, HOLDS** | 154 in 67 |
+| Gulf of Maine alone | +0.41 (0.13 to 0.63) | .007 | 83 in 30 |
+| Virginia to Charleston Bump alone | +0.25 (-0.05 to 0.58) | .055 | 71 in 37 |
+| Blake Escarpment 2018-2019, same method, used for the plan | +0.34 (0.13 to 0.50) | .007 | 164 in 21 |
+| No vote: Northeast Channel, where a strong tide turns all whales alike | +0.19 (0.01 to 0.34) | .030 | 229 in 47 |
+
+- **Looked at in other ways** ([output](../experiments/newcomer-course/test-elsewhere.txt)): others from other encounters in their place +0.01. A new encounter after 6, 48 or 72 hours: p .002 or less each. Without the heaviest encounter +0.31. Only the new whale's first 150 s +0.38.
+- **It is a new whale to the recorder, not surely one that begins.** At Blake Escarpment, where we can look the same whales up in the tracks with echoes, 37 of 164 are found. 24 begin there too, 13 had been clicking for longer, and only 6 begin with a steady way down. None was one of its own hunters counted twice ([output](../experiments/newcomer-course/after-elsewhere.txt)).
+- **Whales far apart are not shown.** For others 40 degrees away and more the likeness is +0.04 (-0.36 to 0.46). Geometry alone makes it fall: whales with a common velocity as at Blake Escarpment would give +0.24 ± 0.15 there. So this is no contradiction, and no support.
+- Jacksonville has five new whales, all against the others.
 
 ## Another author's tables
 
@@ -102,7 +123,7 @@ The newcomer's velocity is explained by two things at once: the common way, and 
 
 - **Listening, following or a signal.** See above.
 - **That no whale ever joins another.** Slower than 0.30 m/s, later in the dive, or at the surface before we hear it, whales may go to each other. If a few do and most do not, the mean hides them.
-- **Other places.** 116 of the 120 newcomers of the test are from Blake Escarpment, as are all of 2018-2019. 30 are from one day, 10 September 2018, and 9 to 11 September are one encounter.
+- **The start of the dive at other places.** 116 of the 120 newcomers of the first test are from Blake Escarpment, as are all of 2018-2019. The [other places](#at-ten-other-places) have new whales, but not surely ones that begin to dive. 30 are from one day, 10 September 2018, and 9 to 11 September are one encounter.
 - **The surface.** We hear a whale only when it clicks, in the middle at 276 m in these first minutes. What it did above we do not know.
 - **A forecast in use.** Who counts as a newcomer or a hunter is decided a little later: a newcomer by a minute of steady descent, a hunter by being heard for 30 s beside it, so that the two are surely two whales. The velocity of the hunters uses nothing after the first click.
 
