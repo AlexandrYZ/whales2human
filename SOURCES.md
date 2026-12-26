@@ -7973,6 +7973,18 @@ proportions by file after matching click counts. Same source ID as
 [#782](https://github.com/DenisSergeevitch/whales2human/pull/782).
 No raw rows or coordinates are distributed.
 
+**Known duplicate rows (`BAL`):** `data_MedSpermWhales_AnalysedCodas.csv`
+contains 19 exact-duplicate Balearic rows (same date, click count, and every
+ICI): codas `121–134` repeated as `135–148` on `2004-07-31` (14 rows,
+previously noted in [T-44](discoveries/balearic-pace.md) / [#44](https://github.com/DenisSergeevitch/whales2human/pull/44)
+and audited in [T-2244](experiments/discovery-numbers/README.md) / [#2244](https://github.com/DenisSergeevitch/whales2human/pull/2244)),
+plus 5 additional exact-interval Balearic pairs (`269/278` and `270/279` on
+`2004-08-01`; `947/1030`, `953/1034`, and `1006/1035` on `2005-07-19`), as
+well as 7 non-zero `<= 0.15 ms` pairs (including `3087–3089` / `3090–3092` on
+`2021-06-08`). Documented in [T-3183](theories/current/near-collision-cross-ocean.md)
+([#3183](https://github.com/DenisSergeevitch/whales2human/pull/3183)); future
+analyses of `S782M` should deduplicate exact-equal rows.
+
 [T-2168](theories/current/med-asymmetry.md) recounts the paper's one-way
 sharing of identity codas with linked social units counted once. Reuses the
 source ID in [#782](https://github.com/DenisSergeevitch/whales2human/pull/782).

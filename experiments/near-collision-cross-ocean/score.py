@@ -131,6 +131,7 @@ def load_s782m(path: Path) -> tuple[list[dict[str, Any]], Counter[str], int]:
 
             rows.append({
                 "idx": idx,
+                "codanum": (row.get("codanum") or "").strip(),
                 "date": iso_date,
                 "codatype": codatype,
                 "loc": (row.get("loc") or "").strip(),
@@ -479,6 +480,174 @@ def precision_summary(rows: list[dict[str, Any]]) -> dict[str, int]:
     return {str(k): c[k] for k in sorted(c)}
 
 
+def audit_s782m_duplicates(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Post-hoc (added after scoring) inventory of exact and <=0.25 ms same-date duplicates in S782M."""
+    by_date_vec: dict[tuple[Any, ...], list[dict[str, Any]]] = defaultdict(list)
+    for r in rows:
+        by_date_vec[(r["date"], r["nclicks"], tuple(r["gaps"]))].append(r)
+
+    exact_by_date: Counter[str] = Counter()
+    exact_locs: Counter[str] = Counter()
+    exact_pairs: list[dict[str, Any]] = []
+    exact_extra_rows = 0
+    for key in sorted(by_date_vec):
+        grp = sorted(by_date_vec[key], key=lambda x: x["idx"])
+        if len(grp) > 1:
+            extra = len(grp) - 1
+            exact_extra_rows += extra
+            exact_by_date[grp[0]["date"]] += extra
+            for r in grp[1:]:
+                exact_locs[r["loc"]] += 1
+            exact_pairs.append({
+                "date": grp[0]["date"],
+                "loc": grp[0]["loc"],
+                "codatype": grp[0]["codatype"],
+                "nclicks": grp[0]["nclicks"],
+                "codanums": [r["codanum"] for r in grp],
+            })
+
+    by_date_nc: dict[tuple[str, int], list[dict[str, Any]]] = defaultdict(list)
+    for r in rows:
+        by_date_nc[(r["date"], r["nclicks"])].append(r)
+
+    eps_015 = Decimal("0.00015")
+    eps_025 = Decimal("0.00025")
+    near_015_pairs: list[dict[str, Any]] = []
+    near_025_pairs: list[dict[str, Any]] = []
+    for key in sorted(by_date_nc):
+        grp = sorted(by_date_nc[key], key=lambda x: x["idx"])
+        for i in range(len(grp)):
+            vi = grp[i]["gaps"]
+            for j in range(i + 1, len(grp)):
+                vj = grp[j]["gaps"]
+                md = max(abs(a - b) for a, b in zip(vi, vj))
+                if Decimal(0) < md <= eps_025:
+                    entry = {
+                        "date": grp[i]["date"],
+                        "loc": grp[i]["loc"],
+                        "codatype": grp[i]["codatype"],
+                        "nclicks": grp[i]["nclicks"],
+                        "codanums": [grp[i]["codanum"], grp[j]["codanum"]],
+                        "max_diff_ms": round(float(md * Decimal("1000")), 4),
+                    }
+                    near_025_pairs.append(entry)
+                    if md <= eps_015:
+                        near_015_pairs.append(entry)
+
+    return {
+        "exact_duplicate_rows": exact_extra_rows,
+        "exact_duplicate_groups": len(exact_pairs),
+        "all_exact_duplicates_balearic": set(exact_locs.keys()) == {"BAL"},
+        "exact_duplicates_by_loc": dict(sorted(exact_locs.items())),
+        "exact_duplicates_by_date": dict(sorted(exact_by_date.items())),
+        "exact_duplicate_pairs": exact_pairs,
+        "nonzero_within_0.15ms_pairs_count": len(near_015_pairs),
+        "nonzero_within_0.25ms_pairs_count": len(near_025_pairs),
+        "nonzero_within_0.25ms_pairs": near_025_pairs,
+    }
+
+
+def dedup_within_panel_date(
+    rows: list[dict[str, Any]],
+    key_fn: Callable[[dict[str, Any]], tuple[Any, ...]],
+    eps: Decimal,
+) -> tuple[list[dict[str, Any]], int]:
+    """Post-hoc (added after scoring) greedy deduplication within each (date, panel_key) in file order."""
+    buckets: dict[tuple[Any, ...], list[dict[str, Any]]] = defaultdict(list)
+    for r in rows:
+        buckets[(r["date"], key_fn(r))].append(r)
+
+    kept: list[dict[str, Any]] = []
+    removed = 0
+    for bkey in sorted(buckets):
+        grp = sorted(buckets[bkey], key=lambda x: x["idx"])
+        chosen: list[dict[str, Any]] = []
+        for r in grp:
+            if any(all(abs(a - b) <= eps for a, b in zip(r["gaps"], c["gaps"])) for c in chosen):
+                removed += 1
+            else:
+                chosen.append(r)
+        kept.extend(chosen)
+    kept.sort(key=lambda x: x["idx"])
+    return kept, removed
+
+
+def compute_distance_profile(
+    rows: list[dict[str, Any]],
+    key_fn: Callable[[dict[str, Any]], tuple[Any, ...]],
+    thresholds_ms: list[str],
+) -> dict[str, Any]:
+    """Post-hoc (added after scoring) multi-threshold L-infinity distance profile without duration bin."""
+    thresh_sec = [(t, Decimal(t) / Decimal("1000")) for t in thresholds_ms]
+    max_tol = thresh_sec[-1][1]
+
+    groups: dict[tuple[Any, ...], list[dict[str, Any]]] = defaultdict(list)
+    for r in rows:
+        groups[key_fn(r)].append(r)
+
+    obs: dict[str, int] = {t: 0 for t in thresholds_ms}
+    exp: dict[str, float] = {t: 0.0 for t in thresholds_ms}
+    eligible_panels = 0
+    eligible_pairs = 0
+    retained_rows = 0
+
+    for key in sorted(groups):
+        vals = groups[key]
+        counts = Counter(r["date"] for r in vals)
+        if len(counts) < 2 or not any(c >= 2 for c in counts.values()):
+            continue
+        eligible_panels += 1
+        retained_rows += len(vals)
+        n = len(vals)
+        eligible_pairs += sum(c * (c - 1) // 2 for c in counts.values())
+        q = sum(c * (c - 1) for c in counts.values()) / (n * (n - 1))
+
+        k = len(vals[0]["gaps"])
+        dim = max(
+            range(k),
+            key=lambda p: max(r["gaps"][p] for r in vals) - min(r["gaps"][p] for r in vals),
+        )
+        order = sorted(range(n), key=lambda i: (vals[i]["gaps"][dim], i))
+        cand_panel: dict[str, int] = {t: 0 for t in thresholds_ms}
+        for at, i in enumerate(order):
+            vi = vals[i]["gaps"]
+            vi_dim = vi[dim]
+            di = vals[i]["date"]
+            for nxt in range(at + 1, n):
+                j = order[nxt]
+                vj = vals[j]["gaps"]
+                if vj[dim] - vi_dim > max_tol:
+                    break
+                md = max(abs(a - b) for a, b in zip(vi, vj))
+                if md <= max_tol:
+                    same_d = di == vals[j]["date"]
+                    for t_str, t_s in thresh_sec:
+                        if md <= t_s:
+                            cand_panel[t_str] += 1
+                            if same_d:
+                                obs[t_str] += 1
+        for t_str in thresholds_ms:
+            exp[t_str] += cand_panel[t_str] * q
+
+    profile_rows: dict[str, Any] = {}
+    for t_str in thresholds_ms:
+        e_val = exp[t_str]
+        o_val = obs[t_str]
+        profile_rows[t_str] = {
+            "observed": o_val,
+            "expected": round(e_val, 6),
+            "obs_over_exp": round(o_val / e_val, 6) if e_val > 0 else None,
+        }
+
+    return {
+        "admitted_rows": len(rows),
+        "retained_rows": retained_rows,
+        "eligible_panels": eligible_panels,
+        "eligible_pairs": eligible_pairs,
+        "thresholds": profile_rows,
+    }
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Score T8 cross-ocean near-collision replication.")
     ap.add_argument("--s782m", type=Path, required=True)
@@ -630,6 +799,50 @@ def main() -> int:
     post_hoc["S01_ALL_DATES_PLUS_UNIT"], _ = evaluate_spec("S01_ALL_DATES_PLUS_UNIT", s01_all_u, k_s01_unit, args.permutations, args.seed, True)
     post_hoc["S01_ALL_DATES_PLUS_UNIT_IDN"], _ = evaluate_spec("S01_ALL_DATES_PLUS_UNIT_IDN", s01_all_ui, k_s01_unit_idn, args.permutations, args.seed, True)
 
+    # Post-hoc duplicate & multi-threshold distance-profile audits (added after scoring)
+    dedup_specs = [
+        ("S782M_BASE", s782m_rows, k_s782m_base),
+        ("S782M_PLUS_LOC", s782m_loc_valid, k_s782m_loc),
+        ("S782M_PLUS_LOC_UNIT", s782m_loc_valid, k_s782m_loc_unit),
+        ("S01_BASE", s01_rows, k_s01_base),
+        ("S01_PLUS_UNIT_IDN", s01_idn_valid, k_s01_unit_idn),
+    ]
+    dedup_results: dict[str, dict[str, Any]] = {}
+    for mode_name, eps in (
+        ("equal_rows_once", Decimal("0")),
+        ("within_0.25ms_once", Decimal("0.00025")),
+    ):
+        mode_map: dict[str, Any] = {}
+        for sname, srows, kfn in dedup_specs:
+            kept, removed = dedup_within_panel_date(srows, kfn, eps)
+            res, _ = evaluate_spec(f"{sname}_{mode_name.upper()}", kept, kfn, args.permutations, args.seed, True)
+            res["rows_removed"] = removed
+            mode_map[sname] = res
+        dedup_results[mode_name] = mode_map
+
+    profile_thresholds = ["0.25", "1", "2", "4", "8", "16", "24"]
+    k_s782m_nobin = lambda r: (r["codatype"], r["nclicks"])
+    k_s782m_nobin_lu = lambda r: (r["codatype"], r["nclicks"], r["loc"], r["socunit"])
+    k_s01_nobin = lambda r: (r["clan"], r["codatype"], r["nclicks"])
+    k_s01_nobin_ui = lambda r: (r["clan"], r["codatype"], r["nclicks"], r["unit"], r["idn"])
+
+    distance_profile = {
+        "note": "Added after scoring. Multi-threshold L-infinity distance profile without the 10 ms duration bin; observed same-date pair counts vs exact panel-wise permutation expectation.",
+        "thresholds_ms": [float(t) if "." in t else int(t) for t in profile_thresholds],
+        "S782M_FORM_CLICKS": compute_distance_profile(s782m_rows, k_s782m_nobin, profile_thresholds),
+        "S782M_PLUS_LOC_UNIT": compute_distance_profile(s782m_loc_valid, k_s782m_nobin_lu, profile_thresholds),
+        "S01_FORM_CLICKS": compute_distance_profile(s01_rows, k_s01_nobin, profile_thresholds),
+        "S01_PLUS_UNIT_IDN": compute_distance_profile(s01_idn_valid, k_s01_nobin_ui, profile_thresholds),
+    }
+
+    posthoc_audits: dict[str, Any] = {
+        "label": "added after scoring",
+        "note": "Post-hoc duplicate-row and multi-threshold distance-profile audits added after scoring in response to scientific review; frozen primary counts are unchanged.",
+        "s782m_duplicate_inventory": audit_s782m_duplicates(s782m_rows),
+        "dedup": dedup_results,
+        "distance_profile": distance_profile,
+    }
+
     # Pre-registered verdict evaluation
     def replicates_base(res: dict[str, Any]) -> bool:
         return (
@@ -712,6 +925,7 @@ def main() -> int:
         "specs": specs,
         "matched_audits": matched,
         "post_hoc_sensitivities": post_hoc,
+        "posthoc": posthoc_audits,
         "verdict_summary": {
             "base_replications": base_rep,
             "replicated_count": n_rep,
