@@ -54803,7 +54803,7 @@ python3 -I experiments/t2018-circularity/score.py "$D/S02/pacific_coda_data.csv"
 python3 -I experiments/t2018-circularity/check.py "$D/S02/pacific_coda_data.csv"
 ```
 
-The scorer took 27 minutes on 8 busy cores (about 1.9 CPU hours) and rewrites `results.json`. The recount takes about 1.5 minutes. Expect `Gate: T-2018's published numbers reproduced`, then passes A 1/1, B 20/20, C 20/20, D 20/20, E 0/1, F 0/20, and from the recount `CHECK PASS: 82 of 82 runs recounted the same`. Fixed seeds, no manual step.
+The scorer rewrites `results.json`. Its arms A to F took 27 minutes on 8 busy cores (about 1.9 CPU hours). Arms G and H, added after scoring, come on top. The recount takes a few minutes. Expect `Gate: T-2018's published numbers reproduced`, then passes A 1/1, B 20/20, C 20/20, D 20/20, E 0/1, F 0/20, G 20/20, H 20/20, and from the recount 2,628 unchanged codas for C in the first run, 0 for D, and `CHECK PASS: 122 of 122 runs recounted the same`. Fixed seeds, no manual step.
 
 ## S01/S06 audit and NTP rangefinder
 

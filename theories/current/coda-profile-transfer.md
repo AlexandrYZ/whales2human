@@ -64,7 +64,7 @@ independently of the scored intervals, or an independent form coding, and
 caller-level grouping.
 
 2026-12-26: labels from random centroids [also pass this test](t2018-circularity.md)
-in 20 of 20 runs, so the rival above stays open.
+in 20 of 20 runs in each of three distance spaces, so the rival above stays open.
 
 Data: Hersh et al. [S02](../../SOURCES.md#s02-pacific-codas), Pacific v2,
 SHA-256 `96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf`.
