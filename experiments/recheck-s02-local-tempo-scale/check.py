@@ -208,12 +208,11 @@ def reconstruct(eligible, panels, campaigns, retaining):
                             n_primary += 1
                     if len(early[target]) >= 4 and len(late[target]) >= 4:
                         n_split += 1
-                        if not retaining:
-                            targets = (
-                                early[target][::2], late[target][::2],
-                                early[target][1::2], late[target][1::2],
-                            )
-                            split[pair, block, target, target] = fit(targets, False)
+                        targets = (
+                            early[target][::2], late[target][::2],
+                            early[target][1::2], late[target][1::2],
+                        )
+                        split[pair, block, target, target] = fit(targets, False)
                 inventory[pair] = (block, len(shared), len(eligible_types), n_primary, n_split)
     return primary, split, rounded, inventory, duplicates
 
@@ -329,7 +328,7 @@ def main():
     args = parser.parse_args()
     eligible, contexts, campaigns, excluded = load(args.input)
     primary, calibration, rounded, inventory, equal = reconstruct(eligible, contexts, campaigns, False)
-    retained, *_ = reconstruct(eligible, contexts, campaigns, True)
+    retained, retained_calibration, *_ = reconstruct(eligible, contexts, campaigns, True)
     excluded["equal_vectors"] = equal
     overlap = {key[0] for key in primary}
     panels = {
@@ -338,6 +337,7 @@ def main():
         "calibration_overlap": {key: row for key, row in calibration.items() if key[0] in overlap},
         "calibration_additional": {key: row for key, row in calibration.items() if key[0] not in overlap},
         "retained_equal": retained,
+        "retained_equal_calibration": retained_calibration,
         "rounded": rounded,
     }
     analysis = {name: recount(values) for name, values in panels.items()}

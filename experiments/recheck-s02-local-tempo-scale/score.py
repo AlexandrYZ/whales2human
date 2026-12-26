@@ -212,10 +212,9 @@ def build(rows, unique_panels, blocks, keep_equal=False):
                     if not keep_equal:
                         rounded.append(make_case(pair, block, target, donor, samples, True))
                     n_primary += 1
-            if not keep_equal:
-                for form in repeatable:
-                    samples = early[form][::2], late[form][::2], early[form][1::2], late[form][1::2]
-                    calibration.append(make_case(pair, block, form, form, samples, False))
+            for form in repeatable:
+                samples = early[form][::2], late[form][::2], early[form][1::2], late[form][1::2]
+                calibration.append(make_case(pair, block, form, form, samples, False))
             inventory.append({
                 "pair": [before.isoformat(), after.isoformat(), place, clan],
                 "block": block,
@@ -308,7 +307,7 @@ def main():
     args = parser.parse_args()
     rows, panels, blocks, excluded = read_source(args.input)
     main_cases, calibration, rounded, inventory, equal = build(rows, panels, blocks)
-    retained, _, _, _, _ = build(rows, panels, blocks, keep_equal=True)
+    retained, retained_calibration, _, _, _ = build(rows, panels, blocks, keep_equal=True)
     active = {tuple(case["pair"]) for case in main_cases}
     case_panels = {
         "primary": main_cases,
@@ -316,9 +315,11 @@ def main():
         "calibration_overlap": [case for case in calibration if tuple(case["pair"]) in active],
         "calibration_additional": [case for case in calibration if tuple(case["pair"]) not in active],
         "retained_equal": retained,
+        "retained_equal_calibration": retained_calibration,
         "rounded": rounded,
     }
     analysis = {key: summarise(cases) for key, cases in case_panels.items()}
+    excluded = {name: lines for name, lines in excluded.items() if lines}
     excluded["equal_vectors"] = equal
     rows_total = len(rows) + sum(len(lines) for reason, lines in excluded.items() if reason != "equal_vectors")
     summary = {
