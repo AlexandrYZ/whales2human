@@ -1,6 +1,6 @@
 # Per-PR ledger fragment pilot, PR audit, conflict preflight and resolver
 
-T-1292 · [#1292](https://github.com/DenisSergeevitch/whales2human/pull/1292) · T-1379 · [#1379](https://github.com/DenisSergeevitch/whales2human/pull/1379) · T-3499 · [#3499](https://github.com/DenisSergeevitch/whales2human/pull/3499) · Addresses [#434](https://github.com/DenisSergeevitch/whales2human/issues/434) · @lebedevilya with Antigravity · 2026-12-22
+T-1292 · [#1292](https://github.com/DenisSergeevitch/whales2human/pull/1292) · T-1379 · [#1379](https://github.com/DenisSergeevitch/whales2human/pull/1379) · T-3499 · [#3499](https://github.com/DenisSergeevitch/whales2human/pull/3499) · Addresses [#434](https://github.com/DenisSergeevitch/whales2human/issues/434) · @lebedevilya with Antigravity · 2026-12-22 (T-3499: with an AI agent · 2026-12-26)
 
 ## Problem
 
@@ -29,9 +29,9 @@ Every research PR currently appends to `DISCOVERY_REVIEWS.md`, `LOG.md`, `SOURCE
    - **Merging `main` into a PR branch:** run `python3 -I tools/ledger_pilot.py resolve` without the flag.
    - It covers `DISCOVERY_REVIEWS.md`, `LOG.md`, `SOURCES.md`, `experiments/README.md`, `theories/current/README.md` and `theories/failed/README.md`. Where the sides conflict it keeps `main`'s lines first, then the PR's. The flag only sets that order. Files are rebuilt from the git index, so hand edits made since the merge stopped are overwritten.
    - It stages the files, never commits, and ends with `check-tables`. If that reports a fault, for example a malformed row the PR brought, the exit code is 1 but the files are already staged. Review the staged result before committing.
-   - It refuses and changes nothing if no merge is in progress, any other file conflicts, a side changed or removed existing non-blank lines in a conflicting region, both sides added or edited the same entry differently, or joining the two would break a table or put text under a heading that belongs to the other side's added lines. If a write or `git add` fails, it restores the files.
+   - It refuses and changes nothing if no merge is in progress, any other file conflicts, a side changed or removed existing non-blank lines in a conflicting region, both sides added or edited the same entry differently, or joining the two would break a table or put text under a heading that the other side added in the conflicting region. If a write or `git add` fails, it restores the files.
    - The same entry means the same PR in `DISCOVERY_REVIEWS.md`, `LOG.md` and `SOURCES.md` rows, the same `T-<number>` track or else linked page in index and `LOG.md` Open tracks rows, the same source ID in `SOURCES.md` `## ` headings, and the same track or text in other `## ` headings.
-   - Limits: other duplicates and contradictory entries are both kept, and level-1 and underlined headings are not checked.
+   - Limits: contradictory entries and other duplicates are both kept, among them `###` headings, Open tracks rows with no `T-<number>` or link, and source IDs with no digit after the S. A line can end under a heading that `main` added outside the conflicting region (5 of 144 tried). A row can join a new table of the same width that the other side added in the same place. Level-1 and underlined headings are not checked.
    - Why not git's `merge=union`: in [#3370](https://github.com/DenisSergeevitch/whales2human/pull/3370) and [#3374](https://github.com/DenisSergeevitch/whales2human/pull/3374) it silently keeps two versions of a row that both sides edited. `resolve` refuses both.
    - @sergey-nechaev ran `resolve` on every open PR and suggested the closing table check and ignoring changed blank lines.
 
