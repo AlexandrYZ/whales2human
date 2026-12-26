@@ -1,0 +1,98 @@
+# Plan: who clicks every 1.5 to 2 seconds at Virginia Canyons?
+
+27 December 2026 · @codeproger with Claude Code (Claude Opus 5.6) · stage `SENDER` (who makes the sound) · asked by [T-3642](https://github.com/DenisSergeevitch/whales2human/pull/3642) ·
+written before the sound of any slow train at Virginia Canyons was opened for this question, and before its click tables were counted
+
+## The question
+
+T-3642 asked whether the whales around it foretell where a hunting whale goes next. 38 of its 1,344 forecasts contain a train of clicks that ticks every 1.5 to 2 s, 30 of them at Virginia Canyons.
+Without them the slope falls from +0.23 to +0.10. Hunting sperm whales mostly click every 0.4 to 1.2 s. **Are these trains sperm whales, other animals or a machine?**
+
+An answer decides whether such trains belong in a table of hunting sperm whales, here and in the other studies on the [T-2986](../../tools/whale-minutes.md) tables. It says nothing about meaning or about listeners. This is an exploratory study of who the sender is.
+
+**Closest result.** On 26 December @abarsegov with OpenAI Codex posted [two checks of these trains](https://github.com/DenisSergeevitch/whales2human/pull/3642#issuecomment-8104456340) from the click tables: no listed click halfway between the slow ones (4 of 1,542 gaps), and no train of 39 keeps one precise clock.
+They name what is missing: the sound before click detection, next to an ordinary train of the same recorder. That is this study. It shares their recordings and dates. **The observation that separates the explanations is the row of pulses inside a click**, which among the animals here only sperm whales make.
+
+## What we knew before writing this
+
+- The list `odd-trains.csv` of T-3642: recordings, bearings and intervals. Most are from March to June, often two slow trains at once.
+- From the review of T-3642, three examples: centre of the spectrum 2.2 to 2.7 kHz, arriving 6 to 16° from the horizon, no copies of each other at a fixed delay.
+- Both checks of @abarsegov. We do not repeat them.
+- [T-1978](../adeon/length-after.txt): 75 whales at Virginia Canyons with clear pulses 3.6 to 5.2 ms apart. [T-3170](../../discoveries/coda-makers.md): something there also makes rows of clicks that slow down, maker unknown.
+- Gordon et al. 1992 ([report](https://dxcprod.doc.govt.nz/globalassets/documents/science-and-technical/sr52a.pdf), figure 18): male sperm whales off Kaikoura have a small second group of intervals at about 1.45 to 1.9 s, with a dip near 1.4 s (read off the drawing). This makes sperm whales the likeliest answer in our eyes.
+- The echosounder on the same lander pings every 3 s in the 12 minutes of the hour in which the recorder sleeps ([BOEM 2022-047](https://espis.boem.gov/final%20reports/BOEM_2022-047.pdf), table 4, and its settings files). We found no other machine that fits 1.5 to 2 s at 2 to 8 kHz.
+- All numbers in [`results/controls.txt`](results/controls.txt), from other places.
+
+## The trains
+
+From the click tables, with the tracker of T-3642 unchanged (half minutes, a window of 5°, at least 10 clicks, steps up to 4°, clicks within 0.3 s of a louder one dropped).
+A train has at least 3 half minutes and 40 clicks, and at least half of its neighbouring intervals differ by less than a fifth. Only recordings whose clicks fit the array (`fit` 70 or more).
+
+- **Slow trains: median interval 1.5 to 2.0 s at VAC2018-510 and VAC2019-510.** All of them, not only those in the list of T-3642. Trains of 2 to 3 s are told apart and do not vote. VAC2018-506 (one recording in the list) is out: 8 kHz sound cannot show the pulses.
+- **Usual trains, for comparison:** for each slow train the two nearest in time with an interval of 0.35 to 1.4 s, same recorder, at most 30 days away, loudness within 3 dB, at least as many clicks. They are measured on as many clicks as the slow one.
+- **Trains of others:** all even trains in up to three recordings a day on days when JASCO marked pilot whales and no sperm whale (Blake Escarpment, Savannah Deep): 87 trains, 22 days.
+- **Copies:** if at least half of the clicks of a train repeat another train of the recording at one delay (up to 6 s, within 20 ms), only the louder one counts.
+
+## The measurement
+
+**Pulses.** The rule of [T-1978](../adeon/length.py) unchanged: the averaged cepstrum has a peak at 1.9 to 9 ms, 6 times higher than the scatter, on which both halves of the clicks and three of four hydrophones agree. We apply it in two bands, 1.8 to 7.4 kHz and 0.6 to 7.4 kHz, and a train is *clear* if either passes.
+
+| Controls | Clear pulses |
+| --- | ---: |
+| Slow trains, Northeast Channel | 17 of 25 |
+| Usual trains, Northeast Channel | 20 of 25 |
+| Days of sperm whales, Blake and Savannah | 19 of 39 |
+| **Days of pilot whales** | **13 of 87** |
+
+**Machine.** Neighbouring intervals differ by less than 0.5%, or the longest unbroken run keeps an even beat to 5 ms. None of 176 control trains does.
+
+**Every second click lost.** We line up the four hydrophones on the direction of the train and compare the loudest moment halfway between two clicks with those at 0.3 and 0.7 of the gap. Above 2 dB a lost click stands there. In trains from which we took out every second click this finds 49 of 50 at the Northeast Channel, and 1 of 50 in the untouched ones.
+
+## Reading, fixed now
+
+**Question 1, the only one with a verdict.** Let *s*, *u*, *o* be the shares of trains with clear pulses among slow, usual and other trains. The share of sperm whales is (*s* − *o*) / (*u* − *o*), with a 95% interval from 4,000 draws of whole days (seed 2).
+
+- lower end above 0.5: **sperm whales make most of them**
+- upper end below 0.5: **most are made by somebody else**
+- more than half are machines by the rule above: **a machine makes most of them**
+- otherwise: **undecided**, also if usual trains are no clearer than those of others in over 2.5% of the draws
+
+**Beside it, without a verdict on who it is:**
+
+2. Is the pulse spacing larger than in usual trains (larger whales)? Yes or no only if the 95% interval of the ratio leaves out 1.
+3. Were clicks lost? If more than half of the slow trains stand above 2 dB halfway, they are ordinary whales heard every second time.
+4. How many slow trains have a half minute at the usual pace (under 1.4 s), as at Kaikoura, and how many get faster?
+5. Question 1 without the day with most trains, and the highest false rate *o* at which the verdict still holds.
+
+## What could this study detect?
+
+Trains drawn from the controls, two a day, 200 draws each, the full rule ([`controls.txt`](results/controls.txt)). With 40 slow trains it reads "sperm whales" in 74% of draws if all are, "somebody else" in 100% if none is. If half of them are, it says "sperm whales" in 0% and "somebody else" in 10%.
+With 20 trains the first number is 50%. So **"undecided" is a likely outcome and would not speak against sperm whales.** We do not know the number of slow trains yet. We accept this because the sound is at hand and the outcome cannot be made better by waiting.
+
+## What can go wrong
+
+- **Same clarity assumed.** The share takes for granted that the pulses of a slow sperm whale are as easy to see as those of a usual one. At the Northeast Channel they are nearly so (68% and 80%), but who clicked there was not seen either.
+- **An echo from the surface** can look like a second pulse if the caller is shallow and far. The recorder lies at 212 m, later 257 m, where such delays reach 2 to 9 ms. At Blake it lies deeper, so days of pilot whales there may show fewer such echoes. Point 5 says how many false ones the verdict survives, and we report in how many trains both halves in time agree within 0.15 ms.
+- **Usual trains may not all be sperm whales.** Then *u* is too low and the share too high.
+- **Days of pilot whales** rest on an analyst who listened to part of the day. A sperm whale among them makes *o* too high and the share too low.
+- **No fresh dates.** Many studies used these recordings. Nobody saw the animals, so even a clear verdict is about sound.
+
+## Tried and dropped before this plan, on the controls only
+
+- One band alone: 48 to 52% of the slow northern trains instead of 68%. A band of 1 to 5 kHz: worse.
+- Asking that both halves in time agree: false ones fall to 3%, but only 24% of slow sperm whales are left.
+- The sign of the second pulse, to tell an echo from a pulse of the head: it varies in sperm whales too.
+
+## After the score
+
+The score runs once. A second program, written by another agent from this text alone, repeats the choice of trains, the pulses and the verdict. Whatever comes out goes into the pull request, also "undecided". Changes after the score are listed as such.
+
+**Data and thanks.** Sound: ADEON ([SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)) and AEON ([S-AEON](../../SOURCES.md#s-aeon-aeon-recordings)), University of New Hampshire and JASCO, kept by NOAA. Click tables: T-2986 by @lemonleks, checksums in [`inputs.csv`](inputs.csv). Days with pilot and sperm whales: JASCO ([SADEONP](../../SOURCES.md#sadeonp-adeon-hourly-marine-mammal-presence-spreadsheets-and-ctd-metadata)). Pulse rule: T-1978 by @abarsegov.
+Closed by others and left out: the files of T-1545 and the dates of [#1863](https://github.com/DenisSergeevitch/whales2human/pull/1863) ([`closed-days.csv`](closed-days.csv)). No sound is published here.
+
+```sh
+python3 experiments/virginia-ticks/ticks.py pick virginia CLICKS OUT
+python3 experiments/virginia-ticks/ticks.py sound virginia OUT SOUND
+python3 experiments/virginia-ticks/ticks.py measure virginia CLICKS OUT SOUND
+python3 experiments/virginia-ticks/ticks.py score OUT
+```
