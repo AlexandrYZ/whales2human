@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Programmatically render report.md and theories/current/coda-transition-irreversibility.md from results.json.
+"""Render report.md and theories/failed/coda-transition-irreversibility.md from results.json.
 
-Zero hand-copied numbers. Python 3.11+ standard library only.
+Numbers of this study come from results.json. Numbers of other studies are typed in and linked. Python 3.11+ standard library only.
 """
 
 from __future__ import annotations
@@ -24,38 +24,62 @@ def fpct(x: float) -> str:
     return f"{100.0 * x:.2f}%"
 
 
+CREDIT = "@lebedevilya, corrected with an AI agent"
+PAGE = "theories/failed/coda-transition-irreversibility.md"
+PULL = "https://github.com/DenisSergeevitch/whales2human/pull/"
+NAMES = {
+    "S19A_FOCAL_DEDUP": "Dominica, `S19A`",
+    "S782M_CLEAN_DEDUP": "Mediterranean, `S782M`",
+    "S782M_BAL": "`S782M`, Balearic",
+    "S782M_HEL": "`S782M`, Hellenic",
+    "S02_ALL": "Pacific, `S02`",
+}
+
+
+def f3(x: float) -> str:
+    return f"{x:.3f}"
+
+
+def fs3(x: float) -> str:
+    return f"{x:+.3f}"
+
+
+def added_table(data: dict[str, Any], names: list[str]) -> list[str]:
+    """Planned excess beside the excess with a shuffle that keeps equal types apart."""
+    added = data["added_after_scoring"]
+    planned = data["cohorts"] | {f"S02_{c}": r for c, r in data["s02_clans"].items()}
+    lines = [
+        "| Set | Jumps | Planned excess, **invalid** | New shuffle | Without the top date | Inside blocks of ten | Jumps within one click | Types over one click apart: jumps, excess, p |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
+    ]
+    for name in names:
+        t = added["tests"][name]
+        far = t["over_one_click_apart"]
+        cells = [f"{fs3(t[k]['excess_mi'])} (p {f3(t[k]['p_mi'])})" for k in ("no_equal_neighbours", "without_top_date", "blocks_of_ten")]
+        lines.append(
+            f"| {NAMES.get(name, f'`{name}`')} | {planned[name]['n_offdiag']:,} | {fs3(planned[name]['mi_null_run']['excess_mi'])} | "
+            + " | ".join(cells)
+            + f" | {100 * added['share_of_jumps_within_one_click'][name]:.0f}% | {far['n_jumps']:,}, {fs3(far['excess_mi'])}, {f3(far['p_mi'])} |"
+        )
+    return lines
+
+
 def render_report(data: dict[str, Any]) -> str:
     v = data["verdict"]
     h = data["hygiene"]
     cohorts = data["cohorts"]
     s02_clans = data["s02_clans"]
 
-    s19a = cohorts["S19A_FOCAL_DEDUP"]
-    s782m = cohorts["S782M_CLEAN_DEDUP"]
-    s01_pre = cohorts["S01_PRE2014"]
-    s02 = cohorts["S02_ALL"]
-
     lines: list[str] = [
-        "# Time-Irreversibility and Off-Diagonal Markov Structure in Sperm Whale Coda Sequences",
+        "# T-3592 · Order and direction of coda types: all numbers",
         "",
-        f"**Owner:** `@lebedevilya` · **Date:** 2026-12-26 · **Frozen plan:** `{data['frozen_plan_commit']}` (`plan.md`)",
-        f"**Pre-registered verdict:** `{v['verdict']}` -> [`{v['destination']}`](../../{v['destination']})",
+        f"{CREDIT} · [#3592]({PULL}3592) · 2026-12-26, corrected 2026-12-27 · frozen plan `{data['frozen_plan_commit']}` ([plan](plan.md)) · [result page](../../{PAGE})",
+        "",
+        f"**Verdict of the plan:** `{v['verdict']}`. It stays on record and is **invalid**, because it rests on a faulty shuffle. See section 1.",
         "",
         "> **Scope note:** Exploratory reanalysis of four familiar public catalogues (`S19A`, `S782M`, `S01`, `S02`). No discovery-table row or progress bar changes; no listener or semantic-meaning claim is made.",
         "",
-        "## 1. Executive Summary",
-        "",
-        "Once self-repetition (`A -> A`) is removed by collapsing consecutive identical coda types into the run-collapsed jump chain (`X_t != X_{t+1}`), the two primary cross-ocean sequential catalogues (`S19A_FOCAL_DEDUP` in Dominica and `S782M_CLEAN_DEDUP` in the Mediterranean) show a **clean split between symmetric 1st-order Markov structure and time-irreversibility**:",
-        "",
-        f"1. **Off-diagonal 1st-order Markov mutual information (`I_off`) strongly passes in BOTH oceans** (and in every sensitivity and dialect split): "
-        f"`S19A_FOCAL_DEDUP` yields `I_off = {f4(s19a['i_off_bits'])}` bits (`excess_run = {fs4(s19a['mi_null_run']['excess_mi'])}` bits over the {data['n_null']}-draw within-bout run-collapsed permutation null, `p_mi_run = {f4(s19a['mi_null_run']['p_mi'])}`, LODO drop-top `p = {f4(s19a['lodo']['p_mi_run_drop_top'])}`); "
-        f"`S782M_CLEAN_DEDUP` yields `I_off = {f4(s782m['i_off_bits'])}` bits (`excess_run = {fs4(s782m['mi_null_run']['excess_mi'])}` bits, `p_mi_run = {f4(s782m['mi_null_run']['p_mi'])}`, LODO drop-top `p = {f4(s782m['lodo']['p_mi_run_drop_top'])}`).",
-        f"2. **Time-irreversibility (`P(A -> B) != P(B -> A)`, broken detailed balance) FAILS in BOTH primary oceans** under the exact date-cluster time-reversal sign-flip null: "
-        f"`S19A_FOCAL_DEDUP` (`{s19a['n_dates']}` dates, `{s19a['n_offdiag']}` off-diagonal transitions) gives `TV_asym = {f4(s19a['tv_asym'])}` (`excess_TV = {fs4(s19a['rev_null']['excess_tv'])}`, date-cluster bootstrap 95% CI `[{fs4(s19a['excess_tv_boot_ci95'][0])}, {fs4(s19a['excess_tv_boot_ci95'][1])}]`, `p_rev_tv = {f4(s19a['rev_null']['p_rev_tv'])}`, `p_rev_chi2 = {f4(s19a['rev_null']['p_rev_chi2'])}`); "
-        f"`S782M_CLEAN_DEDUP` (`{s782m['n_dates']}` dates, `{s782m['n_offdiag']}` transitions) gives `TV_asym = {f4(s782m['tv_asym'])}` (`excess_TV = {fs4(s782m['rev_null']['excess_tv'])}`, 95% CI `[{fs4(s782m['excess_tv_boot_ci95'][0])}, {fs4(s782m['excess_tv_boot_ci95'][1])}]`, `p_rev_tv = {f4(s782m['rev_null']['p_rev_tv'])}`, `p_rev_chi2 = {f4(s782m['rev_null']['p_rev_chi2'])}`). "
-        f"Exploratory Pacific encounter-level sequences (`S02_ALL`, `{s02['n_dates']}` dates, `{s02['n_offdiag']}` transitions) are likewise time-reversible (`TV_asym = {f4(s02['tv_asym'])}`, `excess_TV = {fs4(s02['rev_null']['excess_tv'])}`, `p_rev_tv = {f4(s02['rev_null']['p_rev_tv'])}`, `p_rev_chi2 = {f4(s02['rev_null']['p_rev_chi2'])}`) while still carrying positive off-diagonal MI (`excess_run = {fs4(s02['mi_null_run']['excess_mi'])}` bits, `p = {f4(s02['mi_null_run']['p_mi'])}`).",
-        f"3. **Critical catalogue-order warning in secondary `S01` (`DominicaCodas.csv`):** `S01_PRE2014` (`{s01_pre['n_dates']}` dates, `{s01_pre['n_offdiag']}` transitions) shows an apparent massive asymmetry (`TV_asym = {f4(s01_pre['tv_asym'])}`, `excess_TV = {fs4(s01_pre['rev_null']['excess_tv'])}`, `p = {f4(s01_pre['rev_null']['p_rev_tv'])}`), but the per-pair breakdown exposes why: its top asymmetric pairs are strictly ascending click counts (`8i -> 9i`: `{s01_pre['top_pairs'][0]['n_a_to_b']}/{s01_pre['top_pairs'][0]['n_b_to_a']}`, `5R1 -> 6i`: `{s01_pre['top_pairs'][1]['n_a_to_b']}/{s01_pre['top_pairs'][1]['n_b_to_a']}`, `6i -> 7i`: `{s01_pre['top_pairs'][2]['n_a_to_b']}/{s01_pre['top_pairs'][2]['n_b_to_a']}`, `7i -> 8i`: `{s01_pre['top_pairs'][4]['n_a_to_b']}/{s01_pre['top_pairs'][4]['n_b_to_a']}`). Because `DominicaCodas.csv` lacks `TsTo` timestamps and `codaNUM2018` is ordered by ascending click count within encounters, its row order is **not** chronological time order and must never be used to infer transition directionality.",
-        "",
+        *render_added(data),
         "## 2. Pinned Inputs and Hygiene Summary",
         "",
         "| Source | File | Verified SHA-256 | Hygiene / Dedup Summary |",
@@ -65,7 +89,9 @@ def render_report(data: dict[str, Any]) -> str:
         f"| `S01` | `{data['inputs']['S01']['file']}` | `{data['inputs']['S01']['sha256']}` | {h['S01']['n_csv_rows']} rows -> {h['S01']['n_valid']} valid non-noise ({h['S01']['n_pre2014']} pre-2014); lacks `TsTo` timestamps |",
         f"| `S02` | `{data['inputs']['S02']['file']}` | `{data['inputs']['S02']['sha256']}` | {h['S02']['n_csv_rows']} rows -> {h['S02']['n_exact_dups_removed']} exact dups removed -> {h['S02']['n_valid_dedup']} valid dedup across {h['S02']['n_clans']} clans; encounter-level order only |",
         "",
-        "## 3. Main Cohort Results (Off-Diagonal Transitions `X_t != X_{t+1}`)",
+        "## 3. Planned results (jumps `X_t != X_{t+1}`)",
+        "",
+        "**Invalid here:** `Excess I_off run`, its interval, `p_mi_run` and `p_mi_raw`. Both shuffles drop pairs of equal types. The order of rows in `S01` is not time from 2005 to 2010. The direction columns of the other sets stand.",
         "",
         "| Cohort | Dates | Bouts w/ jumps | Off-diag `N` | Self rate | `TV_asym` | Excess `TV` [95% CI] | `p_rev_tv` | `p_rev_chi2` | `I_off` (bits) | Excess `I_off` run [95% CI] | `p_mi_run` | `p_mi_raw` |",
         "| --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: | --- | ---: | ---: |",
@@ -100,9 +126,11 @@ def render_report(data: dict[str, Any]) -> str:
     lines.extend(
         [
             "",
-            "> **Bootstrap bias note for `excess_I_off`:** In large multi-date cohorts (`S782M_CLEAN_DEDUP`, `S02_ALL`), the date-cluster bootstrap CI for `excess_I_off_run` sits slightly above the full-sample point estimate because resampling dates with replacement duplicates ~37% of bouts (elevating empirical `I_off` relative to independent per-bout shuffles). The exact full-sample permutation p-values (`p_mi_run = 0.0010`) and LODO drop-top-date permutation p-values (`p = 0.0010`–`0.0030`) below do not duplicate bouts and confirm the positive excess cleanly.",
+            "> **The intervals for `I_off` give no support.** Those of `S782M`, `S782M_CLEAN_CONF80`, `S782M_HEL` and `S02` lie above their own estimate. A date drawn twice repeats its bouts and raises `I_off`, and the faulty shuffle was used here too.",
             "",
-            "## 4. Leave-One-Date-Out (LODO) Sensitivity",
+            "## 4. Planned results without the top date",
+            "",
+            "The last two columns use the faulty shuffle and are **invalid**.",
             "",
             "| Cohort | `TV_asym` LODO `[min, max]` | Top `TV` date | Drop-top `p_rev_tv` | Drop-top `p_rev_chi2` | `I_off` LODO `[min, max]` | Top `I_off` date | Drop-top excess `I_off` | Drop-top `p_mi_run` |",
             "| --- | --- | --- | ---: | ---: | --- | --- | ---: | ---: |",
@@ -122,7 +150,9 @@ def render_report(data: dict[str, Any]) -> str:
     lines.extend(
         [
             "",
-            "## 5. Secondary Exploratory `S02` Per-Clan Breakdown",
+            "## 5. Planned results by clan in `S02`",
+            "",
+            "The last two columns use the faulty shuffle and are **invalid**.",
             "",
             "| Clan | Dates | Off-diag `N` | `TV_asym` | Excess `TV` | `p_rev_tv` | `p_rev_chi2` | `I_off` (bits) | Excess `I_off` run | `p_mi_run` |",
             "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
@@ -139,7 +169,7 @@ def render_report(data: dict[str, Any]) -> str:
     lines.extend(
         [
             "",
-            "## 6. Top Asymmetric Transition Pairs (Per-Cohort Breakdown)",
+            "## 6. Pairs with the most uneven order",
             "",
         ]
     )
@@ -162,20 +192,22 @@ def render_report(data: dict[str, Any]) -> str:
 
     lines.extend(
         [
-            "## 7. Pre-Registered Verdict Checklist",
+            "## 7. Verdict of the plan, as scored (invalid)",
             "",
             f"- `S19A_FOCAL_DEDUP` passes Time-Irreversibility: **`{v['s19a_passes_irreversibility']}`**",
             f"- `S782M_CLEAN_DEDUP` passes Time-Irreversibility: **`{v['s782m_passes_irreversibility']}`**",
             f"- `S19A_FOCAL_DEDUP` passes Off-Diagonal Markov MI: **`{v['s19a_passes_markov_mi']}`**",
             f"- `S782M_CLEAN_DEDUP` passes Off-Diagonal Markov MI: **`{v['s782m_passes_markov_mi']}`**",
-            f"- Final pre-registered verdict: **`{v['verdict']}`** -> [`{v['destination']}`](../../{v['destination']})",
+            f"- Verdict of the plan: **`{v['verdict']}`**, planned folder `{v['destination']}`. The page now stands in `{PAGE}`.",
             "",
-            "## 8. Independent Replay",
+            "## 8. Replay",
             "",
-            "From the repository root with `$D` pointing to the external verified catalogues directory:",
+            "From the repository root. `$D` holds the source tables outside the repository. The first command writes the planned numbers, the second adds the rest.",
             "",
             "```sh",
             'python3 -I experiments/coda-transition-irreversibility/score.py --inputs-dir "$D" --json-out experiments/coda-transition-irreversibility/results.json',
+            'python3 -I experiments/coda-transition-irreversibility/score.py --inputs-dir "$D" --added-only',
+            'python3 -I experiments/coda-transition-irreversibility/render_report.py',
             'python3 -I experiments/coda-transition-irreversibility/check.py --inputs-dir "$D" --results experiments/coda-transition-irreversibility/results.json',
             "```",
             "",
@@ -184,44 +216,116 @@ def render_report(data: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def render_added(data: dict[str, Any]) -> list[str]:
+    added = data["added_after_scoring"]
+    tests, cal = added["tests"], added["calibration"]
+    names = {"S19A_FOCAL_DEDUP": "`S19A`", "S782M_CLEAN_DEDUP": "`S782M`", "S02_ALL": "`S02`"}
+    lines = [
+        "## 1. Added after scoring, 27 December 2026",
+        "",
+        "Nothing in this section is in the frozen plan. Four reviewers asked for it.",
+        "",
+        "**The fault.** The plan says the shuffle keeps `X_t != X_(t+1)`. It does not. It puts equal types side by side and then drops these pairs. The new shuffle swaps two calls, or turns a stretch round, only if no equal types meet. The swaps are those of [T-1852](../coda_order_reversibility.py). Swaps alone miss some orders when near types are forbidden too.",
+        "",
+        "**Test on random order.** Each sequence was put in random order without repeats. A sound test gives p < .05 in about 5% of such sets.",
+        "",
+        "| Set | Pairs the planned shuffle lost | Planned shuffle, p < .05 | New shuffle, p < .05 |",
+        "| --- | ---: | ---: | ---: |",
+    ]
+    for name, label in names.items():
+        c = cal[name]
+        low = c["sets_with_p_below_05"]
+        lines.append(
+            f"| {label} | {100 * c['planned_shuffle_lost_share']:.0f}% | {low['planned_shuffle']} of {c['n_sets']} | {low['no_equal_neighbours']} of {c['n_sets']} |"
+        )
+    lines += ["", f"**Excess of `I_off` in bits.** {N_TEXT}", "", *added_table(data, list(tests)), ""]
+    lines += [
+        "**The label `10i` in `S19A`** means ten clicks or more. The table above counts it as 10. Most of these calls have 15 or more clicks. Counted as 18:",
+        "",
+        "| Set | Jumps over one click apart | Excess | p |",
+        "| --- | ---: | ---: | ---: |",
+    ]
+    for name, t in tests.items():
+        r = t.get("over_one_click_apart_10i_as_18")
+        if r:
+            lines.append(f"| `{name}` | {r['n_jumps']} | {fs3(r['excess_mi'])} | {f3(r['p_mi'])} |")
+    return lines + [""]
+
+
+N_TEXT = (
+    "1,000 shuffles, 200 for `S02` and its clans, so the lowest possible p is .001 and .005. "
+    "In the last column each call within one click of the last kept call is cut, and the shuffle never puts such types side by side."
+)
+
+
 def render_theory_note(data: dict[str, Any]) -> str:
     v = data["verdict"]
     c = data["cohorts"]
-    s19a = c["S19A_FOCAL_DEDUP"]
-    s782m = c["S782M_CLEAN_DEDUP"]
-    s782m_c80 = c["S782M_CLEAN_CONF80"]
-    s782m_bal = c["S782M_BAL"]
-    s782m_hel = c["S782M_HEL"]
-    s01_pre = c["S01_PRE2014"]
-    s02 = c["S02_ALL"]
+    clans = data["s02_clans"]
+    added = data["added_after_scoring"]
+    tests, cal, share = added["tests"], added["calibration"], added["share_of_jumps_within_one_click"]
+    s19a, med, bal = c["S19A_FOCAL_DEDUP"], c["S782M_CLEAN_DEDUP"], c["S782M_BAL"]
+    drop, pac, si = c["S19A_FOCAL_DROP_BOTH"], c["S02_ALL"], clans["SI"]
+    med_far = tests["S782M_CLEAN_DEDUP"]["over_one_click_apart"]
+    s19_far = tests["S19A_FOCAL_DEDUP"]["over_one_click_apart"]
+    s19_18 = tests["S19A_FOCAL_DEDUP"]["over_one_click_apart_10i_as_18"]
+    pac_far = tests["S02_ALL"]["over_one_click_apart"]
+    med_cal, s19_cal, pac_cal = (cal[k]["sets_with_p_below_05"]["planned_shuffle"] for k in ("S782M_CLEAN_DEDUP", "S19A_FOCAL_DEDUP", "S02_ALL"))
+    new_low = [cal[k]["sets_with_p_below_05"]["no_equal_neighbours"] for k in ("S782M_CLEAN_DEDUP", "S02_ALL", "S19A_FOCAL_DEDUP")]
+    ci = med["excess_mi_run_boot_ci95"]
+
+    def p2(r: dict[str, Any]) -> str:
+        return f"p {f3(r['rev_null']['p_rev_tv'])} and {f3(r['rev_null']['p_rev_chi2'])}"
 
     lines = [
-        "# Symmetric 1st-Order Off-Diagonal Markov Structure Without Cross-Ocean Time-Irreversibility in Coda Sequences",
+        "# T-3592 · Do coda types follow each other in one direction?",
         "",
-        f"@lebedevilya · 2026-12-26 · Frozen plan `{data['frozen_plan_commit']}` ([plan](../../experiments/coda-transition-irreversibility/plan.md), [report](../../experiments/coda-transition-irreversibility/report.md))",
+        "**No direction was detected. Neighbouring types are associated within a bout, but wrong labels are not excluded as the cause.** In the Mediterranean no excess is shown between types more than one click apart. Nothing here is supported beyond [T-1852](../current/coda-order-reversibility.md) and [T-1805](../current/call-entropy.md), so the page stands with the failed theories.",
         "",
-        f"**Pre-registered verdict:** `{v['verdict']}` (symmetric off-diagonal Markov coupling passes in both primary oceans; directional time-irreversibility fails in both primary oceans). Exploratory reanalysis of familiar public catalogues (`S19A`, `S782M`, `S01`, `S02`); no discovery-table row or progress bar changes.",
+        f"2026-12-26, corrected 2026-12-27 · exploratory, on tables used many times · {CREDIT} · [#3592]({PULL}3592) · Parent: [T-1852](../current/coda-order-reversibility.md) · [Plan before scoring](../../experiments/coda-transition-irreversibility/plan.md) in `{data['frozen_plan_commit']}` · [All numbers](../../experiments/coda-transition-irreversibility/report.md) · [S19A](../../SOURCES.md#s19a-retagged-deployment), [S782M](../../SOURCES.md#s782m-mediterranean-dialects), [S01](../../SOURCES.md#s01-dominica-dialogues), [S02](../../SOURCES.md#s02-pacific-codas)",
         "",
-        "## Core Result",
+        "**What is new against T-1852.** That study turned whole days round in `S19A` and `S782M` and named calls by click count and a simple rhythm. Here the calls have the type names published with the tables, and the measure is the mutual information of two neighbouring types.",
         "",
-        "After removing trivial self-repetition (`A -> A`) by collapsing consecutive identical coda types into the run-collapsed jump chain (`X_t != X_{t+1}`):",
+        "## Neighbouring types",
         "",
-        f"1. **Off-diagonal 1st-order Markov coupling holds across both primary oceans** above a {data['n_null']}-draw within-bout run-collapsed sequence permutation null (which preserves every bout's exact run-type multiset and vocabulary):",
-        f"   - **Dominica DTAG focal whales (`S19A_FOCAL_DEDUP`, `{s19a['n_dates']}` dates, `{s19a['n_offdiag']}` jumps, self-repetition `{fpct(s19a['self_transition_rate'])}`):** `I_off = {f4(s19a['i_off_bits'])}` bits, `excess_run = {fs4(s19a['mi_null_run']['excess_mi'])}` bits (`p_mi_run = {f4(s19a['mi_null_run']['p_mi'])}`, LODO drop-top `p = {f4(s19a['lodo']['p_mi_run_drop_top'])}`). Holds under drop-both cross-tag dedup (`{fs4(c['S19A_FOCAL_DROP_BOTH']['mi_null_run']['excess_mi'])}` bits, `p = {f4(c['S19A_FOCAL_DROP_BOTH']['mi_null_run']['p_mi'])}`) and 15 s bout split (`{fs4(c['S19A_FOCAL_GAP15S']['mi_null_run']['excess_mi'])}` bits, `p = {f4(c['S19A_FOCAL_GAP15S']['mi_null_run']['p_mi'])}`).",
-        f"   - **Mediterranean recording-file order (`S782M_CLEAN_DEDUP`, `{s782m['n_dates']}` dates, `{s782m['n_offdiag']}` jumps, self-repetition `{fpct(s782m['self_transition_rate'])}`):** `I_off = {f4(s782m['i_off_bits'])}` bits, `excess_run = {fs4(s782m['mi_null_run']['excess_mi'])}` bits (`p_mi_run = {f4(s782m['mi_null_run']['p_mi'])}`, LODO drop-top `p = {f4(s782m['lodo']['p_mi_run_drop_top'])}`). Holds under `codamax >= 0.80` (`{fs4(s782m_c80['mi_null_run']['excess_mi'])}` bits, `p = {f4(s782m_c80['mi_null_run']['p_mi'])}`) and both dialects (`BAL` `{fs4(s782m_bal['mi_null_run']['excess_mi'])}` bits, `HEL` `{fs4(s782m_hel['mi_null_run']['excess_mi'])}` bits, both `p = 0.0010`).",
-        f"   - **Exploratory Pacific (`S02_ALL`, `{s02['n_dates']}` dates, `{s02['n_offdiag']}` jumps, encounter-level order without timestamps):** `I_off = {f4(s02['i_off_bits'])}` bits, `excess_run = {fs4(s02['mi_null_run']['excess_mi'])}` bits (`p = {f4(s02['mi_null_run']['p_mi'])}`).",
-        "2. **Time-irreversibility (`P(A -> B) != P(B -> A)`, broken detailed balance) fails in both primary oceans** under the exact date-cluster time-reversal sign-flip null:",
-        f"   - `S19A_FOCAL_DEDUP`: `TV_asym = {f4(s19a['tv_asym'])}`, `excess_TV = {fs4(s19a['rev_null']['excess_tv'])}` (95% CI `[{fs4(s19a['excess_tv_boot_ci95'][0])}, {fs4(s19a['excess_tv_boot_ci95'][1])}]`), `p_rev_tv = {f4(s19a['rev_null']['p_rev_tv'])}`, `p_rev_chi2 = {f4(s19a['rev_null']['p_rev_chi2'])}`.",
-        f"   - `S782M_CLEAN_DEDUP`: `TV_asym = {f4(s782m['tv_asym'])}`, `excess_TV = {fs4(s782m['rev_null']['excess_tv'])}` (95% CI `[{fs4(s782m['excess_tv_boot_ci95'][0])}, {fs4(s782m['excess_tv_boot_ci95'][1])}]`), `p_rev_tv = {f4(s782m['rev_null']['p_rev_tv'])}`, `p_rev_chi2 = {f4(s782m['rev_null']['p_rev_chi2'])}` (`S782M_CLEAN_CONF80` `p_rev_tv = {f4(s782m_c80['rev_null']['p_rev_tv'])}`, `p_rev_chi2 = {f4(s782m_c80['rev_null']['p_rev_chi2'])}`).",
-        f"   - `S02_ALL` (exploratory Pacific): `TV_asym = {f4(s02['tv_asym'])}`, `excess_TV = {fs4(s02['rev_null']['excess_tv'])}`, `p_rev_tv = {f4(s02['rev_null']['p_rev_tv'])}`, `p_rev_chi2 = {f4(s02['rev_null']['p_rev_chi2'])}`.",
+        "Repeats of one type are cut. The table gives how much more a type tells about the next one than in shuffled order, in bits. The columns after the planned one were **added after scoring**.",
         "",
-        "## Catalogue-Order Trap in Secondary `S01` (`DominicaCodas.csv`)",
+        *added_table(data, list(NAMES)),
         "",
-        f"Secondary `S01_PRE2014` (`{s01_pre['n_dates']}` dates, `{s01_pre['n_offdiag']}` jumps) yields an apparent strong asymmetry (`TV_asym = {f4(s01_pre['tv_asym'])}`, `p = {f4(s01_pre['rev_null']['p_rev_tv'])}`), but its top asymmetric pairs are strictly ascending click counts (`8i -> 9i` `{s01_pre['top_pairs'][0]['n_a_to_b']}/{s01_pre['top_pairs'][0]['n_b_to_a']}`, `5R1 -> 6i` `{s01_pre['top_pairs'][1]['n_a_to_b']}/{s01_pre['top_pairs'][1]['n_b_to_a']}`, `6i -> 7i` `{s01_pre['top_pairs'][2]['n_a_to_b']}/{s01_pre['top_pairs'][2]['n_b_to_a']}`). `DominicaCodas.csv` lacks `TsTo` timestamps and orders `codaNUM2018` by ascending click count within encounters, so it cannot be treated as chronological sequence order.",
+        N_TEXT,
         "",
-        "## Interpretation and Next Step",
+        f"**The planned shuffle was wrong.** It put equal types side by side and then dropped these pairs. On sequences in random order it gave p < .05 in {med_cal} of {cal['S782M_CLEAN_DEDUP']['n_sets']} sets for `S782M`, {pac_cal} of {cal['S02_ALL']['n_sets']} for `S02` and {s19_cal} of {cal['S19A_FOCAL_DEDUP']['n_sets']} for `S19A`. The new shuffle never lets equal types meet and gave {new_low[0]}, {new_low[1]} and {new_low[2]}.",
         "",
-        "Across timestamped Dominica focal whales (`S19A`) and recording-file-ordered Mediterranean sequences (`S782M`), off-diagonal coda transitions are non-random (preferred undirected adjacencies/pairings within bouts), yet remain consistent with **time-reversible detailed balance** (`P(A -> B) ≈ P(B -> A)` at the date-cluster level). Next: test whether directional asymmetry (`P(A -> B) != P(B -> A)`) emerges specifically at **bout boundaries** (opening vs closing transitions) or in **caller-attributed turn-taking** (whale A -> whale B exchanges) on unseen timestamped multi-tag deployments.",
+        "**The strongest rival is a wrong label.** One missed click, or a call on the border of two types, makes a new type out of the same call. "
+        f"{100 * share['S782M_CLEAN_DEDUP']:.0f}% of the jumps in `S782M` and {100 * share['S19A_FOCAL_DEDUP']:.0f}% in `S19A` are between types at most one click apart. Without them:",
+        "",
+        f"- **`S782M`:** {fs3(med_far['excess_mi'])} (p {f3(med_far['p_mi'])}). An excess of {fs3(med_far['excess_needed'])} would have reached p < .05. T-1852 found the same with other names.",
+        f"- **`S19A`:** undecided. {fs3(s19_far['excess_mi'])} (p {f3(s19_far['p_mi'])}) on {s19_far['n_jumps']} jumps if the type `10i` counts as ten clicks. It means ten or more, and most of these calls have 15 or more. Counted as 18 it gives {fs3(s19_18['excess_mi'])} (p {f3(s19_18['p_mi'])}, {s19_18['n_jumps']} jumps). We chose this reading after seeing the result.",
+        f"- **`S02`:** a smaller part is left, {fs3(pac_far['excess_mi'])} (p {f3(pac_far['p_mi'])}). T-1805 had found this in the same table.",
+        "",
+        "**Slow drift** explains a part. Inside blocks of ten the excess in `S782M` and `S02` is smaller. In `S19A` nothing changes, because its sequences are shorter than a block.",
+        "",
+        "**Two whales taking turns** is another rival. `Focal == 1` is a label for the tagged whale and no proof of one caller. A file of `S782M` or a group of `S02` can hold several whales. In T-1852, 155 of 233 returns (66.5%) in the mixed voices of `S19A` were two whales in turn.",
+        "",
+        "## Direction",
+        "",
+        f"Whole days were turned round at random. `S19A`: {p2(s19a)}. `S782M`: {p2(med)}. `S02`: {p2(pac)}. **No direction detected. This does not show that there is none.** In T-1852 a planted cycle of 30% was found only 18% of the time in the click counts of `S19A` focal calls. In [T-1751](order-arrow.md) an order of 56 in 100 was found in about half of the planted Mediterranean worlds. We did not measure the power of our own test.",
+        "",
+        f"Small p-values, not corrected for 16 sets with two tests each (`S01` left out): `S782M` Balearic {f3(bal['rev_null']['p_rev_tv'])} and {f3(bal['rev_null']['p_rev_chi2'])} (without its top date {f3(bal['lodo']['p_rev_tv_drop_top'])} and {f3(bal['lodo']['p_rev_chi2_drop_top'])}), clan SI {f3(si['rev_null']['p_rev_tv'])} and {f3(si['rev_null']['p_rev_chi2'])}, and the second test in `S19A` with both copies of a double call dropped {f3(drop['rev_null']['p_rev_chi2'])}, without its top date {f3(s19a['lodo']['p_rev_chi2_drop_top'])}, with both changes {f3(drop['lodo']['p_rev_chi2_drop_top'])}.",
+        "",
+        "## Note of 27 December 2026 on the plan",
+        "",
+        f"- **The verdict of the plan is invalid.** It was `{v['verdict']}`. Gates 2 and 4 used the wrong shuffle. With the new one they would pass. Gate 3 gives no support: the interval for `S782M`, {fs3(ci[0])} to {fs3(ci[1])}, lies above its own estimate of {fs3(med['mi_null_run']['excess_mi'])}, and the one for `S19A` comes from the same procedure.",
+        "- **One whale.** The plan calls `S19A` sequences \"within-whale\". Read it as calls labelled `Focal == 1`.",
+        f"- **Removed rows.** {added['s782m_jumps_over_removed_row']} of {med['n_offdiag']:,} jumps in `S782M` pass over a row that the filters removed.",
+        f"- **`S01` is not used.** Its uneven pairs, such as `8i` before `9i` {c['S01_PRE2014']['top_pairs'][0]['n_a_to_b']} to {c['S01_PRE2014']['top_pairs'][0]['n_b_to_a']}, come from rows sorted by click count. This is the known fault `dominica-row-order` ([list](../../tools/known-faults.csv)), found by @boris-timofeenko in [T-1459](session-trend.md#warning-for-anyone-who-uses-the-order-of-rows). It holds for 2005 to 2010 only.",
+        f"- **`S02`** still holds the coarsely timed rows of draft [#3399]({PULL}3399) and the five days that T-1751 left out because they look sorted.",
+        "",
+        "## What to preserve",
+        "",
+        "**A shuffle must obey the same rule as the data.** If repeats are cut before the test, they must not come back in the shuffle. Test a new shuffle on random order first.",
+        "",
+        "**Next test.** Calls with known callers and click counts checked by ear, so that a missed click cannot make a new type.",
         "",
     ]
     return "\n".join(lines)
@@ -240,7 +344,7 @@ def main() -> None:
     report_path = Path("experiments/coda-transition-irreversibility/report.md")
     report_path.write_text(render_report(data), encoding="utf-8")
 
-    theory_path = Path(data["verdict"]["destination"])
+    theory_path = Path(PAGE)
     theory_path.parent.mkdir(parents=True, exist_ok=True)
     theory_path.write_text(render_theory_note(data), encoding="utf-8")
 

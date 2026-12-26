@@ -1,17 +1,54 @@
-# Time-Irreversibility and Off-Diagonal Markov Structure in Sperm Whale Coda Sequences
+# T-3592 · Order and direction of coda types: all numbers
 
-**Owner:** `@lebedevilya` · **Date:** 2026-12-26 · **Frozen plan:** `2e1b1c598` (`plan.md`)
-**Pre-registered verdict:** `PARTIAL_SINGLE_OCEAN_OR_SYMMETRIC_MARKOV` -> [`theories/current/coda-transition-irreversibility.md`](../../theories/current/coda-transition-irreversibility.md)
+@lebedevilya, corrected with an AI agent · [#3592](https://github.com/DenisSergeevitch/whales2human/pull/3592) · 2026-12-26, corrected 2026-12-27 · frozen plan `2e1b1c598` ([plan](plan.md)) · [result page](../../theories/failed/coda-transition-irreversibility.md)
+
+**Verdict of the plan:** `PARTIAL_SINGLE_OCEAN_OR_SYMMETRIC_MARKOV`. It stays on record and is **invalid**, because it rests on a faulty shuffle. See section 1.
 
 > **Scope note:** Exploratory reanalysis of four familiar public catalogues (`S19A`, `S782M`, `S01`, `S02`). No discovery-table row or progress bar changes; no listener or semantic-meaning claim is made.
 
-## 1. Executive Summary
+## 1. Added after scoring, 27 December 2026
 
-Once self-repetition (`A -> A`) is removed by collapsing consecutive identical coda types into the run-collapsed jump chain (`X_t != X_{t+1}`), the two primary cross-ocean sequential catalogues (`S19A_FOCAL_DEDUP` in Dominica and `S782M_CLEAN_DEDUP` in the Mediterranean) show a **clean split between symmetric 1st-order Markov structure and time-irreversibility**:
+Nothing in this section is in the frozen plan. Four reviewers asked for it.
 
-1. **Off-diagonal 1st-order Markov mutual information (`I_off`) strongly passes in BOTH oceans** (and in every sensitivity and dialect split): `S19A_FOCAL_DEDUP` yields `I_off = 1.2947` bits (`excess_run = +0.2059` bits over the 1000-draw within-bout run-collapsed permutation null, `p_mi_run = 0.0010`, LODO drop-top `p = 0.0030`); `S782M_CLEAN_DEDUP` yields `I_off = 1.1581` bits (`excess_run = +0.2437` bits, `p_mi_run = 0.0010`, LODO drop-top `p = 0.0010`).
-2. **Time-irreversibility (`P(A -> B) != P(B -> A)`, broken detailed balance) FAILS in BOTH primary oceans** under the exact date-cluster time-reversal sign-flip null: `S19A_FOCAL_DEDUP` (`13` dates, `222` off-diagonal transitions) gives `TV_asym = 0.3243` (`excess_TV = +0.0375`, date-cluster bootstrap 95% CI `[-0.0381, +0.0896]`, `p_rev_tv = 0.0769`, `p_rev_chi2 = 0.0539`); `S782M_CLEAN_DEDUP` (`92` dates, `2603` transitions) gives `TV_asym = 0.1879` (`excess_TV = +0.0097`, 95% CI `[-0.0236, +0.0350]`, `p_rev_tv = 0.1698`, `p_rev_chi2 = 0.1788`). Exploratory Pacific encounter-level sequences (`S02_ALL`, `195` dates, `14722` transitions) are likewise time-reversible (`TV_asym = 0.2126`, `excess_TV = -0.0025`, `p_rev_tv = 0.7313`, `p_rev_chi2 = 0.6803`) while still carrying positive off-diagonal MI (`excess_run = +0.2822` bits, `p = 0.0010`).
-3. **Critical catalogue-order warning in secondary `S01` (`DominicaCodas.csv`):** `S01_PRE2014` (`74` dates, `1055` transitions) shows an apparent massive asymmetry (`TV_asym = 0.3991`, `excess_TV = +0.1819`, `p = 0.0010`), but the per-pair breakdown exposes why: its top asymmetric pairs are strictly ascending click counts (`8i -> 9i`: `34/0`, `5R1 -> 6i`: `30/1`, `6i -> 7i`: `30/2`, `7i -> 8i`: `26/1`). Because `DominicaCodas.csv` lacks `TsTo` timestamps and `codaNUM2018` is ordered by ascending click count within encounters, its row order is **not** chronological time order and must never be used to infer transition directionality.
+**The fault.** The plan says the shuffle keeps `X_t != X_(t+1)`. It does not. It puts equal types side by side and then drops these pairs. The new shuffle swaps two calls, or turns a stretch round, only if no equal types meet. The swaps are those of [T-1852](../coda_order_reversibility.py). Swaps alone miss some orders when near types are forbidden too.
+
+**Test on random order.** Each sequence was put in random order without repeats. A sound test gives p < .05 in about 5% of such sets.
+
+| Set | Pairs the planned shuffle lost | Planned shuffle, p < .05 | New shuffle, p < .05 |
+| --- | ---: | ---: | ---: |
+| `S19A` | 17% | 1 of 200 | 12 of 200 |
+| `S782M` | 15% | 37 of 40 | 3 of 40 |
+| `S02` | 11% | 5 of 5 | 1 of 5 |
+
+**Excess of `I_off` in bits.** 1,000 shuffles, 200 for `S02` and its clans, so the lowest possible p is .001 and .005. In the last column each call within one click of the last kept call is cut, and the shuffle never puts such types side by side.
+
+| Set | Jumps | Planned excess, **invalid** | New shuffle | Without the top date | Inside blocks of ten | Jumps within one click | Types over one click apart: jumps, excess, p |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Dominica, `S19A` | 222 | +0.206 | +0.231 (p 0.001) | +0.220 (p 0.001) | +0.231 (p 0.001) | 66% | 77, +0.078, 0.099 |
+| `S19A_FOCAL_DROP_BOTH` | 219 | +0.217 | +0.243 (p 0.001) | +0.233 (p 0.001) | +0.243 (p 0.001) | 67% | 75, +0.090, 0.090 |
+| `S19A_FOCAL_RAW` | 226 | +0.214 | +0.238 (p 0.001) | +0.228 (p 0.001) | +0.238 (p 0.001) | 66% | 79, +0.085, 0.072 |
+| `S19A_FOCAL_GAP15S` | 202 | +0.181 | +0.191 (p 0.001) | +0.184 (p 0.001) | +0.191 (p 0.001) | 67% | 69, +0.055, 0.170 |
+| Mediterranean, `S782M` | 2,603 | +0.244 | +0.188 (p 0.001) | +0.181 (p 0.001) | +0.132 (p 0.001) | 80% | 559, +0.018, 0.227 |
+| `S782M_CLEAN_CONF80` | 1,710 | +0.200 | +0.160 (p 0.001) | +0.148 (p 0.001) | +0.132 (p 0.001) | 72% | 501, +0.030, 0.131 |
+| `S782M`, Balearic | 1,140 | +0.192 | +0.167 (p 0.001) | +0.143 (p 0.001) | +0.091 (p 0.001) | 94% | 71, -0.034, 0.747 |
+| `S782M`, Hellenic | 1,463 | +0.156 | +0.161 (p 0.001) | +0.162 (p 0.001) | +0.131 (p 0.001) | 69% | 488, +0.007, 0.387 |
+| Pacific, `S02` | 14,722 | +0.282 | +0.190 (p 0.005) | +0.183 (p 0.005) | +0.098 (p 0.005) | 59% | 5,962, +0.069, 0.005 |
+| `S02_FP` | 1,465 | +0.074 | +0.135 (p 0.005) | +0.132 (p 0.005) | +0.106 (p 0.005) | 66% | 460, +0.103, 0.005 |
+| `S02_PALI` | 1,340 | +0.045 | +0.111 (p 0.005) | +0.098 (p 0.005) | +0.034 (p 0.055) | 50% | 674, +0.037, 0.119 |
+| `S02_PO` | 1,428 | +0.039 | +0.083 (p 0.005) | +0.077 (p 0.005) | +0.042 (p 0.010) | 50% | 698, +0.026, 0.174 |
+| `S02_REG` | 5,063 | +0.194 | +0.115 (p 0.005) | +0.085 (p 0.005) | +0.048 (p 0.005) | 63% | 1,866, +0.037, 0.010 |
+| `S02_RI` | 1,313 | +0.076 | +0.159 (p 0.005) | +0.119 (p 0.005) | +0.083 (p 0.005) | 56% | 572, +0.089, 0.005 |
+| `S02_SH` | 3,273 | +0.176 | +0.204 (p 0.005) | +0.199 (p 0.005) | +0.130 (p 0.005) | 60% | 1,306, +0.068, 0.005 |
+| `S02_SI` | 840 | +0.197 | +0.271 (p 0.005) | +0.254 (p 0.005) | +0.128 (p 0.005) | 56% | 386, +0.055, 0.075 |
+
+**The label `10i` in `S19A`** means ten clicks or more. The table above counts it as 10. Most of these calls have 15 or more clicks. Counted as 18:
+
+| Set | Jumps over one click apart | Excess | p |
+| --- | ---: | ---: | ---: |
+| `S19A_FOCAL_DEDUP` | 85 | +0.171 | 0.012 |
+| `S19A_FOCAL_DROP_BOTH` | 83 | +0.184 | 0.009 |
+| `S19A_FOCAL_RAW` | 87 | +0.178 | 0.010 |
+| `S19A_FOCAL_GAP15S` | 77 | +0.121 | 0.035 |
 
 ## 2. Pinned Inputs and Hygiene Summary
 
@@ -22,7 +59,9 @@ Once self-repetition (`A -> A`) is removed by collapsing consecutive identical c
 | `S01` | `DominicaCodas.csv` | `53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45` | 8719 rows -> 8106 valid non-noise (4581 pre-2014); lacks `TsTo` timestamps |
 | `S02` | `pacific_coda_data.csv` | `96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf` | 24237 rows -> 725 exact dups removed -> 22021 valid dedup across 7 clans; encounter-level order only |
 
-## 3. Main Cohort Results (Off-Diagonal Transitions `X_t != X_{t+1}`)
+## 3. Planned results (jumps `X_t != X_{t+1}`)
+
+**Invalid here:** `Excess I_off run`, its interval, `p_mi_run` and `p_mi_raw`. Both shuffles drop pairs of equal types. The order of rows in `S01` is not time from 2005 to 2010. The direction columns of the other sets stand.
 
 | Cohort | Dates | Bouts w/ jumps | Off-diag `N` | Self rate | `TV_asym` | Excess `TV` [95% CI] | `p_rev_tv` | `p_rev_chi2` | `I_off` (bits) | Excess `I_off` run [95% CI] | `p_mi_run` | `p_mi_raw` |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: | --- | ---: | ---: |
@@ -38,9 +77,11 @@ Once self-repetition (`A -> A`) is removed by collapsing consecutive identical c
 | `S01_PRE2014` | 74 | 80 | 1055 | 76.50% | 0.3991 | +0.1819 [+0.0765, +0.2372] | 0.0010 | 0.0010 | 1.5810 | +0.6953 [+0.6212, +0.9863] | 0.0010 | 0.0010 |
 | `S02_ALL` | 195 | 196 | 14722 | 32.55% | 0.2126 | -0.0025 [-0.0145, +0.0095] | 0.7313 | 0.6803 | 1.5762 | +0.2822 [+0.3710, +0.4837] | 0.0010 | 0.0010 |
 
-> **Bootstrap bias note for `excess_I_off`:** In large multi-date cohorts (`S782M_CLEAN_DEDUP`, `S02_ALL`), the date-cluster bootstrap CI for `excess_I_off_run` sits slightly above the full-sample point estimate because resampling dates with replacement duplicates ~37% of bouts (elevating empirical `I_off` relative to independent per-bout shuffles). The exact full-sample permutation p-values (`p_mi_run = 0.0010`) and LODO drop-top-date permutation p-values (`p = 0.0010`–`0.0030`) below do not duplicate bouts and confirm the positive excess cleanly.
+> **The intervals for `I_off` give no support.** Those of `S782M`, `S782M_CLEAN_CONF80`, `S782M_HEL` and `S02` lie above their own estimate. A date drawn twice repeats its bouts and raises `I_off`, and the faulty shuffle was used here too.
 
-## 4. Leave-One-Date-Out (LODO) Sensitivity
+## 4. Planned results without the top date
+
+The last two columns use the faulty shuffle and are **invalid**.
 
 | Cohort | `TV_asym` LODO `[min, max]` | Top `TV` date | Drop-top `p_rev_tv` | Drop-top `p_rev_chi2` | `I_off` LODO `[min, max]` | Top `I_off` date | Drop-top excess `I_off` | Drop-top `p_mi_run` |
 | --- | --- | --- | ---: | ---: | --- | --- | ---: | ---: |
@@ -53,7 +94,9 @@ Once self-repetition (`A -> A`) is removed by collapsing consecutive identical c
 | `S01_PRE2014` | [0.3915, 0.4247] | `2010-01-26` | 0.0010 | 0.0010 | [1.5492, 1.6262] | `2011-03-05` | +0.7112 | 0.0010 |
 | `S02_ALL` | [0.2116, 0.2254] | `2003-07-01` | 0.7932 | 0.7682 | [1.5167, 1.5947] | `2000-04-09` | +0.2543 | 0.0010 |
 
-## 5. Secondary Exploratory `S02` Per-Clan Breakdown
+## 5. Planned results by clan in `S02`
+
+The last two columns use the faulty shuffle and are **invalid**.
 
 | Clan | Dates | Off-diag `N` | `TV_asym` | Excess `TV` | `p_rev_tv` | `p_rev_chi2` | `I_off` (bits) | Excess `I_off` run | `p_mi_run` |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -65,7 +108,7 @@ Once self-repetition (`A -> A`) is removed by collapsing consecutive identical c
 | `SH` | 53 | 3273 | 0.3492 | +0.0070 | 0.1958 | 0.1818 | 1.2914 | +0.1756 | 0.0010 |
 | `SI` | 16 | 840 | 0.4071 | +0.0263 | 0.0260 | 0.0529 | 1.5558 | +0.1974 | 0.0010 |
 
-## 6. Top Asymmetric Transition Pairs (Per-Cohort Breakdown)
+## 6. Pairs with the most uneven order
 
 ### `S19A_FOCAL_DEDUP`
 
@@ -117,19 +160,21 @@ Once self-repetition (`A -> A`) is removed by collapsing consecutive identical c
 | `33` <-> `55` | 6 | 0 | 6.00 | 4 / 0 / 0 |
 | `53` <-> `71` | 0 | 6 | 6.00 | 0 / 6 / 0 |
 
-## 7. Pre-Registered Verdict Checklist
+## 7. Verdict of the plan, as scored (invalid)
 
 - `S19A_FOCAL_DEDUP` passes Time-Irreversibility: **`False`**
 - `S782M_CLEAN_DEDUP` passes Time-Irreversibility: **`False`**
 - `S19A_FOCAL_DEDUP` passes Off-Diagonal Markov MI: **`True`**
 - `S782M_CLEAN_DEDUP` passes Off-Diagonal Markov MI: **`True`**
-- Final pre-registered verdict: **`PARTIAL_SINGLE_OCEAN_OR_SYMMETRIC_MARKOV`** -> [`theories/current/coda-transition-irreversibility.md`](../../theories/current/coda-transition-irreversibility.md)
+- Verdict of the plan: **`PARTIAL_SINGLE_OCEAN_OR_SYMMETRIC_MARKOV`**, planned folder `theories/current/coda-transition-irreversibility.md`. The page now stands in `theories/failed/coda-transition-irreversibility.md`.
 
-## 8. Independent Replay
+## 8. Replay
 
-From the repository root with `$D` pointing to the external verified catalogues directory:
+From the repository root. `$D` holds the source tables outside the repository. The first command writes the planned numbers, the second adds the rest.
 
 ```sh
 python3 -I experiments/coda-transition-irreversibility/score.py --inputs-dir "$D" --json-out experiments/coda-transition-irreversibility/results.json
+python3 -I experiments/coda-transition-irreversibility/score.py --inputs-dir "$D" --added-only
+python3 -I experiments/coda-transition-irreversibility/render_report.py
 python3 -I experiments/coda-transition-irreversibility/check.py --inputs-dir "$D" --results experiments/coda-transition-irreversibility/results.json
 ```

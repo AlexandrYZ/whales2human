@@ -3638,5 +3638,635 @@
         }
       ]
     }
+  },
+  "added_after_scoring": {
+    "note": "Added after scoring, 27 December 2026. Not in the frozen plan.",
+    "seed": 20261231,
+    "share_of_jumps_within_one_click": {
+      "S19A_FOCAL_DEDUP": 0.6621621621621622,
+      "S19A_FOCAL_DROP_BOTH": 0.6666666666666666,
+      "S19A_FOCAL_RAW": 0.6592920353982301,
+      "S19A_FOCAL_GAP15S": 0.6683168316831684,
+      "S782M_CLEAN_DEDUP": 0.7994621590472532,
+      "S782M_CLEAN_CONF80": 0.7222222222222222,
+      "S782M_BAL": 0.9385964912280702,
+      "S782M_HEL": 0.6910457963089542,
+      "S02_ALL": 0.5923108273332428,
+      "S02_FP": 0.6614334470989761,
+      "S02_PALI": 0.49776119402985075,
+      "S02_PO": 0.5007002801120448,
+      "S02_REG": 0.6296662058068339,
+      "S02_RI": 0.5628332063975628,
+      "S02_SH": 0.6015887564925145,
+      "S02_SI": 0.5630952380952381
+    },
+    "s782m_jumps_over_removed_row": 202,
+    "tests": {
+      "S19A_FOCAL_DEDUP": {
+        "no_equal_neighbours": {
+          "n_jumps": 222,
+          "n_draws": 1000,
+          "i_off_bits": 1.2947432109816148,
+          "excess_mi": 0.23148468435436542,
+          "p_mi": 0.000999000999000999,
+          "excess_needed": 0.08023835116115352
+        },
+        "without_top_date": {
+          "n_jumps": 209,
+          "n_draws": 1000,
+          "i_off_bits": 1.2577424803670325,
+          "excess_mi": 0.22012000929544318,
+          "p_mi": 0.000999000999000999,
+          "excess_needed": 0.08237759184866134
+        },
+        "blocks_of_ten": {
+          "n_jumps": 222,
+          "n_draws": 1000,
+          "i_off_bits": 1.2947432109816148,
+          "excess_mi": 0.23148468435436542,
+          "p_mi": 0.000999000999000999,
+          "excess_needed": 0.08023835116115352
+        },
+        "over_one_click_apart": {
+          "n_jumps": 77,
+          "n_draws": 1000,
+          "i_off_bits": 1.7823941140542245,
+          "excess_mi": 0.07754369375180281,
+          "p_mi": 0.0989010989010989,
+          "excess_needed": 0.10754724774333613
+        },
+        "over_one_click_apart_10i_as_18": {
+          "n_jumps": 85,
+          "n_draws": 1000,
+          "i_off_bits": 1.744635111009226,
+          "excess_mi": 0.1712418082046887,
+          "p_mi": 0.011988011988011988,
+          "excess_needed": 0.11383484324860382
+        }
+      },
+      "S19A_FOCAL_DROP_BOTH": {
+        "no_equal_neighbours": {
+          "n_jumps": 219,
+          "n_draws": 1000,
+          "i_off_bits": 1.2961941901772465,
+          "excess_mi": 0.24318960637658815,
+          "p_mi": 0.000999000999000999,
+          "excess_needed": 0.08144129820614388
+        },
+        "without_top_date": {
+          "n_jumps": 206,
+          "n_draws": 1000,
+          "i_off_bits": 1.2596336333725853,
+          "excess_mi": 0.23348589991138713,
+          "p_mi": 0.000999000999000999,
+          "excess_needed": 0.08199145526788221
+        },
+        "blocks_of_ten": {
+          "n_jumps": 219,
+          "n_draws": 1000,
+          "i_off_bits": 1.2961941901772465,
+          "excess_mi": 0.24318960637658815,
+          "p_mi": 0.000999000999000999,
+          "excess_needed": 0.08144129820614388
+        },
+        "over_one_click_apart": {
+          "n_jumps": 75,
+          "n_draws": 1000,
+          "i_off_bits": 1.782356299519787,
+          "excess_mi": 0.09040524125779736,
+          "p_mi": 0.0899100899100899,
+          "excess_needed": 0.11546715805646546
+        },
+        "over_one_click_apart_10i_as_18": {
+          "n_jumps": 83,
+          "n_draws": 1000,
+          "i_off_bits": 1.740211628843366,
+          "excess_mi": 0.18448197556894397,
+          "p_mi": 0.008991008991008992,
+          "excess_needed": 0.13141409425319095
+        }
+      },
+      "S19A_FOCAL_RAW": {
+        "no_equal_neighbours": {
+          "n_jumps": 226,
+          "n_draws": 1000,
+          "i_off_bits": 1.3018681215217385,
+          "excess_mi": 0.23754457392591855,
+          "p_mi": 0.000999000999000999,
+          "excess_needed": 0.07774850664505806
+        },
+        "without_top_date": {
+          "n_jumps": 213,
+          "n_draws": 1000,
+          "i_off_bits": 1.2647338721251018,
+          "excess_mi": 0.22829725292756065,
+          "p_mi": 0.000999000999000999,
+          "excess_needed": 0.08223327021187177
+        },
+        "blocks_of_ten": {
+          "n_jumps": 226,
+          "n_draws": 1000,
+          "i_off_bits": 1.3018681215217385,
+          "excess_mi": 0.23754457392591855,
+          "p_mi": 0.000999000999000999,
+          "excess_needed": 0.07774850664505806
+        },
+        "over_one_click_apart": {
+          "n_jumps": 79,
+          "n_draws": 1000,
+          "i_off_bits": 1.7984232643675553,
+          "excess_mi": 0.08510951015224189,
+          "p_mi": 0.07192807192807193,
+          "excess_needed": 0.0972156179001753
+        },
+        "over_one_click_apart_10i_as_18": {
+          "n_jumps": 87,
+          "n_draws": 1000,
+          "i_off_bits": 1.763296719922951,
+          "excess_mi": 0.1780942931944447,
+          "p_mi": 0.00999000999000999,
+          "excess_needed": 0.1152566604226044
+        }
+      },
+      "S19A_FOCAL_GAP15S": {
+        "no_equal_neighbours": {
+          "n_jumps": 202,
+          "n_draws": 1000,
+          "i_off_bits": 1.3728020681216273,
+          "excess_mi": 0.1907525044258136,
+          "p_mi": 0.000999000999000999,
+          "excess_needed": 0.08682751773202457
+        },
+        "without_top_date": {
+          "n_jumps": 193,
+          "n_draws": 1000,
+          "i_off_bits": 1.3436125104106167,
+          "excess_mi": 0.18444427728774104,
+          "p_mi": 0.000999000999000999,
+          "excess_needed": 0.08543362881160821
+        },
+        "blocks_of_ten": {
+          "n_jumps": 202,
+          "n_draws": 1000,
+          "i_off_bits": 1.3728020681216273,
+          "excess_mi": 0.1907525044258136,
+          "p_mi": 0.000999000999000999,
+          "excess_needed": 0.08682751773202457
+        },
+        "over_one_click_apart": {
+          "n_jumps": 69,
+          "n_draws": 1000,
+          "i_off_bits": 1.7817723925956435,
+          "excess_mi": 0.05529556027153859,
+          "p_mi": 0.16983016983016982,
+          "excess_needed": 0.09616224669780826
+        },
+        "over_one_click_apart_10i_as_18": {
+          "n_jumps": 77,
+          "n_draws": 1000,
+          "i_off_bits": 1.7413994930312595,
+          "excess_mi": 0.12059813707320655,
+          "p_mi": 0.03496503496503497,
+          "excess_needed": 0.09978921816599251
+        }
+      },
+      "S782M_CLEAN_DEDUP": {
+        "no_equal_neighbours": {
+          "n_jumps": 2603,
+          "n_draws": 1000,
+          "i_off_bits": 1.1581249610220579,
+          "excess_mi": 0.18834738271191176,
+          "p_mi": 0.000999000999000999,
+          "excess_needed": 0.024723791552870633
+        },
+        "without_top_date": {
+          "n_jumps": 2452,
+          "n_draws": 1000,
+          "i_off_bits": 1.11904974645127,
+          "excess_mi": 0.1813550249166065,
+          "p_mi": 0.000999000999000999,
+          "excess_needed": 0.025672795283386063
+        },
+        "blocks_of_ten": {
+          "n_jumps": 2603,
+          "n_draws": 1000,
+          "i_off_bits": 1.1581249610220579,
+          "excess_mi": 0.13197852374294872,
+          "p_mi": 0.000999000999000999,
+          "excess_needed": 0.02353472049559513
+        },
+        "over_one_click_apart": {
+          "n_jumps": 559,
+          "n_draws": 1000,
+          "i_off_bits": 1.7287029485202603,
+          "excess_mi": 0.017696411713365556,
+          "p_mi": 0.22677322677322678,
+          "excess_needed": 0.0416831088873475
+        }
+      },
+      "S782M_CLEAN_CONF80": {
+        "no_equal_neighbours": {
+          "n_jumps": 1710,
+          "n_draws": 1000,
+          "i_off_bits": 1.1834574808177996,
+          "excess_mi": 0.160482844267954,
+          "p_mi": 0.000999000999000999,
+          "excess_needed": 0.028663858151914745
+        },
+        "without_top_date": {
+          "n_jumps": 1630,
+          "n_draws": 1000,
+          "i_off_bits": 1.1172264867778,
+          "excess_mi": 0.14834768176479074,
+          "p_mi": 0.000999000999000999,
+          "excess_needed": 0.03075504006733909
+        },
+        "blocks_of_ten": {
+          "n_jumps": 1710,
+          "n_draws": 1000,
+          "i_off_bits": 1.1834574808177996,
+          "excess_mi": 0.13179887735605034,
+          "p_mi": 0.000999000999000999,
+          "excess_needed": 0.02922964443571563
+        },
+        "over_one_click_apart": {
+          "n_jumps": 501,
+          "n_draws": 1000,
+          "i_off_bits": 1.7456010150005206,
+          "excess_mi": 0.029507079025500538,
+          "p_mi": 0.13086913086913088,
+          "excess_needed": 0.04335602514277137
+        }
+      },
+      "S782M_BAL": {
+        "no_equal_neighbours": {
+          "n_jumps": 1140,
+          "n_draws": 1000,
+          "i_off_bits": 0.7962344983881274,
+          "excess_mi": 0.16680698853183373,
+          "p_mi": 0.000999000999000999,
+          "excess_needed": 0.030008192623986796
+        },
+        "without_top_date": {
+          "n_jumps": 1082,
+          "n_draws": 1000,
+          "i_off_bits": 0.7489150647789231,
+          "excess_mi": 0.1434992210755378,
+          "p_mi": 0.000999000999000999,
+          "excess_needed": 0.03177133506502994
+        },
+        "blocks_of_ten": {
+          "n_jumps": 1140,
+          "n_draws": 1000,
+          "i_off_bits": 0.7962344983881274,
+          "excess_mi": 0.09131975503758827,
+          "p_mi": 0.000999000999000999,
+          "excess_needed": 0.03143951845744397
+        },
+        "over_one_click_apart": {
+          "n_jumps": 71,
+          "n_draws": 1000,
+          "i_off_bits": 1.9910540114734219,
+          "excess_mi": -0.03396642804489414,
+          "p_mi": 0.7472527472527473,
+          "excess_needed": 0.07991033011698656
+        }
+      },
+      "S782M_HEL": {
+        "no_equal_neighbours": {
+          "n_jumps": 1463,
+          "n_draws": 1000,
+          "i_off_bits": 0.8652196084789997,
+          "excess_mi": 0.16133504344376304,
+          "p_mi": 0.000999000999000999,
+          "excess_needed": 0.02747182350635724
+        },
+        "without_top_date": {
+          "n_jumps": 1450,
+          "n_draws": 1000,
+          "i_off_bits": 0.8414952895444853,
+          "excess_mi": 0.1623073352187142,
+          "p_mi": 0.000999000999000999,
+          "excess_needed": 0.02907610956219575
+        },
+        "blocks_of_ten": {
+          "n_jumps": 1463,
+          "n_draws": 1000,
+          "i_off_bits": 0.8652196084789997,
+          "excess_mi": 0.13062088432384455,
+          "p_mi": 0.000999000999000999,
+          "excess_needed": 0.02816912531723803
+        },
+        "over_one_click_apart": {
+          "n_jumps": 488,
+          "n_draws": 1000,
+          "i_off_bits": 1.5974914442153267,
+          "excess_mi": 0.007275699496514854,
+          "p_mi": 0.3866133866133866,
+          "excess_needed": 0.04307701893930438
+        }
+      },
+      "S02_ALL": {
+        "no_equal_neighbours": {
+          "n_jumps": 14722,
+          "n_draws": 200,
+          "i_off_bits": 1.5762366215958128,
+          "excess_mi": 0.18987916264703575,
+          "p_mi": 0.004975124378109453,
+          "excess_needed": 0.012230473298203703
+        },
+        "without_top_date": {
+          "n_jumps": 13827,
+          "n_draws": 200,
+          "i_off_bits": 1.516701954615608,
+          "excess_mi": 0.18250594831856226,
+          "p_mi": 0.004975124378109453,
+          "excess_needed": 0.01218277913878052
+        },
+        "blocks_of_ten": {
+          "n_jumps": 14722,
+          "n_draws": 200,
+          "i_off_bits": 1.5762366215958128,
+          "excess_mi": 0.09780894649597749,
+          "p_mi": 0.004975124378109453,
+          "excess_needed": 0.0097841922442925
+        },
+        "over_one_click_apart": {
+          "n_jumps": 5962,
+          "n_draws": 200,
+          "i_off_bits": 2.1540829666981165,
+          "excess_mi": 0.06904944455725692,
+          "p_mi": 0.004975124378109453,
+          "excess_needed": 0.01658317812795218
+        }
+      },
+      "S02_FP": {
+        "no_equal_neighbours": {
+          "n_jumps": 1465,
+          "n_draws": 200,
+          "i_off_bits": 1.4891821347092187,
+          "excess_mi": 0.13456190595762085,
+          "p_mi": 0.004975124378109453,
+          "excess_needed": 0.03502422660242965
+        },
+        "without_top_date": {
+          "n_jumps": 1407,
+          "n_draws": 200,
+          "i_off_bits": 1.454722861915609,
+          "excess_mi": 0.13219012298683697,
+          "p_mi": 0.004975124378109453,
+          "excess_needed": 0.03041876821200651
+        },
+        "blocks_of_ten": {
+          "n_jumps": 1465,
+          "n_draws": 200,
+          "i_off_bits": 1.4891821347092187,
+          "excess_mi": 0.1059229216629416,
+          "p_mi": 0.004975124378109453,
+          "excess_needed": 0.034244819644969615
+        },
+        "over_one_click_apart": {
+          "n_jumps": 460,
+          "n_draws": 200,
+          "i_off_bits": 2.673056408523013,
+          "excess_mi": 0.10337366274706872,
+          "p_mi": 0.004975124378109453,
+          "excess_needed": 0.03879597267064483
+        }
+      },
+      "S02_PALI": {
+        "no_equal_neighbours": {
+          "n_jumps": 1340,
+          "n_draws": 200,
+          "i_off_bits": 1.1314145678802294,
+          "excess_mi": 0.11050056079186232,
+          "p_mi": 0.004975124378109453,
+          "excess_needed": 0.03163386909172816
+        },
+        "without_top_date": {
+          "n_jumps": 1267,
+          "n_draws": 200,
+          "i_off_bits": 1.1276760783361357,
+          "excess_mi": 0.09816200470551961,
+          "p_mi": 0.004975124378109453,
+          "excess_needed": 0.037634079292554024
+        },
+        "blocks_of_ten": {
+          "n_jumps": 1340,
+          "n_draws": 200,
+          "i_off_bits": 1.1314145678802294,
+          "excess_mi": 0.03405724571623692,
+          "p_mi": 0.05472636815920398,
+          "excess_needed": 0.03369617985696505
+        },
+        "over_one_click_apart": {
+          "n_jumps": 674,
+          "n_draws": 200,
+          "i_off_bits": 1.7132834855621588,
+          "excess_mi": 0.036660673555056755,
+          "p_mi": 0.11940298507462686,
+          "excess_needed": 0.04704167050685637
+        }
+      },
+      "S02_PO": {
+        "no_equal_neighbours": {
+          "n_jumps": 1428,
+          "n_draws": 200,
+          "i_off_bits": 0.748187770993122,
+          "excess_mi": 0.08337708399865518,
+          "p_mi": 0.004975124378109453,
+          "excess_needed": 0.030063839832210504
+        },
+        "without_top_date": {
+          "n_jumps": 1379,
+          "n_draws": 200,
+          "i_off_bits": 0.7364661258713556,
+          "excess_mi": 0.07665683265181067,
+          "p_mi": 0.004975124378109453,
+          "excess_needed": 0.027654781463112843
+        },
+        "blocks_of_ten": {
+          "n_jumps": 1428,
+          "n_draws": 200,
+          "i_off_bits": 0.748187770993122,
+          "excess_mi": 0.04221051502677731,
+          "p_mi": 0.009950248756218905,
+          "excess_needed": 0.03124321437011346
+        },
+        "over_one_click_apart": {
+          "n_jumps": 698,
+          "n_draws": 200,
+          "i_off_bits": 1.585771054467556,
+          "excess_mi": 0.025641305961190186,
+          "p_mi": 0.17412935323383086,
+          "excess_needed": 0.04056819615483298
+        }
+      },
+      "S02_REG": {
+        "no_equal_neighbours": {
+          "n_jumps": 5063,
+          "n_draws": 200,
+          "i_off_bits": 0.9814159831975005,
+          "excess_mi": 0.11504155160009144,
+          "p_mi": 0.004975124378109453,
+          "excess_needed": 0.015250752826806213
+        },
+        "without_top_date": {
+          "n_jumps": 4168,
+          "n_draws": 200,
+          "i_off_bits": 0.8312348958198065,
+          "excess_mi": 0.08497344708058197,
+          "p_mi": 0.004975124378109453,
+          "excess_needed": 0.014972435706527731
+        },
+        "blocks_of_ten": {
+          "n_jumps": 5063,
+          "n_draws": 200,
+          "i_off_bits": 0.9814159831975005,
+          "excess_mi": 0.04767437881759551,
+          "p_mi": 0.004975124378109453,
+          "excess_needed": 0.015490785109123384
+        },
+        "over_one_click_apart": {
+          "n_jumps": 1866,
+          "n_draws": 200,
+          "i_off_bits": 1.4946171128571943,
+          "excess_mi": 0.036693265371935624,
+          "p_mi": 0.009950248756218905,
+          "excess_needed": 0.023526769985425355
+        }
+      },
+      "S02_RI": {
+        "no_equal_neighbours": {
+          "n_jumps": 1313,
+          "n_draws": 200,
+          "i_off_bits": 1.6336493803729086,
+          "excess_mi": 0.15922461657700593,
+          "p_mi": 0.004975124378109453,
+          "excess_needed": 0.036265108494765386
+        },
+        "without_top_date": {
+          "n_jumps": 1170,
+          "n_draws": 200,
+          "i_off_bits": 1.5931773409872343,
+          "excess_mi": 0.11917909036546481,
+          "p_mi": 0.004975124378109453,
+          "excess_needed": 0.036911881694632775
+        },
+        "blocks_of_ten": {
+          "n_jumps": 1313,
+          "n_draws": 200,
+          "i_off_bits": 1.6336493803729086,
+          "excess_mi": 0.08257761756629511,
+          "p_mi": 0.004975124378109453,
+          "excess_needed": 0.03556910628504539
+        },
+        "over_one_click_apart": {
+          "n_jumps": 572,
+          "n_draws": 200,
+          "i_off_bits": 2.3437923477045075,
+          "excess_mi": 0.08936098762963995,
+          "p_mi": 0.004975124378109453,
+          "excess_needed": 0.057697692604694595
+        }
+      },
+      "S02_SH": {
+        "no_equal_neighbours": {
+          "n_jumps": 3273,
+          "n_draws": 200,
+          "i_off_bits": 1.291353531898761,
+          "excess_mi": 0.20383029265641306,
+          "p_mi": 0.004975124378109453,
+          "excess_needed": 0.021503303457461653
+        },
+        "without_top_date": {
+          "n_jumps": 3211,
+          "n_draws": 200,
+          "i_off_bits": 1.2849846499627346,
+          "excess_mi": 0.19940597843746977,
+          "p_mi": 0.004975124378109453,
+          "excess_needed": 0.026433556642678102
+        },
+        "blocks_of_ten": {
+          "n_jumps": 3273,
+          "n_draws": 200,
+          "i_off_bits": 1.291353531898761,
+          "excess_mi": 0.1297350194354383,
+          "p_mi": 0.004975124378109453,
+          "excess_needed": 0.021401646693375742
+        },
+        "over_one_click_apart": {
+          "n_jumps": 1306,
+          "n_draws": 200,
+          "i_off_bits": 2.0824143168380305,
+          "excess_mi": 0.06845336281437708,
+          "p_mi": 0.004975124378109453,
+          "excess_needed": 0.03539523818086687
+        }
+      },
+      "S02_SI": {
+        "no_equal_neighbours": {
+          "n_jumps": 840,
+          "n_draws": 200,
+          "i_off_bits": 1.555788581877719,
+          "excess_mi": 0.27107187529667964,
+          "p_mi": 0.004975124378109453,
+          "excess_needed": 0.04481512954938505
+        },
+        "without_top_date": {
+          "n_jumps": 795,
+          "n_draws": 200,
+          "i_off_bits": 1.4622773992497415,
+          "excess_mi": 0.2544037783738464,
+          "p_mi": 0.004975124378109453,
+          "excess_needed": 0.041893319513241156
+        },
+        "blocks_of_ten": {
+          "n_jumps": 840,
+          "n_draws": 200,
+          "i_off_bits": 1.555788581877719,
+          "excess_mi": 0.12844824388653575,
+          "p_mi": 0.004975124378109453,
+          "excess_needed": 0.03971854659921359
+        },
+        "over_one_click_apart": {
+          "n_jumps": 386,
+          "n_draws": 200,
+          "i_off_bits": 2.2706736617306142,
+          "excess_mi": 0.05474058327460174,
+          "p_mi": 0.07462686567164178,
+          "excess_needed": 0.06366248113763096
+        }
+      }
+    },
+    "calibration": {
+      "S19A_FOCAL_DEDUP": {
+        "n_sets": 200,
+        "n_draws": 99,
+        "sets_with_p_below_05": {
+          "planned_shuffle": 1,
+          "no_equal_neighbours": 12
+        },
+        "planned_shuffle_lost_share": 0.16927927927927933
+      },
+      "S782M_CLEAN_DEDUP": {
+        "n_sets": 40,
+        "n_draws": 99,
+        "sets_with_p_below_05": {
+          "planned_shuffle": 37,
+          "no_equal_neighbours": 3
+        },
+        "planned_shuffle_lost_share": 0.15457933154053016
+      },
+      "S02_ALL": {
+        "n_sets": 5,
+        "n_draws": 99,
+        "sets_with_p_below_05": {
+          "planned_shuffle": 5,
+          "no_equal_neighbours": 1
+        },
+        "planned_shuffle_lost_share": 0.10903274011683195
+      }
+    }
   }
 }

@@ -16,6 +16,7 @@ import os
 import random
 from collections import Counter, defaultdict
 from decimal import Decimal, InvalidOperation
+from multiprocessing import Pool
 from pathlib import Path
 from typing import Any
 
@@ -344,12 +345,17 @@ def load_s19a(path: Path) -> tuple[dict[str, list[tuple[str, str, list[str]]]], 
 
 def load_s782m(path: Path) -> tuple[dict[str, list[tuple[str, str, list[str]]]], dict[str, int]]:
     clean_rows: list[dict[str, Any]] = []
+    file_order: dict[tuple[str, ...], list[tuple[int, int]]] = defaultdict(list)
     n_total = 0
     n_contaminated = 0
     with path.open("r", encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
         for row_idx, row in enumerate(reader, start=1):
             n_total += 1
+            num = parse_int_strict(row.get("codanum", ""))
+            file_order[tuple(row.get(k, "").strip() for k in ("year", "month", "day", "loc", "file"))].append(
+                (num if num is not None else 10**12, row_idx)
+            )
             contam = row.get("codacontam", "").strip().lower()
             if contam != "clean":
                 n_contaminated += 1
@@ -430,6 +436,17 @@ def load_s782m(path: Path) -> tuple[dict[str, list[tuple[str, str, list[str]]]],
         "S782M_BAL": make_bouts(bal_rows),
         "S782M_HEL": make_bouts(hel_rows),
     }
+    type_of = {r["row_idx"]: r["type"] for r in dedup_rows}
+    bridged = 0
+    for order in file_order.values():
+        prev, gap = None, False
+        for _, row_idx in sorted(order):
+            if row_idx not in type_of:
+                gap = True
+                continue
+            if prev is not None and type_of[row_idx] != prev and gap:
+                bridged += 1
+            prev, gap = type_of[row_idx], False
     hygiene = {
         "n_csv_rows": n_total,
         "n_contaminated_dropped": n_contaminated,
@@ -439,6 +456,7 @@ def load_s782m(path: Path) -> tuple[dict[str, list[tuple[str, str, list[str]]]],
         "n_clean_conf80": len(conf80_rows),
         "n_bal": len(bal_rows),
         "n_hel": len(hel_rows),
+        "n_jumps_over_removed_row": bridged,
     }
     return cohorts, hygiene
 
@@ -1106,6 +1124,183 @@ def evaluate_verdict(results_by_cohort: dict[str, dict[str, Any]]) -> dict[str, 
     }
 
 
+# ---------------------------------------------------------------------------
+# Added after scoring (27 December 2026, after review). Not in the frozen plan.
+# The planned shuffle can put two equal types side by side and then drops that
+# pair, so it does not keep X_t != X_(t+1). The shuffle below never does.
+# ---------------------------------------------------------------------------
+
+SEED_ADDED = 20261231
+N_ADDED = 1000
+N_ADDED_S02 = 200
+BLOCK = 10
+# "10i" in S19A means ten clicks or more. 41 of its 52 scored codas have 15 or more.
+TEN_OR_MORE = {"10i": 18}
+
+
+def type_clicks(label: str, override: dict[str, int] | None = None) -> int:
+    """Clicks named by a published type: 5R1 is 5, 1+1+3 is 5, S782M 43 is 4, S02 1010 is 10."""
+    if override and label in override:
+        return override[label]
+    if label == "1+31":
+        return 4
+    if "+" in label:
+        return sum(int(x) for x in label.split("+"))
+    if not label.isdigit():
+        return int("".join(ch for ch in label[:2] if ch.isdigit()))
+    return 10 if label.startswith("10") else int(label[0])
+
+
+def shuffle_apart(seq: list[int], rng: random.Random, close: list[list[bool]], block: int = 0) -> list[int]:
+    """Random swaps and turned stretches, inside blocks if block > 0, that never leave a close pair side by side.
+
+    The swaps are those of constrained_block_shuffle in ../coda_order_reversibility.py (T-1852,
+    @Against61), copied because that file needs NumPy. Swaps alone miss some orders when near
+    types are forbidden too, so every second move turns a stretch round instead.
+    """
+    x = seq[:]
+    n = len(x)
+    size = block or n
+    for step in range(24 * n):
+        i = rng.randrange(n)
+        start = i // size * size
+        j = rng.randrange(start, min(n, start + size))
+        if step % 2:
+            if i > j:
+                i, j = j, i
+            if not ((i > 0 and close[x[i - 1]][x[j]]) or (j + 1 < n and close[x[i]][x[j + 1]])):
+                x[i : j + 1] = x[i : j + 1][::-1]
+            continue
+        if x[i] == x[j]:
+            continue
+        x[i], x[j] = x[j], x[i]
+        if (
+            (i > 0 and close[x[i - 1]][x[i]])
+            or (i + 1 < n and close[x[i]][x[i + 1]])
+            or (j > 0 and close[x[j - 1]][x[j]])
+            or (j + 1 < n and close[x[j]][x[j + 1]])
+        ):
+            x[i], x[j] = x[j], x[i]
+    return x
+
+
+def shuffle_planned(seq: list[int], rng: random.Random) -> list[int]:
+    x = seq[:]
+    rng.shuffle(x)
+    return x
+
+
+def mi_of(seqs: list[list[int]]) -> tuple[float, int]:
+    counts: dict[tuple[int, int], int] = defaultdict(int)
+    n = 0
+    for s in seqs:
+        for a, b in zip(s, s[1:]):
+            if a != b:
+                counts[(a, b)] += 1
+                n += 1
+    return compute_mi_from_counts(counts, n), n
+
+
+def keep_apart(seq: list[str], override: dict[str, int] | None) -> list[str]:
+    """Drop each call within one click of the last kept call (strict_no_pm1 of T-1852)."""
+    out = seq[:1]
+    for t in seq[1:]:
+        if abs(type_clicks(t, override) - type_clicks(out[-1], override)) > 1:
+            out.append(t)
+    return out
+
+
+def added_test(job: tuple[Any, ...]) -> tuple[Any, dict[str, Any]]:
+    key, seqs, near, block, override, n_draws = job
+    if near:
+        seqs = [keep_apart(s, override) for s in seqs]
+    seqs = [s for s in seqs if len(s) >= 2]
+    types = sorted({t for s in seqs for t in s})
+    ident = {t: i for i, t in enumerate(types)}
+    clicks = [type_clicks(t, override) for t in types]
+    close = [[abs(p - q) <= 1 if near else i == j for j, q in enumerate(clicks)] for i, p in enumerate(clicks)]
+    coded = [[ident[t] for t in s] for s in seqs]
+    obs, n = mi_of(coded)
+    rng = random.Random(SEED_ADDED)
+    vals = sorted(mi_of([shuffle_apart(s, rng, close, block) for s in coded])[0] for _ in range(n_draws))
+    mean = sum(vals) / n_draws
+    return key, {
+        "n_jumps": n,
+        "n_draws": n_draws,
+        "i_off_bits": obs,
+        "excess_mi": obs - mean,
+        "p_mi": (1 + sum(v >= obs - 1e-12 for v in vals)) / (n_draws + 1),
+        "excess_needed": quantile_linear(vals, 0.95) - mean,
+    }
+
+
+def calibrate(job: tuple[Any, ...]) -> tuple[Any, dict[str, Any]]:
+    """Put each sequence in random order without repeats, then test it with both shuffles."""
+    key, seqs, n_sets, n_draws = job
+    types = sorted({t for s in seqs for t in s})
+    ident = {t: i for i, t in enumerate(types)}
+    close = [[i == j for j in range(len(types))] for i in range(len(types))]
+    coded = [[ident[t] for t in s] for s in seqs if len(s) >= 2]
+    rng = random.Random(SEED_ADDED + 1)
+    n_jumps = mi_of(coded)[1]
+    kept = [mi_of([shuffle_planned(s, rng) for s in coded])[1] for _ in range(100)]
+    low = {"planned_shuffle": 0, "no_equal_neighbours": 0}
+    for _ in range(n_sets):
+        made = [shuffle_apart(s, rng, close) for s in coded]
+        obs = mi_of(made)[0]
+        for name in low:
+            ge = 0
+            for _ in range(n_draws):
+                draw = [shuffle_planned(s, rng) if name == "planned_shuffle" else shuffle_apart(s, rng, close) for s in made]
+                ge += mi_of(draw)[0] >= obs - 1e-12
+            low[name] += (1 + ge) / (n_draws + 1) < 0.05
+    return key, {
+        "n_sets": n_sets,
+        "n_draws": n_draws,
+        "sets_with_p_below_05": low,
+        "planned_shuffle_lost_share": 1 - sum(kept) / len(kept) / n_jumps,
+    }
+
+
+def added_after_scoring(
+    cohorts: dict[str, list[tuple[str, str, list[str]]]], planned: dict[str, dict[str, Any]], bridged: int
+) -> dict[str, Any]:
+    jobs: list[tuple[Any, ...]] = []
+    calib: list[tuple[Any, ...]] = []
+    share: dict[str, float] = {}
+    sets = {"S19A_FOCAL_DEDUP": (200, 99), "S782M_CLEAN_DEDUP": (40, 99), "S02_ALL": (5, 99)}
+    for name, bouts in cohorts.items():
+        dated = [(d, run_collapse(seq)) for d, _, seq in sorted(bouts, key=lambda x: (x[0], x[1]))]
+        seqs = [s for _, s in dated]
+        pairs = [(a, b) for s in seqs for a, b in zip(s, s[1:])]
+        share[name] = sum(abs(type_clicks(a) - type_clicks(b)) <= 1 for a, b in pairs) / len(pairs)
+        top = planned[name]["lodo"]["top_leverage_mi_date"]
+        n = N_ADDED_S02 if name.startswith("S02") else N_ADDED
+        jobs += [
+            ((name, "no_equal_neighbours"), seqs, False, 0, None, n),
+            ((name, "without_top_date"), [s for d, s in dated if d != top], False, 0, None, n),
+            ((name, "blocks_of_ten"), seqs, False, BLOCK, None, n),
+            ((name, "over_one_click_apart"), seqs, True, 0, None, n),
+        ]
+        if name.startswith("S19A"):
+            jobs.append(((name, "over_one_click_apart_10i_as_18"), seqs, True, 0, TEN_OR_MORE, n))
+        if name in sets:
+            calib.append((name, seqs, *sets[name]))
+    tests: dict[str, dict[str, Any]] = {name: {} for name in cohorts}
+    with Pool() as pool:
+        calibration = pool.map_async(calibrate, calib, 1)
+        for (name, test), res in pool.imap(added_test, jobs, 1):
+            tests[name][test] = res
+        return {
+            "note": "Added after scoring, 27 December 2026. Not in the frozen plan.",
+            "seed": SEED_ADDED,
+            "share_of_jumps_within_one_click": share,
+            "s782m_jumps_over_removed_row": bridged,
+            "tests": tests,
+            "calibration": dict(calibration.get()),
+        }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Score coda transition irreversibility & off-diagonal Markov MI.")
     parser.add_argument(
@@ -1122,6 +1317,11 @@ def main() -> None:
         "--json-out",
         type=Path,
         default=Path("experiments/coda-transition-irreversibility/results.json"),
+    )
+    parser.add_argument(
+        "--added-only",
+        action="store_true",
+        help="Keep the planned numbers in --json-out and only redo the analyses added after scoring.",
     )
     args = parser.parse_args()
 
@@ -1141,6 +1341,20 @@ def main() -> None:
     s782m_cohorts, s782m_hyg = load_s782m(p_s782m)
     s01_cohorts, s01_hyg = load_s01(p_s01)
     s02_cohorts, s02_clans, s02_hyg = load_s02(p_s02)
+
+    if args.added_only:
+        payload = json.loads(args.json_out.read_text(encoding="utf-8"))
+        planned = payload["cohorts"] | {f"S02_{c}": r for c, r in payload["s02_clans"].items()}
+        shuffled = {**s19a_cohorts, **s782m_cohorts, **s02_cohorts}
+        shuffled |= {f"S02_{c}": b for c, b in sorted(s02_clans.items()) if c in payload["s02_clans"]}
+        payload["added_after_scoring"] = added_after_scoring(
+            shuffled, planned, s782m_hyg["n_jumps_over_removed_row"]
+        )
+        args.json_out.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        for name, tests in payload["added_after_scoring"]["tests"].items():
+            print(name, {k: (r["n_jumps"], round(r["excess_mi"], 4), round(r["p_mi"], 4)) for k, r in tests.items()})
+        print(payload["added_after_scoring"]["calibration"])
+        return
 
     ordered_cohorts: list[tuple[str, list[tuple[str, str, list[str]]]]] = [
         ("S19A_FOCAL_DEDUP", s19a_cohorts["S19A_FOCAL_DEDUP"]),
@@ -1163,7 +1377,6 @@ def main() -> None:
     # S02 per-clan breakdown for clans with >= 5 dates and >= 50 offdiag transitions
     s02_clan_results: dict[str, dict[str, Any]] = {}
     for clan, bouts in sorted(s02_clans.items()):
-        # Quick pre-check
         res = analyze_cohort(f"S02_CLAN_{clan}", bouts)
         if res.get("n_dates", 0) >= 5 and res.get("n_offdiag", 0) >= 50:
             s02_clan_results[clan] = res

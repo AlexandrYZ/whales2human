@@ -1,10 +1,20 @@
 #!/usr/bin/env python3
 """Independent stdlib-only verifier for coda-transition-irreversibility.
 
-Zero imports from score.py. Reads raw CSVs directly, verifies SHA-256 hashes,
-uses independent algorithms (BFS for cross-tag components, Fraction for exact
-nanosecond ICI keys, independent transition/null/bootstrap/LODO checks), and
-verifies exact agreement with results.json.
+Zero imports from score.py. Reads the raw CSVs directly.
+
+Covered, planned numbers (same seeds, exact agreement):
+  hashes, row counts, jumps, dates, both direction statistics and I_off, the
+  turned-days null and the planned shuffle for 11 sets and the S02 clans, both
+  nulls again without the top date, bootstrap intervals of the two primary
+  sets, and the planned verdict, derived here from the recomputed numbers.
+Covered, added after scoring (another shuffle, an exact draw for the shorter
+  sequences with near types cut, other seeds, agreement within a tolerance): every test with no equal neighbours, in blocks of ten and with
+  near types cut, the share of near jumps, the jumps over a removed row and the
+  calibration on the Dominica set.
+Not covered: the raw-sequence shuffle, bootstrap intervals of the other sets,
+  the lists of top pairs, the calibration on S782M and S02, and whether the
+  order in a table is order in time.
 """
 
 from __future__ import annotations
@@ -13,13 +23,16 @@ import argparse
 import csv
 import datetime
 import hashlib
+import itertools
 import json
 import math
 import os
 import random
+import re
 import sys
 from collections import Counter, defaultdict, deque
 from fractions import Fraction
+from multiprocessing import Pool
 from pathlib import Path
 from typing import Any
 
@@ -389,16 +402,24 @@ def load_s02_indep(path: Path) -> dict[str, list[tuple[str, str, list[str]]]]:
                 continue
             seen.add(key)
             cn = to_int(rec.get("coda_number", ""))
-            rows.append({"idx": idx, "date": dt, "grpvar": grpvar, "cn": cn if cn is not None else 10**12, "ct": ct})
+            rows.append(
+                {"idx": idx, "date": dt, "clan": clan, "grpvar": grpvar, "cn": cn if cn is not None else 10**12, "ct": ct}
+            )
 
-    grp: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
-    for r in rows:
-        grp[(r["date"], r["grpvar"])].append(r)
-    out = []
-    for dt, g in sorted(grp):
-        seq = sorted(grp[(dt, g)], key=lambda r: (r["cn"], r["idx"]))
-        out.append((dt, f"G:{g}", [r["ct"] for r in seq]))
-    return {"S02_ALL": out}
+    def build(srows: list[dict[str, Any]]) -> list[tuple[str, str, list[str]]]:
+        grp: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+        for r in srows:
+            grp[(r["date"], r["grpvar"])].append(r)
+        out = []
+        for dt, g in sorted(grp):
+            seq = sorted(grp[(dt, g)], key=lambda r: (r["cn"], r["idx"]))
+            out.append((dt, f"G:{g}", [r["ct"] for r in seq]))
+        return out
+
+    sets = {"S02_ALL": build(rows)}
+    for c in sorted({r["clan"] for r in rows}):
+        sets[f"S02_{c}"] = build([r for r in rows if r["clan"] == c])
+    return sets
 
 
 def mi_bits(mat: dict[tuple[int, int], int], total: int) -> float:
@@ -429,7 +450,7 @@ def assert_close(label: str, a: float, b: float, tol: float = 1e-10) -> None:
         raise AssertionError(f"Mismatch on {label}: got {a!r}, expected {b!r} (diff={abs(a-b):.3e})")
 
 
-def verify_cohort(name: str, bouts: list[tuple[str, str, list[str]]], expected: dict[str, Any], seeds: dict[str, int], n_null: int, n_boot: int) -> None:
+def verify_cohort(name: str, bouts: list[tuple[str, str, list[str]]], expected: dict[str, Any], seeds: dict[str, int], n_null: int, n_boot: int) -> dict[str, Any]:
     sbouts = sorted(bouts, key=lambda x: (x[0], x[1]))
     vocab = sorted({t for _, _, seq in sbouts for t in seq})
     t2i = {t: i for i, t in enumerate(vocab)}
@@ -499,47 +520,76 @@ def verify_cohort(name: str, bouts: list[tuple[str, str, list[str]]], expected: 
     assert_close(f"{name}.chi2_asym", c2_obs, expected["chi2_asym"])
     assert_close(f"{name}.i_off_bits", mi_obs, expected["i_off_bits"])
 
-    # Verify reversal null
-    rng = random.Random(seeds["rev_null"])
-    ge_tv = ge_c2 = 0
-    tv_sum = c2_sum = 0.0
-    for _ in range(n_null):
-        acc: dict[tuple[int, int], int] = defaultdict(int)
-        for dt in dates:
-            sgn = rng.choice((-1, 1))
-            for k, dv in d_diffs[dt]:
-                acc[k] += sgn * dv
-        tv_r, c2_r = asym_stats(acc, tot_sums, off_tr)
-        tv_sum += tv_r
-        c2_sum += c2_r
-        if tv_r >= tv_obs - 1e-15:
-            ge_tv += 1
-        if c2_r >= c2_obs - 1e-15:
-            ge_c2 += 1
-    assert_close(f"{name}.p_rev_tv", (1 + ge_tv) / (n_null + 1), expected["rev_null"]["p_rev_tv"])
-    assert_close(f"{name}.p_rev_chi2", (1 + ge_c2) / (n_null + 1), expected["rev_null"]["p_rev_chi2"])
-    assert_close(f"{name}.excess_tv", tv_obs - tv_sum / n_null, expected["rev_null"]["excess_tv"])
+    def without(dt: str) -> tuple[dict, dict, int, float]:
+        """Observed pair differences, pair sums, jumps and I_off with one date left out."""
+        day_dif, day_tot = dict(d_diffs[dt]), dict(d_sums[dt])
+        dif = {k: v - day_dif.get(k, 0) for k, v in tot_diffs.items()}
+        tot = {k: v - day_tot.get(k, 0) for k, v in tot_sums.items()}
+        left = {k: v - d_cnt[dt].get(k, 0) for k, v in tot_cnt.items()}
+        n_left = off_tr - d_noff[dt]
+        return dif, tot, n_left, mi_bits({k: v for k, v in left.items() if v}, n_left)
 
-    # Verify MI run-collapsed null
-    rng_m = random.Random(seeds["mi_null_run"])
-    ge_m = 0
-    m_sum = 0.0
-    for _ in range(n_null):
-        mc: dict[tuple[int, int], int] = defaultdict(int)
-        mn = 0
-        for seq in all_rseq:
-            cp = list(seq)
-            rng_m.shuffle(cp)
-            for u, v in zip(cp, cp[1:]):
-                if u != v:
-                    mc[(u, v)] += 1
-                    mn += 1
-        mr = mi_bits(mc, mn)
-        m_sum += mr
-        if mr >= mi_obs - 1e-15:
-            ge_m += 1
-    assert_close(f"{name}.p_mi_run", (1 + ge_m) / (n_null + 1), expected["mi_null_run"]["p_mi"])
-    assert_close(f"{name}.excess_mi_run", mi_obs - m_sum / n_null, expected["mi_null_run"]["excess_mi"])
+    def reversal(ds: list[str], dif: dict, tot: dict, n: int) -> tuple[float, float, float]:
+        tv0, c0 = asym_stats(dif, tot, n)
+        rng = random.Random(seeds["rev_null"])
+        ge_tv = ge_c2 = 0
+        tv_sum = 0.0
+        for _ in range(n_null):
+            acc: dict[tuple[int, int], int] = defaultdict(int)
+            for dt in ds:
+                sgn = rng.choice((-1, 1))
+                for k, dv in d_diffs[dt]:
+                    acc[k] += sgn * dv
+            tv_r, c2_r = asym_stats(acc, tot, n)
+            tv_sum += tv_r
+            ge_tv += tv_r >= tv0 - 1e-15
+            ge_c2 += c2_r >= c0 - 1e-15
+        return (1 + ge_tv) / (n_null + 1), (1 + ge_c2) / (n_null + 1), tv0 - tv_sum / n_null
+
+    def planned_shuffle(seqs: list[list[int]], obs: float) -> tuple[float, float]:
+        rng_m = random.Random(seeds["mi_null_run"])
+        ge_m = 0
+        m_sum = 0.0
+        for _ in range(n_null):
+            mc: dict[tuple[int, int], int] = defaultdict(int)
+            mn = 0
+            for seq in seqs:
+                cp = list(seq)
+                rng_m.shuffle(cp)
+                for u, v in zip(cp, cp[1:]):
+                    if u != v:
+                        mc[(u, v)] += 1
+                        mn += 1
+            mr = mi_bits(mc, mn)
+            m_sum += mr
+            ge_m += mr >= obs - 1e-15
+        return (1 + ge_m) / (n_null + 1), obs - m_sum / n_null
+
+    p_tv, p_c2, ex_tv = reversal(dates, tot_diffs, tot_sums, off_tr)
+    assert_close(f"{name}.p_rev_tv", p_tv, expected["rev_null"]["p_rev_tv"])
+    assert_close(f"{name}.p_rev_chi2", p_c2, expected["rev_null"]["p_rev_chi2"])
+    assert_close(f"{name}.excess_tv", ex_tv, expected["rev_null"]["excess_tv"])
+    p_mi, ex_mi = planned_shuffle(all_rseq, mi_obs)
+    assert_close(f"{name}.p_mi_run", p_mi, expected["mi_null_run"]["p_mi"])
+    assert_close(f"{name}.excess_mi_run", ex_mi, expected["mi_null_run"]["excess_mi"])
+
+    # The date that carries most of each statistic, and both tests without it
+    lodo = expected["lodo"]
+    parts = {dt: without(dt) for dt in dates}
+    top_tv = min(dates, key=lambda dt: (asym_stats(*parts[dt][:3])[0], dt))
+    top_mi = min(dates, key=lambda dt: (parts[dt][3], dt))
+    assert (top_tv, top_mi) == (lodo["top_leverage_tv_date"], lodo["top_leverage_mi_date"]), f"{name}: top dates"
+    p_tv_d, p_c2_d, _ = reversal([dt for dt in dates if dt != top_tv], *parts[top_tv][:3])
+    p_mi_d, ex_mi_d = planned_shuffle([s for dt in dates if dt != top_mi for s in d_rseq[dt]], parts[top_mi][3])
+    assert_close(f"{name}.p_rev_tv_drop_top", p_tv_d, lodo["p_rev_tv_drop_top"])
+    assert_close(f"{name}.p_rev_chi2_drop_top", p_c2_d, lodo["p_rev_chi2_drop_top"])
+    assert_close(f"{name}.p_mi_run_drop_top", p_mi_d, lodo["p_mi_run_drop_top"])
+    assert_close(f"{name}.excess_mi_run_drop_top", ex_mi_d, lodo["excess_mi_run_drop_top"])
+    found = {
+        "enough": len(dates) >= 10 and off_tr >= 100,
+        "p_tv": p_tv, "p_c2": p_c2, "ex_tv": ex_tv, "p_tv_d": p_tv_d, "p_c2_d": p_c2_d,
+        "p_mi": p_mi, "ex_mi": ex_mi, "p_mi_d": p_mi_d, "top_mi": top_mi,
+    }
 
     # Verify bootstrap CIs for primary cohorts
     if name in ("S19A_FOCAL_DEDUP", "S782M_CLEAN_DEDUP"):
@@ -598,6 +648,225 @@ def verify_cohort(name: str, bouts: list[tuple[str, str, list[str]]], expected: 
         assert_close(f"{name}.mi_boot_hi", lin_pct(bmi, 0.975), expected["mi_boot_ci95"][1])
         assert_close(f"{name}.ex_mi_boot_lo", lin_pct(bexmi, 0.025), expected["excess_mi_run_boot_ci95"][0])
         assert_close(f"{name}.ex_mi_boot_hi", lin_pct(bexmi, 0.975), expected["excess_mi_run_boot_ci95"][1])
+        found["lo_tv"], found["lo_mi"] = lin_pct(bextv, 0.025), lin_pct(bexmi, 0.025)
+    return found
+
+
+def planned_verdict(found: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """Section 4 of the frozen plan, from the numbers recomputed here."""
+    s19, med = found["S19A_FOCAL_DEDUP"], found["S782M_CLEAN_DEDUP"]
+
+    def direction(f: dict[str, Any]) -> bool:
+        return f["enough"] and max(f["p_tv"], f["p_c2"]) < 0.05 and min(f["ex_tv"], f["lo_tv"]) > 0 and min(f["p_tv_d"], f["p_c2_d"]) < 0.05
+
+    def coupling(f: dict[str, Any]) -> bool:
+        return f["enough"] and max(f["p_mi"], f["p_mi_d"]) < 0.05 and min(f["ex_mi"], f["lo_mi"]) > 0
+
+    gone = [min(found[k]["p_tv"], found[k]["p_c2"]) >= 0.10 for k in ("S19A_FOCAL_DROP_BOTH", "S782M_CLEAN_CONF80")]
+    d, c = [direction(s19), direction(med)], [coupling(s19), coupling(med)]
+    if (all(d) and not any(gone)) or (all(c) and any(d)):
+        name, folder = "SUPPORTED_CROSS_OCEAN", "current"
+    elif any(d) or all(c):
+        name, folder = "PARTIAL_SINGLE_OCEAN_OR_SYMMETRIC_MARKOV", "current"
+    else:
+        name, folder = "HETEROGENEOUS_OR_NULL", "failed"
+    return {
+        "verdict": name,
+        "destination": f"theories/{folder}/coda-transition-irreversibility.md",
+        "s19a_passes_irreversibility": d[0],
+        "s782m_passes_irreversibility": d[1],
+        "s19a_passes_markov_mi": c[0],
+        "s782m_passes_markov_mi": c[1],
+        "s19a_drop_both_collapsed": gone[0],
+        "s782m_conf80_collapsed": gone[1],
+    }
+
+
+# --- Added after scoring: recount with a differently written shuffle ---------
+
+TOLERANCE_BITS = 0.015
+N_DRAWS = 200
+N_DRAWS_S02 = 40
+
+
+def reinsert(seq: list, rng: random.Random, clash: Any, block: int = 0, rounds: int = 25) -> list:
+    """Take one item out and put it back elsewhere in its block, or turn a stretch round.
+    Undo if two neighbours clash."""
+    x = list(seq)
+    size = block or len(x)
+    for _ in range(rounds * len(x)):
+        i = rng.randrange(len(x))
+        lo = i - i % size
+        hi = min(len(x), lo + size)
+        j = rng.randrange(lo, hi)
+        if i == j:
+            continue
+        if rng.random() < 0.5:
+            a, b = min(i, j), max(i, j) + 1
+            y = x[:a] + x[a:b][::-1] + x[b:]
+            if not any(0 < k < len(x) and clash(y[k - 1], y[k]) for k in (a, b)):
+                x = y
+            continue
+        item = x.pop(i)
+        x.insert(j, item)
+        # New neighbours can only appear around the gap and around the item
+        spots = {i, i + 1, j, j + 1}
+        if any(0 < k < len(x) and clash(x[k - 1], x[k]) for k in spots):
+            x.pop(j)
+            x.insert(i, item)
+    return x
+
+
+def test_reinsert() -> None:
+    """All orders of a small bag without equal neighbours must come out equally often."""
+    bag = "AABBCD"
+    orders = {p for p in itertools.permutations(bag) if all(a != b for a, b in zip(p, p[1:]))}
+    rng = random.Random(1)
+    n = 200 * len(orders)
+    seen = Counter(tuple(reinsert(list("ABABCD"), rng, lambda a, b: a == b)) for _ in range(n))
+    assert set(seen) == orders, "reinsert misses or invents an order"
+    chi2 = sum((seen[o] - 200) ** 2 / 200 for o in orders)
+    assert chi2 < len(orders) + 4 * math.sqrt(2 * len(orders)), f"reinsert is not even: chi2 {chi2:.1f}"
+
+
+def even_orders(seq: list[str], table: dict[str, int]) -> Any:
+    """Exact draw: every order without near neighbours is equally likely. Counts the ways to go on
+    from each point. Returns None for a long sequence with too many points to count."""
+    size = sorted({table[t] for t in seq})
+    start = tuple(sum(table[t] == c for t in seq) for c in size)
+    if math.prod(c + 1 for c in start) > 20_000:
+        return None
+    ways: dict[tuple[tuple[int, ...], int | None], int] = {}
+
+    def nexts(left: tuple[int, ...], last: int | None) -> list[tuple[int, tuple[int, ...]]]:
+        return [
+            (j, left[:j] + (left[j] - 1,) + left[j + 1 :])
+            for j in range(len(size))
+            if left[j] and (last is None or abs(size[j] - size[last]) > 1)
+        ]
+
+    def count(left: tuple[int, ...], last: int | None) -> int:
+        if not any(left):
+            return 1
+        if (left, last) not in ways:
+            ways[left, last] = sum(count(rest, j) for j, rest in nexts(left, last))
+        return ways[left, last]
+
+    def draw(rng: random.Random) -> list[str]:
+        bags = [rng.sample(b, len(b)) for b in ([t for t in seq if table[t] == c] for c in size)]
+        left, last, out = start, None, []
+        while any(left):
+            options = nexts(left, last)
+            last, left = rng.choices(options, [count(rest, j) for j, rest in options])[0]
+            out.append(bags[last].pop())
+        return out
+
+    return draw
+
+
+def clicks_in(label: str) -> int:
+    """Click number a published type stands for."""
+    named = {"1+1+3": 5, "2+3": 5, "1+31": 4}
+    if label in named:
+        return named[label]
+    m = re.fullmatch(r"(10|\d)(?:[A-Z]\d?|i|\d+)", label)
+    assert m, f"unknown type {label}"
+    return int(m.group(1))
+
+
+def pairs_mi(seqs: list[list[str]]) -> tuple[float, int]:
+    c = Counter(p for s in seqs for p in zip(s, s[1:]) if p[0] != p[1])
+    return mi_bits(c, sum(c.values())), sum(c.values())
+
+
+def recount(seqs: list[list[str]], clash: Any, block: int, draws: int, seed: int, table: dict[str, int] | None) -> dict[str, float]:
+    seqs = [s for s in seqs if len(s) > 1]
+    obs, n = pairs_mi(seqs)
+    rng = random.Random(seed)
+    exact = [even_orders(s, table) if table else None for s in seqs]
+    vals = [
+        pairs_mi([e(rng) if e else reinsert(s, rng, clash, block, 24) for s, e in zip(seqs, exact)])[0]
+        for _ in range(draws)
+    ]
+    return {"n_jumps": n, "i_off_bits": obs, "excess_mi": obs - sum(vals) / draws, "p_mi": (1 + sum(v >= obs - 1e-12 for v in vals)) / (draws + 1)}
+
+
+def verify_added(job: tuple[str, list[tuple[str, str, list[str]]], dict[str, Any], str]) -> str:
+    name, bouts, added, top = job
+    dated = [(d, [t for t, _ in itertools.groupby(s)]) for d, _, s in sorted(bouts, key=lambda b: b[:2])]
+    seqs = [s for _, s in dated]
+    jumps = [p for s in seqs for p in zip(s, s[1:])]
+    near = sum(abs(clicks_in(a) - clicks_in(b)) < 2 for a, b in jumps) / len(jumps)
+    assert_close(f"{name}.near share", near, added["share_of_jumps_within_one_click"][name])
+
+    lines = []
+    draws = N_DRAWS_S02 if name.startswith("S02") else N_DRAWS
+    for test, want in added["tests"][name].items():
+        clicks = (lambda t: 18 if t == "10i" else clicks_in(t)) if test.endswith("10i_as_18") else clicks_in
+        use, clash, table = seqs, lambda a, b: a == b, None
+        if test == "without_top_date":
+            use = [s for d, s in dated if d != top]
+        if test.startswith("over_one_click_apart"):
+            table = {t: clicks(t) for s in seqs for t in s}
+            use = []
+            for s in seqs:
+                kept: list[str] = []
+                for t in s:
+                    if not kept or abs(table[t] - table[kept[-1]]) >= 2:
+                        kept.append(t)
+                use.append(kept)
+            clash = lambda a, b, table=table: abs(table[a] - table[b]) < 2
+        got = recount(use, clash, 10 if test == "blocks_of_ten" else 0, draws, 77, table)
+        assert got["n_jumps"] == want["n_jumps"], f"{name}.{test}: jumps"
+        assert_close(f"{name}.{test}.i_off", got["i_off_bits"], want["i_off_bits"])
+        assert_close(f"{name}.{test}.excess", got["excess_mi"], want["excess_mi"], TOLERANCE_BITS)
+        # The p values come from different draws, so they may differ by four standard errors
+        assert_close(f"{name}.{test}.p", got["p_mi"], want["p_mi"], 4 * math.sqrt(want["p_mi"] / draws) + 1 / draws)
+        lines.append(f"  {name} {test}: {want['excess_mi']:+.4f} here {got['excess_mi']:+.4f}, p {want['p_mi']:.3f} here {got['p_mi']:.3f}")
+    return "\n".join(lines)
+
+
+def calibrate_s19a(bouts: list[tuple[str, str, list[str]]]) -> dict[str, int]:
+    """Random order without repeats, 60 sets: how often is p < .05 with each shuffle?"""
+    seqs = [[t for t, _ in itertools.groupby(s)] for _, _, s in bouts]
+    seqs = [s for s in seqs if len(s) > 1]
+    rng = random.Random(78)
+    clash = lambda a, b: a == b
+    low = {"planned_shuffle": 0, "no_equal_neighbours": 0}
+    for _ in range(60):
+        made = [reinsert(s, rng, clash) for s in seqs]
+        obs = pairs_mi(made)[0]
+        for kind in low:
+            draws = [
+                pairs_mi([rng.sample(s, len(s)) if kind == "planned_shuffle" else reinsert(s, rng, clash) for s in made])[0]
+                for _ in range(39)
+            ]
+            low[kind] += (1 + sum(v >= obs - 1e-12 for v in draws)) / 40 < 0.05
+    return low
+
+
+def jumps_over_removed(path: Path) -> int:
+    """Jumps of the main S782M set with a row between them that the filters removed."""
+    files: dict[tuple[str, ...], list[tuple[int, int, str | None]]] = defaultdict(list)
+    seen = set()
+    with path.open(encoding="utf-8-sig", newline="") as fh:
+        for idx, r in enumerate(csv.DictReader(fh)):
+            nc = to_int(r["nclicks"]) or 0
+            gaps = tuple(to_ns_fraction(r[f"ICI{k}"]) for k in range(1, nc)) if 3 <= nc <= 10 else ()
+            day = (r["year"], r["month"], r["day"])
+            ok = r["codacontam"].strip().lower() == "clean" and gaps and all(g and g > 0 for g in gaps)
+            ok = ok and r["codatype"].strip().lower() not in BAD_SIMP
+            if ok:
+                ok = (day, r["loc"], gaps) not in seen
+                seen.add((day, r["loc"], gaps))
+            num = to_int(r["codanum"])
+            files[(*day, r["loc"], r["file"])].append((10**12 if num is None else num, idx, r["codatype"].strip() if ok else None))
+    count = 0
+    for rows in files.values():
+        kinds = [t for _, _, t in sorted(rows, key=lambda z: z[:2])]
+        at = [i for i, t in enumerate(kinds) if t is not None]
+        count += sum(j - i > 1 and kinds[i] != kinds[j] for i, j in zip(at, at[1:]))
+    return count
 
 
 def main() -> None:
@@ -651,19 +920,27 @@ def main() -> None:
     n_null = res["n_null"]
     n_boot = res["n_boot"]
 
-    for cname, bouts in all_cohorts.items():
-        verify_cohort(cname, bouts, res["cohorts"][cname], seeds, n_null, n_boot)
+    expected = res["cohorts"] | {f"S02_{c}": r for c, r in res["s02_clans"].items()}
+    assert set(all_cohorts) == set(expected), "the sets differ"
+    found = {c: verify_cohort(c, b, expected[c], seeds, n_null, n_boot) for c, b in all_cohorts.items()}
 
-    # Independently verify pre-registered verdict logic
-    v = res["verdict"]
-    assert v["s19a_passes_irreversibility"] is False
-    assert v["s782m_passes_irreversibility"] is False
-    assert v["s19a_passes_markov_mi"] is True
-    assert v["s782m_passes_markov_mi"] is True
-    assert v["verdict"] == "PARTIAL_SINGLE_OCEAN_OR_SYMMETRIC_MARKOV"
-    assert v["destination"] == "theories/current/coda-transition-irreversibility.md"
+    v = planned_verdict(found)
+    for k, want in v.items():
+        assert res["verdict"][k] == want, f"verdict {k}: {res['verdict'][k]} but recomputed {want}"
+    print(f"Planned numbers agree: 4 hashes, {len(found)} sets, verdict of the plan {v['verdict']}.")
 
-    print(f"CHECK PASS: verified all 4 SHA-256 hashes, {len(all_cohorts)} cohorts, nulls, CIs, and verdict ({v['verdict']}).")
+    added = res["added_after_scoring"]
+    test_reinsert()
+    assert set(added["tests"]) == {c for c in found if not c.startswith("S01")}, "added sets differ"
+    assert jumps_over_removed(paths["S782M"]) == added["s782m_jumps_over_removed_row"], "jumps over a removed row"
+    with Pool() as pool:
+        jobs = [(c, all_cohorts[c], added, found[c]["top_mi"]) for c in added["tests"]]
+        for text in pool.imap(verify_added, jobs, 1):
+            print(text)
+    low = calibrate_s19a(all_cohorts["S19A_FOCAL_DEDUP"])
+    print(f"Random order, S19A, sets of 60 with p < .05: {low}")
+    assert low["no_equal_neighbours"] <= 9, "the new shuffle finds order in random order"
+    print("CHECK PASS")
 
 
 if __name__ == "__main__":
