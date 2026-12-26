@@ -1,6 +1,6 @@
 # Details: take the echoes out first, then listen
 
-What stands behind the [page](../../discoveries/distil-echoes.md) and would make it too long, word for word as it stood there until 26 December 2026, with the last count of that day added. @Tenischev with Claude Code (Claude Opus 5.6), [#2975](https://github.com/DenisSergeevitch/whales2human/pull/2975). [Plan](plan.md) · [Replay](../README.md#take-the-echoes-out-first-then-listen)
+What stands behind the [page](../../discoveries/distil-echoes.md) and would make it too long, word for word as it stood there until 26 December 2026, with the last counts of that day added. @Tenischev with Claude Code (Claude Opus 5.6), [#2975](https://github.com/DenisSergeevitch/whales2human/pull/2975). [Plan](plan.md) · [Replay](../README.md#take-the-echoes-out-first-then-listen)
 
 ## Who is calling? Every pair of calls
 
@@ -72,9 +72,43 @@ Sea water swallows high tones, more on a longer way. So the water is the judge. 
 
 *All 707 whales with both echoes, as planned. In the middle they are 456 m deep, half of them between 350 and 554 m. The same picture for the [716 whales with the call finder mended](mended-depth.png): 457 m, half of them between 352 and 553 m. And for the [722 whales with the grounds mended, too](grounds-depth.png): 456 m, half of them between 349 and 553 m.*
 
-**Rule 4, held, but weak, and only just once mended.** Of whales that seem equally far, the ones that both echoes put higher up should be nearer and sound brighter. −.16 (−.27 to −.06), mended −.11 (−.24 to −.01), with the grounds mended, too, −.11 (−.23 to −.01). With the ground's copy of another whale it is +.05, then +.08 and +.09, and none of 200 such shams is as low, all three times. Limits widened for few days end at .00 for both mended readings. So there is some truth in the depth. But the distance gets no better by it: −.71 from both echoes, −.79 from the surface echo alone for the same whales.
+**Rule 4, held, but weak, and only just once mended.** Of whales that seem equally far, the ones that both echoes put higher up should be nearer and sound brighter. −.16 (−.27 to −.06), mended −.11 (−.24 to −.01), with the grounds mended, too, −.11 (−.23 to −.01). With the ground's copy of another whale it is +.05, then +.08 and +.09, and none of 200 such shams is as low, all three times. Limits widened for few days end at .00 for both mended readings, and so do the plain ones [with near lines left out](#near-lines-left-out). So there may be some truth in the depth, but it hangs by a thread. But the distance gets no better by it: −.71 from both echoes, −.79 from the surface echo alone for the same whales.
 
 **The cluster of rings has a reason.** 31 whales sound much farther away than their place. 25 of them had been on the line with the surface echo alone. If they are as far as that one says, the ground's copy comes less than 1.7 ms after the click for 21 of the 25, too early for our program (131 of the 653 others). So it took something else for the copy, and that put them near and high. The other 6 are dull in the first picture too. 4 whales sound much nearer. For 3 of them the program took a line that comes too early, one we cannot explain. We found all this after the count. With the call finder mended 35 whales sound much farther away than their place. 26 of them had been on the line, and for 18 of these the copy would come too early. 7 sound much nearer. With the grounds mended, too, it is 34, 25 and 16, and 8 sound much nearer.
+
+## Near lines left out
+
+Added on 26 December, after all counts. The [review of #3248](https://github.com/DenisSergeevitch/whales2human/pull/3248#pullrequestreview-6515169385) had asked how many single whales stand behind lines of echoes, and the same question belongs here.
+
+"A whale" on this page is one line of surface echoes in one hour of sound. That is no counted animal. One whale can come back in another hour. And some draw two lines at once: when the echo moves fast, our program can join the pieces of one line to two, and the echo has a copy of its own off the ground, up to 13.3 ms later.
+
+So we counted once more with near lines left out. Of two lines of one hour that lie 14 ms apart or less, in the middle over the time that both run, only the longer one stays ([near_lines.py](near_lines.py), [output](near_lines.txt)). Nearness alone decides, so a whale that swims beside another one can go, too. This is a conservative check and no count of animals.
+
+**How to read the table.** Every row is a rule of the plan, counted by the same program, first with every line as on the page and then without the near ones.
+
+| | Every line, as on the page | Near lines left out | In plain words |
+| --- | --- | --- | --- |
+| **As planned:** lines, and how many are read twice | 828, 561 | 748, 522 | |
+| rule 1, the gain in length, of 100 | +3.0 (+.9 to +5.3) | +2.9 (+.6 to +5.3) | the same |
+| rule 2, the right ground less sand or rock | +.1 (−2.4 to +2.6) | +.7 (−1.9 to +3.3) | no gain is seen |
+| rule 3, the distance | −.77 (−.82 to −.70) | −.77 (−.82 to −.70) | the same |
+| rule 4, the depth | −.16 (−.27 to −.06) | −.15 (−.27 to −.06) | the same |
+| **Call finder mended** | 836, 571 | 755, 534 | |
+| rule 1 | +1.9 (−.2 to +4.1) | +2.1 (−.2 to +4.4) | undecided, as before |
+| rule 2 | +.6 (−1.7 to +2.9) | +.8 (−1.4 to +3.1) | no gain is seen |
+| rule 3 | −.77 (−.82 to −.71) | −.78 (−.83 to −.72) | the same |
+| rule 4 | −.11 (−.24 to −.01) | −.10 (−.22 to +.003) | **its range reaches zero** |
+| **Grounds mended, too** | 836, 571 | 755, 534 | |
+| rule 1 | +1.1 (−.9 to +3.0) | +1.1 (−1.0 to +3.3) | undecided, as before |
+| rule 2 | −.3 (−2.5 to +1.9) | −.1 (−2.3 to +2.0) | no gain is seen |
+| rule 3 | −.77 (−.82 to −.71) | −.78 (−.83 to −.72) | the same |
+| rule 4 | −.11 (−.23 to −.01) | −.10 (−.22 to −.004) | **its range ends at zero** |
+
+**What it means.** Distance and length say the same with and without near lines. The depth had held only just, and now it hangs by a thread. We leave its verdict as the rule of the plan gives it, and trust it for no single whale.
+
+**Are near lines one whale?** Then both should give the same length, within .15 ms. They do in 32 of 39 near pairs. For lines further apart in the same minutes it is 106 of 206 pairs, and for lines of different days 15 of 100. So most near lines are one whale twice. That half of the others agree, too, may mean whales of like size that swim together, or one whale again. We cannot tell. **How many single whales draw these lines stays open.**
+
+The 34 pairs of overlapping calls are not touched by this, for they are compared call by call.
 
 ## The sound without its echoes
 
@@ -105,6 +139,7 @@ A named echo can be taken out of the recording. [clean.py](clean.py) presses the
 - **A copy that stands still fools both readings.** A whale that keeps its angle keeps the delay, so both halves agree on a wrong number. Taking the copy out then costs an agreement. This works against us.
 - **The program guards the whale's own pulse.** A way that stays on the commonest delay of the whale is not taken for the copy. That rule was made on known whales. The sham does not need it, so part of the gain could come from it.
 - **High tones also fade when a whale faces away.** That blurs the picture of the distance. It cannot draw it, for the delay of an echo does not care where the whale looks.
+- **How many single whales these are we do not know.** "A whale" is one line of echoes in one hour ([near lines left out](#near-lines-left-out)). All ranges are drawn by days of a recorder, so lines of one day do not pass for separate witnesses.
 - **Loud whales only.** The hours were chosen because a train of clicks stood 28 dB above the noise.
 - **One site for the calls.** How many overlapping calls are echoes elsewhere in the Pacific is open. In the Gulf it was 61 of 91, on calls that we knew.
 - **Nobody has measured these whales.** Two readings that agree can both be wrong. And the distance has the water as its judge, not a second microphone. What would decide more, says @siriusfreak too, is a whale whose distance or depth has been measured, or a second microphone on the same clock.
@@ -124,6 +159,7 @@ A named echo can be taken out of the recording. [clean.py](clean.py) presses the
 - **After the reading of @GusevV1987, 19:22 UTC,** the pair with the faint call is named and counted out beside the planned number, and the 18 are called copies, for three of them may be the whale's own second pulse.
 - **After the review of 20:57 UTC** all 260 hours were read again with the call finder mended, and rules 1 to 4 stand on the page twice. The headline went from four to three of five rules held.
 - **On 26 December** the hours were read a third time, with the grounds of the mended count of T-2959. Three of five rules held again. That plain mud loses the gain is withdrawn, and the page was made half as long.
+- **On 26 December, 15:09 UTC,** we counted once more with near lines left out, and say what "a whale" is here.
 - **The sound without its echoes** was added at 13:32 UTC. What we had tried before stands in the [plan](plan.md), also what did not work.
 
 ## Next
