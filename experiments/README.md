@@ -1473,6 +1473,10 @@ python3 -I experiments/pacific-occupancy/check.py DATA/pacific_coda_data.csv
 
 Expect 23,518 pre-gate rows across 73 strata; the five-date gate retains 8,965 codas in 11 strata across 91 dates, including 376 codas of 11+ clicks. The between-stratum statistic is `4.24814841911` and the residual date-clustering statistic is `308.706212461`; both have 0/99,999 exceedances (`p = .00001`, plus-one). The independent recount matches. `REG × GAL × 1989` supplies 37.8% of the date statistic; omitting it leaves `T_D = 191.921`, still at `p = .00001`. Ten strata have date-level variation; dates remain confounded with season and encounter. Add `--details` after `score.py` to print date-level counts for private review; they are not part of the public result.
 
+## S07 stereo crop cue coverage
+
+[T02 · #2366](https://github.com/DenisSergeevitch/whales2human/pull/2366) · [Results and replay](s07-grid-cue-coverage/README.md#replay). Among cue-positive risk ticks with a decision frame, joining crops covered 92/92 earlier ticks versus 90/92 with single crops. Recent coverage was 97/97 in both. The after-scoring audit counts another 840 earlier and 609 recent cue-positive ticks without a decision frame.
+
 See [T-2342](../theories/failed/coda-weight-transfer.md#reproduce) for the replay of five-click catalogue weight transfer, using the pinned S01 and S02 tables.
 
 See the [stereo tail steering replay](../theories/current/stereo-tail-steering.md#replay-and-scope) for the S07 delay contrast, pinned inputs and independent check.
@@ -54357,6 +54361,17 @@ python3 -I experiments/caller_dive_review.py "$D/S01/retag.csv" "$D/S06" experim
 The inventory reads no outcome. `--dev` prints 574 development codas in 46 excursions and leave-one-date-out gains with mean +0.04127 (6 of 7 positive). `--held` prints 947 eligible, 173 excluded, 200 held-out codas in 20 excursions on 6 dates, log loss 0.07427 against 0.10011, gain **−0.02584**, 18 clusters, interval −0.07717 to +0.01431, `VERDICT: FAILED`, then the non-deciding readouts, counterexamples and a post hoc movement split (62/62 and 0/32). Added post hoc after review: a per-tag funnel, leave-one-date-out gains (−0.06207, −0.02887, −0.01385, −0.01275, −0.03442, −0.01149) and the ceiling 0.07427. Adding `--no-exclusions` (post hoc) gives 241 held-out codas, gain −0.03076, interval −0.08094 to +0.00831, still `FAILED`. The recount checks every input hash and prints the same counts (947 eligible, 173 of them excluded; 238 excluded rows of any kind), gain and date gains, 18 clusters, its own bootstrap (seed 12345, 4,000 draws: −0.07476 to +0.01538), development leave-one-date-out +0.04127 (6/7) and `RECOUNT VERDICT: FAILED`. These are reused dates whose outcomes #876 had largely fixed, so this is an exploratory check, not an unseen test.
 
 `caller_dive_review.py` was added post hoc after independent review; its full output is in [caller-dive-review-output.txt](caller-dive-review-output.txt). It compares each same-date pair's `TagOnTime` offset with the offset from codas listed on both tags: 090a/b −2,150 against +1,449.7 s (189 shared codas), 078a/c +6,066 against +2,466.8 s (9); 119a/b, 091a/b and 078b/c agree within 60 s; 106a/b and 100a/b cannot be checked. On the planned clock it reproduces the `--held` run (rule (b) flags 119a 37, 119b 37, 091a 6, 091b 7 rows; 173 excluded; gain −0.02584). With the [T-1229](../theories/current/companion-stop.md) offsets for 078a/b/c and 090a/b, rule (b) also flags 090a 8 and 090b 8: 179 excluded, development 568 codas in 45 excursions, fast weight +0.992, log loss 0.07527 against 0.10052, gain −0.02526, interval −0.07542 to +0.01435, dates +0.04136, +0.03195, −0.07017, −0.07853, +0.02252, −0.29939, verdict rule `FAILED`. Resampling whole held-out dates (2,000 draws, seed 0) gives −0.10075 to +0.02298 on the planned clock and −0.09946 to +0.02332 on the corrected one. On the held-out codas the lowest vertical speed of the 168 away codas is +0.77 m/s, the highest of the 32 returns −1.00 m/s, and the lowest of the 106 fast codas +0.80 m/s. Movement puts 0 of 200 held-out codas on the wrong side of 0.5 (lowest probability of the observed outcome 0.759; with the opening 0 of 200, 0.535); in sample on development 3 of 574 (0.405) and 1 of 574 (0.210). The recount uses the planned `TagOnTime` clock, so it does not check the corrected run.
+
+## T-1945 · Sonar onset and bout termination
+
+[Plan](https://github.com/DenisSergeevitch/whales2human/blob/030f8bb1c1b6996db85eb825f0d8ced3ea0371c8/experiments/sonar-bout-termination/plan.md) · [result](../theories/failed/sonar-bout-termination.md) · [scorer](sonar-bout-termination/score.py) · [independent recount](sonar-bout-termination/check.py). Uses only the already examined S160W sessions in T-478; Python 3.11 and `rdata` 1.0.0.
+
+```sh
+python -I experiments/sonar-bout-termination/score.py "$D/S160W/Supplementary_data.Rdata"
+python -I experiments/sonar-bout-termination/check.py "$D/S160W/Supplementary_data.Rdata"
+```
+
+Both implementations find 13 active-at-onset eligible sessions, 3 sessions with matched pauses across 3 groups, mean risk difference −0.148, sign-flip p 1.000 and experiment-bootstrap lower 95% limit −0.444. The result is inconclusive under the six-group gate.
 
 ## Kaikōura reversals
 
