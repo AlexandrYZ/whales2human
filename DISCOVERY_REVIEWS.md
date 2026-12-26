@@ -5391,3 +5391,5 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-25 · [#2754](https://github.com/DenisSergeevitch/whales2human/pull/2754) · No discovery changed and the progress bar is unchanged. [Do singing fin whales time their notes to each other?](theories/failed/fin-duet.md): the planned test is undecided (the next note moves by up to 0.124 s, p .001, where 0.15 s was needed), and the cause of this small link is unknown. Another species, and nothing about sperm whales follows.
 
+
+2026-12-26 · @SeiOkami · [#3211](https://github.com/DenisSergeevitch/whales2human/pull/3211) · No discovery changed. [T-3211](theories/failed/norwegian-buzz-adjacency.md) found no improvement from past buzz adjacency on 660 windows in seven reused groups, with 0.613034 vs 0.617446 marked-minute MAE. This is a fixed forecast of the tag wearer’s own marks on spent data.
