@@ -41,3 +41,13 @@ stale, stays positive dropping each date and stays positive under both
 shifts and the prior-turn exclusion. Report all pairs and independently
 recount. Run python -I experiments/paired-coast.py experiment_clean.RData
 paired-effort.py. No fresh dates or new data requests (#1062).
+
+Before scoring, after locating [T-1265](../theories/failed/buzz-retrace.md)
+and [T-1774](../theories/current/vertical-retrace.md), add a descriptive
+negative control for the former's pre-existing difference. Compute B
+retracing from t-5 to t-3 minutes on the same recent matches. This
+precedes recent endings but can overlap long buzzes. Unlike T-1265
+use continuous distance after a completion versus no such mark and
+match both animals. Unlike T-1774 use audited events rather than
+minute click counts. Expect shared deployments. Use buzz-backtrack.py
+as the filename to avoid a collision. All rules above stand.
