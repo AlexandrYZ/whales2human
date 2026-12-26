@@ -53,7 +53,7 @@ The three restoration checks keep B's four baseline inputs fixed. They still giv
 
 ## What if we count only gaps that start in the next 30 seconds?
 
-In a [second post hoc check](https://github.com/ivan-magda/whales2human/commit/496a188484133af4743d8802a319cb840e555d8d), we kept every forecast and changed only what counted toward B's outcome. For example, a gap from five seconds before the boundary to ten seconds after it used to contribute ten seconds. Now it contributes zero. A gap starting exactly at the boundary still counts. We refitted the models to this new fraction.
+In a [further post hoc check](https://github.com/ivan-magda/whales2human/commit/496a188484133af4743d8802a319cb840e555d8d), we kept every forecast and changed only what counted toward B's outcome. For example, a gap from five seconds before the boundary to ten seconds after it used to contribute ten seconds. Now it contributes zero. A gap starting exactly at the boundary still counts. We refitted the models to this new fraction.
 
 | Original sample | Rows with time carried in | Rows with new gaps | Gain with A before | During | After | Before, omitting one date at a time |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
