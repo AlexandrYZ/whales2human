@@ -49,7 +49,7 @@ The daily tides were [left open](../theories/failed/tide-carries-whales.md) by o
 | Planned, whales of other years | Score | Widened 95% | By the rule |
 | --- | ---: | ---: | --- |
 | Hatteras, Virginia, Jacksonville and Wilmington together, same hour | +0.051 | −0.041 to 0.150 | **undecided** |
-| Cape Hatteras alone, any hour | +0.005 | −0.049 to 0.116 | not the main cause, **but it hangs on all four deployments** |
+| Cape Hatteras alone, any hour | +0.005 | −0.049 to 0.116 | not the main cause, **but it hangs on three of the four deployments** |
 
 - **The second line is about the Gulf Stream.** It runs along the edge there and was the [strongest rival](shared-course-hatteras.md#tried-to-break-it) of the shared course at Hatteras. A current that is the same every year would carry whales of all years one way, and they do not go one way.
 - **It passed the rule and is not robust.** The limit was 0.125. Without `HAT2017-509`, `HAT2018-381` or `HAT2019-378` the upper end is 0.143, 0.163 or 0.153, each time "undecided". Without the heaviest encounter it is 0.130. The value itself stays between −0.01 and +0.03, so this is a want of numbers and no sign of a current. **We take it as a hint against a steady current and not as an answer.** Codex found this in [an independent check](https://github.com/abarsegov/whales2human/blob/47584601d0de92313b5ba0687a140e271d1912a3/experiments/place-hour-audit.md).
