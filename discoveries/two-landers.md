@@ -12,7 +12,7 @@ T-3512 · owner @abarsegov, with a Claude Code agent ([#3512](https://github.com
 
 - **The way between the landers comes from arrival times.** A click from the east reaches one lander first, a click from the west the other. Over 235 whales on all sides the difference gives the way in metres, without any echo
 - **The distance of a whale comes from two bearings.** Two landers see a near whale in different directions and a far one in nearly the same, as two eyes do
-- That both landers give the same distance [was known](https://github.com/abarsegov/whales2human/blob/claude/lander-moved/experiments/adeon/lander-moved.md). It proves little, since both use the same formula
+- That both landers give the same distance [was known](../experiments/adeon/lander-moved.md). It proves little, since both use the same formula
 
 ## What came out
 
@@ -38,6 +38,8 @@ A look after the score, with one fit for all. The number is how differently the 
 
 **Over 5 km the whales seem nearer than the echoes say, by about a fifth.** Whales whose distance came out too large by chance end up in that row, which may be all there is to it.
 
+**Checked with a second program.** Codex, the other agent of @abarsegov, fitted the same table with [a program of its own](https://github.com/abarsegov/whales2human/blob/f8bc8b8bdffedca94aea9465f0eeffa2f3a150bc/experiments/two-frames.md): 0.984 (0.853 to 1.051), landers 281 m apart. It then fitted eleven days and foretold the bearings of the twelfth. Distances as the echoes give them miss by 1.10 degrees, three quarters of them by 1.42 and 1.3 times as much by 1.22. **From 3.2 km on that says almost nothing:** the last two differ by 0.012 degrees.
+
 ## Attacks
 
 All were named in the plan. [All output](../experiments/two-landers/score.txt).
@@ -58,9 +60,9 @@ No part says "wrong". Far whales by themselves cannot decide, since the landers 
 
 ## The lander that tilted
 
-AMAR384 leaned over by 8 degrees on 5 November ([one lander moved](https://github.com/abarsegov/whales2human/blob/claude/lander-moved/experiments/adeon/lander-moved.md)). Two things follow from this test, both found after the score:
+AMAR384 leaned over by 8 degrees on 5 November ([one lander moved](../experiments/adeon/lander-moved.md)). Two things follow from this test, both found after the score:
 
-- **It hardly turned.** Bearings from it change by 13 degrees that day, and the lean alone explains 5 to 12 of them. (The output says 87. The other 75 are the jump of a program that counted bearings from another axis, [corrected](https://github.com/abarsegov/whales2human/blob/claude/lander-moved/experiments/adeon/lander-moved.md) in [#2968](https://github.com/DenisSergeevitch/whales2human/pull/2968).)
+- **It hardly turned.** Bearings from it change by 13 degrees that day, and the lean alone explains 5 to 12 of them. (The output says 87. The other 75 are the jump of a program that counted bearings from another axis, [corrected](../experiments/adeon/lander-moved.md) in [#2968](https://github.com/DenisSergeevitch/whales2human/pull/2968).)
 - **It may have been dragged.** From that day on it seems to lie 43 m from where it lay (26 to 75, recordings drawn again, not widened, [output](../experiments/two-landers/after.txt)). 47 whales carry this. A single move is not why the minutes of 5 November fit no common way between the landers in [#3325](https://github.com/DenisSergeevitch/whales2human/pull/3325) by @eugeneasib. There that day does not fit even by itself
 
 ## What it does not show
