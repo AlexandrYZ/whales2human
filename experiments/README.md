@@ -1499,6 +1499,10 @@ Use the frozen T-3000 S06/S19A subset. Expect 7,726 issued ticks and nine
 crossing ticks with a listed recent end. Seven have a wholly current
 coda and two are uncertain at the primary clock margin.
 
+## T-3246 · Does wave height improve an echo screen at Blake Escarpment?
+
+[Plan](ble-waves/plan.md) · [Replay](ble-waves/README.md) · [Result](../theories/current/ble-waves.md)
+
 ## T-2925 · One, two or three contributing files from six clicks without a caller template?
 
 [T-2925 · One, two or three contributing files from six clicks without a caller template?](six-click-census/README.md) · [Result](../theories/failed/six-click-census.md)
