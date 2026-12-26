@@ -5391,3 +5391,5 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-25 · [#2754](https://github.com/DenisSergeevitch/whales2human/pull/2754) · No discovery changed and the progress bar is unchanged. [Do singing fin whales time their notes to each other?](theories/failed/fin-duet.md): the planned test is undecided (the next note moves by up to 0.124 s, p .001, where 0.15 s was needed), and the cause of this small link is unknown. Another species, and nothing about sperm whales follows.
 
+
+2026-12-26 · @SeiOkami · [#3224](https://github.com/DenisSergeevitch/whales2human/pull/3224) · No discovery changed. [Two fin-whale sources and the order of the next note](theories/current/fin-duet-source-order.md) reports a conditional spatial witness on all 4,626 opportunities at the main allowance, which follows from the 3 km eligibility floor. Arrival bounds retain 2,370 after-arrival notes versus 3,152 under a point clock. The 46 dates are reused. The result does not establish a response or alter the sperm-whale progress bar.
