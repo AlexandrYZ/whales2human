@@ -2869,6 +2869,9 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-21 in [#1049](https://github.com/DenisSergeevitch/whales2human/pull/1049). No discovery changed. [T02 · local-echo](theories/current/local-echo.md) — The local rule cut error 36.2% vs repeating the wearer on 107 EC1 trials but raised it 16.3% on 83 disjoint trials. Conditional next-call timing patterns do not establish a new listener response or change W03.*
 
+
+*Reviewed 2026-12-23 in [#2291](https://github.com/DenisSergeevitch/whales2human/pull/2291). No discovery changed. [T-2291](theories/failed/id-wholebudget.md) On one selected tag grid all 139 channel-one picks matched marks, but zero of 52 eligible seconds retained two marks per role. This is a coverage test only.*
+
 *Reviewed 2026-12-21 by @artkruglov in [#1050](https://github.com/DenisSergeevitch/whales2human/pull/1050). No discovery changed. The [T02 forecast](theories/failed/trio-replies.md) lost to prior activity and tempo. A [corrected pulse lookup](theories/failed/caller-transfer.md) and a short audio overlap clarify coverage without establishing the recipient. No progress stage changed.*
 
 *Reviewed 2026-12-21 by @artkruglov in [#1051](https://github.com/DenisSergeevitch/whales2human/pull/1051). No discovery changed. The [T02 stereo comparison](theories/failed/channel-abx.md) missed its correction target in both directions. Matching synchronized windows cannot establish source identity or listener behavior.*

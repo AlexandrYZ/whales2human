@@ -4610,6 +4610,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 
 [T-2237 · Agreement kept 19 missing-partner links versus 13 at equal volume by joint distance](id-collisionaudit.md)
+
+[T-2291 · A fixed total peak budget favored matches over two-row coverage](id-wholebudget.md)
 [T-781 · Reproduce the even opening comparison](../theories/failed/even-opening.md#replay)
 
 [T-781 · Compare with the previous opening](rhythm-specificity.md#replay)
