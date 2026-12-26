@@ -55947,7 +55947,7 @@ python3 -I experiments/marking-error-4click/check.py "$D/S782M/data_MedSpermWhal
 
 About 10 minutes each on 8 free cores. The first writes `results.json`. Expect the smallest marking error to be 8 ms (`MED`), 7 ms (`MED_NO_DATE`), 11 ms (`PAC`) and 12 ms (`PAC_NO_COARSE`), with controls passing on all four. With short gaps allowed (`_ANY_GAP`, added after scoring) expect 6, 5, 10 and 10 ms. The second ends with `CHECK PASS: 4 tables under 2 gap rules, 148 levels, 1000 surrogates each`. Fixed seeds, no manual step.
 
-At 6 to 8 ms in the Mediterranean (5 to 7 ms without 2006-08-09) the score is reached, but the scatter sits in the wrong gaps. This part was **added after scoring** and has its own two short programs, which reuse the readers of the first two:
+In the Mediterranean the score is reached at 8 ms as planned, 6 ms with short gaps allowed (7 and 5 ms without 2006-08-09), but the scatter sits in the wrong gaps. This part was **added after scoring** and has its own two short programs, which reuse the readers of the first two:
 
 ```sh
 python3 -I -B experiments/marking-error-4click/gap_split.py "$D/S782M/data_MedSpermWhales_AnalysedCodas.csv" "$D/S02/pacific_coda_data.csv"

@@ -184,13 +184,7 @@ def run_level(job):
 
 
 def rounded(value):
-    if isinstance(value, float):
-        return round(value, 5)
-    if isinstance(value, list):
-        return [rounded(v) for v in value]
-    if isinstance(value, dict):
-        return {k: rounded(v) for k, v in value.items()}
-    return value
+    return json.loads(json.dumps(value), parse_float=lambda v: round(float(v), 5))
 
 
 def main():
