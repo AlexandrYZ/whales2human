@@ -11,8 +11,9 @@ and negative swings of the sound pressure track each other one
 cycle later. The schedule comes from the [DCPP-C audit](https://github.com/DenisSergeevitch/whales2human/issues/1062#issuecomment-7985744739).
 We tested six separate recordings from [Scripps and NOAA](../../SOURCES.md#s2101h-california-harp-clocks)
 on three CINMS recorders. No files or dates overlap T-2101 or
-[T-1425](../current/dclde15-pace-coupling.md). Both B dates have
-later [OpenWhale clips](../../experiments/harp-repeat/README.md#recording-split).
+[T-1425](../current/dclde15-pace-coupling.md). All six dates have
+[later OpenWhale clips](../../experiments/harp-repeat/README.md#recording-split)
+outside our test intervals.
 
 ## What repeated?
 
@@ -31,7 +32,11 @@ and a positive mean after removing its best cycle.
 | Nov 1 | C DL17 | .005846 | .000986 | −.001922 | .006782 | .005146 | no |
 | Nov 6 | C DL17 | .316542 | −.190414 | .150097 | .356859 | .115105 | yes |
 
-Four of six passed, only two of four on previously unused dates (C).
+Both B dates and two of four C dates passed the net score rule.
+Only DL68 showed a consistently strong match at 75 s across all five
+cycles on both dates (similarities .16–.24 and .39–.47). This
+[observation after scoring](https://github.com/DenisSergeevitch/whales2human/pull/2872#issuecomment-8075772416)
+helps distinguish the raw match from the net score.
 All 30 cycles scored, no exclusions. The overall net mean of +.180117
 hides a date range of +.006782 to +.425868. Omitting DL68, DL77 or DL17
 gives +.112526, +.248559 or +.179265 respectively. Adjacent cycles share

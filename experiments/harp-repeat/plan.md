@@ -56,3 +56,12 @@ has six eight-second CINMS-B excerpts on the two DL68 dates, earliest
 end at 00:14:22 and 00:36:52 respectively. Treat DL68 as shared dates
 with separate windows. Report the four C dates with no known prior use
 separately (the already planned DL68 omission). No change to scoring.
+
+## 26 December 2026, correction after scoring
+
+The [review](https://github.com/DenisSergeevitch/whales2human/pull/2872#pullrequestreview-6507973142)
+identified 13 CINMS-C clips in the same OpenWhale table. The previous
+audit missed all four C dates. All six dates were used before, with
+[separate recording windows](README.md#recording-split). The DL68
+omission compares devices only. The scores, comparison and decision
+rule are unchanged.

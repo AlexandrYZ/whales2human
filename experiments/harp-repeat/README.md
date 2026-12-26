@@ -42,6 +42,19 @@ The CINMS dates in [T-1425](../dclde15-manifest.tsv) and
 in those studies or the open PR search. The same hardware and background
 conditions can recur. Unknown animals could occur repeatedly.
 
-[OpenWhale](../openwhale-click-coda-fastscan/detector_check.csv) used
-later clips on both B dates. See the [pre-score audit](plan.md) for
-times. Count only the four C dates as fresh dates.
+All six dates also occur in the [OpenWhale clip list from T-2176](../openwhale-click-coda-fastscan/detector_check.csv).
+For each recorder and UTC date, compare the manifest start plus 411 s
+with the earliest clip start encoded in the OpenWhale filenames.
+
+| 2012 UTC | Recorder | Test ends | First clip starts | Clips |
+| --- | --- | --- | --- | ---: |
+| Apr 15 | B DL68 | 00:14:22 | 08:38:29 | 4 |
+| Apr 21 | B DL68 | 00:36:52 | 09:15:33 | 2 |
+| Apr 9 | C DL77 | 00:08:24 | 01:31:03 | 4 |
+| Apr 12 | C DL77 | 00:19:39 | 03:18:43 | 1 |
+| Nov 1 | C DL17 | 00:25:10 | 04:51:54 | 7 |
+| Nov 6 | C DL17 | 00:22:46 | 06:25:17 | 1 |
+
+All 19 clips start after the corresponding test interval. The
+[correction to the plan](plan.md#26-december-2026-correction-after-scoring)
+records when we identified the four shared C dates.
