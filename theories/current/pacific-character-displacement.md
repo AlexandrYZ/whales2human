@@ -56,8 +56,8 @@ None of this was in the plan, and none of it changes the verdict.
 
 - **Clans were named from their codas** ([T-2419](clan-name-leak.md)). A repertoire that had become like its neighbour could have been given the neighbour's name.
 - The bootstrap intervals in the report are probably too narrow, because they draw repertoires of one group as if they were independent.
-- Pairs with the Rapa Nui clan (`RI`) lean most towards alike, and three pairs with Short (`SH`) lean most the other way. This only describes the table. The spread over clan pairs has p = .063 for tempo and .036 for rhythm, *added after scoring*.
-- Codas of June 1992 to April 1993 were timed in steps of 12.5 ms ([#3399](https://github.com/DenisSergeevitch/whales2human/pull/3399)). Without them tempo is −0.0659, p = .154, *added after scoring*.
+- In tempo all six pairs with the Rapa Nui clan (`RI`) lean towards alike (−0.13 to −0.26), and three with Short (`SH`) lean most the other way (+0.12 to +0.17). This only describes the table. The spread over clan pairs has p = .063 for tempo and .036 for rhythm, *added after scoring*.
+- Most codas of June 1992 to April 1993 were timed in steps of 12.5 ms ([#3399](https://github.com/DenisSergeevitch/whales2human/pull/3399)). Without them tempo is −0.0659, p = .154, *added after scoring*.
 - No callers are known, and the recorders were not calibrated.
 
 **What would settle it:** groups known from photographs, two clans recorded at one place in the same season and apart in the same years, with the same equipment, at several places outside the Galápagos.
