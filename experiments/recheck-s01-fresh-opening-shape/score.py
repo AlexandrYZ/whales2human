@@ -318,7 +318,7 @@ def sign_test(rows, observed):
         permuted = abs(cue) * shifted
         base, fresh = prediction(x, y, permuted, groups)
         gain = means(y, base, fresh, groups)["gain"]
-        tail += gain >= observed - 1e-12
+        tail += int(gain >= observed - 1e-12)
     return dict(tail=tail, p=(tail + 1) / 1000, movable=len(movable),
                 groups=len(set(groups[movable])))
 
