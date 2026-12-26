@@ -107,3 +107,16 @@ cannot pass a 5% date test. No absence inference or progress check.
 Replay with Python 3.11+ and NumPy from root using
 `python3 -I experiments/buzz-depth-decoy/score.py "$D/clall.txt"`
 and `python3 -I experiments/buzz-depth-decoy/check.py "$D/clall.txt"`.
+
+## Dated challenge after seeing the five cases · 26 December 2026
+
+All five point down. The original contrasts were positive. In the independent
+recount also tally all opposite grid opportunities by sign before linking
+buzzes, compare choosing deeper on the five decisions, show actual vertical
+change separately from residuals, count overlapping 60 s outcome pairs
+(strictly positive intersection) and drop each case in turn from the
+pre and matched comparisons without rematching. In particular check the
+largest S (c116). This diagnoses directional ambiguity and influence on the
+same results, with no new gate or claim of independent confirmation.
+Report Monte Carlo standard error of each parent 999-draw mean using the
+population SD across its allowed shifts divided by sqrt(999).
