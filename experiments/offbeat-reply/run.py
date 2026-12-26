@@ -199,10 +199,93 @@ def report(name, cases, t, detail):
     summarize('disjoint', score(separate, False))
 
 
+def challenge(groups, t, role, bad, panels):
+    # Reconstruct each predictor from the strictly earlier prefix.
+    refs = {c.cue: c for c in panels['A1']}
+    partner = {c.cue: c for c in panels['B1']}
+    matched, all_a = [], []
+    for key, seq in groups.items():
+        free = None
+        for k, i in enumerate(seq):
+            if k == 0 or i in bad:
+                continue
+            b = seq[k-1]
+            if role[b] == role[i] or t[i]-t[b] > 10:
+                continue
+            a = history([j for j in seq[:k] if role[j] == role[i]], t)
+            prev = history([j for j in seq[:k] if role[j] == role[b]], t)
+            if not a or not prev or bad.intersection(a[1]+prev[1]):
+                continue
+            pa, ha = a
+            gap = t[i]-t[ha[0]]
+            e = gap-pa
+            if gap > 12 or not D('.5') < abs(e) < pa/2:
+                continue
+            if i in partner:
+                c = partner[i]
+                assert (float(e), float(prev[0]), float(t[i]-t[b])) == (c.error, c.periods[0], c.elapsed)
+            other = next((j for j in seq[k+1:] if role[j] == role[i]), None)
+            if other is None or other in bad or t[other]-t[i] > 10:
+                continue
+            earlier = [t[j]-t[h] for j, h in zip(ha, ha[1:])]
+            stable = max(abs(x-pa) for x in earlier) <= D('.5')
+            y = float(t[other]-t[i])
+            own = forecast(float(pa), 0)
+            fixed = D('4.2865875')
+            centers = [gap, median([gap]+earlier[:4]), (pa+fixed)/2, (gap+fixed)/2]
+            preds = [own, adjust(own, float(e))]+[forecast(float(x), 0) for x in centers]
+            losses = [abs(p-y) for p in preds]
+            g = {'091b': '090b', '134a': '133a'}.get(key[0], key[0])
+            all_a.append((g, losses))
+            if i not in refs:
+                continue
+            c = partner[i]
+            assert refs[i].end == other and refs[i].target == y
+            base = forecast(c.periods[0], c.elapsed)
+            b_losses = [abs(p-c.target) for p in (base, adjust(base, c.error))]
+            keep = free is None or t[i] > free
+            if keep:
+                free = max(t[other], t[c.end])
+            matched.append((g, losses+b_losses, min(y, c.wait) > .15, keep, stable))
+    assert len(matched) == len(refs)
+
+    def compare(label, rows, pooled=False):
+        by_group = defaultdict(list)
+        for g, loss, *_ in rows:
+            by_group['pooled' if pooled else g].append(loss)
+        if rows:
+            means = [list(map(mean, zip(*v))) for v in by_group.values()]
+            vals = list(map(mean, zip(*means)))
+            gains = [vals[0]-vals[1]]
+            if len(vals) == 8:
+                gains += [vals[6]-vals[7], gains[0]-(vals[6]-vals[7])]
+            print('check', label, len(rows), len(by_group), *(round(1000*v, 3) for v in vals),
+                  'gains', *(round(1000*x, 3) for x in gains))
+
+    compare('all-A', all_a)
+    compare('paired', matched)
+    compare('pooled', matched, True)
+    for idx, label in enumerate(('later', 'separate', 'steady'), 2):
+        compare(label, [row for row in matched if row[idx]])
+    compare('irregular', [row for row in matched if not row[4]])
+    for g in sorted(set(row[0] for row in matched)):
+        compare(g, [r for r in matched if r[0] == g])
+        compare('omit-'+g, [r for r in matched if r[0] != g])
+    for name, cases in panels.items():
+        values = defaultdict(set)
+        for c in cases:
+            values[c.block].add(c.error)
+        print('rotations', name, len(values), sum(len(x) > 1 for x in values.values()),
+              sum(len(values[c.block]) > 1 for c in cases))
+
+
 if __name__ == '__main__':
     groups, t, role, ties, suspect = load(Path(sys.argv[1]))
     print('groups', len(groups), 'tied marks', len(ties), 'other flags', len(suspect-ties))
     for strict in (True, False):
         print('screen', strict)
-        for name, cases in collect(groups, t, role, ties | suspect if strict else ties).items():
+        bad = ties | suspect if strict else ties
+        panels = collect(groups, t, role, bad)
+        for name, cases in panels.items():
             report(name, cases, t, strict)
+        challenge(groups, t, role, bad, panels)
