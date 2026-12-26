@@ -134,7 +134,7 @@ A second independent review found these errors in the first version of this page
 
 ## Other related work
 
-[Same-call-again](../../experiments/same-call-again/plan.md) and [T-1074](../current/silent-repeat.md) ask about repeats after an unanswered coda. [T-135](type-switch.md) asks whether a switch spreads between whales. Open PRs [#3001](https://github.com/DenisSergeevitch/whales2human/pull/3001), [#950](https://github.com/DenisSergeevitch/whales2human/pull/950), [#317](https://github.com/DenisSergeevitch/whales2human/pull/317), [#4](https://github.com/DenisSergeevitch/whales2human/pull/4) and [#1310](https://github.com/DenisSergeevitch/whales2human/pull/1310) use another whale's coda as the cue. [#595](https://github.com/DenisSergeevitch/whales2human/pull/595) is about the length of runs.
+[Same-call-again](../../experiments/same-call-again/plan.md) and [T-1074](../current/silent-repeat.md) ask about repeats after an unanswered coda. [T-135](type-switch.md) asks whether a switch spreads between whales. [#3001](https://github.com/DenisSergeevitch/whales2human/pull/3001) (merged; only one case separates its three forecasts) and the open PRs [#950](https://github.com/DenisSergeevitch/whales2human/pull/950), [#317](https://github.com/DenisSergeevitch/whales2human/pull/317), [#4](https://github.com/DenisSergeevitch/whales2human/pull/4) and [#1310](https://github.com/DenisSergeevitch/whales2human/pull/1310) use another whale's coda as the cue. [#595](https://github.com/DenisSergeevitch/whales2human/pull/595) is about the length of runs.
 
 ## Next decisive test
 
