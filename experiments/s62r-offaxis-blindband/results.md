@@ -10,7 +10,22 @@ occurred after 122 of 687 rows and before 127. Even at a known location,
 only 361 of 606 simulated endings were recovered on these backgrounds.
 A head turn, caller identity and a true stop cannot be inferred. The
 separate **finite fade sensitivity check passed** for the four specified
-models. The repeated-last-step criterion carried the result.
+models.
+
+The last-step test (`trend > 0.10`) triggered in every run that lost
+exclusion. It was the sole trigger in 97/98 such runs without added drift
+and in 100/100, 98/100 and 99/100 at −1, −2 and −3 dB per click,
+respectively. Across the four conditions, mean `E_end` ranged from 0.0916
+to 0.0939. Only 0–2 runs per 100 crossed the `E_end > 0.10` threshold.
+Neither the bootstrap upper bound nor the leave-one-group-out maximum
+exceeded 0.15 in any run.
+
+The generator required a crossing below F within four steps. Compared with
+#3258 V5, planted rows in each condition had a steeper median last visible
+drop and a larger median margin above F at the last visible click. The
+first favors the trend test, while the second makes an ordinary drop less
+likely to cross F. The comparison also changes row selection and floor
+estimation, so it cannot isolate the effect of the step limit.
 
 ## Inputs, prior use and limits
 
