@@ -27,6 +27,11 @@
 | [#1789](https://github.com/DenisSergeevitch/whales2human/pull/1789), [how recent must neighbours be?](../../theories/current/depth-refresh.md) | without 3 May 2020 the gain falls from +0.0075 to +0.0005, and without 12 June too it is negative | inconclusive, as before. Its page says that two observations of 3 May make 93% of the gain | 1 of 2 |
 | [#1954](https://github.com/DenisSergeevitch/whales2human/pull/1954), [away from neighbours](../../theories/failed/rank-spacing.md) | its first version, replaced by the author, falls from 23 to 19 days and under the 20 it asks for. The corrected version has 20 of 24 days | not shown, as before | 0 of 5 |
 
+## Answered since by an author
+
+**@alitsvin ran four of his studies again,** three of which we could not. [#1570](https://github.com/DenisSergeevitch/whales2human/pull/1570), [telling two whales apart](../../theories/current/id-adeonline.md), keeps its main comparison without the doubtful day: the spectrum adds 6.8 points on 15 dates, 6.7 on 16 before. The extra comparison at Blake Escarpment
+falls to three dates, one fewer than its plan asks for. The same pull request has #1622 and #1641 ([#3168](https://github.com/DenisSergeevitch/whales2human/pull/3168)). And the change that we found in #2239 comes from one day, 6 April 2019 ([#3167](https://github.com/DenisSergeevitch/whales2human/pull/3167)). In the table these studies stand as we found them.
+
 ## Would other days do the same?
 
 We chose 20 comparisons and left out as many **other** days of the same recorders, up to 40 times. Nine of them got ten draws or more ([all 20](studies-control.csv)). This is a first look and no test of a cause.
