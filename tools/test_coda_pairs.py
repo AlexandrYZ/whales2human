@@ -75,6 +75,11 @@ class Pairs(unittest.TestCase):
             try:
                 with contextlib.redirect_stderr(io.StringIO()):
                     coda_pairs.alike(table, out)
+                    for there in (out, table):  # a second time, and over the original
+                        kept = there.read_bytes()
+                        with self.assertRaises(SystemExit):
+                            coda_pairs.alike(table, there)
+                        self.assertEqual(there.read_bytes(), kept)
                 return found, coda_pairs.second("S19A"), *({r["line"]: r for r in coda_pairs.read(t)} for t in (text(rows), out.read_text()))
             finally:
                 coda_pairs.FILES, coda_pairs.listed = files, listed

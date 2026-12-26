@@ -186,7 +186,11 @@ def alike(path, to):
         text = io.StringIO()
         csv.writer(text, lineterminator=lines[line - 1][len(lines[line - 1].rstrip("\r\n")) :]).writerow(bad)
         lines[line - 1] = text.getvalue()
-    pathlib.Path(to).write_bytes("".join(lines).encode("utf-8"))
+    try:
+        with pathlib.Path(to).open("xb") as f:  # never over the original, nor over anything else
+            f.write("".join(lines).encode("utf-8"))
+    except FileExistsError:
+        sys.exit(f"{to} is there already, nothing was written")
     print(f"{to}: {table} with the same clicks in both rows of {len(missed)} pairs", file=sys.stderr)
 
 
