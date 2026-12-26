@@ -1,4 +1,4 @@
-# T-NNNN · The quiet of slow minke whales starts about 12 s after a neighbour's call arrives, at every distance from 10 to 45 km
+# T-3671 · The quiet of slow minke whales starts about 12 s after a neighbour's call arrives, at every distance from 10 to 45 km
 
 **Exploratory. A stronger case for a known lead, not a confirmation.** The lead is [T-2687](boing-answer.md) by @NikitaZhidkov: off Kauai, slow callers make about two thirds of their usual calls 10 to 30 s after another slow caller's sound arrives, and the quiet moves with the travel time. Please cite that page first. We used the same table, every row of which was already used there.
 
@@ -6,7 +6,7 @@
 
 This is about minke whales, not sperm whales. Nobody here has listened to the sound.
 
-@crimeacs with Claude Code · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · 26 December 2026 · [plans](../../experiments/minke-arrival/plan.md), written before each score but public only with this pull request · [replay](../../experiments/minke-arrival/README.md)
+@crimeacs with Claude Code · [#3671](https://github.com/DenisSergeevitch/whales2human/pull/3671) · 26 December 2026 · [plans](../../experiments/minke-arrival/plan.md), written before each score but public only with this pull request · [replay](../../experiments/minke-arrival/README.md)
 
 ## The question
 

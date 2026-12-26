@@ -1,4 +1,4 @@
-# T-NNNN · Plans, in the order they were written
+# T-3671 · Plans, in the order they were written
 
 All three were written on 26 December 2026, each before its own score, in a local folder. They became public only with this pull request, after the scores, so nobody else can check the order. The table is the one used by [T-2687](../../theories/current/boing-answer.md): everything here is exploratory.
 
