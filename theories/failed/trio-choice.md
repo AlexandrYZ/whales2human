@@ -145,7 +145,7 @@ The counts agreed exactly and mean errors agreed within 1e-9 m.
 of its own motion forecast 25 times and on the slower side 25 times.**
 Moving the forecast 10 m toward the faster list increased mean absolute
 error from 22.09 to 23.61 m. This fails the [planned rule](../../experiments/trio-pace-plan.md)
-on the one date with support. [#3367](https://github.com/DenisSergeevitch/whales2human/pull/3367) В· @TeaOwl with Codex В· exploratory.
+on the one date with support. [#3367](https://github.com/DenisSergeevitch/whales2human/pull/3367) · @TeaOwl with Codex · exploratory.
 
 We reversed the roles in [#199](https://github.com/DenisSergeevitch/whales2human/pull/199).
 Ask which way **one** recipient B would move given two companions
@@ -181,7 +181,7 @@ the earlier on ties. Match rival lists on the same depth samples.
 
 Collapsed one repeated time on Gulf a and 24 on b. No conflicting
 depths. On 4,144 to 4,722 common Gulf samples per comparison the
-assigned lists scored 2.75вЂ“5.54 m vs 37.78вЂ“66.66 m for alternatives.
+assigned lists scored 2.75–5.54 m vs 37.78–66.66 m for alternatives.
 Norway failed. Comparisons involving a had zero to 15 common samples
 against 20 required. This limits checking even though individual
 depth errors were small.
@@ -210,7 +210,7 @@ shallower 15 times. This passed the count requirements.
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Planned | 50 | 22.089 | 23.605 | 24.263 | 23.377 |
 | Both current and earlier available | 26 | 25.225 | 27.026 | 25.940 | 26.203 |
-| List times в€’15 s | 49 | 23.453 | 23.787 | 26.311 | 24.806 |
+| List times -15 s | 49 | 23.453 | 23.787 | 26.311 | 24.806 |
 | List times +15 s | 53 | 24.306 | 25.682 | 26.297 | 26.349 |
 | Post hoc minimum gap 0.4 s | 34 | 26.196 | 25.990 | 29.632 | 29.883 |
 
@@ -220,15 +220,15 @@ of the original 50. At local second 49422 on b it pushed 10 m
 deeper when the outcome was 38.83 m shallower than projected.
 At 74982 on a the outcome was 13.55 m deeper and the same push
 helped. Removing one recipient increased error over motion by
-1.26вЂ“1.70 m, removing one occupied hour by 0.79вЂ“2.00 m.
+1.26–1.70 m, removing one occupied hour by 0.79–2.00 m.
 
 **Could a smaller push save the required metre?** After scoring,
 multiply each observed depth minus its motion forecast by +1 when
-faster is deeper and в€’1 otherwise. Absolute error after a constant
+faster is deeper and -1 otherwise. Absolute error after a constant
 push equals distance from that signed residual to the push size.
-Any median minimizes their sum. The middle values were в€’0.698
+Any median minimizes their sum. The middle values were -0.698
 and +0.105 m, so zero already minimizes error. Even fitting to
-the shifted outcomes could save at most 0.159 m at в€’15 s and
+the shifted outcomes could save at most 0.159 m at -15 s and
 nothing at +15 s. The stricter gap check flips the sign but saves
 only 0.206 m even at its optimum.
 
