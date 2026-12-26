@@ -37926,6 +37926,10 @@ and checks recovery of 11.2 s on 091a. Expect 59/108 at the fixed seam,
 minimum B margins +.299 and +.302 s before additional uncertainty.
 The original unadjusted margin is on click clocks only.
 
+## Marked pursuit episode endings
+
+[Plan](episode-cessation/plan.md) and [result with replay commands](../theories/current/episode-cessation.md#replay-and-limits). The original S160W run scored 312 decisions and 47 endings at the primary clock on four spent pairs. The [review replay](https://github.com/DenisSergeevitch/whales2human/pull/1718#issuecomment-8080512396) scored 347 decisions after restoring the missing buzz marks.
+
 ## Within pursuit
 
 T-900 · [Plan](within-pursuit-plan.md) · [results](../theories/failed/within-pursuit.md).
