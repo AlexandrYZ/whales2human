@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-3317 · Direction from BLE delay differences](ble-vector-bounds/README.md) · [Plan](ble-vector-bounds/plan.md). Nominally 259.4 m at 59.7° from north. Held dates give 21.66 ms mean error versus 177.21 ms reversed. At up to 14 m height difference the angular bound reaches 30.8°.
+
 [T-2256 · Search-click phase after a coda](../theories/current/coda-search-phase.md#replay) · [Frozen plan](recheck-coda-search-phase/plan.md). Rebuild the four spent Hawaiian click tables from pinned blobs. Expect 26 eligible opportunities, one matched shift and zero scorable interrupted pairs.
 
 [T-1443 · Three-way wearer-form audit](recheck-wearer-repertoire/README.md) · [Frozen plan](recheck-wearer-repertoire/plan.md) · Reconstruct the original 145 corrected returns and the only eligible three-way comparison with two standard-library replays.
