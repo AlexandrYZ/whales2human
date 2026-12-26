@@ -1124,6 +1124,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1838 · Hunting whales roll over by the left side](right-handed/README.md)
 
+
+[T-2267 · A close runner-up gap did not improve complete-time predictions](id-countambiguity.md)
 [T-1845 · The corkscrew of diving sperm whales](corkscrew/README.md)
 
 [T-1842 · Weber's law in hunting clicks](hunt-weber/README.md)
@@ -1207,8 +1209,6 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 [T-1802 · Calibrating rejection with known nonmembers](id-tailgate.md)
 
 [T-1814 · Pooling calls in reconstructed recording order](id-sequence.md)
-
-[T-2267 · A close runner-up gap did not improve complete-time predictions](id-countambiguity.md)
 
 [T-1446 · Selecting by competing pulse peaks](id-margin.md)
 
