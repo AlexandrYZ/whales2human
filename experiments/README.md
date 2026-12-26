@@ -52689,15 +52689,17 @@ Post hoc after an independent review: `python3 -I experiments/hear_catalogue_pos
 
 ## Mediterranean coda types and the rhythm-and-tempo recipe
 
-[Hear · transferred re-check](hear-med/README.md) ([plan](hear-med/plan.md)). The rule of the section above, frozen on 2003–2009 [S782M](../SOURCES.md#s782m-mediterranean-dialects) codas, is scored against the published `codatype` of 2013–2021 visits. Set `D` to the folder holding `S782M/`.
+[Hear · transferred re-check](hear-med/README.md) ([plan](hear-med/plan.md)). The rule of the section above, fitted on 2003–2009 [S782M](../SOURCES.md#s782m-mediterranean-dialects) codas, is scored against the published `codatype` of 2013–2021 visits. The last two commands are post hoc and give other rules the same features. Set `D` to the folder holding `S782M/`. NumPy is needed except for the first and third, pandas for the two recounts.
 
 ```sh
 python3 -I experiments/hear_med.py --codas $D/S782M/mediterranean_codas.csv
 python3 -I experiments/hear_med_check.py $D/S782M/mediterranean_codas.csv
 python3 -I experiments/hear_med_posthoc.py --codas $D/S782M/mediterranean_codas.csv
+python3 -I experiments/hear_med_rules.py --codas $D/S782M/mediterranean_codas.csv
+python3 -I experiments/hear_med_rules_check.py $D/S782M/mediterranean_codas.csv
 ```
 
-Expect 5,271 rows kept (line 4382 invalid, 19 duplicates), 1,755 test codas on 66 area-dates, `full rule 1284/1755 = 0.7316 [0.6929, 0.7732]`, count only 300, 13 of 20 large dates below 0.80, `-> BROKEN`. The recount prints the same counts and `BROKEN` for the primary and both area splits; its block added post hoc after review prints S1 0.7476, S2 0.8447, the rhythm-close pairs 41/43, 43/46, 45/48 and `library-label codas only: 1284/1734 = 0.7405`. The post hoc script (written after the result) prints 0.7668 in-sample on all rows and mean `codamax` 0.8405 on the test codas.
+They print the files `output.txt`, `check.txt`, `posthoc.txt`, `rules.txt` and `rules_check.txt` in [hear-med](hear-med/). Expect 5,271 rows kept, 1,755 test codas on 66 area-dates, `full rule   1284/1755 = 0.7316  [0.6929, 0.7732]` and `-> BROKEN` for the planned rule. The post hoc rules give 1,372 (own SDs), 1,285 (one covariance), 1,635 (own covariance), 1,621 (1-NN) and 1,625 (5-NN); the last three pass P1–P4. Both recounts give the same counts.
 
 ## W01 previous-coda template against the counting rival
 
