@@ -116,6 +116,8 @@ A fixed test on boings not in this table: slow with slow, 10 to 45 km, 10 to 30 
 
 **Added on 26 December 2026.** [#3228](https://github.com/DenisSergeevitch/whales2human/pull/3228) tested whether a fresh neighbour's call improves a forecast beyond the receiver's own rhythm. [The rapid-pair panel](../../experiments/recheck-minke-rapid-burst/README.md) had 4 real and 9 control positives in 52,504 matches, below the support requirement. On the reused early panel, adding the cue reduced mean Brier from 0.143054 to 0.142221. The upper limit of the gain was +0.001917 against the planned +0.005.
 
+**A follow-up on the same rows, 26 December 2026.** [T-NNNN](minke-arrival.md) ([#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN)) fits the delay per kilometre: 0.70 s (0.45 to 0.95), also between two listeners of one call. The quiet starts about 12 s after arrival at every distance. Planted recorder faults do not copy it. It uses no new calls, so the lead stays exploratory.
+
 ## Limits
 
 The [two-cycle phase check](../../experiments/recheck-boing-return-phase/README.md) reused S2687M. It found 443 boings in 3,137 matched arrival windows against 666 in the controls. The control calls were too dispersed by the second later cycle to decide whether a delay carries forward. [#3028](https://github.com/DenisSergeevitch/whales2human/pull/3028)
