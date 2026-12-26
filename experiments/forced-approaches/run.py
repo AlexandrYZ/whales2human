@@ -1,7 +1,7 @@
 """Audit T-1242 on the fourteen reused S19A views. See plan.md."""
+import argparse
 import csv
 import hashlib
-import sys
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from decimal import Decimal
@@ -25,6 +25,7 @@ class Mark:
     t: int
     end: int | None
     n: int
+    focal: str
 
 
 def load(path):
@@ -40,11 +41,11 @@ def load(path):
             n = int(r["nClicks"])
             gaps = [round(Decimal(r[f"ICI{j}"]) * SEC) for j in range(1, min(41, n))]
             end = t + sum(gaps) if n <= 40 and all(g > 0 for g in gaps) else None
-            records[view, r["REC"]].append(Mark(i, int(r["Whale"]), r["Bout"], t, end, n))
+            records[view, r["REC"]].append(Mark(i, int(r["Whale"]), r["Bout"], t, end, n, r["Focal"] or "missing"))
     return records
 
 
-def select(seq, counts):
+def select(seq, counts, include_equal):
     prior = {}
     for b in sorted(seq, key=lambda m: (m.t, m.row)):
         p = prior.get(b.role)
@@ -69,10 +70,12 @@ def select(seq, counts):
         runner = eligible[-2].end if len(eligible) > 1 else None
         if runner == a.end or any(m.t in (b.t, p.t) for m in other):
             counts["tie"] += 1
-        elif p.n == a.n:
+            continue
+        if p.n == a.n:
             counts["equal"] += 1
         else:
             counts["unequal"] += 1
+        if p.n != a.n or include_equal:
             yield p, a, b, runner
 
 
@@ -92,8 +95,10 @@ def audit(group, local, timing, details):
     possible = ok & (label[:, None] == label[None, :])
     flip = (possible & (hit != hit.diagonal()[:, None])).any(axis=1)
     observed = hit.diagonal()
-    if details:
-        for i, (p, a, b, _) in enumerate(group):
+    for i, (p, a, b, _) in enumerate(group):
+        varied = any(group[j][1].n != a.n for j in np.flatnonzero(possible[i]))
+        if details:
+            print("diagnostic", b.row, int(observed[i]), int(flip[i]), int(varied), b.focal)
             opposite = np.flatnonzero(possible[i] & (hit[i] != observed[i]))
             print("case", p.row, a.row, b.row, int(observed[i]), int(flip[i]),
                   group[opposite[0]][1].row if len(opposite) else "-")
@@ -115,16 +120,23 @@ def report(label, c):
           f"{float(c['expected']):.4f}" if "expected" in c else "")
 
 
-def main(path, details):
+def main(path, details, include_equal):
     records = load(path)
     marks = [m for seq in records.values() for m in seq]
+    if details:
+        for view in VIEWS:
+            subset = [m for (v, _), seq in records.items() if v == view for m in seq]
+            print("view", view, len(subset), min(m.t for m in subset) / SEC,
+                  max(m.t for m in subset) / SEC)
     counts = Counter()
     rows = [(view, rec, triple) for (view, rec), seq in records.items()
-            for triple in select(seq, counts)]
+            for triple in select(seq, counts, include_equal)]
     print("records marks clicks", len(records), len(marks), sum(m.n for m in marks))
     print(dict(counts))
     print("panel rows hits forced flippable min max [parent mean]")
     for name in ("count", "local", "timing", "both", "no061b00", "separate"):
+        if include_equal and name not in ("count", "both"):
+            continue
         local, timing = name not in ("count", "timing"), name not in ("count", "local")
         groups = defaultdict(list)
         for view, rec, triple in rows:
@@ -154,4 +166,9 @@ def main(path, details):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), "--rows" in sys.argv)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("path", type=Path)
+    parser.add_argument("--all", action="store_true", help="include equal starts")
+    parser.add_argument("--rows", action="store_true", help="print private audit details")
+    args = parser.parse_args()
+    main(args.path, args.rows, args.all)
