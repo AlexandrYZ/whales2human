@@ -109,6 +109,10 @@ switch violates this bound at measured errors and whether adding depth
 rules out any reversal that timing alone permits. Until then a compatible
 delay cannot show that the second whale heard or responded to the first.
 
+## Could a surface reflection reverse the credits?
+
+The [April surface-path audit](../../experiments/recheck-reciprocal-surface-path/README.md) ([#3193](https://github.com/DenisSergeevitch/whales2human/pull/3193)) reconstructed 19 switches from S19A. Reversed credits failed the direct bound in 10 switches from the excerpt pair that carried the earlier direct failures. All 10 passed the necessary bound if an own-side arrival could be a surface reflection. Exact single-reflection fits required 154.4–191.2 m of horizontal separation. No such fit worked at 100 m or less, and the separation was unmeasured. None of the eight switches with pulse-spacing support for both credits excluded a reversal under the direct model. Blind direct-path picks and independent separation at the call times would distinguish these alternatives.
+
 ## Can one geometry explain adjacent switches?
 
 [#3201](https://github.com/DenisSergeevitch/whales2human/pull/3201) · @alitsvin with Codex · exploratory check on 1 April 2015. The [surface reflection test](https://github.com/DenisSergeevitch/whales2human/pull/3193) found examples for separate switches. Adjacent switches share a call, which must keep the same path. We used one clock offset per connected run, testing the first marked click of each coda after the run ended. Three runs contain at least two switches, covering 18 of 19 switches.
