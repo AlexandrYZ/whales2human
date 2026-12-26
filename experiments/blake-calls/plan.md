@@ -83,3 +83,7 @@ All on the open part ([output](open.txt)). 1,189 recordings gave 51 calls with c
 - **Lost and added clicks, pieces of hunting, two whales in one direction.** The published calls were marked by people, ours by a program. These mistakes can make a late end as well as hide one.
 - **Not a second proof.** We know the 243 rows with a slow end. This asks only how many others stand beside them.
 - **One place,** and whales that called within some kilometres of it.
+
+## Scored on 26 December 2026, 06:14 UTC
+
+Once, on the recordings from January 2019 to December 2020, searched from 05:54 UTC on, after this plan was public in [`0f0e0371ae`](https://github.com/lemonleks/whales2human/commit/0f0e0371aeddd178cebd73f0844986eee98fb628). Question 1: **calls end late, also if nobody asks for it**, more often than in clan EC1, and against EC2 we cannot tell. Question 2: **cannot tell** ([output](test.txt), [result](../../theories/current/blake-calls.md)). Nothing above was changed after that. What was looked at afterwards is in [after.txt](after.txt) and [company.txt](company.txt).

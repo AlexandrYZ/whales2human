@@ -46308,6 +46308,28 @@ Expect "READING: no change of more than 8 points" at the end. Without the 12 fil
 
 **Where the tables come from.** 42 of the 46 were text here already. The four large ones hold 423 of the 451 cases. The score was first run on the files of #1171, pinned in [beat-pace.sha256](beat-pace.sha256) and stored only in that fork. The text here is not a copy of them: on 23 December 2026 we made the four again with [beat_clicks.py](beat_clicks.py) from 899 one-minute files of NOAA (167 GB pass through, 20 GB stay, see [Side by side](#side-by-side)), and they do **not** match those hashes. The number of clicks agrees with a reviewer's count of the pinned ones (472,537 with the 42 text tables), and so do the click times and directions of all 3,562 tracks that [beat-pace-trains.txt](beat-pace-trains.txt) lists for three of the four. The primary score is the same digit for digit. A second session of the same agent rebuilt them from a separate download and got the same clicks.
 
+## T-3213 Calls of any rhythm at Blake Escarpment
+
+[Plan](blake-calls/plan.md) · [program](blake-calls/calls.py) · recorded [open part](blake-calls/open.txt), [score](blake-calls/test.txt), [after the score](blake-calls/after.txt), [the same with other clicks beside a row](blake-calls/company.txt) · rows of the [open part](blake-calls/open.csv), the [test part](blake-calls/test.csv) and [with company](blake-calls/company.csv) · [calls that do not end late](blake-calls/others.csv) · [what the program said on the way](blake-calls/found.txt) · [result](../theories/current/blake-calls.md).
+
+**From the tables here**, some seconds, with numpy and scipy. `DominicaCodas.csv` is that of [S01](../SOURCES.md#s01-dominica-dialogues), `pacific_coda_data.csv` that of [S02](../SOURCES.md#s02-pacific-codas), `KNOWN.csv` is `experiments/coda-listeners/blake-codas.csv` of [#3099](https://github.com/DenisSergeevitch/whales2human/pull/3099).
+
+```sh
+cd experiments/blake-calls
+python3 calls.py score test.csv DominicaCodas.csv | diff - test.txt && echo the same
+python3 calls.py score company.csv DominicaCodas.csv | diff - company.txt && echo the same
+python3 after.py DominicaCodas.csv pacific_coda_data.csv KNOWN.csv | diff - after.txt && echo the same
+python3 figure.py DominicaCodas.csv pacific_coda_data.csv calls.svg
+```
+
+**From the sound.** `KEPT` is the folder with the clicks of all recordings that `hear.py` of [#3099](https://github.com/DenisSergeevitch/whales2human/pull/3099) makes from the archive, `LISTS` are its lists of files. Some minutes for the search, a quarter of an hour for the pulses.
+
+```sh
+python3 calls.py find FOUND.csv 1 20190101 20201231 KEPT
+python3 calls.py pulses FOUND.csv LISTS test.csv 1
+python3 calls.py company FOUND2.csv 1 20190101 20201231 KEPT     # after the score
+```
+
 ## Side by side, the 4 ms limit
 
 [Results](travel-time-limit/results.md) · [plan](travel-time-limit/plan.md) · [settled before scoring](travel-time-limit/before-scoring.md) · [outside programs](travel-time-limit/outside/) · [on the page](../theories/current/side-by-side.md#for-which-pushes-does-the-4-ms-limit-hold) · [#2549](https://github.com/DenisSergeevitch/whales2human/pull/2549). Which planted pushes the score of [Side by side](#side-by-side) misses if the sound takes extra time, or if only one whale pushes. Runs from this repository alone in about ten minutes with 8 processes, with the [commands and expected output](travel-time-limit/results.md#repeat-it) on the page.

@@ -2,6 +2,7 @@
 
 python3 calls.py find OUT.csv JOBS FROM TO KEPT[,KEPT2]         rows in recordings from FROM to TO (YYYYMMDD). KEPT is what hear.py of T-3099 kept
 python3 calls.py turned OUT.csv JOBS FROM TO KEPT[,KEPT2]       the same with time running backwards. It should find the same rows
+python3 calls.py company OUT.csv JOBS FROM TO KEPT[,KEPT2]      after the score: clicks from there more than 8 dB fainter than the middle of the row may stand beside it
 python3 calls.py pulses FOUND.csv LISTS OUT.csv JOBS            the pulse test on their clicks, and on the first five alone. LISTS: hear.py list and listen.py files, with a comma
 python3 calls.py planted CODAS.csv CALLS.csv JOBS FROM TO KEPT  would calls of other whales be found as well? Real ones of Dominica and of here, put among the clicks at random moments
 python3 calls.py score CALLS.csv CODAS.csv                      the planned score. CODAS.csv is DominicaCodas.csv (S01)"""
@@ -56,8 +57,8 @@ def merged(t, u):
     return np.array(keep, int)
 
 
-def rows_of(t, level, u, end):
-    """Lists of click numbers. A row can be found from any of its clicks, so it does not matter which way time runs"""
+def rows_of(t, level, u, end, company=False):
+    """Lists of click numbers. A row can be found from any of its clicks, so it does not matter which way time runs. company: clicks from there that are too faint for the row may stand beside it"""
     out, seen, near = [], set(), np.cos(np.radians(SAME))
     for i in np.flatnonzero(level >= LOUD - STEP):
         if i in seen:
@@ -88,7 +89,7 @@ def rows_of(t, level, u, end):
         if not CLICKS[0] <= len(own) <= CLICKS[1] or mid < LOUD or level[own].std() >= SPREAD:
             continue
         a, z = t[own[0]], t[own[-1]]
-        others = np.flatnonzero((t >= a - ALONE) & (t <= z + ALONE) & (u @ m > near))
+        others = np.flatnonzero((t >= a - ALONE) & (t <= z + ALONE) & (u @ m > near) & (not company or level >= mid - STEP))
         if a >= ALONE and z <= end - ALONE and np.isin(others[(t[others] < a) | (t[others] > z)], own).all():
             out.append(own)
     return out
@@ -116,15 +117,15 @@ def find_one(job):
     import tables
     from listen import lander
 
-    path, turned = job
+    path, turned, company = job
     got = clicks_of(path)
     if got is None or len(got[0]) < CLICKS[0]:
         return []
     t, level, u, end, cal = got
     if turned:
-        found = [np.sort(len(t) - 1 - r) for r in rows_of(end - t[::-1], level[::-1], u[::-1], end)]
+        found = [np.sort(len(t) - 1 - r) for r in rows_of(end - t[::-1], level[::-1], u[::-1], end, company)]
     else:
-        found = rows_of(t, level, u, end)
+        found = rows_of(t, level, u, end, company)
     table, out = np.column_stack([t, level, np.zeros((len(t), 2)), u]), []
     for r in found:
         m = np.median(u[r], 0)
@@ -147,10 +148,10 @@ def write(path, head, rows):
         w.writerows(rows)
 
 
-def find(out, jobs, first, last, kept, turned=False):
+def find(out, jobs, first, last, kept, turned=False, company=False):
     files = files_of(kept, first, last)
     with multiprocessing.Pool(int(jobs)) as pool:
-        rows = [r for some in pool.imap(find_one, [(q, turned) for q in files], chunksize=8) for r in some]
+        rows = [r for some in pool.imap(find_one, [(q, turned, company) for q in files], chunksize=8) for r in some]
     write(out, "recorder recording second clicks loud bearing height copy times", rows)
     print(f"{len(files)} recordings, {len(rows)} rows in {len({r[:2] for r in rows})} of them, {sum(r[7] != '' for r in rows)} are echoes of others")
 
@@ -363,5 +364,12 @@ def planted(codas, calls, jobs, first, last, kept):
 
 if __name__ == "__main__":
     step, *rest = sys.argv[1:] or [""]
-    steps = {"find": (find, 5), "turned": (lambda *a: find(*a, True), 5), "pulses": (pulses, 4), "planted": (planted, 6), "score": (score, 2)}
+    steps = {
+        "find": (find, 5),
+        "turned": (lambda *a: find(*a, True), 5),
+        "company": (lambda *a: find(*a, False, True), 5),
+        "pulses": (pulses, 4),
+        "planted": (planted, 6),
+        "score": (score, 2),
+    }
     steps[step][0](*rest) if step in steps and len(rest) == steps[step][1] else sys.exit(__doc__)
