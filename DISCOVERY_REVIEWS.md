@@ -2615,6 +2615,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-24 in [#2510](https://github.com/DenisSergeevitch/whales2human/pull/2510). No discovery changed. [T-2510](theories/failed/id-contextpairs.md) The advantage depends on one label and a known two-name roster.*
 
+2026-12-25 · @alitsvin · [#3124](https://github.com/DenisSergeevitch/whales2human/pull/3124) · No discovery changed. [Two additional dual credits](experiments/id-bandnull-credits.md) affect the late 5R1 panel of [T-2510](theories/failed/id-contextpairs.md). The linked tags cannot establish the emitter. [April alignment](experiments/id-bandcopy-creditpaths.md) shows that no dual-credit event enters the switch comparison.
+
 *Reviewed 2026-12-24 in [#2742](https://github.com/DenisSergeevitch/whales2human/pull/2742). No discovery changed and the progress bar is unchanged. [The setting of an episode is mostly the stage of the dive](theories/current/setting-dive.md) answers a question left open in T-1560. It is a planned measurement on spent tags and rests on one contrast of stages, so it stays a theory. A second plan for tempo within a kind passed its rule, but two types of coda had shared one name, so nothing is claimed for tempo.*
 
 *Reviewed 2026-12-24 in [#2522](https://github.com/DenisSergeevitch/whales2human/pull/2522). No discovery changed. [T-2522](theories/failed/id-paircoverage.md) The two labels never share a test date and duration hits only one name.*
