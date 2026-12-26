@@ -56660,6 +56660,15 @@ python tools/s06.py check "$D/S06"  # under a minute; ends with "0 listed errors
 S06_REPAIR=faults,end python -I tools/s06.py run experiments/same-depth/same_depth.py "$D/S06"   # an old program; 13 lines on stderr name the repairs
 ```
 
+## Codas that stand twice
+
+[T-3074](../tools/coda-pairs.md) of [#3074](https://github.com/DenisSergeevitch/whales2human/pull/3074). Standard library only, without sound. `$D/S19A.csv` is dswp-2014-2016-retagged-maor-2025.csv.
+
+```sh
+python3 tools/test_coda_pairs.py
+python3 experiments/coda-pairs/check.py "$D/S19A.csv" "$D/S01/sperm-whale-dialogues.csv" "$D/S01/DominicaCodas.csv"      # some seconds, expect experiments/coda-pairs/check.txt
+```
+
 ## Same call again
 
 [T-2637](../theories/failed/same-call-again.md) · [plan](same-call-again/plan.md) · Python 3.11+ and NumPy (run with NumPy 2.4.1). The two `may` programs need xlrd. The table is the one of [S19A](../SOURCES.md#s19a-retagged-deployment), `score.py` checks its SHA-256. `$D/S04` holds the sheets of [S04](../SOURCES.md#s04-may-recordings).
