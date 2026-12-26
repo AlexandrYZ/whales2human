@@ -263,10 +263,14 @@ def score(marks, bounds):
             continue
         prefix = [a for a in ordered if a.start < x.start]
         features = classify(p, h, older, prefix, bounds, twins)
-        changed_recording = ordered + [replace(x, form="changed"), replace(h, start=x.start + .001)]
-        changed_prefix = [a for a in changed_recording if a.start < x.start]
-        if features != classify(p, h, older, changed_prefix, bounds, twins):
-            raise ValueError("Forecast depends on future marks")
+        # Keep retrospective caller vetoes fixed and rebuild the decision
+        # prefix after deleting all later rows or adding marks at and after X.
+        changed = [replace(x, form="changed"), replace(h, start=x.start + .001)]
+        for altered in (prefix, prefix + changed):
+            available = [a for a in altered if a.start < x.start]
+            previous = [a for a in available if a.focal and a.start < p.start]
+            if features != classify(p, h, previous, available, bounds, twins):
+                raise ValueError("Forecast depends on future marks")
         label = lambda a: a.form if a.form in TYPES else "other"
         case.update(features, outcome=label(x), parent_HP=(label(h) != label(p)),
                     parent_HX=(label(h) == label(x)), same_section=(p.section == x.section))
