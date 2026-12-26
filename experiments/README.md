@@ -52376,6 +52376,26 @@ Brier .288243 → .281800 and April .074380 → .050930 at first decisions.
 The recount prints development then April errors in each four-number list.
 The two tests of seams and future inputs use synthetic traces only.
 
+### Posture and first warnings
+
+[T-509 sensitivity](../theories/current/pace-before-tilt.md#four-april-warnings-depend-on-posture)
+· [Plan](pace-before-tilt/posture-plan.md) · [Repair](nose-axis/frame.py).
+Use the same D, versions and source terms as [above](#pace-before-tilt)
+and the pinned [stays](nose-axis/stays.csv). No manual assignments.
+
+```sh
+python3 -I experiments/pace-before-tilt/test_posture.py
+python3 -I experiments/pace-before-tilt/posture.py "$D"
+python3 -I experiments/pace-before-tilt/check_posture.py "$D"
+```
+
+Compare the decision lines through prior depth change, in order. Expect
+15 published and 11 revised first warnings. The independent reader
+prints aligned, worn, continuous and first counts (136/108/39/15 and
+122/94/31/11). Both give development .288243 → .281800 and April
+.074380 → .050930. All eight distinct development rotations tie.
+The synthetic test checks repair boundaries and the first forecast tick.
+
 ## Search clicks and turn reversal
 
 [T-527 result](../theories/failed/search-reversal.md) · [Plan](search-reversal/plan.md)
