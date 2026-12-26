@@ -162,7 +162,7 @@ def say(name, C):
     k = np.random.default_rng(1).integers(len(a), size=(4000, len(a)))
     lo, hi = np.percentile(g[k].sum(1) / a[k].sum(1), [2.5, 97.5])
     f = widening(a)
-    print(f"{name:52s} {s:+.2f} ({lo:+.2f} to {hi:+.2f}), widened {s - f * (s - lo):+.2f} to {s + f * (hi - s):+.2f}, p {p:.4f}, {len(C)} newcomers, {C[-1]['time'] + 1} times, {len(a)} days worth {a.sum() ** 2 / (a ** 2).sum():.1f}, heaviest {a.max() / a.sum():.0%}", flush=True)
+    print(f"{name:52s} {s:+.2f} ({lo:+.2f} to {hi:+.2f}), widened {s - f * (s - lo):+.2f} to {s + f * (hi - s):+.2f}, p {p:.4f}, {len(C)} newcomers, {len({c['time'] for c in C})} times, {len(a)} days worth {a.sum() ** 2 / (a ** 2).sum():.1f}, heaviest {a.max() / a.sum():.0%}", flush=True)
     return s, p
 
 
