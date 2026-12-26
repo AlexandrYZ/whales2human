@@ -35,6 +35,7 @@ FIELDS = (
     "two_seconds", "history_bins", "future_bins", "cue", "v0", "v1",
     "u0", "u1", "label", "baseline", "full", "reverse",
     "absolute_speed", "baseline_speed", "full_speed",
+    "baseline_absolute_error", "full_absolute_error",
 )
 
 
@@ -63,6 +64,16 @@ class Case:
     absolute_speed: float | None = None
     baseline_speed: float | None = None
     full_speed: float | None = None
+
+    @property
+    def baseline_absolute_error(self):
+        if self.baseline_speed is not None:
+            return abs(self.absolute_speed - self.baseline_speed)
+
+    @property
+    def full_absolute_error(self):
+        if self.full_speed is not None:
+            return abs(self.absolute_speed - self.full_speed)
 
     def output(self):
         return [json.dumps(list(value)) if isinstance(value, tuple) else value
@@ -452,10 +463,21 @@ def analyze(cases):
     secondary(secondary_rows)
     summaries, stable = {}, {}
     summary["secondary"] = {}
+    summary["coverage_by_date"] = {}
     summary["primary_calibration"] = {}
     for date in GROUPS:
         p = [c for c in primary_rows if c.date == date and c.baseline]
         s = [c for c in secondary_rows if c.date == date and c.baseline_speed is not None]
+        covered = [c for c in primary_rows if c.date == date]
+        summary["coverage_by_date"][date] = {
+            "marks": sum(c.date == date for c in cases),
+            "history_eligible": sum(c.date == date and c.history == "eligible" for c in cases),
+            "one_second_covered": sum(c.date == date for c in secondary_rows),
+            "two_seconds_covered": len(covered),
+            "labels": {label: sum(c.label == label for c in covered) for label in LABELS},
+            "cue_signs": [sum(c.cue < 0 for c in covered), sum(c.cue == 0 for c in covered),
+                          sum(c.cue > 0 for c in covered)],
+        }
         summaries[date] = primary_summary(p)
         stable[date] = primary_summary([c for c in p if abs(c.v1) >= abs(c.v0)])
         summary["primary_calibration"][date] = calibration(p, True) if p else None

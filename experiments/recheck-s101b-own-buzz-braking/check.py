@@ -200,15 +200,15 @@ def verify(rows, csv_rows):
             categorical = target == "label"
             train = [row for key, row in rows.items() if key[0] != date and target in row]
             holdout = [(key, row) for key, row in rows.items() if key[0] == date and target in row]
-            if not train or not holdout or (categorical and len({r[target] for r in train}) < 3):
-                summary[date][target] = {"n": len(holdout), "supported": False}
-                continue
             actual = [row[target] for _, row in holdout]
-            targets = np.eye(3)[[CLASSES.index(label) for label in actual]] if categorical else actual
             scores = {"n": len(actual)}
             if categorical:
                 scores["labels"] = {label: actual.count(label) for label in CLASSES}
-            for model, length in (("baseline", -1), ("full", 13), ("reverse", 13)):
+            if not train or not holdout or (categorical and len({r[target] for r in train}) < 3):
+                summary[date][target] = {**scores, "supported": False}
+                continue
+            targets = np.eye(3)[[CLASSES.index(label) for label in actual]] if categorical else actual
+            for model, length in (("baseline", -1), ("full", None), ("reverse", None)):
                 if model == "reverse" and not categorical:
                     continue
                 features = [row["x"][:length] for _, row in holdout]
@@ -239,6 +239,26 @@ def verify(rows, csv_rows):
     return {"marks": len(rows), "maximum_error": biggest, "days": summary}
 
 
+def pretrial(rows):
+    # 2017 endpoints from the named-date UTC clock, in milliseconds.
+    clocks = {"sw17_182a": 60953000, "sw17_182b": 62236000,
+              "sw17_186a": 61431000, "sw17_186b": 83338000}
+    limits = {"2017-07-01": (63360000, 80280000), "2017-07-05": (85200000, 101520000)}
+    restricted = {}
+    for key, row in rows.items():
+        date, tag, _ = key
+        item = restricted[key] = row.copy()
+        if date not in limits or row["anchor"] is None:
+            continue
+        start = clocks[tag] + row["anchor"]
+        first, last = limits[date]
+        if start < first or start + 3000 > last:
+            item.pop("speed", None)
+        if start < first or start + 4000 > last:
+            item.pop("label", None)
+    return restricted
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
@@ -252,7 +272,9 @@ def main():
         recorded = {(row["date"], row["tag"], int(row["mark_line"])): row for row in reader}
         if len(recorded) != len(reader) or recorded.keys() != rows.keys():
             raise AssertionError("Scorer and independent mark lists differ")
-    print(json.dumps(verify(rows, recorded), indent=2, allow_nan=False))
+    result = verify(rows, recorded)
+    result["pretrial"] = verify(pretrial(rows), None)["days"]
+    print(json.dumps(result, indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":
