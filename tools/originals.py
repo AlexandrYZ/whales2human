@@ -8,11 +8,13 @@
   python3 tools/originals.py add SHA256 URL                  fetch a file, compare it and add its address to the register
 
 The register is the folder addresses: SHA-256, bytes, how the address was checked, address. Where the owners give a link on a page, that is the page, a space and a pattern for it.
-The lists are the *.sha256 and inputs.tsv files. An address that no longer gives the pinned file is reported, and nothing is kept of it. No file is ever overwritten.
+The lists are the *.sha256 and inputs.tsv files. An address that no longer gives the pinned file is reported, and nothing is kept of it. No file is ever overwritten, also if two
+runs fill one folder at the same time.
 Terms and credits of every source are in SOURCES.md. Python 3.11 or later, standard library only."""
 
 import argparse
 import collections
+import contextlib
 import csv
 import hashlib
 import http.client
@@ -21,11 +23,13 @@ import re
 import shutil
 import sys
 import urllib.request
+import uuid
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ADDRESSES = pathlib.Path(__file__).resolve().with_name("addresses")
 HASH = re.compile(r"(?<![0-9a-f])[0-9a-f]{64}(?![0-9a-f])")
 FILE = r"[^\t]*?[^\s/]\.\w{1,8}"  # a name with an ending
+PAGE = 10  # MB. No page that only holds a link is larger
 
 
 def named(line):
@@ -85,31 +89,56 @@ def opened(url):
     return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (whales2human)"}), timeout=120)
 
 
-def fetch(url, part, most=1e6):
-    """The SHA-256 and length of what the address gives. It lies in `part` until the caller has compared it"""
+@contextlib.contextmanager
+def part(folder):
+    """A new empty file for this run alone, gone at the end. What others have left in the folder or are writing there is not touched"""
+    path = folder / f"{uuid.uuid4().hex}.part"
+    path.open("xb").close()
+    try:
+        yield path
+    finally:
+        path.unlink()
+
+
+def fetch(url, file, most=1e6):
+    """The SHA-256 and length of what the address gives. It lies in `file`, a part of this run, until the caller has compared it"""
     page, _, pattern = url.partition(" ")
     if pattern:
+        limit = min(most, PAGE)
         with opened(page) as r:
-            link = re.search(pattern, r.read().decode("utf-8", "replace"))
-        if not link:
+            text = r.read(int(limit * 1e6) + 1)
+        if len(text) > limit * 1e6:
+            raise OSError(f"the page with the link is over {limit:g} MB, not fetched")
+        if not (link := re.search(pattern, text.decode("utf-8", "replace"))):
             raise OSError("the link is gone from the page")
         url = link[0].replace("dl=0", "dl=1")  # Dropbox: the file and not its page
     s, size = hashlib.sha256(), 0
-    with opened(url) as r:
+    with opened(url) as r, file.open("wb") as f:
         if (all_of_it := int(r.headers.get("Content-Length") or 0)) > most * 1e6:
             raise OSError(f"{all_of_it / 1e6:.0f} MB, not fetched")
-        try:
-            with part.open("wb") as f:
-                while block := r.read(1 << 20):
-                    size += len(block)
-                    if size > most * 1e6:
-                        raise OSError(f"over {most:g} MB, not fetched")
-                    f.write(block)
-                    s.update(block)
-        except BaseException:
-            part.unlink()
-            raise
+        while block := r.read(1 << 20):
+            size += len(block)
+            if size > most * 1e6:
+                raise OSError(f"over {most:g} MB, not fetched")
+            f.write(block)
+            s.update(block)
     return s.hexdigest(), size
+
+
+def publish(file, path):
+    """Give a finished file its name. Whatever has come to lie there in the meantime stays, and FileExistsError tells of it"""
+    try:
+        path.hardlink_to(file)
+    except FileExistsError:
+        raise
+    except OSError:  # a disk without links
+        new = path.open("xb")
+        try:
+            with new, file.open("rb") as f:
+                shutil.copyfileobj(f, new)
+        except BaseException:
+            path.unlink()
+            raise
 
 
 def put(path, h, r, copy, mine, most):
@@ -120,18 +149,13 @@ def put(path, h, r, copy, mine, most):
         raise OSError(f"{int(r['bytes']) / 1e6:.0f} MB, not fetched")
     path.parent.mkdir(parents=True, exist_ok=True)
     if copy:
-        try:
-            return path.hardlink_to(copy)
-        except OSError:  # a disk without links
-            return shutil.copyfile(copy, path)
-    if mine:
-        return shutil.copyfile(mine, path)
-    part = path.with_name(f"{h}.part")
-    seen, _ = fetch(r["url"], part, most)
-    if seen != h:
-        part.unlink()
-        raise OSError("another file now")
-    part.replace(path)
+        return publish(copy, path)
+    with part(path.parent) as new:
+        if mine:
+            shutil.copyfile(mine, new)
+        elif fetch(r["url"], new, most)[0] != h:
+            raise OSError("another file now")
+        publish(new, path)
 
 
 def get(folder, what, most):
@@ -145,12 +169,15 @@ def get(folder, what, most):
     for name, h in sorted(names.items(), key=lambda q: (q[1], q[0])):
         path, r = folder / name, known.get(h)
         try:
-            if not path.exists():
+            try:
+                if path.exists():
+                    raise FileExistsError
                 put(path, h, r, there.get(h), mine.get(h), most)
-                there[h] = path
                 print(name, flush=True)
-            elif not path.is_file() or digest(path) != h:
-                raise OSError("another file lies there and stays")
+            except FileExistsError:  # it was there before, or another run was faster
+                if not path.is_file() or digest(path) != h:
+                    raise OSError("another file lies there and stays") from None
+            there[h] = path
         except (OSError, http.client.HTTPException) as e:
             bad.append(f"{e}   {name}   {r['url'] if r else ''}".rstrip())
     print(f"{len(names) - len(bad)} of {len(names)} files are in {folder}")
@@ -177,9 +204,8 @@ def show(what):
 def add(h, url):
     if h in register():
         sys.exit("the register has this file")
-    part = ADDRESSES / f"{h}.part"
-    seen, size = fetch(url, part)
-    part.unlink()
+    with part(ADDRESSES) as new:
+        seen, size = fetch(url, new)
     if seen != h:
         sys.exit(f"the address gives another file: {seen}")
     with (ADDRESSES / "others.csv").open("a", newline="", encoding="utf-8") as f:

@@ -1,5 +1,6 @@
 """python3 tools/test_originals.py      made-up files from a server on this machine, no internet"""
 
+import concurrent.futures
 import contextlib
 import hashlib
 import http.server
@@ -9,12 +10,14 @@ import sys
 import tempfile
 import threading
 import unittest
+import unittest.mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import originals
 
 FILES = {"/a.csv": b"one,two\n1,2\n", "/b.wav": b"sound" * 1000, "/changed.csv": b"not what was pinned", "/no-length": b"long" * 1000, "/broken": b"cut off"}
 ASKED = []  # paths, in the order in which they were fetched
+DURING = {}  # what happens elsewhere while a path is being fetched
 sha = lambda b: hashlib.sha256(b).hexdigest()
 
 
@@ -23,6 +26,7 @@ class Server(http.server.BaseHTTPRequestHandler):
 
     def do_GET(self):
         ASKED.append(self.path)
+        DURING.get(self.path, lambda: None)()
         body = FILES.get(self.path)
         self.send_response(200 if body else 404)
         if self.path == "/broken":
@@ -47,6 +51,7 @@ class Originals(unittest.TestCase):
         self.addCleanup(server.server_close)
         self.addCleanup(server.shutdown)
         ASKED.clear()
+        DURING.clear()
         self.url, self.to = f"http://127.0.0.1:{server.server_port}", self.root / "D"
         self.a, self.b, self.old = sha(FILES["/a.csv"]), sha(FILES["/b.wav"]), sha(b"what was pinned")
         (self.root / "experiments").mkdir()
@@ -161,6 +166,66 @@ class Originals(unittest.TestCase):
         self.assertEqual(part.read_bytes(), b"a table")
         with self.assertRaises(OSError):
             originals.fetch(f"{self.url}/page nothing", part)
+
+    def test_a_page_of_the_owners_that_is_too_large(self):
+        FILES["/page"] = b"x" * 2000 + f" {self.url}/a.csv".encode()
+        for path in ("page", "no-length"):  # with and without a length in the header
+            with self.assertRaisesRegex(OSError, "page with the link is over 0.001 MB"):
+                originals.fetch(f"{self.url}/{path} http.*csv", self.root / "part", most=0.001)
+            with unittest.mock.patch.object(originals, "PAGE", 0.0015), self.assertRaisesRegex(OSError, "page with the link is over 0.0015 MB"):
+                originals.fetch(f"{self.url}/{path} http.*csv", self.root / "part")
+        self.assertNotIn("/a.csv", ASKED)
+        self.assertEqual(originals.fetch(f"{self.url}/page http.*csv", self.root / "part")[0], self.a)
+
+    def test_partial_files_of_others_stay(self):
+        new = FILES["/new.csv"] = b"new"
+        theirs = [self.to / f"S01/{self.a}.part", self.root / f"addresses/{sha(new)}.part"]
+        theirs[0].parent.mkdir(parents=True)
+        for p in theirs:
+            p.write_bytes(b"theirs")
+        self.get("study")
+        originals.add(sha(new), f"{self.url}/new.csv")
+        self.assertEqual({p: p.read_bytes() for p in self.root.rglob("*.part")}, dict.fromkeys(theirs, b"theirs"))
+        self.assertEqual((self.to / "S01/a.csv").read_bytes(), FILES["/a.csv"])
+
+    def test_a_file_that_comes_to_lie_there_while_ours_is_fetched_stays(self):
+        place = self.to / "S01/a.csv"
+        DURING["/a.csv"] = lambda: place.write_bytes(b"theirs")
+        self.fails("study", "another file lies there and stays   S01/a.csv")
+        self.assertEqual(place.read_bytes(), b"theirs")
+        self.assertEqual((self.to / "copy.csv").read_bytes(), FILES["/a.csv"])
+        for p in (place, self.to / "copy.csv"):
+            p.unlink()
+        DURING["/a.csv"] = lambda: place.write_bytes(FILES["/a.csv"])  # the same file is as good as ours
+        self.get("study")
+
+    def test_two_runs_fill_one_folder_at_once(self):
+        DURING["/a.csv"] = DURING["/b.wav"] = threading.Barrier(2, timeout=10).wait  # neither gets its file before the other has asked for it
+        with contextlib.redirect_stdout(io.StringIO()), concurrent.futures.ThreadPoolExecutor() as pool:
+            for run in [pool.submit(originals.get, self.to, "study", 200) for _ in range(2)]:
+                run.result()
+        self.assertEqual(sorted(ASKED), ["/a.csv", "/a.csv", "/b.wav", "/b.wav"])
+        found = {p.relative_to(self.to).as_posix(): p.read_bytes() for p in self.to.rglob("*") if p.is_file()}
+        self.assertEqual(found, {"S01/a.csv": FILES["/a.csv"], "copy.csv": FILES["/a.csv"], "S04/b.wav": FILES["/b.wav"]})
+
+    def test_nothing_is_replaced_with_and_without_links(self):
+        ours, place = self.root / "ours", self.root / "place"
+        ours.write_bytes(b"ours")
+        for links in (contextlib.nullcontext(), unittest.mock.patch.object(pathlib.Path, "hardlink_to", side_effect=PermissionError)):
+            with links:
+                place.write_bytes(b"theirs")
+                with self.assertRaises(FileExistsError):
+                    originals.publish(ours, place)
+                self.assertEqual(place.read_bytes(), b"theirs")
+                place.unlink()
+                originals.publish(ours, place)
+                self.assertEqual(place.read_bytes(), b"ours")
+                place.unlink()
+                self.get("study")
+                self.get("study")  # everything is there and right
+                self.assertFalse(list(self.to.rglob("*.part")))
+                for p in ("S01/a.csv", "copy.csv", "S04/b.wav"):
+                    (self.to / p).unlink()
 
     def test_add_takes_only_the_file_that_was_named(self):
         with self.assertRaises(SystemExit):

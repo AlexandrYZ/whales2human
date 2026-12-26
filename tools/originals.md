@@ -26,7 +26,7 @@ python3 -I experiments/ending-without-listener/score.py "$D" dominica
 - The last word of `get` and `show` is a regular expression for `list: name`. One list alone is `'^experiments/last-ascent[.]sha256:'`.
 - Every file goes into the folder under its pinned name, without `$D/` or `./` in front. How a program is given the folder, and what it needs besides, stands with the study.
 - One file under several names is fetched once and linked. A file that is there already is compared and not fetched again.
-- **Nothing is overwritten.** If another file lies under a name, the tool leaves it there and says so.
+- **Nothing is overwritten.** If another file lies under a name, the tool leaves it there and says so. That holds too if it came there while the tool was fetching, so two runs may fill one folder at once. A run that is killed can leave a file that ends in `.part`. You can delete it.
 - Files over 200 MB are only named. `--most 500` allows 500 MB for each file.
 - A file that has changed at its address is reported, and nothing is kept of it. At the end stands what is missing, and the command ends with an error if anything is.
 - If two lists give one name to different files, each file goes into a folder with the name of its list.
