@@ -59321,3 +59321,24 @@ python3 $E/tags.py clall.txt $D
 
 The download takes a minute or two, `power.py` about three minutes with six processes, everything else under half a minute each. Expect `any silence       2109 listeners, 153 weeks: +0.0128 (95% -0.0173 to +0.0429), p 0.339`, and from `power.py` [this](silent-neighbour/results/power.txt), `any silence       kept to the end      0%: 1  2%: 9  4%: 25  6%: 61  8%: 85  10%: 96  15%: 100   adds 0.57`. What `silent.py gate` and the second part of `after.py` say about planted turns [is too good](../theories/failed/silent-neighbour.md#what-the-first-version-got-wrong).
 
+## T-3145 A neighbour's click arrives
+
+[Result](../theories/failed/heard-click.md) · [plan](heard-click/plan.md) · [program](heard-click/heard.py) · [second program](heard-click/second.py) · [attempts to fool it](heard-click/attack.py) · [like beats, made after the score](heard-click/bands.py) · [picture](heard-click/figure.py) · [recordings left out](heard-click/left-out.csv) · [outputs](heard-click/results)
+
+Python 3.9 or later with numpy and duckdb, pandas for the second program and matplotlib for the picture. The first command downloads four click tables of [T-2986](../tools/whale-minutes.md), 224 MB, into a folder of yours and checks them against [inputs.csv](heard-click/inputs.csv). Without `--keep` it removes them again, but the second program needs them.
+
+```sh
+E=experiments/heard-click; D=your-folder
+python3 $E/heard.py fetch $D --keep
+python3 $E/heard.py count $D                       # results/count.txt
+python3 $E/heard.py gate $D --worlds 8 --seed 400 --push 0.69   # 8 of the 416 planted sets
+python3 $E/attack.py $D pace --sets 16             # whales that never met and click almost in step
+python3 $E/bands.py $D                             # 7 min, how alike their beats must be, results/bands.txt
+python3 $E/heard.py score $D                       # 15 s, results/score.txt
+python3 $E/second.py $D                            # 2 min, results/second.txt
+python3 $E/reserve.py                              # no clicks needed, results/reserve.txt
+python3 $E/figure.py
+```
+
+Expect `all: 10,981 pair-minutes, +0.343 ms2, SD by chance 0.267, p 0.1038`. Each line of [gate.csv](heard-click/results/gate.csv) names its push, its seed and its set. A push of 2.2 ms made at the whale is planted as 2.06, because the sound keeps 0.88 of a squared push.
+
