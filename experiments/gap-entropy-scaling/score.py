@@ -455,7 +455,6 @@ def evaluate_regression_block(
 ) -> Dict[str, object]:
     qual_dates: List[str] = []
     date_slopes: List[float] = []
-    date_counts: Dict[str, int] = {}
 
     for d in sorted(date_points.keys()):
         pts = date_points[d]
@@ -469,7 +468,6 @@ def evaluate_regression_block(
         beta_d = ols_slope(xs, ys)
         qual_dates.append(d)
         date_slopes.append(beta_d)
-        date_counts[d] = len(pts)
 
     n_dates = len(qual_dates)
     if n_dates == 0:

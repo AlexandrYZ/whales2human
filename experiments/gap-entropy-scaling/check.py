@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Independent stdlib-only verifier for experiments/gap-entropy-scaling/results.json.
+"""Second program for experiments/gap-entropy-scaling/results.json, standard library only.
 
-Zero imports from score.py. Re-reads all five source CSVs directly from disk,
-verifies SHA-256 checksums, and recomputes every cohort metric, Monte Carlo null,
-bootstrap CI, sign-flip p-value, heterogeneity rollup, and verdict.
+Imports nothing from score.py. Re-reads the source CSVs, verifies their SHA-256,
+recomputes the cohort metrics with the seeds of the plan, the roll-ups and the
+verdict, and compares them within 1e-9. NOT_CHECKED names what it does not compare.
+With --sources it reads only the named sources. The roll-ups then take the
+recorded values of the cohorts that were not read.
 """
 
 from __future__ import annotations
@@ -12,12 +14,32 @@ import argparse
 import csv
 import datetime
 import hashlib
+import io
 import json
 import math
 import os
 import pathlib
 import random
 import sys
+
+
+REG_FIELDS = (
+    "n_qualifying_dates",
+    "n_qualifying_codas",
+    "equal_date_slope",
+    "median_date_slope",
+    "frac_positive_dates",
+    "pooled_within_date_slope",
+    "boot_ci_low",
+    "boot_ci_high",
+    "boot_se",
+    "p_sign_flip",
+)
+NOT_CHECKED = (
+    "dataset_stats total_rows, excluded and duplicates",
+    "the parameters block",
+    "the plan commit",
+)
 
 
 def file_sha256(p: pathlib.Path) -> str:
@@ -175,9 +197,7 @@ def run_reg_check(by_date, boot_seed, flip_seed):
     for _ in range(1000):
         tot = 0.0
         for _ in range(nd):
-            d = dates[rb.randrange(nd)]
-            pts = by_date[d]
-            tot += fit_slope([x for x, _ in pts], [y for _, y in pts])
+            tot += slopes[rb.randrange(nd)]  # a refit on the same date gives the same slope
         draws.append(tot / nd)
     draws.sort()
     lo = interp_pct(draws, 0.025)
@@ -220,47 +240,24 @@ def run_reg_check(by_date, boot_seed, flip_seed):
     }
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description="Independent verifier for gap-entropy-scaling.")
-    ap.add_argument("--inputs-dir", type=pathlib.Path, default=locate_inputs())
-    ap.add_argument(
-        "--results",
-        type=pathlib.Path,
-        default=pathlib.Path(__file__).resolve().parent / "results.json",
-    )
-    args = ap.parse_args()
+COHORTS = [
+    "S02_REG", "S02_SH", "S02_FP", "S02_PALI", "S02_PO", "S02_RI", "S02_SI",
+    "S782M_BAL", "S782M_HEL", "S01_EC1", "S01_EC2", "S03_GAL", "S19A_FOCAL",
+]
 
-    res = json.loads(args.results.read_text(encoding="utf-8"))
 
-    # 1. Verify SHA-256 hashes
-    files = {
-        "S02": args.inputs_dir / "S02" / "pacific_coda_data.csv",
-        "S782M": args.inputs_dir / "S782M" / "data_MedSpermWhales_AnalysedCodas.csv",
-        "S01": args.inputs_dir / "S01" / "DominicaCodas.csv",
-        "S03": args.inputs_dir / "S03" / "codasp.galapagos.20260423.csv",
-        "S19A": args.inputs_dir / "S19A" / "dswp-2014-2016-retagged-maor-2025.csv",
-    }
-    expected_hashes = {
-        "S02": "96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf",
-        "S782M": "67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71",
-        "S01": "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45",
-        "S03": "7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d",
-        "S19A": "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856",
-    }
-    for sid, path in files.items():
-        h = file_sha256(path)
-        assert h == expected_hashes[sid], f"Hash mismatch for {sid}"
-        assert res["inputs_sha256"][sid] == h, f"results.json hash mismatch for {sid}"
+def open_table(files, sid):
+    if sid not in files:
+        return io.StringIO("")
+    return files[sid].open("r", encoding="utf-8-sig", newline="")
 
-    cohorts = [
-        "S02_REG", "S02_SH", "S02_FP", "S02_PALI", "S02_PO", "S02_RI", "S02_SI",
-        "S782M_BAL", "S782M_HEL", "S01_EC1", "S01_EC2", "S03_GAL", "S19A_FOCAL",
-    ]
-    data = {c: [] for c in cohorts}
-    seen = {c: set() for c in cohorts}
+
+def load_cohorts(files):
+    data = {c: [] for c in COHORTS}
+    seen = {c: set() for c in COHORTS}
 
     # S02
-    with files["S02"].open("r", encoding="utf-8-sig", newline="") as f:
+    with open_table(files, "S02") as f:
         for row in csv.DictReader(f):
             ds = row.get("date", "").strip()
             if len(ds) != 10:
@@ -289,7 +286,7 @@ def main() -> int:
                 data[cname].append((iso, n, icis, rnd))
 
     # S782M
-    with files["S782M"].open("r", encoding="utf-8-sig", newline="") as f:
+    with open_table(files, "S782M") as f:
         for row in csv.DictReader(f):
             if row.get("codacontam", "").strip().lower() != "clean":
                 continue
@@ -321,7 +318,7 @@ def main() -> int:
                 data[cname].append((iso, n, icis, rnd))
 
     # S01
-    with files["S01"].open("r", encoding="utf-8-sig", newline="") as f:
+    with open_table(files, "S01") as f:
         for row in csv.DictReader(f):
             iso = parse_dmy(row.get("Date", ""), hebrew_ok=False)
             if iso is None:
@@ -349,7 +346,7 @@ def main() -> int:
                 data[cname].append((iso, n, icis, rnd))
 
     # S03
-    with files["S03"].open("r", encoding="utf-8-sig", newline="") as f:
+    with open_table(files, "S03") as f:
         for row in csv.DictReader(f):
             ds = row.get("date", "").strip()
             if len(ds) != 8 or not ds.isdigit():
@@ -396,7 +393,7 @@ def main() -> int:
                 data["S03_GAL"].append((iso, n, icis, rnd))
 
     # S19A
-    with files["S19A"].open("r", encoding="utf-8-sig", newline="") as f:
+    with open_table(files, "S19A") as f:
         for row in csv.DictReader(f):
             try:
                 foc = float(row.get("Focal", "").strip())
@@ -422,22 +419,92 @@ def main() -> int:
                 seen["S19A_FOCAL"].add(k)
                 data["S19A_FOCAL"].append((iso, n, icis, rnd))
 
-    # Recompute every cohort and verify against results.json
-    p12_slopes = []
-    p12_pos = 0
-    p12_neg = 0
-    p12_sig_pos = 0
-    p12_sig_neg = 0
-    g12_slopes = []
-    g12_pos = 0
-    g12_neg = 0
-    g12_sig_pos = 0
-    g12_sig_neg = 0
+    return data
 
-    for cidx, cname in enumerate(cohorts):
+
+def rollup(blocks):
+    slopes = [b["equal_date_slope"] for b in blocks]
+    weights = [1.0 / b["boot_se"] ** 2 for b in blocks]
+    k = len(slopes)
+    mean = sum(slopes) / k
+    ivw = sum(w * s for w, s in zip(weights, slopes)) / sum(weights)
+    q = sum(w * (s - ivw) ** 2 for w, s in zip(weights, slopes))
+    classes = [b["classification"] for b in blocks]
+    return {
+        "n_cohorts": k,
+        "n_positive_slope": sum(s > 0 for s in slopes),
+        "n_negative_slope": sum(s < 0 for s in slopes),
+        "n_sig_positive": classes.count("POSITIVE"),
+        "n_sig_negative": classes.count("NEGATIVE"),
+        "n_underpowered": classes.count("UNDERPOWERED"),
+        "equal_cohort_mean": mean,
+        "equal_cohort_sd": math.sqrt(sum((s - mean) ** 2 for s in slopes) / (k - 1)),
+        "ivw_mean": ivw,
+        "cochrane_Q": q,
+        "I2_percent": max(0.0, (q - (k - 1)) / q) * 100.0,
+    }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Second program for gap-entropy-scaling.")
+    ap.add_argument("--inputs-dir", type=pathlib.Path, default=locate_inputs())
+    ap.add_argument(
+        "--results",
+        type=pathlib.Path,
+        default=pathlib.Path(__file__).resolve().parent / "results.json",
+    )
+    ap.add_argument("--sources", nargs="+", choices=["S02", "S782M", "S01", "S03", "S19A"],
+                    default=["S02", "S782M", "S01", "S03", "S19A"])
+    args = ap.parse_args()
+
+    res = json.loads(args.results.read_text(encoding="utf-8"))
+
+    # 1. Verify SHA-256 hashes
+    files = {
+        "S02": args.inputs_dir / "S02" / "pacific_coda_data.csv",
+        "S782M": args.inputs_dir / "S782M" / "data_MedSpermWhales_AnalysedCodas.csv",
+        "S01": args.inputs_dir / "S01" / "DominicaCodas.csv",
+        "S03": args.inputs_dir / "S03" / "codasp.galapagos.20260423.csv",
+        "S19A": args.inputs_dir / "S19A" / "dswp-2014-2016-retagged-maor-2025.csv",
+    }
+    files = {sid: files[sid] for sid in args.sources}
+    expected_hashes = {
+        "S02": "96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf",
+        "S782M": "67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71",
+        "S01": "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45",
+        "S03": "7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d",
+        "S19A": "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856",
+    }
+    for sid, path in files.items():
+        h = file_sha256(path)
+        assert h == expected_hashes[sid], f"Hash mismatch for {sid}"
+        assert res["inputs_sha256"][sid] == h, f"results.json hash mismatch for {sid}"
+
+    # Recompute every cohort that was read and compare with results.json
+    data = load_cohorts(files)
+    done = [c for c in COHORTS if c.split("_")[0] in files]
+    keys = ("primary_Delta_E", "primary_raw_E", "guard_Delta_E_no_last",
+            "guard_Delta_E_no_last_on_ln_n_minus_1", "guard_raw_E_no_last")
+    blocks = {c: {k: res["cohorts"][c][k] for k in keys} for c in COHORTS}
+
+    def compare(cname, key, by_date, boot_seed, flip_seed):
+        got = run_reg_check(by_date, boot_seed, flip_seed)
+        exp = res["cohorts"][cname][key]
+        for field in REG_FIELDS:
+            check_close(f"{cname}.{key}.{field}", got[field], exp[field])
+        assert got["classification"] == exp["classification"], f"{cname}.{key} class"
+        blocks[cname][key] = got
+
+    for sid in files:
+        kept = sum(len(data[c]) for c in COHORTS if c.split("_")[0] == sid)
+        assert kept == res["dataset_stats"][sid]["retained_unique"], f"{sid} retained rows"
+
+    for cname in done:
+        cidx = COHORTS.index(cname)
         rows = sorted(data[cname], key=lambda r: (r[0], r[1], r[3]))
         exp_c = res["cohorts"][cname]
         assert len(rows) == exp_c["n_unique_codas"], f"{cname} count mismatch"
+        assert len({r[0] for r in rows}) == exp_c["n_total_dates"], f"{cname} dates"
 
         pool = []
         ns = sorted({r[1] for r in rows})
@@ -463,24 +530,14 @@ def main() -> int:
             by_d_delta.setdefault(iso, []).append((x, e - e_iid[n]))
             by_d_raw.setdefault(iso, []).append((x, e))
 
-        got_p = run_reg_check(by_d_delta, 20261226 + 20000 + cidx, 20261226 + 40000 + cidx)
-        for field in (
-            "n_qualifying_dates",
-            "n_qualifying_codas",
-            "equal_date_slope",
-            "median_date_slope",
-            "frac_positive_dates",
-            "pooled_within_date_slope",
-            "boot_ci_low",
-            "boot_ci_high",
-            "boot_se",
-            "p_sign_flip",
-        ):
-            check_close(f"{cname}.primary.{field}", got_p[field], exp_c["primary_Delta_E"][field])
-        assert got_p["classification"] == exp_c["primary_Delta_E"]["classification"]
-
-        got_raw = run_reg_check(by_d_raw, 20261226 + 20000 + cidx, 20261226 + 40000 + cidx)
-        check_close(f"{cname}.raw.slope", got_raw["equal_date_slope"], exp_c["primary_raw_E"]["equal_date_slope"])
+        compare(cname, "primary_Delta_E", by_d_delta, 20261226 + 20000 + cidx, 20261226 + 40000 + cidx)
+        compare(cname, "primary_raw_E", by_d_raw, 20261226 + 20000 + cidx, 20261226 + 40000 + cidx)
+        for n in ns:
+            vals = [shannon_evenness(r[2]) for r in rows if r[1] == n]
+            rec = exp_c["by_n"][str(n)]
+            assert rec["count"] == len(vals)
+            check_close(f"{cname}.mean_E[{n}]", sum(vals) / len(vals), rec["mean_E"])
+            check_close(f"{cname}.mean_Delta_E[{n}]", sum(vals) / len(vals) - e_iid[n], rec["mean_Delta_E"])
 
         # Guard: terminal gap excluded (n >= 5)
         rows5 = [r for r in rows if r[1] >= 5]
@@ -501,59 +558,40 @@ def main() -> int:
             e_iid_nl[n] = tot / 2000
             check_close(f"{cname}.E_iid_nl[{n}]", e_iid_nl[n], exp_c["by_n_no_last"][str(n)]["E_iid_no_last"])
 
-        by_d_nl = {}
+        by_d_nl, by_d_nm1, by_d_rawnl = {}, {}, {}
         for iso, n, icis, _ in rows5:
             enl = shannon_evenness(icis[:-1])
             by_d_nl.setdefault(iso, []).append((math.log(n - 2), enl - e_iid_nl[n]))
+            by_d_nm1.setdefault(iso, []).append((math.log(n - 1), enl - e_iid_nl[n]))
+            by_d_rawnl.setdefault(iso, []).append((math.log(n - 2), enl))
+        seeds = (20261226 + 30000 + cidx, 20261226 + 50000 + cidx)
+        compare(cname, "guard_Delta_E_no_last", by_d_nl, *seeds)
+        compare(cname, "guard_Delta_E_no_last_on_ln_n_minus_1", by_d_nm1, *seeds)
+        compare(cname, "guard_raw_E_no_last", by_d_rawnl, *seeds)
+        for n in ns5:
+            vals = [shannon_evenness(r[2][:-1]) for r in rows5 if r[1] == n]
+            rec = exp_c["by_n_no_last"][str(n)]
+            assert rec["count"] == len(vals)
+            check_close(f"{cname}.mean_E_nl[{n}]", sum(vals) / len(vals), rec["mean_E_no_last"])
+            check_close(f"{cname}.mean_Delta_nl[{n}]", sum(vals) / len(vals) - e_iid_nl[n],
+                        rec["mean_Delta_E_no_last"])
 
-        got_g = run_reg_check(by_d_nl, 20261226 + 30000 + cidx, 20261226 + 50000 + cidx)
-        for field in (
-            "n_qualifying_dates",
-            "n_qualifying_codas",
-            "equal_date_slope",
-            "median_date_slope",
-            "frac_positive_dates",
-            "pooled_within_date_slope",
-            "boot_ci_low",
-            "boot_ci_high",
-            "boot_se",
-            "p_sign_flip",
-        ):
-            check_close(f"{cname}.guard.{field}", got_g[field], exp_c["guard_Delta_E_no_last"][field])
-        assert got_g["classification"] == exp_c["guard_Delta_E_no_last"]["classification"]
-
-        if cidx < 12:
-            p12_slopes.append(got_p["equal_date_slope"])
-            p12_pos += 1 if got_p["equal_date_slope"] > 0 else 0
-            p12_neg += 1 if got_p["equal_date_slope"] < 0 else 0
-            p12_sig_pos += 1 if got_p["classification"] == "POSITIVE" else 0
-            p12_sig_neg += 1 if got_p["classification"] == "NEGATIVE" else 0
-
-            g12_slopes.append(got_g["equal_date_slope"])
-            g12_pos += 1 if got_g["equal_date_slope"] > 0 else 0
-            g12_neg += 1 if got_g["equal_date_slope"] < 0 else 0
-            g12_sig_pos += 1 if got_g["classification"] == "POSITIVE" else 0
-            g12_sig_neg += 1 if got_g["classification"] == "NEGATIVE" else 0
-
-    # Verify cross-cohort rollups and verdict
-    exp_p12 = res["cross_cohort_12"]["primary_Delta_E"]
-    exp_g12 = res["cross_cohort_12"]["guard_Delta_E_no_last"]
-    assert exp_p12["n_positive_slope"] == p12_pos
-    assert exp_p12["n_negative_slope"] == p12_neg
-    assert exp_p12["n_sig_positive"] == p12_sig_pos
-    assert exp_p12["n_sig_negative"] == p12_sig_neg
-    check_close("p12.equal_cohort_mean", sum(p12_slopes) / 12, exp_p12["equal_cohort_mean"])
-
-    assert exp_g12["n_positive_slope"] == g12_pos
-    assert exp_g12["n_negative_slope"] == g12_neg
-    assert exp_g12["n_sig_positive"] == g12_sig_pos
-    assert exp_g12["n_sig_negative"] == g12_sig_neg
-    check_close("g12.equal_cohort_mean", sum(g12_slopes) / 12, exp_g12["equal_cohort_mean"])
-
-    prim_pos = p12_pos >= 9 and p12_sig_pos >= 6
-    prim_neg = p12_neg >= 9 and p12_sig_neg >= 6
-    guard_pos = g12_pos >= 9 and g12_sig_pos >= 6 and (sum(g12_slopes) / 12) > 0
-    guard_neg = g12_neg >= 9 and g12_sig_neg >= 6 and (sum(g12_slopes) / 12) < 0
+    # Roll-ups and verdict
+    for name, group in (("cross_cohort_12", COHORTS[:12]), ("cross_cohort_13_incl_S19A", COHORTS)):
+        for key, exp in res[name].items():
+            if key == "cohort_names":
+                assert exp == group
+                continue
+            got = rollup([blocks[c][key] for c in group])
+            assert set(got) == set(exp)
+            for field, value in got.items():
+                check_close(f"{name}.{key}.{field}", value, exp[field])
+    p12 = rollup([blocks[c]["primary_Delta_E"] for c in COHORTS[:12]])
+    g12 = rollup([blocks[c]["guard_Delta_E_no_last"] for c in COHORTS[:12]])
+    prim_pos = p12["n_positive_slope"] >= 9 and p12["n_sig_positive"] >= 6
+    prim_neg = p12["n_negative_slope"] >= 9 and p12["n_sig_negative"] >= 6
+    guard_pos = g12["n_positive_slope"] >= 9 and g12["n_sig_positive"] >= 6 and g12["equal_cohort_mean"] > 0
+    guard_neg = g12["n_negative_slope"] >= 9 and g12["n_sig_negative"] >= 6 and g12["equal_cohort_mean"] < 0
     if prim_pos and guard_pos:
         verdict = "CONSISTENT_POSITIVE"
     elif prim_neg and guard_neg:
@@ -564,10 +602,12 @@ def main() -> int:
         verdict = "HETEROGENEOUS_OR_NULL"
     assert verdict == res["verdict"], f"Verdict mismatch: {verdict} vs {res['verdict']}"
 
-    print(
-        f"CHECK PASS: 5 SHA-256 hashes, 13 cohorts, MC nulls, bootstrap CIs, "
-        f"sign-flip p-values, heterogeneity rollups, and verdict ({verdict}) matched exactly."
-    )
+    left = [c for c in COHORTS if c not in done]
+    print(f"{'PARTIAL ' if left else ''}CHECK PASS within 1e-9: {len(files)} of 5 files, {len(done)} of 13 cohorts, "
+          f"6 roll-ups, verdict {verdict}.")
+    if left:
+        print("Roll-ups and verdict use the recorded values of: " + ", ".join(left) + ".")
+    print("Not checked: " + "; ".join(NOT_CHECKED) + ".")
     return 0
 
 
