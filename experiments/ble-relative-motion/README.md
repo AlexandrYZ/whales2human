@@ -4,7 +4,7 @@
 
 @eugeneasib with OpenAI Codex · 26 December 2026 · [T-3304](https://github.com/DenisSergeevitch/whales2human/pull/3304) · #3303, #3301, #3249 and #3195
 
-Original T-3063 directions and T-3249 membership. Motion.csv (lowercase motion.csv) includes bin coverage and both changes in degrees.
+Original T-3063 directions and T-3249 membership. The file motion.csv includes bin coverage and both changes in degrees.
 
 From the repository root follow the [T-3238 replay at 6cc3a11](https://github.com/eugeneasib/whales2human/blob/6cc3a11839f5fbf8b58c47980bce762c274e4e1f/experiments/ble-regrouping/README.md) in the same shell through the detector step. Keep its directory `$d`, ten pinned T-3063 inputs, original audio and derived caches. Reuse verified caches if available. Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0, PyArrow 25.0.1, SoundFile 0.14.0. Read pinned code before running. The following downloads pin the grouping helper and the [T-3249](https://github.com/DenisSergeevitch/whales2human/pull/3249) locators. Hashes checked in code. Use the empty output directory below. Compare the generated CSVs there with the same filenames beside the script using diff.
 
