@@ -214,7 +214,11 @@ def summarize(result):
             and all(item["gain"] > 0 for item in area_summary.values())):
         verdict = "directional_candidate"
     daily = date_rates(primary)
+    axis_switches = [sum(case["retention"][axis] != "1"
+                         or any(label != case["target"] for label in case["at_10ms"][axis])
+                         for case in primary) for axis in range(len(AXES))]
     return {
+        "primary_axis_switch_counts": axis_switches,
         "exclusions": dict(Counter(result["excluded"].values())),
         "primary_excluded_flagged": sum(not case["clean"] for case in cases),
         "primary_excluded_clean_disagreement": sum(
@@ -252,12 +256,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("--cases", type=Path, help="Write the complete private replay case list.")
+    parser.add_argument("--by-date", action="store_true", help="Include primary rates for each date.")
     args = parser.parse_args()
     excluded = {}
     result = evaluate(read(args.source, excluded), excluded)
     if args.cases is not None:
         args.cases.write_text(json.dumps(result, sort_keys=True) + "\n", encoding="utf-8")
-    print(json.dumps(summarize(result), indent=2))
+    summary = summarize(result)
+    if args.by_date:
+        primary = [case for case in result["cases"]
+                   if case["clean"] and case["original"] == case["target"]]
+        summary["by_date"] = {
+            day: group_summary([case for case in primary if case["date"] == day])
+            for day in date_rates(primary)
+        }
+    print(json.dumps(summary, indent=2))
 
 
 if __name__ == "__main__":
