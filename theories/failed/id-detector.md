@@ -64,3 +64,13 @@ Reversing the interval order gave zero matches. Keeping just the earliest eligib
 On [362 mono clips from 2005](../../experiments/id-masterpeak-strictmono.md), the original level rule recovered 45 patterns across eight dates and screening retained 28 across seven dates. All matches were in the 328 crops supported by #1011. Shifting by ±250 ms lost complete mark coverage before grouping, so this control cannot assess rejection of difficult alternatives.
 
 These clips have inferred links, overlapping audio and incomplete labels. The stereo evidence comes from one deployment on March 2, 2015. The results diagnose a processing failure and give no estimate of individual recognition.
+
+## Does stereo agreement help select a single sequence?
+
+After linear padding and the timing screen, [requiring the channels to agree](../../experiments/id-bandcopy-lineagree.md) kept 46 matches among 64 proposals in 57 of 215 clips. Each channel alone had 49 matches among 85 left or 82 right proposals. Requiring exactly one agreed pair left 40 matches in 50 clips. The other 165 clips received no assignment under this rule.
+
+The planned comparison with clips where a single channel issued just one proposal **failed**. Taking only the earliest eligible crop per overlap component, agreement matched 39/54 proposals versus 31/43 for right-channel singletons. Dropping either of two recordings separately reversed that small advantage.
+
+[Detection coverage varied with the Focal flag](../../experiments/id-bandnull-linebias.md). The left channel found all expected marks in 106/107 flag 1 clips and 71/108 flag 0 clips. Screened exact recovery fell to 28/107 and 21/108 respectively. Within recording and click count, the average screened difference reversed on both channels and changed sign across recording omissions. Only 35 clips in two recordings supported that comparison after also requiring the reference pattern to pass the timing rules. Focal does not independently establish who produced the sound.
+
+The [mono comparison](../../experiments/id-masterpeak-linemono.md) found no improvement across 362 crops. Linear padding left all 45 exact matches unchanged. Ignoring peaks within 10 ms of the edges lost two and gained none. On [27 full May files](../../experiments/id-centre-linemay.md), both changes raised recovery from 137 to 138 of 758 listed rows and screened recovery from 88 to 89. Only May 23 gained a match. The large improvement on stereo crops did not generalize to both dates.

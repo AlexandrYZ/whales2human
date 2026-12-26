@@ -3644,6 +3644,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1477 · Mono transfer](id-masterpeak-strictmono.md) · [Stereo transfer](id-bandnull-strictstereo.md) · [Channel agreement](id-bandcopy-strictchannel.md) · [Boundary checks](id-centre-strictedge.md)
 
+[T-1477 · Stereo selection](id-bandcopy-lineagree.md) · [Focal coverage](id-bandnull-linebias.md) · [Mono boundary transfer](id-masterpeak-linemono.md) · [May boundary transfer](id-centre-linemay.md)
+
 [T-1477 · Interleavings without supplied marks](id-detector.md)
 
 [T-1043 · First-click receiver calibration](sensor-bias.md)
