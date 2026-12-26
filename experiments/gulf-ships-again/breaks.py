@@ -16,7 +16,7 @@ D, INSIDE = N.D, ("AE22023-705", "AEON4JOB-929", "AEON5WIB-696")
 def fitted(job):
     """for each passage: name, recording, ship, starts of the minutes, medians of heard minus true and of three misplaced ships"""
     folder, name = job
-    P = D.passages(N.GULF / folder)[name]
+    P = D.passages(N.GULF.parent if folder == "south" else N.GULF / folder)[name]
     v, off, back = D.settle(P)
     good = [p for p, r in zip(P, off) if np.median(abs(r)) < D.MISS]
     if 0 < len(good) < len(P):

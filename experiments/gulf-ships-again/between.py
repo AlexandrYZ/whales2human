@@ -13,10 +13,10 @@ E = C.E
 LAGS = range(180, 390, 30)
 
 
-def lags_of_whales():
+def lags_of_whales(paths=E.INSIDE):
     """seconds from the middle of the hunters' windows to the middle of the new whale's, one for each case of elsewhere.py, in its order"""
     out = []
-    for site, hour, W in E.load([E.HERE.parent / f"{x}.csv.gz" for x in E.INSIDE]):
+    for site, hour, W in E.load([E.HERE.parent / f"{x}.csv.gz" for x in paths]):
         one = E.cases([(site, hour, W)])
         k = 0
         for i, w in enumerate(W):
