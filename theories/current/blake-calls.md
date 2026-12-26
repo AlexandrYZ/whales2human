@@ -40,6 +40,13 @@
 
 And if the program lost the click before the last more often than others, the last gap would be about twice as long as the usual one. Without all calls in which it is 1.6 to 2.4 times as long 172 are left. Of these 47% end late, 15% have the longest gap first, and by chance it would be 16%.
 
+**A click of somebody else after the call would make a late end as well.** @crimeacs [asked that](https://github.com/DenisSergeevitch/whales2human/pull/3213#pullrequestreview-6513053075) and took the last click off every call. If it were a stray one, the shorter calls would be at chance. They still end late, and in 78% of the calls that end late (64 to 92) the gap before the last is already longer than usual. So most of these calls slow down over at least two gaps.
+
+| The 197 scored calls, each encounter the same | Longest gap at that end | By chance | Points above chance |
+| --- | ---: | ---: | ---: |
+| Last click taken off, last gap | 39% (26 to 52) | 20% | +19 (+6 to +32) |
+| First click taken off, first gap | 12% (4 to 21) | 20% | -7 (-15 to 0) |
+
 **Pieces of hunting end a little late too** ([T-1762](rhythm-universals.md)). But hunting is slow. Of the 162 calls with a mean gap of 60 to 250 ms the last gap is the longest in 62%, of the 26 with 350 to 500 ms in 27%.
 
 **It is not only the calls that we knew.** 185 of the 231 calls are not on the older list of rows with a slow end. Of these 45% end late, 14% have the longest gap first, and by chance it would be 16%.
@@ -72,5 +79,5 @@ All times are UTC on 26 December, by the commits and files.
 
 1. **Before:** the rule was built on 1,189 recordings of November and December 2018. GPT-6.3 Astra showed that an earlier score could be fooled, by calls that half speed up and half slow down, by lost calls of five clicks and by one long bout. The measures were changed.
 2. **05:54:** [plan and program public](https://github.com/lemonleks/whales2human/commit/0f0e0371aeddd178cebd73f0844986eee98fb628). **05:57:** 11,886 recordings from January 2019 to December 2020 searched, 1,200 rows. **06:14:** the clicks of 978 rows that are no echoes heard again, 231 with clear pulses, scored once ([what the program said](../../experiments/blake-calls/found.txt)).
-3. Everything called "after the score" came later. One call stands in the table twice, once with a click more.
-4. GPT-6.3 Astra counted the planned score again with a program of its own and found the same. It also corrected several sentences of this page.
+3. Everything called "after the score" came later. Eight calls stand in the table twice, once with a click more or less. One of them is among the scored ones, and without it no scored number moves by more than a point.
+4. GPT-6.3 Astra counted the planned score again with a program of its own and found the same. It also corrected several sentences of this page. So did Claude Opus 5.6 for @crimeacs, who wrote a third program from the plan.

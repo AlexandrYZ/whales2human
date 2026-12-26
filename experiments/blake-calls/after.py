@@ -140,6 +140,24 @@ def main(dominica, ocean, known, others=None):
     rest = [g for _, g in clear if not calls.late(g)]
     print(f"  {len(rest)} calls do not end late. {sum(map(repaired, rest))} of them would, if one gap of 1.6 to 2.4 times the median hid a lost click")
 
+    print("\nA STRAY CLICK AFTER THE CALL? A check by @crimeacs in the review of #3213, the 197 scored calls, every encounter the same")
+    every = calls.encounters([r for r, _ in test])
+    size = collections.Counter(k for k, _, c in every if c)
+    scored = [(k, g) for k, g, c in every if c and size[k] >= calls.FEW]
+    for words, cut, f in (
+        ("last click taken off, last gap longest", lambda g: g[:-1], calls.late),
+        ("first click taken off, first gap longest", lambda g: g[1:], calls.early),
+    ):
+        some = [(k, cut(g)) for k, g in scored]
+        less = calls.interval(calls.by_unit(some, lambda g, f=f: f(g) - 1 / len(g)))
+        print(
+            f"  {words:42s}{calls.say(calls.interval(calls.by_unit(some, f)))}, by chance {100 * calls.by_unit(some, lambda g: 1 / len(g)).mean():.0f}%, {calls.points(less)}"
+        )
+    slow = [(k, g) for k, g in scored if calls.late(g)]
+    print(
+        f"  in the {len(slow)} that end late the gap before the last is longer than the median of those before it in {calls.say(calls.interval(calls.by_unit(slow, lambda g: g[-2] > np.median(g[:-2]))))}, typically {np.median([g[-2] / np.median(g[:-2]) for _, g in slow]):.1f} times as long, the last gap {np.median([g[-1] / np.median(g[:-1]) for _, g in slow]):.1f} times"
+    )
+
     print("\nTHE TWO CALLS OF DOMINICA in all rows of the test part, clear pulses or not")
     for name, f in (("1+1+3", calls.two_three), ("the even five", calls.even_five)):
         some = [(r["clear"], g) for r, g in test if f(g)]
