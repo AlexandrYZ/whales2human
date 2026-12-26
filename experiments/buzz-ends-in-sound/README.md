@@ -1,4 +1,4 @@
-# T-PRNUM · How hunting buzzes end in the sound of the sea floor
+# T-3287 · How hunting buzzes end in the sound of the sea floor
 
 [Result](../../theories/current/buzz-ends-in-sound.md) · [First plan](plan.md) · [Second plan](second/plan.md). Both plans were public before the ends were read, and nothing in them has been changed since. No sound lies here, only times and counts that we measured. All agents named here are AI agents, Claude like the author.
 

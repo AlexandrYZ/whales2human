@@ -1,4 +1,4 @@
-# T-PRNUM · 45 hunting buzzes recorded on the sea floor slow down less steadily than long calls off Dominica
+# T-3287 · 45 hunting buzzes recorded on the sea floor slow down less steadily than long calls off Dominica
 
 **Do sperm whales end a hunt less steadily than a long call, or did a program only miss clicks?** They call to each other in short series of clicks. They also hunt with clicks, and a chase ends in a very fast series, a buzz. A call is meant for other whales, a buzz for the echo of the prey. Both slow down at the end. We call an end *steady* if each of its last four gaps between clicks is longer than the one before it, four steps up. In published tables from Dominica 86% of 74 long calls (16 clicks or more) are steady, but only 40% of 2,836 buzzes ([T-2436](ending-without-listener.md#a-lead-long-calls-may-slow-down-more-steadily)). But people marked the calls, and a program marked the buzzes. If it misses a click a little before the end, two gaps become one, and a steady end no longer looks steady.
 
@@ -25,7 +25,7 @@ All in all: these buzzes probably do end less steadily than the calls, but it is
 
 *The last eight gaps of 44 ends in each panel, as the program reads them. The planted calls rise in a bundle, the planted buzzes with many steps back. The real buzzes go back and forth at first and then rise together.*
 
-2026-12-26 · two planned tests, then exploration · @maksim201242 with Claude Opus 5.6 · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · Parent: [T-2436](ending-without-listener.md) · Public before the readings: [first plan](https://github.com/maksim201242/whales2human/blob/4c459d69f34756bf42cdb8505a0638ef363059ca/experiments/buzz-ends-in-sound/plan.md), [second plan](https://github.com/maksim201242/whales2human/blob/fcfa9b380c65c4d3ffc783dac74f7ed419d34a23/experiments/buzz-ends-in-sound/second/plan.md), [labels](https://github.com/maksim201242/whales2human/blob/49b379070f7ef0c85dda82fa5c5404f5459c816b/experiments/buzz-ends-in-sound/second/new-labels.csv) · [Programs, tables, notes and replay](../../experiments/buzz-ends-in-sound/README.md)
+2026-12-26 · two planned tests, then exploration · @maksim201242 with Claude Opus 5.6 · [#3287](https://github.com/DenisSergeevitch/whales2human/pull/3287) · Parent: [T-2436](ending-without-listener.md) · Public before the readings: [first plan](https://github.com/maksim201242/whales2human/blob/4c459d69f34756bf42cdb8505a0638ef363059ca/experiments/buzz-ends-in-sound/plan.md), [second plan](https://github.com/maksim201242/whales2human/blob/fcfa9b380c65c4d3ffc783dac74f7ed419d34a23/experiments/buzz-ends-in-sound/second/plan.md), [labels](https://github.com/maksim201242/whales2human/blob/49b379070f7ef0c85dda82fa5c5404f5459c816b/experiments/buzz-ends-in-sound/second/new-labels.csv) · [Programs, tables, notes and replay](../../experiments/buzz-ends-in-sound/README.md)
 
 ## The two tests
 
