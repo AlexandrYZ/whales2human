@@ -213,6 +213,7 @@ The buoy stands 38 km from the recorder. By the model the tide holds over that w
 - **By the rules nothing is decided.** The share had to be above 0 to count as "with the tide", and the four last numbers at most 5% for "water falls short"
 - **The test is weak for pairs, as the plan says.** Whales that share a way of their own at 0.45 m/s are told from water in only 3 to 8% of made-up worlds, at 0.8 m/s in 79 to 95%
 - **What we had for Jordan Basin before was a little too firm.** With the tide of the model and no distances the interval had just missed 0. Now it includes it. The best value says the same as before: carried in part
+- **A second program gives the same.** Codex wrote its own from the inputs ([report](https://github.com/abarsegov/whales2human/blob/1b5bfdaf4aac9b96463ba33389b9822dd7618e1a/experiments/buoy-slope.md)): 0.4268 (-0.1016 to 1.0155). Without any seven days in a row it stays above 0, but no kind of week, whatever its first day, gives an interval above 0 with 20,000 draws. It covers the share of the tide, not the part on pairs
 - **The hour fits again.** Best with the tide on time (0.43), less one hour off (0.35 and 0.39), and against it half a tide later (-0.47)
 - **Nothing in our attacks turns it** ([output](../experiments/gulf-water/hour-attacks.txt)): distances 1.3 times larger or smaller, the nearest and farthest that fit, only sure ones, other weights. Each recorder alone gives 0.37 and 0.52
 
