@@ -63,7 +63,7 @@ def audit(date, tracks):
     bins = defaultdict(list)
     for key, (times, _) in tracks.items():
         for j in np.unique((times // 10).astype(int)):
-            bins[j].append(key)
+            bins[int(j)].append(key)
 
     @cache
     def pace(key, j, mode):
@@ -83,6 +83,9 @@ def audit(date, tracks):
         return copy(gaps(a), gaps(b))
 
     counts = Counter()
+    # Post-score description of scale on rows retaining all four inputs.
+    sizes = []
+    b_changed = set()
     parent, issued = {}, {}
     for j, keys in sorted(bins.items()):
         t = 10 * (j + 1)
@@ -130,6 +133,10 @@ def audit(date, tracks):
                 if prefix:
                     continue
                 cut, closed = history("prefix"), history("closed")
+                if None not in cut:
+                    sizes.append(max(abs(np.exp(p) - np.exp(q)) for p, q in zip(h, cut)) * 1000)
+                if changed(h[2:], cut[2:]):
+                    b_changed.add((t, b))
                 counts["changed"] += changed(h, cut)
                 counts["unfinished"] += changed(h, closed)
                 counts["reclassified"] += changed(closed, cut)
@@ -144,6 +151,8 @@ def audit(date, tracks):
         print(label, len(rows), "rows", len({(t, b) for _, t, a, b in rows}), "B times")
     print("lost", len(parent.keys() - issued.keys()), "new", len(issued.keys() - parent.keys()))
     print(dict(sorted(counts.items())))
+    print("B times changed", len(b_changed), "complete rows", len(sizes),
+          "median and p90 max difference (ms)", np.percentile(sizes, [50, 90]))
     return parent, issued
 
 
