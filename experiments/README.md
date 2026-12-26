@@ -2107,6 +2107,19 @@ uv run --no-project --python '>=3.12' --with numpy==2.5.5 python -I experiments/
 
 [Replay and input versions](recheck-pulse-after-arrival-order/README.md) · [T-2956 follow-up](../theories/current/pulse-after-arrival-order.md). Ordered arrivals recovered 80/80 and 8/8 spent choices with no ties at three residual tolerances.
 
+## Short-gap order across arrays
+
+[T-3288 report](../theories/failed/gap-order-links.md) · [Plan and input hashes](gap-order-links/plan.md) · [Replay and per-choice output](gap-order-links/README.md)
+
+Run from the Git root with Python 3.11+ and the published tables.
+
+```sh
+python -I experiments/gap-order-links/score.py
+python -I experiments/gap-order-links/verify.py
+```
+
+Expect 80/80 originally, 7,677/7,920 within runs and 5,997/7,920 across whole trains. The second panel gives 8/8, 780/792 and 636/792.
+
 ## Pulse spacing with pace as fallback
 
 [T-2956 report](../theories/current/pace-on-new-nights.md) · [Frozen plan](pace-on-new-nights/plan.md) ·
