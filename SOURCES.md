@@ -12862,3 +12862,4 @@ Derived summaries for [T-3307](experiments/ble-reflector-map/README.md), accesse
 ## S3314R ADEON lander reports
 
 Joseph Warren (chief scientist), Jennifer Miksis-Olds, Carmen Lawrence (lander sections) and the ADEON cruise teams, University of New Hampshire. [EN626, R/V Endeavor, 2018](https://adeon.unh.edu/sites/default/files/user-uploads/EN626.Cruise.Report.Final.pdf#page=5), p. 5, and [AR040, R/V Armstrong, 2019](https://adeon.unh.edu/sites/default/files/user-uploads/AR040.Cruise.Report.Final.pdf#page=5), pp. 2, 5–6. [T-3307](https://github.com/DenisSergeevitch/whales2human/pull/3307) first used these versions here. [T-3314 checksums and extraction](experiments/ble-recovery-marks/README.md) cover both deployment tables, recovery narrative and EK80 marks. Accessed 26 December 2026. No explicit redistribution licence assumed. Link to the originals and report only derived offsets.
+
