@@ -93,6 +93,7 @@ def evaluate(data, spec, writer, votes):
     grid = np.arange(-10 * error, 10 * error + 1) / 10
     per_tag = np.zeros((len(owner), 2, len(NAMES)))
     per_clock = np.zeros((len(pairs), 2, len(grid), 2))
+    exchanged = np.zeros_like(per_clock)
     for i, tag in enumerate((first, second)):
         # Each sensor scores both lists. A shift of inter-tag clock affects only the other list.
         own, other = pairs[:, i], pairs[:, 1 - i]
@@ -125,11 +126,15 @@ def evaluate(data, spec, writer, votes):
             if not len(other):
                 continue
             other_times = native[i, keep][other]
+            own_times = native[i, keep][own]
             for j in range(0, len(grid), 8):
                 queries = (1 - 2 * i) * grid[j : j + 8]
                 rival = sc.features(d, other_times, 10, queries)
                 swapped = (rival * vector_w[other, None, :]).sum(axis=2)
                 stressed[:, j : j + 8, int(key == "direction")] += intact[own, None] - swapped
+                own_shifted = sc.features(d, own_times, 10, queries)
+                moved = (own_shifted * vector_w[own, None, :]).sum(axis=2)
+                exchanged[:, i, j : j + 8, int(key == "direction")] = moved - intact[other, None]
 
     single = per_tag.sum(axis=1)
     separate = per_tag[pairs].sum(axis=1)
@@ -138,6 +143,10 @@ def evaluate(data, spec, writer, votes):
     sc.require(np.allclose(stressed[:, 10 * error], margins[:, [0, 7]], atol=1e-10, rtol=0), day)
     sc.require(
         np.allclose(per_clock[:, :, 10 * error], separate[:, :, [0, 7]], atol=1e-10, rtol=0), day
+    )
+    sc.require(
+        np.allclose(exchanged[:, :, 10 * error], per_clock[:, :, 10 * error], atol=1e-10, rtol=0),
+        day,
     )
     if writer:
         for index, row in enumerate(single):
@@ -154,6 +163,7 @@ def evaluate(data, spec, writer, votes):
                     *stressed[k].ravel(),
                     *separate[k].ravel(),
                     *per_clock[k].ravel(),
+                    *exchanged[k].ravel(),
                 ]
             )
     print("single tag n A length direction flat")
@@ -171,7 +181,7 @@ def evaluate(data, spec, writer, votes):
         print(name, np.sum(row > 0), np.sum(row < 0), np.sum(row == 0))
     hits, clocks = sc.credit(margins), sc.credit(stressed)
     if complete:
-        votes[day] = (separate, per_clock, hits)
+        votes[day] = (separate, per_clock, hits, exchanged)
     a, baseline = hits[:, 0], hits[:, -1]
     misses = np.flatnonzero(a == 0) + 1
     print(
@@ -253,7 +263,7 @@ def separate_choices(name, votes):
         "nominal | right swap same tie first-same joint-credit-on-same pace-credit-on-divided",
     )
     means = {}
-    for day, (individual, grid, hits) in votes.items():
+    for day, (individual, grid, hits, exchanged) in votes.items():
         for j, key in enumerate(NAMES):
             x = individual[:, :, j]
             right, swap = (x > 0).all(axis=1), (x < 0).all(axis=1)
@@ -272,24 +282,45 @@ def separate_choices(name, votes):
                 hits[right | swap, -1].sum(),
             )
             means.setdefault(key, []).append(vote_rates(right, swap, hits[:, -1]))
-        for j, key in enumerate(("A-stable", "flat-stable")):
-            x = grid[:, :, :, j]
-            right, swap = (x > 0).all(axis=(1, 2)), (x < 0).all(axis=(1, 2))
-            print(
-                day,
-                key,
-                "right swap abstain pace-credit",
-                sum(right),
-                sum(swap),
-                sum(~(right | swap)),
-                hits[right | swap, -1].sum(),
-            )
-            means.setdefault(key, []).append(vote_rates(right, swap, hits[:, -1]))
+        for j, reading in enumerate(("A", "flat")):
+            x, y = grid[:, :, :, j], exchanged[:, :, :, j]
+            both = division(x, y)
+            sc.require(np.array_equal(division(-y, -x), -both), day)
+            half = x.shape[2] // 2
+            counts = []
+            for radius in range(half + 1):
+                part = slice(half - radius, half + radius + 1)
+                chosen = division(x[:, :, part], y[:, :, part])
+                counts.append(f"{sum(chosen > 0)}/{sum(chosen < 0)}")
+            print(day, reading, "either origin right/wrong for radii 0 to E by 0.1 s", *counts)
+            for mode, choice in (
+                ("stable", division(x)),
+                ("swapped-clock", division(y)),
+                ("either-origin", both),
+            ):
+                key = reading + "-" + mode
+                right, swap = choice > 0, choice < 0
+                print(
+                    day,
+                    key,
+                    "right swap abstain pace-credit",
+                    sum(right),
+                    sum(swap),
+                    sum(choice == 0),
+                    hits[right | swap, -1].sum(),
+                )
+                means.setdefault(key, []).append(vote_rates(right, swap, hits[:, -1]))
     print(name, "complete dates only | coverage accuracy pace minimum coverage")
     for key, rows in means.items():
         coverage, accuracy, pace_score = np.mean(rows, axis=0)
         floor = min(x[0] for x in rows)
         print(key, *np.round([coverage, accuracy, pace_score, floor], 6))
+
+
+def division(*margins):
+    x = np.concatenate(margins, axis=2)
+    sc.require(np.isfinite(x).all(), "Missing clock comparison")
+    return np.where(x.min(axis=(1, 2)) > 0, 1, np.where(x.max(axis=(1, 2)) < 0, -1, 0))
 
 
 def vote_rates(right, swap, pace_credit):
@@ -300,6 +331,14 @@ def vote_rates(right, swap, pace_credit):
 
 
 def main():
+    # A stable division both ways, a disagreement, a tie and a changing preference.
+    test = np.ones((5, 2, 3))
+    test[1] *= -1
+    test[2, 0] *= -1
+    test[3, 1, 1] = 0
+    test[4, 0, 2] = -1
+    sc.require(np.array_equal(division(test, test), [1, -1, 0, 0, 0]), "Division control")
+    sc.require(not division(test, -test).any(), "Conflicting labels")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("table", type=Path)
     parser.add_argument("folder", type=Path)

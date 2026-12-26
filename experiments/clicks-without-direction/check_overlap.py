@@ -97,6 +97,7 @@ def rebuild(tags, limits, marks, files, offset, e):
     grid = list(range(-10 * e, 10 * e + 1))
     measured = np.zeros((len(rows), 2, 8))
     separate = np.zeros((len(pairs), 2, len(grid), 2))
+    exchanged = np.zeros_like(separate)
     rate = np.zeros(len(pairs))
     for side in range(2):
         use = [k for k, (_, s, _) in enumerate(rows) if s == side]
@@ -145,6 +146,11 @@ def rebuild(tags, limits, marks, files, offset, e):
                         signal, fs, other, [(-z if i else z) / 10 for z in grid]
                     )
                     by_clock[active, :, int(name == "direction")] += (same - swap) @ original
+                    moving = ck.block_vectors(
+                        signal, fs, own, [(-z if i else z) / 10 for z in grid]
+                    )
+                    fixed = ck.block_vectors(signal, fs, other, [0])
+                    exchanged[active, i, :, int(name == "direction")] = (moving - fixed) @ original
     singles = measured.sum(axis=1)
     by_clock = separate.sum(axis=1)
     for k, (i, s, _) in enumerate(rows):
@@ -158,6 +164,7 @@ def rebuild(tags, limits, marks, files, offset, e):
                 by_clock[k].ravel(),
                 (measured[i] + measured[j]).ravel(),
                 separate[k].ravel(),
+                exchanged[k].ravel(),
             ],
         )
 
