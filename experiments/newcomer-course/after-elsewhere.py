@@ -1,6 +1,7 @@
 """Later looks at the test of plan-elsewhere.md. No vote.
 
     python3 after-elsewhere.py angles              does the likeness fall with the angle as the geometry alone would make it?
+    python3 after-elsewhere.py turning             could a recorder that turns in the current do it? All whales heard at the same time, on opposite sides
     python3 after-elsewhere.py truth TRACKS.pkl    Blake Escarpment 2018-2019: the same whales in the tracks with echoes and depth (from ../adeon/scan.py)"""
 import collections
 import sys
@@ -44,6 +45,28 @@ def angles():
                 print(f"  {name:28s} {lo:3d} to {min(hi, 180):3d} degrees: seen {ratio(C, lo, hi):+.2f}, made {m:+.2f} +- {d:.2f}, {n} pairs", flush=True)
 
 
+def turning():
+    """a recorder that turns moves all whales the same way round, so the plain product of two drifts is above 0 on opposite sides too. Whales that swim one way give a product below 0 there"""
+    here = lambda names: [e.HERE.parent / f"{x}.csv.gz" for x in names]
+    print("two whales heard at the same time for 120 s or more: plain product of their drifts, -1 to +1")
+    for name, R in (("Blake Escarpment 2018-2019", e.load([e.HERE / "blake-bearings.csv.gz"])), ("the seven places", e.load(here(e.INSIDE + e.SOUTH))), ("Northeast Channel", e.load(here(e.ENTRANCE)))):
+        P = []
+        for site, hour, W in R:
+            for i, a in enumerate(W):
+                for b in W[:i]:
+                    lo, hi = max(a[0, 0], b[0, 0]), min(a[-1, 0], b[-1, 0])
+                    p, q = (x[(x[:, 0] >= lo) & (x[:, 0] <= hi)] for x in (a, b))
+                    if hi - lo >= 120 and min(len(p), len(q)) >= e.LEAST:
+                        P.append((site, hour, e.z(e.drift(p)) * e.z(e.drift(q)), abs(e.turn(np.median(p[:, 1]) - np.median(q[:, 1])))))
+        unit, x, gap = e.encounters(P, R), np.array([c[2] for c in P]), np.array([c[3] for c in P])
+        for title, g in (("12 to 60 degrees apart", (gap >= 12) & (gap < 60)), ("120 degrees apart or more", gap >= 120)):
+            u = np.unique(unit[g], return_inverse=True)[1]
+            A, B = np.bincount(u, x[g]), np.bincount(u, abs(x[g]))
+            k = np.random.default_rng(0).integers(len(A), size=(10000, len(A)))
+            lo, hi = np.percentile(A[k].sum(1) / np.maximum(B[k].sum(1), 1e-9), [2.5, 97.5])
+            print(f"  {name:28s} {title:26s} {A.sum() / B.sum():+.2f} ({lo:+.2f} to {hi:+.2f}), {g.sum()} pairs, {len(A)} encounters worth {B.sum() ** 2 / (B ** 2).sum():.1f}", flush=True)
+
+
 def truth(path):
     sys.path[:0] = [str(e.HERE.parent / "adeon"), str(e.HERE.parent / "newcomer-depth")]
     import heading
@@ -83,4 +106,4 @@ def truth(path):
 
 
 if __name__ == "__main__":
-    angles() if sys.argv[1] == "angles" else truth(sys.argv[2])
+    {"angles": angles, "turning": turning, "truth": truth}[sys.argv[1]](*sys.argv[2:])

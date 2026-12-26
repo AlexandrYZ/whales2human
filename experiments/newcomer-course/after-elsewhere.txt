@@ -15,6 +15,14 @@ likeness by the angle between newcomer and hunter. Made: whales with a common ve
   Northeast Channel             90 to 180 degrees: seen +0.15, made +0.27 +- 0.13, 91 pairs
   Northeast Channel             40 to 180 degrees: seen +0.11, made +0.24 +- 0.11, 143 pairs
 
+two whales heard at the same time for 120 s or more: plain product of their drifts, -1 to +1
+  Blake Escarpment 2018-2019   12 to 60 degrees apart     +0.40 (+0.24 to +0.48), 1690 pairs, 26 encounters worth 4.6
+  Blake Escarpment 2018-2019   120 degrees apart or more  -0.28 (-0.57 to +0.00), 216 pairs, 9 encounters worth 4.5
+  the seven places             12 to 60 degrees apart     +0.41 (+0.30 to +0.53), 634 pairs, 109 encounters worth 32.0
+  the seven places             120 degrees apart or more  -0.12 (-0.52 to +0.34), 91 pairs, 26 encounters worth 8.2
+  Northeast Channel            12 to 60 degrees apart     +0.09 (-0.04 to +0.27), 572 pairs, 64 encounters worth 15.2
+  Northeast Channel            120 degrees apart or more  -0.06 (-0.21 to +0.11), 292 pairs, 30 encounters worth 6.4
+
 164 newcomers by bearings alone. The two sets of bearings differ by -1.6 degrees: 151 pairs in that step of 3 degrees, 14 in the middle one
   of all 2212 whales with four windows 22% are in the tracks with echoes
    127 not in the tracks with echoes

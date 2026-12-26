@@ -68,6 +68,7 @@ Nearly all of the above comes from Blake Escarpment. So we asked the same at thr
 - **Looked at in other ways** ([output](../experiments/newcomer-course/test-elsewhere.txt)): others from other encounters in their place +0.01. A new encounter after 6, 48 or 72 hours: p .002 or less each. Without the heaviest encounter +0.31. Only the new whale's first 150 s +0.38.
 - **It is a new whale to the recorder, not surely one that begins.** At Blake Escarpment, where we can look the same whales up in the tracks with echoes, 37 of 164 are found. 24 begin there too, 13 had been clicking for longer, and only 6 begin with a steady way down. None was one of its own hunters counted twice ([output](../experiments/newcomer-course/after-elsewhere.txt)).
 - **Whales far apart are not shown.** For others 40 degrees away and more the likeness is +0.04 (-0.36 to 0.46). Geometry alone makes it fall: whales with a common velocity as at Blake Escarpment would give +0.24 ± 0.15 there. So this is no contradiction, and no support.
+- **A recorder that turns in the current** would move all whales round the same way, also those on opposite sides. We looked at all whales heard at the same time there. Near each other they move round the same way, +0.41 (0.30 to 0.53). At 120 degrees and more it is -0.12 (-0.52 to 0.34), where a turning recorder would give +0.41 again. So it is unlikely as the only cause, but 91 pairs do not exclude a part of it.
 - Jacksonville has five new whales, all against the others.
 
 ## Another author's tables
