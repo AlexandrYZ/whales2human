@@ -4933,6 +4933,10 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1188 · Rhythm change within young callers](rhythm-maturation.md)
 
+[T-2163 · Spectral splits of long groups](id-bandnull-remotesplit.md) · [Plan](id-bandnull-remotesplit-plan.md) · [Aggregate results](id-bandnull-remotesplit.csv) · [Level](id-centre-wardlevel.md) · [Timing shifts](id-bandcopy-wardshift.md) · [S04 transfer](id-bandnull-wards04.md) · [Agreement](id-masterpeak-wardagree.md)
+
+[T-2163 · Full recordings](id-bandnull-warddetect.md) · [Diagnostic edits](id-masterpeak-wardoracle.md) · [Single omissions](id-bandcopy-wardmiss.md) · [Upper bounds](id-centre-wardbound.md)
+
 [T-2163 · Separating eight shuffled clicks without prefixes](id-blindpartition.md)
 
 [T-1399 · Within-click delays and catalogue ID](id-pulse.md)
