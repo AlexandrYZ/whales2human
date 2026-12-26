@@ -2,6 +2,7 @@
 
 import sys
 import unittest
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -60,6 +61,23 @@ class Boundaries(unittest.TestCase):
         self.assertEqual(score.witness(0, 2, marks), "unknown")
         self.assertEqual(score.witness(0, 3, marks), "other")
         self.assertEqual(score.witness(1, 4, marks), "shallow")
+
+    def test_shallow_stress_keeps_the_full_denominator(self):
+        dt = np.full(50, 2.5)
+        dt[26:36:2] = 5
+        t = np.r_[0, dt.cumsum()]
+        z = np.full(51, 150)
+        z[25] = 200
+        # Five gaps: travel tie, shallow endpoint, excess speed, shallow minute, speed tie.
+        z[26:36] = [30, 30, 20, 40, 50, 71, 100, 100, 100, 120]
+        marks = np.array([[t[28] + 1, 5], [t[32] + 1, 19], [t[34], 5], [t[34] + 1, 20]])
+        counts = Counter()
+        kept = score.shallow_stress(np.column_stack((t, z)), score.windows(t), marks, counts)
+        self.assertAlmostEqual(kept, 5 / 72.5)
+        self.assertEqual(counts["ascent gaps"], 5)
+        self.assertEqual(counts["shallow minute"], 2)
+        self.assertEqual(counts["flagged"], 4)
+        self.assertEqual(counts["seconds removed"], 20)
 
     def test_clock_tie_and_radius(self):
         t, z = np.array([0, 2]), np.array([10, 40])

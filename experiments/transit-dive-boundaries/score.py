@@ -218,6 +218,28 @@ def evaluate(records, intervals, audit=None):
     return np.array(rows).reshape(-1, 6), counts, gaps
 
 
+def shallow_stress(records, intervals, minutes, counts):
+    """Post-score diagnostic. Keep only ascent gaps too short for a shallow visit."""
+    t, z = records.T
+    kept = []
+    for a, b in intervals:
+        legs = segment(t[a:b], z[a:b])
+        if isinstance(legs, str):
+            continue
+        span, gaps = legs[1]
+        i = gaps + a
+        dt = t[i + 1] - t[i]
+        x, y = z[i], z[i + 1]
+        shallow = np.array([witness(t[k], t[k + 1], minutes) == "shallow" for k in i], dtype=bool)
+        flag = shallow | (np.minimum(x, y) <= 20) | (x + y - 40 <= 4 * dt) | (abs(x - y) > 4 * dt)
+        counts["ascent gaps"] += len(i)
+        counts["shallow minute"] += int(shallow.sum())
+        counts["flagged"] += int(flag.sum())
+        counts["seconds removed"] += float(dt[flag].sum())
+        kept.append(dt[~flag].sum() / span)
+    return np.mean(kept)
+
+
 def date_groups(ranges):
     groups = []
     for tag in sorted(ranges, key=ranges.get):
@@ -269,7 +291,7 @@ def main(click_path, archive_path):
     excluded = defaultdict(list)
     totals = defaultdict(Counter)
     results, ranges, by_gap = {}, {}, defaultdict(list)
-    examples = []
+    examples, stress = [], []
     for tag, records in clicks(click_path, data):
         dives, minutes = data[tag]
         dives = dives[dives[:, 0].argsort()]
@@ -312,6 +334,8 @@ def main(click_path, archive_path):
         )
         ranges[tag] = (dives[:, 2].min() // 86400, dives[:, 3].max() // 86400)
         results[tag] = scores
+        kept = shallow_stress(records, methods["archive"], minutes, totals["stress"])
+        stress.append(kept - scores["archive"][:, 0].mean())
         for ordinal, leg, category, label, duration in gaps:
             by_gap[leg, category, label].append(duration)
             if category == "different" and label == "shallow":
@@ -329,6 +353,7 @@ def main(click_path, archive_path):
         raise ValueError("No common tags")
     groups = date_groups(ranges)
     print("Common tags, UTC groups", len(results), len(groups))
+    print("Shallow stress contrast (pp)", 100 * np.mean(stress))
     for method in ("segment", "archive", "minus5", "plus5", "listed"):
         cohort = {
             k: v["archive" if method == "listed" else method]

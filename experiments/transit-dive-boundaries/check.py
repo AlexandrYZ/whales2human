@@ -61,14 +61,15 @@ def eligible(points, minutes, dives):
     )
 
 
-def fractions(block, by_time):
+def fractions(block, by_time, shallow_times, counts):
     if not block:
         return None
     peak = max(range(len(block)), key=lambda i: block[i][1])
     maximum = block[peak][1]
     if maximum < 200:
         return None
-    values, crossed = [], []
+    values, crossed, retained = [], [], 0.0
+    flagged = 0
     for side, leg in enumerate((block[: peak + 1], block[peak:])):
         if sum(z <= 0.75 * maximum for t, z, d in leg) < 20:
             return None
@@ -81,12 +82,27 @@ def fractions(block, by_time):
                 long += u - t
                 if d != e and None not in (d, e):
                     crossed.append((side, t, u))
+                if side and by_time is None:
+                    reach = 4 * (u - t)
+                    if (
+                        z > 20
+                        and w > 20
+                        and (z - 20) + (w - 20) > reach
+                        and abs(w - z) <= reach
+                        and not any(t < s < u for s in shallow_times)
+                    ):
+                        retained += u - t
+                    else:
+                        flagged += 1
         if span < 60:
             return None
         values.append(long / span)
     if by_time is not None:
         for side, t, u in crossed:
             by_time(side, t, u)
+    else:
+        counts["flagged"] += flagged
+        values.append(retained / span)
     return values
 
 
@@ -135,15 +151,22 @@ def recount(click_file, archive_file):
             if any(t < s < u and math.isfinite(z) and z < 20 for s, z, _ in marks):
                 counts["shallow", side] += 1
 
+        shallow_times = [s for s, z, _ in m if math.isfinite(z) and z < 20]
         for method, blocks in enumerate((chunks, actual)):
-            rows = [r for block in blocks if (r := fractions(block, None if method else tally))]
+            rows = [
+                r
+                for block in blocks
+                if (r := fractions(block, None if method else tally, shallow_times, counts))
+            ]
             assert rows, tag
             counts["units", method] += len(rows)
             totals[method].append(tuple(map(fmean, zip(*rows, strict=True))))
     print("Counts", dict(counts))
     for method, group in enumerate(totals):
-        down, up = map(fmean, zip(*group, strict=True))
+        down, up, *stress = map(fmean, zip(*group, strict=True))
         print("Method, tags, descent, ascent, contrast", method, len(group), down, up, up - down)
+        if stress:
+            print("Stress contrast", stress[0] - down)
 
 
 if __name__ == "__main__":
