@@ -54885,13 +54885,14 @@ Expect `PLANNED T-2757, a ship comes, hours +1 to +4: fewer, perhaps hidden. sco
 
 ### T-3632 · S299R reliable RC train duration vs. depth
 
-[Result](../theories/current/s299r-reliable-rc-dur-vs-depth.md) · [plan](s299r-reliable-rc-dur-vs-depth/plan.md) · [scorer](s299r-reliable-rc-dur-vs-depth/score.py) · [independent stdlib check](s299r-reliable-rc-dur-vs-depth/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
+[Result](../theories/current/s299r-reliable-rc-dur-vs-depth.md) · [plan](s299r-reliable-rc-dur-vs-depth/plan.md) · [scorer](s299r-reliable-rc-dur-vs-depth/score.py) · [independent stdlib check](s299r-reliable-rc-dur-vs-depth/check.py) · [post-hoc foraging-phase check](s299r-reliable-rc-dur-vs-depth/posthoc_foraging_phase.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
 
 ```bash
 python3 -I experiments/s299r-reliable-rc-dur-vs-depth/score.py --self-test
 python3 -I experiments/s299r-reliable-rc-dur-vs-depth/score.py --data-dir "$D" --json-out "$D/t3632.json"
 python3 -I experiments/s299r-reliable-rc-dur-vs-depth/check.py --data-dir "$D" --score-json "$D/t3632.json"
+python3 -I experiments/s299r-reliable-rc-dur-vs-depth/posthoc_foraging_phase.py --data-dir "$D"
 ```
 
-Expect `SELF_TEST_PASS`, `verdict: "SUPPORTED"` (`P1` `-0.3933`, `0/12` pos, exact `p = 0.00049`; `G1 >= 200 m` `-0.3110`, `p = 0.00488`), and `CHECK_PASS max_diff=0.000e+00`.
+Expect `SELF_TEST_PASS`, `verdict: "SUPPORTED"` (`P1` `-0.3933`, `0/12` pos, exact `p = 0.00049`; `G1 >= 200 m` `-0.3110`, `p = 0.00488`), `CHECK_PASS max_diff=0.000e+00` (frozen result only), and post-hoc between-buzzes `>= 200 m` `-0.1443` (`p = 0.0840`).
 
