@@ -11,3 +11,7 @@ Compare frozen [cap](id-clockflex.md) versus its union with paths from an eligib
 ## Computation check before first scores
 
 Use an exhaustive blank scan. For each insertion rescan all receiver origins within 21 preceding index steps of any added mark, including the marks themselves. Carry over all other blank matches by elapsed timestamp. Both directions use at most 21 steps (six receiving gaps of three plus one extra three across an omission, or at most seven source steps). Compare exact sets with complete rescans on the three shortest pairs by combined lengths, ties by pair index. Stop on disagreement.
+
+## After scoring
+
+Recompute the two rival failures (11 and 31) and the extra union hits on pair 20 (first, last and interior) with exhaustive scans. Count separated minutes within ±2 seconds of each injected offset and compare to the decision. For pair 20, restrict the scan to the actual additions with background removed on the receiving side, forward only, to distinguish support from incidental marks or other source starts. No changes to the decision rule.
