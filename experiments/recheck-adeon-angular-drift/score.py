@@ -197,6 +197,10 @@ def hier_weights(keys):
     ])
 
 
+def pair_training_weights(rows):
+    return hier_weights([(row[0], row[1:3], row[3:5]) for row in rows])
+
+
 def full_rank(design, w, rank):
     weighted = np.sqrt(w[:, None]) * design
     norms = np.linalg.norm(weighted, axis=0)
@@ -254,7 +258,7 @@ def folds(rows, windows, perturbation=0):
                 group_by_track[j] = rows[i][:3]
         mean_indices = np.array(sorted(group_by_track))
         mean_w = hier_weights([group_by_track[j] for j in mean_indices])
-        product_w = hier_weights([rows[i][:-1] for i in training])
+        product_w = pair_training_weights(rows[i] for i in training)
         if not full_rank(mean_design[mean_indices], mean_w, 3):
             failed[held_block, serial] = ("mean_rank", test)
         elif not full_rank(np.column_stack((np.ones(len(training)), features[training])),
@@ -526,12 +530,28 @@ def score_models(rows, windows, fit, missed):
                 and all(x is not None and improvement(x, reverse) > 0 for x in sensitivities)):
             favorable.append(name)
     print("Verdict:", " and ".join(favorable) if favorable else "unresolved")
+    march = [row for row in rows if not row[2].startswith("20200317")]
+    march_windows = {
+        (serial, stamp, window, whale): windows[serial, stamp, window, whale]
+        for _, serial, stamp, first, second, window in march
+        for whale in (first, second)
+    }
+    _, march_losses, _ = real_score(
+        march, march_windows, folds(march, march_windows), "Post hoc: drop 17 March 2020",
+    )
+    print(len(march_losses), "scored pair-windows in",
+          len(summarize(march, march_losses)), "blocks after deletion")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("misses", nargs="?", type=Path)
     args = parser.parse_args()
+    toy = [(0, 1), (0, 1), (0, 2), (1, 2)]
+    toy_rows = [("block", "device", "recording", a, b, i)
+                for i, (a, b) in enumerate(toy)]
+    np.testing.assert_allclose(pair_training_weights(toy_rows),
+                               [1 / 6, 1 / 6, 1 / 3, 1 / 3], rtol=0, atol=1e-12)
     rows, windows, counts, missed = select()
     fit = folds(rows, windows)
     ready, failed = fit[:2]

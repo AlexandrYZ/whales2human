@@ -167,7 +167,7 @@ def build(rows, values):
             unique[left[i]] = unique[right[i]] = rows[i][:3]
         seen = sorted(unique)
         m_weight = weights([unique[k] for k in seen])
-        p_weight = weights([rows[i][:-1] for i in train])
+        p_weight = weights([(rows[i][0], rows[i][1:3], rows[i][3:5]) for i in train])
         if not supported(means[seen], m_weight) or not supported(
             np.c_[np.ones(len(train)), products[train]], p_weight
         ):
@@ -252,7 +252,17 @@ def recovery(rows, source):
     return recovery_counts
 
 
+def check_pair_weights():
+    # One first whale has two partners and the other has one.
+    # The first pair also has twice as many windows as either other pair.
+    pairs = [(0, 1), (0, 1), (0, 2), (1, 2)]
+    w = weights([("block", ("device", "record"), pair) for pair in pairs])
+    np.testing.assert_allclose(w, [1 / 6, 1 / 6, 1 / 3, 1 / 3], rtol=0, atol=1e-12)
+    print("Pair weights: three equal totals with unequal partner and window counts")
+
+
 def main():
+    check_pair_weights()
     rows, values = select()
     source = build(rows, values)
     scored = [i for _, test, *_ in source[-1] for i in test]
@@ -262,12 +272,24 @@ def main():
     assert (len(scored), n_blocks) == (82, 10)
     block_losses = losses(rows, source, source[1])
     a, b = block_losses.mean(axis=0)
-    np.testing.assert_allclose([a, b], [4.82040044, 4.92508994], rtol=0, atol=2e-6)
+    np.testing.assert_allclose([a, b], [4.82281196, 4.91464467], rtol=0, atol=2e-6)
     print(f"Independent: {dict(eligible_counts)}, {len(scored)} scored over {n_blocks} blocks")
     print(f"Independent losses: angular {a:.8f}, translation {b:.8f}")
     plants = recovery(rows, source)
     print(f"Independent recovery: translation {plants[0]}/200; angular {plants[1]}/200")
-    assert plants == [97, 129], plants
+    assert plants == [97, 130], plants
+
+    retained = [row for row in rows if not row[2].startswith("20200317")]
+    keys = {
+        (serial, stamp, window, whale)
+        for _, serial, stamp, first, second, window in retained
+        for whale in (first, second)
+    }
+    reduced = build(retained, {key: values[key] for key in keys})
+    assert (sum(len(test) for _, test, *_ in reduced[-1]), len(reduced[-1])) == (74, 9)
+    a, b = losses(retained, reduced, reduced[1]).mean(axis=0)
+    np.testing.assert_allclose([a, b], [1.34166538, 1.37488018], rtol=0, atol=2e-6)
+    print(f"Independent post hoc deletion: angular {a:.8f}, translation {b:.8f} (74 windows, 9 blocks)")
 
 
 if __name__ == "__main__":
