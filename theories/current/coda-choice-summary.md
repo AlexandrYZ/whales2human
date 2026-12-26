@@ -27,6 +27,8 @@ A *coda* is a short sequence of clicks. Some studies group codas by count alone.
 
 ## What would change the answer?
 
+[T-3160](historical-count-clock.md) found eight earlier Dominica dates with enough different counts for the approach comparison under an ideal ordering. Only four could qualify even granting every indexed clip link. No verified sequence emerged from the surviving indexed fragments.
+
 Look for unused encounters with independently identified callers, verified arrivals and continuous coverage. Seek cases where the two histories disagree, including uncommon counts. [Switching classifiers](copy-verdict.md) can remove the choice itself. A [later call from A](../failed/coda-context.md#a-flaw-in-our-plan-and-what-the-test-could-have-seen) might reflect B’s answer, so it cannot by itself separate copying from shared activity.
 
 Before scoring, fix the cutoff, compare B’s recent calls and shared activity with the same forecast plus A’s cue, and [check sensitivity](../../.agents/skills/autoresearch/references/commands/classic.md#what-could-this-study-detect) under missed calls. Keep missing coverage separate from a verified absence. [The vocal-choice proposal](https://github.com/DenisSergeevitch/whales2human/issues/2411#issuecomment-8038424574) gives one way to separate call form from calling rate.
