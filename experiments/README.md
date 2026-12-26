@@ -1072,6 +1072,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1616 · Loudness in company](louder/README.md)
 
+
+[T-2215 · Optimal monotone abstention fell one hit short of 25% on the natural schedule](id-frontier.md)
 [T-1512 · When silence in a tag table means silence](covered/README.md)
 
 [T-1621 · Rest in step](asleep/README.md)
@@ -1203,8 +1205,6 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 [T-1729 · Channel changes and adult assignments](id-coloration.md)
 
 [T-1622 · Peak filtering across recording stations](id-peakquality.md)
-
-[T-2215 · Optimal monotone abstention fell one hit short of 25% on the natural schedule](id-frontier.md)
 
 [T-1802 · Calibrating rejection with known nonmembers](id-tailgate.md)
 

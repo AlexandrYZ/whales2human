@@ -1696,6 +1696,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#1018](https://github.com/DenisSergeevitch/whales2human/pull/1018). No discovery changed. The [T-39 deployment audit](theories/current/paired-records.md) found that 12 of 56 shared dive numbers fail a depth check. The inspected records add no independent recipient turn and do not change the existing scores or progress bar.*
 
+
+*Reviewed 2026-12-23 in [#2215](https://github.com/DenisSergeevitch/whales2human/pull/2215). No discovery changed. [T-2215](theories/failed/id-frontier.md) Omitting February 18 reduced both ceilings to 2 of 104.*
+
 *Reviewed 2026-12-21 in [#1025](https://github.com/DenisSergeevitch/whales2human/pull/1025). No discovery changed. [Interior order](theories/failed/inner-order.md) shows that two local joins can defeat full-pattern comparisons against an artificial alternative.*
 
 *Reviewed 2026-12-21 in [#1026](https://github.com/DenisSergeevitch/whales2human/pull/1026) (owner @Waland2). No discovery changed. The [fourth-click dialect update](theories/failed/clan-pause.md) raised movement forecast error on both EC1 samples. On the single EC2 date it lost to repeating recent movement. The [between-call test](theories/failed/clan-pause.md#does-a-change-between-calls-help) also failed. Seven more EC2 dates tested acoustic resemblance alone. No listener check passed.*
@@ -1737,8 +1740,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1622](https://github.com/DenisSergeevitch/whales2human/pull/1622). No discovery changed. [T-1622](theories/failed/id-peakquality.md) Both directions missed 90% mark precision. Matched counts tied on recovered series.*
 
 *Reviewed 2026-12-22 in [#1729](https://github.com/DenisSergeevitch/whales2human/pull/1729). No discovery changed. [T-1729](theories/failed/id-coloration.md) Earlier-only recovery fell to 28/132, below 25%.*
-
-*Reviewed 2026-12-23 in [#2215](https://github.com/DenisSergeevitch/whales2human/pull/2215). No discovery changed. [T-2215](theories/failed/id-frontier.md) Omitting February 18 reduced both ceilings to 2 of 104.*
 
 *Reviewed 2026-12-23 in [#1802](https://github.com/DenisSergeevitch/whales2human/pull/1802). No discovery changed. [T-1802](theories/failed/id-tailgate.md) Rejection changed with the calibration animals and failed on later absences.*
 
