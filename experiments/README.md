@@ -58452,3 +58452,14 @@ python3 -I $E/comeback.py worlds null 200 7   # also residents, place, names 200
 Expect `same file as in the plan`, then `near 0.332, far 0.126` with `VERDICT days: yes` and `near 0.222, far 0.092` with `VERDICT years: yes`. The score takes a minute or two, the made-up seas hours. No manual step.
 
 **One line changed after the score.** A loop over a set ran in another order each time, so `score.txt` cannot be repeated to the last digit. The program now sorts it and gives `score_again.txt`, which differs by at most 0.003 in some ranges and one mean. `worlds.txt` was made before that change and was not run again.
+
+## Cross-wearer peak click rate
+
+[T-3240](../theories/current/cross-wearer-buzz-peak-rate.md) uses the pinned S101B Data Sheet 1 ZIP and S148M minute archive in the [plan](recheck-cross-wearer-buzz-peak-rate/plan.md). Install NumPy and rdata, then run from the repository root. Set the case output path to a private directory.
+
+```sh
+python -I -X utf8 experiments/recheck-cross-wearer-buzz-peak-rate/score.py INPUT_DIR/buzz.zip INPUT_DIR/mtab.Rd --cases PRIVATE_DIR/cases.jsonl
+python -I -X utf8 experiments/recheck-cross-wearer-buzz-peak-rate/check.py INPUT_DIR/buzz.zip INPUT_DIR/mtab.Rd --cases PRIVATE_DIR/cases.jsonl
+```
+
+The score prints group, direction and matched-panel losses, plus exclusions and sensitivity results. The optional private file includes every candidate and its rejected or scored status, exact mark assignments and forecast losses. It can reproduce the miss list by filtering scored rows where actual cue loss exceeds joint-history loss. The verifier reconstructs the 1,282 candidate rows, 368 predictions and 403 losses and checks the case file when supplied. Expect 92 scored pursuits, 28 phase-local matches and seven future matches.
