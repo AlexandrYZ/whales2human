@@ -54883,3 +54883,15 @@ python3 -I $E/porpoises.py $DATA $RULES 2017 thin 100 3
 
 Expect `PLANNED T-2757, a ship comes, hours +1 to +4: fewer, perhaps hidden. scored 634, weeks 43. missing +0.165 (+0.022 to +0.274)` for 2017 and `no. scored 1278, weeks 102. missing -0.037 (-0.117 to +0.047)` for 2018 and 2019. The scores and checks take a few minutes, each long line 10 to 60 minutes. Fixed seeds, no manual step.
 
+### T-3619 · S429C mid-dive `5–20 s` silent-gap depth vs. dive mean click depth
+
+[Result](../theories/failed/s429c-buzz-gap-depth-vs-search-depth.md) · [plan](s429c-buzz-gap-depth-vs-search-depth/plan.md) · [scorer](s429c-buzz-gap-depth-vs-search-depth/score.py) · [independent stdlib check](s429c-buzz-gap-depth-vs-search-depth/check.py). Reuses pinned `clall.txt` and `ListOfTagsUsed.txt` (`S429C`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s429c-buzz-gap-depth-vs-search-depth/score.py --self-test
+python3 -I experiments/s429c-buzz-gap-depth-vs-search-depth/score.py --data-dir "$D" --json-out "$D/t3619.json"
+python3 -I experiments/s429c-buzz-gap-depth-vs-search-depth/check.py --data-dir "$D" --score-json "$D/t3619.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+11.57 m`, `p = 0.0061`; `G2` `70` days `+9.42 m`, `p = 0.0807`), and `CHECK_PASS max_diff=1.735e-18`.
+
