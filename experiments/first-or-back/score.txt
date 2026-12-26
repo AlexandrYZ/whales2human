@@ -439,4 +439,4 @@ same S19A frame, X history across Bout N 83 blocks 21
   Bk+R 76 31 60 2 68 -0.048649 -0.061807
   pooled vs never / vs delay all absent +0.033504 -0.032918
   mixed mixed N / blocks / dates 5 1 1 +0.164000 +0.000000 +0.273333 -0.036000 +0.000000 +0.300000 +0.200000
-  outside FORK mixed N / blocks / dates 0 0 0 
+  outside FORK mixed N / blocks / dates 0 0 0 -

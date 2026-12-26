@@ -126,7 +126,7 @@ def report(label, rows, full=False):
     blocks = mixed(rows)
     dates = f.by(blocks, lambda g: g[0].date)
     print(label, 'mixed N / blocks / dates', sum(map(len, blocks)), len(blocks), len(dates),
-          fmt(*balanced(blocks)))
+          fmt(*balanced(blocks)) or "-")
     if full:
         for date, gs in sorted(dates.items()):
             print('  date', date, fmt(*balanced(gs)))
