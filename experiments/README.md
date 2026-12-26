@@ -3498,6 +3498,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2261 · Completeness ranking retained more exact and more inexact groups](id-gapcontrols.md)
 
+[T-2214 · Gate replay and mast exposure](id-bandnull-anchor.md)
+
 [T-2214 · Peak timing had no stable winner across receivers](id-dualanchor.md)
 
 [T-2207 · Deleting whole recording components from the verifier](id-blockinfluence.md)
