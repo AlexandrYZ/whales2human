@@ -4,6 +4,7 @@ from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 import csv
 from dataclasses import dataclass
+from datetime import datetime
 from decimal import Decimal
 from hashlib import sha256
 import json
@@ -51,6 +52,8 @@ def read_calls(path):
                 continue
             start = D(row["TsTo"])
             count = int(D(row["nClicks"]))
+            date_text = row["Date"].replace("\u05de\u05e8\u05e5", "03").replace("/", "-")
+            day = datetime.strptime(date_text, "%d-%m-%Y").date().isoformat()
             marks = [start]
             old = [float(start)]
             for i in range(1, min(count, 41)):
@@ -59,7 +62,7 @@ def read_calls(path):
                     break
                 marks.append(marks[-1] + gap)
                 old.append(old[-1] + float(gap))
-            calls[tag].append(Call(tag, row["REC"], row["Date"], line,
+            calls[tag].append(Call(tag, row["REC"], day, line,
                                    bool(int(D(focal))), count,
                                    tuple(old), tuple(marks)))
     return calls
@@ -263,7 +266,7 @@ def evaluate(rows):
     return cases
 
 
-def summary(cases, plants, contexts, control):
+def summary(cases, plants, contexts, control, calls):
     assessed = [row for row in cases if "failures" in row]
     totals = Counter(row["coverage"] for row in cases)
     counts = {mode: sum(x["failures"][mode] is not None for x in assessed)
@@ -271,11 +274,14 @@ def summary(cases, plants, contexts, control):
     by_tag = {}
     for tag in TAGS:
         rows = [c for c in cases if c["tag"] == tag]
-        by_tag[tag] = {"dates": sorted({r["day"] for r in rows}),
+        dates = {call.day for call in calls[tag]}
+        if len(dates) != 1:
+            raise ValueError(f"Expected one date for {tag}, found {sorted(dates)}")
+        by_tag[tag] = {"date": dates.pop(),
                        "coverage": dict(Counter(r["coverage"] for r in rows)),
                        "short": sum(r["short"] for r in rows)}
     leave_date = {}
-    for day in sorted({c["day"] for c in cases}):
+    for day in sorted({tag["date"] for tag in by_tag.values()}):
         rest = [c for c in cases if c["day"] != day]
         leave_date[day] = dict(Counter(c["coverage"] for c in rest))
     by_ordinal = {}
@@ -313,7 +319,7 @@ def main():
     cases = evaluate(rows)
     if args.cases:
         args.cases.write_text(json.dumps(cases, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(summary(cases, plants, contexts, contrasts(rows)), indent=2))
+    print(json.dumps(summary(cases, plants, contexts, contrasts(rows), calls), indent=2))
 
 
 if __name__ == "__main__":
