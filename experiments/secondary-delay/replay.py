@@ -23,6 +23,13 @@ def report(sensor, weeks):
     if len(rows) > 1:
         omit = (gain.sum()-gain)/(len(rows)-1)
         print('omit one', omit.min(), omit.max())
+        # Additional sensitivity after seeing the seven-pair week.
+        for which in (min, max):
+            index = which(range(len(rows)), key=lambda j: rows[j]['pairs'])
+            reduced = np.delete(gain, index)
+            draws = np.random.default_rng(8144).choice(reduced, (10000, len(reduced)))
+            print('post hoc, omit', rows[index]['pairs'], 'pairs:', reduced.mean(),
+                  np.percentile(draws.mean(axis=1), [2.5, 97.5]))
     print('mirror gain', (rates[:, 2]-rates[:, 3]).mean(),
           'vs fixed', (rates[:, 0]-rates[:, 4]).mean())
     separate = [100*(r['sep_latest']-r['sep_stale'])/r['separate']
