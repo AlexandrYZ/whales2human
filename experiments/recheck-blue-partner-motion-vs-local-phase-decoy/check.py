@@ -230,7 +230,7 @@ def summarize(rows):
     out = dict(matched=len(rows), positives=sum(row.label for row in rows),
                early=sum(row.early for row in rows), b_dives=len({row.b_dive for row in rows}),
                a_dives=len({row.a_dive for row in rows}), blocks=len(blocks),
-               opposed=sum(row.opposed for row in rows), decoys=len(decoys),
+               opposed=sum(int(row.opposed) for row in rows), decoys=len(decoys),
                max_decoy_reuse=max(decoys.values(), default=0),
                brier=mean_dives(loss), block_brier={str(g): mean_dives(v) for g, v in group_loss.items()})
     return out, probabilities
