@@ -1,4 +1,4 @@
-"""Pilot per-PR ledger fragments, PR hygiene audit, and read-only conflict preflight (#434).
+"""Pilot per-PR ledger fragments, PR hygiene audit, conflict preflight and conflict resolver (#434).
 
 Standard library only (Python 3.11+). Designed to eliminate repeated append-only
 merge conflicts in DISCOVERY_REVIEWS.md, LOG.md, SOURCES.md,
@@ -673,81 +673,105 @@ def cmd_check_tables(root: Path, only: str | None = None) -> int:
 
 
 def entry_key(rel: str, line: str) -> str | None:
-    """Return the PR, track or section heading a shared-ledger line is filed under, or None."""
+    """Return the PR, track, source, linked page or section heading a shared-ledger line is filed under, or None."""
     if rel == "DISCOVERY_REVIEWS.md":
         pr = leading_review_pr(line)
         return f"PR #{pr}" if pr else None
     cells = split_markdown_row(line)
     pr_col = {"LOG.md": 3, "SOURCES.md": 1}.get(rel)
+    if rel == "LOG.md" and len(cells) == 4:
+        pr_col = None  # An Open tracks row is filed under its track.
     if pr_col is not None and len(cells) > pr_col:
         m = ANY_PR_REF_RE.search(cells[pr_col])
         return f"PR #{next(filter(None, m.groups()))}" if m else None
     heading = line.startswith("## ")
     if heading or cells:
-        m = re.search(r"\bT-\d+\b", line if heading else cells[0])
+        source = heading and rel == "SOURCES.md"
+        m = re.search(r"\bS\d\w*" if source else r"\bT-\d+\b", line if heading else cells[0])
         if m:
             return m.group()
+    if cells and (m := INLINE_LINK_RE.search(cells[0])):
+        return m.group(1)
     return line.strip() if heading else None
 
 
+def lines_under_headings(text: str) -> list[tuple[tuple[str, ...], str]]:
+    """Return each non-blank line with its heading path; level 1 is ignored because shell comments look like it."""
+    path: tuple[str, ...] = ()
+    found = []
+    for line in filter(str.strip, text.split("\n")):
+        if re.match(r"#{2,6} ", line):
+            path = (*(h for h in path if h.index(" ") < line.index(" ")), line)
+        found.append((path, line))
+    return found
+
+
 def join_additions(first: list[str], second: list[str]) -> list[str]:
-    """Put second after first, or raise ValueError if that would detach a row or move text under a new heading."""
+    """Put second after first, or raise ValueError if that would break a table."""
     while first and not first[-1].strip():
         first = first[:-1]
     while second and not second[0].strip():
         second = second[1:]
     if not second:
         return first + [""]
-    # Level 1 is ignored: shell comments in code blocks look like it.
-    levels = [len(m.group()) for ln in first if (m := re.match(r"#{2,6}(?= )", ln))]
-    if levels and not re.match(rf"#{{1,{min(levels)}}} ", second[0]):
-        raise ValueError("incoming lines add a heading that would capture this side's lines")
     own_header = len(second) > 1 and is_gfm_separator(second[1], len(split_markdown_row(second[0])))
     if not second[0].startswith("|") or own_header:
         return first + [""] + second
     if not first or not first[-1].startswith("|"):
         raise ValueError("combining would detach a table row")
+    if len(split_markdown_row(first[-1])) != len(split_markdown_row(second[0])):
+        raise ValueError("combining would join table rows of different widths")
     return first + second
 
 
-def combine_additions(rel: str, base: str, ours: str, theirs: str) -> str:
-    """Three-way merge keeping both sides of each conflict; raise ValueError unless both only add lines there."""
-    base, ours, theirs = (t if not t or t.endswith("\n") else t + "\n" for t in (base, ours, theirs))
-    base_lines = Counter(base.split("\n"))
-    ours_keys, theirs_keys = (
-        {entry_key(rel, ln) for ln in Counter(t.split("\n")) - base_lines} - {None} for t in (ours, theirs)
-    )
-    if ours_keys & theirs_keys:
-        raise ValueError(f"both sides added or edited the entry for {', '.join(sorted(ours_keys & theirs_keys))}")
-
+def combine_additions(rel: str, base: str, main: str, branch: str) -> str:
+    """Three-way merge keeping main's lines, then the branch's; raise ValueError unless both only add lines there."""
+    base, main, branch = (t if not t or t.endswith("\n") else t + "\n" for t in (base, main, branch))
     size = 99
     with tempfile.TemporaryDirectory() as tmp:
-        for name, text in (("base", base), ("ours", ours), ("theirs", theirs)):
+        for name, text in (("base", base), ("main", main), ("branch", branch)):
             (Path(tmp) / name).write_bytes(text.encode("utf-8"))
         res = subprocess.run(
-            ["git", "merge-file", "-p", "--diff3", f"--marker-size={size}", "theirs", "base", "ours"],
+            ["git", "merge-file", "-p", "--diff3", f"--marker-size={size}", "main", "base", "branch"],
             cwd=tmp, capture_output=True, check=False,
         )
     if not 0 <= res.returncode <= 127:
         raise ValueError(f"git merge-file failed: {res.stderr.decode().strip()}")
     merged: list[str] = []
     hunk: list[list[str]] = []
+    conflicting: set[str] = set()
     for line in res.stdout.decode("utf-8").split("\n"):
         if line.startswith(">" * size):
             first, replaced, second = hunk
-            if replaced:
-                raise ValueError(f"a side changed or removed existing lines, starting at: {replaced[0][:80]!r}")
+            changed = [ln for ln in replaced if ln.strip()]
+            if changed:
+                raise ValueError(f"a side changed or removed existing lines, starting at: {changed[0][:80]!r}")
             merged += join_additions(first, second)
+            conflicting.update(first, second)
             hunk = []
         elif line.startswith(("<" * size, "|" * size, "=" * size)):
             hunk.append([])
         else:
             (hunk[-1] if hunk else merged).append(line)
-    return "\n".join(merged)
+    text = "\n".join(merged)
+    base_lines = Counter(base.split("\n"))
+    main_keys, branch_keys, text_keys = (
+        Counter(entry_key(rel, ln) for ln in (Counter(t.split("\n")) - base_lines).elements())
+        for t in (main, branch, text)
+    )
+    doubled = sorted(k for k, n in text_keys.items() if k and n > max(main_keys[k], branch_keys[k]))
+    if doubled:
+        raise ValueError(f"both sides added or edited the entry for {', '.join(doubled)}")
+    sides = set(lines_under_headings(main) + lines_under_headings(branch))
+    for path, line in lines_under_headings(text):
+        # Headings from outside the conflicts are ignored: a side may have renamed one or put one above a whole table.
+        if (path, line) not in sides and not conflicting.isdisjoint(path):
+            raise ValueError(f"combining would move {line[:80]!r} under {' > '.join(path)[:80]!r}")
+    return text
 
 
-def cmd_resolve(root: Path) -> int:
-    """Combine and stage added lines in every conflicted shared ledger, or change nothing."""
+def cmd_resolve(root: Path, into_main: bool) -> int:
+    """Combine and stage added lines in every conflicted shared ledger, or change nothing; then check all tables."""
     if run_git(root, ["rev-parse", "-q", "--verify", "MERGE_HEAD"]).returncode != 0:
         print("RESOLVE REFUSED: no merge in progress", file=sys.stderr)
         return 1
@@ -765,14 +789,14 @@ def cmd_resolve(root: Path) -> int:
         elif len(oids) != 3:
             errors.append(f"{rel}: added or deleted on one side")
         else:
-            base, ours, theirs = (
+            base, main, branch = (
                 subprocess.run(
                     ["git", "-C", str(root), "cat-file", "blob", oids[s]], capture_output=True, check=True
                 ).stdout.decode("utf-8")
-                for s in "123"
+                for s in ("123" if into_main else "132")
             )
             try:
-                resolved[rel] = combine_additions(rel, base, ours, theirs)
+                resolved[rel] = combine_additions(rel, base, main, branch)
             except ValueError as exc:
                 errors.append(f"{rel}: {exc}")
     if errors:
@@ -780,18 +804,28 @@ def cmd_resolve(root: Path) -> int:
             print(f"RESOLVE REFUSED: {err}", file=sys.stderr)
         return 1
 
-    for rel, text in resolved.items():
-        (root / rel).write_bytes(text.encode("utf-8"))
-        add = run_git(root, ["add", "--", rel])
+    before: dict[str, bytes] = {}
+    try:
+        for rel in resolved:
+            before[rel] = (root / rel).read_bytes()
+        for rel, text in resolved.items():
+            (root / rel).write_bytes(text.encode("utf-8"))
+        add = run_git(root, ["add", "--", *resolved])
         if add.returncode != 0:
-            print(f"ERROR: git add {rel} failed: {add.stderr.strip()}", file=sys.stderr)
-            return 2
+            raise OSError(add.stderr.strip())
+    except OSError as exc:
+        for rel, data in before.items():
+            if (root / rel).read_bytes() != data:
+                (root / rel).write_bytes(data)
+        print(f"ERROR: nothing resolved, files restored: {exc}", file=sys.stderr)
+        return 2
+    for rel in resolved:
         print(f"RESOLVED: {rel}")
-    return 0
+    return cmd_check_tables(root)
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Per-PR ledger fragment pilot, PR audit, and read-only conflict preflight.")
+    parser = argparse.ArgumentParser(description="Per-PR ledger fragment pilot, PR audit, conflict preflight and conflict resolver.")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--records-dir", type=Path, default=None)
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -813,7 +847,8 @@ def main() -> int:
     p_tbl = sub.add_parser("check-tables", help="Read-only repo-wide GFM table audit across all 5 shared ledger/index files.")
     p_tbl.add_argument("--only", default=None, help="Optional substring filter on filename or section name.")
 
-    sub.add_parser("resolve", help="During a conflicted merge, combine and stage both sides' added ledger lines; never commits.")
+    p_res = sub.add_parser("resolve", help="During a conflicted merge, combine and stage both sides' added ledger lines; never commits.")
+    p_res.add_argument("--into-main", action="store_true", help="The merge brings a PR into main, not main into a PR branch.")
 
     args = parser.parse_args()
     root = args.root.resolve()
@@ -830,7 +865,7 @@ def main() -> int:
     if args.cmd == "check-tables":
         return cmd_check_tables(root, args.only)
     if args.cmd == "resolve":
-        return cmd_resolve(root)
+        return cmd_resolve(root, args.into_main)
     return 2
 
 
