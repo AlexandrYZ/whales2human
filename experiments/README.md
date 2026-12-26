@@ -20492,6 +20492,20 @@ Expect 318 pages read, 303 that ask the question at least in part, 131 after buz
 
 In the table `in_scope`, `cue` and `recordings` are the judgement of four agents, who read the pages in full at `a6a07c941` or a little earlier. Fifteen entries of `recordings` were set by hand afterwards, one of them in review. `Norway` stands for the tags of 2005, 2017 and 2019. A page on several cues has one entry, the first of buzz, coda, slow clicks, start or stop, hunting clicks that its reader named.
 
+## Plan order
+
+[T-2810](plan-order/README.md) · [#2810](https://github.com/DenisSergeevitch/whales2human/pull/2810). Python 3.12 and git, the full history of `main`, no packages. About two minutes.
+
+```sh
+python3 -I experiments/plan-order/order.py --base d829e5e8f --score --out rows.csv
+python3 -I experiments/plan-order/compare.py rows.csv
+python3 -I experiments/plan-order/check.py
+python3 -I experiments/plan-order/admissions.py
+python3 -I experiments/plan-order/review.py
+```
+
+Expect 303 pages, plan first on 40 of 45 open and 241 of 258 retired ones, as in [output.txt](plan-order/output.txt), [check.txt](plan-order/check.txt) from the second program, and [admissions.txt](plan-order/admissions.txt) and [review.txt](plan-order/review.txt) from the checks after review.
+
 ## Surface codas and the next dive's depth
 
 [T-428](../theories/current/dive-depth.md) · @Takexito · [#428](https://github.com/DenisSergeevitch/whales2human/pull/428) · [Plan](dive-depth-plan.md)
@@ -58930,3 +58944,43 @@ python3 -I $E/comeback.py worlds null 200 7   # also residents, place, names 200
 Expect `same file as in the plan`, then `near 0.332, far 0.126` with `VERDICT days: yes` and `near 0.222, far 0.092` with `VERDICT years: yes`. The score takes a minute or two, the made-up seas hours. No manual step.
 
 **One line changed after the score.** A loop over a set ran in another order each time, so `score.txt` cannot be repeated to the last digit. The program now sorts it and gives `score_again.txt`, which differs by at most 0.003 in some ranges and one mean. `worlds.txt` was made before that change and was not run again.
+
+## T-2850 Raw closing-gap scaling with disjoint opening tempo (`S782M` & `S03`)
+
+Pre-registered plan: [`experiments/opening-tempo-cross-ocean/plan.md`](opening-tempo-cross-ocean/plan.md) (frozen in `7729a61ef`). Report: [`theories/current/opening-tempo-cross-ocean.md`](../theories/current/opening-tempo-cross-ocean.md).
+
+```sh
+python3 -I experiments/opening-tempo-cross-ocean/score.py --s782m "$D/S782M/data_MedSpermWhales_AnalysedCodas.csv" --s03 "$D/S03/codasp.galapagos.20260423.csv" --out experiments/opening-tempo-cross-ocean/results.json
+python3 -I experiments/opening-tempo-cross-ocean/check.py --s782m "$D/S782M/data_MedSpermWhales_AnalysedCodas.csv" --s03 "$D/S03/codasp.galapagos.20260423.csv"
+```
+
+## T-2851 No quiet before sunrise at W
+
+[Result](../theories/failed/ladc-sunrise.md) · [plan](ladc-sunrise/plan.md) · [program](ladc-sunrise/dawn.py), [score](ladc-sunrise/results/score.txt), [coverage](ladc-sunrise/results/count.txt), [made-up mornings](ladc-sunrise/results/trials.txt) · [which recorder is which](ladc-sunrise/origin.py), [output](ladc-sunrise/results/origin.txt) · [second count](ladc-sunrise/check.py), [output](ladc-sunrise/results/check.txt) · [after the score](ladc-sunrise/after.py), [output](ladc-sunrise/results/after.txt) · [reviewer's count](ladc-sunrise/check_review.py), [output](ladc-sunrise/results/check_review.txt) · [after the review](ladc-sunrise/corrections.py), [output](ladc-sunrise/results/corrections.txt) · [S6 by summer](ladc-sunrise/s6_years.py), [output](ladc-sunrise/results/s6_years.txt)
+
+The score needs only the small table [windows.csv.gz](ladc-sunrise/windows.csv.gz), Python 3 and numpy, about a second:
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python3 -I experiments/ladc-sunrise/dawn.py experiments/ladc-sunrise/windows.csv.gz score
+```
+
+It prints `score.txt` exactly. Expect `PLANNED, minutes with 3 clicks or more: not as foretold. W +0.058 (-0.077 to +0.217)`.
+
+The rest needs the archives, kept outside the repository: `$L` is `R4.x261.000.0022.zip` and `$V` the unpacked folder of `R4.x261.000.0007.zip` ([S2851L](../SOURCES.md#s2851l-clicks-of-the-ladc-recorders-in-the-gulf)), `$H` is `R4.x267.180.0012.zip` ([S397G](../SOURCES.md#s397g-gulf-click-classes)). `$P` holds the two [ship lists](https://github.com/NikitaZhidkov/whales2human/tree/research/ship-passes/experiments/ship-passes) of T-2706 and `$Q` the [pieces](https://github.com/boris-timofeenko/whales2human/tree/a74c7736f75b8a179d7ebfa3887224f5e1a1ee72/experiments/twilight/pieces) of T-2802. Compare them with [inputs.sha256](ladc-sunrise/inputs.sha256).
+
+```sh
+E=experiments/ladc-sunrise
+python3 -I $E/origin.py $L $V $P/passes_2015.csv
+python3 -I $E/dawn.py $L count
+python3 -I $E/dawn.py $L trials 300 3
+python3 -I $E/dawn.py $L table windows.csv.gz $V $P/passes_2015.csv $P/passes_2016.csv
+python3 -I $E/check.py $L
+python3 -I $E/check_review.py $L $H
+python3 -I $E/after.py $L $H $V $P/passes_2015.csv $Q
+python3 -I $E/corrections.py $H $Q
+python3 -I $E/s6_years.py $Q
+```
+
+Fixed seeds, no manual step. The made-up mornings take many minutes, the others seconds to a few minutes.
+
