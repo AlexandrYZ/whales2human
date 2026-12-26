@@ -1,4 +1,5 @@
 """Recount T-3376 using only the published slot ledger."""
+import argparse
 import csv
 import itertools
 from pathlib import Path
@@ -6,6 +7,9 @@ from statistics import mean
 
 import numpy as np
 
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--draws', type=Path, help='Write the ordered site resamples to this CSV')
+args = parser.parse_args()
 here = Path(__file__).resolve().parent
 rows = list(csv.DictReader((here / 'slots.csv').open()))
 tests = [r for r in csv.DictReader((here / 'files.csv').open()) if r['role'] == 'test']
@@ -57,7 +61,14 @@ for name, prefix, all_slots in [('primary', '', False), ('height', 'above_', Fal
     print('overall, A, B', *(round(x, 4) for x in [total, *panel]))
     print('omit in site order', *(round(x, 4) for x in leave))
     if name == 'primary':
-        draws = [mean(d) for d in itertools.product(effects.values(), repeat=4)]
+        samples = list(itertools.product(sites, repeat=4))
+        draws = [mean(effects[s] for s in sample) for sample in samples]
+        if args.draws:
+            with args.draws.open('w', newline='') as stream:
+                writer = csv.writer(stream, lineterminator='\n')
+                writer.writerow(['site1', 'site2', 'site3', 'site4', 'difference_pp'])
+                for sample, value in zip(samples, draws):
+                    writer.writerow([*sample, f'{value:.8f}'])
         print('site interval', np.quantile(draws, [.025, .975]).round(4))
         passes = min(total, *panel, *leave) >= 5
         fails = max(total, *panel) < 5

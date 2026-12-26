@@ -64,7 +64,8 @@ No missing coverage or amplitude flags. Both test panels are spent.
 **The planned five-point prediction passed.** Equal site weights give
 +11.11 percentage points overall, +6.03 in A and +16.18 in B.
 Dropping any one site gives +9.02 to +12.93. The middle 95% of the
-256 ordered site resamples spans +6.03 to +16.18. Four sites, one
+[256 ordered site resamples](../../experiments/bin-origin/draws.csv)
+spans +6.03 to +16.18. Four sites, one
 with a single day, give limited information about uncertainty elsewhere.
 Dates can share conditions and the repeated pulse shapes make placements
 dependent. Keeping the excluded slot gives +11.14. Comparing threshold
@@ -91,14 +92,16 @@ false detections per hour. Include weak starts that neither run found.
 ## Replay
 
 From the repository root with Python 3.12.13, NumPy 2.5.5, SciPy 1.18.1
-and SoundFile 0.14.0. Only NumPy is needed for the first command.
-The remaining commands fetch 512 MiB outside the repository. No manual
+and SoundFile 0.14.0. Only NumPy is needed to reproduce the report
+and all 256 draws. The audio checks fetch 512 MiB outside the repository. No manual
 picks. All scoring programs check the [prefix hashes](../../experiments/bin-origin/prefixes.sha256).
 
 ```sh
 E=experiments/bin-origin
-python3 -I "$E/report.py" | diff - "$E/results.txt"
 D=$(mktemp -d)
+python3 -I "$E/report.py" --draws "$D/draws.csv" > "$D/results.txt"
+diff "$E/results.txt" "$D/results.txt"
+diff "$E/draws.csv" "$D/draws.csv"
 python3 -I "$E/fetch.py" "$D" > "$D/pins"
 diff "$E/prefixes.sha256" "$D/pins"
 python3 -I "$E/score.py" "$D" > "$D/slots.csv"
