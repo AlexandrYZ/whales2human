@@ -1,8 +1,8 @@
-# T-2124 · The usual marking error is too small to make a fixed percentage look like fixed milliseconds; 5 to 8 ms would do it
+# T-3616 · The usual marking error is too small to make a fixed percentage look like fixed milliseconds; 5 to 8 ms would do it
 
 **In the Mediterranean 4-click codas, the usual marking error of 2.8 ms per click cannot create our fixed-ms result by itself. An error of 8 ms per click could under the planned rules, and 5 to 8 ms across the versions we ran.** The one other figure we have, from another archive, is 7.4 ms with its worst cases included. So this rival stays open. Nobody has measured the marks of this catalogue.
 
-2026-12-27 · exploratory · @lebedevilya, with an AI agent · follow-up to [T-2124](weber-mediterranean.md) and [T-1427](weber.md) · [Plan](../../experiments/marking-error-4click/plan.md) frozen in `15f6fb3bae` and [one rule changed](../../experiments/marking-error-4click/plan-note.md) in `77dff34872`, both before any surrogate score was seen · [Results](../../experiments/marking-error-4click/results.json) · [Replay](../../experiments/README.md#t-2124--marking-error-in-4-click-codas)
+2026-12-27 · exploratory · @lebedevilya, with an AI agent · [#3616](https://github.com/DenisSergeevitch/whales2human/pull/3616) · follow-up to [T-2124](weber-mediterranean.md) and [T-1427](weber.md) · [Plan](../../experiments/marking-error-4click/plan.md) frozen in `15f6fb3bae` and [one rule changed](../../experiments/marking-error-4click/plan-note.md) in `77dff34872`, both before any surrogate score was seen · [Results](../../experiments/marking-error-4click/results.json) · [Replay](../../experiments/README.md#t-3616--marking-error-in-4-click-codas)
 
 ## What we did
 
