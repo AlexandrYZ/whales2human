@@ -2635,6 +2635,10 @@ python3 -I experiments/bearing-loss/run.py
 python3 -I experiments/bearing-loss/check.py
 ```
 
+## T-3061 · Can six ordered arrivals reject a missing array counterpart?
+
+[Replay and credits](six-arrival-rejection/README.md) · [Report](../theories/failed/six-arrival-rejection.md)
+
 ## Tilt or travel
 
 [T-1955](../theories/failed/tilt-or-travel.md) · [Plan](tilt-or-travel/plan.md)
