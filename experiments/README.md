@@ -55667,6 +55667,8 @@ Without the corrected tables it says `corrected score: NOT RUN` and ends with `P
 
 ## Minke whales and a distant neighbour's call
 
+[Rapid-pair and early-mark forecast](recheck-minke-rapid-burst/README.md) · [#3228](https://github.com/DenisSergeevitch/whales2human/pull/3228). Uses the pinned S2687M table and two offline scripts. Rapid pairs were too rare to evaluate the registered gain. For the reused early panel the Brier gain was below +0.005.
+
 [Later phase coverage audit](recheck-boing-return-phase/README.md) · [Frozen plan](recheck-boing-return-phase/plan.md) · [#3028](https://github.com/DenisSergeevitch/whales2human/pull/3028). Replays the same S2687M table. The contrast in the second later cycle was unsupported because the controls did not stay in phase.
 
 [T-2687](../theories/current/boing-answer.md) · [plan](boing-answer/plan.md) · [program](boing-answer/boing.py), [output](boing-answer/output.txt), [made-up tracks](boing-answer/made-up.txt) · after the score: [where and when](boing-answer/after.py), [output](boing-answer/after-output.txt); [lost or late](boing-answer/lost_or_late.py), [output](boing-answer/lost-or-late.txt); [5 seconds at a time](boing-answer/profile.py), [output](boing-answer/profile.txt) · [second count](boing-answer/check.py), [output](boing-answer/check.txt) · after the review: [random draws and wider usual](boing-answer/after_review.py), [output](boing-answer/after-review.txt) · [reviewer's count](boing-answer/review_check.py), [output](boing-answer/review_check.txt). Used: Python 3.12 with numpy 2.4.1; `check.py` needs only the standard library. Input: [S2687M](../SOURCES.md#s2687m-minke-whale-calls-off-kauai), kept outside this repository, [SHA-256](boing-answer/inputs.sha256). No manual decisions.
