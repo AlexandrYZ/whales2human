@@ -60,6 +60,8 @@ per-call columns and the summary header for the aggregate rows.
 
 [Original triples](id-bandnull-nuisance.md) · [Prior-only choices](id-bandcopy-sound.md) · [T-3137 follow-up](../theories/current/id-soundaudit.md)
 
+[T-3137 · Similar ages](id-bandnull-age3137.md) · [Disjoint calls](id-centre-age3137.md) · [Held dates](id-masterpeak-age3137.md) · [Receiver changes](id-bandcopy-age3137.md)
+
 ## Paired horizon
 
 [T-2668 result](../theories/failed/paired-horizon.md) · [Frozen plan](paired-horizon-plan.md) · [Regional archive replay](paired-horizon-archive.md)

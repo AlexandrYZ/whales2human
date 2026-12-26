@@ -30,6 +30,18 @@ The [original comparison](https://github.com/DenisSergeevitch/whales2human/pull/
 
 [Extending history to 300 seconds](../../experiments/id-bandnull-horizon.md) added 77 represented cases. The only two additional turns repeated earlier comparisons from a single encounter. No independent transfer test was possible.
 
+## When the earlier calls are about equally old
+
+We revisited @Tenischev's [116 comparisons](https://github.com/Tenischev/whales2human/blob/53852a7c149c6e4d28e7b14b4d8850607a3f58cb/experiments/who-called/same-age.csv) on six HICEAS dates. The catalogue supplies one earlier call near the query bearing and one far from it. Both ended within 300 seconds, with ages differing by a factor of at most 1.5. Direction enters candidate selection.
+
+Sound agreed with the catalogue 73 times versus 58 for recency. [Twenty-two repeated comparisons](../../experiments/id-bandnull-age3137.md) accounted for 11 of those 15 extra hits. On the other 94 the count was 56 versus 52, reversing to 44 versus 46 without July 16. Every triple reused at least one call from the earlier panels.
+
+- [Disjoint calls](../../experiments/id-centre-age3137.md). At most 41 triples can be kept without repeating any call. Across maximum sets, the paired advantage ranges from five fewer to twelve more hits. These are selection bounds. Taking the first eligible triples chronologically gave 25 versus 21 on 38.
+- [Held dates](../../experiments/id-masterpeak-age3137.md). Adding sound to age, recording overlap and level reduced mean log loss across dates from 0.771 to 0.707. Correct choices rose from 58 to 65, below the standalone sound count of 73. Pooled log loss was 0.695, slightly worse than 0.693 for a constant 50–50 forecast. September 18 and 19 share a field encounter and were excluded together from training.
+- [Changing receivers](../../experiments/id-bandcopy-age3137.md). Moving only the query to the far receiver preserved the total of 73 but reversed 28 decisions, with 14 gains and 14 losses. All four readings missed the same 21 cases.
+
+The acoustic score carries information in this selected comparison. Reuse and channel sensitivity limit what the total can tell us about individual animals.
+
 ## What would establish identity?
 
 The single microphone and direction estimates share recordings. Propagation and motion can alter both. A nearby bearing need not be the same animal and a distant one need not be a new animal. Catalogue filtering also uses later information. This retrospective test cannot establish individual recognition or live tracking.

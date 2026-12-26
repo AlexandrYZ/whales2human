@@ -44,7 +44,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-24 · @loglapa · [#2670](https://github.com/DenisSergeevitch/whales2human/pull/2670) · No discovery changed. T-2670 · [Closely spaced calls and pace matching](theories/failed/paired-context.md) raised error overall. No progress check changed.
 
-2026-12-26 · @alitsvin · [#3144](https://github.com/DenisSergeevitch/whales2human/pull/3144) · No discovery changed. [T-3137](theories/current/id-soundaudit.md) · The original conditional comparison and forced choices with neither direction represented address different questions. No evidence of individual identity.
+2026-12-26 · @alitsvin · [#3144](https://github.com/DenisSergeevitch/whales2human/pull/3144) · No discovery changed. [T-3137](theories/current/id-soundaudit.md) · The original conditional comparison and forced choices with neither direction represented address different questions. The same-age advantage changes with selection of disjoint calls. No evidence of individual identity.
 
 *Reviewed 2026-12-24 in [#2498](https://github.com/DenisSergeevitch/whales2human/pull/2498). No discovery changed and the progress bar is unchanged. [The beat of resting humpbacks](theories/current/hump-heart.md): a planned prediction about the heartbeat of [T-1773](theories/current/sleeping-heart.md) held in another kind of whale. No call between whales.*
 

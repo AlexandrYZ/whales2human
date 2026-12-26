@@ -164,5 +164,5 @@ if __name__ == "__main__":
         writer = csv.DictWriter(stream, list(data[0]), lineterminator="\n")
         writer.writeheader()
         for row in data:
-            writer.writerow({k: round(float(v), 8) if isinstance(v, (float, np.floating)) else v
+            writer.writerow({k: round(float(v), 6) if isinstance(v, (float, np.floating)) else v
                              for k, v in row.items()})

@@ -32,3 +32,5 @@ Credit NOAA Pacific Islands Fisheries Science Center, HICEAS 2017, via the [T-15
 ```sh
 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B experiments/id-masterpeak-age3137.py /path/to/derived-tables
 ```
+
+The last digit of one omission gain varied by 0.00000001 across replays. The CSV displays six decimals. Fits and scoring use unrounded values.
