@@ -5215,6 +5215,9 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @SeiOkami · [#3057](https://github.com/DenisSergeevitch/whales2human/pull/3057) · No discovery changed. [Disjoint short-call rhythm and Pacific tempo](experiments/recheck-pacific-disjoint-tempo/README.md) found 195 of 650 candidate comparisons with earlier local support, all off the Galápagos. The three-area coverage floor failed. The date-balanced error was 0.33574 with the clan layer and 0.33458 with the common baseline. Independent code agreed. All recordings were reused.
 
+
+2026-12-25 · @SeiOkami · [#3058](https://github.com/DenisSergeevitch/whales2human/pull/3058) · No discovery changed. [Paired minke next starts](theories/failed/minke-next-start.md) missed its planned gain: Brier 0.24041 with timing history and 0.24018 adding dive-edge order, 373 landmarks in five supported groups. The only gain came from group 6. Four clock adjustments gave zero gain or higher loss. All groups are reused.
+
 2026-12-24 · [#2690](https://github.com/DenisSergeevitch/whales2human/pull/2690) · **No discovery changed.** Three rows of the [current theories index](theories/current/README.md) had extra columns that GitHub does not show. Separators and escapes were repaired; no wording changed.
 
 2026-12-24 · [#2743](https://github.com/DenisSergeevitch/whales2human/pull/2743) · No discovery changed and the progress bar is unchanged. [Within-whale Lombard effect in first-click apparent level vs. pre-train tag noise](theories/failed/s299r-lombard-click-level.md): `NOT_SUPPORTED` on `3,242` strictly pre-exposure `S299R` baseline trains (OLS `−0.0316 dB/dB`, `p = 0.7725`; post hoc Tobit MLE at `187.9 dB`: `+0.0855 dB/dB`, 95% CI `[−0.1825, +0.4168]`, `p = 0.6172`); Stage 3 within-whale negative result with no listener claim.

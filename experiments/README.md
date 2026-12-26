@@ -57757,6 +57757,19 @@ python -I experiments/recheck-bahamas-surfacing-risk-sets/check.py BEHAV.csv
 
 Under strict coverage the forward comparison contains 10/79 and 16/59 matched endpoints in the two encounters, with 0 returns in either arm. The lead has 21/79 and 29/59 matched endpoints. Recipient Message coverage is absent at 58 forward and 61 lead issue times, compared with 10 and 6 covered issues without an ongoing dive listed. Both scripts report the per-tag Message coverage and split the exclusions. In case/control order the 2012 lead cells are [20, 0, 0, 1] and the 2013 cells are [28, 1, 0, 0]. The scorer can export the full private audit with `--cases PRIVATE_CASES.json`. Pass that file to the independent checker with `--against PRIVATE_CASES.json` to verify matched IDs, endpoint labels and exclusion counts in all 32 directional comparisons. No manual decisions after the input is supplied.
 
+## T-3058 Paired minke next starts
+
+[Result](../theories/failed/minke-next-start.md) · [frozen plan](recheck-minke-next-start/plan.md) · [scorer](recheck-minke-next-start/score.py) · [independent recount](recheck-minke-next-start/check.py).
+
+Use Python 3 and Git from the repository root. The programs verify and read the two pinned Git blobs from T-2749, including in a sparse checkout. No Python dependencies, archives to download, or manual alignment.
+
+```sh
+python -I experiments/recheck-minke-next-start/score.py
+python -I experiments/recheck-minke-next-start/check.py
+```
+
+Expect 373 retained landmarks and 291 paired next starts on the recorded clocks. Equal-group Brier loss is 0.24041 using past timing and 0.24018 adding order, below the 0.01 gain criterion. The checker confirms counts and scores at all five offsets. For a local case audit, pass `--private-cases` and a path outside the contribution tree to the scorer.
+
 ## T-2805 Chance summary
 
 [T-2805](../theories/current/chance-summary.md) · [Plan](chance-summary/plan.md) · [Table of the 269 pages](chance-summary/pages.csv) · [Counts](chance-summary/count.txt) · [Lookup of the numbers](chance-summary/lookup.txt). Python 3.11 or later, no packages, no input outside this repository
