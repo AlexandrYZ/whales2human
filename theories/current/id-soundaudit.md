@@ -64,6 +64,12 @@ On the same 165 resolved queries, adding sound to [context, levels, noise, sharp
 
 [Training on earlier fields only](../../experiments/id-bandnull-quality3137.md) left 137 resolved queries in five fields. Sound reduced loss from 0.702 to 0.537 with quality controls and from 0.557 to 0.457 without them. The quality-adjusted comparison reversed on 28 October (0.661 to 0.666), with 22 of 35 outside cases. [Across separate files](../../experiments/id-masterpeak-quality3137.md), the original frozen model pair improved overall on 37 resolved queries but worsened on the 18 outside cases (0.577 to 0.601). Neither test isolates caller identity from the recording path.
 
+## Does the model put the right queries first?
+
+On four encounters containing both classes, [within-encounter ranking](../../experiments/id-bandcopy-rank3137.md) improved on average when sound was added. With separate query files the result reversed. Equal-encounter AUC fell from 0.852 to 0.776 for context and from 0.860 to 0.825 with quality controls. Both declines survived each field omission. Only 35 queries contributed 77 dependent comparisons.
+
+[Conditioning on the actual outside count](../../experiments/id-bandnull-rank3137.md) removes any common odds multiplier per encounter. On 152 resolved queries in mixed fields, sound reduced conditional loss from 0.465 to 0.426 and from 0.518 to 0.431 respectively. Across separate files the changes went in opposite directions and both reversed without field 1706-285. A common shift of the odds alone cannot explain the ranking losses. The small selected subset cannot establish a recording-channel cause.
+
 ## What would establish identity?
 
 The single microphone and direction estimates share recordings. Propagation and motion can alter both. A nearby bearing need not be the same animal and a distant one need not be a new animal. Catalogue filtering also uses later information. This retrospective test cannot establish individual recognition or live tracking.
