@@ -1,7 +1,7 @@
 """Replays both readings of the two-end rule of T-2848 from the scores of each end, and compares the scores with the tables published before.
 
-per_end.csv.gz has one row for each group of 6 to 10 clicks from one direction. `rear` and `front` list delay bin:score for every bin
-where that end scores above 3.5. A bin is 1/24 ms. The window is bins 60 to 228 (2.5 to 9.5 ms). Bins 58, 59, 229 and 230 are kept too,
+per_end.csv.gz has one row for each group of 6 to 10 clicks from one direction. `rear` and `front` hold the scores
+above 3.5 of that end, times 10,000: `100:35488 41256` is 3.5488 at delay bin 100 and 4.1256 at bin 101, `;` starts a new stretch. A bin is 1/24 ms. The window is bins 60 to 228 (2.5 to 9.5 ms). Bins 58, 59, 229 and 230 are kept too,
 because the common-centre rule reaches two bins past the window.
 
   common centre  each end within two bins of one centre in the window (the rule that was locked and scored)
@@ -19,7 +19,12 @@ def read(name):
     with gzip.open(HERE / name, "rt", newline="") as f: return list(csv.DictReader(f))
 
 
-def curve(text): return {int(k): float(v) for k, v in (q.split(":") for q in text.split())}
+def curve(text):
+    out = {}
+    for part in filter(None, text.split(";")):
+        first, scores = part.split(":")
+        for k, v in enumerate(scores.split(), int(first)): out[k] = int(v) / 10000
+    return out
 
 
 def centre(rear, front):
