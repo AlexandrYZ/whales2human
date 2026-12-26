@@ -54883,3 +54883,15 @@ python3 -I $E/porpoises.py $DATA $RULES 2017 thin 100 3
 
 Expect `PLANNED T-2757, a ship comes, hours +1 to +4: fewer, perhaps hidden. scored 634, weeks 43. missing +0.165 (+0.022 to +0.274)` for 2017 and `no. scored 1278, weeks 102. missing -0.037 (-0.117 to +0.047)` for 2018 and 2019. The scores and checks take a few minutes, each long line 10 to 60 minutes. Fixed seeds, no manual step.
 
+### T-3627 · Cross-ocean coda click count (`m`) vs. relative duration variability
+
+[Result](../theories/failed/cross-ocean-coda-click-count-vs-tempo-cv.md) · [plan](cross-ocean-coda-click-count-vs-tempo-cv/plan.md) · [scorer](cross-ocean-coda-click-count-vs-tempo-cv/score.py) · [independent stdlib check](cross-ocean-coda-click-count-vs-tempo-cv/check.py). Reuses pinned `pacific_coda_data.csv`, `med.csv`, `DominicaCodas.csv` (`utf-8-sig`), and `S19A.csv` outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/cross-ocean-coda-click-count-vs-tempo-cv/score.py --self-test
+python3 -I experiments/cross-ocean-coda-click-count-vs-tempo-cv/score.py --data-dir "$D" --json-out "$D/t3627.json"
+python3 -I experiments/cross-ocean-coda-click-count-vs-tempo-cv/check.py --data-dir "$D" --score-json "$D/t3627.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`S02` `+0.2123`, `p = 0.0243`; `S782M` `+0.6009`, `p = 0.0156`; `S01` `+0.2507`, `p = 0.1875`), and `CHECK_PASS max_diff=3.123e-17`.
+
