@@ -105,7 +105,7 @@ the frozen scorer's moments and model unchanged. None of this is a test.
   (5 and 6). On 29 April the five other-type codas credited to 119a have table
   pulse intervals of 2.98–3.15 ms; two lie nearer 119b's median for codas
   credited to it alone (2.93 ms) than 119a's (3.15 ms).
-  [#1940](https://github.com/DenisSergeevitch/whales2human/pull/1940) (open,
+  [#1940](https://github.com/DenisSergeevitch/whales2human/pull/1940) (merged,
   same owner) finds that `Focal` credits both wearers on 37 of 61 matched
   codas on 29 April 2014 and that its pulse-interval rule cannot score that
   pair; [#748](https://github.com/DenisSergeevitch/whales2human/pull/748)
@@ -247,20 +247,20 @@ tabulated by coda type, so this explanation is likely but not shown here".)*
 
 [T-1943](unanswered-turn.md) (own coda without a reply, same machinery and the
 same 497 codas);
-[#2017](https://github.com/DenisSergeevitch/whales2human/pull/2017) (open,
+[#2017](https://github.com/DenisSergeevitch/whales2human/pull/2017) (merged,
 @loglapa: a partner's five-click call and the listener's next heading change
 on the 2015 pairs; every usable call ended quickly, so untested; `1+1+3` is a
 five-click coda);
-[#2052](https://github.com/DenisSergeevitch/whales2human/pull/2052) (open,
+[#2052](https://github.com/DenisSergeevitch/whales2human/pull/2052) (merged,
 @loglapa: a longer partner five-click call and a less direct listener turn,
 same dates; failed);
-[#2014](https://github.com/DenisSergeevitch/whales2human/pull/2014) (open,
+[#2014](https://github.com/DenisSergeevitch/whales2human/pull/2014) (merged,
 @loglapa: a partner's call and the listener's pitch, five dates including 29
 April 2014; failed);
 [#2009](https://github.com/DenisSergeevitch/whales2human/pull/2009) (open,
 @SeiOkami: listed `1+1+3` rate by depth, which bears on the rival that type
 tracks dive phase);
-[#1940](https://github.com/DenisSergeevitch/whales2human/pull/1940) (open,
+[#1940](https://github.com/DenisSergeevitch/whales2human/pull/1940) (merged,
 `Focal` double credits on tag pairs);
 [#748](https://github.com/DenisSergeevitch/whales2human/pull/748) (`Focal`
 and loudness);
@@ -268,7 +268,11 @@ and loudness);
 (nine companion activity cues → turn, no coda type);
 [T-1667](../current/listener-map.md); [#79](https://github.com/DenisSergeevitch/whales2human/pull/79);
 [T-369](rare-turn.md) (click-count rarity → turn); [T-189](identity-reply.md)
-(`1+1+3` → sooner reply).
+(`1+1+3` → sooner reply);
+[#2997](../../experiments/recheck-belly-projection/README.md) (merged,
+@SeiOkami: the wearer's roll contribution to the belly-down projection at
+another whale's `1+1+3` against its other five-click codas: +0.116 after the
+coda, +0.117 before it, difference −0.001, −0.038 to +0.033; unresolved).
 
 ## S590Z
 
