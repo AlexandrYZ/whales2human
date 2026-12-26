@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-3314 · The sounder mark at Blake Escarpment](ble-recovery-marks/README.md) · [Plan](ble-recovery-marks/plan.md). The 2019 entries differ by 0.738 m. From the 2018 estimate to the mark it is 24.427 m, versus 24.935 m to the new estimate. Neither assignment identifies two positions.
+
 [T-2256 · Search-click phase after a coda](../theories/current/coda-search-phase.md#replay) · [Frozen plan](recheck-coda-search-phase/plan.md). Rebuild the four spent Hawaiian click tables from pinned blobs. Expect 26 eligible opportunities, one matched shift and zero scorable interrupted pairs.
 
 [T-1443 · Three-way wearer-form audit](recheck-wearer-repertoire/README.md) · [Frozen plan](recheck-wearer-repertoire/plan.md) · Reconstruct the original 145 corrected returns and the only eligible three-way comparison with two standard-library replays.
