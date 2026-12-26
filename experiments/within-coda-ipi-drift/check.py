@@ -3,13 +3,15 @@
 
 Recomputed from S19A: the counts of rows and codas, and the slopes, correlations and
 differences of all planned runs. From the runs added after scoring: the signs of the
-slopes, the pair counts, the listed-pairs-out estimates and the same-coda comparison.
+slopes, by date too, the pair counts, the listed-pairs-out estimates and the same-coda comparison.
 
 Derived again from the values stored in results.json: the seven verdicts of the plan
 and those with the equal-date p.
 
 NOT recomputed: any p-value, bootstrap interval, leave-one-out range, Spearman rho, or
-the runs without far clicks and with all strata alike. They come from score.py alone.
+the runs without far clicks and with all strata alike. Nor the side fields not named here:
+SD, relative slope, by_whale, medians of the arms, and strata, cells and dates by sign
+(n_pos, n_neg and the like). They come from score.py alone.
 """
 from __future__ import annotations
 
@@ -227,6 +229,11 @@ def main() -> None:
         eq_w = statistics.fmean([statistics.fmean(v) for v in slopes_by_w.values()])
         close(eq_d, expected["equal_date_mean_ms_per_click"], 1e-5, f"{label}.eq_date")
         close(eq_w, expected["equal_whale_mean_ms_per_click"], 1e-5, f"{label}.eq_whale")
+        for d in expected.get("by_date", []):
+            sl_d = slopes_by_d[d["date"]]
+            eq(len(sl_d), d["n_codas"], f"{label}.{d['date']}.n")
+            close(statistics.fmean(sl_d), d["mean_slope"], 1e-5, f"{label}.{d['date']}.mean")
+            close(statistics.median(sl_d), d["median_slope"], 1e-5, f"{label}.{d['date']}.median")
 
     t1 = res["test1_drift"]
     verify_t1(f1, t1["focal_1_primary"], "t1.focal_1_primary")
@@ -297,6 +304,8 @@ def main() -> None:
         close(dwt, expected["delta_weighted"], 1e-5, f"{label}.delta_weighted")
         close(dstr, expected["delta_equal_stratum"], 1e-5, f"{label}.delta_equal_stratum")
         close(ddate, expected["delta_equal_date"], 1e-5, f"{label}.delta_equal_date")
+        close(statistics.fmean([v for x in kept for v in x[1]]), expected["mean_arm_a"], 1e-5, f"{label}.mean_arm_a")
+        close(statistics.fmean([v for x in kept for v in x[2]]), expected["mean_arm_b"], 1e-5, f"{label}.mean_arm_b")
 
     def strata_focal(sub: list[dict], metric: str) -> dict:
         m: dict = {}
@@ -356,6 +365,10 @@ def main() -> None:
     eq(signs([r["slope"] for r in f1 if r["nc"] == 5]), sg["focal_1_n5"], "signs.n5")
     eq(signs([r["slope"] for r in f1 if r["nc"] >= 6]), sg["focal_1_n6plus"], "signs.n6plus")
     eq(signs([r["slope"] for r in f0]), sg["focal_0"], "signs.focal_0")
+    per_date = [signs([r["slope"] for r in f1 if r["date"] == d]) for d in {r["date"] for r in f1}]
+    eq(sum(s["down"] > s["up"] for s in per_date), sg["focal_1_dates_mostly_down"], "signs.dates_down")
+    eq(sum(s["down"] < s["up"] for s in per_date), sg["focal_1_dates_mostly_up"], "signs.dates_up")
+    close(statistics.median([r["ys"][-1] - r["ys"][0] for r in f1]), sg["focal_1_median_last_minus_first_ms"], 1e-5, "signs.last_minus_first")
     inner = [[(k, y) for k, y in zip(r["ks"], r["ys"]) if 1 < k < r["nc"]] for r in f1]
     eq(signs([lin_slope([k for k, _ in p], [y for _, y in p]) for p in inner if len(p) >= 3]), sg["focal_1_interior"], "signs.interior")
 
@@ -386,6 +399,8 @@ def main() -> None:
     eq(len(mixed), one["pairs_focal_1_and_0"], "one_coda.pairs")
     eq(signs([a["mad"] - b["mad"] for a, b in mixed]), one["mad_focal_1_minus_0"], "one_coda.mad")
     eq(signs([a["cv"] - b["cv"] for a, b in mixed]), one["cv_focal_1_minus_0"], "one_coda.cv")
+    by_day = {d: signs([a["mad"] - b["mad"] for a, b in mixed if a["date"] == d]) for d in {a["date"] for a, _ in mixed}}
+    eq(by_day, one["mad_by_date"], "one_coda.mad_by_date")
 
     # 6. Verdicts again, from the stored p-values and intervals
     def off0(pair: list[float]) -> bool:

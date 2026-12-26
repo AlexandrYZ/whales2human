@@ -36,6 +36,7 @@ In 2b the MAD of `Focal` = 0 is 2.0 times as large by the median (0.0167 against
 | Without the first and last click | 662 | 439 | 268 |
 
 - **One test:** we put the IPIs inside each coda in random order 999 times. A difference as large as 801 against 514 never came up (p = 0.001). On 11 of 14 dates more codas fall than rise.
+- **It is not specific to codas labelled as the wearer.** With `Focal` = 0 too, more codas fall (1,218) than rise (1,061), and 57 have no slope. Only their mean slope is null (p = 0.121).
 - **It is very small.** The median of last minus first is -0.0083 ms, as in T-295. That is one step of the table, which gives most IPIs in steps of 1/120 ms.
 - **Why the planned test was mixed.** It used the mean slope, and a few clicks far from the rest move it. Without the 342 clicks that lie 0.05 ms or more from the median of their coda, the slope is -0.0012 ms per click with every date alike (95% -0.0021 to -0.0005, p = 0.001). That is clearly below zero and also below the 0.002 that the plan asked for. So this page and T-295 agree.
 - **Withdrawn:** our first version said that the slope "reverses sign" without the first and last click (mean +0.0031, p = 0.323) and that this speaks against a drift. It does not. Among those clicks too, more codas fall than rise.
