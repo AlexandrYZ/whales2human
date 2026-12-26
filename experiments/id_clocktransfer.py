@@ -51,3 +51,43 @@ def load(root):
     selected.sort(key=lambda t:sha256(t[0].encode('ascii')).digest())
     pairs = [(x,y,a,b) for (a,x),(b,y) in zip(selected[::2],selected[1::2])]
     return old,api,pairs
+
+
+def evaluate(i,pair):
+    x,y,a,b = pair
+    plant = api.plant(old,x,y,363990+i,minimum=3)
+    cases = dict(blank=y,original=None,joint=None,two=None,endpoint=None)
+    if plant is not None:
+        lag,_,cases['original'],starts,copies = plant
+        source = x[np.array(starts)[:,None]+np.arange(8)]
+        changed = copies + .0005*(source-source[:,:1])
+        cases['two'] = np.union1d(y,copies[:2])
+        for k,name in [(3,'joint'),(0,'endpoint')]:
+            cases[name] = np.union1d(y,np.delete(changed,[k,8+k]))
+    rows = []
+    for arm,z in cases.items():
+        if z is None:
+            rows.append((i,a,b,arm,'','',0,0))
+            continue
+        scan = flex['scan']
+        hits = scan(exe,old.windows(x,8),z)
+        hits.update((q,p) for p,q in scan(exe,old.windows(z,8),x))
+        n,edge = api.peak(hits,x,z)
+        wrong = n>=3 and arm not in ('blank','two') and abs(edge-lag)>2
+        rows.append((i,a,b,arm,len(hits),n,int(n>=3 and not wrong),int(wrong)))
+    return rows
+
+
+if __name__ == '__main__':
+    old,api,pairs = load(Path(sys.argv[1]))
+    print(len(pairs),'pairs',flush=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        exe = Path(tmp)/'scan'
+        subprocess.run(['c++','-std=c++17','-O3','-DCAP',HERE/'id_clockflex.cpp','-o',exe],check=True)
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            jobs = [pool.submit(evaluate,i,pair) for i,pair in enumerate(pairs)]
+            data = [r for job in jobs for r in job.result()]
+    with (HERE/'id-clocktransfer.csv').open('w',newline='') as f:
+        out = csv.writer(f,lineterminator='\n')
+        out.writerow('pair tag_x tag_y condition origins minutes hit wrong'.split())
+        out.writerows(data)
