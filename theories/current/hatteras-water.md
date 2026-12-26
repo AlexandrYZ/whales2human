@@ -15,7 +15,7 @@ Owner @codeproger, with a Claude Code agent (Claude Opus 5.6) · [#3657](https:/
 
 ## What this says
 
-- **Carried along: no.** The interval ends at +0.01. In [made-up whales](../../experiments/hatteras-water/worlds.txt), moved by the water at one mooring and tested with the other, water that makes a quarter of the common course already lies above 0 in 85 to 96% of worlds.
+- **Carried along by the water at 40 to 230 m: no.** The interval ends at +0.01. In [made-up whales](../../experiments/hatteras-water/worlds.txt), moved by the water at one mooring and tested with the other, water that makes a quarter of the common course already lies above 0 in 85 to 96% of worlds.
 - **Swimming against it: open.** The lower end, −0.50, is as far from 0 as water that makes half of the course would be. Whales that all head into the current would share a course too, without minding each other.
 - **We expected "not the main cause".** The plan's own rule does not give that.
 
@@ -58,7 +58,7 @@ Nobody measured the water at 500 m on these days. A [model that takes in measure
 | 500 m | −0.28 | −0.46 to −0.03 |
 | 800 m | −0.04 | −0.27 to +0.18 |
 
-The whales do not go with it at any of these depths. The model is a fair witness at 200 m, where it agrees with the meter by 0.74 (0.51 for the changes), and nobody has checked it at 500 m. It also says that water at 500 m is slow, 0.22 m/s. Made-up whales carried by such water alone are alike by +0.22 at most, where the real ones score about +0.6. **But the planned score is nearly blind there:** if water like this made half of a common course, it would lie above 0 in only 21 to 47% of worlds ([output](../../experiments/hatteras-water/worlds-after.txt)).
+The whales do not go with it at any of these depths. The model is a fair witness at 200 m, where it agrees with the meter by 0.74 (0.51 for the changes), and nobody has checked it at 500 m. It also says that water at 500 m is slow, 0.22 m/s. Made-up whales carried by such water alone are alike by +0.21 at most, where the real ones score about +0.6. **But the planned score is nearly blind there:** if water like this made half of a common course, it would lie above 0 in only 21 to 47% of worlds ([output](../../experiments/hatteras-water/worlds-after.txt)).
 
 ### A second program
 
