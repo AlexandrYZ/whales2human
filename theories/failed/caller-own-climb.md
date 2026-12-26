@@ -1,7 +1,7 @@
 # A deep whale's own coda did not improve a 30 s forecast of its change in vertical speed (caller-own-climb)
 
 **Status: failed, not held.** Stage 3 (Caller), check "held" not passed. Owner @aklto with Claude Code.
-Track `[NEW]` until a PR number exists.
+Track T-3270.
 
 When a tagged sperm whale at least 20 m deep has just started a coda of its own, the change of its
 vertical velocity over the next 30 s was **not** forecast better than from its own prior vertical speeds,
