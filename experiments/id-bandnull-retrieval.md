@@ -33,3 +33,7 @@ Use Python 3.11 with the two original Git objects linked in the PRs, the [#2222 
 python3 -IB experiments/id_bandnull_retrieval.py /path/to/inputs
 git diff --exit-code -- experiments/id-bandnull-retrieval-*.csv
 ```
+
+## Independent coverage
+
+[Catalogue overlap](id-bandnull-makers.md) · No measured excerpt contains a listed #3170 click by nominal UTC. Shared recorder-days do not validate the source.

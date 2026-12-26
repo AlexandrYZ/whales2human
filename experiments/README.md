@@ -255,7 +255,7 @@ Expect at most 53 links after reassignment at 40 m, 15 m/s and 4 ms, and 137/192
 
 ## T-2246 after the ADEON recording audit
 
-[Results and replay](id-bandnull-lagrival.md) · [Plan](id-bandnull-lagrival-plan.md) · [T-2225 and T-2227 retrieval](id-bandnull-retrieval.md)
+[Results and replay](id-bandnull-lagrival.md) · [Plan](id-bandnull-lagrival-plan.md) · [T-2225 and T-2227 retrieval](id-bandnull-retrieval.md) · [Catalogue overlap](id-bandnull-makers.md)
 
 ## T-2557 · Late arrivals on two tags
 
