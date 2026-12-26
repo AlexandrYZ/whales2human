@@ -1,6 +1,6 @@
-# [NEW] · W01 against a frozen stopping model on the birth encounter
+# T-3261 · W01 against a frozen stopping model on the birth encounter
 
-T-PR pending · parent [W01](../../discoveries/closing.md), settled check · @aklto with Claude Code (Claude Opus 5.5) · 23 December 2026 · a held-out test of two frozen models on a collection neither had seen (the S05 W01 summary counts were already published)
+T-3261 · parent [W01](../../discoveries/closing.md), settled check · @aklto with Claude Code (Claude Opus 5.5) · 23 December 2026 · a held-out test of two frozen models on a collection neither had seen (the S05 W01 summary counts were already published)
 
 [Plan](../../experiments/w01-birth-rival-plan.md) (committed before any fit on S05) · [Scorer](../../experiments/w01_birth_rival.py) · [Separately written recount](../../experiments/w01_birth_rival_check.py) · [Post hoc diagnostics](../../experiments/w01_birth_rival_diag.py) · [Second-review checks](../../experiments/w01_birth_rival_review2.py) ([output](../../experiments/w01-birth-rival-review2-output.txt)) · [Replay](../../experiments/README.md#w01-against-a-frozen-stopping-model-on-the-birth-encounter)
 
