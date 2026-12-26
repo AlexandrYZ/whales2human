@@ -43630,6 +43630,8 @@ Expect `strict: minutes with >=2 simultaneous trains 0/23; of those beating shuf
 
 ## T-1280 · Repeat dose
 
+[Order audit, #3155](repeat-order/README.md) · [Plan](repeat-order/plan.md) · [Counts](repeat-order/output.txt). Run `python3 -I experiments/repeat-order/audit.py "$CSV"` with the same S19A file. Of 893 returns, B's previous call finished before both cues in 62.
+
 [T-1280](../theories/failed/repeat-dose.md) follows its [frozen plan](repeat-dose-plan.md). Input: Assayag et al.'s
 table ([S19A](../SOURCES.md#s19a-retagged-deployment)) at `$D/S14/`; the scorer checks its SHA-256. It uses the
 standard library and `exchange_core.py`. The recount needs NumPy (tested with Python 3.13.18, NumPy 2.5.3).
