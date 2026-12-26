@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""Independent stdlib verification for experiments/pacific-character-displacement/results.json.
+"""Second implementation, checking experiments/pacific-character-displacement/results.json.
 
-Zero imports from score.py. Independently reads raw S02 pacific_coda_data.csv,
+Written by the same agent as score.py, with the same seed and the same tie rule. It shows that
+the numbers can be repeated. It is not an outside review of the method.
+
+Zero imports from score.py. Reads raw S02 pacific_coda_data.csv,
 verifies SHA-256, hygiene counts, primary metrics & breakdowns, within-clan
 loc-label permutation tests, (clan, loc)-stratified bootstrap CIs,
 year-difference-matched sensitivity, GAL-excluded sensitivity, shared
@@ -24,7 +27,6 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 EXPECTED_SHA = "96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf"
-DEFAULT_S02 = str(Path.home() / "whales2human-inputs" / "S02" / "pacific_coda_data.csv")
 INVALID_STR = {"", "#N/A", "NA", "UNK"}
 SEED = 20261226
 N_DRAWS = 999
@@ -576,8 +578,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--s02",
-        default=os.environ.get("S02_CSV", DEFAULT_S02),
-        help="Path to S02 pacific_coda_data.csv.",
+        default=os.environ.get("S02_CSV", ""),
+        help="Path to S02 pacific_coda_data.csv (or set S02_CSV env var).",
     )
     parser.add_argument(
         "--results",
@@ -585,6 +587,9 @@ def main() -> int:
         help="Path to results.json.",
     )
     args = parser.parse_args()
+    if not args.s02:
+        print("ERROR: provide --s02 /path/to/pacific_coda_data.csv or set S02_CSV", file=sys.stderr)
+        return 2
 
     s02_path = Path(args.s02)
     res_path = Path(args.results)
@@ -718,7 +723,7 @@ def main() -> int:
     assert_close("verdict.primary_rhythm_p", p_r, res["verdict"]["primary_rhythm_p"])
 
     print(
-        "PASS: independent check matches results.json exactly "
+        "PASS: second implementation matches results.json exactly "
         f"(eligible={hygiene['eligible_codas']}, strata={len(prim_per_s)}, "
         f"primary delta_tempo={prim_dt:+.5f} p={p_t:.3f}, "
         f"delta_rhythm={prim_dr:+.5f} p={p_r:.3f}, verdict={exp_verdict})"

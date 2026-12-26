@@ -572,28 +572,26 @@ def run_bootstrap_ci(
 
     for _ in range(n_draws):
         # Resample grpvar instances within each (clan, loc)
-        by_cls: dict[object, list[tuple[int, dict]]] = defaultdict(list)
-        inst_id = 0
+        by_cls: dict[object, list[dict]] = defaultdict(list)
         for key in cl_loc_keys:
             gs = by_cl_loc[key]
             drawn = rng.choices(gs, k=len(gs))
             for g in drawn:
                 for cell in g_cells[g]:
-                    by_cls[cell["class"]].append((inst_id, cell))
-                inst_id += 1
+                    by_cls[cell["class"]].append(cell)
 
         strata_sums: dict[tuple[str, str, object], list[float]] = {}
         # Accumulate [sym_t, sym_r, sym_n, allo_t, allo_r, allo_n]
         for cls, items in by_cls.items():
             n = len(items)
             for i in range(n):
-                _, c1 = items[i]
+                c1 = items[i]
                 cl1 = c1["clan"]
                 l1 = c1["loc"]
                 t1 = c1["tempo"]
                 r1 = c1["rel_vec"]
                 for j in range(i + 1, n):
-                    _, c2 = items[j]
+                    c2 = items[j]
                     cl2 = c2["clan"]
                     if cl1 == cl2:
                         continue
@@ -707,18 +705,12 @@ def run_shared_coda_type_guard(rows: list[dict], grpvar_info: dict[str, dict]) -
         ct_clans[r["coda_type"]][r["clan"]] += 1
 
     kept_types: list[str] = []
-    type_meta: dict[str, dict] = {}
     for ct, cnt in sorted(ct_clans.items()):
         total = sum(cnt.values())
         qual_clans = [c for c, n in cnt.items() if n >= MIN_SHARED_CLAN_CODAS]
         max_share = max(cnt.values()) / total
         if len(qual_clans) >= MIN_SHARED_CLANS and max_share <= MAX_SHARED_CLAN_SHARE:
             kept_types.append(ct)
-            type_meta[ct] = {
-                "total_codas": total,
-                "n_clans_ge5": len(qual_clans),
-                "max_clan_share": max_share,
-            }
 
     kept_set = set(kept_types)
     shared_rows = [r for r in valid_rows if r["coda_type"] in kept_set]
