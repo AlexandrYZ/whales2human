@@ -18,6 +18,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-3657 · Does the water carry the hunting whales at Cape Hatteras?](hatteras-water.md) · @codeproger · [#3657](https://github.com/DenisSergeevitch/whales2human/pull/3657). Not along with it: −0.27 (−0.50 to +0.01) beside water measured at the same hours. Undecided by the rule of the plan, because they may head into it. Test that on other whales near a current meter.
+
 [T-3326 · Can two clicks arriving together look like a pause?](ble-missing-middle.md) Shortening peak spacing found both directions in 13/24 close pairs, up from one. With known midpoints and flanks a four-channel check flagged 84–99% of controlled overlaps on two test deployments. The natural gap test lacked six matches. Try fresh simultaneous recorders. [Would a returning echo fit?](../../experiments/ble-missing-middle/echoes.md) Five unique pairs changed order, conditional on their track assignments. [One close pair off Mauritius](../../experiments/ble-missing-middle/isolated.md) shows why the choice of peak matters.
 
 [T-3368 · Choosing a hunting depth by pace](pace-depth-choice.md) saved 0.375 m against pooling. Choosing the deeper track did better. Test new tagged trios in which the faster train is shallower.

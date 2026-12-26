@@ -61060,3 +61060,19 @@ python3 -I experiments/hear-who-copies/drift_check.py "$D/S429C/clall.txt"      
 
 Expected: shared blocks 14 (090a/b) and 12 (119a/b), 0 on 078a/c and 078b/c; 446 and 471 shared clicks; 0 decided; `OVERALL: insufficient`. Since 26 December 2026 the saved `output.txt` and `output-e2.txt` leave out the block rows, which locate clicks and which `score.py` prints. From `second_review.py`: 180 and 111 covered blocks before the 078c clock break, `at least 917 of 75007 = 1.22%`, and 0 of 458 blocks at 50 m or more by the chain screen. `second_review.py` takes about a minute, the others a few seconds.
 
+## Water at Cape Hatteras
+
+[Page](../theories/current/hatteras-water.md) · [plan](hatteras-water/plan.md). Whether the current makes the shared course of hunting whales. From tables, no sound, Python 3.11 with numpy, each under a minute:
+
+```sh
+cd experiments/hatteras-water
+python3 water.py count          # count.txt
+python3 water.py sources        # sources.txt
+python3 water.py worlds 200     # worlds.txt, made-up whales
+python3 water.py score          # score.txt, the planned score
+python3 water.py looks WORK     # looks.txt, no vote. WORK holds the model, leave it out if you have none
+python3 after.py                # after.txt, made after the score
+python3 recount.py ../.. looks  # recount.txt, second program
+```
+
+Expect −0.272 (−0.504 to +0.012) and `UNDECIDED`. The tables of the water come from `python3 fetch.py mooring adcp.zip` ([S3657A](../SOURCES.md#s3657a-peach-moorings-off-cape-hatteras), needs scipy) and `python3 fetch.py radar` ([S3657B](../SOURCES.md#s3657b-maracoos-surface-currents), needs netCDF4). The lines of the model need `python3 fetch.py model WORK` ([S3657C](../SOURCES.md#s3657c-doppio-ocean-model), an hour) and `python3 water.py looks WORK`. Its values are not in the repository, because the server states no licence. [`sources-after.txt`](hatteras-water/sources-after.txt) and [`worlds-after.txt`](hatteras-water/worlds-after.txt) are `sources WORK` and the lines of the model from `worlds 200 WORK`.

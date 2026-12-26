@@ -70,3 +70,11 @@ All in [looks.py](looks.py), written before the score: the other water sources a
 - **Listening.** If the water is out, one rival is gone. Food that moves, an old agreement and whales that mind each other remain.
 
 Whatever comes out is published.
+
+## Added after the score, 27 December 2026
+
+The text above is as it was before the score.
+
+- **The numbers of the model** in "Deep water" came from the first 48 days that had been fetched. With all 133 days of whales the flow at 500 m is 0.22 m/s, its agreement with A6 is 0.46, and that of the model with A6 at 200 m is 0.74 ([output](sources-after.txt)).
+- **Water of the model at 500 m as the mover** was tried only after the score ([output](worlds-after.txt)). The planned score would seldom see it.
+- **The limits lie around 0,** but the usual flow alone gives these whales −0.15. The writer of the [second program](recount.py) found this.
