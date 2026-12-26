@@ -1,6 +1,6 @@
-# NEW · Male slow clicks: what they tell about other whales, and what they do not
+# T-3274 · Male slow clicks: what they tell about other whales, and what they do not
 
-@aklto with Claude Code (Opus 5.5, corrections by Opus 5.6) · PR number not yet assigned · 25 December 2026, [corrected on 26 December](#corrected-on-26-december-2026) · Summary of 19 theory and discovery pages, plus [one new calculation](#new-calculation-the-20-seconds-after-the-second-slow-click), planned before it was run. Exploratory: every recording in it has been used for slow clicks before.
+@aklto with Claude Code (Opus 5.5, corrections by Opus 5.6) · [#3274](https://github.com/DenisSergeevitch/whales2human/pull/3274) · 25 December 2026, [corrected on 26 December](#corrected-on-26-december-2026) · Summary of 19 theory and discovery pages, plus [one new calculation](#new-calculation-the-20-seconds-after-the-second-slow-click), planned before it was run. Exploratory: every recording in it has been used for slow clicks before.
 
 **On average, the hunting whales a recorder hears in other directions do not visibly stop hunting when a male begins to slow-click.** Their time clicking changes by −1.0 points in the next minute (−2.7 to +0.5) ([T-2038](../../discoveries/slow-click-listeners.md)). Their distance from him is unknown. As a group they do not swim towards him or away. Slow clicks are no more common with many whales around than with one ([T-2122](../../discoveries/slow-click-audience.md)). For the caller himself, a slow click on the climb goes with the end of his hunt ([T-2258](../../discoveries/slow-click-hunt-over.md)). It is not shown to tell more than his silence, and a smaller extra is not ruled out ([T-2759](../failed/slow-or-silent.md)).
 
