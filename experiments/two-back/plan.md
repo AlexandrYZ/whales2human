@@ -87,7 +87,7 @@ Closest result: same-call-again (S19A, 14 dates). Shared encounters: the S19A de
 ## Commands (to be filled with exact output after the run)
 
 ```sh
-D=/path/to/data   # folder with S01/, S04/ and S24G/
+D=~/whales-data
 python3 -I experiments/two-back/run.py --retag "$D/S01/retag.csv" --may "$D/S04" --gero "$D/S24G/gero2016_identity_cues_ici.xlsx"
 python3 -I experiments/two-back/check.py "$D/S01/retag.csv" "$D/S04"
 ```
@@ -106,5 +106,5 @@ python3 -I experiments/two-back/check.py "$D/S01/retag.csv" "$D/S04"
 - *Departure.* The plan screens all sw140a and sw140b launch files. `run.py` and `check.py` screened the nine scored ones. The full screen in `recheck.py` flags no row.
 - *Checksums.* The shortened values in the data table are mistyped. The files and `run.py` have `17b37605…9856` and `832718e7…d6bc`.
 - *Wording.* "The lane" above means the list of open questions this study was picked from. Its three named rivals are repeat-last, repertoire and time since the last coda.
-- *Edit.* The line that sets `D` named a local folder and now shows a placeholder. The scorer was first committed together with its output.
+- *Commit order.* The scorer was first committed together with its output.
 - *Post hoc files.* `recheck.py` and its separate recount `recheck_check.py`.
