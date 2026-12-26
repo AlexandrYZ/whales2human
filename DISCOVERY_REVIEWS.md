@@ -8,6 +8,8 @@
 
 2026-12-25 · @crimeacs · [#3120](https://github.com/DenisSergeevitch/whales2human/pull/3120), replaces [#3036](https://github.com/DenisSergeevitch/whales2human/pull/3036) · No discovery changed and the progress bar is unchanged. [Table of calls off Dominica labelled as diving or not](experiments/dive-call-labels/README.md), from recordings already behind [W02](discoveries/dive.md) and [T-1947](theories/current/way-down.md).
 
+2026-12-27 @TeaOwl [#3661](https://github.com/DenisSergeevitch/whales2human/pull/3661) No discovery changed. [Hawaii delay search](experiments/hawaii-aperture/) still gives no July forecast.
+
 2026-12-26 · @SeiOkami · [#3219](https://github.com/DenisSergeevitch/whales2human/pull/3219) · No discovery changed. [T-3219](theories/current/galapagos-photo-unit-transport.md) found two comparable target days on reused Galápagos records, both using the same donor pair. The photo-ID transfer comparison fell short of its coverage floor. The progress bar is unchanged.
 
 2026-12-26 · @SeiOkami · [#3220](https://github.com/DenisSergeevitch/whales2human/pull/3220) · No discovery changed. [T-3220](theories/failed/paired-buzz-first-stroke-drop.md) raised loss from 1.444564 to 1.446102 nats on 184 forecasts from two reused pairs, with eight forecasts containing two distinguishably ordered drops. The same-record repair sensitivity does not settle listener timing.

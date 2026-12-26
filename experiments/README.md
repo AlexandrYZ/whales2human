@@ -16824,6 +16824,8 @@ assignment gives 47 scores and 104.41 vs 87.77 ms.
 
 ## Hawaii pace
 
+[Paired 25 and 28 ms search audit](hawaii-aperture/) on the same six minutes.
+
 [Plan](hawaii-pace-plan.md) and [report](../theories/current/hawaii-pace.md).
 Use Python 3.11+ (tested 3.14.7), NumPy 2.4.6 and SoundFile 0.14.0
 (libsndfile 1.2.2). In Bash, with these dependencies installed, download
