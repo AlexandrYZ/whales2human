@@ -60981,3 +60981,30 @@ python3 -I experiments/hear-who-copies/drift_check.py "$D/S429C/clall.txt"      
 
 Expected: shared blocks 14 (090a/b) and 12 (119a/b), 0 on 078a/c and 078b/c; 446 and 471 shared clicks; 0 decided; `OVERALL: insufficient`. Since 26 December 2026 the saved `output.txt` and `output-e2.txt` leave out the block rows, which locate clicks and which `score.py` prints. From `second_review.py`: 180 and 111 covered blocks before the 078c clock break, `at least 917 of 75007 = 1.22%`, and 0 of 458 blocks at 50 m or more by the chain screen. `second_review.py` takes about a minute, the others a few seconds.
 
+
+## One call at a time
+
+[Plan](call-influence/plan.md) · [Results](../theories/failed/call-influence.md) · [Tables](call-influence/results/)
+
+From the repository root, use Python 3.13, NumPy and SciPy. D contains
+the [paired swing files](#paired-swing), the S19A CSV and six S06 v2
+prh10 MAT files for 078a/c, 090a/b and 091a/b in one external directory.
+Use a separate checkout of [the parent revision](https://github.com/loglapa/whales2human/commit/82903f2430d199c79752d89995fdff2a50acb379)
+to retain the original code and comparison tables. The script checks
+the five Python file hashes before loading. Use a fresh temporary output
+directory and keep it outside the repository.
+
+```sh
+git fetch https://github.com/loglapa/whales2human.git 82903f2430d199c79752d89995fdff2a50acb379
+git worktree add --detach ../rowreset-parent 82903f2430d199c79752d89995fdff2a50acb379
+A=experiments/call-influence
+python3 -I "$A/audit.py" ../rowreset-parent/experiments/paired_rowreset.py "$D" ../influence-output
+python3 -I "$A/test_audit.py" ../influence-output
+diff -ru "$A/results" ../influence-output
+```
+
+Expect 68 cases, 112 pairs, 86 distinct sets, no unavailable deletions,
+471 supported survivors of both checks and three passing tests. The tables
+give gains in metres. fixed_n and refit_n count pairs yielding a gain
+≤1e−10 m even for forecasts already nonpositive. Pair names are S19A
+CSV line numbers on A and B. The diagnostic includes a full-panel row.
