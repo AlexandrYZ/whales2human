@@ -5688,6 +5688,12 @@ The [newborn contact](#newborn-contact) and [call endings](#call-endings) reader
 
 To run the offline tests with synthetic inputs, use `python3 -I experiments/test_inputs.py`.
 
+### Checking readers after the release manifest change
+
+**T-54 replay plan, 26 December 2026.** [#54](https://github.com/DenisSergeevitch/whales2human/pull/54) removed `closing.HASHES`. The [review of #201](https://github.com/DenisSergeevitch/whales2human/pull/201#pullrequestreview-6453638892) and the [follow-up in #2244](https://github.com/DenisSergeevitch/whales2human/pull/2244#issuecomment-8006567863) identified five programs that still used it. Both repairs are already on main. Can we catch that failure at the command line?
+
+Check the Pacific input to `w01_clan_ceiling`, both inputs to `galapagos_cross_era`, `galapagos_clan_mixture` and `s03_misfit_diagnosis`, and the CSV input to `birth_layers`. Each command must run with renamed copies of the pinned [S02](../SOURCES.md#s02-pacific-codas), [S03](../SOURCES.md#s03-galapagos-codas) or [S05](../SOURCES.md#s05-birth-encounter) files. Replace one input at a time with invalid UTF-8. Require a checksum error for that source before parsing. An import error, missing attribute, decoding error or silent success fails the check. Compare with the pre-repair readers. This tests file handling on reused inputs and makes no new prediction about whales.
+
 ## T-1891 · Does an outside opening forecast movement along a single axis?
 
 [Result and input versions](../theories/failed/motion-axis.md) · [Plan](motion-axis/plan.md) · [Analysis](motion-axis/run.py) · [Check](motion-axis/check.py)
