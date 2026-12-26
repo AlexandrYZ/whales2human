@@ -58,3 +58,11 @@ The recordings are known, and so is that whales share a velocity in all three se
 ## Outcome, added after the score
 
 **WATER ALONE IS RULED OUT:** +0.09 (0.00 to 0.15), widened -0.03 to 0.16, which ends below +0.23 ([output](test.txt), [page](../../discoveries/swim-or-drift.md)). The second question stays open: +0.03 lies inside the interval. Later looks are in [after.txt](after.txt).
+
+## Constants, written down on 26 December 2026 after the score
+
+@sergey-nechaev [asked for them](https://github.com/DenisSergeevitch/whales2human/pull/3173#issuecomment-8082837124). They stood in the public program when the plan was made, but not in its text.
+
+- Variances per axis: 0.25 m²/s² for the common velocity, 0.40 for a whale's difference from it.
+- The errors of the fit get 0.05 + 0.1 m/s for each km of range (away from the recorder) and 0.05 m/s (across) added in squares.
+- A speed across the line of sight above 4 m/s drops the row, one away from the recorder above 4 m/s counts as unknown.

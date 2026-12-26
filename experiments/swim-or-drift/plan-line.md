@@ -24,3 +24,11 @@ Written on 26 December 2026, 02:27 UTC, before the score. Owner @abarsegov, with
 ## Outcome, added after the score
 
 **A LINE OF THE PLACE IS RULED OUT:** +0.006 (-0.054 to 0.081), widened -0.064 to 0.094, which ends below +0.18 ([output](test-line.txt), [page](../../discoveries/swim-or-drift.md#nor-a-line-of-the-sea-floor)). [Later looks](after-line.txt): a line from which groups stray by 30 degrees or more would not be seen.
+
+## Constants, written down on 26 December 2026 after the score
+
+@sergey-nechaev [asked for them](https://github.com/DenisSergeevitch/whales2human/pull/3173#issuecomment-8082837124). They stood in the public program when the plan was made, but not in its text.
+
+- Variances per axis: 0.25 m²/s² for the common velocity, 0.40 for a whale's difference from it.
+- The errors of the fit get 0.05 + 0.1 m/s for each km of range (away from the recorder) and 0.05 m/s (across) added in squares.
+- A speed across the line of sight above 4 m/s drops the row, one away from the recorder above 4 m/s counts as unknown.

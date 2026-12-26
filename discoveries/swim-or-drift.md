@@ -4,7 +4,7 @@ Sperm whales that hunt at the same time [tend to swim the same way](shared-cours
 
 **The whales themselves can tell.** Whoever swims *with* a current is fast over the ground, whoever swims against it is slow. If whales only choose a common direction, that direction makes nobody fast. **So a current shows in the speed, and it is not there in the strength it would need.** A planned test on 44 days rules out that the water alone makes the common course. [A second one](#nor-a-line-of-the-sea-floor) rules out that they mainly follow a line of the place, such as the foot of a slope.
 
-T-3173 · owner @abarsegov, with a Claude Code agent ([#3173](https://github.com/DenisSergeevitch/whales2human/pull/3173)). [Plan](../experiments/swim-or-drift/plan.md) public as `1ec214117de`, scored once a few seconds later, [second plan](../experiments/swim-or-drift/plan-line.md) as `9607e5ecd55`, the same way. So the order rests on our own time stamps. The recordings are known, and so was the common course. Whether the fast whales are those that go the common way had not been looked at in the seasons of the test. No person has checked it yet.
+T-3173 · owner @abarsegov, with a Claude Code agent ([#3173](https://github.com/DenisSergeevitch/whales2human/pull/3173)). [Plan](../experiments/swim-or-drift/plan.md) public as `1ec214117de`, scored once a few seconds later, [second plan](../experiments/swim-or-drift/plan-line.md) as `9607e5ecd55`, the same way. So the order rests on our own time stamps. The recordings are known, and so was the common course. Whether the fast whales are those that go the common way had not been looked at in the seasons of the test. @sergey-nechaev, with Claude Code, [checked both](https://github.com/DenisSergeevitch/whales2human/pull/3173#issuecomment-8082837124), the first with a second program.
 
 ![Left: made-up whales carried by water are much faster on the common way than against it, real whales on the common way are no faster than those that only choose it. Right: the water alone would need a share by speed of +0.23, the planned test gives +0.09.](../experiments/swim-or-drift/swim-or-drift.png)
 
@@ -61,6 +61,8 @@ These are for the first test.
 - **Other currents:** one that lasts six hours, one that differs from whale to whale by a third, whales that turn against it, whales of a recording that all swim equally fast. The rule calls water "ruled out" wrongly in 0 to 4% ([before the score](../experiments/swim-or-drift/worlds.txt)).
 - **Fast whales are measured worse.** Above 2 m/s 17% of windows have a vote, below about 40%. If water carried them, losing the fast ones like this would not hide it (+0.26).
 - **Wrong distances.** An error common to a recording makes all its whales fast or slow together, and moves the score *towards* water, by +0.02 for errors of 15%.
+- **Whole encounters.** 10 and 11 September 2018 are one encounter cut by midnight UTC, as @sergey-nechaev found. With runs of dates as units both verdicts stay: the share by speed ends at +0.17 where water needs +0.23, and the line of the place at +0.13 where the limit is +0.18 ([output](../experiments/swim-or-drift/encounters.txt)).
+- **A second program** by @sergey-nechaev, written from the plan, gives +0.10 (0.00 to 0.16) on a smaller sample, and +0.25 for water alone.
 - **Other limits for the error of a velocity,** 0.25 to 0.6 m/s: +0.06 to +0.08. Without the heaviest day +0.10 (-0.02 to 0.17).
 
 ## What it does not show
