@@ -17,15 +17,16 @@ def runs(days):
     return out
 
 
-for title, use in (("THE TEST", drift.TEST), ("all seasons, no test", drift.FIRST + drift.TEST)):
-    F = drift.load(use)
-    R = drift.rows(F)
-    u = runs([r[0][:3] + r[0][-8:] for r in R])
-    print(title)
-    drift.say("  share by speed, days as planned", R)
-    drift.say("  share by speed, runs of dates", [(u[r[0][:3] + r[0][-8:]], *r[1:]) for r in R])
-    W = line.whales(F)
-    u = runs([r[1] for r in W])
-    for name, Q in (("days as planned", W), ("runs of dates", [(r[0], u[r[1]], *r[2:]) for r in W])):
-        s, (lo, hi) = line.three(Q, 4000)[2]
-        print(f"  same line, 3 days apart or more, {name:18s} {s:+.3f} ({lo:+.3f} to {hi:+.3f}), widened", " to ".join(f"{x:+.3f}" for x in line.widened(Q, s, lo, hi)[:2]) + f", {len({r[1] for r in Q})} units", flush=True)
+if __name__ == "__main__":
+    for title, use in (("THE TEST", drift.TEST), ("all seasons, no test", drift.FIRST + drift.TEST)):
+        F = drift.load(use)
+        R = drift.rows(F)
+        u = runs([r[0][:3] + r[0][-8:] for r in R])
+        print(title)
+        drift.say("  share by speed, days as planned", R)
+        drift.say("  share by speed, runs of dates", [(u[r[0][:3] + r[0][-8:]], *r[1:]) for r in R])
+        W = line.whales(F)
+        u = runs([r[1] for r in W])
+        for name, Q in (("days as planned", W), ("runs of dates", [(r[0], u[r[1]], *r[2:]) for r in W])):
+            s, (lo, hi) = line.three(Q, 4000)[2]
+            print(f"  same line, 3 days apart or more, {name:18s} {s:+.3f} ({lo:+.3f} to {hi:+.3f}), widened", " to ".join(f"{x:+.3f}" for x in line.widened(Q, s, lo, hi)[:2]) + f", {len({r[1] for r in Q})} units", flush=True)

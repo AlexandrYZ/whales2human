@@ -57,7 +57,7 @@ The recordings are known, and so is that whales share a velocity in all three se
 
 ## Outcome, added after the score
 
-**WATER ALONE IS RULED OUT:** +0.09 (0.00 to 0.15), widened -0.03 to 0.16, which ends below +0.23 ([output](test.txt), [page](../../discoveries/swim-or-drift.md)). The second question stays open: +0.03 lies inside the interval. Later looks are in [after.txt](after.txt).
+**WATER ALONE IS RULED OUT:** +0.09 (0.00 to 0.15), widened -0.03 to 0.16, which ends below +0.23 ([output](test.txt), [page](../../discoveries/swim-or-drift.md)). The second question stays open: +0.03 lies inside the interval. Later looks are in [after.txt](after.txt). Without the days marked as other animals, asked for in review, it ends at 0.17, by runs of dates at 0.18 ([output](flagged.txt)). "Whales" in this plan are tracks, one whale in one recording.
 
 ## Constants, written down on 26 December 2026 after the score
 

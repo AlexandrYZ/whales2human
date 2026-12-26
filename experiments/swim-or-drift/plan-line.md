@@ -23,7 +23,7 @@ Written on 26 December 2026, 02:27 UTC, before the score. Owner @abarsegov, with
 
 ## Outcome, added after the score
 
-**A LINE OF THE PLACE IS RULED OUT:** +0.006 (-0.054 to 0.081), widened -0.064 to 0.094, which ends below +0.18 ([output](test-line.txt), [page](../../discoveries/swim-or-drift.md#nor-a-line-of-the-sea-floor)). [Later looks](after-line.txt): a line from which groups stray by 30 degrees or more would not be seen.
+**A LINE OF THE PLACE IS RULED OUT:** +0.006 (-0.054 to 0.081), widened -0.064 to 0.094, which ends below +0.18 ([output](test-line.txt), [page](../../discoveries/swim-or-drift.md#nor-a-line-of-the-sea-floor)). [Later looks](after-line.txt): a line from which groups stray by 30 degrees or more would not be seen. Without the days marked as other animals, asked for in review, it ends at 0.14, by runs of dates at 0.17 ([output](flagged.txt)). "Whales" in this plan are tracks, one whale in one recording.
 
 ## Constants, written down on 26 December 2026 after the score
 
