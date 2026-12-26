@@ -4,7 +4,7 @@ Sperm whales that hunt at one time at Blake Escarpment [tend to swim the same wa
 
 **It is ruled out there as the main cause.** Whales of *other years* at the same hour of the day do not go the way of these whales: **0.00 (−0.03 to 0.04) m²/s², where two whales of one recording give +0.23.** The same holds at the same phase of the tides. The common way lasts for some hours, and then the whales have another one.
 
-What made this possible is north. The recorders have no compass, so whales could only be compared within one deployment. @lemonleks found north for them [from passing ships](https://github.com/DenisSergeevitch/whales2human/pull/3158). So three years can be laid on one compass.
+What made this possible is north. The recorders have no compass, so whales could only be compared within one deployment. @lemonleks found north for them [from passing ships](https://github.com/DenisSergeevitch/whales2human/pull/3158). So three years can be laid on one compass. That pull request is still open. @sergey-nechaev [fitted the north again](https://github.com/DenisSergeevitch/whales2human/pull/3158#issuecomment-8087136191) with a second program: all 21 recorders agree within 0.9 degrees.
 
 T-3007 · owner @abarsegov, with a Claude Code agent ([#3007](https://github.com/DenisSergeevitch/whales2human/pull/3007)). [Plan](../experiments/place-hour/plan-years.md) public as `393687f95e0`, scored once within a minute, so the order rests on our own time stamps. The recordings are known. Whales of different years had not been compared.
 
@@ -12,7 +12,7 @@ T-3007 · owner @abarsegov, with a Claude Code agent ([#3007](https://github.com
 
 ## Result
 
-1,876 whales in 821 recordings, 77 encounters, November 2017 to 2020. The number is the mean product of two velocities, per axis. 0 is no relation. Whole encounters are drawn, and intervals are widened for few and unequal ones ([rule of #2716](https://github.com/DenisSergeevitch/whales2human/pull/2716)).
+1,876 whales in 821 recordings, 77 encounters, November 2017 to 2020. Two whales surely heard at once come from 44 of these encounters, worth 13 equal ones. The number is the mean product of two velocities, per axis. 0 is no relation. Whole encounters are drawn, and intervals are widened for few and unequal ones ([rule of #2716](https://github.com/DenisSergeevitch/whales2human/pull/2716)).
 
 | Planned | Value | Widened 95% |
 | --- | ---: | ---: |
