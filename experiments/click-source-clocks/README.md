@@ -1,6 +1,6 @@
 # Matching the call on two recorders
 
-26 December 2026 UTC · @EugenDeSavoyen with OpenAI Codex · [What failed](../../theories/failed/click-source-clocks.md) · [Search and missing fields](search.md) · [Parent T-3557](https://github.com/DenisSergeevitch/whales2human/pull/3557)
+26 December 2026 UTC · [T-3643](https://github.com/DenisSergeevitch/whales2human/pull/3643) · @EugenDeSavoyen with OpenAI Codex · [What failed](../../theories/failed/click-source-clocks.md) · [Search and missing fields](search.md) · [Parent T-3557](https://github.com/DenisSergeevitch/whales2human/pull/3557)
 
 **One question.** Can we use separately calibrated tag movement to pick the credited side of the same coda? With local arrival times on both tags the primary score was 45.19% against a 50% fixed-side comparison. The related timing tests show why a good match can still leave arrival order open. The direct test of the actual emitter has no qualifying encounter. This is a retrospective, exploratory reuse of Dominica recordings.
 
@@ -16,6 +16,7 @@ python3 -I "$X/test_method.py"
 python3 -I "$X/score.py" "$D"
 python3 -I "$X/challenge.py" "$D"
 python3 -I "$X/sensitivity.py" "$D"
+python3 -I "$X/overlap.py" "$D"
 python3 -I "$X/recount.py" "$D"
 python3 -I "$X/audio.py" "$D/S04"
 python3 -I "$X/audio_check.py" "$D/S04"
@@ -30,6 +31,7 @@ All analyses print to standard output. Run the primary script before the separat
 | Onset-only challenge, after primary | [Challenge](challenge.md) · `94dfd24aab` | [challenge.txt](challenge.txt). On 090 and 091, 317 agreements, one extra prediction and nine misses. At ±5 ms no stable earlier side on 116 credited calls. |
 | Separate audio challenge, after scores on the earlier dates | [Audio plan](audio-plan.md) · `14c16f371e` | [audio.txt](audio.txt). Only 4/16 held-out lags predicted within 10 ms. [Direct histogram check](audio_check.txt). |
 | Dependence on calibration, after seeing the other results | [Sensitivity](sensitivity.md) · `777b350d87` | [sensitivity.txt](sensitivity.txt). The fit survives moving bin edges on 090 and 091. Neither date passes whole-episode deletion. [Second calculation](recount.txt). |
+| Overlap with earlier named examples, after opening the draft | [Overlap rule](overlap.md) · `76ed07deac` | [overlap.txt](overlap.txt). The earlier study shared 28/141 movement cases. Removing them leaves 64/113 pooled and 51.81% balanced on two dates. [Recount by local onset](recount.txt). |
 
 The revisions preserve the order of decisions. The extra checks use the same material and did not revise the primary gates. A new search for the emitter would need the [missing data](search.md#search-coverage-and-limits) before scoring. No listener action or time horizon was tested.
 
@@ -64,6 +66,7 @@ The 288 timing calls (1,507 positions) comprise 74 on 119, five on 078, 153 on 0
 - Ellen Jacobs and colleagues supplied [S06 v2](../../SOURCES.md#s06-depth-and-posture), CC BY 4.0. Use the nine original 10 Hz A and M files under `S06/`. The additional inventory check on 133b used the [behaviour labels digest](../behaviour-labels/inputs.sha256) for `sw16_133bprh13.mat` and found 12.5 Hz. It is unnecessary for scoring. Tiago A. Marques's [S429C supplement](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) links `clall.txt` in D. Credit the original tag teams. No separate licence found for the click file.
 - [S1821W](../../SOURCES.md#s1821w-wear-estimates) by @yesetsissenov supplies estimated wear limits. [S3092L](../../SOURCES.md#s3092l-cross-tag-links) by @lemonleks with Claude Code gives the cross-tag links. See [known faults](../../tools/known-faults.md) and [the exact timing repair](method.md#material-already-seen). Only between-recorder comparisons restore the 11.23 s break on 091a. Attachment, range and local sensor delays remain uncertain.
 - For [S04](../../SOURCES.md#s04-may-recordings), credit Guy Gubnitsky, Yaly Mevorach, Gero, David F. Gruber and Roee Diamant, including Mevorach for CETI collection and manual annotation, Gero for field work and Gubnitsky for processing. Use [the eight relevant hashes](../sensor-shape.sha256) for sw140a_Coda_15, sw140a_Coda_16, sw140b_Coda_19 and sw140b_Coda_21, each .xls and .flac in `S04/`. The article's licence does not establish terms for the external folders.
+- [overlap.py](overlap.py) uses the printed IDs transcribed by @gulldan with OpenAI Codex for [T-2648](../click-imprint/illustration.md) from [S293P](../../SOURCES.md#s293p-paired-click-spectra) by Gašper Beguš, Ronald L. Sprouse, Andrej Leban, Miles Silva and Shane Gero. See [the methods and release](search.md#what-was-accessible). We checked the list against [the earlier script](../click-imprint/illustration.py) at `5163648c04` (SHA-256 `1c7ed5729cb31b3c06158c119b5edd458b64c8139868a4b46a6dcecff6632c31` with LF). No figure, spectra or new names supplied.
 - See the [source review](search.md) for the other teams, including Cláudia Oliveira's [S300Z](../../SOURCES.md#s300z-azores-overlap-and-short-depth-bins) plots. All raw data, tracks, publications and worksheets stay outside Git. Only original analysis, small derived summaries, checksums and public links are included.
 
 @EugenDeSavoyen is accountable for this contribution. OpenAI Codex searched the archives, designed and implemented the tests, wrote the reports and rechecked the results with separate algorithms. This is a second calculation by the same agent. Independent scientific review remains open.

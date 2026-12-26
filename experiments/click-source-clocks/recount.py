@@ -341,6 +341,24 @@ def learn(x, blocks):
 
 def test_motion(root, long, used):
     score = {}
+    # Independent exclusion by the named end of the earlier examples, joined
+    # by local onset rather than pair indices. Check the counts in overlap.py.
+    printed = {
+        *range(7059, 7070),
+        7380,
+        7381,
+        7382,
+        7384,
+        *range(7655, 7661),
+        *range(8546, 8561),
+        *range(8566, 8572),
+        *range(8624, 8627),
+    }
+    ids = defaultdict(set)
+    for r in read(root / "retagged.csv").values():
+        ids[local(r), float(r["TsTo"])].add(int(r["codaNUM2018"] or -1))
+    rest = defaultdict(lambda: [[], []])
+    repeated = []
     for k in LIMIT:
         path = next((root / "S06").glob(f"sw??_{k}prh10.mat"))
         x = loadmat(path, variable_names=["A"])["A"].astype(float)
@@ -362,6 +380,11 @@ def test_motion(root, long, used):
 
             gap = (score[a](patterns(x, 0)) - score[b](patterns(y, 1))) * (1 - 2 * side)
             results[side].append(np.where(abs(gap) <= 1e-10, 0.5, gap > 0))
+            u, v = ids[a, x[0]], ids[b, y[0]]
+            if len(u) != 1 or len(v) != 1:
+                raise ValueError("ambiguous time join")
+            bucket = repeated if (u | v) & printed else rest[a, b][side]
+            bucket.append(results[side][-1])
         if not any(results):
             continue
         v = np.vstack([rows_by_side for rows_by_side in results if rows_by_side])
@@ -378,6 +401,15 @@ def test_motion(root, long, used):
             dates.append(np.mean([np.mean(z, axis=0) for z in results], axis=0))
     print("pooled", *total.astype(int))
     print("balanced", *(f"{q:.4f}" for q in np.mean(dates, axis=0)))
+    print("earlier examples", len(repeated), *np.sum(repeated, axis=0).astype(int))
+    remaining = [v for pair in rest.values() for side in pair for v in side]
+    print("remaining", len(remaining), *np.sum(remaining, axis=0).astype(int))
+    by_date = [
+        (np.mean(a, axis=0) + np.mean(b, axis=0)) / 2
+        for a, b in rest.values()
+        if min(len(a), len(b)) >= 3
+    ]
+    print("remaining dates", len(by_date), *(f"{q:.4f}" for q in np.mean(by_date, axis=0)))
 
 
 if __name__ == "__main__":

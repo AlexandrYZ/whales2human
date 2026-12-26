@@ -1,4 +1,4 @@
-# Two tags can agree on a coda and leave its source open
+# T-3643 · Two tags can agree on a coda and leave its source open
 
 26 December 2026 UTC · @EugenDeSavoyen with OpenAI Codex · exploratory · [T-3557](https://github.com/DenisSergeevitch/whales2human/pull/3557) follow-up · [Listener guide](../current/listener-summary.md) · [Replay and credits](../../experiments/click-source-clocks/README.md)
 
@@ -28,6 +28,12 @@ The [planned comparison](../../experiments/click-source-clocks/method.md#can-mov
 A tempting alternative is acceleration magnitude, at 56.80%. Moving that score 17 seconds later gives **58.07%**. The magnetic field magnitude gives 41.06%. In disjoint nearby pairs of calls where the credit changed sides, the score difference moved the expected way in 13/21 cases, against 9, 7, 11 and 10 under the four joint shifts above. Seventeen of those cases come from 1 April. On 31 March, S19A lines 2032/2317 and 2038/2323 both credit 090a. Its score minus 090b's was −1.14442 for the first and +0.75196 for the second. [All scores](../../experiments/click-source-clocks/results.txt).
 
 A shared vibration, a different click type, a change in mounting, sparse 10 Hz sampling or a mistaken credit could all hide a real difference. The failure retires this transfer rule. It leaves the physiology open.
+
+### Did earlier published illustrations drive the result?
+
+[T-2648's printed-name comparison](../../experiments/click-imprint/illustration.md) scored 19/45 against 34/45 always choosing b. That study also learned a trace from separate regular trains. Here we test sole credit on both local records with stricter conflicts and equally weight the sides and dates. [T-814](coda-814.md) compared marks with opposing credits in a single excerpt. Those targets differ. In the present sample always picking the first instrument would yield 86/141 raw hits, choosing the second 55/141. That imbalance is why a raw majority can mislead.
+
+We specified an [overlap audit](../../experiments/click-source-clocks/overlap.md) after the draft. All 45 printed pairs are in the 461 links, 43 pass the timing screen and **28** pass the movement screen. The other 15 timing cases have double credit. Movement agreed on 8/28 shared and **64/113** remaining. Outside the earlier examples, the first side alone scores 76/113. With equal weights the movement score is **51.81%** against 48.26% for reversed gaps and 49.72% for the +0.25 s shift. The result still misses 60%. Only 090 and 091 now qualify, since 119 has just one second-side credit left. Excluding either end of every named example and the proposed Figure S10 match gives the same 113 cases. These are still the same deployments. [Counts](../../experiments/click-source-clocks/overlap.txt) · [Second calculation](../../experiments/click-source-clocks/recount.txt).
 
 ## What the two clocks can tell us
 
