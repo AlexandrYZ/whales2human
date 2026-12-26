@@ -5,6 +5,8 @@
   after.py read OUT                            shape, direction and later sound (not planned)
   after.py echo OUT                            where the echo from the surface stands (not planned)
   after.py night OUT                           share of trains between sunset and sunrise (not planned)
+  after.py rest OUT                            what the amendments promised beside the tests
+  after.py labels OUT                          such trains in the tables of T-2986, and days called "sperm" because of them (not planned)
   after.py fresh OUT                           amendment 5: the loudest unopened slow train of each day, OUT/fresh.csv
   after.py floor OUT SET[,SET]                 amendment 5, test D: does the echo come where a caller on the floor would have it?"""
 import collections
@@ -95,6 +97,34 @@ def night(out):
     slow = collections.Counter(int(r["recording"][9:11]) for r in rows if ticks.SLOW[0] <= r["interval"] < ticks.SLOW[1]); print("slow trains per 100 recordings of March to July by hour UTC:", " ".join(f"{h}:{100 * slow[h] / max((hour == h).sum(), 1):.0f}" for h in range(24)))
 
 
+def rest(out):
+    out = pathlib.Path(out); rows = ticks.read(out / "virginia-measured.csv"); other = ticks.read(out / "pilot-measured.csv"); day = lambda r: (r["recorder"], r["recording"][:8]); slow = [r for r in rows if r["role"] == "slow" and r["interval"] <= ticks.ASKED]
+    left = [r for r in slow if not ticks.double(r)]; usual = [r for r in rows if r["role"] == "usual" and r["mate"] in {x["mate"] for x in left} and not ticks.double(r)]; a, b, c, m, low, high, _ = ticks.part(left, usual, other)
+    print(f"question 1 without double trains: clear {sum(r['clear'] for r in left):.0f} of {len(left)}, usual {b:.0%}, share of sperm whales {m:.2f} ({low:.2f} to {high:.2f}): {ticks.verdict(low, high)}")
+    for name, x in (("before 1 January 2020 at VAC2019-510", [r for r in slow if r["recording"] < "20200101" and r["recorder"] == "VAC2019-510"]), ("all others", [r for r in slow if not (r["recording"] < "20200101" and r["recorder"] == "VAC2019-510")])): print(f"test C, {name}: double {sum(map(ticks.double, x))} of {len(x)}")
+    for role in ("slow", "usual"): x = [r for r in rows if r["role"] == role and r["clear"]]; print(f"{role}: spacing under 2.2 ms in {sum(r['spacing'] < 2.2 for r in x)} of {len(x)} clear trains")
+    listed = ticks.read(out / "listed-measured.csv"); have = {(r["recorder"], r["recording"]) for r in listed if ticks.double(r)}; print(f"recordings listed by T-3642 with a slow train in our count: {len({(r['recorder'], r['recording']) for r in listed})}, with a double one: {len(have)}")
+    new = ticks.read(out / "fresh-measured.csv"); print(f"unopened recordings of test D: double {sum(map(ticks.double, new))} of {len(new)} trains, one a day"); every = [r for r in slow + [r for r in rows if r["role"] == "slow" and r["interval"] > ticks.ASKED] + listed + new if ticks.double(r)]; print(f"double trains found in all: {len({(r['recorder'], r['recording'], r['first'], r['bearing']) for r in every})} on {len(set(map(day, every)))} days")
+
+
+def labels(out):
+    days = {(r["recorder"], r["day"]): r for r in csv.DictReader(open(ticks.MINUTES / "days.csv"))}; like = lambda r: r["interval"] and r["low"] and float(r["interval"]) >= 1.4 and float(r["low"]) >= 0.9; true = collections.Counter(); known = collections.defaultdict(list)
+    for f in ("virginia", "listed", "fresh"):
+        for r in ticks.read(pathlib.Path(out) / f"{f}-measured.csv"): known[r["recorder"], r["recording"]].append(r)
+    for n in ticks.SETS["virginia"]:
+        by = collections.defaultdict(list); rows = [r for r in csv.DictReader(gzip.open(ticks.MINUTES / f"whales/{n}.csv.gz", "rt")) if r["interval"]]
+        for r in rows:
+            by[r["recording"][:8]].append(r)
+            for k in known[n, r["recording"]]:
+                if abs(ticks.turn(float(r["bearing"]), k["bearing"])) <= 10 and abs(np.log(float(r["interval"]) / k["interval"])) < 0.15: true["double" if ticks.double(k) else "other", "fits the rule" if like(r) else "does not"] += 1; break
+        hit = [d for d, v in by.items() if any(map(like, v))]; lost = []
+        for d in hit:
+            v = [r for r in by[d] if not like(r)]
+            if days.get((n, d), {}).get("kind") == "sperm" and (not v or sum(r["pulses"] != "" for r in v) / len(v) < 0.15): lost.append(d)
+        print(f"{n}: {sum(like(r) for r in rows)} of {len(rows)} whales in the table have interval >= 1.4 and low >= 0.9, on {len(hit)} days. Days called sperm that lose the mark without them, {len(lost)}: {' '.join(lost)}")
+    print("measured trains found in the table:", ", ".join(f"{a} {b}: {c}" for (a, b), c in sorted(true.items())))
+
+
 LOUD, PIECE, SPAN, RUN, AWAY = 20.0, 5, (100, 420), 3, 40           # test D: least loudness, ms of a piece, ms searched, pieces in a row, m from the recorder
 DEPTH, SPEED = {"VAC2018-510": 212, "VAC2019-510": 257}, 1500
 
@@ -126,4 +156,4 @@ def floor(out, sets):
 
 
 if __name__ == "__main__":
-    {"shape": shapes, "read": tell, "echo": stacked, "night": night, "fresh": fresh, "floor": floor}[sys.argv[1]](*sys.argv[2:])
+    {"shape": shapes, "read": tell, "echo": stacked, "night": night, "rest": rest, "labels": labels, "fresh": fresh, "floor": floor}[sys.argv[1]](*sys.argv[2:])
