@@ -10,8 +10,12 @@ from __future__ import annotations
 
 import contextlib
 import io
+import os
+import queue
 import subprocess
 import sys
+import threading
+import time
 import unittest
 from pathlib import Path
 
@@ -383,6 +387,48 @@ class TestNullMethods(unittest.TestCase):
         self.assertLess(pe1, 0.05)
 
 
+def _read_lines_with_deadline(
+    stream: io.TextIOBase, count: int, timeout: float = 10.0
+) -> list[str]:
+    """Read up to ``count`` lines from ``stream`` within ``timeout`` seconds."""
+    lines_q: queue.Queue[str | None] = queue.Queue()
+
+    def _reader() -> None:
+        try:
+            for _ in range(count):
+                line = stream.readline()
+                if not line:
+                    lines_q.put(None)
+                    return
+                lines_q.put(line)
+        except (ValueError, OSError):
+            lines_q.put(None)
+
+    thread = threading.Thread(target=_reader, daemon=True)
+    thread.start()
+
+    deadline = time.monotonic() + timeout
+    lines: list[str] = []
+    for _ in range(count):
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError(
+                f"Timed out after {timeout:.2f}s waiting for {count} CLI line(s); "
+                f"got {len(lines)}"
+            )
+        try:
+            item = lines_q.get(timeout=remaining)
+        except queue.Empty as exc:
+            raise TimeoutError(
+                f"Timed out after {timeout:.2f}s waiting for {count} CLI line(s); "
+                f"got {len(lines)}"
+            ) from exc
+        if item is None:
+            break
+        lines.append(item.rstrip("\r\n"))
+    return lines
+
+
 class TestBenchAndCLI(unittest.TestCase):
     def test_pvalues_rates_and_false_alarm(self):
         p1 = nb.pvalues(nb.turned_files_kept, nb.files, studies=6, seed=3, count=5, most=3)
@@ -421,6 +467,19 @@ class TestBenchAndCLI(unittest.TestCase):
         # With studies=4, honest_power is None for both columns -> "- to -".
         self.assertIn("- to   -", parts[5])
 
+    def test_read_lines_with_deadline_times_out_promptly(self):
+        r_fd, w_fd = os.pipe()
+        r_stream = os.fdopen(r_fd, "r", encoding="utf-8")
+        try:
+            start = time.monotonic()
+            with self.assertRaises(TimeoutError):
+                _read_lines_with_deadline(r_stream, 2, timeout=0.05)
+            elapsed = time.monotonic() - start
+            self.assertLess(elapsed, 2.0)
+        finally:
+            os.close(w_fd)
+            r_stream.close()
+
     def test_cli_subprocess_isolated(self):
         # 1. Verify --quick and default CLI banners and table headers via python3 -I.
         for extra_args, expected_banner in (
@@ -435,8 +494,7 @@ class TestBenchAndCLI(unittest.TestCase):
             ) as proc:
                 try:
                     assert proc.stdout is not None
-                    banner = proc.stdout.readline().rstrip("\n")
-                    header = proc.stdout.readline().rstrip("\n")
+                    lines = _read_lines_with_deadline(proc.stdout, 2, timeout=10.0)
                 finally:
                     proc.terminate()
                     try:
@@ -444,8 +502,7 @@ class TestBenchAndCLI(unittest.TestCase):
                     except subprocess.TimeoutExpired:
                         proc.kill()
                         proc.wait(timeout=5)
-            self.assertEqual(banner, expected_banner)
-            self.assertEqual(header, nb.HEAD)
+            self.assertEqual(lines, [expected_banner, nb.HEAD])
 
         # 2. Verify full end-to-end exit-0 execution in isolated Python (-I).
         snippet = (
@@ -458,6 +515,7 @@ class TestBenchAndCLI(unittest.TestCase):
             capture_output=True,
             text=True,
             check=False,
+            timeout=30,
         )
         self.assertEqual(res.returncode, 0, msg=res.stderr)
         self.assertIn("cli smoke", res.stdout)
