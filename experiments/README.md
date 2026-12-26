@@ -3642,6 +3642,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1477 · Timing screen](id-bandnull-strictgate.md) · [Second pause check](id-centre-strictregap.md) · [Combined rules](id-masterpeak-strictjoint.md) · [Upper bounds](id-bandcopy-strictbound.md)
 
+[T-1477 · Mono transfer](id-masterpeak-strictmono.md) · [Stereo transfer](id-bandnull-strictstereo.md) · [Channel agreement](id-bandcopy-strictchannel.md) · [Boundary checks](id-centre-strictedge.md)
+
 [T-1477 · Interleavings without supplied marks](id-detector.md)
 
 [T-1043 · First-click receiver calibration](sensor-bias.md)

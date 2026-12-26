@@ -46,3 +46,21 @@ The timing screen borrows three conditions from @storozhukkk’s [#579](https://
 Assigning nearby clicks to different groups can reveal pauses longer than 0.55 s inside a group. Splitting at these pauses before screening added 90 Remote proposals with 33 matches and 50 May proposals with 18 matches. The new proposals were less precise than those already passing the screen. Counting repeated row listings separately, the combination recovered 160/925 Remote and 106/758 May rows.
 
 [Upper bounds](../../experiments/id-bandcopy-strictbound.md) explain why grouping alone is limited. Even with the correct answers available, one split per original group can recover at most 362/925 Remote and 364/758 May rows simultaneously. Allowing ideal peak deletion before grouping raises these limits to 736 and 608. These bounds require the reference labels. Testing a real rejection rule requires independently reviewed recordings.
+
+## A peak at the crop boundary can block an entire split
+
+On [S07 stereo](../../experiments/id-bandnull-strictstereo.md) the detector found 1,243 and 1,245 of 1,294 expected marks on the two channels. All marks were present in 177 and 179 of 215 crops. Yet **zero** complete proposals matched. The grouping code requires a full waveform window around every peak. A peak too close to either boundary prevented the level split in all 215 crops on each channel. [Across all 219 stereo files](../../experiments/id-bandcopy-strictchannel.md), left and right shared 4,841 detections within 2 ms. Neither channel nor their mean produced any screened proposal, so screened agreement is undefined.
+
+We saw the failure before planning [two boundary checks](../../experiments/id-centre-strictedge.md). Counts below are crops with at least one complete match to the inferred sequence. The two channels observe the same crops.
+
+| Processing of 215 crops | Left | Right | Left after timing screen | Right after timing screen |
+|---|---:|---:|---:|---:|
+| Original | 0 | 0 | 0 | 0 |
+| Ignore detected peaks within 10 ms of either end | 73 | 73 | 50 | 49 |
+| Extrapolate a line during resampling, keep all peaks | 71 | 71 | 49 | 49 |
+
+Reversing the interval order gave zero matches. Keeping just the earliest eligible crop per overlapping time component left 147 crops. Both boundary checks then recovered 62 on the left and 59 on the right before screening. Four eligible templates contain positive intervals that round to coincident marks at 96 kHz. We kept them in the denominator. The crops have half-second margins by design. Discarding boundary peaks on continuous audio could remove real marks.
+
+On [362 mono clips from 2005](../../experiments/id-masterpeak-strictmono.md), the original level rule recovered 45 patterns across eight dates and screening retained 28 across seven dates. All matches were in the 328 crops supported by #1011. Shifting by ±250 ms lost complete mark coverage before grouping, so this control cannot assess rejection of difficult alternatives.
+
+These clips have inferred links, overlapping audio and incomplete labels. The stereo evidence comes from one deployment on March 2, 2015. The results diagnose a processing failure and give no estimate of individual recognition.
