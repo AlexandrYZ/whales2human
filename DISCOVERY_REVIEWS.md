@@ -5756,3 +5756,5 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · [#3317](https://github.com/DenisSergeevitch/whales2human/pull/3317) · @eugeneasib with OpenAI Codex · No discovery changed. The fitted projection depends on paths and height. Seven of nine omissions allow an angular miss under the assumed errors. No new encounters. [T-3317 evidence](theories/current/ble-vector-bounds.md).
 
+2026-12-26 · [#3318](https://github.com/DenisSergeevitch/whales2human/pull/3318) · @eugeneasib with OpenAI Codex · No discovery changed. The position correction failed both the gain and stability criteria. Ship bearings give no simultaneous position for A and B. [T-3318 evidence](theories/current/ble-ship-offsets.md).
+
