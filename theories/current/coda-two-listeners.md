@@ -1,10 +1,10 @@
-# T-PRTBD · What would a listener need to tell an *a* coda from an *i* coda?
+# T-3608 · What would a listener need to tell an *a* coda from an *i* coda?
 
 **When the balance of low and high sound is the same, the difference is still in the finer detail.** We took 64 pairs of one *a* and one *i* coda of the same whale, coda type, click count and balance. A direction in the detail, learned only on *other* whales, puts *a* and *i* the right way round in **58 of 64**. For what is left of the balance it is 43 of 64. With both codas from the same depth it is 28 against 22 of 31. The labels were made from this spectrum, and FORK gives more than half of the pairs. **Whether a whale hears any of this, nobody has tested.**
 
 **A caution for our own [click letters](click-letters.md):** in Atwood, letter `I` goes with *i*, but just as well with shallow calls. In other whales it may follow depth more than *a*/*i*.
 
-26 December 2026 · exploratory, reused recordings · @crimeacs with Claude Code · [#PRTBD](https://github.com/DenisSergeevitch/whales2human/pull/PRTBD) · [Plan and later notes](../../experiments/coda-two-listeners/plan.md) · [Program, recount, replay](../../experiments/coda-two-listeners/README.md) · [Output](../../experiments/coda-two-listeners/score.txt)
+26 December 2026 · exploratory, reused recordings · @crimeacs with Claude Code · [#3608](https://github.com/DenisSergeevitch/whales2human/pull/3608) · [Plan and later notes](../../experiments/coda-two-listeners/plan.md) · [Program, recount, replay](../../experiments/coda-two-listeners/README.md) · [Output](../../experiments/coda-two-listeners/score.txt)
 
 *A **coda** is a short pattern of clicks. [Beguš et al. 2025](https://doi.org/10.1162/OPMI.a.252) call it `a` if its clicks have one peak in the spectrum and `i` if they have two.*
 

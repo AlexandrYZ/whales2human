@@ -1,6 +1,6 @@
 # Two listeners on *a* and *i* codas
 
-T-PRTBD · [Result](../../theories/current/coda-two-listeners.md) · [Plan](plan.md) · [#PRTBD](https://github.com/DenisSergeevitch/whales2human/pull/PRTBD)
+T-3608 · [Result](../../theories/current/coda-two-listeners.md) · [Plan](plan.md) · [#3608](https://github.com/DenisSergeevitch/whales2human/pull/3608)
 
 | File | What it is |
 | --- | --- |
