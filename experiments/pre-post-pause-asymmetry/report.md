@@ -16,7 +16,7 @@
 - **Partial correlations.** Neighbouring codas have similar lengths (`r = +0.9159`), and so do neighbouring gaps (`r = +0.3616`). With the length of the neighbour held fixed: `r_pre_partial = -0.1503` (`[-0.2466, -0.0007]`), `r_post_partial = -0.0016` (`[-0.1865, +0.1427]`), `Delta_asym_partial = -0.1487` (`[-0.3787, +0.1842]`, `p_rev = 0.3893`).
 - **Each date with equal weight (12 dates with at least 10 codas):** mean `Delta_asym = -0.0207` (7 positive, 5 negative), mean `Delta_asym_partial = +0.0497` (5 positive, 7 negative).
 - **Click count instead of length:** `r_pre = -0.2093` (`[-0.2772, -0.0556]`), `r_post = -0.1410` (`[-0.1936, -0.0067]`), `Delta_asym_clicks = -0.0683` (`[-0.1586, -0.0250]`, `p_rev = 0.1014`). **This interval leaves out zero.** Partial: `-0.1159` (`[-0.2564, +0.0455]`, `p_rev = 0.2474`).
-- **Centred within date, tag and coda type (`n = 961`):** `r_pre = -0.0024`, `r_post = -0.0224`, `Delta_asym = +0.0200` (`[-0.0949, +0.0615]`, `p_rev = 0.6667`), partial `-0.0384` (`[-0.1499, +0.0844]`, `p_rev = 0.5172`). Both correlations are near zero here. A mix of coda types is one explanation that fits. It is not shown to be the cause.
+- **Centred within date, tag and coda type (`n = 961`):** `r_pre = -0.0024`, `r_post = -0.0224`, `Delta_asym = +0.0200` (`[-0.0949, +0.0615]`, `p_rev = 0.6667`), partial `-0.0384` (`[-0.1499, +0.0844]`, `p_rev = 0.5172`). Both correlations are near zero here, pooled over all types. Single types can differ (section 5.2). A mix of coda types is one explanation that fits. It is not shown to be the cause.
 
 ## 2. Input and exclusions
 
@@ -167,10 +167,19 @@ The first two columns ask for a 95% interval on one side of zero and p < .01. Ve
 
 ## 7. Corrections to the plan and to the first report, 27 December 2026
 
-The [plan](plan.md) is frozen and stays as it was. A review on 27 December 2026 found these faults. All corrected numbers were computed after the outcomes were known.
+The [plan](plan.md) is frozen. Its only change since the freeze: commit `f6ea05c547` took out one local file path. A review on 27 December 2026 found these faults. All corrected numbers were computed after the outcomes were known.
 
 1. **S01 excerpts were counted as days.** The plan took a date from `REC` by cutting a last letter. `REC` names an excerpt, so 108 excerpts passed for days. There are 13 dates. With gaps up to 10 s, p goes from 0.125 to 0.407, and for the partial difference from 0.101 to 0.370.
 2. **The run without two tags removed nothing.** The plan used the S06 names `sw15_091a` and `sw15_078c`. S19A writes `sw091a` and `sw078c`. Without them 937 codas are left and the difference is -0.051 (95% interval -0.169 to +0.025, p 0.249).
 3. **The planned rows per coda type are not correlations.** The values were centred within date and tag, then split by type and not centred again. The report now shows two centred versions beside them.
-4. **The gap was called silent.** It is only the gap between two codas labelled `Focal`. In 735 of 989 cases a coda labelled as another whale's starts during the three codas, in 534 inside one of the two gaps.
+4. **The gap was called silent.** It is only the gap between two codas labelled `Focal`. In 735 of 989 cases a coda labelled as another whale's starts during the three codas, in 534 inside one of the two gaps. The other 254 cases are free of one. 252 of them are used, because 2 tags with a single case drop out.
 5. **A wrong reason was given for S01.** The first report said that S01 has no codas of more than 10 clicks. It has. But 9 long codas of S19A stand in S01 as two or three shorter ones.
+
+## 8. Matching rules
+
+These rules are not in the plan. They were set after scoring. They use S19A rows with `Focal == 1` and S01 rows with `Whale == 1`.
+
+- **Date of an S01 coda.** The first six characters of `REC` are the tag, for example `sw061b` in `sw061b001_124`. The date is the one S19A gives for that tag.
+- **Listed in the same way (920 cases).** A case is a coda with the one before and the one after it, both gaps at most 10 s. It counts if S01 has a case with the same tag, the same click counts of the three codas, and the same gap before, gap after and length of the middle coda, each rounded to 0.01 s.
+- **Long coda cut in S01 (9 codas).** Same tag, same start rounded to 0.01 s, and the coda is more than 0.1 s longer in S19A.
+- **The recount matches in another way.** `check.py` first takes 7,446.3355 s off the S01 starts of `sw133a`, a [known clock fault](../../tools/known-faults.md). It then pairs codas of the same tag whose starts differ by less than 0.005 s. For a case, all three codas need such a partner with the same click count. For a long coda, the 0.1 s rule is the same. Both ways give the same numbers.

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Write report.md and the summary page in theories/ from results.json.
 
-Every measured number comes from results.json. Stdlib only.
+Every measured number comes from results.json, except one side calculation (S19A centred by REC),
+which is written into the text and marked there. Stdlib only.
 """
 from __future__ import annotations
 
@@ -84,8 +85,12 @@ def most_moved(run: dict, key: str) -> dict:
 def corrections(data: dict) -> list[str]:
     a = data["analyses"]
     planned, dated = a["S01_OVERLAP_CAP10"], a["S01_BY_EXCERPT_CAP10"]
+    clean = (
+        a["S19A_PRIMARY"]["diagnostics"]["interior_codas_final"]
+        - data["added_counts"]["triples_with_other_coda_start"]
+    )
     return [
-        "The [plan](PLAN) is frozen and stays as it was. A review on 27 December 2026 found these faults. "
+        "The [plan](PLAN) is frozen. Its only change since the freeze: commit `f6ea05c547` took out one local file path. A review on 27 December 2026 found these faults. "
         "All corrected numbers were computed after the outcomes were known.",
         "",
         f"1. **S01 excerpts were counted as days.** The plan took a date from `REC` by cutting a last letter. `REC` "
@@ -102,10 +107,25 @@ def corrections(data: dict) -> list[str]:
         "4. **The gap was called silent.** It is only the gap between two codas labelled `Focal`. In "
         f"{data['added_counts']['triples_with_other_coda_start']} of {a['S19A_PRIMARY']['diagnostics']['interior_codas_final']} "
         "cases a coda labelled as another whale's starts during the three codas, in "
-        f"{data['added_counts']['triples_with_other_coda_start_in_a_gap']} inside one of the two gaps.",
+        f"{data['added_counts']['triples_with_other_coda_start_in_a_gap']} inside one of the two gaps. The other "
+        f"{clean} cases are free of one. {a['S19A_NO_OTHER_CODA']['diagnostics']['n_demeaned']} of them are used, because "
+        f"{a['S19A_NO_OTHER_CODA']['diagnostics']['dropped_singleton_strata']} tags with a single case drop out.",
         "5. **A wrong reason was given for S01.** The first report said that S01 has no codas of more than 10 clicks. It has. "
         f"But {data['added_counts']['s19a_codas_longer_than_same_start_in_s01']} long codas of S19A stand in S01 as two or three "
         "shorter ones.",
+    ]
+
+
+def matching_rules(data: dict) -> list[str]:
+    n_shared = data["analyses"]["S19A_SHARED_WITH_S01"]["diagnostics"]["n_demeaned"]
+    n_long = data["added_counts"]["s19a_codas_longer_than_same_start_in_s01"]
+    return [
+        "These rules are not in the plan. They were set after scoring. They use S19A rows with `Focal == 1` and S01 rows with `Whale == 1`.",
+        "",
+        "- **Date of an S01 coda.** The first six characters of `REC` are the tag, for example `sw061b` in `sw061b001_124`. The date is the one S19A gives for that tag.",
+        f"- **Listed in the same way ({n_shared} cases).** A case is a coda with the one before and the one after it, both gaps at most 10 s. It counts if S01 has a case with the same tag, the same click counts of the three codas, and the same gap before, gap after and length of the middle coda, each rounded to 0.01 s.",
+        f"- **Long coda cut in S01 ({n_long} codas).** Same tag, same start rounded to 0.01 s, and the coda is more than 0.1 s longer in S19A.",
+        "- **The recount matches in another way.** `check.py` first takes 7,446.3355 s off the S01 starts of `sw133a`, a [known clock fault](../../tools/known-faults.md). It then pairs codas of the same tag whose starts differ by less than 0.005 s. For a case, all three codas need such a partner with the same click count. For a long coda, the 0.1 s rule is the same. Both ways give the same numbers.",
     ]
 
 
@@ -166,7 +186,7 @@ def render_report(data: dict) -> str:
         f"- **Partial correlations.** Neighbouring codas have similar lengths (`r = {fmt(pt['r_autocorr_dur'])}`), and so do neighbouring gaps (`r = {fmt(pt['r_autocorr_gap'])}`). With the length of the neighbour held fixed: `r_pre_partial = {fmt(pt['r_pre_partial'])}` (`{fmt_ci(ci['r_pre_partial'])}`), `r_post_partial = {fmt(pt['r_post_partial'])}` (`{fmt_ci(ci['r_post_partial'])}`), `Delta_asym_partial = {fmt(pt['delta_asym_partial'])}` (`{fmt_ci(ci['delta_asym_partial'])}`, `p_rev = {fmt(pv['delta_asym_partial'], 4, False)}`).",
         f"- **Each date with equal weight ({dp['n_dates_ge_10']} dates with at least 10 codas):** mean `Delta_asym = {fmt(dp['delta_asym_date_mean'])}` ({dp['delta_asym_dates_pos']} positive, {dp['delta_asym_dates_neg']} negative), mean `Delta_asym_partial = {fmt(dp['delta_asym_partial_date_mean'])}` ({dp['delta_asym_partial_dates_pos']} positive, {dp['delta_asym_partial_dates_neg']} negative).",
         f"- **Click count instead of length:** `r_pre = {fmt(pt['r_pre_clicks'])}` (`{fmt_ci(ci['r_pre_clicks'])}`), `r_post = {fmt(pt['r_post_clicks'])}` (`{fmt_ci(ci['r_post_clicks'])}`), `Delta_asym_clicks = {fmt(pt['delta_asym_clicks'])}` (`{fmt_ci(ci['delta_asym_clicks'])}`, `p_rev = {fmt(pv['delta_asym_clicks'], 4, False)}`). **This interval leaves out zero.** Partial: `{fmt(pt['delta_asym_clicks_partial'])}` (`{fmt_ci(ci['delta_asym_clicks_partial'])}`, `p_rev = {fmt(pv['delta_asym_clicks_partial'], 4, False)}`).",
-        f"- **Centred within date, tag and coda type (`n = {wt['diagnostics']['n_demeaned']}`):** `r_pre = {fmt(wt['point']['r_pre'])}`, `r_post = {fmt(wt['point']['r_post'])}`, `Delta_asym = {fmt(wt['point']['delta_asym'])}` (`{fmt_ci(wt['bootstrap_95ci']['delta_asym'])}`, `p_rev = {fmt(wt['time_reversal_perm_p']['delta_asym'], 4, False)}`), partial `{fmt(wt['point']['delta_asym_partial'])}` (`{fmt_ci(wt['bootstrap_95ci']['delta_asym_partial'])}`, `p_rev = {fmt(wt['time_reversal_perm_p']['delta_asym_partial'], 4, False)}`). Both correlations are near zero here. A mix of coda types is one explanation that fits. It is not shown to be the cause.",
+        f"- **Centred within date, tag and coda type (`n = {wt['diagnostics']['n_demeaned']}`):** `r_pre = {fmt(wt['point']['r_pre'])}`, `r_post = {fmt(wt['point']['r_post'])}`, `Delta_asym = {fmt(wt['point']['delta_asym'])}` (`{fmt_ci(wt['bootstrap_95ci']['delta_asym'])}`, `p_rev = {fmt(wt['time_reversal_perm_p']['delta_asym'], 4, False)}`), partial `{fmt(wt['point']['delta_asym_partial'])}` (`{fmt_ci(wt['bootstrap_95ci']['delta_asym_partial'])}`, `p_rev = {fmt(wt['time_reversal_perm_p']['delta_asym_partial'], 4, False)}`). Both correlations are near zero here, pooled over all types. Single types can differ (section 5.2). A mix of coda types is one explanation that fits. It is not shown to be the cause.",
         "",
         "## 2. Input and exclusions",
         "",
@@ -249,6 +269,10 @@ def render_report(data: dict) -> str:
         "",
         *[x.replace("(PLAN)", "(plan.md)") for x in corrections(data)],
         "",
+        "## 8. Matching rules",
+        "",
+        *matching_rules(data),
+        "",
     ]
     return "\n".join(lines)
 
@@ -261,6 +285,7 @@ def render_theory_note(data: dict) -> str:
     w_pos = sum(w["delta_asym"] > 0 for w in whales)
     raw_move, part_move = most_moved(p, "delta_asym"), most_moved(p, "delta_asym_partial")
     here = "../../experiments/pre-post-pause-asymmetry"
+    r5 = next(r for r in data["breakdowns"]["ADDED_PER_TYPE_CENTRED"] if r["group"] == "5R1")
 
     def row(label: str, name: str) -> str:
         r = a[name]
@@ -308,7 +333,7 @@ def render_theory_note(data: dict) -> str:
         "",
         f"**None meets the planned p < .01 rule**, but not every interval contains zero. In S19A the raw difference for the click count is {diff(p, 'delta_asym_clicks')}, and at gaps up to 5 s it is {diff(a['S19A_CAP5'], 'delta_asym_clicks')}. "
         f"In S01 at gaps up to 20 s the difference for length is {diff(a['S01_BY_EXCERPT_CAP20'])} and the partial one {diff(a['S01_BY_EXCERPT_CAP20'], 'delta_asym_partial')} (by excerpt, real dates, added after scoring; the planned run gave p "
-        f"{fmt(a['S01_OVERLAP_CAP20']['time_reversal_perm_p']['delta_asym'], 3, False)} and {fmt(a['S01_OVERLAP_CAP20']['time_reversal_perm_p']['delta_asym_partial'], 3, False)}). The signs are opposite. "
+        f"{fmt(a['S01_OVERLAP_CAP20']['time_reversal_perm_p']['delta_asym'], 3, False)} and {fmt(a['S01_OVERLAP_CAP20']['time_reversal_perm_p']['delta_asym_partial'], 3, False)}). These signs differ: negative for the click count in both tables (S01 at 5 s), positive for length in S01. "
         f"The [report]({here}/report.md#33-intervals-that-leave-out-zero) lists all of them. The smallest p of {len(a)} runs is {fmt(smallest_p(data), 3, False)}.",
         "",
         f"Of {len(whales)} whales with at least 30 codas, {w_pos} have a positive and {len(whales) - w_pos} a negative difference. Leaving out {raw_move['dropped_date']} moves the raw difference most (to {fmt(raw_move['delta_asym'], 3)}). Leaving out {part_move['dropped_date']} moves the partial one most (to {fmt(part_move['delta_asym_partial'], 3)}).",
@@ -316,15 +341,15 @@ def render_theory_note(data: dict) -> str:
         "## Other explanations",
         "",
         f"- **Arithmetic, the strongest one.** A gap is the time from start to start minus the length of a coda. Neighbouring lengths are close to each other (r {fmt(pt['r_autocorr_dur'], 2)}). If starts come at a steady pace, long codas leave short gaps on both sides, and no whale has to plan or recover. From start to start the two correlations are {fmt(a['S19A_START_TO_START']['point']['r_pre'], 3)} and {fmt(a['S19A_START_TO_START']['point']['r_post'], 3)}, from end to end {fmt(a['S19A_END_TO_END']['point']['r_pre'], 3)} and {fmt(a['S19A_END_TO_END']['point']['r_post'], 3)}, against {fmt(pt['r_pre'], 3)} and {fmt(pt['r_post'], 3)} for the gaps. These two measures have their own arithmetic: each contains the coda on one side.",
-        f"- **Turn-taking.** In {data['added_counts']['triples_with_other_coda_start']} of {p['diagnostics']['interior_codas_final']} cases a coda labelled as another whale's starts between the start of the first and the end of the last of the three codas. The gap may be the time of another voice. The {a['S19A_NO_OTHER_CODA']['diagnostics']['n_demeaned']} codas without one keep the negative correlations and show no clear difference.",
-        f"- **Mix of coda types.** Within a type both correlations are near zero ({fmt(wt['point']['r_pre'], 3)} and {fmt(wt['point']['r_post'], 3)}). This fits a mix of types with different lengths and gaps. It does not show that the mix is the cause.",
+        f"- **Turn-taking.** In {data['added_counts']['triples_with_other_coda_start']} of {p['diagnostics']['interior_codas_final']} cases a coda labelled as another whale's starts between the start of the first and the end of the last of the three codas. The gap may be the time of another voice. {p['diagnostics']['interior_codas_final'] - data['added_counts']['triples_with_other_coda_start']} cases have none. {a['S19A_NO_OTHER_CODA']['diagnostics']['dropped_singleton_strata']} tags with a single case drop out, and the {a['S19A_NO_OTHER_CODA']['diagnostics']['n_demeaned']} left keep the negative correlations and show no clear difference.",
+        f"- **Mix of coda types.** Centred within type and pooled over all types, both correlations are near zero ({fmt(wt['point']['r_pre'], 3)} and {fmt(wt['point']['r_post'], 3)}). This does not hold for each type: `5R1` keeps {fmt(r5['r_pre'], 3)} before and {fmt(r5['r_post'], 3)} after ({r5['n']} codas, added after scoring). The pooled result fits a mix of types with different lengths and gaps. It does not show that the mix is the cause.",
         f"- **A few long codas.** Without cases that hold a coda of more than 10 clicks the partial difference goes from {fmt(pt['delta_asym_partial'], 3)} to {fmt(a['S19A_NO_LONG_CODA']['point']['delta_asym_partial'], 3)}.",
         "",
         "## S19A and S01 disagree on the sign",
         "",
-        f"`r_pre` is {fmt(pt['r_pre'], 3)} in S19A, {fmt(a['S01_BY_TAG_CAP10']['point']['r_pre'], 3)} in S01 centred by tag and {fmt(a['S01_BY_EXCERPT_CAP10']['point']['r_pre'], 3)} in S01 centred by excerpt. The codas are mostly the same. We found two reasons.",
+        f"`r_pre` is {fmt(pt['r_pre'], 3)} in S19A, {fmt(a['S01_BY_TAG_CAP10']['point']['r_pre'], 3)} in S01 centred by tag and {fmt(a['S01_BY_EXCERPT_CAP10']['point']['r_pre'], 3)} in S01 centred by excerpt. The codas are mostly the same. We found two partial reasons.",
         "",
-        "- **Centring.** An excerpt is short. Its own mean takes away slow changes within a tag, such as a stretch of long codas with short gaps. What is left points the other way.",
+        "- **Centring by excerpt, for S01 only.** An excerpt is short. Its own mean takes away slow changes within a tag, such as a stretch of long codas with short gaps. This is only part of the reason: S19A centred by its own `REC` goes from -0.300 to -0.106 and keeps its sign (972 codas, a side calculation after scoring, not in `results.json` and not in the recount).",
         f"- **Where a coda ends.** {data['added_counts']['s19a_codas_longer_than_same_start_in_s01']} long codas of S19A stand in S01 as two or three shorter ones. On the {a['S19A_SHARED_WITH_S01']['diagnostics']['n_demeaned']} cases that both tables list in the same way, S19A gives `r_pre` {fmt(a['S19A_SHARED_WITH_S01']['point']['r_pre'], 3)}, a difference of {fmt(a['S19A_SHARED_WITH_S01']['point']['delta_asym'], 3)} and a partial difference of {fmt(a['S19A_SHARED_WITH_S01']['point']['delta_asym_partial'], 3)} (added after scoring).",
         "",
         "So the sign of the partial difference depends on how a few long codas are cut.",
@@ -336,6 +361,10 @@ def render_theory_note(data: dict) -> str:
         "## Corrections, 27 December 2026",
         "",
         *[x.replace("(PLAN)", f"({here}/plan.md)") for x in corrections(data)],
+        "",
+        "## Matching rules",
+        "",
+        *matching_rules(data),
         "",
         "## Limits",
         "",
