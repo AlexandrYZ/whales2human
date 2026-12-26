@@ -889,6 +889,10 @@ python3 -I experiments/s429c-bottom-depth-click-pace/check.py --data-dir "$D" --
 
 Expect `VERDICT: NULL_OR_NO_COUPLING`, `118` listed tags / `838` dives / `2,035,663` bottom intervals, `b_tag=+0.1546` (`p_tag=0.0881`, `p_shift=0.0060`, equal-region `-0.0522`), `G3` Spearman `+0.0585` (`p_tag=0.0006`), and `check.py PASSED` (`4` cohorts + equal-region, max abs diff `7.640e-10 < 1e-9`).
 
+## T-3313 · Can a third hydrophone check a predicted sequence of arrivals?
+
+[Plan](third-hydrophone-check/plan.md) · [Replay](third-hydrophone-check/README.md) · [Result](../theories/current/third-hydrophone-check.md)
+
 ## T-2940 · Do the other receivers recover both paths of the July 19 overlap?
 
 [T-2940 · Do the other receivers recover both paths of the July 19 overlap?](hawaii-twelve-marks/README.md) · [Result](../theories/current/hawaii-twelve-marks.md)

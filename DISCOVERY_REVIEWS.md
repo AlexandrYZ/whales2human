@@ -154,6 +154,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-24 in [#2720](https://github.com/DenisSergeevitch/whales2human/pull/2720) by @weals-theater. No discovery changed. [T-2720](theories/current/reply-witness.md) limits the interpretation of simulated replies as whole exchanges. Recorded labels passed the checks. No new test of listener behavior or change to translation progress.*
 
+Reviewed 2026-12-26 in [#3313](https://github.com/DenisSergeevitch/whales2human/pull/3313) by @eugeneasib. No discovery changed. [T-3313 · Can a third hydrophone check a predicted sequence of arrivals?](theories/current/third-hydrophone-check.md) One encounter per set. True click identity, source counts and a direct path are unverified. The late third interval is withheld after calibration, not a wholly unseen device. Detection and filtering are offline. The Bahamas cannot supply a missing observation at BLE. HEAR stays at 3/4.
+
 2026-12-23 · @AlexandrYZ · [#2099](https://github.com/DenisSergeevitch/whales2human/pull/2099) · No discovery changed. [T-2099](theories/failed/echo-spectrum.md) raised forecast error on echo-verified sources. The result does not revise shared course or depth and supplies no verified listener response. No progress check changed.
 
 2026-12-24 · @Shalimov04 · [#2615](https://github.com/DenisSergeevitch/whales2human/pull/2615). No discovery changed. [T02 · Gulf track end](theories/failed/gulf-slowing.md) lost to B history while both tracks were still present. The end of an angle track cannot establish that a whale stopped calling.
