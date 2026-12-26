@@ -32,8 +32,8 @@ gives −9.91 to +0.65 points after the cue, dropping each excerpt
 rotation preserves direction frequencies but can disrupt local
 trends. Overlapping windows are dependent. In sw061b002_14375,
 line 343 slows and both others then speed up. Just four rows
-later, line 347 slows and both others slow. Their outcomes reuse
-lines 348 and 350.
+later, line 347 slows and both others slow. Their outcomes share
+line 350.
 
 Of 2,453 starts, 1,913 passed cue history and timing checks, 289
 had both other histories. In 77 slow and 69 fast cases six suitable
