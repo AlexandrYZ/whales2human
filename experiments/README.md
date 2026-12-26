@@ -58685,6 +58685,17 @@ python -I experiments/recheck-wearer-join-isolation/score.py PATH/retag.csv PATH
 python -I experiments/recheck-wearer-join-isolation/check.py PATH/retag.csv PATH/DominicaCodas.csv
 ```
 
+## T-3115 Svalbard missed-detection bounds
+
+[T-3115](../theories/current/svalbard-missed-windows.md) tests how many click-bearing windows could be missing from the detector labels in the published [T-2918 daily table](https://github.com/DenisSergeevitch/whales2human/blob/305cbbe9e0d59452704299e1af1ae9032ba7a6b4/experiments/svalbard-clock/days.csv). See the [plan](recheck-svalbard-missed-windows/plan.md) and [source credit](../SOURCES.md#s2918s-svalbard-hours-with-sperm-whales). Run from the repository root with Python 3.10 or later.
+
+```sh
+python -I experiments/recheck-svalbard-missed-windows/score.py
+python -I experiments/recheck-svalbard-missed-windows/check.py
+```
+
+Both scripts read the same byte-pinned Git input. If the object is absent, save the original linked CSV without changing line endings and pass its path as the single positional input to each script. Both scripts check the SHA-256. The expected pooled output is 218 dates, observed odds 1391/2367, direction minimum 81, and exact per-date equality with 141 noon plus 60 midnight additions. The checker uses dynamic programming and independent enumeration and reports six passing synthetic cases.
+
 ## T-2805 Chance summary
 
 [T-2805](../theories/current/chance-summary.md) · [Plan](chance-summary/plan.md) · [Table of the 269 pages](chance-summary/pages.csv) · [Counts](chance-summary/count.txt) · [Lookup of the numbers](chance-summary/lookup.txt). Python 3.11 or later, no packages, no input outside this repository
