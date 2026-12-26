@@ -37,6 +37,24 @@ python3 -I tools/run_checks.py
 python3 -I tools/test_run_checks.py
 ```
 
+## Tests for the skill source checker
+
+T-3575 · [#3575](https://github.com/DenisSergeevitch/whales2human/pull/3575) · @lebedevilya with Antigravity, corrected with an AI agent · 2026-12-26
+
+`tools/check_skill_sources.py` came with [#146](https://github.com/DenisSergeevitch/whales2human/pull/146). `tools/test_check_skill_sources.py` runs it on a temporary copy of `.agents/skills` and expects an error for:
+
+- a list entry that is repeated, is empty, has an absolute path or goes through a parent folder;
+- a list with seven or nine entries, or without the license;
+- a changed license or a changed CSV template, and a missing guide;
+- a guide link with the wrong pin, or with the right pin and another skill's path;
+- a changed file in a toy `--upstream` tree.
+
+It also expects both success messages. The toy tree uses stand-in guide text, so nothing is compared with the real upstream files. The link cases use the peer-review guide only.
+
+```sh
+python3 -I tools/test_check_skill_sources.py
+```
+
 ## Standalone tool unit test suites
 
 The following stdlib-only offline test suites ([#2849](https://github.com/DenisSergeevitch/whales2human/pull/2849)) can be run directly from the repository root (not yet wired into `tools/run_checks.py`):
