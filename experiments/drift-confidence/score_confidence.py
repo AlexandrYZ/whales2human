@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from random import Random
 from statistics import fmean
+import csv
 import shutil
 import subprocess
 import sys
@@ -30,6 +31,14 @@ def original_rows():
             if path.name in ("days.csv", "recorders.csv"):
                 path.write_bytes(subprocess.check_output(
                     ["git", "show", f"{version}:{name}"], cwd=root))
+                fields = ["recorder", "day", "kind"] if path.name == "days.csv" else ["recorder"]
+
+                def used(file):
+                    with file.open() as stream:
+                        return sorted(tuple(row[key] for key in fields)
+                                      for row in csv.DictReader(stream))
+
+                print("same fields", path.name, used(path) == used(root / name))
             else:
                 shutil.copyfile(root / name, path)
         try:
@@ -73,6 +82,23 @@ def summary(label, rows):
     return gains
 
 
+def diagnostics(rows):
+    changes = Counter()
+    for r in rows:
+        p, q = r["cal"], r["across"]
+        r["stop"] = p if not r["s"] else p + max(-.05, min(.05, .5-p))
+        a, b = (0 if abs(x-.5) < 1e-12 else parent.sign(x-.5) for x in (p, q))
+        if a*b < 0:
+            changes["flat outcome" if r["y"] == .5 else
+                    "right" if (r["y"]-.5)*b > 0 else "wrong"] += 1
+        elif a != b:
+            changes["off tie" if not a else "onto tie"] += 1
+        else:
+            changes["same"] += 1
+    print("direction", changes)
+    print("stop", fmean(parent.means(rows, lambda r: (r["stop"]-r["y"])**2).values()))
+
+
 def main():
     issued = [r for r in original_rows() if r["side"] == "opposite"]
     rows = [r for r in issued if r["y"] is not None]
@@ -105,6 +131,7 @@ def main():
     print("interval", boot[499], boot[19499])
     print("improved", sum(r["saving"] > 1e-12 for r in rows),
           "worse", sum(r["saving"] < -1e-12 for r in rows))
+    diagnostics(rows)
     print("worst", min(rows, key=lambda r: r["saving"]))
 
 
