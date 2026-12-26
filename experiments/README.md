@@ -55279,6 +55279,19 @@ Supply the pinned S782M analyzed-coda CSV separately. The replay and verifier us
 
 Expect 8,460 gaps across 77 reused dates, a zero-error fixed-percent minus fixed-ms score of +0.34815 nats/gap and a 1 ms timestamp enclosure of [−0.099699, +0.959123]. The independent check recounts 56 panels and the corner cases where a sign remains uncertified.
 
+## T-2124 · Marking error in 4-click codas
+
+[Page](../theories/current/marking-error-4click.md) · [Plan](marking-error-4click/plan.md) · [Rule changed before scoring](marking-error-4click/plan-note.md) · [Results](marking-error-4click/results.json)
+
+Python 3.11+, standard library only. Supply the pinned S782M and S02 tables separately. Both programs check their SHA-256.
+
+```sh
+python3 -I experiments/marking-error-4click/score.py "$D/S782M/data_MedSpermWhales_AnalysedCodas.csv" "$D/S02/pacific_coda_data.csv"
+python3 -I experiments/marking-error-4click/check.py "$D/S782M/data_MedSpermWhales_AnalysedCodas.csv" "$D/S02/pacific_coda_data.csv"
+```
+
+About 5 minutes each on 8 cores. The first writes `results.json`. Expect the smallest marking error to be 8 ms (`MED`), 7 ms (`MED_NO_DATE`), 11 ms (`PAC`) and 12 ms (`PAC_NO_COARSE`), with controls passing on all four, then `CHECK PASS: 4 tables, 74 levels, 1000 surrogates each`. Fixed seeds, no manual step.
+
 ## Heading dwell during an ongoing turn
 
 [T01 · Results](../theories/current/heading-dwell.md) · [#2274](https://github.com/DenisSergeevitch/whales2human/pull/2274) · [Frozen plan](heading-dwell/plan.md).

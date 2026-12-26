@@ -1,0 +1,1924 @@
+{
+ "MED": {
+  "dates_groups_calls": [
+   77,
+   169,
+   2820
+  ],
+  "score": 0.34815,
+  "scatter_ms": 20.49152,
+  "limit_ms": 12.15724,
+  "levels": [
+   {
+    "level": "0",
+    "mark_ms": 0,
+    "percent": 9.53762,
+    "fixed_ms": 0.0,
+    "median": -0.26455,
+    "range95": [
+     -0.28491,
+     -0.24268
+    ],
+    "range95_halves": [
+     [
+      -0.28372,
+      -0.241
+     ],
+     [
+      -0.28587,
+      -0.24466
+     ]
+    ],
+    "scatter_ms": 20.48611,
+    "redrawn_per_draw": 15.914,
+    "mark_share": 0.0,
+    "scatter_ok": true
+   },
+   {
+    "level": "1",
+    "mark_ms": 1,
+    "percent": 9.5053,
+    "fixed_ms": 0.0,
+    "median": -0.23425,
+    "range95": [
+     -0.256,
+     -0.21124
+    ],
+    "range95_halves": [
+     [
+      -0.25562,
+      -0.21325
+     ],
+     [
+      -0.25623,
+      -0.21079
+     ]
+    ],
+    "scatter_ms": 20.48594,
+    "redrawn_per_draw": 19.24,
+    "mark_share": 0.00677,
+    "scatter_ok": true
+   },
+   {
+    "level": "2",
+    "mark_ms": 2,
+    "percent": 9.40768,
+    "fixed_ms": 0.0,
+    "median": -0.15432,
+    "range95": [
+     -0.17827,
+     -0.13011
+    ],
+    "range95_halves": [
+     [
+      -0.17791,
+      -0.13095
+     ],
+     [
+      -0.17927,
+      -0.12781
+     ]
+    ],
+    "scatter_ms": 20.49969,
+    "redrawn_per_draw": 27.987,
+    "mark_share": 0.02706,
+    "scatter_ok": true
+   },
+   {
+    "level": "2.8",
+    "mark_ms": 2.8,
+    "percent": 9.28121,
+    "fixed_ms": 0.0,
+    "median": -0.07663,
+    "range95": [
+     -0.10345,
+     -0.04547
+    ],
+    "range95_halves": [
+     [
+      -0.10451,
+      -0.04566
+     ],
+     [
+      -0.10345,
+      -0.04547
+     ]
+    ],
+    "scatter_ms": 20.46874,
+    "redrawn_per_draw": 40.189,
+    "mark_share": 0.05305,
+    "scatter_ok": true
+   },
+   {
+    "level": "3",
+    "mark_ms": 3,
+    "percent": 9.24267,
+    "fixed_ms": 0.0,
+    "median": -0.05551,
+    "range95": [
+     -0.08236,
+     -0.02681
+    ],
+    "range95_halves": [
+     [
+      -0.08186,
+      -0.02681
+     ],
+     [
+      -0.08305,
+      -0.0274
+     ]
+    ],
+    "scatter_ms": 20.45728,
+    "redrawn_per_draw": 44.326,
+    "mark_share": 0.06089,
+    "scatter_ok": true
+   },
+   {
+    "level": "4",
+    "mark_ms": 4,
+    "percent": 9.00659,
+    "fixed_ms": 0.0,
+    "median": 0.04068,
+    "range95": [
+     0.00849,
+     0.07136
+    ],
+    "range95_halves": [
+     [
+      0.00712,
+      0.07158
+     ],
+     [
+      0.00911,
+      0.07078
+     ]
+    ],
+    "scatter_ms": 20.43473,
+    "redrawn_per_draw": 69.773,
+    "mark_share": 0.10826,
+    "scatter_ok": true
+   },
+   {
+    "level": "5",
+    "mark_ms": 5,
+    "percent": 8.69364,
+    "fixed_ms": 0.0,
+    "median": 0.12808,
+    "range95": [
+     0.098,
+     0.16113
+    ],
+    "range95_halves": [
+     [
+      0.09915,
+      0.15849
+     ],
+     [
+      0.09539,
+      0.16201
+     ]
+    ],
+    "scatter_ms": 20.39365,
+    "redrawn_per_draw": 101.924,
+    "mark_share": 0.16915,
+    "scatter_ok": true
+   },
+   {
+    "level": "6",
+    "mark_ms": 6,
+    "percent": 8.29513,
+    "fixed_ms": 0.0,
+    "median": 0.20657,
+    "range95": [
+     0.17283,
+     0.24165
+    ],
+    "range95_halves": [
+     [
+      0.17033,
+      0.23952
+     ],
+     [
+      0.17649,
+      0.24186
+     ]
+    ],
+    "scatter_ms": 20.32505,
+    "redrawn_per_draw": 137.587,
+    "mark_share": 0.24357,
+    "scatter_ok": true
+   },
+   {
+    "level": "7",
+    "mark_ms": 7,
+    "percent": 7.79795,
+    "fixed_ms": 0.0,
+    "median": 0.27682,
+    "range95": [
+     0.24493,
+     0.31053
+    ],
+    "range95_halves": [
+     [
+      0.24274,
+      0.31085
+     ],
+     [
+      0.24617,
+      0.30859
+     ]
+    ],
+    "scatter_ms": 20.22791,
+    "redrawn_per_draw": 171.483,
+    "mark_share": 0.33153,
+    "scatter_ok": true
+   },
+   {
+    "level": "7.4",
+    "mark_ms": 7.4,
+    "percent": 7.56722,
+    "fixed_ms": 0.0,
+    "median": 0.30499,
+    "range95": [
+     0.27127,
+     0.3373
+    ],
+    "range95_halves": [
+     [
+      0.27233,
+      0.33715
+     ],
+     [
+      0.27095,
+      0.33788
+     ]
+    ],
+    "scatter_ms": 20.17889,
+    "redrawn_per_draw": 186.124,
+    "mark_share": 0.3705,
+    "scatter_ok": true
+   },
+   {
+    "level": "8",
+    "mark_ms": 8,
+    "percent": 7.18163,
+    "fixed_ms": 0.0,
+    "median": 0.34253,
+    "range95": [
+     0.31075,
+     0.37418
+    ],
+    "range95_halves": [
+     [
+      0.30789,
+      0.37362
+     ],
+     [
+      0.31202,
+      0.37418
+     ]
+    ],
+    "scatter_ms": 20.10369,
+    "redrawn_per_draw": 205.304,
+    "mark_share": 0.43302,
+    "scatter_ok": true
+   },
+   {
+    "level": "9",
+    "mark_ms": 9,
+    "percent": 6.41192,
+    "fixed_ms": 0.0,
+    "median": 0.40442,
+    "range95": [
+     0.37075,
+     0.43509
+    ],
+    "range95_halves": [
+     [
+      0.3713,
+      0.43973
+     ],
+     [
+      0.37044,
+      0.43258
+     ]
+    ],
+    "scatter_ms": 19.93432,
+    "redrawn_per_draw": 236.933,
+    "mark_share": 0.54804,
+    "scatter_ok": true
+   },
+   {
+    "level": "10",
+    "mark_ms": 10,
+    "percent": 5.42391,
+    "fixed_ms": 0.0,
+    "median": 0.46078,
+    "range95": [
+     0.42693,
+     0.49695
+    ],
+    "range95_halves": [
+     [
+      0.42718,
+      0.49692
+     ],
+     [
+      0.42636,
+      0.49894
+     ]
+    ],
+    "scatter_ms": 19.73115,
+    "redrawn_per_draw": 264.537,
+    "mark_share": 0.6766,
+    "scatter_ok": false
+   },
+   {
+    "level": "11",
+    "mark_ms": 11,
+    "percent": 4.06125,
+    "fixed_ms": 0.0,
+    "median": 0.51654,
+    "range95": [
+     0.48262,
+     0.54997
+    ],
+    "range95_halves": [
+     [
+      0.48326,
+      0.55006
+     ],
+     [
+      0.48194,
+      0.5481
+     ]
+    ],
+    "scatter_ms": 19.53042,
+    "redrawn_per_draw": 291.016,
+    "mark_share": 0.81868,
+    "scatter_ok": false
+   },
+   {
+    "level": "12",
+    "mark_ms": 12,
+    "percent": 1.529,
+    "fixed_ms": 0.0,
+    "median": 0.56962,
+    "range95": [
+     0.53766,
+     0.60231
+    ],
+    "range95_halves": [
+     [
+      0.53756,
+      0.60372
+     ],
+     [
+      0.53792,
+      0.60196
+     ]
+    ],
+    "scatter_ms": 19.27037,
+    "redrawn_per_draw": 314.707,
+    "mark_share": 0.9743,
+    "scatter_ok": false
+   },
+   {
+    "level": "limit",
+    "mark_ms": 12.15724,
+    "percent": 0.0,
+    "fixed_ms": 0.0,
+    "median": 0.57786,
+    "range95": [
+     0.54431,
+     0.60856
+    ],
+    "range95_halves": [
+     [
+      0.54427,
+      0.60697
+     ],
+     [
+      0.54431,
+      0.60955
+     ]
+    ],
+    "scatter_ms": 19.24796,
+    "redrawn_per_draw": 318.284,
+    "mark_share": 1.0,
+    "scatter_ok": false
+   },
+   {
+    "level": "true_ms",
+    "mark_ms": 0,
+    "percent": 0.0,
+    "fixed_ms": 18.50066,
+    "median": 0.57744,
+    "range95": [
+     0.54991,
+     0.60889
+    ],
+    "range95_halves": [
+     [
+      0.54781,
+      0.60978
+     ],
+     [
+      0.55206,
+      0.60705
+     ]
+    ],
+    "scatter_ms": 19.10026,
+    "redrawn_per_draw": 308.006,
+    "mark_share": 0.0,
+    "scatter_ok": false
+   }
+  ],
+  "controls_pass": true,
+  "answer": "8",
+  "answer_halves": [
+   "8",
+   "8"
+  ]
+ },
+ "MED_NO_DATE": {
+  "dates_groups_calls": [
+   76,
+   165,
+   2780
+  ],
+  "score": 0.27097,
+  "scatter_ms": 20.45384,
+  "limit_ms": 12.14068,
+  "levels": [
+   {
+    "level": "0",
+    "mark_ms": 0,
+    "percent": 9.46032,
+    "fixed_ms": 0.0,
+    "median": -0.25843,
+    "range95": [
+     -0.27804,
+     -0.2365
+    ],
+    "range95_halves": [
+     [
+      -0.27879,
+      -0.24039
+     ],
+     [
+      -0.27789,
+      -0.23529
+     ]
+    ],
+    "scatter_ms": 20.44668,
+    "redrawn_per_draw": 14.958,
+    "mark_share": 0.0,
+    "scatter_ok": true
+   },
+   {
+    "level": "1",
+    "mark_ms": 1,
+    "percent": 9.42817,
+    "fixed_ms": 0.0,
+    "median": -0.22775,
+    "range95": [
+     -0.24903,
+     -0.20446
+    ],
+    "range95_halves": [
+     [
+      -0.25048,
+      -0.20391
+     ],
+     [
+      -0.24892,
+      -0.20631
+     ]
+    ],
+    "scatter_ms": 20.45789,
+    "redrawn_per_draw": 17.865,
+    "mark_share": 0.00678,
+    "scatter_ok": true
+   },
+   {
+    "level": "2",
+    "mark_ms": 2,
+    "percent": 9.33107,
+    "fixed_ms": 0.0,
+    "median": -0.15009,
+    "range95": [
+     -0.17407,
+     -0.12481
+    ],
+    "range95_halves": [
+     [
+      -0.17327,
+      -0.1258
+     ],
+     [
+      -0.17578,
+      -0.12481
+     ]
+    ],
+    "scatter_ms": 20.44252,
+    "redrawn_per_draw": 26.047,
+    "mark_share": 0.02714,
+    "scatter_ok": true
+   },
+   {
+    "level": "2.8",
+    "mark_ms": 2.8,
+    "percent": 9.20528,
+    "fixed_ms": 0.0,
+    "median": -0.07091,
+    "range95": [
+     -0.09762,
+     -0.04336
+    ],
+    "range95_halves": [
+     [
+      -0.09694,
+      -0.04359
+     ],
+     [
+      -0.09786,
+      -0.04296
+     ]
+    ],
+    "scatter_ms": 20.42923,
+    "redrawn_per_draw": 37.366,
+    "mark_share": 0.05319,
+    "scatter_ok": true
+   },
+   {
+    "level": "3",
+    "mark_ms": 3,
+    "percent": 9.16694,
+    "fixed_ms": 0.0,
+    "median": -0.05136,
+    "range95": [
+     -0.07845,
+     -0.02354
+    ],
+    "range95_halves": [
+     [
+      -0.07845,
+      -0.02374
+     ],
+     [
+      -0.07853,
+      -0.02351
+     ]
+    ],
+    "scatter_ms": 20.45032,
+    "redrawn_per_draw": 41.582,
+    "mark_share": 0.06106,
+    "scatter_ok": true
+   },
+   {
+    "level": "4",
+    "mark_ms": 4,
+    "percent": 8.93211,
+    "fixed_ms": 0.0,
+    "median": 0.04472,
+    "range95": [
+     0.01589,
+     0.07546
+    ],
+    "range95_halves": [
+     [
+      0.01474,
+      0.07596
+     ],
+     [
+      0.01684,
+      0.07517
+     ]
+    ],
+    "scatter_ms": 20.3902,
+    "redrawn_per_draw": 65.971,
+    "mark_share": 0.10855,
+    "scatter_ok": true
+   },
+   {
+    "level": "5",
+    "mark_ms": 5,
+    "percent": 8.62078,
+    "fixed_ms": 0.0,
+    "median": 0.13147,
+    "range95": [
+     0.09887,
+     0.16457
+    ],
+    "range95_halves": [
+     [
+      0.10064,
+      0.16447
+     ],
+     [
+      0.09599,
+      0.16457
+     ]
+    ],
+    "scatter_ms": 20.3832,
+    "redrawn_per_draw": 96.468,
+    "mark_share": 0.16961,
+    "scatter_ok": true
+   },
+   {
+    "level": "6",
+    "mark_ms": 6,
+    "percent": 8.22427,
+    "fixed_ms": 0.0,
+    "median": 0.20972,
+    "range95": [
+     0.17496,
+     0.24408
+    ],
+    "range95_halves": [
+     [
+      0.17251,
+      0.24554
+     ],
+     [
+      0.17704,
+      0.24068
+     ]
+    ],
+    "scatter_ms": 20.30799,
+    "redrawn_per_draw": 130.836,
+    "mark_share": 0.24424,
+    "scatter_ok": true
+   },
+   {
+    "level": "7",
+    "mark_ms": 7,
+    "percent": 7.7295,
+    "fixed_ms": 0.0,
+    "median": 0.28057,
+    "range95": [
+     0.24912,
+     0.31533
+    ],
+    "range95_halves": [
+     [
+      0.24613,
+      0.31589
+     ],
+     [
+      0.24999,
+      0.31404
+     ]
+    ],
+    "scatter_ms": 20.17809,
+    "redrawn_per_draw": 163.939,
+    "mark_share": 0.33244,
+    "scatter_ok": true
+   },
+   {
+    "level": "7.4",
+    "mark_ms": 7.4,
+    "percent": 7.49985,
+    "fixed_ms": 0.0,
+    "median": 0.30554,
+    "range95": [
+     0.26963,
+     0.33872
+    ],
+    "range95_halves": [
+     [
+      0.26946,
+      0.33957
+     ],
+     [
+      0.26963,
+      0.33776
+     ]
+    ],
+    "scatter_ms": 20.14654,
+    "redrawn_per_draw": 177.422,
+    "mark_share": 0.37152,
+    "scatter_ok": true
+   },
+   {
+    "level": "8",
+    "mark_ms": 8,
+    "percent": 7.11599,
+    "fixed_ms": 0.0,
+    "median": 0.34553,
+    "range95": [
+     0.31226,
+     0.37671
+    ],
+    "range95_halves": [
+     [
+      0.31202,
+      0.37394
+     ],
+     [
+      0.3133,
+      0.37829
+     ]
+    ],
+    "scatter_ms": 20.0823,
+    "redrawn_per_draw": 196.848,
+    "mark_share": 0.4342,
+    "scatter_ok": true
+   },
+   {
+    "level": "9",
+    "mark_ms": 9,
+    "percent": 6.34941,
+    "fixed_ms": 0.0,
+    "median": 0.40557,
+    "range95": [
+     0.37184,
+     0.44126
+    ],
+    "range95_halves": [
+     [
+      0.37184,
+      0.44157
+     ],
+     [
+      0.37124,
+      0.4387
+     ]
+    ],
+    "scatter_ms": 19.92401,
+    "redrawn_per_draw": 226.107,
+    "mark_share": 0.54954,
+    "scatter_ok": true
+   },
+   {
+    "level": "10",
+    "mark_ms": 10,
+    "percent": 5.36455,
+    "fixed_ms": 0.0,
+    "median": 0.46192,
+    "range95": [
+     0.42717,
+     0.49361
+    ],
+    "range95_halves": [
+     [
+      0.42832,
+      0.49248
+     ],
+     [
+      0.42467,
+      0.49594
+     ]
+    ],
+    "scatter_ms": 19.74031,
+    "redrawn_per_draw": 253.745,
+    "mark_share": 0.67844,
+    "scatter_ok": false
+   },
+   {
+    "level": "11",
+    "mark_ms": 11,
+    "percent": 4.00343,
+    "fixed_ms": 0.0,
+    "median": 0.51719,
+    "range95": [
+     0.48366,
+     0.54971
+    ],
+    "range95_halves": [
+     [
+      0.48341,
+      0.55037
+     ],
+     [
+      0.48415,
+      0.54953
+     ]
+    ],
+    "scatter_ms": 19.51885,
+    "redrawn_per_draw": 278.901,
+    "mark_share": 0.82092,
+    "scatter_ok": false
+   },
+   {
+    "level": "12",
+    "mark_ms": 12,
+    "percent": 1.43597,
+    "fixed_ms": 0.0,
+    "median": 0.56825,
+    "range95": [
+     0.53794,
+     0.60435
+    ],
+    "range95_halves": [
+     [
+      0.5381,
+      0.60382
+     ],
+     [
+      0.53719,
+      0.60435
+     ]
+    ],
+    "scatter_ms": 19.27837,
+    "redrawn_per_draw": 301.068,
+    "mark_share": 0.97696,
+    "scatter_ok": false
+   },
+   {
+    "level": "limit",
+    "mark_ms": 12.14068,
+    "percent": 0.0,
+    "fixed_ms": 0.0,
+    "median": 0.57612,
+    "range95": [
+     0.54305,
+     0.61079
+    ],
+    "range95_halves": [
+     [
+      0.54498,
+      0.61114
+     ],
+     [
+      0.54052,
+      0.61026
+     ]
+    ],
+    "scatter_ms": 19.2505,
+    "redrawn_per_draw": 304.484,
+    "mark_share": 1.0,
+    "scatter_ok": false
+   },
+   {
+    "level": "true_ms",
+    "mark_ms": 0,
+    "percent": 0.0,
+    "fixed_ms": 18.4935,
+    "median": 0.57642,
+    "range95": [
+     0.54345,
+     0.60564
+    ],
+    "range95_halves": [
+     [
+      0.54262,
+      0.60339
+     ],
+     [
+      0.54472,
+      0.60589
+     ]
+    ],
+    "scatter_ms": 19.11056,
+    "redrawn_per_draw": 294.753,
+    "mark_share": 0.0,
+    "scatter_ok": false
+   }
+  ],
+  "controls_pass": true,
+  "answer": "7",
+  "answer_halves": [
+   "7",
+   "7"
+  ]
+ },
+ "PAC": {
+  "dates_groups_calls": [
+   104,
+   172,
+   2576
+  ],
+  "score": 0.22734,
+  "scatter_ms": 26.61572,
+  "limit_ms": 15.59256,
+  "levels": [
+   {
+    "level": "0",
+    "mark_ms": 0,
+    "percent": 10.75066,
+    "fixed_ms": 0.0,
+    "median": -0.16605,
+    "range95": [
+     -0.18639,
+     -0.14568
+    ],
+    "range95_halves": [
+     [
+      -0.18547,
+      -0.14482
+     ],
+     [
+      -0.18739,
+      -0.14703
+     ]
+    ],
+    "scatter_ms": 26.64436,
+    "redrawn_per_draw": 0.059,
+    "mark_share": 0.0,
+    "scatter_ok": true
+   },
+   {
+    "level": "1",
+    "mark_ms": 1,
+    "percent": 10.72853,
+    "fixed_ms": 0.0,
+    "median": -0.16048,
+    "range95": [
+     -0.18229,
+     -0.13962
+    ],
+    "range95_halves": [
+     [
+      -0.18125,
+      -0.13904
+     ],
+     [
+      -0.18401,
+      -0.13973
+     ]
+    ],
+    "scatter_ms": 26.61865,
+    "redrawn_per_draw": 0.143,
+    "mark_share": 0.00411,
+    "scatter_ok": true
+   },
+   {
+    "level": "2",
+    "mark_ms": 2,
+    "percent": 10.66186,
+    "fixed_ms": 0.0,
+    "median": -0.14422,
+    "range95": [
+     -0.16629,
+     -0.12397
+    ],
+    "range95_halves": [
+     [
+      -0.16659,
+      -0.12277
+     ],
+     [
+      -0.16613,
+      -0.12511
+     ]
+    ],
+    "scatter_ms": 26.63094,
+    "redrawn_per_draw": 0.45,
+    "mark_share": 0.01645,
+    "scatter_ok": true
+   },
+   {
+    "level": "2.8",
+    "mark_ms": 2.8,
+    "percent": 10.5759,
+    "fixed_ms": 0.0,
+    "median": -0.1259,
+    "range95": [
+     -0.14808,
+     -0.10497
+    ],
+    "range95_halves": [
+     [
+      -0.14808,
+      -0.10558
+     ],
+     [
+      -0.14811,
+      -0.10454
+     ]
+    ],
+    "scatter_ms": 26.61389,
+    "redrawn_per_draw": 0.955,
+    "mark_share": 0.03225,
+    "scatter_ok": true
+   },
+   {
+    "level": "3",
+    "mark_ms": 3,
+    "percent": 10.5498,
+    "fixed_ms": 0.0,
+    "median": -0.1199,
+    "range95": [
+     -0.14143,
+     -0.0967
+    ],
+    "range95_halves": [
+     [
+      -0.14013,
+      -0.096
+     ],
+     [
+      -0.14194,
+      -0.09874
+     ]
+    ],
+    "scatter_ms": 26.62055,
+    "redrawn_per_draw": 1.117,
+    "mark_share": 0.03702,
+    "scatter_ok": true
+   },
+   {
+    "level": "4",
+    "mark_ms": 4,
+    "percent": 10.39089,
+    "fixed_ms": 0.0,
+    "median": -0.0884,
+    "range95": [
+     -0.11269,
+     -0.06331
+    ],
+    "range95_halves": [
+     [
+      -0.11269,
+      -0.06454
+     ],
+     [
+      -0.11278,
+      -0.06307
+     ]
+    ],
+    "scatter_ms": 26.63159,
+    "redrawn_per_draw": 2.325,
+    "mark_share": 0.06581,
+    "scatter_ok": true
+   },
+   {
+    "level": "5",
+    "mark_ms": 5,
+    "percent": 10.18294,
+    "fixed_ms": 0.0,
+    "median": -0.05171,
+    "range95": [
+     -0.07687,
+     -0.0262
+    ],
+    "range95_halves": [
+     [
+      -0.07748,
+      -0.0262
+     ],
+     [
+      -0.07606,
+      -0.02656
+     ]
+    ],
+    "scatter_ms": 26.61965,
+    "redrawn_per_draw": 3.988,
+    "mark_share": 0.10283,
+    "scatter_ok": true
+   },
+   {
+    "level": "6",
+    "mark_ms": 6,
+    "percent": 9.92286,
+    "fixed_ms": 0.0,
+    "median": -0.01154,
+    "range95": [
+     -0.03729,
+     0.01605
+    ],
+    "range95_halves": [
+     [
+      -0.03588,
+      0.01539
+     ],
+     [
+      -0.04003,
+      0.01653
+     ]
+    ],
+    "scatter_ms": 26.62154,
+    "redrawn_per_draw": 6.014,
+    "mark_share": 0.14807,
+    "scatter_ok": true
+   },
+   {
+    "level": "7",
+    "mark_ms": 7,
+    "percent": 9.60642,
+    "fixed_ms": 0.0,
+    "median": 0.03162,
+    "range95": [
+     0.00078,
+     0.0595
+    ],
+    "range95_halves": [
+     [
+      -0.00078,
+      0.06025
+     ],
+     [
+      0.0029,
+      0.05929
+     ]
+    ],
+    "scatter_ms": 26.57919,
+    "redrawn_per_draw": 8.903,
+    "mark_share": 0.20154,
+    "scatter_ok": true
+   },
+   {
+    "level": "7.4",
+    "mark_ms": 7.4,
+    "percent": 9.46283,
+    "fixed_ms": 0.0,
+    "median": 0.04757,
+    "range95": [
+     0.01975,
+     0.07932
+    ],
+    "range95_halves": [
+     [
+      0.01975,
+      0.08036
+     ],
+     [
+      0.01837,
+      0.07812
+     ]
+    ],
+    "scatter_ms": 26.59766,
+    "redrawn_per_draw": 9.873,
+    "mark_share": 0.22523,
+    "scatter_ok": true
+   },
+   {
+    "level": "8",
+    "mark_ms": 8,
+    "percent": 9.22782,
+    "fixed_ms": 0.0,
+    "median": 0.07242,
+    "range95": [
+     0.04311,
+     0.10549
+    ],
+    "range95_halves": [
+     [
+      0.04003,
+      0.10447
+     ],
+     [
+      0.04573,
+      0.1073
+     ]
+    ],
+    "scatter_ms": 26.58697,
+    "redrawn_per_draw": 12.197,
+    "mark_share": 0.26324,
+    "scatter_ok": true
+   },
+   {
+    "level": "9",
+    "mark_ms": 9,
+    "percent": 8.77903,
+    "fixed_ms": 0.0,
+    "median": 0.11519,
+    "range95": [
+     0.08438,
+     0.14795
+    ],
+    "range95_halves": [
+     [
+      0.08511,
+      0.14799
+     ],
+     [
+      0.0832,
+      0.14783
+     ]
+    ],
+    "scatter_ms": 26.57257,
+    "redrawn_per_draw": 15.8,
+    "mark_share": 0.33316,
+    "scatter_ok": true
+   },
+   {
+    "level": "10",
+    "mark_ms": 10,
+    "percent": 8.24859,
+    "fixed_ms": 0.0,
+    "median": 0.15632,
+    "range95": [
+     0.12209,
+     0.1899
+    ],
+    "range95_halves": [
+     [
+      0.12109,
+      0.19012
+     ],
+     [
+      0.12316,
+      0.18929
+     ]
+    ],
+    "scatter_ms": 26.53679,
+    "redrawn_per_draw": 20.248,
+    "mark_share": 0.41131,
+    "scatter_ok": true
+   },
+   {
+    "level": "11",
+    "mark_ms": 11,
+    "percent": 7.61948,
+    "fixed_ms": 0.0,
+    "median": 0.19577,
+    "range95": [
+     0.16291,
+     0.23236
+    ],
+    "range95_halves": [
+     [
+      0.16174,
+      0.23236
+     ],
+     [
+      0.16498,
+      0.23052
+     ]
+    ],
+    "scatter_ms": 26.49739,
+    "redrawn_per_draw": 24.866,
+    "mark_share": 0.49768,
+    "scatter_ok": true
+   },
+   {
+    "level": "12",
+    "mark_ms": 12,
+    "percent": 6.86461,
+    "fixed_ms": 0.0,
+    "median": 0.23339,
+    "range95": [
+     0.20093,
+     0.26905
+    ],
+    "range95_halves": [
+     [
+      0.20107,
+      0.26871
+     ],
+     [
+      0.19942,
+      0.26905
+     ]
+    ],
+    "scatter_ms": 26.46697,
+    "redrawn_per_draw": 30.373,
+    "mark_share": 0.59228,
+    "scatter_ok": true
+   },
+   {
+    "level": "13",
+    "mark_ms": 13,
+    "percent": 5.9362,
+    "fixed_ms": 0.0,
+    "median": 0.27015,
+    "range95": [
+     0.23925,
+     0.30693
+    ],
+    "range95_halves": [
+     [
+      0.23851,
+      0.30882
+     ],
+     [
+      0.2395,
+      0.30372
+     ]
+    ],
+    "scatter_ms": 26.41923,
+    "redrawn_per_draw": 35.256,
+    "mark_share": 0.69511,
+    "scatter_ok": true
+   },
+   {
+    "level": "14",
+    "mark_ms": 14,
+    "percent": 4.73322,
+    "fixed_ms": 0.0,
+    "median": 0.30543,
+    "range95": [
+     0.27101,
+     0.33855
+    ],
+    "range95_halves": [
+     [
+      0.26948,
+      0.33755
+     ],
+     [
+      0.27156,
+      0.33862
+     ]
+    ],
+    "scatter_ms": 26.37979,
+    "redrawn_per_draw": 41.228,
+    "mark_share": 0.80616,
+    "scatter_ok": true
+   },
+   {
+    "level": "15",
+    "mark_ms": 15,
+    "percent": 2.93557,
+    "fixed_ms": 0.0,
+    "median": 0.33701,
+    "range95": [
+     0.30614,
+     0.37128
+    ],
+    "range95_halves": [
+     [
+      0.30664,
+      0.37267
+     ],
+     [
+      0.3046,
+      0.36874
+     ]
+    ],
+    "scatter_ms": 26.29198,
+    "redrawn_per_draw": 47.016,
+    "mark_share": 0.92544,
+    "scatter_ok": true
+   },
+   {
+    "level": "limit",
+    "mark_ms": 15.59256,
+    "percent": 0.0,
+    "fixed_ms": 0.0,
+    "median": 0.3577,
+    "range95": [
+     0.32733,
+     0.39526
+    ],
+    "range95_halves": [
+     [
+      0.32579,
+      0.39327
+     ],
+     [
+      0.32865,
+      0.39719
+     ]
+    ],
+    "scatter_ms": 26.26027,
+    "redrawn_per_draw": 50.2,
+    "mark_share": 1.0,
+    "scatter_ok": true
+   },
+   {
+    "level": "true_ms",
+    "mark_ms": 0,
+    "percent": 0.0,
+    "fixed_ms": 24.89283,
+    "median": 0.35703,
+    "range95": [
+     0.32643,
+     0.39151
+    ],
+    "range95_halves": [
+     [
+      0.32832,
+      0.38933
+     ],
+     [
+      0.32041,
+      0.39421
+     ]
+    ],
+    "scatter_ms": 26.16728,
+    "redrawn_per_draw": 60.956,
+    "mark_share": 0.0,
+    "scatter_ok": true
+   }
+  ],
+  "controls_pass": true,
+  "answer": "11",
+  "answer_halves": [
+   "11",
+   "11"
+  ]
+ },
+ "PAC_NO_COARSE": {
+  "dates_groups_calls": [
+   95,
+   159,
+   2347
+  ],
+  "score": 0.25595,
+  "scatter_ms": 26.24251,
+  "limit_ms": 15.35201,
+  "levels": [
+   {
+    "level": "0",
+    "mark_ms": 0,
+    "percent": 10.68464,
+    "fixed_ms": 0.0,
+    "median": -0.17234,
+    "range95": [
+     -0.1945,
+     -0.15086
+    ],
+    "range95_halves": [
+     [
+      -0.19472,
+      -0.15086
+     ],
+     [
+      -0.19389,
+      -0.15123
+     ]
+    ],
+    "scatter_ms": 26.27205,
+    "redrawn_per_draw": 0.064,
+    "mark_share": 0.0,
+    "scatter_ok": true
+   },
+   {
+    "level": "1",
+    "mark_ms": 1,
+    "percent": 10.66195,
+    "fixed_ms": 0.0,
+    "median": -0.16609,
+    "range95": [
+     -0.18836,
+     -0.14455
+    ],
+    "range95_halves": [
+     [
+      -0.19054,
+      -0.14652
+     ],
+     [
+      -0.18761,
+      -0.14244
+     ]
+    ],
+    "scatter_ms": 26.24939,
+    "redrawn_per_draw": 0.134,
+    "mark_share": 0.00424,
+    "scatter_ok": true
+   },
+   {
+    "level": "2",
+    "mark_ms": 2,
+    "percent": 10.59358,
+    "fixed_ms": 0.0,
+    "median": -0.14999,
+    "range95": [
+     -0.17241,
+     -0.12759
+    ],
+    "range95_halves": [
+     [
+      -0.1703,
+      -0.12759
+     ],
+     [
+      -0.17386,
+      -0.12788
+     ]
+    ],
+    "scatter_ms": 26.24353,
+    "redrawn_per_draw": 0.429,
+    "mark_share": 0.01697,
+    "scatter_ok": true
+   },
+   {
+    "level": "2.8",
+    "mark_ms": 2.8,
+    "percent": 10.50543,
+    "fixed_ms": 0.0,
+    "median": -0.1293,
+    "range95": [
+     -0.15369,
+     -0.10556
+    ],
+    "range95_halves": [
+     [
+      -0.15501,
+      -0.10699
+     ],
+     [
+      -0.15283,
+      -0.10539
+     ]
+    ],
+    "scatter_ms": 26.24481,
+    "redrawn_per_draw": 1.032,
+    "mark_share": 0.03326,
+    "scatter_ok": true
+   },
+   {
+    "level": "3",
+    "mark_ms": 3,
+    "percent": 10.47865,
+    "fixed_ms": 0.0,
+    "median": -0.12197,
+    "range95": [
+     -0.14561,
+     -0.09855
+    ],
+    "range95_halves": [
+     [
+      -0.14661,
+      -0.09899
+     ],
+     [
+      -0.14467,
+      -0.09855
+     ]
+    ],
+    "scatter_ms": 26.22047,
+    "redrawn_per_draw": 1.132,
+    "mark_share": 0.03819,
+    "scatter_ok": true
+   },
+   {
+    "level": "4",
+    "mark_ms": 4,
+    "percent": 10.31559,
+    "fixed_ms": 0.0,
+    "median": -0.08832,
+    "range95": [
+     -0.11378,
+     -0.06381
+    ],
+    "range95_halves": [
+     [
+      -0.11394,
+      -0.06173
+     ],
+     [
+      -0.11378,
+      -0.06553
+     ]
+    ],
+    "scatter_ms": 26.24411,
+    "redrawn_per_draw": 2.288,
+    "mark_share": 0.06789,
+    "scatter_ok": true
+   },
+   {
+    "level": "5",
+    "mark_ms": 5,
+    "percent": 10.10208,
+    "fixed_ms": 0.0,
+    "median": -0.0493,
+    "range95": [
+     -0.07671,
+     -0.0212
+    ],
+    "range95_halves": [
+     [
+      -0.07685,
+      -0.0212
+     ],
+     [
+      -0.07666,
+      -0.02159
+     ]
+    ],
+    "scatter_ms": 26.23854,
+    "redrawn_per_draw": 3.912,
+    "mark_share": 0.10607,
+    "scatter_ok": true
+   },
+   {
+    "level": "6",
+    "mark_ms": 6,
+    "percent": 9.83482,
+    "fixed_ms": 0.0,
+    "median": -0.00566,
+    "range95": [
+     -0.03609,
+     0.0226
+    ],
+    "range95_halves": [
+     [
+      -0.03715,
+      0.0226
+     ],
+     [
+      -0.03585,
+      0.02223
+     ]
+    ],
+    "scatter_ms": 26.2523,
+    "redrawn_per_draw": 6.104,
+    "mark_share": 0.15275,
+    "scatter_ok": true
+   },
+   {
+    "level": "7",
+    "mark_ms": 7,
+    "percent": 9.5093,
+    "fixed_ms": 0.0,
+    "median": 0.03893,
+    "range95": [
+     0.0103,
+     0.06998
+    ],
+    "range95_halves": [
+     [
+      0.00923,
+      0.06887
+     ],
+     [
+      0.01079,
+      0.06998
+     ]
+    ],
+    "scatter_ms": 26.23058,
+    "redrawn_per_draw": 8.788,
+    "mark_share": 0.20791,
+    "scatter_ok": true
+   },
+   {
+    "level": "7.4",
+    "mark_ms": 7.4,
+    "percent": 9.36145,
+    "fixed_ms": 0.0,
+    "median": 0.05451,
+    "range95": [
+     0.02549,
+     0.09029
+    ],
+    "range95_halves": [
+     [
+      0.02549,
+      0.09195
+     ],
+     [
+      0.02489,
+      0.08491
+     ]
+    ],
+    "scatter_ms": 26.23847,
+    "redrawn_per_draw": 10.063,
+    "mark_share": 0.23234,
+    "scatter_ok": true
+   },
+   {
+    "level": "8",
+    "mark_ms": 8,
+    "percent": 9.11927,
+    "fixed_ms": 0.0,
+    "median": 0.08274,
+    "range95": [
+     0.05187,
+     0.11724
+    ],
+    "range95_halves": [
+     [
+      0.05364,
+      0.11564
+     ],
+     [
+      0.05143,
+      0.11924
+     ]
+    ],
+    "scatter_ms": 26.20776,
+    "redrawn_per_draw": 12.128,
+    "mark_share": 0.27155,
+    "scatter_ok": true
+   },
+   {
+    "level": "9",
+    "mark_ms": 9,
+    "percent": 8.65601,
+    "fixed_ms": 0.0,
+    "median": 0.12615,
+    "range95": [
+     0.0944,
+     0.16058
+    ],
+    "range95_halves": [
+     [
+      0.0944,
+      0.16081
+     ],
+     [
+      0.09421,
+      0.15905
+     ]
+    ],
+    "scatter_ms": 26.18355,
+    "redrawn_per_draw": 15.972,
+    "mark_share": 0.34368,
+    "scatter_ok": true
+   },
+   {
+    "level": "10",
+    "mark_ms": 10,
+    "percent": 8.10699,
+    "fixed_ms": 0.0,
+    "median": 0.16902,
+    "range95": [
+     0.13837,
+     0.20572
+    ],
+    "range95_halves": [
+     [
+      0.13866,
+      0.20796
+     ],
+     [
+      0.1383,
+      0.20277
+     ]
+    ],
+    "scatter_ms": 26.17593,
+    "redrawn_per_draw": 20.058,
+    "mark_share": 0.4243,
+    "scatter_ok": true
+   },
+   {
+    "level": "11",
+    "mark_ms": 11,
+    "percent": 7.45327,
+    "fixed_ms": 0.0,
+    "median": 0.21084,
+    "range95": [
+     0.17683,
+     0.24694
+    ],
+    "range95_halves": [
+     [
+      0.17683,
+      0.24783
+     ],
+     [
+      0.17657,
+      0.24559
+     ]
+    ],
+    "scatter_ms": 26.11168,
+    "redrawn_per_draw": 24.98,
+    "mark_share": 0.5134,
+    "scatter_ok": true
+   },
+   {
+    "level": "12",
+    "mark_ms": 12,
+    "percent": 6.66411,
+    "fixed_ms": 0.0,
+    "median": 0.24932,
+    "range95": [
+     0.21514,
+     0.28707
+    ],
+    "range95_halves": [
+     [
+      0.21363,
+      0.28327
+     ],
+     [
+      0.2168,
+      0.28779
+     ]
+    ],
+    "scatter_ms": 26.08053,
+    "redrawn_per_draw": 30.217,
+    "mark_share": 0.61099,
+    "scatter_ok": true
+   },
+   {
+    "level": "13",
+    "mark_ms": 13,
+    "percent": 5.68338,
+    "fixed_ms": 0.0,
+    "median": 0.28669,
+    "range95": [
+     0.25312,
+     0.32344
+    ],
+    "range95_halves": [
+     [
+      0.25363,
+      0.32276
+     ],
+     [
+      0.25178,
+      0.32344
+     ]
+    ],
+    "scatter_ms": 26.02054,
+    "redrawn_per_draw": 35.662,
+    "mark_share": 0.71706,
+    "scatter_ok": true
+   },
+   {
+    "level": "14",
+    "mark_ms": 14,
+    "percent": 4.38434,
+    "fixed_ms": 0.0,
+    "median": 0.3218,
+    "range95": [
+     0.28983,
+     0.35882
+    ],
+    "range95_halves": [
+     [
+      0.28897,
+      0.35998
+     ],
+     [
+      0.28999,
+      0.35767
+     ]
+    ],
+    "scatter_ms": 25.97036,
+    "redrawn_per_draw": 40.938,
+    "mark_share": 0.83162,
+    "scatter_ok": true
+   },
+   {
+    "level": "15",
+    "mark_ms": 15,
+    "percent": 2.27493,
+    "fixed_ms": 0.0,
+    "median": 0.35835,
+    "range95": [
+     0.32458,
+     0.39335
+    ],
+    "range95_halves": [
+     [
+      0.32665,
+      0.39825
+     ],
+     [
+      0.32271,
+      0.39254
+     ]
+    ],
+    "scatter_ms": 25.89547,
+    "redrawn_per_draw": 46.777,
+    "mark_share": 0.95467,
+    "scatter_ok": true
+   },
+   {
+    "level": "limit",
+    "mark_ms": 15.35201,
+    "percent": 0.0,
+    "fixed_ms": 0.0,
+    "median": 0.37038,
+    "range95": [
+     0.33619,
+     0.40383
+    ],
+    "range95_halves": [
+     [
+      0.33788,
+      0.4029
+     ],
+     [
+      0.33487,
+      0.40531
+     ]
+    ],
+    "scatter_ms": 25.84754,
+    "redrawn_per_draw": 49.021,
+    "mark_share": 1.0,
+    "scatter_ok": true
+   },
+   {
+    "level": "true_ms",
+    "mark_ms": 0,
+    "percent": 0.0,
+    "fixed_ms": 24.52007,
+    "median": 0.37003,
+    "range95": [
+     0.33772,
+     0.40591
+    ],
+    "range95_halves": [
+     [
+      0.33678,
+      0.4056
+     ],
+     [
+      0.33824,
+      0.40612
+     ]
+    ],
+    "scatter_ms": 25.75285,
+    "redrawn_per_draw": 60.022,
+    "mark_share": 0.0,
+    "scatter_ok": true
+   }
+  ],
+  "controls_pass": true,
+  "answer": "12",
+  "answer_halves": [
+   "12",
+   "12"
+  ]
+ }
+}

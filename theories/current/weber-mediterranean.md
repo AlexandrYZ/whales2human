@@ -30,6 +30,8 @@ On the pre-registered primary sample (`ALL_4_10_CLEAN`: `79` dates, `237` groups
 | `NC_4_CLEAN` (added after scoring) | 77 | 169 | 2,820 | 8,460 | 4.44172 | 4.78987 | 4.36833 | `+0.34815 [+0.21694, +0.53688]` | `+0.37382` (`66/77`) | `+0.3560` | `18.79 / 14.07 ms` | `+0.5114` |
 | `NC_4_CLEAN_NO_2006_08_09` (added after scoring) | 76 | 165 | 2,780 | 8,340 | 4.44000 | 4.71098 | 4.35620 | `+0.27097 [+0.19287, +0.35249]` | `+0.30688` (`65/76`) | `+0.3893` | `18.79 / 14.07 ms` | `+0.5199` |
 
+**2026-12-27:** if the true error were a fixed percentage, marking error of about 8 ms per click would be needed to give the 4-click score above (7 ms without 2006-08-09). See [marking error in 4-click codas](marking-error-4click.md).
+
 ## Limits & Interpretation
 
 - **Row hygiene (`ALL_4_10_CLEAN`):** `5,291` total rows → `4,375` eligible calls (`412` dropped for `codacontam != clean`, `412` outside `4–10` clicks, `91` within-`(date, loc, nclicks)` `<= 2 ms` duplicates, `1` short/bad gap) → `3,426` calls in `237` groups of `>= 5` calls (`949` calls in smaller groups).
