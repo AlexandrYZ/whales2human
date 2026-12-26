@@ -11,6 +11,7 @@ import json
 import math
 import os
 from pathlib import Path
+import subprocess
 import wave
 
 for variable in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS"):
@@ -69,7 +70,14 @@ def decimal(value):
 
 def read_inputs(audio, table, counts):
     manifest = Path(__file__).resolve().parents[1] / "stereo-caller-label.sha256"
-    digests = {name: sha for sha, name in (line.split() for line in manifest.read_text().splitlines())}
+    if manifest.is_file():
+        lines = manifest.read_text(encoding="ascii").splitlines()
+    else:
+        lines = subprocess.check_output(
+            ["git", "show", "b03d103cabc09ad190b9404eef9f31bd250adbb5:experiments/stereo-caller-label.sha256"],
+            cwd=manifest.parents[1], encoding="ascii",
+        ).splitlines()
+    digests = {name: sha for sha, name in (line.split() for line in lines)}
     expected_table = digests["S19A/dswp-2014-2016-retagged-maor-2025.csv"]
     if hashlib.sha256(table.read_bytes()).hexdigest() != expected_table:
         raise ValueError("S19A checksum mismatch")
