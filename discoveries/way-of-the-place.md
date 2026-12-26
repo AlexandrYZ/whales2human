@@ -1,4 +1,4 @@
-# The common way of hunting whales is no habit of the place, the hour or the tide
+# At Blake Escarpment the common way of hunting whales is not mainly a habit of the place, the hour or the tide
 
 Sperm whales that hunt at one time at Blake Escarpment [tend to swim the same way](shared-course.md). The plainest rival was a habit: perhaps whales there always go that way at that hour, because of the light, a tide or the lie of the ground. Then no whale would have to mind another. [An earlier check](accepted-again.md#is-it-only-the-hour) by @solucas1 could not rule it out, and neither could [ours elsewhere](../experiments/place-hour/README.md).
 
