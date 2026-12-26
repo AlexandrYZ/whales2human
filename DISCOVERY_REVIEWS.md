@@ -1847,7 +1847,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#638](https://github.com/DenisSergeevitch/whales2human/pull/638). No discovery changed. [T-638](theories/current/reply-bend.md) bounds a smooth lag model on existing annotations. The single onset exception also fails a two-click check and cannot identify the caller or demonstrate a response.*
 
-2026-12-26 · @alitsvin · [#3201](https://github.com/DenisSergeevitch/whales2human/pull/3201) · No discovery changed. [T-640](theories/current/vertical-path.md) · Both assignments fit the three runs when distance can vary. No source was independently confirmed.
+2026-12-26 · @alitsvin · [#3201](https://github.com/DenisSergeevitch/whales2human/pull/3201) · No discovery changed. [T-640](theories/current/vertical-path.md) · Both assignments fit the three runs when distance can vary. No source was independently confirmed. [All five clicks](experiments/id-jointpath-all.md) allow either assignment with different required spans.
 
 *Reviewed 2026-12-21 in [#640](https://github.com/DenisSergeevitch/whales2human/pull/640). No discovery changed. [T-640 Vertical path](theories/current/vertical-path.md) shows compatibility at hypothetical allowances, with no independent source confirmation.*
 
