@@ -291,18 +291,29 @@ def schedule(rows, listing, sensor, tick_function):
     return scheduled, reserved, excluded
 
 
-def choices(row, real, listing, sensor, reserved):
+def choices(row, real, listing, sensor, reserved, audit):
     for lag in range(24, 97, 6):
         t, k, j = real.t - lag, real.k - lag * 10, real.j - lag * 10
         interval = k - 95, j + 30
-        if (overlaps(interval, reserved) or not listing.covered(row.rec, *interval)
-                or listing.collision(t, j)):
-            continue
-        control, _ = history(sensor, t, k, j, listing.counts(row.rec, t))
-        if control is not None:
-            separation = distance(real, control)
-            if separation is not None:
-                yield separation, lag, control
+        if overlaps(interval, reserved):
+            audit["overlap"] += 1
+        elif not listing.covered(row.rec, *interval):
+            audit["excerpt"] += 1
+        elif listing.collision(t, j):
+            audit["listed_click"] += 1
+        else:
+            control, fault = history(sensor, t, k, j, listing.counts(row.rec, t))
+            if fault:
+                audit[fault] += 1
+            elif control.sign != real.sign:
+                audit["sign"] += 1
+            else:
+                separation = distance(real, control)
+                if separation is None:
+                    audit["caliper"] += 1
+                else:
+                    audit["eligible"] += 1
+                    yield separation, lag, control
 
 
 def source_witness(row, same, other, offset):
@@ -349,16 +360,17 @@ def pairs(rows, other, offset, sensor, tick_function):
     scheduled, reserved, excluded = schedule(rows, listing, sensor, tick_function)
     decisions = [{"line": line, "reason": reason} for line, reason in excluded]
     for row, real in scheduled:
-        seen = list(choices(row, real, listing, sensor, reserved))
+        audit = Counter()
+        seen = list(choices(row, real, listing, sensor, reserved, audit))
         if not seen:
-            decisions.append({"line": row.line, "reason": "unmatched"})
+            decisions.append({"line": row.line, "reason": "unmatched", "earlier_filters": dict(audit)})
             continue
         separation, lag, control = min(seen, key=lambda value: value[:2])
         reserved.append(control.interval)
         real_fault = sensor.bad_window(real.k - 5, real.j + 30)
         control_fault = sensor.bad_window(control.k - 5, control.j + 30)
         decision = {"line": row.line, "lag": lag, "sign": real.sign, "distance": separation,
-                    "real_fault": real_fault, "control_fault": control_fault}
+                    "real_fault": real_fault, "control_fault": control_fault, "earlier_filters": dict(audit)}
         if real_fault or control_fault:
             decision["reason"] = "followup"
         else:
@@ -453,7 +465,12 @@ def summarize(cases):
     followup = dict(Counter(side + ":" + row[side + "_fault"] for rows in cases.values() for row in rows
                             if row["reason"] == "followup" for side in ("real", "control")
                             if row[side + "_fault"] is not None))
-    return {"funnel": funnel, "followup": followup, "daily": nominal, "clocks": controls,
+    earlier_filters = Counter()
+    for rows in cases.values():
+        for row in rows:
+            earlier_filters.update(row.get("earlier_filters", {}))
+    return {"funnel": funnel, "earlier_filters": dict(earlier_filters), "followup": followup,
+            "daily": nominal, "clocks": controls,
             "scored_pairs": sum(row["n"] for row in nominal.values()), "supported_dates": included,
             "descriptive_all_dates": balanced(scored_dates, nominal), "eligible_date_mean": result,
             "intervals": intervals, "omissions": omissions, "largest_scored_date": largest_scored,
