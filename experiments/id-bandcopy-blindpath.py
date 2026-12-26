@@ -57,20 +57,24 @@ calibration = {(a,b): round(start[b]-start[a]) for a,b in product(left, right)
 anchors = {}
 
 
-def status(a, b):
+def status(a, b, bank=calibration, shift=0, audit=None):
     if n[a] != 5 or n[b] != 5:
         return 'other_count'
     if a not in gaps or b not in gaps:
         return 'incomplete'
     if not compatible(gaps[a][::3], gaps[b][::3]):
         return 'outer'
-    pool = {pair: v for pair,v in calibration.items() if a != pair[0] and b != pair[1]}
+    pool = {pair: v for pair,v in bank.items() if a != pair[0] and b != pair[1]}
     votes = Counter(pool.values()).most_common()
     if not votes or votes[0][1] < 5 or (len(votes)>1 and votes[1][1] == votes[0][1]):
         return 'mode'
     modal = [p for p,v in pool.items() if v == votes[0][0]]
     freq = Counter(i for p in modal for i in p)
     ref = [(x,y) for x,y in modal if freq[x] == freq[y] == 1]
+    if audit is not None:
+        audit['references'] = len(ref)
+        audit['before'] = any(0 < start[a]-start[x] <= 180 for x,_ in ref)
+        audit['after'] = any(0 < start[x]-start[a] <= 180 for x,_ in ref)
     bracket = []
     for sign in (-1, 1):
         choices = [(sign*(start[x]-start[a]), x, y) for x,y in ref
@@ -79,6 +83,9 @@ def status(a, b):
             return 'no_bracket'
         _, x, y = min(choices)
         bracket.append((x, y))
+    if audit is not None:
+        audit['sections'] = [(rec[x],rec[y]) == (rec[a],rec[b]) for x,y in bracket]
+        audit['pair'] = tuple(bracket)
     if any((rec[x],rec[y]) != (rec[a],rec[b]) for x,y in bracket):
         return 'section'
     if any(not 0 < s*(start[y]-start[b]) <= 180 for s,(_,y) in zip((-1,1),bracket)):
@@ -88,9 +95,10 @@ def status(a, b):
     lo, hi = [start[y]-start[x] for x,y in bracket]
     if abs(lo-hi) > D('.15'):
         return 'offset'
-    if abs(start[b]-start[a]-(lo+hi)/2) > D('.25'):
+    if abs(start[b]-start[a]-(lo+hi)/2-shift) > D('.25'):
         return 'projection'
-    anchors[a,b] = bracket
+    if audit is None:
+        anchors[a,b] = bracket
     return 'pass'
 
 
@@ -167,3 +175,52 @@ if parts:
                                original_lower_m=old['span_lower_m'], original_upper_m=old['span_upper_m'],
                                lower_m=int(lower*1000000)/1000000, upper_m=-((-upper*1000000)//1)/1000000))
     save('spans',result)
+
+# Rebuild the comparison for each full-run mask. All five-click calls remain
+# candidates, including endpoints with a different partner under the new mask.
+masked = []
+retained = []
+for run in runs:
+    targets = [tuple(mapping[i] for i in p) for p in run]
+    excluded = {i for p in targets for i in p}
+    assert len(excluded) == 2*len(run)
+    bank = {(a,b): round(start[b]-start[a]) for a,b in product(left, right)
+            if a not in excluded and b not in excluded
+            and not start[a] <= 6432 <= start[a]+sum(gaps[a]) and compatible(gaps[a], gaps[b])}
+    other_runs = {mapping[i] for other in runs if other != run for p in other for i in p}
+    for shift in (0,-30,30):
+        diagnostic = {}
+        outcomes = {}
+        for i,j in product(left, right):
+            if n[i] == n[j] == 5:
+                why = {}
+                outcomes[i,j] = status(i,j,bank,shift,why)
+                if (i,j) in targets:
+                    diagnostic[i,j] = why
+        possible = {p for p,v in outcomes.items() if v == 'pass'}
+        degree = Counter(i for p in possible for i in p)
+        selected = {p for p in possible if all(degree[i] == 1 for i in p)}
+        reasons = Counter('ambiguous' if p in possible-selected else outcomes[p] for p in targets)
+        lost = [diagnostic[p] for p in targets if outcomes[p]=='no_bracket']
+        section = [diagnostic[p]['sections'] for p in targets if outcomes[p]=='section']
+        blocks = [list(v) for flag,v in groupby(range(len(run)), lambda i: targets[i] in selected) if flag]
+        pairs = {diagnostic[p]['pair'] for p in targets if p in selected}
+        assert all(excluded.isdisjoint(link) for pair in pairs for link in pair)
+        masked.append(dict(events=len(run), shift_s=shift, masked_views=len(excluded),
+                           date_passing=len(possible), date_unique=len(selected),
+                           reference_pairs=len(pairs),
+                           links_touching_other_runs=len({p for pair in pairs for p in pair
+                                                          if other_runs.intersection(p)}),
+                           missing_before=sum(not x['before'] for x in lost),
+                           missing_after=sum(not x['after'] for x in lost),
+                           wrong_before=sum(not x[0] for x in section),
+                           wrong_after=sum(not x[1] for x in section),
+                           **{k:reasons[k] for k in ('mode','no_bracket','section','time','clock',
+                                                      'offset','projection','ambiguous','pass')},
+                           edges=sum(len(g)-1 for g in blocks), longest=max(map(len,blocks), default=0)))
+        if not shift:
+            retained.extend((run,[run[i] for i in block]) for block in blocks if len(block)>=3)
+# This equality makes the existing span replay exact for the masked panels too.
+assert retained == parts
+save('masked',masked)
+print('Masked qualifying subruns',[(len(run),run.index(block[0])+1,len(block)) for run,block in retained])
