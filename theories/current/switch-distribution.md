@@ -20,7 +20,10 @@ switches across all tags, fewer than in any of its 999 rearrangements.
 That was a secondary count. [#1268](shared-pause.md) had picked 2.5 s
 after seeing the recordings. Two tags can also record the same call.
 
-Here take the tag with the most eligible starts per date, repeats included.
+The [pause guide](pause-summary.md) asks how often a tag wearer starts
+after another call. Here we measure pauses before known changes of label.
+
+Take the tag with the most eligible starts per date, repeats included.
 Fix the first and last calls in each run. Slide each label's entire
 sequence uniformly over the joint placements preserving order, no overlap
 and at most 10 s between starts. A switch is a change of local Whale label
@@ -88,9 +91,12 @@ Assayag, Gero, Paradise and Diamant ([S19A](../../SOURCES.md#s19a-retagged-deplo
 Of 3,933 marks, 157 lacked a role or focal flag, 59 failed a release cut
 and 36 were tied. The [291 runs](../../experiments/switch-distribution-plan.md)
 of four or more calls gave 1,049 targets, 848 on the selected tags.
-All dates were reused. Wearers recur. Codex separately rebuilt four-call
-windows with rational times and swept pooled jumps in time order.
-All four sets of 1,000 counts and maxima and all date omissions agreed.
+All dates were reused. Wearers recur. Codex wrote both implementations.
+The [separate recount](../../experiments/switch_distribution_check.py)
+rebuilds four-call windows with rational times and sweeps pooled jumps
+in time order. [Comparing the outputs](../../experiments/README.md#switches-at-every-cutoff)
+gave identical counts and maxima for all four sets of 1,000 tables.
+All 14 single-date omissions agreed too.
 
 The scan covers cutoff choice. We chose this question and reference
 after seeing the data. Annotation boundaries, mixed sources, echoes

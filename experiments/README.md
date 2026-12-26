@@ -43186,6 +43186,19 @@ as #1447, numbered from one. After the short count come the maximum
 absolute difference and the cutoff, excluding (`below`) or including
 (`through`) ties. The early and whole-run checks came after the score.
 
+To [recount from the two pinned files](switch_distribution_check.py),
+pipe the detailed output into the check from the repository root.
+
+```sh
+python3 -IB experiments/switch_distribution.py "$D" --details | python3 -IB experiments/switch_distribution_check.py "$D"
+```
+
+The check imports no analysis code. It joins four-call windows, draws
+the shifts again and processes all equal pauses together in time order.
+It compares each count and maximum for the selected tags, all tags,
+the first two gaps and whole runs, then checks each date omission.
+Expect `Matched 4000 counts and maxima and 14 date omissions`.
+
 ## How many short pauses are forced?
 
 [T-1268 follow-up](../theories/current/pause-floor.md) · [Plan](pause-floor-plan.md).
