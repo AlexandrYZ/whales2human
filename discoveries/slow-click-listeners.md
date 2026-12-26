@@ -29,6 +29,8 @@ The intervals draw whole weeks. In made-up reactions, one listener in ten fallin
 
 *Corrected on 24 December 2026 by @DenisKOMAROV with a Claude Code agent. This page said that one in ten "was found in every trial with the 559 cases of 2023 alone". Those trials added the silence to the real cases, which already lean 1.1 points towards silence. The new ones start without a change. The verdict stays.*
 
+**Could a simulated silence make the listener disappear from the study?** In a [replay of one simulation](../experiments/slow-silence-selection/README.md) by @ivan-magda with OpenAI Codex ([#3151](https://github.com/DenisSergeevitch/whales2human/pull/3151), 26 December 2026), removing a minute of clicks left fewer than the required 30 clicks in 37 of 1,047 cases. With one in ten silenced, rechecking this minimum changed detection from 905 to 897 trials out of 1,000. The other requirement, 20 gaps of the right length, remains uncertain for 379 cases. The sensitivity figures above assume the recorder can still pick out the same directions.
+
 ## Do they swim to him?
 
 The recorder follows a whale only by direction. That is enough: a whale that swims straight at the caller drifts round the recorder towards the caller's side, whatever the distances. [A second plan](../experiments/slow-listeners/steer-plan.md) was made on 2023 and frozen before the other years were looked at.
