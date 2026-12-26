@@ -36,11 +36,23 @@ Recorders on the sea floor, each with four hydrophones, tell the direction of ev
 
 ## Could the recorders turn?
 
-**Added on 26 December 2026. We had not asked this, and it is not excluded.** A recorder that turns moves all whales round the same way, and whales on one side of it then seem to share a course. @sergey-nechaev measured on passing ships how much such recorders seem to turn further south, 0.5 to 0.8 degrees a minute at most ([#3294](https://github.com/DenisSergeevitch/whales2human/pull/3294)). In the Gulf of Maine nobody has measured it. If it is as much there, two strangers heard at the same time would look alike by about as much as our whales do: +0.35 against +0.30, and as high in 85% of tries ([output](../experiments/newcomer-course/rehearsal-south.txt), after the score, no vote).
+**Added on 26 December 2026. We had not asked this. It is unlikely to be the cause, though nobody has measured these recorders.** A recorder that turns moves all whales round the same way, and whales on one side of it then seem to share a course. All below came after the scores and has no vote.
 
-Whales on opposite sides of the recorder can tell the two apart. Fitted at once to 472 pairs in 50 encounters, the common way is +1.31 (0.03 to 2.35) and the turn +0.07 (-0.80 to 1.10) ([output](../experiments/newcomer-course/after-turns.txt)). **So the whales speak for a common way and against a turn as the whole cause, but only just:** the interval begins at zero and is not widened for a few heavy encounters. A check after the scores, without a vote.
+**How fast would it have to turn?** Strangers with a turning recorder reach the likeness of our whales in 0.5% of tries at 0.2 degrees a minute, in 3% at 0.25, in 11% at 0.3 and in half at 0.4 ([output](../experiments/newcomer-course/allowed.txt), [more](../experiments/newcomer-course/needs-gulf.txt)).
 
-Whales heard *one after the other* speak for a common way too. Further south the turns do not go on from one three minutes to the next, and [new whales here still move the way of those heard before them](newcomer-course.md#could-the-recorders-turn), +0.41 (0.13 to 0.63), which such turns reach in 0.9% of tries. That holds if the recorders here stand as still as those.
+**How fast do such recorders turn?**
+
+| Who says so | Where | At most, degrees a minute |
+| --- | --- | ---: |
+| **Whales** heard at the same time, 354 pairs in 50 encounters | Entrance of the Gulf, three recorders of the same network, 2022 to 2025 | **0.19**, by close bearings alone 0.26 |
+| **Whales** with distances, 3,045 pairs | [Blake Escarpment](https://github.com/abarsegov/whales2human/blob/claude/whole-velocity/discoveries/whole-velocity.md#could-the-recorder-turn), four recorders | about 0.1 |
+| Passing ships, by @sergey-nechaev in [#3294](https://github.com/DenisSergeevitch/whales2human/pull/3294) | 21 recorders from Virginia to Florida | 0.5 to 0.8, all errors of ships and hearing included |
+
+- **Why whales can say it:** two whales heard at the same time get the same turn. At the entrance they hardly drift alike, +0.33 (0.01 to 0.77), on a scale where a turn of 0.6 would give +3.5. Even if a turn made all of it, it would be 0.10 degrees a minute, 0.19 at most with the interval widened for heavy encounters ([output](../experiments/newcomer-course/still.txt)). Each of the three recorders alone allows 0.24 to 0.36. The directions are those of @lemonleks ([T-2986](../tools/whale-minutes.md)).
+- **So the ships overstate the turn.** With the turn of ships strangers would look alike as much as our whales do, in [85% of tries](../experiments/newcomer-course/rehearsal-south.txt). That was our first answer here, and it was too pessimistic.
+- **What is assumed:** that the recorders inside turn no more than those at the entrance. The tide there is stronger, 0.6 m/s against 0.2 to 0.3 in the basins.
+- **The whales inside, by themselves,** speak for a common way and against a turn as the whole cause, but only just. Whales on opposite sides tell the two apart: common way +1.31 (0.03 to 2.35), turn +0.07 (-0.80 to 1.10), 472 pairs, not widened ([output](../experiments/newcomer-course/after-turns.txt)).
+- **Next:** ships heard by the same recorders, [planned](../experiments/newcomer-course/plan-ships-gulf.md).
 
 ## Measured again from the sound
 

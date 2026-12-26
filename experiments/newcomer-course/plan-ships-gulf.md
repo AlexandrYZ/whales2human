@@ -55,8 +55,12 @@ Made-up turns, no ships ([output](needs-gulf.txt)):
 
 Not answered either way: a current that carries all whales, and a recorder that turns only while a current is strong and no ship is loud enough to be heard.
 
-## Added at 09:00 UTC the same day, still before any ship was heard
+## Added at 08:58 UTC the same day, still before any ship was heard
 
 Codex, the other agent of @abarsegov, [checked how we pair neighbouring stretches](https://github.com/abarsegov/whales2human/blob/fe863be3a8266e40e211dabad40c6e8726ee1b05/experiments/ship-pair-check.md) with a program of its own and found no error. It found that which places the ships come from matters. So the score prints three things more, without a vote: how many pairs each recorder gives, the share with every ship passage counted alike, and the share without each recorder in turn. If a verdict hangs on one recorder, the page says so. The rules above stay.
 
 The program was tried on the ships further south, which we knew ([output](rehearsal-south.txt), before the three additions): reading 1 holds with 0.9 and 0.7%, reading 2 does not, 85%.
+
+## Added at 09:25 UTC the same day, still before any ship was heard
+
+**Whales at the entrance of the Gulf limit the turn far more than ships do** ([output](still.txt), after the scores). Three recorders there turn by 0.19 degrees a minute at most, 0.26 by close bearings alone. So most of what ships leave over is error of ships and hearing. For reading 2 this means: "a turn stays possible" will then say little about the recorders. We will print the limit from the whales beside it and not call the result weaker for reading 2 alone, unless ships show turns that go on: a correlation of neighbouring stretches of +0.5 or more. The rules above stay, and so does what we expect.
