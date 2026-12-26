@@ -35343,16 +35343,18 @@ Expect the published counts **93/150** and **1,524/2,985** (odds ratio 1.56), th
 
 ## Ornament echo
 
-Scores [Ornament echo](../theories/current/ornament-echo.md): after one role's ornamented coda, is the next coda of a different role ornamented more often than its own history predicts? Inputs as above, plus S19A `retag.csv` (SHA-256 `17b37605…9856`) for the credit check. The scorer checks all three checksums.
+Scores [Ornament echo](../theories/current/ornament-echo.md): after one role's ornamented coda, is the next coda of a different role ornamented more often than its own history predicts? Inputs as above, plus S19A `retag.csv` (SHA-256 `17b37605…9856`) for the credit check. Needs numpy, and scipy for the third command. The scorer checks all three checksums.
 
 ```sh
-D="$HOME/whales-data"
+D=/path/to/data   # the folder that holds S01
 python3 -I experiments/ornament_echo.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --ornaments "$D/S01/ornaments.p" --retag "$D/S01/retag.csv"
 python3 -I experiments/ornament_echo_check.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --ornaments "$D/S01/ornaments.p"
 python3 -I experiments/ornament_echo_posthoc.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --ornaments "$D/S01/ornaments.p"
+python3 -I experiments/ornament_echo_check.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --ornaments "$D/S01/ornaments.p" --posthoc
+python3 -I experiments/ornament_echo_review.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --ornaments "$D/S01/ornaments.p" --retag "$D/S01/retag.csv"
 ```
 
-Expect `eligible: 1177`, `cue+ 46, outcome+ 40, cue+ & outcome+ 2`, permutation `p = 0.4588` and `VERDICT: INCONCLUSIVE (abstain)` ([full output](ornament-echo-score.txt), a few minutes). The recount prints the same exclusions and per-date tables ([output](ornament-echo-check.txt)). The third command is post hoc: 1.90 expected by date, upper bound 0.131, and gate reached in 0.834 of draws at a planted 10% echo ([output](ornament-echo-posthoc.txt)). Added after review: `--posthoc` on the recount recomputes those values separately and drops the 192 turns sharing a coda with another same-date tag, leaving 2 echoes in 42 cues against 1.86 ([output](ornament-echo-check-posthoc.txt)). [Plan](ornament-echo-plan.md).
+Expect `eligible: 1177`, `cue+ 46, outcome+ 40, cue+ & outcome+ 2`, permutation `p = 0.4588` and `VERDICT: INCONCLUSIVE (abstain)` ([full output](ornament-echo-score.txt), well under a minute). The recount prints the same exclusions and per-date tables ([output](ornament-echo-check.txt)). The third command is post hoc: 1.90 expected by date, upper bound 0.131, and gate reached in 0.834 of draws when 10 points are planted on top of the observed echoes, about 14% in total ([output](ornament-echo-posthoc.txt)). Added after review: the fourth command recomputes the first two of these values separately and drops the 192 turns sharing a coda with another same-date tag, leaving 2 echoes in 42 cues against 1.86 ([output](ornament-echo-check-posthoc.txt)). The fifth, added on 26 December after a second review (about 20 minutes), covers reading 4 by date, labels that rest on a later coda, caller numbers, pulse intervals and what the design could detect: "found" in 34% of draws at a total echo share of 10% and 80% at 20% ([output](ornament-echo-review.txt)). [Plan](ornament-echo-plan.md).
 
 ## Dependence between voices
 
