@@ -7,6 +7,8 @@
   ticks.py power OUT                    what the test can find, from the controls alone
   ticks.py score OUT                    the planned score
   ticks.py tables OUT                   when and from where all slow trains came, against the usual ones
+  ticks.py stay OUT                     amendment 2, test A: do the callers stay where they are?
+  ticks.py twins OUT                    amendment 3, test C: is it one kind of double click?
 
 SET: north (Northeast Channel, development), pilot (days with pilot whales, control), sperm (days with sperm whales, control), virginia (the test),
 listed (slow trains in the recordings that T-3642 listed, told beside the test)."""
@@ -49,6 +51,8 @@ MACHINE, CLOCK = 0.5, 5.0                              # a machine: intervals di
 LOST = 2.0                                             # dB: something louder than this stands halfway between the clicks, so every second click was lost
 ECHO, LAG = 0.5, (6.0, 0.02)                           # copies: least share of clicks at one delay; longest delay and its width, s
 BANDS = {"high": (1500, 1800, 7400), "wide": (300, 600, 7400)}      # Hz: filter from, spectrum from and to
+LATER, SAME, NEAR_DAYS = (15, 70), 5.0, 15              # test A: minutes to the later recording, degrees, days from which chance is taken
+TWIN, THIRD = 0.2, 0.1                                 # amendment 3: least likeness of the second beat to the first, greatest of a third one
 DRAWS = 4000
 FS = 16000
 
@@ -255,6 +259,14 @@ def pulses(ys, t):
     return next((v for v in out if v[2]), out[0])
 
 
+def twin(y, t):
+    """Amendment 3. Mean autocorrelation of the clicks with its sign: likeness of a second beat after 1.9 to 9 ms, its delay in ms (highest point of the envelope within 0.5 ms), likeness of a third one at twice the delay"""
+    from scipy.signal import hilbert
+    k = np.round(t * FS).astype(int); k = k[(k > 200) & (k < y.shape[1] - 600)]; edge = np.r_[np.hanning(32)[:16], np.ones(304), np.hanning(64)[32:]]
+    q = np.fft.irfft(abs(np.fft.rfft(np.stack([y[:, i - 32:i + 320] for i in k]) * edge, 8192, axis=2)) ** 2, axis=2)[:, :, :400]; m = (q / q[:, :, :1]).mean((0, 1)); i = 30 + int(m[30:145].argmax()); e = abs(hilbert(m)); j = max(i - 8, 1) + int(e[max(i - 8, 1):i + 9].argmax())
+    return float(m[i]), 1000 * j / FS, float(m[2 * i - 4:2 * i + 5].max())
+
+
 def halfway(y, t, u):
     """By how many dB the loudest moment halfway between two clicks, seen from the direction of the train, exceeds that at three and seven tenths of the gap"""
     k = np.round(t * FS).astype(int); k = k[(k > 200) & (k < y.shape[1] - 400)]
@@ -290,14 +302,14 @@ def measured(a):
     ys = {k: filtered(x.T, v[0]) for k, v in BANDS.items()}; y = ys["high"]; have = {(v["first"], v["last"], v["bearing"]): t for v, t in trains(end, c)}; out = []
     for r in rows:
         t = have[int(r["first"]), int(r["last"]), r["bearing"]]; n = int(r["use"]); s = t[np.linspace(0, len(t) - 1, n).astype(int)] if n < len(t) else t
-        ms, high, ok = pulses(ys, s); half = [pulses(ys, q)[0] for q in (t[:len(t) // 2], t[len(t) // 2:])]; u = r["interval"]
+        same, apart, third = twin(y, t); ms, high, ok = pulses(ys, s); half = [pulses(ys, q)[0] for q in (t[:len(t) // 2], t[len(t) // 2:])]; u = r["interval"]
         g = np.diff(t); med = [float(np.median(q)) for k in range(int(r["first"]), int(r["last"]) + 1) for q in [g[(t[1:] >= k * BIN) & (t[1:] < (k + 1) * BIN) & (g < LONG)]] if len(q) >= 5]
         out.append(dict(r, spacing=ms, peak=high, clear=int(ok), spacing_first=half[0], spacing_second=half[1], halfway=halfway(y, t, u), halved=halfway(y, t[::2], 2 * u), spread_ms=even_beat(t, u),
-                        fastest=min(med, default=np.nan), early=float(np.median(g[:len(g) // 2])), late=float(np.median(g[len(g) // 2:])), copy=max([copies(t, q) for k, q in have.items() if k != (int(r["first"]), int(r["last"]), r["bearing"])], default=0.0)))
+                        fastest=min(med, default=np.nan), early=float(np.median(g[:len(g) // 2])), late=float(np.median(g[len(g) // 2:])), twin=same, twin_ms=apart, third=third, copy=max([copies(t, q) for k, q in have.items() if k != (int(r["first"]), int(r["last"]), r["bearing"])], default=0.0)))
     return out
 
 
-MORE = FIELDS + "use spacing peak clear spacing_first spacing_second halfway halved spread_ms fastest early late copy".split()
+MORE = FIELDS + "use spacing peak clear spacing_first spacing_second halfway halved spread_ms fastest early late copy twin twin_ms third".split()
 
 
 def measure(which, clicks, out, folder):
@@ -313,6 +325,10 @@ def measure(which, clicks, out, folder):
 # ---------------------------------------------------------------- reading
 def machine(r):
     return r["uneven"] < MACHINE or r["spread_ms"] < CLOCK
+
+
+def double(r):
+    return r["twin"] > TWIN and r["third"] < THIRD
 
 
 def tell(name, x):
@@ -392,6 +408,42 @@ def tables_(out):
     two = collections.Counter((r["recorder"], r["recording"]) for r in slow); print("slow trains in one recording:", dict(sorted(collections.Counter(two.values()).items())))
 
 
+def stay(out):
+    rows = read(pathlib.Path(out) / "virginia-all.csv"); per = {}
+    for name, (low, high) in (("slow", SLOW), ("usual", USUAL)):
+        by = collections.defaultdict(list)
+        for r in rows:
+            if low <= r["interval"] < high or r["interval"] == high == USUAL[1]:
+                t = datetime.datetime.strptime(r["recording"], "%Y%m%dT%H%M%SZ"); by[r["recorder"]].append((t.toordinal(), t.hour * 60 + t.minute + t.second / 60, r["bearing"], r["recording"]))
+        for rec, v in by.items():
+            v = np.array([x[:3] for x in v]); full = v[:, 0] * 1440 + v[:, 1]
+            for d, m, b in v:
+                ahead = full - (d * 1440 + m); later = v[(ahead >= LATER[0]) & (ahead <= LATER[1])]
+                if not len(later): continue
+                hit = np.any(abs(turn(later[:, 2], b)) <= SAME); clock = abs((v[:, 1] - m + 720) % 1440 - 720) <= LATER[1]; other = []
+                for day in np.unique(v[(v[:, 0] != d) & (abs(v[:, 0] - d) <= NEAR_DAYS) & clock, 0]): other.append(np.any(abs(turn(v[(v[:, 0] == day) & clock, 2], b)) <= SAME))
+                if other: per.setdefault((rec, d), {}).setdefault(name, []).append((hit, np.mean(other)))
+    keys = sorted(per); M = np.array([[f(per[k].get(n, [])) for n in ("slow", "usual") for f in (lambda x: sum(a for a, _ in x), lambda x: sum(b for _, b in x), len)] for k in keys], float); i = np.random.default_rng(4).integers(len(M), size=(DRAWS, len(M))); D = M[i].sum(1); T = M.sum(0)
+    part_ = lambda q, k: (q[..., k] - q[..., k + 1]) / q[..., k + 2]; ci = lambda v: "{:+.2f} to {:+.2f}".format(*np.percentile(v, (2.5, 97.5)))
+    for n, k in (("slow", 0), ("usual", 3)): print(f"{n}: {T[k + 2]:.0f} trains with a later one on {int((M[:, k + 2] > 0).sum())} days, same direction {T[k] / T[k + 2]:.1%}, by chance {T[k + 1] / T[k + 2]:.1%}, stay {part_(T, k):+.2f} ({ci(part_(D, k))})")
+    diff = part_(D, 0) - part_(D, 3); a, b = np.percentile(part_(D, 0), 2.5), np.percentile(diff, (2.5, 97.5)); print(f"slow less usual {part_(T, 0) - part_(T, 3):+.2f} ({ci(diff)})")
+    print("TEST A:", "IT SITS STILL" if a > 0.25 and b[0] > 0 else "IT MOVES LIKE THE WHALES" if b[0] <= 0 <= b[1] and a <= 0.25 else "OPEN")
+
+
+def twins(out):
+    """Amendment 3, test C"""
+    out = pathlib.Path(out); rows = [r for r in read(out / "virginia-measured.csv")]; slow = [r for r in rows if r["role"] == "slow" and r["interval"] <= ASKED]; groups = {"slow, 1.5 to 2 s": slow, "slow, 2 to 3 s": [r for r in rows if r["role"] == "slow" and r["interval"] > ASKED], "usual": [r for r in rows if r["role"] == "usual"]}
+    if (out / "listed-measured.csv").exists(): groups["listed by T-3642"] = read(out / "listed-measured.csv")
+    for n in ("north", "sperm", "pilot"): groups[f"control: {n}"] = read(out / f"{n}-measured.csv")
+    for name, x in groups.items():
+        d = [r for r in x if double(r)]; ms = [r["twin_ms"] for r in d]
+        print(f"{name}: double {len(d)} of {len(x)} ({len(d) / len(x):.0%}) on {len({(r['recorder'], r['recording'][:8]) for r in d})} days" + (f", 10/50/90% of the delay {'/'.join(f'{v:.2f}' for v in np.percentile(ms, (10, 50, 90)))} ms" if d else "") + f". Clear pulses in {sum(r['clear'] for r in d):.0f} of the double, {sum(r['clear'] for r in x if not double(r)):.0f} of {len(x) - len(d)} others")
+    by = collections.defaultdict(list)
+    for r in slow: by[r["recorder"], r["recording"][:8]].append(double(r))
+    v = np.array([np.mean(x) for x in by.values()]); low, high = np.percentile(v[np.random.default_rng(5).integers(len(v), size=(DRAWS, len(v)))].mean(1), (2.5, 97.5)); d = [r for r in slow if double(r)]; a, b = np.percentile([r["twin_ms"] for r in d], (10, 90)) if d else (0, 9)
+    both = all(any(r["recorder"] == n for r in d) for n in SETS["virginia"]); print(f"share of double trains, 1.5 to 2 s: {v.mean():.2f} ({low:.2f} to {high:.2f})\nTEST C:", "ONE KIND OF DOUBLE CLICK MAKES MOST OF THEM" if low > 0.5 and b - a < 1 and both else "MOST ARE NO DOUBLE CLICKS" if high < 0.5 else "OPEN")
+
+
 def power(out):
     """Trains are drawn from the controls: sperm whales from the slow trains of the Northeast Channel, others from the days of pilot whales"""
     out = pathlib.Path(out); north = read(out / "north-measured.csv"); s = [r["clear"] for r in north if r["role"] == "slow"]; u = [r["clear"] for r in north if r["role"] == "usual"]; other = read(out / "pilot-measured.csv"); o = [r["clear"] for r in other]; rng = np.random.default_rng(7)
@@ -406,6 +458,6 @@ def power(out):
 
 
 if __name__ == "__main__":
-    a = sys.argv[1:]; steps_ = dict(pick=(pick, 4), sound=(sound, 4), measure=(measure, 5), power=(power, 2), score=(score, 2), tables=(tables_, 2))
+    a = sys.argv[1:]; steps_ = dict(pick=(pick, 4), sound=(sound, 4), measure=(measure, 5), power=(power, 2), score=(score, 2), tables=(tables_, 2), stay=(stay, 2), twins=(twins, 2))
     if not a or a[0] not in steps_ or len(a) != steps_[a[0]][1]: sys.exit(__doc__)
     steps_[a[0]][0](*a[1:])

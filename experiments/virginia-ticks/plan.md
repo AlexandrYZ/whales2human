@@ -130,3 +130,19 @@ All of them would need some 33 GB of sound, and many trains of one day add littl
 **B. Is it close and on the floor?** Then each click comes back from the surface after nearly twice the depth: about 0.28 s at 212 m and 0.34 s at 257 m, less when the caller is further away. For a caller at the floor at distance R the delay is (√(4H² + R²) − R) / c. For a whale some kilometres away it is far shorter. We search for this echo by adding up the match of each click with the sound after it. The limits of this search are chosen on the trains that T-3642 listed, on days not drawn for the test, and are written here before the drawn trains are searched.
 
 **What we would then say.** Not a species. Clear pulses rare, sitting still and an echo from right above together would say "an animal or a thing on the sea floor near the recorder, not a sperm whale". One of them alone would not.
+
+## Amendment 3, 27 December 2026, before the planned score and before the drawn recordings were opened
+
+**Seen:** test A ([`stay.txt`](results/stay.txt)) speaks against my explanation. The callers change direction as the whales do (*stay* +0.18 and +0.19), so they do not sit still.
+**Seen in the sound** of the three trains listed by T-3642 on days that were not drawn: one, from February 2019, has echoes that wander from click to click like those of a distant whale. The other two, from 22 October 2019 and 2 May 2020, are one and the same sound: **a double click, two nearly equal beats 4.3 ms apart with nothing after them.** No echo from the surface shows in either.
+
+**This breaks the planned question 1.** The pulse rule asks for a constant spacing, not for a row of fading pulses, so it takes this double click for a sperm whale. The planned score still runs once, unchanged, and is reported. But "sperm whales make most of them" will not be claimed from it if test C finds that most of the trains are double clicks. Question 1 is then told again without them.
+
+**C. Is it one kind of double click?** We take the mean autocorrelation of the clicks of a train, with its sign (1.5 to 7.6 kHz). A train is *double* if a second beat after 1.9 to 9 ms is like the first by more than 0.2 (two equal beats give 0.5) and a third one at twice the delay by less than 0.1. In the two trains it is 0.25 and 0.42, in the wandering one 0.12. **None of the 176 control trains passes, the highest is 0.16.**
+
+- **One kind of double click makes most of them** if the lower end of the 95% interval of the share of double trains (1.5 to 2.0 s, days drawn 4,000 times, seed 5) is above 0.5, the middle 80% of their delays lie within 1 ms, and both years have some.
+- **Most are no double clicks** if the upper end is below 0.5. Otherwise: open.
+
+Sperm whales differ in length, and so in spacing: the middle 80% of the control trains with clear pulses span 2.3 ms at Blake and Savannah and 4.8 ms at the Northeast Channel. One narrow delay on many days over two years would not look like many whales. It would not say what the maker is.
+
+**Test B, the echo from the surface,** gets no rule. With two suitable trains there is nothing to choose limits on. It is dropped as a test and may only be described.
