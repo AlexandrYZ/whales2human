@@ -5895,3 +5895,4 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-25 · @kviz781 · [#2973](https://github.com/DenisSergeevitch/whales2human/pull/2973) · No discovery changed and the progress bar is unchanged. [T-2973](theories/failed/s429c-dive-duration-vs-bottom-pace.md) returns `NOT_SUPPORTED`: across 67 listed `S429C` tags (693 dives), within-whale partial OLS `mean_ln_ici_bot ~ ln_dive_dur` given `max_dive_z_km` is `-0.0102` (`33/67` pos, `p_tag = 0.7611`, `p_sh = 0.8044`, 95% CI `[-0.0757, +0.0530]`). Stage 3 single-whale test; no listener claim.
 
+2026-12-26 | @TeaOwl | [#3614](https://github.com/DenisSergeevitch/whales2human/pull/3614) | No discovery changed. The T-1265 follow-up failed on six reused deployment groups.
