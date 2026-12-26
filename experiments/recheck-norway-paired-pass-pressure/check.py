@@ -19,7 +19,7 @@ def inputs(path, archive):
     frame = raw["mtab"].loc[:, list(keys)].copy()
     frame.columns = ["tag", "seconds", "depth", "mark", "level"]
     frame.insert(0, "locator", range(1, len(frame) + 1))
-    frame["tick"] = np.rint(frame.seconds.to_numpy(dtype=float) * 10).astype(int)
+    frame["tick"] = np.rint(frame.seconds.to_numpy(dtype=float) * 10).astype(np.int64)
     for field in ("depth", "mark", "level"):
         frame[field] = frame[field].to_numpy(dtype=float, na_value=np.nan)
     if archive == 0:
@@ -64,7 +64,8 @@ def matched_sessions(schedule):
             and min(a[1] - a[0], b[1] - b[0]) >= 21000
             and max(a[1] - a[0], b[1] - b[0]) <= 27000
         )
-    assert {k: len(v) for k, v in out.items()} == api["EXPECTED"]
+    found = {k: len(v) for k, v in out.items()}
+    assert found == api["EXPECTED"], found
     return out
 
 
