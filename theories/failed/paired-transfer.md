@@ -27,6 +27,17 @@ larger slope under agreement. All use exactly the same held cases.
 | March 31 | 090a/b | 41 | 13,485 | 14.44 |
 | April 1 | 091a/b | 24 | 11,525 | 10.92 |
 
+## How often was the correction used?
+
+In a post hoc check, 15,889 of 20,000 forecasts had lower error than
+the original by more than 1e−10 m. Of those, 3,677 used the speed
+baseline unchanged on every date and 10,820 changed only one date.
+Only 1,392 improved on the original while making a correction on
+all three dates. This breakdown includes unsupported forecasts and
+does not change the planned gates. The subset script prints these
+counts from full precision summaries. The original control reproduced
+all 20,000 published #3636 model errors at table precision.
+
 ## The strongest apparent improvement
 
 ID 10375 forecasts five seconds of total vertical travel using the log
