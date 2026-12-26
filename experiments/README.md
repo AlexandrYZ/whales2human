@@ -58913,6 +58913,10 @@ Expect 105 tags and 501 P1 dives, with equal-tag endpoint `0.0756083958`, clippe
 
 [Plan](recheck-photo-neighbour-history/plan.md) · [Result](recheck-photo-neighbour-history/result.md) · [Score](recheck-photo-neighbour-history/score.py) · [Independent recount](recheck-photo-neighbour-history/check.py) · [#3031](https://github.com/DenisSergeevitch/whales2human/pull/3031). The two choices give 33.6% and 35.1% equal-date hits on 157 disagreements with a photographed return. See the result for replay and input instructions.
 
+## T-2830 · Earlier company versus genetic similarity
+
+[Result and replay](recheck-dominica-company-marker-trios/result.md) · [Plan](recheck-dominica-company-marker-trios/plan.md) · [#3231](https://github.com/DenisSergeevitch/whales2human/pull/3231). The registered comparison is unresolved on 246 opposing choices. The two local CC0 workbooks and the independent checker instructions are linked from the result.
+
 ## Bahamas surfacing risk sets
 
 [Parent track and result](../theories/failed/companion-gain.md#bahamas-follow-up-returns-after-a-companion-or-at-the-same-dive-age) · [plan](recheck-bahamas-surfacing-risk-sets/plan.md) · [#3050](https://github.com/DenisSergeevitch/whales2human/pull/3050)
