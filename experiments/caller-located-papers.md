@@ -18,14 +18,21 @@ What is new compared with [#1950](https://github.com/DenisSergeevitch/whales2hum
   and the validated click tables are "openly available" on Zenodo
   (10.5281/zenodo.21891186) and on CIANSCAPE. On 23 December the record and
   its DOI both returned HTTP 404, and CIANSCAPE timed out. That is the same
-  result the repository recorded on 21 December. Even once the files are
-  available, they fail U1 and U4. The labelled sounds are "vocal sparring"
+  result the repository recorded on 21 December. *Updated on 26 December:*
+  the files are on the [CIAN server](https://cian.lis-lab.fr/pub/CIANSCAPE/JASA_Physeter_VocalSparring/),
+  and merged studies have read them since 24 December
+  ([#2545](https://github.com/DenisSergeevitch/whales2human/pull/2545),
+  [#2548](https://github.com/DenisSergeevitch/whales2human/pull/2548),
+  [#2856](https://github.com/DenisSergeevitch/whales2human/pull/2856),
+  [#3011](https://github.com/DenisSergeevitch/whales2human/pull/3011)).
+  They fail U1 and U4. The labelled sounds are "vocal sparring"
   click trains, which the authors call "non-coda" signals. The labels
   cover one dyad (Ali and Daren) on one date. The paper's eight audio
   recordings were all made on 4 May 2023 (PDF p. 5), and the three
   labelled sessions (081356, 085315, 085452) were picked from those eight
   (p. 6). The PDF read is v1, SHA-256 `7488d493…` (same as pinned in
-  S130). *Replaced:* see [point 1 of the second post hoc
+  S130). *Replaced:* "Even once the files are available" (26 December);
+  see also [point 1 of the second post hoc
   section](#post-hoc-after-the-second-review-25-december-2026).
 - **Watkins database notes** (all 15,248 rows of the Hugging Face mirror):
   1,331 Physeter cuts, 347 coda cuts (37 tapes, 158 distinct notes) and
@@ -58,7 +65,7 @@ the copied text matches `experiments/caller-truth-screen-plan.md` at
 | 5 | Schulz et al. 2008 / 2011 (Dominica) | yes | **no**: callers assigned by inter-pulse interval (IPI) | no release found | U2 |
 | 6 | Thode 2004, towed-array dive tracks | no: clicks and multipath, no codas | — | no data statement found | U1 |
 | 7 | Fixed search 1 (drone) | — | — | — | 10 hits ([all listed](caller-located-papers-searches.md#search-1-sperm-whale-coda-drone-identify-which-whale-vocalizing)), 5 distinct works. One new field route: CETI drone video synced to recordings (press). No per-coda emitter release. The CETI birth study is S64D (#1950 row 3). arXiv 2407.17119 labels the tagged whale's codas from the tag's own recording, with pairs picked by an amplitude gap: a single-tag level label, which U2 excludes (body read post hoc). |
-| 8 | Fixed search 2 (array + visual) | — | — | — | 10 hits ([all listed](caller-located-papers-searches.md#search-2-sperm-whale-codas-hydrophone-array-localization-individual-whales-visual)), 7 distinct works. Only Berkenbaum et al. 2026 (S130, above) checks array positions against video. Its data are not reachable now, and its labels are not codas. The others: Oliveira/Johnson 2016 (#1950 row 9), the MIT coherent-array paper (clicks, IPI), the *Where's Whaledo* toolkit, a NOAA cruise report, a NOAA blog, a university news story and one unidentified PDF (summary only). |
+| 8 | Fixed search 2 (array + visual) | — | — | — | 10 hits ([all listed](caller-located-papers-searches.md#search-2-sperm-whale-codas-hydrophone-array-localization-individual-whales-visual)), 7 distinct works. Only Berkenbaum et al. 2026 (S130, above) checks array positions against video. Its labels are not codas. *(Replaced on 26 December: "Its data are not reachable now".)* The others: Oliveira/Johnson 2016 (#1950 row 9), the MIT coherent-array paper (clicks, IPI), the *Where's Whaledo* toolkit, a NOAA cruise report, a NOAA blog, a university news story and one unidentified PDF (summary only). |
 
 Found by chance, checked and set aside: Zenodo 20396946 (Huijser et al.
 2020, Mauritius repertoires) is a Plazi article record with figures only.
@@ -244,7 +251,10 @@ left as it was.
      describes one 1975 tape.
 
    None of them screens the notes for caller evidence. (States on
-   25 December 2026: #1684 and #1818 merged, #1652 open.)
+   25 December 2026: #1684 and #1818 merged, #1652 open.) *Added on
+   26 December:* #2823, #2880, #2881, #2952 and #3021 (merged) use Watkins
+   sound or click tables made from it. None of them screens the notes for
+   caller evidence either.
 8. **Headline scope.** The eight candidates were checked in three ways:
    - read in full: row 3;
    - data statement or search hits: rows 1, 5, 7 and 8;
@@ -374,4 +384,6 @@ that was located and seen. The changes below follow that review.
 - The all-rows widening and the `--by-tape` helper were added after the
   first run (see above). The rule itself did not change.
 - S130's statement that its data are "openly available" could not be
-  checked: the record returned 404.
+  checked on 23 December: the record returned 404. On 24 December
+  [#2545](https://github.com/DenisSergeevitch/whales2human/pull/2545) read
+  the click tables from the CIAN server.
