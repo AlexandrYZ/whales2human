@@ -10798,6 +10798,14 @@ Used for a check of the method: `data/bw180905_53_400hz.rda` (SHA-256 `e7a78e840
 - [T-2498](theories/current/hump-heart.md) thins it to 5 samples a second and reads its known heart.
 - [T-2476](theories/current/heart-control.md) runs the method of T-1773 on the blue whale at 10 samples a second.
 
+## S-ECG Heart rate of sperm whales off Japan
+
+**妻木勇一, 伊藤雅人, 中居友恵, 五十嵐凛, 桒折莞多, 阿部遥斗 and 三沢海季斗** (Yamagata University), **青木かがり** (Teikyo University of Science) and **辻井浩希** (OWA), 2026. [ドローン投下により吸着する水風船内蔵型タグ](https://biologging-symposium.com/2026/presentations/) (a suction tag with a water balloon inside, dropped from a drone), poster abstract P01, 21st symposium of the Japanese bio-logging research group, 8 and 9 October 2026. In Japanese. No DOI listed. The entry P01, from `<details data-presentation="P01"` to `</details>`, has SHA-256 `027ce576625b8e820d59ec5f0401bf29caa4b7dae973a8d4f6c6ab359f210995` (read 26 December 2026). No reuse licence is stated. Only the bibliographic reference and a summary are included.
+
+The team reports measuring heart rate on two of three successful attachments to sperm whales in July 2026, during parts of deep dives and shallow head-up rests. The tag carried an electrocardiogram sensor and a logger capable of recording acceleration. The abstract does not specify how the rate was derived or how many different whales wore the tag. It gives no heart rate, trace or comparison with acceleration. The figure 12 ± 4 is the length of a rest in minutes.
+
+[T-1773](theories/current/sleeping-heart.md) cites this earlier report for context only.
+
 ## S2474H Humpback tags of the Antarctic Peninsula
 
 **Ari Friedlaender, Reny Tyson, Alison Stimpert, Andrew Read and Douglas Nowacek**, tags on humpback whales, May and June 2009 and 2010. The study of these tags, which the archive asks users to cite: [Extreme diel variation in the feeding behavior of humpback whales along the western Antarctic Peninsula during autumn](https://doi.org/10.3354/meps10541) (2013), Marine Ecology Progress Series 494, 281–289. Published as data by **Benjamin Hoffman, Maddie Cusimano and colleagues** (2023), [Bio-logger Ethogram Benchmark, BEBE](https://doi.org/10.5281/zenodo.7947104), Zenodo record 7947104, CC BY 4.0, with [their own study](https://doi.org/10.48550/arXiv.2305.10740).
