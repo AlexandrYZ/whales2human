@@ -97,3 +97,13 @@ The [fixed grid](../../experiments/id-masterpeak-cropgrid.md) uses three-second 
 The grid recovered 29 more rows in total. The fraction matching fell from 52.7% to 49.0%. Removing conflicts after screening retained all 117 hits but did not restore the May 20 fraction. Both primary comparisons failed.
 
 The planned secondary check removed conflicts **before** screening. It retained every baseline hit and added 11. The matching fraction rose to 56.9%, with gains on both dates. This order also checks for shared peaks with candidates that would later fail the timing rules. It needs a test on other recordings. These reused recordings have incomplete labels and cannot establish the identity of a caller.
+
+## Does the gain survive stricter comparisons?
+
+[Moving the window grid](../../experiments/id-bandcopy-gridphase.md) by 0, 250, 500 or 750 ms improved both match count and matching fraction over the full-file baseline on each May date. Only five of the 19 extra rows found across placements were recovered in all four. One placement lost a baseline hit.
+
+[Matching the review budget](../../experiments/id-bandnull-gridnull.md) changed the interpretation. Keeping 174 of the 239 screened grid proposals at random gives 85.18 expected hits. Keeping the same number per file and peak count as the conflict rule gives **98.31 expected versus 99 observed**. Under that sampling scheme, 46.5% of draws do at least as well. May 20 exceeded its conditional expectation by 1.36 hits and May 23 fell short by 0.67. This control allows shared peaks. It tests selection at equal volume, without resolving which sounds belong together.
+
+[Rejecting splits near full scale](../../experiments/id-centre-gridveto.md) reduced support. With that restriction the grid improved May 20 from 45/105 to 50/108 and tied the May 23 count at seven matches (7/16 to 7/15). It no longer gained matches on both dates.
+
+[Transferring the original rule to Remote](../../experiments/id-masterpeak-gridremote.md) gave 108/226 matches versus 106/226 with full-file grouping, five gained and three lost. Excluding both March 13 groups gave 42/72 versus 41/72. Excluding only group 221–225 gave 79/166 versus 80/169. The count advantage depends on which recordings are included. These checks do not establish caller identity.

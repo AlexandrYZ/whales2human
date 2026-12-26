@@ -3648,6 +3648,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1477 · May crops](id-centre-cropmay.md) · [Grouping only](id-bandnull-cropgroup.md) · [Crop position](id-bandcopy-cropshift.md) · [Fixed grid](id-masterpeak-cropgrid.md)
 
+[T-1477 · Grid placement](id-bandcopy-gridphase.md) · [Matched review volume](id-bandnull-gridnull.md) · [Clipping sensitivity](id-centre-gridveto.md) · [Remote transfer](id-masterpeak-gridremote.md)
+
 [T-1477 · Interleavings without supplied marks](id-detector.md)
 
 [T-1043 · First-click receiver calibration](sensor-bias.md)
