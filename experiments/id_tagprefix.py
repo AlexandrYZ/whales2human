@@ -8,21 +8,49 @@ from id_tagprefix_freeze import read,write,tag,here,budget
 labels = ('nonmixed','missing','unbalanced','wrong','exact')
 
 
-def score(tagfile,rolefile):
+def annotations(path,grid):
+    """Reconstruct sw061b locally, using original row order on time ties."""
+    cells = defaultdict(list)
+    for row in read(path,'17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856'):
+        if row['Tag']!='sw061b':
+            continue
+        flag = int(float(row['Focal']))
+        assert flag in (0,1) and flag==int(row['Whale']=='1')
+        time = float(row['TsTo'])
+        for i in range(min(41,int(float(row['nClicks'])))):
+            if i:
+                delta = float(row[f'ICI{i}'] or 0)
+                if delta<=0:
+                    break
+                time += delta
+            second,offset = divmod(round(time*120000),120000)
+            cells[second].append((offset,str(flag)))
+    targets,roles = {},{}
+    for r in grid:
+        s = int(r['second'])
+        pairs = sorted(cells[s],key=lambda pair:pair[0])
+        assert len(pairs)==int(r['entries'])
+        targets[s] = [p for p,f in pairs]
+        flags = [f for p,f in pairs]
+        if len(set(flags))==2:
+            roles[s] = flags
+    assert len(targets)==139 and len(roles)==66
+    return targets,roles
+
+
+def score(tagfile,worksheet):
     rows = read(budget,'0aec2f8f5c7b7b51fdf5e13abf9de24d3fe4ef2f95f62b309ef083ad70abea36')
-    audio = {(r['second'],r['channel']):r for r in tag(tagfile)}
-    roles = {(r['second'],r['channel']):r for r in read(rolefile,
-        '677f25c023bb83ae90bfeda2878cf82fc8650aa94e677f0ca1e021ef4c14a200') if r['method']=='gap'}
+    grid = tag(tagfile)
+    marks,roles = annotations(worksheet,grid)
+    audio = {(r['second'],r['channel']):r for r in grid}
     for r in rows:
         key = r['second'],r['channel']
         data = audio[key]
-        targets = list(map(int,data['targets'].split()))
+        second = int(key[0])
+        targets = marks[second]
         p = list(map(int,data['picks'].split()))
         j = int(r['rank4'])
-        flags = []
-        if key in roles:
-            assert roles[key]['targets']==data['targets']
-            flags = roles[key]['roles'].split()
+        flags = roles.get(second,[])
         ties = missing = 0
         matches = []
         for i in [0,1,j-2,j-1]:

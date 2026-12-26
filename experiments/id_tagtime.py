@@ -2,19 +2,14 @@
 from collections import Counter, defaultdict
 import csv
 from functools import lru_cache
-from hashlib import sha256
 from math import comb, prod
 from pathlib import Path
 import sys
 
-here = Path(__file__).parent
-
-
-def read(path,digest):
-    if sha256(path.read_bytes()).hexdigest()!=digest:
-        raise ValueError(path)
-    with path.open() as f:
-        return list(csv.DictReader(f))
+here = Path(__file__).parent.resolve()
+sys.path.insert(0,str(here))
+from id_tagprefix import annotations
+from id_tagprefix_freeze import tag as load_grid,read
 
 
 def write(key,rows):
@@ -24,19 +19,19 @@ def write(key,rows):
         out.writerows(rows)
 
 
-def scores(tag,role,prefix):
-    audio = {(r['channel'],r['second']):r for r in read(tag,
-        '2384192bb2efbc82c20ef522da1d5669fcc71d8626b5f0283de1160051278978')}
-    flags = {(r['channel'],r['second']):r for r in read(role,
-        '677f25c023bb83ae90bfeda2878cf82fc8650aa94e677f0ca1e021ef4c14a200') if r['method']=='gap'}
+def scores(tag,worksheet,prefix):
+    grid = load_grid(tag)
+    marks,flags = annotations(worksheet,grid)
+    audio = {(r['channel'],r['second']):r for r in grid}
     offers = {(r['channel'],r['second'],r['method']):r for r in read(prefix,
         'bc18fc0cea6a049bf685f50ecedd097fe023d3368d4093c164f15e5a99e6d1d1') if r['omit']=='none'}
     for key,r in audio.items():
         k = int(r['gap'])
         if not 2<=k<=11:
             continue
-        t = list(map(int,r['targets'].split()))
-        roles = flags[key]['roles'].split() if key in flags else ['?']*len(t)
+        second = int(key[1])
+        t = marks[second]
+        roles = flags.get(second,['?']*len(t))
         pattern = ''
         for p in map(int,r['picks'].split()):
             d = [abs(v-p) for v in t]

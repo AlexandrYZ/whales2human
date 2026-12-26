@@ -4,6 +4,9 @@ from collections import defaultdict
 from pathlib import Path
 import numpy as np
 import sys
+sys.path.insert(0,str(Path(__file__).parent.resolve()))
+from id_tagprefix import annotations
+from id_tagprefix_freeze import tag as load_grid
 
 
 def read(path):
@@ -11,8 +14,10 @@ def read(path):
         return list(csv.DictReader(f))
 
 
-tag = {(r['channel'],int(r['second'])):r for r in read(sys.argv[1])}
-roles = {int(r['second']):np.fromstring(r['roles'],sep=' ',dtype=int) for r in read(sys.argv[2])}
+grid = load_grid(Path(sys.argv[1]))
+marks,mixed = annotations(Path(sys.argv[2]),grid)
+tag = {(r['channel'],int(r['second'])):r for r in grid}
+roles = {s:np.array(flags,dtype=int) for s,flags in mixed.items()}
 groups = defaultdict(dict)
 for r in read(Path(__file__).with_name('id-tagprefix-decisions.csv')):
     groups[r['channel'],r['omit'],r['method']][int(r['second'])] = r
@@ -25,7 +30,7 @@ for (c,o,m),group in groups.items():
         k = int(r['gap'])
         idx = [0,1]+dict(boundary=[k,k+1],leading=[2,3],extremes=[11,12])[m]
         scores.append(min(np.fromstring(r['heights'],sep=' ')[idx[2:]]))
-        t = np.fromstring(r['targets'],sep=' ',dtype=int)
+        t = np.array(marks[s])
         p = np.fromstring(r['picks'],sep=' ',dtype=int)[idx]
         d = abs(t[:,None]-p)
         valid = (d==d.min(axis=0))&(d<=240)

@@ -61,22 +61,23 @@ on sw061b. Worksheet flags cannot verify sources or identity.
 
 ## Local replay
 
-Use the [#2280 ranks](https://github.com/alitsvin/whales2human/blob/fd398f0de678397e7e5a0d1396afbf8f959751a3/experiments/id-taggrid-decisions.csv),
-[#2284 worksheet roles](https://github.com/alitsvin/whales2human/blob/f5e91bbf8ac8297d3a14f0607bf53df89bdab2da/experiments/id-rolecoverage-decisions.csv)
-and the local tagprefix decision table at 9db36540a. Inputs derive
-from [S07](../SOURCES.md#s07-wham-clips) and
-[S19A](../SOURCES.md#s19a-retagged-deployment). Python 3.11 standard
-library only. The scorer checks hashes and all original patterns
-for the 133 eligible seconds per channel.
+Use the [cleaned #3442 ranks](https://github.com/alitsvin/whales2human/blob/f00c3743b0765293e10a420016862ed5ecda1f53/experiments/id-taggrid-decisions.csv)
+from [S07](../SOURCES.md#s07-wham-clips), the original
+[S19A](../SOURCES.md#s19a-retagged-deployment) worksheet and the
+local [tagprefix decisions](id-tagprefix-decisions.csv).
+The scorer uses the [same reconstruction](id-tagprefix.md) to
+recover click times and Focal flags in memory. It checks all three
+input hashes and the observed match patterns for 133 eligible seconds
+per channel. All 266 score rows and the exact permutation counts were
+unchanged. Python 3.11 standard library only.
 
 ```sh
 set -eu
 d=$(mktemp -d)
 base=https://raw.githubusercontent.com/alitsvin/whales2human
 a="$d/id-taggrid-decisions.csv"
-b="$d/id-rolecoverage-decisions.csv"
-curl -fsSL "$base/fd398f0de678397e7e5a0d1396afbf8f959751a3/experiments/id-taggrid-decisions.csv" -o "$a"
-curl -fsSL "$base/f5e91bbf8ac8297d3a14f0607bf53df89bdab2da/experiments/id-rolecoverage-decisions.csv" -o "$b"
+b=../inputs/S19A/dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL "$base/f00c3743b0765293e10a420016862ed5ecda1f53/experiments/id-taggrid-decisions.csv" -o "$a"
 p=experiments/id-tagprefix-decisions.csv
 python -IB experiments/id_tagtime.py "$a" "$b" "$p" | cmp - experiments/id-tagtime-results.txt
 python -IB experiments/id_tagtime_check.py

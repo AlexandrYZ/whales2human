@@ -57,20 +57,31 @@ used this day. No claim of independent channels, source or identity.
 
 Paradise et al. and DSWP [S07](../SOURCES.md#s07-wham-clips) and
 Assayag et al. [S19A](../SOURCES.md#s19a-retagged-deployment)
-via [#2280](https://github.com/alitsvin/whales2human/blob/fd398f0de678397e7e5a0d1396afbf8f959751a3/experiments/id-taggrid.md)
-and [#2284](https://github.com/alitsvin/whales2human/blob/f5e91bbf8ac8297d3a14f0607bf53df89bdab2da/experiments/id-rolecoverage.md).
-Python 3.11.6 with NumPy 2.3.5. Input hashes and the saved budget
-are checked. The independent check uses matrix distances and stable
-sorting for all 36 groups.
+provide the recording and annotation sources respectively.
+Use the [cleaned peak grid from #3442](https://github.com/alitsvin/whales2human/blob/f00c3743b0765293e10a420016862ed5ecda1f53/experiments/id-taggrid.md)
+and the original S19A file listed in [the manifest](stereo-caller-label.sha256).
+The script checks SHA-256 for the grid, frozen choices and S19A
+(`17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`).
+
+Freeze proposals before opening S19A. For sw061b, start at TsTo
+and add up to 40 successive positive ICIs, stopping at nClicks or
+the first missing or nonpositive interval. Round each cumulative
+time to the nearest 120 kHz sample, then split it into whole seconds
+and offsets. Order by offset within seconds, preserving worksheet
+order on ties. Use Focal only in seconds with both flags.
+The scorer and check share this in-memory reconstruction. The output
+patterns describe matches in peak rank order. Original click offsets
+and worksheet flag arrays stay local. The check independently uses
+matrix distances and stable sorting for all 36 groups. All 3,990
+decisions were unchanged. Use Python 3.11.6 with NumPy 2.3.5.
 
 ```sh
 set -eu
 d=$(mktemp -d)
 base=https://raw.githubusercontent.com/alitsvin/whales2human
 a="$d/id-taggrid-decisions.csv"
-b="$d/id-rolecoverage-decisions.csv"
-curl -fsSL "$base/fd398f0de678397e7e5a0d1396afbf8f959751a3/experiments/id-taggrid-decisions.csv" -o "$a"
-curl -fsSL "$base/f5e91bbf8ac8297d3a14f0607bf53df89bdab2da/experiments/id-rolecoverage-decisions.csv" -o "$b"
+b=../inputs/S19A/dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL "$base/f00c3743b0765293e10a420016862ed5ecda1f53/experiments/id-taggrid-decisions.csv" -o "$a"
 python -IB experiments/id_tagprefix_freeze.py "$a"
 python -IB experiments/id_tagprefix.py "$a" "$b"
 python -IB experiments/id_tagprefix_check.py "$a" "$b"
