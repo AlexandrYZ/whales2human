@@ -42,3 +42,7 @@ python3 -IB experiments/id_clocksummary.py
 python3 -IB experiments/id_clockwitness.py "$INPUTS"
 git diff --exit-code -- 'experiments/id-clock*.csv'
 ```
+
+## Held-out backgrounds
+
+[Transfer to disjoint date codes](id-clocktransfer.md) preserved recovery of interior losses and exposed failure on missing first marks.
