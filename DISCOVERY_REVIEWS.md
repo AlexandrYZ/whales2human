@@ -1794,7 +1794,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#1066](https://github.com/DenisSergeevitch/whales2human/pull/1066). No discovery changed. [T-1066](theories/failed/spectrum-posture.md) — The test concerns a caller label rather than a paired start.*
 
-*Reviewed 2026-12-23 in [#2160](https://github.com/DenisSergeevitch/whales2human/pull/2160). No discovery changed. [T-2160](theories/failed/id-phasetransfer.md) After removing the time target the waveform rule still issued 324/678 times.*
+*Reviewed 2026-12-23 in [#2160](https://github.com/DenisSergeevitch/whales2human/pull/2160). No discovery changed. [T-2160](theories/failed/id-phasetransfer.md) After target removal, waveform matching still issued 324/678 answers and spectrum matching 362/678. Both exceeded the 10% limit.*
 
 *Reviewed 2026-12-22 in [#1615](https://github.com/DenisSergeevitch/whales2human/pull/1615). No discovery changed. [T-1615](theories/failed/id-crossmono.md) Raw precision was 72/81. Two intervals recovered 31/64 but missed precision at 319/380.*
 

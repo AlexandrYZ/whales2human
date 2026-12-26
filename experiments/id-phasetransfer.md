@@ -4,8 +4,9 @@
 
 **Reject transfer.** The frozen [#2155](https://github.com/DenisSergeevitch/whales2human/pull/2155)
 waveform rule agreed with a table mark on 364 of 459 issues. Spectrum
-agreed on 431 at the same issue count per crop. With the target
-removed the waveform gate still issued 324/678 times. This checks
+agreed on 431 at the same issue count per crop. After target removal,
+waveform matching still issued 324/678 answers and spectrum matching
+362/678. Both exceeded the 10% limit. This checks
 alignment to the same annotated event across synchronous channels.
 It supplies no independent emitter identity or hearing evidence.
 
@@ -34,6 +35,11 @@ without A detection never enter retrieval. All 146 crops had 10–22
 B candidates, so all 708 queries in 143 crops and five 30 s activity
 clusters permit the original three-candidate minimum, even after
 removing a target. No extra context was appended.
+
+The [activity clusters](stereo_caller_label.py#L82-L95) use all sw061b
+rows before crop selection. Sort by start time, breaking ties by table
+line. Start a new cluster when the next start is more than 30 s after
+the latest reconstructed click reached so far in the cluster.
 
 ## Results
 
@@ -86,8 +92,11 @@ a different independently timed receiver pair with marked events.
 Credit Paradise et al. and DSWP [S07](../SOURCES.md#s07-wham-clips),
 Maor Assayag, Shane Gero, Orr Paradise and Roee Diamant
 [S19A](../SOURCES.md#s19a-retagged-deployment), and Jankauskaite
-et al. [HydroMoth](https://doi.org/10.5281/zenodo.17282717) for the
-[#2155 frozen cutoffs](https://github.com/alitsvin/whales2human/tree/517a2771a29c8007fb07edadfb23737456080d70/experiments).
+et al. [S2149H](../SOURCES.md#s2149h-hydromoth-paired-deployments)
+([HydroMoth](https://doi.org/10.5281/zenodo.17282717)). T-2160 used
+only the [two frozen cutoffs from #2155 at 517a2771](https://github.com/alitsvin/whales2human/blob/517a2771a29c8007fb07edadfb23737456080d70/experiments/id_phasebank.py#L181-L188),
+0.2769037594651947 for waveform and 0.20457400070136805 for spectrum.
+No HydroMoth audio entered this transfer test.
 No raw timing table is redistributed. Follow the [#914 input manifest](stereo-caller-label.sha256).
 The scorer uses Python 3.11, NumPy 2.3.5, SciPy 1.17.1 and SoundFile
 0.13.1. Detection, scoring and all cutoffs appear in the plan.
