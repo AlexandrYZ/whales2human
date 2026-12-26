@@ -42,7 +42,7 @@ def regular(tag, series, offset, late):
 def strip(x, y):
     # Check all candidates inside the index limit, then apply the distance test.
     a, b = x[0].tolist(), y[0].tolist()
-    drop = set()
+    drop, hits = set(), set()
     for i in range(len(a)-4):
         first = bisect_left(b, a[i])
         for j in range(max(0, first-9), min(len(b)-4, first+10)):
@@ -52,8 +52,37 @@ def strip(x, y):
                 if abs((a[i+p+1]-a[i+p]) - (b[j+p+1]-b[j+p])) >= .002:
                     break
             else:
+                hits.add((i, j))
                 drop.update(range(i, i+5))
-    return np.delete(x, sorted(drop), axis=1)
+    return np.delete(x, sorted(drop), axis=1), hits
+
+
+def runs(forward, backward):
+    """Maximal overlapping blocks with the same alignment on both tags."""
+    common = forward.intersection((j, i) for i, j in backward)
+    chains = []
+    for delta, i in sorted((j-i, i) for i, j in common):
+        if chains and chains[-1][0] == delta and i < chains[-1][2]:
+            chains[-1][2] = i+5
+        else:
+            chains.append([delta, i, i+5])
+    return [((i, j), (i+d, j+d)) for d, i, j in chains]
+
+
+def shortens(raw, kept, run, left):
+    # A contiguous deleted block lies in one cleaned gap. Only that
+    # gap can change, and all scored bins lie inside the cleaned span.
+    insert = raw[slice(*run)]
+    r = kept.searchsorted(insert[0])
+    if r == 0 or r == len(kept):
+        return False
+    lo, hi = kept[r-1:r+1]
+    right = left + 30
+    if hi <= left or lo >= right or hi-lo <= 2.5:
+        return False
+    edges = np.r_[lo, insert, hi]
+    widths = np.diff(np.clip(edges, left, right))
+    return widths[np.diff(edges) <= 2.5].sum()/30 > 1e-10
 
 
 def pauses(t, edges):
@@ -69,7 +98,8 @@ def transitions(tags):
         for suffix, shift in zip(key[-2:], [0, offset]):
             tag = key[:-2] + suffix
             raw.append(regular(tag, tags[tag], shift, key.endswith("cd")))
-        clean = [strip(*raw), strip(*raw[::-1])]
+        clean, hits = zip(strip(*raw), strip(*raw[::-1]))
+        chains = runs(*hits)
         start = max(t[0] for t, z in clean)
         end = min(t[-1] for t, z in clean)
         edges = start + 30 * np.arange(1 + int((end-start)/30))
@@ -97,11 +127,17 @@ def transitions(tags):
                 base = [pause[b,k], np.median(np.log(good)), depth[b][k]/1000, speed]
                 cell = int(change[a,k] > 1e-10) + 2*int(change[b,k+1] > 1e-10)
                 stable = np.max(np.abs(np.r_[change[a,k:k+3], change[b,k:k+2]])) <= 1e-10
-                yield key[:-2], base + [pause[a,k]], pause[b,k+1], cell, stable
+                witness = cell == 3 and any(
+                    shortens(raw[a][0], clean[a][0], run[a], edges[k])
+                    and shortens(raw[b][0], clean[b][0], run[b], edges[k+1])
+                    for run in chains
+                )
+                yield key[:-2], base + [pause[a,k]], pause[b,k+1], cell, stable, witness
 
 
-def evaluate(dates, x, y, cells):
+def evaluate(dates, x, y, cells, witness):
     parts = []
+    split = []
     for day in np.unique(dates):
         test = dates == day
         errors = []
@@ -117,16 +153,22 @@ def evaluate(dates, x, y, cells):
         saved = 100 * (errors[0]-errors[1]) / errors[0].sum()
         contribution = np.bincount(cells[test], saved, minlength=4)
         parts.append(contribution)
-        print(day, int(test.sum()), int(sum(cells[test] == 3)), *[f"{c:+.6f}" for c in contribution])
+        groups = [witness[test], (cells[test] == 3) & ~witness[test]]
+        split.append([saved[g].sum() for g in groups])
+        print(day, int(test.sum()), *[f"{c:+.6f}" for c in contribution],
+              *[int(g.sum()) for g in groups], *[f"{v:+.6f}" for v in split[-1]])
+    np.testing.assert_allclose(np.sum(split, axis=1), np.array(parts)[:, 3], atol=1e-10)
+    print("single run / unresolved", int(witness.sum()), int(sum(cells == 3)-witness.sum()),
+          "points", np.mean(split, axis=0))
     return np.mean(parts, axis=0)
 
 
 if __name__ == "__main__":
-    d, x, y, c, stable = map(np.array, zip(*transitions(read(Path(sys.argv[1])))))
-    print("date  n  joint  neither  A  B  both (points)")
-    parts = evaluate(d, x, y, c)
+    d, x, y, c, stable, w = map(np.array, zip(*transitions(read(Path(sys.argv[1])))))
+    print("date n neither A B both (points) single unresolved (counts then points)")
+    parts = evaluate(d, x, y, c, w)
     print("unchanged rows refit")
-    retained = evaluate(d[stable], x[stable], y[stable], c[stable])
+    retained = evaluate(d[stable], x[stable], y[stable], c[stable], w[stable])
     print("rows by cell", np.bincount(c), "retained", stable.sum())
     print("points", parts, "total", parts.sum(), "retained gain", retained.sum())
     np.testing.assert_array_equal(np.bincount(c), [7784, 169, 153, 129])
