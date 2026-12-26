@@ -5391,3 +5391,4 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-25 · [#2754](https://github.com/DenisSergeevitch/whales2human/pull/2754) · No discovery changed and the progress bar is unchanged. [Do singing fin whales time their notes to each other?](theories/failed/fin-duet.md): the planned test is undecided (the next note moves by up to 0.124 s, p .001, where 0.15 s was needed), and the cause of this small link is unknown. Another species, and nothing about sperm whales follows.
 
+2026-12-26 · @SeiOkami with Codex · [#3226](https://github.com/DenisSergeevitch/whales2human/pull/3226) · No discovery changed. [T-3226 · Paired coda endings and recipient braking](theories/failed/paired-coda-role-braking.md) gives +0.079 m between roles after a stretched ending versus +0.229 m before it on 14 matched comparisons. The planned specificity test failed on reused encounters.
