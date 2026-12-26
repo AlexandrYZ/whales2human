@@ -7856,6 +7856,22 @@ gains are +.1536 and −1.0035 dB². The later replacements number
 25 and eight. To reproduce the pre-correction version run the
 first command in a separate checkout of 297aae0f9.
 
+## Whole velocity
+
+[Page](../discoveries/whole-velocity.md), [plan](whole-velocity/plan.md). Whether the neighbours foretell how fast a hunting whale comes nearer or goes away. From a table, no sound, Python 3.11 with numpy, two minutes:
+
+```sh
+cd experiments/whole-velocity
+python3 velocity.py test
+python3 velocity.py count
+python3 velocity.py explore
+python3 after.py
+```
+
+The first command is the planned score. Expect `THE TEST` with +0.79 (+0.30 to +1.01), widened +0.01 to +1.15, and `HOLDS` ([output](whole-velocity/test.txt)). What follows "no vote" had none. `explore` is the season on which the method was chosen ([output](whole-velocity/explore.txt)), `after.py` came after the score ([output](whole-velocity/after.txt)). `python3 velocity.py worlds 200` makes the whales that ignore each other, 20 minutes on four cores ([output](whole-velocity/worlds.txt)). `python3 figure.py whole-velocity.png` needs matplotlib.
+
+[`windows.csv.gz`](whole-velocity/windows.csv.gz) has one row for each whale and two minutes: speeds along and across the line of sight with their errors, bearing, distance, depth, and which other whales are surely different ones. `python3 velocity.py table OUT.csv TRACKS.pkl` makes it from the tracks of [`adeon/scan.py`](adeon/scan.py) after `echo_check.py`, for the lander that tilted with the verticals of [#2968](https://github.com/DenisSergeevitch/whales2human/pull/2968).
+
 ## Shared depth with another vertical
 
 [Page](upright/README.md), [plan](upright/plan.md). From the published files, no sound, Python 3.11 with numpy, three minutes:

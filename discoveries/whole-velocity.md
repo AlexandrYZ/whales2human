@@ -53,7 +53,7 @@ Looked at after the score ([program](../experiments/whole-velocity/after.py), [o
 
 ## Next test
 
-A season nobody has opened, or a second recorder that places whales, with the rule as it stands. In made worlds this test finds an effect of this size in 96% of 200 trials, and one a third as strong in 55%.
+A season nobody has opened, or a second recorder that places whales, with the rule as it stands. In made worlds this test finds an effect of this size in 96% of 200 trials, and one from whales with a third as much in common in 55%.
 
 ## Replay
 
