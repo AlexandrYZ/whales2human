@@ -41,3 +41,10 @@ python3 -IB experiments/transit-dive-boundaries/check.py "$CLICKS" "$ARCHIVE"
 ```
 
 Test threshold ties, disconnected bands, half-open boundaries, clock exclusions and a planted surface gap before the real score. Rebuild the decisive counts and fractions from the original files with a separate implementation. Report discrepancies and changes.
+
+
+## 26 December, after the primary score
+
+The two implementations agree on +18.0330 points for 237 segments and +20.6438 for 437 archive dives. In the first analysis 91 long gaps with both clicks in one archive dive had a minute depth below 20 m. That observation motivates one exploratory stress test of the archive score. It cannot change the primary verdict.
+
+Keep the archive dives, denominators and descent numerators fixed. For each long ascent gap, flag either endpoint at or above the 20 m depth line (depth ≤20 m). Also flag a minute below 20 m inside the gap. Flag gaps if the sum of endpoint depths minus 40 m is at most four times the gap in seconds. This allows a journey to 20 m and back under [T-2438's 4 m/s scenario](../click-gaps/norway-plan.md). Flag inconsistent endpoint speeds above 4 m/s as uncertain too. Count the union once. Remove all flagged seconds from the ascent numerator. Report the resulting contrast with the same tag weights. Check the calculation in both programs. This scenario uses recorded depths as given. It supplies no universal speed limit.
