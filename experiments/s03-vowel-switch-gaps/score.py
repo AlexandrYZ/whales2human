@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Score within-coda vowel-switch localization across rhythm gaps in S03 Galápagos codas.
 
-Implements the frozen pre-registered plan in experiments/s03-vowel-switch-gaps/plan.md.
+Implements the frozen plan in experiments/s03-vowel-switch-gaps/plan.md. Everything
+under "added_after_scoring" in the output is not in the plan.
 Standard library only (Python 3.11+). Never redistributes source rows.
 """
 from __future__ import annotations
@@ -515,7 +516,21 @@ def main() -> None:
     obs_vstrs = [c["vstr"] for c in codas]
     obs_summary, obs_per_date = compute_metrics(codas, obs_vstrs, date_index, n_dates)
 
-    # Exact within-coda vowel-string permutations (B=999, seed=20261226)
+    # Added after scoring: codas with 4+ clicks, split by the count of the rarer code
+    minority = [min(c["vstr"].count("a"), c["vstr"].count("i")) for c in codas]
+    split_idx = {
+        "one_odd_click": [j for j, c in enumerate(codas) if c["m"] >= 3 and minority[j] == 1],
+        "two_or_more": [j for j, c in enumerate(codas) if c["m"] >= 3 and minority[j] >= 2],
+    }
+
+    def split_edge(idx: list[int], strings: list[str]) -> float:
+        return compute_metrics(
+            [codas[j] for j in idx], [strings[j] for j in idx], date_index, n_dates
+        )[0]["equal_date_edge_excess"]
+
+    split_draws: dict[str, list[float]] = {k: [] for k in split_idx}
+
+    # Random within-coda shuffles of the vowel string (B=999, seed=20261226)
     metric_keys = [
         "pooled_lnici_full",
         "pooled_centered_full",
@@ -546,6 +561,8 @@ def main() -> None:
             rng.shuffle(chars)
             perm_vstrs.append("".join(chars))
         p_sum, p_date = compute_metrics(codas, perm_vstrs, date_index, n_dates)
+        for k, idx in split_idx.items():
+            split_draws[k].append(split_edge(idx, perm_vstrs))
         for k in metric_keys:
             perm_draws[k].append(p_sum[k])
         for dk in per_date_keys:
@@ -555,20 +572,40 @@ def main() -> None:
                     d_perm_cnt[dk][di] += 1
 
     # Permutation summaries
-    metrics_out: dict[str, Any] = {}
-    for k in metric_keys:
-        obs_v = obs_summary[k]
-        p_vals = perm_draws[k]
+    def perm_summary(obs_v: float, p_vals: list[float]) -> dict[str, float]:
         p_mean = mean(p_vals)
         adj = obs_v - p_mean
         exceed = sum(1 for v in p_vals if abs(v - p_mean) >= abs(adj))
-        p_two = (1 + exceed) / (N_PERM + 1)
-        metrics_out[k] = {
+        return {
             "obs": obs_v,
             "perm_mean": p_mean,
             "adj": adj,
-            "p_perm": p_two,
+            "p_perm": (1 + exceed) / (N_PERM + 1),
         }
+
+    metrics_out: dict[str, Any] = {k: perm_summary(obs_summary[k], perm_draws[k]) for k in metric_keys}
+
+    # p < .01 allows at most 8 of 999 shuffles as far out, so |adj| must beat the 9th farthest
+    def needed_for_p01(k: str) -> float:
+        mu = metrics_out[k]["perm_mean"]
+        return sorted((abs(v - mu) for v in perm_draws[k]), reverse=True)[8]
+
+    added = {
+        "edge_excess_by_odd_clicks": {
+            k: {
+                "n_codas": len(idx),
+                "n_dates": len({codas[j]["date"] for j in idx}),
+                **perm_summary(split_edge(idx, obs_vstrs), split_draws[k]),
+            }
+            for k, idx in split_idx.items()
+        },
+        "adj_needed_for_p01": {
+            k: needed_for_p01(k) for k in ("equal_date_lnici_full", "equal_date_edge_excess")
+        },
+        "last_gap_ratio_paired_within_coda": math.exp(
+            mean([c["ln_icis"][-1] - mean(c["ln_icis"][:-1]) for c in codas])
+        ),
+    }
 
     # Date-level permutation-adjusted values & equal-date cluster bootstrap 95% CIs
     date_bootstrap: dict[str, Any] = {}
@@ -702,6 +739,7 @@ def main() -> None:
         "date_bootstrap": date_bootstrap,
         "lodo": lodo_out,
         "diagnostics": compute_diagnostics(codas),
+        "added_after_scoring": added,
         "verdict": {
             "gap_duration": gap_verdict,
             "edge_localization": edge_verdict,

@@ -1,22 +1,20 @@
 #!/usr/bin/env python3
-"""Programmatically generate experiments/s03-vowel-switch-gaps/report.md and
-theories/failed/s03-vowel-switch-gaps.md from results.json (zero hand-copied numbers)."""
+"""Write theories/failed/s03-vowel-switch-gaps.md from results.json."""
 from __future__ import annotations
 
 import argparse
 import json
 from pathlib import Path
 
-
-def fmt_signed(val: float, digits: int = 6) -> str:
-    return f"{val:+.{digits}f}"
-
-
-def fmt_ci(ci: list[float], digits: int = 6) -> str:
-    return f"[{ci[0]:+.{digits}f}, {ci[1]:+.{digits}f}]"
+def s3(val: float) -> str:
+    return f"{val:+.3f}"
 
 
-def render_full_report(res: dict) -> str:
+def rng(lo: float, hi: float) -> str:
+    return f"{lo:+.3f} to {hi:+.3f}"
+
+
+def render(res: dict) -> str:
     meta = res["metadata"]
     hc = res["hygiene_counts"]
     pr = res["pooled_rates"]
@@ -26,71 +24,130 @@ def render_full_report(res: dict) -> str:
     diag = res["diagnostics"]
     verd = res["verdict"]
     per_date = res["per_date"]
-
-    top3 = sorted(per_date, key=lambda r: (-r["n_codas"], r["date"]))[:3]
-    top3_str = ", ".join(
-        f"`{r['date']}` (`{r['n_codas']}` codas, `adj lnICI={r['lnici_full_adj']:+.4f}`, `edge={r['edge_excess']:+.4f}`)"
-        for r in top3
-    )
-
+    added = res["added_after_scoring"]
+    one = added["edge_excess_by_odd_clicks"]["one_odd_click"]
+    two = added["edge_excess_by_odd_clicks"]["two_or_more"]
+    need = added["adj_needed_for_p01"]
     tl = diag["terminal_lengthening_check"]
     tf = diag["transitions_full"]
     tnl = diag["transitions_nolast"]
     st = diag["length_strata"]
-    p_first_eq = m["equal_date_first_excess"]["p_perm"]
+    gap = m["equal_date_lnici_full"]
+    guard = m["equal_date_lnici_nolast"]
+    edge = m["equal_date_edge_excess"]
+    first = m["equal_date_first_excess"]
+    last = m["equal_date_last_excess"]
+
+    def main_row(name: str, key: str) -> str:
+        x, b, l = m[f"equal_date_{key}"], db[key], lodo[key]
+        return (
+            f"| {name} | {s3(x['obs'])} | {s3(x['perm_mean'])} | {s3(x['adj'])} | {x['p_perm']:.3f} | "
+            f"{rng(*b['raw_boot_ci95'])} | {rng(*b['adj_boot_ci95'])} | {rng(l['adj_min'], l['adj_max'])} | "
+            f"{b['dates_positive_adj']} of {b['n_dates']} |"
+        )
+
+    def pooled_row(name: str, key: str) -> str:
+        x = m[f"pooled_{key}"]
+        return f"| {name} | {s3(x['obs'])} | {s3(x['perm_mean'])} | {s3(x['adj'])} | {x['p_perm']:.3f} |"
 
     lines = [
-        "# Within-Coda Vowel-Switch Localization Across Rhythm Gaps in 2023 Galápagos Codas (`S03`)",
+        "# T-3548 · Vowel switches inside codas were not shown to fall in longer gaps or at coda edges",
         "",
-        f"- **Verdict:** **`NULL`** on both pre-registered hypotheses (`gap_duration = {verd['gap_duration']}`, `edge_localization = {verd['edge_localization']}`).",
-        f"- **Status:** Exploratory reanalysis of a familiar public catalogue ([S03](../../SOURCES.md#s03-galapagos-codas), Gašper Beguš 2026; previously analyzed in [T-560](../../theories/failed/prefix-mix.md), [T-639](../../theories/current/spectral-step.md), and [T-769](../../theories/current/dayvoice.md)). Describes within-caller acoustic/timing co-occurrence, not receiver behavior.",
-        "- **Label caveat:** Per-click `a`/`i` codes in `autovpkcodastr` are **auto-classified spectral vowel labels**, not ground-truth vocal-tract measurements.",
-        f"- **Frozen plan:** Pre-registered and frozen in [plan.md](plan.md) at commit `{meta['plan_commit']}` before writing or running any scoring code.",
-        "- **Summary note:** [theories/failed/s03-vowel-switch-gaps.md](../../theories/failed/s03-vowel-switch-gaps.md).",
-        "- **Owner:** @lebedevilya with Antigravity · 2026-12-26.",
+        "Follow-up to [T-692](../current/hinge.md) · [#3548](https://github.com/DenisSergeevitch/whales2human/pull/3548) · @lebedevilya with Antigravity, corrected with an AI agent · 26 December 2026, corrected 27 December 2026",
         "",
-        "## Question",
+        f"[Plan](../../experiments/s03-vowel-switch-gaps/plan.md), frozen in `{meta['plan_commit']}` before scoring · [results.json](../../experiments/s03-vowel-switch-gaps/results.json) · [Replay](#replay) · Source: Gašper Beguš, [S03](../../SOURCES.md#s03-galapagos-codas)",
         "",
-        "In mixed-vowel codas from `S03` (`len(autovpkcodastr) == nClicks >= 3`, both `a` and `i` present, `0.015 <= ICI <= 5.0 s`, within-`(date, nClicks)` `<= 2 ms` deduplication), do click-to-click vowel switches (`s[k] != s[k+1]`) occur:",
+        f"**Planned verdict: `{verd['gap_duration']}` for longer gaps (test A) and `{verd['edge_localization']}` for coda edges (test B).** `NULL` means that the planned bar was missed. It does not show that there is no such pattern.",
         "",
-        "1. Across **longer inter-click intervals** (`mean(ln ICI_switch) - mean(ln ICI_nonswitch)`), or",
-        "2. At **coda edges** (first/last gap vs interior gaps on `nClicks >= 4` codas),",
+        "In S03, a program gave each click of a coda the letter `a` or `i` from its spectrum. A switch is a change of letter from one click to the next. We asked if switches fall in longer gaps, or in the first and last gap of a coda. This is exploratory work on a file that was already used many times, for example in [T-560](prefix-mix.md), [T-639](../current/spectral-step.md), [T-769](../current/dayvoice.md) and the [three studies below](#earlier-work-on-the-same-file). It compares clicks within a coda. It says nothing about listeners.",
         "",
-        f"compared to exact within-coda vowel-string permutations (`{meta['n_perm']}` draws, seed `{meta['seed']}`), with a **terminal-gap exclusion guard** (dropping `ICI_m` so `T-1762` terminal lengthening cannot confound edge or switch gaps) and equal-date cluster bootstrap 95% CIs?",
+        "## Planned results",
         "",
-        "## Primary & Guard Results (`NULL` on both hypotheses)",
+        f"We used {hc['kept_mixed_codas']} codas with both letters, from {hc['kept_dates']} dates, with {hc['total_gaps']} gaps. The edge test used the {hc['kept_mixed_n4plus']} codas with four or more clicks. For the comparison, we shuffled the letters inside each coda at random, {meta['n_perm']} times. The gaps and the number of each letter stay the same. Each date has equal weight. Intervals come from drawing the dates again {meta['n_boot']} times.",
         "",
-        f"Of `{hc['total_rows']}` rows in `S03`, `{hc['kept_mixed_codas']}` mixed-vowel codas across `{hc['kept_dates']}` recording dates (`{hc['total_gaps']}` total gaps; `{hc['nonterminal_gaps']}` non-terminal gaps; `{hc['kept_mixed_n4plus']}` codas with `nClicks >= 4` across `{hc['kept_dates_n4plus']}` dates) passed all pre-registered filters.",
+        "Gap rows are in log units (ln). Edge rows are the share of switches at the edge minus the share in inner gaps.",
         "",
-        "Neither pre-registered hypothesis met its threshold (`p_perm < 0.01` and 95% date-cluster bootstrap CI excluding `0`, plus terminal-gap exclusion guard `p_perm < 0.05` and CI excluding `0`). After accounting for coda-length/composition confounding via exact within-coda permutations, switches lean slightly toward **shorter** gaps—the opposite direction from a long-gap vocal-tract reconfiguration hypothesis:",
+        "| Measure | Observed | Shuffled mean | Difference | p | 95% interval, observed | 95% interval, difference | Difference without any one date | Dates above 0 |",
+        "| --- | ---: | ---: | ---: | ---: | --- | --- | --- | ---: |",
+        main_row("**Gap length, switch minus no switch (test A)**", "lnici_full"),
+        main_row("Same, last gap left out (guard of test A)", "lnici_nolast"),
+        main_row("Gap length, coda mean removed", "centered_full"),
+        main_row("Same, last gap left out, 4+ clicks", "centered_nolast"),
+        main_row("**Both edges (test B)**", "edge_excess"),
+        main_row("First gap only", "first_excess"),
+        main_row("Last gap only", "last_excess"),
         "",
-        "| Metric | Observed | Perm mean | Perm-adjusted (`obs - perm`) | `p_perm` | Equal-date 95% boot CI (adj / raw) | LODO range (adj) |",
-        "| --- | ---: | ---: | ---: | ---: | --- | --- |",
-        f"| **Equal-date `ln ICI` (full, primary A)** | `{fmt_signed(m['equal_date_lnici_full']['obs'])}` | `{fmt_signed(m['equal_date_lnici_full']['perm_mean'])}` | **`{fmt_signed(m['equal_date_lnici_full']['adj'])}`** | `{m['equal_date_lnici_full']['p_perm']:.4f}` | adj `{fmt_ci(db['lnici_full']['adj_boot_ci95'])}` | `{fmt_ci([lodo['lnici_full']['adj_min'], lodo['lnici_full']['adj_max']], 4)}` |",
-        f"| **Equal-date `ln ICI` (no-last guard)** | `{fmt_signed(m['equal_date_lnici_nolast']['obs'])}` | `{fmt_signed(m['equal_date_lnici_nolast']['perm_mean'])}` | **`{fmt_signed(m['equal_date_lnici_nolast']['adj'])}`** | `{m['equal_date_lnici_nolast']['p_perm']:.4f}` | adj `{fmt_ci(db['lnici_nolast']['adj_boot_ci95'])}` | `{fmt_ci([lodo['lnici_nolast']['adj_min'], lodo['lnici_nolast']['adj_max']], 4)}` |",
-        f"| Equal-date within-coda centered `ln ICI` (full) | `{fmt_signed(m['equal_date_centered_full']['obs'])}` | `{fmt_signed(m['equal_date_centered_full']['perm_mean'])}` | `{fmt_signed(m['equal_date_centered_full']['adj'])}` | `{m['equal_date_centered_full']['p_perm']:.4f}` | adj `{fmt_ci(db['centered_full']['adj_boot_ci95'])}` | `{fmt_ci([lodo['centered_full']['adj_min'], lodo['centered_full']['adj_max']], 4)}` |",
-        f"| Equal-date within-coda centered `ln ICI` (no-last, `n>=4`) | `{fmt_signed(m['equal_date_centered_nolast']['obs'])}` | `{fmt_signed(m['equal_date_centered_nolast']['perm_mean'])}` | `{fmt_signed(m['equal_date_centered_nolast']['adj'])}` | `{m['equal_date_centered_nolast']['p_perm']:.4f}` | adj `{fmt_ci(db['centered_nolast']['adj_boot_ci95'])}` | `{fmt_ci([lodo['centered_nolast']['adj_min'], lodo['centered_nolast']['adj_max']], 4)}` |",
-        f"| **Equal-date edge excess (primary B, `n>=4`)** | `{fmt_signed(m['equal_date_edge_excess']['obs'])}` | `{fmt_signed(m['equal_date_edge_excess']['perm_mean'])}` | **`{fmt_signed(m['equal_date_edge_excess']['adj'])}`** | `{m['equal_date_edge_excess']['p_perm']:.4f}` | raw `{fmt_ci(db['edge_excess']['raw_boot_ci95'])}` | `{fmt_ci([lodo['edge_excess']['adj_min'], lodo['edge_excess']['adj_max']], 4)}` |",
-        f"| Equal-date opening-edge excess (`ICI_1`, no-last) | `{fmt_signed(m['equal_date_first_excess']['obs'])}` | `{fmt_signed(m['equal_date_first_excess']['perm_mean'])}` | `{fmt_signed(m['equal_date_first_excess']['adj'])}` | `{m['equal_date_first_excess']['p_perm']:.4f}` | raw `{fmt_ci(db['first_excess']['raw_boot_ci95'])}` | `{fmt_ci([lodo['first_excess']['adj_min'], lodo['first_excess']['adj_max']], 4)}` |",
-        f"| Equal-date closing-edge excess (`ICI_m`) | `{fmt_signed(m['equal_date_last_excess']['obs'])}` | `{fmt_signed(m['equal_date_last_excess']['perm_mean'])}` | `{fmt_signed(m['equal_date_last_excess']['adj'])}` | `{m['equal_date_last_excess']['p_perm']:.4f}` | raw `{fmt_ci(db['last_excess']['raw_boot_ci95'])}` | `{fmt_ci([lodo['last_excess']['adj_min'], lodo['last_excess']['adj_max']], 4)}` |",
-        f"| Pooled `ln ICI` (full) | `{fmt_signed(m['pooled_lnici_full']['obs'])}` | `{fmt_signed(m['pooled_lnici_full']['perm_mean'])}` | `{fmt_signed(m['pooled_lnici_full']['adj'])}` | `{m['pooled_lnici_full']['p_perm']:.4f}` | — | — |",
-        f"| Pooled `ln ICI` (no-last) | `{fmt_signed(m['pooled_lnici_nolast']['obs'])}` | `{fmt_signed(m['pooled_lnici_nolast']['perm_mean'])}` | `{fmt_signed(m['pooled_lnici_nolast']['adj'])}` | `{m['pooled_lnici_nolast']['p_perm']:.4f}` | — | — |",
-        f"| Pooled edge excess (`n>=4`) | `{fmt_signed(m['pooled_edge_excess']['obs'])}` | `{fmt_signed(m['pooled_edge_excess']['perm_mean'])}` | `{fmt_signed(m['pooled_edge_excess']['adj'])}` | `{m['pooled_edge_excess']['p_perm']:.4f}` | — | — |",
-        "",
-        "### Why exact within-coda permutations matter (composition confound)",
-        "",
-        f"- **Raw pooled `ln ICI` flips sign under permutation:** Unadjusted `pooled_lnici_full` is `{fmt_signed(m['pooled_lnici_full']['obs'])}`, which could look weakly positive, but the within-coda permutation null mean is `{fmt_signed(m['pooled_lnici_full']['perm_mean'])}` because shorter codas in `S03` simultaneously have higher marginal switch probabilities and longer mean ICIs. Subtracting the exact null mean gives `{fmt_signed(m['pooled_lnici_full']['adj'])}` (`p = {m['pooled_lnici_full']['p_perm']:.4f}`), matching the composition-free within-coda centered metric (`{fmt_signed(m['pooled_centered_full']['obs'])}`, `p = {m['pooled_centered_full']['p_perm']:.4f}`).",
-        f"- **Raw edge excess is inflated by short codas:** Pooled switch rates on `nClicks >= 4` codas are `p_edge = {pr['p_edge']:.4f}` (`p_first = {pr['p_first']:.4f}`, `p_last = {pr['p_last']:.4f}`) vs `p_int = {pr['p_int']:.4f}`. However, `n = 4` codas contribute 2 edge gaps per 1 interior gap and have higher switch probabilities than longer codas, generating a positive permutation null mean of `{fmt_signed(m['pooled_edge_excess']['perm_mean'])}` (`{fmt_signed(m['equal_date_edge_excess']['perm_mean'])}` equal-date). Relative to that null, overall edge excess is null (`adj = {fmt_signed(m['equal_date_edge_excess']['adj'])}`, `p = {m['equal_date_edge_excess']['p_perm']:.4f}`).",
-        f"- **Terminal lengthening (`T-1762`) is strong in this subset, yet closing gaps do not attract switches:** In these `{hc['kept_mixed_codas']}` mixed codas, the final gap `ICI_m` is `{tl['geom_ratio_last_over_nonlast']:.3f}x` longer than non-terminal gaps (`diff = {fmt_signed(tl['diff_last_minus_nonlast_ln'], 4)}` in `ln` units; last gap longest in `{tl['frac_codas_last_gap_longest']*100:.1f}%` of codas), yet closing-edge switch excess is essentially zero (`obs = {fmt_signed(m['equal_date_last_excess']['obs'])}`, `adj = {fmt_signed(m['equal_date_last_excess']['adj'])}`, `p = {m['equal_date_last_excess']['p_perm']:.4f}`).",
-        f"- **Weak opening-gap / short-gap hint (below pre-registered bar):** Opening gap `ICI_1` shows a nominal switch excess (`obs = {fmt_signed(m['equal_date_first_excess']['obs'])}`, `adj = {fmt_signed(m['equal_date_first_excess']['adj'])}`, `p = {p_first_eq:.4f}`, `adj_boot_ci = {fmt_ci(db['first_excess']['adj_boot_ci95'], 4)}`), and within-coda centered non-terminal gaps are slightly shorter on switches (`{fmt_signed(m['equal_date_centered_nolast']['obs'])}`, `p = {m['equal_date_centered_nolast']['p_perm']:.4f}`). Neither clears the pre-registered `p < 0.01` threshold, and both remain consistent with acoustic/classifier effects at the onset of a coda (e.g., first-click SNR or reverberation overlap at shorter ICIs).",
-        "",
-        "## Secondary Diagnostics & Heterogeneity",
-        "",
-        "### Transition-direction breakdown (geometric mean ICI)",
-        "",
-        "| Transition | Full `n` | Full mean `ln ICI` (geom mean s) | Non-terminal `n` | Non-terminal mean `ln ICI` (geom mean s) |",
+        "| All codas pooled, no date weights | Observed | Shuffled mean | Difference | p |",
         "| --- | ---: | ---: | ---: | ---: |",
+        pooled_row("Gap length", "lnici_full"),
+        pooled_row("Gap length, last gap left out", "lnici_nolast"),
+        pooled_row("Gap length, coda mean removed", "centered_full"),
+        pooled_row("Both edges", "edge_excess"),
+        "",
+        f"- **Test A.** It needed p < .01, and p < .05 without the last gap. It got p = {gap['p_perm']:.3f} and {guard['p_perm']:.3f}. The lean is toward shorter gaps, not longer ones.",
+        f"- **Test B.** It needed p < .01 for both edges together, and got p = {edge['p_perm']:.3f}. This alone makes the verdict `{verd['edge_localization']}`.",
+        f"- **First gap.** Its own planned bar was p < .05 and an interval without 0. It passes: p = {first['p_perm']:.3f}, observed {rng(*db['first_excess']['raw_boot_ci95'])}. But shuffled codas already give about {s3(first['perm_mean'])}, not 0. The interval of the difference is {rng(*db['first_excess']['adj_boot_ci95'])} and includes 0. So this is a weak lead.",
+        f"- **Last gap.** It is long here, as in the Pacific and Mediterranean calls of [T-1762](../current/rhythm-universals.md): {tl['geom_ratio_last_over_nonlast']:.3f} times the other gaps, pooled over codas of different lengths, and the longest gap in {tl['frac_codas_last_gap_longest']*100:.1f}% of codas. Added after scoring: compared inside each coda, it is {added['last_gap_ratio_paired_within_coda']:.2f} times the others. We did not find more switches there (difference {s3(last['adj'])}, p = {last['p_perm']:.3f}).",
+        f"- **Pooled switch shares, 4+ clicks.** Both edges {pr['p_edge']:.4f}, first gap {pr['p_first']:.4f}, last gap {pr['p_last']:.4f}, inner gaps {pr['p_int']:.4f}. Short codas have more edge gaps and more switches, so shuffled codas also give an edge excess above 0.",
+        "",
+        "## One odd click or more (added after scoring)",
+        "",
+        "This split was made in review, after the result was known. An odd click is a click with the rarer letter of its coda. We split the codas of test B by the number of odd clicks and used the same shuffles.",
+        "",
+        "| Odd clicks | Codas | Dates | Observed edge excess | Shuffled mean | Difference | p |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
+    for name, x in (("One", one), ("Two or more", two)):
+        lines.append(
+            f"| {name} | {x['n_codas']} | {x['n_dates']} | {s3(x['obs'])} | {s3(x['perm_mean'])} | {s3(x['adj'])} | {x['p_perm']:.3f} |"
+        )
+    lines.extend([
+        "",
+        f"The result of test B is an average of two groups that point in opposite directions. With one odd click, switches are more often at the edges. With two or more, the lean is the other way, but chance can explain it (p = {two['p_perm']:.3f}).",
+        "",
+        "This is no independent confirmation of T-2489. It is the same file, and T-2489 had already found lone odd clicks more often at the ends.",
+        "",
+        "## Earlier work on the same file",
+        "",
+        "The plan missed these three studies.",
+        "",
+        "- [T-692](../current/hinge.md) took the first four clicks when they held exactly one switch. The longest gap found the switch in 20 of 60 cases, the shortest in 23 of 60. By chance it is one in three. Our lean toward shorter gaps agrees with this, on the same recordings.",
+        "- Its follow-up, [#2393](../../experiments/reciprocal-spectral-gaps/README.md), compared `a->i` with `i->a` gaps. The difference fell from +0.204 to +0.011 after the usual gap at each place in the coda was removed. So the gap between `a->i` and `i->a` in our table below is not a lead.",
+        "- [T-2489](../../experiments/galapagos-edge-labels/README.md) took codas with one odd click. A coda became all one letter after removing an end click in 33.3% of cases, and after removing an inner click in 12.8%.",
+        "",
+        "## What this can miss",
+        "",
+        f"To reach p < .01, the difference had to be larger than about {need['equal_date_edge_excess']:.2f} for the edges and {need['equal_date_lnici_full']:.2f} in ln gap (added after scoring). A true effect of that size would be missed about half of the time, and a smaller one more often.",
+        "",
+        "Not tested: two whales calling at once, echoes, and a program that reads the letters differently when clicks are close together or at the start of a coda. S03 has no caller names, clans, coda types or sound files, so we cannot separate these from the way a whale makes the coda.",
+        "",
+        "## Corrections of 27 December 2026",
+        "",
+        "The frozen plan stays as it was. It needs these notes.",
+        "",
+        "- It missed T-692, #2393 and T-2489.",
+        "- It says \"within-caller\". S03 does not name callers. The right words are \"within-coda\".",
+        f"- It says \"exact permutations\". They are {meta['n_perm']} random shuffles.",
+        "",
+        "The first version of this page, its separate report (now part of this page) and its log row had these errors.",
+        "",
+        "- The title said that switches \"do not localize\" to longer gaps or coda edges. The tests cannot show that.",
+        "- It said that the first gap missed its planned bar of p < .01. The bar was p < .05, and the first gap passed it.",
+        f"- The log gave 1.540 for the last gap. The value in results.json was and is {tl['geom_ratio_last_over_nonlast']:.3f}.",
+        "- It proposed the `a->i` against `i->a` difference as a next test. #2393 had already tested it.",
+        "- The check program did not compare the diagnostics, the pooled shares or the table of dates. Now it does.",
+        "",
+        "## Next",
+        "",
+        "On new recordings, test whether the first gap holds more switches than the inner gaps, with codas of one odd click counted apart. The letters must be given without knowing the gaps, the click borders marked independently, and the callers known.",
+        "",
+        "## Other tables",
+        "",
+        "### Direction of the switch",
+        "",
+        "| Step | Gaps | Mean ln gap (geometric mean) | Gaps, last left out | Mean ln gap (geometric mean) |",
+        "| --- | ---: | ---: | ---: | ---: |",
+    ])
     for tk in ("a->a", "i->i", "a->i", "i->a"):
         f_row = tf[tk]
         nl_row = tnl[tk]
@@ -101,18 +158,18 @@ def render_full_report(res: dict) -> str:
 
     lines.extend([
         "",
-        "### Click-count strata (proxy for coda-type heterogeneity)",
+        "### Number of clicks",
         "",
-        "`codasp.galapagos.20260423.csv` (`S03`) does **not** include vocal-clan, caller-ID, or coda-type labels, so per-clan and per-type heterogeneity cannot be partitioned directly here and is proxied only by click-count strata and recording-date variation:",
+        "All values are pooled and observed, without the shuffled mean removed.",
         "",
-        "| Stratum | Codas | Dates | Switch / Non-switch gaps | Pooled `ln ICI` (full) | Pooled `ln ICI` (no-last) | Pooled edge excess | Pooled first excess | Pooled last excess |",
+        "| Clicks | Codas | Dates | Switch / other gaps | ln gap | ln gap, last left out | Both edges | First gap | Last gap |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ])
-    for sk, label in (("n3", "`nClicks == 3`"), ("n4_5", "`4 <= nClicks <= 5`"), ("n6plus", "`nClicks >= 6`")):
+    for sk, label in (("n3", "3"), ("n4_5", "4 to 5"), ("n6plus", "6 or more")):
         sr = st[sk]
-        ee = f"`{sr['pooled_edge_excess']:+.4f}`" if sr["pooled_edge_excess"] is not None else "—"
-        fe = f"`{sr['pooled_first_excess']:+.4f}`" if sr["pooled_first_excess"] is not None else "—"
-        le = f"`{sr['pooled_last_excess']:+.4f}`" if sr["pooled_last_excess"] is not None else "—"
+        ee = f"`{sr['pooled_edge_excess']:+.4f}`" if sr["pooled_edge_excess"] is not None else "n/a"
+        fe = f"`{sr['pooled_first_excess']:+.4f}`" if sr["pooled_first_excess"] is not None else "n/a"
+        le = f"`{sr['pooled_last_excess']:+.4f}`" if sr["pooled_last_excess"] is not None else "n/a"
         lines.append(
             f"| {label} | `{sr['n_codas']}` | `{sr['n_dates']}` | `{sr['n_switch_gaps']} / {sr['n_nonswitch_gaps']}` | "
             f"`{sr['pooled_lnici_full']:+.4f}` | `{sr['pooled_lnici_nolast']:+.4f}` | {ee} | {fe} | {le} |"
@@ -120,9 +177,11 @@ def render_full_report(res: dict) -> str:
 
     lines.extend([
         "",
-        "### Per-date heterogeneity",
+        "### Each date",
         "",
-        "| Date | Codas (`n>=4`) | Gaps | `ln ICI` full adj | `ln ICI` no-last adj | Edge excess (raw) | First excess (raw) | Last excess (raw) |",
+        "The ln gap columns have the shuffled mean removed. The edge columns are as observed.",
+        "",
+        "| Date | Codas (4+ clicks) | Gaps | ln gap | ln gap, last left out | Both edges | First gap | Last gap |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ])
     for r in per_date:
@@ -134,87 +193,33 @@ def render_full_report(res: dict) -> str:
 
     lines.extend([
         "",
-        "## Hygiene, Sensitivity & Honest Limitations",
+        "### Rows left out",
         "",
-        f"- **Row-hygiene accounting (`{hc['total_rows']}` rows):** dropped `{hc['dropped_bad_date']}` bad dates, `{hc['dropped_bad_ici']}` out-of-range/malformed ICIs (`< 0.015 s` or `> 5.0 s`), `{hc['dropped_lt3_clicks']}` codas with `< 3` clicks, `{hc['dropped_bad_vowel_str']}` invalid vowel strings, `{hc['dropped_dedup_2ms']}` within-`(date, nClicks)` `<= 2 ms` near-duplicates; excluded `{hc['excluded_pure_a']}` pure-`a` and `{hc['excluded_pure_i']}` pure-`i` codas; kept **`{hc['kept_mixed_codas']}` mixed-vowel codas** across `{hc['kept_dates']}` dates.",
-        f"- **Label-column cross-check:** `autovbycoda == '?'` holds for `{diag['autovbycoda_counts'].get('?', 0)}/{hc['kept_mixed_codas']}` kept mixed codas (matching [T-560](../../theories/failed/prefix-mix.md)); `mismatchN` distribution: " + ", ".join(f"`{k}`: `{v}`" for k, v in diag["mismatchN_counts"].items()) + ".",
-        f"- **Date sensitivity:** Only `{db['lnici_full']['dates_positive_adj']}/{db['lnici_full']['n_dates']}` dates had positive permutation-adjusted `ln ICI` (`{db['lnici_nolast']['dates_positive_adj']}/{db['lnici_nolast']['n_dates']}` non-terminal; `{db['edge_excess']['dates_positive_adj']}/{db['edge_excess']['n_dates']}` for edge excess). Top-3 busiest dates: {top3_str}.",
-        f"- **Reanalysis qualification & honest limitations:** This is an exploratory reanalysis of a familiar 23-date Galápagos public catalogue (`S03`) that lacks vocal-clan, coda-type, and individual caller IDs as well as raw waveforms. Per-click `a`/`i` labels come from an automated spectral classifier (`autovpkcodastr`), not direct vocal-tract measurements. Within `S03`, automatic vowel switches do **not** concentrate across longer rhythm gaps or at coda edges beyond exact within-coda permutation expectations. This does not rule out articulatory-timing coupling in clan-resolved or waveform-verified corpora, nor does it settle whether the weak nominal opening-gap excess (`p = {p_first_eq:.4f}`) is a biological onset effect or a first-click SNR/reverberation classifier artifact.",
-        f"- **Next:** Test whether the weak nominal opening-gap excess (`ICI_1`, `p = {p_first_eq:.4f}`) and `a->i` vs `i->a` gap asymmetry replicate on an independent corpus with per-click spectral labels, coda-type/clan annotations, and caller-resolved audio (e.g., Dominica `S58B` paired with waveform SNR/reverberation checks).",
+        f"Of {hc['total_rows']} rows, we dropped {hc['dropped_bad_date']} with a bad date, {hc['dropped_bad_ici']} with a gap outside {meta['min_ici_s']} to {meta['max_ici_s']} s or not readable, {hc['dropped_lt3_clicks']} with fewer than three clicks, {hc['dropped_bad_vowel_str']} with a bad letter string and {hc['dropped_dedup_2ms']} near copies (same date and click count, all gaps within 2 ms). We left out {hc['excluded_pure_a']} codas with only `a` and {hc['excluded_pure_i']} with only `i`, which have no switch. All {diag['autovbycoda_counts'].get('?', 0)} of the {hc['kept_mixed_codas']} kept codas have the whole-coda label `?`, as in [T-560](prefix-mix.md). The column `mismatchN` is " + ", ".join(f"{k} in {v}" for k, v in sorted(diag["mismatchN_counts"].items(), key=lambda kv: int(kv[0]))) + " codas.",
         "",
-        "## Reproduce",
+        "## Replay",
         "",
-        f"Python 3.11+, standard library only. Obtain `codasp.galapagos.20260423.csv` ([S03](../../SOURCES.md#s03-galapagos-codas), SHA-256 `{meta['sha256']}`) separately.",
+        f"Python 3.11+, standard library only. Get `{meta['input_filename']}` from [S03](../../SOURCES.md#s03-galapagos-codas) (SHA-256 `{meta['sha256']}`) and put it in `$D/S03`. No step is manual.",
         "",
         "```sh",
-        "python3 -I experiments/s03-vowel-switch-gaps/score.py \\",
-        '  --s03 "$D/S03/codasp.galapagos.20260423.csv" \\',
-        "  --out experiments/s03-vowel-switch-gaps/results.json",
-        "",
-        "python3 -I experiments/s03-vowel-switch-gaps/check.py \\",
-        '  --s03 "$D/S03/codasp.galapagos.20260423.csv"',
-        "",
-        "python3 -I experiments/s03-vowel-switch-gaps/render_report.py \\",
-        "  --results experiments/s03-vowel-switch-gaps/results.json \\",
-        "  --out experiments/s03-vowel-switch-gaps/report.md \\",
-        "  --summary-out theories/failed/s03-vowel-switch-gaps.md",
+        'python3 -I experiments/s03-vowel-switch-gaps/score.py --s03 "$D/S03/codasp.galapagos.20260423.csv" --out experiments/s03-vowel-switch-gaps/results.json',
+        'python3 -I experiments/s03-vowel-switch-gaps/check.py --s03 "$D/S03/codasp.galapagos.20260423.csv"',
+        "python3 -I experiments/s03-vowel-switch-gaps/render_report.py",
         "```",
+        "",
+        f"Expect `CHECK PASS (codas={hc['kept_mixed_codas']}, dates={hc['kept_dates']}, gap_duration={verd['gap_duration']}, edge_localization={verd['edge_localization']})`. The check program shares no code with the scorer, but uses the same rules and the same random seed.",
         "",
     ])
     return "\n".join(lines)
 
 
-def render_summary_note(res: dict) -> str:
-    meta = res["metadata"]
-    hc = res["hygiene_counts"]
-    pr = res["pooled_rates"]
-    m = res["metrics"]
-    db = res["date_bootstrap"]
-    lodo = res["lodo"]
-    diag = res["diagnostics"]
-    verd = res["verdict"]
-    tl = diag["terminal_lengthening_check"]
-    p_first_eq = m["equal_date_first_excess"]["p_perm"]
-
-    lines = [
-        "# Within-coda vowel switches in 2023 Galápagos codas (`S03`) do not localize to longer rhythm gaps or coda edges",
-        "",
-        f"- **Verdict:** **`NULL`** on both pre-registered hypotheses (`gap_duration = {verd['gap_duration']}`, `edge_localization = {verd['edge_localization']}`).",
-        f"- **Status:** Exploratory reanalysis of a familiar public catalogue ([S03](../../SOURCES.md#s03-galapagos-codas), Gašper Beguš 2026; previously analyzed in [T-560](prefix-mix.md), [T-639](../current/spectral-step.md), and [T-769](../current/dayvoice.md)). Describes within-caller acoustic/timing co-occurrence, not receiver behavior. Per-click `a`/`i` codes in `autovpkcodastr` are auto-classified spectral labels, not ground-truth vocal-tract measurements.",
-        f"- **Pre-registered plan & full report:** [plan.md](../../experiments/s03-vowel-switch-gaps/plan.md) (frozen at `{meta['plan_commit']}`) · [report.md](../../experiments/s03-vowel-switch-gaps/report.md) · [results.json](../../experiments/s03-vowel-switch-gaps/results.json).",
-        "- **Owner:** @lebedevilya with Antigravity · 2026-12-26.",
-        "",
-        "## Summary",
-        "",
-        f"Across `{hc['kept_mixed_codas']}` deduplicated mixed-vowel codas (`{hc['kept_dates']}` dates, `{hc['total_gaps']}` gaps; `{hc['kept_mixed_n4plus']}` codas with `nClicks >= 4`) in `S03`, neither pre-registered hypothesis cleared its threshold (`p_perm < 0.01` and 95% equal-date cluster bootstrap CI excluding `0`, plus terminal-gap exclusion guard `p_perm < 0.05` and CI excluding `0`) against exact within-coda vowel-string permutations (`{meta['n_perm']}` draws, seed `{meta['seed']}`):",
-        "",
-        f"- **Hypothesis A (Switch gap duration — `{verd['gap_duration']}`):** Equal-date permutation-adjusted `ln ICI` difference was `{fmt_signed(m['equal_date_lnici_full']['adj'])}` (`obs = {fmt_signed(m['equal_date_lnici_full']['obs'])}`, `perm_mean = {fmt_signed(m['equal_date_lnici_full']['perm_mean'])}`, `p_perm = {m['equal_date_lnici_full']['p_perm']:.4f}`, 95% adj boot CI `{fmt_ci(db['lnici_full']['adj_boot_ci95'])}`, LODO `{fmt_ci([lodo['lnici_full']['adj_min'], lodo['lnici_full']['adj_max']], 4)}`, `{db['lnici_full']['dates_positive_adj']}/{db['lnici_full']['n_dates']}` dates > 0). Dropping the terminal gap `ICI_m` gave `{fmt_signed(m['equal_date_lnici_nolast']['adj'])}` (`p_perm = {m['equal_date_lnici_nolast']['p_perm']:.4f}`, CI `{fmt_ci(db['lnici_nolast']['adj_boot_ci95'])}`). Raw pooled `ln ICI` (`{fmt_signed(m['pooled_lnici_full']['obs'])}`) flips sign once the length/composition null (`{fmt_signed(m['pooled_lnici_full']['perm_mean'])}`) is subtracted (`adj = {fmt_signed(m['pooled_lnici_full']['adj'])}`, `p = {m['pooled_lnici_full']['p_perm']:.4f}`).",
-        f"- **Hypothesis B (Edge localization, `nClicks >= 4` — `{verd['edge_localization']}`):** Equal-date edge switch-rate excess was `{fmt_signed(m['equal_date_edge_excess']['obs'])}` (`perm_mean = {fmt_signed(m['equal_date_edge_excess']['perm_mean'])}`, `adj = {fmt_signed(m['equal_date_edge_excess']['adj'])}`, `p_perm = {m['equal_date_edge_excess']['p_perm']:.4f}`, raw boot CI `{fmt_ci(db['edge_excess']['raw_boot_ci95'])}`). Pooled switch rates were `p_edge = {pr['p_edge']:.4f}` (`p_first = {pr['p_first']:.4f}`, `p_last = {pr['p_last']:.4f}`) vs `p_int = {pr['p_int']:.4f}`. Despite strong terminal lengthening (`ICI_m` is `{tl['geom_ratio_last_over_nonlast']:.3f}x` non-terminal gaps, longest in `{tl['frac_codas_last_gap_longest']*100:.1f}%` of codas), closing-edge excess was null (`adj = {fmt_signed(m['equal_date_last_excess']['adj'])}`, `p = {m['equal_date_last_excess']['p_perm']:.4f}`); opening-gap `ICI_1` showed only a weak nominal excess (`adj = {fmt_signed(m['equal_date_first_excess']['adj'])}`, `p = {p_first_eq:.4f}`, adj CI `{fmt_ci(db['first_excess']['adj_boot_ci95'], 4)}`).",
-        f"- **Limitations & heterogeneity:** `S03` omits vocal-clan, coda-type, and individual caller IDs as well as raw waveforms, so per-clan/type heterogeneity cannot be directly partitioned (only click-count strata and 23-date variation are observable). Independently verified by `experiments/s03-vowel-switch-gaps/check.py` (`CHECK PASS`, zero imports from `score.py`).",
-        f"- **Next:** Test whether the weak nominal opening-gap excess (`ICI_1`, `p = {p_first_eq:.4f}`) replicates on an independent corpus with per-click spectral labels, clan/coda-type annotations, and caller-resolved audio paired with SNR/reverberation checks.",
-        "",
-    ]
-    return "\n".join(lines)
-
-
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Render S03 vowel-switch gap reports from results.json.")
+    ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--results", default="experiments/s03-vowel-switch-gaps/results.json")
-    ap.add_argument("--out", default="experiments/s03-vowel-switch-gaps/report.md")
-    ap.add_argument("--summary-out", default="theories/failed/s03-vowel-switch-gaps.md")
+    ap.add_argument("--out", default="theories/failed/s03-vowel-switch-gaps.md")
     args = ap.parse_args()
-
     res = json.loads(Path(args.results).read_text(encoding="utf-8"))
-    out_path = Path(args.out)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(render_full_report(res), encoding="utf-8")
-    print(f"Wrote {out_path}")
-
-    if args.summary_out:
-        sum_path = Path(args.summary_out)
-        sum_path.parent.mkdir(parents=True, exist_ok=True)
-        sum_path.write_text(render_summary_note(res), encoding="utf-8")
-        print(f"Wrote {sum_path}")
+    Path(args.out).write_text(render(res), encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -49,6 +49,90 @@ def interp_quantile(sorted_xs: list[float], q: float) -> float:
     return sorted_xs[lo] * (1.0 - frac) + sorted_xs[hi] * frac
 
 
+def compare(label: str, got, exp) -> None:
+    """Every key, count and number in got must equal exp, and exp may hold nothing more."""
+    if isinstance(got, dict):
+        if not isinstance(exp, dict) or set(got) != set(exp):
+            raise AssertionError(f"Keys differ on {label}")
+        for k in got:
+            compare(f"{label}.{k}", got[k], exp[k])
+    elif isinstance(got, float) and isinstance(exp, (int, float)):
+        check_close(label, got, exp)
+    elif got != exp:
+        raise AssertionError(f"Mismatch on {label}: got={got}, expected={exp}")
+
+
+def gap_rows(records: list[tuple]) -> list[tuple]:
+    """One row per gap: ln gap, switch or not, slot, last slot, direction."""
+    return [
+        (r[4][k], r[7][k] != r[7][k + 1], k, r[2] - 2, r[7][k] + "->" + r[7][k + 1])
+        for r in records for k in range(r[2] - 1)
+    ]
+
+
+def avg(xs) -> float:
+    xs = list(xs)
+    return sum(xs) / len(xs)
+
+
+def switch_rates(records: list[tuple]) -> dict[str, float]:
+    g = [x for x in gap_rows(records) if x[3] >= 2]
+    return {
+        "p_edge": avg(x[1] for x in g if x[2] in (0, x[3])),
+        "p_first": avg(x[1] for x in g if x[2] == 0),
+        "p_last": avg(x[1] for x in g if x[2] == x[3]),
+        "p_int": avg(x[1] for x in g if 0 < x[2] < x[3]),
+    }
+
+
+def diagnostics(records: list[tuple], columns: list[tuple[str, str]]) -> dict:
+    g = gap_rows(records)
+    inner = [x for x in g if x[2] < x[3]]
+
+    def directions(rows: list[tuple]) -> dict:
+        out = {}
+        for t in ("a->a", "i->i", "a->i", "i->a"):
+            v = [x[0] for x in rows if x[4] == t]
+            out[t] = {"n_gaps": len(v), "mean_ln_ici": avg(v), "geom_mean_ici_s": math.exp(avg(v))}
+        return out
+
+    def gap_diff(rows: list[tuple]) -> float:
+        return avg(x[0] for x in rows if x[1]) - avg(x[0] for x in rows if not x[1])
+
+    strata = {}
+    for name, lo, hi in (("n3", 3, 3), ("n4_5", 4, 5), ("n6plus", 6, 99)):
+        sub = [r for r in records if lo <= r[2] <= hi]
+        sg = gap_rows(sub)
+        p = switch_rates(sub) if lo > 3 else None
+        strata[name] = {
+            "n_codas": len(sub),
+            "n_dates": len({r[0] for r in sub}),
+            "n_switch_gaps": sum(x[1] for x in sg),
+            "n_nonswitch_gaps": sum(not x[1] for x in sg),
+            "pooled_lnici_full": gap_diff(sg),
+            "pooled_lnici_nolast": gap_diff([x for x in sg if x[2] < x[3]]),
+            "pooled_edge_excess": p and p["p_edge"] - p["p_int"],
+            "pooled_first_excess": p and p["p_first"] - p["p_int"],
+            "pooled_last_excess": p and p["p_last"] - p["p_int"],
+        }
+    last = avg(x[0] for x in g if x[2] == x[3])
+    rest = avg(x[0] for x in inner)
+    return {
+        "transitions_full": directions(g),
+        "transitions_nolast": directions(inner),
+        "length_strata": strata,
+        "terminal_lengthening_check": {
+            "mean_ln_last_gap": last,
+            "mean_ln_nonlast_gaps": rest,
+            "diff_last_minus_nonlast_ln": last - rest,
+            "geom_ratio_last_over_nonlast": math.exp(last - rest),
+            "frac_codas_last_gap_longest": avg(max(r[3]) == r[3][-1] for r in records),
+        },
+        "autovbycoda_counts": {v: [c[0] for c in columns].count(v) for v in {c[0] for c in columns}},
+        "mismatchN_counts": {v: [c[1] for c in columns].count(v) for v in {c[1] for c in columns}},
+    }
+
+
 def parse_rows(csv_path: Path) -> tuple[list[tuple], dict[str, int]]:
     stats = {
         "total_rows": 0,
@@ -134,7 +218,8 @@ def parse_rows(csv_path: Path) -> tuple[list[tuple], dict[str, int]]:
                 znl = [u - mu_nl for u in lns[:-1]]
             else:
                 znl = []
-            records.append((iso_d, line_no, n_clicks, gaps, lns, zf, znl, vs))
+            cols = tuple((rec.get(c) or "").strip() for c in ("autovbycoda", "mismatchN"))
+            records.append((iso_d, line_no, n_clicks, gaps, lns, zf, znl, vs, cols))
 
     records.sort(key=lambda r: (r[0], r[1]))
     stats["kept_mixed_codas"] = len(records)
@@ -170,7 +255,7 @@ def eval_strings(records: list[tuple], strings: list[str], dates: list[str]) -> 
     d_last = [[0, 0] for _ in range(nd)]
     d_int = [[0, 0] for _ in range(nd)]
 
-    for (iso_d, _lno, n_clicks, _gaps, lns, zf, znl, _orig_s), s in zip(records, strings):
+    for (iso_d, _lno, n_clicks, _gaps, lns, zf, znl, _orig_s, _cols), s in zip(records, strings):
         di = dmap[iso_d]
         m = n_clicks - 1
         for k in range(m):
@@ -292,7 +377,29 @@ def main() -> None:
     obs_strs = [r[7] for r in records]
     obs_sum, obs_by_date = eval_strings(records, obs_strs, dates)
 
-    # Permutations (999 draws, seed 20261226)
+    compare("pooled_rates", switch_rates(records), expected["pooled_rates"])
+    compare("diagnostics", diagnostics(records, [r[8] for r in records]), expected["diagnostics"])
+
+    # Added after scoring: 4+ clicks, one odd click against two or more
+    rarer = [min(s.count("a"), s.count("i")) for s in obs_strs]
+    groups = {
+        "one_odd_click": [j for j, r in enumerate(records) if r[2] >= 4 and rarer[j] == 1],
+        "two_or_more": [j for j, r in enumerate(records) if r[2] >= 4 and rarer[j] > 1],
+    }
+
+    def group_edge(js: list[int], strings: list[str]) -> float:
+        by_d: dict[str, list[list[bool]]] = {}
+        for j in js:
+            s = strings[j]
+            by_d.setdefault(records[j][0], []).append([x != y for x, y in zip(s, s[1:])])
+        return avg(
+            avg(v for w in ws for v in (w[0], w[-1])) - avg(v for w in ws for v in w[1:-1])
+            for ws in by_d.values()
+        )
+
+    g_hist: dict[str, list[float]] = {k: [] for k in groups}
+
+    # Random shuffles (999 draws, seed 20261226)
     n_perm = expected["metadata"]["n_perm"]
     seed = expected["metadata"]["seed"]
     rng = random.Random(seed)
@@ -309,6 +416,8 @@ def main() -> None:
             rng.shuffle(arr)
             pstrs.append("".join(arr))
         ps, pbd = eval_strings(records, pstrs, dates)
+        for k, js in groups.items():
+            g_hist[k].append(group_edge(js, pstrs))
         for k in mkeys:
             p_hist[k].append(ps[k])
         for dk in dkeys:
@@ -328,6 +437,39 @@ def main() -> None:
         check_close(f"metrics.{k}.adj", adj, exp_m["adj"])
         check_close(f"metrics.{k}.p_perm", p_val, exp_m["p_perm"])
 
+    split = {}
+    for k, js in groups.items():
+        ob, mu = group_edge(js, obs_strs), avg(g_hist[k])
+        far = sum(1 for x in g_hist[k] if abs(x - mu) >= abs(ob - mu))
+        split[k] = {
+            "n_codas": len(js), "n_dates": len({records[j][0] for j in js}),
+            "obs": ob, "perm_mean": mu, "adj": ob - mu, "p_perm": (1 + far) / (n_perm + 1),
+        }
+    compare("added_after_scoring", {
+        "edge_excess_by_odd_clicks": split,
+        "adj_needed_for_p01": {
+            k: sorted(abs(x - avg(p_hist[k])) for x in p_hist[k])[-9]
+            for k in ("equal_date_lnici_full", "equal_date_edge_excess")
+        },
+        "last_gap_ratio_paired_within_coda": math.exp(avg(r[4][-1] - avg(r[4][:-1]) for r in records)),
+    }, expected["added_after_scoring"])
+
+    table = []
+    for d in dates:
+        day = [r for r in records if r[0] == d]
+        row = {
+            "date": d, "n_codas": len(day), "n_codas_n4plus": sum(r[2] >= 4 for r in day),
+            "n_gaps": sum(r[2] - 1 for r in day),
+        }
+        for dk in dkeys:
+            row[dk] = obs_by_date[dk][d]
+            row[f"{dk}_adj"] = obs_by_date[dk][d] - d_p_sum[dk][d] / d_p_cnt[dk][d]
+        table.append(row)
+    if len(table) != len(expected["per_date"]):
+        raise AssertionError("per_date has a different number of dates")
+    for row, exp_row in zip(table, expected["per_date"]):
+        compare(f"per_date.{row['date']}", row, exp_row)
+
     # Equal-date cluster bootstrap (999 draws, seed 20261226) and LODO
     n_boot = expected["metadata"]["n_boot"]
     for dk in dkeys:
@@ -345,6 +487,8 @@ def main() -> None:
             bmeans = sorted(sum(rb.choices(arr, k=n_d)) / n_d for _ in range(n_boot))
             ci = [interp_quantile(bmeans, 0.025), interp_quantile(bmeans, 0.975)]
             exp_b = expected["date_bootstrap"][dk]
+            compare(f"boot.{dk}.n_dates", n_d, exp_b["n_dates"])
+            compare(f"boot.{dk}.positive_{mode}", sum(x > 0 for x in arr), exp_b[f"dates_positive_{mode}"])
             check_close(f"boot.{dk}.{mode}_mean", sum(arr) / n_d, exp_b[f"{mode}_mean"])
             check_close(f"boot.{dk}.{mode}_ci_lo", ci[0], exp_b[f"{mode}_boot_ci95"][0])
             check_close(f"boot.{dk}.{mode}_ci_hi", ci[1], exp_b[f"{mode}_boot_ci95"][1])

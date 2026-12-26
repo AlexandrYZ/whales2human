@@ -42,7 +42,7 @@
     },
     "pooled_centered_full": {
       "obs": -0.058163982509909076,
-      "perm_mean": 0.0006154677645319186,
+      "perm_mean": 0.0006154677645319197,
       "adj": -0.058779450274440995,
       "p_perm": 0.072
     },
@@ -54,7 +54,7 @@
     },
     "pooled_centered_nolast": {
       "obs": -0.05476644769219881,
-      "perm_mean": 0.0009210297281967699,
+      "perm_mean": 0.0009210297281967698,
       "adj": -0.05568747742039558,
       "p_perm": 0.097
     },
@@ -84,7 +84,7 @@
     },
     "equal_date_centered_full": {
       "obs": -0.09904133086463021,
-      "perm_mean": 0.0005197514172864134,
+      "perm_mean": 0.0005197514172864137,
       "adj": -0.09956108228191662,
       "p_perm": 0.039
     },
@@ -170,12 +170,12 @@
       "raw_mean": -0.13737001834455342,
       "raw_boot_ci95": [
         -0.3223605319043727,
-        -0.0048870555448258185
+        -0.004887055544825819
       ],
       "adj_mean": -0.13589169470032206,
       "adj_boot_ci95": [
         -0.3150636648750404,
-        -0.005691319696776119
+        -0.00569131969677612
       ],
       "dates_positive_raw": 8,
       "dates_positive_adj": 8
@@ -369,6 +369,31 @@
       "6": 1,
       "9": 1
     }
+  },
+  "added_after_scoring": {
+    "edge_excess_by_odd_clicks": {
+      "one_odd_click": {
+        "n_codas": 136,
+        "n_dates": 22,
+        "obs": 0.22025492225272283,
+        "perm_mean": 0.04464658883239855,
+        "adj": 0.17560833342032428,
+        "p_perm": 0.002
+      },
+      "two_or_more": {
+        "n_codas": 137,
+        "n_dates": 23,
+        "obs": -0.038762739015967614,
+        "perm_mean": 0.03147254668567085,
+        "adj": -0.07023528570163846,
+        "p_perm": 0.164
+      }
+    },
+    "adj_needed_for_p01": {
+      "equal_date_lnici_full": 0.13470728987019892,
+      "equal_date_edge_excess": 0.0913073687620988
+    },
+    "last_gap_ratio_paired_within_coda": 1.671760629070207
   },
   "verdict": {
     "gap_duration": "NULL",
@@ -703,12 +728,12 @@
       "n_gaps": 74,
       "lnici_full": 0.048584014476148685,
       "lnici_full_adj": 0.028544444043897648,
-      "centered_full": -0.01851902029470251,
-      "centered_full_adj": -0.025583513790405018,
+      "centered_full": -0.018519020294702506,
+      "centered_full_adj": -0.02558351379040502,
       "lnici_nolast": 0.013946238765810914,
       "lnici_nolast_adj": 0.031033442923386556,
-      "centered_nolast": 0.008497807551954494,
-      "centered_nolast_adj": 0.005659854454099944,
+      "centered_nolast": 0.008497807551954475,
+      "centered_nolast_adj": 0.0056598544540999276,
       "edge_excess": -0.0881410256410256,
       "edge_excess_adj": -0.0907349657349657,
       "first_excess": -0.0881410256410256,
