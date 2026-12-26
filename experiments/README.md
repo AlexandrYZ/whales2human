@@ -57709,6 +57709,19 @@ Expect 105 tags and 501 P1 dives, with equal-tag endpoint `0.0756083958`, clippe
 
 [Plan](recheck-photo-neighbour-history/plan.md) · [Result](recheck-photo-neighbour-history/result.md) · [Score](recheck-photo-neighbour-history/score.py) · [Independent recount](recheck-photo-neighbour-history/check.py) · [#3031](https://github.com/DenisSergeevitch/whales2human/pull/3031). The two choices give 33.6% and 35.1% equal-date hits on 157 disagreements with a photographed return. See the result for replay and input instructions.
 
+## Bahamas surfacing risk sets
+
+[Parent track and result](../theories/failed/companion-gain.md#bahamas-follow-up-returns-after-a-companion-or-at-the-same-dive-age) · [plan](recheck-bahamas-surfacing-risk-sets/plan.md) · [#3050](https://github.com/DenisSergeevitch/whales2human/pull/3050)
+
+Python 3.11 standard library. Use the original [S2544J](../SOURCES.md#s2544j-bahamas-dive-records) BEHAV.csv, SHA-256 pinned in both programs. Keep the input and any event-level outputs outside the repository.
+
+~~~sh
+python -I experiments/recheck-bahamas-surfacing-risk-sets/score.py BEHAV.csv
+python -I experiments/recheck-bahamas-surfacing-risk-sets/check.py BEHAV.csv
+~~~
+
+Under strict coverage the forward comparison contains 10/79 and 16/59 matched endpoints in the two encounters, with 0 returns in either arm. The lead has 21/79 and 29/59 matched endpoints. Recipient Message coverage is absent at 58 forward and 61 lead issue times, compared with 10 and 6 covered issues without an ongoing dive listed. Both scripts report the per-tag Message coverage and split the exclusions. In case/control order the 2012 lead cells are [20, 0, 0, 1] and the 2013 cells are [28, 1, 0, 0]. The scorer can export the full private audit with `--cases PRIVATE_CASES.json`. Pass that file to the independent checker with `--against PRIVATE_CASES.json` to verify matched IDs, endpoint labels and exclusion counts in all 32 directional comparisons. No manual decisions after the input is supplied.
+
 ## T-2805 Chance summary
 
 [T-2805](../theories/current/chance-summary.md) · [Plan](chance-summary/plan.md) · [Table of the 269 pages](chance-summary/pages.csv) · [Counts](chance-summary/count.txt) · [Lookup of the numbers](chance-summary/lookup.txt). Python 3.11 or later, no packages, no input outside this repository
