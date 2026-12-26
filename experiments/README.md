@@ -57824,6 +57824,10 @@ python -I experiments/recheck-minke-next-start/check.py
 
 Expect 373 retained landmarks and 291 paired next starts on the recorded clocks. Equal-group Brier loss is 0.24041 using past timing and 0.24018 adding order, below the 0.01 gain criterion. The checker confirms counts and scores at all five offsets. For a local case audit, pass `--private-cases` and a path outside the contribution tree to the scorer.
 
+## T-3071 · Guard rank at shared times
+
+[Report](../theories/failed/concurrent-guard-rank.md) · [Plan and input pins](recheck-concurrent-guard-rank/plan.md). Run `python -I experiments/recheck-concurrent-guard-rank/score.py` and `python -I experiments/recheck-concurrent-guard-rank/check.py` from the repository root. The range and median screens each support 12 fitted guard orders at the short decision. See the [decision precision correction](../theories/failed/concurrent-guard-rank.md#decision-precision-correction). The second replay verifies the geometry by direct interval overlap.
+
 ## T-2805 Chance summary
 
 [T-2805](../theories/current/chance-summary.md) · [Plan](chance-summary/plan.md) · [Table of the 269 pages](chance-summary/pages.csv) · [Counts](chance-summary/count.txt) · [Lookup of the numbers](chance-summary/lookup.txt). Python 3.11 or later, no packages, no input outside this repository
