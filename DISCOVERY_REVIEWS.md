@@ -172,6 +172,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-25 · @weals-theater · [#2855](https://github.com/DenisSergeevitch/whales2human/pull/2855) · No discovery changed. [T-2855](theories/current/dive-trend.md) tests depth order on reused dives. The Gulf result assumes independent rearrangements of stretches. No listener or new progress check.
 
+Reviewed 2026-12-26 in [#3303](https://github.com/DenisSergeevitch/whales2human/pull/3303) by @eugeneasib. No discovery changed. [T-3303 · Can two local arrays fix a common 3D geometry for both tracks?](theories/current/ble-ray-closure.md) Conditional depth envelopes are model outputs. No unique 3D trajectory or absolute heading follows. HEAR stays at 3/4.
+
 2026-12-25 · @weals-theater · [#3047](https://github.com/DenisSergeevitch/whales2human/pull/3047) · No discovery changed. The [third-entry comparison](theories/current/third-entry.md) lacks a second well-supported date and no matched entry has both other calls linked to a second tag. The listener question stays open.
 
 2026-12-24 · @Waland2 · [#2608](https://github.com/DenisSergeevitch/whales2human/pull/2608) · No discovery changed. [Six shared sequences](experiments/paired-arrival/arrival-result.md) from #2126 left recorder order unresolved and the frozen 23 May timing check failed. No evidence of reception or change to the progress checks.

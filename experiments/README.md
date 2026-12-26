@@ -300,6 +300,10 @@ python3 -I experiments/cross-ocean-coda-opening-vs-closing-var/check.py --data-d
 
 Expect `P1`: `S02 -0.2160` (`p=0.0002`, 118 d), `S782M -0.1532` (`p=0.2129`, 10 d), `S01 -0.1614` (`p=0.0004`, 75 d), `S19A -0.0315` (`p=0.8633`, 13 d); `G3_even` flat (`S02 +0.0339`, `S01 -0.0424`); `G3_uneven` negative (`S02 -0.4058`, `S01 -0.2612`, `p=0.0001`); `VERDICT: PARTIAL_OR_MIXED`; and `check.py PASSED (max abs diff = 5.551e-17 < 1e-9)`.
 
+## T-3303 · Can two local arrays fix a common 3D geometry for both tracks?
+
+[Plan](ble-ray-closure/plan.md) · [Replay](ble-ray-closure/README.md) · [Result](../theories/current/ble-ray-closure.md)
+
 ## Preceding search-click pace/acceleration and ensuing feeding-buzz duration (`S299R`)
 
 [T-2951 result](../theories/failed/s299r-buzz-train-duration-preceding.md) · [Frozen plan](s299r-buzz-train-duration-preceding/plan.md)
