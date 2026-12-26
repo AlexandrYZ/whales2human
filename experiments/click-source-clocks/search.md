@@ -18,6 +18,38 @@
 | [Norway cruise report, Lam et al., pp. 31–33](https://publications.tno.nl/publication/34627071/pohdo8/TNO-2018-R10958.pdf#page=33) · [S101T](../../SOURCES.md#s101t-paired-tag-times) · [S2648R public tables](https://osf.io/g698z/) | Successful 2017 pairs on days 182 and 186. On 179b water intrusion prevented recovery, 188b was lost. OSF Data listed dive_HMM_data.rd, mtabs.rd and dtabs.rd. A previous [attribution check](../click-imprint/attribution.md) linked 39 slow clicks to a tag off Norway in 2005. | Neither the 2017 deployment table nor these processed intervals give independently located regular clicks on a synchronized pair. Do not mix slow clicks with regular trains. [Two instruments can ride one whale](../../theories/failed/two-tags.md). |
 | [Azores, Oliveira et al.](https://doi.org/10.1121/1.4949478) · [S365O](../../SOURCES.md#s365o-azores-arrival-angles) · [S300Z](../../SOURCES.md#s300z-azores-overlap-and-short-depth-bins) | On 10 August 2010 both pm10_222a/b produced credited codas. Comparing angle of arrival at two hydrophones with nearby usual clicks provides a wearer reference. See the figure check below. | No traceable coda-by-coda join across instruments. A nearby-source mark can refer to an untagged animal. The second paired date, 16 August, has no credited coda panel for 228b. |
 
+### Which candidate keys actually occur in the click file?
+
+The [S429C file](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) contains **847,402 rows for these 15 keys**. Each row gives a local time, tag key and depth field. These are whole-list counts before deduplication, including intervals without a second recorder. They cannot establish synchronized coverage, common transmission times or who clicked. The crosswalk follows the dates and deployments in the reports above and the [project comparison](../companion-stop/plan.md). Never concatenate by date or count a third tag as another encounter.
+
+| Candidate date | Prefix | Rows for a | Rows for b | Rows for c |
+| --- | --- | ---: | ---: | ---: |
+| 27 Aug 2002 · Gulf | sw02_239 | 55,641 | 3,946 | — |
+| 11 Sep 2002 · Gulf | sw02_254 | 48,449 | 35,533 | 44,602 |
+| 10 Aug 2010 · Azores | pm10_222 | 18,802 | 30,004 | — |
+| 16 Aug 2010 · Azores | pm10_228 | 51,366 | 39,821 | — |
+| 1 Jul 2017 · Norway | sw17_182 | 143,245 | 71,430 | — |
+| 5 Jul 2017 · Norway | sw17_186 | 78,438 | 88,235 | — |
+| 20 May 2018 · Dominica | sw18_140 | 73,166 | 64,724 | — |
+
+**A common clock was used in a real field analysis.** In [S344L](../../SOURCES.md#s344l-three-tag-distances), Marques and Thomas describe a [CSV from Mark Johnson, PDF pp. 377–378](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/7720/A_description_of_LATTE_outputs_with_appendices_V2.pdf?isAllowed=y&sequence=3#page=377) with three depths on tag B's clock and paired distances every 3 s for 11.46 hours. We verified the V2 PDF digest. It contains figures and summary statistics, no embedded files. Linking it to the September Gulf trio is the [project's inference from depth profiles](../../theories/failed/measured-companion.md). Even the described CSV fields lack per-click source assignments. The distance estimates may themselves depend on the clicks.
+
+For the Gulf see the [clock ambiguity](../../theories/failed/gulf-tag-depth-clock.md) and [second-level mismatches](../../theories/failed/gulf-second-clock.md). A [previous attempt](../exchange-state/plan-new-tags.md#what-we-tried-first-on-open-data) could place only one of 27 May extracts in the hunting lists. Our [audio test](audio-plan.md) stays within paired extracts. No join to depth, no [W02 approximation](../w02-steward/README.md) or test of dive duration. We checked these keys by counting both parsed tag fields and exact space-delimited quoted strings. Recount from the [pinned file](inputs.sha256) in D with Python 3.11+.
+
+```sh
+python3 -I - "$D/clall.txt" <<'PY'
+import collections, hashlib, sys
+with open(sys.argv[1], "rb") as f:
+    assert hashlib.file_digest(f, "sha256").hexdigest() == "266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2"
+    f.seek(0)
+    assert next(f).split() == [b'"sss"', b'"tag"', b'"z"']
+    n = collections.Counter(line.split()[2].strip(b'"').decode('ascii') for line in f)
+stems = "sw02_239 sw02_254 pm10_222 pm10_228 sw17_182 sw17_186 sw18_140".split()
+shown = {k: v for k, v in n.items() if k[:-1] in stems}
+print(sorted(shown.items()), len(shown), sum(shown.values()))
+PY
+```
+
 ### Why the Azores plots cannot supply the missing timestamps
 
 The [thesis](https://repositorio.uac.pt/server/api/core/bitstreams/b366b2b2-319f-4bde-b4c5-8b9baf2b7972/content#page=66) gives 12:20 and 12:36 UTC on the two deployment plots on PDF page 50. The 960 s nominal difference and the reported 6 h 14 and 15 h 08 durations suggest about 358 minutes of potential overlap. Figure III.1 labels its horizontal axis **click number**. Figure III.2 gives elapsed hours. This is distinct from the [inferred fivefold conversion on the journal raster](../../theories/failed/azores-angles.md).
@@ -28,7 +60,8 @@ On the pinned thesis (SHA-256 `867a0e4d11e59f46eb615aef2b4c0119301a97ecd41f29ed5
 
 [Queries, result counts, response digests and URLs](queries.tsv) record the 26 December snapshot. Run each GET as listed, saving metadata outside Git. Live counts, ordering and even response metadata can change.
 
-- The first 13 requests returned 483 DataCite records, 487 OpenAlex works and 320 selected Crossref results. Compare lower-case DOI identifiers, falling back to OpenAlex work IDs for missing DOIs. This gives 1,037 keys, 1,008 with titles, including 81 OpenAlex keys without a DOI. We checked the parent entries of the 29 untitled results separately. The sum is **not** a count of studies read, deployments or new datasets.
+- The first 13 requests returned 483 DataCite records, 487 OpenAlex works and 320 selected Crossref results. Compare lower-case DOI identifiers, falling back to OpenAlex work IDs for missing DOIs. This gives 1,037 keys, 1,008 with titles, including 81 OpenAlex keys without a DOI. We checked the parent entries of the 29 untitled results separately. These figures count search hits and keys. They say nothing about the number of studies read or independent deployments.
+- Two tempting records refer to other species. The data statement in [van der Hoop et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC5213775/) links the untitled Woods Hole DOI [10.1575/1912/8048](https://doi.org/10.1575/1912/8048) to right whale energetics. The [Dryad release](https://datadryad.org/dataset/doi:10.5061/dryad.138cg) behind the St Andrews catalogue description of DTAG sound and three-axis channels contains a single Blainville's beaked whale. No animal files taken from either.
 - Screen titles and available descriptions for sperm whale names, DTAG or other wearables, localization, synchronization, click attribution and deployment identifiers. Inspect promising releases, linked supplements and field reports. Check secondary catalogues separately, including the 59 results across three Zenodo pages, 32 Dryad search results, OSF title searches and Europe PMC. A lead can recur across all of them. The 160 results per Crossref query are a ranked sample. OSF title searches miss works such as g698z. GitHub code hits for specific deployments were dominated by this repository, and the Harvard Dataverse search returned 403. None of these failures implies an empty archive.
 - [S3643B](../../SOURCES.md#s3643b-source-assignment-search) records two leads. We checked the conference programme for **Peter Teglberg Madsen** (2012), [5pAB5, p. 33 of the PDF](https://acousticalsociety.org/wp-content/uploads/2018/03/hongkongfriday.pdf#page=33), [DOI](https://doi.org/10.1121/1.4709325). It describes multiple DTAGs and attribution. No pair keys, per-event timings or clock error budget in that abstract. No assumption of independence from the Azores. [Tønnesen and Gero, data availability](https://marinebioacoustics.wordpress.com/wp-content/uploads/2023/12/tonnesen-and-gero-2023-camera-tag-effects-on-sperm-whales.pdf#page=5) indicate access by request for the camera-tag study.
 - Compare [the source screen](../caller-truth-screen.md), [paired records](../../theories/current/paired-records.md), [other leads](../../theories/current/independent-recording-leads.md), [listener data](../../theories/current/paired-data.md) and [requests already registered](https://github.com/DenisSergeevitch/whales2human/issues/1062). Checked open work and #1062 again after scoring. No new contact. No raw tracks, coordinates, recordings, full third-party metadata or detector software included.

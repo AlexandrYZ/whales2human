@@ -58,7 +58,9 @@ After seeing the residuals we specified an [onset-only check](../../experiments/
 
 This tests agreement with a reconstruction on known recordings. It cannot certify independent acquisition clocks.
 
-### How much would it take to reverse the earlier side?
+### How much would it take to reverse the apparent arrival order?
+
+Here “earlier” means earlier **relative to the fitted line**. It contains the path delays of the regular clicks used to fit it. [T-3259](https://github.com/DenisSergeevitch/whales2human/pull/3259) used other coda excerpts instead and found that much of its agreement was shared within excerpts. On the same 090 recording, [T-3435](https://github.com/DenisSergeevitch/whales2human/pull/3435) obtained a similar drift from other regular clicks (−5.790517 vs our −5.789 ppm). [T-3489](https://github.com/DenisSergeevitch/whales2human/pull/3489) shows how the clock and a possible reflection affect a near-tag interpretation. These are related calculations on reused material. The physical order of reception remains unknown.
 
 On 090 and 091 the earlier side under the masked line agreed with the single credit **26/68** and **37/48** times. Allow ±2 ms of offset error and just 30 and 15 decisions survive, with 10 and 15 agreements. At ±5 ms **none of the 116 decisions survives**. All 22 comparisons on 119 are extrapolated. Seven agree there even at zero allowance.
 
