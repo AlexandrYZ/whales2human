@@ -40,7 +40,7 @@ This is a first screen and no proof that a row is a sperm whale. Where `kind` is
 | `recordings` | a recording that we listened to, most of them 5 or 9 minutes long, up to 19 | 58,609 |
 | `whales` | a whale in a recording | 15,832 |
 | `minutes` | such a whale in one minute | 77,699 |
-| `pairs` | two whales of one recording, in one minute in which both clicked | 48,633 |
+| `pairs`, [made in some seconds](#which-whales-clicked-in-the-same-minute) | two whales of one recording, in one minute in which both clicked | 48,633 |
 | `slow` | five or more clicks some 4 to 8 seconds apart, as males make them. We do not know how many are chance. In [an earlier test](../discoveries/slow-click-listeners.md#tried-to-break-it) 241 of 737 such rows were still there after every click had been moved by up to 2 s | 2,319 |
 
 Every folder has one file for each of the 32 deployments. The tables call a deployment `recorder`: `BLE2018-384` is the device 384, laid at Blake Escarpment in 2018. [recorders.csv](../experiments/whale-minutes/recorders.csv) says where each lay, as far as that is published. [days.csv](../experiments/whale-minutes/days.csv) says [what kind of animal](#are-they-all-sperm-whales) was probably heard on each day with a whale.
@@ -94,7 +94,11 @@ Times are UTC. A recording belongs to the hour and the day in which it begins. M
 
 ### Which whales clicked in the same minute?
 
-**Two whales of one recording need not have been there at the same time.** The rows of `whales` make 17,503 pairs within a recording, and 4,314 of them were never followed at the same time. So ask `pairs`, which has only minutes in which both clicked ([program](../experiments/whale-minutes/pairs.py)):
+**Two whales of one recording need not have been there at the same time.** The rows of `whales` make 17,503 pairs within a recording, and 4,314 of them were never followed at the same time. So ask `pairs`, which has only minutes in which both clicked. This table is not stored here. The [program](../experiments/whale-minutes/pairs.py) makes it from `minutes` in some seconds, with the standard library alone:
+
+```sh
+python3 experiments/whale-minutes/pairs.py      # expect 48633 rows, 13908 of them with a distance
+```
 
 ```python
 together = table("pairs").groupby(["recorder", "recording", "a", "b"]).agg(minutes=("minute", "size"), angle=("angle", "median"), metres=("metres", "median"))
