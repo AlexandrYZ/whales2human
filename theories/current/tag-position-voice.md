@@ -1,6 +1,6 @@
-# [NEW] · Pulse spacing or turn order? Undecided: the delay between two tags often cannot separate two callers
+# T-3277 · Pulse spacing or turn order? Undecided: the delay between two tags often cannot separate two callers
 
-@aklto with Claude Code (Opus 5.5; corrections after review Opus 5.6) · PR to be opened · 2026-12-25, corrected 2026-12-26 · [Plan, committed before any score](../../experiments/tag-position-voice/plan.md) · [Replay](../../experiments/tag-position-voice/README.md)
+@aklto with Claude Code (Opus 5.5; corrections after review Opus 5.6) · [#3277](https://github.com/DenisSergeevitch/whales2human/pull/3277) · 2026-12-25, corrected 2026-12-26 · [Plan, committed before any score](../../experiments/tag-position-voice/plan.md) · [Replay](../../experiments/tag-position-voice/README.md)
 
 **Undecided by the planned rule: 30 cases were needed, the planned limits gave 0 and the revised ones 20.** In those 20 the last readable caller was right 19 times and the pulse spacing 16 times. This is no evidence against the spacing, because the reference fails checks made after the score, in both directions. Of 28 pairs of linked codas that overlap in time, and so should have two callers, the delay between the tags puts 18 in the same place, 16 of them on 31 March 2015. Of 621 pairs of nearby codas credited to one wearer, it puts 139 in different places. **The HEAR progress bar stays at 3 of 4.** The first version of this page gave another reason for the shortage of cases, which was wrong ([corrections](#corrections-of-26-december-2026)).
 
