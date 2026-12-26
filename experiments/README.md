@@ -28081,6 +28081,36 @@ Expect [move.txt](deep-callers/mended/move.txt): 4 of 9 votes again, p = .19, th
 
 **From the sound.** The commands for the reader, the blind look and the second programs are at the end of the [plan](deep-callers/plan.md), with their dated corrections. They read [NOAA's public bucket](../SOURCES.md#spipan200-pacific-islands-seabed-recordings-at-full-quality), need numba and soundfile, and take hours on four cores. One of them takes seconds: `python3 gulf_again.py picture.png` looks again at [one caller of the Gulf](deep-callers/gulf_again.txt) ([picture](deep-callers/gulf-again.png)).
 
+## Who calls next in the Pacific, by voice
+
+[Page](../theories/current/who-calls-next.md) · [Plan, with its dated notes](who-calls-next/plan.md) · Output: [the count](who-calls-next/next.txt), [the second program](who-calls-next/recount.txt), [the Gulf](who-calls-next/gulf.txt), [Dominica](who-calls-next/dominica.txt), [what stands beside the count](who-calls-next/beside.txt), [callers by their place](who-calls-next/place.txt), [callers by their direction](who-calls-next/direction.txt), [voices of callers whose direction is known](who-calls-next/known.txt), [the third call there](who-calls-next/third.txt), [every collection in three ways of counting](who-calls-next/same_weight.txt), [the blind look](who-calls-next/look.txt), [what the test can detect](who-calls-next/plant.txt), [a fault of the call finder and what it changes](who-calls-next/mend.txt) · Tables: [every call with its reason](who-calls-next/every-call.csv), [every encounter](who-calls-next/encounters.csv), [every recorder](who-calls-next/every-recorder.csv), [every stretch that was read](who-calls-next/stretches.csv), [the calls](who-calls-next/calls.csv), [their voices](who-calls-next/voices.csv), [voices of callers off Hawaii whose direction is known](who-calls-next/known-voices.csv), [stretches](who-calls-next/mended-stretches.csv) and [calls](who-calls-next/mended-calls.csv) read again with the mended finder, recordings with SHA-256 [of the count](who-calls-next/recordings.csv) and [of the check off Hawaii](who-calls-next/known-recordings.csv), [checksums of the lists of files](who-calls-next/files.csv)
+
+**The counts need no sound,** only the tables here, Python 3.10 or later, NumPy, SciPy and Numba, and Matplotlib for the pictures. One table comes from outside: the labelled calls of Dominica ([S19A](../SOURCES.md#s19a-retagged-deployment)). Everything together takes about three minutes.
+
+```sh
+D=$(mktemp -d)
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retag.csv"
+python3 experiments/who-calls-next/work.py "$D/who" && cd "$D/who"
+C="calls.csv voices.csv,voices-samoa.csv"; L=looks.csv,samoa-looks.csv
+python3 next.py $C alone.csv $L > next.txt
+python3 recount.py count calls.csv recount-voices.csv,recount-alone.csv $L > recount.txt
+python3 next.py gulf.csv gulf-voices-1.csv,gulf-voices-2.csv gulf-alone.csv > gulf.txt
+python3 dominica.py "$D/retag.csv" > dominica.txt
+python3 beside.py $C alone.csv $L "$D/retag.csv" > beside.txt        # writes every-call.csv and encounters.csv too
+python3 place.py count $C $L echoes.csv > place.txt
+python3 direction.py > direction.txt
+python3 known.py count known-voices.csv alone.csv $L > known.txt
+python3 third.py known-voices.csv > third.txt
+python3 same_weight.py "$D/retag.csv" > same_weight.txt
+python3 plant.py calls.csv $L > plant.txt
+python3 mend.py count $C alone.csv $L mended-stretches.csv mended-calls.csv > mend.txt
+python3 pictures.py $C alone.csv $L "$D/retag.csv"        # the picture on top is drawn from same_weight.txt
+```
+
+Expect [next.txt](who-calls-next/next.txt): 27 encounters, 280 and 525 pairs, the same whale next in 65% and 51%, step -14 (-32 to +2). And [recount.txt](who-calls-next/recount.txt): 67% and 52%, step -15 (-26 to -5).
+
+**From the sound:** [read.py](who-calls-next/read.py) finds the calls in [NOAA's public bucket](../SOURCES.md#spipan200-pacific-islands-seabed-recordings-at-full-quality) (3,547 stretches of four minutes, about half an hour with 16 processes), [voice.py](who-calls-next/voice.py) makes the voices, [alone.py](who-calls-next/alone.py) finds whales that click alone, [look.py](who-calls-next/look.py) draws the cards of the blind look, [place.py](who-calls-next/place.py) reads the echoes, [known.py](who-calls-next/known.py) reads the towed microphones off Hawaii ([S08](../SOURCES.md#s08-hawaiian-array), 395 minutes of 170 MB), and [mend.py](who-calls-next/mend.py) reads every stretch with a call once more with the mended finder. `python3 recordings.py PHR_A_04_110618_12` reads recordings by name and says whether they are those of [recordings.csv](who-calls-next/recordings.csv).
+
 ## Another voice during the wearer's opening
 
 [T-631](../theories/failed/calling-listener.md) ·
