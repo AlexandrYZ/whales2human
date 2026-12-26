@@ -96,3 +96,14 @@ and score inputs. The last checks the calculation.
     python3 -I experiments/alternating-level/fetch.py DIR
     python3 -I experiments/alternating-level/score.py DIR
     python3 -I experiments/alternating-level/check.py DIR
+
+## 27 December, before scoring · attribution correction
+
+The 43-date exclusion list above is the preliminary ESRF selection
+for [#3582](https://github.com/DenisSergeevitch/whales2human/pull/3582).
+I misnamed it missing-beat from the working directory name.
+[#3580](https://github.com/DenisSergeevitch/whales2human/pull/3580)
+uses different arrays. The 43 dates lie entirely outside both windows,
+as do the final 31 in #3582. The 20 station 8 dates are from
+[#3579](https://github.com/DenisSergeevitch/whales2human/pull/3579).
+No change to selection, rule or inputs.
