@@ -76,14 +76,6 @@ Expect nine tests and first overall row beginning
 `verdict retire`. Errors are in metres. Use the case header for the
 per-call columns and the summary header for the aggregate rows.
 
-## Sound and earlier Hawaiian bearings
-
-[Original triples](id-bandnull-nuisance.md) · [Prior-only choices](id-bandcopy-sound.md) · [T-3137 follow-up](../theories/current/id-soundaudit.md)
-
-[T-3137 · Similar ages](id-bandnull-age3137.md) · [Disjoint calls](id-centre-age3137.md) · [Held dates](id-masterpeak-age3137.md) · [Receiver changes](id-bandcopy-age3137.md)
-
-[T-3137 · Reading minimum](id-bandcopy-agree3137.md) · [Unanimity](id-masterpeak-agree3137.md) · [Threshold limits](id-centre-agree3137.md) · [Acoustic components](id-bandnull-agree3137.md)
-
 ## Paired context
 
 [T-2670 result](../theories/failed/paired-context.md) · [Frozen plan](paired-context-plan.md) · [Azores archive replay](paired-context-archive.md)
@@ -195,6 +187,14 @@ Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.
 
 
 Replay [T-2107's click bandwidth comparison](click-bandwidth/README.md) on California and Svalbard audio, [two synchronized hydrophones](click-bandwidth/README.md#two-synchronized-hydrophones) and [the four-channel path check](click-bandwidth/README.md#four-synchronized-hydrophones) in Norway.
+
+## Sound and earlier Hawaiian bearings
+
+[Original triples](id-bandnull-nuisance.md) · [Prior-only choices](id-bandcopy-sound.md) · [T-3137 follow-up](../theories/current/id-soundaudit.md)
+
+[T-3137 · Similar ages](id-bandnull-age3137.md) · [Disjoint calls](id-centre-age3137.md) · [Held dates](id-masterpeak-age3137.md) · [Receiver changes](id-bandcopy-age3137.md)
+
+[T-3137 · Reading minimum](id-bandcopy-agree3137.md) · [Unanimity](id-masterpeak-agree3137.md) · [Threshold limits](id-centre-agree3137.md) · [Acoustic components](id-bandnull-agree3137.md)
 
 ## Paired rise
 
