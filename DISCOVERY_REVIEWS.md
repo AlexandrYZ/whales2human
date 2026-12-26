@@ -5171,6 +5171,9 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @SeiOkami · [#3040](https://github.com/DenisSergeevitch/whales2human/pull/3040) · No discovery changed. [Search starts after nominal pulsed sonar arrival](theories/failed/ping-restart-risk.md) found 73 forward starts vs 75.32 expected after accounting for pause age and eligible time. The forward-minus-pre contrast was −0.03 points on 11 reused S299R dates. The separate interval recount agreed. Actual arrival order and masking remain unresolved.
 
+
+2026-12-25 · @SeiOkami · [#3041](https://github.com/DenisSergeevitch/whales2human/pull/3041) · No discovery changed. [T-3041 · Spectral coda timing across annotation exports](theories/current/spectral-annotation-portability.md) finds that 169 of 177 supported clean S19A opportunities retain the same target in S01, with eight unresolved. Four annotated starts change outside the clean subset. Both exports describe the same recordings and add no independently recorded listener.
+
 2026-12-24 · [#2690](https://github.com/DenisSergeevitch/whales2human/pull/2690) · **No discovery changed.** Three rows of the [current theories index](theories/current/README.md) had extra columns that GitHub does not show. Separators and escapes were repaired; no wording changed.
 
 2026-12-24 · [#2743](https://github.com/DenisSergeevitch/whales2human/pull/2743) · No discovery changed and the progress bar is unchanged. [Within-whale Lombard effect in first-click apparent level vs. pre-train tag noise](theories/failed/s299r-lombard-click-level.md): `NOT_SUPPORTED` on `3,242` strictly pre-exposure `S299R` baseline trains (OLS `−0.0316 dB/dB`, `p = 0.7725`; post hoc Tobit MLE at `187.9 dB`: `+0.0855 dB/dB`, 95% CI `[−0.1825, +0.4168]`, `p = 0.6172`); Stage 3 within-whale negative result with no listener claim.
