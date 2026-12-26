@@ -4,7 +4,7 @@ Two sperm whales that hunt within hearing of one recorder hunt at similar depths
 
 **The bend does change, and in water as our rays model it, it is far too weak for that.** Two whales of one recording share 131 m of depth. Water as changeable as their echoes say makes them share 28 m, and a likeness of +0.02 instead of the +0.47 we find.
 
-T-3136 · owner @abarsegov, with a Claude Code agent. [#3136](https://github.com/DenisSergeevitch/whales2human/pull/3136). [Plan](../experiments/bent-sound/plan.md) public as `c4d8efc4708` before the errors of the echoes were set beside any depth. Known recordings and known depths, so this checks a finding and is no new evidence from other whales. @siriusfreak [recounted the planned scores](https://github.com/DenisSergeevitch/whales2human/pull/3136#pullrequestreview-6510823433) from the published tables with code of their own and got the same.
+T-3136 · owner @abarsegov, with a Claude Code agent. [#3136](https://github.com/DenisSergeevitch/whales2human/pull/3136). [Plan](../experiments/bent-sound/plan.md) public as `c4d8efc4708` before the errors of the echoes were set beside any depth. Known recordings and known depths, so this checks a finding and is no new evidence from other whales. @siriusfreak [recounted the planned scores](https://github.com/DenisSergeevitch/whales2human/pull/3136#pullrequestreview-6510823433) from the published tables with code of their own and got the same. @GusevV1987 [ran the plan on whales placed by programs of their own](#on-tracks-made-by-somebody-else).
 
 ![Left: the depth of a whale rises steadily with the mean depth of the others in its recording. Right: it hardly changes with the error of their echoes.](../experiments/bent-sound/bent-sound.png)
 
@@ -31,10 +31,25 @@ We trace rays through layered water to learn what one step of bend does to depth
 ## Looked at after the score
 
 - **A surprise at Blake Escarpment.** Where the echoes of one whale come in too high, the other whale is *deeper* (+0.26, 0.19 to 0.34), and the bend of our plan would make it look shallower. Most of this is no water that changes: at one distance the echo of a deep whale is off by more than that of a shallow one, as rays foretell, and whales share their depth. With the own depth of each whale taken out +0.07 (-0.00 to 0.14) is left, while the errors are still shared, +0.39 (0.27 to 0.55). The planned program did not take this out. Its trace of the water in the depths at Blake Escarpment is therefore −2.27 (−3.08 to −1.49), where rays foretell 1. It was taken off as if it were water, whatever the sign.
+- **Part of that surprise is made by our program,** as @GusevV1987 [found](https://github.com/DenisSergeevitch/whales2human/pull/3136#issuecomment-8079333903). It takes the usual bend off as a straight line through zero, and the errors of the echoes at Blake Escarpment do not lie on one. With a start of its own for each recorder, one depth and the other error are alike by +0.11 (0.04 to 0.18) instead of +0.23, the trace of the water is −1.75 (−3.00 to −0.72), and +0.44 (0.36 to 0.54) of the likeness is left instead of +0.40. Both places still HOLD ([program](../experiments/bent-sound/start.py), [output](../experiments/bent-sound/start.txt)).
 - **Nearer than 2 km,** where such bent sound moves a whale by 36 m at most, the likeness is larger and not smaller: +0.62 (0.48 to 0.74).
-- **Each recorder at Blake Escarpment alone** holds. None of the four recorders elsewhere holds by itself. They have 19 to 124 pairs.
+- **Each recorder at Blake Escarpment alone** holds. None of the four recorders elsewhere holds by itself. They have 19 to 124 pairs. For the three at Wilmington the output says THE WATER CAN DO IT with lower ends in the millions. There the spread of the bend is 0 in some draws and the formula divides by almost nothing, so read "too few days".
 
 [Program](../experiments/bent-sound/after.py), [output](../experiments/bent-sound/after.txt).
+
+## On tracks made by somebody else
+
+@GusevV1987 placed whales of the same recordings with programs of their own and [ran our plan on them](https://github.com/GusevV1987/whales2human/tree/58e7ddb99abcecbabc692266b54fafd4950e5969/experiments/bent-sound/our-tracks). An agent did this, and it knew our numbers.
+
+| Two whales of one recording | Blake Escarpment, one recorder | Savannah Deep and Wilmington |
+| --- | --- | --- |
+| Likeness of their depths | +0.36 (0.23 to 0.52) | +0.18 (0.01 to 0.39) |
+| Less the water as it shows in the depths | +0.28 (0.17 to 0.40) | +0.18 (no lower end) |
+| Less the water as rays foretell it | +0.30 (0.17 to 0.47) | +0.09 (−0.20 to 0.35) |
+| Pairs, days | 587 on 19 | 1,213 on 43 |
+| By the rule of the plan | HOLDS | **THE WATER CAN DO IT** |
+
+**So the answer for Blake Escarpment does not hang on our tracker. For the other two places it does.** Whales at depths of their own would pass there on those tracks in only 44% of made worlds, so the miss says little against us, and nothing for us. The likeness of depths itself is weak on those tracks ([#2987](https://github.com/DenisSergeevitch/whales2human/pull/2987)).
 
 ## What it does not show
 
