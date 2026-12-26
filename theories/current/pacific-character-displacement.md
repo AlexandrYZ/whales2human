@@ -2,9 +2,9 @@
 
 **Neither is shown.** Clans recorded at the same place, mostly the Galápagos, lean towards being more alike than clans recorded apart: tempo −0.062 (p = .142), rhythm −0.0150 (p = .108). The plan asked for p below .01.
 **Two of the three planned controls shrink this lean. The third makes it stronger:** without the Galápagos, tempo is −0.191 (p = .004) and rhythm −0.0189 (p = .220).
-**That stronger tempo result stays open, not confirmed.** With recordings of one clan, place and year kept together, p is .030 (.083 from the centre of the shuffles), and with the gap between recording years matched and ties averaged it is −0.055 (p = .19). Both checks were added after scoring.
+**That stronger tempo result stays open, not confirmed.** With recordings of one clan, place and year kept together, p is .030 (.083 from the centre of the shuffles), and with the gap between recording years matched it is −0.055 with ties averaged (p = .19, .18 from the centre) and −0.095 by the planned tie rule (p = .27, .009 from the centre). These checks were added after scoring.
 
-[#3545](https://github.com/DenisSergeevitch/whales2human/pull/3545) · @lebedevilya, with an AI agent · 26 December 2026, revised 27 December after a review · exploratory, a catalogue used here many times · [plan, committed before the score](../../experiments/pacific-character-displacement/plan.md) · [report with all tables](../../experiments/pacific-character-displacement/report.md) · registered verdict `NULL_OR_MIXED`
+[#3545](https://github.com/DenisSergeevitch/whales2human/pull/3545) · @lebedevilya with Antigravity, corrected with an AI agent · 26 December 2026, revised 27 December after a review · exploratory, a catalogue used here many times · [plan, committed before the score](../../experiments/pacific-character-displacement/plan.md) · [report with all tables](../../experiments/pacific-character-displacement/report.md) · registered verdict `NULL_OR_MIXED`
 
 ## The idea
 
@@ -12,7 +12,7 @@ If clans mark who they are, they might sound more different where they meet. If 
 
 ## Planned result
 
-17,453 codas, 185 repertoires, seven clans, 95 groups of clan pair and click count.
+17,453 eligible codas; 16,888 of them in the 185 repertoires and 72 groups scored (a group is one clan, place and year). Seven clans, 95 groups of clan pair and click count.
 
 | Run | Pairs, same place / different places | Tempo (p) | Rhythm (p) | Lean |
 | --- | ---: | ---: | ---: | --- |
@@ -56,8 +56,8 @@ None of this was in the plan, and none of it changes the verdict.
 
 - **Clans were named from their codas** ([T-2419](clan-name-leak.md)). A repertoire that had become like its neighbour could have been given the neighbour's name.
 - The bootstrap intervals in the report are probably too narrow, because they draw repertoires of one group as if they were independent.
-- In tempo all six pairs with the Rapa Nui clan (`RI`) lean towards alike (−0.13 to −0.26), and three with Short (`SH`) lean most the other way (+0.12 to +0.17). This only describes the table. The spread over clan pairs has p = .063 for tempo and .036 for rhythm, *added after scoring*.
-- Most codas of June 1992 to April 1993 were timed in steps of 12.5 ms ([#3399](https://github.com/DenisSergeevitch/whales2human/pull/3399)). Without them tempo is −0.0659, p = .154, *added after scoring*.
+- In tempo all six pairs with the Rapa Nui clan (`RI`) lean towards alike (−0.13 to −0.26), and three with Short (`SH`) lean most the other way (+0.12 to +0.17). This only describes the table. The spread over clan pairs has p = .063 for tempo and .036 for rhythm, or .364 and .160 with whole groups shuffled, *added after scoring*.
+- Most codas of June 1992 to April 1993 were timed in steps of 12.5 ms ([#3399](https://github.com/DenisSergeevitch/whales2human/pull/3399), open). Without them tempo is −0.0659, p = .154, *added after scoring*.
 - No callers are known, and the recorders were not calibrated.
 
 **What would settle it:** groups known from photographs, two clans recorded at one place in the same season and apart in the same years, with the same equipment, at several places outside the Galápagos.

@@ -85,6 +85,15 @@ def recount(codas):
 def main():
     codas = list(read(sys.argv[1]))
     want = json.loads((Path(__file__).resolve().parent / "added.json").read_text(encoding="utf-8"))
+    scored = Counter((c[2], c[5]) for c in codas)
+    assert want["eligible_codas"] == len(codas)
+    assert want["codas_scored"] == sum(n for n in scored.values() if n >= 5)
+    for name, inside in (("1992_06_to_1993_04", True), ("other_rows", False)):
+        part = [c[6] for c in codas if ("1992-06" <= c[4][:7] <= "1993-04") == inside]
+        gaps = [round(1000 * x, 1) for g in part for x in g]
+        on, w = sum(x % 25 in (0, 15) for x in gaps), want["coarse_timing"][name]
+        assert (len(part), len(gaps), on) == (w["codas"], w["gaps"], w["on_steps"]), (name, len(part), len(gaps), on)
+        print(name, f"{on} of {len(gaps)} gaps on steps, {on / len(gaps):.1%}")
     for name, rows in (
         ("all", codas),
         ("without_GAL", [c for c in codas if c[1] != "GAL"]),

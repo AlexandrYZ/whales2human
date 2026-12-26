@@ -2,6 +2,23 @@
  "note": "All runs here were added after scoring. None is in plan.md.",
  "draws": 999,
  "seed": 20261226,
+ "eligible_codas": 17453,
+ "codas_scored": 16888,
+ "coarse_timing": {
+  "rule": "Eligible codas of score.py (named clans, 4 to 8 clicks, no duplicates), all their gaps, rounded to 0.1 ms. On a step: 0 or 15 ms left after division by 25 ms, which is a multiple of 12.5 ms rounded up to 5 ms.",
+  "1992_06_to_1993_04": {
+   "codas": 1329,
+   "gaps": 5770,
+   "on_steps": 4409,
+   "share": 0.7641247833622183
+  },
+  "other_rows": {
+   "codas": 16124,
+   "gaps": 74306,
+   "on_steps": 4293,
+   "share": 0.05777460770328103
+  }
+ },
  "all": {
   "repertoires": 185,
   "clan_place_year_groups": 72,

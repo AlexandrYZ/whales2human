@@ -2,7 +2,7 @@
 
 - **Status:** exploratory reanalysis of a familiar public catalogue, [S02](../../SOURCES.md#s02-pacific-codas). Not a replication.
 - **Plan:** [`plan.md`](plan.md), committed alone in `512fea232` (`512fea23267512adaf9c43e700f6aa3b060671d1`) before any scoring or checking code was written or run.
-- **Owner:** @lebedevilya, with an AI agent · 26 December 2026, revised 27 December after a review
+- **Owner:** @lebedevilya with Antigravity, corrected with an AI agent · 26 December 2026, revised 27 December after a review
 - **Registered verdict: `NULL_OR_MIXED`.** Neither main score reached p < .01. The verdict and all planned numbers are unchanged by the revision.
 
 ## Summary
@@ -37,6 +37,7 @@ The plan is not edited. Read it with these corrections.
 | Dropped: invalid or out-of-range ICI (`(0.02, 3.0]` s or non-zero trailing ICI) | 62 |
 | Dropped: exact duplicate rows | 100 |
 | **Eligible codas** | **17,453** |
+| Of these, in the 185 repertoires and 72 groups scored (5 or more codas of one click count) | 16,888 |
 | Unique clans / locations / `grpvar`s / dates | 7 / 23 / 190 / 193 |
 
 ## Planned Results (from [`results.json`](results.json))
@@ -75,7 +76,7 @@ All of this was added after scoring, on 27 December 2026. It is in [`added.py`](
 - **Ties.** In the planned match 7,741 of 9,155 same-place pairs (85%) had several other pairs at the same smallest year gap. The rule took the first in the list. That left 539 different pairs, one used 369 times. Without `GAL` it is 227 of 240, 68 different pairs, one used 24 times. "Ties averaged" takes the mean of all tied pairs. The shuffles then centre close to zero.
 - **Without `GAL`.** With the year gap matched, tempo is `-0.0951` by the planned tie rule and `-0.0551` with ties averaged, against `-0.1911` before. The first has p = .009 from the centre, the second .181. The result depends on how ties are treated.
 - **Groups.** For the main tempo score p goes from .142 to .304, without `GAL` from .004 to .030.
-- **Coarse timing.** In the rows of June 1992 to April 1993, 77% of the gaps stand on steps of 12.5 ms, rounded to 5 ms ([#3399](https://github.com/DenisSergeevitch/whales2human/pull/3399)). In the other rows 6% stand on these values.
+- **Coarse timing.** In the 1,329 eligible codas of June 1992 to April 1993, 4,409 of 5,770 gaps (76.4%) stand on steps of 12.5 ms, rounded up to 5 ms. In the other 16,124 it is 4,293 of 74,306 (5.8%). Counted are all gaps of the eligible codas: named clans, 4 to 8 clicks, no duplicates. A gap, rounded to 0.1 ms, is on a step if 0 or 15 ms are left after division by 25 ms. An earlier version said 77% and 6%, from codas that were not all eligible. See also [#3399](https://github.com/DenisSergeevitch/whales2human/pull/3399), open.
 
 ## Per-Click-Count Breakdown (Primary)
 

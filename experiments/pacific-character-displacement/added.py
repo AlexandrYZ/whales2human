@@ -13,6 +13,7 @@ from the mean of the draws.
 """
 import argparse
 import json
+import math
 import random
 import statistics
 import sys
@@ -95,14 +96,14 @@ def score_all(strata, loc, uses=None):
     return res
 
 
-def shuffles(info, active, whole_groups, draws):
+def shuffles(info, active, whole_groups):
     """Place labels dealt again inside each clan, to repertoires or to whole groups."""
     units = defaultdict(lambda: defaultdict(list))
     for g in sorted(active):
         i = info[g]
         units[i["clan"]][(i["loc"], i["year"]) if whole_groups else g].append(g)
     rng = random.Random(S.SEED)
-    for _ in range(draws):
+    for _ in range(S.PERM_B):
         loc = {}
         for clan in sorted(units):
             members = list(units[clan].values())
@@ -124,7 +125,28 @@ def p_values(obs, null):
     }
 
 
-def run(rows, draws):
+def in_window(r):
+    return "1992-06" <= r["date"][:7] <= "1993-04"
+
+
+def coarse_timing(rows):
+    """Share of the gaps between clicks that stand on steps of 12.5 ms, in the window and outside."""
+    out = {"rule": "Eligible codas of score.py (named clans, 4 to 8 clicks, no duplicates), all their gaps, "
+                   "rounded to 0.1 ms. On a step: 0 or 15 ms left after division by 25 ms, "
+                   "which is a multiple of 12.5 ms rounded up to 5 ms."}
+    for name, part in (("1992_06_to_1993_04", [r for r in rows if in_window(r)]),
+                       ("other_rows", [r for r in rows if not in_window(r)])):
+        gaps = []
+        for r in part:  # score.py keeps tempo and shares, which give the gaps back
+            rel = r["rel_vec"]
+            total = math.exp(r["tempo"] - statistics.fmean(map(math.log, rel)))
+            gaps += [round(x * total * 10000) for x in rel]
+        on = sum(g % 250 in (0, 150) for g in gaps)
+        out[name] = {"codas": len(part), "gaps": len(gaps), "on_steps": on, "share": on / len(gaps)}
+    return out
+
+
+def run(rows):
     info = S.build_grpvar_info(rows)
     cells = S.build_cells(rows, "nclicks", S.MIN_CELL_CODAS)
     raw = S.build_strata_pairs(cells, info)
@@ -153,11 +175,10 @@ def run(rows, draws):
         "observed": {s: dict(zip(METRICS, v)) for s, v in obs.items()},
     }
     for name, whole in (("shuffle_repertoires", False), ("shuffle_groups", True)):
-        null = [score_all(strata, l) for l in shuffles(info, active, whole, draws)] if draws else []
-        if null:
-            out[name] = {
-                s: {m: p_values(obs[s][k], [x[s][k] for x in null]) for k, m in enumerate(METRICS)} for s in obs
-            }
+        null = [score_all(strata, l) for l in shuffles(info, active, whole)]
+        out[name] = {
+            s: {m: p_values(obs[s][k], [x[s][k] for x in null]) for k, m in enumerate(METRICS)} for s in obs
+        }
     return out
 
 
@@ -165,36 +186,40 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--s02", required=True)
     ap.add_argument("--out", default=str(HERE / "added.json"))
-    ap.add_argument("--draws", type=int, default=S.PERM_B)
     args = ap.parse_args()
     if S.sha256_file(Path(args.s02)) != S.S02_SHA256:
         sys.exit("ERROR: this is not the pinned S02 file")
     rows, _ = S.load_s02(Path(args.s02))
-    out = {"note": "All runs here were added after scoring. None is in plan.md.", "draws": args.draws, "seed": S.SEED}
-    for name, keep in (
+    out = {"note": "All runs here were added after scoring. None is in plan.md.", "draws": S.PERM_B, "seed": S.SEED}
+    cells = S.build_cells(rows, "nclicks", S.MIN_CELL_CODAS)
+    out["eligible_codas"] = len(rows)
+    out["codas_scored"] = sum((r["grpvar"], r["nclicks"]) in cells for r in rows)
+    out["coarse_timing"] = coarse_timing(rows)
+    data = (
         ("all", lambda r: True),
         ("without_GAL", lambda r: r["loc"] != "GAL"),
-        ("without_1992_06_to_1993_04", lambda r: not "1992-06" <= r["date"][:7] <= "1993-04"),
-    ):
-        out[name] = run([r for r in rows if keep(r)], args.draws)
+        ("without_1992_06_to_1993_04", lambda r: not in_window(r)),
+    )
+    for name, keep in data:
+        out[name] = run([r for r in rows if keep(r)])
 
     # The planned runs must come back from this faster code.
-    if args.draws == S.PERM_B:
-        old = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
-        for new, plan in (
-            (out["all"], {"plain": old["primary"], "year_first": old["controls"]["year_matched"]}),
-            (out["without_GAL"], {"plain": old["controls"]["gal_excluded"]}),
-        ):
-            for s, o in plan.items():
-                for m in METRICS:
-                    a, b = new["shuffle_repertoires"][s][m], o["permutation"][m]
-                    assert abs(new["observed"][s][m] - o["delta_" + m]) < 1e-12, (s, m)
-                    assert a["p_from_zero"] == b["p_two_sided"] and abs(a["null_mean"] - b["null_mean"]) < 1e-12, (s, m)
-        print("The planned scores, p values and null means of results.json come back.")
+    old = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
+    for new, plan in (
+        (out["all"], {"plain": old["primary"], "year_first": old["controls"]["year_matched"]}),
+        (out["without_GAL"], {"plain": old["controls"]["gal_excluded"]}),
+    ):
+        for s, o in plan.items():
+            for m in METRICS:
+                a, b = new["shuffle_repertoires"][s][m], o["permutation"][m]
+                assert abs(new["observed"][s][m] - o["delta_" + m]) < 1e-12, (s, m)
+                assert a["p_from_zero"] == b["p_two_sided"] and abs(a["null_mean"] - b["null_mean"]) < 1e-12, (s, m)
+    print("The planned scores, p values and null means of results.json come back.")
     Path(args.out).write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
-    for name in list(out)[3:]:
+    print("Coarse timing:", {k: v for k, v in out["coarse_timing"].items() if k != "rule"})
+    for name, _ in data:
         for sh in ("shuffle_repertoires", "shuffle_groups"):
-            for s, ms in out[name].get(sh, {}).items():
+            for s, ms in out[name][sh].items():
                 for m, v in ms.items():
                     print(f"{name:27} {sh:20} {s:10} {m:6} {out[name]['observed'][s][m]:+.4f} "
                           f"null {v['null_mean']:+.4f} z {v['z']:+.2f} p {v['p_from_zero']:.3f} "
