@@ -5168,6 +5168,9 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @SeiOkami · [#3039](https://github.com/DenisSergeevitch/whales2human/pull/3039) · No discovery changed. The planned [dorsal-photo comparison](theories/current/dive-lead.md#can-earlier-dorsal-photographs-separate-pair-history-from-photo-order) reached one in-horizon outcome out of 605 reconstructed joint dives. The earlier-day history abstained on that outcome, leaving zero paired comparisons. The independent replay agreed on the coverage gap.
 
+
+2026-12-25 · @SeiOkami · [#3040](https://github.com/DenisSergeevitch/whales2human/pull/3040) · No discovery changed. [Search starts after nominal pulsed sonar arrival](theories/failed/ping-restart-risk.md) found 73 forward starts vs 75.32 expected after accounting for pause age and eligible time. The forward-minus-pre contrast was −0.03 points on 11 reused S299R dates. The separate interval recount agreed. Actual arrival order and masking remain unresolved.
+
 2026-12-24 · [#2690](https://github.com/DenisSergeevitch/whales2human/pull/2690) · **No discovery changed.** Three rows of the [current theories index](theories/current/README.md) had extra columns that GitHub does not show. Separators and escapes were repaired; no wording changed.
 
 2026-12-24 · [#2743](https://github.com/DenisSergeevitch/whales2human/pull/2743) · No discovery changed and the progress bar is unchanged. [Within-whale Lombard effect in first-click apparent level vs. pre-train tag noise](theories/failed/s299r-lombard-click-level.md): `NOT_SUPPORTED` on `3,242` strictly pre-exposure `S299R` baseline trains (OLS `−0.0316 dB/dB`, `p = 0.7725`; post hoc Tobit MLE at `187.9 dB`: `+0.0855 dB/dB`, 95% CI `[−0.1825, +0.4168]`, `p = 0.6172`); Stage 3 within-whale negative result with no listener claim.
