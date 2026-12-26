@@ -152,7 +152,7 @@ Two independent reviews found these. The plan, the scorer, the outputs of 25 Dec
 - **The plan text has the clock sign reversed.** It writes "t_A = t_B + offset" and "a = s − offset_dir". The code, like [unanswered_turn.py](../../experiments/unanswered_turn.py), uses time on the second tag = time on the first tag + listed offset (for example sw14_119b = sw14_119a − 1870.161 s). The re-estimated offsets confirm that sign.
 - score.py gained an early exit for an empty group after the first run crashed there. No rule changed.
 - The owner's handle in the plan header was corrected after the run. For that the commits, not yet published, were rebuilt on 26 December with their dates kept. Nothing else in the plan changed. The plan also mentions a "lane" and a "claims file", which are private working notes, and its commands name a local folder. Use `$D` as in the [replay](../../experiments/README.md#a-call-missing-from-the-listeners-tag-stage-5-natural-experiment).
-- [#3024](https://github.com/DenisSergeevitch/whales2human/pull/3024) (other tag and coda gap before upright rest, open) uses the same tag pairs for a different outcome.
+- [#3024](https://github.com/DenisSergeevitch/whales2human/pull/3024) (other tag and coda gap before upright rest, merged) uses the same tag pairs for a different outcome.
 
 ## Next decisive test
 
