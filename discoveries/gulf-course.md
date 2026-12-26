@@ -34,6 +34,12 @@ Recorders on the sea floor, each with four hydrophones, tell the direction of ev
 - [Checks after the first score](../experiments/aeon/inner-after.txt): only whales 20 degrees apart or more +0.39. Without echoes and split trains +0.36. Without any one day +0.32 to +0.44. Every day counted once +0.28, above 0 on 29 of 41.
 - The second test needed eight weeks with a pair and got one. [We had judged the supply](../experiments/aeon/course-plan.md) by hours with clicks, not by hours with two whales.
 
+## Could the recorders turn?
+
+**Added on 26 December 2026. We had not asked this, and it is not excluded.** A recorder that turns moves all whales round the same way, and whales on one side of it then seem to share a course. @sergey-nechaev measured on passing ships how much such recorders seem to turn further south, 0.5 to 0.8 degrees a minute at most ([#3294](https://github.com/DenisSergeevitch/whales2human/pull/3294)). In the Gulf of Maine nobody has measured it. If it is as much there, strangers would look alike by [about as much as our whales do](newcomer-course.md#could-the-recorders-turn).
+
+Whales on opposite sides of the recorder can tell the two apart. Fitted at once to 472 pairs in 50 encounters, the common way is +1.31 (0.03 to 2.35) and the turn +0.07 (-0.80 to 1.10) ([output](../experiments/newcomer-course/after-turns.txt)). **So the whales speak for a common way and against a turn as the whole cause, but only just:** the interval begins at zero and is not widened for a few heavy encounters. A check after the scores, without a vote.
+
 ## Measured again from the sound
 
 @GusevV1987 took all 155 recordings with a scored pair and 30 others ([report](https://github.com/DenisSergeevitch/whales2human/pull/2233#issuecomment-8062795257)). Their clicks, directions and tracks are their own, and they read our programs only after their first score.
