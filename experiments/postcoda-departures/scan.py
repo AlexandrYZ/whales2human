@@ -32,8 +32,6 @@ PAD_BEFORE, PAD_AFTER = 2.0, 7.0
 FS10 = 10000
 BLK10 = 2250 * FS10
 BAND10 = butter(4, [1800, 4800], btype="band", fs=FS10, output="sos")
-LOW10 = butter(4, [300, 1200], btype="band", fs=FS10, output="sos")
-HIGH10 = butter(4, [2500, 4800], btype="band", fs=FS10, output="sos")
 ALIVE10_THR = 8
 ALIVE10_DB = 14.0
 CLICK10_DB, NEAR10 = 10.0, 60
@@ -210,11 +208,7 @@ def _scan_10k_file(args):
             for T, _ in _codas10(t, s):
                 i0 = max(0, int((T[0] - 0.3) * FS10)); i1 = min(len(y), int((T[-1] + 0.4) * FS10))
                 if _tail10(y[i0:i1], T - i0 / FS10) > TAIL10:
-                    seg = x_all[i0:i1]
-                    eh = float(np.mean(sosfilt(HIGH10, seg) ** 2))
-                    el = float(np.mean(sosfilt(LOW10, seg) ** 2))
-                    if eh >= el:
-                        coda_utcs.append(round(C.file_sec_to_utc(pcs, float(T[0])), 1))
+                    coda_utcs.append(round(C.file_sec_to_utc(pcs, float(T[0])), 1))
             return key, coda_utcs, 1, 1, ""
 
         n_blk, n_read = 0, 0
@@ -244,11 +238,7 @@ def _scan_10k_file(args):
             for T, _ in _codas10(t, s):
                 i0 = max(0, int((T[0] - 0.3) * FS10)); i1 = min(len(y), int((T[-1] + 0.4) * FS10))
                 if _tail10(y[i0:i1], T - i0 / FS10) > TAIL10:
-                    seg = x[i0:i1]
-                    eh = float(np.mean(sosfilt(HIGH10, seg) ** 2))
-                    el = float(np.mean(sosfilt(LOW10, seg) ** 2))
-                    if eh >= el:
-                        coda_utcs.append(round(C.file_sec_to_utc(pcs, base + float(T[0])), 1))
+                    coda_utcs.append(round(C.file_sec_to_utc(pcs, base + float(T[0])), 1))
         return key, coda_utcs, n_blk, n_read, ""
     except Exception as e:
         return key, coda_utcs, 0, 0, repr(e)[:200]
