@@ -112,6 +112,7 @@ def independent(check, original, starts, paired, moved):
         minima.append(low[1:])
         print(group, "events/components", len(order), len(tables), "nonpositive C-F",
               failed, "of", n, "singles", int(low[0]), int(high[0]),
+              "H-F range", f"{low[2]:.9f}", f"{high[2]:.9f}",
               "C-F range", f"{low[1]:.9f}", f"{high[1]:.9f}")
     print("Minimum mean side C-F, H-F, joint C-F",
           *(f"{x:.9f}" for x in np.mean(minima, axis=0)))

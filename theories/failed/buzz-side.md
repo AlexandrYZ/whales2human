@@ -2,19 +2,31 @@
 
 ## Update · 26 December 2026
 
-**Keep this forecast as a candidate on the same four pairs.** The
-[original minute table](../../SOURCES.md#s160w-norway-2019-paired-tags)
+**Keep the conditional forecast as a candidate on the same four pairs.**
+We predict which tag records a start given that exactly one does.
+This result does not establish a gain in predicting whether a given
+whale will start.
+
+The [original minute table](../../SOURCES.md#s160w-norway-2019-paired-tags)
 missed starts on two tags. [The chart audit](../../experiments/buzz-marks/README.md)
 restored 257 minutes. We rebuilt the flags from the
 [archived start times](../../SOURCES.md#s2648r-norwegian-sound-intervals)
 and reran the original test. Of 1,121 windows, 556 now have a start
 on one tag only, up from 510. The forecast improves on both baselines
-and beats the shared context on three pairs, up from two.
+on average. It beats shared context on three pairs, up from two.
+
+**Only 241a/b and 259a/b beat both baselines.** On 244a/245a the
+update beats shared context but loses to own history alone. On
+255b/c it beats own history but loses to shared context. The
+[original rule](../../experiments/buzz-side/plan.md#what-would-defeat-it)
+counts pair wins against shared context and requires an average
+gain against each baseline.
 
 **Can a second change the decision?** It depends on which times move.
-With a fixed offset of up to a second on each tag, the same three
-pairs win throughout. Moving just seven individual starts in different
-directions on 241a/b costs the third win. All seven lie outside the
+With a fixed offset of up to a second on each tag, all four pairs
+keep the same outcome against each baseline. Moving just seven
+individual starts in different directions on 241a/b costs the third
+win over shared context. All seven lie outside the
 restored minutes. [Replay, exact examples and limits](../../experiments/buzz-side/clock.md).
 
 The same side probabilities can still be obtained by discounting each

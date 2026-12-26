@@ -142,7 +142,12 @@ def bounds(label, variants, train):
         ties = max(int(((one + other) <= 4e-12).sum(axis=-1).max()) for one in first)
     sizes = [len(r) for r in scores]
     print(label, "options", *sizes, "combinations", math.prod(sizes))
+    print("H-F by pair", *(f"{a:+.9f}..{b:+.9f}" for a, b in zip(low[:, 0], high[:, 0])))
     print("C-F by pair", *(f"{a:+.9f}..{b:+.9f}" for a, b in zip(low[:, 1], high[:, 1])))
+    # Count simultaneous gains on the same option. This is descriptive only.
+    both = [np.count_nonzero((r[:, 0] > 0) & (r[:, 1] > 0)) for r in scores]
+    print("options beating both H and C",
+          *(f"{group}={wins}/{n}" for group, wins, n in zip(PAIRS, both, sizes)))
     print("mean C-F range", f"{c:.9f}", f"{high[:,1].mean():.9f}",
           "min H-F, joint C-F, omission, clock", *(f"{x:.9f}" for x in (h, joint, omit, clock)))
     print("rotations tying or beating F, upper bound", ties, "of 999")
@@ -168,7 +173,7 @@ def direct(name, tags, train, expected):
     # Independent window builder, weighted least squares and forecast in check.py.
     test = CHECK["samples"](tags, CHECK["TEST"])
     keys, cues, y, _ = test
-    p, _ = CHECK["forecast"](CHECK["samples"](tags, CHECK["TRAIN"]), test)
+    p, contrast = CHECK["forecast"](CHECK["samples"](tags, CHECK["TRAIN"]), test)
     if keys != [tuple(r[:3]) for r in rows.rows] or len(keys) != 1121:
         raise ValueError("Different target windows")
     np.testing.assert_array_equal([r[3:7] for r in rows.rows], np.column_stack((cues, y)))
@@ -185,12 +190,17 @@ def direct(name, tags, train, expected):
         verdict = "INCONCLUSIVE"
     print(name, len(keys), "singles", (y.sum(axis=1) == 1).sum(),
           "H-F, C-F", f"{h:+.9f}", f"{c:+.9f}", "rotation tail", tail, verdict)
+    print("H-F by pair", *(f"{v:+.9f}" for v in scores[:, 0]))
     print("C-F by pair", *(f"{v:+.9f}" for v in saved))
-    if name == "UTC":
-        for group in PAIRS:
-            single = (y.sum(axis=1) == 1) & np.array([key[0] == group for key in keys])
+    for group, row in zip(PAIRS, scores):
+        use = np.array([key[0] == group for key in keys])
+        losses = CHECK["scores"](y[use], p[use], contrast[use])
+        np.testing.assert_allclose(row[:2], losses[:2] - losses[2], rtol=0, atol=1e-9)
+        if name == "UTC":
+            single = (y.sum(axis=1) == 1) & use
             wrong = (p[single, :3, 0] >= p[single, :3, 1]) != y[single, :1]
             print(group, "singles", single.sum(), "misses H C F", *wrong.sum(axis=0))
+    if name == "UTC":
         boot = np.mean(list(itertools.product(saved, repeat=4)), axis=1)
         print("C-F resample 2.5/97.5%", *(f"{x:+.9f}" for x in np.quantile(boot, [.025, .975])))
     if verdict != expected:
