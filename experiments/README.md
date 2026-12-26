@@ -5321,6 +5321,10 @@ Verification requires seeing `Independent replay passed`. A zero exit code from 
 
 ## Dive forecasts
 
+### T-3210 · Same-dive ascent transit
+
+The [pressure-only forecast](../theories/failed/ascent-transit-history.md) adds a dive's 100–200 m descent time relative to its preceding dive to predict the return through that band. See the [frozen plan](recheck-ascent-transit-history/plan.md) for pinned inputs and the [replay](../theories/failed/ascent-transit-history.md#replay-and-scope) for the two commands and the private miss-list option.
+
 [W02](../discoveries/dive.md) has two levels of reproduction.
 
 ```sh
