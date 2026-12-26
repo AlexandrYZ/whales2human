@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Controls added after scoring. Not in the plan, and they do not change the verdict.
 
-Covers the cohorts of the named --sources and writes controls.json. The slope for
-equal gaps also follows from results.json alone, for all 13 cohorts: the planned
-slope minus the slope of raw E, because both use the same codas and dates.
+Reads all five sources, covers all 13 cohorts and writes controls.json. The slope
+for equal gaps also follows from results.json alone: the planned slope minus the slope of raw E, because both use the same codas and dates.
 """
 import argparse
 import json
@@ -76,20 +75,17 @@ def rounded(v):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--inputs-dir", type=pathlib.Path, required=True)
-    ap.add_argument("--sources", nargs="+", default=["S02", "S782M", "S19A"])
     args = ap.parse_args()
     names = {"S02": "pacific_coda_data.csv", "S782M": "data_MedSpermWhales_AnalysedCodas.csv",
              "S01": "DominicaCodas.csv", "S03": "codasp.galapagos.20260423.csv",
              "S19A": "dswp-2014-2016-retagged-maor-2025.csv"}
     recorded = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
-    files = {s: args.inputs_dir / s / names[s] for s in args.sources}
+    files = {s: args.inputs_dir / s / names[s] for s in names}
     for s, path in files.items():
         assert check.file_sha256(path) == recorded["inputs_sha256"][s], f"{s} is another version"
     data = check.load_cohorts(files)
     out = {}
     for c, name in enumerate(check.COHORTS):
-        if name.split("_")[0] not in files:
-            continue
         rows = sorted(data[name], key=lambda r: (r[0], r[1], r[3]))
         long = [r for r in rows if r[1] >= 5]
         four = [r[2] for r in rows if r[1] == 4]
@@ -124,11 +120,21 @@ def main():
                 "codas_left_out": len(rows) - len(fine),
                 "full": slope(variant(fine, 0, BASE, c)[1]),
                 "no_last_n5": slope(variant([r for r in fine if r[1] >= 5], 1, BASE + 10000, c)[1])}
+        if name == "S782M_HEL":  # 5 clicks or more with the baseline of the plan, with interval
+            hel = rounded(with_ci([(d, math.log(n - 1), check.shannon_evenness(g) - full[n])
+                                   for d, n, g, _ in long], BASE + 90000 + c))
         out[name] = rounded(res)
         print(name, json.dumps(out[name]), flush=True)
+    # S19A codas that match a kept S01 coda on date, click count and all gaps to 1 ms
+    def key(r):
+        return r[0], r[1], tuple(round(g, 3) for g in r[2])
+    s01 = {key(r) for c in ("S01_EC1", "S01_EC2") for r in data[c]}
+    overlap = {"codas": len(data["S19A_FOCAL"]), "also_in_S01": sum(key(r) in s01 for r in data["S19A_FOCAL"])}
+    print("overlap", overlap)
     (HERE / "controls.json").write_text(json.dumps({
         "status": "added after scoring, not in the plan",
-        "not_covered": [n for n in check.COHORTS if n not in out],
+        "S19A_FOCAL_overlap": overlap,
+        "S782M_HEL_full_n5_planned_pool": hel,
         "equal_gaps_from_results_json": {n: rounded({
             "full": r["primary_Delta_E"]["equal_date_slope"] - r["primary_raw_E"]["equal_date_slope"],
             "no_last_n5": r["guard_Delta_E_no_last"]["equal_date_slope"] - r["guard_raw_E_no_last"]["equal_date_slope"]})

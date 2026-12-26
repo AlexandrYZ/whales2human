@@ -60996,18 +60996,17 @@ S19A/dswp-2014-2016-retagged-maor-2025.csv
 The programs check the SHA-256 of each. From the root of the repository:
 
 ```sh
-python3 -I experiments/gap-entropy-scaling/score.py --inputs-dir "$D" --out "$D/results.json" && cmp "$D/results.json" experiments/gap-entropy-scaling/results.json
 python3 -I experiments/gap-entropy-scaling/check.py --inputs-dir "$D"
-python3 -I experiments/gap-entropy-scaling/check.py --inputs-dir "$D" --sources S02 S782M S19A
 python3 -I experiments/gap-entropy-scaling/controls.py --inputs-dir "$D" && git diff --exit-code experiments/gap-entropy-scaling/controls.json
+python3 -I experiments/gap-entropy-scaling/score.py --inputs-dir "$D" --out "$D/results.json"
+python3 -I experiments/gap-entropy-scaling/check.py --inputs-dir "$D" --results "$D/results.json"
 ```
 
-Expect no output from `cmp`, and from the second line `CHECK PASS within 1e-9: 5 of 5 files, 13 of 13 cohorts, 6 roll-ups, verdict HETEROGENEOUS_OR_NULL.` These two need all five files. We did not run `check.py` on all five after it was changed on 27 December. The third line was run and prints:
+All were run on 27 December. Both runs of `check.py` print:
 
 ```text
-PARTIAL CHECK PASS within 1e-9: 3 of 5 files, 10 of 13 cohorts, 6 roll-ups, verdict HETEROGENEOUS_OR_NULL.
-Roll-ups and verdict use the recorded values of: S01_EC1, S01_EC2, S03_GAL.
+CHECK PASS within 1e-9: 5 of 5 files, 13 of 13 cohorts, 6 roll-ups, verdict HETEROGENEOUS_OR_NULL.
 Not checked: dataset_stats total_rows, excluded and duplicates; the parameters block; the plan commit.
 ```
 
-The last line repeats the controls added after scoring for the same 10 cohorts, in about three minutes, and changes nothing in `controls.json`.
+The second line repeats the controls added after scoring, in a few minutes, and changes nothing in `controls.json`. A new `results.json` can differ from ours in the last digits, by less than 1e-13, with another version of Python. So compare it with `check.py` and not byte by byte.
