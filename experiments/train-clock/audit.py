@@ -46,6 +46,7 @@ def collect(csv, clall, folder):
     train = np.repeat(np.arange(3), sizes)
     x, d = np.vstack(bouts).T
     y = x+d-1449.72
+    print("distinct times", len(np.unique(x)), len(np.unique(y)))
     lag = 1000*(y+fit["a"]+fit["b"]*y-x)
     z = abs(depth(folder, a, x)-depth(folder, b, y))
     lo = min(y.min(), (fit["ta0"]-fit["a"])/(1+fit["b"]))
@@ -66,7 +67,11 @@ def solve(data, names, mode="joint", omit=None):
     train, lag, gap, u, e = data
     if omit is not None:
         train, lag, gap, u = (v[train != omit] for v in (train, lag, gap, u))
-    sign = np.array([1 if c == "A" else -1 for c in names])[train]
+    if names is None:
+        sign = np.repeat([1, -1], len(train))
+        train, lag, gap, u = (np.tile(v, 2) for v in (train, lag, gap, u))
+    else:
+        sign = np.array([1 if c == "A" else -1 for c in names])[train]
     if mode == "flat":
         gap = np.zeros_like(gap)
     if mode == "fixed":
@@ -98,3 +103,13 @@ if __name__ == "__main__":
         values = [solve(data, name, mode)[0] for mode in modes]
         omissions = [solve(data, name, omit=i)[0] for i in range(3)]
         print(name, *(f"{v:.6f}" for v in (*values, *omissions, *solve(data, name)[1])))
+
+    # Any constant in the intersection works for both signs of every pair.
+    train, lag, gap, _, e = data
+    for omit in (None, 0, 1, 2):
+        mask = train != omit if omit is not None else np.ones_like(train, bool)
+        radius = (20-gap[mask])/1.5
+        low = max(-e, np.max(-lag[mask]-radius))
+        high = min(e, np.min(-lag[mask]+radius))
+        print("both signs, omit", omit, "affine", solve(data, None, omit=omit)[0],
+              "constant", solve(data, None, "offset", omit)[0], "interval", low, high)
