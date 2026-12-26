@@ -12,7 +12,8 @@ from tempfile import TemporaryDirectory
 here = Path(__file__).resolve().parent
 inputs, external = map(Path, sys.argv[1:])
 raw = external.read_bytes()
-assert sha256(raw).hexdigest() == '8478170d4e4f33bf50722b5e58803c13f94b6bce37e6743be3f8717dc672de8a'
+if sha256(raw).hexdigest() != '8478170d4e4f33bf50722b5e58803c13f94b6bce37e6743be3f8717dc672de8a':
+    raise ValueError('Unexpected external scorer digest')
 manifest = (here/'stereo-caller-label.sha256').read_bytes()
 assert sha256(manifest).hexdigest() == '1511145cda657fe198c5b96239d6ff5cba6b3770441ed182686dc362dab8f383'
 # Run the pinned external file in its expected directory layout outside Git.
