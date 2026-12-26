@@ -250,6 +250,7 @@ def main():
             (direct_strict, "forward", None), (mirror_strict, "reflected", None),
             (list(direct.values()), "broad", None), (direct_strict, "forward_omitted", omitted),
             (mirror_strict, "reflected_omitted", omitted),
+            (list(direct.values()), "broad_omitted", summary["broad_omitted_date"]),
         ))
         print(f"{label}: verified {len(direct)}/{len(reflected)} orientation cases, "
               f"{len(common)} matched anchors and {forecasts} model comparisons")

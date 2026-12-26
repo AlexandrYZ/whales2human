@@ -317,6 +317,9 @@ def summarize(panels, common, rejected, issued_counts):
     eligible = f["eligible_dates"]
     top = min(eligible, key=lambda d: (-f["counts_before_min"][d], d)) if eligible else None
     f_drop, r_drop = evaluate(forward, top), evaluate(mirror, top)
+    # Post-score leverage diagnostic for the descriptive panel only.
+    broad_top = min(b["eligible_dates"], key=lambda d: (-b["counts_before_min"][d], d)) if b["eligible_dates"] else None
+    broad_drop = evaluate(broad, broad_top)
     def contrast(a, b):
         if a.get("gain") is None or b.get("gain") is None:
             return None
@@ -343,6 +346,7 @@ def summarize(panels, common, rejected, issued_counts):
     return {
         "forward": f, "reflected": r, "broad": b, "omitted_date": top,
         "forward_omitted": f_drop, "reflected_omitted": r_drop,
+        "broad_omitted_date": broad_top, "broad_omitted": broad_drop,
         "contrast": d, "contrast_omitted": d_drop, "verdict": verdict,
         "interval": interval(f, r) if d is not None else None,
         "rejection_counts": {k: len(v) for k, v in sorted(rejected.items())},
@@ -371,7 +375,7 @@ def main():
         full[name] = {"panels": panels, "common": common, "rejected": rejected, "summary": summary}
         compact[name] = {
             k: {key: val for key, val in v.items() if key != "predictions"}
-            if k in ("forward", "reflected", "broad", "forward_omitted", "reflected_omitted") else v
+            if isinstance(v, dict) and "predictions" in v else v
             for k, v in summary.items()
         }
     args.cases.write_text(json.dumps(full, sort_keys=True, indent=2)+"\n", encoding="utf-8")
