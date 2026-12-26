@@ -18,7 +18,7 @@
 
 - In `family` and `all` no voice stays in its own exchange and none goes to another tag of the same day, which can hold the same conversation. Two voices of one exchange do not come together again if this can be avoided. The only voice of its family goes to another exchange of its own tag. A place for a voice of like length is more likely, with weight exp(−\|Δ log(4 s + length)\| / 0.15).
 - On tag sw133b no coda is marked as the wearer's, so all are moved. In `turned` a voice alone in its exchange stays.
-- The columns of S19A that follow from the times (`CI`, `CB`, the four pair columns, `past_codas`, `codas_history`, `pair_category`) are worked out again. With `--world none` the program gives back both published files byte for byte.
+- A moved row takes from its new place what the table says about a place: tag, recording, bout, family, date, name of the tagged whale and side. The columns of S19A that follow from the times (`CI`, `CB`, the four pair columns, `past_codas`, `codas_history`, `pair_category`, and `Coda`, the number of a coda among those of its whale in its bout) are worked out again ([corrected](#changes-before-the-score)). With `--world none` the program gives back both published files byte for byte.
 
 **Checked before the score.** [bench.py](bench.py) puts the eight comparisons of T-1674 on 400 tables of each world ([bench.txt](bench.txt)).
 
@@ -93,3 +93,10 @@ I expect more than one in ten commands about two whales to be flagged in `family
 - Programs that print a word or a count and neither a p nor a range are not judged. Neither are commands that need files we lack. Both are counted.
 - Some programs also read a list of cases that was once made from the published table. Such a program sees old cases in a new table. If it does not stop by itself, the hand reading has to find it.
 - One agent reads the flagged pages. The table gives line and sentence for each, so that anybody can check them.
+
+## Changes before the score
+
+- **26 December 2026, 20:30 UTC: three columns of the S19A tables,** after a [check by @abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/3587#issuecomment-8102299502) with OpenAI Codex. No result on a table without answers had been looked at.
+  - A moved row kept the `Name` of the tagged whale from its old recording, in 520 to 649 of the 3,933 rows of a `family` table and 1,852 to 2,118 of `all`. So a program that groups by whale could have put it into the wrong group.
+  - The same question put to every column found two more: `Coda` kept its old number in about 970 rows of a table, and five codas on tag sw133b, which has no side marks, had got one.
+  - No time, no whale and no row of S01 changed, so [bench.txt](bench.txt) and [shape.txt](shape.txt) stay as they were. shape.py now refuses a table in which a column says something else about a tag, recording, bout or whale than the published one. It refuses the first version of the tables and accepts the new one.

@@ -86,7 +86,7 @@ def families(retag):
 
 def exchanges(found):
     """[(first start, seconds, {whale: its codas})], by tag. A pause of more than PAUSE between two starts begins a new one."""
-    out, last = defaultdict(list), None
+    out, last, marked = defaultdict(list), None, {c.tag for c in found if c.focal}
     for c in sorted(found, key=lambda c: (c.tag, c.at)):
         if last is None or c.tag != last.tag or c.at - last.at > PAUSE or c.rec and last.rec and c.rec != last.rec:
             out[c.tag].append(dict(tag=c.tag, voices=defaultdict(list), rec="", bout="", file=""))
@@ -100,7 +100,7 @@ def exchanges(found):
             x["start"] = min(c.at for c in all_)
             x["long"] = max(c.at + c.long for c in all_) - x["start"]
             for v in x["voices"].values():                         # a coda of S01 only, or one without a mark, belongs to the side of its whale
-                side = next((c.focal for c in v if c.rows.get("retag") is not None), "0")
+                side = next((c.focal for c in v if c.rows.get("retag") is not None), "0" if tag in marked else "")
                 for c in v:
                     c.focal = c.focal or (side if c.rows.get("retag") is None else "")
     return out
@@ -218,6 +218,20 @@ def derived(rows, col):
             store[key] = [i, *before]
 
 
+def numbered(rows, old, col):
+    """`Coda` counts the codas of one whale in one bout. It is counted anew where these are other codas now, or stand in another order."""
+    def runs(table):
+        out = defaultdict(list)
+        for r in table:
+            out[tuple(r[col[k]] for k in ("Tag", "Bout", "Whale"))].append(r)
+        return out
+    before = {k: [r[col["codaNUM2018"]] for r in v] for k, v in runs(old).items()}
+    for k, v in runs(rows).items():
+        if [r[col["codaNUM2018"]] for r in v] != before.get(k):
+            for n, r in enumerate(v, 1):
+                r[col["Coda"]] = str(n)
+
+
 def put(row, k, value):
     """A number in its published digits if it has not changed."""
     old = row[k]
@@ -245,13 +259,14 @@ def tables(retag, dialogues, found):
         r, y = list(rows[c.rows["retag"]]), c.place
         if c.new != c.at:
             host = first[y["tag"], y["rec"], y["bout"]]
-            for name in ("Tag", "REC", "Bout", "Unit", "UnitNum", "Date", "TagOnTime"):
+            for name in ("Tag", "REC", "Bout", "Unit", "UnitNum", "Date", "TagOnTime", "Name"):
                 r[col[name]] = host[col[name]]
             r[col["TsTo"]], r[col["Whale"]] = f"{c.new:.4f}", c.name
             r[col["Focal"]] = next((d.focal + ".0" for d in y["voices"].get(c.name, []) if d.focal), "0.0" if any(d.focal for v in y["voices"].values() for d in v) else "")
         new.append((order[r[col["Tag"]]], float(r[col["TsTo"]]), c.rows["retag"], r))
     new = [r for *_, r in sorted(new, key=lambda t: t[:3])]
     derived(new, col)
+    numbered(new, retag[1], col)
     out["retag"] = head, new
     if dialogues:
         head, rows, _ = dialogues

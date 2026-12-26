@@ -2,8 +2,9 @@
 
   python3 -I experiments/no-answer/shape.py RETAG.csv TABLES
 
-TABLES is the folder that tools/no_answer.py wrote. Checks that each table holds the same codas and that all codas of the tag wearers stand where
-they stood, then prints the mean of each world. Needs numpy and pandas.
+TABLES is the folder that tools/no_answer.py wrote. Checks that each table holds the same codas, that all codas of the tag wearers stand where
+they stood, and that each row says of its tag, recording, bout and whale what the published table says of them (the last found missing by
+@abarsegov, #3587). Then prints the mean of each world. Needs numpy and pandas.
 """
 import re
 import sys
@@ -16,6 +17,37 @@ NAMES = {"exchanges": "exchanges", "two": "with two whales or more", "median_lon
          "ends": "ends of the two longest voices apart, median s", "both": "part of the time in which both call", "other": "next coda by another whale", "over": "next coda of another whale overlaps",
          "same_type": "next coda of another whale has the same type", "pause": "from coda to coda of one whale, median s", "spread": "the same, width of the middle half, s",
          "self": "codas that overlap one of the same whale, %", "home": "moved codas within 60 s of their old time, %"}
+
+
+PLACES = ["Tag"], ["Tag", "Focal"], ["Tag", "REC"], ["Tag", "Bout"], ["Tag", "Bout", "Whale"]
+
+
+def text(path):
+    return pd.read_csv(path, dtype=str, keep_default_na=False)
+
+
+def places(old):
+    """(key, column, value for each place): every column that says something about the tag, recording, bout or whale and not about the coda."""
+    for key in PLACES:
+        one = old.groupby(key).nunique()
+        for column in one.columns[(one <= 1).all() & (old.nunique()[one.columns] > 1)]:
+            yield key, column, old.groupby(key)[column].first()
+
+
+def runs(table):
+    """The codas of each whale in each bout, and how `Coda` counts them."""
+    return {k: (list(v.codaNUM2018), list(v.Coda)) for k, v in table.groupby(["Tag", "Bout", "Whale"])}
+
+
+def misplaced(new, known, counted):
+    """The columns that say something else about a place than the published table, or two things."""
+    for key, column, value in known:
+        now = new.groupby(key)[column].agg(["nunique", "first"])
+        was = value.reindex(now.index)
+        if (now["nunique"] > 1).any() or (was.notna() & (was != now["first"])).any():
+            yield f"{column} by {', '.join(key)}"
+    if any(v[1] != [str(n + 1) for n in range(len(v[0]))] and v != counted.get(k) for k, v in runs(new).items()):
+        yield "Coda"
 
 
 def look(r):
@@ -46,10 +78,14 @@ def main():
     old = pd.read_csv(sys.argv[1])
     keys = ["codaNUM2018", "nClicks", *(c for c in old if c.startswith("ICI"))]
     kept, out = old[keys].sort_values(keys).to_numpy(), {"published": [look(old)]}
+    known, counted = list(places(text(sys.argv[1]))), runs(text(sys.argv[1]))
     for folder in sorted(Path(sys.argv[2]).iterdir()):
         new = pd.read_csv(folder / "retag.csv")
         if not np.array_equal(kept, new[keys].sort_values(keys).to_numpy(), equal_nan=True):
             sys.exit(f"{folder.name}: not the same codas")
+        wrong = list(misplaced(text(folder / "retag.csv"), known, counted))
+        if wrong:
+            sys.exit(f"{folder.name}: another value than in the published table: {'; '.join(wrong)}")
         both = new.merge(old[["codaNUM2018", "ICI1", "REC", "TsTo"]], on=["codaNUM2018", "ICI1"], suffixes=("", "_old"))
         stays = (both.REC == both.REC_old) & (abs(both.TsTo - both.TsTo_old) < 1e-6)
         if not stays[both.Focal == 1].all() or len(both) != len(old):
