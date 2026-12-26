@@ -60959,13 +60959,14 @@ python3 -I experiments/hear-who-copies/drift_check.py "$D/S429C/clall.txt"      
 
 Expected: shared blocks 14 (090a/b) and 12 (119a/b), 0 on 078a/c and 078b/c; 446 and 471 shared clicks; 0 decided; `OVERALL: insufficient`. Since 26 December 2026 the saved `output.txt` and `output-e2.txt` leave out the block rows, which locate clicks and which `score.py` prints. From `second_review.py`: 180 and 111 covered blocks before the 078c clock break, `at least 917 of 75007 = 1.22%`, and 0 of 458 blocks at 50 m or more by the chain screen. `second_review.py` takes about a minute, the others a few seconds.
 
-## Pre-coda planning latency vs. post-coda recovery period asymmetry
+## T-3593 gaps before and after a coda and its length
 
-[Summary](../theories/failed/pre-post-pause-asymmetry.md) · [plan](pre-post-pause-asymmetry/plan.md) · [report](pre-post-pause-asymmetry/report.md) · [results](pre-post-pause-asymmetry/results.json). From the repository root, with Python 3.11+ standard library only (pointing `--input-root` to the folder holding `S19A/` and `S01/`):
+[Summary](../theories/failed/pre-post-pause-asymmetry.md) · [plan](pre-post-pause-asymmetry/plan.md) · [report](pre-post-pause-asymmetry/report.md) · [results](pre-post-pause-asymmetry/results.json). From the repository root, Python 3.11 or later, standard library only. `--input-root` is the folder with `S19A/` and `S01/`:
 
 ```sh
 python3 -I experiments/pre-post-pause-asymmetry/score.py --input-root /path/to/inputs
-python3 -I experiments/pre-post-pause-asymmetry/check.py --input-root /path/to/inputs
+python3 -I experiments/pre-post-pause-asymmetry/check.py --input-root /path/to/inputs --self-test
+python3 -I experiments/pre-post-pause-asymmetry/render_report.py
 ```
 
-Verifies SHA-256 hashes of `S19A` (`17b37605…`) and `S01` (`1856c8bf…`), recomputes interior bout codas, within-`(Date, Tag)` and within-`(Date, Tag, guy_coda_type)` correlations, partial correlations, 2,000-draw date-cluster bootstrap CIs, 2,000-draw within-date time-reversal permutations, LODO, and per-whale/per-type breakdowns independently of `score.py`. Expect **PASS** and verdict `SYMMETRIC_OR_NULL`.
+`score.py` checks the SHA-256 of S19A (`17b37605…`) and of the S01 dialogues (`1856c8bf…`) and writes `results.json`. `check.py` is a second program of the same agent. It computes every value of `results.json` again and compares them all. `render_report.py` writes the report and the summary page. Expected: verdict `SYMMETRIC_OR_NULL`, `PASS: every value of results.json came out again (23 runs, ...)`, and with `--self-test` `1890 single changes were all noticed`. Each of the first two takes under a minute.
