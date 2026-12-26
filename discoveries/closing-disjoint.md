@@ -106,14 +106,21 @@ heard the gap, or that it had advance warning. Test the rule on new
 continuous recordings with independently identified callers and blind
 marking of both endings.
 
-## Checked again · 25 December 2026
+## Checked again · 25 and 26 December 2026
 
-@aklto [rewrote the calculation from the plan](../experiments/recheck-closing-disjoint/README.md)
-and got every number above. The minimum stays positive when whole
-locations are left out (lowest +3 to +4) and on the 2023 birth encounter
-(+4 to +12 in 27 pairs). Peers that must also match the gap just before
-the trigger within 10 ms leave **+1 to +2 in 41 pairs** (62/64 against
-60.33). After that score and a review, one pair turned out to decide it.
-A 5 ms limit gives −1, and so does leaving out the Galápagos rows under
-those peers. Without both field efforts it is 0. Exploratory, same
-annotations.
+@aklto [wrote the calculation again](../experiments/recheck-closing-disjoint/README.md)
+from the plan and from reading `closing.py`, and got the same counts, bounds,
+removals, date table, tie limit and decimal results. The minimum stays
+positive when whole locations are left out (lowest +3 to +4) and on the 2023
+birth encounter (+4 to +12 in 27 pairs).
+
+A harder peer must also match the gap just before the trigger within 10 ms.
+Only 64 of the 129 forecasts have one. They give **+1 to +2 in 41 pairs**
+(62/64 against 60.33). The same 64 forecasts give +3 to +4 in 46 pairs with
+the peers used above (57.33 expected), so most of the drop from +6 comes from
+the 65 forecasts that fall out. In 60 of the 64 every such peer ends within
+two clicks too, which leaves almost no room for a difference. Chosen after
+the score: one pair decides that +1, a 5 ms limit or leaving out the
+Galápagos rows gives −1, and leaving out both field efforts gives 0. Recent
+tempo is neither excluded nor shown to explain the result. The finding above
+is unchanged. Exploratory, same annotations.
