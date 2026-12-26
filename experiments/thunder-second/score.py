@@ -12,7 +12,7 @@ def flashes(t0,n,la,lo):
     a=np.concatenate(out); r=111.2*np.hypot(a[:,1]-la,(a[:,2]-lo)*np.cos(np.radians(la))); return np.c_[a[:,0]-t0,r,a[:,3]][np.argsort(a[:,0])]
 H=[]
 for f in sorted(glob.glob(hd+'/dep*__*.npz')):
-    dep,nm=os.path.basename(f)[:-4].split('__'); z=np.load(f); t0=D.datetime.strptime(nm,'%Y%m%d_%H%M%SZ').replace(tzinfo=D.timezone.utc).timestamp(); n=len(z['sperm'])*float(z['step']); a=flashes(t0,n,*P[dep]); H.append(dict(dep=dep,nm=nm,t0=t0,n=n,step=float(z['step']),c=z['clicks'],low=z['low'],mid=z['mid'],sperm=z['sperm'],fl=a))
+    dep,nm=os.path.basename(f)[:-4].split('__'); z=np.load(f); t0=D.datetime.strptime(nm,'%Y%m%d_%H%M%SZ').replace(tzinfo=D.timezone.utc).timestamp(); n=len(z['sperm'])*float(z['block'])/100; a=flashes(t0,n,*P[dep]); H.append(dict(dep=dep,nm=nm,t0=t0,n=n,step=float(z['block'])/100,c=z['clicks'],low=z['low'],mid=z['mid'],sperm=z['sperm'],fl=a))
 def times(h,lo=0,hi=NEAR,pad=60.): a=h['fl']; m=(a[:,1]>=lo)&(a[:,1]<hi)&(a[:,0]>pad)&(a[:,0]<h['n']-pad); return a[m,0]
 def count(c,t,a,b): return np.searchsorted(c,t+b)-np.searchsorted(c,t+a)
 def lev(x,step,t,a,b):

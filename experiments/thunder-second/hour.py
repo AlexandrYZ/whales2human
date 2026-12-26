@@ -1,4 +1,4 @@
-"""hour.py KEY SIZE OUT.npz: read an hour of raw sound as a stream and keep only: click times (rule of listen.py on 10-second blocks), and the level in 0.1 s steps in four bands"""
+"""hour.py KEY SIZE OUT.npz: read an hour of raw sound as a stream and keep only: click times (rule of listen.py on 10-second blocks), and the level in 0.1 s steps in four bands. 100 steps of level fill a block of 10 s; up to 26 December 2026 the step was given as 0.0998 s, which let the levels run up to 6.9 s late by the end of an hour"""
 import sys,os,subprocess,urllib.request,time,numpy as np,tempfile
 from scipy.signal import butter,sosfilt,sosfilt_zi,find_peaks
 B='https://noaa-passive-bioacoustic.storage.googleapis.com/'; FS=197368
@@ -28,7 +28,7 @@ def main(key,size,out):
                 y,Z[k]=sosfilt(s,x,zi=Z[k]); e=(y*y).reshape(-1,98).mean(1); E[k]=e; m=len(e)//201*201; L[k].append(e[:m].reshape(-1,201).mean(1).astype('f4'))
             a,h=E['sperm'],E['high']; ma,mb=np.median(a),np.median(h); q=np.convolve(a,np.ones(3)/3,'same'); i,_=find_peaks(q,height=20*ma,distance=120)
             C+=[off+j*98/FS for j in i if a[max(0,j-3):j+4].max()/ma>h[max(0,j-3):j+4].max()/mb]; off+=N/FS
-        np.savez_compressed(out,clicks=np.array(C),step=201*98/FS,block=N/FS,**{k:np.concatenate(v) for k,v in L.items()}); print(os.path.basename(out),'clicks',len(C),'sec',round(off),'fetch',round(t1-t0),'read',round(time.time()-t1),flush=True)
+        np.savez_compressed(out,clicks=np.array(C),step=N/FS/100,block=N/FS,**{k:np.concatenate(v) for k,v in L.items()}); print(os.path.basename(out),'clicks',len(C),'sec',round(off),'fetch',round(t1-t0),'read',round(time.time()-t1),flush=True)
     finally:
         if os.path.exists(path): os.remove(path)
 if __name__=='__main__': main(sys.argv[1],int(sys.argv[2]),sys.argv[3])

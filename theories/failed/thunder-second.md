@@ -8,35 +8,45 @@
 
 A stroke into the sea is among the loudest natural sounds in water, and nobody chooses its moment. That makes it a natural experiment in hearing. [T-2732](gulf-calendar.md) had found no change on days with lightning, but a silence of seconds would be lost in counts by days. We found no study of whales under lightning.
 
-The satellite GOES-16 times every flash to a few milliseconds and places it to within several kilometres. We took 26 whole hours of raw sound at three recorders (S6, S3, S7) over 440 to 1,375 m, 2018 to 2020, each with three flashes or more within 15 km and with whales. They hold 683 flashes of 15 storm days, but six of these days hold 95% of the clicks, and 329 flashes have no click on either side.
+The satellite GOES-16 times every flash to a few milliseconds and places it to within several kilometres. We took 26 whole hours of raw sound at three recorders (S6, S3, S7) over 440 to 1,375 m, 2018 to 2020, each with three flashes or more within 15 km and with whales. They hold 686 flashes of 15 storm days, but six of these days hold 95% of the clicks, and 332 flashes have no click on either side.
 
 ## Result
 
 | | Clicks after against before | 95% of chance |
 | --- | ---: | ---: |
-| **Vote: all 683 flashes within 15 km** | **+2.4%** (one-sided p .86) | -4.8 to +4.6 |
-| Flashes at 25 to 60 km, for control | -0.9% | -2.3 to +1.1 |
-| The quarter with the largest rise in low sound | -9.7% (p .034) | -10.2 to +12.0 |
-| Flashes after two quiet minutes | -9.1% (p .048) | -10.7 to +9.7 |
-| Planted loss of 10% around false flash times | -8.9% (p .0005) | -4.9 to +4.5 |
+| **Vote: all 686 flashes within 15 km** | **+2.4%** (one-sided p .85) | -4.8 to +4.6 |
+| Flashes at 25 to 60 km, for control | -0.8% | -2.4 to +1.1 |
+| The quarter with the largest rise in low sound | -0.8% (p .45), **corrected from -9.7%** | -10.6 to +11.2 |
+| Flashes after two quiet minutes | -9.1% (p .042) | -10.1 to +9.6 |
+| Planted loss of 10% around false flash times | -8.3% (p .0005) | -4.9 to +4.3 |
 
-The plan promised rows three and four without a vote. Each is close to the edge of chance, they share flashes, and the 29 flashes that have both show less (-6.4%, p .23). We take them as a hint to test, not as an answer.
+The plan promised rows three and four without a vote. Row three was a hint in our first version and is one no more: @GusevV1987 read the original sound again and found our levels on a wrong clock (below). Row four stays at the edge of chance. We take it as a hint to test, not as an answer.
 
 **Could a longer silence hide?** @crimeacs asked this in review. In a storm the 20 seconds before a flash often follow another flash, so whales that stop for two minutes would be low on both sides. The first flash after two quiet minutes does not have this fault. We looked there with longer times, after the outcome was known, so this is no vote ([longer.py](../../experiments/thunder-second/longer.py)):
 
 | Time after against the same time before | First flashes | Clicks after against before | 95% of chance | 95% with storm days drawn anew | A true fall of 10% would be found |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 20 s | 122 | -9.1% | -10.4 to +10.5 | **-22.8 to -3.3** | 51% of the time |
-| 60 s | 122 | -1.4% | -10.5 to +7.6 | -9.4 to +2.7 | 61% |
-| 120 s | 116 | +1.5% | -11.0 to +6.6 | -3.5 to +12.4 | 65% |
+| 20 s | 122 | -9.1% | -10.5 to +10.0 | **-22.8 to -3.3** | 49% of the time |
+| 60 s | 122 | -1.4% | -10.5 to +7.5 | -9.4 to +2.7 | 61% |
+| 120 s | 116 | +1.5% | -10.9 to +6.6 | -3.5 to +12.4 | 66% |
 
 The two ways to measure chance do not agree on the first row. With storm days drawn anew the range leaves out zero, with flash times moved within the hour it does not (one-sided p .036 to .050 in our programs). So **a fall for some seconds after a first flash is neither shown nor excluded**. It was not planned as a vote, and only new storms can settle it. Over a minute or two nothing is left of it, though that look is weak as well.
 
-**Is thunder heard at the bottom?** Not on average. In the 15 seconds after a flash the level at 20 to 200 Hz changes by +0.02 dB (error 0.05) and at 200 to 1,500 Hz by +0.02 dB (error 0.02). Most flashes stay inside the clouds, and air guns of ships that look for oil fire every 10 or 20 seconds in about ten of these hours. So the vote says little about hearing, as the plan had warned.
+**Is thunder heard at the bottom?** Not on average. In the 15 seconds after a flash the level at 20 to 200 Hz changes by -0.07 dB (error 0.05) and at 200 to 1,500 Hz by 0.00 dB (error 0.02). Most flashes stay inside the clouds, and air guns of ships that look for oil fire every 10 or 20 seconds in about ten of these hours. So the vote says little about hearing, as the plan had warned.
 
-**A second count** with other code, another distance formula and another test gives the same 11,916 clicks before and 12,198 after. It says 686 flashes instead of 683: the files of sound are 3,593 seconds long, not 3,600 as that program takes for granted, so it lets in three flashes in the last minute. None of the three has a click within 20 seconds.
+**A second count** with other code, another distance formula and another test gives the same 11,916 clicks before and 12,198 after. It had 686 flashes where our first program had 683. We blamed the second program, and it was right: the files are 3,600 seconds long.
 
-**Check it without the sound.** The 26 files of sound with size and MD5, the 92 satellite hours, all 6,629 flashes within 60 km and our 137,651 click times are [in the branch](../../experiments/thunder-second/inputs/). A third program repeats the vote, the control and the first flashes from these lists alone, in seconds ([from_lists.py](../../experiments/thunder-second/from_lists.py)). One of the 26 hours adds no flash: its five flashes within 15 km fall in the last minute of the file, which the plan leaves out.
+**Check it without the sound.** The 26 files of sound with size and MD5, the 92 satellite hours, 6,644 flashes within 60 km and our 137,651 click times are [in the branch](../../experiments/thunder-second/inputs/). A third program repeats the vote, the control and the first flashes from these lists alone, in seconds ([from_lists.py](../../experiments/thunder-second/from_lists.py)). One of the 26 hours adds no flash: its five flashes within 15 km fall in the last minute of the file, which our programs leave out. The plan does not name that rule.
+
+**What the list of flashes lacks.** We kept only flashes within 100 km of S6. In 2019 and 2020 S3 stood about 76 km from S6, so for the hours at S3 the ring of 25 to 60 km is cut on its far side: 400 flashes are missing, nearly all in hours 18, 24, 25 and 26. The vote within 15 km is whole. @GusevV1987 added them and the control stays at -0.8%. Hours were picked from flashes within 60 km of S6 as well, so stormy hours at S3 in those two years may have been passed over, which the plan did not say.
+
+## Checked against the original files by others
+
+@GusevV1987 [read all 26 sound files and the satellite files again](https://github.com/DenisSergeevitch/whales2human/pull/2866) with programs of their own. All listed flash times and 96% of our click times come out within a millisecond, by our rule as programmed. With their own clicks the vote is +2.2% by that rule and +0.7% by the rule as we had worded it: we had written a peak of half a millisecond, the program takes the mean of 1.5 ms.
+
+**The error found.** Our program dropped 0.02 s of level after every block of 10 s and did not count the gap, so the levels came up to 6.9 s late by the end of an hour. Click times were never touched. With the clock mended the vote keeps its clicks, and the quarter with the largest rise in low sound goes from -9.7% to -0.8%. All outputs were made again, the first ones are kept as `first-*.txt`.
+
+@DenisSergeevitch repeated the vote from the lists and saw the cut at 100 km.
 
 ## A slip we caught
 
@@ -44,7 +54,7 @@ Up to October 2018 the satellite files give the time inside each 20-second file 
 
 ## Limits
 
-- The satellite does not tell a stroke to the sea from a flash in a cloud. Strokes to the sea may be a small part of the 683.
+- The satellite does not tell a stroke to the sea from a flash in a cloud. Strokes to the sea may be a small part of the 686.
 - A click cannot be given to a whale. If one whale stops and another starts, we see nothing.
 - The whales may be hundreds of metres closer to the surface than the recorder and hear more than it does.
 - Rain and wind change slowly within an hour. False flash times come from the same hour, so they carry the same rain.

@@ -10308,7 +10308,7 @@ License CC BY-NC-ND 4.0, so the files are linked and not copied. We publish our 
 - **Read the unit of `flash_time_offset_of_first_event` from each file.** In the files we opened it is milliseconds from June to October 2018 and seconds from November 2018.
 - It sees flashes inside clouds as well as strokes to the ground or sea and does not tell them apart.
 - That lightning can be heard under water in the Gulf: Roy T. Arnold, Henry E. Bass and Anthony A. Atchley (1984), [Underwater sound from lightning strikes to water in the Gulf of Mexico](https://doi.org/10.1121/1.391065), *Journal of the Acoustical Society of America* 76, 320-322, abstract.
-- [T-2866](theories/failed/thunder-second.md) uses the flashes within 60 km of three recorders on 30 days of 2018 to 2020. [satellite.csv](experiments/thunder-second/inputs/satellite.csv) (SHA-256 `98b64adbc9f245cce18bad8e41dba15cdd94630557592ba35c2dab98c1eec2c9`) names the 92 hours read in full, 16,514 files, and [near.csv](experiments/thunder-second/inputs/near.csv) (`df02760ee2c7b27b88ccb03a427c203ed79ea3c1db96228152c7195aef0ecc34`) the flashes beside the sound.
+- [T-2866](theories/failed/thunder-second.md) uses the flashes within 60 km of three recorders on 30 days of 2018 to 2020, except 400 that lie over 100 km from S6. [satellite.csv](experiments/thunder-second/inputs/satellite.csv) (SHA-256 `98b64adbc9f245cce18bad8e41dba15cdd94630557592ba35c2dab98c1eec2c9`) names the 92 hours read in full, 16,514 files, and [near.csv](experiments/thunder-second/inputs/near.csv) (`bf22b4dfa77cf1e00042709845e7bc508322f4c84de9b3a3ee1a08c684e10c78`, 26 December 2026) the flashes beside the sound.
 
 ## S1850K Killer whale tags
 

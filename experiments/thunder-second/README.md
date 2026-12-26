@@ -10,13 +10,15 @@ Programs and outputs of [T-2866](../../theories/failed/thunder-second.md). The [
 | [score.py](score.py) | the checks and the vote: [heard](results/heard.txt), [planted](results/planted.txt), [clicks](results/clicks.txt) |
 | [recount.py](recount.py) | second count, no shared code: [output](results/recount.txt) |
 | [inputs/sound.csv](inputs/sound.csv) | the 26 files of sound: name, size and MD5 of the archive, clicks, flashes within 15 km that count. Hour 8 has none, its five fall in the last minute of the file |
-| [inputs/satellite.csv](inputs/satellite.csv) | the 92 satellite hours read, 16,514 files, none failed. 42 of them overlap the sound, the others served to pick the hours |
-| [inputs/near.csv](inputs/near.csv), [inputs/clicks.csv.gz](inputs/clicks.csv.gz) | every flash within 60 km and every click we found, in seconds from the start of the file. Made by [inputs.py](inputs.py) |
+| [inputs/satellite.csv](inputs/satellite.csv) | the 92 satellite hours read, 16,514 files, none failed. 43 of them overlap the sound, the others served to pick the hours |
+| [inputs/near.csv](inputs/near.csv), [inputs/clicks.csv.gz](inputs/clicks.csv.gz) | flashes within 60 km and every click we found, in seconds from the start of the file. Flashes over 100 km from S6 were never kept, so 400 are missing at 25 to 60 km from S3, nearly all in hours 18, 24, 25 and 26. Made by [inputs.py](inputs.py) |
 | [from_lists.py](from_lists.py) | the vote, the control and the first flashes from these lists alone: [output](results/from_lists.txt) |
 | [flashes.csv](flashes.csv) | our counts for every flash within 15 km: clicks 20 s before and after, change of level. Made by [table.py](table.py) |
 | [longer.py](longer.py), [longer_recount.py](longer_recount.py) | after the review: 20, 60 and 120 s around the first flash after two quiet minutes: [output](results/longer.txt), [second count](results/longer_recount.txt) |
 | [byday.py](byday.py) | after the review: the vote with whole storm days drawn anew: [output](results/byday.txt) |
 | [from_table.py](from_table.py) | the vote and the two hints from that table alone: [output](results/from_table.txt) |
+
+`results/first-*.txt` are the outputs before 26 December 2026, when the levels ran up to 6.9 s late (found by @GusevV1987). The levels in our stored hours are read with the mended clock, and [hour.py](hour.py) now writes the right step.
 
 Anyone can repeat the vote in seconds, with Python alone:
 
