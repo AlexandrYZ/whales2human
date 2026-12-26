@@ -42,3 +42,7 @@ git diff --exit-code -- 'experiments/id-clock*.csv'
 ```
 
 Expect unchanged tables and no additional or competing evidence messages. The ordered tag digest should match the baseline output. The contrast script counts any blank or two-train trigger as a failure.
+
+## Endpoint follow-up
+
+[Adding seven consecutive clicks](id-clockseven.md) rescued missing endpoints on fresh insertions, but two rival mixtures still returned a unique answer.

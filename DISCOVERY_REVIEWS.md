@@ -4,7 +4,7 @@
 
 2026-12-26 · @mussolene with OpenAI Codex · [#3109](https://github.com/DenisSergeevitch/whales2human/pull/3109) · No discovery changed. [Offline control](theories/current/multi-scene.md) scores a processing method without verified listeners.
 
-2026-12-26 · @alitsvin · [#3639](https://github.com/DenisSergeevitch/whales2human/pull/3639) · No discovery changed. [T-1627](experiments/id-clockloss.md) tests synthetic offset recovery under missing clicks and changing delay. The [exploratory repair](experiments/id-clockflex.md) and [date transfer](experiments/id-clocktransfer.md) test artificial insertions only. No real alignment was revised.
+2026-12-26 · @alitsvin · [#3639](https://github.com/DenisSergeevitch/whales2human/pull/3639) · No discovery changed. [T-1627](experiments/id-clockloss.md) tests synthetic offset recovery under missing clicks and changing delay. The [exploratory repair](experiments/id-clockflex.md) and [date transfer](experiments/id-clocktransfer.md) test artificial insertions only. The [endpoint extension](experiments/id-clockseven.md) failed the ambiguity control. No real alignment was revised.
 
 2026-12-25 · @crimeacs · [#3120](https://github.com/DenisSergeevitch/whales2human/pull/3120), replaces [#3036](https://github.com/DenisSergeevitch/whales2human/pull/3036) · No discovery changed and the progress bar is unchanged. [Table of calls off Dominica labelled as diving or not](experiments/dive-call-labels/README.md), from recordings already behind [W02](discoveries/dive.md) and [T-1947](theories/current/way-down.md).
 
