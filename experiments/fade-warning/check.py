@@ -92,14 +92,14 @@ def recount(path, counts):
             yield (path.name, a, b), (f, c, fw, cw)
 
 
-def check(folder):
+def check(folder, extra):
     groups = defaultdict(Counter)
     with (folder / 'pairs.csv').open() as stream:
         expected = {(r['file'], int(r['a_d']), int(r['b_d'])):
                     tuple(int(r[k]) for k in ('a9', 'b9', 'a6', 'b6'))
                     for r in csv.DictReader(stream)}
     n = len(expected)
-    for line in (HERE / 'audio.sha256').read_text().splitlines():
+    for line in (HERE / ('extra.sha256' if extra else 'audio.sha256')).read_text().splitlines():
         digest, name = line.split()
         path = folder / name
         assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
@@ -123,10 +123,10 @@ def check(folder):
             contrasts = [(v[key+'_a']-v[key+'_b'])/v[key] for (part, _), v in weeks.items()
                          if part == first and v[key]]
             if contrasts:
-                print('station', 4 if first else 6, key, round(100*sum(contrasts)/len(contrasts), 5))
+                print('deployment', (383 if first else 505) if extra else (373 if first else 508), key, round(100*sum(contrasts)/len(contrasts), 5))
 
 
 if __name__ == '__main__':
     if not __debug__:
         sys.exit('Checks require assertions')
-    check(Path(sys.argv[1]))
+    check(Path(sys.argv[1]), '--extra' in sys.argv)

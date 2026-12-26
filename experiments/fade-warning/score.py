@@ -137,11 +137,11 @@ def summarize(days):
     return enough, above and decision['tight'], below
 
 
-def run(folder):
-    with (HERE / 'inputs.csv').open() as f:
+def run(folder, extra):
+    with (HERE / ('extra.csv' if extra else 'inputs.csv')).open() as f:
         names = [row['file'] for row in csv.DictReader(f)]
-    manifest = [line.split() for line in (HERE / 'audio.sha256').read_text().splitlines()]
-    if names != [name for _, name in manifest] or len(set(names)) != 640:
+    manifest = [line.split() for line in (HERE / ('extra.sha256' if extra else 'audio.sha256')).read_text().splitlines()]
+    if names != [name for _, name in manifest] or len(set(names)) != (2048 if extra else 640):
         raise ValueError('Input list mismatch')
     days, cases, seen = {}, [], set()
     for digest, name in manifest:
@@ -173,12 +173,17 @@ def run(folder):
 
 
 if __name__ == '__main__':
-    dates = run(Path(sys.argv[1])) if len(sys.argv) > 1 else None
+    extra = '--extra' in sys.argv
+    inputs = [arg for arg in sys.argv[1:] if arg != '--extra']
+    dates = run(Path(inputs[0]), extra) if inputs else None
     if dates is None:
-        with (HERE / 'dates.csv').open() as f:
+        with (HERE / ('winter.csv' if extra else 'dates.csv')).open() as f:
             dates = [{k: v if k in ('day', 'week') else int(v) for k, v in row.items()}
                      for row in csv.DictReader(f)]
-    scores = [summarize(dates[:80]), summarize(dates[80:])]
+    split = 128 if extra else 80
+    if len(dates) != 2*split or any(d['files'] != (8 if extra else 4) for d in dates):
+        raise ValueError('Bad split')
+    scores = [summarize(dates[:split]), summarize(dates[split:])]
     verdict = 'inconclusive'
     if all(r[0] for r in scores):
         if all(r[1] for r in scores):
