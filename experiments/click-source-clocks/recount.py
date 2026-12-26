@@ -8,7 +8,7 @@ import csv
 import sys
 from bisect import bisect_left
 from collections import Counter, defaultdict
-from itertools import accumulate, combinations, groupby
+from itertools import accumulate, combinations, groupby, pairwise
 from pathlib import Path
 from statistics import median
 
@@ -171,7 +171,7 @@ def choose(root, marks):
     return full, masked, long
 
 
-def time_model(left, right):
+def selected(left, right):
     # All candidates within 4 ms must agree on their first three and
     # all seven gaps to within a single cell each (5 ms per bin).
     def cell(w):
@@ -198,13 +198,16 @@ def time_model(left, right):
                 picked.append((median(a), d))
                 blocked.update(batch)
     if not picked:
-        return None
+        return []
     starts = sorted({d for _, d in picked})
     lo = max(starts, key=lambda x: sum(x <= d <= x + 1 + SMALL for _, d in picked))
+    return [(t, d) for t, d in picked if lo <= d <= lo + 1 + SMALL]
+
+
+def time_model(points, origin=0):
     bins = defaultdict(list)
-    for a, d in picked:
-        if lo <= d <= lo + 1 + SMALL:
-            bins[int(a / 300)].append((a, d))
+    for a, d in points:
+        bins[(a - origin) // 300].append((a, d))
     if len(bins) < 2:
         return None
     first, last = [list(map(median, zip(*bins[t]))) for t in (min(bins), max(bins))]
@@ -214,12 +217,40 @@ def time_model(left, right):
     return None
 
 
+def stresses(points, timed):
+    dividers = sorted({0, 300, *(t % 300 for t, _ in points)})
+    partitions = {}
+    for left, right in pairwise(dividers):
+        x = (left + right) / 2
+        labels = [int((t - x) // 300) for t, _ in points]
+        partitions[tuple(v - labels[0] for v in labels)] = time_model(points, x)
+    episodes = []
+    for item in points:
+        if not episodes or item[0] - episodes[-1][-1][0] > 60 + SMALL:
+            episodes.append([])
+        episodes[-1].append(item)
+    dropped = [time_model([w for w in points if w not in g]) for g in episodes]
+    for name, runs in [("phases", list(partitions.values())), ("deletions", dropped)]:
+        valid = [x for x in runs if x]
+        if not valid:
+            print(name, 0, len(runs))
+            continue
+        worst = [max(abs(d - c - m * t) for _, _, c, m in valid) for t, d in timed]
+        print(
+            name,
+            len(valid),
+            len(runs),
+            *(sum(v <= z + SMALL for v in worst) for z in (0.01, 0.1)),
+            f"max_ms={max(worst) * 1000:.3f}",
+        )
+
+
 def test_clocks(starts, used, reference, full, masked):
     print("All sequence matches from independent duration bins")
     for a, b in combinations(sorted(LIMIT), 2):
         if a[:3] != b[:3]:
             continue
-        model = time_model(full[a], full[b])
+        model = time_model(selected(full[a], full[b]))
         if model is not None:
             _, _, intercept, slope = model
             choices = [
@@ -241,15 +272,18 @@ def test_clocks(starts, used, reference, full, masked):
                 "extra",
                 sorted(links - ref),
             )
-        model = time_model(masked[a], masked[b])
+        points = selected(masked[a], masked[b])
+        model = time_model(points)
         if model is None:
             print(a, b, "no masked line")
             continue
         first, last, offset, slope = model
         cases = []
+        timed = []
         for x, y, side in used[a, b]:
             t = elapsed(a, median(x))
             d = median(elapsed(a, u) - elapsed(b, v) for u, v in zip(x, y))
+            timed.append((t, d))
             cases.append((d - (offset + slope * t), first - SMALL <= t <= last + SMALL, side))
         d = [abs(x) for x, _, _ in cases]
         print(
@@ -268,6 +302,16 @@ def test_clocks(starts, used, reference, full, masked):
             ]
             counts.append(f"{sum(z)}/{len(z)}")
         print("  earlier wins", *counts)
+        stresses(points, timed)
+        possible = [(d - 0.010, d + 0.010) for d, _, _ in cases]
+        low = max(q[0] for q in possible)
+        high = min(q[1] for q in possible)
+        if low <= high:
+            print(
+                f"equivalent_ms {low * 1000:+.4f} {high * 1000:+.4f}",
+                "forced",
+                sum(not low <= v <= high for v, _, k in cases if k is not None),
+            )
 
 
 def learn(x, blocks):

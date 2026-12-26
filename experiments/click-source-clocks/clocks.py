@@ -35,15 +35,21 @@ def anchors(a, b, decoy=False):
     return len(i), np.array(xy).reshape(-1, 2)
 
 
-def cluster(xy):
+def winning(xy):
     if not len(xy):
-        return 0, np.empty((0, 2))
+        return np.empty((0, 2))
     d = xy[:, 1]
     starts = np.unique(d)
     s = np.sort(d)
     counts = np.searchsorted(s, starts + 1 + EPS, side="right") - np.searchsorted(s, starts)
     lo = starts[np.argmax(counts)]
-    sel = xy[(d >= lo) & (d <= lo + 1 + EPS)]
+    return xy[(d >= lo) & (d <= lo + 1 + EPS)]
+
+
+def cluster(xy):
+    sel = winning(xy)
+    if not len(sel):
+        return 0, sel
     bins = sel[:, 0] // 300
     med = np.array([np.median(sel[bins == k], axis=0) for k in np.unique(bins)])
     return len(sel), med
