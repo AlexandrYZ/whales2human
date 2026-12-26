@@ -4869,6 +4869,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1066 · Body pitch and spectral category](spectrum-posture.md)
 
+[T-2160 · Transferring waveform matching to synchronous stereo](id-phasetransfer.md)
+
 [T-1615 · Single receiving channel without supplied marks](id-crossmono.md)
 
 [T-2133 · Photographic coverage and availability of names](id-labelselection.md)
