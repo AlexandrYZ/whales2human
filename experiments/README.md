@@ -54031,6 +54031,18 @@ Cross-ocean follow-up to [T-1427](../theories/current/weber.md) and [T-1843](../
 - Scoring script: [experiments/weber-mediterranean/score.py](weber-mediterranean/score.py)
 - Independent verifier: [experiments/weber-mediterranean/check.py](weber-mediterranean/check.py)
 - Report: [theories/current/weber-mediterranean.md](../theories/current/weber-mediterranean.md)
+
+## Mediterranean timing score under bounded rounding
+
+[T-2124 · Rounding audit](../theories/current/weber-mediterranean.md#millisecond-timestamp-error-bounds) · [Plan](recheck-weber-timestamp-bounds/plan.md) · [Bounds and corner checks](recheck-weber-timestamp-bounds/results.json).
+
+Supply the pinned S782M analyzed-coda CSV separately. The replay and verifier use Python 3.11+ and its standard library.
+
+    python -I experiments/recheck-weber-timestamp-bounds/score.py /path/to/S782M.csv
+    python -I experiments/recheck-weber-timestamp-bounds/check.py /path/to/S782M.csv
+
+Expect 8,460 gaps across 77 reused dates, a zero-error fixed-percent minus fixed-ms score of +0.34815 nats/gap and a 1 ms timestamp enclosure of [−0.099699, +0.959123]. The independent check recounts 56 panels and the corner cases where a sign remains uncertified.
+
 ## Heading dwell during an ongoing turn
 
 [T01 · Results](../theories/current/heading-dwell.md) · [#2274](https://github.com/DenisSergeevitch/whales2human/pull/2274) · [Frozen plan](heading-dwell/plan.md).

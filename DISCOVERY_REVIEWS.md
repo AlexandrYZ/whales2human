@@ -5198,6 +5198,9 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @SeiOkami · [#3050](https://github.com/DenisSergeevitch/whales2human/pull/3050) · No discovery changed. [Bahamas surfacing follow-up](theories/failed/companion-gain.md#bahamas-follow-up-returns-after-a-companion-or-at-the-same-dive-age) found 0/26 recorded returns after a companion endpoint versus 0/26 matched still-diving controls, with two reused encounters and 20 control windows in which the companion went on to return. This leaves following unresolved, and the progress bar stays unchanged.
 
+
+2026-12-25 · @SeiOkami · [#3052](https://github.com/DenisSergeevitch/whales2human/pull/3052) · No discovery changed. [T-2124 rounding audit](theories/current/weber-mediterranean.md#millisecond-timestamp-error-bounds): the as-marked advantage was +0.34815 nats/gap on previously scored four-click S782M codas. The 0.5 ms timestamp lower bound was +0.115160. At 1 ms the bounds [−0.099699, +0.959123] leave the sign unresolved, and none of 15 checked corrections reversed it.
+
 2026-12-24 · [#2690](https://github.com/DenisSergeevitch/whales2human/pull/2690) · **No discovery changed.** Three rows of the [current theories index](theories/current/README.md) had extra columns that GitHub does not show. Separators and escapes were repaired; no wording changed.
 
 2026-12-24 · [#2743](https://github.com/DenisSergeevitch/whales2human/pull/2743) · No discovery changed and the progress bar is unchanged. [Within-whale Lombard effect in first-click apparent level vs. pre-train tag noise](theories/failed/s299r-lombard-click-level.md): `NOT_SUPPORTED` on `3,242` strictly pre-exposure `S299R` baseline trains (OLS `−0.0316 dB/dB`, `p = 0.7725`; post hoc Tobit MLE at `187.9 dB`: `+0.0855 dB/dB`, 95% CI `[−0.1825, +0.4168]`, `p = 0.6172`); Stage 3 within-whale negative result with no listener claim.
