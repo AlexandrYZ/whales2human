@@ -6,6 +6,7 @@
   ticks.py measure SET CLICKS OUT SOUND pulses, beat, half beats and copies of every train, OUT/SET-measured.csv
   ticks.py power OUT                    what the test can find, from the controls alone
   ticks.py score OUT                    the planned score
+  ticks.py tables OUT                   when and from where all slow trains came, against the usual ones
 
 SET: north (Northeast Channel, development), pilot (days with pilot whales, control), sperm (days with sperm whales, control), virginia (the test),
 listed (slow trains in the recordings that T-3642 listed, told beside the test)."""
@@ -375,6 +376,22 @@ def score(out):
         false = np.linspace(0, 1, 201); hold = [f for f in false if b > f and (ci[0] - f) / (b - f) > 0.5]; print(f"the slow trains stay above half up to a false rate of {max(hold):.0%}" if hold else "no false rate puts them above half")
 
 
+def tables_(out):
+    """Told beside the score, from the click tables only"""
+    rows = read(pathlib.Path(out) / "virginia-all.csv"); slow = [r for r in rows if SLOW[0] <= r["interval"] < SLOW[1]]; usual = [r for r in rows if USUAL[0] <= r["interval"] <= USUAL[1]]
+    share = lambda x, f, keys: " ".join(f"{k}:{n / len(x):.0%}" for k in keys for n in [sum(f(r) == k for r in x)])
+    for rec in SETS["virginia"]:
+        for name, x in (("slow", [r for r in slow if r["recorder"] == rec]), ("usual", [r for r in usual if r["recorder"] == rec])):
+            q = lambda k: "/".join(f"{v:.1f}" for v in np.percentile([r[k] for r in x], (10, 50, 90))); days = collections.Counter(r["recording"][:8] for r in x)
+            print(f"{rec} {name}: {len(x)} trains, {len(days)} days, most on one day {max(days.values())}\n  month  " + share(x, lambda r: r["recording"][:6], sorted({r["recording"][:6] for r in rows if r["recorder"] == rec})) + "\n  hour   " + share(x, lambda r: int(r["recording"][9:11]) // 3 * 3, range(0, 24, 3)) +
+                  "\n  minute " + share(x, lambda r: int(r["recording"][11:13]) // 20 * 20, (0, 20, 40)) + "\n  from   " + share(x, lambda r: int(r["bearing"] % 360 // 45 * 45), range(0, 360, 45)) + f"\n  height {q('height')}  loud {q('loud')} dB  kHz {q('khz')}  uneven {q('uneven')}%  clicks {q('clicks')}  half minutes {np.mean([r['last'] - r['first'] + 1 for r in x]):.1f}")
+    by = collections.defaultdict(list)
+    for r in usual: by[r["recorder"], r["recording"]].append(r["bearing"])
+    with_usual = [r for r in slow if by[r["recorder"], r["recording"]]]; near = lambda way: np.mean([any(abs(turn(b, r["bearing"] + way)) <= 8 for b in by[r["recorder"], r["recording"]]) for r in with_usual])
+    print(f"a usual train in the same recording: {len(with_usual)} of {len(slow)} slow trains. From within 8 degrees: {near(0):.1%}, from as near to a direction 90, 180, 270 degrees away: " + ", ".join(f"{near(w):.1%}" for w in (90, 180, 270)))
+    two = collections.Counter((r["recorder"], r["recording"]) for r in slow); print("slow trains in one recording:", dict(sorted(collections.Counter(two.values()).items())))
+
+
 def power(out):
     """Trains are drawn from the controls: sperm whales from the slow trains of the Northeast Channel, others from the days of pilot whales"""
     out = pathlib.Path(out); north = read(out / "north-measured.csv"); s = [r["clear"] for r in north if r["role"] == "slow"]; u = [r["clear"] for r in north if r["role"] == "usual"]; other = read(out / "pilot-measured.csv"); o = [r["clear"] for r in other]; rng = np.random.default_rng(7)
@@ -389,6 +406,6 @@ def power(out):
 
 
 if __name__ == "__main__":
-    a = sys.argv[1:]; steps_ = dict(pick=(pick, 4), sound=(sound, 4), measure=(measure, 5), power=(power, 2), score=(score, 2))
+    a = sys.argv[1:]; steps_ = dict(pick=(pick, 4), sound=(sound, 4), measure=(measure, 5), power=(power, 2), score=(score, 2), tables=(tables_, 2))
     if not a or a[0] not in steps_ or len(a) != steps_[a[0]][1]: sys.exit(__doc__)
     steps_[a[0]][0](*a[1:])

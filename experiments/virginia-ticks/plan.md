@@ -106,3 +106,27 @@ All of them would need some 33 GB of sound, and many trains of one day add littl
 - **The test uses 80 days drawn at random with a train of 1.5 to 2.0 s, and one such train a day, drawn at random** (seed 1). Trains above 2.0 s: 40 days, one a day, as before without a vote. Usual trains are matched as planned. The verdict rule stays. With 80 trains of 80 days the test is at least as good as the line "80" in [`controls.txt`](results/controls.txt): "sperm whales" in 92% of draws if all are, "somebody else" in 100% if none is.
 - **Told beside it: every slow train in the 40 recordings that T-3642 listed** ([`listed.csv`](listed.csv)), because the question began with them. Share with clear pulses, machines, lost clicks. No verdict.
 - **Told beside it, from the click tables of all 790 slow and all usual trains:** hour, month, direction, angle above the horizon, loudness, unevenness, and how often a usual train comes from the direction of a slow one (within 8°) in the same recording. A fixed direction would speak for something moored, one minute or hour for a timer.
+
+## Amendment 2, 27 December 2026, after the tables and before opening any sound
+
+**Seen** ([`tables.txt`](results/tables.txt)): the slow trains are another population than the usual ones.
+
+| | Slow, 788 trains | Usual, 2,891 trains |
+| --- | --- | --- |
+| Months | May to July in the first year, March to June in the second, mostly May | February to May |
+| Hour (UTC, local time is 4 to 5 h less) | 93% from 0 to 12, 3% from 12 to 21 | all day |
+| Angle | 10° below the horizon in the middle, 80% from 4 to 15° below | around the horizon |
+| Centre of the spectrum, middle 80% | 2.4 to 2.7 kHz | 3.1 to 4.6 kHz |
+| Directions | many | many |
+
+**A new explanation, thought of after seeing this: an animal that sits on or near the sea floor close to the recorder and calls at night in spring and early summer.** The planned score stays as it is and runs once. Two tests are added. Their predictions are written before they are run.
+
+**A. Does the caller stay where it is?** Recordings come about 20 minutes apart. For each train with another train of its kind in a later recording that starts 15 to 70 minutes after, we ask whether one of those comes from within 5° of the same direction. By chance: the same question with the later trains taken from the other days of the recorder within 15 days, at most 70 minutes away in clock time, averaged over those days. *Stay* is the share less chance. Days are drawn whole, 4,000 times (seed 4).
+
+- **It sits still** if the 95% interval of *stay* for slow trains lies above 0.25 and that of the difference to usual trains above 0.
+- **It moves like the whales** if the interval of the difference to usual trains holds 0 and *stay* is not above 0.25. Otherwise: open.
+- A distant whale also changes its direction slowly, so the usual trains are the measure, not zero.
+
+**B. Is it close and on the floor?** Then each click comes back from the surface after nearly twice the depth: about 0.28 s at 212 m and 0.34 s at 257 m, less when the caller is further away. For a caller at the floor at distance R the delay is (√(4H² + R²) − R) / c. For a whale some kilometres away it is far shorter. We search for this echo by adding up the match of each click with the sound after it. The limits of this search are chosen on the trains that T-3642 listed, on days not drawn for the test, and are written here before the drawn trains are searched.
+
+**What we would then say.** Not a species. Clear pulses rare, sitting still and an echo from right above together would say "an animal or a thing on the sea floor near the recorder, not a sperm whale". One of them alone would not.
