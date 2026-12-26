@@ -124,3 +124,18 @@ Count scores in blocks with both outcomes. A loss at least as
 large as either control blocks interpreting the original gain
 as evidence that precise shared timing is needed. No new test
 set or adjustment of the original forecasts.
+
+## 2026-12-26 · Can elapsed time alone account for the pair gain?
+
+Saw loss 0.20640 for a fixed chance of alternation, 0.22057 with
+within-bout shifts. A stronger rival uses A's elapsed time at B,
+without adapting the period to recent local calls. Take the median
+of the 498 forecast-specific shared pair periods at the scored
+March 2 S19A openings. Use that single period for both roles in
+the same 0.35 race on all 188 outside pairs. Repeat on the same
+83 disjoint cases without recomputing the reference. Report
+group losses and delete each outside group in turn for both this
+and the fixed alternation rival. If the locally updated forecast
+does not beat this constant period on average and after every
+omission, do not claim a robust need for local period estimates.
+This post-score diagnostic adds no independent confirmation.

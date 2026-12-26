@@ -99,7 +99,36 @@ def fmt(values):
     return ' '.join(f'{v:.7f}' for v in values)
 
 
+def challenge(blocks):
+    # A full rotation average pairs each prediction with every outcome once.
+    ref = [(p, y) for key, rows in blocks.items() if key[0] == '061b'
+           for _, p, y in rows]
+    rate = mean(y for _, y in ref)
+    print('reference rate', sum(y for _, y in ref), len(ref), rate)
+    for disjoint in (False, True):
+        scores = defaultdict(list)
+        mixed = Counter()
+        for (tag, _, _), cases in blocks.items():
+            if tag in ('061b', '091b'):
+                continue
+            group = 'May' if tag in ('133a', '134a') else tag
+            rows = [(p, y) for keep, p, y in cases if keep or not disjoint]
+            if not rows:
+                continue
+            base = mean(y for _, y in rows)
+            if 0 < base < 1:
+                mixed[group] += len(rows)
+            for p, y in rows:
+                scores[group].append(((p-y)**2, (rate-y)**2, p*p-2*p*base+base))
+        means = []
+        for g, rows in sorted(scores.items()):
+            means.append(list(map(mean, zip(*rows))))
+            print('rivals', disjoint, g, len(rows), mixed[g], fmt(means[-1]))
+        print('rivals', disjoint, 'overall', sum(mixed.values()), fmt(map(mean, zip(*means))))
+
+
 def run(groups, source):
+    blocks = defaultdict(list)
     flow = defaultdict(Counter)
     repeats = defaultdict(list)
     losses = defaultdict(list)
@@ -125,6 +154,8 @@ def run(groups, source):
                         print('order', source, key, seq[j-2][1], order, fmt(values))
                 if source == 'S01':
                     continue
+                # Recompute features after deleting all strictly later marks.
+                assert list(openings(seq[:j+1], k))[-1] == (j, roles, ages, histories)
                 predictions = forecast(ages, histories)
                 if not future or future[0][0]-now > 10:
                     counts['unobserved', k] += 1
@@ -138,9 +169,13 @@ def run(groups, source):
                 if keep:
                     free = j+2
                 group = 'May' if tag in ('133a', '134a') else tag
+                if k == 2:
+                    blocks[key].append((keep, predictions[1], outcome))
                 loss = [(p-outcome)**2 for p in predictions]
                 losses[k, group].append((keep, loss))
                 print('next', k, tag, line, target, outcome, fmt(predictions), keep)
+    if blocks:
+        challenge(blocks)
     for tag in sorted(flow):
         print('flow', source, tag, dict(flow[tag]))
         print('conditional', source, tag, len(repeats[tag]), fmt(map(sum, zip(*repeats[tag]))))
