@@ -5145,6 +5145,9 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @SeiOkami · [#3029](https://github.com/DenisSergeevitch/whales2human/pull/3029) · No discovery changed and the progress bar is unchanged. [Ordered arrival matching](theories/current/pulse-after-arrival-order.md) recovered 80/80 and 8/8 spent cross-array choices vs 68/80 and 8/8 by median gap. Pulse spacing broke no ties. This checks matched detections on an already screened roster.
 
+
+2026-12-25 · @SeiOkami · [#3030](https://github.com/DenisSergeevitch/whales2human/pull/3030) · No discovery changed. The [T-2736 recording-matched follow-up](experiments/recheck-returning-caller-recordings/README.md) finds +.27434 own-versus-swapped advantage on 22 reused comparisons against +.28993 on the same full days after reconciling type names. Only three case margins change, all in one unit. The frozen +.22577 was affected by literal type matching, and the progress bar is unchanged.
+
 2026-12-24 · [#2690](https://github.com/DenisSergeevitch/whales2human/pull/2690) · **No discovery changed.** Three rows of the [current theories index](theories/current/README.md) had extra columns that GitHub does not show. Separators and escapes were repaired; no wording changed.
 
 2026-12-24 · [#2743](https://github.com/DenisSergeevitch/whales2human/pull/2743) · No discovery changed and the progress bar is unchanged. [Within-whale Lombard effect in first-click apparent level vs. pre-train tag noise](theories/failed/s299r-lombard-click-level.md): `NOT_SUPPORTED` on `3,242` strictly pre-exposure `S299R` baseline trains (OLS `−0.0316 dB/dB`, `p = 0.7725`; post hoc Tobit MLE at `187.9 dB`: `+0.0855 dB/dB`, 95% CI `[−0.1825, +0.4168]`, `p = 0.6172`); Stage 3 within-whale negative result with no listener claim.
