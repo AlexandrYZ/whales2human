@@ -3111,6 +3111,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-22 in [#1183](https://github.com/DenisSergeevitch/whales2human/pull/1183). No discovery changed. [T-1183](theories/current/juvenile-support.md) The descriptive contrast held. Scar reversed under higher minimum counts. No learning inference.*
 
+*Reviewed 2026-12-24 in [#2500](https://github.com/DenisSergeevitch/whales2human/pull/2500). No discovery changed. [T-2500](theories/current/id-calfset.md) The labels are pooled, 62 suggestions share one date and neither rule can establish caller identity. The [matched gate](experiments/id-calfreject.md) missed its 10% limit without March 4 (2/19). The [unit audit](experiments/id-contextunit.md) supplies no independent attribution for unnamed calls.*
+
 *Reviewed 2026-12-22 in [#1472](https://github.com/DenisSergeevitch/whales2human/pull/1472). No discovery changed. [T-1472](theories/current/id-bootstrap.md) The gain depended on cutoff and level contrast.*
 
 *Reviewed 2026-12-22 in [#1076](https://github.com/DenisSergeevitch/whales2human/pull/1076). No discovery changed. [T-1076](theories/current/adult-practice.md) found an unstable adult average in within-caller repetitions, without testing listener timing.*
