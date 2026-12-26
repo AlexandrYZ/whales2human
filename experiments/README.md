@@ -1,6 +1,6 @@
 # Reproduce the findings
 
-[T-2960 · Norwegian dive boundaries](../theories/current/transit-dive-boundaries.md#sources-and-replay) · [Plan](transit-dive-boundaries/plan.md) · [Results](transit-dive-boundaries/results.txt). Rebuild 237 segments and 437 archive dives from S429C and S2648R. Expect ascent excesses of 18.03 and 20.64 percentage points.
+[T-2960 · Norwegian dive boundaries](../theories/current/transit-dive-boundaries.md#sources-and-replay) · [Plan](transit-dive-boundaries/plan.md) · [Results](transit-dive-boundaries/results.txt). Rebuild 237 segments and 437 archive dives from S429C and S2648R. Expect ascent excesses of 18.03 and 20.64 percentage points. The [depth comparison](transit-dive-boundaries/depth-results.txt) gives 21.29 points on the same 437 dives.
 
 [T-2256 · Search-click phase after a coda](../theories/current/coda-search-phase.md#replay) · [Frozen plan](recheck-coda-search-phase/plan.md). Rebuild the four spent Hawaiian click tables from pinned blobs. Expect 26 eligible opportunities, one matched shift and zero scorable interrupted pairs.
 

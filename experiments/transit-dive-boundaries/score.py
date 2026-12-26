@@ -256,7 +256,7 @@ def contrasts(values):
     return values[:, 1] - values[:, 0]
 
 
-def report_groups(groups, means):
+def report_groups(groups, means, labels="Segment, archive", rule="Archive"):
     sums, sizes = [], []
     for a, b, tags in groups:
         start, stop = (date(1970, 1, 1) + timedelta(days=int(x)) for x in (a, b))
@@ -266,7 +266,7 @@ def report_groups(groups, means):
         print(start, stop, ",".join(tags), "pp", 100 * values.mean(axis=0))
     sums, sizes = np.array(sums), np.array(sizes)
     estimate = sums.sum(axis=0) / sizes.sum()
-    print("Segment, archive, change (pp)", 100 * estimate)
+    print(f"{labels}, change (pp)", 100 * estimate)
     if len(groups) < 2:
         print("Open: insufficient groups")
         return
@@ -282,7 +282,7 @@ def report_groups(groups, means):
             verdict = "below minimum"
         elif lo[1] > 0:
             verdict = "passes"
-    print("Archive rule", verdict)
+    print(f"{rule} rule", verdict)
 
 
 def main(click_path, archive_path):

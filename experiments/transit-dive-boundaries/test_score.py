@@ -8,7 +8,42 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import depth
 import score
+
+
+class MatchedDepth(unittest.TestCase):
+    def test_cells_and_reversal(self):
+        t = np.array([0, 2.5, 8.5, 11, 11, 15, 16])
+        z = np.array([-50, -50, 100, 100, 100, 0, 200])
+        edges = np.arange(-50, 251, 50)
+        expected = [[4.5, 4, 4, 2.5, 0, 0], [2, 4, 4, 0, 0, 0]]
+        np.testing.assert_allclose(depth.cells(t, z, edges), expected)
+        np.testing.assert_allclose(depth.cells(t[-1] - t[::-1], z[::-1], edges), expected)
+        np.testing.assert_allclose(
+            depth.cells(t, z, edges, start_only=True),
+            [[8.5, 0, 0, 6.5, 0, 0], [6, 0, 0, 4, 0, 0]],
+        )
+
+    def test_disjoint_cells_and_shift(self):
+        t = np.array([0, 60, 61, 62, 122])
+        z = np.array([25, 25, 200, 50, 50])
+        self.assertIsNone(depth.compare(t, z))
+        self.assertIsNone(depth.recount(t, z))
+        np.testing.assert_allclose(depth.compare(t, z, offset=25), [60, 1, 1])
+
+    def test_shared_time_floor_and_recount(self):
+        t = np.r_[0, 60, 61, 62 + np.arange(25) * 2.5]
+        z = np.r_[0, 100, 200, np.linspace(100, 0, 25)]
+        for calculate in (depth.compare, depth.recount):
+            np.testing.assert_allclose(calculate(t, z), [60, 1, 0])
+            np.testing.assert_allclose(calculate(t[-1] - t[::-1], z[::-1]), [60, 0, 1])
+            self.assertIsNone(calculate(t - (t == t[-1]) * 0.01, z))
+
+    def test_smaller_cell_time_weights_both_legs(self):
+        down = np.array([[90, 20], [45, 20]])
+        up = np.array([[40, 100], [20, 0]])
+        np.testing.assert_allclose(depth.match(down, up), [60, 2 / 3, 1 / 3])
 
 
 class Boundaries(unittest.TestCase):

@@ -44,6 +44,23 @@ The gaps between dives reduced the observed contrast. They cannot account for th
 
 We removed 677 of 5,937 long ascent gaps from the archive numerator. At 4 m/s, those gaps could include shallow water or had inconsistent speeds or depth evidence. We kept the descent numerator and both denominators. The difference fell to **+13.36 points**. This sensitivity check depends on the assumed speed and recorded depths.
 
+## Do unequal depths explain the difference?
+
+The two legs can cover [different depth ranges](s429c-ascent-descent-depth-span.md). After the first result, we [recorded another comparison](../../experiments/transit-dive-boundaries/plan.md#26-december-depth-comparison-before-the-additional-score) at [6d64cfd](https://github.com/sliday/whales2human/commit/6d64cfdd29d4d1d3ba436e0dd9896303d11f8543). We gave each 50 m depth range the same weight on both legs of a dive. We used the shorter exposure in that range as the weight. We assumed a linear path between detected clicks.
+
+**The difference persisted at comparable depths.** All 437 dives qualified, with 155,002 seconds of shared exposure per leg across dives. The 95% interval across 23 date groups was +13.55 to +27.96 points. The change from the original estimate was +0.64 points (−0.48 to +1.81). We cannot distinguish that change from zero.
+
+| Depth comparison | Dives | Descent | Ascent | Difference in points |
+| --- | ---: | ---: | ---: | ---: |
+| Original archive rule | 437 | 17.24% | 37.89% | +20.64 |
+| Equal weights within 50 m ranges | 437 | 17.74% | 39.03% | +21.29 |
+| Grid offset by 25 m | 437 | 17.64% | 39.03% | +21.39 |
+| Assign the whole interval to its initial depth | 436 | 16.87% | 36.63% | +19.76 |
+
+The matched difference was positive on 351 dives, zero on one and negative on 85. On `sw08_152a`, the contrast stayed negative at −3.50 points. Omitting one date group at a time gave +18.15 to +22.29 points. The initial-depth check excluded one dive with an original contrast of −37.40 points. The original rule gave +20.83 points on the other 436.
+
+We checked [the depth results](../../experiments/transit-dive-boundaries/depth-results.txt) with a separate calculation that split each interval at the grid lines. Both calculations agreed on eligibility and fractions within 0.00000001 for all dives. They share the original dive selection. We cannot observe the full depth path or verify acoustic coverage between clicks.
+
 ## Coverage and exclusions
 
 We reused the same Norwegian deployments in two sources. We inspected dates and clock agreement before the score. Earlier work on the fork used 38 Norwegian tags and found +18.12 points under the ten-minute rule. That sample differs from this one and from the 105 listed tags across seven regions in T-2960.
@@ -78,6 +95,7 @@ We used Python 3.12.11 and NumPy 2.4.6. Set `CLICKS` to the external click file.
 python3 -IB experiments/transit-dive-boundaries/test_score.py
 python3 -IB experiments/transit-dive-boundaries/score.py "$CLICKS" "$ARCHIVE"
 python3 -IB experiments/transit-dive-boundaries/check.py "$CLICKS" "$ARCHIVE"
+python3 -IB experiments/transit-dive-boundaries/depth.py "$CLICKS" "$ARCHIVE"
 ```
 
-Codex wrote the plan, scorer and separate standard-library recount. A second agent wrote eight synthetic tests. The recount reproduced both sample sizes, both contrasts, the 344 of 384 shallow crossings and the 677 exclusions. It also reproduced the +13.36 point sensitivity result. Both programs use the same source records. We claim no independent replication or change in translation progress.
+Codex wrote the plan, scorer and separate standard-library recount. A second agent wrote 12 synthetic tests. The recount reproduced both sample sizes, both contrasts, the 344 of 384 shallow crossings and the 677 exclusions. It also reproduced the +13.36 point sensitivity result. Both programs use the same source records. We claim no independent replication or change in translation progress.
