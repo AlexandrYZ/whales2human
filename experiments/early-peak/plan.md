@@ -88,3 +88,12 @@ From the root with an external DIR, check decisions from samples separately.
     python3 -I experiments/early-peak/fetch.py DIR
     python3 -I experiments/early-peak/score.py DIR
     python3 -I experiments/early-peak/check.py DIR
+
+### 27 December 2026, implementation before scoring
+
+The public [overlap check](overlap.py) also excludes any accidental overlap
+with [#3581](https://github.com/DenisSergeevitch/whales2human/pull/3581)
+on these instruments. Zero shared dates with any of the five lists,
+651 dates in their union. No change to selection. Verify prefix stability
+by cutting each contributing file at its first issue and redetecting marks
+through d. Run replay.py on the daily table for the decision.
