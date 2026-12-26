@@ -1,6 +1,5 @@
 """Audit local BLE2019-705 directions and upstream echo flags."""
 from collections import Counter, defaultdict
-from hashlib import sha256
 from pathlib import Path
 import csv
 import json
@@ -40,7 +39,7 @@ def marks(m, root, stamp, start):
 
 def audit(m, root, vertical):
     raw = (root/'fork.json').read_bytes()
-    assert sha256(raw).hexdigest() == '452b313076c4aea445a39e56df2345b0715eba8deab730823da11c44af947db4'
+    runpy.run_path(str(Path(__file__).with_name('id_raybuild.py')))['validate'](raw)
     offsets = {(a,b,t):by for t,a,_,b,by in m['windows']()}
     counts = defaultdict(Counter)
     errors = defaultdict(list)

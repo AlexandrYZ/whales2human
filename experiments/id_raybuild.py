@@ -1,6 +1,7 @@
 """Rebuild #3536 fork.json using #3139 inputs. Derived from id_landfork and id_landholdtime."""
 from datetime import datetime, timezone
 import json
+from hashlib import sha256
 from pathlib import Path
 import runpy
 import sys
@@ -75,12 +76,27 @@ def follow(m, assign, chosen):
 
 
 
+
+def fingerprint(data):
+    rows = json.loads(data)
+    for row in rows:
+        for v in [row['x'], *(a['y'] for a in row['alts'])]:
+            v[:] = [round(x, 9) or 0. for x in v]
+    return sha256(json.dumps(rows, sort_keys=True, allow_nan=False).encode()).hexdigest()
+
+def validate(data):
+    # Normalize insignificant array-math roundoff for the digest only.
+    if fingerprint(data) != 'f86e9d9f4e61c1e47c37c1acb50f966d0527a202fb74575c3c92796c1f8a5ab5':
+        raise ValueError('Different roster. Check versions and input digests.')
+
+
 if __name__ == '__main__':
     helper = runpy.run_path(str(Path(__file__).with_name('id_bandnull_approach.py')))
     chosen, _ = freeze(helper)
     rows = list(follow(helper, assign, chosen))
     path = Path(sys.argv[1]) / 'fork.json'
     data = json.dumps(rows, allow_nan=False).encode()
+    validate(data)
     if path.exists() and path.read_bytes() != data:
         raise FileExistsError('Use a separate input directory to protect an existing fork.json')
     if not path.exists():

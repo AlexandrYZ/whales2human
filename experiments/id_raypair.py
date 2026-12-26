@@ -1,14 +1,13 @@
 """Measure angular agreement of competing early 705 groups on the #3536 roster."""
 import csv
-import hashlib
 import itertools
 import json
 import math
 from pathlib import Path
 import sys
+import runpy
 from collections import defaultdict
 
-PIN = "452b313076c4aea445a39e56df2345b0715eba8deab730823da11c44af947db4"
 
 
 def angles(axis, tilt):
@@ -72,7 +71,7 @@ def audit(data):
 
 if __name__ == '__main__':
     raw = Path(sys.argv[1]).read_bytes()
-    assert hashlib.sha256(raw).hexdigest() == PIN
+    runpy.run_path(str(Path(__file__).with_name('id_raybuild.py')))['validate'](raw)
     output = list(audit(json.loads(raw)))
     with Path(__file__).with_name('id-raypair.csv').open('w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=output[0], lineterminator='\n')

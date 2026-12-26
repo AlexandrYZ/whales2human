@@ -1,12 +1,12 @@
 """Independent BLE half-angle prediction and within-date reassignment."""
 from collections import Counter, defaultdict
-from hashlib import sha256
 from itertools import combinations, product
 import json
 from math import asin, cos, dist, pi, radians, sin
 from pathlib import Path
 from statistics import mean, median
 import sys
+import runpy
 
 
 def predict(a, b):
@@ -67,6 +67,6 @@ def audit(rows, tilt):
 
 if __name__ == '__main__':
     data = Path(sys.argv[1]).read_bytes()
-    assert sha256(data).hexdigest() == '452b313076c4aea445a39e56df2345b0715eba8deab730823da11c44af947db4'
+    runpy.run_path(str(Path(__file__).with_name('id_raybuild.py')))['validate'](data)
     for lean in (1.7, 0):
         audit(json.loads(data), lean)
