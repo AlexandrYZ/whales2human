@@ -883,7 +883,7 @@ python3 -I experiments/shared-gap-accounting/score.py "$D/clall.txt"
 python3 -I experiments/shared-gap-accounting/check.py "$D/clall.txt"
 ```
 
-Expect 129 joint changes in 8,235 forecasts, +0.214068 of +0.308614 points and −0.118215% on the 7,649 unchanged rows.
+Expect 129 joint changes in 8,235 forecasts, +0.214068 of +0.308614 points and −0.118215% on the 7,649 unchanged rows. In the [post hoc check](shared-gap-accounting/restore.md), restoring one run shortens both gaps in 58 of 129 cases.
 
 ## T-2680 · Within-bout coda tempo drift and inter-coda gap coupling on single wearers (S19A)
 

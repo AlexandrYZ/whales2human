@@ -1,5 +1,5 @@
 """Recount T-3149 from the file with T-2679's separate stdlib matcher."""
-from bisect import bisect_right
+from bisect import bisect_left, bisect_right
 from hashlib import sha256
 from math import isfinite
 from pathlib import Path
@@ -49,6 +49,47 @@ def account(times, edges):
     return pause, np.array(underway)
 
 
+def matches(a, b):
+    """Return starts, since a mask cannot tell which two blocks matched."""
+    hits = set()
+    for i in range(len(a)-4):
+        first = bisect_left(b, a[i])
+        for j in range(max(0, first-9), min(len(b)-4, first+10)):
+            if abs(a[i]-b[j]) >= 2.5:
+                continue
+            if all(abs((a[i+p+1]-a[i+p]) - (b[j+p+1]-b[j+p])) < .002 for p in range(4)):
+                hits.add((i, j))
+    return hits
+
+
+def runs(forward, backward):
+    """Maximal overlapping blocks with the same alignment on both tags."""
+    common = forward.intersection((j, i) for i, j in backward)
+    chains = []
+    for delta, i in sorted((j-i, i) for i, j in common):
+        if chains and chains[-1][0] == delta and i < chains[-1][2]:
+            chains[-1][2] = i+5
+        else:
+            chains.append([delta, i, i+5])
+    return [((i, j), (i+d, j+d)) for d, i, j in chains]
+
+
+def shortens(raw, kept, run, left):
+    # A contiguous deleted block lies in one cleaned gap. Only that
+    # gap can change, and all scored bins lie inside the cleaned span.
+    insert = raw[slice(*run)]
+    r = kept.searchsorted(insert[0])
+    if r == 0 or r == len(kept):
+        return False
+    lo, hi = kept[r-1:r+1]
+    right = left + 30
+    if hi <= left or lo >= right or hi-lo <= 2.5:
+        return False
+    edges = np.r_[lo, insert, hi]
+    widths = np.diff(np.clip(edges, left, right))
+    return widths[np.diff(edges) <= 2.5].sum()/30 > 1e-10
+
+
 def rebuild(tags):
     for (first, second), shift in ref["PAIRS"].items():
         one = ref["usual_py"](tags[first])
@@ -58,6 +99,8 @@ def rebuild(tags):
         for j, source in enumerate((one, two)):
             shared = ref["shared_py"](original[j], original[1-j])
             kept.append([mark for mark, flag in zip(source, shared) if not flag])
+        chains = runs(matches(*original), matches(*original[::-1]))
+        cleaned = [np.array([t for t, z in s]) for s in kept]
         start = max(s[0][0] for s in kept)
         n = int((min(s[-1][0] for s in kept) - start) / 30)
         edges = start + np.arange(n + 1) * 30
@@ -86,8 +129,13 @@ def rebuild(tags):
                 keep = not (any(changed[a][k:k+3]) or any(changed[b][k:k+2]))
                 new_a = crossing[a][k] and not prior[a][k]
                 new_b = crossing[b][k] and not prior[b][k]
+                single = joint and any(
+                    shortens(original[a], cleaned[a], run[a], edges[k])
+                    and shortens(original[b], cleaned[b], run[b], edges[k+1])
+                    for run in chains
+                )
                 yield (first[:8], features, pauses[b][k+1], keep, joint, prior[b][k],
-                       crossing[b][k], new_b, new_a and new_b)
+                       crossing[b][k], new_b, new_a and new_b, single)
 
 
 def contributions(dates, x, y):
@@ -110,7 +158,8 @@ def contributions(dates, x, y):
 
 
 def main(path):
-    d, x, y, keep, joint, pre, post, new_b, new_both = map(np.array, zip(*rebuild(load(path))))
+    rows = rebuild(load(path))
+    d, x, y, keep, joint, pre, post, new_b, new_both, single = map(np.array, zip(*rows))
     saved = contributions(d, x, y)
     stable = contributions(d[keep], x[keep], y[keep])
     print("date       n   joint    joint_pp  stable  B_pre B_post B_new both_new")
@@ -128,6 +177,14 @@ def main(path):
     np.testing.assert_allclose([saved.sum(), saved[joint].sum(), stable.sum()],
                                [.308614, .214068, -.118215], atol=5e-7, rtol=0)
     print("Primary counts and gains agree.")
+    print("date      one_run    points  unresolved    points")
+    for date in [*np.unique(d), "all"]:
+        selection = joint if date == "all" else joint & (d == date)
+        yes, no = selection & single, selection & ~single
+        print(f"{date:8} {yes.sum():8} {saved[yes].sum():+10.6f}",
+              f"{no.sum():10} {saved[no].sum():+10.6f}")
+    assert single.sum() == 58
+    np.testing.assert_allclose(saved[single].sum(), .189130, atol=5e-7, rtol=0)
 
 
 if __name__ == "__main__":
