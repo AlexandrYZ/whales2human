@@ -14,19 +14,34 @@ Owner @SeiOkami · [#3130](https://github.com/DenisSergeevitch/whales2human/pull
 
 The test cases appeared in six recorder-weeks across five deployment strata. The number of recording dates within deployment strata went from 106 to 105. Georges 2022 contributed 22 of the 42 disputed matches in one week. The remaining 20 persisted across the other strata. In all, 18 company appearances lost at least one match and 14 lost every match. The disputed matches carried 197/12, or about 16.42 of the original 274 units of appearance weight. Each surviving appearance again counts once across its remaining controls. Six other test sets gave a lone track more than one candidate in the same company recording without any candidate pair meeting both separation and overlap requirements. These sets were retained under the frozen rule.
 
-Eight pace rows across the test strata and three in development lacked a peak-table row. They could help determine whether a recording had company but could not qualify for identity matching. The original aggregate test support was reproduced exactly. The counts describe these tables and include repeated observations. No sampling interval is estimated because the animals and encounter boundaries are unresolved.
+Eight pace rows across the test strata and three in development lacked a peak-table row. They could help determine whether a recording had company but could not qualify for identity matching. The original aggregate test support was reproduced exactly. The counts describe these tables and include repeated observations. This count audit leaves animal identities and encounter boundaries unresolved.
+
+## Does dropping the disputed matches change the result?
+
+@sergey-nechaev and a Claude Code agent asked for and ran this [post hoc check](https://github.com/DenisSergeevitch/whales2human/pull/3130#issuecomment-8079820042). We replayed it on the original test groups. For the closest-spacing rule, keep the single disputed company track whose reported pulse spacing is closest to the lone control's within the same company recording. Drop all disputed matches for that control and recording if the closest spacings tie.
+
+As in [T-2389](alone-or-in-company.md#the-test), subtract the lone measurement from the company measurement. Use the natural log of the median click interval and the sum of the table's signal-to-noise ratio and noise in dB. After each exclusion, give each remaining company appearance total weight one across its matches. Take the weighted mean and its 95% percentile interval from 4,000 resamples of whole recorder-weeks, drawing as many weeks as remain with replacement, with NumPy's default generator seeded at 0. Show the log interval difference times 100 as the approximate percent change.
+
+| Test comparison | Pairs | Company appearances | Recorder-weeks | Click interval change | Received level change |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original, reproduced | 407 | 274 | 57 | +0.2% (−3.4 to +3.5) | −0.079 dB (−1.079 to +1.092) |
+| Drop both disputed matches in each case | 365 | 260 | 56 | +0.4% (−3.4 to +4.0) | +0.007 dB (−0.948 to +1.056) |
+| Keep only the closest disputed match in each case | 386 | 267 | 57 | +0.4% (−3.1 to +3.8) | −0.020 dB (−1.002 to +1.101) |
+
+T-2389's appearance-level verdict stays the same under both rules. The intervals include zero and stay inside the original limits of 8% for click interval and 2 dB for received level. The 365 surviving matches still have unconfirmed identities. The screen only checks a lone control shared by overlapping and separated tracks in one company recording. The original [minimum of 100 distinct whales](alone-or-in-company.md#the-test) remains unestablished.
 
 ## Scope and replay
 
-This tests a failure of pairwise matching on the actual controls, beyond [T-2310's generic close-spacing count](own-pace.md) and the [T-2788 test of a single track split into two](turned-whale.md). A direction-track split or copy could mimic separate animals. The bottom recorder supplies direction and received timing, with no independent source, direct-path or hearing check here. The analysis uses no earlier behavior or response outcome. The pace and received-level intervals in T-2389, and the number of distinct animals in that study, were not recomputed.
+This tests a failure of pairwise matching on the actual controls, beyond [T-2310's generic close-spacing count](own-pace.md) and the [T-2788 test of a single track split into two](turned-whale.md). A direction-track split or copy could mimic separate animals. The bottom recorder supplies direction and received timing, with no independent source, direct-path or hearing check here. The identity audit uses no earlier behavior or response outcome. The sensitivity analysis uses the same encounters and outcome measurements as T-2389.
 
 The next test is to distinguish the two company tracks with an independent synchronized view or tag before accepting either match. A new pace or level analysis would need its identity and exclusion rules frozen beforehand.
 
-Run from repository root with Python 3.10 or later and Git. The checkout needs the original table revision `8d2b836245a5619f098f2ba48526efda2dee8cf8` in its Git objects. The replays are offline and require no packages or manual annotation. Input definitions, group mappings and the version are in the [plan](../experiments/recheck-company-identity/plan.md). Use the optional `--cases` path outside the public tree to reconstruct the private witness list.
+Run from repository root with Python 3.10 or later and Git. The checkout needs the original table revision `8d2b836245a5619f098f2ba48526efda2dee8cf8` in its Git objects. The count replays are offline and use the standard library. The sensitivity replay requires NumPy and was checked with version 1.26.4. None requires manual annotation. Input definitions, group mappings and the version are in the [plan](../experiments/recheck-company-identity/plan.md). Use the optional `--cases` path outside the public tree to reconstruct the private witness list.
 
 ```sh
 python -I experiments/recheck-company-identity/score.py
 python -I experiments/recheck-company-identity/check.py
+python -B experiments/recheck-company-identity/sensitivity.py
 ```
 
-Both commands should report 42 disputed test matches in 21 cases, and 365 test matches after abstention. The original recordings are [S-AEON](../SOURCES.md#s-aeon-aeon-recordings), University of New Hampshire and JASCO Applied Sciences, archived by NOAA NCEI ([DOI](https://doi.org/10.25921/3xxc-dy12)). The published derived measurements are credited to @abarsegov and the earlier AEON contributors. Source terms are recorded in the ledger. Only aggregate counts and original code are included here.
+Both count scripts should report 42 disputed test matches in 21 cases and 365 test matches after abstention. The sensitivity script should report 407, 365 and 386 pairs with the estimates above. The original recordings are [S-AEON](../SOURCES.md#s-aeon-aeon-recordings), University of New Hampshire and JASCO Applied Sciences, archived by NOAA NCEI ([DOI](https://doi.org/10.25921/3xxc-dy12)). The published derived measurements are credited to @abarsegov and the earlier AEON contributors. Source terms are recorded in the ledger. Only aggregate results and original code are included here.
