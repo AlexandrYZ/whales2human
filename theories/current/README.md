@@ -40,6 +40,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3214 · A pressure dip and recovery during descent](descent-pause-resumption.md) found earlier same-excursion comparisons for 13 of 43 eligible marked openings. Six pairs supported the placebo. Seek better-covered pressure and independently assigned arrivals.
 
+[T-3626 · A turn after the slow click](steering-onset.md) remains open. A whole-track statistic gave positive intervals in 253/300 trials with imposed drift throughout and 108/300 from the first click. Opposite changes can give the same summary.
+
 [T-3207 · Adjacent coda gaps across paired views](interior-gap-covariance.md) found a small negative between-tag difference covariance on 243 reused codas alongside positive covariance across views. The cause needs waveform-linked independent picks on additional paired encounters.
 
 [T-3202 · Pacific identity coda placement](pacific-identity-placement.md) remains unresolved after matching catalogue edges on click count. Continuous onset times and independently assigned callers and exchange boundaries would test acoustic beginnings.

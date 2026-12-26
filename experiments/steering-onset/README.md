@@ -1,6 +1,6 @@
 # Replaying the slow-click steering test at the time of the sound
 
-@Serouce · 26 December 2026 · Exploratory calibration on previously examined observations. The research agent designed and ran the tests and wrote a separate recount. Both implementations used the same recordings.
+@Serouce · [T-3626](https://github.com/DenisSergeevitch/whales2human/pull/3626) · 26 December 2026 · [Result](../../theories/current/steering-onset.md) · exploratory calibration on previously examined observations
 
 [Original steering finding](https://github.com/DenisSergeevitch/whales2human/blob/4f5ad7db28040a5a0b0ba26a8a57b484b000c187/discoveries/slow-click-listeners.md) · [Slow-click guide](https://github.com/DenisSergeevitch/whales2human/blob/main/theories/current/slow-click-summary.md) · [Original simulation](https://github.com/DenisSergeevitch/whales2human/blob/4f5ad7db28040a5a0b0ba26a8a57b484b000c187/experiments/slow-listeners/steer.py)
 
@@ -17,13 +17,32 @@ python3 -I audit.py "$D"
 python3 -I decisions.py "$D"
 python3 -I stress.py "$D"
 python3 -I verify.py "$D"
+python3 -I mirror.py "$D"
 ~~~
 
 The second command stages eight published summaries, checking [all SHA-256 digests](inputs.sha256). For a standalone copy add `--download` to that command to allow missing tables from [the pinned GitHub revision](https://github.com/DenisSergeevitch/whales2human/tree/4f5ad7db28040a5a0b0ba26a8a57b484b000c187/experiments). Existing destination files must match. Individual decisions, pairs and date breakdowns go to decisions.csv, cases.csv and dates.csv in D. Different files at those paths stop the replay. No command modifies the source tables.
 
 Compare stdout with [primary results](results.json), [full decisions](decisions.json) and [stress checks](stress.json). [The recount](verify.py) uses all centre-to-centre intervals in integer hundredths of seconds, scalar donor draws, direct week resampling, a separate least-squares fit and explicit donor substitution. Expect [all checks passed](verify.txt).
 
-The [first plan](plan.md) and file digests preceded the first score. The [full decision and coverage checks](decision-plan.md) and [stress checks](stress-plan.md) were specified after earlier results and before their respective calculations. The plan IDs refer to the original local history.
+The [first plan](plan.md) and input digests were committed locally
+before scoring. This branch imports those changes after scoring, in
+order, under the experiment directory. The final line of the first
+plan refers to the local analyst's remit. The public PR was prepared
+separately. Short hashes in the plans are from that local history.
+
+| Calculation | Frozen version on this branch | When the plan was written |
+| --- | --- | --- |
+| Primary | [dea7acabf](https://github.com/Serouce/whales2human/blob/dea7acabfd33f205f3f7f641d5c89571e7a5b169/experiments/steering-onset/plan.md) | Before the first run, local 909bb41 |
+| Both criteria | [9599d5ff0](https://github.com/Serouce/whales2human/blob/9599d5ff015a8654e94c0a6e4ee6d8bc80ee24ae/experiments/steering-onset/decision-plan.md) | After the single-criterion result |
+| Availability | [e344e0292](https://github.com/Serouce/whales2human/blob/e344e0292dce2832089873dce600bd698d5bbb5e/experiments/steering-onset/decision-plan.md) | After the two-criterion result |
+| Mirror | [88675e555](https://github.com/Serouce/whales2human/blob/88675e555939c91436443c23e96bfc34970dfa32/experiments/steering-onset/mirror-plan.md) | After seeing the simulation and coverage counts |
+| Model checks | [5e54a2883](https://github.com/Serouce/whales2human/blob/5e54a288391b3a1272c25e056e715a0fc99f1c17/experiments/steering-onset/stress-plan.md) | After the coverage result |
+
+GPT-6.3 Astra designed the simulations and wrote the separate
+[recount](verify.py). Codex reviewed the original program, replayed
+its table-only outputs, designed the [mirror check](mirror-plan.md)
+and independently checked the timing weights and mirror using a
+least-squares projection matrix. All use the same recorded sample.
 
 ## Source and sample
 
@@ -72,6 +91,24 @@ Only **857 of these 2,000 draws** clear the positive-interval gate at this maxim
 The [track algorithm](https://github.com/abarsegov/whales2human/blob/4d50028c10d57309427bfe077d294f4561830f4c/experiments/adeon/far.py#L55-L84) uses the first track with a previous centre up to 60 s earlier and an angular step strictly below 3°. The [export](https://github.com/abarsegov/whales2human/blob/4d50028c10d57309427bfe077d294f4561830f4c/experiments/adeon/far.py#L189-L195) rounds to 0.01°. Of 608 track-orientation combinations, 6 full and 5 timed warn of a step ≥3°. At 2.99° the counts are 7 and 5, at 3.01° they are 6 and 5.
 
 Restoring the baseline in both arms for any track violating the step or angular-separation gate in either left 1,437 versus 592 detections. Giving each affected pair the worst signed value (−3) in the full arm and best (+3) in the timed arm left 1,385 versus 719 positive intervals. All these comparisons condition on existing tracks. Unknown alternative beam links, lost clicks and newly formed tracks remain outside the replay.
+
+## Same score with opposite changes
+
+[mirror.py](mirror.py) applies the [exact check](mirror-plan.md)
+to the same 356 pairs. Compare its output with [mirror.txt](mirror.txt).
+Add `--details` to print local row numbers and exclusions. Each
+calculation reflects every bearing about the fitted line at the same
+time. The code checks equality of mean, slope and residual sum of
+squares with rational arithmetic, and verifies that a pre/post slope
+contrast changes sign. Bounds include the rounding of the angles
+and omit windows too close to a rounded onset.
+
+Of 58 pairs with two complete windows on each side, two had uncertain
+signs. The remaining 56 on 52 local tracks in 49 files and 27 weeks
+passed both the sign and step checks. Of those, 29 increases become
+decreases and 27 decreases become increases. With the most represented
+week removed there are 50. This conditional construction does not
+recreate the beam assignment in [far.py](../adeon/far.py).
 
 ## Observations
 
