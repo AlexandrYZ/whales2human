@@ -118,9 +118,12 @@ A harder peer must also match the gap just before the trigger within 10 ms.
 Only 64 of the 129 forecasts have one. They give **+1 to +2 in 41 pairs**
 (62/64 against 60.33). The same 64 forecasts give +3 to +4 in 46 pairs with
 the peers used above (57.33 expected), so most of the drop from +6 comes from
-the 65 forecasts that fall out. In 60 of the 64 every such peer ends within
-two clicks too, which leaves almost no room for a difference. Chosen after
-the score: one pair decides that +1, a 5 ms limit or leaving out the
-Galápagos rows gives −1, and leaving out both field efforts gives 0. Recent
-tempo is neither excluded nor shown to explain the result. The finding above
-is unchanged. Exploratory, same annotations.
+the 65 forecasts that fall out. Those were mostly slower than their peers
+before the trigger already (102 of 109 pairs), so their advantage is untested
+against recent tempo. On the 64 the harder peers take 3.00 of 4.67 extra hits,
+all on two Galápagos dates of 2013. In 60 of the 64 every such peer ends within
+two clicks too, which leaves almost no room for a difference. Leaving out both
+field efforts gives 0 (planned, not a vote). Chosen after the score: one pair
+decides that +1, and a 5 ms limit or leaving out the Galápagos rows gives −1.
+This is too thin to decide and leans towards recent tempo, which is neither
+excluded nor shown to explain the result. The finding above is unchanged. Exploratory, same annotations.

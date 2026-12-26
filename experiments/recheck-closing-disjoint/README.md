@@ -1,12 +1,12 @@
 # W01 · Pacific pairs without reuse, checked again: reproduced; a recent-tempo check has too little room to decide
 
 **Verdict.** By the plan it **survives**: each of the three planned attempts
-left a positive minimum. The attempt that matters most is weak evidence in
-both directions. Peers that must also match the gap just before the trigger
-(B1) exist for only 64 of the 129 Pacific forecasts. In 60 of those 64 every
-such peer ends within two clicks too, so at most three forecasts could score
-an extra hit. The minimum there is +1, and it is 0 or −1 under several post
-hoc removals. The rival "counting plus recent tempo" is **not excluded** in
+left a positive minimum. The attempt that matters most is too thin to decide,
+and what it shows leans towards the rival. Peers that must also match the gap
+just before the trigger (B1) exist for only 64 of the 129 Pacific forecasts.
+In 60 of those 64 every such peer ends within two clicks too, so at most three
+forecasts could score an extra hit. The minimum there is +1, and it is 0 or −1
+under several post hoc removals. The rival "counting plus recent tempo" is **not excluded** in
 the Pacific, and it is **not shown to explain** the advantage either.
 
 Re-check of [closing-disjoint](../../discoveries/closing-disjoint.md)
@@ -121,6 +121,17 @@ get. On the same forecasts ([output](followup.txt)):
 - **Most of the drop is lost coverage.** Of the 16.17 lost, 13.17 (81%)
   leaves with 65 forecasts that have no B1 peer. Changing the peers on the
   other 64 takes 3.00.
+- **Those 65 are not neutral about tempo.** In 102 of their 109 pairs the
+  forecast's gap before the trigger is more than 10 ms longer than that of its
+  W01 peer (median 22 ms). The forecast was already the slower call before the
+  trigger, which is the difference B1 was meant to remove. The 13.17 has not
+  been tested against recent tempo.
+- **On the 64 that remain, the tempo match takes most of the advantage:** 3.00
+  of 4.67. Forecasts with a peer that misses fall from 13 to 4. Among all their
+  eligible peers, those within 10 ms end within two clicks in 124 of 131 cases,
+  the others in 90 of 106 (rows are reused, so this only describes). The whole
+  3.00 comes from two dates of one field effort, 11 and 15 February 2013 in the
+  Galápagos.
 - **The dates that carried #2656 are mostly gone.** Ogasawara 2007–08 keeps 1
   of 11 matched forecasts, Galápagos 2013 keeps 22 of 44. Of the seven dates
   with a positive minimum, four have no B1 peer (2007-02-09, 2007-10-11,
@@ -129,7 +140,10 @@ get. On the same forecasts ([output](followup.txt)):
   also ends within two clicks. Only rows 4600, 8056, 19341 and 20482 have a
   peer that does not, and 20482 misses as well. So at most three forecasts
   can score +1. With W01's peers 30 of 129 could. Only 6 of the 64 have 12 or
-  more clicks and could miss at all.
+  more clicks and could miss at all. That ceiling comes from
+  [#93](https://github.com/DenisSergeevitch/whales2human/pull/93), and
+  [T-184](../../discoveries/closing-ceiling.md) split these 129 rows by it:
+  105/105 against 89.83 up to 11 clicks, 18/24 against 15.33 from 12.
 - **S05 leaves more room.** All 36 forecasts there could miss, and 12 could
   score +1. The same 36 go from 23.17 expected with W01's peers to 28.50 with
   B1's, against 35 hits. The minimum stays +4 in 23 pairs. But this is one
@@ -150,8 +164,11 @@ get. On the same forecasts ([output](followup.txt)):
   7 to 10 ms, +3 at 15 ms, +7 at 20 ms and +6 at 30 ms. Stricter limits also
   shrink the sample (27 pairs at 5 ms).
 - **Rounding.** Exact decimals in every comparison add two forecasts, rows
-  20401 and 21034: 63/66 against 61.33, 43 pairs, still +1 to +2. Exact
-  decimals in the new gap condition alone add one ([output](after.txt)).
+  20401 and 21034: 63/66 against 61.33, 43 pairs, still +1 to +2. Both are from
+  Ogasawara, which then keeps 3 of 11, and three instead of four of the
+  positive dates have no B1 peer. The same 66 give 57.67 with W01's peers. At
+  most three can still score +1. Exact decimals in the new gap condition alone
+  add one ([output](after.txt)).
 
 ## Corrections · 26 December 2026
 
@@ -167,7 +184,10 @@ are unchanged.
   "qualified" for a planned attempt that breaks, and none did. The post hoc
   results make B1 fragile. They do not qualify the finding.
 - *Replaced: "So **B1 is the only informative attempt.**"* It is the only one
-  with a new rival, and it could hardly inform either way.
+  with a new rival, and it is too thin to decide.
+- *Replaced after a second review the same day: "weak evidence in both
+  directions".* That left out the two tempo facts above, which lean towards
+  the rival.
 - *Replaced: "Every number of #2656 comes back" and "matched every number"*,
   by the lists of what each program computed.
 - *Replaced: "I rewrote the whole calculation from the plan text."* I had also

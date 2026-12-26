@@ -5,6 +5,9 @@ Nothing here votes on the verdict. It asks three things.
    is the tempo match on the same forecasts? How much room did B1 leave?
 2. Which numbers of #2656 did recheck.py, after.py and check2.py not compute?
 3. What do exact decimals change when every comparison uses them?
+4. Added after a second review the same day: how do the gaps before the
+   trigger compare between forecasts and their W01 peers, and where does the
+   tempo match take its hits?
 
 Parts 1 and 2 use the frozen recheck.py for loading, peers and bounds. Part 3
 reads the file again and compares fractions of the printed decimals.
@@ -16,6 +19,7 @@ from collections import defaultdict
 from decimal import Decimal
 from fractions import Fraction as Fr
 from pathlib import Path
+from statistics import median
 
 import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, milp
@@ -68,8 +72,8 @@ def line(cand, label):
     return hits - exp
 
 
-def same_forecasts(calls, name):
-    old, new = R.candidates(calls), R.candidates(calls, tempo=True)
+def same_forecasts(calls, name, find=R.candidates):
+    old, new = find(calls), find(calls, tempo=True)
     told, tnew = table(old), table(new)
     kept, dropped = set(tnew), set(told) - set(tnew)
     assert kept <= set(told)
@@ -228,6 +232,45 @@ def part3(path, calls):
     fl = table(R.candidates(calls, tempo=True))
     print(f"B1 forecasts added by exact decimals: {sorted(set(table(b1)) - set(fl))}, "
           f"removed: {sorted(set(fl) - set(table(b1)))}")
+    old, new, told, tnew = same_forecasts(ex, "S02 exact", exact_candidates)
+    og = [r for r, (c, *_) in told.items() if in_og(c)]
+    up = [d for d, (_, e) in sorted(old.items()) if R.solve(e)[1] > 0]
+    print(f"S02 exact Ogasawara 2007-08: {len(og)} matched, {sum(r in tnew for r in og)} left under B1; "
+          f"dates with a positive minimum {len(up)}, without a B1 peer {[d for d in up if d not in new]}")
+
+
+def part4(calls, name):
+    """Gap before the trigger, forecast minus peer, in ms."""
+    old, told = R.candidates(calls), table(R.candidates(calls))
+    tnew = table(R.candidates(calls, tempo=True))
+    by_row = {c.row: c for c in calls}
+    for lab, inside in (("without a B1 peer", False), ("that B1 keeps", True)):
+        rows = [r for r in told if (r in tnew) == inside]
+        diff = [1000 * (by_row[a].gaps[by_row[a].t - 1] - by_row[b].gaps[by_row[a].t - 1])
+                for _, edges in old.values() for a, b, _ in edges if (a in tnew) == inside]
+        own = [told[r][0].gaps[told[r][0].t - 1] / told[r][0].pace for r in rows]
+        print(f"{name} the {len(rows)} {lab}: {len(diff)} pairs with W01 peers; forecast gap longer by more "
+              f"than 10 ms in {sum(x > 10 for x in diff)}, shorter by more than 10 ms in "
+              f"{sum(x < -10 for x in diff)}, median {median(diff):+.1f} ms; forecast gap over its own "
+              f"opening pace, median {median(own):.2f}, above 1 in {sum(x > 1 for x in own)} of {len(own)}")
+    was = sum(not all(told[r][3]) for r in tnew)
+    now = sum(not all(v[3]) for v in tnew.values())
+    print(f"{name} kept forecasts with a peer that misses: {was} with W01 peers, {now} with B1 peers")
+    near, far = [0, 0], [0, 0]
+    for _, edges in R.candidates(calls, cap=None).values():
+        for a, b, _ in edges:
+            if a in tnew:
+                f, h = by_row[a], by_row[b]
+                box = near if abs(h.gaps[f.t - 1] - f.gaps[f.t - 1]) <= 0.010 else far
+                box[0] += R.hit_at(h, f.t)
+                box[1] += 1
+    print(f"{name} every eligible peer of the kept forecasts (rows reused): within 10 ms "
+          f"{near[0]}/{near[1]} hit, others {far[0]}/{far[1]}")
+    change = defaultdict(float)
+    for r, (c, _, e, _) in tnew.items():
+        change[c.date, c.loc] += e - told[r][2]
+    print(f"{name} change in expected hits on the kept forecasts by date: "
+          + ", ".join(f"{d} {loc} {v:+.2f}" for (d, loc), v in sorted(change.items()) if abs(v) > 1e-9))
 
 
 def main(s02, s05):
@@ -236,6 +279,9 @@ def main(s02, s05):
     part1(calls, birth)
     part2(s02, calls)
     part3(s02, calls)
+    print("\n== 4. The gap before the trigger, forecasts against W01 peers ==")
+    part4(calls, "S02")
+    part4(birth, "S05 withheld")
 
 
 if __name__ == "__main__":

@@ -69,7 +69,7 @@ The same bound on [Pacific pairs](../../discoveries/closing-disjoint.md) was
 [checked again](../../experiments/recheck-closing-disjoint/README.md) and run
 on the July 2023 birth encounter (+4 to +12 in 27 pairs, @aklto). Peers that
 also match the gap before the trigger were too few in the Pacific to decide
-whether recent tempo explains the difference.
+whether recent tempo explains the difference. What they show leans that way.
 
 ## Reproduce
 
