@@ -29,6 +29,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 For T01, check the [blinded inventory proposal](paired-data.md) before requesting new paired records. The [six paired-descent cases](paired-descent-sources.md) agree within the broader agreement between overlapping annotation exports.
 
+[T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
+
 | Track | What a new contributor could bring |
 | --- | --- |
 | [T-2977 · Do minutes without a catch tell that a whale will soon surface?](no-catch-no-stay.md) | Not found off Norway (×0.94, 0.59 to 1.51), open for undisturbed whales and off Dominica. Bring depth and feeding buzzes of tags in neither collection, from dives before any sonar experiment. |
