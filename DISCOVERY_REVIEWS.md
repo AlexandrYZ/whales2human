@@ -5391,3 +5391,4 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-25 · [#2754](https://github.com/DenisSergeevitch/whales2human/pull/2754) · No discovery changed and the progress bar is unchanged. [Do singing fin whales time their notes to each other?](theories/failed/fin-duet.md): the planned test is undecided (the next note moves by up to 0.124 s, p .001, where 0.15 s was needed), and the cause of this small link is unknown. Another species, and nothing about sperm whales follows.
 
+2026-12-26 · @SeiOkami with OpenAI Codex · [#3208](https://github.com/DenisSergeevitch/whales2human/pull/3208) · No discovery changed. [Stereo spectral tilt across marked clicks](theories/current/stereo-tilt-locality.md) found 1.0714 vs 1.7076 dB conditional error on 836 targets from one reused deployment. The comparison audits a recorder-side measurement.
