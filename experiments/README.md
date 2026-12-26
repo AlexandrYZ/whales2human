@@ -1156,6 +1156,10 @@ Expect six tests and first overall row beginning
 `verdict retire`. Errors are in m/s. Use the case header for the
 per-call columns and the summary header for the aggregate rows.
 
+## T-3617 · Does the November shift survive changing the calibration model?
+
+[Plan](ble-motion-sensitivity/plan.md) · [Replay](ble-motion-sensitivity/README.md) · [Result](../theories/current/ble-motion-sensitivity.md)
+
 ## T-2949 · Does an Ali-only reference separate his clicks from Daren’s on another recording?
 
 [Replay and credits](ali-one-reference/README.md) · [Report](../theories/failed/ali-one-reference.md)
