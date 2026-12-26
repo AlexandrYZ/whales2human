@@ -1160,6 +1160,10 @@ per-call columns and the summary header for the aggregate rows.
 
 [Replay and credits](ali-one-reference/README.md) · [Report](../theories/failed/ali-one-reference.md)
 
+## T-3620 · Which BLE decisions change under the two November spacing estimates?
+
+[Plan](ble-spacing-impact/plan.md) · [Replay](ble-spacing-impact/README.md) · [Result](../theories/current/ble-spacing-impact.md)
+
 ## T-2239 after the ADEON recording audit
 
 [Results and replay](id-bandnull-revision.md) · [Plan](id-bandnull-revision-plan.md)
