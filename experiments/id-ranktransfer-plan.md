@@ -9,3 +9,7 @@ For each eligible series apply the original two-deletion test on the left, right
 ## After seeing 21 scores from 156 measured series
 
 Account for every exclusion by date without changing the protocol. Of the measured rows, count separately those in groups below ten measured links, those within the first nine measured positions in longer groups, later ones with fewer than nine strictly earlier completed measurements on both tags, and any remaining fit failures. Compare coverage with nominal group size and report the entire funnel. This is diagnostic only.
+
+## Truncated sequence sensitivity
+
+The timing audit found one sequence with fewer reconstructed clicks than listed. Drop all linked pairs with either sequence truncated before fitting. Keep the primary collision exclusions, group and quarter definitions, and the same eligibility rules. Compare scored and jointly retained counts, disagreements and changes on common targets in affected groups. Diagnostic only.
