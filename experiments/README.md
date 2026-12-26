@@ -63,6 +63,25 @@ python3 -I experiments/peak-spacing/report.py experiments/peak-spacing/slots.csv
 
 [Faster calling and the next 20 seconds](../theories/failed/eight-onsets.md#replay) · [Plan](eight-onsets/plan.md) and [checks](eight-onsets/notes.md).
 
+## Paired interval
+
+[T-3353 result](../theories/failed/paired-interval.md) · [Frozen plan](paired-interval-plan.md) · [Archive search](paired-interval-archive.md)
+
+Use the [paired swing download](#paired-swing) with the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external directory D. Hashes checked. Python 3.13.18, NumPy
+2.5.5 and SciPy 1.18.1. No manual matching.
+
+```sh
+python3 -I experiments/test_paired_interval.py
+python3 -I experiments/paired_interval.py "$D" > "$D/interval.txt"
+grep -E '^(equal_dates N|rerun |verdict)' "$D/interval.txt"
+```
+
+Expect four tests, first equal_dates counts 81 29 8 52 21,
+ten reruns and verdict retire. Each case precedes its nine forecasts.
+
+
 ## Completed click gaps before hunt end
 
 [T-3097 report](../theories/failed/hunt-gap-timing.md) · [Plan](recheck-hunt-gap-timing/plan.md) · [Aggregate output](recheck-hunt-gap-timing/output.json). Use the pinned [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt outside the clone. Both replays expect 10,542 forecasts and Brier 0.134281 vs 0.134591.
