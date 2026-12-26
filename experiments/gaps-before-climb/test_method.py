@@ -71,6 +71,50 @@ class Method(unittest.TestCase):
         self.assertEqual(z[6445], 64332.5)
         self.assertTrue(np.isnan(z[-1]))
 
+    def test_group_holdout_and_balance(self):
+        from score import predict, weights
+
+        g = np.array([1, 1, 1, 2, 2, 3])
+        x = np.arange(12, dtype=float).reshape(6, 2)
+        y = np.array([30., -10., 4., 12., 3., 1.])
+        first = predict(x, y, g)[0]
+        # Neither the held-out labels nor another test row's features train this fold.
+        y[:3] += 2000
+        x[1] *= 100
+        self.assertAlmostEqual(first, predict(x, y, g)[0])
+        w = weights(g, np.array([-1, 1, 1, -1, 1, 1]))
+        np.testing.assert_allclose(w, [.25, .125, .125, .25, .25, 0])
+
+    def test_synthetic_source_replay(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        import check
+        from design import make_days, SEED
+        from score import panel
+
+        # The second reader normally loads field files. Give it the same synthetic
+        # sensors and detections, then reconstruct the decisions independently.
+        days = make_days(SEED, 10, "full")
+        f = panel(rec.scan(days, audit=True)[0], jack=True)
+        self.assertEqual(len(f.rows), 150)
+        view, z, marks, packet = {}, {}, {}, {}
+        for day in days:
+            for tag in day:
+                view[tag.name] = (tag.offset//10000, tag.block, tag.merged)
+                z[tag.name] = [float(v) if np.isfinite(v) else None for v in tag.z]
+                marks[tag.name] = tag.marks.tolist()
+        for i, r in enumerate(f.rows):
+            packet[r.key] = dict(b_start=r.b_start, a_start=r.a_start, s=r.sign, d=r.d,
+                                 y=f.y[i], own=f.p[i], context=f.c[i],
+                                 bet=f.c[i]+10*r.sign, weight=f.w[i])
+        out = StringIO()
+        with patch.dict(check.VIEW, view, clear=True), redirect_stdout(out):
+            check.replay(check.reconstruct(z, marks), "nominal", packet)
+        losses = " ".join(f"{v:.6f}" for v in (f.b, f.context, f.bet, f.reverse, f.rotated))
+        self.assertIn(losses, out.getvalue())
+        self.assertIn("Z interval " + " ".join(f"{v:.6f}" for v in f.interval), out.getvalue())
+        self.assertIn("matched, max absolute difference", out.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()
