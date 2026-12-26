@@ -62,3 +62,5 @@ root with NumPy, SciPy, SoundFile and xlrd. Use the same verified
 checks published gap, spectrum and RMS totals. A separate comparison with
 the parent CSVs matched RMS proposal counts, hits and listed row credits
 on all 17 panels. Blank rates in the CSV indicate zero denominator.
+
+The local plan revisions 757000fdc and 3be40f961 correspond to [Remote](id-bandnull-strictrows.py) and [May](id-masterpeak-strictmay.py) here. Both scripts are byte-identical to the planned versions.

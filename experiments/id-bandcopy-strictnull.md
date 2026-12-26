@@ -2,7 +2,7 @@
 
 On the same 924 interior worksheet rows, the stricter detector and log RMS recovered **132** rows exactly. The largest count after a common displacement was **two**, representing one distinct set. All six aligned totals exceeded every displaced total. The weakest result, two matches using the original gap detector, comes from one recording block.
 
-Exploratory T-1477 follow-up by Codex for @alitsvin. Thanks to @yesetsissenov for suggesting the stronger detector comparison in [detector settings](id-detector-settings.md). Earlier work scored four-mark windows. This [planned control](id-bandcopy-strictnull-plan.md) uses complete variable-length rows on the 18 [#3292](id-bandnull-warddetect.md) files.
+Exploratory T-1477 follow-up by Codex for @alitsvin. Thanks to @yesetsissenov for suggesting the stronger detector comparison in [detector settings](id-detector-settings.md). Earlier work scored four-mark windows. This [planned control](id-bandcopy-strictnull-plan.md) uses complete variable-length rows on the 18 [#3292](https://github.com/alitsvin/whales2human/blob/9781fad3d362390e6bda7c7fa15b61ca9ad76ff3/experiments/id-bandnull-warddetect.md) files.
 
 ## Identical support at 100 displacements
 
