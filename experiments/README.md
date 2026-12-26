@@ -1168,6 +1168,8 @@ The [T02 disagreement replay](../theories/failed/veto.md#limits-and-replay) comp
 
 The [three-role order replay](three-order/README.md) measures sensitivity to missing starts, tests pulse separation and estimates which changes in repeat counts the pace comparison can detect.
 
+
+[T-2291 · A fixed total peak budget favored matches over two-row coverage](id-wholebudget.md)
 [T-781 · Reproduce the even opening comparison](../theories/failed/even-opening.md#replay)
 
 [T-781 · Compare with the previous opening](rhythm-specificity.md#replay)
@@ -1199,8 +1201,6 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 [T-1204 · Selective catalogue matching](id-selective.md)
 
 [T-1041 · Previous dates and spectral category](voice-stability.md)
-
-[T-2291 · A fixed total peak budget favored matches over two-row coverage](id-wholebudget.md)
 
 [T-1729 · Channel changes and adult assignments](id-coloration.md)
 

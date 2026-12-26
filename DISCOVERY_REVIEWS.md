@@ -1736,8 +1736,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1622](https://github.com/DenisSergeevitch/whales2human/pull/1622). No discovery changed. [T-1622](theories/failed/id-peakquality.md) Both directions missed 90% mark precision. Matched counts tied on recovered series.*
 
-*Reviewed 2026-12-23 in [#2291](https://github.com/DenisSergeevitch/whales2human/pull/2291). No discovery changed. [T-2291](theories/failed/id-wholebudget.md) On one selected tag grid all 139 channel-one picks matched marks, but zero of 52 eligible seconds retained two marks per role. This is a coverage test only.*
-
 *Reviewed 2026-12-22 in [#1729](https://github.com/DenisSergeevitch/whales2human/pull/1729). No discovery changed. [T-1729](theories/failed/id-coloration.md) Earlier-only recovery fell to 28/132, below 25%.*
 
 *Reviewed 2026-12-23 in [#1802](https://github.com/DenisSergeevitch/whales2human/pull/1802). No discovery changed. [T-1802](theories/failed/id-tailgate.md) Rejection changed with the calibration animals and failed on later absences.*
@@ -1765,6 +1763,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#1047](https://github.com/DenisSergeevitch/whales2human/pull/1047). No discovery changed. [T-1047 · unit-order](theories/failed/unit-order.md) — Ordered and sorted gaps both scored 12/12 held-out units. Gain 0 points, exact tail 37/66. The new test classifies whole catalogues and does not change W04's fourth-click forecast.*
 
 *Reviewed 2026-12-21 in [#1049](https://github.com/DenisSergeevitch/whales2human/pull/1049). No discovery changed. [T02 · local-echo](theories/current/local-echo.md) — The local rule cut error 36.2% vs repeating the wearer on 107 EC1 trials but raised it 16.3% on 83 disjoint trials. Conditional next-call timing patterns do not establish a new listener response or change W03.*
+
+
+*Reviewed 2026-12-23 in [#2291](https://github.com/DenisSergeevitch/whales2human/pull/2291). No discovery changed. [T-2291](theories/failed/id-wholebudget.md) On one selected tag grid all 139 channel-one picks matched marks, but zero of 52 eligible seconds retained two marks per role. This is a coverage test only.*
 
 *Reviewed 2026-12-21 by @artkruglov in [#1050](https://github.com/DenisSergeevitch/whales2human/pull/1050). No discovery changed. The [T02 forecast](theories/failed/trio-replies.md) lost to prior activity and tempo. A [corrected pulse lookup](theories/failed/caller-transfer.md) and a short audio overlap clarify coverage without establishing the recipient. No progress stage changed.*
 
