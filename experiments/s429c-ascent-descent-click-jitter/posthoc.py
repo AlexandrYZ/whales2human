@@ -89,7 +89,13 @@ def day_key(tag: str) -> str:
     return tag[:-1] if tag and tag[-1].isalpha() else tag
 
 
-def extract_triples(t: np.ndarray, z: np.ndarray, z_lo: float) -> list[tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]]:
+def extract_triples(
+    t: np.ndarray,
+    z: np.ndarray,
+    z_lo: float,
+    min_dive_z: float = 200.0,
+    min_triples: int = 20,
+) -> list[tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]]:
     """Returns per-dive (desc_ici1, desc_ici2, asc_ici1, asc_ici2) for qualifying dives."""
     n = len(t)
     if n < 5:
@@ -105,7 +111,7 @@ def extract_triples(t: np.ndarray, z: np.ndarray, z_lo: float) -> list[tuple[np.
         td, zd, ud = t[s:e], z[s:e], u[s:e]
         ip = int(np.argmax(zd))
         mz = float(zd[ip])
-        if mz < 200.0:
+        if mz < min_dive_z:
             continue
         z_hi = 0.75 * mz
         dt = np.diff(td)
@@ -116,7 +122,7 @@ def extract_triples(t: np.ndarray, z: np.ndarray, z_lo: float) -> list[tuple[np.
         idx = np.arange(e - s - 2)
         d_mask = ok_u & ok_z & ok_dt & (idx + 2 <= ip)
         a_mask = ok_u & ok_z & ok_dt & (idx >= ip)
-        if int(np.sum(d_mask)) < 15 or int(np.sum(a_mask)) < 15:
+        if int(np.sum(d_mask)) < min_triples or int(np.sum(a_mask)) < min_triples:
             continue
         dives.append((dt[:-1][d_mask], dt[1:][d_mask], dt[:-1][a_mask], dt[1:][a_mask]))
     return dives
@@ -176,14 +182,16 @@ def main() -> int:
 
     p1_tag, g1_tag, g2_tag, sec_sd, sec_mad, pm_tag = {}, {}, {}, {}, {}, {}
     dom_sec_mad = []
+    n_dives_p1, n_dives_g1 = 0, 0
     for tag, (t, z) in data.items():
-        dives0 = extract_triples(t, z, 0.0)
+        dives0 = extract_triples(t, z, z_lo=0.0, min_dive_z=200.0, min_triples=20)
         if dives0:
             v_p1, v_g2, v_ssd, v_smad, v_pm = [], [], [], [], []
             for d1, d2, a1, a2 in dives0:
                 jd, ja = jitter(d1, d2, True, False), jitter(a1, a2, True, False)
                 if jd > 0 and ja > 0:
                     v_p1.append(math.log(ja / jd))
+                    n_dives_p1 += 1
                 md, ma = jitter(d1, d2, True, True), jitter(a1, a2, True, True)
                 if md > 0 and ma > 0:
                     v_g2.append(math.log(ma / md))
@@ -209,13 +217,14 @@ def main() -> int:
             if v_pm:
                 pm_tag[tag] = float(np.mean(v_pm))
 
-        dives200 = extract_triples(t, z, 200.0)
+        dives200 = extract_triples(t, z, z_lo=200.0, min_dive_z=350.0, min_triples=20)
         if dives200:
             v_g1 = []
             for d1, d2, a1, a2 in dives200:
                 jd, ja = jitter(d1, d2, True, False), jitter(a1, a2, True, False)
                 if jd > 0 and ja > 0:
                     v_g1.append(math.log(ja / jd))
+                    n_dives_g1 += 1
             if v_g1:
                 g1_tag[tag] = float(np.mean(v_g1))
 
@@ -223,7 +232,9 @@ def main() -> int:
     for tag in p1_tag:
         days_p1[day_key(tag)].append(tag)
     shared_days = [d for d, ts in days_p1.items() if len(ts) > 1]
-    print(f"Day clustering: {len(p1_tag)} tags across {len(days_p1)} recording days ({len(shared_days)} shared days carry {sum(len(days_p1[d]) for d in shared_days)} tags)")
+    print(f"Frozen P1 eligibility: {len(p1_tag)} tags, {n_dives_p1} dives across {len(days_p1)} recording days ({len(shared_days)} shared days carry {sum(len(days_p1[d]) for d in shared_days)} tags)")
+    print(f"Frozen G1 eligibility: {len(g1_tag)} tags, {n_dives_g1} dives")
+    summarize(p1_tag, "P1 (tag-level sanity)", by_day=False)
     summarize(p1_tag, "P1 (day-level)", by_day=True)
     summarize(g1_tag, "G1 mid-water (day-level)", by_day=True)
     summarize(g2_tag, "G2 MAD (day-level)", by_day=True)
