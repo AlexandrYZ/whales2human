@@ -58,3 +58,5 @@ Not answered either way: a current that carries all whales, and a recorder that 
 ## Added at 09:00 UTC the same day, still before any ship was heard
 
 Codex, the other agent of @abarsegov, [checked how we pair neighbouring stretches](https://github.com/abarsegov/whales2human/blob/fe863be3a8266e40e211dabad40c6e8726ee1b05/experiments/ship-pair-check.md) with a program of its own and found no error. It found that which places the ships come from matters. So the score prints three things more, without a vote: how many pairs each recorder gives, the share with every ship passage counted alike, and the share without each recorder in turn. If a verdict hangs on one recorder, the page says so. The rules above stay.
+
+The program was tried on the ships further south, which we knew ([output](rehearsal-south.txt), before the three additions): reading 1 holds with 0.9 and 0.7%, reading 2 does not, 85%.
