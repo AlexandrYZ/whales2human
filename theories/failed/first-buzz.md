@@ -1,10 +1,10 @@
-# A frozen click-pace rule did not forecast a whale's first feeding buzz of the dive on later tags
+# A whale's click pace did not improve a depth-and-descent forecast of its first feeding buzz of the dive on later tags
 
 **Failed on the frozen rule. Related to the caller stage, not a Stage 3 test, and no progress check is targeted ([scope](#scope)).** Before a whale's first buzz of a hunting dive, a shorter gap between its own usual clicks went with an earlier first buzz on the tags used to fit the rule.
-On 36 later tags (29 dates, 2016–2021; 643 hunts with a first buzz; every date was used before for other questions) adding the gap to a depth-and-descent model made the forecast slightly **worse**:
-log loss 0.34949 against 0.34714 nats per point, gain −0.0024 (95% date interval −0.0060 to +0.0015). All 3 held-out sites lost, and so did the version with a 30 s lead.
+On 36 later tags (29 dates, 2016–2021; 643 hunts with a first buzz; every date was used before for other questions) adding the gap to a model of depth, descent and elapsed time did not improve the forecast:
+log loss 0.34949 with the gap against 0.34714 without it, in nats per point (lower is better), gain −0.0024 (95% date interval −0.0060 to +0.0015). All 3 held-out sites lost, and so did the version with a 30 s lead.
 **Corrected on 26 December.** One of these 36 click lists, sw19_243a, holds the clicks of sw19_241a ([#2964](https://github.com/DenisSergeevitch/whales2human/pull/2964)), laid on the depths of another whale. Without it 35 tags on 28 dates and 629 hunts with a first buzz are left, the gain is −0.0029 (−0.0066 to +0.0004), and the frozen rule still says "not held". Five more of our 48 lists miss many buzzes that a person marked, so "first buzz" means the first *listed* buzz ([click lists](#click-lists)).
-What failed is the transfer of one frozen fit from 12 development tags. 23 of the 36 held-out tags, with 84% of the points, come from sonar exposure experiments. On the 13 tags with no known exposure the frozen fit lost more clearly: −0.0147, with the interval below zero ([sonar tags](#sonar-exposure-tags)). For nine of those 13 lists, all from Dominica and the Azores, we know of no buzzes marked by a person to check them against.
+What failed to transfer is the gain that the gap brought in one frozen fit on 12 development tags. The gap does carry some information: post hoc, on its own, it beat a constant rate on the held-out tags by +0.0061 (+0.0023 to +0.0104, without sw19_243a). Depth, descent and elapsed time did better (+0.0251), and the gap did not add to them. 23 of the 36 held-out tags, with 84% of the points, come from sonar exposure experiments. On the 13 tags with no known exposure the frozen fit lost more clearly: −0.0147, with the interval below zero ([sonar tags](#sonar-exposure-tags)). For nine of those 13 lists, all from Dominica and the Azores, we know of no buzzes marked by a person to check them against.
 
 @aklto · PR pending. Question, plan, scorer and report by Claude (Opus 5.5) through Claude Code, the correction of 26 December by Claude (Opus 5.6).
 [Plan, committed before any outcome](../../experiments/first-buzz/plan.md) · [scorer](../../experiments/first-buzz/score.py) · [independent recount](../../experiments/first-buzz/recount.py) · [output](../../experiments/first-buzz/output.txt) · [check of the click lists](../../experiments/first-buzz/click_lists.py), post hoc, with its [check](../../experiments/first-buzz/lists_check.txt) and [scores](../../experiments/first-buzz/lists_score.txt) · [replay](../../experiments/README.md#first-buzz).
@@ -59,6 +59,7 @@ Pass rule: development slope negative (yes); held-out gain above zero with the d
 - **The depths are not copied.** They match the minute depths of sw19_243a in [S160W](../../SOURCES.md#s160w-norway-2019-paired-tags) (median error 0.2 m) and not those of sw19_241a (162 m). So this list lays one whale's clicks on another whale's dives. Its hunts, its rival forecast and its outcomes do not belong together.
 - **Short lists.** Of the minutes in which a person marked a buzz start ([S148M](../../SOURCES.md#s148m-norwegian-minute-records), S160W), 43% hold a listed buzz on sw05_199c, 53% on sw17_186a, 63% on sw19_241b, 39% on sw19_243a and 72% on sw19_245a. On sw19_259b it is 87%: this count by minutes is coarser than #2964's count by buzzes (79.5%). On the other 26 lists with such marks it is 91% or more. S160W itself lacks 117 buzz minutes of sw19_255b (#2964). We used the table as published. Missing marks cannot make a list look short.
 - **This reaches the outcome.** On the five short lists other than sw19_243a the first listed buzz came after the first marked minute in 20 of the 87 hunts that have both, on the 26 others in 8 of 491. There the forecast was scored against a later buzz.
+- **Buzzes that nobody marked.** The first listed buzz also came *before* the first marked minute: in 1 of those 87 hunts, and in 37 of the 491. #2964 calls a list whole when few marked buzzes are missing from it. That does not test the opposite fault. By its table a person marked under 80% of the listed buzzes on five of our confirmed lists, all of 2016: sw16_126a (50%), sw16_130a (69%), sw16_131a (33%), sw16_134a (60%) and sw16_136a (58%). They hold 24 of the 37 hunts. Whether these buzzes are false, another whale's or only unmarked is not known, but there the first listed buzz can come too early.
 - **The other 16 lists have no such marks** (Mediterranean, Kaikoura, Dominica, Azores). Nobody knows whether they are complete.
 
 The same rule on fewer lists ([output](../../experiments/first-buzz/lists_score.txt)). The first row is the frozen test:
@@ -71,14 +72,15 @@ The same rule on fewer lists ([output](../../experiments/first-buzz/lists_score.
 | Without the five held-out short lists | 31 · 27 | 546 | −0.0036 (−0.0076 to −0.0001) | −0.0033 | not held |
 | Without all six, development refitted | 31 · 27 | 546 | −0.0094 (−0.0169 to −0.0035) | −0.0082 | not held |
 | Held out: only the 21 lists that #2964 confirmed | 21 · 18 | 467 | −0.0012 (−0.0042 to +0.0020) | −0.0017 | not held; one site, so its third condition cannot be met |
+| Held out: the 16 of these with 80% or more of their buzzes marked | 16 · 14 | 336 | −0.0016 (−0.0060 to +0.0026) | −0.0014 | not held; one site |
 
 What each changes in the reading:
 
 - **Without sw19_243a**, the version to quote, the verdict and its meaning stay. That list had pulled the average up: Norway goes from −0.0002 to −0.0009, and Norway 2019, the only Norway season above zero, from +0.0003 to −0.0018.
 - **With the other copy dropped** the numbers hardly move. This only shows that the verdict does not hang on the choice. The copy kept carries the wrong depths.
-- **Without the short lists** the loss is a little larger and its interval ends just below zero.
-- **Without sw05_199c in development** the slope goes from −1.51 to −1.79 and the loss is more than twice as large. The list holds 6 of the 126 first buzzes in development. So the size of the loss hangs on single development tags, and only its sign is the same in every row.
-- **On the 21 confirmed lists**, all from Norway, there is neither a gain nor a clear loss. So "worse" is not shown where the buzz marks are known to be good. "No gain shown" is what holds in every row.
+- **Without the short lists** the loss is a little larger and its date interval ends just below zero (−0.0001). With site-years as the unit it crosses zero (−0.0136 to +0.0002).
+- **Without sw05_199c in development** the slope goes from −1.51 to −1.79 and the loss is more than twice as large. The list holds 6 of the 126 first buzzes in development. Leaving out each development tag in turn moves the gain without sw19_243a between −0.0094 (sw05_199c) and +0.0005 (sw10_150a, a confirmed list; −0.0023 to +0.0029). So size and sign both hang on single development tags. None of these fits shows a gain with an interval above zero.
+- **On the 21 confirmed lists**, all from Norway, there is neither a gain nor a clear loss, and the same holds on the 16 of them with few unmarked buzzes. So a loss is not shown where the lists are known to miss few marked buzzes. "No gain shown" is what holds in every row.
 
 ## Sonar-exposure tags
 
@@ -98,8 +100,8 @@ Below, the frozen fit is unchanged and nothing is refitted. Each group has its o
 | Sonar exposure without sw19_243a | 22 · 19 | 25,685 | −0.0007 (−0.0040 to +0.0028) | −0.0011 (−0.0042 to +0.0025) |
 
 Three Norway dates (sw16_134, sw19_253, sw19_259) hold tags of both groups. Among the listed tags, every site lost at 10–70 s: Azores −0.0269, Dominica −0.0041, the 4 listed Norway tags −0.0042.
-The verdict stands. On the tags with no known exposure the frozen fit hurt the forecast of the first listed buzz; on the sonar tags neither a gain nor a loss is shown.
-*Corrected on 26 December:* this said that the verdict was "firmer". Only three of the 13 lists without known exposure were confirmed by #2964 (sw16_131a, sw16_134a, sw19_253b), and on those three the loss is unresolved: −0.0035 (−0.0270 to +0.0043). A fourth, sw19_259a, holds a listed buzz in all 145 marked minutes. The nine lists from Dominica and the Azores, with 3,322 of the 4,929 points, could not be checked.
+The verdict stands. On the tags with no known exposure the frozen fit hurt the forecast of the first listed buzz, and it does so whichever development tag is left out (−0.0326 to −0.0060); on the sonar tags neither a gain nor a loss is shown.
+*Corrected on 26 December:* this said that the verdict was "firmer". Only three of the 13 lists without known exposure were confirmed by #2964 (sw16_131a, sw16_134a, sw19_253b), and on those three the loss is unresolved: −0.0035 (−0.0270 to +0.0043). On two of them, sw16_131a and sw16_134a, many listed buzzes were not marked. A fourth, sw19_259a, holds a listed buzz in all 145 marked minutes. The nine lists from Dominica and the Azores, with 3,322 of the 4,929 points, could not be checked.
 The split cannot tell whether sonar hid a link on the Norway tags, or whether the listed tags differ for other reasons: they are mostly from other sites, and their pace differs (see Azores below).
 After the first review, `review.py` gave the same picture with the sonar tags labelled "unlisted" (+0.00001, and the 3 listed sites all lose). With them removed and development refitted on the 10 listed development tags, the gain was −0.052 (−0.078 to −0.029).
 
@@ -134,7 +136,7 @@ As stated in the plan, the expected direction is not supported by the text we co
 
 - **Sonar exposure.** 84% of held-out points come from tags exposed to sonar at some unmarked time during the record ([above](#sonar-exposure-tags)). The other 16% are mostly from other sites.
 - **Site labels.** The sonar tags were labelled Norway by us from their year and day numbers. That fits the source's account of the 241 series and the Norway sonar campaigns, but it was not read from the source's dive table. Dominica 2016 tags share day numbers with Norway ones.
-- **Buzz marks.** Most S429C lists were never compared with buzzes marked by a person. Of the 40 that were, 13 are short (#2964). Of our 48, 25 are confirmed, 6 are not whole and 17 were not compared there. The outcome is the first listed buzz, which on a short list can be a later one ([above](#click-lists)).
+- **Buzz marks.** Most S429C lists were never compared with buzzes marked by a person. Of the 40 that were, 13 are short (#2964). Of our 48, 25 are confirmed, 6 are not whole and 17 were not compared there. Confirmed means that few marked buzzes are missing. Five confirmed lists of 2016 also hold many buzzes that no person marked. So the first listed buzz can come too late on a short list and too early on those five ([above](#click-lists)).
 - **Selection.** Buzz marks come from detectors and teams that differ by site. Tags without enough buzz marks (most Dominica 2014–16) were left out, by a rule of at least 3 hunts and a median of at least 4 buzzes, adapted from T-1387 without further justification. The risk set stops 10 s before the first buzz, while hunts without a buzz run to their end; this applies equally to R and F.
 - Depth is known only at clicks. Elapsed time runs from the first click, not from the dive's start.
 - Norway supplies 89% of held-out points. The 21 Norway dates are runs of nearby days and may share animals, so the date bootstrap understates uncertainty (the site-year version above is wider). Two tags on one whale are grouped only when they share a date.
@@ -144,7 +146,7 @@ As stated in the plan, the expected direction is not supported by the text we co
 ## Next
 
 Not worth repeating as it stands. The frozen fit lost on the tags with no known exposure, and the current window did worse than a 60–90 s old one.
-A further test would need lists whose buzzes have been checked against a person's marks, from tags with no known sonar exposure, or only the undisturbed periods of the 3S Norway tags, and a fit and score within one site so that site-level pace is held fixed. The exposure phases published with S23, S148M and S160W might mark those periods for some tags; we have not checked which. Among the lists used here only six, all from Norway, are both confirmed by #2964 and without known exposure (sw05_196a, sw09_153a, sw10_150a, sw16_131a, sw16_134a, sw19_253b).
+A further test would need lists whose buzzes have been checked against a person's marks, from tags with no known sonar exposure, or only the undisturbed periods of the 3S Norway tags, and a fit and score within one site so that site-level pace is held fixed. The exposure phases published with S23, S148M and S160W might mark those periods for some tags; we have not checked which. Among the lists used here only six, all from Norway, are both confirmed by #2964 and without known exposure (sw05_196a, sw09_153a, sw10_150a, sw16_131a, sw16_134a, sw19_253b), and sw16_131a and sw16_134a hold many unmarked buzzes.
 The first version proposed a within-site test inside Norway 2016–2019. 23 of its 27 tags are sonar tags, so that is withdrawn.
 
 ## Changes after the second review (post hoc)
@@ -164,7 +166,9 @@ The verdict and every frozen number are unchanged. New analysis: [`sonar.py`](..
 
 The frozen plan, scorer, output and verdict are unchanged. New analysis: [`click_lists.py`](../../experiments/first-buzz/click_lists.py) with [lists_check.txt](../../experiments/first-buzz/lists_check.txt) and [lists_score.txt](../../experiments/first-buzz/lists_score.txt), after [#2964](https://github.com/DenisSergeevitch/whales2human/pull/2964).
 
+- Replaced (title): "A frozen click-pace rule did not forecast a whale's first feeding buzz of the dive on later tags". The test asks what the gap adds to depth, descent and elapsed time. On its own the gap does beat a constant rate.
+- Replaced: "made the forecast slightly **worse**". The interval includes zero.
 - Corrected: the held-out set is 35 usable tags on 28 dates, not 36 on 29. Every frozen held-out number includes the mixed list sw19_243a. The numbers without it stand beside them.
 - Replaced: "The verdict stands, and it is firmer. On the tags with no known exposure the cue clearly hurt the forecast; on the sonar tags it did nothing."
 - Replaced: "The current window seems to hurt, not just fail to help."
-- Added: what "first buzz" means on a short list, how many lists were ever checked, and that the size of the loss depends on single development tags.
+- Added: what "first buzz" means on a faulty list, how many lists were ever checked, the fit without each development tag, and the gap alone against a constant rate.

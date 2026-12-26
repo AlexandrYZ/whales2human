@@ -45,7 +45,9 @@
    sw19_255c held depth error  0.0 m | marked minutes 212, with a listed buzz 100% | #2964 99% | first buzz same 7, earlier 0, later 0, unmarked 0, unlisted 0
    sw19_259a held depth error  0.0 m | marked minutes 145, with a listed buzz 100% | #2964 none | first buzz same 4, earlier 0, later 0, unmarked 0, unlisted 0
    sw19_259b held depth error  0.0 m | marked minutes 361, with a listed buzz  87% | #2964 80% | first buzz same 21, earlier 0, later 5, unmarked 0, unlisted 0
+   whole lists on which a person marked under 80% of the listed buzzes (#2964): sw16_126a (50%), sw16_130a (69%), sw16_131a (33%), sw16_134a (60%), sw16_136a (58%)
    other lists together: first listed buzz later than the first marked minute in 8 of 491 hunts that have both, earlier in 37
    short lists together: first listed buzz later than the first marked minute in 20 of 87 hunts that have both, earlier in 1
+   of the other lists, these 5 together: first listed buzz later than the first marked minute in 1 of 86 hunts that have both, earlier in 24
    foreign lists together: first listed buzz later than the first marked minute in 5 of 28 hunts that have both, earlier in 20
    no minute table for 16 lists: pm13_056a pm13_061a pm13_061b sw03_249c sw03_253a sw03_253b sw03_253c sw17_119c sw18_083a sw18_140a sw18_140b sw18_143a sw21_196a sw21_209a sw21_211a sw21_215a

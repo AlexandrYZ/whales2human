@@ -15,6 +15,9 @@ python3 -I -u click_lists.py score CLALL_TXT TAG_LIST OUT
     bounds for gaps on common rows use other draws than review.py. The version whose numbers the page quotes beside the
     frozen ones is the one without sw19_243a, as in #2964. recount.py scores that version once more with its own code.
     Version 2 keeps the clicks under the other name, where they carry the depths of another whale (see check).
+    Added on 26 December after a review, no vote either: version 6, which also leaves out the whole lists on which under
+    80% of the listed buzzes were marked by a person (the line of #2964, turned round), the site-year bounds of every
+    version, the fit without each development list in turn, and the gap alone against a constant rate.
 
 OUT is written by this program and holds what it prints.
 """
@@ -80,9 +83,10 @@ def load(clall, tags):
 
 
 def shares():
-    """Share of the marked buzzes on each list, as #2964 published it."""
+    """From the table of #2964: share of the marked buzzes that a list holds, whether it calls the list whole, and the
+    share of the listed buzzes that a person marked."""
     r = pd.read_csv(os.path.join(HERE, "..", "buzz-marks", "recordings.csv"))
-    return dict(zip(r.recording, r.share)), dict(zip(r.recording, r.whole == "yes"))
+    return dict(zip(r.recording, r.share)), dict(zip(r.recording, r.whole == "yes")), dict(zip(r.recording, r.listed_marked / r.listed.clip(1)))
 
 
 # ---------------------------------------------------------------- check
@@ -123,7 +127,7 @@ def lay(tt, zz, table):
 
 
 def check(clall, tags, s160w, s148m):
-    data, tab, (share, _) = load(clall, tags), minutes(s160w, s148m), shares()
+    data, tab, (share, whole, true) = load(clall, tags), minutes(s160w, s148m), shares()
     print("1. Clicks at the same second since the start, all ordered pairs of the", len(data), "lists")
     found = sorted(((equal(data[x][0], data[y][0])[1].mean(), x, y) for x in data for y in data if x != y), reverse=True)
     for p, x, y in found[:5]:
@@ -159,13 +163,18 @@ def check(clall, tags, s160w, s148m):
             elif len(q) or len(p):
                 n["unmarked" if len(q) else "unlisted"] += 1
         kind = "foreign" if k == FOREIGN else "short" if share.get(k, 1) < WHOLE else "other"
+        kinds = [kind] + ["unmarked"] * (whole.get(k, False) and true[k] < WHOLE)
         for c in n:
-            total.setdefault(kind, dict.fromkeys(n, 0))[c] += n[c]
+            for q in kinds:
+                total.setdefault(q, dict.fromkeys(n, 0))[c] += n[c]
         print(f"   {k} {'dev ' if year <= 2013 else 'held'} depth error {err:4.1f} m | marked minutes {seen.sum():3d}, with a listed buzz {(held & seen).sum() / seen.sum():4.0%}"
               f" | #2964 {'%.0f%%' % (100 * share[k]) if k in share else 'none'} | first buzz " + ", ".join(f"{c} {v}" for c, v in n.items()))
+    many = [k for k in data if whole.get(k, False) and true[k] < WHOLE]
+    print("   whole lists on which a person marked under 80% of the listed buzzes (#2964):", ", ".join(f"{k} ({true[k]:.0%})" for k in many))
     for kind, n in total.items():
         both = n["same"] + n["earlier"] + n["later"]
-        print(f"   {kind} lists together: first listed buzz later than the first marked minute in {n['later']} of {both} hunts that have both, earlier in {n['earlier']}")
+        name = {"unmarked": f"of the other lists, these {len(many)}"}.get(kind, f"{kind} lists")
+        print(f"   {name} together: first listed buzz later than the first marked minute in {n['later']} of {both} hunts that have both, earlier in {n['earlier']}")
     none = [k for k in data if k not in tab]
     print(f"   no minute table for {len(none)} lists: {' '.join(none)}")
 
@@ -205,6 +214,55 @@ def groups(data, label):
                   f"first buzzes {ev} gain {diff[m].mean():+.5f}  95% date CI {lo:+.5f} .. {hi:+.5f}")
 
 
+def seasons(data, label):
+    """Bounds of the gain with held-out dates grouped by site and year, seed of review.py."""
+    held, diff = fitted(s.build(data, 10.0, 60.0)[0])
+    u, inv = np.unique((held.site + ":" + held.year.astype(str)).to_numpy(), return_inverse=True)
+    sums, n, rng = np.bincount(inv, weights=diff), np.bincount(inv), np.random.default_rng(7)
+    bs = [sums[k].sum() / n[k].sum() for k in (rng.integers(0, len(u), len(u)) for _ in range(2000))]
+    print(f"[{label}] {len(u)} site-years: 95% {np.percentile(bs, 2.5):+.5f} .. {np.percentile(bs, 97.5):+.5f}; " + ", ".join(f"{k} {a / b:+.5f}" for k, a, b in zip(u, sums, n)))
+
+
+def bounds(diff, held):
+    """Gain and date bounds, seed of score.py."""
+    sonar.rng = np.random.default_rng(1)
+    lo, hi = sonar.date_ci(diff, held.date.to_numpy())
+    return f"{diff.mean():+.5f} ({lo:+.5f} .. {hi:+.5f})"
+
+
+def one_out(data):
+    """The fit without each development list in turn, on three held-out sets."""
+    df, _ = s.build(data, 10.0, 60.0)
+    pick = {"all 36": lambda h: h.tag != "", f"without {FOREIGN}": lambda h: h.tag != FOREIGN,
+            "no known exposure": lambda h: ~h.tag.isin(sonar.SONAR)}
+    seen = {n: [] for n in pick}
+    for tag in [None] + sorted(df.tag[df.year <= 2013].unique()):
+        held, diff = fitted(df[df.tag != tag])
+        text = []
+        for n, f in pick.items():
+            m = f(held).to_numpy()
+            text.append(f"{n} {bounds(diff[m], held[m])}")
+            if tag:
+                seen[n].append((diff[m].mean(), tag))
+        print(f"   development without {tag or 'none':9s} | " + " | ".join(text))
+    for n, v in seen.items():
+        print(f"   {n}: from {min(v)[0]:+.5f} ({min(v)[1]}) to {max(v)[0]:+.5f} ({max(v)[1]}), below zero in {sum(g < 0 for g, _ in v)} of {len(v)}")
+
+
+def alone(data):
+    """The gap alone, and the two models, against the constant rate of the development points."""
+    for gap, name in ((10.0, "(t+10, t+70]"), (30.0, "(t+30, t+90]")):
+        df, _ = s.build(data, gap, 60.0)
+        dev = df[df.year <= 2013]
+        X, y, rate = dev[sonar.COLS].to_numpy(), dev.y.to_numpy(), dev.y.mean()
+        models = (("gap alone", lambda a: a[:, 5:6]), ("R", lambda a: s.design(a, False)), ("F", lambda a: s.design(a, True)))
+        for label, out in (("all 36", []), (f"without {FOREIGN}", [FOREIGN]), ("no known exposure", list(sonar.SONAR))):
+            h = df[(df.year >= 2014) & ~df.tag.isin(out)]
+            base = -np.where(h.y > 0, np.log(rate), np.log(1 - rate))
+            print(f"   {name} {label}: gain over the constant, " + ", ".join(
+                f"{n} {bounds(base - s.loss(s.fit(f(X), y), f(h[sonar.COLS].to_numpy()), h.y.to_numpy()), h)}" for n, f in models))
+
+
 def counts(data, label):
     for name, late in (("development", False), ("held out", True)):
         sub = {k: v for k, v in data.items() if (v[5] >= 2014) == late}
@@ -216,12 +274,7 @@ def counts(data, label):
 def others(data, label):
     """The checks without a vote that the page quotes, on the lists in data."""
     df, _ = s.build(data, 10.0, 60.0)
-    held, diff = fitted(df)
-    key = (held.site + ":" + held.year.astype(str)).to_numpy()
-    u, inv = np.unique(key, return_inverse=True)
-    sums, n, rng = np.bincount(inv, weights=diff), np.bincount(inv), np.random.default_rng(7)
-    bs = [sums[k].sum() / n[k].sum() for k in (rng.integers(0, len(u), len(u)) for _ in range(2000))]
-    print(f"[{label}] {len(u)} site-years: 95% {np.percentile(bs, 2.5):+.5f} .. {np.percentile(bs, 97.5):+.5f}; " + ", ".join(f"{k} {a / b:+.5f}" for k, a, b in zip(u, sums, n)))
+    held = df[df.year >= 2014]
     X, y = held[sonar.COLS].to_numpy(), held.y.to_numpy()
     R, F = s.fit(s.design(X, False), y), s.fit(s.design(X, True), y)
     print(f"[{label}] refitted on held out: slope {F[2][-1] / F[1][-1]:+.3f}, in-sample gain {(s.loss(R, s.design(X, False), y) - s.loss(F, s.design(X, True), y)).mean():+.5f}; "
@@ -238,7 +291,7 @@ def others(data, label):
 
 
 def rescore(clall, tags):
-    data, (share, whole) = load(clall, tags), shares()
+    data, (share, whole, true) = load(clall, tags), shares()
     short = [k for k in data if k in whole and not whole[k]]
     late = [k for k in short if data[k][5] >= 2014]
     print("lists here that #2964 calls not whole:", ", ".join(f"{k} ({share[k]:.0%})" for k in short))
@@ -253,7 +306,8 @@ def rescore(clall, tags):
             f"2 without {ORIGINAL}, {FOREIGN} kept": [ORIGINAL],
             f"3 without the {len(late)} held-out short lists": late,
             f"4 without all {len(short)} short lists, refitted": short,
-            "5 held-out lists that are whole": [k for k in data if data[k][5] >= 2014 and not whole.get(k, False)]}
+            "5 held-out lists that are whole": [k for k in data if data[k][5] >= 2014 and not whole.get(k, False)],
+            "6 those of 5 with 80% of their buzzes marked": [k for k in data if data[k][5] >= 2014 and not (whole.get(k, False) and true[k] >= WHOLE)]}
     lines = []
     for label, out in sets.items():
         sub = {k: v for k, v in data.items() if k not in out}
@@ -261,6 +315,7 @@ def rescore(clall, tags):
         counts(sub, label)
         _, a, b, word = rule(sub, label)
         groups(sub, label)
+        seasons(sub, label)
         lines.append((label, a, b, word))
         if label[0] in "01":
             others(sub, label)
@@ -275,6 +330,10 @@ def rescore(clall, tags):
     for label, a, b, word in lines:
         print(f"{label}: slope {a[0]:+.3f}, gain {a[1]:+.5f} (change {a[1] - lines[0][1][1]:+.5f}), lower bound {a[2]:+.5f}, "
               f"sites above zero {sum(g > 0 for g in a[3].values())} of {len(a[3])}, 30 s lead {b[1]:+.5f} -> {word}")
+    print("\n--- the fit without each development list in turn, gain at (t+10, t+70] with 95% date CI ---")
+    one_out(data)
+    print("\n--- against a constant rate fitted on development, with 95% date CI ---")
+    alone(data)
 
 
 if __name__ == "__main__":
