@@ -128,7 +128,11 @@ carry another `REC` in S19A at the same time. Three more rows (two sw091b, one
 sw133b) have no S19A row with their clicks. The repair finds the 173 rows by
 tag, click count, gaps within 1 ms and start within 2 ms, each with one fit. On
 the 501 held rows that the frozen join finds and the repair rule fits as well,
-both give the same label. On the development dates it adds no row.
+both give the same label. On the development dates it adds no row. Two rows of
+sw090a (1999 and 2300) share `REC` and `TsTo` with a second S19A row, and the
+frozen join took that row's label. By their clicks they are the wearer's. With
+both corrected, development has 151 near/far calls, not 150; far ends first 0
+and near ends first 3 stay, and the bootstrap bound is −0.0056.
 
 | Held rows | Frozen join | Repaired join |
 | --- | ---: | ---: |

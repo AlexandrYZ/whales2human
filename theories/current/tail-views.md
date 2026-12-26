@@ -136,7 +136,10 @@ The 69 include the 7 calls of 12 May 2016. All are credited to the wearer of
 133a. S19A leaves the label blank on every row of 133b, so they count only if a
 blank means "not credited". Under both readings the far view ends first once and
 the near view never. The links, the end and start differences and the verdict do
-not depend on labels. The development labels do not change.
+not depend on labels. On the development dates the repair adds no row, but two
+rows of 090a (1999 and 2300) had taken the label of another call with the same
+recording name and start time. With both corrected the development count is 151
+near/far calls, not 150, still 0 far-first and 3 near-first.
 
 ## What this cannot exclude
 
@@ -186,8 +189,8 @@ The plan is frozen and stays as committed. Read it with these notes of
 ## Related work
 
 - [T-2698](ending-sound.md) tests the same rival on the sound. It searched 16
-  endings for clicks nobody marked and found one, 172 ms after a last mark, in a
-  call of a whale without the tag.
+  endings for clicks nobody marked and found two, both in calls of whales without
+  the tag: one 172 ms after a last mark, one inside a long gap.
 - [T-297](pair-range.md) and [T-208](own-tag-reply.md) linked calls of 091a/b to
   time the two whales. T-208 found no candidates on 100a/b.
 - [T-1987](../failed/ipi-vector-ties.md) compared pulse intervals of the same

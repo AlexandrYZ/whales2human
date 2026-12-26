@@ -63,20 +63,21 @@ def fits(r, labels, shift):
 
 def repaired_join(rows, labels, joined):
     """Labels by line: frozen where the frozen join found a row, else by click times."""
-    out, missing, doubt, checked, same = {}, [], 0, 0, 0
+    out, missing, doubt, checked, differ = {}, [], 0, 0, {}
     for r in rows:
         fit = fits(r, labels, SHIFT.get(r["tag"], 0.0))
         if joined[r["line"]]:
             out[r["line"]] = r["focal"]
             if fit:
                 checked += 1
-                same += any(q["focal"] == r["focal"] for q in fit)
+                if all(q["focal"] != r["focal"] for q in fit):
+                    differ[r["line"]] = fit[0]["focal"]
         elif fit:
             out[r["line"]] = fit[0]["focal"]
             doubt += len(fit) > 1
         else:
             missing.append(r)
-    return out, missing, doubt, checked, same
+    return out, missing, doubt, checked, differ
 
 
 def credited(value):
@@ -112,10 +113,11 @@ def near_far(links, blank_is_unknown):
 def label_section(name, rows, links, offsets, labels):
     print(f"\n== {name}: caller labels ==")
     old = {r["line"]: r["focal"] for r in rows}
+    by_line = {r["line"]: r for r in rows}
     # Focal can itself be blank, so count frozen joins on the key, not on the value
     keys = {q["key"] for qs in labels.values() for q in qs}
     joined = {r["line"]: (r["rec"], round(r["times"][0], 3)) in keys for r in rows}
-    fixed, missing, doubt, checked, same = repaired_join(rows, labels, joined)
+    fixed, missing, doubt, checked, differ = repaired_join(rows, labels, joined)
     print("tag      rows  no S19A row, frozen join  no S19A row, repaired join")
     for tag in sorted({r["tag"] for r in rows}):
         rs = [r for r in rows if r["tag"] == tag]
@@ -123,7 +125,7 @@ def label_section(name, rows, links, offsets, labels):
               f"  {sum(r['tag'] == tag for r in missing):>26}")
     print(f"all     {len(rows):>5}  {sum(not v for v in joined.values()):>24}  {len(missing):>26}")
     print(f"rows the repair adds: {len(fixed) - sum(joined.values())}, with more than one fit: {doubt}")
-    print(f"the repair rule tried on rows the frozen join finds: {checked} fit, {same} with the same Focal")
+    print(f"the repair rule tried on rows the frozen join finds: {checked} fit, {checked - len(differ)} with the same Focal")
     if name == "held":
         d = [r["times"][0] - q["t0"] for r in rows if r["tag"] in SHIFT for q in fits(r, labels, None)]
         print(f"sw133a, S01 start minus S19A start of equal calls, no shift assumed: "
@@ -148,6 +150,20 @@ def label_section(name, rows, links, offsets, labels):
                   f"frozen bootstrap upper {u2:+.4f}")
         out = quiet(tv.report, links, False).strip().splitlines()
         print(out[-1])
+    if differ:
+        # REC and TsTo fit two S19A rows; the frozen join keeps the later one
+        for r in rows:
+            r["focal"] = differ.get(r["line"], fixed.get(r["line"], ""))
+        recs = near_far(links, False)
+        k = tv.tallies(recs)
+        u2, _ = tv.boot_upper(recs, lambda t: (t["F"] - t["Nr"]) / t["NF"] if t["NF"] else None)
+        print(f"\n-- {name}, labels taken by clicks where the two joins differ --")
+        for x, focal in sorted(differ.items()):
+            r = by_line[x]
+            n = sum(q["key"] == (r["rec"], round(r["times"][0], 3)) for q in labels[r["tag"]])
+            print(f"row {x} ({r['tag']}): {n} S19A rows with its REC and TsTo, Focal {old[x]} by the frozen join, {focal} by clicks")
+        print(f"near/far calls: NF {k['NF']}, far ends first {k['F']}, near ends first {k['Nr']}, "
+              f"frozen bootstrap upper {u2:+.4f}")
     for r in rows:
         r["focal"] = old[r["line"]]
 
