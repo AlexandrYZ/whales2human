@@ -44,3 +44,7 @@ git diff --exit-code -- 'experiments/id-rank*.csv'
 ```
 
 Expect unchanged tables and matching digests in the main and independent calculations.
+
+## Other paired dates
+
+[Outside sw090](id-ranktransfer.md), the stability and equal-count margin rules kept exactly the same ten comparisons. Their nine agreements were forced by rank counts within each group.
