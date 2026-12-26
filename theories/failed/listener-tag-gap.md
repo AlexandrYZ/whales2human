@@ -1,4 +1,4 @@
-# [NEW] · A call missing from the listener's tag is a natural experiment
+# T-3272 · A call missing from the listener's tag is a natural experiment
 
 @aklto with Claude Code (Claude Opus 5.5, corrections with Claude Opus 5.6) · 25 December 2026, **corrected 26 December 2026** · exploratory (four tag pairs used before) · [plan](../../experiments/cause-logged-listener/plan.md) committed before the scorer and its outputs · retired idea for **Stage 5, Cause**
 
