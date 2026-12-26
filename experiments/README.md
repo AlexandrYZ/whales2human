@@ -60172,3 +60172,11 @@ python3 -I "$H/after.py" "$D/clall.txt" "$D/sperm-whale-dialogues.csv" "$D/pacif
 
 Each program takes under half a minute. Expect 38 of 83 hunting forecasts right beside 93% in the calls, difference −0.47 (−0.73 to −0.25), verdict *it belongs to calls*. Counted a second time by the same agent with plain loops and with the reading rules as T-3250's `recount.py` has them: the same 83 forecasts, 38 right.
 
+## T-2841 Fixed-ms vs fixed-% click-timing tolerance in 2023 Galapagos (`S03`)
+
+Pre-registered plan: [`experiments/weber-galapagos/plan.md`](weber-galapagos/plan.md) (frozen in `952292928`). Report: [`theories/failed/weber-galapagos.md`](../theories/failed/weber-galapagos.md).
+
+```sh
+python3 -I experiments/weber-galapagos/score.py --s03 "$D/S03/codasp.galapagos.20260423.csv" --out experiments/weber-galapagos/results.json
+python3 -I experiments/weber-galapagos/check.py --s03 "$D/S03/codasp.galapagos.20260423.csv"
+```
