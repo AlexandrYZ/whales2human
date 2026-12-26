@@ -40,3 +40,7 @@ OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_bandc
 ## T-1641 gap transfer
 
 [Replay](id-bandcopy-adeongap.md) · Excluding one SAV training date leaves zero answers at 0.95. At fixed volume the natural outsider count among issued links rises from 7 to 10. Screening geometry leaves no BLE pairs.
+
+## T-1622 peak transfer
+
+[Replay](id-bandcopy-adeonpeaks.md) · After the same day exclusion full pick precision is 86.07% and 88.19%, below 90% in both directions. Equal budgets tie on recovered sequences.
