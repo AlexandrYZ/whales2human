@@ -43,7 +43,7 @@ rival indices, lags and early and late counts against that independent
 roster. All 71 queries and 145 alternatives agreed.
 
 ```sh
-PYTHONPATH=../inputs/landers3536/lib ../inputs/env/bin/python -B experiments/id_landclash.py ../inputs/landers3536
+python3 -IB experiments/id_landclash.py "$INPUTS"
 ```
 
 In the CSV, share, separate, direct and both count pairs meeting

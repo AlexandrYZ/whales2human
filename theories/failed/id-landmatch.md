@@ -105,3 +105,13 @@ gave 19/30 correct. Strictly earlier late dates gave 10/30 including
 15 first-day holds. In a separate check on the earlier files, later
 clicks fit the original delay in 76/85 supported pairs, but 25 of those
 had competing peaks. Delay persistence cannot uniquely identify a source.
+
+## Ambiguous links
+
+[Exchanging the delays](../../experiments/id-landexchange.md) between
+competing directions dropped subsequent matches from 86.71% to 1.74%
+with equal date weights on 52 supported queries with disjoint windows.
+Yet 44 of 60 queries with multiple testable alternatives retained
+multiple links. Geometry selected a continuing link in 60 of 71
+queries versus 61 by early match count. These results explain why
+a stable delay alone cannot identify a unique source.
