@@ -2971,6 +2971,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-25 | @alitsvin · [#3023](https://github.com/DenisSergeevitch/whales2human/pull/3023) | [T-2535](theories/failed/id-audiochannel.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) catalogue linkage, Paradise et al. [S07](#s07-wham-clips) stereo audio and Assayag et al. [S19A](#s19a-retagged-deployment) timing from the Dominica Sperm Whale Project. [Match alternate clicks](experiments/id-bandstereo.md) in 98 sw061b clips. Screen 218 linked crops for overlap and verify common audio by sample displacement. Check [S62R](#s62r-remote-codas) CETI22-027 tracks and worksheet marks from Project CETI, DSWP and the University of Haifa annotation team against the paired-opening manifest. Audit [S04](#s04-may-recordings) paired excerpts 15/19 and 16/21 from Gubnitsky et al., DSWP, CETI and Haifa for time-matched alternatives. Check S01 and S19A click selections, doubled S07 peaks and [S58B](#s58b-spectral-labels) cue coverage from Beguš et al. Test synthetic sums and copies of 14 S07 clicks from clips 1360 and 1381 and test the same gate on 45 other disjoint S07 pairs under local, fixed and equal-size calibration. Rotate the calibration pair and count distinct clicks. Compare S01 and S19A times and scan 219 S07 crops for duplicate pulse windows. Derived comparisons and timing checks only. |
 | 2026-12-25 | @NikitaZhidkov · [#2754](https://github.com/DenisSergeevitch/whales2human/pull/2754) | [T-2754 Fin whales and a neighbour's note](theories/failed/fin-duet.md) | New source [S2754F](#s2754f-fin-whale-notes-off-kauai), Guazzo 2025, CC BY-NC 4.0, SHA-256 of our saved table checked. Times and places of 130,402 notes. Tracks, usual lengths, shifts and made-up worlds are ours. No source rows published. |
 | 2026-12-25 | @lebedevilya · [#2850](https://github.com/DenisSergeevitch/whales2human/pull/2850) | [T-2850 · Raw closing-gap scaling with disjoint opening tempo (`S782M` & `S03`)](theories/current/opening-tempo-cross-ocean.md) | Reuse [S782M](#s782m-mediterranean-dialects) (`67148f6e…`, `clean`, `date`, `loc`, `codatype`, `nclicks`, `ICI1..ICI9`) and [S03](#s03-galapagos-codas) (`7836c5e6…`, `date`, `ICI1..ICI25`) for disjoint opening-tempo LODO regression and 199-draw last-gap shuffle nulls. Derived summary metrics only; no source rows published. |
+| 2026-12-25 | @GusevV1987 · [#2917](https://github.com/DenisSergeevitch/whales2human/pull/2917) | [T-1574 Blue whale B-call pitch, measured again from the sound](experiments/blue-pitch/from-sound/README.md) | One hour of each of 652 September and October days, 2015 to 2026, 55 spring hours, 58 pilot hours of August and November and up to 20 min around each of 33 sample calls (five have less, 10.9 to 19.1 min, because the day file begins or ends there) from MBARI's 2 kHz day files ([S470M](#s470m-monterey-recordings), CC BY 4.0), read by byte ranges. Also 4 s pieces around 1,287 ten-minute marks and 36 midnights to look for gaps, and the headers of 33 of the files, three a year. Dates, hours and SHA-256 in [hours.csv](experiments/blue-pitch/from-sound/hours.csv), [other_hours.csv](experiments/blue-pitch/from-sound/other_hours.csv), [calls33.csv](experiments/blue-pitch/from-sound/calls33.csv) and [clock.csv](experiments/blue-pitch/from-sound/clock.csv). Compared with `calls.parquet` of [S1574O](#s1574o-openwhale-findings), SHA-256 `8b7571ddb8307716c62b029416ec18ce5d9c7b6274f1c219b9c8b1c04f939c31`, first used in [#1574](https://github.com/DenisSergeevitch/whales2human/pull/1574). Rates cited from [S1574R](#s1574r-blue-whale-pitch) and [S2917N](#s2917n-blue-b-call-index-notebook). Derived times, pitches and spectra published, no sound. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -5680,6 +5681,11 @@ Bay National Marine Sanctuary](https://doi.org/10.1109/OCEANS.2016.7761363).
 all 3,816 that hold a whole day (4,147,200,332 bytes each, 15.8 TB together). Dates of the
 [test](experiments/killer-whales-monterey/days-test.txt) and of the
 [development](experiments/killer-whales-monterey/days-development.txt).
+
+[T-1574, measured again from the sound](experiments/blue-pitch/from-sound/README.md) reads single hours of the
+[2 kHz day files](https://registry.opendata.aws/pacific-sound/) (bucket `pacific-sound-2khz`, 24-bit, whole days of
+518,400,332 bytes, listed on 2026-12-25), CC BY 4.0. Three hydrophones, one after another: to 13 June 2017,
+to 7 August 2024, from 10 April 2025.
 
 ## S470O Monterey catalogue
 
@@ -10840,7 +10846,16 @@ A fuller ledger entry for the dataset is proposed in
 **Ally Rice, Ana Širović, John A. Hildebrand, Megan Wood, Alex Carbaugh-Rutland
 and Simone Baumann-Pickering** (2022). [Update on frequency decline of Northeast
 Pacific blue whale (Balaenoptera musculus) calls](https://doi.org/10.1371/journal.pone.0266469),
-*PLOS ONE*, CC BY 4.0. Abstract read. Rate cited, no data used.
+*PLOS ONE*, CC BY 4.0. Abstract read. Rate cited, no data used. For [#2917](https://github.com/DenisSergeevitch/whales2human/pull/2917) the full text and S1 Table were read.
+
+## S2917N Blue B Call Index notebook
+
+**John Ryan, MBARI**. [Blue B Call Index](https://docs.mbari.org/pacific-sound/notebooks/bluewhales/classify/blueB/PacificSoundBlueBCallIndex/),
+notebook of the Pacific Sound project, revised December 2026, GPL. It reports a line of
+43.72 − 0.222 × (year − 2016) Hz through the monthly centres of the B call's third harmonic at MARS,
+July to January, on the recordings of [S470M](#s470m-monterey-recordings). By its own words the line comes from a
+separate analysis of the full record, and the notebook uses only the result. No range for the slope and
+no peer review. Read on 2026-12-25. Rate cited, no code or data used.
 
 ## S1574D Dolphins and echo phase
 
