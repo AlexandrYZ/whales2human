@@ -61,6 +61,27 @@ Looked at after the score ([program](../experiments/whole-velocity/after.py), [o
 | **A window that knows a few seconds of the next,** because bearings and delays are smoothed | Two minutes left out between forecast and movement | +0.58 (−0.08 to 0.89), 584 cases, not sure |
 | **Water that carries them all** | Two models of the ocean give different currents for the same day here | **Open** here. The speeds of the same whales, looked at later, [rule out that water alone does it](https://github.com/DenisSergeevitch/whales2human/pull/3173) |
 
+## Could the recorder turn?
+
+*Asked by @SeiOkami in [#3195](https://github.com/DenisSergeevitch/whales2human/pull/3195). Looked at on 26 December 2026, after all scores, on seasons that we knew.*
+
+A recorder that turns shifts all bearings alike, and whales on one side of it seem to swim the same way. It cannot change a distance. So we compared whales in the same two minutes, at least 15 degrees apart, by their speeds away from the recorder alone.
+
+| Blake Escarpment, all seasons, 3,045 pairs in 40 encounters | Value | Widened |
+| --- | ---: | ---: |
+| **Velocity in common, from the speeds away from the recorder alone,** m²/s² per axis | **+0.35 (0.20 to 0.49)** | **0.12 to 0.56** |
+| The same without the largest encounter | +0.29 (0.15 to 0.44) | 0.09 to 0.51 |
+| From the speeds across alone | +0.27 (0.16 to 0.37) | 0.12 to 0.41 |
+| Turning in common beside that velocity, (mrad/s)² | −0.010 (−0.019 to −0.002) | −0.023 to 0.001 |
+
+**So a turning recorder alone does not make the common way at Blake Escarpment, and we see no turning.** For whales on one side it would have to turn by about 0.13 mrad/s, 27 degrees in an hour, which is +0.017 in the last row. We put this into made-up whales at the real places. The first row then passes in 3% of 200 worlds, and with a common velocity in all of them.
+
+- **2019-2020 alone leaves it open,** +0.10 (−0.13 to 0.30). That is the season on which #3195 rests, and it could not tell the two apart either. 2018-2019 alone gives +0.49 (0.24 to 0.60), widened 0.02 to 0.70.
+- **A recorder that tilts is another matter.** That would change the distances too. It would have to tilt by about 2 degrees a minute ([#2725](accepted-again.md#two-sentences-we-correct)).
+- It says nothing about other places, or about why the whales go one way.
+
+[Program](../experiments/whole-velocity/turning.py), [output](../experiments/whole-velocity/turning.txt).
+
 ## What it does not show
 
 - **That whales attend to each other.** We made whales that share a velocity which changes over an hour or so, and else ignore each other. Their neighbours foretell as much, +0.61. A neighbour is a fresh sample of what the whales there are doing.
