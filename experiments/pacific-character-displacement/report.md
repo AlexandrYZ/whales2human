@@ -1,21 +1,30 @@
-# Sympatric vs. Allopatric Acoustic Character Displacement Across Pacific Clans (`S02`)
+# T-3545 · Clans recorded at the same Pacific place compared with clans recorded apart (`S02`)
 
-- **Status:** Exploratory reanalysis of familiar public catalogue [S02](../../SOURCES.md#s02-pacific-codas) (`pacific_coda_data.csv`, SHA-256 `96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf`), **not** an independent biological replication (underlying Pacific recordings were previously used in [T-1709](../../theories/current/accent.md), [T-2419](../../theories/current/clan-name-leak.md), and Hersh et al. 2022).
-- **Pre-registered plan:** [`plan.md`](plan.md) (frozen standalone in commit `512fea232`, full SHA `512fea23267512adaf9c43e700f6aa3b060671d1`, before any scoring or verification code was written or run).
-- **Owner:** @lebedevilya with Antigravity · **Date:** 2026-12-26
-- **Verdict:** **`NULL_OR_MIXED`** (neither primary metric reached the pre-registered $p_{\text{perm}} < 0.01$ threshold, and pre-registered controls attenuate or reverse the sign).
+- **Status:** exploratory reanalysis of a familiar public catalogue, [S02](../../SOURCES.md#s02-pacific-codas). Not a replication.
+- **Plan:** [`plan.md`](plan.md), committed alone in `512fea232` (`512fea23267512adaf9c43e700f6aa3b060671d1`) before any scoring or checking code was written or run.
+- **Owner:** @lebedevilya, with an AI agent · 26 December 2026, revised 27 December after a review
+- **Registered verdict: `NULL_OR_MIXED`.** Neither main score reached p < .01. The verdict and all planned numbers are unchanged by the revision.
 
-## Executive Summary
+## Summary
 
-Across **17,453** eligible `4–8`-click codas (`621` `(grpvar, nclicks)` cells across `185` active `grpvar`s, `7` clans, `23` locations, `95` qualifying `(clan_A, clan_B, nclicks)` strata covering all `21` clan pairs, `10,670` sympatric and `21,234` allopatric cell pairs), sympatric Pacific sperm whale clans show **neither** statistically significant acoustic character displacement ($\Delta > 0$) **nor** robust local convergence ($\Delta < 0$) under the pre-registered within-clan `loc`-label permutation test (`B = 999`, seed `20261226`):
+Clans recorded at the same place, 97.7% of the pairs from the Galápagos, lean towards being more alike. The planned test does not show it: tempo `-0.06244` (p = .142), rhythm `-0.01497` (p = .108). **Of the three planned controls, two shrink the lean and one strengthens it:**
 
-- **Primary tempo contrast:** $\Delta_{\text{tempo}} = -0.06244$ (mean sympatric `0.45140` vs. allopatric `0.51384`, `37.9%` of strata positive, equal-clan-pair `-0.06045`), within-clan `loc` permutation $p = 0.142$ ($z = -1.52$; `(clan, loc)` bootstrap 95% CI `[-0.10905, -0.02794]`).
-- **Primary rhythm-shape contrast:** $\Delta_{\text{rhythm}} = -0.01497$ (mean sympatric `0.13070` vs. allopatric `0.14567`, `45.3%` of strata positive, equal-clan-pair `-0.01412`), within-clan `loc` permutation $p = 0.108$ ($z = -1.56$; `(clan, loc)` bootstrap 95% CI `[-0.02463, -0.00560]`).
+1. **Gap between recording years matched (`<= 5.0` yr):** 9,155 of 10,670 same-place pairs. Tempo `-0.00503` (p = .954), rhythm `+0.00443` (p = .781). These p values say little, because the shuffles do not centre on zero ([below](#added-after-scoring)).
+2. **Without the Galápagos (`GAL`):** tempo grows from `-0.06244` to `-0.19111` (p = .004) and rhythm from `-0.01497` to `-0.01886` (p = .220). It rests on 245 same-place pairs. These are 1.26 years apart on average and the others 8.70, which may explain part of it.
+3. **Only the `33` coda types that several clans use:** tempo `-0.00910` (p = .558), rhythm `+0.00848` (p = .095). So part of the lean in the main score may come from which coda types a repertoire holds.
 
-All three pre-registered sensitivity controls explain why the modest negative primary point estimates do not establish local convergence:
-1. **Year-difference matching (`<= 5.0` yr):** matching `9,155/10,670` sympatric pairs (`94` strata, mean year-gap mismatch `0.76` yr) collapses $\Delta_{\text{tempo}}$ to `-0.00503` ($p = 0.954$) and flips $\Delta_{\text{rhythm}}$ to `+0.00443` ($p = 0.781$).
-2. **`GAL`-excluded sensitivity:** dropping `loc == "GAL"` (`9,188` rows, `51` strata, `245` sympatric vs. `4,301` allopatric pairs) sharpens tempo convergence to `-0.19111` ($p = 0.004$, rhythm `-0.01886`, $p = 0.220$), but outside `GAL` sympatric pairs are recorded far closer in calendar time (`mean_sym_dyear = 1.26` yr vs. `mean_allo_dyear = 8.70` yr), indicating strong expedition/era confounding.
-3. **Shared non-identity coda-type guard (`T-2419` guard):** restricting to `33` shared non-identity coda types (`6,849` rows, `674` cells, `201` strata) removes the tempo effect (`-0.00910`, $p = 0.558$) and flips rhythm shape to weakly positive (`+0.00848`, $p = 0.095$, `61.2%` of strata positive). The negative primary rhythm point estimate therefore reflects cross-type repertoire composition rather than within-type convergence.
+In the plan and the tables, "sympatric" (sym) means recorded at the same place (`loc`), and "allopatric" (allo) at different places. Neither says that whales met. A negative number means more alike at the same place.
+
+## Note of 27 December 2026 on the plan
+
+The plan is not edited. Read it with these corrections.
+
+- "Sympatry" there means the same `loc` code. 6,270 of the 10,670 same-place pairs were recorded more than 10 years apart.
+- The control for "recording era" matches the **gap** between the two recording years of a pair, not the years themselves. Two pairs from different decades can be matched.
+- Its p value counts shuffles at least as far from zero as the observed number. That works only if the shuffles centre on zero. For this control they do not.
+- Its tie rule, the first pair in the sorted list, decides most matches.
+- The shuffle and the bootstrap treat repertoires as independent. Most are single recording days, and many share clan, place and year.
+- "Pacific" is mostly the Galápagos here.
 
 ## Data Hygiene (`S02`)
 
@@ -30,7 +39,7 @@ All three pre-registered sensitivity controls explain why the modest negative pr
 | **Eligible codas** | **17,453** |
 | Unique clans / locations / `grpvar`s / dates | 7 / 23 / 190 / 193 |
 
-## Primary & Sensitivity Results (generated directly from [`results.json`](results.json))
+## Planned Results (from [`results.json`](results.json))
 
 | Analysis | Strata (clan pairs) | Sym / Allo pairs | `Delta_tempo` (`p_perm`) | `% strata > 0` (tempo) | `Delta_rhythm` (`p_perm`) | `% strata > 0` (rhythm) | Mean `dyear` (sym / allo) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -39,7 +48,34 @@ All three pre-registered sensitivity controls explain why the modest negative pr
 | `GAL`-excluded (`loc != "GAL"`) | 51 (16) | 245 / 4,301 | `-0.19111` (`0.004`) | 17.6% | `-0.01886` (`0.220`) | 45.1% | 1.26 / 8.70 |
 | Shared non-identity coda-type guard (`33` types) | 201 (21) | 1,721 / 4,533 | `-0.00910` (`0.558`) | 44.8% | `+0.00848` (`0.095`) | 61.2% | 11.86 / 10.78 |
 
-*Note on permutation vs. bootstrap:* The primary `(clan, loc)`-stratified `grpvar` bootstrap (`B = 999`) yields 95% CIs of `[-0.10905, -0.02794]` (tempo) and `[-0.02463, -0.00560]` (rhythm), which exclude zero because bootstrap resampling holds each `grpvar`'s site label fixed (capturing sampling error within the realized site map). The pre-registered within-clan `loc`-label permutation test explicitly tests whether sympatry itself differs from random site assignment (tempo null 95% interval `[-0.07939, +0.07927]`, $p = 0.142$; rhythm null 95% interval `[-0.01939, +0.01811]`, $p = 0.108$).
+*Intervals:* the planned bootstrap over repertoires gives 95% intervals of `[-0.10905, -0.02794]` (tempo) and `[-0.02463, -0.00560]` (rhythm) for the main score. They leave out zero, but they are probably too narrow: repertoires of one clan, place and year are drawn as if they were independent. The shuffles of the places give 95% ranges of `[-0.07939, +0.07927]` (tempo) and `[-0.01939, +0.01811]` (rhythm), and both scores lie inside. Mean distances, same place against different places: tempo `0.45140` and `0.51384`, rhythm `0.13070` and `0.14567`. With every clan pair counted once the scores are `-0.06045` and `-0.01412`.
+
+Same-place pairs in the main score, by place: `GAL` 10,421 (97.7%), `CHL_N` 119, `TON` 60, `ECU` 37, `PNG` 17, `PER` 10, `MNP` 2, `MID` 2, `KIR` 2.
+
+## Added after scoring
+
+All of this was added after scoring, on 27 December 2026. It is in [`added.py`](added.py) and [`added.json`](added.json). It does not change the verdict. "p" is the planned one, |shuffle| >= |observed|. "p centre" measures both from the mean of the shuffles. "Groups" shuffles whole groups of one clan, place and year: 72 for the 185 repertoires, 46 for the 82 without `GAL`.
+
+| Data and score | Shuffled | Tempo | Null mean | z | p | p centre | Rhythm | Null mean | z | p | p centre |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| All, as planned | Repertoires | `-0.0624` | `+0.0006` | -1.52 | .142 | .140 | `-0.0150` | `-0.0000` | -1.56 | .108 | .108 |
+| All, as planned | Groups | `-0.0624` | `-0.0093` | -0.93 | .304 | .416 | `-0.0150` | `-0.0034` | -0.99 | .242 | .371 |
+| All, year gap matched, planned ties | Repertoires | `-0.0050` | `+0.0413` | -1.78 | .954 | .068 | `+0.0044` | `+0.0095` | -0.72 | .781 | .478 |
+| All, year gap matched, planned ties | Groups | `-0.0050` | `+0.0423` | -1.00 | .950 | .348 | `+0.0044` | `+0.0119` | -0.82 | .824 | .435 |
+| All, year gap matched, ties averaged | Repertoires | `-0.0164` | `-0.0019` | -0.67 | .457 | .501 | `-0.0017` | `-0.0004` | -0.23 | .757 | .798 |
+| All, year gap matched, ties averaged | Groups | `-0.0164` | `+0.0061` | -0.49 | .784 | .691 | `-0.0017` | `+0.0021` | -0.46 | .850 | .659 |
+| Without `GAL`, as planned | Repertoires | `-0.1911` | `-0.0000` | -2.31 | .004 | .004 | `-0.0189` | `+0.0003` | -1.30 | .220 | .210 |
+| Without `GAL`, as planned | Groups | `-0.1911` | `-0.0492` | -1.58 | .030 | .083 | `-0.0189` | `-0.0098` | -0.59 | .335 | .608 |
+| Without `GAL`, year gap matched, planned ties | Repertoires | `-0.0951` | `+0.0556` | -2.56 | .270 | .009 | `+0.0035` | `+0.0038` | -0.02 | .809 | .990 |
+| Without `GAL`, year gap matched, planned ties | Groups | `-0.0951` | `+0.0368` | -1.91 | .240 | .047 | `+0.0035` | `+0.0008` | 0.18 | .830 | .869 |
+| Without `GAL`, year gap matched, ties averaged | Repertoires | `-0.0551` | `+0.0014` | -1.29 | .192 | .181 | `+0.0082` | `-0.0020` | 0.89 | .491 | .372 |
+| Without `GAL`, year gap matched, ties averaged | Groups | `-0.0551` | `-0.0079` | -0.73 | .406 | .493 | `+0.0082` | `-0.0057` | 1.01 | .578 | .327 |
+| Without June 1992 to April 1993, as planned | Repertoires | `-0.0659` | `-0.0008` | -1.42 | .154 | .160 | `-0.0153` | `-0.0005` | -1.44 | .142 | .158 |
+
+- **Ties.** In the planned match 7,741 of 9,155 same-place pairs (85%) had several other pairs at the same smallest year gap. The rule took the first in the list. That left 539 different pairs, one used 369 times. Without `GAL` it is 227 of 240, 68 different pairs, one used 24 times. "Ties averaged" takes the mean of all tied pairs. The shuffles then centre close to zero.
+- **Without `GAL`.** With the year gap matched, tempo is `-0.0951` by the planned tie rule and `-0.0551` with ties averaged, against `-0.1911` before. The first has p = .009 from the centre, the second .181. The result depends on how ties are treated.
+- **Groups.** For the main tempo score p goes from .142 to .304, without `GAL` from .004 to .030.
+- **Coarse timing.** In the rows of June 1992 to April 1993, 77% of the gaps stand on steps of 12.5 ms, rounded to 5 ms ([#3399](https://github.com/DenisSergeevitch/whales2human/pull/3399)). In the other rows 6% stand on these values.
 
 ## Per-Click-Count Breakdown (Primary)
 
@@ -51,9 +87,9 @@ All three pre-registered sensitivity controls explain why the modest negative pr
 | 7 | 21 | 1,802 | 3,449 | `-0.00383` | 42.9% | `-0.00444` | 47.6% |
 | 8 | 11 | 1,116 | 1,046 | `-0.14469` | 36.4% | `-0.01574` | 36.4% |
 
-## Per-Clan-Pair Heterogeneity (All 21 Clan Pairs)
+## By Clan Pair (All 21, Descriptive)
 
-A central finding of this reanalysis is strong **per-clan-pair heterogeneity** that cancels in the Pacific-wide average. Every clan pair involving `RI` shows large negative primary tempo contrasts (`-0.134` to `-0.259`) and mostly negative rhythm contrasts (up to `-0.091` for `REG-RI`), which intensify when `GAL` is excluded (`-0.363` to `-0.514` in tempo) but largely disappear inside shared non-identity coda types. In contrast, `SH` paired with `PO`, `REG`, and `SI` shows positive primary tempo contrasts (`+0.116` to `+0.169`) and positive rhythm contrasts (`+0.009` to `+0.016`).
+This table only describes the clan pairs. Every pair with `RI` has a negative tempo score (`-0.134` to `-0.259`), larger without `GAL` (`-0.363` to `-0.514`) and mostly smaller within shared coda types. `SH` with `PO`, `REG` and `SI` is positive (`+0.116` to `+0.169`). The plan has no test for such differences. *Added after scoring:* the spread (SD) of the 21 scores is larger than in most shuffles, p = .063 for tempo and .036 for rhythm, and p = .364 and .160 when whole groups are shuffled. That is above the .01 of the plan.
 
 | Clan pair | Primary strata (sym/allo) | Primary `Delta_tempo` | Primary `Delta_rhythm` | `GAL`-excl `Delta_tempo` | `GAL`-excl `Delta_rhythm` | Shared-type `Delta_tempo` | Shared-type `Delta_rhythm` |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -96,25 +132,16 @@ A central finding of this reanalysis is strong **per-clan-pair heterogeneity** t
 | Most displaced rhythm | `PO-SH`, 5-click | 156 / 354 | `+0.20304` | `+0.05356` | 21.2 / 14.4 |
 | Most displaced rhythm | `SH-SI`, 5-click | 121 / 287 | `+0.20840` | `+0.05316` | 14.9 / 9.1 |
 
-## Limitations & Competing Explanations
+## Limits
 
-1. **Exploratory reanalysis of a familiar catalogue:** `S02` has been analyzed extensively in this repository (`T-1709`, `T-2419`) and in Hersh et al. (2022). This test does not constitute an independent biological replication.
-2. **Repertoire-level clan-label circularity ([T-2419](../../theories/current/clan-name-leak.md)):** `S02` clan labels are assigned from repertoire-level coda clustering. The shared non-identity coda-type guard (`33` types) removes cross-type repertoire composition effects (and eliminates the primary negative rhythm and tempo signals), but cannot remove repertoire-level clan-assignment circularity without independent photo-ID clan assignments.
-3. **Geographic and temporal confounding (`GAL` vs. non-`GAL`):** `GAL` contributes 47.4% of eligible codas (`8,265/17,453`) and spans multiple decades (`mean_sym_dyear = 13.93` yr overall), whereas outside `GAL` sympatric pairs are mostly from the same field expedition (`mean_sym_dyear = 1.26` yr vs. `8.70` yr allopatric). Matching on calendar-year difference collapses both primary contrasts to near zero.
-4. **Lack of caller IDs and acoustic calibration:** `S02` lacks individual whale IDs, recording-equipment calibration, and behavioral context across its 1978–2017 span.
-5. **Next step:** Test sympatric vs. allopatric vocal divergence on independent, photo-ID-assigned social units with matched recording eras and calibrated hydrophone recordings.
+1. **A familiar catalogue.** `S02` was studied by Hersh et al. (2022) and in many pages here. This is not a replication.
+2. **Clans were named from their codas** ([T-2419](../../theories/current/clan-name-leak.md)). The run with shared coda types cannot remove this. It needs clans named from photographs.
+3. **Mostly one place.** `GAL` gives 97.7% of the same-place pairs and 47.4% of the codas (`8,265/17,453`).
+4. **The same place is not the same time.** 6,270 same-place pairs are more than 10 years apart, 11 of them outside `GAL`.
+5. **Few independent groups.** See the runs with whole groups above.
+6. **No callers, no calibrated recorders,** and coarse timing in June 1992 to April 1993.
+7. **What would settle it:** groups known from photographs, two clans at one place in the same season and apart in the same years, with the same equipment, at several places outside the Galápagos.
 
-## Reproduce & Independent Verification
+## How to repeat
 
-Python 3.11+, standard library only. Obtain `pacific_coda_data.csv` ([S02](../../SOURCES.md#s02-pacific-codas), SHA-256 `96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf`) separately outside the checkout:
-
-```sh
-python3 -I experiments/pacific-character-displacement/score.py \
-  --s02 "$D/S02/pacific_coda_data.csv" \
-  --out experiments/pacific-character-displacement/results.json
-
-python3 -I experiments/pacific-character-displacement/check.py \
-  --s02 "$D/S02/pacific_coda_data.csv"
-```
-
-`check.py` has zero imports from `score.py` and independently verifies the SHA-256 checksum, row hygiene, all primary and sensitivity metrics, permutation nulls, bootstrap CIs, and pre-registered verdict (`PASS`).
+Commands, expected output and running times are in [experiments/README.md](../README.md#t-3545--clans-recorded-at-the-same-pacific-place). [`check.py`](check.py) is a second implementation by the same agent, with the same seed and the same tie rule. It shows that the numbers can be repeated, and is no outside review of the method. [`added_check.py`](added_check.py) counts the scores of the added runs again from the CSV, also by the same agent. It does not repeat their shuffles.
