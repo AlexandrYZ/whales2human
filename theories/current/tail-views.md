@@ -2,16 +2,16 @@
 
 **No verdict, and these dates could not have given one.** The plan asked for
 100 calls linked across two tags. *Post hoc:* whatever the clock offset between
-the two tags of a pair, the three dates hold at most 88 such calls, and 80 on the
-clocks on record. The program linked 77. Where the two views of a call differed, it was once at the
-end and once at the start. In 62 calls credited to one wearer, the far view
-ended earlier once and the near view never did.
+the two tags of a pair, the three dates hold at most 88 such calls, and 80 on
+the clocks on record. The program linked 77. Where the two views of a call
+differed, it was once at the end and once at the start. In 62 calls credited to
+one wearer, the far view ended earlier once and the near view never did.
 
 *(Replaced 26 December 2026: "On the three held two-tag dates only 77 calls
 could be linked across two tags, short of the 100 the plan required, and one
 held date linked none." That read like a near miss.)*
 
-**Merged studies had already compared these calls.**
+**Merged studies had already compared the two views of calls on these dates.**
 [T-1554](missed-click-slope.md#where-it-is-weak) counted how often the two views
 differ in click count: [2 of 66](../../experiments/missed-click-slope-development.txt)
 on 1 April 2015 and 0 of 7 on 12 May 2016. [T-1940](cross-view-callers.md) linked
