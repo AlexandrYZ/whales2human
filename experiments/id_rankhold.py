@@ -31,7 +31,7 @@ def boundary(x):
     return (mid(0,k)+mid(k,n))/2
 
 
-def records(root):
+def records(root,parity=None):
     root = Path(root).resolve()
     result = []
     with tempfile.TemporaryDirectory() as tmp:
@@ -40,8 +40,8 @@ def records(root):
         (d/'pairs.csv').symlink_to(root/'coda-pairs-62225543.csv')
         for _,bout in views['prepare'](d):
             scored = []
-            for index,(row,test,original,n) in enumerate(models['evaluate'](bout)[1]):
-                prior = [r.values() for r in bout if r.values() is not None
+            for index,(row,test,original,n) in enumerate(models['evaluate'](bout,parity=parity)[1]):
+                prior = [r.values(parity) for r in bout if r.values(parity) is not None
                          and models['earlier'](r.end,row.start)]
                 assert len(prior)==n
                 rec = dict(index=index,q=row.q)
@@ -63,7 +63,7 @@ def records(root):
                         rec[key+str(k)] = stable
                 scored.append(rec)
             result.append(scored)
-    assert list(map(len,result))==[22,21]
+    assert list(map(len,result))==[22,21 if parity is None else 18]
     return result
 
 
@@ -90,3 +90,8 @@ if __name__ == '__main__':
         out = csv.writer(f,lineterminator='\n')
         out.writerow('bout deletions gate rule total retained high_a high_b errors withheld_agreements'.split())
         out.writerows(summarize(bouts))
+    with (HERE/'id-ranksplit.csv').open('w',newline='') as f:
+        out = csv.writer(f,lineterminator='\n')
+        out.writerow('parity bout deletions gate rule total retained high_a high_b errors withheld_agreements'.split())
+        for parity in (0,1):
+            out.writerows((parity,*row) for row in summarize(records(sys.argv[1],parity)))
