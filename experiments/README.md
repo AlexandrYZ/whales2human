@@ -56544,14 +56544,16 @@ python3 -I $E/hunt_pairs.py "$D/clall.txt" experiments/behaviour-labels/deployme
 
 Under a minute each. Expect `tags with a wearer in S19A that the rule names: 12, as in S19A: 12` and `new: 1 of 5 bouts at the surface fall in a dive of the tag`. Fixed seeds, no manual step.
 
-## T-PR pending · Entry gap of a second voice and exchange length
+## NEW · Does a quick second voice foretell a longer exchange?
 
-[Result](../theories/failed/entry-gap-length.md) · [Plan](exchange-entry-length/plan.md) · [Scorer](exchange-entry-length/score.py) ([output](exchange-entry-length/score.txt)) · [Recount](exchange-entry-length/check.py) ([output](exchange-entry-length/check.txt)). Input: the pinned [S01](../SOURCES.md#s01-dominica-dialogues) `sperm-whale-dialogues.csv` (SHA-256 in [inputs.sha256](inputs.sha256)), kept outside the checkout. Python 3 with NumPy; the recount also needs pandas and SciPy.
+[Result](../theories/failed/entry-gap-length.md) · [Plan](exchange-entry-length/plan.md) · [Scorer](exchange-entry-length/score.py) ([output](exchange-entry-length/score.txt)) · [Recount](exchange-entry-length/check.py) ([output](exchange-entry-length/check.txt)) · Post hoc: [three sensitivities again](exchange-entry-length/check_sens.py) ([output](exchange-entry-length/check_sens.txt)) and [checks after review](exchange-entry-length/posthoc.py) ([output](exchange-entry-length/posthoc.txt)). Input: the pinned [S01](../SOURCES.md#s01-dominica-dialogues) `sperm-whale-dialogues.csv` (SHA-256 in [inputs.sha256](inputs.sha256)), kept outside the checkout. Python 3 with NumPy; the recount also needs pandas and SciPy.
 
 ```sh
 python3 -I experiments/exchange-entry-length/score.py "$D/S01/sperm-whale-dialogues.csv"
 python3 -I experiments/exchange-entry-length/check.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/exchange-entry-length/check_sens.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/exchange-entry-length/posthoc.py "$D/S01/sperm-whale-dialogues.csv"
 ```
 
-About a minute each. Expect `test 43 (censored 16, scored 27) on 6 dates`, `mean gain -0.01199 nats`, `VERDICT (primary rule): FAIL`; the recount prints the same gain and bootstrap interval and a shuffle tail of 0.3898 (scorer 0.3908, different draw order). Fixed seeds, no manual step. Post hoc after review, `python3 -I experiments/exchange-entry-length/check_sens.py "$D/S01/sperm-whale-dialogues.csv"` recounts the G = 6 s, G = 15 s and one-tag sensitivities; expect [check_sens.txt](exchange-entry-length/check_sens.txt) (gains −0.01401, −0.00003, −0.02664).
+A few seconds each. Expect `test 43 (censored 16, scored 27) on 6 dates`, `mean gain -0.01199 nats`, `VERDICT (primary rule): FAIL`; the recount prints the same gain and bootstrap interval and a shuffle tail of 0.3898 (scorer 0.3908, different draw order). `check_sens.py` prints gains −0.01401, −0.00003 and −0.02664 for exchanges closed by 6 s, by 15 s and for one tag per date. `posthoc.py` takes the exchanges and fits from the unchanged `score.py` and prints, among others, `constant 0.800 (development share): later dates 0.42852`, `25 distinct events` and the simulated share of FAIL. Fixed seeds, no manual step. Tested with Python 3.13, NumPy 2.5.5, SciPy 1.18.1 and pandas 3.1.2.
 
