@@ -36,3 +36,18 @@ least 23 recoveries for each condition, no blank reaching three
 minutes and a 25/28 reproduction. Never infer absence of an animal
 from failed synchronization. Separate intended-path arithmetic and
 real reference limitations are specified in component plans.
+
+## After seeing one recovery with two deletions
+
+Pair index 4 reached three minutes with the fourth click absent in
+the first two trains. To separate a position artifact from evidence
+that two losses matter, repeat exactly two deletions at each of
+the six interior positions separately. Retain the same click ordinal
+in the first two trains, leaving the other trains intact. For each
+successful mixture classify winning-band origins by the direction of
+the extended search and whether the start is a planted start. Check
+whether any such recovery requires an original background mark on
+the receiving list by repeating that arm without any background,
+scoring the extended eight-mark search alone (the seven-mark rule
+can match the gap by construction). Retain the original results.
+No further choice of conditions based on success.
