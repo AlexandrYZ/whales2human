@@ -66,3 +66,27 @@ So a turn that lasts as the first 20 pairs show it would not slip through, and s
 - A recorder that turns only in a strong current, while no ship is loud enough.
 - Two whales heard at the same time ([T-2233](../../discoveries/gulf-course.md#could-the-recorders-turn)). They need no lasting turn. The program prints that reading too, and we expect it to stay open.
 - That whales listen to each other. A shared course needs no listening, and no check of the progress bar can pass here. This audit settles how safe one row of the README is.
+
+## Outcome
+
+Scored once on 27 December 2026, after the plan was public in `16d8af9d7d`. **First line of the table: a turn alone does not make it.**
+
+| Strangers as much alike as the 83 whales in | 180 s apart | Passages drawn again, 95% below | 360 s apart | Drawn again |
+| --- | ---: | ---: | ---: | ---: |
+| **New ships alone** ([output](score-new.txt)) | **0.3%** | 1.5% | **0.9%** | 3.5% |
+| **New and old together** ([output](score-joined.txt)) | **0.8%** | 1.2% | **1.6%** | 7.0% |
+| Second program, new ships ([output](recount.txt)) | 0.3% | 1.3% | 0.9% | 4.0% |
+| Second program, together | 0.4% | 1.2% | 2.1% | 6.0% |
+| Limit | 5% | 10% | 5% | 10% |
+
+**The tries to break it that were fixed above** ([output](breaks.txt)). None passes a limit. At 360 s the share is 0.3 to 1.3% for the new ships and 1.2 to 4.1% for all. The highest is that of all ships without AMAR929, 4.1% by the first program and 3.4% by the second, drawn again 9.4%. With recorders inside the Gulf only it is 0.3% for the new ships and 2.5% for all.
+
+**How long does it last? The planned look by half minutes speaks against a sentence of ours and of the parent page.** We expected new ships to be hardly alike from one stretch to the next. At 180 and 360 s they are not, 0.00 and +0.16. But at 240 s they are, +0.47 (0.29 to 0.62). So what ships leave over does go on for some minutes, be it a turn or an error of place or hearing. The two times of the rule miss this.
+
+**So we scored the times between as well, after the score and without a vote** ([program](between.py), [output](between.txt)).
+
+- New ships reach the whales in 0.9 to 2.9% at every time from 180 to 360 s, all ships in 0.8 to 2.5%. Drawn again, 95% stay below 6.1%.
+- The first 20 ships at 360 s, 7.9%, are the only ones above 5%. New whales are not that far from their hunters: 232 s in the middle, half of them 210 to 255.
+- With each whale's own delay: new ships 2.4%, all ships 1.6%, drawn again 5.1 and 3.8%.
+
+**What this changes.** The README row of T-3175 no longer says that a turning recorder would do the same. It says that ships speak against a turn as the only cause. A turn that makes a part of the likeness is not excluded: strangers with turns are alike by +0.06 to +0.15 on average, the whales by +0.41. T-2233 keeps its caveat.
