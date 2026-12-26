@@ -115,3 +115,11 @@ Yet 44 of 60 queries with multiple testable alternatives retained
 multiple links. Geometry selected a continuing link in 60 of 71
 queries versus 61 by early match count. These results explain why
 a stable delay alone cannot identify a unique source.
+
+## Filtering possible reflections
+
+[Within-recorder filtering](../../experiments/id-landfilter.md)
+preserved all 60 correct early assignments and reduced substitutions
+from nine to seven. Removing equally many random candidates gave
+7.42 substitutions on average. Later dates showed no reduction.
+Removing a hidden partner after filtering would overstate the benefit.

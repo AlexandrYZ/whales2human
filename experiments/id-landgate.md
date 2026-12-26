@@ -41,8 +41,8 @@ subsets of wrong-to-wrong and issue-to-issue. Counts of removed
 vertices and lost evidence refer to groups, not queries. The
 rotation and acceptance limits stayed fixed. A deleted direction
 need not be a reflection, and a timing link need not identify a
-source. A comparison with equally many random deletions on the same
-lists could check whether targeting adds value.
+source. The [matched deletion control](id-landfilter.md) checks whether
+targeting adds value.
 
 ## Replay
 
