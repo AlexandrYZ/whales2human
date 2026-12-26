@@ -1,5 +1,7 @@
 # Is the shared course only a habit of the place at that hour? Undecided at 24 recorders
 
+> **At Blake Escarpment the question is answered since 26 December 2026.** With north from passing ships whales of different years can be compared, and they do [not go one way at the same hour or tide](../../discoveries/way-of-the-place.md). This page is about 24 recorders elsewhere, where it stays undecided.
+
 **Question.** @solucas1 [found](../../discoveries/accepted-again.md#is-it-only-the-hour) that at Blake Escarpment whales of other days, heard at the same hour of the clock, swim nearly as alike as two whales of one recording. Two days held most of that weight. We asked the same of 24 recorders elsewhere that ran for months: inside the Gulf of Maine and at four sites between Virginia and Florida.
 
 **Answer.** Whales at the same hour, 3 to 15 days apart, are **not alike there: 0.00** (-0.13 to +0.12), where 1 is always the same way. Two whales of one recording give +0.17. The difference, **+0.17 (-0.02 to +0.39), just includes 0. By our plan that is undecided.**
