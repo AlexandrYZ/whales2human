@@ -80,3 +80,18 @@ The program was tried on the ships further south, which we knew ([output](rehear
 - Reading 2 on `gulf/all/` is printed beside, no vote.
 - **Two recorders, AMAR504 and AMAR507, hear the world mirrored,** as ships showed @lemonleks. A mirrored recorder changes the sign of all drifts at once. Both readings take products of two drifts of one recording, so they stay the same. In the tables of ships this is put right already.
 - **Rows to be used** at commit 5c83ea746e. If the program finds other counts than the table above, we say so and look for the reason before we read the score.
+
+## Outcome
+
+Tables opened after the addition above was public (6377cb3221f, 10:51 UTC). The number of stretches, passages and pairs is the same as in the table above, for both sets. Scored once each on 26 December 2026.
+
+| | 180 s apart | 360 s apart | By the rule |
+| --- | --- | --- | --- |
+| **Reading 1, more ships** ([output](test-ships-gulf-more.txt)) | 0.2%, passages drawn again 3.5% | **8.2%, drawn again 23.8%** | **A turn stays possible** |
+| Reading 1 by the first plan ([output](test-ships-gulf.txt)) | 0.1% and 5.5%, 21 pairs | 8.2% and 33.8%, 10 pairs | No verdict, too few ships |
+| **Reading 2, as planned** | **94.5%**, passages drawn again 100% | | **A turn stays possible** |
+| Reading 2, more ships, no vote | 88.4% and 96.8% | | |
+
+- **Reading 1 went against what we expected.** Neighbouring stretches are not alike at 180 s, correlation -0.05, and alike at 360 s, +0.70 (0.28 to 0.90, 20 pairs) ([output](lasting.txt)).
+- What follows is done as fixed above: the README row of T-3175 says that a turning recorder would do the same at the seven places. The caveat on T-2233 stays, with these numbers.
+- **"The limit from the whales beside it",** the second addition: 0.19 holds for steady turns only, as Codex found before the score. The [page](../../discoveries/gulf-course.md#could-the-recorders-turn) has the wider check. Ships at 360 s do go on by more than +0.5, so by that addition reading 2 counts against the result in full.
