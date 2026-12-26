@@ -535,6 +535,10 @@ python3 -I experiments/s299r-post-buzz-kinematic-effort/check.py --data-dir "$D"
 
 Expect `VERDICT: NOT_SUPPORTED`, `3,016` strictly pre-exposure deduplicated trains (`12` day-clusters), `P1: ln(odba_rms)` `rel=-0.199%` (`p_cl=0.4648`, `p_sh=0.5170`), `S1: fluken/duration` `-0.077%`, and `check.py PASSED` (`5` evaluations, max abs diff `7.172e-14 < 1e-9`).
 
+## T-3308 · Can an early click fingerprint recover a later partner at the other lander?
+
+[Plan](ble-pulse-transfer/plan.md) · [Replay](ble-pulse-transfer/README.md) · [Result](../theories/current/ble-pulse-transfer.md)
+
 ## T-2928 · Depth-controlled final-ascent click-pace ramp across 7 regions (S429C)
 
 [Results](../theories/failed/s429c-ascent-click-deceleration.md) · [Plan](s429c-ascent-click-deceleration/plan.md) · [Scorer](s429c-ascent-click-deceleration/score.py) · [Independent stdlib check](s429c-ascent-click-deceleration/check.py).
