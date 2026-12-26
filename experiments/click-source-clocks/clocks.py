@@ -18,8 +18,9 @@ def matches(a, b):
     return i[unique], j[unique]
 
 
-def anchors(a, b):
-    i, j = matches(a, b)
+def anchors(a, b, decoy=False):
+    patterns = b[:, :1] + b[:, -1:] - b[:, ::-1] if decoy else b
+    i, j = matches(a, patterns)
     # A and B windows are returned in order, and neither can skip a mark.
     used = np.zeros(len(b), bool)
     last = -np.inf
@@ -30,7 +31,7 @@ def anchors(a, b):
         last = a[u, -1]
         l, r = np.searchsorted(b[:, -1], b[v, 0]), np.searchsorted(b[:, 0], b[v, -1], side="right")
         used[l:r] = True
-        xy.append((np.median(a[u]), np.median(a[u] - b[v])))
+        xy.append((np.median(a[u]), np.median(a[u] - patterns[v])))
     return len(i), np.array(xy).reshape(-1, 2)
 
 

@@ -36,6 +36,9 @@ def verify(root):
         with (root / name).open("rb") as f:
             if hashlib.file_digest(f, "sha256").hexdigest() != digest:
                 raise ValueError(f"Original mismatch for {name}")
+
+
+def verify_links():
     raw = LINK_FILE.read_bytes().replace(b"\r\n", b"\n")
     if hashlib.sha256(raw).hexdigest() != LINK_SHA:
         raise ValueError("Check tools/coda-pairs.csv against the recorded revision")
@@ -87,6 +90,7 @@ class Call:
 
 
 def calls(root):
+    verify_links()
     links = [r for r in rows(LINK_FILE) if r["table"] == "S19A"]
     s19 = dict(enumerate(rows(root / "retagged.csv"), 2))
     s01 = defaultdict(list)
