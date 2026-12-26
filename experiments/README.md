@@ -19097,6 +19097,8 @@ python3 -I experiments/turn-reversal-placebo/check.py "$D/retag.csv" "$D/S06"
 
 [GUDBK tests and reproduction](../theories/failed/gudbk.md) compare first contact with two earlier windows. See the [plan](gudbk-plan.md), [audit replay](gudbk.py) and [remote waveform screen](gudbk_audio.py).
 
+[Azores action and source order](recheck-azores-action-source-order/README.md) replays both pinned Case 1 audits. Four named actions have 2/4 nominal acoustic start leads vs 1/4 robust role-distinct completion leads. See the replay for both local verification commands.
+
 ## Ali and Daren
 
 [T-130](../theories/failed/sparring.md) reads the embedded plots directly
