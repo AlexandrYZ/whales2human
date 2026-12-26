@@ -150,6 +150,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-24 in [#2447](https://github.com/DenisSergeevitch/whales2human/pull/2447). No discovery changed and the progress bar is unchanged. [No calls are marked while a sperm whale rests](theories/current/silent-sleep.md): exploratory, four dates, and missing marks are not proof of silence. The frozen test now also asks for joint odds of .05 or less, and [way-down](theories/current/way-down.md) has a dated note on its 20 calls.*
 
 
+2026-12-26 · @alitsvin · [#3168](https://github.com/DenisSergeevitch/whales2human/pull/3168) · No discovery changed. [T-1570](theories/current/id-adeonline.md) · Balanced accuracy rose from 84.49% to 91.30% over 15 retained dates. False assignments rose from 141/9,482 to 166/8,200 when both candidates were absent. The mast screen leaves three additional BLE dates, below the required four. Original tracking and pooled calibration remain in the cache.
+
 *Reviewed 2026-12-24 in [#2494](https://github.com/DenisSergeevitch/whales2human/pull/2494). No discovery changed and the progress bar is unchanged. [Lunges in step](theories/current/lunge-together.md): blue whales, a planned contrast of one pair and one set of neighbours. The archive has marks of calls for one companion, which were not analysed.*
 
 *Reviewed 2026-12-23 in [#1926](https://github.com/DenisSergeevitch/whales2human/pull/1926). No discovery changed and the progress bar is unchanged. [Time or number of clicks in a hunt](theories/failed/click-budget.md): a strict budget of clicks is excluded, time alone not settled. No call between whales involved.*

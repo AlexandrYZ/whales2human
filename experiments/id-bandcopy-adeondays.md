@@ -21,6 +21,8 @@ The fixed .80/.20 gate made 2,330 correct and eight wrong assignments among 11,4
 
 **Additional BLE comparison.** The date screen changes only SAV training. Both recorder gains remain positive (+6.08 and +7.37 points), with +6.42 to +7.21 points after any date-score omission. The geometry screen removes the three recordings of BLE384 on 28 October 2019. Both geometry rows are descriptive. Three dates fall short of the [planned four-date minimum](id-adeonline-plan.md#replication-on-the-remaining-1152-ble-files). This audit does not rerun the separate .95 model or feedback experiment.
 
+[Holding the retained queries fixed](id-bandcopy-adeonchanges.md) separates two effects. Dropping the SAV test date removes two false assignments. Retraining then introduces 48 and withdraws 21 on BLE. The same candidate led before and after each of those 69 threshold changes.
+
 ## What was excluded
 
 Use all 18 recorder-day keys with kind other in [days.csv](https://github.com/lemonleks/whales2human/blob/e44a9c5c2c945086a654a11769e7a5e05e843b3d/experiments/whale-minutes/days.csv). For the four instruments take the seven native-mast periods from [verticals.csv](https://github.com/lemonleks/whales2human/blob/e44a9c5c2c945086a654a11769e7a5e05e843b3d/experiments/whale-minutes/studies/verticals.csv). Mark either height_bad or bearing_bad as a flag starting on the stated day, following the [native screen](https://github.com/lemonleks/whales2human/blob/e44a9c5c2c945086a654a11769e7a5e05e843b3d/experiments/whale-minutes/studies/without.py). No periods were unknown. The T-1570 extractor uses the T-1435 pipeline with channel 3 at the corner and equal-length arms. This justifies the native screen as a sensitivity check.
