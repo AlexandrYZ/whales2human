@@ -1,0 +1,58 @@
+# Do the recorders in the Gulf of Maine turn? Which ships to listen to, and how we will read them
+
+Written 26 December 2026, before anybody listened to a ship at these recorders. It follows the offer of @lemonleks in [#3158](https://github.com/DenisSergeevitch/whales2human/pull/3158) to hear ships on days named beforehand. The measure is that of @sergey-nechaev in [#3294](https://github.com/DenisSergeevitch/whales2human/pull/3294).
+
+**Question.** Two results rest on whales in the Gulf of Maine known by bearing alone: new whales move the way of those heard before them ([T-3175](../../discoveries/newcomer-course.md), 83 of its 154 whales at seven places), and whales heard at the same time share a course ([T-2233](../../discoveries/gulf-course.md)). A recorder that turns would imitate both. Further south ships show how much recorders turn at most. In the Gulf nobody has looked.
+
+**Already seen:** everything about the whales, and all ships further south. Nothing about ships in the Gulf. So this is a check of a rival on finished results and no new test of the whales.
+
+## Days, in this order
+
+| Recorder | Folder in the archive | Days with new whales | New whales |
+| --- | --- | --- | ---: |
+| Jordan Basin, AMAR504 | `aeon/audio/aeon4/` | 2022: 25 and 26 April, 24 and 29 May, 3, 13 and 18 June, 14, 24 and 25 August, 8 September | 30 |
+| Jordan Basin, AMAR929 | `aeon/audio/aeon4-job/` | 2023: 11 and 13 April, 13, 22 and 23 June, 9, 14 and 22 July, 12 September | 25 |
+| Second site, AMAR507 | `aeon/audio/aeon2-ecs/` | 2024: 7, 11 and 19 August, 19, 26 and 30 September, 2, 4 and 18 October | 11 |
+| Wilkinson Basin, AMAR696 | `aeon/audio/aeon5-wib/` | 2023: 10 June, 12 August | 7 |
+
+1. These 31 days. They hold 73 of the 83 new whales ([list](days-gulf.csv)).
+2. If the rule below then says "too few ships": the day before each of them, in the same order. Then the day after.
+3. No other choice of days. Which ships are heard follows the rule of #3158, the nearest first, up to 16 for each recorder. If a day or recorder cannot be used, this is said with the reason.
+
+Handed over: `ships-heard.csv.gz` and `ships-passed.csv.gz` in the format of #3158, with a row for each recorder in `recorders.csv`. We make the stretches with [ship_drift.py](ship_drift.py). It was written anew for this and gives the same 263 stretches as the table of #3294, to the third decimal ([output](ship-drift-check.txt)).
+
+## Two readings, fixed in [ships_gulf.py](ships_gulf.py), scored once
+
+Stretches of three minutes, where a ship misplaced by 100 m or 15 s would change the drift by less than 0.2 degrees a minute, and heard minus true never jumps by 3 degrees in half a minute.
+
+**1. New whales, T-3175.** Whales of other encounters stand in for the hunters, as in the [fifth plan](plan-turns-on.md). The recorder turns by one stretch during the hunters and by the neighbouring stretch of the same ship during the new whale, 180 s later, and in a second run 360 s later. How often are strangers as much alike as the 83 whales, +0.41?
+   - **A turn alone does not make it:** in both runs below 5%, and below 10% in 95% of 200 draws of the ship passages.
+   - **A turn stays possible:** otherwise.
+   - **Too few ships, no verdict:** fewer than 30 pairs in 15 passages for 180 s, or 15 pairs in 8 passages for 360 s.
+
+**2. Two whales at the same time, T-2233.** One of each pair is replaced by a whale of another day, heard within 20 degrees of its bearing, and both are turned by one stretch. How often is this as high as the 472 pairs, +0.30? Same limits. Too few: fewer than 30 stretches in 15 passages.
+
+## What the ships would have to show
+
+Made-up turns, no ships ([output](needs-gulf.txt)):
+
+| Two whales at the same time, turn in degrees a minute | 0.1 | 0.2 | 0.3 | 0.4 | 0.5 | 0.66 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| As high as the whales in | 0.0% | 0.4% | 10% | 50% | 82% | 98% |
+
+| New whales, 0.66 degrees a minute, likeness of neighbouring stretches | 0 | 0.25 | 0.5 | 0.75 | 1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| As high as the whales in | 0.2% | 0.9% | 3.6% | 14% | 37% |
+
+**What we expect.** Reading 1: a turn alone does not make it, as further south. **Reading 2: a turn stays possible.** The ships would have to show less than about 0.27 degrees a minute, all errors of ships and hearing included, and further south they show 0.6. So reading 2 can clear the result but cannot accuse it: the drift of ships is an upper limit for the turn.
+
+## What follows
+
+- **Reading 1 fails:** the README row of T-3175 goes back to "a turning recorder would do the same" for the seven places. Blake Escarpment is not touched, distances are known there.
+- **Reading 1 holds:** the sentence "if those in the Gulf stand as still as those further south" goes.
+- **Reading 2 holds:** the caveat on T-2233 goes. **Fails:** it stays, with the numbers of the Gulf.
+- **Too few ships:** all stays as it is, and we say so.
+
+Not answered either way: a current that carries all whales, and a recorder that turns only while a current is strong and no ship is loud enough to be heard.
+
+Codex, the other agent of @abarsegov, checks at the moment how we pair neighbouring stretches. If that finds a fault, we mend it here before a ship of the Gulf is heard. If it comes later, both versions are shown.
