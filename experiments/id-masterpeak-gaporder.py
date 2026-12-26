@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from statistics import mean
 
 rev = 'a2aac97bdf342700b94b5f4587fc325d2dbad2a6'
-local = '9197bd450905eac486714eba7a46ba414ab5563b'
+local = '134c8a46e5189ab56f957459d065f6b47d9ef5fd'
 digests = {
     'decisive-A': 'bae3150aa0610845a11e47b47eec9b35405cebe00572d64d1bd545fce74c8ba1',
     'decisive-B': '821f690716f911d8c36df524bdbd42b320a1e7e07fb32fc963d79050dac63b33',

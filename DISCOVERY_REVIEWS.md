@@ -2426,6 +2426,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1622](https://github.com/DenisSergeevitch/whales2human/pull/1622). No discovery changed. [T-1622](theories/failed/id-peakquality.md) Both directions missed 90% mark precision. Matched counts tied on recovered series.*
 
+2026-12-26 · @alitsvin · [#3291](https://github.com/DenisSergeevitch/whales2human/pull/3291) · No discovery changed. [T-2956 · An early lag against wrong minutes](theories/current/id-lagguard.md) · Freezing the lag reduced different-minute matches from 229 to 72 of 340 and from 15 to 1 of 22. Concurrent matches also fell, from 269 to 149 and from 15 to 9. Upstream processing used whole minutes. These controls cannot establish a caller or estimate wrong simultaneous links.
+
 *Reviewed 2026-12-23 in [#2166](https://github.com/DenisSergeevitch/whales2human/pull/2166). No discovery changed. [T-2166](theories/failed/id-trackcount.md) Spectrum missed the coverage and level comparison gates.*
 
 *Reviewed 2026-12-23 in [#2183](https://github.com/DenisSergeevitch/whales2human/pull/2183). No discovery changed. [T-2183](theories/failed/id-peakset.md) The directional penalty failed to improve quieter-row recovery.*

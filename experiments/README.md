@@ -3510,6 +3510,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2183 · Joint selection of seven peaks](id-peakset.md)
 
+[T-2956 · An early lag against wrong minutes](id-masterpeak-gaporder.md) · [Plan](id-masterpeak-gaporder-plan.md) · [Aggregate results](id-masterpeak-gaporder.csv)
+
 [T-2166 · Counting worksheet tracks from seven marks](id-trackcount.md)
 
 [T-1729 · Channel changes and adult assignments](id-coloration.md)
