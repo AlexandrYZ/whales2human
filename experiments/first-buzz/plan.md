@@ -103,3 +103,8 @@ Paired tags of one date (e.g. sw19_241a/b) move together in the bootstrap. Nothi
 
 Buzz marks come from detectors and teams that differ by site; some marks may belong to a nearby whale. A buzz is an attempt, not a catch.
 Depth comes only at click times. Echolocation clicks may not count as a "call" for Stage 3.
+
+## Dated note, 2026-12-26, post hoc, earlier text left as written
+
+[#2964](https://github.com/DenisSergeevitch/whales2human/pull/2964) found that the click list named sw19_243a holds the clicks of sw19_241a, and that sw05_199c, sw17_186a, sw19_241b, sw19_243a, sw19_245a and sw19_259b hold under 80% of the buzzes a person marked.
+All six qualified under rule 5. The frozen rule, its scorer and its verdict stay as they are. `click_lists.py` scores the same rule without these lists, and the [result page](../../theories/failed/first-buzz.md#click-lists) gives both.
