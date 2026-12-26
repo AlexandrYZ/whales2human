@@ -1,8 +1,8 @@
-Run of 25 December 2026. First run: all 7 Zenodo queries failed with HTTP 400
-(size=100 refused for anonymous callers); Dryad, Figshare and DataCite lines
-were identical to those below. Second run after the dated size=25 fix:
+Printed by replay_posthoc.py, 26 December 2026: screen.py run on the 28 saved
+responses of 25 December 2026. Correction: the first version of this file gave
+total=0 returned=0 flagged=0 for 'datacite / harbour porpoise captive acoustic'.
+The program had printed total=1 returned=1 flagged=1. See README.md, Corrections.
 
-$ python3 -I experiments/data-captive-callers/screen.py ~/whales-data/data-captive-callers
 zenodo	dolphin whistle tag	total=2839	returned=25	flagged=3	sha256=a67f7ea9f80bd4222c5e9486073fe158a56c51d9fff7f46bbb1a05b49da0d143
 zenodo	captive dolphin vocalization	total=1568	returned=25	flagged=4	sha256=3200ec49c0a67c989edbaea1bfc8c518382390892788dadade01eb5d2dc5e4b9
 zenodo	bottlenose dolphin hydrophone array	total=5424	returned=25	flagged=2	sha256=49595879cc3147c2a41eba7a49740010f9b1abafb5d4e395ac8b2b6801858a56
@@ -29,20 +29,20 @@ datacite	captive dolphin vocalization	total=1	returned=1	flagged=1	sha256=8c7f58
 datacite	bottlenose dolphin hydrophone array	total=1	returned=1	flagged=0	sha256=c7b906d5200117f50b87e3697f04f09a7fdeef2469194a0fcb7c4429a514e1ef
 datacite	beluga aquarium vocalization	total=0	returned=0	flagged=0	sha256=f5dffe4266261b8bc378b82708b5804674064d94aaeba88408d9890e33fe862e
 datacite	killer whale captive calls	total=0	returned=0	flagged=0	sha256=c694e6349b07d496a6e77030aa468a4baa968c6b8835f3a93a62d0015113a0dd
-datacite	harbour porpoise captive acoustic	total=0	returned=0	flagged=0	sha256=51a9640f8bc2f5b5f2faea836c532a408b8b3e38d207326044521aa740747904
+datacite	harbour porpoise captive acoustic	total=1	returned=1	flagged=1	sha256=51a9640f8bc2f5b5f2faea836c532a408b8b3e38d207326044521aa740747904
 datacite	dolphin video vocalization	total=0	returned=0	flagged=0	sha256=be39d44a80dbaff22c5d2361b7410536c1eabe0c08709d95ef3836c35d6a2b0b
 unique flagged: 12
 
-Flagged rows (flagged.tsv, titles only):
-10.5061/dryad.r2280gb9h	Acoustic coordination by allied male dolphins in a cooperative context
-10.5281/zenodo.14989668	Batch Processing in PAMGuard - Tutorial Dataset
-10.17882/109081	Bottlenose Dolphin Vocalizations in Controlled Environments: A Dataset for Behavioral Classification
-10.5281/zenodo.24183095	Characterizing the Prey Landscape of Endangered Cook Inlet Beluga Whales Using an eDNA Time Series
-10.5061/dryad.g1jwstqv3	Data from: Anthropogenic noise impairs cooperation in bottlenose dolphins
-doi:10.5061/dryad.g1jwstqv3	Data from: Anthropogenic noise impairs cooperation in bottlenose dolphins
-10.5061/dryad.1pf43rb	Data from: Bottlenose dolphins can understand their partner's role in a cooperative task
-10.5061/dryad.6b70g11	Data from: Migratory culture, population structure and stock identity in North Pacific beluga whales
-10.5061/dryad.n8pk0p2w1	Echolocating toothed whales use ultra-fast echo-kinetic responses to track evasive prey
-10.5061/dryad.931zcrjjm	Evidence that bottlenose dolphins can communicate with vocal signals to solve a cooperative task
-10.14457/cu.the.2015.488	Sound characteristics of captive Irrawaddy dolphin Orcaella brevirostris
-10.5061/dryad.1jwstqjr3	Whistle variation in Mediterranean common bottlenose dolphin
+Flagged rows (doi, queries as archive:number from 0, title):
+10.5061/dryad.r2280gb9h	zenodo:1,zenodo:2,zenodo:6	Acoustic coordination by allied male dolphins in a cooperative context
+10.5281/zenodo.14989668	zenodo:5	Batch Processing in PAMGuard - Tutorial Dataset
+10.17882/109081	datacite:0	Bottlenose Dolphin Vocalizations in Controlled Environments: A Dataset for Behavioral Classification
+10.5281/zenodo.24183095	zenodo:3	Characterizing the Prey Landscape of Endangered Cook Inlet Beluga Whales Using an eDNA Time Series
+10.5061/dryad.g1jwstqv3	datacite:0,zenodo:0,zenodo:1,zenodo:6	Data from: Anthropogenic noise impairs cooperation in bottlenose dolphins
+doi:10.5061/dryad.g1jwstqv3	dryad:0	Data from: Anthropogenic noise impairs cooperation in bottlenose dolphins
+10.5061/dryad.1pf43rb	zenodo:1,zenodo:6	Data from: Bottlenose dolphins can understand their partner's role in a cooperative task
+10.5061/dryad.6b70g11	zenodo:3	Data from: Migratory culture, population structure and stock identity in North Pacific beluga whales (Delphinapterus leucas)
+10.5061/dryad.n8pk0p2w1	datacite:5	Echolocating toothed whales use ultra-fast echo-kinetic responses to track evasive prey
+10.5061/dryad.931zcrjjm	zenodo:0,zenodo:1,zenodo:6	Evidence that bottlenose dolphins can communicate with vocal signals to solve a cooperative task
+10.14457/cu.the.2015.488	datacite:1	Sound characteristics of captive Irrawaddy dolphin Orcaella brevirostris
+10.5061/dryad.1jwstqjr3	zenodo:0,zenodo:2	Whistle variation in Mediterranean common bottlenose dolphin: the role of geographical, anthropogenic, social and behavioural factors

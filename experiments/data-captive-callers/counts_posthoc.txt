@@ -1,0 +1,5 @@
+whistle table: 251 rows, one per whistle, in 135 (session, trial) keys
+echolocation table: 400 rows, 400 distinct (session, trial, animal) keys
+  rows per animal (1=Reese, 2=Delta): {'1': 200, '2': 200}
+  columns: ['proportion_clicking', 'session', 'day', 'trial_number', 'treatment', 'animal', 'EFD']
+behaviour table: 200 rows, 200 distinct (session, trial) keys, animal column: False
