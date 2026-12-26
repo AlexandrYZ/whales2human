@@ -35,6 +35,14 @@ def phases(times):
             yield b
 
 
+def offsets(r):
+    """All additions to predicted delay leaving every residual within 10 ms."""
+    lo, hi = r.max() - 0.01, r.min() + 0.01
+    if lo > hi:
+        return None
+    return lo, hi, (r < lo - EPS) | (r > hi + EPS)
+
+
 def report(name, results, credits):
     valid = [r for r in results if r is not None]
     print(" ", name, f"{len(valid)}/{len(results)} fits")
@@ -84,9 +92,10 @@ def main(root):
         report("origins", [residual(p, g, t, d) for g in phases(p[:, 0])], side)
         report("drop episode", drops, side)
         r = residual(p, bins, t, d)
-        lo, hi = r.max() - 0.01, r.min() + 0.01
-        if lo <= hi:
-            forced = ((r < lo - EPS) | (r > hi + EPS)) & (side >= 0)
+        allowed = offsets(r)
+        if allowed is not None:
+            lo, hi, fixed = allowed
+            forced = fixed & (side >= 0)
             print(
                 f"  equivalent offsets ms [{lo * 1000:+.4f},{hi * 1000:+.4f}] forced {forced.sum()}/{sum(side >= 0)}"
             )

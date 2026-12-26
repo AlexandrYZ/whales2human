@@ -23,7 +23,7 @@ def read(base, clip):
     info = sf.info(str(base / (stem + ".flac")))
     if (info.channels, info.samplerate, info.subtype) != (1, 60000, "PCM_16"):
         raise ValueError(clip)
-    sheet = xlrd.open_workbook(str(path)).sheet_by_index(0)
+    sheet = xlrd.open_workbook(str(base / (stem + ".xls"))).sheet_by_index(0)
     rows = {}
     for i in range(1, sheet.nrows):
         size, *fields = sheet.row_values(i)

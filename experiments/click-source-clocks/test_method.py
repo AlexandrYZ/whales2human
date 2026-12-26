@@ -10,11 +10,36 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import clocks
 import movement
 from challenge import pairings
+from sensitivity import offsets, phases, residual
 
 import records
 
 
 class MeasurementTests(unittest.TestCase):
+    def test_intercept_and_ties(self):
+        # A tie at either endpoint gives no forced earlier side.
+        r = np.array([-0.009, -0.003, 0.001, 0.007])
+        lo, hi, fixed = offsets(r)
+        np.testing.assert_allclose([lo, hi], [-0.003, 0.001])
+        self.assertEqual(fixed.tolist(), [True, False, False, True])
+        for extra in [lo, hi]:
+            self.assertLessEqual(max(abs(r - extra)), 0.01 + 1e-12)
+        self.assertIsNone(offsets(np.array([-0.011, 0.01])))
+
+    def test_bin_origins_and_dropped_support(self):
+        # Two anchors have the same remainder and must cross together.
+        t = np.array([3.0, 298.0, 303.0, 715.0])
+        expected = {tuple(np.diff((t - h) // 300)) for h in np.arange(0, 300, 0.5)}
+        groupings = [tuple(np.diff(g)) for g in phases(t)]
+        self.assertEqual(set(groupings), expected)
+        self.assertEqual(len(groupings), len(expected))
+        p = np.column_stack((t, 2.0 + t * 9e-6))
+        self.assertIsNone(residual(p[:2], t[:2] // 300, t, p[:, 1]))
+        for bins in phases(t):
+            np.testing.assert_allclose(residual(p, bins, t, p[:, 1]), 0, atol=1e-12)
+        p[-1, 1] += 1.0
+        self.assertIsNone(residual(p, t // 300, t, p[:, 1]))
+
     def test_planted_clock(self):
         # Three separated pulse trains, unknown offset, 9 ppm clock drift.
         rng = np.random.default_rng(411)
