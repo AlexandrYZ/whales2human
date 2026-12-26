@@ -31,3 +31,10 @@ after each omission and above reversed. Fewer than three matches
 retires the specified recurrent signature here. Other misses
 inconclusive. No reply absence tested. Verify counts separately.
 Run python3 -I experiments/paired-hello/run.py FILE.
+
+## 2026-12-26 · Post-score description
+
+0/55 ordered rhythm matches against 1.195 expected but 29 count
+matches. Apply the same exact interior comparison to counts and
+give the smallest factor required for any complete ordered match,
+without changing the original 1.15 threshold.
