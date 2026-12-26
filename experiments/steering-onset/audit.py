@@ -205,14 +205,18 @@ def summary_tables(data, cases, w, z, side):
     return groups
 
 
-def stranger_reference(pool, cases, observed):
+def stranger_indices(pool, cases):
     gen = rng(1)
-    options = [pool[(abs(pool[:, 0] - minute(c.name)) > 4320)
-                    & (abs(wrap(pool[:, 1] - c.bearing)) < 20), 2] for c in cases]
-    n = np.array(list(map(len, options)))
+    slots = [np.flatnonzero((abs(pool[:, 0] - minute(c.name)) > 4320)
+                           & (abs(wrap(pool[:, 1] - c.bearing)) < 20)) for c in cases]
+    n = np.array(list(map(len, slots)))
     # One integer for each pair and draw, in row-major order.
-    indices = gen.integers(0, n, size=(2000, len(options)))
-    draws = np.column_stack([p[indices[:, i]] for i, p in enumerate(options)])
+    indices = gen.integers(0, n, size=(2000, len(slots)))
+    return np.column_stack([p[indices[:, i]] for i, p in enumerate(slots)])
+
+
+def stranger_reference(pool, cases, observed):
+    draws = pool[stranger_indices(pool, cases), 2]
     side = np.array([c.side for c in cases])
     null = (draws @ side) / abs(draws).sum(1)
     p = (1 + np.sum(abs(null-null.mean()) >= abs(observed-null.mean()))) / 2001
@@ -310,7 +314,7 @@ def pair_trials(cases, w, z, weeks, major):
                                 {'full': 1, 'timed': w[keep]})
     return dict(published_stream=old, primary_20=primary, other_shares=fresh, checks=checks)
 
-def track_trials(cases, side, weeks):
+def track_templates(cases):
     """Compute each possible track once for each orientation and cue clock."""
     names = sorted({c.name for c in cases})
     keys = sorted({c.key for c in cases})
@@ -335,16 +339,26 @@ def track_trials(cases, side, weeks):
                 broken[i, f, j] = (np.any(abs(np.diff(path)) >= 3)
                                    or any(not 15 <= abs(wrap(c.caller-path.mean())) <= 165
                                           for c in pairs))
+    return names, keys, pair_track, track_file, modes, table, broken
+
+
+def track_assignments(gen, share, n, names, track_file):
+    orientation = np.empty((n, len(track_file)), int)
+    chosen = np.empty_like(orientation, bool)
+    for i in range(n):
+        orientation[i] = gen.choice([0, 1], len(names))[track_file]
+        chosen[i] = gen.random(len(track_file)) < share
+    return orientation, chosen
+
+
+def track_trials(cases, side, weeks):
+    names, keys, pair_track, track_file, modes, table, broken = track_templates(cases)
     out = {'unique_tracks': len(keys), 'file_count': len(names),
            'baseline_gate_or_step_warnings': int(broken[0, 1].sum())}
     gen, boot = rng(2570), Weeks(weeks)
     for share in (0, .10, .20):
         n = 2000
-        orientation = np.empty((n, len(keys)), int)
-        chosen = np.empty_like(orientation, bool)
-        for i in range(n):
-            orientation[i] = gen.choice([0, 1], len(names))[track_file]
-            chosen[i] = gen.random(len(keys)) < share
+        orientation, chosen = track_assignments(gen, share, n, names, track_file)
         results, flags = {}, {}
         cols = np.arange(len(keys))
         for im, mode in enumerate(modes):
