@@ -3,7 +3,7 @@
 - **Track:** T-3544, [#3544](https://github.com/DenisSergeevitch/whales2human/pull/3544) · **Owner:** @lebedevilya with Antigravity, corrected with an AI agent · **Date:** 2026-12-26, corrected 2026-12-27
 - **Pre-registered plan:** [`experiments/rhythm-ratio-quantization/plan.md`](../../experiments/rhythm-ratio-quantization/plan.md) (frozen in commit `73216c615` before any scoring code was written).
 - **Data & code:** [`score.py`](../../experiments/rhythm-ratio-quantization/score.py), [`check.py`](../../experiments/rhythm-ratio-quantization/check.py), [`results.json`](../../experiments/rhythm-ratio-quantization/results.json), [`after_scoring.json`](../../experiments/rhythm-ratio-quantization/after_scoring.json) (analyses added after scoring).
-- **Planned verdict:** `ISOCHRONY_ONLY`. Two neighbouring gaps are equal more often than nearby ratios and shuffled gaps predict. The four other ratios (1:3, 1:2, 2:1, 3:1) taken together did not pass in any catalogue: `0/5` for H2, on `25,771` codas with uneven gaps (`86,905` ratios). H1, the sum of all five ratios, passed in `4/5` (`S02, S782M, S01, S19A`), on `38,068` codas (`127,678` ratios).
+- **Planned verdict:** `ISOCHRONY_ONLY`. The four other ratios (1:3, 1:2, 2:1, 3:1) taken together did not pass in any catalogue: `0/5` for H2, on `25,771` codas with uneven gaps (`86,905` ratios). The planned sum of five ratios (H1) passed in 4 of 5 (`S02, S782M, S01, S19A`), on `38,068` codas (`127,678` ratios). Equal gaps alone pass in 5 of 5, added after scoring.
 - **What this does not say.** Tested alone, after scoring, 1:2 meets the limits in the Mediterranean (`S782M`). There the planned test of the four ratios together is undecided at its limit: `p = 0.060` with the 199 planned shuffles, `0.045` with 9,999. With the second number it would pass, and the program would print `MIXED`. [Details](#7-added-after-scoring-27-december-2026).
 
 ## 1. Research Question, Reanalysis Framing, and Prior Work
@@ -130,7 +130,7 @@ The 17 other pairs of catalogue and ratio stay below 1 pp.
 
 ### The planned test of `S782M` hangs on the number of shuffles
 
-199 shuffles gave `p = 0.060` for H2, just above the limit of .05. 9,999 new shuffles give .045. A reviewer got .044 to .050 in four runs of 4,999. The two other limits are met. With so many shuffles H2 would pass in `S782M`, and the program would print `MIXED` and not `ISOCHRONY_ONLY`. The planned result stands as it was scored, `FAIL`. We call `S782M` undecided at the limit.
+199 shuffles gave `p = 0.060` for H2, just above the limit of .05. 9,999 new shuffles give .045. The two other limits are met. With so many shuffles H2 would pass in `S782M`, and the program would print `MIXED` and not `ISOCHRONY_ONLY`. The planned result stands as it was scored, `FAIL`. We call `S782M` undecided at the limit.
 
 ### Can the shuffle tell a fixed ratio from a mix of long and short gaps?
 
@@ -150,7 +150,7 @@ In the real `S782M` data 75% stays for the four ratios together and 78% for 1:2 
 
 ### Which dates carry it
 
-H2 with each date left out in turn: `S02` -1.28 to -0.98 pp, `S782M` +5.15 to +6.01, `S01` -1.47 to -1.02, `S03` -0.38 to +1.09, `S19A` +0.39 to +7.60. The low end of `S19A` is without `sw115`, a tag-day with 7 uneven codas of three clicks: 7 of 4,044 ratios, with the same vote as 404 codas of `sw061`. Without it H2 is +0.39 pp (95% CI -2.97 to +4.29, p .55), and 2:1 falls from +7.94 to +2.05 pp (-1.21 to +5.77). The planned check left out only the largest date and did not show this.
+H2 with each date left out in turn: `S02` -1.28 to -0.98 pp, `S782M` +5.15 to +6.01, `S01` -1.47 to -1.02, `S03` -0.38 to +1.09, `S19A` +0.39 to +7.60. The low end of `S19A` is without `sw115`, a tag-day with 7 uneven codas of three clicks: 7 of 4,044 ratios, with the same vote as 404 codas of `sw061`. Without it H2 is +0.39 pp (95% CI -2.97 to +4.29, p .55), and 2:1 falls from +7.94 to +2.05 pp. Its p is still .002, but the interval includes zero (-1.21 to +5.77). The planned check left out only the largest date and did not show this.
 
 ### Codas measured in steps
 
@@ -175,7 +175,7 @@ The [plan](../../experiments/rhythm-ratio-quantization/plan.md) is unchanged. Th
 
 ## 10. Reproduce
 
-Python 3.11+, standard library only. Place the five verified CSVs under `$INPUTS_DIR` (`S02/`, `S782M/`, `S01/`, `S03/`, `S19A/`). Both scripts verify the SHA-256 checksums first. `check.py` imports nothing from `score.py`. The first two commands take a few minutes. The last two are for section 7. There `check.py` compares scores and intervals within 1e-11, and p values against 199 shuffles with another seed.
+Python 3.11+, standard library only. Place the five verified CSVs under `$INPUTS_DIR` (`S02/`, `S782M/`, `S01/`, `S03/`, `S19A/`). Both scripts verify the SHA-256 checksums first. `check.py` imports nothing from `score.py`. The first two commands take a few minutes. The last two are for section 7 and took about six minutes (`score.py --after`) and two to four minutes (`check.py --after`) on a busy laptop. There `check.py` compares scores and intervals within 1e-11, and p values and means of the shuffles against 199 shuffles with another seed.
 
 ```sh
 python3 -I experiments/rhythm-ratio-quantization/score.py \

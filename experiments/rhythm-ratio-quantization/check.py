@@ -2,16 +2,23 @@
 """Independent verification script for W2-2 rhythm-ratio quantization.
 
 ZERO imports from score.py. Independently re-reads all 5 CSVs, verifies SHA-256
-checksums, recomputes all cleaning counts, equal-date and pooled excesses,
+checksums, recomputes the kept and uneven coda counts, equal-date and pooled excesses,
 per-target excesses, leave-largest-date-out sensitivity, S02 clan breakdowns,
 half-width sensitivity, and the intervals and p values with the seed and the
 number of draws of the plan, and compares them with results.json (within 1e-11).
-Not compared: the counts of excluded rows by reason, the densities, and the
-on/off ratio of each single target.
+Not compared: rows_total, tag_days_kept and the excluded rows by reason;
+n_regular_codas and frac_regular_codas; n_codas of each test; equal_date_on,
+equal_date_flank and equal_date_on_off_ratio; pooled_on and pooled_flank; the
+densities; for each single target pooled_on, pooled_flank and the on/off ratio;
+the labels and settings (protocol, source_id, file, basin, target, n_boot);
+h1_pass_count, h2_pass_count and h2_pass_basins.
 
 With --after it checks after_scoring.json, the analyses added after scoring:
 scores and intervals within 1e-11, p values with another seed and 199 draws,
-within four standard errors plus 0.01.
+within four standard errors plus 0.01, means of the shuffles within four
+standard errors plus 0.0001, planted shares within 0.03. Not compared there: the
+planted scores, means and p values, dropped_codas without sw115, the number of
+S19A codas ("of"), n_null, seed and note.
 
 Usage:
     python3 -I experiments/rhythm-ratio-quantization/check.py \
@@ -27,6 +34,7 @@ import hashlib
 import json
 import math
 import random
+import statistics
 from pathlib import Path
 
 EPS = 1e-11
@@ -388,6 +396,9 @@ def check_after(res: dict, data: dict, t_all: list[tuple[str, float]], t_non: li
             p = (1 + sum(x[j] >= eq - 1e-12 for x in draws)) / 200
             q = got[name]["p_value"]
             assert_close(f"{label}.{name}.p", p, q, 0.01 + 4 * math.sqrt(q * (1 - q) / 199))
+            null = [x[j] for x in draws]
+            se = statistics.stdev(null) * math.sqrt(1 / len(null) + 1 / got[name]["n_null"])
+            assert_close(f"{label}.{name}.null_mean", statistics.fmean(null), got[name]["null_mean"], 0.0001 + 4 * se)
             if "meets_limits" in got[name]:
                 ok = eq > (0.020 if name == "1:1" else 0.010) and got[name]["ci"][0] > 0 and q <= 0.05
                 assert ok == got[name]["meets_limits"], f"{label}.{name} limits mismatch"
@@ -427,7 +438,7 @@ def check_after(res: dict, data: dict, t_all: list[tuple[str, float]], t_non: li
             made.append((d, len(gaps) + 1, tuple(t * g / sum(gaps) for g in gaps)))
         draws = [x[1] for x in null_check(made, t_non, 99, CHECK_SEED)]
         assert_close(f"planted {label}", sum(draws) / 99 / compute_metrics(made, [t_non[1]])[2], got["share_kept_by_null"], 0.03)
-    print("CHECK PASS (added after scoring): scores and intervals within 1e-11, p values and planted shares within the stated tolerance")
+    print("CHECK PASS (added after scoring): scores and intervals within 1e-11, p values, means of the shuffles and planted shares within the stated tolerance")
 
 
 def main() -> None:
