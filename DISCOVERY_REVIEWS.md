@@ -5248,6 +5248,9 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @SeiOkami · [#3071](https://github.com/DenisSergeevitch/whales2human/pull/3071) · No discovery changed and the progress bar is unchanged. [T-3071 · Guard rank at shared times](theories/failed/concurrent-guard-rank.md) found 12/12 fitted rows with stable concurrent guard order at the original short decision, and 12/12 passing the truncated median screen after restoring the decision click within export precision. Both axes entered detection and continuity through the gap remains unverified.
 
+
+*Reviewed 2026-12-25 in [#3072](https://github.com/DenisSergeevitch/whales2human/pull/3072) by @SeiOkami. No discovery changed. The [historical attribution audit](experiments/recheck-role-rank-attribution/README.md) found that none of 202 typed unknown-ID calls matches a cell in the 20 fixed-type quartets, leaving the proposed attribution explanation untested. The independent replay agrees.*
+
 2026-12-24 · [#2690](https://github.com/DenisSergeevitch/whales2human/pull/2690) · **No discovery changed.** Three rows of the [current theories index](theories/current/README.md) had extra columns that GitHub does not show. Separators and escapes were repaired; no wording changed.
 
 2026-12-24 · [#2743](https://github.com/DenisSergeevitch/whales2human/pull/2743) · No discovery changed and the progress bar is unchanged. [Within-whale Lombard effect in first-click apparent level vs. pre-train tag noise](theories/failed/s299r-lombard-click-level.md): `NOT_SUPPORTED` on `3,242` strictly pre-exposure `S299R` baseline trains (OLS `−0.0316 dB/dB`, `p = 0.7725`; post hoc Tobit MLE at `187.9 dB`: `+0.0855 dB/dB`, 95% CI `[−0.1825, +0.4168]`, `p = 0.6172`); Stage 3 within-whale negative result with no listener claim.
