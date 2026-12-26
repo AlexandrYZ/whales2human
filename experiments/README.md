@@ -60954,4 +60954,3 @@ python3 -I experiments/coda-transition-irreversibility/check.py --inputs-dir "$D
 ```
 
 Expect `CHECK PASS: verified all 4 SHA-256 hashes, 11 cohorts, nulls, CIs, and verdict (PARTIAL_SINGLE_OCEAN_OR_SYMMETRIC_MARKOV).`
-
