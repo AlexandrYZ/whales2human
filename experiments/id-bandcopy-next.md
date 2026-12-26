@@ -30,3 +30,9 @@ python3 -IB experiments/id_bandcopy_next_check.py
 ```
 
 [Gallery coverage](id-bandcopy-next-blocks.csv) · [Query decisions](id-bandcopy-next-choices.csv) · [Evening results and omissions](id-bandcopy-next-results.csv). Minute is the earlier UTC Unix centre. Row numbers include the header as line one.
+
+## Other evenings at the same site
+
+The [reviewer's suggestion](https://github.com/DenisSergeevitch/whales2human/pull/3094#issuecomment-8082622511) led to two exploratory checks. [Keeping the original pairs](id-bandcopy-next-evenings.md) and substituting other evenings' queries gives 27.8% acceptance. Keeping the 116 outside queries and substituting reference pairs from blocks with readable queries gives 27.0%. Both use the archived 294 rows.
+
+[Matching the reference pairs](id-bandcopy-next-outside.md) also considers blocks without readable queries, restricts the bearing and spacing separations, and keeps 63 queries. The original pairs accept 49.2% against 32.5% for substitutes by query. Giving each target evening equal weight after averaging its blocks gives 75.3% against 45.5%. Three evenings contribute one matched query each. On the largest evening both query means round to 33%. Only two queries have matched substitutes in the same recording. Source persistence, recording effects and movement cannot be separated.
