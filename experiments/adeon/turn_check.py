@@ -2,7 +2,9 @@
 
 One whale of each pair is replaced by a whale of another day heard within 20 degrees of it. Both get one common turn, drawn from what passing ships leave
 over (stretches.csv of #3294 at 6b429cd3216, data of @lemonleks). Stretches of 3 degrees a minute and more are left out: another sound was followed there.
-After the scores, no vote"""
+After the scores, no vote
+
+python3 turn_check.py stretches.csv small     the same with made-up turns as small as whales allow at the Northeast Channel (still.py of #3175)"""
 import collections
 import csv
 import sys
@@ -62,6 +64,14 @@ def run(path, site, recorders, reps=4000, seed=1):
         o = np.array(o)
         print(f"   {name:34s} {len(R):3d} rates, rms {np.sqrt((R**2).mean()):.2f}: {o.mean():+.2f} ({np.percentile(o,2.5):+.2f} to {np.percentile(o,97.5):+.2f}), as high in {np.mean(o >= s0):.2%}", flush=True)
 
+if len(sys.argv) > 2:
+    g = np.random.default_rng(9).normal(size=4000)
+    SMALL = (0.1, 0.19, 0.26)
+    for k in SMALL:
+        rate[str(k)] = list(g * k)
+    for f, s in (("far-first-test", "hat"), ("far-test", "hat"), ("far-development", "hat"), ("far-test", "vac"), ("far-development", "vac")):
+        run(f"{A}/{f}.csv.gz", s, [("made up", [str(k)]) for k in SMALL])
+    sys.exit()
 H = ["HAT2017-509", "HAT2018-381", "HAT2018-501", "HAT2019-378"]; V = ["VAC2018-510", "VAC2019-510"]
 for f, s, rec in (("far-first-test", "hat", [("ships of all four", H), ("ships of HAT2018-381", H[1:2])]), ("far-test", "hat", [("ships of all four", H), ("ships of HAT2018-501", H[2:3])]),
                   ("far-development", "hat", [("ships of all four", H)]), ("far-development", "vac", [("ships of both", V)]), ("far-test", "vac", [("ships of both", V)])):
