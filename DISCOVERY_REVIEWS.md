@@ -5643,3 +5643,5 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · @SeiOkami · [#3224](https://github.com/DenisSergeevitch/whales2human/pull/3224) · No discovery changed. [Two fin-whale sources and the order of the next note](theories/current/fin-duet-source-order.md) reports a conditional spatial witness on all 4,626 opportunities at the main allowance, which follows from the 3 km eligibility floor. Arrival bounds retain 2,370 after-arrival notes versus 3,152 under a point clock. The 46 dates are reused. The result does not establish a response or alter the sperm-whale progress bar.
 
+2026-12-26 · @SeiOkami with Codex · [#3227](https://github.com/DenisSergeevitch/whales2human/pull/3227) · No discovery changed. The registered sustained-minus-brief [search interruption contrast](theories/failed/pulse-interruption.md) was −3.05 per marked search hour on 11 reused dates, with a silent contrast of +2.31. The archive does not establish continuous click coverage or verified arrivals.
+
