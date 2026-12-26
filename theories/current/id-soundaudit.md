@@ -52,6 +52,12 @@ We then [scored each reference by its lowest similarity across readings](../../e
 
 [Searching every possible threshold](../../experiments/id-centre-agree3137.md) shows why adjusting the cutoff cannot reach our target on these data. With at most four outside acceptances, a single cutoff allows at most 66 correct for near and 52 for the three-reading minimum. Even choosing a separate cutoff for each field encounter with the answers visible raises the limits only to 78 and 67. These are upper bounds for the two fixed rankings and choice rules. Other scores could rank the calls differently.
 
+## Can sound flag an unrepresented direction?
+
+The two references were fixed before each query. On the [same 120-second panel](../../experiments/id-bandcopy-out3137.md), adding the best near similarity and the gap between the two similarities reduced log loss from 0.591 to 0.511 nats on 165 resolved queries. The gain held in all six field encounters and after each refitted omission. Two encounters contained no outside cases. [Reprocessing the same near signals](../../experiments/id-bandnull-out3137.md) at test time gave 0.507, a sensitivity check on the same recordings.
+
+[Inner-field calibration](../../experiments/id-masterpeak-out3137.md) accepted 4/44 outside directions and got 60/121 represented choices right, below the target of 91. It made five wrong represented choices, withheld 56 and answered 20/70 unresolved queries. [Fixed-prediction bounds](../../experiments/id-centre-out3137.md) admit either sign of the improvement if 8–64 of those 70 are outside. These are retrospective bearings. We still need independently located callers.
+
 ## What would establish identity?
 
 The single microphone and direction estimates share recordings. Propagation and motion can alter both. A nearby bearing need not be the same animal and a distant one need not be a new animal. Catalogue filtering also uses later information. This retrospective test cannot establish individual recognition or live tracking.

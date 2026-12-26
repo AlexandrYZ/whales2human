@@ -44,6 +44,8 @@ per-call columns and the summary header for the aggregate rows.
 
 [T-3137 · Reading minimum](id-bandcopy-agree3137.md) · [Unanimity](id-masterpeak-agree3137.md) · [Threshold limits](id-centre-agree3137.md) · [Acoustic components](id-bandnull-agree3137.md)
 
+[T-3137 · Outside risk](id-bandcopy-out3137.md) · [Refusal](id-masterpeak-out3137.md) · [Unresolved labels](id-centre-out3137.md) · [Second extraction](id-bandnull-out3137.md)
+
 ## Paired surprise
 
 [T-2667 result](../theories/failed/paired-surprise.md) · [Frozen plan](paired-surprise-plan.md) · [Kaikōura archive replay](paired-surprise-archive.md)
