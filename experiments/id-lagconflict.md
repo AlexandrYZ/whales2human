@@ -1,6 +1,6 @@
 # Competition is more common on outsider calls, but reciprocity costs correct answers
 
-[Plan f27dee271](id-lagconflict-plan.md) · [Coverage cafd2654d](id-lagconflict-coverage.txt) · [Decisions](id-lagconflict-decisions.csv) · [Counts, files and omissions](id-lagconflict-results.txt)
+[Plan ac7d15bb1](id-lagconflict-plan.md) · [Coverage 1d32ee5c0](id-lagconflict-coverage.txt) · [Decisions](id-lagconflict-decisions.csv) · [Counts, files and omissions](id-lagconflict-results.txt)
 
 In the [#1631 pooled transfer replay](id-lagtag.md), **8/24 outsider
 calls** had another query predicting the same nearest B event within

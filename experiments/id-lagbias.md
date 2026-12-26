@@ -1,6 +1,6 @@
 # A fixed waveform cutoff rejects the 33 calls made after hiding the timing seed
 
-[Plan 88b7d8cb0](id-lagbias-plan.md) · [Frozen cuts 0cc62ba37](id-lagbias-cuts.json) · [Natural](id-lagbias-natural.csv) · [Masked](id-lagbias-masked.csv) · [Counts and omissions](id-lagbias-results.txt)
+[Plan 8c9a79421](id-lagbias-plan.md) · [Frozen cuts 52dd112dc](id-lagbias-cuts.json) · [Natural](id-lagbias-natural.csv) · [Masked](id-lagbias-masked.csv) · [Counts and omissions](id-lagbias-results.txt)
 
 **No counterexample on these recordings.** The original per-file
 winner cutoffs retain 120/120 correct calls and none of the 33 timing

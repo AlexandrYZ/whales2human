@@ -1,6 +1,6 @@
 # Prior medians recover more marks but lose perfect rejection in one file
 
-[Plan 18bc275a2](id-weakquota-plan.md) · [Frozen thresholds 43f749323](id-weakquota-support.txt) · [Decisions](id-weakquota-decisions.csv) · [Full counts](id-weakquota-results.txt)
+[Plan 77d50599f](id-weakquota-plan.md) · [Frozen thresholds a436d6b00](id-weakquota-support.txt) · [Decisions](id-weakquota-decisions.csv) · [Full counts](id-weakquota-results.txt)
 
 **Both chronological cutoffs admit the same two wrong represented
 calls and three masked calls.** All come from AMAR384 on October 31

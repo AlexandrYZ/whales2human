@@ -1,6 +1,6 @@
 # Two more hits at the spectral veto's volume, then a ceiling tie
 
-[Plan 481c5605b](id-weakspectrum-plan.md) · [Decisions](id-weakspectrum-decisions.csv) · [Files, dates and omissions](id-weakspectrum-results.txt)
+[Plan e1346571c](id-weakspectrum-plan.md) · [Decisions](id-weakspectrum-decisions.csv) · [Files, dates and omissions](id-weakspectrum-results.txt)
 
 **Inter-recorder waveform ranking kept 122/122 correct on transfer,
 against 120/122 for the original spectral veto.** It replaced 59

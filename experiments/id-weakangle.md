@@ -1,6 +1,6 @@
 # Receiver delay vectors improve on timing but miss waveform parity
 
-[Plan 26790366a](id-weakangle-plan.md) · [Decisions](id-weakangle-decisions.csv) · [Dates, files, conditional comparisons and omissions](id-weakangle-results.txt)
+[Plan cd645a87b](id-weakangle-plan.md) · [Decisions](id-weakangle-decisions.csv) · [Dates, files, conditional comparisons and omissions](id-weakangle-results.txt)
 
 **Relative channel delays beat timing on transfer. The interior
 panel fails the masked comparison.** On transfer the fractional

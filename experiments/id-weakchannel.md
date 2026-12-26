@@ -1,6 +1,6 @@
 # Changing hydrophones preserves most hits but changes which marks are reviewed
 
-[Plan 8a3ecf174](id-weakchannel-plan.md) · [Decisions](id-weakchannel-decisions.csv) · [Dates and minima](id-weakchannel-results.txt)
+[Plan 88c46fd03](id-weakchannel-plan.md) · [Decisions](id-weakchannel-decisions.csv) · [Dates and minima](id-weakchannel-results.txt)
 
 **Perfect review fails on two channel pairs.** Among matching channel
 indices the minimum is 119/120 on the original transfer set and 38/38
