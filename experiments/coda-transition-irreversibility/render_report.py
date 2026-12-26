@@ -137,7 +137,7 @@ def render_report(data: dict[str, Any]) -> str:
         ]
     )
 
-    for cname in ["S19A_FOCAL_DEDUP", "S19A_FOCAL_DROP_BOTH", "S782M_CLEAN_DEDUP", "S782M_CLEAN_CONF80", "S782M_BAL", "S782M_HEL", "S01_PRE2014", "S02_ALL"]:
+    for cname in ["S19A_FOCAL_DEDUP", "S19A_FOCAL_DROP_BOTH", "S19A_FOCAL_RAW", "S19A_FOCAL_GAP15S", "S782M_CLEAN_DEDUP", "S782M_CLEAN_CONF80", "S782M_BAL", "S782M_HEL", "S01_PRE2014", "S02_ALL"]:
         r = cohorts[cname]
         lo = r["lodo"]
         lines.append(
@@ -223,7 +223,7 @@ def render_added(data: dict[str, Any]) -> list[str]:
     lines = [
         "## 1. Added after scoring, 27 December 2026",
         "",
-        "Nothing in this section is in the frozen plan. Four reviewers asked for it.",
+        "Nothing in this section is in the frozen plan. Added after review.",
         "",
         "**The fault.** The plan says the shuffle keeps `X_t != X_(t+1)`. It does not. It puts equal types side by side and then drops these pairs. The new shuffle swaps two calls, or turns a stretch round, only if no equal types meet. The swaps are those of [T-1852](../coda_order_reversibility.py). Swaps alone miss some orders when near types are forbidden too.",
         "",
@@ -284,7 +284,7 @@ def render_theory_note(data: dict[str, Any]) -> str:
         "",
         f"2026-12-26, corrected 2026-12-27 · exploratory, on tables used many times · {CREDIT} · [#3592]({PULL}3592) · Parent: [T-1852](../current/coda-order-reversibility.md) · [Plan before scoring](../../experiments/coda-transition-irreversibility/plan.md) in `{data['frozen_plan_commit']}` · [All numbers](../../experiments/coda-transition-irreversibility/report.md) · [S19A](../../SOURCES.md#s19a-retagged-deployment), [S782M](../../SOURCES.md#s782m-mediterranean-dialects), [S01](../../SOURCES.md#s01-dominica-dialogues), [S02](../../SOURCES.md#s02-pacific-codas)",
         "",
-        "**What is new against T-1852.** That study turned whole days round in `S19A` and `S782M` and named calls by click count and a simple rhythm. Here the calls have the type names published with the tables, and the measure is the mutual information of two neighbouring types.",
+        "**What is new against T-1852.** That study turned whole days round in `S19A` and `S782M` and named calls by click count and a simple rhythm. Here the calls have the type names published with the tables, and the measures are the mutual information of two neighbouring types and the asymmetry of the whole table. The type names are not new for direction: [T-1751](order-arrow.md) used them in the Pacific and the Mediterranean, and [T-3106](../../experiments/listed-types/README.md#t-1751-a-lead) in Dominica.",
         "",
         "## Neighbouring types",
         "",
@@ -301,9 +301,9 @@ def render_theory_note(data: dict[str, Any]) -> str:
         "",
         f"- **`S782M`:** {fs3(med_far['excess_mi'])} (p {f3(med_far['p_mi'])}). An excess of {fs3(med_far['excess_needed'])} would have reached p < .05. T-1852 found the same with other names.",
         f"- **`S19A`:** undecided. {fs3(s19_far['excess_mi'])} (p {f3(s19_far['p_mi'])}) on {s19_far['n_jumps']} jumps if the type `10i` counts as ten clicks. It means ten or more, and most of these calls have 15 or more. Counted as 18 it gives {fs3(s19_18['excess_mi'])} (p {f3(s19_18['p_mi'])}, {s19_18['n_jumps']} jumps). We chose this reading after seeing the result.",
-        f"- **`S02`:** a smaller part is left, {fs3(pac_far['excess_mi'])} (p {f3(pac_far['p_mi'])}). T-1805 had found this in the same table.",
+        f"- **`S02`:** a smaller part is left, {fs3(pac_far['excess_mi'])} (p {f3(pac_far['p_mi'])}). For all clans together T-1805 had found this in the same table. By clan the two differ: T-1805 has RI -0.004 and REG 0.000, here RI is {fs3(tests['S02_RI']['over_one_click_apart']['excess_mi'])} and REG {fs3(tests['S02_REG']['over_one_click_apart']['excess_mi'])}. T-1805 used click counts as letters, another measure and blocks of ten. [#2315](../../experiments/call-entropy-local/README.md) also asked in this table, with the published types, if the last type helps to predict the next. Its planned score failed (-0.286 bits). A fit chosen after that gave +0.158.",
         "",
-        "**Slow drift** explains a part. Inside blocks of ten the excess in `S782M` and `S02` is smaller. In `S19A` nothing changes, because its sequences are shorter than a block.",
+        "**Slow drift** explains a part. Inside blocks of ten the excess in `S782M` and `S02` is smaller. In `S19A` nothing changes, because its sequences are no longer than a block.",
         "",
         "**Two whales taking turns** is another rival. `Focal == 1` is a label for the tagged whale and no proof of one caller. A file of `S782M` or a group of `S02` can hold several whales. In T-1852, 155 of 233 returns (66.5%) in the mixed voices of `S19A` were two whales in turn.",
         "",
@@ -311,15 +311,19 @@ def render_theory_note(data: dict[str, Any]) -> str:
         "",
         f"Whole days were turned round at random. `S19A`: {p2(s19a)}. `S782M`: {p2(med)}. `S02`: {p2(pac)}. **No direction detected. This does not show that there is none.** In T-1852 a planted cycle of 30% was found only 18% of the time in the click counts of `S19A` focal calls. In [T-1751](order-arrow.md) an order of 56 in 100 was found in about half of the planted Mediterranean worlds. We did not measure the power of our own test.",
         "",
-        f"Small p-values, not corrected for 16 sets with two tests each (`S01` left out): `S782M` Balearic {f3(bal['rev_null']['p_rev_tv'])} and {f3(bal['rev_null']['p_rev_chi2'])} (without its top date {f3(bal['lodo']['p_rev_tv_drop_top'])} and {f3(bal['lodo']['p_rev_chi2_drop_top'])}), clan SI {f3(si['rev_null']['p_rev_tv'])} and {f3(si['rev_null']['p_rev_chi2'])}, and the second test in `S19A` with both copies of a double call dropped {f3(drop['rev_null']['p_rev_chi2'])}, without its top date {f3(s19a['lodo']['p_rev_chi2_drop_top'])}, with both changes {f3(drop['lodo']['p_rev_chi2_drop_top'])}.",
+        f"**An earlier lead in Dominica points the other way.** [T-3106](../../experiments/listed-types/README.md#t-1751-a-lead) ran the test of T-1751 again with the listed types: 58.7% of neighbours came the way that other days suggest (p .003). Its plan gave this small set no verdict, the dates had been used many times, and without the first call of each voice p is .055. The tests differ. There all voices count, each followed by itself, and a pair is guessed from its other days. Here only calls labelled `Focal == 1` count, and the asymmetry of the whole table is tested. Both name `8R` before `5R1`: 8 of 10 there, {s19a['top_pairs'][0]['n_b_to_a']} of {s19a['top_pairs'][0]['n_total']} here, on five dates each. These are overlapping recordings and **no replication**.",
+        "",
+        f"Small p-values, not corrected for 16 sets with two tests each (`S01` left out): `S782M` Balearic {f3(bal['rev_null']['p_rev_tv'])} and {f3(bal['rev_null']['p_rev_chi2'])} (without its top date {f3(bal['lodo']['p_rev_tv_drop_top'])} and {f3(bal['lodo']['p_rev_chi2_drop_top'])}), clan SI {f3(si['rev_null']['p_rev_tv'])} and {f3(si['rev_null']['p_rev_chi2'])}, and the second test in `S19A` with both copies of a double call dropped {f3(drop['rev_null']['p_rev_chi2'])}, without its top date {f3(s19a['lodo']['p_rev_chi2_drop_top'])}, with both changes {f3(drop['lodo']['p_rev_chi2_drop_top'])}, and with no double call dropped but without its top date {f3(c['S19A_FOCAL_RAW']['lodo']['p_rev_chi2_drop_top'])}.",
         "",
         "## Note of 27 December 2026 on the plan",
         "",
         f"- **The verdict of the plan is invalid.** It was `{v['verdict']}`. Gates 2 and 4 used the wrong shuffle. With the new one they would pass. Gate 3 gives no support: the interval for `S782M`, {fs3(ci[0])} to {fs3(ci[1])}, lies above its own estimate of {fs3(med['mi_null_run']['excess_mi'])}, and the one for `S19A` comes from the same procedure.",
         "- **One whale.** The plan calls `S19A` sequences \"within-whale\". Read it as calls labelled `Focal == 1`.",
         f"- **Removed rows.** {added['s782m_jumps_over_removed_row']} of {med['n_offdiag']:,} jumps in `S782M` pass over a row that the filters removed.",
-        f"- **`S01` is not used.** Its uneven pairs, such as `8i` before `9i` {c['S01_PRE2014']['top_pairs'][0]['n_a_to_b']} to {c['S01_PRE2014']['top_pairs'][0]['n_b_to_a']}, come from rows sorted by click count. This is the known fault `dominica-row-order` ([list](../../tools/known-faults.csv)), found by @boris-timofeenko in [T-1459](session-trend.md#warning-for-anyone-who-uses-the-order-of-rows). It holds for 2005 to 2010 only.",
+        f"- **`S01` is not used.** Its uneven pairs, such as `8i` before `9i` {c['S01_PRE2014']['top_pairs'][0]['n_a_to_b']} to {c['S01_PRE2014']['top_pairs'][0]['n_b_to_a']}, come from rows sorted by click count. This is the known fault `dominica-row-order` ([list](../../tools/known-faults.csv)), found by @boris-timofeenko in [T-1459](session-trend.md#warning-for-anyone-who-uses-the-order-of-rows). It holds for 2005 to 2010 only. Later rows are largely grouped by caller and are in time order only within one whale.",
+        "- **`S782M`** still holds the four days that T-1852 screened out as possibly sorted. T-1852 later found that only one of them, 22 July 2005, looks so.",
         f"- **`S02`** still holds the coarsely timed rows of draft [#3399]({PULL}3399) and the five days that T-1751 left out because they look sorted.",
+        "- **A dead link.** Line 67 of the plan links `#s02-pacific-clans`. The right entry is [S02](../../SOURCES.md#s02-pacific-codas).",
         "",
         "## What to preserve",
         "",

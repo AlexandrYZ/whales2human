@@ -4,7 +4,7 @@
 
 2026-12-26, corrected 2026-12-27 · exploratory, on tables used many times · @lebedevilya, corrected with an AI agent · [#3592](https://github.com/DenisSergeevitch/whales2human/pull/3592) · Parent: [T-1852](../current/coda-order-reversibility.md) · [Plan before scoring](../../experiments/coda-transition-irreversibility/plan.md) in `2e1b1c598` · [All numbers](../../experiments/coda-transition-irreversibility/report.md) · [S19A](../../SOURCES.md#s19a-retagged-deployment), [S782M](../../SOURCES.md#s782m-mediterranean-dialects), [S01](../../SOURCES.md#s01-dominica-dialogues), [S02](../../SOURCES.md#s02-pacific-codas)
 
-**What is new against T-1852.** That study turned whole days round in `S19A` and `S782M` and named calls by click count and a simple rhythm. Here the calls have the type names published with the tables, and the measure is the mutual information of two neighbouring types.
+**What is new against T-1852.** That study turned whole days round in `S19A` and `S782M` and named calls by click count and a simple rhythm. Here the calls have the type names published with the tables, and the measures are the mutual information of two neighbouring types and the asymmetry of the whole table. The type names are not new for direction: [T-1751](order-arrow.md) used them in the Pacific and the Mediterranean, and [T-3106](../../experiments/listed-types/README.md#t-1751-a-lead) in Dominica.
 
 ## Neighbouring types
 
@@ -26,9 +26,9 @@ Repeats of one type are cut. The table gives how much more a type tells about th
 
 - **`S782M`:** +0.018 (p 0.227). An excess of +0.042 would have reached p < .05. T-1852 found the same with other names.
 - **`S19A`:** undecided. +0.078 (p 0.099) on 77 jumps if the type `10i` counts as ten clicks. It means ten or more, and most of these calls have 15 or more. Counted as 18 it gives +0.171 (p 0.012, 85 jumps). We chose this reading after seeing the result.
-- **`S02`:** a smaller part is left, +0.069 (p 0.005). T-1805 had found this in the same table.
+- **`S02`:** a smaller part is left, +0.069 (p 0.005). For all clans together T-1805 had found this in the same table. By clan the two differ: T-1805 has RI -0.004 and REG 0.000, here RI is +0.089 and REG +0.037. T-1805 used click counts as letters, another measure and blocks of ten. [#2315](../../experiments/call-entropy-local/README.md) also asked in this table, with the published types, if the last type helps to predict the next. Its planned score failed (-0.286 bits). A fit chosen after that gave +0.158.
 
-**Slow drift** explains a part. Inside blocks of ten the excess in `S782M` and `S02` is smaller. In `S19A` nothing changes, because its sequences are shorter than a block.
+**Slow drift** explains a part. Inside blocks of ten the excess in `S782M` and `S02` is smaller. In `S19A` nothing changes, because its sequences are no longer than a block.
 
 **Two whales taking turns** is another rival. `Focal == 1` is a label for the tagged whale and no proof of one caller. A file of `S782M` or a group of `S02` can hold several whales. In T-1852, 155 of 233 returns (66.5%) in the mixed voices of `S19A` were two whales in turn.
 
@@ -36,15 +36,19 @@ Repeats of one type are cut. The table gives how much more a type tells about th
 
 Whole days were turned round at random. `S19A`: p 0.077 and 0.054. `S782M`: p 0.170 and 0.179. `S02`: p 0.731 and 0.680. **No direction detected. This does not show that there is none.** In T-1852 a planted cycle of 30% was found only 18% of the time in the click counts of `S19A` focal calls. In [T-1751](order-arrow.md) an order of 56 in 100 was found in about half of the planted Mediterranean worlds. We did not measure the power of our own test.
 
-Small p-values, not corrected for 16 sets with two tests each (`S01` left out): `S782M` Balearic 0.043 and 0.039 (without its top date 0.074 and 0.083), clan SI 0.026 and 0.053, and the second test in `S19A` with both copies of a double call dropped 0.028, without its top date 0.022, with both changes 0.012.
+**An earlier lead in Dominica points the other way.** [T-3106](../../experiments/listed-types/README.md#t-1751-a-lead) ran the test of T-1751 again with the listed types: 58.7% of neighbours came the way that other days suggest (p .003). Its plan gave this small set no verdict, the dates had been used many times, and without the first call of each voice p is .055. The tests differ. There all voices count, each followed by itself, and a pair is guessed from its other days. Here only calls labelled `Focal == 1` count, and the asymmetry of the whole table is tested. Both name `8R` before `5R1`: 8 of 10 there, 5 of 5 here, on five dates each. These are overlapping recordings and **no replication**.
+
+Small p-values, not corrected for 16 sets with two tests each (`S01` left out): `S782M` Balearic 0.043 and 0.039 (without its top date 0.074 and 0.083), clan SI 0.026 and 0.053, and the second test in `S19A` with both copies of a double call dropped 0.028, without its top date 0.022, with both changes 0.012, and with no double call dropped but without its top date 0.031.
 
 ## Note of 27 December 2026 on the plan
 
 - **The verdict of the plan is invalid.** It was `PARTIAL_SINGLE_OCEAN_OR_SYMMETRIC_MARKOV`. Gates 2 and 4 used the wrong shuffle. With the new one they would pass. Gate 3 gives no support: the interval for `S782M`, +0.262 to +0.417, lies above its own estimate of +0.244, and the one for `S19A` comes from the same procedure.
 - **One whale.** The plan calls `S19A` sequences "within-whale". Read it as calls labelled `Focal == 1`.
 - **Removed rows.** 202 of 2,603 jumps in `S782M` pass over a row that the filters removed.
-- **`S01` is not used.** Its uneven pairs, such as `8i` before `9i` 34 to 0, come from rows sorted by click count. This is the known fault `dominica-row-order` ([list](../../tools/known-faults.csv)), found by @boris-timofeenko in [T-1459](session-trend.md#warning-for-anyone-who-uses-the-order-of-rows). It holds for 2005 to 2010 only.
+- **`S01` is not used.** Its uneven pairs, such as `8i` before `9i` 34 to 0, come from rows sorted by click count. This is the known fault `dominica-row-order` ([list](../../tools/known-faults.csv)), found by @boris-timofeenko in [T-1459](session-trend.md#warning-for-anyone-who-uses-the-order-of-rows). It holds for 2005 to 2010 only. Later rows are largely grouped by caller and are in time order only within one whale.
+- **`S782M`** still holds the four days that T-1852 screened out as possibly sorted. T-1852 later found that only one of them, 22 July 2005, looks so.
 - **`S02`** still holds the coarsely timed rows of draft [#3399](https://github.com/DenisSergeevitch/whales2human/pull/3399) and the five days that T-1751 left out because they look sorted.
+- **A dead link.** Line 67 of the plan links `#s02-pacific-clans`. The right entry is [S02](../../SOURCES.md#s02-pacific-codas).
 
 ## What to preserve
 

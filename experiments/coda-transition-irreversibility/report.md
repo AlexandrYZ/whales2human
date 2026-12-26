@@ -8,7 +8,7 @@
 
 ## 1. Added after scoring, 27 December 2026
 
-Nothing in this section is in the frozen plan. Four reviewers asked for it.
+Nothing in this section is in the frozen plan. Added after review.
 
 **The fault.** The plan says the shuffle keeps `X_t != X_(t+1)`. It does not. It puts equal types side by side and then drops these pairs. The new shuffle swaps two calls, or turns a stretch round, only if no equal types meet. The swaps are those of [T-1852](../coda_order_reversibility.py). Swaps alone miss some orders when near types are forbidden too.
 
@@ -87,6 +87,8 @@ The last two columns use the faulty shuffle and are **invalid**.
 | --- | --- | --- | ---: | ---: | --- | --- | ---: | ---: |
 | `S19A_FOCAL_DEDUP` | [0.3089, 0.3971] | `2014-04-16` | 0.1109 | 0.0220 | [1.2577, 1.5710] | `2016-04-12` | +0.1903 | 0.0030 |
 | `S19A_FOCAL_DROP_BOTH` | [0.3085, 0.3985] | `2014-04-16` | 0.1289 | 0.0120 | [1.2596, 1.5714] | `2016-04-12` | +0.2032 | 0.0010 |
+| `S19A_FOCAL_RAW` | [0.3128, 0.4000] | `2014-04-16` | 0.1319 | 0.0310 | [1.2647, 1.5715] | `2016-04-12` | +0.1940 | 0.0010 |
+| `S19A_FOCAL_GAP15S` | [0.3161, 0.4194] | `2016-04-12` | 0.1638 | 0.1029 | [1.3436, 1.6671] | `2016-04-12` | +0.1657 | 0.0050 |
 | `S782M_CLEAN_DEDUP` | [0.1841, 0.1974] | `2007-07-27` | 0.2697 | 0.2108 | [1.1190, 1.1906] | `2005-07-19` | +0.2246 | 0.0010 |
 | `S782M_CLEAN_CONF80` | [0.2271, 0.2442] | `2009-08-07` | 0.5664 | 0.4256 | [1.1172, 1.2149] | `2005-07-19` | +0.1729 | 0.0010 |
 | `S782M_BAL` | [0.1627, 0.1850] | `2019-05-15` | 0.0739 | 0.0829 | [0.7489, 0.8529] | `2019-05-15` | +0.1713 | 0.0010 |

@@ -9,8 +9,9 @@ Covered, planned numbers (same seeds, exact agreement):
   nulls again without the top date, bootstrap intervals of the two primary
   sets, and the planned verdict, derived here from the recomputed numbers.
 Covered, added after scoring (another shuffle, an exact draw for the shorter
-  sequences with near types cut, other seeds, agreement within a tolerance): every test with no equal neighbours, in blocks of ten and with
-  near types cut, the share of near jumps, the jumps over a removed row and the
+  sequences with near types cut, other seeds, agreement within a tolerance):
+  every test with no equal neighbours, in blocks of ten and with near types
+  cut, the share of near jumps, the jumps over a removed row and the
   calibration on the Dominica set.
 Not covered: the raw-sequence shuffle, bootstrap intervals of the other sets,
   the lists of top pairs, the calibration on S782M and S02, and whether the
