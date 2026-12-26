@@ -69,7 +69,7 @@ So a turn that lasts as the first 20 pairs show it would not slip through, and s
 
 ## Outcome
 
-Scored once on 27 December 2026, after the plan was public in `16d8af9d7d`. **First line of the table: a turn alone does not make it.**
+Scored once on 27 December 2026, after the plan was public in `16d8af9d7d`. By the first line of the table a turn alone does not make it. **We withdraw that.** This test, like those before it, counts the turn twice, which favours the claim ([why](plan-seven.md#outcome)). Counted once, with whole encounters and days as units, the new ships reach the whales in 5.5% (180 s) and 3.5% (360 s), and in 17.3 and 19.5% when days are drawn again ([output](twice.txt)). So a turn stays possible. What follows is the score as it was planned.
 
 | Strangers as much alike as the 83 whales in | 180 s apart | Passages drawn again, 95% below | 360 s apart | Drawn again |
 | --- | ---: | ---: | ---: | ---: |
@@ -81,7 +81,7 @@ Scored once on 27 December 2026, after the plan was public in `16d8af9d7d`. **Fi
 
 **The tries to break it that were fixed above** ([output](breaks.txt)). None passes a limit. At 360 s the share is 0.3 to 1.3% for the new ships and 1.2 to 4.1% for all. The highest is that of all ships without AMAR929, 4.1% by the first program and 3.4% by the second, drawn again 9.4%. With recorders inside the Gulf only it is 0.3% for the new ships and 2.5% for all.
 
-**How long does it last? The planned look by half minutes speaks against a sentence of ours and of the parent page.** We expected new ships to be hardly alike from one stretch to the next. At 180 and 360 s they are not, 0.00 and +0.16. But at 240 s they are, +0.47 (0.29 to 0.62). So what ships leave over does go on for some minutes, be it a turn or an error of place or hearing. The two times of the rule miss this.
+**How long does it last? The planned look by half minutes speaks against what we expected.** We expected new ships to be hardly alike from one stretch to the next. At 180 and 360 s they are not, 0.00 and +0.16. But at 240 s they are, +0.47 (0.29 to 0.62). So what ships leave over does go on for some minutes, be it a turn or an error of place or hearing. The two times of the rule miss this. [Ships further south](seven-look.txt) do not show it, +0.01 at 240 s, so the parent page is right about them.
 
 **So we scored the times between as well, after the score and without a vote** ([program](between.py), [output](between.txt)).
 
@@ -89,6 +89,6 @@ Scored once on 27 December 2026, after the plan was public in `16d8af9d7d`. **Fi
 - The first 20 ships at 360 s, 7.9%, are the only ones above 5%. New whales are not that far from their hunters: 232 s in the middle, half of them 210 to 255.
 - With each whale's own delay: new ships 2.4%, all ships 1.6%, drawn again 5.1 and 3.8%.
 
-**What this changes.** The README row of T-3175 no longer says that a turning recorder would do the same. It says that ships speak against a turn as the only cause. A turn that makes a part of the likeness is not excluded: strangers with turns are alike by +0.06 to +0.15 on average, the whales by +0.41.
+**What this changes.** Nothing in the README. The row of T-3175 keeps its caveat that a turning recorder would do the same. The page of T-3175 names the error.
 
 **Two whales heard at the same time,** the other reading of the program, stay open as expected: strangers reach the +0.30 of T-2233 in 84.9% of tries with the new ships and in 87.9% with all. So T-2233 keeps its caveat.

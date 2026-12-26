@@ -42873,7 +42873,7 @@ Expect -0.06 m/s (-0.23 to +0.08) to the middle of the hunters, -0.07 (-0.25 to 
 
 ## T-3175 more ships of the Gulf
 
-[Plan and outcome](gulf-ships-again/plan.md): could a recorder that turns make new whales in the Gulf of Maine move the way of the others? Ships at six recorders, from tables that are here already. Python 3.14 with numpy 2.5.5, scipy 1.18.1 and numba 0.68.1. From `experiments/`:
+Could a recorder that turns make new whales move the way of the others? [In the Gulf of Maine](gulf-ships-again/plan.md) and at [all seven places](gulf-ships-again/plan-seven.md), by ships from tables that are here already. Both plans held by their rules, and both verdicts are withdrawn because the turn is counted twice. Python 3.14 with numpy 2.5.5, scipy 1.18.1 and numba 0.68.1. From `experiments/`:
 
 ```sh
 python3 gulf-ships-again/new_ships.py new.csv                                 # one minute, the counts of count.txt. new.csv is gulf-ships-again/stretches.csv
@@ -42885,9 +42885,14 @@ python3 gulf-ships-again/recount.py score new.csv                             # 
 python3 gulf-ships-again/recount.py score new.csv old.csv
 python3 gulf-ships-again/breaks.py                                            # a minute or two
 python3 gulf-ships-again/between.py                                           # one minute, after the score
+python3 gulf-ships-again/seven.py score                                       # two minutes, the second plan
+python3 gulf-ships-again/seven.py look                                        # some minutes, no vote
+python3 gulf-ships-again/twice.py                                             # one minute, the turn counted once
 ```
 
 Expect for reading 1 twice `A TURN ALONE DOES NOT MAKE IT`, and for reading 2 twice `A TURN STAYS POSSIBLE` ([new ships](gulf-ships-again/score-new.txt), [new and old](gulf-ships-again/score-joined.txt)), the [recount](gulf-ships-again/recount.txt), the [planned tries to break it](gulf-ships-again/breaks.txt) and the [times between](gulf-ships-again/between.txt). Made before the score: `recount.py power old.csv` ([output](gulf-ships-again/power.txt)) and `new_ships.py planted` ([output](gulf-ships-again/planted.txt)), two minutes each.
+
+The second plan gives twice `A TURN ALONE DOES NOT MAKE IT` ([output](gulf-ships-again/seven-score.txt)), the [looks without a vote](gulf-ships-again/seven-look.txt), and with the turn counted once [this](gulf-ships-again/twice.txt). Made before its score: `seven.py before` ([output](gulf-ships-again/seven-before.txt)) and `seven.py power` ([output](gulf-ships-again/seven-power.txt), some minutes).
 
 ## May deadline
 

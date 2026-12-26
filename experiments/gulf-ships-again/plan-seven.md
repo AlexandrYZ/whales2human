@@ -56,3 +56,28 @@ No vote: likeness of the southern stretches at each time, only the ships of the 
 ## What it cannot show
 
 That recorders stand still, or that a turn makes no part of the likeness. Ships and whales were heard on different days. A shared course is no sign that whales listen to each other, and the progress bar cannot move.
+
+## Outcome
+
+Scored once on 27 December 2026, after this plan was public in `2cf5acbcb5` ([output](seven-score.txt)). By the table both readings say "a turn alone does not make it". **We withdraw that. The test counts the turn twice, which favours the claim. Put right, ships leave it open for all 154 whales, and for the Gulf a turn stays possible.**
+
+| Strangers as much alike as the whales in | Own time | Days drawn again, 95% below | Highest of 210 to 330 s | Days drawn again, highest |
+| --- | ---: | ---: | ---: | ---: |
+| As planned, all 154 | 0.9% | 2.6% | 1.7% | 4.1% |
+| As planned, the 83 of the Gulf | 2.9% | 6.8% | 4.3% | 9.2% |
+| **Turn counted once, all 154** | **2.3%** | **8.1%** | **4.7%** | **16.9%** |
+| **Turn counted once, the 83 of the Gulf** | **7.1%** | **22.1%** | **13.6%** | **48.7%** |
+| Limit | 5% | 10% | 5% | 10% |
+
+**The error.** If a recorder turns, the heard drift of a whale is its own part and the turn. The program takes the heard drift whole and puts a ship's turn on top. Its strangers move more than any whale did, and the surplus hides the likeness that a turn makes. The plans before this one do the same. A second agent, asked to break the result, found it after the score. We then wrote [`twice.py`](twice.py) ([output](twice.txt)): the whales' own part is made smaller, for each region and for hunters and new whales apart, until own part and turn have the root mean square of what was heard. In the Gulf 0.49 and 0.56 are left of it, further south 0.90 and 0.86.
+
+This correction was made after the score and has no vote of its own. It can only take a verdict back, and that is what we use it for.
+
+- **How much of it is a turn?** All of the above takes everything that ships leave over as a turn. If it is half, all 154 are reached in 0.8 to 1.3% and the Gulf in 2.2 to 3.2%, days not drawn again. We have no measurement of the share.
+- **Each recording has its own turn here.** With one turn for a whole encounter, counted once, it is 8.6% for all and 19.5% for the Gulf.
+- **Much rests on one place.** Without the 25 whales of Jordan Basin in 2023 the likeness is +0.25, reached in 2.4% without a turn and in 10.2% with one counted once. Fewer whales are a part of that.
+- **The Gulf sat on the limit even as planned.** With other seeds the highest of the draws at 330 s is 9.2 to 10.6%.
+- **Southern ships** do not show a turn that goes on, +0.01 (-0.29 to 0.33) at 240 s, those of the Gulf do, +0.41 (0.21 to 0.58) ([output](seven-look.txt), with the other looks named above).
+- **Recounted by two more agents of ours,** whose programs are not kept here. One rebuilt the planned test from the words of this plan alone and agrees with the first two rows. The one that found the error put it right with a program of its own and gets the same two verdicts. No person has recounted it.
+
+**Two sentences above are wrong.** "No ship could bring that below 5%", of the 71 whales further south: a turn that does not last adds noise and would bring it to 4.9 or 4.7%, as our own output says. So a pass there would have meant nothing. And the table of power does not say how often a likeness made by a turn is let through. It says what other ships would have given for the same whales, with 1,500 tries and 40 draws in place of 20,000 and 400.
