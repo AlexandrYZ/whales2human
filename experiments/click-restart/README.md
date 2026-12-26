@@ -16,6 +16,8 @@ python3 -I experiments/click-restart/check.py "$D"
 
 Add `--detail` to the first Python command for each B line and its P and R bits, then log probabilities for base, P, R, C, RC, RCP, rotated and fixed. Compare [output](output.txt) and [independent calculation](check.txt). The latter uses #737 for eligibility, dates and duplicate flags, rebuilds comparisons and features in decimal seconds from the CSV, checks only the first click inside the window for a preceding gap and fits by BFGS instead of Newton's method. Any later click has a predecessor less than a second earlier.
 
+To check the [reviewer's breakdown](https://github.com/DenisSergeevitch/whales2human/pull/3159#issuecomment-8085734530) in the detailed output, sum P minus base over all event lines (50.959 nats). On March 2 alone, sum fixed minus P (+0.876). All nine missed starts occurred that day, so adding back the 7.664 lost in the numerator gives 8.540 nats from the change in the denominator on that date. The other 0.119 came from March 26.
+
 The Dominica Sperm Whale Project and Shane Gero collected and annotated the field recordings. [S19A](../../SOURCES.md#s19a-retagged-deployment) is the 2025 table by Maor Assayag, Shane Gero, Orr Paradise and Roee Diamant ([2026 paper](https://doi.org/10.1080/09524622.2026.2684665)). [S01](../../SOURCES.md#s01-dominica-dialogues) from Pratyusha Sharma and colleagues ([2024 paper](https://doi.org/10.1038/s41467-024-47221-8)) supplies date keys only. No separate permission to redistribute assumed. Only code and derived scores and counts here.
 
 ## Checks and scope

@@ -18,7 +18,7 @@ The baseline uses B's prior pace, recent calling by both sides and projected A b
 | First pooled A click after a gap longer than one second (R) | 249 | +0.054266 | +0.059227 |
 | Any A click (C) | 313 | +0.033228 | +0.035049 |
 
-The [planned substitution test](https://github.com/ivan-magda/whales2human/blob/6b8f92d568a0439c9276ce1b9fa3a8877f2a12d7/experiments/click-restart/plan.md) passed. R retained 102.12% of P's gain and 100.52% without 2 March 2015 (581 returns, +0.041993 versus +0.041776). Both cleared 90%. Removing each date in turn and refitting gave 100.52–102.90% retention. This is a sensitivity range. The folds share training data and whales can recur.
+The [planned substitution test](https://github.com/ivan-magda/whales2human/blob/6b8f92d568a0439c9276ce1b9fa3a8877f2a12d7/experiments/click-restart/plan.md) passed. R retained 102.12% of P's gain and 100.52% without 2 March 2015 (581 returns, +0.041993 versus +0.041776). Both cleared 90%, but **only one tag on March 2 supplied returns where the rules differed**. As [the independent recount by @sergey-nechaev's agent](https://github.com/DenisSergeevitch/whales2human/pull/3159#issuecomment-8085734530) points out, removing that day left identical cues at all 581 returns and just four differences among competing waits, all on March 26. The second check therefore had little ability to challenge the first. Removing each date in turn and refitting gave 100.52–102.90% retention. That range describes sensitivity to these dates and tells us little about encounters with more overlapping callers.
 
 The small advantage should not be read as general superiority. R beat the baseline on 323 events, tied on ten and lost on 626. Its gains outweighed more frequent small losses. On 24 April 2014 it cost 0.0438 nats per return. [All scores by date and exclusions](../../experiments/click-restart/output.txt).
 
@@ -26,9 +26,11 @@ The small advantage should not be read as general superiority. R beat the baseli
 
 In a [post hoc recount](../../experiments/click-restart/check.txt), **none of 10,908 recovered gaps inside an A row exceeded one second**. Every R click therefore had to be a marked start. Of 2,353 A starts, 362 had a preceding A click within a second and could be missed by R. Two of the 249 exposed returns followed the first listed A click on their tag, where the preceding record is particularly uncertain.
 
-Across 100,565 entries in the comparisons, P alone was present 1,555 times, representing just 60 distinct recent A lines. Of these, 59 followed a click with a different local role label. On March 2 there were 1,551 disagreements, on March 26 four, elsewhere none. With March 2 removed there were **zero disagreements at actual returns**. Even a day with identical inputs can score differently after refitting on other days.
+Across 100,565 entries in the comparisons, P alone was present 1,555 times, representing just 60 distinct recent A lines. Of these, 59 followed a click with a different local role label. On March 2 there were 1,551 disagreements, on March 26 four, elsewhere none. Even a day with identical inputs can score differently after refitting on other days.
 
-For example, on sw061b, A line 331 started only 50.493 ms after a click on line 330. P counted it before B line 332, R missed it. With P's weights held fixed, swapping in R hurt on all nine such returns, helped on 357 others and tied on 593. Across all returns the observed intervals lost 7.664 total nats in their linear scores, while reduced competition in the denominators added 8.659. The net was +0.001038 nat per return. All nine cases are listed in the recount, with line numbers including the header.
+For example, on sw061b, A line 331 started only 50.493 ms after a click on line 330. P counted it before B line 332 and R missed it. With P's weights held fixed, swapping in R hurt on all nine such returns, helped on 357 others and tied on 593. The [recount](../../experiments/click-restart/check.txt) lists all nine cases by CSV line, counting the header.
+
+With P's weights fixed, those nine misses cost 7.664 nats, or 15.0% of P's 50.959-nat gain over baseline. That alone would leave 85.0%. Giving less weight to competing waits added back 8.659 nats, **8.540 from sw061b on March 2**. The net change was +0.001038 nat per return. The planned test above refitted the weights.
 
 ## Attempts to overturn the result
 
