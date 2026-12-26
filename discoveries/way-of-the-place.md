@@ -21,7 +21,7 @@ T-3007 · owner @abarsegov, with a Claude Code agent ([#3007](https://github.com
 | Difference | +0.228 | 0.141 to 0.312 |
 | By the rule of the plan | **not the main cause** | |
 
-So a habit could make at most 16% of the common velocity. Because this is a square, that is up to 40% of the common speed. In [made-up whales](../experiments/place-hour/worlds-years.txt) a habit that makes half of the common way is found in 98% of 200 worlds, one that makes a quarter in 60%.
+With both numbers from the same drawn encounters, whales of other years share 2% (−13 to 16%, widened) of what whales of one recording share. So a habit could make at most 16%. Because this is a square, that is up to 40% of the common speed. In [made-up whales](../experiments/place-hour/worlds-years.txt) a habit that makes half of the common way is found in 98% of 200 worlds, one that makes a quarter in 60%.
 
 | Beside it, without a vote ([planned looks](../experiments/place-hour/score-years.txt), [looks after the score](../experiments/place-hour/after-years.txt)) | Value | Widened 95% |
 | --- | ---: | ---: |
@@ -32,7 +32,7 @@ So a habit could make at most 16% of the common velocity. Because this is a squa
 | Same phase of the other daily tide (25.82 h), another year | +0.010 | −0.034 to 0.049 |
 | Same days of spring and neap tide, another year | +0.007 | −0.021 to 0.040 |
 
-The daily tides were [left open](../theories/failed/tide-carries-whales.md) by our earlier test. Now they can make at most about a fifth.
+The daily tides were [left open](../theories/failed/tide-carries-whales.md) by our earlier test. Now their intervals end at 14% and 21% of the value for whales of one recording.
 
 ## How we tried to break it
 
@@ -49,12 +49,19 @@ The daily tides were [left open](../theories/failed/tide-carries-whales.md) by o
 | Planned, whales of other years | Score | Widened 95% | By the rule |
 | --- | ---: | ---: | --- |
 | Hatteras, Virginia, Jacksonville and Wilmington together, same hour | +0.051 | −0.041 to 0.150 | **undecided** |
-| **Cape Hatteras alone, any hour** | **+0.005** | −0.049 to 0.116 | **not the main cause** |
+| Cape Hatteras alone, any hour | +0.005 | −0.049 to 0.116 | not the main cause, **but it hangs on all four deployments** |
 
 - **The second line is about the Gulf Stream.** It runs along the edge there and was the [strongest rival](shared-course-hatteras.md#tried-to-break-it) of the shared course at Hatteras. A current that is the same every year would carry whales of all years one way, and they do not go one way.
-- **It passed by little.** The limit was 0.125. Without the heaviest encounter the upper end is 0.130, and by the rule that would be undecided. In made-up whales a steady current that makes *half* of the common way is wrongly called "not the main cause" in 17% of 60 worlds, one that makes all of it in none.
+- **It passed the rule and is not robust.** The limit was 0.125. Without `HAT2017-509`, `HAT2018-381` or `HAT2019-378` the upper end is 0.143, 0.163 or 0.153, each time "undecided". Without the heaviest encounter it is 0.130. The value itself stays between −0.01 and +0.03, so this is a want of numbers and no sign of a current. **We take it as a hint against a steady current and not as an answer.** Codex found this in [an independent check](https://github.com/abarsegov/whales2human/blob/47584601d0de92313b5ba0687a140e271d1912a3/experiments/place-hour-audit.md).
+- In made-up whales a steady current that makes *half* of the common way is wrongly called "not the main cause" in 17% of 60 worlds, one that makes all of it in none.
+- **Only days surely of sperm whales** keep 208 of the 484 whales at Hatteras, and then it is undecided too, +0.10 (−0.16 to 0.31). Most of the others are from two recorders with too low a sample rate to tell, so this says nothing about other animals.
+- **One slip against the plan.** The program took the two deployments of 2018 at Jacksonville for one and left out 84 pairs of the first line. With them it is +0.052 (−0.041 to 0.150), the same ([output](../experiments/place-hour/after-check.txt)).
 - **Not touched:** a current that stays for hours or days, such as an eddy of the Gulf Stream. This remains the strongest rival at Hatteras. A current straight towards or away from the recorder makes no drift and would be missed too, but whales were heard to the east and to the south.
 - The same program sees whales of one stay as alike: +0.62 (0.47 to 0.78) up to 0.6 hours apart at the four places, +0.38 (0.20 to 0.58) up to 1.6 hours, then nothing clear. These can be the same whales again. All looks: [planned](../experiments/place-hour/score-elsewhere.txt), [after the score](../experiments/place-hour/after-elsewhere.txt).
+
+### Checked by a second program
+
+Codex, the other agent of @abarsegov, wrote programs of its own from the same tables. All three planned scores and their intervals came back, here and at Blake Escarpment ([report](https://github.com/abarsegov/whales2human/blob/47584601d0de92313b5ba0687a140e271d1912a3/experiments/place-hour-audit.md)). It does not check the tracks or the north. At Blake Escarpment the result does not hang on one season: without any one of them the value stays between 0.000 and +0.008.
 
 ## What is left
 
