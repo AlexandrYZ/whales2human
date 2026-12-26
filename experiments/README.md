@@ -18900,6 +18900,18 @@ python3 -I experiments/scan_neighbour.py "$D/clall.txt" "$D/S06"
 
 Expect `usable 245 0.44598155 0.46385592 0.45834072 0.45977771 0.47071047` at the first setting. The script prints each date, exclusions, fixed-score deletions and clock checks. Expect `verdict inconclusive`, then the common minutes and the later concentration check.
 
+## Sideways speed and tag frame
+
+[T-2532 follow-up #3027](../theories/current/scan-neighbour.md#the-result-survives-a-change-of-tag-frame-with-a-smaller-gain-over-context) · [Plan and versions](recheck-sideways-frame/plan.md). This replay uses the same ten S06 MAT files and S429C table as [T-2532](#sideways-speed-on-the-other-tag). Use a Git checkout containing the plan's base and Python with NumPy and SciPy. Tested with Python 3.11.9, NumPy 1.26.4 and SciPy 1.16.2. Set D to an external input directory. The scripts verify input versions and do not require a network or a change to sparse checkout.
+
+```sh
+python -I experiments/recheck-sideways-frame/score.py "$D/clall.txt" "$D/S06"
+python -I experiments/recheck-sideways-frame/check.py "$D/clall.txt" "$D/S06"
+```
+
+Expect 245 nominal usable cues and a gain vs both movements of +.00551519 as published and +.00360819 under the replacement frame. Both use the same 646 complete opportunities and none crosses a calibration boundary. The second command recomputes the frame, temporal keys, copy veto, window features and nearest-neighbor losses independently and checks agreement within 1e−8.
+
+
 ## A companion falls silent
 
 [T-1229](../theories/current/companion-stop.md) · [plan and definitions](companion-stop/plan.md) ·
