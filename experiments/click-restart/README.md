@@ -18,6 +18,14 @@ Add `--detail` to the first Python command for each B line and its P and R bits,
 
 To check the [reviewer's breakdown](https://github.com/DenisSergeevitch/whales2human/pull/3159#issuecomment-8085734530) in the detailed output, sum P minus base over all event lines (50.959 nats). On March 2 alone, sum fixed minus P (+0.876). All nine missed starts occurred that day, so adding back the 7.664 lost in the numerator gives 8.540 nats from the change in the denominator on that date. The other 0.119 came from March 26.
 
+### Post hoc check from review
+
+We repeated [@sergey-nechaev’s 16 refits](https://github.com/DenisSergeevitch/whales2human/pull/3159#issuecomment-8095621352) after scoring. Omit March 2 from training and testing. Keep P at the 24,809 entries where P and R agree. At each of the four remaining entries, choose P or R in comparison order. For each combination, hold out each remaining date in turn and refit the weights on the other 12 dates. Divide the total gain over baseline across 581 returns by the corresponding gain for P. In [output.txt](output.txt), PPPP gives 100.00% and RRRR gives 100.52%. These choices bound the score on these entries. A single gap rule need not produce every combination.
+
+For the range across the 14 date omissions, round the ratios from the unrounded totals. Omitting March 31 gives 102.894691%, which rounds to 102.89%. Rounding the printed 102.895% a second time gave 102.90% in the earlier text.
+
+## Sources
+
 The Dominica Sperm Whale Project and Shane Gero collected and annotated the field recordings. [S19A](../../SOURCES.md#s19a-retagged-deployment) is the 2025 table by Maor Assayag, Shane Gero, Orr Paradise and Roee Diamant ([2026 paper](https://doi.org/10.1080/09524622.2026.2684665)). [S01](../../SOURCES.md#s01-dominica-dialogues) from Pratyusha Sharma and colleagues ([2024 paper](https://doi.org/10.1038/s41467-024-47221-8)) supplies date keys only. No separate permission to redistribute assumed. Only code and derived scores and counts here.
 
 ## Checks and scope

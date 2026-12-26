@@ -5,7 +5,7 @@ import math
 import os
 from bisect import bisect_left
 from collections import defaultdict
-from itertools import pairwise
+from itertools import pairwise, product
 from pathlib import Path
 
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
@@ -172,6 +172,41 @@ def compare(model, lines, detail):
     for d in days:
         b, p_gain, r_gain = totals[d]/sum(dates != d)
         print(d, f"{p_gain-b:.8f} {r_gain-b:.8f} {100*(r_gain-b)/(p_gain-b):.3f}")
+    review_refits(model, totals)
+
+
+def review_refits(model, totals):
+    """Post hoc check from #3159. Vary only the four remaining disagreements."""
+    ratios = [100*(r-b)/(p-b) for b, p, r in totals.values()]
+    print("Drop-date range (%)", f"{min(ratios):.6f} {max(ratios):.6f}")
+    omit = "2015-03-02"
+    keep = model.dates != omit
+    dates, sizes = model.dates[keep], model.size[keep]
+    first = np.cumsum(sizes) - sizes
+    x = model.X[np.repeat(keep, model.size), :7]
+    diff = np.flatnonzero(x[:, 5] != x[:, 6])
+    assert (len(first), len(x), len(diff)) == (581, 24813, 4)
+    assert not np.isin(diff, first).any()
+    assert (np.repeat(dates, sizes)[diff] == "2015-03-26").all()
+
+    b, p, r = totals[omit]
+    assert p > b
+    print("Post hoc without March 2: 581 returns, 24813 entries")
+    print("March 26 choices in entry order  retention (%)")
+    retention = {}
+    for choices in product("PR", repeat=len(diff)):
+        design = x[:, :6].copy()
+        for i, choice in zip(diff, choices):
+            if choice == "R":
+                design[i, 5] = x[i, 6]
+        fit = sc.Cox(design, first, dates)
+        folds = fit.heldout(list(range(6)), list(range(5)))
+        gain = sum(delta for _, delta in folds.values())
+        key = "".join(choices)
+        retention[key] = 100*gain/(p-b)
+        print(key, f"{retention[key]:.6f}")
+    assert abs(retention["PPPP"] - 100) < 1e-7
+    assert abs(retention["RRRR"] - 100*(r-b)/(p-b)) < 1e-7
 
 
 if __name__ == "__main__":
