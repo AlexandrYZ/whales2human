@@ -90,4 +90,3 @@ Offline unit tests for [null_bench.py](null_bench.py) live in [test_null_bench.p
 ```sh
 python3 -I tools/test_null_bench.py -v
 ```
-
