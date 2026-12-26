@@ -146,6 +146,10 @@ Reviewed 2026-12-26 in [#3293](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @alitsvin · [#3138](https://github.com/DenisSergeevitch/whales2human/pull/3138) · No discovery changed. [T-3138](theories/current/id-masterpeak.md) · The fourth channel matched 53 of 75 sequences from three channels across two reused tapes. None of the 967 shifts yielded a full match. The clock adjustment on 90040 assumes a shared clock for two channels. Delay agreement can reflect echoes or the same event on several receivers. A match does not establish a unique animal.
 
+
+
+2026-12-26 · [#3237](https://github.com/DenisSergeevitch/whales2human/pull/3237) · No discovery changed. [First or returning third number](theories/current/first-or-back.md) found no gain over the short rule on FORK. One decision elsewhere supplies the full advantage in two blocks from one date. No independent trio verification or progress change.
+
 *Reviewed 2026-12-24 in [#2498](https://github.com/DenisSergeevitch/whales2human/pull/2498). No discovery changed and the progress bar is unchanged. [The beat of resting humpbacks](theories/current/hump-heart.md): a planned prediction about the heartbeat of [T-1773](theories/current/sleeping-heart.md) held in another kind of whale. No call between whales.*
 
 2026-12-23 · @weals-theater · [#1925](https://github.com/DenisSergeevitch/whales2human/pull/1925) · No discovery changed. [Four speed comparisons on distinct calls fell short of the joint prediction](theories/failed/tempo-repeats.md). Agreement on distinct examples missed the joint threshold on reused recordings.
