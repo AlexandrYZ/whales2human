@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-1889 · Cross-view search gaps](recheck-shared-search-gap/README.md#replay) · [Frozen plan](recheck-shared-search-gap/plan.md). Expect two bridges in three linked gaps versus 0/24 displaced middles, with 3,131/3,131 planted one-view omissions recovered versus 0/3,131 after deletion in both views.
+
 [T-2256 · Search-click phase after a coda](../theories/current/coda-search-phase.md#replay) · [Frozen plan](recheck-coda-search-phase/plan.md). Rebuild the four spent Hawaiian click tables from pinned blobs. Expect 26 eligible opportunities, one matched shift and zero scorable interrupted pairs.
 
 [T-1443 · Three-way wearer-form audit](recheck-wearer-repertoire/README.md) · [Frozen plan](recheck-wearer-repertoire/plan.md) · Reconstruct the original 145 corrected returns and the only eligible three-way comparison with two standard-library replays.

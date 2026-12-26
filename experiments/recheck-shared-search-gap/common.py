@@ -37,14 +37,13 @@ FAULTS = {
 
 
 class Sensor:
-    def __init__(self, tag, addition, pressure, lo, hi, file):
+    def __init__(self, tag, addition, pressure, lo, hi):
         self.tag = tag
         self.addition = addition
         self.pressure = pressure
         self.bad_prefix = np.r_[0, np.cumsum(~np.isfinite(pressure) | (pressure < 20))]
         self.lo = lo
         self.hi = hi
-        self.file = file
 
     def covers(self, begin, end):
         lo = begin - self.addition
@@ -109,7 +108,7 @@ def inputs(args):
             raise ValueError(f"Expected 10 Hz for {name}")
         limits = spans[tag]
         sensors[tag] = Sensor(tag, addition, mat["p"], float(limits["on_whale_s"]) + 30,
-                              float(limits["off_whale_s"]) - 30, files[0])
+                              float(limits["off_whale_s"]) - 30)
         clicks[tag] = np.array(sorted(clicks[tag])) + addition
     return clicks, sensors
 
