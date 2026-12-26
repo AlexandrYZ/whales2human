@@ -70,6 +70,10 @@ Our first search went by loudness and direction and found no missing click. A se
 
 The score threshold matters. Counting any highest peak within 0.5 ms regardless of strength gave 205 same-slot versus 211 different-slot placements after subtraction. Moving the added sound to ±22 or ±24 ms gave 112 versus 32 above-threshold recoveries before and after subtraction.
 
+**Does that gap distinguish callers?** The [Focal audit](../../experiments/id-bandcopy-roleimp.md) found that on 64 of 72 backgrounds only the same-slot donor matched the template’s Focal flag. Those backgrounds account for 43 of the 47 extra recoveries. On the other eight, both donors and the template had Focal = 0. The counts there were 8 versus 4 of 32 placements, all in one recording block. Only one of the 14 disjoint comparisons qualified. Dropping that block leaves no comparison. The Focal annotation cannot independently confirm the source.
+
+**Does the final match need stereo?** Keeping the stereo fit and subtraction, [scoring one channel at a time](../../experiments/id-bandnull-monoimp.md) gave 67 versus 26 recoveries on channel one and 63 versus 16 on channel two out of 288 placements per slot. Each channel had six alerts on 101 unchanged backgrounds, compared with five for stereo. Both channels retained a gap. They share the tag, processing and encounter.
+
 The offsets repeat the same waveforms. The slots are annotations from one encounter on 2 March 2015. The comparison measures how a detector responds to a planted sound. Recording geometry and level patterns can distinguish slots. Testing individual whales requires independent labels and other days. The two missing marks above remain unchanged.
 
 ## Credit
