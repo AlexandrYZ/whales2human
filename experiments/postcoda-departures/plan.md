@@ -158,3 +158,12 @@ python3 score.py --moments work/stageB/moments.csv --surface-key work/surface_ca
 python3 recount.py --anchors work/stageB/anchors.csv --cache work/cache --departures work/stageB/departures.csv \
   --surface-key work/surface_cards/key.csv --surface-words surface_words.txt --procs 4 > recount.txt
 ```
+
+---
+
+## Dated technical notes (pre-scoring)
+
+- **Note of 20:21 UTC, 26 December 2026 (Stage A in progress; zero surface-departure arrays computed, zero blind outcomes seen):**
+  1. Fixed a wildcard path-splitting typo in `core.py:list_deployment_files` (`split("/audio/")[0]` -> `rsplit("/audio/", 1)[0]`) that returned `0` files for the four `DCLDE 2018` Atlantic deployments (`dclde/2018/audio/.../audio/` contains `/audio/` twice).
+  2. In `scan.py` (`wat_bp_02` `s2854c_active` mode), added two `1.25 MB` probes directly inside every `S2854C` active 5-minute bin (`+60 s` and `+210 s`) in addition to the four uniform file-quarter probes, so brief active sperm-whale bouts do not fall between 9.4-minute quarter-file probes. No detection threshold, stopping rule, or scoring rule changed.
+

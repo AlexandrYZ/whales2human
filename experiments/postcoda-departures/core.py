@@ -144,7 +144,7 @@ def list_deployment_files(gcs_prefix_spec, deployment=""):
         url = GCS + "?" + urllib.parse.urlencode({"prefix": parent, "delimiter": "/", "max-keys": 1000})
         xml = urllib.request.urlopen(url, timeout=30).read().decode("utf-8", "replace")
         sub_prefixes = [p for p in re.findall(r"<Prefix>(.*?)</Prefix>", xml) if p != parent]
-        pat_dir = gcs_prefix_spec.split("/audio/")[0] + "/"
+        pat_dir = gcs_prefix_spec.rsplit("/audio/", 1)[0] + "/"
         matched = sorted(p for p in sub_prefixes if fnmatch.fnmatch(p, pat_dir))
         files = []
         for mp_dir in matched:

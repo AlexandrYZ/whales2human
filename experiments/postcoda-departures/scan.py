@@ -50,6 +50,43 @@ def _look_file(args):
         return key, hits, repr(e)[:200]
 
 
+def _look_windows(args):
+    """Probe specific time offsets (seconds) inside a file using PROBE_BYTES windows (for S2854C active 5-min bins)."""
+    key, size, sec_offsets = args
+    hits = []
+    try:
+        p0, _, _, _, rate, dur, is_silent, pcs = C.head(key, size)
+        if is_silent or rate != C.FS:
+            return key, hits, ""
+        # Always include 4 uniform file-quarter probes plus exact active-bin offsets
+        byte_starts = [int(size * q) for q in PROBE_FRACS if not (int(size * q) and size - int(size * q) < PROBE_BYTES // 4)]
+        for s_off in sec_offsets:
+            if 0.0 <= s_off < dur:
+                at = C.place(key, size, s_off)
+                byte_starts.append(0 if at <= p0 else at)
+        # Deduplicate byte starts closer than PROBE_BYTES // 2
+        byte_starts.sort()
+        dedup = []
+        for at in byte_starts:
+            if not dedup or at - dedup[-1] >= PROBE_BYTES // 2:
+                dedup.append(at)
+        for at in dedup:
+            b = C.fetch(key, at, min(size, at + PROBE_BYTES))
+            x, t0 = C.decode(b, key, at == 0, size)
+            if len(x) < C.FS:
+                continue
+            z = C.clicks(x)
+            for r in C.groups(z):
+                if C.hint(r):
+                    t_start = float(r["T"][0]) + t0
+                    t_end = float(r["T"][-1]) + t0
+                    if not C.crosses_rest(pcs, t_start, t_end):
+                        hits.append(int(t_start // STEP_S))
+        return key, sorted(set(hits)), ""
+    except Exception as e:
+        return key, hits, repr(e)[:200]
+
+
 def _read_tile(args):
     dep, key, size, tile, H, shape_dir = args
     b0 = tile * STEP_S
@@ -197,25 +234,29 @@ def scan_deployment(row, out_dir, shape_dir, procs, s2854c_cache):
         extra_meta["s2854c_sha256"] = sha
         extra_meta["s2854c_active_bins"] = len(active_ts)
         f_ts = np.array([f[3] for f in files], dtype=np.float64)
-        cand_file_idxs = set()
+        cand_file_offsets = {}
         for u in active_ts:
             i0 = max(0, int(np.searchsorted(f_ts, u - 4200.0)) - 1)
             i1 = min(len(files), int(np.searchsorted(f_ts, u + 2100.0)) + 1)
             for i in range(i0, i1):
                 if f_ts[i] <= u + 2100.0 and f_ts[i] + 2250.0 >= u - 1800.0:
-                    cand_file_idxs.add(i)
-        cand_files = [files[i] for i in sorted(cand_file_idxs)]
-        print(f"  S2854C index ({len(active_ts)} active bins, sha256={sha[:12]}): {len(cand_files)}/{len(files)} candidate files to probe", flush=True)
+                    offs = cand_file_offsets.setdefault(i, [])
+                    for dt_bin in (60.0, 210.0):
+                        rel = (u + dt_bin) - f_ts[i]
+                        if 0.0 <= rel < 2240.0:
+                            offs.append(rel)
+        cand_file_idxs = set(cand_file_offsets.keys())
+        cand_jobs = [(files[i][0], files[i][1], sorted(cand_file_offsets[i])) for i in sorted(cand_file_idxs)]
+        print(f"  S2854C index ({len(active_ts)} active bins, sha256={sha[:12]}): {len(cand_jobs)}/{len(files)} candidate files to probe (incl. 2 probes/active 5-min bin)", flush=True)
         if look_cache.exists():
             L = json.loads(look_cache.read_text())
         else:
             L = {}
-            rem = [(f[0], f[1]) for f in cand_files]
             with mp.Pool(procs, initializer=_worker_init) as pool:
-                for n_done, (k, hits, err) in enumerate(pool.imap_unordered(_look_file, rem, chunksize=2), 1):
+                for n_done, (k, hits, err) in enumerate(pool.imap_unordered(_look_windows, cand_jobs, chunksize=2), 1):
                     L[k] = err if err else hits
-                    if n_done % 200 == 0 or n_done == len(rem):
-                        print(f"  {dep} s2854c look: {n_done}/{len(rem)} files ({time.time()-t_start:.0f}s)", flush=True)
+                    if n_done % 100 == 0 or n_done == len(cand_jobs):
+                        print(f"  {dep} s2854c look: {n_done}/{len(cand_jobs)} files ({time.time()-t_start:.0f}s)", flush=True)
             look_cache.write_text(json.dumps(L))
         for k, v in L.items():
             if isinstance(v, list) and k in key_to_idx:
