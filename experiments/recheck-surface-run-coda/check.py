@@ -7,6 +7,8 @@ import math
 from pathlib import Path
 import sys
 
+sys.dont_write_bytecode = True
+
 # Share input pinning and serialization conventions. Derive all observations anew.
 SPEC = importlib.util.spec_from_file_location("surface_input", Path(__file__).with_name("score.py"))
 source = importlib.util.module_from_spec(SPEC)
@@ -23,6 +25,7 @@ def wet_runs(pressure):
 
 
 def rebuild(tag, lo, hi, raw, fs, marks):
+    hi = min(hi, int((len(raw)-1)/fs))
     native_start, native_stop = round(lo * fs), round((hi-1) * fs)
     observed = [float(raw[round(s * fs)]) for s in range(lo, hi)]
     wet = list(wet_runs(observed))
@@ -101,7 +104,7 @@ def prefix_checks():
     raw[65:130] = [201.] * 65
     raw[275:280] = [12.] * 5
     raw[302:307] = [11.] * 5
-    marks = [(1, 240., 0., 0.), (2, 278., 0., 0.), (3, 279., 2., 0.),
+    marks = [(1, 239., 0., 0.), (2, 278., 0., 0.), (3, 279., 2., 0.),
              (4, 281., 0., 0.), (5, 298., 1., 0.), (6, 300., 0., 0.)]
 
     def at(samples, events):

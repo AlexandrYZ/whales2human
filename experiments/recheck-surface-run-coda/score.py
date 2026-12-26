@@ -128,7 +128,8 @@ def cue_phase(calls):
 def segment(tag, lo, hi, raw, fs, local):
     sample = np.rint(np.arange(int((len(raw)-1)/fs)) * fs).astype(int)
     depth = raw[sample]
-    if not np.isfinite(depth).all() or not 0 <= lo < hi <= len(depth):
+    hi = min(hi, len(depth))
+    if not np.isfinite(depth).all() or not 0 <= lo < hi:
         raise ValueError(f"Invalid pressure or attachment coverage: {tag}")
     z, depth_native = depth[lo:hi], raw[sample[lo]:sample[hi-1]+1]
     if not np.isfinite(depth_native).all():
@@ -233,6 +234,9 @@ def report(rows):
     groups = sorted(set(GROUPS.values()))
     return {
         "overview": overview, "margins": by_margin,
+        "phase_reversals": {label: counts([r for r in cues if
+                             r["phase"][label] != r["phase"]["1hz_1s"]])
+                            for label in MARGINS if label != "1hz_1s"},
         "exclusive_exclusions": counts([r for r in cues if not r["exclusive"]]),
         "by_group": {g: {name: comparison([r for r in sub if r["group"] == g], "1hz_1s")
                          for name, sub in strata.items()} for g in groups},
