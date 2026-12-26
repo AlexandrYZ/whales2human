@@ -102,6 +102,11 @@ def share(rows):
     a, b = ok.sum(), len(ok); return int(a), b, len(n), a / b, min(low, beta.ppf(.025, a, b - a + 1) if a else 0), max(high, beta.ppf(.975, a + 1, b - a) if a < b else 1)
 
 
+def fresh(every):
+    """The test without each encounter that holds a recording opened before the plan: one of the development part, one of split 'opened' or one of before.csv"""
+    test = [r for r in every if r["split"] == "test"]; early = [r for r in every if r["split"] != "test"] + read(HERE / "before.csv"); e = encounters(test + early); known = set(e[len(test):]); return [r for r, k in zip(test, e) if k not in known]
+
+
 def line(name, rows):
     if not rows: return f"{name:58s} none"
     a, b, e, p, low, high = share(rows); return f"{name:58s} {a:4d} of {b:4d} = {p:4.0%} ({low:.0%} to {high:.0%}), {e} encounters, median level {np.median([float(r['loud']) for r in rows]):.0f} dB"
@@ -113,10 +118,9 @@ def unit(r): b, h = np.radians([float(r["bearing"]), float(r["height"])]); retur
 def angle(a, b): return np.degrees(np.arccos(np.clip(unit(a) @ unit(b), -1, 1)))
 
 
-def score(a):
-    every = read(HERE / "results/sets.csv"); out = []; say = lambda *x: (print(*x), out.append(" ".join(map(str, x))))
-    for r in every: r["ms"] = float(r["spacing"])
-    test = [r for r in every if r["split"] == "test"]; mine = lambda g, kind: [r for r in test if TESTED[r["group"]] == g and r["kind"] == kind]
+def tests(test, say):
+    """Both tests of the plan and the rival on these rows"""
+    mine = lambda g, kind: [r for r in test if TESTED[r["group"]] == g and r["kind"] == kind]
     say("Test 1. Share of runs whose clicks show a clear row of pulses"); told = {}
     for g, name in NAMES.items():
         runs, hunt = mine(g, "run"), mine(g, "hunting"); k, n, e, p, low, high = share(runs); say(line(name, runs))
@@ -138,7 +142,17 @@ def score(a):
         for _ in range(2000):
             i = np.concatenate([np.flatnonzero(g == k) for k in rng.integers(0, g.max() + 1, g.max() + 1)]); slopes.append(np.polyfit(x[i], y[i], 1)[0] if np.ptp(x[i]) > 0 else np.nan)
         say(f"  {len(callers)} callers, {min(float(r['height']) for r in clear):.0f} to {max(float(r['height']) for r in clear):.0f} degrees high: slope {np.polyfit(x, y, 1)[0]:+.2f} ({np.nanpercentile(slopes, 2.5):+.2f} to {np.nanpercentile(slopes, 97.5):+.2f})")
-    say("\nNo vote"); runs = [r for r in test if r["kind"] == "run"]
+
+
+def score(a):
+    every = read(HERE / "results/sets.csv"); out = []; say = lambda *x: (print(*x), out.append(" ".join(map(str, x))))
+    for r in every: r["ms"] = float(r["spacing"])
+    test = [r for r in every if r["split"] == "test"]; mine = lambda g, kind: [r for r in test if TESTED[r["group"]] == g and r["kind"] == kind]; new = fresh(every)
+    say("CORRECTED: only encounters of which no recording had been opened before the plan\n"); tests(new, say); say("\nThe same without the largest encounter of each group, and encounter by encounter at Blake Escarpment")
+    for g in NAMES:
+        x = [r for r in new if TESTED[r["group"]] == g and r["kind"] == "run"]; e = encounters(x); big = np.bincount(e).argmax(); say(" ", line(NAMES[g], [r for r, k in zip(x, e) if k != big]))
+    x = [r for r in new if TESTED[r["group"]] == "blake" and r["kind"] == "run"]; e = encounters(x); say("  clear of all, by first day:", ", ".join(f"{min(r['recording'][:8] for r, k in zip(x, e) if k == n)} {sum(int(r['clear']) for r, k in zip(x, e) if k == n)} of {(e == n).sum()}" for n in range(e.max() + 1)))
+    say("\n\nAS FIRST SCORED: with encounters of which a recording had been opened before\n"); tests(test, say); say("\nNo vote"); runs = [r for r in test if r["kind"] == "run"]
     for name, f in (("other places, whale in the same recording", lambda r: r["group"] == "near" and float(r["hours"]) == 0), ("other places, whale within 2 h, not in it", lambda r: r["group"] == "near" and float(r["hours"]) > 0), ("Blake Escarpment, none within 2 h", lambda r: r["group"] == "blake-far"), ("other places, none within 24 h", lambda r: r["group"] == "none")): say(" ", line(name, [r for r in runs if f(r)]))
     for p in sorted({r["recorder"][:3] for r in runs}): say(" ", line(f"place {p}, a sperm whale near", [r for r in runs if r["recorder"][:3] == p and TESTED[r["group"]] != "far"]))
     for lo, hi in ((0, 17), (17, 20), (20, 24), (24, 99)):

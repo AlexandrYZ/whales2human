@@ -6,3 +6,7 @@
 2. Share of clear rows over that of the hunting sets in the same recordings
   Blake Escarpment, a sperm whale near     65% over 27% = 2.4 times (1.6 to 3.4)
   other places, a sperm whale near         23% over 46% = 0.5 times (0.3 to 0.8)
+3. The corrected test at Blake Escarpment, drawn again in every way
+  8 encounters, 6435 ways: 2.3% lie at or below 24%, the test asks for less than 2.5%
+4. The two groups of the corrected test against each other
+  8 encounters against 40: 57 points more clear rows, as much or more in 0.25% of shuffles

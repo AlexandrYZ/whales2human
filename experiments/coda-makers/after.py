@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Checks that came after the score, after the comments of @lemonleks. They have no vote.
+"""Checks that came after the score. They have no vote. 1 and 2 answer comments of @lemonleks and take all rows, 3 and 4 came with the correction and take the corrected test.
 
   after.py             reads results/sets.csv and the whales of experiments/whale-minutes, writes results/after.txt. Needs numpy and scipy
 
 1. Do clear rows have the spacing of a sperm whale that hunts there? A row fits if a whale followed at its recorder within two hours (60 clicks, measured spacing) has a
    spacing at most 0.2 ms from its own. By chance: the same rows against the whales near the rows of other encounters of the group.
-2. The share of clear rows over that of the hunting sets in the same recordings, with an interval from resampled encounters."""
-import argparse, csv, datetime as dt, gzip, pathlib, sys
+2. The share of clear rows over that of the hunting sets in the same recordings, with an interval from resampled encounters.
+3. How near to the limit does the test at Blake Escarpment end? All ways to draw its encounters again, not a random part of them.
+4. Rows with a sperm whale near at Blake Escarpment against rows with none near: how often is the difference as large if encounters are shuffled between the two?"""
+import argparse, csv, datetime as dt, gzip, itertools, math, pathlib, sys
 import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -32,6 +34,12 @@ def main():
         i = rng.integers(0, n, (M.TIMES, n)); a, b, x, y = (v[i].sum(1) for v in c)
         with np.errstate(divide="ignore", invalid="ignore"): q = (a / b) / (x / y)
         say(f"  {M.NAMES[g]:40s} {c[0].sum() / c[1].sum():.0%} over {c[2].sum() / c[3].sum():.0%} = {(c[0].sum() / c[1].sum()) / (c[2].sum() / c[3].sum()):.1f} times ({np.nanpercentile(q, 2.5):.1f} to {np.nanpercentile(q, 97.5):.1f})")
+    new = [r for r in M.fresh(M.read(HERE / "results/sets.csv")) if r["kind"] == "run"]; a, b = ([r for r in new if M.TESTED[r["group"]] == g] for g in ("blake", "far"))
+    count = lambda rows, e, n: (np.bincount(e, [int(r["clear"]) for r in rows], n), np.bincount(e, minlength=n))
+    e = M.encounters(a); n = e.max() + 1; k, v = count(a, e, n); draws = np.array([np.bincount(d, minlength=n) for d in itertools.combinations_with_replacement(range(n), n)]); p = np.array([math.factorial(n) / math.prod(map(math.factorial, d)) for d in draws.tolist()]) / float(n) ** n
+    say("3. The corrected test at Blake Escarpment, drawn again in every way"); say(f"  {n} encounters, {len(draws)} ways: {p[draws @ k / (draws @ v) <= M.LIMIT].sum():.1%} lie at or below {M.LIMIT:.0%}, the test asks for less than 2.5%")
+    e = M.encounters(a + b); n = e.max() + 1; k, v = count(a + b, e, n); near = np.zeros(n, bool); near[e[:len(a)]] = True; gap = lambda m: k[m].sum() / v[m].sum() - k[~m].sum() / v[~m].sum(); times = 100000; more = sum(gap(rng.permutation(near)) >= gap(near) - 1e-9 for _ in range(times))
+    say("4. The two groups of the corrected test against each other"); say(f"  {near.sum()} encounters against {(~near).sum()}: {gap(near) * 100:.0f} points more clear rows, as much or more in {more / times:.2%} of shuffles")
     (HERE / "results/after.txt").write_text("\n".join(out) + "\n")
 
 

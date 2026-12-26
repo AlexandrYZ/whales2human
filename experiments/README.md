@@ -58470,6 +58470,6 @@ python3 $E/second.py $D                          # results/second.txt, results/c
 python3 $E/figure.py                             # discoveries/coda-makers.png
 ```
 
-Expect `Blake Escarpment, a sperm whale near 42 of 65 = 65% (51% to 76%)`, `no sperm whale near 6 of 76 = 8% (2% to 16%)` and `hypothesis: held`.
+Expect, in the corrected part, `Blake Escarpment, a sperm whale near 15 of 24 = 62% (25% to 83%)`, `no sperm whale near 4 of 71 = 6% (1% to 14%)` and `hypothesis: held`. The first score follows below it, with 42 of 65 and 6 of 76. It had rows from encounters of which a recording had been opened before the plan, in the development part or among the [166 of the check of #3099](coda-makers/before.csv).
 
 **For rows of clicks of your own:** write a `sets.csv` and a `sound.csv` with the same columns into a folder of yours and add `--lists that-folder` before `hear` or `table`. With `--sound a-folder` files that lie there are not fetched. No manual step.

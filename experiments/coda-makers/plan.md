@@ -141,3 +141,8 @@ Nothing above this line was changed but the two links to the lists of #3090, whi
   check #3099. They were read after the score as the part `opened` and are in the list only, not in a test. All files together are 4.67 GB.
 - @lemonleks had wanted to look at this plan critically. We opened the test part four minutes after the plan was public, before the
   [five points](https://github.com/DenisSergeevitch/whales2human/pull/3099#issuecomment-8082143636) came. We should have waited. What we did with them stands on the page, marked as after the score.
+- **The test was split by recordings, and it had to be split by encounters.** The plan left out the 16 recordings of the development part and the 166 of the check of
+  #3099, but not the days around them. `AGENTS.md` asks to "keep every view of one encounter in the same split", and T-1524 had been corrected for this fault.
+  With the encounter as defined above, 6 of the 14 encounters of test 1a, 29 of the 44 of 1b and 5 of the 45 of 1c hold such a recording. The score now leaves them out
+  (`fresh` in [makers.py](makers.py), list of the 166 in [before.csv](before.csv)) and gives the first score below. No rule and no limit was changed. 1a: 42 of 65 became 15 of 24
+  (25 to 83, limit 24). 1b: 23 of 98 became 9 of 29. 1c: 6 of 76 became 4 of 71. All three readings stay. Test 2 has 6 pairs left and becomes "too few to tell".
