@@ -76,7 +76,7 @@ We ran the published commands that read these tables twice, on the tables as the
 | the program stops on the new table, mostly at a check of its own | 222 |
 | not run yet | 205 |
 
-Of the 1,263 other outputs 1,078 differ in digits only. The rest changes a word like "fails", or a p that crosses a limit. These belong to 131 studies. We read the output, the page and the plan of each, and a second reader then tried to refute every changed test and most changed numbers.
+Of the 1,263 other outputs 1,078 differ in digits only. The rest changes a word like "fails", or a p that crosses a limit. These belong to 146 studies. **We have read 131 of them so far:** the output, the page and the plan of each. A second reader then tried to refute every changed test and most changed numbers. The other 15 are being read, so the list below is not complete.
 
 | A test turns | Before | After | Cases |
 | --- | --- | --- | ---: |
