@@ -27,6 +27,10 @@ Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal op
 
 [T-2862 · Shared starts and incomplete coverage](../theories/current/shared-start-bounds.md#replay) · [Plan](recheck-shared-start-bounds/plan.md) · [Aggregate output](recheck-shared-start-bounds/output.json). Rebuild 106 dives with S429C and the pinned dive and wear tables. Expect −9.50% to +10.09% with dive-specific retention and −21.57% to +19.50% after widening five rows for follow-up coverage.
 
+[T-3100 · Calls behind both Dominica W01 scores](../theories/current/w01-coda-support.md#check-and-limits) · [Plan](recheck-w01-coda-support/plan.md). Replay pinned S01 and S19A dialogue CSVs with Python 3.11+. Expect 52/54 vs 32.67 and 49/51 vs 31.17 unrestricted, then zero matched release-only forecasts for either table.
+
+[T-3103 · When a companion's recorded hunt is identifiable](../theories/failed/long-stay-cue-availability.md#replay) · Replay on pinned S429C clall.txt. Expect 16 vs 9.96 first-click hits and 6 vs 5.53 prefix-confirmed hits across 69 rows. The review replay checks all ten lost-hit lead times, the focal depth range, the original one-minute exclusion and both 95% encounter ranges.
+
 [T-2937 · Seven dialogue forecasts](dialogue-seven-forecast/README.md) · [Report](../theories/current/dialogue-seven-forecast.md) · [Selection audit](dialogue-seven-forecast/selection-audit.md) · [Opener bounds](dialogue-seven-forecast/opener-bounds.md) · [Cross-export audit](dialogue-seven-forecast/opener-crosswalk.md) · [Conditional audit budget](dialogue-seven-forecast/opener-audit-budget.md) · [Immediate-transition crosswalk](dialogue-seven-forecast/transition-crosswalk.md) · [Repair issue crosswalk](dialogue-seven-forecast/repair-crosswalk.md) · [Adaptation support](dialogue-seven-forecast/adaptation-support.md) · [Triadic order and prospective design](dialogue-seven-forecast/triad-order.md). Negative family result, differential observed selection, conditional label bounds and agreement without acoustic validation. · [Three physical tags](dialogue-seven-forecast/tag-triad.md): one conditional date, 37 focal-ID windows, no movement score. · [AEON three-track and pace audit](dialogue-seven-forecast/aeon-neighbour.md): strict zero test, acoustic-only nearest gain zero.
 
 [T-2846 · Watkins cross-pair ordinary track audit](watkins-track-crosscheck/README.md) · [Report](../theories/failed/watkins-track-crosscheck.md) · Full-match and [four-click prefix-only](watkins-track-crosscheck/README.md#four-click-prefix-follow-up) engineering gates failed on both main tapes; replay needs six pinned derived gzip tables only.
@@ -56,6 +60,15 @@ python3 -I experiments/peak-spacing/report.py experiments/peak-spacing/slots.csv
 [Replay the four-second phase forecast](../theories/current/phase-history.md#replay) on 18 SADEON files.
 
 [Faster calling and the next 20 seconds](../theories/failed/eight-onsets.md#replay) · [Plan](eight-onsets/plan.md) and [checks](eight-onsets/notes.md).
+
+## Completed click gaps before hunt end
+
+[T-3097 report](../theories/failed/hunt-gap-timing.md) · [Plan](recheck-hunt-gap-timing/plan.md) · [Aggregate output](recheck-hunt-gap-timing/output.json). Use the pinned [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt outside the clone. Both replays expect 10,542 forecasts and Brier 0.134281 vs 0.134591.
+
+~~~sh
+python -I experiments/recheck-hunt-gap-timing/score.py "$D/clall.txt"
+python -I experiments/recheck-hunt-gap-timing/check.py "$D/clall.txt"
+~~~
 
 ## Paired pursuit and stroke-drop order
 
@@ -44642,6 +44655,8 @@ and outcomes including misses.
 
 ## Heard coda and next count
 
+[T-3092 · Which role offered five?](../theories/failed/count-roles.md#scope-and-replay) replays the 156 disagreements below. Save [three pinned tables](count-roles/plan.md#inputs-and-split) in `DATA`. With Python 3.10+ run `python -I experiments/count-roles/audit.py DATA` and `python -I experiments/count-roles/check.py DATA`. Expect 101 repeats, 21 copies and 34 neither. After restoring sections the mean lead under shifts is 1093/15 versus 80 observed. The strict comparison gives 27 versus 29.
+
 [T-896](../theories/failed/heard-count.md) · [frozen plan](omnibus-form-plan.md) · [PR #896](https://github.com/DenisSergeevitch/whales2human/pull/896). Input: [S19A](../SOURCES.md#s19a-retagged-deployment) `dswp-2014-2016-retagged-maor-2025.csv` saved as `$D/S19A/retag.csv` (SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, checked by both scripts). Both need NumPy and SciPy. We used Python 3.9.6, NumPy 2.0.2 and SciPy 1.13.1 in an isolated environment.
 
 ```sh
@@ -57156,6 +57171,15 @@ Expect `heard.csv` with SHA-256 `59ece712bd88edb67a5e333f572c84eb97a1cdd9f204f13
 
 ## T-2642 Largest hidden effect
 
+[Wearer calling history audit](departure-own-history/) · [plan](departure-own-history/plan.md) · [date results](departure-own-history/output.txt) · [#3087](https://github.com/DenisSergeevitch/whales2human/pull/3087). With the same 22 tags, matching recent own calls raises the departure rate ratio's upper limit from 0.72 to 4.75. Use the table as `$D/retag.csv` with Python 3.11+, NumPy and SciPy.
+
+```sh
+python3 -I experiments/departure-own-history/audit.py "$D"
+python3 -I experiments/departure-own-history/verify.py "$D"
+```
+
+**Original comparison**
+
 [Result](../theories/current/largest-hidden-effect.md) · [plan](largest-hidden-effect/plan.md) · [program](largest-hidden-effect/limit.py), [output](largest-hidden-effect/output.txt), [counts before the score](largest-hidden-effect/structure.txt), [trial on planted answers](largest-hidden-effect/made-up.txt), [the same with more dates](largest-hidden-effect/more.txt) · [second count](largest-hidden-effect/check.py), [output](largest-hidden-effect/check.txt) · [after the score](largest-hidden-effect/after.py), [output](largest-hidden-effect/after.txt) · [review](largest-hidden-effect/review_check.py), [output](largest-hidden-effect/review_check.txt), [its made-up whales](largest-hidden-effect/review_artefact.py), [output](largest-hidden-effect/review_artefact.txt) · [after review](largest-hidden-effect/after_review.py), [output](largest-hidden-effect/after_review.txt).
 
 Python 3.11 or later with NumPy and SciPy (run with 2.5.5 and 1.18.1). Take the table of [S19A](../SOURCES.md#s19a-retagged-deployment) as `S19A.csv`, the `prh` files of its 22 tags without sw16_133b from [S06](../SOURCES.md#s06-depth-and-posture) in the folder `S06`, and `sw16_133bprh13.mat` in `S06-133b`, all outside the repository in a folder `D`. Hashes are in [inputs.sha256](inputs.sha256).
@@ -57547,6 +57571,16 @@ python3 -I $E/after_review.py "$BINS"
 
 Each prints its file in `results/`. The last two and `after.py` take about ten minutes each. False moons and planted changes: commands in the [plan](moonrise/plan.md#commands). Fixed seeds, no manual step.
 
+### Common exposure at rise and set
+
+[#3084](https://github.com/DenisSergeevitch/whales2human/pull/3084) · [Result](../theories/failed/moonrise.md#common-exposure-at-rise-and-set) · [plan](recheck-moonrise-common-exposure/plan.md) · [aggregate output](recheck-moonrise-common-exposure/results.json). The published bright-dark sperm whale cases give a +2.15% pooled turn, +3.44% on common support and +2.82% after aligning recorder-month weights across rise and set. Attenuation was unstable under the planned deletions. Python standard library and Git only. Both programs verify the pinned case table. Expect the checker to report 135 shared cells and +2.8162% for both seas.
+
+```sh
+python -I experiments/recheck-moonrise-common-exposure/score.py
+python -I experiments/recheck-moonrise-common-exposure/check.py
+```
+
+
 ## T-2829 Recordings stored twice
 
 [Result](../theories/failed/stored-twice.md) · [plan](stored-twice/plan.md) · [program](stored-twice/search.py), [output](stored-twice/score.txt), [alarms](stored-twice/alarms.csv), [tests](stored-twice/tests.txt) · after the score: [repaired look](stored-twice/after.py), [output](stored-twice/after.txt), [planted copies](stored-twice/planted.py), [output](stored-twice/planted.txt) · [second program](stored-twice/check.py), [output](stored-twice/check.txt) · [checksums of the sound for one row](stored-twice/headers.py), [output](stored-twice/headers.txt). Python with NumPy, and SciPy for `check.py`.
@@ -57651,6 +57685,10 @@ python3 -I $E/review.py "$D" 4999 200
 ```
 
 Expect `inner lunges 49 of the mother, 38 of the calf`, `real share 0.115, shift s [-13.0, 0.5]` and `NO THE VOTE`. The score takes under a minute, the made-up pairs and `after.py` some minutes each, `review.py` about a minute and 1.4 GB of memory. Fixed seeds, no manual step.
+
+## Does an earlier tag day help forecast hunting pace?
+
+[T-2853 follow-up result](../theories/failed/named-hunt-pace.md) · [Plan](recheck-named-hunt-pace/plan.md) · [Aggregate output](recheck-named-hunt-pace/score.txt). Run the two commands in the [result's replay section](../theories/failed/named-hunt-pace.md#replay) with pinned S429C, S19A and the derived S06 wear table outside the repository. Expect 41 three-way forecasts and date-equal errors of 0.032899 for context, 0.037529 for the same wearer and 0.038500 for wrong wearers.
 
 ## Pace on one day off Dominica
 
@@ -57891,6 +57929,24 @@ Run from the repository root. Expect 651 dates and 101 weeks, with alignment −
 ### Coherent delay calibration for floor holding
 
 [Outcome and commands](../theories/current/coherent-floor-delay.md) · [Frozen plan](recheck-coherent-floor-delay/plan.md) · [Scorer](recheck-coherent-floor-delay/score.py) · [Independent recount](recheck-coherent-floor-delay/check.py). Use the pinned S01 dialogue CSV. Expect 0 matched pairs, 8 geometrically feasible target shifts and 4 lower-run control anchors on 2 dates. The 64 iterations produce one unchanged timeline, so positive-dose sensitivity is open.
+
+
+## T-3095 Afternoon cluster evidence
+
+[Result](../theories/current/afternoon-cluster-evidence.md) · [Plan](recheck-afternoon-cluster-evidence/plan.md) · [Score](recheck-afternoon-cluster-evidence/score.txt) · [Independent check](recheck-afternoon-cluster-evidence/check.txt)
+
+Use Python 3 with NumPy and SciPy. The independent check also requires openpyxl. Tested with NumPy 1.26.4, SciPy 1.16.2 and openpyxl 3.1.5. Replace `PHOTO.xlsx` with the path to the CC0 [S1645B](../SOURCES.md#s1645b-dominica-sighting-records) workbook, kept outside the worktree. Both commands check its SHA-256.
+
+```sh
+python -I -X utf8 experiments/recheck-afternoon-cluster-evidence/score.py PHOTO.xlsx
+python -I -X utf8 experiments/recheck-afternoon-cluster-evidence/check.py PHOTO.xlsx
+```
+
+Expect 213 old and 199 same-window positives across 5,618 windows, and paired clock odds ratios 2.793731 and 3.060464. The main score gives an old-to-same-window ratio of 0.912846 (0.828126–1.016603). Both programs give the same window digest. The score also accepts `--private-cases PATH` for a disagreement list kept outside the worktree. No manual steps or network access are required after obtaining the workbook.
+
+## T-2899 Exact chance for paired dive endings
+
+[Plan](recheck-beyond-clocks-exact-deal/plan.md) · [Results and replay](../theories/current/beyond-clocks-exact-deal.md#replay-and-credit). Exact conditional expectations and a paired swap check on the published Gulf of California dive table.
 
 ## T-2805 Chance summary
 

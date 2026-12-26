@@ -4129,6 +4129,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-24 in [#2708](https://github.com/DenisSergeevitch/whales2human/pull/2708) by @DenisSergeevitch. No discovery changed. The [coda choice guide](theories/current/coda-choice-summary.md) links existing forecasts, their corrections and their limits. No new encounter was scored.*
 
+2026-12-25 · @Waland2 · [#3092](https://github.com/DenisSergeevitch/whales2human/pull/3092) · No discovery changed. [T-3092](theories/failed/count-roles.md) qualifies a descriptive comparison in T-896 on reused dates. Fixing the local count choices and role frequencies leaves only 18 of 156 returns in groups where the lead can change. Caller identity and hearing remain open. The progress bar stays unchanged.
+
 2026-12-22 · @SeiOkami · [#1717](https://github.com/DenisSergeevitch/whales2human/pull/1717) · No discovery changed. The [paired-tag half-interval audit](theories/current/audio-ipi.md#can-doubling-explain-a-disputed-transition) had one scoring case outside the already reported date. Whole-coda doubling lost to the same-coda additive fit on that case. A per-click half-interval explanation remains open. No progress check passed.
 
 *Reviewed 2026-12-22 in [#1649](https://github.com/DenisSergeevitch/whales2human/pull/1649) by @DenisSergeevitch. No discovery changed. The [question guide](theories/current/shared-rhythm.md#when-to-revisit-a-timing-question) summarizes prior decisions. The [reservation pilot](tools/blinded-pilot.md) uses invented outcomes.*
@@ -5073,6 +5075,8 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · @NikitaZhidkov · [#2642](https://github.com/DenisSergeevitch/whales2human/pull/2642) · No discovery changed and the progress bar is unchanged. [How large an effect of one whale's call on another can still be hiding](theories/current/largest-hidden-effect.md): on 14 used dates off Dominica twice as many dives after another whale's coda are excluded (at most 0.72 times like moments), for whales in a conversation. For silent listeners, coming up and swimming harder, five times as often is not excluded. More turning and effort around codas is no weaker before a coda than after it, so it is not counted as an answer. Limits on reused recordings pass no check of the listener stage.
 
+2026-12-25 · @Waland2 · [#3087](https://github.com/DenisSergeevitch/whales2human/pull/3087) · No discovery changed. The [recount](experiments/departure-own-history/) qualifies the open T-2642 comparison. Its 0.72 upper limit reproduces when pooled and becomes 4.75 within wearer calling histories. No new encounter or listener check.
+
 2026-12-25 · [#2781](https://github.com/DenisSergeevitch/whales2human/pull/2781) · No discovery changed and the progress bar is unchanged. [Touching back](theories/failed/rub-back.md): in film of wild spotted dolphins the touched dolphin gave the pair's next touch in 36 of 97 cases, 37.5 expected from the habits of the two (p .77, planned verdict undecided). A strong habit of touching back does not fit, a weak or very quick one stays open. External finding on another species, no whale was scored.
 
 2026-12-24 · @solucas1 · [#2771](https://github.com/DenisSergeevitch/whales2human/pull/2771) · No discovery changed and the progress bar is unchanged. Correction of our own [T-2265](theories/failed/memory-or-dive.md#correction-the-kinds-were-mixed), merged in [#2265](https://github.com/DenisSergeevitch/whales2human/pull/2265): its kinds of coda mixed types that the table lists apart. @makifag found one such mixture in [#2742](https://github.com/DenisSergeevitch/whales2human/pull/2742). With the listed types older codas save 0.176 bits without the dive phase and 0.068 with it (-0.017 to 0.152), which settles nothing. The entry of 23 December, "as much with its dive phase known as without", no longer holds.
@@ -5272,6 +5276,27 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 
 2026-12-25 · @SeiOkami · [#3083](https://github.com/DenisSergeevitch/whales2human/pull/3083) · No discovery changed. [T-3083](theories/current/coherent-floor-delay.md) found 0 matched delay–sham pairs against 12 required. Every iteration kept the same timeline, so sensitivity at a positive dose remains open.
+
+
+2026-12-25 · @SeiOkami · [#3084](https://github.com/DenisSergeevitch/whales2human/pull/3084) · No discovery changed. [T-2854 common-exposure audit](theories/failed/moonrise.md#common-exposure-at-rise-and-set): pooled turn +2.15% on all cases, +3.44% on common recorder-month support and +2.82% after balancing, with 294 rises and 262 sets retained. The exploratory audit found unstable attenuation. The pooled weight contribution ranged from −0.02 to +1.18 points under four-month block deletion, and the Atlantic contribution reversed without NC and under three overlapping block deletions. The progress bar is unchanged.
+
+
+2026-12-25 · @SeiOkami · [#3095](https://github.com/DenisSergeevitch/whales2human/pull/3095) · No discovery changed. [Same-window adult counts](theories/current/afternoon-cluster-evidence.md) give 199/5,618 windows with four adults together versus 213/5,618 under the whole-cluster assignment. The adjusted afternoon odds ratios are 3.06 and 2.79, respectively, and their paired old-to-same-window ratio is 0.913 (0.828–1.017). Amplification remains unresolved on the reused Dominica dates, and the windows without a qualifying photo leave whale state unknown.
+
+
+2026-12-25 · @SeiOkami · [#3097](https://github.com/DenisSergeevitch/whales2human/pull/3097) · No discovery changed and the progress bar is unchanged. [T-3097 · Completed gap timing before hunt end](theories/failed/hunt-gap-timing.md) adds Brier loss on 10,542 reused opportunities (rival 0.134281, timing 0.134591, relative gain −0.231%, 95% −0.524% to +0.002%), excluding the planned 3% improvement. Separate reconstruction matched each forecast and feature. Recorded endpoints only, with no recipient test.
+
+
+2026-12-25 · @SeiOkami · [#3098](https://github.com/DenisSergeevitch/whales2human/pull/3098) · No discovery changed. [Exact chance for paired dive endings](theories/current/beyond-clocks-exact-deal.md) gives 85/242 endings within five minutes versus 75.72 and 70.87 expected for 3 h and 6 h blocks. Finite swaps agree with the exact calculation within one per 100. One reused Gulf encounter, no progress check passed.
+
+
+2026-12-25 · @SeiOkami · [#3100](https://github.com/DenisSergeevitch/whales2human/pull/3100) · **No discovery changed.** [The two Dominica W01 scores](theories/current/w01-coda-support.md) replay. Zero matched forecasts per release pass the separate-event screen for both target and peer. The original finding concerns marked endings and the audit uses the same days.
+
+
+2026-12-25 · @SeiOkami · [#3102](https://github.com/DenisSergeevitch/whales2human/pull/3102) · No discovery changed. [T-2853 follow-up · Earlier-date hunting pace](theories/failed/named-hunt-pace.md): on 41 hunts from previously studied Dominica tag days, date-equal errors were 0.032899 with context, 0.037529 with same-wearer history and 0.038500 with wrong-wearer histories. The planned correction failed. The existing within-hours result and translation progress are unaffected.
+
+
+2026-12-25 · @SeiOkami · [#3103](https://github.com/DenisSergeevitch/whales2human/pull/3103) · No discovery changed and the progress bar is unchanged. [T-3103 cue availability audit](theories/failed/long-stay-cue-availability.md) reconstructs 16 hits vs 9.96 expected on reused click-only opportunities. Requiring class confirmation gives 6 vs 5.53. Six of ten lost hits were nearly simultaneous first clicks, with the focal whale already about 210–410 m deep at its click. The reduction's 95% encounter range includes zero. The timing gives little support for advance warning of surface departure.
 
 2026-12-24 · [#2690](https://github.com/DenisSergeevitch/whales2human/pull/2690) · **No discovery changed.** Three rows of the [current theories index](theories/current/README.md) had extra columns that GitHub does not show. Separators and escapes were repaired; no wording changed.
 
