@@ -42,6 +42,12 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 [T02 · Ordered coda prefix coverage](../theories/current/paired-ordered-prefix.md#recordings-and-replay) · [Frozen plan](recheck-paired-ordered-prefix/plan.md). With pinned S19A, expect seven issued cues, four jointly credited next marks and zero cue disagreements in both timing settings.
 
+[T-3205 · Peak buzz rate and next-pursuit effort](../theories/failed/next-pursuit-effort.md#replay-and-limit) · [Frozen plan](recheck-next-pursuit-effort/plan.md). On pinned S101B Data Sheet 1 expect 843 scores and mean squared errors of 0.134867 and 0.138622. The second replay verifies each opportunity and forecast independently.
+
+[T-3207 · Adjacent gaps across paired coda views](../theories/current/interior-gap-covariance.md#replay-and-evidence-limits) · [Frozen plan](recheck-interior-gap-covariance/plan.md). Two replays reconstruct 243 links and compare the negative difference covariance against within-section rotations.
+
+[T-3208 · Stereo spectral tilt across marked clicks](../theories/current/stereo-tilt-locality.md#coverage-and-replay) · [Frozen plan](recheck-s07-interchannel-spectral-tilt-locality/plan.md). Replay and independently recount 836 matched next-click targets from 219 pinned S07 WAVs and S19A annotations.
+
 [T-2256 · Search-click phase after a coda](../theories/current/coda-search-phase.md#replay) · [Frozen plan](recheck-coda-search-phase/plan.md). Rebuild the four spent Hawaiian click tables from pinned blobs. Expect 26 eligible opportunities, one matched shift and zero scorable interrupted pairs.
 
 [T-1443 · Three-way wearer-form audit](recheck-wearer-repertoire/README.md) · [Frozen plan](recheck-wearer-repertoire/plan.md) · Reconstruct the original 145 corrected returns and the only eligible three-way comparison with two standard-library replays.
@@ -191,6 +197,8 @@ Expect `P1 max_dive_z | tags=77 dives=743 | adj_tag=+0.2496 (62/77) p_tag=0.0001
 ## Head size and direction
 
 [T-2848](../theories/current/head-and-direction.md). `python3 -I experiments/head-and-direction/check.py`, Python alone, no input, about a second. It recounts the tables from the measured groups, and the failed locked test from `closed_groups.csv.gz`. Expect `other animals ... could pass  487, pass    0` and the lines of [check.txt](head-and-direction/check.txt). `dirs.py`, `score.py`, `read.py`, `run2.py` and `read2.py` are the programs that read the sound. They expect our own folders and are here to be read. [Rule](head-and-direction/rule.md), [plan](head-and-direction/plan.md). [SHA-256 of 18 recordings of other animals](head-and-direction/recheck-sha256.csv), all near misses among them, for a check from the sound.
+
+`python3 -I experiments/head-and-direction/per_end.py`, Python alone, no input, about ten seconds. It counts both readings of the two-end rule from `per_end.csv.gz`, the scores of each end ([page](../theories/current/paired-pulse-delay.md)). Expect `common centre  1718 | pairwise  1618` for sperm whales in the larger run and `30` and `29` in the closed one.
 
 [T-2856 · Two high-pass cutoffs on the Mauritius array](optical-times/README.md) · [Arrival measurements](optical-times/audit.txt) · [Any-range check](optical-times/range.txt) · [Which part sets the direction?](optical-times/direction.md).
 
@@ -11261,6 +11269,51 @@ largest M0 error, −1 the largest gain. Future counts active,
 A continuation, within 25 ms of A forecast, B forecast and
 actual B, and target clashes. Expect 4116 training cases,
 819 May cases and 17 active. May future counts 17, 8, 5, 4, 2, 0.
+
+## Take the echoes out first, then listen
+
+[Page](../discoveries/distil-echoes.md) · [Details](distil-echoes/details.md) · [Plan, with its dated notes](distil-echoes/plan.md) · Output: [the test](distil-echoes/test_whales.txt), [the calls](distil-echoes/pacific_calls.txt), [without a call that is too faint](distil-echoes/faint.txt), [the second count](distil-echoes/recount.txt), [limits by days](distil-echoes/days.txt), [the scale of the distance](distil-echoes/scale.txt), [all hours read again with the call finder mended](distil-echoes/mended_whales.txt) with [its second count](distil-echoes/mended_recount.txt), [limits by days](distil-echoes/mended_days.txt) and [scale](distil-echoes/mended_scale.txt), [and with the grounds mended, too](distil-echoes/grounds_whales.txt) with [its second count](distil-echoes/grounds_recount.txt) and [limits by days](distil-echoes/grounds_days.txt), [near lines left out](distil-echoes/near_lines.txt), [the same on sound we knew](distil-echoes/known_whales.txt), [its calls](distil-echoes/gulf_calls.txt), [the sound without echoes](distil-echoes/before_after.txt) · Tables: [every pair of calls with its reason](distil-echoes/pacific_explained.csv), [of the Gulf](distil-echoes/gulf_explained.csv), [every whale read twice](distil-echoes/every_whale.csv), [every whale with a distance](distil-echoes/every_distance.csv), [every minute of every whale](distil-echoes/minutes.csv.gz), [the hours](distil-echoes/hours.csv), and from the mended reading [every whale read twice](distil-echoes/mended-every_whale.csv), [every whale with a distance](distil-echoes/mended-every_distance.csv), [every minute](distil-echoes/mended-minutes.csv.gz), [how wrong the noise had been](distil-echoes/mended-noise.csv), and with the grounds mended, too, [every whale read twice](distil-echoes/grounds-every_whale.csv), [every whale with a distance](distil-echoes/grounds-every_distance.csv), [every minute](distil-echoes/grounds-minutes.csv.gz)
+
+**The test needs no sound,** only the tables here, Python 3.10 or later, NumPy and SciPy, and matplotlib with Pillow for the pictures. It takes about three minutes.
+
+```sh
+cd experiments/distil-echoes
+python3 who.py pacific_calls.csv pacific_pairs.csv > pacific_calls.txt
+python3 faint.py pacific_calls.csv faint.csv mended-calls.csv > faint.txt
+python3 judge.py minutes.csv.gz whales.csv > test_whales.txt
+python3 recount.py pacific_calls.csv whales.csv minutes.csv.gz ../seabed-copy/moorings.csv > recount.txt
+python3 days.py pacific_pairs.csv gulf_pairs.csv minutes.csv.gz whales.csv > days.txt
+python3 scale.py minutes.csv.gz > scale.txt
+python3 draw_pairs.py pacific_pairs.csv pairs_pacific.png "Pacific, the test: all 38 pairs of calls that start less than half a second apart" pacific_explained.csv
+python3 draw_lengths.py whales.csv lengths_test.png "The test: every whale that could be read twice" every_whale.csv
+python3 draw_distance.py minutes.csv.gz distance_test.png "The test: how far is the whale?" every_distance.csv
+python3 figure.py water every_distance.csv depth_test.png
+python3 figure.py top example.csv pacific_pairs.csv whales.csv minutes.csv.gz grounds-whales.csv figure.png
+python3 figure.py draw_whale one_whale.csv one_whale.png
+# the same hours with the call finder mended
+python3 judge.py mended-minutes.csv.gz mended-whales.csv > mended_whales.txt
+python3 recount.py pacific_calls.csv mended-whales.csv mended-minutes.csv.gz ../seabed-copy/moorings.csv > mended_recount.txt
+python3 days.py pacific_pairs.csv gulf_pairs.csv mended-minutes.csv.gz mended-whales.csv > mended_days.txt
+python3 scale.py mended-minutes.csv.gz > mended_scale.txt
+python3 draw_lengths.py mended-whales.csv mended-lengths.png "The same hours with the call finder mended: every whale that could be read twice" mended-every_whale.csv
+python3 draw_distance.py mended-minutes.csv.gz mended-distance.png "The same hours with the call finder mended: how far is the whale?" mended-every_distance.csv
+python3 figure.py water mended-every_distance.csv mended-depth.png
+# and once more with the grounds of the sea floor page mended, too
+python3 judge.py grounds-minutes.csv.gz grounds-whales.csv > grounds_whales.txt
+python3 recount.py pacific_calls.csv grounds-whales.csv grounds-minutes.csv.gz ../seabed-copy/moorings.csv > grounds_recount.txt
+python3 days.py pacific_pairs.csv gulf_pairs.csv grounds-minutes.csv.gz grounds-whales.csv > grounds_days.txt
+python3 draw_lengths.py grounds-whales.csv grounds-lengths.png "The same hours with the call finder and the grounds mended: every whale that could be read twice" grounds-every_whale.csv
+python3 draw_distance.py grounds-minutes.csv.gz grounds-distance.png "The same hours with the call finder and the grounds mended: how far is the whale?" grounds-every_distance.csv
+python3 figure.py water grounds-every_distance.csv grounds-depth.png
+# all three readings without the shorter one of two near lines
+python3 near_lines.py > near_lines.txt
+```
+
+Expect [pacific_calls.txt](distil-echoes/pacific_calls.txt): 19 of 34 overlapping pairs are one call heard twice. And [test_whales.txt](distil-echoes/test_whales.txt): two readings of a whale agree for 59.7 of 100 whales with the echo left in, for 62.7 with it out, and for 60.1 with plain mud taken everywhere, the distance goes with the high tones at −.77, the depth at −.16. In [mended_whales.txt](distil-echoes/mended_whales.txt) it is 59.0, 60.9 and 59.5 of 100, −.77 and −.11, in [grounds_whales.txt](distil-echoes/grounds_whales.txt) 59.0, 60.1 and 59.5, −.77 and −.11.
+
+**Take the echoes out of a recording of your own:** `python3 clean.py IN.wav calls.csv OUT.wav`, with the start of each call in s and its gaps in ms. [clean.py](distil-echoes/clean.py) needs soundfile. [before_after.py](distil-echoes/before_after.py) did it for all known pairs of the Gulf and let the finder listen again, two minutes with the public recordings.
+
+**From the sound.** [lengths.py](distil-echoes/lengths.py) reads the hours of [hours.csv](distil-echoes/hours.csv) from [NOAA's public bucket](../SOURCES.md#srhgom-gulf-rockhopper-recordings), about 60 minutes on four cores, and needs numba and soundfile. [mended.py](distil-echoes/mended.py) does the same with the energy added up in 64 bits: `python3 mended.py HOURS 4 && python3 mended.py HOURS join`, with a folder HOURS of its own. [grounds.py](distil-echoes/grounds.py) does what mended.py does, with the grounds of the mended count of the sea floor page. It uses the programs of [the copy off the sea floor](#what-the-copy-of-a-click-tells-about-the-sea-floor). The Pacific calls come from the finder of a test that still runs. [list_calls.py](distil-echoes/list_calls.py) wrote its starts, gaps and loudness into the table here.
 
 ## Paired turns
 
@@ -27707,51 +27760,6 @@ Expect [compare.txt](seabed-copy/compare.txt): rank correlation 0.51 and p = 0.0
 
 **From the sound** the programs run in this order, each with its own help at the top: [keep_clicks.py](seabed-copy/keep_clicks.py), [pairs.py](seabed-copy/pairs.py), [way.py](seabed-copy/way.py), [first_return.py](seabed-copy/first_return.py), then the controls [laid_in.py](seabed-copy/laid_in.py), [nothing_there.py](seabed-copy/nothing_there.py), [signs.py](seabed-copy/signs.py), [one_or_two.py](seabed-copy/one_or_two.py) and [second_program.py](seabed-copy/second_program.py). For the mended reading the lines of [mended_sum.py](seabed-copy/mended_sum.py) and [exact_cut.py](seabed-copy/exact_cut.py) go into the readers first, as their heads say. They read [NOAA's public bucket](../SOURCES.md#spipan200-pacific-islands-seabed-recordings-at-full-quality) and, for the Gulf, the levels that [the fast calls](#fast-calls-and-diving-in-the-gulf-of-mexico) keep (about 4 GB).
 
-## Take the echoes out first, then listen
-
-[Page](../discoveries/distil-echoes.md) · [Details](distil-echoes/details.md) · [Plan, with its dated notes](distil-echoes/plan.md) · Output: [the test](distil-echoes/test_whales.txt), [the calls](distil-echoes/pacific_calls.txt), [without a call that is too faint](distil-echoes/faint.txt), [the second count](distil-echoes/recount.txt), [limits by days](distil-echoes/days.txt), [the scale of the distance](distil-echoes/scale.txt), [all hours read again with the call finder mended](distil-echoes/mended_whales.txt) with [its second count](distil-echoes/mended_recount.txt), [limits by days](distil-echoes/mended_days.txt) and [scale](distil-echoes/mended_scale.txt), [and with the grounds mended, too](distil-echoes/grounds_whales.txt) with [its second count](distil-echoes/grounds_recount.txt) and [limits by days](distil-echoes/grounds_days.txt), [near lines left out](distil-echoes/near_lines.txt), [the same on sound we knew](distil-echoes/known_whales.txt), [its calls](distil-echoes/gulf_calls.txt), [the sound without echoes](distil-echoes/before_after.txt) · Tables: [every pair of calls with its reason](distil-echoes/pacific_explained.csv), [of the Gulf](distil-echoes/gulf_explained.csv), [every whale read twice](distil-echoes/every_whale.csv), [every whale with a distance](distil-echoes/every_distance.csv), [every minute of every whale](distil-echoes/minutes.csv.gz), [the hours](distil-echoes/hours.csv), and from the mended reading [every whale read twice](distil-echoes/mended-every_whale.csv), [every whale with a distance](distil-echoes/mended-every_distance.csv), [every minute](distil-echoes/mended-minutes.csv.gz), [how wrong the noise had been](distil-echoes/mended-noise.csv), and with the grounds mended, too, [every whale read twice](distil-echoes/grounds-every_whale.csv), [every whale with a distance](distil-echoes/grounds-every_distance.csv), [every minute](distil-echoes/grounds-minutes.csv.gz)
-
-**The test needs no sound,** only the tables here, Python 3.10 or later, NumPy and SciPy, and matplotlib with Pillow for the pictures. It takes about three minutes.
-
-```sh
-cd experiments/distil-echoes
-python3 who.py pacific_calls.csv pacific_pairs.csv > pacific_calls.txt
-python3 faint.py pacific_calls.csv faint.csv mended-calls.csv > faint.txt
-python3 judge.py minutes.csv.gz whales.csv > test_whales.txt
-python3 recount.py pacific_calls.csv whales.csv minutes.csv.gz ../seabed-copy/moorings.csv > recount.txt
-python3 days.py pacific_pairs.csv gulf_pairs.csv minutes.csv.gz whales.csv > days.txt
-python3 scale.py minutes.csv.gz > scale.txt
-python3 draw_pairs.py pacific_pairs.csv pairs_pacific.png "Pacific, the test: all 38 pairs of calls that start less than half a second apart" pacific_explained.csv
-python3 draw_lengths.py whales.csv lengths_test.png "The test: every whale that could be read twice" every_whale.csv
-python3 draw_distance.py minutes.csv.gz distance_test.png "The test: how far is the whale?" every_distance.csv
-python3 figure.py water every_distance.csv depth_test.png
-python3 figure.py top example.csv pacific_pairs.csv whales.csv minutes.csv.gz grounds-whales.csv figure.png
-python3 figure.py draw_whale one_whale.csv one_whale.png
-# the same hours with the call finder mended
-python3 judge.py mended-minutes.csv.gz mended-whales.csv > mended_whales.txt
-python3 recount.py pacific_calls.csv mended-whales.csv mended-minutes.csv.gz ../seabed-copy/moorings.csv > mended_recount.txt
-python3 days.py pacific_pairs.csv gulf_pairs.csv mended-minutes.csv.gz mended-whales.csv > mended_days.txt
-python3 scale.py mended-minutes.csv.gz > mended_scale.txt
-python3 draw_lengths.py mended-whales.csv mended-lengths.png "The same hours with the call finder mended: every whale that could be read twice" mended-every_whale.csv
-python3 draw_distance.py mended-minutes.csv.gz mended-distance.png "The same hours with the call finder mended: how far is the whale?" mended-every_distance.csv
-python3 figure.py water mended-every_distance.csv mended-depth.png
-# and once more with the grounds of the sea floor page mended, too
-python3 judge.py grounds-minutes.csv.gz grounds-whales.csv > grounds_whales.txt
-python3 recount.py pacific_calls.csv grounds-whales.csv grounds-minutes.csv.gz ../seabed-copy/moorings.csv > grounds_recount.txt
-python3 days.py pacific_pairs.csv gulf_pairs.csv grounds-minutes.csv.gz grounds-whales.csv > grounds_days.txt
-python3 draw_lengths.py grounds-whales.csv grounds-lengths.png "The same hours with the call finder and the grounds mended: every whale that could be read twice" grounds-every_whale.csv
-python3 draw_distance.py grounds-minutes.csv.gz grounds-distance.png "The same hours with the call finder and the grounds mended: how far is the whale?" grounds-every_distance.csv
-python3 figure.py water grounds-every_distance.csv grounds-depth.png
-# all three readings without the shorter one of two near lines
-python3 near_lines.py > near_lines.txt
-```
-
-Expect [pacific_calls.txt](distil-echoes/pacific_calls.txt): 19 of 34 overlapping pairs are one call heard twice. And [test_whales.txt](distil-echoes/test_whales.txt): two readings of a whale agree for 59.7 of 100 whales with the echo left in, for 62.7 with it out, and for 60.1 with plain mud taken everywhere, the distance goes with the high tones at −.77, the depth at −.16. In [mended_whales.txt](distil-echoes/mended_whales.txt) it is 59.0, 60.9 and 59.5 of 100, −.77 and −.11, in [grounds_whales.txt](distil-echoes/grounds_whales.txt) 59.0, 60.1 and 59.5, −.77 and −.11.
-
-**Take the echoes out of a recording of your own:** `python3 clean.py IN.wav calls.csv OUT.wav`, with the start of each call in s and its gaps in ms. [clean.py](distil-echoes/clean.py) needs soundfile. [before_after.py](distil-echoes/before_after.py) did it for all known pairs of the Gulf and let the finder listen again, two minutes with the public recordings.
-
-**From the sound.** [lengths.py](distil-echoes/lengths.py) reads the hours of [hours.csv](distil-echoes/hours.csv) from [NOAA's public bucket](../SOURCES.md#srhgom-gulf-rockhopper-recordings), about 60 minutes on four cores, and needs numba and soundfile. [mended.py](distil-echoes/mended.py) does the same with the energy added up in 64 bits: `python3 mended.py HOURS 4 && python3 mended.py HOURS join`, with a folder HOURS of its own. [grounds.py](distil-echoes/grounds.py) does what mended.py does, with the grounds of the mended count of the sea floor page. It uses the programs of [the copy off the sea floor](#what-the-copy-of-a-click-tells-about-the-sea-floor). The Pacific calls come from the finder of a test that still runs. [list_calls.py](distil-echoes/list_calls.py) wrote its starts, gaps and loudness into the table here.
-
 ## Another voice during the wearer's opening
 
 [T-631](../theories/failed/calling-listener.md) ·
@@ -29562,7 +29570,7 @@ elapsed, rank and reversed. The date summaries include interior counts.
 
 ## When a third number appears
 
-[T-3047](../theories/current/third-entry.md) · [Commands, input versions and independent checks](third-entry/README.md). Expect 3/8 versus 48/61 marked returns and no cross-tag links at the eight first entries.
+[T-3047](../theories/current/third-entry.md) · [Commands, input versions and independent checks](third-entry/README.md). Expect 3/8 versus 48/61 marked returns and no cross-tag links at the eight first entries. [Boundary audit](third-entry/README.md#checking-the-call-boundaries) gives 4/8 vs 48/61 with the same cues in S01.
 
 ## Role permutation
 
@@ -42937,6 +42945,19 @@ test case by track class, dive and one-based decision click on the
 sorted cleaned list, then target, copy, history and updated log gap.
 The primary adds weighted gain. No manual decisions. Keep cases local.
 
+## Fresh and preceding echo-range rates
+
+[T-624 follow-up #3206](../theories/current/prey-range-update.md) · [Plan and SHA-256 pins](recheck-azores-native-prey-range-recent-versus-stale-slope/plan.md)
+
+Keep the three original `sw17_196a_*.mat` files from [Dryad v1](https://doi.org/10.5061/dryad.tqjq2bvwg) together in `INPUT_DIR` outside the repository. Run from the repository root with Python 3.11.9, NumPy 1.26.4 and SciPy 1.16.2.
+
+```sh
+python -I -X utf8 experiments/recheck-azores-native-prey-range-recent-versus-stale-slope/score.py INPUT_DIR
+python -I -X utf8 experiments/recheck-azores-native-prey-range-recent-versus-stale-slope/check.py INPUT_DIR
+```
+
+Expect 25 eligible histories, 23 issues, 8 scored fourth returns from one dive and mean errors 0.585, 0.504 and 1.578 m for the newest, preceding and zero slope. Both report `unresolved coverage`. The second program reconstructs the joins and predictions without importing the first. Append `--cases PRIVATE_JSON` to either command to reproduce the full issue and miss list locally. No manual steps.
+
 ## Prey-return closing speed and buzz onset
 
 [T-624 follow-up #2451](../theories/current/prey-closure-buzz.md) · [Frozen plan and SHA-256 pins](prey-closure-buzz/plan.md) · [S-AZORES-ECHO](../SOURCES.md#s-azores-echo-foraging-clicks-and-potential-prey-traces).
@@ -48420,6 +48441,8 @@ Expect 8,359 linked rows and 8,233 comparable predecessor positions on 126 dates
 ## Do associated units grow alike
 
 [Annual co-photography follow-up](annual-photo-dyads/README.md) with replay and independent recount. It tests individual co-photography recurrence after conditioning on monthly sighting margins and encounter roster sizes.
+
+[Direct pair history versus third-party profiles](recheck-annual-third-party-rosters/README.md) compares the same two candidates on disagreement cases drawn from those year links. The registered weighted result was 54.61% versus 45.39%, with the direction unresolved. [Replay and independent check](recheck-annual-third-party-rosters/README.md#replay-and-independent-check).
 
 T-1645 · [Page](../theories/current/unit-drift.md) · [association by pair and year](unit-drift/association.csv) · outputs: [association](unit-drift/association.txt), [dates by unit](unit-drift/coverage.txt), [one unit's rhythm after a decade](unit-drift/power.txt), [convergence](unit-drift/convergence_power.txt). As first published, with every date counted: [rhythm](unit-drift/power-dates.txt), [convergence](unit-drift/convergence_power-dates.txt). Feasibility only.
 
@@ -55503,6 +55526,17 @@ The gate takes about a minute on four cores, the score 40 seconds, the others un
 [gate.txt](whale-accent/gate.txt), [score.txt](whale-accent/score.txt), [posthoc.txt](whale-accent/posthoc.txt) and
 [check.txt](whale-accent/check.txt). `check.py` was written from the plan alone by a separate agent that saw no results. All counts
 and all whole-day distances agree, and the class means differ by less than .01.
+
+## T-3202 · Pacific identity coda placement
+
+[T-3202](../theories/current/pacific-identity-placement.md) compares own-clan identity coda labels at opposite edges of a listed repertoire-day within click count. Use the exact [S02 Pacific v2 file](../SOURCES.md#s02-pacific-codas). Both Python 3.11 scripts verify its SHA-256. The [frozen plan](recheck-pacific-identity-placement/plan.md) records selection, matching and decision rules.
+
+```sh
+python -I experiments/recheck-pacific-identity-placement/score.py PATH_TO_PACIFIC_V2_CSV
+python -I experiments/recheck-pacific-identity-placement/check.py PATH_TO_PACIFIC_V2_CSV
+```
+
+Each prints the [same JSON summary](recheck-pacific-identity-placement/results.json). Expect 3,814 pairs on 187 dates, 28.6643% versus 27.0406%, +1.6237 percentage points, p .162781 and verdict `UNRESOLVED`. To regenerate the full private miss list append `--cases PATH_OUTSIDE_THE_PUBLIC_TREE.json` to the first command. This includes every pair's own-clan indicators and excluded source row locators. Use source catalogue row numbers with the header counted as row 1. Keep this file local.
 
 ## Identity near
 [Finding](../theories/current/identity-near.md) · [plan](identity-near-plan.md). Needs Python 3.10 or later with NumPy and `rdata`, and `pacific_coda_data.csv` and `Figure4_Data.RData` from
