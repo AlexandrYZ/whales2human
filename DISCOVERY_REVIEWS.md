@@ -146,6 +146,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-24 · @ormeilu · [#2402](https://github.com/DenisSergeevitch/whales2human/pull/2402) · No discovery changed. [Faster calling and the next 20 seconds](theories/failed/eight-onsets.md). Pace lost to prior vertical speed on reused dates. No level change.
 
+2026-12-24 · @ormeilu · [#2404](https://github.com/DenisSergeevitch/whales2human/pull/2404) · No discovery changed. [T-2404 · Click starts and descent order](theories/failed/dive-order.md). One pair changes membership. [T-1328](theories/current/silence-or-schedule.md) remains open. No level change.
+
 2026-12-24 · @loglapa · [#2610](https://github.com/DenisSergeevitch/whales2human/pull/2610) · No discovery changed. T-2610 · [Even gaps and late movement](theories/failed/paired-rebound.md) lost to an even split and always increasing. No progress check changed.
 
 2026-12-23 · @Anarh2404 · [#2289](https://github.com/DenisSergeevitch/whales2human/pull/2289) · **One finding qualified, its reading stands.** [Planted attention](experiments/pooled-course-power.md) shows that the pooled-course comparison of [T-1522](discoveries/group-keeps-course.md) is not zero by construction: it would have seen attention carrying half of the neighbours' link in 94% of draws. It cannot exclude about 0.3 of the link, or nearly half if half of the measured movement is noise. The README row now says so. Same recordings, exploratory. The progress bar does not move.

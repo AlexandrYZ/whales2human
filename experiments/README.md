@@ -1529,6 +1529,10 @@ See the [brief reply replay](../theories/current/backchannel.md#coverage-and-rep
 
 See the [replay and review checks for T-2230](../theories/failed/restart-pace.md#replay). At the planned 10% weight, the cue improved on shared history on one of six dates and on B alone on two.
 
+## T-2404 · Click starts and descent order
+
+[Click starts and descent order](../theories/failed/dive-order.md#replay) · [Plan](click-descent-lag/plan.md) and [checks](click-descent-lag/notes.md).
+
 ## T-2454 · Companion vertical velocity and listener click pace
 
 [Result](../theories/failed/companion-vertical-click-pace.md) · [Frozen plan](companion-vertical-click-pace/plan.md) · [Scorer](companion-vertical-click-pace/score.py) · [Independent checker](companion-vertical-click-pace/check.py). Place pinned [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) `clall.txt` in an external directory `$D`. Both programs verify the SHA-256 digest before scoring. Scorer requires `numpy` and `pandas`; checker uses only the Python standard library.
