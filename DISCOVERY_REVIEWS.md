@@ -5391,3 +5391,4 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-25 · [#2754](https://github.com/DenisSergeevitch/whales2human/pull/2754) · No discovery changed and the progress bar is unchanged. [Do singing fin whales time their notes to each other?](theories/failed/fin-duet.md): the planned test is undecided (the next note moves by up to 0.124 s, p .001, where 0.15 s was needed), and the cause of this small link is unknown. Another species, and nothing about sperm whales follows.
 
+2026-12-26 · @SeiOkami with Codex · [#3230](https://github.com/DenisSergeevitch/whales2human/pull/3230) · No discovery changed. The [Azores reconstruction](experiments/recheck-azores-return-rhythm/README.md) produced 98 strict five-click matches after counting a marked surface return in 862 windows, versus 92 with rotated timing and zero clean. The phase advantage failed the single-dive deletion check on one reused encounter.
