@@ -59638,6 +59638,26 @@ python3 -I experiments/file-tempo-contamination-audit/score.py "$D/S782M/data_Me
 python3 -I experiments/file-tempo-contamination-audit/check.py "$D/S782M/data_MedSpermWhales_AnalysedCodas.csv" --results experiments/file-tempo-contamination-audit/results.json
 ```
 
+## T-3271 · After a slow click on the way up, a male hunts more on its next deep dive
+
+[Page](../theories/failed/slow-click-next-dive.md) · [Plan](slow-click-rest/plan.md) · Programs: [rules and score](slow-click-rest/rest.py), [the one score](slow-click-rest/score.py), [second program](slow-click-rest/recount.py), [slow-click times for it](slow-click-rest/export.py); development only: [surface time](slow-click-rest/dev.py), [dive start](slow-click-rest/dev2.py), [next dive](slow-click-rest/dev3.py), [power](slow-click-rest/power.py); after review, post hoc: [gaps in the development data, power, sonar](slow-click-rest/after.py)
+
+Same inputs as [T-2258](#t-2258--after-a-slow-click-on-the-way-up-a-male-sperm-whale-seldom-hunts-again-in-that-dive), all checksums as in [its list](slow-click-hunt-over/inputs.sha256) (rechecked: identical, including the poppler page files), and its readers unchanged. Python 3.13 with NumPy, pandas and rdata, poppler 26.04.0. Put `appB.pdf`, `thesis.pdf`, `Manuscript_mtab_etab.Rd` and `2019.Rdata` in `$D`, outside the repository, and make `p106.svg` and `pages/N.svg` as T-2258 says.
+
+```sh
+E=experiments/slow-click-rest; set -- $D/pages $D/Manuscript_mtab_etab.Rd $D/2019.Rdata
+python3 -I $E/dev.py "$@" > $E/dev.txt; python3 -I $E/dev2.py "$@" > $E/dev2.txt
+python3 -I $E/dev3.py "$@" > $E/dev3.txt; python3 -I $E/power.py "$@" > $E/power.txt
+python3 -I $E/score.py blind "$@" $D/p106.svg > $E/blind.txt
+python3 -I $E/score.py score "$@" $D/p106.svg > $E/score.txt
+python3 -I $E/export.py "$@" $D/p106.svg $D/slow_times.json
+python3 -I $E/recount.py $D/Manuscript_mtab_etab.Rd $D/2019.Rdata $D/slow_times.json > $E/recount.txt
+python3 -I $E/recount.py $D/Manuscript_mtab_etab.Rd $D/2019.Rdata $D/slow_times.json --roll > $E/recount-roll.txt   # added after review
+python3 -I $E/after.py "$@" $D/p106.svg > $E/after.txt   # added after review
+```
+
+A few minutes in all, fixed seeds, no manual step. Expect [5 whales, 32 marked and 60 unmarked dives, mean +0.290, 4 to 1, sign test .1250, roll .2615, NOT HELD](slow-click-rest/score.txt), and the same mean, whales and sign test from the [second program](slow-click-rest/recount.txt). `power.txt` prints "roll+loo" without the sign test; the share that meets every condition is in part 4 of [after.txt](slow-click-rest/after.txt).
+
 ## Caller-own-climb
 
 [Change of vertical speed after one's own coda](../theories/failed/caller-own-climb.md) asks whether the tag wearer's own coda in the past 5 s, at 20 m or deeper, forecasts the change of its vertical velocity over the next 30 s beyond its own depth, vertical motion, posture, time since the surface and calling. [Plan](caller-own-climb/plan.md) committed first, [development choice](caller-own-climb/dev-note.md) committed before the later dates were loaded. The later dates are the reused dates of [Which recordings count](#which-recordings-count) plus 2016-04-12. It reads [S19A](../SOURCES.md#s19a-retagged-deployment) `retag.csv` and 22 [S06](../SOURCES.md#s06-depth-and-posture) v2 prh files (SHA-256 pinned in the script) through [tools/s06.py](../tools/s06.md) with its default repairs. `D` holds `S01/retag.csv` and `S06/`.
