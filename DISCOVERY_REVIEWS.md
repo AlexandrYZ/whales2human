@@ -2786,6 +2786,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1195](https://github.com/DenisSergeevitch/whales2human/pull/1195). No discovery changed. [T-1195](theories/current/individual-repeat.md) The personal advantage was fragile.*
 
+2026-12-26 · @alitsvin · [#3292](https://github.com/DenisSergeevitch/whales2human/pull/3292) · No discovery changed. [T-2163 · Spectral splits of long groups](theories/current/id-blindpartition.md#spectral-splits-of-long-groups) · On the same 925 test rows as [#3276](https://github.com/DenisSergeevitch/whales2human/pull/3276), one spectral split per eligible gap group raised exact recovery from 444 to 614. The 999 shuffled assignments recovered at most 452. Across 847 distinct rows the count rose from 412 to 567. The input supplied marked clicks. No independent caller labels or new days were tested.
+
 *Reviewed 2026-12-23 in [#2163](https://github.com/DenisSergeevitch/whales2human/pull/2163). No discovery changed. [T-2163](theories/current/id-blindpartition.md) Every example still supplied two tracks and isolated annotations.*
 
 *Reviewed 2026-12-22 in [#1399](https://github.com/DenisSergeevitch/whales2human/pull/1399). No discovery changed. [T-1399](theories/current/id-pulse.md) Exploratory only. Pulse spacing contributed to the catalogue labels.*
