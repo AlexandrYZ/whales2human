@@ -341,7 +341,7 @@ def summarize(issued, scored, metrics, forecasts):
         wins = sum(abs(row["y"] - y) < abs(row["y"] - x) for row, x, y in zip(scored, base, fresh))
         ties = sum(abs(row["y"] - y) == abs(row["y"] - x) for row, x, y in zip(scored, base, fresh))
         summary.update(different=len(different), different_groups=len({r["group"] for r in different}),
-                       wins=wins, ties=ties, losses=len(scored)-wins-ties)
+                       wins=int(wins), ties=int(ties), losses=len(scored)-int(wins)-int(ties))
     return summary
 
 
