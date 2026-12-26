@@ -75,6 +75,7 @@ Whatever comes out is published.
 
 The text above is as it was before the score.
 
-- **The numbers of the model** in "Deep water" came from the first 48 days that had been fetched. With all 133 days of whales the flow at 500 m is 0.22 m/s, its agreement with A6 is 0.46, and that of the model with A6 at 200 m is 0.74 ([output](sources-after.txt)).
+- **The numbers of the model** in "Deep water" came from the first 48 days that had been fetched, some of them without whales. With exactly the 133 days of whales, as `fetch.py model` gets them, the flow at 500 m is 0.22 m/s, its agreement with A6 is 0.46, and that of the model with A6 at 200 m is 0.78 ([output](sources-after.txt)). The first version of this note said 0.74, because 38 days without a counted whale were still in my table. Scores and made-up whales read only the hours of whales and did not change.
 - **Water of the model at 500 m as the mover** was tried only after the score ([output](worlds-after.txt)). The planned score would seldom see it.
+- **Where the made whales of A5OE stood in time:** the plan does not say it. This mooring has no hour in common with the whales, so each encounter was moved as a whole to a random hour when both moorings measured, and its later hours were counted modulo 240.
 - **The limits lie around 0,** but the usual flow alone gives these whales −0.15. The writer of the [second program](recount.py) found this.

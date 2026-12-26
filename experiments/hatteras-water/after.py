@@ -10,6 +10,10 @@ series = W["a6_mean"]
 U, z = D.of(series), D.z
 p = D.across(U)
 
+v = np.array(list(series.values()))
+half = [np.mean((x * np.exp(-0.25j * np.pi)).real > 0) for x in (v, U)]
+print(f"The usual water at A6, 40 to 230 m: mean {v.mean().real:+.2f} m/s east and {v.mean().imag:+.2f} north, towards the north-eastern half of the compass in {half[0]:.0%} of all hours and at {half[1]:.0%} of the whales")
+
 print("How often do whales score this low with the water of another time?")
 v, x = w.value(D, z, U), w.strangers(D, z, series, rng)
 print(f"    {v:+.3f}: {(x <= v).mean():.1%} of {len(x)} shifts are as low or lower, {(x >= v).mean():.1%} as high or higher")

@@ -3,15 +3,20 @@
     python3 fetch.py mooring adcp.zip            A6 and A5OE of PEACH (doi:10.5281/zenodo.6383219) -> mooring.csv.gz
     python3 fetch.py radar                       MARACOOS 5 MHz surface currents, Rutgers ERDDAP     -> radar.csv.gz
     python3 fetch.py model WORK                  Doppio reanalysis, Rutgers THREDDS                   -> WORK/model.csv (not in the repository: no licence stated)
+    python3 fetch.py bottom P6.mat P5.mat        mean speed near the bottom (doi:10.5281/zenodo.4793504), printed only
 
+A table that is there already is never replaced. Each table must have the SHA-256 below, or nothing is written.
 Velocities in cm/s, to true east and true north. Needs numpy, scipy (mooring) and netCDF4 (radar, model)."""
 import concurrent.futures
 import csv
 import datetime
 import gzip
 import hashlib
+import http.client
 import io
+import os
 import sys
+import tempfile
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -20,6 +25,10 @@ import numpy as np
 
 HERE, EPOCH = Path(__file__).resolve().parent, datetime.datetime(1970, 1, 1)
 SHA_ADCP = "md5:b9bf8d74a8f180b4f6776a4287326994"
+MD5_BOTTOM = {"P5": "d70d3410794a43a0c3fa137bfedc75a6", "P6": "4680fc1e822dab5e2eb7785af6f14dea"}
+SHA_TEXT = {"mooring.csv.gz": "4418ff9a1ead76d5fdae44d3dd71162278e1f01fc2351ea60afb40039407cb78",
+            "radar.csv.gz": "7d6cd3f868395a43e17833dfe6e815eda1b4def403a25743c20d67812d345946",
+            "model.csv": "896bf46773599c8785f55c54b734a0fce2d4ad6b6c030c0472692c2b555f1e02"}
 FIRST, LAST = datetime.datetime(2017, 4, 22, 13), datetime.datetime(2020, 12, 31, 23)
 RADAR = "https://hfr.marine.rutgers.edu/erddap/griddap/5MHz_6km_realtime-agg_archive_v00.nc?{}"
 CELL = "[({}T00:00:00Z):1:({}T23:00:00Z)][(35.2):1:(35.2)][(-75.02):1:(-75.02)]"
@@ -43,9 +52,29 @@ def write(path, names, columns):
             v = c.get(t, np.nan)
             row += [f"{100 * v.real:.0f}", f"{100 * v.imag:.0f}"] if np.isfinite(v) else ["", ""]
         out.writerow(row)
-    raw = text.getvalue().encode()
-    path.write_bytes(gzip.compress(raw, 9, mtime=0) if path.suffix == ".gz" else raw)
-    print(path.name, len(keys), "hours, SHA-256 of the text", hashlib.sha256(raw).hexdigest())
+    save(path, text.getvalue().encode())
+    print(path.name, len(keys), "hours")
+
+
+def save(path, raw):
+    """raw: the text of a table. Written beside its place first, then linked there, which fails if a table is there"""
+    got, expected = hashlib.sha256(raw).hexdigest(), SHA_TEXT[path.name]
+    if got != expected:
+        sys.exit(f"{path.name}: SHA-256 of the text is {got}, expected {expected}. The source has changed or the download is not whole. Nothing written")
+    with tempfile.TemporaryDirectory(dir=path.parent, prefix=".fetch-") as private:
+        new = Path(private) / path.name
+        new.write_bytes(gzip.compress(raw, 9, mtime=0) if path.suffix == ".gz" else raw)
+        try:
+            os.link(new, path)
+        except FileExistsError:
+            try:
+                old = path.read_bytes()
+                same = (gzip.decompress(old) if path.suffix == ".gz" else old) == raw
+            except (OSError, EOFError):
+                same = False
+            if not same:
+                sys.exit(f"{path.name} is there already and differs. Left as it is")
+            print(path.name, "is there already and is the same. Left as it is")
 
 
 def mooring(archive):
@@ -75,25 +104,27 @@ def mooring(archive):
 
 
 def radar_month(month):
-    import netCDF4
     y, m = month
     last = (datetime.date(y + m // 12, m % 12 + 1, 1) - datetime.timedelta(1)).isoformat()
     cell = CELL.format(f"{y}-{m:02d}-01", last)
     for attempt in range(4):
         try:
-            data = urllib.request.urlopen(RADAR.format(f"u{cell},v{cell}").replace("[", "%5B").replace("]", "%5D"), timeout=120).read()
-            d = netCDF4.Dataset("x", memory=data)
-            u, v = (np.ma.filled(d[k][:].astype(float), np.nan).ravel() / 100 for k in ("u", "v"))
-            return dict(zip(np.round(np.asarray(d["time"][:]) / 3600).astype(int).tolist(), u + 1j * v))
-        except OSError as error:
+            return urllib.request.urlopen(RADAR.format(f"u{cell},v{cell}").replace("[", "%5B").replace("]", "%5D"), timeout=120).read()
+        except (OSError, http.client.HTTPException) as error:
             print(month, "attempt", attempt + 1, error)
     sys.exit(f"{month}: no answer")
 
 
 def radar():
+    import netCDF4
     months = [(y, m) for y in range(2017, 2021) for m in range(1, 13) if (y, m) >= (2017, 4)]
     with concurrent.futures.ThreadPoolExecutor(2) as pool:
-        series = {t: v for part in pool.map(radar_month, months) for t, v in part.items()}
+        parts = list(pool.map(radar_month, months))
+    series = {}
+    for data in parts:
+        d = netCDF4.Dataset("month.nc", memory=data)
+        u, v = (np.ma.filled(d[k][:].astype(float), np.nan).ravel() / 100 for k in ("u", "v"))
+        series.update(zip(np.round(np.asarray(d["time"][:]) / 3600).astype(int).tolist(), u + 1j * v))
     write(HERE / "radar.csv.gz", ["radar"], [series])
 
 
@@ -116,11 +147,23 @@ def model_day(day):
 
 def model(work):
     from water import whales
+    Path(work).mkdir(parents=True, exist_ok=True)
     days = sorted({x["rec"][:8] for x in whales()})
     with concurrent.futures.ProcessPoolExecutor(3) as pool:
         parts = list(pool.map(model_day, days))
     write(Path(work) / "model.csv", [f"model_{x}" for x in LEVELS], [{t: v for p in parts for t, v in p[n].items()} for n in range(len(LEVELS))])
 
 
+def bottom(*files):
+    import scipy.io
+    for path in map(Path, files):
+        if hashlib.md5(path.read_bytes()).hexdigest() != MD5_BOTTOM.get(path.stem):
+            sys.exit(f"{path.name}: not the file of the record")
+        m = scipy.io.loadmat(path, squeeze_me=True, struct_as_record=False)[path.stem]
+        speed = np.hypot(m.u, m.v)
+        speed = speed[np.isfinite(speed) & (speed < 500)]
+        print(f"{path.stem}: {len(speed)} hours, mean speed {speed.mean() / 100:.3f} m/s")
+
+
 if __name__ == "__main__":
-    {"mooring": mooring, "radar": radar, "model": model}[sys.argv[1]](*sys.argv[2:])
+    {"mooring": mooring, "radar": radar, "model": model, "bottom": bottom}[sys.argv[1]](*sys.argv[2:])

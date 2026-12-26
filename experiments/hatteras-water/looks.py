@@ -15,9 +15,8 @@ def looks(D, W, rng):
             w.show(name, w.score(D, z, U, rng))
 
     print("Other water")
-    for k in ("a6_50", "a6_200", "radar", "model_200", "model_500", "model_800"):
-        if k in W:
-            line(k, D, D.z, D.of(W[k]))
+    for k in ("a6_50", "a6_200", "radar"):
+        line(k, D, D.z, D.of(W[k]))
     print("Water of hours before (-) and after (+)")
     for d in (-48, -24, -12, -6, -3, 3, 6, 12, 24, 48):
         line(f"{d:+d} h", D, D.z, D.of(main, d))
@@ -52,3 +51,7 @@ def looks(D, W, rng):
     lo, hi = np.percentile((q @ t) / (q @ a), [2.5, 97.5])
     v, f = t.sum() / a.sum(), w.widening(a)
     print(f"    {v:+.3f} ({v - f * (v - lo):+.3f} to {v + f * (hi - v):+.3f})")
+    if "model_200" in W:
+        print("Water of the model, last so that the draws above are the same without it")
+        for k in ("model_200", "model_500", "model_800"):
+            line(k, D, D.z, D.of(W[k]))

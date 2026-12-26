@@ -13023,16 +13023,18 @@ S. Haines, H. Seim, M. Muglia, G. Gawarkiewicz and D. Savidge (2022), *Processed
 
 - File `adcp.zip`, 324,280,436 bytes, MD5 `b9bf8d74a8f180b4f6776a4287326994`, equal to the one that Zenodo publishes.
 - Used: hourly east and north velocity of the moorings A6 (34.942 N, 75.308 W, 236 m, April 2017 to June 2021) and A5OE (35.12 to 35.14 N, 75.09 to 75.11 W, 236 to 283 m, until July 2017). Ours: the mean of 40 to 230 m, the choice of depths, hours from 22 April 2017 to 31 December 2020, rounding to 1 cm/s. [Our table](experiments/hatteras-water/mooring.csv.gz) has changed the data in these ways.
-- Read beside it, no value kept: near-bottom currents at 1,275 and 1,798 m, M. Andres (2021), *PEACH CPIES processed datasets*, [doi:10.5281/zenodo.4793504](https://doi.org/10.5281/zenodo.4793504), CC BY 4.0, and its [report](https://doi.org/10.5281/zenodo.4793402) for places and depths.
+- Columns of our table, 32,387 rows: `hour` (UTC, `2017-04-22T13`), then pairs `_east` and `_north`, velocity towards true east and true north in whole cm/s, empty where nothing was measured. `a6_mean`: mean of 40 to 230 m at A6, if more than half of these depths were measured. `a6_50`, `a6_200`, `a5oe_50`, `a5oe_200`: the level nearest to 50 or 200 m at A6 and A5OE. SHA-256 of the text `4418ff9a1ead76d5fdae44d3dd71162278e1f01fc2351ea60afb40039407cb78`.
+- Read beside it, only two [mean speeds](experiments/hatteras-water/bottom.txt) kept: near-bottom currents at 1,275 and 1,798 m (`P6.mat`, `P5.mat`, MD5 in [`fetch.py`](experiments/hatteras-water/fetch.py)), M. Andres (2021), *PEACH CPIES processed datasets*, [doi:10.5281/zenodo.4793504](https://doi.org/10.5281/zenodo.4793504), CC BY 4.0, and its [report](https://doi.org/10.5281/zenodo.4793402) for places and depths.
 
 ## S3657B MARACOOS surface currents
 
 Michael Smith and colleagues, Center for Ocean Observing Leadership, Rutgers University, *Surface Currents - MARACOOS - 5MHz - Archived (Jan 1 2006 - May 2 2023)*, [Rutgers ERDDAP](https://hfr.marine.rutgers.edu/erddap/griddap/5MHz_6km_realtime-agg_archive_v00.html). Terms on the page: "The data may be used and redistributed for free but is not intended for legal use, since it may contain inaccuracies." Accessed 27 December 2026.
 
-- Used: hourly east and north velocity of the one 6 km cell nearest to the recorder at Cape Hatteras, April 2017 to December 2020, rounded to 1 cm/s ([our table](experiments/hatteras-water/radar.csv.gz)). The server gives no checksums.
+- Used: hourly east and north velocity of the one 6 km cell nearest to the recorder at Cape Hatteras, April 2017 to December 2020, rounded to 1 cm/s ([our table](experiments/hatteras-water/radar.csv.gz)).
+- Columns of our table, 27,460 rows: `hour` (UTC), `radar_east` and `radar_north`, surface velocity towards true east and true north in whole cm/s. Hours without a value have no row. The server gives no checksums, so [`fetch.py`](experiments/hatteras-water/fetch.py) compares the SHA-256 of our text, `7d6cd3f868395a43e17833dfe6e815eda1b4def403a25743c20d67812d345946`, and writes nothing if it differs.
 
 ## S3657C Doppio ocean model
 
 Ocean Modeling Group, Rutgers University, *DopAnV3R3-ini2007 - ROMS DOPPIO 7km reanalysis (assimilative), 2007-2024*, [Rutgers THREDDS](https://tds.marine.rutgers.edu/thredds/dodsC/roms/doppio/DopAnV3R3-ini2007_da/his.html). No licence stated there, so we link it and include no values. Accessed 27 December 2026.
 
-- Used: hourly velocity at one cell 5 km from the recorder (907 m deep), at 200, 500 and 800 m, on the days with whales, turned from the axes of the grid to true east and north. It takes in satellite, glider and radar measurements, so it is not independent of S3657B. A model is not a measurement.
+- Used: hourly velocity at one cell 5 km from the recorder (907 m deep), at 200, 500 and 800 m, on the 133 days with whales, turned from the axes of the grid to true east and north. It takes in satellite, glider and radar measurements, so it is not independent of S3657B. A model is not a measurement. [`fetch.py`](experiments/hatteras-water/fetch.py) names the SHA-256 of the table that we scored.
