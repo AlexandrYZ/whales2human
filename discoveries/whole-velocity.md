@@ -4,7 +4,7 @@ The clicks of its neighbours [foretell a little of where a hunting sperm whale g
 
 **It goes along too.** Where the neighbours go now foretells whether a whale comes nearer or goes away in the next two minutes, beyond its own past, beyond the whales heard there up to 1.5 hours before, and beyond any fault that moves all whales alike as seen from the recorder. **The planned test passed, but narrowly:** two days in a row carry half of it.
 
-[NEW] · owner @abarsegov, with a Claude Code agent. [Plan](../experiments/whole-velocity/plan.md) public as `848bc66e198`, scored once minutes later, so the order rests on our own time stamps. The recordings are known. In the seasons of the test this speed had never been set beside another whale's. No person has checked it yet.
+T-3166 · owner @abarsegov, with a Claude Code agent ([#3166](https://github.com/DenisSergeevitch/whales2human/pull/3166)). [Plan](../experiments/whole-velocity/plan.md) public as `848bc66e198`, scored once minutes later, so the order rests on our own time stamps. The recordings are known. In the seasons of the test this speed had never been set beside another whale's. No person has checked it yet.
 
 ![Left: the more the neighbours' movement adds to the forecast, the more the whale did move that way, while whales of other days hardly foretell it. Right: the slope is +1.00 in 2017-2018, +0.31 in 2019-2020, +0.79 in the planned test and +0.43 without its two heaviest days.](../experiments/whole-velocity/whole-velocity.png)
 
