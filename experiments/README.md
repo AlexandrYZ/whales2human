@@ -59564,3 +59564,14 @@ python3 -I experiments/near-collision-cross-ocean/make_report.py \
 
 Both `score.py` and the independent `check.py` (zero imports from `score.py`) use Python standard library only and verify all three pinned SHA-256 checksums before parsing. Expect `VERDICT: REPLICATED_WITH_RESIDUAL (2/3 base replications)` and `CHECK PASS`. Fixed seed `20261225`, 999 permutations, no manual steps.
 
+## T-3214 · Pressure interruption and recovery during descent
+
+[Report](../theories/current/descent-pause-resumption.md) · [Plan](recheck-descent-pause-resumption/plan.md)
+
+Pass the pinned S19A table and directory of 12 S06 v2 files. Expect 13 nominal pairs, six common placebo pairs and 0 versus 0 joint slowing-and-recovery events.
+
+```sh
+python -I -B experiments/recheck-descent-pause-resumption/score.py /path/to/retag.csv /path/to/S06
+python -I -B experiments/recheck-descent-pause-resumption/check.py /path/to/retag.csv /path/to/S06
+```
+
