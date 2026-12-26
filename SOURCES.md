@@ -3042,6 +3042,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-25 | @lebedevilya · [#3179](https://github.com/DenisSergeevitch/whales2human/pull/3179) | [Check nested experiment script paths](tools/replay-checks.md) | Extended script-path regex in [check_replays.py](tools/check_replays.py) to validate nested subdirectory scripts under `experiments/`, added unit tests in [test_replays.py](tools/test_replays.py), and documented the coverage in [replay-checks.md](tools/replay-checks.md). No new data or external material. |
 | 2026-12-25 | @lebedevilya · [#3180](https://github.com/DenisSergeevitch/whales2human/pull/3180) | [prior_work_scan `--root` path resolution](tools/prior_work_scan.py) | Tooling bugfix in `tools/prior_work_scan.py` and out-of-tree CLI unit tests in `tools/test_prior_work_scan.py`. No new data or external material. |
 | 2026-12-25 | @lebedevilya · [#3181](https://github.com/DenisSergeevitch/whales2human/pull/3181) | [Opening-tempo to closing-gap scaling within identified whales and matched coda types](theories/current/opening-tempo-within-whale.md) | Reuse Assayag et al. & DSWP [S19A](#s19a-retagged-deployment) (`dswp-2014-2016-retagged-maor-2025.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`; `Focal == 1`, `IDN > 0`, Hebrew-month dates normalized, tag-day `Tag[:-1]` cross-tag `<= 2 ms` dedup) and Sharma et al. & DSWP [S01](#s01-dominica-dialogues) (`DominicaCodas.csv`, SHA-256 `53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45`; `/`→`-` date normalization, `*-NOISE` excluded). Both files verified by SHA-256 outside Git; aggregate LODO, bootstrap, shuffle-null, and per-cell summary metrics only, no source rows redistributed. |
+| 2026-12-25 | @lebedevilya · [#3183](https://github.com/DenisSergeevitch/whales2human/pull/3183) | [T-3183 · Cross-ocean near-collision replication (T-2020)](theories/current/near-collision-cross-ocean.md) | Reuse [S782M](#s782m-mediterranean-dialects) (`data_MedSpermWhales_AnalysedCodas.csv`, SHA-256 `67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71`), [S01](#s01-dominica-dialogues) (`DominicaCodas.csv`, SHA-256 `53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45`), and [S03](#s03-galapagos-codas) (`codasp.galapagos.20260423.csv`, SHA-256 `7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d`), all verified by `score.py` and `check.py` before parsing. Computed derived same-date `<= 2 ms` near-collision rates and 999 panel-wise date-label permutations; no raw rows, coordinates, or audio redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -8137,6 +8138,18 @@ assembly and model-based labels. OSF lists [CC BY-SA 4.0](https://creativecommon
 proportions by file after matching click counts. Same source ID as
 [#782](https://github.com/DenisSergeevitch/whales2human/pull/782).
 No raw rows or coordinates are distributed.
+
+**Known duplicate rows (`BAL`):** `data_MedSpermWhales_AnalysedCodas.csv`
+contains 19 exact-duplicate Balearic rows (same date, click count, and every
+ICI): codas `121–134` repeated as `135–148` on `2004-07-31` (14 rows,
+previously noted in [T-44](discoveries/balearic-pace.md) / [#44](https://github.com/DenisSergeevitch/whales2human/pull/44)
+and audited in [T-2244](experiments/discovery-numbers/README.md) / [#2244](https://github.com/DenisSergeevitch/whales2human/pull/2244)),
+plus 5 additional exact-interval Balearic pairs (`269/278` and `270/279` on
+`2004-08-01`; `947/1030`, `953/1034`, and `1006/1035` on `2005-07-19`), as
+well as 7 non-zero `<= 0.15 ms` pairs (including `3087–3089` / `3090–3092` on
+`2021-06-08`). Documented in [T-3183](theories/current/near-collision-cross-ocean.md)
+([#3183](https://github.com/DenisSergeevitch/whales2human/pull/3183)); future
+analyses of `S782M` should deduplicate exact-equal rows.
 
 [T-2168](theories/current/med-asymmetry.md) recounts the paper's one-way
 sharing of identity codas with linked social units counted once. Reuses the
