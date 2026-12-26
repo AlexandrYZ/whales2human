@@ -14,7 +14,7 @@ A call that told a listener "I am active" or "I am resting", the same way in dif
 - [T-1590](../current/surface-opening.md) (#1590, also @aklto) asked whether a fast opening in the top 10 m tells when the next dive starts. It could not be tested.
 - [T-2090](pacific-day-social-context.md) (#2090) set the diversity of coda types beside socialising by survey day off the Galápagos. Not supported. [T-1655](day-talk.md) (#1655) did so with the length, rhythm and vowel of a day's codas. Not shown.
 
-Open pull requests were searched in a list of 25 December 2026. None sets coda type beside the caller's activity.
+Open pull requests were searched in a list of 25 December 2026. None sets coda type beside the caller's activity near the surface. The nearest, [#3049](../current/dive-call-islands.md), has since been merged: on these tags the wearer was going down in 161 of 161 calls of one quick five-click shape, the calls that the shape was taken from. That is again the phase of the dive.
 
 ## What was done
 
