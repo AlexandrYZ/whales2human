@@ -375,6 +375,10 @@ deletion range −.008908 to .036294, ten reruns and
 `verdict inconclusive`. The two numbers per run are comparison
 count and accuracy gain, expressed as a fraction.
 
+## T-3298 · Do the two November exceptions survive a search for alternative arrivals?
+
+[Plan](ble-november-aliases/plan.md) · [Replay](ble-november-aliases/README.md) · [Result](../theories/current/ble-november-aliases.md)
+
 ## Ascent vs. descent transit click-pause asymmetry across seven regions (`S429C`)
 
 [T-2960 result](../theories/current/s429c-ascent-descent-pause-asymmetry.md) · [Frozen plan](s429c-ascent-descent-pause-asymmetry/plan.md)
