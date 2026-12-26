@@ -39636,6 +39636,48 @@ row numbers (header included), target and both predictions.
 Expect 181 primary cases, 72 for the two thresholds, 2,740
 agreeing calls and 14 successful checks.
 
+## Ten-minute coverage
+
+[T-1015](../theories/failed/ten-minute-coverage.md) · [script](ten_minutes.py) · standard library, Python 3.11 or later, tested on 3.14.6. Place both input files outside the checkout in `$D`.
+
+1. Save `clall.txt` unchanged from [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales).
+2. From [Ward et al., Table 1, E451](../SOURCES.md#s1015w-ten-minute-activity) transcribe the 31 rows in print order into `ward.tsv`. Copy only tag number, n periods and n vocal periods, separated by tabs, no header or total. Keep underscores and leave sw01_200 and sw01_204 without suffixes. The program checks the normalized tab-separated UTF-8 text with LF after every row (SHA-256 `9ae9a6c1c52178d37287df69b993cb51d508b63b5efb7d03f3e4c178ba88f7a4`) and the click-table digest. The paper's time and rounded fraction columns are unnecessary.
+
+**Finding the rows.** In the [article text linked in S180C](https://www.academia.edu/22760087/Passive_acoustic_density_estimation_of_sperm_whales_in_the_Tongue_of_the_Ocean_Bahamas)
+or [Tiago A. Marques’s coauthor copy](https://www.researchgate.net/publication/256706509_Passive_acoustic_density_estimation_of_sperm_whales_in_the_Tongue_of_the_Ocean_Bahamas), search the page for
+`sw03_165a`. Both showed the table in indexed text. Live access varies. See also the
+[coauthor’s table page](https://www.researchgate.net/figure/Summary-of-vocalization-data-from-DTags-placed-on-sperm-whales-used-in-deriving-estimate_tbl1_256706509). These are views of one paper.
+The checksum covers only the transcription, not the article.
+
+**Access update, 24 December.** The [full published article text on Academia](https://www.academia.edu/22760087/Passive_acoustic_density_estimation_of_sperm_whales_in_the_Tongue_of_the_Ocean_Bahamas) loads as a readable page in our check and includes Table 1, p. E451. Parsing all 31 tag/count triples gives the pinned SHA-256 above, including 82/50 for `sw03_165a` and table totals 930/620. This is a third-party hosted copy, not an institutional repository. The coauthor PDF and direct ResearchGate table can still return HTTP 403 from some networks; do not assume access or try to bypass restrictions.
+
+**Recount without a table download.** Run this with the verified click data alone.
+
+~~~sh
+python3 -IB experiments/coverage_gaps.py "$D/clall.txt"
+~~~
+
+[Measured differences](coverage_gaps.py) compare the zero-origin grid through each tag's last mark with Ward et al. For each stream the first difference is the number of bins through the last mark minus the published number available. The second is the number occupied on that grid minus the published number active. Positive length excess or a nonzero occupancy difference means failure at zero. The script checks that identity, reconciles the differences with the pinned comparison digest and recomputes all permitted placements. It prints one flag per rule per tag, then 23 / 11 / 1 / 0 tags on 22 / 11 / 1 / 0 dates. These are our measurements against the paper. They let readers check the calculation without independently authenticating our reading of the paper.
+
+**Optional alternative to step 2.** For a local check, copy the visible
+table text in row order from either article into `$D/ward.txt` as UTF-8
+plain text, keeping all columns from `sw01_200` through `sw03_207a`.
+The [offline reader](ward_table.py) extracts only the tag and the two
+integer counts. It checks the same hash before creating a new file.
+If the page changes the order of columns or rows, use step 2 instead.
+
+~~~sh
+python3 -I experiments/ward_table.py "$D/ward.txt" "$D/ward.tsv"
+~~~
+
+Run the original comparison with either transcription.
+
+~~~sh
+python3 -I experiments/ten_minutes.py "$D/clall.txt" "$D/ward.tsv"
+~~~
+
+Expect 620/930, 528,607 distinct tag-times and 23 / 11 / 1 / 0 incompatible tags. A dash on a sets line means no placement admits the original timestamps. Other entries list every attainable active count. The four summary columns indicate fixed zero, arbitrary starts, starts with edge allowances and the latter allowing one count of disagreement. For 165a, minimum inside 22 then buffered 795, minimum combined 89. Expect `multi-date conflict fail`.
+
 ## Gulf wear limits
 
 [T-1001](../theories/failed/gulf-wear-limits.md) · [script](wear_limits.py) · Python 3.14.6, standard library. Get [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt through the supplement, outside the checkout. The script checks SHA-256. Verify local starts and ends in [Madsen Table I](../SOURCES.md#s400m-air-gun-timing). Other constants are [secondary readings](../SOURCES.md#s180c-gulf-clocks) from #180. No image measurement required.

@@ -3541,6 +3541,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#1196](https://github.com/DenisSergeevitch/whales2human/pull/1196). No discovery changed. [T-1196](theories/current/coda-1196.md) The ordering of two reused pairs depends on the interval counted. [Varying delay](theories/current/coda-1196.md#two-exits-change-the-ordering) changes the ordering even at equal window length. No independent arrival was established. T-1120 remains inconclusive.
 
+*Reviewed 2026-12-24 in [#1015](https://github.com/DenisSergeevitch/whales2human/pull/1015). No discovery changed. [T-1015](theories/failed/ten-minute-coverage.md) found a residual activity count conflict on one date; the prediction required two. The full Table 1 text is readable on the linked Academia copy, and a fresh transcription of all 31 triples matches the pinned digest. Counts still cannot certify common coverage or silence.*
+
 *Reviewed 2026-12-21 in [#1001](https://github.com/DenisSergeevitch/whales2human/pull/1001). No discovery changed. [T-1001](theories/failed/gulf-wear-limits.md) rules out a combination of timing and coverage assumptions for one June record. It cannot establish which clock to use for a listener forecast.*
 
 2026-12-22 · @weals-theater · [#1142](https://github.com/DenisSergeevitch/whales2human/pull/1142). No discovery changed. [T-1142](theories/current/coda-1142.md) Survey composition can explain the result. Neither transmission nor listener behaviour was measured.
