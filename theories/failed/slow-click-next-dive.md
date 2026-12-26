@@ -1,4 +1,4 @@
-# T-NEW · After a slow click on the way up, a male hunts more on its next deep dive
+# T-3271 · After a slow click on the way up, a male hunts more on its next deep dive
 
 **The planned test failed. On six males off Andenes in 2005 and 2010, five could be scored. In four of them the next deep dive after a slow click on the climb had more feeding buzzes than a frozen forecast from the current dive expects. Without that forecast it was three of five. The whale with most of the cases went the other way both times. Whale sign test p .125, rolled marks p .26. Not held.** No progress check moves. The caller stage stays at level 1.
 
