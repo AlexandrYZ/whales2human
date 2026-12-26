@@ -20,9 +20,10 @@ from collections import Counter
 NUMBER = re.compile(r"(?<![\w.])[-+−]?(?:\d+(?:,\d{3})+(?:\.\d+)?|\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?(?![\w])")
 SIDE = r"(?:upper|lower|one[- ]sided|two[- ]sided|exact|sign|rotation|shift|shuffled?|permutation|left|right)"
 WORD = rf"(?:p|p[-_ ]?val(?:ue)?s?|p_[a-z_]+|[a-z_]+_p|{SIDE}[-_ ]tail|tail(?=\s*[=:]))"
-LABEL = re.compile(rf"(?i)(?:^|[^a-z_]){WORD}(?![a-z_])[^a-z0-9<≤>]{{0,6}}(?:[a-z][a-z-]*[^a-z0-9<≤>]{{0,3}}){{0,3}}[^a-z0-9<≤>]{{0,4}}$")
+LABEL = re.compile(rf"(?i)(?:^|[^a-z_])(?P<word>{WORD})(?![a-z_])[^a-z0-9<≤>]{{0,6}}(?:[a-z][a-z-]*[^a-z0-9<≤>]{{0,3}}){{0,3}}[^a-z0-9<≤>]{{0,4}}$")
 LIMIT = re.compile(r"(?i)\b(?:at most|below|under|above|floor|limit|level|needs?|or less|threshold|alpha)\b")
 COLUMN = re.compile(rf"(?i)^(?:{WORD}|.*\bp|p\b.{{0,20}}|perm(?:utation)?[ _]p.*|.*{SIDE}[-_ ]tail)$")
+SET = re.compile(r"(?:^|[^A-Za-z])P(?![A-Za-z]|[-_ ]?val)")          # a capital P alone is a model, a set or a chance on these pages
 ONE = r"([-+−]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)\s*(?:%|pp|s|ms|m|°|points?)?"
 BRACKET = re.compile(rf"[\[(]\s*{ONE}\s*(?:,|;|to|\.\.+|–|…|/|\s)\s*{ONE}\s*[\])]")
 SPOKEN = re.compile(rf"(?<![\w.]){ONE}\s+to\s+{ONE}(?!\w)")
@@ -43,6 +44,14 @@ def span(a, b, words):
     """Two ends as numbers, if they can be a range of a difference."""
     x, y = number(a), number(b)
     return None if None in (x, y) or x >= y or "." not in a + b and "e" not in a + b or LEFT.search(words) else (x, y)
+
+
+def labelled(before):
+    """Do these words in front of a number call it a p?"""
+    m = LABEL.search(before)
+    while m and m["word"] == "P":
+        m = LABEL.search(before, m.end("word"))
+    return bool(m)
 
 
 def cells(line):
@@ -69,7 +78,7 @@ def of_text(text):
         parts = cells(line) if head or "p" in line or "P" in line or "tail" in line else []
         if not head and not re.search(r"(?i)p|tail", line):
             continue
-        names = [k for k, c in enumerate(parts) if COLUMN.match(c) and not NUMBER.search(c)]
+        names = [k for k, c in enumerate(parts) if COLUMN.match(c) and not NUMBER.search(c) and not SET.search(c)]
         if names and sum(number(c) is not None for c in parts) == 0:
             head = len(parts), names
             continue
@@ -85,7 +94,7 @@ def of_text(text):
             before, end = line[max(end, m.start() - 60):m.start()], m.end()
             if len(before) == 60:
                 before = "x" + before
-            if any(a <= m.start() < b for a, b in spans) or re.search(r"(?i)p|tail", before) and LABEL.search(before) and not LIMIT.search(before[-24:]):
+            if any(a <= m.start() < b for a, b in spans) or re.search(r"(?i)p|tail", before) and labelled(before) and not LIMIT.search(before[-24:]):
                 v = number(m[0])
                 if v is not None and 0 <= v <= 1:
                     out[words, seen[words], f"p {k}"] = "p", v, shown(m.start(), m.end()), near, False
@@ -107,7 +116,7 @@ def of_table(text, tab):
     if len(rows) < 2 or any(number(c) is not None for c in rows[0]):
         return of_text(text)
     out, seen, head = {}, Counter(), rows[0]
-    columns, ends = [k for k, c in enumerate(head) if COLUMN.match(c)], [(head.index(a), head.index(b)) for a, b in pairs(head)]
+    columns, ends = [k for k, c in enumerate(head) if COLUMN.match(c) and not SET.search(c)], [(head.index(a), head.index(b)) for a, b in pairs(head) if not LEFT.search(a)]
     for r in rows[1:] if columns or ends else ():
         words, near = " ".join(c for c in r if number(c) is None)[:300], ",".join(r)[:600]
         seen[words] += 1
@@ -131,13 +140,13 @@ def of_json(data):
             near = json.dumps({k: v for k, v in x.items() if not isinstance(v, (dict, list))})[:600]
             stack += [(path + (str(k),), v, str(k), near) for k, v in x.items()]
             for a, b in pairs(list(x)):
-                if simple(x[a]) and simple(x[b]) and x[a] < x[b] and not LEFT.search(shown):
+                if simple(x[a]) and simple(x[b]) and x[a] < x[b] and not LEFT.search(f"{shown} {a}"):
                     out[path + (a, b), 1, "range"] = "range", (float(x[a]), float(x[b])), f"{shown} {a}={x[a]} {b}={x[b]}", near, x[a] < 0
         elif isinstance(x, list):
             if len(x) == 2 and all(map(simple, x)) and x[0] < x[1] and re.search(r"(?i)\bci|ci\b|_ci|interval|range|95|boot|bounds?$", name) and not LEFT.search(shown):
                 out[path, 1, "range"] = "range", (float(x[0]), float(x[1])), f"{shown}={x}", near, x[0] < 0
             stack += [(path + (k,), v, name, near) for k, v in enumerate(x)] if len(x) <= 5000 else []
-        elif COLUMN.match(name) and simple(x) and 0 <= x <= 1:
+        elif COLUMN.match(name) and not SET.search(name) and simple(x) and 0 <= x <= 1:
             out[path, 1, "p"] = "p", float(x), f"{shown}={x}", near, False
     return out, Counter(k[0] for k in out)
 
@@ -147,7 +156,7 @@ def of(files):
     each kind of line stands there."""
     out, often = {}, Counter()
     for name, text in files.items():
-        if text.startswith("sha256 "):
+        if text.startswith("sha256 ") or "\0" in text:              # too long to be kept, or a picture
             continue
         try:
             if name.endswith((".csv", ".tsv")):

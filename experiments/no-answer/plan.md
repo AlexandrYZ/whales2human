@@ -100,3 +100,8 @@ I expect more than one in ten commands about two whales to be flagged in `family
   - A moved row kept the `Name` of the tagged whale from its old recording, in 520 to 649 of the 3,933 rows of a `family` table and 1,852 to 2,118 of `all`. So a program that groups by whale could have put it into the wrong group.
   - The same question put to every column found two more: `Coda` kept its old number in about 970 rows of a table, and five codas on tag sw133b, which has no side marks, had got one.
   - No time, no whale and no row of S01 changed, so [bench.txt](bench.txt) and [shape.txt](shape.txt) stay as they were. shape.py now refuses a table in which a column says something else about a tag, recording, bout or whale than the published one. It refuses the first version of the tables and accepts the new one.
+- **26 December 2026, 20:50 UTC: three slips of the reader,** [values.py](values.py), found in what the commands print on the published tables. Still no result on a table without answers had been looked at.
+  - A capital P alone was taken for a p. In these outputs it names a model or a set, or it is a chance such as P(Y). I looked at every form in which it comes up, and none is a p.
+  - Columns such as `min_omit` and `max_omit` were taken for a range of a difference, against the rule above for what is left out.
+  - A few programs write a picture, and a p was read out of its bytes.
+  - This takes away 381 of 18,338 values in the runs so far and adds none. 34 commands have no value left.
