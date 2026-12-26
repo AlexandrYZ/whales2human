@@ -28475,6 +28475,10 @@ the bound before reading inputs. No manual selection.
 
 ## Expected returns and turning
 
+[T-642 recent-rate audit](return-rate/README.md) · [Plan](return-rate/plan.md)
+· [Result](../theories/current/expected-turn.md#does-the-current-mark-beat-the-recent-return-rate). Use the same ten files and retag.csv below.
+The independent check verifies all 906 slots and the mean shifted losses.
+
 [T-642 result and counterexamples](../theories/current/expected-turn.md) ·
 [Plan](expected-turn-plan.md) · [Decision log](expected-turn-checks.md) ·
 [Scorer](expected_turn.py) · [Independent check](expected_turn_check.py)
