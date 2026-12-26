@@ -37,10 +37,12 @@ each decision. No same-day grouping or query order enters the rule.
 Neither passed precision, recall or the new-type error requirement.
 Of 161 shape issues on returns, frequency alone issued on 160 and
 got 86 correct. For duration the control issued on 298 and got 139
-correct. A frequency tie abstains. The 33 first-ID queries came from
+correct. A frequency tie abstains. The 33 first-ID calls came from
 four catalogue labels across four dates. The 61 new-type calls came
-from six labels across eight dates. Many calls thus repeat the same
-arrival. Earlier records include otherwise ineligible rows for
+from six labels across eight dates, spanning 15 combinations of label,
+date and type. Shape misassigned at least one call in seven combinations.
+Of the 27 errors, 12 came from 5727's 19 calls of type 5R2 on February
+12, 2010. Earlier records include otherwise ineligible rows for
 determining whether a label appeared before. These are first labelled
 records in the unit, with no inference about arrival, learning or
 independently verified sources.
@@ -64,8 +66,8 @@ advantage depends on who appears and how dates are weighted.
 
 [Relative pace on other types](id-crosspace.md) flagged 13 of the 27
 false assignments to type newcomers. It also withheld 14 correct
-returns and six incorrect return choices. All 13 intercepted type
-arrivals came from two dates, with the correct alternative suggested
+returns and six incorrect return choices. All 13 intercepted
+errors came from two dates, with the correct alternative suggested
 only five times. None of the six first-ID errors was prevented.
 
 [Same-peer pace comparison](id-pacerevisit.md) found seven ID pairs

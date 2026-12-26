@@ -1210,7 +1210,7 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1446 · Selecting by competing pulse peaks](id-margin.md)
 
-[T-2333 · First appearances in a coda type and in the catalogue](id-fourblind.md)
+[T-2333 · Of 61 calls in 15 label–date–type groups, gap shape misassigned 27](id-fourblind.md)
 
 [T-1201 · Two known names across days](id-verification.md)
 
