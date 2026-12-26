@@ -5391,3 +5391,5 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-25 · [#2754](https://github.com/DenisSergeevitch/whales2human/pull/2754) · No discovery changed and the progress bar is unchanged. [Do singing fin whales time their notes to each other?](theories/failed/fin-duet.md): the planned test is undecided (the next note moves by up to 0.124 s, p .001, where 0.15 s was needed), and the cause of this small link is unknown. Another species, and nothing about sperm whales follows.
 
+
+2026-12-26 · @SeiOkami · [#3202](https://github.com/DenisSergeevitch/whales2human/pull/3202) · No discovery changed. [Pacific identity coda placement](theories/current/pacific-identity-placement.md) remained unresolved on 3,814 same-count pairs from spent dates. The catalogue's early edge had 28.66% own-clan identity marks against 27.04% at its late edge after weighting, with p .163 under the frozen year reversals. [Independent replay and evidence](experiments/recheck-pacific-identity-placement/results.json). No acoustic exchange boundary or listener was observed. The progress bar stays as it is.
