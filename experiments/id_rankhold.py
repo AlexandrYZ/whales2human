@@ -31,6 +31,33 @@ def boundary(x):
     return (mid(0,k)+mid(k,n))/2
 
 
+def score(bout,parity=None):
+    scored = []
+    for index,(row,test,original,n) in enumerate(models['evaluate'](bout,parity=parity)[1]):
+        prior = [r.values(parity) for r in bout if r.values(parity) is not None
+                 and models['earlier'](r.end,row.start)]
+        assert len(prior)==n
+        rec = dict(index=index,q=row.q)
+        for side,key in enumerate('ab'):
+            x = sorted(v[side] for v in prior)
+            cut = boundary(x)
+            rank = int(test[side]>cut)
+            margin = abs(test[side]-cut)
+            _,ranks,margins = models['predict'](original[side],test[side])
+            assert (rank,margin)==(ranks[0]-1,margins[0])
+            rec[key] = rank
+            rec[key+'margin'] = margin
+            stable = True
+            for k in (1,2):
+                for omit in combinations(range(n),k):
+                    threshold = boundary([v for j,v in enumerate(x) if j not in omit])
+                    if threshold is None or int(test[side]>threshold)!=rank:
+                        stable = False
+                rec[key+str(k)] = stable
+        scored.append(rec)
+    return scored
+
+
 def records(root,parity=None):
     root = Path(root).resolve()
     result = []
@@ -39,30 +66,7 @@ def records(root,parity=None):
         (d/'S19A').symlink_to(root/'S19A',target_is_directory=True)
         (d/'pairs.csv').symlink_to(root/'coda-pairs-62225543.csv')
         for _,bout in views['prepare'](d):
-            scored = []
-            for index,(row,test,original,n) in enumerate(models['evaluate'](bout,parity=parity)[1]):
-                prior = [r.values(parity) for r in bout if r.values(parity) is not None
-                         and models['earlier'](r.end,row.start)]
-                assert len(prior)==n
-                rec = dict(index=index,q=row.q)
-                for side,key in enumerate('ab'):
-                    x = sorted(v[side] for v in prior)
-                    cut = boundary(x)
-                    rank = int(test[side]>cut)
-                    margin = abs(test[side]-cut)
-                    _,ranks,margins = models['predict'](original[side],test[side])
-                    assert (rank,margin)==(ranks[0]-1,margins[0])
-                    rec[key] = rank
-                    rec[key+'margin'] = margin
-                    stable = True
-                    for k in (1,2):
-                        for omit in combinations(range(n),k):
-                            threshold = boundary([v for j,v in enumerate(x) if j not in omit])
-                            if threshold is None or int(test[side]>threshold)!=rank:
-                                stable = False
-                        rec[key+str(k)] = stable
-                scored.append(rec)
-            result.append(scored)
+            result.append(score(bout,parity))
     assert list(map(len,result))==[22,21 if parity is None else 18]
     return result
 
