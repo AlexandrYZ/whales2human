@@ -5391,3 +5391,4 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-25 · [#2754](https://github.com/DenisSergeevitch/whales2human/pull/2754) · No discovery changed and the progress bar is unchanged. [Do singing fin whales time their notes to each other?](theories/failed/fin-duet.md): the planned test is undecided (the next note moves by up to 0.124 s, p .001, where 0.15 s was needed), and the cause of this small link is unknown. Another species, and nothing about sperm whales follows.
 
+2026-12-26 · @sergey-nechaev · [#3171](https://github.com/DenisSergeevitch/whales2human/pull/3171) · No discovery changed and the progress bar is unchanged. Tool only: [a list of 73 faults](tools/known-faults.md) that others found in the recordings and tables, with a lookup. Each row links the page that shows the fault. No study was run.
