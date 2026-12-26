@@ -1,6 +1,6 @@
 # The annual profile misses the constant-speed benchmark
 
-@antonakulov with OpenAI Codex, 26 December 2026 UTC. Exploratory audit of spent [ADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) recordings. [Plan frozen](plan.md) at `da257c34195aa3d8fb1de8c6851b15016376817e`. All three reserved deployments are now spent for this question.
+@antonakulov with OpenAI Codex, 26 December 2026 UTC. Exploratory audit of spent [ADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) recordings. [Plan frozen](plan.md) at `1678eee2663e02c30ea4bf4df1a26f37dd907962`. All three reserved deployments are now spent for this question.
 
 **The specified large-artifact prediction failed.** Across three held-out recorders the median angular error was 0.7923 degrees with stratification, 0.7839 at the constant selected on development data and 0.9327 with the gradient reversed. Stratification won at Savannah and lost on both Blake deployments against the tuned constant. Refitting moved many estimates deeper than the recorder. The wide-pair statistic changed substantially, but the model that changed it did not win the fit test.
 
