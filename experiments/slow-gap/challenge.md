@@ -16,3 +16,9 @@ without deletions, by 40 bisections on [0,2.2] s. Keep the original result.
 For the 22 June example check the whole-run lag directly against every
 mark and record how the alternative B sector changes the outcome. Rebuild
 the qualifying histories from the Parquets independently.
+
+Second diagnostic, still exploratory. The stored float32 11.8, .40
+and .55 can sit just above the corresponding decimal cutoffs after
+conversion to Python float. Repeat the main scan with loud rounded
+to one decimal, alike and low to two before thresholding. Check if
+the unique issued date, target or error changes. Do not select by result.
