@@ -40,7 +40,9 @@ def inputs(folder):
     d = inflate(b"\0")
     assert d == inflate(b"\xff") and b"duration" in d[7606762:]
     assert struct.unpack_from(">II", d, 0) == (0x313, 17)
-    assert d[214308:214317] == b"sw05_196a"
+    for ind, tag in [(6, b"sw09_141a"), (29, b"sw19_241a"), (30, b"sw19_241b")]:
+        pos = 214308 + (ind - 1) * 17
+        assert d[pos : pos + 9] == tag
 
     def strings(pos):
         assert struct.unpack_from(">II", d, pos) == (16, 53567)
@@ -297,12 +299,21 @@ def audit(series, tracks, count, hits, controls, forced, distance):
         return v[1] + str(1 + left(series[v[1], "SC"], v[0]))
 
     emit = {v: emissions(tracks, v[0] / U, v[1], distance) for v in events}
+    # Connected components keep every coupled assignment together.
     links = defaultdict(set)
     conflicts = defaultdict(list)
     for i, v in enumerate(events):
         for u in events[:i]:
             for s in "ab":
-                if abs(emit[u][s] - emit[v][s]) < GAP:
+                # Two local starts can differ by exactly 2.2 s. Compare
+                # their integer clocks before converting to seconds.
+                if u[1] == v[1] == s:
+                    conflict = v[0] - u[0] < 2_200_000
+                else:
+                    gap = abs(emit[u][s] - emit[v][s])
+                    assert abs(gap - GAP) > 1e-9
+                    conflict = gap < GAP
+                if conflict:
                     conflicts[v].append((u, s))
                     links[u].add(v)
                     links[v].add(u)

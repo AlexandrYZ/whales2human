@@ -39,7 +39,6 @@ swaps = {
     "a184",
     "a186",
     "a188",
-    "a195",
     "a202",
     "a204",
 }
@@ -82,7 +81,7 @@ for s in "ab":
         assert abs(dist(point(s, lo), receiver) - 1500 * (r - lo)) < 1e-6
         times.append(lo)
     smallest = min(y - x for x, y in pairwise(sorted(times)))
-    assert smallest >= 2.2
+    assert round(smallest, 9) >= 2.2
     print(s, len(times), "minimum gap", round(smallest, 6))
 
 cases = hits = uses = 0
