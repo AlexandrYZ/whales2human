@@ -55535,6 +55535,19 @@ They take 4, 15, 5 and 35 seconds, 3 and about 10 minutes, and 15 seconds, and p
 
 Expect 21 trains, 96 pairs of intervals, r = +0.913, following +0.415 against +0.221 by chance (p 0.1137) and `VERDICT: NOT SHOWN`. `followup.py` and `review_check.py` give UNDECIDED once the odd interval of train 14 is repaired, and 16 of 18 trains of two animals where `score.py` prints 15 of 17.
 
+## Dolphin prefix bearing errors
+
+[T-2526](../theories/current/dolphin-bearing-turn-errors.md) · [Plan](recheck-dolphin-prefix-bearing-errors/plan.md) · [Analysis](recheck-dolphin-prefix-bearing-errors/README.md) · [#3985](https://github.com/DenisSergeevitch/whales2human/pull/3985)
+
+Use Python 3.10+ and the CC0 workbook named and hash-pinned in the [plan](recheck-dolphin-prefix-bearing-errors/plan.md). Run from the project root with `$DATA` set to its path.
+
+```sh
+python3 -I -X utf8 experiments/recheck-dolphin-prefix-bearing-errors/score.py "$DATA"
+python3 -I -X utf8 experiments/recheck-dolphin-prefix-bearing-errors/check.py "$DATA"
+```
+
+Both report inconclusive stability. To inspect the full case list, supply `--cases` with a path outside the repository. The full-panel gain reverses without RR.
+
 ## Dolphin pop completion order
 
 [T-2526 follow-up](../theories/current/dolphin-pop-tempo.md#can-we-tell-which-interval-ended-first) · [Plan](recheck-dolphin-pop-completion-order/plan.md) · [#3046](https://github.com/DenisSergeevitch/whales2human/pull/3046)
