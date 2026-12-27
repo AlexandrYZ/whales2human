@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-3788 · Can one faulty hydrophone explain two apparent trains?](one-bad-ear/README.md) · [First plan](one-bad-ear/plan.md) · [Result](../theories/failed/one-bad-ear.md). Recompute the best local pair and count how many receiver lists must be set aside with a limited emission budget.
+
 **T-3730 · [Which returns change the forecast?](return-reuse/README.md)** · [#3768](https://github.com/DenisSergeevitch/whales2human/pull/3768) · [Join and score](return-reuse/audit.py) · [Independent arithmetic](return-reuse/check.py) · [Recording index](return-reuse/views.md).
 
 [T-3757 · Short returns](short-path/README.md) · S04 audio and worksheets, delayed paths, matched substitutions and second-click errors.
@@ -20,6 +22,15 @@
 
 
 [T-3779 · One reply, two questions](one-response/README.md) · [Plan](one-response/plan.md) · [Joint signs](one-response/score.py). In the #3272 example, holding strict labels positive, any B and B first can each change sign after three loose validations. Reversing both together needs five. Run `python3 -I experiments/one-response/score.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"`.
+
+
+[T-3780 · Which depth belongs to this spacing?](spacing-depth/README.md) · [Plan](spacing-depth/plan.md) · [Checks](spacing-depth/result.txt). The pooled sign survives all reorderings of the 595 published pairs within files. Run `python3 -I experiments/spacing-depth/audit.py --links` to check individual joins.
+
+
+[T-3781 · Passing the same depth twice](../theories/failed/depth-return.md) · [Plan](depth-return/plan.md) · [By date](depth-return/daily.csv). Run `python3 -I experiments/depth-return/returns.py` from the root and [repeat separately](depth-return/check.py). The upward difference across 405 returns falls short of the planned threshold.
+
+
+[T-3784 · Could it be the same whale?](track-gap/README.md) · [Plan](track-gap/plan.md) · [Scores](track-gap/result.txt). From the repository root, `python3 -I experiments/track-gap/check.py --pairs` exports the distance margin for each of the 3,081 original pairs. [One path](track-gap/example.py) can fit both summaries of a pair at under 2.44 m/s. [Follow-up checks](track-gap/review.md#replay) reproduce the 518 links lost under a rule using end estimates and the 5.589% and 0.019% minima under disjoint removals.
 
 **T-3421 · Multi-site pilot-whale silence and spatial placebo (`S2760C`)** (`@kirill-developer`, [#3421](https://github.com/DenisSergeevitch/whales2human/pull/3421)) · [Result](../theories/failed/s2760c-multisite-pilot-silence.md) · [Frozen plan](s2760c-multisite-pilot-silence/plan.md) · [Checksums](s2760c-multisite-pilot-silence/inputs.sha256) · [Recount](s2760c-multisite-pilot-silence/results/recount.txt) · [Chart](s2760c-multisite-pilot-silence/pilot-silence-result.png). Instant offline recount & chart (`~3.6 MB` exported tables, zero downloads):
 
@@ -26151,6 +26162,20 @@ hash and take the distinct first six characters of nonempty REC
 values on AllCodas. Compare to S01 REC prefixes plus sw103a. This
 inventory supplies no model inputs.
 
+## T02 - Opening gap order and time to the next start
+
+[#3783](https://github.com/DenisSergeevitch/whales2human/pull/3783) - [Results](../theories/failed/next-marked-start.md) - [Plan](next-marked-start/plan.md).
+Use Python 3.12 and [the three pinned CSVs](count-roles/plan.md#inputs-and-split)
+under DATA. Expect 209 forecasts, 182 scored on seven dates and mean
+absolute errors of 2.630 s for aligned gaps, 2.389 s for timing and
+activity and 2.449 s for the training median. The review checks also
+refit on 148 and 181 cases under the two alternative readings.
+
+```sh
+python3 -I experiments/next-marked-start/run.py DATA --cases
+python3 -I experiments/next-marked-start/check.py DATA
+```
+
 ## Which gap came last?
 
 [T-545](../theories/failed/pause-direction.md) · [Plan](pause-direction-plan.md)
@@ -46199,6 +46224,26 @@ Omit --cases for summaries. Case gives mode, B, q in first-tag seconds, last B k
 
 [Method, inputs and commands](track-roles.md) · [Plan](track-plan.md) · [Retraining extension](track-refit-plan.md). On the original 100 ms grid, giving one complete track in each eligible section its own category leaves at least +.002916 nats per occupied cell for one change of penalty. Some refits permit losses under adverse evaluation choices.
 
+## Every microphone has two ears
+
+[Page](../discoveries/echo-ears.md) · [Plan](echo-ears/plan.md) · Output: [the practice](echo-ears/practice.txt), [the test and the rules](echo-ears/test.txt), [a second, very simple program](echo-ears/simple.txt), [all that we asked after the count](echo-ears/after.txt), [the shape of the echo](echo-ears/shape.txt) · Tables of the test: [every place of every way](echo-ears/places_test.csv), [the same with the lost second put back](echo-ears/places_filled.csv), [the published way as read off the figure](echo-ears/published.csv), [clicks and echoes that the microphones heard](echo-ears/arrivals_test.csv), [lines of echoes](echo-ears/lines_test.csv), [the mended numbers](echo-ears/numbers.csv) · Tables of 25 March: [the ways of four whales](echo-ears/ways.csv), [every line of echoes that is not the echo of a whale at its place](echo-ears/left.csv), [the tracker of T-1254](echo-ears/tracker.csv), [the five published tracks beside ours](echo-ears/beside.csv), [the whale that is not there](echo-ears/mixture.csv) · [How often the echo is seen](echo-ears/seen.csv) and [its curves](echo-ears/shape.csv) · [37 recordings with size and SHA-256](echo-ears/recordings.csv)
+
+**The counts need no sound,** only the tables here, Python 3.12, NumPy, SciPy and Numba, and Matplotlib for the pictures. All of it takes about fifteen minutes on four processor cores, the test alone one minute.
+
+```sh
+D=$(mktemp -d); mkdir "$D/adeon"; cp experiments/adeon/bahamas.py "$D/adeon"; cp -r experiments/echo-ears "$D"; cd "$D/echo-ears"          # a copy, because the programs write their tables beside themselves
+python3 count.py practice > "$D/practice.txt"; python3 count.py chance practice >> "$D/practice.txt"; python3 count.py halves >> "$D/practice.txt"
+python3 count.py test > "$D/test.txt"; python3 count.py chance test >> "$D/test.txt"
+python3 simple.py > "$D/simple.txt"
+for what in several teams cuts wide third tracker mixture motion "fewer ears" "fewer full" "fewer clean"; do printf '$ python3 after.py %s\n' "$what"; python3 after.py $what; echo; done > "$D/after.txt"
+python3 figure.py                                                               # test.png, whales.png, echo.png
+for f in practice test simple after; do cmp "$D/$f.txt" $f.txt && echo "$f.txt is the same"; done
+```
+
+Expect [test.txt](echo-ears/test.txt): rule 1 with 54 m and 91 of 100 moments, rule 2 with 1262 m, rule 3 with 21 m and rule 4 with 100 of 100, all "HELD". The part *teams* of [after.txt](echo-ears/after.txt) has the same rules with each of the four published ways alone, and with the marks of the first one as the plan words it. [after.txt](echo-ears/after.txt) has one more part at its end, the comparison with the five tables of the Toulon team (`python3 after.py tables FOLDER`). It needs their files, which may not be copied ([S185B](../SOURCES.md#s185b-bahamas-tracks)). We noted them to the metre in a browser.
+
+**From the sound:** the recordings lie in `gs://noaa-passive-bioacoustic/dclde/2005/dclde_2005/data`, names and SHA-256 in [recordings.csv](echo-ears/recordings.csv). `python3 count.py hear FOLDER practice`, then `python3 count.py learn` for the mended numbers, `python3 count.py hear FOLDER test`, `python3 after.py hear FOLDER` for 25 March (about a minute each), and `python3 shape.py FOLDER_30_MARCH FOLDER_25_MARCH > shape.txt` for the shape of the echo.
+
 ## Coda 1146
 
 [Acceleration magnitude error scaled by bank during turns](../theories/failed/coda-1146.md) · [Original plan](https://github.com/weals-theater/whales2human/blob/3698abc49995ec07dc6461f57cfb45b5fdf6ac79/experiments/bank-load-plan.md)
@@ -64201,6 +64246,8 @@ Expect 657 records, 144 already seen, 513 residual, 111 candidates and 37 strict
 
 ## Two codas at once on two tags
 
+[T-3479 · Pulse spacing versus timing on two overlapping rows](over-pulse/README.md) · [Plan](over-pulse/plan.md)
+
 [T-3479 · overlap-two-tags](../theories/current/overlap-two-tags.md) · [Plan](hear-overlap-crossview/plan.md). Python 3.13, NumPy, pandas. Save [S19A](../SOURCES.md#s19a-retagged-deployment) as `$D/S19A.csv` outside this checkout. The program checks its SHA-256 (`17b37605…9856`). No manual step.
 
 ```sh
@@ -64818,3 +64865,29 @@ and calculated the average absolute error as the larger of the distance
 to the midpoint and half the prediction spread. All ten numeric contrasts
 agreed within 1e−10 m on every row.
 
+
+## Interpolating four prior speeds
+
+[T-3785 plan](motion-support/plan.md) · [Report](../theories/failed/motion-support.md) · [Tables](motion-support/results/)
+
+Use Python 3.13, NumPy and SciPy. Set D to the external directory of
+[paired swing inputs](#paired-swing) with S19A CSV and six S06 v2
+prh10 MAT files for 078a/c, 090a/b and 091a/b. From the repository root
+use fresh sibling paths. The loaders verify code and table hashes.
+
+```sh
+git fetch https://github.com/loglapa/whales2human.git 82903f2430d199c79752d89995fdff2a50acb379 fbc7e35446eefda4749b030e1a9ef6f5bca12893 3cc1eb0aa27a06dcd48ad5d36e18a2ca3a6b6884 68b1b2a562dafff47cc44e65eba8400f7d283c33
+git worktree add --detach ../support-order 68b1b2a562dafff47cc44e65eba8400f7d283c33
+git worktree add --detach ../support-fit 82903f2430d199c79752d89995fdff2a50acb379
+git worktree add --detach ../support-motion fbc7e35446eefda4749b030e1a9ef6f5bca12893
+git worktree add --detach ../support-cue 3cc1eb0aa27a06dcd48ad5d36e18a2ca3a6b6884
+A=experiments/motion-support
+C=../support-cue/experiments/cue-split/run.py
+M=../support-motion/experiments/motion-donor/run.py
+B=../support-fit/experiments/paired_rowreset.py
+python3 -I "$A/run.py" ../support-order/experiments/donor-order/run.py "$C" "$M" "$B" "$D" ../support-output
+python3 -I "$A/test_support.py"
+diff -ru "$A/results" ../support-output
+```
+
+Expect four tests, printed post hoc checks by date and speed tolerance, support.csv and ten 2,000-row tables. Slacks are in m/s. Contributions in metres add to L from #3772. The omit columns remove one score only. See the report for the post-score check.
