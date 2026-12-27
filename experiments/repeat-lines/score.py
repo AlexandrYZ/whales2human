@@ -42,7 +42,7 @@ def row_info(src, group, start, record):
         if clock is None:
             return "clock"
         unit = (date(1970,1,1) + timedelta(days=clock//86400)).isoformat()
-        if src == "SRHGOM" and group[0].endswith("_s9") and unit >= "2020-04-02":
+        if src == "SRHGOM" and "_s9" in group[0] and unit >= "2020-04-02":
             return "S9"
         chunk = start//75 if src == "SPIPAN200" else None
         offset = clock-start
@@ -53,6 +53,8 @@ def row_info(src, group, start, record):
     n = int(count)
     if src == "S19A":
         gaps = [number(record.get(f"ICI{k}")) for k in range(1, n)]
+        if None in gaps:
+            return "incomplete"
     else:
         gaps = [number(s) for s in record["gaps"].split()]
         gaps = [v/1000 if v is not None else None for v in gaps]
@@ -64,7 +66,7 @@ def row_info(src, group, start, record):
     return unit, chunk, offset, marks
 
 
-def blocks(src, path):
+def blocks(src, path, excluded=()):
     if hashlib.sha256(path.read_bytes()).hexdigest() != FILES[src][1]:
         raise SystemExit(f"Wrong version for {src}")
     groups = defaultdict(list)
@@ -90,6 +92,8 @@ def blocks(src, path):
         previous = None
         for start, idx, record in sorted(items):
             result = "tie" if frequency[start] > 1 else row_info(src,key,start,record)
+            if idx in excluded:
+                result = "echo"
             if isinstance(result,str):
                 drops[result] += 1
                 previous = None
@@ -141,12 +145,14 @@ def screen(panel):
 
 def summarize(src, name, panel, show=False):
     counts = defaultdict(Counter)
+    digest = hashlib.sha256()
     example = None
     eps = TOL if name == "relaxed" else None
     for unit,part in panel:
         rows = [(x[0],x[-1],len(x)) for _,x in part]
         n = len(rows)
         k, j, a, b = solve(rows, eps)
+        digest.update(str(([idx for idx,_ in part], k, j, a, b)).encode("ascii"))
         counts[unit].update(rows=n, blocks=1, multi=int(k>1), peak=k, no_returns=j,
             links=n-k, charged=a, hit=int(a>0), gap=int(a>j-k), cut=j-k,
             spare_links=max(0,n-k-1), spare=b, spare_hit=int(b>0),
@@ -159,6 +165,7 @@ def summarize(src, name, panel, show=False):
         print(src,name,unit,c["rows"],c["blocks"],c["multi"],c["links"],c["charged"],
               c["spare_links"],c["spare"],c["spare_hit"])
     print(src,name,"TOTAL",dict(summary))
+    print(src,name,"signature",digest.hexdigest())
     for key in ("charged", "spare"):
         v = [c[key] for c in counts.values()]
         if v:

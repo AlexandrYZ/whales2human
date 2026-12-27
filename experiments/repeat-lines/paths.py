@@ -171,6 +171,10 @@ def tests():
                 rows.append((t+6,t+7,6))
         assert solve(rows) == (2,r+1,r-1,max(0,r-2))
     print("overlapping pairs: K=2 J=r+1 R(K)=r-1 for r=1..12")
+    for n in range(3,27):
+        rows = [(2*i,2*i+3,i%2) for i in range(n)]
+        assert solve(rows) == (2,3,n-2,0)
+    print("alternating chain: K=2 J=3 R(K)=n-2 for n=3..26")
 
 
 if __name__ == "__main__":
