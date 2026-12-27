@@ -5232,6 +5232,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2316 · A shorter exclusion loses marks under a fixed peak budget](id-guardcost.md)
 
+[T-3464 · Middle-click timing accepted 52 substitutes after 136 deletions](id-midordercheck.md)
+
 [T-2196 · Waiting for an eighth mark to check a partition](id-trackrepeat.md)
 
 [T-2201 · Disjoint alert review on the March tag recording](id-runtransfer.md)

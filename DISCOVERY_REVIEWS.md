@@ -2901,6 +2901,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-23 in [#2167](https://github.com/DenisSergeevitch/whales2human/pull/2167). No discovery changed. [T-2167](theories/failed/id-partitionrisk.md) Remote missed both the error and false split limits.*
 
+*Reviewed 2026-12-26 in [#3464](https://github.com/DenisSergeevitch/whales2human/pull/3464). No discovery changed. [T-3464](theories/failed/id-midordercheck.md) failed the comparison in both encounters. Stage 1 stays unchanged. These are reused annotation links with artificial deletions and no independent caller labels.*
+
 *Reviewed 2026-12-26 in [#3436](https://github.com/DenisSergeevitch/whales2human/pull/3436). Clean replay of #2316. No discovery changed. [T-2316](theories/failed/id-guardcost.md) Extra review helped on all panels without a quota. Only Remote passed with a tenth of seconds reviewed. No source identification.*
 
 2026-12-26 · @alitsvin · [#3428](https://github.com/DenisSergeevitch/whales2human/pull/3428) · No discovery changed. [T-2190](theories/current/id-intruder.md) and [T-2192](theories/failed/id-outsidemark.md) replace the replays from #2190 and #2192 without exporting worksheet times. A spectral match verified two of 23 correct singleton proposals. This does not identify a caller.
