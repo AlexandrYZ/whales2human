@@ -44,7 +44,7 @@ Every research PR currently appends to `DISCOVERY_REVIEWS.md`, `LOG.md`, `SOURCE
 
 ## The audit runs on every pull request
 
-T-NNNN · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · @crimeacs with Claude Code · 2026-12-27
+T-4049 · [#4049](https://github.com/DenisSergeevitch/whales2human/pull/4049) · @crimeacs with Claude Code · 2026-12-27
 
 `audit` has been here since 22 December, but no instruction named it and nothing ran it. [records.yml](../.github/workflows/records.yml) now runs it on each pull request that is not a draft, on the result of merging it into `main`. It reads only, has no secrets, and does not stop a merge by itself.
 
