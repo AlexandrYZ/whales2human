@@ -30,11 +30,19 @@ The two clocks use the same period and the same strength. Only their starting po
 
 **The choice of rival.** Restart beat Context by 0.040 bits on the later dates and on five of six dates. Reported alone, that looks like a reset. It loses to Own by 0.093 bits, and the gain comes from the 108 cases where the old and new beats nearly coincide. In the 26 cases that can tell them apart, it loses 0.025.
 
-**The exact timing of A's beat carried no signal.** Moving it between cases of the same excerpt and labels changed the later score by 0.002 bits, in favor of the shuffled version.
+**Aligning A's beat did not improve this forecast.** Moving it between cases of the same excerpt and labels changed the later score by 0.002 bits, in favor of the shuffled version.
 
 **A missed slot.** Restart is best in the 37 later returns after an unfilled slot. In 223 development returns it is worse than Own by 0.186 bits, and it lost to Own on six of seven dates. With non-overlapping windows 15 later cases remain and the order of the two clocks flips.
 
 **The opening of B's next coda.** Adding A's beat made the forecast of its first click gap 2.6% worse later and 1.3% worse in development. The plan required a 2% improvement.
+
+## What if B has no listed return?
+
+[@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/3432#issuecomment-8096799961) independently reproduced the four timing losses for development, later dates and May. Using local copies of all twelve May worksheets matching the duet hashes, they found 40 marked returns in 54 issues: Own 4.142851, Context 4.321863, Old 4.335001 and Restart 4.376338 bits. This checks the same data, not a new encounter.
+
+In a [separate extension](https://github.com/abarsegov/whales2human/blob/1997e128c756d3efee46bc41cd3c4dd37f686ff6/experiments/return-or-gap.md), they added a 33rd outcome: no marked return. Over all 164 later issues, Context saved 0.00130 bits per issue over Own on whether a return was marked but cost 0.10788 on timing. Joint loss rose by **0.10658 bits**. The small saving depended on excerpt coverage. A later mark cannot establish continuous observation.
+
+Their [training-only shuffle](https://github.com/abarsegov/whales2human/blob/224e894fe826a7c4f7b8a507f8d8200c63d4c851/experiments/partner-placebo.md) helps explain the conditional comparison. Adding A's previous timing to a model already using its focal flag and recent activity cost 0.12207 bits per later return. Even misaligned timing cost 0.09484 on average. Both changed roughly 14 of 40 neighbours. In May the misaligned version instead helped on average. These are @abarsegov's post hoc checks. They support choosing Own here, not a claim that A's timing is inherently misleading.
 
 ## Could another shape of the pull have worked?
 
@@ -70,9 +78,9 @@ python -I csv_only.py bound.py bounds.txt "$D"
 
 Expect 318 of 386, 23 of 29 and 46 of 62 lines identical. The rest are May, plus one summary line of `check.py`, which prints 24 certificates instead of 32 without May. The scripts stop on a wrong input digest.
 
-**May was not recomputed for this PR.** Its numbers come from the run of 22 December. The 12 worksheets sit on Google Drive, whose download host disallows automated access in `robots.txt`. To check May too, download them by hand from the [annotation folder](https://drive.google.com/drive/folders/18QCPA8cVxPD4j2qKmZoVAfSkJGHuSi5K) into `$D/may` under the names in [inputs.tsv](../duet/inputs.tsv). Then run each script directly, for example `python -I grid.py "$D" | diff -u results.txt -`.
+**We did not rerun May for submission.** Our numbers come from the run of 22 December. The [independent check](#what-if-b-has-no-listed-return) used local worksheets. The 12 worksheets sit on Google Drive, whose download host disallows automated access in `robots.txt`. To check May too, download them by hand from the [annotation folder](https://drive.google.com/drive/folders/18QCPA8cVxPD4j2qKmZoVAfSkJGHuSi5K) into `$D/may` under the names in [inputs.tsv](../duet/inputs.tsv). Then run each script directly, for example `python -I grid.py "$D" | diff -u results.txt -`.
 
-[check.py](check.py) rebuilds cases, forecasts, shuffles and the hindsight limit with separate code. The same agent wrote both versions. No other person has checked them.
+[check.py](check.py) rebuilds cases, forecasts, shuffles and the hindsight limit with separate code. The same agent wrote both versions. The independent timing check above does not verify the tuning bound.
 
 **Order of work.** The [plan](plan.md) was committed locally before the cases were built, and the [challenge](bound.md) after the first scores but before its own calculation. Nothing was public at the time, so this is not a public preregistration. On 26 December we renamed the folder, wrote this text and `csv_only.py`, and let `bound.py` skip the May panel when it is absent. Scoring rules did not change.
 
