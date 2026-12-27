@@ -8,7 +8,7 @@
 
 ## Plain-language summary
 
-Within foraging buzzes before the first active sonar in `S299R`, do longer buzzes systematically have higher dynamic body acceleration (`odba_rms`)? Across all depths (`P1`, `12` day-clusters, `15` whales, `1,074` buzzes), Spearman `rho(duration, odba_rms)` is positive (`+0.2137`, `10/12` pos, exact `p_day = 0.00488`), and `G2` (strictly before first `NS`: `+0.2399`, `p = 0.00391`), `G3` (linear-depth partial OLS: `+0.1769`, `p = 0.00830`), and `G4` (all `BP`: `+0.3101`, `p = 0.00244`) all pass `p < 0.01`. **However, restricting to deep foraging buzzes (`G1`, `depth_first >= 200 m`, `11` day-clusters, `13` whales, `809` buzzes) collapses the correlation to `+0.0841` (`7/11` pos, exact `p_day = 0.3447`, 95% CI `[-0.0597, +0.2483]`)**, failing the frozen `G1 < 0.01` gate (`NOT_SUPPORTED`). The overall correlation is therefore driven largely by shallow (`< 200 m`) buzzes rather than being a general deep-foraging chase-duration scaling law.
+Within foraging buzzes before the first active sonar in `S299R`, do longer buzzes systematically have higher dynamic body acceleration (`odba_rms`)? Across all depths (`P1`, `12` day-clusters, `15` whales, `1,074` buzzes), Spearman `rho(duration, odba_rms)` is positive (`+0.2137`, `10/12` pos, exact `p_day = 0.00488`), and `G2` (strictly before first `NS`: `+0.2399`, `p = 0.00391`), `G3` (linear-depth partial OLS: `+0.1769`, `p = 0.00830`), and `G4` (all `BP`: `+0.3101`, `p = 0.00244`) all pass `p < 0.01`. **However, restricting to deep foraging buzzes (`G1`, `depth_first >= 200 m`, `11` day-clusters, `13` whales, `809` buzzes) lowers the correlation to `+0.0841` (`7/11` pos, exact `p_day = 0.3447`, 95% CI `[-0.0597, +0.2483]`)**, failing the frozen `G1 < 0.01` gate (`NOT_SUPPORTED`). Because `P1` and `G1` use different whale panels (`15` vs. `13` whales) and removing shallow rows changes within-whale ranks — and in review `@DenisSergeevitch` noted that on the `7` whales with `>= 10` qualifying buzzes in each depth band, shallow is `+0.1051` vs. deep `+0.1386` — these tests cannot establish that the shallow association is stronger or drives the overall result; depth-regime dependence remains an open hypothesis.
 
 ## Observed results vs. pre-registered guards
 
@@ -23,7 +23,7 @@ Within foraging buzzes before the first active sonar in `S299R`, do longer buzze
 ## Strongest limitation & next decisive test
 
 - **Strongest limitation:** `S299R` has only `11` qualifying day-clusters (`13` whales) for deep buzzes (`>= 200 m`), and `odba_rms` is averaged over the whole buzz (so a brief high-acceleration capture spike at the end of a long buzz gets diluted differently from a continuous chase).
-- **Next decisive test:** Separate peak-instantaneous jerk/ODBA from buzz-mean ODBA in deep (`>= 200 m`) vs. shallow (`< 200 m`) buzzes on a larger multi-region DTAG dataset to test why shallow buzzes show a stronger duration–ODBA link than deep buzzes.
+- **Next decisive test:** Run a matched within-whale comparison (with uncertainty) of peak-instantaneous jerk/ODBA and buzz-mean ODBA across shallow (`< 200 m`) vs. deep (`>= 200 m`) buzzes on a larger multi-region DTAG dataset to test whether any depth-regime difference exists.
 
 ## Reproduction
 
