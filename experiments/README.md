@@ -63257,6 +63257,25 @@ python3 -I $E/climb_checks.py --data "$D" --out $E/climb_checks.txt --out134 $E/
 
 Expect 94 development and 42 held-out dives, cue `C2_pace` (+0.00012), held-out gain `+0.00110`, bootstrap `+0.00048 to +0.00157` and `VERDICT: HELD` in `result.txt`. In `climb_checks.txt` expect 77.8% of the held-out event rows already climbing, 90.8% of the gain from rows already climbing, `+0.00001` on rows not yet climbing, and `VERDICT: NOT HELD (inconclusive)` with the tag put back. `robust.py` takes several minutes, the others under a minute each. No manual step. The held-out dates are reused (see [Which recordings count](#which-recordings-count)).
 
+## Water at Cape Hatteras
+
+[Page](../theories/current/hatteras-water.md) · [plan](hatteras-water/plan.md). Whether the current makes the shared course of hunting whales. From tables, no sound, Python 3.11 with numpy, each under a minute:
+
+```sh
+cd experiments/hatteras-water
+python3 water.py count          # count.txt
+python3 water.py sources        # sources.txt
+python3 water.py worlds 200     # worlds.txt, made-up whales
+python3 water.py score          # score.txt, the planned score
+python3 water.py looks WORK     # looks.txt, no vote. WORK holds the model, leave it out if you have none
+python3 after.py                # after.txt, made after the score
+python3 doubts.py               # doubts.txt, made after the score, no vote: usual way, hours between the places, seasons
+python3 recount.py ../.. looks  # recount.txt, second program
+python3 test_fetch.py           # offline tests of the downloads
+```
+
+Expect −0.272 (−0.504 to +0.012) and `UNDECIDED`. The two tables of the water are here already. `fetch.py` never replaces a table and writes nothing if the source has changed. They come from `python3 fetch.py mooring adcp.zip` ([S3657A](../SOURCES.md#s3657a-peach-moorings-off-cape-hatteras), needs scipy) and `python3 fetch.py radar` ([S3657B](../SOURCES.md#s3657b-maracoos-surface-currents), needs netCDF4). `python3 fetch.py bottom P6.mat P5.mat` gives [`bottom.txt`](hatteras-water/bottom.txt) from two files of [Andres](https://doi.org/10.5281/zenodo.4793504). The lines of the model need `python3 fetch.py model WORK` ([S3657C](../SOURCES.md#s3657c-doppio-ocean-model), an hour) and `python3 water.py looks WORK`. Its values are not in the repository, because the server states no licence. [`sources-after.txt`](hatteras-water/sources-after.txt) and [`worlds-after.txt`](hatteras-water/worlds-after.txt) are `sources WORK` and the lines of the model from `worlds 200 WORK`.
+
 ## T-3544 · Do neighbouring gaps in codas stand in simple ratios?
 
 [Plan](rhythm-ratio-quantization/plan.md), frozen in `73216c615` · [Result](../theories/failed/rhythm-ratio-quantization.md) · [Planned numbers](rhythm-ratio-quantization/results.json) · [Numbers added after scoring](rhythm-ratio-quantization/after_scoring.json)
