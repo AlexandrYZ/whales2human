@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+**T-3865 · Coda timing on Adriatic runs** · @eugeneasib · [#3865](https://github.com/DenisSergeevitch/whales2human/pull/3865) · Forward timing hits fell from 5,755/144,755 runs overall to 0/426 sperm whale and 0/1,897 beaked whale runs with stable labels. One stable run passed backwards. [Report and replay](adriatic-rhythm/README.md) · [Plan](adriatic-rhythm/plan.md) · [Output](adriatic-rhythm/result.txt).
+
 
 **T-3421 · Multi-site pilot-whale silence and spatial placebo (`S2760C`)** (`@kirill-developer`, [#3421](https://github.com/DenisSergeevitch/whales2human/pull/3421)) · [Result](../theories/failed/s2760c-multisite-pilot-silence.md) · [Frozen plan](s2760c-multisite-pilot-silence/plan.md) · [Checksums](s2760c-multisite-pilot-silence/inputs.sha256) · [Recount](s2760c-multisite-pilot-silence/results/recount.txt) · [Chart](s2760c-multisite-pilot-silence/pilot-silence-result.png). Instant offline recount & chart (`~3.6 MB` exported tables, zero downloads):
 
