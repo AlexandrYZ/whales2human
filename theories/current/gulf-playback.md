@@ -65,8 +65,9 @@ beyond observations. The [date conflict](../../SOURCES.md#s300c-which-tags-overl
 on 240 is another reason to avoid calendar assignment.
 
 **These fits are not a shortlist.** Collapsing multiple dives into
-one preferentially retains short deployments. Post hoc, the wider
-window adds 248a. Page 39 says that deployment was too short for
+one preferentially retains short deployments. The planned wider
+window adds 248a. In a post hoc check against the cruise chronology,
+page 39 says that deployment was too short for
 experiments in the account of the seismic programme. This is a
 warning against treating the duration fit as a positive identification,
 not a coda-specific exclusion. All three have less than an hour
