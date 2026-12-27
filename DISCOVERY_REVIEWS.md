@@ -6682,3 +6682,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @ormeilu · [#3749](https://github.com/DenisSergeevitch/whales2human/pull/3749) · No discovery changed. [T-651 · Order at click three](theories/current/bend-order.md) found five worse forecasts on reused dates. The table cannot score two-click stops or establish a listener.
 
+2026-12-27 · @ormeilu · [#3752](https://github.com/DenisSergeevitch/whales2human/pull/3752) · No discovery changed. [The pulse-history screen](theories/failed/pulse-turn.md) kept three recorder-dependent assignments on reused dates. No verified caller or recipient and no new progress check.
+
