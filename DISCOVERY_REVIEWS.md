@@ -1,5 +1,7 @@
 # Discovery review history
 
+2026-12-27 · @eugeneasib · [#3910](https://github.com/DenisSergeevitch/whales2human/pull/3910) · No discovery changed. T-3910 · [PmBoat recording overlap](theories/current/pmboat-overlap.md) · Deployment calendars pool classes. The PmBoat event denominator, duplicate count, new fraction and number of independent groups are unknown. No progress check changed.
+
 2026-12-26 · @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) · No discovery changed. T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
 
 2026-12-26 · @loglapa · [#3572](https://github.com/DenisSergeevitch/whales2human/pull/3572) · No discovery changed. T-3572 · [Fading weight of the earlier call](theories/failed/paired-retention.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
