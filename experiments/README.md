@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T02 · Nominated role return timing](recheck-partner-onset-reflection/README.md) · [Frozen plan](recheck-partner-onset-reflection/plan.md) · [Summary](../theories/current/partner-onset-reflection.md). Replay the pinned S01 CSV with Python 3.11 and NumPy 1.26.4 using score.py and check.py. Expect 18 paired anchors before the date minimum and 218 broad direct returns scored.
+
 [T-2256 · Search-click phase after a coda](../theories/current/coda-search-phase.md#replay) · [Frozen plan](recheck-coda-search-phase/plan.md). Rebuild the four spent Hawaiian click tables from pinned blobs. Expect 26 eligible opportunities, one matched shift and zero scorable interrupted pairs.
 
 [T-1443 · Three-way wearer-form audit](recheck-wearer-repertoire/README.md) · [Frozen plan](recheck-wearer-repertoire/plan.md) · Reconstruct the original 145 corrected returns and the only eligible three-way comparison with two standard-library replays.
