@@ -51762,6 +51762,19 @@ Without buzzes listed near the surface, [expected output](towards-buzz/surface-o
 "$P" -I experiments/towards-buzz/surface.py "$D"
 ```
 
+## Two recent buzzes on different tags
+
+[T-2061 · Earlier or deeper?](../theories/current/buzz-priority.md) · [Plan](buzz-priority/plan.md) · [Output](buzz-priority/output.txt) · [Recount](buzz-priority/check.txt).
+
+Use Python 3.11+ (tested with 3.15.3), standard library only. Set `D` outside the checkout to the folder holding the original `clall.txt` from Related Files in the [S429C supplement](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales). Both programs verify SHA-256. No manual labels.
+
+~~~sh
+python3 -I experiments/buzz-priority/score.py "$D/clall.txt"
+python3 -I experiments/buzz-priority/check.py "$D/clall.txt"
+~~~
+
+Expect 29 scored of 30 issued, 20.6689 m first against 20.2134 m pooled, and 26 prior controls. The best possible mixture saved 0.5459 m on nine shallower-first scores.
+
 ## Which companion buzzed?
 
 [T-2061 · simultaneous alternative](../theories/failed/buzz-depth-decoy.md) · [Plan](buzz-depth-decoy/plan.md) · [Output](buzz-depth-decoy/output.txt) · [Independent recount](buzz-depth-decoy/check.txt).
