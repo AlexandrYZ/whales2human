@@ -62028,3 +62028,18 @@ python3 -I experiments/third_voice_turn_corrected.py "$D/S19A/dswp-2014-2016-ret
 
 Expect 184 of the 430 codas on both tags (53 the partner's), 90 moments from 53 codas, and with the clock hour corrected for 76 of 140 moments `F -1.44 [-7.31, +3.55]`, `P +6.23 [+0.98, +22.01]`, `D -7.67 [-29.73, +1.84]`, held-out `1927.52 -> 2022.27`. The scores above and the frozen verdict use the hour as written.
 
+## Foreign-type take-up
+
+[Result](../theories/failed/foreign-type.md), a re-check of [T-1443](../theories/failed/wearer-heard-type.md) · [Plan](listener-foreign-type/plan.md) · [Program](listener-foreign-type/score.py)
+
+Put the [S19A](../SOURCES.md#s19a-retagged-deployment) table `dswp-2014-2016-retagged-maor-2025.csv` in an external folder `$D`. Python 3 standard library only; the program checks the SHA-256.
+
+~~~sh
+python3 -I experiments/listener-foreign-type/score.py --data "$D/dswp-2014-2016-retagged-maor-2025.csv" --out experiments/listener-foreign-type/results.txt --posthoc experiments/listener-foreign-type/posthoc.txt --review experiments/listener-foreign-type/review.txt
+python3 -I experiments/listener-foreign-type/check.py --data "$D/dswp-2014-2016-retagged-maor-2025.csv" --out experiments/listener-foreign-type/check.txt
+python3 -I experiments/listener-foreign-type/limits.py --data "$D/dswp-2014-2016-retagged-maor-2025.csv" --out experiments/listener-foreign-type/limits.txt
+python3 -I experiments/listener-foreign-type/recount.py --data "$D/dswp-2014-2016-retagged-maor-2025.csv" --out experiments/listener-foreign-type/recount.txt
+~~~
+
+Expect `PRIMARY: N=75 informative on 11 dates; adoptions M=1; expected E=2.176` and `FOUND: NOT PASSED`. `posthoc.txt` holds the checks added after the score, `review.txt` those added after the branch review. `check.py` is the separately written recount of the score. `limits.py` (about 8 s) is post hoc: cases recorded after the tag left the whale, codas credited twice, which take-up rates the counts exclude, and power. `recount.py` counts `review.txt` and `limits.txt` again and ends with `lines not found in the saved files: 0`. No manual step. Every S19A date has been used before, so this is exploratory.
+
