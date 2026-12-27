@@ -1,5 +1,17 @@
 # Reproduce the findings
 
+
+**T-3421 · Multi-site pilot-whale silence and spatial placebo (`S2760C`)** (`@kirill-developer`, [#3421](https://github.com/DenisSergeevitch/whales2human/pull/3421)) · [Result](../theories/failed/s2760c-multisite-pilot-silence.md) · [Frozen plan](s2760c-multisite-pilot-silence/plan.md) · [Checksums](s2760c-multisite-pilot-silence/inputs.sha256) · [Recount](s2760c-multisite-pilot-silence/results/recount.txt) · [Chart](s2760c-multisite-pilot-silence/pilot-silence-result.png). Instant offline recount & chart (`~3.6 MB` exported tables, zero downloads):
+
+```sh
+python3 -I experiments/s2760c-multisite-pilot-silence/recount.py \
+  experiments/s2760c-multisite-pilot-silence/results
+python3 -I experiments/s2760c-multisite-pilot-silence/make_chart.py \
+  experiments/s2760c-multisite-pilot-silence/results \
+  experiments/s2760c-multisite-pilot-silence/pilot-silence-result.png
+```
+
+Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]`), `Arm 2 NO SILENCE >= 15%` (`n=5,706`, `Δ_AB=-0.0593 [-0.1190, +0.0015]`), `33/33` strata exact, `RECOUNT: PASS`.
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
@@ -37,9 +49,18 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 
 [T-2399 · Return versus projected beat](../theories/failed/return-clock-profile.md#replay) · [Frozen plan](recheck-return-clock-profile/plan.md). On 497 marked returns, alignment by the marked start gains over the projected beat after the return, but the gain is larger before the return on later dates. Replay needs the pinned S19A CSV and ten S06 v2 MATs.
 
+
+[T-3420 · An early bearing check for BLE AMAR705](ble-departure-bearing/README.md) · [Plan](ble-departure-bearing/plan.md). Median error was 20.41° on 100 accepted five-second blocks, above 15°. The moving track beat a constant bearing by only 0.29°.
+
 [T-3237 · First or returning third number](../theories/current/first-or-back.md) · [Three replays](first-or-back/README.md). The short history ties the full block on FORK. Only four decisions outside FORK share a block with the other condition.
 
+
+[T-3422 · Testing an early BLE AMAR384 north on the next recording](ble-departure-heading/README.md) · [Plan](ble-departure-heading/plan.md). 45 calibration blocks gave a test median error of 0.87° on 107 blocks. The earlier published north did even better at 0.38°. Large centre or tilt changes can reverse the pass.
+
 [T-2930 · Forward pace forecast coverage](../theories/failed/forward-pace-file-coverage.md) · [Plan](recheck-forward-pace-file-coverage/plan.md) · Replay the pinned file inventories and pace decisions to find recording witnesses in 37/45 no-pace-row windows.
+
+
+[T-3423 · Earlier BLE models against the AR40 bearings](ble-departure-models/README.md) · [Plan](ble-departure-models/plan.md). The median error fell from 20.41° at the reported reference to 8.21° with the ship shift and 4.52° with the anchored projection. The required 5° advantage failed.
 
 [T-3133 · Delay paths within Hawaiian coda overlaps](../theories/current/overlap-local-delay.md#replay) · [Frozen plan](recheck-overlap-local-delay/plan.md). Replays eight passing pairs and three sparse abstentions from five pinned derived tables.
 

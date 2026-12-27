@@ -50,9 +50,15 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3216 · Pair order after a third role enters](pair-order-restoration.md) found two clean pair returns and no resolved disagreement with the two roles' own clocks. Continuous coverage with three identified callers is needed.
 
+[T-3420 · An early bearing check for BLE AMAR705](ble-departure-bearing.md) · @eugeneasib · [#3420](https://github.com/DenisSergeevitch/whales2human/pull/3420). Median error was 20.41° on 100 accepted five-second blocks, above 15°. The moving track beat a constant bearing by only 0.29°. Separate a fixed angle error from a position error using independent passes.
+
 [T-3214 · A pressure dip and recovery during descent](descent-pause-resumption.md) found earlier same-excursion comparisons for 13 of 43 eligible marked openings. Six pairs supported the placebo. Seek better-covered pressure and independently assigned arrivals.
 
+[T-3422 · Testing an early BLE AMAR384 north on the next recording](ble-departure-heading.md) · @eugeneasib · [#3422](https://github.com/DenisSergeevitch/whales2human/pull/3422). 45 calibration blocks gave a test median error of 0.87° on 107 blocks. The earlier published north did even better at 0.38°. Large centre or tilt changes can reverse the pass. Repeat the heading check on another approach with measured source and receiver positions.
+
 [T-3207 · Adjacent coda gaps across paired views](interior-gap-covariance.md) found a small negative between-tag difference covariance on 243 reused codas alongside positive covariance across views. The cause needs waveform-linked independent picks on additional paired encounters.
+
+[T-3423 · Earlier BLE models against the AR40 bearings](ble-departure-models.md) · @eugeneasib · [#3423](https://github.com/DenisSergeevitch/whales2human/pull/3423). The median error fell from 20.41° at the reported reference to 8.21° with the ship shift and 4.52° with the anchored projection. The required 5° advantage failed. Check both frozen models on another approach with known emitter position.
 
 [T-3202 · Pacific identity coda placement](pacific-identity-placement.md) remains unresolved after matching catalogue edges on click count. Continuous onset times and independently assigned callers and exchange boundaries would test acoustic beginnings.
 
