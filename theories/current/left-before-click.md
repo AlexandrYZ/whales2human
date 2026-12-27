@@ -104,13 +104,15 @@ water. Or more pairs with a good clock.
 
 ## Did the later list belong to the later diver?
 
-27 December 2026 · @ormeilu with Codex · [Plan](../../experiments/departure-order/plan.md) · [All pairs](../../experiments/departure-order/output.txt) · [Replay](../../experiments/departure-order/README.md) · [Movement guide](listener-summary.md)
+27 December 2026 · @ormeilu with Codex · [#3692](https://github.com/DenisSergeevitch/whales2human/pull/3692) · [Plan](../../experiments/departure-order/plan.md) · [All pairs](../../experiments/departure-order/output.txt) · [Replay](../../experiments/departure-order/README.md) · [Movement guide](listener-summary.md)
 
 **B crossed 10 m first twice even though its list started second. In both cases shifting one clock by five seconds can change which list started first.** This qualifies the word “second” in [T-1362](first-click-cue.md). A and B here mean the earlier and later lists on the published clocks. A crossing measures a tag's depth. The whale may have started turning earlier.
 
 ### Where the extra case came from
 
-[The transfer check in #3518](https://github.com/vellitbot/whales2human/blob/c881533c6f9e1fc2499b24912820240f87822dfa/experiments/first-click-transfer/plan.md) omits 078d and the late segment of 078c. Three of the 16 Dominica pairs use them. Twice B is 078d, which has no pressure file here. Once B is 078c, **already down 150.7 seconds before the first mark on 078d**. Keeping the last case gives 10/14 early as above. Requiring both pressure files gives 9/13 as in #3518. The comparison with A's own movement needs both.
+The seven Gulf starts in [#3518](https://github.com/DenisSergeevitch/whales2human/pull/3518) are a different encounter. The 9/13 comes from its separate check of joint starts on five reused Dominica dates. We compare those joint starts, without pooling the Gulf or the substitute-delay experiment.
+
+[The Dominica check in #3518](https://github.com/vellitbot/whales2human/blob/c881533c6f9e1fc2499b24912820240f87822dfa/experiments/first-click-transfer/plan.md) omits 078d and the late segment of 078c. Three of the 16 Dominica pairs use them. Twice B is 078d, which has no pressure file here. Once B is 078c, **already down 150.7 seconds before the first mark on 078d**. Keeping the last case gives 10/14 early as above. Requiring both pressure files gives 9/13 as in #3518. The comparison with A's own movement needs both.
 
 | Date | B down before A's first mark | B crossed before A | Overlap | B crossed later | No A pressure |
 |---|---:|---:|---:|---:|---:|
@@ -126,8 +128,8 @@ The table includes each B crossing once. We allowed ±5 s between tags, brackete
 ### Two orders to check
 
 - On 2 March, 061c crossed 14.96 s before 061b. Its list started 2.265 s later. On 1 April, 091a crossed 28.24 s before 091b and its list started 3.048 s later. Both crossing orders hold under the clock stress. Only the April case has a matching run near B's start under the original screen.
-- The prediction of a reversal away from matching runs passed **only with the list names held fixed** (1/7). Requiring both orders to survive the same clock uncertainty left 0/6. Removing 2 March also removes the one reversal away from matching runs. Three earlier departures in seven survive the original screen, two in six if the list order must hold too.
-- After scoring, we checked the first ten marks of B specifically. Both the five-mark screen and a four-mark screen from [T-2862](start-clicking.md) found matches in six of 16 pairs, including neither reversal. Moving A by −60 or +60 seconds gave zero and zero pairs for five marks, zero and one for four. A match nearby need not touch the opening itself. Missing matches cannot rule out echoes, omissions or a third source.
+- The prediction of a reversal away from matching runs passed **only with the list names held fixed** (1/7). Requiring both orders to survive the same clock uncertainty left 0/6. Removing 2 March also removes the one reversal away from matching runs. Against A’s first mark, B had already crossed in three of those seven cases and two of the six with stable list order.
+- After scoring, we checked the first ten marks of B specifically. Both the five-mark screen and a four-mark screen from [T-2862](start-clicking.md) found matches in six of 16 pairs, including neither reversal. Removing only these matches leaves 2/8 reversals among pairs with both pressure files. The April match flagged by the original screen comes later than the opening ten. Neither apparent reversal survives uncertainty in first-mark order. Moving A by −60 or +60 seconds gave zero and zero pairs for five marks, zero and one for four. A match nearby need not touch the opening itself. Missing matches cannot rule out echoes, omissions or a third source.
 
 ### Who else was at the surface?
 
@@ -137,4 +139,4 @@ On 19 March, the [missing seconds on 078c](../failed/next-click.md#078c-skips-to
 
 **The four possible followers.** B stayed above the 10 m line in the minute ending five seconds before the mark in all four. B crossed within two minutes after the mark in **1/4**, versus **0/4** after A crossed. The single hit was 091b, 109.47 s after the mark and 235.24 s after A crossed. Dropping 31 March and 1 April together leaves 0/2 versus 0/2. Selecting pairs by future trains and requiring a later crossing favors the later clock. This is no estimate of forecast gain.
 
-All five dates were already used. No new listener evidence or exclusion of a response follows. A decisive test needs independent source and arrival times on new occupied tags, recording all companions through the shallow interval. Compare B's prior motion and the group's dive timing with and without A's arrival before selecting on any later click by B.
+The [plan](https://github.com/ormeilu/whales2human/blob/643524bfd8e8309768ab7d7175367683abaeaff3/experiments/departure-order/plan.md) and [timing conventions](https://github.com/ormeilu/whales2human/blob/2a8222d1aa9e7fa5737889346c5650e06402eda6/experiments/departure-order/plan.md) were committed locally before scoring. The branch and draft were published afterwards. All five dates were already used. No new listener evidence or exclusion of a response follows. A decisive test needs independent source and arrival times on new occupied tags, recording all companions through the shallow interval. Compare B's prior motion and the group's dive timing with and without A's arrival before selecting on any later click by B.
