@@ -81,6 +81,8 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 [T-3216 · Pair order after a third role enters](../theories/current/pair-order-restoration.md#replay) · [Frozen plan](recheck-s01-pair-order-restoration/plan.md). Recount 188 parent scores and 77 outside entries using pinned S01 and S19A CSVs. Expect 30 issued forecasts, two strict pair returns, and zero resolved clock disagreements.
 
+[T-3216 · An outsider and the next click](../theories/current/third-stop.md#replay) · [Plan](third-stop/plan.md). S19A only. Expect 212 forecasts, 17 disagreements with recency and one outside start with both controls.
+
 [T-3217 · Bracketed pulse spacing off Hawaii](recheck-hawaii-bracketed-cross-receiver-pulse-residual/README.md) · [Frozen plan](recheck-hawaii-bracketed-cross-receiver-pulse-residual/plan.md). Two matched comparisons on one of eight studied encounters. The independent replay recounts both pairs and all exclusions.
 
 
