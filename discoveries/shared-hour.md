@@ -111,7 +111,7 @@ So the whole gain lies between recordings. Course is left out here, because its 
 
 **This is a repeat on the same recordings and no independent confirmation.** Whales too far away to be the same one gave only 3% for depth above. On 2026-12-24 we asked again with better depths: whole tracks without the way down, every echo [checked](https://github.com/abarsegov/whales2human/blob/5b403ccf4090797011a107de02b28685d68a4d74/experiments/adeon/echo-check.md), **and shorter waits, 1 to 45 minutes instead of 12 to 90**. A pair counts only if the later whale is farther away than 2.5 m/s for the wait and 300 m.
 
-| Earlier and later whale, surely two | Correlation of depths (95%) | Later whales, days |
+| Earlier and later tracks passing the distance rule | Correlation of depths (95%) | Later whales, days |
 | --- | --- | --- |
 | Blake Escarpment, November 2018 to 2020, where the rule was set | +0.30 (0.17 to 0.42) | 1,009 on 60 |
 | **All other seasons, [frozen rule](../experiments/depth-ahead/plan.md)** | **+0.29 (0.23 to 0.42)** | 634 on 50 |
@@ -120,6 +120,8 @@ So the whole gain lies between recordings. Course is left out here, because its 
 | Whales of other days | -0.02 | |
 
 *Corrected on 2026-12-26: strangers had come from other recorders of a site too. With those of the own recorder the three planned numbers are +0.28 (0.22 to 0.41), +0.31 (0.16 to 0.46) and +0.25 (0.17 to 0.47), and the verdict stays ([both ways](../experiments/own-recorder/README.md)).*
+
+**27 December 2026 · [A returning whale can pass this distance rule](../experiments/track-gap/README.md).** The gap runs between two clicks but both positions summarize whole tracks. One path under 2.44 m/s fits an actual pair of summaries. Allowing for movement during both tracks as well as in the gap leaves 1,206 of 3,081 pairs under the stated assumptions. The depth score is +0.178 (0.070 to 0.402), without the two dates +0.224 (−0.016 to 0.479), after hour and place +0.196 (0.117 to 0.448). One lower limit now reaches below zero. The other pairs are unresolved. The original forecasts below use the earlier rule. A [post hoc comparison](../experiments/track-gap/forecast.md) with separate recorder fits holds 362 later tracks fixed. The reduction in squared error changes from 12.37% to 1.73%, a paired change of −10.65 percentage points (−14.71 to −1.92).
 
 - **As a forecast** it takes 13% (6 to 19%) off the squared error (12%, 7 to 18%, before the [tilt of one lander](../experiments/adeon/lander-moved.md) was put right), with the coefficient of the first row. In the middle the later whale still lies 121 m from an earlier one.
 - **Attempts to break it** ([output](../experiments/depth-ahead/after.txt)): a limit of 5 m/s leaves +0.32 (0.24 to 0.46), bearings 45 degrees apart or more +0.23 (0.17 to 0.45), without the three heaviest days +0.33 (0.15 to 0.49). A [second program](../experiments/depth-ahead/recount.txt) without shared code gives the same pairs.
@@ -132,7 +134,7 @@ So the whole gain lies between recordings. Course is left out here, because its 
   | **Waits of 12 minutes or more** | **0% (-7 to 18%)** | 2% (-4 to 17%) | 280 on 20 |
   | Different recordings | 9% (3 to 19%) | 9% (4 to 18%) | 432 on 30 |
 
-  So the depth of a surely different whale is foretold for some ten minutes. Beyond that we cannot say.
+  The original rule predicts a later track’s depth for some ten minutes. Whether a different whale was heard is unclear. Beyond ten minutes we cannot say.
 - **Still one site.** Savannah Deep alone gives +0.16 (-0.18 to 0.55) on 39 later whales.
 
 **Does it add to the whale's own past?** Exploratory, Blake Escarpment, 545 whales on 52 days ([output](../experiments/depth-ahead/own_past.txt)). From a whale's own depth and vertical speed over 150 s we foretell its depth five minutes later. The depth of the others takes another 7% (3 to 12%) off the error left. Two minutes ahead it was [0.1%](https://github.com/DenisSergeevitch/whales2human/pull/2331). Again it is the hour: whales of recordings 15 to 45 minutes away tell as much, and beside them the others of the moment add nothing (0%, -1 to 1%).
