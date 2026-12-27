@@ -1,8 +1,9 @@
-"""Counts the numbers of ../../theories/current/louder-sea.md again, from minutes.csv, singles.csv and jordan.csv in this folder: python3 check.py. Needs numpy
+"""Counts the numbers of ../../theories/current/louder-sea.md again, from all.csv, minutes.csv and singles.csv in this folder: python3 check.py. Needs numpy
 
+all.csv       every sound that both readers are certain is a buzz, once, by place and date: in the originals and in their copies so many dB fainter. `followed`: those on the side of a whale that was followed
 minutes.csv   minutes in which a whale was followed at Blake Escarpment, and its buzzes that both readers are certain of, summed up by recorder, date, loudness of its usual clicks and its depth. set: `original`
               recordings, `other` recordings of the same place, and copies of the originals with the whales so many dB fainter
-singles.csv   each buzz of the originals: is it found again in the copies?      jordan.csv   all buzzes at Jordan Basin by date"""
+singles.csv   each buzz of the originals in these minutes, and at Jordan Basin of a whale that was followed: is it found again in the copies?"""
 
 import csv
 import pathlib
@@ -10,13 +11,15 @@ import pathlib
 import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
+NUMBERS = ("minutes", "buzzes", "rows", "original", "less_3", "less_6", "less_9", "less_12", "original_followed", "less_3_followed", "db_over_noise", "clicks")
+COPIED = ("20190406", "20200317", "20200503", "20200703")  # a recording that was copied begins or ends on these dates as well, but no minute of it counts there
 LEVELS, CLASSES = (3, 6, 9, 12), ("under 15 dB", "15 to 18", "18 to 21", "21 to 24", "24 to 27", "27 or more")
 
 
 def table(name):
     with open(HERE / name) as f:
         rows = list(csv.DictReader(f))
-    return {k: np.array([float(r[k]) if k in ("minutes", "buzzes", "rows", "original", "less_3", "db_over_noise", "clicks") else r[k] for r in rows]) for k in rows[0]}
+    return {k: np.array([float(r[k] or 0) if k in NUMBERS else r[k] for r in rows]) for k in rows[0]}
 
 
 def draws(date):
@@ -64,7 +67,13 @@ def ratio(k, of="buzzes", more=None):
 
 
 percent = lambda v: "{:.0%} ({:.0%} to {:.0%})".format(*v)
-m, s, j = table("minutes.csv"), table("singles.csv"), table("jordan.csv")
+e, m, s = table("all.csv"), table("minutes.csv"), table("singles.csv")
+print("Every sound that both readers call a buzz, once")
+for place in ("Blake Escarpment", "Jordan Basin"):
+    k = e["place"] == place
+    for db in LEVELS if place[0] == "B" else (3,):
+        print(f"   {place}, {db} dB less: {e[f'less_{db}'][k].sum():.0f} of {e['original'][k].sum():.0f}, {percent(share(e[f'less_{db}'][k], e['original'][k], e['date'][k]))}, {np.sum(e['original'][k] > 0)} dates with a buzz in the originals")
+    print(f"   {place}, 3 dB less, whales that were followed: {e['less_3_followed'][k].sum():.0f} of {e['original_followed'][k].sum():.0f}, {percent(share(e['less_3_followed'][k], e['original_followed'][k], e['date'][k]))}")
 first = m["set"] == "original"
 print(f"Blake Escarpment, originals: {m['buzzes'][first].sum():.0f} buzzes in {m['minutes'][first].sum() / 60:.0f} h of following on {len(set(m['date'][first]))} dates")
 for db in LEVELS:
@@ -87,14 +96,19 @@ for db in LEVELS:
         f"{name} dB {yes[q].sum()} of {q.sum()}, {yes[q].mean():.0%}" for name, a, b in (("under 11", 0, 11), ("11 to 13", 11, 13), ("13 to 16", 13, 16), ("16 or more", 16, 99)) for q in [(s["db_over_noise"][blake] >= a) & (s["db_over_noise"][blake] < b)]))
 yes = (s["again_3"] == "yes")[~blake]
 print(f"Jordan Basin, 3 dB less: {yes.sum()} of {len(yes)} found again, {percent(share(yes * 1., np.ones(len(yes)), s['date'][~blake]))}, foretold " + ", ".join(
-    f"{name} {s['foretold_' + k][~blake].astype(float).sum():.0f}" for name, k in (("by level and clicks", "both"), ("by the level", "level"), ("by the clicks", "clicks"))) + f". All buzzes {j['less_3'].sum():.0f} of {j['original'].sum():.0f}, {j['less_3'].sum() / j['original'].sum():.0%}")
+    f"{name} {s['foretold_' + k][~blake].astype(float).sum():.0f}" for name, k in (("by level and clicks", "both"), ("by the level", "level"), ("by the clicks", "clicks"))))
 real = np.isin(m["set"], ("original", "other"))
 asked = real | np.isin(m["set"], ("less 6 dB", "less 12 dB"))
 own = (m["set"] == "other") | (asked & (m["loud_itself"] == "yes"))
 print("Real whales for one from the copies with 6 and 12 dB less, buzzes in an hour, same recorder and loudness, under 27 dB")
 print("   PLANNED:", ratio(asked))
 print("   only other recordings, and copies of whales that were loud themselves:", ratio(own))
-print("   the same, only real ones of dates from which nothing was copied:", ratio(own & ~(real & np.isin(m["date"], m["date"][first]))))
-print("   like depth of the whale as well:", ratio(asked, more=m["depth"]))
+print("   the same, only real ones of dates without a counted minute of the originals:", ratio(own & ~(real & np.isin(m["date"], m["date"][first]))))
+print("   the same, and without the first and last date of every recording that was copied:", ratio(own & ~(real & np.isin(m["date"], [*m["date"][first], *COPIED]))))
+print("   like depth of the whale as well, unknown depth as a class of its own:", ratio(asked, more=m["depth"]))
+known = m["depth"] != "unknown"
+share_of = lambda k: m["minutes"][k & ~known & (m["loudness"] != CLASSES[-1])].sum() / m["minutes"][k & (m["loudness"] != CLASSES[-1])].sum()
+print("   like depth, only minutes with a known depth:", ratio(asked & known, more=m["depth"]) + f". The depth is unknown in {share_of(asked & real):.0%} of the real minutes and in {share_of(asked & ~real):.0%} of the copies")
+print("   the same minutes, whatever the depth:", ratio(asked & known))
 print("   without copies to which a recording with quick clicks was added:", ratio(asked & (m["quick_clicks_added"] != "yes")))
 print("   all rows of the rule, whatever the readers say:", ratio(asked, "rows"))

@@ -1,18 +1,18 @@
 # T-NNNN · How many hunts of sperm whales does a louder sea hide from us?
 
-**About half for 3 decibels. We made recordings of sperm whales fainter against the sea and counted their buzzes again from the beginning, the quick clicks of a whale that closes in on prey. At 3 dB less 55% are left (47 to 64%), at 6 dB 31%, at 9 dB 11%, at 12 dB 7%.** Three decibels more are twice the energy of the noise. So a count of hunts at a fixed recorder can fall by nearly half while the whales hunt as before.
+**About half for 3 decibels. We made recordings of sperm whales fainter against the sea and counted their buzzes again from the beginning, the quick clicks of a whale that closes in on prey. With the whales 3 dB fainter the count falls to 55% at Blake Escarpment (47 to 64%) and to 47% at Jordan Basin (32 to 62%).** Three decibels more are twice the energy of the noise. So a count of hunts at a fixed recorder can fall by nearly half while the whales hunt as before.
 
-**That faint whales hunt less we do not see.** For one buzz of a louder whale made as faint, a real faint one is heard to buzz 0.96 times (0.71 to 1.50).
+**That faint whales hunt less we do not see.** A real faint one is heard to buzz 0.96 times for one of a louder whale made as faint (0.71 to 1.50). By our rule that speaks against a twofold difference. A smaller one can hide in it, and at like depth it leans to more, not to less.
 
 @lemonleks · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · by Claude Code (Claude Opus 5.6), 27 December 2026 · [plan](https://github.com/lemonleks/whales2human/blob/cc19b3bc73/experiments/closing-in-faint/plan-fainter.md) and [program](https://github.com/lemonleks/whales2human/blob/cc19b3bc73/experiments/closing-in-faint/fainter_count.py) public before the [one count](https://github.com/lemonleks/whales2human/commit/f9a99903d4) · every number here: [check.py](../../experiments/louder-sea/check.py), [output](../../experiments/louder-sea/check.txt). A buzz is what two AI models both take for one, for certain and blind, as in [T-4066](https://github.com/DenisSergeevitch/whales2human/pull/4066). No specialist has listened.
 
 ![Left: buzzes counted, 100 as it was, 55 with the whale 3 dB fainter, 31 at 6, 11 at 9 and 7 at 12 dB. Right: buzzes heard in an hour of following climb with the loudness of the whale from 0.2 to 4.2, for real whales and for louder ones made as faint nearly alike.](../../experiments/louder-sea/fainter.png)
 
-*Left: 316 buzzes in 257 recordings of Blake Escarpment, off the south-eastern USA, and what is left of the count in copies of the same recordings. Right: real whales, and louder ones made as faint by 6 and 12 dB. Lines: 95% from draws of whole dates.*
+*Blake Escarpment, off the south-eastern USA. Left: 316 buzzes in 257 recordings, and what is left of the count in copies of the same recordings. Right: real whales, and louder ones made as faint by 6 and 12 dB. Lines: 95% from draws of whole dates.*
 
 ## What was done
 
-We took recordings with a loud whale, turned them down by 3, 6, 9 and 12 dB, and added sound of the sea from another recording of the same recorder, until the background was as loud as before. Then everything ran as on a new recording: a program finds the whales and aims the four hydrophones at each, a rule looks for rows of quick clicks, and two models of different makers judge each row blind.
+We took 263 recordings with a loud whale, turned them down by 3, 6, 9 and 12 dB, and added sound of the sea from another recording of the same recorder, 25 in all, until the background was as loud as before. Six from days with other animals are not counted. Then everything ran as on a new recording: a program finds the whales and aims the four hydrophones at each, a rule looks for rows of quick clicks, and two models of different makers judge each row blind.
 
 | Whale made fainter by | 3 dB | 6 dB | 9 dB | 12 dB |
 | --- | ---: | ---: | ---: | ---: |
@@ -24,32 +24,36 @@ We took recordings with a loud whale, turned them down by 3, 6, 9 and 12 dB, and
 | 11 to 13 dB, 125 | 39% | 12% | 3% | 2% |
 | under 11 dB, 47 | 4% | 4% | 0% | 0% |
 
-*Less is lost in an hour of following, because a whale that is too faint is no longer followed, and its hours are gone too. This table was made after the planned count.*
+*The first row counts what is found in the copies, new ones too. Of the 316 themselves 48% are found again at 3 dB less. Less is lost in an hour of following, because a whale that is too faint is no longer followed, and its hours are gone too. The 316 lie in minutes in which a whale was followed and its loudness is known. All 381 of these recordings give the same: 55, 30, 11 and 6%. This table was made after the planned count.*
 
 ## Do faint whales hunt less?
 
-That was the question of the plan. Whales that are faint for us are seldom heard to buzz. If they hunted less, louder ones made as faint would be heard to buzz more often than they are. **They are not: 0.96 (0.71 to 1.50).** By the rule of the plan, a range between half and twice as often, hearing is enough to explain it.
+That was the question of the plan. Whales that are faint for us are seldom heard to buzz. If they hunted less, louder ones made as faint would be heard to buzz more often than they are. **We do not see that: 0.96 (0.71 to 1.50).** The rule of the plan calls hearing enough if the range lies between half and twice as often, and it does. That is no proof that both are equal, and it says nothing on what the whales do.
 
 | Buzzes heard in an hour of following, real whales for one from the copies | |
 | --- | ---: |
 | **Planned: same recorder and like loudness, under 27 dB** | **0.96** (0.71 to 1.50) |
 | Other recordings as the real ones, and copies only of whales that were loud themselves | 0.77 (0.53 to 1.42) |
-| The same, only real ones of dates from which nothing was copied, 40 buzzes | 1.25 (0.50 to 2.92) |
-| Like depth of the whale as well | 1.32 (1.02 to 2.01) |
+| The same, only real ones of dates without a counted minute of the originals, 40 buzzes | 1.25 (0.50 to 2.92) |
+| The same, and without the first and last date of every recording that was copied, 34 buzzes | 1.15 (0.35 to 2.82) |
+| Like depth of the whale as well, only minutes in which it is known | 1.44 (1.06 to 2.44) |
+| The same minutes, whatever the depth | 0.99 (0.69 to 1.65) |
 | Without copies to which a recording with quick clicks of its own was added | 0.91 (0.66 to 1.46) |
 | All rows of our rule, whatever the readers say | 1.29 (1.03 to 1.77) |
 
-So a small difference, one way or the other, can hide here.
+*The depth is unknown in 51% of the real minutes and in 22% of the copies. With the unknown as a class of its own it is 1.32 (1.02 to 2.01). Other dates are not surely other whales.*
+
+**What would tell against hearing alone:** a range that lies wholly beside 1 in the planned comparison, with more recordings or at another place. Two of the looks above do, and both say that real faint whales are heard to buzz more often, not less. We had not planned them, and at like depth the range reaches beyond twice as often.
 
 ## At another place: again half, but our forecast failed
 
-Jordan Basin in the Gulf of Maine is 224 m deep, and large males hunt there. With the whales 3 dB fainter **47% of the buzzes are left**, 50 of 106. Which single ones would be found again we had foretold from Blake Escarpment, by the level of each and its number of clicks, [before any copy was made](https://github.com/lemonleks/whales2human/blob/d430bb856d/experiments/closing-in-faint/plan-jordan.md): 38 to 57 of 97. **It was 33.** The level alone would have told it, 35. We had thought that a longer buzz is found more easily. Whether it is stays open.
+Jordan Basin in the Gulf of Maine is 224 m deep, and large males hunt there. With the whales 3 dB fainter in all 170 recordings, with sound of the sea from 16 others, **47% of the buzzes are left** (32 to 62%), 50 of 106 on 19 dates. Which single ones would be found again we had foretold from Blake Escarpment, by the level of each and its number of clicks, [before any copy was made](https://github.com/lemonleks/whales2human/blob/d430bb856d/experiments/closing-in-faint/plan-jordan.md): 38 to 57 of 97. **It was 33.** The level alone would have told it, 35. We had thought that a longer buzz is found more easily. Whether it is stays open.
 
 ## If you count anything at a recorder
 
 - **Compare only what is equally loud.** Two months, two places, or the time before and after a ship or a building site differ in noise. If one of them is 3 dB louder, a third to a half of the hunts can be missing there for no other reason. At Blake Escarpment the nights are 2 to 4 dB louder than the days
 - **Do not take these numbers as a factor for yours.** What is lost hangs on how strong your sounds arrive. At 9 dB less 19% are left in recordings with a whale of 30 dB or more, and 5% in the others
-- **Measure your own.** [fade.py](../../experiments/louder-sea/fade.py) makes such copies from any recordings, WAV or FLAC, of any animal. Then run your own program over them and see how many of your finds come again. It says what noise alone does, before one speaks of the animals
+- **Measure your own.** [fade.py](../../experiments/louder-sea/fade.py) makes such copies from any recordings, WAV or FLAC, of any animal. Then run your own program over them and see how many of your finds come again. It says what noise alone does, before one speaks of the animals. It is made after our program and not the same: it keeps the background as loud as it was in each 11 s, ours in the recording as a whole. So do not use it to add a ship, it would even out the passage
 
 ```sh
 pip install numpy soundfile
@@ -76,7 +80,7 @@ For the calls of humpback whales [Helble and others 2013](https://doi.org/10.112
 - **The readers** judged 1,000 pictures. Of 30 rows that both had called a buzz before they called 29 one again, of 30 of which neither had been certain 1, of 80 empty moments none, of 60 beams beside the whales 4. 19 of those 30 were originals of copies in the same lot, which a reader could have noticed. In the lot of Jordan Basin there was none, and it was 30 of 30
 - **Another model counted the planned question again** from the words of the plan and the tables alone: 0.96 (0.72 to 1.42) ([program](https://github.com/lemonleks/whales2human/blob/399a7a1fdb/experiments/closing-in-faint/recount/fainter.py))
 - **With nothing taken the whole chain gives the first tables again,** for 12 recordings, minute by minute and row by row
-- **The noise of the copies** differs from that of the originals by 0.3 dB in the middle and 1 dB at most. Against the seconds around it a buzz lost 3.2 dB in the middle where we took 3, nine in ten 2.3 to 4.3
+- **The noise of the copies** differs from that of the originals by 0.3 dB in the middle and 1 dB at most. Reckoned from the two recordings that went into a copy, a buzz lost 3.2 dB against the seconds around it in the middle where we took 3, nine in ten 2.3 to 4.3
 - **A first run was broken** and thrown away before anybody had looked: each copy had been made of the copy before it. This and three more mendings stand in the plan with their times
 
 ## What it does not say
@@ -85,6 +89,6 @@ For the calls of humpback whales [Helble and others 2013](https://doi.org/10.112
 - **What happens when a whale turns away.** A copy is fainter in all it does. A whale that points elsewhere may lose more of its buzz than of its usual clicks
 - **Other programs, one hydrophone.** Two places, four hydrophones aimed at each whale, one rule and two readers
 
-**Next:** the same with the noise of a passing ship in the place of the sea. [T-2706](../failed/ship-passes.md) found clicks as usual an hour after a ship, and leaves the passage itself open, because noise can hide clicks. Our own tables have at most 48 passages with a whale that was heard well before, too few for it.
+**Next:** what does a passing ship do to such a count? It can hide clicks, and it can add false ones. [T-2706](../failed/ship-passes.md) found clicks as usual an hour after a ship, and leaves the passage itself open for this reason. The way: the recorded passage of a ship, as it is, over recordings of whales that were heard far from any ship. Our own tables have at most 48 rises of the noise with a whale that was heard well before, too few for it.
 
 Sound: University of New Hampshire and JASCO, [ADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) and [AEON](../../SOURCES.md#s-aeon-aeon-recordings), kept by NOAA. Whales are followed as @abarsegov showed, and the rule for a buzz was made on those of @maksim201242 ([T-3287](buzz-ends-in-sound.md)). All programs of the chain: [closing-in-faint](https://github.com/lemonleks/whales2human/tree/399a7a1fdb/experiments/closing-in-faint) on a branch of ours. Nobody but us has checked them.
