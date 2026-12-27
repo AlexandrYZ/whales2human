@@ -63905,6 +63905,18 @@ python3 -I experiments/frequency-precision-law/render_report.py
 
 Expect `CHECK PASS` and verdict `NULL_OR_MIXED` across 11 cohorts (34,131 kept calls, 262 eligible types). `check.py` imports nothing from `score.py`. It was changed on 2026-12-27 and then passed on all three files. Without the `S01` file, `--without-s01` gives `PARTIAL CHECK PASS`.
 
+## T-3550 correction · Can the distance to the nearest calls replace type labels?
+
+No. [Result](frequency-precision-law/report.md#correction-of-the-next-step-2026-12-27) · [Plan](frequency-precision-law/knn_plan.md) · [Program](frequency-precision-law/knn_sim.py) · [Output](frequency-precision-law/knn_sim.json). Made-up calls with the real counts of the three tables above. Python 3.11 or newer with NumPy (run with 2.2.5):
+
+```sh
+E=experiments/frequency-precision-law
+python3 -B $E/knn_sim.py --s02 "$D/S02/pacific_coda_data.csv" --s782m "$D/S782M/data_MedSpermWhales_AnalysedCodas.csv" --s01 "$D/S01/DominicaCodas.csv" --out $E/knn_sim.json
+python3 -I $E/render_report.py
+```
+
+Expect `works` to be true only for `samples of 10 in true types`, and `mean_r` of `k = 10` with equal spread between -0.849 and -0.761. The first command takes about 16 minutes of processor time, shared by five processes. The second writes both pages.
+
 ## T-3551 · Evenness of codas and number of clicks
 
 [Result](../theories/failed/gap-entropy-scaling.md) · [plan](gap-entropy-scaling/plan.md), frozen in `30153da41` · [report](gap-entropy-scaling/report.md). Python 3.11 or later, standard library only. Put the five files in one folder `$D`:
