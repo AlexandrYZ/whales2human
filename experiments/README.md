@@ -200,6 +200,18 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 
 [T-3740 · CalCOFI sonobuoys](calcofi-clock/README.md) · [Plan](calcofi-clock/plan.md). Match sightings to file spans and check reception against the acoustic log.
 
+## Which way after the chase?
+
+[T-3748](../theories/current/chase-side.md) · [Plan](chase-side/plan.md) · [Checks after scoring](chase-side/checks.md). Use Python 3.11+ with its standard library. Save [Isojunno et al., S299R](../SOURCES.md#s299r-regular-search-trains) [Supplement_data.csv](https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv) outside the checkout. Both programs verify SHA-256. No manual grading.
+
+```sh
+python3 -I experiments/chase-side/score.py ../Supplement_data.csv --rows
+python3 -I experiments/chase-side/check.py ../Supplement_data.csv
+```
+
+Expect 4/9 and 9/12 graded, pair error 32.29867° and 69.07846°, site error 32.29867° and 65.74513°. The independent recount gives the same earlier ordinary side on 9/9 and 12/12. Keys refer to the first CSV column. Positive gain means less absolute error.
+
+
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
