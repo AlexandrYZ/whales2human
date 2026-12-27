@@ -64349,3 +64349,15 @@ selected donors with Euclidean distances, fitted training slopes by
 summing case contributions and compared both candidate directions at
 each step. All indices matched. Distances squared and all nine score
 columns matched to 1e−10. This checks arithmetic on the same dates.
+
+### T-4119 · Paired buzz vs. preceding regular-click peak level (zpeak0_buzz - zpeak0_rc) in S299R (Exploratory)
+
+[Result](../theories/current/s299r-buzz-zpeak-vs-rc-zpeak.md) · [plan](s299r-buzz-zpeak-vs-rc-zpeak/plan.md) · [scorer](s299r-buzz-zpeak-vs-rc-zpeak/score.py) · [stdlib verifier](s299r-buzz-zpeak-vs-rc-zpeak/check.py). Reuses pinned `S299R` (`s299r_supplement.csv`, SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`) outside the repository.
+
+```bash
+python3 -I experiments/s299r-buzz-zpeak-vs-rc-zpeak/score.py --self-test
+python3 -I experiments/s299r-buzz-zpeak-vs-rc-zpeak/score.py --data-dir "$D" --json-out "$D/t4119.json"
+python3 -I experiments/s299r-buzz-zpeak-vs-rc-zpeak/check.py --data-dir "$D" --score-json "$D/t4119.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `-14.4351`, `p = 0.0002`), and `CHECK_PASS max_diff=3.553e-15`.

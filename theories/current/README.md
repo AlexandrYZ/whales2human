@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-4119 · Paired buzz vs. preceding regular-click peak level (zpeak0_buzz - zpeak0_rc) in S299R](s299r-buzz-zpeak-vs-rc-zpeak.md) · @kviz781 · [#4119](https://github.com/DenisSergeevitch/whales2human/pull/4119). Exploratory descriptive pattern on reused `S299R` (`P1 = -14.4351`, `p = 0.0002`, `G1`–`G4` all `p < 0.01`). Next: Test whether buzz-to-RC source-level drop predicts prey-capture success or post-buzz pause duration on independent DTAG deployments.
+
 [T-3748 · Which way after the chase?](chase-side.md) · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748). All 21 forecasts gave the same side for ordinary clicks and a buzz. Seek close pairs with measured arrivals and different sides.
 
 [T-3747 · How little recorder drift could change a two-track forecast?](flank-yaw.md) On 85 measured directions a common error just over 0.4° per minute chosen separately for each file could let pace beat motion by 0.010. No ship reference coincided. Measure array orientation during the forecast.
