@@ -44,9 +44,9 @@ What stands behind the [page](../../theories/current/rocky-islands.md) and would
 | Pearl and Hermes B, north | 716 | 08 | 2014 to 2015 | 10, 15 | -17.6 dB | .66 | yes |
 | Wake, east | 599 | 03, 04 | 2011 to 2012 | 10, 12 | -22.6 dB | .60 | yes |
 | Samoa | 965 | 01 | 2023 | 1, 1 | -26.6 dB | .01 | no |
+| Howland | 675 | 01 | 2017 | 1, 1 | -32.1 dB | .09 | no |
 | Kauai | 564 | 01 | 2010 | 1, 1 | -15.0 dB | .75 | no |
 | Kauai | 736 | 05 | 2016 to 2017 | 4, 4 | -35.1 dB | .07 | yes |
-| Howland | 675 | 01 | 2017 | 1, 1 | -32.1 dB | .09 | no |
 
 Every whale stands in [whales.csv](whales.csv), and in [counted.csv](counted.csv) with the reason if it does not count. Its minutes are in [minutes.csv](minutes.csv), its echo in steps of .05 ms in [courses.csv](courses.csv), every recording with its SHA-256 in [recordings.csv](recordings.csv).
 
@@ -83,7 +83,7 @@ Every whale stands in [whales.csv](whales.csv), and in [counted.csv](counted.csv
 - **How far apart?** Two hydrophones at one place differ by 4.7 dB and .16 (15 pairs), two with nothing in common by 5.7 dB and .20 (86 pairs). The same hydrophone at two places differs by 5.9 dB and .17 (4 pairs). So the hydrophone does not carry its number from place to place either.
 - **Do the known recordings foretell the new ones?** Not shown: the order of the four places with three recordings or more in both agrees by +.40 for what comes back (chance .38) and by +.80 for the stretch (.17).
 - **Depth and slope of the ground** do not go with either number, seven places: what comes back with depth -.04 (.96) and with slope +.58 (.19), the stretch +.36 (.44) and +.09 (.86).
-- **A guess for a hydrophone** gets little better if one knows its place: for what comes back it is off by 3.8 dB with the other hydrophones of the place and by 4.4 dB with those of all others, for the stretch by .05 and .13.
+- **A guess for a hydrophone** gets little better for what comes back if one knows its place: with the other hydrophones of the place it is off by 3.8 dB, with those of all other places by 4.4 dB. For the stretch it is .05 and .13. That looks like more, but lots do as well in 11 of 100 (the first line of the table).
 - **How sure could it be?** Not very. If places differ as much as they seem to on known sound, this count finds it in 26 of 100 tries for the first number and in 34 of 100 for the second ([power_here.txt](power_here.txt)).
 
 ## The judge: a ship's sonar
@@ -134,7 +134,7 @@ Weakest ground first:
 | Known and new together, 6 sites, 8 places | +.09, +.19 | +.83 (5.8), +.60 (13) |
 | The first return alone, the late energy alone, 6 sites | +.14, +.49 | |
 
-**What comes back does not follow the sonar.** Under the 30 other limits of [limits.txt](limits.txt) it is -.60 to +.50 and never near a yes.
+**What comes back does not follow the sonar.** Under the 30 other limits of [limits.txt](limits.txt) it is -.60 to +.50 and never near a yes. But six sites are few: even if the sonar and the true worth of the sites agreed perfectly, rule 2 would say yes in 46 of 100 tries only ([power_here.txt](power_here.txt)).
 
 **Why the stretch could.** The beams of a ship's sonar meet the ground at a slant. A smooth ground sends them away like a mirror, and what comes back to the ship was scattered by rough ground or rubble. The same roughness sends late arrivals to a hydrophone. For this reason echo sounders take the tail of the first echo as a sign of rough ground ([Hamilton 2001](https://www.dst.defence.gov.au/sites/default/files/publications/documents/DSTO-TN-0401.pdf), section 3.1.1). Most of what comes back is the mirror's share, and about that slanted beams say little.
 
@@ -248,7 +248,7 @@ Into clicks of 35 whales from 18 known recordings we laid echoes of known size a
 | -10 dB | 33 of 35 | 22 of 35 | -11.6 to -12.0 dB | .04, .31, .61, .80 |
 | -4 dB | 33 of 35 | 27 of 35 | -5.6 to -5.8 dB | .04, .32, .61, .81 |
 
-The sizes come back about 1.6 dB too low, all alike, and the stretch comes back right. **Weak and long echoes are lost more often.** So a place with a weak, long echo has fewer whales here than it should, and those that it has are its stronger ones. This draws the places together.
+The sizes come back about 1.6 dB too low, all alike, and the stretch comes back nearly right. Only weak sharp echoes look longer than they are, .12 to .17 instead of 0. **Weak and long echoes are lost more often.** So a place with a weak, long echo has fewer whales here than it should, and those that it has are its stronger ones. This draws the places together.
 
 ## How high the hydrophones hang
 
