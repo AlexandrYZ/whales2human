@@ -1,4 +1,4 @@
-# Timing still helped predict ending shallower on three reused dates
+# Timing still helped predict ending shallower in the pooled analysis
 
 T-3937 · @loglapa with Codex · [Plan](../../experiments/net-rise/plan.md) · [Replay](../../experiments/net-rise/README.md)
 
