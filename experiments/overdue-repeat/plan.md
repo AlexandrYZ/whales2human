@@ -159,3 +159,18 @@ inside a reconstructed slot without a later B before issue. In the
 screened sensitivity rebuild training, matches and rotations on survivors.
 Movable scores subset predictions after fitting on all eligible training
 groups. Use unrounded distances (binary64), reports to six places.
+
+### After the first score, 2026-12-27
+
+37/38 repeats, no movable A and no survivors. The response competition
+flag includes A2's own continuation, so the strict screen can remove
+nearly everyone by design. Keep the primary results. As a diagnostic
+only, remove A2 itself from response competition, leave all other flags
+intact and count survivors in both datasets. Show how many false slots
+survive even when the deleted row has no dual credit, no other row's
+click within 2 ms of any of its clicks, and valid B gaps and label
+(same checks as B history, no completion deadline for that deleted row).
+Count all changed versus repeated openings for the same A before and
+after requiring the missed slot: drop only the A2-after-slot condition
+for this support diagnostic, retaining the 20 s limit. Do not select
+another cutoff or infer a listener effect from that wider set.
