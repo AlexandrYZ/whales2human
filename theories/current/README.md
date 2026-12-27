@@ -75,6 +75,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3018 · Early and late coda tilt](disjoint-coda-tilt.md) needs independently marked prefixes and continuous follow-up. The Pacific positive prediction failed, and the Mediterranean and Dominica matched comparisons remain open.
 
+[T-3404 · Paired acceleration](../failed/paired-effort.md) found gains on one of six dates. The S2648R mtab_all stroke column is constant. Use independent stroke measures.
+
 [T-3160 · Which historical recordings could support a count comparison?](historical-count-clock.md) Eight dates could work with ideal order. Recover full recordings and independent assignments before scoring returns.
 
 [T-3014 · Pursuit before reduced stroking](pursuit-before-stroke-drop.md) scored event order on four reused Norway deployments. Only one met the frozen cue-arm floor. A new test needs verified arrivals and time-resolved strokes and pursuits on fresh pairs.
