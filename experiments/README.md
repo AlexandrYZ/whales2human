@@ -45828,6 +45828,32 @@ line reads `VERDICT: FAIL`. The checker prints the same losses and
 `recount verdict: FAIL`. Coverage gives 9 eligible codas with 0 misses
 for S782M and 161 eligible with 12 triggered and 0 misses for S28V.
 
+## W01 matched peers scored by the stopping model
+
+[Guide section](../theories/current/ending-guide.md#new-calculation-does-the-gap-length-explain-the-matched-peer-advantage) · [Plan](w01-peer-model-plan.md) (committed before scoring).
+Scores W01's matched forecasts and their peers (from `closing.py`) with the
+T-1177 models R1, R2 and W (from `w01_count_hazard.py`, unchanged). Inputs:
+[S01](../SOURCES.md#s01-dominica-dialogues) `sperm-whale-dialogues.csv` and
+[S02](../SOURCES.md#s02-pacific-codas) `pacific_coda_data.csv`, checked against
+`inputs.sha256`. Python 3.10+ with NumPy; the recount also needs SciPy. No manual steps.
+
+```sh
+python3 -I experiments/w01_peer_model.py --dominica "$S01" --pacific "$S02" --out experiments/w01-peer-model-output.txt
+python3 -I experiments/w01_peer_model_check.py --pacific "$S02" --out experiments/w01-peer-model-check-output.txt
+python3 -I experiments/w01_peer_model_posthoc.py --dominica "$S01" --pacific "$S02" --out experiments/w01-peer-model-posthoc-output.txt   # post hoc, after review
+python3 -I experiments/w01_peer_model_posthoc2.py --dominica "$S01" --pacific "$S02" --out experiments/w01-peer-model-posthoc2-output.txt   # post hoc, after a second review
+python3 -I experiments/w01_peer_model_check2.py --dominica "$S01" --pacific "$S02" --out experiments/w01-peer-model-check2-output.txt   # recount of the other splits and fits
+```
+
+Expected: split B observed excess +17.83, R2 expects +27.50, observed − R2
+95% by year −24.33 to −0.09, verdict `partial, undecided`; split D (Pacific →
+Dominica) R2 share 0.561. The first recount covers split B, the second splits
+A, D and D′, the fits on other Dominica dates and the ridge range. Post hoc:
+E(R2) − E(R1) is +11.94 (B) and +1.76 (D); fitted on the other Dominica dates
+R2 expects +16.65 of +19.33 (share 0.861); 133 of 1,000 other seeds put the
+upper end for split B at or above zero. All five programs take a few seconds
+and write the committed files byte for byte (tested with Python 3.13.14, NumPy 2.5.5 and SciPy 1.18.1).
+
 ## Last buzz of the dive
 
 [Result](../theories/failed/last-buzz.md) · [Frozen plan](last-buzz-plan.md). Place `buzz_events.csv` (from `data/dswp/`) and `buzz_features.csv` (from `data/ceti2024/`) of the [Zaffina et al. release 8ae26d8](../SOURCES.md#s590z-dominica-feeding-buzzes) in an external directory `D`. Both scripts check the SHA-256 digests before reading. Tested with Python 3.14, NumPy, SciPy and pandas.
