@@ -173,3 +173,5 @@ That the third whale heard the coda. That Focal names the animal. A word or a tr
 - A shift that scores no cue is counted as not ≥ the observed statistic. The output reports how many such shifts occurred.
 - Wear remains half-open: `on_whale_s ≤ t < off_whale_s`.
 - Clock check moves only the six listener mappings in the table, each by its own bound.
+
+27 December 2026, after a first score run that dropped one 54-click Focal coda because the program required `nClicks − 1` readable intervals. The plan already said ICI reads stop at 40. The programs now keep a coda with `nClicks` > 41 when the first 40 intervals are positive, and they take the end from `Duration` when that field is usable. The first run scored 246 cues and is kept as a failed program version. The repaired run is the score.
