@@ -31,7 +31,30 @@ The planned comparison gives a **54.1–57.6% increase** for simultaneous pace. 
 
 On all seven single-pair dates, reversing the sign yields the same simultaneous correlation in both directions to numerical precision. The 5 s grid rounds the two effective offsets to exact opposites there. Averaging the two views then retains the variance of a single score. The later change need not do so. Even the third row cannot be read as one displacement per tag. In the March triangle, three equal nonzero shifts would require s+s=s. The last row uses all 27,936 closing triples, enforcing uniform individual shifts, date independence and an independent shift on the fourth tag relative to the third. The [derivation and reusable code](../../experiments/clock-couplings/README.md) give numerical bounds across those laws.
 
+### Why the 15% target is easy to meet
+
+[@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3895#issuecomment-8123109318)
+pointed out that noise can pass this check. The seven single-pair
+dates alone give a lower bound sqrt(7)/8 = .330719, which is
+1.534 times the observed same-sign SD. This follows from the unit
+variance after reversal on each date and independent shifts across
+dates. It already clears 15% without any contribution from the
+triangle.
+
+For an illustrative noise calculation after review, suppose the
+standardized score for a shift and its opposite have zero covariance
+on each of the seven dates. Their same-sign average has variance
+1/2. The remaining date has variance at most one by averaging
+unit-variance scores. Thus the ratio is at least sqrt(7/4.5) = 1.247
+under these design assumptions. The success concerns the coupling
+of controls. It does not establish coordinated behaviour.
+
 ## Does it matter in the tail?
+
+With one common forward shift and its sign reversed in each return
+view, [eight of 216](../../experiments/clock-couplings/robust.txt)
+reach the actual level score. The plus-one rank is **9/217** (4.15%).
+This diagnostic still violates triangle closure.
 
 **Post hoc.** After seeing the spreads we [recorded a second question](../../experiments/clock-couplings/tail-plan.md) before computing its answer. T-429's simultaneous score was 0.72716. None of the original 216 displaced means reached it, giving a plus-one rank of 1/217. Under the last row's laws the probability of matching or exceeding it is **1.52–1.73%**. Even the lower bound exceeds the original 0.5% one-sided threshold. Without 2 March 2015 the probability is 37.6–38.0%. Without 29 April 2014 it is 0.38–0.48%. The latter omission shows why this is a statement about the chosen roster.
 
