@@ -75,13 +75,13 @@ These are the pages' own next steps, not recommendations drawn from the counts.
 - Do received buzzes differ from buzzes that never arrived? [T-273](failed/buzz-locality.md) asks for new synchronized pairs, with movement tracked before arrival.
 - What happens in the second before two whales start together? [T-1099](failed/last-round.md) asks for a third set of tags with labels checked against audio.
 - Can another voice predict *when* a whale changes rhythm? [T02](failed/recipient-pace.md) asks for independently tracked callers and a forecast fixed before the second start.
-- Would our listener designs detect a response known to exist? [T-89](failed/positive-control.md) could score only 1 of 31 exposures and proposes a design that keeps more.
+- Would our listener designs detect a response known to exist? [T-89](failed/positive-control.md) could score only 1 of 31 exposures and proposes a design that keeps more. [T-2794](failed/porpoise-ships.md) ran two ship rules on harbour porpoises, and the known reaction did not show after single ships, so it could not tell either.
 
 ## Limits
 
 - **Pages are not independent tests.** Many reuse the same dates, and one contributor is named first on 257 of them. Never read a share here as the chance that an idea is wrong.
 - **An empty or small cell is not a recommendation.** The test may exist in [current theories](current/), in an [open pull request](https://github.com/DenisSergeevitch/whales2human/pulls) or be impossible with that source.
 - **Only failures are counted.** Nothing here compares them with the predictions that held.
-- **One code hides the rest.** Many pages failed for several reasons. *Contrary* includes missed thresholds that a small sample could not have reached, so *sparse* is undercounted. [#970](https://github.com/DenisSergeevitch/whales2human/pull/970), still open, studies that power question directly.
+- **One code hides the rest.** Many pages failed for several reasons. *Contrary* includes missed thresholds that a small sample could not have reached, so *sparse* is undercounted. [#970](https://github.com/DenisSergeevitch/whales2human/pull/970) studies that power question directly.
 - **The agreement is optimistic.** The same agent coded both passes in one session, with the first codes still in its working context. It measures consistency. An independent reader could differ more: in [#955](https://github.com/DenisSergeevitch/whales2human/pull/955) two blind readers of the log's verdicts disagreed on 16.8%.
 - **Codes come from summaries.** The reader saw the title and a shortened index row. For 49 pages with an unclear row it also read the opening of the page, which the plan had not foreseen. It did not read 649 full pages.
