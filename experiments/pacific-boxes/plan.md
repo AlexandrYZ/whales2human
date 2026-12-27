@@ -188,3 +188,7 @@ Codex read `apart.py` and [named two points](https://github.com/abarsegov/whales
 ## Counts of the test of 2024, 23:48 UTC, before its one score
 
 All 52 weeks are read, the last step ended at 23:48 UTC. No drift has been looked at. 1,825 tracks in 1,181 recordings with a whale, 393 of them with two or more. **46 runs of dates with pairs, 430 pairs of 287 whales** by the counting program; the score also leaves out echoes. Pairs per run: 87, 42, 37, 26, 25, 25, 20, 19, 11, 11, then 36 runs with 1 to 8. Files that could not be read or did not start together: 10 at Barkley, 29 at Clayoquot Slope, 63 at Cascadia Basin, 14 at Endeavour. The score follows with `evaluate.sh` as frozen, whatever it says.
+
+## Outcome of the test of 2024, scored once at 23:50 UTC, written 23:51 UTC
+
+**Held.** All 52 weeks at four places, every array fits (99.2 to 99.9%). Score **+0.21**, turned whales reach it in **0.16%** (limit 2.5%), 46 runs of dates, 430 pairs of 287 whales. The second program gives +0.212 and 0.25%. Everything that was printed is in [evaluation.txt](evaluation.txt). The attempts to break it follow in [the page of the experiment](README.md).
