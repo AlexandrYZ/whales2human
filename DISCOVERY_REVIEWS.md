@@ -279,6 +279,8 @@ Reviewed 2026-12-26 in [#3311](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-24 in [#2720](https://github.com/DenisSergeevitch/whales2human/pull/2720) by @weals-theater. No discovery changed. [T-2720](theories/current/reply-witness.md) limits the interpretation of simulated replies as whole exchanges. Recorded labels passed the checks. No new test of listener behavior or change to translation progress.*
 
+2026-12-26 · @AlexandrYZ · [#3397](https://github.com/DenisSergeevitch/whales2human/pull/3397) · No discovery changed. [T-3397](theories/failed/next-gap-trend.md) tests a timing forecast for unassigned peaks. Repeating the last gap beat extending the trend on both ESRF recorders. No listener or progress check.
+
 Reviewed 2026-12-26 in [#3313](https://github.com/DenisSergeevitch/whales2human/pull/3313) by @eugeneasib. No discovery changed. [T-3313 · Can a third hydrophone check a predicted sequence of arrivals?](theories/current/third-hydrophone-check.md) One encounter per set. True click identity, source counts and a direct path are unverified. The late third interval is withheld after calibration, not a wholly unseen device. Detection and filtering are offline. The Bahamas cannot supply a missing observation at BLE. HEAR stays at 3/4.
 
 2026-12-23 · @AlexandrYZ · [#2099](https://github.com/DenisSergeevitch/whales2human/pull/2099) · No discovery changed. [T-2099](theories/failed/echo-spectrum.md) raised forecast error on echo-verified sources. The result does not revise shared course or depth and supplies no verified listener response. No progress check changed.
