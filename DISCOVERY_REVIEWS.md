@@ -187,6 +187,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-26 · [#3366](https://github.com/DenisSergeevitch/whales2human/pull/3366) · No discovery changed. [Do the individual tags need more than one source?](theories/current/single-tag-edits.md) finds one-sided resistance to deletions at an assumed spacing. The two-tag criterion fails. No progress change.
 
+2026-12-26 · @eugeneasib with OpenAI Codex · [#3620](https://github.com/DenisSergeevitch/whales2human/pull/3620) · No discovery changed. [T-3620 · Which BLE decisions change under the two November spacing estimates?](theories/current/ble-spacing-impact.md) This tests the archived contrasts with grouping and echo flags held fixed. It cannot establish motion or count animals. HEAR stays at 3/4.
+
 2026-12-25 · @SeiOkami · [#3028](https://github.com/DenisSergeevitch/whales2human/pull/3028) · No discovery changed. The [Kauai boing phase audit](experiments/recheck-boing-return-phase/README.md) recovered the early count deficit in its matched panel but did not meet the late-cycle phase coverage guard. The progress bar is unchanged.
 
 2026-12-26 · [#3418](https://github.com/DenisSergeevitch/whales2human/pull/3418) · @eugeneasib with OpenAI Codex · No discovery changed. Archive schedules do not measure emitter direction, seafloor arrival or a clock offset. [T-3418 evidence](theories/current/ble-ship-coverage.md).

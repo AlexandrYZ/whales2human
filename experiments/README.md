@@ -1728,6 +1728,10 @@ For `shuffle.py` (seed `20261225`, adapted from `@solucas1`), expect:
 - `S01: 9 dates, slope +0.9059, shuffled +0.2152, difference +0.691 (+0.418 to +1.053), 0 of 1000 shuffles reach the slope`
 For `variance_ratio.py` (adapted from `@solucas1`), expect overall geometric (plain) means `S02 2.10 (2.57)`, `S01 1.48 (1.84)`, `S01 named excl 9999 1.59 (1.83)` (`1.19` without `1+1+3`), `S19A 2.02 (2.28)`, and neighbors geometric `S02 1.99`, `S01 1.32`, `S01 named 1.33` (`1.02` without `1+1+3`), `S19A 1.66`.
 
+## T-3620 · Which BLE decisions change under the two November spacing estimates?
+
+[Plan](ble-spacing-impact/plan.md) · [Replay](ble-spacing-impact/README.md) · [Result](../theories/current/ble-spacing-impact.md)
+
 ## T-2929 · Elapsed-time click-pace drift during bottom foraging across 7 regions (S429C)
 
 [Results](../theories/failed/s429c-dive-bout-ici-drift.md) · [Plan](s429c-dive-bout-ici-drift/plan.md) · [Scorer](s429c-dive-bout-ici-drift/score.py) · [Independent stdlib check](s429c-dive-bout-ici-drift/check.py).
