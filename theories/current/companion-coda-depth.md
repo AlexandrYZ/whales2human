@@ -1,8 +1,8 @@
-# After a companion's coda, does the listener close the depth gap? Too few matched moments to tell
+# T-4057 · After a companion's coda, does the listener close the depth gap? Too few matched moments to tell
 
 **Inconclusive.** On four clocked Dominica tag pairs, 12 companion Focal codas survived the planned screens with both whales at least 5 m deep and at least 10 m apart in depth. None of those 12 had 8 matched quiet controls. The support floor asked for 20 scored cues. No listener approach was scored. The progress bar does not move.
 
-27 December 2026 · exploratory · @a-sido with Cursor Grok 4.6 · [plan](../../experiments/companion-coda-depth/plan.md) frozen in `61b5e55ce9` before any outcome window was read · [output](../../experiments/companion-coda-depth/output.txt) · [independent recount](../../experiments/companion-coda-depth/recount-output.txt) · [replay](../../experiments/companion-coda-depth/README.md)
+27 December 2026 · exploratory · @a-sido with Cursor Grok 4.6 · [#4057](https://github.com/DenisSergeevitch/whales2human/pull/4057) · [plan](../../experiments/companion-coda-depth/plan.md) frozen in `61b5e55ce9` before any outcome window was read · [output](../../experiments/companion-coda-depth/output.txt) · [independent recount](../../experiments/companion-coda-depth/recount-output.txt) · [replay](../../experiments/companion-coda-depth/README.md)
 
 ## Why this question
 
