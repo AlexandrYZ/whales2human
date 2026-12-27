@@ -19,7 +19,7 @@ def prior(ts, j):
     gaps = [b-a for a, b in zip(ts[j-5:j], ts[j-4:j+1])]
     p = sorted(gaps)[2]
     spread = max(abs(g-p) for g in gaps)
-    if 4*p >= 16*10**8 and p <= N and spread <= p//5 and min(gaps)*4 >= N and max(gaps)*2 <= 3*N:
+    if 400000000 <= p <= N and spread <= p//5 and min(gaps)*4 >= N and max(gaps)*2 <= 3*N:
         return p, spread/p
 
 

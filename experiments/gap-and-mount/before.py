@@ -93,7 +93,7 @@ def screen(tag, ts, dives, wear, a, p, cuts):
     labels = np.select([(4*b <= p5) & (p5 <= 6*b), (9*b <= p5) & (p5 <= 11*b),
                         p5 > 11*b], ["O", "R", "L"], "other")
     cuts.update(labels.tolist())
-    obs = np.rec.fromarrays([u+6, dive[u], t[u], p[ind], rate, b, jitter[u], labels],
+    obs = np.rec.fromarrays([u+6, dive[u], ns[u+5], p[ind], rate, b, jitter[u], labels],
                             names="id,dive,t,depth,rate,beat,jitter,kind")
     return obs, motion
 
