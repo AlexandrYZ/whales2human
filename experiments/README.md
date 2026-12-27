@@ -62901,7 +62901,7 @@ python3 $E/figure.py
 
 Expect `all: 10,981 pair-minutes, +0.343 ms2, SD by chance 0.267, p 0.1038`. Each line of [gate.csv](heard-click/results/gate.csv) names its push, its seed and its set. A push of 2.2 ms made at the whale is planted as 2.06, because the sound keeps 0.88 of a squared push.
 
-## NEW Which track stays nearest at Blake Escarpment?
+## T-3919 Which track stays nearest at Blake Escarpment?
 
 [Result](nearest-shift/results.md), [plan and five input hashes](nearest-shift/plan.md), [exact counts](nearest-shift/summary.txt). Follow-up to [T-3145](../theories/failed/heard-click.md). Python 3.11+, standard library, offline.
 

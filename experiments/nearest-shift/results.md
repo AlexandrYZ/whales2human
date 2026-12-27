@@ -5,7 +5,7 @@
 errors displaced the nearest track about 249 to 250 times on average.
 The same size of error shared by all tracks displaced it 3 to 4 times.
 
-27 December 2026, NEW, @antonakulov with OpenAI Codex.
+27 December 2026, T-3919 ([#3919](https://github.com/DenisSergeevitch/whales2human/pull/3919)), @antonakulov with OpenAI Codex.
 [Plan](plan.md) frozen locally in `110da909ac2d3d969f8c48bb1401b2ee8cf1ccc0`.
 [All counts](summary.txt), [original question](../../theories/failed/heard-click.md),
 [listener guide](../../theories/current/listener-summary.md).

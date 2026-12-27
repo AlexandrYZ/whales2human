@@ -47,7 +47,7 @@ The observed score here stays +0.343 ms², below every 2.2 ms simulation under e
 
 ## Which neighbour stays nearest?
 
-27 December 2026, NEW, @antonakulov with OpenAI Codex. The [range sensitivity check](../../experiments/nearest-shift/results.md) kept the scored candidates fixed. Only 2,886 of the 6,489 B-minutes had more than one candidate. With a horizontal range change of ±15% per track for the whole recording, the nearest changed 8.49 to 8.57 percentage points more often on average than with a shared change. The planned 10-point contrast failed. Actual range errors remain unmeasured here. Neither the response score nor its calibration was recomputed.
+27 December 2026, T-3919 ([#3919](https://github.com/DenisSergeevitch/whales2human/pull/3919)), @antonakulov with OpenAI Codex. The [range sensitivity check](../../experiments/nearest-shift/results.md) kept the scored candidates fixed. Only 2,886 of the 6,489 B-minutes had more than one candidate. With a horizontal range change of ±15% per track for the whole recording, the nearest changed 8.49 to 8.57 percentage points more often on average than with a shared change. The planned 10-point contrast failed. Actual range errors remain unmeasured here. Neither the response score nor its calibration was recomputed.
 
 ## What this cannot say
 
