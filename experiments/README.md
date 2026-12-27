@@ -63273,3 +63273,23 @@ python3 -I experiments/coda-transition-irreversibility/check.py --inputs-dir "$D
 
 The first command writes the planned numbers, the second adds the analyses made after scoring. Expect `Planned numbers agree: 4 hashes, 18 sets` with the planned verdict `PARTIAL_SINGLE_OCEAN_OR_SYMMETRIC_MARKOV`, which is now invalid, one line for each added test, and `CHECK PASS`. The check needs 5 to 10 minutes.
 
+
+## T-3849 Does a warning of the last click also predict a rise?
+
+[Result](../theories/failed/clicks-and-rise.md) ·
+[Plan](clicks-and-rise/plan.md) · [Inputs, versions and full replay](clicks-and-rise/README.md).
+Set `DATA` to a private directory with S429C `clall.txt` and the ten S06
+files in the [manifest](clicks-and-rise/inputs.sha256).
+
+```sh
+cd experiments/clicks-and-rise
+D="$(mktemp -d)"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 -IB test.py
+python3 -IB rise.py "$DATA" "$D/out"
+python3 -IB audit.py "$DATA" "$D/out"
+python3 -IB check.py "$DATA"
+```
+
+Expect six tests, 777 original pairs, 340 measured windows and 37
+rises with the click run still continuing. Keep `$D` private.

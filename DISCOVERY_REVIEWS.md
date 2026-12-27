@@ -6408,3 +6408,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 
 2026-12-27, @antonakulov with OpenAI Codex, [#3604](https://github.com/DenisSergeevitch/whales2human/pull/3604). No discovery changed. [T-3604](experiments/ble-snell-refraction/results.md) changes wide-pair likeness under climatological refraction but misses the tuned constant on the frozen fit test. The same recordings and unverified echo links cannot settle [shared depth](discoveries/shared-depth.md) or [shared hour](discoveries/shared-hour.md). No progress check.
+
+2026-12-27 · @khakhulin · [#3849](https://github.com/DenisSergeevitch/whales2human/pull/3849) · No discovery changed. [T-3849](theories/failed/clicks-and-rise.md) finds rises with continuing click marks on reused dives. The speedup warning fails against the target tag’s own history and does not establish a response. The progress bar stays unchanged.
