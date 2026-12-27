@@ -95,11 +95,13 @@ def collect(root):
             sections[c.tag, c.section].append(c)
 
     losses = Counter()
+    pairs = 0
     cases = []
     for group in sections.values():
         own = sorted((x for x in group if x.focal), key=lambda x: (x.start, x.row))
         others = [x for x in group if not x.focal]
         for p, q in pairwise(own):
+            pairs += 1
             result = freeze(p, q.start, others)
             if isinstance(result, str):
                 losses[result] += 1
@@ -108,16 +110,14 @@ def collect(root):
             if fourth(q) is None:
                 losses["Q"] += 1
                 continue
-            if q.n != p.n:
-                losses["count"] += 1
-                continue
             quartet = c, p, a, q
-            errors = tuple(abs(bend(q) - value) for value in estimates)
+            target = bend(q)
+            errors = tuple(abs(target - value) for value in estimates)
             same = a.n == c.n and bool(types[a.row]) and types[a.row] == types[c.row]
-            cases.append(Case(quartet, errors, bend(a) - bend(p), bend(c) - bend(p),
-                              bend(q) - bend(p), screen(quartet, others, linked, disputed), same))
+            cases.append(Case(quartet, errors, bend(a) - estimates[0], bend(c) - estimates[0],
+                              target - estimates[0], screen(quartet, others, linked, disputed), same))
     print("labelled, selected, sections, B pairs, losses:", len(calls),
-          sum(map(len, sections.values())), len(sections), losses.total() + len(cases), dict(losses))
+          sum(map(len, sections.values())), len(sections), pairs, dict(losses))
     return sorted(cases, key=lambda x: (x.day, x.calls[-1].start, x.calls[-1].row))
 
 
@@ -132,8 +132,18 @@ def report(label, cases):
     print(label, len(cases), len(days), *(f"{fmean(col):.9f}" for col in zip(*means)))
 
 
+def by_date(cases):
+    for date in DATES:
+        report(date, [x for x in cases if x.day == date])
+    for date in DATES:
+        if any(x.day == date for x in cases):
+            report("omit " + date, [x for x in cases if x.day != date])
+
+
 def main(root, show):
-    cases = collect(root)
+    usable = collect(root)
+    cases = [x for x in usable if x.calls[1].n == x.calls[-1].n]
+    print("excluded by count:", len(usable) - len(cases))
     rows = {i for x in cases for i in x.lines}
     print("distinct sections, rows, prefix clicks:",
           len({(x.calls[1].tag, x.calls[1].section) for x in cases}), len(rows), len(rows) * 4)
@@ -154,15 +164,18 @@ def main(root, show):
     print("strict", dict(Counter(x.screen for x in cases)))
     print("sample n dates MAE(P) MAE(zero) MAE(C) MAE(A) mean(d*r) mean(d*d)")
     report("all", cases)
-    for date in DATES:
-        report(date, [x for x in cases if x.day == date])
-    for date in DATES:
-        report("omit " + date, [x for x in cases if x.day != date])
+    by_date(cases)
     report("opposite", opposite)
     report("A!=P", [x for x in cases if x.calls[2].n != x.calls[1].n])
     report("same A,C type and count", [x for x in cases if x.same_type])
     report("disjoint", disjoint)
-    report("strict", [x for x in cases if x.screen == "keep"])
+    strict = [x for x in cases if x.screen == "keep"]
+    report("strict", strict)
+    print("Post hoc checks")
+    by_date(strict)
+    dates = {x.day for x in strict}
+    report("primary on strict dates", [x for x in cases if x.day in dates])
+    report("before count filter", usable)
     if show:
         print("date C P A Q errors(P zero C A) opposite different_count same_type screen")
         for x in cases:
