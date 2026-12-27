@@ -1,14 +1,48 @@
-# Tempo closeness in Dominica dialogues spans 0–15 s rather than a 5 s-specific immediate step (T-1866 follow-up)
+# T-2068 · Closeness in tempo is not special to the first 5 s, and its size depends on how calls are sorted by rhythm
+
+**Corrected on 27 December 2026.** By most ways of sorting calls, two voices off Dominica are closer in tempo within 15 s than further apart in the same exchange. We published a step of +.035 to +.052. That size cannot be read as tempo alone, because our sorting put two different rhythms into one class. With the call types listed by the authors of the data it is +.020 to +.034 and holds in both tables. With another sorting that keeps the two rhythms almost apart it is +.001 to +.011 and not told from zero. With no sorting does an effect special to the first 5 s pass our rule. [The correction](#correction-27-december-2026-the-rhythm-class-decides-the-size) has all of them. The rest of the page is as published, with dated notes.
 
 - **Status:** Exploratory follow-up to [T-1866](tempo-agreement-scale.md) and [T-1560](agreement-scale.md) on reused Dominica catalogues [S01](../../SOURCES.md#s01-dominica-dialogues) and [S19A](../../SOURCES.md#s19a-retagged-deployment). Retires no T-1866 measurement; refines the timescale interpretation from `< 5 s` to roughly `0–15 s` local co-variation.
 - **Plan:** Pre-registered and frozen in [plan.md](../../experiments/tempo-agreement-windows/plan.md) (`75291c73d`) before scoring.
-- **Owner:** @lebedevilya with Antigravity · 2026-12-23.
+- **Owner:** @lebedevilya with Antigravity · 2026-12-23. Corrected by @lebedevilya with an AI agent · 2026-12-27 · [#9999](https://github.com/DenisSergeevitch/whales2human/pull/9999).
+- *Title corrected on 27 December 2026.* It said that the closeness "spans 0–15 s". Nothing marks 15 s as its end: [T-2307](two-animals-tempo.md) by @maxim-k found it changing beyond 45 s on the four largest dates.
+
+## Correction, 27 December 2026: the rhythm class decides the size
+
+**The fault.** Tempo here is counted within a rhythm class: the click count and which gaps exceed 1.5 times the median gap. Five clicks have four gaps, and the median of four is the mean of the two middle ones. A `1+1+3` has two long and two short gaps, so its median lies between them and mostly no gap counts as long. In S19A 1,720 of 1,989 `1+1+3` calls fall into one class with 600 of 609 even five-click calls (`5R1`, `5R2`, `5R3`). A `1+1+3` is mostly longer than a `5R1`, the most common even five, so "closer in tempo" was partly "of the same rhythm".
+
+@maxim-k and the reviewers of [T-2307](two-animals-tempo.md#trying-to-break-it) saw this first, for their own step: +.040 with our class, +.014 with the lower middle gap, +.023 with the listed types. @makifag [saw the steps of T-1866 fall to less than half](setting-dive.md#tempo-the-rule-said-yes-but-it-was-two-types) with quick five-click calls apart, on nine days. New here is only the rerun of our own programs.
+
+**The rerun.** Only the class changes. Rows, windows, 999 shuffles, seeds and the verdict rule stay as frozen. The number is how much closer two voices are than over 15 s apart, with the 95% band of the plan from redrawn days.
+
+| Calls sorted by | `1+1+3` in the class with most even fives (S19A, of 1,989) | S01, 0–5 s | S01, 5–15 s | S19A, 0–5 s | S19A, 5–15 s | Rule of T-2068 |
+| --- | ---: | --- | --- | --- | --- | --- |
+| Gaps over 1.5 × median, **published** | 1,720 | +.052 (+.020 to +.092) | +.042 (+.015 to +.072) | +.045 (+.013 to +.082) | +.035 (+.003 to +.067) | `BROAD_15S_LOCAL` |
+| The same, lower middle gap | 144 | +.001 (−.014 to +.013) | +.003 (−.013 to +.022) | +.003 (−.014 to +.016) | +.011 (−.014 to +.039) | `INCONCLUSIVE` |
+| The same, upper middle gap | 1,980 | +.058 (+.024 to +.102) | +.042 (+.015 to +.074) | +.048 (+.015 to +.089) | +.034 (+.0002 to +.067) | `BROAD_15S_LOCAL` |
+| Click count only | 1,989 | +.059 (+.014 to +.108) | +.039 (+.003 to +.077) | +.045 (−.0002 to +.093) | +.029 (−.005 to +.065) | `INCONCLUSIVE` |
+| Type listed in S19A | 0 | +.034 (+.018 to +.052) | +.024 (+.009 to +.041) | +.024 (+.008 to +.042) | +.020 (+.008 to +.038) | `BROAD_15S_LOCAL` |
+| Listed type, the even fives as one, *added after the others were seen* | 0 | +.025 (−.006 to +.050) | +.017 (−.004 to +.036) | +.017 (−.002 to +.033) | +.017 (+.0004 to +.034) | `INCONCLUSIVE` |
+
+- **Shuffled calls** give p .006 or less in all four columns, except with the lower middle gap (p .175 to .614).
+- **No sorting is without fault.** The published one, the upper gap and the click count mix the two rhythms. The lower gap leaves 144 `1+1+3` among the even fives and spreads 163 more over other classes. The listed types split the even fives by duration, which is tempo itself. Joined again, the step is smaller and its band touches zero.
+- **What the plan says, and why we do not lean on it.** By the letter of the [plan](../../experiments/tempo-class/plan.md) the finding stays and only its size changes, since only the listed types count as keeping the rhythms apart. The lower gap misses that limit narrowly: 7% of `1+1+3` against 5%. With a limit of 10%, or with the sixth sorting counted, the plan gives "depends on the class". We take the second, more careful reading.
+- **Too few days for these bands.** [T-2775](../../experiments/few-days/README.md) by @Danikanik showed that bands from 13 or 14 redrawn days are too narrow. With a fairer one our published verdict turns to inconclusive: S19A at 5–15 s then runs from −.001 to +.072. With a t interval over the days only the listed types stay above zero in all four columns (lowest end +.004). Also, [T-2598](../../experiments/text-after-rule/README.md) by @Danikanik showed that the published lower end moves across zero with the random generator, +.0027 or −.0009. With 400,000 draws it is +.0024, so the published verdict stands by its own rule, barely.
+- **An effect special to the first 5 s is not shown, with any sorting.** 0–5 s against 5–15 s gives +.002 to +.021, p .065 or more against shuffled calls, though with the upper gap, the click count and the listed types (S19A only) the band from days lies above zero. Without calls under 1 s apart it is −.005 to +.014, and every band contains zero. A small extra step is not excluded.
+- **Types for S01.** That table lists none. We took them from the same calls in S19A. 85 of 3,428 found no partner and form classes of their own by click count. S19A has no such rows and gives the smaller step.
+- **Caller numbers.** [T-2618](number-two.md) by @NikitaZhidkov gave the numbers of S01 new names in each conversation: the published excess within 5 s goes from +.047 to +.039. That was not combined with the other sortings.
+
+**What to believe:** some closeness beyond rhythm is likely, but its size, and by some sortings its existence, hangs on how calls are sorted. Do not quote +.05 as a tempo effect, and do not quote zero either. The recordings are the same as before, so none of this is a new test.
+
+[Plan](../../experiments/tempo-class/plan.md), written with the outcome partly known · [program](../../experiments/tempo-class/score.py) · [all contrasts](../../experiments/tempo-class/output.txt) · [second program](../../experiments/tempo-class/check.py), [output](../../experiments/tempo-class/check.txt) · [replay](../../experiments/README.md#tempo-with-other-rhythm-classes)
 
 ## Question
 
 [T-1866](tempo-agreement-scale.md) showed that kind-centered log-tempo (`ln(mean_ICI) - mean_kind(ln(mean_ICI))`) under different caller labels is closer within `0–5 s` than beyond `15 s` in the same episode. Review on `#1866` asked for side-by-side scoring of `0–5 s`, `5–10 s`, and `10–15 s` against `> 15 s`, a direct matched-call contrast of `0–5 s` against `5–15 s`, explicit reporting of permutation null means, and consistent **keep-one-copy** cross-tag deduplication on both `S01` and `S19A`.
 
 ## Pre-registered Verdict: `BROAD_15S_LOCAL`
+
+*Note of 27 December 2026: these are the published numbers, with the class that mixes two rhythms. Read them with [the correction](#correction-27-december-2026-the-rhythm-class-decides-the-size).*
 
 Across both `S01` (`3,428` kept calls after keep-one-copy cross-tag dedup, `13` days) and `S19A` (`3,485` kept calls after keep-one-copy cross-tag dedup, `14` days):
 
@@ -50,7 +84,7 @@ Across both `S01` (`3,428` kept calls after keep-one-copy cross-tag dedup, `13` 
 - **Row counts:** `S01` (`3,840` total → `3,428` kept: dropped `14` invalid, `22` short/bad ICI, `30` within-`REC` dups, `346` cross-tag dups). `S19A` (`3,933` total → `3,485` kept: dropped `62` short/bad ICI, `60` within-`Tag` dups, `326` cross-tag dups).
 - **Post-review sensitivity (`S19A` without within-tag ICI dedup):** Because within-tag ICI matching drops `60` rows across bouts (`57` separated by `> 1 s`), `score.py` and `check.py` also score `S19A` with **cross-tag deduplication only** (`3,527` kept calls, `344` cross-tag dups dropped). Every conclusion is unchanged: `W_0_5` `+0.04602 [+0.01361, +0.08461]` (`1,956` calls, excess `+0.04213`, `p_c = 0.0010`), `W_5_10` `+0.04323` (`p_c = 0.0020`), `W_10_15` `+0.03106` (`p_c = 0.0070`), `W_5_15` `+0.03635` (`p_c = 0.0010`), while matched `step_imm` (`0–5 s` vs `5–15 s`) is `+0.01143 [-0.00076, +0.02195]` (`p_c = 0.3480`) and `step_imm_1_5` is `-0.00218 [-0.02823, +0.01552]` (`p_c = 0.8880`).
 - **Shared deployments & retrospective labels:** `S01` and `S19A` overlap heavily on 2014–2016 Dominica recordings. Even across `0–15 s`, undirected closeness does not separate directional answering from shared local bout state or retrospective caller-label splits (see [T-34](../failed/rubato-following.md)).
-- **Next decisive test:** Score `0–5 s` vs `5–15 s` vs `> 15 s` (and a prior-tempo-controlled directional model) on acoustically localized multi-whale recordings from untouched encounters.
+- **Next decisive test:** *(27 December 2026: fix one way of sorting rhythms before the score, as [T-2307](two-animals-tempo.md#what-would-settle-it) asks.)* Score `0–5 s` vs `5–15 s` vs `> 15 s` (and a prior-tempo-controlled directional model) on acoustically localized multi-whale recordings from untouched encounters.
 
 ## Reproduce
 

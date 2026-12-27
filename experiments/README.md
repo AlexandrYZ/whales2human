@@ -58959,6 +58959,20 @@ Follow-up to [T-1866](../theories/current/tempo-agreement-scale.md) scoring lag 
 - Independent verifier: [experiments/tempo-agreement-windows/check.py](tempo-agreement-windows/check.py)
 - Report: [theories/current/tempo-agreement-windows.md](../theories/current/tempo-agreement-windows.md)
 
+## Tempo with other rhythm classes
+
+Correction of the two sections on [T-1866](../theories/current/tempo-agreement-scale.md) and [T-2068](../theories/current/tempo-agreement-windows.md#correction-27-december-2026-the-rhythm-class-decides-the-size) · [plan](tempo-class/plan.md) · [#9999](https://github.com/DenisSergeevitch/whales2human/pull/9999). `score.py` imports both old programs, changes only the rhythm class and uses the standard library. `check.py` reads the tables by itself, has its own shuffles and needs NumPy. Set `D` to a folder with the tables of [S01](../SOURCES.md#s01-dominica-dialogues) and [S19A](../SOURCES.md#s19a-retagged-deployment). `score.py` refuses other files.
+
+```sh
+E=experiments/tempo-class
+A="$D/S01/sperm-whale-dialogues.csv"
+B="$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -I $E/score.py "$A" "$B" | diff - $E/output.txt
+python3 -I $E/check.py "$A" "$B" | diff - $E/check.txt
+```
+
+Expect no difference. The class `mean_middle` gives the published numbers of both pages, such as +0.05228 for `S01 W_0_5` and +0.04781 for T-1866. `listed_type` gives +0.03381 and +0.03470. The check ends with `ALL AGREE`. On eight cores busy with other work the first took 8 to 20 minutes and the second 2 to 3.
+
 ## Accent inside one clan
 
 [Page](../theories/current/accent-one-clan.md) · [Plan](accent-one-clan/plan.md) · [Second plan](accent-one-clan/plan-2.md) · [Saved output](accent-one-clan/results/)
