@@ -6,6 +6,8 @@ T-3563 · [#3833](https://github.com/DenisSergeevitch/whales2human/pull/3833) ·
 
 [Plan](plan.md) · [Code](main.py) · [Scores](scores.csv) · [Independent replay](order.md)
 
+[Transfer beyond the original recording blocks](transfer.md) gave 35 correct in 53 decisions. Only two evenings reached the prespecified minimum, so transfer remains unconfirmed.
+
 ## Hold the local pair fixed
 
 Use [@weals-theater's #3563](../peak-restarts/README.md) unchanged. For 230 local click pairs, one or more remote receivers put the projected arrivals 6 to under 26 ms apart and at least one other receiver placed them 34 to 150 ms apart. A train is represented if its own remote list has a mark within 1.5 ms of its projection. The original work measured joint reporting. Here we condition on just one train being represented. Absence from a list does not imply absence from audio.
