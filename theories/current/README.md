@@ -29,9 +29,13 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3326 · Can two clicks arriving together look like a pause?](ble-missing-middle.md) Shortening peak spacing found both directions in 13/24 close pairs, up from one. With known midpoints and flanks a four-channel check flagged 84–99% of controlled overlaps on two test deployments. The natural gap test lacked six matches. Try fresh simultaneous recorders. [Would a returning echo fit?](../../experiments/ble-missing-middle/echoes.md) Five unique pairs changed order, conditional on their track assignments. [One close pair off Mauritius](../../experiments/ble-missing-middle/isolated.md) shows why the choice of peak matters.
 
+[T-3971 · Is the second peak a surface return?](echo-spacing.md) · @weals-theater · [#3971](https://github.com/DenisSergeevitch/whales2human/pull/3971). Two local gaps exclude one image for 56 of 67 two-track cases at 281 m and no matched echo candidates. Test against known paths on surveyed arrays.
+
 [T-3368 · Choosing a hunting depth by pace](pace-depth-choice.md) saved 0.375 m against pooling. Choosing the deeper track did better. Test new tagged trios in which the faster train is shallower.
 
 [T-2061 · Two companions buzzed](buzz-priority.md). On one trio the first marked depth cost 0.456 m against averaging. Only three of nine shallower-first cases changed the forecast. Seek trios with more such disagreements and measured arrivals.
+
+[T-3697 · Drift relative to a third track](relative-drift.md) · @ormeilu · [#3697](https://github.com/DenisSergeevitch/whales2human/pull/3697). Six forecasts had no paired outcome. Even choosing roles after seeing follow-up left no eligible trio. Measure common turning independently and follow three separated directions continuously.
 
 [T-3325 · Can any displacement fit all BLE contrasts?](ble-common-vector.md) · @eugeneasib · [#3325](https://github.com/DenisSergeevitch/whales2human/pull/3325). No single deletion works across 60 file pairs or nine dates. After removing the known pair, the 139 remaining contrasts still require 121.59 m more tolerance on each side. Inspect the three binding minutes with independent clocks and path assignments.
 
