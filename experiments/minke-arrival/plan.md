@@ -38,3 +38,28 @@ Ranges: whole days drawn again. Worlds: 20 with tracks moved and nothing planted
 Written 2026-12-26 before running.
 **E. A 28 s association window** (older Navy chain, Martin 2013). Planted in moved tracks: each recorder misses a listener's call for 28 s after the neighbour's call reached it, calls need 4, 8 or 24 recorders. The result survives if none of these worlds passes the score's rule (gain above 180.0 and whale's clock ahead by more than 11.1).
 **F. Whose clock does the START follow?** Time measured from arrival at the whale; cases grouped by how much earlier the call reached the recorders (lead). Start against lead: 0 if the whale's hearing sets it, -1 if the recorders do. Survives if the range holds 0 and leaves out -0.5. Checked on worlds of both kinds.
+
+## Within one call, 27 December 2026, public before its score
+
+**Why.** @DenisSergeevitch found in [review](https://github.com/DenisSergeevitch/whales2human/pull/3671) that `real.py` picks calls with far-apart listeners and then pools all listeners by day and distance. So rule 2 above, "compared within the call", was never tested. The old second column is a pooled part of the table and nothing more. This is the test it should have been.
+
+**Seen before.** All rows, the pooled results (0.70 and 0.95 s per km) and the paired recount (the nearer listener's dip 9.5 s earlier). So this can only say whether the pooled result survives inside single calls.
+
+**Test** ([within.py](within.py)). Same cases as before: calls with slow listeners whose distances differ by 10 km or more. For each call and each 3-s step in the 90 s after it, if one of its listeners calls, which one? Each listener's chance is its own pace, times a factor for its distance and its place against the recorders, times a factor for the time since the sound reached it: ten 6-s steps in the first minute after arrival, 1 outside. Whatever all listeners of a call share at one moment cancels. The delay per km is free, 0 to 1.5 in steps of 0.1. *Gain* is twice the log likelihood won over a delay of 0. *Clock* is how far arrival at the whale beats arrival at the recorders.
+
+**Changed on made-up worlds only.** A first version had 80 free steps and read planted listeners at 1.3. It was replaced by the ten steps before any real row was scored.
+
+**Made-up worlds** ([within_worlds.jsonl](within_worlds.jsonl), 25 of each, seed 2). They hold about half as many calls as the real table.
+
+| World | Gain, lowest to highest | Clock | Delay, mean |
+| --- | ---: | ---: | ---: |
+| A listener is planted, true delay 0.67 | 71 to 151 | 46 to 127 | 0.87 |
+| Nothing | 13 to 34 | −11 to 15 | |
+| Quiet at one shared moment | 10 to 38 | −15 to 12 | |
+| The same, far listeners half as much | 17 to 52 | −5 to 39 | |
+| Recorders lose calls by their own clock | 17 to 45 | −128 to −48 | |
+| Single recorders miss calls | 15 to 45 | −20 to 12 | |
+
+The fit reads a planted 0.67 as 0.87, so it leans high and is no measurement of the speed of sound.
+
+**Rule.** The result holds within the call if all three are true: gain above **104** and clock above **78** (twice the highest of the 125 worlds without a listener, because the real table is larger), and the 95% range of the delay over 200 redraws of days lies above 0.33 and holds a value from 0.6 to 0.9. Otherwise the page says that the travelling quiet is not shown within single calls. Winters are shown without a vote.
