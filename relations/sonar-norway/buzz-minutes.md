@@ -20,9 +20,18 @@
 
 The join checks every shared minute for the two affected tags. It finds **257** paper zeros with OSF buzzes: 140 on `244a`, 117 on `255b`, matching all 17 [plot-audit windows](../../experiments/buzz-marks/output.txt). The [published R code](https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_code.R) admits 144 to the exposure fit and 131 to its baseline fit. It excludes 113 as `NF Active`; OSF calls 112 of those `LRS` and one `Descent`. Restoring `BUZZ_pres` alone leaves those exclusions in place.
 
+## Only these two tags?
+
+As far as anybody can see, yes. @sergey-nechaev [looked at the others](https://github.com/DenisSergeevitch/whales2human/pull/4023#issuecomment-8125574042), and we got the same numbers in a second way.
+
+- The two releases share eight tags. In `245a`, `259a` and `259b` every minute agrees.
+- In `241a`, `254a` and `255c` some minutes differ, but as many one way as the other: 23 and 19, 81 and 79, 18 and 20. The two tables cut their minutes at other seconds. Every buzz minute of one table has one in the other within a minute.
+- In `244a` and `255b` 132 and 116 buzz minutes at OSF have none in the paper's table within a minute. The other way round there is no such minute.
+- On the drawn pages of 14 other recordings of 2019 [no minute is lost](../../experiments/buzz-marks/README.md) among 10,041. `259a` is on no page, but it is one of the three above.
+
 ## Small steps for others
 
-- [ ] 15 min: Run `python compare.py Supplementary_data.Rdata mtabs.rd` with `pyreadr` and `pandas`. Compare its 257 lines with the [counts](buzz-minutes/counts.csv) and the 17 plot windows.
+- [ ] 15 min: Run `python compare.py Supplementary_data.Rdata mtabs.rd` with `pyreadr` and `pandas`. Compare its 257 lines with the 17 plot windows. The counts were [counted again](buzz-minutes/check-sergey-nechaev.md) with another program.
 - [ ] 30 min: Compare the original R buzz fits with the [plot repair](../../experiments/buzz-marks/plots.py), holding states fixed. Label this a sensitivity check, not a reconstruction.
 
 ## What is not sure

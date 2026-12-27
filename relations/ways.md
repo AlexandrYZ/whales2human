@@ -23,7 +23,7 @@ Bring the DOI, the version, the file and rows, one way to repeat it, and what to
 | Dryad | [Helpdesk](https://datadryad.org/contact) | [Curators look at updates by the depositor](https://datadryad.org/publication_policy), old versions stay |
 | Mendeley Data | Depositor | [A new version](https://data.mendeley.com/faq) |
 | Zenodo | Depositor | [Small edits within 30 days](https://help.zenodo.org/docs/deposit/manage-files/), then a new version |
-| NOAA NCEI | [Passive acoustic archive](https://www.ncei.noaa.gov/products/passive-acoustic-data) | A warning or update beside the recordings, [as in this case](https://storage.googleapis.com/noaa-passive-bioacoustic/boem/audio/boem_ngomexpam/rockhopper/dep04_s9/docs/Important_Note_Dep04_S09_RH406.txt) |
+| NOAA NCEI | [Passive acoustic archive](https://www.ncei.noaa.gov/products/passive-acoustic-data) | Its paper on fair use [asks users to get in touch](https://www.ngdc.noaa.gov/mgg/pad/docs/pad_fair_use.pdf#page=2) with whoever is responsible for the recordings. A warning or update beside them, [as in this case](https://storage.googleapis.com/noaa-passive-bioacoustic/boem/audio/boem_ngomexpam/rockhopper/dep04_s9/docs/Important_Note_Dep04_S09_RH406.txt) |
 | NOAA map of detections | [PARS team](https://passiveacoustics.fisheries.noaa.gov/pars/guide/contact.html) | [Corrections by the submitter](https://passiveacoustics.fisheries.noaa.gov/pars/guide/instructions.html#data-corrections) |
 | OBIS, GBIF | [Report on the dataset](https://www.biodiversity.aq/post/2025/how-to-feedback-gbif-obis/) | The publisher updates the source, the copies follow |
 | GitHub, Hugging Face | Issue or pull request | Public at once, final when merged |
