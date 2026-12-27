@@ -200,3 +200,18 @@ there and same-count donor expectation as before. For k=1
 only timing can contribute. Report whether the three
 deletion hits share the same unordered input types (S19A guy_coda_type).
 These are descriptions of annotation limits, no new candidate.
+
+## 2026-12-27 · After the prefix-only count
+
+There were 12/22 and 1/9 four-plus-one hits. B continued
+in every case. The B-shape control is invariant to a single
+click. To check the only remaining cue, replace the bridge
+on each four-click A by every other bridge in the original
+uncapped switch sample within its block and ordered roles.
+Report paired observed vs expected counts, also matching B
+count and separately A count, and restricting to earlier
+bridges (donor B starts before query A). Give the number of
+four-click A prefixes that admit any fifth click under the
+two-date rule. For each hit count whether A alone and B alone
+also match as complete calls, and switches with bridge >150 ms.
+No search for a different threshold or comparison set.

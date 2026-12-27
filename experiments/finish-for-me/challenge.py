@@ -1,4 +1,5 @@
 """Sensitivity checks on the two primary samples. See plan.md."""
+import csv
 import sys
 from collections import Counter, defaultdict
 from fractions import Fraction as F
@@ -52,7 +53,8 @@ def split(gaps, rows):
     return None
 
 
-def audit(blocks, bad, ref, book, omit=()):
+def audit(blocks, bad, ref, book, omit=(), names=None):
+    prefixes = defaultdict(list)
     best, counts = [], Counter()
     shortest = 100
     scaled_null = []
@@ -64,7 +66,17 @@ def audit(blocks, bad, ref, book, omit=()):
             if a in bad or b in bad or a.role==b.role:
                 continue
             t = a.times+b.times
-            if len(t)>10 or not 10000<=b.start-a.times[-1]<=10**6:
+            if not 10000<=b.start-a.times[-1]<=10**6:
+                continue
+            k = 5-len(a.times)
+            if 1<=k<=len(b.times):
+                head = a.gaps+(b.start-a.times[-1],)
+                pool = [r for r in clean if r!=b and r.role==b.role and len(r.times)==len(b.times)]
+                def completes(r):
+                    return book(head+r.gaps[:k-1], len(a.gaps)).full>=2
+                prefixes[k].append((a, b, completes(b), len(b.times)==k,
+                                    [(r, completes(r)) for r in pool]))
+            if len(t)>10:
                 continue
             shortest = min(shortest, len(a.times), len(b.times))
             x = tuple(v-u for u, v in pairwise(t))
@@ -88,13 +100,21 @@ def audit(blocks, bad, ref, book, omit=()):
                 if book(gaps, 0).full>=2:
                     edits.append(j+1)
             if edits or add is not None:
-                print('edit', ident, 'delete positions', edits, 'split gap', add)
+                print('edit', ident, 'delete positions', edits, 'split gap', add,
+                      (names[a.line], names[b.line]) if names else '-')
             counts['delete'] += bool(edits)
             counts['insert'] += add is not None
             donors = [r for r in clean if r!=b and r.role==b.role and len(r.times)==len(b.times)]
             if donors:
                 hits = sum(book(x[:cut+1]+r.gaps, cut).scaled>=2 for r in donors)
                 scaled_null.append((a.group, book(x, cut).scaled>=2, hits/len(donors)))
+    for k, cases in prefixes.items():
+        print('five', k, len(cases), sum(v[2] for v in cases), sum(v[3] for v in cases))
+        for past in (False, True):
+            keep = [(hit, [ok for r, ok in pool if not past or r.times[-1]<a.start])
+                    for a, b, hit, end, pool in cases]
+            print('five donors', past, sum(bool(ds) for h, ds in keep),
+                  sum(h for h, ds in keep if ds), sum(sum(ds)/len(ds) for h, ds in keep if ds))
     print('challenge', len(best), shortest, min(best), counts)
     print('scaled donors', len(scaled_null), sum(v for d, v, p in scaled_null),
           sum(p for d, v, p in scaled_null))
@@ -107,6 +127,8 @@ if __name__ == '__main__':
     for d, g in raw:
         ref[len(g)+1].append((d, g))
     book = run.library(raw)
-    audit(blocks, run.screen(blocks)[0], ref, book)
+    with (root/'S19A/dswp-2014-2016-retagged-maor-2025.csv').open() as f:
+        names = {i: r['guy_coda_type'] for i, r in enumerate(csv.DictReader(f), 2)}
+    audit(blocks, run.screen(blocks)[0], ref, book, names=names)
     sheets, flags = run.worksheets(root)
     audit(sheets, run.screen(sheets, flags)[0], ref, book, run.may.DISPUTED)
