@@ -14,6 +14,8 @@ day forecasts with_repeats
 20181006 31 23
 20181008 1 0
 Range corrected 435 shared issues 164 upper bound on matching rows 363
+fit under 70 focal files/rows 0 0 previous files/rows 0 0
+fit missing focal files/rows 0 0 previous files/rows 0 0
 Matches season_checks.table in six columns to 1e-10 419
 Largest absolute change in projected pool before clipping
 AMAR508.20180714T030934Z.flac 360 B 0 -0.59909081 -0.37093920 repeated [1]
@@ -39,11 +41,24 @@ day forecasts with_repeats
 20181006 36 23
 20181008 1 0
 Range corrected 435 shared issues 173 upper bound on matching rows 378
+fit under 70 focal files/rows 0 0 previous files/rows 0 0
+fit missing focal files/rows 0 0 previous files/rows 0 0
 Matches season_checks.table in six columns to 1e-10 439
 Largest absolute change in projected pool before clipping
 AMAR508.20180714T030934Z.flac 360 B 0 -0.24356808 -0.01598582 repeated [1]
 Preserved keys, own inputs, neighbour projection and follow-up 419
 Newly eligible rows 20
+Fixed keys with extra earlier tracks 155
+Short inventory, consecutive-date sensitivity
+split once once-minus-split (full)
+all 419 +0.11317416 +0.12795489 +0.01478073
+omit Sep9-11 101 +0.11869431 +0.13889477 +0.02020046
+day 11 sizes [8, 2, 13, 1, 6, 8, 223, 95, 31, 31, 1] omitted draws 0
+2.5% +0.07187108 +0.09478839 +0.00580683
+97.5% +0.18147695 +0.19681639 +0.03365762
+run 10 sizes [8, 2, 13, 1, 6, 8, 318, 31, 31, 1] omitted draws 0
+2.5% -0.03744247 +0.01514516 +0.00084219
+97.5% +0.17599817 +0.19082666 +0.05133030
 Restored history, entire sample
 split once once-minus-split (full)
 all 439 +0.13073493 +0.14583542 +0.01510050

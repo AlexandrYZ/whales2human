@@ -1,6 +1,8 @@
 """How much does restoring previous files matter on identical reconstructed rows?"""
 from collections import Counter
+import csv
 import datetime as dt
+import gzip
 from pathlib import Path
 import runpy
 import sys
@@ -68,6 +70,25 @@ def intervals(z, cases, short=None):
         print("97.5%", fmt(high))
 
 
+def quality(cases):
+    """Post hoc inventory of the published direction-quality warning. No refit."""
+    fit = {}
+    for site in ("BLE2017-501", "BLE2018-508"):
+        path = HERE.parent / "whale-minutes/recordings" / (site + ".csv.gz")
+        with gzip.open(path, "rt") as stream:
+            for r in csv.DictReader(stream):
+                name = "AMAR" + site[-3:] + "." + r["recording"] + ".flac"
+                fit[name] = r["fit"]
+    focal = [key[0] for key, *_ in cases]
+    prior = [{g for g, i in old} - {key[0]} for key, _, _, old, _ in cases]
+    for label, test in (("under 70", lambda x: bool(x) and float(x) < 70),
+                        ("missing", lambda x: not x)):
+        a = {f for f in focal if test(fit[f])}
+        b = {f for group in prior for f in group if test(fit[f])}
+        print("fit", label, "focal files/rows", len(a), sum(f in a for f in focal),
+              "previous files/rows", len(b), sum(bool(group & b) for group in prior))
+
+
 def main(directory):
     original, restored = [], []
     for folder, save in [(directory, original), (directory / "history", restored)]:
@@ -78,6 +99,7 @@ def main(directory):
         if not analysis["coverage"](cases):
             print("STOP at coverage")
             return
+        quality(cases)
         save.extend([cases, analysis["estimates"](cases, folder)])
     first, z0 = original
     second, z1 = restored
@@ -88,6 +110,10 @@ def main(directory):
     np.testing.assert_allclose(fixed[:, keep], z0[:, keep], rtol=0, atol=1e-10)
     print("Preserved keys, own inputs, neighbour projection and follow-up", len(first))
     print("Newly eligible rows", len(second) - len(first))
+    print("Fixed keys with extra earlier tracks",
+          sum(old.keys() < second[index[key]][3].keys() for key, _, _, old, _ in first))
+    print("Short inventory, consecutive-date sensitivity")
+    intervals(z0, first)
     print("Restored history, entire sample")
     intervals(z1, second)
     print("Restored history, fixed subset")
