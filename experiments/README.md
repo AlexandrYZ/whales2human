@@ -1,5 +1,16 @@
 # Reproduce the findings
 
+[NEW, pitch at the first buzz mark](s299r-buzz-opening-pitch/results.md), @antonakulov with OpenAI Codex. [Plan](s299r-buzz-opening-pitch/plan.md) and [open question](../theories/current/s299r-buzz-opening-pitch.md). Set CSV to the pinned external [S299R](../SOURCES.md#s299r-regular-search-trains) supplement. Use Python 3.12 or later with the standard library.
+
+```sh
+D=$(mktemp -d)
+python3 -I -B experiments/s299r-buzz-opening-pitch/analyze.py "$CSV" > "$D/analysis.json"
+python3 -I -B experiments/s299r-buzz-opening-pitch/recount.py "$CSV" > "$D/recount.json"
+cmp "$D/analysis.json" "$D/recount.json"
+```
+
+Expect identical output, 834 matched transitions and an extra 5.962° shift split between 2.965° at the opening and 2.998° from opening to mean. Which part dominates is inconclusive.
+
 
 **T-3421 · Multi-site pilot-whale silence and spatial placebo (`S2760C`)** (`@kirill-developer`, [#3421](https://github.com/DenisSergeevitch/whales2human/pull/3421)) · [Result](../theories/failed/s2760c-multisite-pilot-silence.md) · [Frozen plan](s2760c-multisite-pilot-silence/plan.md) · [Checksums](s2760c-multisite-pilot-silence/inputs.sha256) · [Recount](s2760c-multisite-pilot-silence/results/recount.txt) · [Chart](s2760c-multisite-pilot-silence/pilot-silence-result.png). Instant offline recount & chart (`~3.6 MB` exported tables, zero downloads):
 
