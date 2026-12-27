@@ -43,6 +43,7 @@ That last page says it does not show that the effects are absent. A later note o
 - **Redraw the days, not the pieces inside them.** For one coefficient a range over 52 segments was −.062 to +.157. Over the seven dates that hold them it is −.071 to +.321, post hoc and rough ([T-161](../failed/turn-length.md)).
 - **A range that ends near its limit can turn on the draw.** With 200 other draws one program on minke whales said "undecided" 105 times and "no reaction of a tenth" 95 times ([T-2687](boing-answer.md)). Elsewhere 135 of 200 seeds, tried afterwards, put the upper limit below the cutoff, and at 200,000 draws all five seeds did ([W01](w01-prefix-rise.md)). More draws settle this, not another seed.
 - **A band of shuffles is no confidence interval** ([T-1685](contrast.md)), and a power figure is no limit. "Rules out 30%" was read off one. A direct limit, made later, let the sentence stand ([T-1443](../failed/wearer-heard-type.md)).
+- **A sensitive test can still give a limit that is too low.** With a [2.2 ms shift timed from past clicks](../../experiments/heard-prefix/README.md), the all-pairs score reached uncorrected p ≤ .05 in 63 of 64 simulations but its upper limit missed the known size in all 64. With the completed-cycle model the limit covered it in all 64.
 
 ## Could the test have seen it?
 
@@ -58,6 +59,7 @@ That last page says it does not show that the effects are absent. A later note o
 | Planting case by case | One series withdrew its power claims because outcomes that share one later onset were planted as independent, for example [T-254](../failed/fast-invites.md). A later page held the list of cues fixed, and the planted answers of all nine timing tests gave impossible combinations in 1,000 of 1,000 draws each. It leaves the 16/20 above in place as a conditional reading ([T-2720](reply-witness.md)). |
 | A bound from the histories alone | One proposed test could reach at most 38.8% power against the one adjustment it named. The bound was worked out after an earlier forecast failed ([phase clock](phase-clock.md)). |
 | A count before reading any forms | On the reused Dominica schedules, an earlier same-count comparison leaves at most 577 distinct answers in disjoint windows of any one common length. Suppose the conditional form odds differ by at most a factor of 11/9 and all other conditional observation laws agree at each identical past. For 80% power at 5% size, a fixed count or a cap on every path must allow at least 614 distinct answers ([T-3315](../failed/choice-information.md)). [Screen a permitted count](../../experiments/choice-information/README.md#start-with-a-blinded-count) first. Reaching 614 still requires a full power check. |
+| A requirement that even perfect results cannot meet | In [T-3333](../failed/pace-coverage.md) measured cases carried 41% of the distance between two pace forecasts. A positive lower bound under arbitrary missing outcomes required over half. Even granting 14 more matches only raised that share to 45%. |
 
 ## What is one observation?
 
@@ -71,9 +73,11 @@ That last page says it does not show that the effects are absent. A later note o
 ## Before you score
 
 1. Run your whole rule on worlds without an effect that keep each animal's own rhythm and the gaps in the record. [The null bench](../../tools/null-bench.md) does part of this for exchanges of codas. Its whales share no mood, noise or company, so real false alarms can be higher.
-2. Print where the shuffled values lie, and how many cases the shuffle can change.
+2. Print where the shuffled values lie, and how many cases the shuffle can change. Count separately the cases in groups whose **score** can change. In the [T02 return forecast](../../experiments/target-clock-bouts/README.md), 24 of 103 tempo flags could move within conversations. Two could only swap between returns that were both early, leaving the score fixed.
 3. Plant the effect in the raw record, all cases together, and pass it through every step. Say [what the study could detect](../../.agents/skills/autoresearch/references/commands/classic.md#what-could-this-study-detect) before the score.
+   In [54 clips combined in pairs](../../discoveries/six-in-mixtures.md), scattering the observed losses at random underestimated the number of intact six-click runs. For tests that require several earlier marks in a row, check losses by level above background too.
 4. Name the unit and fix its weight in the plan. Print the score with one vote per date or animal and with one vote per case, and say how much the largest unit carries.
+   Several overlapping histories can change with one mark. In [a Hatteras mixture](../failed/weaker-arrivals.md#what-a-recovered-peak-can-cost), five inserted peaks interrupted 17 six-click histories. Count newly broken ones alongside those recovered.
 5. Call a range calibrated only if you measured how often it holds the truth.
 
 ## How this page was made
