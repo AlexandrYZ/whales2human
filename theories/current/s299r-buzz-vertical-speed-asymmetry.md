@@ -1,14 +1,16 @@
-# T-3529 · Sperm whales systematically level off and pitch upward during foraging buzzes relative to preceding regular click trains (`S299R`, `12/12` day-clusters)
+# T-3529 · Sperm whales shift toward ascent and pitch upward during foraging buzzes relative to preceding regular click trains (`S299R`, `12/12` day-clusters)
 
 - **Verdict:** `SUPPORTED` (Stage 3; individual foraging kinematics & biosonar; zero listener or social-call claim; reused recordings)
 - **PR:** [#3529](https://github.com/DenisSergeevitch/whales2human/pull/3529)
 - **Frozen plan:** [`experiments/s299r-buzz-vertical-speed-asymmetry/plan.md`](../../experiments/s299r-buzz-vertical-speed-asymmetry/plan.md) (committed in `4ceff4840` before scoring)
-- **Scorer & independent verifier:** [`score.py`](../../experiments/s299r-buzz-vertical-speed-asymmetry/score.py) · [`check.py`](../../experiments/s299r-buzz-vertical-speed-asymmetry/check.py) (pure Python stdlib, max diff `2.776e-17`)
+- **Scorer & independent verifier:** [`score.py`](../../experiments/s299r-buzz-vertical-speed-asymmetry/score.py) · [`check.py`](../../experiments/s299r-buzz-vertical-speed-asymmetry/check.py) (pure Python stdlib, max diff `2.776e-17`) · exploratory follow-up: [`posthoc_turn.py`](../../experiments/s299r-buzz-vertical-speed-asymmetry/posthoc_turn.py)
 - **Dataset:** Reused `S299R` (`s299r_supplement.csv`, deduplicated on `(ind, sfromtot)`, cut before each whale's first active sonar `CAS`/`HPS`/`MPS`, with a priori reliability filter `ClickN >= 5` and `ClickN / duration <= 5.0/s` on preceding `RC` trains; credits Isojunno et al. 2021 / Sea Mammal Research Unit, St Andrews & FFI Norway).
 
 ## Plain-language summary
 
-When a sperm whale transitions from a reliable regular search-click train (`label == "RC"`, `nextLabel == "BUZZ"`) into a foraging buzz (`label == "BUZZ"`, within `60 s`) before the first active sonar in `S299R`, does its vertical velocity (`vspeed_mean`, positive = descending) shift downward or upward? **It shifts sharply upward (leveling off) in every single day-cluster (`SUPPORTED`).** Across `12` recording-day clusters (`15` whales, `917` paired RC-to-buzz transitions), `vspeed_buzz - vspeed_prev_rc` averages **`-0.1957 m/s`** (`0/12` positive / `12/12` negative, exact two-sided `p_day = 0.00049`, 95% CI `[-0.2409, -0.1522]`, reducing mean descent speed from `+0.3139 m/s` during `RC` to `+0.1182 m/s` during `BUZZ`). Every pre-registered guard is `12/12` consistent at `p_day = 0.00049`: deep buzzes `>= 200 m` (`G1`: `-0.2243 m/s`), strictly before the first `NS` ship approach (`G2`: `-0.1897 m/s`), and all `BP` rows (`G4`: `-0.1885 m/s`). Confirming the orientation change, the secondary pitch check (`G3`: `pitch_buzz - pitch_prev_rc`) is **`+0.1573 rad` (`+9.0°` nose-up)** in **`12/12` day-clusters** (exact `p_day = 0.00049`).
+When a sperm whale transitions from a reliable regular search-click train (`label == "RC"`, `nextLabel == "BUZZ"`) into a foraging buzz (`label == "BUZZ"`, within `60 s`) before the first active sonar in `S299R`, does its signed vertical velocity (`vspeed_mean`, positive = descending) shift downward or upward? **It shifts sharply toward ascent in every single day-cluster (`SUPPORTED`).** Across `12` recording-day clusters (`15` whales, `917` paired RC-to-buzz transitions), `vspeed_buzz - vspeed_prev_rc` averages **`-0.1957 m/s`** (`0/12` positive / `12/12` negative, exact two-sided `p_day = 0.00049`, 95% CI `[-0.2409, -0.1522]`, shifting mean signed vertical velocity from `+0.3139 m/s` during `RC` to `+0.1182 m/s` during `BUZZ`). Every pre-registered guard is `12/12` consistent at `p_day = 0.00049`: deep buzzes `>= 200 m` (`G1`: `-0.2243 m/s`), strictly before the first `NS` ship approach (`G2`: `-0.1897 m/s`), and all `BP` rows (`G4`: `-0.1885 m/s`). Confirming the orientation change, the secondary pitch check (`G3`: `pitch_buzz - pitch_prev_rc`) is **`+0.1573 rad` (`+9.0°` nose-up)** in **`12/12` day-clusters** (exact `p_day = 0.00049`).
+
+**Exploratory checks (distinguishing shift toward ascent from leveling off, added after review by `@DenisSergeevitch` and `@sergey-nechaev`):** A signed shift toward ascent is **not** leveling off toward zero speed: `144` of `917` pairs already had negative (ascending) velocity and shifted further upward, and applying the same day weights to `|vspeed_buzz| - |vspeed_prev_rc|` gives **`-0.0145 m/s`** (`3/12` days positive, exact `p_day = 0.3706`). Following the `495` pairs that have a reliable search train within `60 s` *after* the buzz (`12` whales, `10` days, `posthoc_turn.py`) shows that the whale **turns** — sinking into the buzz (`+0.326 m/s`, `-13.3°`), passing through `+0.070 m/s` (`-3.6°`) during the buzz, and rising out of it (`-0.139 m/s`, `+1.3°`). Against consecutive `RC -> RC` transitions matched on the same whale (`|dv| < 0.2 m/s`, `|dz| < 100 m`), the buzz excess remains **`-0.181 m/s`** and **`+6.0°`** (`p_day = 0.00098` for both, `834` pairs), ruling out generic dive drift. [Miller et al. (2004)](https://doi.org/10.1098/rspb.2004.2863) previously reported that 32% of bottom-phase creaks lie within 10 s of a depth turning point (13x chance); what is new here is the systematic **direction** of the turn (predominantly from descending into ascending).
 
 ## Observed results vs. pre-registered guards
 
@@ -20,10 +22,20 @@ When a sperm whale transitions from a reliable regular search-click train (`labe
 | **`G3` (secondary: pitch shift)** | `pitch_buzz - pitch_rc` (rad) | 12 | 15 | 917 | `+0.1573` | `0.00049` | `12/12` | `[+0.1193, +0.1959]` |
 | **`G4` (all `BP` rows)** | `vspeed_buzz - vspeed_rc` (m/s) | 12 | 15 | 1,402 | `-0.1885` | `0.00049` | `0/12` | `[-0.2250, -0.1550]` |
 
+### Exploratory post-hoc checks (`posthoc_turn.py`, separate from frozen `score.py`/`check.py`)
+
+| Check | Units | Pairs | Value | Exact `p_day` | Pos days |
+| :--- | :--- | ---: | ---: | ---: | ---: |
+| Change in `\|vspeed\|` (leveling test) | 12 days / 15 whales | 917 | `-0.0145 m/s` | `0.3706` | `3/12` |
+| 3-train `RC -> BUZZ -> RC`: `vspeed` before / buzz / after | 10 days / 12 whales | 495 | `+0.326` / `+0.070` / `-0.139 m/s` | — | — |
+| 3-train `RC -> BUZZ -> RC`: `pitch` before / buzz / after | 10 days / 12 whales | 495 | `-13.3°` / `-3.6°` / `+1.3°` | — | — |
+| Excess over matched `RC -> RC` (`vspeed`) | 12 days / 15 whales | 834 | `-0.1814 m/s` | `0.00098` | `1/12` |
+| Excess over matched `RC -> RC` (`pitch`) | 12 days / 15 whales | 834 | `+5.96°` | `0.00098` | `11/12` |
+
 ## Strongest limitation & next decisive test
 
-- **Strongest limitation:** All `15` whales (`12` day-clusters) in `S299R` are high-latitude Norwegian males foraging in a region with strong benthic/near-bottom prey layers, where whales descend during search and naturally level off near the seabed or prey layer during buzzes.
-- **Next decisive test:** Repeat `vspeed_buzz - vspeed_prev_rc` and `pitch_buzz - pitch_prev_rc` on pelagic mid-water foraging dives (e.g., deep bathypelagic dives far above the seafloor in Dominica or Azores DTAGs) to separate pelagic prey-capture maneuvering from seafloor-leveling geometry.
+- **Strongest limitation:** All `15` whales (`12` day-clusters) in `S299R` are high-latitude Norwegian males foraging in a region with strong benthic/near-bottom prey layers, where turning upward above the seabed would produce the same down-to-up direction.
+- **Next decisive test:** Repeat `vspeed_buzz - vspeed_prev_rc`, `pitch_buzz - pitch_prev_rc`, and the 3-train turn sequence on pelagic mid-water foraging dives far above the seafloor (e.g., Dominica or Azores DTAGs) to separate pelagic prey-capture maneuvering from seafloor-turning geometry.
 
 ## Reproduction
 
@@ -31,4 +43,5 @@ When a sperm whale transitions from a reliable regular search-click train (`labe
 python3 -I experiments/s299r-buzz-vertical-speed-asymmetry/score.py --self-test
 python3 -I experiments/s299r-buzz-vertical-speed-asymmetry/score.py --data-dir "$D" --json-out "$D/t3529.json"
 python3 -I experiments/s299r-buzz-vertical-speed-asymmetry/check.py --data-dir "$D" --score-json "$D/t3529.json"
+python3 -I experiments/s299r-buzz-vertical-speed-asymmetry/posthoc_turn.py --data-dir "$D"
 ```

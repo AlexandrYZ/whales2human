@@ -54891,6 +54891,7 @@ Expect `PLANNED T-2757, a ship comes, hours +1 to +4: fewer, perhaps hidden. sco
 python3 -I experiments/s299r-buzz-vertical-speed-asymmetry/score.py --self-test
 python3 -I experiments/s299r-buzz-vertical-speed-asymmetry/score.py --data-dir "$D" --json-out "$D/t3529.json"
 python3 -I experiments/s299r-buzz-vertical-speed-asymmetry/check.py --data-dir "$D" --score-json "$D/t3529.json"
+python3 -I experiments/s299r-buzz-vertical-speed-asymmetry/posthoc_turn.py --data-dir "$D"
 ```
 
 Expect `SELF_TEST_PASS`, `verdict: "SUPPORTED"` (`P1` `-0.1957 m/s`, `0/12` pos, exact `p = 0.00049`; `G3` pitch `+0.1573 rad`, `12/12` pos), and `CHECK_PASS max_diff=2.776e-17`.
