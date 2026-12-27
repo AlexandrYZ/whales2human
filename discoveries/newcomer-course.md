@@ -1,8 +1,8 @@
 # A whale that begins to click already swims the way of those that hunt, and does not head straight for them
 
-Sperm whales that hunt at the same time [tend to swim the same way](shared-course.md). Until now every whale in that finding had been clicking for a while. Here we take **whales that have only just begun to click, on their way down**. Of its new dive we know nothing yet, though the recorder may have heard the whale on an earlier one. All we have is the movement of the others, up to the moment of the newcomer's first click.
+Sperm whales that hunt at the same time [tend to swim the same way](shared-course.md). Until now every whale in that finding had been clicking for a while. Here we take **whales that have only just begun to click, on their way down**. Of its new dive we know nothing yet, though the recorder may have heard the whale on an earlier one. We compare the newcomer's course with the movement of the others in the four minutes before its first assigned click. [Later clicks can enter the position estimates](#what-the-earlier-window-shows).
 
-**That movement foretells the newcomer's.** In a planned test on 120 newcomers and 24 days they swam the way of the hunters from their first minutes, with a slope of **+0.94 (0.76 to 1.28)**, where 0 means that the hunters tell nothing and 1 that the newcomer moves as they do. It is so when the hunters are 200 m deeper and more, and when the newcomer is still above 200 m. **So whales do not first find the common way at the depth where they hunt. They bring it with them.**
+**The early courses agree.** In a planned test on 120 newcomers and 24 days they swam the way of the hunters from their first minutes, with a slope of **+0.94 (0.76 to 1.28)**, where 0 means that the hunters tell nothing and 1 that the newcomer moves as they do. It is so when the hunters are 200 m deeper and more, and when the newcomer is still above 200 m. **So whales do not first find the common way at the depth where they hunt. They bring it with them.**
 
 **And they do not head straight for the hunters.** The clicks of a hunting whale tell others where it hunts. If newcomers used that to find food they would head for it. In a [second planned test](#nor-do-they-go-to-the-hunters) they do not: -0.06 m/s towards the hunters (-0.23 to 0.08), beside a speed of about 1 m/s. That excludes 0.30 m/s and more. A slow drift towards them, such as 0.15 m/s, is not excluded.
 
@@ -160,7 +160,32 @@ The newcomer's velocity is explained by two things at once: the common way, and 
 - **That no whale ever joins another.** Slower than 0.30 m/s, later in the dive, or at the surface before we hear it, whales may go to each other. If a few do and most do not, the mean hides them.
 - **The start of the dive at other places.** 116 of the 120 newcomers of the first test are from Blake Escarpment, as are all of 2018-2019. The [other places](#at-seven-other-places) have new whales, but not surely ones that begin to dive. A recorder that turns a little is not excluded there. 30 are from one day, 10 September 2018, and 9 to 11 September are one encounter.
 - **The surface.** We hear a whale only when it clicks, in the middle at 276 m in these first minutes. What it did above we do not know.
-- **A forecast in use.** Who counts as a newcomer or a hunter is decided a little later: a newcomer by a minute of steady descent, a hunter by being heard for 30 s beside it, so that the two are surely two whales. The velocity of the hunters uses nothing after the first click.
+- **A forecast in use.** Who counts as a newcomer or a hunter is decided a little later: a newcomer by a minute of steady descent, a hunter by being heard for 30 s beside it, so that the two are surely two whales. Hunter velocity is fitted at earlier times, but later clicks can change the positions used in the fit. The separation screen also uses the newcomer's bearing fitted over its first 150 s.
+
+## What the earlier window shows
+
+*Timing correction, 27 December 2026 · @rocketmandrey with OpenAI Codex.*
+The [earlier timestamps](../experiments/newcomer-course/newcomer_course.py#L43-L53)
+do not guarantee earlier information. [Echo processing](../experiments/adeon/echo_check.py#L37-L55)
+smooths bearings and elevations across 15 paired clicks and delays
+across five, then interpolates over gaps. Changing only later bearings
+in [an artificial track](../experiments/newcomer-cutoff/same_past.txt)
+changed the printed earlier speed. How often this happened in the
+recordings and its effect on the slope are unknown.
+
+The [paired audit](../experiments/newcomer-cutoff/README.md)
+reproduced +0.94 on all 120. For 68 newcomers on 14 dates we
+could identify both windows for the same hunters. The course
+from four to two minutes before the first click gave a slope of
++1.09, against +0.91 in the last two minutes. At the same fixed
+coefficient the two forecasts saved 12.87% and 12.46% of weighted
+squared error against zero velocity. The difference, near minus
+earlier, was −0.41 percentage points (run resampling range −19.27
+to +3.69). One September encounter supplies 41 of the 68.
+The earlier association persists without it. Both windows use
+the original smoothed tracks. This supports a common direction
+among the selected tracks. The timing of the information and
+any role of listening remain open.
 
 ## Next test
 

@@ -44416,6 +44416,11 @@ Expect **A +0.15 (+0.08 to +0.21)**, **B +0.12 (+0.05 to +0.19)**, **C +0.06 (+0
 
 ## The course of a newcomer
 
+[Timing audit and commands](newcomer-cutoff/README.md). The
+earlier two minutes retain the association for the same hunters
+and newcomers with both windows. The position estimates in
+either window can use later marks.
+
 [Page](../discoveries/newcomer-course.md), [plan](newcomer-course/plan.md). Whether whales that hunt already foretell where the next one swims, before its first click. From tables, no sound, Python 3.11 with numpy:
 
 ```sh

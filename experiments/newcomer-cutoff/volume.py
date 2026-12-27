@@ -127,6 +127,22 @@ def report(label, rows, costs):
         line(dep+" "+day, [x for x in rows if x[0][:2] == (dep, day)])
 
 
+def budgets(rows, costs):
+    print("\nAll scanned starts per deployment, regardless of whale or calibration status")
+    files = defaultdict(list)
+    for r in csv.DictReader(io.StringIO(checked("dive-starts/recordings.csv"))):
+        files[r["recorder"].replace("_amar", "")].append([int(z) for z in r["bytes"].split()])
+    for name in sorted({k[0] for k,_ in rows}):
+        parts = files[name]
+        print(name, len(parts), sum(map(len,parts)), sum(map(sum,parts)))
+    paired = [(k,y) for k,y in rows if y and k[0] in TEST]
+    first = {min(k[:2] for k,_ in paired if k[0]==dep) for dep in {k[0] for k,_ in paired}}
+    n = Counter(k[:2] for k,_ in paired if not "20180909" <= k[1] <= "20180911")
+    biggest = min(n, key=lambda key: (-n[key],key[1],key[0]))
+    for label,chosen in [("first per deployment",first), ("most paired outside Sep run",{biggest})]:
+        print(label, sorted(chosen), summary([x for x in paired if x[0][:2] in chosen],costs))
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run with assertions enabled")
@@ -139,3 +155,4 @@ if __name__ == "__main__":
     report("development", dev, sizes)
     print("\nBytes are FLAC payload only. SHA-256 entries checked for format, no audio fetched or verified.")
     print("Excludes calibration, earlier context, detection products, echoes and track identities.")
+    budgets(all_rows, sizes)

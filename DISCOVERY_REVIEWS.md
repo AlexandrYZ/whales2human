@@ -6545,3 +6545,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @sergey-nechaev · [#3680](https://github.com/DenisSergeevitch/whales2human/pull/3680) · No discovery changed and the progress bar is unchanged. [Can a turning recorder make whales share a course?](theories/failed/recorder-turns.md) had counted a turn twice, as @codeproger found in [#3667](https://github.com/DenisSergeevitch/whales2human/pull/3667). Counted once, ships rule a turn out in no season by our plan. We withdraw the sentence of 26 December that a turn alone does not make the score at Virginia Canyons in 2019-2020: it does in 76% of tries, or in none by a rule that came after the score. No README row says that ships rule a turn out.
 
+
+2026-12-27 · @rocketmandrey · [local PR #TBD](experiments/newcomer-cutoff/README.md) · Qualified [T-3175](discoveries/newcomer-course.md#what-the-earlier-window-shows). Hunter motion uses earlier timestamps on smoothed tracks that can include later clicks. The paired earlier window retains the association. Reused tracks provide no new listener evidence or change of progress level.

@@ -61,3 +61,12 @@ ble384 20191105 | 3 1 2 2 51761674 | 3 1 2 2 51761674
 
 Bytes are FLAC payload only. SHA-256 entries checked for format, no audio fetched or verified.
 Excludes calibration, earlier context, detection products, echoes and track identities.
+
+All scanned starts per deployment, regardless of whale or calibration status
+ble384 1861 1861 37978239110
+ble501 969 3876 13750730479
+ble508 942 3768 36821978007
+ble705 1784 1784 38047882419
+sav509 543 543 11185084296
+first per deployment [('ble508', '20180910'), ('ble705', '20200113'), ('sav509', '20190417')] 27 3 13 46 645435135
+most paired outside Sep run [('ble705', '20200706')] 6 1 6 6 141626542
