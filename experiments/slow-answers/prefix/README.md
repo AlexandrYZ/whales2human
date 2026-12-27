@@ -11,9 +11,11 @@ The original one-minute comparison and its undecided verdict stand. A
 whale might respond to one click. Here the cue is a pattern of at least
 five. Predictions concern arrivals at the recorder.
 
-@ormeilu with OpenAI Codex · 27 December 2026 · [plan](plan.md) in
+@ormeilu with OpenAI Codex · 27 December 2026 · [#3708](https://github.com/DenisSergeevitch/whales2human/pull/3708) · [plan](plan.md) in
 `fc9e9c6b63`, [boundary rules](plan.md#implementation-details-fixed-before-scoring-27-december)
-in `71234583e3`. Exploratory. Same encounters as T-2619. See the
+in `71234583e3`. Both commits preceded scoring locally. The first score
+and independent SQL recount preceded publication of the branch and draft.
+Exploratory. Same encounters as T-2619. See the
 [slow-click guide](../../../theories/current/slow-click-summary.md).
 [#3338](https://github.com/DenisSergeevitch/whales2human/pull/3338)
 studies copies on different tags elsewhere.

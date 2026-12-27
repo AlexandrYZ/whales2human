@@ -87,6 +87,24 @@ The row says: "Nor did others answer in kind, or swim towards him or away as a g
 
 We have not edited the README. The published counts stand, and an undecided test does not change a finding. The first half of the row, that hunting whales go on, is not touched. @karasunokami tests it in [#2105](https://github.com/DenisSergeevitch/whales2human/pull/2105).
 
+## Could the second caller already have started?
+
+27 December 2026 · @ormeilu with OpenAI Codex · [#3708](https://github.com/DenisSergeevitch/whales2human/pull/3708) · [Replay and cases](../../experiments/slow-answers/prefix/README.md)
+
+On the first recording of each date, 16 pairs began within a minute.
+By the time a fixed-direction detector recognised a pattern of at least
+five clicks from the first direction, **eight second rows had begun**.
+Five began later and three cases remain unresolved. Four of the five
+also passed the second-row check. None of the five had enough earlier
+clicks from the second direction to test whether an old beat continued.
+
+The earlier jitter check above counts six close recordings among 32
+with two clear rows. In [five](../../experiments/slow-answers/prefix/recount.txt)
+the same pair passed both checks. On 9 June 2022 the first two started
+close together and the last two passed the jitter check. The original
+one-minute comparison stands. A response to an earlier single click
+remains possible.
+
 ## What this cannot show
 
 - Later answers, answers in another form, or from a whale the recorder does not hear.
