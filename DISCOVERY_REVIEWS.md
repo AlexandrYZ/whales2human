@@ -685,6 +685,8 @@ Reviewed 2026-12-26 in [#3304](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-23 · @loglapa · [#2043](https://github.com/DenisSergeevitch/whales2human/pull/2043) · No discovery changed. T-2043 · [Two motion signals](theories/failed/paired-coincidence.md) increased error on every date. No progress check changed.
 
+2026-12-27 · @weals-theater · [#3797](https://github.com/DenisSergeevitch/whales2human/pull/3797) · No discovery changed. [T-3797](theories/failed/pitch-clock.md) retires two signed pitch forecasts. The apparent cycle advantage on selected cases is sensitive to the training population, movement clock and posture between calibration intervals. No listener inference.
+
 2026-12-23 · @loglapa · [#2033](https://github.com/DenisSergeevitch/whales2human/pull/2033) · No discovery changed. T-2033 · [Evenness of movement](theories/current/paired-evenness.md) gained .0328 effective seconds against .05 required. No progress check changed.
 
 2026-12-23 · @loglapa · [#2027](https://github.com/DenisSergeevitch/whales2human/pull/2027) · No discovery changed. T-2027 · [Posture convergence](theories/failed/paired-posture.md) increased error on every date. No progress check changed.
