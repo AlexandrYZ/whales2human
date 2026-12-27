@@ -12,22 +12,32 @@ Days of other animals and recordings whose array does not fit are left out, as a
 
 **The search** looks at the 60 s before the first click, in the direction of the minute after it. It gets the sound, that direction and the pace after the beginning, nothing about any listener.
 
-**Recorder:** `BLE2018-384` only. Rules are made in its odd weeks (days since 1970 // 7): 18 weeks, 753 beginnings. The even weeks, 23 with 519 beginnings in 296 recordings, are opened once, when the
-program is fixed.
+**Recorder:** `BLE2018-384` only. Rules are made in its odd weeks (days since 1970 // 7): 20 weeks, 431 beginnings in 243 recordings. The even weeks, 23 with 841 beginnings in 469 recordings,
+are opened once, when the program is fixed.
 
 **Planted trains.** 150 recordings of the even weeks, the minute before one beginning in each. Into it goes a minute of a real whale of another recording, 22 dB or louder, with its own rhythm and pauses,
 cut out click by click on all four hydrophones and made fainter. The search gets the direction of that whale in the minute *after* the piece, so its way in between counts as it would in the test.
-The direction is 15 degrees or more from every whale followed there, with at most 3 clicks within 6 degrees. Levels are those that the tables give to a click. The tables need 11.8 dB.
+The direction is 20 degrees or more from every whale followed anywhere in that recording and from every bunch of clicks (8 within 4 degrees in one minute). So a real faint whale there is unlikely, and what is
+"found" with nothing planted is an error of the search. Levels are those that the tables give to a click. The tables need 11.8 dB.
 
 | | To pass |
 | --- | --- |
 | A. Found when the middle click lies at 5.8 dB, 6 dB below the threshold | 80% or more of 150 |
 | B. "Found" in the same places with nothing planted | 10% or less |
-| C. Listeners left in the 31 other deployments | 1,000 or more |
+| C. Listeners left in the 31 other deployments, N, and share of beginnings among the clean ones that are still none, d | N of 1,000 or more, and N (1 − d)² of 910 or more |
 
-Also told: 8.8 and 2.8 dB. **For C** the search runs on the 519 real beginnings. One is *clean* if nothing is found before it and its own clicks lie 8 dB or more above the faintest of the three
+Also told: 8.8 and 2.8 dB. **For C** the search runs on the 841 real beginnings. One is *clean* if nothing is found before it and its own clicks lie 8 dB or more above the faintest of the three
 levels that passes A. Whales that were followed on lose 8 dB from one minute to the next in 1 to 13% of minutes, more often the louder they are (tables of T-2986, whales followed through, so this may be
-too low). The share of clean ones, by loudness, times the 2,897 listeners of the others by loudness is the forecast. With 1,000 listeners the test sees 10% that turn straight to the
-neighbour in about 64 of 100 tries, by the error of [T-3112](../../theories/failed/silent-neighbour.md).
+too low). The share of clean ones, by loudness, times the 2,897 listeners of the others by loudness is the forecast N.
+
+**What stays dirty, d.** Two parts, both by loudness of the beginner. (1) Missed by the search: with A as the share found of planted trains and B as the false ones, a share F of beginnings with something found
+means that p = (F − B) / (A − B) had clicked before, and p (1 − A) of all slip through. (2) Fainter than the search can hear: of the falls from one minute to the next that take a followed whale out of the tables, the share that
+would take it below the search as well. It comes from whales of 24 dB or more, whose falls can be seen. The power counts with d: a whale that had been clicking all along is no news, so 10% that turn become 10% × (1 − d).
+With 1,000 clean listeners the test sees 10% that turn straight to the neighbour in 64 of 100 tries, by the error of [T-3112](../../theories/failed/silent-neighbour.md). N (1 − d)² = 910 is 60 of 100.
+
+**The sieve knows nothing of the listener,** neither its direction nor its loudness. But a loud listener could hide the beginner, and then more beginnings would pass as clean beside loud listeners. So on the odd weeks A is
+told apart for recordings whose loudest whale of that minute is loud and faint. If they differ by more than 10 points, *clean* will also ask that a faint train planted in that very minute and direction is found.
+
+**If B fails,** I look at ten of the false finds by eye and say what they are, before anything else.
 
 **All three or no test.** One run, no second set of rules on the even weeks. If A and B hold and C does not, the share of beginnings that are none is still told.
