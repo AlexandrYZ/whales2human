@@ -64009,3 +64009,23 @@ give gains in metres. fixed_n and refit_n count pairs yielding a gain
 ≤1e−10 m even for forecasts already nonpositive. Pair names are S19A
 CSV line numbers on A and B. The diagnostic includes a full-panel row.
 
+## Hours apart off eastern Canada
+
+[Page](../discoveries/pace-hours-canada.md), [plan](pace-hours-canada/plan.md). Without the sound, a few minutes with Python 3 and numpy. `clear-trains.csv.gz` holds the 19,788 trains with a clear spacing:
+
+```sh
+cd experiments/pace-hours-canada
+OMP_NUM_THREADS=1 python3 score.py count
+OMP_NUM_THREADS=1 python3 score.py power
+OMP_NUM_THREADS=1 python3 score.py score
+OMP_NUM_THREADS=1 python3 after.py
+```
+
+Expected: A +0.23 (+0.20 to +0.25), B +0.15, C +0.14, as in `score.txt`; D and the clean-train count need the full table. From the sound (2.4 TB listed, about a day on a 100 Mbit line; numpy, scipy, numba, ffmpeg, curl), with the station presence lists of the detections collection in `pres/`:
+
+```sh
+for s in 4 5 6 13 15 16 17 19; do python3 scan.py $s 32 20; done
+python3 score.py table T     # writes trains.csv.gz, SHA-256 5f35cacc5c8ac171981ca2bafa80a5318e78a6cd6c593529d774ed621225f6b0
+python3 score.py score
+```
+
