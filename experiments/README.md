@@ -2759,6 +2759,10 @@ python3 -I experiments/depth-choice/score.py "$D" --cases
 
 Expect 428 forecasts in 80 files and 21 date groups. Depth choice saves 0.136% against equal pooling (−6.358 to +5.616%). The last command lists every case in descending order of error saved. F, D and H mean equal weights, depth choice and horizontal choice, and y is the later speed. The replay starts at derived measurements. It requires no manual scoring and does not reconstruct the acoustic tracks.
 
+## T-3407 · Which test recordings enter training?
+
+[Report](../theories/current/pam-days.md) · [Replay](pam-days/README.md#replay) · [Plan](pam-days/plan.md) · [Day and fold table](pam-days/days.csv). Rebuild both classifier partitions. All 1,151 spectrogram test parents contribute a short piece under the example encoder recipe, zero after assigning by parent.
+
 ## T-2883 · When does a detector lose the start of a coda?
 
 [Report](../theories/current/start-detection-guide.md) · [Replay](start-detection-guide/README.md) · [#2883](https://github.com/DenisSergeevitch/whales2human/pull/2883) · @eugeneasib
@@ -18892,6 +18896,26 @@ events change a cue`.
 [T-2659 · Tagged whales off Dominica share a course, without a doubtful compass](course-sound/README.md)
 
 [T-684 length retrieval](../theories/failed/opening-memory.md) uses [opening_memory.py](opening_memory.py) with the pinned S01 dialogue file above. [Timer audit and replay](../theories/failed/opening-memory.md#reproduce-the-follow-up) also use the seven S04 clips and worksheets. The [caller audit](../theories/failed/opening-voice.md#replay) uses those files alone for signed waveform, gain and pulse checks.
+
+## FORK crossings
+
+[Plan](fork-onsets-plan.md) · [Report](../theories/failed/fork-onsets.md).
+Set D outside the checkout. Use the [S19A](../SOURCES.md#s19a-retagged-deployment)
+table and [S06](../SOURCES.md#s06-depth-and-posture) v2 files
+sw15_090aprh10.mat and sw15_090bprh10.mat. With Python 3.14.7,
+numpy 2.5.5 and scipy 1.18.1 run from the root
+
+~~~sh
+python -I experiments/fork-onsets.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
+~~~
+
+Hashes checked, no manual steps. Cue lines give listener and partner
+row numbers, listener, end indices at 10 Hz, partner activity and
+crossing lag, triple, pair and half-height triple in ticks from issue.
+Control 0 uses the original grid, 1 matches the partner's activity.
+Arrays count crossings after rest through issue and the three peak
+rules in cue order. Expect three partner crossings, one triple
+(row 2422), 0.310 expected nearby and 1.404 matching activity.
 
 ## Partner call and fluke strokes
 ## W03 voice check
