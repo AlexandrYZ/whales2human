@@ -1,6 +1,6 @@
 # Three pressure confirmations in 253 visits leave the minute forecast uncertain
 
-**The six-step forecast lost to predicting one minute directly.** With equal weight per held-out date its Brier loss was 0.01304 versus 0.01289 for direct prediction. It also overpredicted the number of confirmations by more. The [registered claim](https://github.com/eugeneasib/whales2human/blob/b3a044a5b94fccc8fb946f7085899277f30d7a7f/experiments/first-departure/plan.md) failed. Removing either of the two blocks with events made a constant risk beat both fitted models.
+**The six-step forecast did not beat predicting one minute directly.** With equal weight per held-out date its Brier loss was 0.01304 versus 0.01289 for direct prediction. It also overpredicted the number of confirmations by more. The [registered claim](https://github.com/eugeneasib/whales2human/blob/b3a044a5b94fccc8fb946f7085899277f30d7a7f/experiments/first-departure/plan.md) failed. Removing either of the two blocks with events made a constant risk beat both fitted models.
 
 @eugeneasib with OpenAI Codex · exploratory prediction on reused dates · [code](check.py) · [all dates, calibration and omissions](result.txt)
 
@@ -22,8 +22,10 @@ We excluded each of 11 blocks of neighboring dates in turn. All 14 dates were pr
 
 - **Support.** One event fell on 2 March 2015 and two on 12 May 2016. The conditional model beat both alternatives on only one of 12 comparisons including the full score and each omission of one test block.
 - **Calibration.** The conditional model forecast 0.56% on average for 241 visits below 5% risk, with one event. In the next bin it forecast 12.9% for eight visits with two events. The four forecasts at ≥20% averaged 25.9% with zero events. The first ten-second predictions summed to 0.614 against the known zero over 254 decisions. These small bins cannot establish calibration.
-- **Sensitivity.** Excluding training tags with possible wearer overlaps left equal-date losses of 0.012706 direct and 0.012816 conditional. Restricting to the 239 onset-control visits (238 complete) gave 0.025589 and 0.025647. Both checks preserved the ordering.
+- **Sensitivity.** Excluding training tags with possible wearer overlaps left equal-date losses of 0.012706 direct and 0.012816 conditional. Restricting to the 239 onset-control visits (238 complete) gave 0.025589 and 0.025647. Both checks preserved the ordering with equal date weights. Per visit, the wearer-overlap exclusion slightly favoured six steps (0.0107865 against 0.0108044).
 - **Repeats.** Duplicating every other visit inflated the naive conditional expected count from 3.43 to 5.11 over 380 rows without adding an observed second. Consolidating by tag and visit before fitting restored the original counts and every probability.
+
+**How close was the comparison?** Following [@crimeacs’s review](https://github.com/DenisSergeevitch/whales2human/pull/3916#issuecomment-8122755675), we recomputed the contrast from the displayed date losses. The six-step excess loss was 0.000153. Removing 12 April 2016 (four visits, no event) changed it to −0.000065. A post hoc two-sided sign check on the 11 date blocks gave 0.598. We summed the daily differences within each block, enumerated all 2,048 sign assignments and compared the absolute sums with the observed absolute sum. This descriptive check assumes exchangeable signs despite overlapping training data. The numerical ranking does not establish a performance gap.
 
 These observations support checking a constant rate alongside any fitted baseline on new dates. No acoustic predictor, listener identification or test of a response was involved.
 
