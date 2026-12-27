@@ -92,6 +92,8 @@
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3561](https://github.com/DenisSergeevitch/whales2human/pull/3561) · No discovery changed. [T-3561](experiments/dual-confirm/README.md) There is no denominator for real confirmation. The calibration failed its 90% target on one day.
 
+2026-12-26 · @eugeneasib with OpenAI Codex · [#3542](https://github.com/DenisSergeevitch/whales2human/pull/3542) · No discovery changed. [T-3542](experiments/ble-first-crossing/README.md) Waveform calibration and one same-delay comparison failed. Only five targets were measurable on unchanged recordings. No rule selected.
+
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3562](https://github.com/DenisSergeevitch/whales2human/pull/3562) · No discovery changed. [T-3562](experiments/coda-transfer/README.md) Timing is part of selection and the Hawaiian negative labels include noise and mixtures. No coda versus hunting transfer demonstrated.
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3564](https://github.com/DenisSergeevitch/whales2human/pull/3564) · No discovery changed. [T-3564](experiments/noise-shortening/README.md) This timing-informed detector and vessel-noise proxy do not identify a behavioral cause.
