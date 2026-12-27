@@ -103,6 +103,8 @@
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3589](https://github.com/DenisSergeevitch/whales2human/pull/3589) · No discovery changed. [T-3589](experiments/missed-alternates/README.md) Recovery of 44/68 weak examples missed the 70% gate. Missing alternate clicks remain possible.
 
+2026-12-26 · @alitsvin · [#3618](https://github.com/DenisSergeevitch/whales2human/pull/3618) · No discovery changed. [T-3618](theories/current/id-raypath.md) checks delay geometry on shared BLE clicks. Echo flags and calibration are dependent, with no identified caller or progress change.
+
 2026-12-25 · @crimeacs · [#3120](https://github.com/DenisSergeevitch/whales2human/pull/3120), replaces [#3036](https://github.com/DenisSergeevitch/whales2human/pull/3036) · No discovery changed and the progress bar is unchanged. [Table of calls off Dominica labelled as diving or not](experiments/dive-call-labels/README.md), from recordings already behind [W02](discoveries/dive.md) and [T-1947](theories/current/way-down.md).
 
 2026-12-26 · @SeiOkami · [#3219](https://github.com/DenisSergeevitch/whales2human/pull/3219) · No discovery changed. [T-3219](theories/current/galapagos-photo-unit-transport.md) found two comparable target days on reused Galápagos records, both using the same donor pair. The photo-ID transfer comparison fell short of its coverage floor. The progress bar is unchanged.
