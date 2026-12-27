@@ -1,11 +1,14 @@
-"""Repeat the scores with every coda counted once.
+"""Repeat the scores under two broad paired-row exclusions.
 
 Post hoc. Usage: python -I once.py RETAG_CSV BIRTH_XLSX PAIRS_CSV
-PAIRS_CSV is tools/coda-pairs.csv of T-3074. Two tags can hold the same coda and
-both call it the wearer's own.
-one row   the row to leave out by T-3074 is not used as B or as a quiet call
-no pair   neither row is, because one of the two wearers did not make the coda
-Every row stays in the record of its tag as a sound that was there.
+PAIRS_CSV is tools/coda-pairs.csv of T-3074. Among the 1,412 focal rows
+passing the S19A input filters, 322 have a partner: 102 in 51 pairs with
+both wearers credited, plus 220 singly credited rows. Neither exclusion
+isolates conflicting credits; see README.md for that separate comparison.
+
+one row   exclude the T-3074 discard set (121 focal rows)
+no pair   exclude every paired row (322 focal rows, 69 scored cases)
+Exclusions apply to B and quiet comparisons, not to sounds on the timeline.
 """
 
 import csv
@@ -25,7 +28,7 @@ total, tail = e["total"], e["tail"]
 
 
 def doubled(path):
-    """Lines of the second row, and of both rows, of each coda in S19A."""
+    """Return the T-3074 discard set and all paired S19A lines, regardless of credit."""
     late, both = set(), set()
     with open(path, encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):

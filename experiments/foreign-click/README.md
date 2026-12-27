@@ -6,7 +6,7 @@
 
 *A **coda** is a short pattern of clicks. A **gap** is the time between two clicks of one coda. A **tag** is a recorder on a whale's back.*
 
-T02 · follow-up to [A coda in progress](../../theories/current/coda-in-progress.md) · @ERuban · [#3506](https://github.com/DenisSergeevitch/whales2human/pull/3506) · 26 December 2026 · My Hermes (Claude) wrote the plan and all programs and ran them. No person has checked them. **Exploratory:** both sets were used here before for other questions.
+T02 · follow-up to [A coda in progress](../../theories/current/coda-in-progress.md) · @ERuban · [#3506](https://github.com/DenisSergeevitch/whales2human/pull/3506) · 26 December 2026 · My Hermes (Claude) wrote and ran the original analysis. [@DenisSergeevitch reproduced the main counts and differences](https://github.com/DenisSergeevitch/whales2human/pull/3506#pullrequestreview-6517915816). My Hermes (OpenAI) checked the attribution and reran the exclusions. **Exploratory:** both sets were used here before for other questions.
 
 ## What [#3324](https://github.com/DenisSergeevitch/whales2human/pull/3324) had already shown
 
@@ -39,15 +39,25 @@ Each gap is compared with the same gap in quiet calls of that day that are alike
 
 ## One coda, two tags
 
-After scoring we used the [list of T-3074](../../tools/coda-pairs.md). Two tags often hold the same coda, and in this table both can mark it as the wearer's own. That was 322 of 1,412 own calls. One of the two wearers did not make it. The plan did not foresee this.
+**Correction after [review by @DenisSergeevitch](https://github.com/DenisSergeevitch/whales2human/pull/3506#pullrequestreview-6517915816).** We originally described 322 rows as if both wearers were credited on each pair. That counted paired recordings, not conflicting credits.
 
-| Tags | Cases | First foreign click | Last foreign click |
+After the click-count and gap filters, 1,412 tag rows carry the wearer's `Focal` flag. Of those, 322 have a partner on the [T-3074 list](../../tools/coda-pairs.md) by @lemonleks:
+
+- **102 rows in 51 pairs** have the flag on both tags, as [@aklto found](../../theories/current/cross-view-callers.md). S19A lines 2059 and 2344 are an example. The flags do not tell us which wearer called.
+- **220 rows** have no such conflict. For example, of lines 1333 and 1474 only 1474 is focal.
+
+All exclusions below are post hoc. They remove rows from eligibility as B **and as quiet comparisons**. Every sound stays on its own tag's timeline and can still count as another voice. The first-click column compares the next gap with the gap before, relative to matched quiet calls.
+
+| Focal rows excluded | Cases | First foreign click | Last foreign click |
 | --- | ---: | ---: | ---: |
-| As planned | 78 | +0.7% (−2.9 to +5.3) | −5.5%, *p* .0001 |
-| Second row not used as B | 77 | +1.2% (−2.4 to +6.0) | −5.2%, *p* .0001 |
-| Neither row used as B | 69 | +1.3% (−2.4 to +6.9) | −3.5%, *p* .002 |
+| None (planned) | 78 | +0.71% (−2.90 to +5.33) | −5.5%, *p* .0001 |
+| T-3074 discard list (`one row`, 121 focal rows) | 77 | +1.20% (−2.38 to +6.05) | −5.2%, *p* .0001 |
+| Every paired row (`no pair`, 322 focal rows) | 69 | +1.27% (−2.36 to +6.92) | −3.5%, *p* .0024 |
+| Only pairs with two focal flags (102 rows) | 78 | +0.89% (−2.72 to +5.54), *p* .5753 | Not rerun |
 
-The reading stays the same in all three.
+The [original exclusions](once.txt) both go beyond conflicting credits. The discard list removes one row per pair by T-3074's rule, not always the later row. It removes 51 focal rows from two-credit pairs and 70 singly credited rows. The 69-case comparison drops **all** paired rows, including all 220 singly credited ones.
+
+The [narrow check](#recount-the-credits) keeps the same 78 case keys on 11 days. The matched gap residuals change for three cases because the quiet pool changes. The range still extends above +5%, so the planned question remains open.
 
 ## What this cannot show
 
@@ -74,3 +84,40 @@ python -I once.py         retag.csv birth.xlsx ../../tools/coda-pairs.csv   # on
 ```
 
 `check.py` rebuilds the planned score with separate code and finds the same 78 and 291 cases, +0.71% and +1.23%. Its first version cut a few numbers of the workbook in two and found 289. That was an error in the check, now mended. The other programs have no second version. Only the plan and `entry.py` were written before the score, everything else after it.
+
+### Recount the credits
+
+From the same directory, with the same two CSVs. The header is line 1. Count distinct rows, not occurrences in the pair list. This post hoc check uses the existing tag reader, eligibility rule, matching and score without changing the [planned test](plan.md).
+
+```sh
+python -I - retag.csv ../../tools/coda-pairs.csv <<'PY'
+import csv, runpy, sys
+
+once = runpy.run_path("once.py")
+entry = once["e"]
+calls = entry["tags"](sys.argv[1])  # checks the S19A digest and filters gaps
+focal = {c.row + 2 for c in calls if c.focal}
+late, paired = once["doubled"](sys.argv[2])
+with open(sys.argv[2], newline="", encoding="utf-8") as f:
+    pairs = {(int(r["line"]), int(r["other_line"]))
+             for r in csv.DictReader(f) if r["table"] == "S19A"}
+dual = {(a, b) for a, b in pairs if a in focal and b in focal}
+conflict = {n for pair in dual for n in pair}
+single = (paired & focal) - conflict
+print(len(focal), len(paired & focal), len(dual), len(conflict), len(single))
+print(len(late & conflict), len(late & single))
+entry["score"]("exclude both-focal pairs only", once["unfocal"](calls, conflict))
+
+def selected(sample):
+    cases, quiet, _ = entry["split"](sample)
+    return {(b.row, k, a.row): result for b, k, a in cases
+            if (result := entry["change"](b, k, quiet))}
+
+before = selected(calls)
+after = selected(once["unfocal"](calls, conflict))
+print(len(before), len(after), len(before.keys() ^ after.keys()))
+print(sum(before[k] != after[k] for k in before.keys() & after.keys()))
+PY
+```
+
+Expect `1412 322 51 102 220`, then `51 70`. The score line gives 78 cases, +0.89%. The last two lines give `78 78 0` (no changed keys) and `3` (changed residual pairs).
