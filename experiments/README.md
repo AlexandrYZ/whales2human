@@ -10567,6 +10567,17 @@ recover all 232 scored and 58 withheld decisions.
 `python3 -I experiments/extra-deadline/check.py CSV` give 1/12 late
 versus 81/427 and Brier .133955 rising to .134413.
 
+## Early warning of an extra click
+
+[T02 · Timing and misses](../theories/failed/early-extension.md) · [Plan](early-extension/plan.md).
+With the pinned S19A CSV and Python 3.10+, expect 2 advance warnings among
+14 early starts, 889 warnings on 1,238 openings and 818 B scores.
+
+```sh
+python3 -I experiments/early-extension/score.py CSV --rows
+python3 -I experiments/early-extension/check.py CSV
+```
+
 ## T-1217 · Opening change and vertical speed
 
 [Evidence](../theories/failed/opening-vertical-speed.md) · [Plan](opening-vertical-speed-plan.md) · [Dates](opening-vertical-speed.csv) · [Replay](opening-vertical-speed.py)
