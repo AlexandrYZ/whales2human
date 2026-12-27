@@ -17054,6 +17054,39 @@ The additional 2016 tag gives zero and the birth recording gives
   four flags indicate no recency advantage, 20 ms match, 500 ms
   margin and pulse check (unavailable at birth). No model fitting.
 
+## Two numbers for the ground
+
+[Page](../discoveries/two-numbers.md) · [Plan](two-numbers/plan.md) · [Details](two-numbers/details.md) · Output: [the count](two-numbers/rules.txt), [the course of the echo](two-numbers/course.txt), [first questions after the count](two-numbers/after.txt), [later questions](two-numbers/later.txt), [what books expect](two-numbers/books.txt) · Before the count: [the same on known sound](two-numbers/earlier.txt), [its course](two-numbers/earlier_course.txt), [echoes laid in by hand](two-numbers/laid_in.txt), [how many recordings it takes](two-numbers/power.txt) · Tables: [every whale](two-numbers/whales.csv), [every minute](two-numbers/minutes.csv), [every echo](two-numbers/courses.csv), [217 recordings with size and SHA-256](two-numbers/recordings.csv), [more about each whale](two-numbers/beside.csv), [every whale of the known sound](two-numbers/earlier.csv), [21 hours read again](two-numbers/read_again.csv), [76 further hours](two-numbers/box_recordings.csv)
+
+**The counts need no sound,** only the tables here, Python 3.12, NumPy and SciPy, and Matplotlib for the pictures. They take about a minute. Everything new goes into a fresh folder.
+
+```sh
+cd experiments/two-numbers; D=$(mktemp -d)
+python3 rules.py whales.csv earlier.csv > "$D/rules.txt"                                              # the count of the plan
+python3 course.py whales.csv courses.csv earlier.csv earlier_courses.csv > "$D/course.txt"
+python3 after.py whales.csv earlier.csv read_again.csv > "$D/after.txt"
+python3 later.py > "$D/later.txt"                                                                      # half a minute
+python3 books.py copy.csv "$D/books.csv" > "$D/books.txt"
+python3 rules.py earlier.csv > "$D/earlier.txt"; python3 course.py earlier.csv earlier_courses.csv > "$D/earlier_course.txt"
+python3 laid_in.py table laid_in.csv > "$D/laid_in.txt"; python3 power.py earlier.csv > "$D/power.txt"
+python3 figure.py "$D"                                                                                 # places.png, course.png, books.png
+for f in rules course after later books earlier earlier_course laid_in power; do cmp "$D/$f.txt" $f.txt && echo "$f.txt is the same"; done
+```
+
+Expected: nine lines that end in "is the same". `rules.txt` says `VERDICT: both numbers`, with a chance of 0.00005 for what comes back and for the stretch. `later.txt`, part 3, says that without S3 moved and S9 it is 0.464 and 0.663. Part 14 says how many whales have a first return below 22 degrees (58 of 249).
+
+**From the sound:** the recordings lie in `gs://noaa-passive-bioacoustic/boem/audio/boem_ngomexpam/rockhopper`, names and SHA-256 in [recordings.csv](two-numbers/recordings.csv). This needs Numba and soundfile, too, and a fast line: 276 GB took 40 minutes on four processor cores. `$SETS` and `$KNOWN` are empty folders outside the repository, and the tables go to `$D`.
+
+```sh
+python3 read_hours.py hours.csv "$SETS" 4; python3 two_numbers.py "$D/whales.csv" "$D/courses.csv" "$SETS"/*.pkl
+python3 two_numbers.py minutes "$D/minutes.csv" "$SETS"/*.pkl
+python3 beside.py "$D/beside.csv" "$SETS"/*.pkl; python3 recordings.py "$D/recordings.csv" hours.csv whales.csv "$SETS"
+python3 read_hours.py known_hours.csv "$KNOWN" 4; python3 two_numbers.py "$D/read_again.csv" "$D/again_courses.csv" "$KNOWN"/*.pkl      # the 21 hours read again
+python3 two_numbers.py copy "$D/copy.csv" "$KNOWN"/*.pkl                                               # a perfect copy of the middle click
+```
+
+The 76 further hours go the same way, with `box_hours.csv` instead of `hours.csv`. How the hours were chosen: `python3 choose_hours.py hours.csv CLOSED`, where CLOSED is a list that stays closed until our next test of calls ([its SHA-256](two-numbers/hours.txt)).
+
 ## Rhythm reciprocity
 
 [T-310](../theories/current/reciprocity.md) tests matching directions
