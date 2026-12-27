@@ -30,3 +30,12 @@ For each combination apply the original weekly draws and require
 both endpoints and point strictly inside ±4 with support. Verify
 all cheaper possibilities or report just an upper bound. The year
 was selected for this diagnostic after viewing the endpoints.
+
+Later on 27 December, after seeing the three-admission result miss
+the boundary by less than 0.01 point, I added a simulation error
+check. Keep the same baseline and three-admission witness. Repeat
+4,000 whole-week draws with each seed 1 to 100, without refitting.
+Count how often each passes and how often that pair changes the
+decision. Check again with one million draws at seed 0. These are
+diagnostics of numerical precision. The original seed and number
+of draws remain the only ones for the minimum-cost statement.
