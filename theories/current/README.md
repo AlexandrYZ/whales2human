@@ -10,6 +10,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | Does a whale pause after another whale finishes a coda? | [The pause after a call](pause-summary.md) |
 | Do whales start codas together? | [Joint starts](joining-summary.md) |
 | Does the other call help predict the next click count or type? | [Coda choice](coda-choice-summary.md) |
+| Can local role labels change a next-coda count forecast? | [Paired role history](paired-role-history.md) · [#3928](https://github.com/DenisSergeevitch/whales2human/pull/3928) |
 | Does another whale’s sound predict a change in movement or hunting? | [Movement and hunting](listener-summary.md), then the [listener forecasts and their limits](listener-map.md) |
 | Is my comparison with chance fair, and could my test see an effect? | [Chance, ranges and power](chance-summary.md) |
 
