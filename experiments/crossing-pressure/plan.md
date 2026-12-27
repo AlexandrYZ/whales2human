@@ -33,3 +33,7 @@ Run Python 3.12 with NumPy, pandas and SciPy from root, D outside Git containing
 
     python -I experiments/crossing-pressure/audit.py D
     python -I experiments/crossing-pressure/check.py D
+
+**27 December, implementation note before scoring.** For T-2642 use its own START (106a 9925, 114a 3050, 119a 697, 078b 642, 091b 5373, rest 0) and [END](../../tools/s06.py) seconds below or full if absent. For a reached 50 m check the last still second as in limit.py before 50, requiring that it also passes START + 10. Use [s−120,s) for ends (the parent's floor convention, correcting the open left bracket above), from attached local marks. For the new screen treat any B pressure fault in [t−1,t+9] as unknown pressure. Use the same fault mask on the reference. For onset and issue take integer pressure samples and pitch from the same unbroken segment. Record all changed bins when using the two clock challenges. Check the two 061b row locators against [S01](../../SOURCES.md#s01-dominica-dialogues) (Sharma et al., [pin](../inputs.sha256), line numbers and durations only) as #2698 uses S01 numbering. Both durations match the same line numbers in S19A. No change to prediction.
+
+T-2642 end seconds per [reader](../../tools/s06.py), in tag order above (skip 061c and 133b): 30625, 32120, 23360, 33440, 31580, 26800, 35570, full, 36143, 34230, 36851, 32480, 31520, 29540, 23060, 20510, 33920, 22118, 3220, 22280, 13510.
