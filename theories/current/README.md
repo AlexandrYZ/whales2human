@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-4206 · Fixed-type lag-1 rubato-shape persistence ln(ICI4 / ICI1) in Dominica 5R1 codas (S01)](s01-5r1-rubato-shape-lag1-perm.md) · @kviz781 · [#4206](https://github.com/DenisSergeevitch/whales2human/pull/4206). Exploratory fixed-type lag-1 persistence on reused `S01` (`P1 = 0.2426`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Test whether `5R1` rubato shape persists across distinct callers on independent deployments.
+
 [T-3748 · Which way after the chase?](chase-side.md) · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748). All 21 forecasts gave the same side for ordinary clicks and a buzz. Seek close pairs with measured arrivals and different sides.
 
 [T-3747 · How little recorder drift could change a two-track forecast?](flank-yaw.md) On 85 measured directions a common error just over 0.4° per minute chosen separately for each file could let pace beat motion by 0.010. No ship reference coincided. Measure array orientation during the forecast.
