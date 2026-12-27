@@ -4110,6 +4110,7 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-1793 · Hunting click gaps and the phase of the stroke](click-stroke/README.md)
 [T-1793 follow-up · Bottom-return timing](bottom-return-wait/README.md)
+[T-1793 follow-up · Earlier marked bottom returns](recheck-azores-prior-emission-bottom-arrival/README.md) · [Frozen plan](recheck-azores-prior-emission-bottom-arrival/plan.md). Replay the arrival queue and independent rotation check with the three pinned MAT views.
 [T-1742 · A clan's calls near strangers](near-strangers/README.md)
 
 [T-1813 · Same company in different clans](same-company/README.md)
