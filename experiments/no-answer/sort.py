@@ -56,11 +56,13 @@ def block(path):
         tables = sorted(set(passes) - {"plain", "again"})
         got = {name: values.of({"": p["out"], **p["files"]}) for name, p in passes.items() if name in ("plain", "again") or tables}
         found, often = got["plain"]
+        twin = {t: values.twins(often, got[t][1]) for t in tables}
         first = [t for t in d["passes"] if t in FIRST["family"] + FIRST["turned"]]            # all that were asked for, also where the command stopped
         asked = json.dumps({world: sum(t in d["passes"] for t in names) for world, names in FRESH.items()})
         sums.append((s["id"], dict(ran=1, tables=bool(tables), stops=len(d["passes"]) > 1 and not tables and not any(p[k]["code"] == "spared" for p in d["passes"].values()), value=bool(found), bare=d.get("bare", False))))
         for key in sorted(found, key=str) if tables else ():
-            use = {t: got[t][0][key] for t in tables if key in got[t][0] and got[t][1][key[:2]] == often[key[:2]]}
+            name = {t: twin[t].get(key[:2], key[:2]) for t in tables}
+            use = {t: got[t][0][(*n, *key[2:])] for t, n in name.items() if (*n, *key[2:]) in got[t][0] and got[t][1][n] == often[key[:2]]}
             kind, value, line, near, _ = found[key]
             if kind == "range" and not any(v[4] or v[1][0] < 0 for v in (found[key], *use.values())):
                 continue                                           # never below zero and never with a sign: no difference

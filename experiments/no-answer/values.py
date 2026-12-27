@@ -3,8 +3,9 @@ another run of it.
 
   python3 -I experiments/no-answer/values.py FILE ...      what is found in stored outputs, to check the reading by eye
 
-A line is known by its words: "turns: 12 of 30, p = 0.04" is "turns: # of #, p = #". If two runs print such a line equally often, the lines go
-together in their order. A cell of a .csv or .tsv is known by its column and by the words in its row, a value in a .json by its keys.
+A line is known by its words: "turns: 12 of 30, p = 0.04" is "turns: # of #, p = #". Words that change with a verdict, such as pass and fail, count
+as one. If two runs print such a line equally often, the lines go together in their order. A cell of a .csv or .tsv is known by its column and by the
+words in its row, a value in a .json by its keys. twins() finds the line again if a verdict is told in other words.
 
   p       a number from 0 to 1 after p, p-value, p two-sided, upper tail and the like, or in a column or under a key of such a name
   range   two numbers in brackets, [a, b] or (a to b), or "a to b" in a line that names an interval, a bootstrap or 95, or the columns lo and hi
@@ -16,9 +17,11 @@ import json
 import re
 import sys
 from collections import Counter
+from difflib import SequenceMatcher
 
 NUMBER = re.compile(r"(?<![\w.])[-+−]?(?:\d+(?:,\d{3})+(?:\.\d+)?|\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?(?![\w])")
 GLUED = re.compile(r"(?<![\w.])(?:(x)\d+(?:\.\d+)?|\d+(?:\.\d+)?(s))(?![\w])")     # x1.25 and 14.53s: a number too, when two lines are compared by their words
+VERDICT = re.compile(r"(?i)(?<![a-z])(?:(?:pass(?:e[sd])?|fail(?:s|ed|ure)?|inconclusive|undecided|unclear|(?:un)?supported|shown|held|true|false|yes|not?|none)(?![a-z])_?\s*)+")
 SIDE = r"(?:upper|lower|one[- ]sided|two[- ]sided|exact|sign|rotation|shift|shuffled?|permutation|left|right)"
 WORD = rf"(?:p|p[-_ ]?val(?:ue)?s?|p_[a-z_]+|[a-z_]+_p|{SIDE}[-_ ]tail|tail(?=\s*[=:]))"
 LABEL = re.compile(rf"(?i)(?:^|[^a-z_])(?P<word>{WORD})(?![a-z_])[^a-z0-9<≤>]{{0,6}}(?:[a-z][a-z-]*[^a-z0-9<≤>]{{0,3}}){{0,3}}[^a-z0-9<≤>]{{0,4}}$")
@@ -32,6 +35,12 @@ NAMED = re.compile(r"(?i)\b95|bootstrap|interval|percentile|\bci\b")
 LEFT = re.compile(r"(?i)drop|omit|omission|leave|left out|leaving|without|jack|excl|\bloo\b")
 PAIRS = (("lo", "hi"), ("low", "high"), ("lower", "upper"), ("2.5", "97.5"), ("025", "975"), ("q05", "q95"), ("min", "max"))
 DATE = re.compile(r"\b(\d{4})-(\d\d)-(\d\d)\b")
+
+
+def told(line):
+    """The words of a line without its numbers and without the words that change with a verdict."""
+    words = VERDICT.sub("? ", NUMBER.sub("#", GLUED.sub(r"\1#\2", line)))
+    return re.sub(r"([\[(]) | ([\])])", r"\1\2", re.sub(r"\s+", " ", words)).strip()
 
 
 def number(text):
@@ -68,7 +77,7 @@ def of_text(text):
         if not line.strip():
             head = None
             continue
-        words = re.sub(r"([\[(]) ", r"\1", re.sub(r"\s+", " ", NUMBER.sub("#", GLUED.sub(r"\1#\2", line)))).strip()
+        words = told(line)
         seen[words] += 1
         near = "\n".join(x.strip()[:400] for x in lines[max(0, n - 1):n + 2])
         shown = lambda a, b: line.strip() if len(line) < 220 else "… " + line[max(0, a - 140):b + 40].strip()
@@ -120,14 +129,15 @@ def of_table(text, tab):
     columns, ends = [k for k, c in enumerate(head) if COLUMN.match(c) and not SET.search(c)], [(head.index(a), head.index(b)) for a, b in pairs(head) if not LEFT.search(a)]
     for r in rows[1:] if columns or ends else ():
         words, near = " ".join(c for c in r if number(c) is None)[:300], ",".join(r)[:600]
-        seen[words] += 1
+        name = VERDICT.sub("? ", words)
+        seen[name] += 1
         for k in columns:
             v = number(r[k]) if k < len(r) else None
             if v is not None and 0 <= v <= 1:
-                out[words, seen[words], head[k]] = "p", v, f"{words[:80]} {head[k]}={r[k]}", near, False
+                out[name, seen[name], head[k]] = "p", v, f"{words[:80]} {head[k]}={r[k]}", near, False
         for a, b in ends:
             if max(a, b) < len(r) and (s := span(r[a], r[b], words)):
-                out[words, seen[words], f"{head[a]} {head[b]}"] = "range", s, f"{words[:80]} {head[a]}={r[a]} {head[b]}={r[b]}", near, s[0] < 0
+                out[name, seen[name], f"{head[a]} {head[b]}"] = "range", s, f"{words[:80]} {head[a]}={r[a]} {head[b]}={r[b]}", near, s[0] < 0
     return out, seen
 
 
@@ -171,6 +181,28 @@ def of(files):
         out.update({(name, *k): v for k, v in got[0].items()})
         often.update({(name, k): n for k, n in got[1].items()})
     return out, often
+
+
+def twins(often, other):
+    """{line: line} for lines of the published output that another table does not print in the same words, because a verdict in them is another one.
+    The twin stands in the same file, equally often, shares three quarters of the words, and no word with a number in it differs."""
+    cut = lambda t: re.findall(r"[^\s\[\](){},;:=|/]+|[\[\](){},;:=|/]", t)
+    lost, more = ([k for k in a if k not in b and isinstance(k[1], str)] for a, b in ((often, other), (other, often)))
+    out, near = {}, []
+    for name in {k[0] for k in lost}:
+        old, new = ([(k, cut(k[1])) for k in x if k[0] == name] for x in (lost, more))
+        if max(len(old), len(new)) > 100:                          # a list of cases, not of results
+            continue
+        for x, u in old:
+            for y, v in new:
+                m = SequenceMatcher(None, u, v, False)
+                if often[x] == other[y] and m.real_quick_ratio() >= .75 and m.ratio() >= .75 and not any(
+                        re.search(r"[\d#]", w) for op, i, j, k, l in m.get_opcodes() if op != "equal" for w in u[i:j] + v[k:l]):
+                    near.append((-m.ratio(), str(x), str(y), x, y))
+    for *_, x, y in sorted(near, key=lambda n: n[:3]):
+        if x not in out and y not in out.values():
+            out[x] = y
+    return out
 
 
 def yes(kind, value):

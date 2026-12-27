@@ -1,5 +1,5 @@
-"""Do the limits of sort.py go by the tables that were asked for, and does it know a line again when a time or a multiple in it changes? Seven
-made-up commands with a known answer. No whale data.
+"""Do the limits of sort.py go by the tables that were asked for, and does it know a line again when a time, a multiple or the verdict in it changes?
+Seven made-up commands with a known answer. No whale data.
 
   python3 -I experiments/no-answer/test_sort.py
 """
@@ -17,8 +17,14 @@ CASES = {1: (20, 10, 4, 16, "too few"), 2: (20, 11, 4, 16, "too few"), 3: (20, 1
          5: (10, 7, 4, 16, "too few"), 6: (20, 20, 4, 16, "no"), 7: (20, 20, 9, 6, "not judged by the first eight")}
 
 
+def says(p):
+    """A line with all that makes it another one: a multiple, the running time, the blank that numpy puts before a bracket, and the verdict."""
+    return (f"answers x{1 + p:.2f} [{p:.2f} {'0.57' if p < .05 else '0.5 '}] against chance (1000 draws, {3 + p:.2f}s) p = {p}: "
+            f"{'PASS' if p < .05 else 'FAIL, nothing is shown'}\n")
+
+
 def run(p, code=0, line=True):
-    return [dict(code=code, out=f"answers x{1 + p:.2f} against chance (1000 draws, {3 + p:.2f}s) p = {p}\n" if line else "nothing\n", err="", files={}, args="", sec=1)]
+    return [dict(code=code, out=says(p) if line else "nothing\n", err="", files={}, args="", sec=1)]
 
 
 def made(asked, stands, yes, well):
