@@ -109,3 +109,21 @@ verify that late mark. The no-199 fit avoids the entire issue.
 | 244/245 | 161 | .420803 | .423604 | 0.67% |
 | 255 | 195 | .319760 | .327280 | 2.35% |
 | 259 | 142 | .333875 | .339404 | 1.66% |
+
+## Rechecking the strongest baseline
+
+27 December 2026 · after seeing [@abarsegov's check](https://github.com/DenisSergeevitch/whales2human/pull/3943#issuecomment-8121065880)
+on our first result. Their [plan](https://github.com/abarsegov/whales2human/blob/f36c1612b327476bc0dec902464311de91cae678/experiments/buzz-straight-plan.md)
+and [report](https://github.com/abarsegov/whales2human/blob/11b07d123a7c28404526f7a4795e886415c66640/experiments/buzz-straight.md)
+ask whether a weak fitted forecast hid a useful turn. Holding course
+won on the same six groups, so this is a useful rival explanation.
+
+Reproduce the reported 2.83% cost independently. Keep the 204
+graded main rows from [the first result](https://github.com/dshvedov/whales2human/commit/7c8cb7dd34296d443064789aa583bd6b1bfaf774).
+Measure the 20°–160° separation and the shorter turn from B's last
+heading to A's last heading. Step 10° from B's last heading on
+recent, older or either as before. Use the same loss, group weights
+and common-step ceiling. Check the two A clock shifts (±15 s) with
+rebuilt windows. Exclude 241 throughout this reproduction. A match
+checks the calculation on reused data. Leave the primary decision
+unchanged and flag any disagreement.
