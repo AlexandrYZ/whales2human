@@ -115,6 +115,12 @@ New encounters with a documented identity for the heard caller and several times
 
 A wearer can match the intervening form, return to a form it used in at least two of its three earlier calls, or repeat its last form. To distinguish those predictions, the three forms must differ. An independent-code recount recovered all 145 corrected opportunities, but only one qualified for this three-way comparison. The wearer repeated its last form in that case. The data fall short of the planned support across connected groups, so the comparison cannot distinguish copying from repertoire reversion. It leaves the earlier bound for the original test unchanged.
 
+## Earlier transitions
+
+[#3192](https://github.com/DenisSergeevitch/whales2human/pull/3192) · @SeiOkami with OpenAI Codex · [Plan, results and replay](../../experiments/recheck-wearer-predecessor-form/README.md)
+
+A wearer's earlier succession of forms and the unordered repertoire predict different destinations from each other on ten opportunities that also meet the cue disagreement rule. The transition rule and last-form repetition each hit 7/10, the unordered repertoire 1/10, and the intervening form 0/10. There is no case where the transition rule names a different form from the wearer's last one. This coverage limit leaves the original inference unchanged.
+
 ## Holding both click counts fixed
 
 [PR #3390](https://github.com/DenisSergeevitch/whales2human/pull/3390) ·
@@ -142,7 +148,7 @@ with it. The length of X enters only when we analyse the errors.
 | Also X click count | 79 | 0 |
 
 The prediction that half the excess would remain fails arithmetically.
-**The comparison has no power to distinguish rhythms here.** Of 65 groups
+**The number of matching type labels cannot change here.** Of 65 groups
 with the same tag, P type and both lengths, 57 had just one type on each
 side. H varied in five groups and X in three. In none did both vary. For
 example, on sw085a after 5R2, four five-click returns were all 5R2. The
@@ -162,6 +168,20 @@ loss and [copying limits](#when-the-decision-lasts) concern a different
 question and stand. Counts may themselves be part of a response. Sorting
 on the eventual length can hide such a response. These catalogue labels
 may encode tempo too. There is no estimate here of how often whales copy
-rhythm. Seek continuously recorded, localized exchanges where the same
+rhythm.
+
+**What can vary within a type?** [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3390#pullrequestreview-6514644921)
+pointed out that individual gaps can still vary. In a check after review,
+keep groups where H and X have the same click count and there are at
+least two returns. This gives 75 returns in 14 groups across ten tags
+and eight dates. These are different from the 75 named fives above.
+For each call divide each gap by the sum of its gaps. Sum the absolute
+differences of those shares between X and H. Averaging over returns
+gives 0.10069 for the preceding H against 0.10140 when each X is
+compared with every H in its group, including its own, then averaged
+first within X. The distances can change even though the label total
+cannot. Shared tempo and drift within an exchange remain possible.
+
+To test copying of type labels, seek localized exchanges where the same
 wearer after the same call has several possible return types of one length
 and encounters several intervening types of one length in comparable bouts.
