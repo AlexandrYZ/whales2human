@@ -64349,3 +64349,15 @@ selected donors with Euclidean distances, fitted training slopes by
 summing case contributions and compared both candidate directions at
 each step. All indices matched. Distances squared and all nine score
 columns matched to 1e−10. This checks arithmetic on the same dates.
+
+### T-4210 · Within-whale bottom-phase duration vs. regular click pace (>0.50 s) in S429C (NOT_SUPPORTED)
+
+[Result](../theories/failed/s429c-bottom-regular-ici-vs-duration.md) · [plan](s429c-bottom-regular-ici-vs-duration/plan.md) · [scorer](s429c-bottom-regular-ici-vs-duration/score.py) · [stdlib verifier](s429c-bottom-regular-ici-vs-duration/check.py). Reuses pinned `S429C` (`clall.txt`, `ListOfTagsUsed.txt`, SHA-256 verified) outside the repository; no separate license identified; local analysis only.
+
+```bash
+python3 -I experiments/s429c-bottom-regular-ici-vs-duration/score.py --self-test
+python3 -I experiments/s429c-bottom-regular-ici-vs-duration/score.py --data-dir "$D" --json-out "$D/t4210.json"
+python3 -I experiments/s429c-bottom-regular-ici-vs-duration/check.py --data-dir "$D" --score-json "$D/t4210.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0827`, `p = 0.0760`), and `CHECK_PASS max_diff=2.776e-17`.

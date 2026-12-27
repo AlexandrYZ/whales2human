@@ -6654,3 +6654,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748) · No discovery changed. [T-3748 · Which way after the chase?](theories/current/chase-side.md) had only four and nine graded turns on two reused nights. The ordinary and buzz sites predicted the same side throughout. No Listener check changed.
 
+2026-12-27 · @kviz781 · [#4210](https://github.com/DenisSergeevitch/whales2human/pull/4210) · No discovery changed and the progress bar is unchanged. [T-4210 · Within-whale bottom-phase duration vs. regular click pace (>0.50 s) in S429C](theories/failed/s429c-bottom-regular-ici-vs-duration.md): `NOT_SUPPORTED` (`P1` `-0.0827`, `p = 0.0760`, `70` tags; `CHECK_PASS max_diff=2.776e-17`). Reused `S429C`; Stage 3, zero listener claim.
