@@ -12,6 +12,15 @@ neither the [Pacific](../../SOURCES.md#s02-pacific-codas) nor
 [Dominica](../../SOURCES.md#s01-dominica-dialogues) estimate clearly
 exceeded zero on 8–10 clicks.
 
+**Small bends remain unresolved.** After [@crimeacs's review](https://github.com/DenisSergeevitch/whales2human/pull/3972#issuecomment-8123183127)
+we [added known bends](../../experiments/timing-curvature/README.md#would-an-added-bend-have-been-visible)
+to the same catalogue entries with selection fixed. With
+added standard deviation 4.8 ms in the Pacific and 3.4 ms in Dominica,
+neither archive passed its reporting criteria in any of 200 trials.
+At 15 ms the counts were 182 and 200. Eight clicks suffice for the
+covariance argument under the model. Detectability depends on noise
+and on the available dates and calls.
+
 **A proposed test on new dates.** As in [the two-tag measurement
 comparison](interior-gap-covariance.md), seek two views of each call.
 Locate a single source and match direct arrivals independently of the

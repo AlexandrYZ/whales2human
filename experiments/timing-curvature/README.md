@@ -72,6 +72,50 @@ dates (144). On log seconds they give −0.00279 and +0.00092 in squared
 log units, with both intervals spanning zero. The [program](score.py)
 prints all intervals and omissions. These comparisons are descriptive.
 
+### Would an added bend have been visible?
+
+**Exploratory check after the scores.** [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3972#issuecomment-8123183127)
+pointed out that variation on the scale of a fitted bend could easily
+go undetected. We retained the primary cells, labels, weights and date
+units. Fit each call's gaps by least squares on a constant, a linear
+trend and the quadratic q below. Within a cell the fitted coefficient
+is a constant from the template plus c plus a projection of the errors.
+Under the [model](plan.md) those errors are uncorrelated with c.
+Their variance adds to Var(c). Thus the fitted variance bounds the
+bend variance **in expectation**, assuming uncorrelated draws within
+cells. The observed estimate is no hard upper limit.
+
+| Archive | Mean fitted variance, ms² | 95% unit resampling interval | Small added SD, ms | Passes at small SD | At 10 ms | At 15 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Pacific | 22.855 | 16.919 to 29.888 | 4.8 | 0/200 | 0/200 | 182/200 |
+| Dominica | 11.865 | 4.636 to 24.016 | 3.4 | 0/200 | 200/200 | 200/200 |
+
+For gap index i starting at zero, center i within the call, square
+the result, subtract the mean square and divide by two to obtain q.
+Its second difference is one. The small SD is the square root of the
+mean fitted variance rounded to 0.1 ms. Add an independent zero-mean
+Gaussian coefficient times q to every call. If necessary raise all
+gaps in that call by the same amount to bring the shortest up to
+1 ms. This leaves the contrast unchanged. At the small SD this affects
+4,061 of 587,800 simulated call instances in the Pacific and 593 of
+82,600 in Dominica. Keep all original type assignments and cell
+memberships even though durations may change.
+
+[The replay](sensitivity.py) resets NumPy's default generator to
+20261227 per archive. Draw one standard normal array per sorted cell,
+calls in file order by 200 trials, reusing it across scales. The
+original resampling indices are fixed across trials. A pass here
+requires the primary lower endpoint and all three omission minima
+to be positive in that archive. Both archives already meet the size
+and year conditions. We checked each cell's perturbed scores directly
+against the quadratic expansion, including the constant adjustment.
+
+The small added signals failed even though the method can separate a
+bend in expectation. These are checks on the observed backgrounds with
+fixed selection. They give no general power estimate for other noise,
+labels or sampling schemes. The negative catalogue result leaves
+small bends unresolved.
+
 ### What could make the nine-click scores negative?
 
 The sign caught our attention after comparing lengths. In the
@@ -121,8 +165,9 @@ from Sharma et al., Project CETI (2024), collected and annotated by
 the Dominica Sperm Whale Project. Separate table licences unclear.
 No input rows redistributed. No other release counted as a new encounter.
 
-From the repository root use Python 3.10+ (tested on 3.12.14). Only
-the independent check needs NumPy (tested on 2.3.5). Set P and D to
+From the repository root use Python 3.10+ (tested on 3.12.14). The
+independent check and the added sensitivity test need NumPy (tested
+on 2.3.5). Set P and D to
 the two input paths, Pacific first.
 
 ```sh
@@ -130,6 +175,7 @@ G=experiments/timing-curvature
 python3 -I "$G/weights.py"
 python3 -I "$G/score.py" "$P" "$D" --mode units
 python3 -I "$G/omission.py" "$P" "$D"
+python3 -I "$G/sensitivity.py" "$P" "$D"
 out=$(mktemp)
 python3 -I "$G/score.py" "$P" "$D" --mode cells > "$out"
 python3 -I "$G/recount.py" "$P" "$D" "$out"
