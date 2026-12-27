@@ -62899,3 +62899,4 @@ python3 -I experiments/coda-transition-irreversibility/check.py --inputs-dir "$D
 ```
 
 The first command writes the planned numbers, the second adds the analyses made after scoring. Expect `Planned numbers agree: 4 hashes, 18 sets` with the planned verdict `PARTIAL_SINGLE_OCEAN_OR_SYMMETRIC_MARKOV`, which is now invalid, one line for each added test, and `CHECK PASS`. The check needs 5 to 10 minutes.
+
