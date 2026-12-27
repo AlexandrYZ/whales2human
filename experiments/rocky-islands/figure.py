@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The pictures places.png, course.png, both.png and sonar.png from the tables beside this program: python3 figure.py counted.csv courses.csv FOLDER [sonar.csv]"""
+"""The pictures places.png, course.png, both.png and sonar.png from the tables beside this program: python3 figure.py counted.csv courses.csv FOLDER [sonar.csv known_three.csv]"""
 import csv, pathlib, sys
 from collections import defaultdict
 import numpy as np
@@ -9,7 +9,7 @@ from matplotlib.lines import Line2D
 import islands
 import rules
 from rules import column, rest
-from verdict import RECORDINGS, load, rule2, strengths, units
+from verdict import NUMBERS, PLACE, RECORDINGS, load, rule2, strengths, units
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.edgecolor": "#c4c4c4", "axes.linewidth": .8, "text.color": "#191919", "axes.labelcolor": "#666666", "xtick.color": "#666666", "ytick.color": "#666666"})
 BLUE, ORANGE, INK, SOFT, PALE = "#257de0", "#f47230", "#191919", "#666666", "#b9d5f6"
@@ -69,13 +69,20 @@ def both(R, out, beside={}):
     f.legend([Line2D([], [], marker="o", color=ORANGE, lw=1.2, ms=9, mec="white"), Line2D([], [], marker="o", ls="", mfc="white", mec=BLUE, mew=1.5, ms=8), Line2D([], [], marker="o", color="#9a9a9a", lw=1.5, ms=5, mec="white")], ["a place at an island, with its range", "a place in the Gulf (T-3821)", "what books expect, from gravel to clay"], loc="upper left", bbox_to_anchor=(.065, 1.), ncol=3, frameon=False, fontsize=10, handletextpad=.6, columnspacing=1.8); f.savefig(out / "both.png", dpi=170); plt.close(f)
 
 
-def judge(R, sonar, out, beside={}):
-    """Each site: the strength of its ground by the ship's sonar, and what it sends back of the whales' clicks."""
-    J = strengths(sonar); S, r, p, G = rule2(R, "all_db", J); mid = np.median(column(R, "all_db")); f, a = plt.subplots(figsize=(7.6, 5.2), facecolor="white"); f.subplots_adjust(.105, .125, .97, .96)
-    for q in S: a.plot(J[q], G[q] + mid, "o", color=BLUE, ms=11, mec="white", mew=1.5, zorder=3); u, v = beside.get(q, (9, 6)); a.annotate(NAMES.get(q, q).replace("\n", " "), (J[q], G[q] + mid), xytext=(u, v), textcoords="offset points", ha="left" if u > 0 else "right", fontsize=10)
-    tidy(a); a.margins(.14); a.set(xlabel="strength of the ground in the ship's sonar, dB (one scale for both ships)", ylabel="what comes back of the whales' clicks, dB"); f.savefig(out / "sonar.png", dpi=170); plt.close(f)
+def judge(R, K, sonar, out):
+    """Each site: the strength of its ground in the ship's sonar, against both numbers. Lines: where the middle lies in 95 of 100 draws of its recordings. Rings: the known recordings, sites with three or more."""
+    J = strengths(sonar); f, A = plt.subplots(1, 2, figsize=(12.4, 5.3), facecolor="white"); f.subplots_adjust(.062, .118, .99, .815, .17); rng = np.random.default_rng(5)
+    def sites(Q, k, least): P, _, v = rules.middles([r | {"place": r["site"]} for r in Q], rest(Q, column(Q, k)) + np.median(column(Q, k))); P = np.array(P); return {p: v[P == p] for p in sorted(set(P)) if (P == p).sum() >= least}
+    beside = {"all_db": {"Wake": (-9, -16), "Kona": (-10, 5), "PHR B": (-10, -6), "PHR A": (10, -6), "Saipan": (9, -15)}, "stretch": {"Wake": (-10, 6), "Kona": (-10, -14), "Saipan": (9, -15), "PHR B": (-10, -6), "PHR A": (10, -6)}}
+    for a, (k, _), title in zip(A, NUMBERS, ("What comes back: not shown", "The stretch: a lead, no vote")):
+        G = sites(R, k, PLACE); S, r, _, _ = rule2(R, k, J)
+        for q, v in sites(K, k, RECORDINGS).items(): a.plot(J[q], np.median(v), "o", color="white", ms=8.5, mec=ORANGE, mew=1.5, zorder=3)
+        for q in S: v = G[q]; far = np.quantile(np.median(v[rng.integers(0, len(v), (4000, len(v)))], 1), [.025, .975]); a.plot([J[q]] * 2, far, color=BLUE, lw=1.3, alpha=.55, zorder=2); a.plot(J[q], np.median(v), "o", color=BLUE, ms=11, mec="white", mew=1.5, zorder=4); u, w = beside[k].get(q, (9, 6)); a.annotate(NAMES.get(q, q), (J[q], np.median(v)), xytext=(u, w), textcoords="offset points", ha="left" if u > 0 else "right", fontsize=10, linespacing=1.05, zorder=5)
+        tidy(a); a.set_xlim(-36, -20.2); a.set_title(title, loc="left", fontsize=11, weight="bold", pad=8); a.set_title(f"likeness of the two orders {r:+.2f}", loc="right", fontsize=9.5, color=SOFT, pad=8)
+    A[0].set_ylabel("in decibels of the click"); A[1].set_ylabel("share of the echo that comes late"); A[1].set_ylim(-.04, 1.04); f.supxlabel("how strongly the ground answers the ship's sonar, in decibels (one scale for both ships)", fontsize=10, color=SOFT, y=.012)
+    f.legend([Line2D([], [], marker="o", color=BLUE, lw=1.3, ms=10, mec="white"), Line2D([], [], marker="o", ls="", mfc="white", mec=ORANGE, mew=1.5, ms=8.5)], ["a site, middle of its new recordings, with its range", "the same from the known recordings"], loc="upper left", bbox_to_anchor=(.052, 1.), ncol=2, frameon=False, fontsize=10, handletextpad=.6, columnspacing=2.2); f.savefig(out / "sonar.png", dpi=170); plt.close(f)
 
 
 if __name__ == "__main__":
     R, out = load(sys.argv[1]), pathlib.Path(sys.argv[3]); out.mkdir(exist_ok=True); places(R, out); course(R, sys.argv[2], out); both(R, out, {"Wake east": (-9, 7), "PHR B north": (-9, 16)})
-    if sys.argv[4:]: judge(R, sys.argv[4], out)
+    if sys.argv[4:]: judge(R, load(sys.argv[5]), sys.argv[4], out)
