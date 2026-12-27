@@ -1,6 +1,0 @@
-BLE2017-501 starts 37, channels excluded 0, date excluded 0, unavailable 0, matched 37, detections 149389, size excluded 0, raw tracks 199, regular tracks 122, no regular track 0, retained 37, without edges 2
-BLE2017-501 additional starts 50, date excluded 0, matched 50, detections 117707, size excluded 1, raw tracks 128, regular tracks 68, no regular track 11, retained 38, finite minutes 97, eligible tracks 29, eligible files 25
-BLE2018-508 starts 59, channels excluded 0, date excluded 0, unavailable 0, matched 59, detections 1130109, size excluded 0, raw tracks 1046, regular tracks 431, no regular track 0, retained 59, without edges 1
-BLE2018-508 additional starts 54, date excluded 0, matched 54, detections 549592, size excluded 0, raw tracks 340, regular tracks 102, no regular track 9, retained 45, finite minutes 181, eligible tracks 33, eligible files 21
-Apart pairs 1047 finite minutes by kind all 2073 previous 2482 next 1218
-Reference rows 439 dates 15 recordings 59 retained without reference rows 37

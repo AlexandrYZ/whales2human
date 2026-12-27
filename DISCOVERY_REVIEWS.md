@@ -1,5 +1,7 @@
 # Discovery review history
 
+2026-12-27 · @rocketmandrey · #TBD · [T-1522](discoveries/group-keeps-course.md) now describes how a neighbour can contribute twice to the exploratory pool in [at least 32 of 432 forecasts](experiments/course-pool/README.md). No score or planned verdict changed.
+
 2026-12-27 · @alitsvin · [#3758](https://github.com/DenisSergeevitch/whales2human/pull/3758) · No discovery changed. [T-1514](experiments/nor-control/README.md) found a shared click order on distinct wearers after excluding a suspect export. [Late queries](experiments/nor-control/coverage.md) lacked documented overlap. No caller assigned.
 
 2026-12-26 · @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) · No discovery changed. T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.

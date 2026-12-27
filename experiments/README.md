@@ -23363,8 +23363,6 @@ Expect +0.1135 (0.0446 to 0.2853) with p 0.0325 for A, +0.0228 given the pooled 
 For all three seasons together, 1,297 forecasts: +0.2251 (0.1404 to 0.3165) given own movement, +0.0999 (0.0490 to 0.1560) given the older course and +0.0129 (-0.0299 to 0.0555) given the pooled course.
 What that last number could have seen: [T-2289, planted attention](pooled-course-power.md#replay).
 
-[Check how often a track contributes to both periods](course-pool/README.md#reproduce) and compare the original weights with one contribution per track on a separate reconstruction of the same recordings.
-
 Shared depth against strangers at the same range: `python3 same_range.py season`. Expect +0.2390 for real pairs, +0.0123 for strangers and +0.2267 (0.1630 to 0.5703) for the difference.
 
 **From the audio.** [Neighbours and the older course](../discoveries/group-keeps-course.md) reads the 2017-2018 season, four 8 kHz files per recording ([SHA-256](adeon/season-files.csv)). [`scan.py`](adeon/scan.py) sees this from the name of the recorder. Six recorders take several hours on four cores.

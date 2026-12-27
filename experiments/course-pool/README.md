@@ -1,227 +1,113 @@
-# What counts once in the pooled course?
+# One neighbour can enter the pooled course twice
 
-**The published description needs a correction.** At least 32 of
-432 first-season forecasts give one neighbour separate contributions
-for its earlier and recent movements. This concerns the exploratory
-control in [T-1522](../../discoveries/group-keeps-course.md). The
-[planned tests](../adeon/season-plan.md) use no such
-combined predictor. Their results stand.
+In **at least 32 of 432** first-season forecasts, the same neighbour
+track supplied earlier and recent movement to the exploratory
+[pooled course in T-1522](../../discoveries/group-keeps-course.md).
+The minimum comes from 18 forecast times in five recordings on
+10 September and 6 October 2018. The two parts use different minute
+indices. A track contributing twice need not have twice the influence.
+The exact effect on the published coefficient is unknown.
+The [planned tests](../adeon/season-plan.md) did not use this pool.
 
-27 December 2026 · @rocketmandrey with OpenAI Codex, checking
-[@abarsegov's #1522](https://github.com/DenisSergeevitch/whales2human/pull/1522).
-[Plan](plan.md) `e8dd3971d`, [second plan](rebuild-plan.md)
-`564726b06`, [follow-up](history-plan.md) `53970dbc1`.
-Same Blake Escarpment recordings. No independent biological test.
+## How to check it
 
-## What the published rows establish
+[The forecast table](../adeon/season_tables.py#L35-L43) gives the
+number of forecasts at each time but omits the target track indices.
+[The other tables](../adeon/heading_tables.py#L34-L45) give eligible
+pairs and minutes with finite speed. At minute k, a track contributes
+to the earlier part if it has at least two such minutes with index
+below k−4 in this recording. Older recordings can only add terms.
+The [code](../adeon/season_checks.py#L32-L47) also includes every
+eligible neighbour with two usable minutes in the recent four.
+[Each part](../adeon/heading.py#L57-L61) is [divided by its own
+minute count](../adeon/earlier.py#L20-L25).
 
-The question was whether the current course of neighbours still
-predicts B's next two minutes of sideways movement, given B's recent
-movement and a common course fitted to earlier and current tracks.
-[The program](../adeon/season_checks.py#L25-L48) first builds one
-set of sums for each track with two or more older minutes. It then
-adds another set for every eligible neighbour with two or more
-minutes in the last four. The [solver](../adeon/earlier.py#L20-L25)
-divides each set of sums by its own minute count. A track in both
-periods gets **two divisors**, even though the comment and result page
-say it counts once. Different minutes enter each set. Neither
-identical observations nor twice the influence follow from this.
+For each recording and forecast time, try all sets of target tracks
+with as many members as there are forecasts.
+Each target must have a recent neighbour, and must itself have
+a recent fit. A target necessarily has a neighbour in both periods
+if either of these conditions holds. Track numbers are local to a
+recording. They do not establish individual identities.
 
-The released forecasts lack recipient indices and separate recent
-track fits. The pair list and earlier minutes nevertheless force
-some overlap. At 600 s of AMAR508.20181006T150934Z.flac there were
-two forecasts. Earlier contributors were 0 and 1. Eligible pairs
-were 0–1, 0–2, 1–2 and 1–3. If either forecast was for 2 or 3,
-its recent neighbour must have supplied earlier minutes. Otherwise
-both 0 and 1 were eligible recipients and each supplied both
-periods for the other. Thus at least one forecast used a track in
-both periods. At minutes 2 and 4 no within-file earlier part can
-yet exist.
+* Every eligible neighbour supplied earlier minutes.
+* An eligible neighbour supplied earlier minutes and is itself
+  a target at this time, so it also supplied recent minutes.
 
-| First season | Files | Issue times | Dates | Forecasts | With at least one such track |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Published | 62 | 197 | 16 | 432 | 32–281 |
-| [Range corrected](../adeon/range-fix.md) | 61 | 196 | 16 | 435 | 32–283 |
+Count each target once. Take the smallest count at each time and
+sum. Allowing even impossible target sets can only lower the bound.
 
-These [bounds](bounds.txt) allow every possible roster of tracks
-with recent speed estimates consistent with the graph and the
-number of forecasts. They ignore the speed values. The lower bounds
-come from 18 issue times in five files (20 rows on 10 September 2018
-and 12 on 6 October). A [separate enumeration](verify.txt) agrees.
-Keeping only the pair list without enforcing simultaneous eligibility
-gives a lower bound of zero. Removing the planned computational
-fallback at 16 large graphs [leaves the bounds unchanged](uncapped.txt).
-The two sets of forecasts overlap. Never add their rows.
+For example, 600 seconds into AMAR508.20181006T150934Z.flac there
+are two targets. Pairs are 0–1, 0–2, 1–2 and 1–3. Tracks 0 and 1
+supplied earlier movement. A target of 2 or 3 can only use 0 or 1.
+Otherwise the targets are 0 and 1, so each supplies both parts for
+the other. Either way at least one forecast has a repeated track.
 
-| Replayed partial association | Own | Own and older | Own and pooled |
-| --- | ---: | ---: | ---: |
-| Published 432 | +.2777 | +.1135 | +.0228 |
-| Published 1,297, all seasons | +.2250 | +.0998 | +.0129 |
-| Corrected 435 | +.2885 | +.1161 | +.0388 |
-| Corrected 1,306, all seasons | +.2296 | +.1031 | +.0231 |
+## Replay
 
-These are the [planned residual cosines](bounds.txt), with no intercept.
-[The original replay](../adeon/season_tables.py) divides the mean
-residual product by the product of population standard deviations.
-[Both versions](verify.txt) are shown separately. Neither computes
-the effect of reweighting on the original rows. Later seasons lack
-the first season's full set of tables for the structural check.
-
-## One weight per local track
-
-We reconstructed tracks from the [T-2986](../../tools/whale-minutes.md)
-arrival directions with the original track fitter, without applying
-the later echo veto. This changes the calibration and can change
-track assignments. The first [inventory](../adeon/season-files.csv)
-covers 96 Blake files. All matched the release. Of 1,245 fitted
-tracks, 553 passed the regular-click screen. [The rebuild](rebuild.txt)
-gave 1,047 separated pairs. The [screen](coverage.txt) counted 986
-possible recipient occasions with at least one recent minute. Of
-these, 236 lacked another recent minute, 46 then lacked older
-course, 101 lacked a recent neighbour and 184 lacked a usable
-outcome. An absent speed is missing evidence.
-
-On the remaining **419 forecasts** from 51 files at 180 issue times
-on 11 dates, 240 had a neighbour contributing twice. Pooling each
-track's eligible minute sums before dividing once changed the
-[partial association](comparison.txt) from +.1132 to +.1280.
-The paired change was **+.0148** (date resampling +.0058 to +.0337).
-It fell below the planned .03 minimum despite an interval above
-zero. The interval still allows changes above .03. At 360 s on
-AMAR508.20180714T030934Z.flac, B = 0, combining track 1 moved the
-projected estimate from −.599 to −.371 m/s. All 179
-unexposed forecasts were unchanged. On deleting 9–11 September
-only 101 forecasts remained. The change was +.0202.
-
-At most 363 of the 419 could match the corrected publication by
-file and second. Resampling ten runs of consecutive dates instead of days on the
-short list widens the interval on the original weighting to
-−.0374 to +.1760. It includes zero. The estimate was already
-different **before**
-changing the weights. One known problem is missing history.
-
-## Can restoring the history explain the difference?
-
-**No.** [T-1916](../../theories/current/turn-forecast.md#which-recordings-count)
-identified 34 unlisted recording starts that contributed to the
-older course in 169 of 432 original forecasts. We reproduce both
-counts. On the corrected tables 34 unlisted starts contribute to
-171 of 435 forecasts. We searched the two released detection files
-for all recordings starting in the previous 90 minutes before
-each of our 96 file starts. Of [104 additional starts](history/rebuild.txt),
-one failed the size screen and 20 lacked a regular track. Of the
-83 remaining, 46 supplied at least two usable minutes on a track,
-including 30 of the 34 omitted starts in each comparison. This
-recovery is incomplete.
-
-**Of the same 419 cases**, 155 gained earlier inputs. This moved the
-published weighting rule from +.1132 to +.1302. The increase was
-+.0170 (+.0073 to +.0935 by day). Own motion, recent neighbour
-projection and outcome were unchanged. [Twenty more cases](history/coverage.txt)
-now qualified. On all 439, at most 378 could match the corrected
-publication by file and second. In both checks we used the fixed
-[post hoc plan](history-plan.md).
-
-| Reconstructed inputs with earlier files | Separate segments | One weight per track | Change |
-| --- | ---: | ---: | ---: |
-| Fixed 419, 11 dates | +.1302 | +.1458 | +.0156 |
-| All 439, 15 dates | +.1307 | +.1458 | +.0151 |
-| All except 9–11 September, 121 forecasts | +.1713 | +.1924 | +.0211 |
-
-On all 439, the [date interval](history/comparison.txt) for the
-change is +.0088 to +.0329. The [12 runs of consecutive dates](history.txt)
-give +.0037 to +.0434. One run supplied 319 forecasts. With that
-grouping the intervals for the two partial associations are
-+.0695 to +.2303 and +.0870 to +.2567. Neither includes zero.
-The point change again misses .03. The direction is consistent
-on dropping each date, but the magnitude is uncertain.
-
-The reconstructed series thus shows an association even using
-the original pooling rule. The published first-season series
-did not resolve it. The discrepancy is larger than the change
-from pooling the same track once. Changed calibration, assignment
-of clicks to tracks, completeness of range estimates and case
-selection can all matter. The comparison cannot isolate them.
-The [release](../whale-minutes/tables.py#L136-L158) rounds levels,
-direction components and correlations. Its duration field counts
-finite noise bins. The [original calibration](../adeon/scan.py#L157-L167)
-fits the array and vertical separately. In a post hoc inventory
-[no contributing file](history.txt) had an absent direction fit
-or fell below the [release warning](../../tools/whale-minutes.md)
-of 70%. That does not validate track identity. We deliberately
-kept the original handling of echoes, which has [known errors](../adeon/echo-check.md).
-
-The track screen and separation use whole recordings, and the
-range calculation can use later echoes. These retrospective
-associations do not show that a live forecast was possible or
-that one whale heard another. Shared travel can produce them.
-
-## What would settle the numerical correction?
-
-Release the earlier and recent minute sums, fitted axes and local
-recipient indices for the exact forecasts in each season. With
-those inputs one could repeat the paired change without swapping
-the track reconstruction. The power results in [T-2289](../pooled-course-power.md)
-refer to attention simulated on the original 1,297 rows with
-their original weights. [T-2714](../forecast-equal-days/README.md)
-also uses that pool in a secondary check. Neither estimates power
-or a biological response for these reconstructed tracks.
-
-## Reproduce
-
-Run at the repository root with Python 3.12.16. Only NumPy is
-needed for the first step. [bounds.py](bounds.py) enumerates
-active sets. [verify.py](verify.py) enumerates the earlier subset
-and checks small graphs by explicit recipient choices. Expected
-outputs are [bounds.txt](bounds.txt) and [verify.txt](verify.txt).
+From the repository root with Python 3 and the three original
+tables at 5b9dbeb7d. No sound or third-party packages are needed.
 
 ```sh
-E=experiments/course-pool
-export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
-python3 -IB "$E/bounds.py"
-python3 -IB "$E/verify.py"
-python3 -IB "$E/verify.py" --uncapped | grep '16 days'
+python3 -IB - <<'PY'
+import csv
+from collections import Counter, defaultdict
+from hashlib import sha256
+from itertools import combinations
+from pathlib import Path
+
+def rows(table, digest):
+    data = Path(f"experiments/adeon/season-{table}.csv").read_bytes()
+    assert sha256(data).hexdigest() == digest
+    return csv.DictReader(data.decode().splitlines())
+
+def count(graph, early, targets):
+    known = early.intersection(targets)
+    return sum(graph[j] <= early or bool(graph[j] & known) for j in targets)
+
+pairs = defaultdict(lambda: defaultdict(set))
+for row in rows("pairs", "3cd95b5064347bed11f4fcf9c7438d0b5420ecd4bd12ed7f4a194430b5afb1f0"):
+    graph = pairs[row["recording"]]
+    i, j = row["whale_a"], row["whale_b"]
+    graph[i].add(j)
+    graph[j].add(i)
+
+minutes = defaultdict(set)
+for row in rows("windows", "824d28caaad9e8b7915c4d574960b28c49d918c91ab8cb3870b889269deb89e8"):
+    minutes[row["recording"], row["whale"]].add(int(row["window"]))
+
+forecasts = rows("forecasts", "b8cc08df85748d4d7f321e853e5e6deb503dbd78728ed661d8c9d690397bfbaa")
+issues = Counter((r["recording"], int(r["second"]) // 60) for r in forecasts)
+forced = Counter()
+by_day = Counter()
+files = set()
+for (file, k), n in issues.items():
+    graph = pairs[file]
+    early = {i for i in graph if sum(t < k-4 for t in minutes[file, i]) >= 2}
+    least = min(count(graph, early, group) for group in combinations(graph, n))
+    if least:
+        forced[file, k] = least
+        by_day[file.split(".")[1][:8]] += least
+        files.add(file)
+print(sum(forced.values()), "of", sum(issues.values()), "at", len(forced), "times in", len(files), "files")
+print(sorted(by_day.items()))
+PY
 ```
 
-For the second step use NumPy 2.3.5, SciPy 1.17.0, DuckDB 2.0.1,
-Numba 0.68.1 and llvmlite 0.50.0. Set D to a writable directory
-outside the checkout. Keep the two inputs and individual tracks
-there. [rebuild.py](rebuild.py) verifies [methods and tables](inputs.sha256),
-[manifests](second.sha256) and the [two release digests](../coda-hunters/inputs.csv)
-before using each source. No serialized track files or audio are needed.
+Expected output
 
-```sh
-export NUMBA_NUM_THREADS=1 NUMBA_CACHE_DIR="$D/cache"
-base=https://github.com/lemonleks/whales2human/releases/download/whale-minutes
-for name in BLE2017-501 BLE2018-508
-do
-  curl -fsSL "$base/$name.parquet" -o "$D/$name.parquet"
-done
-mkdir -p "$D/history"
-python3 -IB "$E/rebuild.py" "$D" "$D"
-python3 -IB "$E/rebuild.py" "$D" "$D/history" --history
-for folder in "$D" "$D/history"
-do
-  python3 -IB "$E/compare.py" "$folder" --coverage
-  python3 -IB "$E/compare.py" "$folder"
-  python3 -IB "$E/witness.py" "$folder"
-done
-python3 -IB "$E/history.py" "$D"
+```text
+32 of 432 at 18 times in 5 files
+[('20180910', 20), ('20181006', 12)]
 ```
 
-[compare.py](compare.py) solves the two-dimensional normal equations.
-[witness.py](witness.py) fits weighted least squares on individual
-minutes with two added prior rows. They share the track and minute
-fits. [Both](witness.txt) [checks](history/witness.txt) recover all
-six parent columns to 1e−10 and agree on exposure counts, point
-estimates and date intervals. [history.py](history.py) compares
-the two inventories using the same local track identifiers.
+27 December 2026 · @rocketmandrey with OpenAI Codex. [Original
+study](https://github.com/DenisSergeevitch/whales2human/pull/1522)
+and tables by @abarsegov. [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive),
+UNH and JASCO Applied Sciences, 2020, NOAA NCEI. Same Blake Escarpment
+recordings. The original check (plan e8dd3971d) enumerated possible
+recent contributors instead of targets and gave the same minimum.
 
-[SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive),
-University of New Hampshire and JASCO Applied Sciences (2020),
-*ADEON Raw Passive Acoustic Data*, NOAA NCEI,
-[DOI](https://doi.org/10.25921/0ysj-0c90). Original access and
-citation terms apply. @abarsegov supplied the public forecast
-tables, tracking and scoring methods. @lemonleks supplied the
-[T-2986 detections](https://github.com/lemonleks/whales2human/releases/tag/whale-minutes).
-Only derived counts and comparisons are included.
+For the reconstruction mentioned on the result page, see the
+[missing earlier files](../../theories/current/turn-forecast.md)
+identified by @weals-theater. The threshold is in commit 564726b06
+and the interval over runs of consecutive dates in f64a91721.
