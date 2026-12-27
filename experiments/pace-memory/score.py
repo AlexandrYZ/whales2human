@@ -140,7 +140,7 @@ def analyze(day, full, expected, cases):
     pairs, flow = Counter(), Counter()
     coverage = defaultdict(Counter)
     samples = defaultdict(list)
-    limits = []
+    limits, leverage = [], {}
     for t, group in sorted(history.items()):
         other = strict.get(t, {})
         for b in sorted(group):
@@ -162,9 +162,14 @@ def analyze(day, full, expected, cases):
             arm = "faster" if group[ids[0]].change < 0 else "other"
             selected = status(y) == "score"
             common = selected and kept.issuperset(ids) and status(z) == "score"
-            reason = status(y) if not selected else (
-                "common" if common else "lost history" if not kept.issuperset(ids)
-                else "lost " + status(z))
+            if not selected:
+                reason = status(y)
+            elif common:
+                reason = "common"
+            elif not kept.issuperset(ids):
+                reason = "lost history"
+            else:
+                reason = "lost " + status(z)
             coverage[arm][reason] += 1
             limits.append(bounds(y, pred) + bounds(y if common else None, pred))
             u, o, _ = past[2]
@@ -176,7 +181,7 @@ def analyze(day, full, expected, cases):
                 strict_pred = predict(other, b, ids, past)
                 samples["strong"].append((key, z, strict_pred))
             if cases:
-                print("case", day, *key, arm, reason, y, *pred,
+                print("case", day, *key, arm, reason.replace(" ", "_"), y, *pred,
                       *([z, *strict_pred] if common else []))
     print("pairs", dict(pairs), "B times", dict(flow))
     if (pairs["score"], pairs["common"]) != expected:
@@ -192,6 +197,10 @@ def analyze(day, full, expected, cases):
         errors = np.array([(y - p)**2 for _, y, p in rows])
         means[label] = errors.mean(axis=0)
         delta = errors[:, 1] - errors[:, 2]
+        if len(rows) > 1:
+            # Descriptive, after scoring. Reweight only the date losing one B time.
+            shift = (delta.mean() - delta)/(len(rows) - 1)
+            leverage[label] = (shift.min(), shift.max())
         print(label, len(rows), "worse", sum(delta < 0), means[label],
               "gain", f"{delta.mean():.10f}")
         key, y, p = rows[delta.argmin()]
@@ -199,16 +208,18 @@ def analyze(day, full, expected, cases):
     if limits:
         means["bounds"] = np.mean(limits, axis=0)
         print("bounds", means["bounds"])
-    return means
+    return means, leverage
 
 
 def main(cases):
     np.set_printoptions(precision=10, linewidth=130, suppress=True)
     print("MSE order Own Scene Near Far Old. Bounds measured / common only.")
-    scores = []
+    scores, changes = [], []
     expected = [(1778, 1500), (1531, 1358), (3449, 2781)]
     for (day, records), target in zip(parent["read"]().items(), expected, strict=True):
-        scores.append(analyze(day, records, target, cases))
+        means, leverage = analyze(day, records, target, cases)
+        scores.append(means)
+        changes.append(leverage)
     for label in ("all", "common", "strong", "lost", "bounds"):
         if not all(label in s for s in scores):
             print(label, "unsupported across dates")
@@ -219,6 +230,10 @@ def main(cases):
         if label != "bounds":
             print("percent saved", "%.6f" % (100*(1-avg[2]/avg[1])))
             x = x[:, 1] - x[:, 2]
+            if all(label in d for d in changes):
+                extrema = np.array([d[label] for d in changes])
+                print("post hoc omit one B time", x.mean() +
+                      np.array([extrema[:, 0].min(), extrema[:, 1].max()])/len(scores))
         print("omit July, September, October", (x.sum(axis=0) - x)/2)
 
 

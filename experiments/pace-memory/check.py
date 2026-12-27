@@ -51,6 +51,7 @@ def recount(day):
             if None not in (p, q) and abs(p-q) <= .3:
                 events[t][k] = (p, p-q, int(a)+int(b))
     issued = 0
+    shorter, ages, oldest = [], [], []
     scores, lo, hi = [], [], []
     for t in sorted(events):
         current = events[t]
@@ -64,7 +65,7 @@ def recount(day):
             ids = [k for _, k in peers]
             omit = set(ids + [b])
             windows = [[], []]
-            match = None
+            match = first_old = None
             for u in sorted(events):
                 if u > t-120:
                     break
@@ -72,6 +73,8 @@ def recount(day):
                     continue
                 group = {k: v for k, v in events[u].items() if k not in omit}
                 windows[int(u <= t-720)].extend(x[0] for x in group.values())
+                if u <= t-720 and group and first_old is None:
+                    first_old = u
                 if u <= t-720 and len(group) > 1:
                     match = u, group
             if not all(windows) or not match:
@@ -91,6 +94,11 @@ def recount(day):
             y = None if next_p is None else next_p-p
             if y is not None and abs(y) <= .3:
                 scores.append([(y-x)**2 for x in forecasts])
+                # After the main score, shorten history without changing the sample.
+                c = mean(current[k][0] for k in ids)
+                ages.append(t-u)
+                oldest.append(t-first_old)
+                shorter.append([(y-pool-(v-h)/20)**2 for v in (c, (c+mean(windows[0]))/2)])
             # Difference of squares, with a separate extremum for each missing target.
             midpoint = (near-pool)*(-pool-near)
             width = .6*abs(near-pool)
@@ -105,9 +113,13 @@ def recount(day):
     mse = list(map(mean, zip(*scores)))
     print(day, issued, len(scores), "MSE", *(round(x, 10) for x in mse),
           "bounds", round(mean(lo), 10), round(mean(hi), 10))
-    return mse
+    print("O age median, max, count at 720", median(ages), max(ages), ages.count(720))
+    print("oldest history median, max, count >= 1 h", median(oldest), max(oldest),
+          sum(age >= 3600 for age in oldest))
+    return mse + list(map(mean, zip(*shorter)))
 
 
 days = sorted({row.split()[0] for row in raw.decode().splitlines()})
 overall = list(map(mean, zip(*(recount(day) for day in days))))
 print("percent saved", "%.6f" % (100*(overall[1]-overall[2])/overall[1]))
+print("post hoc current / through 12 minutes", *overall[-2:])
