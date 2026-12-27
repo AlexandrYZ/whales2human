@@ -49,6 +49,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3571 · Removing shared audio changes the pooled sign of a two-back count forecast](older-coda.md). Check click sound against background while holding timing fixed.
 
+[T-4050 · Gap after a spectral switch](../failed/letter-gap.md). Repetition beat the transferred fit on 22 of 23 dates.
+
 [T-3570 · The spectral prefix beats pace across oceans but loses to a simple repeat rule](spectrum-export.md). Freeze both rules on fresh recordings and verify when each label becomes available.
 
 [T-3538 · All 3,939 EM710 survey records predate the release by nearly a week](survey-repeats.md). Check repeat swath coverage and resolution in EK80 before scoring any targets.
