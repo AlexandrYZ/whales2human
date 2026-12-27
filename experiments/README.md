@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-3757 · Short returns](short-path/README.md) · S04 audio and worksheets, delayed paths, matched substitutions and second-click errors.
+
 [T-486 · Does a third voice return when the other two grow more alike?](../theories/current/pair-narrowing.md#replay) · [Plan](pair-narrowing/plan.md) · [Score](pair-narrowing/score.py) · [Independent count](pair-narrowing/check.py). On S19A expect 47 resolved starts in 55 forecasts and 13 changed probabilities on one day.
 
 [T-1074 · Overdue returns](../theories/current/overdue-repeat.md#limits-and-replay) · [Plan](overdue-repeat/plan.md) · [Scores](overdue-repeat/result.txt) · [Recount](overdue-repeat/recount.txt). Expect 38 issues and 93 planted false skips, 28 passing both slot checks.
