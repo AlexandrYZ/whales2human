@@ -169,6 +169,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3189 · Faster ongoing turns](ongoing-turn-innovation.md) had no matched comparison on eight reused dates. Check coverage and turn-phase support on synchronized paired tags before scoring heading changes.
 
+[T-3145 · When is a beat available?](clock-cutoff.md) Fitting the rhythm through the query reduced recovery of a planted shift even on identical rows. Test whether a synchronized second receiver can supply the same early anchors.
+
 [T-3450 · Five complete windows arrive too late for 325 of 641 flank forecasts](prefix-replay.md). Test prospective admission on tracks assembled entirely from past data.
 
 [T-3213 · Do the sperm whales of Blake Escarpment say what those of Dominica say?](blake-calls.md) They end their calls with a long gap, also if nobody looks for one. Whether they make the even five of Dominica is open: 105 calls that do not end late are listed and nobody has listened to them. A second place off the American coast with proven callers would tell whether this is one group or a whole sea.
