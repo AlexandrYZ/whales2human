@@ -1,8 +1,8 @@
-# Cleaning repeated labels changes 27 of 11,041 Adriatic click runs
+# Cleaning changes 27 of 50 Adriatic runs containing a repeated timestamp
 
 27 December 2026 · @eugeneasib with OpenAI Codex · exploratory · [protocol before counting runs](https://github.com/eugeneasib/whales2human/blob/b9bde06347a437ac1d841ff81195b156bf1914a6/experiments/adriatic-labels/plan.md) · [counts, daily results and exclusions](result.txt)
 
-**Seven days account for every change.** With a new run after a gap longer than 1.5 seconds, **1,322 sperm whale and 3,962 Cuvier's beaked whale runs** qualify under all four label policies. The two extreme assignments give opposite species to 11 runs. The rules are therefore not interchangeable, even though only 0.245% of candidate runs change outcome.
+**Cleaning changes 27 of the 50 runs with a repeated time (54%), or 27 of all 11,041 candidate runs (0.245%).** At the 1.5 s gap, 1,322 sperm whale and 3,962 Cuvier’s beaked whale runs qualify under all four policies. The two extreme assignments give opposite species to 11 runs.
 
 ## What the denominator means
 
@@ -17,6 +17,12 @@ First split **all** detections on gaps, separately by period, without using labe
 | Pooled | 11,041 | 27 (0.245%) | 1,322 | 3,962 |
 
 The main policy accepts 1,322 and 3,969 runs respectively. Withholding all repeated times removes seven beaked whale runs. Assigning every conflict to sperm whales instead of abstaining on the conflicting mark adds 14 sperm whale runs to main. Assigning every conflict to beaked whales adds 17 beaked whale runs. Those additions share the 11 runs where the two assignments disagree, so counting them twice would overstate the number affected. Neither uniform assignment necessarily bounds arbitrary mixtures.
+
+## Which runs can change?
+
+Following [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3864#issuecomment-8122511026) we rechecked the denominators in the published counts. The 10,991 candidates without a repeated time cannot change under these policies. Among runs containing repeated marks, 7/18 with identical repeats and 20/32 with conflicting labels change. Seven of the ten days containing repeats show changes, compared with seven of 213 candidate days overall.
+
+At gaps of 0.5 s and 3 s the corresponding fractions among runs with repeats are 20/40 (50%) and 18/41 (44%). This post hoc comparison measures how often the choice of policy matters where it applies. It cannot establish which species label is correct.
 
 ## Concentration and boundaries
 

@@ -4,7 +4,7 @@
 
 Can a few disputed annotations change which detected series qualify? At fixed boundaries any change in acceptance or species defeats interchangeability of the four cleaning rules.
 
-**27/11,041 runs changed on 7/213 days. Under every rule 1,322 sperm whale and 3,962 beaked whale runs kept their labels. Eleven switched species between extreme assignments.**
+**27/50 runs containing a repeated time changed (54%), or 27/11,041 overall (0.245%). Seven of ten affected days had changes. Eleven runs switched species between extreme assignments.**
 
 The exact timestamp matches were known. This compares selection on all series with at least three detections and one original annotation, grouping across midnight. No forecast, third-period data or listener outcomes. The comparison measures annotation sensitivity at one site. A sequence of detections cannot identify a caller or establish a social coda.
 
