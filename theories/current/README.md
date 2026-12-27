@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-4158 · Permutation-referenced lag-1 coda duration persistence across four ocean catalogues](cross-ocean-seq-duration-lag1-perm.md) · @kviz781 · [#4158](https://github.com/DenisSergeevitch/whales2human/pull/4158). Exploratory cross-ocean lag-1 persistence (`S02` `0.2850`, `S782M` `0.4887`, `S01` `0.5647`, `S03` `0.2154`, all `p < 0.01`). Next: Separate within-caller lag-1 persistence from cross-caller lag-1 persistence on independent multi-tag recordings.
+
 [T-3748 · Which way after the chase?](chase-side.md) · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748). All 21 forecasts gave the same side for ordinary clicks and a buzz. Seek close pairs with measured arrivals and different sides.
 
 [T-3747 · How little recorder drift could change a two-track forecast?](flank-yaw.md) On 85 measured directions a common error just over 0.4° per minute chosen separately for each file could let pace beat motion by 0.010. No ship reference coincided. Measure array orientation during the forecast.
