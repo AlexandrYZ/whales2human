@@ -118,12 +118,18 @@ def cells(src, rows, panel):
     return counts, result
 
 
+def unit(src, day):
+    if src == "S01" and day in {"2015-03-31", "2015-04-01"}:
+        return "2015-03-31/04-01"
+    return day
+
+
 def units(src, table, col):
     by_day, values = defaultdict(list), defaultdict(list)
     for (day, g, t, n), v in table.items():
         by_day[day].append((v[0]-1, v[col]))
     for day, terms in by_day.items():
-        key = "2015-03-31/04-01" if src == "S01" and day in {"2015-03-31", "2015-04-01"} else day
+        key = unit(src, day)
         values[key].append(math.fsum(w*x for w, x in terms)/sum(w for w, _ in terms))
     return {key: fmean(v) for key, v in sorted(values.items())}
 
@@ -162,8 +168,9 @@ def summary(src, panel, table, col, label, verbose):
           len({k[0] for k in table}), len(years), f"{sum(x > 0 for x in raw)}/{n}",
           f"{fmean(raw):.8g}", span(ci), span(drop_unit), span(drop_year), span(drop_cell))
     if verbose:
-        for day, x in values.items():
-            print("unit", src, panel, label, day, f"{x:.9g}")
+        for key, x in values.items():
+            sizes = [v[0] for k, v in table.items() if unit(src, k[0]) == key]
+            print("unit", src, panel, label, sum(sizes), len(sizes), key, f"{x:.9g}")
 
 
 def run(src, path, mode):

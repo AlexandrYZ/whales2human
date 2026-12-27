@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-3972 · Can two recorders rescue a seven-click test?](timing-curvature.md) Compare the two halves across independently picked recordings of the same call. The halves share one click.
+
 [T-3582 · The old beat after an early peak](early-peak.md) needs direct arrivals from identified sources on new arrays. The second recorder gained 11.29 points on average but lost in four of eight weeks.
 
 [T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?](repeat-contrast.md) The direction changes with overlap selection and a single date. The next test needs independently located callers on new dates.
@@ -32,6 +34,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3368 · Choosing a hunting depth by pace](pace-depth-choice.md) saved 0.375 m against pooling. Choosing the deeper track did better. Test new tagged trios in which the faster train is shallower.
 
 [T-2061 · Two companions buzzed](buzz-priority.md). On one trio the first marked depth cost 0.456 m against averaging. Only three of nine shallower-first cases changed the forecast. Seek trios with more such disagreements and measured arrivals.
+
+[T-3697 · Drift relative to a third track](relative-drift.md) · @ormeilu · [#3697](https://github.com/DenisSergeevitch/whales2human/pull/3697). Six forecasts had no paired outcome. Even choosing roles after seeing follow-up left no eligible trio. Measure common turning independently and follow three separated directions continuously.
 
 [T-3325 · Can any displacement fit all BLE contrasts?](ble-common-vector.md) · @eugeneasib · [#3325](https://github.com/DenisSergeevitch/whales2human/pull/3325). No single deletion works across 60 file pairs or nine dates. After removing the known pair, the 139 remaining contrasts still require 121.59 m more tolerance on each side. Inspect the three binding minutes with independent clocks and path assignments.
 

@@ -11,15 +11,32 @@ def dot(x, y):
 def residual(x, directions):
     """Remove the row span by rational Gram-Schmidt, skipping dependent rows."""
     basis = []
-    for vector in [*directions, x]:
+
+    def remove(vector):
         v = list(map(Fraction, vector))
         for row in basis:
             scale = dot(v, row) / dot(row, row)
             v = [a - scale * b for a, b in zip(v, row)]
-        if vector is x:
-            return v, len(basis)
+        return v
+
+    for vector in directions:
+        v = remove(vector)
         if any(v):
             basis.append(v)
+    return remove(x), len(basis)
+
+
+def determinant(matrix):
+    a = [list(map(Fraction, r)) for r in matrix]
+    out = 1
+    for i in range(len(a)):
+        k = next(k for k in range(i, len(a)) if a[k][i])
+        a[i], a[k] = a[k], a[i]
+        out *= (-1 if i != k else 1)*a[i][i]
+        for j in range(i+1, len(a)):
+            s = a[j][i] / a[i][i]
+            a[j] = [v - s*u for u, v in zip(a[i], a[j])]
+    return out
 
 
 @lru_cache(None)
@@ -30,6 +47,12 @@ def weights(m):
     for k in range(m):
         rows.append([int(k in (i, j)) for i, j in pairs])
         rows.append([(i + j - k) if k in (i, j) else 0 for i, j in pairs])
+    if m == 6:
+        assert determinant(rows[:10]) == -60
+    if m == 7:
+        minor = [[v for pair, v in zip(pairs, row) if pair not in {(2, 6), (4, 6)}]
+                 for row in rows[:13]]
+        assert determinant(minor) == 12
     q = [i * (i - 1) // 2 for i in range(m)]
     signal = [q[i] * q[j] for i, j in pairs]
     v, rank = residual(signal, rows)
