@@ -12,11 +12,14 @@ Committed on 27 December 2026, before the pace of any whale off Canada was put b
 
 **Were they chosen by their shots? No.** The [program](../air-gun-pause/air_gun_pause.py) (`choose`) took **every** long recording of every day on which the authors of the archive found sperm whales at that station, from 14 August to 7 November 2015, 19 May to 14 November 2016 and 17 May to 20 July 2017. These seasons were chosen because ships were shooting then. Within a day nothing was chosen, so day and evening come in as they are. There is no winter. All 104,063 files have different checksums, so none is there twice.
 
-**Are the times in the names UTC? Yes.** They end in Z, but neither the report nor the deployment files say so in words, and the split into day and evening rests on it. So we checked it in three ways, without any pace ([program](clock.py), [output](clock.txt)):
+**Are the times in the names UTC?** Everything we can check says so. They end in Z, but neither the report nor the deployment files say it in words, and the split into day and evening rests on it. Four checks, none with a pace ([program](clock.py), [output](clock.txt)):
 
-1. **The report prints "UTC" on the time axis of its spectrograms.** We looked for the pulses drawn there in the recording of that time. Station 16 on 3 November 2015 (figure 44, 16 pulses) and station 19 on 22 December 2015 (figure 40, 21 pulses) fit within 0.05 s and nowhere else in the file. Figure 40 has the date of station 16 in its caption, but its axis and its sound are those of station 19. Station 15 on 17 July 2016 (figure 37) fits too, but shots repeat every 10.6 s, so it says less.
-2. **The authors took the names as UTC and turned them into local time.** Their plot of hours with sperm whales (figure 70) fits our tables best if it is moved back by 3.5 to 4 hours. Each of 11 deployments alone gives 3 to 4.5. The twelfth, station 14 from 2016, has too few whales to tell. Without a shift the fit is poor (0.07 against 0.34).
-3. **Dolphins click by night there.** On the local axis of figure 61 the middle of their day without clicks lies at 11.1 to 12.4 hours at stations 14 and 19, where they are common. That is noon, as it should be. If the names were in local time, it would be about 3 hours earlier. Station 20, which we do not use, has few dolphins and lies between (9.2 and 9.6).
+1. **Dolphins, the only proof that does not come from the authors' own clock.** They click by night there. On the axis of figure 61 of the report the middle of their day without clicks lies at 11.1 to 12.4 hours at stations 14 and 19, where they are common. This axis is 3.5 to 4 hours behind the names (check 2). So noon should lie at about 11.5 if the names are UTC, and at about 8 if they are local time. Station 20, which we do not use, gives 9.2 and 9.6, closer to local time, but dolphins were found there on only 9 to 14% of days by night.
+2. **The authors took the names as UTC.** Their plot of hours with sperm whales (figure 70) fits our tables best if it is moved back by 3.5 to 4 hours, so they turned the names into local time. Each of 11 deployments alone gives 3 to 4.5. The twelfth, station 14 from 2016, has too few whales to tell. Without a shift the fit is poor (0.07 against 0.34).
+3. **They also print "UTC" on the axis of their spectrograms.** We looked for the pulses drawn there in the recording of that time. Station 16 on 3 November 2015 (figure 44, 16 pulses) and station 19 on 22 December 2015 (figure 40, 21 pulses) fit within 0.05 s and nowhere else in the file. Figure 40 has the date of station 16 in its caption, but its axis and its sound are those of station 19. Station 15 on 17 July 2016 (figure 37) fits too, but shots repeat every 10.6 s, so it says less. The authors may have taken this "UTC" from the name itself, so it shows what they believed.
+4. **Stations 15 and 19 have the same clock.** They hear the same shots, and the changes in their number agree at a shift of 0 in both years (0.46 and 0.38, at most 0.03 more than two hours away). The reviewer had this idea. Station 13 agrees with both in the second year, but weakly (0.08 at 0 hours with station 15, 0.09 at 0.3 hours with station 19).
+
+So the clock is confirmed for stations 14, 15 and 19. For 16 and 17, and nearly so for 13, we rely on check 2 and on one program having named the files of all devices.
 
 T-2184 and T-2565 used stations 14 and 16 to set their rules on shots. For our question all six are new. Others have used stations 4, 6, 8 and 17 for the next click, not for the hour.
 
@@ -116,7 +119,13 @@ Yes, where the answer is known. We took the [published clicks](../../tools/whale
 - **If the end that counts lies beyond 2 dB, we stop,** because 0.011 for each dB is not tested there.
 - **If with these margins a yes at 3.5% or a no at no difference comes in fewer than 70% of made-up studies with the usual spread, this plan is not carried out.** Then there is only a line in LOG.md.
 
-**What came out,** measured after that commit: **+0.04 dB (−0.29 to +0.36)**, 1,000 pairs in 220 weeks, none lost. So the margin is **0.0040 for a yes** and **0.0032 for a no and for the opposite**. Single stations differ more. Station 19 is louder by day by 1.0 dB (0.1 to 1.8), station 16 in the evening by 0.7 (0.1 to 1.4). If stations weighed as they do in the score, the difference would be +0.16 dB. So the readings of one station alone say less than those of all. ([Program](background.py), [output](background.txt), [every level](background.csv).)
+**What came out,** measured after that commit: **+0.04 dB (−0.29 to +0.36)**, 1,000 pairs in 220 weeks, none lost. That would make margins of 0.0040 and 0.0032.
+
+**Then we made one of them stricter.** The pairs weigh every day alike, but in the score station 17 has 38% of the weight, station 19 has 21% and station 16 has 20%. The reviewer saw this after the measurement. With the weights of the score, and weeks drawn within each station, the difference is **+0.17 dB (−0.13 to +0.50)**, which gives 0.0055 and 0.0030. We take the stricter of both: **0.0055 for a yes, 0.0032 for a no and for the opposite**. This change came after the background was seen, but before any pace was, and it only makes a yes harder.
+
+**The small difference rests on two stations that pull against each other.** Station 19 is louder by day by 1.0 dB (0.1 to 1.8), station 16 in the evening by 0.7 (0.1 to 1.4). Without station 19 the upper end is +0.31 dB, without station 16 it is +0.78, which would need a margin of 0.0086. So the margins hold for all six together only. **The readings of one station alone, or without one, get no verdict.**
+
+[Program](background.py), [output](background.txt), [every level](background.csv).
 
 ## Power
 
@@ -126,16 +135,16 @@ Real hours of the Canadian recordings, made-up paces. Spread and memory are thos
 | --- | --- | ---: | ---: | ---: |
 | no difference | as there | 0% | **97%** | 2% |
 | | half as large again | 0% | 77% | 22% |
-| −2% | as there | 37% | 17% | 46% |
-| **−3.5%, which is 4% by direction at a share of 89%** | as there | **96%** | 1% | 3% |
-| | half as large again | 68% | 2% | 31% |
+| −2% | as there | 29% | 17% | 54% |
+| **−3.5%, which is 4% by direction at a share of 89%** | as there | **93%** | 1% | 6% |
+| | half as large again | 62% | 2% | 36% |
 | −8%, which is 9% | either | 100% | 0% | 0% |
-| no difference, but noise makes −1% by day | as there | 4% | 72% | 24% |
-| −3.5%, but noise hides 1% of it in the evening | as there | 66% | 7% | 28% |
+| no difference, but noise makes −1% by day | as there | 2% | 72% | 26% |
+| −3.5%, but noise hides 1% of it in the evening | as there | 59% | 7% | 34% |
 
-What is missing to 100% is "the opposite". "Yes, but under 5%" is almost never reached, because the interval is too wide for it. The error is 0.7%, and 1.1% with the wider spread. That spread is the worst case and decides nothing. The reviewer found 0.165 for the Canadian recordings of all hours together, less than the usual one here. Without stations 14 and 16 a yes at 3.5% comes in 90% and a no at no difference in 94%.
+What is missing to 100% is "the opposite". "Yes, but under 5%" is almost never reached, because the interval is too wide for it. The error is 0.7%, and 1.1% with the wider spread. That spread is the worst case and decides nothing. The reviewer found 0.165 for the Canadian recordings of all hours together, less than the usual one here. Without stations 14 and 16 a yes at 3.5% comes in 85% and a no at no difference in 94%.
 
-**What the margin does.** If noise alone made −1% by day, the rule without a margin would say yes in 13%. By the reviewer's formula it would be 30%, but the correction for company already takes away a part of the false ones. With the margin it is 4%.
+**What the margin does.** If noise alone made −1% by day, the rule without a margin would say yes in 13%. By the reviewer's formula it would be 30%, but the correction for company already takes away a part of the false ones. With the margin it is 2%.
 
 ## Rule
 
@@ -144,15 +153,15 @@ One score, made once. *lo* and *hi* are the 95% interval of the pace by day less
 | Answer | If |
 | --- | --- |
 | **No verdict** | fewer than ten weeks |
-| **Yes** | *hi* < 0, and *hi* + up < −0.0040, and *hi* < −0.0040 also without recordings of 1.4 s or more |
+| **Yes** | *hi* < 0, and *hi* + up < −0.0055, and *hi* < −0.0055 also without recordings of 1.4 s or more |
 | **Yes, but under 5%** | the same, and *lo* + down − 0.0032 > *L* |
 | **The opposite** | *lo* > 0, and *lo* + down > 0.0032 |
 | **No, 5% excluded** | *lo* ≤ 0 ≤ *hi*, and *lo* + down − 0.0032 > *L* |
 | **Not clear** | anything else, also when the interval lies on one side of 0 but company or noise could make it |
 
-**What would overturn it.** Next to the answer stands the difference in company at which it would become "not clear": (−0.0040 − *hi*) / 0.18 for a yes, (0.0032 − *lo*) / 0.18 for the opposite, (*L* + 0.0032 − *lo*) / 0.18 for a no. A minus means more company in the evening. If the pace is unclear by itself, the number means nothing.
+**What would overturn it.** Next to the answer stands the difference in company at which it would become "not clear": (−0.0055 − *hi*) / 0.18 for a yes, (0.0032 − *lo*) / 0.18 for the opposite, (*L* + 0.0032 − *lo*) / 0.18 for a no. A minus means more company in the evening. If the pace is unclear by itself, the number means nothing.
 
-**The answer is about these six places together.** If stations differ by 3% around no difference at all, this rule says yes in 9% and the opposite in 7% of made-up studies, because it draws weeks and not places. So we write "at these six places together" and nothing about the sea in general.
+**The answer is about these six places together.** If stations differ by 3% around no difference at all, this rule says yes in 7% and the opposite in 7% of made-up studies, because it draws weeks and not places. So we write "at these six places together" and nothing about the sea in general.
 
 **Why 1.4 s?** At Virginia Canyons [something clicks every 1.5 to 2 s near the sea floor, mostly by night](https://github.com/DenisSergeevitch/whales2human/pull/3654), perhaps a fish. It made the night look slow in T-2273 until it was taken out. One hydrophone cannot tell it from a whale. **This check protects little:** only 24 of the 16,359 recordings are that slow at any hour. It stands only before a yes. Nobody has shown such a sound here.
 
@@ -193,7 +202,7 @@ The opposite would be reported like a no, with its number.
 
 ## Without a vote
 
-- **Each station alone, and all without each of them.**
+- **Each station alone, and all without each of them,** as numbers only, because the margins for noise do not hold there.
 - **Without the fullest week** of a recorder, and without the fullest calendar week at all stations.
 - Calendar weeks drawn at all stations at once, because whales, weather and ships may be shared.
 - Every day once. Thirds of loudness. Each year. The curve of the day in steps of three hours.
@@ -207,7 +216,8 @@ The opposite would be reported like a no, with its number.
 - **Why.** Food, light, depth and company would look the same.
 - **Winter.** No recording lies between 15 November and 16 May.
 - **Shots that the program missed.** Fewer than 8 found is not none.
-- **Noise at one station.** The margin holds for all six together.
+- **Noise at one station.** The margins hold for all six together.
+- **The clocks of stations 16 and 17** are not confirmed by anything but the authors' own use of them.
 - **Echoes.** At 550 to 2,000 m a click comes back from the surface up to seconds later. If the chain takes some echoes for clicks and does so more often by day, for example because whales are deeper then, we would not see it.
 
 ## What we have seen before this plan

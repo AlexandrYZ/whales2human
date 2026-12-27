@@ -24,3 +24,24 @@ $ python3 clock.py REPORT.pdf SOUND TABLES
   stn19 2016: 11.9 h on the axis of the figure (65% of days by night, 27% around noon). Noon by the sun: 15.0 h UTC
   stn20 2015: 9.6 h on the axis of the figure (9% of days by night, 1% around noon). Noon by the sun: 15.1 h UTC
   stn20 2016: 9.2 h on the axis of the figure (14% of days by night, 1% around noon). Noon by the sun: 15.1 h UTC
+4. The same shots heard at two stations: changes of their number within an hour, one deployment moved against the other
+  stn13 386 and stn15 377: best at +0.0 h (0.05), at 0 h 0.05, best more than 2 h away 0.04
+  stn13 386 and stn16 384: best at -7.0 h (0.04), at 0 h -0.01, best more than 2 h away 0.04
+  stn13 386 and stn17 383: best at +3.0 h (0.03), at 0 h 0.00, best more than 2 h away 0.03
+  stn13 386 and stn19 385: best at -3.3 h (0.05), at 0 h -0.01, best more than 2 h away 0.04
+  stn13 507 and stn15 506: best at +0.0 h (0.08), at 0 h 0.08, best more than 2 h away 0.03
+  stn13 507 and stn16 510: best at +5.3 h (0.05), at 0 h 0.00, best more than 2 h away 0.04
+  stn13 507 and stn17 505: best at -4.3 h (0.03), at 0 h -0.01, best more than 2 h away 0.03
+  stn13 507 and stn19 509: best at +0.3 h (0.09), at 0 h 0.08, best more than 2 h away 0.03
+  stn15 377 and stn16 384: best at +0.0 h (0.04), at 0 h 0.04, best more than 2 h away 0.03
+  stn15 377 and stn17 383: best at -4.0 h (0.04), at 0 h 0.03, best more than 2 h away 0.03
+  stn15 377 and stn19 385: best at +0.0 h (0.46), at 0 h 0.46, best more than 2 h away 0.03
+  stn15 506 and stn16 510: best at -1.7 h (0.03), at 0 h -0.03, best more than 2 h away 0.03
+  stn15 506 and stn17 505: best at -7.3 h (0.03), at 0 h 0.01, best more than 2 h away 0.02
+  stn15 506 and stn19 509: best at +0.0 h (0.38), at 0 h 0.38, best more than 2 h away 0.01
+  stn16 384 and stn17 383: best at +6.0 h (0.02), at 0 h 0.01, best more than 2 h away 0.02
+  stn16 384 and stn19 385: best at +0.0 h (0.04), at 0 h 0.04, best more than 2 h away 0.03
+  stn16 510 and stn17 505: best at -2.0 h (0.02), at 0 h -0.01, best more than 2 h away 0.02
+  stn16 510 and stn19 509: best at -4.7 h (0.03), at 0 h -0.02, best more than 2 h away 0.03
+  stn17 383 and stn19 385: best at +0.0 h (0.04), at 0 h 0.04, best more than 2 h away 0.02
+  stn17 505 and stn19 509: best at -0.7 h (0.03), at 0 h 0.03, best more than 2 h away 0.02

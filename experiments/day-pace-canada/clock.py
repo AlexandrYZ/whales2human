@@ -1,4 +1,4 @@
-"""Are the times in the file names UTC? Three checks that use no pace. See plan.md.
+"""Are the times in the file names UTC? Four checks that use no pace. See plan.md.
 
   python3 -I clock.py REPORT.pdf SOUND TABLES
 
@@ -103,9 +103,42 @@ def dolphins(reader):
             print(f"  {station} {year}: {(night + 12) % 24:.1f} h on the axis of the figure ({100 * dark[(hour < 6) | (hour > 18)].mean():.0f}% of days by night, {100 * dark[(hour > 9) & (hour < 15)].mean():.0f}% around noon). Noon by the sun: {12 - east / 15 - 0.2:.1f} h UTC")
 
 
+def shots(folder):
+    print("4. The same shots heard at two stations: changes of their number within an hour, one deployment moved against the other")
+    seen = {}
+    for path in sorted(pathlib.Path(folder).glob("*/*part-*.jsonl.gz")):
+        for line in gzip.open(path, "rt"):
+            r = json.loads(line)
+            if "short" not in r:
+                m = re.search(r"AMAR(\d+)\.1\.(\d{8}T\d{6})", r["file"])
+                t = (datetime.datetime.strptime(m[2], "%Y%m%dT%H%M%S") - ZERO).total_seconds()
+                seen.setdefault((r["station"], m[1]), {})[round(t / 1200)] = np.log1p(len(r["shots"]))
+    size = max(max(v) for v in seen.values()) + 1
+    change = {}
+    for k, v in seen.items():
+        x = np.full(size, np.nan)
+        x[list(v)] = list(v.values())
+        change[k] = x[3:] - x[:-3]
+    names = sorted(change)
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            x, y = change[a], change[b]
+            if np.sum(np.isfinite(x) & np.isfinite(y)) < 3000:
+                continue
+            fit = []
+            for lag in range(-24, 25):
+                u, v = x[max(0, lag):size - 3 + min(0, lag)], y[max(0, -lag):size - 3 - max(0, lag)]
+                ok = np.isfinite(u) & np.isfinite(v)
+                fit.append(np.corrcoef(u[ok], v[ok])[0, 1])
+            k = int(np.argmax(fit)) - 24
+            far = max(f for lag, f in zip(range(-24, 25), fit) if abs(lag - k) > 6)
+            print(f"  {' '.join(a)} and {' '.join(b)}: best at {k / 3:+.1f} h ({max(fit):.2f}), at 0 h {fit[24]:.2f}, best more than 2 h away {far:.2f}")
+
+
 if __name__ == "__main__":
     report, sound, tables = sys.argv[1:]
     pulses(sound)
     reader = PdfReader(report)
     plots(reader, tables)
     dolphins(reader)
+    shots(tables)

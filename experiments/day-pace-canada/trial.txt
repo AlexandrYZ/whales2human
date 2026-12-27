@@ -38,7 +38,7 @@ a second whale noticed, share of minutes by day less evening +0.6 points (-0.4 t
 MAIN  six stations                             interval by day against evening -3% (-4% to -3%), log -0.033 (-0.039 to -0.026), 6381 whales by day, 3893 in the evening, 239 weeks
   without intervals of 1.4 s or more           interval by day against evening -3% (-4% to -3%), log -0.033 (-0.040 to -0.026), 6375 whales by day, 3890 in the evening, 239 weeks
   -> YES
-  it would turn at +12.2 points of company by day less evening. Measured: -0.4 to +1.6
+  it would turn at +11.4 points of company by day less evening. Measured: -0.4 to +1.6
 
 Without a vote
 stn13 alone                                    interval by day against evening -3% (-5% to -1%), log -0.027 (-0.047 to -0.006), 878 whales by day, 343 in the evening, 42 weeks

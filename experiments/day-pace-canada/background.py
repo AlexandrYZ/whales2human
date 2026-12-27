@@ -25,6 +25,8 @@ import daylight
 PAIRS, SEED = 1000, 20261227
 SECONDS, BYTES = 16, 400_000  # so many bytes hold 16 s even if nothing could be compressed, so loud recordings are not lost
 PER_DB, LEAST, MOST = 0.011, 0.003, 2.0  # logarithm of the interval for each dB, the smallest margin, and dB beyond which the first is not tested
+COUNTS = {13: (878, 343), 14: (216, 85), 15: (478, 302), 16: (1365, 711), 17: (2300, 1521), 19: (1144, 931)}  # recordings that are scored, by day and in the evening
+STATION = {"386": 13, "507": 13, "376": 14, "504": 14, "377": 15, "506": 15, "384": 16, "510": 16, "383": 17, "505": 17, "385": 19, "509": 19}
 LIST, LEVELS = p.HERE / "background-list.txt", p.HERE / "background.csv"
 ARCHIVE = "https://storage.googleapis.com/noaa-passive-bioacoustic/"
 
@@ -110,8 +112,34 @@ def margins():
     print(f"spread of a pair {np.std(v[::2] - v[1::2]):.1f} dB")
     day, evening = r[1][1], -r[1][0]
     print(f"margin for a yes {max(LEAST, PER_DB * day):.4f}, for a no and the opposite {max(LEAST, PER_DB * evening):.4f}")
+    a, b = weighed(v[::2] - v[1::2], device[::2], t[::2])
+    print(f"the stricter of both: for a yes {max(LEAST, PER_DB * max(day, b)):.4f}, for a no and the opposite {max(LEAST, PER_DB * max(evening, -a)):.4f}")
+    day, evening = max(day, b), max(evening, -a)
     if max(day, evening) > MOST:
         print("MORE THAN 2 dB: the rule of 1.1% for each dB is not tested there. Stop.")
+
+
+def weighed(diff, device, t):
+    """Stations weighed as in the score, weeks drawn within each station. Added after the first result, before any pace was scored."""
+    station, rng = np.array([STATION[u] for u in device]), np.random.default_rng(0)
+    total = np.sum(list(COUNTS.values()), 0)
+    share = {s: np.mean(np.array(c) / total) for s, c in COUNTS.items()}
+    drawn, own = {}, {}
+    for s in COUNTS:
+        k = station == s
+        _, g = np.unique([f"{u} {int(x // 168)}" for u, x in zip(device[k], t[k])], return_inverse=True)
+        total_, n = np.bincount(g, diff[k]), np.bincount(g)
+        r = rng.integers(len(n), size=(4000, len(n)))
+        drawn[s], own[s] = total_[r].sum(1) / n[r].sum(1), diff[k].mean()
+    for out in (None, *COUNTS):
+        use = {s: w for s, w in share.items() if s != out}
+        v = sum(w * own[s] for s, w in use.items()) / sum(use.values())
+        lo, hi = np.percentile(sum(w * drawn[s] for s, w in use.items()) / sum(use.values()), [2.5, 97.5])
+        if out is None:
+            ends = lo, hi
+            print("weight in the score: " + ", ".join(f"station {s} {w:.0%}" for s, w in share.items()))
+        print(f"weighed so{'' if out is None else f', without station {out}'}: {v:+.2f} dB ({lo:+.2f} to {hi:+.2f}), margins {max(LEAST, PER_DB * hi):.4f} and {max(LEAST, -PER_DB * lo):.4f}")
+    return ends
 
 
 if __name__ == "__main__":
