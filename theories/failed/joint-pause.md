@@ -54,8 +54,12 @@ just eight paired gaps. The two operations ask different questions.
 
 The [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
 lists are reused observations from Marques and the original tag teams.
-The [optional interval annotation check](../../experiments/joint-pause/annotation-plan.md)
-remains unscored because a complete, verified file was unavailable.
+The [second annotation](../../experiments/joint-pause/second.md) of the
+same 47 pairs covered 94 three-second windows.
+BUZZ intervals overlapped 47/48 windows with a rapid triple and 3/46 without one.
+Moving the annotations by 0.25 seconds changed either count by
+at most one. Regular-click coverage was sensitive to the same
+shift. These observations measure agreement on one recording pair.
 The largest contributor was exposed to sonar and has a list flagged
 for missed fast clicks. In the 13 pairs with no raw mark during the
 common 2.3 seconds we saw just one quick return. Missing marks, two

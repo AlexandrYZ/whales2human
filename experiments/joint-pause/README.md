@@ -109,11 +109,10 @@ zero and one respectively. This is a measurement check after seeing
 the primary scores. The windows are not independently validated
 episodes of acoustic silence.
 
-The optional comparison with the Norwegian interval annotations
-([S2648R](../../SOURCES.md#s2648r-norwegian-sound-intervals)) is
-**unscored**. A complete copy matching the planned digest was unavailable
-at this stage. No part of the unfinished transfer entered the results.
-Those annotations would describe the same encounters.
+The [second annotation check](second.md) now uses the verified
+S2648R supplement on the same 47 pairs.
+BUZZ intervals overlapped 47/48 windows with a rapid triple and 3/46 without one.
+The check adds no new encounter or primary forecast.
 
 ## Can an arbitrarily small increase help?
 
