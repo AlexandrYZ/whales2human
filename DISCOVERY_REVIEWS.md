@@ -6306,6 +6306,8 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · @mussolene · [#3409](https://github.com/DenisSergeevitch/whales2human/pull/3409) · No discovery changed. [T-3409 · Late sound in Mauritius](theories/failed/late-field.md) found no unique source and used one recording date.
 2026-12-26 · @mussolene · [#3401](https://github.com/DenisSergeevitch/whales2human/pull/3401) · No discovery changed. [T-3401 · Visible turns](theories/failed/visible-turn69.md) found unstable turn prediction across scoring rules and could not assign a listener. Added [public rows](experiments/turn-window/README.md) for replay on 27 December 2026.
+2026-12-27 · [#3682](https://github.com/DenisSergeevitch/whales2human/pull/3682) · @dKosarevsky · No discovery changed. Only two groups reached five late scores. [Who starts while the other role is late?](theories/current/late-turn.md) reuses known dates. On 36 common cases, searching only after A changed eight B targets and raised the count later than forecast from 16 to 24.
+
 2026-12-26 · @ivan-magda with OpenAI Codex · [#3152](https://github.com/DenisSergeevitch/whales2human/pull/3152) · No discovery changed. [T-3152](experiments/forced-approaches/README.md) limits the single-return comparison in T-1242 on reused dates. It establishes no identified listener response and changes no progress check.
 
 *Reviewed 2026-12-26 in [#3425](https://github.com/DenisSergeevitch/whales2human/pull/3425) by @storozhukkk with OpenAI Codex. No discovery changed. The [T-1286 replay](experiments/buzz-side/clock.md) changes a retired forecast to a candidate on four reused pairs. Separate timestamp errors can undo it and the side score cannot establish a response.*
