@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-4062 · Buzz vs. preceding RC fluke-stroke rate in S299R](s299r-buzz-fluke-rate-vs-rc-fluke-rate.md) | `P1` (`12` d, `15` whales, `917` obs): `+0.0110` (`p = 0.02100`, CI `[+0.0036, +0.0186]`); guards `G1` `+0.0129` (`p = 0.11035`), `G2` `+0.0118` (`p = 0.01855`), `G3` `+0.0111` (`p = 0.02393`), `G4` `+0.0124` (`p = 0.00635`) (`NOT_SUPPORTED`). | All `15` whales (`12` day-clusters) in `S299R` are high-latitude Norwegian males, and `fluken / duration` is a discrete train-averaged stroke count that can be zero on short gliding buzzes and does not resolve stroke amplitude. Next: Measure instantaneous fluke-stroke frequency and peak-to-peak stroke amplitude from continuous tri-axial accelerometry across buzzes vs. preceding search trains on pelagic multi-region DTAGs. |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
 | [Training-date agreement](paired-transfer.md) | Agreement erased the prior ascent improvement. | Report when the model makes no correction. |
 | [One call at a time](call-influence.md) | No single deletion reversed the leading ascent gain. | Refit before concluding a forecast survives. |

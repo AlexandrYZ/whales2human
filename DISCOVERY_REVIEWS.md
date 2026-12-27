@@ -6654,3 +6654,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748) · No discovery changed. [T-3748 · Which way after the chase?](theories/current/chase-side.md) had only four and nine graded turns on two reused nights. The ordinary and buzz sites predicted the same side throughout. No Listener check changed.
 
+
+2026-12-27 · @kviz781 · [#4062](https://github.com/DenisSergeevitch/whales2human/pull/4062) · No discovery changed and the progress bar is unchanged. [T-4062 · Buzz vs. preceding RC fluke-stroke rate in S299R](theories/failed/s299r-buzz-fluke-rate-vs-rc-fluke-rate.md): `NOT_SUPPORTED` (`P1` `+0.0110`, exact `p_day = 0.02100`, `12` day-clusters; stdlib `check.py` max diff `5.204e-18`). Reused `S299R` before first sonar; Stage 3, zero listener claim.
