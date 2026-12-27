@@ -1,4 +1,6 @@
-# How well can we predict the next listed click after hiding part of the record?
+# T-3869 · How well can we predict the next listed click after hiding part of the record?
+
+@lwroo · [#3869](https://github.com/DenisSergeevitch/whales2human/pull/3869)
 
 **Failed forecast · S429C.** After hiding five seconds plus a fraction of a local period, predicting a wait of half a period beat extending the previous rhythm on all 68 qualifying region × deployment date groups. Even choosing the best mix of the two predictions after seeing the answers saved less than 0.002 periods over the midpoint. Near the last visible click, the ranking reversed in all 68 groups.
 
