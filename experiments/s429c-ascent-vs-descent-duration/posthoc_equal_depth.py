@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Post-hoc equal-depth check for T-3521 (suggested by @crimeacs in review).
+"""Post-hoc threshold-depth check for T-3521 (suggested by @crimeacs, refined per @DenisSergeevitch).
 
-Separates deeper ascent vocal stop (T-2978) from physical dive-shape skewness
-by comparing pre-peak and post-peak acoustic duration strictly between equal
-depths d = max(z_first, z_last) on the exact same frozen dives as score.py.
+Compares pre-peak and post-peak acoustic duration under the threshold rule
+d_cut = max(z_first, z_last) (taking the first and last marked clicks at or
+deeper than d_cut), reports the endpoint depth mismatch, and checks linear
+interpolation of the crossing times at d_cut on the exact same frozen dives.
 """
 
 from __future__ import annotations
@@ -83,6 +84,26 @@ def day_id(tag: str) -> str:
     return tag[:-1] if tag and tag[-1].isalpha() else tag
 
 
+def interp_crossing(dv: list[tuple[float, float]], idx: int, d_cut: float, side: str) -> float:
+    """Linearly interpolate time at d_cut between dv[idx] (>= d_cut) and its outside neighbor."""
+    if side == "left":
+        if idx == 0:
+            return dv[0][0]
+        t0, z0 = dv[idx - 1]
+        t1, z1 = dv[idx]
+        if z1 == z0:
+            return t1
+        return t0 + (d_cut - z0) / (z1 - z0) * (t1 - t0)
+    else:
+        if idx == len(dv) - 1:
+            return dv[-1][0]
+        t0, z0 = dv[idx]
+        t1, z1 = dv[idx + 1]
+        if z1 == z0:
+            return t0
+        return t0 + (d_cut - z0) / (z1 - z0) * (t1 - t0)
+
+
 def eval_equal_depth(
     clicks: dict[str, list[tuple[float, float]]],
     listed: set[str],
@@ -93,7 +114,9 @@ def eval_equal_depth(
     seed: int,
 ) -> dict:
     tag_eq: dict[str, float] = {}
+    tag_interp: dict[str, float] = {}
     tag_dz: dict[str, float] = {}
+    mismatches: list[float] = []
     n_dives = 0
     n_eq_dives = 0
 
@@ -105,6 +128,7 @@ def eval_equal_depth(
             dives = dives[:-1]
         p1_count = 0
         eq_ratios: list[float] = []
+        interp_ratios: list[float] = []
         dz_list: list[float] = []
         for dv in dives:
             if len(dv) < 30 or (dv[-1][0] - dv[0][0]) < 300.0:
@@ -128,19 +152,33 @@ def eval_equal_depth(
                 eq_post = dv[w[-1]][0] - dv[i_peak][0]
                 if eq_pre > 0.0 and eq_post > 0.0:
                     eq_ratios.append(math.log(eq_post / eq_pre))
+                    mismatches.append(abs(dv[w[-1]][1] - dv[w[0]][1]))
+                t_l = interp_crossing(dv, w[0], d_cut, "left")
+                t_r = interp_crossing(dv, w[-1], d_cut, "right")
+                ip_pre = dv[i_peak][0] - t_l
+                ip_post = t_r - dv[i_peak][0]
+                if ip_pre > 0.0 and ip_post > 0.0:
+                    interp_ratios.append(math.log(ip_post / ip_pre))
         if p1_count >= 3 and eq_ratios:
             tag_eq[tag] = float(np.mean(eq_ratios))
+            if interp_ratios:
+                tag_interp[tag] = float(np.mean(interp_ratios))
             tag_dz[tag] = float(np.mean(dz_list))
             n_dives += p1_count
             n_eq_dives += len(eq_ratios)
 
     if by_day:
         days: dict[str, list[float]] = defaultdict(list)
+        days_ip: dict[str, list[float]] = defaultdict(list)
         for tag, v in tag_eq.items():
             days[day_id(tag)].append(v)
+        for tag, v in tag_interp.items():
+            days_ip[day_id(tag)].append(v)
         arr = np.asarray([float(np.mean(days[d])) for d in sorted(days)], dtype=float)
+        arr_ip = np.asarray([float(np.mean(days_ip[d])) for d in sorted(days_ip)], dtype=float)
     else:
         arr = np.asarray([tag_eq[t] for t in sorted(tag_eq)], dtype=float)
+        arr_ip = np.asarray([tag_interp[t] for t in sorted(tag_interp)], dtype=float)
 
     rng = np.random.default_rng(seed)
     idx = rng.integers(0, len(arr), size=(N_BOOT, len(arr)))
@@ -150,9 +188,18 @@ def eval_equal_depth(
         "dives_p1": n_dives,
         "dives_eq": n_eq_dives,
         "mean_eq_dt": float(np.mean(arr)),
+        "mean_interp_dt": float(np.mean(arr_ip)) if len(arr_ip) else None,
         "pos_units": int(np.sum(arr > 0.0)),
         "ci95": [float(lo), float(hi)],
     }
+    if mismatches:
+        mm = np.asarray(mismatches, dtype=float)
+        out["mismatch_m"] = {
+            "median": float(np.median(mm)),
+            "p90": float(np.percentile(mm, 90)),
+            "max": float(np.max(mm)),
+            "gt_50m": int(np.sum(mm > 50.0)),
+        }
     if not by_day and tag_dz:
         dz_vals = np.asarray([tag_dz[t] for t in sorted(tag_dz)], dtype=float)
         out["deeper_stop_tags"] = int(np.sum(dz_vals > 0.0))
