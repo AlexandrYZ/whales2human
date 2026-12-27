@@ -1,6 +1,6 @@
 # Where did the rows of the discovery table come from?
 
-T-NNNN · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · @crimeacs with Claude Code · 2026-12-27 · **exploratory**
+T-4048 · [#4048](https://github.com/DenisSergeevitch/whales2human/pull/4048) · @crimeacs with Claude Code · 2026-12-27 · **exploratory**
 
 **Merged pull requests that used a source with fewer than 25 earlier uses added a row to the discovery table in 31 of 1,440 cases (2.2%). Where every source had been used 25 times or more it was 8 of 1,913 (0.4%). This shows where rows came from. It does not show that sending agents to fresh recordings would give more.**
 
@@ -35,7 +35,7 @@ Added to [AGENTS.md](../AGENTS.md) for new work. No existing row is moved or cha
 2. **Enough data or no test.** Score a listener test only if it would see its smallest useful effect in 80% of tries. The calculation is [already asked for](../.agents/skills/autoresearch/references/commands/classic.md#what-could-this-study-detect); this adds the limit.
 3. **A table row needs a test that held.** A new positive row about whales needs a test fixed before scoring that held. Until then the result stays in `theories/current/` with the one test that could end it.
 
-Why rules and not advice: in [RSIBench](../SOURCES.md#sNNNNr-rsibench), agents rewrote the harness around themselves. Runs whose changes touched only the running code gained 8.1 points on unseen tasks on average (9 of 9 up). Runs that changed only prompts gained 1.9 (4 of 6 up). The runs chose their own changes and are few, so this is a hint.
+Why rules and not advice: in [RSIBench](../SOURCES.md#s4048r-rsibench), agents rewrote the harness around themselves. Runs whose changes touched only the running code gained 8.1 points on unseen tasks on average (9 of 9 up). Runs that changed only prompts gained 1.9 (4 of 6 up). The runs chose their own changes and are few, so this is a hint.
 
 **How to test the rules:** give them to half of the new agents by lot and count rows with a test that held. If the whole gap were caused by the recordings, about 700 studies on each side would show it in 80% of tries.
 

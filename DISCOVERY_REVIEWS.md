@@ -2075,6 +2075,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-21 in [#442](https://github.com/DenisSergeevitch/whales2human/pull/442). No discovery changed. The [depth-weighted buzz forecast](theories/failed/buzz-layer.md) recovered only part of the paired model’s error increase. [Review checks](experiments/buzz-layer/README.md#review-checks) on the same pairs found no reliable gain over B alone. No listener check passed.*
 
+2026-12-27 · @crimeacs · [#4048](https://github.com/DenisSergeevitch/whales2human/pull/4048) · No discovery changed. [Where the rows of the discovery table came from](tools/source-wear.md): a new row from 31 of 1,440 merged pull requests with a source under 25 earlier uses, 8 of 1,913 without one. Exploratory, and the choice of recordings was not random. Proposes three rules for new work in AGENTS.md. No existing row is moved.
+
 2026-12-27 · [#3698](https://github.com/DenisSergeevitch/whales2human/pull/3698) · No discovery changed. [T-442's repaired test comparison](experiments/buzz-search-state/README.md) reverses against B alone, but the earlier search advantage rests on one pair with two starts. Reused dates without confirmed arrivals leave the listener stage unchanged.
 
 *Reviewed 2026-12-21 in [PR #448](https://github.com/DenisSergeevitch/whales2human/pull/448). No discovery changed. The [interleaved forecast](theories/failed/interleaved-start.md) lost on both May dates and on eight of nine later S19A openings. The early advantage over Last was uncertain. No progress check passed.*
