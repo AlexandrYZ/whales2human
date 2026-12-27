@@ -94,6 +94,23 @@ Yes, where the answer is known. We took the [published clicks](../../tools/whale
 
 **The method does not make a difference, it hides a little of it:** 0.097 of 0.109 in the logarithm, 89%. So 4% looks like 3.5%. In the evening more recordings there had two whales or more (39 against 28% by day), so company worked against the effect and not for it. Water, depth and frequencies differ off Canada, so this is a check of the program and no proof for the place. ([Program](before.py), [output](before.txt), [every recording](control.csv).)
 
+## A noisier day or evening
+
+**Noise alone can look like an answer.** The reviewer of this plan found it. In noise some recordings no longer show a whale, and slow callers go first, because they give fewer clicks. In the recordings that keep all their peaks we lowered every peak, took out those below 7 dB and searched again, all hours together. The mean pace of what is left becomes shorter by 1.0 to 1.1% at 1 dB, 1.2 to 1.6% at 2 dB and 1.3 to 2.0% at 3 dB (two separate sets, 1,897 and 3,826 recordings). The reviewer's own program gives 0.8, 1.0 and 1.0%. In the recordings that stay the pace does not become faster. So a noisy day can make a false yes, and a noisy evening can hide a real difference. The correction for company does not catch this.
+
+**So the answer has to keep a margin, and we measure how large it must be.** The tables have no level of the background, only heights over it. This rule was committed before any level was measured:
+
+- **Recordings:** 1,000 pairs, one by day and one in the evening of the same day of the same deployment, drawn with a fixed seed from all recordings without shots in them and in the hour before, **whether a whale was found or not**, because a whale is found more easily when it is quiet. The 810 days that have both give one pair each, days drawn at random a second one ([list](background-list.txt)).
+- **Level:** the background over which the tables measure their clicks. Band 2 to 3.8 kHz as in T-2565, which made the tables. T-2184 used the 250 kHz recordings and another band. Middle of blocks of 2 s, then the middle of these over the first 16 s. Clicks and single shots do not raise it. No click is looked for.
+- **Difference:** by day less in the evening in dB, 95% interval from 4,000 draws of whole weeks of a deployment, as for the pace.
+- **Margin for a yes:** 0.011 in the logarithm for each dB of the **upper** end, because a noisy day is what makes a false yes.
+- **Margin for a no and for the opposite:** 0.011 for each dB by which the **lower** end lies below 0, because a noisy evening is what hides a difference or turns it round.
+- Neither is smaller than 0.003.
+- **If the end that counts lies beyond 2 dB, we stop,** because 0.011 for each dB is not tested there.
+- **If with these margins a yes at 3.5% or a no at no difference comes in fewer than 70% of made-up studies with the usual spread, this plan is not carried out.** Then there is only a line in LOG.md.
+
+[Program](background.py).
+
 ## Power
 
 Real hours of the Canadian recordings, made-up paces. Spread and memory are those of the Northeast Channel seen with one hydrophone: 0.186 in the logarithm, about half of it lasting for hours. 300 made-up studies for each line, scored with the whole rule, company known to 2 points.
