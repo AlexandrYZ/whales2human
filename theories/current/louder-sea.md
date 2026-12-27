@@ -43,7 +43,7 @@ So a small difference, one way or the other, can hide here.
 
 ## At another place: again half, but our forecast failed
 
-Jordan Basin in the Gulf of Maine is 224 m deep, and large males hunt there. With the whales 3 dB fainter **47% of the buzzes are left**, 50 of 106. Which single ones would be found again we had foretold from Blake Escarpment, by the level of each and its number of clicks, [before any copy was made](https://github.com/lemonleks/whales2human/blob/d430bb856d/experiments/closing-in-faint/plan-jordan.md): 38 to 57 of 97. **It was 33.** The level alone would have told it, 35. We had thought that a longer buzz is found more easily. It is not.
+Jordan Basin in the Gulf of Maine is 224 m deep, and large males hunt there. With the whales 3 dB fainter **47% of the buzzes are left**, 50 of 106. Which single ones would be found again we had foretold from Blake Escarpment, by the level of each and its number of clicks, [before any copy was made](https://github.com/lemonleks/whales2human/blob/d430bb856d/experiments/closing-in-faint/plan-jordan.md): 38 to 57 of 97. **It was 33.** The level alone would have told it, 35. We had thought that a longer buzz is found more easily. Whether it is stays open.
 
 ## If you count anything at a recorder
 
