@@ -178,3 +178,7 @@ arrivals and one and two missing copies. Report optional swaps too.
 The list itself uses clocks and partial click agreement, so higher
 retention is partly expected. An unlisted link need not be wrong.
 These tests identify no emitter, echo path, hearing or behavior.
+
+## If clock differences are available
+
+[Clock veto](../../experiments/id-linklag/README.md) · [#3923](https://github.com/DenisSergeevitch/whales2human/pull/3923) · @alitsvin with Codex. Checking each compulsory pair against three nearby offsets retained 330 links and rejected all ten forced substitute cases. A date-wide offset tied. The smallest substitute discrepancy exceeded 3.7 seconds. This adds timing information already used by the reference and leaves close rivals untested.
