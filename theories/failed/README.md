@@ -8,6 +8,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | --- | --- | --- |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
 | [T-3611 · Placement of intervening clicks](paired-lateweight.md) | Weighting late clicks lost to starts on the leading ascent forecast. | Match counts and vary placement. |
+| [Ascent loss](ascent-loss.md) | Training on absolute deviations erased the four-second ascent gain. | Check how often the speed forecast is already exact. |
 | [Training-date agreement](paired-transfer.md) | Agreement erased the prior ascent improvement. | Report when the model makes no correction. |
 | [One call at a time](call-influence.md) | No single deletion reversed the leading ascent gain. | Refit before concluding a forecast survives. |
 | [T-3622 · Spacing of intervening clicks](paired-gapbalance.md) | Weighting even spacing lost to starts on the leading ascent forecast. | Match counts and vary placement. |

@@ -64525,3 +64525,35 @@ Clear denotes L ≤ I, including empty intervals. Interrupted denotes
 L > I. The columns mae_uniform, mae_mirror and mae_calls respectively
 use equal click weights, reversed placement and counts of starts.
 See the plan for controls and sensitivity runs.
+
+## Ascent loss
+
+[Plan](ascent-loss/plan.md) · [Report](../theories/failed/ascent-loss.md) · [Results](ascent-loss/results/)
+
+Use Python 3.13 with NumPy and SciPy. Set D to the external directory of
+[paired swing inputs](#paired-swing), S19A CSV and six S06 v2 prh10 MAT
+files for 078a/c, 090a/b and 091a/b. The script checks five Python file
+hashes before loading the original forecast. From the repository root
+with fresh sibling paths run
+
+```sh
+git fetch https://github.com/loglapa/whales2human.git 82903f2430d199c79752d89995fdff2a50acb379
+git worktree add --detach ../loss-parent 82903f2430d199c79752d89995fdff2a50acb379
+A=experiments/ascent-loss
+P=../loss-parent/experiments/paired_rowreset.py
+python3 -I "$A/run.py" "$P" "$D" ../loss-output
+python3 -I "$A/test_loss.py" "$P" ../loss-output
+diff -ru "$A/results" ../loss-output
+```
+
+Expect five passing tests, 68 cases, 18,000 supported specifications,
+10,807 improved and 143 consistent across all specifications. CSV gains
+are in metres. Join global_id to the original batch for forecast labels.
+Each fit minimizes its stated loss before shrinkage and clipping.
+The original scores agree to the five significant digits published.
+A separate calculation reconstructed the panel from CSV and pressure
+samples, evaluated absolute loss at every candidate slope and checked
+the right derivative. The original, shifted and absolute mean gains,
+three absolute date gains and worst two-date mean agreed within 1e−10 m
+on every row. This checks the calculation on reused data.
+
