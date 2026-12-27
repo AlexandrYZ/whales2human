@@ -20,6 +20,7 @@ SciPy 1.17.0 (versions tested). Do not disable Python assertions.
 ```sh
 python3 -I experiments/answer-budget/check.py
 python3 -I experiments/answer-budget/state.py
+python3 -I experiments/answer-budget/frozen.py
 python3 -I experiments/answer-budget/verify.py
 python3 -I experiments/answer-budget/search.py
 python3 -I experiments/answer-budget/search.py 405 172
@@ -169,3 +170,31 @@ coefficients, recomputes the mixtures and sorts all joint masses explicitly
 for the two-point case. For two first answers and one more possible answer,
 it checks all six choices at each of four **ordered** histories against the
 count-based bound at three prices. No new observation is involved.
+
+## Keeping the original rules
+
+27 December, post hoc. [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3793#issuecomment-8123069425)
+independently checked both optima and proposed measuring false alarms
+under the shared shift **without** recalibrating. [frozen.py](frozen.py)
+solves the mixture weights once at the original independent probabilities
+and retains each threshold in the policy table above. For either law
+and either order let a and b be the first and second count probabilities.
+Use the 50:50 mixture of the two shifted binomials for the block of 237
+throughout. For each policy (l,h,r), its probability of declaring success is
+
+    sum over i ≥ h of a[i] + sum over l ≤ i < h of a[i] times Pr_b(j ≥ r−i).
+
+Average under the original policy weights. The full-read comparison
+declares success above 342 total matches, with probability .65157825535
+at exactly 342. Its exact tie probability spends the remaining part
+of the independent null's 5% allowance. All three calculations use
+rational arithmetic until display. At zero shift they reproduce the
+original false alarm and power targets and the full-read optimum.
+
+At ±2 percentage points the frozen rules for 405 first, 237 first and
+all 642 give false alarm rates 5.924080%, 6.817631% and 6.178154%.
+A separate calculation using the printed decimal weights and summing
+directly over the two counts agrees to six decimal places in percent.
+See the [paired rates](../../theories/current/answer-budget.md#what-if-we-keep-the-original-stopping-rules).
+This is a stress on one shared condition. We have no estimated dependence
+model for the remaining dates.

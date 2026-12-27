@@ -8,7 +8,8 @@ and the independence of the blocks.** Take 405 answers first and keep
 237 in reserve. The smallest possible worst-case chance of needing the
 reserve is **46.50%**. With the smaller block first it is **75.23%**.
 A common hidden condition in just the 237 answers can make even a full
-read fall short. This is a calculation on two artificial experiments.
+read fall short. Using the original rules under that condition can also
+raise false alarms above 5%. This is a calculation on artificial experiments.
 It uses no observed answers.
 
 [First plan](../../experiments/answer-budget/plan.md) ·
@@ -92,6 +93,29 @@ the condition for every answer restores 81.39%.
 | 2 points | 77.66% | 81.43% |
 | 3 points | 75.03% | 81.45% |
 | 5 points | 73.82% | 81.53% |
+
+### What if we keep the original stopping rules?
+
+The table above gives the best power **after calibrating to the new
+model** at 5% false alarms. In a [post hoc review](https://github.com/DenisSergeevitch/whales2human/pull/3793#issuecomment-8123069425),
+@crimeacs asked what the original rules would do if the shift went
+unrecognized. Our [recalculation](../../experiments/answer-budget/README.md#keeping-the-original-rules)
+keeps both thresholds and mixing probabilities fixed. Each entry gives
+**false alarms / power**. The shared condition always affects the 237
+answers, whichever block comes first.
+
+| Shared shift either way | 405 first | 237 first | Always read all 642 |
+| --- | ---: | ---: | ---: |
+| 0 points | 5.00% / 80.00% | 5.00% / 80.00% | 5.00% / 81.39% |
+| 1 point | 5.24% / 79.70% | 5.45% / 79.50% | 5.30% / 80.97% |
+| 2 points | 5.92% / 78.86% | 6.82% / 78.04% | 6.18% / 79.75% |
+| 3 points | 7.00% / 77.62% | 9.16% / 75.69% | 7.64% / 77.82% |
+| 5 points | 9.89% / 74.74% | 16.80% / 69.02% | 12.17% / 72.42% |
+
+At two points the frozen full-read rule reaches 79.75% power only by
+allowing 6.18% false alarms. The 77.66% limit applies at 5%. Reading
+405 first gives fewer false alarms than reading 237 first in these
+shifted examples. Both orders miss the limit.
 
 This example changes conditional odds. It is separate from the 11/9
 bound. Neither the shift nor the power is an estimate for Dominica.
