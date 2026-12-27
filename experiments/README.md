@@ -2,6 +2,8 @@
 
 [T-4229 · Third tagged whale after a companion coda](third-listener-depth/README.md) · [Plan](third-listener-depth/plan.md) · [Score](third-listener-depth/output.txt) · [Recount](third-listener-depth/recount-output.txt). On S19A and S06 expect 1,084 wearer Focal codas, 246 scored cues, primary −12.351068 and verdict `failed`.
 
+[T-3794 · Motion and apparent pulse spacing](moving-bottom/README.md) · [First plan](moving-bottom/plan.md) · [Result](../theories/failed/moving-bottom.md). Test if motion could let a bottom reflection imitate stable pulse spacing and check the estimator with synthetic controls.
+
 [T-3788 · Can one faulty hydrophone explain two apparent trains?](one-bad-ear/README.md) · [First plan](one-bad-ear/plan.md) · [Result](../theories/failed/one-bad-ear.md). Recompute the best local pair and count how many receiver lists must be set aside with a limited emission budget.
 
 **T-3730 · [Which returns change the forecast?](return-reuse/README.md)** · [#3768](https://github.com/DenisSergeevitch/whales2human/pull/3768) · [Join and score](return-reuse/audit.py) · [Independent arithmetic](return-reuse/check.py) · [Recording index](return-reuse/views.md).
@@ -1203,6 +1205,8 @@ Expect `PASS (GO)` in **Atlantic** (`129/154 = 83.8%`, `14` wks, `2` deps, decoy
 [T-3674 · Delay histories](lag-memory/README.md) · [Question and controls](../theories/current/lag-memory.md) · [Protocol](lag-memory/plan.md). Reconstruct 194 forward and 197 reverse forecasts on paired S19A rows and check how missing positions affect an alternating model.
 
 [T-3332 · Can spacing supply a missing arrival time?](../theories/current/hidden-arrival.md) · [Replay](hidden-arrival/README.md). Two series back beats nearest pulse spacing in both directions. Timing alone cannot assign a caller.
+
+[T-3790 · Missing rows under alternation](alternation-cost/README.md) · [Plan](alternation-cost/plan.md) · [Finding](../theories/current/alternation-cost.md). On linked Dominica recordings test one or two delay paths, omissions and misaligned starts. Check [within-series tolerances](alternation-cost/pulses-plan.md) and replay the forecast using matched clicks.
 
 [T-3036 · Calls off Dominica, labelled as diving or not](dive-call-labels/README.md). Python only: `python3 -I experiments/dive-call-labels/check.py` recomputes the 1,156 tag labels and should print [check.txt](dive-call-labels/check.txt).
 
@@ -20413,6 +20417,15 @@ events change a cue`.
 [T-2659 · Tagged whales off Dominica share a course, without a doubtful compass](course-sound/README.md)
 
 [T-684 length retrieval](../theories/failed/opening-memory.md) uses [opening_memory.py](opening_memory.py) with the pinned S01 dialogue file above. [Timer audit and replay](../theories/failed/opening-memory.md#reproduce-the-follow-up) also use the seven S04 clips and worksheets. The [caller audit](../theories/failed/opening-voice.md#replay) uses those files alone for signed waveform, gain and pulse checks.
+
+## T-3792 · Running the sequence both ways
+
+[Result](../theories/current/mirrored-risk.md) · [Plan](mirrored-risk/plan.md) · [Replay and post hoc checks](mirrored-risk/README.md).
+With `S19A` set to the pinned retagged CSV, NumPy and SciPy, run
+`python3 -I experiments/mirrored-risk/score.py "$S19A"`,
+`python3 -I experiments/mirrored-risk/check.py "$S19A"` and
+`python3 -I experiments/mirrored-risk/stress.py "$S19A"`.
+Expect 842 paired events, 1.539241 pooled and 1.000000 with exact column swaps.
 
 ## FORK crossings
 
