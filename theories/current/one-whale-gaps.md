@@ -22,7 +22,7 @@ With whales drawn again in place of dates, the one-whale interval is -0.3578 to 
 
 ## A side check that let in another rhythm
 
-The plan had one check without the label: take every five-click coda whose shorter opening gap is over 1.25 times its longer closing gap. It gives -0.2233 and would meet every condition of `WITHIN_WHALE`. But 63 of its 1,316 codas are `5R1`. They last 0.29 to 0.37 s, while the shortest `1+1+3` in the table lasts 0.645 s. That is another, fast rhythm and no borderline `1+1+3`. A cell with both rhythms has very unequal first gaps, which pushes the score down. Without the `5R1` the check says `UNDECIDED` again.
+The plan had one check without the label: take every five-click coda whose shorter opening gap is over 1.25 times its longer closing gap. It gives -0.2233 and would meet every condition of `WITHIN_WHALE`. But 63 of its 1,316 codas are `5R1`. They last 0.29 to 0.37 s, while the shortest `1+1+3` in the table lasts 0.645 s. That is another, fast rhythm and no borderline `1+1+3`. A cell with both rhythms mostly measures the difference between the rhythms. That pulls its score toward about -0.2, up or down. Without the `5R1` the check says `UNDECIDED` again.
 
 | One named whale per cell | By label, the planned test | 1.25 cut | 1.25 cut without `5R1` |
 | --- | ---: | ---: | ---: |
