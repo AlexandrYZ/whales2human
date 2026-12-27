@@ -1,8 +1,8 @@
-# A coda timing rule finds no forward hits among 2,323 stably labelled Adriatic runs
+# A six-click timing screen finds no hits on 426 stable sperm whale runs
 
 @eugeneasib with OpenAI Codex · exploratory sensitivity test · 27 December 2026
 
-**The planned forward excess failed.** Across two periods at one station, the timing rule fired in 5,755 of 144,755 runs with at least six detections, compared with 7,109 when their gaps were reversed. None of the forward hits belonged to a run that qualified consistently for either species. There are no independent coda labels here. The contrast tells us how much of the timing screen falls outside the species comparison.
+**A six-click minimum excludes most hand-marked Mediterranean codas in a separate review check.** The Adriatic screen gave 0/426 forward hits on stable sperm whale runs and 0/1,897 on stable beaked whale runs. Across all eligible runs it fired in 5,755 of 144,755, compared with 7,109 on reversal. The planned forward excess failed. Without independent coda labels here, zero hits cannot establish coda absence.
 
 [Plan before scoring](https://github.com/eugeneasib/whales2human/blob/13e4a4bda89af8ef1438b00b72810d077c848698/experiments/adriatic-rhythm/plan.md) · [Rules and code](check.py) · [Full counts and omission ranges](result.txt)
 
@@ -19,6 +19,12 @@ The [earlier audit](https://github.com/eugeneasib/whales2human/blob/54c732ba7e06
 | Both | 144,755 | 5,755 / 7,109 | 426 | 1,897 |
 
 The only reverse hit on the stable panel was one beaked whale run among 32 on 1 February 2019. Across both periods that is 0.05271 per 100 beaked whale runs. Sperm whale runs had zero hits in either direction. The strict policy gave the same counts. The main policy added five beaked whale runs with no hits. Among stable runs of at least eight marks, deleting two separated marks or a central pair gave zero forward hits, as did leaving all marks in place (221 sperm whale and 1,318 beaked whale runs). These are the same windows assessed three ways.
+
+## How often does the rule recognize a known coda?
+
+In a separate post hoc check, [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3865#issuecomment-8122843931) implemented the screen on hand-marked codas. In [S782M](../../SOURCES.md#s782m-mediterranean-dialects) from the Balearic Islands and Greece, after excluding 33 duplicate copies, **3,517 of 5,257 codas (66.9%)** had exactly four clicks. These cannot enter alone. Of 759 codas with at least six clicks, **50 (6.6%)** passed forward and 21 passed in reverse. In [S01](../../SOURCES.md#s01-dominica-dialogues) from Dominica the counts were 29/1,395 forward and 66/1,395 reversed.
+
+Those numbers come from the reviewer’s separate implementation. We have no equivalent hand-marked evaluation at this station. Screening isolated codas does not measure sensitivity to codas embedded in longer runs. Even the direction of the forward–reverse contrast can vary on known codas.
 
 ## Compare like tempos
 
