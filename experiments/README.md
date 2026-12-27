@@ -8,6 +8,8 @@
 
 [T-3747 · Recorder drift and two-track forecasts](../theories/current/flank-yaw.md#replay) · [Plan](flank-yaw/plan.md) · [Audit](flank-yaw/audit.py) · [Independent count](flank-yaw/check.py). On 85 measured directions the first error cap allowing +0.010 on the 0.1° grid was 0.5° per minute.
 
+**T02 · Who breaks a pause in May?** [Replay and independent recount](pause-race/README.md) · [Retired forecast](../theories/failed/pause-race.md). On 147 audio-covered windows race loss fell .007631 but any-B loss fell only .001697 against .003710 with displaced endings.
+
 **T-3421 · Multi-site pilot-whale silence and spatial placebo (`S2760C`)** (`@kirill-developer`, [#3421](https://github.com/DenisSergeevitch/whales2human/pull/3421)) · [Result](../theories/failed/s2760c-multisite-pilot-silence.md) · [Frozen plan](s2760c-multisite-pilot-silence/plan.md) · [Checksums](s2760c-multisite-pilot-silence/inputs.sha256) · [Recount](s2760c-multisite-pilot-silence/results/recount.txt) · [Chart](s2760c-multisite-pilot-silence/pilot-silence-result.png). Instant offline recount & chart (`~3.6 MB` exported tables, zero downloads):
 
 ```sh
@@ -1123,6 +1125,8 @@ Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal op
 [T-3040 · Search starts after nominal pulsed sonar arrival](../theories/failed/ping-restart-risk.md) · [Frozen plan](recheck-ping-restart-risk/plan.md) · [Replay and independent check](../theories/failed/ping-restart-risk.md#replay). Pinned S299R CSV. The short-pulse sample gives 73 forward starts vs 75.32 matched expected.
 
 [T-3290 · Four series on two tags](../theories/current/four-sources.md) · [Checks and source versions](four-sources/README.md). All 15 partitions tested in each window. A single link separates two groups from three in one filtered bout.
+
+[T-2748 · Two directions at one onset](clang-pair/README.md#replay) · [Plan](clang-pair/plan.md) · [Independent count](clang-pair/check.txt). Three pairs qualified before the controls. The one hit had already reached the higher count on the quieter side.
 
 [T-2748 · Was a listener direction eligible before onset?](recheck-slow-listener-prefix/README.md#replay) · [Frozen plan](recheck-slow-listener-prefix/plan.md) · The primary split is 185 certified, 96 below 30 clicks and 330 indeterminate in the pinned T-2038 tables.
 
@@ -23631,9 +23635,10 @@ python3 -I "$N/second.py" "$D/S06"             # second.txt: did they slide, ask
 python3 -I "$N/frame.py" "$D/S06"              # frame.txt: the repair and its checks
 python3 -I "$N/heading.py" "$D/S06" CODAS.csv  # heading.txt: the new heading against companions
 python3 -I "$N/mix.py" "$D/S06"                # mix.txt: the new angles beside the published roll
+python3 -I "$N/gaps.py" "$D/S06"               # gaps.txt: the pieces between two stays of the tag
 ```
 
-The programs also write [dives.csv](nose-axis/dives.csv), [corners.csv](nose-axis/corners.csv), [slides.csv](nose-axis/slides.csv), [nose.csv](nose-axis/nose.csv) and [stays.csv](nose-axis/stays.csv) next to themselves. `nose.csv` has one row for each dive: where the nose is in the tag's own frame, and the least, middle and largest angle between it and the published one. The [plan](nose-axis/plan.md) has all rules.
+The programs also write [dives.csv](nose-axis/dives.csv), [corners.csv](nose-axis/corners.csv), [slides.csv](nose-axis/slides.csv), [nose.csv](nose-axis/nose.csv), [stays.csv](nose-axis/stays.csv) and [gaps.csv](nose-axis/gaps.csv) next to themselves. With `CODAS.csv` as a second argument `gaps.py` also counts the codas in each gap, 1,131 of 3,888. `nose.csv` has one row for each dive: where the nose is in the tag's own frame, and the least, middle and largest angle between it and the published one. The [plan](nose-axis/plan.md) has all rules.
 
 **In your own program.** The shared [reader](../tools/s06.md#the-posture-only-on-request) turns all five fields together. This gives only a new `pitch` and `head`. Everything else stays as published, so do not combine them with `roll`, `Aw` or `Mw`:
 
@@ -23648,6 +23653,8 @@ d = put_right(loadmat(sys.argv[1]), "sw16_133a")
 print(d["pitch"].shape, d["head"].shape)
 EOF
 ```
+
+**Between two stays of the tag** `put_right` leaves the published values, and the last seconds before some dives belong to such a gap. `tilt` from the same file reads the nose there twice: `low, high = tilt(d, "sw15_090b")`, in degrees. Below zero in both means nose down, above zero in both means nose up, anything else is unknown. [How far to trust it](../discoveries/drifting-posture.md#between-two-stays).
 
 ## Overdue return
 
@@ -60753,7 +60760,7 @@ python3 -I experiments/one-name/one_name.py synth "$S01" "$S19A" 200   # about 2
 
 ## Posture audit
 
-[Result](posture-audit/README.md) · [Plan](posture-audit/plan.md) · [All commands](posture-audit/commands.csv) · [Deciding numbers](posture-audit/decisions.csv) · [Inputs with checksums](posture-audit/inputs.csv).
+[Result](posture-audit/README.md) · [Plan](posture-audit/plan.md) · [All commands](posture-audit/commands.csv) · [Deciding numbers](posture-audit/decisions.csv) · [Sentences that no longer hold](posture-audit/sentences.csv) · [Inputs with checksums](posture-audit/inputs.csv).
 
 Runs a published program on [S06](../SOURCES.md#s06-depth-and-posture) records whose [drifting posture](../discoveries/drifting-posture.md) is put right, without a change to the program or the files. `$D` holds the inputs of the programs as their own sections name them, S06 in `$D/S06` and also directly in `$D`. Needs NumPy and SciPy.
 
@@ -60776,7 +60783,13 @@ python3 $A/run.py DATA                         # the same for all but the third 
 python3 $A/tables.py DATA COPY                 # the seven tables that hold the old angles, made again
 python3 $A/run.py DATA --tables COPY           # the third list, which reads them
 python3 $A/choose.py chosen.csv                # how the eight lists were chosen, in a clean copy at bf37bffd4 (40 s)
+python3 $A/lines.py run DATA OUT               # every tested command as published, with the posture put right, and as published once more
+python3 $A/lines.py run DATA OUT --tables COPY # the same for the third list
+python3 $A/lines.py find OUT > lines.csv       # every line that then says something else and stands on the page of its study (2 minutes)
+python3 $A/lines.py check OUT                  # sentences.csv, read by hand: its words against the pages, its numbers against the outputs
 ```
+
+`python3 $A/lines.py --help` names what a few of the 667 commands need besides, and what counts as saying something else. Where the disk refuses hard links, for example between two disks, `run.py` makes a full copy of all inputs for every command, 1.4 GB and more each time.
 
 Expect `other output` for the three commands, and the seven published tables byte for byte before the new ones. Command 7000 also reads three reports, `calves.pdf`, `latte.pdf` and `swss.pdf`, anywhere in `DATA`: [its own section](#slowing-as-the-forecast-time) says where they come from.
 
@@ -62209,6 +62222,15 @@ python3 -W error -B experiments/slow_cue_forecast_check.py "$D" /tmp/slow-cue-fo
 ```
 
 Expect 354 training and 666 test cases, 53 test weeks; 24.707% vs 24.534% MAE, +0.173 points, failure. All 199 placebo gains and 300 synthetic decisions independently reproduced, 0/20/99 plants pass by effect level. Cutoff guard alters 921 of 1,020 targets without changing any selected case or feature. Small platform round-off allowed.
+
+## T-3760 · Within-type tempo changes
+
+[Result and replay](../theories/current/stretch-change.md#replay) · [Plan](stretch-change/plan.md) · [Date scores and misses](stretch-change/results.txt). From the repository root with the pinned S19A table under `$D`, expect 403 returns on 14 dates and fresh, older and repeat errors 31.4682, 33.1260 and 30.2598.
+
+```sh
+python3 -I experiments/stretch-change/score.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -I experiments/stretch-change/recount.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+```
 
 ## T-2861 Opposite-sign tempo calibration
 
@@ -64659,3 +64681,34 @@ rebuilt the cases from annotations and pressure, verified both candidate
 ray distances and matched all five mean gains, three strict date gains,
 worst two-date gains and incompatible counts to 1e−10 on every row.
 
+
+## Splitting the timing contrast
+
+[T-3764 plan](cue-split/plan.md) · [Report](../theories/failed/cue-split.md) · [Tables](cue-split/results/)
+
+Use Python 3.13, NumPy and SciPy. D points to the external
+[paired swing](#paired-swing) directory with S19A CSV and six S06 v2
+prh10 MAT files for 078a/c, 090a/b and 091a/b. From the repository
+root use fresh sibling paths. The loader checks parent code and tables.
+
+```sh
+git fetch https://github.com/loglapa/whales2human.git 82903f2430d199c79752d89995fdff2a50acb379
+git worktree add --detach ../split-fit 82903f2430d199c79752d89995fdff2a50acb379
+git fetch https://github.com/loglapa/whales2human.git fbc7e35446eefda4749b030e1a9ef6f5bca12893
+git worktree add --detach ../split-donors fbc7e35446eefda4749b030e1a9ef6f5bca12893
+A=experiments/cue-split
+M=../split-donors/experiments/motion-donor/run.py
+B=../split-fit/experiments/paired_rowreset.py
+python3 -I "$A/run.py" "$M" "$B" "$D" ../split-output
+python3 -I "$A/test_split.py" "$M" "$B" "$D" ../split-output
+diff -ru "$A/results" ../split-output
+```
+
+Expect four tests, ten 2,000-row batches and omit-2729.csv. Join global_id
+to the #3636 tables for component labels. Gains g0 to g7 are metres saved
+against continuing speed. Add 1 for authentic current timing, 2 for the
+reference and 4 for the weight. c_i_j is gj minus gi. A separate
+reconstruction from annotations and pressure used the four possible
+reference-weight products and weighted marginal differences instead of
+enumerating orders. All eight gains, three contributions and their
+date values and worst two-date current means agreed within 1e−10 m.

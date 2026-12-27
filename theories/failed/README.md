@@ -7,6 +7,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
+| [T-3764 · Current and earlier timing](cue-split.md) | One omission reversed two of four contrasts. | Keep movement and model fits fixed. |
 | [T-3611 · Placement of intervening clicks](paired-lateweight.md) | Weighting late clicks lost to starts on the leading ascent forecast. | Match counts and vary placement. |
 | [Ascent loss](ascent-loss.md) | Training on absolute deviations erased the four-second ascent gain. | Check how often the speed forecast is already exact. |
 | [T-3688 · One depth path](path-check.md) | A single path retained most of the ascent gain. | Compare with signed steps and shifted timing. |
@@ -27,6 +28,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T02 · Pulse history and recorder rotation](pulse-turn.md) | Three assignments changed across recorders against two with single examples. Only 19 next marks. | Repeat the preceding label as a control on fresh paired calls. |
 | [T02 · Anticipating an extension](early-extension.md) | Warnings beat B on 2 of 14 early starts. Smoothing alone sufficed for 817 of 889 warnings. Both forecasts lost. | Check calibration against type frequency before forecasting a response. |
 | [T-3757 · Two clicks identify a partial reflection](short-path.md) | All four flags lost the fit on click three. Other pulses on identical schedules often passed. | Test independently located two-click attempts. |
+| [T02 · Who breaks a pause in May?](pause-race.md) | Changing only A reproduced every choice. B's gain .001697 missed .005. | Count both returns and windows with neither mark. |
 | [T-175 · Paired buzz gaps](paired-lull.md) | The 49 added cases reverse the gain after restoring missing starts. Excluding dives leaves the original result inconclusive. | Require verified arrivals and a recipient-only comparison on new pairs. |
 | [T-1265 extra retracing](buzz-backtrack.md) | 1.70 vs 2.41 m in two minutes | Check the difference before the signal. |
 | [T-3099 · A short even row of clicks from one direction is a coda, so we can see how hunting whales react to codas on the sea floor](coda-listeners.md) | Not answered. The rule of the plan takes a short even row of clicks from one direction for a coda, and most of these rows are probably none: outside Blake Escarpment only 8% show the pulses of a sperm whale, against 36% of rows of as many hunting clicks (found by @sergey-nechaev, checked by us). As scored, in 61 of 445 pairs of a row and a hunting whale the whale fell silent at the row or within 4 s after it, 0.7 points fewer than at moved times (95% −4.2 to +2.8), and the time between their clicks changed by −0.8% (−3.1 to +1.4%, 90 bouts). | Prove the caller by its pulses, not only the hunters around it. The search, the moves, both programs and the tables of the score can be used again with proven codas. |
