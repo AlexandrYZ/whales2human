@@ -44,7 +44,7 @@ Earlier `S429C` studies showed that ascending transit clicks run slightly faster
 
 1. **Shared recording days (`107` tags across `83` recording days; `19` shared days carry `43` tags):** Collapsing tags to one value per recording day gives:
    - `P1` (day-level, `83` days, frozen `602` dives / `20` triples per leg): **`+0.0953`** (`59/83` pos, `p = 0.0126`, 95% CI `[+0.0155, +0.1680]`) — **`P1` passes the frozen `0.01` threshold by tag (`p = 0.0045`) but misses it by day**.
-   - `G1` mid-water (day-level, `82` days, frozen `106` tags / `596` dives / `350 m` min dive): **`+0.1293`** (`57/82` pos, `p = 0.0004`, CI `[+0.0612, +0.1979]`).
+   - `G1` mid-water (day-level, `82` days, frozen `106` tags / `606` dives / `350 m` min dive / `15` triples per leg): **`+0.1317`** (`58/82` pos, `p = 0.0004`, CI `[+0.0632, +0.2020]`).
    - `G2` `MAD` (day-level, `83` days, frozen `602` dives): **`+0.3427`** (`76/83` pos, `p = 0.0001`, CI `[+0.2799, +0.4098]`).
 2. **Seconds scale vs. pace-matched triples:** Because ascending intervals in these triples are ~`14%` shorter, constant absolute scatter in seconds inflates relative (`ln ICI`) jitter:
    - **Seconds-scale `SD` (`107` tags, frozen `602` dives):** reverses to **`-0.1203`** (`49/107` pos, `p = 0.0106`, CI `[-0.2186, -0.0373]`).

@@ -217,7 +217,7 @@ def main() -> int:
             if v_pm:
                 pm_tag[tag] = float(np.mean(v_pm))
 
-        dives200 = extract_triples(t, z, z_lo=200.0, min_dive_z=350.0, min_triples=20)
+        dives200 = extract_triples(t, z, z_lo=200.0, min_dive_z=350.0, min_triples=15)
         if dives200:
             v_g1 = []
             for d1, d2, a1, a2 in dives200:
