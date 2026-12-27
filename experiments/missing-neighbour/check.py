@@ -26,11 +26,13 @@ def read(path, key):
     return list(DictReader(StringIO(data.decode("utf-8-sig"))))
 
 
-def panel(name, path):
+def panel(name, path, minimum=0):
     rows = read(path, name)
     streams = defaultdict(list)
     invalid = set()
     for line, r in enumerate(rows, 2):
+        if minimum and int(r["nClicks"]) < minimum:
+            continue
         rec = r["REC"].strip()
         tag = r.get("Tag") or rec[:6]
         if tag[:-1] not in DAYS or tag[-1] not in "ab" or not rec:
@@ -95,8 +97,9 @@ def ranks(seq, left, right, delta, hidden):
     return between(lo + delta), between(hi)
 
 
-def cases(name, path):
-    streams, index, other = panel(name, path)
+def cases(name, path, minimum=0):
+    streams, index, other = panel(name, path, minimum)
+    middles, extra, preserved = set(), set(), 0
     losses = Counter()
     counts = defaultdict(Counter)
     examples = {}
@@ -127,6 +130,11 @@ def cases(name, path):
                 if isinstance(both[0], str):
                     losses[gap, both[0]] += 1
                     continue
+                if "--audit" in sys.argv:
+                    if gap == 1:
+                        middles.add(tuple(sorted((window[1][1], links[1]))))
+                        preserved += left[0] < index[links[1]][1] < right[0]
+                    extra.update(line for t, line in seq if left[0] < t < right[0] and line not in links)
                 c = counts[tag, gap]
                 c["n"] += 1
                 for field, flag in zip(("time", "order", "shared_time", "shared_order"),
@@ -145,6 +153,8 @@ def cases(name, path):
     print("first one-tag errors or shared flags (removed, one, both) -> tag, lines, spans, next delay")
     for key in sorted(examples):
         print(key, examples[key])
+    if "--audit" in sys.argv:
+        print("post hoc distinct middle links, inside, extra lines", len(middles), preserved, sorted(extra))
     return counts
 
 
@@ -189,7 +199,11 @@ if __name__ == "__main__":
         assert rule(toy, toy[0], toy[3], 1, set()) == (False, True)
         assert rule(toy, toy[0], toy[3], 5, {2, 3}) == (False, False)
     print("Synthetic tie, reversal, strict boundary and shared deletion passed.")
-    s19a, s01 = sys.argv[1:]
+    s19a, s01 = sys.argv[1:3]
     for name, path in [("S19A", s19a), ("dialogues", s01)]:
         report(cases(name, path))
+    if "--audit" in sys.argv:
+        print("post hoc S01, require at least three clicks before forming windows")
+        print("nClicks lines 2114,2581", *(read(s01, "dialogues")[i-2]["nClicks"] for i in (2114, 2581)))
+        report(cases("dialogues", s01, 3))
     print("Direct and rank checks agree.")

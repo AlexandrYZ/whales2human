@@ -57,6 +57,8 @@ The gain is a log score: +0.065 makes the forecast about 7% better per start. In
 
 ## What is open
 
+- **Who finishes first after a close start?** [At the third click](bend-order.md), shortening the second series when the first slowed hurt all five changed forecasts in 66 pairs. None of the 3,933 listed calls ends at two clicks. Keep short attempts before grouping to test interruption.
+
 - **What does a third whale say after two start together?** In [the third-coda test](third-coda.md), five of 19 close starts and five of 20 staggered starts had a listed return by the preselected tag wearer. None was the very next turn after the pair. Only one date had returns after both timings, and no three callers were securely identified. In the stronger [paired recording](../../experiments/third-coda/caller-results.md), two or three callers fit the timing.
 
 - **Does it matter when the clock starts?** In [a separate quarter-second forecast](../failed/onset-phase.md), a recent start helped at every offset. On 915 screened gaps, moving the first decision relative to the previous ending gave +0.0192 to +0.0421 bits per gap. A control using starts *after* the forecast bin scored as well on average. This leaves the direction unresolved.

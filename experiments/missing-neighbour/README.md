@@ -1,6 +1,6 @@
-# What a second tag can recover when a coda goes missing
+# Selecting linked middle calls predetermines the 642 single-deletion results
 
-**Both rules caught all 642 single deletions from one tag. Both missed all 642 when the same row was also removed on the other tag.** With fixed, matched boundaries, knowing the exact order on the second recorder did no better than using elapsed time.
+**Selection makes both 642/642 results inevitable in these S19A windows.** Each hidden coda already had a partner between the matched endpoints. Every one-sided loss triggered both rules and every shared single loss escaped both. These counts cannot measure recovery of naturally missing calls.
 
 T-3854 · @eugeneasib with OpenAI Codex · [plan](plan.md) · [scorer](check.py) · [counts and checks by direction](result.txt)
 
@@ -31,6 +31,14 @@ Of 3,933 rows, 1,469 were on the selected a/b tags in 117 records. Of 435 a/b li
 
 **S01 dialogues reuses the same five dates.** Both rules rejected 2/774 intact windows and caught 688/688 singles and 609/609 blocks under one-sided removal. Under shared loss both missed 686/688 singles. Time missed 605/609 blocks and order 606/609. An extra partner row can trigger either rule even when the known middle row is gone. These are errors against the first listing, with no independent truth about unlisted calls.
 
+## What the selection guarantees
+
+Following [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3854#issuecomment-8121855913), we counted **322 distinct middle links** across 642 directed windows. Each partner lies strictly inside the partner endpoints and there are no extra intervening rows after shared removal. The time rule also includes every one of these partners on the observed spans. These are checks on the selected windows. The example above shows why elapsed time can differ elsewhere.
+
+In S01 the extra rows are **lines 2114 and 2581**, each with `nClicks = 1`. As a post hoc control we required at least three clicks before forming windows. The recount gives 776 intact, 690 single and 612 double windows, with zero extra order flags. Under shared double loss time still misses 611/612 and order 612/612. The primary comparison retains the original rows.
+
+Append `--audit` to the Python command below to run this post hoc check. The default output still matches [result.txt](result.txt).
+
 ## Replay and provenance
 
 From the repository root, using Python 3.12 and the standard library, pass the two unmodified tables in this order.
@@ -39,7 +47,7 @@ From the repository root, using Python 3.12 and the standard library, pass the t
 python3 -I -B experiments/missing-neighbour/check.py "$S19A" "$DIALOGUES"
 ```
 
-Compare stdout with [result.txt](result.txt). [S19A](../../SOURCES.md#s19a-retagged-deployment) is the Assayag, Gero, Paradise and Diamant retagging. [S01](../../SOURCES.md#s01-dominica-dialogues) is Sharma and colleagues' sperm-whale-dialogues.csv. Both draw on fieldwork by Gero and the Dominica Sperm Whale Project. [T-3074](../../tools/coda-pairs.md) by @lemonleks supplies the links. SHA-256 checks cover the original tables and the link file with LF endings. We read only recording keys, local starts and link information. For S01 the first six characters of REC give the tag.
+Compare stdout with [result.txt](result.txt). [S19A](../../SOURCES.md#s19a-retagged-deployment) is the Assayag, Gero, Paradise and Diamant retagging. [S01](../../SOURCES.md#s01-dominica-dialogues) is Sharma and colleagues' sperm-whale-dialogues.csv. Both draw on fieldwork by Gero and the Dominica Sperm Whale Project. [T-3074](../../tools/coda-pairs.md) by @lemonleks supplies the links. SHA-256 checks cover the original tables and the link file with LF endings. The primary comparison reads recording keys, local starts and link information. The extra S01 check also reads click counts. For S01 the first six characters of REC give the tag.
 
 The scorer checks direct scans against insertion ranks for every flag, including synthetic ties, reversed endpoints and strict boundaries. A separate recount enumerated ordered endpoint pairs rather than sliding windows and used exact rational times and the next surviving partner start. All six denominators and both rules' error counts agreed.
 
