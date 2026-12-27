@@ -17,7 +17,7 @@ RATE = m.MS*1000
 ORIGIN = 42*RATE
 
 
-def triplet(y, centers, diff, channels, bounds, shift=0, plant=None):
+def channels_at(y, centers, diff, channels, bounds, shift=0, plant=None):
     """Cosines and earlier/target RMS at every allowed common gap for this end."""
     lo, hi = bounds
     scores = []
@@ -44,7 +44,7 @@ def triplet(y, centers, diff, channels, bounds, shift=0, plant=None):
         # The last three diagnostics were added after seeing the amplitude vetoes.
         scores.append([np.where(ok, -cos, -1.), np.where(ok, cos, -1.),
                        np.sqrt(np.maximum(0, energy)/ref), -cos, cos])
-    return np.median(scores, axis=0)
+    return np.array(scores)
 
 
 def best(front, rear, f, r):
@@ -71,10 +71,10 @@ def search(y, mark, rival, log):
         return None
 
     def front(shift=0, plant=None):
-        return triplet(y, mark, diff, range(3), f, shift, plant)
+        return np.median(channels_at(y, mark, diff, range(3), f, shift, plant), axis=0)
 
     def rear(plant=None):
-        return triplet(y, mark, diff, range(3, 6), r, plant=plant)
+        return np.median(channels_at(y, mark, diff, range(3, 6), r, plant=plant), axis=0)
 
     a, b = front(), rear()
     picks, ungated = [], []
@@ -98,6 +98,31 @@ def search(y, mark, rival, log):
         score, back, ahead = best(front(plant=plant)[0], rear(plant)[0], f, r)
         recovery.append(int(score >= .5 and max(abs(back-g), abs(ahead-g)) <= 50))
     return np.array([picks, ungated]), recovery, rms
+
+
+def observed_pair(y, groups):
+    """Post-score comparison admitting the close pair excluded by the primary grid."""
+    width = m.MS//2
+    bounds = (-width, width)
+    pairs = {}
+    for earlier in groups[1]:
+        for later in groups[2]:
+            diff = later-earlier
+            per_phone = channels_at(y, later, diff, range(6), bounds)
+            # Ignore RMS ratios here. Compare inverted and upright shapes.
+            per_phone = per_phone[:, [0, 1, 3, 4]].reshape(2, 3, 4, 2*width+1)
+            ends = np.median(per_phone, axis=1)
+            exact = ends[:, :, width].min(axis=0)
+            joint = [best(a, b, bounds, bounds)[0] for a, b in zip(*ends)]
+            free = np.median(per_phone.max(axis=-1), axis=1).min(axis=0)
+            pairs[earlier[5], later[5]] = np.array([exact, joint, free])
+    target = pairs.pop(m.PIVOTS[1:])
+    rivals = np.array(list(pairs.values()))
+    print('observed: rows zero/joint/free, columns inverted/upright then ungated')
+    print('critical', target.round(6))
+    print('decoys at least as high', (rivals >= target).sum(axis=0))
+    print('decoys >= .50', (rivals >= .5).sum(axis=0), 'of', len(rivals))
+    print('best decoy', rivals.max(axis=0).round(6))
 
 
 def run(folder):
@@ -139,6 +164,8 @@ def run(folder):
         for i, group in enumerate(groups, 1):
             print('distinct', start, i, np.sum([marks[x[5]] for x in group], axis=0))
         print('window', start, np.sum(list(marks.values()), axis=0))
+        if start == 57:
+            observed_pair(y, groups)
 
 
 if __name__ == '__main__':
