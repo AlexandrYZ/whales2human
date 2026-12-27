@@ -134,3 +134,21 @@ the next mark of any direction first, then check direction. For a
 cutoff check zero all native samples from the issue time of the first
 eligible A per minute and compare the entire issued prefix. Apart
 from the declared matching lookahead, no future data enter an issue.
+
+### 27 December · exploratory follow-up after the surface result
+
+All ten primary field G flags fit the **bottom** gradient and none the
+surface one. The surface calibration (75/111 plain copies and 5/154
+spread copies found) cannot describe this subset. Before trying a second
+path, freeze the following stress test. Same controls and rules, change
+only the image family to the 260 m bottom in T-3109 (+0.32 gain, virtual
+depth 520−z). Use depths 165,170,175 m in place of 160,190,220 to place
+bottom gaps in the target band. Keep the range and indexing, skip any
+out-of-window geometry as before. Report the same paired errors,
+including the clean restriction, and abstain if fewer than 20 pairs.
+For a separate conditional calculation restrict to paired trials where
+both arms pass G (so an image-like schedule survives). Apply W rates in
+this stratum only to the 6 and 4 field G positives respectively at the
+same assumed fractions. Show actual flags, errors and support even on
+failure. The remaining 69 field decisions have no such calibration.
+This cannot restore a failed primary prediction or validate a flat bottom.
