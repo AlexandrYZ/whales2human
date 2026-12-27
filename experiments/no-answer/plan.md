@@ -116,3 +116,9 @@ I expect more than one in ten commands about two whales to be flagged in `family
   - **Only what a command needs is run with it.** Of a block, `again.py` now runs the commands that go on and the steps that wrote something for them. The others have no p and no range, or do not open the tables. Ten commands of nine blocks gave the same output as with the whole block, on every table.
   - **Assert statements are left out when a program is compiled**, not with `python -O`. 28 of the 603 programs look whether asserts are on, and those that insist would have been lost.
   - **Folders that a program leaves in the checkout are taken away after each step**, as its files were before. A second run could stop at them.
+- **27 December 2026, 00:42 UTC: the limits go by the tables that were asked for,** after a [question by @GusevV1987](https://github.com/DenisSergeevitch/whales2human/pull/3587#issuecomment-8107689565). Still no p and no range from a table without answers had been looked at.
+  - [sort.py](sort.py) took the limit from the number of tables on which a line stood. A line on only ten of twenty tables then needed four yeses instead of five, and nothing said that it was missing on the other ten.
+  - Now four of ten holds only where ten tables were asked for. A line has to stand on 15 of 20 or on 8 of 10, and a table on which the command stops counts as asked for. What stands on fewer is counted as *not judged*.
+  - The first eight tables had the same slip. Their three quarters are now taken of all 16 that were asked for, not of those on which the command ends well.
+  - One command of more than 25 s halves the fresh tables for its whole block. The rule above speaks of the program alone.
+  - [test_sort.py](test_sort.py) puts seven made-up commands with a known answer through it. Before, four of them came out wrong.

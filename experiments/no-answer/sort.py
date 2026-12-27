@@ -8,6 +8,7 @@
 A p says yes at .05 or less, a range of a difference if it lies on one side of zero. A value depends on who answered whom if its line, or the one
 above or below it, is another one on at least two of the first tables, while a second run on the published tables prints them again. For a
 program that prints something else each time, a number of the line has to move by more than three times what it moves by itself.
+Its line has to stand on three quarters of the tables that were asked for. A table on which the command stops counts as asked for.
 """
 import csv
 import gzip
@@ -26,7 +27,8 @@ import values  # noqa: E402
 csv.field_size_limit(10 ** 9)
 FIRST = {world: [f"{world}{n:02d}" for n in range(1, 9)] for world in ("family", "turned")}
 FRESH = {"family": [f"family{n:02d}" for n in range(9, 29)], "turned": [f"turned{n:02d}" for n in range(9, 29)], "all": [f"all{n:02d}" for n in range(1, 21)]}
-HEAD = "id program arguments page file words which place kind line depends published again tables".split()
+LEAST = {20: (15, 5), 10: (8, 4)}                                  # fresh tables asked for: so many have to print the line, so many yeses are too many
+HEAD = "id program arguments page file words which place kind line depends published again tables asked".split()
 
 
 def numbers(line):
@@ -54,23 +56,24 @@ def block(path):
         tables = sorted(set(passes) - {"plain", "again"})
         got = {name: values.of({"": p["out"], **p["files"]}) for name, p in passes.items() if name in ("plain", "again") or tables}
         found, often = got["plain"]
-        sums.append((s["id"], dict(ran=1, tables=bool(tables), stops=len(d["passes"]) > 1 and not tables, value=bool(found), bare=d.get("bare", False))))
+        first = [t for t in d["passes"] if t in FIRST["family"] + FIRST["turned"]]            # all that were asked for, also where the command stopped
+        asked = json.dumps({world: sum(t in d["passes"] for t in names) for world, names in FRESH.items()})
+        sums.append((s["id"], dict(ran=1, tables=bool(tables), stops=len(d["passes"]) > 1 and not tables and not any(p[k]["code"] == "spared" for p in d["passes"].values()), value=bool(found), bare=d.get("bare", False))))
         for key in sorted(found, key=str) if tables else ():
             use = {t: got[t][0][key] for t in tables if key in got[t][0] and got[t][1][key[:2]] == often[key[:2]]}
             kind, value, line, near, _ = found[key]
             if kind == "range" and not any(v[4] or v[1][0] < 0 for v in (found[key], *use.values())):
                 continue                                           # never below zero and never with a sign: no difference
-            first = [t for t in tables if t in FIRST["family"] + FIRST["turned"]]
             whole = sum(t in use for t in first) >= .75 * len(first)
             more = got.get("again", ({},))[0].get(key)
             dep = "" if not whole else int(depends(found[key], more, [use[t] for t in first if t in use]))
             out.append([s["id"], s["program"], r["args"], d["page"], key[0], str(key[1])[:200], key[2], key[3], kind, line, dep, json.dumps(value),
-                        json.dumps(more[1]) if more else "", json.dumps({t: v[1] for t, v in use.items()})])
+                        json.dumps(more[1]) if more else "", json.dumps({t: v[1] for t, v in use.items()}), asked])
     return out, sums
 
 
 def read(work, out):
-    seen, count = {}, Counter()
+    seen, count, stands = {}, Counter(), {}
     with open(out, "w", newline="") as f, Pool(int(os.environ.get("JOBS", 3))) as pool:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(HEAD)
@@ -80,18 +83,20 @@ def read(work, out):
             seen.update((k, v) for k, v in sums if k in new)
             for x in lines:
                 if x[0] in new:
+                    stands[x[0]] = stands.get(x[0], False) or x[10] != ""
                     count[{1: "values that depend", 0: "values that do not", "": "values whose line does not stand in most tables"}[x[10]]] += 1
     for name, key in (("commands that ran on the published tables", "ran"), ("ran on tables without answers", "tables"), ("stopped on each of them", "stops"),
                       ("ran without their assert statements", "bare"), ("print a p or a range", "value")):
         print(sum(v[key] for v in seen.values()), name)
     print(sum(v["value"] and v["tables"] for v in seen.values()), "print one and ran on tables without answers")
+    print(sum(not v for v in stands.values()), "of them are not judged: none of their lines stands on three quarters of the tables asked for")
     for name, n in count.items():
         print(n, name)
 
 
 def rows(path):
     for r in csv.DictReader(open(path, newline="")):
-        r["tables"], r["published"], r["depends"] = json.loads(r["tables"]), json.loads(r["published"]), r["depends"] == "1"
+        r["tables"], r["published"], r["depends"], r["asked"] = json.loads(r["tables"]), json.loads(r["published"]), r["depends"] == "1", json.loads(r["asked"])
         yield r
 
 
@@ -134,26 +139,32 @@ def sample(path, out):
 
 
 def decide(path, out):
-    often, more = {w: set() for w in FRESH}, set()
+    often, few = {w: set() for w in FRESH}, {w: set() for w in FRESH}
     with open(out, "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow("id program arguments page kind line published published_yes".split() + [f"{world}_{x}" for world in FRESH for x in ("yes", "tables", "as_strong")] + ["too_often_in"])
+        w.writerow("id program arguments page kind line published published_yes".split() + [f"{world}_{x}" for world in FRESH for x in ("yes", "tables", "asked", "as_strong")] + ["too_often_in", "too_few_tables_in"])
         for r in rows(path):
             if not r["depends"] or not any(t in r["tables"] for names in FRESH.values() for t in names):
                 continue
-            line, where = [], []
+            line, where, lack = [], [], []
             for world, names in FRESH.items():
                 yes, n = count(r, names)
                 v = [r["tables"][t] for t in names if t in r["tables"]]
                 strong = sum(x <= r["published"] if r["kind"] == "p" else values.yes("range", x) and (x[0] > 0) == (sum(r["published"]) > 0) for x in v)
-                line += [yes, n, strong]
-                if n >= 15 and yes >= 5 or 8 <= n <= 10 and yes >= 4:
-                    if world == "all" or world in flagged(r):      # the first eight and the fresh ones both
+                asked = r["asked"][world]
+                line += [yes, n, asked, strong]
+                if asked and (world == "all" or world in flagged(r)):              # flagged by the first eight. Only then does the count decide
+                    least, many = LEAST[asked]
+                    if n < least:
+                        lack.append(world)
+                        few[world].add(r["id"])
+                    elif yes >= many:
                         where.append(world)
                         often[world].add(r["id"])
-            w.writerow([r[k] for k in ("id", "program", "arguments", "page", "kind", "line")] + [json.dumps(r["published"]), int(values.yes(r["kind"], r["published"])), *line, " ".join(where)])
+            w.writerow([r[k] for k in ("id", "program", "arguments", "page", "kind", "line")] + [json.dumps(r["published"]), int(values.yes(r["kind"], r["published"])), *line, " ".join(where), " ".join(lack)])
     for world, ids in often.items():
         print(len(ids), "commands say yes too often in", world)
+        print(" ", len(few[world] - ids), "more are not judged there: a flagged value stands on too few of the tables asked for")
     print("to run in all:", " ".join(sorted(often["family"], key=int)))
 
 
