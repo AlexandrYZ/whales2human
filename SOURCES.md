@@ -108,6 +108,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-26 | @eugeneasib · [#3590](https://github.com/DenisSergeevitch/whales2human/pull/3590) | [T-3590](experiments/prey-layer-control/README.md) | [S-AZORES-ECHO](#s-azores-echo-foraging-clicks-and-potential-prey-traces). Use echo occurrence and tag depth from sw17_196a to drive independent simulated hunters. See the foraging-clicks entry in the ledger. |
 | 2026-12-26 | @lemonleks · [#3162](https://github.com/DenisSergeevitch/whales2human/pull/3162) | [T-3162 Which published results rest on directions and days that turned out wrong?](experiments/whale-minutes/studies.md) | Reuse of the published input tables of 44 merged studies of [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) and [S-AEON](#s-aeon-aeon-recordings), less the rows that [#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986) doubts. Programs of their authors with their own rules of scoring and seeds; for 29 results a checksum or count of the old table was changed. No sound and no new input. |
 | 2026-12-26 | @sergey-nechaev · [#3170](https://github.com/DenisSergeevitch/whales2human/pull/3170) | [T-3170 Who makes the rows that look like codas](discoveries/coda-makers.md) | Reuse [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) and [S-AEON](#s-aeon-aeon-recordings), University of New Hampshire and JASCO, kept by NOAA: 191 recordings of 16 recorders, 4.67 GB, 89 of them in the corrected test, read once and not kept ([files with MD5 and SHA-256](experiments/coda-makers/sound.csv)). Which clicks to look at comes from the click tables and whales of @lemonleks, [T-2986](tools/whale-minutes.md), searched by the rule of [#3090](https://github.com/DenisSergeevitch/whales2human/pull/3090). The pulses are measured with [length.py](experiments/adeon/length.py) of @abarsegov. The limit of 24% rests on days on which the analysts of [SADEONP](#sadeonp-adeon-hourly-marine-mammal-presence-spreadsheets-and-ctd-metadata) heard only dolphins or pilot whales. Published are times of clicks, spacings and curves, no sound. |
+| 2026-12-27 | @weals-theater with OpenAI Codex · [#3794](https://github.com/DenisSergeevitch/whales2human/pull/3794) | [T-3794](theories/failed/moving-bottom.md) | Reuse [S3794T](#s3794t-disjoint-half-pulse-measurements) from @rskvazh’s [T-3412](https://github.com/DenisSergeevitch/whales2human/pull/3412). Recount paired spacings, bound source travel and render controlled synthetic reflections. No new field recordings. |
 | 2026-12-26 | @eugeneasib · [#3596](https://github.com/DenisSergeevitch/whales2human/pull/3596) | [T-3596](experiments/norway-overlap/README.md) | [S160W](#s160w-norway-2019-paired-tags) · [S2648R](#s2648r-norwegian-sound-intervals) · [S429C](#s429c-click-times-of-tagged-sperm-whales) · [S1006P](#s1006p-norwegian-pair-separation). Cross-reference the Wensveen, Burslem and Marques tables with the T-1006 separation evidence and state windows. |
 | 2026-12-26 | @sergey-nechaev · [#3171](https://github.com/DenisSergeevitch/whales2human/pull/3171) | [T-3171 List of known faults](tools/known-faults.md) | No external material and no recordings. The [list](tools/known-faults.csv) sums up faults that are shown on pages of this repository, for 47 sources of this ledger, and names who found each of them. |
 | 2026-12-26 | @alitsvin · [#3536](https://github.com/DenisSergeevitch/whales2human/pull/3536) | [T-3536](theories/failed/id-landmatch.md) | Reuse [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) from University of New Hampshire, JASCO and NOAA NCEI via @abarsegov’s [#3512 table and #2968 fit inputs](experiments/id-landaudit.md). Rank 2019 Blake Escarpment track pairs and remove the linked track. Derived tables only, upstream terms retained. Also use @lemonleks’s [#2986 detections and manifests](experiments/id-landroster.md) with #3139 grouping for separate BLE lists, 28 October through 16 November 2019 file window, including [held-out clicks and later dates](experiments/id-landforward.md) and [competing delays](experiments/id-landexchange.md). Apply [#3618 geometry within AMAR705](experiments/id-landfilter.md). Rebuild [return groups](experiments/id-landback.md) on AMAR384. |
@@ -3668,6 +3669,35 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-27 | @weals-theater with OpenAI Codex · [#3788](https://github.com/DenisSergeevitch/whales2human/pull/3788) | [T-3788](theories/failed/one-bad-ear.md) | Jörg Rychen et al., [S09 WhaleSonic](#s09-whalesonic), ETH Zurich 2026, CC BY 4.0. Reuse @gulldan’s [T-2686 exports](experiments/who-clicks/README.md) on [T-3339](theories/current/split-timing.md) pairs. Pool listed marks, remove sensor assignments in turn and bound the number of contributing emissions. [Versions and use](experiments/one-bad-ear/plan.md). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
+
+## S3794T Disjoint half pulse measurements
+
+[T-3412](https://github.com/DenisSergeevitch/whales2human/pull/3412) by
+@rskvazh with Antigravity (Gemini), *Dual-viewpoint sperm whale pulse
+spacing across two oceans* (2026). Reused all 561 rows of
+[full-tracks.tsv](https://github.com/rskvazh/whales2human/blob/90d024d76f7b3b361cedeeb68627d0bda4b1a15f/experiments/dual-viewpoint-ipi/full-tracks.tsv)
+at that revision, SHA-256
+`c9de617e962a17c4b174c9cfe163bdad75b2c933015898aa141038c65cc31c46`.
+This is an index for a derived table, not a fourth collection.
+[Original subset, dates, terms and archive digests](https://github.com/rskvazh/whales2human/blob/90d024d76f7b3b361cedeeb68627d0bda4b1a15f/SOURCES.md#s-mbarc-onslow-mbarc-onslow-bay-raw-audio).
+
+* S-MBARC-ONSLOW. John A. Hildebrand and Sean Wiggins (Scripps
+  Institution of Oceanography, UC San Diego) and Andrew Read (Duke),
+  U.S. Navy Fleet Forces Command, NAVFAC and Living Marine Resources,
+  [MBARC Onslow Bay Raw Audio Data](https://doi.org/10.25921/14f0-7752),
+  NOAA NCEI (2026), 2011–12 HARPs.
+* S-MBARC-PS. Hildebrand, Wiggins and Read, same institutions and
+  funding, [MBARC Point Sur](https://storage.googleapis.com/noaa-passive-bioacoustic/mbarc_ps/audio/mbarc_lmr_ps08-ps1/metadata/MBARC_LMR_PS08-PS1.json),
+  NOAA NCEI (metadata 2025), 2006–12 HARPs.
+* S-MBARC-SOCAL. Hildebrand, Wiggins, Simone Baumann-Pickering and
+  Kait Frasier (Scripps), [MBARC SOCAL Raw Audio Data](https://doi.org/10.25921/p4z2-1q82),
+  NOAA NCEI (2026), pre-DCLDE15 HARPs from 2006–09.
+
+Public NCEI collections with attribution. Point Sur lacks a separate
+bucket licence per the source ledger. No redistribution of input
+tables, audio or coordinates. All waves overlap T-3412 exactly.
+[T-3794](theories/failed/moving-bottom.md) reuses timings, geometry
+and lag estimates to check a moving-source alternative.
 
 ## S3549A Figshare inventory
 

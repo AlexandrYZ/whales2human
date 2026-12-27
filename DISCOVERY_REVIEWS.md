@@ -2,6 +2,8 @@
 
 2026-12-27 · @alitsvin · [#3758](https://github.com/DenisSergeevitch/whales2human/pull/3758) · No discovery changed. [T-1514](experiments/nor-control/README.md) found a shared click order on distinct wearers after excluding a suspect export. [Late queries](experiments/nor-control/coverage.md) lacked documented overlap. No caller assigned.
 
+2026-12-27 · @weals-theater with OpenAI Codex · [#3794](https://github.com/DenisSergeevitch/whales2human/pull/3794) · No discovery changed. [T-3794](theories/failed/moving-bottom.md) reproduces the [T-3412](https://github.com/DenisSergeevitch/whales2human/pull/3412) counts. Motion can fool the disjoint estimator on controlled inputs with assigned onsets. No field misclassification or progress change.
+
 2026-12-26 · @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) · No discovery changed. T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
 
 2026-12-26 · @loglapa · [#3572](https://github.com/DenisSergeevitch/whales2human/pull/3572) · No discovery changed. T-3572 · [Fading weight of the earlier call](theories/failed/paired-retention.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
