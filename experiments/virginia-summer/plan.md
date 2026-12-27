@@ -103,3 +103,29 @@ What each answer will mean:
 4. Another program, written from this text, counts again.
 
 A change after step 1 is written below with its date and reason. A rule changed after step 3 changes no verdict.
+
+## Amendment 1, 27 December 2026, after the gate, before any sound of the sets night, day and june was opened
+
+Another agent wrote a second program from the text above alone. In the 820 pieces of the gate both programs find no row of 12, and the lengths of the longest rows differ by 2 at most. It also showed where the text says too little or is wrong. **The rule and `summer.py` stay as they were published.** What we add here can only turn a "no" into no verdict.
+
+**Left out of the text**, as it stands in `summer.py`:
+
+- Step 4 takes the autocorrelation of the *filtered* sound, with its sign and on whole samples. Without the filter the rule finds nothing.
+- Step 5 looks for the longest of all possible rows. Where a pulse is missing, half of the distance is the step. "The loudest" are those highest over the background.
+- Shares and counts of a night use its usable pieces only.
+- A planted beat is a knock of 1.8 kHz that falls to 1/e in 0.6 ms to either side. Its loudness is the top of the smoothed envelope against the background of that second. Every kind of caller goes into every piece, one at a time. Scatter is a standard deviation, that of 4% belongs to the steps.
+
+**The pitch of the planted beat decides the gate, and the text did not name it.** The second program first took 2.4 kHz, the middle of the filter. In opened day recordings it then found 31% of the callers with 60 clicks at 18 dB, against 86% with 1.9 kHz. T-3654 had published 1.9 kHz for the double click, and 1.8 kHz was in the public program before the gate. Still, a gate must not hang on our picture of a click. So we settle it with real ones:
+
+- **Real clicks.** From every train that is double by the rule of T-3654 (`virginia-measured.csv`, `listed-measured.csv` and `fresh-measured.csv`, slow roles, each train once) we take its listed clicks on hydrophone 1, brought to 8 kHz and filtered as in step 1. A click is cut from 10 ms before to 15 ms after the top of the smoothed envelope, looked for within 6 ms of the listed time, with edges of 2 ms smoothed. Only clicks at least 25 dB over their background are used, and only trains with 10 of them or more.
+- **Planted** into every usable gate piece without a row, at both recorders: 60 clicks of one train, train and clicks drawn at random, pace, scatter and levels as before.
+- **Rule: if at a recorder fewer than 80% of these callers are found at 18 dB, a "no" there becomes no verdict.** A "yes" does not hang on it. The old gate stays beside it.
+
+**Wrong in the text:**
+
+- The nights hold 25 to 30 pieces, not 24, so a night needs 5 with a row, not 4. The program had this right. A caller with a row in 20% of the pieces makes a night count in some 60% of cases, not 74%. With 30% it is some 93%, with 10% some 12%.
+- "A 'no' means that the calling ended in June" says too much. A "no" means that the double click sounds on fewer than half of the nights. Calls on every night of July and on none of August would be "between". So the result is also told by month.
+- The table of the opened recordings leaves out 63 of the 598, slow trains that are not double by T-3654 or twilight. 42 of them have a row. And "nothing by day" holds for days without a slow train in the tables. Of all 117 opened day recordings of Virginia Canyons 16 have a row, so some callers go on after sunrise.
+- "The steady row does the work" is true only where double pulses are few. With some 200 or more in a piece a row of 12 comes by itself, whatever their pace. Then it is their number that speaks. No gate piece holds more than 75.
+
+**Told beside the verdict because of this:** the number of double pulses in the pieces with a row, and how many of these pieces keep a row if every double pulse is moved by a random time of up to 2 s to either side. Only where rows get lost by that do they say anything about the pace.
