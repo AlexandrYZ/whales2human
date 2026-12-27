@@ -116,7 +116,10 @@ def count(edges,ref,t,second):
 def explain(days):
     print("Clock four: inter-row separations in ms, by date (first A/B, fourth A/B)")
     for name,ref,edges,times in days:
-        at = lambda k: {i:marks[k] for i,marks in times.items()}
+        shift = {}
+        def at(k):
+            return {i:marks[k] for i,marks in times.items()}
+        assert all(v%(UNIT//10000)==0 for v in at(0).values())
         before = grid(edges,at(0))[1] & ref
         after = grid(edges,at(3))[1] & ref
         lost,conflicts = before-after,set()
@@ -131,9 +134,28 @@ def explain(days):
                   "tie" if c*d==0 else "reversal" if c*d<0 else "fourth OK")
             if c*d<=0:
                 conflicts.update((e,f))
+                assert a>0 and b>0 and c>0 and d<0
+                shift[f[1]] = -2*d
+                assert shift[f[1]] <= UNIT//20000
+                def omissions(edge):
+                    u,v = edge
+                    offset = [x-y for x,y in zip(times[u],times[v])]
+                    return [j+1 for j in range(5) if
+                            max(skip := offset[:j]+offset[j+1:])-min(skip) <= UNIT//1000]
+                print("Omissions for each pair, B shift in microseconds:",
+                      omissions(e),omissions(f),shift[f[1]]*1e6/UNIT)
         alone = grid(set(passed),at(3))[1]
         print(name,"lost, gained, lost touching conflict, lost still required without rivals:",
               len(lost),len(after-before),len(lost & conflicts),len(lost & alone))
+        if shift:
+            adjusted = {i:v[3]+shift.get(i,0) for i,v in times.items()}
+            starts = at(0)
+            perturbed = {i:s+shift.get(i,0) for i,s in starts.items()}
+            assert all((x<y)==(perturbed[i]<perturbed[j])
+                       for i,x in starts.items() for j,y in starts.items())
+            changed = grid(edges,adjusted)[1] & ref
+            print(name,"adjusted compulsory count, equals first-clock set",
+                  len(changed),changed==before)
 
 
 def main(path):
