@@ -1,6 +1,6 @@
-# NEW · Two numbers for the ground at rocky islands: undecided whether they belong to the place, and a ship's sonar does not foretell how much comes back
+# T-3987 · Two numbers for the ground at rocky islands: undecided whether they belong to the place, and a ship's sonar does not foretell how much comes back
 
-27 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [PR to follow](https://github.com/DenisSergeevitch/whales2human/pulls/Tenischev) · [Plan](../../experiments/rocky-islands/plan.md) · [Details](../../experiments/rocky-islands/details.md) · [Replay](../../experiments/README.md#two-numbers-for-the-ground-at-rocky-islands)
+27 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [#3987](https://github.com/DenisSergeevitch/whales2human/pull/3987) · [Plan](../../experiments/rocky-islands/plan.md) · [Details](../../experiments/rocky-islands/details.md) · [Replay](../../experiments/README.md#two-numbers-for-the-ground-at-rocky-islands)
 
 **Near the sea floor a microphone hears each click of a sperm whale twice: straight, and off the ground. @Tenischev wanted two numbers for this second sound: how much of the click comes back, and how much longer the ground makes it. In the Gulf of Mexico ([T-3821](../../discoveries/two-numbers.md)) both stay the same at one mooring, but we could not tell the ground from the recorder. Beside islands of the Pacific one can, because NOAA let down one hydrophone after the other at the same place. We measured 237 whales in 129 recordings from ten places. Two hydrophones at one place differ nearly as much as two at different places. By our plan the first question stays undecided, because only three places had enough hydrophones, not four. The second ends with "not shown": where a ship's sonar hears a stronger ground, not more of the click comes back.**
 
@@ -35,7 +35,7 @@
 
 Two hydrophones that lay at one place differ by 4.7 dB, two at different places by 5.7 dB. At Saipan four hydrophones followed one another within 50 m by NOAA's list, and they give -12, -14, -18 and -27 dB. It is not the hydrophone itself either: the four that were carried to another place differ from themselves by 5.9 dB there. **With the known recordings added there are 13 hydrophones at four places, and it is still no yes** (.29 and .039, counted afterwards).
 
-**The test was weak.** If places differ as much as they seemed to on known sound, our count finds it in 26 of 100 tries for the first number and in 34 of 100 for the second. So this does not show that all places are alike.
+**The test was weak.** If places differ as much as they seemed to on known sound, our count finds it in 26 of 100 tries for the first number and in 34 of 100 for the second. The second rule finds even a perfect agreement in 46 of 100 tries only. So this does not show that all places are alike, or that a ship's sonar is of no use.
 
 ## But each hydrophone keeps its numbers where it lies
 
