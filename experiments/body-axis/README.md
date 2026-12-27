@@ -16,6 +16,8 @@ The two objectives optimize yaw separately. These are geometric counts, not accu
 
 [Follow-up allowing both tracks to change](free.md). Pressure and timing exclude the example spacing for the proxy. The prescribed offsets also fail an independent acceleration test.
 
+[Allow any fixed body direction](rigid.md). A different direction passes the pressure screen. The motion conflict remains for exact sampled frames and is sensitive to small angular errors.
+
 ## Why failure is informative
 
 With nominal arrivals a and b in physical milliseconds, compare the distance from A(a) plus the prescribed vector to B(b) with 5 + 1.5(b−a) metres. Hold the vector at its nominal sensor sample. At sound speed 1500 m/s and receiver speed at most 5 m/s, travel time to A is at most 5/1495 seconds. Replacing the A range by five metres costs at most 5 × 5/1495 metres. Moving the source base from emission to nominal A arrival costs at most 5 × (5/1495 + 0.0005) metres. B contributes at most 0.0025 metres. The two half-millisecond timing tolerances contribute at most 1.5 metres together. The sum is below 1.54 metres. Allow 1.60 metres plus 0.005 metres for rounding yaw to the nearest 0.1° grid point (5 × π × 0.05/180 metres or less).
