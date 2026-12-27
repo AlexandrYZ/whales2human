@@ -1,12 +1,16 @@
 # Which came first, the eleventh click or the turn?
 
-T-3329 follow-up · @ormeilu with Codex · 27 December 2026 · [Plan](../../experiments/reversal-clock-plan.md) at `7c1c7ecd9d` · [Replay](../../experiments/README.md#t-3329-before-the-eleventh-click)
+T-3329 follow-up · [#3706](https://github.com/DenisSergeevitch/whales2human/pull/3706) · @ormeilu with Codex · 27 December 2026 · [Plan](../../experiments/reversal-clock-plan.md) at `7c1c7ecd9d` · [Replay](../../experiments/README.md#t-3329-before-the-eleventh-click)
 
 **In all five examples behind the apparent gain, B was already travelling
 the other way before the last click needed to measure A's rhythm.** That
 holds on the one clock setting where the warning helped. Keep those same
 trains and change the clocks, and only three of five keep that order
 throughout. We cannot place the sounds at B's ears.
+
+The main plan was committed locally before the replay. The first push
+and draft followed scoring and the independent checks, including the
+separately planned post hoc prefix analysis.
 
 ## The gap between a click and a forecast
 
@@ -16,6 +20,9 @@ the other way in the next 30 seconds. A shortening of the last five
 intervals on A compared with the preceding five raised the prediction
 by 15 percentage points. The parent checked B's last five seconds at
 the forecast tick. A's eleventh mark could be up to two seconds earlier.
+That mark completes the ten gaps needed to qualify the train. Only at
+the tick do we know that it is still the latest mark in the list and
+that B meets the movement and rhythm criteria.
 
 We took the last 10 Hz pressure sample **strictly before** that mark on
 the assumed common clock. Did B travel against its earlier direction in
