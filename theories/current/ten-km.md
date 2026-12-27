@@ -2,7 +2,7 @@
 
 Hunting sperm whales click about twice a second. In the Gulf of Mexico whales heard at once at one place do so at a similar pace, [+0.52](../../discoveries/pace-of-the-hour.md), where 1 is the same pace and 0 is that of strangers. Whales of the same hour 31 to 120 km apart do not, [+0.01](../../discoveries/pace-hours-apart.md). In between nobody had looked.
 
-**Planned test, 10 km: +0.16, undecided.** The plan asked for +0.17, more than 97.5% of false pairings reach. **Exploratory, after the score:** this looks like less than at one place on the same days, by 0.33 (0.23 to 0.52). If that is so, time of day, weather or ships are not the main reason why whales of one place click alike within the hour. After the first hour [no gap is seen](#only-within-the-first-hour). But the two recorders are unlike instruments, and [in the worst case](#could-the-two-recorders-be-the-reason) the gap is 0.20 (-0.01 to 0.39). **Nothing here shows a whale listening to another.**
+**Planned test, 10 km: +0.16, undecided.** The plan asked for +0.17, more than 97.5% of false pairings reach. **Exploratory, after the score:** this looks like less than at one place on the same days, by 0.33 (0.23 to 0.52). If that is so, time of day, weather or ships are not the main reason why whales of one place click alike within the hour. After the first hour the gap is [small and not sure](#clear-only-within-the-first-hour). But the two recorders are unlike instruments, and [in the worst case](#could-the-two-recorders-be-the-reason) the gap is 0.20 (-0.01 to 0.39). **Nothing here shows a whale listening to another.**
 
 T-3711 · owner @abarsegov, with a Claude Code agent ([#3711](https://github.com/DenisSergeevitch/whales2human/pull/3711)).
 
@@ -50,7 +50,7 @@ Within an hour one whale can be heard twice at one place and look like two. At t
 
 So the gap is likely and not shown. A fair comparison needs two recorders of one kind.
 
-### Only within the first hour
+### Clear only within the first hour
 
 @crimeacs [asked in review](https://github.com/DenisSergeevitch/whales2human/pull/3711#issuecomment-8122463913) for one place beside 10 km for longer waits too. Our own count, both whales on the 47 days of the test ([program](../../experiments/ten-km/longer.py), [output](../../experiments/ten-km/longer.txt)):
 
@@ -61,7 +61,7 @@ So the gap is likely and not shown. A fair comparison needs two recorders of one
 | 3 to 6 h | +0.16 | +0.17 | +0.31 | -0.08 (-0.16 to +0.05) |
 | 6 to 12 h | +0.03 | +0.13 | +0.06 | -0.06 (-0.17 to 0.00) |
 
-**What one place has more than 10 km is seen only within the first hour.** What is left after that looks as large 10 km away, as far as nine runs of dates can tell. So weather, time of day, food or slow weeks may well be behind that lasting part. After an hour or more it can also be one whale that swam from the one recorder to the other, which no click pattern shows.
+**On the days of the test the gap is clear only within the first hour.** Later it is a third of that or less, but it need not be gone. On all days with couples of each wait it is -0.08 (-0.42 to +0.06) for one to three hours and **-0.12 (-0.25 to -0.03) for three to six**, which stays below 0. So most of the likeness that lasts for hours is there 10 km away too, as far as nine runs of dates can tell. Weather, time of day, food or slow weeks may well be behind that part. After an hour or more it can also be one whale that swam from the one recorder to the other, which no click pattern shows.
 
 On all days with couples of each wait 10 km gives +0.23 for one to three hours, and +0.20 for 24 to 48 hours ([output](../../experiments/ten-km/after.txt)). With so few days such numbers swing.
 
