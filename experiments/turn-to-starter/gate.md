@@ -59,3 +59,17 @@ The program is [`gate.py`](gate.py) with [`train.py`](train.py). It ran on the o
 
 **What the odd weeks say.** A 85%, B 8%. A faint train lies before 56% of the beginnings, in turned directions in 11% or less. N (1 − d)² is 609 and N (1 − d) is 879, and 910 are needed. **So I expect C to fail** and no test of turning to follow.
 The even weeks are opened all the same, once, for the verdict and for the share of beginnings that are none. That share was seen on the odd weeks first, so the even ones are its test: **I expect between 45 and 65%.**
+
+## Added while the even weeks were being computed and before their output was read
+
+The gate does not change. This is a question of use: which beginnings of the tables can be taken as they are, without the sound? Looked for in the odd weeks only:
+
+| Beginnings of the odd weeks | How many | A faint train before |
+| --- | --- | --- |
+| all | 431 | 56% |
+| 18 dB or louder | 94 | 36% |
+| no click at all within 6 degrees in the 60 s before | 227 | 43% |
+| both | 58 | 22% |
+
+**One rule to be tested on the even weeks:** both conditions together. I expect a faint train before fewer than 35% of these beginnings, and a share at least 15 points lower than among the other beginnings.
+In turned directions 11% are found, so 22% is not yet 22% false. Conditions looked at and not chosen: 20 and 22 dB, no click in 120 s, exactly 1, 2 or 3 clicks, the distance to the nearest followed whale.
