@@ -4,8 +4,10 @@
     python3 read_islands.py hours.csv SETS [PROCESSES]        -> SETS/<recording>.pkl and .json; what is there already is not read again
     KEEP_CLICKS=1 python3 read_islands.py ...                 keeps the clicks as well (.npz, about 50 MB each), for laid_in_here.py
 
-One thing differs. A recording is 30 pieces of 75 s put together, and most of these recorders rested between some of them. The sound shows no gap. Only the head of the file knows when each piece began (../deep-callers/rests.py).
-Here no sound is read across a rest, and every time is the true time since the start of the recording. So a whale is not followed across a rest as if there were none.
+Two things differ.
+1. A recording is 30 pieces of 75 s put together, and most of these recorders rested between some of them. The sound shows no gap. Only the head of the file knows when each piece began (../deep-callers/rests.py).
+   Here no sound is read across a rest, and every time is the true time since the start of the recording. So a whale is not followed across a rest as if there were none.
+2. A whale needs three minutes, not five. The minutes lie half over each other, so that is two minutes of its clicks and not three. Set before the count, see the last note in plan.md and short_whales.py. Longer whales stay the same.
 """
 import calendar, csv, json, os, pathlib, pickle, sys, tempfile, time, traceback
 from multiprocessing import get_context
@@ -16,6 +18,8 @@ from keep_clicks import PIECE, pack
 from pairs import axis
 from way import whale as follow
 from whales import chains, minutes
+
+LEAST = 3          # minutes of a whale
 
 
 def pieces(name):
@@ -53,7 +57,7 @@ def one(j):
         note.update(seconds=round(n, 2), rests=rests, clicks=len(at), loudest=round(float(top.max()), 4) if len(top) else 0., full=int((top >= rh.FULL).sum()))
         with tempfile.TemporaryDirectory(dir=out) as d: kept = pathlib.Path(d) / (stem + ".npz"); np.savez(kept, n=len(R), **{f"{q}{i}": v for i, x in enumerate(R) for q, v in x.items()}); del R; X, rate = minutes(kept); os.environ.get("KEEP_CLICKS") and kept.rename(out / kept.name)
         D = axis(rate)[2]; place, depth = region.place(stem + ".npz"), region.depth(stem + ".npz"); W = []
-        for i, c in enumerate(chains(X)): M = [rh.one_minute(X[q], rate, at, top) for q in c]; W.append(dict(follow(M, depth, region.mic(place), D), place=place, file=stem, whale=i, rate=rate, M=M))
+        for i, c in enumerate(chains(X, least=LEAST)): M = [rh.one_minute(X[q], rate, at, top) for q in c]; W.append(dict(follow(M, depth, region.mic(place), D), place=place, file=stem, whale=i, rate=rate, M=M))
         pickle.dump(W, open(out / (stem + ".pkl"), "wb")); note.update(minutes=len(X), whales=len(W), followed=sum(q["score"] >= 2 and q["tries"] < 3 for q in W))
     except Exception as e: note.update(error=repr(e)[:300]); traceback.print_exc()
     (out / (stem + ".json")).write_text(json.dumps(note)); return note | dict(took=round(time.time() - t))

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Beside the two rules of plan.md, all without a vote.
 
-    python3 beside_rules.py counted.csv known_counted.csv [sonar.csv] > beside_rules.txt
+    python3 beside_rules.py counted.csv known_three.csv [sonar.csv] > beside_rules.txt
 """
 import csv, itertools, sys
 from collections import Counter, defaultdict

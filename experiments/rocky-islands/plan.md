@@ -31,6 +31,8 @@ With the programs of T-3821, unchanged ([two_numbers.py](../two-numbers/two_numb
 - **The depth of the water** has a part only in one rule: no whale swims faster than 4 m/s. NOAA's list is off by 230 to 480 m at three recorders, and by more than 100 m at three others. So we took the depth and the slope from soundings of ships within 250 m of the spot (where the ground lies, not how it answers). The known whales came out the same with both.
 - **What stays with the whale** is taken off as in T-3821, with a table from the known whales of these recorders ([leftover.csv](leftover.csv)).
 
+- **A whale needs three minutes in a row, not five** *([changed before the count](#note-two-minutes-of-a-whale-are-enough))*.
+
 **Which whales count** ([who_counts.py](who_counts.py)). The choice is sharper than in T-3821, because we know its traps now:
 
 | Limit | Why |
@@ -144,7 +146,7 @@ Tried on made-up files over eight places, with Lambert's law left in and taken o
 
 About 24 hydrophones and 8 sites should have enough recordings. For the stretch no yes is to be expected, because on known sound the places do not differ in it. **So a "not shown" does not say that all places are alike, and rule 2 cannot say that the sonar is useless.** The scatter itself is known from 48 whales only.
 
-**When to stop.** Every recording of the list is read once, all of it, and counted once. A file that cannot be read after three tries is named and left out, and so is a sonar file that is no longer there or holds no strength. No recording and no sonar file is added *([recordings were added before the count](#note-a-second-list-of-recordings-by-the-whales-own-echo))*. If a program fails and has to be mended, the page says what was changed and when. All whales and all numbers go on the page or beside it, whatever they say.
+**When to stop.** Every recording of the list is read once, all of it, and counted once *([486 were read a second time, before the count](#note-two-minutes-of-a-whale-are-enough))*. A file that cannot be read after three tries is named and left out, and so is a sonar file that is no longer there or holds no strength. No recording and no sonar file is added *([recordings were added before the count](#note-a-second-list-of-recordings-by-the-whales-own-echo))*. If a program fails and has to be mended, the page says what was changed and when. All whales and all numbers go on the page or beside it, whatever they say.
 
 ## Commands
 
@@ -211,7 +213,7 @@ Of the 102 known recordings this rule takes 53. The program follows a line in 35
 
 **What it gives: 170 recordings, 51 GB, from 28 recorders with 22 hydrophones at 9 places** ([second_hours.csv](second_hours.csv), [second_hours.txt](second_hours.txt)). Saipan 41, Kona 37, Pearl and Hermes B north 24 and south 12, Howland 20, Wake east 18 and west 4, Kauai 9, Pearl and Hermes A 5. Samoa has none, because T-2639 did not read it that way.
 
-**How the two lists are counted.** The second list is read by the same program, once, all of it. Then both are counted as one, with the same limits, rules and judge, and in the same order of work. 82 of the 170 lie less than a day from a recording of the first list by the same hydrophone. If both hold a whale that counts, the one of the second list is left out (`second_look.py join`). **The first list alone is counted beside it, and the page says where the two differ.** There is no third list.
+**How the two lists are counted.** The second list is read by the same program, once, all of it *([later both were read again](#note-two-minutes-of-a-whale-are-enough))*. Then both are counted as one, with the same limits, rules and judge, and in the same order of work. 82 of the 170 lie less than a day from a recording of the first list by the same hydrophone. If both hold a whale that counts, the one of the second list is left out (`second_look.py join`). **The first list alone is counted beside it, and the page says where the two differ.** There is no third list.
 
 **Also added, all without a vote:**
 
@@ -250,3 +252,38 @@ Nothing else is changed in rule 2.
 - **[beside_rules.py](beside_rules.py) takes two more things out in part 6:** the delay of the whale's own second pulse, which grows with its size, and the delay of its echo off the sea surface, which grows with its depth. If bigger or deeper whales visited some places more often, the numbers could differ for that reason. No vote.
 - [read_islands.py](read_islands.py) can keep the sound around each click, for [laid_in_here.py](laid_in_here.py). Tried on two known recordings, all else that it writes stays the same.
 - [judge.csv](judge.csv) says for every sonar file how many beams hold a depth and how many a strength, as the archive counts them.
+
+## Note: two minutes of a whale are enough
+
+27 December 2026, 11:52 UTC, before the count. Both lists had been read, 943 recordings, every checksum as the archive gives it. **This changes the reader: a whale now needs three minutes in a row instead of five.** The minutes lie half over each other, so that is two minutes of its clicks instead of three. Recordings, limits, rules and judge stay as they are.
+
+**Where the five came from.** They stand in a program of T-2959 ([whales.py](../seabed-copy/whales.py), "least minutes of a whale"). Nobody had tested them, and this plan did not even name them.
+
+**What we knew when we changed it.** We ran [who_counts.py](who_counts.py) over both lists and printed how many whales count, at which hydrophone, and why the others do not. The same program writes the strength and the shape of the echoes into a table. We did not look into it. No sonar file was opened. 131 whales count, in 82 recordings, and both rules would have ended as "undecided":
+
+| | needed | with five minutes |
+| --- | --- | --- |
+| Rule 1: hydrophones with three recordings or more, at places with two or more of them | 10 at 4 places | 10 at 3 places |
+| Rule 2: sites with five recordings or more | 6 | 4: Pearl and Hermes B 45, Saipan 15, Pearl and Hermes A 7, Kona 6. Too few: Kauai 4, Wake 4, Samoa 1, Howland 0 |
+
+**The test, on known sound only** ([short_whales.py](short_whales.py)):
+
+1. **The Gulf, T-3821** ([short_gulf.txt](short_gulf.txt)). We cut the longer whales into stretches and followed each stretch anew, as if nothing else of the whale were known. If it passes, its numbers stand beside those of the rest of the same whale, minutes that share no sound with it. A stretch of three passes less often, for the echo must show in every minute. When it passes, it tells the same.
+
+| Minutes in a row | Stretches of whales with a way: pass | Stretches of whales without a way: pass | What comes back: size of the difference, middle | The stretch |
+| ---: | ---: | ---: | ---: | ---: |
+| 3 | 347 of 1,076 | 8 of 175 | 1.6 dB (86 stretches) | .11 |
+| 4 | 442 of 664 | 10 of 90 | 1.4 dB (95) | .11 |
+| 5 | 347 of 418 | 20 of 50 | 1.4 dB (67) | .10 |
+
+2. **The 102 known recordings of the islands, read again** ([known_three.csv](known_three.csv), [short_places.txt](short_places.txt)). 109 whales count instead of 50, in 44 recordings instead of 27. Where a recording holds both, the 33 short ones lie closer to the longer ones (middle size of the difference 2.8 dB) than these lie to each other (38 whales, 4.6 dB). All 56 longer whales come out as before. With the short stretches of the known island whales alone ([short_islands.txt](short_islands.txt)) there are too few to say more.
+
+**What to keep in mind.** A short whale passes only if its echo shows in every minute, so weak echoes are lost more often. The short ones are 3.3 dB stronger than the longer whales of other recordings at their place. This should draw places with weak and strong echoes together, not apart. Short whales also fall out more often as "like a ship" (13 of 76, longer ones 3 of 56), because the echo off the surface moves less in two minutes.
+
+**How it is counted.** The 486 recordings with three such minutes or more are read again, whole. The other 457 cannot hold a whale of three minutes and are taken over as they are. **The count with five minutes stands beside it on the page, with its own tables, and so does the first list alone.** The known whales in [beside_rules.py](beside_rules.py) are those of known_three.csv, read in the same way. The reader and the limits are not changed again.
+
+    python3 short_whales.py gulf GULF_SETS/*.pkl > short_gulf.txt
+    python3 short_whales.py islands KNOWN_SETS/*.pkl > short_islands.txt
+    python3 read_islands.py known.csv KNOWN_THREE 4
+    python3 short_whales.py places known_three.csv KNOWN_THREE/*.pkl > short_places.txt
+    python3 beside_rules.py counted.csv known_three.csv sonar.csv > beside_rules.txt
