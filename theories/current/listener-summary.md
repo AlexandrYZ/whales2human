@@ -26,6 +26,7 @@
 | | come nearer? | Not shown, one day. Closing in faster by more than about 0.09 m/s is excluded | [T-1710](../failed/come-closer.md) |
 | **clicks on the hunt** | follow its pace? | Not shown. At most about 5% of the change | [T-1171](side-by-side.md) |
 | | change its pace by more, in either direction, next minute? | None of three cues cut squared error by 5% across two Atlantic sites. Later cues did better in two of three comparisons on 497 cases. | [T-3091](../failed/pace-change-warning.md) |
+| | end its own hunt within ten minutes when the other speeds up? | The speedup saved 0.84% of the error against a 3% target at 708 forecast moments. The target tag's own history beat both models that used the two tags' histories. Only listed clicks were tested. | [T-3348](../failed/paired-hunt-pace.md) |
 | | turn with it? | No sign. Copying half of its turning or more is excluded, nearly all from one site | [T-2229](unseen-turns.md) |
 | | reduce tail strokes after clicks listed on both tags? | Open. On one Norwegian pair, strokes fell by 1.75 versus 2.25 at other breaks matched on search activity. None of 26 trains also had a close movement match under those rules. | [T-2612](../failed/shared-effort.md), [#2885](https://github.com/DenisSergeevitch/whales2human/pull/2885), [T-3252](../failed/search-before-strokes.md) |
 | **starts or stops clicking** | start or stop within a minute? | No sign. A habit above 3 in 100 is excluded, near companions not covered | [T-2069](../failed/start-stop.md) |
@@ -39,6 +40,8 @@
 ## What does recur: companions hunt at the same times
 
 Most near companions hunt in the same minutes (+.39, [T-1351](hunt-together.md)) and often begin together. In 14 of 38 such starts the second whale had left the surface before either of the two clicked ([T-1362](first-click-cue.md)). The other 24 pairings give [22 distinct later starts against 14.93 shifted](first-click-cue.md#counting-each-possible-follower-once), an unresolved excess. Whales of one place and hour share [course, depth and pace](../../discoveries/shared-hour.md). So the others of an hour foretell a little of what one whale does, and no page shows that sound is the reason.
+
+**A limit on comparing strokes after shared hunting clicks.** On one Norwegian pair, drawing comparison trains from the presumed caller gave [9 of 26 close comparisons](caller-controls.md) against 12 required. The second tag recorded 2.22 fewer strokes after shared clicks against 1.11 fewer at comparable times. Accounting for the prior change left 0.33. Even freely choosing the comparison delay within three seconds could not add a tenth case. [Earlier stroke forecast](../failed/shared-effort.md) · [Search activity check](https://github.com/DenisSergeevitch/whales2human/pull/3252)
 
 On the reused T-2911 click records, the retrospective hunt-start flag gave 16 hits against 9.96 expected on 69 long-stay comparisons. Six hits remained, against 5.53 expected, when the recorded bout had to reach click 302 before the focal whale's next listed hunt click. Six of ten lost hits were within 3.5 seconds of the focal whale's first click, at which the focal whale was already about 210–410 m deep. Excluding the last minute in T-2911 left 9 hits against 8.4 expected. These timings give little support for advance warning of surface departure. [T-3103 availability audit](../failed/long-stay-cue-availability.md)
 
@@ -69,6 +72,15 @@ On 93 cases with both earlier and later matches, the other track helped estimate
 Of 318 pages picked by topic and title and read in full, 303 ask the question at least in part: 131 after buzzes, 108 after codas. **275 of the 303 (91%) use, at least in part, the Dominica tags of 2014 to 2016 or the Norwegian tags.** 56 name one and the same table, of four pairs tagged in 2019.
 
 **Most of the Norwegian pairs were not shown to be together.** Of nine only one, 241, has good evidence of having been close. Four were some 5 to 54 km apart at times, and for four nobody knows ([T-401](../failed/norway-pair-separation.md)). A miss on the other eight says little about listening. No page shows that a listener heard the sound. At best its own tag shows that the sound arrived.
+
+**Which tag starts a feeding buzz?** The [Norwegian chart repair](../../experiments/buzz-marks/README.md)
+changes at least one tag's latest cue or target in 116 of the 1,121
+paired windows in [T-1286](../failed/buzz-side.md). Including earlier
+history brings the count to 130.
+[Archived events](buzz-key.md) support all 257 repaired minutes. That
+still leaves the choice between responding to a partner's buzz and
+discounting one's own. Score a named recipient's absolute chance of
+starting, including windows when both or neither start.
 
 **Was the plan there first?** *Added 25 December 2026 in [#2810](https://github.com/DenisSergeevitch/whales2human/pull/2810):* git shows it before the first outcome file on 281 of the 303 pages, open and retired alike. Half of these plans are less than 8 minutes older, so this shows order and not that nobody had looked. Three pages say themselves that the public plan came after the score ([T-2810](../../experiments/plan-order/README.md)).
 
