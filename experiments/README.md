@@ -1245,6 +1245,20 @@ Expect `P1 | tags=67 dives=693 | b_tag=-0.0102 (33/67) p_tag=0.7611 p_sh=0.8044 
 
 [T-3211 · Past buzz adjacency and next marked minutes](../theories/failed/norwegian-buzz-adjacency.md) · [Frozen plan](recheck-norwegian-buzz-clustering-at-fixed-count-and-recency/plan.md) · [Scorer](recheck-norwegian-buzz-clustering-at-fixed-count-and-recency/score.py) · [Independent check](recheck-norwegian-buzz-clustering-at-fixed-count-and-recency/check.py). Pinned S23 input. Expect 660 windows in seven groups and MAE 0.613034 vs 0.617446.
 
+## Ascent vs. descent transit click-to-click timing jitter (`S429C`)
+
+[T-2972 result](../theories/current/s429c-ascent-descent-click-jitter.md) · [Frozen plan](s429c-ascent-descent-click-jitter/plan.md)
+
+Place pinned `S429C` `clall.txt` and `ListOfTagsUsed.txt` in external directory `D` (SHA-256 verified at runtime). Seed `20261224`.
+
+```sh
+python3 -I experiments/s429c-ascent-descent-click-jitter/score.py --self-test
+python3 -I experiments/s429c-ascent-descent-click-jitter/score.py --data-dir "$D" --json-out "$D/t2972.json"
+python3 -I experiments/s429c-ascent-descent-click-jitter/check.py --data-dir "$D" --score-json "$D/t2972.json"
+```
+
+Expect `P1 | tags=107 dives=602 | d_tag=+0.1014 (69/107) p_tag=0.0045` (`6/7` regions), `G1 +0.1372 (p=0.0006)`, `G2 MAD +0.3416 (95/107, p=0.0001)`, `G3 +0.1531`, `VERDICT: TRANSIT_JITTER_ASYMMETRIC`, and `check.py PASSED (max abs diff = 2.776e-17 < 1e-9)`.
+
 ## Time to the top metre
 
 [T01 · Result](../theories/failed/ascent-clock.md) · [Plan](ascent-clock/plan.md)
