@@ -61187,9 +61187,11 @@ python -I -B experiments/recheck-descent-pause-resumption/check.py /path/to/reta
 
 ## T-3294 Can a turning recorder make whales share a course
 
-[Page](../theories/failed/recorder-turns.md) · [plan](recorder-turns/plan.md) · [program](recorder-turns/turns.py) · [after the score](recorder-turns/after.py)
+[Page](../theories/failed/recorder-turns.md) · [plan](recorder-turns/plan.md) · [program](recorder-turns/turns.py) · [after the score](recorder-turns/after.py) · [the turn counted once](recorder-turns/once.py)
 
-The tables of ships belong to [#3158](https://github.com/DenisSergeevitch/whales2human/pull/3158), which is not merged yet. The first commands fetch them at the commit that we used, 1.2 MB into the new folder `$D`. No sound is needed. Python 3.9 or later with numpy and scipy. Together the programs take a quarter of an hour.
+**`turns.py whales` and `after.py` count a turn twice,** so their shares are too small. Take those of `once.py` ([why](../theories/failed/recorder-turns.md)). We keep the old programs and outputs as they were published.
+
+The tables of ships belong to [#3158](https://github.com/DenisSergeevitch/whales2human/pull/3158). The first commands fetch them at the commit that we used, 1.2 MB into the new folder `$D`. No sound is needed. Python 3.9 or later with numpy and scipy. Together the programs take a quarter of an hour.
 
 ```sh
 python3 -m pip install numpy scipy
@@ -61202,11 +61204,13 @@ python3 turns.py whales 2000 --ships "$D"     # a minute, whales.txt
 python3 after.py look --ships "$D"            # two minutes, after.txt
 python3 after.py planted --ships "$D"         # two and a half minutes, four processes, after-planted.txt
 python3 after.py recorder --ships "$D"        # four minutes, after-recorder.txt
+python3 once.py seasons --ships "$D"          # a minute and a half, once.txt
+python3 once.py made-up                       # a minute and a half, once-made-up.txt
 ```
 
 Their SHA-256 begin with `afeac54c07fe4e68`, `a14f05c1e1d9232e` and `5c5d41b30872180a`.
 
-Expect `45 usable stretches, root mean square 1.00` for Hatteras, and `as high as the whales in 488 of 2000` for the ships' drift in its season 2018-2019. No manual step.
+Expect `45 usable stretches, root mean square 1.00` for Hatteras, and `as high as the whales in 488 of 2000` for the ships' drift in its season 2018-2019. From `once.py seasons` expect `97.6% counted once` there and `75.8% counted once` for `far-development vac`, both with the ships by the plan. It lets a turn run on through gaps in a track, which `turns.py` did not. That moves a share by up to three points. No manual step.
 
 ## First buzz
 
