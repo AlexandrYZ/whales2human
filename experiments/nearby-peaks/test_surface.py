@@ -8,7 +8,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from reflection import capacity, image, position, separation
-from surface import case, excluded, first_gap, partners, unit, witness
+from surface import case, excluded, first_gap, partners, shortage, unit, witness
 
 
 def brute(bins, pairs, first=False):
@@ -62,6 +62,8 @@ class Returns(unittest.TestCase):
         # One outside partner is needed for the triple. The closest is 400 away.
         limit, (cost, _, _) = first_gap(bins, ticks, 1)
         self.assertEqual((limit, cost), (400, 3))
+        self.assertEqual(shortage(bins[12], ticks, 399), (3, []))
+        self.assertIsNone(shortage(bins[12], ticks, 400))
         ticks[-1] -= 1
         self.assertEqual(first_gap(bins, ticks, 1)[0], 399)
 

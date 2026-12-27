@@ -35,11 +35,24 @@ gap used by any successful set of disjoint pairs.
 | 12 August 2024, 13:01:24 UTC, −179° | 29,420 samples | 1,838.75 | 338.56 |
 
 [The calculation](surface.txt) gives the pairs at each minimum.
-One sample less fails. In August, the three peaks at 160–165 s
-have no fourth neighbour within 25 ms. One pair leaves two peaks
-and the bin stays active. Both active after bins must go dark.
-The [loudest rule](../../theories/current/nearby-peaks.md#one-direction-two-outcomes)
-can reuse the middle peak.
+Here is a short check that **one sample less fails**. To switch
+off a bin, at most one of its scored rows can remain. Take any m
+of its rows. At least m−1 need partners and at most one of those
+partners can be among the scored rows in that bin. So at least
+m−2 distinct other peaks must be within reach. Include every
+released neighbour, even one excluded from the score.
+
+| Case and maximum gap | Bin start | Rows checked in time order | Other peaks needed | Available |
+| --- | ---: | --- | ---: | ---: |
+| July, 11,691 samples | 165 s | first 4 of 9 | 2 | 1 |
+| July, 11,691 samples | 170 s | all 10 | 8 | 7 |
+| August, 29,419 samples | 160 s | all 3 | 1 | 0 |
+
+In July at least two after bins must therefore remain active,
+matching the two before. In August at least one must remain active,
+matching the one before. Deleting before peaks can only make a
+fall harder. The [loudest rule](../../theories/current/nearby-peaks.md#one-direction-two-outcomes)
+can reuse the middle peak in the August triple.
 
 For straight paths and a plane surface, reflect the receiver. The
 distance between the receiver and its image is twice its depth H.

@@ -76,10 +76,13 @@ Then links starting in the after minute from this centre, forward screen at 2 de
 20240812T130124Z 16095 -179 link 3494045 3494361 excluded
 Grid time-only stress: rule, case, old and new D, reselection, tick pairs
 first_gap 11692 samples 730.75 ms, bound_ms 345.44828 20220716T110110Z 14127 134 1 -1 centre_kept True dropped:retained 2652726:2652888 2662266:2671764 2671928:2683620 2681331:2684997 2681496:2684670 2690919:2684165 2691084:2683891 2704010:2704455 2805280:2793741
+blocked at 11691 ticks, bin 165 s, first 4 need 2 outside, have [2652888]
+blocked at 11691 ticks, bin 170 s, first 10 need 8 outside, have [2752114, 2762110, 2771087, 2780840, 2793382, 2793741, 2801380]
 all_times 20240612T210124Z 34352 168 -1 1 centre_kept True dropped:retained 4925302:4925430 4954323:4954145 5471542:5471714
 required edge 4925302 4925430 angles, ceiling, partner to caller (deg) 120.86310 122.93250 7.79593 14.14179
 required edge 5471542 5471714 angles, ceiling, partner to caller (deg) 0.30564 0.34767 8.84036 134.86777
 first_gap 29420 samples 1838.75 ms, bound_ms 338.55172 20240812T130124Z 16095 -179 1 -1 centre_kept True dropped:retained 2619865:2620081 2620373:2649793 3494045:3467685
+blocked at 29419 ticks, bin 160 s, first 3 need 1 outside, have []
 Order test: data error weeks links forward_excluded reverse_excluded difference_pp low high
 all 0 54 45278 41366 42173 +1.7823 +0.8856 +2.8115
 all 1 54 45278 25236 27623 +5.2719 +3.0361 +8.0170

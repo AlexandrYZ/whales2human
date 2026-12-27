@@ -179,6 +179,15 @@ def first_gap(bins, ticks, d):
     return hi, win
 
 
+def shortage(js, ticks, gap):
+    """A prefix of m scored rows needs at least m-2 partners outside this scored bin."""
+    for m in range(len(js), 2, -1):
+        external = sorted(t for j, t in ticks.items() if j not in js
+                          and any(abs(t-ticks[i]) <= gap for i in js[:m]))
+        if len(external) < m-2:
+            return m, external
+
+
 def timed_witness(f, key, k, ticks, win):
     cost, gone, matched = win
     assert len({i for pair in matched for i in pair}) == 2*cost
@@ -272,13 +281,22 @@ def examine(f, folder, orders, i, j, totals, details, geo_lines, stress):
                     max_delay = 2000*(frames(f)[0]+5)/1450 + 2
                     stress.append(("first_gap", limit, "samples", limit/16, "ms, bound_ms",
                                    f"{max_delay:.5f}", *timed_witness(f, key, k, ticks, solution)))
+                    blocked = 0
                     for b, js in enumerate(bins):
                         if len(js) >= 2 and b >= 12:
+                            proof = shortage(js, ticks, limit-1)
+                            if proof:
+                                m, outside = proof
+                                stress.append(("blocked at", limit-1, "ticks, bin", int(grid[k, b]),
+                                               "s, first", m, "need", m-2, "outside, have", outside))
+                                blocked += 1
                             neighbours = sorted({q for p in js for q in all_times[p]}
                                                 .difference(js))
                             geo_lines.append((*key, int(grid[k, b]), len(js),
                                               [ticks[q] for q in js],
                                               sorted(ticks[q] for q in neighbours)))
+                    # More after bins remain active than a strict reversal would permit.
+                    assert blocked >= sum(len(js) >= 2 for js in bins[:12])
                     geo_lines.extend((*key, "link", int(f.tick[p]), int(f.tick[q]),
                                       "excluded" if bad else "open")
                                      for (p, q), bad in zip(pairs, orders[2, "forward"])
