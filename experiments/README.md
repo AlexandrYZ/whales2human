@@ -63977,6 +63977,17 @@ python -I -X utf8 experiments/recheck-cross-wearer-buzz-peak-rate/check.py INPUT
 
 The score prints group, direction and matched-panel losses, plus exclusions and sensitivity results. The optional private file includes every candidate and its rejected or scored status, exact mark assignments and forecast losses. It can reproduce the miss list by filtering scored rows where actual cue loss exceeds joint-history loss. The verifier reconstructs the 1,282 candidate rows, 368 predictions and 403 losses and checks the case file when supplied. Both commands print the same `training_split` and `post_hoc_clock_coverage` records. Each held deployment has zero rows in either forecast fit and in the donor fit. After both clock screens, expect 92 full-panel targets, 28 phase-local targets and seven future targets. The [result](../theories/current/cross-wearer-buzz-peak-rate.md#post-hoc-clock-coverage-audit) gives the separate denominators before and after the screens.
 
+## T-3242 · Blue whale feeding state after audit marks
+
+[Result](../theories/current/blue-whale-audit-state.md) · [Frozen plan](recheck-blue-whale-audit-state/plan.md). Use Python 3.12+ with SciPy and the four SHA-256-pinned original MATs in the plan. Place the two PRH and two lunge files in one external input directory with their original names. The second argument is a file outside this repository. It receives all selected anchors, rejected audit marks, pair memberships and follow-up cases for independent verification.
+
+```sh
+python -I -X utf8 experiments/recheck-blue-whale-audit-state/score.py INPUT_DIR PRIVATE_CASES_PATH
+python -I -X utf8 experiments/recheck-blue-whale-audit-state/check.py INPUT_DIR PRIVATE_CASES_PATH
+```
+
+In the primary TDR14 output, `audit_supply` lists remaining counts by code from 1,973 Call, 29 Interesting and 42 Possible Call marks through 6, 2 and 0 eligible anchors. None shares a phase with an eligible anchor of the comparison code. Expect 0 covered acoustic pairs against the frozen minimum of 8. The 322 movement-only pairs have 13 ascent and 14 level sustained exits. The independent reconstruction checks 35,296 scalar case fields. No manual scoring.
+
 ## Training-date agreement
 
 [Results](../theories/failed/paired-transfer.md) · [Plan](paired-transfer-plan.md) · [Ten tables](paired-transfer-results/)
