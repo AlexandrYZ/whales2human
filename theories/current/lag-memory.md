@@ -36,7 +36,7 @@ give the smallest gain after omitting any single date.
 | Rival | Forward | Reverse | Min forward | Min reverse |
 | --- | ---: | ---: | ---: | ---: |
 | One history | .3231 | .3473 | .1831 | .2155 |
-| Strict alternation | .2264 | .2456 | .1684 | .1549 |
+| Strict alternation | .2264 | .2456 | .1684 | .1945 |
 | Reset | .4042 | .4176 | .2370 | .2549 |
 | One or alternation | .0782 | .1028 | .0300 | .0372 |
 | One, alternation or reset | .0997 | .1186 | .0477 | .0546 |
