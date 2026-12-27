@@ -26,7 +26,7 @@ pilot out of every calculation below. Freeze [all 53 remaining files](id-channel
 one per date, before retrieval. [Screen](id-channelcheck-support.txt)
 the first 15 s per file on channels 1 and 2. Four 1 MiB prefixes did
 not decode for the full duration. The 49 complete excerpts yielded
-1,136 peaks, 651 paired peaks and exactly five qualifying dates.
+1,131 channel-1 peaks, 651 paired peaks and exactly five qualifying dates.
 There were no replacements. Select one pair of lag bins per date
 by maximizing the minimum group-by-half count, then total count,
 then taking the lexicographically first pair.
@@ -91,3 +91,7 @@ set -eo pipefail
 python3 -IB experiments/id_channelcheck.py ../inputs/channelcheck | cmp - experiments/id-channelcheck-results.txt
 git diff --exit-code -- experiments/id-channelcheck-marks.csv experiments/id-channelcheck-shifts.csv
 ```
+
+## Correction on 27 December 2026
+
+The [frozen plan](id-channelcheck-plan.md) reported 1,136 channel-1 peaks. Summing the 49 complete rows of the [support table](id-channelcheck-support.txt) gives **1,131**. The 651 paired peaks, five qualifying dates and failed verdict are unchanged.
