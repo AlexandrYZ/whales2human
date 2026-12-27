@@ -1,6 +1,4 @@
 # Reproduce the findings
-
-[T02 · Record match against two clocks](../theories/current/record-match.md#replay-and-next-test) · [Plan](record-match/plan.md) · [Score](record-match/score.py) · [Recount](record-match/check.py). Expect 8/64 versus 6 for clocks and 18 for recency. Trying every available caller shape gives at most 18 hits.
 [T-2859 · Final caller merge](../theories/current/near-quiet-pruning.md#replay) · [Plan](recheck-near-quiet-caller-pruning/plan.md). Recount 11 dropped rows and zero restorable direction credits on the pinned Gulf archive.
 
 [T-3343 · Listener sign test under incomplete coverage](listener-sign-coverage/README.md) · [Frozen plan](listener-sign-coverage/plan.md). Exact synthetic replay. Expect 39 recruits for the one-encounter deletion rule at 75% scoreability and a 75% positive-sign alternative.
@@ -36514,6 +36512,10 @@ python3 -I experiments/trio_stitch.py "$D" --out "$D/turn-native.wav"
 ```
 
 Expect 149 forward and zero reversed links. Files 1362 and 1382 share 4,621 frames. The optional reconstruction keeps both channels at 120 kHz, including surrounding audio. See [source credits](../SOURCES.md#s07-wham-clips) before sharing excerpts.
+
+## Record match against two clocks
+
+[T02 · Record match against two clocks](../theories/current/record-match.md#replay-and-next-test) · [Plan](record-match/plan.md) · [Score](record-match/score.py) · [Recount](record-match/check.py). Expect 8/64 versus 6 for clocks and 18 for recency. Trying every available caller shape gives at most 18 hits.
 
 ## Caller transfer
 

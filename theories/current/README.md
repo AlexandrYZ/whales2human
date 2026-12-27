@@ -18,8 +18,6 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
-[T02 · When a rhythm match changes the predicted caller](record-match.md) changed eight of 64 clock choices. Both resolved changes came from 2 March. Keep recency as a rival on localized trios.
-
 [T-3326 · Can two clicks arriving together look like a pause?](ble-missing-middle.md) Shortening peak spacing found both directions in 13/24 close pairs, up from one. With known midpoints and flanks a four-channel check flagged 84–99% of controlled overlaps on two test deployments. The natural gap test lacked six matches. Try fresh simultaneous recorders. [Would a returning echo fit?](../../experiments/ble-missing-middle/echoes.md) Five unique pairs changed order, conditional on their track assignments. [One close pair off Mauritius](../../experiments/ble-missing-middle/isolated.md) shows why the choice of peak matters.
 
 [T-3368 · Choosing a hunting depth by pace](pace-depth-choice.md) saved 0.375 m against pooling. Choosing the deeper track did better. Test new tagged trios in which the faster train is shallower.
@@ -39,6 +37,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3223 · Blue whale call marks and next lunges](blue-whale-call-mark-lunge.md) found zero eligible forecasts on the reused pair. Synchronized tags with verified arrivals, calibrated depth and sufficient marks during feeding would make the comparison possible.
 
 [T-3221 · Address and recency in AMI](ami-address-switch.md) compares first speakers when two rules nominate different people. Cue-time address evidence and clear timing at the act boundary are open.
+
+[T02 · When a rhythm match changes the predicted caller](record-match.md) changed eight of 64 clock choices. Both resolved changes came from 2 March. Keep recency as a rival on localized trios.
 
 [T-3216 · Pair order after a third role enters](pair-order-restoration.md) found two clean pair returns and no resolved disagreement with the two roles' own clocks. Continuous coverage with three identified callers is needed.
 
