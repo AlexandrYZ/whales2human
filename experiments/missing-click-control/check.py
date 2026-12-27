@@ -65,11 +65,45 @@ def intervals(tag, t, p, a, first, last):
     return d, n, h
 
 
+def size(a, j):
+    return max(sum((float(x) - float(y))**2 for x, y in zip(a[k], a[k-1]))
+               for k in (j-1, j, j+1))
+
+
 def peak(a, i):
-    def size(j):
-        return max(sum((float(x) - float(y))**2 for x, y in zip(a[k], a[k-1]))
-                   for k in (j-1, j, j+1))
-    return int(size(i) > max(size(i-10), size(i+10)))
+    return int(size(a, i) > max(size(a, i-10), size(a, i+10)))
+
+
+def height_check(a, d, h):
+    def three(v):
+        return [size(a, v.index + j) for j in (0, -10, 10)]
+    x = three(d)
+    wins = [0, 0, 0]
+    exchange, original = 0, 0
+    for v in h:
+        y = three(v)
+        for j in range(3):
+            wins[j] += (x[j] > y[j]) - (x[j] < y[j]) + 1
+        # C - S is the difference of the two crossed peak indicators.
+        exchange += (x[0] > max(y[1:])) - (y[0] > max(x[1:]))
+        original += (x[0] > max(x[1:])) - (y[0] > max(y[1:]))
+    den = 2 * len(h)
+    c, l, r = (Fraction(value, den) for value in wins)
+    return (c, l, r, c - (l+r)/2, Fraction(original+exchange, den),
+            Fraction(original-exchange, den))
+
+
+def verify_heights(table):
+    for omitted in [(), ("sw15_085", "sw15_097")]:
+        day_levels = defaultdict(list)
+        for day, obs in table.items():
+            if day not in omitted:
+                day_levels[day.replace("091", "090").replace("100", "097")].append(
+                    [mean(column) for column in zip(*obs)])
+        group_levels = [[mean(column) for column in zip(*days)]
+                        for days in day_levels.values()]
+        print("height R0 R-10 R+10 L C S", len(group_levels), "groups",
+              *(f"{float(mean(column)):.9f}" for column in zip(*group_levels)))
 
 
 def nearby(x, y):
@@ -89,6 +123,7 @@ def independent(clicks, directory):
                 data[label].add(float(sec))
 
     keys, lines, bydate = [], [], defaultdict(list)
+    heights = defaultdict(list)
     totals = [0] * 8
     for tag in DEPLOYMENTS:
         m = loadmat(Path(directory) / (tag + "prh10.mat"), variable_names=["A", "p", "fs"])
@@ -115,6 +150,7 @@ def independent(clicks, directory):
             keys.append((tag, d.number, n.number, [v.number for v in h], [v.number for v in b]))
             if not h:
                 continue
+            heights[tag[:-1]].append(height_check(a, d, h))
             nearest = min(h, key=order)
             count = lambda pool, shift=0: sum(peak(a, v.index + shift) for v in pool)
             f = sum(peak(a, floor(10*(v.time + s * v.length / 4)))
@@ -142,6 +178,7 @@ def independent(clicks, directory):
     print("D-H and deletion range", *(f"{float(x):.9f}" for x in
                                      (mean(effects), min(deleted), max(deleted))))
     print("exact signs", ge, "/", 2**len(effects))
+    verify_heights(heights)
 
 
 if __name__ == "__main__":
