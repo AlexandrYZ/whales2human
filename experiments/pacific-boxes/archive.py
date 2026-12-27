@@ -35,9 +35,9 @@ def ask(service, **q):
     return json.loads(get(service, **q))
 
 
-def files(place, start, end, device="HYDROPHONE"):
+def files(place, start, end, device="HYDROPHONE", ext=None):
     """[name, bytes] of everything kept for a place between two times like 2022-05-01T00:00:00.000Z"""
-    out, q = [], dict(locationCode=place, deviceCategoryCode=device, dateFrom=start, dateTo=end, returnOptions="all", rowLimit=100000)
+    out, q = [], dict(locationCode=place, deviceCategoryCode=device, dateFrom=start, dateTo=end, fileExtension=ext, returnOptions="all", rowLimit=100000)
     while True:
         r = ask("archivefile/location", **q)
         out += r["files"]

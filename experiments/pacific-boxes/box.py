@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "adeon"))
 import lander as L  # noqa: E402
 import numpy as np  # noqa: E402
 
+SNR = 7.8                                                                    # dB, clicks from here on
 HYD = np.array([[0, 0, 2.175], [-0.70, 0.71, 1.175], [0, 0, 1.175], [0.70, 0.71, 1.175]])   # A, B, C, D
 
 
@@ -77,3 +78,55 @@ def ready(late):
         return d
 
     return f
+
+
+def calibrate(tables, depth, echoes=True):
+    """Shape of the array from loud low clicks of many places, as in lander.fit_array, but turned back to the axes of the frame, so that bearings can be read by the written heading.
+    Vertical: that of the frame. With echoes, tilted until their delays agree with both elevations (lander.refine_up)."""
+    c = L.fit_array(tables)
+    _, d, v = np.linalg.svd(c["T"])
+    c.update(T=v.T @ np.diag(d) @ v, up=np.array([0, 0, 1.0]), snr=SNR)
+    for _ in range(2 * echoes):
+        c = level(tables, c, depth)
+    return c
+
+
+def level(tables, cal, depth, least=25, most=100, files=300):
+    """The vertical at which the delay of every surface echo agrees with both elevations. As lander.refine_up, for tables with fewer echoes. Fewer than 8 recordings with echoes: left as it is."""
+    from scipy.optimize import least_squares
+    rng, d, e, g = np.random.default_rng(0), [], [], []
+    for k in rng.permutation(len(tables)):
+        if len(d) >= files or not 100 <= len(tables[k]) <= 40000:
+            continue
+        w, r = L.whales(tables[k], cal, depth)
+        if r is None or len(r.get("delay", [])) < least or not any(np.median(np.diff(x["t"])) > 0.4 for x in w):
+            continue
+        q = rng.permutation(len(r["delay"]))[:most]
+        q = q[(r["direct"][q] * r["echo"][q]).sum(1) < np.cos(np.radians(8))]                                            # near whales, for far ones the sound bends too much
+        if len(q) >= 10:
+            d.append(r["direct"][q]), e.append(r["echo"][q]), g.append(r["delay"][q])
+    if len(d) < 8:
+        return dict(cal, up_files=len(d), delay_error=float("nan"))
+    n = len(d)
+    d, e, g = map(np.concatenate, (d, e, g))
+
+    def res(p):
+        up = np.array([p[0], p[1], 1.0]) / np.sqrt(p[0] ** 2 + p[1] ** 2 + 1)
+        a, b = (np.tan(np.arcsin(np.clip(v @ up, -1, 1))) for v in (d, e))
+        r = 2 * depth / np.maximum(a + b, 1e-3)
+        lag = (np.hypot(r, r * b) - np.hypot(r, r * a)) / L.C
+        m = np.cross(d, e)
+        return np.r_[np.degrees(np.arcsin((m @ up) / np.linalg.norm(m, axis=1))) / 4, (lag - g) / 0.03]
+
+    s = least_squares(res, cal["up"][:2] / cal["up"][2], loss="soft_l1")
+    up = np.array([*s.x, 1.0]) / np.sqrt(s.x @ s.x + 1)
+    r = res(s.x)
+    return dict(cal, up=up, up_files=n, up_pairs=len(d), up_moved=float(np.degrees(np.arccos(np.clip(up @ cal["up"], -1, 1)))),
+                off_plane=float(np.median(abs(r[:len(d)])) * 4), delay_error=float(np.median(abs(r[len(d):])) * 0.03))
+
+
+def bearing(u, up, heading=0.0):
+    """Degrees clockwise from north, by the heading of the frame. Its north is the way from the line BD to AC, here -y."""
+    f = np.array([0, -1.0, 0]) + up[1] * up
+    f /= np.linalg.norm(f)
+    return (heading + np.degrees(np.arctan2(u @ np.cross(f, up), u @ f))) % 360

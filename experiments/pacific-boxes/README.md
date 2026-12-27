@@ -1,8 +1,31 @@
-# Four box arrays off Canada: tools, no whale yet
+# Four box arrays off Canada: tools and a first look, no result yet
 
 Ocean Networks Canada has [box arrays](https://wiki.oceannetworks.ca/display/PLATFORM/Hydrophone+Arrays) of four hydrophones, about a metre apart, on the sea floor of the north-east Pacific: at the Barkley node (641 m), on Clayoquot Slope (1,314 m), in Cascadia Basin (2,657 m) and at Endeavour (2,195 m). The build is that of the ADEON landers of our [first pages](../adeon/lander.py), and a heading is noted for each. No page of this project has used them.
 
-Owner @abarsegov, with a Claude Code agent. **No recording has been opened.** This page only shows when the program for the landers works with this build.
+Owner @abarsegov, with a Claude Code agent. **Opened so far: the Barkley node, April to November 2021, which the [plan](plan.md) keeps for development. No sound of the test places or years.** No two whales have been compared.
+
+## First look, 27 December 2026
+
+- **What is kept:** all four hydrophones of a place at 64,000 samples a second or more, day and night, in files of five minutes. At Barkley 59,583 sets of four that start at the same millisecond in these eight months, 85% of the time.
+- **Clocks and shape:** one source reaches the four hydrophones at times that agree to a hundredth of a sample. 99.7% of 2,008 loud clicks fit one shape of the array, within 1 to 4% of the drawing.
+- **The frame stands still.** Its own field and tilt sensor at Barkley: heading within 2.5 degrees over four years, tilt within about 0.1. In Cascadia Basin the heading moves by 8 degrees over three years, slowly.
+- **Whales:** `seek.py` listened to five minutes every three hours. Sperm whales in 208 of 1,758 files, in every month. Ships and dolphins look alike to a simple finder, so rows of clicks are compared with rows that chance makes, and clicks louder above 8 kHz are left out.
+- **Beside Clayoquot Slope,** 3.7 km away, an instrument measures the current from the sea floor upwards.
+
+```sh
+export ONC_TOKEN=...                                               # free personal key
+python3 archive.py about
+python3 seek.py BACNH 2021-04-01 2021-12-01 3 seek-BACNH-2021.csv
+python3 hear.py index BACNH 2021-04-01 2021-12-01 work/bac21       # clicks and directions, kept outside the checkout
+python3 hear.py detect work/bac21 seek-BACNH-2021.csv 8
+python3 together.py track work/bac21 && python3 together.py count work/bac21
+```
+
+Recordings: Ocean Networks Canada Society, Barkley Canyon hydrophones deployed 2021-02-10, [doi:10.34943/fcce9ecb-e0e2-47f9-ae0b-426302b06d67](https://doi.org/10.34943/fcce9ecb-e0e2-47f9-ae0b-426302b06d67) for one of the four.
+
+## Made-up whales
+
+Before any recording was opened we asked when the program for the landers works with this build.
 
 `made.py` makes three whales at a time and looks for them again ([two examples](made.txt)). `many.py` does it for twelve seas at each of the four depths, 36 whales per depth, with clocks up to 0.3 ms wrong ([output](many.txt)):
 
@@ -12,7 +35,7 @@ Owner @abarsegov, with a Claude Code agent. **No recording has been opened.** Th
 | a third | 36 of 36 | 36 | 36 | 36 | 1 degree |
 | full | 36 of 36 | 30 | 1 | 0 | 15 degrees |
 
-- **All hangs on the echo from the surface.** At full noise the echo stands about 13 dB above the noise at the two deepest places and is mostly lost. No distance, no way. At 1,314 m there were also five trains that belong to no whale. How loud real echoes are at these places is not known yet. It is the first thing to measure.
+- **All hangs on the echo from the surface.** At full noise the echo stands about 13 dB above the noise at the two deepest places and is mostly lost. No distance, no way. At 1,314 m there were also five trains that belong to no whale. How loud real echoes are at these places was not known then.
 - **The clicks themselves show wrong clocks.** From every side a click must cross the array with the speed of sound. The middle error left over is below half a microsecond where echoes are heard, the largest 6. In full noise it reaches 38 at the deepest place. Clocks therefore have to be found from many hours together.
 - **In deep water the echo comes after the next clicks,** up to 3.5 s later. `box.py` therefore takes only delays that agree with the two elevations.
 
