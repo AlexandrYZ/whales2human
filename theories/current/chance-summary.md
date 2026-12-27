@@ -75,6 +75,7 @@ That last page says it does not show that the effects are absent. A later note o
 2. Print where the shuffled values lie, and how many cases the shuffle can change. Count separately the cases in groups whose **score** can change. In the [T02 return forecast](../../experiments/target-clock-bouts/README.md), 24 of 103 tempo flags could move within conversations. Two could only swap between returns that were both early, leaving the score fixed.
 3. Plant the effect in the raw record, all cases together, and pass it through every step. Say [what the study could detect](../../.agents/skills/autoresearch/references/commands/classic.md#what-could-this-study-detect) before the score.
 4. Name the unit and fix its weight in the plan. Print the score with one vote per date or animal and with one vote per case, and say how much the largest unit carries.
+   A later example, [T-3810](tempo-support.md), shows how to check a filter. Score just the remaining comparisons with their **original** measurements before changing any measurements. This accounted for 8.66 of the 12.25 points lost by date.
 5. Call a range calibrated only if you measured how often it holds the truth.
 
 ## How this page was made
