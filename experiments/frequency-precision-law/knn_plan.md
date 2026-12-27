@@ -20,7 +20,7 @@ The page of T-3550 advises to test "are types that are used more often timed mor
 
 ## Measures
 
-For each type, the mean over its calls of the log distance to the k-th nearest call. Neighbours may belong to any type.
+For each type, the mean over its calls of the log distance to the k-th nearest call. Neighbours may belong to any type. *Note while coding, before any result was seen:* to save time the mean is over the first 200 calls of a type (the calls are random, so the first are as good as any). Neighbours are still looked for among all calls.
 
 1. k fixed at 3, 10 and 30 (or all other calls, if there are fewer).
 2. k as a share of the calls of the type, 20% and 50%, rounded, at least 1. This needs the type labels.
