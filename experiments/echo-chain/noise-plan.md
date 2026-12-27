@@ -16,3 +16,8 @@ unaltered two-source passes (≥90% of all 128 minutes per cell). Include
 worst single-seed omissions. A uniform false mark may conflict with the
 only feasible shift. This tests algorithmic fragility on known simulated
 paths, without estimating a field error rate or whale identity.
+
+**Clarification before new seeds, 27 December 2026.** The requested
+repeat means 102128–102255 (primary). The above range was the previous
+reproduction batch and remains secondary. Its run started before this
+clarification. Apply every rule unchanged to each batch separately.
