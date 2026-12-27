@@ -4,7 +4,7 @@
 import csv, sys, pathlib
 import numpy as np
 from numba import njit
-from starts import recordings, unit, mean, angle
+from tracks import recordings, unit, mean, angle
 
 NEAR, CLOSE, NEED, STEADY = 6.0, 4.0, 20, 10     # degrees kept free before; degrees around the first click after; clicks and steady intervals in the first minute
 
@@ -52,7 +52,7 @@ def begins(t, u, w, loud, slow):
 
 
 if __name__ == "__main__":
-    clicks = pathlib.Path(sys.argv[1]); out = csv.writer(open(sys.argv[2], "w")); out.writerow("recorder recording kind begin bearing height clicks steady pace loud before60 before120 listeners seconds".split())
+    clicks = pathlib.Path(sys.argv[1]); out = csv.writer(open(sys.argv[2], "w"), lineterminator="\n"); out.writerow("recorder recording kind begin bearing height clicks steady pace loud before60 before120 listeners seconds".split())
     for p in sorted(clicks.glob("*.parquet")):
         if sys.argv[3:] and p.stem not in sys.argv[3:]: continue
         n = 0

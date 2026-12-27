@@ -4,7 +4,7 @@ Written 27 December 2026, before any sound was opened for this. It comes before 
 No course, pace or loudness of a listener is read here. Listeners are only counted.
 
 **Why.** In the tables of [T-2986](../../tools/whale-minutes.md) a whale begins when its clicks rise above a threshold. It may have clicked before, turned away from the recorder.
-[T-2121](../../theories/current/quiet-sectors.md) looked for such quiet clicks with a detector for single clicks and missed all 171 planted trains. Here all four
+[T-2121](../../theories/failed/quiet-sectors.md) looked for such quiet clicks with a detector for single clicks and missed all 171 planted trains. Here all four
 hydrophones are added up in the direction of the whale, and a whole train is looked for, not a click.
 
 **A beginning** ([`begin.py`](begin.py)): 20 clicks or more within 4 degrees in a minute, 10 steady intervals, a pace under 1.4 s, and at most 3 clicks within 6 degrees in the minute before.
@@ -41,3 +41,21 @@ told apart for recordings whose loudest whale of that minute is loud and faint. 
 **If B fails,** I look at ten of the false finds by eye and say what they are, before anything else.
 
 **All three or no test.** One run, no second set of rules on the even weeks. If A and B hold and C does not, the share of beginnings that are none is still told.
+
+## Fixed on 27 December 2026, after the odd weeks and before the even ones
+
+The program is [`gate.py`](gate.py) with [`train.py`](train.py). It ran on the odd weeks as it will on the even ones ([output](results/odd/tell.txt)). Settled there, or not said above:
+
+- **A train is found** with a score of 3.6 or more if its clicks, all added up, come from within 5 degrees of the direction asked for. Without the second rule something was found in 66% of places 15 degrees
+  beside a followed whale, with it in 15%.
+- **The last 10 s before the first click do not count,** for planted trains either. In a sixth of the finds the whole train lay there: such a whale did begin, only a little earlier and fainter.
+- **The lean of the recorder** changes three times in October and November 2019 ([`moved.csv`](../whale-minutes/moved.csv)). My first version overlooked it and lost every fifth train.
+- **Other directions in the same sound.** For each beginning the search also runs in the directions 45, 90 … 315 degrees to the side, if at most 3 clicks lie there and it is 15 degrees or more from the
+  beginner. This tells how often something is found where nobody begins. It has no vote.
+- **Loud listeners.** At 5.8 dB planted trains are found in 83% of 48 recordings where no whale was followed in that minute, in 91% of 22 where the loudest was under 20 dB, and in 80% of 10 where it was louder.
+  The last two differ by 11 points, on ten recordings one train. By the rule above *clean* must then also ask that a faint train planted in that minute and direction is found. This is not in the program yet.
+  It can take false beginners away but adds no true one. So N (1 − d)², which is the true ones times (1 − d), can never rise above N (1 − d), the true ones left. **If N (1 − d) is under 910, C fails with or without it.**
+  If it is 910 or more, nothing is decided before the demand is added as written above and C is counted again.
+
+**What the odd weeks say.** A 85%, B 8%. A faint train lies before 56% of the beginnings, in turned directions in 11% or less. N (1 − d)² is 609 and N (1 − d) is 879, and 910 are needed. **So I expect C to fail** and no test of turning to follow.
+The even weeks are opened all the same, once, for the verdict and for the share of beginnings that are none. That share was seen on the odd weeks first, so the even ones are its test: **I expect between 45 and 65%.**
