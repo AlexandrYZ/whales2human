@@ -1105,6 +1105,10 @@ python3 -I experiments/cross-ocean-coda-linear-vs-curved-contour/check.py --data
 
 Expect `P1_lin`: `S02 +0.0948` (`p=0.0001`), `S782M +0.1069` (`p=0.0098`), `S01 +0.0782` (`p=0.0001`), `S19A +0.0834` (`p=0.0244`); `G2_quad` null (`S02 -0.0095`, `S01 -0.0254`); `VERDICT: LINEAR_RAMP_DOMINANT`; and `check.py PASSED (max abs diff = 5.690e-16 < 1e-9)`.
 
+## T-3535 · One tempo step or distributed changes?
+
+[T-3535 · One tempo step or distributed changes?](step-mixture/README.md) · [Plan](step-mixture/plan.md) · From the root run `python3 -I experiments/step-mixture/fit.py PacificCodas.csv DominicaCodas.csv OUTPUT` and `check.py --primary-only` with the same inputs. The report gives the full replay including all-pair weights and counterexamples.
+
 ## T-3431 · Relative headings across the BLE tilt change
 
 [Reproduction and credits](ble-relative-heading/README.md) · [Plan](ble-relative-heading/plan.md). Mean errors were 3.33° on six early dates and 2.11° on three late dates. Shifted times produced no links. A narrower two-track comparison missed the planned margin.
