@@ -256,7 +256,8 @@ def block(home, work, names, steps, changed, limit, before, stage, wanted):
     try:
         Bare.on.now = before.get("bare", False)
         if stage in LATER:
-            return go(LATER[stage][:len(LATER[stage]) // 2] if any(plain[k]["sec"] > 25 for k in keep) else LATER[stage])
+            now = go(LATER[stage][:len(LATER[stage]) // 2] if any(plain[k]["sec"] > 25 for k in keep) else LATER[stage])
+            return now
         now = go(SCREEN[:2])
         if any(r["code"] == 0 != q["code"] and "AssertionError" in q["err"] for k in SCREEN[:2] for r, q in zip(passes["plain"], passes[k])):
             first, Bare.on.now = dict(passes), True
@@ -266,8 +267,10 @@ def block(home, work, names, steps, changed, limit, before, stage, wanted):
                 Bare.on.now = False
                 passes.clear()
                 passes.update(first)
-        return go(SCREEN) if any(says(passes, k) for k in SCREEN[:2]) else now
-    finally:
+        if any(says(passes, k) for k in SCREEN[:2]):
+            now = go(SCREEN)
+        return now
+    finally:                                                       # `now` is what is returned: the later stages read from it that this block runs without them
         now["bare"], Bare.on.now, Spare.on.steps = getattr(Bare.on, "now", False), False, {}
 
 
