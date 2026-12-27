@@ -1,4 +1,4 @@
-"""Off Virginia to Florida without the night callers of Virginia canyons. No vote, after #3654 by @codeproger: beside the recorders there something, likely a fish,
+"""Off Virginia to Florida without the night callers of Virginia canyons. No vote, after #3654 by @codeproger: beside the recorders there something unseen
 clicks every 1.5 to 2 s, mostly alone and by night. Our tables take it for a lone slow whale.
 
     python3 crowd_callers.py"""

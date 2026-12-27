@@ -1,5 +1,5 @@
 """Shared pace (T-1978) and shared course (T-1976) without the night callers of Virginia canyons. No vote, after #3654 by @codeproger: beside the recorders there
-something, likely a fish, clicks every 1.5 to 2 s, mostly by night. Our tables take it for a slow whale, and two of them for two whales of a like pace.
+something unseen clicks every 1.5 to 2 s, mostly by night. Our tables take it for a slow whale, and two of them for two whales of a like pace.
 
     python3 pace_callers.py        needs numpy, scipy and numba as ../adeon/pace.py"""
 import csv

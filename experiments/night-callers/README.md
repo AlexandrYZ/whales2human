@@ -1,8 +1,8 @@
 # Our pages on click pace without the night callers of Virginia Canyons
 
-**No verdict changes. Four numbers were too large.** Beside the two recorders at Virginia Canyons something clicks every 1.5 to 2 seconds, mostly by night, and @codeproger showed in [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654) that most of it is a double click from near the sea floor, likely a fish. Our tables take it for a slow sperm whale.
+**No verdict changes. Four numbers were too large.** Beside the two recorders at Virginia Canyons something clicks every 1.5 to 2 seconds, mostly by night, and @codeproger showed in [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654) that most of it is a double click from on or near the sea floor. Nobody has seen who makes it. Our tables take it for a slow sperm whale.
 
-Owner @abarsegov, with a Claude Code agent. Made after all scores, without a vote. We left out every "whale" that clicks every 1.4 s or slower, at any recorder. This rule is ours and wide: for the two recorders at Virginia Canyons [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654) advises 1.4 s as well, but only for clicks with nine tenths or more of their energy below 4 kHz. That is 42 of 8,459 off Virginia to Florida, and 36 of them are at Virginia Canyons, where they are 7% of 507.
+Owner @abarsegov, with a Claude Code agent. Made after all scores, without a vote. We left out every "whale" that clicks every 1.4 s or slower, at any recorder. Our rule takes out 42 of 8,459 off Virginia to Florida, and 36 of them are at Virginia Canyons, where they are 7% of 507. It is wider than the advice of [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654), which is meant for the two recorders at Virginia Canyons: 1.4 s as well, but only for clicks with nine tenths or more of their energy below 4 kHz.
 
 | | As published | Without slow ones |
 | --- | --- | --- |
@@ -20,12 +20,13 @@ Outputs: [pace and course](pace_callers.txt), [company](crowd_callers.txt).
 
 ## Why so few weigh so much
 
-- **One pair** in the recording `AMAR510.20200408T040213Z` makes the change in the shared pace. Two callers, 101 degrees apart, click every 1.69 and 1.74 s, three times as slowly as the usual whale. Days on which both are far from the usual pace weigh more in our score.
+- **One pair** in the recording `AMAR510.20200408T040213Z` makes the change in the shared pace. Two callers, 101 degrees apart, click every 1.69 and 1.74 s, three times as slowly as the usual whale. Days on which both are far from the usual pace weigh more in our score. @codeproger has since measured them: [both make the double click](https://github.com/DenisSergeevitch/whales2human/pull/3654#issuecomment-8107813226), and they are two callers, not one and its echo. So our likest pair is no pair of whales.
+- **Their "body length" is none.** The 3.9 and 4.2 ms that we read as the spacing of pulses in these two is the gap between the two beats. That is why the test with body length taken out moves most.
 - **They are mostly alone.** 35 of the 42 have no other whale in the recording. So lone "whales" looked slow.
 
 ## What this does not show
 
-- That each of the 42 is no whale. #3654 found the double click in 69 of 80 trains of 1.5 to 2 s at these two recorders. It did not measure this pair. Large males can click this slowly too.
+- That each of the 42 is no whale. #3654 found the double click in 69 of 80 trains of 1.5 to 2 s at these two recorders. Large males can click this slowly too.
 - Leaving out the slowest makes any slope with pace a little flatter by itself. Away from Virginia Canyons only 6 of 7,952 are left out.
 - The test with body length was already unsure for so few days ([@cheack in #2724](../pace-length-days/README.md)). With an interval that begins at 0.02 it says little more than nothing.
 

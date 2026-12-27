@@ -6,7 +6,7 @@ A hunting sperm whale clicks about twice a second. **In the Gulf of Mexico it le
 
 **Corrected again on the same day.** Off Virginia to Florida the direction was not new to us. We had [reported before](shared-pace.md) that whales with no other in the recording click 7 to 8% more slowly there, and the plan did not say so. Without the recorders on which that was seen the effect stays, -2.3% (-4.6 to -0.6).
 
-**Corrected on 27 December 2026.** 36 lone slow "whales" at Virginia Canyons are likely [callers near the sea floor, perhaps fish](https://github.com/DenisSergeevitch/whales2human/pull/3654), as @codeproger found. [Without them](../experiments/night-callers/README.md) it is -2.1% (-3.4 to -1.0) off Virginia to Florida, -2.3% (-3.6 to -1.0) with only even tracks, and the test still holds. Virginia Canyons alone gives -4.4% (-7.6 to -1.3) instead of -10.1%.
+**Corrected on 27 December 2026.** 36 lone slow "whales" at Virginia Canyons are likely [callers on or near the sea floor that nobody has seen](https://github.com/DenisSergeevitch/whales2human/pull/3654), as @codeproger found. [Without them](../experiments/night-callers/README.md) it is -2.1% (-3.4 to -1.0) off Virginia to Florida, -2.3% (-3.6 to -1.0) with only even tracks, and the test still holds. Virginia Canyons alone gives -4.4% (-7.6 to -1.3) instead of -10.1%.
 
 **Checked on 2026-12-25: does our way of counting make it? Not all of it in the Gulf of Mexico, undecided off Virginia to Florida.** Slow whales are lost more easily, and this makes company look fast.
 
