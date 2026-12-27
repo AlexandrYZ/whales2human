@@ -116,3 +116,16 @@ come from the field teams. Only [241](../../theories/failed/norway-pair-separati
 has strong evidence of sustained proximity. These summaries cannot
 check attachment throughout, path, drift, echo, competing marks, travel
 time or reception. Shared prey and dive phase could predict both tags.
+
+### 27 December, before scoring · why a shift might lose
+
+Keep the decision above. For each row also score the **mean probability**
+over its shifts. If r is the fraction of marked partner cues in the
+specified group and p0, p1 are F with X_A set to 0, 1, that probability
+is (1−r)p0 + r p1. Report shifted loss minus this mixture's loss (a
+nonnegative cost of randomizing forecasts by convexity) and mixture
+loss minus F. This retrospective check cannot supply a live forecast.
+Verify that swapping the two target labels leaves the **summed** G
+minus F loss unchanged. Both logits move by an equal amount, so that
+difference can come entirely from predicting total activity. It cannot
+tell which tag received a signal.
