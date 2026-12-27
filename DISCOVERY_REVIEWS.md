@@ -165,6 +165,8 @@ Reviewed 2026-12-26 in [#3300](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · @loglapa · [#2665](https://github.com/DenisSergeevitch/whales2human/pull/2665) · No discovery changed. T-2665 · [Gap position and delayed following](theories/failed/paired-delay.md) lost to unconditional delay and B alone. No progress check changed.
 
+2026-12-26 · [#3349](https://github.com/DenisSergeevitch/whales2human/pull/3349) · No discovery changed. [How many extra matches does a second path buy?](theories/current/joint-paths.md) proves that two freely matched curves cover 9 and 38 more pairs than one. A third curve gives smaller gains sensitive to missing or close marks. No change to progress.
+
 2026-12-24 · @loglapa · [#2667](https://github.com/DenisSergeevitch/whales2human/pull/2667) · No discovery changed. T-2667 · [Rhythm and changes in vertical pace](theories/failed/paired-surprise.md) lost to always raising the forecast. No progress check changed.
 
 Reviewed 2026-12-26 in [#3293](https://github.com/DenisSergeevitch/whales2human/pull/3293) by @eugeneasib. No discovery changed. [T-3293 · Can a turn remove its own vote in the planned coda test?](theories/current/course-window-audit.md) These are constructed cases. No estimate of bias in the 445 real moments or evidence of unblinding. HEAR stays at 3/4.
