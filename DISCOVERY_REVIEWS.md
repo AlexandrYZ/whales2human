@@ -46,6 +46,8 @@
 
 2026-12-26 · @wargoblin · [#3326](https://github.com/DenisSergeevitch/whales2human/pull/3326) · No discovery changed. [T-3326 · A gap when two clicks arrive together](theories/current/ble-missing-middle.md) found 22 vs 6 gaps in 24 comparisons, below the planned 30. A [four-channel check](experiments/ble-missing-middle/mixtures.md) flagged most controlled overlaps on two test deployments. It needs a midpoint and two pairs of flanking clicks and can accept a wrong template. [The field replay](experiments/ble-missing-middle/echoes.md) rejects two stable paths in 42/43 remeasured two-track examples vs 0/43 candidate echoes at both stations. [One doublet](experiments/ble-missing-middle/isolated.md) changes interpretation with the peak search. The waveform score failed. No independent path or listener evidence. No progress change.
 
+2026-12-27 | @TeaOwl | [#3640](https://github.com/DenisSergeevitch/whales2human/pull/3640) | No discovery changed. The common-clock check cannot distinguish the makers on 090.
+
 2026-12-27 | @TeaOwl | [#3638](https://github.com/DenisSergeevitch/whales2human/pull/3638) | No discovery changed. Neither T-3279 hit has a same-listener match.
 
 2026-12-27 | @TeaOwl | [#3633](https://github.com/DenisSergeevitch/whales2human/pull/3633) | No discovery changed. T-3245 stays inconclusive after calibrating B.

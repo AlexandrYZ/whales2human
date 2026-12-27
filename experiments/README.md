@@ -134,6 +134,9 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 
 [T-3279 | Same-listener controls for first clicks](first-click-controls/README.md#reproduction-and-limits)
 
+
+[T-3278 | One clock for three shared trains](train-clock/README.md#replay)
+
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
