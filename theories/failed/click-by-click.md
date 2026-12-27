@@ -1,0 +1,72 @@
+# T-NNNN · During a shared coda, does one whale follow the other click by click?
+
+**No sign of it on new days.** When two whales make the same coda at the same time, their tempos agree from the **first gap**. A later gap that one whale has just heard adds nothing to what the other does next. So the agreement seems to be there when the coda starts, not made while it runs. Weak following, a fifth or less, is not excluded.
+
+**The dive does not visibly explain it either, but that stays undecided.** With the tag wearer's depth and vertical speed known, about 90% of the agreement is left. Ten dates are too few to be sure of more than half.
+
+*For the next move:* the other whale's tempo tells you the tempo of a coda that starts beside it. Its latest click does not help to time the next one.
+
+2026-12-26 · @crimeacs with Claude Code · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · part A tests a rule fixed on other days, part B is exploratory on reused dates · [Plan, public before the score](https://github.com/crimeacs/whales2human/blob/5ac05013c2/experiments/click-by-click/plan.md), [with later notes](../../experiments/click-by-click/plan.md) · [Output](../../experiments/click-by-click/results.txt) · [Replay](../../experiments/README.md#click-by-click)
+
+## Why this question
+
+[T-2332](tempo-news.md) by @tot1342 found that a whale's coda leans towards the tempo of another whale as much when it began too early to have heard any tempo as when it heard all of it. Its page leaves one way out: "either whale could still have adjusted to the other during the codas". That predicts something we can look at. If B adjusts, **B's third gap should follow A's third gap after B has heard it**.
+
+[T-1513](follow-gap.md) tried A's latest gap as a forecast of B's next one and gained .098 ms. We compare the same gap in both codas, as a deviation from each caller's usual coda, and against codas made by A's side within the same minute.
+
+## Part A · Click by click
+
+We had seen the pattern on the 2014-2016 tags. There our first rule failed its own mark (+.095 where .10 was asked), and the split by gap came after the score. So we fixed the split and tested it on other days: May 2018 and 2022-2023, 82 overlapping pairs. In 69 of them B's click came at least 100 ms after a later gap of A was over, which gives 202 gaps.
+
+| | Pairs | Gaps | Excess over a coda of the same minute (95%) |
+| --- | ---: | ---: | ---: |
+| **New days, later gaps** | 69 of 82 | 202 | **−.080** (−.232 to +.074) |
+| with a fairer band for 11 units | | | −.299 to +.124 |
+| May 2018 alone, 2 tags | 26 | 72 | −.271 |
+| 2022-2023 alone | 56 | 130 | −.030 (−.271 to +.141) |
+| 2014-2016, seen before | 277 | 709 | −.005 (−.060 to +.041) |
+
+A whale that copied all it heard would score +1. The frozen verdict is **a share of .3 excluded**.
+
+**The first gap is where they agree.** On the new days its slope on the partner's first gap is +.66 (+.21 to +.81, fairer band +.10 to +.83). For a coda of A's side from the same minute it is +.36. In 30 pairs B started before A's first gap was over, and the slope was still +.53. This look came after the score.
+
+**Could the test see following?** Planted before the score, a share of .3 was found in 159 of 200 worlds and wrongly excluded in 15. A share of .2 was wrongly excluded in 59, so nothing is said about it. As a positive control, B's own earlier gaps predict its later ones on the same rows: +.70 (+.56 to +.75).
+
+## Part B · Is it the dive?
+
+A whale's `1+1+3` is slower on the way up than on the way down ([T-1895](../current/exchange-state.md)). Two whales at the same stage would then share a tempo without any exchange. [T-2742](../current/setting-dive.md) asked this for whole episodes and left open whether one type changes its tempo, because its rule had mixed two types. We take overlapping pairs of the listed type `1+1+3` in which the tag gives the wearer's motion: 251 pairs, 10 dates.
+
+| Slope of the wearer's tempo on the other whale's | |
+| --- | ---: |
+| Alone | **+.454** (+.300 to +.774) |
+| Knowing the wearer's depth and vertical speed | **+.407** |
+| Knowing ten terms of motion (after the score) | +.347 |
+| Recording averages removed (after the score) | +.375, with motion +.364 |
+
+The frozen rule says **mostly not the dive**. **We do not keep that verdict.** The band comes from ten dates, one of which holds 107 of the 251 pairs. [T-2775](../../experiments/few-days/README.md) showed that such bands are too narrow. With two fairer ones "more than half is left" no longer clears its line (+.180, −.042 to +.422 and −.095 to +.454). It holds as an estimate with every date left out (k1 +.33 to +.57), and is undecided as a finding.
+
+## Second count
+
+An agent wrote [a second program](../../experiments/click-by-click/check.py) from the plan's text alone, without our program or results ([output](../../experiments/click-by-click/check.txt)).
+
+- **Part A agrees.** The same 202 gaps in 69 pairs and the same slope before the comparison (−.007). Its own random draws give an excess of −.103 (−.285 to +.085), and −.074 with 200 draws instead of 20. The verdict holds under all seven other readings of the text that it tried.
+- **Part B agrees once a gap in the plan is known.** On `sw133` the other whale's `Focal` is blank in 11 pairs, and the plan does not say if a blank counts as the other whale. We counted it, the second program did not: 240 pairs, 9 dates, +.437 and +.385 with motion. Our program gives the same two figures without that date. There the verdict is undecided even with the frozen band.
+
+## What this leaves
+
+- **For T-2332:** the way out it named is narrower. Following of .3 or more during the coda is excluded on days it did not use, with the error rate above.
+- **What could give two whales one tempo before the first gap?** Codas they exchanged earlier, a state that depth does not show, or a habit of the unit on that day. This test does not separate them.
+- **It is not shown that whales ignore each other.** The agreement itself is real. Only its making during the coda finds no support.
+
+## Limits
+
+- The 2018 and 2022-2023 days are other days, not untouched ones: this repository used them for other questions. 69 of the 82 pairs are `1+1+3`.
+- The 2022-2023 sheets name no caller. There the comparison codas may include B's own, which pushes the excess down. In May 2018 the callers are named, but there are two tags.
+- The other whale's depth is unknown in part B. Two coarse measures of one whale are not the whole dive.
+- A constant delay is taken as an echo and left out. A whale that copied exactly at a constant delay would be left out with it (4 pairs).
+
+## Next
+
+Overlapping codas with **both** whales tagged and named, at different stages of the dive. If the first gap still agrees, the shared stage is out.
+
+Sources: [S19A](../../SOURCES.md#s19a-retagged-deployment), [S04](../../SOURCES.md#s04-may-recordings), [S62R](../../SOURCES.md#s62r-remote-codas), [S06](../../SOURCES.md#s06-depth-and-posture). The recordings and marks are the work of Gero, Assayag, Paradise, Diamant, Sharma and colleagues, the Dominica Sperm Whale Project and Project CETI.

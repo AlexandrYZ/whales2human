@@ -2819,6 +2819,21 @@ python -I -X utf8 experiments/between_unit_overlap.py --input "$D/S01/DominicaCo
 python -I -X utf8 experiments/check_between_unit_overlap.py "$D/S01/DominicaCodas.csv" --review
 ```
 
+## Click by click
+
+[Result](../theories/failed/click-by-click.md) · [Plan](click-by-click/plan.md) · Programs: [scorer](click-by-click/score.py), [attacks](click-by-click/after.py), [second count](click-by-click/check.py). Save the pinned [S19A](../SOURCES.md#s19a-retagged-deployment) table and the [S04](../SOURCES.md#s04-may-recordings) and [S62R](../SOURCES.md#s62r-remote-codas) sheets outside the checkout. The scorer tests their checksums. Needs NumPy and xlrd 2.0.2. No manual steps.
+
+```sh
+I="--s19a $D/S19A/dswp-2014-2016-retagged-maor-2025.csv --s04 $D/S04 --s62r $D/S62R"
+python3 experiments/click-by-click/score.py count $I
+python3 experiments/click-by-click/score.py worlds $I
+python3 experiments/click-by-click/score.py score $I
+python3 experiments/click-by-click/after.py $I
+python3 experiments/click-by-click/check.py $I --motion experiments/galapagos-ocean/extensions/dominica/retag_context.csv
+```
+
+Expect [counts](click-by-click/count.txt), [made-up worlds](click-by-click/worlds.txt) (six to ten minutes), [the score](click-by-click/results.txt), [the attacks](click-by-click/after.txt) and [the second count](click-by-click/check.txt): 202 later gaps, excess −0.080 and −0.103, both "a share of .3 excluded".
+
 ## Tempo news
 
 [Result](../theories/failed/tempo-news.md) · [Plan](tempo-news/plan.md) · Programs: [scorer](tempo-news/score.py), [attacks](tempo-news/after.py), [recount](tempo-news/check.py), [checks asked for in review](tempo-news/review.py). Save the pinned [S19A](../SOURCES.md#s19a-retagged-deployment) and [S01](../SOURCES.md#s01-dominica-dialogues) tables outside the checkout. The recount needs only Python 3.10 or newer, the others NumPy (we used 1.26.4). No manual steps.
