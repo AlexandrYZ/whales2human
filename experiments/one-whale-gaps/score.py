@@ -146,7 +146,7 @@ def power(one, pool, pairs):
         rest = len(rows) - sum(named.values())
         k = 3 if rest >= 6 else min(rest, 1)
         crew[p] = [*named.items(), *((f"unnamed{i}", rest // k + (i < rest % k)) for i in range(k))]
-    scored = {(*k[:2], "all") for k in one}
+    scored = sorted({(*k[:2], "all") for k in one})
 
     def table(effect, apart, clip):
         whale = collections.defaultdict(lambda: rng.normal(0, tau * math.sqrt(0.5)))
