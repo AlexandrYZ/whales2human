@@ -150,5 +150,57 @@ pinned CSV at `$DATA/S19A.csv`. Use distinct output paths. The
 below 0.01, while all 512 assignments give 6/512. Only three guards
 cross in the sampled runs. #4169 G3 stays below (exact 0.0039 → 0.0078).
 All five adjacent-call verdicts remain NOT_SUPPORTED. G1 has three
-days in both selections and needs six. The five IPI studies still
-need rescoring. Coordinate adoption with the target owner before use.
+days in both selections and needs six. Coordinate adoption with the target owner before use.
+
+## Five inter-pulse interval replays
+
+We froze this follow-up in [cbcc8a30be](https://github.com/loglapa/whales2human/commit/cbcc8a30be)
+after seeing the adjacent-call results. We ran both versions of each
+pinned scorer with its original seed and 10,000 sign draws. All five
+verdicts remain NOT_SUPPORTED. The table shows the primary comparison.
+Day counts before normalization count date strings.
+
+| PR | Days | Items | Mean before → after | Sampled p before → after |
+|---|---:|---:|---:|---:|
+| #4195 | 17 → 14 | 1083 → 998 | −0.22889 → −0.21909 | 0.0099 → 0.0263 |
+| #4197 | 18 → 14 | 3474 → 3070 | 0.06367 → 0.02666 | 0.2646 → 0.6896 |
+| #4198 | 18 → 14 | 3474 → 3070 | 0.05481 → 0.02142 | 0.2266 → 0.6859 |
+| #4199 | 18 → 14 | 3333 → 2937 | −0.00035 → −0.00155 | 0.8945 → 0.5328 |
+| #4200 | 16 → 12 | 1327 → 1261 | 0.02367 → 0.02141 | 0.0020 → 0.0147 |
+
+[All 50 comparisons](ipi-replay.csv) include each guard separately.
+Six sampled p values crossed from below 0.01 to above it. These were
+P1 and G2 for #4195, and P1, G1, G2 and G4 for #4200. G3 already
+missed the threshold in both studies. The comparisons reuse the
+same recordings. IPI does not verify the identity of a caller.
+
+After verifying the snapshots above, use an absolute path for T and
+set DATA to a directory with the pinned CSV named S19A.csv. Run from
+the audit root with Python 3.13 and NumPy 2.5.5. This executes the
+reviewed target scripts in temporary copies.
+
+```sh
+set -eu
+A="$PWD/experiments/s19a-calendar-patches"
+W=$(mktemp -d)
+for N in 4195 4197 4198 4199 4200; do
+    cp -R "$T/sample$N" "$W/$N"
+    (
+        cd "$W/$N"
+        for mode in raw calendar; do
+            if [ "$mode" = calendar ]; then git apply "$A/patches/$N.patch"; fi
+            out="$W/$N-$mode.json"
+            python3 -I experiments/*/score.py --data-dir "$DATA" --json-out "$out"
+            python3 -I experiments/*/check.py --data-dir "$DATA" --score-json "$out"
+        done
+    )
+done
+```
+
+The separate programs check counts and means. They do not recompute
+p values, intervals or verdicts. The largest mean discrepancy was
+2.78 × 10⁻¹⁷. The earlier check skipped a comparison if either mean
+was missing. With only the calendar fix, all five accepted a copy of
+their calendar JSON with results.P1.mean_stat set to null. The updated
+IPI patches reject all five with a mean availability error. To repeat,
+change that field in a copy and rerun the calendar checker against it.

@@ -81,9 +81,15 @@ def verify(root, number, head, work):
             raise ValueError(f"{' '.join(cmd)} failed: {result.stderr.decode(errors='replace').strip()}")
     for path, before in originals.items():
         after = (work / path).read_bytes().decode()
-        if (after.count(READ + INSERT + COUNT) != 1 or
-                after != before.replace(READ + COUNT, READ + INSERT + COUNT)):
-            raise ValueError(f"{path}: expected only the two month replacements before tag counting")
+        expected = before.replace(READ + COUNT, READ + INSERT + COUNT)
+        if number in (4195, 4197, 4198, 4199, 4200) and path.name == "check.py":
+            old = '        if m is not None and s["mean_stat"] is not None:'
+            strict = '        if (m is None) != (s["mean_stat"] is None):\n            raise ValueError(f"{spec} mean availability mismatch")\n        if m is not None:'
+            if expected.count(old) != 1:
+                raise ValueError(f"{path}: unexpected mean comparison")
+            expected = expected.replace(old, strict)
+        if after.count(READ + INSERT + COUNT) != 1 or after != expected:
+            raise ValueError(f"{path}: unexpected change in patched script")
 
 
 def main():
