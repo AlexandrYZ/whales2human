@@ -221,8 +221,9 @@ only five of ten clicks on line 175 were present. Ending that
 annotation there changes the recent-ending indicator. The onset
 indicator stays the same.
 
-On the same 959 starts, excluding exact ties and giving a visible
-click provisional status as an end after 250 ms gives **+.06288**
+Keeping all 959 starts, ignoring clicks at the exact decision time
+and treating the latest visible click of each other row as a
+provisional end after 250 ms gives **+.06288**
 nats per start against the original **+.06543**. Both comparisons
 still assume marked roles and use the original waits. The HR of
 2.54 and rotation result above describe the original analysis.
@@ -232,7 +233,9 @@ With immediate role labels a restart of other clicks gains
 +.08126 over history, or +.04398 excluding other rows that share
 clicks with the wearer. With a one-second assumed label delay
 the pooled restart gains −.000041 against recent pooled activity.
-In a separate fixed-weight check on 1,304 identical starts, restoring
+This changes the cue, baseline, split and competing waits too, so
+it cannot isolate the effect of delay. In a separate fixed-weight
+check on 1,304 identical starts, restoring
 competitors whose wearer had already started but whose label was
 pending changes +.00640 to −.02664. Restoring all pending competitors
 gives −.02526. The real delay is unknown. These tests cannot decide

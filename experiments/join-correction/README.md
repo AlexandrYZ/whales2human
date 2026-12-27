@@ -68,9 +68,9 @@ out each recording date with all tag views. Moving to strictly
 earlier timestamps removes four exact onset ties (262 to 258).
 For a provisional end take the last visible mark of each A row
 if more than .25 s old, retracting when another arrives.
-[T-516](../../theories/current/may-own-cycle.md) and
-[#3388](../../theories/failed/pause-prefix.md) used this kind of
-ending rule. Full results and timing bounds are in the
+@abarsegov's [real-time follow-up on #516](../../theories/current/may-own-cycle.md)
+and @ormeilu's [#3388](../../theories/failed/pause-prefix.md)
+used this kind of ending rule. Full results and timing bounds are in the
 [ending audit](../join-end-audit/README.md), plan `8bd7936ae`.
 
 | Same 959 returns | Fitted onset HR | Gain | Positive dates with ≥10 returns |
@@ -95,7 +95,7 @@ p = .002 applies to the original analysis only, as does the
 we no longer select complete B endings with positive follow-up or
 apply the original duplicate screen. A wait competes until the
 next B click or 60 s. With immediate labels, an A restart after
-a gap over one second, following [#3159](../../theories/current/click-restart.md),
+a gap over one second, following @ivan-magda's [#3159](../../theories/current/click-restart.md),
 gained **+.081257** over click history on 1,308 marked starts,
 versus −.000820 for the shifted cue. Removing 154 A rows sharing
 clicks with B within 1 ms reduces the gain to **+.043982**.
@@ -106,7 +106,7 @@ pool *all* roles. The comparison already requires that B did not
 interrupt the last two seconds.
 
 **3. What if a click is reported before its role?** Following
-[#2884](../delayed-roles/README.md), assume immediate marks but
+@weals-theater's [#2884](../delayed-roles/README.md), assume immediate marks but
 roles delayed one second. That delay is a design choice. In the
 [delayed-role audit](../join-blind/README.md), plan `cf3faeacc`,
 the pooled restart gained +.002238 over older history, with a
@@ -146,8 +146,8 @@ single onset hazard ratio and from our log-score differences.
 
 * [#865](../../theories/current/lead-placebo.md) by @YevgeniyMovsesov
   included onsets **after** B as a control. The earlier and later
-  HRs were 2.99 and 1.91, ratio 1.57. The [wider range](../../theories/current/lead-placebo-interval.md)
-  is 1.02–2.39. The May comparison was inconclusive.
+  HRs were 2.99 and 1.91, ratio 1.57. @vikzh's [#1705 sensitivity range](../../theories/current/lead-placebo-interval.md)
+  is 1.02–2.39, without a 95% coverage guarantee. The May comparison was inconclusive.
 * [#1715](../wearer-onset-direction/README.md) by @SeiOkami found
   1.56 on 930 boundary-screened starts, 1.34 with stricter source
   checks and 1.09 when isolating comparison moments in hindsight.
@@ -180,7 +180,8 @@ unclear. Keep inputs private. No manual decisions in this replay.
 
 Two separate agents rebuilt the results from the plans and pinned
 sources before reading scorer outputs. Expected values in plans
-were known. The first used exact times and direct risk comparisons.
+were known. The first used exact times and direct risk comparisons. Its
+jackknife outputs reproduce the old method for diagnosis only.
 The second used counted feature patterns in sparse matrices.
 [Original and replacement fits](ending.txt) and [expanded and
 delayed fits](delay.txt) agree with the three audits to within
