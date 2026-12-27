@@ -39,6 +39,11 @@ forces a zero correction. Squared training instead gave a slope of
 change. The comparison alone cannot identify an outlier or prove that
 one fitting method is generally preferable.
 
+In a post hoc breakdown, [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3676#issuecomment-8122877144)
+reported that absolute fitting gave exactly zero gain over recent
+speed on March 19 for 4,496 of 4,500 supported ascent forecasts.
+These forecasts share the same 68 cases.
+
 ## Scope and counterexamples
 
 The ten batches are 20,000 correlated specifications on the same dates.
