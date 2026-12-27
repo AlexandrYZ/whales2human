@@ -58486,6 +58486,10 @@ P="$D/env/bin/python"; E=experiments/deaf-minute
 
 `mended.py` runs all five programs, unchanged, on records without the faults of the depth sensor. Expect 18 rests of 116, 0 against 4.43 and 2 against 6.97, and `silence starts long before leaving`: this is the result. The original score gives 19 rests of 120, 0 against 4.97 and 3 against 7.95, and the same verdict. `checks.py` was written after the score. No step is manual.
 
+## T-3608 Two listeners on a and i codas
+
+T-3608 · [#3608](https://github.com/DenisSergeevitch/whales2human/pull/3608) · [Plan](coda-two-listeners/plan.md) · [Replay](coda-two-listeners/README.md) · [Result](../theories/current/coda-two-listeners.md). Run `score.py TABLES CLIPS` in `experiments/coda-two-listeners`. Expect `64 pairs`, `broad 0.625  detail 0.898` and `any depth: detail 58 of 64`.
+
 ## T-2776 Click letters
 
 T-2776 · [#2776](https://github.com/DenisSergeevitch/whales2human/pull/2776) · [Plan](click-letters/plan.md) · [Replay](click-letters/README.md) · [Result](../theories/current/click-letters.md). Run `python3 check.py` in `experiments/click-letters`. Expect `22200 clicks` and, for all known callers, `0.025, shuffled 0.012, p 0.0975`.

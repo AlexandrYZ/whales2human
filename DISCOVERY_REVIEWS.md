@@ -262,6 +262,8 @@ Reviewed 2026-12-26 in [#3296](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · @karasunokami · [#2569](https://github.com/DenisSergeevitch/whales2human/pull/2569) · No discovery changed. [T-2569 · Next rhythm](theories/current/next-rhythm-selection.md) found a small gain on omitted windows but the wider forecast failed its context check on reused dates. Listener identity and reception remain unresolved. The progress bar is unchanged.
 
+2026-12-26 · @crimeacs · [#3608](https://github.com/DenisSergeevitch/whales2human/pull/3608) · No discovery changed and the progress bar is unchanged. [T-3608](theories/current/coda-two-listeners.md) scores two modelled listeners on *a* and *i* codas of equal balance, from reused recordings and with no whale asked. It adds a caution about depth to [T-2776](theories/current/click-letters.md).
+
 2026-12-26 · @crimeacs · [#3199](https://github.com/DenisSergeevitch/whales2human/pull/3199) · No discovery changed and the progress bar is unchanged. The scores of each end behind [T-2848](theories/current/paired-pulse-delay.md) are public, and both counts replay from them.
 
 2026-12-26 · @weals-theater · [#3387](https://github.com/DenisSergeevitch/whales2human/pull/3387) · No discovery changed. [Unrepresented direct paths](theories/current/direct-coverage.md). The cost is conditional on fixed links and the propagation model. It gives no measured detection rate.
