@@ -23,6 +23,10 @@ For a research PR, put a short plan in the first commit or draft. Preserve that 
 
 Check the [recordings behind each source](SOURCES.md#which-recordings-overlap) before reserving a test set. Name the dates or encounters in each split, including other tags, excerpts and reannotations of the same event. Explain how you will handle partial dates and uncertain overlap. A new filename or annotation team alone cannot establish independence.
 
+**Fresh recordings first.** Run `python3 -I tools/source_wear.py` on the plan and give its output in the PR. If every source already has 25 or more merged uses, name encounters nobody has scored for this question, or call a positive result **exploratory**. Checks and corrections of earlier results are welcome on any recording. [Why](tools/source-wear.md).
+
+**Enough data or no test.** Score a test of a listener's response only if the calculation in [What could this study detect?](.agents/skills/autoresearch/references/commands/classic.md#what-could-this-study-detect) finds the smallest useful effect in at least 80% of tries. Otherwise leave the outcomes unopened and name the data that is missing.
+
 If you have already seen the outcomes, say **exploratory**. Record changed thresholds and failed versions. Retesting a rule chosen from the same examples is a reproduction or a sensitivity analysis. Confirmation needs independent encounters.
 
 ## Evidence we can review
@@ -54,6 +58,8 @@ A [search through our requests and some advice](tools/who-was-asked.md) are opti
 ## What must change in every merged PR
 
 After obtaining a PR number, review [Discoveries so far](README.md#discoveries-so-far). **Edit the README discovery table only when the evidence adds, qualifies, corrects or withdraws a finding.** Link the supporting evidence in the affected row. Keep untested proposals, dated review notes and “no change” notices out of the README.
+
+**A new positive row about whales needs a test that was fixed before scoring and held.** Until then keep the result in `theories/current/` with the one test that could end it. Rows about methods, corrections and well-supported absences are not affected.
 
 Update all three records below in every PR. The maintainer verifies them and the discovery table against the latest `main` before merging.
 
