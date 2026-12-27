@@ -40,7 +40,7 @@ def four(keep, R, G, place, T, W, X, first=None):
 
 def main():
     R = [r for r in c.table("recordings") if not r["error"]]; place = {r["recording"]: r["place"] for r in R}; dep = {r["recording"]: r["deployment"] for r in R}; G = c.group(c.table("lines"), "recording"); n = counts(R, G); clean = whole(n); P = [p for p in c.ORDER if p in place.values()]
-    T, W, X = [r for r in c.table("cleaned") if r["recording"] in clean], c.whales_away(clean, place), c.tails_and_wind(clean, place); every = set(place); go = lambda name, keep: print(f"   {name:34s} {four(keep, R, G, place, T, W, X)}")
+    T, W, X = [r for r in c.table("cleaned") if r["recording"] in clean], c.whales_away(clean, place), c.tails_and_wind(clean, place); every = dict.fromkeys(sorted(place)); go = lambda name, keep: print(f"   {name:34s} {four(keep, R, G, place, T, W, X)}")
     print("A  ONE PLACE LEFT OUT. False lines and lines gone for 100, distance and waves as rank with its range (99 of 100 on either side) or chance"); go("all", every); [go("without " + p, {k for k in every if place[k] != p}) for p in P]
 
     print("\nB  ONE RECORDER LEFT OUT: the least and the most that each number becomes"); D = sorted(set(dep.values())); V = []

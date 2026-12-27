@@ -27,11 +27,11 @@ C  OTHER LIMITS FOR A CLEAN RECORDING. Lines at least; turned round for each lin
     5 lines, 0.05:  96 clean | false   3.4 (1.5 to 6.3) | gone  68.7 (62.6 to 74.4), 13 ms three times 61 | distance -0.55 (-0.74 to -0.22), 115 whales | waves +0.37, chance 0.0022, 66 recordings
     5 lines, 0.30: 120 clean | false   5.7 (3.5 to 8.2)
     5 lines, 0.50: 125 clean | false   5.8 (3.6 to 8.3)
-   every recording, clean or not: 803 of 4599 = 17.5 of 100 (8.0 to 28.6), 296 recordings
-   only lines with a score of 7.0 or more: 201 of 3575 = 5.6 of 100 (3.4 to 8.3), 149 recordings
-   only lines with a score of 7.5 or more: 145 of 2717 = 5.3 of 100 (3.0 to 8.2), 140 recordings
+   every recording, clean or not: 803 of 4599 = 17.5 of 100 (7.9 to 28.8), 296 recordings
+   only lines with a score of 7.0 or more: 201 of 3575 = 5.6 of 100 (3.4 to 8.2), 149 recordings
+   only lines with a score of 7.5 or more: 145 of 2717 = 5.3 of 100 (3.1 to 8.1), 140 recordings
    only lines with a score of 8.0 or more: 70 of 1768 = 4.0 of 100 (2.3 to 6.0), 116 recordings
-   only lines with a score of 8.5 or more: 41 of 1113 = 3.7 of 100 (1.7 to 6.2), 93 recordings
+   only lines with a score of 8.5 or more: 41 of 1113 = 3.7 of 100 (1.7 to 6.1), 93 recordings
 
 D  WHICH RECORDINGS ARE NOT CLEAN? lines/turned round
    Kauai          5 of  13 clean; 5 have too few lines, 3 too many false ones: kauai_a_05_20160721_232300 4/27, kauai_a_05_20170323_045930 54/15, kauai_a_05_20170415_084030 24/8
