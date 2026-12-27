@@ -1,7 +1,9 @@
 """Write the minute table of S2648R (Pipeline/experiment_clean.RData, OSF g698z, CC BY 4.0, SHA-256 22da2fa0fb7addd25370766265a278a475922f5265cd5bf8181d16ace4602bd9) as npz.
 
-    python3 table.py RDATA out.npz   the minute table
+    python3 table.py RDATA out.csv   the small table: tag, minute, heading, sonar, usable
+    python3 table.py RDATA out.npz   the columns that norway.py and drawn.py need
     python3 table.py RDATA fine      its mean heading against the 5 Hz record of the one whale that has both"""
+import csv
 import gzip
 import hashlib
 import struct
@@ -10,7 +12,7 @@ import sys
 import numpy as np
 
 HASH, AT, FINE = "22da2fa0fb7addd25370766265a278a475922f5265cd5bf8181d16ace4602bd9", 177151528, 640432406
-KEEP = ("Deploy", "datetime", "sfromtot", "tagstart_str", "tagon", "depth_mean", "depth_min", "depth_max", "head_mean", "pitch_mean", "Session", "UPAS", "Lat", "Lon", "Vis_lat", "Vis_lon")
+KEEP = ("Deploy", "datetime", "sfromtot", "tagstart_str", "tagon", "depth_mean", "depth_min", "depth_max", "head_mean", "pitch_mean", "Session", "UPAS", "DW_pres", "Lat", "Lon", "Vis_lat", "Vis_lon")
 
 
 def item(d, i):
@@ -68,25 +70,55 @@ def frame(d, at, keep):
     return out
 
 
+NO_COMPASS = ("sw16", "sw17_184a")               # no working magnetometer
+NO_DEPTH = "sw19_255d"                          # tools/known-faults.csv
+SILENT = ("Baseline", "NSF", "NSS")             # NSF, NSS: the ship passes without sonar. All else that does not begin with Post is a source that sounds
+
+
+def small(m, path):
+    """one row a minute, as csv"""
+    turn = np.degrees(m["head_mean"]) % 360
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(("tag", "start_utc", "heading_deg", "pitch_deg", "least_depth_m", "sonar", "session", "usable"))
+        base, test = {}, 0
+        for k, tag in enumerate(m["Deploy"]):
+            s = m["Session"][k]
+            sonar = m["UPAS"][k] not in ("", "None") or not (s in SILENT or s.startswith("Post"))
+            test += s in ("TSF", "TSS")
+            if s == "Baseline" and sonar:
+                base[str(tag)] = base.get(str(tag), 0) + 1
+            w.writerow((tag, str(np.datetime64(round(m["datetime"][k] * 1000), "ms"))[:-2], f"{turn[k]:.1f}", f"{np.degrees(m['pitch_mean'][k]):.1f}",
+                        "" if tag == NO_DEPTH else f"{m['depth_min'][k]:.1f}", "yes" if sonar else "no", s, "no" if tag.startswith(NO_COMPASS) else "yes"))
+    raw = open(path, "rb").read()
+    print(len(m["Deploy"]), "minutes of", len(set(m["Deploy"])), f"tags, {len(raw)} bytes, SHA-256", hashlib.sha256(raw).hexdigest())
+    good = {t for t in m["Deploy"] if not t.startswith(NO_COMPASS)}
+    print(len(good), "tags with a compass not known to have failed,", int(np.isin(m["Deploy"], list(good)).sum()), "minutes")
+    print("Baseline:", int((m["Session"] == "Baseline").sum()), "minutes,", sum(base.values()), "with a mark of a sonar:", base, "| TSF and TSS:", test, "minutes")
+
+
 def fine(d):
     f, m = frame(d, FINE, ("datetime", "whale", "pitch", "head", "head_norm")), frame(d, AT, KEEP)
     whale, = set(f["whale"])
     i = m["Deploy"] == whale
     turn = lambda x: np.degrees(np.angle(np.exp(1j * x)))
     print(whale, i.sum(), "minutes. head less head_norm:", np.quantile(turn(f["head"] - f["head_norm"]), (0, 1)).round(2), "degrees")
-    circle, plain, cross, true = [], [], [], []
+    circle, plain, cross, true, pitch = [], [], [], [], []
     for t in m["datetime"][i]:
         a, b = np.searchsorted(f["datetime"], (t - 1e-6, t + 60 - 1e-6))
         h, q = f["head"][a:b], f["pitch"][a:b]
         circle.append(np.angle(np.exp(1j * h).mean()))
         plain.append(h.mean())
         cross.append((abs(np.diff(h)) > np.pi).any())
+        pitch.append((np.angle(np.exp(2j * q).mean()) / 2, q.mean()))
         true.append((np.cos(q) * np.exp(1j * h)).mean())
     head, cross, true = m["head_mean"][i], np.array(cross), np.array(true)
     for name, x in (("circular", circle), ("ordinary", plain)):
         e = abs(turn(np.array(x) - head))
         print(f"head_mean against the {name} mean of the minute that begins at datetime: largest difference {e.max():.1f} degrees, "
               f"{e[cross].max():.1f} in the {cross.sum()} minutes that cross 180 degrees")
+    e = np.degrees(abs(np.array(pitch) - m["pitch_mean"][i][:, None])).max(0)
+    print(f"pitch_mean against half the circular mean of the doubled pitch: largest difference {e[0]:.1f} degrees, against the ordinary mean {e[1]:.1f}")
     ours, deep = np.cos(m["pitch_mean"][i]) * np.exp(1j * head), m["depth_min"][i] > 100
     print(f"our vector of a minute against that of the 5 Hz record, {deep.sum()} minutes below 100 m: "
           f"{(true * ours.conj()).real[deep].sum() / (abs(true) * abs(ours))[deep].sum():+.3f}")
@@ -98,6 +130,8 @@ if __name__ == "__main__":
     d = gzip.decompress(raw)
     if sys.argv[2] == "fine":
         fine(d)
+    elif sys.argv[2].endswith(".csv"):
+        small(frame(d, AT, KEEP), sys.argv[2])
     else:
         out = frame(d, AT, KEEP)
         np.savez(sys.argv[2], **out)

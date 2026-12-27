@@ -7143,6 +7143,18 @@ and indsummary Start_UTC as a check. Compare regular-click intervals with
 2019 encounter as [S160W](#s160w-norway-2019-paired-tags),
 [S164F](#s164f-double-deployments) and [S300F](#s300f-norwegian-depth-plots).
 
+The [page on the headings](theories/current/norway-heading.md) (@codeproger)
+reads from mtab_all Deploy, datetime, sfromtot, tagstart_str, tagon,
+depth_mean, depth_min, depth_max, head_mean, pitch_mean, Session, UPAS,
+DW_pres, Lat, Lon, Vis_lat and Vis_lon, and from the 5 Hz frame of
+sw17_191a (at uncompressed byte 640432406) datetime, whale, pitch, head
+and head_norm. The function `summarise_mtab` in this file was read as
+text, not run. It says how the means of a minute are made.
+**head_mean of the seven tags of 2016 and of sw17_184a must not be used,**
+their magnetometers failed. [table.py](experiments/tagged-course/norway/table.py)
+writes a small table of the headings under the same CC BY 4.0. No rows
+of the source are stored here.
+
 [T-3375](theories/current/buzz-key.md) extends this to the 2019 BUZZ
 events across all available deployments and to the 37,301 × 182
 mtab_all frame at uncompressed offset 177151528. Compare deployment
@@ -8642,6 +8654,12 @@ Ignore acoustic overlays. Credit @lazarevtill in
 for the [source ID](https://github.com/lazarevtill/whales2human/blob/0fd913c352c41213177e4bdf8ed40b2f8da14e8c/SOURCES.md#s300f-norwegian-depth-plots),
 plot approach and [motion check](https://github.com/lazarevtill/whales2human/blob/0fd913c352c41213177e4bdf8ed40b2f8da14e8c/experiments/buzz-ffi-plan.md).
 New extraction and forecast windows on overlapping recordings.
+
+The [page on the headings](theories/current/norway-heading.md) (@codeproger)
+reads the lines of heading, pitch and depth of sw19_241b (PDF page 197)
+and sw19_250a (258, 260, 263, 266) with [drawn.py](experiments/tagged-course/norway/drawn.py),
+and seven pages of tags that also have a table as a check. Only means of
+minutes are used. No figure or curve is stored here.
 
 ## S340A Azores dive segments
 
