@@ -30,6 +30,12 @@ out for prediction. Omitting one score did not change training.
 The original borrowed timing gains for total upward travel reproduced
 at 31.565 and 5.178 mm. All four planned net gains exceeded 1e-10 m.
 
+In a [post hoc check](https://github.com/DenisSergeevitch/whales2human/pull/3937#issuecomment-8123027406),
+@crimeacs reported the following results.
+At four seconds, 230 of 900 supported models (25.6%) passed all four
+contrasts. They share the same windows, so this fraction measures how
+common a pass was within this set.
+
 ## Why this does not establish a response
 
 The same whale can occur across the training and test dates. The [wearer audit](../../experiments/tag-names/names.txt)
