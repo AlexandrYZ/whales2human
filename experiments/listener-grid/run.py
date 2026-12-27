@@ -82,7 +82,7 @@ def scan(files, folder, unit, reverse, compare):
     stats = Counter()
     changes = []
     dates, weeks, flip_dates, flip_weeks = set(), set(), set(), set()
-    keys = set()
+    keys, at_zero, old = set(), [], []
     baseline, literal = np.zeros(3, int), np.zeros(3, int)
     for f, t, az in readings(files, folder):
         dates.add(f.day)
@@ -92,6 +92,10 @@ def scan(files, folder, unit, reverse, compare):
         changes.append(series(out, f.week))
         first = out.totals()[0]
         baseline += first
+        if first[0]:
+            at_zero.append(f)
+        if len(f.original):
+            old.append(f)
         if compare:
             raw, same = literal_zero(f, t, az)
             literal += raw
@@ -104,6 +108,10 @@ def scan(files, folder, unit, reverse, compare):
         stats["peaks"] += len(t)
     print(files[0].year, "file dates/weeks, boundaries, open cells",
           len(dates), len(weeks), len(keys), len(keys))
+    for label, group in [("printed", old), ("zero", at_zero)]:
+        print(label, "supported starts/files/dates/weeks",
+              sum(len(f.starts) for f in group), len(group),
+              len({f.day for f in group}), len({f.week for f in group}))
     print("zero N active before after", *baseline)
     if compare:
         print("unrounded zero N active before after", *literal)
@@ -145,7 +153,8 @@ def main(folder):
     print("Published N weeks points low high", values(bounds.fixed(tables, (0, 0))))
     print("active before after", *sum(x for _, x in printed))
     week = min((-int(n), int(w)) for p in tables for n, w in zip(p.n[0], p.weeks))[1]
-    print("Most represented published week", week)
+    print("Most represented published week", week,
+          "original cases", sum(int(p.n[0, p.weeks == week].sum()) for p in tables))
     for name, unit, reverse in [("primary", UNIT, False), ("reverse", UNIT, True),
                                  ("coarser", 10000, False)]:
         print("Search", name, flush=True)

@@ -1,13 +1,17 @@
 Published N weeks points low high 1047 54 -0.994906 -2.712843 +0.481287
 active before after 3399 3274
-Most represented published week 2849
+Most represented published week 2849 original cases 81
 Search primary
 2022 file dates/weeks, boundaries, open cells 111 31 127622 127622
+printed supported starts/files/dates/weeks 271 251 103 30
+zero supported starts/files/dates/weeks 270 250 103 30
 zero N active before after 584 1911 1769
 unrounded zero N active before after 584 1911 1769
 always matched and both signs in open cells, dates/weeks 3 3
 always=567 at_zero=572 both=5 both_always=4 both_open=5 both_open_always=4 cases=591 ever=573 files=284 flip_files=3 matched_raw=572 peaks=138026 roster_size_changes=8 start_flips=2 starts=310 zero_mismatches=0
 2024 file dates/weeks, boundaries, open cells 71 25 103439 103439
+printed supported starts/files/dates/weeks 178 166 65 24
+zero supported starts/files/dates/weeks 178 166 65 24
 zero N active before after 464 1441 1444
 unrounded zero N active before after 464 1441 1444
 always matched and both signs in open cells, dates/weeks 0 0
@@ -46,10 +50,14 @@ fixed 1549707 289451 : 964 53 -1.383126 -3.148795 +0.177775
 every choice inside the margin by this bound True
 Search reverse
 2022 file dates/weeks, boundaries, open cells 111 31 127622 127622
+printed supported starts/files/dates/weeks 271 251 103 30
+zero supported starts/files/dates/weeks 270 250 103 30
 zero N active before after 586 1913 1771
 always matched and both signs in open cells, dates/weeks 3 3
 always=536 at_zero=557 both=5 both_always=4 both_open=5 both_open_always=4 cases=591 ever=557 files=284 flip_files=3 peaks=138026 roster_size_changes=6 start_flips=2 starts=310
 2024 file dates/weeks, boundaries, open cells 71 25 103439 103439
+printed supported starts/files/dates/weeks 178 166 65 24
+zero supported starts/files/dates/weeks 178 166 65 24
 zero N active before after 463 1441 1445
 always matched and both signs in open cells, dates/weeks 0 0
 always=409 at_zero=435 both=0 both_always=0 both_open=0 both_open_always=0 cases=456 ever=437 files=186 peaks=110133 roster_size_changes=13 start_flips=3 starts=202
@@ -63,10 +71,14 @@ fixed 65805 944833 : 1048 54 -1.041667 -2.750010 +0.407375
 every choice inside the margin by this bound True
 Search coarser
 2022 file dates/weeks, boundaries, open cells 111 31 10000 10000
+printed supported starts/files/dates/weeks 271 251 103 30
+zero supported starts/files/dates/weeks 270 250 103 30
 zero N active before after 584 1911 1769
 always matched and both signs in open cells, dates/weeks 3 3
 always=567 at_zero=572 both=5 both_always=4 both_open=5 both_open_always=4 cases=591 ever=573 files=284 flip_files=3 peaks=138026 roster_size_changes=8 start_flips=2 starts=310
 2024 file dates/weeks, boundaries, open cells 71 25 10000 10000
+printed supported starts/files/dates/weeks 178 166 65 24
+zero supported starts/files/dates/weeks 178 166 65 24
 zero N active before after 464 1441 1444
 always matched and both signs in open cells, dates/weeks 0 0
 always=439 at_zero=446 both=0 both_always=0 both_open=0 both_open_always=0 cases=456 ever=446 files=186 peaks=110133 roster_size_changes=10 start_flips=3 starts=202
