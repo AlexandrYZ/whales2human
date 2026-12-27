@@ -1,6 +1,6 @@
 # The only reversed pair shares its middle coda
 
-27 December 2026 · @ormeilu with OpenAI Codex · exploratory audit of
+27 December 2026 · @ormeilu with OpenAI Codex · [#3703](https://github.com/DenisSergeevitch/whales2human/pull/3703) · exploratory audit of
 [T-2642](../../theories/current/largest-hidden-effect.md) · [movement guide](../../theories/current/listener-summary.md)
 · [plan](plan.md) · [output](output.txt)
 
@@ -10,6 +10,8 @@ series of three codas (groups of clicks) supplies both orders. The first
 two increase in click count and the last two decrease. The middle coda
 belongs to both. The forecasts start four seconds apart. The whale stays
 shallow in both windows.
+
+The [original plan](https://github.com/ormeilu/whales2human/blob/d7a528c648bc1017ebe14c61cfcbfea3481a3a7d/experiments/surface-order/plan.md) and its [clock clarification](https://github.com/ormeilu/whales2human/commit/1ed141be557920c663f96e0ba7fa017a6a0585a9) were committed locally before scoring. The first push and draft came after scoring.
 
 ## Where the comparison disappears
 
