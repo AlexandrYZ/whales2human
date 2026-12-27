@@ -86,3 +86,38 @@ Every step runs identically on every selected blind Test file:
 | `z >= 7.0, w <= 7` | 21/64 (32.8%) | 3/64 (4.7%) | 5/64 (7.8%) | 0/64 (0.0%) | 0/64 (0.0%) | 0 / 0 | 38/40 (95.0%) |
 | **`z >= 7.5, w <= 7`** | **18/64 (28.1%)** | **2/64 (3.1%)** | **0/64 (0.0%)** | **0/64 (0.0%)** | **0/64 (0.0%)** | **0 / 0** | **38/40 (95.0%)** |
 | `z >= 7.0, w <= 6` | 20/64 (31.2%) | 2/64 (3.1%) | 5/64 (7.8%) | 0/64 (0.0%) | 0/64 (0.0%) | 0 / 0 | 38/40 (95.0%) |
+
+## 6. Pre-Registered Wave 2 Addendum (Active-Season Powered Replication)
+
+**Frozen before downloading or inspecting any Wave 2 audio file.**
+
+### 6.1 Motivation & Immutability of Wave 1
+Wave 1 (plan `b2dd7f7ba5`, `120` blind Test files across `12` months) decoded with `0` errors and found `0 / 50` active files during polar winter (`2017-01` through `2017-05`). That left only `26 / 120` active files (`84` active `30 s` windows): primary `real_rz = 6/84 (7.1%, 3 months)` vs `0/84` jitter and `0/84` swap (`p = 0.0156`), `Zone B / Zone C = 0 / 0` (`p = 1.000`), verdict `FAIL / UNDERPOWERED`. All Wave 1 scripts and artifacts (`score.py`, `manifest.csv`, `test_windows.csv`, `results.txt`) remain completely untouched.
+
+### 6.2 Deterministic Wave 2 Sample (`420` Strictly Disjoint Unseen Files)
+- **Active months only:** `2016-08` (`20160811`..`20160831`), `2016-09`, `2016-10`, `2016-11`, `2016-12`, and `2017-07` (`20170701`..`20170718`). Dev dates (`<= 2016-08-10`) remain strictly excluded.
+- **Disjointness:** Exclude all `120` filenames recorded in `experiments/midwater-three-ears/manifest.csv`.
+- **Interior-midpoint sampling & spacing guard:** Within each of the `6` active months, sort remaining `.flac` files lexicographically (UTC timestamp order `YYYYMMDD-HHMMSS`) and select `70` interior-midpoint targets at `idx = int((k + 0.5) * len(avail) / 70)` for `k = 0..69`. Enforce a global minimum separation of `>= 4.0 h` (`>= 14,400 s`) between consecutive selected Wave 2 files across the full sorted `420`-file manifest (if a target timestamp is `< 14,400 s` after the previously accepted file, advance `idx` within that month until `>= 14,400 s` holds). Interior midpoints provide `~6.04 h` mean spacing even in the shortest month (`2017-07`, `424.6 h`) and `>= 8.7 h` across month boundaries, eliminating Wave 1's month-boundary clustering.
+- **Manifest:** Record `file`, `gcs_path`, `month`, `date`, `utc_ts`, `size_bytes`, `md5_b64`, `crc32c`, and `month_total_avail` in `manifest_wave2.csv`. Delete every `.flac` immediately after decoding inside a `finally:` block; commit zero raw audio.
+
+### 6.3 Frozen Scoring & Nulls
+- Identical signal processing, thresholds (`z >= 7.5, w <= 7 ms` primary; `z >= 6.5, w <= 7 ms` secondary), ICI guard, double-surface guard, Zone B (`[1120, 1752] ms`, `632 ms`) and Zone C (`[1780, 2200] ms`, `420 ms`), and straight-ray `(r, z_w)` solver (`z_s = 808 m`, `H = 2,100 m`, `c = 1,475 m/s`, residual `<= 15.0 m`, bounds `r in [50, 20000] m`, `z_w in [20, 2050] m`) from Section 3.
+- **Distinct fixed Wave 2 jitter seed:** `20261229`, applied deterministically in sorted `(manifest_idx, t0)` order after parallel download/decode completes.
+- **Cross-file swapped-trigger null:** Apply window `i`'s triggers to the next active window from a **different file**.
+
+### 6.4 Pre-Registered Wave 2 Verdict Gates (Primary: `z >= 7.5, w <= 7 ms`)
+Wave 1 gates are retained without weakening, with an added independent-encounter (file-level) requirement:
+- **Gate 1 (Window + Independent-Encounter Excess):**
+  - `real_rz >= 20` solved 3-ear windows across `>= 4` distinct calendar months.
+  - Window-level paired exact McNemar `p < 0.01` AND count ratio `>= 5.0x` versus **jitter null** AND versus **swapped-trigger null**.
+  - Leave-one-month-out (`LOMO`): minimum excess `> 0` AND ratio `>= 3.0x` across every held-out month versus both nulls.
+  - **Encounter-level independence:** `>= 10` distinct files (each `>= 4.0 h` apart) with `>= 1` primary `real_rz`, AND file-level paired exact McNemar `p < 0.01` versus **jitter null** AND versus **swapped-trigger null**.
+- **Gate 2 (Physical Bottom Ceiling `Zone B > Zone C`):**
+  - Sharp non-ICI peak rate per `100 ms` in **Zone B (`[1120, 1752] ms`, `632 ms`)** strictly exceeds **Zone C (`[1780, 2200] ms`, `420 ms`)** with exact one-sided binomial `p < 0.01` (`p0 = 632 / (632 + 420) = 0.6008`).
+- **Additional pre-registered diagnostics (descriptive, non-gating):**
+  - Adjacent-window continuity (`adj_cont`) on primary `real_rz` windows vs. cross-file non-adjacent `real_rz` pair match rate under the identical `(±20 ms, ±35 ms)` tolerance.
+  - Solver-bound audit (`r_m >= 19,990 m`), reporting both total and interior (`r_m < 19,990 m`) counts.
+  - Cross-echo click cepstrum `IPI` (`3.0–9.0 ms`, `[2000, 14000] Hz`, `12 ms` snippet `[i0 - 96 : i0 + 480]` around local Hilbert peak of direct, echo 1, and echo 2 clicks; real cepstrum `ifft(log(abs(fft(seg)) + 1e-9)).real` averaged across triggers over samples `[144..432]`, SNR = `peak / (1.4826 * MAD)`) on primary `real_rz` windows, reporting agreement when both SNRs `>= 2.0x` as a descriptive `T-3412`-style single-whale check.
+  - Descriptive broadband Hilbert-peak polarity (`[1000, 8000] Hz`) as in Section 3.
+- **Overall verdict rule:** `PASS` (Gate 1 PASS and Gate 2 PASS), `PARTIAL` (Gate 1 PASS and Gate 2 FAIL), or `FAIL` (Gate 1 FAIL).
+
