@@ -3,6 +3,8 @@
 
 [T-3343 · Listener sign test under incomplete coverage](listener-sign-coverage/README.md) · [Frozen plan](listener-sign-coverage/plan.md). Exact synthetic replay. Expect 39 recruits for the one-encounter deletion rule at 75% scoreability and a 75% positive-sign alternative.
 
+[T01 · Return to cycling](../theories/failed/glide-return.md#limits-and-replay) · [Plan](glide-return/plan.md) · [Run](glide-return/run.py) · [Independent count](glide-return/check.py). Reproduce three crossings in five windows. All five already had repeated motion.
+
 **Inputs.** [`tools/originals.py`](../tools/originals.md) fetches the original files that a study pins, for example `python3 tools/originals.py get "$D" experiments/duet` ([#3093](https://github.com/DenisSergeevitch/whales2human/pull/3093)).
 
 
