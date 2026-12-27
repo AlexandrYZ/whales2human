@@ -31,7 +31,7 @@ not measured precision. Use the .012 resolution from
 [#2251](../../theories/current/date-weights.md). Require the sharp
 worst-case error strictly below .012 for the equal-date mean,
 at least four of six dates, each leave-one-date-out mean, the mean
-without 078a, 085a and 090b (FORK), and without 061b and 090b
+without 078a, 085a and 090b (repeat set), and without 061b and 090b
 (suspect posture). An attainable .012 defeats that comparison.
 Report an unresolved numerical bracket as inconclusive.
 Estimate the entire pooled boundary even if the prediction fails.
