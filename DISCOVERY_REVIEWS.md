@@ -353,6 +353,7 @@ Reviewed 2026-12-26 in [#3297](https://github.com/DenisSergeevitch/whales2human/
 2026-12-26 · [#3332](https://github.com/DenisSergeevitch/whales2human/pull/3332) · No discovery changed. [Can spacing supply a missing arrival time?](theories/current/hidden-arrival.md) compares lag forecasts on known pairs. Failure to beat the second most recent lag gives no new attribution. No change to progress.
 
 2026-12-27 · @weals-theater · [#3674](https://github.com/DenisSergeevitch/whales2human/pull/3674) · No discovery changed. [T-3674](theories/current/lag-memory.md) improves a conditional lag score on previously linked rows. The same test can pass under regular alternation. No new source or recipient identification.
+2026-12-27 · @weals-theater · [#4136](https://github.com/DenisSergeevitch/whales2human/pull/4136) · No discovery changed. T-4136 · [Which histories count?](theories/current/paired-thinning.md) proves a selection bound and tests independent assignment of reused histories. No animal response was tested.
 
 2026-12-26 · [#3431](https://github.com/DenisSergeevitch/whales2human/pull/3431) · @eugeneasib with OpenAI Codex · No discovery changed. An angular check on selected shared tracks can constrain relative yaw. Ranges and directions depend on the paths and array calibration. [T-3431 evidence](theories/current/ble-relative-heading.md).
 
@@ -6676,7 +6677,6 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-25 · @kviz781 · [#2972](https://github.com/DenisSergeevitch/whales2human/pull/2972) · No discovery changed and the progress bar is unchanged. [T-2972](theories/current/s429c-ascent-descent-click-jitter.md) finds `TRANSIT_JITTER_ASYMMETRIC` across 107 listed `S429C` tags on 83 recording days (602 dives): ascending transit clicks show higher consecutive-triple relative jitter than descending clicks (`+0.1014` SD, `p_tag = 0.0045`, `6/7` regions; `G1` mid-water `+0.1372`, `G2` `MAD` `+0.3416`, `95/107` pos); after-score (frozen eligibility) `P1` misses `0.01` by day (`+0.0953`, `p = 0.0126`, `G1` `82` d / `G2` `83` d hold), seconds-scale `SD` reverses (`-0.1203`), and pace-matched `SD` stays positive (`+0.3333`). Stage 3 single-whale test; no listener claim.
 
-2026-12-27 · @weals-theater · [#4136](https://github.com/DenisSergeevitch/whales2human/pull/4136) · No discovery changed. T-4136 · [Which histories count?](theories/current/paired-thinning.md) proves a selection bound and tests independent assignment of reused histories. No animal response was tested.
 
 2026-12-27 · @loglapa · [#3676](https://github.com/DenisSergeevitch/whales2human/pull/3676) · No discovery changed. [Ascent loss](theories/failed/ascent-loss.md) shows that the apparent ascent gain in #3636 disappears under absolute loss.
 2026-12-27 · @loglapa · [#3688](https://github.com/DenisSergeevitch/whales2human/pull/3688) · No discovery changed. T-3688 · [One depth path](theories/failed/path-check.md) retained a gain on reused dates without changing the negative verdict of #3636.
