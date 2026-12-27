@@ -249,3 +249,34 @@ or pause. Require multiple prior turns each, document continuous
 coverage and count usable entries per date before scoring. Separate
 who starts next from B's own return time. No current result
 establishes hearing, intent, yielding or meaning.
+
+## Can a pause forecast travel between exchanges?
+
+27 December 2026 · @v-boop-bop with OpenAI Codex · [#4053](https://github.com/DenisSergeevitch/whales2human/pull/4053) · [Exploratory method](../../experiments/third-entry/pause-plan.md) · [Replay and sources](../../experiments/third-entry/README.md#replaying-the-pause-forecast)
+
+**Matching the elapsed pause helped predict the next listed click within the current exchange. The advantage failed with earlier exchanges on the same recorder.** This is a check on the wearer's own pace. The outside onset sets the clock. Neither forecast uses the sound of the incoming coda.
+
+At each repeated outside label, take the time since the most recent wearer click. Find up to five past clicks followed by at least that much uninterrupted time and a full four seconds of follow-up after that point. Average their remaining waits, capping each at four seconds. Compare with starting the clock immediately at each past click. A continuation counts. This avoids the particular coda split in [#3200](https://github.com/DenisSergeevitch/whales2human/pull/3200), although missed clicks or role changes can still alter the result.
+
+### The same 266 repeat cues
+
+Mean absolute wait error in seconds, each recording date weighted equally. The ranges show the change with pause matching after omitting one date at a time. Negative values favor matching.
+
+| Examples available before the cue | Match pause | Ignore pause | Change across omissions |
+| --- | ---: | ---: | ---: |
+| Current exchange | 0.912 | 1.086 | −0.217 to −0.125 |
+| Earlier completed exchanges | 1.181 | 1.142 | −0.011 to +0.091 |
+
+Start outside the seven paired blocks below. Of 397 repeats, 16 lacked a known original return outcome, one had incomplete intervals and 34 lacked current examples. Of the remaining 346, 77 lacked a usable earlier block and three more lacked an earlier pause match. The 266 common targets span 69 blocks, 16 tags and 11 dates. March 26, 2015 is a counterexample even locally. Matching raised error from 0.910 to 1.162 s.
+
+Earlier examples are also older. Within the same exchange, 107 cues allowed two sets of five examples with no overlap between sets of follow-up windows. Recent versus older error was 0.772 versus 0.866 s with pause matching and 0.832 versus 0.818 s without it. Exchange context and recency remain confounded in the main comparison.
+
+The earlier pause forecasts used 513 distinct clicks 1,314 times. Of 266 forecasts, 245 shared a reference click. Spacing targets by at least 11 seconds retained 135 cases. The earlier rule still missed by 1.155 versus 1.097 s. Spacing cannot make the histories independent.
+
+**A different question gives a different result.** For whether a click was listed by four seconds, the current pause rule had lower Brier error on all 346 repeats (0.107 versus 0.118). Keeping all 332 cues on the 11 comparison dates already reversed this (0.115 versus 0.111). On the 266 shared cues the scores were 0.148 versus 0.138. The date change removes April 24 in both 2014 and 2016. Equal date weighting gave four cues on April 24, 2016 as much weight as 105 on March 2, 2015. See the [date and pooled results](../../experiments/third-entry/pause.txt).
+
+### The separate first-label comparison
+
+Of the original 69 cues, six first appearances and 41 repeats remained comparable within the same blocks under both histories. The observed first-minus-repeat gap in listed clicks by four seconds was −29.54 percentage points. The current and earlier pause forecasts gave −2.35 and −0.29 points. Neither reproduced the observed gap. This small comparison cannot distinguish a response from other changes in pace or assignment.
+
+These are retrospective annotations of reused [S19A](../../SOURCES.md#s19a-retagged-deployment) recordings. [S06](../../SOURCES.md#s06-depth-and-posture) bounds screen attachment at the cue. No acoustic path, identity or continuous detection was verified. A missing mark need not mean silence. The [shared rhythm guide](shared-rhythm.md#when-to-revisit-a-timing-question) still applies. On new synchronized encounters, match history age as well as prior activity and establish who could hear the cue.
