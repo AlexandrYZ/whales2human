@@ -184,3 +184,17 @@ only the class containing a B start would contradict the proposed
 explanation for the reversal. Repeat without 2 March by leaving its
 test scores out, with the original fits. No attempt to detect those
 starts from the sound. These are retrospective diagnostics.
+
+## Can partial removal of uncertain alternatives erase the sign flip?
+
+Post hoc, 27 December. Deleting all uncertain alternatives on the
+1,295 common events inside their segment gave +0.00512950 when
+keeping only surviving waits, −0.02818029 after restoring expired
+alternatives. Neither endpoint alone implies the signs hold for
+partial deletions. For each of the eight settings above with trimming
+on or off, extend each *trimmed* calculation by allowing arbitrary
+subsets of the uncertain alternatives, retaining the same events
+and weights. Apply the planned ratio bound separately for each
+restoration. Require strictly positive lower bound for survivors
+and strictly negative upper bound after restoring hidden starts
+or all expired alternatives. Otherwise leave censoring unresolved.
