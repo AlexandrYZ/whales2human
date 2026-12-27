@@ -1,4 +1,5 @@
 """Reproduce the two-receiver calibration of #3739 from T-2986."""
+
 import csv
 import hashlib
 import itertools
@@ -52,10 +53,11 @@ def choose(r, w, t):
             continue
         ids = tuple(sorted((x, y)))
         cue = other(past[0], ids, ends, t - H, t)
-        a, b = [{k: np.array([m.t for m in v], dtype=np.int64)
-                 for k, v in tracks.items() if len(v) >= 12} for tracks in past]
-        links = [(i, j, lag) for i in a for j in b
-                 if (lag := base["clock"](a[i], b[j])) is not None]
+        a, b = [
+            {k: np.array([m.t for m in v], dtype=np.int64) for k, v in tracks.items() if len(v) >= 12}
+            for tracks in past
+        ]
+        links = [(i, j, lag) for i in a for j in b if (lag := base["clock"](a[i], b[j])) is not None]
         left, right = [Counter(edge[n] for edge in links) for n in (0, 1)]
         paired = {i: (j, lag) for i, j, lag in links if left[i] == right[j] == 1}
         return ids, ends, cue, tuple(eligible[k][2:] for k in ids), tuple(paired.get(k) for k in ids)
@@ -63,28 +65,32 @@ def choose(r, w, t):
 
 
 def other(r, pair, ends, lo, hi):
-    return any(lo <= m.t < hi and all(apart(m, e) for e in ends)
-               for k, v in r.items() if k not in pair for m in v)
+    return any(
+        lo <= m.t < hi and all(apart(m, e) for e in ends) for k, v in r.items() if k not in pair for m in v
+    )
 
 
 def readout(r, w, t, decision, edit="natural"):
     pair, ends, _, _, links = decision
 
     def marks(v, origin, lo, hi, cut=None):
-        return any(origin + lo * H <= m.t < origin + hi * H and
-                   (cut is None or not origin + cut * H <= m.t < origin + (cut + 3) * H)
-                   for m in v)
+        return any(
+            origin + lo * H <= m.t < origin + hi * H
+            and (cut is None or not origin + cut * H <= m.t < origin + (cut + 3) * H)
+            for m in v
+        )
 
     cut = None if edit == "natural" else 0
     blank = not any(marks(r[i], t, 0, 3, cut) for i in pair)
     back = all(marks(r[i], t, 3, 5, cut) for i in pair)
     third = edit not in ("blackout", "correlated") and other(r, pair, ends, t + 12000, t + 36000)
     shift = {"pause": 0, "late": 0.5, "correlated": 0}.get(edit)
-    flank = all(marks(w[j], t + lag, lo, hi, shift)
-                for j, lag in links for lo, hi in ((-3, 0), (3, 5)))
+    flank = all(marks(w[j], t + lag, lo, hi, shift) for j, lag in links for lo, hi in ((-3, 0), (3, 5)))
     veto = any(marks(w[j], t + lag, 0.25, 2.75, shift) for j, lag in links)
-    bits = "".join(str(int(blank and back and ok))
-                   for ok in (True, third, flank and not veto, third and flank and not veto))
+    bits = "".join(
+        str(int(blank and back and ok))
+        for ok in (True, third, flank and not veto, third and flank and not veto)
+    )
     return bits, blank, back, flank, veto
 
 
@@ -95,8 +101,10 @@ def forecasts(r, w, **locator):
         t = sec * H
         dec = choose(r, w, t)
         # Truncate both futures and add a mark at the exact boundary to every track.
-        changed = [{k: [m for m in v if m.t < t] + [base["Mark"](t, 0, 0)]
-                    for k, v in tracks.items()} for tracks in (r, w)]
+        changed = [
+            {k: [m for m in v if m.t < t] + [base["Mark"](t, 0, 0)] for k, v in tracks.items()}
+            for tracks in (r, w)
+        ]
         assert dec == choose(*changed, t)
         if dec is None:
             flow["no steady pair"] += 1
@@ -108,22 +116,38 @@ def forecasts(r, w, **locator):
             continue
         flow[label + " linked"] += 1
 
-        def active(start, stop):
+        def active(start, stop, t=t, pair=pair):
             return sum(any(t + start * H <= m.t < t + stop * H for m in r[k]) for k in pair)
 
         bits, blank, back, flank, veto = readout(r, w, t, dec)
-        row = dict(locator, sec=sec, pair=pair, links=links, bins=bins, cue=int(cue),
-                   prior=int(active(-10, -7) == 0), ongoing=int(active(0, 1) == 2),
-                   blank=int(blank), back=int(back), flank=int(flank), veto=int(veto),
-                   natural=bits, match="")
+        row = dict(
+            locator,
+            sec=sec,
+            pair=pair,
+            links=links,
+            bins=bins,
+            cue=int(cue),
+            prior=int(active(-10, -7) == 0),
+            ongoing=int(active(0, 1) == 2),
+            blank=int(blank),
+            back=int(back),
+            flank=int(flank),
+            veto=int(veto),
+            natural=bits,
+            match="",
+        )
+        planted = active(0, 3) == 2
         for edit in EDITS:
-            row[edit] = readout(r, w, t, dec, edit)[0] if active(0, 3) == 2 else ""
+            row[edit] = readout(r, w, t, dec, edit)[0] if planted else ""
         rows.append(row)
     for a in rows:
         if not a["cue"]:
             continue
-        options = [b for b in rows if not b["cue"] and not b["match"]
-                   and (b["pair"], b["bins"]) == (a["pair"], a["bins"])]
+        options = [
+            b
+            for b in rows
+            if not b["cue"] and not b["match"] and (b["pair"], b["bins"]) == (a["pair"], a["bins"])
+        ]
         if options:
             b = min(options, key=lambda x: (abs(x["sec"] - a["sec"]), x["sec"]))
             a["match"], b["match"] = b["sec"], a["sec"]
@@ -135,9 +159,13 @@ def panel(folder):
         pin, name = line.split()
         path = (folder if name.endswith(".parquet") else HERE.parents[1]) / name
         if name.endswith("days.csv"):
-            old = subprocess.check_output(["git", "show", "a2aac97bdf342700b94b5f4587fc325d2dbad2a6:" + name])
+            old = subprocess.check_output(
+                ["git", "show", "a2aac97bdf342700b94b5f4587fc325d2dbad2a6:" + name]
+            )
+
             def blake(blob):
                 return [r for r in blob.splitlines() if r.startswith((b"BLE2018-384,", b"BLE2019-705,"))]
+
             if hashlib.sha256(old).hexdigest() != pin or blake(old) != blake(path.read_bytes()):
                 raise ValueError("Blake rows changed")
             pin = "9a61e5c85bd87e064be5030c5e51b713e939624bb27d5ac643f7237a7854d308"
@@ -185,21 +213,56 @@ def report(rows):
     for label, subset in [("all", rows), ("matched", [r for r in rows if r["match"]])]:
         for cue in [0, 1]:
             x = [r for r in subset if r["cue"] == cue]
-            print(label, "cue", cue, len(x), "prior ongoing blank blank-no-return blank-veto",
-                  *(sum(r[k] for r in x) for k in ("prior", "ongoing", "blank")),
-                  sum(r["blank"] and not r["back"] for r in x),
-                  sum(r["blank"] and r["veto"] for r in x), "natural", *counts(x, "natural"))
+            print(
+                label,
+                "cue",
+                cue,
+                len(x),
+                "prior ongoing blank blank-no-return blank-veto",
+                *(sum(r[k] for r in x) for k in ("prior", "ongoing", "blank")),
+                sum(r["blank"] and not r["back"] for r in x),
+                sum(r["blank"] and r["veto"] for r in x),
+                "natural",
+                *counts(x, "natural"),
+            )
     print("day linked matched-pairs paired-excess(gap second prior) plants pause selective")
     for day, x in groups(rows).items():
         m = [r for r in x if r["match"]]
         z = [r for r in x if r["pause"]]
-        diff = [sum((2*r["cue"]-1) * int(f(r)) for r in m)
-                for f in (lambda r: r["natural"][0], lambda r: r["natural"][2], lambda r: r["prior"])]
-        print(day, len(x), len(m)//2, *diff, len(z), *counts(z, "pause"), *counts(z, "selective"))
+        diff = [
+            sum((2 * r["cue"] - 1) * int(f(r)) for r in m)
+            for f in (lambda r: r["natural"][0], lambda r: r["natural"][2], lambda r: r["prior"])
+        ]
+        print(day, len(x), len(m) // 2, *diff, len(z), *counts(z, "pause"), *counts(z, "selective"))
     z = [r for r in rows if r["pause"]]
     days = groups(z)
-    print("positive controls", len(z), "both back", sum(r["back"] for r in z),
-          "W flanks", sum(r["flank"] for r in z), "W veto", sum(r["veto"] for r in z))
+    print(
+        "positive controls",
+        len(z),
+        "both back",
+        sum(r["back"] for r in z),
+        "W flanks",
+        sum(r["flank"] for r in z),
+        "W veto",
+        sum(r["veto"] for r in z),
+    )
+    print(
+        "planted minutes / file pairs",
+        len({(r["R"], r["minute"]) for r in z}),
+        len({(r["R"], r["W"]) for r in z}),
+    )
+    for cue in [0, 1]:
+        subset = [r for r in z if r["cue"] == cue]
+        print(
+            "post hoc cue",
+            cue,
+            "plants",
+            len(subset),
+            "pause",
+            *counts(subset, "pause"),
+            "selective",
+            *counts(subset, "selective"),
+        )
     for edit in EDITS:
         print(edit, *counts(z, edit), "first per day", *counts([v[0] for v in days.values()], edit))
     if not days:
@@ -211,14 +274,14 @@ def report(rows):
         for col in zip(*v):
             print("mean range", mean(col), min(col), max(col))
             if len(col) > 1:
-                omit = [(sum(col)-x)/(len(col)-1) for x in col]
+                omit = [(sum(col) - x) / (len(col) - 1) for x in col]
                 print("omit range", min(omit), max(omit))
     vals = [rates(v)[0] for v in days.values()]
     n, wins = sum(x != 0 for x in vals), sum(x > 0 for x in vals)
-    print("sign", wins, n, sum(math.comb(n, k) for k in range(wins, n+1)) / 2**n)
+    print("sign", wins, n, sum(math.comb(n, k) for k in range(wins, n + 1)) / 2**n)
     for k in (1, 2):
         for p in (0, 0.2, 1):
-            print("daily chance", k, p, 1-math.prod(1-p*rates(v)[k] for v in days.values()))
+            print("daily chance", k, p, 1 - math.prod(1 - p * rates(v)[k] for v in days.values()))
 
 
 if __name__ == "__main__":
