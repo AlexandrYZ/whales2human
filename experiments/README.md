@@ -46,6 +46,12 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 
 [T-3553 · Perfect echo matching still leaves most simulated lengths ambiguous](echo-transfer/README.md) · [Plan](echo-transfer/plan.md) · [Output](echo-transfer/result.txt). True uniform-water delays transferred in 720/720 cases. Only 174 yielded a unique length at 10 ms. Two measured profiles gave 170 and 168 unique recoveries.
 
+
+[T-3554 · A shared frequency sweep fools the pooled copy test](short-copy-power/README.md) · [Plan](short-copy-power/plan.md) · [Output](short-copy-power/result.txt). At both eight and ten pairs per minute the test flagged 512/512 moderate-noise copies, 0/512 stationary independent panels and 512/512 independent panels with shared drift.
+
+
+[T-3556 · Narrowband pulse spacing matches 33 of 64 within-track pairs and 13 of 28 rivals](ipi-bandlimit/README.md) · [Plan](ipi-bandlimit/plan.md) · [Output](ipi-bandlimit/result.txt). At 16 kHz, 33/64 own and 13/28 rival pairs matched versus 37/64 and 17/28 in the wider band. The narrowband advantage changes sign when dropping a block.
+
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
@@ -1236,6 +1242,10 @@ python3 -I experiments/cross-ocean-coda-adjacent-gap-corr/check.py --data-dir "$
 ```
 
 Expect `P1`: `S02 +0.0899` (`p=0.0001`, 118 d), `S782M +0.1512` (`p=0.0039`, 10 d), `S01 +0.0870` (`p=0.0001`, 75 d), `S19A +0.1226` (`p=0.0010`, 13 d); positive across `G1` (`>50 ms`), `G2` (`even` and `uneven`), and `G3` (`m >= 5`); `VERDICT: CROSS_OCEAN_ADJACENT_COUPLING`; and `check.py PASSED (max abs diff = 4.163e-16 < 1e-9)`.
+
+## T-3555 · An eight-call check for independent gaps under tempo drift
+
+[T-3555 · An eight-call check for independent gaps under tempo drift](gap-factorization/README.md) · [Plan](gap-factorization/plan.md) · Run `python3 -I experiments/gap-factorization/factor.py PacificCodas.csv DominicaCodas.csv` and `check.py` there with the same inputs. The report also gives a simulation and exact design variances.
 
 ## T-3433 · BLE separation from AR40 bearing lines with both heights free
 
