@@ -39,12 +39,12 @@ def clicks(r):
 
 
 def by_list(pairs):
-    kept = []
+    kept = {}
     for p in sorted(pairs, key=lambda o: (tag(o[0]), o[0]["REC"], old["to"](o[0]))):
-        a, b = (same.get(n, set()) for n in lines(p))
-        if not any(tag(q[0]) != tag(p[0]) and (x in a and y in b or x in b and y in a) for q in kept for x, y in [lines(q)]):
-            kept.append(p)
-    return kept
+        a, b = (same.get(n, ()) for n in lines(p))
+        if not any(frozenset((x, y)) in kept for x in a for y in b):
+            kept[frozenset(lines(p))] = p
+    return list(kept.values())
 
 
 def copied(pair):
@@ -95,6 +95,14 @@ print("  C to D, lines (difference of the starts in ms, j = joint): " + ", ".joi
 
 gone_b, gone_c = ({id(p) for p in a} - {id(p) for p in kept} for kept in (b, c))
 print(f"  Taken out by B and C: {len(gone_b & gone_c)}, by B only: {len(gone_b - gone_c)}, by C only: {len(gone_c - gone_b)}")
+
+print("\nAll dates together, added after a review")
+for name, pairs in ("A", a), ("C", c):
+    lag = {j: [abs(old["to"](p[1]) - old["to"](p[0])) for p in pairs if joint(p) == j] for j in (True, False)}
+    auc = statistics.mean((x > y) + (x == y) / 2 for x in lag[True] for y in lag[False])
+    near = [p for p in pairs if close(p)]
+    early = sum(old["to"](p[1]) - old["to"](p[0]) < old["gap"](p[0], 1) for p in near)
+    print(f"  {name}: AUC of the lag {auc:.3f}, close pairs that start before click two of the earlier call {early}/{len(near)} ({100 * early / len(near):.1f}%)")
 
 print("\nMain screen C by date")
 print(f"  {'date':<12}{'close joint':>12}{'far joint':>12}{'difference, points':>20}")

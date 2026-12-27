@@ -37,6 +37,10 @@ Taken out, all dates: pairs (joint among them)
   C to D, lines (difference of the starts in ms, j = joint): 881/882 (573), 913/914 (6), 915/916 (7 j), 1365/1366 (1014), 2870/2871 (395), 2872/2873 (287), 3664/3665 (223), 3692/3693 (59), 3694/3695 (51)
   Taken out by B and C: 40, by B only: 0, by C only: 32
 
+All dates together, added after a review
+  A: AUC of the lag 0.358, close pairs that start before click two of the earlier call 273/324 (84.3%)
+  C: AUC of the lag 0.352, close pairs that start before click two of the earlier call 247/290 (85.2%)
+
 Main screen C by date
   date         close joint   far joint  difference, points
   2014-04-16          0/16        0/27                +0.0

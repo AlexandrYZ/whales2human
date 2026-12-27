@@ -143,6 +143,15 @@ found_both = [int(x) for x in re.findall(r": (\d+)", re.search(r"^  Taken out by
 patterns = sorted("/".join(str(x[LINE]) for x in p) for p in C if one_pattern(p))
 found_patterns = sorted(re.findall(r"\d+/\d+(?= \()", re.search(r"^  C to D, lines.*$", text, re.M)[0]))
 
+whole = []
+for ps in (A, C):
+    lags = [(q[T][0] - p[T][0], split_five(p) and split_five(q)) for p, q in ps]
+    yes, no = ([x for x, j in lags if j is want_joint] for want_joint in (True, False))
+    auc = F(sum(2 * (x > y) + (x == y) for x in yes for y in no), 2 * len(yes) * len(no))
+    firm = [q[T][0] < p[T][1] for p, q in ps if q[T][0] - p[T][0] <= F(1, 4)]
+    whole.append((f"{float(auc):.3f}", f"{sum(firm)}/{len(firm)}", f"{float(F(100 * sum(firm), len(firm))):.1f}%"))
+found_whole = re.findall(r"AUC of the lag (\S+), .* (\d+/\d+) \((\S+)\)", text)
+
 ok = True
 for name, mine, theirs in [
     ("18 rows of the three tables", want, found),
@@ -151,6 +160,7 @@ for name, mine, theirs in [
     ("5 steps", steps, found_steps),
     ("overlap of B and C", both, found_both),
     ("lines with a copied rhythm", patterns, found_patterns),
+    ("lag and early starts", whole, found_whole),
 ]:
     print(f"{name}: {'same' if mine == theirs else f'DIFFERENT {mine} {theirs}'}")
     ok &= mine == theirs
