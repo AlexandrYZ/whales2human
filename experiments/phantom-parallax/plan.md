@@ -205,3 +205,17 @@ though the lag is a run median. At 8° the full D check straddled 5 km.
 Try the pre-existing near speed test there as well, reporting a
 straddle if still unresolved. For the median side swaps also count
 distant and unrestricted solutions at 2 m/s.
+
+## After the side and pair checks
+
+The 699/701 contradiction disappears on the DEGGA feed. Repeat the
+all-run check at 5° with that feed, without current and on SAMOS.
+Hold membership fixed. The original D near check at 8° gave a speed
+bracket of 1.979 to 2.004 m/s. An independent implementation then
+found a near witness by replacing the common conservative step budget
+with individual travel times. Verify it directly. Minimize initial
+projection with 7.999° wedges and 64-direction step budgets
+1.999 cos(π/64) times the gap in reception times. Solve once more
+using emission gaps of that first fit. Accept the path only after
+checking its actual distances, bearings, emission order and speeds
+against 5 km, 8° and 2 m/s. This searches for an example only.
