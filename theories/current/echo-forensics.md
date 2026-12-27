@@ -23,14 +23,23 @@ That one delay is not enough is known ([Thode 2004](https://doi.org/10.1121/1.17
 
 ## On a tag the echo tells the depth only if its wearer calls
 
-@siriusfreak found in review that these delays are bound to the depth of the tag. We joined the clips to the call table [S19A](../../SOURCES.md#s19a-retagged-deployment) by their click gaps and compared the delay with the depth of the tag at the same second.
+@siriusfreak found in review that many of these delays agree with the depth of the tag. We joined the clips to the call table [S19A](../../SOURCES.md#s19a-retagged-deployment) by their click gaps and compared the delay with the depth of the tag at the same second.
 
 | Clips with an echo credited to | Clips | Depth of the tag within 3% | Smaller | Larger |
 | --- | ---: | ---: | ---: | ---: |
 | the whale with the tag | 5 | 5 | 0 | 0 |
 | another whale | 16 | 10 | 6 | 0 |
 
-A surface echo heard at the tag can never show more than the depth of the tag. It shows just that when the caller is close to the tag or straight above or below it, and less when the caller is off to the side. By the same geometry (straight rays) it cannot show more than the depth of the caller either. So the delay is **a least depth for both whales**, and the depth of the tag only if the caller carries it.
+With straight rays, the delay can never show more than **the shallower of the two depths**, tag or caller:
+
+- **Caller straight below the tag:** it shows the depth of the tag.
+- **Caller straight above the tag:** it shows the depth of the caller. With the caller at 100 m and the tag at 300 m the echo travels 400 m and the click 200 m, and half the difference is 100 m.
+- **Caller off to the side:** it shows less than either.
+- **Caller carries the tag:** both depths are one, and it shows that depth.
+
+So when another whale calls, the delay is **a least depth for both**. That it agrees with the tag in ten clips is what a caller nearly straight below, or very close by (50 m to the side at 200 m depth already takes off 12%), would give. It is no way to know whose depth a delay shows: we saw the agreement only because the tag had a depth meter.
+
+**Corrected again on 27 December, also after review by @DenisSergeevitch:** we had written that a caller straight above the tag gives the depth of the tag too. That was wrong.
 
 **Corrected on 27 December after review by @DenisSergeevitch.** We had set the six smaller ones aside, because they lie in a gap of 2,778 s between two readings of our call table. The pressure record of the tag itself ([S06](../../SOURCES.md#s06-depth-and-posture), `sw15_061bprh10.mat`) has no gap. Read directly, for the eight clips in the gap:
 

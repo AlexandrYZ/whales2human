@@ -9,7 +9,7 @@ An echo is a second look at the same whale. One echo gives one equation, and dep
 | Recorder | What the surface echo gives |
 | --- | --- |
 | On the calling whale (tag) | The depth of the tag, and so of the caller: `tag` |
-| On another whale | Only a least depth, for the tag and for the caller. Of 16 such clips it was within 3% of the depth of the tag in 10 and too shallow in 6, down to less than half |
+| On another whale | Only a least depth, for the tag and for the caller: at most the shallower of the two. The delay does not say whose depth it is. Of 16 such clips it was within 3% of the depth of the tag in 10 and too shallow in 6, down to less than half |
 | On the seabed, depth known | A curve of places: `track`, then add a fact |
 | Near the surface (boat, towed) | An angle at best, no depth |
 | Place or depth unknown | Only whether there is an echo |
