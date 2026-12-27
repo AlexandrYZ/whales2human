@@ -5594,6 +5594,19 @@ python3 -I experiments/uneven-return/check.py "$D/S01/sperm-whale-dialogues.csv"
 python3 -I experiments/uneven-return/extra.py "$D/S01/sperm-whale-dialogues.csv"
 ```
 
+## T-1887 follow-up - Opening rhythm at a fixed click count
+
+[#3773](https://github.com/DenisSergeevitch/whales2human/pull/3773) - [Result](../theories/failed/rhythm-at-fixed-count.md) - [Plan](rhythm-at-fixed-count/plan.md)
+
+Put the [three pinned tables](count-roles/plan.md#inputs-and-split) in DATA.
+With Python 3.12, expect 129 returns on seven dates and error .06712 for
+the latest opening versus .06019 repeating B. Masking changed no forecast.
+
+```sh
+python3 -I experiments/rhythm-at-fixed-count/run.py DATA --cases
+python3 -I experiments/rhythm-at-fixed-count/check.py DATA
+```
+
 ## Onset order at click four
 
 [Plan](onset-order/plan.md) · [Results and exclusions](../theories/failed/onset-order.md).
