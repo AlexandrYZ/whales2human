@@ -148,3 +148,19 @@ Replay with Python 3.12, NumPy 2.3.5, SciPy 1.16.3, flac:
 `python3 -I experiments/pace-noise/audit.py DATA` with the three
 original FLACs directly under DATA. Print every scored real row with
 `--cases`. No manual assignments.
+
+### 27 December · #3728 implementation details before scoring
+
+Credit for the level tables is @kateryna-che (#2561), applying the
+@lemonleks detector. For injections use all six decoded phones for
+the level check (absolute RMS of samples, no DC removal), count rails
+before resampling, and use only the three wired phones at the detector.
+Use the nearest integer far delay divided by 50 as the planted delay
+in ms. Match bounds inclusive, only one candidate per planted mark.
+Print recovery totals across trials by bin including both floors.
+Apply the copy gate separately to strong, full and (for simulations)
+planted pairs, not between different versions. Keep only the intersection.
+Compute the planted contrast on all common rows, then condition the shift
+comparison on an available opposite boundary. Report the two contributions
+to J there using the same denominator. For repeat runs allow an intermediate
+mask file outside the repository. No mask needed for the real-only run.
