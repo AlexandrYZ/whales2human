@@ -4,7 +4,7 @@
 
 2026-12-23 · exploratory (reanalysis on reused S02; as-marked catalogue tolerance) · @lebedevilya · [#1843](https://github.com/DenisSergeevitch/whales2human/pull/1843) · [Plan](../../experiments/weber-all-clans/plan.md) frozen in `0484b25b4` before scoring · [Score](../../experiments/weber-all-clans/score.py) · [Check](../../experiments/weber-all-clans/check.py)
 
-**Added 2026-12-27:** this page covers codas of 5 to 10 clicks only. On four-click codas of the same six clans fixed ms is ahead: `+0.22996 [+0.12740, +0.35031]` against the tie of `+0.00201` here ([4-click audit](../current/weber-4click-audit.md), [#3184](https://github.com/DenisSergeevitch/whales2human/pull/3184)). Uneven rhythms carry it. Even four-click codas lean to fixed percent, and without the coarsely timed rows that is undecided. The recordings are partly from the same days, so this is not an independent test. The numbers on this page do not change. All pages on this question are in [one guide](../current/timing-error-guide.md).
+**Added 2026-12-27:** this page covers codas of 5 to 10 clicks only. On four-click codas of the same six clans fixed ms is ahead: `+0.22996 [+0.12740, +0.35031]` against the tie of `+0.00201` here ([4-click audit](../current/weber-4click-audit.md), [#3184](https://github.com/DenisSergeevitch/whales2human/pull/3184)). Uneven rhythms carry it. Many of these codas are from the same days as here, so this is no independent test. No number on this page changes. See the [guide to all pages on this question](../current/timing-error-guide.md).
 
 ## Why this was tested
 
