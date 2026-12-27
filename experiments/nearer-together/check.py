@@ -1,4 +1,4 @@
-"""Are the speeds of radial.py right for real whales? Made after the score, no vote. Run: python3 check.py [speeds.csv of @lemonleks, for other places]
+"""Are the speeds of radial.py right for real whales? Made after the score, no vote. Run: python3 check.py [speeds.csv of @lemonleks, for other places] [degrees]
 
 1. Do they scatter as much as whales and errors should?
 2. The same whale in a later recording: did its distance change as its speed said?
@@ -114,4 +114,4 @@ def main(other=None):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    main(*[a for a in sys.argv[1:] if a != "degrees"])

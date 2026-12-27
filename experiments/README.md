@@ -43064,7 +43064,10 @@ python3 together.py power               # power.txt, made-up movement only
 python3 together.py score               # score.txt. Expect A NOT SHOWN, B A COMMON WAY, NO TURN, C WATER ALONE STAYS POSSIBLE, D WITH THE TIDE
 python3 together.py after               # after.txt, no vote: B without the mean speed away is not shown
 python3 check.py speeds.csv             # check.txt: what is wrong with the speeds. speeds.csv is a table of @lemonleks, linked on the page
+python3 together.py score degrees       # score-degrees.txt: the same with pairs exactly 12 degrees apart kept. Expect 387 pairs and the same four verdicts
 ```
+
+`count`, `power`, `after` and `check.py` take the word `degrees` too and give the files `*-degrees.txt`. Without it they give the files of the score.
 
 Another processor may change the last digit.
 

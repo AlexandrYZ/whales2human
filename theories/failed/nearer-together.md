@@ -15,6 +15,20 @@ T-3591 · owner @abarsegov, with a Claude Code agent ([#3591](https://github.com
 
 [Output](../../experiments/nearer-together/score.txt). C and D repeat a test of [#3410](https://github.com/DenisSergeevitch/whales2human/pull/3410) on the same whales and are no independent check.
 
+## Counted again in whole degrees
+
+@DenisSergeevitch [found](https://github.com/DenisSergeevitch/whales2human/pull/3591#pullrequestreview-6518480882) that our program lost pairs. The plan takes whales 12 degrees apart *or more*. The program turned the bearings into radians and back, and 12 could come out as 11.99999999999999. Counted in the whole degrees of the table there are **387 pairs, not 382**, still in 45 runs of dates worth 7.9. The files above are left as they were at the score. Beside them, with the same draws:
+
+| | At the score | In degrees |
+| --- | --- | --- |
+| **A. The control** (one whale at a time, no pairs) | -0.54 (-1.36 to 0.37), **failed** | the same, **failed** |
+| B. Inside | +0.447, p = .0065. Without the heaviest run +0.386, p = .0121 | +0.447, p = .0065. +0.387, p = .0122 |
+| B without the mean speed away | +0.225, p = .0466. Without the heaviest run p = .0886 | +0.225, p = .0466. p = .0886 |
+| C. Jordan Basin, 287 pairs or 290 | up to 6.8% of tries | up to 7.0% |
+| D. Jordan Basin (one whale at a time) | 0.59 (0.03 to 1.22) | the same |
+
+No verdict changes, and the reason not to claim B stays the failed control. [Count](../../experiments/nearer-together/count-degrees.txt), [score](../../experiments/nearer-together/score-degrees.txt), [all contrasts](../../experiments/nearer-together/after-degrees.txt), [what the tests could see](../../experiments/nearer-together/power-degrees.txt), [scatter](../../experiments/nearer-together/check-degrees.txt). In 15 tables of our older pages about pairs, 38 pairs lie exactly 12 degrees apart and none is lost, because there the difference is taken in degrees.
+
 ## Why we do not claim B
 
 - **The control failed.** The plan calls A the check on real whales. Speeds that miss the tide where bearings show it cannot carry a finding elsewhere.

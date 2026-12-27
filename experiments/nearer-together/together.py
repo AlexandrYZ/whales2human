@@ -5,6 +5,10 @@
     python3 together.py score        the planned score, once
     python3 together.py after        the attacks that the plan names
 
+    A second word, degrees, takes angles between two whales from the whole degrees of the table: python3 together.py score degrees. Without it the program
+    does what it did at the score. There bearings went to radians and back, and 12 degrees could come out as 11.99999999999999, so that a pair was lost
+    that the plan wants (found by @DenisSergeevitch in review of #3591).
+
 For each whale: r, its speed away from the recorder from echoes (radial.py), and t, its speed across to the right, from its change of bearing times its distance.
 A turning recorder adds the same turn times distance to every t of a recording. It cannot touch any r. So products r r and r t of two whales tell a common way from a turn, t t does not."""
 import csv
@@ -26,10 +30,18 @@ TIDE = {"M2": 12.4206012, "N2": 12.65834751, "S2": 12.0, "K1": 23.93447213, "O1"
 GRID = 31.99                                                                            # degrees, axes of the model grid at the entrance
 OVER = {"mean": 1.27 * np.exp(-1j * np.radians(18)), "top": 1.21 * np.exp(-1j * np.radians(17))}   # tide at the recorders of Jordan Basin over that at the buoy, 38 km away (#3410)
 SEASON, TRIES, YEAR = 45, 4000, 365.25
+DEGREES = sys.argv[-1] == "degrees"
 
 
 def hour(s):
     return (np.datetime64(f"{s[:4]}-{s[4:6]}-{s[6:8]}T{s[9:11]}:{s[11:13]}:{s[13:15] or '00'}") - np.datetime64("2020-01-01")) / np.timedelta64(1, "h")
+
+
+def angle(a, b):
+    """degrees between two bearings given in radians"""
+    if DEGREES:                                                                         # the table has whole degrees
+        return abs(np.round((np.degrees(a) - np.degrees(b) + 180) % 360 - 180, 6))
+    return abs(np.degrees(np.angle(np.exp(1j * (a - b)))))
 
 
 class Whales:
@@ -51,7 +63,7 @@ class Whales:
         self.r, self.t = self.r * faster, np.clip(self.t * faster, -CUT, CUT)
         self.day = np.floor(self.h / 24)
         self.pairs = np.array([(i, j) for v in by.values() for n, i in enumerate(v) for j in v[:n]
-                               if abs(np.degrees(np.angle(np.exp(1j * (self.b[i] - self.b[j]))))) >= apart and min(hi[i], hi[j]) - max(lo[i], lo[j]) >= lap])
+                               if angle(self.b[i], self.b[j]) >= apart and min(hi[i], hi[j]) - max(lo[i], lo[j]) >= lap])
         self.i, self.j = self.pairs.T
         u = np.unique(self.day[self.i])
         self.unit = np.searchsorted(u[np.r_[True, np.diff(u) > 1]], self.day[self.i], side="right") - 1
@@ -170,7 +182,7 @@ def strangers(W):
     out = []
     for i in W.pairs.ravel():
         k = np.flatnonzero((W.ear == W.ear[i]) & (abs(W.day - W.day[i]) >= AWAY))
-        off = abs(np.degrees(np.angle(np.exp(1j * (W.b[k] - W.b[i])))))
+        off = angle(W.b[k], W.b[i])
         out.append(k[off < NEAR] if (off < NEAR).sum() >= FEW else k[np.argsort(off)[:FEW]])
     return out
 
