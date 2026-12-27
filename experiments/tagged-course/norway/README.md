@@ -4,7 +4,7 @@ Page: [Which way did tagged whales off Norway point, minute by minute?](../../..
 
 **[headings.csv.gz](headings.csv.gz)** has 37,301 minutes of 42 tags. The [page](../../../theories/current/norway-heading.md#the-table) explains the columns and which tags can be used.
 
-It is made from `experiment_clean.RData` of Alec Burslem, Patrick Miller and Saana Isojunno, [Body condition predicts foraging strategy and response to sonar exposure in a deep-diving top predator, digital supplementary material](https://doi.org/10.17605/osf.io/g698z), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We took eight columns and 42 tags as they are, changed radians to degrees from 0 to 360, wrote the times as text, left out the depth of `sw19_255d` and added `sonar` and `usable`. Please credit them, and the field teams of Andenes 2005 and 3S. No places of whales are in it.
+It is made from `experiment_clean.RData` of Alec Burslem, Patrick Miller and Saana Isojunno, [Body condition predicts foraging strategy and response to sonar exposure in a deep-diving top predator, digital supplementary material](https://doi.org/10.17605/osf.io/g698z), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We took 42 tags and eight columns, changed radians to degrees (the heading from 0 to 360), rounded heading, pitch and depth to one decimal, wrote the times as text and left out the depth of `sw19_255d`. We joined the two columns with marks of a sonar and the names of the sonar trials into `sonar`, and added `usable`. Please credit them, and the field teams of Andenes 2005 and 3S. No places of whales are in it.
 
 ## Commands
 

@@ -1,19 +1,19 @@
 # Plan: do whales swim the same way without company?
 
-Written on 2026-12-27, before we compared the headings of any two whales below. Owner @codeproger, with Claude Code. This is the test in the second part of [the page on the headings](../../../theories/current/norway-heading.md). The page describes the data and how we checked them.
+Written on 2026-12-27, before we compared the headings of any two whales that wore tags at the same time. Owner @codeproger, with Claude Code. This is the test in the second part of [the page on the headings](../../../theories/current/norway-heading.md). The page describes the data and how we checked them.
 
 ## Why
 
-Whales tagged on one day off Dominica tend to point the same way while they hunt ([T-2868](../../../discoveries/tagged-companions-course.md) by @abarsegov, +.57 where +1 is always the same way and 0 is no relation). Of the ten pairs known so far nine are above zero ([output](blind.txt)). The page leaves open why: the same water, the same food or the same group. Part of this can be told apart.
+Whales tagged on one day off Dominica tend to point the same way while they hunt ([T-2868](../../../discoveries/tagged-companions-course.md) by @abarsegov, +.57 where +1 is always the same way and 0 is no relation). Of the ten pairs with sound compasses known so far nine are above zero ([output](blind.txt)). Three more pairs have a tag with a broken compass and are not counted ([T-1614](../../../theories/current/tagged-course.md)). The page leaves open why: the same water, the same food or the same group. Part of this can be told apart.
 
 - **If it is the place and the hour** (current, food, the edge of a canyon), whales a few km from each other should swim alike too, without company.
 - **If it is company,** they should not.
 
-**This is not a test of T-2868.** T-2868 is about companions. Here we ask whether whales that are not known to be companions swim alike too. No answer can confirm or refute T-2868. It can only make one explanation of it more or less likely.
+**This is not a test of T-2868.** T-2868 is about companions. Here we ask whether whales that are not known to be companions swim alike too. Its page says that three new days with two tags and sound compasses that give no more than whales of different days would refute it. Our three days do not count for that: these whales are not known to be companions, and the compasses of 2005 cannot be checked. So no answer here can confirm or refute T-2868. It can only make one explanation of it more or less likely.
 
 Off Norway two or three males at a time, most likely grown ([S160W](../../../SOURCES.md#s160w-norway-2019-paired-tags), Table 1), wore tags a few km apart. [T-401](../../../theories/failed/norway-pair-separation.md) by @antonakulov went through these pairs and found only one with evidence that the two were together, `sw19_241a` and `b`. The minute table of these tags has a mean compass heading, `head_mean` ([S2648R](../../../SOURCES.md#s2648r-norwegian-sound-intervals)). We found no page here that compares it between two whales.
 
-**What to expect.** There are three days, and of one of them we already know something about the ways of the whales. **So only two days are blind: 18 July 2005 and 16 September 2019.** If these whales have nothing in common, **"unclear" is the most likely answer** (55 to 59 of 100 studies). If they swim alike as much as off Dominica (+.48), we will say "yes" in 72 to 87 of 100. See [the odds](#how-often-would-this-be-wrong).
+**What to expect.** There are three days, and of one of them we already know something about the ways of the whales. **So only two days are blind: 18 July 2005 and 16 September 2019.** If these whales have nothing in common, **"unclear" is the most likely answer** (55 to 59 of 100 studies). If their score is as high as off Dominica (+.48), we will say "yes" in 72 to 87 of 100, and in 66 to 78 if it is only as far above chance as there (+.42). See [the odds](#how-often-would-this-be-wrong).
 
 ## The days
 
@@ -22,7 +22,7 @@ Off Norway two or three males at a time, most likely grown ([S160W](../../../SOU
 | 18 July 2005 (our minutes run from 20:21 to 04:18 on 19 July) | `sw05_199a`, `b`, `c` | when tagged a-b 3.4 km, a-c 2.5, b-c 4.9 ([S378O](../../../SOURCES.md#s378o-male-slow-clicks), p. 3137). No positions after that. Alone whenever seen, but for one time at the surface when a and b were a few hundred metres apart ([S95T](../../../SOURCES.md#s95t-norway-deployment-clocks), p. 124) | a-b 76, a-c 45, b-c 78 |
 | 12 September 2019 | `sw19_255b`, `c` | 5.0 km (3.9 to 6.6) | b-c 130 |
 | 16 September 2019 | `sw19_259a`, `b` | 4.4 km (3.5 to 5.9) | a-b 169 |
-| *Together:* 29 August 2019 | `sw19_241a`, `b` | "diving synchronously" ([S164F](../../../SOURCES.md#s164f-double-deployments), Table 3.8), "closely associated" (the authors' [1_fit_HMM.R](https://osf.io/g698z/), line 29) | a-b 78 |
+| *Together:* 29 August 2019 | `sw19_241a`, `b` | 3.3 km when tagged ([T-401](../../../theories/failed/norway-pair-separation.md)). Then "diving synchronously" ([S164F](../../../SOURCES.md#s164f-double-deployments), Table 3.8), "closely associated" (the authors' [1_fit_HMM.R](https://osf.io/g698z/), line 29) | a-b 78 |
 
 Distances of 2019 are the median and the range in the minutes that count, from the positions in the table.
 
@@ -60,7 +60,7 @@ How alike are two whales that have nothing to do with each other? We take whales
 - **The tags:** all 34 of the table that have a compass, also those that fit poorly. Each is cut by the rules above, with its own marks and its own time of tagging. `sw19_253c` drops out, because its record begins with a test signal. That leaves 33. `255d` is among them, with the rows before its sensor failed.
 - **A made-up day** never has two tags of one date. It has as many whales as the real one, at random shifts of the clock. Each pair gets as many counting minutes, one after another, as the real pair, or fewer if there are not enough, but at least 30. A day is drawn again if a pair has fewer than 30 minutes, or fewer than 10 moved clocks for the [second score](#rule).
 
-We do this 10,000 times with a fixed seed. The printed limits are the ones that count. In 95 of 100 made-up studies the mean of three days is below **+.227**.
+We do this 10,000 times with a fixed seed, so the scoring run draws the same limits again. It compares with the limits before rounding. In 95 of 100 made-up studies the mean of three days is below **+.227**.
 
 ## Rule
 
@@ -70,7 +70,7 @@ We do this 10,000 times with a fixed seed. The printed limits are the ones that 
 
 | | Mean of three days | Without 12 September | We say |
 | --- | --- | --- | --- |
-| **Yes** | above +.227 | and above +.258 | On these days whales that were not known to be together shared their course too. That makes company a weaker reason for the common course off Dominica, and place and hour a stronger one. The [other reasons](#other-reasons-for-a-yes) stay open and do not change the word |
+| **Yes** | above +.227 | and above +.258 | On these days whales that were not known to be together shared their course too. That makes company a weaker reason for the common course off Dominica, and place and hour a stronger one, unless one of the [other reasons](#other-reasons-for-a-yes) explains it. We say "yes" in any case |
 | **No** | below +.05 | and below +.05 | We see no common course without company on these days. That fits company as the reason, but does not prove it: these are males, in another sea |
 | **Unclear** | all else | | We cannot tell |
 
@@ -87,7 +87,7 @@ We do this 10,000 times with a fixed seed. The printed limits are the ones that 
 
 ## How often would this be wrong?
 
-Three days are few, so we give no interval over days. The odds depend on how much the score changes from day to day. The five days off Dominica known so far (T-2868 and [#2659](https://github.com/DenisSergeevitch/whales2human/pull/2659), more tags from the [same files](../../../SOURCES.md#s06-depth-and-posture)) have a mean of .49 and a standard deviation of .16. Five days cannot fix that number. With 95% confidence we can only say that it is below .38. That is our bad case:
+Three days are few, so we give no interval over days. The odds depend on how much the score changes from day to day. The five days off Dominica with sound compasses known so far (T-2868 and [#2659](https://github.com/DenisSergeevitch/whales2human/pull/2659), more tags from the [same files](../../../SOURCES.md#s06-depth-and-posture)) have a mean of .49 and a standard deviation of .16. Five days cannot fix that number. With 95% confidence we can only say that it is below .38. That is our bad case:
 
 | True score | From day to day | yes | unclear | no |
 | --- | ---: | ---: | ---: | ---: |
@@ -100,7 +100,7 @@ Three days are few, so we give no interval over days. The odds depend on how muc
 | +.48, as off Dominica | .16 | 87% | 13% | **0%** |
 | +.48, as off Dominica | .38, bad case | 72% | 26% | **2%** |
 
-The pair that dived together is taken to have the mean of the five days here, .49. The row +.48 is the score of the six pairs off Dominica that were known before T-2868. For those pairs chance alone gave [+.09](../../course-sound/results/sound.txt), here it gives +.03. So whales here would be as far above chance as those already at about +.42.
+The pair that dived together is taken to have the mean of the five days here, .49. The row +.48 is the score of the six pairs off Dominica with sound compasses that were known before T-2868. For those pairs chance alone gave [+.09](../../course-sound/results/sound.txt), here it gives +.03. So whales here would be as far above chance as those already at about +.42.
 
 ## Other reasons for a yes
 
@@ -122,7 +122,7 @@ The pair that dived together is taken to have the mean of the five days here, .4
 | `241a`, `b` | parallel tracks to the northwest | [T-401](../../../theories/failed/norway-pair-separation.md), read from S164F, Figure 3.5 |
 | `244a`, `245a` | their tracks went apart, to about 30 km | [T-401](../../../theories/failed/norway-pair-separation.md), read from S164F, Figure 3.7 |
 | `182a`, `b`, `186a`, `b` | a rough direction for each, from the place of tagging to the place where the tag was found. These days have no vote | [T-401](../../../theories/failed/norway-pair-separation.md), point 1 |
-| `259a`, `b` | no course in words. The distance is known, 3.5 to 5.9 km in our minutes, and that the tracks are some 2 to 5 km long. A map shows both tracks. We have not opened it | [T-401](../../../theories/failed/norway-pair-separation.md), point 5. S164F, Figure 3.14 |
+| `259a`, `b` | no course in words. The distance is known, 4.8 km when tagged and 3.5 to 5.9 km in our minutes ([output](blind.txt)), and that the tracks are some 2 to 5 km long. A map shows both tracks. We have not opened it | [T-401](../../../theories/failed/norway-pair-separation.md), entry "2019" at the top and point 5. The map: S164F, Figure 3.14 |
 | `199a`, `b`, `c` | we found nothing. The one meeting of a and b is told without a course | S95T, p. 124 |
 
 **In which order.** We read T-401 before we chose the cuts and the limit for "no". The question itself, the condition "with and without 12 September" and the check on `241a` and `b` came after that, from a second Claude Code session that works with us. `255d` lost its vote after a review of the first draft, when its way was known. The score, the three days and the way to set the limits for yes are those of the first draft.

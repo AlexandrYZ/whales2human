@@ -7151,8 +7151,8 @@ sw17_191a (at uncompressed byte 640432406) datetime, whale, pitch and head. The 
 text, not run. It says how the means of a minute are made.
 **Do not use head_mean of the seven tags of 2016 and of sw17_184a.** For
 2016 the authors say that the magnetometer failed, for sw17_184a it is
-inferred. sw17_182a and b most likely point about 5.5 degrees too far
-east.
+inferred. The headings of sw17_182a and b are most likely about 5.5
+degrees too high (turned clockwise).
 [headings.csv.gz](experiments/tagged-course/norway/headings.csv.gz) is an
 adaptation under the same CC BY 4.0: tag, minute, heading, pitch, least
 depth and session of all 42 tags, with a mark for sonar and one for use.
@@ -8663,8 +8663,8 @@ reads the lines of heading, pitch and depth of sw19_241b (PDF page 197)
 and sw19_250a (258, 260, 263, 266) with [drawn.py](experiments/tagged-course/norway/drawn.py),
 and pages 184, 220, 242, 300, 313, 320 and 333, whose tags also have a
 table, as a check. [north.py](experiments/tagged-course/norway/north.py) reads the lowest
-heading drawn for each tag of 2017 and 2019. Only means of minutes are
-used. No figure or curve is stored here.
+heading drawn for each of 22 tags of 2017 and 2019. Only these lowest
+values and means of minutes are used. No figure or curve is stored here.
 
 ## S340A Azores dive segments
 

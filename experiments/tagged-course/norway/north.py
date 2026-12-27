@@ -11,8 +11,11 @@ import drawn
 import plots
 
 
+FAR = ("sw17_182a", "sw17_182b")          # more than a degree off the model
+
+
 def whose(Z, depth):
-    """the tag whose depth in the table fits the drawn depth, if it fits five times better than any other"""
+    """the tag and day whose depth in the table fits the drawn depth, if it fits five times better than any other tag"""
     t, z = depth
     best = {}
     for k in sorted(set(Z["Deploy"]) - {new for new, *_ in drawn.ADD.values()}):
@@ -22,9 +25,17 @@ def whose(Z, depth):
             ok = (u > t[0]) & (u + 60 < t[-1])
             if ok.sum() > 20:
                 least = [z[a:b].min() if b - a > 2 else np.nan for a, b in zip(np.searchsorted(t, u[ok]), np.searchsorted(t, u[ok] + 60))]
-                best[k] = min(best.get(k, np.inf), np.nanmedian(abs(np.array(least) - Z["depth_min"][i][ok])))
+                best[k] = min(best.get(k, (np.inf, 0)), (np.nanmedian(abs(np.array(least) - Z["depth_min"][i][ok])), day * 86400))
     a, b, *_ = sorted(best, key=best.get) + [None] * 2
-    return a if b is None or best[a] * 5 < best[b] else None
+    return (a, best[a][1]) if a and (b is None or best[a][0] * 5 < best[b][0]) else (None, None)
+
+
+def less(Z, tag, zero, t, h):
+    """drawn heading less that of the table, in minutes that do not touch the cut at 180 degrees"""
+    i = Z["Deploy"] == tag
+    s = Z["datetime"][i] - zero
+    out = [np.angle(np.exp(1j * (np.radians(h[a:b]) - v)).mean()) for a, b, v in zip(np.searchsorted(t, s), np.searchsorted(t, s + 60), Z["head_mean"][i]) if b - a >= 10 and h[a:b].max() < 179.9]
+    return np.degrees(out)
 
 
 if __name__ == "__main__":
@@ -36,13 +47,16 @@ if __name__ == "__main__":
         text = book[n - 1].get_text()
         if "Pitch" not in text or not (p := plots.page((pdf, n))) or len(p[2]) < 100:
             continue
-        tag = drawn.ADD[n][0] if n in drawn.ADD else whose(Z, p[2].T)
+        tag, zero = (drawn.ADD[n][0], None) if n in drawn.ADD else whose(Z, p[2].T)
         tag = {"sw19_250b": "sw19_250a"}.get(tag, tag)     # the report draws tag a of this whale
         if "Heading" not in text:
             none.append(f"{tag} (page {n})")
         elif tag:
-            h = drawn.line(book[n - 1], -100, 100, drawn.GREY)[1]
+            t, h = drawn.line(book[n - 1], -100, 100, drawn.GREY)
             low.setdefault(tag, []).append((h.min(), h.max(), n))
+            if tag in FAR and zero is not None:
+                d = less(Z, tag, zero, t, h)
+                print(f"page {n}: drawn heading less that of the table for {tag}, {len(d)} minutes away from the cut: {np.median(d):+.1f} degrees (median)")
     print("the report draws pitch but no heading for:", ", ".join(none))
     print("tag, pages, lowest and highest heading drawn, added, IGRF-14 at the place and day, difference")
     gaps = {}

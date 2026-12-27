@@ -32,6 +32,8 @@ page 263 sw19_250a: printed hours -2.9 s beside the grid. 150 minutes added, 32%
 page 266 sw19_250a: printed hours -3.0 s beside the grid. 130 minutes added, 35% of them touch the cut at 180 degrees. Least depth against sw19_250b in the table: 4.5 m apart (median)
 
 $ python3 north.py PDF TABLE.npz
+page 92: drawn heading less that of the table for sw17_182a, 669 minutes away from the cut: -0.1 degrees (median)
+page 108: drawn heading less that of the table for sw17_182b, 472 minutes away from the cut: -0.1 degrees (median)
 the report draws pitch but no heading for: sw16_126a (page 2), sw16_130a (page 12), sw16_131a (page 22), sw16_134a (page 28), sw16_134b (page 34), sw16_135a (page 46), sw16_136a (page 58), sw17_184a (page 120)
 tag, pages, lowest and highest heading drawn, added, IGRF-14 at the place and day, difference
 sw17_179a 1 -172.6 180.0 +7.4 +7.5 -0.1
