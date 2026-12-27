@@ -11,3 +11,7 @@ Average absolute log errors within test date then equally across dates. For each
 ## 2026-12-27 support diagnostic
 
 After the sample count, before inspecting any model scores as orchestrator, check transfer inside the convex hull of training (x,y) via SciPy Delaunay.find_simplex with default tolerance. Report date-equal quadratic and augmented errors inside and outside separately on represented dates. Repeat the inside comparison after keeping only the smallest numeric key per (date, first three numeric gaps) on each side and refitting. Report fitted switch coefficient. No changes to the primary verdict.
+
+## 2026-12-27 post-score recording overlap check
+
+After the original submission, prompted by [#4056](https://github.com/DenisSergeevitch/whales2human/pull/4056), check [#3074](../../tools/coda-pairs.md) S19A links across all training lines before intersecting components with eligible rows. Refit with the smallest eligible line per group, largest instead, then exclude every group with multiple eligible lines. Keep test rows fixed. After finding eight differing switch indicators among 51 double views, describe both switch marginals and the joint count by date. Separately count pairs where all first three gaps agree within 2 ms inclusive. These are associations in reused labels. No new threshold, source attribution or absolute error estimate follows.

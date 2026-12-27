@@ -110,7 +110,7 @@
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3569](https://github.com/DenisSergeevitch/whales2human/pull/3569) · No discovery changed. [T-3569](experiments/spectrum-views/README.md) Removing one minute erased the apparent spectral advantage. No S58B category assigned.
 
-2026-12-27 · @alitsvin with Codex · [#4050](https://github.com/DenisSergeevitch/whales2human/pull/4050) · No discovery changed. [T-4050](experiments/letter-gap/README.md) Adding a spectral switch reduced quadratic error by 1.64%, below 2%. Repeating the previous gap won on 22 of 23 Galápagos dates. T-3570 targeted letters and stands.
+2026-12-27 · @alitsvin with Codex · [#4050](https://github.com/DenisSergeevitch/whales2human/pull/4050) · No discovery changed. [T-4050](experiments/letter-gap/README.md) Adding a spectral switch reduced quadratic error by 1.64%, below 2%. Repeating the previous gap won on 22 of 23 Galápagos dates. T-3570 targeted letters and stands. Counting each linked group once leaves the verdict unchanged.
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3570](https://github.com/DenisSergeevitch/whales2human/pull/3570) · No discovery changed. [T-3570](experiments/spectrum-export/README.md) The ordered-prefix comparison passed for released annotations. Real-time label availability and an advantage over persistence remain unverified.
 

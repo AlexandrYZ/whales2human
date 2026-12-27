@@ -41,7 +41,7 @@ def design(data):
     return np.column_stack([np.ones(len(x)), x, y, x*x, x*y, y*y, data.switch])
 
 
-def check():
+def samples():
     labels = read("codasp.csv")[["autovpkcodastr", "focal"]]
     metadata = read("codamd.csv").focal.rename("other")
     times = read("time.csv", "codaNUM2018")
@@ -50,6 +50,10 @@ def check():
     flag = joined.focal.map({"True": 1, "False": 0})
     train = eligible(joined[joined.other.eq(joined.focal) & joined.Focal.astype(float).eq(flag)])
     test = eligible(read("galapagos.csv"))
+    return train, test
+
+
+def check(train, test):
     assert len(train) >= 25 and test.date.nunique() >= 10
 
     # Sorted numeric training keys resolve ties through a stable sort.
@@ -82,4 +86,4 @@ def check():
 
 
 if __name__ == "__main__":
-    check()
+    check(*samples())
