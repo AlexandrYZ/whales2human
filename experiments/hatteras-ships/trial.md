@@ -17,3 +17,17 @@ Written on 27 December 2026, before any recording with two ships was opened. It 
 **The number, fixed on 27 December 2026 before any recording with two ships was opened: 0.50.** A direction must take up half or more of what the other one leaves over. In 195 stretches of 14 known recordings with one ship, a way that belongs to no ship counts as heard in 5%, and the real ship in 86%.
 
 **Beside it, without a vote:** the same with both ways fitted over the three minutes at once, limit 0.512, found in the same way.
+
+## Outcome, 27 December 2026: stopped
+
+By the ways of the ships 18 recordings on 10 of the 21 days have such stretches. Four of them are too short to hold a whole one. Both ships are heard in 8 of 36 stretches and in **4 of the 14 other recordings** ([output](results/trial.txt)). The rule asked for 27% and for five recordings. The share, 29%, is just above, the number is below. So there is no plan and no test, and no sound of the other 124 days was opened.
+
+Two things stay, both from tables that are already published:
+
+- **How small must a turn be to be out at this recorder?** 0.30 to 0.40 degrees a minute. In made-up seasons whales share nothing but a turn. With turns of that size they reach the score of the 65 pairs of `HAT2018-381`, +0.57, in 5% ([output](results/need.txt)). It hangs on how the whales' own drift is taken, so it is a range. In these seasons both whales of a pair are strangers. With one real whale kept in each pair, as T-3294 does, 5% come at about 0.45.
+- **What the known ships leave over there, 0.36, is not an error of hearing.** Every second direction alone gives nearly the same, 0.31 and 0.39 ([output](results/halves.txt)). So it is a wrong way of the ship or a turn, and one ship cannot tell which.
+
+```sh
+python3 experiments/hatteras-ships/bar.py need 20000
+python3 experiments/hatteras-ships/bar.py halves
+```

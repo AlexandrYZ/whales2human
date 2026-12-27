@@ -1,7 +1,8 @@
-"""How much must HAT2018-381 turn to make the shared course of T-1976 alone? Fixed before any new ship is heard: plan.md
+"""How much must HAT2018-381 turn to make the shared course of T-1976 alone? No new ship was heard for it
 
     python3 bar.py score               the pairs of whales at this recorder and their score
     python3 bar.py need [TIMES]        made-up seasons in which whales share nothing but a turn: how often do they reach that score?
+    python3 bar.py halves              what the known ships leave over, by every second direction alone: is it an error of hearing?
 
 A made-up season: both whales of each pair are strangers, heard by the same recorder on other days near the same bearing. Each recording gets one turn. What was heard
 from a stranger has a turn in it already, so its own drift is made smaller first, in three ways, until own drift and turn together are as large as what was heard:
@@ -76,7 +77,33 @@ def reached(s, size, kind, unit, times, rng):
     return float((v >= s.score).mean()), float(np.sqrt(np.nanmean(np.r_[x, y] ** 2)))
 
 
+def halves():
+    """The published passages again. Every second direction is heard apart from the others, a turn or a wrong way of the ship is in both"""
+    passes = T.load(HERE.parent / "whale-minutes")[NAME]
+    v, ships, left = T.fit(passes)
+    good = [p for p, r in zip(passes, left) if np.median(abs(r)) < T.MISS]
+    v, ships, left = T.fit(good)
+    use = {(r["recording"], float(r["from_s"])) for r in csv.DictReader(open(HERE.parent / "recorder-turns" / "stretches.csv")) if r["recorder"] == NAME and float(r["by_wrong_place"]) < T.SOFT}
+    rows = []
+    for p, r in zip(good, left):
+        w = T.windows(p["t"], r)
+        for a in sorted(a for name, a in use if name == p["recording"]):
+            at = [m for m in w[:, 0] if a <= m < a + T.LONG]
+            row = [T.slope(np.array(at), w[(w[:, 0] >= a) & (w[:, 0] < a + T.LONG), 1])]
+            for k in (0, 1):
+                t, y = p["t"][k::2], r[k::2]
+                m = np.array([(c, np.median(y[abs(t - c) <= T.WINDOW / 2])) for c in at if (abs(t - c) <= T.WINDOW / 2).sum() >= 3])
+                row.append(T.slope(m[:, 0], m[:, 1]) if len(m) >= T.LEAST else np.nan)
+            rows.append(row)
+    a = np.array(rows)
+    a = a[~np.isnan(a).any(1)]
+    print(f"{NAME}: {len(rows)} published stretches, {len(a)} with both halves. Left over {T.rms(a[:, 0]):.2f} degrees a minute, by one half {T.rms(a[:, 1]):.2f}, by the other {T.rms(a[:, 2]):.2f}, "
+          f"common to both {np.sqrt(np.mean(a[:, 1] * a[:, 2])):.2f}, between them {T.rms(a[:, 1] - a[:, 2]):.2f}")
+
+
 def main(what, times=20000):
+    if what == "halves":
+        return halves()
     s, rng = Season(), np.random.default_rng(3158)
     days = {p[1] for p in s.pairs}
     print(f"{NAME}: {len(s.pairs)} pairs in {len({p[0] for p in s.pairs})} recordings on {len(days)} days, score {s.score:+.2f}")
