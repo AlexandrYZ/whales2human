@@ -1,7 +1,8 @@
 """Clicks and their directions from the four hydrophones of a box array. Sound is streamed and never stored.
 
     python3 hear.py index PLACE FROM TO WORK          sets of four files that start at the same millisecond, e.g. BACNH 2021-04-01 2021-12-01 work/bac21
-    python3 hear.py detect WORK SEEK.csv JOBS [EVERY] every set, or every EVERY-th, within 1.5 h of a file of seek.py that has a whale
+    python3 hear.py detect WORK SEEK.csv JOBS [MOST]  every set within 1.5 h of a file of seek.py that has a whale. MOST: at most so many stretches of ten minutes a day, evenly spread
+    python3 hear.py plan WORK SEEK.csv [MOST]         how many sets that are. Reads no sound
 
 WORK/clicks holds one table per set, rows as in ../adeon/lander.py (detect). Resumes where it stopped."""
 import csv
@@ -100,6 +101,22 @@ def has_whale(r):
     return r["longest"] != "" and int(r["longest"]) >= 12 and int(r["longest"]) >= 2 * int(r["longest_by_chance"])
 
 
+def choose(sets, heard, most=None):
+    """stamps of the sets within 90 minutes of a file with a whale. With a limit only full stretches of ten minutes, at most so many a day, evenly spread over those there are"""
+    near, out = timedelta(minutes=90), {}
+    for k in sets:
+        t = when(k)
+        if any(abs(t - h) <= near for h in heard):
+            out.setdefault(int(t.timestamp() // 600), []).append(k)
+    if most:
+        days = {}
+        for b in sorted(b for b, v in out.items() if len(v) == 2):
+            days.setdefault(b // 144, []).append(b)
+        keep = {v[i] for v in days.values() for i in (range(len(v)) if len(v) <= most else np.linspace(0, len(v) - 1, most).round().astype(int))}
+        out = {b: v for b, v in out.items() if b in keep}
+    return [k for b in sorted(out) for k in out[b]]
+
+
 def main():
     if sys.argv[1] == "index":
         place, start, end, work = sys.argv[2:6]
@@ -108,16 +125,16 @@ def main():
         Path(work, "sets.json").write_text(json.dumps(dict(place=place, start=start, end=end, sets=sets, not_together=apart, files=n)))
         print(place, start, end, len(sets), "sets of four that start together,", apart, "that do not, files", n)
         return
-    work, table, jobs, every = Path(sys.argv[2]), sys.argv[3], int(sys.argv[4]), int((sys.argv[5:] + ["1"])[0])
+    only = sys.argv[1] == "plan"
+    work, table, *rest = Path(sys.argv[2]), sys.argv[3], *map(int, sys.argv[4:])
+    jobs, most = 0 if only else rest.pop(0), rest[0] if rest else None
     q = json.loads((work / "sets.json").read_text())
     heard = [when(STAMP.search(r["file"])[1]) for r in csv.DictReader(open(table)) if has_whale(r)]
-    near = timedelta(minutes=90)
-    todo = []
-    for k, names in q["sets"].items():
-        t = when(k)
-        if (t.minute // 5) % every == 0 and any(abs(t - h) <= near for h in heard):
-            todo.append((names, work / "clicks" / (k + ".npz"), dict(box.use(A.PLACES[q["place"]]), thr=THR)))
-    print(len(heard), "files with a whale,", len(todo), "sets", flush=True)
+    how = dict(box.use(A.PLACES[q["place"]]), thr=THR)
+    todo = [(q["sets"][k], work / "clicks" / (k + ".npz"), how) for k in choose(q["sets"], heard, most)]
+    print(q["place"], len(heard), "files with a whale,", len(todo), "sets on", len({t[1].name[:8] for t in todo}), "dates", flush=True)
+    if only:
+        return
     with Pool(jobs) as pool:
         r = []
         for i, v in enumerate(pool.imap_unordered(detect, todo)):
