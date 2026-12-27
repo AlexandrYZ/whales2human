@@ -26,17 +26,21 @@ def grid(x):
 def tables(c, p):
     """Aggregate integer losses and squared distances for each horizon and group."""
     result = []
-    j = np.arange(len(c.points))
     for g in range(4):
-        which = c.panels == g
-        assert int(which.sum()) * SCALE < 2**63
-        on = c.last[which, None] >= j
-        y = (c.first[which, None] <= j) * 10**8
-        z = [a[which].astype(np.int64) for a in p]
-        losses = [(((p - y) ** 2) * on).sum(axis=0) for p in z]
-        ds = [(((z[i] - z[k]) ** 2) * on).sum(axis=0) for i, k in PAIRS]
-        result.append(np.array([on.sum(axis=0)] + losses + ds))
-    return np.array(result).transpose(2, 0, 1)
+        result.append(contribution(c, p, np.flatnonzero(c.panels == g)))
+    return np.stack(result, axis=1)
+
+
+def contribution(c, p, ids):
+    """Unnormalized integer terms, additive over disjoint sets of decisions."""
+    assert len(ids) * SCALE < 2**63
+    j = np.arange(len(c.points))
+    on = c.last[ids, None] >= j
+    y = (c.first[ids, None] <= j) * B
+    z = [a[ids].astype(np.int64) for a in p]
+    losses = [(((a - y) ** 2) * on).sum(axis=0) for a in z]
+    ds = [(((z[i] - z[k]) ** 2) * on).sum(axis=0) for i, k in PAIRS]
+    return np.column_stack([on.sum(axis=0)] + losses + ds)
 
 
 def oracle(g, d):
@@ -160,13 +164,18 @@ def bracket(data, c):
 
 def ensemble(c, p, proposed):
     """Tangent at every state against every vertex, plus the primal mixture."""
-    raw = tables(c, p)
+    return certify(tables(c, p), proposed)
+
+
+def certify(raw, proposed, references=(0, 1)):
+    """Check proposals on specified evaluation sums with no new fits."""
+    require(np.all(raw[:, :, 0] > 0), "empty group at a deadline")
     loss = raw[:, :, 1:6] / raw[:, :, 0, None] / SCALE
     D = np.zeros((*loss.shape, 5))
     for z, (i, j) in enumerate(PAIRS, 6):
         D[:, :, i, j] = D[:, :, j, i] = raw[:, :, z] / raw[:, :, 0] / SCALE
     data = [[parse(row) for row in block] for block in raw]
-    require([a["ref"] for a in proposed] == [0, 1], "references")
+    require(tuple(a["ref"] for a in proposed) == references, "references")
     results = []
     for item in proposed:
         r = item["ref"]

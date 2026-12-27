@@ -16,6 +16,7 @@ import audit
 import ceiling
 import forecast
 import may
+import omissions
 import pilot
 import roster
 
@@ -141,6 +142,9 @@ def replay(data, out, reuse):
     other[:, cal.date == forecast.SAME] = repeat
     filtered = replace(cal, panels=np.where(np.array(cal.clip) == forecast.CLIP, -1, original))
     result["clean"] = ceiling.ensemble(filtered, other, weights["clean"])
+    print("Checking the 75 evaluation-only deletions", flush=True)
+    rules = json.loads((STUDY / "omission-witnesses.json").read_text())
+    result["omissions"] = omissions.audit(cal, p, rules, private)
     print("Rebuilding the May streams after insertions and role changes", flush=True)
     result["audio"] = audit.sound(raw, data)
     result["may"] = may.audit(raw, cal, p, private)

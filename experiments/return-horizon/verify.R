@@ -47,6 +47,7 @@ for(model in c("prefix","shape","timing","self","activity")) {
   buf <- readBin(file.path(args[1],paste0(model,".bin")),integer(),n=n*N+1,size=4,endian="little")
   stopifnot(length(buf)==n*N)
   mat <- matrix(buf,nrow=n,byrow=TRUE)/1e8
+  refit <- matrix(NA_real_,nrow=n,ncol=N)
   for(i in 4:14) {
     prior <- state$day %in% days[seq_len(i-1)]
     test <- if(i==14) state$population>=2 else state$day==days[i]
@@ -60,11 +61,13 @@ for(model in c("prefix","shape","timing","self","activity")) {
       pred <- fit(X[rr,cols],X[test,cols,drop=FALSE],y)
       ans <- mat[test,(t+1):edge[k+1],drop=FALSE]
       delta <- max(delta,abs(ans-pred))
+      refit[test,(t+1):edge[k+1]] <- round(pred*1e8)/1e8
       checks <- checks+length(ans)
       nfit <- nfit+1
     }
   }
-  cache[[model]] <- mat
+  stopifnot(!anyNA(refit[state$population>=0,]))
+  cache[[model]] <- refit
 }
 stopifnot(delta<2e-7,checks==sum(state$population>=0)*N*5)
 
@@ -86,3 +89,40 @@ v <- c(contrast(2),contrast(3),contrast(3,TRUE))
 stopifnot(max(abs(v-c(.0050986965,.0023735356,.0050986965)))<1e-9)
 cat("IRLS refits",nfit,"forecast cells",checks,"maximum discrepancy",delta,"\n")
 cat("May20, May23, May23 without 7:",sprintf("%.8f",v),"\n")
+
+# Score deletions for the four-group Self question. Keep the prediction
+# matrices above, including the years used to train later forecasts.
+# The two off-grid actions are inside open intervals, not at their left ends.
+at <- c(701L,613L)
+check_mass <- c(48543529687,1456470313)/50000000000
+issued <- state$population>=0
+excluded <- state$drop7==1
+stopifnot(sum(issued)==923, sum(excluded)==24,
+          all(state$population[excluded]==3),sum(!excluded & state$population==3)==19)
+check_mix <- function(omit) {
+  gains <- numeric(4)
+  for(i in 1:2) {
+    k <- at[i]
+    score <- issued & !omit & state$cover>=k
+    y <- state$arrive<=k
+    z <- k+1L
+    blend <- if(i==1) {
+      .836179885*cache$timing[,z]+.163820115*cache$shape[,z]
+    } else {
+      .559802911*cache$activity[,z]+.440197089*cache$timing[,z]
+    }
+    loss <- (cache$self[,z]-y)^2-(blend-y)^2
+    if(any(omit)) {
+      may <- score & state$population==3
+      stopifnot(sum(may)==18,sum(y[may])==1)
+    }
+    gains <- gains+check_mass[i]*sapply(0:3,function(g) mean(loss[score & state$population==g]))
+  }
+  gains
+}
+without <- check_mix(excluded)
+restored <- check_mix(rep(FALSE,n))
+stopifnot(max(abs(without-c(.00908517827,.00908517827,.01590789566,.02099469495)))<1e-10,
+          identical(restored[1:3],without[1:3]), abs(restored[4]+.00134910163)<1e-10)
+cat("Four-group Self without 7", sprintf("%.9f",without),
+    "with 7 on May23",sprintf("%.9f",restored[4]),"\n")

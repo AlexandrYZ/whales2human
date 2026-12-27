@@ -64,13 +64,13 @@ redistributes recordings. Input checksums are from the published
 
 ## Replay
 
-The first command uses synthetic cases only. The second requires
+The first command runs both test files on synthetic cases. The second requires
 the originals above. Set `OUT` to a **new** directory under an existing
 writable parent outside this checkout and the data. The third command
 checks the second fit. The paths below work in a POSIX shell.
 
 ~~~sh
-python3 -IB experiments/return-horizon/test_return_horizon.py
+python3 -IB -m unittest discover -s experiments/return-horizon -p 'test_*.py'
 python3 -IB experiments/return-horizon/replay.py --data "$DATA" --out "$OUT"
 Rscript --vanilla experiments/return-horizon/verify.R "$OUT/private"
 ~~~
@@ -92,7 +92,16 @@ library can change the least significant digits of a proposed tangent.
 | [Roster](roster.py) and [second path](audit.py) | 968 rows including 45 initial-history rows, 21,296 covariate values, 1,935 time states. Same first mark, coverage and calendar. Both XLS paths use xlrd. |
 | [R fit](verify.R) | 35,035 penalized fits on the original design, 8,930,025 predictions within 2×10⁻⁷ of Python. Independent score for the deletion example, approximately 0.005099, 0.002374, 0.005099. |
 | [Forecast](forecast.py) and [bounds](ceiling.py) | Four failed two-second comparisons. Self upper below 0.004453 in the base calculation. Activity upper below 0.003549. |
+| [Evaluation-only omissions](omissions.py) | 5 of 75 Self comparisons clear 0.005. Without sw143a clip 7 the four-group optimum is about 0.009085 over Self and 0.004004 over Activity. With the clip restored the same Self rule loses 0.001349 on 23 May. |
 | [May edits](may.py) | 399 single edits, no successful Shape comparison. Only dropping sw143a 7 admits a successful common mixture. The insertion bound holds on the original 17 clips. |
+
+The [independent check by @crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3814#issuecomment-8123614007)
+motivated the [score deletion analysis](bounds.md#score-deletions).
+See `omissions` in [expected.json](expected.json) for the exact crossing
+bounds, maximum upper bounds for non-crossings, and the control on the
+0.1 s grid. The replay writes all 75 rational brackets to
+`$OUT/private/bounds.csv`. The R check uses its own refitted probabilities
+rounded to the same precision, including the clip 7 restoration.
 
 The keys `two_seconds` and `three_seconds` list counts and losses in
 the order `models`. Positive gains subtract the richer model's loss

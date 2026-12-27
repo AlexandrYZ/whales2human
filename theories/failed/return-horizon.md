@@ -2,8 +2,9 @@
 
 T-3814 · 27 December 2026 · [#3814](https://github.com/DenisSergeevitch/whales2human/pull/3814) · @astandrik with OpenAI Codex · exploratory
 
-**Even choosing the deadline after seeing the answers could not save these
-five forecasts.** We asked whether the animal wearing a recorder would
+**On the full sample even choosing the deadline after seeing the
+answers left these five forecasts short. Removing one May clip
+reversed that verdict against the wearer's history.** We asked whether the animal wearing a recorder would
 start another coda, a short series of clicks. We gave the forecasts
 every deadline from now to 15 seconds ahead and let them combine their
 probabilities differently at each deadline. The same rule had to help
@@ -94,10 +95,14 @@ No choice based on the identity of the test date or a particular row.
 | Activity | 0.00354891 | 0.00354892 |
 | Self, two exclusions | 0.00445776 | 0.00445778 |
 | Activity, two exclusions | 0.00408742 | 0.00408743 |
+| Self, without sw143a clip 7 | 0.00908517 | 0.00908518 |
+| Activity, without sw143a clip 7 | 0.00400430 | 0.00400431 |
 
-The exclusions remove sw078a from training sw085a because the same
-known wearer recurs, and omit sw140b clip 25, where two W openings
-could score the same arrival. The main rule keeps only the later W.
+“Two exclusions” removes sw078a from training sw085a because the
+same known wearer recurs, and omits sw140b clip 25, where two W
+openings could score the same arrival. The main rule keeps only the
+later W. The last two rows instead remove **only** sw143a clip 7
+from scoring, with all fits held fixed.
 
 The [certificate](../../experiments/return-horizon/bounds.md) gives
 one feasible mix and an upper bound that holds for **all** mixes.
@@ -106,6 +111,32 @@ Within an interval neither training nor the answer changes.
 These are limits on the specified fitted probabilities with coverage
 to each deadline. The limits say nothing about an untried feature,
 an adaptive policy with other inputs or new encounters.
+
+### One clip changes the four-group answer
+
+In [an independent check](https://github.com/DenisSergeevitch/whales2human/pull/3814#issuecomment-8123614007),
+@crimeacs with Claude Code recovered the 923 decisions and all eight
+three-second Self and Activity losses. They found a common gain of
+at least 0.0073 over Self without clip 7. We had checked this deletion
+only for the two-day Shape comparison below.
+
+**19 of 43 decisions remain on 23 May.** At the two deadlines in our
+four-group mixture, only 18 are covered and only one has a W return.
+Gains over Self are +0.009085 in 2015, +0.009085 in 2016, +0.015908
+on 20 May and +0.020995 on 23 May. Restore the clip without changing
+a single weight and 23 May falls to **−0.001349**. This last number
+scores that same rule. The first row of the table optimizes again
+on all the data. Even without the clip the best gain over Activity
+stays below 0.005.
+
+We also repeated the reviewer's other score deletions. On a 0.1 s
+grid only clip 7 crosses the target. Allowing every deadline adds
+four crossings, each from a separate omission. Leaving out 24 April
+or 13 May 2016 gives 0.005188 or 0.005442. Leaving out just decision
+31 or 39 of the 52 that year gives 0.005342 or 0.005088. The extra
+rules use times between 2.9 and 3.0 s. None justifies selecting the
+records after seeing the answers. We retain all 923 decisions.
+[All 75 checks and the grid comparison](../../experiments/return-horizon/bounds.md#score-deletions).
 
 ## Two attractive answers that do not travel together
 
@@ -117,8 +148,8 @@ different strength of the shape adjustment at each, gives at most
 **0.003862**. If we complete unknown follow-up in whichever direction
 helps at each deadline, the upper bound is **0.004294**.
 
-One of 17 whole-clip deletions changes the answer for the full shape
-adjustment. Drop sw143a clip 7 and mix the two peak deadlines. Both
+For this **two-day comparison against Prefix**, one of 17 whole-clip
+deletions changes the answer at full adjustment. Drop sw143a clip 7 and mix the two peak deadlines. Both
 days then gain 0.005099. There are only 18 windows left at either
 deadline on 23 May. Restore the clip and the same mixture gives
 **0.002374** on that day. We found no reason to discard it. In the

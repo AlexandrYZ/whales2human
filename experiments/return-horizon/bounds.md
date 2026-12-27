@@ -85,6 +85,53 @@ against Self is narrower than 0.000000010. Only Activity and Timing
 have positive prediction weights in that lower witness. A zero weight
 in one witness does not establish uniqueness.
 
+## Score deletions
+
+[Review by @crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3814#issuecomment-8123614007)
+prompted a separate four-group check. [omissions.py](omissions.py)
+subtracts a set of decisions' integer loss sums, distance sums **and
+covered counts** before dividing. No date is removed from training.
+In particular this differs from refitting the three-second model.
+All 1,935 original states are retained. Deleting a score row can
+make two states identical, but cannot introduce a boundary.
+
+The [witness file](omission-witnesses.json) uses the same proposals
+and [exact checks](#how-to-check-both-ends) as above. For each
+omission we reoptimize the common mixture. We verify its lower
+witness again by averaging squared errors directly on the retained
+rows. The 2016 indices start at 1 among eligible 2016 rows in
+[calendar order](forecast.py), before the coverage screen. The
+control with clip 7 restored reuses the **deletion** weights.
+
+| One omission from scoring | Checked | Self gain reaches 0.005 | Upper bound on all remaining cases |
+| --- | ---: | --- | ---: |
+| Earlier evaluation date | 10 | sw115b, sw134a | 0.004500 |
+| Contributing May clip | 13 | sw143a_Coda_7 | 0.004635 |
+| 2016 decision | 52 | 31, 39 | 0.004989 |
+
+These are overlapping sensitivity checks. For example, each of the 52
+decisions belongs to one of the earlier dates. Four other May files
+have no eligible decisions to remove. Do not count the tests as
+independent encounters. All bounds concern the comparison with Self
+unless explicitly labelled Activity.
+
+For the clip 7 deletion against Self, one feasible rule assigns about
+97.09% of the score to state 701, the interval (2.959, 2.9609) s, using
+83.62% Timing and 16.38% Shape. The rest uses state 613, the interval
+(2.845, 2.8456) s, with 55.98% Activity and 44.02% Timing. The
+[exact fractions](omission-witnesses.json) govern the computation.
+The quoted left endpoints are **excluded**.
+
+To separate the two restrictions in the reviewer's search, we also
+checked all 151 multiples of 0.1 s from 0 to 15 while allowing arbitrary
+probability blends. For the full data and each of the five exact
+crossings the `-grid` witness indices refer to these 151 deadlines
+instead of the full calendar. On this grid the full-sample optimum is
+below 0.004155 and the clip 7 omission reaches 0.007398. The other
+four have upper bounds below 0.004690. Restricting time alone cannot
+improve any of the 70 already subthreshold optima. This explains why
+a grid can miss a crossing even with unlimited weight resolution.
+
 ## Strength of a single adjustment
 
 For a step from p toward q by a fraction a in [0,1], with outcome y,
