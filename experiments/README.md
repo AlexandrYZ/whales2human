@@ -64099,6 +64099,7 @@ OMP_NUM_THREADS=1 python3 score.py power
 OMP_NUM_THREADS=1 python3 score.py score
 OMP_NUM_THREADS=1 python3 after.py
 OMP_NUM_THREADS=1 python3 day.py
+OMP_NUM_THREADS=1 python3 returns.py
 OMP_NUM_THREADS=1 python3 review.py   # other stations need the full table
 ```
 
