@@ -1,13 +1,13 @@
-# NEW · At one mooring the sea floor sends back about as much of a whale's click on other days, and about as late (planned test in the Gulf, two of eight places carry it)
+# T-3821 · At one mooring the sea floor sends back about as much of a whale's click on other days, and about as late (planned test in the Gulf, two of eight places carry it)
 
-27 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [PR to follow](https://github.com/DenisSergeevitch/whales2human/pulls/Tenischev) · [Plan](../experiments/two-numbers/plan.md) · [Details](../experiments/two-numbers/details.md) · [Replay](../experiments/README.md#two-numbers-for-the-ground)
+27 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [#3821](https://github.com/DenisSergeevitch/whales2human/pull/3821) · [Plan](../experiments/two-numbers/plan.md) · [Details](../experiments/two-numbers/details.md) · [Replay](../experiments/README.md#two-numbers-for-the-ground)
 
 **Near the sea floor a microphone hears each click of a sperm whale twice: straight, and off the ground. @Tenischev wanted two numbers for this second sound: how much of the click comes back, and how much longer the ground makes it. We measured both in 217 hours from eight places in the Gulf of Mexico. For both numbers recordings of one place are more alike than recordings of different places, and none of 20,000 lots does as well. But two of the eight places carry this. There about three times as much comes back as elsewhere, and most of it late. The other six cannot be told apart. Two recorders at one place do not agree surely, so this is shown for a mooring, one microphone on its anchor, and not for a place.**
 
 - **Both rules of the plan held.** The plan was public before this sound was opened for the question.
 - **The ground makes the click longer everywhere.** In the middle recording two thirds of what comes back come later than a copy of the click would. So whoever takes a plain copy of the click out of the sound, as [our own program](distil-echoes.md) does, leaves most of the echo in.
 - **The first return alone does not do.** It is not shown to belong to the place (chance .05). [T-2959](../theories/current/seabed-copy.md) used a number close to it, and it did not tell mud from rock.
-- **The two numbers do not name the ground.** Maps and samples say mud everywhere, also at the two places that stand out.
+- **The two numbers do not name the ground.** World maps say mud at all eight places, and samples from the bottom say it at the six that have some, also at the two that stand out.
 
 ![Eight panels, one for each place. Each has a cloud of blue dots, one a recording. At S3 moved and S9 the dots crowd in the upper right: much comes back, and late. At the other six they lie further left and lower, and wide apart](../experiments/two-numbers/places.png)
 
@@ -84,7 +84,8 @@ The plan with all programs was public at 06:03:25 UTC on 27 December ([version](
 
 ## Who did this before, and what comes next
 
-Ship's sonars have long told grounds apart by two numbers of an echo ([Hamilton 2001](https://www.dst.defence.gov.au/sites/default/files/publications/documents/DSTO-TN-0401.pdf)). What mud and sand send back we took from [Sternlicht and de Moustier 2003](https://doi.org/10.1121/1.1608018). We found nobody who took such numbers from the clicks of whales. In this project the lines of echoes go back to @crimeacs ([T-2800](../theories/current/echo-direction.md)), and @abarsegov's table of click trains ([T-2666](pace-hours-apart.md)) chose the hours.
+Ship's sonars have long told grounds apart by two numbers of an echo ([Hamilton 2001](https://www.dst.defence.gov.au/sites/default/files/publications/documents/DSTO-TN-0401.pdf)). What mud and sand send back we took from [Sternlicht and de Moustier 2003](https://doi.org/10.1121/1.1608018). We found nobody who took such numbers from the clicks of whales. In this project the lines of echoes go back to @crimeacs ([T-2800](../theories/current/echo-direction.md)), and @abarsegov's table of click trains ([T-2666](pace-hours-apart.md)) chose the hours. Two slips that @GusevV1987 found in our programs of T-2959 are mended here.
 
 - **Whoever takes echoes out at these recorders** should expect the ground's echo to last 1 to 2 ms, most of all at S3 moved and S9.
 - **Next, with a new plan:** put the stretched echo of the place into our [echo remover](distil-echoes.md) instead of a copy, and see whether the length of a whale is read better. After that the islands of the Pacific, where some grounds are rock, with a ship's sonar as the judge. The progress bar stays as it is.
+- **Sound:** BOEM, Cornell University and WHOI, [doi:10.25921/5zsb-7z22](https://doi.org/10.25921/5zsb-7z22) ([SRHGOM](../SOURCES.md#srhgom-gulf-rockhopper-recordings)). **Ground and papers:** [SSEAFLOOR](../SOURCES.md#sseafloor-known-sea-floor-at-the-recorders) and [SGROUNDECHO](../SOURCES.md#sgroundecho-papers-on-the-echo-of-the-sea-floor).
