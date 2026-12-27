@@ -6654,3 +6654,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748) · No discovery changed. [T-3748 · Which way after the chase?](theories/current/chase-side.md) had only four and nine graded turns on two reused nights. The ordinary and buzz sites predicted the same side throughout. No Listener check changed.
 
+2026-12-27 · @kviz781 · [#4118](https://github.com/DenisSergeevitch/whales2human/pull/4118) · No discovery changed and the progress bar is unchanged. [T-4118 · Within-whale depth vs. acoustic band-RMS difference (rms2_25 - rms1_25) in S299R](theories/failed/s299r-rc-band-ratio-vs-depth.md): `NOT_SUPPORTED` (`P1` `-0.0074`, `p = 0.8769`, `15` whales; `CHECK_PASS max_diff=8.674e-18`). Reused `S299R`; Stage 3, zero listener claim.
