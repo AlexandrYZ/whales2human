@@ -159,3 +159,7 @@ S01. Omitting it leaves no observations. DSWP and Assayag et al.
 links, Jacobs et al. [S06](../../SOURCES.md#s06-depth-and-posture)
 depths and the published map from Marques and the tag teams
 [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales).
+
+## Recorded orientation on the published direct paths
+
+[Follow-up #3796](../../experiments/body-axis/README.md) keeps the example receiver tracks and substitutes a forward proxy from tag A for the fixed world direction. At most 40 of 70 marks clear a necessary check together. Other receiver paths and the original construction remain open and valid respectively.
