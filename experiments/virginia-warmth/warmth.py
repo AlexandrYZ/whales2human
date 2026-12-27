@@ -15,8 +15,7 @@ STATIONS = {"VAC2018-510": ("ar040-vac-55144", 212), "VAC2019-510": ("ar049-vac-
 ARCHIVE, FOLDER = "https://noaa-wcsd-pds.s3.amazonaws.com/", "data/raw/Stationary_Recorder/ADEON/"
 MOORINGS = "https://erddap.dataexplorer.oceanobservatories.org/erddap/tabledap/"
 WEAK, STRONG = -0.030, -0.055       # change of a period per degree in the literature, weakest and strongest
-BLOCK, DRAWS = 7, 2000              # nights in a block, blocks drawn again
-CHANCE = 0.012                      # slope of pairs from one place that borrowed water reaches by chance in 5 of 100 trials, see `power`
+BLOCK, LEVEL = 7, 14                # nights in a block of the standard error, nights with one level in step 3
 
 
 def fetch(url, first=None):
@@ -49,55 +48,61 @@ def trains(folder):
 
 # ---- the test
 
-def season(s, how):
-    """What is taken out before the slope: the hour, and the date as a curve or as a level of its own for every 14 nights"""
+def season(s, first=None):
+    """What is taken out before the slope: the hour, and the date as a curve or, with `first`, as one level for every 14 nights"""
     hour, d = (s["hour"] - s["hour"].mean()) / 6, (s["night"] - s["night"].mean()) / 30
-    if how == "curve": return np.c_[np.ones(len(d)), hour, d, d * d]
-    return np.c_[np.eye(int(s["night"].max() // 14) + 1)[(s["night"] // 14).astype(int)], hour]
+    if first is None: return np.c_[np.ones(len(d)), hour, d, d * d]
+    _, k = np.unique((s["night"] + first) // LEVEL, return_inverse=True); return np.c_[np.eye(k.max() + 1)[k], hour]
 
 
 def rest(v, a): return v - a @ (np.linalg.pinv(a) @ v)
 
 
-def slope(parts, rng):
-    """One slope for both recorders, each weighted by its scatter, and 1.96 standard errors from drawing blocks of 7 nights again. parts: (clicks, temperature, season, night)"""
-    xy, xx = [], []
-    for y, c, a, night in parts:
-        y, c = rest(y, a), rest(c, a); w = (len(y) - np.linalg.matrix_rank(a)) / (y @ y); b = (night // BLOCK).astype(int); xy.append(w * np.bincount(b, y * c)[np.unique(b)]); xx.append(w * np.bincount(b, c * c)[np.unique(b)])
-    xy, xx = np.concatenate(xy), np.concatenate(xx); k = rng.integers(len(xy), size=(DRAWS, len(xy))); return xy.sum() / xx.sum(), 1.96 * (xy[k].sum(1) / xx[k].sum(1)).std()
+def slope(parts):
+    """One slope for all recorders in parts, each weighted by its scatter, and 1.96 standard errors from the sums of blocks of 7 nights, the middle one of the 7 nights a block can begin with. parts: (clicks, temperature, season, night)"""
+    kept = []
+    for y, c, a, night in parts: y, c = rest(y, a), rest(c, a); w = (len(y) - np.linalg.matrix_rank(a)) / (y @ y); kept.append((w * y * c, w * c * c, night))
+    xx = sum(v.sum() for _, v, _ in kept); b = sum(v.sum() for v, _, _ in kept) / xx; error = []
+    for first in range(BLOCK):
+        off = np.concatenate([np.bincount(((night + first) // BLOCK).astype(int), xy - b * x) for xy, x, night in kept]); m = sum(len(np.unique((night + first) // BLOCK)) for *_, night in kept); error.append(np.sqrt(m / (m - 1) * (off @ off)) / xx)
+    return b, 1.96 * np.median(error)
 
 
-def shifted(ys, s, series, how, b):
-    """Share of wrong dates that give a slope as low: the temperature of both recorders moved by whole days, 7 or more, wherever the record still covers the trains"""
-    each = []
+def pairs(s):
+    """Two trains from one direction, at most 5 degrees apart, 1 to 7 nights apart, the later one first"""
+    apart = s["night"][:, None] - s["night"]; return np.nonzero((abs((s["bearing"][:, None] - s["bearing"] + 180) % 360 - 180) <= 5) & (apart >= 1) & (apart <= 7))
+
+
+def moved(s, t, c):
+    """Temperature at the trains on every wrong date, one column a date"""
+    d = np.arange(-300, 301); return np.interp(s["t"][:, None] + d[(abs(d) >= 7) & (s["t"].min() + d >= t[0]) & (s["t"].max() + d <= t[-1])], t, c)
+
+
+def wrong(ys, s, series, place=False):
+    """Correlations with the temperature of each recorder moved by whole days, 7 or more, wherever its record still covers the trains, every move of one with every move of the other, and last the true one. With `place` over pairs from one direction"""
+    each, true, yy = [], [], 0
     for n in s:
-        a = season(s[n], how); y = rest(ys[n], a); w = (len(y) - np.linalg.matrix_rank(a)) / (y @ y); t, c = series[n]; v = []
-        for d in range(-250, 251):
-            at = s[n]["t"] + d
-            if abs(d) >= 7 and at.min() >= t[0] and at.max() <= t[-1]: z = rest(np.interp(at, t, c), a); v.append((w * y @ z, w * z @ z))
-        each.append(np.array(v))
-    if min(map(len, each)) == 0: return np.nan, 0
-    p, q = each; m = (p[:, None, 0] + q[None, :, 0]) / (p[:, None, 1] + q[None, :, 1]); return float((m <= b).mean()), m.size
+        z = np.c_[moved(s[n], *series[n]), np.interp(s[n]["t"], *series[n])]
+        if place: i, j = pairs(s[n]); y, z, w = ys[n][i] - ys[n][j], z[i] - z[j], 1
+        else: a = season(s[n]); y, z = rest(ys[n], a), rest(z, a); w = (len(y) - np.linalg.matrix_rank(a)) / (y @ y)
+        xy, xx = w * (y @ z), w * (z * z).sum(0); each.append((xy[:-1], xx[:-1])); true.append((xy[-1], xx[-1])); yy += w * y @ y
+    (a, b), (c, d) = each; xy, xx = np.sum(true, 0); return ((a[:, None] + c) / np.sqrt(yy * (b[:, None] + d))).ravel(), xy / np.sqrt(yy * xx)
 
 
-def verdict(b, e, b14, e14, p):
-    if b + e < 0 and b14 + e14 < 0 and p < 0.05: return "IT FOLLOWS, AS STRONGLY AS THE SOUNDS OF FISH" if b - e <= WEAK and b + e >= STRONG else "IT FOLLOWS, BUT WEAKER OR STRONGER THAN THE SOUNDS OF FISH"
-    return "IT DOES NOT FOLLOW AS THE SOUNDS OF FISH DO" if b + e >= 0 and b - e > WEAK else "UNCLEAR"
+def judge(ys, s, series):
+    c = {n: np.interp(s[n]["t"], *series[n]) for n in s}; part = lambda n, first=None: (ys[n], c[n], season(s[n], first), s[n]["night"])
+    curve = slope([part(n) for n in s]); level = tuple(np.median([slope([part(n, k) for n in s]) for k in range(LEVEL)], 0)); alone = {n: slope([part(n)]) for n in s}; w, r = wrong(ys, s, series); low, high = ((w <= r).mean(), (w >= r).mean()) if len(w) else (1, 1)
+    if max(b + e for b, e in (curve, level)) < 0 and low < 0.05 and max(b for b, _ in alone.values()) < 0: v = "IT FOLLOWS, CLOSER TOGETHER WHEN WARMER"
+    elif min(b - e for b, e in (curve, level)) > 0 and high < 0.05 and min(b for b, _ in alone.values()) > 0: v = "THE OTHER WAY ROUND, FURTHER APART WHEN WARMER"
+    elif min(b - e for b, e in (curve, level)) > WEAK: v = "LESS THAN IN FISH, IF AT ALL"
+    else: v = "UNCLEAR"
+    return curve, level, alone, low, high, len(w), v
 
 
-def judge(ys, s, series, rng):
-    r = [slope([(ys[n], np.interp(s[n]["t"], *series[n]), season(s[n], how), s[n]["night"]) for n in s], rng) for how in ("curve", "14")]
-    p, _ = shifted(ys, s, series, "curve", r[0][0]); return r, p, verdict(*r[0], *r[1], p)
-
-
-def same_place(ys, s, series, rng):
-    """Slope over pairs of trains from one direction, at most 5 degrees apart, 1 to 7 nights apart: difference against difference"""
-    a, b, block = [], [], []
-    for m, n in enumerate(s):
-        c, night, near = np.interp(s[n]["t"], *series[n]), s[n]["night"], abs((s[n]["bearing"][:, None] - s[n]["bearing"] + 180) % 360 - 180) <= 5; apart = night[:, None] - night
-        i, j = np.nonzero(near & (apart >= 1) & (apart <= 7)); a.append(ys[n][i] - ys[n][j]); b.append(c[i] - c[j]); block.append(night[j] // BLOCK * 2 + m)
-    a, b = np.concatenate(a), np.concatenate(b); _, i = np.unique(np.concatenate(block), return_inverse=True); xy, xx = np.bincount(i, a * b), np.bincount(i, b * b); k = rng.integers(len(xy), size=(DRAWS, len(xy)))
-    return xy.sum() / xx.sum(), 1.96 * (xy[k].sum(1) / xx[k].sum(1)).std(), len(a)
+def same_place(ys, s, series):
+    xy = xx = 0
+    for n in s: i, j = pairs(s[n]); c = np.interp(s[n]["t"], *series[n]); xy += (ys[n][i] - ys[n][j]) @ (c[i] - c[j]); xx += ((c[i] - c[j]) ** 2).sum()
+    w, r = wrong(ys, s, series, True); low = (w <= r).mean() if len(w) else 1; return xy / xx, low, "ALSO AMONG CALLERS OF ONE PLACE" if xy < 0 and low < 0.05 else "NOT SHOWN AMONG CALLERS OF ONE PLACE"
 
 
 # ---- power, with the water of another place and other years
@@ -128,30 +133,35 @@ def borrowed(s, sea, rng, share):
     return series
 
 
+def late(t, c, hours):
+    """The same record from a thermometer that follows the water with a delay, as something inside a housing does"""
+    if not hours: return t, c
+    h = np.arange(t[0], t[-1], 1 / 24); v = np.interp(h, t, c); k = 1 - np.exp(-1 / hours)
+    for i in range(1, len(v)): v[i] = v[i - 1] + k * (v[i] - v[i - 1])
+    return h, v
+
+
 def trial(job):
-    seed, folder, sea, what, share, effects = job; rng = np.random.default_rng(seed); s = trains(folder); out = []
-    for _ in range(500):
-        series = borrowed(s, sea, rng, share); row = []
+    seed, folder, sea, what, share, lag, effects = job; rng = np.random.default_rng(seed); s = trains(folder); out = []
+    for _ in range(250):
+        series = borrowed(s, sea, rng, share); shown = {n: late(*series[n], lag) for n in s}; row = []
         for e in effects:
             now, ys = {}, {}
             for n in s:
                 c = np.interp(s[n]["t"], *series[n]); y = s[n][what] + e * (c - c.mean()); keep = (y >= np.log(1.5)) & (y < np.log(3)) if what == "pace" else np.ones(len(y), bool); now[n] = {k: v[keep] for k, v in s[n].items()}; ys[n] = y[keep]     # a train outside 1.5 to 3 s would not be in the list
-            r, p, v = judge(ys, now, series, rng); row.append((r[0][0], r[0][1], v))
+            j = judge(ys, now, shown); row.append((*j[0], j[-1], same_place(ys, now, shown)[2][:4] == "ALSO"))
         out.append(row)
     return out
 
 
 def power(folder, out):
-    sea = json.load(open(pathlib.Path(out) / "water.json")); s = trains(folder); effects = (0, WEAK, -0.04, STRONG)
+    sea = json.load(open(pathlib.Path(out) / "water.json")); s = trains(folder); effects = (0, -0.015, WEAK, -0.04, STRONG, 0.03)
     for n in s: print(n, len(s[n]["t"]), "double trains from March to July on", len(set(s[n]["night"])), "nights")
-    rng = np.random.default_rng(3); gap = {n: s[n]["gap"] for n in s}; r = [same_place(gap, s, borrowed(s, sea, rng, 1), rng) for _ in range(2000)]
-    print(f"{r[0][2]} pairs from one place: by chance their slope lies within {100 * np.percentile([abs(b) for b, _, _ in r], 95):.1f}% per degree in 95 of 100 trials")
-    for what in ("gap", "pace"):
-        for share in (1, 0.6):
-            with ProcessPoolExecutor(4) as pool: rows = [r for v in pool.map(trial, [(k, folder, sea, what, share, effects) for k in range(4)]) for r in v]
-            print(f"\n{what}, spread of the borrowed water x {share}, {len(rows)} trials")
-            for j, e in enumerate(effects):
-                c = collections.Counter(r[j][2] for r in rows); print(f"  planted {100 * e:+.1f}% per degree: slope found {100 * np.median([r[j][0] for r in rows]):+.1f} +- {100 * np.median([r[j][1] for r in rows]):.1f} | " + ", ".join(f"{k} {v / len(rows):.0%}" for k, v in c.most_common()), flush=True)
+    for what, share, lag in (("gap", 1, 0), ("gap", 0.6, 0), ("gap", 1, 12), ("gap", 1, 24), ("pace", 1, 0), ("pace", 0.6, 0)):
+        with ProcessPoolExecutor(4) as pool: rows = [r for v in pool.map(trial, [(k, folder, sea, what, share, lag, effects) for k in range(4)]) for r in v]
+        print(f"\n{what}, spread of the borrowed water x {share}{f', thermometer {lag} hours late' if lag else ''}, {len(rows)} trials")
+        for j, e in enumerate(effects):
+            c = collections.Counter(r[j][2] for r in rows); print(f"  planted {100 * e:+.1f}% per degree: slope found {100 * np.median([r[j][0] for r in rows]):+.1f} +- {100 * np.median([r[j][1] for r in rows]):.1f} | " + ", ".join(f"{k} {v / len(rows):.0%}" for k, v in c.most_common()) + f" | also among callers of one place {np.mean([r[j][3] for r in rows]):.0%}", flush=True)
 
 
 # ---- the thermometer
@@ -190,16 +200,16 @@ def read(out):
 
 
 def score(folder, out):
-    s, rng, series = trains(folder), np.random.default_rng(1), {}
+    s, series = trains(folder), {}; show = lambda b, e: f"{100 * b:+.2f}% per degree ({100 * (b - e):+.2f} to {100 * (b + e):+.2f})"
     for n in s:
         r = list(csv.DictReader(open(pathlib.Path(out) / f"{n}-floor.csv"))); series[n] = np.array([days(x["hour"], "%Y%m%d%H") for x in r]), np.array([float(x["celsius"]) for x in r]); c = np.interp(s[n]["t"], *series[n])
-        print(f"{n}: {len(c)} double trains on {len(set(s[n]['night']))} nights, temperature 10/50/90% {np.percentile(c, 10):.1f}/{np.median(c):.1f}/{np.percentile(c, 90):.1f}, spread left after season and hour {rest(c, season(s[n], 'curve')).std():.2f}")
-    calm = all(rest(np.interp(s[n]["t"], *series[n]), season(s[n], "curve")).std() < 0.4 for n in s)
-    show = lambda b, e: f"{100 * b:+.1f}% per degree ({100 * (b - e):+.1f} to {100 * (b + e):+.1f})"
+        print(f"{n}: {len(c)} double trains on {len(set(s[n]['night']))} nights, temperature 10/50/90% {np.percentile(c, 10):.1f}/{np.median(c):.1f}/{np.percentile(c, 90):.1f}, spread left after season and hour {rest(c, season(s[n])).std():.2f}, in the middle of the wrong dates {np.median(rest(moved(s[n], *series[n]), season(s[n])).std(0)):.2f}")
     for what in ("gap", "pace"):
-        ys = {n: s[n][what] for n in s}; r, p, v = judge(ys, s, series, rng); v = "UNCLEAR, the water was too calm" if calm and v.startswith("IT DOES NOT") else v; print(f"\n{what}: {show(*r[0])}; every 14 nights with a level of their own {show(*r[1])}; wrong dates as low {p:.1%} of {shifted(ys, s, series, 'curve', r[0][0])[1]}"); print("  PLANNED TEST:" if what == "gap" else "  told beside it, too weak for a verdict:", v)
-        for n in s: print(f"  {n} alone: {show(*slope([(ys[n], np.interp(s[n]['t'], *series[n]), season(s[n], 'curve'), s[n]['night'])], rng))}")
-        b, e, m = same_place(ys, s, series, rng); print(f"  the same direction within 5 degrees, 1 to 7 nights apart, {m} pairs: {show(b, e)}" + (f"\n  SECOND TEST: {'ALSO' if b + e < 0 and b < -CHANCE else 'NOT SHOWN'} AT THE SAME PLACE" if what == "gap" else ""))
+        ys = {n: s[n][what] for n in s}; curve, level, alone, low, high, m, v = judge(ys, s, series); print(f"\n{what}: {show(*curve)}\n  a level for every {LEVEL} nights: {show(*level)}\n  " + "\n  ".join(f"{n} alone: {show(*x)}" for n, x in alone.items()) + f"\n  of {m} pairs of wrong dates {low:.1%} give a correlation as low, {high:.1%} one as high")
+        b, w, place = same_place(ys, s, series); print(f"  pairs from one direction, 1 to 7 nights apart, {sum(len(pairs(s[n])[0]) for n in s)}: {100 * b:+.2f}% per degree, a correlation as low on {w:.1%} of the wrong dates")
+        if what == "gap": print(f"  PLANNED TEST: {v}. The fish of the plan, {100 * WEAK:.1f} to {100 * STRONG:.1f}%, " + ("touch the interval" if curve[0] - curve[1] <= WEAK and curve[0] + curve[1] >= STRONG else "lie outside the interval") + (f". {place}" if v.startswith("IT FOLLOWS") else ""))
+        for h in (6, 12, 24): print(f"  temperature {h} hours before the train: {show(*slope([(ys[n], np.interp(s[n]['t'] - h / 24, *series[n]), season(s[n]), s[n]['night']) for n in s]))}")
+
 
 if __name__ == "__main__":
     a = sys.argv[1:]
