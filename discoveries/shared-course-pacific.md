@@ -1,0 +1,54 @@
+# Off western Canada too, sperm whales heard at once tend to swim one way
+
+Sperm whales that hunt at the same time swim more alike than chance allows [at Blake Escarpment](shared-course.md), [off Cape Hatteras](shared-course-hatteras.md) and [inside the Gulf of Maine](gulf-course.md), all in the western Atlantic. We asked the same of another ocean: four recorders on the sea floor of the north-east Pacific, which no page of this project had used.
+
+**The planned test held.** Over all of 2024 the likeness is **+0.21**, where +1 means always the same way and 0 no relation. Whales turned round at random reach it in 0.16% of 10,000 tries. That is about half of what the same measure gives in the Atlantic (+0.44).
+
+**It is clear only for whales up to 45 degrees apart as seen from the recorder:** +0.30 (0.15 to 0.48). Farther apart there is nothing to see, -0.01 (-0.18 to 0.19). We found this limit after the score. So the whales that go one way are probably those near each other, and not all whales of the hour.
+
+This is a shared situation. **It does not show that one whale listens to another.**
+
+![Left: the likeness heard, +0.21, stands at the edge of what whales turned at random give. Right: it is above zero for whales 20 to 45 degrees apart, and not clearly for any larger angle.](../experiments/pacific-boxes/shared-course-pacific.png)
+
+Owner @abarsegov, with a Claude Code agent. First half of the [plan](../experiments/pacific-boxes/plan.md) written before any file, count or sound of these places was seen (27 December 2026, 07:56 UTC), second half before any sound of the test (16:21 UTC, commit 23251d87d1e). Scored once, at 23:50 UTC. Nobody else has recounted it yet.
+
+## What was tested
+
+- **Recorders:** four hydrophones about a metre apart on one frame, so each click has a direction but no distance. Barkley Canyon (641 m), Clayoquot Slope (1,314 m), Cascadia Basin (2,657 m) and Endeavour (2,195 m), all run by [Ocean Networks Canada](../SOURCES.md#s-onc-box-ocean-networks-canada-box-arrays).
+- **Whales:** five minutes every three hours were searched for clicks, and the 90 minutes around each find read in full. All 52 weeks of 2024, in random order. 1,825 tracks in 1,181 stretches of ten minutes.
+- **Pairs:** two whales heard together for two minutes or more, at least 12 degrees apart. 430 pairs of 287 whales. A whale heard again within two hours and 30 degrees counts as the same.
+- **Unit:** a run of dates, days in a row with pairs at one recorder. 46 of them, 16 were needed.
+- **Measure:** two whales that swim the same way drift the same way round if they are on one side of the recorder, and opposite ways round if they are on opposite sides. The score adds this up. It is the measure of the [Hatteras page](shared-course-hatteras.md), constants fitted to these recorders on 2021.
+
+| | Likeness | Turned whales reach it | Pairs, runs of dates |
+| --- | ---: | ---: | ---: |
+| **All four, the planned test** | **+0.21** (0.10 to 0.36) | **0.16%**, limit 2.5% | 430, 46 |
+| Barkley Canyon alone | +0.10 (-0.04 to 0.27) | 14% | 275, 21 |
+| Clayoquot Slope alone | +0.25 (0.08 to 0.46) | 1.7% | 131, 16 |
+| Cascadia Basin alone | +0.91 (0.80 to 1.00) | 0.4% | 14, 5 |
+| Endeavour alone | +0.90 (-1.00 to 0.98) | 6.7% | 10, 4 |
+
+A second program, written from the words of the plan before the data were there, gives +0.212 and 0.25%. [Everything that was printed](../experiments/pacific-boxes/evaluation.txt).
+
+## Tried to break it
+
+The checks of the recorder and of the current were in the plan, without a vote. The rest was done after the score ([program](../experiments/pacific-boxes/after.py), [output](../experiments/pacific-boxes/after.txt)).
+
+- **Does the recorder turn?** Then whales on opposite sides would seem to go round together. They do not: more than 90 degrees apart the score for a common way is +0.21 (-0.03 to 0.49), and the plain product of their drifts is negative. At Barkley Canyon the frame has a compass, and the whales do not follow it (slope +0.08, error 0.15, where a turn that makes a likeness of 0.16 would give -0.74). At the other three the compass is coarse.
+- **Does the current carry them?** Only Clayoquot Slope has a current meter near by, 3.7 km away. The common way lies within 45 degrees of the current in 47% of the weight, by chance it would be 25%. Our plan calls the current the likelier cause from 50% on. **So it missed that line narrowly, and a part from the current is not excluded.** But whales that drift fastest are most alike: +0.45 (0.21 to 0.75) for the 50 pairs above 0.2 degrees a minute. To carry a whale 3 km away so fast the current would need 0.17 m/s. It ran that fast in 13% of the hours. For nearer whales less would do, and distances are not known.
+- **One whale heard twice, by an echo from rock?** Then the clicks of both tracks match at one delay. In the pairs scored 16 to 17% do, and as many if one track is moved by 20 to 60 seconds ([program](../experiments/pacific-boxes/sides.py), [output](../experiments/pacific-boxes/sides.txt)).
+- **Bent sound?** Whales on one side only: that is also what water would do that bends all sound from there. It would bend the sound of far whales most. Yet whales whose clicks come in steeply, so from near, are the most alike: +0.77 for the 22 pairs above 5 degrees, +0.35 for 54 pairs at 2 to 5, +0.14 for the 354 below. And the small steps of two bearings within minutes are not shared.
+- **One place, one day, one whale?** Without any one recorder +0.18 to +0.35, each below 2.5%. Without any one run of dates +0.20 to +0.24, without the five heaviest +0.29. Without any one whale +0.19 to +0.24.
+- **A habit of the place?** One whale of each pair replaced by one of another day in the same direction: +0.03 (-0.10 to 0.16).
+
+## What does not fit, and what it does not show
+
+- **Half the year shows little.** January to June +0.27 (0.15 to 0.46), July to December +0.04 (-0.17 to 0.31) on 16 runs of dates. We have no explanation.
+- **Barkley Canyon by itself is not shown,** with two thirds of all pairs. In 2021, the year used for the settings, it gave +0.16.
+- **Counted one by one, only 226 of 430 pairs go the same way.** The likeness is in whales whose drift is clear: 77 of the 122 pairs in which both drifts are above two errors.
+- **Not that they swim side by side.** Without distances two whales in similar directions can be kilometres apart.
+- **No cause.** The same food, the slope or one group on its way would do it. Nothing here is about a single click or a forecast.
+
+**What would refute it:** a second test is already [written down](../experiments/pacific-boxes/plan.md#added-2047-utc-a-second-test-of-the-first-question-barkley-in-other-years-written-before-the-score-of-2024): the same question at Barkley Canyon in 2022, 2023, 2025 and 2026, with the same rule. Its recordings are being read. It will be told whatever it says.
+
+[Commands and tables](../experiments/pacific-boxes/README.md) · [Sources](../SOURCES.md#s-onc-box-ocean-networks-canada-box-arrays)

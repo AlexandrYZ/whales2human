@@ -1,8 +1,8 @@
-# Four box arrays off Canada: tools and a first look, no result yet
+# Four box arrays off Canada: tools, a first look and the test of 2024
 
 Ocean Networks Canada has [box arrays](https://wiki.oceannetworks.ca/display/PLATFORM/Hydrophone+Arrays) of four hydrophones, about a metre apart, on the sea floor of the north-east Pacific: at the Barkley node (641 m), on Clayoquot Slope (1,314 m), in Cascadia Basin (2,657 m) and at Endeavour (2,195 m). The build is that of the ADEON landers of our [first pages](../adeon/lander.py), and a heading is noted for each. No page of this project has used them.
 
-Owner @abarsegov, with a Claude Code agent. **Opened so far: the Barkley node, April to November 2021, which the [plan](plan.md) keeps for development. No sound of the test places or years when the [second half of the plan](plan.md#second-half-frozen-before-any-sound-of-the-test-is-opened) was frozen.**
+Owner @abarsegov, with a Claude Code agent. **The first question is answered:** [whales heard at once tend to swim one way here too](../../discoveries/shared-course-pacific.md), +0.21 on 46 runs of dates of 2024 ([output](evaluation.txt), [checks afterwards](after.txt), [echoes and steepness](sides.txt)). The Barkley node, April to November 2021, was kept for the settings. No sound of the test had been opened when the [second half of the plan](plan.md#second-half-frozen-before-any-sound-of-the-test-is-opened) was frozen. A second test, on other years at Barkley, is being read.
 
 ## First look, 27 December 2026
 
