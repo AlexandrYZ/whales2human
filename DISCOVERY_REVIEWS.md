@@ -1,6 +1,6 @@
 # Discovery review history
 
-2026-12-27, @antonakulov with OpenAI Codex, NEW. No discovery changed. [Level-based opening detection](experiments/s04-s62r-causal-first-click/results.md) exceeded the pause rule's unmatched count on May 23 even after a clipping veto and missed more starts on Remote. HEAR stays at 3/4.
+2026-12-27, @antonakulov with OpenAI Codex, [#3911](https://github.com/DenisSergeevitch/whales2human/pull/3911). No discovery changed. [Level-based opening detection](experiments/s04-s62r-causal-first-click/results.md) exceeded the pause rule's unmatched count on May 23 even after a clipping veto and missed more starts on Remote. HEAR stays at 3/4.
 
 2026-12-26 · @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) · No discovery changed. T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
 
