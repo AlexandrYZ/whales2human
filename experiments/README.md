@@ -64444,6 +64444,10 @@ Expect coverage 0.7588 (0.6998–0.8131) on 6,181 codas and 57 dates, random rhy
 
 - [T-3603, T-2389 identity chains](recheck-company-identity-conflicts/results.md) — [Frozen plan](recheck-company-identity-conflicts/plan.md). Two offline replays agree on seven minimum repairs and 378,307,260 allowed consistent assignments. Both appearance-level verdicts hold.
 
+## T-3818 · Four paired foraging forecasts
+
+[#3818](https://github.com/DenisSergeevitch/whales2human/pull/3818) · [Frozen plan](paired-foraging-four/plan.md) · [Decision note](paired-foraging-four/decisions.md) · [Report and exact replay commands](../theories/failed/paired-foraging-four.md#reproduce) · [Input digest](paired-foraging-four/inputs.sha256) · [Scorer](paired-foraging-four/score.py) · [Independent check](paired-foraging-four/check.py) · [Aggregate results](paired-foraging-four/results.json). Expected date counts 179/295, 53/95, 115/205, 138/264. All four fail the cross-date criterion; no source rows or positions included.
+
 ## T-3545 · Clans recorded at the same Pacific place
 
 [Page](../theories/current/pacific-character-displacement.md) · [report](pacific-character-displacement/report.md) · [plan](pacific-character-displacement/plan.md). Python 3.11 or later, nothing else. Keep `pacific_coda_data.csv` of [S02](../SOURCES.md#s02-pacific-codas) outside the repository. The programs check its SHA-256, except `added_check.py`.
