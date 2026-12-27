@@ -12,6 +12,13 @@ allows a different decision in every linked group and full direction
 reselection. Even then, all pooled interval endpoints stay inside
 four points on either time grid.
 
+[Can one reflected arrival explain that reversal?](surface.md)
+Pair each removed peak with a different survivor. Neither of the
+two linked-group reversals is possible, even allowing any released
+partner up to the longest single surface delay in the model. On bins aligned
+to the printed begin, two other cases admit explicit positions. The
+detector did not reproduce their gaps in the fixed-lag pulse test.
+
 [Question and next test](../../theories/current/nearby-peaks.md) ·
 [Plan](plan.md) · [Numbers and counterexamples](result.txt) ·
 [All dates](dates.csv) · [Sound check](sound.txt)
@@ -40,6 +47,15 @@ the same weeks and keeping each run's own denominator.
 
 The pooled four-point decision survived. Omitting the largest
 printed week (81 pairs) gives −1.418 [−3.142, +0.114] after reselection.
+In an [independent check of the date totals](https://github.com/DenisSergeevitch/whales2human/pull/3921#issuecomment-8122470623),
+@crimeacs omitted each contributing week and calendar month in turn.
+We [replayed both checks](leave_out.txt) after seeing that review.
+The lower endpoint reached **−3.171** without the week starting
+14 July 2022 (55 pairs) and **−3.635** without August 2024 (207 pairs).
+All 54 weekly and 16 monthly omissions passed. Each time, drop
+those dates, regroup by the original weeks and redraw the remaining
+contributing weeks. This checks the published totals only.
+
 **2022 alone does not pass** either before or after merging on the
 replay (lower ends −4.086 and −4.133). Its printed lower endpoint is
 −3.760. In 2024 the reselected estimate is −0.443 [−2.752, +1.222].
@@ -160,6 +176,11 @@ noise can all affect these scores. These six files do not include
 either minimum reversal. No pair is labelled as an echo.
 
 ## Replay
+
+For the two omission checks alone, run `python3 -IB leave_out.py`
+with NumPy and [dates.csv](dates.csv) in this directory. Compare
+with [leave_out.txt](leave_out.txt). For the [distinct pairs, paths
+and pulse checks](surface.md#replay) see the separate commands.
 
 Use Python 3.14.5, NumPy 2.4.6 and DuckDB 2.0.1 as tested. Put
 `2022.parquet` and `2024.parquet` from the

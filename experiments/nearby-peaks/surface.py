@@ -153,7 +153,72 @@ def all_partners(folder, f):
     return partners(edges), {int(k): int(t) for k, t in zip(ids, ticks)}
 
 
-def examine(f, folder, orders, i, j, totals, details, geo_lines):
+def first_gap(bins, ticks, d):
+    """Least inclusive lag for the two known rises. Only after losses can help."""
+    assert d > 0
+    after = bins[12:]
+    active = [i for js in after if len(js) >= 2 for i in js]
+
+    def flip(gap):
+        adj = {i: [j for j, t in ticks.items() if j != i and abs(ticks[i]-t) <= gap]
+               for i in active}
+        masks = side(after, adj, True)[1]
+        return min((v for k, v in masks.items() if k > d), default=None)
+
+    lo, hi = -1, max(ticks.values()) - min(ticks.values())
+    assert flip(hi) is not None
+    while hi-lo > 1:
+        mid = (lo+hi)//2
+        if flip(mid) is None:
+            lo = mid
+        else:
+            hi = mid
+    assert flip(hi-1) is None
+    win = flip(hi)
+    assert max(abs(ticks[i]-ticks[j]) for i, j in win[2]) == hi
+    return hi, win
+
+
+def timed_witness(f, key, k, ticks, win):
+    cost, gone, matched = win
+    assert len({i for pair in matched for i in pair}) == 2*cost
+    keep = f.all.copy()
+    keep[list(gone)] = False
+    c = key[2]
+    old, new = [change(f.score(mask, [c])[c])[k] for mask in (f.all, keep)]
+    assert old*new < 0
+    return (*key, old, new, "centre_kept", c in f.select(keep),
+            "dropped:retained", *(f"{ticks[a]}:{ticks[b]}" for a, b in matched))
+
+
+def required_links(folder, f, bins, adj, ticks, win):
+    """After a time-only reversal, forbid each witness edge in turn and try all others."""
+    table = duckdb.execute("SELECT second, x, y, up FROM read_parquet(?) WHERE recording=?",
+                           [str(folder / (f.day[:4] + ".parquet")), f.stamp]).fetchnumpy()
+    when = np.rint(16000*table["second"].astype(float)).astype(int)
+    raw = np.stack([table[c] for c in ("x", "y", "up")], axis=1).astype(float)
+    m, a, b = calibration(int(f.day[:4]))
+    depth = frames(f)[0]
+    for i, j in win[2]:
+        trial = adj.copy()
+        trial[i] = [k for k in adj[i] if k != j]
+        trial[j] = [k for k in adj[j] if k != i]
+        if case(bins, trial)[-1]:
+            continue
+        x, y = [raw[np.flatnonzero(when == ticks[k]).item()] for k in (i, j)]
+        u, v = unit(x @ m), unit(y @ m)
+        az = np.degrees(np.arctan2(v @ b, v @ a))
+        caller = min(abs((f.events[:, 2] - az + 180) % 360 - 180))
+        angles = [np.rad2deg(np.arccos(np.clip(p @ q, -1, 1))) for p, q in
+                  ((u, v), (unit(x), unit(y)))]
+        # Even without a tilt bound, ||v-u|| <= q for a plane reflection.
+        q_max = 1550*(abs(ticks[i]-ticks[j])/16000 + .002)/(depth - 5)
+        max_angle = 4 + 2*np.rad2deg(np.arcsin(q_max/2))
+        yield ("required edge", ticks[i], ticks[j], "angles, ceiling, partner to caller (deg)",
+               *(f"{z:.5f}" for z in (*angles, max_angle, caller)))
+
+
+def examine(f, folder, orders, i, j, totals, details, geo_lines, stress):
     pairs = list(zip(i.tolist(), j.tolist()))
     allowed = [p for p, bad in zip(pairs, orders[2, "forward"]) if not bad]
     groups = components(range(len(f.t)), pairs)
@@ -161,6 +226,8 @@ def examine(f, folder, orders, i, j, totals, details, geo_lines):
               "pairs": partners(pairs), "screen": partners(allowed),
               "first": partners(allowed, first=True)}
     old = f.score(f.all)
+    all_times, ticks = all_partners(folder, f)
+    strict_times = {a: [b for b in js if b >= 0] for a, js in all_times.items() if a >= 0}
     merged = f.merge()
     for c in old:
         pos = f.index[c + 180]
@@ -173,8 +240,8 @@ def examine(f, folder, orders, i, j, totals, details, geo_lines):
                           if len(js) >= 2 and merged[js].sum() < 2}
                 report = clock == "grid" and key in KNOWN
                 modes = dict(models)
-                if report:
-                    modes["all-times"], ticks = all_partners(folder, f)
+                if clock == "grid":
+                    modes.update(strict_times=strict_times, all_times=all_times)
                 for name, adj in modes.items():
                     d, lo, hi, possible, win = case(bins, adj, name != "groups")
                     rec = totals[clock, name]
@@ -194,11 +261,20 @@ def examine(f, folder, orders, i, j, totals, details, geo_lines):
                             keep[list(gone)] = False
                             trial = f.score(keep, [c], clock == "aligned")[c]
                             assert d * change(trial)[k] < 0
+                            if name in ("strict_times", "all_times"):
+                                stress.append((name, *timed_witness(f, key, k, ticks, win)))
+                                if name == "all_times":
+                                    stress.extend(required_links(folder, f, bins, adj, ticks, win))
                         details.append((*key, clock, name, d, lo, hi, win[0] if win else "-"))
                 if report:
+                    limit, solution = first_gap(bins, ticks, d)
+                    assert limit >= 400
+                    max_delay = 2000*(frames(f)[0]+5)/1450 + 2
+                    stress.append(("first_gap", limit, "samples", limit/16, "ms, bound_ms",
+                                   f"{max_delay:.5f}", *timed_witness(f, key, k, ticks, solution)))
                     for b, js in enumerate(bins):
                         if len(js) >= 2 and b >= 12:
-                            neighbours = sorted({q for p in js for q in modes["all-times"][p]}
+                            neighbours = sorted({q for p in js for q in all_times[p]}
                                                 .difference(js))
                             geo_lines.append((*key, int(grid[k, b]), len(js),
                                               [ticks[q] for q in js],
@@ -230,13 +306,13 @@ def describe(weeks, counts):
 
 def main(folder, dest):
     by_day = {}
-    totals, cases, bins = defaultdict(Counter), [], []
+    totals, cases, bins, stress = defaultdict(Counter), [], [], []
     for f in files(folder, Counter()):
         edges = [(i, j) for i, partners_ in f.graph for j, _ in partners_]
         i, j = np.asarray(edges, dtype=int).reshape(-1, 2).T
         orders = geometry(f, i, j)
         one = defaultdict(Counter)
-        examine(f, folder, orders, i, j, one, cases, bins)
+        examine(f, folder, orders, i, j, one, cases, bins, stress)
         for key, counts in one.items():
             totals[key].update(counts)
         # All eligible files and days stay in the ledger, even those with no cases.
@@ -271,6 +347,9 @@ def main(folder, dest):
     print("Known cases. Active after-bins, start s, size, ticks and outside time neighbours.")
     print("Then links starting in the after minute from this centre, forward screen at 2 degrees.")
     for row in bins:
+        print(*row)
+    print("Grid time-only stress: rule, case, old and new D, reselection, tick pairs")
+    for row in stress:
         print(*row)
     print("Order test: data error weeks links forward_excluded reverse_excluded difference_pp low high")
     labels, ids = np.unique(week, return_inverse=True)

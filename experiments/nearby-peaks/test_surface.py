@@ -7,8 +7,8 @@ import unittest
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from reflection import capacity, image, separation
-from surface import case, excluded, partners, unit, witness
+from reflection import capacity, image, position, separation
+from surface import case, excluded, first_gap, partners, unit, witness
 
 
 def brute(bins, pairs, first=False):
@@ -55,6 +55,16 @@ class Returns(unittest.TestCase):
         self.assertIsNone(witness([1, 2], {1: [0], 2: [0]}))
         self.assertEqual(witness([1, 2], {1: [0, 3], 2: [0]}), ((1, 3), (2, 0)))
 
+    def test_inclusive_first_gap(self):
+        bins = [[] for _ in range(24)]
+        bins[11], bins[12], bins[13] = [0, 1], [2, 3, 4], [5, 6]
+        ticks = {0: 0, 1: 500, 2: 9000, 3: 9200, 4: 9400, 5: 88000, 6: 88128, -1: 9800}
+        # One outside partner is needed for the triple. The closest is 400 away.
+        limit, (cost, _, _) = first_gap(bins, ticks, 1)
+        self.assertEqual((limit, cost), (400, 3))
+        ticks[-1] -= 1
+        self.assertEqual(first_gap(bins, ticks, 1)[0], 399)
+
     def test_every_matching(self):
         rng = np.random.default_rng(894)
         reversals = 0
@@ -97,6 +107,17 @@ class Returns(unittest.TestCase):
                 self.assertLessEqual(separation(u, v, up, lag, depth), 1e-10)
             n += 1
         self.assertGreater(n, 300)
+
+    def test_bisector_midpoint(self):
+        k = unit(np.array([.3, -.2, .7]))
+        y = unit(np.cross(k, [0, 1, 0]))
+        for depth, tick, mu in product((239, 244), (128, 130, 160.5, 399), (.09, .25, .95)):
+            s = np.sqrt(1-mu*mu)*y + mu*k
+            x = position(k, s, tick/16000, depth)
+            a, b, lag, z, ran = image(x, k, depth)
+            self.assertAlmostEqual(lag*16000, tick, places=8)
+            np.testing.assert_allclose(unit(a+b), s, atol=1e-12)
+            self.assertTrue(0 < z < depth and ran > 0)
 
     def test_reversed_and_vertical(self):
         k = np.array([0., 0., 1.])

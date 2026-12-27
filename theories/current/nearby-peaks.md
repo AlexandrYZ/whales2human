@@ -46,6 +46,25 @@ zero under the loudest rule. The same centre still qualifies. The
 [three removed peaks](../../experiments/nearby-peaks/result.txt)
 are the fewest possible here in the linked-group model.
 
+## What if one click produces just one extra arrival?
+
+Give each deleted peak a **different** surviving partner. Now the
+three August peaks cannot collapse to one. Even allowing any
+direction and all peaks from the recording, reversing the rise
+requires a gap of at least 1,838.75 ms. One straight surface
+return at the assumed depth can add at most 338.56 ms including
+timing error. The [other original reversal](../../experiments/nearby-peaks/surface.md)
+also needs more time than the model permits. Pairing by time alone
+under 25 ms allows one different reversal, but it needs a pair of
+directions more than 120° apart.
+
+When bins start at the printed begin, two other changes of sign
+fit a stationary source and its surface image within the assumed
+errors. On [synthetic pulses](../../experiments/nearby-peaks/picker-plan.md)
+the detector never reproduced the observed gaps at either fitted
+constant delay. Allowing the true gap to vary recovered both targets
+in every control block. The actual propagation paths remain unknown.
+
 ## What remains open
 
 The [six-file waveform comparison](../../experiments/nearby-peaks/sound.txt)

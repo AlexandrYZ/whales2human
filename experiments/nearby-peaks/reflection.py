@@ -48,7 +48,7 @@ def ceilings(f, folder, pairs):
     return np.array([len(keep), (~keep).sum(), any_pair, primary, broad])
 
 
-def separation(u, v, k, lag, depth):
+def separation(u, v, k, lag, depth, trace=False):
     """A positive gap along any tested normal rules out the entire parameter box."""
     s = unit(u + v)
     x = unit(np.cross(s, np.eye(3)[np.argmin(abs(s))]))
@@ -62,7 +62,9 @@ def separation(u, v, k, lag, depth):
     limit = np.cos(np.maximum(0, angle - np.deg2rad(15))) + r*m
     low = 1450 * (lag - .002) / (depth + 5)
     high = 1550 * (lag + .002) / (depth - 5)
-    return float(np.max(n @ (v - u) - 2*a - np.maximum(low*limit, high*limit)))
+    gap = n @ (v - u) - 2*a - np.maximum(low*limit, high*limit)
+    i = int(np.argmax(gap))
+    return (i, float(gap[i])) if trace else float(gap[i])
 
 
 def angle(a, b):
@@ -189,30 +191,39 @@ def main(folder):
         bad = geometry(f, i, j)[2, "forward"]
         allowed = [p for p, fail in zip(pairs, bad) if not fail]
         earlier = partners(allowed, first=True)
+        either = partners(pairs)
         depth, axes = frames(f)
         for c in f.select(f.all):
             pos = f.index[c + 180]
             for start, grid in zip(f.starts, f.aligned):
                 z = np.searchsorted(f.t[pos], grid)
                 bins = [pos[a:b].tolist() for a, b in zip(z, z[1:])]
-                if not case(bins, earlier)[-1]:
+                d, _, _, off, win = case(bins, either)
+                assert bool(win) == bool(case(bins, earlier)[-1])
+                if not win:
                     continue
                 key = (f.stamp, int(start), c)
                 possible.add(key)
                 # Only pairs incident to the case can affect it. Permit either survivor.
                 relevant = set(pos[z[0]:z[-1]])
-                safe = []
+                critical = {i for b in off if (b >= 12) == (d > 0) for i in bins[b]}
+                safe, cuts = [], []
                 for a, b in allowed:
                     if a not in relevant and b not in relevant:
                         continue
                     dt = (f.tick[b] - f.tick[a]) / 16000
-                    g = min(separation(h[a], h[b], k, dt, depth) for h, k in axes)
-                    if g <= 1e-10:
+                    proof = [separation(h[a], h[b], k, dt, depth, True) for h, k in axes]
+                    if min(g for _, g in proof) <= 1e-10:
                         safe.append((a, b))
+                    elif a in critical or b in critical:
+                        cuts.append((f.tick[a], f.tick[b], *(f"{i}:{g:.8f}" for i, g in proof)))
                 d, lo, hi, _, win = case(bins, partners(safe))
                 print(*key, "separating directions, original min max", d, lo, hi)
                 if not win:
                     ruled_out.add(key)
+                    assert cuts
+                    for cut in cuts:
+                        print("excluded ticks, normal:gap in each frame", *cut)
                 if key in EXAMPLES:
                     verify_example(f, key, safe, depth, axes[0], *EXAMPLES[key])
                     tolerance(f, key, bins, safe, depth, axes)
