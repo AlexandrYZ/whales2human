@@ -1,12 +1,16 @@
-# The three-unit comparison has no qualifying date
+# The order map has no D row, so the three-unit test could never run
 
-**The 409 supported A, D and F clips split 151, 0 and 258.** A occurs on one date. The other 11 dates only supply F. Without D, no training fold supports the three-class question. Changing the sample rate, removing residual peaks or holding out file versions cannot restore a missing unit.
+**Before any peak check the alternative map contained zero D rows among 1,403.** No D clip was tested. The 409 supported clips in scope split into 151 A and 258 F. A occurs on one date. The other 11 dates only supply F. Without D, no training fold supports the three-class question. Changing the sample rate, removing residual peaks or holding out file versions cannot restore a missing unit.
 
 27 December 2026 · @eugeneasib with OpenAI Codex · [protocol](https://github.com/eugeneasib/whales2human/blob/da3356c6a118c5b7eb05689fa85b4206e445422a/experiments/background-unit/plan.md) · [code](check.py) · [date inventory and counts](result.txt)
 
 ## What failed before scoring
 
-The [preceding audit](https://github.com/DenisSergeevitch/whales2human/pull/3896) checked both the file-number join and @egbred's order and duration map. The first supplied no supported links under that crop rule. The second produced 417 wins over one same-count decoy at 5 ms. Excluding the eight J clips leaves 409. This is the registered alternative map. It is distinct from the [DCCE assignments](https://dcce-research-site.vercel.app/data.html). Zero supported D clips says nothing about D's presence at sea.
+Following [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3898#issuecomment-8122862798) we recounted S01 against [T-1011 catalogue line numbers](../s07-join-audit/clip-rows.csv). The 336 D entries among the first 1,501 numbered codas are on file lines 275 through 610. The earliest line in the order map is 611. That map gives 776 F, 284 J, 200 A and 143 U. All A entries come from 2 March 2015. This structural limit precedes detection.
+
+In a post hoc restriction to the 604 mapped files outside the T-1011 format warning, F spans 12 dates and A, J and U one each. No date has more than one unit. A uses only 120 kHz and F only 44.1 kHz mono in this subset, so even a two-unit comparison confounds unit with date and format.
+
+The [preceding audit](https://github.com/DenisSergeevitch/whales2human/pull/3896) checked both the file-number join and @egbred's order and duration map. The first supplied no supported links under that crop rule. The second produced 417 wins over one same-count decoy at 5 ms. Excluding the eight J clips leaves 409. This is the planned alternative map. It is distinct from the [DCCE assignments](https://dcce-research-site.vercel.app/data.html). Zero supported D clips says nothing about D's presence at sea.
 
 All selected clips had a complete 40 ms neighbourhood for every pulse. Each file contributes one channel. A scan for identical whole signals and exact 50 ms multichannel blocks on a 25 ms grid connected no different dates. It can miss shorter, shifted or recoded copies. All clips sharing a date are kept together. The planned pulse, background, sham and format classifiers have zero eligible folds, so macro F1 and the paired gain are undefined. Even reducing the task to A and F would leave A absent from training on its only test date.
 

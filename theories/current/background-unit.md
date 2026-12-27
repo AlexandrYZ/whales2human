@@ -4,9 +4,11 @@
 
 Do pulse spectra beat the background for A, D and F on unseen dates? Require all three units, a five-point macro F1 gain after resampling and a positive difference on every date omission.
 
-**409 supported clips supply 151 A, zero D and 258 F. The stricter residual screen leaves 23, zero and 47. No three-unit fold qualifies.**
+**The order map contains no D. The timing check supplies 151 A and 258 F. The stricter residual screen leaves 23, zero and 47. No three-unit fold qualifies.**
 
 The test used 12 linked groups of dates. On the separate detector control, 31/32 PM and 169/288 other windows retained a large peak. PM is a single encounter. Row counts do not supply independent sessions. All A clips come from one date. A pulse-centred mask can leave other peaks. No voice or identity inference follows.
+
+**After review.** The alternative map contained no D row before audio checks. No D clip was tested. Even outside the format warning no date holds two units.
 
 **Next check**
 
