@@ -19,7 +19,7 @@ def table(name):
 
 
 def sounds(rows):
-    """Groups of rows that are one sound: it can stand in the beams of two whales or more"""
+    """Which sound each row is: one can stand in the beams of two whales or more"""
     up = {r["buzz"]: r["buzz"] for r in buzzes}
 
     def root(x):
@@ -29,7 +29,7 @@ def sounds(rows):
     for r in buzzes:
         for q in r["same_sound"].split():
             up[root(q)] = root(r["buzz"])
-    return len({root(r["buzz"]) for r in rows})
+    return {root(r["buzz"]) for r in rows}
 
 
 buzzes, answers = table("buzzes.csv"), table("readers.csv")
@@ -39,8 +39,12 @@ assert all(both(r) == (r["both_say_buzz"] == "yes") for r in buzzes)
 assert all((r["firm"] == "yes") == (both(r) and bool(r["whale"]) and r["usual_clicks_stop"] == "yes") for r in buzzes)
 day = lambda r: (r["recorder"], r["start_utc"][:10])
 print(f"{len(buzzes)} rows in {len({r['recording'] for r in buzzes})} recordings of {len({r['recorder'] for r in buzzes})} recorders, {min(r['start_utc'] for r in buzzes)[:10]} to {max(r['start_utc'] for r in buzzes)[:10]}")
-print(f"A buzz for both readers: {len(yes)} rows, {sounds(yes)} sounds, {len({r['start_utc'][:10] for r in yes})} dates, {len({r['recorder'] for r in yes})} recorders. Firm: {sum(r['firm'] == 'yes' for r in yes)}. "
-      f"With a whale {sum(bool(r['whale']) for r in yes)}, with its distance and depth {sum(bool(r['whale_distance_m']) for r in yes)}. No for both: {sum(r['reader_one'] + r['reader_two'] == 'NN' for r in buzzes)}")
+print(f"A buzz for both readers: {len(yes)} rows, {len(sounds(yes))} sounds, {len({r['start_utc'][:10] for r in yes})} dates, {len({r['recorder'] for r in yes})} recorders. Firm: {sum(r['firm'] == 'yes' for r in yes)}. "
+      f"With a whale {sum(bool(r['whale']) for r in yes)}, with its distance and depth {sum(bool(r['whale_distance_m']) for r in yes)}")
+rest = [r for r in buzzes if not both(r)]
+said = collections.Counter("".join(sorted(r["reader_one"] + r["reader_two"])) for r in rest)
+print(f"The other {len(rest)} rows: none for both {said['NN']}, perhaps for one or both {said['PP'] + said['BP'] + said['NP']}, a buzz for one and none for the other {said['BN']}. "
+      f"The same sound as one of the {len(sounds(yes))}, in the beam of another whale: {sum(bool(sounds([r]) & sounds(yes)) for r in rest)}")
 print("Place: rows, a buzz for both, firm, dates with one for both")
 places = collections.defaultdict(list)
 for r in buzzes:

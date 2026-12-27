@@ -20,7 +20,7 @@ It fetches the recording from NOAA's archive (this one 14 MB) and adds up its fo
 ## What it is good for
 
 - **As a mark of what a whale does.** Most tests here need an animal that changes its behavior at a known second. 746 of the 824 rows with a buzz have the whale from whose side it comes, by its number in [the tables of who clicked when](whale-minutes.md), and 539 its distance and depth
-- **To see what another program or person says of the same places.** The 1,398 other rows are no proven silence: in 405 both readers say no, in the rest one or both say perhaps
+- **To see what another program or person says of the same places.** The 1,398 other rows are no proven silence: in 405 both readers say no, in 992 one or both say perhaps, and in one they contradict each other. 24 of them are one of the 807 sounds in the beam of another whale
 - **To know when to listen,** and how a buzz sounds far from the whale
 
 ## What it is not good for
