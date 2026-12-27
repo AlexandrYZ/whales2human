@@ -1,0 +1,33 @@
+# Gate: does a whale that "begins to click" in the tables really begin?
+
+Written 27 December 2026, before any sound was opened for this. It comes before the plan of the test, whether hunting whales turn towards a neighbour that begins to click.
+No course, pace or loudness of a listener is read here. Listeners are only counted.
+
+**Why.** In the tables of [T-2986](../../tools/whale-minutes.md) a whale begins when its clicks rise above a threshold. It may have clicked before, turned away from the recorder.
+[T-2121](../../theories/current/quiet-sectors.md) looked for such quiet clicks with a detector for single clicks and missed all 171 planted trains. Here all four
+hydrophones are added up in the direction of the whale, and a whole train is looked for, not a click.
+
+**A beginning** ([`begin.py`](begin.py)): 20 clicks or more within 4 degrees in a minute, 10 steady intervals, a pace under 1.4 s, and at most 3 clicks within 6 degrees in the minute before.
+Days of other animals and recordings whose array does not fit are left out, as are those with coda-like runs.
+
+**The search** looks at the 60 s before the first click, in the direction of the minute after it. It gets the sound, that direction and the pace after the beginning, nothing about any listener.
+
+**Recorder:** `BLE2018-384` only. Rules are made in its odd weeks (days since 1970 // 7): 18 weeks, 753 beginnings. The even weeks, 23 with 519 beginnings in 296 recordings, are opened once, when the
+program is fixed.
+
+**Planted trains.** 150 recordings of the even weeks, the minute before one beginning in each. Into it goes a minute of a real whale of another recording, 22 dB or louder, with its own rhythm and pauses,
+cut out click by click on all four hydrophones and made fainter. The search gets the direction of that whale in the minute *after* the piece, so its way in between counts as it would in the test.
+The direction is 15 degrees or more from every whale followed there, with at most 3 clicks within 6 degrees. Levels are those that the tables give to a click. The tables need 11.8 dB.
+
+| | To pass |
+| --- | --- |
+| A. Found when the middle click lies at 5.8 dB, 6 dB below the threshold | 80% or more of 150 |
+| B. "Found" in the same places with nothing planted | 10% or less |
+| C. Listeners left in the 31 other deployments | 1,000 or more |
+
+Also told: 8.8 and 2.8 dB. **For C** the search runs on the 519 real beginnings. One is *clean* if nothing is found before it and its own clicks lie 8 dB or more above the faintest of the three
+levels that passes A. Whales that were followed on lose 8 dB from one minute to the next in 1 to 13% of minutes, more often the louder they are (tables of T-2986, whales followed through, so this may be
+too low). The share of clean ones, by loudness, times the 2,897 listeners of the others by loudness is the forecast. With 1,000 listeners the test sees 10% that turn straight to the
+neighbour in about 64 of 100 tries, by the error of [T-3112](../../theories/failed/silent-neighbour.md).
+
+**All three or no test.** One run, no second set of rules on the even weeks. If A and B hold and C does not, the share of beginnings that are none is still told.
