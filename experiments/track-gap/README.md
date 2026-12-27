@@ -14,7 +14,7 @@ by @abarsegov, accounting for that time leaves 1,206 of 3,081 pairs
 under a conservative sufficient condition for separation. The retained tracks still
 share depth, +0.178 (0.070 to 0.402). Leaving out two busy dates gives
 +0.224 (−0.016 to 0.479). One of the three lower limits now crosses
-zero. This is a loss of precision in a smaller sample. It does not tell
+zero. The sample shrinks, the partners change and the estimate is less precise. It does not tell
 us how many pairs were one animal. We checked a comparison of depths
 on reused recordings. In a separate [post hoc check](forecast.md), the forecast gain falls
 from 12.37% to 1.73% on the same later tracks. Neither test tells us
@@ -29,7 +29,7 @@ horizontal range and circular mean bearing of clicks paired with echoes.
 The first and last times cover all clicks of the track. The positions
 at those two times are missing.
 
-Imagine one animal swimming straight away from the recorder at 2.2 m/s.
+Imagine one animal moving straight away from the recorder at 2.2 m per second of arrival time (at most 2.204 m/s of emission time).
 Hear it evenly from second 0 to 230 and again from 290 to 520. Its
 median radii differ by **638 m**. The 60 s gap permits just 450 m by
 the rule. Even doubling the speed in the rule permits only 600 m.

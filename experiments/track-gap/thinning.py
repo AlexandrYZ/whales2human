@@ -90,7 +90,7 @@ def compare(name, site):
     b = x@dev[list(A)] / (x@x)
     full = []
     common = []
-    dates = []
+    dates, basis = [], []
     for i, partners in B.items():
         y = test[i]
         before = b*np.mean([z for z,k,c in partners])
@@ -98,6 +98,7 @@ def compare(name, site):
         if not any(k for z,k,c in partners):
             continue
         after = b*np.mean([z for z,k,c in partners if k])
+        basis.append((y, before/b, after/b))
         losses = [y*y, (y-before)**2, (y-after)**2]
         for strata in (False, True):
             mu, var = moments(partners, strata)
@@ -121,6 +122,16 @@ def compare(name, site):
                           ("stratified", strat), ("observed minus stratified", observed-strat)]:
         print(label, f"{values[0]:+.8f}", *(f"{z:+.8f}" for z in np.percentile(values[1:], [2.5,97.5])))
     print("undefined 0")
+    # Additional diagnostic selected after inspecting the forecast scores.
+    y, old, new = np.array(basis).T
+    den = y@y
+    print("post hoc ceiling on same targets (original, duration)",
+          *(f"{(z@y)**2/((z@z)*den):.8f}" for z in (old,new)))
+    print("changes to normalized cross-product and square",
+          f"{(new-old)@y/den:+.10f}", f"{(new@new-old@old)/den:+.10f}")
+    leave = byday.sum(axis=0) - byday
+    delta = (leave[:, 1]-leave[:, 2])/leave[:, 0]
+    print("omit one date", f"{min(delta):+.8f}", f"{max(delta):+.8f}")
 
 
 if __name__ == "__main__":

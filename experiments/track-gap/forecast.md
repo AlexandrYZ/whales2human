@@ -56,6 +56,20 @@ selected targets, not a set of independent tests. With the earlier
 development release, b = 0.357964 and the common-target change is
 −8.75 points (−12.29, −1.22). [All scores](forecast.txt).
 
+## Could a different coefficient remove the loss?
+
+An additional **post hoc** check after the scores. On the same targets,
+write the gain as 2bC − b²V, with C = sum(xy)/sum(y²) and
+V = sum(x²)/sum(y²). Changing the partner list lowers C by 0.07274
+and raises V by 0.27653. It therefore loses for **every common positive
+coefficient** on this sample. Even choosing a separate coefficient on
+the test outcomes themselves gives at most C²/V, or 4.31% for the
+duration screen versus 12.71% for the original list. These ceilings
+use the outcomes and are not prospective estimates. With the fixed
+development coefficient, dropping any one date gives a change between
+−12.86 and −5.08 points. A different predictor or weighting could
+behave differently.
+
 ## Does having fewer earlier tracks suffice?
 
 For a later track with n original partners and k retained, choose
