@@ -53,7 +53,7 @@ So a turn that lasts as the first 20 pairs show it would not slip through, and s
 
 ## Tries to break it, fixed now, no vote
 
-- [`recount.py`](recount.py), a second program for the same question. On the old ships it gives 0.5% and 7.9% where the first gave 0.2% and 8.2%. With 15,000 tries the first gives 0.5% as well.
+- [`recount.py`](recount.py), a second program for the same question. On the old ships it gives 0.5% and 7.9% where the first gave 0.2% and 8.2%. With 15,000 tries the first gives 0.5% as well. *Added on 27 December 2026: the output of that longer run was not kept, so this last number cannot be checked here.*
 - Without each recorder in turn, and every passage counted alike. The program prints both.
 - Only the three recorders inside the Gulf, where the whales are.
 - One passage a ship and day.
