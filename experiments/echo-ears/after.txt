@@ -211,7 +211,18 @@ The tracker of T-1254, echoes taken out, 12271 of 14375 peaks
 
 $ python3 after.py mixture
 Whale 1's echo at A with its straight clicks at B, C and F, placed with 1,500 m/s, 688 to 947 s: a way with 1.70 m/s in the middle, 2.1 at most, 118 to 172 m deep, 206 m beside whale 1. The four times fit to 0.00 ms
-  E should hear each of its 298 clicks, too, +307 ms after whale 1. Within 12 ms of that time it hears something in 3 of 100 cases, .17 to .53 s beside it in 12. The straight clicks of whale 1 it hears in 85
+  E should hear each of its 298 clicks, too, +307 ms after whale 1. Within 12 ms of that time it hears something in 3 of 100 cases. The straight clicks of whale 1 it hears in 85
+  The same some time beside it, in brackets how many of 100 such times fall on a straight click of whale 1 itself: -310 ms 53 (76), -230 ms 3 (0), -170 ms 4 (3), +170 ms 6 (2), +230 ms 4 (2), +310 ms 4 (1), +430 ms 9 (6), +530 ms 14 (12). Without the times that do: 4 of 100
+  Clicks at B in this time that A, C and F hear, too, two of the three or more within 12 ms of the time that a place asks for; in brackets by chance, mean and most of 300 tries with each of the three moved by .05 to .6 s
+    at the place of the mixture, clicks of whale 1: of 234 clicks 40 (1, 11), within 25 ms 59 (5, 25)
+    at the place of the mixture, everything else that B hears: of 285 clicks 3 (4, 12), within 25 ms 8 (14, 36)
+    whale 1 at its own place: of 234 clicks 108 (1, 6), within 25 ms 120 (5, 13)
+    whale 2 at its own place: of 88 clicks 63 (1, 5), within 25 ms 65 (3, 14)
+    whale 3 at its own place: of 59 clicks 33 (0, 4), within 25 ms 37 (2, 7)
+
+$ python3 after.py motion
+The test, 37 steps of 60 s, 97 m in the middle on the published way: echoes as ears miss a step by 11.6 m, with mended numbers by 13.6 m, better in 20 of 37
+If the published way as a whole lies aside, the mended numbers lose rule 3 from 16 m on in the worst direction, and are no better at all from 26 m on
 
 $ python3 after.py fewer ears
 25 March with fewer microphones, echoes as ears. Of 100 moments of a whale (every 5 s), how many have a place within 100 m of the way that all five microphones give; minutes of ways that are 300 m or more from every whale

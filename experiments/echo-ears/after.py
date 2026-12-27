@@ -9,7 +9,8 @@
     python3 after.py several           25 March: the whales that five microphones find, ways.csv, and every line of echoes that belongs to none, left.csv
     python3 after.py fewer HOW         25 March with four and with three of the five microphones. HOW: ears (our program), full (the tracker of T-1254, full sound) or clean (the same, echoes taken out)
     python3 after.py tracker           25 March: the tracker of T-1254, unchanged, with the full sound and with the echoes taken out: tracker.csv
-    python3 after.py mixture           25 March: the whale that comes out when an echo of whale 1 is taken for a straight click: mixture.csv
+    python3 after.py mixture           25 March: the whale that comes out when an echo of whale 1 is taken for a straight click: mixture.csv. Does it click on its own?
+    python3 after.py motion            the test: the steps of the whale from one minute to the next, and a published way that lies aside
     python3 after.py tables FOLDER     25 March: the five position tables of Glotin and others 2008 beside our ways and the mixture: beside.csv
 
 FOLDER of hear holds the files 3M_ch4, 3M_ch5, 3M_ch6, 3S_ch5 and 3S_ch6. The first recorder is late by 1.4987 s, all times are s on the clock of the second one.
@@ -258,8 +259,30 @@ def mixture():
     v = np.hypot(*np.diff(G[:, :2], axis=0).T) / np.diff(GHOST); write(HERE / "mixture.csv", [dict(s=round(float(t)), east=round(float(g[0])), north=round(float(g[1])), depth=round(float(g[2]))) for t, g in zip(GHOST, G)])
     print(f"Whale 1's echo at A with its straight clicks at B, C and F, placed with 1,500 m/s, {GHOST[0]:.0f} to {GHOST[-1]:.0f} s: a way with {np.median(v):.2f} m/s in the middle, {v.max():.1f} at most, {np.quantile(G[:, 2], .1):.0f} to {np.quantile(G[:, 2], .9):.0f} m deep, {np.median(np.hypot(*(G[:, :2] - ears.at(F, GHOST)[:, :2]).T)):.0f} m beside whale 1. The four times fit to {np.median(G[:, 3]):.2f} ms")
     u = made(ears.whales(T, X, L, w, many=1)[0]); u = u[(u > GHOST[0]) & (u < GHOST[-1])]; one = ears.ways(ears.at(F, u), X, w); there = ears.ways(np.stack([np.interp(u, GHOST, G[:, c]) for c in range(3)], 1), X, FLAT); at = u + (one[:, use[1:]] - there[:, use[1:]]).mean(1); m = names.index("E")
-    def heard(t): i = np.clip(np.searchsorted(T[m], t), 1, len(T[m]) - 1); return 100 * np.mean(np.minimum(np.abs(T[m][i] - t), np.abs(T[m][i - 1] - t)) < .012)
-    print(f"  E should hear each of its {len(u)} clicks, too, {1e3 * np.median(at + there[:, m] - u - one[:, m]):+.0f} ms after whale 1. Within 12 ms of that time it hears something in {heard(at + there[:, m]):.0f} of 100 cases, .17 to .53 s beside it in {np.mean([heard(at + there[:, m] + z) for z in (-.31, -.23, -.17, .17, .23, .31, .43, .53)]):.0f}. The straight clicks of whale 1 it hears in {heard(u + one[:, m]):.0f}")
+    def near(m, t, h=.012): i = np.clip(np.searchsorted(T[m], t), 1, len(T[m]) - 1); return np.minimum(np.abs(T[m][i] - t), np.abs(T[m][i - 1] - t)) < h
+    due = at + there[:, m]; itself = u + one[:, m]; heard = lambda t: 100 * np.mean(near(m, t)); own = lambda t: 100 * np.mean([np.abs(itself - v).min() < .012 for v in t]); beside = [(z, heard(due + z), own(due + z)) for z in (-.31, -.23, -.17, .17, .23, .31, .43, .53)]
+    print(f"  E should hear each of its {len(u)} clicks, too, {1e3 * np.median(due - itself):+.0f} ms after whale 1. Within 12 ms of that time it hears something in {heard(due):.0f} of 100 cases. The straight clicks of whale 1 it hears in {heard(itself):.0f}")
+    print("  The same some time beside it, in brackets how many of 100 such times fall on a straight click of whale 1 itself: " + ", ".join(f"{1e3 * z:+.0f} ms {a:.0f} ({b:.0f})" for z, a, b in beside) + f". Without the times that do: {np.mean([a for _, a, b in beside if b < 5]):.0f} of 100")
+    # A whale there that clicks on its own: B hears clicks that are not those of whale 1, and A, C and F hear the same ones at the differences of time of that place
+    W = ears.whales(T, X, L, w, stop=40.); S = saved(); b = names.index("B"); rest = [names.index(k) for k in THEIRS if k != "B"]; place = lambda t: np.stack([np.interp(t, GHOST, G[:, c]) for c in range(3)], 1); print("  Clicks at B in this time that A, C and F hear, too, two of the three or more within 12 ms of the time that a place asks for; in brackets by chance, mean and most of 300 tries with each of the three moved by .05 to .6 s")
+    def mine(j, t): v = np.sort((lambda q: q + ears.ways(ears.at(S[j], q), X, w)[:, b])(made(W[j]))); i = np.clip(np.searchsorted(v, t), 1, len(v) - 1); return np.minimum(np.abs(v[i] - t), np.abs(v[i - 1] - t)) < .012
+    for lab, way, water, keep in (("at the place of the mixture, clicks of whale 1", place, FLAT, lambda t: mine(0, t)), ("at the place of the mixture, everything else that B hears", place, FLAT, lambda t: ~mine(0, t)), *((f"whale {j + 1} at its own place", lambda t, j=j: ears.at(S[j], t), w, lambda t, j=j: mine(j, t)) for j in range(3))):
+        t = T[b]; e = t - .8
+        for _ in range(6): e = t - ears.ways(way(e), X, water)[:, b]
+        k = (e > GHOST[0]) & (e < GHOST[-1]); t, e = t[k], e[k]; k = keep(t); e = e[k]; D = ears.ways(way(e), X, water); two = lambda z, h: int((np.stack([near(q, e + D[:, q] + v, h) for q, v in zip(rest, z)], 1).sum(1) >= 2).sum()); out = []
+        for h in (.012, .025): rng = np.random.default_rng(1); c = [two(rng.uniform(.05, .6, 3) * rng.choice([-1, 1], 3), h) for _ in range(300)]; out.append(f"{two([0, 0, 0], h)} ({np.mean(c):.0f}, {max(c)})")
+        print(f"    {lab}: of {len(e)} clicks {out[0]}, within 25 ms {out[1]}")
+
+
+def motion():
+    """Do the mended numbers make the steps of the whale better, too, and how far may the published way be shifted? Asked by @abarsegov on #3786."""
+    P = {}
+    for r in table(HERE / "places_test.csv"):
+        if r["microphones"] == "GHI": P.setdefault(r["how"], {})[float(r["s"])] = np.array([float(r[k]) for k in ("east", "north", "published_east", "published_north")])
+    a, b = P["echoes as ears"], P["echoes as ears, mended numbers"]; two = [t for t in a if t in b and t + 60 in a and t + 60 in b]; miss = lambda W: np.array([np.hypot(*((W[t + 60] - W[t])[:2] - (W[t + 60] - W[t])[2:])) for t in two]); x, y = miss(a), miss(b)
+    print(f"The test, {len(two)} steps of 60 s, {np.median([np.hypot(*(a[t + 60] - a[t])[2:]) for t in two]):.0f} m in the middle on the published way: echoes as ears miss a step by {np.median(x):.1f} m, with mended numbers by {np.median(y):.1f} m, better in {(y < x).sum()} of {len(two)}")
+    off = lambda W, d=(0, 0): np.median([np.hypot(*(v[:2] - v[2:] - d)) for v in W.values()]); ring = [(r, r * np.array([np.cos(g), np.sin(g)])) for r in np.arange(0, 60, .25) for g in np.radians(np.arange(360))]; first = lambda f: next(r for r, d in ring if f(d))
+    print(f"If the published way as a whole lies aside, the mended numbers lose rule 3 from {first(lambda d: off(b, d) > 2 / 3 * off(a, d)):.0f} m on in the worst direction, and are no better at all from {first(lambda d: off(b, d) >= off(a, d)):.0f} m on")
 
 
 def tables(folder):
@@ -275,4 +298,4 @@ def tables(folder):
 
 
 if __name__ == "__main__":
-    a = sys.argv[1:]; dict(hear=hear, teams=teams, cuts=cuts, wide=wide, third=third, several=several, fewer=fewer, tracker=tracker, mixture=mixture, tables=tables)[a[0]](*a[1:])
+    a = sys.argv[1:]; dict(hear=hear, teams=teams, cuts=cuts, wide=wide, third=third, several=several, fewer=fewer, tracker=tracker, mixture=mixture, motion=motion, tables=tables)[a[0]](*a[1:])
