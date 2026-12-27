@@ -22,7 +22,7 @@ def summarize(cells):
         short = [j for j in range(c.gaps.shape[1]) if j not in long]
         depth = float(score.np.median(c.gaps[:, long].mean(axis=1) - c.gaps[:, short].mean(axis=1)))
         key = (score.form_name(c.form), math.floor(depth / WIDTH))
-        bins[key].append((c.key[0], len(c.row_numbers), 1 / days[c.key[0]], float(c.values[0])))
+        bins[key].append((c.key[0], len(c.row_numbers), 1 / days[c.key[0]], float(c.values[0]), depth))
     return bins, len(days)
 
 
@@ -45,6 +45,20 @@ def compare(a, b):
                 difference=comp+residual if keys else None)
 
 
+def nearest(bins):
+    return {str(k[1]): dict(dates=len({r[0] for r in rows}), cells=len(rows),
+            codas=sum(r[1] for r in rows), median_log_contrast=float(score.np.median([r[4] for r in rows])),
+            pearson=sum(r[2]*r[3] for r in rows)/sum(r[2] for r in rows)) for k, rows in sorted(bins.items())
+            if k[0] == '5:1,2:uneven'}
+
+
+def coarse(bins):
+    rows = [r for (form, _), group in bins.items() if form == '5:1,2:uneven' for r in group]
+    return dict(dates=len({r[0] for r in rows}), codas=sum(r[1] for r in rows),
+                pearson=sum(r[2]*r[3] for r in rows)/sum(r[2] for r in rows),
+                median_log_contrast=float(score.np.median([r[4] for r in rows])))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('pacific', type=Path)
@@ -56,7 +70,10 @@ def main():
         _, dates, legacy_rows = score.legacy(rows)
         cells, *_ = score.build_cells(rows, dates, legacy_rows, ledger)
         result[source] = summarize(cells)
-    print(json.dumps(compare(result['S01'], result['S02']), indent=2))
+    out = compare(result['S01'], result['S02'])
+    out['nearest_form_bins'] = {s: nearest(v[0]) for s,v in result.items()}
+    out['nearest_coarse'] = {s: coarse(v[0]) for s,v in result.items()}
+    print(json.dumps(out, indent=2))
 
 
 if __name__ == '__main__':

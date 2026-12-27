@@ -25,8 +25,9 @@ def inventory(records, cells):
             a = [v for j,v in enumerate(gaps) if j in positions]
             b = [v for j,v in enumerate(gaps) if j not in positions]
             distances.append(math.fsum(a)/len(a) - math.fsum(b)/len(b))
-        k = (form, math.floor(median(distances)/math.log(1.5)))
-        bins[k].append((key[0], len(nums), 1/dates[key[0]], stats[0]))
+        depth = median(distances)
+        k = (form, math.floor(depth/math.log(1.5)))
+        bins[k].append((key[0], len(nums), 1/dates[key[0]], stats[0], depth))
     return bins, len(dates)
 
 
@@ -53,7 +54,17 @@ def main():
     resid = sum((x[k][0]+y[k][0])*(x[k][1]-y[k][1])/2 for k in shared)
     diff = sum(x[k][0]*x[k][1]-y[k][0]*y[k][1] for k in shared)
     check.close(comp+resid, diff)
-    print(json.dumps(dict(supported_bins=len(shared), coverage=[ca,cb],
+    def nearest(d):
+        return {str(k[1]): dict(dates=len(set(r[0] for r in rows)), cells=len(rows),
+                codas=sum(r[1] for r in rows), median_log_contrast=median(r[4] for r in rows),
+                pearson=sum(r[2]*r[3] for r in rows)/sum(r[2] for r in rows))
+                for k, rows in sorted(d.items()) if k[0] == '5:1,2:uneven'}
+    def coarse(d):
+        rows = [r for k, group in d.items() if k[0] == '5:1,2:uneven' for r in group]
+        return dict(dates=len(set(r[0] for r in rows)), codas=sum(r[1] for r in rows),
+                    pearson=sum(r[2]*r[3] for r in rows)/sum(r[2] for r in rows),
+                    median_log_contrast=median(r[4] for r in rows))
+    print(json.dumps(dict(nearest_coarse={'S01': coarse(a), 'S02': coarse(b)}, nearest_form_bins={'S01': nearest(a), 'S02': nearest(b)}, supported_bins=len(shared), coverage=[ca,cb],
           composition=comp if shared else None, residual=resid if shared else None,
           difference=diff if shared else None), indent=2))
 

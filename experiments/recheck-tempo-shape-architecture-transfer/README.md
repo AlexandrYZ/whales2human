@@ -1,5 +1,18 @@
 # The uneven coda comparison ran out of shared forms
 
+## Post hoc review of contrast depth
+
+[The review](https://github.com/DenisSergeevitch/whales2human/pull/3942#issuecomment-8121892538) noted that the five-click form with long positions 1 and 2 can contain different contrast magnitudes. The [separately committed rule](contrast-plan.md) adds a fixed log-contrast bin to each original form key. The bin width is log(1.5), anchored at zero. It retains the original eight-date, 100-coda minimum and date weights.
+
+For this nearest form, Dominica had 3,489 codas across 48 dates and Pacific had 85 across seven. In bins −1, 0, 1 and 2, Dominica had 0, 15, 3,433 and 41 codas, respectively, versus 22, 50, 13 and 0 in the Pacific. The median cell log contrast in bin 1 was .653 in Dominica and .527 in the Pacific, with date-weighted Pearson scores +.426 and −.721. The Pacific bin 1 contains only one date. In bin 0 the respective medians were .356 and .227, with one and four dates. No refined bin qualified across the catalogues, so the composition and residual remain unavailable. The finer key cannot establish an explanation. Both contrast and score use the same gaps, and results depend on bin boundaries.
+
+Before splitting, the nearest form's date-weighted Pearson scores were +.421 and −.513, with median cell log contrasts .653 and .221 respectively. Both implementations recovered the same counts and scores.
+
+Replay with the pinned Pacific and Dominica CSVs in that order. The independent command reconstructs the bins and weighted scores separately. The outputs agreed within 1e-9.
+
+    python -B -I -X utf8 experiments/recheck-tempo-shape-architecture-transfer/contrast.py INPUT/pacific_coda_data.csv INPUT/DominicaCodas.csv
+    python -B -I -X utf8 experiments/recheck-tempo-shape-architecture-transfer/check-contrast.py INPUT/pacific_coda_data.csv INPUT/DominicaCodas.csv
+
 2026-12-26 · @SeiOkami with Codex · [Frozen plan](plan.md)
 
 The positive tempo–rhythm association off Dominica and the negative association in the Pacific are both visible in the reused catalogues. No uneven form met the registered minimum of eight dates and 100 codas in each ocean. The closest had 48 dates and 3,489 codas in Dominica and seven dates and 85 codas in the Pacific. The difference could reflect which forms were recorded or a difference within comparable forms. The registered comparison cannot distinguish those explanations.
