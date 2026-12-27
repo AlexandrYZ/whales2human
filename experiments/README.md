@@ -2993,6 +2993,10 @@ The post hoc check prints day, count, slow cases above and below
 baseline and right slope of loss. Expect 1/2, 9/12 and 5/8 above/below.
 
 
+## T-3797 · Signed pitch at the third click
+
+[Replay and sources](pitch-clock/README.md) · [Plan](pitch-clock/plan.md) · [Result](../theories/failed/pitch-clock.md). Compare a cycle fitted before a call to recent movement, then add gap order. Change training and testing selection separately. Move all sensor times while keeping cases fixed.
+
 ## Paired evenness
 
 [T-2033 result](../theories/current/paired-evenness.md) · [Plan](paired-evenness-plan.md) · [CETI inventory](paired-evenness-archive.md)
