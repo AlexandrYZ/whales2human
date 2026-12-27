@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-3725 · When one recorder misses a direction](ble-angle-loss.md) Both trains continued with matching times in 9/24 active cases. Seek the missing ≤13° versus ≥21° geometry on synchronized arrays.
+
 [T-3654 · Who clicks every 1.5 to 2 seconds at Virginia Canyons?](virginia-ticks.md) · @codeproger · [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654). Mostly one kind of double click by night (69 of 80 trains, 1 of 221 usual ones), from callers on or near the sea floor close to the recorder. It matches a chorus off New Jersey that its authors tentatively give to a fish. The nights of July and August are scored in [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830).
 
 [T-3582 · The old beat after an early peak](early-peak.md) needs direct arrivals from identified sources on new arrays. The second recorder gained 11.29 points on average but lost in four of eight weeks.
@@ -29,7 +31,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3657 · Does the water carry the hunting whales at Cape Hatteras?](hatteras-water.md) · @codeproger · [#3657](https://github.com/DenisSergeevitch/whales2human/pull/3657). Not seen to go along with it: −0.27 (−0.50 to +0.01) beside water measured at the same hours at 40 to 230 m, 39 km away. Undecided by the rule of the plan, because they may head into it. Test that on other whales near a current meter.
 
-[T-3326 · Can two clicks arriving together look like a pause?](ble-missing-middle.md) Shortening peak spacing found both directions in 13/24 close pairs, up from one. With known midpoints and flanks a four-channel check flagged 84–99% of controlled overlaps on two test deployments. The natural gap test lacked six matches. Try fresh simultaneous recorders. [Would a returning echo fit?](../../experiments/ble-missing-middle/echoes.md) Five unique pairs changed order, conditional on their track assignments. [One close pair off Mauritius](../../experiments/ble-missing-middle/isolated.md) shows why the choice of peak matters.
+[T-3326 · Can two clicks arriving together look like a pause?](ble-missing-middle.md) Shortening peak spacing found both directions in 13/24 close pairs, up from one. With known midpoints and flanks a four-channel check flagged 84–99% of controlled overlaps on two test deployments. The natural gap test lacked six matches. Try fresh simultaneous recorders. [Would a returning echo fit?](../../experiments/ble-missing-middle/echoes.md) Five unique pairs changed order, conditional on their track assignments. [One close pair off Mauritius](../../experiments/ble-missing-middle/isolated.md) shows why the choice of peak matters. [Case 7](../../experiments/ble-pause-clock/README.md) loses its pause warning when the recovered beat enters B’s history.
 
 [T-3368 · Choosing a hunting depth by pace](pace-depth-choice.md) saved 0.375 m against pooling. Choosing the deeper track did better. Test new tagged trios in which the faster train is shallower.
 
@@ -134,6 +136,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3216 · Pair order after a third role enters](pair-order-restoration.md) found two clean pair returns and no resolved disagreement with the two roles' own clocks. Continuous coverage with three identified callers is needed.
 
 [T-3420 · An early bearing check for BLE AMAR705](ble-departure-bearing.md) · @eugeneasib · [#3420](https://github.com/DenisSergeevitch/whales2human/pull/3420). Median error was 20.41° on 100 accepted five-second blocks, above 15°. The moving track beat a constant bearing by only 0.29°. Separate a fixed angle error from a position error using independent passes.
+
+[T-3216 · An outsider and the next click](third-stop.md) found three matched repeats, all after two clicks where the table always supplies a third. Retain shorter attempts and localized sources.
 
 [T-3214 · A pressure dip and recovery during descent](descent-pause-resumption.md) found earlier same-excursion comparisons for 13 of 43 eligible marked openings. Six pairs supported the placebo. Seek better-covered pressure and independently assigned arrivals.
 
@@ -787,7 +791,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-39 · Fourth click and turns](fourth-turn.md) | New paired tags with strong and weak accelerations at similar opening durations. See the [deployment audit](paired-records.md) before combining records. |
 | [T-225 · Count repetition after overlap](overlap-repeat.md) | The [matching audit](repeat-bounds.md) shows why new dates are needed. Test disjoint windows with validated caller labels on independent encounters. |
 | [T-58 · Spectrum and the next voice](spectral-entry.md) | A new pair with both roles measured and independently assigned spectral categories. See [the outcome-selection and date-provenance audit](spectral-selection.md). |
-| [T-392 · Extra clicks](extra-click.md) | Test whether adding one click to a repeated rhythm predicts the tagged whale switching between prompt and later starts on new dates. |
+| [T-392 · Extra clicks](extra-click.md) | [One late return in 12 warnings](extra-deadline.md) on local roles. On new paired tags, record whether an extra click arrives before the other whale starts or passes its own deadline. |
 | [T-126 · Codas and first clicks](coda-sonar.md) | Uncut audio with time origins and separately identified whales. |
 | [T-319 · Interior click spacing](interference.md) | Check near-coincident clicks on synchronized audio with blind labels before testing for spacing on new dates. |
 | [T-129 · Overlap boundaries](overlap-boundaries.md) | Check which directed starts persist with independent localization and blind segmentation. |
@@ -833,7 +837,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-749 · Caller labels from two tags](two-tag-labels.md) | Evidence gap. Tag orientation for sw140a/b, a third synchronized receiver, or two tagged whales calling at least about 10 m apart: on the public pair the label-free clock zero came from other whales, and codas credited to the two wearers differ in delay by no more than movement, body geometry or one pulse slip allow. That fits wearers within a few metres or credits that do not separate two sources, and these recordings cannot tell which, so arrival order cannot replace loudness here. |
 | [T02 · Caller by type](caller-by-type.md) | [Caller-specific spread](../failed/caller-variability.md) fell short of its planned gain. Test 5R1 with age-matched peers on shared recording dates and independently assigned callers, including unfamiliar animals. |
 | [T-246 Buzz endings](buzz-ends.md) | New simultaneous tags with measured arrivals and enough matched endings in both directions. |
-| [T-293 · Spectra and body turns](paired-turns.md) | Verify a change in bearing to one known caller with calibrated recordings at two other tracked whales. |
+| [T-293 · Spectra and body turns](paired-turns.md) | Verify a change in bearing to one known caller with calibrated recordings at two other tracked whales. [One a/i scale on two tags](vowel-views.md) gave the same order in 2/5 comparisons. |
 | [T02 · Skipped turns](skipped-turns.md) | Find continuous synchronized recordings where two independently localized callers stay in range through a missed turn. |
 | [T-342 · First buzz after sonar](sonar-restart.md) | 11 common active sessions, five eligible pauses, four ordered cues and one subsequent start. Equal-experiment Brier .235254 → .236236. Inconclusive. Seek at least six more ordered sessions including a positive, with synchronized clocks and full follow-up. |
 | [T-387 Third gap transfer](gap-transfer.md) | All 24 cue assignments preserved the four April gains. Seek more independently localized turns per recording. |
