@@ -956,6 +956,8 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 [T-3221 · AMI next speaker](recheck-ami-address-switch-recency-floor-choice/README.md#coverage-and-replay) · [Plan](recheck-ami-address-switch-recency-floor-choice/plan.md). Two readers recover 42 addressed and seven recent first starters across 73 scored disagreements.
 
+[T02 · Who starts while the other role is late?](../theories/current/late-turn.md#replay-and-limits) · [Plan](late-turn/plan.md). On 36 common cases, searching only after A changed eight B targets and raised the count later than forecast from 16 to 24.
+
 [T-3226 · Paired coda endings and recipient braking](../theories/failed/paired-coda-role-braking.md#replay-and-verification) · [Frozen plan](recheck-paired-coda-role-braking/plan.md). Both replays rebuild 123 eligible calls and 14 local matches on three spent dates. Expect +0.078659 m between roles after the call versus +0.229146 m beforehand.
 
 [T-3227 · Marked search interruptions after pulsed sonar](../theories/failed/pulse-interruption.md#replay) · [Frozen plan](recheck-pulse-interruption/plan.md). Rebuild marked search time and endpoint classes on the pinned S299R supplement with two standard-library implementations.
@@ -970,6 +972,8 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 [T-3314 · The sounder mark at Blake Escarpment](ble-recovery-marks/README.md) · [Plan](ble-recovery-marks/plan.md). The 2019 entries differ by 0.738 m. From the 2018 estimate to the mark it is 24.427 m, versus 24.935 m to the new estimate. Neither assignment identifies two positions.
 
 [T-3317 · Direction from BLE delay differences](ble-vector-bounds/README.md) · [Plan](ble-vector-bounds/plan.md). Nominally 259.4 m at 59.7° from north. Held dates give 21.66 ms mean error versus 177.21 ms reversed. At up to 14 m height difference the angular bound reaches 30.8°.
+
+[T02 · Can the intervening start predict the overdue return?](../theories/current/pending-beat.md#replay-and-limits) · [Plan](pending-beat/plan.md). A returned within a second on all ten selected in #3682 but in 5/13 scored cases already over half a second late when B started.
 
 [T-3318 · BLE recorder offsets from ship bearings](ble-ship-offsets/README.md) · [Plan](ble-ship-offsets/plan.md). At B the median gain was 0.174° against 0.25° required. Omitting a ship changed the estimated position by up to 47.4 m against a 25 m limit.
 
@@ -3119,6 +3123,16 @@ python3 -I experiments/adeon-company-straightness/check.py --compare-json "$D/t2
 ```
 
 Expect (on the faulty double-projected tables committed on this branch; see [rank-spacing.md](../theories/failed/rank-spacing.md)) 98 tracks / 31 station-days (60 s in 2017–2018, 30 s in 2019–2020), unfiltered `P1_dv_sq = +1.1016` m²/s² (*p* = .0129; `score.py` line 197 checks only the sign of `P1_low_err`, printing `SUPPORTED_EXPLORATORY`) dropping to `+0.0657` (*p* = .7976) on `error <= 0.15` m/s (44 tracks / 25 days), `P2_rev = +0.0609` (95% CI −0.1159 to +0.2380, *p* = .5186, verdict inconclusive under ±0.15; low-error `−0.0112`, *p* = .9148), busiest-station-day guard dropping `ble20180910` and `ble20200608` (`P1 = +1.2448`, *p* = .0067; `P2 = +0.0712`, *p* = .4821), post hoc within-track high-error share `−0.0382` (*p* = .5805), high-error-only `dv_sq = +1.2944` (*p* = .1613, 48 tracks), and `INDEPENDENT_CHECK PASS (exact agreement < 1e-9)`. On the corrected [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272) tables (2026-12-24 note), `dv_sq` is `+0.956` (`+0.06` to `+1.93`, *p* = .056, 99 tracks / 32 days), low-error flips to `−0.017` (*p* = .96, so `score.py` no longer prints `SUPPORTED_EXPLORATORY`), and reversals are `+0.050` (`−0.121` to `+0.222`, *p* = .59).
+
+## T-1978, T-2564 · Click pace without the night callers of Virginia Canyons
+
+[Page](night-callers/README.md). Checked-in tables only, Python 3.11 with numpy, scipy and numba:
+
+```sh
+cd experiments/night-callers
+python3 pace_callers.py     # one minute. Expect +0.44 (+0.33, +0.53), then +0.22 (+0.02, +0.42) with length taken out
+python3 crowd_callers.py    # half a minute. Expect -2.1% (-3.4 to -1.0) without slow ones
+```
 
 ## T-2443 · Hunting whale swimming speed alone vs in company
 
@@ -63061,9 +63075,11 @@ python -I -B experiments/recheck-descent-pause-resumption/check.py /path/to/reta
 
 ## T-3294 Can a turning recorder make whales share a course
 
-[Page](../theories/failed/recorder-turns.md) · [plan](recorder-turns/plan.md) · [program](recorder-turns/turns.py) · [after the score](recorder-turns/after.py)
+[Page](../theories/failed/recorder-turns.md) · [plan](recorder-turns/plan.md) · [program](recorder-turns/turns.py) · [after the score](recorder-turns/after.py) · [the turn counted once](recorder-turns/once.py)
 
-The tables of ships belong to [#3158](https://github.com/DenisSergeevitch/whales2human/pull/3158), which is not merged yet. The first commands fetch them at the commit that we used, 1.2 MB into the new folder `$D`. No sound is needed. Python 3.9 or later with numpy and scipy. Together the programs take a quarter of an hour.
+**`turns.py whales` and `after.py` count a turn twice,** so their shares are too small. Take those of `once.py` ([why](../theories/failed/recorder-turns.md)). We keep the old programs and outputs as they were published.
+
+The tables of ships belong to [#3158](https://github.com/DenisSergeevitch/whales2human/pull/3158). The first commands fetch them at the commit that we used, 1.2 MB into the new folder `$D`. No sound is needed. Python 3.9 or later with numpy and scipy. Together the programs take a quarter of an hour.
 
 ```sh
 python3 -m pip install numpy scipy
@@ -63076,11 +63092,13 @@ python3 turns.py whales 2000 --ships "$D"     # a minute, whales.txt
 python3 after.py look --ships "$D"            # two minutes, after.txt
 python3 after.py planted --ships "$D"         # two and a half minutes, four processes, after-planted.txt
 python3 after.py recorder --ships "$D"        # four minutes, after-recorder.txt
+python3 once.py seasons --ships "$D"          # a minute and a half, once.txt
+python3 once.py made-up                       # a minute and a half, once-made-up.txt
 ```
 
 Their SHA-256 begin with `afeac54c07fe4e68`, `a14f05c1e1d9232e` and `5c5d41b30872180a`.
 
-Expect `45 usable stretches, root mean square 1.00` for Hatteras, and `as high as the whales in 488 of 2000` for the ships' drift in its season 2018-2019. No manual step.
+Expect `45 usable stretches, root mean square 1.00` for Hatteras, and `as high as the whales in 488 of 2000` for the ships' drift in its season 2018-2019. From `once.py seasons` expect `97.6% counted once` there and `75.8% counted once` for `far-development vac`, both with the ships by the plan. It lets a turn run on through gaps in a track, which `turns.py` did not. That moves a share by up to three points. No manual step.
 
 ## First buzz
 

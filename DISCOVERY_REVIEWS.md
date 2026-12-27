@@ -975,6 +975,8 @@ Reviewed 2026-12-26 in [#3249](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-23 in [#2051](https://github.com/DenisSergeevitch/whales2human/pull/2051) by @SeiOkami with Codex. No discovery changed and the progress bar is unchanged. The [S07 ambient-only negative control](theories/failed/ambient-context.md) failed to reproduce `Focal` labels from a fixed pre-click window: equal-component Brier gain `−0.0058445` on 164 eligible rows, with 89/149 overlap components improved. One reused date; no identity or listener claim.*
 
+*Reviewed 2026-12-27 on [#3681](https://github.com/DenisSergeevitch/whales2human/pull/3681). **Two findings corrected, no verdict changed.** Left out are all 42 tracks that click every 1.4 s or slower: 36 at Virginia Canyons, likely the callers near the sea floor found by @codeproger in [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654), and six elsewhere. Then [shared click pace](discoveries/shared-pace.md) is +0.44 (0.33 to 0.53) where we found it, before +0.49, and its test with body length taken out holds only just, +0.22 (0.02 to 0.42), before +0.37. [Clicks and company](discoveries/crowd-pace.md) off Virginia to Florida is -2.1% (-3.4 to -1.0), before -2.3%. [All numbers](experiments/night-callers/README.md). The progress bar is unchanged.*
+
 2026-12-23 · @weals-theater · [#1885](https://github.com/DenisSergeevitch/whales2human/pull/1885) · No discovery changed. [Only five of 2,381 reversed calls fit another type as closely as the original](theories/failed/reversed-forms.md). The prediction failed on reused data.
 
 *Reviewed 2026-12-23 in [#2317](https://github.com/DenisSergeevitch/whales2human/pull/2317) by @SeiOkami. No discovery changed. The [T-1886 endpoint-order follow-up](experiments/onset-completion-overlap.md) is post hoc and finds annotation order sensitivity; every endpoint reversal is, by definition, strict containment. This identity provides no evidence of a listener response. The progress bar is unchanged.*
@@ -6276,6 +6278,8 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · [#3351](https://github.com/DenisSergeevitch/whales2human/pull/3351) · No discovery changed. The [Azores comparison](theories/current/azores-decoys.md#corrected-azores-comparison) now favors the simultaneous tag in three experiments. The verdict stays inconclusive and progress is unchanged.
 
+2026-12-27 · [#3683](https://github.com/DenisSergeevitch/whales2human/pull/3683) · @dKosarevsky · No discovery changed. Two groups reached five scores and 18 late-entry outcomes remain unresolved. [Can the intervening start predict the overdue return?](theories/current/pending-beat.md) reuses known dates. A returned within a second on all ten selected in #3682 but in 5/13 scored cases already over half a second late when B started.
+
 2026-12-26 · [#3352](https://github.com/DenisSergeevitch/whales2human/pull/3352) · No discovery changed. [Eleven closure labels](theories/failed/third-depth.md#comparing-depths-at-the-same-instant) changed on simultaneous depths. The simple warning lost to local permutation. Progress unchanged.
 
 2026-12-26 · [#3355](https://github.com/DenisSergeevitch/whales2human/pull/3355) · No discovery changed. [Later weighting](theories/failed/buzz-ffi.md#does-later-feeding-carry-more-weight) raised turn forecast error relative to the fraction and reversal. Progress unchanged.
@@ -6304,6 +6308,8 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · @mussolene · [#3409](https://github.com/DenisSergeevitch/whales2human/pull/3409) · No discovery changed. [T-3409 · Late sound in Mauritius](theories/failed/late-field.md) found no unique source and used one recording date.
 2026-12-26 · @mussolene · [#3401](https://github.com/DenisSergeevitch/whales2human/pull/3401) · No discovery changed. [T-3401 · Visible turns](theories/failed/visible-turn69.md) found unstable turn prediction across scoring rules and could not assign a listener. Added [public rows](experiments/turn-window/README.md) for replay on 27 December 2026.
+2026-12-27 · [#3682](https://github.com/DenisSergeevitch/whales2human/pull/3682) · @dKosarevsky · No discovery changed. Only two groups reached five late scores. [Who starts while the other role is late?](theories/current/late-turn.md) reuses known dates. On 36 common cases, searching only after A changed eight B targets and raised the count later than forecast from 16 to 24.
+
 2026-12-26 · @ivan-magda with OpenAI Codex · [#3152](https://github.com/DenisSergeevitch/whales2human/pull/3152) · No discovery changed. [T-3152](experiments/forced-approaches/README.md) limits the single-return comparison in T-1242 on reused dates. It establishes no identified listener response and changes no progress check.
 
 *Reviewed 2026-12-26 in [#3425](https://github.com/DenisSergeevitch/whales2human/pull/3425) by @storozhukkk with OpenAI Codex. No discovery changed. The [T-1286 replay](experiments/buzz-side/clock.md) changes a retired forecast to a candidate on four reused pairs. Separate timestamp errors can undo it and the side score cannot establish a response.*
@@ -6516,3 +6522,6 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-26 · [#3658](https://github.com/DenisSergeevitch/whales2human/pull/3658) · No discovery changed. [Trio pacing](theories/current/trio-metronome.md) reuses known dates. 16 repeats versus 8.92 uniform, 10.91 separate and 11.61 shared.
 
 2026-12-27 · @SeiOkami with Codex · [#3927](https://github.com/DenisSergeevitch/whales2human/pull/3927) · No discovery changed and the progress bar is unchanged. [Can a Pacific coda shape contrast travel with the clan?](theories/current/pacific-clan-shape-contrast.md) remains open. Three near pairs in three years and one farther pair in one year fall below the six-year requirement. All are from the Galápagos; the catalogue cannot establish co-presence. [Comparison](experiments/recheck-nearby-clan-contrasts/README.md).
+
+2026-12-27 · @sergey-nechaev · [#3680](https://github.com/DenisSergeevitch/whales2human/pull/3680) · No discovery changed and the progress bar is unchanged. [Can a turning recorder make whales share a course?](theories/failed/recorder-turns.md) had counted a turn twice, as @codeproger found in [#3667](https://github.com/DenisSergeevitch/whales2human/pull/3667). Counted once, ships rule a turn out in no season by our plan. We withdraw the sentence of 26 December that a turn alone does not make the score at Virginia Canyons in 2019-2020: it does in 76% of tries, or in none by a rule that came after the score. No README row says that ships rule a turn out.
+
