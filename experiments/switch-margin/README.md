@@ -62,7 +62,7 @@ A singleton stays in the table even though it contributes no edge.
 | 078a | 182 | 14 | 91 | 23 | 9 |
 | 085a | 427 | 30 | 226 | 62 | 27 |
 | 090a | 329 | 29 | 130 | 13 | 7 |
-| 091a | 119 | 13 | 108 | 34 | 11 |
+| 091a | 119 | 13 | 68 | 34 | 11 |
 | 097a | 44 | 3 | 23 | 5 | 2 |
 | 100a | 47 | 6 | 28 | 18 | 6 |
 | 103a | 134 | 21 | 46 | 4 | 2 |
@@ -70,12 +70,48 @@ A singleton stays in the table even though it contributes no edge.
 | 133a | 52 | 9 | 18 | 3 | 1 |
 | 134a | 42 | 5 | 20 | 7 | 3 |
 
+**Correction on 27 December.** [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3974#issuecomment-8123120599)
+found 108 in the 091a changes column. The correct count is 68 on 106
+edges, as in [the original run](edits.txt). The total of 1,278 and
+the thresholds are unchanged. [The new check](pair_check.py) rebuilds
+every row's first three counts from S19A with the second reader.
+
 106a starts below zero and 114a ties. Thresholds need not add.
 Omitting a date leaves ranges 133–234 missing and 60–104 flips.
 The three further joint deletions use linked views of 078/085/090,
 091/097/119 and 100/114/133/134. Remaining components are single dates.
 These are sensitivity ranges conditional on the ledger, with no
 assumption of independent transitions.
+
+## A different audit after review
+
+[@lwroo](https://github.com/DenisSergeevitch/whales2human/pull/3974#issuecomment-8122594069)
+proposed testing the **relation** between two roles, sampling with
+replacement. Take fixed rosters, order, block lengths and proposed
+labels. Within a block of n marks weight each adjacent pair by 1−2/n
+and any other unordered pair by 2/n. Favour different roles if adjacent,
+equal otherwise. A singleton supplies no pair. For S changes and counts
+a,b the favourable mass equals
+
+    (1−2/n) S + 2/n [(n−1)(n−2)/2 − (ab−S)]
+    = (n−1)(n−2)/n + S − 2ab/n.
+
+Across this panel the first term sums to H = 2347.495581. The proposed
+favourable mass F is 2609.642382, checked directly pair by pair. Any
+fixed true labels with nonpositive excess have at most H favourable
+mass. Draw independently from the proposed favourable pairs in
+proportion to weight. Require reliable verification on **every**
+draw, including repeats. Stop without confirmation for any failure
+or uncertainty. No retry. The probability of confirming such a null
+table is at most (H/F)^m for m draws. It is bounded by .04642 at 29
+draws, .05161 at 28 and .03379 at the proposed 32. This improves the
+sufficient bound. It gives no lower bound on power or practical cost.
+It cannot detect missed starts or establish interaction, and differs
+from the deterministic proofs below.
+
+Run `python3 -I experiments/switch-margin/pair_check.py PATH_TO_S19A_CSV`.
+Only the original script needs the wider source directory for the
+other comparisons.
 
 ## Exact minimization
 
