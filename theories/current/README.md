@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-3892 · Pulse spacing and moving echoes](pulse-spacing.md) · Across 32 tracks the constant and linear errors were 0.729 and 1.838 ms, with 20.19% and 7.69% substitutions. Even on moving synthetic echoes the constant rule won 0.827 to 1.753 ms. All 2,096 Site M 31M file clocks were checked. Test independently labelled direct pulses and reflections on additional held days with verified source tracks and known propagation paths. @eugeneasib · [#3892](https://github.com/DenisSergeevitch/whales2human/pull/3892)
+
 [T-3582 · The old beat after an early peak](early-peak.md) needs direct arrivals from identified sources on new arrays. The second recorder gained 11.29 points on average but lost in four of eight weeks.
 
 [T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?](repeat-contrast.md) The direction changes with overlap selection and a single date. The next test needs independently located callers on new dates.

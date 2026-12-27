@@ -1,5 +1,7 @@
 # Discovery review history
 
+2026-12-27 · @eugeneasib · [#3892](https://github.com/DenisSergeevitch/whales2human/pull/3892) · No discovery changed. T-3892 · [Pulse spacing and moving echoes](theories/current/pulse-spacing.md) · Only two 29E tracks had rivals. No verified UTC encounter intervals linked the Site M catalogue to the audio. All 1,303 covered 31M hours occur in both T-2790 tables. No progress check changed.
+
 2026-12-26 · @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) · No discovery changed. T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
 
 2026-12-26 · @loglapa · [#3572](https://github.com/DenisSergeevitch/whales2human/pull/3572) · No discovery changed. T-3572 · [Fading weight of the earlier call](theories/failed/paired-retention.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
