@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-3937 · Net rise after a call](net-rise.md) | Net rise retained both gains on reused data. | Keep both recorder histories. |
 | [T-3622 · Spacing of intervening clicks](paired-gapbalance.md) | Weighting even spacing lost to starts on the leading ascent forecast. | Match counts and vary placement. |
 | [T-3636 · Intervening call boundaries](paired-rowreset.md) | Resetting at each call lost to pooling on the leading ascent forecast. | Verify boundaries on new dives. |
 | [T-3329 · Reversals in Dominica](reversal-transfer.md) | The T-1875 rule added four hits and 46 false alarms. At +2 s five turns already under way carried the gain. | Verify arrivals before the turn. |
