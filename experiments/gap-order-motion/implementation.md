@@ -33,3 +33,12 @@ known entropy increment for two equal, separated frequencies.
 
 No outcome-driven choices. Run the synthetic tests with
 `python -I experiments/gap-order-motion/checks.py`.
+
+### 27 December 2026 · First run stopped in a prefix assertion
+
+The first attempt at `b71f35385` stopped before fitting or reporting an
+outcome. Restacking the prefix changed a historical entropy from
+0.15032468165340698 to 0.150324681653407. Preserve array layout when
+replacing the future. Require identical input samples and start counts
+and agreement within 1e−12 absolute for the six floating summaries.
+Only the check changed. No eligibility rule, feature or score changed.
