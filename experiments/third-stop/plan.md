@@ -32,3 +32,7 @@ Challenge the count by moving only X onset ±2 ms on fixed adjacent pairs, reapp
 
     python3 -I -B experiments/third-stop/score.py RETAG.csv
     python3 -I -B experiments/third-stop/check.py RETAG.csv
+
+## 27 December · pre-score parser note
+
+The specified fatal input check fails. Before constructing any pairs I found nonpositive or missing active ICIs on lines 110, 156, 182, 396, 465, 555, 1637, 1644, 1645, 1802 and 3313. Line 396 also claims 54 clicks with only 40 ICI fields. As in [#3048](../third-phase/plan.md), stop at the first unavailable or nonpositive gap or after ICI40. Use every observed prefix and onset, including in history. A marked stop still means no next mark in that readable prefix, report any incomplete focal rows among issues or controls. Repeat disagreement counts excluding entire affected blocks as a retrospective sensitivity. Clock shifts change the onset alone, retain later X marks at their original timestamps. For mock controls require k clicks strictly before t and reject a click at t. Weak match support for A controls drops all three timing calipers, mock controls still need the exact wait.
