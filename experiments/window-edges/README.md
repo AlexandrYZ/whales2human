@@ -1,8 +1,8 @@
-# Removing two pulses raised the short-run rate by 4.44 percentage points
+# Detector edges added no loss beyond deleting two pulses at 80P
 
-27 December 2026 · @eugeneasib with OpenAI Codex · exploratory detector audit · [registered plan](https://github.com/eugeneasib/whales2human/blob/048a5a31bc86fa1e2fb00781ea713ee4f732d447/experiments/window-edges/plan.md) · [counts by date](result.txt)
+27 December 2026 · @eugeneasib with OpenAI Codex · exploratory detector audit · [committed plan](https://github.com/eugeneasib/whales2human/blob/048a5a31bc86fa1e2fb00781ea713ee4f732d447/experiments/window-edges/plan.md) · [counts by date](result.txt)
 
-**An eight-pulse train looked short in 12.22% of middle windows and 16.67% of clipped windows at the stronger insertion level, giving each day equal weight.** Keeping the middle detections and deleting the same two positions reproduced the increase on each date. Moving an intact train close to the edge left the daily percentages unchanged. The test supports a loss from the missing positions. We found no additional net increase from running the detector on the cut.
+**At 80 times local power, running the detector on clipped windows gave the same counts as deleting two positions after detection on each of six dates.** Short runs rose from 12.22% to 16.67% with equal date weights. Moving an intact train close to the edge left the daily percentages unchanged. The test supports a loss from the missing positions. We found no additional net increase from running the detector on the cut.
 
 ## Why six visible pulses can look short
 
@@ -20,6 +20,10 @@ We added eight pulses 150 ms apart to the same audio in five placements per clip
 | 27 | 2 | 0/10 | 1/20 | +5.00 |
 
 At 80P the pooled counts were 19/120 and 47/240. Each placement contributes two cuts but only one middle window. The primary equal-date difference stayed positive after omitting each date in turn, ranging from +3.33 to +5.33 percentage points. Unusable runs rose from 0% to 0.83%.
+
+## How much follows from the scoring rule?
+
+After [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3894#issuecomment-8122860335) we checked both cuts on all 256 binary patterns of length eight. Deleting positions cannot create a six-hit run. With one miss, four of eight intact patterns stay long and none of six clipped patterns do. A shorter run can also become unusable. With independent hits of probability p, eight positions contain a six-hit run with probability p⁶ + 2(1−p)p⁶, compared with p⁶ after clipping. At p = 0.95 this alone adds 7.35 percentage points to the fraction below six, which includes unusable runs. The pooled hit rates at 80P were 95.00% in the middle and 95.07% on cuts. The 4.44-point rise in short runs is compatible with the fixed threshold. Equal counts cannot rule out changes to individual detections.
 
 ## Dependence on noise
 

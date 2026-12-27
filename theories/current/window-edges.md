@@ -8,6 +8,8 @@ Does a clipped window increase the share of short detected runs, and how much fo
 
 Hold the signal and background fixed across cuts. No claim about spontaneous coda length, source identity, listeners or actual recorder boundaries follows. The cuts overlap within 24 selected clips. At the lower pulse power over 94% of middle trials were unusable. ENS training labels were unavailable.
 
+**After review.** At 80P, rerunning the detector on cuts matched simple deletion on all six dates. The 4.44-point increase in short runs reflects the six-hit threshold. At 12P the two procedures differed.
+
 **Next check**
 
 Check independently identified long trains on continuous recordings before interpreting a short run as a natural endpoint.
