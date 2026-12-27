@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-4081 · Opening interval contrast ln(ICI_1 / ICI_2) in regular (even) codas across three oceans](cross-ocean-coda-first-vs-second-ici.md) | Three-ocean `P1`: S02: -0.0071 (p=0.5655), S782M: +0.0484 (p=0.0005), S01: +0.0098 (p=0.3881) (`NOT_SUPPORTED` under three-ocean `p < 0.01` gate across `P1`/`G1`/`G2`). | Opening-step asymmetry varies across regional dialects and coda types (`m >= 3`), and `S01`/`S02`/`S782M` pool multiple unlocalized callers per day. Next: Compare `ln(ICI_1 / ICI_2)` across single localized callers within shared coda types in multiple oceans. |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
 | [Training-date agreement](paired-transfer.md) | Agreement erased the prior ascent improvement. | Report when the model makes no correction. |
 | [One call at a time](call-influence.md) | No single deletion reversed the leading ascent gain. | Refit before concluding a forecast survives. |
