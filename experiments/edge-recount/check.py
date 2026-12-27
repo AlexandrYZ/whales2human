@@ -13,6 +13,12 @@ from fractions import Fraction
 from pathlib import Path
 import statistics
 import sys
+from importlib.util import module_from_spec,spec_from_file_location
+
+
+spec = spec_from_file_location('screens',Path(__file__).with_name('screens.py'))
+quality = module_from_spec(spec)
+spec.loader.exec_module(quality)
 
 
 def load(path, checksum):
@@ -28,9 +34,6 @@ def read_views(p, m, d, pairs):
         if r['table'] == 'DominicaCodas':
             i, j = sorted((int(r['line']), int(r['other_line'])))
             seconds.add(int(r['click_twice']) if r['click_twice'] else j)
-    repeats = {135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148,
-               278, 279, 1029, 1030, 1032, 1033, 1034, 1035, 1036, 1037, 1038,
-               2976, 3090, 3091, 3092, 3095, 3096, 5917, 6101}
     src = (
         ('S02', p, '96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf'),
         ('S782M', m, '67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71'),
@@ -50,20 +53,20 @@ def read_views(p, m, d, pairs):
             if min(x) < 15000000:
                 continue
             if name == 'S02':
-                if i == 19264 or 21927 <= i <= 21962:
+                if len(r['date'])!=10 or r['date'][:4]!=r['year']:
                     continue
                 day = r['date']
                 residual = [v % 5000000 for v in x]
-                if '1992-06' <= day[:7] <= '1993-04' and all(
+                if quality.first_month <= day[:7] <= quality.last_month and all(
                         v < 51000 or v > 4949000 for v in residual):
                     continue
             elif name == 'S782M':
-                if int(r['codanum']) in repeats or r['codacontam'].casefold() != 'clean':
+                if int(r['codanum']) in quality.repeats or r['codacontam'].casefold() != 'clean':
                     continue
                 day = datetime.strptime(r['date'], '%m/%d/%Y').date().isoformat()
             else:
                 day = datetime.strptime(r['date'].replace('-', '/'), '%d/%m/%Y').date().isoformat()
-                if day == '2015-03-02' or i in seconds:
+                if day == quality.excluded or i in seconds:
                     continue
             calendar[day].append(x)
         yield name, calendar

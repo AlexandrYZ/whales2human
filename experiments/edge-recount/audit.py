@@ -15,6 +15,12 @@ from typing import NamedTuple
 import csv
 import hashlib
 import sys
+from importlib.util import module_from_spec,spec_from_file_location
+
+
+spec = spec_from_file_location('screens',Path(__file__).with_name('screens.py'))
+quality = module_from_spec(spec)
+spec.loader.exec_module(quality)
 
 import numpy as np
 
@@ -26,9 +32,6 @@ DIGESTS = {
     'S19A': '17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856',
     'pairs': '61ef598949fd2ba1bf3dacbc674aa67f7cd0dfe9d4046959bfd87bea0fb45c8b',
 }
-# The second marks listed by #3340, before the contamination filter.
-MED_REPEATS = {*range(135, 149), 278, 279, 1029, 1030, *range(1032, 1039),
-               2976, 3090, 3091, 3092, 3095, 3096, 5917, 6101}
 
 
 class Call(NamedTuple):
@@ -68,9 +71,9 @@ def excluded(day, source, r, gaps, copied):
         return 'tiny'
     if copied:
         return 'copy'
-    if source == 'S01' and day == '2015-03-02':
+    if source == 'S01' and day == quality.excluded:
         return 'missing-marks-day'
-    if source == 'S02' and '1992-06-01' <= day <= '1993-04-30':
+    if source == 'S02' and quality.first_month <= day[:7] <= quality.last_month:
         if all(abs((v*1000).remainder_near(5)) < Decimal('0.051') for v in gaps):
             return 'coarse'
     return ''
@@ -107,7 +110,7 @@ def real_tables(paths):
                     counts['invalid-replay-label'] += 1
                     wrong_days.add(day)
                 group, kind = r['loc'] or 'MED', r['codatype']
-                copied = int(r['codanum']) in MED_REPEATS
+                copied = int(r['codanum']) in quality.repeats
             else:
                 day = old = label(r)
                 if r['codaNUM2018']:

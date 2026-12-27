@@ -18,7 +18,12 @@ Obtain the four versions in the [plan](plan.md#inputs-and-dates) from
 the source teams and keep the original bytes. Use local paths P for
 the Pacific CSV, M for the Mediterranean CSV, D for DominicaCodas.csv
 and R for the S19A retagged CSV. The pair list belongs to the project.
-The programs check the digests. Nothing is downloaded or saved.
+The programs check the digests. [screens.py](screens.py) reads
+the public quality rules at replay from [the ledger](../../SOURCES.md),
+the [fault list](../../tools/known-faults.md) and the [encounter
+register](../../tools/encounter-register.md). The separate check
+validates date and year agreement directly from each record. Nothing
+is downloaded or saved.
 Run from the repository root with Python 3.12 and NumPy 2.3.5. The three
 check programs use only the standard library.
 
