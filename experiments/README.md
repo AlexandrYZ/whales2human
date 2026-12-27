@@ -26157,6 +26157,20 @@ hash and take the distinct first six characters of nonempty REC
 values on AllCodas. Compare to S01 REC prefixes plus sw103a. This
 inventory supplies no model inputs.
 
+## T02 - Opening gap order and time to the next start
+
+[#3783](https://github.com/DenisSergeevitch/whales2human/pull/3783) - [Results](../theories/failed/next-marked-start.md) - [Plan](next-marked-start/plan.md).
+Use Python 3.12 and [the three pinned CSVs](count-roles/plan.md#inputs-and-split)
+under DATA. Expect 209 forecasts, 182 scored on seven dates and mean
+absolute errors of 2.630 s for aligned gaps, 2.389 s for timing and
+activity and 2.449 s for the training median. The review checks also
+refit on 148 and 181 cases under the two alternative readings.
+
+```sh
+python3 -I experiments/next-marked-start/run.py DATA --cases
+python3 -I experiments/next-marked-start/check.py DATA
+```
+
 ## Which gap came last?
 
 [T-545](../theories/failed/pause-direction.md) · [Plan](pause-direction-plan.md)
