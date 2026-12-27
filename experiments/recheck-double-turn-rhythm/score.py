@@ -19,6 +19,7 @@ os.environ["OMP_NUM_THREADS"] = "1"
 import numpy as np
 
 PIN = "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2"
+A_DISTANCE = .02
 DATES = dict(zip(("106a", "114b", "119b", "061b", "078a", "085a", "090a"),
                  ("2014-04-16", "2014-04-24", "2014-04-29", "2015-03-02",
                   "2015-03-19", "2015-03-26", "2015-03-31")))
@@ -52,6 +53,7 @@ class Issue:
     rec: str
     row: int
     histories: tuple
+    onset: float
     cutoff: float
     strict: bool
     extra: bool
@@ -63,8 +65,12 @@ class Issue:
     lead: float | None = None
 
     @property
+    def a_distance(self):
+        return 4 * rms(self.update)
+
+    @property
     def distinct(self):
-        return rms(self.update) >= .005
+        return self.a_distance >= A_DISTANCE
 
 
 def input_calls(path):
@@ -181,15 +187,16 @@ def issue_at(clock, index):
         (latest_a_shape + older_a_shape) * (.5 * extra),
     ))
     return Issue(DATES[current.tag], current.rec, current.row,
-                 tuple(call.row for call in anchors[1:]), decision, strict,
+                 tuple(call.row for call in anchors[1:]), onset, decision, strict,
                  extra, features, .25 * (older_a_shape - latest_a_shape)), ""
 
 
 def observe(clock, index, issue, minimum_lead):
-    following = clock.calls[index + 1:]
-    if not following:
+    if index + 1 == len(clock.calls):
         return replace(issue, reason="absent")
-    target = following[0]
+    # Issuance already required the next start to be after the cutoff.
+    # Attach its row before judging measurability, even if it is censored.
+    target = clock.calls[index + 1]
     lead = target.start - issue.cutoff
     issue = replace(issue, target=target.row, lead=lead)
     if lead > 8:
@@ -319,13 +326,33 @@ def summarize(rows, interval=False):
     return result
 
 
+def rotation_scores(issues, predictions, include_boundary=True):
+    groups = defaultdict(list)
+    for issue in issues:
+        if issue.extra and (issue.a_distance > A_DISTANCE
+                            or (include_boundary and issue.a_distance == A_DISTANCE)):
+            groups[issue.rec].append(issue)
+    shifted, by_rec = [], {}
+    for rec, rows in sorted(groups.items()):
+        if len(rows) < 2:
+            continue
+        rows.sort(key=lambda issue: (issue.onset, issue.row))
+        by_rec[rec] = {"scored": sum(issue.row in predictions for issue in rows),
+                       "censored": sum(issue.truth is None for issue in rows)}
+        for i, issue in enumerate(rows):
+            if issue.row not in predictions:
+                continue
+            base = predictions[issue.row]
+            controls = (issue.update, rows[i - 1].update, rows[(i + 1) % len(rows)].update)
+            errors = [loss(issue.truth, base + shift) for shift in controls]
+            shifted.append((issue, errors))
+    return {**summarize(shifted), "by_rec": by_rec}, shifted
+
+
 def panel_scores(issues, predictions):
-    main, ordinary, all_rows, shifted = [], [], [], []
-    movable_groups = defaultdict(list)
+    main, ordinary, all_rows = [], [], []
     details = {}
     for issue in issues:
-        if issue.extra and issue.distinct:
-            movable_groups[issue.rec].append(issue)
         if issue.row not in predictions:
             continue
         base = predictions[issue.row]
@@ -338,20 +365,11 @@ def panel_scores(issues, predictions):
         details[issue.row] = {"truth": issue.truth.tolist(), "base": base.tolist(),
                               "update": issue.update.tolist(), "loss": pair}
 
-    for rows in movable_groups.values():
-        rows.sort(key=lambda issue: (issue.cutoff, issue.row))
-        if len(rows) < 2:
-            continue
-        for i, issue in enumerate(rows):
-            if issue.row not in predictions:
-                continue
-            base = predictions[issue.row]
-            controls = (issue.update, rows[i - 1].update, rows[(i + 1) % len(rows)].update)
-            errors = [loss(issue.truth, base + shift) for shift in controls]
-            shifted.append((issue, errors))
-            details[issue.row]["rotation"] = errors
+    rotated, shifted = rotation_scores(issues, predictions)
+    for issue, errors in shifted:
+        details[issue.row]["rotation"] = errors
     return {"all": summarize(all_rows), "main": summarize(main, True),
-            "ordinary": summarize(ordinary), "rotated": summarize(shifted)}, details
+            "ordinary": summarize(ordinary), "rotated": rotated}, details
 
 
 def run_panel(issues, audit=False):
@@ -362,6 +380,10 @@ def run_panel(issues, audit=False):
     results["coverage"] = [(*key, value) for key, value in sorted(coverage.items())]
     main = results["main"]
     if audit:
+        boundary = [issue for issue in issues if issue.extra and issue.a_distance == A_DISTANCE]
+        results["boundary"] = {"scored": sum(issue.row in predictions for issue in boundary),
+                               "censored": sum(issue.truth is None for issue in boundary)}
+        results["rotated_above"], _ = rotation_scores(issues, predictions, include_boundary=False)
         omissions = {}
         dates = sorted(main["dates"])
         for removal in [*(tuple([date]) for date in dates), ("2015-03-19", "2015-03-26")]:

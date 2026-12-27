@@ -140,10 +140,12 @@ def inventory(path, guard=Decimal(".002"), minimum_lead=Decimal(".25")):
             row = {"row": a["row"], "date": date, "rec": rec, "strict": strict,
                    "extra": not ordinary, "suffix": sequence[-3:], "onset": onset,
                    "cutoff": cutoff, "histories": [entry["row"] for entry in anchors[1:]],
-                   "update": difference, "features": x, "distinct": norm(difference) >= .005}
+                   "update": difference, "features": x, "a_distance": norm(ao - al),
+                   "distinct": norm(ao - al) >= .02}
             later = excerpt[i + 1:]
             target = later[0] if later else None
             row["target"] = target["row"] if target else None
+            row["lead"] = None if target is None else float(target["onset"] - cutoff)
             row["truth"] = None
             if target is None:
                 reason = "absent"
@@ -205,19 +207,66 @@ def verify_issues(independent, main, label):
             value = list(recorded[field]) if field == "histories" else recorded[field]
             if case[field] != value:
                 raise AssertionError((label, key, field, case[field], value))
+        first_lead, scorer_lead = case["lead"], recorded["lead"]
+        if (first_lead is None) != (scorer_lead is None) or (
+            first_lead is not None and abs(first_lead - scorer_lead) > 1e-10
+        ):
+            raise AssertionError((label, key, "first subsequent start lead", first_lead, scorer_lead))
+
+
+def verify_rotation(rows, forecasts, result, exclude_equal, primary_cases):
+    rings = defaultdict(list)
+    for case in rows:
+        distance = case["a_distance"]
+        if case["extra"] and (distance > .02 if exclude_equal else distance >= .02):
+            rings[case["rec"]].append(case)
+    counts, dates, case_losses = {}, defaultdict(list), {}
+    largest = 0.
+    for rec, ring in sorted(rings.items()):
+        if len(ring) < 2:
+            continue
+        ring.sort(key=lambda case: (case["onset"], case["row"]))
+        counts[rec] = {"scored": sum(case["truth"] is not None for case in ring),
+                       "censored": sum(case["truth"] is None for case in ring)}
+        for index, case in enumerate(ring):
+            if case["truth"] is None:
+                continue
+            base = forecasts[case["row"]]
+            donors = [ring[(index + offset) % len(ring)] for offset in (0, -1, 1)]
+            losses = [mse(case["truth"], base + donor["update"]) for donor in donors]
+            dates[case["date"]].append(losses)
+            case_losses[case["row"]] = losses
+    if counts != result["by_rec"] or sum(map(len, dates.values())) != result["n"]:
+        raise AssertionError(("rotation denominators", counts, result["by_rec"]))
+    if dates.keys() != result["dates"].keys():
+        raise AssertionError(("rotation dates", dates.keys(), result["dates"].keys()))
+    for day, losses in dates.items():
+        if len(losses) != result["dates"][day]["n"]:
+            raise AssertionError(("rotation date denominator", day))
+        largest = max(largest, np.max(np.abs(np.mean(losses, axis=0) - result["dates"][day]["loss"])))
+    if dates:
+        date_average = np.mean([np.mean(losses, axis=0) for losses in dates.values()], axis=0)
+        largest = max(largest, np.max(np.abs(date_average - result["loss"])))
+    if primary_cases is not None:
+        if case_losses.keys() != primary_cases.keys():
+            raise AssertionError("rotation target rows mismatch")
+        for row, losses in case_losses.items():
+            largest = max(largest, np.max(np.abs(np.array(losses) - primary_cases[row])))
+    return largest
 
 
 def verify_scores(rows, observed, report):
     largest = 0.
     for panel in ("strict", "wider"):
-        pool = [case for case in rows.values() if case["truth"] is not None
-                and (panel == "wider" or case["strict"])]
-        errors = defaultdict(list)
+        members = [case for case in rows.values() if panel == "wider" or case["strict"]]
+        pool = [case for case in members if case["truth"] is not None]
+        errors, forecasts = defaultdict(list), {}
         for date in {case["date"] for case in pool}:
             train = [case for case in pool if case["date"] != date]
             test = [case for case in pool if case["date"] == date]
             for case, estimate in zip(test, predict_independently(train, test)):
                 key = case["row"]
+                forecasts[key] = estimate
                 baseline = observed[key]["forecasts"][panel]
                 update = case["update"]
                 truth = case["truth"]
@@ -226,12 +275,32 @@ def verify_scores(rows, observed, report):
                               np.max(np.abs(np.array(losses) - baseline["loss"])))
                 if case["extra"] and case["distinct"]:
                     errors[date].append(losses)
+        result = report[panel]
         independent_loss = np.array([np.mean(group, axis=0) for group in errors.values()]).mean(axis=0)
-        largest = max(largest, np.max(np.abs(independent_loss - report[panel]["main"]["loss"])))
-        if sum(map(len, errors.values())) != report[panel]["main"]["n"]:
+        largest = max(largest, np.max(np.abs(independent_loss - result["main"]["loss"])))
+        if sum(map(len, errors.values())) != result["main"]["n"]:
             raise AssertionError(f"{panel} main denominator")
+        boundary = [case for case in members if case["extra"] and case["a_distance"] == .02]
+        counts = {"scored": sum(case["truth"] is not None for case in boundary),
+                  "censored": sum(case["truth"] is None for case in boundary)}
+        if counts != result["boundary"]:
+            raise AssertionError((panel, "boundary counts", counts, result["boundary"]))
+        primary_cases = {row: case["forecasts"][panel]["rotation"]
+                         for row, case in observed.items()
+                         if "rotation" in case["forecasts"].get(panel, {})}
+        largest = max(largest,
+                      verify_rotation(members, forecasts, result["rotated"], False, primary_cases),
+                      verify_rotation(members, forecasts, result["rotated_above"], True, None))
         print(f"{panel}: {len(pool)} scoreable, {sum(map(len, errors.values()))} distinguishing extra turns, "
               f"{len(errors)} dates; MSE " + " / ".join(f"{loss:.9f}" for loss in independent_loss))
+        print(f"  RMS = 0.02: {counts['scored']} scored, {counts['censored']} censored extra turns")
+        for name, label in (("rotated", ">="), ("rotated_above", ">")):
+            rotation = result[name]
+            for rec, count in rotation["by_rec"].items():
+                print(f"  RMS {label} 0.02, {rec}: {count['scored']} scored, {count['censored']} censored")
+        censored = [case for case in members if case["truth"] is None]
+        print(f"  First marked start retained in {sum(case['target'] is not None for case in censored)}"
+              f"/{len(censored)} censored issues")
     if largest > 1e-10:
         raise AssertionError(f"prediction or score mismatch: {largest}")
     print(f"maximum absolute prediction or loss discrepancy: {largest:.3g}")
@@ -248,8 +317,8 @@ def main(path):
         alternate = inventory(path, Decimal(guard), Decimal(lead))
         issues, _ = scorer["opportunities"](groups, guard=float(guard), minimum_lead=float(lead))
         observed = [vars(issue) for issue in issues]
-        for item in observed:
-            item["distinct"] = scorer["rms"](item["update"]) >= .005
+        for item, issue in zip(observed, issues):
+            item["distinct"] = issue.distinct
         verify_issues(alternate, observed, label)
     print(f"PASS: {len(rows)} primary issue windows and target decisions; both timing sensitivities")
 

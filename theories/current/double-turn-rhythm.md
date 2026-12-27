@@ -33,7 +33,9 @@ openings. Across its 44 censored issues, the first later mark carried
 a role other than B in 28, was absent in four, late in four, early in
 four, overlapped a competing click in three and had a tied start in one.
 Of 1,029 candidate A starts, 958 missed the issue criteria. No later
-mark was substituted.
+mark was substituted. The replay retained the first subsequent start's
+row and lead in 30 of 34 strict and 40 of 44 wider censored issues.
+The remaining four in each panel had no later marked start.
 
 | Date | Strict distinguishable returns | Wider distinguishable returns | Wider common MSE | Wider earlier A MSE |
 | --- | ---: | ---: | ---: | ---: |
@@ -53,11 +55,38 @@ were [−.042705, +.002897] and [−.013013, +.002853] for the strict and
 wider panels. They resample fixed date contrasts from reused wearers
 and overlapping training folds.
 
-The local rotations beat the real update in both panels. There were
-only two strict and six wider movable targets, below the minimum of
-ten. The real and two shifted errors in the wider panel were .036041,
-.031399 and .031854. On the 17 wider ordinary turns whose A templates
-differed, the three errors were .047239, .047596 and .047638.
+### Post hoc rotation boundary audit
+
+The frozen main comparison includes A-to-A RMS equal to 0.02. The
+plan's rotation paragraph says “above 0.02,” while the original replay
+included equality. For this review we explicitly use RMS ≥ 0.02 for
+the replay's main comparison and rotations, and rerun the rotations
+with RMS > 0.02 as a sensitivity. Both panels have zero scored and
+zero censored extra-turn issues at equality in the reused CSV. The two
+readings therefore give identical counts, target rows and losses.
+
+Each within-REC rotation uses the extra-turn issues sorted by start
+time. Groups with fewer than two qualifying issues cannot rotate.
+Censored issues supply their signed updates to their neighbors, and
+loss is evaluated on the same scored targets with the common forecasts
+held fixed.
+
+| REC | Strict scored | Strict censored | Wider scored | Wider censored |
+| --- | ---: | ---: | ---: | ---: |
+| sw061b001_7223 | 1 | 1 | 1 | 1 |
+| sw061b003 | 0 | 5 | 1 | 6 |
+| sw085a003_21827 | 0 | 2 | 0 | 3 |
+| sw090a001_587 | 0 | 0 | 1 | 1 |
+| sw090a005_32985 | 0 | 0 | 2 | 0 |
+| sw106a002_9999 | 1 | 1 | 1 | 1 |
+| Total | 2 | 9 | 6 | 12 |
+
+Both shifts had lower loss than the real update. The strict real,
+previous-issue and next-issue MSEs were .072910, .053564 and .053564 on
+two dates. The wider values were .036041, .031399 and .031854 on three
+dates. Both panels fall below ten scored movable targets. On the 17
+wider ordinary turns whose A templates differed, the common, earlier
+and mirror MSEs were .047239, .047596 and .047638.
 The 4 ms guard preserved the primary results. The 0.5 s lead kept all
 distinguishable extra-turn targets and the loss direction. The alternate
 tag prefix screen kept all three strict and five of seven wider
@@ -90,7 +119,8 @@ Both executions check the input checksum. The scorer checks issuance
 with later marks removed and with a new start precisely at the fifth
 click. The second implementation reconstructs timing with decimal
 arithmetic, recounts all 71 issues and their target decisions, and
-refits the common forecasts with augmented least squares. All tested
-row selections agree, including both timing sensitivities. The maximum
-absolute discrepancy in individual predictions or losses is
-1.59 × 10⁻¹³.
+refits the common forecasts with augmented least squares. It agrees on
+the issue and first-target rows and the separately reconstructed timing
+sensitivities, and verifies both boundary rules, the per-REC denominators
+and the rotation losses. The maximum absolute discrepancy in predictions
+or losses is 1.59 × 10⁻¹³. This recount uses the same annotations.
