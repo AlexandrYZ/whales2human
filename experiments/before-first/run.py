@@ -1,5 +1,6 @@
 """Audit where the second-start timing information in #1390 comes from."""
 from collections import defaultdict
+from itertools import combinations
 from pathlib import Path
 import sys
 
@@ -87,6 +88,58 @@ def audit(rows, marks):
     return np.asarray(early)
 
 
+def diagnostics(rows, raw, y, alarm, correct, order, exact, avg):
+    """Post-score decomposition and within-excerpt ranking on real switches."""
+    ix = np.arange(len(y))
+    full = raw['Full']
+    first = swap(full, timing(raw['First']))
+    reward = 2 * (full[ix, y] - first[ix, y])
+    cost = (full ** 2 - first ** 2).sum(axis=1)
+    gain = old.losses(first, y) - old.losses(full, y)
+    assert np.allclose(gain, reward - cost)
+    print('reward cost switches other', avg(reward), avg(cost),
+          avg(gain * (y > 0)), avg(gain * (y == 0)))
+    print('tick-pooled First Full', old.losses(first, y).mean(), old.losses(full, y).mean())
+    bins = {k: timing(raw[k])[ix, order].argmax(axis=1) for k in ('First', 'Full')}
+    changed = alarm & (bins['First'] != bins['Full'])
+    print('changed false wrong-order both-miss',
+          sum(changed), sum(changed & (y == 0)), sum(changed & (y > 0) & ~correct),
+          sum(changed & correct & ~exact['First'] & ~exact['Full']))
+    for i in [gain.argmax(), gain.argmin()]:
+        e = rows[i]
+        print('extreme', e.rec, e.time / old.T, e.lines, y[i], gain[i],
+              'true mass', first[i, y[i]], full[i, y[i]])
+
+    strata = defaultdict(list)
+    for i, e in enumerate(rows):
+        if e.y:
+            strata[e.rec, e.labels, (e.y - 1) // 4].append(i)
+    scores = defaultdict(list)
+    used = set()
+    for (_, _, role), indices in strata.items():
+        means = np.stack([timing(raw[k])[indices, role] @ np.arange(4)
+                          for k in ('First', 'Second', 'Full')], axis=1)
+        for a, b in combinations(range(len(indices)), 2):
+            i, j = indices[a], indices[b]
+            if y[i] == y[j]:
+                continue
+            used.update([i, j])
+            gap = np.sign(y[i] - y[j]) * (means[a] - means[b])
+            scores[rows[i].date].append((gap > 1e-12) + 0.5 * (abs(gap) <= 1e-12))
+    print('rank ticks sections dates', len(used), len({rows[i].rec for i in used}), len(scores))
+    if scores:
+        by_day = []
+        for day, pairs in sorted(scores.items()):
+            by_day.append(np.mean(pairs, axis=0))
+            print('rank', day, len(pairs), np.sum(pairs, axis=0), by_day[-1])
+        pooled = np.concatenate(list(scores.values()))
+        print('rank pairs hits pooled equal', len(pooled), pooled.sum(0), pooled.mean(0),
+              np.mean(by_day, axis=0))
+        if len(by_day) > 1:
+            omit = (np.sum(by_day, axis=0) - by_day) / (len(by_day) - 1)
+            print('rank omission', omit.min(0), omit.max(0))
+
+
 def evaluate(label, rows, model, marks, join=False, detail=False):
     typical, weights, cut = model
     groups = np.array(['sw133' if join and e.date == 'sw134' else e.date for e in rows])
@@ -152,6 +205,7 @@ def evaluate(label, rows, model, marks, join=False, detail=False):
               sum(exact['First'] & m), sum(exact['Full'] & m),
               *[round(losses[k][m].mean(), 7) for k in ('Pooled', 'First', 'Full')])
     if detail:
+        diagnostics(rows, raw, y, alarm, correct, order, exact, avg)
         for i, e in enumerate(rows):
             if alarm[i] or yes[i]:
                 print('case', e.rec, e.time / old.T, e.lines, e.y, 'alarm', int(alarm[i]),

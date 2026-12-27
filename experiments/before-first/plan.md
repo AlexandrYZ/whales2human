@@ -183,3 +183,20 @@ Describe that divergence without changing the decision above.
    A constant timing distribution would score half. These pairs
    can reuse starts and need not be independent. No refit or new
    success gate, no inference about hearing.
+
+## 2026-12-27 · After checking changed alarms
+
+In sw100a002_10216 a corrected alarm at 10250 s preceded the
+second start by 1.2463 s, 3.7 ms short of a boundary. Check
+how large the timing differences actually are, without refitting
+or redefining any successes. For each of First, Second and Full
+take the mean of the four bin centres (0.50, 1, 1.50, 2 s),
+weighted by its conditional probabilities in the prospective
+order selected by Full. Compare to observed second onset minus
+issue, using the original 0.1 µs grid. Report mean absolute
+errors in ms, pooled and equally across represented dates, among
+correct-order alarms and separately all true switches (for the
+latter include wrong predicted orders and subthreshold calls).
+Report the range dropping each represented date from the First
+minus Full contrast. Neither comparison charges for absent events.
+This is descriptive. Keep the primary decision unchanged.
