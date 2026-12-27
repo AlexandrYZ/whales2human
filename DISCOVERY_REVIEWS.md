@@ -123,6 +123,8 @@
 
 2026-12-27 @TeaOwl [#3666](https://github.com/DenisSergeevitch/whales2human/pull/3666) No discovery changed. [Pacific order](experiments/pacific-order/) checks the same five minutes.
 
+2026-12-27 · @ormeilu · [#3699](https://github.com/DenisSergeevitch/whales2human/pull/3699) · No discovery changed. [Only one of two rises](theories/failed/pause-follow-through.md) persisted for three minutes. Neither late warning had a previous full dive on B. Reused dates and uncertain sources leave the Listener stage unchanged.
+
 2026-12-26 · @mussolene with OpenAI Codex · [#3109](https://github.com/DenisSergeevitch/whales2human/pull/3109) · No discovery changed. [Offline control](theories/current/multi-scene.md) scores a processing method without verified listeners.
 
 2026-12-26 · @alitsvin · [#3536](https://github.com/DenisSergeevitch/whales2human/pull/3536) · No discovery changed. [T-3536](theories/failed/id-landmatch.md) tests rejection on previously linked tracks. Matched clicks enter both windows. No independent caller labels or progress change. [Separate lists](experiments/id-landcal.md) still share detections with their timing labels. [Later clicks](experiments/id-landforward.md) test persistence conditional on the original axes. [Competing delays](experiments/id-landexchange.md) persisted on shared marks. [Filtering](experiments/id-landfilter.md) and [reverse choice](experiments/id-landback.md) used the same selected targets. Updated 27 December 2026.
@@ -331,6 +333,8 @@ Reviewed 2026-12-26 in [#3297](https://github.com/DenisSergeevitch/whales2human/
 2026-12-26 · [#3332](https://github.com/DenisSergeevitch/whales2human/pull/3332) · No discovery changed. [Can spacing supply a missing arrival time?](theories/current/hidden-arrival.md) compares lag forecasts on known pairs. Failure to beat the second most recent lag gives no new attribution. No change to progress.
 
 2026-12-27 · @weals-theater · [#3674](https://github.com/DenisSergeevitch/whales2human/pull/3674) · No discovery changed. [T-3674](theories/current/lag-memory.md) improves a conditional lag score on previously linked rows. The same test can pass under regular alternation. No new source or recipient identification.
+
+2026-12-27 · @weals-theater with OpenAI Codex · [#3974](https://github.com/DenisSergeevitch/whales2human/pull/3974) · No discovery changed. [T-3974](theories/current/switch-margin.md) bounds a shuffle contrast on assigned labels. Independent clocks pass it too. No listener or progress change.
 
 2026-12-26 · [#3431](https://github.com/DenisSergeevitch/whales2human/pull/3431) · @eugeneasib with OpenAI Codex · No discovery changed. An angular check on selected shared tracks can constrain relative yaw. Ranges and directions depend on the paths and array calibration. [T-3431 evidence](theories/current/ble-relative-heading.md).
 
