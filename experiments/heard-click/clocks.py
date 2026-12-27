@@ -6,11 +6,12 @@
 
 FOLDER holds the four files that `heard.py fetch` makes. A clock says from which beat of A, and over which length, B reckons the phase of a click:
   completed   the beat that is running, with the length it will turn out to have (T-3145)
-  beats       the last beat, with the middle one of the seven lengths before it: nothing that lies ahead
+  beats       the last beat, with the middle one of the seven lengths before it. They are over, but the fit that made them has seen later marks too (ahead.py)
   kept        as beats, but the last beat is one that our click list has. The lengths are those of `beats`: they still know where a beat is missing
   gaps        the last beat that our click list has, with the middle one of the seven gaps before it between such beats. A missing beat makes a double gap
   marks       the last mark of our click list, stray ones too, with the middle one of its seven gaps before it (#3515)
 In beats and kept a run of fewer than seven lengths goes by those that it has, and its first beat pushes nobody. In gaps and marks the first seven push nobody.
+Only marks goes by nothing but what has been heard so far. The other clocks use beats of a fit to the whole train.
 """
 import argparse, collections, csv, gzip, sys, zlib
 from copy import copy, deepcopy

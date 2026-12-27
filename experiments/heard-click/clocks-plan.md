@@ -19,7 +19,7 @@ B reckons where in A's cycle its own click falls. For that it needs A's last bea
 | `kept` | the last beat that our click list has | the same |
 | `marks`, that of #3515 | the last mark of our list | the middle one of the seven gaps before it |
 
-Our list is not what a whale hears. 65% of its marks lie on a beat, the others are strays, and 13% of the beats are missing. `beats` hears every beat and no stray. `kept` is deaf to the beats that we lack. `marks` hears our list with all its errors, which is the worst case and hardly a likely one. In `beats`, `kept` and `marks` nothing that lies ahead of the moment counts. If the length has run out, B is not pushed.
+Our list is not what a whale hears. 65% of its marks lie on a beat, the others are strays, and 13% of the beats are missing. `beats` hears every beat and no stray. `kept` is deaf to the beats that we lack. `marks` hears our list with all its errors, which is the worst case and hardly a likely one. In `marks` nothing that lies ahead of the moment counts. `beats` and `kept` go by lengths that are over, but on a train that our fit has made with later marks too ([narrowed on 27 December](#changes)). If the length has run out, B is not pushed.
 
 Everything else is as in [T-3145's plan](plan.md): whales of other dates beside B, distances off by 15%, a push of a × cos(phase − an angle of the pair), planted at 2.06 / 2.2 of its size at the whale.
 
@@ -72,6 +72,12 @@ They used the seeds 351400 to 351463 and 351500 to 351531. `clocks.py` gives the
 - **`gaps` does without this help.** The last beat that our list has, and the middle one of the seven gaps before it between such beats, with the same limits. A missing beat then makes one double gap. Only which marks are beats and which are strays still comes from our fit. All rules above hold for this clock too. We expect its limit at 1.5 ms if every whale pushes and at 1.8 ms for the nearest.
 - **What we have seen of it.** The set of seed 351400 with 2.2 ms gives 2.0424 ms², where `kept` gives 2.0271 (thinned 1.61 and 1.70). The two clocks have the same length within 5% at 67% of the beats, and it is off by more than 20% at 11%.
 
+**27 December 2026, 08:56 UTC: only `marks` goes by what has been heard so far.** After a [second review](https://github.com/DenisSergeevitch/whales2human/pull/3811#pullrequestreview-6520223466). Below the table of the clocks stood that in `beats`, `kept` and `marks` nothing that lies ahead of the moment counts. This holds for `marks` alone. The others go by lengths that are over, but on a train that our fit has made from the whole recording. The sets of all five clocks were done and read when this was written, and nothing in them changes.
+
+- **The example of the review,** by [`ahead.py`](ahead.py): marks at every second from 0 to 7, then one at 9.0. The fit puts a beat at 8.0, so at 8.05 s `beats` has a phase of 0.05. If the later mark comes at 9.2, that beat lies at 8.1, and at 8.05 s `beats` has no phase. Up to that moment both trains sound the same.
+- **How often this happens.** For each of the 2,971 whales with a known place we drew ten moments and made every clock twice, from the whole train and from the marks up to that moment ([output](results/ahead.txt)). Of the phases in `beats` 27% are there only because of later marks, in `kept` 15%, in `gaps` 18%, in `marks` none. Half of them in `beats` come from a beat that our list lacks, which the fit puts between the marks on both sides. Nearly all others come from young runs: the fit needs three alike gaps to begin a run of beats, and then counts it from its first mark. Where both have a phase, it differs by more than a hundredth of a cycle in about 1%.
+- **What follows.** The limits of `completed`, `beats`, `kept` and `gaps` are for a listener that our fit helps. For one that has only what it has heard they are rather too low, and these sets do not tell by how much. [#3817](https://github.com/DenisSergeevitch/whales2human/pull/3817) by @raphaelorlev plans to test a fit that ends at the moment of hearing.
+
 ## Commands
 
 Python 3 with numpy and duckdb. FOLDER is a folder of yours, the download is 224 MB.
@@ -82,6 +88,7 @@ python3 $E/heard.py fetch FOLDER
 python3 $E/clocks.py plant FOLDER completed:1.1,beats:1.2,kept:1.3,marks:1.8,gaps:1.5 351600 351663 > all.txt
 python3 $E/clocks.py plant FOLDER completed:1.4,beats:1.5,kept:1.7,marks:2.3,gaps:1.8 351600 351663 --who nearest > nearest.txt
 python3 $E/clocks.py read all.txt nearest.txt
+python3 $E/ahead.py example; python3 $E/ahead.py count FOLDER
 ```
 
 One line takes about 12 seconds.
