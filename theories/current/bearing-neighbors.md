@@ -9,3 +9,7 @@ No overlap with the 39 slow-click series. Model ambiguity is not an estimate of 
 ## What would change the answer?
 
 Test synchronous localizations during a slow-click series with calibrated timing.
+
+## What if another track supplies the delay?
+
+[Competing delays](../../experiments/id-buoycontest/README.md) · [#3846](https://github.com/DenisSergeevitch/whales2human/pull/3846) · @alitsvin with Codex. With reference times aligned, the expanded grid made 642 correct unique choices in 825 queries. Removing the designated offer left a unique rival in 152 queries. These are synthetic challenges using assignments selected with all receivers. The range conclusion stands.

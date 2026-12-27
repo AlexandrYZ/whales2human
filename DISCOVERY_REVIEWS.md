@@ -91,6 +91,8 @@
 2026-12-26 · @weals-theater · [#3522](https://github.com/DenisSergeevitch/whales2human/pull/3522) · No discovery changed. [T-3522 · Can timing certify the fifth click is last?](experiments/prefix-limit/README.md) bounds errors for observed annotation prefixes under specified perturbations. No calibration or independent test of a biological prediction. Progress unchanged.
 
 
+2026-12-27 · @alitsvin · [#3846](https://github.com/DenisSergeevitch/whales2human/pull/3846) · No discovery changed. [T-3588 · Competing delays](experiments/id-buoycontest/README.md) exceeded the missing-mark error ceiling on each date. Labels were derived with all receivers.
+
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3588](https://github.com/DenisSergeevitch/whales2human/pull/3588) · No discovery changed. [T-3588](experiments/bearing-neighbors/README.md) No overlap with the 39 slow-click series. Model ambiguity is not an estimate of true animal separation.
 
 2026-12-26 · @mussolene with OpenAI Codex · [#3109](https://github.com/DenisSergeevitch/whales2human/pull/3109) · No discovery changed. [Offline control](theories/current/multi-scene.md) scores a processing method without verified listeners.
