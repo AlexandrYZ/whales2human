@@ -13,7 +13,8 @@ from statistics import fmean, median
 source = run_path(str(Path(__file__).resolve().parents[1] / "count-roles" / "audit.py"))
 DAY, DATES = source["DAY"], source["DATES"]
 ORDERS = tuple(permutations(range(3)))
-MODELS = ("median", "clock", "base", *("".join(str(i + 1) for i in o) for o in ORDERS))
+ALIGNMENTS = tuple("".join(str(i + 1) for i in o) for o in ORDERS)
+MODELS = ("median", "clock", "base", *ALIGNMENTS)
 
 
 def span(call):
@@ -29,8 +30,10 @@ def distance(p, a):
 def features(i, p, a, t, group):
     h, age = p.start - i.start, t - p.start
     counts = Counter(x.focal for x in group if t - 30 <= x.start <= t)
-    times = (h, age, max(0, h - age), counts[True], counts[False], span(p), span(a))
-    u, v = [tuple(g / span(x) for g in x.gaps[:3]) for x in (p, a)]
+    p_span, a_span = span(p), span(a)
+    times = (h, age, max(0, h - age), counts[True], counts[False], p_span, a_span)
+    u = tuple(g / p_span for g in p.gaps[:3])
+    v = tuple(g / a_span for g in a.gaps[:3])
     unordered = distance(sorted(u), sorted(v))
     base = (*map(log1p, times), *u[:2], *v[:2], unordered)
     # Only change the correspondence between positions, never the clock.
@@ -87,6 +90,7 @@ class Case:
     costs: tuple
     wait: float | None
     flag: str
+    before_release: bool
 
 
 def sections(calls):
@@ -121,7 +125,10 @@ def collect(root):
                 wait = q.start - t
                 flag = screen(i, p, a, q, group, linked, disputed)
             lines = (i.row, p.row, a.row, q.row if q else "-")
-            issued.append(Case(DAY[p.tag], p.section, lines, t, base, costs, wait, flag))
+            day = DAY[p.tag]
+            # Q is the latest of the four starts. This is a post hoc screen only.
+            early = q is not None and q.start < DATES[day][2] - 30
+            issued.append(Case(day, p.section, lines, t, base, costs, wait, flag, early))
     print("labelled, selected, sections, B starts:", len(calls), sum(map(len, groups.values())),
           len(groups), losses.total() + len(issued))
     print("losses", dict(losses), "issued", len(issued), dict(Counter(x.flag for x in issued)))
@@ -149,13 +156,14 @@ def solve(matrix, rhs):
     return out
 
 
-def fit(train, test, model):
+def fit(train, test, model, compact):
     def inputs(x):
         if model == "clock":
             return x.base[:5]
         if model == "base":
             return x.base
-        return (*x.base, x.costs[MODELS.index(model) - 3])
+        baseline = x.base[:5] if compact else x.base
+        return (*baseline, x.costs[ALIGNMENTS.index(model)])
 
     counts = Counter(x.day for x in train)
     weights = [1 / (len(counts) * counts[x.day]) for x in train]
@@ -172,12 +180,13 @@ def fit(train, test, model):
     weighted = [[a * b for a, b in zip(col, weights)] for col in z]
     matrix = [[dot(w, col) + (.1 if j == k else 0) for k, col in enumerate(z)]
               for j, w in enumerate(weighted)]
-    coef = solve(matrix, [dot(w, [v - intercept for v in y]) for w in weighted])
+    centered = [v - intercept for v in y]
+    coef = solve(matrix, [dot(w, centered) for w in weighted])
     predictions = [expm1(max(0, min(log1p(30), intercept + dot(standard(x), coef)))) for x in test]
     return predictions, coef[-1]
 
 
-def predict(cases, models=MODELS):
+def predict(cases, models=MODELS, compact=False):
     result, slopes = {}, {}
     for day in sorted({x.day for x in cases}):
         train = [x for x in cases if x.day != day]
@@ -189,7 +198,7 @@ def predict(cases, models=MODELS):
             if model == "median":
                 values = [median(x.wait for x in train)] * len(test)
             else:
-                values, slope = fit(train, test, model)
+                values, slope = fit(train, test, model, compact)
                 if model == "123":
                     slopes[day] = slope
             columns.append(values)
@@ -233,6 +242,10 @@ def main(root, show):
     for day in slopes:
         smaller, _ = predict([x for x in cases if x.day != day], ("base", "123"))
         report("omit " + day, smaller)
+    print("post hoc n dates MAE(s)", *ALIGNMENTS)
+    report("clock + cost", predict(cases, ALIGNMENTS, compact=True)[0])
+    print("post hoc n dates MAE(s)", *MODELS)
+    report("before release", predict([x for x in cases if x.before_release])[0])
     if show:
         print("date I P A Q flag time cost wait", *MODELS)
         for x in issued:

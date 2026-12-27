@@ -13,8 +13,9 @@ to the next listed B, conditional on that return.
 
 The [pause](../../theories/current/pause-summary.md#where-we-stop)
 and [joining](../../theories/current/joining-summary.md#next-test)
-questions stay closed on these data. We use no final A gap or fixed
-two-second response label. See [shared rhythm](../../theories/current/shared-rhythm.md),
+questions stay closed on these data. We use A's first three gaps without
+requiring the call to end. We score a continuous wait in seconds.
+See [shared rhythm](../../theories/current/shared-rhythm.md),
 [second-gap surprise](../../theories/failed/second-gap-surprise.md)
 and the [window audit](../recheck-cue-tempo-window/README.md).
 Reordering within the opening must leave both the clock and the target
@@ -130,8 +131,8 @@ Keep primary held-out forecasts fixed for two further checks.
 
 - Greedily keep disjoint I,P,A,Q rows in t then A-line order within date.
 - Apply a strict screen to all four calls. First failures in order are
-  incomplete intervals or any
-  gap below .015 s, end at or past the selected tag flag minus 30 s,
+  incomplete intervals or any gap below .015 s, end at or past the
+  selected tag flag minus 30 s,
   S3092L link, disputed B per T-3092, full calls not strictly separated
   in I,P,A,Q order, another other-role start strictly between A and Q.
   End = start plus all gaps. Disputes compare equal-count, equal-length
@@ -172,3 +173,5 @@ release flag. Check two explanations without changing the verdict.
    and keeps the original forecasts.
 
 Both are descriptive checks on outcomes we have seen.
+The wording above was clarified after scoring. A four-click opening
+can be the entire call. No ending label is needed to make the forecast.
