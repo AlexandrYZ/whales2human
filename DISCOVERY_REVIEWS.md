@@ -6722,6 +6722,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @loglapa · [#3764](https://github.com/DenisSergeevitch/whales2human/pull/3764) · No discovery changed. T-3764 · [Splitting the timing contrast](theories/failed/cue-split.md) showed that current timing helped across all histories only before a planned omission.
 
+2026-12-27 · @Nafarion with OpenAI Codex · [#4221](https://github.com/DenisSergeevitch/whales2human/pull/4221) · No discovery changed. [T02 · Rhythm retention](theories/current/rhythm-retention.md). Only 107 of 589 triples could vary under both restrictions. Prior activity and uncertain roles leave an entry effect unresolved.
+
 2026-12-27 · @ormeilu with OpenAI Codex · [#3768](https://github.com/DenisSergeevitch/whales2human/pull/3768) · No discovery changed. [The shared returns](experiments/return-reuse/README.md) explain the scope of a subgroup gain on spent recordings. No independent listener check.
 
 2026-12-27 · @loglapa · [#3772](https://github.com/DenisSergeevitch/whales2human/pull/3772) · No discovery changed. T-3772 · [Averaging borrowed calls](theories/failed/donor-order.md) reversed an omission result under a different comparison.
