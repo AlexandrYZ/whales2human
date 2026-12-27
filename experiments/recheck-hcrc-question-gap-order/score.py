@@ -346,6 +346,7 @@ def mixed(cases):
 
 def collect(archive, groups, shift, audit):
     rows, counters, benchmark_counts, benchmark_mixed = defaultdict(list), Counter(), Counter(), Counter()
+    early_polar = Counter()
     for name, group, quartet, eye in groups:
         try:
             dialogue = read_dialogue(archive, name, shift)
@@ -359,6 +360,8 @@ def collect(archive, groups, shift, audit):
         for a, b, linked, reason in benchmark_pairs(dialogue):
             if reason:
                 counters["benchmark_" + reason] += 1
+                if reason in {"answer_overlap", "answer_touch"} and a.action != "query_w":
+                    early_polar[reason, b.action] += 1
                 audit.append((str(shift), name, a.uid, b.uid, reason, "benchmark"))
                 continue
             cell = (name, a.role, a.action == "query_w")
@@ -395,6 +398,15 @@ def collect(archive, groups, shift, audit):
     rows["secondary"] = [row for row in rows["secondary"] if row.cell in keep]
     info = {"benchmark": list(map(benchmark_counts.get, (0, 1), (0, 0))),
             "benchmark_mixed": list(map(benchmark_mixed.get, (0, 1), (0, 0))),
+            "handoff_timing": {
+                timing: [counters[f"benchmark_{label}_{reason}"] for label in ("other", "answer")]
+                for timing, reason in (("before_issue", "overlap"), ("at_issue", "touch"),
+                                       ("later_with_gap_speech", "gap_speech"))
+            },
+            "linked_polar_by_issue": {
+                timing: [early_polar[f"answer_{reason}", label] for label in ("reply_y", "reply_n")]
+                for timing, reason in (("before_issue", "overlap"), ("at_issue", "touch"))
+            },
             "screens": dict(counters)}
     if shift == 0 and counters["rejected_dialogue"] == 0:
         if info["benchmark"] != [144, 1642] or info["benchmark_mixed"] != [130, 558]:

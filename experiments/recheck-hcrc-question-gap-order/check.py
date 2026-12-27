@@ -145,10 +145,11 @@ def ascertain(archive, meta, displacement):
     txn_by_move, transactions = index("transactions")
     questions = []
     cells = defaultdict(set)
+    timing, early_polar = Counter(), Counter()
     for A, B in zip(entries, entries[1:]):
         a0, a1, sender, a, amarks = A
         b0, b1, partner, b, bmarks = B
-        if a is None or b is None or a0 in tied or b0 in tied or sender == partner or b0 - a0 > 30 or b0 <= a1:
+        if a is None or b is None or a0 in tied or b0 in tied or sender == partner or b0 - a0 > 30:
             continue
         qa, aban_a, meta_a, _ = moves[a]
         rb, aban_b, meta_b, _ = moves[b]
@@ -164,7 +165,14 @@ def ascertain(archive, meta, displacement):
         linked = int(ga in game_by_move[b])
         if linked and (aban_b or {mid for mid in members if moves[mid][0] in REPLY} != {b}):
             continue
+        if b0 <= a1:
+            relation = "before_issue" if b0 < a1 else "at_issue"
+            timing[relation, linked] += 1
+            if linked and qa != "query_w" and rb in ("reply_y", "reply_n"):
+                early_polar[relation, rb] += 1
+            continue
         if any(t < b0 and e > a1 for t, e, _, _ in units.values()):
+            timing["later_with_gap_speech", linked] += 1
             continue
         cell = (name, sender, qa == "query_w")
         cells[cell].add(linked)
@@ -188,7 +196,7 @@ def ascertain(archive, meta, displacement):
         return False
 
     primary, secondary, prior = [], [], Counter()
-    unfiltered = Counter()
+    unfiltered, after_screens = Counter(), Counter()
     for A, B, qa, rb, cell, linked in questions:
         unfiltered[linked] += 1
         if len(cells[cell]) == 2:
@@ -213,6 +221,7 @@ def ascertain(archive, meta, displacement):
         if any(a0 <= left < a1 and right > a0 and k not in amarks for k, (left, right, _, _) in alphabetic.items()):
             continue
 
+        after_screens[linked] += 1
         gaps = tuple(float(gap / (a1 - a0)) for gap in intervals)
         mid = mean(gaps)
         numbers = [float(min(a1, 600) / 600), float(a1 - a0), len(current), min(gaps), max(gaps),
@@ -239,7 +248,8 @@ def ascertain(archive, meta, displacement):
     for cell, row in secondary:
         final_cells[cell].add(row.target)
     return (primary, [row for cell, row in secondary if len(final_cells[cell]) == 2],
-            [unfiltered[0], unfiltered[1]], [prior[0], prior[1]])
+            [unfiltered[0], unfiltered[1]], [prior[0], prior[1]],
+            timing, early_polar, [after_screens[0], after_screens[1]])
 
 
 def gap_position(gaps):
@@ -365,6 +375,18 @@ def compare(archive, original):
             rows = [ascertain(z, conversation, shift) for conversation in designs]
             for column, field in ((2, "benchmark"), (3, "benchmark_mixed")):
                 assert list(map(sum, zip(*(item[column] for item in rows)))) == ref[field]
+            timing = sum((item[4] for item in rows), Counter())
+            early_polar = sum((item[5] for item in rows), Counter())
+            for relation in ("before_issue", "at_issue", "later_with_gap_speech"):
+                assert [timing[relation, linked] for linked in (0, 1)] == ref["handoff_timing"][relation]
+            for relation in ("before_issue", "at_issue"):
+                assert [early_polar[relation, label] for label in ("reply_y", "reply_n")] == ref[
+                    "linked_polar_by_issue"][relation]
+            covered = list(map(sum, zip(*(item[6] for item in rows))))
+            assert covered == ref["secondary_before_matching"]["counts"]
+            print(clock, "timing and coverage agree",
+                  {k: ref[k] for k in ("handoff_timing", "linked_polar_by_issue", "benchmark", "benchmark_mixed")},
+                  "after extra screens", covered)
             for column, endpoint in enumerate(("primary", "secondary")):
                 data = [row for item in rows for row in item[column]]
                 got = {row.key: row for row in data}

@@ -50068,7 +50068,7 @@ The command checks the archive hash and prints aggregate route, landmark, dialog
 
 ## T-3253 Map Task question pause order
 
-[Result](../theories/failed/hcrc-question-gap-order.md) · [Frozen plan](recheck-hcrc-question-gap-order/plan.md) · [Replay](../theories/failed/hcrc-question-gap-order.md#replay-and-independent-check). Reuses the pinned S1533M annotation ZIP. The primary score compares affirmative and negative replies within a directly linked question game. The second implementation reconstructs linked cases and refits the forecast. Generate the case file outside the checkout.
+[Result](../theories/failed/hcrc-question-gap-order.md) · [Frozen plan](recheck-hcrc-question-gap-order/plan.md) · [Replay](../theories/failed/hcrc-question-gap-order.md#replay-and-independent-check). Reuses the pinned S1533M annotation ZIP. The primary score compares affirmative and negative replies within a directly linked question game. The second implementation reconstructs issue-time exclusions, linked-answer coverage and linked cases from the annotation XML and refits the forecast. Generate the case file outside the checkout.
 
 ## T-2073 spatial-word role control
 
