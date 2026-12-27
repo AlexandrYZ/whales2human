@@ -75,6 +75,18 @@ def main():
                   *(alarms(t, nb.type_files, count=count, kinds=kinds) for t in
                     (nb.shuffle_types, nb.shuffle_apart)), flush=True)
 
+    print("\nThe real files again, in random order only inside each half of a "
+          "file, then repeats cut:\n  the mix of types can change at the "
+          "middle; the same alarms; 500 studies")
+    for k, files in real.items():
+        def halves(rng):
+            mixed = [cut(np.concatenate([rng.permutation(h) for h in
+                                         np.array_split(x, 2)]))
+                     for x in files]
+            return [x for x in mixed if len(x) > 1]
+        print(f"  {k:5s}", *(alarms(t, halves, 500) for t in
+                             (nb.shuffle_types, nb.shuffle_apart)), flush=True)
+
 
 if __name__ == "__main__":
     main()

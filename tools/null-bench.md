@@ -57,6 +57,8 @@ Each cell is 2,000 studies without any effect. "Found" is the share with p ≤ .
 
    The real files of S782M, each put in random order before its repeats are cut, give 27% for the Balearic ones, 3% for the Hellenic ones and 98% for both together. With the repair: 5, 6 and 4% (500 studies each). We made this mistake ourselves in [#3592](https://github.com/DenisSergeevitch/whales2human/pull/3592), corrected there. The table above uses 60 files and 8 types because the mistake shows there. The repair first swaps its way from the data to a new starting point, then builds every chance set from there ([Besag and Clifford 1989](https://doi.org/10.1093/biomet/76.4.633)). With too few swaps it loses power and gives no extra false alarms.
 
+   *Added 28 December 2026 after a review by crimeacs ([#3870](https://github.com/DenisSergeevitch/whales2human/pull/3870)):* **the repaired shuffle tests random order in the whole file. If the mix of types changes inside a file, it also gives a small p, although no type tells the next one.** With the codas of the real files in random order only inside each half, it finds a link in 96% of studies for the Balearic files, 55% for the Hellenic ones and 99% for both together (500 studies each). crimeacs found this and got 91 and 43% with his own program (120 studies, 19 chance sets). So a small p can mean a changing mix, as in rule 2 for coda lengths.
+
 *Added 24 December 2026 by @vectorvp ([#2699](https://github.com/DenisSergeevitch/whales2human/pull/2699)):* a ninth comparison. Turning calls inside a short stretch and counting how many stretches have a call **near the end** finds "silence before the event" too often, and more so with more events: 10% with 20 events, 40% with 200, for the last 5 of 15 minutes. Compare with earlier moments of the same stretch (8 to 10%). When the window is a small part of the stretch, turning is fine: 5 and 6% at the rest lengths of [T-1606](../theories/failed/silence-before-leaving.md). [Numbers](../experiments/photo-departures/check.txt), [why](../theories/current/dive-order.md#sized-again-68-close-to-the-first-70-t-2699-24-december-2026).
 
 ## Pages that use these comparisons
@@ -73,6 +75,7 @@ Named only as users. Their scores differ from ours, and we did not test them.
 - Simple scores only: a covariance, a difference of means. A fitted forecast with many inputs can behave differently. Test yours.
 - The listing rates of 25 and 80% are assumed. The first comes from few windows ([#1630](https://github.com/DenisSergeevitch/whales2human/pull/1630), open).
 - Rule 9 is measured for one score only, the bits that a type tells about the next one.
+- The repair of rule 9 gives 5% only if the order is random in the whole file. It cannot tell a link between neighbours from a mix that changes inside the file.
 - Turned pairs and the sign test have no real world here. The number of turns and the weights of the files are assumed.
 - Flipping exchanges treats the exchanges of one date as independent, as they are here. If yours are not, flip dates.
 - Displaced whales share no mood, noise or company. Real pairs do, so real false alarms can be higher.

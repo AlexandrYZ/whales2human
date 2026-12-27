@@ -55942,6 +55942,11 @@ to 14.4) for the repaired shuffle, the full one 5.8% (4.8 to 6.9). Eight seeds
 of 1,000 studies gave 3.1 to 6.6%, together 4.8%:
 `false_alarm(shuffle_apart, type_files, 1000, seed)` with seeds 1 to 8.
 
+*Added 28 December 2026 after a review by crimeacs ([#3870](https://github.com/DenisSergeevitch/whales2human/pull/3870)):*
+the last block of `measure_types.py` puts the codas of the real files in random
+order only inside each half of a file. Expect 96.0, 54.6 and 99.2% for the
+repaired shuffle. The lines before it did not change.
+
 ## Which clicks could have arrived?
 
 [T02 · Timing at a potential listener](../theories/failed/arrival-time.md) · [Plan](arrival-time-plan.md) · [Fixed geometry](arrival-time-fixed.md) · [Sharp boundary](arrival-time-boundary.md)

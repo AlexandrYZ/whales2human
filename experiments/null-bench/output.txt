@@ -137,3 +137,9 @@ Made files: number of files, number of types, the same alarms; 2000 studies
    20 28   0.0 (0.0-0.2)   4.9 (4.0-5.9)
    60 28   0.0 (0.0-0.2)   5.0 (4.1-6.0)
   160 28   0.3 (0.1-0.7)   5.2 (4.3-6.3)
+
+The real files again, in random order only inside each half of a file, then repeats cut:
+  the mix of types can change at the middle; the same alarms; 500 studies
+  BAL   100.0 (99.2-100.0)  96.0 (93.9-97.4)
+  HEL    42.4 (38.1-46.8)  54.6 (50.2-58.9)
+  both  100.0 (99.2-100.0)  99.2 (98.0-99.7)
