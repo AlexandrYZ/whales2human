@@ -60,6 +60,7 @@ Added on 27 December 2026, after the results above were known, so exploratory. [
 - **The date is the unit.** The range draws the dates of each sea again, 10,000 times. The first p deals the names of the seas anew to the dates, 10,000 times. Both p values are two-sided.
 - **The last column asks less.** It keeps the recorded dates and shuffles only the files, 2,000 times. There the pooled gap is larger than chance usually gives (p = 0.0135). So these recordings may differ, which does not show that other dates would. Without the one date recorded in both seas it is p = 0.0590.
 - **Single dates weigh much in the pooled value.** The largest date gives 48 of 198 Balearic and 72 of 224 Hellenic comparisons. With dates drawn again the pooled agreement is 49.70–76.21% in the Balearic and 40.38–55.13% in the Hellenic calls. Both ranges include 50%.
+- **No single date makes the difference.** Leaving out any one date gives +16.4 to +22.0 points with equal dates and +10.2 to +20.4 pooled.
 - **Which measure comes first.** The first plan calls a filter primary, not a measure. Its condition for the two seas (C4) uses equal dates only, and [T-1882](file-tempo.md) planned equal dates and added pooling afterwards.
 
 The two sets of recordings come from partly different years and share no group. Even a clear difference would not show a dialect.

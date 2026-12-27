@@ -80,6 +80,9 @@ def seas_section(seas: dict) -> list[str]:
         f"and {main['largest_date']['HEL']} of {main['comparisons']['HEL']} Hellenic comparisons. With dates drawn again the pooled "
         f"agreement is {fmt_range(*po['BAL_range'])} in the Balearic and {fmt_range(*po['HEL_range'])} in the Hellenic calls. "
         "Both ranges include 50%.",
+        f"- **No single date makes the difference.** Leaving out any one date gives {points(eq['one_date_left_out'][0])} to "
+        f"{points(eq['one_date_left_out'][1])} points with equal dates and {points(po['one_date_left_out'][0])} to "
+        f"{points(po['one_date_left_out'][1])} pooled.",
         "- **Which measure comes first.** The first plan calls a filter primary, not a measure. Its condition for the two seas (C4) uses "
         "equal dates only, and [T-1882](file-tempo.md) planned equal dates and added pooling afterwards.",
         "",
