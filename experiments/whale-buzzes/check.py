@@ -1,6 +1,6 @@
 """Counts the table, the readers and the two neighbours of ../../tools/whale-buzzes.md again: python3 check.py
 
-From buzzes.csv and readers.csv, and for the hours of the neighbours from ../whale-minutes. What a buzz loses when it is fainter is counted elsewhere, the page has the link"""
+From buzzes.csv, readers.csv and controls.csv, and for the hours of the neighbours from ../whale-minutes. What a buzz loses when it is fainter is counted elsewhere, the page has the link"""
 
 import collections
 import csv
@@ -8,6 +8,7 @@ import datetime as dt
 import gzip
 import math
 import pathlib
+import random
 
 HERE = pathlib.Path(__file__).resolve().parent
 LOTS = {"gulf": "Gulf of Maine", "south": "South, with a neighbour", "rest": "All others", "faint": "Blake Escarpment, faint whales"}
@@ -190,3 +191,47 @@ for r in buzzes:
     missing += r["reader_one"] + r["reader_two"] not in near
 print(f"Rows whose two answers are not those in readers.csv: {missing}")
 assert not missing
+# The other witnesses. None of them makes a row a buzz. Each has rows that it can not judge, and rows that served to set it up and do not count for it. Each is held against moments on the tracks of the same rows
+rng, controls = random.Random(1), table("controls.csv")
+row_of = {r["buzz"]: r for r in buzzes}
+assert all(r["astra_hears"] and r["gemini_hears"] for r in (*buzzes, *(r for r in controls if r["witness"] == "ears")))
+
+
+def share(k, says):
+    """How many, and 95% from draws of whole dates of a place"""
+    days = collections.defaultdict(lambda: [0, 0])
+    for r in k:
+        at = days[row_of[r["buzz"]]["place"], row_of[r["buzz"]]["start_utc"][:10]]
+        at[0] += says(r)
+        at[1] += 1
+    days, n = list(days.values()), sum(map(says, k))
+    drawn = sorted(sum(a for a, _ in q) / sum(m for _, m in q) for q in (rng.choices(days, k=len(days)) for _ in range(2000)))
+    return f"{n} of {len(k)}, {n / len(k):.0%} ({drawn[49]:.0%} to {drawn[1949]:.0%})"
+
+
+blake, words = (lambda r: r["place"] == "Blake Escarpment"), (lambda r: r["reader_one"] + r["reader_two"])
+even, astra, gemini = (lambda r: float(r["more_even_than"]) >= .95), (lambda r: r["astra_hears"] == "buzz"), (lambda r: r["gemini_hears"] == "buzz")
+GROUPS = {"flagged, Blake Escarpment": lambda r: both(r) and blake(r), "of these, without an even row": lambda r: both(r) and blake(r) and not even(r), "flagged, other places": lambda r: both(r) and not blake(r),
+          "between": lambda r: not both(r) and words(r) != "NN", "both none": lambda r: words(r) == "NN"}
+EMPTY, USUAL = "Moments on the same tracks without a row", "Usual clicks on the same tracks"
+WITNESSES = [("An even row of clicks, by arithmetic", even, "ears", "more_even_than", ""), ("GPT-6.3 Astra hears a buzz there", astra, "ears", "astra_hears", EMPTY), ("Gemini 4 Neon hears a buzz there", gemini, "ears", "gemini_hears", EMPTY),
+             ("Energy comes back at the delay of the followed whale's echo", lambda r: r["delay_match"] == "yes", "echo", "delay_match", USUAL),
+             ("At the other recorder a longer common run of peaks than at the shifts", lambda r: r["other_recorder"] == "yes", "recorder", "other_recorder", USUAL)]
+print("Other witnesses, for the rows that each can judge and that did not set it up. One row for each sound in the first three")
+for name, says, what, column, against in WITNESSES:
+    can = lambda r: r[column] and what not in r["set_up"].split() and (what != "ears" or r["counts"] == "yes")
+    print(f"   {name}")
+    held = [r for r in controls if against and r["witness"] == what and r[column] and not r["set_up"]]
+    for group, inside in GROUPS.items():
+        k = [r for r in buzzes if inside(r) and can(r)]
+        if not k or says is even and "without an even" in group:
+            continue
+        own = [r for r in held if r["buzz"] in {q["buzz"] for q in k}]
+        print(f"      {group}: {share(k, says)}" + (f". {against}: {share(own, says)}" if own else ""))
+    if held:
+        print(f"      {against}, all of them: {share(held, says)}")
+print("How many of the first three speak for a sound: an even row, Astra, Gemini")
+for group, inside in GROUPS.items():
+    k = [r for r in buzzes if inside(r) and r["counts"] == "yes" and "ears" not in r["set_up"].split()]
+    many = collections.Counter(even(r) + astra(r) + gemini(r) for r in k)
+    print(f"   {group}, {len(k)}: all three {many[3]}, two {many[2]}, one {many[1]}, none {many[0]}")
