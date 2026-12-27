@@ -4053,6 +4053,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-26 · @ivan-magda · [#3155](https://github.com/DenisSergeevitch/whales2human/pull/3155) · No discovery changed. The [T-1280 audit](experiments/repeat-order/README.md) reproduces the original totals but finds only 62 returns with both cues after B’s last call and no matched repeat versus switch. Reused dates leave listener evidence unresolved.
 
+2026-12-27 · @ormeilu · [#3684](https://github.com/DenisSergeevitch/whales2human/pull/3684) · No discovery changed. [T-3684](theories/failed/third-form.md) missed the forecast target and neither third form distinguishes disruption from a delayed match. No Listener check passed.
+
 *Reviewed 2026-12-22 in [#1280](https://github.com/DenisSergeevitch/whales2human/pull/1280). No discovery changed. Hearing a coda type twice in a row did not make a listener adopt it more often than a fresh change once common types were accounted for (−3.1 points, −5.4 to +3.1). [T-1280](theories/failed/repeat-dose.md) reuses the recordings of T-473 and T-1164.*
 
 2026-12-22 · [#1241](https://github.com/DenisSergeevitch/whales2human/pull/1241) · No discovery changed. [T-1241 Brief stroke peaks](theories/failed/buzz-pulse.md) failed both forecast comparisons on reused pairs. No listener check passed and the bar stays unchanged.

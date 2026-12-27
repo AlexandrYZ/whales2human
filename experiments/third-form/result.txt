@@ -85,6 +85,11 @@ exclude copies
 base 0.18540103 switch 0.18846605 surprise 0.18603178 gain +0.00243427
 interaction 2:+0.12732 3:+0.11069 4:+0.07504 5:+0.12075 6:+0.11240 7:+0.14211
 movable 0 on 0 dates actual vs reassigned NA
+post hoc: allow repeat donors
+63 returns 8 thirds across 5 of 6 groups; 9 dates
+base 0.17527358 switch 0.17722509 surprise 0.17509960 gain +0.00212549
+interaction 2:+0.14341 3:+0.12112 4:+0.04899 5:+0.14277 6:+0.12701 7:+0.15535
+movable 6 on 3 dates actual vs reassigned 0.07482212 0.07344429
 case 21 23 22 24 26 1 keep
 case 32 34 33 35 38 0 third
 case 36 37 34 38 40 1 keep
