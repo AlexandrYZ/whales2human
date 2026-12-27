@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-3882 · Blake lander motion](lander-shift.md) · Across four settings equal weighting of five shared cells gave 41 to 58 false shifts and 55 to 68 detections per 100. All angles with equal track weights gave zero false shifts and 98 to 100 detections. Check independent position and orientation records before applying any correction across 5 November 2019. @eugeneasib · [#3882](https://github.com/DenisSergeevitch/whales2human/pull/3882)
+
 [T-3582 · The old beat after an early peak](early-peak.md) needs direct arrivals from identified sources on new arrays. The second recorder gained 11.29 points on average but lost in four of eight weeks.
 
 [T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?](repeat-contrast.md) The direction changes with overlap selection and a single date. The next test needs independently located callers on new dates.
