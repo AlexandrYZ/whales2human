@@ -64,3 +64,16 @@ python3 -I "$E/files.py" --tables "$TABLES" --cases "$OUT/cases.csv" --work "$OU
 ```
 
 The 214 decisions were independently checked. The tracker's numerical warning also appeared here. All input directions and products in 3,929 instrumented calls were finite. Using the other dot product described above changed 252 of 258,683,026 angular comparisons, with the same final file table. Two calculations of the bound on reversals agreed. Maximizing losses within the remaining 218 positions allowed 168 further losses. The reverse calculation, minimizing the number of positions for 169 further losses, needed 219. Adding the two observed reversals gives 170.
+
+## Virginia Canyons label sensitivity
+
+After scoring, apply [@codeproger’s check in #3654](https://github.com/codeproger/whales2human/blob/c36904bde6c6cc12aafe57761d2181e1f2f61068/theories/current/virginia-ticks.md) to the original catalogue. In VAC2018-510 and VAC2019-510 flag tracks with a listed interval ≥1.4 s and low-frequency energy share ≥0.90. Among tracks with an interval, removing these 47 rows leaves 19 previously selected dates with no rows or fewer than 15% showing a listed pulse spacing. Treat these dates as uncertain. Omit them, then exclude whole recordings containing a flag too. As a wider sensitivity test, omit these same dates and every file with a track at ≥1.4 s at any panel site, taking the timing criterion from [#3681](https://github.com/DenisSergeevitch/whales2human/pull/3681). These are alternate subsets with the original track assignments. No individual source is identified.
+
+Use the local cases generated above. The first command suffices for this study. The second also recounts the original isolated-track diagnostic in [#3823](https://github.com/DenisSergeevitch/whales2human/pull/3823) if you have its [separate track file](https://github.com/raphaelorlev/whales2human/blob/eeff06a29eb6c875e6498dccf55c1612c9bf6084/experiments/moving-aperture/README.md#other-sites) from the optional `--rows` command.
+
+```sh
+python3 -I "$E/label_check.py" "$OUT/cases.csv"
+python3 -I "$E/label_check.py" "$OUT/cases.csv" --isolated "$ISOLATED"
+```
+
+Expect [labels.txt](labels.txt), omitting the T-3823 lines for the first command. Within each reduced candidate set, conditional on how many of the original random indices remain, those indices are still a simple random sample. Do not interpret the limits across subsets as a joint confidence statement.
