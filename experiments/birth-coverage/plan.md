@@ -91,3 +91,13 @@ Replay from root with python3 -I experiments/birth-coverage/check.py DIR
 on the workbook and Explorer HTML, and python3 -I
 experiments/birth-coverage/sound.py DIR for the separate sound check.
 Record the precise commands, version checks, exclusions and divergences.
+
+## 27 December, after the filename calculation
+
+The filename starts differ from the displayed starts by −7.984 to +2.052 s.
+Those two metadata fields need not measure the same time. To check the
+dependence on the reading, repeat the same calculation using the displayed
+start minutes times 60 and keeping the listed durations, then allowing ±3 s
+around each displayed start (half a display step under nearest rounding)
+by expanding both ends by 3 s. For this sensitivity keep the strict onset
+spacing rule throughout. Neither clock is the aligned HDF5 track clock.
