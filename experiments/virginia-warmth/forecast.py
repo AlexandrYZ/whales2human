@@ -9,12 +9,14 @@ forecast.py score            the verdict
 """
 import collections
 import csv
+import gzip
 import pathlib
 import sys
 import urllib.parse
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
 import numpy as np
+from scipy.stats import t as student
 
 import after
 import warmth
@@ -29,8 +31,9 @@ GAP = 3.0, 6.4                      # ms between the two beats
 TWIN, THIRD, BEST = 0.3, 0.15, 0.85  # least likeness of the second beat, greatest of a third one, least share of the best likeness at any other gap
 ROW, PULSES, MOST = 12, 6000, 1500   # least clicks of a row; loud and double pulses looked at in a piece, the loudest first
 FINE = 8                            # steps in a sample of 1/8 ms
-SLOPE, HALF = -0.047, -0.023        # the forecast, from both known recorders with this measure, and half of it: above that it has failed
-WARM, FAR = 11.0, 0.045             # degrees at which the level is given; about as far the levels of the two known recorders lie apart
+SLOPE, STEEP, FLAT, HALF = -0.047, -0.053, -0.040, -0.023     # the forecast, from both known recorders with this measure, the ends of its interval, and about half of it
+WARM, FAR = 11.0, 0.02              # degrees at which the level is given; half of the distance between the levels of the two known recorders
+FACTOR = {m: v for m, v in enumerate(student.ppf(0.975, np.r_[1, 1, np.arange(1, 40)]))}     # for m blocks
 NIGHTS, PIECES = 20, 60             # with fewer there is no verdict
 TRIALS = 1000
 
@@ -105,17 +108,29 @@ def water():
 
 # ---- the test
 
+def slope(y, c, a, night):
+    """Slope and half width of its 95% interval: errors from blocks of 7 nights, Student's factor for their number, the middle one of the 7 nights a block can begin with"""
+    y, c = warmth.rest(y, a), warmth.rest(c, a); b = (y @ c) / (c @ c); half = []
+    for first in range(warmth.BLOCK):
+        _, k = np.unique((night + first) // warmth.BLOCK, return_inverse=True); off = np.bincount(k, c * (y - b * c)); m = len(off); half.append(FACTOR[m] * np.sqrt(m / (m - 1) * (off @ off)) / (c @ c))
+    return b, np.median(half)
+
+
 def judge(s, series):
-    c = np.interp(s["t"], *series); part = lambda first=None: (s["gap"], c, warmth.season(s, first), s["night"]); curve = warmth.slope([part()]); level = tuple(np.median([warmth.slope([part(k)]) for k in range(warmth.LEVEL)], 0))
+    c = np.interp(s["t"], *series); part = lambda first=None: (s["gap"], c, warmth.season(s, first), s["night"]); curve = slope(*part()); level = tuple(np.median([slope(*part(k)) for k in range(warmth.LEVEL)], 0))
     a = warmth.season(s); y = warmth.rest(s["gap"], a); z = warmth.rest(np.c_[warmth.moved(s, *series), c], a); r = y @ z / np.sqrt((y @ y) * (z * z).sum(0)); low = (r[:-1] <= r[-1]).mean()
-    follows = max(b + e for b, e in (curve, level)) < 0 and low < 0.05
-    v = "THE FORECAST HOLDS" if follows and curve[0] <= HALF else "IT FOLLOWS, BUT LESS THAN FORETOLD" if follows else "THE FORECAST FAILS" if curve[0] - curve[1] > HALF else "UNCLEAR"
+    b, e = curve
+    if max(b + e, sum(level)) < 0 and low < 0.05: v = "IT FOLLOWS, MORE THAN FORETOLD" if b + e < STEEP else "THE FORECAST HOLDS" if b <= HALF and b - e <= FLAT else "IT FOLLOWS, BUT LESS THAN FORETOLD"
+    else: v = "THE FORECAST FAILS" if b - e > FLAT else "UNCLEAR"
     return curve, level, low, len(r) - 1, v
 
 
 def line(s, series):
     """How far the nights lie from the two fixed forecasts: mean error of the line, and mean square errors of the line and of one gap for all"""
     a, b = forecast(); c = np.interp(s["t"], *series); k = np.unique(s["night"]); e, f = (np.array([v[s["night"] == n].mean() for n in k]) for v in (s["gap"] - a - SLOPE * (c - WARM), s["gap"] - b)); return e.mean(), (e**2).mean(), (f**2).mean(), len(k)
+
+
+def new_nights(): return sorted(r["recording"] for r in csv.DictReader(gzip.open(HERE.parent / "virginia-summer/recordings.csv.gz", "rt")) if (r["set"], r["recorder"]) == ("night", NEW))
 
 
 def noise():
@@ -129,20 +144,39 @@ def noise():
     return np.sqrt(max(total - night, 0)), np.sqrt(night), keep
 
 
+def nights(rng, s, night, keep):
+    """One made-up offset for every night, part of it kept on the next one"""
+    u = [rng.normal(0, night)]
+    for _ in range(int(s["night"].max())): u.append(keep * u[-1] + rng.normal(0, night * np.sqrt(1 - keep**2)))
+    return np.array(u)[s["night"].astype(int)]
+
+
 def power():
-    import gzip
-    rec = [r["recording"] for r in csv.DictReader(gzip.open(HERE.parent / "virginia-summer/recordings.csv.gz", "rt")) if (r["set"], r["recorder"]) == ("night", NEW)]; s = at(sorted(rec)); series = summer_water(); c = np.interp(s["t"], *series); one, night, keep = noise(); rng = np.random.default_rng(4)
+    rec = new_nights(); s = at(rec); series = summer_water(); c = np.interp(s["t"], *series); one, night, keep = noise(); rng = np.random.default_rng(4)
     print(f"{len(rec)} pieces on {len(set(s['night']))} nights, temperature 5/50/95% {'/'.join(f'{v:.1f}' for v in np.percentile(c, (5, 50, 95)))}, spread left after season and hour {warmth.rest(c, warmth.season(s)).std():.2f}\nscatter of the known gaps: {100 * one:.1f}% inside a night, {100 * night:.1f}% from night to night, {keep:.2f} of it left on the next one or two nights")
     for times in (1, 1.5):
-        for share in (0.05, 0.2, 0.6):
+        for share in (0.05, 0.37):
             print(f"\nscatter x {times}, a row in {share:.0%} of the pieces, {TRIALS} trials")
-            for b in (0, -0.01, HALF, -0.035, SLOPE):
-                got = collections.Counter(); found = []
+            for b in (0, -0.01, HALF, -0.035, -0.042, SLOPE, -0.06):
+                got = collections.Counter(); found = []; inside = 0
                 for _ in range(TRIALS):
-                    k = np.sort(rng.choice(len(rec), int(share * len(rec)), replace=False)); u = [rng.normal(0, night)]
-                    for _ in range(int(s["night"].max())): u.append(keep * u[-1] + rng.normal(0, night * np.sqrt(1 - keep**2)))
-                    now = {n: v[k] for n, v in s.items() if n in ("t", "night", "hour")}; now["gap"] = b * c[k] + times * (np.array(u)[s["night"][k].astype(int)] + rng.normal(0, one, len(k))); j = judge(now, series); got[j[-1]] += 1; found.append(j[0][0])
-                print(f"  true {100 * b:+.1f}% per degree: found {100 * np.mean(found):+.1f} +- {100 * np.std(found):.1f} | " + ", ".join(f"{n} {v / TRIALS:.0%}" for n, v in got.most_common()), flush=True)
+                    k = np.sort(rng.choice(len(rec), int(share * len(rec)), replace=False)); u = nights(rng, s, night, keep)
+                    now = {n: v[k] for n, v in s.items() if n in ("t", "night", "hour")}; now["gap"] = b * c[k] + times * (u[k] + rng.normal(0, one, len(k))); j = judge(now, series); got[j[-1]] += 1; found.append(j[0][0]); inside += abs(j[0][0] - b) <= j[0][1]
+                print(f"  true {100 * b:+.1f}% per degree: found {100 * np.mean(found):+.1f} +- {100 * np.std(found):.1f}, true value inside the interval {inside / TRIALS:.0%} | " + ", ".join(f"{n} {v / TRIALS:.0%}" for n, v in got.most_common()), flush=True)
+    power_level()
+
+
+def power_level():
+    s = at(sorted(new_nights())); c = np.interp(s["t"], *summer_water()); one, night, keep = noise(); rng = np.random.default_rng(5); print(f"\nthe level, a row in 37% of the pieces, {TRIALS} trials: how often it holds")
+    for times in (1, 1.5):
+        for b in (SLOPE, 0):
+            told = []
+            for off in (0, 0.01, 0.02, 0.03, 0.04):
+                hit = 0
+                for _ in range(TRIALS):
+                    k = np.sort(rng.choice(len(c), int(0.37 * len(c)), replace=False)); e = off + (b - SLOPE) * (c - c.mean())[k] + times * (nights(rng, s, night, keep)[k] + rng.normal(0, one, len(k))); n = s["night"][k]; hit += abs(np.mean([e[n == i].mean() for i in np.unique(n)])) <= FAR
+                told.append(f"{100 * off:.0f}% off {hit / TRIALS:.0%}")
+            print(f"  scatter x {times}, true change {100 * b:+.1f}% per degree: " + ", ".join(told))
 
 
 def hear(folder): print(len(measure(sorted(pathlib.Path(folder).glob(f"{NEW}.*.flac")), OUT / "new-pieces.csv")), "pieces measured, no gap shown")
@@ -152,8 +186,8 @@ def score():
     s, series = table(OUT / "new-pieces.csv", NEW, ("07", "09")), summer_water(); print(f"{NEW}: {len(s['t'])} pieces with a row on {len(set(s['night']))} nights")
     if len(set(s["night"])) < NIGHTS or len(s["t"]) < PIECES: return print(f"NO VERDICT, fewer than {NIGHTS} nights or {PIECES} pieces with a row")
     curve, level, low, m, v = judge(s, series); mean, with_, without, nights = line(s, series); c = np.interp(s["t"], *series)
-    print(f"temperature 5/50/95% {'/'.join(f'{x:.1f}' for x in np.percentile(c, (5, 50, 95)))}, spread left after season and hour {warmth.rest(c, warmth.season(s)).std():.2f}\nslope: {after.text(*curve)}\n  a level for every {warmth.LEVEL} nights: {after.text(*level)}\n  as low on {low:.1%} of {m} wrong dates\nBY THE PLAN: {v}")
-    print(f"level: the nights lie {100 * mean:+.1f}% from the line. {'THE LEVEL HOLDS' if abs(mean) <= FAR and with_ < without else 'THE LEVEL DOES NOT HOLD'}\n  error of a night, root of the mean square: {100 * np.sqrt(with_):.1f}% with the temperature, {100 * np.sqrt(without):.1f}% with one gap for all, {nights} nights")
+    print(f"temperature 5/50/95% {'/'.join(f'{x:.1f}' for x in np.percentile(c, (5, 50, 95)))}, spread left after season and hour {warmth.rest(c, warmth.season(s)).std():.2f}\nslope: {after.text(*curve)}\n  a level for every {warmth.LEVEL} nights: {after.text(*level)}\n  as low on {low:.1%} of {m} wrong dates\nBY THE PLAN: {v}. {100 * SLOPE:.1f}% lies " + ("inside" if abs(curve[0] - SLOPE) <= curve[1] else "outside") + " the interval")
+    print(f"level: the nights lie {100 * mean:+.1f}% from the line. {'THE LEVEL HOLDS' if abs(mean) <= FAR else 'THE LEVEL DOES NOT HOLD'}\n  told beside it, error of a night, root of the mean square: {100 * np.sqrt(with_):.1f}% with the temperature, {100 * np.sqrt(without):.1f}% with one gap for all, {nights} nights")
 
 
 if __name__ == "__main__":
