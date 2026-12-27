@@ -52,7 +52,7 @@ def cases(kind, names, plant=None):
             nxt, last = F.window(V[0], 1, 2), F.window(V[0], -2, -1)
         day = np.array([s + r.split(".")[1][:8] for s, r in zip(site, rec)])
         P = {m: np.concatenate([past(v, m) for v in V], 1) for m in range(1, 28)}
-        rng = np.random.default_rng(2)
+        rng, again = np.random.default_rng(2), np.random.default_rng(12)
         for s in np.unique(site):
             S = np.flatnonzero(site == s)
             for i in S:
@@ -62,8 +62,8 @@ def cases(kind, names, plant=None):
                 other = np.unique(rec[S[abs(hour[S] - hour[i]) >= 72]])
                 strange = S[rec[S] == rng.choice(other)] if len(other) else here[:0]
                 back = hour[i] - hour[S]
-                before = np.unique(rec[S[(back >= F.HOUR[0]) & (back <= F.HOUR[1])]])
-                earlier = S[rec[S] == rng.choice(before)] if len(before) else here[:0]
+                before = F.draw(rng, again, back, lambda k: np.unique(rec[S[k]]))
+                earlier = S[rec[S] == before]
                 for m in range(1, 28):
                     if not (np.isfinite(nxt[i, m]) and np.isfinite(last[i, m])):
                         continue

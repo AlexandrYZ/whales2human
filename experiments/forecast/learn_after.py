@@ -27,7 +27,7 @@ def pairs(name, pick):
     out = []
     for i in np.flatnonzero(np.isfinite(whole)):
         S = np.flatnonzero((site == site[i]) & np.isfinite(whole) & (hour < hour[i]))
-        S = S[(hour[i] - hour[S] >= F.HOUR[0]) & (hour[i] - hour[S] <= F.HOUR[1])]
+        S = S[F.earlier(hour[i] - hour[S])]
         S = S[pick(name, rec, mid, i, S)] if len(S) else S
         if not len(S):
             continue

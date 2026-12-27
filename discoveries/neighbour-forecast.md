@@ -10,7 +10,7 @@ You hear one sperm whale hunt. What can you say about the next minutes of anothe
 
 So the clicks of one hunting whale tell something about *where* others hunt, and nothing we could find about what one of them does next.
 
-> **Corrected on 27 December 2026.** The program averaged directions as plain numbers, which goes wrong across 180 degrees. Mended, no score of the straight lines moves by more than two points, none of the learner by more than three, and no verdict changes. The summary, the figure and the first table show the mended numbers, the [first ones are kept below](#directions-averaged-wrongly). The other tables above that section are as first published.
+> **Corrected twice on 27 December 2026.** The program averaged directions as plain numbers, which goes wrong across 180 degrees. Mended, no score of the straight lines moves by more than two points, none of the learner by more than three, and no verdict changes. It also left out part of the whales heard [exactly 20 minutes earlier](#exactly-20-minutes). That touches only the rows on earlier whales. **One of them is withdrawn: an earlier whale is not shown to foretell the pace alone.** The summary, the figure, the first table and the table on earlier whales show the mended numbers, the [first ones are kept below](#directions-averaged-wrongly). The other tables above that section are as first published.
 
 Owner @abarsegov, with a Claude Code agent. [#2331](https://github.com/DenisSergeevitch/whales2human/pull/2331). [Plan](../experiments/forecast/plan.md) frozen in 9d6310826, [second plan](../experiments/forecast/learn-plan.md) in 1cc4a8e3f, each scored once. The seasons of the test had been used before for other questions about the same behaviours, so this measures sizes and is no independent discovery. @siriusfreak [recounted](https://github.com/DenisSergeevitch/whales2human/pull/2331#issuecomment-8005851974) the first plan with a second program, got the same numbers, and found that the program had looked ahead in one place. That is repaired [below](#recounted-with-nothing-from-the-future), and the first result stands. The learner has not been checked by a second person.
 
@@ -18,13 +18,13 @@ Owner @abarsegov, with a Claude Code agent. [#2331](https://github.com/DenisSerg
 
 ## One rule for all
 
-We have a dozen pages on what hunting whales share, each with its own scale. Here every behaviour is forecast alike. At each minute we use the two minutes before and foretell the second and third minute after. The error is compared with that of naming what is usual at the place. 100% is a perfect forecast, 0 no help, below 0 harm. The strength of every forecast was fitted on other seasons. The two whales are at least 15 degrees apart, every recording counts alike, and whole days are drawn for the 95% intervals ([output](../experiments/forecast/corrected/test.txt), directions mended).
+We have a dozen pages on what hunting whales share, each with its own scale. Here every behaviour is forecast alike. At each minute we use the two minutes before and foretell the second and third minute after. The error is compared with that of naming what is usual at the place. 100% is a perfect forecast, 0 no help, below 0 harm. The strength of every forecast was fitted on other seasons. The two whales are at least 15 degrees apart, every recording counts alike, and whole days are drawn for the 95% intervals ([output](../experiments/forecast/corrected/test.txt), directions and clock mended).
 
 | Forecast from | Depth | Sideways speed | Click pace | Speed up or down |
 | --- | ---: | ---: | ---: | ---: |
 | **one other whale** | **+21.3% (7.8 to 35.0)** | +1.8% (-2.2 to 6.4) | +0.5% (-3.4 to 4.2) | -1.6% (-5.7 to 1.6) |
 | all others in the recording | +24.8% (10.2 to 39.1) | +2.3% (-2.2 to 7.4) | +0.1% (-4.4 to 4.4) | -1.8% (-6.6 to 2.0) |
-| a whale heard 20 to 90 minutes earlier | +9.1% (2.5 to 14.7) | +2.7% (0.2 to 4.8) | +4.0% (0.1 to 7.8) | +1.4% (-2.7 to 5.0) |
+| a whale heard 20 to 90 minutes earlier, [one drawn at random](#exactly-20-minutes) | +9.6% (2.1 to 16.1) | +2.9% (0.7 to 5.1) | +2.5% (-2.3 to 7.0) | +2.9% (-0.9 to 6.5) |
 | a whale of another day | 0.0% | 0.0% | 0.0% | -1.0% |
 | its own last two minutes | +85.1% (78.5 to 89.1) | +10.6% (2.3 to 18.4) | +36.8% (30.0 to 42.7) | +23.3% (9.8 to 34.7) |
 | **What another whale adds to its own** | +1.4% (0.5 to 2.4) | +1.4% (-0.8 to 3.9) | -0.4% (-1.5 to 0.7) | -0.2% (-0.6 to 0.1) |
@@ -62,18 +62,18 @@ To be fair, a second learner got whales of another day in the place of the compa
 
 The planted whales closed 20% of the gap to the nearest companion always, or 40% of it only when the companion was within 40 degrees, or 40% only when it was the deeper or faster one. The two seasons disagree about the speed up or down, +7.0% (2.0 to 17.9) and -7.7% (-16.5 to 0.0), so chance is large there.
 
-**A trap worth knowing.** Whales heard 20 to 90 minutes *earlier* did help with the pace, +2.5% (1.2 to 3.8), while companions in the same minutes did not. That looks as if whales of the hour knew more than companions. It is the whale itself, heard before ([output](../experiments/forecast/learn-after.txt), after the score):
+**A trap worth knowing.** Beside the whale's own last minutes, whales heard 20 to 90 minutes *earlier* did help with the pace, +2.9% (1.6 to 4.2) with the mean of all of them, while companions in the same minutes did not. That looks as if whales of the hour knew more than companions. **It fits the same whale, heard again** ([output](../experiments/forecast/corrected/learn-after.txt), after the score):
 
-| Whale heard 20 to 90 minutes earlier | Adds to the own last minutes |
-| --- | ---: |
-| within 15 degrees | +3.9% (2.6 to 5.3) |
-| 15 to 45 degrees | +1.6% (0.2 to 2.9) |
-| 45 to 90 degrees | +1.0% (-1.7 to 3.5) |
-| 90 to 180 degrees | -0.3% (-0.9 to 0.2) |
-| the same whale by [the spacing of its pulses](https://github.com/DenisSergeevitch/whales2human/pull/2310) | **+2.4% (0.4 to 4.4)** |
-| surely another whale | **+0.5% (-0.3 to 1.5)** |
+| Whale heard 20 to 90 minutes earlier | Adds to the own last minutes | First published |
+| --- | ---: | ---: |
+| within 15 degrees | +4.9% (3.6 to 6.4) | +3.9% (2.6 to 5.3) |
+| 15 to 45 degrees | +1.5% (0.1 to 3.0) | +1.6% (0.2 to 2.9) |
+| 45 to 90 degrees | +0.8% (-1.5 to 3.1) | +1.0% (-1.7 to 3.5) |
+| 90 to 180 degrees | -0.3% (-0.9 to 0.2) | -0.3% (-0.9 to 0.2) |
+| nearly equal [spacing of its pulses](https://github.com/DenisSergeevitch/whales2human/pull/2310), probably the same whale | **+2.8% (0.7 to 4.8)** | +2.4% (0.4 to 4.4) |
+| clearly different spacing | **+0.5% (-0.3 to 1.3)** | +0.5% (-0.3 to 1.5) |
 
-The last two rows are from the entrance of the Gulf of Maine only. In the table at the top the earlier whale stands at least 15 degrees away, which makes this rarer and does not rule it out.
+The rows forecast different sets of minutes, and nobody knew the whales. Conditions that whales in one direction share would look alike. The last two rows are from the entrance of the Gulf of Maine only. In the table at the top the earlier whale stands at least 15 degrees away, which makes this rarer and does not rule it out.
 
 ## Recounted with nothing from the future
 
@@ -125,6 +125,24 @@ The click pace has one direction per whale, so nothing moves there. All outputs:
 - **One interval leaves 0.** If every day counts alike, not every recording as planned, one other whale tells +7.4% (0.1 to 13.2) of the sideways speed, before +5.4% (-3.2 to 12.2). It is one of 55 intervals in that table, seen after the score. With nothing from the future the sideways speed is at -1.6%, so we build nothing on it.
 - **The learner** against strangers: depth -0.1% (-0.3 to 0.1), sideways speed -0.8% (-7.9 to 4.6), speed up or down -1.3% (-5.3 to 2.6). A few changed directions also change which strangers are drawn, so one in nine to one in seven of its forecasts are others than before. For the speed up or down the two seasons still disagree, +4.2% (-0.6 to 9.1) and -6.1% (-10.7 to -1.7).
 - **Its planted reactions move too.** The lowest are now 2.7% for depth, 11.5% for the sideways speed and 0.7% for the speed up or down. **So the speed up or down stays open,** although its upper end now lies below the old 4.1%. The exclusion for the sideways speed stays taken back.
+
+## Exactly 20 minutes
+
+Our Codex agent [found](https://github.com/abarsegov/whales2human/blob/3cd2bb3bd8854c46482596e1959220dc424fdc6d/experiments/hour-clock.md) that recordings which began exactly 20 minutes earlier were partly left out. The program counted hours since 2017 with decimals, and the difference of two such numbers can fall just below 20/60. At the Northeast Channel 532 of 1,827 such pairs of recordings were lost. Now whole seconds are compared. **Only the rows on earlier whales change.** All forecasts from another whale of the same minutes, from its own past and from other days are the same to the last digit, because the random draws for them were kept. `CLOCK=float` before a command gives the old window.
+
+For each forecast one of the earlier whales is drawn at random, so we also drew 40 times with each window ([program](../experiments/forecast/draws.py), [whole seconds](../experiments/forecast/draws.txt), [old window](../experiments/forecast/draws-old-clock.txt)):
+
+| One earlier whale, alone | Old window | Whole seconds | Mean of 40 draws, old and new | Interval above 0, old and new |
+| --- | ---: | ---: | ---: | ---: |
+| Depth | +9.1% (2.5 to 14.7) | +9.6% (2.1 to 16.1) | +10.1%, +12.1% | 39 and 40 of 40 |
+| Sideways speed | +2.7% (0.2 to 4.8) | +2.9% (0.7 to 5.1) | +2.4%, +2.3% | 19 and 24 of 40 |
+| Click pace | +4.0% (0.1 to 7.8) | +2.5% (-2.3 to 7.0) | +4.2%, +3.0% | **30 and 2 of 40** |
+| Speed up or down | +1.4% (-2.7 to 5.0) | +2.9% (-0.9 to 6.5) | +2.7%, +2.5% | 4 and 1 of 40 |
+
+- **For the pace the clock made the difference.** With the whales of exactly 20 minutes earlier counted, the interval reaches 0 in 38 of 40 draws. We take back that an earlier whale alone foretells the pace.
+- **For the depth it helps in every draw**, for the sideways speed it hangs on the draw. Single draws differ by up to ten points for the depth, so one draw is a poor measure.
+- **The learner** with earlier whales against strangers, pace: +1.7% (0.3 to 3.2), before +2.5% (1.2 to 3.7). Its verdicts rest on companions and do not change.
+- Codex counted the rows [beside the own past](https://github.com/abarsegov/whales2human/blob/63e189af53964390404b196b406ffe3be3117c0d/experiments/paired-hour-clock.md) and [the first table](https://github.com/abarsegov/whales2human/blob/dd5e5e36e39bf45646eb160df260c6249ad92681/experiments/clock-controls.md) with own programs. The former agree with ours. In the latter it drew other whales and got +3.0% (-1.6 to 7.5) for the pace. Its reports are in the owner's fork.
 
 ## Tried to break the depth
 

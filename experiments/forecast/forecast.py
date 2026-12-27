@@ -7,7 +7,8 @@
 Forecast at minute m of a recording from minutes m-2 and m-1, of minutes m+1 and m+2. Skill is the share of the squared error that goes when the
 forecast is made, against naming what is usual at the place: 1 is a perfect forecast, 0 no help, below 0 harm.
 
-Corrected on 27 December 2026: bearings on both sides of 180 degrees were averaged as plain numbers. The outputs as first published are made with ANGLES=plain."""
+Corrected on 27 December 2026. Bearings on both sides of 180 degrees were averaged as plain numbers. And whales heard exactly 20 minutes earlier were left out in part, because
+hours were compared as rounded numbers. The outputs as first published are made with ANGLES=plain CLOCK=float."""
 import csv
 import gzip
 import os
@@ -26,6 +27,7 @@ WHO = ("another whale", "all the others", "its own", "its own and another's", "a
 BOTH = WHO[3]
 REPS = 4000
 PLAIN = os.environ.get("ANGLES") == "plain"
+ROUGH = os.environ.get("CLOCK") == "float"
 
 
 def turn(x):
@@ -49,6 +51,21 @@ def unroll(b):
 def stamp(names):
     t = np.array([f"{s[:4]}-{s[4:6]}-{s[6:8]}T{s[9:11]}:{s[11:13]}:{s[13:15]}" for s in (n.split(".")[1] for n in names)], "datetime64[s]")
     return (t - np.datetime64("2017-01-01")) / np.timedelta64(1, "h")
+
+
+def earlier(back, rough=ROUGH):
+    """is a recording that began back hours before in the window HOUR? In whole seconds, both ends counted"""
+    if rough:
+        return (back >= HOUR[0]) & (back <= HOUR[1])
+    back = np.rint(np.asarray(back) * 3600)
+    return (back >= round(HOUR[0] * 3600)) & (back <= round(HOUR[1] * 3600))
+
+
+def draw(rng, again, back, choices):
+    """one of the choices (a function of the window). Where the exact clock changes the window, a second row of random numbers draws from the right one, so all other draws stay as published"""
+    a, b = choices(earlier(back, True)), choices(earlier(back))
+    x = rng.choice(a) if len(a) else -1
+    return x if np.array_equal(a, b) else again.choice(b) if len(b) else -1
 
 
 def table(kind, name):
@@ -115,7 +132,7 @@ def cases(kind, names):
             bp, bn, whole = window(b, -2, -1), window(b, 1, 2), np.nanmean(v, 1)
             mid = np.nanmedian(b, 1)
         day = np.array([s + r.split(".")[1][:8] for s, r in zip(site, rec)])
-        rng = np.random.default_rng(1)
+        rng, again = np.random.default_rng(1), np.random.default_rng(11)
         for s in np.unique(site):
             S = np.flatnonzero((site == s) & np.isfinite(whole))
             for i in S:
@@ -124,14 +141,14 @@ def cases(kind, names):
                 if not len(here) or not len(M):
                     continue
                 back = hour[i] - hour[S]
-                old = S[(back >= HOUR[0]) & (back <= HOUR[1]) & (abs(turn(mid[S] - mid[i])) >= APART)]
+                away = abs(turn(mid[S] - mid[i])) >= APART
                 far = S[abs(back) >= 72]
                 for m in M:
                     J = here[np.isfinite(past[here, m])]
                     if not len(J):
                         continue
                     see = (lambda x, a: x * np.cos(np.radians(a - bn[i, m]))) if kind == "side" else (lambda x, a: x)
-                    h = rng.choice(old) if len(old) else -1
+                    h = draw(rng, again, back, lambda k: S[k & away])
                     f = rng.choice(far) if len(far) else -1
                     group = np.mean([see(past[j, m], bp[j, m]) for j in J])
                     for j in J:
