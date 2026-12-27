@@ -57,6 +57,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3359 · Shared hunting clicks and strokes](caller-controls.md) has nine close comparisons, even with flexible timing. New pairs need verified arrivals and stroke times during comparable searches.
 
+[T02 · Which shared clicks were visible before a return?](return-screen.md) All 47 lost warnings depended on the returning coda. Test source assignment with synchronized receivers before B starts.
+
 [T-2862 · Shared starts and incomplete coverage](shared-start-bounds.md) checks the limits of the click catalogue. Synchronized audio on both occupied tags through the descent is needed to tell which whale started.
 
 [T-3222 · One forecast per preceding FORK start](cycle-gap.md) found a drop in pooled next turns. Delaying the forecast did not help. Independent trios in several exchanges per day could separate timing from competition.
