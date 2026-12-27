@@ -6,7 +6,6 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import date, timedelta
 from decimal import Decimal
-from itertools import pairwise, product
 from pathlib import Path
 
 import numpy as np
@@ -88,11 +87,11 @@ def load(source):
         flow[why] += 1
         calls[day, tag].append(Call(i, start, end, g[:4], why))
     print("All rows", len(table), "focal", len(focal), "flow", dict(flow))
-    return bounds, calls, others
+    return calls, others
 
 
 def runs(source):
-    bounds, calls, others = load(source)
+    calls, others = load(source)
     chains = defaultdict(list)
     outcomes = Counter()
     for (day, tag), series in sorted(calls.items()):
@@ -165,7 +164,7 @@ def scores(chains, mode="primary"):
               (t+.5, l-gain, 100*gain/l if l else np.nan))
     if mode != "primary":
         return
-    print("W T L", [sum(f(x) for x, *_ in examples) for f in
+    print("W T L", [sum(int(f(x)) for x, *_ in examples) for f in
                      [lambda x: x > EPS, lambda x: abs(x) <= EPS, lambda x: x < -EPS]])
     for name, (gain, day, ids) in [("best", max(examples)), ("worst", min(examples))]:
         print(name, "%.8f" % gain, day, ids)
@@ -176,7 +175,7 @@ def scores(chains, mode="primary"):
               (100*(D/4-q/16)/l, 100*t*(D-t*q)/l))
 
 
-def shapes(gaps):
+def shapes(gaps, pace=False):
     choices = [np.array(gaps)]
     for i in range(3):
         for shift in [-2_000_000, 2_000_000]:
@@ -184,14 +183,20 @@ def shapes(gaps):
             g[i] += shift
             g[i+1] -= shift
             choices.append(g)
-    return np.log(np.array(choices) / SEC) @ BASIS.T
+    z = np.log(np.array(choices) / SEC)
+    return z.mean(axis=1, keepdims=True) if pace else z @ BASIS.T
 
 
-def objective(a, b, c):
-    """One [criterion, A choice, B choice, C choice] table per triple."""
+def coefficients(a, b, c):
+    """Errors indexed by A choice, B choice and C choice."""
     a, b, c = a[:, None, None], b[None, :, None], c[None, None, :]
     e, d = c-(a+b)/2, b-a
     L, D, Q = ((u*v).sum(axis=-1) for u, v in [(e,e), (2*e,d), (d,d)])
+    return L, D, Q
+
+
+def objective(a, b, c):
+    L, D, Q = coefficients(a, b, c)
     t = GRID[:, None, None, None]
     cost = np.concatenate([t*(D-t*Q)-.05*L, D[None], -D[None]])
     return cost, Q.max()
