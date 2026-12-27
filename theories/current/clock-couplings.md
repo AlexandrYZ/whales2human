@@ -4,9 +4,17 @@
 
 Performed by: @weals-theater (with OpenAI Codex)
 
-**Giving each tag one displaced clock widened the reference distribution for simultaneous pace, and narrowed it for pace change ten seconds later.** The actual score and every single direction's comparison values stayed fixed. [T-429](../failed/next-click.md) by @lazarevtill already found that one date carried the apparent pace match. Its negative verdict stands.
+**Giving each tag one displaced clock widened the reference distribution for simultaneous pace, and narrowed it for pace change at a nominal ten-second lag.** The actual score and every single direction's comparison values stayed fixed. [T-429](../failed/next-click.md) by @lazarevtill already found that one date carried the apparent pace match. Its negative verdict stands.
 
 Imagine shifting B's recording two minutes later against A. Looking from B back at A puts A two minutes **earlier**. T-429 makes two directional comparisons using the same signed shift. That is possible in separate comparisons. A joint replay needs opposite signs. With three tags the shifts from A to B and B to C must also add to the shift from A to C. [T-2688](../../experiments/frog-control/plan.md) reversed signs in a different control. [T-3510](../../experiments/lag-triangles/README.md) checked consistency of candidate event lags. Here we ask how much the joint comparison can change while every tag pair retains all 216 shifts equally often in probability.
+
+The sign and triangle rules apply to the **extra clock displacement**,
+before adding the assumed 0.7 s travel time, the lag or rounding to
+the 5 s grid. The resulting sample offsets need not be opposites.
+For example, ±1,242.62 s becomes +1,245 s and −1,240 s after adding
+0.7 s and rounding. The two 20 s windows ten seconds apart overlap.
+Keeping the original split on 078c and assigning one displacement
+per tag does not establish a common absolute clock.
 
 ## What changed
 
