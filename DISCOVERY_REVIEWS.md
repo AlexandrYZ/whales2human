@@ -96,6 +96,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-25 in [#2900](https://github.com/DenisSergeevitch/whales2human/pull/2900). No discovery changed and the progress bar is unchanged. Added the failed prediction [A second quiet after sunset](theories/failed/dusk.md): over shallower water of the Gulf sperm whales are heard as often in the half hour after sunset as before it.*
 
+2026-12-26 · @weals-theater · [#3437](https://github.com/DenisSergeevitch/whales2human/pull/3437) · No discovery changed. [Speed limits with free matching](theories/current/clock-free-ray.md). Timing tolerance and either of two series change a one-day exclusion. Reflections remain possible.
+
 2026-12-26 · @weals-theater · [#3435](https://github.com/DenisSergeevitch/whales2human/pull/3435) · No discovery changed. [A shared time map](theories/current/common-tag-clock.md) permits close receivers on one reused date. The timing and range assumptions leave source and listener roles open.
 
 *Reviewed 2026-12-25 in [#2906](https://github.com/DenisSergeevitch/whales2human/pull/2906). No discovery changed and the progress bar is unchanged. Added the failed prediction [Before a gale](theories/failed/before-gale.md): the planned vote over two records of the Gulf does not show fewer sperm whales in the three days before a gale. The two records disagree and the cause is open.*
@@ -2866,6 +2868,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 *Reviewed 2026-12-23 in [#1802](https://github.com/DenisSergeevitch/whales2human/pull/1802). No discovery changed. [T-1802](theories/failed/id-tailgate.md) Rejection changed with the calibration animals and failed on later absences.*
 
 *Reviewed 2026-12-23 in [#2167](https://github.com/DenisSergeevitch/whales2human/pull/2167). No discovery changed. [T-2167](theories/failed/id-partitionrisk.md) Remote missed both the error and false split limits.*
+
+*Reviewed 2026-12-26 in [#3436](https://github.com/DenisSergeevitch/whales2human/pull/3436). Clean replay of #2316. No discovery changed. [T-2316](theories/failed/id-guardcost.md) Extra review helped on all panels without a quota. Only Remote passed with a tenth of seconds reviewed. No source identification.*
 
 2026-12-26 · @alitsvin · [#3428](https://github.com/DenisSergeevitch/whales2human/pull/3428) · No discovery changed. [T-2190](theories/current/id-intruder.md) and [T-2192](theories/failed/id-outsidemark.md) replace the replays from #2190 and #2192 without exporting worksheet times. A spectral match verified two of 23 correct singleton proposals. This does not identify a caller.
 
