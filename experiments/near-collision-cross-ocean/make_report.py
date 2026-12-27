@@ -2,7 +2,8 @@
 """Programmatically generate theories/current/near-collision-cross-ocean.md from results.json.
 
 Standard library only. All numerical claims in the report are formatted directly
-from results.json to prevent transcription errors.
+from results.json to prevent transcription errors. The correction of 27 December
+2026 also reads recount-by-year.json, which stands beside results.json.
 """
 from __future__ import annotations
 
@@ -56,7 +57,14 @@ def fmt_profile_row(label: str, p: dict[str, Any], thresholds: list[str]) -> str
     return f"| {label} | {p['eligible_pairs']:,} | " + " | ".join(cells) + " |"
 
 
-def render(data: dict[str, Any]) -> str:
+def fmt_recount_row(label: str, d: dict[str, Any]) -> str:
+    return (
+        f"| {label} | {d['near_pairs']:,} / {d['eligible_pairs']:,} | {d['exact_null_mean'] * d['eligible_pairs']:.1f} | "
+        f"{pp(d['excess_pp'])} | `{d['p_one_sided']:.3f}` | [{d['min_lodo_excess_pp']:+.3f}, {d['max_lodo_excess_pp']:+.3f}] |"
+    )
+
+
+def render(data: dict[str, Any], rc: dict[str, Any]) -> str:
     inp = data["inputs"]
     sp = data["specs"]
     ma = data["matched_audits"]
@@ -113,18 +121,57 @@ def render(data: dict[str, Any]) -> str:
     lines = [
         "# Cross-ocean replication and place/unit/contamination audit of same-date near-collisions (T-2020)",
         "",
-        "NEW · @lebedevilya with Antigravity · 2026-12-25 (post-hoc duplicate & distance-profile audit added after scoring, 2026-12-26)",
+        "NEW · @lebedevilya with Antigravity · 2026-12-25 (post-hoc duplicate & distance-profile audit added after scoring, 2026-12-26; [corrected 2026-12-27](#correction-27-december-2026))",
         "",
         f"**Verdict:** `{vs['verdict']}` under the frozen rule ({vs['replicated_count']}/3 corpora replicate at `BASE`: "
         f"`S782M` = {vs['base_replications']['S782M']}, `S01` = {vs['base_replications']['S01']}, "
         f"`S03` = {vs['base_replications']['S03']}), **but post-hoc duplicate auditing shows the `p <= 0.01` residual "
-        f"under finest conditioning stands on `S01` (2005–2012) alone:** once the {inv['exact_duplicate_rows']} exact-duplicate "
+        f"under finest conditioning stands on `S01` alone, in its years 2005–2012 and again in 2014–2016:** once the {inv['exact_duplicate_rows']} exact-duplicate "
         f"Balearic rows in `S782M` count once (`equal_rows_once`, added after scoring), `S782M_PLUS_LOC_UNIT` drops to "
         f"{pp(d7_lu_eq['excess_pp'])} (`p = {d7_lu_eq['p_one_sided']:.3f} > 0.01`, and {pp(d7_lu_025['excess_pp'])}, "
         f"`p = {d7_lu_025['p_one_sided']:.3f}` at `<= 0.25 ms` dedup), leaving **no robust `S782M` residual at `p <= 0.01`**; "
         f"meanwhile `S01_PLUS_UNIT_IDN` remains significant under both exact-row ({pp(d1_ui_eq['excess_pp'])}, "
         f"`p = {d1_ui_eq['p_one_sided']:.3f}`) and `<= 0.25 ms` ({pp(d1_ui_025['excess_pp'])}, "
         f"`p = {d1_ui_025['p_one_sided']:.3f}`) deduplication.",
+        "",
+        "## Correction, 27 December 2026",
+        "",
+        "- **Wrong years.** This page called the rows with slash dates \"2005–2012\" and said that the dates of 2014–2016 have hyphens. "
+        "But 1,713 rows of 2015 and 154 of 2016 have slashes too, on five days, four of which are written both ways "
+        "([T-2793](../../experiments/one-day-two-names/README.md)). So the primary `S01` numbers, and all that say \"slash dates\" below, mix the two periods. "
+        "They stay as frozen. A note inside `results.json` keeps the old label.",
+        "- **Withdrawn: the all-dates reading is \"unchanged and even stronger\".** @alitsvin showed in [T-3187](id-coincide.md) "
+        "([#3187](https://github.com/DenisSergeevitch/whales2human/pull/3187)) that 312 of its 492 `BASE` hits are one coda heard on two tags, by the "
+        "[list](../../tools/coda-pairs.md) of @lemonleks ([#3074](https://github.com/DenisSergeevitch/whales2human/pull/3074)). "
+        f"With one row per coda {pp(ph_b['excess_pp'])} becomes {pp(rc['all_one_row']['BASE']['excess_pp'])}.",
+        "- **Changed: the `p <= 0.01` residual \"stands on `S01` (2005–2012) alone\".** It does stand in these years. "
+        "With one row per coda it also stands in 2014–2016. The other two tables have none once equal rows count once, as before.",
+        "",
+        "Recount, added after scoring. [Rules](../../experiments/near-collision-cross-ocean/recount-by-year.md) written before it ran, "
+        "with the results of T-3183 and T-3187 known:",
+        "",
+        "| `S01` sample | Near / eligible pairs | Expected near pairs | Excess | One-sided `p` | Without any one date (pp) |",
+        "| --- | ---: | ---: | ---: | ---: | --- |",
+        *[
+            fmt_recount_row(f"{label}, `{spec}`", rc[name][spec])
+            for name, label in (
+                ("slash_one_row", "Slash dates, one row per coda"),
+                ("years_2005_2012", "2005–2012"),
+                ("years_2014_2016_one_row", "2014–2016, one row per coda"),
+            )
+            for spec in ("BASE", "PLUS_UNIT", "PLUS_UNIT_IDN")
+        ],
+        "",
+        "The list has no pair in 2005–2012, because it needs two tags with a clock. So doubles of those years, if there are any, are still in, and the list can miss one in 2014–2016. "
+        "Of the 32 slash rows left out, 28 have their other row under a hyphen date. If these 28 stay, `PLUS_UNIT_IDN` gives "
+        f"{pp(rc['slash_one_row_inside']['PLUS_UNIT_IDN']['excess_pp'])} (`p = {rc['slash_one_row_inside']['PLUS_UNIT_IDN']['p_one_sided']:.3f}`). "
+        "An excess in points depends on how many pairs a sample has, so do not compare the periods by it. "
+        "`IDN` 0 means no name, and such rows count as one group.",
+        "",
+        "**`S782M`.** [T-3340](../../experiments/mediterranean-repeats/README.md) by @sergey-nechaev "
+        "([#3340](https://github.com/DenisSergeevitch/whales2human/pull/3340)) lists 33 codas that stand twice. 26 of them are our 19 exact and 7 near pairs. "
+        "The other seven differ by 1 to 8 ms and were found by their place in the recording, six on 19 July 2005 and one on 8 June 2021. "
+        "We did not leave these seven out. Use the longer list.",
         "",
         "## Question",
         "",
@@ -189,7 +236,7 @@ def render(data: dict[str, Any]) -> str:
         f"and {inv['nonzero_within_0.15ms_pairs_count']} additional `<= 0.15 ms` pairs. Once those {inv['exact_duplicate_rows']} exact-duplicate "
         f"rows count once, `S782M_PLUS_LOC_UNIT` drops to {pp(d7_lu_eq['excess_pp'])} (`p = {d7_lu_eq['p_one_sided']:.3f} > 0.01`, "
         f"and {pp(d7_lu_025['excess_pp'])}, `p = {d7_lu_025['p_one_sided']:.3f}` at `<= 0.25 ms` dedup), so `S782M` has **no robust "
-        f"residual at `p <= 0.01`**, and the `p <= 0.01` residual stands on `S01` (2005–2012) alone. "
+        f"residual at `p <= 0.01`**, and the `p <= 0.01` residual stands on `S01` alone. "
         f"`S01_BASE` replicates cleanly ({s1_base['near_pairs']:,}/{s1_base['eligible_pairs']:,}, "
         f"{pct(s1_base['observed_rate'])} vs {pct(s1_base['exact_null_mean'])}, "
         f"**{pp(s1_base['excess_pp'])}**, `p = {s1_base['p_one_sided']:.3f}`, LODO "
@@ -288,7 +335,7 @@ def render(data: dict[str, Any]) -> str:
         "timing similarity. `S782M` exhibits a sharp zero-distance duplicate spike "
         f"(`{dp_s7_fc['0.25']['obs_over_exp']:.2f}x` at `<= 0.25 ms` for `form+clicks`, `{dp_s7_lu['0.25']['obs_over_exp']:.2f}x` "
         f"for `+loc+unit`) followed by a flat plateau (`{dp_s7_lu['24']['obs_over_exp']:.2f}x`–`{dp_s7_fc['4']['obs_over_exp']:.2f}x`) "
-        f"from `2` to `24 ms`, whereas `S01` (2005–2012) rises smoothly toward small differences "
+        f"from `2` to `24 ms`, whereas `S01` (slash dates) rises smoothly toward small differences "
         f"(`+unit+idn`: `{dp_s1_ui['24']['obs_over_exp']:.2f}x` at `24 ms` -> `{dp_s1_ui['8']['obs_over_exp']:.2f}x` at `8 ms` -> "
         f"`{dp_s1_ui['2']['obs_over_exp']:.2f}x` at `2 ms` -> `{dp_s1_ui['1']['obs_over_exp']:.2f}x` at `1 ms` -> "
         f"`{dp_s1_ui['0.25']['obs_over_exp']:.2f}x` at `0.25 ms`):",
@@ -297,18 +344,18 @@ def render(data: dict[str, Any]) -> str:
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
         fmt_profile_row("`S782M` (`codatype + nclicks`)", dp["S782M_FORM_CLICKS"], dp_keys),
         fmt_profile_row("`S782M` (`+ loc + socunit`)", dp["S782M_PLUS_LOC_UNIT"], dp_keys),
-        fmt_profile_row("`S01` 2005–2012 (`Clan + CodaType + nClicks`)", dp["S01_FORM_CLICKS"], dp_keys),
-        fmt_profile_row("`S01` 2005–2012 (`+ Unit + IDN`)", dp["S01_PLUS_UNIT_IDN"], dp_keys),
+        fmt_profile_row("`S01` slash dates (`Clan + CodaType + nClicks`)", dp["S01_FORM_CLICKS"], dp_keys),
+        fmt_profile_row("`S01` slash dates (`+ Unit + IDN`)", dp["S01_PLUS_UNIT_IDN"], dp_keys),
         "",
         "*Cell format: `observed / exact_expected` ratio (`observed` same-date pairs).*",
         "",
         "## Post-hoc date-format sensitivity on `S01` (discovered after scoring)",
         "",
-        f"During post-scoring exclusion inspection, we discovered that `DominicaCodas.csv` encodes 2005–2012 dates as `DD/MM/YYYY` "
-        f"(slashes) but 2014–2016 dates as `DD-MM-YYYY` (hyphens, 13 dates, 1,922 rows). Under the frozen `plan.md` slash-only rule, "
+        f"During post-scoring exclusion inspection, we discovered that `DominicaCodas.csv` writes the date of 6,797 rows as `DD/MM/YYYY` "
+        f"(slashes, 2005–2012 and part of 2015 and 2016) and 1,922 as `DD-MM-YYYY` (hyphens, 13 dates of 2014–2016). Under the frozen `plan.md` slash-only rule, "
         f"those 1,922 rows were excluded as `\"date\"`. Rather than altering the frozen primary counts, we report the all-dates reading "
         f"(`DD/MM/YYYY` and `DD-MM-YYYY`, {ph['s01_all_dates_admitted_rows']:,} admitted rows, excluded `{ph['s01_all_dates_excluded']}`) "
-        f"alongside the primary results; the conclusion is unchanged and even stronger:",
+        f"alongside the primary results. It counts many codas twice and is no stronger evidence, see the [correction](#correction-27-december-2026):",
         "",
         "| Post-hoc `S01` sensitivity | Retained rows | Panels | Dates | Near / Eligible pairs | Observed | Exact null | Excess | One-sided `p` | LODO excess range (pp) |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
@@ -327,9 +374,11 @@ def render(data: dict[str, Any]) -> str:
         "- **Precision and power in `S03`:** `S03` has 7–9 decimal places (avoiding 1 ms grid coarsening) and shows a positive excess "
         f"({pp(s3_base['excess_pp'])}, `p = {s3_base['p_one_sided']:.3f}`), but with only {s3_base['eligible_pairs']} eligible pairs "
         "it is underpowered at `alpha = 0.01`.",
-        "- **Next test:** Audit same-date, same-whale (`S01_KNOWN_IDN` and `S19A` DTAG) `<= 2 ms` near-collision pairs against "
-        "coda onset timestamps (`TsTo`) and audio clips to separate same-timestamp double annotations (`dt < 2 s`) from distinct "
-        "repeated performances separated in time (`dt >= 5 s`).",
+        "- **What stays open** (changed 27 December 2026; the next test named here before was to set near pairs beside their start times). "
+        "For codas on two tags T-3074 has done it with clocks. For 2005–2012 nobody can yet tell a double mark from a whale that repeats itself: "
+        "[S82R](../../SOURCES.md#s82r-recording-identifiers) names the recording of each coda, but its start times are empty in all 4,930 rows "
+        "([T-3160](historical-count-clock.md)). The names could show how many near pairs lie in one recording. The rest needs the original marks. "
+        "Near pairs of 2014–2016 on one tag have start times in `S19A` and are not sorted here.",
         "",
         "## Reproduction",
         "",
@@ -339,6 +388,9 @@ def render(data: dict[str, Any]) -> str:
         "[check.py](../../experiments/near-collision-cross-ocean/check.py) (`CHECK PASS`). "
         "Derived results: [results.json](../../experiments/near-collision-cross-ocean/results.json). "
         "Report generator: [make_report.py](../../experiments/near-collision-cross-ocean/make_report.py). "
+        "Recount of 27 December: [recount_by_year.py](../../experiments/near-collision-cross-ocean/recount_by_year.py), "
+        "[recount_by_year_check.py](../../experiments/near-collision-cross-ocean/recount_by_year_check.py), "
+        "[recount-by-year.json](../../experiments/near-collision-cross-ocean/recount-by-year.json). "
         "Commands: [experiments/README.md](../../experiments/README.md#cross-ocean-replication-of-t-2020-same-date-near-collisions).",
         "",
     ]
@@ -352,7 +404,8 @@ def main() -> int:
     args = ap.parse_args()
     data = json.loads(args.results.read_text(encoding="utf-8"))
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(render(data), encoding="utf-8")
+    recount = json.loads(args.results.with_name("recount-by-year.json").read_text(encoding="utf-8"))
+    args.out.write_text(render(data, recount), encoding="utf-8")
     print(f"Wrote {args.out}")
     return 0
 
