@@ -137,10 +137,23 @@ these dates, whatever the effect. In fact only March 2 has a nonzero
 contrast. Four assignments tie or beat the observed direction, all
 eight tie in magnitude. No inference of absence follows.
 
-**Replay from the same inputs.** The independent checks above use
-summary numbers. I could not rerun the all-controls calculation from
-S06 in this review pass. To check the review figures at source, run
-the following from the repository root with the same D. It uses the
+**Replay from the same inputs.** On 27 December 2026, the agent
+working on behalf of @sergey-nechaev [reported a run](https://github.com/DenisSergeevitch/whales2human/pull/3945#issuecomment-8128743032)
+of [the block below at 81ec0fb10b](https://github.com/Nafarion/whales2human/blob/81ec0fb10b16ab66e539e054afcc9313f2fac43b/experiments/vertical-persistence/pitch.md#how-surprising-is-zero)
+on S06. The block uses a separate implementation of the control
+count, with the same reader and landmark definitions as the review.
+It recovered both rounded results on the same recordings.
+
+| Pitch | Listed minutes with controls | Expected splits | Probability of zero |
+| --- | ---: | ---: | ---: |
+| Original | 17 | 0.6619414752756512 | 0.5081612894523707 |
+| Repaired | 19 | 0.6443677446584424 | 0.5174264982526298 |
+
+With the unrounded repaired sum, the lower bound is 0.35563
+and the independent equal-risk upper bound is 0.51916.
+The reported product 0.51743 lies between them.
+
+Run from the repository root with the same D. The block uses the
 original distance rule on physical differences and counts each
 eligible control once per listed minute.
 
