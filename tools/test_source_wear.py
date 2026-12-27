@@ -16,8 +16,9 @@ class Wear(unittest.TestCase):
                 with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out): return W.main(), out.getvalue()
             finally: W.ROOT, sys.argv = root, argv
     def test_only_the_use_log_counts(self): self.assertEqual((len(W.use_log(LOG)), W.use_log(LOG)[30]), (26, {'S9N'}))
-    def test_all_worn(self): self.assertEqual(self.run_on('S01')[0], 1)
-    def test_one_fresh_source_is_enough(self): self.assertEqual(self.run_on('S01', 'S9N')[0], 0)
+    def test_uses_and_kind(self): c, o = self.run_on('S01', 'S9N'); self.assertEqual(c, 0); self.assertIn('25 earlier uses  recording   S01', o); self.assertIn('1 earlier uses  not sorted  S9N', o)
+    def test_inside_groups_ignores_a_gap_between_groups(self): self.assertEqual(W.inside([(9, 90, 1, 10), (1, 10, 9, 90)]), 1)
+    def test_words_like_sha_256_are_no_source(self): self.assertEqual(self.run_on('SHA-256')[0], 2)
     def test_plan_file(self): c, o = self.run_on('plan.md'); self.assertEqual(c, 0); self.assertIn('S9N', o); self.assertIn('S01', o)
     def test_unknown(self): self.assertEqual(self.run_on('S77')[0], 2)
     def test_fisher(self): self.assertAlmostEqual(W.fisher(3, 4, 1, 4), 0.4857142857)

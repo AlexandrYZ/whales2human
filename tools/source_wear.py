@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""How often were the recordings behind a plan used before, and where did table rows come from?
+"""How often were the recordings behind a plan used before, and do table rows come from little-used ones?
 
   python3 -I tools/source_wear.py S01 S19A S06     earlier uses of each source
   python3 -I tools/source_wear.py plan.md          the same for every source a plan names
@@ -7,17 +7,17 @@
   python3 -I tools/source_wear.py --count          recount the tables in tools/source-wear.md from the CSV files
   python3 -I tools/source_wear.py --rebuild REF    rebuild source-wear.csv from git history up to REF
 
-A use is a merged pull request with a row in the SOURCES.md use log that names the source ID. Exit code 1 if every
-named source has WORN or more uses, 2 if no source is found. A new ID can hold old recordings: check "Which recordings
-overlap" in SOURCES.md. Standard library and git only. Only --rebuild writes a file."""
+A use is a merged pull request with a row in the SOURCES.md use log that names the source ID. Few uses are not a mark of
+quality: see tools/source-wear.md. source-kinds.csv says which IDs are recordings (R) by two readers. Exit code 2 if no
+source is found. A new ID can hold old recordings: check "Which recordings overlap" in SOURCES.md. Standard library and
+git only. Only --rebuild writes a file."""
 import argparse, collections, csv, re, subprocess, sys
 from datetime import datetime, timezone
-from math import comb
+from math import comb, erfc, sqrt
 from pathlib import Path
 WORN = 25
 ROOT = Path(__file__).resolve().parents[1]
-TABLE, GRADES = ROOT / 'tools/source-wear.csv', ROOT / 'tools/source-wear-rows.csv'
-DOMINICA = {'S01', 'S19A', 'S06', 'S04'}
+TABLE, GRADES, KINDS = (ROOT / 'tools' / x for x in ('source-wear.csv', 'source-wear-rows.csv', 'source-kinds.csv'))
 
 def git(*a):
     return subprocess.run(['git', '-C', str(ROOT), *a], capture_output=True, text=True, check=True).stdout
@@ -35,6 +35,11 @@ def use_log(text):
         s |= {x.upper() for x in re.findall(r'\[(S[\w-]*\d\w*|S-\w+)\]', l)}
     return rows
 
+def kinds():
+    """Three sets of IDs: with an entry, recordings by both readers, recordings by at least one."""
+    K = [r.values() for r in csv.DictReader(KINDS.open())]; K = [tuple(r) for r in K]
+    return {i for i, *_ in K}, {i for i, a, b in K if a == b == 'R'}, {i for i, a, b in K if 'R' in (a, b)}
+
 def table_links(text):
     i = text.find('## Discoveries so far'); t = text[i:text.find('## How to join', i)] if i >= 0 else ''
     return [m[1] for l in t.split('\n') if (m := re.match(r'^\| \[.*?\]\((discoveries/[^)#]+|theories/[^)#]+)', l))]
@@ -44,34 +49,48 @@ def rebuild(ref):
     for l in git('log', '--first-parent', '--reverse', '--format=%H %s', ref, '--', 'README.md').splitlines():
         h, s = l.split(' ', 1); m = re.search(r'#(\d+)', s)
         for x in table_links(git('show', f'{h}:README.md')): born.setdefault(x, int(m[1]) if m else None)
-    new = {n for n in born.values() if n}; rows = use_log(git('show', f'{ref}:SOURCES.md')); used = collections.Counter(); out = []
+    new = {n for n in born.values() if n}; rows = use_log(git('show', f'{ref}:SOURCES.md')); K = kinds(); used = [collections.Counter() for _ in K]; out = []
     for l in git('log', '--first-parent', '--reverse', '--format=%cI %s', ref).splitlines():
         m = re.match(r'(\S+) Merge pull request #(\d+) from ([^/]+)/', l)
         if not m or not rows.get(int(m[2])): continue
-        s = rows.pop(int(m[2]))
-        out.append([m[2], datetime.fromisoformat(m[1]).astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), min(used[x] for x in s), int(bool(s & DOMINICA)), int('SADEON' in s), int(int(m[2]) in new), int(m[3] == 'abarsegov')])
-        used.update(s)
+        s = [rows[int(m[2])] & k for k in K]; del rows[int(m[2])]
+        out.append([m[2], datetime.fromisoformat(m[1]).astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), m[3].lower(), *(min((u[x] for x in q), default='') for u, q in zip(used, s)), len(s[1]), int(int(m[2]) in new)])
+        for u, q in zip(used, s): u.update(q)
     with TABLE.open('w', newline='') as f:
-        w = csv.writer(f, lineterminator='\n'); w.writerow('pr merged earlier_uses_of_least_used dominica_table adeon new_row abarsegov'.split()); w.writerows(out)
-    print(len(born), 'rows ever,', len(new), 'from a pull request,', sum(r[5] for r in out), 'of these name a source;', len(out), 'pull requests written')
+        w = csv.writer(f, lineterminator='\n'); w.writerow('pr merged owner least_any_id least_recording least_recording_one_reader recordings new_row'.split()); w.writerows(out)
+    print(len(born), 'rows ever,', len(new), 'from a pull request,', sum(r[-1] for r in out), 'of these name a source;', len(out), 'pull requests written')
 
 def fisher(a, n, b, m):
     N, K = n + m, a + b; p = lambda x: comb(n, x) * comb(m, K - x) / comb(N, K); q = p(a)
     return sum(p(x) for x in range(max(0, K - m), min(K, n) + 1) if p(x) <= q * (1 + 1e-9))
 
+def cells(X, c):
+    """Rows and pull requests: with a source under WORN earlier uses, then without one."""
+    f, w = [t['new_row'] for t in X if t[c] < WORN], [t['new_row'] for t in X if t[c] >= WORN]
+    return sum(f), len(f), sum(w), len(w)
+
+def inside(groups):
+    """Two-sided p of the difference, compared only inside groups (Mantel-Haenszel, continuity 0.5)."""
+    d = v = 0
+    for a, n, b, m in groups:
+        t, k = n + m, a + b
+        if n and m and k: d += a - n * k / t; v += n * m * k * (t - k) / t / t / (t - 1)
+    return erfc(max(0, abs(d) - .5) / sqrt(2 * v)) if v else 1
+
 def count():
-    T = [{k: (v if k == 'merged' else int(v)) for k, v in r.items()} for r in csv.DictReader(TABLE.open())]
-    u = lambda t: t['earlier_uses_of_least_used']
-    def show(name, X): y = sum(t['new_row'] for t in X); print(f'{name:44s} {y:3d} of {len(X):4d}  {100 * y / len(X):.1f}%')
-    show('all', T)
-    for a, b in ((0, 0), (1, 4), (5, 24), (25, 99), (100, 10**9)): show(f'least used source: {a}' + ('' if a == b else ' or more' if b > 10**6 else f' to {b}') + ' earlier uses', [t for t in T if a <= u(t) <= b])
-    for name, X in (('all', T), ('before 25 December', [t for t in T if t['merged'] < '2026-12-25']), ('from 25 December', [t for t in T if t['merged'] >= '2026-12-25']), ('without @abarsegov', [t for t in T if not t['abarsegov']])):
-        f, w = [t['new_row'] for t in X if u(t) < WORN], [t['new_row'] for t in X if u(t) >= WORN]
-        print(f'{name:22s} fresh {sum(f)}/{len(f)} = {100 * sum(f) / len(f):.2f}%   worn {sum(w)}/{len(w)} = {100 * sum(w) / len(w):.2f}%   Fisher p {fisher(sum(f), len(f), sum(w), len(w)):.2g}')
-    show('names S01, S19A, S06 or S04', [t for t in T if t['dominica_table']])
-    for k, name in ((1, '@abarsegov'), (0, 'everybody else')):
-        show(name, [t for t in T if t['abarsegov'] == k]); show(name + ', ADEON recordings', [t for t in T if t['abarsegov'] == k and t['adeon']])
-    print('README rows by our reading:', dict(collections.Counter(r['kind'] + (' ' + r['standing']).rstrip() for r in csv.DictReader(GRADES.open()))))
+    T = [{k: (v if k in ('merged', 'owner') else int(v) if v else None) for k, v in r.items()} for r in csv.DictReader(TABLE.open())]
+    def split(X, key, c):
+        g = collections.defaultdict(list)
+        for t in X: g[key(t)].append(t)
+        return [cells(x, c) for x in g.values()]
+    for c, name in (('least_recording', 'recordings, both readers (main)'), ('least_recording_one_reader', 'recordings, at least one reader'), ('least_any_id', 'any source ID with an entry')):
+        X = [t for t in T if t[c] is not None]; print(f'\n{name}; {len(T) - len(X)} pull requests name none')
+        for who, Y in (('everybody', X), ('without @abarsegov', [t for t in X if t['owner'] != 'abarsegov'])):
+            a, n, b, m = cells(Y, c); print(f'  {who:20s} under {WORN}: {a}/{n} = {100 * a / n:.2f}%   {WORN} or more: {b}/{m} = {100 * b / m:.2f}%   pooled p {fisher(a, n, b, m):.2g}   inside persons p {inside(split(Y, lambda t: t["owner"], c)):.2g}')
+        for match, key in (('person', lambda t: t['owner']), ('person and day', lambda t: (t['owner'], t['merged'][:10])), ('person, day, number of recordings', lambda t: (t['owner'], t['merged'][:10], t['recordings']))):
+            G = [g for g in split(X, key, c) if g[1] and g[3]]; h = [g[1] * g[3] / (g[1] + g[3]) for g in G]
+            print(f'  matched on {match:34s} rows with a partner {sum(g[0] + g[2] for g in G):2d}   difference {100 * sum(w * (g[0] / g[1] - g[2] / g[3]) for w, g in zip(h, G)) / sum(h):+.2f} points   p {inside(G):.2g}')
+    print('\nREADME rows by our reading:', dict(collections.Counter(r['kind'] + (' ' + r['standing']).rstrip() for r in csv.DictReader(GRADES.open()))))
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -87,11 +106,10 @@ def main():
     ids = []
     for w in o.what:
         p = Path(w); ids += re.findall(r'(?<![\w-])S-?[A-Z0-9][A-Z0-9-]*\b', p.read_text(encoding='utf-8')) if p.is_file() else [w.upper()]
-    ids = [s for s in dict.fromkeys(ids) if s in name or used[s]]
+    ids = [s for s in dict.fromkeys(ids) if s in name]
     if not ids: print('no source ID of SOURCES.md found', file=sys.stderr); return 2
-    for s in sorted(ids, key=lambda s: used[s]): print(f'{used[s]:5d} earlier uses  {"worn " if used[s] >= WORN else "fresh"}  {s:10s} {name.get(s, "")[:70]}')
-    if min(used[s] for s in ids) >= WORN:
-        print('\nAll worn. Name encounters nobody has scored for this question, or call a positive result exploratory.'); return 1
+    kind = {r['source']: r['reader_1'] + r['reader_2'] for r in csv.DictReader(KINDS.open())}; word = {'RR': 'recording', 'NN': 'other', '': 'not sorted'}
+    for s in sorted(ids, key=lambda s: used[s]): print(f'{used[s]:5d} earlier uses  {word.get(kind.get(s, ""), "unclear"):10s}  {s:10s} {name.get(s, "")[:70]}')
     return 0
 
 if __name__ == '__main__': sys.exit(main())
