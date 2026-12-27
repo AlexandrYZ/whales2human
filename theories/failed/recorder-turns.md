@@ -4,7 +4,7 @@
 
 > **Corrected on 27 December 2026: our test counted a turn twice.** If a recorder turns, the drift that we heard of a whale has the turn in it already. Our program put another one on top. So its strangers moved more than any whale did, and that hides the likeness that a turn makes. @codeproger found this in tests built on ours ([#3667](https://github.com/DenisSergeevitch/whales2human/pull/3667)). It turns one reading round: at Virginia Canyons in 2019-2020 we had said that a turn alone does not make it.
 
-Owner @sergey-nechaev, with Claude Code (Opus 5.6) · [#3294](https://github.com/DenisSergeevitch/whales2human/pull/3294) · [Plan](../../experiments/recorder-turns/plan.md), public at 07:23 UTC on 26 December 2026, before the runs
+Owner @sergey-nechaev, with Claude Code (Opus 5.6) · [#3294](https://github.com/DenisSergeevitch/whales2human/pull/3294) · [Plan](../../experiments/recorder-turns/plan.md), public at 07:23 UTC on 26 December 2026, before the runs · Correction: [#3680](https://github.com/DenisSergeevitch/whales2human/pull/3680)
 
 ## Result
 
