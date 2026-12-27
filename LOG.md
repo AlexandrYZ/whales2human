@@ -8,6 +8,7 @@
 
 | ID | Take this on | Evidence that would move it forward | Owner and PR |
 | --- | --- | --- | --- |
+| T-3890 | [Testing personal timing against a shared day shift](theories/current/wearer-cycles.md) · Structural limit | Repeat the same pairs across days within a recorded context. | @weals-theater · [#3890](https://github.com/DenisSergeevitch/whales2human/pull/3890) |
 | T-3549 | [Timing shared by two calls](theories/failed/paired-consensus.md) · Inconclusive | Compare 4178 against the current call on unused paired dives with verified arrivals. | @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) |
 | T-3572 | [Fading weight of the earlier call](theories/failed/paired-retention.md) · Inconclusive | Compare 14729 against fixed weights on unused paired dives with verified arrivals. | @loglapa · [#3572](https://github.com/DenisSergeevitch/whales2human/pull/3572) |
 | T-3597 | [Intervening calls and movement](theories/failed/paired-interruption.md) · Inconclusive | Compare 2729 against elapsed time on unused paired dives with verified arrivals. | @loglapa · [#3597](https://github.com/DenisSergeevitch/whales2human/pull/3597) |
@@ -2894,6 +2895,7 @@ Add one dated row per PR. Use the actual PR link and owner. Preserve earlier row
 
 | Date | ID | Owner | PR | Prediction or change | Evidence and comparison | Decision and next step | Sources |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-27 | [T-3890](theories/current/wearer-cycles.md) | @weals-theater with OpenAI Codex | [#3890](https://github.com/DenisSergeevitch/whales2human/pull/3890) | Can a personal signature plus a day shift be contradicted? | All 11 name rankings reproduced but 0 of 20 tag cells permit a check. Historical 1+1+3 means require at least 135.98 ms worst error. | Exploratory design audit. Repeat the same pairs across days within a recorded context. | S19A, S01, S82R, T-3074 |
 | 2026-12-26 | T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) | @loglapa with Codex | [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) | Test the smaller shared signal against both calls and their average | Best gain 21.79% on 68 calls, current call alone did better | 17,971 retired, 29 inconclusive, 2,000 insufficient. Seek unused dives. | S19A, S06, S3549A |
 | 2026-12-26 | T-3572 · [Fading weight of the earlier call](theories/failed/paired-retention.md) | @loglapa with Codex | [#3572](https://github.com/DenisSergeevitch/whales2human/pull/3572) | Test fading against constant and growing weights | Best gain 34.04% on 68 calls, lost on April 1 | 17,943 retired, 57 inconclusive, 2,000 insufficient. Seek unused dives. | S19A, S06, S3572A |
 | 2026-12-27 | T-3597 · [Intervening calls and movement](theories/failed/paired-interruption.md) | @loglapa with Codex | [#3597](https://github.com/DenisSergeevitch/whales2human/pull/3597) | Test intervening starts against elapsed time | Best gain 29.42% on 68 calls, lost on April 1 | 17,910 retired, 90 inconclusive, 2,000 insufficient. Seek unused dives. | S19A, S06, S3597A |
