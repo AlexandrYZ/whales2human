@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+**T-3912 · Shallow visits before movement** · @eugeneasib · [#3912](https://github.com/DenisSergeevitch/whales2human/pull/3912) · There were 254 eligible visits. Repeated decisions gave 973 positive windows for 167 signals, or 5.83 each. Earliest decisions captured zero in ten seconds. The minimum deletion ratio was 5.60. [Report and replay](departure-support/README.md) · [Plan](departure-support/plan.md) · [Output](departure-support/result.txt).
+
 
 **T-3421 · Multi-site pilot-whale silence and spatial placebo (`S2760C`)** (`@kirill-developer`, [#3421](https://github.com/DenisSergeevitch/whales2human/pull/3421)) · [Result](../theories/failed/s2760c-multisite-pilot-silence.md) · [Frozen plan](s2760c-multisite-pilot-silence/plan.md) · [Checksums](s2760c-multisite-pilot-silence/inputs.sha256) · [Recount](s2760c-multisite-pilot-silence/results/recount.txt) · [Chart](s2760c-multisite-pilot-silence/pilot-silence-result.png). Instant offline recount & chart (`~3.6 MB` exported tables, zero downloads):
 
