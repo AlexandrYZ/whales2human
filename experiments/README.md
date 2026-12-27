@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-3895 · One clock per tag in a shifted comparison](../theories/current/clock-couplings.md) · [Plan](clock-couplings/plan.md) · [Replay](clock-couplings/README.md). Rebuild 22 directional measurements. Solve for spread and tail limits over 27,936 closing triples and check them independently.
+
 
 **T-3421 · Multi-site pilot-whale silence and spatial placebo (`S2760C`)** (`@kirill-developer`, [#3421](https://github.com/DenisSergeevitch/whales2human/pull/3421)) · [Result](../theories/failed/s2760c-multisite-pilot-silence.md) · [Frozen plan](s2760c-multisite-pilot-silence/plan.md) · [Checksums](s2760c-multisite-pilot-silence/inputs.sha256) · [Recount](s2760c-multisite-pilot-silence/results/recount.txt) · [Chart](s2760c-multisite-pilot-silence/pilot-silence-result.png). Instant offline recount & chart (`~3.6 MB` exported tables, zero downloads):
 
