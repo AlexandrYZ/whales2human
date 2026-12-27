@@ -183,3 +183,10 @@ With 14.5 m, the height that T-2959 had found at Pearl and Hermes B, the ways of
 What comes back now scatters between places by 6.2 dB (4.8 before), between hydrophones of one place by 0, between recordings by 3.4, between whales by 6.0. The split no longer turns round with the limit on the first return. The stretch still does not scatter between places. **How sure** ([power.txt](power.txt)): rule 1 finds places as far apart as they seem in 93 of 100 tries, half as far apart in 58, alike in 3. Rule 2 says yes in 99 of 100 if sonar and whales see the very same thing, in 61 if they agree by .75, in 6 if they have nothing to do with each other.
 
 **Nothing else is changed:** not the recordings, the limits, the rules, the judge or the order of work. The height has a part only in the last step of the reading, in which the way of the echo is looked for. That step is repeated for all recordings.
+
+## Note: one control made narrower, one side program added
+
+27 December 2026, 10:38 UTC, also before the count, with 121 of the 773 recordings read and no number of any echo known.
+
+- **The control at 14.5 to 19 ms** was to be a window in which the ground can no longer answer. With a hydrophone at 14.5 m it can answer there, up to 19.3 ms. So [beside_rules.py](beside_rules.py) takes this control only from whales whose first return comes before 12 ms.
+- **[more.py](more.py)** writes the lists for the page: every place with its range, the scatter in its parts, every recording far from its place. It has no vote.
