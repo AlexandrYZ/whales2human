@@ -143,3 +143,20 @@ increasing emission times (reception minus range/c) and actual
 segment speeds. Report lower and upper speeds, with uncertainty if
 they straddle the budget. Independently check the decisive geometry,
 table joins and counts. Keep one coherent contribution.
+
+## Implementation notes, 27 December, before parallax fits
+
+Use the GP150-labelled DEGGA feed as a second ship log. The label
+does not verify a receiver model or antenna offset. Three consecutive
+position repeats on GP170 each have distinct times. Keep all fixes,
+including repeats. For zero drift collapse equal cumulative distances
+before interpolating identical points. Unwrap bearings around the
+first observation before taking each median. Define a witness far
+from the origin only by the actual Euclidean range check. The
+first projection ≥10 km suffices for that check. Use all 2^n side
+assignments on the nominal navigation for the near test, n including
+the target, with no change of members. Report the most permissive
+bound and whether the 2 m/s decision changes. For an infeasible
+stationary model report no range. No reassignment between groups
+across legs. Also show the no-translation control by setting all
+midpoints to the first one and leaving all angles unchanged.
