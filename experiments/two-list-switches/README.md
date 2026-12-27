@@ -8,6 +8,10 @@ Read the [first plan](plan.md), the [estimator rules](estimator.md)
 and the exploratory [calibration comparison](calibration.md).
 No observational inputs or trained models.
 
+An [additional audit design](adjacency.md) after these results asks
+which single question to answer about a recorded gap. Run
+`python3 -I experiments/two-list-switches/adjacency.py` separately.
+
 ## Replay
 
 From the repository root, Python 3.12.14, NumPy 2.3.5 for the last

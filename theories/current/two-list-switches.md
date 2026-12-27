@@ -90,7 +90,12 @@ the inversion. Passing them cannot establish independence or exclude
 periodic omissions.
 
 A third, independently timed record with verified coverage of some
-double misses would directly inform dependence. Test on new encounters
+double misses would directly inform dependence. In a
+[follow-up calculation](../../experiments/two-list-switches/adjacency.md)
+it suffices in the population to know whether adjacent records were
+adjacent in truth, conditional on the preceding detection pattern.
+Pooling those yes/no answers can hide 33.69% versus 58.74% switching
+even at identical 50% coverage. Test on new encounters
 and propagate uncertainty in that audit. Until then this result does
 not establish switching in any field record or move a discovery,
 listener or progress claim.
