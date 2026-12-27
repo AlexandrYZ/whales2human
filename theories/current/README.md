@@ -700,6 +700,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T02 · Interference at two receivers](receiver-overlap.md) | Compare the original pulse picker with blind marks on independently localized calls. The controlled effect did not carry over to the four Norwegian comparisons. |
 | [T-486 · Contact calls](contact-calls.md) | Independent three-whale encounters to test whether a caller copies one specific listener’s rhythm. |
 | [T-486 · Borrowed rhythm](borrowed-rhythm.md) | Three independently attributed voices with earlier 5R1 profiles and continuous timing across the next turn. |
+| [T-486 · A third voice after two openings draw closer](pair-narrowing.md) | Check returns on new localized trios where reversing the last opening changes the forecast. |
 | [T-429 · April coda clock](coda-clock.md) | Revised #429 favors unshifted codas with pressure. No four-click coda opening was recovered. Check the 091a search-click correction against independently timed audio. |
 | [T-497 · Speaker changes](switch-flag.md) | Test the pulse flag on independently localized calls. One flagged repeat survives the 2 ms screen. Only one primary date has both classes. |
 | [T-514 · Surface calls and departure](surface-chorus.md) | Surface audio with known annotation coverage, so that a wearer calling alone can be observed. In the annotated tags, 186 of 193 shallow wearer calls already had another whale's coda within 30 s. |
