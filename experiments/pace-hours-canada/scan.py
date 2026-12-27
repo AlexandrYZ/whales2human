@@ -7,7 +7,7 @@ U='https://storage.googleapis.com/noaa-passive-bioacoustic/'; P='jasco/audio/jas
 def days(st):
     out=set()
     for r in csv.reader(open(f'{H}/pres/ESRF_stn{st}_SpermWhale_Presence.csv')):
-        if r[0]=='date' or r[1] not in ('1','TRUE','True'): continue
+        if r[0] in ('date','NA') or r[1] not in ('1','TRUE','True'): continue
         for f in ('%y,%b,%d','%Y-%m-%d','%d-%b-%y','%m/%d/%Y','%d/%m/%Y','%Y/%m/%d'):
             try: out.add(datetime.datetime.strptime(r[0],f).strftime('%Y%m%d')); break
             except ValueError: pass

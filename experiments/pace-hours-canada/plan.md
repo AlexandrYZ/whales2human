@@ -55,3 +55,7 @@ No pace of any station below was compared with another, and no likeness computed
 The run over station 16 began before this plan was public. Its rules are the ones above.
 
 A second idea, whether a male's own earlier pace foretells it better than another's ([T-2310](../../discoveries/own-pace.md)), was dropped on these counts: the 151 days held 2 males with an own earlier train and none with another's, where the rules need 80.
+
+## Note added 27 December, before any scoring
+
+Station 17's presence list has one day marked 1 whose date is written `NA` (the source ledger records it). `scan.py` stopped on that row before reading any recording of the station. The day is now left out, since no file can be matched to it. Station 17 is read after station 19, with the same rules. No pace of any station had been compared when this was written.
