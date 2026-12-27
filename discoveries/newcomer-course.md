@@ -119,7 +119,7 @@ Our score rests on one program that follows the whales. @sergey-nechaev, with Cl
 
 ## Do the hunters of the moment add anything?
 
-The group has been there before. So we took the common course of recordings 0.2 to 1.5 hours *earlier* as a second forecast, beside the hunters heard just before the first click:
+We tested two forecasts together. One used the common course from recordings that began 0.2 to 1.5 hours *earlier*. The other used the hunters' positions at timestamps in the four minutes before the newcomer's first assigned click. [Smoothing those positions can draw on later clicks](#what-the-earlier-window-shows).
 
 | Both at once | Hunters now | Earlier course |
 | --- | ---: | ---: |
