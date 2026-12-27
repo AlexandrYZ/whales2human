@@ -8,6 +8,8 @@ How much of the mixed PmBoat class comes from recordings independent of the name
 
 Only public metadata and previously studied reference material were used. Neither nonmatching deployments nor matching calendars establish PmBoat event identity. No detector accuracy or species assignment follows. Deployment calendars pool classes. The PmBoat event denominator, duplicate count, new fraction and number of independent groups are unknown.
 
+After [@crimeacs’s review](https://github.com/DenisSergeevitch/whales2human/pull/3910#issuecomment-8122751415), the post hoc deployment-day breakdown is 3,335/3,382 for rows matched to calendars and only 28/803 for rows matched to individual files. Five of six unmatched rows lack a reference station of the same name.
+
 **Next check**
 
 Use an authorized version-linked event manifest with original recorder, disk, channel, times and clock corrections before assigning independent review groups.

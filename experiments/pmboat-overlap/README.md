@@ -19,6 +19,10 @@ We screened all 25 training rows, excluding seven case-study rows. A station nam
 
 The numbers count rows in the training table once each. The [full map](result.txt) shows the union of matching days, including boundary-only matches. Padded columns count training days close to a reference date, so several isolated file dates can produce more candidate days. No clock shift was estimated without an event list.
 
+**Coverage differs sharply by source.** Following [@crimeacs’s review](https://github.com/DenisSergeevitch/whales2human/pull/3910#issuecomment-8122751415), we summed unpadded days in the published map, counting both calendar endpoints and keeping each training deployment separate. Across 15 rows with deployment calendars, references cover 3,335/3,382 days (98.6%). In the four rows supported by individual files (HZ1, NC1, ONB1 and JAX1), they cover 28/803 days (3.5%). Across all 25 rows the total is 3,363/5,180 deployment-days (64.9%). The split is post hoc. These proportions describe calendar coverage only.
+
+The unchanged count with one day of padding is a weak check. Five unmatched rows (BR1, BM1, BM2, BM3 and HH1) have no corresponding station name in the references. ONB2 begins 266 days after the one Onslow date.
+
 ### Western Atlantic
 
 | Training row | [Cohen Table 1](https://doi.org/10.1371/journal.pone.0264988.t001) | Calendar relation | Distance between published positions | Days inside the five-minute table |
