@@ -60853,6 +60853,10 @@ python3 -I $E/cage_calls.py "$D" $E/cage-calls.csv --score   # the caged marmose
 
 The readers stop if a new file does not have its [SHA-256](known-callers/input.sha256). Expect `people laughing, main: starts 1289 | join 2.53 (2.06 to 3.07)` and `marmosets apart, main: starts 1427 | join 0.20 (0.13 to 0.35)`. Two processes, fixed seeds, no manual step.
 
+## T-3803 · Which missing marks can mimic persistence?
+
+[Result](../theories/current/missing-roles.md) · [Replay and calculator](missing-roles/README.md) · [First plan](missing-roles/plan.md) · [Proof](missing-roles/law.md). Calculate a sharp retention bound given two true and two recorded switch probabilities. Price omitted and mislabelled events for an ordered binary record under strict alternation.
+
 ## One name, one whale
 
 [T-2595](../theories/current/one-name.md) · [plan](one-name/plan.md) · [program](one-name/one_name.py), outputs [counts](one-name/counts.txt), [made-up whales](one-name/synth.txt), [score](one-name/output.txt) · [after the score](one-name/after.py), [output](one-name/after.txt) · [second count](one-name/check.py), [output](one-name/check.txt) · [reviewer's count](one-name/review_check.py), [output](one-name/review_check.txt) · [after the review](one-name/followup.py), [output](one-name/followup.txt) · [whose row is cut](one-name/wearer.py), [output](one-name/wearer.txt). Inputs: the dialogue table of [S01](../SOURCES.md#s01-dominica-dialogues) and the table of [S19A](../SOURCES.md#s19a-retagged-deployment). Python 3.14.3 and NumPy 2.5.5, the last program standard library only. It uses `agreement_scale.py`, `joint_switch.py` and `tempo-agreement-windows/score.py` unchanged.
