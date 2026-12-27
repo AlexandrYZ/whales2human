@@ -31443,6 +31443,10 @@ elapsed, rank and reversed. The date summaries include interior counts.
 
 [T-3047](../theories/current/third-entry.md) · [Commands, input versions and independent checks](third-entry/README.md). Expect 3/8 versus 48/61 marked returns and no cross-tag links at the eight first entries. [Boundary audit](third-entry/README.md#checking-the-call-boundaries) gives 4/8 vs 48/61 with the same cues in S01.
 
+## T-3584 · When one cut can change two labels
+
+[T-3584 · When one cut can change two labels](coupled-labels/README.md) · [Plan](coupled-labels/plan.md) · Run `python3 -I experiments/coupled-labels/audit.py R D experiments/behaviour-labels/deployments.csv` with the pinned retagged and dialogue files. See the report for the joint bounds and separate implementation.
+
 ## Role permutation
 
 [T-714](../theories/failed/role-permutation.md) uses [S19A](../SOURCES.md#s19a-retagged-deployment).
