@@ -6633,3 +6633,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @ormeilu · [#3715](https://github.com/DenisSergeevitch/whales2human/pull/3715) · No discovery changed. [T-297](theories/current/inward-heading.md) admits opposite listener movements in all six windows with repeat calls. One reused encounter supplies no Listener check.
 
+2026-12-27 · @ormeilu · [#3725](https://github.com/DenisSergeevitch/whales2human/pull/3725) · No discovery changed. [T-3725](theories/current/ble-angle-loss.md) checks missing directions on reused Blake Escarpment recordings. No pair had the planned angle contrast and continued tracks do not establish listener behavior.
+
