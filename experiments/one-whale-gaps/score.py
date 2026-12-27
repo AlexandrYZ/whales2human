@@ -224,18 +224,31 @@ def sets(rows):
 
 def after_scoring(all5, one, v):
     """Added on 27 December 2026 after scoring and review. No part of the verdict"""
-    print(f"\nADDED AFTER SCORING, no part of the verdict\nThe {CUT} cut in place of the label, by the same steps as the main result")
-    cut, pool, pairs = sets([x for x in all5 if min(x["icis"][:2]) > CUT * max(x["icis"][2:])])
-    keys = list(cut)
-    vc = [ratio([x["icis"] for x in cut[k]]) for k in keys]
-    r = judge(keys, vc, pairs, {k: ratio([x["icis"] for x in c]) for k, c in pool.items()}, np.random.default_rng(SEED), 10000)
-    other = sum(x["type"] != "1+1+3" for c in cut.values() for x in c)
-    print(f"  one whale {r['mean']:+.4f}, {len(keys)} cells, {sum(map(len, cut.values()))} codas, of these {other} with another label than 1+1+3")
-    print(f"  2005-2012 {r['early']:+.4f}, 2014-2016 {r['late']:+.4f}")
-    print(f"  pooled minus one whale {r['diff']:+.4f} [{r['diff_dates'][0]:+.4f}, {r['diff_dates'][1]:+.4f}], {len(pairs)} pooled cells")
+    wide = [x for x in all5 if min(x["icis"][:2]) > CUT * max(x["icis"][2:])]
     top = max(zip(v, one))[1]
-    print(f"  highest cell of the main result, {top[0]} whale {top[2]}: {max(v):+.2f} with {len(one[top])} codas by label, {vc[keys.index(top)]:+.2f} with {len(cut[top])} by the cut")
-    print(f"  all conditions of WITHIN_WHALE met: {'yes' if r['verdict'] == 'WITHIN_WHALE' else 'no'}")
+    print(f"\nADDED AFTER SCORING, no part of the verdict\nWhat the {CUT} cut in place of the label lets in. Same steps as the main result")
+    print(f"  shortest 1+1+3 coda of the table {min(sum(x['icis']) for x in all5 if x['type'] == '1+1+3'):.3f} s")
+    for name, rows in (
+        (f"The {CUT} cut", wide),
+        (f"The {CUT} cut without 5R1", [x for x in wide if x["type"] != "5R1"]),
+        (f"The {CUT} cut, codas over 0.6 s", [x for x in wide if sum(x["icis"]) > 0.6]),
+    ):
+        cut, pool, pairs = sets(rows)
+        keys = list(cut)
+        vc = [ratio([x["icis"] for x in cut[k]]) for k in keys]
+        r = judge(keys, vc, pairs, {k: ratio([x["icis"] for x in c]) for k, c in pool.items()}, np.random.default_rng(SEED), 10000)
+        used = [x for c in cut.values() for x in c]
+        kinds = collections.Counter(x["type"] for x in used)
+        print(f"{name}: one whale {r['mean']:+.4f}, {len(keys)} cells, {len(used)} codas: {', '.join(f'{n} {t}' for t, n in kinds.most_common())}")
+        if kinds["5R1"]:
+            long = [sum(x["icis"]) for x in used if x["type"] == "5R1"]
+            print(f"  these 5R1 last {min(long):.3f} to {max(long):.3f} s. Intervals of this score: see the planned side check")
+        else:
+            print(f"  by dates [{r['dates'][0]:+.4f}, {r['dates'][1]:+.4f}], by whales [{r['whales'][0]:+.4f}, {r['whales'][1]:+.4f}]")
+        print(f"  2005-2012 {r['early']:+.4f}, 2014-2016 {r['late']:+.4f}")
+        print(f"  pooled minus one whale {r['diff']:+.4f} [{r['diff_dates'][0]:+.4f}, {r['diff_dates'][1]:+.4f}], {len(pairs)} pooled cells")
+        print(f"  cell of {top[0]}, whale {top[2]}: {vc[keys.index(top)]:+.2f} with {len(cut[top])} codas")
+        print(f"  the rule of the plan would say {r['verdict']}")
 
     # power again, with cell scores drawn directly: published size plus normal spread as large as in the real one-whale cells
     logs = [np.log([x["icis"] for x in c]) for c in one.values()]
@@ -279,6 +292,7 @@ def main():
     assert abs(published(flat, one=True)[1] - r["mean"]) < 1e-12
     print("Pooled, every coda once:     ", published([x for c in pool.values() for x in c])[0])
     print("One whale (main result):     ", published(flat, one=True)[0])
+    print("  the interval above is from the T-2953 function, 2,000 draws. The plan uses these two, 10,000 draws each:")
     print(f"  interval by dates  [{r['dates'][0]:+.4f}, {r['dates'][1]:+.4f}]\n  interval by whales [{r['whales'][0]:+.4f}, {r['whales'][1]:+.4f}]")
     print(f"  2005-2012 {r['early']:+.4f}, 2014-2016 {r['late']:+.4f}")
     print(f"  cells below zero {sum(x < 0 for x in v)} of {len(v)}")

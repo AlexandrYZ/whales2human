@@ -1,6 +1,6 @@
 # T-4043 · Is the steadier last gap of `1+1+3` codas there inside single whales?
 
-**Undecided.** A `1+1+3` coda has two long gaps and then two short ones. Off Dominica, [T-2953](cross-ocean-coda-opening-vs-closing-var.md) by @kviz781 found that the last gap varies less, in relative terms, than the first. Its groups mixed all whales of a unit on one date. With one named whale per group the score is about half as large, and its interval reaches past zero. The test shows neither that single whales do this nor that mixing whales makes it. The answer also depends on how the coda type is defined, see [below](#the-answer-depends-on-the-label).
+**Undecided.** A `1+1+3` coda has two long gaps and then two short ones. Off Dominica, [T-2953](cross-ocean-coda-opening-vs-closing-var.md) by @kviz781 found that the last gap varies less, in relative terms, than the first. Its groups mixed all whales of a unit on one date. With one named whale per group the score is about half as large, and its interval reaches past zero. The test shows neither that single whales do this nor that mixing whales makes it. One planned side check would have said that single whales do it, but only because it [let in another rhythm](#a-side-check-that-let-in-another-rhythm).
 
 2026-12-27 · exploratory, on recordings used before · @lebedevilya with an AI agent · [#4043](https://github.com/DenisSergeevitch/whales2human/pull/4043) · [Plan](../../experiments/one-whale-gaps/plan.md) and [check on made-up codas](../../experiments/one-whale-gaps/power.txt), committed in `5a31d26cef` and `c9af6277bc` before scoring · [Output](../../experiments/one-whale-gaps/result.txt) · [Second program](../../experiments/one-whale-gaps/check.txt) · [Replay](../../experiments/README.md#one-whale-gaps)
 
@@ -16,31 +16,30 @@ The score is ln(spread of the last gap / spread of the first gap). Below zero me
 
 With whales drawn again in place of dates, the one-whale interval is -0.3578 to -0.0264. 29 of 38 cells are below zero. There are 15 whales.
 
-**Same cells, mixed against single.** In 22 mixed cells that hold a named whale and at least 5 other codas, the mixed score is -0.3766 and the one-whale score -0.1820. The difference is -0.1945 (-0.4975 to +0.0198). With these labels it leans toward the rival, that mixing adds to the effect, but does not show it. With a fixed cut in place of the label most of this lean is gone.
+**Same cells, mixed against single.** In 22 mixed cells that hold a named whale and at least 5 other codas, the mixed score is -0.3766 and the one-whale score -0.1820. The difference is -0.1945 (-0.4975 to +0.0198). It leans toward the rival, that mixing adds to the effect, but does not show it.
 
 **Rule of the plan.** `WITHIN_WHALE` needed both intervals below zero and the means of 2005–2012 and of 2014–2016 both below zero. The interval by dates reaches past zero, and the mean of 2014–2016 is +0.0185, so it fails on both. `POOLING` needed both intervals above -0.15 and the interval of the difference below zero. It fails too. The verdict is `UNDECIDED`.
 
-## The answer depends on the label
+## A side check that let in another rhythm
 
-`1+1+3` is given from the gaps. The plan had one side check without the label: take every five-click coda whose shorter opening gap is over 1.25 times its longer closing gap. That check **would meet every condition of `WITHIN_WHALE`**. The planned verdict rests on the label and does not change. In the right column the score, both intervals and the number of cells come from the planned check. The rest was added after scoring.
+The plan had one check without the label: take every five-click coda whose shorter opening gap is over 1.25 times its longer closing gap. It gives -0.2233 and would meet every condition of `WITHIN_WHALE`. But 63 of its 1,316 codas are `5R1`. They last 0.29 to 0.37 s, while the shortest `1+1+3` in the table lasts 0.645 s. That is another, fast rhythm and no borderline `1+1+3`. A cell with both rhythms has very unequal first gaps, which pushes the score down. Without the `5R1` the check says `UNDECIDED` again.
 
-| One named whale per cell | By label, the planned test | By the 1.25 cut |
-| --- | ---: | ---: |
-| Score, interval by dates | -0.1713 (-0.3748 to +0.0817) | -0.2233 (-0.3167 to -0.1246) |
-| Interval by whales | -0.3578 to -0.0264 | -0.3322 to -0.1209 |
-| Cells, codas | 38, 1,233 | 41, 1,316 |
-| 2005–2012 | -0.2899 | -0.1943 |
-| 2014–2016 | +0.0185 | -0.2655 |
-| Mixed minus single | -0.1945 (-0.4975 to +0.0198) | -0.0528 (-0.1549 to +0.0427) |
-| The cell of 2016-05-12 | +2.07, 10 codas | -0.17, 19 codas |
+| One named whale per cell | By label, the planned test | 1.25 cut | 1.25 cut without `5R1` |
+| --- | ---: | ---: | ---: |
+| Score | -0.1713 | -0.2233 | -0.1322 |
+| Interval by dates | -0.3748 to +0.0817 | -0.3167 to -0.1246 | -0.3171 to +0.1076 |
+| Interval by whales | -0.3578 to -0.0264 | -0.3322 to -0.1209 | -0.3394 to +0.0256 |
+| 2005–2012 | -0.2899 | -0.1943 | -0.2291 |
+| 2014–2016 | +0.0185 | -0.2655 | +0.0228 |
+| Mixed minus single | -0.1945 (-0.4975 to +0.0198) | -0.0528 (-0.1549 to +0.0427) | -0.2282 (-0.5233 to -0.0252) |
 
-So the contrast between the periods, the one extreme cell and most of the lean toward mixing depend on the label. The cut is not simply the better test. It brings in 79 codas that the catalogue gives another type, and mixing two types can itself change the two spreads.
+Added after scoring: the last column, and in the column before it the periods and the last row. Taking only codas over 0.6 s in place of leaving out `5R1` gives the same one-whale score. An earlier version of this page read the middle column as a sign that the answer depends on the label. A review found that this was wrong. The contrast between the periods and the lean toward mixing both stay without the `5R1`. In that column the interval of the difference lies below zero, but the column was chosen after the result.
 
 ## What pulls in which direction
 
-- **The two periods.** In 2005–2012 the one-whale score is -0.2899 (-0.4685 to -0.1110, 16 dates, 10 whales). In 2014–2016 it is +0.0185 (-0.4165 to +0.5588, 10 dates). The later part is no new evidence. After pairs and unsure names are removed, its 765 named codas are all codas of the tag wearer in S19A, for which T-2953 already gave +0.0191. The contrast is not stable: with the 1.25 cut both periods are below zero and the later one is lower.
-- **One small cell weighs a lot.** 10 codas of one whale on 2016-05-12 score +2.07, because their first gaps are almost equal. Without that date the mean is -0.2609. With the cut, nine codas labelled `5R1` join this cell and it scores -0.17.
-- **The label.** `1+1+3` is given from the gaps, so codas with a short first or a long last gap get another label. The rule is the same for mixed and single cells, but it can take more from a wider group. On made-up codas a similar cut moved the one-whale score by 0.03 or less. **That was too reassuring.** On the real codas, going from the label to the cut moved the mean by 0.05 and the mean of 2014–2016 by 0.28.
+- **The two periods.** The interval is -0.4685 to -0.1110 for 2005–2012 (16 dates, 10 whales) and -0.4165 to +0.5588 for 2014–2016 (10 dates). The difference between them was not tested. The later part is no new evidence. After pairs and unsure names are removed, its 765 named codas are all codas of the tag wearer in S19A, for which T-2953 already gave +0.0191.
+- **One small cell weighs a lot.** 10 codas of one whale on 2016-05-12 score +2.07, because their first gaps are almost equal. Without that date the mean is -0.2609.
+- **The label.** `1+1+3` is given from the gaps, which can cut off one side of their spread, and more so in a wider group. On made-up codas such a cut moved the one-whale score by 0.03 or less. On the real codas the cut without `5R1` moves it by 0.04.
 - **Other checks.** Quartile range in place of SD: -0.1539 (-0.4283 to +0.0922). Without one whale at a time: -0.2774 to -0.1334. Keeping codas that carry two names: -0.1731.
 
 ## How much could this test see?

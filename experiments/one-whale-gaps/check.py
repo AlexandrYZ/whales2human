@@ -92,16 +92,19 @@ lines = [
     f"Matched, {len(inside)} pooled cells on {len({k[0] for k in inside})} dates",
     f"pooled minus one whale {gap:+.4f}",
 ]
-# added after scoring: the 1.25 cut in place of the label
-cut = study(n for n in every if every[n][5] > 1.25)
+# added after scoring: the 1.25 cut in place of the label, with and without another rhythm
 top = max(score, key=score.get)
-members = [n for v in cut[0].values() for n in v]
-lines += [
-    f"one whale {cut[7]:+.4f}, {len(cut[0])} cells, {len(members)} codas, of these {sum(every[n][4] != '1+1+3' for n in members)} with another label",
-    f"2005-2012 {st.fmean(by_day(cut[4])):+.4f}, 2014-2016 {st.fmean(by_day(cut[5])):+.4f}",
-    f"pooled minus one whale {cut[8]:+.4f}",
-    f"{score[top]:+.2f} with {len(single[top])} codas by label, {cut[2][top]:+.2f} with {len(cut[0][top])} by the cut",
-]
+wide = [n for n in every if every[n][5] > 1.25]
+for some in (wide, [n for n in wide if every[n][4] != "5R1"]):
+    cut = study(some)
+    members = [n for v in cut[0].values() for n in v]
+    kinds = [every[n][4] for n in members]
+    lines += [
+        f"one whale {cut[7]:+.4f}, {len(cut[0])} cells, {len(members)} codas: {', '.join(f'{kinds.count(t)} {t}' for t in ('1+1+3', '5R1', '5-NOISE') if t in kinds)}",
+        f"2005-2012 {st.fmean(by_day(cut[4])):+.4f}, 2014-2016 {st.fmean(by_day(cut[5])):+.4f}",
+        f"pooled minus one whale {cut[8]:+.4f}",
+        f"{cut[2][top]:+.2f} with {len(cut[0][top])} codas",
+    ]
 result = (HERE / "result.txt").read_text(encoding="utf-8")
 for line in lines:
     print("same" if line in result else "DIFFERENT", "·", line)
