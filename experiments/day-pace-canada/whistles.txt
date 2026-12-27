@@ -1,0 +1,15 @@
+$ python3 whistles.py count REPORT.pdf
+dolphins, figure 60
+  stn14: 43 weeks with marks, 2994 dark points
+  stn15: 82 weeks with marks, 4543 dark points
+  stn19: 89 weeks with marks, 13231 dark points
+  stn13: 63 weeks with marks, 1178 dark points
+  stn16: 95 weeks with marks, 8642 dark points
+  stn17: 94 weeks with marks, 17549 dark points
+pilot whales, figure 55
+  stn14: 38 weeks with marks, 3226 dark points
+  stn15: 71 weeks with marks, 4641 dark points
+  stn19: 76 weeks with marks, 4831 dark points
+  stn13: 59 weeks with marks, 5458 dark points
+  stn16: 96 weeks with marks, 11046 dark points
+  stn17: 83 weeks with marks, 9262 dark points
