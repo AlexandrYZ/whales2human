@@ -1,0 +1,11 @@
+$ python3 background.py measure SOUND
+1000 pairs, 0 lost
+all            by day less in the evening +0.04 dB (-0.29 to +0.36), 1000 pairs, 220 weeks
+AMAR386, 507   by day less in the evening +0.09 dB (-0.69 to +0.91), 177 pairs, 38 weeks
+AMAR376, 504   by day less in the evening -1.52 dB (-3.83 to +0.76), 41 pairs, 23 weeks
+AMAR377, 506   by day less in the evening +0.34 dB (-0.38 to +1.09), 121 pairs, 33 weeks
+AMAR384, 510   by day less in the evening -0.74 dB (-1.41 to -0.13), 246 pairs, 45 weeks
+AMAR383, 505   by day less in the evening +0.31 dB (-0.26 to +0.89), 275 pairs, 48 weeks
+AMAR385, 509   by day less in the evening +0.99 dB (+0.13 to +1.80), 140 pairs, 33 weeks
+spread of a pair 4.9 dB
+margin for a yes 0.0040, for a no and the opposite 0.0032
