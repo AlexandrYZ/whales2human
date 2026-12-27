@@ -6694,3 +6694,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @ormeilu · [#3756](https://github.com/DenisSergeevitch/whales2human/pull/3756) · No discovery changed. [T-486](theories/current/pair-narrowing.md) changed 13 resolved probabilities on one reused day. Reversing the gaps scored slightly better. No Listener check passed.
 
+2026-12-27 · @ormeilu · [#3761](https://github.com/DenisSergeevitch/whales2human/pull/3761) · No discovery changed. [The May order gain](theories/failed/pause-race.md) survived with B's forecast fixed. Two reused dates and unresolved sources leave Listener unchanged.
+
