@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-NEW · Does a sperm whale begin to click when it becomes audible?](already-clicking.md) · @codeproger · [#NEW](https://github.com/DenisSergeevitch/whales2human/pull/NEW). Before about half of 841 beginnings at one recorder a faint train is already there, by its rhythm mostly the same whale. [A list](../../experiments/turn-to-starter/results/marks.csv) marks each of 1,272. Try the same search at a second recorder.
+
 [T-3582 · The old beat after an early peak](early-peak.md) needs direct arrivals from identified sources on new arrays. The second recorder gained 11.29 points on average but lost in four of eight weeks.
 
 [T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?](repeat-contrast.md) The direction changes with overlap selection and a single date. The next test needs independently located callers on new dates.

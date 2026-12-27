@@ -63712,3 +63712,34 @@ Clear denotes fewer than two intervening starts and interrupted denotes
 at least two. The subset command prints 16 and 52 cases. See the plan
 for the full definitions of pooled and false_boundary.
 
+## Does a sperm whale begin to click when it becomes audible
+
+[Page](../theories/current/already-clicking.md), [plan with two amendments](turn-to-starter/gate.md), [the method in words](turn-to-starter/method.md), [second program](turn-to-starter/second/notes.md). Python 3 with numpy, scipy, numba, pyarrow, soundfile and matplotlib. Run from the root of the repository.
+
+**Without the sound,** in seconds, from the published tables. `R` is `experiments/turn-to-starter/results/even`, or `odd` for the weeks in which the rules were made. Each output stands beside its table as a text file:
+
+```sh
+cd "$(git rev-parse --show-toplevel)"; P=experiments/turn-to-starter; R=$P/results/even
+python3 $P/gate.py tell $R $P/begin.csv.gz          # A 85%, B 9%, a faint train before 56% (49 to 60), N (1 - d)2 = 447
+python3 $P/beside.py tell $R                        # 51% (44 to 56) without the false finds, noise, 3 and 8 degrees, listeners
+python3 $P/near.py tell $R                          # the background 12 and 16 degrees beside
+python3 $P/other.py tell $R                         # the same whale 74% (62 to 91), and the count that speaks against it
+python3 $P/inside.py tell $R                        # 100% (89 to 119)
+```
+
+**With the sound,** from the NOAA archive, each file checked against its MD5. `CLICKS` is a folder with the click file `BLE2018-384.parquet` of [T-2986](../tools/whale-minutes.md), `X` an empty folder outside the repository:
+
+```sh
+python3 $P/begin.py CLICKS X/begin.csv BLE2018-384                                  # the beginnings, as in begin.csv.gz
+python3 $P/gate.py pick CLICKS $P/begin.csv.gz even 150 X/even.json                 # odd weeks: odd 80
+python3 $P/gate.py cut X/even.json X/even 4 && python3 $P/other.py cut X/even.json X/even-after 4
+python3 $P/gate.py run CLICKS X/even.json X/even X/out 4
+python3 $P/beside.py run CLICKS X/even.json X/even X/out 4
+python3 $P/other.py run CLICKS X/even.json X/even X/even-after X/out 4
+python3 $P/inside.py run X/even.json X/even X/even-after X/out 4
+python3 $P/near.py run CLICKS X/even.json X/even X/out/near.csv.gz 4
+```
+
+`hum.py` counts the hum once an hour, `marks.py` writes the list of beginnings, `picture.py` the figure, `sample.py` measures 16 beginnings again from the files of the archive and writes their SHA-256. `share.py` of commit 48109be531 has been replaced by `beside.py` and `marks.py`. `around.py` and `known.py` were written by the reviewing agent and stand on the search of `gate.py` and the score of `other.py`: the background beside the beginner on all four sides, and the rhythm where the answer is known (`python3 $P/around.py tell $P/results/odd`, the same for `known.py`). They ran on the odd weeks only. `near.py` was written without a look at `around.py` and gives the same score in each of 2,882 directions.
+
+**Columns.** `results/marks.csv` is explained [on the page](../theories/current/already-clicking.md#how-to-use-it). In `results/*/beginnings.csv.gz` and `near.csv.gz` one row is one search: `turned` or `degrees` is the direction beside the beginning, 0 the beginning itself, `score` the best train, `off` by how many degrees it points elsewhere. A find has 3.6 or more and 5 or less.
