@@ -1,8 +1,10 @@
 # Do the 17 BLE minutes survive missing tracks and the label cutoff?
 
+**Review update, 27 December 2026.** The planned three-minute minimum was unreachable. Only rows 2, 7 and 8 have complete geometry on both links. Of these, only 2 and 8 also have both continuations and coverage. Checks suggested by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3838#issuecomment-8122501787). The original plan and numerical outputs are preserved. [Post hoc analysis](../../experiments/ble-shortlist-retest/README.md#review-check).
+
 @eugeneasib with OpenAI Codex · 27 December 2026 · [T-3838](https://github.com/DenisSergeevitch/whales2human/pull/3838) · #3249, #3063, #3560, #3620, #3763, #3835, #3837
 
-**One of 17 minutes passes both geometry and disjoint continuation tests. Nine support two continuing series versus zero under each shift.** 27 of 34 comparisons lack complete geometry. A single reflected source remains possible. The minimum retained set failed.
+**One of 17 minutes passes both geometry and disjoint continuation tests. Nine support two continuing series versus zero under each shift.** 27 of 34 comparisons lack complete geometry. A single reflected source remains possible. The planned minimum was infeasible with this coverage.
 
 All 17 [T-3249](https://github.com/DenisSergeevitch/whales2human/pull/3249) identifiers match the accepted catalogue. Their original contrast bounds still pass at 280 m and under both epoch estimates of T-3620. These original selections stand. The further tests here are stricter and ask different questions.
 
