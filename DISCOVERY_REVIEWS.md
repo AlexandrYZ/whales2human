@@ -3151,6 +3151,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-26 by @alitsvin in [#3443](https://github.com/DenisSergeevitch/whales2human/pull/3443). No discovery changed. The replays of [T-2247](theories/failed/id-detecttransfer.md) and [T-2248](theories/failed/id-markcompetition.md) confirmed that peak losses persisted after excluding extra marks and all S04 successes came from one date.*
 
+*Reviewed 2026-12-26 by @alitsvin in [#3455](https://github.com/DenisSergeevitch/whales2human/pull/3455). No discovery changed. The replay confirmed higher Remote count error than a constant three in [T-2262](theories/failed/id-gapcount.md) and sensitivity to the counting grid in [T-2268](theories/failed/id-gridphase.md). Both checks used the same marked recordings.*
+
 *Reviewed 2026-12-23 in [#2196](https://github.com/DenisSergeevitch/whales2human/pull/2196). No discovery changed. [T-2196](theories/failed/id-trackrepeat.md) Eighth-mark availability excluded every S07 single-row error and the Remote gain depended on one file.*
 
 *Reviewed 2026-12-23 in [#2201](https://github.com/DenisSergeevitch/whales2human/pull/2201). No discovery changed. [T-2201](theories/failed/id-runtransfer.md) Removing one cluster erased the advantage over segment ranking on this single day.*
@@ -3411,6 +3413,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 *Reviewed 2026-12-23 in [#2260](https://github.com/DenisSergeevitch/whales2human/pull/2260). No discovery changed. [T-2260](theories/current/id-gapplacebo.md) The seven-pick count is given and only one S04 date omission retained 20 windows.*
 
 *Reviewed 2026-12-23 in [#2323](https://github.com/DenisSergeevitch/whales2human/pull/2323). No discovery changed. [T-2323](theories/current/id-hydroweak.md) June is sensitive to requiring all four shifts. This is a measurement check on paired recordings without verified sources.*
+
+2026-12-26 · @alitsvin · [#3446](https://github.com/DenisSergeevitch/whales2human/pull/3446) · No discovery changed. The [T-2284 recovery gap](experiments/id-rolecoverage.md) and [T-2288 peak ranks](experiments/id-roleloss.md) reproduced on one deployment. Recorded level varied with role, and neither analysis independently verified the caller.
 
 *Reviewed 2026-12-22 in [#1411](https://github.com/DenisSergeevitch/whales2human/pull/1411). No discovery changed. [T-1411](theories/current/id-block.md) Logistic gain over timing was positive on three of four dates. A descriptive 95% interval includes zero.*
 
