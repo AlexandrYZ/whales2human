@@ -1,0 +1,9 @@
+place, tags, hunts that begin out of silence, such rows, of these just before a hunt, just after one
+  Azores             30 560 20 0 1
+  Delaware           7 57 4 0 0
+  Dominica           32 265 11 0 2
+  GoM                26 208 11 0 0
+  Kaikoura           6 108 3 1 0
+  Mediterranean      8 94 17 1 1
+  Norway             9 344 65 15 10
+  all                118 1636 131 17 14

@@ -64801,3 +64801,27 @@ and calculated the average absolute error as the larger of the distance
 to the midpoint and half the prediction spread. All ten numeric contrasts
 agreed within 1e−10 m on every row.
 
+## Do hunting clicks begin right after a call
+
+[Page](../theories/current/caller-hunts.md) · [plan](caller-hunts/plan.md) · [calls](caller-hunts/rows.csv) · [the rules](caller-hunts/steady.py), [the program](caller-hunts/callers.py) and [a second one](caller-hunts/second.py) · [inputs with SHA-256](caller-hunts/inputs.csv) · recorded [gate](caller-hunts/gate.txt), [tags](caller-hunts/tags.txt), [hunts taken for calls](caller-hunts/false_rows.txt)
+
+**Not scored yet.** Please do not run `score`: that is done once, not before 28 December 2026, 12:00 UTC, and after the outputs of [T-3198](https://github.com/DenisSergeevitch/whales2human/pull/3198) are public. The steps below read no click of a recording with a call. Python 3.9 or later with numpy and duckdb. 220 MB of click tables are fetched into your folder.
+
+```sh
+E=experiments/caller-hunts; D=your-folder
+python3 -I $E/callers.py calls           # a second: 181 calls, 138 with room. Reads no clicks
+python3 -I $E/callers.py fetch $D
+python3 -I $E/callers.py gate $D | diff - $E/gate.txt && echo the same     # two and a half minutes, four processes
+python3 -I $E/callers.py rehearse $D 200 | diff - $E/rehearsal.txt && echo the same     # four minutes: the whole score on recordings without a call
+python3 -I $E/callers.py hosts 1 > hosts.csv && python3 -I $E/second.py $D hosts.csv     # with room 139, out of silence 132, a hunt begins 3, silent after 130, a hunt had ended 1
+```
+
+`callers.py make LIST` makes `rows.csv` from [the list of T-3198](https://github.com/sergey-nechaev/whales2human/raw/b3a80b1bfc/experiments/coda-answer/rows.csv) (SHA-256 `73699435c8c9e41d2d7f9330e4709eb124294129b98022800c95f878b8f7a15b`).
+
+**The tags** need the table of [S19A](../SOURCES.md#s19a-retagged-deployment), the click list `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) and a folder with the depth files of [S06](../SOURCES.md#s06-depth-and-posture), also scipy. [tools/s06.py](../tools/s06.md) mends the depths. Only counts are printed.
+
+```sh
+E=experiments/caller-hunts
+python3 -I $E/tags.py CODAS.csv clall.txt S06 | diff - $E/tags.txt && echo the same            # a quarter of a minute
+python3 -I $E/false_rows.py clall.txt | diff - $E/false_rows.txt && echo the same              # a minute and a half
+```
