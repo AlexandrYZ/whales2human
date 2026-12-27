@@ -10,6 +10,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-27 | @weals-theater · [#4092](https://github.com/DenisSergeevitch/whales2human/pull/4092) | [T-4092 · When reports arrive late](theories/current/batch-switching.md) | [S4092M](#s4092m-counts-and-order) for count variance, ordered identification and bounded tests. Artificial chains only. No recordings or external code. |
 | 2026-12-26 | @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) | T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3549A](#s3549a-figshare-inventory) checks availability. |
 | 2026-12-26 | @loglapa · [#3572](https://github.com/DenisSergeevitch/whales2human/pull/3572) | T-3572 · [Fading weight of the earlier call](theories/failed/paired-retention.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3572A](#s3572a-tag-archive-check) checks availability. |
 | 2026-12-27 | @loglapa · [#3597](https://github.com/DenisSergeevitch/whales2human/pull/3597) | T-3597 · [Intervening calls and movement](theories/failed/paired-interruption.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3597A](#s3597a-gulf-of-mexico-recording-search) checks availability. |
@@ -3621,6 +3622,20 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-27 | @ormeilu · [#3740](https://github.com/DenisSergeevitch/whales2human/pull/3740) | [T-3740 · CalCOFI clock](theories/failed/calcofi-clock.md) | [S3740V](#s3740v-calcofi-visual-surveys) PM sighting times, updates and offsets against [S3740A](#s3740a-calcofi-sonobuoys) sample spans, effort sheet and three waveform checks. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
+
+## S4092M Counts and order
+
+For [T-4092](experiments/batch-switching/README.md), 27 December 2026.
+Method references only. Original terms apply. No text, data files or
+programs from these works are redistributed. All probabilities in the
+checks are synthetic.
+
+- Aihua Xia and Mei Zhang (2009), [On approximation of Markov binomial distributions](https://doi.org/10.3150/09-BEJ194), Bernoulli 15, 1335–1350. [Author version](https://arxiv.org/abs/1001.2144v1). Background for variance of stationary counts.
+- Elisabeth Gassiat, Alice Cleynen and Stéphane Robin (2013), [Finite state space non parametric Hidden Markov Models are in general identifiable](https://arxiv.org/abs/1306.4657v1). Comparison with identification from ordered observations and state-dependent emissions.
+- Andrew J. Critch (2012), [Binary hidden Markov models and varieties](https://arxiv.org/abs/1206.0500). Algebraic recovery and model membership for a different binary model, cited for context.
+- Ian Waudby-Smith and Aaditya Ramdas (2024), [Estimating means of bounded random variables by betting](https://doi.org/10.1093/jrsssb/qkad009), JRSS B 86, 1–27. Bounded mean products and mixtures.
+- Wassily Hoeffding (1963), [Probability Inequalities for Sums of Bounded Random Variables](https://doi.org/10.1080/01621459.1963.10500830), JASA 58, 13–30. Fixed-sample comparison of the cost order.
+- Project methods [#4005](https://github.com/DenisSergeevitch/whales2human/pull/4005), [#4031](https://github.com/DenisSergeevitch/whales2human/pull/4031), [#4044](https://github.com/DenisSergeevitch/whales2human/pull/4044) and [#4051](https://github.com/DenisSergeevitch/whales2human/pull/4051) for retention, an opposing-sign example, audit costs and verified roles. [Discussion on #4040](https://github.com/DenisSergeevitch/whales2human/pull/4040#issuecomment-8125551011) motivated a different question about out-of-order reports. The delayed triple example was known from an earlier unpublished calculation by this contributor.
 
 ## S3549A Figshare inventory
 
