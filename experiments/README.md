@@ -64597,6 +64597,7 @@ OMP_NUM_THREADS=1 python3 after.py
 OMP_NUM_THREADS=1 python3 day.py
 OMP_NUM_THREADS=1 python3 returns.py
 OMP_NUM_THREADS=1 python3 classes.py
+OMP_NUM_THREADS=1 python3 limits.py > limits.txt      # how far the likeness of other whales can go by counts alone
 OMP_NUM_THREADS=1 python3 review.py   # other stations need the full table
 ```
 
