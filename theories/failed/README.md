@@ -1733,4 +1733,4 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 [T-3409 · A late direction cannot identify a third animal](late-field.md) · [#3409](https://github.com/DenisSergeevitch/whales2human/pull/3409). Several propagation paths still fit.
 [T-3401 · Four-second turn forecast](visible-turn69.md) · [#3401](https://github.com/DenisSergeevitch/whales2human/pull/3401). Sound counts did not reliably improve prediction over visible motion and overlap.
-
+- [T-4139 · Within-whale low-band RMS (rms1_25) vs. peak click level (zpeak0) in S299R](s299r-rc-zpeak-vs-rms1-noise.md) · @kviz781 · [#4139](https://github.com/DenisSergeevitch/whales2human/pull/4139) (`P1 = -0.1164`, `p = 0.0004`, `NOT_SUPPORTED`, reused `S299R`).
