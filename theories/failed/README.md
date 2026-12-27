@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-4072 · Dynamic body acceleration (odba_rms) vs. start depth in reliable S299R RC trains](s299r-rc-odba-vs-depth.md) | `P1` (`12` d, `15` whales, `3,172` obs): `+0.2707` (`p = 0.00098`, CI `[+0.1921, +0.3423]`); guards `G1` `+0.2701` (`p = 0.00293`), `G2` `+0.2834` (`p = 0.00049`), `G3` `+0.0576` (`p = 0.27051`), `G4` `+0.2437` (`p = 0.00098`) (`NOT_SUPPORTED`). | Train start depth pools descent, bottom, and ascent phases (depth `>= 200 m` does not isolate bottom phase), and all `15` whales (`12` day-clusters) are Norwegian males. Next: Test depth vs. `odba_rms` separately within descent, bottom, and ascent phases on multi-region DTAGs with continuous pressure and tri-axial accelerometry. |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
 | [Training-date agreement](paired-transfer.md) | Agreement erased the prior ascent improvement. | Report when the model makes no correction. |
 | [One call at a time](call-influence.md) | No single deletion reversed the leading ascent gain. | Refit before concluding a forecast survives. |
