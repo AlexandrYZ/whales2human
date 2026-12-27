@@ -64670,6 +64670,15 @@ The first two take about a minute of computing each. The third writes the result
 
 Expect `verdict=HETEROGENEOUS_OR_NULL` (`S19A` focal `T_bout = 10 s` `beta_pooled = -0.046220 [-0.056218, -0.037147]`, `p = 0.0262`, `T_bout = 20 s` `-0.021378` `p = 0.3017`; `S782M` coarse file-count proxy `-0.004919 [-0.020848, +0.006580]`, `p = 0.5601`; `S03` structurally ineligible) and `PASS` from `check.py`, which recounts every value in `results.json`. The planned Dominica conditions are met (`s19a_neg_clear` true) and the Mediterranean ones are not (`s782m_neg_clear` false).
 
+## T-3832 (T03, [#3832](https://github.com/DenisSergeevitch/whales2human/pull/3832)) — Could a faint click follow the last mark?
+
+[Plan](s62r-offaxis-blindband/plan.md), [results and replay commands](s62r-offaxis-blindband/results.md#replay-and-verification),
+[analysis](s62r-offaxis-blindband/analyze.py) and [independent recount](s62r-offaxis-blindband/recount.py).
+After development on S07 stereo clips, the detector recovered 361 of 606
+weak pulses added to S62R recordings. Compatible pulses followed 122 of
+687 rows and preceded 127. At fixed row lengths the level test remained sensitive to all
+four simulated fade models. Hidden continuations remain unresolved.
+
 ## T-3594 · Two tempos inside one coda type: not detected by this test
 
 [Note](../theories/failed/within-type-tempo-bimodality.md) · [plan](within-type-tempo-bimodality/plan.md) · [report](within-type-tempo-bimodality/report.md) · [results](within-type-tempo-bimodality/results.json). Python 3.11+ standard library only, from the repository root with external inputs in `$D`:
