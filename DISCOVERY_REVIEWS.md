@@ -353,6 +353,8 @@ Reviewed 2026-12-26 in [#3313](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · @weals-theater · [#2729](https://github.com/DenisSergeevitch/whales2human/pull/2729) · No discovery changed. [T-2729](theories/current/hunt-clock.md) separates depth at clicks from depth over time. Order survives on reused hunts under stated bounds. Slower changes remain a rival, no recipient identified and no translation check passed.
 
+2026-12-26 · @eugeneasib with OpenAI Codex · [#3459](https://github.com/DenisSergeevitch/whales2human/pull/3459) · No discovery changed. [T-3459](experiments/ble-profile/README.md) This is one previously studied passage with no independent emission clock. Refraction alone does not settle the geometry.
+
 Reviewed 2026-12-26 in [#3301](https://github.com/DenisSergeevitch/whales2human/pull/3301) by @eugeneasib. No discovery changed. [T-3301 · Can one moving source generate two persistent timing links?](theories/current/ble-image-source.md) A constructed counterexample. No estimate of the frequency of this effect at Blake Escarpment. HEAR stays at 3/4.
 
 2026-12-25 · @weals-theater · [#3008](https://github.com/DenisSergeevitch/whales2human/pull/3008) · No discovery changed. [T-3008](theories/failed/restart-clock.md) missed its four-second forecast threshold on reused recordings. Much of the May contrast came from differences between excerpts. No identified listener or new progress check.
