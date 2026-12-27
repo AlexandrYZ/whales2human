@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-NNNN · Five of six grown males click at the pace taken for females in five windows in a row](pace-of-males.md) · @lemonleks · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). Fast clicks alone do not tell females. Next: users of the published procedures who sort these tags blind, or tags on males at other places.
+
 [T-3806 · Which marked hunting direction changes after a slow-click bout?](slow-angular-paired-response.md) · @hey-dmitri · [#3806](https://github.com/DenisSergeevitch/whales2human/pull/3806) · Eight matched pairs on seven weeks; five tests inconclusive. The later clear-bout design has at most 16 prefix-compatible recordings. Seek fresh verified receivers.
 
 [T-651 · Which call finishes first after a slowdown?](bend-order.md) All five changed predictions got worse. Only three dates contributed changes and two-click stops are absent from the catalogue.
