@@ -1,0 +1,9 @@
+1000 seasons, 300 tries each. How often is the turn denied, though it is all there is? 5% is fair, chance alone gives 3.6 to 6.4%
+turns of 0.30, own drift made by mean square | one stranger, mean square 7.0%, one stranger, middle 5.6%, one stranger, each 6.7%, two strangers, mean square 7.0%, two strangers, middle 5.4%, two strangers, each 6.7%
+turns of 0.30, own drift made by each        | one stranger, mean square 7.4%, one stranger, middle 5.9%, one stranger, each 7.4%, two strangers, mean square 8.2%, two strangers, middle 6.0%, two strangers, each 7.7%
+turns of 0.36, own drift made by mean square | one stranger, mean square 8.6%, one stranger, middle 6.5%, one stranger, each 8.7%, two strangers, mean square 8.0%, two strangers, middle 5.8%, two strangers, each 8.4%
+turns of 0.36, own drift made by each        | one stranger, mean square 7.8%, one stranger, middle 5.4%, one stranger, each 7.6%, two strangers, mean square 8.6%, two strangers, middle 5.1%, two strangers, each 7.5%
+turns of 0.45, own drift made by mean square | one stranger, mean square 9.2%, one stranger, middle 5.8%, one stranger, each 9.4%, two strangers, mean square 9.2%, two strangers, middle 5.7%, two strangers, each 8.5%
+turns of 0.45, own drift made by each        | one stranger, mean square 10.3%, one stranger, middle 7.6%, one stranger, each 10.0%, two strangers, mean square 9.7%, two strangers, middle 6.2%, two strangers, each 9.5%
+turns of 0.55, own drift made by mean square | one stranger, mean square 12.4%, one stranger, middle 10.3%, one stranger, each 13.0%, two strangers, mean square 12.3%, two strangers, middle 6.8%, two strangers, each 12.7%
+turns of 0.55, own drift made by each        | one stranger, mean square 14.7%, one stranger, middle 10.3%, one stranger, each 15.1%, two strangers, mean square 11.9%, two strangers, middle 6.9%, two strangers, each 12.2%
