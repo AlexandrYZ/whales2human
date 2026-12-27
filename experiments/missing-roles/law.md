@@ -8,9 +8,13 @@ true events unless a step is explicitly called a retained step.
 The state is binary, the next true state switches from 0 with
 probability a and from 1 with probability b, both in (0,1].
 All comparisons begin at a retained mark with the stationary
-distribution at retained events. The observation rate R is the
-retained fraction over the long run, or the reciprocal of the
-mean number of true steps to the next retained event in stationarity.
+distribution at retained events. Define R as the reciprocal of
+the finite mean number of true steps to the next retained event,
+under stationarity at retained events. For an ergodic sequence of
+waiting counts this is also the long-run retained fraction along
+one trajectory, as in the attaining constructions. With a permanent
+mixture of different rates one trajectory can have a different
+limit. We do not identify a pathwise rate in such a mixture.
 
 ## A sign that survives some observation errors
 
