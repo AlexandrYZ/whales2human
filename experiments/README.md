@@ -60141,7 +60141,7 @@ The first 120 MB of an original file are enough. For `80670GOMEX01_197K_S01_RH40
 
 ## Pace by day off eastern Canada
 
-[Result](../theories/failed/day-pace-canada.md) · [plan](day-pace-canada/plan.md) · [scorer](day-pace-canada/day_pace.py), [score](day-pace-canada/score.txt), [counts before it](day-pace-canada/schedule.txt), [trial with paces dealt out](day-pace-canada/trial.txt) · [checks and power before the score](day-pace-canada/before.py), [output](day-pace-canada/before.txt) · [noise](day-pace-canada/background.py), [output](day-pace-canada/background.txt) · [clocks](day-pace-canada/clock.py), [output](day-pace-canada/clock.txt) · [after the score](day-pace-canada/after.py), [output](day-pace-canada/after.txt).
+[Result](../theories/failed/day-pace-canada.md) · [plan](day-pace-canada/plan.md) · [scorer](day-pace-canada/day_pace.py), [score](day-pace-canada/score.txt), [counts before it](day-pace-canada/schedule.txt), [trial with paces dealt out](day-pace-canada/trial.txt) · [checks and power before the score](day-pace-canada/before.py), [output](day-pace-canada/before.txt) · [noise](day-pace-canada/background.py), [output](day-pace-canada/background.txt) · [clocks](day-pace-canada/clock.py), [output](day-pace-canada/clock.txt) · [after the score](day-pace-canada/after.py), [output](day-pace-canada/after.txt) · [second program](day-pace-canada/second.py), its [score](day-pace-canada/second-score.txt) and [spread of the stations](day-pace-canada/second-spread.txt).
 
 Python 3.11 or later with numpy, scipy and numba. Put the 40 tables into `TABLES/test` and `TABLES/development` as the [plan](day-pace-canada/plan.md#run) says and compare them with [inputs.sha256](day-pace-canada/inputs.sha256).
 
@@ -60149,6 +60149,8 @@ Python 3.11 or later with numpy, scipy and numba. Put the 40 tables into `TABLES
 E=experiments/day-pace-canada
 python3 -I $E/day_pace.py score TABLES
 python3 -I $E/after.py TABLES
+python3 -I $E/second.py score TABLES
+python3 -I $E/second.py spread TABLES
 ```
 
 Expect `MAIN  six stations  interval by day against evening -1% (-2% to +1%), log -0.009 (-0.025 to +0.005), 6381 whales by day, 3893 in the evening, 239 weeks` and `-> NO`. About five minutes each on two processes, fixed seeds, no manual step.

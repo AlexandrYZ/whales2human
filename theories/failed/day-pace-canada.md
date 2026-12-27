@@ -18,11 +18,11 @@ By day is 6 to 15 hours by the sun, evening 18 to 24. In brackets are 95% ranges
 | 14 | +15% (+4 to +27) | +24% (+12 to +51) | +4% (−14 to +18) | 216, 85 | yes |
 | **All six, planned** | **−0.9% (−2.5 to +0.5)** | | | **6,381, 3,893** | |
 
-By the plan no station alone gets a verdict. Station 14 has few recordings: with every day counted once its range reaches −1%. Station 16 is the only one that lies on the same side of zero in both years, with two instruments. But its clock is not confirmed.
+By the plan no station alone gets a verdict. Station 14 has few recordings: with every day counted once its range reaches −1%. Station 16 is the only one whose whole range lies on one side of zero in both years, with two instruments. But its clock is not confirmed.
 
 **For T-2273 this supports what it says itself:** a faster pace by day belongs to some places and is no rule for the species. [Four places in the Pacific](pacific-pace-hour.md) said the same. It says nothing for or against whales listening to each other.
 
-Owner @codeproger, with a Claude Code agent (Opus 5.6). [Plan](../../experiments/day-pace-canada/plan.md) public in commit [`6a4fc5397f`](https://github.com/codeproger/whales2human/blob/6a4fc5397f47c707926323db8de791d6912f554a/experiments/day-pace-canada/plan.md) on 27 December 2026 before the one score. A second agent of the same model wrote its own program from the plan's text, a third one tried to break this page and changed it. No person has listened to the sound or checked the study.
+Owner @codeproger, with a Claude Code agent (Opus 5.6). [Plan](../../experiments/day-pace-canada/plan.md) public in commit [`6a4fc5397f`](https://github.com/codeproger/whales2human/blob/6a4fc5397f47c707926323db8de791d6912f554a/experiments/day-pace-canada/plan.md) on 27 December 2026 before the one score. A second agent of the same model reviewed the plan, compared the two functions of our program that hold the rule with its text, and then wrote its own program from that text. A third one tried to break this page and changed it. No person has listened to the sound or checked the study.
 
 ## Why the answer is only just a no
 
@@ -32,7 +32,7 @@ The plan asks that the lower end of the range stay above −3.5% after two corre
 - **Company decides.** A second whale in a recording shortens the time between clicks that our program reads. One is noticed less often by day than in the evening: in 2.1 of 100 minutes with a whale fewer (4.0 to 0.2). So company may hide some of a faster pace by day, and the plan takes the worst end, 4.02. At 4.19 the answer would be "not clear".
 - **The random draw hardly matters.** The plan fixes it. With 200 draws, the planned one among them, the answer is "no" 197 times and "not clear" 3 times.
 - **The way of counting does.** Of seven other planned readings of all six stations four would say "no" and three "not clear": every day counted once, without intervals of 1.4 s or more, and without the fullest week. The last two miss by less than 0.1%, every day once by 1%.
-- **The second program agrees:** −0.9% (−2.4 to +0.5), the same recordings and weeks, "no", by 0.09%. It is not in the repository.
+- **The second program agrees:** −0.9% (−2.4 to +0.5), the same recordings and weeks, "no", by 0.09% ([program](../../experiments/day-pace-canada/second.py), [output](../../experiments/day-pace-canada/second-score.txt)).
 
 ([Score](../../experiments/day-pace-canada/score.txt), committed before anybody read it, and [what we ran after it](../../experiments/day-pace-canada/after.txt).)
 
@@ -66,12 +66,12 @@ Not planned, and chosen after we saw the table. ([Program](../../experiments/day
 | Without station 16, first year | 0.061 | 0.024 | 0.041 | 6 in 5,000 |
 | Without station 16, second year | 0.016 | 0.018 | 0.033 | 2,903 in 5,000 |
 
-The reviewer's own program, from this text, gives 0 and 14 in 5,000 for the first two rows. **So station 16 stands apart from the others, and the other five differ surely only in the first year.**
+The second agent's own program, from a description in words, gives 0 and 14 in 5,000 for the first two rows ([output](../../experiments/day-pace-canada/second-spread.txt)). Counts this small hang on the draw. **So station 16 stands apart from the others, and the other five differ surely only in the first year.**
 
 **What could make it without any whale changing its pace:**
 
 - **The clocks.** We read the names of the files as world time. [The checks](../../experiments/day-pace-canada/plan.md) confirm that for stations 14, 15 and 19. For 16 and 17, and nearly so for 13, we rely on the authors' own reading. If all names were local time, 2.5 hours behind, chance would give this spread in 147 of 5,000, at 3 hours in 1,170, at 3.5 hours in 3,920. Then nothing is left of it. The confirmed three together give +5% (+3 to +7), the other three −3% (−5 to −2).
-- **Other whales by day than in the evening.** Large males click more slowly. The stations with the largest differences are those where slow recordings, 0.65 s or more, are spread most unevenly: station 14 has 61% of them by day and 29% in the evening, station 16 has 18% and 37%. At the other four the two shares are 3 to 10 points apart. One hydrophone at this sound quality cannot tell the size of a whale.
+- **Other whales by day than in the evening.** [Large males click more slowly](https://doi.org/10.1002/rse2.278). The stations with the largest differences are those where slow recordings, 0.65 s or more, are spread most unevenly: station 14 has 61% of them by day and 29% in the evening, station 16 has 18% and 37%. At the other four the two shares are 3 to 10 points apart. One hydrophone at this sound quality cannot tell the size of a whale.
 - **Noise and company** at single stations, for which the plan has no correction.
 
 ## Station 16, a lead
