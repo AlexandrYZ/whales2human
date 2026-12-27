@@ -41,6 +41,32 @@ python -I experiments/adriatic-transfer/check.py "$D" "$D/labels.py" dev
 python -I experiments/adriatic-transfer/check.py "$D" "$D/labels.py" test
 ```
 
-The second command with the script repeats development checks before scoring. Compare its output with result.txt. Four worker processes read sparse ranges, verifying lengths and offsets. Output hashes cover each complete little-endian MTT vector and the selected grid and columns in ascending original index order. Only those ranges were fetched from TPWS. We did not verify whole TPWS file digests.
+The test command repeats development checks before scoring. Compare its output with result.txt. Four worker processes read sparse ranges, verifying lengths and offsets. Output hashes cover each complete little-endian MTT vector and the selected grid and columns in ascending original index order. Only those ranges were fetched from TPWS. We did not verify whole TPWS file digests.
+
+### Check column selection without downloading spectra
+
+@DenisSergeevitch reproduced the development group counts and requested the original annotation SHA-256 and zero-based TPWS column lists. **The original file 206694 SHA-256 and the 81 actual column indices remain unverified in this revision.** DataverseNO downloads failed during review. The deposit lists MD5 `79da08ed89350ab6001d5723b0923173` for the 49,545-byte original. This is the initial file check. A SHA-256 computed on first use alone cannot verify the earlier run.
+
+After obtaining the pinned helper above, run just the following command from a fresh cache or reuse the original six files `annot01.mat` through `annot03.mat` and `raw01.f64` through `raw03.f64`. The latter option needs no network. The cache must be writable because the helper rebuilds its three run tables.
+
+```sh
+python -I experiments/adriatic-transfer/check.py "$D" "$D/labels.py" manifest > "$D/columns.jsonl"
+```
+
+With an empty cache the script fetches the small annotations and only the HDF5 metadata and byte ranges needed for MTT. It checks both development annotations against their pinned SHA-256, checks 206694 against the deposit MD5, and checks all three little-endian MTT vectors against the recorded SHA-256 before selection. It prints three JSON lines only after all checks pass. Each records both file IDs, the annotation and MTT SHA-256, the stable sperm whale run and group counts and `columns_zero_based`. These are the sorted original TPWS columns across all policies, in the order used by the feature digest. The expected counts are 25, 35 and 21. Check the third record for 111 stable sperm whale runs in one group.
+
+Save the trusted manifest separately. Use its path as `REF` on a second run. Both commands compare complete records, including order and every index. The first stops after selection. The second additionally reads selected spectra and levels by range and produces the usual [output](result.txt). Compare the feature digests there to verify the spectral data.
+
+```sh
+REF="$D/columns.jsonl"
+python -I experiments/adriatic-transfer/check.py "$D" "$D/labels.py" manifest --verify-manifest "$REF"
+python -I experiments/adriatic-transfer/check.py "$D" "$D/labels.py" test --verify-manifest "$REF"
+```
+
+The [offline test](test_manifest.py) uses synthetic MAT files and reversed HDF5 timestamps with known original indices. It checks range requests, the union across policies, a network-free replay and rejection of altered checksums or indices. It supplies no observations from the deposit.
+
+```sh
+python -I experiments/adriatic-transfer/test_manifest.py "$D/labels.py"
+```
 
 [Source and credit](../../SOURCES.md#sadria-southern-adriatic-click-detections) · [DataverseNO v1.0, CC0](https://doi.org/10.18710/38HOYX). Alexandra Nathalie Constaratas, Draško Holcer, Özlem Özgöbek and Ana Širović provided the detections, spectral summaries and annotations. RenatBogdanov [identified the deposit](https://github.com/DenisSergeevitch/whales2human/issues/1062#issuecomment-8011212523). Period 03 adds annotation 206694 and TPWS 206692. No source files or selected feature rows are distributed.

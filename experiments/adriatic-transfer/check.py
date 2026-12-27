@@ -1,12 +1,13 @@
 """Sparse TPWS transfer. Run from a file so spawned workers can import it."""
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import redirect_stdout
+import argparse
 import csv
 import hashlib
 import io
+import json
 from pathlib import Path
 import runpy
-import sys
 import time
 import urllib.request
 
@@ -17,6 +18,13 @@ from scipy.io import loadmat
 
 POLICIES = ("stable", "main", "strict", "as1", "as3")
 HELPER = "542f89115586040165237c7f8faf9acc41cf79e26482c22011ad6fe3af37c633"
+
+# Deposit checksum for the original annotation and observed MTT hash from result.txt.
+PERIOD3 = (206694, 49545, 206692, 8135905152)
+ANNOT3_MD5 = "79da08ed89350ab6001d5723b0923173"
+MTT3_SHA = "7ff0ec64283293b59857715c42b8babfd7444eb8a1bcb3bf8984c5f7c73486cb"
+MTT_COUNTS = {1: 1396087, 2: 1908268, 3: 2886978}
+COLUMN_COUNTS = {1: 25, 2: 35, 3: 21}
 
 
 def digest(blob):
@@ -109,27 +117,36 @@ def choose(rows, p, policy, species):
     return picked
 
 
-def period(root, script, p, grid):
+def selection(root, script, p, expected=None):
     helper = library(script)
     if p < 3:
-        _, _, fid, length, _ = helper["FILES"][p]
-        raw, ann = helper["inputs"](root, p)
+        aid, annotation_sha, fid, length, mtt_sha = helper["FILES"][p]
+        raw, ann = helper["inputs"](root, p)  # Checks both file digests.
     else:
-        fid, length = 206692, 8135905152
-        a, b = root / "annot03.mat", root / "raw03.f64"
-        if not a.exists():
-            with urllib.request.urlopen("https://dataverse.no/api/access/datafile/206694",
-                                        timeout=60) as resp:
-                data = resp.read(500_000)
-            require(len(data) == 49545, "annotation size")
-            a.write_bytes(data)
-        require(hashlib.md5(a.read_bytes(), usedforsecurity=False).hexdigest()
-                == "79da08ed89350ab6001d5723b0923173", "deposit checksum")
-        ann = loadmat(a)["ADRIA_JD_03_annot"]
-        if not b.exists():
-            b.write_bytes(helper["get_mtt"](fid, length))
-        raw = np.fromfile(b, "<f8")
-    print("period", p, "MTT count SHA256", len(raw), digest(raw.astype("<f8").tobytes()))
+        aid, size, fid, length = PERIOD3
+        mtt_sha = MTT3_SHA
+        path = root / "annot03.mat"
+        if path.exists():
+            data = path.read_bytes()
+        else:
+            url = f"https://dataverse.no/api/access/datafile/{aid}"
+            with urllib.request.urlopen(url, timeout=60) as resp:
+                data = resp.read(size + 1)
+        require(len(data) == size, "annotation size")
+        require(hashlib.md5(data, usedforsecurity=False).hexdigest() == ANNOT3_MD5,
+                "deposit checksum")
+        annotation_sha = digest(data)
+        if expected is not None:
+            require(annotation_sha == json.loads(expected)["annotation_sha256"],
+                    "annotation 206694 SHA-256 mismatch")
+        ann = loadmat(io.BytesIO(data))["ADRIA_JD_03_annot"]
+        if not path.exists():
+            path.write_bytes(data)
+        blob = helper["cached"](root / "raw03.f64", mtt_sha,
+                                lambda: helper["get_mtt"](fid, length))
+        raw = np.frombuffer(blob, "<f8")
+    require(len(raw) == MTT_COUNTS[p], "MTT count")
+    print("period", p, "MTT count SHA256", len(raw), mtt_sha)
     ix = np.argsort(raw)
     t = raw[ix]
     require(np.isfinite(t).all() and (np.diff(t) > 0).all(), "ambiguous MTT")
@@ -147,6 +164,21 @@ def period(root, script, p, grid):
     print("all runs, annotated length >=3", 1 + (np.diff(t)*86400 > 1.5).sum(), len(rows))
     panel = {k: [r for c in (1, 3) for r in choose(rows, p, k, c)] for k in POLICIES}
     columns = sorted({int(ix[int(r["start"])]) for rs in panel.values() for r in rs})
+    require(len(columns) == COLUMN_COUNTS[p], "selected column count")
+    record = {
+        "period": p, "annotation_id": aid, "annotation_sha256": annotation_sha,
+        "tpws_id": fid, "mtt_sha256": mtt_sha, "columns_zero_based": columns,
+        "stable_code1_runs": sum(r["stable"] == "1" for r in rows),
+        "stable_code1_groups": len({r["group"] for r in rows if r["stable"] == "1"}),
+    }
+    line = json.dumps(record, sort_keys=True)
+    if expected is not None:
+        require(line == expected, f"period {p} selection manifest mismatch")
+    return line, raw, t, ix, fid, length, panel, columns
+
+
+def period(root, script, p, grid, expected=None):
+    _, raw, t, ix, fid, length, panel, columns = selection(root, script, p, expected)
     jobs = [(root / f"part{p}-{i}", script, fid, length, cols.tolist())
             for i, cols in enumerate(np.array_split(columns, min(4, len(columns))))]
     merged = {}
@@ -174,6 +206,7 @@ def period(root, script, p, grid):
 
     return {k: [(r["group"], int(r[k]), *features(r)) for r in rs]
             for k, rs in panel.items()}, grid
+
 
 def compare(train, test, policy):
     x = np.asarray([r[2:] for r in train])
@@ -237,14 +270,37 @@ def compare(train, test, policy):
     show("omit-max", omit.max(axis=0))
 
 
-if __name__ == "__main__":
-    root, script = map(Path, sys.argv[1:3])
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("script", type=Path)
+    parser.add_argument("mode", choices=("dev", "test", "manifest"))
+    parser.add_argument("--verify-manifest", type=Path, metavar="FILE")
+    args = parser.parse_args(argv)
+    root, script = args.root, args.script
     root.mkdir(exist_ok=True, parents=True)
-    one, grid = period(root, script, 1, None)
-    two, grid = period(root, script, 2, grid)
+    expected = [None] * 3
+    if args.verify_manifest is not None:
+        if args.mode == "dev":
+            parser.error("verify all three periods with manifest or test")
+        expected = args.verify_manifest.read_text(encoding="ascii").splitlines()
+        require(len(expected) == 3, "expected exactly three manifest records")
+    if args.mode == "manifest":
+        # Compute every record before writing any. No spectra or levels are read.
+        with redirect_stdout(io.StringIO()):
+            lines = [selection(root, script, p, line)[0]
+                     for p, line in enumerate(expected, 1)]
+        print(*lines, sep="\n")
+        return
+    one, grid = period(root, script, 1, None, expected[0])
+    two, grid = period(root, script, 2, grid, expected[1])
     print("development passed")
-    if sys.argv[3] == "test":
-        three, grid = period(root, script, 3, grid)
+    if args.mode == "test":
+        three, grid = period(root, script, 3, grid, expected[2])
         print("columns recall 1 (timing, +MSP, +MPP), recall 3, mean, MSP gain, MPP gain")
         for k in POLICIES:
             compare(one[k]+two[k], three[k], k)
+
+
+if __name__ == "__main__":
+    main()
