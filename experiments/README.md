@@ -1,6 +1,9 @@
 # Reproduce the findings
 
-[T-2619 · Next whole slow gap](slow-gap/README.md#replay) · [Plan](slow-gap/plan.md). Expect one forecast from 31 paired histories in 56 files, error 443 ms versus 82 ms using the second direction alone.
+## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
+
+[Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
+Check why excluding overlaps reverses the estimate across 647 pairs and why a fixed three-second comparison of 100 repeats remains inconclusive.
 
 [T-2859 · Final caller merge](../theories/current/near-quiet-pruning.md#replay) · [Plan](recheck-near-quiet-caller-pruning/plan.md). Recount 11 dropped rows and zero restorable direction credits on the pinned Gulf archive.
 
@@ -22050,6 +22053,8 @@ For each year there are three tables: recordings ([2022](slow-listeners/2022-rec
 **From the audio**, 600 GB streamed and not kept: `python3 slow.py clicks 2022-recordings.csv "$D/2022"`, then `python3 slow.py table "$D/2022" 2022 2022`. A quick check needs only the recordings with a bout: `python3 slow.py clicks sha256.csv "$D/bouts"`. [`array.json`](slow-listeners/array.json) holds the shape of the three arrays, found from the loud clicks of each year. No step needs a manual decision.
 
 ## Answers to slow clicks
+
+[T-2619 · Next whole slow gap](slow-gap/README.md#replay) · [Plan](slow-gap/plan.md). Expect one forecast from 31 paired histories in 56 files, error 443 ms versus 82 ms using the second direction alone.
 
 [T-2619](../theories/current/slow-click-answers.md) · [plan](slow-answers/plan.md). Does a second male begin slow clicks soon after the first? Python 3.12 with numpy 1.26.4. Inputs are the tables of [T-2038](#slow-clicks-and-hunting-whales), already here. The published numbers are from the first four commands, the correction, the reviewer's count and the exact chance from the last three.
 
