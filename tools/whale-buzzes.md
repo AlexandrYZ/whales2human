@@ -20,13 +20,13 @@ It fetches the recording from NOAA's archive (this one 14 MB) and adds up its fo
 ## What it is good for
 
 - **As a mark of what a whale does.** Most tests here need an animal that changes its behavior at a known second. 746 of the 824 rows with a buzz have the whale from whose side it comes, 647 of them with its number in [the tables of who clicked when](whale-minutes.md), and 539 with its distance and depth
-- **To see what another program or person says of the same places.** The 1,398 other rows are no proven silence: in 405 both readers say no, in 992 one or both say perhaps, and in one they contradict each other. 24 of them are one of the 807 sounds in the beam of another whale
+- **To see what another program or person says of the same places.** The 1,398 other rows are no proven silence: in 405 both readers say no, in 992 one or both say perhaps, and in one they contradict each other. 24 of them are one of the 807 sounds in another beam
 - **To know when to listen,** and how a buzz sounds far from the whale
 
 ## What it is not good for
 
 - **How often whales hunt, or where they hunt more.** Only recordings were read in which we follow whales, and faint buzzes are missed. If a whale is 3 dB fainter, [nearly half of its buzzes are lost to us](https://github.com/lemonleks/whales2human/blob/399a7a1fdb/experiments/closing-in-faint/fainter.md)
-- **Proof of the species, or of a catch.** Two readers see a dense row of clicks that comes faster, no more. Dolphins buzz as well. For a sperm whale speaks that the buzz comes from the side of one that is followed by its usual clicks, and most of all that these stop. So it is in 361 rows, called `firm`. A buzz is an attempt
+- **Proof of the species, or of a catch.** Two readers see a dense row of clicks that comes faster, no more. Dolphins buzz as well. For a sperm whale speaks that the buzz comes from the side of one that is followed by its usual clicks, and most of all that its loud ones come at a quarter of their pace or less meanwhile. So it is in 361 rows, called `firm`. A buzz is an attempt
 
 ## Where they are
 
@@ -39,7 +39,7 @@ It fetches the recording from NOAA's archive (this one 14 MB) and adds up its fo
 | Cape Hatteras | 29 | 10 | 5 | 6 |
 | Six other places | 163 | 11 | 3 | 9 |
 
-*These are rows. 824 rows are 807 sounds, because some were heard in the beams of two whales.*
+*These are rows. 824 rows are 807 sounds, because some were heard in two beams.*
 
 ## How sure is it?
 
@@ -57,7 +57,7 @@ It fetches the recording from NOAA's archive (this one 14 MB) and adds up its fo
 | Read before, both certain then: again | | | 28 of 30 | 28 of 30 |
 | Read before, neither certain then: now both | | | 1 of 30 | 3 of 30 |
 
-*The one empty moment that both call a buzz lies at a row of another beam, 11 degrees to the side, that both call a buzz as well. The rows that were read before are the same 30 and 30 in both columns: 26 of the 30 buzzes were certain for both readers all three times.*
+*The one empty moment that both call a buzz lies at a row of another beam, 11 degrees to the side, that both call a buzz as well. The rows that were read before are the same 30 and 30 in both columns: 26 of the 30 that were a buzz were certain for both readers all three times.*
 
 *The heads link to the plans. `python3 experiments/whale-buzzes/check.py` counts the table, the readers and the two neighbours again, without the internet ([output](../experiments/whale-buzzes/check.txt)). The hours of the neighbours come from [whale-minutes](whale-minutes.md), so it needs the whole repository. What fainter whales lose is counted [on our branch](https://github.com/lemonleks/whales2human/blob/399a7a1fdb/experiments/closing-in-faint/fainter.md).*
 
@@ -78,7 +78,7 @@ It fetches the recording from NOAA's archive (this one 14 MB) and adds up its fo
 | `both_say_buzz`, `firm` | both B. And the whale is known and its usual clicks stop |
 | `late1_us` to `late4_us` | how much later the sound comes to each hydrophone, for hunt.py |
 | `lot` | in which of the four readings it was read |
-| `same_sound` | the name of the same sound in the beam of another whale. **Keep these and all rows of one date together** if you train or test a program, by the date in the name of the recording: 17 rows begin after midnight |
+| `same_sound` | the name of the same sound in another beam. **Keep these and all rows of one date together** if you train or test a program, by the date in the name of the recording: 17 rows begin after midnight |
 
 ## How it was made
 

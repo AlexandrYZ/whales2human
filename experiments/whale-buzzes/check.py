@@ -19,7 +19,7 @@ def table(name):
 
 
 def sounds(rows):
-    """Which sound each row is: one can stand in the beams of two whales or more"""
+    """Which sound each row is: one can stand in two beams or more"""
     up = {r["buzz"]: r["buzz"] for r in buzzes}
 
     def root(x):
@@ -71,7 +71,7 @@ assert all(r["whale_number"] == number(r, WHALES[r["recorder"]]) for r in buzzes
 rest = [r for r in buzzes if not both(r)]
 said = collections.Counter("".join(sorted(r["reader_one"] + r["reader_two"])) for r in rest)
 print(f"The other {len(rest)} rows: none for both {said['NN']}, perhaps for one or both {said['PP'] + said['BP'] + said['NP']}, a buzz for one and none for the other {said['BN']}. "
-      f"The same sound as one of the {len(sounds(yes))}, in the beam of another whale: {sum(bool(sounds([r]) & sounds(yes)) for r in rest)}")
+      f"The same sound as one of the {len(sounds(yes))}, in another beam: {sum(bool(sounds([r]) & sounds(yes)) for r in rest)}")
 print("Place: rows, a buzz for both, firm, dates with one for both")
 places = collections.defaultdict(list)
 for r in buzzes:
