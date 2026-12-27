@@ -120,8 +120,14 @@ Simultaneous views and S01 share dates. Repeated individuals and
 activities can cross dates. No independent replication.
 
 Of 245 [T-2670](paired-context.md) matches, 107 failed roles, four
-were disputed and 11 had other click counts. All 123 passed the
-timing agreement and depth checks. Spacing removed 42. Another
+were disputed and 11 had other click counts.
+Of 123 pairs, one failed the timing check before spacing. For S19A
+lines 2663 and 2733 the even minus odd gap sum was +0.0002249 s
+and −0.0002251 s respectively, giving opposite E flags. All 122
+remaining pairs passed depth checks. Spacing removed 41 overlaps.
+This corrects the earlier attribution of all 42 exclusions to spacing
+after the maintainer's review. The 81 forecasts and scores stand.
+Another
 mark started in 65 of 81 targets. Retrospective wearer credit and
 a matching nonfocal annotation cannot establish caller identity,
 direct arrival, hearing or causality.
