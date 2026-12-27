@@ -99,9 +99,11 @@ def detections(path, stamps):
     return {s: d[stamps == s] for s in sorted(set(stamps))}
 
 
-def rebuild(d, stamp, duration, a):
+def rebuild(d, stamp, duration, a, *, transformed=True):
     # T-2986 stores the transformed delays, without the original extra precision.
-    cal = listen.array(SITE, stamp) | {"T": np.eye(3)}
+    cal = listen.array(SITE, stamp)
+    if transformed:
+        cal = cal | {"T": np.eye(3)}
     kept = tables.alone(listen.whales(d, cal, duration))
     tracks, rows, times = {}, {}, {}
     for n, (s, g, t) in enumerate(kept):
@@ -129,6 +131,10 @@ def forecast(case):
     history = case["x"] + score.clip(case["pre"] - case["pre_prev"], math.log(1.10))
     shift = score.clip(case["cue"] - case["x"], math.log(1.25)) / 4
     return history, history + shift, np.sign(shift)
+
+
+def milliseconds(case):
+    return " ".join(f"{1000 * math.exp(v):.3f}" for v in forecast(case)[:2])
 
 
 def compare(case, d):
@@ -178,6 +184,8 @@ def compare(case, d):
         outcome = "retained"
         changes = ",".join(k for k, x, y in zip(("history", "adjusted", "sign"),
                            forecast(original), forecast(selected)) if abs(x - y) > 1e-12) or "equal"
+        if changes != "equal":
+            print("ms", stamp, milliseconds(original), "->", milliseconds(selected))
     possible = max(first, other) + 150 <= cutoff
     print(key, f"{len(prefix)}/{len(d)}", "slots", int(possible), "history", int(history),
           outcome, reason, changes or "-")

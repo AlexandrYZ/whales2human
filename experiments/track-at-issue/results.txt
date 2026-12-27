@@ -10,8 +10,10 @@ new 20181125T230618Z 2018-11-25 sperm 6 3/0 measured unverified (6, 3, 0, 360, 3
 continuing 20181126T004618Z 2018-11-25 sperm 3 0/1 measured 2134/4028 slots 1 history 1 retained eligible equal
 continuing 20181126T020618Z 2018-11-25 sperm 3 0/1 target_pace_missing unverified (3, 0, 1, 30, 30, 585, 531, 538, 539) vs (3, 0, 1, 30, 30, 585, 531, 538, 571)
 new 20181126T020618Z 2018-11-25 sperm 6 2/0 target_pace_missing unverified (6, 2, 0, 360, 30, 814, 592, 660, 585) vs None
+ms 20181126T084618Z 449.091 458.560 -> 449.091 460.890
 continuing 20181126T084618Z 2018-11-25 sperm 3 0/1 measured 2071/3867 slots 1 history 1 retained eligible adjusted
 new 20181126T084618Z 2018-11-25 sperm 3 2/0 measured unverified (3, 2, 0, 150, 30, 513, 537, 570, 562) vs (3, 2, 0, 150, 30, 513, 537, 575, 562)
+ms 20181126T100618Z 669.900 633.552 -> 668.800 632.512
 continuing 20181126T100618Z 2018-11-25 sperm 5 0/2 measured 2449/3530 slots 1 history 1 retained eligible history,adjusted
 continuing 20181129T094618Z 2018-11-29 sperm 5 2/5 measured 5551/7410 slots 1 history 1 retained eligible equal
 continuing 20181129T100618Z 2018-11-29 sperm 6 0/3 measured unverified (6, 0, 3, 30, 90, 486, 647, 623, 806) vs (6, 0, 3, 30, 90, 531, 647, 623, 806)
@@ -32,6 +34,7 @@ new 20191003T200618Z 2019-10-03 sperm 4 1/0 measured 1291/3014 slots 0 history 1
 continuing 20191030T050618Z 2019-10-26 sperm 4 1/2 measured unverified (4, 1, 2, 30, 30, 561, 482, 511, 544) vs (5, 1, 2, 30, 30, 540, 485, 487, 520)
 new 20191030T070618Z 2019-10-26 sperm 6 3/1 measured unverified (6, 3, 1, 330, 60, 649, 633, 599, 492) vs (6, 3, 1, 330, 60, 652, 633, 599, 493)
 continuing 20191030T110618Z 2019-10-26 sperm 3 0/3 measured unverified (3, 0, 3, 30, 30, 444, 454, 613, 528) vs (3, 0, 3, 30, 30, 434, 454, 613, 528)
+ms 20191031T094618Z 579.773 550.882 -> 581.855 552.060
 continuing 20191031T094618Z 2019-10-26 sperm 4 2/3 target_pace_missing 5227/9631 slots 1 history 1 retained eligible history,adjusted
 new 20191031T094618Z 2019-10-26 sperm 6 6/2 measured 7490/9631 slots 0 history 1 lost matches=0/1 -
 continuing 20191031T114618Z 2019-10-26 sperm 5 3/6 measured unverified (5, 3, 6, 30, 150, 486, 584, 559, 471) vs (6, 3, 5, 30, 150, 489, 600, 563, 559)
