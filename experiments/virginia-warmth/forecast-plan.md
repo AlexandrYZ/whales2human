@@ -133,3 +133,12 @@ python3 forecast.py score
 ```
 
 `SOUND` holds the recordings opened for T-3654, `PIECES` the pieces of the summer plan, both as `RECORDER.TIME.flac`. Needs numpy, scipy, numba and soundfile, and `summer.py` of the [summer plan](../virginia-summer/summer.py).
+
+## Notes, 27 December 2026, after the score
+
+No rule was changed.
+
+- The note under the table of known recordings leaves out one end: with the wider interval −4.2% at VAC2019-510 becomes −4.1%.
+- Step 6 does not say what "the loudest" means: over the background, as in step 3. No piece had more than 315 double pulses, so it never mattered.
+- The sentence under "Order" on the two programs was written before the second agent had brought its own program in line with the last wording. It has since done so, and the two agree on all 597 known recordings and on all 1,682 of the summer.
+- The result is on [the page of T-3830](../../theories/current/virginia-warmth.md#the-forecast-for-the-summer-of-2018).

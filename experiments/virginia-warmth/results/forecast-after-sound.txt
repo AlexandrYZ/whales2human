@@ -1,0 +1,6 @@
+pieces by how far they lie from the foretold line, %
+                            -5   -4   -3   -2   -1   +0   +1   +2   +3   +4   +5   +6   +7   +8
+  by the plan                1    4   50  158   96   40   53   24   48  108  114   60   12    3
+  by the envelope alone      9   39   70  101   82   64   44   53   93   90   79   37    8    2
+  pieces up to 2% above the line: 413, one swing of the sound is 13% of the gap. Of the double pulses 60% have the gap of the piece, 1% one 6% shorter, 14% one 6% longer (each within 2%)
+  the others: 358, one swing of the sound is 11% of the gap. Of the double pulses 58% have the gap of the piece, 11% one 6% shorter, 2% one 6% longer (each within 2%)

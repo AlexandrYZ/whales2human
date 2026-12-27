@@ -2,7 +2,9 @@
 
 **Verdict by the plan: it follows. The warmer the water at the floor, the closer together are the two beats of the click, 4.7% per degree (3.9 to 5.5%).** It holds at both recorders and also among callers of one place. The sound muscles of fish change by 3 to 5.5% per degree. A whale keeps its own temperature, and we would not expect its clicks to follow the water. So this speaks against a sperm whale and for an animal as warm as the water around it, unless other animals take over the same places when the water gets warmer. Which animal it is, nobody has seen.
 
-@codeproger with Claude Code (Claude Opus 5.6) · [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830) · the idea is @crimeacs's, asked in [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654) · [plan, public before any temperature was read](https://github.com/codeproger/whales2human/blob/5ef467aa5ecb4213f12214360749bbea6f021b2a/experiments/virginia-warmth/plan.md) · known clicks, new temperatures
+**It also foretold a summer nobody had measured.** From the temperature alone we said beforehand how the gap would change in July and August 2018. **The change holds:** −4.3% per degree (−5.6 to −3.0), foretold −4.7%. **The level does not, by a hair:** the gap was 2.1% longer than foretold, 2% was allowed. [More below](#the-forecast-for-the-summer-of-2018).
+
+@codeproger with Claude Code (Claude Opus 5.6) · [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830) · the idea is @crimeacs's, asked in [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654) · [plan, public before any temperature was read](https://github.com/codeproger/whales2human/blob/5ef467aa5ecb4213f12214360749bbea6f021b2a/experiments/virginia-warmth/plan.md) · [forecast, public before any gap of that summer was measured](https://github.com/codeproger/whales2human/blob/10e84f751cd6c2093f4dc6a9f50294e94b2fe647/experiments/virginia-warmth/forecast-plan.md)
 
 ![Three panels. At both recorders the gap between the two beats falls as the water gets warmer: from about 4.7 to 3.8 ms between 10 and 14 °C at VAC2018-510, from about 5.3 to 3.9 ms between 9 and 14 °C at VAC2019-510. Third panel: the change is largest, 4.7% per degree, with the temperature at the time of the call, and about 3% with that of 6 to 24 hours before or after.](../../experiments/virginia-warmth/virginia-warmth.png)
 
@@ -28,9 +30,33 @@ A [second program](../../experiments/virginia-warmth/second.py), written by anot
 
 **The pace goes the same way:** the clicks follow each other faster by 9.8% per degree (7.8 to 11.7%). The plan gives no verdict on it, because we expected it to be too weak.
 
+## The forecast for the summer of 2018
+
+In the test above we knew the clicks before we saw the temperature. So we took clicks nobody had measured: 1,682 recordings from the 62 nights of July and August 2018, at the spot of VAC2018-510, half a year before it. We fixed two numbers from the springs, made them public, and only then measured the gaps, once.
+
+![Two panels. Left: the gap in every recording of July and August 2018 with a row of double clicks, and the line foretold from the temperature. Until 26 July most dots lie on the line or just below it, from 27 July on most lie about 5% above it, and both rise and fall with the line. Right: the means of the 62 nights against the temperature. They fall from 4.8 ms at 10 °C to 4.1 ms at 13 °C, like the nights of spring 2019, in part above them.](../../experiments/virginia-warmth/virginia-forecast.png)
+
+| Foretold | Found in 771 recordings with a row, all 62 nights | Verdict by the plan |
+|---|---|---|
+| The gap changes by −4.7% per degree (−5.3 to −4.0) | **−4.3%** (−5.6 to −3.0). −4.7% lies inside. With a level for every 14 nights −4.0% (−5.5 to −2.6). As strong on none of 70 wrong dates | **the forecast holds** |
+| The gap is 4.35 ms at 11 °C, within 2% | the nights lie **2.1%** above, that is 4.44 ms | **the level does not hold** |
+
+Told beside it, without a vote: with the temperature the forecast misses a night by 3.1%, without it by 5.6%. "Holds" means that the two intervals touch, not that the change is exactly −4.7%.
+
+A [second program](../../experiments/virginia-warmth/second_forecast.py), written by another agent from the text of the plan, finds the same clicks, rows and gaps in all 1,682 recordings and gives the same verdicts ([first](../../experiments/virginia-warmth/results/forecast-score.txt), [second](../../experiments/virginia-warmth/results/forecast-second.txt), [every recording](../../experiments/virginia-warmth/results/new-pieces.csv)). We read 12 files of the thermometer and 16 recordings again from the archive, and all agree with our tables ([thermometer](../../experiments/virginia-warmth/results/forecast-sample-heads.csv), [sound](../../experiments/virginia-warmth/results/forecast-sample-sound.csv), with SHA-256).
+
+**Why the level missed: there are two gaps, not one.** We saw this only after the score ([output](../../experiments/virginia-warmth/results/forecast-after.txt)).
+
+- **Two groups.** At the same temperature the recordings fall into two heaps with few between them. 413 lie near the foretold line, 1.6% below it in the middle. 358 lie 4.6% above it. In spring 2019 the same spot had one heap: 80% of its recordings lie from 2.0% below to 2.5% above the line.
+- **The change came in one night.** Until 26 July most recordings belong to the lower group, from 27 July on to the upper one. On 28 nights there are at least two of each, so the thermometer cannot have made it.
+- **Often both sound at once.** In the median recording of one group 11 to 14% of the double clicks have the gap of the other, and only 1 to 2% one as far off to the other side. So there are probably two callers or two kinds of them, or one that changes between two gaps.
+- **Our measure does not make them.** They are also there, less sharp, when we use the envelope alone ([output](../../experiments/virginia-warmth/results/forecast-after-sound.txt)). They lie 6% apart, one swing of the sound is 11 to 13%.
+
+**The link does not come from one group replacing the other.** Before 27 July the gap changes by −3.0% per degree (−4.2 to −1.9), from then on by −5.3% (−5.9 to −4.7). Inside single nights it is −3.7% (−5.3 to −2.2). And the time matters again: −4.3% with the temperature at the time of the call, −3.7 and −3.8% with that of an hour before or after, −2.3 to −3.2% with that of 6 to 24 hours away.
+
 ## Tried after the score
 
-We looked for what could fool us. None of this was planned ([output](../../experiments/virginia-warmth/results/after.txt)).
+These are looks at the springs of 2019 and 2020. We looked for what could fool us. None of this was planned ([output](../../experiments/virginia-warmth/results/after.txt)).
 
 - **Slow trains outside the test do it too.** All 231 trains of the test were picked for their double beat. The tables hold 532 more slow trains of the same months, which the test did not use. Their pace changes by −10.9% per degree (−12.3 to −9.5). They share nights with the test, and perhaps callers.
 - **Whales on the same recorders do not.** The pace of 221 ordinary trains, most of them sperm whales, changes by +0.8% per degree (−3.4 to +4.9). The spacing of their pulses goes the other way, if at all: +3.3% (+0.1 to +6.5).
@@ -45,9 +71,9 @@ We looked for what could fool us. None of this was planned ([output](../../exper
 ## What it does not show
 
 - **Not which animal.** Crabs and squid are as warm as the water too. A change of 4.7% per degree fits a sound made by muscle, it does not prove one.
-- **Other animals may take over.** Animals with a shorter gap could come when the water gets warm, even to the same place. The best test is one animal within one night, and we have too few cases for it: 32 pairs of trains from one direction, about an hour apart, give −2.6% (−5.1 to +0.7). This fits the whole link and also no link. Trains from different directions in one night give −4.4% (−6.9 to −2.6, 193 pairs on 47 nights), but those are different callers.
+- **Other animals may take over.** Animals with a shorter gap could come when the water gets warm, even to the same place. The best test is one animal within one night, and we have too few cases for it: 32 pairs of trains from one direction, about an hour apart, give −2.6% (−5.1 to +0.7). This fits the whole link and also no link. Trains from different directions in one night give −4.4% (−6.9 to −2.6, 193 pairs on 47 nights), but those are different callers. In the summer of 2018 the link holds inside single nights too, but there we have no directions and cannot tell one caller from the next.
 - **Something else in the water.** Currents or another water mass come and go with the temperature. We cannot tell them apart.
-- **Two spots, two springs.** The clicks were known before, only the temperatures were new. We chose the rule on water from elsewhere, but we had seen all gaps and paces.
+- **Two spots, 4 km apart.** The summer of 2018 is new clicks from an old spot. Whether the same holds elsewhere, we do not know.
 
 ## What it changes
 
@@ -55,13 +81,13 @@ We looked for what could fool us. None of this was planned ([output](../../exper
 
 ## Next test
 
-**Clicks nobody has measured.** Foretell the gap from the temperature alone in the summer of 2018, at the recorder VAC2018-506 of the same site, with the change per degree and the gap at 11 °C fixed beforehand. It is being planned under this number. No gap of that summer has been looked at.
+**The two gaps.** If they are two callers, they should come from two directions, each with its own gap. VAC2018-506 lost its directions on 26 June 2018, so this needs the springs of 2019 and 2020 or the first days of that summer. Foretell beforehand: at the same temperature the gap goes with the direction.
 
 **One animal through one night.** Take a caller that stays in one direction for hours while the water warms or cools by a degree or more. If its own gap follows, no other animal has to come in.
 
 ## Data and thanks
 
-Temperature: [ADEON echosounders](../../SOURCES.md#sadeone-adeon-echosounders), University of New Hampshire and Stony Brook University, *AZFP Water Column Sonar Data*, kept by NOAA, [ar040](https://doi.org/10.25921/nchb-gw46) and [ar049](https://doi.org/10.25921/m6ew-9219). We publish the hourly temperatures we worked out from the first 124 bytes of 13,003 files ([2019](../../experiments/virginia-warmth/results/VAC2018-510-floor.csv), [2020](../../experiments/virginia-warmth/results/VAC2019-510-floor.csv)). `hour` is the hour of the file in UTC, `minute` the minute of its first ping, 47 in all but three files. Sound: [ADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive). Borrowed water for the plan: NSF Ocean Observatories Initiative. Fish: Kéver et al. 2015, Papes and Ladich 2011, Ricci et al. 2017, all linked in the plan. The formula of the thermometer is from [T-2135](../../experiments/instruments/echosounder.py).
+Temperature: [ADEON echosounders](../../SOURCES.md#sadeone-adeon-echosounders), University of New Hampshire and Stony Brook University, *AZFP Water Column Sonar Data*, kept by NOAA, [ar040](https://doi.org/10.25921/nchb-gw46) and [ar049](https://doi.org/10.25921/m6ew-9219), and for the forecast [en626](https://doi.org/10.25921/efvb-0k16). We publish the hourly temperatures we worked out from the first 124 bytes of 13,003 files ([2019](../../experiments/virginia-warmth/results/VAC2018-510-floor.csv), [2020](../../experiments/virginia-warmth/results/VAC2019-510-floor.csv)), and of 3,480 more for the [summer of 2018](../../experiments/virginia-warmth/results/VAC2018-506-floor.csv). `hour` is the hour of the file in UTC, `minute` the minute of its first ping, 47 in all but three files. Sound: [ADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive). Borrowed water for the plan: NSF Ocean Observatories Initiative. Fish: Kéver et al. 2015, Papes and Ladich 2011, Ricci et al. 2017, all linked in the plan. The formula of the thermometer is from [T-2135](../../experiments/instruments/echosounder.py).
 
 ## Replay
 
@@ -72,6 +98,15 @@ python3 warmth.py score TRAINS results     # results/score.txt
 python3 second.py TRAINS results           # results/second.txt
 python3 after.py TRAINS results            # results/after.txt
 python3 after.py TRAINS results virginia-warmth.png
+
+python3 forecast.py hear PIECES            # results/new-pieces.csv, 1 minute
+python3 forecast.py score                  # results/forecast-score.txt
+python3 second_forecast.py measure PIECES OUT.csv
+python3 second_forecast.py score OUT.csv results
+python3 forecast_after.py                  # results/forecast-after.txt
+python3 forecast_after.py sound PIECES     # results/forecast-after-sound.txt
+python3 forecast_after.py virginia-forecast.png
+python3 forecast_sample.py                 # 28 files from the archives
 ```
 
-`TRAINS` is the folder [`results` of T-3654](https://github.com/codeproger/whales2human/tree/5ebd77f29bbbdd277fecef6c0a768eace6be0dd4/experiments/virginia-ticks/results). Python 3 with numpy, the figure needs matplotlib.
+`TRAINS` is the folder [`results` of T-3654](https://github.com/codeproger/whales2human/tree/5ebd77f29bbbdd277fecef6c0a768eace6be0dd4/experiments/virginia-ticks/results). `PIECES` holds hydrophone 1 of the first 297 s of the recordings in [the list of the summer plan](../../experiments/virginia-summer/recordings.csv.gz), set `night`, VAC2018-506, at 8 kHz as `VAC2018-506.TIME.flac`. Python 3 with numpy, the forecast needs scipy, numba and soundfile too, the figures matplotlib.
