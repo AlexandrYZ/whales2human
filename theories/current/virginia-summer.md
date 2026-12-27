@@ -1,4 +1,4 @@
-# T-3830 · Does the double click of Virginia Canyons sound every summer night? In 2018 on most nights, not on every one, and never by day
+# T-3830 · Does the double click of Virginia Canyons sound every summer night? In 2018 on most nights, not on every one, and not found by day
 
 **Summer of 2018, by the plan: between yes and no.** The double click sounds on 15 of the 24 nights that the plan counts, 62.5%. A yes needed 90%, a no fewer than half. By day we found it in none of 224 recordings.
 
@@ -10,7 +10,7 @@ Something on or near the sea floor off Virginia makes a [double click](https://g
 
 @codeproger with Claude Code (Claude Opus 5.6) · [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830) · follows [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654) · [plan with two dated amendments](../../experiments/virginia-summer/plan.md) · [replay](../../experiments/README.md#does-the-double-click-of-virginia-canyons-sound-every-summer-night) · stage `SENDER` · exploratory
 
-![Left: share of the recordings of each night with a steady row of double clicks, 1 July to 31 August 2018. In July mostly 40 to 90%, from the end of July mostly under 40%. 24 nights are dark, the plan counts them, 38 are pale, they were too loud for it. Right: how much louder the sea is by night than by day. The difference is greatest at 2 kHz, 18 dB in July and 15 dB in August.](../../experiments/virginia-summer/virginia-summer.png)
+![Left: share of the recordings of each night with a steady row of double clicks, 1 July to 31 August 2018. In July mostly 40 to 90%, from the end of July mostly under 40%. 24 nights are dark, the plan counts them, and 15 of them reach the dashed line of a sixth. For these the bar is the share of the recordings quiet enough for the plan. 38 nights are pale, they were too loud for it, and the bar is the share of all their recordings. Right: how much louder the sea is by night than by day. The difference is greatest at 2 kHz, 18 dB in July and 15 dB in August.](../../experiments/virginia-summer/virginia-summer.png)
 
 ## What we did
 
@@ -28,7 +28,7 @@ We listened to every night recording of July and August 2018 from the recorder V
 | of these in July | 2 of 2 |
 | of these in August | 13 of 22 |
 
-**A second program,** written by another agent from the text of the plan alone, gives the same: 15 of 24 nights, the same ones, and 0 of 224 by day ([output](../../experiments/virginia-summer/second/score.txt)). The two judge 28 of the 1,682 night recordings differently, because they do not find quite the same double clicks. It also found what the first text of the plan lacked, above all the pitch of the planted click, on which the test of the rule hung ([notes](../../experiments/virginia-summer/second/notes.md), amendment 1).
+**A second program,** written by another agent from the text of the plan alone, gives the same: 15 of 24 nights, the same ones, and 0 of 224 by day ([output](../../experiments/virginia-summer/second/score.txt)). The two judge 28 of the 1,682 night recordings differently ([output](../../experiments/virginia-summer/results/row-check.txt)), because they do not find quite the same double clicks. It also found what the first text of the plan lacked, above all the pitch of the planted click, on which the test of the rule hung ([notes](../../experiments/virginia-summer/second/notes.md), amendment 1).
 
 The plan drops recordings whose background is more than 10 dB over that of our test recordings, and nights with fewer than 15 left. That took away 38 of 62 nights, nearly all of July.
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""The longest row of the plan, point 5, counted three ways on 400 made-up series of pulses: summer.py, the second program, and a plain search through all rows.
+"""The longest row of the plan, point 5, counted three ways on 400 made-up series of pulses: summer.py, the second program, and a plain search through all rows. Then, from the published tables, how often the programs and the first count differ on a night recording.
 
   row_check.py > results/row-check.txt"""
+import csv
 import pathlib
 import sys
 
@@ -36,3 +37,5 @@ now = [summer.row_by_plan(t, *RULE)[0] for t in series]; second = [len(recount.l
 alike = lambda a, b: sum((x if x > 1 else 0) == (y if y > 1 else 0) for x, y in zip(a, b))
 print(f"400 made-up series of 5 to 25 pulses, one a second. row_by_plan gives the length of the second program in {alike(now, second)}, of the plain search in {alike(now, [plain(t, *RULE) for t in series])}")
 print(f"the first rule gives a longer row in {sum(a > b for a, b in zip(first, now))} and a shorter one in {sum(a < b for a, b in zip(first, now))}")
+has = lambda path: {r["recording"]: int(r["row"]) >= summer.ROW for r in csv.DictReader(open(HERE / path)) if r["recorder"] == "VAC2018-506"}; ours, other, old = has("results/night.csv"), has("second/night.csv"), has("results/either-step/night.csv")
+print(f"{len(ours)} night recordings of the summer of 2018: the two programs differ on a row in {sum(ours[k] != other[k] for k in ours)}. Against the first count {sum(old[k] and not ours[k] for k in ours)} lost their row and {sum(ours[k] and not old[k] for k in ours)} got one")

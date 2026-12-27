@@ -64,6 +64,8 @@ This is not the rule of T-3654. That one needs four hydrophones and sound up to 
 | Virginia Canyons by night, no slow train in the table | 45 of 69 |
 | Blake Escarpment, Savannah Deep and Northeast Channel | 1 of 158 |
 
+*Added on 27 December 2026: this table is the [first count](results/either-step/known.txt). By the [corrected program](results/known.txt) the second row is 1 of 96 and the third 44 of 69.*
+
 The 45 of 69 are no surprise. The tables take only trains that keep a steady direction, and there are often two callers or more at once. The published night piece of the New Jersey chorus gives rows of 9, 18, 14 and 13 double pulses in four pieces, its day piece 0 ([`jersey.txt`](results/jersey.txt)).
 
 ## The gate, before the nights are opened
@@ -169,7 +171,7 @@ At the time of this note the program had begun to hear the set "night", with VAC
 | All night recordings with a row, of 1,682 | 618 | 620 | 626 |
 | Day recordings with a row, of 224 | 0 | 0 | 0 |
 
-The verdict is the same, "between". 16 recordings lost their row and 18 got one. 20 August fell from 4 to 3 recordings with a row, of 20, and 25 August from 3 to 2, of 16. On the recordings opened for T-3654, where the rule was chosen, one of 96 by day now has a row, before it was none. The first outputs are kept in [`results/either-step`](results/either-step).
+The verdict is the same, "between". 16 recordings lost their row and 18 got one ([output](results/row-check.txt)). 20 August fell from 4 to 3 recordings with a row, of 20, and 25 August from 3 to 2, of 16. On the recordings opened for T-3654, where the rule was chosen, one of 96 by day now has a row, before it was none. The first outputs are kept in [`results/either-step`](results/either-step).
 
 The second program had this right from the start. Its two nights fewer were the sign, and we took them for small differences in finding the double clicks.
 

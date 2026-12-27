@@ -3,6 +3,7 @@
 
   gap_sets.py tell              results/gap-sets.txt, from the two tables of pulses. Needs no sound
   gap_sets.py sample            results/gap-sets-sample.csv: every recording with two rows at once read again from the archive, with name, SHA-256 and the time of every click of both rows. Some 0.7 GB, none is kept
+  gap_sets.py second            results/gap-sets-second.txt: how many recordings with two rows at once the second program found too. Needs no sound
   gap_sets.py draw FIGURE.png   (needs matplotlib)
   gap_sets.py hear PIECES SOUND results/gap-sets-pulses.csv.gz and gap-sets-pulses-spring.csv.gz: every double pulse of the recordings that count, its sample at 8 kHz, its gap, and its gap by the envelope alone in the whole band and in two parts of it, in 1/64 ms
 
@@ -279,6 +280,11 @@ def sample():
     print(len({r[1] for r in out}), "recordings,", len(out) // 2, "pairs of rows, the same when read again:", sum(r[-1] == "yes" for r in out), "of", len(out), "rows")
 
 
+def second():
+    ours = {r["object"].split(".")[-2] for r in csv.DictReader(open(f.OUT / "gap-sets-sample.csv"))}; text = (f.OUT / "second-two-gaps.txt").read_text().split("  recording  ")[1]; other = {w[0] for w in map(str.split, text.splitlines()) if w and w[0][:4] == "2018" and w[0][-1] == "Z"}
+    print(f"two rows at once: {len(ours)} recordings here, {len(other)} by the second program, {len(ours & other)} of them the same. Only there: {' '.join(sorted(other - ours))}")
+
+
 def draw(target):
     import matplotlib
     matplotlib.use("Agg")
@@ -303,4 +309,4 @@ def hear(pieces, sound):
 
 
 if __name__ == "__main__":
-    {"hear": hear, "tell": tell, "sample": sample, "draw": draw}[sys.argv[1]](*sys.argv[2:])
+    {"hear": hear, "tell": tell, "sample": sample, "second": second, "draw": draw}[sys.argv[1]](*sys.argv[2:])
