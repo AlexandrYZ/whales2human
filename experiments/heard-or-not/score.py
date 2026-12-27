@@ -4,6 +4,7 @@ python3 -I experiments/heard-or-not/score.py --self-test
 python3 -I experiments/heard-or-not/score.py --check      quotes stand on the pages, numbers stand in the quotes
 python3 -I experiments/heard-or-not/score.py              the two votes and the named checks
 python3 -I experiments/heard-or-not/score.py --corrected  the same with added.csv, written after the first score
+python3 -I experiments/heard-or-not/score.py --third      the same with third.csv too, written after review, and more checks
 """
 import csv
 import random
@@ -71,17 +72,29 @@ def flat(s):
     return re.sub(r"\s+", " ", re.sub(r"\]\([^)]*\)", "]", s)).strip()
 
 
-def corrected():
-    """codes.csv with the rows of added.csv, which replace a row of the same page and type, and a page's `nothing`."""
-    new = list(csv.DictReader((HERE / "added.csv").open()))
-    gone = {(r["page"], r["type"]) for r in new} | {(r["page"], "nothing") for r in new}
-    return [r for r in csv.DictReader((HERE / "codes.csv").open()) if (r["page"], r["type"]) not in gone] + new
+def table(name):
+    return list(csv.DictReader((HERE / name).open()))
 
 
-def load():
-    pages = {r["page"]: r for r in csv.DictReader((HERE / "frame.csv").open())}
+def corrected(*names):
+    """codes.csv with the rows of each file, which replace a row of the same page and type, and a page's `nothing`."""
+    old = table("codes.csv")
+    for name in names:
+        new = table(name)
+        gone = {(r["page"], r["type"]) for r in new} | {(r["page"], "nothing") for r in new}
+        old = [r for r in old if (r["page"], r["type"]) not in gone] + new
+    return old
+
+
+def files():
+    """added.csv for --corrected, added.csv and third.csv for --third."""
+    return ["added.csv", "third.csv"] if "--third" in sys.argv else ["added.csv"] if "--corrected" in sys.argv else []
+
+
+def load(coded):
+    pages = {r["page"]: r for r in table("frame.csv")}
     rows = []
-    for r in corrected() if "--corrected" in sys.argv else csv.DictReader((HERE / "codes.csv").open()):
+    for r in coded:
         r.update({k: pages[r["page"]][k] for k in ("owner", "recordings", "cue")})
         if r["better"] in ("higher", "lower"):
             r["x"] = ahead(r)
@@ -124,6 +137,58 @@ def check(rows):
     return bad
 
 
+def apart(r):
+    """Distance of the two numbers as a part of the larger one."""
+    a, b = number(r["real"]), number(r["control"])
+    return abs(a - b) / max(abs(a), abs(b)) if a != b else 0
+
+
+def pairs(H, U):
+    """Pages with both comparisons: how often the answer changes with the stand-in, and the difference of the two shares."""
+    u = {r["page"]: r["x"] for r in U}
+    both = [(r["owner"], r["x"], u[r["page"]]) for r in H if r["page"] in u]
+    n = Counter((d, e) for _, d, e in both)
+    print(f"{len(both)} pages with both. Ahead of displaced {sum(d == 1 for _, d, _ in both)}, of these behind unheard {n[1.0, 0.0]}. "
+          f"Behind displaced {sum(d == 0 for _, d, _ in both)}, of these ahead of unheard {n[0.0, 1.0]}")
+    groups = defaultdict(list)
+    for o, d, e in both:
+        groups[o].append(d - e)
+    groups, rng = list(groups.values()), random.Random(1)
+    a, b = [], []
+    for _ in range(DRAWS):
+        pick = rng.choices(groups, k=len(groups))
+        a.append(sum(map(sum, pick)) / sum(map(len, pick)))
+        b.append(sum(sum(g) / len(g) for g in pick) / len(pick))
+    for name, mid, draws in (("equal pages", sum(map(sum, groups)) / len(both), a),
+                             ("equal owners", sum(sum(g) / len(g) for g in groups) / len(groups), b)):
+        draws.sort()
+        print(f"  displaced share less unheard share, {name}, {len(groups)} owners: {100 * mid:+.1f} points "
+              f"({100 * draws[int(TAIL * DRAWS)]:+.1f} to {100 * draws[int((1 - TAIL) * DRAWS) - 1]:+.1f})")
+
+
+def after_review(H, U):
+    """Asked for in the review of 27 December 2026. No vote."""
+    print("\nAfter review, no vote")
+    pairs(H, U)
+    doubt = load(table("doubtful.csv"))[1]
+    for name, S in (("displaced", H), ("unheard", U)):
+        for folder in ("current", "failed"):
+            print(" ", line(f"{name}, folder {folder}", [r for r in S if f"/{folder}/" in r["page"]]))
+        for k in ("Norway", "Dominica 2014-2016"):
+            print(" ", line(f"{name} without {k}", [r for r in S if r["recordings"] != k]))
+        for least in (.01, .05):
+            print(" ", line(f"{name}, numbers at least {least:.0%} apart", [r for r in S if apart(r) >= least]))
+        extra = [r for r in doubt if r["type"] == name]
+        print(" ", line(f"{name} with the {len(extra)} doubtful rulings counted", S + extra))
+        order = [{(r["page"], r["type"]) for r in table(f)} for f in ("codes.csv", "added.csv")]
+        for k, title in enumerate(("page and type coded in the first pass", "new in the second pass", "new in the third pass")):
+            part = [r for r in S if (0 if (r["page"], name) in order[0] else 1 if (r["page"], name) in order[1] else 2) == k]
+            c = Counter(r["x"] for r in part)
+            print(f"  {name}, {title}: {c[1.0]} ahead, {c[0.0]} behind, {c[.5]} equal")
+        top = {o for o, _ in Counter(r["owner"] for r in S).most_common(4)}
+        print(f"  {name}, four owners with most pages: {sum(r['owner'] in top for r in S)} of {len(S)}")
+
+
 def self_test():
     mk = lambda real, control, better: {"real": real, "control": control, "better": better}
     assert ahead(mk("4", "6.5", "lower")) == 1 and ahead(mk("4", "6.5", "higher")) == 0
@@ -140,9 +205,9 @@ if __name__ == "__main__":
     if "--self-test" in sys.argv:
         self_test()
         sys.exit()
-    pages, rows = load()
+    pages, rows = load(corrected(*files()))
     if "--check" in sys.argv:
-        sys.exit(bool(check(rows)))
+        sys.exit(sum(check(part) for part in ([rows, load(table("doubtful.csv"))[1]] if "--third" in sys.argv else [rows])) > 0)
     scored = [r for r in rows if "x" in r]
     every = [r for r in scored if r["sub"] == "all"]   # plan.md, note of 27 December, rule 1: no vote
     H, U = ([r for r in scored if r["type"] == t and r["sub"] != "all"] for t in ("displaced", "unheard"))
@@ -168,3 +233,5 @@ if __name__ == "__main__":
         print(" ", line(f"{name} without equal pairs", [r for r in S if r["x"] != .5]))
         plan = [r for r in S if planned(r["page"], name) == "yes"]
         print(" ", line(f"{name}, control named in the plan", plan))
+    if "--third" in sys.argv:
+        after_review(H, U)

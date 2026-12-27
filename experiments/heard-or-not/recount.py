@@ -5,6 +5,7 @@ python3 -I experiments/heard-or-not/recount.py
 import csv
 import random
 from fractions import Fraction
+from math import comb
 from pathlib import Path
 from statistics import quantiles
 
@@ -22,12 +23,21 @@ def value(text):
 
 owner = {p["page"]: p["owner"] for p in table("frame.csv")}
 first = {(r["page"], r["type"]): r for r in table("codes.csv")}
-both = dict(first)
-for r in table("added.csv"):
-    both.pop((r["page"], "nothing"), None)
-    both[r["page"], r["type"]] = r
 
-for title, codes in (("first pass", first), ("corrected", both)):
+
+def later(old, name):
+    new = dict(old)
+    for r in table(name):
+        new.pop((r["page"], "nothing"), None)
+        new[r["page"], r["type"]] = r
+    return new
+
+
+both = later(first, "added.csv")
+third = later(both, "third.csv")
+stages = ("first pass", first), ("corrected", both), ("third pass", third)
+
+for title, codes in stages:
     for kind in ("displaced", "unheard"):
         halves = {}                                      # owner -> list of 2, 1, 0 for ahead, equal, behind
         for (page, t), r in codes.items():
@@ -48,7 +58,7 @@ for title, codes in (("first pass", first), ("corrected", both)):
 
 # Not planned. Looked at after the score: do pages that print a tail, as in T-2970, lean more than the others?
 print()
-for title, codes in (("first pass", first), ("corrected", both)):
+for title, codes in stages:
     rows = [r for (p, t), r in codes.items() if t == "displaced" and r["sub"] != "all" and r["better"] in ("higher", "lower")]
     tails = [r for r in rows if value(r["control"]) == Fraction(1, 2) and r["better"] == "lower" and value(r["real"]) <= 1]
     other = [r for r in rows if r not in tails]
@@ -57,3 +67,17 @@ for title, codes in (("first pass", first), ("corrected", both)):
     low = sum(value(r["real"]) <= Fraction(1, 20) for r in tails)
     print(f"{title:10} tails: {wins} of {len(tails)} below .5, {low} at or below .05 where {len(tails) / 20:.0f} are expected. "
           f"Other scores: {rest} of {len(other)} ahead")
+
+# After review. Do comparisons that were found late lean like those of the first pass? Exact two-sided test of the counts.
+print()
+for kind in ("displaced", "unheard"):
+    side = {}
+    for key, r in third.items():
+        if key[1] == kind and r["sub"] != "all" and r["better"] in ("higher", "lower"):
+            gap = (value(r["real"]) - value(r["control"])) * (1 if r["better"] == "higher" else -1)
+            if gap:
+                side[key[0]] = (key in first, gap > 0)
+    a, b, c, d = (sum(v == w for v in side.values()) for w in ((True, True), (True, False), (False, True), (False, False)))
+    ways = {k: comb(a + b, k) * comb(c + d, a + c - k) for k in range(max(0, a - d), min(a + b, a + c) + 1)}
+    p = sum(w for w in ways.values() if w <= ways[a]) / sum(ways.values())
+    print(f"{kind:9} first pass {a} ahead, {b} behind. Found later {c} ahead, {d} behind. p = {p:.3f}")
