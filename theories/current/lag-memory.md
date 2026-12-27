@@ -110,3 +110,15 @@ The next useful measurement is a continuous sequence with independent
 onset picks, clock calibration and source localization. Retain every
 intervening event, including those still running, and test on new dates
 against a measured error model before interpreting switches.
+
+## Follow-up on the first click
+
+[T-3790](https://github.com/DenisSergeevitch/whales2human/pull/3790)
+reproduced this start-time score. In 15 of 455 links no longest
+within-series match under a 5 ms spread pairs the two first clicks.
+Replacing only those start differences with median matched-click
+delays leaves positive average gains against One or alternation,
+but a date deletion reverses both. Removing windows that touch those
+15 links also loses the deletion test. The result above is about
+listed onsets. Its extension to delays between corresponding clicks
+is unsupported. These are exploratory controls on the same rows.
