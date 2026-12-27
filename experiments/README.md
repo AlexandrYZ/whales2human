@@ -57307,7 +57307,7 @@ Expect `--selftest` `3/3 PASS`; primary `PASS_DECAY` across `16/16` dates (`p_au
 
 ### Years shuffled once per clan or unit in T-1854
 
-Correction of 27 December 2026, [#9999](https://github.com/DenisSergeevitch/whales2human/pull/9999): [result](../theories/failed/tempo-decades-confounds.md#corrected-27-december-2026-call-types-of-one-year-are-not-independent) · [plan](tempo-decades-confounds/shared-year-plan.md) · [program](tempo-decades-confounds/shared_year.py) · [saved output](tempo-decades-confounds/shared-year.txt) · [second count](tempo-decades-confounds/check_shared_year.py). The program needs Python 3.11 or newer and nothing else, the second count also NumPy (tested with 2.2.5). Same two tables as above. `score.py` checks their digests.
+Correction of 27 December 2026, [#4033](https://github.com/DenisSergeevitch/whales2human/pull/4033): [result](../theories/failed/tempo-decades-confounds.md#corrected-27-december-2026-call-types-of-one-year-are-not-independent) · [plan](tempo-decades-confounds/shared-year-plan.md) · [program](tempo-decades-confounds/shared_year.py) · [saved output](tempo-decades-confounds/shared-year.txt) · [second count](tempo-decades-confounds/check_shared_year.py). The program needs Python 3.11 or newer and nothing else, the second count also NumPy (tested with 2.2.5). Same two tables as above. `score.py` checks their digests.
 
 ```sh
 E=experiments/tempo-decades-confounds

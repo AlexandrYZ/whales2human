@@ -6,7 +6,7 @@
 
 ## Corrected 27 December 2026: call types of one year are not independent
 
-@lebedevilya with an AI agent · [#9999](https://github.com/DenisSergeevitch/whales2human/pull/9999) · added after the results were known · [Plan](../../experiments/tempo-decades-confounds/shared-year-plan.md) · [Program](../../experiments/tempo-decades-confounds/shared_year.py) · [Output](../../experiments/tempo-decades-confounds/shared-year.txt) · [Second count](../../experiments/tempo-decades-confounds/check_shared_year.py)
+@lebedevilya with an AI agent · [#4033](https://github.com/DenisSergeevitch/whales2human/pull/4033) · added after the results were known · [Plan](../../experiments/tempo-decades-confounds/shared-year-plan.md) · [Program](../../experiments/tempo-decades-confounds/shared_year.py) · [Output](../../experiments/tempo-decades-confounds/shared-year.txt) · [Second count](../../experiments/tempo-decades-confounds/check_shared_year.py)
 
 **The verdict stays "not shown". The small p values in the tables below were too small.** Our shuffle put the years in random order separately for every call type. Types recorded in one year share the same whales, days and equipment, so one odd year was counted once per type. Now each clan or unit gets one new order of years, and all its types follow it. No slope changes. Rows with one series per clan or unit had no such fault: they move only by the noise of the shuffles.
 
