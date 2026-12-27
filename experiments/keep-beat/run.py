@@ -244,8 +244,42 @@ def challenge(pairs, complete):
     print('gain fell', sum(v<0 for v in change), float(mean(change)) if change else '-')
 
 
+def coverage(full, n):
+    """Retrospective availability only. Each candidate uses two closed windows."""
+    blocks = defaultdict(list)
+    nearest = []
+    for a, controls in full:
+        if len(a.lines)<n:
+            continue
+        found = False
+        for b in controls:
+            if len(b.lines)<n:
+                continue
+            one, two = ((z.start, t[z.lines[n-1]]) for z in (a, b))
+            if one[1]<two[0] or two[1]<one[0]:
+                if not found:
+                    nearest.append((a, b))
+                    print('separate match', n, a.c.group, a.c.b, b.c.anchor, a.lines[:n], b.lines[:n])
+                    found = True
+                blocks[a.c.key[:3]].append((one, two))
+
+    def largest(pool):
+        if not pool:
+            return 0
+        first, rest = pool[0], pool[1:]
+        allowed = [r for r in rest if all(u[1]<v[0] or v[1]<u[0] for u in first for v in r)]
+        return max(1+largest(allowed), largest(rest))
+
+    by = summarize(nearest, lambda r: (*r[0].errors()[:n-1], *r[1].errors()[:n-1]))
+    print('coverage', n, sum(map(len, blocks.values())), len(nearest), len(by),
+          sum(largest(pool) for pool in blocks.values()), avg(by))
+
+
 def panel(real, control, full, label):
     print('panel', label)
+    if label == 'early':
+        coverage(full, 2)
+        coverage(full, 3)
     for side in (real, control):
         ok = [v for v in side if len(v.lines)>=2]
         print('paths', len(side), Counter((len(v.lines), v.status) for v in side),
