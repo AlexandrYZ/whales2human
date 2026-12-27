@@ -21753,6 +21753,13 @@ P, C, X, age, extra, rotation, cleaned P, cleaned C, roles and fixed cap. No man
 
 ## Wearer joining beyond its own cycle
 
+**[Correction and independent replays](join-correction/README.md).**
+The original self-test moves a continuation but never removes it.
+A later click can change a shared input. See the [provisional ending
+refit](join-end-audit/README.md), [every-click waits](join-eligibility/README.md)
+and [delayed labels](join-blind/README.md). The original programs
+below reproduce the historical calculation.
+
 [T-737](../theories/current/wearer-join.md) · [plan](wearer-join-plan.md). Inputs: [S19A](../SOURCES.md#s19a-retagged-deployment) `dswp-2014-2016-retagged-maor-2025.csv` and [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv`, saved as `$D/S19A/` and `$D/S01/`. Both scripts verify [wearer-join.sha256](wearer-join.sha256). Standard library only (Python 3.11+; tested on 3.12.3).
 
 ```sh
