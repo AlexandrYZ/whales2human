@@ -33,3 +33,21 @@ Waits of 1 to 12, 12 to 25, 25 to 45 and 45 to 90 minutes. Whales of one size. S
 ## Afterwards
 
 Depth and course need a distance, and only 300 of these whales have one. Counting shows too few pairs. For them the spacing has to be read from the sound for the whales of two ends. That gets a plan of its own.
+
+## Outcome of the first step
+
+**Not shown.** +0.09 (-0.04 to 0.20), without the heaviest date +0.04 (-0.06 to 0.14), 1,630 pairs on 54 dates ([output](score.txt)).
+
+# Second step: depth and course
+
+Written 27 December 2026, 08:43 UTC, before any depth or course was compared under this rule. The outcome for the pace was known.
+
+- **New sizes.** [`spacing.py`](spacing.py) read the spacing of 3,195 whales of [two ends](../two-ends/README.md) from the sound, by the unchanged rules of `length.py`. 1,295 are clear ([table](ranged.csv)). The recorders of 2017 to 2018 and AMAR508 were sampled too low.
+- **The rule was tried on single whales first** ([output](single.txt)). The first and the second half of one track lie more than 0.3 ms apart in 11%, two tracks that are most likely one whale in 8% (3 of 36). Two whales at random in 74%. So a returning whale is taken for another one in about one of ten cases.
+- **Room for that.** By how often sizes agree, 21% (depth) and 24% (course) of all pairs are one whale come back ([counts](ranged-count.txt)). With 11% misread these are 5% and 7% of the pairs of different size. Even if such a whale were its own exact copy, it would add no more than 0.07. **So the whole interval has to lie above 0.07, not above 0.**
+- **Depth:** freed recorder by recorder of bearing, size and distance (second degree), in its own spread. **Course:** speed across the line of sight with its zero kept, as in two ends.
+- Same pairs rule and score: more than 0.3 ms apart, 1 to 45 minutes, later whale counts once.
+- **Passes:** interval by dates above 0.07, also without the heaviest date. Dates turned round come as high in at most 2.5%. The same for whole runs of dates, with and without the heaviest run. Otherwise **not shown**. Each measure is judged alone.
+- **Pairs:** 1,994 on 50 dates for the depth, 960 on 41 for the course.
+- **Power** ([output](ranged-power.txt)): a shared part of 0.35 at one moment passes in 92% (depth) and 62% (course), 0.20 in 33% and 14%, nothing shared in 0%. So "not shown" says little for the course.
+- **No vote:** waits, angles, recorders, whales of one size, whales 3 to 15 days apart.
