@@ -64349,3 +64349,15 @@ selected donors with Euclidean distances, fitted training slopes by
 summing case contributions and compared both candidate directions at
 each step. All indices matched. Distances squared and all nine score
 columns matched to 1e−10. This checks arithmetic on the same dates.
+
+### T-4161 · Permutation-referenced lag-1 opening interval (ICI1) persistence across four ocean catalogues (Exploratory)
+
+[Result](../theories/current/cross-ocean-seq-ici1-lag1-perm.md) · [plan](cross-ocean-seq-ici1-lag1-perm/plan.md) · [scorer](cross-ocean-seq-ici1-lag1-perm/score.py) · [stdlib verifier](cross-ocean-seq-ici1-lag1-perm/check.py). Reuses pinned `S02`, `S782M` (`clean`, 33 `T-3340` duplicates excluded), `S01`, and `S03` outside the repository.
+
+```bash
+python3 -I experiments/cross-ocean-seq-ici1-lag1-perm/score.py --self-test
+python3 -I experiments/cross-ocean-seq-ici1-lag1-perm/score.py --data-dir "$D" --json-out "$D/t4161.json"
+python3 -I experiments/cross-ocean-seq-ici1-lag1-perm/check.py --data-dir "$D" --score-json "$D/t4161.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"`, and `CHECK_PASS counts_exact=True`.
