@@ -1,5 +1,7 @@
 # Discovery review history
 
+2026-12-27, @antonakulov, NEW. No discovery changed. [Stereo returns at short pulse spacings](experiments/ipi-stereo-return/results.md) failed the recurrence rule on one reused tag. Neither Hear nor Caller gains a check.
+
 2026-12-26 · @loglapa · [#3516](https://github.com/DenisSergeevitch/whales2human/pull/3516) · No discovery changed. T-3516 · [Timing and activity interactions](theories/failed/paired-incremental.md) · All forecasts lost to speed alone on three reused dates. No progress check changed.
 
 2026-12-26 · @loglapa · [#3520](https://github.com/DenisSergeevitch/whales2human/pull/3520) · No discovery changed. T-3520 · [Directional timing corrections](theories/failed/paired-regimes.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
