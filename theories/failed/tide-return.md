@@ -1,12 +1,12 @@
-# T-1401, fourth test · The tide does not bring back the hunting depth that one group of whales shares: -.07 a tide later, against +.57 at the same time
+# T-1401, fourth test · One to four tides later the hunting depths of one group of whales no longer agree (-.07, against +.57 at the same time): less than half of what they share is the tide
 
-**By the rule set in advance: "less than half is the tide".** Four whales tagged together shift their hunting depth together over the hours (agreement +.57, where 1 is full and 0 is none). If the tide moved the whole group up and down, the depth they share would come back every 12.42 hours. It does not. A hunt of one whale and a hunt of another whale one to four tides later agree at **-.07** (699 matches). That is -13% of the agreement at the same time, and the rule asked for less than +8%.
+**By the rule set in advance: "less than half is the tide".** Four whales tagged together shift their hunting depth together over the hours (agreement +.57, where 1 is full and 0 is none). If the tide moved the whole group up and down, the depth they share would come back every 12.42 hours. We do not see it come back. A hunt of one whale and a hunt of another whale one to four tides later agree at **-.07** (699 matches). That is -13% of the agreement at the same time, and the rule asked for less than +8%.
 
 **Half is very unlikely, a quarter is unlikely, a tenth cannot be told from none.** In made-up seas where half of what the whales share is a tide, so little comes back in 0.1 to 0.7% of tries. Where a quarter is a tide, in 3 to 7%. Where a tenth is, in 10 to 18%. Seas without a tide give this little in 25 to 49% of tries, so our number is an ordinary one for no tide. A tenth is the size that [T-2620](../current/tide-by-pressure.md) suggests for whales of this gulf, and this test cannot see it.
 
-**No clock of a day either.** At the same clock hour 24 and 48 hours later the agreement is -.12. Odd and even tides give -.07 and -.08. Of 27 other periods from 9.5 to 16 hours, 20 give at least as much as 12.42 hours.
+**No sign of a clock of a day either.** At the same clock hour 24 and 48 hours later the agreement is -.12. Odd and even tides give -.07 and -.08. Of 27 other periods from 9.5 to 16 hours, 20 give at least as much as 12.42 hours.
 
-**What the group shares lasts about two hours.** With the second whale taken one hour later the agreement is +.28, two hours later +.21, three hours later -.01. From there to 50 hours the values scatter around zero with no order in them.
+**What the group shares lasts about two hours**, looked at after the score. With the second whale taken one hour later the agreement is +.28, two hours later +.21, three hours later -.01. From there to 50 hours the values scatter around zero with no order in them.
 
 **This does not speak against T-2620.** That page found a swing of 51 m with the tide in whale 4405963, one of the four. A swing of that size is about 4% of the variance of its depth, too little for our score: the whale and itself 1 to 19 tides later give -.01, and made-up records with a swing of 51 m give that or less in a fifth to a third of tries. A swing of 100 m would give so little in 2 to 4%.
 
