@@ -143,3 +143,5 @@ I wrote [`near.py`](near.py) from this text without seeing the reviewer's progra
 does not explain ([output](results/odd/near.txt)). It was 50% before. b falls slowly with distance: 15, 14, 13 and 11% at 12, 16, 20 and 30 degrees.
 
 **Now the even weeks, once.** I expect a share between 40 and 56%. The forecast is an easy one: the 56% found there are known, only b is not. The page will give both corrections side by side, the first one first.
+
+**Counted once after 0d57ddb8fa was public:** b = 14.0% (11 to 16) of 2,565 directions, and a share of **48% (41 to 54)** ([output](results/even/near.txt)). The reviewer's own program, [`around.py`](around.py), was opened only then. On the odd weeks it gives the same score in each of 2,882 directions.

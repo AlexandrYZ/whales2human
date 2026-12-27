@@ -1,9 +1,11 @@
-"""Every beginning of BLE2018-384 with a mark: a faint train before it or not. From the results of gate.py, beside.py and other.py, no sound needed. Run from the root of the repository
+"""Every beginning of BLE2018-384 with a mark: a faint train before it or not. From the results of gate.py, beside.py and other.py and the single clicks of T-2986, no sound needed. Run from the root of the repository
 
-    python3 marks.py OUT.csv"""
+    python3 marks.py CLICKS OUT.csv"""
 import csv, pathlib, sys
+import numpy as np
 sys.path[:0] = [str(pathlib.Path(__file__).parent)]
-from gate import LIMIT, NAME, SPOT, rows
+from gate import LIMIT, NAME, SPOT, rows, unit
+from tracks import angle, recordings
 
 HERE = pathlib.Path(__file__).parent
 found = lambda r: float(r["score"]) >= LIMIT and float(r["off"]) <= SPOT
@@ -12,12 +14,18 @@ known = {key(r): r for r in rows(HERE / "begin.csv.gz") if r["recorder"] == NAME
 
 
 if __name__ == "__main__":
-    T = []
+    T, C = [], {n: (t, u) for n, t, u, *_ in recordings(pathlib.Path(sys.argv[1]), NAME)}
     for half in ("odd", "even"):
         noise = {key(r): int(r["noisy_s"]) >= 10 for r in rows(HERE / f"results/{half}/beside.csv.gz")}; rhythm = {key(r): r["rhythm"] for r in rows(HERE / f"results/{half}/rhythm.csv.gz")}
         for r in rows(HERE / f"results/{half}/beginnings.csv.gz"):
             if r["turned"] != "0": continue
-            k = known[key(r)]; T.append({"recording": r["recording"], "weeks": half, **{c: k[c] for c in ("begin", "bearing", "height", "pace", "loud", "before60", "listeners")}, "faint_train_before": "yes" if found(r) else "no", "score": r["score"], "degrees_off": r["off"], "after_noise": "yes" if noise[key(r)] else "no", "rhythm_goes_on": {"1": "yes", "0": "unclear", "-1": "no", "": ""}[rhythm[key(r)]]})
+            k = known[key(r)]; b = float(k["begin"]); t, u = C[k["recording"]]; q = (t >= b - 60.005) & (t < b - .005)          # the time is rounded to 0.01 s, the first click itself does not count
+            T.append({"recording": r["recording"], "weeks": half, **{c: k[c] for c in ("begin", "bearing", "height", "pace", "loud", "listeners")}, "clicks_before": int((angle(u[q], unit(float(k["bearing"]), float(k["height"]))) < 6).sum()), "after_noise": "yes" if noise[key(r)] else "no",
+                      "faint_train_before": "yes" if found(r) else "no", "score": r["score"], "degrees_off": r["off"], "rhythm_goes_on": {"1": "yes", "0": "unclear", "-1": "no", "": ""}[rhythm[key(r)]]})
     T.sort(key=lambda r: (r["recording"], float(r["begin"])))
-    with open(sys.argv[1], "w", newline="") as f: w = csv.DictWriter(f, T[0], lineterminator="\n"); w.writeheader(); w.writerows(T)
-    print(len(T), "beginnings, a faint train before", sum(r["faint_train_before"] == "yes" for r in T))
+    with open(sys.argv[2], "w", newline="") as f: w = csv.DictWriter(f, T[0], lineterminator="\n"); w.writeheader(); w.writerows(T)
+    say = lambda name, R: print(f"{name}: {len(R)}, a faint train before {sum(r['faint_train_before'] == 'yes' for r in R)}")
+    for half in ("odd", "even"):
+        R = [r for r in T if r["weeks"] == half]; say(f"{half} weeks", R); say("   more than 3 clicks before, round the mean direction", [r for r in R if r["clicks_before"] > 3]); say("   no click before", [r for r in R if r["clicks_before"] == 0]); say("   nothing found, no click before, not after a noise, 18 dB or louder", [r for r in R if r["faint_train_before"] == "no" and r["clicks_before"] == 0 and r["after_noise"] == "no" and float(r["loud"]) >= 18])
+        say("   nothing found, at most 3 clicks before, not after a noise, 13.8 dB or louder", [r for r in R if r["faint_train_before"] == "no" and r["clicks_before"] <= 3 and r["after_noise"] == "no" and float(r["loud"]) >= 13.8])
+    print("rhythm_goes_on:", {v or "empty": sum(r["rhythm_goes_on"] == v for r in T) for v in ("yes", "unclear", "no", "")})
