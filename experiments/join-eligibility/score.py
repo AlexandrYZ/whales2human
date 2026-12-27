@@ -175,6 +175,40 @@ def with_events(vals, fixed, minimize):
     return means[i], int(i)
 
 
+def coupled(data, blocks):
+    """Group choices by tag. All scored waits must survive to their own start."""
+    totals = {0: (np.zeros(2), [])}
+    fixed = np.zeros(2)
+    for tag in sorted({s.tag for s in data}):
+        panel = [(s, z) for s, z in zip(data, blocks) if s.tag == tag]
+        origins = {s.origins[0] for s, z in panel}
+        assert len(origins) == len(panel)
+        new = np.zeros(2)
+        original = np.zeros(2)
+        n = 0
+        for s, z in panel:
+            locked = s.old | np.array([t in origins for t in s.origins])
+            new += limits(z, locked)
+            if s.target:
+                n += 1
+                original += limits(z, s.old)
+        fixed += new
+        next_totals = {}
+        for count, (sums, tags) in totals.items():
+            for size, gain, restored in [(n, original, tags), (len(panel), new, tags+[tag])]:
+                c, g = count+size, sums+gain
+                if c not in next_totals:
+                    next_totals[c] = g, restored
+                else:
+                    prev, old_tags = next_totals[c]
+                    next_totals[c] = (np.array([min(g[0], prev[0]), max(g[1], prev[1])]),
+                                      restored if g[0] < prev[0] else old_tags)
+        totals = next_totals
+    low, count, tags = min((g[0]/n, n, tags) for n, (g, tags) in totals.items())
+    high = max(g[1]/n for n, (g, _) in totals.items())
+    return fixed/len(data), (low, high), count, tags
+
+
 def summary(data, title, bound=False):
     blocks = held_scores(data)
     days = np.array([s.day for s in data])
@@ -207,6 +241,10 @@ def summary(data, title, bound=False):
         for j, side in enumerate(['min', 'max']):
             val, count = with_events(ranges[:, j], old, j == 0)
             print(f'{side} varying competitors and added events {val:+.8f}, keeping {count} extras')
+        required, optional, n, tags = coupled(data, blocks)
+        print('require scored waits, all events:', *(f'{v:+.8f}' for v in required))
+        print('require scored waits, restore by tag:', *(f'{v:+.8f}' for v in optional),
+              'min n', n, 'restored', tags)
         print('date gains positive:', (daily[:, 0] > 0).sum(), 'of', len(daily))
         if '--cases' in sys.argv:
             print('case tag line original n_risk cue gain low high')

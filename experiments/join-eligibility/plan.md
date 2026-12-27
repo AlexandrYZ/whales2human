@@ -187,3 +187,40 @@ minimum ≤0 is inconclusive about coherent selection. No inference for
 choosing events individually. Check the tag calculation by summing
 independent tag minima at a trial gain and bisecting the zero. Retain
 the unconstrained results. No refitting for selection choices.
+
+## Can the same wait disappear and then return? Post hoc, 27 December
+
+Under the restoration choices above, requiring every scored wait as a
+competitor through its event gave a minimum of +0.05451081 for all
+events, +0.02910279 varying tags and −0.00066448 varying tags after
+removing March 2. That last number still allows an unscored wait to
+disappear and then return as elapsed time increases.
+
+Before computing a tighter lower bound, give each unscored wait a
+single censor time. It must supply all original comparisons where
+it was originally eligible. Among other available entries it can
+supply only an initial segment in increasing elapsed time, tying equal
+times. Continue to choose extra events all or none per tag.
+
+For one comparison let a and b be the exponentiated baseline and
+expanded scores of its alternatives, and r the minimum possible ratio
+of their sums with arbitrary optional entries. The minimizing set
+includes every optional entry with a−rb negative. Changing that decision
+costs D=abs(a−rb) in the numerator minus r times denominator. With Q
+the sum of D over optional entries and B the sum of all b in the
+comparison, the increase in log ratio over log r is at least
+
+    log(1 + Q/(r B)) / Q  ×  sum of D over changed choices.
+
+Use zero contribution when Q=0. This follows by replacing the actual
+denominator with its upper bound B, then taking the chord of log(1+x)
+on [0,Q/(r B)]. Thus a sum of guaranteed penalties separates by wait.
+Minimize each wait's sum over all initial segments and add these minima
+to the independent lower bound. Combine tag totals as before. A
+positive result certifies the gain under the specified monotone
+censoring family. Also evaluate the actual gain at these penalty-minimizing
+cutoffs, shortest segment on ties, and minimize it over the tag choices.
+A nonpositive feasible value would exhibit an actual reversal.
+Otherwise a nonpositive lower bound is inconclusive. Repeat without
+March 2. Verify by another calculation of the single-switch costs,
+including a check of the inequality on the feasible assignment.
