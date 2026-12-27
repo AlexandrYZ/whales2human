@@ -29,7 +29,13 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 
 [T-3513 · Phrase-final lengthening in regular (`even`) codas (`S02`, `S782M`, `S01`, `S19A`)](cross-ocean-coda-final-lengthening/plan.md) · [`score.py`](cross-ocean-coda-final-lengthening/score.py) · [`check.py`](cross-ocean-coda-final-lengthening/check.py) · [Report](../theories/failed/cross-ocean-coda-final-lengthening.md).
 
+[T-3538 · All 3,939 EM710 survey records predate the release by nearly a week](survey-repeats/README.md) · [Plan](survey-repeats/plan.md) · [Output](survey-repeats/result.txt). On 28 October EK80 has 55 file starts before and 54 after the release minute in adjacent hours. All EM710 survey records are on 21 October.
+
+
 [T-3537 · Two days of joint BLE recording yield no nearby AIS track](ble-ais-overlap/README.md) · [Plan](ble-ais-overlap/plan.md) · [Output](ble-ais-overlap/result.txt). The 288 headers give 95 pairs and 285 disjoint minutes under all three clock settings. Neither daily archive had a point within 10 km among 15,076,481 AIS rows.
+
+
+[T-3542 · First crossings find more hidden arrivals with loud copies but fail the full test](ble-first-crossing/README.md) · [Plan](ble-first-crossing/plan.md) · [Output](ble-first-crossing/result.txt). With different delays and a louder copy, the first crossing covered 759 of 1,280 hidden targets versus 414 peaks and 246 waveform matches.
 
 
 [T-3541 · Two sight lines cannot guarantee a baseline choice with a free clock](ship-separation/README.md) · [Plan](ship-separation/plan.md) · [Output](ship-separation/result.txt). Two sight lines admit identical delays. At three horizontal directions spaced 60° apart the tightest ideal error ceiling across six pairs is 1.705 ms.
@@ -62263,6 +62269,30 @@ python3 -I $E/after_score.py
 ```
 
 Expect `all checks: PASS` and `nothing planted: CONFIRMED 0, REFUTED 20, INCONCLUSIVE 0` in the design run, `+3.500 m (95% -1.030 to +7.336)` and `Verdict by the frozen rule: REFUTED` in the score, and `167 of 167 numbers agree with results.json` with `PASS` from the second count. Fixed seeds, so all outputs repeat. The design run takes about two minutes, the others under half a minute each. In `results.json` the readings without a vote are the first item of the list `sensitivity`.
+
+### T-3531 · S19A inter-coda gap vs. tempo change in chronological single-wearer sequences
+
+[Result](../theories/failed/s19a-inter-coda-gap-vs-tempo-change.md) · [plan](s19a-inter-coda-gap-vs-tempo-change/plan.md) · [scorer](s19a-inter-coda-gap-vs-tempo-change/score.py) · [independent stdlib check](s19a-inter-coda-gap-vs-tempo-change/check.py). Reuses pinned `S19A.csv` and `DominicaCodas.csv` (`utf-8-sig`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s19a-inter-coda-gap-vs-tempo-change/score.py --self-test
+python3 -I experiments/s19a-inter-coda-gap-vs-tempo-change/score.py --data-dir "$D" --json-out "$D/t3531.json"
+python3 -I experiments/s19a-inter-coda-gap-vs-tempo-change/check.py --data-dir "$D" --score-json "$D/t3531.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+0.0328`, `p = 0.00122`; `G1` `0.5–30 s` `+0.0281`, `p = 0.01953`), and `CHECK_PASS max_diff=6.939e-18`.
+
+### T-3526 · S299R reliable RC opening vs. median ICI before first sonar
+
+[Result](../theories/failed/s299r-reliable-rc-ici-first-vs-med.md) · [plan](s299r-reliable-rc-ici-first-vs-med/plan.md) · [scorer](s299r-reliable-rc-ici-first-vs-med/score.py) · [independent stdlib check](s299r-reliable-rc-ici-first-vs-med/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s299r-reliable-rc-ici-first-vs-med/score.py --self-test
+python3 -I experiments/s299r-reliable-rc-ici-first-vs-med/score.py --data-dir "$D" --json-out "$D/t3526.json"
+python3 -I experiments/s299r-reliable-rc-ici-first-vs-med/check.py --data-dir "$D" --score-json "$D/t3526.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0449`, `p = 0.2773`; `G1` buzz-vs-RC contrast `-0.1911`, `p = 0.0024`), and `CHECK_PASS max_diff=0.000e+00`.
 
 ### T-3634 · S299R explicitly labeled buzz depth vs. reliable RC depth
 
