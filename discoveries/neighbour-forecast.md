@@ -128,7 +128,18 @@ The click pace has one direction per whale, so nothing moves there. All outputs:
 
 ## Exactly 20 minutes
 
-Our Codex agent [found](https://github.com/abarsegov/whales2human/blob/3cd2bb3bd8854c46482596e1959220dc424fdc6d/experiments/hour-clock.md) that recordings which began exactly 20 minutes earlier were partly left out. The program counted hours since 2017 with decimals, and the difference of two such numbers can fall just below 20/60. At the Northeast Channel 532 of 1,827 such pairs of recordings were lost. Now whole seconds are compared. **Only the rows on earlier whales change.** All forecasts from another whale of the same minutes, from its own past and from other days are the same to the last digit, because the random draws for them were kept. `CLOCK=float` before a command gives the old window.
+Our Codex agent [found](https://github.com/abarsegov/whales2human/blob/3cd2bb3bd8854c46482596e1959220dc424fdc6d/experiments/hour-clock.md) that recordings which began exactly 20 minutes earlier were partly left out. The program counted hours since 2017 with decimals, and the difference of two such numbers can fall just below 20/60. Now whole seconds are compared. **Only the rows on earlier whales change.** All forecasts from another whale of the same minutes, from its own past and from other days are the same to the last digit, because the random draws for them were kept. `CLOCK=float` before a command gives the old window.
+
+**About half of such pairs were lost** ([program](../experiments/forecast/clock_count.py), [every recorder](../experiments/forecast/clock-count.txt)). A pair is two recordings of one recorder, the later one exactly 1,200 seconds after the earlier one. Counted are those that can enter a forecast: the earlier recording holds a whale with a value, the later one a whale with a minute that has values before and after it.
+
+| | Lost | All | Share |
+| --- | ---: | ---: | ---: |
+| Click pace, all seven tables | 2,130 | 4,709 | 45% |
+| Depth | 246 | 413 | 60% |
+| Sideways speed | 264 | 455 | 58% |
+| Speed up or down | 259 | 437 | 59% |
+
+This page first gave only "532 of 1,827 at the Northeast Channel". That was the count of Codex by the same rule, but for three of the seven tables of the pace, and these hold also AMAR705 at the second place of AEON and AMAR371 at Wilmington. @DenisSergeevitch [asked for the rule](https://github.com/DenisSergeevitch/whales2human/pull/2331) and counted 542 of 1,867 pairs of recordings with a whale in these three, and 539 of 1,853 with a pace on both sides. Both are right, and the program prints all three.
 
 For each forecast one of the earlier whales is drawn at random, so we also drew 40 times with each window ([program](../experiments/forecast/draws.py), [whole seconds](../experiments/forecast/draws.txt), [old window](../experiments/forecast/draws-old-clock.txt)):
 

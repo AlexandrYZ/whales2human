@@ -28054,6 +28054,7 @@ python3 depth.py
 python3 strict.py line
 python3 draws.py               # four minutes: 40 draws of the earlier whale
 CLOCK=float python3 draws.py   # the same with the old window
+python3 clock_count.py         # seconds: pairs of recordings that the old window lost
 python3 figure.py forecast.png
 ```
 
