@@ -15,7 +15,7 @@ pip install numpy soundfile matplotlib
 python3 hunt.py BLE2018-384_20190208T062618Z_227.34_-52.1
 ```
 
-It fetches the recording from NOAA's archive (this one 14 MB) and adds up its four hydrophones as the sound of this buzz reaches them. In the folder `heard` you find a picture and a sound file. On a single hydrophone most of these buzzes drown in the noise. In this recording two whales about 1.7 km apart buzz in turn. The names of the other two buzzes begin with the same recording, at 87 and 140 s.
+It fetches the recording from NOAA's archive (this one 14 MB) and adds up its four hydrophones as the sound of this buzz reaches them. In the folder `heard` you find a picture and a sound file. One hydrophone alone shows fewer: of 128 buzzes that were clear to both readers with four, 54 were with one ([trial](https://github.com/lemonleks/whales2human/blob/399a7a1fdb/experiments/closing-in/single.md)). In this recording two whales about 1.7 km apart buzz in turn. The names of the other two buzzes begin with the same recording, at 87 and 140 s.
 
 ## What it is good for
 
@@ -25,7 +25,7 @@ It fetches the recording from NOAA's archive (this one 14 MB) and adds up its fo
 
 ## What it is not good for
 
-- **How often whales hunt, or where they hunt more.** Only recordings were read in which we follow whales, and faint buzzes are missed. If a whale is 3 dB fainter, [nearly half of its buzzes are lost to us](https://github.com/lemonleks/whales2human/blob/399a7a1fdb/experiments/closing-in-faint/fainter.md)
+- **How often whales hunt, or where they hunt more.** Only recordings were read in which we follow whales, and faint buzzes are missed. With the whales made 3 dB fainter we count [55% as many at Blake Escarpment and 47% at Jordan Basin](https://github.com/lemonleks/whales2human/blob/399a7a1fdb/experiments/closing-in-faint/fainter.md)
 - **Proof of the species, or of a catch.** Two readers see a dense row of clicks that comes faster, no more. Dolphins buzz as well. For a sperm whale speaks that the buzz comes from the side of one that is followed by its usual clicks, and most of all that its loud ones come at a quarter of their pace or less meanwhile. So it is in 361 rows, called `firm`. A buzz is an attempt
 
 ## Where they are
@@ -45,7 +45,7 @@ It fetches the recording from NOAA's archive (this one 14 MB) and adds up its fo
 
 **A second recorder has half of them too.** In autumn 2019 two lay [281 m apart](../discoveries/two-landers.md) at Blake Escarpment, and each was read on its own. In 8.4 hours both recorded and whales are followed at both, in 145 pieces, or 8.0 hours without the 5 s at each end of a piece. There one list has 24 buzzes and the other 20. **10 match one to one within 3 s,** 8 of them within 2 s, once the clocks are put right, which differ by 51 s. With the clocks shifted by 10 to 60 s more it is 0.1 on average. The ten lie on four dates, five of them on 30 October. They are likely the same sounds, and then they stand twice in the table and are no error of one recorder. And each list misses about half of what the other has.
 
-**In a picture of the sound itself the same readers are sure of fewer.** They had judged the list of clicks that our program picks out, by pace and loudness, and not the sound. So we drew 180 of the buzzes again as plain spectrograms like those above, by lot, among 60 empty moments. Both are certain of a buzz in **128 of the 180** and in none of the empty ones. In 34 neither is certain, and in 8 of these both say that there is none ([trial](https://github.com/lemonleks/whales2human/blob/399a7a1fdb/experiments/closing-in/single.md)). Expect the same with hunt.py: not every hunt of this table is plain to the ear or the eye.
+**In a picture of the sound itself the same readers are sure of fewer.** They had judged the list of clicks that our program picks out, by pace and loudness, and not the sound. So we drew 180 of the first 587 rows with a buzz again as plain spectrograms like those above, by lot and one from a recording, among 60 empty moments. Both are certain of a buzz in **128 of the 180** and in none of the empty ones. In 34 neither is certain, and in 8 of these both say that there is none ([trial](https://github.com/lemonleks/whales2human/blob/399a7a1fdb/experiments/closing-in/single.md)). Expect the same with hunt.py: not every hunt of this table is plain to the ear or the eye.
 
 **The readers** are GPT-6.3 Astra and Claude Fable 5.2, by [these words](../experiments/whale-buzzes/look.txt). Hidden among the rows were places where there should be no buzz, and in the last two lots rows that had been read before. All answers are in [readers.csv](../experiments/whale-buzzes/readers.csv).
 

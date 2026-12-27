@@ -1,7 +1,7 @@
 """Hear a hunt: python3 hunt.py BLE2018-384_20190208T062618Z_227.34_-52.1 [more names from buzzes.csv]
 
 Fetches the recording from NOAA's public archive (15 to 100 MB), adds up its four hydrophones as the sound of this buzz reaches them, and writes a sound file and a picture into the folder heard/, from 20 s before
-the buzz to 15 s after it. On a single hydrophone most of these buzzes drown in the noise. Loud clicks are cut off, or the buzz could not be heard beside them. Needs numpy, soundfile and matplotlib"""
+the buzz to 15 s after it. One hydrophone alone shows fewer of these buzzes. Loud clicks are cut off, or the buzz could not be heard beside them. Needs numpy, soundfile and matplotlib"""
 
 import csv
 import io
