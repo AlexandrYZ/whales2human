@@ -3615,6 +3615,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-27 | @ormeilu · [#3728](https://github.com/DenisSergeevitch/whales2human/pull/3728) | T-1171 · [Weak clicks](theories/failed/pace-noise.md) | Reuse [S08](#s08-hawaiian-array), NOAA PIFSC HICEAS 2017 prepared for DCLDE 2022. Matched @lemonleks’s [tracks](experiments/beat-pace-trains.txt) to @kateryna-che’s [levels](experiments/coda-loudness/tables.sha256) for 16 July, 18 September and 28 October. Added independent trains to [three MD5-checked minutes](experiments/pace-noise/plan.md#observations) and reran the [array detector](experiments/array_codas.py). Counts and scores only. |
 | 2026-12-27 | @ormeilu · [#3731](https://github.com/DenisSergeevitch/whales2human/pull/3731) | [T-392 · B’s own deadline](theories/current/extra-deadline.md) | Reuse [S19A](#s19a-retagged-deployment) as in [#3388](theories/failed/pause-prefix.md). Reconstruct clicks and local roles from Tag, REC, Bout, Whale, TsTo, nClicks and ICIs on one view per date for 14 dates. Compare extra clicks with projected return deadlines. |
 | 2026-12-27 | @ormeilu · [#3732](https://github.com/DenisSergeevitch/whales2human/pull/3732) | [T-293](theories/current/vowel-views.md) | Reused [S19A](#s19a-retagged-deployment) marks and conflicting credits, [S58B](#s58b-spectral-labels) categories and types, [S293P](#s293p-paired-click-spectra) powers (061b fit, 119/090 test, 091 check), [S06](#s06-depth-and-posture) repaired rotations and depths, [S1821W](#s1821w-wear-estimates) intervals and merged [S3092L](#s3092l-cross-tag-links) links to predict the order on the second tag. Same recordings. |
+| 2026-12-27 | @ormeilu · [#3740](https://github.com/DenisSergeevitch/whales2human/pull/3740) | [T-3740 · CalCOFI clock](theories/failed/calcofi-clock.md) | [S3740V](#s3740v-calcofi-visual-surveys) PM sighting times, updates and offsets against [S3740A](#s3740a-calcofi-sonobuoys) sample spans, effort sheet and three waveform checks. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -3637,6 +3638,16 @@ For a new entry use the date, owner, linked PR number, experiment ID, linked sou
 ## S3565A Zenodo inventory
 
 341 DataCite records and six Zenodo file lists checked 26 December 2026. [Credits and replay](experiments/paired-replacement-archive.md). No new qualifying paired dives identified.
+
+## S3740V CalCOFI visual surveys
+
+Michaela N. Alksne, Len Thomas, John A. Hildebrand, Joshua M. Jones, Bruce J. Thayre, Katherine Whitaker and Simone Baumann-Pickering (2026). [CalCOFI cetacean visual survey data, 2004–2025](https://doi.org/10.5281/zenodo.25310974), Scripps Institution of Oceanography and survey observers. [CalCOFI_v1.1](https://github.com/MarineBioAcousticsRC/CalCOFI_visual_survey_data_2004_2025/tree/991ffdbd3596dd9738d8a6059bdd9b2ef85497b4), CC BY 4.0. [Release history and time fields](https://calcofi.io/workflows/ingest_sio_cetacean-sightings.html). [T-3740](experiments/calcofi-clock/README.md) read codes, data dictionary, full visual metadata and on-effort sightings on 27 December 2026. Filtered species, converted times and counted distinct updates. No survey rows copied.
+
+## S3740A CalCOFI sonobuoys
+
+Scripps Institution of Oceanography MBARC. 2026. [MBARC_CalCOFI Raw Audio Data](https://doi.org/10.25921/z1x8-4b22). NOAA National Centers for Environmental Information. Accessed 27 December 2026. Credit the shipboard acoustic teams, NOAA for FLAC distribution and the US Navy Living Marine Resources program for archival support. [Catalogue](https://catalog.data.gov/dataset/mbarc-calcofi-raw-audio) lists CC0 alongside access restrictions. The bucket allowed anonymous reads. Follow NCEI citation and use constraints. No redistribution assumed.
+
+[T-3740](experiments/calcofi-clock/README.md) used the NOAA channel inventory, 13 [named cruise directories](experiments/calcofi-clock/plan.md), object metadata and selected STREAMINFO headers. Reviewed effort workbook fields for 0903JD, 0907M2, 1001NH, 1101NH, 1104SH, 1202NH, 1301SH and 2107SR, using the SB05 row of 0907M2 for the matched file. The [audit](experiments/calcofi-clock/audit.py) pins the object inventory and header digests. [Three short sample checks](experiments/calcofi-clock/slice.py) used generation 1792076630610521. No sound or locations copied. Possible overlap with [SDCLDE11](#sdclde11-dolphins-of-the-2011-workshop).
 
 ## S3336A Southern Ocean island search
 
