@@ -4,7 +4,7 @@
 
 Can anatomical and acoustic positions jointly recover two released names across a gap when keeping left and right would exchange them? On windows with a successor the joint rule must recover a reversal and outscore both side assignments and shifted anatomy in each file.
 
-**No horizontal reversal occurred in 979 eligible windows. At 10° both streams agreed uniquely in 17 and preserved both names each time. Keeping sides recovered all 905 assignments with a shift control.**
+**Untestable. Ali stayed anatomically left of Daren in all 79 selected pairs. No reversal could be scored. At 10° the joint rule kept 17 gaps, 16 with a successor. Shifted anatomy tied the joint score in 081356.**
 
 Mask only table marks in sessions 081356 and 085452. The longest joint success at 10° spanned 5.778 s but the rule abstained at 0.119 s. The overlapping windows supply no independent replication. One previously studied day supplies all four scenes. Click-conditioned positions and audiovisual labels cannot independently show a crossing or establish caller accuracy.
 

@@ -146,6 +146,17 @@ def audit(data):
         marks = sorted(group, key=lambda p: p.time)
         pairs, total = endpoints(marks)
         prepared[scene] = marks, pairs
+        if "--audit" in sys.argv:
+            def dx(i, attr):
+                a, b = sorted(marks[i:i+2], key=lambda z: z.name)
+                return getattr(b, attr)[0] - getattr(a, attr)[0]
+            left = sum(dx(i, "head") > 0 for i in pairs)
+            disagree = sum(dx(i, "head") * dx(i, "sound") < 0 for i in pairs)
+            flips = [classify(marks[i:i+2], marks[j:j+2], [], 10)
+                     for i, j in combinations(pairs, 2)
+                     if j-i >= 3 and dx(i, "sound") * dx(j, "sound") < 0]
+            print("post hoc", scene, "first name left, opposite directions, acoustic flips, joint keeps",
+                  left, disagree, len(flips), counts(flips, "joint")["keep"])
         adjacent = sum(j == i+2 for i, j in zip(pairs, pairs[1:]))
         n = len(pairs)
         print(scene, len(marks), len(marks)-2*total, total-n, n,
