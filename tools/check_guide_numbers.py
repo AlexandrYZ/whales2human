@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import csv
 import io
+import posixpath
 import re
 import sys
 from decimal import ROUND_HALF_EVEN, ROUND_HALF_UP, Decimal
@@ -401,9 +402,11 @@ def load_accepted(path: Path, name: str) -> list[dict]:
     if not path.is_file():
         stop(f"{name}: no such list")
     try:
-        with path.open(encoding="utf-8", newline="") as handle:
-            table = [row for row in csv.reader(handle) if row]
-    except (UnicodeDecodeError, csv.Error) as fault:
+        # A byte order mark at the start is passed over. A quote that is not closed is a fault,
+        # not the start of a cell that swallows the rows after it.
+        with path.open(encoding="utf-8-sig", newline="") as handle:
+            table = [row for row in csv.reader(handle, strict=True) if row]
+    except (OSError, UnicodeDecodeError, csv.Error) as fault:
         stop(f"{name}: cannot be read as a table: {fault}")
     if not table or table[0] != COLUMNS:
         stop(f"{name}: the first row must be {','.join(COLUMNS)}")
@@ -411,10 +414,17 @@ def load_accepted(path: Path, name: str) -> list[dict]:
     for at, cells in enumerate(table[1:], 2):
         if len(cells) != len(COLUMNS):
             stop(f"{name}, row {at}: {len(cells)} cells, not {len(COLUMNS)}")
+        if any("\n" in cell or "\r" in cell for cell in cells):
+            # A cell is printed in the report. A line break in it could pass for a line of the tool.
+            stop(f"{name}, row {at}: a line break inside a cell")
         row = dict(zip(COLUMNS, (cell.strip() for cell in cells)))
         empty = [column for column in COLUMNS if not row[column]]
         if empty:
             stop(f"{name}, row {at}: no {empty[0]}")
+        guide = row["guide"]
+        if guide != posixpath.normpath(guide) or guide.startswith(("/", "../")) or not guide.endswith(".md"):
+            # One spelling only, or a row would fit nothing without a word about it.
+            stop(f"{name}, row {at}: guide {guide!r} is not the plain path of a .md page from the repository root")
         read = numbers(row["number"])
         if len(read) != 1 or read[0]["text"] != plain(row["number"]):
             stop(f"{name}, row {at}: {row['number']!r} is not one number as the tool prints it")
@@ -506,7 +516,9 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Look up each number of a question guide on the pages linked beside it. Read-only.")
     ap.add_argument("pages", nargs="*", type=Path, help="Guide pages. Default: the pages linked under 'Start with a question'.")
     ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1], help="Repository root.")
-    ap.add_argument("--all", action="store_true", help="Also list rounded numbers, numbers without a linked file and links that are not read.")
+    ap.add_argument("--all", action="store_true",
+                    help="Also list rounded numbers, numbers without a linked file and links that are not read. "
+                         "With --accepted: also each sorted number with its kind and its reason.")
     ap.add_argument("--chance", action="store_true", help="Also print how often a number is found on the wrong page or with its last digit raised by one.")
     ap.add_argument("--strict", action="store_true", help="Exit 1 if a number is not found or a link does not lead where it says.")
     ap.add_argument("--accepted", action="store_true",
@@ -528,14 +540,17 @@ def main(argv: list[str] | None = None) -> int:
         name = at.relative_to(root).as_posix() if at.is_relative_to(root) else at.name
         rows = load_accepted(at, name)
     pages = [p.resolve() for p in args.pages]
-    if not pages:
+    named = bool(pages)
+    if not named:
         pages = default_pages(root)
-        for guide in dict.fromkeys(row["guide"] for row in rows):
-            listed = (root / guide).resolve()
-            if not listed.is_file() or not listed.is_relative_to(root):
-                gone.add(guide)  # its rows fit no number: said below
-            elif listed not in pages:
-                pages.append(listed)
+    for guide in dict.fromkeys(row["guide"] for row in rows):
+        listed = (root / guide).resolve()
+        if not listed.is_file() or not listed.is_relative_to(root):
+            gone.add(guide)  # its rows fit no number: said below
+        elif not named and listed not in pages:
+            pages.append(listed)
+    if args.accepted:
+        pages = list(dict.fromkeys(pages))  # a page named twice would use up its rows the first time
     sources = Sources(root)
     results = []
     for page in pages:
@@ -543,9 +558,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{page}: not a file of this repository", file=sys.stderr)
             return 2
         results.append(check_page(page, sources))
+        if not args.accepted:
+            print(report(results[-1], args.all))
     if not args.accepted:
-        for result in results:
-            print(report(result, args.all))
         if args.chance:
             print(report_chance(results, sources))
         open_items = sum(result["counts"]["missing"] + result["counts"]["bad_links"] for result in results)

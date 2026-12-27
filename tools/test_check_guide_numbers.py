@@ -153,12 +153,37 @@ guides/draft.md,88,guides/pages/study.md,unsupported,The page says 87.
 guides/draft.md,88,guides/pages/study.md,unsettled,The second 88 of the line.
 guides/draft.md,254,guides/pages/study.md,computed,This number is found.
 """
+# A line with two linked files, a minus sign as guides write it, and five numbers that no file holds.
+TWO = "[a](pages/study.md) and [b](pages/other.md) say 5150 and \u22123.\n"
+MANY = "[a](pages/study.md) says 5150, 5151, 5152, 5153 and 5154.\n"
+TWO_FILES = "guides/pages/study.md, guides/pages/other.md"
+# Rows that fit the two numbers: the files in another order, the minus sign as the guide has it,
+# a byte order mark at the start and Windows line ends.
+TWO_ROWS = "\ufeff" + HEAD.replace("\n", "\r\n") + (
+    'guides/two.md,5150,"guides/pages/other.md, guides/pages/study.md",own,Its own count.\r\n'
+    f'guides/two.md,\u22123,"{TWO_FILES}",own,Its own count.\r\n')
+# Rows that must not fit: fewer files, more files, another sign, a percent sign, another guide.
+NEAR_ROWS = HEAD + f"""guides/two.md,5150,guides/pages/study.md,own,One file of the two.
+guides/two.md,5150,"{TWO_FILES}, guides/pages/h1.md",own,A third file.
+guides/two.md,+5150,"{TWO_FILES}",own,Another sign.
+guides/two.md,5150%,"{TWO_FILES}",own,A percent sign.
+guides/two.md,3,"{TWO_FILES}",own,No minus sign.
+guides/many.md,5150,"{TWO_FILES}",own,Another guide.
+guides/gone.md,5150,"{TWO_FILES}",own,A guide that is no file.
+"""
 # Lists that cannot be read as one, each with a word of the message that names the fault.
 BAD_LISTS = {
+    "empty.csv": ("", "the first row must be"),
+    "break.csv": (HEAD + 'guides/draft.md,7,guides/pages/study.md,own,"A reason\nNOTE: on two lines."\n', "row 2: a line break inside a cell"),
+    "quote.csv": (HEAD + 'guides/draft.md,7,guides/pages/study.md,own,"A quote that is not closed.\nguides/draft.md,88,guides/pages/study.md,own,Lost.\n', "cannot be read as a table"),
+    "dot.csv": (HEAD + "./guides/draft.md,7,guides/pages/study.md,own,Another spelling.\n", "is not the plain path"),
+    "out.csv": (HEAD + "../outside.md,8,guides/pages/study.md,own,Outside the repository.\n", "is not the plain path"),
+    "picture.csv": (HEAD + "guides/pages/chart.png,8,guides/pages/study.md,own,No page.\n", "is not the plain path"),
     "head.csv": ("guide,number,files,kind,reason\n", "the first row must be"),
     "kind.csv": (HEAD + "guides/draft.md,7,guides/pages/study.md,fine,No such kind.\n", "row 2: kind 'fine'"),
     "two.csv": (HEAD + "guides/draft.md,7 of 9,guides/pages/study.md,own,Two numbers.\n", "is not one number"),
     "word.csv": (HEAD + "guides/draft.md,seven,guides/pages/study.md,own,No number.\n", "is not one number"),
+    "hours.csv": (HEAD + "guides/draft.md,7 hours,guides/pages/study.md,own,A number and a word.\n", "is not one number"),
     "cells.csv": (HEAD + "guides/draft.md,7,guides/pages/study.md,own\n", "row 2: 4 cells, not 5"),
     "reason.csv": (HEAD + "guides/draft.md,7,guides/pages/study.md,own,\n", "row 2: no reason"),
 }
@@ -268,9 +293,11 @@ def main() -> None:
         elsewhere = top / "cwd"  # the commands run here, so a file written beside them would show
         elsewhere.mkdir()
         (root / "guides" / "draft.md").write_text(DRAFT, encoding="utf-8")
+        (root / "guides" / "two.md").write_text(TWO, encoding="utf-8")
+        (root / "guides" / "many.md").write_text(MANY, encoding="utf-8")
         lists = top / "lists"
         lists.mkdir()
-        for name, text in {"listed.csv": LISTED, "draft.csv": DRAFT_ROWS, "none.csv": HEAD,
+        for name, text in {"listed.csv": LISTED, "draft.csv": DRAFT_ROWS, "none.csv": HEAD, "pair.csv": TWO_ROWS, "near.csv": NEAR_ROWS,
                            **{name: text for name, (text, _) in BAD_LISTS.items()}}.items():
             (lists / name).write_text(text, encoding="utf-8")
         mini = top / "mini"
@@ -420,6 +447,21 @@ def main() -> None:
         assert "0 numbers not found and not on the list, 2 on the list as unsupported or unsettled, 1 rows of the list that fit no number." in sorted_.stdout
         notes = [line for line in run(draft, "--accepted", "--note-numbers", "--list", str(lists / "draft.csv")).stdout.splitlines() if line.startswith("NOTE: ")]
         assert len(notes) == 2 and "2 numbers of the question guides are on draft.csv as unsupported or unsettled" in notes[0] and "1 rows of draft.csv fit no number" in notes[1], notes
+        # A line with two files: their order in the row does not count, and a minus sign is read as the guide's.
+        # A byte order mark and Windows line ends are read. A page named twice is checked once.
+        two = str(root / "guides" / "two.md")
+        both = run(two, two, "--accepted", "--list", str(lists / "pair.csv"))
+        assert both.returncode == 0 and "2 numbers not found: 2 on the list (2 own), 0 not on it" in both.stdout, both.stdout + both.stderr
+        assert "1 pages: " in both.stdout and "2 rows for these pages: 2 fit a number that is not found, 0 fit none" in both.stdout, both.stdout
+        # A row fits only with the same files, the same sign and the same guide. Seven rows that are near fit nothing.
+        # The row of another guide is left alone. The row of a guide that is no file is named also when pages are given.
+        near = run(two, "--accepted", "--list", str(lists / "near.csv"))
+        assert near.returncode == 1 and "2 numbers not found: 0 on the list, 2 not on it" in near.stdout, near.stdout + near.stderr
+        assert "6 rows for these pages: 0 fit a number that is not found, 6 fit none" in near.stdout, near.stdout
+        assert "row 7:" not in near.stdout and "row 8: guides/gone.md: 5150 not on" in near.stdout and "the guide is no file here" in near.stdout, near.stdout
+        # More than three new numbers: the note names three and says how many are left out.
+        crowd = run(str(root / "guides" / "many.md"), "--accepted", "--note-numbers", "--list", str(lists / "none.csv"))
+        assert crowd.returncode == 0 and "guides/many.md line 1: 5152 and 2 more. No fault by itself" in crowd.stdout, crowd.stdout
         # A page with nothing missing passes with any list.
         assert run(str(root / "guides" / "clean.md"), "--accepted", "--list", str(lists / "listed.csv")).returncode == 0
         # Without pages: the pages of the index and the guides that the list names. The list is found
@@ -437,7 +479,7 @@ def main() -> None:
         absent = run(draft, "--accepted", "--list", str(lists / "nothing.csv"))
         assert absent.returncode == 2 and "no such list" in absent.stderr, absent
         # --strict knows no list, and the two switches of the list need --accepted.
-        assert run(draft, "--accepted", "--strict").returncode == 2
+        assert run(draft, "--accepted", "--strict", "--list", str(lists / "draft.csv")).returncode == 2
         assert run(draft, "--note-numbers").returncode == 2 and run(draft, "--list", str(lists / "none.csv")).returncode == 2
         # Without --accepted nothing changed: the draft is reported as before.
         before_list = run(draft)
