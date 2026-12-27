@@ -3,6 +3,7 @@
 
     python3 read_islands.py hours.csv SETS [PROCESSES]        -> SETS/<recording>.pkl and .json; what is there already is not read again
     KEEP_CLICKS=1 python3 read_islands.py ...                 keeps the clicks as well (.npz, about 50 MB each), for laid_in_here.py
+    LEAST=5 python3 read_islands.py ...                       the count with five minutes, which stands beside
 
 Two things differ.
 1. A recording is 30 pieces of 75 s put together, and most of these recorders rested between some of them. The sound shows no gap. Only the head of the file knows when each piece began (../deep-callers/rests.py).
@@ -19,7 +20,7 @@ from pairs import axis
 from way import whale as follow
 from whales import chains, minutes
 
-LEAST = 3          # minutes of a whale
+LEAST = int(os.environ.get("LEAST", 3))          # minutes of a whale
 
 
 def pieces(name):
