@@ -3,6 +3,7 @@
   python3 -I before.py same TABLES        is the compiled search the same as the original?
   python3 -I before.py control CLICKS     Northeast Channel 2023 to 2025 with one hydrophone, against the whales told by direction
   python3 -I before.py mixtures TABLES    recordings made of 1 to 4 whales, hours dropped on reading
+  python3 -I before.py noise TABLES       what more noise does to the pace, all hours together
   python3 -I before.py power TABLES       after control. Real hours, made-up paces
 
 CLICKS holds 2023.parquet and 2024.parquet of the release whale-minutes. Needs numpy, scipy, numba, pyarrow.
@@ -100,6 +101,63 @@ def mixtures(folder):
         few = k & (R[:, 4] < 1 / 3)
         print(f"{n} whale(s), {k.sum()} recordings: against the mean of their paces {pct(e.mean()):+.1f}% ({pct(c[0]):+.1f} to {pct(c[1]):+.1f}), below the fastest by 5% or more in {100 * np.mean(R[k, 1] < R[k, 3] - 0.05):.0f}%, "
               f"a second whale noticed in {100 * np.nanmean(R[k, 4]):.0f}% of minutes. Only recordings with it in under a third of minutes: {few.sum()}, {pct((R[few, 1] - R[few, 2]).mean()):+.1f}%")
+
+
+# ---- noise
+
+def louder(path):
+    """Three eighths of the recordings with all peaks kept: every peak lowered, those below 7 dB taken out, then all is searched again."""
+    out = []
+    with gzip.open(path, "rt") as lines:
+        for line in lines:
+            r = json.loads(line)
+            crc = zlib.crc32(r["file"].split("/")[-1].encode()) % 2**31
+            if not r.get("peaks") or crc % 8 > 2 or sum(map(bool, r["pieces"])) < p.MINUTES:
+                continue
+            row = []
+            for less in LESS:
+                chains, noticed = [], []
+                for i, k in enumerate(r["peaks"]):
+                    if k:
+                        t, q = np.array(k[0]), np.array(k[1]) - less
+                        t, q = t[q >= 7], q[q >= 7]
+                        found = chain.whale(t, q, crc + i) if len(t) else None
+                        if found:
+                            chains.append(found[0])
+                            noticed.append(p.second(found[0], t, q, crc + i))
+                v = p.pace(chains)
+                row += [v, np.mean(noticed) if np.isfinite(v) else np.nan]
+            out.append((crc % 8, zlib.crc32((r["station"] + r["day"]).encode()), *row))
+    return out
+
+
+LESS = (0, 1, 2, 3, 6)
+
+
+def noise(folder):
+    with concurrent.futures.ProcessPoolExecutor(2) as pool:
+        R = np.array([r for part in pool.map(louder, sorted(glob.glob(f"{folder}/*/*part-*.gz"))) for r in part])
+    for lab, k in (("first set", R[:, 0] == 0), ("second set", R[:, 0] > 0)):
+        print(lab)
+        lowered(R[k & np.isfinite(R[:, 2]), 1:])
+
+
+def lowered(R):
+    v, c = R[:, 1::2], R[:, 2::2]
+    days, g = np.unique(R[:, 0], return_inverse=True)
+    print(f"{len(R)} recordings with all peaks kept, {len(days)} days of a station. More noise against none, no hour read")
+    r = np.random.default_rng(0).integers(len(days), size=(2000, len(days)))
+
+    def mean(x):
+        ok = np.isfinite(x)
+        s, n = np.bincount(g[ok], x[ok], len(days)), np.bincount(g[ok], minlength=len(days))
+        return np.r_[s.sum() / n.sum(), s[r].sum(1) / n[r].sum(1)]
+
+    for i, less in enumerate(LESS[1:], 1):
+        d, same, e = mean(v[:, i]) - mean(v[:, 0]), mean(v[:, i] - v[:, 0]), mean(c[:, i]) - mean(c[:, 0])
+        q = lambda x: f"({np.quantile(x[1:], 0.025):+.1f} to {np.quantile(x[1:], 0.975):+.1f})"
+        print(f"{less} dB: {np.isfinite(v[:, i]).mean():.0%} of recordings stay. Mean pace of the sample {pct(d[0]):+.1f}% {q(pct(d))}, "
+              f"in the recordings that stay {pct(same[0]):+.1f}% {q(pct(same))}, a second whale noticed {100 * e[0]:+.1f} points {q(100 * e)}")
 
 
 # ---- the Northeast Channel
@@ -207,12 +265,12 @@ def power(folder, sims=300):
         places = np.unique(s["station"], return_inverse=True)[1]
         print(f"\n{lab}: {day.sum()} recordings by day, {evening.sum()} in the evening, {len(weeks)} weeks of a recorder")
         for wide in (1.0, 1.5):
-            for effect, uneven in ((0, 0), (-0.02, 0), (-0.035, 0), (-0.08, 0), (0, 0.03), (-0.035, 0.03)):
+            for effect, uneven, loud in ((0, 0, 0), (-0.02, 0, 0), (-0.035, 0, 0), (-0.08, 0, 0), (0, 0, -0.01), (-0.035, 0, 0.01), (0, 0.03, 0), (-0.035, 0.03, 0)):
                 rng = np.random.default_rng(int(1e4 * abs(effect) + 100 * uneven + 10 * wide))
                 X = np.empty((len(g), sims), np.float32)
                 for q, l in L:
                     X[q] = wide * (l @ rng.standard_normal((len(q), sims), np.float32))
-                X[day] += np.log(1 + effect) + (uneven * rng.standard_normal((places.max() + 1, sims)))[places[day]]
+                X[day] += np.log(1 + effect) + loud + (uneven * rng.standard_normal((places.max() + 1, sims)))[places[day]]
                 Y = np.empty_like(X)
                 for q, near, n in N:
                     Y[q] = np.where((n >= 5)[:, None], X[q] - near @ X[q] / n[:, None], np.nan)
@@ -227,9 +285,11 @@ def power(folder, sims=300):
                     boot.append(times @ S / (times @ n)[:, None])
                 v, (lo, hi) = mean[0] - mean[1], np.quantile(boot[0] - boot[1], [0.025, 0.975], axis=0)
                 crowd = (0, (-0.02, 0.02), 0, 0, 99)  # company known to 2 points
-                got = [p.answer((v[i], (lo[i], hi[i]), 0, 0, 99), crowd, (v[i], (lo[i], hi[i]), 0, 0, 99)) for i in range(sims)]
-                print(f"spread x{wide}, true {100 * effect:+.1f}%" + (f", stations differ by {100 * uneven:.0f}%" if uneven else "") + f": error {100 * v.std():.2f}%. "
-                      + ", ".join(f"{a} {100 * got.count(a) / sims:.0f}%" for a in ("yes", "no", "not clear", "the opposite")))
+                got = {m: [p.answer((v[i], (lo[i], hi[i]), 0, 0, 99), crowd, (v[i], (lo[i], hi[i]), 0, 0, 99), m) for i in range(sims)] for m in (p.MARGIN, (0, 0))}
+                print(f"spread x{wide}, true {100 * effect:+.1f}%" + (f", stations differ by {100 * uneven:.0f}%" if uneven else "")
+                      + ("" if not loud else ", a noisy day" if loud < 0 else ", a noisy evening") + f": error {100 * v.std():.2f}%. "
+                      + " | ".join(lab + ", ".join(f"{a} {100 * got[m].count(a) / sims:.0f}%" for a in ("yes", "yes, but under 5%", "no", "not clear", "the opposite"))
+                                   for lab, m in (("", p.MARGIN), ("without a margin ", (0, 0)))))
 
 
 def same(folder):
@@ -244,4 +304,4 @@ def same(folder):
 
 
 if __name__ == "__main__":
-    {"same": same, "control": control, "mixtures": mixtures, "power": power}[sys.argv[1]](sys.argv[2])
+    {"same": same, "control": control, "mixtures": mixtures, "noise": noise, "power": power}[sys.argv[1]](sys.argv[2])

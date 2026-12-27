@@ -27,7 +27,8 @@ EAST = {"386": -54.19047, "507": -54.19012, "376": -53.46022, "504": -53.46050, 
 FEW = 8  # shots found, from which on a recording is not free of them
 HOUR = 1.05  # h before a recording that have to be free of shots too: three recordings
 MINUTES, STEADY = 3, 60  # minutes with a whale, and steady intervals
-EDGE = np.log(1 - 0.035)  # what 4% by direction looks like with one hydrophone
+EDGE = np.log(1 - 0.035)  # what 5% by direction looks like if one hydrophone shows 69% of it
+MARGIN = (0.0040, 0.0032)  # logarithm of the interval that a noisier day, or evening, may make by itself (background.txt)
 CROWD = 0.18  # logarithm of the interval lost for each unit of the share of minutes in which a second whale is noticed
 WEEKS = 10
 BY_DAY, EVENING = (6, 15), (18, 24)
@@ -120,18 +121,26 @@ def sides(d):
     return (s >= BY_DAY[0]) & (s < BY_DAY[1]), (s >= EVENING[0]) & (s < EVENING[1])
 
 
-def answer(r, c, slow):
+def answer(r, c, slow, margin=MARGIN):
     """The rule. r: pace by day less evening. c: the same for the share of minutes with a second whale. slow: r without the slow callers."""
     lo, hi = r[1]
+    noisy_day, noisy_evening = margin
+    low = lo + min(0, CROWD * c[1][0]) - noisy_evening
     if r[4] < WEEKS:
         return "no verdict"
-    if hi < 0 and hi + CROWD * c[1][1] < 0 and slow[1][1] < 0:
-        return "yes"
-    if lo > 0 and lo + CROWD * c[1][0] > 0:
-        return "the opposite"
-    if lo > EDGE and lo + CROWD * c[1][0] > EDGE:
-        return "no"
-    return "not clear"
+    if hi < 0:
+        if hi + max(0, CROWD * c[1][1]) >= -noisy_day or slow[1][1] >= -noisy_day:
+            return "not clear"
+        return "yes, but under 5%" if low > EDGE else "yes"
+    if lo > 0:
+        return "the opposite" if low > 0 else "not clear"
+    return "no" if low > EDGE else "not clear"
+
+
+def turn(r):
+    """Company by day less evening, as a share of minutes, that would overturn the answer. Below 0: more company in the evening."""
+    lo, hi = r[1]
+    return (-MARGIN[0] - hi) / CROWD if hi < 0 else ((0 if lo > 0 else EDGE) + MARGIN[1] - lo) / CROWD
 
 
 def schedule(d):
@@ -175,6 +184,7 @@ def score(d, deal=None, planted=0.0):
     r = say("MAIN  six stations", daylight.contrast(a, y))
     slow = say("  without intervals of 1.4 s or more", daylight.contrast(a, y, a["pace"] < np.log(1.4)))
     print("  ->", answer(r, crowd, slow).upper())
+    print(f"  it would turn at {100 * turn(r):+.1f} points of company by day less evening. Measured: {100 * crowd[1][0]:+.1f} to {100 * crowd[1][1]:+.1f}")
     print("\nWithout a vote")
     for s in np.unique(a["station"]):
         say(f"{s} alone", daylight.contrast(a, y, a["station"] == s))
