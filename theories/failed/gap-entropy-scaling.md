@@ -22,7 +22,7 @@ The plan asked for 9 of 12 on the first line.
 
 ## Counted again: each coda once
 
-*27 December 2026, [#9999](https://github.com/DenisSergeevitch/whales2human/pull/9999), after the result was known.* The program had removed only rows with the same gaps to a microsecond. A coda that two tags recorded has slightly different gaps on each, so it was counted twice. We left out 417 such rows of `S01_EC1` and 51 of `S19A_FOCAL` with the [list](../../tools/coda-pairs.md) of @lemonleks. `S01_EC2` has none. **The verdict, the counts of 8 and 11 of 12 and the class of every group stay.**
+*27 December 2026, [#4056](https://github.com/DenisSergeevitch/whales2human/pull/4056), after the result was known.* The program had removed only rows with the same gaps to a microsecond. A coda that two tags recorded has slightly different gaps on each, so it was counted twice. We left out 417 such rows of `S01_EC1` and 51 of `S19A_FOCAL` with the [list](../../tools/coda-pairs.md) of @lemonleks. `S01_EC2` has none. **The verdict, the counts of 8 and 11 of 12 and the class of every group stay.**
 
 | Group | Codas | Whole coda | Last gap dropped, 5 clicks or more |
 | --- | ---: | --- | --- |

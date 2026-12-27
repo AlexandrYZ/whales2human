@@ -75,7 +75,7 @@ def counted_once() -> tuple[str, list[str]]:
     section = [
         "## Counted again: each coda once",
         "",
-        f"*27 December 2026, [#9999](https://github.com/DenisSergeevitch/whales2human/pull/9999), after the result was known.* "
+        f"*27 December 2026, [#4056](https://github.com/DenisSergeevitch/whales2human/pull/4056), after the result was known.* "
         f"The program had removed only rows with the same gaps. A coda that two tags recorded has slightly different gaps on each, so it was counted twice. "
         f"We left out {old['hygiene_stats/S01']['kept_rows'] - new['hygiene_stats/S01']['kept_rows']} such rows of the Dominica table with the "
         f"[list](../../tools/coda-pairs.md) of @lemonleks and changed nothing else ([rules](../../experiments/coda-copies-recount/plan.md), "

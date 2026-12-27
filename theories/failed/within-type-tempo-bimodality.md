@@ -22,7 +22,7 @@ With day averages removed, 33 of 108 groups reach `Delta_BIC`, 25 reach `D`, 89 
 
 ## Counted again: each coda once
 
-*27 December 2026, [#9999](https://github.com/DenisSergeevitch/whales2human/pull/9999), after the result was known.* The program had removed only rows with the same gaps. A coda that two tags recorded has slightly different gaps on each, so it was counted twice. We left out 419 such rows of the Dominica table with the [list](../../tools/coda-pairs.md) of @lemonleks and changed nothing else ([rules](../../experiments/coda-copies-recount/plan.md), [all numbers](../../experiments/coda-copies-recount/numbers.md)).
+*27 December 2026, [#4056](https://github.com/DenisSergeevitch/whales2human/pull/4056), after the result was known.* The program had removed only rows with the same gaps. A coda that two tags recorded has slightly different gaps on each, so it was counted twice. We left out 419 such rows of the Dominica table with the [list](../../tools/coda-pairs.md) of @lemonleks and changed nothing else ([rules](../../experiments/coda-copies-recount/plan.md), [all numbers](../../experiments/coda-copies-recount/numbers.md)).
 
 | Calls compared | First count | Each coda once |
 | --- | ---: | ---: |

@@ -43,7 +43,7 @@ def recount_note() -> str:
     day = new["posthoc/day_shuffle_exploratory/datasets/S01_ALL"]
     circ = new["posthoc/circularity_random_centroids/datasets/S01_ALL"]
     return (
-        "**Counted again on 27 December 2026, no verdict changes** ([#9999](https://github.com/DenisSergeevitch/whales2human/pull/9999), after the result was known). "
+        "**Counted again on 27 December 2026, no verdict changes** ([#4056](https://github.com/DenisSergeevitch/whales2human/pull/4056), after the result was known). "
         "\"Duplicate\" on this page means a row with exactly the same gaps. A coda that two tags recorded has slightly different gaps on each, so in `S01` it was counted twice. "
         f"We left out {lost} such rows with the [list](../../tools/coda-pairs.md) of @lemonleks. {part('S01_ALL')}. {part('S01_CROSS_CLAN')}. "
         f"The day-to-day variation in `S01` stays: {f6(day['true_days_mae_exact'])} on true days against {f6(day['shuffled_days_mae_exact_mean'])} on shuffled days, "
