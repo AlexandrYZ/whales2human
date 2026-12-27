@@ -40,6 +40,12 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 
 [T-3547 · Same-end curvature can change the two-train contrast by at most one path maximum](curvature-bound/README.md) · [Plan](curvature-bound/plan.md) · [Output](curvature-bound/result.txt). At eight baseline lengths the largest of four hypothetical corrections is below 17.377 m versus a 27.910 m residual even after timing freedom.
 
+
+[T-3552 · Previous delay wins on one date and shifted predictions beat both fits](autec-echo/README.md) · [Plan](autec-echo/plan.md) · [Output](autec-echo/result.txt). The path model scored 204.091 versus 120.200 ms in ten minutes and 205.418 versus 301.947 ms in nineteen. It beat 7/19 and 21/24 shifts.
+
+
+[T-3553 · Perfect echo matching still leaves most simulated lengths ambiguous](echo-transfer/README.md) · [Plan](echo-transfer/plan.md) · [Output](echo-transfer/result.txt). True uniform-water delays transferred in 720/720 cases. Only 174 yielded a unique length at 10 ms. Two measured profiles gave 170 and 168 unique recoveries.
+
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
@@ -62867,3 +62873,34 @@ python3 -I experiments/frequency-precision-law/render_report.py
 ```
 
 Expect `CHECK PASS` and verdict `NULL_OR_MIXED` across 11 cohorts (34,131 kept calls, 262 eligible types). `check.py` imports nothing from `score.py`. It was changed on 2026-12-27 and then passed on all three files. Without the `S01` file, `--without-s01` gives `PARTIAL CHECK PASS`.
+
+## T-3551 · Evenness of codas and number of clicks
+
+[Result](../theories/failed/gap-entropy-scaling.md) · [plan](gap-entropy-scaling/plan.md), frozen in `30153da41` · [report](gap-entropy-scaling/report.md). Python 3.11 or later, standard library only. Put the five files in one folder `$D`:
+
+```text
+S02/pacific_coda_data.csv
+S782M/data_MedSpermWhales_AnalysedCodas.csv
+S01/DominicaCodas.csv
+S03/codasp.galapagos.20260423.csv
+S19A/dswp-2014-2016-retagged-maor-2025.csv
+```
+
+The programs check the SHA-256 of each. From the root of the repository:
+
+```sh
+python3 -I experiments/gap-entropy-scaling/check.py --inputs-dir "$D"
+python3 -I experiments/gap-entropy-scaling/controls.py --inputs-dir "$D" && git diff --exit-code experiments/gap-entropy-scaling/controls.json
+python3 -I experiments/gap-entropy-scaling/score.py --inputs-dir "$D" --out "$D/results.json"
+python3 -I experiments/gap-entropy-scaling/check.py --inputs-dir "$D" --results "$D/results.json"
+```
+
+All were run on 27 December. Both runs of `check.py` print:
+
+```text
+CHECK PASS within 1e-9: 5 of 5 files, 13 of 13 cohorts, 6 roll-ups, verdict HETEROGENEOUS_OR_NULL.
+Not checked: dataset_stats total_rows, excluded and duplicates; the parameters block; the plan commit.
+```
+
+The second line repeats the controls added after scoring, in a few minutes, and changes nothing in `controls.json`. A new `results.json` can differ from ours in the last digits, by less than 1e-13, with another version of Python. So compare it with `check.py` and not byte by byte.
+
