@@ -222,6 +222,40 @@ def sets(rows):
     return one, pool, matched(one, pool, coda_pairs.other("DominicaCodas"))
 
 
+def after_scoring(all5, one, v):
+    """Added on 27 December 2026 after scoring and review. No part of the verdict"""
+    print(f"\nADDED AFTER SCORING, no part of the verdict\nThe {CUT} cut in place of the label, by the same steps as the main result")
+    cut, pool, pairs = sets([x for x in all5 if min(x["icis"][:2]) > CUT * max(x["icis"][2:])])
+    keys = list(cut)
+    vc = [ratio([x["icis"] for x in cut[k]]) for k in keys]
+    r = judge(keys, vc, pairs, {k: ratio([x["icis"] for x in c]) for k, c in pool.items()}, np.random.default_rng(SEED), 10000)
+    other = sum(x["type"] != "1+1+3" for c in cut.values() for x in c)
+    print(f"  one whale {r['mean']:+.4f}, {len(keys)} cells, {sum(map(len, cut.values()))} codas, of these {other} with another label than 1+1+3")
+    print(f"  2005-2012 {r['early']:+.4f}, 2014-2016 {r['late']:+.4f}")
+    print(f"  pooled minus one whale {r['diff']:+.4f} [{r['diff_dates'][0]:+.4f}, {r['diff_dates'][1]:+.4f}], {len(pairs)} pooled cells")
+    top = max(zip(v, one))[1]
+    print(f"  highest cell of the main result, {top[0]} whale {top[2]}: {max(v):+.2f} with {len(one[top])} codas by label, {vc[keys.index(top)]:+.2f} with {len(cut[top])} by the cut")
+    print(f"  all conditions of WITHIN_WHALE met: {'yes' if r['verdict'] == 'WITHIN_WHALE' else 'no'}")
+
+    # power again, with cell scores drawn directly: published size plus normal spread as large as in the real one-whale cells
+    logs = [np.log([x["icis"] for x in c]) for c in one.values()]
+    chance = np.array([(1 - np.corrcoef(x[:, 0], x[:, 3])[0, 1] ** 2) / (len(x) - 1) for x in logs])
+    true = np.var(v, ddof=1) - chance.mean()
+    keys, rng = list(one), np.random.default_rng(SEED)
+    names = sorted({k[2] for k in keys})
+    who = np.array([names.index(k[2]) for k in keys])
+    early = [i for i, k in enumerate(keys) if k[0] < "2013"]
+    late = [i for i, k in enumerate(keys) if k[0] > "2013"]
+    print(f"Chance of WITHIN_WHALE for the published size, if cells differ as much as the real ones (SD {np.std(v, ddof=1):.2f}). 1000 made-up sets of scores each")
+    for share in (0, 0.5, 1):
+        hits = 0
+        for _ in range(1000):
+            x = PUBLISHED + rng.normal(0, math.sqrt(share * true), len(names))[who] + rng.normal(0, np.sqrt((1 - share) * true + chance))
+            parts = [date_mean([keys[i] for i in part], x[part]) for part in (early, late)]
+            hits += max(parts) < 0 and all(interval(keys, x, by, rng, DRAWS)[1] < 0 for by in (0, 2))
+        print(f"  share of that spread that belongs to the whale {share:3.0%}: {hits / 1000:.0%}")
+
+
 def main():
     path, what = pathlib.Path(sys.argv[1]), sys.argv[2]
     all5 = load(path)
@@ -271,6 +305,7 @@ def main():
     for w in sorted({k[2] for k in keys}):
         mine = [k for k in keys if k[2] == w]
         print(f"  {w} unit {mine[0][1]}: {len(mine)} cells, {sum(len(one[k]) for k in mine)} codas, {np.mean([val[k] for k in mine]):+.3f}")
+    after_scoring(all5, one, v)
 
 
 if __name__ == "__main__":

@@ -1699,7 +1699,7 @@ python3 -I -B experiments/one-whale-gaps/score.py "$D/DominicaCodas.csv" --score
 python3 -I -B experiments/one-whale-gaps/check.py "$D/DominicaCodas.csv" | diff experiments/one-whale-gaps/check.txt -
 ```
 
-Expect no differences. The first line takes one or two minutes, the others seconds. The first program repeats the published -0.3048, then gives -0.1713 for one whale per cell and `UNDECIDED`. The second starts seven lines with `same` and draws its own intervals. Fixed seeds, no manual step.
+Expect no differences. The first two lines take one or two minutes each, the third seconds. The first program repeats the published -0.3048, then gives -0.1713 for one whale per cell and `UNDECIDED`, and in a block added after scoring -0.2233 with a fixed gap cut in place of the label. The second starts eleven lines with `same` and draws its own intervals. Fixed seeds, no manual step.
 
 ## T-3434 · A timing check from continuous BLE sound
 

@@ -40,3 +40,15 @@ By whale, mean of its cells
   6035 unit U: 1 cells, 21 codas, -0.055
   6052 unit S: 1 cells, 14 codas, +0.901
   6070 unit F: 1 cells, 10 codas, +0.230
+
+ADDED AFTER SCORING, no part of the verdict
+The 1.25 cut in place of the label, by the same steps as the main result
+  one whale -0.2233, 41 cells, 1316 codas, of these 79 with another label than 1+1+3
+  2005-2012 -0.1943, 2014-2016 -0.2655
+  pooled minus one whale -0.0528 [-0.1549, +0.0427], 24 pooled cells
+  highest cell of the main result, 2016-05-12 whale 5987: +2.07 with 10 codas by label, -0.17 with 19 by the cut
+  all conditions of WITHIN_WHALE met: yes
+Chance of WITHIN_WHALE for the published size, if cells differ as much as the real ones (SD 0.61). 1000 made-up sets of scores each
+  share of that spread that belongs to the whale  0%: 82%
+  share of that spread that belongs to the whale 50%: 68%
+  share of that spread that belongs to the whale 100%: 58%
