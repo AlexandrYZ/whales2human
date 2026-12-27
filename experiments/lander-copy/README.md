@@ -14,7 +14,7 @@ cd experiments/lander-copy/tool && cargo test --release && cargo build --release
 | [measure.py](measure.py) | makes whales.csv from the sound, two passes, numpy, scipy and soundfile |
 | [tool/](tool/README.md) | the commands `ear` and `head` |
 
-**From the sound:** put the recordings of `recordings.csv` into one folder (8 GB), then
+**From the sound:** put the recordings of `recordings.csv` into one folder (9.5 GB), then
 
 ```sh
 python3 experiments/lander-copy/measure.py ear SOUND EARS experiments/lander-copy/tool/target/release/two-echoes
