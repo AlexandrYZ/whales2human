@@ -6290,3 +6290,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-26 · @lebedevilya · [#3532](https://github.com/DenisSergeevitch/whales2human/pull/3532) · No discovery changed and the progress bar is unchanged. [T-3532](tools/whale-checks.md) makes the offline skill check look at all eight bundled skills instead of two.
 
+
+2026-12-27 · @astandrik with OpenAI Codex · [#3814](https://github.com/DenisSergeevitch/whales2human/pull/3814) · No discovery changed. [T-3814](theories/failed/return-horizon.md) bounds a forecast family on reused annotations. Unverified roles and shared conditions leave the Listener checks and progress bar unchanged.
