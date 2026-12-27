@@ -242,6 +242,8 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 
 [T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
 
+[T-4234 · Can a clock jump join two sequences?](coverage-clock.md) One step cannot overturn the proposed gap correction, but a temporary displacement can. No search-click pattern verifies the disputed file locally.
+
 | Track | What a new contributor could bring |
 | --- | --- |
 | [T02 · Trio pacing](trio-metronome.md) | Test calibrated clocks on new localized trios. |
