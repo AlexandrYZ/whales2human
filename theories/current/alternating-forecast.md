@@ -4,9 +4,11 @@
 
 Does freeing the second period improve late arrival prediction under alternating visibility? Require at most 5% false splits and at most 20% missed pairs at a 2 ms period gap under every shared mask and in both seed halves.
 
-**Zero false splits and zero misses at 2 ms in every shared-mask cell. Full alternation left 142/512 misses at 0.5 ms and 512/512 at equal periods.**
+**The extreme-case test passed with generated reflections bounded exactly like the fit. There were zero false splits and zero misses at 2 ms in every shared-mask cell. Full alternation left 142/512 misses at 0.5 ms and 512/512 at equal periods.**
 
 Fit 40 cycles on receiver A and condition on observed paths and slots for 12 late cycles on B. One clock allows delay drift up to 0.25 ms per cycle. All shared-mask cells have 512 supported trials each. The simulator grants path identities, approximate slots and calibrated offsets. A tie cannot identify a single emitter.
+
+**After review.** The planned screen passed only within its assumed drift range. In a post hoc full-alternation control, 0.50 ms/cycle drift from one emitter gave 357/512 false splits. Synthetic data only.
 
 **Next check**
 

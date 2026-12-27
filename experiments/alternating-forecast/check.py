@@ -6,11 +6,14 @@ BAND = .25
 N = 512
 
 
-def generate(seed, shared, difference):
+def generate(seed, shared, difference, drift=None):
     rng = np.random.default_rng(seed)
     k = np.arange(52)
     period = rng.uniform(599, 601)
     slope = rng.uniform(-BAND, BAND) if difference is None else rng.choice([-1, 1])*difference
+    if drift is not None:
+        assert difference is None
+        slope = drift
     jitter = rng.normal(0, 2, (2, 52))
     if difference is None:
         jitter[1] = jitter[0]
@@ -129,5 +132,19 @@ def main():
                           f"{y.mean():.4f}", f"{z.mean():.4f}")
 
 
+def review():
+    """One simulated source with shared jitter at specified reflection slopes."""
+    print("drift_ms_per_cycle q supported false_splits")
+    for drift in (.25, .4, .5):
+        cases = [generate(167000+s, True, None, drift) for s in range(N)]
+        for q in (0., 1.):
+            rows = [r for d in cases if (r := trial(d, q)) is not None]
+            print(drift, q, len(rows), sum(row[0] == 1 for row in rows))
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    if sys.argv[1:] == ["--review"]:
+        review()
+    else:
+        main()
