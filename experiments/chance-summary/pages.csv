@@ -271,7 +271,7 @@ tools/research-skills.md,opening,no,,5,
 discoveries/dual-viewpoint-ipi.md,opening,partly,null selection unit,6,
 discoveries/shared-pace.md,opening,partly,range unit null selection,7,yes
 theories/current/adeon-angular-drift.md,opening,yes,power,6,
-theories/current/arrival-budget.md,opening,yes,null power unit,6,yes
+theories/current/arrival-budget.md,opening,yes,null power unit,6,
 theories/current/ble-clock-noise.md,opening,partly,power,6,
 theories/current/ble-departure-bearing.md,opening,no,,7,
 theories/current/ble-departure-heading.md,opening,no,,8,
@@ -391,3 +391,4 @@ theories/failed/watkins-s63w-waveform-validation.md,opening,yes,null power selec
 theories/failed/weaker-arrivals.md,opening,partly,unit other,8,yes
 theories/failed/wearer-clock-anchors.md,opening,yes,power null,7,
 theories/failed/wearer-rotation-match.md,opening,no,,8,
+theories/failed/pulse-turn.md,opening,no,,9,

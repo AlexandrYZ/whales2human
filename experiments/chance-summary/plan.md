@@ -55,3 +55,9 @@ No count of independent tests: pages share recordings. No new false-alarm rate: 
 5. **Second reading.** One more agent, without the notes of the readers or of the writer, gets the changed and added passages, reads every page they link in full and attacks each sentence. Its report is kept as `attack-3.md`.
 
 **Known weakness of this update.** The three readers read the guide while three of its rows were being corrected (T-1229, T-1443 and the clips of the mixtures). Two of them noticed and reported that no mark depends on those rows.
+
+**Notes after the update was written**
+
+- *27 December 2026, after the readers reported.* `main` had moved to `b33d2fa30`, and the branch merged it. The rule then listed 390 pages, 367 by the opening and 23 by a link: one page more, `theories/failed/pulse-turn.md`. The writing agent read it in full and marked it no, as reader 9. So the update has 124 pages, marked 32 yes, 67 partly and 25 no. No file that the guide links had changed with that merge, apart from two ledgers.
+- *The same day, after the second reading.* The report is kept as [attack-3.md](attack-3.md): 23 points, 5 wrong, 4 too sure, 3 unclear and 11 right but in need of a caveat. It read the draft before these corrections, so its line numbers and quotes are those of that draft. Each point was taken up on the page. The second reader did not read the corrected page.
+- *The same day.* Two rows were out of date and one number in a passage by another author was wrong from the start, not three rows out of date as the note above says. The lookup had passed the first two and reported the third.
