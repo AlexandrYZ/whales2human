@@ -58,6 +58,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3207 · Adjacent coda gaps across paired views](interior-gap-covariance.md) found a small negative between-tag difference covariance on 243 reused codas alongside positive covariance across views. The cause needs waveform-linked independent picks on additional paired encounters.
 
+[T-3423 · Earlier BLE models against the AR40 bearings](ble-departure-models.md) · @eugeneasib · [#3423](https://github.com/DenisSergeevitch/whales2human/pull/3423). The median error fell from 20.41° at the reported reference to 8.21° with the ship shift and 4.52° with the anchored projection. The required 5° advantage failed. Check both frozen models on another approach with known emitter position.
+
 [T-3202 · Pacific identity coda placement](pacific-identity-placement.md) remains unresolved after matching catalogue edges on click count. Continuous onset times and independently assigned callers and exchange boundaries would test acoustic beginnings.
 
 [T-3189 · Faster ongoing turns](ongoing-turn-innovation.md) had no matched comparison on eight reused dates. Check coverage and turn-phase support on synchronized paired tags before scoring heading changes.

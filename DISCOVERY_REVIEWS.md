@@ -120,6 +120,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-24 in [#2474](https://github.com/DenisSergeevitch/whales2human/pull/2474). No discovery changed and the progress bar is unchanged. [Resting humpbacks and the magnetic field](theories/failed/rest-compass.md): a planned test failed. No call between whales.*
 
+2026-12-26 · [#3423](https://github.com/DenisSergeevitch/whales2human/pull/3423) · @eugeneasib with OpenAI Codex · No discovery changed. One reused departure and uncertain bottom references do not establish receiver locations or a behaviour prediction. [T-3423 evidence](theories/current/ble-departure-models.md).
+
 2026-12-25 · @loglapa · [#2915](https://github.com/DenisSergeevitch/whales2human/pull/2915) · No discovery changed. T-2915 · [Current listener movement](theories/failed/paired-recent.md) beat the caller adjustment. No progress check changed.
 
 *Reviewed 2026-12-24 in [#2732](https://github.com/DenisSergeevitch/whales2human/pull/2732). No discovery changed and the progress bar is unchanged. [Weekends, magnetic storms and thunder over the sperm whales of the Gulf](theories/failed/gulf-calendar.md): four planned votes on fixed recorders, none passed. T-1409 asked for such recorders. For the week they show no change, with a 95% range of about -5% to +7% at three of them. This is about how often clicks are heard, not about calls, so T-1409 stays open for calls. A storm lead in the first version (-10.9%) came from days that began at different hours and is withdrawn: -6.4% (-18.7 to +5.5).*
