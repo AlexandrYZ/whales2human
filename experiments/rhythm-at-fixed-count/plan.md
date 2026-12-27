@@ -135,3 +135,14 @@ and movement are unverified. No claim of hearing or physical order.
 Run `python -I experiments/rhythm-at-fixed-count/run.py DATA --cases`
 with Python 3.12 and the three linked files. Rebuild the key comparison
 independently from the CSVs before reporting.
+
+## After scoring - 27 December 2026
+
+The latest opening lost to P and C on 129 returns but won on the
+74 strict returns. The independent check already found that omitting
+16 April, with just one strict return, left only a 0.48% gain over P.
+Show every strict date and deletion. Score the original rows again on
+the dates represented in the strict set to separate losing a date from
+selection within dates. Also show errors before conditioning on Q's
+final count (all usable Q openings). These descriptive checks use
+the frozen estimates and cannot rescue the primary prediction.
