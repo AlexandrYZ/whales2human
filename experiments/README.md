@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-4019 · Unknown-count coda corruption frontier](coda-unknown-corruption/README.md) · [#4019](https://github.com/DenisSergeevitch/whales2human/pull/4019) · [Frozen plan](coda-unknown-corruption/plan.md) · [Results](coda-unknown-corruption/result.json) · [Independent replay](coda-unknown-corruption/check.py). One interior erasure loss 0.1957 → 0.1379 but two 0.3914 → 0.4936. Joint gate failed; see six conditions and date breakdown.
+
 
 **T-3421 · Multi-site pilot-whale silence and spatial placebo (`S2760C`)** (`@kirill-developer`, [#3421](https://github.com/DenisSergeevitch/whales2human/pull/3421)) · [Result](../theories/failed/s2760c-multisite-pilot-silence.md) · [Frozen plan](s2760c-multisite-pilot-silence/plan.md) · [Checksums](s2760c-multisite-pilot-silence/inputs.sha256) · [Recount](s2760c-multisite-pilot-silence/results/recount.txt) · [Chart](s2760c-multisite-pilot-silence/pilot-silence-result.png). Instant offline recount & chart (`~3.6 MB` exported tables, zero downloads):
 
@@ -158,6 +160,17 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 [T-1439 · Earlier false starts on S09](../theories/failed/clang-reversion.md#replay) · [Plan](clang-reversion/plan.md). Run `python3 -I experiments/clang-reversion/replay.py | python3 -I experiments/clang-reversion/check.py` with Python 3.10+ and the committed event and window tables. Expect 90 pairs checked, 11 after a second mark, −0.039320 clicks/s residual and a 0.058794 clicks/s reduction in absolute error.
 [T-1635 follow-up · Did both rises continue?](../theories/failed/pause-follow-through.md#replay) · [Plan](pause-follow-through/plan.md) · [Output](pause-follow-through/score.txt) · [Recount](pause-follow-through/check.txt). Ten warnings, two short rises and one sustained rise on the four reused dates.
 
+
+[S09 cross-cluster broadband acoustic gaze](s09-poly-gaze/plan.md) · [Result](../theories/failed/s09-poly-gaze.md) · [Primary script](s09-poly-gaze/s09_poly_gaze.py) · [Calibration audit](s09-poly-gaze/calibrate.py) · [Recount](s09-poly-gaze/recount.py) · [Results](s09-poly-gaze/results/summary.json) · [Calibration JSON](s09-poly-gaze/results/calibration.json) · [Manifest](s09-poly-gaze/test-files.sha256). `FAILED (well-powered null)` (`D_SLHF = +0.2397 dB`, `95% CI [-0.4077, +0.8564]`, `p_shift = 0.347`; Test `no-B3` slope `+0.0283 dB/°`, `p = 9.9e-20`, `88.8–100.0%` power at `15–30°`; `recount.py` and `calibrate.py --mode score` pass offline with zero downloads).
+
+```sh
+python3 -I experiments/s09-poly-gaze/recount.py experiments/s09-poly-gaze/results
+python3 -I experiments/s09-poly-gaze/calibrate.py --mode score \
+  --cal-csv experiments/s09-poly-gaze/results/cal_windows.csv.gz \
+  --events experiments/s09-poly-gaze/results/events.csv \
+  --summary experiments/s09-poly-gaze/results/summary.json \
+  --out-json experiments/s09-poly-gaze/results/calibration.json
+```
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
@@ -1132,6 +1145,20 @@ python3 -I experiments/peak-spacing/report.py experiments/peak-spacing/slots.csv
 [T-2983 · Cross-ocean coda interior vs. edge timing variability (`S02`, `S782M`, `S01`, `S19A`)](cross-ocean-coda-interior-vs-edge-var/plan.md) · [`score.py`](cross-ocean-coda-interior-vs-edge-var/score.py) · [`check.py`](cross-ocean-coda-interior-vs-edge-var/check.py) · [Report](../theories/failed/cross-ocean-coda-interior-vs-edge-var.md).
 
 [T-2984 · Cross-ocean lag-1 coda tempo autocorrelation (`S02`, `S782M`, `S01`, `S19A`)](cross-ocean-coda-tempo-lag1-autocorr/plan.md) · [`score.py`](cross-ocean-coda-tempo-lag1-autocorr/score.py) · [`check.py`](cross-ocean-coda-tempo-lag1-autocorr/check.py) · [Report](../theories/current/cross-ocean-coda-tempo-lag1-autocorr.md).
+
+## T-3125 -- Watkins 4-channel physical duplicate witness (v2) and joint 4-channel 3D TDOA tracker benchmark
+
+[Report](../theories/failed/watkins-joint4-tracker.md), [Frozen plan](watkins-joint4-tracker/plan.md), [README](watkins-joint4-tracker/README.md), [Frozen result](watkins-joint4-tracker/result.txt), and [Blind recount](watkins-joint4-tracker/recount.txt).
+Python 3.11+ with `numpy`, `scipy`, and `soundfile`. Keep `$D` outside the checkout; no S63W audio is committed. All 100 evaluation FLACs (`23 reused_s63w` + `2 fresh_1972` groups) are SHA-256 verified against [inputs.sha256](watkins-joint4-tracker/inputs.sha256).
+
+```sh
+E=experiments/watkins-joint4-tracker
+python3 -I "$E/fetch_inputs.py" "$E/inputs.sha256" "$E/groups.txt" "$D" --role evaluation
+python3 -I "$E/joint4_bench.py" "$D" --repo-root . --role evaluation --workers 4 --out-txt "$D/result.txt" --out-json "$D/eval_result.json"
+python3 -I "$E/recount.py" "$D" --repo-root . --workers 4 --out-txt "$D/recount.txt"
+```
+
+Expect both frozen gates `FAIL` on `reused_s63w` and combined evaluation (`Witness v2`: `0/24` false `D` at each `S2b` gain across `1.00x/0.25x/0.00x`, `0/136` frozen bearing controls [`0/133` excluding 3 self-comparisons], `0/251` placebos over the frozen denominator, real `ghost_50` `D=7/184` [`3.8%`] `reused_s63w` and `8/67` [`11.9%`] `fresh_1972`; `joint4_v6`: real `ghost_50` `17.4% -> 1.2%` `reused_s63w` and `39.9% -> 2.7%` `fresh_1972`, incommensurate shifted null `16/1,274` [`1.26%`] `reused_s63w` and `1/75` [`1.33%`] `fresh_1972`; independent `recount.py`: both `FAIL` on `reused_s63w` and combined, exact `V0_base` counts `1,058 / 24,983` and `168 / 3,602`, shifted null `3/962` [`0.31%`] `reused_s63w` and `1/58` [`1.72%`] `fresh_1972`).
 
 ## T-3540 · Which clocks preserve tempo persistence?
 
@@ -62436,6 +62463,10 @@ python -IB experiments/recheck-echo-speed/tighten.py
 python -IB experiments/recheck-echo-speed/tighten_check.py
 ```
 
+## T-2946 · Within-block stereo-delay forecast
+
+[Experiment and replay](recheck-local-stereo-rotation/README.md) · [Frozen plan](recheck-local-stereo-rotation/plan.md) · [Result](../theories/failed/local-stereo-rotation.md). The frozen rotation projection slightly improved the average errors on 99 retrospective and 32 earlier-only codas. Both gains reversed when omitting the same block. The original projection is a separate sensitivity. One reused sw061b deployment.
+
 ## T-2805 Chance summary
 
 [T-2805](../theories/current/chance-summary.md) · [Plan](chance-summary/plan.md) · [Table of the 269 pages](chance-summary/pages.csv) · [Counts](chance-summary/count.txt) · [Lookup of the numbers](chance-summary/lookup.txt). Python 3.11 or later, no packages, no input outside this repository
@@ -63362,6 +63393,24 @@ Pre-registered plan: [`experiments/weber-galapagos/plan.md`](weber-galapagos/pla
 python3 -I experiments/weber-galapagos/score.py --s03 "$D/S03/codasp.galapagos.20260423.csv" --out experiments/weber-galapagos/results.json
 python3 -I experiments/weber-galapagos/check.py --s03 "$D/S03/codasp.galapagos.20260423.csv"
 ```
+
+## T-3107 · Norwegian 3S `dc`-as-blackfish & `-7.5 min` look-ahead audit
+
+[Report](../discoveries/double-clicks-as-blackfish.md) · [Frozen plan (`aa8daf4db`)](dc-blackfish-audit/plan.md) · [Experiment README](dc-blackfish-audit/README.md) · [Credited CC BY 4.0 `S2648R` extract](dc-blackfish-audit/extract/README.md) · [Pinned upstream hashes](dc-blackfish-audit/inputs.sha256) · [Derived replay checksums](dc-blackfish-audit/replay-checksums.tsv) · [Scorer](dc-blackfish-audit/score.py) · [Independent pure-stdlib verifier](dc-blackfish-audit/check.py) · [Derived results](dc-blackfish-audit/results.json).
+
+Keep the three non-OSF upstream files from [S160W](../SOURCES.md#s160w-norway-2019-paired-tags), [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), and [S148M](../SOURCES.md#s148m-norwegian-minute-records) outside the repository under `$DATA`. Both scripts automatically load and SHA-256-verify the credited CC BY 4.0 [S2648R](../SOURCES.md#s2648r-norwegian-sound-intervals) extract in `experiments/dc-blackfish-audit/extract/` when all three raw OSF files are absent from `$DATA` (or verify raw OSF digests plus cell-by-cell extract parity in `check.py` when present; both modes produce byte-identical `results.json`). For Test `C4`, `score.py` runs untouched repository scripts directly on `R0_published` (`aba021b7…`), writes deterministic stored-gzip `DW_2h`-patched copies for `R1`–`R3` verified on disk against [`replay-checksums.tsv`](dc-blackfish-audit/replay-checksums.tsv), and runs temporary variant-pinned copies (`delayed_buzz.py`, `buzz_recency.py`, `buzz_layer.py`, `stroke_dip.py`, `buzz_rdx.py` pinned to the variant SHA-256; `buzz_time_direction.py` and `buzz_package_repeat.py` verbatim; `buzz_issue_gates.py` updating only `PINS["buzz_rdx.py"]`) with no `hashlib` override, plus `7/7` negative SHA-rejection checks (`orig vs R1`, `R1 vs R0`, `R1 vs R2`). `check.py` uses Python 3 standard library only (`python3 -I`), shares zero code with `score.py` or `buzz_rdx.py`, and independently reconstructs and verifies all four replay checksums.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+python3 -I experiments/dc-blackfish-audit/check.py --self-test
+uv run --no-project --with rdata --with numpy --with pandas --with scipy --with xarray \
+  python experiments/dc-blackfish-audit/score.py \
+  --inputs "$DATA" --repo-root . --out experiments/dc-blackfish-audit/results.json
+python3 -I experiments/dc-blackfish-audit/check.py \
+  --inputs "$DATA" --results experiments/dc-blackfish-audit/results.json
+```
+
+Expect `186` 2019 `dc` rows (`0` pre-2019, `1,133` pre-2019 `DW`), `15,941/15,943` (`99.9875%`, `FP=0`, `FN=2`) exact `[-510 s, +7590 s]` reconstruction of `S160W` `DW_2h` (`7,023/8,474` = `82.88%` `dc`-only in tag audit), `C1 CONFIRMED` (`12/12` clean tags after dropping duplicated `sw19_243a`, `n = 95` paired buzz-free `dc`, median `min ICI = 0.0645 s` vs `0.4826 s`, `Δ_ici = +0.4086 s`, `p = 0.000488`; `12/12` positive on `Δ_short`, `p = 0.000488`; same-`RC` `n = 67`, `p = 0.000488`; `8/8` dates `p = 0.007812`; `7/7` overlapping-recording groups `p = 0.015625`), `C2a` `NF_prob` `INCONCLUSIVE` under CR2 (`baseline nodc_causal` `-0.8918, p_CR2 = 0.0680`, `14` physical whales `p_CR2 = 0.0697`; CR1 `DISCONFIRMED`, `p = 0.0292`; `plan.md:70` named both) with `fluken` `2×2` pointing to `dc` (`+0.0534` pub / `+0.0510` nopre → `-0.0320` nodc-causal), `C2b INCONCLUSIVE` (`mtabs R^2 = 0.9633`, `13/14` non-edge transitions matched, unified `dtab` `R^2 = 0.6088` raw / `0.7168` zeroed `< 20 m`, `< 20 m` zeroing `0/52` in `dtab` [`28/52` on `sw19_244a`; `12/12` post-sonar `< 20 m` dives also wipe `SEL_cum_prev`/`ts_prev`] and `0/37` in `base` [`28/37` on `sw19_244a`] confounding `p_deepgi`, `Max_depth p = 0.0613`, `10/6` onsets `INCONCLUSIVE`), `C3 leaked_pre2019` (`63/64` resets median `-8.03 min`, `9/10` strict `NaN → 0` `-7.63 min`), and `C4` (`238` future-leaked `S160W` rows `<= 449.84 s`, `15`–`50` per predictive program, all `11` `T-401` pairs recomputed, `T01/#1038 --strict-coverage` jumping `229 → 1,323` rows across `1 → 4` pairs with full-rule diagnostic score `FAILED`; all `7` negative listener verdicts stand).
 
 ## T-3399 Which results hang on Pacific codas measured in steps of 12.5 ms?
 

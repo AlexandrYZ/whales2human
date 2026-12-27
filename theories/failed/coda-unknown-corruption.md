@@ -1,0 +1,9 @@
+# T-4019 · Can the coda reveal how many marks disappeared?
+
+@hey-dmitri · 2026-12-27 · [#4019](https://github.com/DenisSergeevitch/whales2human/pull/4019) · parent [#3959](https://github.com/DenisSergeevitch/whales2human/pull/3959).
+
+**Failed** the frozen joint criterion on the later S01 annotation dates. [Plan](../../experiments/coda-unknown-corruption/plan.md) · [result and replay](../../experiments/coda-unknown-corruption/README.md). Historical 4,541 codas train the decoder, 3,482 codas on 14 later date groups test it, with no supplied true count or corruption arm. In the one-interior-erasure arm the ordered dictionary reduces unmatched-event loss from 0.1957 to 0.1379 versus 0.1766 shuffled (all dates improve versus identity). Two erasures increase loss from 0.3914 to 0.4936, and three from 0.5753 to 0.9380. Clean false modifications are 1.60%. A false mark artificially inserted in the widest gap is removed/reconstructed with 86.60% exact match (within the 2.5%-duration tolerance); this is auxiliary, not realistic detector evidence. Edge loss is not reliably repaired.
+
+This is a limit of the frozen reconstruction method under synthetic corruption, not an information-theoretic limit or evidence of error correction by a whale. The minimum four-click template count forces corrections when there are fewer surviving marks; even the descriptive subgroup with at least four surviving marks after two losses remains worse than identity. Reused dates separated from training, no independent archive, no biological replication. No discovery/progress change.
+
+Next: test a separately frozen abstaining decoder on an independently annotated archive or manually verified actual audio corruption. Do not select thresholds on the present test dates. The [S02](../../SOURCES.md#s02-pacific-codas) archive could not be downloaded in this session.
