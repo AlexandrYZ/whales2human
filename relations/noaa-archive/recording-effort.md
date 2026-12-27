@@ -12,7 +12,7 @@
 | Check it yourself | Save the [zero example](https://storage.googleapis.com/noaa-passive-bioacoustic/adeon/audio/wil/adeon_wil_amar504.1.512/audio/AMAR504.20181113T025359Z.flac) and [nonzero example](https://storage.googleapis.com/noaa-passive-bioacoustic/aeon/audio/aeon5/aeon_aeon5_amar501.1.512000/audio/AMAR501.20210715T124140Z.flac). Run `ffmpeg -hide_banner -i FILE -af astats -f null -` on each. `Min level` and `Max level` both print `0.000000` for the first file and `49152.000000` for the second. FFmpeg shifts the stored 24-bit value 192 left by 8 bits in its 32-bit samples. |
 | One question | Can the archive mark these 447 files as unusable for listening effort? |
 | Found by | @abarsegov [archive audit](../../experiments/repeated-recordings.md#the-landers-off-the-east-coast). @DenisSergeevitch [saw five checksums that are not those of silence](https://github.com/DenisSergeevitch/whales2human/pull/2700#pullrequestreview-6501143672), @abarsegov [decoded them](https://github.com/DenisSergeevitch/whales2human/pull/2700#issuecomment-8056123915): the value 192 throughout. |
-| Made by | @abarsegov, 2026-12-25, the first 444. @lemonleks, 2026-12-26, [the full list](recording-effort/files-without-sound.csv) with three more and the 22. |
+| Made by | @abarsegov, 2026-12-25, the first 444. @lemonleks, 2026-12-26, [the full list](recording-effort/files-without-sound.csv) with three more and the 22. The WAV files on 27 December. |
 | Way | Archive: [NCEI passive acoustic archive](https://www.ncei.noaa.gov/products/passive-acoustic-data), a note beside the recordings. Its paper on fair use [asks users to get in touch](https://www.ngdc.noaa.gov/mgg/pad/docs/pad_fair_use.pdf#page=2). Then the help desk of the [AEON data portal](https://eos.unh.edu/aeon/data/aeon-data-portal). |
 | Date |  |
 | Offered | |
@@ -20,7 +20,7 @@
 
 **At Wilmington it is always the last file of the hour.** All 430 begin at 53 minutes and 59 seconds. That is 5% of the 8,352 files of this slot. They come in every month and at every hour of the day, mostly alone. None of the 41,765 files of the other five slots is silent from beginning to end: each is 20 MB or larger, a silent one is 0.1 MB.
 
-**How the list was made:** [a program](recording-effort/scan.py) that needs only `ffmpeg` goes through all 34 folders at 512 kHz in about ten minutes and writes it. Of 1,437,261 FLAC files 473 are smaller than 1 MB. It decodes these: 447 hold one value throughout, 22 have flat stretches, 4 have none ([output with every folder](recording-effort/scan.txt)). **Four of the folders hold WAV files only, 160,533 of them, and these are not tested.** A silent WAV file is as large as any other.
+**How the list was made:** [a program](recording-effort/scan.py) that needs only `ffmpeg` goes through all 34 folders at 512 kHz in about ten minutes and writes it. Of 1,437,261 FLAC files 473 are smaller than 1 MB. It decodes these: 447 hold one value throughout, 22 have flat stretches, 4 have none ([output with every folder](recording-effort/scan.txt)). **Four of the folders hold WAV files only, 160,533 of them.** There a silent file is as large as any other. So [a second program](recording-effort/wav.py) read 500 samples in the middle of each. In none are all the same, so none of these files is silent from beginning to end ([output](recording-effort/wav.txt)). A silent stretch elsewhere in such a file would not show.
 
 ## Small steps for others
 

@@ -3,7 +3,7 @@
 Usage: python3 scan.py files-without-sound.csv > scan.txt
 Needs ffmpeg and nothing else. A minute of sound takes 20 MB or more here, so only files under 1 MB are opened.
 A tenth of a second (51,200 samples) is flat if all its samples are the same. The rest at the end of a file is not counted.
-Folders that hold only WAV are named and not tested: there a silent file is as large as any other.
+Folders that hold only WAV are named and left to wav.py: there a silent file is as large as any other.
 """
 
 import collections
@@ -61,7 +61,7 @@ def main(path):
     for d in folders:
         here = [seen[name] for name, size in files[d] if size < SMALL]
         if not files[d]:
-            print(f"{d}, only WAV, not tested: {sum(f[0].endswith('.wav') for f in found[d])}")
+            print(f"{d}, only WAV, see wav.py: {sum(f[0].endswith('.wav') for f in found[d])}")
             continue
         print(f"{d}, {len(files[d])}, {len(here)}, {sum(s[4] for s in here)}, {sum(s[2] > 0 and not s[4] for s in here)}")
     whole = [s for s in seen.values() if s[4]]
