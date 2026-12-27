@@ -19,6 +19,18 @@ These are overlapping file sets. A warning is not an individual diagnosis. The l
 
 On all 1,501 rows, the file number agrees with coda_id, and the intervals (within one microsecond), click count, date, unit and ID agree with the same numbered S01 codaNUM2018 row. Excluding is_noise = 1 recovers 241 A, 321 D and 821 F. Keeping repeated single positive IDs recovers 754 examples of 11 names. The authors' [site audit](https://dcce-research-site.vercel.app/audit.html) already notes the original mapping lacks independent verification. We checked the released artefact. We did not inspect their training environment.
 
+## What happens outside the warning?
+
+After [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3896#issuecomment-8122861549) we independently recounted S01 and the [T-1011 row map](../s07-join-audit/clip-rows.csv). For this additional check we reconstructed the filters from S01 alone. We used codaNUM2018 from 1 through 1,501, excluded types containing NOISE and counted positive IDN values occurring more than once in the retained set for the smaller sample. We compared each numbered row with the row mapped to the same file. No new audio or DCCE download entered this check.
+
+| Outside the warning | Retained files with an order row | Numbered unit | Order unit |
+|---|---:|---|---|
+| 44.1 kHz mono | 329 | A or D | F |
+| 96 kHz stereo | 41 | F | J or U |
+| 120 kHz stereo | 185 | F | A |
+
+**None of 555 agrees on unit, date or positive ID.** Unit agreement is also zero among the 237 such files in the 754-example subset. Within the warning, 151 of 738 agree on unit without independent confirmation. Another 90 retained files lack an order row. The warning describes a crop conflict on the alternative map. Its 738 overlaps cannot estimate how many numbered labels are wrong. Files outside it still have conflicting assignments.
+
 ## Holding the audio fixed
 
 Use [S07](../../SOURCES.md#s07-wham-clips) full files and [S01](../../SOURCES.md#s01-dominica-dialogues) rows. The literal and order maps share 1,403 files and agree on zero row numbers. At 5 ms a candidate must fit crop length and have every predicted click paired in order to distinct peaks on a single live channel, while a nearest-duration decoy of the same click count fails. Additional peaks are allowed. A second detector channel is another chance to pass, never another observation.
@@ -28,7 +40,7 @@ Use [S07](../../SOURCES.md#s07-wham-clips) full files and [S01](../../SOURCES.md
 | Literal | 0 | 1,501 | 0 | 0 | 0 |
 | Order | 417 | 0 | 1 | 984 | 99 |
 
-The literal rhythms alone fully matched twice against two controls before the length gate. The order map gave 500 full target matches including 44 with no extra peaks in the train. Only 417 beat their controls. Of those, 258 carry unit F, 151 A and eight J. No D row passed. Widening tolerance can also admit a decoy. The order rule supported 332 at 2 ms and 351 at 10 ms. Neither map guarantees support for a majority of 1,383. The test is conditional on the assumed crop, detector and catalogue precision. It does not search every possible offset. An original recording-time manifest would be more informative than guessing a new row from a rhythm.
+The literal rhythms alone fully matched twice against two controls before the length gate. The order map gave 500 full target matches including 44 with no extra peaks in the train. Only 417 beat their controls. Of those, 258 carry unit F, 151 A and eight J. The order map contains no D row. Widening tolerance can also admit a decoy. The order rule supported 332 at 2 ms and 351 at 10 ms. Neither map guarantees support for a majority of 1,383. The test is conditional on the assumed crop, detector and catalogue precision. It does not search every possible offset. An original recording-time manifest would be more informative than guessing a new row from a rhythm.
 
 ## Reproduce
 

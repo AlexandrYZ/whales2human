@@ -8,6 +8,8 @@ Which catalogue mapping fits clip timing and how much of the T-1011 warning surv
 
 The two mappings share 1,403 files but no row assignments. 417 order-map wins against same-count decoys do not validate literal labels. This audit concerns file provenance only. A different extraction rule could invalidate the duration test. Overlap does not count incorrect labels or establish a voice.
 
+**After review.** Outside the warning, the two maps disagree on unit for all 555 retained files with an order row, including all 237 in the individual subset. The 738 overlaps do not estimate the label error rate.
+
 **Next check**
 
 Validate a recording-time manifest against the original crops before treating file numbers as identity evidence.
