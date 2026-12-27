@@ -43,7 +43,64 @@ def fails_on(m: dict) -> str:
     return ", ".join(out) or "none"
 
 
+def counted_once() -> tuple[str, list[str]]:
+    """Correction of 27 December 2026, numbers from experiments/coda-copies-recount/numbers.json: a short line and a section."""
+    runs = json.loads(Path("experiments/coda-copies-recount/numbers.json").read_text(encoding="utf-8"))["3594"]
+    old, new = runs["all"], runs["once"]
+    a, b = old["overall"], new["overall"]
+    n_new = b["n_single_date_cells"]
+
+    def flips(run: dict) -> int:
+        return sum(k / run["overall"]["n_single_date_cells"] >= 0.10 for k in run["added_after_scoring/seed_counts_single_date"])
+
+    def cell(run: dict, kind: str, ctype: str, date: str | None = None) -> dict:
+        return next(
+            c for p, c in run.items()
+            if p.startswith(kind) and (c["cohort"], c["coda_type"], c.get("iso_date")) == ("EC1", ctype, date)
+        )
+
+    fast = [cell(r, "single_date_cells", "1+1+3", "2015-03-31") for r in (old, new)]
+    lost = cell(old, "single_date_cells", "5R1", "2015-03-31")
+    dem = cell(new, "primary_cells", "1+1+3")["within_date_demeaned"]
+    n4000 = sum(c["p_unimodal"] < 0.05 for c in new["added_after_scoring/p_4000_resamples"])
+    whales = [r["added_after_scoring/by_whale_ec1_113"] for r in (old, new)]
+    line = (
+        f"**With each coda counted once it is `{new['verdict']}`** ([corrected on 27 December 2026](#counted-again-each-coda-once))."
+    )
+    rows = [
+        ("Day averages removed (primary)", "n_bimodal_demeaned", "n_primary_cells"),
+        ("All dates pooled", "n_bimodal_pooled_raw", "n_primary_cells"),
+        ("Single dates, 30 calls or more", "n_bimodal_single_date", "n_single_date_cells"),
+    ]
+    section = [
+        "## Counted again: each coda once",
+        "",
+        f"*27 December 2026, [#9999](https://github.com/DenisSergeevitch/whales2human/pull/9999), after the result was known.* "
+        f"The program had removed only rows with the same gaps. A coda that two tags recorded has slightly different gaps on each, so it was counted twice. "
+        f"We left out {old['hygiene_stats/S01']['kept_rows'] - new['hygiene_stats/S01']['kept_rows']} such rows of the Dominica table with the "
+        f"[list](../../tools/coda-pairs.md) of @lemonleks and changed nothing else ([rules](../../experiments/coda-copies-recount/plan.md), "
+        f"[all numbers](../../experiments/coda-copies-recount/numbers.md)).",
+        "",
+        "| Calls compared | First count | Each coda once |",
+        "| --- | ---: | ---: |",
+        *(f"| {t} | {a[x]} of {a[y]} ({pct(a[x] / a[y])}) | {b[x]} of {b[y]} ({pct(b[x] / b[y])}) |" for t, x, y in rows),
+        f"| Verdict of the plan | `{old['verdict']}` | `{new['verdict']}` |",
+        "",
+        f"**The verdict of the plan changes, but neither verdict is firm.** The limit is 10% of the single dates. One group makes the difference, `1+1+3` on 31 March 2015. "
+        f"It now passes, because its smaller mode holds {fast[1]['metrics']['pi_min'] * 100:.1f}% of the calls and not {fast[0]['metrics']['pi_min'] * 100:.1f}%, "
+        f"and the plan asks for 10%. That alone is enough ({b['n_bimodal_single_date']} of {a['n_single_date_cells']} is {pct(b['n_bimodal_single_date'] / a['n_single_date_cells'])}). `5R1` of the same day had {lost['n_calls']} calls and drops out with fewer than 30. "
+        f"With 20 other random seeds {flips(new)} give the new verdict, before it was {flips(old)}. With 4,000 resamples {n4000} of {n_new} pass ({pct(n4000 / n_new)}), which gives the old one.",
+        "",
+        f"The main finding stays: no group passes once day averages are removed. `1+1+3` comes closer there and now fails only on Silverman's `p` ({dem['p_unimodal']:.4f}). "
+        f"With dates pooled `EC1 9i` no longer passes. For one whale on one date it is {sum(w['metrics']['is_bimodal'] for w in whales[1])} of {len(whales[1])} groups, before {sum(w['metrics']['is_bimodal'] for w in whales[0])} of {len(whales[0])}. "
+        "The test still misses many planted pairs of tempos. **All other numbers on this page are those of the first count.**",
+        "",
+    ]
+    return line, section
+
+
 def main() -> None:
+    once_line, once_section = counted_once()
     res_path = Path("experiments/within-type-tempo-bimodality/results.json")
     d = json.loads(res_path.read_text(encoding="utf-8"))
 
@@ -104,6 +161,7 @@ def main() -> None:
     lines.append(f"Tables for [the result page](../../{d['destination']}). {OWNER}.")
     lines.append("")
     lines.append(f"- **Planned verdict:** `{d['verdict']}`, the plan's name for under 10% on both counts. It does not show that calls have one tempo ([section 7](#7-added-after-scoring)).")
+    lines.append(f"- {once_line.replace('](#', f'](../../{d["destination"]}#')} All tables below are those of the first count, in which a coda on two tags counts twice.")
     lines.append(f"- **Frozen plan commit:** `{d['plan_commit']}` ([`plan.md`](plan.md))")
     lines.append(f"- **Framing:** Exploratory reanalysis of three familiar public coda catalogues ({SOURCES}). Does not change any discovery or the progress bar.")
     lines.append("- **Inputs (SHA-256 verified, never redistributed):**")
@@ -334,7 +392,7 @@ def main() -> None:
         f"Dominica's `1+1+3` does show two inside single days, as [T-1895](../current/exchange-state.md#one-call-at-two-speeds) had found."
     )
     note.append("")
-    note.append(f"- **Planned verdict:** `{d['verdict']}`. This is the plan's name for under 10% on both counts below, not a finding of one tempo.")
+    note.append(f"- **Planned verdict:** `{d['verdict']}`. This is the plan's name for under 10% on both counts below, not a finding of one tempo. {once_line}")
     note.append(
         f"- **Plan:** [frozen](../../experiments/within-type-tempo-bimodality/plan.md) in `{d['plan_commit']}` before scoring. "
         f"[All tables](../../experiments/within-type-tempo-bimodality/report.md), [results](../../experiments/within-type-tempo-bimodality/results.json), "
@@ -365,6 +423,7 @@ def main() -> None:
         f"None does all four. {only_p} on Silverman's `p`. The day averages hold a median {pct(ov['median_r2_date'])} of the variance."
     )
     note.append("")
+    note.extend(once_section)
     note.append("## What this cannot show")
     note.append("")
     note.append("*Added after scoring.* We planted two equally wide modes in cells of the real size and counted how often the same rule found them.")

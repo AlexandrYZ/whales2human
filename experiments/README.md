@@ -63876,6 +63876,18 @@ python3 -I experiments/within-type-tempo-bimodality/render_reports.py
 
 Expected from `score.py`: `VERDICT: UNIMODAL_RUBATO -> theories/failed/within-type-tempo-bimodality.md`, with 0 of 108 groups (one coda type in one clan or region) passing once day averages are removed, 7 of 108 with dates pooled and 17 of 179 single-date groups. `--added-only` keeps the planned results and redoes only the checks added after scoring. Expected from `check.py`: one line that starts `PASS: verified all 3 SHA-256 hashes, hygiene counts, 108 primary cells, 179 single-date cells` and ends `and the checks added after scoring (10 whale-and-date cells, 20 other seeds, coarse rows and planted modes).` It took 12 minutes of processor time, 15 minutes on a busy machine. `render_reports.py` writes both pages from `results.json`.
 
+## T-9999 · Three coda-type studies with each coda counted once
+
+[All numbers](coda-copies-recount/numbers.md) · [plan](coda-copies-recount/plan.md) · results on the pages of [#3182](../theories/current/coda-profile-transfer-cross-ocean.md), [T-3551](../theories/failed/gap-entropy-scaling.md#counted-again-each-coda-once) and [T-3594](../theories/failed/within-type-tempo-bimodality.md#counted-again-each-coda-once). Python 3.11 or later, standard library only. `$D` holds the five files in the folders listed under [T-3551](#t-3551--evenness-of-codas-and-number-of-clicks). `WORK` is an empty folder outside the repository:
+
+```sh
+python3 -I experiments/coda-copies-recount/recount.py run --inputs-dir "$D" --work WORK
+python3 -I experiments/coda-copies-recount/recount.py table --work WORK && git diff --exit-code experiments/coda-copies-recount
+python3 -I experiments/coda-copies-recount/check.py --inputs-dir "$D" --work WORK
+```
+
+The first command runs the three programs unchanged, three times each: with all rows, with each coda once, and without every row on the list. It takes about 40 minutes of processor time, spread over four processes (`--jobs`). The second one stops if the run with all rows does not give the published results within 1e-9. Then it writes `numbers.json` and `numbers.md`, which should not change. The third one chooses the rows to leave out by its own code and has the second programs of the three studies recompute all nine results. It takes about as long as the first. Expect `CHECK PASS: 9 of 9 runs, 223 values of numbers.json`. The two controls of T-3551 with changed groups of codas are not computed a second time.
+
 ## T-3593 gaps before and after a coda and its length
 
 [Summary](../theories/failed/pre-post-pause-asymmetry.md) · [plan](pre-post-pause-asymmetry/plan.md) · [report](pre-post-pause-asymmetry/report.md) · [results](pre-post-pause-asymmetry/results.json). From the repository root, Python 3.11 or later, standard library only. `--input-root` is the folder with `S19A/` and `S01/`:
