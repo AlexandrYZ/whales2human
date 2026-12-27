@@ -1,5 +1,7 @@
 # Discovery review history
 
+2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.
+
 2026-12-26 · @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) · No discovery changed. T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
 
 2026-12-26 · @loglapa · [#3572](https://github.com/DenisSergeevitch/whales2human/pull/3572) · No discovery changed. T-3572 · [Fading weight of the earlier call](theories/failed/paired-retention.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.

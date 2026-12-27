@@ -63583,3 +63583,7 @@ Clear denotes fewer than two intervening starts and interrupted denotes
 at least two. The subset command prints 16 and 52 cases. See the plan
 for the full definitions of pooled and false_boundary.
 
+
+## Where history changes errors
+
+[T-3897 plan](history-transfer/plan.md) · [Replay](history-transfer/README.md) · [Report](../theories/failed/history-transfer.md). Separate input and training changes in #3860.
