@@ -65,6 +65,7 @@ Depth had its own planned vote on the test seasons alone, and it stands: +0.26 (
 ## Limits
 
 - The 1% was set on the same recordings, on tracks our program had followed without a break. For broken ones it is up to 3%.
+- **Some tracks do not fit themselves.** @weals-theater [showed](https://github.com/DenisSergeevitch/whales2human/pull/3784) one whose two ends lie 3.7 km apart after two and a half minutes. We asked it of all 4,399 ([`own_ends.py`](own_ends.py), [output](own-ends.txt)): from 3 to 4 km away the ends of 33% of the tracks of the test seasons are farther apart than a whale can swim, by more than the spare way of the rule in 1.4%. Nearer than 2 km it is 2.2% and none. **Without all tracks whose ends are too far apart, by the rule with the spare way,** depth is +0.33 (0.24 to 0.61) and not +0.26, course +0.52 (0.47 to 0.65) and not +0.44, pace +0.20 (0.07 to 0.58) and not +0.19. Asked after all scores, no vote. It says nothing on whales that came back.
 - The rule by the bearing was made after all scores had been seen. It has no vote, and we still let it weaken what we say.
 - The test seasons are worth 3.2 equal days for depth, because two days hold most of the whales. The planned test could find a likeness of 0.62 in 32% of draws, one of 0.35 in 6%, and none where there is none ([output](sure-power.txt)).
 - Nearly all of it is Blake Escarpment.

@@ -32952,6 +32952,7 @@ python3 again.py sure          # depth, expect +0.26 (+0.17 to +0.46) and a fore
 python3 more.py score          # pace +0.21 (+0.11 to +0.34), sideways speed +0.49 (+0.39 to +0.59)
 python3 again.py score         # the first step, whose rule was still too easy
 python3 broken.py              # the harder rule, expect depth +0.41 (+0.33 to +0.51), pace +0.14, sideways speed +0.22
+python3 own_ends.py            # tracks whose own ends lie too far apart, expect depth +0.33 (+0.24 to +0.61) without them
 python3 angles.py && python3 waits.py && python3 leak.py && python3 recount.py && python3 hour_tables.py
 ```
 
