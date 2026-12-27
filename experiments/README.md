@@ -139,6 +139,9 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 [T-2960 · Norwegian dive boundaries](../theories/current/transit-dive-boundaries.md#sources-and-replay) · [Plan](transit-dive-boundaries/plan.md) · [Results](transit-dive-boundaries/results.txt). Rebuild 237 segments and 437 archive dives from S429C and S2648R. Expect ascent excesses of 18.03 and 20.64 percentage points. The [depth comparison](transit-dive-boundaries/depth-results.txt) gives 21.29 points on the same 437 dives.
 
+
+[T-3460 · Permuting ship headings beats the joint clock and hull fit on the next day](ship-clock-arm/README.md) · [Plan](ship-clock-arm/plan.md) · [Output](ship-clock-arm/result.txt). The joint model gave 1.982° median bearing error on four later files, versus 2.029° for time alone and 1.705° with permuted headings. The predicted 0.5° advantage failed.
+
 [T-3189 · Faster ongoing turns](../theories/current/ongoing-turn-innovation.md#replay-and-limits) · [Frozen plan](recheck-ongoing-turn-innovation/plan.md). Rebuild 42 marked openings from pinned S19A and S06 v2. Expect zero earlier matches.
 
 [T02 · Ordered coda prefix coverage](../theories/current/paired-ordered-prefix.md#recordings-and-replay) · [Frozen plan](recheck-paired-ordered-prefix/plan.md). With pinned S19A, expect seven issued cues, four jointly credited next marks and zero cue disagreements in both timing settings.

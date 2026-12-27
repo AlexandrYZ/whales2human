@@ -371,6 +371,8 @@ Reviewed 2026-12-26 in [#3301](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @weals-theater · [#3008](https://github.com/DenisSergeevitch/whales2human/pull/3008) · No discovery changed. [T-3008](theories/failed/restart-clock.md) missed its four-second forecast threshold on reused recordings. Much of the May contrast came from differences between excerpts. No identified listener or new progress check.
 
+2026-12-26 · @eugeneasib with OpenAI Codex · [#3460](https://github.com/DenisSergeevitch/whales2human/pull/3460) · No discovery changed. [T-3460](experiments/ship-clock-arm/README.md) The ranking changes on dropping a file. Two days of one cruise do not identify a physical clock correction or a hull source.
+
 2026-12-25 · @weals-theater · [#2996](https://github.com/DenisSergeevitch/whales2human/pull/2996) · No discovery changed. [The earlier overlap](theories/failed/four-second-return.md) missed the forecast gate on reused tags. The additional selection check does not establish a listener response or change the progress bar.
 
 2026-12-25 · @weals-theater · [#2992](https://github.com/DenisSergeevitch/whales2human/pull/2992) · No discovery changed. The [excess near long returns](theories/current/may-long-gaps.md) differs by +14.73 points on reused dates, +9.50 after the shared-click screen. The ongoing share alone is inconclusive against rotation. No new listener or progress check.

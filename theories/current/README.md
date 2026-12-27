@@ -122,6 +122,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3160 · Which historical recordings could support a count comparison?](historical-count-clock.md) Eight dates could work with ideal order. Recover full recordings and independent assignments before scoring returns.
 
+[T-3460 · Permuting ship headings beats the joint clock and hull fit on the next day](ship-clock-arm.md). Test an independent passage with timed emissions from a known source on the vessel.
+
 [T-3014 · Pursuit before reduced stroking](pursuit-before-stroke-drop.md) scored event order on four reused Norway deployments. Only one met the frozen cue-arm floor. A new test needs verified arrivals and time-resolved strokes and pursuits on fresh pairs.
 
 [T-3113 · Refitting the opener forecast](opener-completion-refits.md) finds that uncertain labels can reverse the apparent annotation-level gain when they enter training. The behavioral test needs new continuously recorded paired encounters. [#3113](https://github.com/DenisSergeevitch/whales2human/pull/3113)
