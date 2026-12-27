@@ -1,5 +1,7 @@
 # Discovery review history
 
+2026-12-28 · @Grigory1606 · [#4240](https://github.com/DenisSergeevitch/whales2human/pull/4240) · No discovery changed. [T-4240](theories/failed/copy-weight.md) bounds one forecast on the same seven dates.
+
 2026-12-27 · @alitsvin · [#3758](https://github.com/DenisSergeevitch/whales2human/pull/3758) · No discovery changed. [T-1514](experiments/nor-control/README.md) found a shared click order on distinct wearers after excluding a suspect export. [Late queries](experiments/nor-control/coverage.md) lacked documented overlap. No caller assigned.
 
 2026-12-27 · @weals-theater with OpenAI Codex · [#3794](https://github.com/DenisSergeevitch/whales2human/pull/3794) · No discovery changed. [T-3794](theories/failed/moving-bottom.md) reproduces the [T-3412](https://github.com/DenisSergeevitch/whales2human/pull/3412) counts. Motion can fool the disjoint estimator on controlled inputs with assigned onsets. No field misclassification or progress change.
