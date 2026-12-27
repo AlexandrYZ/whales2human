@@ -83,6 +83,15 @@ This closed 40% and 27% of the respective gaps to 16.93%, below
 the proposed half. Noise matters in this model. Real weak peaks
 can be picked at the wrong time, a failure the mixture cannot mimic.
 
+We reproduced [@crimeacs’s timing check](https://github.com/DenisSergeevitch/whales2human/pull/3991#issuecomment-8123117056)
+after scoring. For the 43 complete [comparisons](../../experiments/ble-missing-middle/echo-pairs.csv),
+take the two successive gaps per track. Divide the absolute difference
+between stations by 16 to get ms. On Y in E (`raw_b` versus `raw_d`)
+the median was **1.47 ms**, with **51/86** above 1 ms. X in E
+(`raw_a` versus `raw_c`) and Y in D both gave 0.06 ms, with 0 and 1
+above 1 ms. Even the original `table_` marks gave 1.31 ms on Y in E.
+Changing paths and mismatched peaks could both contribute.
+
 **Use.** Compare alternative assignments of three marked pulses on
 paired recorders, keeping ordinary correlation and simultaneous
 background as controls. A high Q alone cannot identify a reflection
