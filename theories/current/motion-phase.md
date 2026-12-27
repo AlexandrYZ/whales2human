@@ -4,7 +4,7 @@
 
 Is the apparent recorder advantage robust to local whole-sample shifts and a neutral impulse generator? Late accuracy should exceed both controls by at least five percentage points including after dropping each date.
 
-**605/1,082 correct on 541 paired windows. Equal-date accuracy was 56.30% against 50.17% for grid-preserving shifts and 54.79% for equal synthetic impulses.**
+**Real motion scored 56.30% against 50.17% for local shifts and 54.79% for equal impulses. The 1.51-point lead over impulses remains undecided across four dates (post hoc 95% interval −26.2 to +29.3).**
 
 Early windows fit the lag and direction. Later windows on the same four dates test recorder assignment. The advantage over synthetic impulses ranged from −4.29 to +9.39 points after omitting one date. No independent whale response is measured. The planned five-point contrast fails. Synthetic pickup can retain structure without identifying the caller.
 

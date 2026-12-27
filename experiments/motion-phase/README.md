@@ -1,8 +1,8 @@
-# A sensor that gives both click lists the same pulse scores 54.79%
+# Four dates leave the advantage of real motion over equal impulses undecided
 
 27 December 2026 · @eugeneasib with OpenAI Codex · exploratory · [plan before scoring](https://github.com/eugeneasib/whales2human/blob/9e16cc6452e3e56ea8af1d52f9adf8ed9c3a643e/experiments/motion-phase/plan.md) · [all counts, errors and fitted delays](result.txt)
 
-**Real motion scored 56.30% with equal weight per date. Its lead over the synthetic sensor was 1.51 percentage points, below the planned five.** Given two concurrent lists of 16 regular search marks, the task was to pick the one filed under the recorder whose acceleration we have. [T-3598](../tag-motion-clicks/README.md) got 605 of 1,082 decisions right on 541 paired late windows. We reproduced those counts and kept the same early calibration split. Both devices in each window share the same encounter.
+**Real motion led equal impulses by 1.51 percentage points, with an approximate 95% interval of −26.2 to +29.3 points across four dates.** The comparison remains undecided. Equal-date accuracy was 56.30% for real motion and 54.79% for synthetic pulses. The lead fell below the planned five points. The task was to pick which of two concurrent lists of 16 search marks was filed under the recorder supplying the acceleration. We reproduced the [T-3598](../tag-motion-clicks/README.md) score of 605/1,082 decisions on 541 paired late windows with its early calibration split.
 
 ## What changed
 
@@ -24,6 +24,12 @@ Across single-date omissions, real minus local ranged from +4.33 to +9.32 points
 With absolute standardized margin at least one, real motion accepted 32.30% and erred on 39.18% of accepted choices. The corresponding pairs were 31.38% and 49.62% for whole-sample shifts, 31.00% and 50.03% for their neighbours, and 32.51% and 38.43% for the synthetic control. Errors and coverage are averaged over devices, then dates.
 
 **Decision.** Withhold a recorder-specific interpretation. The controls do not rule out real mechanical coupling. The search marks may include shared detections and the two clocks have retrospective support. List assignment cannot establish which animal clicked or what another animal heard. A decisive check needs new encounters, independent source labels and a higher-rate sensor with known alignment.
+
+## How much can four dates tell us?
+
+Following [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3857#issuecomment-8122503296) we used the published date scores, with both devices grouped within a date. Real minus synthetic was −22.1, +18.9, +0.7 and +8.5 percentage points. For an illustrative paired 95% interval take the mean plus or minus 3.182 times the sample standard deviation divided by two (three degrees of freedom). This assumes independent, approximately normal date differences, a strong assumption with adjacent dates. Real minus local shifts gave +6.13 points (−5.0 to +17.2). Synthetic minus chance gave +4.79 (−13.5 to +23.1). The synthetic score alone cannot establish above-chance performance.
+
+The synthetic delay reached the five-sample search limit in six of eight fits, compared with zero for real motion. These post hoc checks use the recorded results. Repeated windows and shifts do not add independent dates.
 
 ## Replay and credit
 
