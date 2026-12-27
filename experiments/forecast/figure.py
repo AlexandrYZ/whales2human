@@ -1,4 +1,4 @@
-"""python3 figure.py forecast.png    the numbers are read from test.txt"""
+"""python3 figure.py forecast.png    the numbers are read from corrected/test.txt"""
 import re
 import sys
 from pathlib import Path
@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 HERE = Path(__file__).resolve().parent
 ink, soft, blue, orange = "#1f2328", "#59636e", "#257de0", "#d9730d"
 N = r"\s+([+-][\d.]+)% \(([+-][\d.]+) to ([+-][\d.]+)\)"
-text = (HERE / "test.txt").read_text()
+text = (HERE / "corrected/test.txt").read_text()
 part = {k: text[text.index(k):] for k in ("DEPTH", "SIDEWAYS SPEED", "CLICK PACE", "SPEED UP OR DOWN")}
 name = {"DEPTH": "Depth", "SIDEWAYS SPEED": "Sideways speed", "CLICK PACE": "Click pace", "SPEED UP OR DOWN": "Speed up or down"}
 fig, ax = plt.subplots(figsize=(8, 4.2), dpi=200)
