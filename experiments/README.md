@@ -187,6 +187,9 @@ python3 -I experiments/s09-poly-gaze/calibrate.py --mode score \
 python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 ```
 
+
+[T-1943 · Reply deadlines](../theories/failed/reply-deadlines.md#replay) · [Plan](reply-deadlines/plan.md) · [Score](reply-deadlines/score.py) · [Recount](reply-deadlines/recount.py). Recover 15 disagreements among 139 calls using S19A and S06 v2.
+
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
@@ -21622,6 +21625,8 @@ Expect +0.0561 bits for everything on 915 gaps with weighted dates and p = 0.002
 can weight any other table: give it a CSV with the columns date, estimate and se. Only `check.py` needs pandas.
 
 [Date weights follow-up](recheck-belly-projection/README.md) decomposes the belly-down projection into pitch and roll and compares the roll contrast after marks with the same contrast before them. See that page for the pinned inputs and commands.
+
+[Posture after a recent own call](roll-return/README.md) matches earlier motion and calling on six reused dates. Only one pair follows recent wearer calls on both sides. The report lists the inputs and replay command.
 
 ## Alike codas, alike moves
 
