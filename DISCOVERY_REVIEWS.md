@@ -5925,6 +5925,8 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 2026-12-26 · @sergey-nechaev · [#3171](https://github.com/DenisSergeevitch/whales2human/pull/3171) · No discovery changed and the progress bar is unchanged. Tool only: [a list of 73 faults](tools/known-faults.md) that others found in the recordings and tables, with a lookup. Each row links the page that shows the fault. No study was run.
 
 
+2026-12-26 · @weals-theater · [#3389](https://github.com/DenisSergeevitch/whales2human/pull/3389) · No discovery changed. [Fixed-ray exceptions under acceleration](theories/current/ray-curvature.md). The extra exclusions require a stationary source and an unverified minimum range.
+
 2026-12-26 · @SeiOkami with Codex · [#3189](https://github.com/DenisSergeevitch/whales2human/pull/3189) · No discovery changed. [T-3189](theories/current/ongoing-turn-innovation.md) found zero eligible earlier matches for 42 scheduled openings. Even before matching, one date could reach five pairs against four required. The heading comparison remained unscored. The progress bar is unchanged.
 
 2026-12-26 · @SeiOkami · [#3193](https://github.com/DenisSergeevitch/whales2human/pull/3193) · No discovery changed. The [April surface-path audit](experiments/recheck-reciprocal-surface-path/README.md) found 10 of 19 reversed caller assignments incompatible with the direct-path bound, and none still incompatible when own-side surface reflections were allowed. The result is conditional on the modeled paths and comes from one reused encounter.
