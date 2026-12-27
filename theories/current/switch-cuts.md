@@ -54,8 +54,11 @@ A [separate implementation](../../experiments/switch-cuts/README.md#independent-
 gets the same score and a primary tail of .05605 in 39,999 new
 draws (simulation interval .05379–.05833). **Post hoc**, keeping the
 last eligible voice fixed instead of the first gives .0417 in 9,999
-draws with all cuts allowed. File order has no known biological
-privilege. Choosing the anchor after looking at the scores would
+draws with all cuts allowed. In [all 79 files with several eligible
+voices](../../experiments/switch-cuts/compare.txt), the first and last
+also have the earliest and latest observed starts among them. These
+roles may reflect where an excerpt begins. Neither identifies an
+initiator. Choosing the anchor after looking at the scores would
 let us choose which side of .05 to report.
 
 ## Where the signal sits

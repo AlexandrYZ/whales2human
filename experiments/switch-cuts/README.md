@@ -89,6 +89,7 @@ With the same working directory, arguments and thread setting, run
 ```sh
 python3 -IB "$E/verification.py" "$@" --simulate
 python3 -IB "$E/anchor_posthoc.py" "$@"
+python3 -IB "$E/compare.py" "$@"
 ```
 
 The [second program](verification.py) rebuilds the joins, rings, step
@@ -102,3 +103,8 @@ errors. Both intervals are above .05. Neither run measures biological
 uncertainty. The [additional anchor check](anchor_posthoc.py) and its
 [output](anchor_posthoc.txt) are post hoc. “Last” uses the last eligible
 voice in file order, regardless of when it last called.
+
+[compare.py](compare.py) checks start order and passes the same rolls
+to both programs after seeing the results. The mean scores agree to
+within 1e−12 in [all 105 comparisons](compare.txt). This checks code
+agreement independently of the Monte Carlo uncertainty above.
