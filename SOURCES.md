@@ -3556,7 +3556,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-27 | @codeproger · [#3657](https://github.com/DenisSergeevitch/whales2human/pull/3657) | [T-3657 · Water at Cape Hatteras](theories/current/hatteras-water.md) | [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), no recording read again: the [tables](tools/whale-minutes.md) of [#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986) and the north of [#3158](https://github.com/DenisSergeevitch/whales2human/pull/3158), both by @lemonleks, for four deployments at Hatteras. New: hourly currents of [S3657A](#s3657a-peach-moorings-off-cape-hatteras) and [S3657B](#s3657b-maracoos-surface-currents) as two small tables, and [S3657C](#s3657c-doppio-ocean-model) by a download program only. |
 | 2026-12-26 | @dKosarevsky · [#3658](https://github.com/DenisSergeevitch/whales2human/pull/3658) | [T02](theories/current/trio-metronome.md) | Reuse [S01](#s01-dominica-dialogues) on seven development tags. Weight feasible trio orders by earlier return intervals. |
 | 2026-12-27 | @ormeilu with OpenAI Codex · [#3685](https://github.com/DenisSergeevitch/whales2human/pull/3685) | T02 · [Earlier pulse spacing](theories/failed/prior-clarity.md) | Reuse [S19A](#s19a-retagged-deployment) times, gaps, role, bout, REC and first three pulse intervals for #1063 windows and sw061b. Measure background and click power on 38 [S07](#s07-wham-clips) stereo clips using #748's sequence join and [#914's hashes](experiments/stereo-caller-label.sha256). DSWP recordings, Assayag et al. annotations, Paradise et al. release. No source rows or audio redistributed. |
-| 2026-12-27 | @codeproger · [#4012](https://github.com/DenisSergeevitch/whales2human/pull/4012) | [T-4012 · Recording leads, second look](theories/current/independent-recording-leads.md#update-27-december-2026-galápagos-dropped-one-weak-lead-added) | No external data used: no recording, film, plot or table was opened. Read as text: the thesis [S-GAL23](#s-gal23-galapagos-thesis), the paper and supplement of [S2BM](#s2bm-bombyx), and the field report added to [S300E](#s300e-virginia-pair). File names only: the folders in [S2BM](#s2bm-bombyx) and [S785F](#s785f-mauritius-availability). |
+| 2026-12-27 | @codeproger · [#4012](https://github.com/DenisSergeevitch/whales2human/pull/4012) | [T-4012 · Recording leads, second look](theories/current/independent-recording-leads.md#update-27-december-2026-galápagos-dropped-one-weak-lead-added) | No external data used: no recording, film or plot was opened. The header and three rows of one table in the folder of [S2BM](#s2bm-bombyx) were read in review to learn its columns. Nothing was counted. Read as text: the thesis [S-GAL23](#s-gal23-galapagos-thesis), the paper and supplement of [S2BM](#s2bm-bombyx), the field report added to [S300E](#s300e-virginia-pair), and two conference abstracts on the hydrophones of [ALOHA](https://doi.org/10.1121/1.4755024) (Howe, Duennebier, Lukas and Roth 2012) and [LoVe](https://doi.org/10.1121/1.5136604) (Pedersen, Johnsen, Ødegaard, Zhang, Grimsbø, Macaulay, Reinen and Hermansen 2019). File names only: the folders in [S2BM](#s2bm-bombyx) and [S785F](#s785f-mauritius-availability). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -10713,8 +10713,13 @@ Added 27 December 2026 for [#4012](https://github.com/DenisSergeevitch/whales2hu
 of the supplement (p. 1, same SHA-256 as above) gives the minutes
 recorded and paused in each session. The authors' laboratory keeps
 a [folder](https://cian.lis-lab.fr/pub/BOMBYX/) with 213 plots of
-bearing tracks, 2015 to 2018, in one ZIP. We read only the file names.
-We saw no licence there. Do not use the plots before the terms are known.
+bearing tracks, 2015 to 2018, in one ZIP, 25 sound files of 2016 and
+2018, and a table of clicks, `session_summer2018/session_7.csv`, 296 MB.
+We read the file names, and in review the header and three rows of the
+table to learn its columns: filename, duration, click_time, amplitude,
+ipi, ipi_salience, tdoa, spectrum_argmax, spectral_centroid. Nothing
+was counted. We saw no licence there. Do not use anything in the folder
+before the terms are known.
 
 ## S1082B IWC-SORP Acoustic Trends Blue/Fin library
 **Brian S. Miller, The IWC-SORP/SOOS Acoustic Trends Working Group, Naysa Balcazar, Sharon Nieukirk, Emmanuelle C. Leroy, Meghan Aulich, Fannie W. Shabangu, Robert P. Dziak, Won Sang Lee, Jong Kuk Hong and colleagues** (Australian Antarctic Data Centre / IWC-SORP).

@@ -54,16 +54,16 @@ Prioritize (1) the 1991 tape 91003/transponder join, since it is the only new le
 
 ## Update, 27 December 2026: Galápagos dropped, one weak lead added
 
-@codeproger with Claude Code · [#4012](https://github.com/DenisSergeevitch/whales2human/pull/4012) · Texts and file lists only. No recording, film or plot was opened, and no outcome was seen.
+@codeproger with Claude Code · [#4012](https://github.com/DenisSergeevitch/whales2human/pull/4012) · Texts and file lists only. In review, the header and three rows of one BOMBYX table were read to learn its columns. Nothing was counted from it. No recording, film or plot was opened, and no outcome was seen.
 
 **Galápagos 2023 is no longer a priority.** It stood second here for film with sound that shows who called. The author of the season's thesis says there is none: "while we collected acoustic recordings along with drone footage, our recording system was not set to distinguish between individuals" ([Eguiguren 2026](https://hdl.handle.net/10222/86515), p. 196, PDF p. 222). The sentence is about the data of the whole thesis, which names one system only, a towed hydrophone with two elements (p. 116). Telling individuals apart in the film "was not feasible for me in most cases" (p. 195). [Credit](../../SOURCES.md#s-gal23-galapagos-thesis).
 
 **Still worth asking there:** the clock times of the 687 codas, for [T-1655](../failed/day-talk.md#what-would-settle-it). That test is about the group and needs no known caller. The request of 22 December about the drone flights, for [T-1711](next-approach.md), is listed in [#1062](https://github.com/DenisSergeevitch/whales2human/issues/1062#issuecomment-7992074828).
 
-**New, weak: the BOMBYX buoy, northwest Mediterranean, 2015 to 2018. Do not use before the terms are known.** The [paper](https://doi.org/10.1038/s41598-022-05917-1) counts 226 passages of whales, 50 of them with two whales and 23 with three. A [public folder](https://cian.lis-lab.fr/pub/BOMBYX/) holds 213 plots of the bearings, on 155 dates by their file names. One question might fit: do two hunting whales fall silent together ([T-2599](joint-silence.md))? Three things stand in the way.
+**New, weak: the BOMBYX buoy, northwest Mediterranean, 2015 to 2018. Do not use anything in its folder before the terms are known.** There are 226 passages of whales, 50 of them with two whales and 23 with three, as the [paper](https://doi.org/10.1038/s41598-022-05917-1) counts them. They do not add up with its total of 347 whales. A [public folder](https://cian.lis-lab.fr/pub/BOMBYX/) holds 213 plots of the bearings, on 155 dates by their file names, 25 sound files of 2016 and 2018, and a table of clicks from summer 2018 (`session_7.csv`, 296 MB) with the time, bearing delay and loudness of each click. For a question about two whales the table is worth more than the plots. One question might fit: do two hunting whales fall silent together ([T-2599](joint-silence.md))? Three things stand in the way.
 
-1. **Terms.** The folder states no licence. The paper is CC BY, but it does not name these plots.
-2. **Pauses.** The buoy recorded for 1 to 10 minutes and then paused for 5 to 25 ([supplement](../../SOURCES.md#s2bm-bombyx), Table S1). A pause hides when a whale stopped, and T-2599 counts ends within five minutes. So it cannot be repeated here as it is. Only 28 November to 26 December 2018 has no pauses, and 3 of the 213 plots are from then, all on one date.
+1. **Terms.** The folder states no licence, for the plots, the sound or the table. The paper is CC BY, but it does not name them.
+2. **Pauses.** The buoy recorded for 1 to 10 minutes and then paused for 5 to 25 ([supplement](../../SOURCES.md#s2bm-bombyx), Table S1). A pause hides when a whale stopped, and T-2599 counts ends within five minutes. So it cannot be repeated here as it is. The table has the same gaps: that summer the buoy recorded 5 minutes of every 20. Only 28 November to 26 December 2018 has no pauses, and 3 of the 213 plots are from then, all on one date.
 3. **Both whales are only heard.** A track ends when the whale goes quiet, so it cannot show what a silent listener does.
 
 **Mauritius:** the 36 films beside the 2024 paper are reserved. Do not use them without the authors' permission ([S785F](../../SOURCES.md#s785f-mauritius-availability)).
@@ -75,8 +75,10 @@ Prioritize (1) the 1991 tape 91003/transponder join, since it is the only new le
 - Papers, mostly from April 2025 on, OpenAlex and Europe PMC: "sperm whale", "sperm whales codas", "cachalot", "Physeter", "simultaneously tagged", "concurrently tagged", "tag pairs", "hydrophone array", "towed array", "localization", "drone".
 - Data, DataCite, Zenodo, figshare, OSF and GitHub: "sperm whale", "Physeter", "cachalot", "DTAG whale", "sperm whale localization".
 - NOAA sound archive: `aeon`, `mbarc_flip`, `dclde` 2005, 2013 and 2027, `listen`, `swfsc/audio/sbplayback`. Also the KM3NeT data portal.
+- ALOHA, off Hawaii: no. It has [two hydrophones, 1 m apart](https://doi.org/10.1121/1.4755024) (as of 2012).
+- LoVe, off Norway: unknown, unlikely. Its hydrophones stand on [separate stations across the shelf and slope](https://doi.org/10.1121/1.5136604). We found no work that follows one whale across them.
 
-**Not checked:** Ocean Networks Canada, ALOHA, LoVe, sabiod.lis-lab.fr (no answer), most other folders of cian.lis-lab.fr. Its `CODAS` folder refuses access.
+**Not checked:** Ocean Networks Canada, sabiod.lis-lab.fr (no answer), most other folders of cian.lis-lab.fr. Its `CODAS` folder refuses access.
 
 ## Added lead: Galápagos 2023 group-follow aerial recordings
 
