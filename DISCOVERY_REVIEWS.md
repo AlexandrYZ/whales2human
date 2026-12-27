@@ -6067,3 +6067,4 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · [#3385](https://github.com/DenisSergeevitch/whales2human/pull/3385) · No discovery changed. [Earlier links](experiments/stay-clock-support/) support nine of twelve comparisons. The [photo check](experiments/photo-clock-090/) recovers March 31 retrospectively, using later dives. Prior speed or depth ties sound. No new encounter or progress change.
 
+2026-12-27 · @ormeilu · [#3741](https://github.com/DenisSergeevitch/whales2human/pull/3741) · No discovery changed. [T-297](theories/failed/continuous-range.md) admits opposite changes after all four calls with one clock and a horizontally stationary listener. This reused pair leaves the listener check and progress bar unchanged.

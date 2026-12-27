@@ -4,6 +4,7 @@ import csv
 import hashlib
 import sys
 from decimal import Decimal
+from itertools import pairwise
 from pathlib import Path
 
 import numpy as np
@@ -94,7 +95,7 @@ def envelopes(lo, hi, t, speed):
     if np.isfinite(speed):
         order = np.argsort(t)
         for seq in (order, order[::-1]):
-            for i, j in zip(seq, seq[1:]):
+            for i, j in pairwise(seq):
                 move = speed * abs(t[i] - t[j])
                 lo[j] = np.maximum(lo[j], lo[i] - move)
                 hi[j] = np.minimum(hi[j], hi[i] + move)
