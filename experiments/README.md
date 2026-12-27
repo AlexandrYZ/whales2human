@@ -158,6 +158,17 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 [T-1439 · Earlier false starts on S09](../theories/failed/clang-reversion.md#replay) · [Plan](clang-reversion/plan.md). Run `python3 -I experiments/clang-reversion/replay.py | python3 -I experiments/clang-reversion/check.py` with Python 3.10+ and the committed event and window tables. Expect 90 pairs checked, 11 after a second mark, −0.039320 clicks/s residual and a 0.058794 clicks/s reduction in absolute error.
 [T-1635 follow-up · Did both rises continue?](../theories/failed/pause-follow-through.md#replay) · [Plan](pause-follow-through/plan.md) · [Output](pause-follow-through/score.txt) · [Recount](pause-follow-through/check.txt). Ten warnings, two short rises and one sustained rise on the four reused dates.
 
+
+[S09 cross-cluster broadband acoustic gaze](s09-poly-gaze/plan.md) · [Result](../theories/failed/s09-poly-gaze.md) · [Primary script](s09-poly-gaze/s09_poly_gaze.py) · [Calibration audit](s09-poly-gaze/calibrate.py) · [Recount](s09-poly-gaze/recount.py) · [Results](s09-poly-gaze/results/summary.json) · [Calibration JSON](s09-poly-gaze/results/calibration.json) · [Manifest](s09-poly-gaze/test-files.sha256). `FAILED (well-powered null)` (`D_SLHF = +0.2397 dB`, `95% CI [-0.4077, +0.8564]`, `p_shift = 0.347`; Test `no-B3` slope `+0.0283 dB/°`, `p = 9.9e-20`, `88.8–100.0%` power at `15–30°`; `recount.py` and `calibrate.py --mode score` pass offline with zero downloads).
+
+```sh
+python3 -I experiments/s09-poly-gaze/recount.py experiments/s09-poly-gaze/results
+python3 -I experiments/s09-poly-gaze/calibrate.py --mode score \
+  --cal-csv experiments/s09-poly-gaze/results/cal_windows.csv.gz \
+  --events experiments/s09-poly-gaze/results/events.csv \
+  --summary experiments/s09-poly-gaze/results/summary.json \
+  --out-json experiments/s09-poly-gaze/results/calibration.json
+```
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
@@ -1008,6 +1019,12 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 [T-2862 · Forecast from 50 m](../theories/failed/descent-click-forecast.md#limits-and-replay) · [Plan](descent-click-forecast/plan.md) · [Output](descent-click-forecast/output.txt). Verify 86 descents on S06 and S429C. Expected Brier gains −.005902 raw and −.001910 after removing matches.
 
+[T-1889 · Cross-view search gaps](recheck-shared-search-gap/README.md#replay) · [Frozen plan](recheck-shared-search-gap/plan.md). Expect two bridges in three linked gaps versus 0/24 displaced middles, with 3,131/3,131 planted one-view omissions recovered versus 0/3,131 after deletion in both views.
+
+[T-3243 · Relative position before a turn](../theories/current/front-rank-turn-lag.md#replay) · [Plan](recheck-front-rank-turn-lag/plan.md). Rebuild 90 eligible GPS hours and 18 role-matched hours from pinned S-GOC inputs. Independently check the four matched hours with the same origins and roles at all three clocks. Calibrate simultaneous, common-location and planted delayed turns on the observed GPS schedules.
+
+[T02 · Double-turn rhythm](../theories/current/double-turn-rhythm.md#replay-and-scope) · [Frozen plan](recheck-double-turn-rhythm/plan.md). Replay pinned S01 and expect 55 strict and 71 wider issues, with 3 and 7 distinguishable scored extra turns.
+
 [T-2256 · Search-click phase after a coda](../theories/current/coda-search-phase.md#replay) · [Frozen plan](recheck-coda-search-phase/plan.md). Rebuild the four spent Hawaiian click tables from pinned blobs. Expect 26 eligible opportunities, one matched shift and zero scorable interrupted pairs.
 
 [T-3264 · Forecasting a third number](../theories/current/before-third.md) · [Replays and timing matches](before-third/README.md). A shorter gap gave 10 first entries in 730 forecasts against 9 in 738. The rule lost on held-out dates overall.
@@ -1132,6 +1149,20 @@ python3 -I experiments/peak-spacing/report.py experiments/peak-spacing/slots.csv
 [T-2983 · Cross-ocean coda interior vs. edge timing variability (`S02`, `S782M`, `S01`, `S19A`)](cross-ocean-coda-interior-vs-edge-var/plan.md) · [`score.py`](cross-ocean-coda-interior-vs-edge-var/score.py) · [`check.py`](cross-ocean-coda-interior-vs-edge-var/check.py) · [Report](../theories/failed/cross-ocean-coda-interior-vs-edge-var.md).
 
 [T-2984 · Cross-ocean lag-1 coda tempo autocorrelation (`S02`, `S782M`, `S01`, `S19A`)](cross-ocean-coda-tempo-lag1-autocorr/plan.md) · [`score.py`](cross-ocean-coda-tempo-lag1-autocorr/score.py) · [`check.py`](cross-ocean-coda-tempo-lag1-autocorr/check.py) · [Report](../theories/current/cross-ocean-coda-tempo-lag1-autocorr.md).
+
+## T-3125 -- Watkins 4-channel physical duplicate witness (v2) and joint 4-channel 3D TDOA tracker benchmark
+
+[Report](../theories/failed/watkins-joint4-tracker.md), [Frozen plan](watkins-joint4-tracker/plan.md), [README](watkins-joint4-tracker/README.md), [Frozen result](watkins-joint4-tracker/result.txt), and [Blind recount](watkins-joint4-tracker/recount.txt).
+Python 3.11+ with `numpy`, `scipy`, and `soundfile`. Keep `$D` outside the checkout; no S63W audio is committed. All 100 evaluation FLACs (`23 reused_s63w` + `2 fresh_1972` groups) are SHA-256 verified against [inputs.sha256](watkins-joint4-tracker/inputs.sha256).
+
+```sh
+E=experiments/watkins-joint4-tracker
+python3 -I "$E/fetch_inputs.py" "$E/inputs.sha256" "$E/groups.txt" "$D" --role evaluation
+python3 -I "$E/joint4_bench.py" "$D" --repo-root . --role evaluation --workers 4 --out-txt "$D/result.txt" --out-json "$D/eval_result.json"
+python3 -I "$E/recount.py" "$D" --repo-root . --workers 4 --out-txt "$D/recount.txt"
+```
+
+Expect both frozen gates `FAIL` on `reused_s63w` and combined evaluation (`Witness v2`: `0/24` false `D` at each `S2b` gain across `1.00x/0.25x/0.00x`, `0/136` frozen bearing controls [`0/133` excluding 3 self-comparisons], `0/251` placebos over the frozen denominator, real `ghost_50` `D=7/184` [`3.8%`] `reused_s63w` and `8/67` [`11.9%`] `fresh_1972`; `joint4_v6`: real `ghost_50` `17.4% -> 1.2%` `reused_s63w` and `39.9% -> 2.7%` `fresh_1972`, incommensurate shifted null `16/1,274` [`1.26%`] `reused_s63w` and `1/75` [`1.33%`] `fresh_1972`; independent `recount.py`: both `FAIL` on `reused_s63w` and combined, exact `V0_base` counts `1,058 / 24,983` and `168 / 3,602`, shifted null `3/962` [`0.31%`] `reused_s63w` and `1/58` [`1.72%`] `fresh_1972`).
 
 ## T-3540 · Which clocks preserve tempo persistence?
 
@@ -1355,6 +1386,8 @@ Expect `P1 max_dive_z | tags=77 dives=743 | adj_tag=+0.2496 (62/77) p_tag=0.0001
 [T-2856 · Two high-pass cutoffs on the Mauritius array](optical-times/README.md) · [Arrival measurements](optical-times/audit.txt) · [Any-range check](optical-times/range.txt) · [Which part sets the direction?](optical-times/direction.md).
 
 [T-2856 · Mauritius sender-label comparison](recheck-mauritius-sender/README.md) compares both candidates' recent optical positions with rhythm on the same selected clicks. Direction recovered 174/275 labels and rhythm 187/275. The replay uses the pinned optical CSV.
+
+[T-2856 · Mauritius sender assignment under delay repair](recheck-mauritius-sender-repair/README.md) finds opposite nearest-head choices on 41/274 clicks. Conditioning on repair agreement with timing as fallback recovers 185/274 labels against 186/274 from timing.
 
 ## Watkins S63W 4-channel waveform validation and separator benchmark (`S63W`)
 
@@ -6166,6 +6199,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-2180 · Ranking acoustic peaks before suppression](id-clickrank.md)
 
 [T-2165 · Assigning later marks when one track stops](id-partialstream.md)
+
+[T-2187 · Delay groups on disjoint hydrophone pairs](id-channelcheck.md)
 
 [T-1802 · Calibrating rejection with known nonmembers](id-tailgate.md)
 
@@ -18443,6 +18478,10 @@ groups, and mean control error minus actual error. Expect 465027 and
 strict Gulf repeat. The three differences in metres give source-only
 minus observed, source-only minus grouped, and grouped minus observed.
 
+## T-2053 · Two competing directions
+
+[Plan](two-directions/plan.md) · [Replay and results](../theories/failed/two-directions.md#replay). Change in regular click interval across two array geometries, blocked forecasts, mixture controls and exact sensitivity to encounter weights.
+
 ## Calf sonar
 
 [T-291 results and limits](../theories/failed/calf-sonar.md) ·
@@ -22574,6 +22613,10 @@ python3 figure.py table.csv.gz two-landers.png
 ```
 
 `table.csv.gz` comes from the clicks and tracks that [`adeon/scan.py`](adeon/scan.py) makes from [SADEON](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive): `python3 table.py ble384.pkl ble384/clicks ble705.pkl ble705/clicks table.csv.gz`. Another processor may change the last digit. `python3 both_heard.py ble384.pkl ble705.pkl` counts for @lwroo in how many pairs of [depth by distance](../theories/failed/depth-by-distance.md) both whales were matched at both landers for more than half of their clicks with an echo. Expect 3 of 155 ([output](two-landers/both-heard.txt)).
+
+## Can angular drift explain the shared course?
+
+[Coverage and replay](recheck-adeon-angular-drift/README.md) compare angular drift and projected translation on already scored Blake Escarpment pairs. Both planted recovery rates missed the required 160 of 200.
 
 ## Shared course
 
@@ -30159,6 +30202,16 @@ violation keys are r in metres. The script tests the four branches of
 the bound before reading inputs. No manual selection.
 
 [April surface-path audit](recheck-reciprocal-surface-path/README.md) tests whether the direct reversal exclusions survive a physical reflection rival. Its two programs replay the S19A and S06 v2 calculation and independently verify the switch counts and geometry.
+
+## Marked cadence and rotation
+
+[T-642 follow-up](../theories/failed/marked-cadence.md) · [Plan](marked-cadence/plan.md) · [Inputs and commands](marked-cadence/README.md)
+
+After fetching the two tables and thirteen tags, run
+`python3 -I experiments/marked-cadence/score.py "$D" --later --details`.
+Expect 72 on-beat starts in 115 forecasts, context MSE .207759472
+versus .210205387 with the step. The separate checker compares
+all 714 development and later forecasts.
 
 ## Expected returns and turning
 
@@ -50821,6 +50874,30 @@ python3 -I experiments/w04_master_recount.py --vachon "$D/S28V/rsos211737_si_002
 
 It took 77 minutes on one laptop core: about 20 for peak detection, which `--cache` keeps for reruns, and the rest for the fits. With `--manifest` the output starts with one line reporting the check, then matches [`w04-master-recount-locate.txt`](w04-master-recount-locate.txt) line for line. Expect `Reading A: hits located 0/7`, `Reading B: hits located 0/7`, `Clip plan: 0 codas from 0 recordings` and an empty key. No step needs a manual choice. The counting protocol the blind counters would receive is [`w04-master-recount-protocol.md`](w04-master-recount-protocol.md).
 
+## W04 cases placed by coda order
+
+[#2095](https://github.com/DenisSergeevitch/whales2human/pull/2095) asks whether S28V coda numbers follow tape time, and uses the order to place #28's cases ([result](../theories/current/w04-recount.md#placed-by-order-on-the-tape-and-counted-blind), [plan](w04-order-align-plan.md)). It needs numpy, scipy and the [S28V](../SOURCES.md#s28v-caribbean-repertoires) workbook, but no audio. From the clone's root:
+
+```bash
+python3 -I experiments/w04_order_align.py --selftest
+for t in 81031 81032 84015 90009 90033 90036 90039 90040; do
+  python3 -I experiments/w04_order_align.py --vachon "$D/S28V/rsos211737_si_002.xlsx" \
+    --cases experiments/w04-transfer-cases.csv --tapes $t --anchors "$D/anchors-$t.csv" \
+    --peaks experiments/w04-order-align-peaks-c experiments/w04-order-align-peaks \
+    experiments/w04-master-recount-peaks > "$D/order-$t.txt" &
+done; wait
+```
+
+The self-test takes half a minute and ends in `Self-test passed`. Each tape takes 15 to 90 seconds. The lines equal those in [`w04-order-align.txt`](w04-order-align.txt). A tape is read from the first folder that has it, so 90009 and 90033 come from their 60.6 kHz files, whose lines are the last block of the output. Without `w04-order-align-peaks-c`, 90033 gives the earlier run on channel 4. With only `w04-master-recount-peaks`, both tapes give the failed 192 kHz result. The `C12` and `C34` files were split with [`w04_split_stereo.py`](w04_split_stereo.py). The anchors together are [`w04-order-align-anchors.csv`](w04-order-align-anchors.csv). The peaks of 90007, 90008 and 90011, which did not pass, need the audio ([above](#w04-on-the-museum-master-tapes)).
+
+Cutting the clips needs the audio (`--tapes 81031 81032 84015 90039 --clip-plan --masters "$D/S63M" --clips … --key …`) and gives new random clip names each time. [`w04_order_score.py`](w04_order_score.py) scored the counts. [`w04-order-align-scores.csv`](w04-order-align-scores.csv) lists every clip's name, coda, file, start time, both counts and verdict. The two [count sheets](w04-order-align-counts/) are published as filed. The clips stay outside the repository.
+
+The channel, clock and second start time in the anchors file, and the [offsets between channels](w04-order-align-clocks.txt), come from [`w04_order_clocks.py`](w04_order_clocks.py). It takes a few seconds:
+
+```sh
+python3 -I experiments/w04_order_clocks.py "$D/S28V/rsos211737_si_002.xlsx"
+```
+
 ## Moving whole call sequences
 
 [T-1268 result](../theories/failed/pause-phase.md) · [Plan](pause-phase-plan.md).
@@ -52279,6 +52356,45 @@ at 0, −30, −20, −10, +10, +20 and +30 s. The separate movie
 is unnecessary for scoring. To check its exclusion, inspect
 the first frame date and absence of an audio stream.
 
+## The whale ahead or behind
+
+[Page](../theories/failed/ahead-or-behind.md). [Plan](leaders/plan.md). About a minute with Python 3.11, numpy and matplotlib, without the audio:
+
+```sh
+cd experiments/leaders
+python3 lead.py labels
+python3 lead.py design
+python3 lead.py score development
+python3 lead.py score test
+python3 after.py
+```
+
+Expect **-0.002 (-0.058 to +0.059)** for front and rear at 1 to 3 minutes ([output](leaders/test.txt), [labels](leaders/labels.txt), [design](leaders/design.txt), [development](leaders/development.txt), [checks after the score](leaders/after.txt)).
+
+The newcomer, two minutes:
+
+```sh
+python3 newcomer.py design
+python3 newcomer.py score development
+python3 newcomer.py score test
+python3 newcomer_after.py
+python3 alike.py
+```
+
+Expect **+0.025 (-0.047 to +0.076)** at 1 to 3 minutes ([output](leaders/newcomer-test.txt), [plan](leaders/newcomer-plan.md), [design](leaders/newcomer-design.txt), [development](leaders/newcomer-development.txt), [checks](leaders/newcomer-after.txt)).
+
+The dives need the program of [#2295](https://github.com/DenisSergeevitch/whales2human/pull/2295), `experiments/front-rear/front_rear.py`, SHA-256 `d0e5e501848bb12cee363ea8b590c4f347a03d28913e316b6a00bc7bd22f7af2`:
+
+```sh
+python3 third.py path/to/front_rear.py design
+python3 third.py path/to/front_rear.py score
+python3 figure.py leaders.png
+```
+
+Expect **+0.061 (-0.12 to +0.37)** and "not shown, copying of half is excluded" for three seasons ([output](leaders/third.txt), [design](leaders/third-design.txt)).
+
+**From the audio.** `lead.py measure` makes the two tables of a set from the clicks of `scan.py` and the tracks of `far.py`, as for [the shared pace](../discoveries/shared-pace.md). `third-windows`, `third-pairs` and `third-minutes` come from `heading_tables.py write` and `vertical_tables.py write` on the 2018-2019 tracks of BLE, SAV and WIL, with the programs of [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272).
+
 ## T-785 Returning callers
 
 [Result](../theories/failed/duet.md) · [Decision record](duet-plan.md) ·
@@ -53290,6 +53406,10 @@ python -I experiments/content_route_split_audit.py --archive "$MAPTASK_ZIP"
 ```
 
 The command checks the archive hash and prints aggregate route, landmark, dialogue and vocabulary overlap. The 20-run vocabulary filter retains 255 of 256 speaker-side files and all 128 dialogues, with 64 included dialogues on each side of every split.
+
+## T-3253 Map Task question pause order
+
+[Result](../theories/failed/hcrc-question-gap-order.md) · [Frozen plan](recheck-hcrc-question-gap-order/plan.md) · [Replay](../theories/failed/hcrc-question-gap-order.md#replay-and-independent-check). Reuses the pinned S1533M annotation ZIP. The primary score compares affirmative and negative replies within a directly linked question game. The second implementation reconstructs issue-time exclusions, linked-answer coverage and linked cases from the annotation XML and refits the forecast. Generate the case file outside the checkout.
 
 ## T-2073 spatial-word role control
 
@@ -62357,6 +62477,10 @@ python -IB experiments/recheck-echo-speed/tighten.py
 python -IB experiments/recheck-echo-speed/tighten_check.py
 ```
 
+## T-2946 · Within-block stereo-delay forecast
+
+[Experiment and replay](recheck-local-stereo-rotation/README.md) · [Frozen plan](recheck-local-stereo-rotation/plan.md) · [Result](../theories/failed/local-stereo-rotation.md). The frozen rotation projection slightly improved the average errors on 99 retrospective and 32 earlier-only codas. Both gains reversed when omitting the same block. The original projection is a separate sensitivity. One reused sw061b deployment.
+
 ## T-2805 Chance summary
 
 [T-2805](../theories/current/chance-summary.md) · [Plan](chance-summary/plan.md) · [Table of the 269 pages](chance-summary/pages.csv) · [Counts](chance-summary/count.txt) · [Lookup of the numbers](chance-summary/lookup.txt). Python 3.11 or later, no packages, no input outside this repository
@@ -63284,6 +63408,24 @@ python3 -I experiments/weber-galapagos/score.py --s03 "$D/S03/codasp.galapagos.2
 python3 -I experiments/weber-galapagos/check.py --s03 "$D/S03/codasp.galapagos.20260423.csv"
 ```
 
+## T-3107 · Norwegian 3S `dc`-as-blackfish & `-7.5 min` look-ahead audit
+
+[Report](../discoveries/double-clicks-as-blackfish.md) · [Frozen plan (`aa8daf4db`)](dc-blackfish-audit/plan.md) · [Experiment README](dc-blackfish-audit/README.md) · [Credited CC BY 4.0 `S2648R` extract](dc-blackfish-audit/extract/README.md) · [Pinned upstream hashes](dc-blackfish-audit/inputs.sha256) · [Derived replay checksums](dc-blackfish-audit/replay-checksums.tsv) · [Scorer](dc-blackfish-audit/score.py) · [Independent pure-stdlib verifier](dc-blackfish-audit/check.py) · [Derived results](dc-blackfish-audit/results.json).
+
+Keep the three non-OSF upstream files from [S160W](../SOURCES.md#s160w-norway-2019-paired-tags), [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), and [S148M](../SOURCES.md#s148m-norwegian-minute-records) outside the repository under `$DATA`. Both scripts automatically load and SHA-256-verify the credited CC BY 4.0 [S2648R](../SOURCES.md#s2648r-norwegian-sound-intervals) extract in `experiments/dc-blackfish-audit/extract/` when all three raw OSF files are absent from `$DATA` (or verify raw OSF digests plus cell-by-cell extract parity in `check.py` when present; both modes produce byte-identical `results.json`). For Test `C4`, `score.py` runs untouched repository scripts directly on `R0_published` (`aba021b7…`), writes deterministic stored-gzip `DW_2h`-patched copies for `R1`–`R3` verified on disk against [`replay-checksums.tsv`](dc-blackfish-audit/replay-checksums.tsv), and runs temporary variant-pinned copies (`delayed_buzz.py`, `buzz_recency.py`, `buzz_layer.py`, `stroke_dip.py`, `buzz_rdx.py` pinned to the variant SHA-256; `buzz_time_direction.py` and `buzz_package_repeat.py` verbatim; `buzz_issue_gates.py` updating only `PINS["buzz_rdx.py"]`) with no `hashlib` override, plus `7/7` negative SHA-rejection checks (`orig vs R1`, `R1 vs R0`, `R1 vs R2`). `check.py` uses Python 3 standard library only (`python3 -I`), shares zero code with `score.py` or `buzz_rdx.py`, and independently reconstructs and verifies all four replay checksums.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+python3 -I experiments/dc-blackfish-audit/check.py --self-test
+uv run --no-project --with rdata --with numpy --with pandas --with scipy --with xarray \
+  python experiments/dc-blackfish-audit/score.py \
+  --inputs "$DATA" --repo-root . --out experiments/dc-blackfish-audit/results.json
+python3 -I experiments/dc-blackfish-audit/check.py \
+  --inputs "$DATA" --results experiments/dc-blackfish-audit/results.json
+```
+
+Expect `186` 2019 `dc` rows (`0` pre-2019, `1,133` pre-2019 `DW`), `15,941/15,943` (`99.9875%`, `FP=0`, `FN=2`) exact `[-510 s, +7590 s]` reconstruction of `S160W` `DW_2h` (`7,023/8,474` = `82.88%` `dc`-only in tag audit), `C1 CONFIRMED` (`12/12` clean tags after dropping duplicated `sw19_243a`, `n = 95` paired buzz-free `dc`, median `min ICI = 0.0645 s` vs `0.4826 s`, `Δ_ici = +0.4086 s`, `p = 0.000488`; `12/12` positive on `Δ_short`, `p = 0.000488`; same-`RC` `n = 67`, `p = 0.000488`; `8/8` dates `p = 0.007812`; `7/7` overlapping-recording groups `p = 0.015625`), `C2a` `NF_prob` `INCONCLUSIVE` under CR2 (`baseline nodc_causal` `-0.8918, p_CR2 = 0.0680`, `14` physical whales `p_CR2 = 0.0697`; CR1 `DISCONFIRMED`, `p = 0.0292`; `plan.md:70` named both) with `fluken` `2×2` pointing to `dc` (`+0.0534` pub / `+0.0510` nopre → `-0.0320` nodc-causal), `C2b INCONCLUSIVE` (`mtabs R^2 = 0.9633`, `13/14` non-edge transitions matched, unified `dtab` `R^2 = 0.6088` raw / `0.7168` zeroed `< 20 m`, `< 20 m` zeroing `0/52` in `dtab` [`28/52` on `sw19_244a`; `12/12` post-sonar `< 20 m` dives also wipe `SEL_cum_prev`/`ts_prev`] and `0/37` in `base` [`28/37` on `sw19_244a`] confounding `p_deepgi`, `Max_depth p = 0.0613`, `10/6` onsets `INCONCLUSIVE`), `C3 leaked_pre2019` (`63/64` resets median `-8.03 min`, `9/10` strict `NaN → 0` `-7.63 min`), and `C4` (`238` future-leaked `S160W` rows `<= 449.84 s`, `15`–`50` per predictive program, all `11` `T-401` pairs recomputed, `T01/#1038 --strict-coverage` jumping `229 → 1,323` rows across `1 → 4` pairs with full-rule diagnostic score `FAILED`; all `7` negative listener verdicts stand).
+
 ## T-3399 Which results hang on Pacific codas measured in steps of 12.5 ms?
 
 [Result](pacific-steps/README.md) · [plan](pacific-steps/plan.md) · [every command](pacific-steps/commands.csv), [every study](pacific-steps/studies.csv), [every number that moves](pacific-steps/moves.csv), [what we read](pacific-steps/read.csv)
@@ -63832,6 +63974,28 @@ at least two. The subset command prints 16 and 52 cases. See the plan
 for the full definitions of pooled and false_boundary.
 
 
+## Cross-wearer peak click rate
+
+[T-3240](../theories/current/cross-wearer-buzz-peak-rate.md) uses the pinned S101B Data Sheet 1 ZIP and S148M minute archive in the [plan](recheck-cross-wearer-buzz-peak-rate/plan.md). Install NumPy and rdata, then run from the repository root. Set the case output path to a private directory.
+
+```sh
+python -I -X utf8 experiments/recheck-cross-wearer-buzz-peak-rate/score.py INPUT_DIR/buzz.zip INPUT_DIR/mtab.Rd --cases PRIVATE_DIR/cases.jsonl
+python -I -X utf8 experiments/recheck-cross-wearer-buzz-peak-rate/check.py INPUT_DIR/buzz.zip INPUT_DIR/mtab.Rd --cases PRIVATE_DIR/cases.jsonl
+```
+
+The score prints group, direction and matched-panel losses, plus exclusions and sensitivity results. The optional private file includes every candidate and its rejected or scored status, exact mark assignments and forecast losses. It can reproduce the miss list by filtering scored rows where actual cue loss exceeds joint-history loss. The verifier reconstructs the 1,282 candidate rows, 368 predictions and 403 losses and checks the case file when supplied. Both commands print the same `training_split` and `post_hoc_clock_coverage` records. Each held deployment has zero rows in either forecast fit and in the donor fit. After both clock screens, expect 92 full-panel targets, 28 phase-local targets and seven future targets. The [result](../theories/current/cross-wearer-buzz-peak-rate.md#post-hoc-clock-coverage-audit) gives the separate denominators before and after the screens.
+
+## T-3242 · Blue whale feeding state after audit marks
+
+[Result](../theories/current/blue-whale-audit-state.md) · [Frozen plan](recheck-blue-whale-audit-state/plan.md). Use Python 3.12+ with SciPy and the four SHA-256-pinned original MATs in the plan. Place the two PRH and two lunge files in one external input directory with their original names. The second argument is a file outside this repository. It receives all selected anchors, rejected audit marks, pair memberships and follow-up cases for independent verification.
+
+```sh
+python -I -X utf8 experiments/recheck-blue-whale-audit-state/score.py INPUT_DIR PRIVATE_CASES_PATH
+python -I -X utf8 experiments/recheck-blue-whale-audit-state/check.py INPUT_DIR PRIVATE_CASES_PATH
+```
+
+In the primary TDR14 output, `audit_supply` lists remaining counts by code from 1,973 Call, 29 Interesting and 42 Possible Call marks through 6, 2 and 0 eligible anchors. None shares a phase with an eligible anchor of the comparison code. Expect 0 covered acoustic pairs against the frozen minimum of 8. The 322 movement-only pairs have 13 ascent and 14 level sustained exits. The independent reconstruction checks 35,296 scalar case fields. No manual scoring.
+
 ## Training-date agreement
 
 [Results](../theories/failed/paired-transfer.md) · [Plan](paired-transfer-plan.md) · [Ten tables](paired-transfer-results/)
@@ -63882,6 +64046,32 @@ Expect 68 cases, 112 pairs, 86 distinct sets, no unavailable deletions,
 give gains in metres. fixed_n and refit_n count pairs yielding a gain
 ≤1e−10 m even for forecasts already nonpositive. Pair names are S19A
 CSV line numbers on A and B. The diagnostic includes a full-panel row.
+
+## T-3333 Could the pace forecast ever have passed?
+
+[Result](../theories/failed/pace-coverage.md) ·
+[Plan](pace-coverage/plan.md) · [Replay and inputs](pace-coverage/README.md).
+Use Python 3.11 or 3.12 and the published summaries in this checkout.
+
+Run from the repository root with the plan commit's base in local git
+history. A later table changed nine dolphin fields at a different
+recorder. To retain the reviewed hashes, restore the [pinned day table](https://github.com/DenisSergeevitch/whales2human/blob/a2aac97bdf342700b94b5f4587fc325d2dbad2a6/experiments/whale-minutes/days.csv)
+only in a temporary copy. The 495 day labels on the four deployments
+used here are unchanged.
+
+```sh
+D="$(mktemp -d)"
+cp -R experiments/pace-coverage experiments/forward-pace experiments/aeon experiments/who experiments/whale-minutes "$D/"
+git show a2aac97bdf342700b94b5f4587fc325d2dbad2a6:experiments/whale-minutes/days.csv > "$D/whale-minutes/days.csv"
+cd "$D/pace-coverage"
+python3 -IB test.py
+python3 -IB coverage.py "$D/out"
+python3 -IB audit.py "$D/out" > "$D/out/audit.txt"
+diff -ru results "$D/out"
+```
+
+Expect six tests and no differences. Even granting all 14 possible
+extra matches, the best lower bound on the 386 issues was −0.419.
 
 
 ## Reversing the current call
