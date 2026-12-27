@@ -18,6 +18,18 @@
 
 [T-3776 · When one empty resample withholds the interval](empty-draw/README.md) · [Plan](empty-draw/plan.md) · [Exact count](empty-draw/score.py) · [Synthetic streams](empty-draw/construct.py) · [T-208 replay](empty-draw/replay.py). At Q = 0.50 on constructed dive rosters, the probability of retaining every denominator over 9,999 draws was 80.71% versus 65.14% with all eleven support counts matched post hoc. The planned comparison matched ten and gave 80.71% versus 27.64%. Run `python3 -I experiments/empty-draw/score.py` or supply a headerless component-by-requirement table from development.
 
+
+[T-3779 · One reply, two questions](one-response/README.md) · [Plan](one-response/plan.md) · [Joint signs](one-response/score.py). In the #3272 example, holding strict labels positive, any B and B first can each change sign after three loose validations. Reversing both together needs five. Run `python3 -I experiments/one-response/score.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"`.
+
+
+[T-3780 · Which depth belongs to this spacing?](spacing-depth/README.md) · [Plan](spacing-depth/plan.md) · [Checks](spacing-depth/result.txt). The pooled sign survives all reorderings of the 595 published pairs within files. Run `python3 -I experiments/spacing-depth/audit.py --links` to check individual joins.
+
+
+[T-3781 · Passing the same depth twice](../theories/failed/depth-return.md) · [Plan](depth-return/plan.md) · [By date](depth-return/daily.csv). Run `python3 -I experiments/depth-return/returns.py` from the root and [repeat separately](depth-return/check.py). The upward difference across 405 returns falls short of the planned threshold.
+
+
+[T-3784 · Could it be the same whale?](track-gap/README.md) · [Plan](track-gap/plan.md) · [Scores](track-gap/result.txt). From the repository root, `python3 -I experiments/track-gap/check.py --pairs` exports the distance margin for each of the 3,081 original pairs. [One path](track-gap/example.py) can fit both summaries of a pair at under 2.44 m/s. [Follow-up checks](track-gap/review.md#replay) reproduce the 518 links lost under a rule using end estimates and the 5.589% and 0.019% minima under disjoint removals.
+
 **T-3421 · Multi-site pilot-whale silence and spatial placebo (`S2760C`)** (`@kirill-developer`, [#3421](https://github.com/DenisSergeevitch/whales2human/pull/3421)) · [Result](../theories/failed/s2760c-multisite-pilot-silence.md) · [Frozen plan](s2760c-multisite-pilot-silence/plan.md) · [Checksums](s2760c-multisite-pilot-silence/inputs.sha256) · [Recount](s2760c-multisite-pilot-silence/results/recount.txt) · [Chart](s2760c-multisite-pilot-silence/pilot-silence-result.png). Instant offline recount & chart (`~3.6 MB` exported tables, zero downloads):
 
 ```sh
@@ -1039,6 +1051,8 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 
 [T-3220 · Which tag first records reduced stroking after a feeding buzz?](../theories/failed/paired-buzz-first-stroke-drop.md#replay-and-evidence-limits) · [Frozen plan](recheck-paired-buzz-first-stroke-drop/plan.md). Replay 184 forecasts on two spent Norway pairs and the four-pair false-zero sensitivities from three pinned inputs.
+
+[T-3465 · One coda unavailable](caller-loss/README.md) · [Plan](caller-loss/plan.md). Up to three scores can change together.
 
 [T-3465 · How many same-caller checks settle a turn score?](caller-checks/README.md) · [Result](../theories/current/caller-checks.md). With two extra edits above the cheapest repair, 188 fixed questions fall to exactly 122 adaptive ones. One possible wrong answer raises the fixed cost to 549.
 
@@ -26145,6 +26159,20 @@ To repeat the optional archive inventory, verify the [S81A workbook](../SOURCES.
 hash and take the distinct first six characters of nonempty REC
 values on AllCodas. Compare to S01 REC prefixes plus sw103a. This
 inventory supplies no model inputs.
+
+## T02 - Opening gap order and time to the next start
+
+[#3783](https://github.com/DenisSergeevitch/whales2human/pull/3783) - [Results](../theories/failed/next-marked-start.md) - [Plan](next-marked-start/plan.md).
+Use Python 3.12 and [the three pinned CSVs](count-roles/plan.md#inputs-and-split)
+under DATA. Expect 209 forecasts, 182 scored on seven dates and mean
+absolute errors of 2.630 s for aligned gaps, 2.389 s for timing and
+activity and 2.449 s for the training median. The review checks also
+refit on 148 and 181 cases under the two alternative readings.
+
+```sh
+python3 -I experiments/next-marked-start/run.py DATA --cases
+python3 -I experiments/next-marked-start/check.py DATA
+```
 
 ## Which gap came last?
 
@@ -64196,6 +64224,8 @@ Expect 657 records, 144 already seen, 513 residual, 111 candidates and 37 strict
 
 ## Two codas at once on two tags
 
+[T-3479 · Pulse spacing versus timing on two overlapping rows](over-pulse/README.md) · [Plan](over-pulse/plan.md)
+
 [T-3479 · overlap-two-tags](../theories/current/overlap-two-tags.md) · [Plan](hear-overlap-crossview/plan.md). Python 3.13, NumPy, pandas. Save [S19A](../SOURCES.md#s19a-retagged-deployment) as `$D/S19A.csv` outside this checkout. The program checks its SHA-256 (`17b37605…9856`). No manual step.
 
 ```sh
@@ -64788,6 +64818,32 @@ and calculated the average absolute error as the larger of the distance
 to the midpoint and half the prediction spread. All ten numeric contrasts
 agreed within 1e−10 m on every row.
 
+
+## Interpolating four prior speeds
+
+[T-3785 plan](motion-support/plan.md) · [Report](../theories/failed/motion-support.md) · [Tables](motion-support/results/)
+
+Use Python 3.13, NumPy and SciPy. Set D to the external directory of
+[paired swing inputs](#paired-swing) with S19A CSV and six S06 v2
+prh10 MAT files for 078a/c, 090a/b and 091a/b. From the repository root
+use fresh sibling paths. The loaders verify code and table hashes.
+
+```sh
+git fetch https://github.com/loglapa/whales2human.git 82903f2430d199c79752d89995fdff2a50acb379 fbc7e35446eefda4749b030e1a9ef6f5bca12893 3cc1eb0aa27a06dcd48ad5d36e18a2ca3a6b6884 68b1b2a562dafff47cc44e65eba8400f7d283c33
+git worktree add --detach ../support-order 68b1b2a562dafff47cc44e65eba8400f7d283c33
+git worktree add --detach ../support-fit 82903f2430d199c79752d89995fdff2a50acb379
+git worktree add --detach ../support-motion fbc7e35446eefda4749b030e1a9ef6f5bca12893
+git worktree add --detach ../support-cue 3cc1eb0aa27a06dcd48ad5d36e18a2ca3a6b6884
+A=experiments/motion-support
+C=../support-cue/experiments/cue-split/run.py
+M=../support-motion/experiments/motion-donor/run.py
+B=../support-fit/experiments/paired_rowreset.py
+python3 -I "$A/run.py" ../support-order/experiments/donor-order/run.py "$C" "$M" "$B" "$D" ../support-output
+python3 -I "$A/test_support.py"
+diff -ru "$A/results" ../support-output
+```
+
+Expect four tests, printed post hoc checks by date and speed tolerance, support.csv and ten 2,000-row tables. Slacks are in m/s. Contributions in metres add to L from #3772. The omit columns remove one score only. See the report for the post-score check.
 
 ## Other codas during the forecast
 
