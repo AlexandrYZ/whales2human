@@ -178,6 +178,21 @@ python3 -I experiments/s09-poly-gaze/calibrate.py --mode score \
   --summary experiments/s09-poly-gaze/results/summary.json \
   --out-json experiments/s09-poly-gaze/results/calibration.json
 ```
+[T-297 · Two compasses](../theories/current/inward-heading.md#replay) · [Plan](inward-heading/plan.md) · [Shared clock](inward-heading/clock.md). Expect opposite horizontal projections in all six windows with repeat delays and three without repeats.
+
+
+[T-3716 · Return to search after a chase](../theories/failed/search-after-chase.md#replay) · [Plan](search-after-chase/plan.md). Rebuild 400 forecasts and 227 graded returns from S299R.
+
+```sh
+python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
+```
+
+
+[T-1943 · Reply deadlines](../theories/failed/reply-deadlines.md#replay) · [Plan](reply-deadlines/plan.md) · [Score](reply-deadlines/score.py) · [Recount](reply-deadlines/recount.py). Recover 15 disagreements among 139 calls using S19A and S06 v2.
+
+
+[T-3725 · Two recorders and a missing direction](ble-angle-loss/README.md) · [Plan](ble-angle-loss/plan.md). Rebuild 409 pairs and check the next ten seconds in 48 disagreements.
+
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
@@ -1024,6 +1039,8 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 [T-3326 · Check a missing click against a second recorder](ble-missing-middle/README.md) · [Result](../theories/current/ble-missing-middle.md). Rebuild 90 matched comparisons, replay 17 original files and [test overlapping clicks from separate dates](ble-missing-middle/replay-mixtures.md) on four deployments. [Test the echo alternative](ble-missing-middle/replay-echoes.md) against both Blake stations, two Mauritius scenes and marked tag returns. [Replay one ambiguous pair](ble-missing-middle/replay-isolated.md) with direction, time and pulse choice varied together.
 
+[T-3326 · Did B already click?](ble-pause-clock/README.md) Rebuild the warning clock and check case 7 against false placements on both recorders.
+
 [T-3378 · Count visible at entry](../theories/failed/count-at-entry.md#replay-and-limits) · [Plan](count-at-entry/plan.md). Expect 225 changes in 991 choices and −0.01720 bits from copying with 10% weight.
 
 [T-2862 · Forecast from 50 m](../theories/failed/descent-click-forecast.md#limits-and-replay) · [Plan](descent-click-forecast/plan.md) · [Output](descent-click-forecast/output.txt). Verify 86 descents on S06 and S429C. Expected Brier gains −.005902 raw and −.001910 after removing matches.
@@ -1141,6 +1158,8 @@ python3 -I experiments/peak-spacing/report.py experiments/peak-spacing/slots.csv
 
 [T-3495 · One moving source on all 70 positive credits](attached-source/README.md) · [Result](../theories/current/attached-source.md). Bound future tag separation and replay five examples with one constant source displacement.
 
+[T-3726 · A fourth microphone](echo-witness/README.md) · [Report](../theories/failed/echo-witness.md) · [Matched injections](echo-witness/results.txt)
+
 [T-2813 · Last hunting buzz opening (T-2660 cross-ocean replication)](../theories/failed/last-buzz-opening.md) · [Plan](last-buzz-opening/plan.md) · [Results JSON](last-buzz-opening/results.json) · [Check](last-buzz-opening/check.py) (zero `S590Z` overlap; `FAIL` on `open_gap_15`, pure-Python verifier `PASS max_err=4.547e-13`).
 
 [T-3345 · Can a single path catch up without fixed links?](../theories/current/free-path.md) · [Replay](free-path/README.md). Allow every click to change partners and compare the best count with and without the unused marks.
@@ -1206,6 +1225,28 @@ Expect `P1 | tags=67 dives=693 | b_tag=-0.0102 (33/67) p_tag=0.7611 p_sh=0.8044 
 [Faster calling and the next 20 seconds](../theories/failed/eight-onsets.md#replay) · [Plan](eight-onsets/plan.md) and [checks](eight-onsets/notes.md).
 
 [T-3211 · Past buzz adjacency and next marked minutes](../theories/failed/norwegian-buzz-adjacency.md) · [Frozen plan](recheck-norwegian-buzz-clustering-at-fixed-count-and-recency/plan.md) · [Scorer](recheck-norwegian-buzz-clustering-at-fixed-count-and-recency/score.py) · [Independent check](recheck-norwegian-buzz-clustering-at-fixed-count-and-recency/check.py). Pinned S23 input. Expect 660 windows in seven groups and MAE 0.613034 vs 0.617446.
+
+## Time to the top metre
+
+[T01 · Result](../theories/failed/ascent-clock.md) · [Plan](ascent-clock/plan.md)
+· [Follow-up](ascent-clock/checks.md). Python 3.14.6, NumPy 2.5.5,
+SciPy 1.18.1. Use [S19A](../SOURCES.md#s19a-retagged-deployment)
+`$D/S19A/dswp-2014-2016-retagged-maor-2025.csv` and eight
+[Jacobs et al. S06 v2](../SOURCES.md#s06-depth-and-posture)
+`$D/S06/swYY_TAGprh10.mat` files, YY 14 for 119a/b and 15 for
+078a/c, 090a/b and 091a/b. See [download instructions](#heard-coda-and-surfacing).
+The program checks [all nine pins](heard-coda-surfacing.sha256).
+
+~~~sh
+python3 -I experiments/ascent-clock/score.py "$D"
+~~~
+
+Expect no unlisted links. At shift zero the two `all` rows give
+date code, issues, shortened, visits, distinct visits, then errors
+for B, paired, adjusted, always and reverse. Expect 119 5 3 0 0
+and 090 19 12 15 3, overall gain −1.81359 s. Each case prints
+the two source lines, issue in ns, forecast vector and outcome,
+with crossing ticks at 10 Hz. No manual classification.
 
 ## External prefix shape and surfacing
 
@@ -21591,6 +21632,8 @@ Expect +0.0561 bits for everything on 915 gaps with weighted dates and p = 0.002
 can weight any other table: give it a CSV with the columns date, estimate and se. Only `check.py` needs pandas.
 
 [Date weights follow-up](recheck-belly-projection/README.md) decomposes the belly-down projection into pitch and roll and compares the roll contrast after marks with the same contrast before them. See that page for the pinned inputs and commands.
+
+[Posture after a recent own call](roll-return/README.md) matches earlier motion and calling on six reused dates. Only one pair follows recent wearer calls on both sides. The report lists the inputs and replay command.
 
 ## Alike codas, alike moves
 
@@ -59392,6 +59435,26 @@ python3 -I experiments/off-whale-audit/offtimes.py "$D/S06" "$D/S429C/clall.txt"
 
 Expect a gain of −338.4413 and "refuted", a saving of −0.00136, and a table of the 25 off times beside two checks.
 
+## Which side at issue?
+
+[T-1474 audit](../theories/current/turn-mirror.md) · [Plan](turn-mirror/plan.md)
+· [Inputs and layout](#signed-bearing-overlap-turns). Same external `$D`
+below. Use Python 3.13.14 with NumPy 2.5.5 and SciPy 1.18.1 for the
+reference run. No manual classification. Both scripts check all 221 hashes.
+
+```sh
+python3 -IB experiments/turn-mirror/run.py "$D"
+python3 -IB experiments/turn-mirror/check.py "$D"
+```
+
+Expect 31 original pairs, seven failures at issue, five outside the
+delay envelope, fixed design rank one. Score columns give hits by side,
+mirror, prior turn, latest turn and agreement of side with prior.
+At +20 µs expect 2, 6, 5, 6, 1 on eight rows at five seconds.
+The checker uses the original FFT in place of the NumPy reconstruction,
+then a separate pressure fit and heading calculation. It shares the
+#2480 acoustic reader for the conditional forecasts.
+
 ## Signed-bearing overlap turns
 
 [Open theory and 18-archive audit](../theories/current/signed-bearing-overlap.md) · [Frozen plan](signed-bearing-overlap-plan.md) · [Scorer](signed_bearing_overlap.py) · [Independent checker](signed_bearing_overlap_check.py). Pure Python standard library only (no NumPy/SciPy). Place `S19A/dswp-2014-2016-retagged-maor-2025.csv`, `S06/sw15_061bprh10.mat` (SHA-256 `3d3e087e4a81676b1d643f9f92687da0fd6879458521642f6cadafb7111f8861`), and the 219 `S07` 120 kHz stereo WAVs `1204.wav`–`1422.wav` (all hashes pinned in [stereo-caller-label.sha256](stereo-caller-label.sha256)) under an external directory `$D` outside the repository.
@@ -60940,6 +61003,15 @@ python -I experiments/recheck-slow-click-mask/check.py
 ```
 
 Expect the original off-mask excess +0.272817, and on the same 15,704 focal intervals +0.262868 before and +0.384280 after screening the references. The independent recount verifies the shared paired difference −0.121412 and its week SE 0.071360.
+
+## T-2827 hunting phase after a blank second
+
+[Plan and input hashes](slow-phase/plan.md) · [Results](slow-phase/README.md) · [Expected output](slow-phase/output.txt). Python 3.11+ standard library with the three checked-in T-2827 timing exports. Both programs find 162 matches, 110 complete triples in each arm on common support and −1.3211 ms paired gain. The planted shift gives +0.0790 ms.
+
+```sh
+python3 -I experiments/slow-phase/score.py
+python3 -I experiments/slow-phase/check.py
+```
 
 ## T-2827 detection loss by slow-tick provenance
 
@@ -63401,6 +63473,8 @@ Pass the pinned S19A table and directory of 12 S06 v2 files. Expect 13 nominal p
 python -I -B experiments/recheck-descent-pause-resumption/score.py /path/to/retag.csv /path/to/S06
 python -I -B experiments/recheck-descent-pause-resumption/check.py /path/to/retag.csv /path/to/S06
 ```
+
+[T-3214 follow-up · Recovery during an existing pause](../theories/current/pause-age.md#attribution-limits-and-replay) · [Plan](pause-age/plan.md). With the same files expect four first decisions, one match, and zero recoveries on both sides.
 
 ## T-3234 · Newly detected regular-click tracks
 
