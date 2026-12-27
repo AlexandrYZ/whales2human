@@ -13,6 +13,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-26 | @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) | T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3549A](#s3549a-figshare-inventory) checks availability. |
 | 2026-12-26 | @loglapa · [#3572](https://github.com/DenisSergeevitch/whales2human/pull/3572) | T-3572 · [Fading weight of the earlier call](theories/failed/paired-retention.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3572A](#s3572a-tag-archive-check) checks availability. |
 | 2026-12-27 | @loglapa · [#3597](https://github.com/DenisSergeevitch/whales2human/pull/3597) | T-3597 · [Intervening calls and movement](theories/failed/paired-interruption.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3597A](#s3597a-gulf-of-mexico-recording-search) checks availability. |
+| 2026-12-27 | @loglapa · [#3622](https://github.com/DenisSergeevitch/whales2human/pull/3622) | T-3622 · [Spacing of intervening clicks](theories/failed/paired-gapbalance.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and clicks and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired pressure on six 2015 tags at ledger hashes and terms. [S3622A](#s3622a-recording-search) for availability. |
 | 2026-12-27 | @loglapa · [#3607](https://github.com/DenisSergeevitch/whales2human/pull/3607) | T-3607 · [Clicks between calls](theories/failed/paired-clickload.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and clicks and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired pressure on six 2015 tags at ledger hashes and terms. [S3607A](#s3607a-recording-search) for availability. |
 | 2026-12-26 | @loglapa · [#3559](https://github.com/DenisSergeevitch/whales2human/pull/3559) | T-3559 · [New timing in the latest call](theories/failed/paired-novelty.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3559A](#s3559a-hugging-face-inventory) checks availability. |
 | 2026-12-26 | @loglapa · [#3565](https://github.com/DenisSergeevitch/whales2human/pull/3565) | T-3565 · [Proportional timing change](theories/failed/paired-replacement.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3565A](#s3565a-zenodo-inventory) checks availability. |
@@ -13625,3 +13626,36 @@ callers and arrivals on two tags across multiple dives.
 - Oliveira, Cláudia et al. (2022) · [Exposure to whale watching vessels affects dive ascents and resting behavior in sperm whales](https://doi.org/10.6084/m9.figshare.21355338.v2) · 10.6084/m9.figshare.21355338.v2
 - Oliveira, Cláudia et al. (2022) · [Exposure to whale watching vessels affects dive ascents and resting behavior in sperm whales](https://doi.org/10.6084/m9.figshare.21355338) · 10.6084/m9.figshare.21355338
 
+
+## S3622A Recording search
+
+27 December 2026. Availability only. DataCite public metadata (CC0),
+NOAA and Zenodo inventories. No files scored or redistributed.
+Original data terms at the linked records. Repeat via
+[DataCite](https://api.datacite.org/dois) with page size 1000 and query
+
+```
+("sperm whale" OR "sperm whales" OR "Physeter macrocephalus") AND (prefix:10.17882 OR prefix:10.12770 OR prefix:10.25921 OR prefix:10.7289 OR prefix:10.5066 OR prefix:10.15485 OR prefix:10.24400) AND types.resourceTypeGeneral:Dataset
+```
+
+Ten datasets. The [Gulf of Mexico survey](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncei.pad%3ACornellUniv_GOM_SpermWhale)
+uses Cornell recording units at 16 sites. The L'Atalante WAV files
+come from shipboard trials. Other records concern sightings, ship
+traffic, environmental measurements, sonobuoys or maps. None
+established paired animal-borne audio and depth over multiple dives.
+
+- Martinez, Anthony (2025) · [Cetacean visual observations, samples and environmental parameters collected onboard the NOAA Ship Gordon Gunter (GU) in the Gulf of America (formerly U.S. Gulf of Mexico) from 2009-06-13 to 2009-08-12 (survey GU0903) (NCEI Accession 0304467)](https://doi.org/10.25921/mr72-de05)
+- Murase, Hiroto (2024) · [Visual whale survey from research vessel Yushin-Maru No. 2. in the North Pacific from 2023-07-28 to 2023-10-05 during the 2023 IWC-Pacific Ocean Whale and Ecosystem Research (IWC-POWER) (NCEI Accession 0286564)](https://doi.org/10.25921/mtpt-aa04)
+- El Abdellaoui, Mènel (2026) · [Mapping the vulnerability of cetaceans and seabirds to Offshore Wind Energy in French EEZ](https://doi.org/10.17882/119779)
+- El Abdellaoui, Mènel (2026) · [Seasonal density distributions of cetaceans and seabirds in French EEZ](https://doi.org/10.17882/119773)
+- Suzuki, Shinichi (2020) · [Visual and sonobuoy observations of whales taken from research vessel Yushin Maru No.2 in the Bering Sea for the IWC Pacific Ocean Whale and Ecosystem Research, IWC-POWER, Program from 2017-07-03 to 2017-09-25 (NCEI Accession 0220472)](https://doi.org/10.25921/3s2e-8t55)
+- Suzuki, Shinichi (2020) · [Visual observations of whales taken from research vessel Yushin Maru No.3 in the North Pacific for the IWC Pacific Ocean Whale and Ecosystem Research, IWC-POWER, Program from 2016-07-02 to 2016-08-30 (NCEI Accession 0220470)](https://doi.org/10.25921/6fw9-1p47)
+- Garrison, Lance (2026) · [Cetacean visual observations and environmental parameters collected by conductivity, temperature and depth (CTD) and other instruments onboard the NOAA Ship Gordon Gunter (GU) in the Gulf of America (survey GU1404) from 2014-07-05 to 2014-07-29 (NCEI Accession 0317335)](https://doi.org/10.25921/6kay-fy53)
+- Le Gall, Yves (2025) · [Acoustic dataset recorded during a technical trials campaign on the R/V L'Atalante, including numerous marine mammal sound emissions](https://doi.org/10.17882/107662)
+- Frantzis, Alexandros (2018) · [Hellenic Trench AIS data](https://doi.org/10.17882/57040)
+- Morano, Janelle (2020) · [Seasonal Movements of Gulf of Mexico Sperm Whales Following the Deepwater Horizon Oil Spill and the Limitations of Impact Assessments, Data Products (Jun 2010 to Feb 2012)](https://doi.org/10.25921/qrvr-5386)
+
+Separately screened Jankauskaite et al. (2025),
+[Multi-platform deployments of low-cost devices for cetacean passive acoustic monitoring](https://doi.org/10.5281/zenodo.17282717).
+The species table assigns 58.3 minutes of sperm whale recordings
+to fishing operations and boat surveys. No paired tag evidence.

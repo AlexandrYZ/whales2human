@@ -63424,3 +63424,27 @@ are reductions in absolute error from projecting recent speed in metres.
 Clear denotes five clicks per start on average (including no starts),
 interrupted denotes every other case. Calls counts starts, count uses
 the click weight alone. See the plan for all controls and reruns.
+
+## Spacing of intervening clicks
+
+[T-3622 results](../theories/failed/paired-gapbalance.md) · [Frozen plan](paired-gapbalance-plan.md) · [Tables](paired-gapbalance-results/)
+
+Use the [paired swing download](#paired-swing) with the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external directory D. Seven hashes checked. Python 3.13.18,
+NumPy 2.5.5 and SciPy 1.18.1. No manual matching.
+
+```sh
+python3 -I experiments/test_paired_gapbalance.py
+python3 -I experiments/paired_gapbalance.py "$D" > gapbalance.jsonl
+python3 -I experiments/paired_gapbalance_subset.py < gapbalance.jsonl
+python3 -I experiments/paired_gapbalance_table.py gapbalance-tables < gapbalance.jsonl
+diff -ru experiments/paired-gapbalance-results gapbalance-tables
+```
+
+Expect 20 tests, 20,000 planted checks, 68 main cases and 999 rotations.
+ID 2729 gains 0.02272 m. Tables use five significant digits. Gains
+are reductions in absolute error from projecting recent speed in metres.
+Clear denotes fewer than three intervening clicks, interrupted three
+or more. The subset command prints 12, 29 and 39 cases respectively.
+The five-click cases are part of the 29. See the plan for all controls.
