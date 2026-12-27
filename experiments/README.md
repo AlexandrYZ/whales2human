@@ -3069,6 +3069,15 @@ python3 -I experiments/arrival-budget/recount.py
 
 [T-2691 known-caller dive](known-caller-dive/plan.md) · Forecast plan only. No candidate data or replay yet. Test whether a known caller's coda predicts fewer sustained dives within 120 s. Before held-out scoring require ≥80% power for Q = 0.50 (matched ratio divided by the mean of eight shifted ratios) and ≤5% false support under a predictive null. A gradual pre-dive fade can predict dives too. Report it alongside a simulated hold without using either to infer a response.
 
+## T-3753 · Earlier companions and a marked return
+
+[Plan](three-tag-history/plan.md) · [Result and inputs](../theories/current/three-tag-history.md#replay) · [Counts](three-tag-history/output.txt) · [Check](three-tag-history/recount.txt). Expect 148 groups, nine candidate links and no observed two-sender comparison. Requires the pinned S19A and S1645B tables and three S06 pressure files.
+
+```sh
+python3 -I experiments/three-tag-history/score.py DATA
+python3 -I experiments/three-tag-history/check.py DATA
+```
+
 ## T-2924 · How many distinct delay paths survive a simultaneous coda screen off Hawaii?
 
 [T-2924 · How many distinct delay paths survive a simultaneous coda screen off Hawaii?](overlap-directions/README.md) · [Result](../theories/failed/overlap-directions.md)
