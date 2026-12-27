@@ -1,0 +1,105 @@
+# Choose one tag per calendar day in S19A
+
+[T-4220](https://github.com/DenisSergeevitch/whales2human/pull/4220) · @loglapa with Codex · [Retrospective plan](plan.md)
+
+Four days have both numerical and Hebrew month spellings. Counting
+tags before resolving those spellings leaves 18 keys for 14 dates.
+For example, the two spellings of 31 March 2015 select different
+tags. Together they retain 256 links in the [T-3074 list](../../tools/coda-pairs.md).
+
+Across all 3,933 rows, the original rule keeps 3,590 rows with 287
+direct links between retained rows (four partial). Normalizing before
+counting keeps 3,185 and leaves **zero direct links**. Two sets of
+retained rows still share an excluded neighbour. An indirect link
+alone does not show that those marks are identical.
+
+## Patches for open branches
+
+Each patch changes the date key before tag counting in both score.py
+and check.py. These files target the named PR heads, outside main.
+Use only the patch for the corresponding checkout. Preserve the old
+scores, rerun all controls and update uncertainty and conclusions
+before using revised results. The patches themselves change no tables.
+
+| PR by @kviz781 | Tested revision | Patch |
+|---|---|---|
+| [#4168](https://github.com/DenisSergeevitch/whales2human/pull/4168) | [86a35a745a](https://github.com/kviz781/whales2human/commit/86a35a745a05a79898929547b4407cbc3856eeb7) | [4168.patch](patches/4168.patch) |
+| [#4169](https://github.com/DenisSergeevitch/whales2human/pull/4169) | [3bb0ca19d1](https://github.com/kviz781/whales2human/commit/3bb0ca19d13ae2d774b01a499611ca6b382bc79b) | [4169.patch](patches/4169.patch) |
+| [#4170](https://github.com/DenisSergeevitch/whales2human/pull/4170) | [3dc6f9a217](https://github.com/kviz781/whales2human/commit/3dc6f9a217fe268fa4e0b62018301c3dc7e9f0af) | [4170.patch](patches/4170.patch) |
+| [#4171](https://github.com/DenisSergeevitch/whales2human/pull/4171) | [06eaf6378f](https://github.com/kviz781/whales2human/commit/06eaf6378f69510db47f444e72b0b5355dfe4372) | [4171.patch](patches/4171.patch) |
+| [#4173](https://github.com/DenisSergeevitch/whales2human/pull/4173) | [f7f038cf97](https://github.com/kviz781/whales2human/commit/f7f038cf97b450ecb2eae6dc7fbe21c6ec466ccf) | [4173.patch](patches/4173.patch) |
+| [#4195](https://github.com/DenisSergeevitch/whales2human/pull/4195) | [485451ac98](https://github.com/kviz781/whales2human/commit/485451ac984dd751af2be30545f56cbe3cd05c38) | [4195.patch](patches/4195.patch) |
+| [#4197](https://github.com/DenisSergeevitch/whales2human/pull/4197) | [7fd9fa7515](https://github.com/kviz781/whales2human/commit/7fd9fa7515f6dcd00a4cf44e6e8415c24e22f2ef) | [4197.patch](patches/4197.patch) |
+| [#4198](https://github.com/DenisSergeevitch/whales2human/pull/4198) | [9eb1363e8c](https://github.com/kviz781/whales2human/commit/9eb1363e8cb4604a8b8fb204159a187e02a59696) | [4198.patch](patches/4198.patch) |
+| [#4199](https://github.com/DenisSergeevitch/whales2human/pull/4199) | [83a0a67081](https://github.com/kviz781/whales2human/commit/83a0a670810d9696201096d23e1c58fb4be128ec) | [4199.patch](patches/4199.patch) |
+| [#4200](https://github.com/DenisSergeevitch/whales2human/pull/4200) | [ac5eae75a8](https://github.com/kviz781/whales2human/commit/ac5eae75a85f99a75667fbf237bae15d893d0178) | [4200.patch](patches/4200.patch) |
+
+To check a single patch from the corresponding clean checkout, set
+A to the absolute directory containing this README and N to the PR number.
+
+```sh
+git apply --check "$A/patches/$N.patch"
+```
+
+To check all ten from the root of this audit, set T to an empty
+directory outside the repository. The commands extract only the
+target scripts. The verifier checks hashes and applies patches in
+temporary copies without running those scripts.
+
+```sh
+A=experiments/s19a-calendar-patches
+python3 -I - "$A/heads.json" "$T" <<'PY'
+import json, pathlib, subprocess, sys
+for pr in json.load(open(sys.argv[1]))['data']['repository'].values():
+    head = pr['headRefOid']
+    folder = 'experiments/' + pr['headRefName'].split('/')[1]
+    dest = pathlib.Path(sys.argv[2]) / ('sample' + str(pr['number'])) / folder
+    dest.mkdir(parents=True)
+    subprocess.run(['git', 'fetch', 'https://github.com/kviz781/whales2human.git', head], check=True)
+    for name in ('score.py', 'check.py'):
+        (dest / name).write_bytes(subprocess.check_output(['git', 'show', f'{head}:{folder}/{name}']))
+PY
+python3 -I "$A/verify.py" "$T"
+```
+
+Expected 10/10 verified. The checks cover the two loader changes per
+branch. The following separate calculation covers five primary results.
+
+## Recount the adjacent calls
+
+Use Python 3.13 and SciPy from this repository root. Set S to the
+[S19A](../../SOURCES.md#s19a-retagged-deployment) CSV from the Dominica
+Sperm Whale Project via Assayag et al. Keep the source file external.
+The date issue was documented in [T-2793](../one-day-two-names/README.md#the-trap).
+
+```sh
+A=experiments/s19a-calendar-patches
+python3 -I "$A/edges.py" "$S"
+for mode in raw components calendar; do
+  python3 -I "$A/check.py" "$S" "$mode"
+done
+```
+
+Within each date, recording and bout, take adjacent starts with a
+positive gap up to five seconds after the earlier end. Compare Spearman
+correlations of successive values for equal versus unequal Whale labels.
+Require six pairs of each kind and defined correlations. Average the
+difference equally over eligible dates. The component control retains
+one row per connected component of the original selection, favouring
+rows outside T-3074's exclusion list, then the earliest row number.
+It leaves the date spellings unchanged. Calendar selection starts
+again from all rows. It changes both the tags and the weights of days.
+
+| PR | Quantity | Original | Component control | Calendar | Eligible days before → after |
+|---|---|---:|---:|---:|---:|
+| #4168 | Duration | 0.3459 | 0.3242 | 0.3842 | 17 → 14 |
+| #4169 | Click count | 0.6759 | 0.6123 | 0.6838 | 14 → 12 |
+| #4170 | Mean interval | 0.4662 | 0.3987 | 0.4907 | 17 → 14 |
+| #4171 | First interval | 0.4700 | 0.4012 | 0.4978 | 17 → 14 |
+| #4173 | Last interval | 0.4026 | 0.3838 | 0.3939 | 17 → 14 |
+
+Original means match the five reports to four decimals. Calendar
+selection changes 2,192 pairs to 1,989 (2,056 to 1,881 for click
+count). All five signs survive. We did not recompute significance,
+guard tests or the five IPI studies. These shared annotations give no
+independent evidence of caller identity, reception or later movement.

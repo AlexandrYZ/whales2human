@@ -1,0 +1,92 @@
+import sys, hashlib, csv, math, statistics
+from pathlib import Path
+from collections import Counter, defaultdict
+from scipy.stats import spearmanr
+p = Path(sys.argv[1])
+if hashlib.sha256(p.read_bytes()).hexdigest() != '17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856':
+    raise ValueError('Unexpected S19A version')
+rows = dict(enumerate(csv.DictReader(p.open()), 2))
+mode = sys.argv[2]
+if mode not in ('raw', 'components', 'calendar'):
+    raise ValueError('Unknown selection method')
+for r in rows.values():
+    for key in ('Date', 'Tag', 'REC', 'Bout', 'Whale'):
+        r[key] = r[key].strip()
+if mode == 'calendar':
+    for r in rows.values():
+        r['Date'] = r['Date'].replace('-מרץ-', '-03-').replace('-מאי-', '-05-')
+counts = defaultdict(Counter)
+for r in rows.values():
+    if r['Date'] and r['Tag']:
+        counts[r['Date']][r['Tag']] += 1
+best = {d: min(c, key=lambda k: (-c[k], k)) for d, c in counts.items()}
+parent = {i: i for i in rows}
+
+def root(i):
+    while i != parent[i]:
+        i = parent[i]
+    return i
+behind = set()
+for r in csv.DictReader(open('tools/coda-pairs.csv')):
+    if r['table'] == 'S19A':
+        behind.add(int(r['click_twice'] or max(int(r['line']), int(r['other_line']))))
+    if r['table'] == 'S19A':
+        parent[root(int(r['line']))] = root(int(r['other_line']))
+selected = [i for i, r in rows.items() if r['Date'] and r['Tag'] and (r['Tag'] == best[r['Date']])]
+if mode == 'components':
+    keep = {}
+    for i in sorted(selected, key=lambda i: (i in behind, i)):
+        keep.setdefault(root(i), i)
+    selected = sorted(keep.values())
+print(mode, len(counts), 'selected, components', len(selected), len(set(map(root, selected))))
+
+def val(x):
+    try:
+        v = float(x)
+    except ValueError:
+        return None
+    return v if math.isfinite(v) else None
+groups = defaultdict(list)
+for i in selected:
+    r = rows[i]
+    d = r['Date']
+    t = val(r['TsTo'])
+    if r['REC'] and r['Bout'] and (t is not None):
+        groups[d, r['REC'], r['Bout']].append((t, i))
+
+def metrics(r):
+    n = round(val(r['nClicks']) or 0)
+    v = float(r['Duration'])
+    g = [x for j in range(1, 41) if (x := val(r['ICI' + str(j)])) and x > 0]
+    return (v, n if n >= 3 else None, v / (n - 1) if n >= 3 else None, g[0] if g else None, g[-1] if g else None)
+pairs = []
+for (d, rec, b), seq in groups.items():
+    prev = None
+    for pos, (t, i) in enumerate(sorted(seq)):
+        r = rows[i]
+        if not r['Whale'] or (val(r['Duration']) or 0) <= 0:
+            continue
+        if prev:
+            last, j, u = prev
+            if 0 < t - last <= 5:
+                pairs.append((d, rows[j]['Whale'] == r['Whale'], metrics(rows[j]), metrics(r), pos - u))
+        prev = (t + float(r['Duration']), i, pos)
+print('pairs, skipped', len(pairs), sum((s > 1 for *_, s in pairs)))
+for k, n in enumerate([4168, 4169, 4170, 4171, 4173]):
+    for strict in sorted({False, any((s > 1 for *_, s in pairs))}):
+        by = defaultdict(lambda: [[], []])
+        for d, same, x, y, s in pairs:
+            if (not strict or s == 1) and None not in (x[k], y[k]):
+                by[d][same].append((x[k], y[k]))
+        v = []
+        total = 0
+        for d, (a, b) in sorted(by.items()):
+            if min(len(a), len(b)) < 6:
+                continue
+            if any((len(set(x)) < 2 for a0 in (a, b) for x in zip(*a0))):
+                continue
+            z = spearmanr(*zip(*b)).statistic - spearmanr(*zip(*a)).statistic
+            if math.isfinite(z):
+                v.append(z)
+                total += len(a) + len(b)
+        print(n, 'strict' if strict else 'primary', len(v), total, statistics.mean(v) if v else None)

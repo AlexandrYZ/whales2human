@@ -1,5 +1,7 @@
 # Discovery review history
 
+2026-12-28 · @loglapa · [#4220](https://github.com/DenisSergeevitch/whales2human/pull/4220) · No discovery changed. [T-4220 · S19A calendar patches](experiments/s19a-calendar-patches/README.md) corrects sampling in open comparisons on reused dates.
+
 2026-12-27 · @alitsvin · [#3758](https://github.com/DenisSergeevitch/whales2human/pull/3758) · No discovery changed. [T-1514](experiments/nor-control/README.md) found a shared click order on distinct wearers after excluding a suspect export. [Late queries](experiments/nor-control/coverage.md) lacked documented overlap. No caller assigned.
 
 2026-12-26 · @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) · No discovery changed. T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.

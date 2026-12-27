@@ -64818,3 +64818,7 @@ and calculated the average absolute error as the larger of the distance
 to the midpoint and half the prediction spread. All ten numeric contrasts
 agreed within 1e−10 m on every row.
 
+
+## S19A calendar patches
+
+[T-4220 audit and replay](s19a-calendar-patches/README.md) · [Plan](s19a-calendar-patches/plan.md) · [Ten patches](s19a-calendar-patches/patches/).
