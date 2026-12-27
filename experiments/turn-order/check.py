@@ -15,6 +15,28 @@ def bounds(obs, radius):
     return first(obs-radius), first(obs+radius)
 
 
+def last_entry(obs, hi, h, b, rate):
+    """Latest finite first entry. Only possible non-entries need a search."""
+    late = hi.copy()
+    for i, j in np.argwhere(hi == absent):
+        row = obs[i, j]
+        for u in np.flatnonzero(window)[::-1]:
+            need = row[u] - 20
+            # To enter at u, direction error is at least need - h[u].
+            # Smaller direction error permits smaller prior total offsets.
+            d = max(-b, need - h[u])
+            if d > b:
+                continue
+            # Least admissible yaw at every second subject to entry at u.
+            yaw = np.maximum(-h, need - d - rate * abs(t - u))
+            verify_path(yaw, rate)
+            if np.all(row[window & (t < u)] - d - yaw[window & (t < u)] > 20):
+                assert row[u] - d - yaw[u] <= 20 + 1e-10
+                late[i, j] = u
+                break
+    return late
+
+
 def order(lo, hi):
     # A valid order requires guaranteed entry by both animals.
     ans = np.where(hi[:, 0] < lo[:, 1], 1,
@@ -84,7 +106,11 @@ def main():
                 optimistic = order(*bounds(obs, h))
                 assert not np.any((robust != 0) & (robust != which+1))
                 assert not np.any((relaxed != 0) & (robust != relaxed))
-                rev = (lo[:, 0] < hi[:, 1]) & (lo[:, 1] < hi[:, 0]) & (hi < absent).all(axis=1)
+                # Reversibility requires two feasible orders, not guaranteed turns.
+                late = last_entry(obs, hi, h, b, r)
+                assert (late >= onsets).all() and (late < absent).all()
+                rev = (lo[:, 0] < late[:, 1]) & (lo[:, 1] < late[:, 0])
+                assert not np.any(rev & (robust != 0))
                 results = [counts(d, which+1) for d in (compass, robust, relaxed, optimistic)]
                 print(lag, b, r, *(v for group in results for v in group), int(rev.sum()))
                 if lag == 3 and r == .2 and b == 0 and rev.any() and not example:

@@ -30,6 +30,20 @@ Numbers are correct / wrong / unresolved out of 512 paired trials. Bearing uncer
 
 Even at a ten-second lag with B = 3° and R = 0.20°/s the full rule resolves only 237/512. Zero false orders from the correctly bounded rule follow from construction and the simulated truth satisfying the bounds. The main measurement is the fraction unresolved. Unlike a certified label, a correct compass guess need not survive an alternative alignment.
 
+## Which trials permit both strict orders?
+
+[@crimeacs’s review](https://github.com/DenisSergeevitch/whales2human/pull/3920#issuecomment-8122758638) identified an error in the final, descriptive column. We had required both entries to be guaranteed even when asking whether **some** pair of paths gives each order. A receiver can miss entry on one path and enter late on another. For certification the guarantee is essential. For reversibility the latest *finite* entry is what matters.
+
+For a possible non-entry, scan candidate seconds u backwards from 45 to 16. Write D(u) = observed angle at u minus 20°. To enter at u, the direction error must be at least D(u) − h(u). Set d = max(−B, D(u) − h(u)) and skip if d > B. The least total offset at t compatible with entry at u is
+
+```text
+d + max(−h(t), D(u) − d − R |t − u|).
+```
+
+The first term inside the maximum enforces the alignment anchors and the second enforces the speed bound. Their maximum is itself feasible. Increasing d cannot decrease the total offset at any earlier time. So u is an attainable first entry exactly when the residual stays above 20° at every earlier sampled time in the window under this path. Compare each receiver’s earliest entry with the other’s latest finite one, requiring both inequalities to be strict.
+
+Only B = 3° and R = 0.20°/s changed. For lags 1, 3, 6 and 10 s the [original counts](https://github.com/eugeneasib/whales2human/blob/2c8e3a2a5de49214acc0f5bc969f38427445feba/experiments/turn-order/result.txt) of 495, 495, 403 and 205 become **512, 512, 415 and 216**. All 36 certification triples and the headline 460 remain unchanged. As a separate check, a linear program maximized the common strict margin before each proposed entry, subject to alignment, yaw, rate, direction and crossing constraints. It agreed on the latest finite entry for all 69 receiver series that admitted a non-entry.
+
 ## Verification and scope
 
 Run `python -I experiments/turn-order/check.py` from the repository root with Python 3.12 and NumPy 2.3.5. The output gives 36 cells of 512 trials using the same base draws. Each triple is correct, wrong and unresolved. The last number counts cases admitting both strict orders. A forward and backward interval propagation agreed with the envelope on all paths. The script checks alignment, feasibility, truth containment, the two reconstructed observations and the subset relation to pointwise certification. The simulated true trajectory uses the simple turning profile from the protocol. Admissible alternative turns need not follow that generator. No field occurrence rates can be estimated.

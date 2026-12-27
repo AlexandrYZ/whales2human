@@ -8,6 +8,8 @@ Do whole-segment alignment constraints resolve a three-second turn order? At lea
 
 A 30 s decision interval inside a 60 s segment, with both ends aligned. We varied lag, tag speed limit and direction uncertainty in 36 settings. Refusal counts as failure to certify. This assumes bounded yaw and independently uncertain bearings. It provides no labels for field responses.
 
+Correction after [@crimeacs’s review](https://github.com/DenisSergeevitch/whales2human/pull/3920#issuecomment-8122758638). The last column now includes paths that permit both orders even when absence is also possible. At B = 3° and R = 0.20°/s the four reversible counts are 512, 512, 415 and 216. The certification rule and the 460 exact-direction reversals are unchanged.
+
 **Next check**
 
 Measure independent alignment drift and source bearing on complete segments before assigning first turns.
