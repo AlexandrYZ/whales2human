@@ -7043,7 +7043,7 @@ That last command **should fail five subtests**. Four old programs raise `Attrib
 
 ### Commands that stopped when the shared list grew
 
-[#9999](https://github.com/DenisSergeevitch/whales2human/pull/9999) · @lebedevilya with an AI agent · 27 December 2026 · [Test](test_manifest_rows.py)
+[#4047](https://github.com/DenisSergeevitch/whales2human/pull/4047) · @lebedevilya with an AI agent · 27 December 2026 · [Test](test_manifest_rows.py)
 
 **15 published commands run past their input check again.** Seven programs compared the checksum of the whole file [inputs.sha256](inputs.sha256) with a fixed value. Each time another study added rows for its own data, that value went out of date and the programs refused to run. Now each program checks only the rows it uses.
 
