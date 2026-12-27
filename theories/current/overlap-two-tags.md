@@ -298,3 +298,12 @@ both tags at the same times. On these dates that would be 091a/b and 119a/b.
 The rule to beat there should use level or spectrum as well as timing (#3276,
 #3292). The dev setting τ 1.1 accepts any next gap from one third to three
 times the last one, and no setting in the grid did better on overlaps.
+
+## If the number of overlapping rows is given
+
+A [separate partition test](../../experiments/over-pulse/README.md)
+recovered eight of nine eligible held views from pulse spacing and
+nine from timing. These views cover six moments on two dates.
+Timing recovered only six of 45 development views. Both new rules
+require two overlapping rows in advance, so the original splitting
+question remains open.
