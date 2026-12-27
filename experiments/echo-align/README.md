@@ -79,3 +79,10 @@ do
 done
 git diff --exit-code -- experiments/echo-align
 ```
+
+## Can earlier clicks calibrate a new path?
+
+[Early cross-prediction](adapt.md) raised recovery from 0 to 151 on
+one new synthetic path but reduced it from 187 to 165 on another.
+A wrong second reference admitted over 160 of 200 swapped candidates
+on each. Lowering the later signal-to-noise ratio alone stopped all calls.
