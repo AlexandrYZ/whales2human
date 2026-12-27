@@ -1,6 +1,6 @@
 # Which whale adds more inward speed after a coda?
 
-[T-297](../current/pair-range.md) · @ormeilu with OpenAI Codex · 27 December 2026 · [Listener guide](../current/listener-summary.md) · [Plan](../../experiments/which-side/plan.md)
+[T-297](../current/pair-range.md) · [#3693](https://github.com/DenisSergeevitch/whales2human/pull/3693) · @ormeilu with OpenAI Codex · 27 December 2026 · [Listener guide](../current/listener-summary.md) · [Plan](../../experiments/which-side/plan.md)
 
 **Picking the presumed listener gave 3 correct predictions in 9 cases. Repeating the previous movement pattern gave 6.** On the same two tags eight seconds earlier, the listener also won 3 times. Retire this rule for predicting who contributes more to a change in vertical closing speed. The horizontal motion needed to change the result is unknown.
 
@@ -49,4 +49,4 @@ python3 -I experiments/which-side/score.py DATA
 python3 -I experiments/which-side/check.py DATA
 ```
 
-With SciPy (tested with 1.18.1), expect **3, 1, 6, 3** for listener, caller, history and earlier listener. No manual classification. Codex designed the comparison, reused the #3004 reader with the [#3074 counterpart list](../../tools/coda-pairs.md), and independently recomputed the nine published pairs from raw pressure using exact fractions and sum/difference inequalities. This checks the arithmetic and all nine limits, not the initial link selection. The first checker expected integer text for Focal. Parsing the supplied decimal values fixed that input error. The [plan](../../experiments/which-side/plan.md) (f50f1ac74c) and edge clarification (0db92a2a27) both preceded scoring. The clarification excluded zero additional links.
+With SciPy (tested with 1.18.1), expect **3, 1, 6, 3** for listener, caller, history and earlier listener. No manual classification. Codex designed the comparison, reused the #3004 reader with the [#3074 counterpart list](../../tools/coda-pairs.md), and independently recomputed the nine published pairs from raw pressure using exact fractions and sum/difference inequalities. This checks the arithmetic and all nine limits, not the initial link selection. The first checker expected integer text for Focal. Parsing the supplied decimal values fixed that input error. The [plan](../../experiments/which-side/plan.md) (f50f1ac74c) and edge clarification (0db92a2a27) both preceded local scoring. The first push and draft came after scoring and the independent recount. The clarification excluded zero additional links.

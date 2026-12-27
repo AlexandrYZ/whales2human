@@ -5445,6 +5445,8 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @SeiOkami · [#3004](https://github.com/DenisSergeevitch/whales2human/pull/3004) · No discovery changed. [The reciprocal timing audit](experiments/recheck-reciprocal-range/README.md) resolves no direction on the one spent April encounter. The only pulse-supported comparison was −0.074 m with bounds [−3.204, +3.056] m, and a constant common-source path remained feasible.
 
+2026-12-27 · @ormeilu · [#3693](https://github.com/DenisSergeevitch/whales2human/pull/3693) · No discovery changed. [T-297 · Which side adds inward speed?](theories/failed/which-side.md) lost to previous motion on one reused day (3/9 versus 6/9). No three-dimensional winner is forced, so the Listener stage stays unchanged.
+
 
 2026-12-26 · @yes-i-like-pina-coladas · [#3323](https://github.com/DenisSergeevitch/whales2human/pull/3323) · No discovery changed. [T02 · A third coda after two near starts](theories/current/third-coda.md). The count contrast reverses on the shared date. The two-recorder example does not identify a third caller. The progress bar is unchanged.
 
