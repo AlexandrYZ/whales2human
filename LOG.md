@@ -8,6 +8,7 @@
 
 | ID | Take this on | Evidence that would move it forward | Owner and PR |
 | --- | --- | --- | --- |
+| T04 (Track B.2) | [`< 3.74 ms` social-coda dual-path IPI & `T-2994` bridge](theories/current/social-coda-dual-ipi.md) · `UNDERPOWERED` (`0/64` social direct-cohort, `0/11` Stratum C single calls; `14/15` `q >= 1.5` & `11/14` 2-half all-class diagnostics, `0` seabed-shifted) | Run `>= 180–300 s` windows on isolated `< 3.74 ms` foraging/mixed tracks without the `6 files/deployment` cap (`SPIPAN200` / `S2873D`), and test single-click waveform IPI or multi-hydrophone separation on `T-2994` exchanges. | @rskvazh (`research/social-coda-dual-ipi`) |
 | T-3549 | [Timing shared by two calls](theories/failed/paired-consensus.md) · Inconclusive | Compare 4178 against the current call on unused paired dives with verified arrivals. | @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) |
 | T-3572 | [Fading weight of the earlier call](theories/failed/paired-retention.md) · Inconclusive | Compare 14729 against fixed weights on unused paired dives with verified arrivals. | @loglapa · [#3572](https://github.com/DenisSergeevitch/whales2human/pull/3572) |
 | T-3597 | [Intervening calls and movement](theories/failed/paired-interruption.md) · Inconclusive | Compare 2729 against elapsed time on unused paired dives with verified arrivals. | @loglapa · [#3597](https://github.com/DenisSergeevitch/whales2human/pull/3597) |
