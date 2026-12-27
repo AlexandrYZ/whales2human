@@ -22382,6 +22382,11 @@ agree on maximum savings of .00270539 and .00088920 for the fixed
 probabilities and nonincreasing depth weights in [0,1]. The checker also
 prints [post hoc review comparisons](buzz-layer/README.md#review-checks).
 
+The [repair and search audit](buzz-search-state/README.md) adds
+[S300F](../SOURCES.md#s300f-norwegian-depth-plots). Expect 337 starts
+in 1,008 repaired forecasts and 20 in 180 earlier search minutes.
+The [plan](buzz-search-state/plan.md) separates training and test changes.
+
 ## Movement toward a buzz
 
 [T-163](../theories/failed/buzz-depth-target.md) · [plan](buzz-layer-plan.md) ·

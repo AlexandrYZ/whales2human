@@ -150,6 +150,36 @@ def report(label, f):
     return loss.mean()
 
 
+def describe(panels):
+    """Post hoc attribution, keeping the already scored forecasts fixed."""
+    frame = pd.concat(panels)
+
+    def gain(rows):
+        diff = (rows.H - rows.y) ** 2 - (rows.F - rows.y) ** 2
+        return diff.groupby(level="pair").mean().mean()
+
+    for training in ("published", "filled"):
+        old, new = [frame[frame.run == f"{training}/0/{key}"].set_index(["pair", "br"])
+                    for key in ("published", "filled")]
+        shared = old.loc[new.index]
+        removed = old.drop(new.index)
+        relabel = shared.assign(y=new.y)
+        print(training, "removed", len(removed), "including", removed.y.sum(), "starts",
+              "cue flips", sum(new.x != shared.x), "target flips", sum(new.y != shared.y))
+        print("selection, outcomes, inputs", gain(shared) - gain(old),
+              gain(relabel) - gain(shared), gain(new) - gain(relabel))
+    for key in ("filled", "transfer"):
+        z = frame[frame.run == f"filled/0/{key}"]
+        if key == "transfer":
+            z = z[z.state == "search"]
+        saved = (z.C - z.y) ** 2 - (z.F - z.y) ** 2
+        for x in (0, 1):
+            part = z[z.x == x]
+            print(key, "x", x, "prior / target / cases", part.prior.sum(), part.y.sum(),
+                  len(part), "contribution", (saved * (z.x == x)).groupby(z.pair).mean().mean())
+        print(z.loc[[saved.idxmin(), saved.idxmax()], ["a", "ar", "b", "br", "x", "y", "C", "F"]])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
@@ -180,6 +210,7 @@ def main():
                               for b in ("published", "filled"))
             print("training contribution", ((fo - oo + ff - of) / 2).to_dict())
             print("test contribution", ((of - oo + ff - fo) / 2).to_dict())
+    describe(panels)
     if args.ledger:
         pd.concat(panels).drop(columns=["own", "both"]).to_csv(args.ledger, index=False)
 

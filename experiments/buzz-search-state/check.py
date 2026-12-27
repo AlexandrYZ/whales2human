@@ -1,5 +1,6 @@
 """Recount from A's timestamps and compare individual forecasts using Newton fits."""
 import argparse
+import importlib.util
 import sys
 import tempfile
 from pathlib import Path
@@ -12,7 +13,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "buzz-layer"), str(ROOT / "buzz-search-state")]
 import check as audit
 import score as layer
-import importlib.util
 
 spec = importlib.util.spec_from_file_location("search", Path(__file__).with_name("score.py"))
 search = importlib.util.module_from_spec(spec)
@@ -37,6 +37,7 @@ def compare(train, test, truth, table):
     f["F"] = f.C + f.C * (1 - f.C) * (f.x - f.q) / (2 + f.gap / 50)
     f["Hplus"] = f.H + f.H * (1 - f.H) * (f.x - f.q) / (2 + f.gap / 50)
     f["state"] = "unmeasured"
+    f["phase"] = f["changed"] = f["prior"] = np.nan
     for (a, b), rows in f.groupby(["a", "b"]):
         donor, rec = audit.series(table, a), audit.series(table, b)
         ia = dict(zip(donor.row.astype(int), donor.index))
@@ -45,6 +46,7 @@ def compare(train, test, truth, table):
         last_a = last_b = None
         for row in rows.itertuples():
             j, i = ia[row.ar], ib[row.br]
+            f.at[row.Index, "prior"] = rec.mark.iat[i - 1 - int(np.ceil((row.lag + 60) / 60))]
             if "RC_prop" in rec:
                 prev = rec.iloc[i - 1]
                 category = "other"
@@ -68,7 +70,7 @@ def compare(train, test, truth, table):
     checked = f.merge(truth, on=KEY, suffixes=("", "_ref"), validate="one_to_one")
     assert len(checked) == len(f) == len(truth)
     assert (checked.state == checked.state_ref).all()
-    cols = ["lag", "gap", "x", "y", "changed", "H", "C", "q", "F", "Hplus", "phase"]
+    cols = ["lag", "gap", "prior", "x", "y", "changed", "H", "C", "q", "F", "Hplus", "phase"]
     errors = [np.max(abs(checked[c].astype(float) - checked[c + "_ref"].astype(float))) for c in cols]
     assert max(errors) < 1e-6, dict(zip(cols, errors))
     print(truth.run.iat[0], len(f), "search", sum(f.state == "search"), "maximum error", max(errors))
