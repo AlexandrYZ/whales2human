@@ -22217,9 +22217,10 @@ python3 -I "$N/second.py" "$D/S06"             # second.txt: did they slide, ask
 python3 -I "$N/frame.py" "$D/S06"              # frame.txt: the repair and its checks
 python3 -I "$N/heading.py" "$D/S06" CODAS.csv  # heading.txt: the new heading against companions
 python3 -I "$N/mix.py" "$D/S06"                # mix.txt: the new angles beside the published roll
+python3 -I "$N/gaps.py" "$D/S06"               # gaps.txt: the pieces between two stays of the tag
 ```
 
-The programs also write [dives.csv](nose-axis/dives.csv), [corners.csv](nose-axis/corners.csv), [slides.csv](nose-axis/slides.csv), [nose.csv](nose-axis/nose.csv) and [stays.csv](nose-axis/stays.csv) next to themselves. `nose.csv` has one row for each dive: where the nose is in the tag's own frame, and the least, middle and largest angle between it and the published one. The [plan](nose-axis/plan.md) has all rules.
+The programs also write [dives.csv](nose-axis/dives.csv), [corners.csv](nose-axis/corners.csv), [slides.csv](nose-axis/slides.csv), [nose.csv](nose-axis/nose.csv), [stays.csv](nose-axis/stays.csv) and [gaps.csv](nose-axis/gaps.csv) next to themselves. With `CODAS.csv` as a second argument `gaps.py` also counts the codas in each gap, 1,131 of 3,888. `nose.csv` has one row for each dive: where the nose is in the tag's own frame, and the least, middle and largest angle between it and the published one. The [plan](nose-axis/plan.md) has all rules.
 
 **In your own program.** The shared [reader](../tools/s06.md#the-posture-only-on-request) turns all five fields together. This gives only a new `pitch` and `head`. Everything else stays as published, so do not combine them with `roll`, `Aw` or `Mw`:
 
@@ -22234,6 +22235,8 @@ d = put_right(loadmat(sys.argv[1]), "sw16_133a")
 print(d["pitch"].shape, d["head"].shape)
 EOF
 ```
+
+**Between two stays of the tag** `put_right` leaves the published values, and the last seconds before some dives belong to such a gap. `tilt` from the same file reads the nose there twice: `low, high = tilt(d, "sw15_090b")`, in degrees. Below zero in both means nose down, above zero in both means nose up, anything else is unknown. [How far to trust it](../discoveries/drifting-posture.md#between-two-stays).
 
 ## Overdue return
 
@@ -58875,7 +58878,7 @@ python3 -I experiments/one-name/one_name.py synth "$S01" "$S19A" 200   # about 2
 
 ## Posture audit
 
-[Result](posture-audit/README.md) · [Plan](posture-audit/plan.md) · [All commands](posture-audit/commands.csv) · [Deciding numbers](posture-audit/decisions.csv) · [Inputs with checksums](posture-audit/inputs.csv).
+[Result](posture-audit/README.md) · [Plan](posture-audit/plan.md) · [All commands](posture-audit/commands.csv) · [Deciding numbers](posture-audit/decisions.csv) · [Sentences that no longer hold](posture-audit/sentences.csv) · [Inputs with checksums](posture-audit/inputs.csv).
 
 Runs a published program on [S06](../SOURCES.md#s06-depth-and-posture) records whose [drifting posture](../discoveries/drifting-posture.md) is put right, without a change to the program or the files. `$D` holds the inputs of the programs as their own sections name them, S06 in `$D/S06` and also directly in `$D`. Needs NumPy and SciPy.
 
@@ -58898,7 +58901,13 @@ python3 $A/run.py DATA                         # the same for all but the third 
 python3 $A/tables.py DATA COPY                 # the seven tables that hold the old angles, made again
 python3 $A/run.py DATA --tables COPY           # the third list, which reads them
 python3 $A/choose.py chosen.csv                # how the eight lists were chosen, in a clean copy at bf37bffd4 (40 s)
+python3 $A/lines.py run DATA OUT               # every tested command as published, with the posture put right, and as published once more
+python3 $A/lines.py run DATA OUT --tables COPY # the same for the third list
+python3 $A/lines.py find OUT > lines.csv       # every line that then says something else and stands on the page of its study (2 minutes)
+python3 $A/lines.py check OUT                  # sentences.csv, read by hand: its words against the pages, its numbers against the outputs
 ```
+
+`python3 $A/lines.py --help` names what a few of the 667 commands need besides, and what counts as saying something else. Where the disk refuses hard links, for example between two disks, `run.py` makes a full copy of all inputs for every command, 1.4 GB and more each time.
 
 Expect `other output` for the three commands, and the seven published tables byte for byte before the new ones. Command 7000 also reads three reports, `calves.pdf`, `latte.pdf` and `swss.pdf`, anywhere in `DATA`: [its own section](#slowing-as-the-forecast-time) says where they come from.
 

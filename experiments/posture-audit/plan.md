@@ -180,3 +180,15 @@ and if both runs as published agree. Tables with more than 80 rows and lines tha
 A number that only moves is not listed. We do not say of the new side that it is right: a number that turns round was weak.
 
 **Not blind.** The runs have been going since the night, and we have read the lines of about 360 commands before we wrote this.
+
+**A fifth mark, added at 03:46 UTC before we looked for it.** T-1547 shows what the four miss. Its page says that an update "raised loss on two dates". With the posture put right it does so on one, and no number changes its sign: two losses change places. So the program also lists
+
+- two numbers with the same count of decimals, two or more, that change places. They stand in one line of an output, or at the same spot of two lines at most three apart, neither is more than twice the other, and one line of the page shows both.
+
+The words "neither is more than twice the other" came a minute later. A trial on four studies had listed pairs that nobody would compare.
+
+**How a line is known again, changed at 04:27 UTC** after we had read the lists. Lines of two outputs were matched by their words. So a line whose verdict changed (PASS, False) had no partner, and a blank that NumPy prints before a bracket moved the count of equal lines, so that a few pairs did not belong together. Now a verdict is one word whatever it says, and blanks beside brackets do not count. The new list has 124 lines more on the pages and 56 fewer, on 36 commands. We read the new ones as well. Each number in `sentences.csv` was then looked up again at its place in both outputs. None had come from a wrong pair.
+
+**Two commands had not run.** `commands.csv` held a wrong folder for 1143, now corrected, and 7000 wanted three reports and a table under a name that we had not laid out. [inputs.csv](inputs.csv) has them now. Both run now, so all 667 have a second run. The list has 668: for 2017 the audit never wrote down a command.
+
+**Read a second time, 04:45 to 05:00 UTC.** At first we had taken one or two sentences of a page and left others. So we went through every sentence that shows a number of the list again, and 35 more came into `sentences.csv`. One of them, on [the even pitch](../../theories/failed/even-pitch.md), is from the lines that a command prints more than 12 times and from the longer tables. `lines.py` leaves these out, so we searched them once with a copy without that limit. A cell of a table that holds only a number is not in `sentences.csv`. It stands in `lines.csv`.
