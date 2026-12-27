@@ -149,6 +149,13 @@ needs new data. It leaves open whether the partner's latest buzz
 adds anything to a well calibrated forecast of the recipient's own
 activity.
 
+In an exploratory check on the same four pairs,
+[@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/3917#issuecomment-8123993687)
+reports that updating H during the recipient's current deep run reduced
+the gain from the partner cue from .004854 to .001787 nats per recipient,
+and shifting the right clock by +15 s reversed the gain on 2,198 common
+recipient minutes (+.001876 to −.000371).
+
 Only [241](norway-pair-separation.md) has strong field evidence of
 sustained proximity. None of these summaries establishes reception,
 verified paths or successful feeding. On new close pairs measure sound
