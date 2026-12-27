@@ -1,6 +1,6 @@
-# 807 buzzes of sperm whales, each to be heard
+# 807 likely buzzes of sperm whales, each to be heard
 
-**When a sperm whale closes in on prey, its clicks run together into a buzz. This table has 807 of them from 16 recorders on the sea floor, from Florida to the Gulf of Maine, 2018 to 2024: [buzzes.csv](../experiments/whale-buzzes/buzzes.csv).** Each has its day and second, the side from which it comes, a link to the public recording, and the answers of two AI models that looked at it blind. Both call each of the 807 a buzz for certain. Ten were heard by two recorders, so they are about 800 hunts. No specialist has listened yet.
+**When a sperm whale closes in on prey, its clicks run together into a buzz. This table has 807 sounds that two AI models both take for one, for certain and blind. They come from 16 recorders on the sea floor, from Florida to the Gulf of Maine, 2018 to 2024: [buzzes.csv](../experiments/whale-buzzes/buzzes.csv).** Each has its day and second, the side from which it comes, a link to the public recording, and both answers. No specialist has listened yet.
 
 ![Three spectrograms of half a minute, from Jordan Basin, Blake Escarpment and Savannah Deep. Single clicks stand as bright lines, then they melt into a patch of 15, 6 and 5 seconds whose bright bands move up and down, and after it the single lines come back.](../experiments/whale-buzzes/three-hunts.png)
 
@@ -15,7 +15,7 @@ pip install numpy soundfile matplotlib
 python3 hunt.py BLE2018-384_20190208T062618Z_227.34_-52.1
 ```
 
-It fetches the recording from NOAA's archive (this one 14 MB) and adds up its four hydrophones as the sound of this buzz reaches them. In the folder `heard` you find a picture and a sound file. On a single hydrophone most of these buzzes drown in the noise. In this recording two whales about 1.7 km apart hunt in turn. The names of the other two buzzes begin with the same recording, at 87 and 140 s.
+It fetches the recording from NOAA's archive (this one 14 MB) and adds up its four hydrophones as the sound of this buzz reaches them. In the folder `heard` you find a picture and a sound file. On a single hydrophone most of these buzzes drown in the noise. In this recording two whales about 1.7 km apart buzz in turn. The names of the other two buzzes begin with the same recording, at 87 and 140 s.
 
 ## What it is good for
 
@@ -43,7 +43,7 @@ It fetches the recording from NOAA's archive (this one 14 MB) and adds up its fo
 
 ## How sure is it?
 
-**A second recorder heard the same hunts.** In autumn 2019 two lay [281 m apart](../discoveries/two-landers.md) at Blake Escarpment, and each was read on its own. There are 145 pieces of time, 8.4 hours, in which both recorded and whales are followed at both. In them one list has 24 buzzes and the other 20. **10 are the same,** one to one and within 3 s, 8 of them within 2 s, once the clocks are put right, which differ by 51 s. With the clocks shifted by 10 to 60 s more it is 0.1 on average. The ten lie on four dates, five of them on 30 October. So these sounds are no error of one recorder, and each list misses about half of what the other has. These ten stand twice in the table.
+**A second recorder has half of them too.** In autumn 2019 two lay [281 m apart](../discoveries/two-landers.md) at Blake Escarpment, and each was read on its own. In 8.4 hours both recorded and whales are followed at both, in 145 pieces, or 8.0 hours without the 5 s at each end of a piece. There one list has 24 buzzes and the other 20. **10 match one to one within 3 s,** 8 of them within 2 s, once the clocks are put right, which differ by 51 s. With the clocks shifted by 10 to 60 s more it is 0.1 on average. The ten lie on four dates, five of them on 30 October. They are likely the same sounds, and then they stand twice in the table and are no error of one recorder. And each list misses about half of what the other has.
 
 **In a picture of the sound itself the same readers are sure of fewer.** They had judged the list of clicks that our program picks out, by pace and loudness, and not the sound. So we drew 180 of the buzzes again as plain spectrograms like those above, by lot, among 60 empty moments. Both are certain of a buzz in **128 of the 180** and in none of the empty ones. In 34 neither is certain, and in 8 of these both say that there is none ([trial](https://github.com/lemonleks/whales2human/blob/399a7a1fdb/experiments/closing-in/single.md)). Expect the same with hunt.py: not every hunt of this table is plain to the ear or the eye.
 
@@ -57,7 +57,7 @@ It fetches the recording from NOAA's archive (this one 14 MB) and adds up its fo
 | Read before, both certain then: again | | | 28 of 30 | 28 of 30 |
 | Read before, neither certain then: now both | | | 1 of 30 | 3 of 30 |
 
-*The one empty moment that both call a buzz lies at one: another whale, 11 degrees to the side, buzzes there. The rows that were read before are the same 30 and 30 in both columns: 26 of the 30 buzzes were certain for both readers all three times.*
+*The one empty moment that both call a buzz lies at a row of another beam, 11 degrees to the side, that both call a buzz as well. The rows that were read before are the same 30 and 30 in both columns: 26 of the 30 buzzes were certain for both readers all three times.*
 
 *The heads link to the plans. `python3 experiments/whale-buzzes/check.py` counts the table, the readers and the two neighbours again, without the internet ([output](../experiments/whale-buzzes/check.txt)). The hours of the neighbours come from [whale-minutes](whale-minutes.md), so it needs the whole repository. What fainter whales lose is counted [on our branch](https://github.com/lemonleks/whales2human/blob/399a7a1fdb/experiments/closing-in-faint/fainter.md).*
 
