@@ -1,6 +1,6 @@
-# Early pressure agreement did not improve the late clock check
+# Early pressure picked the opposite clock correction to shared clicks
 
-**On two recorders carried by one whale, the clock correction picked from early depth changes made both late checks worse.** Across four later dives the mean of median depth-change errors rose from 1.645 m to 1.918 m. The mean of median distances to the nearest start of a click run rose from 1.104 s to 2.192 s. Dropping any one late dive preserved both losses.
+**Early pressure selected +1 s and +10 ppm, opposite to the correction supported by shared clicks.** On two recorders carried by one whale, four late dives had mean median depth-change errors of 1.645 m before correction and 1.918 m after. The corresponding nearest run-start distances rose from 1.104 s to 2.192 s. Omitting any one late dive preserved both losses.
 
 @eugeneasib with OpenAI Codex · exploratory instrument check · [fixed plan](plan.md) · [code](check.py) · [dive results](result.txt)
 
@@ -26,7 +26,15 @@ All five rates appeared among the 12 grid points within 0.1 m of the minimum ear
 
 Each device supplied its own maximal runs of at least eight distinct marks with gaps from 0.3 through 2 seconds. For numerical stability we checked decimal cue intervals before adding the shared origin of each device. We retained A starts at least 61 seconds from both edges with an eighth mark before dive end. We searched B starts in the printed A interval, including its start and excluding its end. All 168 A starts had a candidate. The four printed-clock medians were 1.041, 1.081, 1.125 and 1.170 s in dive order.
 
-The model with drift had to beat both alternatives on both late scores and after every one-dive omission. It failed even on the full comparison. A nearby run could be another series or a differently cut segment. [The click-order analysis](https://github.com/DenisSergeevitch/whales2human/pull/3758) also used this deployment. Neither the nearest neighbour nor pressure agreement gives an independently timed common sound. An external timing pulse or independently calibrated raw clocks would distinguish instrumental drift from differing annotations.
+The model with drift had to beat both alternatives on both late scores and after every one-dive omission. It failed even on the full comparison. A nearby run could be another series or a differently cut segment. [The click-order analysis](https://github.com/DenisSergeevitch/whales2human/pull/3758) also used this deployment. Here both diagnostics use processed records. Independent click alignment on this deployment supplies a separate check below. An external timing pulse or independently calibrated raw clocks would distinguish instrumental drift from differing annotations.
+
+## Which direction aligns the clocks?
+
+[@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3859#issuecomment-8122504909) inferred from the printed scores that B ran about 1.008 s early at the midpoint and diverged by roughly 11 ppm. [E5 on shared clicks](../thirty/scores/e5.txt) found 39.55 ms/h (10.99 ppm). [T-3596](../norway-overlap/README.md) matched 374/375 minutes after adding one second to B. Adding time to B timestamps means **looking up B earlier** in our convention. The early pressure fits within 0.1 m of the best have midpoint offsets from 0 to +2 s. They exclude −1 s.
+
+We replayed the opposite grid point, **−1 s, −10 ppm**, after seeing the scores. Early and late depth errors were 1.717516 m and 1.562416 m. Median nearest-start distances for dives 8–11 were **10.538, 14.292, 18.331 and 22.100 ms**. This check explains the direction of the loss without changing the pressure-only selection or supplying new held-out data.
+
+Append `--audit` to the Python command below to run this post hoc check. The default output still matches [result.txt](result.txt).
 
 ## Replay
 

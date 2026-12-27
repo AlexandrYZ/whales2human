@@ -214,5 +214,20 @@ def main(*paths):
     print("drift advantage" if ok else "withhold drift advantage")
 
 
+    if "--audit" in sys.argv:
+        # Post hoc rival from shared-click timing, never included in model selection.
+        model = (-1, -10)
+        print("post hoc offset -1s drift -10ppm, depth m early late",
+              fmt([loss[GRID.index(model)], mean(direct_loss(late, b, model))]))
+        errors = []
+        for i in late:
+            lo, hi = a[2][i-1]
+            x = starts[(starts >= lo+61) & (starts <= hi-61) & (eighth < hi)]
+            y = other[(other >= lo) & (other < hi)]
+            if len(x) and len(y):
+                errors.append(median(nearest(x - 1 - x*1e-5, y)))
+        print("post hoc run-start median s by dive", fmt(errors))
+
+
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    main(*sys.argv[1:4])

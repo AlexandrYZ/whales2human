@@ -4,7 +4,7 @@
 
 Does pressure-only drift calibration improve both held dive changes and click run timing? A useful drift estimate should beat both printed times and a constant adjustment on both later checks, including after omitting each dive.
 
-**Over four later dives, mean median depth-change error rose from 1.645 to 1.918 m and run-start distance from 1.104 to 2.192 s. All five drift rates were near the early optimum.**
+**Pressure selected +1 s and +10 ppm. Late run-start distance rose from 1.104 s to 2.192 s. A post hoc check at −1 s and −10 ppm, consistent with shared clicks, gave dive medians of 11–22 ms.**
 
 Fit on four earlier dives, test on four later dives of the same double deployment. No independent sample or listener claim. Changing the offset and rate can fit interpolated rather than physical timing. One animal supplied both devices. Minute pressure records and nearest run starts cannot establish subsecond clock accuracy.
 
