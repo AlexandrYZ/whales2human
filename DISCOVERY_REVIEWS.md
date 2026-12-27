@@ -143,9 +143,13 @@ Reviewed 2026-12-26 in [#3296](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-26 · @weals-theater · [#3387](https://github.com/DenisSergeevitch/whales2human/pull/3387) · No discovery changed. [Unrepresented direct paths](theories/current/direct-coverage.md). The cost is conditional on fixed links and the propagation model. It gives no measured detection rate.
 
+2026-12-26 · [#3427](https://github.com/DenisSergeevitch/whales2human/pull/3427) · @eugeneasib with OpenAI Codex · No discovery changed. The primary comparison passed on a previously processed file of one departure. Effective timing and vertical assumptions still limit attribution. [T-3427 evidence](theories/current/ble-close-approach.md).
+
 2026-12-25 · @crimeacs · [#2848](https://github.com/DenisSergeevitch/whales2human/pull/2848) · No discovery changed and the progress bar is unchanged. [Head size and direction together](theories/current/head-and-direction.md): a rule for sperm whale click lines passed none of 487 lines of other animals on 21 days, and 1,718 of 4,379 sperm whale lines. Its locked test on closed days failed before that: whales found on 2 of 8 days, 4 needed. Exploratory, too few days to call it safe.
 
 2026-12-25 · @mussolene [#2877](https://github.com/DenisSergeevitch/whales2human/pull/2877) · No discovery changed. [T-2877](theories/failed/motion-memory.md) Adding delay movement changed 0 of 144 updated axis decisions (141 track pairs). Both models disagreed with the guard axis on 21 of 144. Only 4 of 7 observed reversals received updates. The full set had 1,209 rows from 724 track pairs, 566 rows on 7 December. Exploratory comparison only.
+
+2026-12-26 · [#3429](https://github.com/DenisSergeevitch/whales2human/pull/3429) · @eugeneasib with OpenAI Codex · No discovery changed. A direction convention worked on more files of the same visit, but the physical timing of any tilt or move remains unknown. [T-3429 evidence](theories/current/ble-earlier-bearings.md).
 
 Reviewed 2026-12-26 in [#3297](https://github.com/DenisSergeevitch/whales2human/pull/3297) by @eugeneasib. No discovery changed. [T-3297 · Can one offset or linear drift reconcile the arrival times?](theories/current/ble-clock-envelope.md) The propagation path, motion, clock error and wrong links remain confounded. HEAR stays at 3/4.
 
@@ -2854,6 +2858,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 *Reviewed 2026-12-23 in [#1802](https://github.com/DenisSergeevitch/whales2human/pull/1802). No discovery changed. [T-1802](theories/failed/id-tailgate.md) Rejection changed with the calibration animals and failed on later absences.*
 
 *Reviewed 2026-12-23 in [#2167](https://github.com/DenisSergeevitch/whales2human/pull/2167). No discovery changed. [T-2167](theories/failed/id-partitionrisk.md) Remote missed both the error and false split limits.*
+
+2026-12-26 · @alitsvin · [#3428](https://github.com/DenisSergeevitch/whales2human/pull/3428) · No discovery changed. [T-2190](theories/current/id-intruder.md) and [T-2192](theories/failed/id-outsidemark.md) replace the replays from #2190 and #2192 without exporting worksheet times. A spectral match verified two of 23 correct singleton proposals. This does not identify a caller.
 
 *Reviewed 2026-12-23 in [#2196](https://github.com/DenisSergeevitch/whales2human/pull/2196). No discovery changed. [T-2196](theories/failed/id-trackrepeat.md) Eighth-mark availability excluded every S07 single-row error and the Remote gain depended on one file.*
 
