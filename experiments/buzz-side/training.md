@@ -1,4 +1,4 @@
-# Which training minutes carry the third pair win?
+# How fragile is the third win on repaired buzz marks?
 
 T-1286 · 27 December 2026 · @valeriyischenko with OpenAI Codex ·
 [Exploratory plan](training-plan.md) · [Code](training.py) ·
@@ -9,7 +9,7 @@ remove.** On the same 556 single starts in 2019, the update beat
 shared context on three pairs after dropping the first 132 eligible
 windows of 2005. Dropping any block of 132 consecutive eligible windows
 entirely after those first 132 left only two wins. The third win, on 244a/245a,
-was small even with all the training data.
+totaled just **+0.111 nats across 102 singles** with all training data.
 
 ## Two comparisons tell different stories
 
@@ -55,7 +55,8 @@ On [S148M](../../SOURCES.md#s148m-norwegian-minute-records), a recorded
 `UPAS_tsince == 0` on either tag during the five completed minutes,
 hidden minute or target picks out exactly ranks 1–132 of 419 on
 199a/b. The five completed minutes alone select the same windows.
-These span 213 clock minutes on 18 July 2005, with gaps. We used the
+On 18 July 2005 the first through last target bins on 199a span 213
+clock minutes including gaps, or 219 including their histories. We used the
 recorded grid, including the common [two-hour discrepancy](../../theories/failed/norway-pair-separation.md)
 reported by @antonakulov. See also @SeiOkami's
 [active-pass exclusions for a different forecast](../donor-timing-sonar/README.md).
@@ -70,13 +71,59 @@ since UPAS, including all 870 in 2017. Missing never supplies a zero.
 The composite flag and the exact-zero test agree on **all window
 exclusions**. Neither measures reception.
 
-Time, dive conditions, shared hunting and training composition remain
-entangled. The [repaired candidate](../../theories/failed/buzz-side.md)
-stands. Keep the original data. A useful next test would freeze the
+The zero runs start in the second recorded minute on both tags,
+about 31 minutes after tagging. The first value is missing. Matching
+window count alone leaves time since tagging, possible record-start
+coding, time of day, dive mix and shared hunting entangled. No sonar
+effect can be isolated. The full-training [repaired candidate](../../theories/failed/buzz-side.md)
+is fragile. Every later deletion fails the three-pair requirement
+even though the mean gain over C stays positive. A useful next test would freeze the
 training rule before scoring new close pairs with measured arrivals.
 [Absolute risk](https://github.com/DenisSergeevitch/whales2human/pull/3917)
 and [return after a gap](https://github.com/DenisSergeevitch/whales2human/pull/3383)
 are separate questions.
+
+## Which cases carry the difference?
+
+This **exploratory follow-up** came after [review](https://github.com/DenisSergeevitch/whales2human/pull/4018#pullrequestreview-6522491078).
+We reused all four encounters. For each later deletion above, score
+the same fit under each existing test definition. Each row gives the
+number of wins over C seen in every one of the 156 refits. This checks
+one requirement only. We did not repeat rotations or clock shifts here.
+
+| Test marks | Singles | Wins over C | Equal-pair C − F per single |
+| --- | ---: | ---: | ---: |
+| Original | 510 | 2 | −.004385 to −.000715 |
+| Repaired | 556 | 2 | +.004767 to +.007626 |
+| Affected dives excluded | 445 | 3 | +.006091 to +.008907 |
+
+To isolate case selection on 245, hold each repaired forecast fixed.
+Match singles by pair and both source row numbers. Split the 102
+repaired singles by whether they survive dive exclusion. For those
+lost, compare the two target marks with their original values.
+This split was chosen after seeing the difference between test sets.
+
+| Cases on 245 | Singles | Total C − F, all training | Total C − F, later deletions |
+| --- | ---: | ---: | ---: |
+| Retained | 53 | +.3335 | +.1398 to +.3103 |
+| Excluded, target changed | 35 | +.1568 | +.0161 to +.1094 |
+| Excluded, target unchanged | 14 | −.3792 | −.5373 to −.3981 |
+| All repaired | 102 | +.1110 | −.3436 to −.0285 |
+
+These are sums in nats. Endpoints can come from different refits.
+The 14 as a group outweigh both positive groups in every later refit.
+Their histories may still contain repairs. This explains the reversal
+through case selection alone, without identifying errors or justifying
+selective removal. The separate dive-exclusion run above rebuilds histories.
+
+Thanks to @siriusfreak for the independent recount and scope question,
+[@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/4018#issuecomment-8123240203)
+for quantifying the margin and
+[@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/4018#issuecomment-8123124808)
+for separating totals from allocation. Given each tag's eventual total,
+F better allocates starts on 245 in 42 of 156 later fits. Those totals
+are unavailable at prediction time, so this diagnostic leaves the
+forecast decision unchanged.
 
 ## Replay
 
@@ -87,6 +134,8 @@ No R installation or event archive is needed. Leave assertions on.
 
 ```sh
 python3 -I experiments/buzz-side/training.py "$D"
+# Exploratory case comparison added after review
+python3 -I experiments/buzz-side/training_cases.py "$D"
 # Optional cross-check with the pinned table below
 python3 -I experiments/buzz-side/training.py "$D" --headings "$D/headings.csv.gz"
 ```
