@@ -1,0 +1,7 @@
+Verified S429C, S1821W and 21 S06 files.
+D N H matched and old peaks 57 258984 239271 54 22 16 15 17
+selection sha256 df2f9c2fcf0047b43de91e1d8d63ae2dfbf2949b350d86190f4a090908d94b9e
+case sha256 fb5434ca87666a8e7329244955b7a1445e662a1c6fdb6b7b177c5288c7d9384a
+cases dates groups 53 11 9
+D-H and deletion range 0.165793144 0.094636946 0.223055749
+exact signs 36 / 512
