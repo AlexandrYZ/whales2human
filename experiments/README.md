@@ -64349,3 +64349,15 @@ selected donors with Euclidean distances, fitted training slopes by
 summing case contributions and compared both candidate directions at
 each step. All indices matched. Distances squared and all nine score
 columns matched to 1e−10. This checks arithmetic on the same dates.
+
+### T-4063 · Within-train pitch shift during reliable regular search-click trains in S299R
+
+[Result](../theories/failed/s299r-rc-pitch-change-within-train.md) · [plan](s299r-rc-pitch-change-within-train/plan.md) · [scorer](s299r-rc-pitch-change-within-train/score.py) · [independent stdlib check](s299r-rc-pitch-change-within-train/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s299r-rc-pitch-change-within-train/score.py --self-test
+python3 -I experiments/s299r-rc-pitch-change-within-train/score.py --data-dir "$D" --json-out "$D/t4063.json"
+python3 -I experiments/s299r-rc-pitch-change-within-train/check.py --data-dir "$D" --score-json "$D/t4063.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+0.0478`, `p_day = 0.00146`), and `CHECK_PASS max_diff=1.388e-17`.

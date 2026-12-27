@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-4063 · Within-train pitch shift during reliable regular search-click trains in S299R](s299r-rc-pitch-change-within-train.md) | `P1` (`12` d, `15` whales, `3,172` obs): `+0.0478` (`p = 0.00146`, CI `[+0.0298, +0.0661]`); guards `G1` `+0.0069` (`p = 0.54834`), `G2` `+0.0468` (`p = 0.00146`), `G3` `+0.0583` (`p = 0.00195`), `G4` `+0.0519` (`p = 0.00049`) (`NOT_SUPPORTED`). | `pitch_mean - pitch_first` summarizes the mean pitch relative to the opening instant rather than a full intra-train pitch trajectory, and all `15` whales (`12` day-clusters) are Norwegian males. Next: Measure full click-by-click pitch trajectories during regular search trains on multi-region pelagic DTAGs separated by descent, bottom, and ascent dive phases. |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
 | [Training-date agreement](paired-transfer.md) | Agreement erased the prior ascent improvement. | Report when the model makes no correction. |
 | [One call at a time](call-influence.md) | No single deletion reversed the leading ascent gain. | Refit before concluding a forecast survives. |
