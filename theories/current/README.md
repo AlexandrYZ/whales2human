@@ -33,6 +33,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3317 · Direction from BLE delay differences](ble-vector-bounds.md) · @eugeneasib · [#3317](https://github.com/DenisSergeevitch/whales2human/pull/3317). Nominally 259.4 m at 59.7° from north. Held dates give 21.66 ms mean error versus 177.21 ms reversed. At up to 14 m height difference the angular bound reaches 30.8°. Check independent clock and ranging references across the change in tilt.
 
+[T-3568 · Array timing separates mixtures and also splits a single copied train](path-overlap.md). Test verified overlapping sources and measured echo filters on a withheld receiver.
+
 [T-3567 · Only one of 60 files is stereo and its second channel looks like a copy](stereo-copy.md). Verify channel routing and repeat on documented spaced receivers.
 
 [T-3564 · Moderate masking fell short of the observed duration gap](noise-shortening.md). Repeat with measured field noise and blind annotation of whole trains.
