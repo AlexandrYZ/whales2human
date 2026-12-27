@@ -6,9 +6,12 @@ approximate [T-237 clock](../newborn-contact-plan.md#clocks-and-test), 14
 fit. Moving the audio starts three seconds later gives 15. Both counts
 assume perfect tracking. Neither clock has been verified.
 
-@ormeilu with Codex · 27 December 2026 · [Plan](plan.md) ·
+@ormeilu with Codex · 27 December 2026 · [#3694](https://github.com/DenisSergeevitch/whales2human/pull/3694) · [Plan](plan.md) ·
 [Original study #64](https://github.com/DenisSergeevitch/whales2human/pull/64).
 Exploratory audit of one previously used encounter on 8 July 2023.
+Codex inspected the public metadata, wrote both checks and independently
+recounted the starts. The [plan commit](https://github.com/ormeilu/whales2human/commit/f3405d9917da86bb03b03169d04a4ceb631d61ec)
+preceded the local calculations, which preceded the draft PR.
 No movement scored. All 17 recordings and all 17 clips belong to that day.
 
 ## The case that changes the count
@@ -25,7 +28,7 @@ This example was selected after counting to show the ambiguity.
 ## How much room is there?
 
 We read the [Haifa annotations](../../SOURCES.md#s05-birth-encounter)
-and the [CETI Explorer clip list](https://www.projectceti.org/whalebirth).
+and the [CETI Explorer clip list](../../SOURCES.md#s3694e-birth-explorer).
 We used the 17 filename times and listed durations, preserving interruptions
 and overlaps. We did not open the [S64D](../../SOURCES.md#s64d-birth-drone-tracks)
 tracks. Of 5,731 marked codas, 119 follow another marked start by at least

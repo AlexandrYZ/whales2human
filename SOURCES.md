@@ -1453,6 +1453,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @watchmesink with OpenAI Codex · [#59](https://github.com/DenisSergeevitch/whales2human/pull/59) | [T-59](theories/failed/cumulative-turn.md) · [F02 timing](theories/failed/descent-command.md#timing-check) | Reuse [S19A](#s19a-retagged-deployment) from [#37](https://github.com/DenisSergeevitch/whales2human/pull/37) on sw106a, sw114b, sw119a, sw061b, sw078a, sw085a, sw090b and separately sw103a. Compare median `IPI1`–`IPI3` changes after checking timing and roles with [S01](#s01-dominica-dialogues) on development dates. [S06](#s06-depth-and-posture) movement before and after the cue, plus pressure and pitch for S01 rows 932 and 1784. [S59C](#s59c-orientation) for orientation. |
 | 2026-12-20 | @watchmesink with OpenAI Codex · [#59](https://github.com/DenisSergeevitch/whales2human/pull/59) | [T-59 measurement check](experiments/turn-measurement.md) | Add sw106b, sw114a, sw119b, sw078b, sw078c and sw090a as simultaneous [S19A](#s19a-retagged-deployment) and [S01](#s01-dominica-dialogues) views. Match on gaps, compare `IPI1`–`IPI3` and check `IPI4`–`IPI5` on discrepancies. Reuse seven [S06](#s06-depth-and-posture) dates. Check [S04](#s04-may-recordings) availability and [S07](#s07-wham-clips) timing, pulses and channel delays using [S59B](#s59b-pulse-variation) and [S59D](#s59d-stereo-timing). |
 | 2026-12-20 | @vsem-azamat · [PR #64](https://github.com/DenisSergeevitch/whales2human/pull/64) | [T-64](theories/current/birth-listeners.md) (plan and evidence gap, not scored) | Reuse [S05](#s05-birth-encounter) from W01 at the same SHA-256. Use `Recording` and `TfS` only to count codas and bout onsets per recording (aggregates only), plus Table S1, Fig. 6 and the methods text on distance and synchronisation. [S64D](#s64d-birth-drone-tracks) planned: metadata and file list only, no data file downloaded. [S64C](#s64c-birth-cooperation) new: code read as text to learn the file layout and timing fields; nothing copied or run. |
+| 2026-12-27 | @ormeilu · [#3694](https://github.com/DenisSergeevitch/whales2human/pull/3694) | [T-64 film coverage](experiments/birth-coverage/README.md) | Reuse [S05](#s05-birth-encounter) Recording and TfS as in [#64](https://github.com/DenisSergeevitch/whales2human/pull/64), Table S1 and T-237 origins. Check S05 movies for usable sound. New [S3694E](#s3694e-birth-explorer) clip keys, durations and labels only. |
 | 2026-12-20 | @pereponkin · [#73](https://github.com/DenisSergeevitch/whales2human/pull/73) | [T-73](theories/failed/opening-instability.md) | Reused [S01](#s01-dominica-dialogues) dialogues only. Local roles, onsets and click intervals on seven development dates for opening changes, prior activity, ambiguous matches and overlap. No new source or redistributed data. |
 | 2026-12-20 | @SeiOkami · [PR #103](https://github.com/DenisSergeevitch/whales2human/pull/103) | [T-103](theories/failed/turn-reversal.md) | Reused [S06](#s06-depth-and-posture) from [W02](discoveries/dive.md) plus sw16_103a for signed heading changes, depth, roll and pitch. Reused [S19A](#s19a-retagged-deployment) as in [#37](https://github.com/DenisSergeevitch/whales2human/pull/37) and [#96](https://github.com/DenisSergeevitch/whales2human/pull/96) for three-click prefixes, competing arrivals, roles, activity and pulse spacing. |
 | 2026-12-20 | @pereponkin · [#105](https://github.com/DenisSergeevitch/whales2human/pull/105) | [T-105](theories/current/entry-phase.md) | Reuse [S01](#s01-dominica-dialogues) starts, gaps and local roles for entry densities. Transfer to [S19A](#s19a-retagged-deployment) sw103a only, [S04](#s04-may-recordings) sw140b and sw143a, and [S05](#s05-birth-encounter) segment labels. No source tables bundled. |
@@ -3586,6 +3587,13 @@ tables redistributed.
 **Yaniv Aluma, Zethra Baron, Ricardo Barrett, Courtney Baumgartner, Gašper Beguš and colleagues**, Project CETI, the Dominica Sperm Whale Project and the University of Haifa annotation team. [Description of a collaborative sperm whale birth and shifts in coda vocal styles during key events](https://doi.org/10.1038/s41598-025-27438-3), *Scientific Reports* (2026). [Full credits and supplements](https://pmc.ncbi.nlm.nih.gov/articles/PMC13022504/).
 
 The [Haifa annotation CSV](https://drive.google.com/file/d/15y5Yt0IKtH9wzFNWkyzNdDUnhp-a62Kn/view) corresponds to the first supplementary workbook. The 17 segments represent one encounter on 8 July 2023. SHA-256 `a5be2fc8c5f35efd3b5f815de7c9fcd4791e1e1e1e7eda8c116e399372f1e5b7`. The paper has a CC BY-NC-ND 4.0 notice. We link to the source files and report aggregate calculations.
+
+[T-64 film coverage](experiments/birth-coverage/README.md) also uses Aluma et al.
+[PMC13022504.1](https://pmc.ncbi.nlm.nih.gov/articles/PMC13022504/) supplements
+2–8 (MOV indexes and audio, [S3 ETags](experiments/birth-coverage/sound.py)) and
+9 (Table S1, SHA-256 `eab22ab5bf8dbe7fee8eb9cc8638710ea30918c4d04330cde029bc56c23d290d`).
+Audio decoded only to count nonzero samples. No separate movie license assumed.
+No media redistributed.
 
 The [T-11 audit](theories/failed/overlap-audit.md) checked all 5,731 rows against
 [supplement 1](https://pmc-oa-opendata.s3.amazonaws.com/PMC13022504.1/41598_2025_27438_MOESM1_ESM.xlsx),
@@ -6321,6 +6329,17 @@ Publisher terms apply. No text, data or figures reused.
 **Joseph DelPreto, Alaa Maalouf, Maxime Lucas, Simone Poetto, Jacob Andreas, Antonio Torralba, Giovanni Petri, Shane Gero, Daniela Rus and David Gruber**, Project CETI. *Project CETI Sperm Whale Birth Videos with Segmentations and Annotations*, Harvard Dataverse, version 1.0, released 23 December 2025. [doi:10.7910/DVN/SWIHAN](https://doi.org/10.7910/DVN/SWIHAN). Drone footage of the same 8 July 2023 Dominica birth as [S05](#s05-birth-encounter). Dataset contact: David Gruber. [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
 
 T-64 plans to use the 17 `*_segmentations.hdf5` files (per-frame centroids, orientations with confidence, presence flags, and per-whale names, ID numbers and species) and `droneVideoFrames_timestamps_telemetry_cameraSettings.hdf5` (per-frame timestamps, drone GPS, altitude). No video. Every file download requires a Dataverse guestbook entry. So far only the public dataset metadata and file list have been read; **no data file has been downloaded or opened**. Under the no-derivatives terms we would publish only our own code and aggregate statistics, never frames, masks or per-frame derived tables. Renamed from S21 in the first draft of #64.
+
+## S3694E Birth Explorer
+
+**Project CETI**, [Whale Birth Explorer](https://www.projectceti.org/whalebirth),
+accessed 27 December 2026. Same 8 July 2023 event as [S05](#s05-birth-encounter).
+Credit the field team and [DelPreto, Maalouf and colleagues](#s64d-birth-drone-tracks)
+for the drone recordings and processing. The [T-64 coverage audit](experiments/birth-coverage/README.md)
+uses only 17 public filename keys, listed durations and displayed start minutes.
+SHA-256 of those three fields, separated by spaces and LF after each clip in
+page order, `845a4874148688a606ff8575d47db1b37e07956a2950793cd0b69972a6920db9`.
+No separate reuse terms assumed. No videos, tracks or lists republished.
 
 ## S64C Birth cooperation
 
