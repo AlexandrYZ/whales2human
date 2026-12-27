@@ -52,6 +52,7 @@ After review, no vote
   displaced, page and type coded in the first pass: 129 ahead, 104 behind, 2 equal
   displaced, new in the second pass: 9 ahead, 6 behind, 0 equal
   displaced, new in the third pass: 4 ahead, 1 behind, 0 equal
+  displaced: 4 more pages, all ahead, would lift the range above 50%
   displaced, four owners with most pages: 103 of 255
   unheard, folder current: 9 ahead, 6 behind, 2 equal of 17 on 11 owners: 58.8% (38.9 to 82.4) undecided
   unheard, folder failed: 46 ahead, 63 behind, 0 equal of 109 on 39 owners: 42.2% (34.0 to 53.3) no lean, target excluded
@@ -63,4 +64,5 @@ After review, no vote
   unheard, page and type coded in the first pass: 27 ahead, 48 behind, 1 equal
   unheard, new in the second pass: 18 ahead, 11 behind, 0 equal
   unheard, new in the third pass: 10 ahead, 10 behind, 1 equal
+  unheard: 45 more pages, all ahead, would lift the range above 50%
   unheard, four owners with most pages: 55 of 126

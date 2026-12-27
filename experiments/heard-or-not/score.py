@@ -166,6 +166,13 @@ def pairs(H, U):
               f"({100 * draws[int(TAIL * DRAWS)]:+.1f} to {100 * draws[int((1 - TAIL) * DRAWS) - 1]:+.1f})")
 
 
+def to_ahead(rows):
+    """How many more pages, all ahead and each from a new owner, would lift the whole range above 50%."""
+    for k in range(1, 100):
+        if interval(rows + [{"x": 1., "owner": f"new {i}"} for i in range(k)])[0] > .5:
+            return k
+
+
 def after_review(H, U):
     """Asked for in the review of 27 December 2026. No vote."""
     print("\nAfter review, no vote")
@@ -185,6 +192,7 @@ def after_review(H, U):
             part = [r for r in S if (0 if (r["page"], name) in order[0] else 1 if (r["page"], name) in order[1] else 2) == k]
             c = Counter(r["x"] for r in part)
             print(f"  {name}, {title}: {c[1.0]} ahead, {c[0.0]} behind, {c[.5]} equal")
+        print(f"  {name}: {to_ahead(S)} more pages, all ahead, would lift the range above 50%")
         top = {o for o, _ in Counter(r["owner"] for r in S).most_common(4)}
         print(f"  {name}, four owners with most pages: {sum(r['owner'] in top for r in S)} of {len(S)}")
 
