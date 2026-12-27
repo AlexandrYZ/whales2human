@@ -59,6 +59,28 @@ def rates(weights):
     ]
 
 
+def worst_coverage(budget):
+    totals = [Fraction(0), Fraction(0)]
+    for positives in range(N + 1):
+        maxima = [Fraction(0), Fraction(0)]
+        for s in range(positives + 1):
+            t = positives - s
+            for missing_negatives in range(N - positives + 1):
+                u = t + missing_negatives
+                a = min(u, budget)
+                cutoff = threshold(s, u, a)
+                distribution = samples(u, t, a)
+                for allowance in (0, 1):
+                    passage = sum(
+                        mass for x, mass in distribution
+                        if max(0, min(a, x + 1) - allowance) >= cutoff
+                    )
+                    maxima[allowance] = max(maxima[allowance], passage)
+        for allowance, maximum in enumerate(maxima):
+            totals[allowance] += comb(N, positives) * maximum
+    return [float(total / 2**N) for total in totals]
+
+
 if __name__ == "__main__":
     assert sum(comb(N, i) for i in range(K, N + 1)) * 40 <= 2**N
     assert sum(comb(N, i) for i in range(K - 1, N + 1)) * 40 > 2**N
@@ -73,3 +95,5 @@ if __name__ == "__main__":
         print("budget original corrected original+flip corrected+flip")
         for a, row in zip(BUDGETS, table):
             print(a, *(f"{x:.5f}" for x in row))
+    print("worst null coverage budget 10 original+flip corrected+flip",
+          *(f"{x:.5f}" for x in worst_coverage(10)))
