@@ -131,6 +131,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 Reviewed 2026-12-26 in [#3296](https://github.com/DenisSergeevitch/whales2human/pull/3296) by @eugeneasib. No discovery changed. [T-3296 · Does the short baseline fail even with a free compass direction?](theories/current/ble-spacing-profile.md) This is an effective horizontal projection. The physical separation remains unresolved. HEAR stays at 3/4.
 
+2026-12-26 · [#3426](https://github.com/DenisSergeevitch/whales2human/pull/3426) · @eugeneasib with OpenAI Codex · No discovery changed. The directions share a departure with earlier tests and depend on assumed heights and headings. Clock and elevation changes reversed the result. [T-3426 evidence](theories/current/ble-ship-parallax.md).
+
 2026-12-25 · @loglapa · [#2932](https://github.com/DenisSergeevitch/whales2human/pull/2932) · No discovery changed. T-2932 · [Slowing toward a partner](theories/failed/paired-coast.md) failed against persistence. No progress check changed.
 
 2026-12-26 · [#3327](https://github.com/DenisSergeevitch/whales2human/pull/3327) · No discovery changed. [Timing and pulse contrasts](theories/current/pulse-anchor.md) reject one proposed correction on five reused dates. The profile stress test concerns rank stability in one model, with no known identities. No change to progress.
@@ -140,6 +142,8 @@ Reviewed 2026-12-26 in [#3296](https://github.com/DenisSergeevitch/whales2human/
 2026-12-26 · @crimeacs · [#3199](https://github.com/DenisSergeevitch/whales2human/pull/3199) · No discovery changed and the progress bar is unchanged. The scores of each end behind [T-2848](theories/current/paired-pulse-delay.md) are public, and both counts replay from them.
 
 2026-12-26 · @weals-theater · [#3387](https://github.com/DenisSergeevitch/whales2human/pull/3387) · No discovery changed. [Unrepresented direct paths](theories/current/direct-coverage.md). The cost is conditional on fixed links and the propagation model. It gives no measured detection rate.
+
+2026-12-26 · [#3427](https://github.com/DenisSergeevitch/whales2human/pull/3427) · @eugeneasib with OpenAI Codex · No discovery changed. The primary comparison passed on a previously processed file of one departure. Effective timing and vertical assumptions still limit attribution. [T-3427 evidence](theories/current/ble-close-approach.md).
 
 2026-12-25 · @crimeacs · [#2848](https://github.com/DenisSergeevitch/whales2human/pull/2848) · No discovery changed and the progress bar is unchanged. [Head size and direction together](theories/current/head-and-direction.md): a rule for sperm whale click lines passed none of 487 lines of other animals on 21 days, and 1,718 of 4,379 sperm whale lines. Its locked test on closed days failed before that: whales found on 2 of 8 days, 4 needed. Exploratory, too few days to call it safe.
 
