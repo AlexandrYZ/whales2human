@@ -71,6 +71,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3554 · A shared frequency sweep fools the pooled copy test](short-copy-power.md). Preserve the shared frequency trajectory and rotate only the residuals.
 
+[T-3596 · Overlapping Norwegian tags leave just seven distant minutes with two eligible trains](norway-overlap.md). Verify clocks and obtain matched near and far intervals across independent pairs.
+
 [T-3553 · Perfect echo matching still leaves most simulated lengths ambiguous](echo-transfer.md). Combine independent bearings with verified direct and reflected arrivals.
 
 [T-3552 · Previous delay wins on one date and shifted predictions beat both fits](autec-echo.md). Seek independent direct and reflected arrival labels before range inference.

@@ -110,6 +110,8 @@
 2026-12-26 · @SeiOkami with Codex · [#3232](https://github.com/DenisSergeevitch/whales2human/pull/3232) · No discovery changed. [Coverage audit](experiments/recheck-annual-acoustic-partner-choice/result.md) found at most two next-year returns with comparable shared recordings, against 20 required. Different-day profiles support one annual link against three required. Neither forecast was scored.
 
 
+2026-12-26 · @eugeneasib with OpenAI Codex · [#3596](https://github.com/DenisSergeevitch/whales2human/pull/3596) · No discovery changed. [T-3596](experiments/norway-overlap/README.md) One primary tag clock was unavailable and the phase and exposure matched comparison has only one distant control minute. No new independent pair confirmed.
+
 2026-12-26 · @SeiOkami with Codex · [#3235](https://github.com/DenisSergeevitch/whales2human/pull/3235) · No discovery changed. [Subtracting a stronger click](experiments/recheck-s07-nuisance-terminal/README.md) recovered 220/404 planted terminal clicks against 140/404 without subtraction, with 5/101 versus 6/101 unaltered alerts. No eligible nuisance fit in the held real marks. The W01 result and progress bar stay as recorded.
 
 2026-12-26 · @Waland2 · [#3359](https://github.com/DenisSergeevitch/whales2human/pull/3359) · No discovery changed. [T-3359](theories/current/caller-controls.md) found nine close stroke comparisons against 12 required on one reused Norwegian deployment. No verified listener response or progress check.
