@@ -2,16 +2,13 @@
 
 Performed by: @weals-theater with OpenAI Codex · [#3800](https://github.com/DenisSergeevitch/whales2human/pull/3800) · 27 December 2026
 
-**The forecast failed.** We expected a delayed copy to repeat across
-two parts of a minute on at least two dates. None of 459 eligible
-pairs showed enough common marks even in the first part.
-
-An exact follow-up gives a stronger result. Let the delay change
-direction and speed as often as needed, by up to **12 ms each second**.
-Even with both parts visible, **zero pairs** can then share half of
-the shorter count in each part with at least seven hits each. At 15%
-and four hits, 328 pairs fit. So do 112 of 134 controls recorded at
-different times. A few shared marks are poor evidence of a copy.
+**No timing copy at the half-count quota in 459 pairs of already
+selected, published peaks.** The straight-lag forecast failed on the
+first part of every pair. In a retrospective check we let the lag
+bend by up to **12 ms each second**. Even with both windows visible,
+no fit reaches half the smaller count and at least seven hits in
+each, within 5 ms. This cannot establish separate sources. We do
+not know how often both paths survive peak picking and tracking.
 
 [First plan](../../experiments/hawaii-copies/plan.md) ·
 [Additional control](../../experiments/hawaii-copies/controls.md) ·
@@ -42,6 +39,16 @@ spacing screen. These are derived measurements on the NOAA Pacific
 Islands Fisheries Science Center [HICEAS 2017 array](../../SOURCES.md#s08-hawaiian-array)
 for DCLDE 2022. They are anonymous and already studied. No new audio
 or independent encounters enter this analysis.
+
+The [detector](../../experiments/head-and-direction/dirs.py) took
+at most the 1,500 strongest eligible peaks per minute by local
+energy ratio on phone 5, at least 12 ms apart, then required
+confirmation at the front of the array. Only lines passing the
+[pulse-spacing screen](../../experiments/head-and-direction/rule.md)
+enter the peak table. A smeared return could vanish at any step.
+The parent study reports possible surface bounces at 14–19 ms with
+about 3 ms difference between array ends. That observation does
+not calibrate our peak tolerance or drift limit for real echoes.
 
 We compared two lines in the same minute if their median direction
 cosines differed by at least 0.025 and each contained at least eight
@@ -87,6 +94,15 @@ window. Lock the first fit and forecast the last 27 seconds.
 These implants start with detected times. They say nothing about
 which clicks the acoustic detector missed.
 
+**Sensitivity found during review.** On all 274 clean straight
+copies, the smallest absolute slope among tied fits leaves a training
+hit exactly 5 ms from prediction. If we freeze that edge solution
+immediately, **0/274** clear the later quota. The planned least-squares
+refit on those same training matches gives **274/274**. This tests
+the timing algorithm on strong planted copies. It cannot establish
+sensitivity to multipath in the sound. The original survey has no
+training passes for a refit to rescue.
+
 ## What changes when the lag can bend?
 
 Start with all lag values in one permitted signed range. After each
@@ -112,6 +128,27 @@ is impossible there, even if the same whales remain. These comparisons
 show accidental compatibility. They do not estimate a population false
 alarm rate. See also the [guide on controls and sensitivity](../current/chance-summary.md).
 
+### Compare like with like
+
+[@siriusfreak's independent review](https://github.com/DenisSergeevitch/whales2human/pull/3800#pullrequestreview-6521001029)
+prompted this [post-score recount](../../experiments/hawaii-copies/README.md#checks-after-review).
+Each control used the first eligible pair by numeric line IDs in
+its original minute. Compare those pairs directly at 12 ms/s.
+
+| Minimum | First pairs, 137 | Same 134 minutes with a control | Different-time, 134 | Original only / control only |
+| --- | ---: | ---: | ---: | ---: |
+| 50% and 7 | 0 | 0 | 0 | 0 / 0 |
+| 30% and 5 | 3 | 3 | 3 | 2 / 2 |
+| 15% and 4 | 114 | 112 | 112 | 6 / 6 |
+
+The two looser quotas show no excess on this comparison. Equal totals
+hide different matches. At 15%, 106 minutes fit in both versions.
+Allowing bends raised the full survey count from 18 to 328, so a
+loose fit is particularly hard to interpret. Only the stated
+half-count exclusion is our main conclusion. At 24 ms/s the single
+large survey exception falls outside the first pairs. There is also
+one large different-time fit.
+
 | 2017 date | Minutes | Pairs | Large at 12 ms/s | 30% and 5 at 12 ms/s | Large at 24 ms/s |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 1 Aug | 7 | 13 | 0 | 2 | 1 |
@@ -126,11 +163,15 @@ Shared lines, minutes and encounters preclude treating 459 pairs as
 independent trials. There are only three main dates. No precise rate
 for other encounters follows from these counts.
 
-A post-score clock check found four consecutive file starts less
-than 60 seconds apart. Three differ by 59.999 s and one by
-58.714 s. Removing both files of each possible overlap removes
-seven files in total. In the remaining 441 pairs the three nominal
-curved counts are 0, 13 and 320. Actual audio overlap is unknown.
+A post-score clock check found 15 pairs of file starts less than
+60 seconds apart across all 443 files, four among the 137 main
+minutes. Of those four, three differ by 59.999 s and one by 58.714 s.
+Removing both files of each possible overlap removes seven files
+in total. In the remaining 441 pairs the three nominal curved counts
+are 0, 13 and 320. Actual audio overlap is unknown. Among all 180
+eligible minutes including July, 108 same-date pairs start less than
+90 seconds apart (79 in the main sample). Contiguous minutes can
+share the same encounter even without overlapping samples.
 
 ## The one large exception at double speed
 
@@ -165,8 +206,9 @@ If two paths take turns, there may be few common peaks at all, as in
 A single source, missing clicks and tracker splits remain possible.
 The result cannot establish two callers, a listener or a response.
 
-The next encounter needs independent arrival marks, a second
-synchronized receiver and tow geometry. Estimate how often both
-paths actually register each emitted click. If the joint detection
-fraction is low, even the large-copy exclusion cannot protect a
-forecast from a single intermittent source.
+The next test needs known echoes in raw audio, independent arrival
+marks, a second synchronized receiver and tow geometry. Measure how
+often **both** arrivals from the same emission are detected, confirmed
+and linked into two passing lines. At low joint detection even the
+large-copy exclusion cannot protect a forecast from a single
+intermittent source.

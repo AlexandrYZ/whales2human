@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 import csv
 from fractions import Fraction
 import gzip
+import hashlib
 from pathlib import Path
 import random
 import subprocess
@@ -11,6 +12,12 @@ import sys
 
 def survey():
     root = Path(__file__).resolve().parents[1] / "head-and-direction"
+    for name, digest in (
+        ("groups.csv.gz", "c9ebd0b4ce106396a4be7139221bd4157808939212054ee4925f482fbcee0bfb"),
+        ("whale_clicks.csv.gz", "a97aa999d5619a015a1c04a75a5b40d24bd2be7bd5a6a76bc86c15604986c8c3"),
+    ):
+        if hashlib.sha256((root/name).read_bytes()).hexdigest() != digest:
+            raise ValueError(f"Unexpected input: {name}")
     files = defaultdict(dict)
     with gzip.open(root/"whale_clicks.csv.gz", "rt") as src:
         for r in csv.DictReader(src):

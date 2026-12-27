@@ -57,6 +57,55 @@ Codex wrote the implementations and compared their outputs. These
 are computational checks on the same measurements and assumptions.
 No independent listener or human acoustic review.
 
+## Checks after review
+
+27 December 2026 · Added after [@siriusfreak's independent recount](https://github.com/DenisSergeevitch/whales2human/pull/3800#pullrequestreview-6521001029)
+of `159b57c`. The original files record the author's reported order
+of work. The local plans are not independent timestamp verification.
+The curved plan appeared alongside the straight results on these
+same pairs. All comparisons remain exploratory. No original plan,
+threshold or checked-in score has changed.
+
+**Exact conventions for replay.** Let n be the smaller mark count
+in the relevant window, before any alignment. The required counts
+are max(7, ⌈n/2⌉), max(5, ⌈3n/10⌉) and max(4, ⌈3n/20⌉). Count a
+residual of exactly 5,000 µs as a hit. For the straight training
+optimum break ties by |slope|, |intercept|, slope, intercept, all
+ascending. Refit the lag on those exact matches by least squares.
+For a fixed lag or zero variance of the matched A times set the slope
+to zero. Retain the refit only inside all bounds and with exactly
+the same training matches. Otherwise keep the edge solution. Use
+the frozen result for the second window.
+
+The date key is the first 13 characters of the filename (cruise,
+underscore, date). Read HHMMSS and milliseconds after the next
+underscore. Use start-to-start differences, ≥90 s for controls.
+Select the lexicographically first eligible **numeric** pair (i,j)
+with i < j in each minute for both targets and donors. Choose the
+donor by nearest full-minute B count then filename as in
+[controls.md](controls.md). Test donor collisions only against the
+retained A line. For implants compare against that A and earlier
+accepted synthetic B peaks. Ignore other lines and the B being
+replaced. Drop separations strictly below 12,000 µs.
+
+[review.py](review.py) and [curves.py](curves.py) execute the
+local [score.py](score.py) via `runpy`. Read it before running.
+[audit.py](audit.py) now checks both compressed input hashes too.
+With the same compiled programs as above, run
+
+```bash
+python3 -IB "$E/review.py" "$D/curved" "$D/envelope" "$D/solve"
+```
+
+Expect 15/392, 4/108 and 4/79 pairs of file starts within 60/90 s
+(strict inequalities) in all, eligible and non-July eligible files.
+Read columns at 12 then 24 ms/s, highest to lowest quota. Counts
+for first pairs are 0, 3, 114 and 0, 51, 124. On 134 common minutes
+the original gives 0, 3, 112 and 0, 49, 122. Replacing B gives
+0, 3, 112 and 1, 50, 119. Each clean implant family gives
+`137 137 0 137` (total, boundary hits in training counted once per
+pair, later passes without and with refitting).
+
 ## Why the bound is exact
 
 Denote an A time by x and a B time by y. For the [straight fit](solve.cpp)
