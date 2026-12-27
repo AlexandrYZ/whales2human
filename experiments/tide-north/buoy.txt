@@ -1,0 +1,2 @@
+buoy N01, the two recorders of the test, no vote: [1388, 931] tracks, off by 2023 +8, 2024 -19. Mean -5 degrees (-28 to +20), without the busiest weeks -4: THE SAME WAY AS THE CURRENT
+buoy N01, all three, no vote: [1471, 1388, 931] tracks, off by 2022 -19, 2023 +8, 2024 -19. Mean -10 degrees (-31 to +13), without the busiest weeks -7: THE SAME WAY AS THE CURRENT
