@@ -4628,7 +4628,13 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 [T-2215 · Optimal monotone abstention fell one hit short of 25% on the natural schedule](id-frontier.md)
 [T-1512 · When silence in a tag table means silence](covered/README.md)
 
-[T-1621 · Rest in step](asleep/README.md)
+[T-1621 · Rest in step](asleep/README.md) · [April photo clock and surface departures](rest-clock-april/README.md)
+
+With NumPy, SciPy and the [four pinned files](rest-clock-april/README.md#replay), expect three close departures on the full-day clock and one using conservative early anchors.
+
+```sh
+python3 -I -B experiments/rest-clock-april/audit.py INPUT_DIR
+```
 
 [T-1685 · Contrast or style between the calls of one clan](contrast/README.md)
 
