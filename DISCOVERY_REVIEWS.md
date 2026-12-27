@@ -1023,6 +1023,8 @@ Reviewed 2026-12-26 in [#3249](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-22 in [#1621](https://github.com/DenisSergeevitch/whales2human/pull/1621). No discovery changed and the progress bar is unchanged. [Rest in step](theories/current/asleep.md) is an exploratory finding on movement, with no call involved. The planned test on a third whale gave no answer.*
 
+2026-12-27 · @ormeilu · [#3701](https://github.com/DenisSergeevitch/whales2human/pull/3701) · No discovery changed. The [April timing audit](experiments/rest-clock-april/README.md) qualifies exploratory T-1621. No comparable solo starts or verified arrivals for a listener forecast. Progress unchanged.
+
 *Reviewed 2026-12-24 in [#2481](https://github.com/DenisSergeevitch/whales2human/pull/2481). No discovery changed and no progress check moves. A [sonar audit](experiments/sonar-audit/README.md) checked 113 commands of merged studies with and without the whales of sonar experiments. No verdict changes among those checked, 2 commands stay open.*
 
 *Reviewed 2026-12-22 in [#1685](https://github.com/DenisSergeevitch/whales2human/pull/1685), revised after a review by @RenatBogdanov: shuffle bands are no longer called intervals, the mixing of the shuffle is checked, and the claim is limited to these seven clans. No discovery changed and the progress bar is unchanged. [Calls of one clan](theories/current/contrast.md) resemble each other more than chance in the Pacific. Exploratory, one ocean.*
