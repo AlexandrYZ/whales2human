@@ -64930,14 +64930,15 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 
 ### Mid-water three-ear recovery (`FRAM F5-17`, `[NEW]`)
 
-[Plan](midwater-three-ears/plan.md) · [Results](midwater-three-ears/results.txt) · [Report](../theories/current/midwater-three-ears.md). Re-verifies split integrity, straight-ray `(r, z_w)` path closure (`<= 15 m`), exact McNemar p-values, and `Zone B` vs `Zone C` counts offline from `manifest.csv` and `test_windows.csv` (standard library only):
+[Plan](midwater-three-ears/plan.md) · [Wave 1 results](midwater-three-ears/results.txt) · [Wave 2 results](midwater-three-ears/results_wave2.txt) · [Report](../theories/current/midwater-three-ears.md). Re-verifies Wave 1 and Wave 2 split integrity, zero overlap, `>= 4.0 h` Wave 2 spacing, straight-ray `(r, z_w)` path closure (`<= 15 m`), window- and encounter-level exact McNemar p-values, LOMO minimums, and `Zone B` vs `Zone C` counts offline from CSV manifests (standard library only):
 
 ```sh
 python3 -I experiments/midwater-three-ears/recount.py
 ```
 
-Expect `Manifest files: 120 | Split check: PASS | Geometry check: 6/6 PASS` and `ALL CHECKS PASS`. To re-stream the 120 blind Test FLACs from public NOAA GCS (`numpy`, `scipy`, `ffmpeg` required):
+Expect `WAVE 1: Manifest files=120 | Split check: PASS | Geometry check: 6/6 PASS`, `WAVE 2: Manifest files=420 | Disjoint from W1: PASS (0 overlap) | Min gap: 6.01 h (>=4.0 h PASS) | Split check: PASS | Geometry check: 15/15 PASS`, and `ALL CHECKS PASS`. To re-stream the blind Test FLACs from public NOAA GCS (`numpy`, `scipy`, `ffmpeg` required):
 
 ```sh
 python3 experiments/midwater-three-ears/score.py
+python3 experiments/midwater-three-ears/score_wave2.py
 ```
