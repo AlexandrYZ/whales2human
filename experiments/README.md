@@ -468,6 +468,8 @@ Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal op
 
 [T-3332 · Can spacing supply a missing arrival time?](../theories/current/hidden-arrival.md) · [Replay](hidden-arrival/README.md). Two series back beats nearest pulse spacing in both directions. Timing alone cannot assign a caller.
 
+[T-3797 · Signed pitch at the third click](../theories/failed/pitch-clock.md) · [Replay and sources](pitch-clock/README.md) · [Plan](pitch-clock/plan.md). Compare a cycle fitted before a call to recent movement, then add gap order. Change training and testing selection separately. Move all sensor times while keeping cases fixed.
+
 [T-3036 · Calls off Dominica, labelled as diving or not](dive-call-labels/README.md). Python only: `python3 -I experiments/dive-call-labels/check.py` recomputes the 1,156 tag labels and should print [check.txt](dive-call-labels/check.txt).
 
 [T-2846 · Watkins cross-pair ordinary track audit](watkins-track-crosscheck/README.md) · [Report](../theories/failed/watkins-track-crosscheck.md) · Full-match and [four-click prefix-only](watkins-track-crosscheck/README.md#four-click-prefix-follow-up) engineering gates failed on both main tapes; replay needs six pinned derived gzip tables only.
@@ -2992,10 +2994,6 @@ run start, previous and current scores, outcome and errors.
 The post hoc check prints day, count, slow cases above and below
 baseline and right slope of loss. Expect 1/2, 9/12 and 5/8 above/below.
 
-
-## T-3797 · Signed pitch at the third click
-
-[Replay and sources](pitch-clock/README.md) · [Plan](pitch-clock/plan.md) · [Result](../theories/failed/pitch-clock.md). Compare a cycle fitted before a call to recent movement, then add gap order. Change training and testing selection separately. Move all sensor times while keeping cases fixed.
 
 ## Paired evenness
 
