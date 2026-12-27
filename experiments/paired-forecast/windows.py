@@ -57,7 +57,7 @@ def read_marks(source, links):
     return marks
 
 
-def prepare(source, directory, tools, labels):
+def prepare(source, directory, tools, labels, all_files=False):
     sys.path.insert(0, str(tools.resolve()))
     import s06
     data = read_marks(source, tools/'coda-pairs.csv')
@@ -78,7 +78,7 @@ def prepare(source, directory, tools, labels):
         else:
             assert day >= last
         last = day
-        if i in (7, 9, 16, 23, 26):
+        if not all_files and i in (7, 9, 16, 23, 26):
             inventory['unavailable'] += 1
             continue
         path = directory/name
@@ -93,6 +93,10 @@ def prepare(source, directory, tools, labels):
         ids = [tag for tag in data if tag[-4:] == key[-4:]]
         if len(ids) != 1 or not any(r == 1 for r, *_ in data[ids[0]]):
             inventory['no assigned B'] += 1
+            if all_files:
+                reason = ('no match' if not ids else
+                          'multiple matches' if len(ids) > 1 else 'matched but no B')
+                inventory[reason] += 1
             continue
         hi = min(hi, breaks.get(i, math.inf))
         plan[day].append((group, path, lo, hi, data[ids[0]]))

@@ -80,7 +80,7 @@ def log_ratio(n, d):
     return lo + e*L2, hi + e*U2
 
 
-def prove(theta, idx, day, flag):
+def prove(theta, idx, day, flag, all_files=False):
     counts = Counter(map(int, day))
     common = lcm(*map(int, counts.values()))
     groups = sorted(counts)
@@ -110,19 +110,27 @@ def prove(theta, idx, day, flag):
 
     # Subdivide r = multiplier/(1+multiplier) at dyadic rationals.
     # Use left values for off-diagonal cells and right for diagonal.
-    best = endpoint(1343, 1000)[0]
-    assert best*10_000_000 > 926*total
+    if not all_files:
+        best = endpoint(1343, 1000)[0]
+        assert best*10_000_000 > 926*total
     zero, one, inf = endpoint(0,1), endpoint(1,1), endpoint(1,0)
     leaves = [0, 0]
     worst = [-total, -total]
     omit = -total
+
+    class Witness(Exception):
+        pass
 
     def visit(left, right, level, a, b, side):
         nonlocal omit
         by = [x+y for x, y in zip(a[1][0], b[1][1])]
         upper = sum(by)
         without = upper-min(by)
-        if upper*10**6 < 93*total and without*10**6 < 560*(total-scale):
+        if all_files:
+            passed = upper * 1000 < total
+        else:
+            passed = upper*10**6 < 93*total and without*10**6 < 560*(total-scale)
+        if passed:
             leaves[side] += 1
             worst[side] = max(worst[side], upper)
             omit = max(omit, without)
@@ -131,18 +139,28 @@ def prove(theta, idx, day, flag):
             raise ArithmeticError('No certificate at this resolution')
         mid = left+right
         both = endpoint(mid, 2**(level+1)-mid)
+        if all_files and both[0]*1000 >= total:
+            raise Witness(f'gain >= 0.001 at factor {mid}/{2**(level+1)-mid}')
         visit(2*left, mid, level+1, a, both, side)
         visit(mid, 2*right, level+1, both, b, side)
 
-    visit(0, 1, 1, zero, one, 0)
-    visit(1, 2, 1, one, inf, 1)
+    try:
+        visit(0, 1, 1, zero, one, 0)
+        visit(1, 2, 1, one, inf, 1)
+    except Witness as event:
+        print(event)
+        return
     print('affected', len(points), 'groups', len(groups))
-    print('gain at factor 1343/1000 exceeds 0.0000926')
+    if all_files:
+        print('all-file replay, every common factor below 0.001')
+    else:
+        print('gain at factor 1343/1000 exceeds 0.0000926')
     for label, n, bound in zip(('up to 1', '1 and above'), leaves, worst):
         print(label, 'intervals', n, 'upper in billionths', -((-bound*10**9)//total))
     print('all omissions upper in billionths', -((-omit*10**9)//(total-scale)))
 
 
 if __name__ == '__main__':
-    vals, index, dates, triggers = collect(forecast.parse())
-    prove(vals, index, dates, triggers[0])
+    args = forecast.parse()
+    vals, index, dates, triggers = collect(args)
+    prove(vals, index, dates, triggers[0], args.all_files)

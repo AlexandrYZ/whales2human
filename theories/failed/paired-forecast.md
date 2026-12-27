@@ -41,6 +41,12 @@ The [source and date audit](../../experiments/paired-forecast/README.md#which-re
 left 4,852 decisions on 12 groups of reused dates. Each group had
 equal weight. A positive gain means less log loss per decision.
 
+The [complete replay](../../experiments/paired-forecast/README.md#what-changed-with-all-27-files)
+verified all 27 movement files after the first 22. Of the five
+additions, four had no matching deployment in the sound table under
+the study rule. The fifth had no sound assigned to the wearer.
+The same views entered every fit and the scores were unchanged.
+
 | Change to the reference | Gain in nats |
 |---|---:|
 | Double the odds ratio after the recent start | −0.000072 |

@@ -34,7 +34,7 @@ def reconstruct(args):
         if prev is None or prev[0] != key[0] or key[1]-prev[1] > 1:
             day += 1
         prev = key
-        if pos in (7, 9, 16, 23, 26) or key in seen:
+        if (not args.all_files and pos in (7, 9, 16, 23, 26)) or key in seen:
             continue
         subset = [r for r in rows if r['Tag'].endswith(tag[-4:])]
         first = [set(), set()]
@@ -187,7 +187,7 @@ def prefix_checks():
 
 def main(args):
     prefix_checks()
-    plan, _ = forecast.prepare(args.source, args.directory, args.tools, args.labels)
+    plan, _ = forecast.prepare(args.source, args.directory, args.tools, args.labels, args.all_files)
     sample = forecast.build(plan)[0][0]
     expected = [(v.day, v.second, v.category, v.moved, bool(v.features[0])) for v in sample]
     other = reconstruct(args)

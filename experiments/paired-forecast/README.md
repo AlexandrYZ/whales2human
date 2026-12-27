@@ -6,6 +6,7 @@
 [Primary plan](plan.md) · [Post-result question](envelope-plan.md)
 · [Forecasts](forecast.txt) · [Recount](check.txt)
 · [Numerical bounds](envelope.txt) · [Integer bounds](certificate.txt)
+· [All 27 files](full-plan.md)
 
 ## Which recordings entered?
 
@@ -19,7 +20,8 @@
   CC BY 4.0. The calculation uses derivatives of motion and prior
   depths on the same tag clock. It verifies all 22 selected files
   against the [input manifest](../behaviour-labels/inputs.sha256).
-  Five files unavailable locally were excluded before scoring.
+  Five files unavailable locally were excluded before the first score.
+  A [second run](#what-changed-with-all-27-files) checks all 27.
   The [deployment table](../behaviour-labels/deployments.csv) from
   T-1632 bounds attachment. The [S06 reader](../../tools/s06.md)
   repairs pressure faults and clips the record at detachment.
@@ -90,6 +92,43 @@ same predictor matrix with a Newton fit on unscaled covariates and
 bisection on the cell probability. Every outcome and cue matched.
 The largest difference between group scores was below 0.0000001.
 This is a computational check on the same encounters.
+
+## What changed with all 27 files?
+
+After obtaining the five outstanding files, we ran the [full
+plan](full-plan.md). The 27 distinct input hashes all matched.
+Four of the five added files have no S19A counterpart under the
+deployment key used here. The fifth has a match but no S19A row
+assigned to the wearer. This checks the availability of the labels.
+It says nothing about whether that wearer made a sound.
+
+The complete ordered list of eligible views was identical. Both
+first and last selections lost zero and gained zero views. The
+[refits and all sensitivities](forecast-full.txt) reproduced every
+score above. The [independent recount](check-full.txt) matched all
+4,852 decisions and the Newton score agreed within 0.0000001 per
+group. No new encounter entered the forecast.
+
+```sh
+python3 -IB experiments/paired-forecast/forecast.py "$S19A" "$S06" --all-files
+python3 -IB experiments/paired-forecast/check.py "$S19A" "$S06" --all-files
+python3 -IB experiments/paired-forecast/envelope.py "$S19A" "$S06" --all-files
+python3 -IB experiments/paired-forecast/certificate.py "$S19A" "$S06" --all-files
+```
+
+The [recomputed grid](envelope-full.txt) gave +0.000092609 at
+1.34313 and a numerical upper estimate of +0.000093085 including
+interpolation error. The twelve omission maxima on the grid ranged
+from +0.000079576 to +0.000553956. The largest corresponding upper
+estimate was +0.000554398.
+
+The [separate integer check](certificate-full.txt) stopped as soon
+as it proved the full mean below +0.001. Its 12 intervals gave an
+upper limit of +0.000968521, rounded up. On this coarse subdivision
+the bound for omissions was +0.001908772, too loose to certify
+omissions below the target by itself. The tighter original proof
+below still applies because the ordered inputs to every fit were
+identical. The original commands and four saved outputs are unchanged.
 
 ## How the bound works
 

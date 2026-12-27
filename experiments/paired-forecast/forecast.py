@@ -95,7 +95,16 @@ def summary(label, data, older=False, details=False):
 
 def run(args):
     fixture()
-    plan, inventory = prepare(args.source, args.directory, args.tools, args.labels)
+    plan, inventory = prepare(args.source, args.directory, args.tools, args.labels, args.all_files)
+    if args.all_files:
+        original, _ = prepare(args.source, args.directory, args.tools, args.labels)
+        assert inventory['verified'] == 27 and not inventory['unavailable']
+        print('all ordered eligible views identical', original == plan)
+        for i, label in ((0, 'first'), (-1, 'last')):
+            earlier = {v[i][1] for v in original}
+            later = {v[i][1] for v in plan}
+            print('change of view', label, 'dropped', len(earlier-later),
+                  'new', len(later-earlier))
     print('views', dict(inventory), 'selected dates', len(plan))
     sets, checks = build(plan, shifts=(0, -200_000, 200_000))
     main = sets[0]
@@ -120,6 +129,8 @@ def parse():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source', type=Path)
     parser.add_argument('directory', type=Path)
+    parser.add_argument('--all-files', action='store_true',
+                        help='Run the extension with all 27 S06 versions checked')
     parser.add_argument('--tools', type=Path, default=HERE.parents[1]/'tools')
     parser.add_argument('--labels', type=Path, default=HERE.parent/'behaviour-labels')
     return parser.parse_args()

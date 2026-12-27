@@ -12,7 +12,7 @@ from joint import cells, fit_fold
 
 
 def collect(args):
-    plan, _ = forecast.prepare(args.source, args.directory, args.tools, args.labels)
+    plan, _ = forecast.prepare(args.source, args.directory, args.tools, args.labels, args.all_files)
     sample = forecast.build(plan)[0][0]
     x = np.array([v.features for v in sample])
     y = np.array([v.category for v in sample])
