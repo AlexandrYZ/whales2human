@@ -138,3 +138,22 @@ six flanks. Round the union out and pad by 2 s. Apply +4986 s for a,
 more on both ends for a and c as in [the clock study](../third-coda/paths-plan.md).
 Report provisional coverage. These are search windows, not synchronized
 recordings. No contact with authors. Recount key results independently.
+
+## 27 December · Implementation details before scoring
+
+For the waveform scan use float64 sample values, median including
+zeros and strictly positive peaks. A mark counts once if its nearest
+peak is close enough. The 15 windows never overlap. Take the best
+total allowing any distribution across rows, and separately the
+best total requiring four per row. Count a file once if either
+channel passes. For equal scores retain the earliest translation
+among zero and left ends of the feasible peak windows, then the
+lower file and channel. Use the same per-mark nearest test on the
+mapped crop controls, counting any shifted marks beyond the end
+as missed. For injection use sample indices rounded half even,
+exclude the right cut, first sort the five-mark donors by file,
+and take the best passing score in either channel within ±1 ms
+of the planted time. Test background only on identical files.
+[S58B](../../SOURCES.md#s58b-spectral-labels) independently supplies
+the first and last audio indices of 5269 in its coarticulation CSV
+(lines 812–813). Check those timestamps relative to tag-on too.
