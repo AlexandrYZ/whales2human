@@ -264,18 +264,18 @@ def threshold(dates):
 LAGS = [0, -170, 170, -1, 1, -2, 2, -5, 5, -10, 10, -20, 20, -50, 50]
 
 
-def matched(cases):
+def matched(cases, lines=False):
     by_size = defaultdict(list)
     for line, t in cases:
         by_size[len(t)].append((t[-1] - t[0], line, t))
     for group in by_size.values():
         group.sort()
         while group:
-            d, _, a = group.pop(0)
-            for i, (e, _, b) in enumerate(group):
+            d, first, a = group.pop(0)
+            for i, (e, second, b) in enumerate(group):
                 if e <= d * D("1.10") and abs(a[0] - b[0]) >= 5:
                     group.pop(i)
-                    yield a, b
+                    yield (first, second) if lines else (a, b)
                     break
 
 
@@ -327,7 +327,29 @@ def diagnostic(cases, sensors, pulse):
             np.asarray(distances), np.asarray(thresholds))
 
 
-def exchanges(dates):
+def review(dates, selected, rows, role, distances):
+    """Post-review description of the original pairs, each counted once."""
+    counts = Counter()
+    different = Counter()
+    for r in dates:
+        if r["tag"] not in selected:
+            continue
+        for i, j in matched(r["cases"][role], lines=True):
+            guy, tree = (rows[i][k] == rows[j][k] for k in
+                         ("guy_coda_type", "decision_tree_coda_type"))
+            counts[guy, tree] += 1
+            if not guy:
+                different[r["tag"]] += 1
+    shifts = distances[:, 2].reshape(-1, 2)
+    assert len(shifts) == sum(counts.values())
+    print("type review: pairs, same guy, same tree, both differ, both shifts >=100 ms",
+          len(shifts), counts[True, True] + counts[True, False],
+          counts[True, True] + counts[False, True], counts[False, False],
+          (shifts >= 100).all(axis=1).sum())
+    print("different guy by tag", dict(different))
+
+
+def exchanges(dates, rows):
     print("diagnostic lags in samples", LAGS)
     for role in (0, 1):
         print("Focal", role)
@@ -349,6 +371,7 @@ def exchanges(dates):
             for g in sorted({x[0] for x in selected.values()}):
                 print("drop", g, stats(g))
             d = np.vstack([x[3] for x in selected.values()])
+            review(dates, selected, rows, role, d)
             print("zero displacements", (d == 0).sum(axis=0))
             print("quartiles (ms)", np.percentile(d, [25, 50, 75], axis=0))
             for j in range(3):
@@ -421,7 +444,7 @@ def panel(folder, tag, wear, clicks, rows, bad):
           "shared", shared, "fixed", fixed)
     return dict(tag=tag, counts=counts, means=means, thresholds=limits, rates=rates,
                 neighbours=neighbours, shared=shared, fixed=fixed,
-                diagnostic={k: diagnostic(v, sensors, pulse) for k, v in cases.items()})
+                cases=cases, diagnostic={k: diagnostic(v, sensors, pulse) for k, v in cases.items()})
 
 
 def summary(dates):
@@ -470,7 +493,7 @@ def main(folder):
         print(field, "max", np.max(omissions, axis=0))
     print("omit 106 061 090", summary([r for r in dates if r["tag"][-4:-1]
                                       not in ("106", "061", "090")]))
-    exchanges(dates)
+    exchanges(dates, rows)
 
 
 if __name__ == "__main__":

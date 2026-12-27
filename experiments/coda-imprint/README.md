@@ -199,3 +199,21 @@ ms. Rates for planted orders give dates equal weight, α=0 always 50%.
 | 1 own vs reverse | 27.50 / 151.25 / 301.35 | 54.60 | 57.82 | 62.84 | 71.27 | 2.82 |
 | 1 substitute vs reverse | 27.58 / 152.42 / 301.84 | 53.89 | 58.89 | 62.98 | 71.11 | 2.86 |
 | 1 own vs substitute | 5.06 / 8.84 / 13.37 | 51.92 | 52.97 | 55.10 | 59.48 | 8.16 |
+
+## Type overlap
+
+Following [@crimeacs's review](https://github.com/DenisSergeevitch/whales2human/pull/4003#issuecomment-8123238539),
+rerun the second [replay command](#replay) and find `type review` for
+each role. Count each retained pair once. Compare the two original
+S19A rows within each field before stretching either call. The last
+column requires mean absolute interior displacement of at least one
+sample in **each** direction of exchange.
+
+| Focal | Pairs | Same `guy_coda_type` | Same `decision_tree_coda_type` | Different under both | Both ≥100 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0 | 387 | 371 | 370 | 10 | 8 |
+| 1 | 183 | 180 | 179 | 1 | 1 |
+
+Of the 16 Focal 0 pairs differing in the first field, 15 came from
+061b and one from 078a. These are descriptive counts after scoring.
+Neither type field was used in pairing or scoring.

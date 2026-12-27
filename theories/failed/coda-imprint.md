@@ -5,12 +5,13 @@ T-4003 · [#4003](https://github.com/DenisSergeevitch/whales2human/pull/4003)
 · [Plan](../../experiments/coda-imprint/plan.md) ·
 [Replay, credits and proof](../../experiments/coda-imprint/README.md)
 
-**A convincing comparison with a time shift can survive a wrong
-rhythm.** On 387 pairs of short calls credited to other whales, a tag
+**Most substitutes came from another call of the same type.** Of
+387 pairs of short calls credited to other whales, **371 (95.9%)**
+share the same S19A `guy_coda_type`. Across all 387 pairs, a tag
 favoured the actual intervals over their reversal **57.94%** of the
-time. Replace those intervals with another call's rhythm, keeping the
-two outer clicks fixed. The tag still favoured that rhythm over its
-reversal **59.09%** of the time. Asked to choose directly between the
+time. Replace the interior clicks with those from the paired call,
+keeping the two outer clicks fixed. The tag still favoured that rhythm
+over its reversal **59.09%** of the time. Asked to choose between the
 two, it picked the real one **47.87%** of the time. This was a follow-up
 to an unexpected result, on the same observations.
 
@@ -97,7 +98,14 @@ copy reached only 52.32% at its fitted strength. Two rhythms can be
 genuinely different yet too close for this reader. The result leaves
 the cause of the coarse preference open.
 
-For future order claims, **try another rhythm as well as another time**.
+[@crimeacs pointed out the type overlap](https://github.com/DenisSergeevitch/whales2human/pull/4003#issuecomment-8123238539).
+We [checked both catalogue fields](../../experiments/coda-imprint/README.md#type-overlap).
+Only **10 of 387** pairs differ under both classifications. A reader
+sensitive to coda type could favour both versions over their reversals.
+The exchange tests the exact timing of one call and leaves sensitivity
+to type unresolved.
+
+For future claims about type, **pair calls of different types**.
 Set the smallest displacement worth distinguishing first. Plant
 signals of measured strength and timing uncertainty on realistic
 backgrounds at that displacement. If they are recoverable, test
