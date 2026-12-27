@@ -63097,3 +63097,19 @@ Not checked: dataset_stats total_rows, excluded and duplicates; the parameters b
 
 The second line repeats the controls added after scoring, in a few minutes, and changes nothing in `controls.json`. A new `results.json` can differ from ours in the last digits, by less than 1e-13, with another version of Python. So compare it with `check.py` and not byte by byte.
 
+## T-3577 · Bout length and coda duration
+
+[Result](../theories/failed/bout-menzerath-compression.md) · [Frozen plan](bout-menzerath-compression/plan.md) · [Pinned input SHA-256s](bout-menzerath-compression/inputs.sha256)
+
+Place pinned `S19A`, `S01`, `S782M`, and `S03` CSVs in an external directory `$D` outside git (all four SHA-256 digests are verified automatically at runtime). Python 3.11+ standard library only (`score.py` and independent `check.py` share zero imports):
+
+```sh
+python3 -I experiments/bout-menzerath-compression/score.py --data-dir "$D"
+python3 -I experiments/bout-menzerath-compression/check.py --data-dir "$D"
+python3 -I experiments/bout-menzerath-compression/render_reports.py
+```
+
+The first two take about a minute of computing each. The third writes the result page from `results.json`.
+
+Expect `verdict=HETEROGENEOUS_OR_NULL` (`S19A` focal `T_bout = 10 s` `beta_pooled = -0.046220 [-0.056218, -0.037147]`, `p = 0.0262`, `T_bout = 20 s` `-0.021378` `p = 0.3017`; `S782M` coarse file-count proxy `-0.004919 [-0.020848, +0.006580]`, `p = 0.5601`; `S03` structurally ineligible) and `PASS` from `check.py`, which recounts every value in `results.json`. The planned Dominica conditions are met (`s19a_neg_clear` true) and the Mediterranean ones are not (`s782m_neg_clear` false).
+
