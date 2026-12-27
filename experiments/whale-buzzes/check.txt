@@ -1,6 +1,6 @@
 2222 rows in 801 recordings of 22 recorders, 2018-11-07 to 2024-08-27
 A buzz for both readers: 824 rows, 807 sounds, 108 dates, 16 recorders. Firm: 361. With a whale 746, with its distance and depth 539, by its number in ../whale-minutes 647
-The other 1398 rows: none for both 405, perhaps for one or both 992, a buzz for one and none for the other 1. The same sound as one of the 807, in the beam of another whale: 24
+The other 1398 rows: none for both 405, perhaps for one or both 992, a buzz for one and none for the other 1. The same sound as one of the 807, in another beam: 24
 Place: rows, a buzz for both, firm, dates with one for both
    Blake Escarpment: 1611, 625, 272, 53
    Gulf of Maine: Jordan Basin: 278, 106, 43, 19
