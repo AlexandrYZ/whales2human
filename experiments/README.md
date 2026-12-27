@@ -99,6 +99,35 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 
 [T02 · Does a whale change a coda while making it?](../theories/current/coda-in-progress.md) · [Methods](coda-in-progress/README.md) · [First plan](coda-in-progress/plan.md) · [Screen future opportunities](coda-in-progress/opportunity-plan.md). The comparison of 102 pending gaps matched at the same age gives −0.52 ms.
 
+## Paired panel
+
+[T-3488 results](../theories/failed/paired-panel.md) · [Frozen plan](paired-panel-plan.md) · [Archive screen](paired-panel-archive.md)
+
+Use the [paired swing download](#paired-swing) with the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external directory D. Seven hashes checked. Python 3.13.18,
+NumPy 2.5.5 and SciPy 1.18.1. No manual matching.
+
+```sh
+python3 -I experiments/test_paired_panel.py
+python3 -I experiments/paired_panel.py "$D" > "$D/panel.txt"
+python3 - "$D/panel.txt" <<'PY'
+import json, sys
+from collections import Counter
+rows = [json.loads(line[8:]) for line in open(sys.argv[1]) if line.startswith('summary ')]
+for r in rows:
+    print(r['cycle'], r['flag'], r['path'], round(1000*r['gain'], 3), r['rotation'], r['verdict'])
+print(Counter(r['verdict'] for r in rows))
+PY
+```
+
+Expect six tests, 18 retire and two inconclusive (15 and 20).
+Cycle 20 gives 1.716 mm and .777. Each case line records B line
+as id, A line as A, relative targets and errors in plan order.
+Summary gains include the seven reruns and individual omissions.
+
+
+
 [T-3376 · Energy bin alignment](../theories/current/bin-origin.md#replay) · [Plan](bin-origin/plan.md) · [Results](bin-origin/results.txt). Run `python3 -I experiments/bin-origin/report.py` with NumPy. Expect 222 versus zero changed placements and +11.1062 points.
 ## Fifth-click ending from four-gap share order
 

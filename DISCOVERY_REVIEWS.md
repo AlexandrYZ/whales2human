@@ -1,5 +1,7 @@
 # Discovery review history
 
+2026-12-26 · @loglapa · [#3488](https://github.com/DenisSergeevitch/whales2human/pull/3488) · No discovery changed. T-3488 · [Four cues and five movement paths](theories/failed/paired-panel.md) produced no candidate across 20 forecasts. No progress check changed. Corrected the exclusion counts after review. One timing mismatch and 41 overlaps left the same 81 cases.
+
 2026-12-26 · @AlexandrYZ · [#3374](https://github.com/DenisSergeevitch/whales2human/pull/3374) · No discovery changed. [T-3374](theories/failed/monterey-ping.md) found one click mark at 596 scheduled pulses in largely quiet recordings. This detector check leaves the busy-minute question open.
 
 2026-12-26 · @wargoblin · [#3326](https://github.com/DenisSergeevitch/whales2human/pull/3326) · No discovery changed. [T-3326 · A gap when two clicks arrive together](theories/current/ble-missing-middle.md) found 22 vs 6 gaps in 24 comparisons, below the planned 30. A [four-channel check](experiments/ble-missing-middle/mixtures.md) flagged most controlled overlaps on two test deployments. It needs a midpoint and two pairs of flanking clicks and can accept a wrong template. [The field replay](experiments/ble-missing-middle/echoes.md) rejects two stable paths in 42/43 remeasured two-track examples vs 0/43 candidate echoes at both stations. [One doublet](experiments/ble-missing-middle/isolated.md) changes interpretation with the peak search. The waveform score failed. No independent path or listener evidence. No progress change.
