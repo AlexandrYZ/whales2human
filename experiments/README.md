@@ -58487,4 +58487,4 @@ python -I -X utf8 experiments/recheck-blue-whale-audit-state/score.py INPUT_DIR 
 python -I -X utf8 experiments/recheck-blue-whale-audit-state/check.py INPUT_DIR PRIVATE_CASES_PATH
 ```
 
-Expect 0 matched acoustic pairs from 6 Call and 2 Interesting anchors. The 322 movement-only pairs have 13 ascent and 14 level sustained exits. The independent reconstruction checks 35,296 scalar case fields. No manual scoring.
+In the primary TDR14 output, `audit_supply` lists remaining counts by code from 1,973 Call, 29 Interesting and 42 Possible Call marks through 6, 2 and 0 eligible anchors. None shares a phase with an eligible anchor of the comparison code. Expect 0 covered acoustic pairs against the frozen minimum of 8. The 322 movement-only pairs have 13 ascent and 14 level sustained exits. The independent reconstruction checks 35,296 scalar case fields. No manual scoring.

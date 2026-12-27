@@ -248,6 +248,62 @@ def table(groups):
     return {key: dict(Counter(row["outcome"] for row in rows)) for key, rows in groups.items()}
 
 
+def audit_supply(raw, audit, rejected, matches):
+    """Count remaining rows after each frozen screen without changing cases."""
+    raw_counts = Counter(int(code) for _, code in raw if code in CODES)
+    misses = Counter((str(code), reason) for _, code, reason in rejected)
+    remaining = {code: raw_counts[int(code)] for code in audit}
+    stages = {"raw_marks": remaining}
+    screens = {
+        "finite_clock": ("clock",),
+        "distinct_time_code": (),
+        "unambiguous_code_at_time": ("code_tie",),
+        "usable_depth_history": ("history",),
+        "eligible_dive": ("dive",),
+        "unambiguous_lunge_order": ("lunge_tie",),
+        "recent_prior_lunge": ("lunge_history",),
+        "first_eligible_mark_per_dive": ("later_mark",),
+    }
+    for stage, reasons in screens.items():
+        if stage == "distinct_time_code":
+            remaining = {
+                code: len(rows) + sum(
+                    n for (c, reason), n in misses.items()
+                    if c == code and reason != "clock"
+                )
+                for code, rows in audit.items()
+            }
+        else:
+            remaining = {code: n - sum(misses[code, r] for r in reasons)
+                         for code, n in remaining.items()}
+        stages[stage] = remaining
+
+    stages["covered_anchors"] = {
+        code: sum(row["outcome"] in "123" for row in rows)
+        for code, rows in audit.items()
+    }
+    left, right = audit["2"], audit["1"]
+    left_phases = Counter(row["phase"] for row in left)
+    right_phases = Counter(row["phase"] for row in right)
+    shared_phases = left_phases.keys() & right_phases.keys()
+    stages["matching"] = {
+        "one_to_one_capacity_before_exclusions": min(raw_counts[2], raw_counts[1]),
+        "candidate_pairings_before_phase_screen": len(left) * len(right),
+        "candidate_pairings_after_phase_screen": sum(
+            left_phases[phase] * right_phases[phase] for phase in shared_phases
+        ),
+        "anchors_with_same_phase_partner": {
+            "2": sum(left_phases[phase] for phase in shared_phases),
+            "1": sum(right_phases[phase] for phase in shared_phases),
+        },
+        "matched_pairs": matches["pairs"],
+        "fully_covered_pairs": matches["complete"],
+        "required_covered_pairs": 8,
+        "meets_coverage_minimum": matches["complete"] >= 8,
+    }
+    return stages
+
+
 def day(row):
     return date(1970, 1, 1) + timedelta(days=int(row["t"] // DAY))
 
@@ -303,8 +359,10 @@ def run(folder, **options):
             pairs = match(audit["2"], audit["1"], phase=True)
             audit = {code: record(data, rows) for code, rows in audit.items()}
             cases[name].update(audit=audit, audit_pairs=pairs, rejected=rejected)
+            audit_paired = paired(pairs, audit["2"], audit["1"])
             summary[name].update(
-                audit=table(audit), audit_paired=paired(pairs, audit["2"], audit["1"]),
+                audit=table(audit), audit_paired=audit_paired,
+                audit_supply=audit_supply(data.audits, audit, rejected, audit_paired),
                 audit_days=by_day(audit),
                 audit_phases={code: dict(Counter(row["phase"] for row in rows))
                               for code, rows in audit.items()},
