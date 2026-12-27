@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[Long-window (`<= 300 s`) `< 3.74 ms` dual-path IPI on deep Pacific HARPs](long-window-maternal-ipi.md) · @rskvazh · PR pending (follow-up to `T04` / [#4172](https://github.com/DenisSergeevitch/whales2human/pull/4172) and [T-3412](https://github.com/DenisSergeevitch/whales2human/pull/3412)). Blind screen of 4,471 unused `SPIPAN200` files (127 full files, 66 untruncated tracks, 0 errors, `0/60` quiet noise) remained `UNDERPOWERED` (`n_direct_cohort = 3`, `n_e_clear = 2`, `1/2` 4-half matched, `1/2` disagreed counterexample, `0` seabed shifts; `0/3` 4-half matches excluded PR [#3794](https://github.com/DenisSergeevitch/whales2human/pull/3794) moving-bottom bounce at `h = 10 m`). Test `< 3.74 ms` IPI on multi-hydrophone/tagged recordings or steep-angle / tall-mooring (`h >= 20 m`) encounters.
+
 [T-3806 · Which marked hunting direction changes after a slow-click bout?](slow-angular-paired-response.md) · @hey-dmitri · [#3806](https://github.com/DenisSergeevitch/whales2human/pull/3806) · Eight matched pairs on seven weeks; five tests inconclusive. The later clear-bout design has at most 16 prefix-compatible recordings. Seek fresh verified receivers.
 
 [T-651 · Which call finishes first after a slowdown?](bend-order.md) All five changed predictions got worse. Only three dates contributed changes and two-click stops are absent from the catalogue.
