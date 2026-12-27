@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+**T-3861 · Range at the first mark** · @eugeneasib · [#3861](https://github.com/DenisSergeevitch/whales2human/pull/3861) · All 273 starts in 7/7 bins retained the floor at 6 m/s relative speed, 1 s timing uncertainty and zero range error. Allowing 0.5 km range error left 236/273. [Report and replay](click-range/README.md) · [Plan](click-range/plan.md) · [Output](click-range/result.txt).
+
 
 **T-3421 · Multi-site pilot-whale silence and spatial placebo (`S2760C`)** (`@kirill-developer`, [#3421](https://github.com/DenisSergeevitch/whales2human/pull/3421)) · [Result](../theories/failed/s2760c-multisite-pilot-silence.md) · [Frozen plan](s2760c-multisite-pilot-silence/plan.md) · [Checksums](s2760c-multisite-pilot-silence/inputs.sha256) · [Recount](s2760c-multisite-pilot-silence/results/recount.txt) · [Chart](s2760c-multisite-pilot-silence/pilot-silence-result.png). Instant offline recount & chart (`~3.6 MB` exported tables, zero downloads):
 
