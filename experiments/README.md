@@ -1529,6 +1529,8 @@ Expect `P1 max_dive_z | tags=77 dives=743 | adj_tag=+0.2496 (62/77) p_tag=0.0001
 
 [T-2848](../theories/current/head-and-direction.md). `python3 -I experiments/head-and-direction/check.py`, Python alone, no input, about a second. It recounts the tables from the measured groups, and the failed locked test from `closed_groups.csv.gz`. Expect `other animals ... could pass  487, pass    0` and the lines of [check.txt](head-and-direction/check.txt). `dirs.py`, `score.py`, `read.py`, `run2.py` and `read2.py` are the programs that read the sound. They expect our own folders and are here to be read. [Rule](head-and-direction/rule.md), [plan](head-and-direction/plan.md). [SHA-256 of 18 recordings of other animals](head-and-direction/recheck-sha256.csv), all near misses among them, for a check from the sound.
 
+[T-3800 · Drifting copies](hawaii-copies/README.md) · [First plan](hawaii-copies/plan.md) · [Result](../theories/failed/hawaii-copies.md). Fit one delay before a withheld window and bound all paths with a speed limit on the same marks.
+
 `python3 -I experiments/head-and-direction/per_end.py`, Python alone, no input, about ten seconds. It counts both readings of the two-end rule from `per_end.csv.gz`, the scores of each end ([page](../theories/current/paired-pulse-delay.md)). Expect `common centre  1718 | pairwise  1618` for sperm whales in the larger run and `30` and `29` in the closed one.
 
 [T-2856 · Two high-pass cutoffs on the Mauritius array](optical-times/README.md) · [Arrival measurements](optical-times/audit.txt) · [Any-range check](optical-times/range.txt) · [Which part sets the direction?](optical-times/direction.md).
@@ -6057,6 +6059,8 @@ python3 -I -B experiments/rest-clock-april/audit.py INPUT_DIR PATH_TO_CLALL_TXT
 [T-2698 · The sound of 16 endings that W01 forecasts](ending-sound/README.md)
 
 [T-3287 · How hunting buzzes end in the sound of the sea floor](buzz-ends-in-sound/README.md)
+
+[T-3801 · How 17 tagged whales end a hunting buzz](buzz-ends-on-tags/README.md)
 
 [T-1829 · The beat of resting whales after they turn head up](heart-turn/README.md)
 
