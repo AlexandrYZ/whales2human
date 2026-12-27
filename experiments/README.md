@@ -137,6 +137,9 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 
 [T-3278 | One clock for three shared trains](train-clock/README.md#replay)
 
+
+[T-2821 split audit](descent-splits/README.md) compares exact merge sets against the descent criterion.
+
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
@@ -918,6 +921,8 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 [T-3207 · Adjacent gaps across paired coda views](../theories/current/interior-gap-covariance.md#replay-and-evidence-limits) · [Frozen plan](recheck-interior-gap-covariance/plan.md). Two replays reconstruct 243 links and compare the negative difference covariance against within-section rotations.
 
 [T-3447 · Middle-click order on two tags](../theories/current/middle-click-order.md) · [Frozen plan](middle-click-order/plan.md) · [Replay and credits](middle-click-order/README.md). With pinned S01, expect 246 linked codas, 68/68 agreements versus 36/68 for linear pace and one opposite order among 206 unused comparisons.
+
+[T-3651 · Call order and missing copies](../theories/current/coda-sequence-links.md) · [Plan](coda-sequence-links/plan.md) · [Four-mark plan](coda-sequence-links/four-marks-plan.md) · [Replay and deletion bounds](coda-sequence-links/README.md). Standard library, S01 dialogues and the checked-in T-3074 list.
 
 [T-3208 · Stereo spectral tilt across marked clicks](../theories/current/stereo-tilt-locality.md#coverage-and-replay) · [Frozen plan](recheck-s07-interchannel-spectral-tilt-locality/plan.md). Replay and independently recount 836 matched next-click targets from 219 pinned S07 WAVs and S19A annotations.
 
@@ -3131,6 +3136,34 @@ python3 -I experiments/coda-contour-contagion/check.py --data-dir "$D" --compare
 ```
 
 Expect `VERDICT (per-tag modal-date rule): SUPPORTED_EXPLORATORY` (409 clean triples across 12 dates, 483 unscreened, 660 duplicate rows flagged; LODO MSE `0.144323 -> 0.135023`, `ΔMSE = +0.009301`, `+6.44%`, exact *p* = 0.01221, 12/12 positive folds, 1,000-perm *p*_shift = 0.0020; matched future placebo `+2.50%` vs past `+7.11%`), `VERDICT (literal row-by-row S01 date rule): INCONCLUSIVE` (371 triples across 12 dates, `+4.97%`, exact *p* = 0.04248), post hoc coda-type control `+5.11%` alone (*p* = 0.0037), `+0.98%` for `s_A` beyond type (*p* = 0.3149), and `−1.59%` within same-type triples (*p* = 0.9932), and `INDEPENDENT_CHECK PASS (exact agreement < 1e-9)`.
+
+## Four-gap timing
+
+[Result](../theories/failed/four-gap-alternation.md) · [Plan](four-gap-alternation/plan.md)
+· [Partial copying](four-gap-alternation/partial-copy.md) · [Scorer](four-gap-alternation/score.py)
+
+From the repository root with Python 3.11 and NumPy (tested with
+3.11.16 and 2.4.6). Use Assayag et al. [S19A](../SOURCES.md#s19a-retagged-deployment)
+and Sharma et al. [S01](../SOURCES.md#s01-dominica-dialogues).
+Keep the input CSVs and detailed output outside the checkout.
+The reader checks both SHA-256 digests and performs the section join.
+
+```sh
+D=$(mktemp -d)
+curl -fsSL 'https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv' -o "$D/dswp-2014-2016-retagged-maor-2025.csv"
+curl -fsSL 'https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv' -o "$D/sperm-whale-dialogues.csv"
+python3 -I experiments/four-gap-alternation/score.py "$D" > "$D/four-gap.txt"
+grep -E '^(screen |primary |winning_dates |both_signs |mix all )' "$D/four-gap.txt"
+```
+
+Expect 124 issued and 75 scored over 11 dates. Mean squared error
+rises from .013032 to .013446 (gain −3.18%). Two cases on one date
+support the same-type sign comparison. Partial copy .009092 versus
+repetition .009209. In each `case` line the date and S19A cue and
+target lines precede the onset margin, observed q, baseline, full
+forecast and outcome. Each `mix_date` line gives the run, date,
+case count, two training weights, then errors for repetition, partial
+copying, shrinkage toward the training mean and full copying.
 
 ## T-2434 · Third-click forecast of the partner's late contour
 
@@ -6314,6 +6347,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-1073 · Spectrum before a longer gap](click-accent.md)
 
 [T-2324 · Waveform agreement in gaps between track marks](id-weakarray.md)
+
+[T-3645 · Selecting weak arrivals](weaker-arrivals/README.md) · [Decision](../theories/failed/weaker-arrivals.md). Recompute from the counts with `python3 -I experiments/weaker-arrivals/report.py` and `python3 -I experiments/weaker-arrivals/held.py --summary` (NumPy).
 
 [T-2277 · A two-second acoustic lag slightly improved worksheet presence scores](id-activitymemory.md)
 
@@ -14669,6 +14704,10 @@ IDs, calls, unit accuracy, unit chance and cohort-restricted accuracy.
 
 ## Slow clicks beside another whale
 
+[T-3652 earlier movement](slow-depth-controls/README.md) checks every maximum assignment of age and depth controls.
+
+[T-3649 regular-click endings in Norway](slow-search-end/README.md) matches prior runs by elapsed time.
+
 [Page](../theories/current/near-quiet.md), [plan](near-quiet/plan.md). Without the audio, with Python 3.11 and numpy, in `experiments/near-quiet`:
 
 - `python3 near.py score`, some minutes. Expect x0.60 (0.39 to 0.90) ([output](near-quiet/test.txt)). `near.py known` gives the entrance, `near.py power` the planted studies.
@@ -19801,6 +19840,8 @@ give a change as low as the filtered estimate. See [pair distance](#pair-distanc
 for how the original bouts were selected.
 
 ## Pair distance
+
+[Pulse classes and arrival bounds](pulse-path-bounds/README.md) on 1 April, with an independent linear program.
 
 [Reciprocal timing on the April pair](recheck-reciprocal-range/README.md) reconstructs the S19A links and compares local clock-canceling brackets with earlier reciprocal pairs.
 
@@ -61262,6 +61303,8 @@ python3 experiments/accepted-again/hour/gate.py --repair       # 3 minutes, made
 python3 experiments/accepted-again/hour/again.py --score       # half a minute
 (cd experiments/accepted-again/hour && python3 half.py)        # after the score
 (cd experiments/accepted-again && python3 widen.py)            # after the score, a minute: wider intervals
+(cd experiments/accepted-again && python3 tilt.py)             # after #2968, two minutes: weights from the corrected tracks
+(cd experiments/accepted-again && python3 other_days.py $C/705) # after #2986, 8 minutes: both parts without the days of other animals; needs the clicks of part 1
 ```
 
 Part 1 reads 10 GB of audio into folders outside the repository, here `$A` (sound) and `$C` (clicks). About half an hour, then 15 to 25 minutes for the made-up worlds.
