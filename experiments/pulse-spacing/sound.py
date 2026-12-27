@@ -65,7 +65,13 @@ def readout(est, times, x, synthetic=None):
     error = np.abs(forecast-target)
     alt = np.abs([(a-target+b-target)*.5, (a*(v-w)+b*(w-u))/(v-u)-target])
     assert np.allclose(alt, error, atol=1e-7, rtol=0)
-    return SimpleNamespace(pred=forecast, target=target, error=error, quality=min(qa, qb, last[1]))
+    deviation = None
+    if synthetic is not None:
+        truth = np.array([offsets[ix].mean()*5 for ix in index])
+        deviation = np.abs([a, b, last[0]] - truth)
+        assert np.allclose(deviation[2], abs(last[0]-target))
+    return SimpleNamespace(pred=forecast, target=target, error=error, quality=min(qa, qb, last[1]),
+                           deviation=deviation)
 
 
 def analyse(core, path, rows):
@@ -168,7 +174,7 @@ def print_values(label, values):
     print(label, *(f"{x:.6f}" for x in values))
 
 
-def sound(folder):
+def sound(folder, review=False):
     print("Timing errors in ms and substitution fractions, constant then line")
     worlds = []
     for core, site, path, rows in BASE["inputs"](folder):
@@ -191,16 +197,19 @@ def sound(folder):
             tested.append(stat)
         synthetic = []
         for k, label in enumerate(["fixed", "moving"], 1):
-            averages, retained = [], 0
+            averages, deviations, retained = [], [], 0
             for group in groups:
                 good = [tracks[i].measurements[k] for i in sorted(group)
                         if tracks[i].measurements[k] is not None]
                 if good:
                     retained += len(good)
                     averages.append(np.mean([v.error for v in good], axis=0))
+                    deviations.append(np.mean([v.deviation for v in good], axis=0))
             avg = average(averages, 2)
             print(label, "measured", retained, "of", len(tracks))
             print_values("control error", avg/1000)
+            if review:
+                print_values("posthoc third readout MAE in ms", average(deviations, 3)/1000)
             synthetic.append((retained/len(tracks), avg))
         worlds.append((site, tested, synthetic))
 
@@ -236,4 +245,4 @@ def sound(folder):
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("use assertions")
-    sound(Path(sys.argv[1]))
+    sound(Path(sys.argv[1]), sys.argv[2:] == ["--review"])

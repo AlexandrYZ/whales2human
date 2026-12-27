@@ -1,8 +1,8 @@
-# A constant spacing predicts the next measurement better even on a moving echo
+# The pulse-spacing readout lost a known moving echo on both recordings
 
 @eugeneasib with OpenAI Codex · exploratory instrument test · [Committed plan](https://github.com/eugeneasib/whales2human/blob/0ec0e24bc7aa1aba1eb6cb13c7933ad83314b17c/experiments/pulse-spacing/plan.md) · [Audio calculations](sound.py) and [scores](sound.txt) · [Clock audit](check.py) and [coverage](result.txt)
 
-The constant rule gave smaller errors on both recorded days. **It also won when the only second pulse was a deliberately moving reflection.** With the true continuation removed it accepted more substitutes. The planned joint test failed. These measurements cannot tell whether a stable spacing came from the animal or propagation.
+**Early spacing errors exceeded the whole 0.6 ms excursion of a moving artificial echo.** The constant rule gave smaller forecast errors on both recorded days, but the failed control prevents a physical interpretation. With the true continuation removed it accepted more substitutes. The planned joint test failed. These measurements cannot tell whether a stable spacing came from the animal or propagation.
 
 ## Two recorded days
 
@@ -19,7 +19,18 @@ Only two 29E queries had rivals against the required five. Requiring quality ≥
 
 ## A known echo
 
-For each direct mark we took a tapered 2 ms fragment and added a copy at 80% amplitude in an otherwise silent cut. All 32 tracks were measurable in each condition. Both forecasts had zero mean absolute error on a constant 5 ms copy. As the delay changed from 4.7 to 5.3 ms, errors against the known final mean were 0.827 ms for constant and 1.753 ms for the line. The readout itself can lose a moving delay, and extrapolating two noisy estimates can amplify their errors. This control bypasses detection.
+For each direct mark we took a tapered 2 ms fragment and added a copy at 80% amplitude in an otherwise silent cut. All 32 tracks were measurable in each condition. Both forecasts had zero mean absolute error on a constant 5 ms copy. As the delay changed from 4.7 to 5.3 ms, errors against the known final mean were 0.827 ms for constant and 1.753 ms for the line. This control bypasses detection.
+
+As [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3892#issuecomment-8122859037) observed, if both early readings fell anywhere between 4.7 and 5.3 ms, their average would be within 0.600 ms of the final true mean. Instead, constant errors averaged 0.896 ms for Onslow and 0.757 ms for 29E. Some early readings necessarily left the true range.
+
+We replayed the pinned pipeline on both recordings after review. For each third we compared its spacing estimate with the mean of the inserted sample offsets in that third, taking absolute error within track and averaging tracks within episodes and then episodes equally.
+
+| Moving echo | First third, ms | Middle third, ms | Final third, ms |
+|---|---:|---:|---:|
+| Onslow | 1.259573 | 0.481008 | 0.095226 |
+| 29E | 0.860168 | 0.471974 | 0.060456 |
+
+The fixed copy gave zero throughout. Extrapolation can magnify errors in the early readings. The lower error for averaging does not establish a physically constant delay.
 
 The control extends [#3794](https://github.com/DenisSergeevitch/whales2human/pull/3794). The removal question follows [#3824](https://github.com/DenisSergeevitch/whales2human/pull/3824). The two dates are familiar, with one per site. Neither the delay rule nor a match identifies an individual.
 
@@ -42,6 +53,7 @@ python -I -B "$p/check.py" "$CACHE" > "$CACHE/clocks.txt"
 python -I -B "$p/sound.py" "$TRACKS" > "$CACHE/forecasts.txt"
 diff -u "$p/result.txt" "$CACHE/clocks.txt"
 diff -u "$p/sound.txt" "$CACHE/forecasts.txt"
+python -I -B "$p/sound.py" "$TRACKS" --review
 ```
 
 The inventory digest covers lexicographically ordered object names, sizes and base64 MD5 strings separated by commas, LF after each record. The second digest covers concatenated prefixes in that order. Both hour tables matched their published SHA-256. A second 8 KiB request for files 1, 524, 1048, 1572 and 2096 reproduced each prefix and an alternate parser confirmed the sample totals and initial times. A boundary sweep and a separate hour-by-hour check confirmed duration and coverage.

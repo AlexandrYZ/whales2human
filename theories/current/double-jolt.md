@@ -106,3 +106,7 @@ The next test needs new evidence. Inspect synchronized audio and tag acceleratio
 
 Jacobs et al. and the Dominica Sperm Whale Project, S06 v2 (2024), CC BY 4.0, with attachment estimates by @yesetsissenov in #1632. Tiago A. Marques and the original tag teams, S429C supplement f35af43, no separate license identified.
 No original rows or traces are included.
+
+## Cross-view follow-up · 26 December 2026
+
+[#3241](https://github.com/DenisSergeevitch/whales2human/pull/3241) found two double gaps with a rhythmic middle mark between the same two flanks on a second tag. Of 37 candidates, only three supported the paired comparison. The displaced-middle control passed 0 of 24 times. The planned general prediction remained unresolved and the motion follow-up did not run. The original movement contrast can include detection omissions. [Result, inputs and independent replay](../../experiments/recheck-shared-search-gap/README.md).
