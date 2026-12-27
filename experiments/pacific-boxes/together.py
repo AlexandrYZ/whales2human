@@ -58,7 +58,7 @@ def tracks(d, cal):
     keep = d[:, 8] < far.KHZ
     d, u = d[keep], u[keep]
     if len(d) < 40:
-        return []
+        return [], 0
     t, az = d[:, 0], far.turn(box.bearing(u, cal["up"]))
     grid, seen = np.arange(-180, 180, HALF / 3), []
     for a in np.arange(0, BLOCK - far.WINDOW + 1, far.STEP):
@@ -81,13 +81,46 @@ def tracks(d, cal):
             w.append((s, w[-1][1] + float(far.turn(b - w[-1][1]))))
         else:
             out.append([(s, b)])
-    return [np.array(w) for w in out if len(w) >= far.LENGTH]
+    out = [np.array(w) for w in out if len(w) >= far.LENGTH]
+    twice = set()
+    if len(out) > 1:
+        own = [clicks(t, az, w) for w in out]
+        for i in range(len(out)):
+            for j in range(i):
+                if echo(own[i], own[j]):
+                    twice.add(i if len(own[i]) < len(own[j]) else j)
+    return [w for i, w in enumerate(out) if i not in twice], len(twice)
+
+
+def clicks(t, az, w):
+    """times of the clicks on a track, arrivals closer than 0.12 s once"""
+    m = (t > w[0, 0] - far.WINDOW / 2) & (t < w[-1, 0] + far.WINDOW / 2)
+    t = np.sort(t[m][abs(far.turn(az[m] - np.interp(t[m], w[:, 0], w[:, 1]))) < HALF])
+    return t[np.r_[True, np.diff(t) > 0.12]] if len(t) else t
+
+
+def echo(a, b, most=8.0, width=0.02, share=0.4):
+    """Is one track the echo of the other, from a wall of rock? Then their clicks match at one delay, which may change slowly. Asked minute by minute."""
+    yes = n = 0
+    for s in np.arange(max(a[0], b[0]) if len(a) and len(b) else 0, min(a[-1], b[-1]) if len(a) and len(b) else 0, 60.0):
+        p, q = a[(a >= s) & (a < s + 60)], b[(b >= s - most) & (b < s + 60 + most)]
+        inside = ((b >= s) & (b < s + 60)).sum()
+        if min(len(p), inside) < 12:
+            continue
+        d = q[None] - p[:, None]
+        near, late, hits = abs(d) < most, np.broadcast_to(p[:, None] - s, d.shape), 0
+        for slope in np.arange(-5, 6) * 3e-4:                                # s per s, the way to the wall gets longer or shorter by up to 2 m/s
+            e = np.sort((d - slope * late)[near])
+            hits = max(hits, (np.searchsorted(e, e + width) - np.arange(len(e))).max(initial=0))
+        n += 1
+        yes += hits >= share * min(len(p), inside)
+    return n > 0 and yes >= max(1, n / 2)
 
 
 def one(a):
     stamp, parts, cal = a
     d = rows(parts)
-    return stamp, tracks(d, cal) if 60 <= len(d) <= 80000 else []
+    return stamp, tracks(d, cal) if 60 <= len(d) <= 80000 else ([], 0)
 
 
 def track(work, jobs):
@@ -100,9 +133,10 @@ def track(work, jobs):
             tables.append(d[d[:, 8] < 4.2])
     cal = box.calibrate(tables, A.PLACES[place])
     with Pool(jobs) as pool:
-        got = {k: v for k, v in pool.imap_unordered(one, [(k, parts, cal) for k, parts in todo], chunksize=8) if v}
+        r = list(pool.imap_unordered(one, [(k, parts, cal) for k, parts in todo], chunksize=8))
+    got = {k: v for k, (v, _) in r if v}
     pickle.dump(dict(place=place, cal=cal, files=dict(sorted(got.items())), heard=len(todo)), open(work / "together.pkl", "wb"))
-    print(place, len(todo), "stretches of ten minutes,", f"{cal['on_ellipsoid']:.1%} of {cal['clicks']} loud clicks fit the array. Shape {np.round(cal['T'], 3).tolist()}, vertical {np.round(cal['up'], 3).tolist()}, echo delays off by {cal['delay_error'] * 1e3:.0f} ms")
+    print(place, len(todo), "stretches of ten minutes,", f"{cal['on_ellipsoid']:.1%} of {cal['clicks']} loud clicks fit the array. Shape {np.round(cal['T'], 3).tolist()}, vertical {np.round(cal['up'], 3).tolist()}, echo delays off by {cal['delay_error'] * 1e3:.0f} ms, {sum(n for _, (_, n) in r)} tracks left out as echoes of another")
 
 
 def name(place, stem):

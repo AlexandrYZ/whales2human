@@ -21,7 +21,7 @@ def get(service, tries=4, **q):
     for k in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Python"}), timeout=180) as f:
-                return f.read()
+                return f.read().replace(os.environ["ONC_TOKEN"].encode(), b"***")          # some answers repeat the address
         except urllib.error.HTTPError as e:
             if e.code in (400, 401, 403, 404) or k == tries - 1:
                 raise RuntimeError(f"{service} {q}: {e.code} {e.read()[:300].decode(errors='replace').replace(os.environ['ONC_TOKEN'], '***')}") from None
