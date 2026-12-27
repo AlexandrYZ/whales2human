@@ -64349,3 +64349,15 @@ selected donors with Euclidean distances, fitted training slopes by
 summing case contributions and compared both candidate directions at
 each step. All indices matched. Distances squared and all nine score
 columns matched to 1e−10. This checks arithmetic on the same dates.
+
+### T-4070 · Post-buzz vs. pre-buzz reliable RC median click pace (ICI_med) in S299R
+
+[Result](../theories/failed/s299r-post-buzz-rc-pace-vs-pre-buzz.md) · [plan](s299r-post-buzz-rc-pace-vs-pre-buzz/plan.md) · [scorer](s299r-post-buzz-rc-pace-vs-pre-buzz/score.py) · [independent stdlib check](s299r-post-buzz-rc-pace-vs-pre-buzz/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s299r-post-buzz-rc-pace-vs-pre-buzz/score.py --self-test
+python3 -I experiments/s299r-post-buzz-rc-pace-vs-pre-buzz/score.py --data-dir "$D" --json-out "$D/t4070.json"
+python3 -I experiments/s299r-post-buzz-rc-pace-vs-pre-buzz/check.py --data-dir "$D" --score-json "$D/t4070.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.1056`, `p_day = 0.23438`), and `CHECK_PASS max_diff=1.388e-17`.

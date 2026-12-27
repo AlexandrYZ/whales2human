@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-4070 · Post-buzz vs. pre-buzz reliable RC median click pace (ICI_med) in S299R](s299r-post-buzz-rc-pace-vs-pre-buzz.md) | `P1` (`10` d, `12` whales, `495` obs): `-0.1056` (`p = 0.23438`, CI `[-0.2863, +0.0162]`); guards `G1` `-0.1048` (`p = 0.28906`), `G2` `-0.0848` (`p = 0.52734`), `G3` `-0.1058` (`p = 0.23242`), `G4` `-0.1709` (`p = 0.04785`) (`NOT_SUPPORTED`). | Compares train-level `ICI_med` across `10`–`12` Norwegian day-clusters and conditions on a reliable `RC` train occurring within `60 s` on both sides of the buzz. Next: Compare click-by-click `ICI` trajectories in the 10 clicks before vs. after verified buzzes on multi-region DTAGs. |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
 | [Training-date agreement](paired-transfer.md) | Agreement erased the prior ascent improvement. | Report when the model makes no correction. |
 | [One call at a time](call-influence.md) | No single deletion reversed the leading ascent gain. | Refit before concluding a forecast survives. |
