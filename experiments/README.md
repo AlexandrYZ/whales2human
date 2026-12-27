@@ -17169,6 +17169,8 @@ No manual labeling is needed.
 
 ## Paired spectra and turns
 
+[T-293 · One vowel scale on two tags](../theories/current/vowel-views.md#replay) · [Plan and hashes](vowel-views/plan.md) · [Scorer](vowel-views/score.py). Agreement on ordering in 2/5 matched comparisons.
+
 [T-293 and the individual cases](../theories/current/paired-turns.md) · [Plan and dated Git history](paired-turns-plan.md) · [Analysis](paired_turns.py)
 
 Use the original bytes with the names below. Run outside any optimized Python mode. Tested on Python 3.12.14, NumPy 2.3.5 and SciPy 1.17.0.

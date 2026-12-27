@@ -6053,3 +6053,4 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · [#3385](https://github.com/DenisSergeevitch/whales2human/pull/3385) · No discovery changed. [Earlier links](experiments/stay-clock-support/) support nine of twelve comparisons. The [photo check](experiments/photo-clock-090/) recovers March 31 retrospectively, using later dives. Prior speed or depth ties sound. No new encounter or progress change.
 
+2026-12-27 · @ormeilu · [#3732](https://github.com/DenisSergeevitch/whales2human/pull/3732) · No discovery changed. [T-293](theories/current/vowel-views.md) found agreement in two of five comparisons on one date. No category switch on the first tag qualified and no listener could be assigned.
