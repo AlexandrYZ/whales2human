@@ -47,9 +47,15 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3570 · The spectral prefix beats pace across oceans but loses to a simple repeat rule](spectrum-export.md). Freeze both rules on fresh recordings and verify when each label becomes available.
 
+[T-3538 · All 3,939 EM710 survey records predate the release by nearly a week](survey-repeats.md). Check repeat swath coverage and resolution in EK80 before scoring any targets.
+
 [T-3569 · None of 606 short consecutive triples had support on both other receivers](spectrum-views.md). Use calibrated responses and independently grouped codas.
 
+[T-3542 · First crossings find more hidden arrivals with loud copies but fail the full test](ble-first-crossing.md). Calibrate all three methods with independently timed broadband pulses.
+
 [T-3568 · Array timing separates mixtures and also splits a single copied train](path-overlap.md). Test verified overlapping sources and measured echo filters on a withheld receiver.
+
+[T-3578 · Unfamiliar coda types still receive familiar names at matched coverage](type-refusal.md). Fix a threshold without access to test coverage and validate on independently annotated calls.
 
 [T-3567 · Only one of 60 files is stereo and its second channel looks like a copy](stereo-copy.md). Verify channel routing and repeat on documented spaced receivers.
 
@@ -1004,6 +1010,8 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-2228 · Joint spectral assignment improved complete sets but often linked missing peaks](id-pulseassign.md) | With all partners present, balanced agreement rose from 26.79% to 33.03% and from 20.38% to 25.16%. Test whether the cost of excluding each link identifies safer assignments. |
 | [T-2260 · The gap at the seven-pick boundary beat both neighboring gaps](id-gapplacebo.md) | Brier error for gaps 6/7, 7/8 and 8/9 was 0.279, 0.151 and 0.284 on Remote and 0.313, 0.103 and 0.295 on S04. Test whether a gap helps estimate an unknown count on fixed intervals. |
 | [T-2323 · Timing-guided waveform agreement below the detector threshold](id-hydroweak.md) | The mean excess in maximum absolute correlation was 0.0580 in May and 0.0081 in June. Blind retrieval agreed with the clock on 29/334 May queries and 0/143 June queries. On new deployments require an excess above both shifted and earlier-cut controls in each recording pair. |
+| [T-2284 · The peak search missed 98 of 188 Focal 0 marks on one stereo tag](id-rolecoverage.md) | Channel one recovered 90 of 188 Focal 0 marks and 221 of 226 Focal 1 marks. The mean paired difference was 52 percentage points. Test independent source labels at matched levels on another deployment. |
+| [T-2288 · Most missing Focal 0 marks still had a peak in the first 13](id-roleloss.md) | On channel one, 74 of 98 misses matched an unused peak among the first 13. Only four more matched after 4,221 further picks. Channel two yielded 78 of 103 and six more. Excluding three likely repeated Focal 0 entries gives 74/95 and 78/100 through rank 13. Test the frozen ranking on recordings with independently resolved overlapping clicks. |
 | [T-1411 · Predicting catalogue labels on later dates](id-block.md) | Across four dates (103 clips), logistic regression averaged 67.64% with profiles and 56.85% with timing. Other scores were 49.73% for the most frequent prior ID, 67.48% with one peak and 68.36% by nearest median. Pulse spacing helped assign catalogue labels. Check independently localized calls from a new receiver. |
 | [T-1072 · Posture at the last click](head-hold.md) | Of 966 wearer codas, 20 holds preceded clean switches and no eligible switch followed a return toward horizontal. Seek localized exchanges spanning both postures. |
 | [T-2189 · Hydrophone delay groups at and beside a peak](id-arraycontrol.md) | Across five BLE dates the second pair recovered 80.375% at the peak versus 50.389% before and 60.653% after. Separate nearby impulses from a delayed copy of the same signal. |
