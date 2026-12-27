@@ -151,12 +151,14 @@ def main(path):
             print(f"click {k+1} nominal {gap:.4f} stress [{gap-5-E:.4f},{gap+5+E:.4f}]")
         for later in (False, True):
             print("later only" if later else "earlier only")
-            parts = []
-            for tag, t in ((x, first[0]), (y, second[0])):
-                lo, hi = WEAR[tag]
-                parts.append([s for s in rows[tag] if lo <= s <= hi and
-                              (s > t+300 if later else s < t-300)])
-            audit(*parts, first, second)
+            audit(section(a, x, first[0], later), section(b, y, second[0], later),
+                  first, second)
+
+
+def section(series, tag, t, later=False):
+    lo, hi = WEAR[tag]
+    return [s for s in series if lo <= s <= hi and
+            (s > t+300 if later else s < t-300)]
 
 
 if __name__ == "__main__":
