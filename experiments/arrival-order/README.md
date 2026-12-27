@@ -36,6 +36,15 @@ speed c. We have no listener measurement or identified animals.
   be at least R(1−cos θ). The [proof](proof.md) derives two limits
   and checks all possible source ranges using intervals. No chosen
   pair of locations determines an exclusion.
+* [@SergeyRolich in T02, #608](../../theories/current/arrival-rebound.md)
+  already established the important common-order counterexample
+  for one current pulse under three tested depth planes and
+  three speeds. That work bounded cells beyond the fitted optima
+  and left the next pulse unresolved. Our contribution is an
+  inverse-range test without a depth grid or range cutoff on
+  exclusions, plus bounds and constructive counterexamples when
+  cross-buoy assignments can change. We claim no priority for
+  the common-order observation. Dates can overlap.
 * [T-4006](https://github.com/DenisSergeevitch/whales2human/pull/4006)
   and [T-4103](https://github.com/DenisSergeevitch/whales2human/pull/4103)
   tested explanations including a single source. The present

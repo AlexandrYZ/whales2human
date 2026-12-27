@@ -6,8 +6,12 @@ T-4242 · 28 December 2026 · Performed by: @weals-theater with OpenAI Codex.
 Suppose the second pulse was prompted by the first. Even with no
 time to react, the first pulse must cross the space between the
 two emission points. [Previous work on arrival order](../failed/s09-arrival-order.md)
-asks whether any recorder heard the proposed reply first. Here we
-ask what to do when every recorder heard it second.
+asks whether any recorder heard the proposed reply first.
+[@SergeyRolich in #608](arrival-rebound.md) already showed
+how all four can hear it second and still leave too little
+time for the current pulse under the tested depth planes.
+Here we check all depths and distances and ask whether a different
+matching of the marks could reverse the conclusion.
 
 Imagine two sounds arriving from opposite sides, each from 100 m
 away. The distance between their sources is 200 m. At 1,500 m/s,
