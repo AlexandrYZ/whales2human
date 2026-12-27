@@ -178,6 +178,15 @@ python3 -I experiments/s09-poly-gaze/calibrate.py --mode score \
   --summary experiments/s09-poly-gaze/results/summary.json \
   --out-json experiments/s09-poly-gaze/results/calibration.json
 ```
+[T-297 · Two compasses](../theories/current/inward-heading.md#replay) · [Plan](inward-heading/plan.md) · [Shared clock](inward-heading/clock.md). Expect opposite horizontal projections in all six windows with repeat delays and three without repeats.
+
+
+[T-3716 · Return to search after a chase](../theories/failed/search-after-chase.md#replay) · [Plan](search-after-chase/plan.md). Rebuild 400 forecasts and 227 graded returns from S299R.
+
+```sh
+python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
+```
+
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
@@ -1206,6 +1215,28 @@ Expect `P1 | tags=67 dives=693 | b_tag=-0.0102 (33/67) p_tag=0.7611 p_sh=0.8044 
 [Faster calling and the next 20 seconds](../theories/failed/eight-onsets.md#replay) · [Plan](eight-onsets/plan.md) and [checks](eight-onsets/notes.md).
 
 [T-3211 · Past buzz adjacency and next marked minutes](../theories/failed/norwegian-buzz-adjacency.md) · [Frozen plan](recheck-norwegian-buzz-clustering-at-fixed-count-and-recency/plan.md) · [Scorer](recheck-norwegian-buzz-clustering-at-fixed-count-and-recency/score.py) · [Independent check](recheck-norwegian-buzz-clustering-at-fixed-count-and-recency/check.py). Pinned S23 input. Expect 660 windows in seven groups and MAE 0.613034 vs 0.617446.
+
+## Time to the top metre
+
+[T01 · Result](../theories/failed/ascent-clock.md) · [Plan](ascent-clock/plan.md)
+· [Follow-up](ascent-clock/checks.md). Python 3.14.6, NumPy 2.5.5,
+SciPy 1.18.1. Use [S19A](../SOURCES.md#s19a-retagged-deployment)
+`$D/S19A/dswp-2014-2016-retagged-maor-2025.csv` and eight
+[Jacobs et al. S06 v2](../SOURCES.md#s06-depth-and-posture)
+`$D/S06/swYY_TAGprh10.mat` files, YY 14 for 119a/b and 15 for
+078a/c, 090a/b and 091a/b. See [download instructions](#heard-coda-and-surfacing).
+The program checks [all nine pins](heard-coda-surfacing.sha256).
+
+~~~sh
+python3 -I experiments/ascent-clock/score.py "$D"
+~~~
+
+Expect no unlisted links. At shift zero the two `all` rows give
+date code, issues, shortened, visits, distinct visits, then errors
+for B, paired, adjusted, always and reverse. Expect 119 5 3 0 0
+and 090 19 12 15 3, overall gain −1.81359 s. Each case prints
+the two source lines, issue in ns, forecast vector and outcome,
+with crossing ticks at 10 Hz. No manual classification.
 
 ## External prefix shape and surfacing
 
@@ -5833,7 +5864,14 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-3437 · Speed limits with free matching](clock-free-ray/README.md) · [Result](../theories/current/clock-free-ray.md). At ±0.5 ms the two speed floors are 5.362 and 20.591 m/s. At ±1 ms both admit 10 m/s even without omissions.
 
-[T-1621 · Rest in step](asleep/README.md)
+[T-1621 · Rest in step](asleep/README.md) · [April photo clock and surface departures](rest-clock-april/README.md)
+
+With NumPy, SciPy and the [four pinned files](rest-clock-april/README.md#replay), expect three close departures on the full-day clock and one using conservative early anchors. The second command adds S429C and finds listed clicks on 100b before one solo departure of 100a.
+
+```sh
+python3 -I -B experiments/rest-clock-april/audit.py INPUT_DIR
+python3 -I -B experiments/rest-clock-april/audit.py INPUT_DIR PATH_TO_CLALL_TXT
+```
 
 [T-1685 · Contrast or style between the calls of one clan](contrast/README.md)
 
@@ -59371,6 +59409,26 @@ python3 -I experiments/off-whale-audit/offtimes.py "$D/S06" "$D/S429C/clall.txt"
 
 Expect a gain of −338.4413 and "refuted", a saving of −0.00136, and a table of the 25 off times beside two checks.
 
+## Which side at issue?
+
+[T-1474 audit](../theories/current/turn-mirror.md) · [Plan](turn-mirror/plan.md)
+· [Inputs and layout](#signed-bearing-overlap-turns). Same external `$D`
+below. Use Python 3.13.14 with NumPy 2.5.5 and SciPy 1.18.1 for the
+reference run. No manual classification. Both scripts check all 221 hashes.
+
+```sh
+python3 -IB experiments/turn-mirror/run.py "$D"
+python3 -IB experiments/turn-mirror/check.py "$D"
+```
+
+Expect 31 original pairs, seven failures at issue, five outside the
+delay envelope, fixed design rank one. Score columns give hits by side,
+mirror, prior turn, latest turn and agreement of side with prior.
+At +20 µs expect 2, 6, 5, 6, 1 on eight rows at five seconds.
+The checker uses the original FFT in place of the NumPy reconstruction,
+then a separate pressure fit and heading calculation. It shares the
+#2480 acoustic reader for the conditional forecasts.
+
 ## Signed-bearing overlap turns
 
 [Open theory and 18-archive audit](../theories/current/signed-bearing-overlap.md) · [Frozen plan](signed-bearing-overlap-plan.md) · [Scorer](signed_bearing_overlap.py) · [Independent checker](signed_bearing_overlap_check.py). Pure Python standard library only (no NumPy/SciPy). Place `S19A/dswp-2014-2016-retagged-maor-2025.csv`, `S06/sw15_061bprh10.mat` (SHA-256 `3d3e087e4a81676b1d643f9f92687da0fd6879458521642f6cadafb7111f8861`), and the 219 `S07` 120 kHz stereo WAVs `1204.wav`–`1422.wav` (all hashes pinned in [stereo-caller-label.sha256](stereo-caller-label.sha256)) under an external directory `$D` outside the repository.
@@ -63381,6 +63439,8 @@ python -I -B experiments/recheck-descent-pause-resumption/score.py /path/to/reta
 python -I -B experiments/recheck-descent-pause-resumption/check.py /path/to/retag.csv /path/to/S06
 ```
 
+[T-3214 follow-up · Recovery during an existing pause](../theories/current/pause-age.md#attribution-limits-and-replay) · [Plan](pause-age/plan.md). With the same files expect four first decisions, one match, and zero recoveries on both sides.
+
 ## T-3234 · Newly detected regular-click tracks
 
 [Coverage, source links and replay](recheck-adeon-new-track-directional-pace/README.md). The minute-table control paired three scorable newcomers with a false source, below the planned minimum of 15 encounters.
@@ -64223,3 +64283,6 @@ diff -ru results "$D/out"
 Expect six tests and no differences. Even granting all 14 possible
 extra matches, the best lower bound on the 386 issues was −0.419.
 
+## T-3671 Minke whales and the arrival of a neighbour's call
+
+T-3671 · [#3671](https://github.com/DenisSergeevitch/whales2human/pull/3671) · [Plans](minke-arrival/plan.md) · [Replay](minke-arrival/README.md) · [Result](../theories/current/minke-arrival.md). Set `BOINGS` to the table of T-2687 and run `python3 -I score.py main` in `experiments/minke-arrival`. Expect `all 349447 cases, seen/due 0.835`.
