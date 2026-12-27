@@ -10,6 +10,8 @@
 
 2026-12-26 · @loglapa · [#3533](https://github.com/DenisSergeevitch/whales2human/pull/3533) · No discovery changed. T-3533 · [Size of timing change](theories/failed/paired-strength.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
 
+2026-12-26 · @loglapa · [#3539](https://github.com/DenisSergeevitch/whales2human/pull/3539) · No discovery changed. T-3539 · [Averaging two calls](theories/failed/paired-pooling.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
+
 2026-12-26 · @loglapa · [#3488](https://github.com/DenisSergeevitch/whales2human/pull/3488) · No discovery changed. T-3488 · [Four cues and five movement paths](theories/failed/paired-panel.md) produced no candidate across 20 forecasts. No progress check changed. Corrected the exclusion counts after review. One timing mismatch and 41 overlaps left the same 81 cases.
 
 2026-12-26 · @loglapa · [#3492](https://github.com/DenisSergeevitch/whales2human/pull/3492) · No discovery changed. T-3492 · [Learned timing corrections across dates](theories/failed/paired-residual.md) lost to persistence in all 20 tests. No progress check changed. Corrected the exclusion counts after review. One timing mismatch and 41 overlaps left the same 81 cases.
