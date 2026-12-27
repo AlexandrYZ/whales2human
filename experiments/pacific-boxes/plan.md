@@ -184,3 +184,7 @@ Codex read `apart.py` and [named two points](https://github.com/abarsegov/whales
    - The drift of a whale changes by 0.002 to 0.005 degrees a minute in the middle, where the usual drift is 0.105. Correlation with the drift before 0.98 to 0.99.
    - **The score of the year moves from +0.158 to between +0.148 and +0.187, on average by +0.007.** The errors of two whales heard at once, by themselves, add +0.01 to +0.04. So a score that is made by the recovered sets and is smaller than about 0.05 could come from the clocks.
 - **New without a vote:** the score of the sets that start together alone, and that of the recovered ones alone. If only the recovered ones carry a score that passes, the text says that the clocks are not excluded.
+
+## Counts of the test of 2024, 23:48 UTC, before its one score
+
+All 52 weeks are read, the last step ended at 23:48 UTC. No drift has been looked at. 1,825 tracks in 1,181 recordings with a whale, 393 of them with two or more. **46 runs of dates with pairs, 430 pairs of 287 whales** by the counting program; the score also leaves out echoes. Pairs per run: 87, 42, 37, 26, 25, 25, 20, 19, 11, 11, then 36 runs with 1 to 8. Files that could not be read or did not start together: 10 at Barkley, 29 at Clayoquot Slope, 63 at Cascadia Basin, 14 at Endeavour. The score follows with `evaluate.sh` as frozen, whatever it says.
