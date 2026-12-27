@@ -103,19 +103,32 @@ for r in yes:
 one, two = heard.values()
 
 
-def pairs(off=0):
-    """The same sound in both lists, one to one, the nearest first: (s between them, date)"""
+covered = lambda t: any(a + EDGE <= t <= b - EDGE for a, b in joint)
+moved = [s * o for o in range(10, 61, 10) for s in (-1, 1)]
+
+
+def matched(off=0):
+    """The same sound in both lists, one to one, the nearest first"""
     out, used = [], set()
     for d, i, j in sorted((abs(t - q - off), i, j) for i, (t, _) in enumerate(one) for j, (q, _) in enumerate(two) if abs(t - q - off) < NEAR):
         if ("one", i) not in used and ("two", j) not in used:
             used |= {("one", i), ("two", j)}
-            out.append((d, one[i][1]))
+            out.append((one[i], two[j]))
     return out
+
+
+def pairs(off=0):
+    """(s between them, date)"""
+    return [(abs(a[0] - b[0] - off), a[1]) for a, b in matched(off)]
 
 
 print(f"Side by side at Blake Escarpment: {sum(b - a for a, b in joint) / 3600:.1f} hours in {len(joint)} pieces in which both recorded and whales are followed at both, {sum(max(b - a - 2 * EDGE, 0) for a, b in joint) / 3600:.1f} without {EDGE} s at each end. "
       f"There the first has {len(one)} buzzes for both readers, the second {len(two)}. The same, one to one: {len(pairs())} within {NEAR} s, {sum(d < 2 for d, _ in pairs())} within 2, {sum(d < 1 for d, _ in pairs())} within 1, "
-      f"by dates {dict(sorted(collections.Counter(day for _, day in pairs()).items()))}. With the clocks shifted by 10 to 60 s more, on average {sum(len(pairs(s * o)) for o in range(10, 61, 10) for s in (-1, 1)) / 12:.1f}")
+      f"by dates {dict(sorted(collections.Counter(day for _, day in pairs()).items()))}. With the clocks shifted by 10, 20, 30, 40, 50 or 60 s more, either way, {sum(len(pairs(o)) for o in moved)} in all 12 together, "
+      f"and at {sum(covered(t - o) for o in moved for t, _ in one) / len(moved) / len(one):.0%} of the shifted times both still recorded: {sum(len(pairs(o)) for o in moved) / (sum(covered(t - o) for o in moved for t, _ in one) / len(one)):.1f} on average")
+residual = [a - b for a, b in sorted((t, q) for (t, _), (q, _) in matched())]
+mean = sum(residual) / len(residual)
+print(f"The first has the beginning {mean:+.2f} s later on average, standard deviation {(sum((x - mean) ** 2 for x in residual) / (len(residual) - 1)) ** .5:.2f}, at most {max(map(abs, residual)):.1f}")
 # The neighbour as a judge: of the entries of both lists, by what the readers say, for how many has the other list a row as well, whatever its readers say. A sound that both have counts in both
 where, kind_of = {FIRST: [], SECOND: []}, {}
 for r in buzzes:
@@ -126,7 +139,6 @@ for r in buzzes:
         if any(a + EDGE <= t <= b - EDGE for a, b in joint):
             where[r["recorder"]].append((one_sound, t))
 shifts = [s * o for o in range(10, 61, 5) for s in (-1, 1)]
-covered = lambda t: any(a + EDGE <= t <= b - EDGE for a, b in joint)
 for kind, name in ((2, "a buzz for both"), (1, "perhaps for one or both, or not of one mind"), (0, "none for both")):
     there, by_chance, judged = 0, 0, set()
     for a, b in ((FIRST, SECOND), (SECOND, FIRST)):
