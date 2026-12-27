@@ -12,6 +12,8 @@
 
 2026-12-26 · @loglapa · [#3505](https://github.com/DenisSergeevitch/whales2human/pull/3505) · No discovery changed. T-3505 · [Leaving the recent depth range](theories/failed/paired-boundary.md) found speed projection beat all timing forecasts on three reused dates. No progress check changed.
 
+2026-12-26 · @loglapa · [#3509](https://github.com/DenisSergeevitch/whales2human/pull/3509) · No discovery changed. T-3509 · [Vertical travel](theories/failed/paired-travel.md) · No candidate passed timing rotations on three reused dates. No progress check changed.
+
 2026-12-26 · @AlexandrYZ · [#3374](https://github.com/DenisSergeevitch/whales2human/pull/3374) · No discovery changed. [T-3374](theories/failed/monterey-ping.md) found one click mark at 596 scheduled pulses in largely quiet recordings. This detector check leaves the busy-minute question open.
 
 2026-12-26 · @wargoblin · [#3326](https://github.com/DenisSergeevitch/whales2human/pull/3326) · No discovery changed. [T-3326 · A gap when two clicks arrive together](theories/current/ble-missing-middle.md) found 22 vs 6 gaps in 24 comparisons, below the planned 30. A [four-channel check](experiments/ble-missing-middle/mixtures.md) flagged most controlled overlaps on two test deployments. It needs a midpoint and two pairs of flanking clicks and can accept a wrong template. [The field replay](experiments/ble-missing-middle/echoes.md) rejects two stable paths in 42/43 remeasured two-track examples vs 0/43 candidate echoes at both stations. [One doublet](experiments/ble-missing-middle/isolated.md) changes interpretation with the peak search. The waveform score failed. No independent path or listener evidence. No progress change.
