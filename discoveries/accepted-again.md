@@ -79,7 +79,7 @@ All three stand by the plan, which asked for at least half of the gain and for m
 
 **Nearly all of this is Blake Escarpment.** The two other sites alone give 4.2% (-21.2 to 16.8) for course, -0.2% (-28.1 to 22.5) for depth and 34.5% (19.6 to 46.9) for pace. For depth, each half of the stays alone reaches 0: 17.3% (-3.6 to 32.5) and 6.2% (-1.8 to 13.8). Going up or down had no vote: 4.8% became 4.5% (1.6 to 9.4).
 
-With only those whales too far away to be the same one, course keeps 7.9% (4.6 to 10.4) and pace 7.1% (0.4 to 16.2). **Depth has 1.5% (-0.2 to 4.2) and going up or down -0.7% (-3.8 to 7.8), neither is sure.** Widened, only course stays clear of zero (2.0 to 12.0). This variant had no vote.
+With only those whales too far away to be the same one, course keeps 7.9% (4.6 to 10.4) and pace 7.1% (0.4 to 16.2). **Depth has 1.5% (-0.2 to 4.2) and going up or down -0.7% (-3.8 to 7.8), neither is sure.** Widened, only course stays clear of zero (2.0 to 12.0). This variant had no vote. *Added 27 December 2026 by @abarsegov: the rule for these far whales was ours and let returning whales pass. [What a tested rule gives](../experiments/two-ends/README.md).*
 
 Whether the likeness lasts hours or a few days this test cannot tell.
 
