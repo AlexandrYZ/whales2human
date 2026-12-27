@@ -5,6 +5,8 @@ So a neighbour helps as one more sample of a course that the whales share, and w
 
 Owner @abarsegov, with a Claude Code agent. [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522). Builds on the [shared course](shared-course.md) and the [shared depth](shared-depth.md).
 
+> **One lander tilted, noted on 2026-12-25.** The column 2018-2019 rests nearly all on a lander that [tilted twice in autumn 2019](../experiments/adeon/lander-moved.md). With the right vertical all three seasons give +0.11 (0.05 to 0.16) for the neighbours given the older course and not +0.10, and +0.01 (-0.05 to 0.06) given the pooled course, still nothing. The planned season 2017-2018 does not change.
+
 [Input audit by @weals-theater](../theories/current/turn-forecast.md) · The 90-minute lookup uses recording start times. Reconstructing A also needs earlier files outside the short checksum list. Joining dates across midnight leaves the three-season pooled interval across zero.
 
 The [plan](../experiments/adeon/season-plan.md) was frozen before any sound of the new season was read, and changed in the open before scoring. The comparison with the pooled course was made **after scoring**, so read it as exploratory.
@@ -121,7 +123,7 @@ The model cannot see eddies smaller than about 9 km. We also withdraw one [earli
 
 ## Weak points
 
-- **One site.** WIL gave ten pair-minutes on three days and no forecast. SAV failed the entry rule (echo-delay error 43 and 58 ms, 40 allowed).
+- **One site.** WIL gave ten pair-minutes on three days and no forecast. SAV failed the entry rule (echo-delay error 43 and 58 ms, 40 allowed). Added in [#3642](https://github.com/DenisSergeevitch/whales2human/pull/3642): a [planned test at seven other places](../theories/current/next-way-elsewhere.md), from directions only, is too uncertain to tell, +0.23 (−0.00 to +0.46) where the same rule gives +0.38 at Blake Escarpment.
 - Few days carry most of the weight, and whales may return from year to year. We cannot tell individuals apart.
 - The pooled comparison and the simulation came after the score. The simulated whales are only roughly like real ones. They move at a similar speed and with a similar memory, but share less of their movement (about +0.15 instead of +0.28 in the first row).
 - At this sampling rate positions are poor. The script also prints a side-by-side score of -0.39 (-0.63 to -0.25). We had said beforehand that we would not count it, and we do not.
