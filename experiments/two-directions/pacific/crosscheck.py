@@ -1,5 +1,6 @@
 """Atlantic to Hawaii transfer. Arguments ADEON S08K REPO."""
 
+import csv
 import hashlib
 import io
 import runpy
@@ -13,6 +14,7 @@ import numpy as np
 
 ade, root, repo = map(Path, sys.argv[1:4])
 hawaii = defaultdict(list)
+recount = {}
 floating = "--float" in sys.argv[3:]
 experiments = repo / "experiments"
 follow = runpy.run_path(str(experiments / "beat_pace.py"))["follow"]
@@ -114,6 +116,21 @@ def count(path, digest):
                     cur - pace(kept[k], cutoff - 40) for k, cur in zip((a, b, c), (x, y, z))
                 )
                 change = pace(kept[b], cutoff + 2)[0] - y[0]
+                first, directions = [], []
+                for key in (b, a, c):
+                    times, delays = kept[key]
+                    first.append(times[0] / ts)
+                    for start in [cutoff - 40, cutoff - 20]:
+                        sel = (times >= start * ts) & (times < (start + 20) * ts)
+                        values = delays[sel]
+                        center = np.median(values)
+                        directions.extend([center / ds, np.median(abs(values - center)) / ds])
+                key = (path.stem, cutoff, *first)
+                assert key not in recount
+                recount[key] = [
+                    *y, *dy, x[0], x[2], z[0], z[2], (dx[0] + dz[0]) / 2,
+                    dx[0], dz[0], change, *directions,
+                ]
                 hawaii[path.stem].append(
                     [
                         *y,
@@ -148,6 +165,18 @@ for row in (experiments / "beat-pace.sha256").read_text().splitlines():
     total.update(count(root / name, h))
 print("total", dict(total))
 
+
+with (Path(__file__).resolve().parents[1] / "targets.csv").open() as f:
+    rows = csv.reader(f)
+    next(rows)
+    errors = []
+    for day, t, b, a, c, *values in rows:
+        key = (day, int(t), float(b), float(a), float(c))
+        errors.append(np.abs(np.array(values, float) - recount.pop(key)))
+    print("targets matched", len(errors), "largest difference", np.max(errors))
+    assert not recount and len(errors) == 137 and np.max(errors) < 1e-8
+if "--rows-only" in sys.argv:
+    sys.exit(0)
 
 old = sys.argv
 sys.argv = ["verify.py", str(ade), "--score"]

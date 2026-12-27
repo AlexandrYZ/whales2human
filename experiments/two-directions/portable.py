@@ -83,12 +83,16 @@ def replay(data, real, mix):
     print("sizes", sizes, "total", n)
     model = fit(data, np.ones((1, g)), n)
     print("slope", model[2][0])
-    for name, sample in [
+    samples = [
         ("real", real),
         ("disjoint", list(gather.disjoint(real))),
-        ("strict", [r for r in mix if r["strictok"]]),
-        ("loose", [r for r in mix if r["looseok"]]),
-    ]:
+    ]
+    if mix is not None:
+        samples += [
+            ("strict", [r for r in mix if r["strictok"]]),
+            ("loose", [r for r in mix if r["looseok"]]),
+        ]
+    for name, sample in samples:
         h, o, a, b = costs(model, sample, name == "real")
         print(
             name,
@@ -125,12 +129,14 @@ def replay(data, real, mix):
             [np.ones(len(m), bool), daily.mean(1) > 1e-12, good, joint]
         )
     assert total[0] == g**g
+    print("improving draws / all ordered draws", total[1], total[0])
     print(
         "compositions",
         count,
         "mass improving mean, all days, joint",
         (total[1:] / total[0]).round(7),
     )
+    return int(total[1]), int(total[0])
 
 
 if __name__ == "__main__":

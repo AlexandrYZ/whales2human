@@ -11,6 +11,9 @@ T-2053 · @Nafarion with OpenAI Codex · [#2053](https://github.com/DenisSergeev
 [First public plan and known scores](https://github.com/Nafarion/whales2human/blob/b7e8969040793451eeedd46b64d5253d646e9acd/experiments/two-directions/plan.md).
 No holdout opened. No change to a discovery.
 
+See [Movement and hunting](../current/listener-summary.md) for
+limits on what these anonymous tracks can say about a listener.
+
 ## A choice between two directions
 
 When regular search clicks come from three distinct directions,
@@ -185,7 +188,32 @@ Echoes, prey, dive stage and track swaps remain plausible. These
 results set aside this particular adjustment. They leave open
 whether an identified whale favours one neighbour.
 
+## Review on 27 December 2026
+
+[All 137 Hawaiian targets](../../experiments/two-directions/targets.csv)
+and the [review checks](../../experiments/two-directions/review.md)
+now allow both transfer fits without downloading click tables.
+A second construction on integer clocks matched all rows. We could
+also check timing for 130 of them against the merged tracks. July 31
+is missing from those tracks. The old short guide misdescribed the
+peer inputs. We corrected the guide to match the plan and code.
+
+Deleting any one Hawaiian date or any one of 96 target tracks
+preserved the opposite signs for the two screens against the scene.
+The comparison with persistence was less stable. Each update beat
+persistence in two of four date deletions. The full-sample losses
+stand. This audit adds no independent encounters.
+
 ## Replay
+
+From the repository root with Python 3.12 and NumPy 2.3.5, run
+
+```bash
+OPENBLAS_NUM_THREADS=1 python -I -B experiments/two-directions/review.py --merged
+```
+
+This checks the fits and merged timing only. For the input
+reconstruction, see [the audit](../../experiments/two-directions/review.md#independent-checks-and-limits).
 
 After review, a [short replay](../../experiments/two-directions/portable.md)
 lets readers refit from Atlantic group summaries and the Hawaiian

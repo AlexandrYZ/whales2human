@@ -150,6 +150,14 @@ def rows(args):
                     )
             if future and score:
                 row["target"] = future[1][0] - p(b)[0]
+                if not mixed:
+                    row["first"] = [t[j] for j in js]
+                    row["delay"] = []
+                    for j in js:
+                        for lo in (-40, -20):
+                            d = clip(j, lo, lo + 20)[:, 1]
+                            med = np.median(d)
+                            row["delay"].extend([med, np.median(abs(d - med))])
             cases.append(row)
     return name, len(t), cases
 

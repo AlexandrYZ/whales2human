@@ -12,7 +12,6 @@ from itertools import combinations
 from pathlib import Path
 
 import numpy as np
-import soundfile as sf
 
 
 def csvrows(path, h):
@@ -139,6 +138,8 @@ def job(args):
 
 
 def download(name, f):
+    import soundfile as sf
+
     url = "https://storage.googleapis.com/noaa-passive-bioacoustic/" + f["path"]
     data = subprocess.check_output(["curl", "-fsSL", "--max-time", "90", "--retry", "2", url])
     if (

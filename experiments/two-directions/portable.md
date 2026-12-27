@@ -6,6 +6,9 @@ but could not reproduce the detection hashes on three platforms. The
 Atlantic features remain conditional on the cache used here. Stop on a
 hash mismatch as before. We have not established its cause.
 
+For the [137-row replay](review.md) from this tree alone, use
+`python -I -B experiments/two-directions/review.py --merged`.
+
 ## Short replay
 
 Use the versions and the shell block on the [result page](../../theories/failed/two-directions.md#replay).
@@ -38,9 +41,10 @@ These are fit summaries without recording IDs or click times.
 The first 13 positions are in [transfer column order](pacific/test.py).
 Use B's newer log median, median absolute deviation of the log
 intervals, fraction retained and click count, then their newer minus
-older differences. Next come number of tracks, mean current log
-median and mean change among tracks other than B, mean change of
-the two selected alternatives. Positions 14 and 15 are observed
+older differences. Next come the newer log median and retained
+fraction for A, then the same two for C, then their mean change
+in log median. This corrects the earlier description of the peer
+columns. The original plan, matrices and fitted models are unchanged. Positions 14 and 15 are observed
 change in B and nearer minus farther change. See the [plan](plan.md)
 for window, screen and selection rules.
 
