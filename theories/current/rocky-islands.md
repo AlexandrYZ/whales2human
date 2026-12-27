@@ -9,7 +9,7 @@
 - **A lead for the next test: the stretch goes with the ship's sonar.** Six sites stand in nearly the same order. The plan had given this count no vote, and some other ways of counting weaken it.
 - **The hydrophones of this network hang about 14.5 m above the ground,** and not 10 m as listed. Whoever reads an angle from these echoes needs that.
 
-![Two rows of columns, one column for each of 24 hydrophones at ten places, above what comes back and below the stretch. Within a place the dark dots of the hydrophones lie far apart, at Saipan between -12 and -27 dB, and the middles of most places lie close together. Kauai lies far below them](../../experiments/rocky-islands/places.png)
+![Two rows of 24 columns, each one hydrophone at one of ten places, above what comes back and below the stretch. Within a place the dark dots of the hydrophones lie far apart, at Saipan between -12 and -27 dB, and the middles of most places lie close together. Kauai lies far below them](../../experiments/rocky-islands/places.png)
 
 *How to read it: a column is one hydrophone at one place, named by its number. Light blue: its recordings, each the middle of its whales. Dark blue: the middle of them. Orange: the middle of its hydrophones that count (the table takes all recordings). If the place made the number, the dark dots of one place would stand at one height. None of the 129 recordings is left out. 24 lie far from their place, [with what we see in each](../../experiments/rocky-islands/details.md#every-recording-far-from-its-place).*
 
@@ -17,7 +17,7 @@
 
 | Place | Hydrophones | Recordings, whales | What comes back | The stretch | In plain words |
 | --- | ---: | ---: | ---: | ---: | --- |
-| Kona | 3 | 6, 10 | **-11.0 dB** (-15.4 to -6.7) | .54 (.28 to .74) | a 12th of the click, half of it late |
+| Kona | 3 | 6, 10 | **-11.0 dB** (-15.4 to -6.7) | .54 (.28 to .74) | a 13th of the click, half of it late |
 | Pearl and Hermes B, south | 4 | 39, 82 | **-14.4 dB** (-17.7 to -12.1) | .45 (.36 to .49) | a 28th, half of it late |
 | Pearl and Hermes A | 4 | 12, 24 | **-17.2 dB** (-18.6 to -14.6) | .78 (.68 to .83) | a 50th, most of it late |
 | Saipan | 4 | 27, 57 | **-18.0 dB** (-18.6 to -14.7) | .36 (.24 to .56) | a 60th, a third of it late |
@@ -28,7 +28,7 @@
 
 **The two rules, public before the count.**
 
-1. *Is it the place, whichever hydrophone hangs there?* The names of the places are dealt out by lot among the hydrophones, 20,000 times. A yes needs a chance of .025 for one number and .05 for the other, from ten hydrophones at four places or more. **Undecided:** we got eleven, but only at three places. What there is does not lean to a yes: .22 for what comes back, .11 for the stretch.
+1. *Is it the place, whichever hydrophone hangs there?* A hydrophone that was carried to another place counts at both. The names of the places are dealt out by lot among them, 20,000 times. A yes needs a chance of .025 for one number and .05 for the other, from ten hydrophones at four places or more. **Undecided:** we got eleven, but only at three places. What there is does not lean to a yes: .22 for what comes back, .11 for the stretch.
 2. *Does more come back where a ship's sonar hears a stronger ground?* The sites with five recordings or more are put in order by the strength that the sonars of two NOAA ships stored there, and by what comes back. A yes needs a chance of .05 from six sites or more. **Not shown:** six sites, likeness of the two orders +.26, where 1 is the same order and 0 none, chance .33.
 
 ## Two hydrophones at one place do not agree
@@ -43,7 +43,7 @@ This we asked after the count. 13 hydrophones have five recordings or more. **Th
 
 So the two numbers are no accident of one recording. **They seem to belong to the spot and not to the place.** The echo comes from a patch at most 45 m away. Each recorder sank from a ship through 700 to 1,300 m of water, and on the slope of a volcano one patch can be bare rock and the next one sand. Other whales in another year or the way in which a recorder hangs could do it, too.
 
-## A ship's sonar goes with the stretch, not with what comes back
+## A lead: the stretch goes with a ship's sonar
 
 ![Two pictures with a dot for each of six sites, from weak ground in the ship's sonar on the left to strong ground on the right. In the left picture, what comes back, the dots are in no order: Kona high and Wake low, both on strong ground. In the right picture, the stretch, they climb from Kauai at .09 over Saipan at .36 to Pearl and Hermes A at .78](../../experiments/rocky-islands/sonar.png)
 
@@ -72,7 +72,7 @@ The programs are those of [T-3821](../../discoveries/two-numbers.md), unchanged.
 
 The plan with all programs was public at 10:26:09 UTC on 27 December ([version](https://github.com/Tenischev/whales2human/blob/8104a4a1eab40031f0cb0de4b3cc5638bffb1233/experiments/rocky-islands/plan.md)), before the first new recording was opened. **Six things changed after that and before the count,** each in a dated note, none with a number of an echo in the new sound at hand: the height of the hydrophones, a second list of recordings, three sonar files, two side programs, and two minutes of a whale instead of three ([all of them, with times](../../experiments/rocky-islands/details.md#what-changed-between-the-plan-and-the-count)). **As the plan first stood, both questions would have ended undecided.** The whales were counted and public at 12:45:34 UTC ([version](https://github.com/Tenischev/whales2human/tree/457b56965992229b1308050931ad1e891ff39fb1/experiments/rocky-islands)). Only then the ship's sonar was read.
 
-All 943 recordings have the checksum of the archive ([SHA-256](../../experiments/rocky-islands/recordings.csv)), and we had opened none of them at full quality before. Echoes of known size and stretch, laid into real clicks by hand, come back with the right stretch and about 1.6 dB too low ([details](../../experiments/rocky-islands/details.md#do-we-get-back-what-we-put-in)). All counts can be made again without sound. No person has checked the programs.
+All 943 recordings have the checksum of the archive ([SHA-256](../../experiments/rocky-islands/recordings.csv)), and we had opened none of them at full quality before. Echoes of known size and stretch, laid into real clicks by hand, come back with nearly the right stretch and about 1.6 dB too low ([details](../../experiments/rocky-islands/details.md#do-we-get-back-what-we-put-in)). All counts can be made again without sound. No person has checked the programs.
 
 ## Who did this before, and what comes next
 
