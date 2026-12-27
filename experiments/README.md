@@ -38083,6 +38083,10 @@ python3 -I experiments/trio_stitch.py "$D" --out "$D/turn-native.wav"
 
 Expect 149 forward and zero reversed links. Files 1362 and 1382 share 4,621 frames. The optional reconstruction keeps both channels at 120 kHz, including surrounding audio. See [source credits](../SOURCES.md#s07-wham-clips) before sharing excerpts.
 
+## Record match against two clocks
+
+[T02 · Record match against two clocks](../theories/current/record-match.md#replay-and-next-test) · [Plan](record-match/plan.md) · [Score](record-match/score.py) · [Recount](record-match/check.py). Expect 8/64 versus 6 for clocks and 18 for recency. Trying every available caller shape gives at most 18 hits.
+
 ## Caller transfer
 
 [T02 report](../theories/failed/caller-transfer.md) · [Plan](caller-transfer-plan.md) · [Follow-up](caller-transfer-followup.md)
