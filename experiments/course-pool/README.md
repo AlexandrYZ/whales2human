@@ -113,3 +113,93 @@ For the reconstruction mentioned on the result page, see the
 [missing earlier files](../../theories/current/turn-forecast.md)
 identified by @weals-theater. The threshold is in commit 564726b06
 and the interval over runs of consecutive dates in f64a91721.
+
+## Which course is shared?
+
+This separate sensitivity check keeps the repeated contributions in
+place. In [T-2289](../pooled-course-power.md) by @Anarh2404, half
+the simulated link came directly from current neighbours. The rest
+came from the pool, which includes those same neighbours. The
+[published 94.4%](../pooled-course-power.txt#L16) reproduces. If the
+background instead comes entirely from earlier movement, the same
+test can miss a large direct term even with perfect measurement.
+
+| Background at half strength | Original 1,297 rows | After removing overlap with own movement |
+|---|---:|---:|
+| Pooled course | 92.94% | 93.27% |
+| Earlier course | 7.62% | 7.16% |
+
+We used 10,000 paired simulations and 2,000 shared resamples of
+54 station-days instead of 1,000 simulations and 400 resamples.
+The first column uses the unrounded observed correlation for
+calibration. With both backgrounds the recipient's own movement proved
+too predictive. Its fitted slope, 1 in the observations, averaged
+1.27 and 1.37. In a second check we removed the part predicted by
+own movement from **all** planted terms before calibration. The
+slopes then averaged 0.995 in both models. Scoring stayed the same.
+
+Holding the pool fixed can make a high current speed go with a low
+earlier one. Their contributions can then cancel. The 0.3 limit
+depends on the background. We do not know which course the whales shared.
+The comparison uses the same rows and cannot estimate the
+share of whales responding. Older tracks can even include the target.
+
+<details>
+<summary>Repeat the comparison on the original three seasons</summary>
+
+Run from the root with Python 3.12 and NumPy 2.3.5. The
+[original code](../pooled_course_power.py) checks both table hashes.
+Only the generated outcomes change. Detection requires the lower
+2.5th percentile above zero after controlling for the pooled course.
+Counts below are out of 10,000. The last column is the mean slope
+on the fitted prediction from own history alone.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python3 -IB - <<'PY'
+from pathlib import Path
+import sys
+import numpy as np
+sys.path.insert(0, str(Path("experiments").resolve()))
+from pooled_course_power import Rows, clip, load, res
+
+day, x, old, now, pool, y = load()
+test = Rows(day, x, old, now, pool)
+own = y - res(y, x)
+err = res(y, np.c_[x, old, now, pool])
+target = test.r(y[:, None])[0, 0]
+assert len(y) == 1297 and test.n == 54 and abs(target - .2251) < .00006
+signs = np.random.default_rng(2289).choice([-1., 1.], (10000, test.n))
+
+def calibrated(w):
+    lo, hi = 0., 10.
+    for _ in range(60):
+        c = (lo + hi) / 2
+        if test.r(clip(own + err + c*w)[:, None])[0, 0] < target:
+            lo = c
+        else:
+            hi = c
+    return lo*w
+
+for adjusted in (False, True):
+    p, o, m = [calibrated(res(w, x) if adjusted else w) for w in (pool, old, now)]
+    for name, background in (("pool", p), ("older", o)):
+        base = own + .5*(background + m)
+        hits, slope = 0, 0.
+        for block in np.split(signs, 25):
+            z = clip(base[:, None] + err[:, None]*block.T[day])
+            lo = test.low_high(z, 2, 2000, np.random.default_rng(1522))[0]
+            hits += int((lo > 0).sum())
+            slope += (own @ z).sum() / (own @ own)
+        print(adjusted, name, hits, round(float(slope)/10000, 3))
+PY
+```
+
+```text
+False pool 9294 1.271
+False older 762 1.374
+True pool 9327 0.995
+True older 716 0.995
+```
+
+</details>
