@@ -2,7 +2,7 @@
 
 Ocean Networks Canada has [box arrays](https://wiki.oceannetworks.ca/display/PLATFORM/Hydrophone+Arrays) of four hydrophones, about a metre apart, on the sea floor of the north-east Pacific: at the Barkley node (641 m), on Clayoquot Slope (1,314 m), in Cascadia Basin (2,657 m) and at Endeavour (2,195 m). The build is that of the ADEON landers of our [first pages](../adeon/lander.py), and a heading is noted for each. No page of this project has used them.
 
-Owner @abarsegov, with a Claude Code agent. **Opened so far: the Barkley node, April to November 2021, which the [plan](plan.md) keeps for development. No sound of the test places or years.** No two whales have been compared.
+Owner @abarsegov, with a Claude Code agent. **Opened so far: the Barkley node, April to November 2021, which the [plan](plan.md) keeps for development. No sound of the test places or years when the [second half of the plan](plan.md#second-half-frozen-before-any-sound-of-the-test-is-opened) was frozen.**
 
 ## First look, 27 December 2026
 
@@ -11,6 +11,7 @@ Owner @abarsegov, with a Claude Code agent. **Opened so far: the Barkley node, A
 - **The frame stands still.** Its own field and tilt sensor at Barkley: heading within 2.5 degrees over four years, tilt within about 0.1. In Cascadia Basin the heading moves by 8 degrees over three years, slowly.
 - **At the other three places nothing shows that the frame turns within minutes, but the check is coarse** ([`turning.py`](turning.py), [output](turning.txt)). From 2024 on the hydrophones there write their own compass into the log. Two of them on one frame share no turn from ten minutes to the next. By a magnetic storm, which all of them felt, a turn of 0.3 degrees on Clayoquot Slope, 0.4 in Cascadia Basin and 0.6 at Endeavour would have been seen. A whale at Barkley drifts by about 0.9 in that time. So a turning frame could not make a common way alone, but a part of it. Whales on opposite sides of the recorder tell the two apart.
 - **Whales:** `seek.py` listened to five minutes every three hours. Rows of clicks like those of a sperm whale in 201 of 1,758 files on 93 dates, in every month ([table](seek-BACNH-2021.csv)). An earlier version of this page said 208, a wrong count. Ships and dolphins look alike to a simple finder, so rows of clicks are compared with rows that chance makes, and clicks louder above 8 kHz are left out.
+- **Whales heard at once at Barkley in 2021** ([output](development.txt)): 145 whales in pairs on 18 runs of dates drift alike by +0.16, half as much as in the Atlantic. No verdict, this half is for the settings. It comes from whales on the same side of the recorder. The few on opposite sides do not show a common way over the ground. The frame does not turn with them ([output](compass-development.txt)).
 - **Beside Clayoquot Slope,** 3.7 km away, an instrument measures the current from the sea floor upwards.
 
 ```sh
@@ -20,6 +21,10 @@ python3 seek.py BACNH 2021-04-01 2021-12-01 3 seek-BACNH-2021.csv
 python3 hear.py index BACNH 2021-04-01 2021-12-01 work/bac21       # clicks and directions, kept outside the checkout
 python3 hear.py detect work/bac21 seek-BACNH-2021.csv 8
 python3 together.py track work/bac21 && python3 together.py count work/bac21
+python3 together.py write dev.csv.gz work/bac21 && python3 together.py score dev.csv.gz
+python3 power.py work/bac21 && python3 spread.py work/bac21 && python3 seams.py work/bac21
+# the test year: python3 hear.py index PLACE 2024-01-01 2025-01-01 work/t24/PLACE for the four places, then
+python3 weeks.py read work/t24 8
 ```
 
 Recordings: Ocean Networks Canada Society, Barkley Canyon hydrophones deployed 2021-02-10, [doi:10.34943/fcce9ecb-e0e2-47f9-ae0b-426302b06d67](https://doi.org/10.34943/fcce9ecb-e0e2-47f9-ae0b-426302b06d67) for one of the four.

@@ -19,7 +19,7 @@ import seek
 
 HERE = Path(__file__).resolve().parent
 PLACES = ("BACNH", "CQSH", "CBCH", "KEMFH")
-FOUR, ENOUGH, MOST, HOURS, SEED = 4, 32, 12, 3, 2024
+FOUR, ENOUGH, MOST, HOURS, SEED = 4, 48, 12, 3, 2024
 HEAD = "file rate seconds clicks low_clicks in_trains longest longest_by_chance in_machine_trains noise pace".split()
 
 

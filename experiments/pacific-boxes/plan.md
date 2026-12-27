@@ -83,3 +83,53 @@ Nothing of these recordings has been seen yet, not even their sampling rate. In 
 - First on single tracks: how often the two halves differ by more than 0.3 ms. The room for whales that came back is the share of returning pairs times that rate, over the share of pairs of different size. The whole interval has to lie above it, and turned runs of dates come as high in at most 2.5%, with and without the heaviest run.
 - Expected from the Atlantic: course and depth pass, the pace does not. **A pass here is a repeat in another ocean, a miss with 16 runs or more counts against us.**
 - "Surely two" is written for a measure if it passes by the size rule, or by both distance rules above.
+
+# Second half, frozen before any sound of the test is opened
+
+Written 27 December 2026, 16:21 UTC. The first half above is unchanged.
+
+## What has been seen until now
+
+- **Sound:** only the development half, Barkley node, April to November 2021 (five minutes every three hours, then 6,701 sets around whales). 
+- **What the development half shows** ([output](development.txt)): 145 whales in pairs, 18 runs of dates, score **+0.16**, reached by turned whales in 1.2%. So a common way half as strong as in the Atlantic may be there, or not one: whales less than 60 degrees apart make it (+0.20), and the few more than 90 degrees apart go round the recorder the same way and not over the ground (score -0.20, 49 pairs). Two runs hold two thirds of the weight, without the heaviest it is +0.10. An earlier look at part of it gave -0.01. **This was looked at for the settings and has no vote.**
+- **Of the test, no sound:** the lists of files of 2024, the minute logs of the hydrophones on 53 days of 2024 (compass and tilt), and the current at Bullseye. Not a click, not a count of whales.
+- @abarsegov is the only one who listens here, as far as the project's pages and pull requests show.
+
+## Test, made narrower
+
+- **The year 2024 at all four places,** 1 January to 29 December, 52 weeks. All other years and dates of the test half stay closed, for a repeat by whoever wants one.
+- **Weeks in random order** (seed 2024, [`weeks.py`](weeks.py)), the same weeks at every place, four at a time. H2 is heard for five minutes every three hours. Around a file with a whale (90 minutes to either side) at most three pieces of 40 minutes a day are read with all four hydrophones. On the development half this keeps 11 of 18 runs of dates with a third of the work ([output](spread.txt)).
+- **It ends with the first step that brings 48 runs of dates with two whales at once,** or with the year. So many, because the development half promises no more than half the likeness of the Atlantic. The program that decides prints counts and never a drift.
+- Only sets whose four files start at the same millisecond. That is over 99% of the sets of 2024 at every place.
+- Then `write` and `score` of [`together.py`](together.py) once, all places together.
+
+## Settings, as they came out of the development half
+
+- Clicks from 7.8 dB, windows of 60 s every 30 s, half width 1.5 degrees, jumps up to 2 degrees, holes up to 90 s, stretches of ten minutes. A pair: 12 degrees apart, 120 s together. Drift by its error, cut at 3. All in `together.py` and [`far.py`](../adeon/far.py) at this commit.
+- A track whose clicks match those of another one at one delay up to 8 s, also a slowly changing one, is an echo and left out.
+- The shape of each array comes from its own loud clicks ([`box.py`](box.py)). **A place counts only if at least 95% of them fit it** (Barkley 98.3%). Otherwise it is left out and the text says so.
+- A track whose intervals are alike to 1% in at least half of its minutes is a machine and left out. At Barkley there was none.
+
+## Verdict, with numbers
+
+- **Held, failed, undecided** as in the first half. The limit is 2.5% of 10,000 turnings, with 16 runs or more.
+- **What it can find** ([output](power.txt)), from whales as they are heard at Barkley: a likeness as in the Atlantic (0.44) in 85% with 16 runs and 98% with 32, half of it in 42%, 64% and with 48 runs 80%. Where nothing is shared 2 to 3% pass.
+- **"As strong as in the Atlantic is ruled out"** is written if the test fails and the score is below +0.08 with 16 runs, +0.14 with 24, +0.18 with 32, +0.23 with 48 ([output](atlantic.txt)).
+- Without a vote: every place alone, without the heaviest run, whole runs turned, runs drawn again.
+
+## Rivals, as they can be checked now
+
+1. **The recorder turns.** Pairs less and more than 90 degrees apart, as planned. A turning recorder makes the plain product of the drifts positive on both sides, a common way only on the same side. If the score passes and the pairs more than 90 degrees apart have a score below 0, the text says that a turning recorder is not excluded. **No sound that stands still was found** at Barkley, so that check falls away. In its place stand the compasses. At Barkley the frame has a good one: in the development half the whales do not drift with it, slope -0.03 (error 0.13), where a turn that makes a likeness of 0.16 would give -0.75 ([`compass.py`](compass.py), [output](compass-development.txt)). The same is given for 2024. At the other places two hydrophones of a frame would show a turn of 0.3 to 0.6 degrees in ten minutes, and none does ([output](turning.txt)). The whales drift by about 1 degree in that time.
+2. **The current.** Only Clayoquot Slope has a current meter near by, 3.7 km away ([`water.py`](water.py)). Quarter-hour means between 700 and 1,100 m, taken by the hour. The written heading there is 93 degrees. Distances are not known, so 3 km is taken, which is generous to the current: most whales are probably farther. By made-up whales the rule names a current that carries them in 75% and one that does not in 1% ([output](water-try.txt)). Given only with 8 runs or more there. For the other three places nothing can be said about the current.
+3. **Echoes and one whale twice:** see the settings.
+4. **The water bends the sound sideways.** Whales far away on one side would then seem to drift together. If the pairs less than 60 degrees apart have a score above 0 and those 60 to 120 and more than 120 degrees apart have none (0 or below), the text says that bent sound is not excluded.
+5. **Clocks.** The bearings do not jump where one file ends and the next begins (Barkley, [`seams.py`](seams.py)). The same is given for each place.
+
+## The second question
+
+- Its unit, rules and verdict stay. It is asked if at least 100 hunting whales of one place have a distance ([`ranged.py`](ranged.py)), counted before any likeness. At Barkley very few have.
+- By body size it is asked if the read weeks hold at least 16 runs of dates with whales of clear and unlike size 1 to 45 minutes apart. Sizes are read in a second pass over the sets with whales, by the unchanged rules of [`size.py`](../depth-elsewhere/size.py), before any likeness. The course is then the drift by its error, as in the first question, since distances are missing. The depth cannot be asked without distances. **This is a new measure of the course,** so it is written as exploratory unless it is planned again.
+
+## If it holds
+
+It says that whales heard at once off Canada tend to go one way, as off the eastern United States. It does not say that they follow each other, and nothing about a single click.
