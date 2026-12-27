@@ -32546,7 +32546,7 @@ The first is the planned test. Expect **+0.165 (+0.067 to +0.323)**, 946 pairs o
 
 ## Are they surely two whales
 
-[Page](two-ends/README.md), [plan](two-ends/plan.md). Whether an earlier and a later whale of [T-2097](../discoveries/shared-hour.md) could be one, judged by where each track starts and ends. From published tables, no sound, Python 3.11 with numpy, ten minutes:
+[Page](two-ends/README.md), [plan](two-ends/plan.md). Whether an earlier and a later whale of [T-2097](../discoveries/shared-hour.md) could be one, judged by where each track starts and ends. From published tables, no sound, Python 3.11 with numpy, one minute:
 
 ```sh
 cd experiments/two-ends
