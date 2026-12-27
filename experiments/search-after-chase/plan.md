@@ -123,3 +123,21 @@ and ≤5% rotations as good per date. Otherwise inconclusive.
 
 Python 3.11+ from root:
 `python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows`.
+
+### Implementation details before scoring, 27 December
+
+Joint upper bound is exclusive for all completed marks. At t include
+only marks that start before and end by t, including B. Look back on
+both tags to the joint start, except the preceding-mark and copy scans
+which see the whole recorded prefix. For shifts move all A timestamps
+by the offset, with all B times unchanged. Use numeric row IDs from
+the unnamed first column. Use unrounded source intervals for the pace
+sign (no tolerance). Apply subset checks on fixed fits unless explicitly
+refitting. A deleted hour means all B decisions with the same floor
+of t/3600 s in that deployment. The stronger overlap check requires
+the B train inside joint bounds. Screen copies of the prior B train,
+last known return and older A marks additionally in a sensitivity
+(remove a case if any B input matches a completed A mark). Check a
+synthetic identical train pair against the copy rule even if none
+occur. Keep the two rotations independent and weight combinations
+equally. Missing positions affect only the range check.
