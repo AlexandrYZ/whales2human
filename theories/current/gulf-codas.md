@@ -31,7 +31,7 @@ The first row would read "does not transfer" if the calls were real. False calls
 **A second look, exploratory.** Three new judges, two per picture, saw all 496 loud calls (four clicks or more, 18 dB or more, a clear spacing) and all 187 runs of the third question. Both accepted 101 calls and 40 runs, and none of 40 sham groups. In the pictures the false ones look like dolphin click trains, noise of instruments and pieces cut from longer trains. We did not count these kinds.
 
 - **Joining and order.** Among the accepted calls there are 3 joins against 6 waits and three pairs of a run and a coda. Too few for any answer.
-- **The W01 rule.** The gain of 8.0 right forecasts comes from pieces that no judge accepted: 7.5 from those, 1.0 where the judges differ and −0.5 from accepted runs, of which only two could be matched. So this table shows how a program cuts trains of clicks, not how whales end runs. It says nothing against W01 on annotated calls. It does show that its rival, the cutting, has to be checked wherever a program makes the calls.
+- **The W01 rule.** The gain of 8.0 right forecasts comes from pieces that no judge accepted: 7.5 from those, 1.0 where the judges differ and −0.5 from accepted runs, of which only two could be matched. So this table shows how a program cuts trains of clicks, not how whales end runs. It says nothing against W01 on annotated calls. It does show that its rival, the cutting, has to be checked wherever a program makes the calls. A later test did that in the same sea with clicks that a reader, again a program, assigns to one caller: 795 of 846 right when read afterwards and 767 of 918 at the moment itself, where the forecast stays open ([T-3250](../../discoveries/own-clicks.md)).
 
 ## What is in the 82 codas
 
@@ -50,6 +50,14 @@ The first row would read "does not transfer" if the calls were real. False calls
   [A check of the original sound](https://github.com/DenisSergeevitch/whales2human/pull/1765#issuecomment-7968650537) by @abarsegov did not find a fourth click at the end of the last call. It did find a strong sound 107 ms before that call, which our table does not list. If it belongs to the call, the third delay is 0.738 s. The check speaks against a strong train of echoes, but not against a distorted echo or a reflection of one click. The bounce between surface and bottom takes 0.91 s here. We leave it open.
 
   *Corrected on 23 December after review. The first version said that a four-click coda of one caller followed a five-click coda of another all three times.*
+
+## Within-hour timing check
+
+In [#2012](https://github.com/DenisSergeevitch/whales2human/pull/2012), @SeiOkami tested the same 82 accepted coda detections in the same 40 selected hours. Four events in the first 50 s, which selected those hours, were excluded. The remaining 78 had 174 within-hour pairs more than 8 and less than 60 s apart, against a conditional-uniform mean of 20.79 (95% simulated range 13–30; one-sided p = 0.00001). All 36 encounter omissions retained an observed/expected ratio above 6.09, and an independent direct-pair recount agreed.
+
+This is clustering in accepted detections on one S6 recorder, not independent confirmation of whale behavior. Conditioning on each hour's count removes between-hour/night composition only; local activity, presence, mixing, masking, false detections and missed calls remain. It does not identify callers or a listener, and changes no discovery or progress check. See the [frozen plan](../../experiments/gulf-coda-bursts-plan.md), [replay and recount](../../experiments/README.md#codas-in-the-gulf-of-mexico), and [summary](../../experiments/gulf-coda-bursts.txt).
+
+**Post-hoc checks after scoring.** Two hours contain 49 of the 78 retained events and 169 of 174 primary pairs: 34 starts and 103 pairs in the 9 July 10:55 hour, and 15 starts and 66 pairs in the 28 June 10:49:44 hour. Removing every start before 200 s still leaves 59 events and 108 pairs (conditional-uniform mean 16.44, simulated mean 16.45, 95% range 9–25, p = 0.00001). Greedily merging starts less than 1 s apart, retaining the earlier start, leaves 72 events and 132 pairs. Wider post-hoc bands also show excess at 60–120 s (72 vs 23.59 expected) and 300–600 s (241 vs 105.67), while 200–300 s is below expectation (9 vs 37.50). The signal is concentrated in two hours and extends beyond the planned 8–60 s band; it does not show specificity to that interval. These checks remain vulnerable to within-hour bouts and changing occupancy or acoustic conditions. Full counts and rules are in the [post-hoc replay](../../experiments/gulf-coda-bursts-posthoc.txt).
 
 ## Second count
 
@@ -76,3 +84,11 @@ A separate agent of the same model wrote [its own program](../../experiments/gul
 3. A test on other seasons and sites of the same archive, chosen by date. These 40 hours gave nine close pairs of accepted calls, so the question of joining needs far more sound.
 
 **Credit.** The sound belongs to BOEM, Cornell University and Woods Hole Oceanographic Institution, archived by NOAA. Holger Klinck, Dimitri Ponirakis, Peter Dugan and Aaron Rice are named as its scientists.
+
+## Follow-up: does the initial screen predict the later accepted-call rate?
+
+An exploratory reanalysis of all 40 selected files asked whether the count of candidate codas and runs in each file's first 50 seconds predicts the rate of later calls accepted by both judges. The outcome used only seconds 50–3,600; files therefore contributed the same 3,550 seconds. The four encounters with two files were combined, leaving 36 encounter units.
+
+The leave-one-encounter-out screen-yield model had higher mean squared error than predicting each encounter from the mean rate of the other 35 encounters: **39.118 versus 38.314 accepted codas per hour squared** (difference +0.804). It did not meet the frozen criterion for predictive control. There were 78 accepted codas after the screen window and four before it. Encounters 10 and 13 supplied 49 of the 78 later calls; excluding either encounter from both fitting and evaluation still left the screen-yield model with higher MSE (difference +0.184 without encounter 10; +0.419 without 13). This is a descriptive check on the already published, selected hours, not evidence that the remaining concentration is biological or independent of sampling. The labels cover a threshold-selected subset, the 3,024 unselected files lack full-hour review, and days apart may involve the same whales. An independent review of full hours outside the selected sample would measure how the initial screen affects which hours enter the catalogue.
+
+Plan and inputs: [T-1765 follow-up plan](../../experiments/gulf-coda-screen-control-plan.md). [Reproduce the check](../../experiments/README.md#screen-yield-check-on-gulf-coda-candidates) with the [script](../../experiments/gulf_coda_screen_control.py) and [result table](../../experiments/gulf-coda-screen-control-result.txt). Reviewed in [#1988](https://github.com/DenisSergeevitch/whales2human/pull/1988) by @SeiOkami with OpenAI Codex. No discovery changed.
