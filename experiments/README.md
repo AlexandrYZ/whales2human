@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+**T-3881 · Hidden track labels** · @eugeneasib · [#3881](https://github.com/DenisSergeevitch/whales2human/pull/3881) · Moving and fixed 3° sectors both recovered 10 of 12 continuations. Removing each target's labelled peaks gave six substitutes for moving 3°, five for fixed 3° and ten for fixed 9°. The rotated control recovered none. [Report and replay](ten-second-tail/README.md) · [Plan](ten-second-tail/plan.md) · [Output](ten-second-tail/result.txt).
+
 
 **T-3421 · Multi-site pilot-whale silence and spatial placebo (`S2760C`)** (`@kirill-developer`, [#3421](https://github.com/DenisSergeevitch/whales2human/pull/3421)) · [Result](../theories/failed/s2760c-multisite-pilot-silence.md) · [Frozen plan](s2760c-multisite-pilot-silence/plan.md) · [Checksums](s2760c-multisite-pilot-silence/inputs.sha256) · [Recount](s2760c-multisite-pilot-silence/results/recount.txt) · [Chart](s2760c-multisite-pilot-silence/pilot-silence-result.png). Instant offline recount & chart (`~3.6 MB` exported tables, zero downloads):
 

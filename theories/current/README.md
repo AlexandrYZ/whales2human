@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-3881 · Hidden track labels](ten-second-tail.md) · Moving and fixed 3° sectors both recovered 10 of 12 continuations. Removing each target's labelled peaks gave six substitutes for moving 3°, five for fixed 3° and ten for fixed 9°. The rotated control recovered none. Use a second receiver on separate dates with complete annotation to adjudicate hidden labels. Leave third-minute continuations unscored. @eugeneasib · [#3881](https://github.com/DenisSergeevitch/whales2human/pull/3881)
+
 [T-3582 · The old beat after an early peak](early-peak.md) needs direct arrivals from identified sources on new arrays. The second recorder gained 11.29 points on average but lost in four of eight weeks.
 
 [T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?](repeat-contrast.md) The direction changes with overlap selection and a single date. The next test needs independently located callers on new dates.
