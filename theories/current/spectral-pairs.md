@@ -8,6 +8,8 @@ After removing broad slope and a tag profile, does detail recover more linked vi
 
 Match only equal click counts at similar pace, pose and level. The 40 directed choices share events. Catalogue links cannot establish the caller or a listener. Only two dates contributed competing pairs. The stricter pose and level screen left one. The cutoffs use observed alternatives and cannot certify field accuracy.
 
+**After review.** Continuous random distances average 10.92% on 119 and 14.29% on 091. The 5% count score reflects ties. Evidence for detail comes mainly from 119, with one of six on 091 readily explained by chance.
+
 **Next check**
 
 Check a threshold fixed on separate dates with independently localized sources and measured bearings.

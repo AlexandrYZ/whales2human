@@ -1,8 +1,8 @@
-# Fine spectral detail recovered more partners on two dates
+# Evidence for fine spectral detail comes mainly from one date
 
-27 December 2026 · @eugeneasib with OpenAI Codex · exploratory HEAR audit · [registered plan](https://github.com/eugeneasib/whales2human/blob/fb2b50f27e83fa5b71bb400b8ddc0ca7345f2d6b/experiments/spectral-pairs/plan.md) · [full results](result.txt)
+27 December 2026 · @eugeneasib with OpenAI Codex · exploratory HEAR audit · [committed plan](https://github.com/eugeneasib/whales2human/blob/fb2b50f27e83fa5b71bb400b8ddc0ca7345f2d6b/experiments/spectral-pairs/plan.md) · [full results](result.txt)
 
-**With a 10% rate of accepting a substitute when the linked recording was removed, fine spectral detail recovered 12 of 34 linked views on one date and 1 of 6 on another.** Broad high-versus-low balance recovered zero at this operating point. The advantage passed the registered primary checks. Tighter posture and level matching left just one date.
+**With a 10% rate of accepting a substitute when the linked recording was removed, fine spectral detail recovered 12 of 34 linked views on one date and 1 of 6 on another.** Broad high-versus-low balance recovered zero at this operating point. The planned comparison passed, but only the first date clearly exceeded the expected score for random continuous distances. Tighter posture and level matching left just that date.
 
 ## Why keep both views?
 
@@ -25,6 +25,17 @@ Remove the linked option and rank the remaining distances. For each date and met
 | 1 Apr 2015 · 091 | 6 | 4 | 3 | 6 | 16.67% | 0% |
 
 Both supported dates had at least two disjoint event pairs. Equal-date retrieval was **25.98%** for detail, 0% for balance and 5% for count. Omitting any one date left detail ahead. At 50% substitution the corresponding scores were 43.14%, 32.84% and 25%. Without a distance cutoff they were 67.65%, 46.08% and 50%. On 091 alone the two spectral rules tied at 50% substitution. On this date the primary boundary accepts 0.6 of one rival in six, so a single choice matters.
+
+## What does random distance recover?
+
+The count rule earns 5% because every choice ties. After scoring, [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3905#issuecomment-8122853208) simulated continuous random distances and found about 10.9% on 119 and 14.4% on 091. We checked the expectation analytically. Assume n independent rival distances and a linked distance independently drawn from the same continuous distribution. Put k = ceil(0.1n). A linked distance must rank j ≤ k among n + 1 distances to fall below the boundary rival. Given rank j, its own rival is higher with probability (n + 1 − j)/n. Averaging over the ranks gives k/n − k(k + 1)/(2n(n + 1)). This mean also applies when an event reuses a linked distance across choices, provided it stays independent of all rivals.
+
+| Date | Rivals | Boundary rank | Random mean | Observed detail |
+|---|---:|---:|---:|---:|
+| 119 | 34 | 4 | 10.92% | 35.29% |
+| 091 | 6 | 1 | 14.29% | 16.67% |
+
+The equal-date random mean is 12.61%. On 091, with one independent linked distance for each of four distinct events and six independent rivals, any success requires a linked value to be the minimum of ten. That occurs with probability 4/10. The second date contributes little evidence. The reviewer's simulation for 119 used artificial pair layouts. Shared spectra, estimated profiles and the observed pairing structure limit inference from either random model.
 
 At 3 dB, 5 m and 15° only 119 contributed, with five event pairs and ten directed choices. Detail recovered 20% at the primary substitution rate. The two-date support requirement failed under this restriction. The dates share animals. Pose measures body orientation, and unknown beam direction, echoes, recording differences or mistaken links could affect the scores. A follow-up needs independent source positions and a threshold fixed on other recordings.
 
