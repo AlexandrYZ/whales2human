@@ -35,8 +35,8 @@ B history. Restoring the merged recording sections on 2 March through
 S01 preserved these counts. Censoring every later start and second mark
 preserved all 112 decisions and input vectors.
 
-All 112 had two measured opening intervals. Two pairs crossed the tag
-attachment limits. Another 18 had a possible shared click anywhere in
+All 112 had two measured opening intervals. Both starts in each of two
+pairs fell after estimated tag release. Another 18 had a possible shared click in
 the pair (within 3 ms). No other exclusions fired. That leaves 92 cases
 on 11 dates in eight groups. Forty-five are from 2 March 2015. Three
 groups have just one case each. We hold neighboring dates and two days
