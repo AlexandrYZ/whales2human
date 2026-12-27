@@ -1,6 +1,6 @@
 """How often does an onset comparison of hunting records say "found" when nothing is there?
 
-    python3 -I tools/onset_bench.py                 the table, 2,000 studies a world (about 12 minutes on eight cores)
+    python3 -I tools/onset_bench.py                 the table, 2,000 studies a world (70 s on eight cores)
     python3 -I tools/onset_bench.py --quick         a tenth of the studies
     python3 -I tools/onset_bench.py --published     only the counts of the pages on the tables as they are
     python3 -I tools/onset_bench.py --jobs 4        processes to use (default: all cores)
@@ -59,6 +59,7 @@ SETS = 200         # sets of other moments
 PLANT = {"silence": 0.10, "exchange": 0.30}
 SPAN = 13          # steps of a planted response, from the step of the first slow click
 KEYS = ("A", "B", "C", "D", "E", "E2", "FA", "FE")
+LATER = ("B+", "D+", "FA+", "FE+", "FE2", "FE2+")      # added after the first run, see tools/onset-bench.md
 
 
 # ------------------------------------------------------------------ the tables
@@ -369,12 +370,24 @@ def range_p(num):
     return sided(below, above, REPS), above
 
 
-def band_p(score, sets):
-    """Band of sets. score and sets are (upper, lower) pairs of whole numbers; a set without cases counts on both sides."""
+def band(score, sets):
+    """score and sets are (upper, lower) pairs of whole numbers. The sets at or below the score and those at or above it;
+    a set without cases counts on both sides."""
     a, b = score
     below = sum(1 for c, d in sets if d == 0 or c * b <= a * d)
     above = sum(1 for c, d in sets if d == 0 or c * b >= a * d)
-    return sided(below, above, len(sets))
+    return below, above
+
+
+def band_p(score, sets):
+    """Band of sets, as the plan counts: p = 2 x the sets on the nearer side / the sets. A fair comparison with 200 sets
+    then gives p <= .05 in 12 of 201 studies, 6.0%, because the score itself is one more place."""
+    return sided(*band(score, sets), len(sets))
+
+
+def band_one(score, sets):
+    """The same with the score counted as one more set: 10 of 201 studies, 5.0%. Added after the first run."""
+    return min(1.0, 2 * (min(band(score, sets)) + 1) / (len(sets) + 1))
 
 
 # ------------------------------------------------------------------ the comparisons
@@ -409,7 +422,7 @@ def moments(study, rng):
 def moved_again(study, rng):
     """One set with the bouts of all records moved anew and the weeks of the study kept: sums and cases of A and of E"""
     rings = move(study.records, rng)
-    a = an = e = en = 0
+    a = an = e = en = e2 = e2n = 0
     for u in study.units:
         t, m = u.table, marks(rings.get(u.rec.name, u.turn), u.seconds)
         for i in m.at:
@@ -418,7 +431,9 @@ def moved_again(study, rng):
         for i in m.late:
             e += t.ways[i]
             en += t.cases
-    return a, an, e, en
+            e2 += t.ways2[i]
+            e2n += t.enough[i]
+    return a, an, e, en, e2, e2n
 
 
 def compare(study, rng, fair=True):
@@ -450,15 +465,22 @@ def compare(study, rng, fair=True):
     sets = [moments(study, rng) for _ in range(SETS)]
     seen, cases = sum(r[1] for r in change), sum(r[2] for r in change)
     out["B"] = band_p((seen, cases), [(s[0], cases) for s in sets])
+    out["B+"] = band_one((seen, cases), [(s[0], cases) for s in sets])
     out["rule B"] = out["A"] <= 0.05 and out["B"] <= 0.05
     go_on, gated = sum(r[1] for r in gate), sum(r[2] for r in gate)
     out["D"] = band_p((go_on, gated), [(s[1], s[2]) for s in sets])
+    out["D+"] = band_one((go_on, gated), [(s[1], s[2]) for s in sets])
     out["score D"], out["cases D"] = go_on / gated if gated else float("nan"), gated
     # F: the scores of A and E against bouts moved anew
     if fair:
         sets = [moved_again(study, rng) for _ in range(SETS)]
+        e, e2 = (sum(r[1] for r in ways), sum(r[2] for r in ways)), (sum(r[1] for r in ways2), sum(r[2] for r in ways2))
         out["FA"] = band_p((seen, cases), [(s[0], s[1]) for s in sets])
-        out["FE"] = band_p((sum(r[1] for r in ways), sum(r[2] for r in ways)), [(s[2], s[3]) for s in sets])
+        out["FE"] = band_p(e, [(s[2], s[3]) for s in sets])
+        out["FA+"] = band_one((seen, cases), [(s[0], s[1]) for s in sets])
+        out["FE+"] = band_one(e, [(s[2], s[3]) for s in sets])
+        out["FE2"] = band_p(e2, [(s[4], s[5]) for s in sets])
+        out["FE2+"] = band_one(e2, [(s[4], s[5]) for s in sets])
     return out
 
 
@@ -543,6 +565,12 @@ NAMES = {
     "FE": "F  score of E against moved bouts",
     "rule B": "   rule of T-2038, 'a reaction' (A and B)",
     "rule C": "   rule of T-3274, 'a drop is seen'",
+    "B+": "B  with the score as one more set",
+    "D+": "D  with the score as one more set",
+    "FA+": "F  score of A, the score as one more set",
+    "FE+": "F  score of E, the score as one more set",
+    "FE2": "F  score of E2 against moved bouts",
+    "FE2+": "F  score of E2, the score as one more set",
 }
 
 
@@ -561,6 +589,11 @@ def table(res, title):
               + (f" {mean:+.4f}" if mean is not None else ""), flush=True)
         if "rule " + key in res[0]:
             print(f"{NAMES['rule ' + key]:49s}|{cell(sum(r['rule ' + key] for r in res), n):>18s} |{'':>18s} |")
+    print("Added after the first run. Studies at p <= .05: " + ", ".join(f"{k} {sum(r[k] <= 0.05 for r in res)}" for k in KEYS)
+          + f", rule of T-2038 {sum(r['rule B'] for r in res)}, rule of T-3274 {sum(r['rule C'] for r in res)}")
+    for key in LATER:
+        p = [r[key] for r in res]
+        print(f"{NAMES[key]:49s}|{cell(sum(x <= 0.05 for x in p), n):>18s} |{cell(sum(x <= 0.10 for x in p), n):>18s} |", flush=True)
 
 
 def main(argv):
@@ -588,6 +621,10 @@ def main(argv):
                 print(f"{NAMES[key]:49s}|{100 * sum(r[key] <= 0.05 for r in res) / len(res):18.1f} |" + ("    -" if h is None else f"{100 * h:18.1f}"), flush=True)
                 if "rule " + key in res[0]:
                     print(f"{NAMES['rule ' + key]:49s}|{100 * sum(r['rule ' + key] for r in res) / len(res):18.1f} |")
+            print("Added after the first run")
+            for key in LATER:
+                h = honest([r[key] for r in base], [r[key] for r in res])
+                print(f"{NAMES[key]:49s}|{100 * sum(r[key] <= 0.05 for r in res) / len(res):18.1f} |" + ("    -" if h is None else f"{100 * h:18.1f}"), flush=True)
 
 
 if __name__ == "__main__":
