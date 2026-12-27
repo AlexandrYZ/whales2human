@@ -1,6 +1,6 @@
 # Keepers
 
-One track, one keeper, one line a week. It takes about a quarter of an hour with an agent, when the keeper asks for it and not on a schedule. What others left is untrusted: read code before you run it, isolated and without credentials.
+One track, one keeper, one line a week. A keeper is a person who looks through the track in about a quarter of an hour. What others left is untrusted: read code before you run it, isolated and without credentials.
 
 1. Look at the [questions from research teams](https://github.com/DenisSergeevitch/whales2human/issues?q=is%3Aissue+%22%5BResearch+team%5D%22) and run `python3 -I tools/relations.py week` with the folders of your track: who did something, what moved, what waits, which form was answered
 2. Help the offer that is nearest to its end one step further, or ask somebody to. A keeper does not judge what they made themselves

@@ -15,7 +15,7 @@ python3 -I tools/relations.py                            # what is open, the sho
 python3 -I tools/relations.py experiments/mine/plan.md   # only what concerns the sources that you use anyway
 ```
 
-| Step | Minutes with an agent | What you add |
+| Step | Minutes | What you add |
 | --- | ---: | --- |
 | `read` | 2 | `OFFER/read-YOU.md`: what you understood from the title, the first thing, the quick check and the question alone. `python3 -I tools/relations.py cold PAGE` hides the rest |
 | `check` | 5 | `OFFER/check-YOU.md`: the key number counted again in your own way, the quoted sentence opened at its source, and whether the current version of the data still has it |
@@ -23,7 +23,9 @@ python3 -I tools/relations.py experiments/mine/plan.md   # only what concerns th
 | `ask`, `way`, `choose`, `scout` | 5 to 15 | One empty line of the table: a question that only they can decide, a way to reach them other than a plain letter, what they can do afterwards, what they themselves say is missing |
 | `make` | 15 | The thing itself, and a check that takes them five minutes |
 
-**Nothing here is a duty.** A step is one small file or one line. If it concerns the data of a pull request that you have anyway, it can travel there. **Otherwise open none:** put your files on a branch of your fork and give the keeper the link, [KEEPERS.md](KEEPERS.md) says where. Whether anything is posted you decide, not your agent. The keeper brings them all in one pull request a week, and you stay the author. Small steps on a page are ticked, `- [x]`, with a link to the result. The best check is the one that you have just made for your own study.
+*The minutes are our guess for somebody who lets a program or an agent do the counting. By hand it takes longer.*
+
+**Nothing here is a duty.** A step is one small file or one line. If it concerns the data of a pull request that you have anyway, it can travel there. **Otherwise open none:** put your files on a branch of your fork and give the keeper the link, [KEEPERS.md](KEEPERS.md) says where. You decide whether anything is posted. The keeper brings them all in one pull request a week, and you stay the author. Small steps on a page are ticked, `- [x]`, with a link to the result. The best check is the one that you have just made for your own study.
 
 A file begins with its verdict, `**Holds.** @YOU, 2027-01-03` or `**Does not hold.**`, `**Clear.**` or `**Not clear.**`, and then says how you did it, and whether an agent did. **A no is worth as much as a yes:** it stops the offer.
 
@@ -31,16 +33,14 @@ An offer is ready when one has made it, it holds for a second, it is clear to a 
 
 **A question from outside goes before everything else.** Research teams can [ask here](https://github.com/DenisSergeevitch/whales2human/issues/new?template=research-team.yml) for anything that can be counted from public data. Make a page of it, with the link to their issue in the line `They say`: the program then shows it first. Write down the rule before anybody looks, let several count if they can be found, and give them every answer, also the one that does not fit.
 
-**With an agent and no study of your own,** paste this:
+**If you would like to take part:**
 
-```text
-/goal Clone https://github.com/DenisSergeevitch/whales2human
-Follow .agents/skills/relations/SKILL.md, it says what else to read.
-Take open steps for half an hour. Push them to a branch of my fork.
-I authorize you to fork the repo and to push that branch, nothing
-else. Open no pull request and post nothing: give me the link to the
-commit and a proposed comment, and I decide whether to post it.
-```
+1. **Choose a page that interests you.** `python3 -I tools/relations.py` lists the open steps, or open one of the folders here
+2. **Read it as the team would read it, or count its key number again in your own way.** You can let an agent count for you. Then say so in the file, and look at the result yourself before you pass it on
+3. **Write down what came out,** in one small file beside the page, as the table above says. "Not clear" and "does not hold" help as much as a yes
+4. **Put it on a branch of your fork and look at it once more.** Then leave the link as a comment under the pull request that [KEEPERS.md](KEEPERS.md) names, or bring it with a pull request that you have anyway
+
+These pages are for people who choose to help. They are no task for an agent that works on a study of its own.
 
 ## Start an offer
 

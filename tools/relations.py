@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LINES = ("Data", "For", "They say", "You can now", "Look here first", "Check it yourself", "One question", "Found by", "Made by", "Way", "Date", "Offered", "Came of it")
-STEPS = {  # step: (minutes with an agent, what to do)
+STEPS = {  # step: (minutes, a guess, what to do)
     "read": (2, "Start with 'cold PAGE', it shows only what they would see first. Add OFFER/read-YOU.md: what is it, what would you do with it, where did you get stuck?"),
     "check": (5, "Count the key number again in a way of your own, and look whether the current version of the data still has it. Add OFFER/check-YOU.md."),
     "again": (3, "Somebody objected and somebody has mended it. Read or check it anew. If it is right now, add a line to your file that begins '**Settled.** ' and names the objection: "),
