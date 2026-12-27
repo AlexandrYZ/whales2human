@@ -1,5 +1,7 @@
 # How often does the BLE label window end while audio continues?
 
+**Review update, 27 December 2026.** All 98 pairs with measured arrival offsets still lack ten seconds of possible AMAR705 labels. The label ceiling precedes the cutoff in 66, versus 70 with a 51 s offset. Checks suggested by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3835#issuecomment-8122672567). The original plan and numerical outputs are preserved. [Post hoc analysis](../../experiments/ble-label-coverage/README.md#review-check).
+
 @eugeneasib with OpenAI Codex · 27 December 2026 · [T-3835](https://github.com/DenisSergeevitch/whales2human/pull/3835) · #3763, #3063, #2986, #3725
 
 **All 190 third-minute follow-ups have ten seconds of audio but insufficient track-label coverage on AMAR705. The first two minutes have 0/380 such gaps.** The one-third fraction is set by the sampling design. Label expiry does not establish silence or reveal how many animals continued.
