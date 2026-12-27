@@ -124,3 +124,18 @@ sign probability 1/4, one day 1/2). No absent response claim.
 Replay with python -I experiments/short-path/audit.py PATH_TO_S04.
 Independently recount from sheets and check feasible lags without
 the slope intersection. Report uncertainty from losing either date.
+
+### Coding note, 27 December, before scoring
+
+A midpoint is the arithmetic mean without rounding. The older placebo
+also uses the midpoint with B history. Require a second mark strictly
+after t. Check shared marks over the entire A and B rows. The narrow
+lag sensitivity leaves error at 2 ms. Use the same rule for all
+synthetic trials, without screening planted arrivals for collisions
+or clipping after normalization. A donor must also have the three
+usable background windows (indices 1,3,4) as must every target, so
+both k panels share the same targets. Use −x−0.7 delayed x, take RMS
+after distortion and use the target's own background for both labels.
+Conditional forecast errors are descriptive also for all eligible
+starts regardless of A length. Each date stands alone. No pooling
+to pass a gate.
