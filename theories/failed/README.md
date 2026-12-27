@@ -13,6 +13,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-3520 · Directional timing corrections](paired-regimes.md) | No direction rule passed the joint check across 20,000 forecasts. | Compare against the same sign rule without timing. |
 | [T-3525 · Changes between calls](paired-innovation.md) | The leading contrast gained on one date only. | Control for each call separately and check for shared calls. |
 | [T-3530 · Rate of timing change](paired-echoing.md) | The leading rate lost when the smallest date was omitted. | Compare with change alone and pace alone. |
+| [T-3533 · Size of timing change](paired-strength.md) | The leading supported rule lost for both timing directions under equal call weights. | Check gains separately for increases and decreases. |
 | [T-3488 · Four timing cues and five movement paths](paired-panel.md) | 18 retired, two inconclusive. Shifted labels often did as well | Compare the best result with the maximum across shifted forecasts |
 | [T-3492 · Learn depth corrections across dates](paired-residual.md) | The best of 20 beat the learned intercept but lost to persistence on all dates | Compare raw movement and test recovery across dates |
 | [T-3494 · Direct timing corrections](paired-products.md) | 13 retired, seven inconclusive. Every gain reversed on at least one date | Recover raw products and compare with continuing recent speed |
