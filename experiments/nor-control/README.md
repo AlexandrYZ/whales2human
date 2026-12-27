@@ -10,16 +10,20 @@
 
 [Plan before scoring](plan.md) · [All 684 comparisons](pairs.csv) · [Source audit](provenance.md)
 
-Each of 19 Norwegian 2019 lists queried every other list without a clock offset or depth. Each eligible block of 13 clicks got one vote if all 12 gaps matched anywhere within 5 ms each. Query blocks were disjoint, target blocks could overlap. A pair had to win outright in both directions in both halves of each query's elapsed span and score at least ten times the reversed count (minimum ten hits). Here are the decisive cases.
+Each of 19 Norwegian 2019 lists queried every other list without a clock offset or depth. Each eligible block of 13 clicks got one vote if all 12 gaps matched anywhere within 5 ms each. Query blocks were disjoint, target blocks could overlap. A pair had to win outright in both directions in both halves of each query's elapsed span and score at least ten times the reversed count (minimum ten hits). The rule sets no minimum fraction of eligible groups matched. Here are the decisive cases.
 
 | Query → target | Early hits / eligible | Late hits / eligible | Reversed early, late |
 |---|---:|---:|---:|
-| 248a → 248b | 271/862 | 348/951 | 1, 6 |
-| 248b → 248a | 611/2291 | 0/1615 | 3, 1 |
-| 241a → 243a | 1229/1476 | 1518/2310 | 3, 4 |
-| 243a → 241a | 1028/1037 | 1728/1728 | 3, 4 |
-| 241a → 241b | 23/1476 | 19/2310 | 0, 0 |
-| 241b → 241a | 27/1449 | 22/2206 | 0, 0 |
+| 248a → 248b | 271/862 (31.44%) | 348/951 (36.59%) | 1, 6 |
+| 248b → 248a | 611/2291 (26.67%) | 0/1615 (0.00%) | 3, 1 |
+| 241a → 243a | 1229/1476 (83.27%) | 1518/2310 (65.71%) | 3, 4 |
+| 243a → 241a | 1028/1037 (99.13%) | 1728/1728 (100.00%) | 3, 4 |
+| 241a → 241b | 23/1476 (1.56%) | 19/2310 (0.82%) | 0, 0 |
+| 241b → 241a | 27/1449 (1.86%) | 22/2206 (1.00%) | 0, 0 |
+
+**Post-review denominator check.** [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3758#issuecomment-8122466413) suggested checking shares after seeing the counts. Requiring at least 2% or 5% in every winning half leaves only the suspected copy 241a/243a. Without 243a neither floor selects a pair. This rejects the mistaken 241a/b assignment but still misses 248. Neither floor was validated on a second double deployment.
+
+Restricting both hits and eligible queries to starts inside the other tag's [minute span](coverage.md), the first three 248 cells are 271/735 (36.87%), 348/951 (36.59%) and 610/1680 (36.31%). One of 611 early 248b hits starts outside that span. Late 248b has **0/0**, an undefined share. The search still allows a match anywhere in the target list. A minute span alone does not establish continuous audio. [Recount](shares.txt) · [Code](shares.py).
 
 248 won three of four searches. Mean gap alone tied 8, 14 and 11 lists for first in those searches. In late 248b, eight lists beat 248a on pace despite 1582 pace hits. The halves need not cover the same hours. Incomplete lists, unequal opportunities and missing simultaneous coverage can break the test even on one wearer. The late zero does not establish a change in sound production.
 

@@ -23,6 +23,7 @@ Use the [original environment and click file](README.md#replay) plus rdata 1.1.0
 E=experiments/nor-control
 C="$D/clall.txt"
 M="$D/Supplementary_data.Rdata"
+python3 -IB "$E/shares.py" "$C" "$M" | cmp - "$E/shares.txt"
 python3 -IB "$E/coverage.py" "$C" "$M" | cmp - "$E/coverage.csv"
 python3 -IB "$E/fit.py" "$C" "$M"
 python3 -IB "$E/gaps.py" "$M"
