@@ -8,6 +8,8 @@ Can fitting a changing delay on observed bands predict the hidden bands of the s
 
 Compare models within click on four withheld frequency blocks per band. The reversal diagnostic subsequently uses the complete first view. Real echoes remain unresolved. A single coda gives one date its entire score. Binned powers lack phase. Several delays were within 0.1 dB of the optimum in 710 of 812 fits.
 
+Following [@crimeacs’s review](https://github.com/DenisSergeevitch/whales2human/pull/3907#issuecomment-8122854314), a post hoc noisy control matched the smooth error on date 119. At adjacent-bin noise correlation 0.5 the copy model won 0/10 draws for an actual relative amplitude of 0.2 and 10/10 at 0.4. The recorded comparison cannot exclude a weak reflection.
+
 **Next check**
 
 Repeat on raw waveforms with a separate measurement of the direct and reflected path delays.

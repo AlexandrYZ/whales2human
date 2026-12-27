@@ -92,6 +92,47 @@ def known():
     print("aliases verified at 512-d and d+512 samples, sample rate 120000 Hz")
 
 
+def noisy_controls():
+    """Post hoc power check using the same held bands and 168 clicks per draw."""
+    rng = np.random.default_rng(3907)
+    print("rho amplitude smooth_dB copy_minus_smooth_dB copy_wins_of_10")
+    for rho in (.5, .9):
+        groups = []
+        for _ in range(10):
+            noise = rng.normal(size=(168, len(HZ)))
+            for j in range(1, len(HZ)):
+                noise[:, j] = rho*noise[:, j-1]+np.sqrt(1-rho*rho)*noise[:, j]
+            delays = rng.integers(1, 257, size=(168, 1))
+            groups.append((noise, delays))
+        for amplitude in (0., .2, .3, .4):
+            smooth, delta = [], []
+            for noise, delays in groups:
+                # Set noise separately per condition to match the observed
+                # smooth-model error. The copy fit never sets this scale.
+                signal = 2-3*X+X**2+copy(delays, amplitude)
+                def smooth_loss(y):
+                    residual = np.empty_like(y)
+                    for train, test in folds():
+                        coeff = np.linalg.lstsq(SMOOTH[train], y[:, train].T, rcond=None)[0]
+                        residual[:, test] = y[:, test] - (SMOOTH[test] @ coeff).T
+                    return abs(residual).mean()
+                low, high = 0., 15.
+                assert smooth_loss(signal) < 3.074317 < smooth_loss(signal+high*noise)
+                for _ in range(26):
+                    mid = (low+high)/2
+                    if smooth_loss(signal+mid*noise) < 3.074317:
+                        low = mid
+                    else:
+                        high = mid
+                y = signal + high*noise
+                errors = np.mean(abs(reconstruct(y).curves-y), axis=(1, 2))
+                assert abs(errors[0] - 3.074317) < 1e-6
+                smooth.append(errors[0])
+                delta.append(errors[1]-errors[0])
+            print(rho, amplitude, f"{np.mean(smooth):.4f}", f"{np.mean(delta):+.4f}",
+                  sum(d < 0 for d in delta))
+
+
 def summary(rows):
     return " ".join(f"{err:.6f}/{100*agree:.3f}" for err,agree in rows)
 
@@ -139,4 +180,7 @@ def load(tables, sensors, parent):
 
 
 if __name__ == "__main__":
-    audit(load(*map(Path, sys.argv[1:])))
+    if sys.argv[1:] == ["--noise"]:
+        noisy_controls()
+    else:
+        audit(load(*map(Path, sys.argv[1:])))
