@@ -39,6 +39,15 @@ Codex agent also reconstructed the core from the plans alone,
 matching the paired and full ratios and constrained derivatives
 (+40.776246 and −40.776246). These checks reuse the observations.
 
+### What the second implementation adds
+
+The original result.txt already reports the joint omission of 078 and
+091. The second program now reproduces that row on the same data.
+All 157 blank roles occur on sw133b, which has no labelled rows.
+Removing those blanks after duplicate detection cannot change a risk
+set here. The filter could matter if a tag mixed blank and labelled
+rows. Neither change adds independent observations.
+
 ## Who enters
 
 [DSWP recordings, S19A](../../SOURCES.md#s19a-retagged-deployment)
