@@ -37,3 +37,7 @@ Run python3 -I experiments/stretch-change/score.py PATH_TO_S19A. Print screening
 ### 27 December, before the first score
 
 The input reader stopped at missing ICI41. One sw061b row declares 54 clicks in a table with 40 gaps. Keep its onset in order, mark it invalid wherever used and never infer its duration. Focal B subset means Focal=1 on P (known before the return). Older G unavailable or invalid always falls back to z=0. The comparison uses the table's literal type labels including i suffixes.
+
+### After scoring, 27 December
+
+The first run gave fresh vs old 31.4682 vs 33.1260 overall but 34.1648 vs 33.1790 on real G. Keep both. To check a change of date mix, compare G present vs absent on dates with both, scoring each subset separately with those same dates. Also print individual failures of sign transfer, groups, used rows, date breakdown of paired views and the largest loss to repetition. These are diagnostics only.
