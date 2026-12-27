@@ -30,6 +30,8 @@ A whale that copied all it heard would score +1. The frozen verdict is **a share
 
 **The first gap is where they agree.** On the new days its slope on the partner's first gap is +.66 (+.21 to +.81, fairer band +.10 to +.83). For a coda of A's side from the same minute it is +.36. In 30 pairs B started before A's first gap was over, and the slope was still +.53. This look came after the score.
 
+**How special the first gap is stays open.** @abarsegov [shuffled whole codas within time blocks](https://github.com/abarsegov/whales2human/blob/76814479dc555c1270e8709b75ec17ef38581657/experiments/opening-selection.md) after our score. Shuffling within 60 s gives a typical slope of +.32, within 15 s +.69, against our +.66. The short shuffle can reuse the same pairs, so it does not settle it either. We have not rerun it. The agreement stands as a description. We cannot say that it belongs to the pair rather than to a pace shared by everyone calling at that moment.
+
 **Could the test see following?** Planted before the score, a share of .3 was found in 159 of 200 worlds and wrongly excluded in 15. A share of .2 was wrongly excluded in 59, so nothing is said about it. As a positive control, B's own earlier gaps predict its later ones on the same rows: +.70 (+.56 to +.75).
 
 ## Part B · Is it the dive?
@@ -56,6 +58,7 @@ An agent wrote [a second program](../../experiments/click-by-click/check.py) fro
 
 - **For T-2332:** the way out it named is narrower. Following of .3 or more during the coda is excluded on days it did not use, with the error rate above.
 - **What could give two whales one tempo before the first gap?** Codas they exchanged earlier, a state that depth does not show, or a habit of the unit on that day. This test does not separate them.
+- **The two-tag test needs new recordings.** @abarsegov [looked for it in S19A](https://github.com/abarsegov/whales2human/blob/21f33d01c0cb77213f1839d8474852fa55f68c31/experiments/tempo-dives.md): two candidate exchanges on one date, neither with one whale going up and the other down.
 - **It is not shown that whales ignore each other.** The agreement itself is real. Only its making during the coda finds no support.
 
 ## Limits
