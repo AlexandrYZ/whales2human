@@ -1,0 +1,145 @@
+# Can motion of the array put a Hawaiian click within 5 km?
+
+27 December 2026 · @dKosarevsky with Codex · [T02](../../theories/current/shared-rhythm.md) · [Joining guide](../../theories/current/joining-summary.md)
+
+[#4226](https://github.com/DenisSergeevitch/whales2human/pull/4226)
+could not supply a 5 km cap for the bottom-scatter question in
+[#4218](https://github.com/DenisSergeevitch/whales2human/pull/4218)
+from wavefront curvature. Try parallax. First test the short trains
+containing the three marks. Then ask what it costs a moving point
+initially within 5 km to explain the later bearings after the ship turns.
+
+[#1090](../../theories/failed/distant-groups.md) already used the whole
+encounter to estimate positions of *groups* A, C and D with swimming
+priors, constant velocity, shared angle errors and an 80 km cutoff.
+Here use new 1 Hz navigation. Replace the first leg by **one** of
+the three marks at a time. Let an apparent source change speed and
+direction between later legs. Bound the minimum speed needed for a
+near track, give explicit rivals and test wrong associations. No prior
+on distance. The fixed windows were selected on this day, so this is
+an exploratory stress test of an association, not a held-out forecast.
+
+## Inputs and exposure
+
+One reused [S08](../../SOURCES.md#s08-hawaiian-array) HICEAS 1706 Sette
+encounter spanning 18–19 July 2017, DCLDE 2022 release. Group windows,
+previous distances, median directions, target delays, file and table
+locators, short train spans and overlap results, navigation coverage,
+speed, heading and local displacement summaries are known. No new
+parallax scores yet. All views share one block. No listener test,
+silence inference, biological replication or translation progress check.
+
+| Source or procedure | SHA-256 |
+| --- | --- |
+| [#1090 clicks](../far-groups-clicks.csv) | daa20e10f06c6e0fc18a4d2767b7992ccfe92fd93da5bd8c390f18fc8f444f39 |
+| [#1090 codas](../far-groups-codas.csv) | 826b24fde0244b9e4bc4c07f80227a5f502defa029cb77f2ea3e5c84cc825d60 |
+| [#1090 ship](../far-groups-ship.csv), [S1090S](../../SOURCES.md#s1090s-samos-ship-track) | 627dfbb7cc9331e2b87bbe829695e22eb243692e3d337b3a516f1442ec523fb7 |
+| [#1090 navigation and membership](../far_groups.py) | 0d03fc39eac51a765f0d8fbc7b2c80d10a700771d897c7e487402ae39f7e3b6d |
+| [S08 FLAC manifest](../far-groups.sha256) | 4d2fdaa877f3c9b1e15ab521b4498bdd43126f07e321ad2d3451a8159ceb9bd7 |
+| [NCEI 0165987](https://www.ncei.noaa.gov/archive/accession/0165987) v3.3, Furuno-GP170-GPGGA-RAW_20170719-000001.Raw | 134a287ad881e7e3c40f699ec211ebd3a20e0d81a58b82f421d9de9af4ffa468 |
+| Same, GP150-DEGGA-RAW_20170719-000001.Raw | 63decf5f449200571a7878ea59c3270d990426d322b04617bf821711eed71c24 |
+
+Recompute from the derived delay tables, not new audio detection.
+Run [the original table check](../far_groups_clicks.py).
+[Front faults](../../theories/current/hawaii-center.md#found-after-the-result-faulty-front-phones)
+matter. [#4226](https://github.com/DenisSergeevitch/whales2human/pull/4226)
+checked levels on this minute. Hold the 2 minus 3 baseline in the
+original detector. Its time reference is phone 3, including with the
+two independent anchors in #4226. The detector already used delay to
+build runs. No new independent assignment. Rough-toothed dolphins
+and sperm whales overlap and the later trio failed redetection at
+4–15 kHz in [#3908](https://github.com/DenisSergeevitch/whales2human/pull/3908).
+
+## Clocks and motion
+
+Use 19 July UTC seconds after midnight. Header is line 1. In mark
+order use click lines 2593–95 in 1706_20170719_004046_861 and coda
+lines 510, 508, 509 (respectively lines 431, 429, 430 in [#3133](../../theories/current/overlap-local-delay.md)).
+Join start plus cumulative printed gaps by time alone. Require a unique
+click per mark within 0.000050(1+k)+0.0000005 s at zero-based index
+k, no reuses, strict order and target included. Stop on failure.
+[The detector](../array_codas.py) omits file suffix milliseconds.
+Keep that clock for membership. For navigation add the suffix of each
+click's file and of the file containing each later start, using
+whole-second file starts ≤ time < start + 60.
+
+Take GP170 GGA fixes by internal UTC at 1800–7200 s inclusive.
+Strip NUL padding. Require NMEA checksum, fix quality 1, distinct
+ordered seconds and no gap over 2 s. WGS84 local east and north
+at the mean latitude (a = 6378137 m, eccentricity squared
+0.00669437999014). Work in water moving at −0.36 east and +0.04
+north m/s per #1090. Subtract that drift, interpolate linearly in
+time and cumulative distance. Follow the track 350.31 and 386.87 m
+back in arc length for phones 2 and 3. Use their midpoint and rear
+to front heading. Report only relative summaries. Repeat with GP150,
+GP170 without current and the original #1090 SAMOS Array.at model
+(its half-minute centering is assumed). No actual cable pose measured.
+
+Flat water-plane bearing as in #1090. Cone angle from the forward
+axis is acos(−c times delay in seconds / 36.56 m), c = 1538 m/s.
+Subtract from array heading on port and add on starboard. Use the
+nominal plane projection throughout. Ignore elevation and refraction.
+Results describe horizontal paths from the array midpoint. They
+cannot by themselves bound slant distance from phone 5.
+
+## Comparisons
+
+1. **Within a train.** Fix a stationary point along each critical
+   port bearing at 200 m, 1, 5, 10 and 20 km. From every other
+   receiver midpoint and axis in that train project the new unit
+   direction onto the axis, multiply by −36.56/c. Score the maximum
+   absolute lag residual including the anchor. Pass at ≤0.50 ms
+   (two 250 µs picks in #4218). Also show 0.10 ms and frozen heading.
+   Report train displacement, errors and rival fits. These are
+   examples of feasibility. Failing a chosen anchor fit cannot exclude
+   that range.
+2. **Longer association.** Reuse the exact [#1090 windows and rules](../far-groups-plan.md#exact-rules)
+   via its pinned Array, read_calls and members. Keep coda or three,
+   stray ≤8 and absolute delay strictly below table maximum less
+   0.4 ms. Use each group's listed side and inclusive azimuth windows
+   within half-open time legs, no extra turning filter. Determine the
+   target's candidate label by its train membership on leg 1. Require
+   a unique label to emphasize one match. Always show all three
+   alternatives. Exclude every other first-leg observation from the
+   fit. On legs 2, 3, 4, 5a, 5b, 5c with a listed group, take the
+   recomputed median azimuth at the mean corrected start time for
+   those same members. No reclassification with new headings.
+3. **Primary comparison.** Require the same moving point to be within
+   ±5° of each azimuth, independently on each leg. This total tolerance
+   is an assumption motivated by the 3° and 5° heading scenarios in
+   #1090. Compare launch ranges ≤5 km versus ≥10 km at the target,
+   and no range constraint. Minimize the maximum speed over successive
+   emission positions. No turn penalty. Use 2 m/s as a stated movement
+   budget for comparison, never a biological maximum. Also compute a
+   conservative lower range at 0 and 2 m/s. If an alternative survives,
+   disclose it. No compatible path at any range means model mismatch.
+4. **Try to break it.** At nominal settings cross all three marks
+   with A, C, D. For the label matches remove each later leg in
+   turn, swap the side independently for every observation (including
+   the target, recompute opposite-side medians), freeze the midpoint
+   while retaining headings, use 3° or 8° instead of 5°, repeat with
+   the other navigation models and c = 1450 or 1600 m/s separately.
+   Report if a near track survives or a distant track breaks. A label
+   mismatch or unknown source continuity blocks individual ranging.
+
+## Numerical guarantee
+
+Use linear programs in metres. Each position lies in a bearing wedge
+from the receiver at reception. For a lower bound let the projection
+along the first wedge axis be ≤5000 for near or ≥10000 cos(tolerance)
+for far. Minimize w, the largest component of any step per reception
+second along 64 evenly spaced directions from east. Let V be the
+largest receiver chord speed between these observations. True emitted
+speed must be at least w / (1 + (V+w)/c) by the triangle inequality
+for changes in travel distance. For a budget U, constrain w ≤
+U(1+V/c)/(1−U/c) and minimize initial projection for a range floor.
+A stationary source has U = 0. Positive minima are conditional on
+these directions, positions and continuation.
+
+For witnesses require ≥1 m projection at each observation, and initial
+projection ≤5000 cos(tolerance) or ≥10000 as applicable. Take the
+minimizer, verify Euclidean distances, angle residuals, strictly
+increasing emission times (reception minus range/c) and actual
+segment speeds. Report lower and upper speeds, with uncertainty if
+they straddle the budget. Independently check the decisive geometry,
+table joins and counts. Keep one coherent contribution.
