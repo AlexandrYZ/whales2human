@@ -82,8 +82,8 @@ Of 318 pages picked by topic and title and read in full, 303 ask the question at
 changes at least one tag's latest cue or target in 116 of the 1,121
 paired windows in [T-1286](../failed/buzz-side.md). Including earlier
 history brings the count to 130.
-[Archived events](buzz-key.md) support all 257 repaired minutes. On those
-same windows the [absolute forecast for each tag](../failed/buzz-recipient.md)
+[Archived events](buzz-key.md) support all 257 repaired minutes.
+Across all 1,121 paired windows the [absolute forecast for each tag](../failed/buzz-recipient.md)
 beat discounting its own latest mark but lost to its own history alone
 (.524585 vs .520585 nats). Only 241 beat all three alternatives. Try
 adding the cue directly to own history on new close pairs with verified

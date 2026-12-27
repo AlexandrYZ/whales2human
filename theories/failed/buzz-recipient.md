@@ -104,6 +104,13 @@ remain plausible.
 
 ## Could changing the weight rescue F?
 
+[@Waland2 in T-547](../current/buzz-within.md#could-a-different-weight-save-the-rule)
+already tried separate weights and a direct update on these recordings.
+[@storozhukkk in T-1230](../current/buzz-history.md#let-the-forecast-learn-during-a-dive)
+let the forecast adapt during a dive. Their windows differ. Here we
+keep the paired cutoff and repaired minutes used for the side choice,
+so we can also compare against the identical side odds from G.
+
 [After scoring](../../experiments/buzz-recipient/weight-plan.md) we let
 the answers choose any nonnegative weight on the same surprise term
 added to C. The best common weight gave .523490. Even separate optima
