@@ -6566,15 +6566,19 @@ python3 -I experiments/uneven-return/extra.py "$D/S01/sperm-whale-dialogues.csv"
 
 ## T-1887 follow-up - Opening rhythm at a fixed click count
 
-[#3773](https://github.com/DenisSergeevitch/whales2human/pull/3773) - [Result](../theories/failed/rhythm-at-fixed-count.md) - [Plan](rhythm-at-fixed-count/plan.md)
+[#3773](https://github.com/DenisSergeevitch/whales2human/pull/3773) - [Result](../theories/failed/rhythm-at-fixed-count.md) - [Plan](rhythm-at-fixed-count/plan.md) - [Weighting and simulation](rhythm-at-fixed-count/sensitivity.md)
 
 Put the [three pinned tables](count-roles/plan.md#inputs-and-split) in DATA.
 With Python 3.12, expect 129 returns on seven dates and error .06712 for
 the latest opening versus .06019 repeating B. Masking changed no forecast.
+The increase is 11.5% weighting dates equally and 2.6% weighting returns
+equally. With a planted quarter step, expect 1,157 full passes with
+pooled noise and 1,433 with same-date noise out of 2,000 each.
 
 ```sh
 python3 -I experiments/rhythm-at-fixed-count/run.py DATA --cases
 python3 -I experiments/rhythm-at-fixed-count/check.py DATA
+python3 -I experiments/rhythm-at-fixed-count/sensitivity.py DATA
 ```
 
 ## Onset order at click four

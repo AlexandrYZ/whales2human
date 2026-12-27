@@ -6,9 +6,11 @@ Follow-up to [T-1887](../current/uneven-return.md) on seven reused Dominica date
 
 **Retire the quarter-step forecast.** When B kept its click count, its
 previous opening predicted the next one better than moving towards the
-intervening opening. Across 129 returns, weighting dates equally, the
-move raised the average error by **11.5%**. A stricter sample reversed
-the comparison, but one example carried most of that advantage.
+intervening opening. Error rose **11.5% with equal weight per date**
+as planned and **2.6% with equal weight per return** in a later check.
+Four dates with just 18 of 129 returns accounted for 89% of the
+date-weighted difference. A stricter sample reversed the comparison,
+but one example carried most of that advantage.
 
 ## Which part of the rhythm?
 
@@ -76,6 +78,50 @@ and below about .24673. At .25 it is -.00005125. Smaller moves can
 help under that loss on these records. The primary absolute-error
 comparison used the fixed quarter step throughout.
 
+## How much do the weights matter?
+
+[@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3773#issuecomment-8123148704)
+pointed out that four dates with fewer than ten returns each have
+4/7 of the weight. The six returns on 31 March alone account for 61%
+of the net difference between A and P. Giving every return equal
+weight shifts 55% of the weight to 2 March (71 returns).
+
+| Weighting | P alone | Towards zero | Towards C | Towards A | A vs P |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Equal dates, planned | .06019 | .08774 | .06346 | .06712 | +11.5% |
+| Equal returns, post hoc | .09025 | .11065 | .08698 | .09258 | +2.6% |
+
+C beats P by 3.6% with equal returns. A misses the 5% target either
+way. Across all 823,543 ordered draws of seven whole dates with
+replacement, the 2.5th and 97.5th percentiles of the change for A
+versus P were +0.35% and +30.40%. The size of the loss depends heavily
+on which dates recur. The draws reuse the same seven dates.
+
+## Can the scoring rule recover a planted change?
+
+The review reported a 99% pass rate for a simulated quarter step.
+The noise sampling and exact comparisons were unspecified. In two
+[post-score checks](../../experiments/rhythm-at-fixed-count/sensitivity.md)
+we drew observed changes in B's rhythm as noise, either across all
+returns or within each date. We added that noise to P alone or to
+P plus a quarter step towards A. Each row counts passes out of 2,000.
+
+| Noise source | Planted step | 5% better than P | 5% better than all three | Full rule |
+| --- | ---: | ---: | ---: | ---: |
+| All returns | None | 8 | 7 | 0 |
+| All returns | Quarter | 1,835 | 1,789 | 1,157 |
+| Same date | None | 0 | 0 | 0 |
+| Same date | Quarter | 2,000 | 1,992 | 1,433 |
+
+With same-date noise, **99.6%** cleared all three margins. Requiring
+an advantage after each date deletion and in both the opposing and
+strict samples reduced this to **71.65%** (95% Monte Carlo interval
+69.63-73.58%). With pooled noise, **57.85%** passed the full rule
+(55.67-60.00%). These intervals cover simulation error only.
+The forecasts and selection stayed fixed. Sampling changes independently
+breaks links between calls, and the changes may include real responses.
+These rates cannot tell us how often a whale responds to another.
+
 ## Why does the strict result differ?
 
 Of the 129 quartets, the first failures in order were incomplete or
@@ -112,11 +158,14 @@ specifies the split, windows, controls and [later checks](../../experiments/rhyt
 ```sh
 python -I experiments/rhythm-at-fixed-count/run.py DATA --cases
 python -I experiments/rhythm-at-fixed-count/check.py DATA
+python -I experiments/rhythm-at-fixed-count/sensitivity.py DATA
 ```
 
 Expect `all 129 7 0.060186347 0.087742333 0.063461498 0.067116409`
 and 181 forecasts unchanged after masking. A separate reconstruction
 from the three CSVs agreed on all 129 line quartets and the errors.
+An independent implementation of the added checks matched all twelve
+simulation counts above, including 1,157 and 1,433 full passes.
 Masking keeps annotated roles, starts and section labels fixed. It
 cannot validate how the openings were originally assigned.
 
