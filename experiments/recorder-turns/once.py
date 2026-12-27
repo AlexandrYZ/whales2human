@@ -5,7 +5,7 @@ Here the whales' own drift is made smaller first, until own drift and turn toget
 would be larger than that, nothing is left of the own drift and the turn is made smaller. Strangers come from the own recorder, as in after.py.
 
   python3 once.py seasons [--ships FOLDER] [--whales FOLDER] [--tries TIMES]   all seasons, with the turn counted twice and once
-  python3 once.py made-up [--whales FOLDER] [--tries TIMES]                    seasons in which a turn makes all of the likeness: how often does the test deny it?
+  python3 once.py made-up [--whales FOLDER] [--tries TIMES]                    seasons in which a turn makes all of the likeness: how often does the test deny it, and why too often?
 
 Folders as in turns.py."""
 import argparse
@@ -122,30 +122,42 @@ def seasons(args):
 
 
 def made_up(args):
-    """Both whales of each pair are strangers here, so they share nothing but the turn of the recorder, which is put into all recordings."""
+    """Both whales of each pair are strangers here, so they share nothing but the turn of the recorder, which is put into all recordings.
+    Two more columns tell why the test denies it too often even when it counts the turn once. In one the tries take the own drift as it was before
+    the turn was put in. In the other all own drifts of the season are normal numbers of the same size."""
     for table, site, _ in SEASONS[:5]:
         s = Season(args.whales, table, site)
-        rng, name, real, say = np.random.default_rng((3294, 77)), s.recorder[s.of], s.score, []
+        rng, more, name, real, say = np.random.default_rng((3294, 77)), np.random.default_rng((3294, 78)), s.recorder[s.of], s.score, []
         heard = s.heard(s.draw(rng.integers(2, size=(2000, len(name))), 2000, rng), name)
         for turn in (0.35, 0.5, 0.75, 1.0):
             if turn >= heard.min():
                 continue
-            own, denied = parts(heard, turn)[0], np.zeros(2)
+            own, denied = parts(heard, turn)[0], np.zeros(4)
             for _ in range(MADE):
                 rate = rng.normal(0, turn, len(s.recordings))
                 pair = [s.draw(np.full((1, len(name)), side), 1, rng)[0, :, 2:4] for side in (1, 0)]           # a stranger near the first whale, one near the second
+                calm = [own * b for b, _ in (x.T for x in pair)]
                 pair = [(own * b + rate[s.of], e) for b, e in (x.T for x in pair)]
                 s.score = s.scores(*(x[None] for one in pair for x in one))[0]
                 side = rng.integers(2, size=(args.tries, len(name)))
                 x = s.draw(side, args.tries, rng)
                 for k in (0, 1):
                     x[:, :, k] = np.where(np.isnan(x[:, :, 2]), np.nan, np.where(side == 0, pair[0][k], pair[1][k]))
+                was = np.where(np.isnan(x[:, :, 2]), np.nan, np.where(side == 0, *calm)), own * x[:, :, 2]
                 x[:, :, 2] = own * x[:, :, 2] + rate[np.nan_to_num(x[:, :, 4]).astype(int)]
                 new = rng.normal(0, turn, (args.tries, len(s.recordings)))[:, s.of]
                 for k, (c, f) in enumerate(((1.0, 1.0), parts(s.heard(x, name), turn))):
                     denied[k] += (s.scores(c * x[:, :, 0] + f * new, x[:, :, 1], c * x[:, :, 2] + f * new, x[:, :, 3]) >= s.score).mean() < 0.05
+                denied[2] += (s.scores(was[0] + new, x[:, :, 1], was[1] + new, x[:, :, 3]) >= s.score).mean() < 0.05
+                there, two = heard * own, more.normal(size=(2, len(name)))                                  # the same season, with normal own drifts
+                s.score = s.scores(*(x[None] for b, (_, e) in zip(two, pair) for x in (there * b + rate[s.of], e)))[0]
+                x[:, :, 0] = np.where(np.isnan(x[:, :, 2]), np.nan, there * np.where(side == 0, *two) + rate[s.of])
+                x[:, :, 2] = np.where(np.isnan(x[:, :, 2]), np.nan, there * more.normal(size=side.shape) + rate[np.nan_to_num(x[:, :, 4]).astype(int)])
+                c, f = parts(s.heard(x, name), turn)
+                denied[3] += (s.scores(c * x[:, :, 0] + f * new, x[:, :, 1], c * x[:, :, 2] + f * new, x[:, :, 3]) >= s.score).mean() < 0.05
             s.score = real
-            say.append(f"turns of {turn:.2f}: {denied[0] / MADE:.1%} counted twice, {denied[1] / MADE:.1%} counted once")
+            twice, once, known, normal = denied / MADE
+            say.append(f"turns of {turn:.2f}: {twice:.1%} counted twice, {once:.1%} counted once ({known:.1%} with the own drift known, {normal:.1%} with normal own drifts)")
         print(f"{table} {site}, {len(name)} pairs, heard drift {heard.min():.2f}. A turn makes it all, and the test denies it in ... " + "; ".join(say), flush=True)
 
 
