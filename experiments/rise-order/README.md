@@ -1,4 +1,4 @@
-# Reproduce the reversal audit
+# Reproduce the reversal test for selected forecast 2729
 
 [T-4015 plan](plan.md) · [Report](../../theories/failed/rise-order.md) · [Tables](results/)
 
@@ -24,6 +24,14 @@ python3 -I "$A/test_order.py"
 python3 -I "$A/run.py" "$R" "$J" "$C" "$M" "$B" "$D" ../reversal-output
 diff -ru "$A/results" ../reversal-output
 ```
+
+The [pinned loader](https://github.com/loglapa/whales2human/blob/82903f2430d199c79752d89995fdff2a50acb379/experiments/paired_context.py#L20-L62)
+uses [S06](../../tools/s06.py) `faults` (interpolate with one second
+of padding on each side) and `end` (truncate at tag loss). At 10 Hz,
+mask depth outside these half-open intervals in seconds from tag start:
+078a [0, 35538), 078c [0, 36143), 090a [0, 36851), 090b [0, 32423),
+091a [0, 31504), 091b [5373, 29500). Also set zero-based samples
+078c 163460 and 091a 64320 to NaN without shifting time.
 
 Expect ten tables of 500 rows. Each global_id corresponds to the
 same model and horizon as in #3937. Actual and borrowed columns give
