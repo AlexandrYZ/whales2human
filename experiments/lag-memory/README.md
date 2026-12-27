@@ -42,7 +42,7 @@ python "$E/rivals.py" | diff -u "$E/rivals.txt" -
 # Short simulation check before the expensive replay
 ./panels 0 1 2000 <0main
 mkdir -p batches
-N=600
+N=1489
 for ((i=0;i<N;i++)); do
   ./panels "$i" "$((i+1))" 2000 <0main > "batches/$(printf '%04d' "$i")"
 done
