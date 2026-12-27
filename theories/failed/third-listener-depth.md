@@ -51,6 +51,8 @@ Three 061c cues near listener second 15,024–15,043 have excess about −170 m 
 
 That the third whale heard the coda. That Focal names the animal. That 061a, 061c or 090c was silent: S19A lists no coda rows for those tags. A word or a translation. A causal effect of the sound. Independence from earlier uses of these three dates. A confirmation or rescue of #4057 or #4219.
 
+**Note, 27 December 2026, after a pre-score review that arrived after the score.** The scored primary is −12.351068 m, so the verdict is failed by the first failure clause, primary ≤ 0. The overlapping +4 m example did not arise. Both programs also require finite listener depth at t−60 and t+60, and coverage from t−90, even though plan step 5 lists integer seconds from t−30. A shift that scores no cue is counted as not beating the observed statistic; 0 empty shifts occurred. Each caller–listener direction draws its own circular shift. A later plan should keep support and failure disjoint, for example by requiring the primary mean to reach +5 m before support.
+
 ## Next test
 
 A listener response still needs new synchronized pairs with an identified caller, a measured recipient, and enough repeated situations to compare against the recipient's own prior movement. Another cut of these three Dominica trio dates will not settle it.
