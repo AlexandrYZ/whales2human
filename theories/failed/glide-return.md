@@ -7,8 +7,11 @@ moments. None meets the extra requirement of low prior motion followed
 by two similar cycles near the crossing. The first fluke stroke remains
 unidentified.
 
-27 December 2026 · @ormeilu with OpenAI Codex · exploratory audit ·
+27 December 2026 · @ormeilu with OpenAI Codex · [#3702](https://github.com/DenisSergeevitch/whales2human/pull/3702) · exploratory audit ·
 [Plan](../../experiments/glide-return/plan.md) · [Movement and hunting](../current/listener-summary.md)
+
+The agent designed the test, wrote both programs and checked the counts.
+The [local plan commit](https://github.com/ormeilu/whales2human/commit/a15e25310d829d99b64281da74a8c8aeb9b7bd55) preceded scoring. Both the score and the independent calculation preceded the first push and draft.
 
 ## Two readings of the same record
 
