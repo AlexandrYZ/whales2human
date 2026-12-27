@@ -35,6 +35,7 @@ every choice inside the margin by this bound True
 earlier 20220825T220110Z 1
 published / sound / identical direction and full bin row 4 4 4
 usable, directed, outside caller exclusion 1081 1042 1014
+original detector reproduces printed begins and bearings True
 listener/start 3 1 previous case True
 transformed
 widths in microdegrees (-, zero, +, missing) 713797 128431 157772 0 always matched True
@@ -42,10 +43,13 @@ same index possible True selected before/after 2 1 vs 2 3 peaks shared/union 17 
 sound
 widths in microdegrees (-, zero, +, missing) 705306 113089 181605 0 always matched True
 same index possible True selected before/after 2 1 vs 2 3 peaks shared/union 17 19 open cell left edges 664036 387614
+unrounded phase 0.6642970 same in-window peaks True active 2 1
+unrounded phase 0.3882700 same in-window peaks True active 2 3
 both negative / both positive widths 697510 149976 survives True
 earlier 20220927T160110Z 2
 published / sound / identical direction and full bin row 2 2 2
 usable, directed, outside caller exclusion 1411 1355 1308
+original detector reproduces printed begins and bearings True
 listener/start 1 1 previous case True
 transformed
 widths in microdegrees (-, zero, +, missing) 0 0 1000000 0 always matched True
@@ -61,6 +65,7 @@ both negative / both positive widths 1000000 0 survives False
 earlier 20221011T200110Z 1
 published / sound / identical direction and full bin row 3 3 3
 usable, directed, outside caller exclusion 1598 1536 1524
+original detector reproduces printed begins and bearings True
 listener/start 2 1 previous case True
 transformed
 widths in microdegrees (-, zero, +, missing) 728242 271758 0 0 always matched True
@@ -70,6 +75,7 @@ both negative / both positive widths 728242 0 survives False
 additional 20221017T062110Z 1
 published / sound / identical direction and full bin row 1 1 1
 usable, directed, outside caller exclusion 456 296 84
+original detector reproduces printed begins and bearings True
 listener/start 1 1 previous case False
 transformed
 widths in microdegrees (-, zero, +, missing) 861672 0 138328 0 always matched True
@@ -80,6 +86,7 @@ both negative / both positive widths 795885 0 survives False
 additional 20240812T012124Z 1
 published / sound / identical direction and full bin row 5 5 5
 usable, directed, outside caller exclusion 745 716 662
+original detector reproduces printed begins and bearings True
 listener/start 1 1 previous case False
 transformed
 widths in microdegrees (-, zero, +, missing) 918231 0 81769 0 always matched True
@@ -87,10 +94,13 @@ same index possible False selected before/after 4 3 vs 2 5 peaks shared/union 25
 sound
 widths in microdegrees (-, zero, +, missing) 982773 0 17227 0 always matched True
 same index possible False selected before/after 5 3 vs 2 5 peaks shared/union 25 48 open cell left edges 764438 21146
+unrounded phase 0.7671515 same in-window peaks True active 5 3
+unrounded phase 0.0239820 same in-window peaks True active 2 5
 both negative / both positive widths 918231 17227 survives True
 additional 20240812T110124Z 1
 published / sound / identical direction and full bin row 3 3 3
 usable, directed, outside caller exclusion 454 443 373
+original detector reproduces printed begins and bearings True
 listener/start 1 1 previous case False
 transformed
 widths in microdegrees (-, zero, +, missing) 152168 18307 829525 0 always matched True
@@ -98,4 +108,6 @@ same index possible True selected before/after 1 0 vs 1 2 peaks shared/union 3 8
 sound
 widths in microdegrees (-, zero, +, missing) 176591 2233 821176 0 always matched True
 same index possible True selected before/after 1 0 vs 1 2 peaks shared/union 6 8 open cell left edges 130678 89858
+unrounded phase 0.1308400 same in-window peaks True active 1 0
+unrounded phase 0.0905490 same in-window peaks True active 1 2
 both negative / both positive widths 117061 769995 survives True

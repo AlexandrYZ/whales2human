@@ -108,13 +108,13 @@ def examples(data, old, audio, slow):
         print("earlier" if f.stamp in old else "additional", f.stamp, len(cases), flush=True)
         if audio is None:
             continue
-        u, angle = from_audio(f, audio, slow)
+        u, angle, literal = from_audio(f, audio, slow)
         for j, k in cases:
             print("listener/start", j+1, k+1, "previous case", (j, k) in old.get(f.stamp, []))
             print("transformed")
             x = detail(f, t, az, j, k)
             print("sound")
-            y = detail(f, u, angle, j, k)
+            y = detail(f, u, angle, j, k, literal)
             compare(x, y)
 
 

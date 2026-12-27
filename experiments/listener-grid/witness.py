@@ -71,10 +71,27 @@ def from_audio(f, audio, slow):
           len(old), len(original), agree)
     keep = np.all(distance(az[:, None], f.callers, 1) > 15, axis=1)
     print("usable, directed, outside caller exclusion", len(peaks), len(d), int(keep.sum()))
-    return t[keep], az[keep]
+    # Numerical check of the selected examples only. Use the original functions
+    # with full-precision caller bearings and listener angles at the cell midpoints.
+    bouts = slow.bouts(t, az, d[:, 1], d[:, 9])
+    published = [(r["begin"], r["bearing"]) for r in table(f.year, "bouts")
+                 if r["recording"] == name]
+    rebuilt = [(f"{v[0]:.2f}", f"{v[5]:.1f}") for v in bouts]
+    print("original detector reproduces printed begins and bearings",
+          sorted(published) == sorted(rebuilt))
+
+    def literal(phase, index, split, expected):
+        calls = [v[5] - phase for v in bouts]
+        hits = dict(slow.listeners(t, az - phase, calls))
+        x = hits.get(index - 180, np.array([]))
+        x = x[(x >= (split-12)*5) & (x < (split+12)*5)]
+        print("unrounded phase", f"{phase:.7f}", "same in-window peaks",
+              np.array_equal(x, np.sort(expected)), "active", *bins(x, split))
+
+    return t[keep], az[keep], literal
 
 
-def detail(f, t, az, j, k):
+def detail(f, t, az, j, k, literal=None):
     """Check all cells directly, including isolated boundary outcomes."""
     out = sweep(f, t, az, UNIT)
     delta = out.nearby[:, j, k]
@@ -109,6 +126,10 @@ def detail(f, t, az, j, k):
         print("same index possible", i == h, "selected before/after", b, a, "vs", d, c,
               "peaks shared/union", len(u & v), len(u | v),
               "open cell left edges", *rank(pair)[2:])
+        if literal is not None:
+            for (index, peaks, *_), left in zip(pair, rank(pair)[2:]):
+                right = edges[np.searchsorted(edges, left)+1]
+                literal((left+right)/(2*UNIT), index, start, t[list(peaks)])
     return edges, sign, bool(np.all(delta != MISSING))
 
 
@@ -124,13 +145,13 @@ def main(folder, audio):
     slow = detector()
     for f, t, az, cases in selected(folder):
         print(f.stamp, "released peaks after screens", len(t), flush=True)
-        u, angle = from_audio(f, audio, slow)
+        u, angle, literal = from_audio(f, audio, slow)
         for j, k in cases:
             print("published listener and eligible start, one-based", j+1, k+1)
             print("release")
             x = detail(f, t, az, j, k)
             print("sound")
-            y = detail(f, u, angle, j, k)
+            y = detail(f, u, angle, j, k, literal)
             compare(x, y)
 
 
