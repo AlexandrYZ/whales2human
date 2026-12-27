@@ -54,8 +54,8 @@ ANCHOR_MIN_SNR_DB = 12.0
 CLICK_MIN_DIST_S = 0.024
 BURST_SNR_DB = 11.0
 BURST_DIST_S = 0.008
-BURST_HALF_WIN_S = 0.05
-BURST_MIN_COUNT = 6
+BURST_MAX_GAP_S = 0.020
+BURST_MIN_RUN = 5
 BURST_MASK_HALF_S = 0.30
 
 DT_LO_S = 0.035
@@ -87,9 +87,6 @@ DEDUP_GAP_S = 15.0
 CUT_PRE_S = 0.002
 CUT_POST_S = 0.020
 CUT_POST_SHORT_S = 0.009
-ISO_PRE_S = 0.0025
-ISO_POST_S = 0.0205
-ISO_SELF_TOL_S = 0.002
 MIN_CLEAN_CUTS = 8
 MIN_CLEAN_CUTS_BRIDGE = 5
 
@@ -103,8 +100,11 @@ IPI_SMOOTH_MS = 0.08
 IPI_EXCL_MS = 0.35
 IPI_BAND_PRIMARY = (1200.0, 10000.0)
 IPI_BAND_ALT = (2000.0, 14000.0)
-NOISE_SHIFT_S = -0.150
+NOISE_OFFSETS_S = (-0.150, -0.210, -0.270, -0.330, -0.390, -0.450, -0.510, -0.570, -0.630, -0.690)
+NOISE_GUARD_PRE_S = 0.025
+NOISE_GUARD_POST_S = 0.045
 BOT_SHIFT_TOL_MS = 0.50
+STAGE_B_MAX_ERR_FRAC = 0.05
 
 # Exact T-2994 level-caller exchanges (experiments/deep-callers/every-deep-caller.csv)
 BRIDGE_CALLS = [
@@ -124,7 +124,7 @@ BRIDGE_CALLS = [
 TRACK_FIELDS = [
     "stratum", "basin", "deployment", "iso_week", "date_utc", "file_name", "file_sha256",
     "block_idx", "block_utc", "track_idx", "track_start_s", "track_end_s", "track_class",
-    "z_h_m", "h_bot_m", "n_pairs", "dur_s", "med_ici_s", "fast_gap_frac",
+    "z_h_m", "h_bot_m", "h_bot_source", "n_pairs", "dur_s", "med_ici_s", "fast_gap_frac",
     "dt_med_ms", "dt_drift_ms", "rough_ms", "bot_shift_pred_ms",
     "d1_n", "d1_ipi_ms", "d1_q", "d1_p2_ratio",
     "d2_n", "d2_ipi_ms", "d2_q", "d2_p2_ratio",
@@ -279,13 +279,21 @@ def chunked_mean_power_f64(y: np.ndarray, sr: int, win_s: float, dec: int) -> np
 
 
 def _burst_centers(elo: np.ndarray, med: float, sr_d: float) -> np.ndarray:
+    """Mark every peak inside a maximal run of >= BURST_MIN_RUN consecutive gaps <= BURST_MAX_GAP_S."""
     p_fine, _ = signal.find_peaks(elo, height=med * (10.0 ** (BURST_SNR_DB / 10.0)), distance=max(1, int(round(BURST_DIST_S * sr_d))))
-    if len(p_fine) < BURST_MIN_COUNT:
+    if len(p_fine) < BURST_MIN_RUN:
         return np.empty(0, dtype=np.float64)
     t_fine = p_fine / sr_d
-    l = np.searchsorted(t_fine, t_fine - BURST_HALF_WIN_S)
-    r = np.searchsorted(t_fine, t_fine + BURST_HALF_WIN_S)
-    return t_fine[(r - l) >= BURST_MIN_COUNT]
+    centers: list[float] = []
+    run_start = 0
+    for i in range(1, len(t_fine)):
+        if t_fine[i] - t_fine[i - 1] > BURST_MAX_GAP_S:
+            if i - run_start >= BURST_MIN_RUN:
+                centers.extend(t_fine[run_start:i].tolist())
+            run_start = i
+    if len(t_fine) - run_start >= BURST_MIN_RUN:
+        centers.extend(t_fine[run_start:].tolist())
+    return np.asarray(centers, dtype=np.float64)
 
 
 def detect_clicks(x: np.ndarray, sr: int) -> tuple[np.ndarray, np.ndarray]:
@@ -384,22 +392,6 @@ def _chained_fraction(t: np.ndarray, t_dir: np.ndarray, t_echo: np.ndarray, dt: 
         if hit:
             chained += 1
     return chained / float(len(t_dir))
-
-
-def _split_long_track(di: np.ndarray, ei: np.ndarray, t: np.ndarray) -> list[tuple[np.ndarray, np.ndarray]]:
-    """Split tracks longer than MAX_DUR_S into contiguous non-overlapping <= MAX_DUR_S chunks."""
-    chunks: list[tuple[np.ndarray, np.ndarray]] = []
-    start = 0
-    n = len(di)
-    while start < n:
-        t0 = t[di[start]]
-        end = start
-        while end < n and (t[di[end]] - t0) <= MAX_DUR_S:
-            end += 1
-        if end - start >= MIN_PAIRS and (t[di[end - 1]] - t0) >= MIN_DUR_S:
-            chunks.append((di[start:end], ei[start:end]))
-        start = end
-    return chunks
 
 
 def find_echo_tracks(t: np.ndarray, snr: np.ndarray, seg_dur: float, z_h: float) -> list[dict]:
@@ -540,42 +532,46 @@ def find_echo_tracks(t: np.ndarray, snr: np.ndarray, seg_dur: float, z_h: float)
                 seen_e.add(j)
         if len(di_clean) < MIN_PAIRS:
             continue
-        for di, ei in _split_long_track(np.asarray(di_clean, dtype=int), np.asarray(ei_clean, dtype=int), t):
-            t_dir = t[di]
-            t_echo = t[ei]
-            d_vec = t_echo - t_dir
-            gaps = np.diff(t_dir)
-            med_ici = float(np.median(gaps))
-            fast_frac = float(np.mean(gaps < FAST_GAP_S))
-            if fast_frac >= SOCIAL_FAST_FRAC:
-                t_cls = "social"
-            elif fast_frac >= MIXED_FAST_FRAC:
-                t_cls = "mixed"
-            else:
-                t_cls = "foraging"
-            dt_med = float(np.median(d_vec))
-            if t_cls == "foraging" and any(abs(dt_med - k * med_ici) <= ICI_MULT_TOL * med_ici for k in (1, 2)):
-                continue
-            if _chained_fraction(t, t_dir, t_echo, d_vec) > TRACK_CHAIN_MAX:
-                continue
-            rough = local_linear_roughness(t_dir, d_vec)
-            if rough > ROUGH_MAX_S:
-                continue
-            used_clicks |= set(di.tolist()) | set(ei.tolist())
-            raw_tracks.append({
-                "di": di,
-                "ei": ei,
-                "track_start_s": float(t_dir[0]),
-                "track_end_s": float(t_dir[-1]),
-                "track_class": t_cls,
-                "n_pairs": int(len(di)),
-                "dur_s": float(t_dir[-1] - t_dir[0]),
-                "med_ici_s": med_ici,
-                "fast_gap_frac": fast_frac,
-                "dt_med_ms": dt_med * 1000.0,
-                "dt_drift_ms": float(np.ptp(median_filter(d_vec, size=5)) * 1000.0),
-                "rough_ms": rough * 1000.0,
-            })
+        di = np.asarray(di_clean, dtype=int)
+        ei = np.asarray(ei_clean, dtype=int)
+        t_dir = t[di]
+        t_echo = t[ei]
+        dur_tr = float(t_dir[-1] - t_dir[0])
+        if dur_tr < MIN_DUR_S:
+            continue
+        d_vec = t_echo - t_dir
+        gaps = np.diff(t_dir)
+        med_ici = float(np.median(gaps))
+        fast_frac = float(np.mean(gaps < FAST_GAP_S))
+        if fast_frac >= SOCIAL_FAST_FRAC:
+            t_cls = "social"
+        elif fast_frac >= MIXED_FAST_FRAC:
+            t_cls = "mixed"
+        else:
+            t_cls = "foraging"
+        dt_med = float(np.median(d_vec))
+        if t_cls == "foraging" and any(abs(dt_med - k * med_ici) <= ICI_MULT_TOL * med_ici for k in (1, 2)):
+            continue
+        if _chained_fraction(t, t_dir, t_echo, d_vec) > TRACK_CHAIN_MAX:
+            continue
+        rough = local_linear_roughness(t_dir, d_vec)
+        if rough > ROUGH_MAX_S:
+            continue
+        used_clicks |= set(di.tolist()) | set(ei.tolist())
+        raw_tracks.append({
+            "di": di,
+            "ei": ei,
+            "track_start_s": float(t_dir[0]),
+            "track_end_s": float(t_dir[-1]),
+            "track_class": t_cls,
+            "n_pairs": int(len(di)),
+            "dur_s": dur_tr,
+            "med_ici_s": med_ici,
+            "fast_gap_frac": fast_frac,
+            "dt_med_ms": dt_med * 1000.0,
+            "dt_drift_ms": float(np.ptp(median_filter(d_vec, size=5)) * 1000.0),
+            "rough_ms": rough * 1000.0,
+        })
 
     raw_tracks.sort(key=lambda r: (-r["n_pairs"], r["dt_med_ms"], r["track_start_s"]))
     kept: list[dict] = []
@@ -591,19 +587,20 @@ def find_echo_tracks(t: np.ndarray, snr: np.ndarray, seg_dur: float, z_h: float)
     return kept
 
 
-def filter_isolated_cuts(times_s: np.ndarray, all_clicks_s: np.ndarray, post_s: float = CUT_POST_S) -> np.ndarray:
-    """Drop any click time contaminated by another detected click inside (-ISO_PRE_S, post_s + 0.0005)."""
-    if len(times_s) == 0 or len(all_clicks_s) == 0:
-        return times_s
-    hi_pad = post_s + (ISO_POST_S - CUT_POST_S)
-    keep = []
+def pick_clean_noise_times(times_s: np.ndarray, all_clicks_s: np.ndarray, seg_dur_s: float) -> np.ndarray:
+    """For each click time, choose the nearest preceding offset free of any detected click."""
+    out: list[float] = []
     for tc in times_s:
-        l = np.searchsorted(all_clicks_s, tc - ISO_PRE_S)
-        r = np.searchsorted(all_clicks_s, tc + hi_pad)
-        contaminated = any(abs(float(all_clicks_s[j]) - float(tc)) > ISO_SELF_TOL_S for j in range(l, r))
-        if not contaminated:
-            keep.append(float(tc))
-    return np.asarray(keep, dtype=np.float64)
+        for off in NOISE_OFFSETS_S:
+            tn = float(tc) + off
+            if tn - CUT_PRE_S < 0.005 or tn + CUT_POST_S >= seg_dur_s - 0.005:
+                continue
+            l = np.searchsorted(all_clicks_s, tn - NOISE_GUARD_PRE_S)
+            r = np.searchsorted(all_clicks_s, tn + NOISE_GUARD_POST_S)
+            if l == r:
+                out.append(tn)
+                break
+    return np.asarray(out, dtype=np.float64)
 
 
 def coherent_cepstrum(
@@ -655,11 +652,11 @@ def coherent_cepstrum(
     p2_ratio = float(q_curve[p2_mask].max() / q_med) if (2.0 * ipi <= 20.0 and np.any(p2_mask)) else float("nan")
 
     probe_q = float("nan")
-    if probe_lag_ms is not None and math.isfinite(probe_lag_ms) and probe_lag_ms <= 20.0:
+    if probe_lag_ms is not None and math.isfinite(probe_lag_ms) and probe_lag_ms <= 20.0 and abs(probe_lag_ms - ipi) > IPI_EXCL_MS:
         pm = np.abs(lag - probe_lag_ms) <= BOT_SHIFT_TOL_MS
         if np.any(pm):
-            # Measure shifted seabed peak relative to rivals away from the probe lag itself
-            p_far = np.abs(lag - probe_lag_ms) > IPI_EXCL_MS
+            # Exclude both the probe lag and the echo's own primary peak from rival floor
+            p_far = (np.abs(lag - probe_lag_ms) > IPI_EXCL_MS) & (np.abs(lag - ipi) > IPI_EXCL_MS)
             p_floor = max(float(q_curve[in_r & p_far].max()) if np.any(in_r & p_far) else 1.0, 3.0)
             probe_q = float(q_curve[pm].max() / p_floor)
     return ipi, qual, p2_ratio, probe_q, len(cuts)
@@ -677,10 +674,10 @@ def analyze_block(x: np.ndarray, sr: int, z_h: float, h_bot: float, meta: dict, 
     for ti, tr in enumerate(tracks):
         di, ei = tr["di"], tr["ei"]
         nh = len(di) // 2
-        td1 = filter_isolated_cuts(t[di[:nh]], t, CUT_POST_S)
-        td2 = filter_isolated_cuts(t[di[nh:]], t, CUT_POST_S)
-        te1 = filter_isolated_cuts(t[ei[:nh]], t, CUT_POST_S)
-        te2 = filter_isolated_cuts(t[ei[nh:]], t, CUT_POST_S)
+        td1 = t[di[:nh]]
+        td2 = t[di[nh:]]
+        te1 = t[ei[:nh]]
+        te2 = t[ei[nh:]]
         bot_shift = (2.0 * h_bot / z_h) * tr["dt_med_ms"]
 
         d1_i, d1_q, d1_p2, _, d1_n = coherent_cepstrum(td1, x, sr)
@@ -695,15 +692,15 @@ def analyze_block(x: np.ndarray, sr: int, z_h: float, h_bot: float, meta: dict, 
         e1_ai, e1_aq, _, _, _ = coherent_cepstrum(te1, x, sr, IPI_BAND_ALT)
         e2_ai, e2_aq, _, _, _ = coherent_cepstrum(te2, x, sr, IPI_BAND_ALT)
 
-        d1_si, d1_sq, _, _, _ = coherent_cepstrum(filter_isolated_cuts(t[di[:nh]], t, CUT_POST_SHORT_S), x, sr, IPI_BAND_PRIMARY, CUT_POST_SHORT_S)
-        d2_si, d2_sq, _, _, _ = coherent_cepstrum(filter_isolated_cuts(t[di[nh:]], t, CUT_POST_SHORT_S), x, sr, IPI_BAND_PRIMARY, CUT_POST_SHORT_S)
-        e1_si, e1_sq, _, _, _ = coherent_cepstrum(filter_isolated_cuts(t[ei[:nh]], t, CUT_POST_SHORT_S), x, sr, IPI_BAND_PRIMARY, CUT_POST_SHORT_S)
-        e2_si, e2_sq, _, _, _ = coherent_cepstrum(filter_isolated_cuts(t[ei[nh:]], t, CUT_POST_SHORT_S), x, sr, IPI_BAND_PRIMARY, CUT_POST_SHORT_S)
+        d1_si, d1_sq, _, _, _ = coherent_cepstrum(td1, x, sr, IPI_BAND_PRIMARY, CUT_POST_SHORT_S)
+        d2_si, d2_sq, _, _, _ = coherent_cepstrum(td2, x, sr, IPI_BAND_PRIMARY, CUT_POST_SHORT_S)
+        e1_si, e1_sq, _, _, _ = coherent_cepstrum(te1, x, sr, IPI_BAND_PRIMARY, CUT_POST_SHORT_S)
+        e2_si, e2_sq, _, _, _ = coherent_cepstrum(te2, x, sr, IPI_BAND_PRIMARY, CUT_POST_SHORT_S)
 
-        nd1_i, nd1_q, _, _, _ = coherent_cepstrum(t[di[:nh]] + NOISE_SHIFT_S, x, sr)
-        nd2_i, nd2_q, _, _, _ = coherent_cepstrum(t[di[nh:]] + NOISE_SHIFT_S, x, sr)
-        ne1_i, ne1_q, _, _, _ = coherent_cepstrum(t[ei[:nh]] + NOISE_SHIFT_S, x, sr)
-        ne2_i, ne2_q, _, _, _ = coherent_cepstrum(t[ei[nh:]] + NOISE_SHIFT_S, x, sr)
+        nd1_i, nd1_q, _, _, _ = coherent_cepstrum(pick_clean_noise_times(td1, t, dur_s), x, sr)
+        nd2_i, nd2_q, _, _, _ = coherent_cepstrum(pick_clean_noise_times(td2, t, dur_s), x, sr)
+        ne1_i, ne1_q, _, _, _ = coherent_cepstrum(pick_clean_noise_times(te1, t, dur_s), x, sr)
+        ne2_i, ne2_q, _, _, _ = coherent_cepstrum(pick_clean_noise_times(te2, t, dur_s), x, sr)
 
         rows.append({
             **meta,
@@ -715,6 +712,7 @@ def analyze_block(x: np.ndarray, sr: int, z_h: float, h_bot: float, meta: dict, 
             "track_class": tr["track_class"],
             "z_h_m": _fmt(z_h, 1),
             "h_bot_m": _fmt(h_bot, 1),
+            "h_bot_source": meta.get("h_bot_source", "metadata_json"),
             "n_pairs": tr["n_pairs"],
             "dur_s": _fmt(tr["dur_s"], 2),
             "med_ici_s": _fmt(tr["med_ici_s"], 3),
@@ -786,14 +784,14 @@ def extract_bridge_calls(flac_path: pathlib.Path, sha256_hex: str, z_h: float, h
                 td_p.append(float(tc))
                 te_p.append(float(t[j]))
                 used_e.add(j)
-        td_c = filter_isolated_cuts(np.asarray(td_p, dtype=np.float64), t, CUT_POST_S)
-        te_c = filter_isolated_cuts(np.asarray(te_p, dtype=np.float64), t, CUT_POST_S)
+        td_c = np.asarray(td_p, dtype=np.float64)
+        te_c = np.asarray(te_p, dtype=np.float64)
         bot_shift = (2.0 * h_bot / z_h) * echo_ms
         di, dq, dp2, _, nd = coherent_cepstrum(td_c, x, int(sr_r), min_cuts=MIN_CLEAN_CUTS_BRIDGE)
         probe = di + bot_shift if math.isfinite(di) else None
         ei, eq, ep2, eshq, ne = coherent_cepstrum(te_c, x, int(sr_r), min_cuts=MIN_CLEAN_CUTS_BRIDGE, probe_lag_ms=probe)
-        dsi, dsq, _, _, _ = coherent_cepstrum(filter_isolated_cuts(np.asarray(td_p, dtype=np.float64), t, CUT_POST_SHORT_S), x, int(sr_r), IPI_BAND_PRIMARY, CUT_POST_SHORT_S, MIN_CLEAN_CUTS_BRIDGE)
-        esi, esq, _, _, _ = coherent_cepstrum(filter_isolated_cuts(np.asarray(te_p, dtype=np.float64), t, CUT_POST_SHORT_S), x, int(sr_r), IPI_BAND_PRIMARY, CUT_POST_SHORT_S, MIN_CLEAN_CUTS_BRIDGE)
+        dsi, dsq, _, _, _ = coherent_cepstrum(td_c, x, int(sr_r), IPI_BAND_PRIMARY, CUT_POST_SHORT_S, MIN_CLEAN_CUTS_BRIDGE)
+        esi, esq, _, _, _ = coherent_cepstrum(te_c, x, int(sr_r), IPI_BAND_PRIMARY, CUT_POST_SHORT_S, MIN_CLEAN_CUTS_BRIDGE)
         out.append({
             "file_name": fname, "file_sha256": sha256_hex, "exchange_id": ex_id,
             "call_start_s": _fmt(call_s, 4), "echo_ms_t2994": _fmt(echo_ms, 1), "way_t2994": way,
@@ -810,6 +808,7 @@ def extract_bridge_calls(flac_path: pathlib.Path, sha256_hex: str, z_h: float, h
 def process_local_flac(
     flac_path: pathlib.Path, stratum: str, basin: str, deployment: str,
     iso_week: str, date_utc: str, z_h: float, h_bot: float, sha256_hex: str,
+    h_bot_source: str = "metadata_json",
 ) -> tuple[list[dict], int]:
     blocks = parse_harp_blocks(flac_path)
     meta = {
@@ -820,6 +819,7 @@ def process_local_flac(
         "date_utc": date_utc,
         "file_name": flac_path.name,
         "file_sha256": sha256_hex,
+        "h_bot_source": h_bot_source,
     }
     all_rows: list[dict] = []
     for bi, (s0, s1, iso, sr) in enumerate(blocks):
@@ -976,6 +976,7 @@ def _stage_b_worker(task: tuple[dict, str]) -> tuple[dict, list[dict], list[dict
         tracks, n_blocks = process_local_flac(
             dst, row["stratum"], row["basin"], row["deployment"], row["iso_week"],
             row["date_utc"], float(row["z_h_m"]), float(row["h_bot_m"]), sha,
+            h_bot_source=row.get("h_bot_source", "metadata_json"),
         )
         bridge = extract_bridge_calls(dst, sha, float(row["z_h_m"]), float(row["h_bot_m"])) if row["stratum"] == "C" else []
         proc = {
@@ -1063,7 +1064,14 @@ def main() -> int:
                     write_tsv(args.out_dir / "tracks.tsv", TRACK_FIELDS, track_rows)
                     write_tsv(args.out_dir / "bridge_calls.tsv", BRIDGE_FIELDS, bridge_rows)
     n_b_err = sum(1 for r in proc_rows if r["error"])
-    print(f"[Stage B] Done: {len(proc_rows)} files ({n_b_err} errors), {len(track_rows)} tracks, {len(bridge_rows)} bridge calls", flush=True)
+    n_c_err = sum(1 for r in proc_rows if r["stratum"] == "C" and r["error"])
+    print(f"[Stage B] Done: {len(proc_rows)} files ({n_b_err} errors, {n_c_err} Stratum-C), {len(track_rows)} tracks, {len(bridge_rows)} bridge calls", flush=True)
+    if n_c_err > 0:
+        print(f"FAIL CLOSED: {n_c_err} Stratum C bridge file(s) failed", flush=True)
+        return 1
+    if proc_rows and n_b_err / float(len(proc_rows)) > STAGE_B_MAX_ERR_FRAC:
+        print(f"FAIL CLOSED: Stage B error rate {n_b_err}/{len(proc_rows)} exceeds {STAGE_B_MAX_ERR_FRAC:.0%}", flush=True)
+        return 1
     return 0
 
 

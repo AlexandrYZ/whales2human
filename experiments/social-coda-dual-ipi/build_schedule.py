@@ -22,6 +22,8 @@ PRIOR_RECORDING_CSVS = [
     "experiments/echo-tells-who/recordings.csv",
     "experiments/own-clicks/recordings.csv",
 ]
+STRETCHES_CSV = "experiments/who-calls-next/stretches.csv"
+PEAK_SPACING_CSV = "experiments/peak-spacing/files.csv"
 
 # Stratum A: 100% virgin deployments (zero files in T-2994/T-3086/T-3247/T-3250/T-3412)
 STRATUM_A_PIPAN = [
@@ -156,9 +158,17 @@ def fetch_depth_meta(dep_prefix: str, default_h_bot: float | None = None) -> tup
     return z_h, default_h_bot, "conservative_default_20m"
 
 
-def load_prior_exclusions(repo_root: pathlib.Path) -> tuple[set[str], dict[str, set[str]]]:
+def load_prior_exclusions(repo_root: pathlib.Path) -> tuple[set[str], dict[str, set[str]], set[str]]:
     used_basenames: set[str] = set()
     blocked_dates: dict[str, set[str]] = {}
+    def _block(dep: str, date_str: str) -> None:
+        if not dep:
+            return
+        d0 = datetime.strptime(date_str, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+        s = blocked_dates.setdefault(dep, set())
+        for delta in (-1, 0, 1):
+            s.add((d0 + timedelta(days=delta)).strftime("%Y-%m-%d"))
+
     for rel in PRIOR_RECORDING_CSVS:
         path = repo_root / rel
         if not path.is_file():
@@ -171,17 +181,37 @@ def load_prior_exclusions(repo_root: pathlib.Path) -> tuple[set[str], dict[str, 
                     continue
                 base = fn.rsplit("/", 1)[-1]
                 used_basenames.add(base)
-                if dep:
-                    d_str, _ = parse_stamp_date(base)
-                    d0 = datetime.strptime(d_str, "%Y-%m-%d").replace(tzinfo=timezone.utc)
-                    s = blocked_dates.setdefault(dep, set())
-                    for delta in (-1, 0, 1):
-                        s.add((d0 + timedelta(days=delta)).strftime("%Y-%m-%d"))
-    return used_basenames, blocked_dates
+                d_str, _ = parse_stamp_date(base)
+                _block(dep, d_str)
+
+    # Also exclude every file and +-1 day read in T-3086's stretches.csv (even zero-call stretches)
+    st_path = repo_root / STRETCHES_CSV
+    if not st_path.is_file():
+        raise RuntimeError(f"Missing stretches overlap ledger: {st_path}")
+    with st_path.open(newline="") as f:
+        for row in csv.DictReader(f):
+            dep = row.get("deployment", "").strip()
+            stamp = row.get("file", "").strip()
+            if dep and len(stamp) >= 8 and stamp[:8].isdigit():
+                d_str = f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:8]}"
+                _block(dep, d_str)
+
+    # Exclude exact objects listed in peak-spacing/files.csv (DCLDE 2018 background-noise files)
+    ps_objects: set[str] = set()
+    ps_path = repo_root / PEAK_SPACING_CSV
+    if not ps_path.is_file():
+        raise RuntimeError(f"Missing peak-spacing overlap ledger: {ps_path}")
+    with ps_path.open(newline="") as f:
+        for row in csv.DictReader(f):
+            obj = row.get("object", "").strip()
+            if obj:
+                ps_objects.add(obj)
+                used_basenames.add(obj.rsplit("/", 1)[-1])
+    return used_basenames, blocked_dates, ps_objects
 
 
 def build(out_path: pathlib.Path, repo_root: pathlib.Path) -> None:
-    used_basenames, blocked_dates = load_prior_exclusions(repo_root)
+    used_basenames, blocked_dates, ps_objects = load_prior_exclusions(repo_root)
     rows: list[dict] = []
 
     def add_pipan(stratum: str, dep: str, dep_prefix: str, cap: int, exclude_dates: bool) -> None:
@@ -240,14 +270,15 @@ def build(out_path: pathlib.Path, repo_root: pathlib.Path) -> None:
         if not folders:
             raise RuntimeError(f"No DCLDE HF folders matching {match_pref}")
         z_h, h_bot, src = fetch_depth_meta(folders[0], default_h_bot=def_h_bot)
-        flacs = []
+        flacs_all = []
         for fld in folders:
-            flacs.extend(it for it in list_objects(fld + "audio/") if it["name"].endswith(".flac"))
+            flacs_all.extend(it for it in list_objects(fld + "audio/") if it["name"].endswith(".flac"))
+        flacs = [it for it in flacs_all if it["name"] not in ps_objects and it["name"].rsplit("/", 1)[-1] not in used_basenames]
         flacs.sort(key=lambda it: it["name"])
         chosen = evenly_spaced(flacs, cap)
         print(
             f"[Stratum A] {dep:16s} z_h={z_h:6.1f} h_bot={h_bot:4.1f} ({src}) "
-            f"folders={len(folders)} total={len(flacs):5d} selected={len(chosen):3d}",
+            f"folders={len(folders)} total={len(flacs_all):5d} excl_ps={len(flacs_all)-len(flacs):2d} selected={len(chosen):3d}",
             flush=True,
         )
         for it in chosen:
