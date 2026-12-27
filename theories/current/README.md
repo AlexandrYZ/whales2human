@@ -218,7 +218,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3018 · Early and late coda tilt](disjoint-coda-tilt.md) needs independently marked prefixes and continuous follow-up. The Pacific positive prediction failed, and the Mediterranean and Dominica matched comparisons remain open.
 
-[T-3404 · Paired acceleration](../failed/paired-effort.md) found gains on one of six dates. At the planned magnitude or smaller, [choosing the sign and size by date](../failed/paired-effort-bound.md) cannot reach 1% saving. The S2648R mtab_all stroke column is constant. Use independent stroke measures.
+[T-3404 · Paired acceleration](../failed/paired-effort.md) found gains on one of six dates. At the planned magnitude or smaller, [choosing the sign and size by date](../failed/paired-effort-bound.md) cannot reach 1% saving. [Removing the cap](../failed/paired-free.md) still gives at most 0.765%. The S2648R mtab_all stroke column is constant. Use independent stroke measures.
 
 [T-3459 · A local water profile cuts later elevation error by 0.344°, below the 0.5° target](ble-profile.md). Test a simultaneous profile against independently timed emissions.
 
