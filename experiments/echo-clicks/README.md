@@ -1,6 +1,6 @@
-# T-NNNN · Can an echo pass for a click of a call?
+# T-4250 · Can an echo pass for a click of a call?
 
-27 December 2026 · @crimeacs with Claude Code · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN)
+27 December 2026 · @crimeacs with Claude Code · [#4250](https://github.com/DenisSergeevitch/whales2human/pull/4250)
 
 **A tool check, exploratory. In recordings from one microphone an echo was sometimes counted as a click. A steady clicker then looks like a whale making an uneven call. A simple check finds such clicks: where the origin was known, 71 of 87 marked clicks were echoes. Coda lists marked by experts show none beyond chance.**
 

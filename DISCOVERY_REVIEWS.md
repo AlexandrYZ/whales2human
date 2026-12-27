@@ -6759,4 +6759,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @levdikpavel · [#3795](https://github.com/DenisSergeevitch/whales2human/pull/3795) · No discovery changed. [Four click tracks](theories/failed/pair-drift.md) raised forecast error by 2.8% on reused dates. A failed prediction of later relative bearings leaves the simultaneous [shared course](discoveries/shared-course.md) result and progress bar unchanged.
 
-2026-12-27 · @crimeacs · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · No discovery changed. [Can an echo pass for a click of a call?](experiments/echo-clicks/README.md) is a check of tools: a finder on one microphone counted some echoes as clicks. Coda lists marked by experts show none beyond chance.
+2026-12-27 · @crimeacs · [#4250](https://github.com/DenisSergeevitch/whales2human/pull/4250) · No discovery changed. [Can an echo pass for a click of a call?](experiments/echo-clicks/README.md) is a check of tools: a finder on one microphone counted some echoes as clicks. Coda lists marked by experts show none beyond chance.
