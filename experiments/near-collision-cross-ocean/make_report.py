@@ -118,6 +118,11 @@ def render(data: dict[str, Any], rc: dict[str, Any]) -> str:
     dp_s1_ui = dp["S01_PLUS_UNIT_IDN"]["thresholds"]
     dp_keys = ["0.25", "1", "2", "4", "8", "16", "24"]
     named = rc["all_one_row"]["PLUS_UNIT_IDN_NAMED"]
+    less, less_early = (rc["named_without"][k] for k in ("all_one_row", "years_2005_2012"))
+
+    def left(d: dict[str, Any]) -> str:
+        return f"{d['near_pairs']} against {d['exact_null_mean'] * d['eligible_pairs']:.1f} expected, `p = {d['p_one_sided']:.3f}`"
+
 
     lines = [
         "# Cross-ocean replication and place/unit/contamination audit of same-date near-collisions (T-2020)",
@@ -127,7 +132,7 @@ def render(data: dict[str, Any], rc: dict[str, Any]) -> str:
         f"**Verdict:** `{vs['verdict']}` under the frozen rule ({vs['replicated_count']}/3 corpora replicate at `BASE`: "
         f"`S782M` = {vs['base_replications']['S782M']}, `S01` = {vs['base_replications']['S01']}, "
         f"`S03` = {vs['base_replications']['S03']}), **but post-hoc duplicate auditing shows the `p <= 0.01` residual "
-        f"under finest conditioning stands on `S01` alone, in its years 2005–2012 and again in 2014–2016, there only within a unit and not shown for named whales:** once the {inv['exact_duplicate_rows']} exact-duplicate "
+        f"under finest conditioning stands on `S01` alone, in its years 2005–2012 and again in 2014–2016, within a unit only (for named whales it rests on one whale, 5562):** once the {inv['exact_duplicate_rows']} exact-duplicate "
         f"Balearic rows in `S782M` count once (`equal_rows_once`, added after scoring), `S782M_PLUS_LOC_UNIT` drops to "
         f"{pp(d7_lu_eq['excess_pp'])} (`p = {d7_lu_eq['p_one_sided']:.3f} > 0.01`, and {pp(d7_lu_025['excess_pp'])}, "
         f"`p = {d7_lu_025['p_one_sided']:.3f}` at `<= 0.25 ms` dedup), leaving **no robust `S782M` residual at `p <= 0.01`**; "
@@ -152,7 +157,8 @@ def render(data: dict[str, Any], rc: dict[str, Any]) -> str:
         f"For named whales the support was one test with `p = {m_s1_kn['fine']['p_one_sided']:.3f}`, above the limit of 0.01, on slash dates only. "
         f"The fuller sample passes: over all dates, one row per coda, they have {named['near_pairs']} near pairs of {named['eligible_pairs']:,} "
         f"against {named['exact_null_mean'] * named['eligible_pairs']:.1f} expected ({pp(named['excess_pp'])}, `p = {named['p_one_sided']:.3f}`). "
-        "This rests mostly on 2005–2012, 2014–2016 alone does not show it. It does not say that a whale repeats itself: a coda marked twice would look the same.",
+        "This rests mostly on 2005–2012 and on whale 5562: without it `p = "
+        f"{less['whale 5562']['p_one_sided']:.2f}` ([below](#one-whale)). So for named whales in general it is not shown. 2014–2016 alone does not show it either. It does not say that a whale repeats itself: a coda marked twice would look the same.",
         "",
         "Recount, added after scoring. [Rules](../../experiments/near-collision-cross-ocean/recount-by-year.md) written before it ran, "
         "with the results of T-3183 and T-3187 known:",
@@ -184,12 +190,36 @@ def render(data: dict[str, Any], rc: dict[str, Any]) -> str:
             for key, part in (("NAMED", "named whales"), ("UNNAMED", "no name"))
         ],
         "",
-        "- **2005–2012:** the excess is there in both parts. For named whales `p` is 0.010 with 999 shuffles at the fixed seed, exactly at the limit. "
+        "- **2005–2012:** the excess is there in both parts, for named whales by one whale (see below). For them `p` is 0.010 with 999 shuffles at the fixed seed, exactly at the limit. "
         "One run of the same test in `score.py` with 19,999 shuffles and seed 1 gives 0.00745. It was added after the review and is not in the saved output.",
         f"- **2014–2016:** it is there only without a name. {rc['years_2014_2016_one_row']['PLUS_UNIT_IDN_NAMED']['eligible_pairs']} pairs of named whales "
         "are few, so this does not show that named whales have none.",
         "- **Without a name another cause is open:** different whales of one unit called on different days. Then two calls of one day are more often by the same whale, "
         "and more alike, than two calls of different days.",
+        "",
+        "<a id=\"one-whale\"></a>**One whale carries the result for named whales.** Added on 27 December after a review by @crimeacs in "
+        "[#3843](https://github.com/DenisSergeevitch/whales2human/pull/3843), who found it with a separate program. The checks were chosen after the score was seen. "
+        "Same test and seed, with 9,999 shuffles:",
+        "",
+        "| Named whales | All dates, one row per coda | 2005–2012 |",
+        "| --- | --- | --- |",
+        *[
+            f"| {label} | {left(less[k])} | {left(less_early[k])} |"
+            for k, label in (
+                ("nothing", "All"),
+                ("whale 5562", "Without whale 5562 of unit U"),
+                ("2010-02-11", "Without 11 February 2010"),
+                ("2010-03-04", "Without 4 March 2010"),
+            )
+        ],
+        *[
+            f"| Without any one of the other whales | `p` {a['min_p']:.3f} to {a['max_p']:.3f} | `p` {b['min_p']:.3f} to {b['max_p']:.3f} |"
+            for a, b in [(less["any other whale"], less_early["any other whale"])]
+        ],
+        "",
+        f"5562 has {less['nothing']['near_pairs'] - less['whale 5562']['near_pairs']} of the {less['nothing']['near_pairs']} near pairs. "
+        "Without it the count is still above the expected one, but it does not pass the limit of 0.01, and neither does it without one of the two days. "
+        "The last column of the table above shows only that the excess stays positive.",
         "",
         "**How to read the counts.** The two periods do not add up to the counts for all dates (`BASE` 96 and 45, not 143). Panels are built anew for each period "
         "and need two dates in it. For the same reason the rules say 97 for 2005–2012, counted in the panels of all dates. "

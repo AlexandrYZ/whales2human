@@ -333,5 +333,69 @@
    "max_lodo_excess_pp": 0.397795,
    "min_lodo_date": "2010-03-06"
   }
+ },
+ "named_without": {
+  "all_one_row": {
+   "nothing": {
+    "near_pairs": 26,
+    "eligible_pairs": 1513,
+    "exact_null_mean": 0.011097159,
+    "p_one_sided": 0.0076
+   },
+   "whale 5562": {
+    "near_pairs": 16,
+    "eligible_pairs": 1369,
+    "exact_null_mean": 0.0089382251,
+    "p_one_sided": 0.1131
+   },
+   "2010-02-11": {
+    "near_pairs": 19,
+    "eligible_pairs": 1358,
+    "exact_null_mean": 0.0100290251,
+    "p_one_sided": 0.0442
+   },
+   "2010-03-04": {
+    "near_pairs": 23,
+    "eligible_pairs": 1446,
+    "exact_null_mean": 0.0115144598,
+    "p_one_sided": 0.0432
+   },
+   "any other whale": {
+    "whales": 16,
+    "min_p": 0.0051,
+    "max_p": 0.0108
+   }
+  },
+  "years_2005_2012": {
+   "nothing": {
+    "near_pairs": 20,
+    "eligible_pairs": 799,
+    "exact_null_mean": 0.0143921583,
+    "p_one_sided": 0.0091
+   },
+   "whale 5562": {
+    "near_pairs": 10,
+    "eligible_pairs": 655,
+    "exact_null_mean": 0.0106042184,
+    "p_one_sided": 0.1307
+   },
+   "2010-02-11": {
+    "near_pairs": 13,
+    "eligible_pairs": 644,
+    "exact_null_mean": 0.012994571,
+    "p_one_sided": 0.0526
+   },
+   "2010-03-04": {
+    "near_pairs": 17,
+    "eligible_pairs": 732,
+    "exact_null_mean": 0.0154950372,
+    "p_one_sided": 0.0458
+   },
+   "any other whale": {
+    "whales": 14,
+    "min_p": 0.0047,
+    "max_p": 0.0133
+   }
+  }
  }
 }

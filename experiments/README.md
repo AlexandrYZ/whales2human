@@ -62679,7 +62679,7 @@ python3 -I experiments/near-collision-cross-ocean/make_report.py \
 
 Both `score.py` and the independent `check.py` (zero imports from `score.py`) use Python standard library only and verify all three pinned SHA-256 checksums before parsing. Expect `VERDICT: REPLICATED_WITH_RESIDUAL (2/3 base replications)` and `CHECK PASS`. Fixed seed `20261225`, 999 permutations, no manual steps.
 
-**Correction of 27 December 2026:** the Dominica numbers by year, one row per coda ([rules](near-collision-cross-ocean/recount-by-year.md)). Half a minute, needs `tools/coda-pairs.csv` as it stood on that day.
+**Correction of 27 December 2026:** the Dominica numbers by year, one row per coda ([rules](near-collision-cross-ocean/recount-by-year.md)). About a minute for each program, needs `tools/coda-pairs.csv` as it stood on that day.
 
 ```sh
 python3 -I experiments/near-collision-cross-ocean/recount_by_year.py "$D/S01/DominicaCodas.csv" > "$D/recount-by-year.json"
@@ -62687,7 +62687,7 @@ cmp "$D/recount-by-year.json" experiments/near-collision-cross-ocean/recount-by-
 python3 -I experiments/near-collision-cross-ocean/recount_by_year_check.py "$D/S01/DominicaCodas.csv"
 ```
 
-Expect `equal to T-3187 in four of four cells`, no output of `cmp`, then `rows left out 445 with a / date 32 inside the / dates 4`, 25 lines of counts and `CHECK PASS`.
+Expect `equal to T-3187 in four of four cells`, no output of `cmp`, then `rows left out 445 with a / date 32 inside the / dates 4`, 25 lines of counts, ten lines for named whales without one whale or one day, and `CHECK PASS`.
 
 ## T-3214 · Pressure interruption and recovery during descent
 

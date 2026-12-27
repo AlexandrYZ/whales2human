@@ -1,5 +1,6 @@
 """Added after scoring: the Dominica numbers of T-3183 by year, one row per coda. Rules: recount-by-year.md.
 Added after the recount, after a review: PLUS_UNIT_IDN split into named whales and rows without a name (IDN 0).
+Added after a review by crimeacs in #3843: the named whales without one whale or one date, 9,999 shuffles.
 
   python3 -I recount_by_year.py DominicaCodas.csv > recount-by-year.json"""
 import csv
@@ -59,6 +60,21 @@ for name, rows in samples.items():
     whole, *parts = (out[name][s] for s in ("PLUS_UNIT_IDN", "PLUS_UNIT_IDN_NAMED", "PLUS_UNIT_IDN_UNNAMED"))
     assert all(whole[k] == sum(p[k] for p in parts) for k in ("near_pairs", "eligible_pairs")), name
 
+one_less = {}
+for name in ("all_one_row", "years_2005_2012"):
+    named = [r for r in samples[name] if r["idn"] not in ("", "0") and r["unit"].lower() not in score.BAD_LABELS]
+    key = lambda r: tuple(r[k] for k in ("clan", "codatype", "nclicks", "dur_bin", "unit", "idn"))
+
+    def cell(rows):
+        got = score.evaluate_spec("NAMED", rows, key, 9999, score.DEFAULT_SEED, False)[0]
+        return {k: got[k] for k in ("near_pairs", "eligible_pairs", "exact_null_mean", "p_one_sided")}
+
+    whales = sorted({k[-1] for k, *_ in score.build_panels(named, key)} - {"5562"})  # the others have no pair to compare
+    others = {w: cell([r for r in named if r["idn"] != w])["p_one_sided"] for w in whales}
+    one_less[name] = {"nothing": cell(named), "whale 5562": cell([r for r in named if r["idn"] != "5562"])}
+    one_less[name] |= {d: cell([r for r in named if r["date"] != d]) for d in ("2010-02-11", "2010-03-04")}
+    one_less[name]["any other whale"] = {"whales": len(others), "min_p": min(others.values()), "max_p": max(others.values())}
+
 with PUBLISHED.open(encoding="utf-8") as f:
     theirs = {(r["scope"], r["panel"]): r for r in csv.DictReader(f) if r["stage"] == "one_row"}
 for name, spec, key in (("slash_one_row", "BASE", ("slash", "base")), ("all_one_row", "BASE", ("all", "base")),
@@ -66,5 +82,5 @@ for name, spec, key in (("slash_one_row", "BASE", ("slash", "base")), ("all_one_
     ours, pub = out[name][spec], theirs[key]
     assert (ours["near_pairs"], ours["eligible_pairs"]) == (int(pub["hits"]), int(pub["pairs"])), (name, spec)
     assert abs(ours["exact_null_mean"] * ours["eligible_pairs"] - float(pub["expected"])) < 1e-4, (name, spec)
-print(json.dumps(out, indent=1))
+print(json.dumps(out | {"named_without": one_less}, indent=1))
 print("equal to T-3187 in four of four cells", file=sys.stderr)

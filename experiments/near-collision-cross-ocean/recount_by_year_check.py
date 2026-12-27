@@ -26,6 +26,7 @@ for r in csv.DictReader(raw.decode().splitlines()):
             inside.add(out)
 print("rows left out", len(drop), "with a / date", sum(form[i] for i in drop), "inside the / dates", len(inside))
 want = json.loads((HERE / "recount-by-year.json").read_text())
+one_less = want.pop("named_without")
 takes = {
     "slash_one_row": lambda n, y: form[n] and n not in drop,
     "slash_one_row_inside": lambda n, y: form[n] and n not in inside,
@@ -45,4 +46,21 @@ for name, take in takes.items():
             assert got[k] == v if isinstance(v, (str, int)) else abs(got[k] - v) < 1e-5, (name, spec, k)
         print(f"{name:24} {spec:21} {got['near_pairs']:4} / {got['eligible_pairs']:6}  expected {got['exact_null_mean'] * got['eligible_pairs']:6.2f}"
               f"  excess {got['excess_pp']:+.3f}  p {got['p_one_sided']:.3f}  without one date {got['min_lodo_excess_pp']:+.3f} to {got['max_lodo_excess_pp']:+.3f}")
+for name, cells in one_less.items():
+    named = [r for r in rows if takes[name](r["row_i"] + 2, int(r["date"][:4])) and r["idn"] not in ("", "0") and r["unit"].lower() not in check.DISALLOWED]
+    key = lambda r: (r["clan"], r["codatype"], r["nclicks"], r["dur_bin"], r["unit"], r["idn"])
+    others = sorted({r["idn"] for r in check.indep_score(named, key, 1, 0, False)[1]} - {"5562"})
+    ps = []
+    for leave in ["", "5562", "2010-02-11", "2010-03-04", *others]:
+        got = check.indep_score([r for r in named if leave not in (r["idn"], r["date"])], key, 9999, 20261225, False)[0]
+        if leave in others:
+            ps.append(got["p_one_sided"])
+            continue
+        for k, v in cells[{"": "nothing", "5562": "whale 5562"}.get(leave, leave)].items():
+            assert abs(got[k] - v) < 1e-5, (name, leave, k)
+        print(f"{name:24} named, without {leave or 'nothing':10} {got['near_pairs']:3} / {got['eligible_pairs']:5}"
+              f"  expected {got['exact_null_mean'] * got['eligible_pairs']:5.2f}  p {got['p_one_sided']:.4f}")
+    w = cells["any other whale"]
+    assert len(ps) == w["whales"] and abs(min(ps) - w["min_p"]) < 1e-6 and abs(max(ps) - w["max_p"]) < 1e-6, name
+    print(f"{name:24} named, without any one of the {len(ps)} other whales  p {min(ps):.4f} to {max(ps):.4f}")
 print("CHECK PASS")
