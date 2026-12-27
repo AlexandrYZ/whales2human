@@ -116,6 +116,25 @@ def pairs(off=0):
 print(f"Side by side at Blake Escarpment: {sum(b - a for a, b in joint) / 3600:.1f} hours in {len(joint)} pieces in which both recorded and whales are followed at both, {sum(max(b - a - 2 * EDGE, 0) for a, b in joint) / 3600:.1f} without {EDGE} s at each end. "
       f"There the first has {len(one)} buzzes for both readers, the second {len(two)}. The same, one to one: {len(pairs())} within {NEAR} s, {sum(d < 2 for d, _ in pairs())} within 2, {sum(d < 1 for d, _ in pairs())} within 1, "
       f"by dates {dict(sorted(collections.Counter(day for _, day in pairs()).items()))}. With the clocks shifted by 10 to 60 s more, on average {sum(len(pairs(s * o)) for o in range(10, 61, 10) for s in (-1, 1)) / 12:.1f}")
+# The neighbour as a judge: of the sounds that the readers call so, how many have a row at the other recorder as well, whatever its readers say
+where, kind_of = {FIRST: [], SECOND: []}, {}
+for r in buzzes:
+    if r["recorder"] in where:
+        one_sound = min(sounds([r]))
+        kind_of[one_sound] = max(kind_of.get(one_sound, 0), 2 if both(r) else int(r["reader_one"] + r["reader_two"] != "NN"))
+        t = seconds(r["buzz"].split("_")[1]) + float(r["buzz"].split("_")[2]) + CLOCK[r["recorder"]]
+        if any(a + EDGE <= t <= b - EDGE for a, b in joint):
+            where[r["recorder"]].append((one_sound, t))
+shifts = [s * o for o in range(10, 61, 5) for s in (-1, 1)]
+for kind, name in ((2, "a buzz for both"), (1, "perhaps for one or both, or not of one mind"), (0, "none for both")):
+    there, by_chance, judged = 0, 0, set()
+    for a, b in ((FIRST, SECOND), (SECOND, FIRST)):
+        for one_sound, t in where[a]:
+            if kind_of[one_sound] == kind and one_sound not in judged:
+                judged.add(one_sound)
+                there += any(abs(t - q) < NEAR for _, q in where[b])
+                by_chance += sum(any(abs(t - q - off) < NEAR for _, q in where[b]) for off in shifts) / len(shifts)
+    print(f"   {name}: {len(judged)} sounds of the two, {there} have any row of the neighbour within {NEAR} s, by chance {by_chance:.1f}")
 print("What the readers call a buzz, both of them")
 found = collections.Counter()
 for lot, name in LOTS.items():
