@@ -4,6 +4,9 @@ Standard library only (Python 3.11+). Needs no network access or external datase
 
 Usage:
     python3 -I tools/run_checks.py [--list] [--only PATTERN]
+
+An entry is a script, or a script and its arguments. A check that passes may print lines
+that begin with "NOTE: ". They are repeated under its PASS line and do not fail the run.
 """
 from __future__ import annotations
 
@@ -16,8 +19,10 @@ from pathlib import Path
 CURATED_CHECKS = (
     "tools/check_whale_guides.py",
     "tools/check_skill_sources.py",
+    "tools/check_guide_numbers.py --accepted --note-numbers",
     "tools/test_affected.py",
     "tools/test_cards.py",
+    "tools/test_check_guide_numbers.py",
     "tools/test_check_skill_sources.py",
     "tools/test_corpus_hygiene.py",
     "tools/test_cutoff_check.py",
@@ -32,20 +37,22 @@ CURATED_CHECKS = (
     "experiments/test_inputs.py",
     "experiments/test_dive_equal_date.py",
 )
+NOTE = "NOTE: "
 
 
 def run_suite(root: Path, checks: list[str]) -> int:
     passed = 0
     failed = 0
     for rel in checks:
-        script = root / rel
+        name, *arguments = rel.split()
+        script = root / name
         if not script.exists():
             print(f"MISSING  {rel}", file=sys.stderr)
             failed += 1
             continue
         t0 = time.monotonic()
         res = subprocess.run(
-            [sys.executable, "-I", str(script)],
+            [sys.executable, "-I", str(script), *arguments],
             cwd=root,
             capture_output=True,
             text=True,
@@ -54,6 +61,9 @@ def run_suite(root: Path, checks: list[str]) -> int:
         dt = time.monotonic() - t0
         if res.returncode == 0:
             print(f"PASS  {dt:5.2f}s  {rel}")
+            for line in res.stdout.splitlines():
+                if line.startswith(NOTE):
+                    print(f"      {line}")
             passed += 1
         else:
             print(f"FAIL  {dt:5.2f}s  {rel} (exit {res.returncode})", file=sys.stderr)
