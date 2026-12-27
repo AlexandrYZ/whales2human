@@ -139,3 +139,15 @@ after distortion and use the target's own background for both labels.
 Conditional forecast errors are descriptive also for all eligible
 starts regardless of A length. Each date stands alone. No pooling
 to pass a gate.
+
+### After the first score, 27 December
+
+The two eligible threes have no full fit, one passes at two marks.
+All four flagged prefixes lose the fit on click three. Preserve those
+scores. Could selection of the latest A have hidden a fit? For every
+three-mark B (including the unscored row) search every ≥4 opposite
+row on the same sheet with an earlier onset, dropping both the 2 s
+and the two-visible condition, keeping the 5–800 ms and drift rule.
+Also check the forecast if only marks strictly before t−2 ms are
+available (same 2 and 30 s lookbacks from t), and exclude active
+cases separately. These are exploratory checks, no new decision.
