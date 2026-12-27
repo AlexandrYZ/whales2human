@@ -1,9 +1,15 @@
 # Reproduce the findings
 
+[T-3757 · Short returns](short-path/README.md) · S04 audio and worksheets, delayed paths, matched substitutions and second-click errors.
+
+[T-486 · Does a third voice return when the other two grow more alike?](../theories/current/pair-narrowing.md#replay) · [Plan](pair-narrowing/plan.md) · [Score](pair-narrowing/score.py) · [Independent count](pair-narrowing/check.py). On S19A expect 47 resolved starts in 55 forecasts and 13 changed probabilities on one day.
+
 [T-1074 · Overdue returns](../theories/current/overdue-repeat.md#limits-and-replay) · [Plan](overdue-repeat/plan.md) · [Scores](overdue-repeat/result.txt) · [Recount](overdue-repeat/recount.txt). Expect 38 issues and 93 planted false skips, 28 passing both slot checks.
 [T-3771 · False positives in second review](listener-review-errors/README.md) · Exact synthetic replay with a one-error cap.
 
 [T-3747 · Recorder drift and two-track forecasts](../theories/current/flank-yaw.md#replay) · [Plan](flank-yaw/plan.md) · [Audit](flank-yaw/audit.py) · [Independent count](flank-yaw/check.py). On 85 measured directions the first error cap allowing +0.010 on the 0.1° grid was 0.5° per minute.
+
+**T02 · Who breaks a pause in May?** [Replay and independent recount](pause-race/README.md) · [Retired forecast](../theories/failed/pause-race.md). On 147 audio-covered windows race loss fell .007631 but any-B loss fell only .001697 against .003710 with displaced endings.
 
 **T-3421 · Multi-site pilot-whale silence and spatial placebo (`S2760C`)** (`@kirill-developer`, [#3421](https://github.com/DenisSergeevitch/whales2human/pull/3421)) · [Result](../theories/failed/s2760c-multisite-pilot-silence.md) · [Frozen plan](s2760c-multisite-pilot-silence/plan.md) · [Checksums](s2760c-multisite-pilot-silence/inputs.sha256) · [Recount](s2760c-multisite-pilot-silence/results/recount.txt) · [Chart](s2760c-multisite-pilot-silence/pilot-silence-result.png). Instant offline recount & chart (`~3.6 MB` exported tables, zero downloads):
 
@@ -1120,6 +1126,8 @@ Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal op
 [T-3040 · Search starts after nominal pulsed sonar arrival](../theories/failed/ping-restart-risk.md) · [Frozen plan](recheck-ping-restart-risk/plan.md) · [Replay and independent check](../theories/failed/ping-restart-risk.md#replay). Pinned S299R CSV. The short-pulse sample gives 73 forward starts vs 75.32 matched expected.
 
 [T-3290 · Four series on two tags](../theories/current/four-sources.md) · [Checks and source versions](four-sources/README.md). All 15 partitions tested in each window. A single link separates two groups from three in one filtered bout.
+
+[T-2748 · Two directions at one onset](clang-pair/README.md#replay) · [Plan](clang-pair/plan.md) · [Independent count](clang-pair/check.txt). Three pairs qualified before the controls. The one hit had already reached the higher count on the quieter side.
 
 [T-2748 · Was a listener direction eligible before onset?](recheck-slow-listener-prefix/README.md#replay) · [Frozen plan](recheck-slow-listener-prefix/plan.md) · The primary split is 185 certified, 96 below 30 clicks and 330 indeterminate in the pinned T-2038 tables.
 
@@ -10567,6 +10575,17 @@ recover all 232 scored and 58 withheld decisions.
 `python3 -I experiments/extra-deadline/score.py CSV --rows` and
 `python3 -I experiments/extra-deadline/check.py CSV` give 1/12 late
 versus 81/427 and Brier .133955 rising to .134413.
+
+## Early warning of an extra click
+
+[T02 · Timing and misses](../theories/failed/early-extension.md) · [Plan](early-extension/plan.md).
+With the pinned S19A CSV and Python 3.10+, expect 2 advance warnings among
+14 early starts, 889 warnings on 1,238 openings and 818 B scores.
+
+```sh
+python3 -I experiments/early-extension/score.py CSV --rows
+python3 -I experiments/early-extension/check.py CSV
+```
 
 ## T-1217 · Opening change and vertical speed
 
@@ -53376,6 +53395,10 @@ python3 -I experiments/birth_specificity.py "$HOME/whales2human-inputs" --out /t
 
 Expect `5,727` usable S05 calls (`625` in the delivery window, `723` excluded by the two-minute buffer, `4,379` in other retained phases), `2,746` deduplicated S01 calls across the seven development dates (after removing `270` cross-tag duplicates), `760` comparison rows written to `--out`, and `0` of `40` rules passing the specificity criteria (best supported rule: W03 split five with `177/625` delivery hits, `10.06%` equal-date S01 flag rate, `2.77%` modeled PPV at 1% prevalence).
 
+## Finding two tags without clocks
+
+[T-1514 search, checks and replay](nor-control/README.md) · 19 Norwegian lists, one known double deployment missed.
+
 ## Two tags, one lag
 
 [Result](../theories/current/two-tags-one-lag.md) · [Plan](two-tags-one-whale/plan.md) · [Before the score](two-tags-one-whale/development.txt) · [Expected output](two-tags-one-whale/output.txt).
@@ -62192,6 +62215,15 @@ python3 -W error -B experiments/slow_cue_forecast_check.py "$D" /tmp/slow-cue-fo
 
 Expect 354 training and 666 test cases, 53 test weeks; 24.707% vs 24.534% MAE, +0.173 points, failure. All 199 placebo gains and 300 synthetic decisions independently reproduced, 0/20/99 plants pass by effect level. Cutoff guard alters 921 of 1,020 targets without changing any selected case or feature. Small platform round-off allowed.
 
+## T-3760 · Within-type tempo changes
+
+[Result and replay](../theories/current/stretch-change.md#replay) · [Plan](stretch-change/plan.md) · [Date scores and misses](stretch-change/results.txt). From the repository root with the pinned S19A table under `$D`, expect 403 returns on 14 dates and fresh, older and repeat errors 31.4682, 33.1260 and 30.2598.
+
+```sh
+python3 -I experiments/stretch-change/score.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -I experiments/stretch-change/recount.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+```
+
 ## T-2861 Opposite-sign tempo calibration
 
 [Report](../theories/current/heterogeneous-tempo.md) · [Frozen plan](heterogeneous-tempo-plan.md) · [Program](heterogeneous_tempo.py) · [Aggregate result](heterogeneous-tempo-result.json) · [Independent SQL check](heterogeneous_tempo_check.py) · [Check output](heterogeneous-tempo-check.txt). Python 3.9.6, standard library and SQLite. Use the original [S19A](../SOURCES.md#s19a-retagged-deployment) CSV outside the repository, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`.
@@ -64641,3 +64673,34 @@ rebuilt the cases from annotations and pressure, verified both candidate
 ray distances and matched all five mean gains, three strict date gains,
 worst two-date gains and incompatible counts to 1e−10 on every row.
 
+
+## Splitting the timing contrast
+
+[T-3764 plan](cue-split/plan.md) · [Report](../theories/failed/cue-split.md) · [Tables](cue-split/results/)
+
+Use Python 3.13, NumPy and SciPy. D points to the external
+[paired swing](#paired-swing) directory with S19A CSV and six S06 v2
+prh10 MAT files for 078a/c, 090a/b and 091a/b. From the repository
+root use fresh sibling paths. The loader checks parent code and tables.
+
+```sh
+git fetch https://github.com/loglapa/whales2human.git 82903f2430d199c79752d89995fdff2a50acb379
+git worktree add --detach ../split-fit 82903f2430d199c79752d89995fdff2a50acb379
+git fetch https://github.com/loglapa/whales2human.git fbc7e35446eefda4749b030e1a9ef6f5bca12893
+git worktree add --detach ../split-donors fbc7e35446eefda4749b030e1a9ef6f5bca12893
+A=experiments/cue-split
+M=../split-donors/experiments/motion-donor/run.py
+B=../split-fit/experiments/paired_rowreset.py
+python3 -I "$A/run.py" "$M" "$B" "$D" ../split-output
+python3 -I "$A/test_split.py" "$M" "$B" "$D" ../split-output
+diff -ru "$A/results" ../split-output
+```
+
+Expect four tests, ten 2,000-row batches and omit-2729.csv. Join global_id
+to the #3636 tables for component labels. Gains g0 to g7 are metres saved
+against continuing speed. Add 1 for authentic current timing, 2 for the
+reference and 4 for the weight. c_i_j is gj minus gi. A separate
+reconstruction from annotations and pressure used the four possible
+reference-weight products and weighted marginal differences instead of
+enumerating orders. All eight gains, three contributions and their
+date values and worst two-date current means agreed within 1e−10 m.
