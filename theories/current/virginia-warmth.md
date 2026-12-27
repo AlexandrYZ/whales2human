@@ -32,7 +32,7 @@ A [second program](../../experiments/virginia-warmth/second.py), written by anot
 
 We looked for what could fool us. None of this was planned ([output](../../experiments/virginia-warmth/results/after.txt)).
 
-- **Slow trains outside the test do it too.** All 231 trains of the test were picked for their double beat. The tables hold 532 more slow trains of the same months, which the test did not use. Their pace changes by −10.9% per degree (−12.3 to −9.5).
+- **Slow trains outside the test do it too.** All 231 trains of the test were picked for their double beat. The tables hold 532 more slow trains of the same months, which the test did not use. Their pace changes by −10.9% per degree (−12.3 to −9.5). They share nights with the test, and perhaps callers.
 - **Whales on the same recorders do not.** The pace of 221 ordinary trains, most of them sperm whales, changes by +0.8% per degree (−3.4 to +4.9). The spacing of their pulses goes the other way, if at all: +3.3% (+0.1 to +6.5).
 - **The time matters.** The link is strongest with the temperature at the time of the call. An hour before or after it is −4.2 and −3.7%, 6 to 24 hours away about −3%.
 - **It is no echo.** Sound travels 0.23% faster per degree. If the second beat were an echo over a fixed way, the gap would shrink by that much, not by 4.7%.
