@@ -4,6 +4,8 @@
 
 27 December 2026 · @ormeilu with OpenAI Codex · exploratory · [Plan](../../experiments/record-match/plan.md) at `bea7850e1c` · [Shared rhythm](shared-rhythm.md) · [Coda choice](coda-choice-summary.md) · [Listener](listener-summary.md)
 
+[PR #3705](https://github.com/DenisSergeevitch/whales2human/pull/3705) opened on the plan commit. The plan was committed locally before scoring. The score and independent recount were also completed locally before the first push and draft. The last section on the best possible choice of shape was added after scoring.
+
 ## A test before either candidate returns
 
 [Borrowing](borrowed-rhythm.md) asked if the sound fits a companion's historical profile. [#1050](../failed/trio-replies.md) found 24 hits by shape and 37 by recency among 52 first returns of either candidate. Here we start with all 186 forecasts of #1050, including repeats by the caller, other voices and gaps. We ask when resemblance **changes** the prediction of [two personal clocks](pair-order-restoration.md) and whether this particular opening matters more than A's usual repertoire.
