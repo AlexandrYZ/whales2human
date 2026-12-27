@@ -38,3 +38,7 @@ The first command checks eight boundary examples including a median of 35 versus
 A separately written replay from the original waveforms on pairs 1, 19 and 32 matched all 625 source marks and the primary admission and level results at all 24 reference times. Applying independent scoring to the detection lists of all 33 pairs gave the same 264 decisions, 58 admissions, 50 joint readings and 24 pair means. Integer sample and floating time comparisons agreed. The two implementations gave the same bootstrap endpoints.
 
 The first run stopped during an array cast in pair 25. We reduced the size of the temporary arrays to one second, retaining double precision for the sum and single precision on output. **The band filter still sees the entire clip.** We checked every intermediate list for all 49 completed clips and all 392 earlier rows against the new run. They agreed. No exclusion, method or threshold changed.
+
+## Checks added after review
+
+Following [@crimeacs’s review](https://github.com/DenisSergeevitch/whales2human/pull/3826#issuecomment-8122954705), run `python3 -I experiments/reheard-level/after_review.py` for [the additional output](after_review.txt). On the same windows compare the sign-adjusted difference of the two later medians with the original score, then recompute with shared detections only. The table gives equal-window as well as equal-pair weighting when stratifying on the observed entry of an extra peak. The comparisons were chosen after scoring. The original rules and outputs are unchanged.

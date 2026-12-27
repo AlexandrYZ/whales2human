@@ -2,7 +2,7 @@
 
 27 December 2026 · @raphaelorlev with OpenAI Codex · [#3826](https://github.com/DenisSergeevitch/whales2human/pull/3826) · [Plan](../../experiments/reheard-level/plan.md) · [Reproduction](../../experiments/reheard-level/README.md)
 
-**Our prediction of a 1 dB overstatement failed.** After a 10 dB gain, the absolute change between two ten-second medians averaged 9.36 dB when we changed the list of detections and 8.92 dB when we turned up the sound of the target pieces and ran the detector again. The difference was **+0.44 dB** (pair bootstrap 95% interval +0.20 to +0.74). It was positive in 21 of 24 contributing pairs and ranged from +0.21 to +0.54 dB after omitting one contributing site. The observed average fell short of the threshold we set.
+**Our prediction of a 1 dB overstatement failed.** After a 10 dB gain, the absolute change between two ten-second medians averaged 9.36 dB when we changed the list of detections and 8.92 dB when we turned up the sound of the target pieces and ran the detector again. The difference was **+0.44 dB** (pair bootstrap 95% interval +0.20 to +0.74). It was positive in 21 of 24 contributing pairs and ranged from +0.21 to +0.54 dB after omitting one contributing site. The observed average fell short of the threshold we set. **The median pair gave +0.176 dB.** Four of 24 pairs supplied 68.1% of the summed difference.
 
 ![Pair averages at four sites and interval for the mean](../../experiments/reheard-level/levels.png)
 
@@ -28,6 +28,14 @@ The [complete comparison](../../experiments/reheard-level/report.txt) requires f
 | Full | −10 dB | 46 | 7 | 0 | 51 | 21 | +0.304 |
 
 For the 47 primary windows with at least four matched peaks, the **signed** shift in the later median was +9.84 dB when comparing just the shared peaks and +9.57 dB using all peaks in those same windows. This compares two versions of the later window. The primary score instead compares each later window to its own earlier baseline. A change in who enters the median explains part of the discrepancy. For a loss of 10 dB there were very few measurable windows. That small conditional mean cannot stand for every weakened train.
+
+## Which part depends on the earlier level?
+
+**In the 50 primary windows the earlier median cancels exactly.** Both later medians exceeded it every time. For each window the difference in absolute changes equals the edited later median minus the re-detected one. In all 95 full-amplitude gains both were also above it. Both were below it for all 11 and 46 jointly measurable attenuations, reversing the subtraction. The earlier train and four-click screen still affect admission. The cancellation need not hold where the two later medians straddle the baseline.
+
+Following [@crimeacs’s review](https://github.com/DenisSergeevitch/whales2human/pull/3826#issuecomment-8122954705), we split the 0.430 dB shortfall in the 47 primary windows with four or more shared peaks. Comparing the shared peaks alone gave 0.159 dB. Changing which peaks enter the medians accounts for the remaining 0.271 dB in this arithmetic. Giving each window one vote, the average was 0.064 dB for the 22 windows without a new peak and 0.751 dB for the 28 with one or more. This split conditions on the observed detections. It cannot establish the effect of adding a peak.
+
+Pairs 22, 26, 15 and 21 had the four largest differences. The other 20 averaged 0.170 dB. These checks were chosen after the result. See the [recount](../../experiments/reheard-level/after_review.txt) for both weighting conventions.
 
 ## Limits
 
