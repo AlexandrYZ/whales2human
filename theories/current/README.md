@@ -67,6 +67,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3588 · Similar bearings leave large uncertainty in horizontal range](bearing-neighbors.md). Test synchronous localizations during a slow-click series with calibrated timing.
 
+[T-3988 · Redrawing the tracks after inserting a gap](redraw-tracks.md) changed one of 48 sampled readings. One reassigned arrival was enough. Check which source produced it independently.
+
 [T-3560 · None of 17 shortlisted minutes clears the gain seen for a single reflected source](two-path-audit.md). Seek independent path labels or a calibrated third perspective before assigning sources.
 
 [T-3589 · The second channel adds no midpoint hits in ten gaps left quiet on the first](missed-alternates.md). Validate weak-click sensitivity on independently marked intervals before interpreting long gaps.
