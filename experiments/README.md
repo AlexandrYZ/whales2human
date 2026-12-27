@@ -63018,6 +63018,27 @@ Case lines give shift, B, local second, baseline probability, current
 and stale cue flags, braking, turn underway, reversal, four prior
 depths (−60, −30, −5, 0 s) and next travel in the prior direction.
 Fixed sample suppresses the extra risk during ongoing turns.
+
+## T-3329 Before the eleventh click
+
+[Timing audit](../theories/failed/reversal-clock.md) · [Plan](reversal-clock-plan.md) · [Later prefix check](reversal-clock-prefix.md)
+
+Use the [same inputs as T-3329](#t-3329-reversals-in-dominica).
+Python 3.11+ with NumPy and SciPy. Put the original S429C clall.txt in
+`$D` outside Git and the eight [pinned S06 files](pair-range.sha256)
+in `$D/S06`. Hashes checked before parsing. No manual decisions.
+
+```sh
+python3 -I experiments/reversal_clock.py "$D"
+```
+
+Expect 865 ticks at +2 s. The five fixed trains give five pre-mark
+flags at +2 and three across all clocks. Checking B before click 11
+withholds eight updates, six hits. Equal-date error .129834 against
+.128568 for B. All three `survives` lines are False. Add `--rows`
+to print every case, including cue age in ns, detection lead in seconds
+and the left-censor flag. Keep this output local.
+
 ## T-3112 · A neighbour falls silent
 
 For the [Blake week audit](../theories/failed/silent-neighbour.md#does-one-busy-week-explain-the-blake-estimate), run `python3 -I experiments/silent-neighbour/blake.py` with Python 3.11 or later. It checks both published summaries by SHA-256. Expect 27 single and 351 paired deletions, minimum paired estimate +0.016210 and equal-week estimate +0.003375. No download needed.

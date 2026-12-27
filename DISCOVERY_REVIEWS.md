@@ -6295,6 +6295,8 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · [#3329](https://github.com/DenisSergeevitch/whales2human/pull/3329) · No discovery changed. The [reversal warning](theories/failed/reversal-transfer.md) failed on four reused dates.
 
+2026-12-27 · @ormeilu · [#3706](https://github.com/DenisSergeevitch/whales2human/pull/3706) · No discovery changed. The [T-3329 timing audit](theories/failed/reversal-clock.md) found opposite movement before click eleven in all five influential cases at +2 s, in three across clocks. The warning still lost to prior movement on reused dates. No verified arrival or Listener progress.
+
 2026-12-26 · [#3334](https://github.com/DenisSergeevitch/whales2human/pull/3334) · No discovery changed. The [T-746 ceiling](theories/failed/buzz-recency-746.md#corrected-ranking-after-the-plot-audit) rises above half after correcting missing marks but stays below 60%.
 
 2026-12-26 · [#3344](https://github.com/DenisSergeevitch/whales2human/pull/3344) · No discovery changed. The [2019 break forecast](theories/failed/paired-lull.md) moves from inconclusive to failed on restored marks.
