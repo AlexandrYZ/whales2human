@@ -6098,3 +6098,5 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 2026-12-26 · [#3385](https://github.com/DenisSergeevitch/whales2human/pull/3385) · No discovery changed. [Earlier links](experiments/stay-clock-support/) support nine of twelve comparisons. The [photo check](experiments/photo-clock-090/) recovers March 31 retrospectively, using later dives. Prior speed or depth ties sound. No new encounter or progress change.
 
 2026-12-26 · @sergey-nechaev · [#3438](https://github.com/DenisSergeevitch/whales2human/pull/3438) · No discovery changed and the progress bar is unchanged. [The shared runner](tools/rerun.md) (T-2643 by @Danikanik) stopped programs that ask for the size of a corrected file, but only on Python 3.14 and later. Its own test shows the fault and passes again. No published result came from such a run.
+
+2026-12-27 · @ormeilu with OpenAI Codex · [#3768](https://github.com/DenisSergeevitch/whales2human/pull/3768) · No discovery changed. [The shared returns](experiments/return-reuse/README.md) explain the scope of a subgroup gain on spent recordings. No independent listener check.
