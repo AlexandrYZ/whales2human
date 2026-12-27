@@ -158,3 +158,12 @@ exchange. Challenge this descriptive contrast as follows.
    alone. This is a fixed-history sensitivity, not evidence of
    any missing marks. Report the two singleton groups' leverage
    by keeping only groups with at least two pairs.
+
+## 2026-12-27 · After checking overlap
+
+Seven of 14 primary pairs shared an A1 or A2 line. Check whether
+the first and second gaps actually exchange places across the
+two paths. On complete triples count a repeated adjacent pair of
+lines across sides. Recompute the two gaps after excluding such
+pairs, then excluding any shared outcome line, and finally
+requiring disjoint windows from issue through A3 within pairs.

@@ -209,6 +209,32 @@ def report(label, pairs):
         print('side', j, avg(metrics), counts)
 
 
+def challenge(pairs, complete):
+    counts = Counter(a.c.group for a, b in pairs)
+    report('repeated', [(a, b) for a, b in pairs if counts[a.c.group]>=2])
+    report('before', [(a, b) for a, b in pairs if b.start<a.start])
+    report('after', [(a, b) for a, b in pairs if b.start>a.start])
+    print('shared A1 or A2', sum(bool(set(a.lines[:2]) & set(b.lines[:2])) for a, b in pairs))
+    report('separated', [(a, b) for a, b in pairs if min(a.wait(), b.wait())>D('.15')
+                         and (t[a.lines[1]]<b.start or t[b.lines[1]]<a.start)])
+
+    def split(v):
+        return min(v.errors()[0], abs((t[v.lines[1]]-t[v.lines[0]])/2-v.c.p))
+
+    print('split', avg(summarize(pairs, lambda r: (split(r[0]), split(r[1])))))
+    print('wins', sum(a.errors()[0]<b.errors()[0] for a, b in pairs))
+    for k in (0, 1):
+        by = summarize(complete, lambda r: (r[0].errors()[k], r[1].errors()[k]))
+        gains = [b-a for a, b in by.values()]
+        omit = [mean(gains[:j]+gains[j+1:]) for j in range(len(by)) if len(by)>1]
+        print('triple', k, len(by), avg(by),
+              [float(mean(r[j].errors()[k] for r in complete)) for j in range(2)] if complete else [],
+              sum(a.errors()[k]<b.errors()[k] for a, b in complete),
+              (float(min(omit)), float(max(omit))) if omit else '-')
+    change = [(b.errors()[1]-a.errors()[1])-(b.errors()[0]-a.errors()[0]) for a, b in complete]
+    print('gain fell', sum(v<0 for v in change), float(mean(change)) if change else '-')
+
+
 def panel(real, control, full, label):
     print('panel', label)
     for side in (real, control):
@@ -242,6 +268,7 @@ def panel(real, control, full, label):
     print('all controls', len(full), avg(summarize(full, lambda r: (
         r[0].errors()[0], mean(v.errors()[0] for v in r[1])))))
     complete = [(a, b) for a, b in pairs if len(a.lines)==len(b.lines)==3]
+    challenge(pairs, complete)
     print('A3', len(complete))
     for j in range(2):
         print('two gaps', avg(summarize(complete, lambda r: (
@@ -252,6 +279,7 @@ def panel(real, control, full, label):
 def run(bad):
     flow = Counter()
     beats = project(groups, t, role, bad, flow)
+    rematch = defaultdict(list)
     panels = {True: ([], [], []), False: ([], [], [])}
     for c in sorted(beats, key=lambda v: (t.get(v.b, D('Infinity')), v.anchor)):
         state = issue(c, t, bad)
@@ -273,11 +301,22 @@ def run(bad):
         if not paths:
             flow['unmatched', x<=D('.5'), len(a.lines)] += 1
             continue
+        if x<=D('.5'):
+            prior = abs(a.gaps[0]-c.p)
+            for label, valid in (
+                ('earlier', [v for v in paths if v.start<a.start]),
+                ('balanced', [v for v in paths if abs(v.c.p-c.p)<=D('.5')
+                              and abs(abs(v.gaps[0]-v.c.p)-prior)<=D('.5')])):
+                if valid:
+                    rematch[label].append((a, valid[0]))
         real.append(a)
         control.append(paths[0])
         ok = [v for v in paths if len(v.lines)>=2]
         if len(a.lines)>=2 and ok:
             full.append((a, ok))
+    for label, matches in rematch.items():
+        print('rematched', label, len(matches))
+        report(label, [(a, b) for a, b in matches if min(len(a.lines), len(b.lines))>=2])
     print('flow', len(beats), flow)
     for early, args in panels.items():
         panel(*args, 'early' if early else 'late')
