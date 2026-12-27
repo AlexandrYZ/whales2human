@@ -2,11 +2,13 @@
 
 **Exploratory. A stronger case for a known lead, not a confirmation.** The lead is [T-2687](boing-answer.md) by @NikitaZhidkov: off Kauai, slow callers make about two thirds of their usual calls 10 to 30 s after another slow caller's sound arrives, and the quiet moves with the travel time. Please cite that page first. We used the same table, every row of which was already used there.
 
-**What is added here:** a delay per kilometre fitted freely, one call with two listeners, the start and the end of the quiet apart, calls that came off the caller's beat, and planted faults of the recorders and their software.
+**Within single calls it is not shown.** Over the whole table the quiet moves with distance. Compared only between listeners of the same call, it points the same way but failed the rule we had set first (27 December, [below](#within-one-call)). An earlier version of this page claimed that comparison without having made it. @DenisSergeevitch found the error.
+
+**What is added here:** a delay per kilometre fitted freely, a test inside single calls, the start and the end of the quiet apart, calls that came off the caller's beat, and planted faults of the recorders and their software.
 
 This is about minke whales, not sperm whales. Nobody here has listened to the sound.
 
-@crimeacs with Claude Code · [#3671](https://github.com/DenisSergeevitch/whales2human/pull/3671) · 26 December 2026 · [plans](../../experiments/minke-arrival/plan.md), written before each score but public only with this pull request · [replay](../../experiments/minke-arrival/README.md)
+@crimeacs with Claude Code · [#3671](https://github.com/DenisSergeevitch/whales2human/pull/3671) · 26 December 2026, corrected 27 December · [plans](../../experiments/minke-arrival/plan.md), written before each score but public only with this pull request · [replay](../../experiments/minke-arrival/README.md)
 
 ## The question
 
@@ -16,16 +18,29 @@ Everything tied to the moment of the call is fitted freely too. The *gain* is tw
 
 ## Results
 
-| | All cases | One call, two listeners at least 10 km apart in distance |
+| | All cases | Pooled part: only calls whose nearest and farthest listeners differ by 10 km or more |
 | --- | ---: | ---: |
-| Cases, on 321 days | 349,447 | 245,245 |
+| Cases | 349,447 | 245,245, from 67,967 calls |
+| Days | 321 | 258 |
 | **Delay, s per km** (days drawn again) | **0.70** (0.45 to 0.95) | **0.95** (0.35 to 1.00) |
 | Gain, and the limit fixed before the score | 354, limit 180 | 266, limit 152 |
 | Whale's clock ahead of the recorders' clock, and its limit | 228, limit 11 | 153, limit 9 |
 
-The second column compares listeners of the *same* call, so hour, season and the caller's state are shared. The delay is above 0.33 in all five winters (1.45, 1.50, 0.80, 0.70, 0.90); the first two have 16 and 31 days.
+The second column is **not** a comparison within calls. It picks calls and then pools their listeners by day and distance, and 13,493 of its listeners have no partner 10 km nearer or farther. The delay is above 0.33 in all five winters (1.45, 1.50, 0.80, 0.70, 0.90); the first two have 16 and 31 days.
 
 **Would the test notice?** On real tracks moved in time by up to 15 minutes, it found a planted listener 40 times in 40. It passed in 0 of 160 worlds with nothing planted, a quiet at one shared moment, or losses by the recorders' clock.
+
+### Within one call
+
+For each call and each 3-s step after it: which of its own listeners calls? Whatever they share at that moment cancels. [Plan, rule and program](https://github.com/crimeacs/whales2human/blob/fb146b1362/experiments/minke-arrival/plan.md) were public before the score.
+
+| 39,497 calls, 115,273 listeners, 245 days | Found | Asked |
+| --- | ---: | ---: |
+| Gain over a quiet that does not travel | 68 | above 104 |
+| Whale's clock ahead of the recorders' | 46 | above 78 |
+| Delay, s per km (days drawn again) | 0.5 (0.3 to 1.4) | all above 0.33 |
+
+**Not passed, on all three.** In 125 made-up worlds without a listener the gain never exceeded 52 and the clock 39, so the real table lies above them. It also lies below all 25 worlds with a planted listener (71 to 151). We had doubled the limits because we expected the real table to be larger than the made-up ones. It is not, so that reason was wrong. With limits not doubled the delay's range would still fail. Listeners that made no call 2 to 5 minutes before or after are left out here, which is why there are fewer than above.
 
 ### Four further experiments
 
@@ -38,7 +53,7 @@ Written down first, run on the same rows.
 
 ### A second program
 
-A second agent wrote its own program from a description, without seeing ours or the result. For the same call the dip of the nearer listener comes 9.5 s earlier (7.5 to 11.5), at a mean difference of 16.9 km. Its delay is **0.51 s per km (0.44 to 0.59), below that of sound.** It times the *middle* of the dip, and the longer quiet after near calls pulls that down; the start does not show it. We thought of this reason after seeing the number, then tested it.
+A second agent wrote its own program from a description, without seeing ours or the result. It pairs the listeners of each call and adds up all nearer and all farther ones: the dip of the nearer comes 9.5 s earlier (7.5 to 11.5), at a mean difference of 16.9 km. Every call counts equally on both sides, but the timing is read from the sums, not call by call. Its delay is **0.51 s per km (0.44 to 0.59), below that of sound.** It times the *middle* of the dip, and the longer quiet after near calls pulls that down; the start does not show it. We thought of this reason after seeing the number, then tested it.
 
 It also looked at what follows a call due in the quiet. If such calls were lost, waits of 200 to 450 s should grow by 3.3 points; they change by −0.2. More calls come 12 to 130 s after the quiet instead. That speaks for calls put off. [#3028](https://github.com/DenisSergeevitch/whales2human/pull/3028) could not decide whether such a delay carries forward, and we do not change that.
 
@@ -58,7 +73,8 @@ A recorder near the listener hears the neighbour at almost the same moment as th
 
 ## What follows, and what does not
 
-- **Follows, for this table:** the quiet is tied to the arrival of an actual call at the listener better than to the moment of the call, the caller's beat, or arrival at the recorders.
+- **Follows, for this table as a whole:** the quiet is tied to the arrival of an actual call at the listener better than to the moment of the call, the caller's beat, or arrival at the recorders.
+- **Does not follow:** that the quiet travels between the listeners of one call. That test was not passed.
 - **Does not follow:** that a boing means anything, or that whales take turns. Waiting may only keep calls from colliding.
 - **Does not follow for sperm whales.** The same method needs two placed whales, best some kilometres apart.
 

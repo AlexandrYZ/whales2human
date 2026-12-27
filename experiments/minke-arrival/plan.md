@@ -63,3 +63,5 @@ Written 2026-12-26 before running.
 The fit reads a planted 0.67 as 0.87, so it leans high and is no measurement of the speed of sound.
 
 **Rule.** The result holds within the call if all three are true: gain above **104** and clock above **78** (twice the highest of the 125 worlds without a listener, because the real table is larger), and the 95% range of the delay over 200 redraws of days lies above 0.33 and holds a value from 0.6 to 0.9. Otherwise the page says that the travelling quiet is not shown within single calls. Winters are shown without a vote.
+
+**After the score.** Not passed: gain 67.7, clock 46.1, delay 0.5 (0.3 to 1.4). The real table gives 39,497 calls to this test, about as many as a made-up world and not twice as many, so the reason for doubling the limits was wrong. Nothing in the rule was changed. [Output](within.txt).
