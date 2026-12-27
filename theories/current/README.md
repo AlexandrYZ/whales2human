@@ -50,6 +50,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3216 · Pair order after a third role enters](pair-order-restoration.md) found two clean pair returns and no resolved disagreement with the two roles' own clocks. Continuous coverage with three identified callers is needed.
 
+[T-3420 · An early bearing check for BLE AMAR705](ble-departure-bearing.md) · @eugeneasib · [#3420](https://github.com/DenisSergeevitch/whales2human/pull/3420). Median error was 20.41° on 100 accepted five-second blocks, above 15°. The moving track beat a constant bearing by only 0.29°. Separate a fixed angle error from a position error using independent passes.
+
 [T-3214 · A pressure dip and recovery during descent](descent-pause-resumption.md) found earlier same-excursion comparisons for 13 of 43 eligible marked openings. Six pairs supported the placebo. Seek better-covered pressure and independently assigned arrivals.
 
 [T-3207 · Adjacent coda gaps across paired views](interior-gap-covariance.md) found a small negative between-tag difference covariance on 243 reused codas alongside positive covariance across views. The cause needs waveform-linked independent picks on additional paired encounters.
