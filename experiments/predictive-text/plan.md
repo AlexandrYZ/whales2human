@@ -199,3 +199,19 @@ it without changing any main scores.
    prefix-only additions separately and counts going each
    way. For the primary fits also report signed differences
    by A line, enough to see the largest win and loss.
+
+## 2026-12-27 · After checking order
+
+A2 lay between B1 and B2 in 194/241 and 16/22. Conditioning on
+both B clicks fitting between A1 and A3 can itself force this.
+For each scored query keep the two A gaps and B gap, slide B1
+uniformly on (A1,A3−B gap), continuous time. Count forced
+straddles (probability one), sum the exact straddle probabilities
+and compare equal-group rates, also on the prefix screen. This
+is a geometry diagnostic. No replay of detection, flags or
+physiology. As a timing sensitivity, use substitution in the
+same block and ordered roles on nonsingletons: preserve B gap,
+replace the fractional position (B1−A1)/(A3−A1−B gap) by each
+other eligible position in that stratum and average per issue.
+Report gain of Reply over Entry within forced and optional
+straddles and where A2 is outside. No claim of entrainment.
