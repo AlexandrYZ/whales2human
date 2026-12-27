@@ -4,7 +4,7 @@
 
 - **Status:** Exploratory follow-up to [T-1866](tempo-agreement-scale.md) and [T-1560](agreement-scale.md) on reused Dominica catalogues [S01](../../SOURCES.md#s01-dominica-dialogues) and [S19A](../../SOURCES.md#s19a-retagged-deployment). Retires no T-1866 measurement; refines the timescale interpretation from `< 5 s` to roughly `0–15 s` local co-variation.
 - **Plan:** Pre-registered and frozen in [plan.md](../../experiments/tempo-agreement-windows/plan.md) (`75291c73d`) before scoring.
-- **Owner:** @lebedevilya with Antigravity · 2026-12-23. Corrected by @lebedevilya with an AI agent · 2026-12-27 · [#9999](https://github.com/DenisSergeevitch/whales2human/pull/9999).
+- **Owner:** @lebedevilya with Antigravity · 2026-12-23. Corrected by @lebedevilya with an AI agent · 2026-12-27 · [#4054](https://github.com/DenisSergeevitch/whales2human/pull/4054).
 - *Title corrected on 27 December 2026.* It said that the closeness "spans 0–15 s". Nothing marks 15 s as its end: [T-2307](two-animals-tempo.md) by @maxim-k found it changing beyond 45 s on the four largest dates.
 
 ## Correction, 27 December 2026: the rhythm class decides the size

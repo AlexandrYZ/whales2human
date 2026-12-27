@@ -58961,7 +58961,7 @@ Follow-up to [T-1866](../theories/current/tempo-agreement-scale.md) scoring lag 
 
 ## Tempo with other rhythm classes
 
-Correction of the two sections on [T-1866](../theories/current/tempo-agreement-scale.md) and [T-2068](../theories/current/tempo-agreement-windows.md#correction-27-december-2026-the-rhythm-class-decides-the-size) · [plan](tempo-class/plan.md) · [#9999](https://github.com/DenisSergeevitch/whales2human/pull/9999). `score.py` imports both old programs, changes only the rhythm class and uses the standard library. `check.py` reads the tables by itself, has its own shuffles and needs NumPy. Set `D` to a folder with the tables of [S01](../SOURCES.md#s01-dominica-dialogues) and [S19A](../SOURCES.md#s19a-retagged-deployment). `score.py` refuses other files.
+Correction of the two sections on [T-1866](../theories/current/tempo-agreement-scale.md) and [T-2068](../theories/current/tempo-agreement-windows.md#correction-27-december-2026-the-rhythm-class-decides-the-size) · [plan](tempo-class/plan.md) · [#4054](https://github.com/DenisSergeevitch/whales2human/pull/4054). `score.py` imports both old programs, changes only the rhythm class and uses the standard library. `check.py` reads the tables by itself, has its own shuffles and needs NumPy. Set `D` to a folder with the tables of [S01](../SOURCES.md#s01-dominica-dialogues) and [S19A](../SOURCES.md#s19a-retagged-deployment). `score.py` refuses other files.
 
 ```sh
 E=experiments/tempo-class
