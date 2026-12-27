@@ -48,8 +48,9 @@ def load(path, aside=True):
         v["first"] = int(v["first_family"]), int(v["first_turned"])
         v["flagged"], v["moves"], v["often"], v["few"] = max(v["first"]) >= 3, v["moves"] == "1", v["too_often_in"].split(), v["too_few_tables_in"].split()
         v["about"] = about(read[v["id"]], v, aside) if v["id"] in read else None
-        v["unfit"] = [w for w in v["often"] if v["id"] in read and w in read[v["id"]]["unfit"].split()] if aside else []
-        v["often"], v["few"] = [w for w in v["often"] if w not in v["unfit"]], v["few"] + v["unfit"]
+        for w in read[v["id"]]["unfit"].split() if aside and v["id"] in read else ():
+            if int(v[f"{w}_asked"]):
+                v["often"], v["few"], v[f"{w}_tables"] = [x for x in v["often"] if x != w], sorted({*v["few"], w}), "0"
         found.setdefault(v["id"], []).append(v)
     return read, found
 

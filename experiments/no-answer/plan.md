@@ -187,3 +187,7 @@ I expect more than one in ten commands about two whales to be flagged in `family
     - `no_answer.py` now writes this table too, with the day, the unit and the clan of the new place. The two other tables stay the same, byte for byte.
     - 112 of the 775 commands open it, in 71 blocks, and in two more blocks an earlier step does. All tables of `family` and `all` are run again for these 73 blocks, the first eight too. The new runs replace the old ones, whatever they say. No result of them has been looked at.
     - If the screen now flags other commands, I read them by the same rules. 278 is then judged again, if its check holds.
+- **27 December, 10:36 UTC: every list that a judged command opens. The runs of the last note have begun, and no result of them has been looked at.**
+  - [opens.py](opens.py) ran the 460 judged commands once more on the published tables and wrote down each file they open. In [opens.csv](opens.csv) the last column says for each list of single calls how it is joined to the two tables. No further list is joined by the number of the row.
+  - **New:** 3041 takes the ship noise at the time of each call from such a list, by the number of the call. In `family` and `all` a moved call so keeps the noise of its old moment. It is not judged there. In `turned` a call stays within its exchange, and it is judged as before.
+  - The counts of the last note stay the same. One more command is not judged in each of these two worlds.
