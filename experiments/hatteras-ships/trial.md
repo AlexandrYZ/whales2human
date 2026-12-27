@@ -1,0 +1,15 @@
+# Can two ships be heard at once at HAT2018-381? A trial with a rule to stop
+
+Written on 27 December 2026, before any recording with two ships was opened. It comes before the plan. If the trial stops, there is no plan.
+
+**Why two ships.** One passing ship cannot tell a turn of the recorder from an error of its own way. Two ships in the same minutes share the turn and not the error.
+
+**Days.** The 21 days of this recorder that T-3158 has read (`experiments/whale-minutes/ships-days.txt`, 22 June to 26 October 2018). The other 124 days stay closed. Of them only the ways of the ships are read, never the sound.
+
+**Which stretches.** Three minutes of a recording. Two ships faster than 3 knots are within 8 km and 30 degrees or more apart, both ways pass the rule of T-3294 (100 m and 15 s change the drift by less than 0.2 degrees a minute), and no third ship is nearer than 1.3 times the farther of the two.
+
+**What "heard" means.** Sound is taken in blocks of 15 s. In each block two directions are fitted at once, each within 24 degrees of the way of its ship. A ship is heard in a block if its direction adds enough to that of the other one and lies less than 20 degrees from the way, so not at the edge. "Enough" is one number. It is fixed on recordings with one ship, where a second way is put in that belongs to no ship there: at most 5% of such stretches may count as heard. A stretch counts if both ships are heard in 8 of its 12 blocks. A recording counts with one such stretch.
+
+**Stop** if fewer than 27% of the recordings with such stretches count, or fewer than 5 recordings. The reason: some 111 such recordings are expected on the closed days, and the test needs 30.
+
+**Not looked at in the trial:** how far the heard directions drift from the ways, for any recording with two ships. The program prints only counts.
