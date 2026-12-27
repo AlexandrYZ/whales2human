@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-4073 · Foraging buzz body acceleration (odba_rms) vs. start depth in S299R](s299r-buzz-odba-vs-depth.md) | `P1` (`12` d, `15` whales, `1,074` obs): `+0.0191` (`p = 0.83008`, CI `[-0.1550, +0.1695]`); guards `G1` `-0.0422` (`p = 0.62598`), `G2` `+0.0267` (`p = 0.77783`), `G3` `-0.0254` (`p = 0.50684`), `G4` `-0.0271` (`p = 0.79834`) (`NOT_SUPPORTED`). | All `15` whales (`12` day-clusters) are Norwegian males foraging across mixed pelagic and near-bottom layers, and `odba_rms` averages over the entire buzz. Next: Test peak jerk and `odba_rms` vs. buzz depth across pelagic vs. benthic prey layers on multi-region DTAGs. |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
 | [Training-date agreement](paired-transfer.md) | Agreement erased the prior ascent improvement. | Report when the model makes no correction. |
 | [One call at a time](call-influence.md) | No single deletion reversed the leading ascent gain. | Refit before concluding a forecast survives. |
