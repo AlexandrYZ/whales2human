@@ -2,6 +2,7 @@
 
     python3 norway.py known S06      the scores of T-2868 and #2659 again, from means of whole minutes as in the Norwegian table
     python3 norway.py compass TABLE  every compass alone against the places where its whale was seen
+    python3 norway.py twins TABLE    two tags on one whale
     python3 norway.py size TABLE     minutes, chance and power. Only whales that never wore tags at the same time are compared
     python3 norway.py score TABLE    the test
 S06 is the folder with the prh files of version 2, TABLE the output of table.py and drawn.py."""
@@ -197,6 +198,8 @@ def size(path):
     around(path, {**days(W), **days(W, FAR)})
     outside(W)
     print("12 September, 255c-255d, no vote:", apart(path, "sw19_255c", "sw19_255d", clean(W, DAYS[MAP] + (NO_VOTE[MAP],))), "; 254a to b, c and d of that day, all common minutes: km", " ".join(f"{gap(path, 'sw19_254a', k):.0f}" for k in DAYS[MAP] + (NO_VOTE[MAP],)))
+    near = [(a, b) for a, b in [("sw19_255b", "sw19_255c"), ("sw19_255b", "sw19_255d"), ("sw19_255c", "sw19_255d"), *(("sw19_254a", k) for k in ("sw19_255b", "sw19_255c", "sw19_255d")), DAYS["16 September 2019"], *FAR.values()]]
+    print("km apart in the middle of the common time:", ", ".join(f"{a[2:]}-{b[5:]} {gap(path, a, b, True):.1f}" for a, b in near))
     print(len(pool(W)), "tags for chance:", " ".join(pool(W)))
     F = chance(W, D, rng, 10000)
     x, need = F[:, :, 0], limits(F)
@@ -221,7 +224,7 @@ def size(path):
     noise = x - x.mean(0)
     print("how often each answer comes. The pair that dived together has a true score of", round(m.mean(), 2))
     print("true score  spread of days    yes  unclear     no    unclear without the condition on the pair. First rows: chance only")
-    for true in (0, .15, .3, .36, .48):
+    for true in (0, .15, .3, .42, .48):
         for s in (0, seen, worst):
             y = noise + rng.normal(0, s, noise.shape) + np.where(true == 0, x.mean(0), true)
             y[:, 3] += m.mean() - (x.mean(0)[3] if true == 0 else true)
@@ -261,14 +264,15 @@ def outside(W):
         print(f"{d}, minutes with a sonar mark before the first trial: {said or 'none'}. Minutes that count with and without the hour after them:", ", ".join(f"{p[0][5:]}-{p[1][5:]} {a[p]} and {b[p]}" for p in a))
 
 
-def gap(path, a, b):
-    """distance in all minutes in which both tags have a place"""
+def gap(path, a, b, middle=False):
+    """distance in all minutes in which both tags have a place, or in the middle one of them"""
     Z, P = np.load(path), {}
     for k in (a, b):
         i = (Z["Deploy"] == k) & np.isfinite(Z["Lat"]) & np.isfinite(Z["Lon"])
         P[k] = dict(zip(np.round(Z["datetime"][i] / 60).astype(int), np.radians(np.c_[Z["Lat"][i], Z["Lon"][i]])))
     q = np.array([np.r_[P[a][t], P[b][t]] for t in P[a] if t in P[b]])
-    return np.median(6371 * np.hypot(q[:, 0] - q[:, 2], (q[:, 1] - q[:, 3]) * np.cos(q[:, 0])))
+    km = 6371 * np.hypot(q[:, 0] - q[:, 2], (q[:, 1] - q[:, 3]) * np.cos(q[:, 0]))
+    return km[len(km) // 2] if middle else np.median(km)
 
 
 def apart(path, a, b, day):
@@ -344,6 +348,10 @@ def compass(path):
             if name == "seen" and k[:4] in ("sw17", "sw19") and not k.startswith(BROKEN):
                 north[k] = np.degrees(np.angle((d * np.conj(m) / abs(m)).sum()))
             line.append(f"{name} {fit(m):+.2f} (mirrored {fit(np.conj(m)):+.2f}) on {len(d)} legs")
+            if name == "track":
+                full = np.degrees(la) + 1j * np.degrees(lo) * np.cos(np.nanmean(la[ok]))
+                bend = abs(np.diff(full, 2)) < .01 * abs(np.diff(full)[1:])
+                line.append(f"track goes straight on in {np.mean(bend[np.isfinite(np.diff(full, 2))]):.0%} of its minutes")
         print(k, "; ".join(line) or "no places")
     v = np.array(list(north.values()))
     print("way between sightings less heading, degrees:", ", ".join(f"{k[5:]} {x:+.0f}" for k, x in north.items()), f"mean {v.mean():+.1f}, standard error {v.std(ddof=1) / len(v) ** .5:.1f}")
@@ -367,13 +375,14 @@ def twins(path):
 
     print(*TWINS, f"least depth apart by {np.median(abs(a['depth_min'] - b['depth_min'])):.1f} m (median)")
     tell("all", deep | ~deep)
-    tell("before the first trial", base)
+    tell("before any sonar of the ship", base)
     tell("deeper than 100 m", deep)
     for low, high in ((0, 30), (30, 60), (60, 90)):
         tell(f"pointing up or down by {low} to {high} degrees", (steep >= low) & (steep < high))
     for h in range(0, int(hour[-1]) + 1, 2):
         tell(f"hours {h} to {h + 2}", (hour >= h) & (hour < h + 2))
-    print(f"   our score, deeper than 100 m: {value(x[deep], y[deep]):+.3f} on {deep.sum()} minutes, before the first trial {value(x[deep & base], y[deep & base]):+.3f} on {(deep & base).sum()}")
+    tell("hour 10 to the first test signal of the ship", base & (hour >= 10))
+    print(f"   our score, deeper than 100 m: {value(x[deep], y[deep]):+.3f} on {deep.sum()} minutes, before any sonar of the ship {value(x[deep & base], y[deep & base]):+.3f} on {(deep & base).sum()}")
     print(f"   the same with the clock of a moved by 30 to 180 minutes: {moved(x, y, 0):+.3f}")
 
 
@@ -408,7 +417,7 @@ def score(path):
     for d in D:
         if d != MAP:
             m, n = np.mean([v for e, v in zip(D, real) if e != d]), without(F, d)
-            print(f"without {d} {m:+.3f}, needed {n:+.3f}", "" if m > n else "-> a yes rests on this day")
+            print(f"without {d} {m:+.3f}, needed {n:+.3f}", "" if m > n else "-> a yes rests on this day", "(read only after a yes)")
     print("Without a vote")
     for m in (-5, -2, 2, 5):
         print(f"   clock wrong by {m:+d} minutes: {np.mean([day_score(day, m) for day in D.values()]):+.3f}")

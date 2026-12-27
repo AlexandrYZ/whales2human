@@ -30,7 +30,8 @@ def line(p, low, high, colour):
     sec += 86400 * np.r_[0, np.cumsum(np.diff(sec) < 0)]
     drawn = p.get_drawings()
     down = sorted({g["rect"].x0 for g in drawn if g["type"] == "s" and g["rect"].width < .1 and g["rect"].height > 50 and g["color"] and min(g["color"]) > .8})
-    kx = np.polyfit([plots.near(x, down) for x, *_ in clock], sec, 1)     # the printed hours stand 9 s beside their grid lines
+    kx = np.polyfit([plots.near(x, down) for x, *_ in clock], sec, 1)     # the printed hours stand a little beside their grid lines
+    line.beside = np.median(np.polyval(kx, [x for x, *_ in clock]) - sec)
     grid = sorted({g["rect"].y0 for g in drawn if g["type"] == "s" and g["rect"].height < .1 and g["rect"].width > p.rect.width / 2})
     first = next(y for x, y, t in words if t == str(low) and x < clock[0][0])
     at = [plots.near(min((y for x, y, t in words if t == str(v) and x < clock[0][0]), key=lambda y: abs(y - first)), grid) for v in (low, high)]
@@ -61,7 +62,7 @@ if __name__ == "__main__":
         m = minutes(book[n - 1], pdf, n, Z["datetime"][i] - zero)
         ok = np.isfinite(m[:, 0])
         turn = np.degrees(abs(np.angle(np.exp(1j * (m[ok, 0] - Z["head_mean"][i][ok])))))
-        print(f"page {n} {tag}: {ok.sum()} minutes. Heading off by {np.median(turn):.1f} degrees (median), {np.quantile(turn, .9):.1f} (90%), pitch by "
+        print(f"page {n} {tag}: printed hours {line.beside:+.1f} s beside the grid. {ok.sum()} minutes. Heading off by {np.median(turn):.1f} degrees (median), {np.quantile(turn, .9):.1f} (90%), pitch by "
               f"{np.median(np.degrees(abs(m[ok, 1] - Z['pitch_mean'][i][ok]))):.1f}, least depth by {np.median(abs(m[ok, 2] - Z['depth_min'][i][ok])):.1f} m")
     for n, (tag, lender, day, tagged) in ADD.items():
         i, zero = Z["Deploy"] == lender, np.datetime64(day, "s").astype(float)
@@ -73,5 +74,5 @@ if __name__ == "__main__":
         new |= {c: np.full(k, np.nan) for c in ("sfromtot", "depth_mean", "depth_max", "Lat", "Lon", "Vis_lat", "Vis_lon")}
         for c in Z:
             Z[c] = np.concatenate([Z[c], new[c]])
-        print(f"page {n} {tag}: {k} minutes added. Least depth against {lender} in the table: {np.median(abs(m[ok, 2] - Z['depth_min'][:len(i)][i][ok])):.1f} m apart (median)")
+        print(f"page {n} {tag}: printed hours {line.beside:+.1f} s beside the grid. {k} minutes added, {np.mean([np.isin(180, np.round(h[(t >= s) & (t < s + 60)], 1)) for t, h in [line(book[n - 1], -100, 100, GREY)] for s in Z['datetime'][:len(i)][i][ok] - zero]):.0%} of them touch the cut at 180 degrees. Least depth against {lender} in the table: {np.median(abs(m[ok, 2] - Z['depth_min'][:len(i)][i][ok])):.1f} m apart (median)")
     np.savez(out, **Z)

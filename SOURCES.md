@@ -7146,14 +7146,17 @@ and indsummary Start_UTC as a check. Compare regular-click intervals with
 The [page on the headings](theories/current/norway-heading.md) (@codeproger)
 reads from mtab_all Deploy, datetime, sfromtot, tagstart_str, tagon,
 depth_mean, depth_min, depth_max, head_mean, pitch_mean, Session, UPAS,
-DW_pres, Lat, Lon, Vis_lat and Vis_lon, and from the 5 Hz frame of
-sw17_191a (at uncompressed byte 640432406) datetime, whale, pitch, head
-and head_norm. The function `summarise_mtab` in this file was read as
+SON, DW_pres, nBUZZ, CODA, Lat, Lon, Vis_lat and Vis_lon, and from the 5 Hz frame of
+sw17_191a (at uncompressed byte 640432406) datetime, whale, pitch and head. The function `summarise_mtab` in this file was read as
 text, not run. It says how the means of a minute are made.
-**head_mean of the seven tags of 2016 and of sw17_184a must not be used,**
-their magnetometers failed. [table.py](experiments/tagged-course/norway/table.py)
-writes a small table of the headings under the same CC BY 4.0. No rows
-of the source are stored here.
+**Do not use head_mean of the seven tags of 2016 and of sw17_184a.** For
+2016 the authors say that the magnetometer failed, for sw17_184a it is
+inferred. sw17_182a and b most likely point about 5.5 degrees too far
+east.
+[headings.csv.gz](experiments/tagged-course/norway/headings.csv.gz) is an
+adaptation under the same CC BY 4.0: tag, minute, heading, pitch, least
+depth and session of all 42 tags, with a mark for sonar and one for use.
+No positions included.
 
 [T-3375](theories/current/buzz-key.md) extends this to the 2019 BUZZ
 events across all available deployments and to the 37,301 × 182
@@ -8658,8 +8661,10 @@ New extraction and forecast windows on overlapping recordings.
 The [page on the headings](theories/current/norway-heading.md) (@codeproger)
 reads the lines of heading, pitch and depth of sw19_241b (PDF page 197)
 and sw19_250a (258, 260, 263, 266) with [drawn.py](experiments/tagged-course/norway/drawn.py),
-and seven pages of tags that also have a table as a check. Only means of
-minutes are used. No figure or curve is stored here.
+and pages 184, 220, 242, 300, 313, 320 and 333, whose tags also have a
+table, as a check. [north.py](experiments/tagged-course/norway/north.py) reads the lowest
+heading drawn for each tag of 2017 and 2019. Only means of minutes are
+used. No figure or curve is stored here.
 
 ## S340A Azores dive segments
 
@@ -10843,6 +10848,10 @@ models at the estimated positions of Norwegian trains in 2017. Accessed
   Check declination at sea level and observed depth via Karl Laundal's
   [ppigrf 2.2.0](https://pypi.org/project/ppigrf/2.2.0/) (MIT),
   `IGRF14.shc` SHA-256 `717f6dce821a8f2bfcc6a77f79cc227ba91f61aeb458d5433e8c72450d48f8e0`.
+
+The [page on the headings](theories/current/norway-heading.md) (@codeproger)
+uses IGRF-14 through ppigrf 2.2.0 for the declination at the middle place
+and first day of 22 tags of 2017 and 2019. No places are printed.
 
 ## S1481K Magnetic index
 
