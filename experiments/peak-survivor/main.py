@@ -13,7 +13,7 @@ DATA = HERE.parent/'who-clicks'
 p = runpy.run_path(str(HERE.parent/'peak-restarts/audit.py'))
 
 
-def records():
+def records(detail=False):
     export = p['Exports'](None,None)
     with redirect_stdout(io.StringIO()):
         minutes,_ = p['load'](DATA,export)
@@ -29,8 +29,11 @@ def records():
         higher = level[a]>level[b] if level[a]!=level[b] else None
         for r,arm,h,k in rows:
             remote = targets[r][0].time<targets[r][1].time
-            yield dict(night=p['evening'](t),event=key,arm=arm,n=int(h>0)+int(k>0),
+            row = dict(night=p['evening'](t),event=key,arm=arm,n=int(h>0)+int(k>0),
                        hit=h>0,remote=remote,local=local,level=higher,receiver=r,minute=t)
+            if detail:
+                row.update(trains=minutes[t,site],projections=targets[r])
+            yield row
 
 
 def scores(rows,method):
@@ -56,7 +59,7 @@ def summary(rows):
         one = [r for r in pool if r['n']==1]
         nights = sorted({r['night'] for r in pool})
         for method in ('remote','local','level'):
-            counts = Counter(set((r['event'],r['night']) for r in one if r[method] is not None))
+            counts = {(r['event'],r['night']) for r in one if r[method] is not None}
             sizes = Counter(d for e,d in counts)
             tests = [('all',one),('ten',[r for r in one if sizes[r['night']]>=10]),
                      ('reversed',[r for r in one if r['local']!=r['remote']])]
