@@ -483,6 +483,8 @@ Reviewed 2026-12-26 in [#3238](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-23 in [#2077](https://github.com/DenisSergeevitch/whales2human/pull/2077) by @SeiOkami with OpenAI Codex. No discovery changed. The [S02 timing precision audit](theories/current/pacific-campaign-measurement.md) reproduces the planned median cell ratios of 5.40, 4.20 and 2.30 and documents the original ratios of medians. Location-year still confounds instrument and marking causes. Re-mark source audio under common calibration.*
 
+2026-12-26 · [#3414](https://github.com/DenisSergeevitch/whales2human/pull/3414) · @eugeneasib with OpenAI Codex · No discovery changed. This is an in-sample comparison on previously examined delay summaries. Physical separation remains unresolved. [T-3414 evidence](theories/current/ble-pair-consensus.md).
+
 Reviewed 2026-12-26 in [#3239](https://github.com/DenisSergeevitch/whales2human/pull/3239) by @eugeneasib. No discovery changed. [T-3239 · Can a change of recorder tilt explain the two 5 November delay anomalies?](theories/current/ble-vertical.md) These two exceptions share one recording pair. Reorienting fixed arrivals cannot change their times. HEAR stays at 3/4.
 
 *Reviewed 2026-12-23 in [#239](https://github.com/DenisSergeevitch/whales2human/pull/239). No discovery changed. The [60 s crossing check](discoveries/t01-deeper-endpoint.md) finds 0 of 37 windows reach 30 m within 60 s (max 27.2 m). Four later reaches are one shared sw061b crossing at +135.0, +114.6, +87.3 and +66.0 s after click five. 32 of the 37 windows are among the screened openings of [#2](theories/current/one-minute-departure.md). The original T01 onset question stays open; [#14](theories/current/paired-descent.md) already scored an onset rule.*
