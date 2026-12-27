@@ -28,6 +28,10 @@ Each column uses 512 simulated minutes per row, counting first-stage failures as
 
 No recordings, known animals or independent biological encounters enter these tests. The labelled paths, regular spacing and geometry are supplied. Before deployment, test measured timing errors and short gaps on independently identified direct and reflected paths.
 
+## Does the pattern recur on later clicks?
+
+A [separate warning rule](deficit.md) learned a relative shift from early arrivals and tested for unusually few near coincidences later. It flagged 448/512 one-emitter cases at 5% omission but only 180/512 at 35%. It cannot assign an identity.
+
 ## Replay
 
 Python 3.11, standard library only. Run at repository root with the [original generator](../echo-dependence/simulate.py) in place.

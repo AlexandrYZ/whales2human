@@ -237,7 +237,7 @@ Reviewed 2026-12-26 in [#3300](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · @loglapa · [#2667](https://github.com/DenisSergeevitch/whales2human/pull/2667) · No discovery changed. T-2667 · [Rhythm and changes in vertical pace](theories/failed/paired-surprise.md) lost to always raising the forecast. No progress check changed.
 
-2026-12-27 · @alitsvin · [#3769](https://github.com/DenisSergeevitch/whales2human/pull/3769) · No discovery changed. [T-3453](experiments/echo-chain/README.md) tests a spacing constraint in a synthetic generator. No field attribution.
+2026-12-27 · @alitsvin · [#3769](https://github.com/DenisSergeevitch/whales2human/pull/3769) · No discovery changed. [T-3453](experiments/echo-chain/README.md) tests a spacing constraint and a [later timing warning](experiments/echo-chain/deficit.md) in a synthetic generator. No field attribution.
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3453](https://github.com/DenisSergeevitch/whales2human/pull/3453) · No discovery changed. [T-3453](experiments/echo-dependence/README.md) All figures condition on no waveform echo veto. This tests shared detector errors, with no estimate of how common they are at sea.
 
