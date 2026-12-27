@@ -544,6 +544,8 @@ Reviewed 2026-12-26 in [#3310](https://github.com/DenisSergeevitch/whales2human/
 
 Reviewed 2026-12-26 in [#3311](https://github.com/DenisSergeevitch/whales2human/pull/3311) by @eugeneasib. No discovery changed. [T-3311 · Can a joint physics check recover more two-track assignments?](theories/current/ble-joint-assignment.md) An extraction agreement is not a count of whales. Reference and test share the same recordings. Excluding old successes favours improvement in the 126, and selecting those successes favours the original on the 17. Clock rotations do not probe plausible reverberation. HEAR stays at 3/4.
 
+2026-12-27 · @weals-theater · [#3808](https://github.com/DenisSergeevitch/whales2human/pull/3808) · No discovery changed. [T-3808](theories/current/axis-tolerance.md) permits the credited arrivals under a time-varying direction error at fixed five-metre radius. The construction cannot identify a whale or measure the true posture error.
+
 2026-12-27 · @alitsvin · [#3796](https://github.com/DenisSergeevitch/whales2human/pull/3796) · No discovery changed. [T-3495](experiments/body-axis/README.md) tests alternative offsets and [sensor assumptions](experiments/body-axis/magnetic.md). The original construction stands.
 
 2026-12-26 · @weals-theater · [#3495](https://github.com/DenisSergeevitch/whales2human/pull/3495) · No discovery changed. A [common moving source](theories/current/attached-source.md) fits the positive credits under conditional geometry on one reused date. The caller remains unknown.
