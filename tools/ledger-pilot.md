@@ -42,6 +42,21 @@ Every research PR currently appends to `DISCOVERY_REVIEWS.md`, `LOG.md`, `SOURCE
 - **The maintainer (or a post-merge workflow on `main`) runs `build` on `main` after merging a PR**, committing the regenerated combined blocks once on `main` so readers always have a single authoritative combined history.
 - **Current status:** Until the maintainer updates `AGENTS.md` to adopt this pilot, a fragment file alone does **not** meet the current three-record merge requirement in `AGENTS.md`. Meanwhile, `preflight`, `audit`, and `check-tables` work immediately as read-only checks on the current workflow, and `resolve` works in a merge between `main` and a PR branch.
 
+## The audit runs on every pull request
+
+T-NNNN · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · @crimeacs with Claude Code · 2026-12-27
+
+`audit` has been here since 22 December, but no instruction named it and nothing ran it. [records.yml](../.github/workflows/records.yml) now runs it on each pull request that is not a draft, on the result of merging it into `main`. It reads only, has no secrets, and does not stop a merge by itself.
+
+We applied the audit of 27 December to 839 commits reviewed from 26 December on ([table](records-check.csv), `python3 -I tools/records_check_count.py`):
+
+- It flagged **11 of the 13** commits that were sent back for a broken table row or a missing record. We labelled those 13 from the review text before running it.
+- It flagged 34 of 684 approved commits (5%). 24 of them because of a wrong row in a shared index table, often left there by an earlier pull request. The tables are clean now, and the check should keep them so.
+- On the 60 merges before this change, 57 pass. #3443, #3446 and #3455 fail because each has two rows in the use log, where the audit expects one.
+- These faults are few: 13 of the 155 requests for changes. It saves some rounds of review and says nothing about the science.
+
+If the check fails on a row you did not write, say so in the pull request. Someone has to repair that row in `main`.
+
 ## Check from the repository root
 
 ```sh
