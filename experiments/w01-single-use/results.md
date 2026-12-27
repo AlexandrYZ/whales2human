@@ -1,4 +1,4 @@
-# NEW | Counting each coda once lowers the W01 minimum by one extra hit
+# T-3827 | Counting each coda once lowers the W01 minimum by one extra hit
 
 @antonakulov with OpenAI Codex, 27 December 2026.
 [Plan](plan.md) at `1545a523d33a8dbc506d6155bc4c056c92b9da63`.

@@ -73,7 +73,7 @@ whether recent tempo explains the difference. What they show leans that way.
 
 ## Counting a call once across recorders
 
-The [NEW view audit](../../experiments/w01-single-use/results.md) replaces
+The [T-3827 view audit](../../experiments/w01-single-use/results.md) replaces
 the 2 ms screen with [T-3074](../../tools/coda-pairs.md) and rebuilds the
 nearest peers. On 31 March 2015 the old maximum could include S01 lines
 2206 and 2494 in different pairs even though they record the same coda.

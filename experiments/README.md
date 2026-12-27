@@ -34137,7 +34137,7 @@ of repeated vectors gives 36 code-days, 83.20% vs 68.75%. No manual steps.
 
 ## Disjoint ending comparisons
 
-[NEW, W01 single-use audit](w01-single-use/results.md) by @antonakulov.
+[T-3827, W01 single-use audit](w01-single-use/results.md) by @antonakulov ([#3827](https://github.com/DenisSergeevitch/whales2human/pull/3827)).
 [Plan](w01-single-use/plan.md), [input retrieval and replay](w01-single-use/results.md#replay-and-provenance)
 and [expected output](w01-single-use/audit.txt). With the pinned S01 and
 S19A files under D, both standard-library programs give +3 to +11 in
