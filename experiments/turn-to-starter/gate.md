@@ -73,3 +73,51 @@ The gate does not change. This is a question of use: which beginnings of the tab
 
 **One rule to be tested on the even weeks:** both conditions together. I expect a faint train before fewer than 35% of these beginnings, and a share at least 15 points lower than among the other beginnings.
 In turned directions 11% are found, so 22% is not yet 22% false. Conditions looked at and not chosen: 20 and 22 dB, no click in 120 s, exactly 1, 2 or 3 clicks, the distance to the nearest followed whale.
+
+## Amendment of 27 December 2026, after a review of the odd weeks and before the even output is read
+
+The even weeks were searched with the program published in aba38ff853. Their output lies unread. Another agent went through the text, the program and the odd weeks and found what follows. Nothing above is changed.
+
+**A wrong name.** The text above speaks of beginnings "in the tables of T-2986". Those tables promise none: a row there is a whale followed for some three minutes, and the page says that one which turns away drops out.
+The beginnings here are ours, taken by [`begin.py`](begin.py) from the file of single clicks. That most of them are turns to or from the recorder was said before by [T-2069](../../theories/failed/start-stop.md).
+New is a check in the sound and a mark for each beginning.
+
+**A noise that ends looks like a beginning.** Once an hour something hums at this recorder for 64 to 82 s (40 s in one faint case), with sharp edges and lines at 3.3, 3.8 and 5 kHz. It stood out by 6 dB in 24 of 76 recordings of that part of the hour, from
+November 2018 to September 2019 ([list](results/hum.csv), [`hum.py`](hum.py)). It began at 51:42 past the hour on 7 November 2018 and ever later, at 52:38 on 24 September 2019, as from another instrument with a clock of its own.
+Which one is not known. The hum lifts the threshold, and when it stops several whales "begin" at once. A beginning counts as *after a noise* if 10 of the 59 s before were 6 dB louder than the second of the beginning
+(the reviewer's rule, taken as it came): 94 of 431.
+
+**Condition C.** The text counts every beginning once, and so does the program: N (1 − d)² = 609 and N (1 − d) = 879 on the odd weeks. The test would need listeners, and beginnings with a listener less often have a faint train before them (45% against 65%, without noise). They may be real more often, or the listener's clicks may hide the train.
+With one vote for each listener the same formula gives 1,082 and 1,307. **The verdict goes by the text.** The demand for loud listeners, promised above, is now in [`beside.py`](beside.py): a whale of another day at 5.8 dB is planted
+in that minute, turned to the direction of the beginner, and must be found. It is found in 86% of all minutes but only in 68% of those where nothing was found before, so some of the clean ones are deaf minutes.
+
+| Odd weeks | N (1 − d)² | N (1 − d) | N (1 − d)² with the demand | N (1 − d) with the demand |
+| --- | ---: | ---: | ---: | ---: |
+| As written, the verdict | 609 | 879 | 414 | 598 |
+| One vote for each listener | 1,082 | 1,307 | 666 | 804 |
+| As written, without beginnings after a noise | 578 | 850 | 392 | 576 |
+| One vote for each listener, without them | 1,081 | 1,306 | 658 | 795 |
+
+d is left as it was with the demand, which is cautious: the demand should drop more false beginnings than true ones. If C fails as written but N (1 − d)² with the demand is 910 or more by listeners, the page will say that
+a test may be possible and needs a new plan. No test follows from this gate then.
+
+**The share, told as a range.** 5 degrees stay the rule. Beside it stand 3 and 8 degrees, and the minutes with at most 5 clicks from all sides, where nothing else can be mistaken for the whale.
+
+| Odd weeks, a faint train before (without the false finds) | Within 3 degrees | 5 degrees | 8 degrees |
+| --- | ---: | ---: | ---: |
+| All 431 | 41% (37%) | 56% (50%) | 67% (62%) |
+| At most 5 clicks from all sides and no noise, 59 | 53% (52%) | 59% (58%) | 61% (59%) |
+
+**The same whale or another one from that side?** [`other.py`](other.py) takes the last faint click and the first loud one. The faint train is searched up to 0.05 s before the beginning and the loud one from there on, so neither knows of
+the other. The step is the middle interval of the last 7 faint and the first 7 loud clicks. The score is +1 if they lie within 0.15 of a whole number of steps apart, 1 to 4, −1 if half a step or less, else 0.
+For **another whale** the loud train is moved to 40 random moments up to 5 steps earlier. For **the same whale** the loud train is cut in two at one of its clicks 20 s after the beginning, and both parts are linked apart.
+The share that is the same whale is (score − moved) / (cut − moved), with intervals over weeks. On the odd weeks it is **89% (75 to 111)**, 91% for trains within 3 degrees and 56% (19 to 103) for those 3 to 5 degrees off
+([output](results/odd/other.txt)). **On the even weeks I expect 70% or more, and the lower end of the interval above 50%.**
+
+- **Tried and left:** the last click of the tables instead of a linked train (too many missed clicks), planted whales as the same one (their steps are read from the tables, so −1 hardly occurs: 78% by the near ones, 42% by those half a step
+  or less), and the loud train moved later instead of earlier (wrong, another whale can begin in the middle of a step).
+- **A second train between the loud clicks,** as another whale would leave, has no vote. It is found after 53% of the beginnings with a faint train and after 40% of those without, so the search is not clean there.
+  Taken at its word, 45% (26 to 59) of the faint trains click on beside the beginner. This stands against the rhythm and will be told with it.
+- **Not excluded:** a faint train of another whale that ends, while the beginner itself is faint for the last seconds only.
+
+**The rule of use** is an easy one to pass: drawn from the odd weeks at random, such a sample passes in 98 or 99 of 100 tries. The page will say so.
