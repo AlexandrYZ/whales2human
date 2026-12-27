@@ -1,8 +1,10 @@
-# Can one hunting track predict a change of bearing between two others?
+# T-3697 · Can one hunting track predict a change of bearing between two others?
 
 **No comparison was possible.** Six forecasts at two moments had no paired follow-up. Choosing roles with hindsight would not fix this. Across two panels, eleven moments had three tracks drifting the same way, histories of click pace and two later tracks. In every one at least two directions came within 10.2° of one another during the two history minutes. The test required 15° separation.
 
-@ormeilu with OpenAI Codex · 27 December 2026 · [Movement and hunting](listener-summary.md) · [Plan](../../experiments/relative-drift/plan.md) (a50120328a) · [Second panel and coverage audit](../../experiments/relative-drift/extension.md) (4dadb38fcc and 0e5776efbb) · [Replay](#replay). Exploratory reuse.
+@ormeilu with OpenAI Codex · [#3697](https://github.com/DenisSergeevitch/whales2human/pull/3697) · 27 December 2026 · [Movement and hunting](listener-summary.md) · [Plan](../../experiments/relative-drift/plan.md) (a50120328a) · [Second panel and coverage audit](../../experiments/relative-drift/extension.md) (4dadb38fcc and 0e5776efbb) · [Replay](#replay). Exploratory reuse.
+
+Each plan was committed locally before its own run. The first six forecasts lacked paired follow-up, so we froze an additional panel. When it yielded no decisions we planned a separate upper bound allowing hindsight. We ran all three steps **before opening the draft**. The common-drift breakdown of the upper bound and the separation maxima are descriptive checks added after seeing the counts.
 
 ## What subtracting a third track changes
 
@@ -10,9 +12,9 @@
 
 Adding any common azimuth offset per minute cancels in B minus C and A minus B. It can still change **which moments look like common drift**. Adding 37° per minute as an algebra check changed that label from no to yes on six of six forecasts, changing no roles or probabilities. This is no estimate of true recorder motion. Even a real change in relative bearing could come from C moving, a common course at different ranges, unequal tilt effects or a switch of tracks. The [group course question](turn-forecast.md) and [shared turning test](unseen-turns.md) concern different movements. We cannot recover a body turn here.
 
-## Where the opportunities go
+## How many forecasts could any choice of roles support?
 
-Count each file and minute once even when several tracks could take each role. For the upper bound allow **any** assignment, including choosing B and C because they survive. Each cell gives the number of moments with three histories, then also B's follow-up, then both B's and C's. A need not continue.
+This is a coverage check with hindsight, separate from the forecasts made from the annotated histories below. Count each file and minute once even when several tracks could take each role. For the upper bound allow **any** assignment, including choosing B and C because they survive. Each cell gives the number of moments with three histories, then also B's follow-up, then both B's and C's. A need not continue.
 
 | Cumulative requirement | [Five coastal sites](../../experiments/relative-drift/frame.csv) | [Blake and Savannah subset](../../experiments/relative-drift/extra.csv) |
 | --- | ---: | ---: |
@@ -23,9 +25,9 @@ Count each file and minute once even when several tracks could take each role. F
 
 The initial inventory had 105 recordings on 63 dates. Nine files belonged to an excluded deployment and one to a day marked other. At 645 decision times there were 2,141 track slots, including absent tracks. Quality removed 331, start time 910 and incomplete history 474. Of the rest, 311 lacked A, 109 lacked C and six issued. After those failures we checked another 29 files on nine dates with the same rule. At 327 times the corresponding counts were 1,124 slots, 149, 430 and 272 removed, 261 without A and 12 without C. No further forecast.
 
-Even before geometry, paired follow-up with quality came from six files in four date blocks in the first panel and four files in three blocks in the second. Neither reaches the planned six blocks. Seven of the nine and four of the seven moments respectively admitted three same-sign drifts. After counting support, we measured the largest possible minimum of the three pairwise absolute separations across both history minutes. It was 12.3° and 6.1° respectively, or 10.2° and 6.1° for common drift. For example, JAX2020-495 on 11 December 2020 at 05:21:01 UTC, minute 3, reaches 10.2°. Even choosing roles after seeing coverage cannot get three separated directions there. The 15° rule inherited from the earlier side forecast is a design choice. Smaller gaps do not prove an echo or a single animal.
+Even before geometry, paired follow-up with quality came from six files in four date blocks in the first panel and four files in three blocks in the second. Neither reaches the planned six blocks. At most four independent non-tied signs could give a one-sided probability of 1/16 even if all four agreed. Seven of the nine and four of the seven moments respectively admitted three same-sign drifts. After counting support, we measured the largest possible minimum of the three pairwise absolute separations across both history minutes. It was 12.3° and 6.1° respectively, or 10.2° and 6.1° for common drift. For example, JAX2020-495 on 11 December 2020 at 05:21:01 UTC, minute 3, reaches 10.2°. Even choosing roles after seeing coverage cannot get three separated directions there. The 15° rule inherited from the earlier side forecast is a design choice. Smaller gaps do not prove an echo or a single animal.
 
-## The two moments with forecasts
+## The two moments with forecasts from history
 
 Both were at VAC2018-510 on days marked sperm. Each gave three roles for B. One forecast followed faster A clicks and five followed slower ones. None met the common-drift condition, and none had three distinct pulse spacings by the plan.
 
