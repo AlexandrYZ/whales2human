@@ -42,6 +42,7 @@ That last page says it does not show that the effects are absent. A later note o
 
 - **Redraw the days, not the pieces inside them.** For one coefficient a range over 52 segments was −.062 to +.157. Over the seven dates that hold them it is −.071 to +.321, post hoc and rough ([T-161](../failed/turn-length.md)).
 - **A range that ends near its limit can turn on the draw.** With 200 other draws one program on minke whales said "undecided" 105 times and "no reaction of a tenth" 95 times ([T-2687](boing-answer.md)). Elsewhere 135 of 200 seeds, tried afterwards, put the upper limit below the cutoff, and at 200,000 draws all five seeds did ([W01](w01-prefix-rise.md)). More draws settle this, not another seed.
+- **If one empty draw withholds a ratio interval, more draws can make withholding nearly certain.** On one [pair of tags](own-tag-reply.md), one of 27 exchange draws lost the denominator in each affected window. In [two constructed dive panels](../../experiments/empty-draw/README.md), the same individual ratios gave 80.71% versus 27.64% chance of keeping every denominator over 9,999 paired draws. [Count jointly](../../experiments/empty-draw/score.py) on development before calibrating. This check cannot certify power.
 - **A band of shuffles is no confidence interval** ([T-1685](contrast.md)), and a power figure is no limit. "Rules out 30%" was read off one. A direct limit, made later, let the sentence stand ([T-1443](../failed/wearer-heard-type.md)).
 
 ## Could the test have seen it?
