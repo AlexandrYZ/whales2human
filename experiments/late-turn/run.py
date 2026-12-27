@@ -165,6 +165,23 @@ def average(cases, values):
     return mean(map(mean, by.values()))
 
 
+def hindsight(rows, t, mode):
+    # Between a crossing and a clip, each absolute loss is linear.
+    cuts = {0., 1.}
+    terms = {}
+    for c in rows:
+        residual = stats(c, t, mode)[6]
+        end = float(t[c.after if mode == 'replace' else c.b]-c.d)
+        headroom = 10-end+residual
+        terms[c] = residual, headroom
+        cuts.update(x/c.e for x in (residual, headroom) if 0 < x < c.e)
+
+    def gain(f):
+        return average(rows, {c: abs(r)-abs(r-min(h, f*c.e)) for c, (r, h) in terms.items()})
+
+    return max((gain(f), f) for f in cuts)
+
+
 def report(label, rows, t, mode='first'):
     if not rows:
         print(label, 0)
@@ -174,6 +191,8 @@ def report(label, rows, t, mode='first'):
     gains = {c: v[0]-v[1] for c, v in by.items()}
     leave = [average([c for c in rows if c.group != g], gains) for g in groups if len(groups)>1]
     losses = [average(rows, {c: v[i] for c, v in by.items()}) for i in range(7)]
+    print('audit', label, 'best gain, fraction', hindsight(rows, t, mode),
+          'pooled', mean(v[0] for v in by.values()), mean(v[1] for v in by.values()))
     print(label, len(rows), len(groups), sum(v[6]>0 for v in by.values()),
           sum(v[7]>.5 for v in by.values()), sum(x>0 for x in gains.values()),
           'losses', *(round(x, 6) for x in losses), 'omit', (min(leave), max(leave)) if leave else '-')
@@ -188,6 +207,10 @@ def run(cases, t):
     for c in late:
         print('case', c.block[0], c.cue, c.b, c.after, c.e, float(t[c.b]-t[c.cue]),
               c.steady, c.both, *stats(c, t))
+        if c.b != c.after:
+            print('change', c.cue, float(t[c.b]-c.d), stats(c, t)[6],
+                  stats(c, t, 'replace')[6] if c.after else None)
+    print('before threshold', sum(t[c.b]-c.d <= D('.5') for c in late))
     report('all', late, t)
     report('common', common, t)
     report('replaced', common, t, 'replace')
@@ -215,6 +238,10 @@ def run(cases, t):
         rotated[c] = mean(stats(c._replace(e=x.e), t)[1] for x in late if x.block == c.block)
     report('disjoint', sub, t)
     print('matched', len(matches), average(matches, matches) if matches else None)
+    for g in sorted({c.group for c in matches}):
+        rest = [c for c in matches if c.group != g]
+        if rest:
+            print('match omit', g, average(rest, matches))
     print('rotated', average(late, rotated) if late else None)
 
 

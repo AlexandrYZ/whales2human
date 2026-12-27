@@ -76,6 +76,8 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 [T-3221 · AMI next speaker](recheck-ami-address-switch-recency-floor-choice/README.md#coverage-and-replay) · [Plan](recheck-ami-address-switch-recency-floor-choice/plan.md). Two readers recover 42 addressed and seven recent first starters across 73 scored disagreements.
 
+[T02 · Who starts while the other role is late?](../theories/current/late-turn.md#replay-and-limits) · [Plan](late-turn/plan.md). On 36 common cases, searching only after A changed eight B targets and raised the count later than forecast from 16 to 24.
+
 [T-3226 · Paired coda endings and recipient braking](../theories/failed/paired-coda-role-braking.md#replay-and-verification) · [Frozen plan](recheck-paired-coda-role-braking/plan.md). Both replays rebuild 123 eligible calls and 14 local matches on three spent dates. Expect +0.078659 m between roles after the call versus +0.229146 m beforehand.
 
 [T-3227 · Marked search interruptions after pulsed sonar](../theories/failed/pulse-interruption.md#replay) · [Frozen plan](recheck-pulse-interruption/plan.md). Rebuild marked search time and endpoint classes on the pinned S299R supplement with two standard-library implementations.
