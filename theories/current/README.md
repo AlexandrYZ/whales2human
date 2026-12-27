@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-3582 · The old beat after an early peak](early-peak.md) needs direct arrivals from identified sources on new arrays. The second recorder gained 11.29 points on average but lost in four of eight weeks.
+
 [T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?](repeat-contrast.md) The direction changes with overlap selection and a single date. The next test needs independently located callers on new dates.
 
 [T-3376 · Can a quarter millisecond change which clicks we count?](bin-origin.md) Moving bin boundaries changed 222 weak placements and zero strong controls. Test natural starts on new dates at equal false detections per hour.
@@ -44,6 +46,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3568 · Array timing separates mixtures and also splits a single copied train](path-overlap.md). Test verified overlapping sources and measured echo filters on a withheld receiver.
 
 [T-3567 · Only one of 60 files is stereo and its second channel looks like a copy](stereo-copy.md). Verify channel routing and repeat on documented spaced receivers.
+
+[T-3583 · Two empty repertoires block a full photo-group comparison](photo-forms.md). Resolve the two empty groups and obtain independent field keys before comparing archives.
 
 [T-3564 · Moderate masking fell short of the observed duration gap](noise-shortening.md). Repeat with measured field noise and blind annotation of whole trains.
 
@@ -721,6 +725,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T02 · Three-role order](three-role-order.md) | Test repeated order against individual pace with three independent caller tracks and complete annotation. |
 | [T-158 · Same or different caller](partner-switch.md) | Compare replies to similar openings from two independently localized senders for the same recipient. |
 | [T-3047 · When a third number appears](third-entry.md) | Identify both partners on the same exchanges. Only two first appearances on FORK were strictly third and both came during its own call. [One four-second score depends on call boundaries](third-entry.md#could-the-same-clicks-count-as-another-start) on a different tag. |
+| [T-3584 · Can a boundary change both sides?](coupled-labels.md) · @weals-theater [#3584](https://github.com/DenisSergeevitch/whales2human/pull/3584) | Two labels change on different cues. Requiring three clicks per new piece keeps the sign under any wearer splits. Test blind boundaries. |
 | [T02 · A third coda after two near starts](third-coda.md) | Seek a verified third caller, both direct arrivals and comparable opportunities for its next coda. The count contrast reversed on the one date with returns under both timings. |
 | [T-176 · Alternating voices](alternating-voices.md) | Check whether pulse intervals distinguish repeated callers on independently localized pairs, with two receiver views. |
 | [T02 · Pooled clicks](click-restart.md) · @ivan-magda [#3159](https://github.com/DenisSergeevitch/whales2human/pull/3159) | A gap rule kept the marked-start gain. All nine disagreements at actual returns came on one day. Check new voices entering over ongoing clicks with synchronized tags. |
