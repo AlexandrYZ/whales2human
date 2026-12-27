@@ -12,8 +12,10 @@ fits hunter velocity to times before the newcomer first appears.
 A later click can change the position assigned to an earlier time.
 We reproduced that mechanism on artificial data. In a subsequent
 [replay on the original tracks](https://github.com/DenisSergeevitch/whales2human/pull/4040#issuecomment-8125244619),
-@abarsegov reported that both planned verdicts held after rebuilding
-hunter tracks from earlier clicks alone.
+@abarsegov reported that the first two plans held after rebuilding
+hunter tracks from earlier clicks alone. Nearly all cases came from
+Blake Escarpment. The replay did not address [recorder rotation at
+seven other places](../../discoveries/newcomer-course.md#could-the-recorders-turn).
 
 A [later reconstruction from individual detections](../newcomer-prefix/README.md)
 found changes in all 198 final windows and none of 110 earlier
