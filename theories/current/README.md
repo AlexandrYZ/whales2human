@@ -1336,4 +1336,4 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
 
-[Sixth-click context](sixth-context.md) · @Grigory1606 · T02 · PR_PENDING · Five groups can change the match count.
+[Sixth-click context](sixth-context.md) · @Grigory1606 · T02 · [#4236](https://github.com/DenisSergeevitch/whales2human/pull/4236) · Five groups can change the match count.
