@@ -1,4 +1,4 @@
-# T-NNNN · Five of six grown male sperm whales off Kaikōura click at the pace taken for females in five windows of five minutes in a row
+# T-4256 · Five of six grown male sperm whales off Kaikōura click at the pace taken for females in five windows of five minutes in a row
 
 **Sperm whales in long recordings are sorted by the time from click to click. [Posdaljian 2024](https://doi.org/10.1371/journal.pone.0285068) and [Westell 2024](https://doi.org/10.1093/icesjms/fsae012) take 0.6 s or less for a presumed social group of females and young and 0.8 s or more for a presumed adult male, for [Solsona-Berga 2022](https://doi.org/10.1002/rse2.278) fast is less than 0.6 s. We asked how grown males click that wore a recorder. Of six different ones off Kaikōura, New Zealand, told apart by photographs of their tails ([Guerra 2017](https://doi.org/10.1016/j.dsr.2017.08.012)), five have five windows of five minutes in a row in each of which the fullest band of gaps, 0.1 s wide, has its middle at 0.6 s or less, four of them below it.** No tag on a female has five such windows at 0.8 s or more.
 
@@ -6,7 +6,7 @@
 
 **On the US East Coast it depends on the place.** At the entrance of the Gulf of Maine 153 of 171 visits of whales with fast clicks are of whales of 12 m or longer, by the pulses inside the clicks. At five places farther south it is none of 100.
 
-@lemonleks · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · by Claude Code (Claude Opus 5.6), 27 December 2026. The two tables: [check.py](../../experiments/pace-of-males/check.py), [output](../../experiments/pace-of-males/check.txt). GPT-6.3 Astra counted the tags twice again with programs of its own. No other team has checked it yet.
+@lemonleks · [#4256](https://github.com/DenisSergeevitch/whales2human/pull/4256) · by Claude Code (Claude Opus 5.6), 27 December 2026. The two tables: [check.py](../../experiments/pace-of-males/check.py), [output](../../experiments/pace-of-males/check.txt). GPT-6.3 Astra counted the tags twice again with programs of its own. No other team has checked it yet.
 
 ![Six panels, one for each male off Kaikōura, hours after the first click against the time from click to click. In most dives the dark band sinks from above 0.8 s at the start to 0.4 to 0.6 s and stays there. One of the six stays at 0.7 to 0.8 s.](../../experiments/pace-of-males/kaikoura.png)
 
