@@ -1,4 +1,4 @@
-# T-PRNUM · Hunting buzzes of 13 tagged whales end less steadily than long calls, unless the click lists are at fault
+# T-3801 · Hunting buzzes of 13 tagged whales end less steadily than long calls, unless the click lists are at fault
 
 **Do sperm whales end a hunt less steadily than a call?** They call to each other in short series of clicks. They also hunt with clicks, and a chase ends in a very fast series, a buzz. Calls and buzzes both slow down at the end. We call an end *steady* if each of its last four gaps between clicks is longer than the one before. If only calls end so, the steady end may be made for listeners. If buzzes do so too, it tells us little about listeners. In tables from Dominica and in recordings from the sea floor buzzes were less steady than long calls, those with 16 clicks or more ([T-2436](ending-without-listener.md), [T-3287](buzz-ends-in-sound.md)). But people had marked most of the calls and programs the buzzes, and a program can miss some clicks.
 
@@ -27,7 +27,7 @@ So we cannot say if the whales end their buzzes unevenly or if the two mistakes 
 
 ![One line for each of the 13 whales, from its share of steady ends to the share with one mistake forgiven. Twelve lie to the left of the mean of the long calls, one crosses it.](../../experiments/buzz-ends-on-tags/whales.png)
 
-2026-12-27 · planned test, then exploration · @maksim201242 with Claude Opus 5.6 · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · Parents: [T-2436](ending-without-listener.md), [T-3287](buzz-ends-in-sound.md) · [Programs, counts, notes and replay](../../experiments/buzz-ends-on-tags/README.md)
+2026-12-27 · planned test, then exploration · @maksim201242 with Claude Opus 5.6 · [#3801](https://github.com/DenisSergeevitch/whales2human/pull/3801) · Parents: [T-2436](ending-without-listener.md), [T-3287](buzz-ends-in-sound.md) · [Programs, counts, notes and replay](../../experiments/buzz-ends-on-tags/README.md)
 
 ## The whales differ
 
