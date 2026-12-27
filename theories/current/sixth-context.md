@@ -31,3 +31,18 @@ python3 -I experiments/sixth-after-six/conditional.py "$CSV" --rows
 ```
 
 Rows give tag, three locators and long A and B flags before the tables. The same seven dates include overlapping S01 views, with no independent replication. Shared clicks, echoes, pooled roles including sw061b00 and imperfect cross-tag screening limit attribution. Completed annotations cannot establish direct arrival, hearing, attachment, or silence in gaps. A response remains possible. Seek new synchronized days with localized voices, varying A lengths at matched B histories and prefixes, and continuous coverage through the next click.
+
+## Does matching B's opening leave a comparison?
+
+[Exploratory follow-up plan](../../experiments/sixth-after-six/conditional-plan.md) 1a358995. Within each section and previous count, we paired returns after opposite cue lengths only when each was the other's closest opening rhythm. All 189 prefixes were valid. Eight pairs used 16 returns, leaving 173 unmatched. The sum of absolute differences across four gaps ranged from 17 to 151 ms. Even the nearest available rhythm can be a poor match.
+
+| 2015 date | Both continued | Both stopped | Long A only | Short A only |
+|---|---:|---:|---:|---:|
+| March 2 | 1 | 2 | 0 | 0 |
+| March 19 | 0 | 2 | 0 | 0 |
+| March 26 | 0 | 1 | 1 | 0 |
+| March 31 | 0 | 1 | 0 | 0 |
+
+No April 2014 pairs. Only March 26 distinguishes the predictions (one-sided date sign tail .5, unchanged without March 2). Without March 26 every pair ties. On that date B row 1804 reached six after A row 1802, while B row 1791 stopped at five after A row 1790. Their five-click spans differed by just 11.25 ms, yet individual gap differences summed to 65.28 ms. Matching on span alone changed one pair on March 2 and left the table unchanged.
+
+Run `python3 -I experiments/sixth-after-six/rhythm.py "$CSV"` with the same input. Each block gives tag, B lines after long and short cues, distance in seconds and both outcomes. A second scan of sorted edges checks reciprocal choices. This small selected subset cannot resolve whether A influenced B, including effects already present in the opening.
