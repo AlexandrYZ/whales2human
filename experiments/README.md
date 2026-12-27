@@ -62242,6 +62242,18 @@ python3 -I $E/after_score.py
 
 Expect `all checks: PASS` and `nothing planted: CONFIRMED 0, REFUTED 20, INCONCLUSIVE 0` in the design run, `+3.500 m (95% -1.030 to +7.336)` and `Verdict by the frozen rule: REFUTED` in the score, and `167 of 167 numbers agree with results.json` with `PASS` from the second count. Fixed seeds, so all outputs repeat. The design run takes about two minutes, the others under half a minute each. In `results.json` the readings without a vote are the first item of the list `sensitivity`.
 
+### T-3531 · S19A inter-coda gap vs. tempo change in chronological single-wearer sequences
+
+[Result](../theories/failed/s19a-inter-coda-gap-vs-tempo-change.md) · [plan](s19a-inter-coda-gap-vs-tempo-change/plan.md) · [scorer](s19a-inter-coda-gap-vs-tempo-change/score.py) · [independent stdlib check](s19a-inter-coda-gap-vs-tempo-change/check.py). Reuses pinned `S19A.csv` and `DominicaCodas.csv` (`utf-8-sig`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s19a-inter-coda-gap-vs-tempo-change/score.py --self-test
+python3 -I experiments/s19a-inter-coda-gap-vs-tempo-change/score.py --data-dir "$D" --json-out "$D/t3531.json"
+python3 -I experiments/s19a-inter-coda-gap-vs-tempo-change/check.py --data-dir "$D" --score-json "$D/t3531.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+0.0328`, `p = 0.00122`; `G1` `0.5–30 s` `+0.0281`, `p = 0.01953`), and `CHECK_PASS max_diff=6.939e-18`.
+
 ### T-3526 · S299R reliable RC opening vs. median ICI before first sonar
 
 [Result](../theories/failed/s299r-reliable-rc-ici-first-vs-med.md) · [plan](s299r-reliable-rc-ici-first-vs-med/plan.md) · [scorer](s299r-reliable-rc-ici-first-vs-med/score.py) · [independent stdlib check](s299r-reliable-rc-ici-first-vs-med/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
