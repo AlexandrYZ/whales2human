@@ -112,6 +112,26 @@ def decoy(panel, source):
               f"{mean(actual):.2%} linked, {mean(rotated):.2%} shifted")
 
 
+def file_check(panel, source):
+    """Post-review sensitivity to the most concentrated unresolved D cases."""
+    tracks = [r for r in panel if r["reference"] == "D"]
+    files = sorted({r["file384"] for r in tracks})
+    by_file = {f: [r for r in tracks if r["file384"] == f] for f in files}
+    unresolved = {f: [r for r in group if not reject(gaps(r, source))]
+                  for f, group in by_file.items()}
+    focal = max(files, key=lambda f: len(unresolved[f]))
+    picks = [int(r[f"{source}_a_1"]) for r in unresolved[focal]]
+    excluded = {f: len(group)-len(unresolved[f]) for f, group in by_file.items()}
+    others = [f for f in files if f != focal]
+    print(f"  D by AMAR384 file: {len(files)} files, equal weight "
+          f"{mean(excluded[f]/len(by_file[f]) for f in files):.2%} excluded")
+    print(f"  {focal}: {excluded[focal]}/{len(by_file[focal])} excluded, "
+          f"unresolved span {(max(picks)-min(picks))/16000:.6f} s" if picks
+          else "  All D cases excluded")
+    print(f"  Elsewhere: {sum(excluded[f] for f in others)}/"
+          f"{sum(len(by_file[f]) for f in others)} excluded")
+
+
 def report(panel, source, details):
     files = {(r["file384"], r["file705"]) for r in panel}
     days = sorted({r["day"] for r in panel})
@@ -153,6 +173,7 @@ def report(panel, source, details):
                      if v[a] and not v[b]]
             print(f"  {a} excludes, {b} permits:", " ".join(extra) or "-")
     decoy(panel, source)
+    file_check(panel, source)
 
 
 if __name__ == "__main__":

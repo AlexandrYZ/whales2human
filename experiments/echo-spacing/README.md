@@ -21,6 +21,13 @@ python3 -I experiments/echo-spacing/rates.py
 
 - [score.py](score.py) reports exclusions by date, equal-date percentage
   point differences, deletion ranges, decoys and missing measurements.
+  The [post-review file check](https://github.com/DenisSergeevitch/whales2human/pull/3971#issuecomment-8123181761)
+  suggested by @crimeacs groups D comparisons by AMAR384 file. At 281 m
+  find the file with the most D cases allowing a return, breaking ties
+  by earliest file stamp. Report the range of their first track's
+  middle picks (column a, index 1) at 16 kHz, exclusions inside and
+  outside that file, and the equally weighted file exclusion rate.
+  Expect 1/8 in that file and 55/59 outside on the full worksheet.
   Append `--details` for every pair, local sample gaps, lower limit in
   metres and list of failed tests. `inf` means neither common order works.
   Expect D/E counts 56/0 on the catalogue and 33/0 on measured peaks.

@@ -80,6 +80,16 @@ With 320 m and ±2 ms together the counts are 53 / 0 and 32 / 0.
 Even allowing any depths from 868 to 900 m separately for each event
 at 281 m and ±1 ms gives 55 / 0 and 32 / 0.
 
+**Seven of the eleven D cases still allowing an echo come from one
+short stretch.** Following [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3971#issuecomment-8123181761)
+we grouped cases by AMAR384 file. In `20191102T094618Z` the test
+excludes just 1/8. The other seven span 38.25 s by the first track's
+middle picks. Outside that recording it excludes 55/59, or 32/35 on
+remeasured peaks. With equal weight per file it excludes 89.65%
+across 15 files and 87.18% across 13 on remeasurement. We selected
+the file after seeing the outcomes. These clustered cases cannot
+be treated as seven independent encounters.
+
 **A bad link can also fail.** Cycle the second recorder's gaps to
 other cases on each date within each class. On the four dates with
 more than one match, the mean E exclusion rate goes from 0 to 69.92%
