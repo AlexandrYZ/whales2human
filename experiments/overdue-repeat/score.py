@@ -191,8 +191,19 @@ def collect(folder):
                     if isinstance(z, Issue) and z.lo5 <= 5*last.t <= z.hi5:
                         hidden.append((last.i, evaluate(z, reduced, sensors)))
                 continue
-            truncated = [c for c in calls if c.t < x.at]
-            assert x == predict(tag, truncated + [replace(x.history[1], t=x.at)], a, sensors)
+            # Hide future clicks as well as future onsets. A2 need not be complete.
+            truncated = []
+            for c in calls:
+                if c.t < x.at:
+                    prefix = tuple(u for u in c.clicks if u < x.at)
+                    truncated.append(replace(c, clicks=prefix, gaps=c.gaps[:len(prefix)-1]))
+            cue = next(c for c in truncated if c.i == a.i)
+            assert replace(x, a=cue) == predict(tag, truncated, cue, sensors)
+            b = x.history[1]
+            fake = replace(b, i=-1, t=x.at, clicks=tuple(x.at+u-b.t for u in b.clicks))
+            boundary = truncated + [fake]
+            assert replace(x, a=cue) == predict(tag, boundary, cue, sensors)
+            assert evaluate(x, boundary, sensors).hit == -1
             issues.append(evaluate(x, calls, sensors))
     print('excluded', counts)
     print('tag b0 b1 A1 A2 repeat B-return flags (hidden B)')
