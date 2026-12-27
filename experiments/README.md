@@ -21058,7 +21058,7 @@ The script verifies all input SHA-256 digests, parses Table 1 (`S95T`), Table 3.
 ```sh
 cd experiments/two-landers
 python3 scale.py score table.csv.gz     # score.txt, one minute on four cores. Expect scale 0.98 (0.85 to 1.05) CONFIRMED and landers 281 m apart (273 to 296)
-python3 after.py table.csv.gz           # after.txt, by distance, and whether the lander was dragged. No vote
+python3 after.py table.csv.gz           # after.txt, by distance, and whether the lander was dragged. No vote. From 5 km on expect 104 windows of 51 tracks, 1.29 (1.11 to 1.48)
 python3 scale.py power table.csv.gz     # power.txt, ten minutes, made-up whales only
 python3 scale.py try table.csv.gz       # try.txt, the whole score on made-up arrivals
 python3 figure.py table.csv.gz two-landers.png

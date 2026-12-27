@@ -47,7 +47,7 @@ def pulled(p, W):
     return A.turn(T.a2 - zero), A.turn(one - zero)
 
 
-BINS = ((0, 1600), (1600, 2400), (2400, 3200), (3200, 4000), (4000, 5000), (5000, 9999))
+BINS = ((0, 1600), (1600, 2400), (2400, 3200), (3200, 4000), (4000, 5000), (5000, np.inf))       # the last had ended at 9,999 m by mistake and missed five windows
 f, rng, n = A.fit(T, T.w, A.HOW), np.random.default_rng(2), T.pair.max() + 1
 kept = []
 for k in range(301):
@@ -59,4 +59,5 @@ y, x = pulled(f.x, T.w)
 print("one fit for all, then by distance: parallax seen over parallax expected, 1 if the echoes are right, less if the whales are farther")
 for (lo, hi), g in zip(BINS, np.array(kept).T):
     c = (T.r1 >= lo) & (T.r1 < hi)
-    print(f"whales {lo} to {hi} m: {c.sum()} windows, {len(set(T.whale[c]))} whales, expected {np.median(abs(x[c])):.1f} degrees in the middle, seen over expected {g[0]:.2f} ({np.percentile(g[1:], 2.5):.2f} to {np.percentile(g[1:], 97.5):.2f})")
+    print(f"{lo} m and more" if hi == np.inf else f"{lo} to {hi} m", end="")
+    print(f": {c.sum()} windows of {len(set(T.whale[c]))} tracks, expected {np.median(abs(x[c])):.1f} degrees in the middle, seen over expected {g[0]:.2f} ({np.percentile(g[1:], 2.5):.2f} to {np.percentile(g[1:], 97.5):.2f})")
