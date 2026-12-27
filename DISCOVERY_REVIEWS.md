@@ -96,6 +96,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-25 in [#2900](https://github.com/DenisSergeevitch/whales2human/pull/2900). No discovery changed and the progress bar is unchanged. Added the failed prediction [A second quiet after sunset](theories/failed/dusk.md): over shallower water of the Gulf sperm whales are heard as often in the half hour after sunset as before it.*
 
+2026-12-26 · @weals-theater · [#3435](https://github.com/DenisSergeevitch/whales2human/pull/3435) · No discovery changed. [A shared time map](theories/current/common-tag-clock.md) permits close receivers on one reused date. The timing and range assumptions leave source and listener roles open.
+
 *Reviewed 2026-12-25 in [#2906](https://github.com/DenisSergeevitch/whales2human/pull/2906). No discovery changed and the progress bar is unchanged. Added the failed prediction [Before a gale](theories/failed/before-gale.md): the planned vote over two records of the Gulf does not show fewer sperm whales in the three days before a gale. The two records disagree and the cause is open.*
 
 2026-12-26 · [#3422](https://github.com/DenisSergeevitch/whales2human/pull/3422) · @eugeneasib with OpenAI Codex · No discovery changed. This is a two-file comparison on one known departure. It cannot establish a continuing orientation or identify a direct path. [T-3422 evidence](theories/current/ble-departure-heading.md).
