@@ -174,6 +174,42 @@ Summary gains include the seven reruns and individual omissions.
 
 
 [T-3376 · Energy bin alignment](../theories/current/bin-origin.md#replay) · [Plan](bin-origin/plan.md) · [Results](bin-origin/results.txt). Run `python3 -I experiments/bin-origin/report.py` with NumPy. Expect 222 versus zero changed placements and +11.1062 points.
+
+## Paired products
+
+[T-3494 results](../theories/failed/paired-products.md) · [Plan](paired-products-plan.md) · [Norway search](paired-products-archive.md)
+
+Use the [paired swing download](#paired-swing) with the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external directory D. Seven hashes checked. Python 3.13.18,
+NumPy 2.5.5 and SciPy 1.18.1. No manual matching.
+
+```sh
+python3 -I experiments/test_paired_products.py
+python3 -I experiments/paired_products.py "$D" > "$D/products.jsonl"
+python3 -I - "$D/products.jsonl" <<'PY'
+import json, sys
+from collections import Counter
+rows = [json.loads(line) for line in open(sys.argv[1])]
+plants = [r for r in rows if r['kind']=='planted']
+assert len(plants)==20 and all(not r['leakage'] and r['max_error']<1e-10 for r in plants)
+print('Cycle 04 synthetic errors', plants[3]['gain']/.8, plants[3]['gain']/.8*.2)
+scores = [r for r in rows if r['kind']=='summary']
+print(Counter(r['verdict'] for r in scores))
+for r in scores:
+    print(r['cycle'], round(1000*r['gain'],3), r['rotation'], r['verdict'])
+best = max(scores, key=lambda r:r['gain'])
+print(sum(r['maximum'] >= best['gain']-1e-10 for r in rows if r['kind']=='rotation'))
+PY
+```
+
+Expect five tests, 20 planted checks, 13 retire and seven inconclusive.
+Cycle 10 gains 2.784 mm, rotation fraction .818 and 408 shifted maxima
+at least as high. Case keys list caller and listener tag and CSV line.
+Forecast arrays follow the plan's cycle order. Summaries include all
+eight sensitivity runs, date and tag gains and examples.
+
+
 ## Fifth-click ending from four-gap share order
 
 
