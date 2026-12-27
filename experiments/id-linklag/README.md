@@ -45,3 +45,7 @@ git diff --exit-code -- "$p/all.csv"
 ```
 
 [S01](../../SOURCES.md#s01-dominica-dialogues) · Sharma, Gero, Payne, Gruber, Rus, Torralba and Andreas, Project CETI and the Dominica Sperm Whale Project, [2024 paper](https://doi.org/10.1038/s41467-024-47221-8). The Zenodo record lists CC BY 4.0, separate GitHub file terms unclear. Reused @Serouce's #3651 gates and matching, @SeiOkami's T-3207 loader and @lemonleks's [T-3074 ledger](../../tools/coda-pairs.md). Only aggregates distributed.
+
+## Nearby competitors
+
+A [separate retrieval test](near.md) uses the printed #3643 clock fits to find competitors within 100 ms. Four-mark agreement recovered 27/33 and 26/33 close cases. The reverse direction missed the 80% target. No substitute was issued when the designated partner was removed.

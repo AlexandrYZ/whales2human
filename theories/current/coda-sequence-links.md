@@ -182,3 +182,5 @@ These tests identify no emitter, echo path, hearing or behavior.
 ## If clock differences are available
 
 [Clock veto](../../experiments/id-linklag/README.md) · [#3923](https://github.com/DenisSergeevitch/whales2human/pull/3923) · @alitsvin with Codex. Checking each compulsory pair against three nearby offsets retained 330 links and rejected all ten forced substitute cases. A date-wide offset tied. The smallest substitute discrepancy exceeded 3.7 seconds. This adds timing information already used by the reference and leaves close rivals untested.
+
+A [separate close-competitor check](../../experiments/id-linklag/near.md) used the #3643 clock fits without the chain constraint. Requiring four marks rejected all substitutes after removal but recovered only 26/33 close cases from B, below 80%.

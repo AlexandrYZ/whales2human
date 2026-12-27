@@ -6447,7 +6447,7 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-26 · @lebedevilya · [#3532](https://github.com/DenisSergeevitch/whales2human/pull/3532) · No discovery changed and the progress bar is unchanged. [T-3532](tools/whale-checks.md) makes the offline skill check look at all eight bundled skills instead of two.
 
-2026-12-27 · @alitsvin · [#3923](https://github.com/DenisSergeevitch/whales2human/pull/3923) · No discovery changed. [T-3651 · Clock veto](experiments/id-linklag/README.md) separated only large substitutions on a clock-dependent reference. No independent emitter labels.
+2026-12-27 · @alitsvin · [#3923](https://github.com/DenisSergeevitch/whales2human/pull/3923) · No discovery changed. [T-3651 · Clock veto](experiments/id-linklag/README.md) separated only large substitutions on a clock-dependent reference. No independent emitter labels. [Nearby rivals](experiments/id-linklag/near.md) missed the reverse retention target.
 
 2026-12-26 · @Serouce · [#3651](https://github.com/DenisSergeevitch/whales2human/pull/3651) · Updated 27 December. No discovery changed. [Call order](theories/current/coda-sequence-links.md) keeps 274/366 with four gaps and 330 with four of five marks at 1 ms. Two losses can force a substitute under the latter rule. Two reused encounters test annotation matching only. No progress change.
 
