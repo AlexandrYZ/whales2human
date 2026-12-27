@@ -1,0 +1,4 @@
+BLE2017-501 starts 37, channels excluded 0, date excluded 0, unavailable 0, matched 37, detections 149389, size excluded 0, raw tracks 199, regular tracks 122, no regular track 0, retained 37, without edges 2
+BLE2018-508 starts 59, channels excluded 0, date excluded 0, unavailable 0, matched 59, detections 1130109, size excluded 0, raw tracks 1046, regular tracks 431, no regular track 0, retained 59, without edges 1
+Apart pairs 1047 finite minutes by kind all 1795 previous 2482 next 1218
+Reference rows 419 dates 11 recordings 51 retained without reference rows 45

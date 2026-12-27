@@ -1,0 +1,16 @@
+Among focal tracks with >=1 recent minute, excluded in order own=236 older=46 neighbour=101 outcome=184
+Files 51 issues 180 dates 11 forecasts 419 with repeats 240
+Repeated tracks per forecast and frequency [(0, 179), (1, 119), (2, 61), (3, 31), (4, 24), (5, 4), (6, 1)]
+day forecasts with_repeats
+20180206 8 0
+20180217 2 0
+20180331 13 0
+20180430 1 0
+20180710 6 2
+20180714 8 7
+20180910 223 129
+20180911 95 63
+20181004 31 16
+20181006 31 23
+20181008 1 0
+Range corrected 435 shared issues 164 upper bound on matching rows 363
