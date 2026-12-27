@@ -97,6 +97,42 @@ excluding the [five likely echo pairs](../../theories/current/second-voice.md)
 before screening drops four rows here (other pairs outside the panel).
 Both minima stay unchanged before and after screening.
 
+## Could uncertain ends erase the same result?
+
+A [later test](span-plan.md) fixes the original screened budgets,
+onsets and counts. In a given block allow any number of rows to end
+up to D earlier, leaving at least 15 ms per interval. The table shows
+the **strict** threshold on D for erasing every return, then how many
+rows must shorten immediately above it. Durations are calculated
+from the listed gaps, without asserting their physical precision.
+
+| First CSV line | D must exceed (ms) | Minimum edited rows | If all spans may shrink to zero (ms, rows) |
+| --- | ---: | ---: | ---: |
+| 326 | 804.325 | 4 | 804.325, 4 |
+| 959 | 93.8245 | 1 | 93.8245, 1 |
+| 1260 | 639.5083 | 1 | 639.5083, 1 |
+| 3120 | 1114.125 | 2 | 857.7797, 1 |
+
+A legal count succession from i to j needs the shortened end of i
+strictly before the start of j. If even the shortest permitted span
+cannot do this, discard the edge. Otherwise its threshold is the
+original end of i minus the start of j. Take each nonnegative
+threshold in order and admit edges just above it. The first
+return-free cover within budget solves the problem since shortening
+can only add edges. Charge one for each newly available edge.
+A row has only one successor, so the minimum charge is attainable by
+changing just those ends. To test a threshold exactly, keep its new
+edges out. [Direct line enumeration](span_check.py) instead takes
+each row at either its original or shortest legal duration for a
+given D, tracks the fewest such changes for each set of live line
+ends, and searches the breakpoints by bisection. The two methods
+agree on all eight thresholds and edit counts.
+
+Thus the second date is fragile to a single **count** error but
+resistant to a pure end correction with the roster and budget held
+fixed. A shifted onset could also change order, screening and budget.
+This does not measure the likelihood of any timing error.
+
 ## Inputs and replay
 
 Use the source files named in the [plan](plan.md). No audio or source
@@ -133,6 +169,8 @@ python3 -I "$G/paths.py"
 python3 -I "$G/score.py" "$S"
 python3 -I "$G/audit.py" "$S"
 python3 -I "$G/verify.py" "$S"
+python3 -I "$G/span.py" "$S"
+python3 -I "$G/span_check.py" "$S"
 ```
 
 Expect agreement with direct enumeration on 5,460 short synthetic

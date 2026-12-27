@@ -15,8 +15,12 @@ remains across four blocks in the screened [Dominica table](../../SOURCES.md#s19
 In each return two successive calls on one line have equal counts with
 a different count starting in between on another line. No particular
 pair has to be one of the six. Five returns are on one date, and one
-wrong count could erase the requirement on the other. Separate Gulf and
-Pacific detector tables allow zero.
+wrong count could erase the requirement on the other. In contrast, if only ends can
+move earlier and each interval retains at least 15 ms, erasing
+the return on the second date needs [over 1.11 seconds of allowed
+shortening](../../experiments/repeat-lines/README.md#could-uncertain-ends-erase-the-same-result)
+at fixed starts, counts and line budget. Separate Gulf and Pacific
+detector tables allow zero.
 
 **The line budget is an assumption.** Non-interacting clocks can force
 returns. A line can contain different animals, one animal can be missed,
