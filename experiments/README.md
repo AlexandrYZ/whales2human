@@ -2829,10 +2829,11 @@ python3 experiments/click-by-click/score.py count $I
 python3 experiments/click-by-click/score.py worlds $I
 python3 experiments/click-by-click/score.py score $I
 python3 experiments/click-by-click/after.py $I
+python3 experiments/click-by-click/wearer.py --s19a $D/S19A/dswp-2014-2016-retagged-maor-2025.csv
 python3 experiments/click-by-click/check.py $I --motion experiments/galapagos-ocean/extensions/dominica/retag_context.csv
 ```
 
-Expect [counts](click-by-click/count.txt), [made-up worlds](click-by-click/worlds.txt) (six to ten minutes), [the score](click-by-click/results.txt), [the attacks](click-by-click/after.txt) and [the second count](click-by-click/check.txt): 202 later gaps, excess −0.080 and −0.103, both "a share of .3 excluded".
+Expect [counts](click-by-click/count.txt), [made-up worlds](click-by-click/worlds.txt) (six to ten minutes), [the score](click-by-click/results.txt), [the attacks](click-by-click/after.txt), [part B with named wearers](click-by-click/wearer.txt) (240 pairs, +0.437 and +0.385) and [the second count](click-by-click/check.txt): 202 later gaps, excess −0.080 and −0.103, both "a share of .3 excluded".
 
 ## Tempo news
 

@@ -76,3 +76,7 @@ Nothing above was changed.
 
 - **"Nobody has asked" is wrong.** The [second plan of T-2742](../setting-dive/plan-tempo.md) asked how much of the tempo likeness within an episode comes from the stage of the dive. Its rule said all of it, its authors took that back because quick `5R1` had been merged with `1+1+3`, and they left open whether one type changes its tempo. Part B uses the listed type and pairs that overlap in time, so it is a different and narrower question, but it was not the first.
 - **The band of part B is too narrow.** [T-2775](../few-days/README.md) shows that redrawing about ten dates gives 95% bands that hold the truth in some 89% of cases. We found this after the score. The [checks](after.txt) give two fairer bands. Part A keeps its verdict. Part B loses it and is reported as undecided.
+
+## Note after review, 27 December 2026
+
+`score.py` takes the later coda as the wearer's when `Focal` is blank on both sides. That happens in 11 pairs, all on `sw133b`. @DenisSergeevitch found it. [wearer.py](wearer.py) scores part B on the 240 pairs with a named wearer, next to the 251 first scored. The change was made after both results were known. The scorer is left as it was.

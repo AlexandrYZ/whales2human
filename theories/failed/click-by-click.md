@@ -1,10 +1,10 @@
 # T-3770 · During a shared coda, does one whale follow the other click by click?
 
-**No sign of it on new days.** When two whales make the same coda at the same time, their tempos agree from the **first gap**. A later gap that one whale has just heard adds nothing to what the other does next. So the agreement seems to be there when the coda starts, not made while it runs. Weak following, a fifth or less, is not excluded.
+**No sign of it on new days.** In codas of the same kind marked as overlapping, the marked gaps agree from the **first gap**. A later gap of one coda adds no gain we can detect to the next gap of the other. Both rest on the marks: who called is confirmed for both sides in only 12 of 82 pairs, and when a click reached the other whale is not known. We take the times at the tag. Weak following, a fifth or less, is not excluded.
 
-**The dive does not visibly explain it either, but that stays undecided.** With the tag wearer's depth and vertical speed known, about 90% of the agreement is left. Ten dates are too few to be sure of more than half.
+**The dive does not visibly explain it either, but that stays undecided.** With the tag wearer's depth and vertical speed known, about 88% of the agreement is left. Nine dates are too few to be sure of even half.
 
-*For the next move:* the other whale's tempo tells you the tempo of a coda that starts beside it. Its latest click does not help to time the next one.
+*For the next move:* the marked tempo of one coda goes with the tempo of the coda beside it. We found no later gain from its latest gap. Whether a whale could use either is not tested, because the callers and the arrival times are not verified.
 
 2026-12-26 · @crimeacs with Claude Code · [#3770](https://github.com/DenisSergeevitch/whales2human/pull/3770) · part A tests a rule fixed on other days, part B is exploratory on reused dates · [Plan, public before the score](https://github.com/crimeacs/whales2human/blob/5ac05013c2/experiments/click-by-click/plan.md), [with later notes](../../experiments/click-by-click/plan.md) · [Output](../../experiments/click-by-click/results.txt) · [Replay](../../experiments/README.md#click-by-click)
 
@@ -36,23 +36,27 @@ A whale that copied all it heard would score +1. The frozen verdict is **a share
 
 ## Part B · Is it the dive?
 
-A whale's `1+1+3` is slower on the way up than on the way down ([T-1895](../current/exchange-state.md)). Two whales at the same stage would then share a tempo without any exchange. [T-2742](../current/setting-dive.md) asked this for whole episodes and left open whether one type changes its tempo, because its rule had mixed two types. We take overlapping pairs of the listed type `1+1+3` in which the tag gives the wearer's motion: 251 pairs, 10 dates.
+A whale's `1+1+3` is slower on the way up than on the way down ([T-1895](../current/exchange-state.md)). Two whales at the same stage would then share a tempo without any exchange. [T-2742](../current/setting-dive.md) asked this for whole episodes and left open whether one type changes its tempo, because its rule had mixed two types. We take overlapping pairs of the listed type `1+1+3` in which the table says which coda is the wearer's and the tag gives its motion: **240 pairs, 9 dates**.
 
-| Slope of the wearer's tempo on the other whale's | |
-| --- | ---: |
-| Alone | **+.454** (+.300 to +.774) |
-| Knowing the wearer's depth and vertical speed | **+.407** |
-| Knowing ten terms of motion (after the score) | +.347 |
-| Recording averages removed (after the score) | +.375, with motion +.364 |
+**This comparison changed after the result was known.** We had scored 251 pairs on 10 dates. In review @DenisSergeevitch found that in 11 of them, all on `sw133b`, `Focal` is blank on both sides, and our program simply took the later row as the wearer. The 11 are out of the main comparison, and both counts stand side by side ([program](../../experiments/click-by-click/wearer.py), [output](../../experiments/click-by-click/wearer.txt)).
 
-The frozen rule says **mostly not the dive**. **We do not keep that verdict.** The band comes from ten dates, one of which holds 107 of the 251 pairs. [T-2775](../../experiments/few-days/README.md) showed that such bands are too narrow. With two fairer ones "more than half is left" no longer clears its line (+.180, −.042 to +.422 and −.095 to +.454). It holds as an estimate with every date left out (k1 +.33 to +.57), and is undecided as a finding.
+| Slope of the wearer's tempo on the other whale's | Wearer named, 240 pairs | As first scored, 251 pairs |
+| --- | ---: | ---: |
+| Alone | **+.437** (+.234 to +.751) | +.454 (+.300 to +.774) |
+| Knowing the wearer's depth and vertical speed | **+.385** | +.407 |
+| Is more than half left? (k1 − k0/2) | +.167 (−.072 to +.376) | +.180 (+.084 to +.399) |
+| The frozen rule says | **undecided** | mostly not the dive |
+| Knowing ten terms of motion (after the score) | | +.347 |
+| Recording averages removed (after the score) | | +.375, with motion +.364 |
+
+**Undecided.** With the wearers named the frozen rule says so itself. We had already withdrawn its first verdict: the band comes from ten dates, one of which holds 107 of the pairs. [T-2775](../../experiments/few-days/README.md) showed that such bands are too narrow. With two fairer ones "more than half is left" does not clear its line in either count (240 pairs: −.299 to +.451 and −.130 to +.463; 251 pairs: −.042 to +.422 and −.095 to +.454). As an estimate it changes little when any date is left out (240 pairs: k1 +.30 to +.56).
 
 ## Second count
 
 An agent wrote [a second program](../../experiments/click-by-click/check.py) from the plan's text alone, without our program or results ([output](../../experiments/click-by-click/check.txt)).
 
 - **Part A agrees.** The same 202 gaps in 69 pairs and the same slope before the comparison (−.007). Its own random draws give an excess of −.103 (−.285 to +.085), and −.074 with 200 draws instead of 20. The verdict holds under the seven other readings of the text that it tried.
-- **Part B agrees once a gap in the plan is known.** On `sw133` the other whale's `Focal` is blank in 11 pairs, and the plan does not say if a blank counts as the other whale. We counted it, the second program did not: 240 pairs, 9 dates, +.437 and +.385 with motion. Our program gives the same two figures without that date. There the verdict flips with the random seed, so it was never a stable one.
+- **Part B agrees on the 240 pairs with a named wearer:** 9 dates, +.437, and +.385 with motion, undecided. The second program had read the plan that way from the start. Ours had counted the 11 pairs of `sw133b` as well, though both sides are blank there.
 
 ## What this leaves
 
