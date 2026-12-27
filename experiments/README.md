@@ -62964,7 +62964,7 @@ Not checked: dataset_stats total_rows, excluded and duplicates; the parameters b
 
 The second line repeats the controls added after scoring, in a few minutes, and changes nothing in `controls.json`. A new `results.json` can differ from ours in the last digits, by less than 1e-13, with another version of Python. So compare it with `check.py` and not byte by byte.
 
-## T03, NEW — Could a faint click follow the last mark?
+## T-3832 (T03, [#3832](https://github.com/DenisSergeevitch/whales2human/pull/3832)) — Could a faint click follow the last mark?
 
 [Plan](s62r-offaxis-blindband/plan.md), [results and replay commands](s62r-offaxis-blindband/results.md#replay-and-verification),
 [analysis](s62r-offaxis-blindband/analyze.py) and [independent recount](s62r-offaxis-blindband/recount.py).
