@@ -161,6 +161,8 @@ also failed to improve a separate wearer forecast on later dates.
 The joint change question needs a forecast before the second start,
 with recent tempo and sound arrival checked on new localized pairs.
 
+[Within a fixed type and click count](stretch-change.md) ([#3760](https://github.com/DenisSergeevitch/whales2human/pull/3760), @ormeilu), repeating B's duration beat using A's latest change on average over 14 reused dates. Where an older change in A was measurable, it too beat the fresh change. Require both changes in the history when testing new localized pairs.
+
 In the [one-second forecast](../../experiments/shared-tempo-audit/field-result.md)
 ([#2712](https://github.com/DenisSergeevitch/whales2human/pull/2712), @nekutsy), adding the first two gaps to recent history and prior movement
 raised log RMSE 10.71% on 161 marked returns. Screening sub-ms openings
