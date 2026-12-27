@@ -68,7 +68,8 @@ There ships allow a turn, and that does not change: strangers with their turns w
 ## Limits
 
 - All of it came after the scores, on known whales, without a vote.
-- One factor makes all drifts smaller. In truth a turn takes away much from some whales and nothing from others.
+- **One factor makes all drifts smaller, and that is why the new way still clears a recorder too often.** Most whales drift little and a few a lot, so one factor leaves too much own drift to the calm ones ([@sergey-nechaev](https://github.com/DenisSergeevitch/whales2human/pull/3667#issuecomment-8107923778)). With each whale's own drift known, their made-up seasons come out right, 4.7 to 5.5%. Drawing a likely turn out of each single drift does better than one factor, 5.6 to 13.3% for 9.2 to 18.4%, and is not right either.
+- **A fair test needs to know how the recorder turns.** Codex, working for @abarsegov, wrote [one that keeps to 5%](https://github.com/abarsegov/whales2human/blob/feaf57b485e045c7c942e5eecd633d18fa7a4c6a/experiments/turn-swap.md) in made-up seasons, if the size of the turns is known. If they are twice as large as thought, it clears the recorder in 33%, and it notices even a strong common course only in 16%. So it cannot settle this either. Only a compass at the recorder would.
 - What ships leave over is a turn *or* an error of ship and hearing. We take it all for a turn, which is too much.
 
 Sources: the tables of [ADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) and [AEON](../../SOURCES.md#s-aeon-aeon-recordings) whales in this repository, ships as measured by @sergey-nechaev in [`recorder-turns`](../recorder-turns/plan.md) and by @lemonleks in [#3158](https://github.com/DenisSergeevitch/whales2human/pull/3158). [Commands](../README.md).
