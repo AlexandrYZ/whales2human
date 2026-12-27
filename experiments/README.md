@@ -59177,10 +59177,11 @@ E=experiments/next-way-elsewhere
 python3 $E/live.py score $E/forecasts
 python3 $E/live.py gate $E/forecasts
 python3 $E/after.py $E/forecasts
+python3 $E/after.py repeat $E/forecasts
 python3 $E/live.py sim
 ```
 
-Expect `way of the neighbours, beside its own drift and a turn         +0.226 (-0.004 to +0.457)  p 0.0542  135 units worth 26.3` and `BY THE PLAN: TOO UNCERTAIN TO TELL`, and from `after.py` `no whale that clicks every 1.5 s or slower (1306)              +0.095 (-0.083 to +0.274)`, `no double click (1327)                                         +0.127 (-0.059 to +0.312)` and `no double click with the earlier window either (1321)          +0.113 (-0.071 to +0.298)`.
+Expect `way of the neighbours, beside its own drift and a turn         +0.226 (-0.004 to +0.457)  p 0.0542  135 units worth 26.3` and `BY THE PLAN: TOO UNCERTAIN TO TELL`, and from `after.py` `no whale that clicks every 1.5 s or slower (1306)              +0.095 (-0.083 to +0.274)`, `no double click (1327)                                         +0.127 (-0.059 to +0.312)` and `no double click with the earlier window either (1321)          +0.113 (-0.071 to +0.298)`. `after.py repeat` says how many new weeks a test of its own would need: `140 new weeks` find a slope of 0.25 in 82% of tries.
 
 `double-clicks.csv` has a row for each of the 29 forecasts whose slow trains were measured in the sound: `recorder`, `recording` (start in UTC), `half_minute` and `bearing` name the forecast as in `odd-trains.csv`, `double_click` is 1 if the whale or a neighbour is one by the rule of #3654, `earlier_window` also if it is one only with a window that begins 10 ms before the click, not 2. It is written by `later.py cases` of [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654).
 

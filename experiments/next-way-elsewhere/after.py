@@ -2,6 +2,7 @@
 """After the score, no vote.
 
   after.py OUT             one week or one forecast more or less, other intervals, forecasts with odd click trains, and how many weeks would settle it
+  after.py repeat OUT      how many new weeks a test of its own would need, without the double clicks of #3654 (results/repeat.txt)
   after.py find CLICKS OUT list the forecasts with odd trains, from the clicks (odd-trains.csv): a whale or neighbour that clicks every 1.5 s or slower,
                            or two neighbours that are copies of each other. Prints how fast the whales of the scored forecasts click (results/find.txt)"""
 import csv
@@ -86,7 +87,24 @@ def more_weeks(task):
     return f"  {times} times these {len(np.unique(T.week))} weeks, true slope {planted:.2f}: yes {yes / tries:4.0%}"
 
 
+def new_weeks(task):
+    """A test on new weeks only. They are drawn from the scored ones, so they are taken to be like them"""
+    out, weeks, planted, tries = task
+    double = [r for r in csv.DictReader(open(DOUBLE)) if "1" in (r["double_click"], r["earlier_window"])]
+    is_double = lambda r: any((r["recorder"], r["recording"], r["c"]) == (d["recorder"], d["recording"], int(d["half_minute"])) and abs(r["bearing"] - float(d["bearing"])) < 0.06 for d in double)
+    T = live.Table([r for r in live.load(out, live.FAMILIES["seven other places"]) if not is_double(r)]); given = np.column_stack(T.own + [T.way, T.spin]); rest = T.next - given @ np.linalg.lstsq(given, T.next, rcond=None)[0]
+    base = np.column_stack(T.own) @ live.ALONE + planted * T.way; u, i = np.unique(T.week, return_inverse=True); members = [np.flatnonzero(i == k) for k in range(len(u))]; rng = np.random.default_rng(7); yes = 0
+    for _ in range(tries):
+        drawn = [members[k] for k in rng.integers(len(u), size=weeks)]; q = np.concatenate(drawn); week = np.repeat(np.arange(weeks), [len(d) for d in drawn])
+        yes += live.verdict(live.slope(base[q] + rest[q] * rng.choice([-1, 1], weeks)[week], T.way[q], [x[q] for x in T.own + [T.spin]], week)) == "yes"
+    return f"  {weeks} new weeks, drawn from {len(T.next)} forecasts in {len(u)} weeks, true slope {planted:.2f}: yes {yes / tries:4.0%}"
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "repeat":
+        print("seven other places, a test on new weeks only, if they are like the scored ones (seed 7, 1000 tries)")
+        with ProcessPoolExecutor(4) as pool: print("\n".join(pool.map(new_weeks, [(sys.argv[2], n, p, 1000) for p in (0.25, live.HALF) for n in (50, 90, 140, 200, 240, 300)])))
+        sys.exit()
     if sys.argv[1] == "find":
         with ProcessPoolExecutor(4) as pool: got = list(pool.map(find, *zip(*[(sys.argv[2], sys.argv[3], n) for n in live.NAMES])))
         rows = [r for x, _ in got for r in x]; pace = dict(p for _, x in got for p in x)
