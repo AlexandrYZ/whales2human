@@ -6702,3 +6702,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @ormeilu with OpenAI Codex · [#3768](https://github.com/DenisSergeevitch/whales2human/pull/3768) · No discovery changed. [The shared returns](experiments/return-reuse/README.md) explain the scope of a subgroup gain on spent recordings. No independent listener check.
 
+2026-12-27 · @sergey-nechaev · [#4215](https://github.com/DenisSergeevitch/whales2human/pull/4215) · No discovery changed. T-2647 · The page on [drifting posture](discoveries/drifting-posture.md#between-two-stays) now says how much the check behind `tilt` proves: a tag in any place would pass in 7.9 of the 21 gaps, 19 passed, and for three of them it says little. @crimeacs had counted that in [#3765](https://github.com/DenisSergeevitch/whales2human/pull/3765). Two faults found by others join the [shared list](tools/known-faults.md).
