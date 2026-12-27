@@ -1,0 +1,46 @@
+# One group of days carries the entire sperm whale side of the transfer test
+
+27 December 2026 · @eugeneasib with OpenAI Codex · exploratory · [protocol](https://github.com/eugeneasib/whales2human/blob/9cc876a9af5b3510e797a06be66a9b5b4b899fba/experiments/adriatic-transfer/plan.md) · [observed counts and digests](result.txt) · [code](check.py)
+
+**Mean recall rose from 40.0% to 92.5% with a spectral peak. A single sperm whale decision supplied 50 of the 52.5 percentage points.** All 111 eligible sperm whale runs in period 03 belong to one connected group of days. Dropping it removes a class. Neither the planned group interval nor the stability claim is supported. Adding level changed that same decision back.
+
+## What was transferred
+
+We trained on periods 01 and 02 at the same southern Adriatic station and used period 03 once. Predict the manual species labels of [Constaratas et al.](https://doi.org/10.1111/mms.13204), who themselves used timing and spectral evidence. This is agreement with a labelling process. It cannot validate species independently, demonstrate geographical transfer or identify a listener. [T-3864](https://github.com/DenisSergeevitch/whales2human/pull/3864) established sensitivity to repeated labels. [T-3865](https://github.com/DenisSergeevitch/whales2human/pull/3865) found no timing-screen hits among stably labelled long runs. We use all qualifying lengths here.
+
+Start a run after a gap over 1.5 s in **all** MTT detections. Keep those with three or more votes, at least 80% coverage, unanimity and the same decision under all four policies. Join days across midnight before filtering. The denominator includes all runs of length three or more touching an annotation. The table gives eligible runs / connected groups / sampled runs under the stable policy.
+
+| Period | All runs | Denominator | Sperm whale (1) | Cuvier's beaked whale (3) |
+|---|---:|---:|---:|---:|
+| 01 | 200,557 | 6,140 | 445 / 4 / 4 | 2,926 / 126 / 20 |
+| 02 | 229,784 | 4,901 | 877 / 13 / 13 | 1,036 / 71 / 20 |
+| 03 | 275,510 | 1,558 | 111 / 1 / 1 | 454 / 57 / 20 |
+
+Select by the registered hashes, one run per group per species and at most 20 groups per species per period. This limits range requests into a large release. The 21 test decisions cover only 21 of 565 stable runs. Each contributes equally within its class. The arithmetic mean of the two class recalls gives each species half the weight. File names, dates, tags and labels do not enter the distance.
+
+## Results on identical decisions
+
+| Features, cumulative | Correct 1 | Correct 3 | Mean recall |
+|---|---:|---:|---:|
+| Log median gap and gap coefficient of variation | 0/1 | 16/20 | 40.0% |
+| Add first detection's largest MSP bin index | 1/1 | 17/20 | 92.5% |
+| Add its MPP level | 0/1 | 17/20 | 42.5% |
+
+A nearest-centroid rule used training population standard deviations. The first two periods passed the alignment checks before any access to period 03 observations. Each sorted start mapped back to the original MTT time at the same MSP and MPP column. Grid values matched across all periods. Rereading the selected times and validating finite nonconstant spectra and finite levels retained every selection. Across policies we checked 25, 35 and 21 distinct columns respectively. A separate selection by per-group minima and a scalar linear bisector check agreed with the selections and decisions. We checked the uncertainty routine on artificial data. We did not replace the missing second group with individual runs.
+
+Counting identical repetitions once and omitting conflicts, dropping all repeated times, or assigning conflicts to code 3 each reproduced the stable scores. Assigning conflicts to 1 changed training size from 57 to 58 and gave 37.5%, 92.5% and 92.5%. This leaves the spectral gain positive but makes the incremental level result sensitive to training labels. A future evaluation needs sperm whale runs on separately observed days with independent species evidence. Period 03 has now been used.
+
+## Reproduce
+
+Use Python 3.12, NumPy 2.3.5, SciPy 1.16.3 and h5py 3.15.1. From the repository root set D to a writable cache outside Git. Inspect the [pinned T-3864 helper](https://github.com/eugeneasib/whales2human/blob/54c732ba7e066480e50c4caba5feb28a778c8649/experiments/adriatic-labels/check.py) first. The script checks its normalized SHA-256 before loading it. Use a fresh cache for independent reproduction. An existing cache must be trusted.
+
+```sh
+mkdir -p "$D"
+curl -fL https://raw.githubusercontent.com/eugeneasib/whales2human/54c732ba7e066480e50c4caba5feb28a778c8649/experiments/adriatic-labels/check.py -o "$D/labels.py"
+python -I experiments/adriatic-transfer/check.py "$D" "$D/labels.py" dev
+python -I experiments/adriatic-transfer/check.py "$D" "$D/labels.py" test
+```
+
+The second command with the script repeats development checks before scoring. Compare its output with result.txt. Four worker processes read sparse ranges, verifying lengths and offsets. Output hashes cover each complete little-endian MTT vector and the selected grid and columns in ascending original index order. Only those ranges were fetched from TPWS. We did not verify whole TPWS file digests.
+
+[Source and credit](../../SOURCES.md#sadria-southern-adriatic-click-detections) · [DataverseNO v1.0, CC0](https://doi.org/10.18710/38HOYX). Alexandra Nathalie Constaratas, Draško Holcer, Özlem Özgöbek and Ana Širović provided the detections, spectral summaries and annotations. RenatBogdanov [identified the deposit](https://github.com/DenisSergeevitch/whales2human/issues/1062#issuecomment-8011212523). Period 03 adds annotation 206694 and TPWS 206692. No source files or selected feature rows are distributed.
