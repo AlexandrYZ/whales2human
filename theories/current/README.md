@@ -18,6 +18,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-3791 · What one recorder can say about a whale from its echoes](echo-forensics.md) An echo alone gives neither depth nor distance. With the click's angle or the distance it gives the depth. Repeat the depth rule on another tagged whale.
+
 [T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?](repeat-contrast.md) The direction changes with overlap selection and a single date. The next test needs independently located callers on new dates.
 
 [T-3376 · Can a quarter millisecond change which clicks we count?](bin-origin.md) Moving bin boundaries changed 222 weak placements and zero strong controls. Test natural starts on new dates at equal false detections per hour.

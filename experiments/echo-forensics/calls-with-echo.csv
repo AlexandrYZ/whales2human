@@ -1,0 +1,50 @@
+collection,file,order_in_file,clicks,answer,delay_ms,p,depth_if_wearer_m,rule
+Dominica clips,dswp_207,1,5,"echo, depth if the caller carried the recorder",399.0,0.0005,305.2,fixed
+Dominica clips,s07_1274,1,3,"echo, depth if the caller carried the recorder",118.0,0.0005,90.9,fixed
+Dominica clips,s07_1275,1,3,"echo, depth if the caller carried the recorder",122.0,0.0015,94.0,fixed
+Dominica clips,s07_1284,1,4,"echo, depth if the caller carried the recorder",263.0,0.0015,202.0,fixed
+Dominica clips,s07_1355,1,7,"echo, depth if the caller carried the recorder",283.0,0.0065,217.3,second
+Dominica clips,s07_1356,1,8,"echo, depth if the caller carried the recorder",297.0,0.0015,227.9,fixed
+Dominica clips,s07_1369,1,7,"echo, depth if the caller carried the recorder",209.0,0.0005,160.8,fixed
+Dominica clips,s07_1370,1,5,"echo, depth if the caller carried the recorder",193.0,0.0005,148.6,fixed
+Dominica clips,s07_1371,1,5,"echo, depth if the caller carried the recorder",195.0,0.0005,150.1,fixed
+Dominica clips,s07_1377,1,5,"echo, depth if the caller carried the recorder",219.0,0.0035,168.5,second
+Dominica clips,s07_1378,1,5,"echo, depth if the caller carried the recorder",228.0,0.003,175.3,second
+Dominica clips,s07_1379,1,5,"echo, depth if the caller carried the recorder",243.0,0.0005,186.8,fixed
+Dominica clips,s07_1382,1,5,"echo, depth if the caller carried the recorder",250.0,0.0005,192.1,fixed
+Dominica clips,s07_1385,1,5,"echo, depth if the caller carried the recorder",229.0,0.002,176.1,second
+Dominica clips,s07_1386,1,6,"echo, depth if the caller carried the recorder",245.0,0.001,188.3,fixed
+Dominica clips,s07_1410,1,6,"echo, depth if the caller carried the recorder",143.0,0.0015,110.2,fixed
+Dominica clips,s07_1411,1,5,"echo, depth if the caller carried the recorder",137.0,0.004,105.6,second
+Dominica clips,s07_1414,1,5,"echo, depth if the caller carried the recorder",117.0,0.0005,90.2,fixed
+Dominica clips,s07_1415,1,5,"echo, depth if the caller carried the recorder",113.0,0.0005,87.1,fixed
+Dominica clips,s07_1416,1,5,"echo, depth if the caller carried the recorder",81.0,0.004,62.4,second
+Dominica clips,s07_1417,1,5,"echo, depth if the caller carried the recorder",75.0,0.0005,57.8,fixed
+Dominica clips,s07_1419,1,7,only the tail of the click (40-45 ms),,0.0045,,
+Dominica clips,s07_809,1,5,"echo, depth if the caller carried the recorder",266.0,0.0045,204.3,second
+Dominica tags 2018,sw140a_Coda_15,9,5,"echo, depth if the caller carried the recorder",50.0,0.0005,38.5,second
+Dominica tags 2018,sw140a_Coda_15,10,5,only the tail of the click (40-45 ms),,0.0005,,
+Dominica tags 2018,sw140b_Coda_13,1,7,only the tail of the click (40-45 ms),,0.0005,,
+Dominica tags 2018,sw140b_Coda_13,3,7,only the tail of the click (40-45 ms),,0.0005,,
+Dominica tags 2018,sw140b_Coda_13,16,12,only the tail of the click (40-45 ms),,0.0005,,
+Dominica tags 2018,sw140b_Coda_13,17,7,only the tail of the click (40-45 ms),,0.0005,,
+Dominica tags 2018,sw140b_Coda_14,1,4,only the tail of the click (40-45 ms),,0.0005,,
+Dominica tags 2018,sw140b_Coda_14,2,4,only the tail of the click (40-45 ms),,0.0005,,
+Dominica tags 2018,sw140b_Coda_14,5,4,only the tail of the click (40-45 ms),,0.0005,,
+Dominica tags 2018,sw140b_Coda_14,6,4,only the tail of the click (40-45 ms),,0.0005,,
+Dominica tags 2018,sw140b_Coda_36,54,6,only the tail of the click (40-45 ms),,0.0005,,
+Dominica tags 2018,sw140b_Coda_7,3,9,"echo, depth if the caller carried the recorder",92.0,0.0005,70.9,second
+Dominica tags 2018,sw140b_Coda_7,4,5,"echo, depth if the caller carried the recorder",90.0,0.0005,69.4,second
+Dominica tags 2018,sw140b_Coda_7,26,4,only the tail of the click (40-45 ms),,0.0005,,
+Dominica tags 2018,sw143a_Coda_2,13,5,"echo, depth if the caller carried the recorder",140.0,0.0005,107.9,second
+Dominica tags 2018,sw143a_Coda_2,14,5,"echo, depth if the caller carried the recorder",132.0,0.0005,101.7,second
+Dominica tags 2018,sw143a_Coda_2,18,3,"echo, depth if the caller carried the recorder",80.0,0.0005,61.7,second
+Dominica tags 2018,sw143a_Coda_2,22,5,only the tail of the click (40-45 ms),,0.0005,,
+tag with depth meter,s07_1341,1,5,"echo, depth if the caller carried the recorder",191.0,0.0015,147.0,fixed
+tag with depth meter,s07_1342,1,5,"echo, depth if the caller carried the recorder",208.0,0.0025,160.0,fixed
+tag with depth meter,s07_1364,1,5,only the tail of the click (40-45 ms),,0.0005,,
+tag with depth meter,s07_1393,1,5,only the tail of the click (40-45 ms),,0.001,,
+tag with depth meter,s07_1394,1,5,only the tail of the click (40-45 ms),,0.003,,
+tag with depth meter,s07_1395,1,5,only the tail of the click (40-45 ms),,0.001,,
+tag with depth meter,s07_1397,1,5,"echo, depth if the caller carried the recorder",92.0,0.0015,70.9,fixed
+tag with depth meter,s07_1398,1,5,"echo, depth if the caller carried the recorder",85.0,0.0015,65.5,fixed
