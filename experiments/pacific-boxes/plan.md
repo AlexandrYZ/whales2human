@@ -154,3 +154,20 @@ Seen so far are counts only: 22 runs of dates with pairs, 264 pairs of 151 whale
 
 - **All steps of the evaluation are now one script,** [`evaluate.sh`](evaluate.sh), in the order of this plan: fit of each array, the score, the second program, each place alone, the checks without a vote. It writes into a new folder and stops if that folder exists, so it runs once. On the development half it gives the numbers above again.
 - Nothing in the question, the rule or the checks changes.
+
+## Added 20:47 UTC: a second test of the first question, Barkley in other years. Written before the score of 2024
+
+Seen of 2024 so far are counts only, no drift. What is written here does not touch the test of 2024.
+
+- **Question, programs, rule and verdict are those above,** unchanged: `together.py score` once, held if turned whales reach the score in less than 2.5% with 16 runs of dates or more, failed otherwise, undecided with fewer. No constant is new.
+- **Recordings:** the Barkley node in 2022, 2023, 2025 and January to November 2026. 2021 was for the settings and 2024 belongs to the first test, so neither is in it. (a) The sets of four that start together, as [`years.sh`](https://github.com/abarsegov/whales2human/blob/claude/next-dive/experiments/next-dive/years.sh) reads them for another question. It stops by counts of that question. (b) The sets of 2022 and 2023 whose four files start apart, see below. One score over all of them when both readings have ended.
+- **Why a second one:** 2024 will bring about 33 runs. Half the likeness of the Atlantic would be found in 64% with 32 runs and in 80% with 48. And one test at one time is one test.
+- **Both are told, whatever they say.** They are not put together for a verdict. If one holds and the other does not, title and first sentence say so.
+- **What is known of these years:** in how many files `seek.py` found rows of clicks, 31 followed whales of 2022, and that a clock can be set right (next lines). For that, directions of clicks of 29 April to 5 May 2022 were used, all together. No whale was followed there and no drift was made.
+
+**Files that start apart.** In 2022 and 2023 the four hydrophones often begin their files up to a quarter of a second apart, and for days each keeps its own beginning. If they count the same time, only three numbers are missing for such a stretch: by how much B, C and D are late beside what their names say.
+
+- They come from the clicks. Every click has to cross the known array with the speed of sound, from wherever it comes. A wrong clock moves the centre of that sphere.
+- Tried on six days of 2022: one set of three numbers fits 99.3% of 3,681 clicks, and those of single days agree with it.
+- Tried on 2021 with clocks spoiled on purpose by up to 0.7 ms, 29 stretches of one to seven days: the bearings come back to 0.02 to 0.25 degrees in most, 0.5 at the worst. The height over the bottom is less sure, up to 7 degrees off in short stretches. The question needs bearings only, and an error that stays the same for days makes no drift.
+- **Rule:** a stretch is used if the sets read from it have at least 300 clean clicks. Others are left out. The numbers are found from the clicks alone, before any whale is followed.
