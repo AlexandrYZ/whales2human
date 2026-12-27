@@ -21,6 +21,10 @@ At each row the detector chooses a direction using only clicks in the previous 1
 
 In all four windows the train ultimately leaves the cone. Only the first gap starts early enough. At 120 s there are 13.754 s left to observe after the last click inside. Keep every time and level and set directions to 0°. All four trains still qualify and all four flags are off. Across the [specified grid](../../experiments/moving-aperture/toy.txt) of 401 distances and five phases, 279 of 2,005 paths give just the central flag. The stationary comparison gives none. This fraction describes the chosen paths. It does not estimate the frequency at sea.
 
+**Direction and range matter.** Following [@crimeacs’s review](https://github.com/DenisSergeevitch/whales2human/pull/3823#issuecomment-8122953396), we reversed only the radial component of velocity. All 279 central-only cases on the approaching paths lie at R = 428–484 m. Beyond 484 m no approaching path in this grid flags at the centre. For receding paths 1,570 of 2,005 meet the train rule at all four looks. None flags only at the centre. In 595 at least one earlier look flags while the centre does not.
+
+Among paths with all four looks, the central flag rate minus the average of the earlier three is **+29.66 percentage points** on approach and **−26.82** on recession. Giving the directions equal weight gives +1.42 points. Pooling all eligible paths instead gives +4.86, because fewer receding paths qualify. See the [post-score recount](../../experiments/moving-aperture/reverse.txt). Neither mix estimates what passes the screen at real calls. The crossing is possible. Its sign in an aggregate comparison depends on timing, trajectory and selection.
+
 ## How often does the direction screen make a difference elsewhere?
 
 We used neutral clock times, no caller and ten **other** [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) deployments. For each eligible train, keep the same direction, pace and pre-row clicks. Change only which later clicks of the same assigned track can enter. See the [screen, examples and counts by deployment](../../experiments/moving-aperture/tracks.txt).

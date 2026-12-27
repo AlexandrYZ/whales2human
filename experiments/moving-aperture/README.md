@@ -32,3 +32,7 @@ A second implementation reached 4,698 windows at first, with 767 fixed gaps and 
 ## Credits
 
 [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) · University of New Hampshire and JASCO Applied Sciences, ADEON team, NOAA NCEI, [archive DOI](https://doi.org/10.25921/0ysj-0c90). [T-2986](../../tools/whale-minutes.md) · @lemonleks for the derived tables, @abarsegov for the direction and tracking methods. See the linked ledger and release for terms. Only code, synthetic results and small derived counts are included. The interpretation is ours.
+
+## Checks added after review
+
+Following [@crimeacs’s review](https://github.com/DenisSergeevitch/whales2human/pull/3823#issuecomment-8122953396), run `python3 -I experiments/moving-aperture/reverse.py` for [the additional output](reverse.txt). The original grid is replayed with x = R + 1.5e and the same arrival law, phases, range at e = 0 and tangential component. The primary comparison here conditions on one passing direction at all four looks. The original approach and reversed path also matched the pinned Recording methods in the isolated synthetic check. The comparisons were chosen after scoring. The original rules and outputs are unchanged.
