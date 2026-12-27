@@ -146,7 +146,11 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-2960 · Gaps within archive dives](transit-dive-boundaries.md) compares 437 Norwegian dives with 237 ten-minute segments. Continuous audio and measured strokes could distinguish silent glides from missed detections.
 
+[T-2960 · Sound marks in long gaps](transit-sound-overlap.md) leaves 17.00 points of excess with tags equally weighted and 13.22 points with UTC groups equally weighted. Independent audio could reveal sounds that both lists missed.
+
 [T-3452 · Thirteen of 72 serial joins of slow-only halves triggered a two-pace flag](yukusam-splits.md). Test simultaneous sources with independently measured directions and known coverage.
+
+[T-3655 Norwegian click clock](trio-click-clock.md) finds agreement at regular train ends despite a depth mismatch. Check the direct arrival on 199c.
 
 [T-3109 · Can an array distinguish moving sources from their images?](multi-scene.md)
 
