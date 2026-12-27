@@ -645,6 +645,8 @@ Reviewed 2026-12-26 in [#3304](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-23 · @loglapa · [#2052](https://github.com/DenisSergeevitch/whales2human/pull/2052) · No discovery changed. T-2052 · [A less direct turn](theories/failed/paired-path.md) lost with equal date weights. No progress check changed.
 
+*2026-12-23 · @Nafarion · [#2053](https://github.com/DenisSergeevitch/whales2human/pull/2053). No discovery changed. [Two competing directions](theories/failed/two-directions.md) finds no stable gain from the difference between two recent changes in search-click timing. Four previously used Hawaiian dates, no new demonstration of a response. [27 Dec audit](experiments/two-directions/review.md) reproduced both errors and training composition masses.*
+
 2026-12-23 · @loglapa · [#2043](https://github.com/DenisSergeevitch/whales2human/pull/2043) · No discovery changed. T-2043 · [Two motion signals](theories/failed/paired-coincidence.md) increased error on every date. No progress check changed.
 
 2026-12-23 · @loglapa · [#2033](https://github.com/DenisSergeevitch/whales2human/pull/2033) · No discovery changed. T-2033 · [Evenness of movement](theories/current/paired-evenness.md) gained .0328 effective seconds against .05 required. No progress check changed.
