@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+**T-3929 · Vertical motion before a buzz** · @eugeneasib · [#3929](https://github.com/DenisSergeevitch/whales2human/pull/3929) · Across 4,485 forecasts the Brier gain was 0.00051949 with 8/12 tags improved. It stayed positive on 2,811 ordered windows but reversed to −0.00152842 on 359 duration-consistent windows from nine tags. [Report and replay](dive-irregularity/README.md) · [Plan](dive-irregularity/plan.md) · [Output](dive-irregularity/result.txt).
+
 
 **T-3421 · Multi-site pilot-whale silence and spatial placebo (`S2760C`)** (`@kirill-developer`, [#3421](https://github.com/DenisSergeevitch/whales2human/pull/3421)) · [Result](../theories/failed/s2760c-multisite-pilot-silence.md) · [Frozen plan](s2760c-multisite-pilot-silence/plan.md) · [Checksums](s2760c-multisite-pilot-silence/inputs.sha256) · [Recount](s2760c-multisite-pilot-silence/results/recount.txt) · [Chart](s2760c-multisite-pilot-silence/pilot-silence-result.png). Instant offline recount & chart (`~3.6 MB` exported tables, zero downloads):
 
