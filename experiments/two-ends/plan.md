@@ -61,3 +61,9 @@ Without a vote: the published rule, the 518 pairs within reach, the simple bound
 - **Stands:** likeness above 0 with the lower end of its interval, days drawn anew, for all days and without 10 and 11 September 2018. Otherwise **not decided**, and the page says that a returning whale is not ruled out for that measure.
 - Shown beside it: whole days turned round at random, the first two rules, season by season, and forecasts.
 - For the pace a returning whale is the strongest rival, because a whale keeps its own pace. For the course as well.
+
+## Outcome of the third score, 08:10 UTC, and what came after
+
+**Both stand by the rule above** ([output](more-score.txt)): pace +0.21 (0.11 to 0.34), course +0.49 (0.39 to 0.59), without the two heavy days +0.21 (0.11 to 0.37) and +0.51 (0.40 to 0.63).
+
+**Then a harder rule, 08:23 UTC, without a vote.** The 1% was measured on tracks that did not break. [`broken.py`](broken.py) finds 3% for tracks that did, and tells whales apart by the bearing, which a wrong distance cannot fool. Depth +0.41 (0.33 to 0.51), course +0.22 (0.00 to 0.34), pace +0.14 (-0.01 to 0.28) ([output](broken.txt)). **So the page calls only the depth firm.** The votes above stand as they fell.

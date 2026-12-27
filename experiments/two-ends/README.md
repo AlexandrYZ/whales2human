@@ -1,8 +1,12 @@
-# [NEW] · Are they surely two whales? The rule of T-2097 was wrong, the likeness stays
+# [NEW] · Are they surely two whales? The rule of T-2097 was wrong. Depth stands, course and pace are less sure
 
 [NEW] · owner @abarsegov, with a Claude Code agent. 27 December 2026. [Plan in three steps](plan.md), each public before its score. **A second look at recordings used before, so exploratory.**
 
-**Whales that are surely two, heard up to 25 minutes apart, hunt alike in depth, click pace and course.** We had said so before, with a rule that could take one whale for two. @weals-theater [showed that](https://github.com/DenisSergeevitch/whales2human/pull/3784). With a rule that we tested on single whales first, the likeness is still there. For longer waits hardly any pair is left, so there we cannot tell.
+**Two different whales heard up to 12 minutes apart hunt at a like depth. That is firm.** We had said so before for depth, course and click pace, with a rule that could take one whale for two. @weals-theater [showed that](https://github.com/DenisSergeevitch/whales2human/pull/3784).
+
+- **By our new rule,** tested on single whales first and planned before its scores, all three likenesses stay, up to 25 minutes apart.
+- **By a still harder one,** made afterwards, which a wrong distance cannot fool, only the depth is sure. Course and pace come out smaller and touch zero.
+- For longer waits hardly any pair is left, so there we cannot tell.
 
 This is no sign that whales listen to each other. Food, water or company that all whales of a place share would do the same.
 
@@ -37,7 +41,18 @@ Depth had its own planned vote on the test seasons alone, and it stands: +0.26 (
 
 ## Tried to break it
 
-- **Whales that come back and still pass.** The rule errs in 1%. If every pair that fails it were one whale, 283 of the 3,739 depth pairs would be one whale too, 125 of 1,624 for pace and 105 of 1,391 for course. Without that many pairs nearest to the limit +0.30, +0.19 and +0.48 are left, all intervals above 0. If instead they were exactly the pairs that speak loudest, only the course would stay above 0, +0.18 (0.03 to 0.32) ([output](leak.txt)). Nothing suggests that they are.
+- **A rule that a wrong distance cannot fool** ([`broken.py`](broken.py), [output](broken.txt)). Our bearings are good even where distances jump. So we asked only for the way across the line of sight, with every distance taken 30% too long:
+
+  | Surely two by the bearing | Likeness | Later whales, days | Days turned round at random as high |
+  | --- | ---: | ---: | ---: |
+  | **Depth** | **+0.41** (0.33 to 0.51) | 608 on 62 | none of 20,000 |
+  | Course | +0.22 (0.00 to 0.34) | 218 on 31 | 5.1% |
+  | Click pace | +0.14 (-0.01 to 0.28) | 270 on 32 | 4.1% |
+
+  Nearly all these pairs are 12 minutes apart or less. Depth holds at 1 to 5 minutes (+0.41) and at 5 to 12 (+0.46, 0.25 to 0.54). **Why are course and pace smaller?** Compared at the same waits, distances and angles, pairs that only the first rule calls two are more alike in pace than those that both do, by 0.25 (0.08 to 0.52). For course it is 0.13 (-0.08 to 0.52), for depth -0.04 (-0.21 to 0.12) ([output](angles.txt)). So whales that came back may be part of the likeness in pace. We cannot exclude it for the course.
+- **Tracks that broke.** In 373 places a track ends and another begins within a minute, at the same bearing. Mostly that is one whale. The rule calls 3% of them two, so 1% is too kind for such tracks.
+
+- **Whales that come back and still pass.** If every pair that fails the rule were one whale, 1% of errors would let 283 of the 3,739 depth pairs pass wrongly, 125 of 1,624 for pace and 105 of 1,391 for course. 3% would let 866, 382 and 322 pass. Without that many pairs nearest to the limit all three stay above 0, with 3% at +0.32, +0.19 and +0.47. If instead they were exactly the pairs that speak loudest, nothing would be left of any of the three ([output](leak.txt)). That is the worst case and not a likely one.
 - **Near whales only.** Closer than 2 km the rule never erred. There the depth gives +0.43 (0.26 to 0.65), 139 pairs on 21 days.
 - **Single days.** Without any one day the depth stays between +0.23 and +0.35 in the test seasons. With whole runs of days turned round at random it comes as high in 1.1% there, and in none of 100,000 in the other two seasons ([a second program](recount.py) that shares no line with the first, [output](recount.txt)).
 
@@ -48,9 +63,12 @@ Depth had its own planned vote on the test seasons alone, and it stands: +0.26 (
 
 ## Limits
 
-- The 1% was set on the same recordings, on tracks our program had followed without a break. Where distances jump a track may break, and such pieces are not in that check.
+- The 1% was set on the same recordings, on tracks our program had followed without a break. For broken ones it is up to 3%.
+- The rule by the bearing was made after all scores had been seen. It has no vote, and we still let it weaken what we say.
 - The test seasons are worth 3.2 equal days for depth, because two days hold most of the whales. The planned test could find a likeness of 0.62 in 32% of draws, one of 0.35 in 6%, and none where there is none ([output](sure-power.txt)).
 - Nearly all of it is Blake Escarpment.
+
+**Next:** the same rule and a [plan written blind](https://github.com/abarsegov/whales2human/blob/claude/pacific-boxes/experiments/pacific-boxes/plan.md) for four arrays off Canada that nobody here has listened to. [How many days it takes](needed.txt).
 
 **What would refute it:** a new season at any array of this kind where whales that are surely two by this rule are no more alike than whales of other days.
 
