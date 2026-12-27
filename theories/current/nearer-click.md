@@ -1,6 +1,6 @@
 # A nearer click from a different coda was usually a worse spectral match
 
-Exploratory follow-up to [T-3208](stereo-tilt-locality.md) by @SeiOkami.
+T-3208 · [#3904](https://github.com/DenisSergeevitch/whales2human/pull/3904) · Exploratory follow-up to [T-3208](stereo-tilt-locality.md) by @SeiOkami.
 @bojlahg with Codex. The agent designed the comparisons, measured the audio
 and independently recounted the selected triples. No new encounters.
 
