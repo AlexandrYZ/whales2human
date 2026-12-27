@@ -1,15 +1,15 @@
 269 pages listed: 261 by opening, 8 by links an anchor page
 marked: 52 yes, 162 partly, 55 no; marked yes or partly, to be read in full: 214
-update: 124 more pages listed: 110 by opening, 14 by links an anchor page; each read in full by one of readers 6, 7, 8, 9
+update: 124 more pages listed: 110 by opening, 14 by links an anchor page; readers: 6, 7, 8, 9
 update marked: 32 yes, 67 partly, 25 no; marked yes or partly: 99
 together 393 pages in the table, marked: 84 yes, 229 partly, 80 no; marked yes or partly: 313
 kinds among those marked yes or partly: {'null': 237, 'power': 196, 'selection': 167, 'unit': 135, 'range': 76, 'other': 30}
 folders among those marked yes or partly: {'failed': 166, 'current': 139, 'discoveries': 7, 'tools': 1}
 the rule lists 390 pages now: 367 by opening, 23 by links an anchor page
 listed now but not in the table: none
-in the table but no longer listed, since their opening changed: ['theories/current/companion-stop.md', 'theories/current/joint-switch.md', 'theories/failed/memory-or-dive.md']
+in the table but not listed now: ['theories/current/companion-stop.md', 'theories/current/joint-switch.md', 'theories/failed/memory-or-dive.md']
 pages of the table linked on the guide: 72, marked yes or partly but not on it: 241
-study pages linked on the guide but not in the table: ['discoveries/six-in-mixtures.md', 'theories/current/alike-control.md', 'theories/current/coherent-floor-delay.md', 'theories/current/date-weights.md', 'theories/current/human-control.md', 'theories/current/injected-response.md', 'theories/current/went-quiet.md', 'theories/failed/opener-stability.md', 'theories/failed/pace-coverage.md', 'tools/guide-numbers.md']
+study pages linked on the guide but not in the table: ['discoveries/six-in-mixtures.md', 'theories/current/alike-control.md', 'theories/current/coherent-floor-delay.md', 'theories/current/date-weights.md', 'theories/current/human-control.md', 'theories/current/injected-response.md', 'theories/current/own-tag-reply.md', 'theories/current/went-quiet.md', 'theories/failed/opener-stability.md', 'theories/failed/pace-coverage.md', 'tools/guide-numbers.md']
 linked on the guide but marked no: none
 marked on_the_guide in the table but not linked: none
 linked on the guide but not marked on_the_guide in the table: none
