@@ -61981,3 +61981,20 @@ python3 -I $E/posthoc_catalogue.py --raw RAW --records $D/datacite-residual/reco
 
 Expect 657 records, 144 already seen, 513 residual, 111 candidates and 37 strict candidates (on 2026-12-26). For Eistla's own calls to Balder, expect a best match of 4 against a null 99th percentile of 9, and `codetection_shown: false` for every pair. The hand screen of the 37 records is a manual step, recorded in [hand-screen.tsv](datacite_residual/hand-screen.tsv). From the post hoc scripts expect 476 records not screened (402 and 74), 72 of the 144 already-seen records named only in saved replies that are not public (57 of them in no file of the four branches either, and a residual of 585 with the repository alone), 20 records added by plural phrases, recall `5 of 5` and, for Thora's depth, 60,516 disagreements that all go when negative depths are set to 0. `summary.json` still says `missing` for Zenodo 7991775, because the frozen script looks for a DOI that DataCite does not have.
 
+## Two codas at once on two tags
+
+[T-3479 · overlap-two-tags](../theories/current/overlap-two-tags.md) · [Plan](hear-overlap-crossview/plan.md). Python 3.13, NumPy, pandas. Save [S19A](../SOURCES.md#s19a-retagged-deployment) as `$D/S19A.csv` outside this checkout. The program checks its SHA-256 (`17b37605…9856`). No manual step.
+
+```sh
+python3 -I experiments/hear-overlap-crossview/run.py "$D/S19A.csv" --out experiments/hear-overlap-crossview/out
+python3 -I experiments/hear-overlap-crossview/check.py "$D/S19A.csv" experiments/hear-overlap-crossview/out/results.txt --out experiments/hear-overlap-crossview/out
+python3 -I experiments/hear-overlap-crossview/posthoc.py "$D/S19A.csv" --out experiments/hear-overlap-crossview/out
+python3 -I experiments/hear-overlap-crossview/shared.py "$D/S19A.csv" experiments/hear-overlap-crossview/out/split_rows.tsv --out experiments/hear-overlap-crossview/out
+python3 -I experiments/hear-overlap-crossview/run.py "$D/S19A.csv" --dup-fix --out experiments/hear-overlap-crossview/out/dupfix
+python3 -I experiments/hear-overlap-crossview/reviewfix.py "$D/S19A.csv" --out experiments/hear-overlap-crossview/out
+python3 -I experiments/hear-overlap-crossview/rejudge.py "$D/S19A.csv" --out experiments/hear-overlap-crossview/out
+python3 -I experiments/hear-overlap-crossview/recheck.py "$D/S19A.csv" experiments/hear-overlap-crossview/out/rejudge.txt --out experiments/hear-overlap-crossview/out
+```
+
+Expect `held all n 260 tracker 232 gap 217`, `held overlapping n 13 tracker 2` and `VERDICT UNINFORMATIVE`, then `agreement with results.txt: PASS`. The commands after `check.py` are post hoc checks. The dup-fix run gives `held overlapping n 15 tracker 3` and the same verdict. `rejudge.py` gives `held rejudged | 28/81 0.346 | 31/248 0.125 | 0.2207 [0.1212, 0.3092] 10 5`, and `recheck.py`, which does not use `run.py` or `rejudge.py`, ends with `agreement with rejudge.txt: PASS`. `reviewfix.txt` keeps the withdrawn reading (`held overlapping 64 16 0.250` under R5) and gives `13 form 7 distinct moments`. The whole list takes under a minute. `run.py` also writes `clusters.tsv` into the output folder. It repeats S19A start times, and the dataset terms are unclear, so it is not committed (`.gitignore`) and no other program reads it.
+
