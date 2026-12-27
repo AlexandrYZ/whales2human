@@ -64200,3 +64200,6 @@ diff -ru results "$D/out"
 Expect six tests and no differences. Even granting all 14 possible
 extra matches, the best lower bound on the 386 issues was −0.419.
 
+## T-3671 Minke whales and the arrival of a neighbour's call
+
+T-3671 · [#3671](https://github.com/DenisSergeevitch/whales2human/pull/3671) · [Plans](minke-arrival/plan.md) · [Replay](minke-arrival/README.md) · [Result](../theories/current/minke-arrival.md). Set `BOINGS` to the table of T-2687 and run `python3 -I score.py main` in `experiments/minke-arrival`. Expect `all 349447 cases, seen/due 0.835`.
