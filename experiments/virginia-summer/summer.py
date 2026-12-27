@@ -93,7 +93,8 @@ def double_pulses(y, e, back):
 
 @njit(cache=True)
 def rows(t, low, high, even):
-    """The longest row of pulses with alike steps: its clicks, the last one and the step there. One pulse at a time may be missing, never two steps in a row"""
+    """The longest row by our first program, now used only by the forecast (../virginia-warmth/forecast-plan.md, measure, point 7). It does not remember
+    whether a distance was taken as one step or as two, and it takes the 12% from the later step. The plan of this folder asks for more, see row_by_plan"""
     n = len(t); length = np.zeros((n, n), np.int16); best, end, step = 0, -1, 0.0
     for j in range(n):
         for i in range(j - 1, -1, -1):
@@ -114,8 +115,31 @@ def rows(t, low, high, even):
     return best, end, step
 
 
+@njit(cache=True)
+def row_by_plan(t, low, high, even):
+    """The longest row of pulses, each step within `even` of the one before: its clicks, the last one and the step there. length[i, j, m] is the longest row that ends
+    with the pulses i and j and m steps between them, so a distance keeps its meaning. One pulse may be missing between two others (m = 2), but not twice running"""
+    n = len(t); length = np.zeros((n, n, 3), np.int16); best, end, step = 0, -1, 0.0
+    for j in range(n):
+        for i in range(j - 1, -1, -1):
+            d = t[j] - t[i]
+            if d > 2 * high: break
+            for m in (1, 2):
+                s = d / m
+                if s < low or s > high: continue
+                b = 2
+                for h in range(i - 1, -1, -1):
+                    g = t[i] - t[h]
+                    if g > 2 * high: break
+                    for k in (1, 2):
+                        if length[h, i, k] and not (m == 2 and k == 2) and abs(s - g / k) <= even * g / k and length[h, i, k] + 1 > b: b = length[h, i, k] + 1
+                length[i, j, m] = b
+                if b > best: best, end, step = b, j, s
+    return best, end, step
+
+
 def listen(x, rate):
-    y, e, back = heard(x, rate); d, loud = double_pulses(y, e, back); n, _, step = rows(d[:, 0], *STEP, EVEN) if len(d) > 1 else (0, 0, 0.0)
+    y, e, back = heard(x, rate); d, loud = double_pulses(y, e, back); n, _, step = row_by_plan(d[:, 0], *STEP, EVEN) if len(d) > 1 else (0, 0, 0.0)
     return dict(background=20 * np.log10(np.median(back)), pulses=loud, double=len(d), row=n, interval=step, gap=float(np.median(d[:, 1])) if len(d) else 0.0)
 
 
@@ -166,10 +190,10 @@ def caller(rng, n, clicks, loud, e, back):
 
 
 def planted_piece(x, rate, seed):
-    y, e, back = heard(x, rate); rng = np.random.default_rng(seed); out = {(0, 0): rows(double_pulses(y, e, back)[0][:, 0], *STEP, EVEN)[0] >= ROW}
+    y, e, back = heard(x, rate); rng = np.random.default_rng(seed); out = {(0, 0): row_by_plan(double_pulses(y, e, back)[0][:, 0], *STEP, EVEN)[0] >= ROW}
     for clicks in (24, 60):
         for loud in (12, 15, 18, 21, 24):
-            z = y + caller(rng, len(y), clicks, loud, e, back); f = np.convolve(abs(hilbert(z)), np.ones(12) / 12, "same"); d = double_pulses(z, f, back)[0]; out[clicks, loud] = len(d) > 1 and rows(d[:, 0], *STEP, EVEN)[0] >= ROW
+            z = y + caller(rng, len(y), clicks, loud, e, back); f = np.convolve(abs(hilbert(z)), np.ones(12) / 12, "same"); d = double_pulses(z, f, back)[0]; out[clicks, loud] = len(d) > 1 and row_by_plan(d[:, 0], *STEP, EVEN)[0] >= ROW
     return out
 
 

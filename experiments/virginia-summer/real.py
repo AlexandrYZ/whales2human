@@ -57,7 +57,7 @@ def plant_one(job):
             if i + ON < len(y): add[i - BEFORE:i + ON] += w[rng.integers(len(w))] * back[i] * 10 ** ((loud + rng.normal(0, 2)) / 20)
             at += 1.75 * (1 + rng.normal(0, 0.04))
         s = y + add; from scipy.signal import hilbert
-        d = summer.double_pulses(s, np.convolve(abs(hilbert(s)), np.ones(12) / 12, "same"), back)[0]; got.append(len(d) > 1 and summer.rows(d[:, 0], *STEP, EVEN)[0] >= ROW)
+        d = summer.double_pulses(s, np.convolve(abs(hilbert(s)), np.ones(12) / 12, "same"), back)[0]; got.append(len(d) > 1 and summer.row_by_plan(d[:, 0], *STEP, EVEN)[0] >= ROW)
     return got
 
 
@@ -71,7 +71,7 @@ def plant(pieces, out):
 
 def shift_one(job):
     path, seed = job; x, rate, _ = summer.first_piece(path); t = summer.double_pulses(*summer.heard(x, rate))[0][:, 0]; rng = np.random.default_rng(seed)
-    return len(t), np.mean([summer.rows(np.sort(np.clip(t + rng.uniform(-2, 2, len(t)), 0, summer.PIECE)), *STEP, EVEN)[0] >= ROW for _ in range(20)])
+    return len(t), np.mean([summer.row_by_plan(np.sort(np.clip(t + rng.uniform(-2, 2, len(t)), 0, summer.PIECE)), *STEP, EVEN)[0] >= ROW for _ in range(20)])
 
 
 def shift(which, pieces, out):

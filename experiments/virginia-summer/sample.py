@@ -49,7 +49,8 @@ def heads():
 
 def sound():
     listed = {(r["set"], r["recorder"], r["recording"]): r for r in csv.DictReader(gzip.open(HERE / "recordings.csv.gz", "rt"))}
-    ours = [r for s in ("night", "day", "june", "gate") for r in csv.DictReader(open(HERE / f"results/{s}.csv"))]; rng = random.Random(SEED)
+    read = lambda folder: {(r["set"], r["recorder"], r["recording"]): r for s in ("night", "day", "june", "gate") for r in csv.DictReader(open(HERE / f"results/{folder}{s}.csv"))}
+    now, first = read(""), read("either-step/"); ours = list(first.values()); rng = random.Random(SEED)     # drawn by the first count, so that the sample stays the same
     night = [r for r in ours if r["set"] == "night" and r["recorder"] == "VAC2018-506"]; row = lambda r: float(r["row"]) >= summer.ROW
     pick = lambda why, rows, n: [(why, r) for r in sorted(rng.sample(rows, n), key=lambda r: r["recording"])]
     todo = pick("night, with a row", [r for r in night if row(r)], 6) + pick("night, without", [r for r in night if not row(r)], 6)
@@ -57,7 +58,7 @@ def sound():
     todo += [("around the lifting", r) for r in sorted((r for r in ours if r["recorder"] == "VAC2019-510" and "20200630T00" <= r["recording"] < "20200702T03"), key=lambda r: r["recording"])]
 
     def one(job):
-        why, r = job; f = listed[r["set"], r["recorder"], r["recording"]]; b = urllib.request.urlopen(summer.BUCKET + urllib.parse.quote(f["file"]), timeout=180).read()
+        why, r = job; k = r["set"], r["recorder"], r["recording"]; r, f = now[k], listed[k]; b = urllib.request.urlopen(summer.BUCKET + urllib.parse.quote(f["file"]), timeout=180).read()
         x, rate, _ = summer.first_piece(io.BytesIO(b)); m = summer.listen(x, rate); same = f"{m['background']:.4g}" == r["background"] and all(m[k] == int(r[k]) for k in ("pulses", "double", "row"))
         return r["recorder"], why, f["file"], len(b), hashlib.sha256(b).hexdigest(), f"{m['background']:.4g}", m["pulses"], m["double"], m["row"], "yes" if same and len(b) == int(f["bytes"]) else "no"
 
