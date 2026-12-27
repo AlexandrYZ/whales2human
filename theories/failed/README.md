@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-4086 · Mean listed click rate vs. active clicking duration per >120 s segment in S429C](s429c-segment-click-rate-vs-duration.md) | `P1` (`70` tags, `759` obs): `-0.0618` (`p = 0.1906`); guards `G1` `-0.1107` (`p = 0.0201`), `G2` `-0.0431` (`p = 0.3612`), `G3` `-0.0806` (`p = 0.0979`), `G4` `+0.0234` (`p = 0.8052`) (`NOT_SUPPORTED`). | Segmenting `clall.txt` by `> 120 s` gaps can split a single physical dive (`T-3524`), and `n_clicks / seg_dur` divides by `seg_dur`, which can induce a negative mechanical correlation if click counts are noisy. Next: Test click rate vs. total submerged dive duration using independent pressure-sensor dive boundaries and continuous raw-audio click detections. |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
 | [Training-date agreement](paired-transfer.md) | Agreement erased the prior ascent improvement. | Report when the model makes no correction. |
 | [One call at a time](call-influence.md) | No single deletion reversed the leading ascent gain. | Refit before concluding a forecast survives. |
