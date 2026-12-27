@@ -1,4 +1,6 @@
 # Reproduce the findings
+[Post-coda surface departures across two oceans](../theories/current/postcoda-departures.md) · [Replay](postcoda-departures/README.md) · [Frozen plan](postcoda-departures/plan.md) · [Score](postcoda-departures/score.txt) · [Recount](postcoda-departures/recount.txt). Offline replay (`python3 score.py --moments moments.csv --surface-key surface_key.csv --surface-words surface_words.txt --voice-pairs voice_pairs.csv`) reproduces `N = 16`, `2` vs `0.93` (`2.14x`, `p = 0.264`), `2` vs `1.57` (`p = 0.488`), blind-eye `3` vs `0` (`p = 0.251`), `UNDECIDED`.
+
 [T-2859 · Final caller merge](../theories/current/near-quiet-pruning.md#replay) · [Plan](recheck-near-quiet-caller-pruning/plan.md). Recount 11 dropped rows and zero restorable direction credits on the pinned Gulf archive.
 
 **Inputs.** [`tools/originals.py`](../tools/originals.md) fetches the original files that a study pins, for example `python3 tools/originals.py get "$D" experiments/duet` ([#3093](https://github.com/DenisSergeevitch/whales2human/pull/3093)).

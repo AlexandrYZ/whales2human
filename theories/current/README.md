@@ -18,6 +18,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[Post-coda surface departures across two oceans](postcoda-departures.md) · @rskvazh. Pre-registered 6–12 min surface-departure test across 22 continuous/near-continuous 200 kHz NOAA HARPs (`87,530` files indexed, `0` tile/cache errors) found `N = 16` verified whole encounters (`2` Atlantic, `14` Pacific; `12` strict zero-gap): `2` vs `0.93` all-moments (`2.14×`, `p = 0.264`), `2` vs `1.57` frozen surfacing-matched (`p = 0.488`, non-overlapping `1.91`, `p = 0.663`), blind-eye `3` vs `0` (`p = 0.251`), **undecided** (`N < 40`, Stage-B recount `19/19` parity). Needs new continuous 200 kHz shelf-break/Gulf HARP releases ([#1062](https://github.com/DenisSergeevitch/whales2human/issues/1062)).
+
 [T-3325 · Can any displacement fit all BLE contrasts?](ble-common-vector.md) · @eugeneasib · [#3325](https://github.com/DenisSergeevitch/whales2human/pull/3325). No single deletion works across 60 file pairs or nine dates. After removing the known pair, the 139 remaining contrasts still require 121.59 m more tolerance on each side. Inspect the three binding minutes with independent clocks and path assignments.
 
 [T-3318 · BLE recorder offsets from ship bearings](ble-ship-offsets.md) · @eugeneasib · [#3318](https://github.com/DenisSergeevitch/whales2human/pull/3318). At B the median gain was 0.174° against 0.25° required. Omitting a ship changed the estimated position by up to 47.4 m against a 25 m limit. Check both receivers against known tracks during the overlap with independent clock estimates.

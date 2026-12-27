@@ -207,14 +207,15 @@ def main():
             os_, es_, ps_, _ = _perm_within(sub, lambda r: r["leave_6_12"])
             print(f"   Leave-out site {s:18s}: N={len(sub):3d}, obs={os_:3.0f}, exp={es_:5.2f}, p={ps_:.4g}")
 
-    # 7. Secondary voice likeness
+    # 7. Secondary voice likeness (strictly paired on valid voice_likeness rows!)
     if args.voice_pairs and pathlib.Path(args.voice_pairs).exists():
         vrows = list(csv.DictReader(open(args.voice_pairs)))
+        paired = [(float(r["voice_likeness"]), float(r["bg_likeness"])) for r in vrows if r["voice_likeness"] != "" and r["bg_likeness"] != ""]
         lks = [float(r["voice_likeness"]) for r in vrows if r["voice_likeness"] != ""]
-        bgs = [float(r["bg_likeness"]) for r in vrows if r["bg_likeness"] != ""]
+        bgs = [bg for _, bg in paired]
         if lks:
-            print(f"\n7. Secondary caller-vs-departing-whale voice likeness (6-12 min, n={len(lks)}):")
-            print(f"   Median likeness={np.median(lks):.3f} (mean {np.mean(lks):.3f}) vs same-encounter background median={np.median(bgs) if bgs else np.nan:.3f}")
+            print(f"\n7. Secondary caller-vs-departing-whale voice likeness (6-12 min, n={len(lks)} of {len(vrows)} automated departures):")
+            print(f"   Median likeness={np.median(lks):.3f} (mean {np.mean(lks):.3f}) vs paired same-encounter background median={np.median(bgs) if bgs else np.nan:.3f} (n_bg={len(bgs)})")
 
 
 if __name__ == "__main__":
