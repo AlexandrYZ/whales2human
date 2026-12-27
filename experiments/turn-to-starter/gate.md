@@ -121,3 +121,7 @@ The share that is the same whale is (score − moved) / (cut − moved), with in
 - **Not excluded:** a faint train of another whale that ends, while the beginner itself is faint for the last seconds only.
 
 **The rule of use** is an easy one to pass: drawn from the odd weeks at random, such a sample passes in 98 or 99 of 100 tries. The page will say so.
+
+**Added after 48109be531 was public and before any of these programs ran on the even weeks.** The case called "not excluded" above can be looked at. [`inside.py`](inside.py) links the faint train of the 50 s that the gate searches
+and that of the last 10 s apart, and asks by the same score whether the second goes on in the rhythm of the first. The loud train cut 40 s after the beginning is the same whale. On the odd weeks 138 can be read, and the share is
+96% (73 to 122) ([output](results/odd/inside.txt)). In 63 more the last 10 s hold fewer than 7 clicks, and in 33 the parts lie more than 4 steps apart. **On the even weeks I expect 70% or more, and the lower end above 50%.**
