@@ -1,6 +1,6 @@
 # Attack 3 on `theories/current/chance-summary.md`, the update of 27 December 2026
 
-*A record of the second reading of the update for [T-2805](../../theories/current/chance-summary.md), written by an agent (Claude Fable 5.2) on 27 December 2026 and kept as it was. Line numbers and quoted phrases are those of the draft that was read: the working copy on the branch of the update, after its merge of `main` at `b33d2fa30`, with changes in the page, `pages.csv`, `count.txt` and `lookup.txt` that were not yet committed. The agent had no notes of the readers or of the writer.*
+*A record of the second reading of the update for [T-2805](../../theories/current/chance-summary.md), written by an agent (Claude Fable 5.2) on 27 December 2026 and kept as it was. Line numbers and quoted phrases are those of the draft that was read: the working copy on the branch of the update, after its merge of `main` at `b33d2fa30`, with changes in the page, `pages.csv`, `count.txt` and `lookup.txt` that were not yet committed. The agent had no notes of the readers or of the writer. When the report was put in this folder, nine links inside quoted and suggested phrases were rewritten to lead from here and not from the page. No other character was changed.*
 
 Method: the whole page was read first, then the diff against `main`. For every added or rewritten sentence each linked file was opened and read from the first line to the last: `more-than-luck.md`, `dive-trend.md`, `dive-memory.md`, `companion-stop.md`, `experiments/companion-stop/review.md`, `coherent-floor-delay.md`, `floor-holding.md`, `grunt-yardstick.md`, `bryde-wait.md`, `arrival-budget.md`, `paired-travel.md`, `experiments/interval-width/README.md`, `shared-pace.md`, `wearer-heard-type.md`, `one-scale.md`, `reply-power.md`, `went-quiet.md`, `planted-answer.md`, `which-no.md`, `nobody-came.md`, `six-in-mixtures.md`, `tools/guide-numbers.md`, and `plan.md`, `count.py`, `count.txt`, `select.py`, `lookup.txt` and `pages.csv` of `experiments/chance-summary/`. Where a page sends the reader to a file for the number, that file was opened too: `experiments/hunt-design/README.md` and `experiments/hunt-reference/README.md` (both in full), and the lines that hold the number in `dive-trend/calibration.txt`, `dive-trend/plan.md`, `grunt-yardstick/review_trap.txt`, `interval-width/fresh.txt`, `more-than-luck/output.txt`, `arrival-budget/result.txt`, `one-scale/without_420.txt`, `bryde-wait/after.txt` and `six-in-mixtures/README.md`. `select.py`, `count.py` and `tools/check_guide_numbers.py` were rerun read-only. Earlier versions of pages were read with `git show` and `git log`. To test one sentence, the files of `main` at `b33d2fa30` were written to a folder outside the repository and the lookup was run there on the page as it stood before the update. Nothing in the repository was changed by this reading. While it ran, the writer changed the entry of this study in `experiments/README.md`. That entry is not part of the diff and was not attacked.
 
@@ -95,9 +95,9 @@ The page does not say "only". `wearer-heard-type.md`, "When the decision lasts",
 
 0.288% and 26.804% are copied rightly, and "Say in the plan which decisions can be shared" is the page's own advice. Two things to add: the 0.288% is by the planned shuffle, and by the second one of #2709 "the exact independent result is 5.076%, just over the line". And the section is by @weals-theater (#2875), not by the owner of T-1443. The row on line 92 ("its page now says for which decisions") is right.
 
-Suggested: "A direct limit, made later, supports the sentence if the whale decides afresh at each call or once for each short run of calls: at a copy rate of 30% the chance of so little excess as observed is 0.288%, and 0.878% and 1.309% for runs. With one decision for each tag it is 26.804%, and 30% is not excluded ([T-1443, a section by @weals-theater](../failed/wearer-heard-type.md#when-the-decision-lasts))."
+Suggested: "A direct limit, made later, supports the sentence if the whale decides afresh at each call or once for each short run of calls: at a copy rate of 30% the chance of so little excess as observed is 0.288%, and 0.878% and 1.309% for runs. With one decision for each tag it is 26.804%, and 30% is not excluded ([T-1443, a section by @weals-theater](../../theories/failed/wearer-heard-type.md#when-the-decision-lasts))."
 
-### 8. OVERSTATED · line 16 · "The page calls the damage small ([T-1376](dive-memory.md)). Where depths drift through the record it is not small"
+### 8. OVERSTATED · line 16 · "The page calls the damage small ([T-1376](../../theories/current/dive-memory.md)). Where depths drift through the record it is not small"
 
 "It" is the damage of T-1376. That damage is a rate of false links between two whales: `dive-memory.md`, "It makes false links a little more common. We paired whales tagged on different dates, which never heard each other, ten pairs to a made-up study", and the table "Share of 4,000 studies that find a link at p ≤ .05".
 
@@ -109,7 +109,7 @@ The numbers 484 and 2 are right.
 
 T-1376 itself names the case that would fit this place: "[#1369] found that a shared drift in depth passes a companion test in 67% of its trials. That is the larger danger". That page was not opened here.
 
-Suggested: "A free shuffle also cannot tell a slow drift from a memory of the last dive. In 500 simulated panels with a trend through the record, of a strength the author chose, and nothing passed from one dive to the next, it rejected in 484. Orders that keep the slope did so in 2 ([T-2855](dive-trend.md))."
+Suggested: "A free shuffle also cannot tell a slow drift from a memory of the last dive. In 500 simulated panels with a trend through the record, of a strength the author chose, and nothing passed from one dive to the next, it rejected in 484. Orders that keep the slope did so in 2 ([T-2855](../../theories/current/dive-trend.md))."
 
 ### 9. OK-BUT · line 16 · "That test still fired in 500 and 334 of 500 panels with a bend or a step and no link."
 
@@ -131,7 +131,7 @@ The sentence the cell copies is under "What follows for sperm whales": "the seco
 
 Suggested: "Ask first whether a call or an outcome can be lost because of the cue. The seconds before the sound arrives do not settle it: a loss after the other whale's call empties the same seconds as a wait. The page asks for the sound itself, or another place with another finder."
 
-### 11. OK-BUT · line 30 · "In a simulated design with equal dive chances [...] 1,145 of 4,096 panels of 512 simulated days, against 89 with even loss. The loss rates are assumptions ([T-3695](arrival-budget.md))."
+### 11. OK-BUT · line 30 · "In a simulated design with equal dive chances [...] 1,145 of 4,096 panels of 512 simulated days, against 89 with even loss. The loss rates are assumptions ([T-3695](../../theories/current/arrival-budget.md))."
 
 All numbers stand: "The selective null loses 60% of departures on the call side and 25% on the quiet side, with identical underlying dive probabilities", and the row "Original clock, one channel | 1,927 | 89 | 1,145". "These losses and the 10% wrong-caller rate are stress assumptions."
 
@@ -140,9 +140,9 @@ Caveats:
 - "even loss" is not no loss: "The base case loses 25% of departures and 5% of stays in either arm."
 - 1,145 is the lowest of six designs. The others give 1,439 to 2,251. And more days make it worse: "At 2,048 days both upgrades detected half risk about 93% of the time but also passed about 71% of selective nulls."
 - The row now holds two cases for one point. The Bryde's whales are the clear one: a planned rule, 2.5% before and 50 of 50 after. T-3695 is a simulation with assumed rates. If one must go, it is this one. If it stays, one clause would do.
-- A measured case of the same loss stands on a page the guide already links. `boing-answer.md`, added 25 December: "In a list of Bryde's whale calls from the Panama Basin, made by another team with another finder, one call was usually missing when two whales called within 15 s of each other ([T-2785](panama-quiet.md))." That page was not opened here.
+- A measured case of the same loss stands on a page the guide already links. `boing-answer.md`, added 25 December: "In a list of Bryde's whale calls from the Panama Basin, made by another team with another finder, one call was usually missing when two whales called within 15 s of each other ([T-2785](../../theories/current/panama-quiet.md))." That page was not opened here.
 
-Suggested: "A simulated design shows the same for outcomes: with follow-up lost for 60% of departures after a call and 25% after quiet, both assumed, a paired rule passed in 1,145 of 4,096 panels with no effect, against 89 with the same loss on both sides ([T-3695](arrival-budget.md))."
+Suggested: "A simulated design shows the same for outcomes: with follow-up lost for 60% of departures after a call and 25% after quiet, both assumed, a paired rule passed in 1,145 of 4,096 panels with no effect, against 89 with the same loss on both sides ([T-3695](../../theories/current/arrival-budget.md))."
 
 ### 12. OVERSTATED · line 80 · "No program leaned towards a loss."
 
@@ -154,14 +154,14 @@ One program is not cleared either way: "For the boats (T-2757) 'clean' clears no
 
 Suggested: "The means lay between 1.7% too few whales and 3.2% too many, so no program made a sizeable loss by itself. One said 'more whales' in 8.3% of tables, probably through the way its gales were moved, and the planned verdict is 'mixed'. For one program 'clean' clears nothing, and three of the seven were not yet confirmed by a second count."
 
-### 13. UNCLEAR · line 80 · "[a second bench](../failed/nobody-came.md)"
+### 13. UNCLEAR · line 80 · "[a second bench](../../theories/failed/nobody-came.md)"
 
 Two things.
 
 - No ID and no owner. Every other study on the page is cited by its number. This one is T-2798 by @NikitaZhidkov, and the page gives the idea of a common bench to T-1674: "The idea of a common bench is that of [T-1674](../../tools/null-bench.md) by @yesetsissenov."
 - The passage stands in a list of things to do before a score, and gives the reader nothing to do. It reports a result with three reservations. What the page offers for this place is its lesson: "moved arrivals must meet *exactly* the condition of the comparison times, and there must be few enough of them that the comparison times stay as they were", and the four steps under "For the next test of this kind". The page also shows that such a bench can lean by itself: with 588 real gales, "we added about 550 moved ones", and "the gale program leans by a point or two either way, depending on how the gales are moved."
 
-Suggested: "For seven tests of whales heard less after something comes, a second bench moved the arrivals to dates when nobody came ([T-2798](../failed/nobody-came.md)). No program made a sizeable loss by itself. The bench leaned a little for one program: moved events must meet exactly the condition of the comparison times, and be few enough to leave those times as they were."
+Suggested: "For seven tests of whales heard less after something comes, a second bench moved the arrivals to dates when nobody came ([T-2798](../../theories/failed/nobody-came.md)). No program made a sizeable loss by itself. The bench leaned a little for one program: moved events must meet exactly the condition of the comparison times, and be few enough to leave those times as they were."
 
 ### 14. OK-BUT · line 7 · "A count over the journal found 12 of 69 planned listener tests with p within the limit of their plan, where luck gives 2.6. Only 5 of the 12 met their whole rule, and none of the 12 pages concludes that a whale reacted."
 
@@ -220,7 +220,7 @@ Every number stands on `went-quiet.md`, and "one case, chosen because the loss w
 - "The whale side, with the 90% and the four answers, no person has checked yet."
 - The cell now holds three cases and eight sentences, five of them on this one. The second fault ("complete silence never counts") is the new point here. The count of bursts could go.
 
-Suggested: "On a sea-floor recorder, four recorder rules, two of them from open pull requests, answered 'undecided' on a known loss: 90% of the usual sperm whale time missing during eight days of naval sonar. With silence planted after every one of 88 bursts, three of them printed a loss in none of the tries: they compare with the time before, and that is empty when no whale clicks afterwards. A count over the whole exercise saw the loss. One case, chosen because the loss was known to be huge ([T-2865](went-quiet.md))."
+Suggested: "On a sea-floor recorder, four recorder rules, two of them from open pull requests, answered 'undecided' on a known loss: 90% of the usual sperm whale time missing during eight days of naval sonar. With silence planted after every one of 88 bursts, three of them printed a loss in none of the tries: they compare with the time before, and that is empty when no whale clicks afterwards. A count over the whole exercise saw the loss. One case, chosen because the loss was known to be huge ([T-2865](../../theories/current/went-quiet.md))."
 
 ### 19. OK-BUT · line 64 · "Two tests aimed at the answer found it in 5 of 5 tables. Four of the 22 are among the 16 above, where all four rule a link of .3 out"
 
