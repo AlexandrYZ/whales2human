@@ -6281,3 +6281,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-26 · @lebedevilya · [#3532](https://github.com/DenisSergeevitch/whales2human/pull/3532) · No discovery changed and the progress bar is unchanged. [T-3532](tools/whale-checks.md) makes the offline skill check look at all eight bundled skills instead of two.
 
+
+2026-12-27, @antonakulov, [NEW](experiments/w01-single-use/results.md). No discovery changed. With the [listed views](tools/coda-pairs.md) counted once, the [T-843](theories/current/disjoint-peers.md) minimum falls by one hit but stays positive in both annotations after any one date is removed. These are reused [W01](discoveries/closing.md) dates. No progress check changed.
