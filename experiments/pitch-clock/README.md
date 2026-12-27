@@ -75,3 +75,19 @@ checks features and scores against the original implementation at 0
 and, on the fine grid, ±0.5 seconds. Its draws translate all reads
 together within each connected group. The [pilot](pilot.txt) and
 [full map summary](shifts.txt) include earlier and later counts.
+
+## Between posture corrections
+
+[Review sensitivity](calibration-plan.md) · [Scorer](calibration.py) · [Full grid](calibration.txt)
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -IB experiments/pitch-clock/calibration.py "$D" | diff -u experiments/pitch-clock/calibration.txt -
+```
+
+Original inputs and exclusions. Off-tag samples already removed from
+the pitch series are also trimmed from the raw accelerometer before
+using the same sample indices. The first local run stopped on this
+array-length mismatch, before any gain was computed. Read E/L as
+earlier/later for each active interval, in the printed order. The
+same choices need not hold across all gaps. All 32 choices are
+stress cases, with no estimated probabilities.

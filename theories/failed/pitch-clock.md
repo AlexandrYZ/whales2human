@@ -7,7 +7,8 @@ Performed by: @weals-theater with OpenAI Codex
 **Both forecasts missed their targets.** Using the phase of a rhythm
 fitted before a call made the signed movement forecast worse across
 1,789 starts. Restricting both learning and scoring to apparently
-isolated calls reversed that comparison. On the same 940 cases with
+isolated calls reversed that comparison on the original mixture of
+angles, but its deletion check is sensitive to posture calibration. On the same 940 cases with
 full time controls, 304 of 1,200 displaced alignments matched or beat
 the phase gain. The extra help from knowing *which gap was longer*
 is small and sensitive to half a second. There is a useful timing
@@ -30,7 +31,10 @@ and size** of what the tag records next. The acoustic contrast at the
 third click can change that forecast, including its phase dependence.
 
 Take the Dominica S19A starts attributed to another animal on one
-tag per date and the repaired S06 movement traces. At the third click
+tag per date and the S06 movement traces. The posture option of
+[the repair](../../tools/s06.md) replaces pitch in selected intervals.
+It **keeps the published angles between them**. That distinction
+matters to the isolation screen. At the third click
 predict nose angle four seconds later minus nose angle two seconds
 later, in degrees. We grant the role, start and first two gaps as
 recorded. We do not know who heard the clicks, or even whether
@@ -85,7 +89,7 @@ All five models have their largest error there.
 ## Why did isolation change the answer?
 
 A one-second screen on both sides was the only planned sensitivity
-meeting the phase rule. Even there G vs F falls to −0.019% after
+meeting the phase rule on that mixed series. Even there G vs F falls to −0.019% after
 a group deletion. Is that phase result just a peek into the future?
 We made a [new plan](../../experiments/pitch-clock/selection-plan.md)
 after seeing the score. We count *all* other listed starts on the same
@@ -103,8 +107,8 @@ testing first.
 Screening through click three removes 319 more cases than looking
 back alone. Looking farther ahead removes 115 more. For 864 of the 878
 two-sided survivors that full decision needs a later observation.
-Yet the phase gain already appears at click three, given the listed
-labels. Its lowest F vs H gain after refitting without a group is
+On the mixed series a phase gain appears by click three, given the
+listed labels. Its lowest F vs H gain after refitting without a group is
 0.39%. With fixed fitted models no single held-out deletion closes
 the 1.535 square-degree margin. With absolute instead of squared
 loss the gain is 3.74%. Train on **all** cases and test on the same
@@ -137,6 +141,35 @@ The many shifts overlap, and different moments of a dive need not be
 exchangeable. These fractions are **not p-values**. No clock correction
 was inferred. [Whole-second pilot](../../experiments/pitch-clock/pilot.txt)
 and [complete grid summaries](../../experiments/pitch-clock/shifts.txt).
+
+## Would the selected result survive a different angle in the gaps?
+
+**It does not reliably clear the screen.** In [review](https://github.com/DenisSergeevitch/whales2human/pull/3797)
+@DenisSergeevitch flagged the mixed calibration. We reproduced his
+counts and deletion reversals. Five intervals between corrected
+segments contain **706 of 1,789** starts, including **637 on 061b**.
+Of the 993 screened through click three, 381 are in those gaps.
+
+In a [post hoc replay](../../experiments/pitch-clock/calibration-plan.md)
+we recomputed pitch from acceleration using the earlier or later
+orientation throughout each gap. We retained the original barriers and
+refit both models, including after each linked group deletion. Positive
+numbers mean phase F reduced squared error relative to history H.
+
+| Orientation in gaps | All 1,789 | Through click three, 993 | Worst deletion on 993 | Worst deletion on 878 two-sided |
+| --- | ---: | ---: | ---: | ---: |
+| Published | −4.63% | +7.41% | +0.39% | +0.71% |
+| Earlier | −4.40% | +7.15% | −0.08% | +0.06% |
+| Later | −4.48% | +5.03% | −0.85% | −0.34% |
+
+Only 8 of the 32 earlier/later assignments kept positive gains over
+**both** H and A under every deletion for the 993. This checks one
+part of the rule. Among the 612 outside gaps, F beat H by 5.01% but
+its worst deletion was −0.12% and its gain over A was only 3.84%.
+The gap choices do not bound the true orientation, and removing starts
+changes the sample. Neither sensitivity rescues the main forecasts.
+[Full results](../../experiments/pitch-clock/calibration.txt) ·
+[Code](../../experiments/pitch-clock/calibration.py).
 
 ## What to carry forward
 
