@@ -4886,6 +4886,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-3287 · How hunting buzzes end in the sound of the sea floor](buzz-ends-in-sound/README.md)
 
+[T-PRNUM · How 17 tagged whales end a hunting buzz](buzz-ends-on-tags/README.md)
+
 [T-1829 · The beat of resting whales after they turn head up](heart-turn/README.md)
 
 [T-1817 · Jolts of sleeping whales](dreams/README.md)
