@@ -1126,6 +1126,8 @@ Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal op
 
 [T-3290 · Four series on two tags](../theories/current/four-sources.md) · [Checks and source versions](four-sources/README.md). All 15 partitions tested in each window. A single link separates two groups from three in one filtered bout.
 
+[T-2748 · Two directions at one onset](clang-pair/README.md#replay) · [Plan](clang-pair/plan.md) · [Independent count](clang-pair/check.txt). Three pairs qualified before the controls. The one hit had already reached the higher count on the quieter side.
+
 [T-2748 · Was a listener direction eligible before onset?](recheck-slow-listener-prefix/README.md#replay) · [Frozen plan](recheck-slow-listener-prefix/plan.md) · The primary split is 185 certified, 96 below 30 clicks and 330 indeterminate in the pinned T-2038 tables.
 
 [T-2892 follow-up · Tag coverage after a companion leaves](../theories/failed/untagged-post-coverage.md) · [#3067](https://github.com/DenisSergeevitch/whales2human/pull/3067) · [Frozen plan](recheck-untagged-post-coverage/plan.md) · [Replay](../theories/failed/untagged-post-coverage.md#replay-and-sources). On 52 reused departures, expect 0.5 against 3.081 after matching, versus 3.527 expected under the original rule.
@@ -1659,6 +1661,8 @@ count and accuracy gain, expressed as a fraction.
 ## T-3427 · Three-dimensional AR40 check close to AMAR705
 
 [Reproduction and credits](ble-close-approach/README.md) · [Plan](ble-close-approach/plan.md). Over 59 blocks the 3D median error was 1.69° for the anchored projection and 4.99° for the ship shift. The 3° margin held at 7 s but failed at 17 s.
+
+**T-4207 · Pulse spacing in 17 Blake minutes** · @eugeneasib with OpenAI Codex · [#4207](https://github.com/DenisSergeevitch/whales2human/pull/4207) · On channel 1, 5/34 links cleared quality and 3 agreed. None of 17 minutes supported a full comparison. Channel 2 gave zero agreements among four usable original links. [Report and replay](ble-pulse-spacing/README.md) · [Plan](ble-pulse-spacing/plan.md) · [Output](ble-pulse-spacing/result.txt).
 
 ## T-3298 · Do the two November exceptions survive a search for alternative arrivals?
 
