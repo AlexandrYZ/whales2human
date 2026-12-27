@@ -6664,6 +6664,7 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-27 · @ormeilu · [#3729](https://github.com/DenisSergeevitch/whales2human/pull/3729) · No discovery changed. [The next click after an outsider](theories/current/third-stop.md) has only one case with both controls on reused recordings. Source identities remain unresolved. No Listener or progress change.
 
 2026-12-27 · @loglapa · [#3733](https://github.com/DenisSergeevitch/whales2human/pull/3733) · No discovery changed. T-3733 · [Movement donors](theories/failed/motion-donor.md) found an advantage concentrated in one test case on spent dates.
+2026-12-27 · [#3718](https://github.com/DenisSergeevitch/whales2human/pull/3718) · @sergey-nechaev · No discovery changed. Seven rows more in the [list of known faults](tools/known-faults.md), each from a page that was already on main, and one row made exact: [how much of each click list of S429C stands in rapid runs](experiments/buzz-marks/README.md#how-much-of-each-list-stands-in-rapid-runs), with the lists that were checked against independently marked buzzes. No study was scored again. A tool, no result about whales.
 
 2026-12-27 · @ormeilu · [#3747](https://github.com/DenisSergeevitch/whales2human/pull/3747) · No discovery changed. [T-3747](theories/current/flank-yaw.md) bounds sensitivity of 85 issued directions to recorder motion chosen with hindsight. There was no simultaneous ship reference and no new listener evidence.
 
