@@ -33,6 +33,8 @@ The four clocks matched the published offsets to 0.001 s. The independent recoun
 
 The planned controls exist on these records: thousands of 10 s moments pass the 5 m and 10 m screens. They do not sit next to these 12 calls at a like depth and gap.
 
+**Note, 27 December 2026.** @abarsegov independently reproduced the 497 to 12 attrition and found zero matched controls at every integer listener phase. Allowing any fractional control time under the frozen depth, gap and speed bands still left zero matches. The inconclusive verdict stands.
+
 ## What this does not show
 
 It does not show that a listener ignores a companion's coda. It shows that these four pairs, under the frozen matching rule, cannot compare those calls with like moments. Relaxing the gap or the matching bands on the same encounters would be a new plan after seeing the counts.
