@@ -54,6 +54,15 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 
 [T-3556 · Narrowband pulse spacing matches 33 of 64 within-track pairs and 13 of 28 rivals](ipi-bandlimit/README.md) · [Plan](ipi-bandlimit/plan.md) · [Output](ipi-bandlimit/result.txt). At 16 kHz, 33/64 own and 13/28 rival pairs matched versus 37/64 and 17/28 in the wider band. The narrowband advantage changes sign when dropping a block.
 
+
+[T-3560 · None of 17 shortlisted minutes clears the gain seen for a single reflected source](two-path-audit/README.md) · [Plan](two-path-audit/plan.md) · [Output](two-path-audit/result.txt). Three of 14 scored minutes win the raw two-trajectory comparison. Zero clear the false-win margin, versus three of 97 scored comparison minutes at 280 m.
+
+
+[T-3561 · Eight usable joint file pairs yield no eligible short run for confirmation](dual-confirm/README.md) · [Plan](dual-confirm/plan.md) · [Output](dual-confirm/result.txt). Eight of 95 joint pairs passed recording filters. No qualifying A run reached B. Planted five- and eight-click examples recovered in 7/8 and 6/8 pairs.
+
+
+[T-3562 · A timing cutoff separates every constructed archive label before listening](coda-transfer/README.md) · [Plan](coda-transfer/plan.md) · [Output](coda-transfer/result.txt). A 340 ms cutoff separates 1,794/1,794 S08 and 14,632/14,632 S09 cases. None match across archives on count and pace. Within S08 context improves 22/35 to 28/35.
+
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
@@ -373,6 +382,49 @@ equally and are blank for empty groups.
 Average uses the mean of both measurements and stronger keeps the one
 with larger absolute value. Geometric and harmonic replace the minimum
 on nonzero agreements with those respective means.
+Margin is gain over the better single call. Single_dates counts dates
+beating both single calls. Recent limits the preceding gap to 30 seconds. Dates, earlier window, equal calls and reruns give gains
+over the corresponding speed projection. Minus/plus move B by half a
+second and s_minus/s_plus move A. A swaps gap source, tight narrows
+clock tolerance, spacing doubles separation, low/high change shrinkage.
+Relative is the proportional gain. Rotation compares with all 20,000,
+batch_rotation with just that batch. JSONL retains per-case gains in
+main case order, fits, tag and omitted-date gains and the ten maxima
+at each rotation. Use global_id across files and cycle within each.
+
+
+## New timing in the latest call
+
+[T-3559 results](../theories/failed/paired-novelty.md) · [Plan](paired-novelty-plan.md) · [Hugging Face search](paired-novelty-archive.md) · [Ten tables](paired-novelty-results/)
+
+Use the [paired swing download](#paired-swing) with the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external directory D. Seven hashes checked. Python 3.13.18,
+NumPy 2.5.5 and SciPy 1.18.1. No manual matching.
+
+```sh
+python3 -I experiments/test_paired_novelty.py
+python3 -I experiments/paired_novelty.py "$D" > novelty.jsonl
+python3 -I experiments/paired_novelty_table.py novelty-tables < novelty.jsonl
+python3 -I experiments/paired_novelty_overlap.py < novelty.jsonl
+diff -ru experiments/paired-novelty-results novelty-tables
+```
+
+Expect fourteen tests, 20,000 planted checks, 68 main cases, 999 shared
+rotations and 20,000 summaries (17,881 retire, 119 inconclusive,
+2,000 insufficient).
+Global ID 8650 gains 0.02605 m. Tables use five significant digits.
+MAE and gains are in metres. H is preceding travel, K extrapolates
+acceleration, unsigned drops the sign, m drops timing and x drops
+magnitude. Current and reference use just the indicated call.
+Size uses the absolute change. Change retains timing direction, rate divides that by onset separation,
+pace uses reciprocal separation alone. Negative, zero and positive
+refer to signed timing changes. Gains within each group weight calls
+equally and are blank for empty groups.
+Average uses the mean of both measurements and stronger keeps the one
+with larger absolute value. Shared is the part common to both calls. Discarded is the
+remaining part of the previous call. Partial keeps 20% of the shared
+part and per_second scales the new part by reciprocal onset separation.
 Margin is gain over the better single call. Single_dates counts dates
 beating both single calls. Recent limits the preceding gap to 30 seconds. Dates, earlier window, equal calls and reruns give gains
 over the corresponding speed projection. Minus/plus move B by half a
@@ -1336,6 +1388,10 @@ T-2847 · [#2847](https://github.com/DenisSergeevitch/whales2human/pull/2847) ·
 ## T-3293 · Can a turn remove its own vote in the planned coda test?
 
 [Plan](course-window-audit/plan.md) · [Replay](course-window-audit/README.md) · [Result](../theories/current/course-window-audit.md)
+
+## T-3558 · Later windows in the pace calibration
+
+[Plan](pace-gate/plan.md) · [Synthetic examples](../theories/current/pace-gate.md) · [Pinned replay](pace-gate/README.md). Run `python3 -I experiments/pace-gate/check.py` with Python 3.11+ and the standard library. Expect changes to the post sum (−0.182322), earlier sum (+0.182322) and post count (−1) where the shortcut gives zero. No recordings required.
 
 ## T-2743 · Within-whale Lombard effect in regular search-click level (S299R)
 
@@ -3119,6 +3175,10 @@ uv run --no-project --python '>=3.12' --with numpy==2.5.5 python -I experiments/
 python3 -I experiments/who-clicks/atlantic.py
 uv run --no-project --python '>=3.12' --with numpy==2.5.5 python -I experiments/who-clicks/codas.py experiments experiments/who-clicks score test
 ```
+
+## T-3563 · Two clicks, one peak picker
+
+[T-3563 · Two clicks, one peak picker](peak-restarts/README.md) · [Plan](peak-restarts/plan.md) · From root run `python3 -IB experiments/peak-restarts/audit.py experiments/who-clicks` and `check.py` there with the same input. The report gives an exact comparison of per-trial records.
 
 ## Ordered arrival matching before pulse spacing
 
@@ -9202,6 +9262,10 @@ Expect 10 first rests and 21 returns, 31,028 seconds, 901 forecasts, no exceptio
 ## Order of search clicks on a tag
 
 [T-2648 findings](../discoveries/click-imprint.md) · [Inputs, commands and checks](click-imprint/README.md) · [Paired forecast](click-imprint/plan.md) · [Reversing gaps](click-imprint/order-plan.md). Expect four complete paired dates, then 1,610 of 2,445 choices right on nine other dates. [Moving only the faster component](click-imprint/bands.md) reduces accuracy to 50.20% at 0.9 Hz. The [time search](click-imprint/README.md#finding-the-time-of-a-train) recovered 9/12 shared offsets with early calibration and 2/12 without. The [mixed-list follow-up](click-imprint/mixed.md) covers 1,327 windows on the five reused dates. The [rising-tag control](click-imprint/phase-free.md) compares 44 and 43 codas on 106a. A [Norwegian check](click-imprint/paths.md) shows how different producers can give the same 73 arrival pairs on two lists. [Check against regular-click intervals](click-imprint/intervals.md) with S429C and S2648R. Expect 44/44 vs 35/44 at the first mark. [Clock from ship signals](click-imprint/pings.md), same files. Expect 45/45 on the selected tenth and 36/45 on all signals. [Rebuild both comparisons without OSF](click-imprint/review.md) from clall.txt and two small tables. On 18 July 2005 [locate attributed slow clicks](click-imprint/attribution.md) and recheck two depth forecasts. Expect three complete rows, 39 SC starts and a 27.37 m increase in mean absolute error. [Check printed names](click-imprint/illustration.md#replay) on three Dominica dates. Expect 19/45 agreements against 34/45 choosing b.
+
+## Click timing in acceleration magnitude and direction
+
+[T-3557 · Result](../theories/failed/clicks-without-direction.md) · [Plans, inputs and commands](clicks-without-direction/README.md) · [Replay without field data](clicks-without-direction/test_method.py). Reuse the T-2648 dates. Expect 1,387/2,445 gap orders and 1,717/3,069 recording lists correct for magnitude. With the full fit, shifting magnitude alone gives 58.95% for order and shifting direction alone 54.43%. [When both lists are active](clicks-without-direction/README.md#two-trains-at-once) check each sensor separately.
 
 ## Motion at search clicks
 
