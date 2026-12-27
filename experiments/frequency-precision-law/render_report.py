@@ -495,6 +495,7 @@ def build_experiment_report(data: dict, added: dict, sim: dict) -> str:
     lines.append("")
     lines.append(
         "Program [knn_sim.py](knn_sim.py), output [knn_sim.json](knn_sim.json). Plan and program were committed before the scoring run. "
+        "While coding we saw one timing trial on one made-up group, and to save time we then limited each type to 200 calls whose neighbours are looked up (noted in the plan). "
         "A rough first simulation of ours had already shown the fault of the nearest-call distance, so that part is no surprise result."
     )
     lines.append("")

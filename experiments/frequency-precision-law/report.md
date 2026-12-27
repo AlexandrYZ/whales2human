@@ -171,7 +171,7 @@ Each cell gives the range over four true spreads (0.005, 0.02, 0.035, 0.055 of t
 - **Single callers are weak.** The `S01` table has 31 whales with one clear number. 8 of them have 10 or more calls of both `1+1+3` and `5R1`, 2 of these on one date only. None has the 5 types of 15 calls that the T-3550 score needs. So these tables can compare two types in a few whales, but cannot test usage against tightness inside a whale.
 - **Checks with a known answer.** For points at random on a circle the mean distance to the k-th nearest is exactly k / (2n). The program gives 0.10019 for 0.1 and 0.00625 for 0.00625. The pair distance of one made-up type is right within 0.4%. There is no second program.
 
-Program [knn_sim.py](knn_sim.py), output [knn_sim.json](knn_sim.json). Plan and program were committed before the scoring run. A rough first simulation of ours had already shown the fault of the nearest-call distance, so that part is no surprise result.
+Program [knn_sim.py](knn_sim.py), output [knn_sim.json](knn_sim.json). Plan and program were committed before the scoring run. While coding we saw one timing trial on one made-up group, and to save time we then limited each type to 200 calls whose neighbours are looked up (noted in the plan). A rough first simulation of ours had already shown the fault of the nearest-call distance, so that part is no surprise result.
 
 ## Reproduce & Verify
 

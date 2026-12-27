@@ -63915,7 +63915,7 @@ python3 -B $E/knn_sim.py --s02 "$D/S02/pacific_coda_data.csv" --s782m "$D/S782M/
 python3 -I $E/render_report.py
 ```
 
-Expect `works` to be true only for `samples of 10 in true types`, and `mean_r` of `k = 10` with equal spread between -0.849 and -0.761. The first command takes about 16 minutes of processor time, shared by five processes. The second writes both pages.
+Expect `works` to be true only for `samples of 10 in true types`, and `mean_r` of `k = 10` with equal spread between -0.849 and -0.761. The first command takes about 20 minutes of processor time, shared by five processes. The second writes both pages.
 
 ## T-3551 · Evenness of codas and number of clicks
 
