@@ -122,3 +122,15 @@ signs ≥10 each for a robustness verdict. Otherwise descriptive only.
 Even a win chosen with hindsight cannot test a listener effect. No biological
 power, fresh replication or progress check. Run Python 3.11+ from root
 with python3 -I experiments/flank-yaw/audit.py PATH_TO_DECISIONS.
+
+27 December, implementation details before scoring. Group reciprocal pairs by
+file, minute and unordered IDs requiring both directions scored. Give
+the count with any change and the total reachable joint patterns summed over
+pairs (each distinct sign tuple once per pair). For ship windows start at
+nonnegative 60 s multiples in ships-heard up to the last observed minute,
+including partial minutes subject to the same edge guard. Bracket by last
+AIS time ≤ query and next strictly later, retaining last duplicate by input
+order. Guard order is coverage, range, span, residual. Count a reversal only
+if the interval extends strictly past zero. For first crossing at any grid point
+report a witness file. For direct matches, a common corrected direction requires
+agreement of all clocks. Use the same pooled stress radius in subgroup deletions.
