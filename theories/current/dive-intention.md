@@ -42,6 +42,18 @@ with verified arrivals, compare both tempos at similar depths and
 stages of a dive. Check whether each training date can be left out
 without changing the forecast.
 
+[Earlier clock matches](../../experiments/stay-clock-support/) support
+the same second for nine of the twelve openings. Line 2061 has no
+earlier matches. The only remaining gain over B's descent, line 1532,
+relies on matches before a clock gap. Require independent alignment
+through the prediction time on new pairs.
+
+[Photographs of the two wearers](../../experiments/photo-clock-090/)
+recover the March 31 scores without matching clicks across tags.
+On a common camera clock sound and B's prior speed or depth both
+score 7/7, against 6/7 for speed alone. All seven fits depend on
+later dives. The camera used for each photograph is unknown.
+
 ## What the one-minute test added
 
 In the [one-minute forecast](one-minute-departure.md), six shallow windows ended in just two 30 m crossings on one date. The wearer had already tilted down before the first click in all six. The forecast missed its target. All six eligible openings on the later primary tags were slow, and the one fast opening on the alternate tags had no departure.
@@ -77,6 +89,8 @@ The signal-aligned [phase availability audit](../../experiments/recipient-phase-
 The [paired-tag baseline-mask audit](../failed/buzz-target-coverage.md) excluded eight next-minute targets among 1,760 eligible windows. Seven had finite depth with `fitBool_baseline = 0`, and one had no consecutive next row after a buzz on 241b. The matched difference disappeared without 241a/b and was under one percentage point in the depth-only sensitivity. Future paired tests should track prior eligibility, target-mask exclusions and measured-depth gaps.
 
 We found fast calls in the minute before [1 of 87 departures](../failed/fast-departure.md), even with all roles. The two tables share recordings. New encounters need continuous audio before the wearer leaves the surface.
+
+[Prefix shape and surfacing](external-prefix-surfacing.md) compares two shapes on already marked openings for the reverse endpoint. Only two dates support contrasting the shapes, and the source-confirmed estimate remains unavailable.
 
 ## Proposed test
 
