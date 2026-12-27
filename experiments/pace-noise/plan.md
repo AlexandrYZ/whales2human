@@ -33,7 +33,7 @@ derivatives of each row form one group. Seconds from first file, no shift.
 
 Use @lemonleks's [tracks](../beat-pace-trains.txt), SHA-256
 50112dd9cdfe65a34aca2519bd30174d4cd60285252052bb7b546ee0b44fc398,
-and @lemonleks's team's detector levels as archived by [#2561](../coda-loudness/levels.py)
+and @kateryna-che's detector levels from [#2561](../coda-loudness/levels.py)
 (verify each reconstructed date against [hashes](../coda-loudness/tables.sha256)).
 Read cumulative 10 µs ticks separately by track and by date for levels,
 matching on date and exact tick. Keep only unique level matches for the

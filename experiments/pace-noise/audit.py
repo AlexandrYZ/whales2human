@@ -1,25 +1,28 @@
 """Common-row weak-click interaction. See plan.md for the two controls."""
+
 import argparse
-from collections import Counter
 import contextlib
-from functools import cache
 import hashlib
-from itertools import permutations
 import json
-from pathlib import Path
 import runpy
 import sys
 import tempfile
+from collections import Counter
+from functools import cache
+from itertools import permutations
+from pathlib import Path
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from inject import DATES, ROOT, checked, generate
+from inject import DATES, checked, generate
 
-parent = runpy.run_path(str(checked(
-    "pace-cutoff/score.py", "926318d7e86e7d85e6bc8aad0f787399d26e4ca21129925de05d7b3f0c20786c")))
-manifest = checked("coda-loudness/tables.sha256",
-                   "007e1834203a1e757379951c0d1dbb109ef3b6fbec874c55c49bf4a657ebca01")
+parent = runpy.run_path(
+    str(checked("pace-cutoff/score.py", "926318d7e86e7d85e6bc8aad0f787399d26e4ca21129925de05d7b3f0c20786c"))
+)
+manifest = checked(
+    "coda-loudness/tables.sha256", "007e1834203a1e757379951c0d1dbb109ef3b6fbec874c55c49bf4a657ebca01"
+)
 
 
 def strong_tracks(day, tracks):
@@ -41,7 +44,7 @@ def strong_tracks(day, tracks):
         n = ticks.searchsorted(target, "right") - idx
         counts["missing"] += int(sum(n == 0))
         counts["ambiguous"] += int(sum(n > 1))
-        keep = (n == 1) & (data[idx.clip(max=len(data)-1), 2] >= 1000)
+        keep = (n == 1) & (data[idx.clip(max=len(data) - 1), 2] >= 1000)
         counts["strong"] += int(sum(keep))
         counts["tracks_ticks"] += len(times)
         result[key] = times[keep]
@@ -54,11 +57,11 @@ def pace(times, t):
     p = parent["paces"](times, j, "prefix")
     x = times[times < t]
     assert p == parent["paces"](np.append(x, t), j, "prefix")
-    if len(x) < 18 or not {j-1, j} <= p.keys() or abs(p[j] - p[j-1]) > .3:
+    if len(x) < 18 or not {j - 1, j} <= p.keys() or abs(p[j] - p[j - 1]) > 0.3:
         return None
-    future = parent["paces"](times, j+1, "prefix").get(j+1)
+    future = parent["paces"](times, j + 1, "prefix").get(j + 1)
     y = None if future is None else future - p[j]
-    return np.diff(x), p[j]-p[j-1], p[j], y
+    return np.diff(x), p[j] - p[j - 1], p[j], y
 
 
 def eligible(trains, keys, losses):
@@ -75,7 +78,7 @@ def eligible(trains, keys, losses):
             losses["copy"] += 1
         elif z[3] is None:
             losses["followup"] += 1
-        elif abs(z[3]) > .3:
+        elif abs(z[3]) > 0.3:
             losses["jump"] += 1
         else:
             losses["kept"] += 1
@@ -88,11 +91,13 @@ def design(data):
 
 def fit(train):
     x = design(train)
+
     def solve(n):
         beta, _, rank, _ = np.linalg.lstsq(x[:, :n], train[:, 0], rcond=None)
         if rank != n:
             raise ValueError("singular")
         return beta
+
     return solve(6), solve(8)
 
 
@@ -121,39 +126,65 @@ def compare(label, keys, strong, full, fit, planted=None, cases=False):
         own, plus = errors(data, fit)
         gains.append(scale * (own @ own - plus @ plus))
     g00, g10, g01, g11 = gains
-    joint = g11-g01-g10+g00
+    joint = g11 - g01 - g10 + g00
     da = (full[:, 3:5] - strong[:, 3:5]) @ fit[1][-2:]
-    db = full[:, 0]-strong[:, 0] - (full[:, 1:3]-strong[:, 1:3]) @ fit[1][1:3]
-    assert abs(joint - 2*scale*(da @ db)) < 1e-9
+    db = full[:, 0] - strong[:, 0] - (full[:, 1:3] - strong[:, 1:3]) @ fit[1][1:3]
+    assert abs(joint - 2 * scale * (da @ db)) < 1e-9
     changed = abs(full[:, [3, 1]] - strong[:, [3, 1]]) > 1e-10
     extra = both**2 - base**2
     i = extra.argmax()
-    print(label, len(keys), "B times", len({(*k[:-2], k[-1]) for k in keys}),
-          "D changes A B both", changed.sum(0), changed.all(1).sum(),
-          "worse", (extra > 0).sum(), "worst", keys[i],
-          "y/base/both", np.round([full[i, 0], full[i, 0]-base[i], full[i, 0]-both[i]], 7))
-    print("G00 G10 G01 G11", np.round(gains, 8), "shift %.8f J %.8f" % (g11-g00, joint))
+    print(
+        label,
+        len(keys),
+        "B times",
+        len({(*k[:-2], k[-1]) for k in keys}),
+        "D changes A B both",
+        changed.sum(0),
+        changed.all(1).sum(),
+        "worse",
+        (extra > 0).sum(),
+        "worst",
+        keys[i],
+        "y/base/both",
+        np.round([full[i, 0], full[i, 0] - base[i], full[i, 0] - both[i]], 7),
+    )
+    print("G00 G10 G01 G11", np.round(gains, 8), f"shift {g11 - g00:.8f} J {joint:.8f}")
     if cases:
         for key, f, s, u, v in zip(keys, full, strong, base, both, strict=True):
-            print("case", label, *key, *f, *s[:5], f[0]-u, f[0]-v)
+            print("case", label, *key, *f, *s[:5], f[0] - u, f[0] - v)
     if planted is None:
-        return [g11-g00, joint]
+        return [g11 - g00, joint]
 
     p, q = errors(planted, fit)
-    truth = scale*(p @ p - q @ q)
+    truth = scale * (p @ p - q @ q)
     other = {key: i for i, key in enumerate(keys)}
-    matches = [(i, other[(r, t+dt, a, b)])
-                           for i, (r, t, a, b) in enumerate(keys)
-                           if (r, t+(dt := 20 if t < 40 else -20), a, b) in other]
+    matches = [
+        (i, other[(r, t + dt, a, b)])
+        for i, (r, t, a, b) in enumerate(keys)
+        if (r, t + (dt := 20 if t < 40 else -20), a, b) in other
+    ]
     if not matches:
-        print("planted %.8f full-minus-planted %.8f matched 0" % (truth, g11-truth))
-        return [g11-truth, np.nan]
+        print(f"planted {truth:.8f} full-minus-planted {g11 - truth:.8f} matched 0")
+        return [g11 - truth, np.nan]
     idx, moved = np.array(matches).T
     synchronous, shifted = [200 * (da[k] @ db[idx]) / (base[idx] @ base[idx]) for k in [idx, moved]]
-    print("planted %.8f full-minus-planted %.8f" % (truth, g11-truth),
-          "matched", len(idx), "sync %.8f moved %.8f excess %.8f" %
-          (synchronous, shifted, synchronous-shifted))
-    return [g11-truth, synchronous-shifted]
+    print(
+        f"planted {truth:.8f} full-minus-planted {g11 - truth:.8f}",
+        "matched",
+        len(idx),
+        f"sync {synchronous:.8f} moved {shifted:.8f} excess {synchronous - shifted:.8f}",
+    )
+    # Different trials have the same sound bed, but their added clicks cannot collide.
+    trials, times = np.array(keys)[idx, :2].T
+    contrast = da[idx] - da[moved]
+    donors = (trials[:, None] != trials) & (times[:, None] == times)
+    keep = donors.any(axis=1)
+    if keep.any():
+        swapped = donors[keep] @ contrast / donors[keep].sum(axis=1)
+        use = idx[keep]
+        paired = [200 * (delta @ db[use]) / (base[use] @ base[use]) for delta in [contrast[keep], swapped]]
+        print("cross-trial rows", len(use), "same/swapped excess", np.round(paired, 8))
+    return [g11 - truth, synchronous - shifted]
 
 
 def real_cases(tracks):
@@ -181,9 +212,10 @@ def real(tracks, rows, fits, cases):
         keys = sorted(matched)
         full = np.array([values[k] for k in keys])
         reduced = np.array([matched[k] for k in keys])
-        print("all %.8f" % total)
+        lost = np.array([v for k, v in values.items() if k not in matched])
+        print(f"all {total:.8f} lost {len(lost)} gain {gain(lost, fits[day]):.8f}")
         results.append(compare(day, keys, reduced, full, fits[day], cases=cases))
-    assert round(float(np.mean(totals)), 8) == -.22794199
+    assert round(float(np.mean(totals)), 8) == -0.22794199
     summary("real shift and J", results)
 
 
@@ -200,7 +232,7 @@ def simulated(day, stress, trials, fit):
             if all(key in v for v in versions):
                 t, a, b = key
                 context = [6, 0, abs(trial[a][0] - trial[b][0])]
-                rows.append(((r, t, a, b), *(v[key]+context for v in versions)))
+                rows.append(((r, t, a, b), *(v[key] + context for v in versions)))
     print("planted/full/strong", [dict(c) for c in losses])
     if not rows:
         print(day, "stress", stress, "no common rows")
@@ -210,8 +242,13 @@ def simulated(day, stress, trials, fit):
 
 
 def summary(name, results):
-    print(name, "mean", np.mean(results, axis=0).round(8), "omit in date order",
-          ((np.sum(results, axis=0)-results)/2).round(8).tolist())
+    print(
+        name,
+        "mean",
+        np.mean(results, axis=0).round(8),
+        "omit in date order",
+        ((np.sum(results, axis=0) - results) / 2).round(8).tolist(),
+    )
 
 
 if __name__ == "__main__":
