@@ -132,9 +132,9 @@ Another agent wrote a second program from the text above alone. In the 820 piece
 
 ## Amendment 2, 27 December 2026, while the program was hearing the nights, before anybody saw a result
 
-**There is no summer of 2020. VAC2019-510 was lifted from the sea floor on 30 June 2020, and the 21 nights we had planned were recorded afterwards.** We had taken the end of the record from the names of the files, which run to 22 July, and had not read the archive's own [metadata](https://storage.googleapis.com/noaa-passive-bioacoustic/adeon/audio/vac/adeon_vac_amar510.1-2-3-4.16/metadata/adeon_ar049_vac.amar510.1-2-3-4.16-metadata.json), which end it on 1 July 2020. That is our mistake. Our own temperature test found it: the thermometer on the same frame goes from 10.3 °C at 16:00 UTC on 30 June to 18.8 °C at 17:00 and 24.3 °C at 18:00, and stays at 22 to 25 °C.
+**There is no summer of 2020. VAC2019-510 was lifted from the sea floor on 30 June 2020, and the 21 nights we had planned were recorded afterwards.** We had taken the end of the record from the names of the files, which run to 22 July, and had not read the archive's own [metadata](https://storage.googleapis.com/noaa-passive-bioacoustic/adeon/audio/vac/adeon_vac_amar510.1-2-3-4.16/metadata/adeon_ar049_vac.amar510.1-2-3-4.16-metadata.json), which end it on 1 July 2020. That is our mistake. Our own temperature test found it: the thermometer on the same frame goes from 10.3 °C at 16:47 UTC on 30 June to 18.8 °C at 17:47 and 24.3 °C at 18:47, and to the end of its record on 7 July it stays between 17.5 and 29.8 °C.
 
-The sizes of the files say the same, without any sound: 23 to 38 MB in the hours before, 48 MB at 17:02, and from 2 July on an even 17 to 20 MB a day, where the days of June have 23 to 35 MB (medians).
+The sizes of the files say the same, without any sound: 23 to 38 MB in the hours before, 48 MB at 17:02, an even 30 MB through 1 July, and from midday of 2 July on an even 17 to 20 MB. The days of June have medians of 23 to 35 MB.
 
 A recorder on a ship hears no caller at the floor. By our rule its quiet nights would have been usable, and we would have reported a "no" about an animal from a recorder that was no longer there.
 
@@ -148,3 +148,5 @@ A recorder on a ship hears no caller at the floor. By our rule its quiet nights 
 **VAC2018-506 was at the floor all summer,** as far as we can tell without its sound. The metadata give it from 20 June to 12 November 2018 with good quality throughout, and the daily median of its file sizes stays between 13.6 and 16.3 MB with no step.
 
 At the time of this note the program had begun to hear the set "night", with VAC2019-510 first. It writes its table when a set is complete, and none had been written. This note was committed before any was opened.
+
+*Corrected the same day, still before any result was seen:* the range of the temperature after the lifting, the minute of its readings (47 past the hour, not the full hour), and the hour at which the file sizes settle. So the recorder was lifted after 16:47 UTC, by the file sizes probably before 17:02. The limit of 16:40 stays, it leaves out one recording too many rather than one too few.
