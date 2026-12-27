@@ -102,23 +102,25 @@ def issue(tags, labels, b, index):
     mark = timeline.marks[index]
     prior = previous_rate(timeline, index, 600)
     if prior is None:
-        return "B history", None
+        return "B history", None, ()
     own_phase = phase(timeline, mark.start)
     if own_phase is None:
-        return "B phase", None
+        return "B phase", None, ()
     if not span(timeline, prior.start, own_phase[4]):
-        return "B prefix coverage", None
+        return "B prefix coverage", None, ()
     others = tuple(label for label in labels if label != b)
     reason, choice = pick(tags, others, mark.start)
     if choice is None:
-        return reason, None
+        return reason, None, ()
     a, cue_index, phase_at_issue, (cue_phase, donor_x) = choice
     adjustments = {others, *((label,) for label in others)}
+    failed_shifts = []
     for shift in (-15, 15):
         for labels_to_shift in adjustments:
             _, adjusted = pick(tags, others, mark.start, labels_to_shift, shift*SECOND)
             if adjusted is None or adjusted[:2] != choice[:2]:
-                return f"clock {shift:+} s", None
+                failed_shifts.append(shift)
+                break
     donor = tags[a]
     cue = donor.marks[cue_index]
     earlier = previous_rate(timeline, index-1, 1800)
@@ -126,7 +128,7 @@ def issue(tags, labels, b, index):
            math.log1p((mark.start-prior.end)/SECOND), *phase_features(own_phase))
     joint = (*own, *phase_features(cue_phase), *phase_features(phase_at_issue),
              math.log1p((mark.start-cue.end)/SECOND), *donor_x[3:])
-    return None, (a, cue, cue_phase, donor_x, own, joint)
+    return None, (a, cue, cue_phase, donor_x, own, joint), tuple(failed_shifts)
 
 
 def replacements(timeline, cue, cue_phase, target):
@@ -156,14 +158,14 @@ def replacements(timeline, cue, cue_phase, target):
 
 
 def build(groups, tags):
-    result, ready = {}, []
+    result, ready, nominal = {}, [], []
     for group, labels in groups.items():
         for b in labels:
             timeline = tags[b]
             for idx, target in enumerate(timeline.marks):
                 output = {"group": group, "b": b, "target": target.key}
                 result[target.key] = output
-                why, history = issue(tags, labels, b, idx)
+                why, history, failed_shifts = issue(tags, labels, b, idx)
                 if why:
                     output["status"] = why
                     continue
@@ -181,11 +183,18 @@ def build(groups, tags):
                         phase_data=[r[1:] for r in alternatives], future_data=future[1:] if future else None,
                         fine=cue.fine and target.fine and timeline.marks[idx-1].fine,
                     )
-                    ready.append(output)
-    return result, ready
+                    nominal.append((output, failed_shifts))
+                    if not failed_shifts:
+                        ready.append(output)
+                if failed_shifts:
+                    result[target.key] = {"group": group, "b": b, "target": target.key,
+                                          "status": f"clock {failed_shifts[0]:+} s"}
+    return result, ready, nominal
 
 
-def fit(rows, features, outcome, bucket):
+def fit(rows, features, outcome, bucket, *, held):
+    if not rows or held in {row["group"] for row in rows}:
+        raise AssertionError(f"Invalid training rows for {features}, holding out {held}")
     group_count = len({r["group"] for r in rows})
     counts = Counter((r["group"], bucket(r)) for r in rows)
     within = Counter(key[0] for key in counts)
@@ -206,14 +215,22 @@ def fit(rows, features, outcome, bucket):
 
 
 def loss_replay(rows, issued):
+    splits = {}
     for group in sorted({r["group"] for r in rows}):
         train = [r for r in rows if r["group"] != group]
         if not train:
             continue
-        own = fit(train, "history", "outcome", lambda row: (row["a"], row["b"]))
-        joint = fit(train, "joint", "outcome", lambda row: (row["a"], row["b"]))
-        cues = list({r["cue"]: r for r in issued if r["group"] != group and "cue" in r}.values())
-        donor = fit(cues, "donor_x", "x", lambda row: row["cue"])
+        eligible = [r for r in issued if r["group"] != group and "cue" in r]
+        cues = list({r["cue"]: r for r in eligible}.values())
+        own = fit(train, "history", "outcome", lambda row: (row["a"], row["b"]), held=group)
+        joint = fit(train, "joint", "outcome", lambda row: (row["a"], row["b"]), held=group)
+        donor = fit(cues, "donor_x", "x", lambda row: row["cue"], held=group)
+        splits[group] = {
+            "held_scored": sum(r["group"] == group for r in rows),
+            "training_scored": Counter(r["group"] for r in train),
+            "training_issues": Counter(r["group"] for r in eligible),
+            "training_donors": Counter(r["group"] for r in cues),
+        }
         for row in rows:
             if row["group"] != group:
                 continue
@@ -235,6 +252,33 @@ def loss_replay(rows, issued):
                 row["loss"]["future"] = substitute(row["future_data"])
             if not math.isclose(ac, j+.25*(row["x"]-j), rel_tol=1e-14):
                 raise AssertionError("Planted score check failed")
+    return splits
+
+
+def clock_recount(groups, nominal):
+    coverage = {}
+    for group in groups:
+        scenarios = {name: defaultdict(list) for name in (
+            "nominal", "passes_minus_15_s", "passes_plus_15_s", "passes_both")}
+        for row, failed_shifts in nominal:
+            if row["group"] != group:
+                continue
+            for name, panel_cues in scenarios.items():
+                if ((name == "passes_minus_15_s" and -15 in failed_shifts)
+                    or (name == "passes_plus_15_s" and 15 in failed_shifts)
+                    or (name == "passes_both" and failed_shifts)):
+                    continue
+                panel_cues["all"].append(row["cue"])
+                if row["phase_keys"]:
+                    panel_cues["phase"].append(row["cue"])
+                if row["future_key"] is not None:
+                    panel_cues["future"].append(row["cue"])
+        for name, panel_cues in scenarios.items():
+            coverage.setdefault(name, {})[group] = {
+                panel: {"n": len(panel_cues[panel]), "A": len(set(panel_cues[panel]))}
+                for panel in ("all", "phase", "future")
+            }
+    return coverage
 
 
 def panel_summary(rows, panel):
@@ -288,10 +332,12 @@ def main():
     parser.add_argument("--cases", type=Path, help="compare with the scorer's private case list")
     opts = parser.parse_args()
     groups, tags = reader["load"](opts.buzz, opts.minutes)
-    all_rows, scored = build(groups, tags)
-    loss_replay(scored, all_rows.values())
+    all_rows, scored, nominal = build(groups, tags)
+    splits = loss_replay(scored, all_rows.values())
     summary = {
         "candidate_rows": len(all_rows),
+        "training_split": splits,
+        "post_hoc_clock_coverage": clock_recount(groups, nominal),
         "coarse": {key: panel_summary(scored, key) for key in ("all", "phase", "future")},
         "fine": {key: panel_summary([r for r in scored if r["fine"]], key)
                  for key in ("all", "phase", "future")},

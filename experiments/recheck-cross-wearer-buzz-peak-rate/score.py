@@ -263,23 +263,25 @@ def issue_case(tags, group_tags, b, index):
     issue = tag.marks[index].start
     previous = tag.predecessor(index, 600)
     if previous is None:
-        return "B history", None
+        return "B history", None, ()
     phase = tag.phase(issue)
     if phase is None:
-        return "B phase", None
+        return "B phase", None, ()
     if not tag.covered(previous.start, tag.minutes[tag.last_complete(issue)].start + MINUTE):
-        return "B prefix coverage", None
+        return "B prefix coverage", None, ()
     others = [label for label in group_tags if label != b]
     reason, candidate = select(tags, others, issue, {})
     if candidate is None:
-        return reason, None
+        return reason, None, ()
     a, index_a, phase_at_issue = candidate
+    failed_shifts = []
     for move in (-15, 15):
         subsets = [others] + ([[label] for label in others] if len(others) > 1 else [])
         for subset in subsets:
             _, changed = select(tags, others, issue, {label: move * SECOND for label in subset})
             if changed is None or changed[:2] != candidate[:2]:
-                return f"clock {move:+} s", None
+                failed_shifts.append(move)
+                break
     donor = tags[a]
     mark_a = donor.marks[index_a]
     phase_a, donor_x = donor.donor(index_a)
@@ -292,10 +294,10 @@ def issue_case(tags, group_tags, b, index):
         *history, *phase_a.features, *phase_at_issue.features,
         math.log1p((issue - mark_a.end)/SECOND), *donor_x[3:],
     )
-    return None, (a, index_a, history, joint)
+    return None, (a, index_a, history, joint), tuple(failed_shifts)
 
 
-def verify_prefix(tags, labels, b, index, expected):
+def verify_prefix(tags, labels, b, index, expected, failed_shifts):
     issue = tags[b].marks[index].start
     prefix = {}
     for label in labels:
@@ -306,7 +308,7 @@ def verify_prefix(tags, labels, b, index, expected):
                                   classified=False, fine=False))
         minutes = source.minutes[:source.last_complete(issue)+1]
         prefix[label] = Tag(events, minutes)
-    if issue_case(prefix, labels, b, index) != (None, expected):
+    if issue_case(prefix, labels, b, index) != (None, expected, failed_shifts):
         raise AssertionError("Changing the target or later marks changed the forecast")
 
 
@@ -346,14 +348,14 @@ def controls(tag, index, target, donor_phase):
 
 
 def assemble(groups, tags):
-    stages, all_rows, cases = defaultdict(Counter), [], []
+    stages, all_rows, cases, nominal = defaultdict(Counter), [], [], []
     for group, labels in groups.items():
         for b in labels:
             for index, target in enumerate(tags[b].marks):
                 record = {"group": group, "b": b, "target": target.key}
-                reason, case = issue_case(tags, labels, b, index)
+                reason, case, failed_shifts = issue_case(tags, labels, b, index)
                 if case is not None:
-                    verify_prefix(tags, labels, b, index, case)
+                    verify_prefix(tags, labels, b, index, case, failed_shifts)
                     a, cue, history, joint = case
                     source = tags[a]
                     mark = source.marks[cue]
@@ -374,11 +376,16 @@ def assemble(groups, tags):
                             future_data=None if future is None else (
                                 source.marks[future].peak, source.donor(future)[1]),
                         )
-                        cases.append(record)
+                        nominal.append((record, failed_shifts))
+                        if not failed_shifts:
+                            cases.append(record)
+                    if failed_shifts:
+                        reason = f"clock {failed_shifts[0]:+} s"
+                        record = {"group": group, "b": b, "target": target.key}
                 record["status"] = reason or "scored"
                 stages[group][record["status"]] += 1
                 all_rows.append(record)
-    return stages, all_rows, cases
+    return stages, all_rows, cases, nominal
 
 
 def weights(cases, keys):
@@ -391,7 +398,9 @@ def weights(cases, keys):
     ])
 
 
-def ridge(cases, features, target, per):
+def ridge(cases, features, target, per, *, held):
+    if not cases or any(row["group"] == held for row in cases):
+        raise AssertionError(f"Invalid training rows for {features}, holding out {held}")
     x = np.array([row[features] for row in cases])
     y = np.array([row[target] for row in cases])
     w = weights(cases, per)
@@ -406,15 +415,23 @@ def ridge(cases, features, target, per):
 
 
 def evaluate(groups, issued, cases):
+    splits = {}
     for group in groups:
         train = [row for row in cases if row["group"] != group]
         targets = [row for row in cases if row["group"] == group]
         if not train or not targets:
             continue
-        h = ridge(train, "history", "outcome", ("a", "b"))
-        j = ridge(train, "joint", "outcome", ("a", "b"))
-        unique = {row["cue"]: row for row in issued if row["group"] != group and "cue" in row}
-        donors = ridge(list(unique.values()), "donor_x", "x", ("cue",))
+        training_issues = [row for row in issued if row["group"] != group and "cue" in row]
+        donor_rows = list({row["cue"]: row for row in training_issues}.values())
+        h = ridge(train, "history", "outcome", ("a", "b"), held=group)
+        j = ridge(train, "joint", "outcome", ("a", "b"), held=group)
+        donors = ridge(donor_rows, "donor_x", "x", ("cue",), held=group)
+        splits[group] = {
+            "held_scored": len(targets),
+            "training_scored": Counter(row["group"] for row in train),
+            "training_issues": Counter(row["group"] for row in training_issues),
+            "training_donors": Counter(row["group"] for row in donor_rows),
+        }
         for row in targets:
             y, x = row["outcome"], row["x"]
             joint = j(row["joint"])
@@ -435,6 +452,30 @@ def evaluate(groups, issued, cases):
             planted = joint + .25*(x-joint)
             if (actual-planted)**2 != 0:
                 raise AssertionError("Planted outcome recovery failed")
+    return splits
+
+
+def panel_coverage(rows):
+    panels = {"all": rows, "phase": [row for row in rows if row["phase_keys"]],
+              "future": [row for row in rows if row["future_key"] is not None]}
+    return {
+        panel: {"n": len(selected), "A": len({row["cue"] for row in selected})}
+        for panel, selected in panels.items()
+    }
+
+
+def clock_coverage(groups, nominal):
+    """Count nominal matches retained by each registered eligibility screen."""
+    scenarios = {"nominal": set(), "passes_minus_15_s": {-15},
+                 "passes_plus_15_s": {15}, "passes_both": {-15, 15}}
+    return {
+        scenario: {
+            group: panel_coverage([
+                row for row, failures in nominal
+                if row["group"] == group and not blocked.intersection(failures)
+            ]) for group in groups
+        } for scenario, blocked in scenarios.items()
+    }
 
 
 def summarize(cases):
@@ -497,10 +538,11 @@ def main():
     parser.add_argument("--cases", type=Path, help="write private case and loss list")
     args = parser.parse_args()
     groups, tags = load(args.buzz, args.minutes)
-    stages, all_rows, cases = assemble(groups, tags)
-    evaluate(groups, all_rows, cases)
+    stages, all_rows, cases, nominal = assemble(groups, tags)
+    splits = evaluate(groups, all_rows, cases)
     report = {"excluded_and_scored": stages, "coarse": summarize(cases),
-              "fine": summarize([row for row in cases if row["fine"]])}
+              "fine": summarize([row for row in cases if row["fine"]]),
+              "training_split": splits, "post_hoc_clock_coverage": clock_coverage(groups, nominal)}
     if args.cases:
         with args.cases.open("w", encoding="utf-8") as stream:
             for row in all_rows:

@@ -34,7 +34,30 @@ On btab row 3104 the pull raised squared log error from 0.404589 to 0.601455, ve
 
 From 1,282 listed starts, 451 lacked B phase and 321 lacked B history. The remaining first exclusions were 255 with no timely A, 40 without A phase or predictors, 23 with A ongoing, 22 without A prefix coverage, one without B prefix coverage and 73 with unstable clocks. Of 96 issued forecasts, two lacked an eligible B summary and two lacked B follow-up coverage. The clock count splits 55/18 by first failing shift (−15/+15 seconds). Minute agreement supports relative assignment of recorded marks within the nominated windows. Tag separation and shared phase or prey conditions still leave source and listening explanations open.
 
-The first internal replay admitted nominally later A starts to the shifted ongoing-mark check. Applying the frozen nominal-time prerequisite increased scored cases from 90 to 92. Donor expectations in the final replay use distinct A cues at all eligible training issues as specified, including issues with missing B follow-up. No plan thresholds or verdict rules changed. The verifier shares only the pinned release decoder and rebuilds selection by direct scans, fits with augmented least squares and checks 1,282 candidate rows, 368 predictions and 403 losses against the primary run. The primary scorer also tests prefix invariance for all 96 issued forecasts after hiding later marks and replacing the B outcome fields.
+The first internal replay admitted nominally later A starts to the shifted ongoing-mark check. Applying the frozen nominal-time prerequisite increased scored cases from 90 to 92. The verifier shares the pinned release decoder, rebuilds selection by direct scans and fits with augmented least squares. The revised replays match the original result and agree on 1,282 candidate rows, 368 predictions and 403 losses. The primary scorer tests prefix invariance after hiding later marks and replacing the B outcome fields.
+
+### Training split
+
+Each fold holds out one whole deployment, including all tags, directions and dates it spans. Both forecast ridges fit on scored B targets from the other two deployments. The donor ridge fits one row per distinct A cue from eligible issues in those same training deployments, including issues without usable B outcomes. Each replay checks that the held deployment contributes zero rows before fitting any ridge. Means, scales and coefficients are fitted on those training rows. The fitted donor model is then used to compute residuals on the held deployment.
+
+| Held deployment | Held scored B | Training deployment | Training scored B | Training issues | Distinct training donors |
+| --- | ---: | --- | ---: | ---: | ---: |
+| 2005-07-18 | 46 | 2017-07-01 / 2017-07-05 | 18 / 28 | 18 / 32 | 14 / 10 |
+| 2017-07-01 | 18 | 2005-07-18 / 2017-07-05 | 46 / 28 | 46 / 32 | 18 / 10 |
+| 2017-07-05 | 28 | 2005-07-18 / 2017-07-01 | 46 / 18 | 46 / 18 | 18 / 14 |
+
+### Post hoc clock coverage audit
+
+Both replays counted targets with usable B outcomes and nominally eligible A cues before applying the clock screens. They counted nominal phase and future matches separately, then repeated those counts within the targets that pass each screen. A missing, changed or newly ineligible cue removes its target from every panel it qualified for. On the 2005 trio, a screen passes only if both the joint and individual shifts preserve the cue. These are coverage counts from the same revealed data. The scored comparison above still requires both screens and uses nominal clocks.
+
+| Eligibility screen | Full B (A) | Phase-local B (A) | Future B (A) |
+| --- | ---: | ---: | ---: |
+| Nominal only | 162 (74) | 61 (40) | 17 (12) |
+| Pass −15 s | 109 (54) | 40 (28) | 11 (8) |
+| Pass +15 s | 135 (57) | 42 (28) | 10 (8) |
+| Pass both | 92 (40) | 28 (19) | 7 (5) |
+
+Parentheses count distinct actual A cues within each panel. The per-deployment breakdown is in both replay outputs. Even before screening, none of the deployments covered 20 future targets. Only the 2005 deployment reached both phase-local minima before screening, with 27 targets and 18 distinct cues. After both screens it had 11 targets and seven distinct cues. Each matched comparison remains inconclusive under the frozen rule.
 
 The result applies to annotated pursuits conditional on their start, on spent deployments. During baseline, [#401](https://github.com/DenisSergeevitch/whales2human/pull/401) estimates separation at 5–23 km and 40–54 km for the 2017 pairs. Range in 2005 and arrivals at B are unknown. The score cannot establish that B heard A or that the whales pursued prey together. To revisit the question, use new close synchronized deployments with verified arrivals and enough phase-matched controls, and keep B's own pace as a required comparator. No discovery changed.
 
