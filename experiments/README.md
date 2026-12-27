@@ -680,6 +680,10 @@ python3 -I experiments/cross-ocean-coda-adjacent-gap-corr/check.py --data-dir "$
 
 Expect `P1`: `S02 +0.0899` (`p=0.0001`, 118 d), `S782M +0.1512` (`p=0.0039`, 10 d), `S01 +0.0870` (`p=0.0001`, 75 d), `S19A +0.1226` (`p=0.0010`, 13 d); positive across `G1` (`>50 ms`), `G2` (`even` and `uneven`), and `G3` (`m >= 5`); `VERDICT: CROSS_OCEAN_ADJACENT_COUPLING`; and `check.py PASSED (max abs diff = 4.163e-16 < 1e-9)`.
 
+## T-3433 · BLE separation from AR40 bearing lines with both heights free
+
+[Reproduction and credits](ble-bearing-fix/README.md) · [Plan](ble-bearing-fix/plan.md). The 278.02 m fit missed the delay vector by 73.51 m against a 75 m limit. Half fits moved the B height by 231 m. Reversing time still gave 273.77 m but implausible heights.
+
 ## T-3301 · Can one moving source generate two persistent timing links?
 
 [Plan](ble-image-source/plan.md) · [Replay](ble-image-source/README.md) · [Result](../theories/current/ble-image-source.md)
@@ -697,6 +701,10 @@ python3 -I experiments/cross-ocean-coda-opening-vs-closing-var/check.py --data-d
 ```
 
 Expect `P1`: `S02 -0.2160` (`p=0.0002`, 118 d), `S782M -0.1532` (`p=0.2129`, 10 d), `S01 -0.1614` (`p=0.0004`, 75 d), `S19A -0.0315` (`p=0.8633`, 13 d); `G3_even` flat (`S02 +0.0339`, `S01 -0.0424`); `G3_uneven` negative (`S02 -0.4058`, `S01 -0.2612`, `p=0.0001`); `VERDICT: PARTIAL_OR_MIXED`; and `check.py PASSED (max abs diff = 5.551e-17 < 1e-9)`.
+
+## T-3434 · A timing check from continuous BLE sound
+
+[Reproduction and credits](ble-ship-time/README.md) · [Plan](ble-ship-time/plan.md). Both 64 s epochs favoured the nominal half-second zone over a seven-second shift. Their winning scores were 2.735 and 5.550 times the runners-up. Both injected lags were detected.
 
 ## T-3303 · Can two local arrays fix a common 3D geometry for both tracks?
 
@@ -4755,6 +4763,8 @@ interpretation audit, not a held-out test or biological replication. See the
 [T-1672 · A pause after another whale's coda, off Hawaii](hawaii-pause/README.md)
 
 [T-2561 · Loudness of a clicking whale after another whale's coda](coda-loudness/README.md)
+
+[T-3435 · One time map for two close receivers](common-tag-clock/README.md) · [Result](../theories/current/common-tag-clock.md). Check a line fitted outside both coda windows, the constant-offset exclusion and three examples of smooth receiver motion.
 
 [T-2023 · Who dives first, and camera clocks for tag days](dive-order/README.md)
 

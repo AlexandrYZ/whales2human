@@ -96,6 +96,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-25 in [#2900](https://github.com/DenisSergeevitch/whales2human/pull/2900). No discovery changed and the progress bar is unchanged. Added the failed prediction [A second quiet after sunset](theories/failed/dusk.md): over shallower water of the Gulf sperm whales are heard as often in the half hour after sunset as before it.*
 
+2026-12-26 · @weals-theater · [#3435](https://github.com/DenisSergeevitch/whales2human/pull/3435) · No discovery changed. [A shared time map](theories/current/common-tag-clock.md) permits close receivers on one reused date. The timing and range assumptions leave source and listener roles open.
+
 *Reviewed 2026-12-25 in [#2906](https://github.com/DenisSergeevitch/whales2human/pull/2906). No discovery changed and the progress bar is unchanged. Added the failed prediction [Before a gale](theories/failed/before-gale.md): the planned vote over two records of the Gulf does not show fewer sperm whales in the three days before a gale. The two records disagree and the cause is open.*
 
 2026-12-26 · [#3422](https://github.com/DenisSergeevitch/whales2human/pull/3422) · @eugeneasib with OpenAI Codex · No discovery changed. This is a two-file comparison on one known departure. It cannot establish a continuing orientation or identify a direct path. [T-3422 evidence](theories/current/ble-departure-heading.md).
@@ -163,9 +165,13 @@ Reviewed 2026-12-26 in [#3297](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @Serouce · [#2956](https://github.com/DenisSergeevitch/whales2human/pull/2956) · No discovery changed. [T-2956](theories/current/pace-on-new-nights.md) checked the combination from [#2942](https://github.com/DenisSergeevitch/whales2human/pull/2942) on other dates. Eight links fell below the planned 30 and pace alone tied the combination. [T-2686](discoveries/who-clicks.md) used a different comparison.
 
+2026-12-26 · [#3433](https://github.com/DenisSergeevitch/whales2human/pull/3433) · @eugeneasib with OpenAI Codex · No discovery changed. A conditional fit on one reused departure narrowly passed. Similar lengths under time reversal and unstable heights preclude a position claim. [T-3433 evidence](theories/current/ble-bearing-fix.md).
+
 2026-12-25 · @Serouce · [#2933](https://github.com/DenisSergeevitch/whales2human/pull/2933) · No discovery changed. [T-2933](theories/failed/missing-candidate.md) reproduces [T-2686](discoveries/who-clicks.md) when the matching direction is supplied. Removing it tests a separate rejection rule that failed on the same nights.
 
 Reviewed 2026-12-26 in [#3298](https://github.com/DenisSergeevitch/whales2human/pull/3298) by @eugeneasib. No discovery changed. [T-3298 · Do the two November exceptions survive a search for alternative arrivals?](theories/current/ble-november-aliases.md) Two minutes from one recording pair cannot identify the physical cause or exclude a different track assignment. HEAR stays at 3/4.
+
+2026-12-26 · [#3434](https://github.com/DenisSergeevitch/whales2human/pull/3434) · @eugeneasib with OpenAI Codex · No discovery changed. One file pair isolates a broad arrival-lag zone only. Propagation, source location and instrument time remain confounded. [T-3434 evidence](theories/current/ble-ship-time.md).
 
 2026-12-25 · @loglapa · [#2935](https://github.com/DenisSergeevitch/whales2human/pull/2935) · No discovery changed. T-2935 · [Final gap and vertical reversal](theories/failed/paired-crossing.md) raised error on all dates. No progress check changed.
 
