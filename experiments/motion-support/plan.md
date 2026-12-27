@@ -38,3 +38,7 @@ failure of overlap is established. Repeat dropping only the third
 March 19 score and renormalizing that date. Keep donors and masks fixed.
 Test simple known mixtures, disjoint ranges and replay from raw inputs.
 Stop after this audit. No response claim without fresh verified pairs.
+
+27 Dec before scoring. As in #3733, each five-second block supplies
+five one-second medians. Speed is the fifth minus first divided by
+four seconds between their centres. Permuting coordinates has no effect.
