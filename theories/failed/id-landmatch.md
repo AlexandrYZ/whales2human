@@ -123,3 +123,10 @@ preserved all 60 correct early assignments and reduced substitutions
 from nine to seven. Removing equally many random candidates gave
 7.42 substitutions on average. Later dates showed no reduction.
 Removing a hidden partner after filtering would overstate the benefit.
+
+## Requiring both recorders to pick each other
+
+The [return check](../../experiments/id-landback.md) prevented two
+early substitutions but discarded five correct links. Two of these
+still had unique timing support on later clicks. On four later dates
+the check changed no decisions.
