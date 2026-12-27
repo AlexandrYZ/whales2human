@@ -35,6 +35,13 @@ def inventory():
              and int(r['seconds']) >= 300]
     assert frame == [(r['recorder'], r['recording'], int(r['seconds']))
                      for r in rows(HERE / "frame.csv")]
+    if '--extra' in sys.argv:
+        for line in (HERE/'extra.sha256').read_text().splitlines():
+            digest, name = line.split()
+            if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != digest:
+                raise ValueError(name)
+        frame = [(r['recorder'], r['recording'], int(r['seconds']))
+                 for r in rows(HERE / 'extra.csv')]
     blocks = {}
     last = None
     for d in sorted({stamp[:8] for _, stamp, _ in frame}):
