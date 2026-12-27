@@ -33,6 +33,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3582 · The old beat after an early peak](early-peak.md) needs direct arrivals from identified sources on new arrays. The second recorder gained 11.29 points on average but lost in four of eight weeks.
 
+[T-3816 · Switching and recorded steps](lag-parity.md) On 194 forward and 197 reverse targets it gained .00976 and .01419 nats. Changing 15 lags cost the deletion win. Test both definitions on new direct arrivals.
+
 [T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?](repeat-contrast.md) The direction changes with overlap selection and a single date. The next test needs independently located callers on new dates.
 
 [T-3376 · Can a quarter millisecond change which clicks we count?](bin-origin.md) Moving bin boundaries changed 222 weak placements and zero strong controls. Test natural starts on new dates at equal false detections per hour.
@@ -167,11 +169,14 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3189 · Faster ongoing turns](ongoing-turn-innovation.md) had no matched comparison on eight reused dates. Check coverage and turn-phase support on synchronized paired tags before scoring heading changes.
 
+[T-3145 · When is a beat available?](clock-cutoff.md) Fitting the rhythm through the query reduced recovery of a planted shift even on identical rows. Test whether a synchronized second receiver can supply the same early anchors.
+
 [T-3450 · Five complete windows arrive too late for 325 of 641 flank forecasts](prefix-replay.md). Test prospective admission on tracks assembled entirely from past data.
 
 [T-3213 · Do the sperm whales of Blake Escarpment say what those of Dominica say?](blake-calls.md) They end their calls with a long gap, also if nobody looks for one. Whether they make the even five of Dominica is open: 105 calls that do not end late are listed and nobody has listened to them. A second place off the American coast with proven callers would tell whether this is one group or a whole sea.
 [T-3312 · Where are the whales that call at Blake Escarpment?](caller-place.md) Few calls seem to come from hunting depth. Tags on callers there, or a second recorder that hears the same calls, would settle the depths between 60 and 200 m, for which we are half blind.
 [T-3174 · Did a sperm whale make this row of clicks?](whose-clicks.md) A small network accepts many more rows of hunting whales than the pulse test, but its limit does not travel to every place. Rows from Hatteras that somebody names by listening would tell who passes there, and proven codas of a second place would be needed to teach it codas.
+[T-3823 · A moving source leaves a fixed listening direction](moving-aperture.md) while all 360 clicks reach the recorder. Look for independently tracked arrivals before calling a directional gap a pause.
 [T-3451 · Four events and thirteen clicks can give zero or two five-click bouts](slow-units.md). Measure event lengths, gaps and comparable observation time before comparing rates.
 
 [T-2960 · Gaps within archive dives](transit-dive-boundaries.md) compares 437 Norwegian dives with 237 ten-minute segments. Continuous audio and measured strokes could distinguish silent glides from missed detections.
@@ -191,6 +196,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3453 · Shared omissions let one source pass two grouping checks in 358 of 512 synthetic minutes](echo-dependence.md). Measure the waveform screen on independently labelled reflections.
 
 [T02 · Double-turn rhythm](double-turn-rhythm.md) needs more distinguishable next openings after an extra marked turn and independent attribution for both sources.
+
+[T-3813 · A random second look](random-list.md) estimates the count of equal neighbors after selective omissions. Looking at whole gaps helps when changes go missing and can hurt for missed repeats.
 
 [T-2862 · Shared starts and incomplete coverage](shared-start-bounds.md) checks the limits of the click catalogue. Synchronized audio on both occupied tags through the descent is needed to tell which whale started.
 
