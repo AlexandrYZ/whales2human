@@ -80,7 +80,7 @@ Intervals are 95% over whole weeks. A share can come out above 100% because it i
 
 ## The test we did not run
 
-Our [plan](../../experiments/turn-to-starter/gate.md) wanted to know first whether enough clean beginnings are left to ask if hunting whales turn towards a neighbour that begins. It set three conditions before the sound was opened. The search passed two, and the third failed. By our model 38% of the beginners that pass as clean had still clicked before, so the 1,158 listeners are worth 447, and 910 were needed ([output](../../experiments/turn-to-starter/results/even/tell.txt)). Counting one vote for each listener gives 699, also too few ([output](../../experiments/turn-to-starter/results/even/beside.txt)). So no course of any whale was read.
+Our [plan](../../experiments/turn-to-starter/gate.md) wanted to know first whether enough clean beginnings are left to ask if hunting whales turn towards a neighbour that begins. It set three conditions before the sound was opened. The search passed two, and the third failed. The test was meant for the 31 other deployments. By our model 38% of the beginners that pass as clean had still clicked before, so the 1,158 listeners that we expect there beside them are worth 447, and 910 were needed ([output](../../experiments/turn-to-starter/results/even/tell.txt)). Counting one vote for each listener gives 699, also too few ([output](../../experiments/turn-to-starter/results/even/beside.txt)). So no course of any whale was read.
 
 ## A second program
 
@@ -99,6 +99,6 @@ The method was put into words only after the score. Until then the search stood 
 
 ## Next test
 
-**The same search at a second recorder.** If a faint train lies before about half of them there too, and as rarely before the loud ones, the rougher rule without the sound could be tried on all 32 deployments of the tables. A test of turning needs about twice as many clean beginnings as this recorder has.
+**The same search at a second recorder.** If a faint train lies before about half of them there too, and as rarely before the loud ones, the rougher rule without the sound could be tried on all 32 deployments of the tables. It would not open the way to a test of turning: by this recorder's share all 31 other deployments together hold about half of what that test needs.
 
 Sound: [ADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), University of New Hampshire and JASCO, kept by NOAA. Single clicks: @lemonleks, [#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986). No sound is published here.
