@@ -11,12 +11,13 @@ That one delay is not enough is known ([Thode 2004](https://doi.org/10.1121/1.17
 | Check | Asked | Got |
 | --- | --- | --- |
 | 1. Bahamas, seven whales, five hydrophones ([SMONACO](../../SOURCES.md#smonaco-bahamas-workshop-recordings)). One hydrophone and its echo must give depth and distance | true value in the 90% range in 80% of pieces | **missed**: depth 73%, distance 36% |
-| 2. Landers with two microphones on a mast ([SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)), 45 tracks, 5 days. Delay and click angle must predict the angle of the echo | 80% of tracks | **87%**, 45% with angles swapped |
+| 2a. Landers with two microphones on a mast ([SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)), 45 tracks, 5 days. The delay alone must predict the angle of the click | 80% of tracks | 98%, but **empty**: 93% with angles swapped |
+| 2b. The same tracks. Delay and click angle must predict the angle of the echo | 80% of tracks | **87%**, 45% with angles swapped |
 | 3. Calls of one tagged whale with a depth meter ([S06](../../SOURCES.md#s06-depth-and-posture), sound of [S07](../../SOURCES.md#s07-wham-clips)). The delay must give the depth within 10% or 5 m | 80% | 13 of 16, a second look at one whale |
 
-**Check 1.** The echoes were right: 73% stood within 30 ms of where the arrival times at all five hydrophones put them. But one steady delay fits a whole curve of places, near and shallow or far and deep, and our range assumed that every place was equally likely. [T-3251](measured-whales.md) found that two of these seven whales are probably doubles.
+**Check 1.** 90 of 213 pieces had an echo at p < .01. These echoes were right: 73% of the 90 stood within 30 ms of where the arrival times at all five hydrophones put them. But one steady delay fits a whole curve of places, near and shallow or far and deep, and our range assumed that every place was equally likely. [T-3251](measured-whales.md) found that two of these seven whales are probably doubles.
 
-**Check 2.** The click's angle narrowed the depth from 770 to 110 m in the middle. We first reported 81% of 109 tracks on 13 days. 64 of them lie on recorder dates that [T-1545](../../experiments/adeon-coupling.md#the-held-out-files) keeps closed for click timing between whales. We had measured single whales there, no timing between two, but we should have said so. They are left out now, and none of their numbers is shared.
+**Check 2.** The click's angle narrowed the depth from 770 to 110 m in the middle. We first reported 81% of 109 tracks on 13 days. 64 of them lie on recorder dates that [T-1545](../../experiments/adeon-coupling.md#the-held-out-files) keeps closed for click timing between whales. We had measured single whales there, no timing between two, but we should have said so. They are left out now, and none of their numbers is shared. **We took them out after the score was known, and that raised it from 81% to 87%.** The reason was the reservation, not the score, but 87% is no clean test.
 
 **Check 3.** We first reported 11 of 14. That version of the program no longer exists, so the number is withdrawn.
 
@@ -29,25 +30,34 @@ That one delay is not enough is known ([Thode 2004](https://doi.org/10.1121/1.17
 | the whale with the tag | 5 | 5 | 0 | 0 |
 | another whale | 16 | 10 | 6 | 0 |
 
-A surface echo at the tag cannot show more than the depth of the tag, and shows just that when the caller is right below or close by. So our first table, which called these numbers depths "if the caller carried the recorder", said too much. Clips 1410 to 1417 (143 to 75 ms) are the tagged whale coming up, not the caller. In the six smaller ones, all within a minute, the caller may have been higher or farther away. The meter there is read off up to a minute away from its nearest reading, so we claim nothing.
+A surface echo at the tag cannot show more than the depth of the tag, and shows just that when the caller is right below or close by. So our first table, which called these numbers depths "if the caller carried the recorder", said too much. Clips 1410 to 1417 (143 to 75 ms) are the tagged whale coming up, not the caller. For 8 of the 16 the depth of the tag is a guess: they lie in a gap of 2,778 s (46 minutes) between two meter readings of our table. These are all six smaller ones, and two of the ten matches (`s07_1355`, `1356`). **Without them it is 8 of 8.** So the six say nothing about where the caller was.
 
-Three more clips cannot be joined safely, among them `s07_1284`, whose 202 m would be impossible at 155 to 163 m. Two calls of the table fit it equally well.
+Three more clips cannot be joined safely, among them `s07_1284`, whose 202 m would be impossible at 155 to 163 m. Two calls of the table fit it equally well. The next clip, `s07_1285`, has the same delay, 263 ms, at a meter depth of 201.7 m. So perhaps the echo is right and only the join is wrong: a guess from one neighbour.
 
 ## Every call we have sound for
 
-11,774 calls, by three standings that should not be added up:
+We tested 11,774 calls. By the plan a collection counts only with 50 or more control calls, of which at most 2% look like an echo.
+
+| Collections | Calls | What can be said |
+| --- | ---: | --- |
+| 9 that pass | **3,341** | **19 calls with an echo** (15 clips, 4 of the tagged whale) |
+| 5 that miss the 2%: Pearl and Hermes 2.3%, Gulf matches 2.2%, tags of 2018 2.7%, Dominica boats 2.5%, Watkins 4.9% | 8,384 | no verdict |
+| 10 with too few controls | 49 | no verdict |
+
+The rule of the plan made 24 hits, as in [collections.csv](../../experiments/echo-forensics/collections.csv). Four were click tails and one was the call's own next click, which leaves 19.
+
+Two more groups should not be added to these:
 
 | | Calls with an echo |
 | --- | ---: |
-| By the rule of the plan (15 clips, 4 of the tagged whale) | **19** |
 | Only by a second rule made after the first reading (clips) | 6 |
-| Tags of 2018, by the second rule. **This collection failed our own control limit** (2.7%, limit 2%), so by the plan it names no call | 9 |
+| Tags of 2018, by the second rule, in a collection without a verdict | 9 |
 
-All of the first two lines come from one tag on one day, 2 March 2015, or from the same block of clips, except `dswp_207`. They are not independent, and no call is counted in both collections. The clicks moved by 4 seconds, our control, exist for only 299 looks at 429 clips, because many clips are too short.
+The 19 and the 6 come from one tag on one day, 2 March 2015, or from the same block of clips, except `dswp_207`. They are not independent, and no call is counted in both collections. The clicks moved by 4 seconds, our control, exist for only 299 looks at 429 clips, because many clips are too short.
 
 Four of the eight hits of the tagged whale were dropped as click tails: `s07_1364`, `1393`, `1394` and `1395` at 40 or 41 ms, where the meter showed 191, 135, 129 and 124 m.
 
-Pearl and Hermes (3,987 calls) had more strong delays than its control (7.0% against 2.3%), but missed the same limit. In the Gulf, on reefs and off Hawaii there was no more than chance.
+Pearl and Hermes (3,987 calls) had more strong delays than its control, 7.0% against 2.3%, but it gets no verdict. In the collections of reefs, dolphins and the Hawaii array that pass, no call has an echo by the rule.
 
 ## Three traps
 

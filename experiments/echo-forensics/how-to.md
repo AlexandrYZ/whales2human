@@ -9,7 +9,7 @@ An echo is a second look at the same whale. One echo gives one equation, and dep
 | Recorder | What the surface echo gives |
 | --- | --- |
 | On the calling whale (tag) | The depth of the tag, and so of the caller: `tag` |
-| On another whale | At most the depth of the TAG, and nothing about the caller. In 10 of 16 such clips the delay gave the depth of the tag within 3% |
+| On another whale | At most the depth of the TAG, and nothing about the caller. In 8 of 8 such clips with a meter reading close by, the delay gave the depth of the tag within 3% |
 | On the seabed, depth known | A curve of places: `track`, then add a fact |
 | Near the surface (boat, towed) | An angle at best, no depth |
 | Place or depth unknown | Only whether there is an echo |
@@ -28,7 +28,7 @@ In: `id t1 t2 ...`. Out: `id p delay_ms strength_db limit_db click_db`.
 - Always run it again with `shift=-4` and `shift=4`. If more than 2% of those reach p < .01, do not use the collection.
 - Many calls: correct for many tests (5% false discovery) inside each collection.
 - Hits up to 45 ms, or at the edge of the search, are the click's own tail. Drop them.
-- Expect few. Of 11,774 calls 19 had an echo by the rule of the plan. A smooth change of delay from call to call is stronger evidence than one strong echo.
+- Expect few. Of 3,341 calls in collections with good controls 19 had an echo by the rule of the plan. A smooth change of delay from call to call is stronger evidence than one strong echo.
 - No echo found is not "no echo". Say "undecided".
 
 For steady clicking use `verdict` on a table of clicks. "Undecided" is the normal answer with many whales.
