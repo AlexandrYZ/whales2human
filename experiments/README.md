@@ -1,5 +1,6 @@
 # Reproduce the findings
 
+[T-3996 · Recent companion motion and a 20-second forecast](recheck-s06-paired-invariant-motion/README.md) · [Plan](recheck-s06-paired-invariant-motion/plan.md). Run score.py and check.py with the two S06 directories and the wear table as shown in the result. Expect 1,846 directional forecasts and a 0.157% gain.
 [T-2256 · Search-click phase after a coda](../theories/current/coda-search-phase.md#replay) · [Frozen plan](recheck-coda-search-phase/plan.md). Rebuild the four spent Hawaiian click tables from pinned blobs. Expect 26 eligible opportunities, one matched shift and zero scorable interrupted pairs.
 
 [T-1443 · Three-way wearer-form audit](recheck-wearer-repertoire/README.md) · [Frozen plan](recheck-wearer-repertoire/plan.md) · Reconstruct the original 145 corrected returns and the only eligible three-way comparison with two standard-library replays.
