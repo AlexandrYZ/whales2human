@@ -113,13 +113,65 @@ chosen with the outcomes in hand. It would need a fresh test.
 
 ## What could this study detect?
 
-Before using the outcomes we simulated 200 panels for each shortening
-rate with the issue counts above, idealized histories and noise.
-Both 5% margins and a majority of group wins occurred 4 times at zero
-shortening, 52 times at a quarter and 122 times at a half. Without 2 March
-the counts were 3, 54 and 125. These are only the prediction screens.
-The simulation omits detection, mislabeling and the full decision gates.
-Even under its assumptions the quarter effect often escapes detection.
+**The original simulation used a narrower range of lags than the
+recordings.** It drew 5 to 180 ms. As [@crimeacs pointed out](https://github.com/DenisSergeevitch/whales2human/pull/3822#issuecomment-8121845841),
+the 92 primary cases span 12 to 428 ms and 34 (37%) exceed 180 ms.
+We kept the original simulation and added a [post-score check](../../experiments/second-click-lag/sensitivity.md)
+using those 92 histories, lags and group assignments.
+
+Each cell counts simulations in which the correction beat both
+alternatives by at least 5% and beat history in a majority of groups.
+The planted rate is the fraction of excess starting lag subtracted
+from B's first interval. At zero, a pass is a false positive.
+
+| Inputs | Noise SD | Zero | Quarter | Half |
+| --- | ---: | ---: | ---: | ---: |
+| Original synthetic, before scoring | 25 ms | 4/200 | 52/200 | 122/200 |
+| Recorded histories, after scoring | 25 ms | 0/300 | 185/300 | 275/300 |
+| Recorded histories, after scoring | 62 ms | 2/300 | 43/300 | 126/300 |
+
+With recorded histories, the quarter effect passed in **62%** of draws
+at 25 ms noise and **14%** at 62 ms. The corresponding 95% Monte Carlo
+intervals are 56-67% and 11-19%. They describe simulation error only.
+The second noise level approximates the observed spread of changes in
+B's opening (62.3 ms), which includes more than noise. The comment
+reported 199/300 and 37/300. Our seeded runs give different counts
+and the same dependence on the assumed noise level.
+
+Without 2 March, the original synthetic counts were 3, 54 and 125 of
+200. With recorded histories the quarter effect passed 174/300 at 25 ms
+and 50/300 at 62 ms. Several inputs changed together, including sample
+size, histories and lags. We cannot attribute the difference to lag
+range alone. These checks hold selection fixed and omit detection,
+mislabeling and the other decision gates.
+
+## Checks on the recorded intervals
+
+As a positive control, we subtracted a quarter of (lag - 92.5 ms) from
+each recorded B interval, keeping earlier histories fixed.
+The correction then missed by **29.87 ms**, versus 38.09 for repeat
+and 39.26 for history. It beat history in six of eight groups. This
+shows that the forecast can recover a change we imposed.
+
+On the original values of these same intervals, the within-tag slope
+of B's change from its previous opening against lag was +0.068 ms per
+ms. Resampling whole blocks within each tag gave a descriptive 95%
+range of -0.017 to +0.151. The proposed -0.25 lies outside that range
+for these marks. This comparison conditions on the selected recordings.
+
+**Which lags accounted for the loss?** We used the 150 ms split from
+the comment after seeing the scores. Refitting separately changes the
+training examples, the typical lag and the weights. To account for the
+original 19.24 ms loss, we also kept all forecasts and weights fixed.
+
+| Starting lag | Cases | History, refit | Correction, refit | Contribution to original loss |
+| --- | ---: | ---: | ---: | ---: |
+| Up to 150 ms | 53 | 25.90 ms | 27.48 ms | 11.33 ms |
+| Above 150 ms | 39 | 24.47 ms | 31.90 ms | 7.91 ms |
+
+The shorter-lag refit lost by only 1.58 ms. With the original forecasts
+the longer lags accounted for 41% of the excess error. The split gives
+no evidence for a biological threshold at 150 ms.
 
 This result concerns one forecast of recorded marks. It leaves biological
 adjustment open. A useful next test needs separate sources on synchronized
@@ -131,4 +183,6 @@ observations, [S19A](../../SOURCES.md#s19a-retagged-deployment) and
 [S01](../../SOURCES.md#s01-dominica-dialogues) are in the plan. The automated
 research workflow chose and tested the rule. An independent implementation
 from the written plans reproduced the counts, primary errors, matched
-comparison and exact bounds on the same records.
+comparison and exact bounds on the same records. A separate replay
+also reproduced the additional full-sample simulation counts,
+the planted change and the lag split.
