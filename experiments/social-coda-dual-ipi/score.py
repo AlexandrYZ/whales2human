@@ -139,22 +139,22 @@ def echo_outcome(row: dict, d1: float, d2: float) -> str:
     c2 = e2 is not None and qe2 >= Q_PRIMARY and _non_edge([e2])
     if c1 and c2:
         all4 = [d1, d2, float(e1), float(e2)]
-        if max(all4) - min(all4) <= MATCH_TOL_MS:
+        if round(max(all4) - min(all4), 6) <= MATCH_TOL_MS:
             return "matched_4h"
     cand_shifts = _candidate_shifts(row)
-    if c1 and abs(float(e1) - d1) > MATCH_TOL_MS and any(abs(float(e1) - (d1 + bs)) <= SEABED_SHIFT_TOL_MS for bs in cand_shifts):
+    if c1 and round(abs(float(e1) - d1), 6) > MATCH_TOL_MS and any(round(abs(float(e1) - (d1 + bs)), 6) <= SEABED_SHIFT_TOL_MS for bs in cand_shifts):
         return "shifted_seabed"
-    if c2 and abs(float(e2) - d2) > MATCH_TOL_MS and any(abs(float(e2) - (d2 + bs)) <= SEABED_SHIFT_TOL_MS for bs in cand_shifts):
+    if c2 and round(abs(float(e2) - d2), 6) > MATCH_TOL_MS and any(round(abs(float(e2) - (d2 + bs)), 6) <= SEABED_SHIFT_TOL_MS for bs in cand_shifts):
         return "shifted_seabed"
     sh1, sh2 = _f(row, "e1_shift_d1_q") or 0.0, _f(row, "e2_shift_d2_q") or 0.0
     if any(bs > SEABED_SHIFT_TOL_MS for bs in cand_shifts):
-        if sh1 >= Q_PRIMARY and (e1 is None or abs(float(e1) - d1) > MATCH_TOL_MS):
+        if sh1 >= Q_PRIMARY and (e1 is None or round(abs(float(e1) - d1), 6) > MATCH_TOL_MS):
             return "shifted_seabed"
-        if sh2 >= Q_PRIMARY and (e2 is None or abs(float(e2) - d2) > MATCH_TOL_MS):
+        if sh2 >= Q_PRIMARY and (e2 is None or round(abs(float(e2) - d2), 6) > MATCH_TOL_MS):
             return "shifted_seabed"
     if c1 or c2:
         vals = [d1, d2] + ([float(e1)] if c1 else []) + ([float(e2)] if c2 else [])
-        if max(vals) - min(vals) > MATCH_TOL_MS:
+        if round(max(vals) - min(vals), 6) > MATCH_TOL_MS:
             return "disagreed_other"
         return "partial_agree"
     return "echo_unclear"
@@ -193,7 +193,7 @@ def _sens_match(row: dict, prefix: str) -> bool:
     if any(v is None for v in vals) or min(qs) < Q_PRIMARY:
         return False
     fvals = [float(v) for v in vals if v is not None]
-    return _non_edge(fvals) and (max(fvals) - min(fvals) <= MATCH_TOL_MS)
+    return _non_edge(fvals) and (round(max(fvals) - min(fvals), 6) <= MATCH_TOL_MS)
 
 
 def summarize_group(rows: list[dict], low_only: bool) -> dict:
@@ -203,7 +203,7 @@ def summarize_group(rows: list[dict], low_only: bool) -> dict:
         qd1, qd2 = _f(r, "d1_q") or 0.0, _f(r, "d2_q") or 0.0
         if d1 is None or d2 is None or min(qd1, qd2) < Q_PRIMARY:
             continue
-        if not _non_edge([d1, d2]) or abs(d1 - d2) > MATCH_TOL_MS:
+        if not _non_edge([d1, d2]) or round(abs(d1 - d2), 6) > MATCH_TOL_MS:
             continue
         if low_only and max(d1, d2) >= LOW_CUT_MS:
             continue
@@ -260,7 +260,7 @@ def summarize_group(rows: list[dict], low_only: bool) -> dict:
             if w1 == w2:
                 continue
             decoy_n += 1
-            if max(d1, d2, e1, e2) - min(d1, d2, e1, e2) <= MATCH_TOL_MS:
+            if round(max(d1, d2, e1, e2) - min(d1, d2, e1, e2), 6) <= MATCH_TOL_MS:
                 decoy_hit += 1
     decoy_rate = (decoy_hit / float(decoy_n)) if decoy_n else 0.0
 
@@ -281,7 +281,7 @@ def summarize_group(rows: list[dict], low_only: bool) -> dict:
                     continue
                 dn += 1
                 comb = (e_pool[i][1], e_pool[i][2], e_pool[j][3], e_pool[j][4])
-                if max(comb) - min(comb) <= MATCH_TOL_MS:
+                if round(max(comb) - min(comb), 6) <= MATCH_TOL_MS:
                     dh += 1
             if dn > 0:
                 valid += 1
@@ -307,7 +307,7 @@ def summarize_group(rows: list[dict], low_only: bool) -> dict:
         if (low_only and max(dv, ev) >= LOW_CUT_MS) or ((not low_only) and max(dv, ev) < LOW_CUT_MS):
             continue
         c2_n += 1
-        if abs(dv - ev) <= MATCH_TOL_MS:
+        if round(abs(dv - ev), 6) <= MATCH_TOL_MS:
             c2_hit += 1
 
     e_rows = [r for r, _, _, _ in e_clear]
@@ -362,7 +362,7 @@ def noise_control_summary(rows: list[dict]) -> dict:
         if not _non_edge(fvals):
             continue
         clear_4h += 1
-        if max(fvals) - min(fvals) <= MATCH_TOL_MS:
+        if round(max(fvals) - min(fvals), 6) <= MATCH_TOL_MS:
             match_4h += 1
             if max(fvals) < LOW_CUT_MS:
                 low_match_4h += 1
@@ -376,7 +376,7 @@ def direct_only_audit(rows: list[dict]) -> dict:
         qd1, qd2 = _f(r, "d1_q") or 0.0, _f(r, "d2_q") or 0.0
         if d1 is None or d2 is None or min(qd1, qd2) < Q_DIRECT_AUDIT:
             continue
-        if max(d1, d2) >= LOW_CUT_MS or not _non_edge([d1, d2]) or abs(d1 - d2) > MATCH_TOL_MS:
+        if max(d1, d2) >= LOW_CUT_MS or not _non_edge([d1, d2]) or round(abs(d1 - d2), 6) > MATCH_TOL_MS:
             continue
         pairs += 1
         d_mid = 0.5 * (d1 + d2)
@@ -384,9 +384,9 @@ def direct_only_audit(rows: list[dict]) -> dict:
         clr = [(float(v), _f(r, f"{k}_q") or 0.0) for k in ("e1", "e2") if (v := _f(r, f"{k}_ipi_ms")) is not None and (_f(r, f"{k}_q") or 0.0) >= Q_DIRECT_AUDIT]
         if clr:
             echo_clear += 1
-            if any(abs(v - d_mid) <= MATCH_TOL_MS for v, _ in clr):
+            if any(round(abs(v - d_mid), 6) <= MATCH_TOL_MS for v, _ in clr):
                 echo_agrees += 1
-            elif any(abs(v - (d_mid + bs)) <= SEABED_SHIFT_TOL_MS for v, _ in clr for bs in cand_shifts):
+            elif any(round(abs(v - (d_mid + bs)), 6) <= SEABED_SHIFT_TOL_MS for v, _ in clr for bs in cand_shifts):
                 echo_shifted += 1
     return {"direct_low_pairs": pairs, "with_clear_echo": echo_clear, "echo_agrees": echo_agrees, "echo_shifted": echo_shifted}
 

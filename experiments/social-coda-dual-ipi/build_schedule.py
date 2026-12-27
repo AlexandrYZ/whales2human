@@ -23,6 +23,7 @@ PRIOR_RECORDING_CSVS = [
     "experiments/own-clicks/recordings.csv",
     "experiments/seabed-copy/recordings.csv",
     "experiments/pacific-fast-start/seabed-echo.csv",
+    "experiments/weber-openwhale/openwhale_5_10_even_candidates.csv",
 ]
 STRETCHES_CSV = "experiments/who-calls-next/stretches.csv"
 BACKGROUND_FILES_CSVS = [
@@ -194,6 +195,12 @@ def _norm_dep_from_name(raw_name: str) -> str:
     m2 = re.match(r"^(equator|kingman|kauai|saipan|tinian|wake|ladd)_(\d{2})(?:$|_)", base)
     if m2:
         return f"{short_map[m2.group(1)]}_{m2.group(2)}"
+    if base.startswith("gofmx_dt08"):
+        return "gofmx-dt_08"
+    if base.startswith("hat04a") or base.startswith("hat_a_04"):
+        return "hat-a_04"
+    if base.startswith("jax11d") or base.startswith("jax_d_11"):
+        return "jax-d_11"
     return ""
 
 
@@ -235,8 +242,10 @@ def load_prior_exclusions(repo_root: pathlib.Path) -> tuple[set[str], dict[str, 
                     continue
                 base = fn.rsplit("/", 1)[-1]
                 used_basenames.add(base)
-                d_str, _ = parse_stamp_date(base)
-                _block(dep or _norm_dep_from_name(base), d_str)
+                norm_d = dep or _norm_dep_from_name(base)
+                if norm_d and STAMP_RE.search(base):
+                    d_str, _ = parse_stamp_date(base)
+                    _block(norm_d, d_str)
 
     st_path = repo_root / STRETCHES_CSV
     if not st_path.is_file():
@@ -339,7 +348,15 @@ def build(out_path: pathlib.Path, repo_root: pathlib.Path) -> None:
         flacs_all = []
         for fld in folders:
             flacs_all.extend(it for it in list_objects(fld + "audio/") if it["name"].endswith(".flac"))
-        flacs = [it for it in flacs_all if it["name"] not in bg_objects and it["name"].rsplit("/", 1)[-1] not in used_basenames]
+        flacs = []
+        for it in flacs_all:
+            base = it["name"].rsplit("/", 1)[-1]
+            if it["name"] in bg_objects or base in used_basenames:
+                continue
+            d_str, _wk = parse_stamp_date(base)
+            if d_str in blocked_dates.get(dep, set()):
+                continue
+            flacs.append(it)
         flacs.sort(key=lambda it: it["name"])
         chosen = evenly_spaced(flacs, cap)
         print(

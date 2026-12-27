@@ -284,6 +284,8 @@ def test_8_verdicts_and_score_check_parity() -> None:
     r_partial = {**r1, "deployment": "d1", "iso_week": "2020-W01", "date_utc": "2020-01-03", "block_utc": "2020-01-03T00:00:00Z", "e2_q": "1.3"}
     # Two-half spread > 0.15 ms (D=2.60/2.60, E1=2.50, E2=2.70 -> spread 0.20) MUST be disagreed_other!
     r_spread = {**r1, "deployment": "d1", "iso_week": "2020-W01", "date_utc": "2020-01-04", "block_utc": "2020-01-04T00:00:00Z", "d1_ipi_ms": "2.600", "d2_ipi_ms": "2.600", "e1_ipi_ms": "2.500", "e2_ipi_ms": "2.700"}
+    # Exact 0.150 ms float/Decimal boundary in direct_only_ab (D=2.400/2.420 -> mid 2.410, E1=2.260 -> diff 0.150)
+    r_bdry = {**r1, "track_class": "foraging", "d1_ipi_ms": "2.400", "d2_ipi_ms": "2.420", "e1_ipi_ms": "2.260", "e2_q": "1.0"}
     # Edge-pinned row MUST be excluded
     r3 = {**r1, "iso_week": "2020-W03", "date_utc": "2020-01-16", "block_utc": "2020-01-16T00:00:00Z", "d1_ipi_ms": "2.200", "d2_ipi_ms": "2.200", "e1_ipi_ms": "2.200", "e2_ipi_ms": "2.200"}
     # Exact 4.000 vs 4.300 boundary tests float vs Decimal parity in Stratum C bridge
@@ -299,7 +301,7 @@ def test_8_verdicts_and_score_check_parity() -> None:
         tp = pathlib.Path(td) / "tracks.tsv"
         bp = pathlib.Path(td) / "bridge.tsv"
         pp = pathlib.Path(td) / "processed.tsv"
-        pipeline.write_tsv(tp, pipeline.TRACK_FIELDS, [r1, r2, r_fuzzy_shift, r_partial, r_spread, r3])
+        pipeline.write_tsv(tp, pipeline.TRACK_FIELDS, [r1, r2, r_fuzzy_shift, r_partial, r_spread, r_bdry, r3])
         pipeline.write_tsv(bp, pipeline.BRIDGE_FIELDS, b_rows)
         pipeline.write_tsv(pp, ["stratum", "deployment", "file_name", "file_sha256", "n_blocks", "n_tracks", "error"], p_rows)
         res = score.score_files(tp, bp, pp)
