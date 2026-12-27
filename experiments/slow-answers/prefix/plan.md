@@ -138,3 +138,17 @@ measured arrivals. Do not tune on misses.
 Run `python3 -I experiments/slow-answers/prefix/audit.py DIRECTORY` with
 Python 3.12 and DuckDB 1.4.3. Print per-recording exclusions and counts
 above. Recount key timing comparisons independently from source tables.
+
+### Implementation details fixed before scoring, 27 December
+
+Use the parent centisecond A and B clocks for deadlines, onset cuts and
+phase, actual matched times for grouping. Score D on a file truncated
+strictly before the deadline (so a late prefix is unavailable). For the
+B check and the deletion controls use the file through its integer length,
+accept D up to that length inclusive. For masks require recording fit
+and a unique anchor for the row under test, independently of the partner
+and deadline, with right isolation observed. Repeat the onset audit with
+the old clock alone (14 s bound), and show the result without each week.
+No pseudocounts. Unresolved prefix comparisons remain in the denominator
+as unknowns. Keep matched hits in the pre-A history analysis even if
+the A prefix fails. Check pre-D history only when D exists and B is later.
