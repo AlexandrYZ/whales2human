@@ -152,6 +152,12 @@ def contrast(events):
     for a, b, t in events:
         offset = a.offset - b.offset
         controls = list(b.controls(t, a, offset))
+        # A click at the decision boundary or any replacement of the
+        # subsequent click list must leave the eligibility screen unchanged.
+        original = b.k
+        b.k = np.append(original[original < t], [t, t + .5])
+        assert b.searching(t)
+        b.k = original
         overlap = np.any((a.k + offset >= t-40) & (a.k + offset < t+30))
         obs = b.changes(t) if b.complete(t) else None
         print(a.name, b.name, "D,L", obs, "A clicks", bool(overlap))
