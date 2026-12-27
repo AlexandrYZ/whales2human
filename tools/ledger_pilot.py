@@ -727,7 +727,7 @@ def join_additions(first: list[str], second: list[str]) -> list[str]:
 def combine_additions(rel: str, base: str, main: str, branch: str) -> str:
     """Three-way merge keeping main's lines, then the branch's; raise ValueError unless both only add lines there."""
     base, main, branch = (t if not t or t.endswith("\n") else t + "\n" for t in (base, main, branch))
-    size = 99
+    size = 1 + max(len(ln) for t in (base, main, branch) for ln in t.split("\n"))  # No line can look like a marker.
     with tempfile.TemporaryDirectory() as tmp:
         for name, text in (("base", base), ("main", main), ("branch", branch)):
             (Path(tmp) / name).write_bytes(text.encode("utf-8"))
@@ -741,7 +741,13 @@ def combine_additions(rel: str, base: str, main: str, branch: str) -> str:
     hunk: list[list[str]] = []
     conflicting: set[str] = set()
     for line in res.stdout.decode("utf-8").split("\n"):
-        if line.startswith(">" * size):
+        if not line.startswith(tuple(mark * size for mark in "<|=>")):
+            (hunk[-1] if hunk else merged).append(line)
+        elif line[0] != "<|=>"[len(hunk)]:
+            raise ValueError("conflict markers out of order")
+        elif line[0] != ">":
+            hunk.append([])
+        else:
             first, replaced, second = hunk
             changed = [ln for ln in replaced if ln.strip()]
             if changed:
@@ -749,10 +755,8 @@ def combine_additions(rel: str, base: str, main: str, branch: str) -> str:
             merged += join_additions(first, second)
             conflicting.update(first, second)
             hunk = []
-        elif line.startswith(("<" * size, "|" * size, "=" * size)):
-            hunk.append([])
-        else:
-            (hunk[-1] if hunk else merged).append(line)
+    if hunk:
+        raise ValueError("unfinished conflict section")
     text = "\n".join(merged)
     base_lines = Counter(base.split("\n"))
     main_keys, branch_keys, text_keys = (

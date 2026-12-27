@@ -651,6 +651,26 @@ def test_resolve_ignores_a_changed_blank_line() -> None:
     print("PASS: resolve combines a region whose only existing line is blank")
 
 
+def test_resolve_keeps_text_that_looks_like_a_marker() -> None:
+    rel = "experiments/README.md"
+    for mark, into_main in itertools.product("=<|>", (False, True)):
+        suffix = f"Heading\n{mark * 99}\nFinal note.\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            start_merge(
+                repo,
+                replace_in(rel, suffix, "Branch line.\n" + suffix),
+                replace_in(rel, suffix, "Main line.\n" + suffix),
+                base_edit=append(rel, "\n" + suffix),
+                into_main=into_main,
+            )
+            res = resolve(repo, *["--into-main"] * into_main)
+            assert res.returncode == 0, res.stderr
+            text = (repo / rel).read_text(encoding="utf-8")
+            assert text.endswith("\nMain line.\n\nBranch line.\n" + suffix), text
+    print("PASS: resolve keeps all text after a line that looks like a conflict marker")
+
+
 def test_resolve_accepts_the_same_edit_and_a_new_heading() -> None:
     rel = "theories/failed/README.md"
     same_edit = replace_in(rel, "| F | f |", "| F | fixed |")
@@ -765,6 +785,7 @@ def main() -> None:
     test_resolve_without_trailing_newline()
     test_resolve_joins_blocks_and_rows()
     test_resolve_ignores_a_changed_blank_line()
+    test_resolve_keeps_text_that_looks_like_a_marker()
     test_resolve_accepts_the_same_edit_and_a_new_heading()
     test_resolve_reports_malformed_rows_after_staging()
     test_resolve_refusals_change_nothing()
