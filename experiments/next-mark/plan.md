@@ -6,6 +6,8 @@ Can we predict a wait across an imposed gap before trying to interpret real inte
 
 ## Shared cases
 
+**Replay clarification, 27 December (after scoring).** Treat the decimal times as exact. Use integer ticks of 10⁻¹³ s, keep twice P as the sum of the two middle intervals and compare rational boundaries before rounding, including offsets and outcome thresholds. Rounding input times to binary floats first can change which marks qualify, hence later ordinals and offsets. This specifies the original implementation, not a new filter.
+
 Use [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), Tiago A. Marques and the tagging teams, SpermWhaleCueRates revision `f35af43d1978877a95bf832dc5c2b2725512b377`. Match `clall.txt` to `ListOfTagsUsed.txt` by exact tag name. Exclude unmatched names and Dominica. Sort distinct `sss` seconds within tag. Do not select by depth, later clicks or buzz labels. Combine tags by region and deployment date (year and day of year), not by estimated calendar time of a click. Partial records count as lists. A group can span recording dates; deployment dates cannot establish independent encounters.
 
 Take the first mark t ending six consecutive intervals each in [0.3, 1.5] seconds and within 15% of their median P. Repeat at least 30 s after the last selected t. Number selections K from 1 within tag. For u take the first eight SHA-256 bytes of UTF-8 `clock1|TAG|K` (original name, decimal K), unsigned big-endian divided by 2^64. Fix t and predict without seeing any intervening marks. Set E = t + h + uP for h = 5 s (primary), 0 and 10 s (paired controls). Y is the wait from E to the first mark strictly after E divided by P, capped at 1; assign 1 if none remains. F = 1 − frac(h/P + u).

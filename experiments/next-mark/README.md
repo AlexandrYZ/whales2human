@@ -22,6 +22,8 @@ Source: Tiago A. Marques and the original multi-site DTAG field and click annota
 
 ## Calculation
 
+Keep decimal seconds exact through selection and binning. `cohort.py` uses 10⁻¹³ s ticks, twice the median interval and integer comparisons at boundaries. Subtracting floating-point timestamps instead can change the first qualifying mark and the numbering of subsequent draws. See the [exploratory plans and stopping rules](plan.md).
+
 - **One cohort.** Match metadata tag names exactly, exclude Dominica and cues without metadata, and sort unique elapsed `sss` per tag. Ignore depth and do not use metadata `nclicks` as the number of listed marks. Take the earliest mark `t` with six preceding consecutive intervals (ending at `t`) in `[0.3, 1.5]` seconds, each within 15% of their median `P`. Repeat no earlier than `t+30 s` using the same rule.
 - **Fixed targets.** From the first eight SHA-256 bytes of `clock1|tag|k` as an unsigned big-endian integer divided by `2^64`, obtain `u` (one-based anchor ordinal `k` within tag). For `h ∈ {0, 5, 10}` seconds, let `E=t+h+uP`, `F=1−frac((E−t)/P)`. `Y` is the wait from `E` to the first mark strictly after it, divided by `P` and capped at 1; if no later mark is listed, use 1. No mark between `t` and `E` informs `F`. `Y=1` is not evidence of silence. The windows reuse anchors and are not independent; this benchmark neither selects nor labels natural interruptions.
 - **Day gate and weights.** Pool tags by site and deployment calendar date. Keep days with at least 30 anchors overall and at least 8 in each 5 s phase half (`F<0.5` and `F≥0.5`). Require at least 20 eligible days and two sites with at least 6 each, or report only coverage. Score the same eligible anchors and targets for both calculations. Average over anchors within each day, then weight days equally (also when scoring a 5 s half).
@@ -43,6 +45,16 @@ MAE(A) − MAE(M) ≥ [MAE(F) − MAE(M)] − B
 `B` uses predictions only. To improve on `M` by at least 0.03 at 5 s, the displacement must be at least `MAE(F)−MAE(M)+0.03 = 0.09568149` here. This is necessary, not sufficient, and covers only that MAE comparison on this cohort.
 
 To check the bound from aggregates, select one horizon and half (e.g. `delay=5, half=all`) in `day-errors.csv`. Divide `abs_a_f_gap`, `abs_f−abs_a`, and `abs_a−abs_m` by `n` on each row, then average the resulting columns over days. They give `B`, observed gain over `F`, and observed excess error over `M`. The example sets `A=(F+0.5)/2` without fitting: at 5 s, `B=0.12468451`, the observed gain over `F` is `0.05224574`, and `A` still exceeds `M` by `0.01343575` (lower bound `−0.05900302`). All displayed numbers are rounded; tests and checks use unrounded values.
+
+## Mixing the two forecasts
+
+Post hoc, at 5 s on all eligible cases, run:
+
+```sh
+python3 -EB mixture.py --cues "$INPUT_DIR/clall.txt" --tags "$INPUT_DIR/ListOfTagsUsed.txt"
+```
+
+For `A = M + a(F − M)` each error with `F ≠ M` equals `|F − M|` times the distance from `a` to `(Y − M)/(F − M)`. Take a weighted median of those ratios with weights `|F − M| / group size`, clipped to [0,1]. Cases with `F = M` contribute a constant. Repeat within each group for separate weights. This fits the answers, not a held-out forecast. Expect 84 tags, eight cases without a later mark, common weight 0.081405 and minimum mean absolute errors 0.274868 (common) and 0.273939 (separate).
 
 ## Replay checks and output
 
