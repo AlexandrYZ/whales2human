@@ -4,7 +4,8 @@
 
 The rule calls one whale two in 1% of single tracks, and in up to 3% of tracks that broke (broken.py). If every pair that fails it were one whale, 1 / 99 (3 / 97) as many
 pairs would have passed wrongly. They are taken out
-twice: those nearest to the limit, where returning whales are likeliest, and those that speak loudest for a likeness, which is the worst case and not a likely one."""
+twice: those nearest to the limit, where returning whales are likeliest, and those that speak loudest for a likeness, a hard case and not a likely one. It is no
+lower bound: weights change when pairs go, so another choice can do more."""
 import numpy as np
 
 import again as G
@@ -34,7 +35,7 @@ def main():
     for share in (.01, .03):
         print(f"one whale called two in {share:.0%}")
         for what in ("depth", "pace", "sideways"):
-            ways = {"all pairs": [], "less those nearest to the limit": [], "less the loudest, worst case": []}
+            ways = {"all pairs": [], "less those nearest to the limit": [], "less the loudest": []}
             n_all = n_out = n_fail = 0
             for season in A.SEASONS:
                 P, y, c = get(season, what)

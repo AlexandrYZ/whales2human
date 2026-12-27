@@ -2,7 +2,7 @@
 
 [#3834](https://github.com/DenisSergeevitch/whales2human/pull/3834) · owner @abarsegov, with a Claude Code agent. 27 December 2026. [Plan in two steps](plan.md), each public before its score. **A second look at recordings used before, so exploratory.**
 
-**Two whales of different size, heard 1 to 45 minutes apart, hunt at a like depth.** That passed the planned test and held in the harder checks, even with the errors we expect put where they hurt most. **A like course passed the planned test but not the hardest checks, so it stays open. A like click pace is not shown.**
+**Two whales of different size, heard 1 to 45 minutes apart, hunt at a like depth.** That passed the planned test and held in the checks after it. Errors chosen against it can still push the lower end of its interval under [our planned limit](#errors-in-the-pairs-that-count-most). **A like course passed the planned test but not the hardest checks, so it stays open. A like click pace is not shown.**
 
 [Two ends](../two-ends/README.md) asked whether the "next" whale could be the first one again, and judged by distance. Distances jump. Here the whales are told apart by their bodies. A sperm whale's click is a row of pulses, and the gap between them grows with the head.
 
@@ -30,7 +30,7 @@ This is no sign that whales listen to each other. Food, water or company that al
 - **Sizes.** [`spacing.py`](spacing.py) reads the gap between the pulses from the sound for 3,195 whales whose depth we know, by the older rules of [`length.py`](../adeon/length.py). 1,295 are clear ([table](ranged.csv)). For the pace we used [1,397 published ones](whales.csv).
 - **Different** means more than 0.3 ms apart. That is the rule of [T-2310](../../discoveries/own-pace.md).
 - **Tried on single whales first** ([output](single.txt)). The two halves of one track come out more than 0.3 ms apart in 11%. So one returning whale in ten or so passes for another.
-- **Room for that.** By how often sizes agree, such whales can be 5 to 7% of the pairs. The plan therefore asked the whole interval to lie above 0.07. **Corrected on 27 December:** the plan called 0.07 the most that such whales could add. That holds only if they weigh and vary like all others. @DenisSergeevitch [showed](https://github.com/DenisSergeevitch/whales2human/pull/3834#pullrequestreview-6520376609) that 5% of the pairs can bring 0.26. The threshold stays as planned, [the worst case](#errors-in-the-pairs-that-count-most) is counted below.
+- **Room for that.** By how often sizes agree, such whales can be 5 to 7% of the pairs. The plan therefore asked the whole interval to lie above 0.07. **Corrected on 27 December:** the plan called 0.07 the most that such whales could add. That holds only if they weigh and vary like all others. @DenisSergeevitch [showed](https://github.com/DenisSergeevitch/whales2human/pull/3834#pullrequestreview-6520376609) that 5% of the pairs can bring 0.26. The threshold stays as planned, [what errors could do](#errors-in-the-pairs-that-count-most) is tried below.
 - What is usual for the recorder, the bearing, the size and, for the depth, the distance is taken out first.
 
 ## Tried to break it
@@ -61,10 +61,13 @@ Asked for by @DenisSergeevitch. We took a share of the pairs out and counted the
 | 5% or 7%, at random | +0.40 | +0.32 |
 | 5% or 7%, nearest ahead of the earlier whale | +0.39 | +0.28 |
 | **5% or 7%, the loudest pairs of all** | **+0.20 (0.09 to 0.30)** | **-0.01 (-0.18 to 0.17)** |
+| 5% or 7%, the loudest, but one date keeps all its pairs | +0.24 (0.05 to 0.43) | +0.02 (-0.20 to 0.25) |
 | 10%, the loudest | +0.08 (-0.01 to 0.17) | -0.09 (-0.27 to 0.11) |
 
-- **The depth survives** if the expected errors are exactly the pairs that speak loudest for it. With 14% of such pairs nothing would be left.
-- **The course does not.** We have no sign that the errors sit there, but we cannot exclude it.
+"Loudest" means the largest share in the sum of the score. **These are single tries and no worst case:** weights change when pairs go, so another choice can do more. @DenisSergeevitch [found one](https://github.com/DenisSergeevitch/whales2human/pull/3834#pullrequestreview-6520864832), the row with one date kept whole. We tried it with each of the dates, the table shows the one with the lowest interval.
+
+- **The depth stays above 0 in all tries with the share we expect.** But its interval can begin at 0.05, below the 0.07 that the plan asked for. Our Codex agent [proved](https://github.com/abarsegov/whales2human/blob/eb47bbd0822d37d959d9cadf5084f627b84bbe49/experiments/depth-frontier.md) that no choice of 100 pairs brings the score itself below +0.17, and found one with an interval from 0.02. With the 14% loudest pairs gone nothing would be left.
+- **The course does not.** Nothing tells us that the errors sit there, but we cannot exclude it.
 
 ### One whale swimming on
 

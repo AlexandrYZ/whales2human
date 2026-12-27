@@ -7,7 +7,7 @@ spare way by distance
 without a vote
   9978 candidate pairs fail the first rule. If all of them were one whale, 1024 more would pass it, of 2717
   without the 1024 pairs nearest to the limit: +0.17 (-0.08 to +0.32), 1693 pairs, 400 later whales on 24 days
-  without the 1024 pairs that speak loudest for a likeness, the worst case: -0.50 (-0.59 to -0.27), 1693 pairs, 434 later whales on 29 days
+  without the 1024 pairs that speak loudest for a likeness: -0.50 (-0.59 to -0.27), 1693 pairs, 434 later whales on 29 days
   the development seasons, spare way by distance, multiple learned on the test seasons
   earlier and later whale: +0.34 (+0.22 to +0.46), 2302 pairs, 1005 later whales on 56 days
   without 10 and 11 September 2018: +0.34 (+0.22 to +0.46), 2302 pairs, 1005 later whales on 56 days

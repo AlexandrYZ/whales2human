@@ -159,7 +159,7 @@ def at_most():
     w = 1 / np.bincount(P.j)[P.j]
     m[:] = True
     m[np.argsort(-w * d[P.i] * d[P.j])[:n]] = False
-    print(f"  without the {n} pairs that speak loudest for a likeness, the worst case: {A.text(P.likeness(d, P.draws(A.REPS), m))}")
+    print(f"  without the {n} pairs that speak loudest for a likeness: {A.text(P.likeness(d, P.draws(A.REPS), m))}")
 
 
 def sure():
