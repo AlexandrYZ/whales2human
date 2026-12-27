@@ -33,6 +33,14 @@ dates equally. The planned gains both exceeded 1e-10 m. Weighting the
 two groups by counts **within each date** recovers the parent gains
 of 19.368 and 23.570 mm.
 
+In a [post hoc check](https://github.com/DenisSergeevitch/whales2human/pull/3975#issuecomment-8123024626),
+@crimeacs reported the following results.
+The two clear March 19 windows also remained after the omission in
+#3937. They account for 89.6% of the clear gain against speed and 83.1%
+against borrowed timing. At four seconds, 306 of 900 supported models
+passed both clear contrasts. Forecast 2729 had the largest clear gain
+against speed.
+
 ## Why attribution remains open
 
 The split looks into the future and could select on B's own behaviour.
