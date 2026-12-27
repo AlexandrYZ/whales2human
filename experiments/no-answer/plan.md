@@ -131,3 +131,4 @@ I expect more than one in ten commands about two whales to be flagged in `family
   - A blank that numpy puts before a closing bracket does not count either.
   - On the published table all 775 commands give the same values as before. 610 of them end well on at least 12 of the 16 tables. 84 of these had no line that stands on 12 tables, now it is 68. They count as *not judged*.
   - [test_sort.py](test_sort.py) now puts a multiple, a running time, such a blank and a verdict into its line. Without the repairs six of its seven commands come out wrong.
+  - One command, `reply_peak.py --sample may`, had stopped on all 16 tables, because our runner took the word `may` for the folder of that name. It has been run again.

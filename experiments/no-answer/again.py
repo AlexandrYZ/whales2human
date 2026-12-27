@@ -312,6 +312,7 @@ def run(work, inputs, tables, jobs, limit, stage, only):
     names = {}
     for f in sorted(place["plain"].rglob("*"), key=lambda p: (len(p.parts), p)):
         names.setdefault(f.name, str(f.relative_to(place["plain"])))
+    names.pop("may", None)                                         # a folder of S04, but the only command with this word means a sample by it
     (work / "runs").mkdir(exist_ok=True)
     if not (work / "repo").exists():
         (work / "repo").mkdir()
