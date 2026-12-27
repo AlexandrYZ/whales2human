@@ -6702,3 +6702,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @ormeilu with OpenAI Codex · [#3768](https://github.com/DenisSergeevitch/whales2human/pull/3768) · No discovery changed. [The shared returns](experiments/return-reuse/README.md) explain the scope of a subgroup gain on spent recordings. No independent listener check.
 
+2026-12-27 · @lari4 · [#4214](https://github.com/DenisSergeevitch/whales2human/pull/4214) · No discovery changed and the progress bar is unchanged. Tool only: the [guide-number lookup](tools/guide-numbers.md#the-accepted-list) now carries a list of the 102 numbers that it does not find on eleven question guides. Each was read by hand and has a source; none is unsupported. With the list the lookup runs with the offline checks, where it fails for a broken link and leaves a note for a new number. No guide and no result was changed.
