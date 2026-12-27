@@ -170,8 +170,8 @@ do not guarantee earlier information. [Echo processing](../experiments/adeon/ech
 smooths bearings and elevations across 15 paired clicks and delays
 across five, then interpolates over gaps. Changing only later bearings
 in [an artificial track](../experiments/newcomer-cutoff/same_past.txt)
-changed the printed earlier speed. How often this happened in the
-recordings and its effect on the slope are unknown.
+changed the printed earlier speed. Its effect on the original 120
+velocities remains unknown.
 
 The [paired audit](../experiments/newcomer-cutoff/README.md)
 reproduced +0.94 on all 120. For 68 newcomers on 14 dates we
@@ -184,8 +184,21 @@ earlier, was −0.41 percentage points (run resampling range −19.27
 to +3.69). One September encounter supplies 41 of the 68.
 The earlier association persists without it. Both windows use
 the original smoothed tracks. This supports a common direction
-among the selected tracks. The timing of the information and
-any role of listening remain open.
+among the selected tracks.
+
+A [separate reconstruction](../experiments/newcomer-prefix/README.md)
+used [T-2986](../tools/whale-minutes.md) detections in all 77 test
+recordings. It gave 105 newcomers. Only 77 matched the original
+120 by rounded start and duration. On the same 103 scoreable
+occasions, removing later arrivals before smoothing changed the
+speed in all 198 final hunter windows and none of 110 earlier
+windows. Error saved against zero went from 13.90% to 13.38%
+(−0.52 points, run resampling range −0.80 to −0.03). Rebuilding
+hunter tracks from earlier detections left 81 complete cases,
+with 15.32% saved against 15.62% using their full tracks.
+The course survives that check. The roster still depends on
+later observations, including the newcomer's fitted bearing.
+Availability at the first click and any role of listening remain open.
 
 ## Next test
 

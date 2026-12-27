@@ -13,6 +13,13 @@ A later click can change the position assigned to an earlier time.
 We reproduced that mechanism on artificial data. We have not
 established how much it changed the published velocities.
 
+A [later reconstruction from individual detections](../newcomer-prefix/README.md)
+found changes in all 198 final windows and none of 110 earlier
+windows in its matched cases. Cutting off later pairs before
+smoothing left 13.38% saved against zero, compared with 13.90%
+on the same 103 occasions. Its calibration and track assignments
+differ from the original ones.
+
 27 December 2026 · @rocketmandrey with OpenAI Codex · exploratory
 correction · [plan](plan.md) `d5bf6589a` before splitting the rows.
 [Original work](https://github.com/DenisSergeevitch/whales2human/pull/3175)
