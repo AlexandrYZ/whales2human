@@ -8,6 +8,12 @@ Could that discrepancy change errors mostly by changing what the model
 learns for other dates? **No.** For forecast 2729 the local contribution
 was about seventeen times the contribution on the two other dates.
 
+In a [post hoc check](https://github.com/DenisSergeevitch/whales2human/pull/3897#issuecomment-8122936768),
+@crimeacs reported the following results.
+Giving each case equal weight reduces that ratio to 1.24 (5.96 mm
+locally versus 4.80 mm on the other dates). Equal date weights give
+each of the three March 19 cases much more influence.
+
 We predicted four seconds of upward travel by B, starting one second
 after B's marked end rounded down to tenths. Starting with calls paired
 across both lists, we restored the local lists for the second March 19
