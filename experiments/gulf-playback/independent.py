@@ -48,6 +48,8 @@ def read(path):
     assert digest.hexdigest() == DIGEST and all(tracks.values())
     print('sha256', digest.hexdigest(), 'tags', len(tracks), 'date codes', len({x[:3] for x in tracks}))
     print(dict(stats), 'unique', sum(map(len, tracks.values())))
+    # Post hoc check of the coverage statement in the report.
+    assert all(z > 20 for obs in tracks.values() for z in obs.values())
     return {name: sorted(obs.items()) for name, obs in tracks.items()}
 
 

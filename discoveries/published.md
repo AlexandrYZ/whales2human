@@ -62,7 +62,7 @@ The Norway and Gulf experiments with other sounds show that a sperm whale change
 
 - **A meaning for any coda.** Sharma et al. 2024 and Beguš et al. 2025 both say so in their own limits.
 - **That a listener uses the identity cues.** Gero et al. 2016a name this as their main limit.
-- **That a coda causes a response.** The only systematic coda playback we found saw no consistent reaction and had low power. The three older reports are not systematic tests, and the other experiments used sounds that are not a sperm whale's. Reviews of the field ([Andreas et al. 2022](https://doi.org/10.1016/j.isci.2022.104393); [King and Jensen 2023](https://doi.org/10.1111/2041-210X.13935), both read as search results only and credited in [S-PUB](../SOURCES.md#s-pub-published-findings)) call for new playbacks.
+- **That a coda causes a response.** The only systematic coda playback we found saw no consistent reaction and had low power. The three older reports are not systematic tests. The [2002 Gulf playback](../theories/current/gulf-playback.md) gives one trial without a matched ordinary surfacing. The whale, sonar and airgun comparisons used other sounds. Reviews of the field ([Andreas et al. 2022](https://doi.org/10.1016/j.isci.2022.104393); [King and Jensen 2023](https://doi.org/10.1111/2041-210X.13935), both read as search results only and credited in [S-PUB](../SOURCES.md#s-pub-published-findings)) call for new playbacks.
 
 ## What this suggests testing here
 
