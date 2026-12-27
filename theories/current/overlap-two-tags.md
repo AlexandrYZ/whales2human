@@ -307,3 +307,9 @@ nine from timing. These views cover six moments on two dates.
 Timing recovered only six of 45 development views. Both new rules
 require two overlapping rows in advance, so the original splitting
 question remains open.
+
+[Without the row count](../../experiments/over-pulse/blind.md), timing
+recovered 12 of 13 confirmed overlaps but split four singles incorrectly.
+A minimum-gap screen gave 10 exact decisions in 11 on confirmed views
+and 30 in 97 across all scorable held views. The larger comparison
+includes reference rows without cross-tag confirmation.

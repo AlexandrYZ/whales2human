@@ -30,6 +30,10 @@ Only pulse completeness excluded views. Of 45 development views, pulse spacing g
 
 The row annotations supply the click times and pulse columns. Cross-tag agreement uses timing and may select cleaner patterns. We cannot establish whether the original annotation was independent of pulse measurements. Before a field claim, extract measurements blind to membership on new recordings and test the number of rows as well as their partition.
 
+## Without the row count
+
+[Returning single and sequential controls](blind.md) gave timing 12 exact decisions out of 17 issued. Requiring a short gap gave 10/11, falling to 30/97 when all scorable held views were included. The broader comparison relies on unconfirmed annotations.
+
 ## Replay
 
 Python 3.11, NumPy 2.3.5 and pandas 2.3.3. Set S to the external path of [the original CSV](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv). The [#3479 reader](../hear-overlap-crossview/run.py) verifies the hash. Credit the Dominica Sperm Whale Project, Maor Assayag, Shane Gero, Orr Paradise and Roee Diamant for [S19A](../../SOURCES.md#s19a-retagged-deployment), and @aklto for the reference clusters. Terms for the table are unclear. Only aggregate counts included.
