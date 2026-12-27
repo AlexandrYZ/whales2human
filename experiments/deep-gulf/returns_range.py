@@ -54,19 +54,20 @@ def main():
         w = 1 / np.sqrt(c[i] * c[j])
         a, b = (D @ np.array([np.bincount(T.week[i], w * v * (g == k), m) for k in range(N)]).T for v in (y[i] * y[j], (y[i] ** 2 + y[j] ** 2) / 2))
         print(f"{name}: one whale heard again among the {(g >= FIRST).sum()} pairs 0.15 ms or more apart, by the limit of 'nearly equal'")
-        got = []
+        got, ends = [], []
         for what, o in others.items():
             print(f"  other whales read as trains {what}")
             for sample, q in one.items():
                 r = [reckon(near, o, q, a, b, k) for k in LIMITS.values()]
                 got += [x[3][0] for x in r[:3]]
+                ends += [np.nanpercentile(x[3], 97.5) for x in r[:3]]
                 print(f"    {sample:75s}" + "".join(f"  {l:.2f} ms {x[3][0]:4.0%}" for l, x in zip(LIMITS, r)) + f"   at 0.15 ms {say(r[2][3], True)}, other whales alike by {say(r[2][2])}")
         print(f"  over all choices with a limit of 0.15 ms or less: {min(got):.0%} to {max(got):.0%}")
         for sample, q in (("one after the other", row[0]), ("overlapping", lap[0])):
             print(f"  other whales alike, if a returned pair weighs k times as much as another one, one whale by trains {sample}: "
                   + ", ".join(f"k {k:g} {v:+.2f}" for k, v in uneven(near, others["5 to 30 days apart"], q, a, b)))
         A, same = a[0, FIRST:].sum() / b[0, FIRST:].sum(), a[0, :FIRST].sum() / b[0, :FIRST].sum()
-        print(f"  if other whales were not alike at all, a returned one among these pairs would have to be alike by {A / max(got):+.2f} (largest share) or more. Pairs less than 0.15 ms apart are alike by {same:+.2f}")
+        print(f"  if other whales were not alike at all, a returned one among these pairs would have to be alike by {A / max(got):+.2f} with the largest share, {max(got):.0%}, and by {A / max(ends):+.2f} with its largest upper end, {max(ends):.0%}. Pairs less than 0.15 ms apart are alike by {same:+.2f}")
         n, q = near[0] / near[0].sum(), row[0][0] / row[0][0].sum()
         top = min(n[k] / q[k] for k in range(N) if q[k] > 0)
         print(f"  with nothing assumed on other whales, trains one after the other as one whale: any share from 0 to {top:.0%} of all near pairs, 0 to {top * q[FIRST:].sum() / n[FIRST:].sum():.0%} of these")
