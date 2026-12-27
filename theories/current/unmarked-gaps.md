@@ -25,6 +25,18 @@ Allowing different gap lengths on switches one way and the other
 defeats this rule. A product of **four** differences removes that
 assumption in the model. The same artificial false alarm then disappears.
 
+## If the detector favours a change over a repeat
+
+For one regime a [separate calculation](../../experiments/unmarked-gaps/common.md)
+allows this preference when an independent count gives the registration
+fraction and a common conditional mean applies to all transition times.
+Three nonoverlapping clock moments then suffice under rank conditions.
+In two synthetic models with the same registration fraction 5/12, the
+same marginal iid interval law and identical reported times and roles
+in distribution, the true eigenvalues are −3/10 and +2/15. The second
+model violates the common conditional mean. A calibration of the
+average alone cannot validate a choice between observation laws.
+
 ## Why a biological reading would be premature
 
 * The two roles are a modeling choice. One caller with changing internal

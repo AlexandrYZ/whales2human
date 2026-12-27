@@ -62,3 +62,25 @@ sufficient budgets are retained. The known geometric covariance identity
 motivates the test. The additional question is what mixture signs can
 be forced without marks under timestamp error and transition-dependent
 durations.
+
+## Follow-up with an external registration rate
+
+[Plan before numerical checks](common-plan.md) · [Full-law test plan](full-plan.md)
+· [Derivation and examples](common.md) · [Independent check](collision.md).
+
+For one regime only, a different assumption on waiting times permits
+registration to depend on the entire transition. The count of retained
+starts divided by the externally verified number of all starts supplies
+a useful extra measurement. A matched pair of models shows where even
+this calibration fails. The programs use the Python standard library.
+
+```sh
+python3 -I experiments/unmarked-gaps/common.py
+python3 -I experiments/unmarked-gaps/collision.py
+python3 -I experiments/unmarked-gaps/full.py
+```
+
+[Main results](common.txt) · [Full-law check](full.txt). In the 729-case
+grid expect 572 informative clocks including 18 sign corrections. The
+third program checks a generating-function identity at finite orders.
+The proof for all orders is in the derivation.
