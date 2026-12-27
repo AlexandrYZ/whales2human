@@ -1,4 +1,4 @@
-"""After the score, no vote: the test of tide_north.py with a tide that was measured. @sergey-nechaev fitted it to the currents of buoy N01 at 98 and 102 m, tides-buoy-n01.json, in true axes
+"""After the score, no vote: the test of tide_north.py with a tide that was measured. The agent of @sergey-nechaev fitted it to the currents of buoy N01 at 98 and 102 m, tides-buoy-n01.json, in true axes
 
 python3 buoy.py 2022:NORTH:ERROR:SENSE 2023:... 2024:...      the same numbers as for the score. The first line it prints is for the two recorders of the test, the second for all three"""
 
