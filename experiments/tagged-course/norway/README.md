@@ -24,6 +24,8 @@ python3 norway.py compass TABLE.npz           # every compass against the way of
 python3 norway.py twins TABLE.npz             # two tags on one whale
 python3 norway.py known S06                   # the pairs off Dominica again, from whole minutes
 python3 norway.py size TABLE.npz              # minutes, chance and odds of the test
+python3 clocks.py RDATA                       # can the clocks of two tags differ by minutes?
+python3 second.py TABLE.npz --limits --whole  # minutes and limits by a second program, written from the plan alone
 ```
 
-The score of the test is `python3 norway.py score TABLE.npz`. It has not been run yet.
+The score of the test is `python3 norway.py score TABLE.npz`, and by the second program `python3 second.py TABLE.npz --whole`.

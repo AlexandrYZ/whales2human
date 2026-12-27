@@ -134,6 +134,26 @@ The pair that dived together is taken to have the mean of the five days here, .4
 
 **We expect** "unclear" or "no", because on 12 September b went another way than c.
 
+## Added before the score
+
+Written after the plan was public in `850f0eab5c` and before any score. Rule, days and limits stay as they are.
+
+**A second program.** Another agent wrote [`second.py`](second.py) from the text of this plan alone, without seeing our program. It counts the same minutes for every pair. Its limits came out a little lower, +.215 instead of +.227 and +.247 instead of +.258. We found the reason: the plan does not say how a made-up day is laid out. Our program moves whole records against each other, the second one only the part of a record that counts. With whole records (`--whole`) it gives +.228 and +.259. **The limits printed in this plan decide.**
+
+It also found two things that the text leaves out:
+
+- For "the minute or the hours" the limit is chance + .15, which is above the 95 of 100 there.
+- A dive, in the score without the mean course of each dive, was not defined. The two programs may differ there. It has no vote.
+
+**The clocks.** The test compares two whales in the same minute, so we asked if their clocks could differ by minutes ([output](clocks.txt), no headings used):
+
+- **18 July 2005:** no. All three tags marked the same pings of one unknown sonar, from 15:11 to 15:21. The first and the last of them lie within 4 seconds of each other. Later drift is not tested for c.
+- **12 September 2019:** no. Four test pings of the ship are on both tags. The clock of b is about 12 seconds ahead of c.
+- **16 September 2019:** we cannot exclude it. `259b` agrees with the sonar trials of the ship to about a minute. `259a` came off before any sonar. The ship saw this whale twice, once a minute after its tag had left the surface. So its clock may be up to 2.5 minutes slow, or this sighting was written down late.
+- **29 August 2019:** no, by clicks that both tags heard ([pressure and time](../../../theories/current/pressure-time.md)).
+
+The score with a clock that is wrong by 2 and 5 minutes is printed.
+
 ## Replay
 
 Commands and files are in the [README](README.md) of this folder.
