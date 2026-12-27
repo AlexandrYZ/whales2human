@@ -22,7 +22,7 @@ With whales drawn again in place of dates, the one-whale interval is -0.3578 to 
 
 ## The answer depends on the label
 
-`1+1+3` is given from the gaps. The plan had one side check without the label: take every five-click coda whose shorter opening gap is over 1.25 times its longer closing gap. That check **would meet every condition of `WITHIN_WHALE`**. The planned verdict rests on the label and does not change. The first version of this page gave this result too little room, and a review before the merge pointed that out. In the right column the score, both intervals and the number of cells come from the planned check. The rest was added after scoring.
+`1+1+3` is given from the gaps. The plan had one side check without the label: take every five-click coda whose shorter opening gap is over 1.25 times its longer closing gap. That check **would meet every condition of `WITHIN_WHALE`**. The planned verdict rests on the label and does not change. In the right column the score, both intervals and the number of cells come from the planned check. The rest was added after scoring.
 
 | One named whale per cell | By label, the planned test | By the 1.25 cut |
 | --- | ---: | ---: |
