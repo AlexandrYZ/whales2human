@@ -134,3 +134,11 @@ The count was made at 06:43:42 UTC with the commands above: **both numbers** ([r
 **So we read more hours of RH405 at S7:** all 76 other hours of that recorder in which @abarsegov's table has a row of clicks of 18 dB or more, 97 GB ([box_hours.py](box_hours.py), [box_hours.csv](box_hours.csv)). They are measured like the test and do not enter its count. If the box made the numbers, RH405 would give at S7 what it gave at S3 moved, about -17 dB and .88. The recordings of RH405 are dealt out by lot between its two places, 20,000 times, for each number. Nobody has opened these hours for this question before 06:53 UTC.
 
 **A second slip in this plan.** It says that the second pulse of a whale comes at about 3 ms and is out of the way. In about a fifth of the whales it comes 4 to 5.5 ms after the click and stands in the window of the ground's echo. So both rules are also counted with only those whales whose first return comes 6.5 ms after the click or later.
+
+## Note of 27 December 2026, 07:12 UTC, the further hours
+
+The 76 hours of box RH405 at S7 were read by 07:06 UTC, every checksum right ([box_recordings.csv](box_recordings.csv)). In 10 of them the program followed 23 lines that count ([box_whales.csv](box_whales.csv)). Judged as announced above, S7 lies below S3 moved with the same box ([later.txt](later.txt), part 6): the stretch is .31 against .88 (chance .0002), and what comes back is -21.6 against -17.4 dB (chance .027).
+
+**But 18 of the 23 lines are probably no whales. They are like the propeller of a ship.** The program finds a whale by a line of echoes off the sea surface, and the delay of such a line changes as the whale swims. Here the lines stand still or lie at one, two, three, four and five times one beat, 6 to 10 beats in a second. The test itself has 5 lines of 249 that stand as still and none at multiples. Without those 5 both rules hold as before. We had not thought of ships in this plan.
+
+So these hours say that the box alone does not make a click long. They do not compare whales with whales, and the page says so.
