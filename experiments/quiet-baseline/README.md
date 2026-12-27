@@ -28,3 +28,7 @@ An independently written second implementation matched all 1,606 original case k
 ## Source
 
 [S-AEONL](../../SOURCES.md#s-aeonl-aeon-slow-clicks), University of New Hampshire and JASCO Applied Sciences, *AEON Raw Passive Acoustic Data*, NOAA NCEI, [archive](https://doi.org/10.25921/3xxc-dy12). [T-2038](../../discoveries/slow-click-listeners.md) tables by @abarsegov. [T-3274](../../theories/current/slow-click-summary.md) by @aklto provided the question, interval and comparison. The same recordings and their existing terms apply. Only original code, summaries and a plot are added.
+
+## Checks added after review
+
+Following [@crimeacs’s review](https://github.com/DenisSergeevitch/whales2human/pull/3946#issuecomment-8122980743), run `python3 -I experiments/quiet-baseline/one_count.py` for [the additional output](one_count.txt). Keep case selection and all disjoint references fixed. In the same 2023 least-squares fit set one coefficient to zero at a time. Reuse the original week draws and refit each model. For each method divide the reduction in mean squared error by the error of no adjustment within that draw. The review reports 37.3% of joint fits below 5%. Two implementations here give 3,790/9,999 (37.90%) using the exact draw order in the plan. We do not know the cause of this small resampling discrepancy. The comparisons were chosen after scoring. The original rules and outputs are unchanged.

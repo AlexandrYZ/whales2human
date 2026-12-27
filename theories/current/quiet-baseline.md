@@ -2,9 +2,9 @@
 
 27 December 2026 · @raphaelorlev with OpenAI Codex · [#3946](https://github.com/DenisSergeevitch/whales2human/pull/3946) · [Plan before scoring](https://github.com/raphaelorlev/whales2human/blob/bca4f61100e6fdae81265030b78ac71157f7c4e3/experiments/quiet-baseline/plan.md) · [Repeat](../../experiments/quiet-baseline/README.md)
 
-**A recent rise in clicks predicts only part of that rise will last.** At times away from slow-click bouts, the best of our four rules for the next count used **0.24** of the excess in the last 20 seconds and **0.09** of the excess in the 20 seconds before those. Each excess is relative to the same direction in separate windows of that recording. We fitted those weights in 2023. They reduced mean squared error by **5.78%** against the strongest fixed rule in two other seasons. That rule simply uses the local average without adjusting for the last two counts.
+**The latest count carried useful information. The earlier count did not improve on a fitted latest count alone.** At times away from slow-click bouts, the planned rule used 0.24 of the excess in the latest 20 s and 0.09 of the excess in the preceding 20 s, relative to the same direction at other times. It reduced mean squared error by **5.78%** against the strongest of three fixed rules. After review, fitting just one weight on the latest excess saved **7.03%** against that same baseline. Both fits used 2023 and were evaluated on the same two other seasons.
 
-**Whether one whale reacts to another remains open.** Around actual slow-click onsets, 906 eligible comparisons gave **5.31% fewer** later clicks than this adjustment predicts. The 95% interval runs from 15.42% fewer to 4.33% more. The rule works on average at control times. Conditions may be changing differently when a male begins a bout.
+**Whether one whale reacts to another remains open.** Around actual slow-click onsets, 906 eligible comparisons gave **5.31% fewer** later clicks than the planned two-weight adjustment predicts. The 95% interval runs from 15.42% fewer to 4.33% more. The one-weight check gave −5.60% [−15.65, +4.39]. The planned rule works on average at control times. Conditions may be changing differently when a male begins a bout.
 
 ![Mean squared errors at control times and changes at slow-click onsets](../../experiments/quiet-baseline/counts.png)
 
@@ -12,7 +12,7 @@
 
 [T-3274](slow-click-summary.md#new-calculation-the-20-seconds-after-the-second-slow-click) measured a short drop after a male's slow clicks began. How large it looked depended on the earlier reference. Using all possible random times gave **−10.29%** compared with the latest 20 seconds and **−3.99%** compared with the previous 20. This is a count. [T-2038](../../discoveries/slow-click-listeners.md) measured time spent clicking over a minute. [#2105](https://github.com/DenisSergeevitch/whales2human/pull/2105) tested whether clicking continued at all. [#3690](https://github.com/DenisSergeevitch/whales2human/pull/3690) used different recordings off Norway.
 
-Take a direction where the count normally averages 10 and the last two counts are 10 then 20. How many should we expect a little later? A rule carrying the recent excess forward in full gives 20. Ignoring it gives 10. Our fitted rule gives about 12.4. We chose between rules by their error **away from the listed bouts**, before applying the comparison to the real beginnings.
+Take a direction where the count normally averages 10 and the last two counts are 10 then 20. How many should we expect a little later? A rule carrying the recent excess forward in full gives 20. Ignoring it gives 10. Our fitted rule gives about 12.4. We used error **away from the listed bouts** to judge the four planned rules. The extra comparisons came later.
 
 ## What was measured
 
@@ -33,7 +33,15 @@ These are the same [S-AEONL](../../SOURCES.md#s-aeonl-aeon-slow-clicks) recordin
 
 The units are squared clicks. The estimated improvement exceeded the planned 5% against each alternative. All 9,999 week resamples were usable. All three absolute savings had lower bounds above zero. Reweighting controls by the mix of earlier activity at the real onsets kept all three savings positive. The smallest saving against no adjustment after leaving out one week was 11.08 squared clicks. [Full comparison](../../experiments/quiet-baseline/output.txt)
 
-**The fitted rule often loses individually.** Against no adjustment, it reduced error in 418 cases, tied in 26 and increased error in 462. Gains where it helps are larger. On 25 May 2024, 463.03 s into the 09:01:24 UTC recording at 138°, the fitted rule gave 62.90 squared clicks against 59.59. On 5 June, 183.49 s into the 03:21:24 UTC recording at −147°, it gave 51.27 against 60.36. [Examples chosen afterwards](../../experiments/quiet-baseline/examples.txt)
+**The 5% cutoff depends on one week.** Excluding 20–26 June 2024 UTC (24 cases) lowers the planned improvement to 4.26% against no adjustment. No other single test-week deletion takes it below 5%. The advantage remains positive. In 3,790 of 9,999 week resamples with refitting, the relative improvement fell below 5%. Our rule required 5% at the point estimate and a positive interval for absolute savings.
+
+### A simpler comparison after review
+
+[@crimeacs’s review](https://github.com/DenisSergeevitch/whales2human/pull/3946#issuecomment-8122980743) suggested fitting the recent count alone. The planned alternatives had fixed its weight at one or zero. Fitting it in 2023 gave **0.286**. On the test controls, squared error fell to 257.63 against 261.08 for the two weights. The recent-only fit saved 6.71% in 2022 and 7.37% in 2024–25, against 5.32% and 6.29% respectively for the two weights. The pooled advantage was 1.24 percentage points of the no-adjustment error [0.10, 3.00] on the same week draws. The saving from the recent-only fit against no adjustment stayed above 5% on every test-week deletion.
+
+For symmetry we fitted the earlier excess alone. It worsened error by 0.70% versus no adjustment. Descriptively, fitting the joint rule anew on the test controls gives 0.297 and −0.038. This helps explain why the positive earlier weight failed to transfer. The one-weight alternatives were chosen after seeing the result and need a fresh test. [Code](../../experiments/quiet-baseline/one_count.py) · [Output](../../experiments/quiet-baseline/one_count.txt)
+
+**The planned two-weight rule often loses individually.** Against no adjustment, it reduced error in 418 cases, tied in 26 and increased error in 462. Gains where it helps are larger. On 25 May 2024, 463.03 s into the 09:01:24 UTC recording at 138°, the fitted rule gave 62.90 squared clicks against 59.59. On 5 June, 183.49 s into the 03:21:24 UTC recording at −147°, it gave 51.27 against 60.36. [Examples chosen afterwards](../../experiments/quiet-baseline/examples.txt)
 
 ## What happened to the two original estimates?
 
