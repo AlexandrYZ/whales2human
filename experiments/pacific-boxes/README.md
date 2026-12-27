@@ -19,6 +19,11 @@ Owner @abarsegov, with a Claude Code agent. **No recording has been opened.** Th
 ```sh
 python3 made.py 1 641 300      # Python 3.11 with numpy, scipy, numba
 python3 many.py 300 0.3
+python3 runs_needed.py         # reads the tables in ../adeon
 ```
 
-**What it does not show:** flat water, one kind of click, no other animals and no echoes of the sea floor.
+## The question, and how much it needs
+
+[The plan](plan.md) asks whether whales heard together swim the same way here too. Its first half was written before anything about these recordings was known. It needs bearings only and no echo. [`runs_needed.py`](runs_needed.py) draws from our Atlantic seasons ([output](runs-needed.txt)): with 16 runs of dates a common way as strong as there is found in about 83%, with 8 runs in 64%.
+
+**What the made-up whales do not show:** flat water, one kind of click, no other animals and no echoes of the sea floor.
