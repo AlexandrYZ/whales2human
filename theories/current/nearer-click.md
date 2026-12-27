@@ -72,7 +72,20 @@ the largest file in both collections. Matched stereo has only **one**
 chunk, three target codas and seven targets. Its sign is descriptive.
 Only one matched May target came from 23 May.
 
-**A stronger alternative is level.** On exactly the same triples, closeness
+**How much could background move a weaker click?** As
+[@crimeacs pointed out](https://github.com/DenisSergeevitch/whales2human/pull/3904#issuecomment-8123283537),
+if steady background adds in power, our fourfold screen limits the
+separation of two otherwise equal tilts to 2.50 dB, or 5.00 dB for
+the stereo difference. [Reopening the audio](../../experiments/tilt-boundary/noise.md)
+and subtracting measured pre-click powers left gains of 5.89, 3.08
+and 1.10 dB. Across six equal-shape mixtures at the measured levels,
+the largest gains from adding the recorded backgrounds were 0.0033,
+0.1536 and 0.0043 dB. Even allowing any phase, the upper bounds
+were 0.514, 5.786 and 0.227 dB **if** noise during each click stayed
+within its measured pre-click power in every band and channel.
+That check leaves Remote open. The pre-window can miss transients.
+
+**Level itself still predicts the grouping.** On exactly the same triples, closeness
 in total power alone favored the worksheet pairing 142/155, 181/211 and
 184/186 times. Combining the two distances gave 148, 192 and 184.
 After equal coda and file weighting the joint improvement over level

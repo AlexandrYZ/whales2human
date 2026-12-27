@@ -3,8 +3,10 @@
 [Result and limits](../../theories/current/nearer-click.md) ·
 [First plan](plan.md) f277b42edb · [Stereo control](challenge.md)
 1885d574df · [Power comparison](level.md) 0cb0a6c7cd.
-The last two plans follow results, as noted in each. The source tree
-before this work was f9507f9a93. All encounters are exploratory.
+The stereo and power plans follow results, as noted in each.
+The [review follow-up](noise.md) checks the background on the original
+audio following the [noise plan](noise-plan.md) and [later guard](phase-bound.md).
+The source tree before this work was f9507f9a93. All encounters are exploratory.
 
 ## Material and credit
 
