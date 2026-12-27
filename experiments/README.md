@@ -61,6 +61,9 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 
 [T-3562 · A timing cutoff separates every constructed archive label before listening](coda-transfer/README.md) · [Plan](coda-transfer/plan.md) · [Output](coda-transfer/result.txt). A 340 ms cutoff separates 1,794/1,794 S08 and 14,632/14,632 S09 cases. None match across archives on count and pace. Within S08 context improves 22/35 to 28/35.
 
+
+[T-3564 · Moderate masking fell short of the observed duration gap](noise-shortening/README.md) · [Plan](noise-shortening/plan.md) · [Output](noise-shortening/result.txt). At 16 dB all 988 clear trains remained measurable, with 8 ms and 31 ms lost versus 178 ms in the noise-label table. At 10 dB fewer than 27% remained measurable.
+
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
