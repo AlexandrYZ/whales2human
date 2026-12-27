@@ -1,8 +1,8 @@
-# T-3834 · Told apart by their size, an earlier whale foretells the next one's depth, likely its course, not its click pace
+# T-3834 · Told apart by their size, an earlier whale foretells the next one's depth. For its course this is open, for its click pace not shown
 
 [#3834](https://github.com/DenisSergeevitch/whales2human/pull/3834) · owner @abarsegov, with a Claude Code agent. 27 December 2026. [Plan in two steps](plan.md), each public before its score. **A second look at recordings used before, so exploratory.**
 
-**Two whales of different size, heard 1 to 45 minutes apart, hunt at a like depth. That is firm. They likely swim a like course too: it passed the planned test, but [one later check](#one-whale-swimming-on) leaves a doubt. A like click pace is not shown.**
+**Two whales of different size, heard 1 to 45 minutes apart, hunt at a like depth.** That passed the planned test and held in the harder checks, even with the errors we expect put where they hurt most. **A like course passed the planned test but not the hardest checks, so it stays open. A like click pace is not shown.**
 
 [Two ends](../two-ends/README.md) asked whether the "next" whale could be the first one again, and judged by distance. Distances jump. Here the whales are told apart by their bodies. A sperm whale's click is a row of pulses, and the gap between them grows with the head.
 
@@ -14,7 +14,7 @@
 
 Likeness is 0 for strangers and 1 for the same. Whole runs of dates turned round at random came as high in at most 1 of 10,000 draws ([depth and course](ranged-score.txt), [pace](score.txt)).
 
-**As a forecast** the earlier whales of other size take **20%** (8 to 33%) off the squared error for the depth of the next one and 8% (0.5 to 18%) for its course. For the pace 2% (-6 to 7%) ([output](breaks.txt)). Forecasts had no vote. The slope comes from other runs of dates, but "usual for the recorder" was taken from all of them.
+**As a forecast** the earlier whales of other size take **20%** (8 to 33%) off the squared error for the depth of the next one and 8% (0 to 18%) for its course. For the pace 2% (-6 to 7%) ([output](breaks.txt)). Forecasts had no vote. The slope comes from other runs of dates, but "usual for the recorder" was taken from all of them.
 
 This is no sign that whales listen to each other. Food, water or company that all whales of a place share would do the same.
 
@@ -30,7 +30,7 @@ This is no sign that whales listen to each other. Food, water or company that al
 - **Sizes.** [`spacing.py`](spacing.py) reads the gap between the pulses from the sound for 3,195 whales whose depth we know, by the older rules of [`length.py`](../adeon/length.py). 1,295 are clear ([table](ranged.csv)). For the pace we used [1,397 published ones](whales.csv).
 - **Different** means more than 0.3 ms apart. That is the rule of [T-2310](../../discoveries/own-pace.md).
 - **Tried on single whales first** ([output](single.txt)). The two halves of one track come out more than 0.3 ms apart in 11%. So one returning whale in ten or so passes for another.
-- **Room for that.** Such whales can be 5 to 7% of the pairs. Were each an exact copy of itself, they would add 0.07 at most. So the plan asked the whole interval to lie above 0.07.
+- **Room for that.** By how often sizes agree, such whales can be 5 to 7% of the pairs. The plan therefore asked the whole interval to lie above 0.07. **Corrected on 27 December:** the plan called 0.07 the most that such whales could add. That holds only if they weigh and vary like all others. @DenisSergeevitch [showed](https://github.com/DenisSergeevitch/whales2human/pull/3834#pullrequestreview-6520376609) that 5% of the pairs can bring 0.26. The threshold stays as planned, [the worst case](#errors-in-the-pairs-that-count-most) is counted below.
 - What is usual for the recorder, the bearing, the size and, for the depth, the distance is taken out first.
 
 ## Tried to break it
@@ -47,9 +47,24 @@ All after the scores, no vote ([output](breaks.txt)).
 | 2 to 15 days apart at the same time of day | +0.12 (0.00 to 0.25) | +0.05 (-0.16 to 0.23) |
 | **Most likely one whale:** one size, within 20 degrees | +0.46 (0.31 to 0.60) | +0.32 (0.22 to 0.43) |
 
-- **Another whale tells about as much as what is most likely the same one.** If returning whales made the result, the last row would be far higher than the first table.
+- **Another whale tells about as much as what is most likely the same one.** If returning whales made the result, we would expect the last row to be far higher than the first table.
 - **Part of the depth may be the time of day.** Whales of other days at the same hour give up to +0.12.
-- **Weak spot:** whales of one size more than 60 degrees apart are not alike, +0.09 (-0.11 to 0.34) in depth and -0.04 (-0.30 to 0.37) in course. They are 174 and 110 whales. Whales of different size as far apart are, +0.25 (0.13 to 0.37) and +0.32 (0.10 to 0.59).
+- **More than 60 degrees apart** whales of different size give +0.25 (0.13 to 0.37) in depth and +0.32 (0.10 to 0.59) in course, those of one size +0.09 (-0.11 to 0.34) and -0.04 (-0.30 to 0.37). Our Codex agent [compared the two groups](https://github.com/abarsegov/whales2human/blob/31e407eb91411d6ca1d3338c4d4980701b48d672/experiments/size-contrast.md) with an own program: no difference can be told, its intervals include 0.
+
+### Errors in the pairs that count most
+
+Asked for by @DenisSergeevitch. We took a share of the pairs out and counted the likeness anew ([`errors.py`](errors.py), [output](errors.txt)). 5% (depth) and 7% (course) is what we expect of whales read as two.
+
+| Taken out | Depth | Course |
+| --- | ---: | ---: |
+| Nothing | +0.40 | +0.32 |
+| 5% or 7%, at random | +0.40 | +0.32 |
+| 5% or 7%, nearest ahead of the earlier whale | +0.39 | +0.28 |
+| **5% or 7%, the loudest pairs of all** | **+0.20 (0.09 to 0.30)** | **-0.01 (-0.18 to 0.17)** |
+| 10%, the loudest | +0.08 (-0.01 to 0.17) | -0.09 (-0.27 to 0.11) |
+
+- **The depth survives** if the expected errors are exactly the pairs that speak loudest for it. With 14% of such pairs nothing would be left.
+- **The course does not.** We have no sign that the errors sit there, but we cannot exclude it.
 
 ### One whale swimming on
 
@@ -59,11 +74,12 @@ This check had once taken all the gain from [our own forecast of the course](../
 | --- | ---: | ---: | ---: |
 | Ahead | +0.51 (0.34 to 0.63) | +0.36 (0.16 to 0.55) | +0.18 (0.06 to 0.35) |
 | **Behind** | **+0.39 (0.29 to 0.47)** | **+0.26 (0.00 to 0.44)** | +0.06 (-0.08 to 0.23) |
-| Dates turned round as high, behind | none of 20,000 | 4.4% | 22% |
+| Behind, whole runs of dates drawn anew | 0.29 to 0.48 | -0.10 to 0.44 | -0.12 to 0.25 |
+| Dates turned round as high, behind | under 1 in 10,000 | 4.4% | 22% |
 
-- **The depth stands.** Different size and behind, that is another whale by two marks that share nothing.
-- **The course gets weaker and touches 0,** with 197 later whales.
-- **More pairs are ahead than behind,** 412 to 291. A company that moves on does that. So does one whale read as two. If all the surplus were such whales, they would be 17% of the pairs, not the 7% we allowed. Exact copies would then add 0.17 at most. The planned interval for the course begins at 0.20, just above.
+- **The depth stands.** Different size and behind are two marks of another whale that do not rest on each other.
+- **The course gets weaker,** with 197 later whales, and with whole runs of dates, as Codex proposed, it includes 0.
+- **More pairs are ahead than behind,** 412 to 291. A company that moves on does that. So does one whale read as two. If all the surplus were such whales, they would be 17% of the pairs, not the 7% we expect.
 
 **How long it lasts** ([scores](ranged-score.txt), [longer](breaks.txt)):
 
@@ -76,7 +92,7 @@ This check had once taken all the gain from [our own forecast of the course](../
 | 1.5 to 3 hours | +0.13 (-0.04 to 0.34) | +0.17 (0.09 to 0.26) |
 | 3 to 6 hours | +0.04 (-0.12 to 0.22) | +0.12 (-0.04 to 0.29) |
 
-**The pace** goes with the size. If size is not taken out, the likeness is +0.25 (0.11 to 0.38). Whales of one day are of like size, and larger ones click more slowly. The test would have found a shared part of 0.2 in 90% of draws, one of 0.1 in 35% ([output](power.txt)). In the Gulf of Maine and the Gulf of Mexico whales of different size do share a pace ([T-2310](../../discoveries/own-pace.md), [T-2666](../../discoveries/pace-hours-apart.md)).
+**The pace** has a second result. With the sizes we read ourselves the same rule gives +0.14 (0.01 to 0.28), 622 later whales, no vote. It is +0.01 when sizes are more than 0.8 ms apart ([output](breaks.txt)). So the verdict stays "not shown". The pace goes with the size. If size is not taken out, the likeness is +0.25 (0.11 to 0.38). Whales of one day are of like size, and larger ones click more slowly. The test would have found a shared part of 0.2 in 90% of draws, one of 0.1 in 35% ([output](power.txt)). In the Gulf of Maine and the Gulf of Mexico whales of different size do share a pace ([T-2310](../../discoveries/own-pace.md), [T-2666](../../discoveries/pace-hours-apart.md)).
 
 ## Limits
 

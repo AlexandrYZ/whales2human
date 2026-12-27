@@ -61,11 +61,11 @@ def likeness(W, z, i, j, rng, drop=()):
     names, day = np.unique(W.date[j], return_inverse=True)
     a, b, n = np.bincount(day, w * c * z[i] * z[j]), np.bincount(day, w * c * c * (z[i] ** 2 + z[j] ** 2) / 2), np.bincount(day, w)
     keep = ~np.isin(names, list(drop))
-    a, b, n = a[keep], b[keep], n[keep]
+    a, b, n, left = a[keep], b[keep], n[keep], keep[day]                    # counts after a date is left out: only the pairs that stay
     q = rng.integers(len(a), size=(REPS, len(a)))
     lo, hi = np.percentile(a[q].sum(1) / b[q].sum(1), [2.5, 97.5])
     t = np.mean(rng.choice([-1.0, 1.0], (TURNS if REPS == 4000 else 1000, len(a))) @ a >= a.sum() - 1e-9)
-    return a.sum() / b.sum(), lo, hi, t, len(i), len(set(j)), len(a), n.sum() ** 2 / (n ** 2).sum(), names[np.argmax(np.bincount(day, w))]
+    return a.sum() / b.sum(), lo, hi, t, int(left.sum()), len(set(j[left])), len(a), n.sum() ** 2 / (n ** 2).sum(), names[np.argmax(np.bincount(day, w))]
 
 
 def runs(W, z, i, j, rng):

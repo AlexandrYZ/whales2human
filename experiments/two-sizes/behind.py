@@ -12,6 +12,19 @@ import sizes as Z
 from both_ends import ENDS
 
 wrap = lambda a: np.angle(np.exp(1j * a))
+
+
+def by_runs(W, z, i, j, rng):
+    c = np.cos(W.a[i] - W.a[j]) if W.what == "sideways" else np.ones(len(i))
+    w = 1 / np.bincount(j, minlength=len(z))[j]
+    day = (W.start[j] // 86400).astype(int)
+    u = np.unique(day)
+    run = np.cumsum(np.r_[0, np.diff(u) > 1])[np.searchsorted(u, day)]
+    a, b = np.bincount(run, w * c * z[i] * z[j]), np.bincount(run, w * c * c * (z[i] ** 2 + z[j] ** 2) / 2)
+    q = rng.integers(len(a), size=(Z.REPS, len(a)))
+    return *np.percentile(a[q].sum(1) / b[q].sum(1), [2.5, 97.5]), len(a)
+
+
 for what in ("sideways", "depth", "pace"):
     W, rng = Z.Whales(what, "ranged.csv"), np.random.default_rng(6)
     z = W.plain()
@@ -29,3 +42,6 @@ for what in ("sideways", "depth", "pace"):
         print(f"  {'different size' if kind == 'other' else 'one size'}: {a.sum()} pairs ahead, {b.sum()} behind. If every pair ahead that has no match behind were one whale: {max(a.sum() - b.sum(), 0) / (a.sum() + b.sum()):.0%} of them")
         for name, m in (("ahead, 5 to 90 degrees", a), ("behind, 5 to 90 degrees", b), ("behind, 12 to 90 degrees", (turn < -12) & (turn > -90))):
             print(f"    {name}: {Z.text(Z.likeness(W, z, i[m], j[m], rng))}")
+            if kind == "other":                                              # C26 of our Codex agent: draw whole runs of dates anew and not single dates
+                lo, hi, n = by_runs(W, z, i[m], j[m], np.random.default_rng(8))
+                print(f"      whole runs of dates drawn anew: {lo:+.2f} to {hi:+.2f}, {n} runs")
