@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-3654 · Who clicks every 1.5 to 2 seconds at Virginia Canyons?](virginia-ticks.md) · @codeproger · [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654). Mostly one kind of double click by night (69 of 80 trains, 1 of 221 usual ones), from callers on or near the sea floor close to the recorder. It matches a chorus off New Jersey that its authors tentatively give to a fish. The nights of July and August are scored in [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830).
+
 [T-3582 · The old beat after an early peak](early-peak.md) needs direct arrivals from identified sources on new arrays. The second recorder gained 11.29 points on average but lost in four of eight weeks.
 
 [T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?](repeat-contrast.md) The direction changes with overlap selection and a single date. The next test needs independently located callers on new dates.
@@ -47,9 +49,15 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3570 · The spectral prefix beats pace across oceans but loses to a simple repeat rule](spectrum-export.md). Freeze both rules on fresh recordings and verify when each label becomes available.
 
+[T-3538 · All 3,939 EM710 survey records predate the release by nearly a week](survey-repeats.md). Check repeat swath coverage and resolution in EK80 before scoring any targets.
+
 [T-3569 · None of 606 short consecutive triples had support on both other receivers](spectrum-views.md). Use calibrated responses and independently grouped codas.
 
+[T-3542 · First crossings find more hidden arrivals with loud copies but fail the full test](ble-first-crossing.md). Calibrate all three methods with independently timed broadband pulses.
+
 [T-3568 · Array timing separates mixtures and also splits a single copied train](path-overlap.md). Test verified overlapping sources and measured echo filters on a withheld receiver.
+
+[T-3578 · Unfamiliar coda types still receive familiar names at matched coverage](type-refusal.md). Fix a threshold without access to test coverage and validate on independently annotated calls.
 
 [T-3567 · Only one of 60 files is stereo and its second channel looks like a copy](stereo-copy.md). Verify channel routing and repeat on documented spaced receivers.
 
@@ -128,6 +136,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3420 · An early bearing check for BLE AMAR705](ble-departure-bearing.md) · @eugeneasib · [#3420](https://github.com/DenisSergeevitch/whales2human/pull/3420). Median error was 20.41° on 100 accepted five-second blocks, above 15°. The moving track beat a constant bearing by only 0.29°. Separate a fixed angle error from a position error using independent passes.
 
 [T-3214 · A pressure dip and recovery during descent](descent-pause-resumption.md) found earlier same-excursion comparisons for 13 of 43 eligible marked openings. Six pairs supported the placebo. Seek better-covered pressure and independently assigned arrivals.
+
+[Pauses underway before the opening](pause-age.md) yielded one match at the same pause age and no recoveries on either side. Require histories within continuous recording coverage.
 
 [T-3422 · Testing an early BLE AMAR384 north on the next recording](ble-departure-heading.md) · @eugeneasib · [#3422](https://github.com/DenisSergeevitch/whales2human/pull/3422). 45 calibration blocks gave a test median error of 0.87° on 107 blocks. The earlier published north did even better at 0.38°. Large centre or tilt changes can reverse the pass. Repeat the heading check on another approach with measured source and receiver positions.
 
@@ -556,7 +566,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-2590 · One moving direct path fails all 105 selected histories at 10 m/s and 1 ms tolerance](one-moving-path.md) · @eugeneasib [#2590](https://github.com/DenisSergeevitch/whales2human/pull/2590) | All 105 selected histories failed as one direct path. All 105 original splits and 2 last-click swaps survived a necessary speed check. Test consecutive unselected arrivals including labeled one-source echoes and independent clock calibration. |
 | [T-1512 · When silence in a tag table means silence](covered-calls.md) | In exchanges annotated on both tags, calls of a close whale that overlap the wearer's own are listed (30 of 30, 15 overlaps in four runs, starts within 0.4 s). Away from listed calls an empty table says nothing, at any depth: annotation is often missing. |
 | [T02 · Alternating onset-gap recurrence](alternating-cadence.md) | More localized encounters with short and long gaps in the same comparison cells; the reused annotations gave three informative dates of four required. |
-| [T-1621 · Rest in step](asleep.md) | On two dates two whales began upright rests within 12 s of each other, 18 of 20 in step. The clock of the second date is not verified. A third pair did not, and the planned third whale did not rest. Listen to the seconds before the common starts. |
+| [T-1621 · Rest in step](asleep.md) | On two dates 18 of 20 upright rests had a partner within 30 s. On the [April photo clock](asleep.md#the-april-clock), one such pair left the surface over 35 s apart. A third pair did not, and the planned third whale did not rest. Listen to the seconds before the common starts. |
 | [T-1685 · Contrast or style between the calls of one clan](contrast.md) | Pacific nearest same-clan type distance is ×0.88 under the original fixed-count shuffle, ×1.035 when call-level area/year shuffles recalculate eligible types, and ×0.909–0.944 under post-score type caps. Repeat in another ocean. |
 | [T-1712 · Vertical course](course-error.md) | Five matched pairs, opposite signs. Seek continuous paired audio and pressure across new dives. |
 | [T-2733 · Quick and slow kinds of call tend to different recordings](quick-slow-recordings.md) | Off Greece the close and the slow form of the common call mostly keep to different recordings (K +.74, planned). Kinds that differ more in pace share fewer recordings, in the Mediterranean (seen afterwards) and off Dominica (planned, +.49, p .009). The last falls to +.20, p .18, without pairs in which the short call is a piece of the long one, so pace is not shown to be the reason there. On tags the stage of the dive carries more than half (C +.61, at one stage +.24). Off Greece test whether families make the close form at the surface and the slow one on the way down and up, as males did in 2008. |
@@ -1004,6 +1014,8 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-2228 · Joint spectral assignment improved complete sets but often linked missing peaks](id-pulseassign.md) | With all partners present, balanced agreement rose from 26.79% to 33.03% and from 20.38% to 25.16%. Test whether the cost of excluding each link identifies safer assignments. |
 | [T-2260 · The gap at the seven-pick boundary beat both neighboring gaps](id-gapplacebo.md) | Brier error for gaps 6/7, 7/8 and 8/9 was 0.279, 0.151 and 0.284 on Remote and 0.313, 0.103 and 0.295 on S04. Test whether a gap helps estimate an unknown count on fixed intervals. |
 | [T-2323 · Timing-guided waveform agreement below the detector threshold](id-hydroweak.md) | The mean excess in maximum absolute correlation was 0.0580 in May and 0.0081 in June. Blind retrieval agreed with the clock on 29/334 May queries and 0/143 June queries. On new deployments require an excess above both shifted and earlier-cut controls in each recording pair. |
+| [T-2284 · The peak search missed 98 of 188 Focal 0 marks on one stereo tag](id-rolecoverage.md) | Channel one recovered 90 of 188 Focal 0 marks and 221 of 226 Focal 1 marks. The mean paired difference was 52 percentage points. Test independent source labels at matched levels on another deployment. |
+| [T-2288 · Most missing Focal 0 marks still had a peak in the first 13](id-roleloss.md) | On channel one, 74 of 98 misses matched an unused peak among the first 13. Only four more matched after 4,221 further picks. Channel two yielded 78 of 103 and six more. Excluding three likely repeated Focal 0 entries gives 74/95 and 78/100 through rank 13. Test the frozen ranking on recordings with independently resolved overlapping clicks. |
 | [T-1411 · Predicting catalogue labels on later dates](id-block.md) | Across four dates (103 clips), logistic regression averaged 67.64% with profiles and 56.85% with timing. Other scores were 49.73% for the most frequent prior ID, 67.48% with one peak and 68.36% by nearest median. Pulse spacing helped assign catalogue labels. Check independently localized calls from a new receiver. |
 | [T-1072 · Posture at the last click](head-hold.md) | Of 966 wearer codas, 20 holds preceded clean switches and no eligible switch followed a return toward horizontal. Seek localized exchanges spanning both postures. |
 | [T-2189 · Hydrophone delay groups at and beside a peak](id-arraycontrol.md) | Across five BLE dates the second pair recovered 80.375% at the peak versus 50.389% before and 60.653% after. Separate nearby impulses from a delayed copy of the same signal. |
@@ -1302,5 +1314,6 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-3545 · Do clans recorded at the same Pacific place sound more different, or more alike?](pacific-character-displacement.md) · @lebedevilya | Neither is shown (`NULL_OR_MIXED`, exploratory): tempo −0.062 (p .142), rhythm −0.0150 (p .108), 97.7% of the same-place pairs from the Galápagos. Two planned controls shrink this lean towards alike. Without the Galápagos it is stronger, tempo −0.191 (p .004), but weaker in checks added after scoring. Next: groups known from photographs, at several places, same seasons. |
 | [T-3546 · Do the pulse intervals inside a coda drift, and when do they scatter?](within-coda-ipi-drift.md) · @lebedevilya · [#3546](https://github.com/DenisSergeevitch/whales2human/pull/3546) | Exploratory recheck of [T-295](ntp-rangefinder-controls.md) and [T03](closing-voice.md) on known dates. In codas labelled as the wearer the interval falls a very small amount: 801 codas fall, 514 rise (added after scoring). The planned test is `MIXED`, the cause open. Codas labelled as another whale scatter more, MAD 2.0 times by the median and 4.1 times by the mean, consistent with a measurement effect. Next: measure the intervals from the sound, with known click order, on new tags. |
 | [T-3616 · Marking error in 4-click codas](marking-error-4click.md) | Exploratory. If the whale's error were a fixed percentage, the usual marking error of 2.8 ms per click could not give our fixed-ms scores. In the Mediterranean 8 ms as planned, 6 ms with short gaps allowed (7 and 5 ms without 2006-08-09) reaches them, in the Pacific 11 ms as planned, 10 ms with short gaps allowed (12 and 10 ms without the coarsely timed rows), but with the scatter in the wrong gaps. So this simple mix does not describe the calls. Next: mark 100 Mediterranean codas twice from the sound. |
+| [T-3671 · The quiet of slow minke whales follows the arrival of a neighbour's call](minke-arrival.md) | Exploratory follow-up of [T-2687](boing-answer.md) on the same rows. Seen over the whole table, not shown within single calls. The rule unchanged on boings of other years, or the sound of the quiet moments. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
