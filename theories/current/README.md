@@ -19,7 +19,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
-[T-4105 · How many hunts does a louder sea hide?](louder-sea.md) · @lemonleks · [#4105](https://github.com/DenisSergeevitch/whales2human/pull/4105). With 3 dB more noise about half as many likely buzzes are counted, at two places. Next: what a passing ship hides, and what it adds.
+[T-4105 · How many hunts does a louder sea hide?](louder-sea.md) · @lemonleks · [#4105](https://github.com/DenisSergeevitch/whales2human/pull/4105). With 3 dB more noise about half as many buzz-like rows of clicks are counted, at two places. Next: what a passing ship hides, and what it adds.
 
 [T-651 · Which call finishes first after a slowdown?](bend-order.md) All five changed predictions got worse. Only three dates contributed changes and two-click stops are absent from the catalogue.
 
