@@ -1,5 +1,5 @@
 # python3 -I tools/check_guide_numbers.py theories/current/chance-summary.md --all --chance
-# run on this branch after the merge of main at e1384cddf, for the update of 27 December 2026; the run of 25 December, after the merge of main at 8e2e750d5, had 259 numbers, all found
+# run on this branch after the merge of main at 5b9dbeb7d, for the update of 27 December 2026; the run of 25 December, after the merge of main at 8e2e750d5, had 259 numbers, all found
 # the guide links this file, so the tool reads it too: the output was written to a file outside the repository and copied here until it no longer changed
 theories/current/chance-summary.md
   387 numbers on 57 lines with a linked file: 387 found, 0 found rounded, 0 not found
