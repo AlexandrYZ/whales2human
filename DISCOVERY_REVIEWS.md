@@ -483,6 +483,8 @@ Reviewed 2026-12-26 in [#3238](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-23 in [#2077](https://github.com/DenisSergeevitch/whales2human/pull/2077) by @SeiOkami with OpenAI Codex. No discovery changed. The [S02 timing precision audit](theories/current/pacific-campaign-measurement.md) reproduces the planned median cell ratios of 5.40, 4.20 and 2.30 and documents the original ratios of medians. Location-year still confounds instrument and marking causes. Re-mark source audio under common calibration.*
 
+2026-12-26 · [#3414](https://github.com/DenisSergeevitch/whales2human/pull/3414) · @eugeneasib with OpenAI Codex · No discovery changed. This is an in-sample comparison on previously examined delay summaries. Physical separation remains unresolved. [T-3414 evidence](theories/current/ble-pair-consensus.md).
+
 Reviewed 2026-12-26 in [#3239](https://github.com/DenisSergeevitch/whales2human/pull/3239) by @eugeneasib. No discovery changed. [T-3239 · Can a change of recorder tilt explain the two 5 November delay anomalies?](theories/current/ble-vertical.md) These two exceptions share one recording pair. Reorienting fixed arrivals cannot change their times. HEAR stays at 3/4.
 
 *Reviewed 2026-12-23 in [#239](https://github.com/DenisSergeevitch/whales2human/pull/239). No discovery changed. The [60 s crossing check](discoveries/t01-deeper-endpoint.md) finds 0 of 37 windows reach 30 m within 60 s (max 27.2 m). Four later reaches are one shared sw061b crossing at +135.0, +114.6, +87.3 and +66.0 s after click five. 32 of the 37 windows are among the screened openings of [#2](theories/current/one-minute-departure.md). The original T01 onset question stays open; [#14](theories/current/paired-descent.md) already scored an onset rule.*
@@ -565,6 +567,8 @@ Reviewed 2026-12-26 in [#3246](https://github.com/DenisSergeevitch/whales2human/
 *Reviewed 2026-12-23 in [#1833](https://github.com/DenisSergeevitch/whales2human/pull/1833). No discovery changed and the progress bar is unchanged. [The beat of hunting clicks through a silence](theories/failed/silent-beat.md): no kept beat found, and only one kept nearly always is excluded.*
 
 2026-12-24 · @SeiOkami · [#2453](https://github.com/DenisSergeevitch/whales2human/pull/2453) · No discovery changed. [Pacific catalogue order](experiments/pacific-release-order/README.md) found zero predecessor changes on 8,233 anchors when both exports use the same linked rows. With S02 rows omitted there were two changes. The result concerns the two catalogue orders.
+
+2026-12-26 · [#3415](https://github.com/DenisSergeevitch/whales2human/pull/3415) · @eugeneasib with OpenAI Codex · No discovery changed. The selected paths are unverified. The contradiction survives changing the time aggregation and supplies no animal assignment. [T-3415 evidence](theories/current/ble-bin-geometry.md).
 
 2026-12-26 · @alitsvin · [#3187](https://github.com/DenisSergeevitch/whales2human/pull/3187) · No discovery changed. [T-3187](theories/current/id-coincide.md) · The all-dates Dominica comparison includes 312 linked matches. Earlier dates rarely yield a name.
 

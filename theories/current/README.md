@@ -67,11 +67,15 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3222 · One forecast per preceding FORK start](cycle-gap.md) found a drop in pooled next turns. Delaying the forecast did not help. Independent trios in several exchanges per day could separate timing from competition.
 
+[T-3414 · One projection for complete BLE file pairs](ble-pair-consensus.md) · @eugeneasib · [#3414](https://github.com/DenisSergeevitch/whales2human/pull/3414). One vector can fit 57/60 complete pairs versus 11/60 within 89.037 m. Maximizing lengths span 261.1–294.9 m with the primary assumptions. Test the same projection with independently matched arrivals and calibrated directions.
+
 [T-3148 · A sixth click after another sixth](sixth-after-six.md) gave a small unstable gain after accounting for the returning prefix. Test localized exchanges with more cue variation.
 
 [T-3375 · Which minutes have a listed buzz?](buzz-key.md) checks the 257 Norwegian repairs on the event clock. Resolve two 243a count discrepancies before using these zeros.
 
 [T-3386 · Natural click recovery](natural-bins.md) found 262 versus 257 marks at equal unmatched counts. One PASCAL date passed clock checks. Obtain new independently timed, exhaustively marked recordings.
+
+[T-3415 · Time-matched BLE directions and delays](ble-bin-geometry.md) · @eugeneasib · [#3415](https://github.com/DenisSergeevitch/whales2human/pull/3415). None of 120 choices of ten-second intervals fit a shared height difference within 14 m. Minimum excess is 144.82 m beyond the 15 m timing allowance. Check individual arrivals against independently timed direct paths.
 
 [T-3020 · Does the tag wearer start when the next click is overdue?](overdue-entry.md) had eight starts across 249 opportunities. Documented coverage and positively bracketed starts on separate tags would resolve the timing test.
 
