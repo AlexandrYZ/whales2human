@@ -14,6 +14,13 @@ on the same recordings. It supplies no new observations.
 3. [Common exclusion of click samples](mask-plan.md) after seeing
    the pulse control and checking mask support · [revision](https://github.com/weals-theater/whales2human/blob/d731b0fdbed6b8e259d3c8f17e6fc2f78729b4a5/experiments/stroke-clock/mask-plan.md) · [scores by role and radius](mask.txt).
 
+4. After [@sergey-nechaev's review](https://github.com/DenisSergeevitch/whales2human/pull/3809#pullrequestreview-6520999546),
+   reimplement the anchor permutation and add two comparisons in the
+   [anchor plan](anchor-plan.md). After these scores run the
+   [whole-record instrument controls](artifact-plan.md).
+   [@abarsegov's example](https://github.com/DenisSergeevitch/whales2human/pull/3809#issuecomment-8114863554)
+   limits the argument for a fixed external target.
+
 Follow-ups were committed locally before their respective new scores.
 All dates are [spent](../README.md#which-recordings-count).
 
@@ -119,3 +126,24 @@ of each FFT window has zero weight. The mask calculation uses this
 second event reader and checks every complete bout against its FFT
 result. In the last output −1 denotes no mask, 0 just the nearest
 sample, 1 and 2 the additional radius in samples on each side.
+
+## After review
+
+From the repository root, RETAG the same CSV and SENSORS the directory
+of S06 files used above. Python 3.12, NumPy and SciPy.
+
+```sh
+python3 -IB experiments/stroke-clock/anchors.py "$RETAG" "$SENSORS"
+python3 -IB experiments/stroke-clock/artifact.py "$RETAG" "$SENSORS"
+```
+
+Compare to [anchors.txt](anchors.txt) and [artifact.txt](artifact.txt).
+Residual means for the original permutation should agree to .001
+with the review, including the second width. For the cyclic comparison
+count rejected rotations implicitly by comparing the accepted schedules
+to the number of movable starts, never treating rotations as new bouts.
+All schedules use direct checks of selected time windows against the
+original score. For the added comparison, a first parse stopped on a
+blank role outside the selected tags. We use the reviewer's test of
+whether the printed role equals 1.0. The anchor list is deliberately
+unfiltered, as in that test. No change to the original rosters.
