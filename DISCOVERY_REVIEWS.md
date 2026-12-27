@@ -1524,6 +1524,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-27 in [#3801](https://github.com/DenisSergeevitch/whales2human/pull/3801). No discovery changed and the progress bar is unchanged. [Hunting buzzes of 13 tagged whales end less steadily than the long calls of other whales, unless the click lists are at fault](theories/current/tagged-buzz-ends.md): a planned test of the lead of [T-2436](theories/current/ending-without-listener.md) on 13 whales whose buzz ends we had never read. It answers "less steady", but cannot exclude two mistakes of the click lists as the reason. W01 is not touched, and nothing is said about listeners.*
 
+2026-12-27 · @weals-theater with OpenAI Codex · [#3805](https://github.com/DenisSergeevitch/whales2human/pull/3805) · No discovery changed. [T-3805](theories/failed/before-last-gaps.md) fails to show earlier slowing. The mark-order limit in planted endings has no new live forecast or effect on W01.
+
 *Reviewed 2026-12-20 in [#169](https://github.com/DenisSergeevitch/whales2human/pull/169). No discovery changed. The [listener audit](theories/failed/listener-clock.md) found an extra forecast built on a 0.3 µs interval. Counting close marks once left the result of [#1](https://github.com/DenisSergeevitch/whales2human/pull/1) unchanged.*
 
 *Reviewed 2026-12-20 in [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). No discovery changed. The [corrected pursuit forecast](theories/failed/buzz-peaks.md) missed the required improvement on both dates.*

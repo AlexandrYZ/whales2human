@@ -6062,6 +6062,8 @@ python3 -I -B experiments/rest-clock-april/audit.py INPUT_DIR PATH_TO_CLALL_TXT
 
 [T-3801 · How 17 tagged whales end a hunting buzz](buzz-ends-on-tags/README.md)
 
+[T-3805 · Three-gap spans and terminal rank](before-last-gaps/README.md) · [Initial plan](before-last-gaps/plan.md) · [Result](../theories/failed/before-last-gaps.md). Compare earlier slowing in the T-3287 scenes and check which planted clicks still occupy the same position.
+
 [T-1829 · The beat of resting whales after they turn head up](heart-turn/README.md)
 
 [T-1817 · Jolts of sleeping whales](dreams/README.md)
