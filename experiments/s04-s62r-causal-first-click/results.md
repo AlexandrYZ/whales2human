@@ -11,7 +11,8 @@ do not establish that Gap wins at a matched operating point.
 `17cf48c89bc5e3f43faae2a3732329ed8534e4b6`. No changes to the scoring
 rules or retuning. This is a method test on previously examined recordings.
 It leaves HEAR at 3/4. No inference about source identity, animal hearing
-or communication.
+or communication. The [post-hoc clipping check](#post-hoc-sensitivity-to-known-faults)
+removes half the timely Level hits on May 23.
 
 ## What was available at the decision
 
@@ -50,6 +51,31 @@ Remote. Even ignoring the direct false-alarm comparison, Remote fails
 the required gain. Rates use whole clips, including their unmarked and
 partial-frame tails. An unmatched emission means no eligible worksheet
 match. Incomplete annotation can inflate that count.
+
+## Related tests on starts and grouping
+
+These recordings have already informed detector design.
+[#3276](https://github.com/DenisSergeevitch/whales2human/pull/3276)
+compared a rhythm tracker with a gap rule and examined separation by level.
+[#3292](https://github.com/DenisSergeevitch/whales2human/pull/3292)
+split long groups by spectrum, initially with supplied marks.
+[#3306](https://github.com/DenisSergeevitch/whales2human/pull/3306)
+detected whole rows from continuous audio. Its [May veto](../id-masterpeak-strictmay.md)
+already cut exact Level rows on May 23 from 54 to 14 under a different
+clipping rule. [#3479](https://github.com/DenisSergeevitch/whales2human/pull/3479)
+checked overlap with a second tag. Here an irreversible two-peak decision
+must arrive before click three, without any supplied marks or row boundaries.
+
+[#3708](https://github.com/DenisSergeevitch/whales2human/pull/3708)
+and [#3755](https://github.com/DenisSergeevitch/whales2human/pull/3755)
+compare recognition or warnings with another start.
+[#3723](https://github.com/DenisSergeevitch/whales2human/pull/3723)
+perturbs timing in a phase forecast.
+[#3704](https://github.com/DenisSergeevitch/whales2human/pull/3704)
+examines losses under perfect grouping, and
+[#3832](https://github.com/DenisSergeevitch/whales2human/pull/3832)
+searches for weak continuations on Remote. Our endpoint is a detector
+decision against a worksheet deadline, with no behavioral forecast.
 
 ## Where openings were lost
 
@@ -136,11 +162,85 @@ only 13/52 of those correct proposals. It also reduced unmatched Remote
 pairs from 177 to eight. This measures transfer of the gate across these
 recordings. It cannot identify the physical cause of the strength shift.
 
+## Post-hoc sensitivity to known faults
+
+**Half the May 23 Level hits involved saturation.** Removing those
+announcements cuts recall from 76/172 (44.2%) to 38/172 (22.1%).
+Level still has more unmatched announcements than Gap, 41 versus 29.
+On Remote the loss persists after deduplication, 13/179 (7.3%) versus
+26/179 (14.5%). Removing **all** of sw143a leaves no May test rows.
+The Remote result alone violates the planned requirement to improve on
+both panels. There is then no estimate for an independent May date.
+
+This exploratory check follows the [fault register](../../tools/known-faults.csv)
+at `1333fcd668`. It leaves the plan, original scores, May 20 calibration
+and cap unchanged. Every comparison below uses Gap 16 and Level 4, 128.
+We apply the [#748 peak screen](../caller_audio.py) to our detected
+difference peaks, regardless of role. Flag a peak if at least two raw
+samples have absolute amplitude ≥0.999 within ±0.5 ms (30 samples on
+either side, inclusive, bounded by the file). Either peak flags a pair.
+We found 255/24,844 flagged peaks on May 20 and 224/10,824 on May 23.
+This is a local saturation indicator. An affected pair may still be real.
+
+Each row starts from the original replay. **Veto** discards flagged
+announcements after tracking. **Regroup** instead removes flagged
+accepted peaks before rebuilding each arm from scratch, keeping the
+original frame winners and 10 ms suppression decisions. Both rescore
+against all rows over the same duration. They cannot restore a weaker
+peak displaced by clipping. These offline checks make no timing claim.
+
+| Date and check | Gap timely | Level timely | Unmatched Gap / Level | Unmatched per hour Gap / Level |
+|---|---:|---:|---:|---:|
+| May 20 original | 11/586 | 231/586 | 164 / 158 | 223.50 / 215.32 |
+| May 20 veto | 11/586 | 194/586 | 161 / 144 | 219.41 / 196.24 |
+| May 20 regroup | 11/586 | 194/586 | 163 / 165 | 222.13 / 224.86 |
+| May 23 original | 1/172 | 76/172 | 31 / 50 | 102.94 / 166.03 |
+| May 23 veto | 1/172 | 38/172 | 29 / 41 | 96.30 / 136.14 |
+| May 23 regroup | 1/172 | 38/172 | 35 / 62 | 116.22 / 205.87 |
+
+On May 20 the veto removed 37 Level hits and 14 unmatched pairs.
+On May 23 it removed 38 hits and nine unmatched pairs. Gap kept all its hits and lost
+three unmatched pairs on May 20 and two on May 23. Neither check
+produced late matches. Regrouping raises the May 20 Level count from
+158 to **165**, one above the original cap of 164. The chosen setting
+would miss that cap under this intervention. We did not select another
+setting. Neither check estimates what the microphone would have captured
+without overload.
+
+**Which opportunities remain?** To exclude rows equally for both arms,
+even for misses, inspect each of the first two worksheet marks. Drop a
+row if either has at least two such samples within ±2.5 ms (the 2 ms
+matching tolerance plus 0.5 ms, inclusive with 1e-12 s slack). This
+conservative screen can also exclude unrelated nearby peaks. Count the
+original hits on retained rows, with no reassignment. It leaves 507/586
+rows on May 20 and 108/172 on May 23. Level versus Gap gives **194/507
+(38.3%) versus 11/507 (2.2%)** and **38/108 (35.2%) versus 1/108
+(0.9%)**. There is no row denominator for unmatched emissions.
+
+**Whole files.** Separately discard any clip containing two such samples
+at most 1 ms apart anywhere, even away from a listed opening. Only
+sw140b clips 13, 14 and 33 remain on May 20 (204.254 s, Level 21/52
+versus Gap 1/52, six versus 12 unmatched). Eight of nine sw143a clips
+drop out. Only `sw143a_Coda_9` remains (162.431 s, **2/5 versus 0/5**,
+five versus three unmatched, 110.82 versus 66.49 per hour). Five rows
+on the same tag give little evidence about a new recording. The 38
+flagged hits span seven files.
+
+**Other register entries.** The [duplicate check](#post-hoc-diagnostics)
+rematches first occurrences within each Remote sheet. CETI23-225 was
+already outside the scored groups and no clocks are joined. The May
+reader skips the IPI and Focal columns, including the eight sheets with
+empty roles. [Missing codas](../../theories/current/missing-codas.md)
+can turn genuine emissions into unmatched ones. Estimated omissions
+of 13% and 2% on the two dates concern a different, four-to-ten-click
+sample. They cannot identify which alerts here were real. We make no
+silence, source or equal-coverage assumption.
+
 ## Timing and independent verification
 
 The delivery clock includes a full 20 ms computation slot after frame
 closure. Peak detector CPU time for both arms together was at most
-0.536083 ms per frame in this run. This measures processing of decoded
+0.536083 ms per frame in the original run. This measures processing of decoded
 PCM on a dedicated-thread clock. Device buffering, decoding and OS
 scheduling were outside the test.
 
@@ -170,16 +270,22 @@ linked in the plan. Keep the optional case lists private.
 ```sh
 set -e
 D=experiments/s04-s62r-causal-first-click
-python3 -I "$D/stream.py" "$MAY" "$REMOTE" --workers 5 --cases "$OUT/live.csv" > "$OUT/live.txt"
-python3 -I "$D/recount.py" "$MAY" "$REMOTE" --cases "$OUT/check.csv" > "$OUT/check.txt"
+python3 -I -B tools/known_faults.py "$D/"
+python3 -I -B "$D/stream.py" "$MAY" "$REMOTE" --workers 5 --cases "$OUT/live.csv" --faults "$OUT/live.json" > "$OUT/live.txt"
+python3 -I -B "$D/recount.py" "$MAY" "$REMOTE" --cases "$OUT/check.csv" --faults "$OUT/check.json" > "$OUT/check.txt"
 cmp "$OUT/live.txt" "$OUT/check.txt"
 cmp "$OUT/live.csv" "$OUT/check.csv"
-python3 -I "$D/summary.py" < "$OUT/live.txt"
+cmp "$OUT/live.json" "$OUT/check.json"
+python3 -I -B "$D/summary.py" --faults "$OUT/live.json" < "$OUT/live.txt"
 ```
 
-Expect silent comparisons, mutation counts 975 and 965 on standard
+Expect seven fault warnings, silent comparisons, mutation counts 975 and 965 on standard
 error, Level rejected twice, Gap over budget on Remote only. CPU timing
 varies by host. The programs make no manual case selections.
+The optional `--faults` reports agree byte for byte on all 36 files,
+including Remote rematching. Recount uses raw sample slices and separate
+predecessor links. Omit this flag on all three commands and skip the JSON
+comparison to reproduce just the original output.
 
 [S04](../../SOURCES.md#s04-may-recordings) is the May 2018 release by
 Guy Gubnitsky, Yaly Mevorach, Shane Gero, David F. Gruber and Roee

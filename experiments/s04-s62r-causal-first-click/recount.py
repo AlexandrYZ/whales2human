@@ -157,16 +157,71 @@ def fit(training):
     return best
 
 
+def sensitivity(pair, raw, selected, labels):
+    """Reconstruct exclusions from first-sheet times and original PCM."""
+    hz, length, targets, skipped, picks = raw
+    arms = list(zip(('gap', 'level'), selected))
+    report = {}
+    if '.WAV' in pair:
+        seen = set()
+        kept = {}
+        for row, times in targets.items():
+            if tuple(times) not in seen:
+                kept[row] = times
+                seen.add(tuple(times))
+        report['rows'] = len(kept)
+        for key, (r, q) in arms:
+            counts, _ = evaluate((hz, length, kept, skipped, picks),
+                                 openings(picks, hz, r), q, True)
+            report[key] = {k: counts[k] for k in ('hits', 'late', 'false', 'dense', 'dense_hit')}
+        return report
+
+    wave, fs = soundfile.read(pair['.flac'])
+    assert fs == hz == 60000 and wave.ndim == 1
+    rails = np.abs(wave) >= .999
+    report['file_flag'] = bool(np.any(np.diff(np.where(rails)[0]) <= 60))
+    reject = {i for i, (pos, _, _) in enumerate(picks)
+              if np.count_nonzero(rails[max(0, pos-30):pos+31]) >= 2}
+    report['flagged_peaks'] = len(reject)
+    retained = []
+    for row, times in targets.items():
+        for time in times[:2]:
+            lo = max(0, int(np.ceil(time*hz - 150 - 1e-12*hz)))
+            hi = int(np.floor(time*hz + 150 + 1e-12*hz))
+            if rails[lo:hi+1].sum() >= 2:
+                break
+        else:
+            retained.append(row)
+    report['safe_rows'] = len(retained)
+    reduced = [p for i, p in enumerate(picks) if i not in reject]
+    for (key, (r, q)), outcomes in zip(arms, labels):
+        report[key] = {'safe_hits': sum(outcomes[k] == 'hit' for k in retained)}
+        candidates = openings(picks, hz, r)
+        groups = {'flagged': [], 'veto': [], 'regroup': openings(reduced, hz, r)}
+        for a, b, strength in candidates:
+            group = 'flagged' if reject.intersection((a, b)) else 'veto'
+            groups[group].append((a, b, strength))
+        for kind, events in groups.items():
+            source = (hz, length, targets, skipped, reduced) if kind == 'regroup' else raw
+            metrics, _ = evaluate(source, events, q)
+            report[key][kind] = {k: metrics[k] for k in ('hits', 'late', 'false')}
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('may', type=Path)
     parser.add_argument('remote', type=Path)
     parser.add_argument('--cases', type=Path)
+    parser.add_argument('--faults', type=Path, help='optional post-hoc JSON report')
     args = parser.parse_args()
+    faults = {}
     files = inventory(args)
     training = [read(f) for f in files if f['.xls'].name.startswith('sw140')]
     assert len(training) == 18 and len(files) == 36
     selected = fit(training)
+    if args.faults and selected != [(0, 16), (4, 128)]:
+        raise ValueError('unexpected calibration')
     audit = []
     for i, pair in enumerate(files):
         data = training[i] if i < 18 else read(pair)
@@ -181,6 +236,10 @@ def main():
         record['both'] = sum(labels[0][k] == labels[1][k] == 'hit' for k in targets)
         print(name, json.dumps(record, sort_keys=True))
         audit.extend((name, k, labels[0][k], labels[1][k]) for k in targets)
+        if args.faults:
+            faults[name] = sensitivity(pair, data, selected, labels)
+    if args.faults:
+        args.faults.write_text(json.dumps(faults, sort_keys=True, indent=2) + '\n')
     if args.cases:
         with args.cases.open('w') as out:
             csv.writer(out).writerows([('file', 'row', 'gap', 'level'), *audit])

@@ -245,15 +245,67 @@ def mutate(job):
     return len(rows), nonempty
 
 
+def fault_counts(audio, rate, rows, peaks, outputs, settings):
+    """Offline sensitivity only. Never feed future samples into the live detector."""
+    def count(sent):
+        stats, hits, _ = score(rows, peaks, sent, rate)
+        return {k: stats[k] for k in ('hits', 'late', 'false')}, hits
+
+    result = {}
+    if rate == 96000:
+        unique = {}
+        for i, marks in rows.items():
+            unique.setdefault(tuple(marks), i)
+        kept = {i: rows[i] for i in unique.values()}
+        result['rows'] = len(kept)
+        for key, sent in zip(('gap', 'level'), outputs):
+            stats, _, _ = score(kept, peaks, sent, rate, True)
+            result[key] = {k: stats[k] for k in ('hits', 'late', 'false', 'dense', 'dense_hit')}
+        return result
+
+    high = np.flatnonzero(np.abs(audio) >= .999).tolist()
+    half = rate // 2000
+    flagged = {t for t, _, _ in peaks
+               if bisect_right(high, t + half) - bisect_left(high, t - half) >= 2}
+    result['file_flag'] = any(b - a <= 2*half for a, b in zip(high, high[1:]))
+    result['flagged_peaks'] = len(flagged)
+    # Same opportunity screen for both arms, including misses without a peak.
+    safe = {i for i, marks in rows.items()
+            if all(sum(abs(j/rate - mark) <= .0025 + 1e-12 for j in high) < 2
+                   for mark in marks[:2])}
+    result['safe_rows'] = len(safe)
+    for key, sent, (r, q) in zip(('gap', 'level'), outputs, settings):
+        original, hits = count(sent)
+        clean = [e for e in sent if e[0] not in flagged and e[1] not in flagged]
+        dirty = [e for e in sent if e[0] in flagged or e[1] in flagged]
+        # Check that separate matching does not reassign a row across strata.
+        a, kept_hits = count(clean)
+        b, removed_hits = count(dirty)
+        assert kept_hits.isdisjoint(removed_hits) and kept_hits | removed_hits == hits
+        assert all(a[k] + b[k] == v for k, v in original.items())
+        track = Tracks(r, q, rate)
+        frame = rate // 50
+        for peak in peaks:
+            if peak[0] not in flagged:
+                track.add(peak, (peak[0] // frame + 2) * frame)
+        result[key] = dict(flagged=b, veto=a, regroup=count(track.sent)[0],
+                           safe_hits=len(hits & safe))
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('may', type=Path)
     parser.add_argument('remote', type=Path)
     parser.add_argument('--workers', type=int, default=3)
     parser.add_argument('--cases', type=Path, help='private row-level audit CSV')
+    parser.add_argument('--faults', type=Path, help='optional post-hoc JSON report')
     args = parser.parse_args()
+    faults = {}
     panels = roster(args.may, args.remote)
     settings = calibrate(panels[0])
+    if args.faults and settings != [(None, 16), (4, 128)]:
+        raise ValueError('unexpected calibration')
     jobs, cases, worst = [], [], 0
     for paths in panels:
         for path in paths:
@@ -272,6 +324,8 @@ def main():
             print(path.stem, json.dumps(counts, sort_keys=True), flush=True)
             cases.extend((path.stem, i, labels[0][i], labels[1][i]) for i in rows)
             jobs.append((path, settings, outputs))
+            if args.faults:
+                faults[path.stem] = fault_counts(audio, rate, rows, peaks, outputs, settings)
     print('max CPU ns', worst, file=sys.stderr, flush=True)
     if worst > 20_000_000:
         raise RuntimeError('compute slot exceeded')
@@ -281,6 +335,8 @@ def main():
     with ProcessPoolExecutor(args.workers) as pool:
         checks = list(pool.map(mutate, jobs))
     print('mutation rows, nonempty', *map(sum, zip(*checks)), file=sys.stderr)
+    if args.faults:
+        args.faults.write_text(json.dumps(faults, sort_keys=True, indent=2) + '\n')
 
 
 if __name__ == '__main__':
