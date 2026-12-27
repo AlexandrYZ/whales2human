@@ -85,9 +85,15 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T02 · Which shared clicks were visible before a return?](return-screen.md) All 47 lost warnings depended on the returning coda. Test source assignment with synchronized receivers before B starts.
 
+[T-3453 · Shared omissions let one source pass two grouping checks in 358 of 512 synthetic minutes](echo-dependence.md). Measure the waveform screen on independently labelled reflections.
+
 [T-2862 · Shared starts and incomplete coverage](shared-start-bounds.md) checks the limits of the click catalogue. Synchronized audio on both occupied tags through the descent is needed to tell which whale started.
 
+[T-3454 · Missing listings can reverse a five-point departure effect in a synthetic test](surface-coverage.md). Measure complete coverage independently of depth before interpreting apparent non-calls.
+
 [T-3222 · One forecast per preceding FORK start](cycle-gap.md) found a drop in pooled next turns. Delaying the forecast did not help. Independent trios in several exchanges per day could separate timing from competition.
+
+[T-3456 · None of 84 candidate boundaries in the first AMAR705 file gives a stable reference](ble-settling.md). Look for independent instrument telemetry on the initial descent.
 
 [T-3414 · One projection for complete BLE file pairs](ble-pair-consensus.md) · @eugeneasib · [#3414](https://github.com/DenisSergeevitch/whales2human/pull/3414). One vector can fit 57/60 complete pairs versus 11/60 within 89.037 m. Maximizing lengths span 261.1–294.9 m with the primary assumptions. Test the same projection with independently matched arrivals and calibrated directions.
 
@@ -99,7 +105,11 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3415 · Time-matched BLE directions and delays](ble-bin-geometry.md) · @eugeneasib · [#3415](https://github.com/DenisSergeevitch/whales2human/pull/3415). None of 120 choices of ten-second intervals fit a shared height difference within 14 m. Minimum excess is 144.82 m beyond the 15 m timing allowance. Check individual arrivals against independently timed direct paths.
 
+[T-3457 · No Knudsen product timestamps cover the first BLE overlap, even with a minute of padding](knudsen-clock.md). Find time-stamped transmission records and verify the emitted band before receiver matching.
+
 [T-3020 · Does the tag wearer start when the next click is overdue?](overdue-entry.md) had eight starts across 249 opportunities. Documented coverage and positively bracketed starts on separate tags would resolve the timing test.
+
+[T-3458 · No unique noise delay in 16 epochs on two late BLE dates](ble-clock-noise.md). Pair independent synchronization marks with ordinary noise and measure sensitivity at lower coherence.
 
 [T-3018 · Early and late coda tilt](disjoint-coda-tilt.md) needs independently marked prefixes and continuous follow-up. The Pacific positive prediction failed, and the Mediterranean and Dominica matched comparisons remain open.
 
