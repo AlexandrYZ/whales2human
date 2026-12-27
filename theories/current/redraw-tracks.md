@@ -2,7 +2,7 @@
 
 27 December 2026 · @raphaelorlev with OpenAI Codex · [#3988](https://github.com/DenisSergeevitch/whales2human/pull/3988) · [Plan](../../experiments/redraw-tracks/plan.md) · [Recount](../../experiments/redraw-tracks/README.md)
 
-**Rebuilding the tracks changed the combined reading in one of 48 opportunities sampled where a change was possible.** We inserted a five-second deletion in real detection lists at clock times unrelated to any list of calls. The one-sided 95% upper bound is **177 of all 4,347 newly created gaps (4.07%)** for this panel. That meets our planned criterion of less than 5%. The bound measures agreement between two ways of using the same detections. Neither tells us whether a real animal stopped clicking.
+**Rebuilding the tracks changed the combined reading in one of 48 opportunities sampled where a change was possible.** We inserted a five-second deletion in real detection lists at clock times unrelated to any list of calls. The one-sided 95% upper bound is **177 of all 4,347 newly created gaps (4.07%)** for this panel. That meets our planned criterion of less than 5%. Reversals among the 389 original joint losses are much less constrained. Only eight such cases were sampled. The bound measures agreement between two ways of using the same detections. Neither tells us whether a real animal stopped clicking.
 
 ## The one change
 
@@ -36,6 +36,14 @@ We drew 48 of the 1,890 without replacement **before** checking the refits. Each
 | Frozen labels lose it in both | 0 | 8 |
 
 If 178 of those 1,890 cases would switch, fewer than 5% of simple random samples of 48 would show at most one switch. At 177 the probability is still at least 5%. Dividing 177 by **4,347** uses the known fact that the other 2,457 cases cannot switch. This is an exact bound from sampling a fixed list. There is no assumption that clicks, windows or animals were independent. [Decision by deployment](../../experiments/redraw-tracks/results.txt)
+
+### How large is this on the scale of the losses?
+
+The overall upper count of 177 switches amounts to 45.5% of the **number** of original joint losses, 389. Some switches can add losses. Dividing by 389 does not tell us what fraction of those particular losses would be reversed.
+
+Following [@crimeacs’s review](https://github.com/DenisSergeevitch/whales2human/pull/3988#issuecomment-8122956853), we also conditioned on the number sampled in each original class. Among 1,501 candidates where the frozen track retained the gap, one of 40 sampled cases became a joint loss. This extrapolates to 37.5 additions and gives a one-sided 95% upper count of 168. Among 389 frozen joint losses **zero of only eight** switched back. As many as 120 reversals (30.8%) are compatible with that second one-sided bound.
+
+Weighting the two sample rates by their respective class sizes gives **about 427 joint losses after refitting, 9.81% of all 4,347**, compared with 389 (8.95%) with frozen labels. A conservative one-sided 95% upper bound on the refitted total is 389 + 168 = 557 (12.81%), allowing no reversals. The estimate is not a count from refitting all 1,890 cases. Expanding the overall net change without conditioning on class sizes would give about 428. This is a [post-score split](../../experiments/redraw-tracks/conditional.txt) of the original sample.
 
 ## What else changed?
 
