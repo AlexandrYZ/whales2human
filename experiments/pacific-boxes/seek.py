@@ -75,6 +75,8 @@ def one(name):
         x, fs = sf.read(io.BytesIO(A.get("archivefile/download", filename=name)), dtype="float32")
     except (RuntimeError, sf.LibsndfileError) as e:
         return [name] + [""] * 9 + [type(e).__name__]
+    if len(x) < 2 * fs:                                                      # too short to tell a click from the noise around it
+        return [name] + [""] * 9 + ["TooShort"]
     return [name] + look(x, fs)
 
 

@@ -141,3 +141,9 @@ No count and no drift of 2024 has been seen. One more check without a vote, made
 - **Do two whales tremble together?** ([`jitter.py`](jitter.py)) The steady drift and bend are taken out of each track. What is left are steps of 0.1 to 0.2 degrees from one half minute to the next. A frame that shakes or water that bends the sound would give them to two whales at once. At Barkley in 2021 they share nothing: correlation +0.001 (-0.052 to +0.030), 195 pairs ([output](jitter-development.txt)). A common trembling of 0.1 degrees, planted, gives +0.18, one of 0.05 gives +0.06, which this check could just miss.
 - The same is given for each place of 2024. **If the correlation is clearly above 0 at a place** (whole dates drawn again, 2.5% end above 0), the text says that there the picture moves, and the score is given also without that place.
 - It does not see a turn or a bend that goes on evenly for ten minutes. For that there are the compasses and the whales on opposite sides.
+
+## Added 17:35 UTC, after 8 of the 52 weeks
+
+Seen so far are counts only: 261 tracks in 160 recordings, 8 runs of dates with pairs, 75 pairs of 47 whales, 55 of them in one run. No drift.
+
+- **The search stopped at a file of less than two seconds.** `seek.py` compares a click with the two seconds around it and has nothing to compare it with there. Such a file is now written down as `TooShort` and skipped, as an unreadable one already was. Nothing else changed, and files read before give the same rows. The reading went on where it had stopped.
