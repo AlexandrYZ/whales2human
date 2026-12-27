@@ -1,0 +1,10 @@
+  12 x  10 min a day:   951 stretches read,  251 with a whale,  142 pairs at once, 12 runs of dates worth 3.5, heaviest 48%, later pairs   857
+   6 x  20 min a day:   951 stretches read,  237 with a whale,  167 pairs at once, 11 runs of dates worth 3.9, heaviest 44%, later pairs  1018
+   4 x  30 min a day:   951 stretches read,  251 with a whale,  194 pairs at once, 11 runs of dates worth 2.8, heaviest 50%, later pairs  1364
+   3 x  40 min a day:   951 stretches read,  260 with a whale,  182 pairs at once, 11 runs of dates worth 2.9, heaviest 56%, later pairs  1924
+   2 x  60 min a day:   951 stretches read,  271 with a whale,  202 pairs at once, 12 runs of dates worth 2.3, heaviest 63%, later pairs  3048
+   1 x 120 min a day:   951 stretches read,  237 with a whale,  174 pairs at once, 10 runs of dates worth 2.2, heaviest 66%, later pairs  2878
+  24 x  10 min a day:  1698 stretches read,  457 with a whale,  251 pairs at once, 13 runs of dates worth 3.4, heaviest 49%, later pairs  3302
+   6 x  40 min a day:  1698 stretches read,  468 with a whale,  299 pairs at once, 14 runs of dates worth 3.3, heaviest 50%, later pairs  4125
+   4 x  60 min a day:  1698 stretches read,  465 with a whale,  317 pairs at once, 13 runs of dates worth 3.2, heaviest 49%, later pairs  4631
+ 999 x  10 min a day:  2961 stretches read,  879 with a whale,  463 pairs at once, 16 runs of dates worth 3.5, heaviest 45%, later pairs 10016
