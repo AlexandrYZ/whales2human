@@ -6619,6 +6619,12 @@ T02 · @ERuban · [#3432](https://github.com/DenisSergeevitch/whales2human/pull/
 
 [T-1889 · Can the second catalogue cover the movement test?](id-centre-bridgeaudit/README.md) · [Interpretation](../theories/current/double-jolt.md)
 
+## T-3858 · Motion and gaps in the click list
+
+[Result](../theories/failed/gap-and-mount.md) · [Plan](gap-and-mount/plan.md) · [Recording search](gap-and-mount/search.md) · [Replay and inputs](gap-and-mount/README.md)
+
+Pressure changes ranked at 47.7% versus 50% in matched gaps and 45.6% beforehand. The two-position screen excluded all 14 named-track H0 losses. Five date groups supplied changes in fitted tag direction.
+
 ## T-1889 · Is movement unusually rough at the missing beat in a search train?
 
 [Result and input versions](../theories/current/double-jolt.md) · [Plan](double-jolt/plan.md) · [Analysis](double-jolt/run.py) · [Check](double-jolt/check.py)
