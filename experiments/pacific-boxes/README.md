@@ -26,6 +26,7 @@ python3 together.py write dev.csv.gz work/bac21 && python3 together.py score dev
 python3 power.py work/bac21 && python3 spread.py work/bac21 && python3 seams.py work/bac21
 # the test year: python3 hear.py index PLACE 2024-01-01 2025-01-01 work/t24/PLACE for the four places, then
 python3 weeks.py read work/t24 8
+bash evaluate.sh work/t24 work/result work/current BACNH CQSH CBCH KEMFH      # once, after the reading. current: files of water.py get
 ```
 
 Recordings: Ocean Networks Canada Society, Barkley Canyon hydrophones deployed 2021-02-10, [doi:10.34943/fcce9ecb-e0e2-47f9-ae0b-426302b06d67](https://doi.org/10.34943/fcce9ecb-e0e2-47f9-ae0b-426302b06d67) for one of the four.

@@ -147,3 +147,10 @@ No count and no drift of 2024 has been seen. One more check without a vote, made
 Seen so far are counts only: 261 tracks in 160 recordings, 8 runs of dates with pairs, 75 pairs of 47 whales, 55 of them in one run. No drift.
 
 - **The search stopped at a file of less than two seconds.** `seek.py` compares a click with the two seconds around it and has nothing to compare it with there. Such a file is now written down as `TooShort` and skipped, as an unreadable one already was. Nothing else changed, and files read before give the same rows. The reading went on where it had stopped.
+
+## Added 20:21 UTC, after 32 of the 52 weeks
+
+Seen so far are counts only: 22 runs of dates with pairs, 264 pairs of 151 whales. No drift.
+
+- **All steps of the evaluation are now one script,** [`evaluate.sh`](evaluate.sh), in the order of this plan: fit of each array, the score, the second program, each place alone, the checks without a vote. It writes into a new folder and stops if that folder exists, so it runs once. On the development half it gives the numbers above again.
+- Nothing in the question, the rule or the checks changes.
