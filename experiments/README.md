@@ -40059,6 +40059,7 @@ python3 verdict.py counted_strongest.csv sonar.csv > "$D/verdict_strongest.txt" 
 python3 beside_rules.py counted.csv known_three.csv sonar.csv > "$D/beside_rules.txt"
 python3 limits.py whales.csv minutes.csv beside.csv second_hours.csv sonar.csv > "$D/limits.txt"
 python3 more.py counted.csv courses.csv hours.csv second_hours.csv > "$D/more.txt"
+python3 noise_out.py counted.csv known_three.csv > "$D/noise_out.txt"                                   # with noise and loudness taken out
 python3 mooring.py counted.csv known_three.csv > "$D/mooring.txt"; python3 strongest.py outside counted.csv courses.csv > "$D/outside.txt"
 python3 power_here.py known_three.csv counted.csv > "$D/power_here.txt"
 python3 stretch_sonar.py known_three.csv sonar_files.csv sonar_spots.csv counted.csv counted_first.csv counted_five.csv counted_firstplan.csv counted_strongest.csv > "$D/stretch_sonar.txt"
@@ -40066,10 +40067,10 @@ python3 verdict.py known_counted.csv > "$D/known.txt"; python3 depths.py depths.
 python3 laid_in_here.py table laid_in.csv > "$D/laid_in.txt"
 python3 power.py known_counted.csv known.csv hours.csv > "$D/power.txt"                                 # the longest, about 35 seconds
 python3 figure.py counted.csv courses.csv "$D" sonar.csv known_three.csv                               # places.png, course.png, both.png, sonar.png
-for f in counted.csv sonar.csv verdict.txt verdict_first.txt verdict_five.txt verdict_firstplan.txt verdict_strongest.txt beside_rules.txt limits.txt more.txt mooring.txt outside.txt power_here.txt stretch_sonar.txt known.txt depths.txt laid_in.txt power.txt; do cmp "$D/$f" $f && echo "$f is the same"; done
+for f in counted.csv sonar.csv verdict.txt verdict_first.txt verdict_five.txt verdict_firstplan.txt verdict_strongest.txt beside_rules.txt limits.txt more.txt mooring.txt noise_out.txt outside.txt power_here.txt stretch_sonar.txt known.txt depths.txt laid_in.txt power.txt; do cmp "$D/$f" $f && echo "$f is the same"; done
 ```
 
-Expected: 18 lines that end in "is the same". The pictures can differ by some bytes with another Matplotlib.
+Expected: 19 lines that end in "is the same". The pictures can differ by some bytes with another Matplotlib.
 
 **From the sound:** the recordings lie in `gs://noaa-passive-bioacoustic/pifsc/audio/pipan_200`, names and SHA-256 in [recordings.csv](rocky-islands/recordings.csv). This needs soundfile, too, and a fast line: 290 GB took us about 80 minutes on four processor cores. `$SETS`, `$FIVE`, `$KNOWN` and `$LAID` are empty folders outside the repository, and the tables go to `$D`.
 

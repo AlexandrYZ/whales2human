@@ -28,18 +28,20 @@
 
 **The two rules, public before the count.**
 
-1. *Is it the place, whichever hydrophone hangs there?* A hydrophone that was carried to another place counts at both. The names of the places are dealt out by lot among them, 20,000 times. A yes needs a chance of .025 for one number and .05 for the other, from ten hydrophones at four places or more. **Undecided:** we got eleven, but only at three places. What there is does not lean to a yes: .22 for what comes back, .11 for the stretch.
+1. *Is it the place, whichever hydrophone hangs there?* A hydrophone that was carried to another place counts at both. The names of the places are dealt out by lot among them, 20,000 times. A yes needs a chance of .025 for one number and .05 for the other, from ten hydrophones at four places or more. **Undecided:** we got eleven, but only at three places. Counted as planned it does not lean to a yes: .22 for what comes back, .11 for the stretch. **With the noise of the recordings taken out as well, what comes back does lean to one:** .043, and .024 with the loudness of the clicks out, too. The stretch then goes the other way (.51), so by the rule this would be no yes either.
 2. *Does more come back where a ship's sonar hears a stronger ground?* The sites with five recordings or more are put in order by the strength that the sonars of two NOAA ships stored there, and by what comes back. A yes needs a chance of .05 from six sites or more. **Not shown:** six sites, likeness of the two orders +.26, where 1 is the same order and 0 none, chance .33.
 
 ## Two hydrophones at one place do not agree
 
 Two hydrophones that lay at one place differ by 4.7 dB, two at different places by 5.7 dB. At Saipan four hydrophones followed one another within 50 m by NOAA's list, and they give -12, -14, -18 and -27 dB. It is not the hydrophone itself either: the four that were carried to another place differ from themselves by 5.9 dB there. **With the known recordings added there are 13 hydrophones at four places, and it is still no yes** (.29 and .039, counted afterwards).
 
+**With noise and loudness taken out** two hydrophones at one place differ by 3.0 dB, and two with nothing in common by 5.3 dB. But a noisy hydrophone has more of both numbers (+.57 and +.68), and at rock the noise grows with the echo. So this may take out some of the ground, too. @crimeacs found it in our tables after the count ([all ways](../../experiments/rocky-islands/noise_out.txt)).
+
 **The test was weak.** If places differ as much as they seemed to on known sound, our count finds it in 26 of 100 tries for the first number and in 34 of 100 for the second. The second rule finds even a perfect agreement in 46 of 100 tries only. So this does not show that all places are alike, or that a ship's sonar is of no use.
 
 ## But each hydrophone keeps its numbers where it lies
 
-This we asked after the count. 13 hydrophones have five recordings or more. **The first half of their recordings foretells the second half:** the likeness of the two orders is .51 for what comes back (chance .04) and .88 for the stretch (.0001). With ten days or more between the halves it is .66 and .84. With other ways of counting it stays above 0, but not always surely ([all six ways](../../experiments/rocky-islands/details.md#a-hydrophone-keeps-its-numbers-where-it-lies)).
+This we asked after the count. 13 hydrophones have five recordings or more. **The first half of their recordings foretells the second half:** the likeness of the two orders is .51 for what comes back (chance .04) and .88 for the stretch (.0001). With ten days or more between the halves it is .66 and .84. With other ways of counting it stays above 0, but not always surely ([all seven ways](../../experiments/rocky-islands/details.md#a-hydrophone-keeps-its-numbers-where-it-lies)). The noise of a hydrophone stays the same as well (.87). With noise and loudness taken out the halves still agree, .59 and .87.
 
 So the two numbers are no accident of one recording. **They seem to belong to the spot and not to the place.** The echo comes from a patch at most 45 m away. Each recorder sank from a ship through 700 to 1,300 m of water, and on the slope of a volcano one patch can be bare rock and the next one sand. Other whales in another year or the way in which a recorder hangs could do it, too.
 
@@ -51,7 +53,7 @@ So the two numbers are no accident of one recording. **They seem to belong to th
 
 **The stretch stands in nearly the same order as the sonar, +.94.** Only 1 of 60 orders goes as far to either side. It would make sense: the beams of a ship's sonar meet the ground at a slant, so what comes back to the ship was scattered by rough ground, and rough ground also sends late sound to a hydrophone. Echo sounders take the tail of an echo as a sign of it ([Hamilton 2001](https://www.dst.defence.gov.au/sites/default/files/publications/documents/DSTO-TN-0401.pdf)).
 
-**It is a lead and no result.** The plan had named it without a vote, as one of four numbers that we held against the sonar. With beams from a wider circle it is +.54, with the window at the strongest return +.49, and if nothing is taken off for the angle of the beams nothing is left of it (-.09). The known recordings say the same, but from the same places and against the same sonar. And within one place the sonar does not know which hydrophone hears the longer echo ([all ways, and what is weak in this judge](../../experiments/rocky-islands/details.md#the-judge-a-ships-sonar)).
+**It is a lead and no result.** The plan had named it without a vote, as one of four numbers that we held against the sonar. With beams from a wider circle it is +.54, with the window at the strongest return +.49, with the noise taken out +.71, and if nothing is taken off for the angle of the beams nothing is left of it (-.09). The known recordings say the same, but from the same places and against the same sonar. And within one place the sonar does not know which hydrophone hears the longer echo ([all ways, and what is weak in this judge](../../experiments/rocky-islands/details.md#the-judge-a-ships-sonar)).
 
 ## How it is measured
 
