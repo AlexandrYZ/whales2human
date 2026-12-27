@@ -6671,6 +6671,7 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-26 · [#3502](https://github.com/DenisSergeevitch/whales2human/pull/3502) · @lebedevilya · No discovery changed. Labels from random centroids pass T-2018's test on S02 in 20 of 20 runs in each of three distance spaces, so a pass alone cannot separate whale-specific forms from grouping by shape. T-2018's numbers are reproduced and stand. No new encounters. [T-3502 evidence](theories/current/t2018-circularity.md).
 
 2026-12-26 · @lebedevilya · [#3532](https://github.com/DenisSergeevitch/whales2human/pull/3532) · No discovery changed and the progress bar is unchanged. [T-3532](tools/whale-checks.md) makes the offline skill check look at all eight bundled skills instead of two.
+2026-12-27 · @hey-dmitri · [#3806](https://github.com/DenisSergeevitch/whales2human/pull/3806) · No discovery changed. T-3806 · [Five post-bout angular-recipient forecasts](theories/current/slow-angular-paired-response.md): five tests inconclusive (8 pairs on 7 weeks; late clear design 1, optimistic ceiling 16). No progress check changed. Reused directional detections and unverified arrivals.
 
 2026-12-26 · @Serouce · [#3651](https://github.com/DenisSergeevitch/whales2human/pull/3651) · Updated 27 December. No discovery changed. [Call order](theories/current/coda-sequence-links.md) keeps 274/366 with four gaps and 330 with four of five marks at 1 ms. Two losses can force a substitute under the latter rule. Two reused encounters test annotation matching only. No progress change.
 
