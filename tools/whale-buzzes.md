@@ -8,7 +8,7 @@
 
 ## Judge thirty by ear
 
-**[Listen in the browser](https://lemonleks.github.io/whales2human/), about ten minutes, nothing to install.** You hear 30 sounds, some with a buzz and some without, and say which is which. At the end the page gives you a text to paste into a comment under [#4066](https://github.com/DenisSergeevitch/whales2human/pull/4066). Anybody can do it. Most of all we look for people who work with the sound of sperm whales. What is counted, when, and what would take the word "likely" from the title [was written down before anybody listened](https://github.com/lemonleks/whales2human/blob/1465efe14a/experiments/whale-buzzes/by-ear/plan.md).
+**[Listen in the browser](https://lemonleks.github.io/whales2human/), about ten minutes, nothing to install.** You hear 30 sounds, some with a buzz and some without, and say which is which. At the end the page gives you a text to paste into a comment under [#4066](https://github.com/DenisSergeevitch/whales2human/pull/4066). Anybody can do it. Most of all we look for people who work with the sound of sperm whales. What is counted, when, and what would take the word "likely" from the title [was written down before anybody listened](https://github.com/lemonleks/whales2human/blob/32e35120fa/experiments/whale-buzzes/by-ear/plan.md).
 
 ## Hear one
 
