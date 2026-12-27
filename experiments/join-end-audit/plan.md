@@ -169,3 +169,15 @@ the two CSVs outside the checkout at the manifest paths.
 
     python3 -I experiments/join-end-audit/run.py "$D"
     python3 -I experiments/join-end-audit/check.py "$D"
+
+## 27 December, diagnostic after the primary score
+
+The pooled refit gained 0.06288154 nats per event, and the minimum over the
+common-delay family was 0.05817760. The prefix conversion also changed the
+**older** end count at 62 of 959 events. Check why before attributing changes
+to uncertainty about the latest mark. Keep strict onset timing and allow
+only complete A rows to supply either provisional end feature. Count
+remaining disagreements, list the total incomplete A rows and repeat the
+250 ms refit on all 959 events. The restriction is retrospective. Do not
+use it to decide the original comparison. Generate an optional per-event
+score table with source line numbers for local inspection.
