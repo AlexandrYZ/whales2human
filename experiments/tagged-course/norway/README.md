@@ -1,6 +1,6 @@
 # Headings of tagged whales off Norway: table, programs and commands
 
-Page: [Which way did tagged whales off Norway point, minute by minute?](../../../theories/current/norway-heading.md) · [Plan of the test](plan.md) · [All outputs](blind.txt)
+Page: [Which way did tagged whales off Norway point, minute by minute?](../../../theories/current/norway-heading.md) · [Plan of the test](plan.md) · Outputs: [before the score](blind.txt), [clocks](clocks.txt), [score](score.txt), [second program](second.txt), [after the score](after.txt)
 
 **[headings.csv.gz](headings.csv.gz)** has 37,301 minutes of 42 tags. The [page](../../../theories/current/norway-heading.md#the-table) explains the columns and which tags can be used.
 
@@ -28,4 +28,10 @@ python3 clocks.py RDATA                       # can the clocks of two tags diffe
 python3 second.py TABLE.npz --limits --whole  # minutes and limits by a second program, written from the plan alone
 ```
 
-The score of the test is `python3 norway.py score TABLE.npz`, and by the second program `python3 second.py TABLE.npz --whole`.
+The test, and what was counted after it:
+
+```sh
+python3 norway.py score TABLE.npz             # +.109, needed +.227 -> unclear
+python3 second.py TABLE.npz --whole           # the same by a second program
+python3 after.py TABLE.npz                    # what likeness is still possible, and wrong clocks
+```

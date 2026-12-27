@@ -14297,7 +14297,7 @@ predicted IDs and credit for both models.
 
 ## Headings of tagged whales off Norway
 
-[T-3847](../theories/current/norway-heading.md) · [#3847](https://github.com/DenisSergeevitch/whales2human/pull/3847) · [Table, programs and commands](tagged-course/norway/README.md) · [Plan of the test](tagged-course/norway/plan.md) · [Outputs](tagged-course/norway/blind.txt).
+[T-3847](../theories/current/norway-heading.md) · [#3847](https://github.com/DenisSergeevitch/whales2human/pull/3847) · [Table, programs and commands](tagged-course/norway/README.md) · [Plan of the test](tagged-course/norway/plan.md) · [Score](tagged-course/norway/score.txt).
 
 ## Two more tagged whales and their companions
 

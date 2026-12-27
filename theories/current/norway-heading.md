@@ -1,6 +1,6 @@
 # T-3847 · Which way did tagged whales off Norway point, minute by minute?
 
-@codeproger with Claude Code · [#3847](https://github.com/DenisSergeevitch/whales2human/pull/3847) · 27 December 2026 · Data check, and one planned test that is not scored yet
+@codeproger with Claude Code · [#3847](https://github.com/DenisSergeevitch/whales2human/pull/3847) · 27 December 2026 · Data check, and one planned test: unclear
 · [Table](../../experiments/tagged-course/norway/headings.csv.gz)
 · [Programs and commands](../../experiments/tagged-course/norway/README.md)
 · [All outputs](../../experiments/tagged-course/norway/blind.txt)
@@ -80,17 +80,37 @@ The cruise report of 2019 names one broken compass sensor among its tag units, b
 - When a whale points almost straight up or down, its heading means little. Weigh a minute by the cosine of `pitch_deg`.
 - It is where the whale points, not where it goes. A current can carry it elsewhere.
 - Two good tags on one whale do not prove that every tag sits well.
-- To compare two whales one needs clocks that agree. We did not check the clocks.
+- To compare two whales one needs clocks that agree. We checked them for [four days](../../experiments/tagged-course/norway/plan.md#added-before-the-score) and not for the others.
 
 ## First use: do whales swim the same way without company?
 
-**Not scored yet.** The [plan](../../experiments/tagged-course/norway/plan.md) is public before the score.
+**Unclear.** This was the most likely answer from the start, if these whales have nothing in common.
 
 Whales tagged on one day off Dominica tend to point the same way while they hunt ([T-2868](../../discoveries/tagged-companions-course.md) by @abarsegov). Is this because they are companions, or because of the place and the hour? Off Norway males wore tags on the same days, some km apart. For all but one pair there is no evidence that they were together ([T-401](../failed/norway-pair-separation.md) by @antonakulov), though two of 2005 were once seen a few hundred metres apart. If they swim the same way too, company becomes a weaker reason, and place and hour a stronger one.
 
-- **This is not a test of T-2868.** Its whales were companions. These are not known to be. So our three days are not the three new days that its page asks for, and no answer can confirm or refute it.
-- There are only three such days. For one of them, 12 September 2019, the ways of the whales are partly known already. **So only two days are blind.**
-- **If these whales have nothing in common, "unclear" is the most likely answer** (55 to 59 of 100 studies). If their score is as high as off Dominica (+.48), we will say "yes" in 72 to 87 of 100. If it is only as far above chance as there (+.42), in 66 to 78.
+The [plan](../../experiments/tagged-course/norway/plan.md) was public before the score, in `850f0eab5c`. +1 means that two whales always point the same way, 0 that there is no relation.
+
+| Day | Score of each pair | Mean |
+| --- | --- | ---: |
+| 18 July 2005 | `199a`-`b` +.21, `a`-`c` -.06, `b`-`c` -.02 | +.04 |
+| 12 September 2019, partly known before | `255b`-`c` +.30 | +.30 |
+| 16 September 2019 | `259a`-`b` -.01 | -.01 |
+| **Mean of the three** | above +.227 for a yes, below +.05 for a no | **+.11** |
+| **Without 12 September** | above +.258 for a yes, below +.05 for a no | **+.02** |
+| *Together, no vote:* 29 August 2019 | `241a`-`b` +.46 | |
+
+- **Neither yes nor no.** Each needs both means. For a yes both are too low, for a no the mean of the three is too high. Whales of different days reach it in 26 of 100 such studies.
+- **The two days that nobody knew show no common course** (+.04 and -.01). Two days are too few to say that there is none.
+- **The score can see a common course here.** The two whales that dived together have +.46, above the +.227 that we asked of them. By chance a pair gets there in 22 of 100 cases, so this is no finding.
+- **What it still allows** (counted after the score): if these whales were as far above chance as those off Dominica (+.42), a mean this low would come in 3 to 11 of 100 such studies. So a likeness as strong as there is not likely, but not excluded.
+- **A second program agrees.** Another agent wrote it from the text of the plan alone, before the score. Every pair has the same score, and the answer is the same.
+- **The clocks do not change the answer.** On 18 July and 12 September all voting tags of the day marked the same pings of a sonar, and their clocks are at most 13 seconds apart. The clock of `259a` may be up to 2.5 minutes slow. If the second clock of every pair is wrong by the same 1 to 5 minutes, either way, the answer stays "unclear".
+
+**This is not a test of T-2868.** Its whales were companions. These are not known to be. So our three days are not the three new days that its page asks for, and this answer neither confirms nor refutes it. The plan has a few more questions, but only for the case of a yes, so we do not read their numbers.
+
+**What would settle it:** more days on which two whales wear tags with checked compasses, some km apart, and somebody notes how far. The table has no further day like this.
+
+Outputs: [score](../../experiments/tagged-course/norway/score.txt), [second program](../../experiments/tagged-course/norway/second.txt), [counted after the score](../../experiments/tagged-course/norway/after.txt), [clocks](../../experiments/tagged-course/norway/clocks.txt).
 
 ## Thanks
 

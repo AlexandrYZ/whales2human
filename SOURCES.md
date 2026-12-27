@@ -7150,6 +7150,9 @@ depth_mean, depth_min, depth_max, head_mean, pitch_mean, Session, UPAS,
 SON, DW_pres, nBUZZ, CODA, Lat, Lon, Vis_lat and Vis_lon, and from the 5 Hz frame of
 sw17_191a (at uncompressed byte 640432406) datetime, whale, pitch and head. The function `summarise_mtab` in this file was read as
 text, not run. It says how the means of a minute are made.
+[clocks.py](experiments/tagged-course/norway/clocks.py) also reads ind, GMTtime
+and label at offset 527381899, ind, GMTtime, sfromtot and range of the pings at
+offset 2666801, and Vis_time of mtab_all. Only times of pings are printed.
 **Do not use head_mean of the seven tags of 2016 and of sw17_184a.** For
 2016 the authors say that the magnetometer failed, for sw17_184a it is
 inferred. The headings of sw17_182a and b are most likely about 5.5

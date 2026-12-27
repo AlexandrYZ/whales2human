@@ -1,5 +1,7 @@
 # Plan: do whales swim the same way without company?
 
+**Scored on 2026-12-27, once: [unclear](../../../theories/current/norway-heading.md#first-use-do-whales-swim-the-same-way-without-company).** The text below is the plan as it was before the score.
+
 Written on 2026-12-27, before we compared the headings of any two whales that wore tags at the same time. Owner @codeproger, with Claude Code. This is the test in the second part of [the page on the headings](../../../theories/current/norway-heading.md). The page describes the data and how we checked them.
 
 ## Why
@@ -147,7 +149,7 @@ It also found two things that the text leaves out:
 
 **The clocks.** The test compares two whales in the same minute, so we asked if their clocks could differ by minutes ([output](clocks.txt), no headings used):
 
-- **18 July 2005:** no. All three tags marked the same pings of one unknown sonar, from 15:11 to 15:21. The first and the last of them lie within 4 seconds of each other. Later drift is not tested for c.
+- **18 July 2005:** no. All three tags marked the same pings of one unknown sonar, from 15:11 to 15:21. The first and the last of them lie within 4 seconds of each other. Later drift is not tested for c. (The clock of c was left open in [T-95](../../../theories/failed/shared-foraging.md#relative-clock-check).)
 - **12 September 2019:** no. Four test pings of the ship are on both tags. The clock of b is about 12 seconds ahead of c.
 - **16 September 2019:** we cannot exclude it. `259b` agrees with the sonar trials of the ship to about a minute. `259a` came off before any sonar. The ship saw this whale twice, once a minute after its tag had left the surface. So its clock may be up to 2.5 minutes slow, or this sighting was written down late.
 - **29 August 2019:** no, by clicks that both tags heard ([pressure and time](../../../theories/current/pressure-time.md)).
