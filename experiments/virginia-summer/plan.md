@@ -158,7 +158,7 @@ At the time of this note the program had begun to hear the set "night", with VAC
 - **One step or two.** One pulse may be missing between two others, so a distance of 2.8 to 3.1 s can be one step or two. The program did not remember which of the two it had taken. In one row the same distance could be two steps towards the pulse before and one step towards the pulse after.
 - **12% of what.** The plan says "within 12% of the one before". The program took 12% of the later step.
 
-`row_by_plan` in [`summer.py`](summer.py) now does what the plan says. On 400 made-up series of pulses it gives the same length as the second program and as a plain search through all rows, where the first rule gave longer rows in 51. All 3,484 recordings were counted again. The double clicks in them did not change, only the rows:
+`row_by_plan` in [`summer.py`](summer.py) now does what the plan says. On 400 made-up series of pulses it gives the same length as the second program and as a plain search through all rows, where the first rule gave a longer row in 46 and a shorter one in 27 ([output](results/row-check.txt)). All 3,484 recordings were counted again. The double clicks in them did not change, only the rows:
 
 | | First count | By the plan | Second program |
 | --- | ---: | ---: | ---: |

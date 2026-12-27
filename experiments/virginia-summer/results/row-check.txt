@@ -1,0 +1,2 @@
+400 made-up series of 5 to 25 pulses, one a second. row_by_plan gives the length of the second program in 400, of the plain search in 400
+the first rule gives a longer row in 46 and a shorter one in 27
