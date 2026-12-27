@@ -27,6 +27,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-2856 · Replaying the Mauritius directions](optical-times.md) recovers the measurement table and asks how another receiver could verify which arrival was picked.
 
+[T-2856 · Visual label continuity](s130-visual-label-continuity.md) found too few forward/held disagreements to resolve the motion question on the reused encounter.
+
 [T-1984 · Broken click matches](paired-dive.md) needs comparable movement histories and verified arrivals on new dives.
 
 For T01, check the [blinded inventory proposal](paired-data.md) before requesting new paired records. The [six paired-descent cases](paired-descent-sources.md) agree within the broader agreement between overlapping annotation exports.
