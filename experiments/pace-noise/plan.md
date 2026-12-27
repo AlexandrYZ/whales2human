@@ -164,3 +164,25 @@ Compute the planted contrast on all common rows, then condition the shift
 comparison on an available opposite boundary. Report the two contributions
 to J there using the same denominator. For repeat runs allow an intermediate
 mask file outside the repository. No mask needed for the real-only run.
+
+### 27 December · after the primary result
+
+The real J was +.001228 points. The unmodified minutes gave +.41524
+points synchronous excess, but the stress arm gave only two common
+rows, neither matched. The first run stopped unpacking the empty July
+stress sample. We now show missing contrasts as undefined, with all
+losses. Keep the tests unchanged.
+
+Could competing injected pulses, rather than repeatable conditions in
+the background, create the unmodified-minute excess? Add a descriptive
+check on the original matched rows only. For each B row at t, replace
+A's fitted change at t and its opposite boundary by the pair of changes
+from every matched row at t in a *different* trial of that same minute,
+averaging these differences over donor rows, retaining pair weights.
+Exclude B rows without such donors. Compare the synchronous excess with
+and without swapping on identical retained B rows with the same full
+baseline denominator. A positive excess on every date after swapping
+would favour a repeatable background effect. Otherwise leave its source
+open. These are recycled trials. Also report full gain on the real
+rows lost at the strong gate, with their own full baseline denominator,
+to distinguish selection from changing a measurement.
