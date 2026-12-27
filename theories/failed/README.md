@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-4071 · Foraging buzz duration vs. preceding reliable RC train duration in S299R](s299r-buzz-duration-vs-preceding-rc-dur.md) | `P1` (`12` d, `15` whales, `917` obs): `-0.0931` (`p = 0.06396`, CI `[-0.1789, -0.0116]`); guards `G1` `-0.1465` (`p = 0.00781`), `G2` `-0.1215` (`p = 0.07568`), `G3` `-0.0396` (`p = 0.28809`), `G4` `-0.1998` (`p = 0.00195`) (`NOT_SUPPORTED`). | All `15` whales (`12` day-clusters) are Norwegian males, and `S299R` does not distinguish successful captures from aborted chases. Next: Test search-train duration vs. buzz duration on multi-region DTAGs with independent prey-echo or jerk-based capture success indicators. |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
 | [Training-date agreement](paired-transfer.md) | Agreement erased the prior ascent improvement. | Report when the model makes no correction. |
 | [One call at a time](call-influence.md) | No single deletion reversed the leading ascent gain. | Refit before concluding a forecast survives. |
