@@ -69,7 +69,7 @@ There ships allow a turn, and that does not change: strangers with their turns w
 | and our likeness is reached in | 3% | 5.0 to 8.8% | **20.0%** |
 | A common way hides the turn in half of the lone pairs | | 1.8 to 3.0% | 5.5% |
 
-The 108 kinds with the shape kept: 0.9%, 10.2% and 6.1% in the order of the table before ([output](kinds.txt)). Turns are in degrees a minute, root mean square.
+The 108 kinds with the shape kept: 0.9%, 10.2% and 6.1% in the order of the table before ([output](kinds.txt), the run gave no errors). Turns are in degrees a minute, root mean square.
 
 - **So a turn is unlikely there by all pairs, and not excluded by the close ones alone.** Which of the two counts depends on something nobody has measured: how often a common way leads between two whales on different sides of a recorder at the entrance and hides its turn. The page had said "unlikely and not excluded" with 6.4% at most. The second half of that weighs more now.
 - **The step from "hidden there" to "made here" is steep.** With 0.2 degrees a minute strangers reach our likeness in 7%, with 0.25 in 46%. A small error in the limit moves the answer a lot.
