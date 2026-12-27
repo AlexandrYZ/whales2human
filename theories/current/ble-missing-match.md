@@ -1,5 +1,7 @@
 # Can geometry reject the wrong track when the matching track is hidden?
 
+**Review update, 27 December 2026.** A post hoc angular scale of 7.5° gives 103/178 correct versus 94 at 2.5°, with 12 substitutions either way. The original stability test failed. Checks suggested by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3837#issuecomment-8122568124). The original plan and numerical outputs are preserved. [Post hoc analysis](../../experiments/ble-missing-match/README.md#review-check).
+
 @eugeneasib with OpenAI Codex · 27 December 2026 · [T-3837](https://github.com/DenisSergeevitch/whales2human/pull/3837) · #3536, #3512, #3617, #3835
 
 **Of 178 queries the rule correctly links 94, mislinks three and abstains on 81. With the linked track hidden, it accepts 12 substitutes. Stability fails.** Timing-selected catalogue links are provisional. Three date omissions drop correct coverage below half.
