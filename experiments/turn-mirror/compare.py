@@ -1,6 +1,6 @@
 """Compare shared rotation trajectories, with two independent orientation calculations."""
 
-from math import cos, pi
+from math import cos, fsum, log1p, pi
 
 import numpy as np
 from scipy.spatial.transform import Rotation
@@ -29,6 +29,24 @@ def ranks(record, angles):
         scores.append(np.mean((differences > EPS) + 0.5 * (abs(differences) <= EPS)))
         pos += len(event.at)
     return np.array(scores)
+
+
+def scalar_ranks(record, angles):
+    """Second calculation using individual differences and integer half-points."""
+    def change(row):
+        return log1p(row[5] / 2) - fsum(log1p(a) for a in row[:5]) / 5
+    entries = iter(angles)
+    out = []
+    for event in record.events:
+        observed = change(next(entries))
+        count = len(event.at) - 1
+        points = 0
+        for _ in range(count):
+            diff = observed - change(next(entries))
+            points += 1 if abs(diff) <= EPS else 2 * int(diff > 0)
+        out.append(points / (2 * count))
+    assert next(entries, None) is None
+    return out
 
 
 def quaternion(record, amplitude):
@@ -116,7 +134,7 @@ def compare(record, amplitude):
     assert np.array_equal(signs, check)
     assert np.max(np.abs(np.array(q) - np.array(m))) <= 1e-7
     scores = np.array([ranks(record, angles) for angles in q]).T
-    assert np.array_equal(scores, np.array([ranks(record, angles) for angles in m]).T)
+    assert np.array_equal(scores, np.array([scalar_ranks(record, angles) for angles in m]).T)
     if amplitude == 0:
         observed = np.array([e.published for e in record.events])
         assert np.array_equal(scores[:, 0], observed)

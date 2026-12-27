@@ -49729,6 +49729,10 @@ python3 -IB experiments/turn-continuity/check.py "$D" "$D/turn-continuity.csv"
 The initial screen excluded 15 starts at or after the release cutoff and 178
 for steep pitch. The result is limited to the retained pitch range.
 
+## T-4007 · Which turn was smaller?
+
+[Result and replay](turn-mirror/README.md) · [Plan](turn-mirror/plan.md) · [Proof](turn-mirror/proof.md). Run `python3 -I experiments/turn-mirror/motion.py` for the construction. With the inputs of Stillness below, run `python3 -I experiments/turn-mirror/score.py DATA` and `python3 -I experiments/turn-mirror/support.py DATA`.
+
 ## Stillness
 
 [T-429](../theories/current/stillness.md) · [Plan](stillness-plan.md) ·

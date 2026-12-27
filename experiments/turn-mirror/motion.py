@@ -68,7 +68,7 @@ def simulate(amplitude=0.20):
     u = twist(amplitude * pulse(t))
     assert np.max(abs(u - check_root(amplitude * pulse(t)))) < 1e-13
     force = G / (S*S + C*C * np.cos(u))
-    readings, states, rates = [], [], []
+    readings, states, rates, gyro = [], [], [], []
     for sign in (1, -1):
         turn = Rotation.from_rotvec((nominal + sign * u)[:, None] * FIELD)
         # This is the physical acceleration from the prescribed trajectory.
@@ -82,6 +82,11 @@ def simulate(amplitude=0.20):
         readings.append(np.column_stack([position[:, 2], f, m]))
         states.append((position, v))
         rates.append(np.degrees((turn[2000].inv() * turn[4000]).magnitude()) / 2)
+        # With constant body field, finite increments also lie on its axis.
+        inc = (turn[:-1].inv() * turn[1:]).as_rotvec()
+        gyro.append(inc[:, 0] * 1000)
+        reconstructed = m[:-1] * (inc[:, 0] / m[:-1, 0])[:, None]
+        assert np.max(abs(inc - reconstructed)) < 1e-12
         assert np.max(abs(np.linalg.norm(f, axis=1) - force)) < 1e-12
     error = np.max(abs(readings[0] - readings[1]))
     assert error < 1e-12
@@ -90,12 +95,15 @@ def simulate(amplitude=0.20):
     for x, y in zip(*states):
         assert np.max(abs(x[t >= 5] - y[t >= 5])) < 1e-10
     assert min(rates) < 3.7 < max(rates)
+    assert min(abs(3.7 - x) for x in rates) > 2 * 0.42 / C
+    assert np.max(abs(gyro[0] - gyro[1])) > 0.01
     b = bounds(amplitude)
     assert 1 < b["speed_low"] <= b["speed_high"] < 2 and b["axis_gap_deg"] < 10
     assert b["accel"] < 0.21 and b["jerk"] < 1 and b["rate_deg_s"] < 12
     print("Ideal net rates (deg/s)", *(f"{r:.6f}" for r in rates), "vs 3.700000")
     print("Continuous bounds", *(f"{k}={v:.6f}" for k, v in b.items()))
     print("Equal ideal readings and speeds at 6001 samples. End states agree.")
+    print("The forward gyro separates the motions and recovers every increment.")
 
 
 if __name__ == "__main__":

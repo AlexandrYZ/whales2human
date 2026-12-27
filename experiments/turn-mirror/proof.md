@@ -137,3 +137,34 @@ distribution of body turns was fitted. Independent limits on
 sideslip, transverse acceleration or heading relative to the path
 can narrow the choice. A known velocity **direction** throughout
 would add information that a speed magnitude does not.
+
+## A sufficient extra measurement
+
+This design calculation follows the construction. A full attitude
+reference is unnecessary for a **relative** turn. Let the unit field
+in the body frame be $m(t)$ and body angular velocity be $\omega$.
+For a fixed world field, $\dot m=m\times\omega$. The vector
+$v=\dot m\times m$ is therefore exactly the part of $\omega$
+perpendicular to $m$. A synchronized single-axis rate gyro measuring
+$r=b\cdot\omega$ for a body axis $b$ gives
+
+$$
+ \omega=v + m\,\frac{r-b\cdot v}{b\cdot m}
+$$
+
+wherever the denominator is nonzero. Integrating body angular velocity
+from the identity recovers the relative turn. The unknown initial
+orientation cancels. A gyro on an axis perpendicular to the local field
+throughout the episode misses precisely the unresolved component.
+
+For exact $m,\dot m$ and $|b\cdot m|\ge\eta>0$, a rate error bounded
+by $\epsilon$ gives angular velocity error at most $\epsilon/\eta$.
+The relative error rotation starts at identity and has angular speed
+equal to the norm of that difference. Its net angle cannot exceed the
+integral, so the error in net angle **per second** is also bounded by
+$\epsilon/\eta$. In the example the forward axis gives $\eta=c$.
+If both the control and call use such a gyro, an error below 0.42°/s
+on each would keep their order in both worlds. The smaller margin is
+over 1.08°/s and $2(0.42)/c<1.07$. This illustration assumes a
+continuous field record without noise or drift. A real instrument
+would need its own test of field, sampling, mounting and clock errors.
