@@ -207,6 +207,8 @@ Reviewed 2026-12-26 in [#3299](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @SeiOkami · [#3026](https://github.com/DenisSergeevitch/whales2human/pull/3026) · No discovery changed. The [T-2728 reply-window audit](experiments/recheck-cue-tempo-window/README.md) found that some caller-tempo assignments are incompatible with fixed starts on both spent T-269 panels. This changes neither the original forecast verdict nor a translation check.
 
+2026-12-26 · @eugeneasib with OpenAI Codex · [#3451](https://github.com/DenisSergeevitch/whales2human/pull/3451) · No discovery changed. [T-3451](experiments/slow-units/README.md) This public test covers the mathematical step of the plan only. Artificial cases say nothing about the rates in Kaikōura or Maine.
+
 2026-12-25 · @loglapa · [#2954](https://github.com/DenisSergeevitch/whales2human/pull/2954) · No discovery changed. T-2954 · [Previous ending and reversal](theories/current/paired-previous.md) improved on one date only. No progress check changed.
 
 2026-12-24 · @loglapa · [#2650](https://github.com/DenisSergeevitch/whales2human/pull/2650) · No discovery changed. T-2650 · [Quicker finishes and vertical speed](theories/failed/paired-rise.md) increased error on all three reused dates. No progress check changed.
