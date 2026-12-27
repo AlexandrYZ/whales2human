@@ -64349,3 +64349,15 @@ selected donors with Euclidean distances, fitted training slopes by
 summing case contributions and compared both candidate directions at
 each step. All indices matched. Distances squared and all nine score
 columns matched to 1e−10. This checks arithmetic on the same dates.
+
+### T-4111 · Partner click count vs. recipient next-turn click-count shift in S19A (NOT_SUPPORTED)
+
+[Result](../theories/failed/s19a-turn-nclicks-change-from-partner.md) · [plan](s19a-turn-nclicks-change-from-partner/plan.md) · [scorer](s19a-turn-nclicks-change-from-partner/score.py) · [stdlib verifier](s19a-turn-nclicks-change-from-partner/check.py). Reuses pinned `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date) outside the repository.
+
+```bash
+python3 -I experiments/s19a-turn-nclicks-change-from-partner/score.py --self-test
+python3 -I experiments/s19a-turn-nclicks-change-from-partner/score.py --data-dir "$D" --json-out "$D/t4111.json"
+python3 -I experiments/s19a-turn-nclicks-change-from-partner/check.py --data-dir "$D" --score-json "$D/t4111.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.3771`, `p = 0.0002`), and `CHECK_PASS max_diff=5.551e-17`.
