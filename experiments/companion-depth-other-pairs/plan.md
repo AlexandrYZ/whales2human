@@ -162,3 +162,14 @@ Python 3.12 with NumPy and SciPy. No manual scoring steps.
 ## What this cannot show
 
 That the listener heard the coda. That Focal names the animal. A word or a translation. A causal effect of the sound. Independence from earlier uses of these three dates. A confirmation of T-4057: these pairs were not used to choose that rule, but the dates are not new to the repository.
+
+## Dated notes before scoring
+
+27 December 2026, after the plan commit and before any listener depth change of this study. Rules settled while writing the programs:
+
+- Overlap for the control grid is on the listener clock. The companion's wear window and repaired record are mapped onto that clock. Overlap start is the latest of the two wear starts and the two record starts. Overlap end is the earliest of the two wear ends and the two record ends. A record starts at 0. A record ends at the last sample time of the repaired file.
+- Overlap for a circular shift is the same interval mapped onto the caller clock. Only wearer Focal rows of the caller whose start lies inside that overlap are moved. Start and Duration move together. Listener Focal times stay. Each direction draws one shift uniform in `[0, overlap length)` from NumPy Generator seed `20261227`.
+- "Mapped start and mapped end lie on the listener clock" means both times fall in `[0, last repaired listener sample]`.
+- Integer seconds from `t − 30` through `t + 60` are the integers `k` with `t − 30 ≤ k ≤ t + 60`.
+- If no cue is scored, the primary statistic and the shift p are undefined and the verdict is inconclusive. The 999 shifts still run only when the observed scored set is non-empty.
+- Wear remains half-open: `on_whale_s ≤ t < off_whale_s`.
