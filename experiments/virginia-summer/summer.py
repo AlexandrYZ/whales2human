@@ -44,6 +44,7 @@ SHARE, CHANCE, USABLE, ENOUGH = 1 / 6, 0.01, 15, 15     # least share of the pie
 DEAF = 10.0                                             # dB over the middle background of the recorder: not usable
 FOUND = 0.8                                             # least share of planted callers found at the recorder without known double clicks
 YES, NO, BY_DAY = 0.9, 0.5, 0.2                         # share of nights for yes and for no; greatest share of day pieces beside that of night pieces
+LIFTED = {"VAC2019-510": "20200630T164000Z"}            # amendment 2: later recordings were not made at the floor
 API = "https://storage.googleapis.com/storage/v1/b/noaa-passive-bioacoustic/o"
 BUCKET = "https://storage.googleapis.com/noaa-passive-bioacoustic/"
 VAC20, VAC18 = "adeon/audio/vac/adeon_vac_amar510.1-2-3-4.16/audio/AMAR510.", "adeon/audio/vac/adeon_vac_amar506.1/audio/AMAR506.1."
@@ -247,6 +248,11 @@ def hear(which, out, jobs=4):
 
 # ---------------------------------------------------------------- gate and score
 def read(out, which):
+    """The pieces of a set, without those made after the recorder was lifted from the floor"""
+    return [r for r in rows_of(out, which) if r["recording"] < LIFTED.get(r["recorder"], "3")]
+
+
+def rows_of(out, which):
     return [{k: v if k in ("set", "recorder", "recording") else float(v) for k, v in r.items()} for r in csv.DictReader(open(pathlib.Path(out) / f"{which}.csv"))]
 
 
@@ -281,6 +287,7 @@ def gate(out):
 def score(out):
     quiet, _, _, false = limits(out); night, day = read(out, "night"), read(out, "day")
     for n in quiet:
+        if n in LIFTED and not any(r["recorder"] == n for r in night): print(f"\n{n}: lifted from the floor before the first of these nights\n  BY THE PLAN, {n}: NO VERDICT, amendment 2"); continue
         a, b = ([r for r in x if r["recorder"] == n and r["background"] <= quiet[n]] for x in (night, day)); by = collections.defaultdict(list)
         for r in a: by[night_of(r["recording"])].append(r["row"] >= ROW)
         use = {k: v for k, v in sorted(by.items()) if len(v) >= USABLE}; sounds = {k: sum(v) >= least(len(v), false[n]) for k, v in use.items()}; share = np.mean(list(sounds.values())) if use else np.nan

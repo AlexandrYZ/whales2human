@@ -129,3 +129,22 @@ Another agent wrote a second program from the text above alone. In the 820 piece
 - "The steady row does the work" is true only where double pulses are few. With some 200 or more in a piece a row of 12 comes by itself, whatever their pace. Then it is their number that speaks. No gate piece holds more than 75.
 
 **Told beside the verdict because of this:** the number of double pulses in the pieces with a row, and how many of these pieces keep a row if every double pulse is moved by a random time of up to 2 s to either side. Only where rows get lost by that do they say anything about the pace.
+
+## Amendment 2, 27 December 2026, while the program was hearing the nights, before anybody saw a result
+
+**There is no summer of 2020. VAC2019-510 was lifted from the sea floor on 30 June 2020, and the 21 nights we had planned were recorded afterwards.** We had taken the end of the record from the names of the files, which run to 22 July, and had not read the archive's own [metadata](https://storage.googleapis.com/noaa-passive-bioacoustic/adeon/audio/vac/adeon_vac_amar510.1-2-3-4.16/metadata/adeon_ar049_vac.amar510.1-2-3-4.16-metadata.json), which end it on 1 July 2020. That is our mistake. Our own temperature test found it: the thermometer on the same frame goes from 10.3 °C at 16:00 UTC on 30 June to 18.8 °C at 17:00 and 24.3 °C at 18:00, and stays at 22 to 25 °C.
+
+The sizes of the files say the same, without any sound: 23 to 38 MB in the hours before, 48 MB at 17:02, and from 2 July on an even 17 to 20 MB a day, where the days of June have 23 to 35 MB (medians).
+
+A recorder on a ship hears no caller at the floor. By our rule its quiet nights would have been usable, and we would have reported a "no" about an animal from a recorder that was no longer there.
+
+**What changes:**
+
+- **VAC2019-510 gets no verdict.** All its recordings from 16:40 UTC on 30 June 2020 are left out: the sets night and day whole, the night of 30 June in the set june, and three pieces in the gate. `summer.py` does this now (`LIFTED`), nothing else in it has changed. The gate and the real clicks are counted again without those pieces.
+- **The question rests on one summer, 2018, at one recorder.** The rule, the limits and the verdict for VAC2018-506 stay as they are. The point "no in 2020" and "no in both" of the reading fall away.
+- **A "no" in 2018,** which the reading had left open, would mean: the double click does not sound on most nights of July and August there. So it does not keep the season of the New Jersey chorus in that summer.
+- The recordings made after the lifting are told beside, as one more control: in them there should be no row.
+
+**VAC2018-506 was at the floor all summer,** as far as we can tell without its sound. The metadata give it from 20 June to 12 November 2018 with good quality throughout, and the daily median of its file sizes stays between 13.6 and 16.3 MB with no step.
+
+At the time of this note the program had begun to hear the set "night", with VAC2019-510 first. It writes its table when a set is complete, and none had been written. This note was committed before any was opened.
