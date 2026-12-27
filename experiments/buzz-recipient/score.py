@@ -37,7 +37,7 @@ def versions(tags, events):
                         base[a:b] = False
                         dives += 1
                 print(key, "restored", restored.sum(), "affected dives", dives)
-                assert dives == 5
+                assert dives == 6  # five fully lost and one partly lost per tag
                 dropped[key] = replace(tag, base=base)
         yield f"events {ms:+d} ms", fixed, 0
         if not ms:
