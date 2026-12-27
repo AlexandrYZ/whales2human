@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import s06  # pressure fault list and linear interpolation only
 
 
-def read_times(path):
+def read_times(path, parse=float):
     names = {f'"{tag}"'.encode(): tag for tag in DEPLOYMENTS}
     marks = {tag: [] for tag in DEPLOYMENTS}
     raw = bad = 0
@@ -25,7 +25,7 @@ def read_times(path):
                 if seconds == b"NA" or not np.isfinite(float(seconds)):
                     bad += 1
                 else:
-                    marks[names[name]].append(float(seconds))
+                    marks[names[name]].append(parse(seconds))
     times = {key: np.unique(t) for key, t in marks.items()}
     distinct = sum(map(len, times.values()))
     print("rows, invalid, duplicates, unique", raw, bad, raw - bad - distinct, distinct)
