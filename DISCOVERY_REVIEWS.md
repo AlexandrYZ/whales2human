@@ -273,6 +273,8 @@ Reviewed 2026-12-26 in [#3307](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-23 · @weals-theater · [#1969](https://github.com/DenisSergeevitch/whales2human/pull/1969) · No discovery changed. [Cross-role agreement was 75% by date and 50% by comparison](theories/current/role-ranks.md). The estimate depends on weighting and 11 of 19 dates have one pair. The matched advantage spans zero.
 
+2026-12-26 · @weals-theater · [#3476](https://github.com/DenisSergeevitch/whales2human/pull/3476) · No discovery changed. [Both clocks after a quiet interval](theories/current/first-slot.md). An expectation bound on reused annotations depends on timing resolution and prefix selection. It identifies no reaction, and no progress check changes.
+
 2026-12-26 · [#3360](https://github.com/DenisSergeevitch/whales2human/pull/3360) · No discovery changed. [Can the sea surface supply the second path?](theories/current/surface-ceiling.md) limits the single-source example to a narrower set of reflectors under explicit depth and timing tolerances. One reused day. No progress change.
 
 2026-12-26 · [#3302](https://github.com/DenisSergeevitch/whales2human/pull/3302) · No discovery changed. [Separate clicks](theories/current/disjoint-clicks.md) show that a candidate third pulse level on one reused date depends on the comparison series and order rule. No biological identification or change to progress.
