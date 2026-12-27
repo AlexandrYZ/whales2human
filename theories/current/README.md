@@ -143,6 +143,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3420 · An early bearing check for BLE AMAR705](ble-departure-bearing.md) · @eugeneasib · [#3420](https://github.com/DenisSergeevitch/whales2human/pull/3420). Median error was 20.41° on 100 accepted five-second blocks, above 15°. The moving track beat a constant bearing by only 0.29°. Separate a fixed angle error from a position error using independent passes.
 
+[T-4202 · Reciprocal distances on alternating paths](mirror-reciprocity.md) · In the alternating simulation at 5 m, the combined checks excluded a single fixed reflection in 244/244 separate paths versus 219 by displacement alone, with 0/488 false exclusions of mirrors. At 25 m only 151/244 remained. Bound emission-time alignment, bending and localization error independently before testing any field track. @eugeneasib with OpenAI Codex · [#4202](https://github.com/DenisSergeevitch/whales2human/pull/4202)
+
 [T-3216 · An outsider and the next click](third-stop.md) found three matched repeats, all after two clicks where the table always supplies a third. Retain shorter attempts and localized sources.
 
 [T-3214 · A pressure dip and recovery during descent](descent-pause-resumption.md) found earlier same-excursion comparisons for 13 of 43 eligible marked openings. Six pairs supported the placebo. Seek better-covered pressure and independently assigned arrivals.
