@@ -57,8 +57,18 @@ Short stimulus on average**, regardless of which is the match.
 That does not establish a preference. Dropping group 3 gives +25 pp.
 Across single presence-flag changes the observed minimum and maximum
 are [−50 and +16.67 pp](../../experiments/playback-restarts/output.txt).
-Even three independent fair signs all positive would have probability
-1/8. This is a small test of direction with little exclusion power.
+The plan's 1/8 illustration concerns three independent fair signs
+all positive. The actual rule allows a zero in group 1. After
+[@crimeacs's check](https://github.com/DenisSergeevitch/whales2human/pull/3914#issuecomment-8123180073)
+we [enumerated all six binomial counts](../../experiments/playback-restarts/chance.py)
+at the actual arm sizes (3,2), (6,1), (7,1). Assume independent bouts
+and a common restart probability of 6/31, the pooled quiet Short and
+Regular rate including unsupported dates. Requiring positive means
+for both receiving clans and at least +10 points overall passes with
+probability **.31936**. For probabilities .5 after a match and .1
+otherwise it passes with probability .81031. These are illustrative
+rates chosen after review, not a fitted test of the field result.
+Run `python3 -I experiments/playback-restarts/chance.py`.
 
 The [all-date bound](../../experiments/playback-restarts/check.txt)
 for groups 1–3 is −37.96 to −21.30 pp. It includes 29 September
