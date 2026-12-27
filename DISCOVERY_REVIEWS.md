@@ -5927,6 +5927,8 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · [#3405](https://github.com/DenisSergeevitch/whales2human/pull/3405) · No discovery changed. [T-3405 · Near-copy test](theories/failed/buzz-twins.md) limits overlap in two selected pairs without assigning reception. No stage changed.
 
+2026-12-26 · [#3406](https://github.com/DenisSergeevitch/whales2human/pull/3406) · No discovery changed. [T01 · FORK crossings](theories/failed/fork-onsets.md) confirms the crossings but only one passes the three-peak check. One listener-day remains inconclusive.
+
 2026-12-26 · @ivan-magda with OpenAI Codex · [#3152](https://github.com/DenisSergeevitch/whales2human/pull/3152) · No discovery changed. [T-3152](experiments/forced-approaches/README.md) limits the single-return comparison in T-1242 on reused dates. It establishes no identified listener response and changes no progress check.
 
 2026-12-26 · @ivan-magda · [#3156](https://github.com/DenisSergeevitch/whales2human/pull/3156) · No discovery changed. The [three directional leads](experiments/buzz-hunt-control/README.md) were selected on two previously scored dates. They lack verified arrivals and leave the overall T-2061 failure and listener stage unchanged.
