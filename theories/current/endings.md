@@ -20,6 +20,8 @@ A [one-click omission replay](../failed/w04-first-mark.md) created two new sharp
 
 The same sheets hold 162 seven-click rows (155 without the repeats of two second annotation passes) and no eights. [A seven-click ceiling?](seven-ceiling.md) On the audio, an unannotated click with the row's pulse interval followed 28 of 92 sevens and 31 of 83 sixes, and was at least as common before the first click. The frozen verdict is inconclusive (D −0.069, 95% −0.20 to +0.31). The test has little power. Post hoc, the matches on both sides often keep the row's rhythm, so comparing after with before cannot separate a cut train from a same-rhythm copy. Whether sevens are cut, or long codas were dropped whole, remains open.
 
+Does the view far from the credited caller lose a call's last clicks? On two reused two-tag days off Dominica, [77 calls linked across two tags](tail-views.md) differed once at the end and once at the start. In 62 calls credited to one wearer the far view ended first once. The plan required 100 calls, more than these dates hold with one clock per tag pair, so there is no verdict.
+
 ## Proposed test
 
 Use the [100 ms rule](../../discoveries/closing.md#try-it-by-ear-or-by-hand) unchanged. Find a separate recording with enough sound after the supposed ending to establish whether another click belongs to the same train. Keep a second annotator blind to the rule and existing boundary. Record uncertainty, overlap and plausible echoes. If a click cannot be assigned, show the range of scores over the plausible readings.
@@ -27,6 +29,8 @@ Use the [100 ms rule](../../discoveries/closing.md#try-it-by-ear-or-by-hand) unc
 Compare with calls at the same click number, elapsed time and initial pace. Repeat the comparison leaving out sequences whose available recording length forces a success. Report eligible starts, abstentions, scored forecasts, matched cases and independent dates. A large raw fraction can be uninformative if the comparison calls also stop.
 
 **What would change our minds?** Losing the advantage over matched calls on independently marked recordings would weaken the interpretation of a biological ending cue. A consistent advantage across recording teams would strengthen the structural claim. [Exactly one click left](../failed/one-click-left.md) has already failed as a general rule.
+
+**This test has been done once, in raw sound from two seas** ([T-3250](../../discoveries/own-clicks.md)). A program that knows nothing of endings put together the clicks that seem to come from one caller, also past the end. Read afterwards, the advantage over matched calls stays in the Gulf of Mexico, +22 of 100 (13 to 29), with 795 of 846 sure forecasts right and between 79 and 86 of 100 over the plausible readings of the open calls. At the moment of the forecast, with nothing later heard, 767 of 918 were right, and with a second reader only 733 of 1,226. So as a live forecast it stays open. At the Pacific recorders there is no verdict, because a blind look by eye disagreed with the program too often. Both annotators were programs, and the eye was that of an AI. Who made the clicks stays open with one microphone. A person who marks such calls blind would still add to it.
 
 ## Sensitivity check
 
