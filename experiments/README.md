@@ -145,6 +145,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 
 
 [T02 · Two rhythms after a gap](../theories/failed/paired-hello.md#replay-and-limits) · [Plan](paired-hello/plan.md). 29/55 opening comparisons match both click counts vs 35.11 expected inside runs, 0/55 match both rhythms vs 1.195.
+
+[T02 · Reply shape after a returning role](../theories/failed/return-accent.md#replay-and-limits) · [Plan](return-accent/plan.md). Copying the earlier same-context shape won 15/42 vs recency. Equal-date gain was −0.00706.
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).

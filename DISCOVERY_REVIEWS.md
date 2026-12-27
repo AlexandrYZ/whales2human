@@ -6319,6 +6319,8 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · @Serouce · [#3440](https://github.com/DenisSergeevitch/whales2human/pull/3440) · No discovery changed. [Lag stability](theories/current/lag-aliases.md) held for the earlier ranked pairs. Two links outside those choices admitted distant offsets. This audit of reused detections leaves physical arrival order and the progress checks open.
 
+2026-12-26 · [#3662](https://github.com/DenisSergeevitch/whales2human/pull/3662) · @dKosarevsky · No discovery changed. [Reply shape after a returning role](theories/failed/return-accent.md) reuses known dates. Copying the earlier same-context shape won 15/42 vs recency. Equal-date gain was −0.00706.
+
 2026-12-26 · @SeiOkami · [#3210](https://github.com/DenisSergeevitch/whales2human/pull/3210) · No discovery changed. [T-3210 · Same-dive ascent transit](theories/failed/ascent-transit-history.md) found no forecast gain for the frozen pressure-only increment on 43 reused dives. The two algorithms matched the event and forecast counts.
 
 2026-12-26 · @Serouce · [#3447](https://github.com/DenisSergeevitch/whales2human/pull/3447) · No discovery changed. [Middle-click order](theories/current/middle-click-order.md) agrees in 68/68 disjoint comparisons and reverses on one alternative pairing. The two annotations differ by over 1 ms for 12 of 246 linked codas. The study establishes neither independent timing picks nor a listener response.
