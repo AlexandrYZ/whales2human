@@ -62430,6 +62430,19 @@ python3 -I $E/after_score.py
 
 Expect `all checks: PASS` and `nothing planted: CONFIRMED 0, REFUTED 20, INCONCLUSIVE 0` in the design run, `+3.500 m (95% -1.030 to +7.336)` and `Verdict by the frozen rule: REFUTED` in the score, and `167 of 167 numbers agree with results.json` with `PASS` from the second count. Fixed seeds, so all outputs repeat. The design run takes about two minutes, the others under half a minute each. In `results.json` the readings without a vote are the first item of the list `sensitivity`.
 
+### T-3519 · S429C mid-dive click-bout duration vs. subsequent pause duration
+
+[Result](../theories/current/s429c-dive-bout-pause-recovery.md) · [plan](s429c-dive-bout-pause-recovery/plan.md) · [scorer](s429c-dive-bout-pause-recovery/score.py) · [independent stdlib check](s429c-dive-bout-pause-recovery/check.py). Reuses pinned `clall.txt` and `ListOfTagsUsed.txt` (`S429C`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s429c-dive-bout-pause-recovery/score.py --self-test
+python3 -I experiments/s429c-dive-bout-pause-recovery/score.py --data-dir "$D" --json-out "$D/t3519.json"
+python3 -I experiments/s429c-dive-bout-pause-recovery/check.py --data-dir "$D" --score-json "$D/t3519.json"
+python3 -I experiments/s429c-dive-bout-pause-recovery/posthoc_buzz_direction.py --data-dir "$D"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "SUPPORTED"` (`P1` `-0.1061`, `p = 0.0001`, `116` tags; `G3` `88` days `-0.1030`, `p = 0.0001`), and `CHECK_PASS max_diff=9.127e-14`.
+
 ### T-3531 · S19A inter-coda gap vs. tempo change in chronological single-wearer sequences
 
 [Result](../theories/failed/s19a-inter-coda-gap-vs-tempo-change.md) · [plan](s19a-inter-coda-gap-vs-tempo-change/plan.md) · [scorer](s19a-inter-coda-gap-vs-tempo-change/score.py) · [independent stdlib check](s19a-inter-coda-gap-vs-tempo-change/check.py). Reuses pinned `S19A.csv` and `DominicaCodas.csv` (`utf-8-sig`) outside the repository (SHA-256 verified).
