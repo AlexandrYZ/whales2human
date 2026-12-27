@@ -133,3 +133,21 @@ for the plane test.
 Check formulas on synthetic specular and scatter paths. Independently
 rebuild the decisive gaps, depth summaries and bounds. Keep a failure
 under the looser model visible even if the primary model fails.
+
+## 27 December · after the first calculations
+
+The simple plane failed at 0.25 ms, with a weaker result on marks
+2 and 3. No unconditional common-point bound broke. After seeing
+these results, we also computed a conditional version using the same
+5, 10 and 20 km range caps. With p5 the upper excess on phone 5,
+the bound on the difference of square roots is multiplied by
+
+    sqrt(1 − (K − p5/2 − L)/(D + L)).
+
+Use L = 43 m also from phone 5 to every other direct receiver,
+including within its own cluster. For the conditional height and
+range tests use the same wide-area K with the deepest possible
+phone of either cluster. Report the lower range necessary to clear
+the refined inequality. This is a sensitivity check on known data,
+with no assigned source range. Verify the inequality on synthetic
+paths in addition to the original checks.
