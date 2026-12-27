@@ -63839,7 +63839,7 @@ CSV line numbers on A and B. The diagnostic includes a full-panel row.
 
 ## Heard or not
 
-[T-3887](../theories/current/heard-or-not.md) · [Plan](heard-or-not/plan.md) · [Frame](heard-or-not/frame.csv) · [Codes of the first pass](heard-or-not/codes.csv) · [Added after the first score](heard-or-not/added.csv) · [Added after review](heard-or-not/third.csv) · [Doubtful rulings](heard-or-not/doubtful.csv) · [Pages without a row](heard-or-not/empty-pages.csv) · [Pages read twice or in full](heard-or-not/samples.csv) · [Power](heard-or-not/power.txt)
+[T-3887](../theories/current/heard-or-not.md) · [Plan](heard-or-not/plan.md) · [Frame](heard-or-not/frame.csv) · [Codes of the first pass](heard-or-not/codes.csv) · [Added after the first score](heard-or-not/added.csv) · [Added after review](heard-or-not/third.csv) · [Doubtful rulings](heard-or-not/doubtful.csv) · [Pages without a row](heard-or-not/empty-pages.csv) · [The three samples of pages](heard-or-not/samples.csv) · [Power](heard-or-not/power.txt)
 
 Python 3.11+, standard library, no download. The numbers were read from 288 pages of this repository by hand (a Claude agent). `--check` looks for each quote on its page as it stands now, so it can fail after a page is edited. The pages were read at `52c9d3dbc1`.
 
@@ -63852,4 +63852,4 @@ python3 -I experiments/heard-or-not/score.py --third
 python3 -I experiments/heard-or-not/recount.py
 ```
 
-Expect `faults: 0` twice, for the rows and for the doubtful rulings. The first score gives 127 of 233 and 27 of 76 ([output](heard-or-not/output.txt)), the second one 136 of 248, 55.2% (48.5 to 62.2) and 46 of 106, 43.9% (36.0 to 53.3) ([output](heard-or-not/output-corrected.txt)), the third one, after review, **142 of 255, 56.1% (49.5 to 62.9)** and **55 of 126, 44.4% (37.2 to 54.7)** ([output](heard-or-not/output-third.txt)). `recount.py` counts all three again without shared code ([output](heard-or-not/recount.txt)). `search.py unheard 1 288` prints the lines that the third pass looked through. It decides nothing.
+Expect `faults: 0` twice, for the rows and for the doubtful rulings. The first score gives 127 of 233 and 27 of 76 ([output](heard-or-not/output.txt)), the second one 136 of 248, 55.2% (48.5 to 62.2) and 46 of 106, 43.9% (36.0 to 53.3) ([output](heard-or-not/output-corrected.txt)), the third one, after review, **142 of 255, 56.1% (49.5 to 62.9)** and **55 of 126, 44.4% (37.2 to 54.7)** ([output](heard-or-not/output-third.txt)). `recount.py` counts all three again without shared code ([output](heard-or-not/recount.txt)). `search.py unheard 1 288` prints the lines that the third pass looked through, `search-second.py` those of the second pass. They decide nothing.

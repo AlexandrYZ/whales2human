@@ -37,7 +37,7 @@ A pair that is equal as printed counts one half: two on each vote in the third s
 
 **The first reading missed 50 of the 126 unheard comparisons and 20 of the 255 displaced ones.** They are short lines such as "ten seconds earlier it cost more".
 
-- **Second pass, before review:** a second reading of 40 random pages and a word search gave 45.
+- **Second pass, before review:** a second reading of 40 random pages, from extracts and not in full, and [word searches](../../experiments/heard-or-not/search-second.py) gave 45.
 - **Third pass, after review:** @DenisSergeevitch, @siriusfreak and @abarsegov found more on pages that we had called empty. We read these 21 in full. Eight had a comparison, one a contrast without vote, two are now unclear and ten have none. [Each reason](../../experiments/heard-or-not/empty-pages.csv) is listed. A [wider search](../../experiments/heard-or-not/search.py) and 27 random pages read in full gave the rest.
 - **What is still missing:** of those 27 pages three had a missed comparison. By that rate some twenty more unheard ones may be left, with a wide margin.
 - **The missed ones lean differently.** Unheard, first reading: 27 ahead, 48 behind. Found later: 28 ahead, 21 behind (p = .03, pages taken as independent). So the *behind* of the first score came from our reading. If 24 more are missing and lean like those found late, vote 2 would be about 46%.
