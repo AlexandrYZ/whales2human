@@ -140,7 +140,9 @@ def fit(x, y, sets, own=False, tries=8, turns=300, near=None):
     return best
 
 
-def likelihood(q, x, y): return np.log((q[3] * np.exp(-0.5 * ((y[:, None] - q[1] - x[:, None] * q[2]) / q[4]) ** 2) / q[4] / np.sqrt(2 * np.pi) + 1e-6).sum(1)).sum()
+def likelihood(q, x, y):
+    """Log likelihood of the rows, 0.000001 added to that of each row"""
+    return np.log((q[3] * np.exp(-0.5 * ((y[:, None] - q[1] - x[:, None] * q[2]) / q[4]) ** 2)).sum(1) / q[4] / np.sqrt(2 * np.pi) + 1e-6).sum()
 
 
 def by_week(x, y, week, sets, near):
