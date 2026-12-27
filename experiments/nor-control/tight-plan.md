@@ -1,6 +1,6 @@
 # Two-millisecond sensitivity
 
-@alitsvin with Codex. Apply [the original plan](plan.md) to all 19 spent
+@alitsvin with Codex. Apply [the original plan](plan.md) to all 19 selected
 lists with tolerance 0.002 s for gaps and pace, using the same search.
 Require a unique highest raw count in each query half in each direction
 and at least ten times max(1, reverse) throughout. Recompute ranks on
