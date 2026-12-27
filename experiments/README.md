@@ -44384,6 +44384,26 @@ python3 -IB experiments/coda_1235.py --summary < "$D/before.log"
 
 Expect both diffs empty. Spacing rows give clock offset, angle bias, B, retained triggers before follow-up and retained triggers after follow-up. For the nominal recent heading the date counts are 54 / 54, 32 / 32 and 106 / 98. The earlier-reference run scores 4,291 windows with 301 triggers and class counts 86, 112, 103. Error .66592667 versus .66544488 for geometry.
 
+## Nearer and away together
+
+[Page](../theories/failed/nearer-together.md), [plan](nearer-together/plan.md), [tables by others](nearer-together/table/README.md). Without the audio, Python 3.11 with numpy and scipy:
+
+```sh
+cd experiments/nearer-together
+python3 radial.py made-up               # radial-made-up.txt, two minutes on four cores: the program on whales with known speeds
+python3 radial.py whales away.csv       # the speed of each whale away from its recorder
+python3 together.py count               # count.txt
+python3 together.py power               # power.txt, made-up movement only
+python3 together.py score               # score.txt. Expect A NOT SHOWN, B A COMMON WAY, NO TURN, C WATER ALONE STAYS POSSIBLE, D WITH THE TIDE
+python3 together.py after               # after.txt, no vote: B without the mean speed away is not shown
+python3 check.py speeds.csv             # check.txt: what is wrong with the speeds. speeds.csv is a table of @lemonleks, linked on the page
+python3 together.py score degrees       # score-degrees.txt: the same with pairs exactly 12 degrees apart kept. Expect 387 pairs and the same four verdicts
+```
+
+`count`, `power`, `after` and `check.py` take the word `degrees` too and give the files `*-degrees.txt`. Without it they give the files of the score.
+
+Another processor may change the last digit.
+
 ## Two opening changes
 
 [T-850](../theories/failed/two-opening-changes.md) · [Plan](two-opening-changes-plan.md).
