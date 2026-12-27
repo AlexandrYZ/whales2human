@@ -1,4 +1,5 @@
-"""Attacks on the result, without a vote. Written after the plan was pushed and before the score.
+"""Attacks on the result, without a vote. Parts 1 to 5 were written after the plan was pushed and before the score (commit aa6477d97).
+Parts 6 and 7 were added after the score, to look at what it showed.
 
 python -I checks.py FOLDER
 FOLDER holds accessory.csv.zip and gps.csv of S-GOC. Needs NumPy.
@@ -19,11 +20,32 @@ import tide_return as tr  # noqa: E402
 march = lambda a, b: a in goc.MARCH and b in goc.MARCH
 
 
+HOURS = 1, 2, 3, 4, 6
+
+
+def by_dates(M):
+    """the matches of M sorted by the dates of the earlier and the later hunt"""
+    out = {}
+    for q, w in M.items():
+        out.setdefault((q[1][1], q[2][1]), {})[q] = w
+    return dict(sorted(out.items()))
+
+
 def ready(*a):
-    global HUNTS, SAME, DAYS, BACK, MID, LONG
+    global HUNTS, SAME, DAYS, BACK, MID, LONG, PAIRS, SHORT
     HUNTS, SAME, DAYS = a
     BACK, MID = tr.later(HUNTS, DAYS, tr.TIDES), tr.later(HUNTS, DAYS, tr.HALVES)
     LONG = sorted(t for t in HUNTS if t[0] == "4405963")
+    PAIRS = list(by_dates(BACK).values())
+    SHORT = [tr.later(HUNTS, DAYS, (h * 3600,)) for h in HOURS]
+
+
+def no_tide(a):
+    """a sea without a tide: the agreement 1 to 4 tides later for each pair of dates, then at lags of 1, 2, 3, 4 and 6 hours"""
+    tau, seed = a
+    rng = np.random.default_rng([6, tau, seed])
+    Z = tr.sea(HUNTS, DAYS, 0, tau, 0, rng)
+    return [tr.agree(m, Z) for m in PAIRS + SHORT]
 
 
 def other_part(a):
@@ -114,6 +136,27 @@ def main(folder):
             for tau in (3600, 10800):
                 s = np.array(list(ex.map(one_whale, [(swing, tau, i) for i in range(1000)], chunksize=50)))
                 print("swing %3d m, memory %d h: 5%% %+.3f, middle %+.3f, 95%% %+.3f | at least ours in %4.1f%%" % (swing, tau // 3600, *np.quantile(s, [.05, .5, .95]), 100 * (s >= ours).mean()))
+
+        print("\nADDED AFTER THE SCORE")
+        print("6. ONE PAIR OF DATES STANDS OUT. 1 to 4 tides later by the dates of the earlier and the later hunt, beside 1,000 seas without a tide")
+        pairs = by_dates(back)
+        date = lambda d: str(np.datetime64(d, "D"))[8:]
+        got = np.array([tr.agree(m, Z) for m in pairs.values()])
+        print("ours:        " + ", ".join("%s and %s %+.2f" % (date(a), date(b), g) for (a, b), g in zip(pairs, got)))
+        seas = {tau: np.array(list(ex.map(no_tide, [(tau, i) for i in range(1000)], chunksize=50))) for tau in (3600, 10800, 21600)}
+        for tau, r in seas.items():
+            d = r[:, :len(pairs)]
+            print("memory %d h: " % (tau // 3600) + ", ".join("%s and %s %+.2f" % (date(a), date(b), m) for (a, b), m in zip(pairs, np.median(d, 0))) +
+                  " in the middle | as high as ours: " + ", ".join("%.1f%%" % (100 * (d[:, i] >= got[i]).mean()) for i in range(len(pairs))) +
+                  " | the highest of the five as high as our highest in %.1f%%, the lowest as low as our lowest in %.1f%%" % (
+                      100 * (d.max(1) >= got.max()).mean(), 100 * (d.min(1) <= got.min()).mean()))
+
+        print("\n7. HOW LONG DOES IT LAST? Agreement of two whales with the second one taken so many hours later, beside the same seas")
+        ours = [tr.agree(tr.later(H, days, (h * 3600,)), Z) for h in HOURS]
+        print("ours:        " + ", ".join("%d h %+.2f" % x for x in zip(HOURS, ours)))
+        for tau, r in seas.items():
+            d = r[:, len(pairs):]
+            print("memory %d h: " % (tau // 3600) + ", ".join("%d h %+.2f (%+.2f to %+.2f)" % (h, *np.quantile(d[:, i], [.5, .05, .95])) for i, h in enumerate(HOURS)))
 
 
 if __name__ == "__main__":
