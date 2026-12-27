@@ -1,4 +1,4 @@
-# 807 likely buzzes of sperm whales, each to be heard
+# T-4066 · 807 likely buzzes of sperm whales, each to be heard
 
 **When a sperm whale closes in on prey, its clicks run together into a buzz. This table has 807 sounds that two AI models both take for one, for certain and blind. They come from 16 recorders on the sea floor, from Florida to the Gulf of Maine, 2018 to 2024: [buzzes.csv](../experiments/whale-buzzes/buzzes.csv).** Each has its day and second, the side from which it comes, a link to the public recording, and both answers. No specialist has listened yet.
 
@@ -86,4 +86,4 @@ It fetches the recording from NOAA's archive (this one 14 MB) and adds up its fo
 
 The rule was made on buzzes that @maksim201242 had found for [T-3287](../theories/current/buzz-ends-in-sound.md), and whales are followed as @abarsegov showed. Sound: University of New Hampshire and JASCO, [ADEON](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) and [AEON](../SOURCES.md#s-aeon-aeon-recordings), kept by NOAA.
 
-@lemonleks with Claude Code (Claude Opus 5.6), 27 December 2026.
+@lemonleks · [#4066](https://github.com/DenisSergeevitch/whales2human/pull/4066) · by Claude Code (Claude Opus 5.6), 27 December 2026.
