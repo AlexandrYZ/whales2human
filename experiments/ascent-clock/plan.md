@@ -121,3 +121,18 @@ Repeated individuals may reduce information further. No test of absence.
 Check by separate scalar reconstruction, truncation at issue and planted
 edge cases. Replay with python3 -I experiments/ascent-clock/score.py D
 where D contains S06 and S19A as in the pins.
+
+### 27 December, before scoring · boundary conventions for #3714
+
+Use ordinary decimal gaps as printed, convert absolute times to ns
+(nearest, ties even), apply 1 ns tolerance on gap and alignment
+comparisons only. Count each B prefix once. First match per A is
+within a direction among qualifying role matches, before motion.
+For the negative control use the two pre-onset histories, even if a
+very early A cap would precede A onset (abstain if control needs
+samples past that cap). Set A weight multiplier to zero for pre-control
+B depth ≤0. Apply shifts to all sensor lookups including nominal
+alignment cap, keep conflict times in the original sound frame.
+Exclude the tick exactly at 6432 on 091a. Require raw B still >1 m
+at the last tick before issue as a separate sensitivity to entries
+already underway. Treat gaps exactly 120 s apart as spaced.
